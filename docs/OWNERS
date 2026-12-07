@@ -186,6 +186,8 @@ cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
 cmd/navinfer/main.go  credit-runner  navbot
+cmd/navledger/  credit-runner  navact25
+cmd/navtable/  credit-runner  navact25
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -218,6 +220,7 @@ data/seeds/heldout.d/farmmana.json  credit-runner  farmmana
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
+data/seeds/heldout.d/sliceab2.json  live-agent  sliceab3
 data/seeds/heldout.d/stalls.json  credit-runner  stalls
 data/seeds/heldout.d/townbuy.json  credit-runner  townbuycure
 data/seeds/heldout.json  credit-runner  arenagates
@@ -253,6 +256,7 @@ docs/gear-score-equip.md  live-agent  slgearres
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stalls
+docs/nav-transitions.md  credit-runner  navact25
 docs/nav-transitions.md  credit-runner  navexec
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
@@ -305,6 +309,8 @@ docs/probes/shrinewell-2026-12.md  credit-runner  shrinewell
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slgear-earned-2026-12-07.md  live-agent  slgearres
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
+docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab2
+docs/probes/slice-ab2-2026-12-07.md  live-agent  sliceab3
 docs/probes/sorc-static-opener-2026-12-05.md  credit-runner  staticboss
 docs/probes/sorceress-newbuild-2026-11-30.md  live-agent  sorcnew
 docs/probes/stalls-2026-12-05.md  credit-runner  stalls
@@ -468,6 +474,7 @@ internal/loot/poor_test.go  credit-runner  townbuyfloor
 internal/nav/  credit-runner  navexec
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
+internal/nav/corpusrun_test.go  credit-runner  navact25
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
@@ -479,6 +486,11 @@ internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
+internal/nav/testdata/  credit-runner  navact25
+internal/nav/transition.go  credit-runner  navact25
+internal/nav/transition_acts_test.go  credit-runner  navact25
+internal/nav/transition_test.go  credit-runner  navact25
+internal/nav/transitions/  credit-runner  navact25
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/power/  credit-runner  dlv-cleanup

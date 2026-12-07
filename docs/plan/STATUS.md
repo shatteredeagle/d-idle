@@ -36,8 +36,10 @@
 |---|---|---|---|---|
 | m3-act1run | deferred | m3-act1run | `docs/act1-run.md`<br>`docs/probes/act1run/**` | `soak-slot:3` |
 | fid-matrix-refresh | deferred | - | `docs/probes/fid/fid-matrix-refresh.md` | - |
+| navact25 | in-progress | - | `internal/nav/transitions/`<br>`internal/nav/transition.go`<br>`internal/nav/transition_test.go`<br>`internal/nav/transition_acts_test.go`<br>`internal/nav/corpusrun_test.go`<br>`internal/nav/testdata/`<br>`cmd/navtable/`<br>`cmd/navledger/`<br>`docs/nav-transitions.md` | - |
 | fid-poison-res-diag | proposed | - | `docs/research/fid-poisonres-trace.md` | - |
 | fid-fixtures | proposed | - | `docs/probes/test-characters.md` | - |
+| sliceab3 | proposed | - | `docs/probes/slice-ab2-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab2.json` | - |
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
 | h3verdict | proposed | - | `docs/probes/h3-verdict.md` | - |
@@ -229,6 +231,7 @@
 | fid-adapter-rows | deferred | - | `docs/probes/fid/fid-adapter-rows.md` | - |
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
+| sliceab2 | proposed | - | `docs/probes/slice-ab-2026-12-07.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
 | classorder1 | proposed | - | `docs/probes/classorder1.md` | - |
 
@@ -254,14 +257,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 92e8e5ed3 12-07 13:59 `Merge agent/navexec: Merge branch 'main' into navexec` (navexec)
-- 70b4e2447 12-07 13:57 `Merge branch 'main' into navexec` (-)
-- 80240bd71 12-07 13:47 `Merge agent/choiceservice: Merge branch 'main' into choiceservice` (choiceservice)
-- cef32f66a 12-07 13:45 `Merge branch 'main' into choiceservice` (-)
-- 86fec41e7 12-07 13:37 `Merge agent/macprune: Merge branch 'main' into macprune` (macprune)
-- ae98d9a91 12-07 13:36 `Merge branch 'main' into macprune` (-)
-- 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
-- 803622886 12-07 13:28 `Merge branch 'main' into sliceab` (-)
-- 4319039c1 12-07 13:22 `Merge agent/choiceboard: Merge branch 'main' into choiceboard` (choiceboard)
-- 471bcb823 12-07 13:21 `Merge branch 'main' into choiceboard` (-)
+- 52445ee0a 12-07 15:08 `Merge agent/sliceab3: Merge branch 'main' into sliceab3` (sliceab3)
+- 3286e5080 12-07 15:07 `Merge branch 'main' into sliceab3` (-)
+- 10eaa06bf 12-07 14:58 `Merge agent/imbuepick2: Merge branch 'main' into imbuepick` (imbuepick2)
+- 7d9b68ef0 12-07 14:58 `Merge agent/navact25: Merge branch 'main' into navact25` (navact25)
+- be8793a80 12-07 14:58 `Merge agent/choiceui: Merge branch 'main' into choiceui` (choiceui)
+- 00e19f36f 12-07 14:55 `Merge branch 'main' into imbuepick` (-)
+- 262198b69 12-07 14:55 `Merge branch 'main' into navact25` (-)
+- 0551cc5a2 12-07 14:55 `Merge branch 'main' into choiceui` (-)
+- 42f485093 12-07 14:16 `Merge agent/sliceab2: Merge branch 'main' into sliceab2` (sliceab2)
+- f2ef1d6a9 12-07 14:14 `Merge branch 'main' into sliceab2` (-)
 <!-- statusgen:end -->
