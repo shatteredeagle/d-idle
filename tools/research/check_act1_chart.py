@@ -3,8 +3,8 @@
 
 Checks: 23 families, the 11 layers on every family, cell values and tags from the
 closed sets, counts are integers or null, weights sum near 1 together with the
-unattributed share, and the family verdicts tally with the audit (15 MATCH,
-3 DEVIATES, 5 UNTESTED). Run: python3 -I tools/research/check_act1_chart.py [file]
+unattributed share, and the family verdicts tally with the audit (18 MATCH,
+0 DEVIATES, 5 UNTESTED). Run: python3 -I tools/research/check_act1_chart.py [file]
 """
 import json
 import os
@@ -12,7 +12,7 @@ import sys
 
 VALUES = {"MATCH", "DEVIATES", "UNTESTED", "NA"}
 TAGS = {"V run", "V read", "S", "I", "U"}
-VERDICTS = {"MATCH": 15, "DEVIATES": 3, "UNTESTED": 5}
+VERDICTS = {"MATCH": 18, "DEVIATES": 0, "UNTESTED": 5}
 
 
 def check(d):
@@ -60,6 +60,7 @@ def check(d):
     rest = d.get("kill_mix", {}).get("unattributed_pct", 0) / 100.0
     if not 0.98 <= total + rest <= 1.02:
         errs.append("weights %.4f + unattributed %.4f not near 1" % (total, rest))
+    tally = {k: tally.get(k, 0) for k in VERDICTS}
     if tally != VERDICTS:
         errs.append("verdict tally %r, audit says %r" % (tally, VERDICTS))
     return errs

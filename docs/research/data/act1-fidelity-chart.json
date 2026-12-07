@@ -476,7 +476,7 @@
    ],
    "kill_share_pct": 6.1,
    "weight": 0.061,
-   "verdict": "DEVIATES",
+   "verdict": "MATCH",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -485,10 +485,10 @@
      "note": "rows and units 0 differ (L1); resists 0 of 85,213 units differ"
     },
     "think": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
-     "count": 1018,
-     "note": "Foul Crow Nest label gone vs die, 1,018 of 3,000 in the pace corpus (521 of 1,500 before), effect I; Blood Hawk 1,686 before, 0 after (crows MATCH)"
+     "count": 3000,
+     "note": "Foul Crow Nest 0 of 3,000 on the act1 and the pace corpus, three seeds, on upstream main 32caac449 (was 1,018; fixed upstream ff94232); crows MATCH"
     },
     "wake": {
      "value": "MATCH",
@@ -535,10 +535,10 @@
      "note": "velocity base 75 percent, 122,646 cases x 2 seeds 0 differ (class-wide, L8)"
     },
     "special": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
-     "count": 1018,
-     "note": "nest ends with mode 0 plus flag 0x20000 in game.exe, die in d2d (thinks/act1.hpp:207)"
+     "count": 3000,
+     "note": "nest done laying is gone in both; 0 of 3,000 on upstream main (V run, act1refresh 2026-12-07)"
     },
     "uniques_champions": {
      "value": "UNTESTED",
@@ -1324,7 +1324,7 @@
    ],
    "kill_share_pct": 0.3,
    "weight": 0.003,
-   "verdict": "DEVIATES",
+   "verdict": "MATCH",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -1333,10 +1333,10 @@
      "note": "rows and units 0 differ (L1); resists 0 of 85,213 units differ"
     },
     "think": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
-     "count": 14,
-     "note": "14 of 3,000 differ at head (182 before): d2d asks one more back-off than game.exe recorded; 0.5 percent"
+     "count": 3000,
+     "note": "0 of 3,000 on three seeds on upstream main 32caac449 (was 14); the old count was a replay feed artifact (target life, upstream 70a2d11), not a d2d rule; control reproduces 14 and 16"
     },
     "wake": {
      "value": "MATCH",
@@ -1383,10 +1383,10 @@
      "note": "velocity base 75 percent, 122,646 cases x 2 seeds 0 differ (class-wide, L8)"
     },
     "special": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
-     "count": 14,
-     "note": "pace 50 back-off rule, same 14 of 3,000; fetish1 minion packs"
+     "count": 3000,
+     "note": "pace 50 back-off rule 0 of 3,000 on upstream main; fetish1 minion packs not re-run (act1refresh 2026-12-07)"
     },
     "uniques_champions": {
      "value": "UNTESTED",
@@ -1406,7 +1406,7 @@
    ],
    "kill_share_pct": 0.2,
    "weight": 0.002,
-   "verdict": "DEVIATES",
+   "verdict": "MATCH",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -1415,10 +1415,10 @@
      "note": "rows and units 0 differ (L1); resists 0 of 85,213 units differ"
     },
     "think": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
-     "count": 923,
-     "note": "923 of 3,000 at head (378 of 1,500 before): charge is a run in game.exe (723), Spider Lay at no unit (99), 101 unexplained"
+     "count": 3000,
+     "note": "0 of 3,000 on three seeds on upstream main 32caac449 (was 923); Spider Lay at no unit and the charge walk fixed upstream (cc46d2c, 43a9c27), oracle flags-0 back-offs 967600d"
     },
     "wake": {
      "value": "MATCH",
@@ -1465,10 +1465,10 @@
      "note": "velocity base 75 percent, 122,646 cases x 2 seeds 0 differ (class-wide, L8)"
     },
     "special": {
-     "value": "DEVIATES",
+     "value": "MATCH",
      "tag": "V run",
-     "count": 923,
-     "note": "web laying (Spider Lay) differs; fork branch didle/monfid1-arach is a candidate, residual 101 of 3,000, not a PR"
+     "count": 3000,
+     "note": "web laying (Spider Lay) 0 of 3,000 on upstream main (V run, act1refresh 2026-12-07); local branch didle/monfid1-arach superseded"
     },
     "uniques_champions": {
      "value": "UNTESTED",
@@ -1989,5 +1989,6 @@
    },
    "note": "Andariel static (boss-fidelity-static-2026-12-04) and dynamic (fidelity-dynamic-2026-12-04) reviews fold in here; matrix rows MA14 to MA17; share not separate"
   }
- ]
+ ],
+ "refresh": "2026-12-07: Act 1 think replay re-run on upstream main 32caac449 (docs/research/act1-refresh-upstream-main-2026-12-07.md): F6, F16, F17 now MATCH; 18 MATCH, 0 DEVIATES, 5 UNTESTED"
 }
