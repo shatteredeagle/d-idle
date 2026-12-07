@@ -189,6 +189,7 @@
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
+| gatedoorlog | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -250,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- da13afa68 12-07 07:12 `Merge agent/gatedoorlog: Merge branch 'main' into gatedoorlog` (gatedoorlog)
+- 71a66dc19 12-07 07:11 `Merge branch 'main' into gatedoorlog` (-)
 - 661c2ba91 12-07 07:06 `Merge agent/stopstartunpark: stopstartunpark: a player Start lifts the task executor's block of the chunk` (stopstartunpark)
 - 6cd3f2b5b 12-07 06:41 `Merge agent/questdrink: questdrink: card` (questdrink)
 - c3dc5bb6a 12-07 05:02 `Merge agent/casterrestock: casterrestock: gate kit short in the field holds for gold, then walks home; caster mana floor follows the belt plan` (casterrestock)
@@ -258,6 +261,4 @@
 - 0aca4d0b2 12-07 04:44 `Merge remote-tracking branch 'origin/main' into agent/sorcearned` (-)
 - eb623faf2 12-07 03:05 `Merge agent/andykit: andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level` (andykit)
 - 27558967d 12-07 01:53 `Merge agent/healholdtap: healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold` (healholdtap)
-- 2fdf5744c 12-07 01:25 `Merge agent/beltslotlift: Merge branch 'main' into beltslotlift` (beltslotlift)
-- 02d44b621 12-07 01:22 `Merge branch 'main' into beltslotlift` (-)
 <!-- statusgen:end -->
