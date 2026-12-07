@@ -265,7 +265,6 @@ docs/knobs.md  credit-runner  dlretire1207
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
-docs/nav-executor-coverage.md  credit-runner  navexec2
 docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/potions-belt.json  credit-runner  sorcenergy2
 docs/probes/  credit-runner  skb-unsupported
@@ -562,7 +561,6 @@ internal/merc  credit-runner  stage2
 internal/merc/gear_test.go  credit-runner  andystage
 internal/merc/logs_test.go  credit-runner  andystage
 internal/nav/  credit-runner  navexec
-internal/nav/  credit-runner  navexec2
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/evasive_test.go  credit-runner  wiredeliv
