@@ -186,6 +186,7 @@
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
+| monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
@@ -249,6 +250,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9276897d8 12-07 05:02 `Merge agent/monkgatenav: monkgatenav: card TASK-6040` (monkgatenav)
 - 7cebd62eb 12-07 04:49 `Merge agent/sorcearned: sorcearned: final probe doc and card result (0 of 4 kills, blockers)` (sorcearned)
 - 0aca4d0b2 12-07 04:44 `Merge remote-tracking branch 'origin/main' into agent/sorcearned` (-)
 - eb623faf2 12-07 03:05 `Merge agent/andykit: andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level` (andykit)
@@ -258,5 +260,4 @@
 - ffc223b0f 12-07 01:18 `Merge agent/sevenfix: sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23)` (sevenfix)
 - bbcf4dd79 12-07 01:03 `Merge agent/questgatefix: questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs)` (questgatefix)
 - 9a1cfddde 12-07 00:51 `Merge agent/questgates: Merge branch 'main' into questgates` (questgates)
-- 71b6dba26 12-07 00:48 `Merge branch 'main' into questgates` (-)
 <!-- statusgen:end -->
