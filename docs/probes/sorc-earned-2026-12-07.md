@@ -7,15 +7,16 @@
 - Seeds 2710 to 2713 (arm A, then B on the same seeds) registered in `data/seeds/heldout.d/sorcearned.json` and committed (087abf7b2) before any run; 2714 to 2717 spare.
 - Host: the brief asked for the M1 Mac. It was blocked the whole time by an orphan `d2d.lab` (ppid 1, own process group, seed 2601, `Pglevelfrep2601`) left by the timed-out Paladin job 20261206-200220-173a4b-f1fcec (rc 124): `capacity-mac.sh` counts it as the one M1 slot, so every submission gets exit 75. Not registered, so not ours to stop (AGENTS.md cleanup rule); left for the coordinator. The M4 was over its cap (5 of 4). The runs went to the worker host instead (owner grant of 2026-12-05 for lab runs there), `tools/capacity.sh --add 2` OK, same lab d2d line as the Mac (`rebase-20261130-d7e6d776`, Linux build), `tools/provingground/run.sh` under `tools/agentrun.sh`, `nice -n 19`, one worktree per run, `MIRROR_FACTS.json` sent with each job.
 
-## Runs (arm A)
-| seed | outcome | game min | clvl at fight | deaths | mana potions | merc revives | writes after start | label |
+## Run attempts (arm A, row level.fresh-andariel-sorc-a)
+First attempts were stopped by me once each was dead-ended by a blocker (not censored at the cap, not counted as a verdict):
+| seed | bot | stopped at (EST) | game min | clvl | deaths | merc died / revived | writes after start | why stopped |
 |---|---|---|---|---|---|---|---|---|
-| 2710 | running | | | | | | | |
-| 2711 | running | | | | | | | |
-| 2712 (bot 0e76c6835) | STOPPED at game minute about 350, clvl 8: Sash stuck on the cursor (blocker 1) | | | | | | | |
-| 2712 (bot c3b31534a = branch + beltslotlift) | running | | | | | | | |
-| 2713 (bot c3b31534a) | STOPPED 03:22 EST at game minute about 600, clvl 13: failsafe pause loop (blocker 3) | | | | | | | |
-| 2713 (bot b83a6e48e = main c9795bf12 + andykit + rows) | running | | | | | | | |
+| 2710 | 087abf7b2 | 03:35 | about 780 | 16 | 1 | 3 / 3 | 0 (cheats file: runstart only) | Andariel parked 8 times (blocker 2), tapper stop budget spent (4), farming Black Marsh / Dark Wood at about 1k XP per 10 game min, auto-start needs clvl 18 |
+| 2711 | 087abf7b2 | 03:35 | about 700 | 16 | 2 | 1 / 1 | 0 | same as 2710 (Andariel accepted at clvl 13, 01:29) |
+| 2712 | 0e76c6835 | 01:19 | about 350 | 8 | 0 | - | 0 | Sash stuck on the cursor (blocker 1) |
+| 2712 | c3b31534a | 03:35 | about 600 | 15 | 2 | 2 / 2 | 0 | Andariel parked 8 times, tapper budget spent |
+| 2713 | c3b31534a | 03:22 | about 640 | 13 | 0 | 2 / 2 | 0 | failsafe pause loop (blocker 3) |
+Relaunched 03:20 to 03:37 EST on bot b83a6e48e (origin/main c9795bf12 + andykit + these rows; contains beltslotlift and healholdtap): seeds 2710 to 2713, results below.
 
 ## Blockers found
 1. Belt grade click lifts the worn belt (class-agnostic; fixed by card beltslotlift, TASK-5420, queued #2345). V seed 2712: at game minute 52 (den hand-in, town) `belt grade: could not move a potion out ... belt box 3 did not lift`, then the worn set lost body 8 and the cursor held the Sash; the pack was full and six ground clicks did not drop it; from then on `leveler: equip failed Sash -> belt: cursor not empty`, `wp: not usable: item on the cursor blocks the waypoint panel`, 378 `cursor: stuck` lines in 22 wall minutes, restarts 3 to 27, gold 995 to 4, clvl 8 at game minute 350 farming Blood Moor and Cold Plains. Cause: `beltToPack` clicks `lay.Slots["belt"]`, the paper-doll belt slot (inventory.txt), not a belt box: in d2d that lifts the worn belt. The same storm is in the Paladin 2601 arm A logs of 2026-12-06 (736 and 389 `cursor: stuck`). The swap has never moved a potion in any of the 21 earned logs read (0 repaired). The fix puts a lifted belt straight back; the swap itself stays without effect in d2d (no belt-box click point known, U).
