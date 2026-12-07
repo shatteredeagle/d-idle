@@ -249,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9a1cfddde 12-07 00:51 `Merge agent/questgates: Merge branch 'main' into questgates` (questgates)
+- 71b6dba26 12-07 00:48 `Merge branch 'main' into questgates` (-)
 - 09bcf6dce 12-07 00:43 `Merge agent/slpaths: slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains` (slpaths)
 - 453ed279d 12-06 23:56 `Merge agent/handintap: handintap: scenario tapper hands in again after a finished hand-in` (handintap)
 - 85c0b9ba5 12-06 22:39 `Merge agent/parkletgo: Merge branch 'main' into parkletgo` (parkletgo)
@@ -257,6 +259,4 @@
 - 2f11a3d52 12-06 21:49 `Merge agent/forkrebasefix: forkrebasefix: fork rebase status 2026-12-06 (three failing fork tests: causes, fixes, private fork commit)` (forkrebasefix)
 - 210999a75 12-06 21:16 `Merge agent/issuefinal: Merge branch 'main' into issuefinal` (issuefinal)
 - b7c286878 12-06 21:15 `Merge branch 'main' into issuefinal` (-)
-- 3dfc7795f 12-06 21:10 `Merge agent/uidecisions: Merge branch 'main' into uidecisions` (uidecisions)
-- ff4a1d1d6 12-06 21:08 `Merge branch 'main' into uidecisions` (-)
 <!-- statusgen:end -->
