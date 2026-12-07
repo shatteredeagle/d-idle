@@ -30,6 +30,7 @@ import (
 //	quest_state    the row's note says a quest gates it (Compelling Orb, palace guards)
 //	needs_door     a far-side door (door_far_side), or the gate is reachable on the map only with the doors opened
 //	needs_break    the gate is reachable on the map only with the doors opened and the barrels broken
+//	no_link        the seed's map has no tile exit or border contact from the level to the target (a seed-dependent row)
 //	sealed_pocket  the gate is not reachable from the entry even with every door and barrel opened (the map's own pocket)
 //	executor:<why> the gate IS reachable on the map as recorded: the executor failed a walk the map allows (a nav bug or a
 //	               sim artifact; <why> is the failure class of corpusrun_test.go)
@@ -167,6 +168,9 @@ func coverageReason(s *corpusSeed, row Transition, e corpusEntry, r corpusResult
 	if !ok {
 		return "no_map"
 	}
+	if failClass(r) == "no_exit" && !w.linked(s, row.To) {
+		return "no_link"
+	}
 	switch {
 	case w.gateReachable(e.at, row.To, 0):
 		return "executor:" + failClass(r)
@@ -176,6 +180,19 @@ func coverageReason(s *corpusSeed, row Transition, e corpusEntry, r corpusResult
 		return "needs_break"
 	}
 	return "sealed_pocket"
+}
+
+// linked says whether the seed's map has any way from the level to `to`: a tile exit or a border contact segment. A
+// seed-dependent walk row (the table says "linked in 11 of 24 seeds") has none on the other seeds, and no executor can
+// cross what the map does not connect.
+func (w *corpusWorld) linked(s *corpusSeed, to int) bool {
+	b := fmt.Sprintf("border>%d", to)
+	for _, e := range w.entries(s) {
+		if e.label == fmt.Sprintf("tile>%d", to) || e.label == b || strings.HasPrefix(e.label, b+"#") {
+			return true
+		}
+	}
+	return false
 }
 
 // gateReachable says whether a cell of the gate to `to` is reachable from p on the recorded map (8-connected, no corner

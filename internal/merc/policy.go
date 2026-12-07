@@ -70,11 +70,6 @@ func (c Ctx) reserve() int {
 	return c.Kit * pct / 100
 }
 
-// earlyHireLevel: the knob merc.earlyHireLevel is set and the player has reached it (an unknown clvl never does).
-func (c Ctx) earlyHireLevel() bool {
-	return c.Knobs.EarlyHireLevel > 0 && c.Level >= c.Knobs.EarlyHireLevel
-}
-
 func no(why string) Decision { return Decision{Reason: why} }
 func yes() Decision          { return Decision{Do: true, Reason: ReasonOK} }
 
@@ -170,7 +165,7 @@ func ShouldHire(o HireOffer, s MercState, c Ctx) Decision {
 		if c.Knobs.FreeRogueOnly {
 			return no(ReasonFreeOnly)
 		}
-		if !rehire && !c.BloodRavenSkipped && !c.EarlyRogue && !c.earlyHireLevel() { // a rehire means the free Rogue was already taken
+		if !rehire && !c.BloodRavenSkipped && !c.EarlyRogue { // a rehire means the free Rogue was already taken
 			return no(ReasonFreePending)
 		}
 	}
