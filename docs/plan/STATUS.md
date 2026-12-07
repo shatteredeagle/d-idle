@@ -251,6 +251,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fd5eedb81 12-07 09:34 `Merge agent/rewardheal: rewardheal: a pending quest reward never blocks town healing or any service chore` (rewardheal)
 - 1519754d0 12-07 08:09 `Merge agent/slgearfix: slgear: seed 2602 arm B was a kill (coordinator-cancelled later)` (slgearfix)
 - e33cadb89 12-07 08:06 `Merge agent/slgear2: slgear: earned A/B table for seeds 2600 to 2603` (slgear2)
 - ef114b675 12-07 07:38 `Merge agent/invdrinkfix: Merge branch 'main' into invdrinkfix` (invdrinkfix)
@@ -260,5 +261,4 @@
 - 90eaba6e5 12-07 07:19 `Merge agent/tapperrearm: Merge branch 'main' into tapperrearm` (tapperrearm)
 - 7028bce9e 12-07 07:18 `Merge branch 'main' into farsidetp` (-)
 - cc052d4f5 12-07 07:17 `Merge branch 'main' into tapperrearm` (-)
-- da13afa68 12-07 07:12 `Merge agent/gatedoorlog: Merge branch 'main' into gatedoorlog` (gatedoorlog)
 <!-- statusgen:end -->
