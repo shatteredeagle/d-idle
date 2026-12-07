@@ -22,11 +22,12 @@ owns:
   - "internal/repair/"
   - "internal/decide/policy_chores.json"
   - "internal/watch/repairapi_test.go"
+  - "internal/town/repairgate_test.go"
   - "data/unlocks/ladder.json"
   - "docs/repair.md"
   - "docs/decisions.md"
-evidence: ""
-result: ""
+evidence: "go test -p 1 internal/repair town watch decide unlock drill cmd/d2bot ok on the worker host; offline only"
+result: "Default repair mode is always (any damaged worn piece, every town visit, skipped without blocking when gold is short); manual stays as a free stricter option; repair_always ladder row retired (old saves keep loading, unknown ids are ignored). Tests on Sorceress and Paladin. NOT verified live."
 exclusive: []
 contracts: []
 ---
@@ -39,7 +40,7 @@ Why: owner popup 2026-12-06 "Always automatic" supersedes the 2026-11-09 player-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 default mode always; manual does not repair on its own (Paladin and Sorceress tests)
-- [ ] #2 gold-short visit skips without blocking; old saves with repair_always still load
-- [ ] #3 docs/decisions.md Current truth and docs/repair.md updated
+- [x] #1 default mode always; manual does not repair on its own (Paladin and Sorceress tests)
+- [x] #2 gold-short visit skips without blocking; old saves with repair_always still load
+- [x] #3 docs/decisions.md Current truth and docs/repair.md updated
 <!-- AC:END -->
