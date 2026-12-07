@@ -333,3 +333,50 @@ func tableNames(b *Build) map[string]bool {
 	}
 	return m
 }
+
+// The runtime check (invariant build-drift) on the seed 2710 shape and on a Paladin: a held point is not drift, a
+// point bought from a later row is, and the line names the table and the skill. Item +skills never count.
+func TestDriftForNamesTheFirstDivergence(t *testing.T) {
+	geartest.Need(t)
+	db := driftDB(t)
+	for _, name := range []string{SorceressFireBall, PaladinV2} {
+		b, err := LoadBuild(name, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		h := newDriftHero(t, db, b, true)
+		for lv := 2; lv <= 11; lv++ {
+			h.levelUp(lv)
+		}
+		h.p.SkillPoints++ // a point the next row cannot take yet: held
+		base := h.base
+		floor := (&Leveler{}).floor(h.p)
+		if d := DriftFor(db, h.p, &base, floor, b); d != "" {
+			t.Fatalf("%s: held point flagged: %s", name, d)
+		}
+		// stats: one Energy point more than the table's first points
+		base[Ene]++
+		if d := DriftFor(db, h.p, &base, floor, b); !strings.Contains(d, "energy") {
+			t.Errorf("%s: energy point not flagged: %q", name, d)
+		}
+		base[Ene]--
+		// spend it on the table's last skill instead (a later row)
+		last := b.Rows[len(b.Rows)-1].Skills[0].Skill
+		s := db.SkillByName(last)
+		found := false
+		for i := range h.p.Skills {
+			if h.p.Skills[i].ID == s.ID {
+				h.p.Skills[i].Level++
+				found = true
+			}
+		}
+		if !found {
+			h.p.Skills = append(h.p.Skills, d2.Skill{ID: s.ID, Level: 1})
+		}
+		h.p.SkillPoints--
+		d := DriftFor(db, h.p, &base, floor, b)
+		if !strings.Contains(d, last) || !strings.Contains(d, b.Name) {
+			t.Errorf("%s: drift line %q does not name %s and the table", name, d, last)
+		}
+	}
+}
