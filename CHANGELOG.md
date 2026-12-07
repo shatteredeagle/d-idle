@@ -8,6 +8,9 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into imbuepick <!--sg:agent/imbuepick2-->
+- Merge branch 'main' into navact25 <!--sg:agent/navact25-->
+- Merge branch 'main' into choiceui <!--sg:agent/choiceui-->
 - Merge branch 'main' into sliceab2 <!--sg:agent/sliceab2-->
 - Merge branch 'main' into navexec <!--sg:agent/navexec-->
 - Merge branch 'main' into choiceservice <!--sg:agent/choiceservice-->

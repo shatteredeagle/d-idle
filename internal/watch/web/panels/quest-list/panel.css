@@ -45,4 +45,34 @@
   [data-panel="quest-list"] .qb-empty code { align-self: flex-start; padding: 1px var(--d-sp-2); border-radius: var(--d-r-1); background: var(--d-surface-3); font-family: var(--d-font-num); }
   /* a phone (the Quests tab; the full-width drawer is sized in shell.css): 44 px targets */
   [data-panel="quest-list"]:is([data-cmode="phone"] *) :is(.qb-btn, .qb-sw, .qb-seg) { min-block-size: 44px; }
+
+  /* the item choice (card choiceui): the card, the sheet and the confirm dialog; words carry every state, colour only helps */
+  [data-panel="quest-list"] .ch-card { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--d-sp-2); align-items: center; padding: var(--d-sp-2); border-radius: var(--d-r-1); background: var(--d-state-bg-info); box-shadow: inset 3px 0 0 var(--d-accent); }
+  [data-panel="quest-list"] .ch-ct { display: flex; flex-direction: column; min-inline-size: 0; }
+  [data-panel="quest-list"] .ch-r { font-size: var(--d-fs-0); color: var(--d-text-2); }
+  [data-panel="quest-list"] .ch-live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-panel="quest-list"] :is(.ch-sheet, .ch-dialog) { display: flex; flex-direction: column; gap: var(--d-sp-2); color: var(--d-text); font-size: var(--d-fs-1); }
+  [data-panel="quest-list"] .ch-top, [data-panel="quest-list"] .ch-row { display: flex; gap: var(--d-sp-2); align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  [data-panel="quest-list"] .ch-title { margin: 0; font-size: var(--d-fs-2, 1.1em); }
+  [data-panel="quest-list"] .ch-line, [data-panel="quest-list"] .ch-key, [data-panel="quest-list"] .ch-note { margin: 0; }
+  [data-panel="quest-list"] .ch-key, [data-panel="quest-list"] .ch-where, [data-panel="quest-list"] .ch-k, [data-panel="quest-list"] .ch-stats, [data-panel="quest-list"] .ch-hint { font-size: var(--d-fs-0); color: var(--d-text-2); }
+  [data-panel="quest-list"] .ch-note { padding: var(--d-sp-2); border-radius: var(--d-r-1); background: var(--d-state-bg-info); box-shadow: inset 3px 0 0 var(--d-accent); }
+  [data-panel="quest-list"] .ch-err { background: var(--d-state-bg-danger); box-shadow: inset 3px 0 0 var(--d-danger); }
+  [data-panel="quest-list"] .ch-sort { display: flex; flex-wrap: wrap; gap: var(--d-sp-1); }
+  [data-panel="quest-list"] .ch-list { display: flex; flex-direction: column; gap: var(--d-sp-2); }
+  [data-panel="quest-list"] .ch-cand { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--d-sp-2); align-items: start; min-block-size: 44px; padding: var(--d-sp-2); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-1); background: var(--d-surface-1, var(--d-surface-2)); cursor: pointer; }
+  [data-panel="quest-list"] .ch-cand:has(:checked) { border-color: var(--d-accent); border-width: 2px; background: var(--d-surface-3); }
+  [data-panel="quest-list"] .ch-radio { inline-size: 24px; block-size: 24px; margin: 0; }
+  [data-panel="quest-list"] .ch-body { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; }
+  [data-panel="quest-list"] .ch-cand[data-quality="magic"] .ch-name b { color: var(--d-q-magic); }
+  [data-panel="quest-list"] .ch-cand[data-quality="rare"] .ch-name b { color: var(--d-q-rare); }
+  [data-panel="quest-list"] .ch-cand[data-quality="set"] .ch-name b { color: var(--d-q-set); }
+  [data-panel="quest-list"] .ch-cand[data-quality="unique"] .ch-name b { color: var(--d-q-unique); }
+  [data-panel="quest-list"] .ch-warn { font-weight: 600; }
+  [data-panel="quest-list"] .ch-btn { min-block-size: 44px; padding: 0 var(--d-sp-3); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-1); background: var(--d-surface-2); color: var(--d-text); font: inherit; font-size: var(--d-fs-0); cursor: pointer; }
+  [data-panel="quest-list"] .ch-btn.ch-p { background: var(--d-accent); border-color: var(--d-accent); color: var(--d-on-accent); font-weight: 600; }
+  [data-panel="quest-list"] .ch-btn.ch-danger { background: var(--d-danger); border-color: var(--d-danger); color: var(--d-on-accent); font-weight: 600; }
+  [data-panel="quest-list"] .ch-btn[aria-pressed="true"] { background: var(--d-surface-3); font-weight: 650; text-decoration: underline; }
+  [data-panel="quest-list"] .ch-btn:disabled { opacity: .55; cursor: default; }
+  [data-panel="quest-list"] :is(.ch-btn, .ch-radio, summary):focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; }
 }

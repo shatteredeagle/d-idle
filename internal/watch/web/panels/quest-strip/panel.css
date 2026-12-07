@@ -31,4 +31,34 @@
   /* the phone's tab: the mode switch and the list are in the board below; the tile is a label, a line, a sentence and one button */
   [data-panel="quest-strip"]:is([data-cmode="phone"] *) :is(.qs-h, .qs-mode, .qs-side, .qs-all) { display: none; }
   [data-panel="quest-strip"] .qs-box[data-short="1"] .qs-h { display: none; }
+
+  /* the item choice (card choiceui): the card, the sheet and the confirm dialog; words carry every state, colour only helps */
+  [data-panel="quest-strip"] .ch-card { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--d-sp-2); align-items: center; padding: var(--d-sp-2); border-radius: var(--d-r-1); background: var(--d-state-bg-info); box-shadow: inset 3px 0 0 var(--d-accent); }
+  [data-panel="quest-strip"] .ch-ct { display: flex; flex-direction: column; min-inline-size: 0; }
+  [data-panel="quest-strip"] .ch-r { font-size: var(--d-fs-0); color: var(--d-text-2); }
+  [data-panel="quest-strip"] .ch-live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-panel="quest-strip"] :is(.ch-sheet, .ch-dialog) { display: flex; flex-direction: column; gap: var(--d-sp-2); color: var(--d-text); font-size: var(--d-fs-1); }
+  [data-panel="quest-strip"] .ch-top, [data-panel="quest-strip"] .ch-row { display: flex; gap: var(--d-sp-2); align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  [data-panel="quest-strip"] .ch-title { margin: 0; font-size: var(--d-fs-2, 1.1em); }
+  [data-panel="quest-strip"] .ch-line, [data-panel="quest-strip"] .ch-key, [data-panel="quest-strip"] .ch-note { margin: 0; }
+  [data-panel="quest-strip"] .ch-key, [data-panel="quest-strip"] .ch-where, [data-panel="quest-strip"] .ch-k, [data-panel="quest-strip"] .ch-stats, [data-panel="quest-strip"] .ch-hint { font-size: var(--d-fs-0); color: var(--d-text-2); }
+  [data-panel="quest-strip"] .ch-note { padding: var(--d-sp-2); border-radius: var(--d-r-1); background: var(--d-state-bg-info); box-shadow: inset 3px 0 0 var(--d-accent); }
+  [data-panel="quest-strip"] .ch-err { background: var(--d-state-bg-danger); box-shadow: inset 3px 0 0 var(--d-danger); }
+  [data-panel="quest-strip"] .ch-sort { display: flex; flex-wrap: wrap; gap: var(--d-sp-1); }
+  [data-panel="quest-strip"] .ch-list { display: flex; flex-direction: column; gap: var(--d-sp-2); }
+  [data-panel="quest-strip"] .ch-cand { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--d-sp-2); align-items: start; min-block-size: 44px; padding: var(--d-sp-2); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-1); background: var(--d-surface-1, var(--d-surface-2)); cursor: pointer; }
+  [data-panel="quest-strip"] .ch-cand:has(:checked) { border-color: var(--d-accent); border-width: 2px; background: var(--d-surface-3); }
+  [data-panel="quest-strip"] .ch-radio { inline-size: 24px; block-size: 24px; margin: 0; }
+  [data-panel="quest-strip"] .ch-body { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; overflow-wrap: anywhere; }
+  [data-panel="quest-strip"] .ch-cand[data-quality="magic"] .ch-name b { color: var(--d-q-magic); }
+  [data-panel="quest-strip"] .ch-cand[data-quality="rare"] .ch-name b { color: var(--d-q-rare); }
+  [data-panel="quest-strip"] .ch-cand[data-quality="set"] .ch-name b { color: var(--d-q-set); }
+  [data-panel="quest-strip"] .ch-cand[data-quality="unique"] .ch-name b { color: var(--d-q-unique); }
+  [data-panel="quest-strip"] .ch-warn { font-weight: 600; }
+  [data-panel="quest-strip"] .ch-btn { min-block-size: 44px; padding: 0 var(--d-sp-3); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-1); background: var(--d-surface-2); color: var(--d-text); font: inherit; font-size: var(--d-fs-0); cursor: pointer; }
+  [data-panel="quest-strip"] .ch-btn.ch-p { background: var(--d-accent); border-color: var(--d-accent); color: var(--d-on-accent); font-weight: 600; }
+  [data-panel="quest-strip"] .ch-btn.ch-danger { background: var(--d-danger); border-color: var(--d-danger); color: var(--d-on-accent); font-weight: 600; }
+  [data-panel="quest-strip"] .ch-btn[aria-pressed="true"] { background: var(--d-surface-3); font-weight: 650; text-decoration: underline; }
+  [data-panel="quest-strip"] .ch-btn:disabled { opacity: .55; cursor: default; }
+  [data-panel="quest-strip"] :is(.ch-btn, .ch-radio, summary):focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; }
 }

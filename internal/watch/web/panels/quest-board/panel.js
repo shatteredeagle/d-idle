@@ -5,7 +5,10 @@
 // shown with the reason the API gave. This file is the drawer panel `quest-board`; `quest-strip` and `quest-list` import it.
 // textContent only, no timers, no requests of their own (ctx.post, ctx.later).
 
+import { createChoiceUI, choiceFor, buttonOf, statusLine, titleOf, lineOf } from './choice.js';
+
 export const KNOB = 'quests.board';
+export { choiceFor, createChoiceUI };
 export const WORD = { safe: 'safe', risky: 'risky', too_hard: 'too hard' };
 export const MODES = [['train', 'Train'], ['idle', 'Idle'], ['farm', 'Farm']];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
@@ -161,6 +164,11 @@ export function stripModel(v, local = shared, now = Date.now()) {
     return { kind: 'countdown', label: 'Starting', quest: cd.quest, chunk: cd.chunk, head: cd.questTitle + ' starts by itself in ' + secondsText(cd.secondsLeft),
       sub: 'It is safe for your hero. Cancel to wait for your own tap', primary: btn('Cancel', 'cancel', cd), secondary: null };
   }
+  const ch = v.choice;
+  if (ch && !ch.deferred && ch.quest) { // an item pick waits for the player (imbue, sockets, personalize): never picked for them
+    return { kind: 'choosing', label: 'Waiting for you', quest: ch.quest, chunk: ch.chunk, head: titleOf(ch), sub: statusLine(ch) + '. ' + lineOf(ch),
+      primary: { label: 'Choose an item', verb: 'choose', quest: ch.quest, chunk: ch.chunk }, secondary: { label: 'Decide later', verb: 'skip', quest: ch.quest, chunk: ch.chunk }, choice: ch };
+  }
   const offers = v.offers || [];
   const ok = offers.filter((o) => o.startable);
   const best = ok.find((o) => o.readiness === 'safe') || ok[0];
@@ -277,7 +285,7 @@ export function boardModel(v, local = shared, now = Date.now()) {
       const w = wordOf(c.readiness || (o && o.readiness));
       const reason = (c.reason && c.reason.text) || (o && (o.sentence || ((o.reasons || [])[0] || {}).text)) || c.why || '';
       const lv = o && o.readiness !== 'safe' ? levelsText(o.levelsToGo) : '';
-      return { id: c.id, title: c.title, state: c.state, action: c.action || null, word: w, reason: lv || reason, minutes: o ? minutesText(o.minutes) : '', startable: !!(o && o.startable), why: o && !o.startable ? o.why : '', pays: o ? paysText(o.pays) : '', whyNot: whyNotText(c.whyNot) };
+      return { id: c.id, title: c.title, state: c.state, choice: choiceFor(v, q.id, c.id), action: c.action || null, word: w, reason: lv || reason, minutes: o ? minutesText(o.minutes) : '', startable: !!(o && o.startable), why: o && !o.startable ? o.why : '', pays: o ? paysText(o.pays) : '', whyNot: whyNotText(c.whyNot) };
     });
     const g = GROUP_OF(q.state);
     if (!acts.has(q.act)) acts.set(q.act, []);
@@ -306,6 +314,7 @@ export function mountBoard(root, ctx, tab) {
   let sig = '', stopArm = '', last = null;
   const local = shared;
   box.dataset.tab = tab ? '1' : '0';
+  const choiceUI = createChoiceUI(ctx, { redraw: () => redraw() });
 
   function btn(text, cls, k, fn, label) {
     const b = ctx.el('button', cls, text);
@@ -383,7 +392,7 @@ export function mountBoard(root, ctx, tab) {
     const li = ctx.el('li', 'qb-chunk');
     li.dataset.state = c.state;
     const label = multi ? 'Part ' + (idx + 1) + ': ' + c.title : c.title;
-    const stateWord = c.state === 'ready' || c.state === 'available' ? c.word : { locked: 'locked', done: 'done', skipped: 'skipped', accepted: 'started', in_progress: 'running', awaiting_handin: 'waiting for you', blocked: 'stuck' }[c.state] || c.state;
+    const stateWord = c.state === 'ready' || c.state === 'available' ? c.word : { locked: 'locked', done: 'done', skipped: 'skipped', accepted: 'started', in_progress: 'running', awaiting_handin: 'waiting for you', awaiting_choice: 'waiting for your choice', blocked: 'stuck' }[c.state] || c.state;
     const t = ctx.el('span', 'qb-t');
     t.append(ctx.el('b', '', label));
     li.title = label + (c.reason ? ' - ' + c.reason : '');
@@ -405,6 +414,11 @@ export function mountBoard(root, ctx, tab) {
       if (armed && a.risk) li.append(whyLine(b, a.risk)); // the confirm states the risk in words, next to the button
       if (a.disabled || (a.verb === 'start' && m.paused)) { b.disabled = true; li.append(whyLine(b, a.why || 'Paused: resume the bot first')); }
     } else if (!a && c.state === 'ready' && c.why) li.append(ctx.el('span', 'qb-r', c.why));
+    if (c.choice) { // the standing reminder of an item choice: it stays until the reward is used
+      li.append(ctx.el('span', 'qb-r', c.choice.deferred ? 'Reward unused, you can use it any time' : 'Waiting for your choice'));
+      const cb = btn(buttonOf(c.choice), 'qb-btn qb-p', 'choice-' + row.id, (x) => choiceUI.open(c.choice, x), buttonOf(c.choice) + ': ' + row.title);
+      li.append(cb);
+    }
     return li;
   }
 
@@ -448,6 +462,7 @@ export function mountBoard(root, ctx, tab) {
       }
       box.append(n);
     }
+    if (v.choice && !v.choice.deferred && !tab) box.append(choiceUI.card(v.choice)); // the Live card: above the list, never picked for the player
     const list = ctx.el('div', 'qb-list');
     list.setAttribute('data-scroll', '');
     for (const x of m.stopped) { // a quest stopped from the API in the last day
@@ -500,6 +515,7 @@ export function mountBoard(root, ctx, tab) {
     update(v) {
       const paid = settle(v, local);
       if (paid) ctx.toast('good', paid.text);
+      choiceUI.update(v);
       const s = JSON.stringify([v && Object.assign({}, v, { generated: 0 }), local.handing, local.error, stopArm]);
       if (s === sig) { ctx.state('ready'); return; }
       sig = s;

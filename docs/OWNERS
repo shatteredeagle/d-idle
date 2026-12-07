@@ -186,6 +186,8 @@ cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
 cmd/navinfer/main.go  credit-runner  navbot
+cmd/navledger/  credit-runner  navact25
+cmd/navtable/  credit-runner  navact25
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -253,6 +255,7 @@ docs/gear-score-equip.md  live-agent  slgearres
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stalls
+docs/nav-transitions.md  credit-runner  navact25
 docs/nav-transitions.md  credit-runner  navexec
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
@@ -469,6 +472,7 @@ internal/loot/poor_test.go  credit-runner  townbuyfloor
 internal/nav/  credit-runner  navexec
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
+internal/nav/corpusrun_test.go  credit-runner  navact25
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
@@ -480,6 +484,11 @@ internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
+internal/nav/testdata/  credit-runner  navact25
+internal/nav/transition.go  credit-runner  navact25
+internal/nav/transition_acts_test.go  credit-runner  navact25
+internal/nav/transition_test.go  credit-runner  navact25
+internal/nav/transitions/  credit-runner  navact25
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/power/  credit-runner  dlv-cleanup
