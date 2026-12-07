@@ -183,7 +183,6 @@
 | forkrebasefix | in-progress | - | `docs/process/fork-rebase-status-2026-12-06.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
-| parkletgo | in-progress | - | `internal/questboard/release.go`<br>`internal/questboard/release_test.go`<br>`internal/questboard/desk_release.go`<br>`internal/questboard/plan.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/desk.go`<br>`internal/scenario/taps.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/questauto.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questrelease.go`<br>`internal/bot/questboard.go`<br>`internal/bot/fix2_test.go`<br>`docs/questboard.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |

@@ -1,11 +1,13 @@
 ---
 id: TASK-4910
-title: 'parkletgo: the quest board releases a parked chunk after a short wait and moves on'
-status: In Progress
+title: >-
+  parkletgo: the quest board releases a parked chunk after a short wait and
+  moves on
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-06T23:30:00Z'
-updated_date: '2026-12-06T23:30:00Z'
+updated_date: '2026-12-07T03:57:00Z'
 labels:
   - bot
   - bug
