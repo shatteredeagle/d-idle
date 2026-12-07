@@ -45,7 +45,7 @@ func runCorpus(t *testing.T, seeds []*corpusSeed, list [][2]int, cross func(cont
 				continue
 			}
 			for _, e := range w.entries(s) {
-				if e.label == fmt.Sprintf("tile>%d", c[1]) || e.label == fmt.Sprintf("border>%d", c[1]) {
+				if b := fmt.Sprintf("border>%d", c[1]); e.label == fmt.Sprintf("tile>%d", c[1]) || e.label == b || strings.HasPrefix(e.label, b+"#") {
 					continue // standing at the gate itself: the crossing is the push alone, not a walk
 				}
 				jobs = append(jobs, job{s, c[0], c[1], e})

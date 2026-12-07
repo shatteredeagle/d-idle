@@ -239,6 +239,7 @@ func (n *Navigator) Cross(ctx context.Context, t Transition) (err error) {
 		return fmt.Errorf("%w: level %d from %d (nothing new since the last search)", ErrNoExit, levelNo, start)
 	}
 	fruitless, approached, obstacles := 0, 0, 0
+	detoured := false // one walk around through a neighbour per call (detourVia)
 	// an obstacle cleared is progress, not a failed attempt (a maze level shuts its stairs behind eight doors in a row); the
 	// obstacles are bounded on their own (exitMaxDoors) and by the call's deadline
 	cleared := func() bool {
@@ -282,6 +283,15 @@ func (n *Navigator) Cross(ctx context.Context, t Transition) (err error) {
 			if acted {
 				if cleared() {
 					attempt--
+				}
+				continue
+			}
+		}
+		if !ok && !detoured {
+			if nb, back, found := n.detourVia(o, t, n.obstacleGoals(o, levelNo), n.obstacleUnits(o, t)); found {
+				detoured = true
+				if err := n.walkAround(ctx, t, nb, back); err != nil {
+					return err
 				}
 				continue
 			}

@@ -132,6 +132,10 @@ func (n *Navigator) pickObstacle(o *obs, goals []obstacleGoal, units []obstacleU
 		// rule 3: standing at an unproven gate, a door that shuts the gate itself
 		best, bestD := obstacleUnit{}, gateDoorNear+1
 		for _, c := range units {
+			// used once already: the door was opened (or failed) and the push decides now, a second use would shut it again
+			if n.doorTried[d2map.Point{X: c.at.X, Y: c.at.Y}] > 0 {
+				continue
+			}
 			if d := dist(c.at, atGate.at); c.door && d < bestD {
 				best, bestD, found = c, d, true
 			}
@@ -179,6 +183,7 @@ func (n *Navigator) pickObstacle(o *obs, goals []obstacleGoal, units []obstacleU
 		pts = append(pts, input.Point{X: x, Y: y})
 	}
 	n.planMu.Unlock()
+	n.log.Debug("nav: obstacle plan", "cells", len(pts), "fok", fok)
 	for _, p := range pts {
 		if !o.lm.Grid.Known(p.X, p.Y) || o.lm.Grid.Walkable(p.X, p.Y) {
 			continue
@@ -192,6 +197,7 @@ func (n *Navigator) pickObstacle(o *obs, goals []obstacleGoal, units []obstacleU
 		if bestD <= float64(doorBox)*2 {
 			return best, true, false
 		}
+		n.log.Debug("nav: obstacle plan meets a wall", "at", p, "nearest", best.at, "d", bestD)
 		break // a wall cell no obstacle explains: the freed plan squeezed past a corner, use rule 4
 	}
 	// rule 4: the obstacle the hero's part touches that is nearest to the goal, nearer to it than the hero
@@ -233,6 +239,7 @@ func (n *Navigator) clearObstacle(ctx context.Context, o *obs, t Transition, atG
 	}
 	units := n.obstacleUnits(o, t)
 	u, found, reachable := n.pickObstacle(o, goals, units, atGate)
+	n.log.Debug("nav: obstacle handler", "to", t.To, "goals", len(goals), "units", len(units), "found", found, "reachable", reachable, "goal0", goals[0].at)
 	if !found {
 		if reachable {
 			return false, nil
@@ -260,4 +267,84 @@ func (n *Navigator) clearObstacle(ctx context.Context, o *obs, t Transition, atG
 	n.log.Info("nav: obstacle on the way to the gate: a breakable object", "to", t.To, "kind", t.Kind, "object", u.at, "class", u.class, "from", o.pos)
 	n.breakAt(ctx, o, blocker{at: u.at, class: u.class, id: u.id}, t.To)
 	return true, nil
+}
+
+// detourVia: the gate toward t.To lies in a part of this level that joins the hero's part only through a neighbour level
+// (no plan inside the level, not even through every obstacle). V offline (card navexec, recorded seeds): the Monastery
+// Gate's south rim east of the nook touches the Tamoe Highland and nothing else, so a hero that came in there from the
+// Highland had no gate to the Outer Cloister on its side ("no exit to that level", ledger rank 1, 26 to 27 from the
+// Highland). It returns the neighbour whose border the hero's part touches and whose border also touches the gate's part
+// (doors and breakables counted open), and the re-entry point on that border in the act-absolute frame.
+func (n *Navigator) detourVia(o *obs, t Transition, goals []obstacleGoal, units []obstacleUnit) (int, d2map.Point, bool) {
+	if len(goals) == 0 || o.lm == nil || o.lm.Grid == nil {
+		return 0, d2map.Point{}, false
+	}
+	tn := n.tune()
+	freed := o.lm.Grid.Clone()
+	for _, c := range units {
+		r := 1
+		if c.door {
+			r = doorBox
+		}
+		box := d2map.Rect{X: c.at.X - r, Y: c.at.Y - r, W: 2*r + 1, H: 2*r + 1}
+		freed.SetBlock(box, make([]uint16, box.W*box.H))
+	}
+	n.planMu.Lock()
+	defer n.planMu.Unlock()
+	ff := buildField(freed, o.lm.Rect, tn.WallClearance, tn.WallWeight)
+	sx, sy, ok := ff.nearestWalkable(o.pos.X, o.pos.Y, 8)
+	if !ok {
+		return 0, d2map.Point{}, false
+	}
+	here := floodHops(ff, sx, sy)
+	var there []int32
+	for _, g := range goals {
+		if gx, gy, ok := ff.nearestWalkable(g.at.X, g.at.Y, max(g.tol, 3)); ok {
+			if here[ff.idx(gx, gy)] >= 0 {
+				return 0, d2map.Point{}, false // joined inside the level: the obstacle rules decide
+			}
+			there = floodHops(ff, gx, gy)
+			break
+		}
+	}
+	if there == nil {
+		return 0, d2map.Point{}, false
+	}
+	in := func(hops []int32, c d2map.Point) bool {
+		x, y, ok := ff.nearestWalkable(c.X, c.Y, 1)
+		return ok && hops[ff.idx(x, y)] >= 0
+	}
+	for _, a := range o.lm.Adjacent {
+		if a.LevelNo == t.To || townLevels[a.LevelNo] {
+			continue
+		}
+		out, back := false, d2map.Point{}
+		bestD := math.MaxFloat64
+		for _, c := range o.lm.BorderCells(a.LevelNo) {
+			if !out && in(here, c) {
+				out = true
+			}
+			if in(there, c) {
+				if d := dist(input.Point{X: c.X, Y: c.Y}, goals[0].at); d < bestD {
+					back, bestD = c, d
+				}
+			}
+		}
+		if out && bestD < math.MaxFloat64 {
+			return a.LevelNo, d2map.Point{X: back.X + o.lm.Origin.X, Y: back.Y + o.lm.Origin.Y}, true
+		}
+	}
+	return 0, d2map.Point{}, false
+}
+
+// walkAround leaves for the neighbour nb and comes back through the border point back (act-absolute): the detour of
+// detourVia. It reports the error of either crossing.
+func (n *Navigator) walkAround(ctx context.Context, t Transition, nb int, back d2map.Point) error {
+	n.log.Info("nav: the gate's part of the level joins the hero's only through a neighbour, walking around through it", "to", t.To, "via", nb, "reenter", back)
+	if err := n.Cross(ctx, n.transition(t.From, nb)); err != nil {
+		return err
+	}
+	n.preferGate = &back
+	defer func() { n.preferGate = nil }()
+	return n.Cross(ctx, n.transition(nb, t.From))
 }

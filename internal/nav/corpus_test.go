@@ -588,32 +588,22 @@ func (w *corpusWorld) entries(s *corpusSeed) []corpusEntry {
 			out = append(out, corpusEntry{fmt.Sprintf("tile>%d", e.Dest), p})
 		}
 	}
-	byLevel := map[int][]d2map.Point{}
+	// one entry per contact segment toward each neighbour (the approach side: a hero from that neighbour lands on that
+	// segment), the middle of its open cells, three cells inside the level
+	seg := map[int]int{}
 	for _, a := range l.lm.Adjacent {
-		byLevel[a.LevelNo] = append(byLevel[a.LevelNo], l.lm.BorderCells(a.LevelNo)...)
-	}
-	var nbs []int
-	for no := range byLevel {
-		nbs = append(nbs, no)
-	}
-	sort.Ints(nbs)
-	for _, no := range nbs {
-		cells := byLevel[no]
-		if len(cells) == 0 {
-			continue
-		}
-		var sx, sy int
-		for _, c := range cells {
-			sx, sy = sx+c.X, sy+c.Y
-		}
-		mid := cells[0]
-		bd := math.MaxFloat64
-		for _, c := range cells {
-			if d := math.Hypot(float64(c.X*len(cells)-sx), float64(c.Y*len(cells)-sy)); d < bd {
-				mid, bd = c, d
+		var cells []d2map.Point
+		for y := a.Contact.Y; y < a.Contact.Bottom(); y++ {
+			for x := a.Contact.X; x < a.Contact.Right(); x++ {
+				if l.rect.Contains(x, y) && w.s.truth.Walkable(x, y) {
+					cells = append(cells, d2map.Point{X: x, Y: y})
+				}
 			}
 		}
-		// three cells inside the level from the strip, so the hero does not stand on the neighbour's edge
+		if len(cells) < 3 {
+			continue
+		}
+		mid := cells[len(cells)/2]
 		in := input.Point{X: mid.X, Y: mid.Y}
 		cx, cy := l.rect.X+l.rect.W/2, l.rect.Y+l.rect.H/2
 		for k := 0; k < 3; k++ {
@@ -628,20 +618,16 @@ func (w *corpusWorld) entries(s *corpusSeed) []corpusEntry {
 			}
 			in = input.Point{X: nx, Y: ny}
 		}
-		out = append(out, corpusEntry{fmt.Sprintf("border>%d", no), in})
+		label := fmt.Sprintf("border>%d", a.LevelNo)
+		if seg[a.LevelNo] > 0 {
+			label += fmt.Sprintf("#%d", seg[a.LevelNo]+1)
+		}
+		seg[a.LevelNo]++
+		out = append(out, corpusEntry{label, in})
 	}
 	return out
 }
 
-func sign(v int) int {
-	switch {
-	case v > 0:
-		return 1
-	case v < 0:
-		return -1
-	}
-	return 0
-}
 
 // corpusResult is one crossing attempt.
 type corpusResult struct {
