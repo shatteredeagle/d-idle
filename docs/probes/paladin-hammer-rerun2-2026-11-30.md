@@ -1,6 +1,6 @@
 # Paladin clone rerun 2, Hammerdin guide, 2026-11-30 (TASK-1409, card paladinhammer2)
 
-Author: Claude (agent paladinhammer2). > status: FINAL for seed 11, result RED. Follows [paladin-hammer-rerun-2026-11-30.md](paladin-hammer-rerun-2026-11-30.md) on branch agent/paladinhammer. Tags: V = verified (offline test or log), U = unverified.
+Author: Claude (agent paladinhammer2). > status: FINAL for seed 11, result RED. Follows `paladin-hammer-rerun-2026-11-30.md` (interim note, only on branch agent/paladinhammer, commit f0ab70b3a, never merged to main) on branch agent/paladinhammer. Tags: V = verified (offline test or log), U = unverified.
 
 ## What the first rerun got wrong, and the fix
 1. The row `loadout.paladin-example-clone` plays `paladin-normal30-v2`; nothing selected the opt-in build (V, its log). New row `loadout.paladin-hammerdin-clone` (same clone `pal-canary-clvl20`, seed 11 only) sets `trigger.build: paladin_hammerdin_guide` (V: `cmd/d2scenario` test `TestHammerdinCloneRowSelectsTheHammerTable`: the build file resolves, its first Blessed Hammer point after clvl 20 is at clvl 21, the row asserts the build line and a Blessed Hammer kill). `d2scenario validate` ok (305 scenarios); golden `setup-banked.tsv` regenerated.
