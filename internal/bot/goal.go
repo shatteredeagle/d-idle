@@ -1975,6 +1975,13 @@ func (r *Runner) lowLifeGate(ctx context.Context, snap *d2.Snapshot, c control) 
 		if l.trip != nil {
 			return false
 		}
+		// The healer holds the reward the player claims, so no heal trip can lift life (and life does not regenerate):
+		// the player's Hand in tap is the way out, its talk pays the reward and lifts the hold. Serve it here; this gate
+		// held every tick and the tap never reached boardStep (jobs 20261206-235208-415bd-0c750d and
+		// 20261207-001529-87ea4-d7b582: Cain report at life 64%, "healing did not help" for 30 virtual minutes).
+		if r.healHeld(p.Area) && r.boardServeHandIn(ctx, snap, c) {
+			return true
+		}
 		// the heal ran (or was impossible) and life is still low: do not walk out and chicken again
 		l.healFails++
 		if l.healFails >= healFailLimit {

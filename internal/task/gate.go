@@ -1,6 +1,7 @@
 package task
 
 import (
+	"context"
 	"fmt"
 
 	"d2lod-bot/internal/env"
@@ -293,7 +294,28 @@ func (g BossGate) choresStep(stepID string) Step {
 		}
 		return base(w)
 	}
+	if g.Antidotes > 0 {
+		// the shop buys antidotes only from the act gate's level minus 2 (bot antidotesWanted, clvl 16 for the Sorceress and the
+		// Paladin), while this gate opens at the boss floor (clvl 10 or 11): a hero tapped into Andariel at clvl 13 ran the
+		// chores, bought none and parked the quest after three tries (V lab run level.fresh-andariel-sorc-a seed 2711,
+		// 2026-12-07, card andykit). The step tells the shop what it is for.
+		do := s.Do
+		s.Do = func(ctx context.Context, x Actions) error { return do(WithAntidotes(ctx, g.Antidotes), x) }
+	}
 	return s
+}
+
+type antidotesKey struct{}
+
+// WithAntidotes marks a chores run as one a boss gate inserted for its antidotes: the town visit buys at least n.
+func WithAntidotes(ctx context.Context, n int) context.Context {
+	return context.WithValue(ctx, antidotesKey{}, n)
+}
+
+// AntidotesFor is the antidotes a gate's chores run asks for (0 = none).
+func AntidotesFor(ctx context.Context) int {
+	n, _ := ctx.Value(antidotesKey{}).(int)
+	return n
 }
 
 // isTown reports the five act towns (levels.txt ids, V: world.go constants).

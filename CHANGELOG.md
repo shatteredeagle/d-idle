@@ -8,6 +8,13 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level <!--sg:agent/andykit-->
+- healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold <!--sg:agent/healholdtap-->
+- Merge branch 'main' into beltslotlift <!--sg:agent/beltslotlift-->
+- sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23) <!--sg:agent/sevenfix-->
+- questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs) <!--sg:agent/questgatefix-->
+- Merge branch 'main' into questgates <!--sg:agent/questgates-->
+- slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains <!--sg:agent/slpaths-->
 - handintap: scenario tapper hands in again after a finished hand-in <!--sg:agent/handintap-->
 - Merge branch 'main' into parkletgo <!--sg:agent/parkletgo-->
 - parkedhead: card, TapRetryMin doc <!--sg:agent/parkedhead-->

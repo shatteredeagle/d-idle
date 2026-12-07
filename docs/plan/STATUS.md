@@ -249,14 +249,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb623faf2 12-07 03:05 `Merge agent/andykit: andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level` (andykit)
+- 27558967d 12-07 01:53 `Merge agent/healholdtap: healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold` (healholdtap)
+- 2fdf5744c 12-07 01:25 `Merge agent/beltslotlift: Merge branch 'main' into beltslotlift` (beltslotlift)
+- 02d44b621 12-07 01:22 `Merge branch 'main' into beltslotlift` (-)
+- ffc223b0f 12-07 01:18 `Merge agent/sevenfix: sevenfix: restore seven_tombs requires summoner (V lab 2026-11-23)` (sevenfix)
+- bbcf4dd79 12-07 01:03 `Merge agent/questgatefix: questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs)` (questgatefix)
+- 9a1cfddde 12-07 00:51 `Merge agent/questgates: Merge branch 'main' into questgates` (questgates)
+- 71b6dba26 12-07 00:48 `Merge branch 'main' into questgates` (-)
+- 09bcf6dce 12-07 00:43 `Merge agent/slpaths: slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains` (slpaths)
 - 453ed279d 12-06 23:56 `Merge agent/handintap: handintap: scenario tapper hands in again after a finished hand-in` (handintap)
-- 85c0b9ba5 12-06 22:39 `Merge agent/parkletgo: Merge branch 'main' into parkletgo` (parkletgo)
-- 42dd0a399 12-06 22:37 `Merge branch 'main' into parkletgo` (-)
-- e1314bed3 12-06 22:11 `Merge agent/parkedhead: parkedhead: card, TapRetryMin doc` (parkedhead)
-- 2f11a3d52 12-06 21:49 `Merge agent/forkrebasefix: forkrebasefix: fork rebase status 2026-12-06 (three failing fork tests: causes, fixes, private fork commit)` (forkrebasefix)
-- 210999a75 12-06 21:16 `Merge agent/issuefinal: Merge branch 'main' into issuefinal` (issuefinal)
-- b7c286878 12-06 21:15 `Merge branch 'main' into issuefinal` (-)
-- 3dfc7795f 12-06 21:10 `Merge agent/uidecisions: Merge branch 'main' into uidecisions` (uidecisions)
-- ff4a1d1d6 12-06 21:08 `Merge branch 'main' into uidecisions` (-)
-- 1e2c6007e 12-06 21:01 `Merge agent/repairauto: repairauto: leakcheck wording` (repairauto)
 <!-- statusgen:end -->

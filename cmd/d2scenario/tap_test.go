@@ -549,7 +549,7 @@ func TestTapperHandsInAgainAfterAFinishedHandIn(t *testing.T) {
 		tp := newTapper(srv.URL, srv.URL, "tok", quests, nil, io.Discard)
 		rows := `"quests":[{"id":"den_of_evil","chunks":[{"id":"clear_den","state":"done"}]},
 		 {"id":"search_for_cain","chunks":[{"id":"report","state":"awaiting_handin","action":{"verb":"handin","label":"Hand in"}}]}]`
-		for _, st := range []string{"done", "failed", "blocked"} {
+		for _, st := range []string{"done", "failed", "blocked", "confirming"} {
 			b.set(`{"awaiting":{"quest":"search_for_cain","chunk":"report","state":"awaiting_handin"},
 			 "handIn":{"quest":"den_of_evil","chunk":"clear_den","state":"` + st + `"},` + rows + `}`)
 			if tap, _, _ := tp.Step(ctx); tap != "handin report" {
@@ -557,7 +557,7 @@ func TestTapperHandsInAgainAfterAFinishedHandIn(t *testing.T) {
 			}
 			tp.handing = ""
 		}
-		for _, st := range []string{"running", "confirming"} {
+		for _, st := range []string{"running"} {
 			b.set(`{"awaiting":{"quest":"search_for_cain","chunk":"report","state":"awaiting_handin"},
 			 "handIn":{"quest":"den_of_evil","chunk":"clear_den","state":"` + st + `"},` + rows + `}`)
 			if tap, _, _ := tp.Step(ctx); tap != "" {
@@ -567,17 +567,34 @@ func TestTapperHandsInAgainAfterAFinishedHandIn(t *testing.T) {
 	}
 }
 
+// Jobs 20261206-235208-415bd-0c750d and 20261207-001529-87ea4-d7b582 (Paladin arm A, seeds 2600 and 2601): the Cain read
+// hand-in ended "confirming" (dialogue over, evidence pending) and the board kept it; the report chunk then RAN awaiting its
+// tap, and with a run in the view the tapper pressed nothing for 30 virtual minutes.
+func TestTapperHandsInTheRunningReportAfterAConfirmingHandIn(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, io.Discard)
+	b.set(`{"running":{"quest":"search_for_cain","chunk":"report","state":"running"},
+	 "handIn":{"quest":"search_for_cain","chunk":"read","state":"confirming"},
+	 "quests":[{"id":"search_for_cain","chunks":[{"id":"read","state":"done"},
+	  {"id":"report","state":"awaiting_handin","action":{"verb":"handin","label":"Hand in"}}]}]}`)
+	if tap, _, _ := tp.Step(context.Background()); tap != "handin report" {
+		t.Fatalf("tap %q, want handin report", tap)
+	}
+}
+
 // The scripted-taps engine had the same hold as the HTTP tapper: a finished hand-in kept in the view blocked the next one.
 func TestTapEngineHandsInAgainAfterAFinishedHandIn(t *testing.T) {
 	press := func(string, string, string) {}
-	for i, st := range []string{"done", "failed", "blocked", "running", "confirming"} {
+	for i, st := range []string{"done", "failed", "blocked", "confirming", "running"} {
 		e := scenario.NewTapEngine(scenario.TapScript{Quest: "*", EveryS: 10})
 		v := boardWith("search_for_cain", "report", "handin")
 		v.Quests[0].Chunks[0].State = "awaiting_handin"
 		v.Awaiting = &questboard.RunView{Quest: "search_for_cain", Chunk: "report"}
 		v.HandIn = &questboard.HandInView{Quest: "den_of_evil", Chunk: "clear_den", State: st}
 		want := "handin report"
-		if i >= 3 {
+		if i >= 4 {
 			want = "" // a dialogue is still on
 		}
 		if got := e.Poll(v, 10, press); got != want {

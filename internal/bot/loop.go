@@ -1104,6 +1104,15 @@ func (r *Runner) antidotesWanted() int {
 	if s.Player.Difficulty != d2.Normal || s.Player.Level < r.andarielKitFrom(s.Player.Class)-2 || r.killedBoss(task.BossAndy) {
 		return 0
 	}
+	return r.antidoteStock()
+}
+
+// antidoteStock is the antidotes a Normal hero carries to Andariel, whatever its level (antidotesWanted adds the level rule).
+func (r *Runner) antidoteStock() int {
+	s := r.latest()
+	if s == nil || s.Player == nil {
+		return 0
+	}
 	// the encounter row of the boss carries the community count (card bosscure); no enabled row keeps the old two
 	h := boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class)}
 	if r.e.Tune.Boss.MercShare != 0 {

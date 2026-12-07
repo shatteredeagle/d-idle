@@ -208,7 +208,7 @@ func TestGoldenBirdIsSupported(t *testing.T) {
 // Terror's End: the seals are unsupported on their own and never block Diablo (V); leaving mid-seals may reset (U).
 func TestTerrorsEndSealsDoNotBlockDiablo(t *testing.T) {
 	b := mustBoard(t)
-	in := Input{Facts: facts{0: {"izual": done(TierSave)}}, Ready: readinessFor(t, b, "Sorceress", 40)}
+	in := Input{Facts: facts{0: {"guardian": done(TierSave)}}, Ready: readinessFor(t, b, "Sorceress", 40)}
 	v := view(t, b, in)[third]
 	if c := chunk(v, "seals"); c.State != Available || !strings.Contains(c.Why, "not supported yet") {
 		t.Fatalf("seals = %s %q", c.State, c.Why)
