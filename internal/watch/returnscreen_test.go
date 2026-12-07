@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/questboard"
 )
 
 var updateReturn = os.Getenv("UPDATE_RETURN") != ""
@@ -430,5 +431,53 @@ func TestReturnPageHasNoWorkshopText(t *testing.T) {
 	d := BuildReturn(input(t, "Sorceress", ""))
 	if len(d.Gaps) == 0 {
 		t.Error("the JSON keeps the gaps for developers")
+	}
+}
+
+// The summary (card uiret2): the at-a-glance row, what the hero did about a death, the waiting list in words, no question text, and the same
+// for two builds.
+func TestReturnSummaryAndWaiting(t *testing.T) {
+	for _, c := range []struct{ class, events string }{{"Sorceress", evSorc}, {"Paladin", evPala}} {
+		in := input(t, c.class, c.events)
+		in.Waiting = []WaitingItem{{Kind: "choice", Text: "Charsi waits for you to pick the item she imbues for Imbue.", Link: "Open the choice card", Mount: ChoiceMount},
+			{Kind: "handin", Text: "The hand-in did not go through.", Buttons: []SectionButton{{Label: "Hand in", Row: "q", Option: "c", Act: "handin"}}}}
+		d := BuildReturn(in)
+		if len(d.Stats) != 7 || d.Stats[0].Label != "Time away" {
+			t.Fatalf("%s: stats %+v", c.class, d.Stats)
+		}
+		page := string(RenderReturn(d, false))
+		for _, want := range []string{`data-part="glance"`, `data-part="waiting"`, `data-mount="choice"`, `data-act="handin"`, "Time away", "Town trips", "Items kept"} {
+			if !strings.Contains(page, want) {
+				t.Errorf("%s: page lacks %q", c.class, want)
+			}
+		}
+		for _, s := range d.Decided {
+			if strings.Contains(page, s.Question) {
+				t.Errorf("%s: the page prints the question %q", c.class, s.Question)
+			}
+		}
+	}
+	d := BuildReturn(input(t, "Sorceress", evSorc))
+	if len(d.DeathNotes) != 1 || !strings.Contains(d.DeathNotes[0], "Then I got back up") {
+		t.Errorf("death notes %v", d.DeathNotes)
+	}
+	if st := d.Stats; st[4].Value != "1" && st[4].Value != "2" {
+		t.Errorf("town trips %v", st[4])
+	}
+}
+
+func TestWaitingFromBoard(t *testing.T) {
+	v := questboard.View{Choice: &questboard.ChoiceView{Quest: "q", QuestTitle: "Imbue", Service: "imbue", NPC: "Charsi"}}
+	w := WaitingFromBoard(v)
+	if len(w) != 1 || w[0].Mount != ChoiceMount || strings.Contains(w[0].Text, "?") {
+		t.Fatalf("%+v", w)
+	}
+	v.Choice.Deferred = true
+	if len(WaitingFromBoard(v)) != 0 {
+		t.Error("a deferred choice is the player's own later")
+	}
+	v.HandIn = &questboard.HandInView{Quest: "den_of_evil", Chunk: "c1", State: "failed"}
+	if w := WaitingFromBoard(v); len(w) != 1 || w[0].Buttons[0].Row != "den_of_evil" {
+		t.Fatalf("%+v", w)
 	}
 }

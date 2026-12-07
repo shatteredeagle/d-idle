@@ -216,6 +216,11 @@ func TestGlancePanelDOMGoldens(t *testing.T) {
 	runNode(t, "testdata/glance_dom.js", "web/panels")
 }
 
+// The counters panel's words: Now line, Why feed, counter row (card uilive2).
+func TestCountersPanelRules(t *testing.T) {
+	runNode(t, "testdata/counters_panel.js", "web/panels")
+}
+
 // The band panels keep the page rules: no timers, requests or queries of their own, text through textContent, no style
 // writes, and the free-grid layouts never mount them.
 func TestGlancePanelsFollowTheContract(t *testing.T) {

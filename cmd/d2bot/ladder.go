@@ -319,6 +319,12 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		hub.SetExplainSource(explainNow)
 		hub.SetExploredSource(l.explored)
 		hub.SetFarmResetSource(l.farmReset)
+		hub.SetPlanSource(func() string {
+			if l.points == nil {
+				return ""
+			}
+			return l.points.ActiveTable()
+		})
 		if l.knobs != nil && l.knobValue != nil {
 			rig.Fun.ZoneClear = &watch.ZoneClear{Value: l.knobValue, Set: l.knobs}
 		}

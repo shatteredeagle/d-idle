@@ -27,7 +27,7 @@ import (
 const policySchema = "watch.policy/1"
 
 // PolicyRoutes are the GET routes of PolicyHandler (viewer); PolicyPostRoute is the POST route (answer listener).
-var PolicyRoutes = []string{"/watch/policy", "/api/policy", "/watch/policy.js"}
+var PolicyRoutes = []string{"/watch/policy", "/api/policy", "/watch/policy.js", "/watch/policy.css"}
 
 const PolicyPostRoute = "/api/policy"
 
@@ -68,6 +68,7 @@ type PolicySheet struct {
 
 	// starts gives the option ids a class starts on (plandata.Chores); nil reads the embedded table.
 	starts func(class string) (map[string]string, error)
+	plan   func(class string) *PolicyPlan
 
 	mu      sync.Mutex
 	changes []PolicyChange
@@ -467,6 +468,20 @@ func (p *PolicySheet) count(row *decide.PolicyRow, from, to float64) []CounterVa
 	return out
 }
 
+// pageEffect is the effect line of the page: the counters that are reported, in plain words, no guess marks.
+func pageEffect(cs []CounterValue) string {
+	var parts []string
+	for _, c := range cs {
+		if c.Reported {
+			parts = append(parts, fmt.Sprintf("%s %d", strings.ToLower(c.Label), c.N))
+		}
+	}
+	if len(parts) == 0 {
+		return "nothing to compare yet"
+	}
+	return strings.Join(parts, ", ")
+}
+
 func counterText(cs []CounterValue) string {
 	parts := make([]string, len(cs))
 	for i, c := range cs {
@@ -532,8 +547,17 @@ type PolicyOptionView struct {
 var policyVisibleJSON []byte
 
 type visibleRow struct {
-	ID      string   `json:"id"`
-	Options []string `json:"options"`
+	ID      string                `json:"id"`
+	Title   string                `json:"title"`
+	Line    string                `json:"line"`
+	Options []string              `json:"options"`
+	Text    map[string]visibleOpt `json:"text"`
+}
+
+// visibleOpt is the player-facing words of one option: a short label and one line.
+type visibleOpt struct {
+	Label string `json:"label"`
+	Says  string `json:"says"`
 }
 
 // policyVisible is the launch sheet: the visible rows in order, then the risk dial (card sheettrim).
@@ -583,7 +607,49 @@ type PolicyView struct {
 	Class  string          `json:"class"`
 	Now    float64         `json:"now"`
 	Rows   []PolicyRowView `json:"rows"`
-	Legend string          `json:"legend"`
+	Legend string          `json:"legend,omitempty"`
+	// Plan is the hero's plan card (name, play style, proof line); absent when the class has no plan in the catalogue.
+	Plan *PolicyPlan `json:"plan,omitempty"`
+}
+
+// PolicyPlan is the plan card on top of the page (ADR 0034, docs/design/ui-inspiration-decisions-2026-12-06.md item 5):
+// the name, one line of play style in neutral words and how far the plan is proven. No ratings, no comparisons.
+type PolicyPlan struct {
+	Name  string `json:"name"`
+	Style string `json:"style"`
+	Proof string `json:"proof"`
+}
+
+// SetPlan sets where the plan card comes from; nil reads the class's default build from the catalogue.
+func (p *PolicySheet) SetPlan(f func(class string) *PolicyPlan) { p.plan = f }
+
+func (p *PolicySheet) planFor(class string) *PolicyPlan {
+	if p.plan != nil {
+		return p.plan(class)
+	}
+	return catalogPlan(class)
+}
+
+// catalogPlan is the first build of the class in the catalogue. Its proof line says "estimate" until a rating of it is
+// measured (rating source other than "estimate").
+func catalogPlan(class string) *PolicyPlan {
+	doc, err := plandata.Catalog()
+	if err != nil {
+		return nil
+	}
+	bs, err := doc.ForClass(class)
+	if err != nil || len(bs) == 0 {
+		return nil
+	}
+	b := bs[0]
+	proof := "Proof: written for this class, not yet measured on a played hero."
+	for _, r := range b.Ratings {
+		if r.Source != "" && r.Source != "estimate" {
+			proof = "Proof: measured on played heroes."
+			break
+		}
+	}
+	return &PolicyPlan{Name: b.Name, Style: b.Identity, Proof: proof}
 }
 
 const policyLegend = "(U) marks a counter whose link to the setting is a guess, not a measurement. 'Not reported' means no event carries it yet."
@@ -595,7 +661,7 @@ func (p *PolicySheet) View() (PolicyView, error) {
 		return PolicyView{}, err
 	}
 	now := p.now()
-	v := PolicyView{Schema: policySchema, Class: class, Now: now, Rows: []PolicyRowView{}, Legend: policyLegend}
+	v := PolicyView{Schema: policySchema, Class: class, Now: now, Rows: []PolicyRowView{}, Plan: p.planFor(class)}
 	byRow := map[string]*decide.PolicyRow{}
 	for _, r := range rows {
 		byRow[r.ID] = r
@@ -606,12 +672,23 @@ func (p *PolicySheet) View() (PolicyView, error) {
 			continue
 		}
 		cur := p.current(r)
-		rv := PolicyRowView{Dial: vi == len(policyVisible)-1, ID: r.ID, Label: r.Label, Help: r.Help, Current: cur, Default: r.Default, Changed: cur != r.Default, Options: []PolicyOptionView{}}
+		label, help := r.Label, r.Help
+		if vr.Title != "" {
+			label = vr.Title
+		}
+		if vr.Line != "" {
+			help = vr.Line
+		}
+		rv := PolicyRowView{Dial: vi == len(policyVisible)-1, ID: r.ID, Label: label, Help: help, Current: cur, Default: r.Default, Changed: cur != r.Default, Options: []PolicyOptionView{}}
 		for _, o := range r.Options {
 			if (o.Hidden || !containsStr(vr.Options, o.ID)) && o.ID != cur {
 				continue
 			}
-			ov := PolicyOptionView{ID: o.ID, Label: o.Label, Current: o.ID == cur, Default: o.ID == r.Default, Suboptimal: o.Suboptimal,
+			olabel, osays := o.Label, o.Says
+			if t, ok := vr.Text[o.ID]; ok {
+				olabel, osays = t.Label, t.Says
+			}
+			ov := PolicyOptionView{ID: o.ID, Label: olabel, Current: o.ID == cur, Default: o.ID == r.Default, Suboptimal: o.Suboptimal,
 				Risk: o.Risk, Applies: o.Applies, Note: o.Note}
 			for _, ru := range o.Rules {
 				ov.Rules = append(ov.Rules, p.store.PlainRule(ru))
@@ -620,7 +697,7 @@ func (p *PolicySheet) View() (PolicyView, error) {
 			if kerr != nil {
 				return PolicyView{}, kerr
 			}
-			ov.Says = o.Says
+			ov.Says = osays
 			if lk, price, teaser := p.locked(&o); lk {
 				ov.Locked, ov.Unlock, ov.Price, ov.Teaser = true, o.Unlock, price, teaser
 			}
@@ -634,9 +711,8 @@ func (p *PolicySheet) View() (PolicyView, error) {
 		}
 		switch ch := p.lastChange(r.ID); {
 		case ch != nil:
-			opt, _ := r.Option(ch.To)
 			ev := &PolicyEffectView{Since: ch.T, Option: ch.To, Counters: p.count(r, ch.T, now)}
-			ev.Text = fmt.Sprintf("Since you changed this to \"%s\" (%s ago): %s.", opt.Label, fmtDur(now-ch.T), counterText(ev.Counters))
+			ev.Text = fmt.Sprintf("Since the change (%s ago): %s.", fmtDur(now-ch.T), pageEffect(ev.Counters))
 			rv.Effect = ev
 		case rv.Changed:
 			rv.EffectNote = "Set before this run: there are no events to compare yet."
@@ -740,6 +816,10 @@ func (p *PolicySheet) PolicyHandler() http.Handler {
 	m.HandleFunc("/watch/policy.js", func(w http.ResponseWriter, r *http.Request) {
 		hdr(w, "text/javascript; charset=utf-8")
 		io.WriteString(w, policyJS)
+	})
+	m.HandleFunc("/watch/policy.css", func(w http.ResponseWriter, r *http.Request) {
+		hdr(w, "text/css; charset=utf-8")
+		io.WriteString(w, policyCSS)
 	})
 	return readOnly(m)
 }
@@ -850,28 +930,40 @@ func (p *PolicySheet) PolicyAnswerHandler(o AnswerOptions) http.Handler {
 // ---- page ------------------------------------------------------------------------------------------------------------
 
 var policyTmpl = template.Must(template.New("policy").Parse(`<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>d.idle - policy sheet</title>
+<html lang="en"><head><meta charset="utf-8"><title>d.idle - plan and chores</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css"><link rel="stylesheet" href="/watch/policy.css">
 </head><body>
 <main class="ret" id="policy">
-<section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Policy sheet ({{.Class}})</h1>
-<p>How the hero handles its chores. Set it once, change it any time. Poor choices are allowed: try them and read what they cost.</p>
-<p class="d-hint">{{.Legend}}</p></section>
-{{range .Rows}}<section class="d-card" data-row="{{.ID}}" aria-labelledby="row-{{.ID}}"><h2 id="row-{{.ID}}">{{.Label}}{{if .Dial}} <span class="d-badge">risk dial</span>{{end}}</h2><p>{{.Help}}</p>
-<div class="opts">{{$row := .ID}}{{range .Options}}<div class="opt{{if .Current}} cur{{end}}">
-{{if .Locked}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" disabled aria-disabled="true">{{.Label}}</button> <span class="d-badge">locked</span> <span class="d-hint">{{.Teaser}}{{if .Price}} Costs {{.Price}} tally.{{end}}</span> <button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="buy" data-unlock="{{.Unlock}}">Unlock{{if .Price}} ({{.Price}} tally){{end}}</button>{{else}}<button type="button" class="btn small{{if .Current}} primary{{end}}" data-act="policy" data-row="{{$row}}" data-option="{{.ID}}" {{if .Current}}aria-pressed="true"{{else}}aria-pressed="false"{{end}}>{{.Label}}</button>{{end}}
-{{if .Says}}<span class="d-hint">{{.Says}}</span>{{end}}{{if .Default}}<span class="d-badge">default</span>{{end}}{{if .Suboptimal}}<span class="d-badge">your call</span> <span class="d-hint">{{.Risk}}</span>{{end}}
-{{if .Applies}}<span class="d-badge">{{if eq .Applies "record"}}not wired yet{{else}}partly wired{{end}}</span> <span class="d-hint">{{.Note}}</span>{{end}}
-</div>{{end}}</div>
+<section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Plan and chores</h1>
+{{with .Plan}}<p class="plan"><strong>{{.Name}}</strong> <span class="d-hint">{{.Style}}</span></p><p class="d-hint">{{.Proof}}</p>{{end}}
+</section>
+{{range .Rows}}<section class="d-card" data-row="{{.ID}}" aria-labelledby="row-{{.ID}}"><h2 id="row-{{.ID}}">{{.Label}} <span class="d-hint">{{.Help}}</span></h2>
+<div class="seg" role="group" aria-labelledby="row-{{.ID}}">{{$row := .ID}}{{range .Options}}{{if .Locked}}<button type="button" class="pbtn" disabled aria-disabled="true">{{.Label}}</button>{{else}}<button type="button" class="pbtn{{if .Current}} on{{end}}" data-act="policy" data-row="{{$row}}" data-option="{{.ID}}" aria-pressed="{{if .Current}}true{{else}}false{{end}}">{{.Label}}</button>{{end}}{{end}}</div>
+{{range .Options}}{{if .Current}}{{if .Says}}<p class="says">{{.Says}}</p>{{end}}{{if .Suboptimal}}{{if .Risk}}<p class="d-hint">{{.Risk}}</p>{{end}}{{end}}{{end}}{{if .Locked}}<p class="lock"><span class="d-hint">Locked: {{.Label}}. {{.Teaser}}{{if .Price}} Costs {{.Price}} tally.{{end}}</span> <button type="button" class="pbtn" data-act="buy" data-unlock="{{.Unlock}}">Unlock{{if .Price}} ({{.Price}} tally){{end}}</button></p>{{end}}{{end}}
 <div class="preview" data-preview="{{.ID}}" hidden></div>
-{{if .Effect}}<p class="effect">{{.Effect.Text}}</p>{{else}}<p class="d-hint">{{.EffectNote}}</p>{{end}}
+{{if .Effect}}<p class="effect">{{.Effect.Text}}</p>{{end}}
 </section>{{end}}
 </main>
 <p id="msg" class="d-hint" role="status"></p>
 <script src="/watch/policy.js"></script>
 <script src="/watch/nav.js"></script>
 </body></html>`))
+
+// policyCSS is the page's own styling: segmented choices at least 44 px high, wrapping on a phone.
+const policyCSS = `.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pbtn{min-height:44px;min-width:44px;flex:1 1 auto;padding:0 var(--d-sp-3,12px);border:1px solid var(--d-line-strong,#888);border-radius:var(--d-r-2,8px);background:var(--surface2,transparent);color:inherit;font:inherit;cursor:pointer}
+.pbtn.on{background:var(--accent,#4a7);border-color:var(--accent,#4a7);color:var(--on-accent,#fff);font-weight:650}
+.pbtn:disabled{opacity:.55;cursor:default}
+.pbtn.save{background:var(--accent,#4a7);color:var(--on-accent,#fff)}
+.says,.effect{margin:var(--d-sp-1,4px) 0}
+.lock{display:flex;align-items:center;gap:var(--d-sp-2,8px);flex-wrap:wrap}
+#policy .d-card{padding:var(--d-sp-2,8px) var(--d-sp-3,12px);margin-bottom:6px}
+#policy h1,#policy h2,#policy p{margin:0}
+#policy h2{font-size:1rem}
+#policy .plan{margin-top:4px}
+.d-hint{font-weight:400}
+`
 
 // RenderPolicy is the sheet as server-rendered HTML.
 func RenderPolicy(v PolicyView) []byte {
@@ -896,20 +988,19 @@ function save(row,option){post('/api/policy',{row:row,option:option}).then(funct
  say(j.ok?(j.changed?'Changed':'Already set'):(j.error||'failed'));if(j.ok&&j.changed)setTimeout(function(){location.reload();},500);})
  .catch(function(){say('d.idle did not answer. Reload the page and try again.');});}
 function render(row,option,label,j){var b=box(row);b.textContent='';b.hidden=false;
- b.appendChild(el('h3','','Preview: '+label));
+ b.appendChild(el('h3','','Change to: '+label));
  if(!j||j.error){b.appendChild(el('p','d-hint',(j&&j.error)||'The preview is not available.'));}
  else if(!j.supported){b.appendChild(el('p','d-hint',j.reason));}
  else{
   if(j.reason)b.appendChild(el('p','d-hint',j.reason));
-  (j.lines||[]).forEach(function(l){var p=el('p','effect',l.text);
-   p.appendChild(el('span','d-hint',' ('+l.basis+'; confidence '+l.confidence+')'));b.appendChild(p);});
+  (j.lines||[]).forEach(function(l){b.appendChild(el('p','effect',l.text));});
   if(j.filteredTotal>0){b.appendChild(el('p','d-hint','Filtered out ('+j.filteredTotal+'), shown here and not lost:'));
    var ul=el('ul','');(j.filtered||[]).forEach(function(f){ul.appendChild(el('li','',f.item+' ('+f.quality+'): '+f.why));});
    if(j.filteredTotal>(j.filtered||[]).length)ul.appendChild(el('li','','and '+(j.filteredTotal-j.filtered.length)+' more'));b.appendChild(ul);}
   (j.notes||[]).forEach(function(n){b.appendChild(el('p','d-hint',n));});
  }
- var sv=el('button','d-btn','Save');sv.type='button';sv.dataset.size='sm';sv.dataset.variant='primary';sv.onclick=function(){save(row,option);};
- var cn=el('button','d-btn','Cancel');cn.type='button';cn.dataset.size='sm';cn.dataset.variant='ghost';cn.onclick=function(){close(row);say('');};
+ var sv=el('button','pbtn save','Save');sv.type='button';sv.onclick=function(){save(row,option);};
+ var cn=el('button','pbtn','Cancel');cn.type='button';cn.onclick=function(){close(row);say('');};
  b.appendChild(sv);b.appendChild(cn);}
 document.addEventListener('click',function(e){var u=e.target.closest('button[data-act="buy"]');
  if(u&&!u.disabled){u.disabled=true;post('/api/unlocks/buy',{id:u.dataset.unlock}).then(function(j){

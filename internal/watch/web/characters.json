@@ -115,5 +115,56 @@
     "token": "You are not signed in for changes. Open the page from the watch screen.",
     "method": "The request was not understood.",
     "content-type": "The request was not understood."
-  }
+  },
+  "setupTitle": "New hero",
+  "setupStep": "Step {n} of {total}: {what}",
+  "setupLeave": "Back to heroes",
+  "back": "Back",
+  "next": "Next",
+  "steps": {
+    "game": {
+      "title": "The game check",
+      "short": "the game"
+    },
+    "name": {
+      "title": "Name your hero",
+      "short": "name",
+      "intro": "The name shows on the heroes list and in the game."
+    },
+    "class": {
+      "title": "Pick a class",
+      "short": "class"
+    },
+    "plan": {
+      "title": "Pick a plan",
+      "short": "plan",
+      "intro": "A plan decides where the hero puts its skill points. A card says only how much of it we have tested."
+    },
+    "mode": {
+      "title": "Softcore or hardcore",
+      "short": "mode"
+    }
+  },
+  "gameOk": "The game is ready and the heroes list works. You can go on.",
+  "gameOff": "The app is running, but it cannot change heroes right now. Close the app completely, open it again and come back here.",
+  "gameNoSave": "The game has not saved anything yet, so it has no hero folder. Start the game once, let it run for a minute, then check again.",
+  "gameNoAnswer": "The app did not answer. Check that it is still running, then check again.",
+  "gameBusy": "The game is changing heroes right now. Wait until it finishes, then check again.",
+  "gameAgain": "Check again",
+  "planTested": "Tested: every skill in this plan has been played in our tests.",
+  "planNewer": "Newer: part of this plan is not tested yet. The hero keeps those points for you to spend.",
+  "planOwn": "My own points",
+  "planOwnSub": "You spend the skill points by hand on the Skills page.",
+  "planNone": "Plans for {class} show here once that class is playing. You can pick one then on the Skills page.",
+  "planLabel": "Plan",
+  "softcore": "Softcore",
+  "softcoreSub": "If the hero dies, it comes back and plays on.",
+  "hardcoreName": "Hardcore",
+  "hardcoreSub": "If the hero dies, it is finished for good and is listed in the Hall.",
+  "modeSame": "The hero plays the same in both. Only what follows a death is different.",
+  "startNote": "Starting leaves the current game and begins {name} at level 1. The hero you play now is saved first.",
+  "startGo": "Start {name}",
+  "startBlank": "Start",
+  "planSet": "{plan} is now the plan for {name}.",
+  "planNotSet": "{name} started, but the plan could not be set ({why}). Pick it on the Skills page."
 }

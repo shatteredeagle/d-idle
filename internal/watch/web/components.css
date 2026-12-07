@@ -115,7 +115,7 @@
   .d-btn[data-variant="primary"] { background: var(--d-accent); border-color: var(--d-accent); color: var(--d-on-accent); font-weight: 650; }
   .d-btn[data-variant="ghost"] { background: transparent; }
   .d-btn[data-variant="danger"] { color: var(--d-bad); }
-  .d-btn[data-size="sm"] { min-block-size: 32px; min-inline-size: 32px; padding: 2px var(--d-sp-2); font-size: var(--d-fs-1); align-items: center; }
+  .d-btn[data-size="sm"] { min-block-size: 44px; min-inline-size: 44px; padding: 2px var(--d-sp-2); font-size: var(--d-fs-1); align-items: center; }
   .d-btn:disabled { opacity: .5; cursor: not-allowed; }
   /* the one busy button (toast.js dBusy): pressed state at once, spinner while the request runs, then a mark for done or failed */
   [data-busy] { position: relative; }
@@ -248,8 +248,8 @@
      panel and the drawers (shell.css cannot say it: this layer comes after the shell's) */
   .d-tabbar > .d-btn[aria-selected="true"] { background: var(--d-accent); border-color: var(--d-accent); color: var(--d-on-accent); font-weight: 650; }
   .d-mapswitch > .d-btn { min-block-size: 28px; padding-block: 0; }
-  .d-main[data-cmode="phone"] :is(.d-tabbar, .d-mapswitch) > .d-btn, .d-main[data-cmode="phone"] [data-cockpit-panel] .d-btn[data-size="sm"], .d-drawer .d-btn { min-block-size: 38px; }
-  .d-drawer [data-panel="log"] .row { min-block-size: 38px; }
+  .d-main[data-cmode="phone"] :is(.d-tabbar, .d-mapswitch) > .d-btn, .d-main[data-cmode="phone"] [data-cockpit-panel] .d-btn[data-size="sm"], .d-drawer .d-btn { min-block-size: 44px; }
+  .d-drawer [data-panel="log"] .row { min-block-size: 44px; }
 }
 
 @layer components {
