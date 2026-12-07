@@ -257,14 +257,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 781cdf1f4 12-07 16:53 `Merge agent/decisions1207: Merge branch 'main' into decisions1207` (decisions1207)
 - 5841b33e5 12-07 16:53 `Merge agent/uiaudit: Merge branch 'main' into uiaudit` (uiaudit)
 - 5aca618d0 12-07 16:53 `Merge agent/cruftA: Merge branch 'main' into cruftA` (cruftA)
+- 08d69dc12 12-07 16:47 `Merge branch 'main' into decisions1207` (-)
 - b86f6c80c 12-07 16:47 `Merge branch 'main' into uiaudit` (-)
 - 417b32aef 12-07 16:47 `Merge branch 'main' into cruftA` (-)
 - 18949d0ef 12-07 16:36 `Merge agent/navcorpus: Merge branch 'main' into navcorpus` (navcorpus)
 - 504238399 12-07 16:34 `Merge branch 'main' into navcorpus` (-)
 - 84577c54b 12-07 16:31 `Merge agent/deathprior: Merge branch 'main' into deathprior` (deathprior)
 - 918b809f4 12-07 16:31 `Merge agent/hcmodevars: Merge branch 'main' into hcmodevars` (hcmodevars)
-- 2d104a000 12-07 16:29 `Merge branch 'main' into deathprior` (-)
-- 8caaa8d56 12-07 16:29 `Merge branch 'main' into hcmodevars` (-)
 <!-- statusgen:end -->
