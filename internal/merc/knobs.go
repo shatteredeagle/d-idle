@@ -24,16 +24,13 @@ type Knobs struct {
 
 	// RehireRatio: see ShouldHire; 0 = never rehire.
 	RehireRatio int
-
-	// EarlyHireLevel: see ShouldHire; 0 = off (card mercwhen).
-	EarlyHireLevel int
 }
 
 // KnobsFrom converts the env tuning group.
 func KnobsFrom(t env.MercTuning) Knobs {
 	return Knobs{t.ReviveMaxPerHour, t.ReviveGoldMult, t.StopDeathsPerHour, t.StopGoldMult, t.HireGoldMult,
 		t.FreeRogueOnly != 0, t.ReplaceAtAct2 != 0, t.SwapGainPct, t.ReqStrDex != 0, t.PotionLifePct, t.KitReservePct, t.GoldFarmMaxLevel,
-		t.KitReservePctFullKit, t.GoldFarmBudgetMin, t.GoldFarmCooldownMin, t.ReviveReserveLow, t.ReviveReserveHigh, t.ReviveReserveClvl, t.RehireRatio, t.EarlyHireLevel}
+		t.KitReservePctFullKit, t.GoldFarmBudgetMin, t.GoldFarmCooldownMin, t.ReviveReserveLow, t.ReviveReserveHigh, t.ReviveReserveClvl, t.RehireRatio}
 }
 
 // DefaultKnobs are the defaults of env.DefaultMercTuning.
