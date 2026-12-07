@@ -251,6 +251,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- adcfb7d57 12-07 12:39 `Merge agent/navid: navid: a preset barrel blocker takes the listed object's unit id so the sealed gate opens` (navid)
 - 107399925 12-07 12:11 `Merge agent/builddrift: Merge branch 'main' into builddrift` (builddrift)
 - 793318a8f 12-07 12:09 `Merge branch 'main' into builddrift` (-)
 - b2c3d4f2a 12-07 12:04 `Merge agent/sorcstandoff: sorcstandoff: card and diagnosis doc` (sorcstandoff)
@@ -260,5 +261,4 @@
 - 95ff797ac 12-07 11:09 `Merge agent/act345refresh: Merge branch 'main' into act345refresh` (act345refresh)
 - d0391ef0e 12-07 11:07 `Merge branch 'main' into act345refresh` (-)
 - 72c7015a2 12-07 10:34 `Merge agent/act1refresh: Merge branch 'main' into act1refresh` (act1refresh)
-- e8da8fe2f 12-07 10:33 `Merge branch 'main' into act1refresh` (-)
 <!-- statusgen:end -->

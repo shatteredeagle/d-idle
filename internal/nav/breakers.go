@@ -77,9 +77,15 @@ func (n *Navigator) blockers(o *obs, levelNo int, withSpent bool) []blocker {
 		for i := range o.snap.Objects {
 			u := &o.snap.Objects[i]
 			dup := false
-			for _, b := range all {
+			for i := range all {
+				b := &all[i]
 				if dist(b.at, input.Point{X: u.X, Y: u.Y}) <= 2 {
 					dup = true
+					// a preset has no unit id; the listed object at the same spot carries the one Interact needs (d2dsrc:
+					// NPCIDBase + preset index), without it the interact is refused and the gate stays sealed
+					if b.id == 0 && b.class == u.Class {
+						b.id = u.ID
+					}
 				}
 			}
 			if !dup {
