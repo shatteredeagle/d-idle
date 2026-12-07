@@ -1,7 +1,7 @@
 ---
 id: TASK-7314
 title: 'questverbs: quest talk verbs in the fork and quest text in the UI (design)'
-status: In Progress
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-07T14:40:00Z'
@@ -19,8 +19,8 @@ lane: next
 verified: U
 owns:
   - "docs/design/quest-verbs-and-ui-text-2026-12-07.md"
-evidence: ""
-result: ""
+evidence: "fork tests/quest_verbs_d2d.py on headless d2d (worker host), classes Amazon and Sorceress: OK; input_verbs_d2d.py still OK"
+result: "Design doc docs/design/quest-verbs-and-ui-text-2026-12-07.md (verb surface, game window, UI text source, migration, risks, cards Q1-Q8). Fork verb quest talk/status/hear/close/service/text built on private branch didle/quest-verbs (b5e2e924c, pushed to the private remote only), V run on headless d2d with two classes (Den given and rewarded, Charsi imbue, Cain topic). Not verified live on a lab instance; no bot adapter or UI yet (cards Q3-Q5). Build-specific: none (the verbs take NPC indices and string ids from the World)."
 exclusive: []
 contracts: []
 ---
@@ -33,6 +33,6 @@ Why: owner decisions 2026-12-07: replace the click-based NPC quest dialogue (acc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/design/quest-verbs-and-ui-text-2026-12-07.md: verb surface, game window, UI text source, migration, risks, card breakdown
-- [ ] #2 Fork verb on a private branch with a test, pushed to the private remote the same day, or the blockers listed
+- [x] #1 docs/design/quest-verbs-and-ui-text-2026-12-07.md: verb surface, game window, UI text source, migration, risks, card breakdown
+- [x] #2 Fork verb on a private branch with a test, pushed to the private remote the same day, or the blockers listed
 <!-- AC:END -->
