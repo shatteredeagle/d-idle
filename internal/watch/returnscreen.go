@@ -22,6 +22,7 @@ import (
 	"d2lod-bot/internal/decide"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/quest"
+	"d2lod-bot/internal/questboard"
 )
 
 const returnSchema = "watch.return/1"
@@ -269,6 +270,27 @@ type DecidedGroup struct {
 	Contexts []string `json:"contexts"` // up to three distinct situations, plain language
 }
 
+// Stat is one figure of the "at a glance" row.
+type Stat struct {
+	Label string `json:"label"`
+	Value string `json:"value"`
+}
+
+// WaitingItem is one thing that waits for the player: an item choice (imbue, sockets, personalize) or a quest hand-in.
+// Text is a statement in words, never a question. Mount is where the choice card lives (a drawer of the live page);
+// the page links there instead of copying the card. Buttons with Act "handin" post the hand-in tap
+// (Row = quest id, Option = chunk id).
+type WaitingItem struct {
+	Kind    string          `json:"kind"` // choice, handin
+	Text    string          `json:"text"`
+	Link    string          `json:"link,omitempty"`  // label of the link to the mounting point
+	Mount   string          `json:"mount,omitempty"` // href of the mounting point
+	Buttons []SectionButton `json:"buttons,omitempty"`
+}
+
+// ChoiceMount is where the item choice card (imbue, sockets, personalize) is mounted: the Quests drawer of the live page.
+const ChoiceMount = "/watch?live=1&drawer=quest-board"
+
 // SectionView is what a registered ReturnSection contributes.
 type SectionView struct {
 	ID          string   `json:"id"`
@@ -333,21 +355,26 @@ func DefaultSections() *SectionRegistry {
 
 // ReturnData is GET /api/return and the input of the HTML.
 type ReturnData struct {
-	Schema   string         `json:"schema"`
-	Since    float64        `json:"since"`
-	Now      float64        `json:"now"`
-	Class    string         `json:"class,omitempty"`
-	Headline string         `json:"headline"`
-	Levels   int            `json:"levelsGained"`
-	Deaths   []string       `json:"deaths"`
-	Drops    []string       `json:"drops"` // worth noting, best first
-	Areas    []string       `json:"areas"` // entered in the window, in order, towns left out
-	Quests   []string       `json:"quests"`
-	Rewards  []string       `json:"rewards,omitempty"` // feed sentences of quest rewards paid in passing at a town service
-	Moments  []Moment       `json:"moments"`
-	Trips    []Trip         `json:"trips"` // newest first
-	Decided  []DecidedGroup `json:"decided"`
-	Sections []SectionView  `json:"sections"`
+	Schema   string   `json:"schema"`
+	Since    float64  `json:"since"`
+	Now      float64  `json:"now"`
+	Class    string   `json:"class,omitempty"`
+	Headline string   `json:"headline"`
+	Levels   int      `json:"levelsGained"`
+	Deaths   []string `json:"deaths"`
+	// Stats is the at-a-glance row; DeathNotes say what the hero did after each death; Waiting is what needs the player.
+	Stats      []Stat         `json:"stats"`
+	DeathNotes []string       `json:"deathNotes"`
+	Waiting    []WaitingItem  `json:"waiting"`
+	QuestNames []string       `json:"questNames"`
+	Drops      []string       `json:"drops"` // worth noting, best first
+	Areas      []string       `json:"areas"` // entered in the window, in order, towns left out
+	Quests     []string       `json:"quests"`
+	Rewards    []string       `json:"rewards,omitempty"` // feed sentences of quest rewards paid in passing at a town service
+	Moments    []Moment       `json:"moments"`
+	Trips      []Trip         `json:"trips"` // newest first
+	Decided    []DecidedGroup `json:"decided"`
+	Sections   []SectionView  `json:"sections"`
 	// Gaps names what the page could not show because no event carries it (honest list, U items of docs/return-screen.md).
 	Gaps []string `json:"gaps"`
 	// Rules are the mode rules in force ("ladder runewords: on"), shown under the headline.
@@ -363,6 +390,7 @@ type ReturnInput struct {
 	Hero     HeroInfo
 	Cat      *decide.Catalogue // names the decided points and their answers; nil: points are shown by id only
 	Sections *SectionRegistry  // nil: DefaultSections
+	Waiting  []WaitingItem
 }
 
 // dropRank orders what is worth noting. Data: a new quality is one row. Runes rank by item type, not by quality.
@@ -452,7 +480,7 @@ func deathCause(e AwayEvent) string {
 // part empty and the part is named in Gaps.
 func BuildReturn(in ReturnInput) ReturnData {
 	d := ReturnData{Schema: returnSchema, Since: in.Since, Now: in.Now, Class: in.Hero.Class,
-		Deaths: []string{}, Drops: []string{}, Areas: []string{}, Quests: []string{}, Moments: []Moment{}, Trips: []Trip{},
+		Deaths: []string{}, Stats: []Stat{}, DeathNotes: []string{}, Waiting: in.Waiting, Drops: []string{}, Areas: []string{}, Quests: []string{}, Moments: []Moment{}, Trips: []Trip{},
 		Decided: []DecidedGroup{}, Sections: []SectionView{}, Gaps: []string{}}
 	var evs []AwayEvent
 	for _, e := range in.Events {
@@ -638,6 +666,14 @@ func BuildReturn(in ReturnInput) ReturnData {
 			plural(kills, "monster", "monsters"), totalXP, plural(nd, "death", "deaths"), plural(potions, "potion", "potions"), plural(len(d.Areas), "area", "areas"))})
 	}
 
+	if d.Waiting == nil {
+		d.Waiting = []WaitingItem{}
+	}
+	for _, q := range d.Quests {
+		d.QuestNames = append(d.QuestNames, questTitle(q))
+	}
+	d.Stats, d.DeathNotes = glance(&d, evs, away, kills, nd)
+
 	// Gaps: what no event provides today. U items are listed in docs/return-screen.md.
 	if len(in.Events) == 0 {
 		d.Gaps = append(d.Gaps, "No event stream was recorded: expeditions, drops, levels and kills are empty.")
@@ -662,6 +698,49 @@ func BuildReturn(in ReturnInput) ReturnData {
 const journalDeathsMax = 20
 
 func hasDeathEvent(evs []AwayEvent) bool { return countKind(evs, AwayDeath) > 0 }
+
+// glance builds the at-a-glance row and the per-death notes. Counts come from the events; a figure with no source says 0.
+func glance(d *ReturnData, evs []AwayEvent, away float64, kills, deaths int) ([]Stat, []string) {
+	town := 0
+	for _, e := range evs {
+		if e.Kind == AwayArea && data.IsTown(e.AreaID) {
+			town++
+		}
+	}
+	kept := 0
+	for _, t := range d.Trips {
+		kept += len(t.Drops)
+	}
+	st := []Stat{
+		{"Time away", fmtDur(away)},
+		{"Monsters killed", fmt.Sprint(kills)},
+		{"Deaths", fmt.Sprint(deaths)},
+		{"Close calls", fmt.Sprint(countKind(evs, AwayClose))},
+		{"Town trips", fmt.Sprint(town)},
+		{"Quests done", fmt.Sprint(len(d.Quests))},
+		{"Items kept", fmt.Sprint(kept)},
+	}
+	var notes []string
+	for i, e := range evs {
+		if e.Kind != AwayDeath {
+			continue
+		}
+		n := deathCause(e)
+		n = strings.ToUpper(n[:1]) + n[1:]
+		if i+1 < len(evs) {
+			n += ". Then I got back up and carried on."
+		} else {
+			n += ". I had not moved on yet when this window ended."
+		}
+		notes = append(notes, n)
+	}
+	if len(notes) == 0 {
+		for _, c := range d.Deaths {
+			notes = append(notes, strings.ToUpper(c[:1])+c[1:]+".")
+		}
+	}
+	return st, notes
+}
 
 func countKind(evs []AwayEvent, k string) int {
 	n := 0
@@ -816,6 +895,28 @@ func tripHeadline(t *Trip) string {
 
 // ---- Hub glue --------------------------------------------------------------------------------------------------
 
+// WaitingFromBoard turns the quest board view into the page's waiting list: the item choice that waits (imbue, sockets,
+// personalize; a deferred one is the player's own "later" and is not listed) and a hand-in that failed and needs a tap.
+// Everything is a statement.
+func WaitingFromBoard(v questboard.View) []WaitingItem {
+	var out []WaitingItem
+	if c := v.Choice; c != nil && !c.Deferred {
+		who := firstNonEmpty(c.NPC, "The quest giver")
+		verb := map[string]string{"imbue": "imbues", "sockets": "adds sockets to", "personalize": "personalizes"}[c.Service]
+		if verb == "" {
+			verb = "uses"
+		}
+		out = append(out, WaitingItem{Kind: "choice", Text: fmt.Sprintf("%s waits for you to pick the item %s for %s. This is permanent and happens once.", who, verb, c.QuestTitle),
+			Link: "Open the choice card", Mount: ChoiceMount})
+	}
+	if h := v.HandIn; h != nil && (h.State == "failed" || h.State == "blocked") {
+		t := questTitle(h.Quest)
+		out = append(out, WaitingItem{Kind: "handin", Text: "The hand-in for " + t + " did not go through. Tap to let the hero try again.",
+			Buttons: []SectionButton{{Label: "Hand in " + t, Row: h.Quest, Option: h.Chunk, Act: "handin"}}})
+	}
+	return out
+}
+
 // ReturnConfig connects the page to the running bot. Hub is required; the rest is optional.
 type ReturnConfig struct {
 	Hub    *Hub
@@ -828,6 +929,8 @@ type ReturnConfig struct {
 	Notes NotesSink
 	// Rules are the visible mode rules (ADR 0024) put on the page and in its data; nil: none.
 	Rules []string
+	// Waiting lists what waits for the player now (item choices and hand-ins from the quest board); nil: nothing.
+	Waiting func() []WaitingItem
 	// OnRead is called with the data of every served HTML return page (a card the viewer is shown); nil: none.
 	OnRead func(ReturnData)
 }
@@ -851,6 +954,9 @@ func (c ReturnConfig) Return(sinceOverride float64) ReturnData {
 	}
 	in := ReturnInput{Journal: h.Journal(0, "").Lines, Events: c.Events.Events(), Since: since, Now: now,
 		Cat: h.cfg.Cat, Sections: c.Sections}
+	if c.Waiting != nil {
+		in.Waiting = c.Waiting()
+	}
 	h.mu.Lock()
 	in.Hero = h.hero
 	h.mu.Unlock()
@@ -1087,10 +1193,14 @@ var returnTmpl = template.Must(template.New("return").Funcs(template.FuncMap{"du
 </head><body>
 <main class="ret" id="return">
 <section class="d-card" aria-labelledby="r-head"><h1 id="r-head">While you were away</h1><p class="headline">{{.Headline}}</p><p><a class="d-btn" data-variant="primary" href="/watch?live=1">Go to the live screen</a></p>{{if .Rules}}<p class="d-hint">{{range $i, $r := .Rules}}{{if $i}}; {{end}}{{$r}}{{end}}</p>{{end}}</section>
+<section class="d-card" aria-labelledby="r-glance" data-part="glance"><h2 id="r-glance">At a glance</h2><dl class="stats">{{range .Stats}}<div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl></section>
+<section class="d-card" aria-labelledby="r-waiting" data-part="waiting"><h2 id="r-waiting">Waiting for you</h2>
+{{if .Waiting}}<ul class="wait">{{range .Waiting}}<li data-kind="{{.Kind}}"><p>{{.Text}}</p><div class="row">{{if .Mount}}<a class="d-btn" data-variant="primary" href="{{.Mount}}" data-mount="choice">{{.Link}}</a>{{end}}{{range .Buttons}}<button type="button" class="d-btn" data-variant="primary" data-act="{{.Act}}" data-row="{{.Row}}" data-option="{{.Option}}">{{.Label}}</button>{{end}}</div></li>{{end}}</ul>{{else}}<p class="d-empty">Nothing needs you. The hero keeps going on its own.</p>{{end}}</section>
+{{if .QuestNames}}<section class="d-card" aria-labelledby="r-quests" data-part="quests"><h2 id="r-quests">Quests done</h2><ul>{{range .QuestNames}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+{{if .DeathNotes}}<section class="d-card" aria-labelledby="r-deaths" data-part="deaths"><h2 id="r-deaths">Deaths and what I did</h2><ul>{{range .DeathNotes}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
 {{if .Moments}}<section class="d-card" aria-labelledby="r-moments"><h2 id="r-moments">The moments</h2><ul class="moments">
 {{range .Moments}}<li class="moment {{.Kind}}"><b>{{.Title}}</b> <span>{{.Text}}</span></li>{{end}}</ul></section>{{end}}
-{{if .Deaths}}<section class="d-card" aria-labelledby="r-deaths"><h2 id="r-deaths">Deaths</h2><ul>{{range .Deaths}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
-{{if .Drops}}<section class="d-card" aria-labelledby="r-drops"><h2 id="r-drops">Drops worth noting</h2><ul>{{range .Drops}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+{{if .Drops}}<section class="d-card" aria-labelledby="r-drops" data-part="kept"><h2 id="r-drops">Items kept</h2><ul>{{range .Drops}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
 {{if .Areas}}<section class="d-card" aria-labelledby="r-areas"><h2 id="r-areas">Areas entered</h2><p>{{range $i, $a := .Areas}}{{if $i}}, {{end}}{{$a}}{{end}}</p></section>{{end}}
 <section class="d-card" aria-labelledby="r-trips"><h2 id="r-trips">Expeditions</h2>
 {{if .Trips}}<div class="trips">{{range .Trips}}<article class="trip" aria-label="Expedition {{.N}}">
@@ -1104,8 +1214,7 @@ var returnTmpl = template.Must(template.New("return").Funcs(template.FuncMap{"du
 </article>{{end}}</div>{{else}}<p class="d-empty">No expedition in this window.</p>{{end}}</section>
 {{range .Sections}}{{if not .After}}{{template "sec" .}}{{end}}{{end}}
 <section class="d-card" aria-labelledby="r-decided"><h2 id="r-decided">What I decided</h2>
-{{if .Decided}}{{range .Decided}}<article class="missed" data-point="{{.Point}}"><h3>{{.Question}} <span class="d-badge">{{.Count}}x</span></h3>
-<p>I chose: {{.Did}}.</p><p class="d-hint">{{.Reason}}</p>
+{{if .Decided}}{{range .Decided}}<article class="missed" data-point="{{.Point}}"><h3>I chose: {{.Did}} <span class="d-badge">{{.Count}}x</span></h3><p class="d-hint">{{.Reason}}</p>
 {{range .Contexts}}<p class="d-hint">{{.}}</p>{{end}}
 </article>{{end}}{{else}}<p class="d-empty">Nothing needed deciding.</p>{{end}}</section>
 {{range .Sections}}{{if .After}}{{template "sec" .}}{{end}}{{end}}
@@ -1142,6 +1251,8 @@ main.ret{display:block;max-width:46rem;margin:0 auto;padding:12px}.ret .d-card{m
 .headline{font-size:1.1rem;margin:0}.moments{list-style:none;margin:0;padding:0}.moment{padding:6px 0;border-bottom:1px solid var(--d-line)}
 .trip,.missed{border:1px solid var(--d-line);border-radius:8px;padding:8px 12px;margin-bottom:8px}.trip h3,.missed h3{margin:0;font-size:.95rem}
 .trip dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0}.trip dt{color:var(--d-text-2)}.trip dd{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:8px;margin:0}.stats div{border:1px solid var(--d-line);border-radius:8px;padding:8px 10px}.stats dt{color:var(--d-text-2);font-size:.85rem}.stats dd{margin:0;font-size:1.15rem;font-weight:600}
+.wait{list-style:none;margin:0;padding:0}.wait li{padding:6px 0}.ret .d-btn,.ret button,.ret a.d-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}textarea{min-height:44px}
 .bad{color:var(--d-bad)}.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}textarea{width:100%;background:var(--d-surface-1);color:inherit;border:1px solid var(--d-line);border-radius:7px;padding:8px}`
 
 // returnJS posts the three kinds of write to the answer route (another port, like app.js). All text via textContent.
@@ -1160,6 +1271,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('button[dat
  else if(a==='difficulty')post('/api/difficulty/go',{target:b.dataset.row});
  else if(a==='hall')post('/api/hall/answer',{answer:b.dataset.option});
  else if(a==='proposal')post('/api/proposals/answer',{id:parseInt(b.dataset.row,10),answer:b.dataset.option});
+ else if(a==='handin')post('/api/quests/'+encodeURIComponent(b.dataset.row)+'/handin',{chunk:b.dataset.option});
  else if(a==='notes')post('/api/return/notes',{text:document.getElementById('notes').value});});
 })();`
 
