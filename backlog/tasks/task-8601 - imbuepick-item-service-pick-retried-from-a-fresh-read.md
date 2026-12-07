@@ -14,7 +14,7 @@ priority: high
 ordinal: 735000
 card: "imbuepick"
 no_milestone: "follows questbot"
-branch: agent/chartsync
+branch: agent/imbuepick2
 lane: next
 verified: U
 owns:
