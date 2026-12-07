@@ -1,0 +1,154 @@
+{
+  "enabled": true,
+  "mode": "train",
+  "difficulty": "normal",
+  "quests": [
+    {
+      "id": "tools_of_the_trade",
+      "title": "Tools of the Trade",
+      "act": 1,
+      "state": "awaiting_choice",
+      "chunks": [
+        {
+          "id": "malus",
+          "title": "Hand in the Horadric Malus",
+          "state": "awaiting_choice"
+        }
+      ]
+    }
+  ],
+  "choice": {
+    "quest": "tools_of_the_trade",
+    "questTitle": "Tools of the Trade",
+    "chunk": "malus",
+    "service": "imbue",
+    "npc": "Charsi",
+    "deferred": false,
+    "prompt": "Choose the item Charsi imbues. This is permanent and happens once.",
+    "permanent": true,
+    "nonce": "n1",
+    "hintNote": "The score hint is a guide only. Nothing is picked for you.",
+    "reward": "unspent",
+    "candidates": [
+      {
+        "item": 11,
+        "name": "Quilted Armor",
+        "slot": "torso",
+        "where": "pack",
+        "quality": "normal",
+        "stats": [
+          "Defense 8"
+        ],
+        "adds": {
+          "text": "Becomes rare with 4 to 6 random properties",
+          "pool": [
+            "+Life",
+            "+Defense"
+          ]
+        },
+        "hint": {
+          "gearScoreDelta": 12.4,
+          "basis": "Against your worn torso item, by the guide's weights."
+        }
+      },
+      {
+        "item": 12,
+        "name": "Short Sword",
+        "slot": "weapon",
+        "where": "worn",
+        "quality": "magic",
+        "stats": [
+          "Damage 2 to 7"
+        ],
+        "adds": {
+          "text": "Becomes rare with 4 to 6 random properties"
+        },
+        "hint": {
+          "gearScoreDelta": -1.5,
+          "basis": "Against the same weapon."
+        },
+        "warns": [
+          "It is worn: it is taken off first"
+        ]
+      },
+      {
+        "item": 13,
+        "name": "Buckler",
+        "slot": "shield",
+        "where": "pack",
+        "quality": "normal",
+        "adds": {
+          "text": "Becomes rare with 4 to 6 random properties"
+        }
+      }
+    ]
+  },
+  "choices": [
+    {
+      "quest": "tools_of_the_trade",
+      "questTitle": "Tools of the Trade",
+      "chunk": "malus",
+      "service": "imbue",
+      "npc": "Charsi",
+      "deferred": false,
+      "prompt": "Choose the item Charsi imbues. This is permanent and happens once.",
+      "permanent": true,
+      "nonce": "n1",
+      "hintNote": "The score hint is a guide only. Nothing is picked for you.",
+      "reward": "unspent",
+      "candidates": [
+        {
+          "item": 11,
+          "name": "Quilted Armor",
+          "slot": "torso",
+          "where": "pack",
+          "quality": "normal",
+          "stats": [
+            "Defense 8"
+          ],
+          "adds": {
+            "text": "Becomes rare with 4 to 6 random properties",
+            "pool": [
+              "+Life",
+              "+Defense"
+            ]
+          },
+          "hint": {
+            "gearScoreDelta": 12.4,
+            "basis": "Against your worn torso item, by the guide's weights."
+          }
+        },
+        {
+          "item": 12,
+          "name": "Short Sword",
+          "slot": "weapon",
+          "where": "worn",
+          "quality": "magic",
+          "stats": [
+            "Damage 2 to 7"
+          ],
+          "adds": {
+            "text": "Becomes rare with 4 to 6 random properties"
+          },
+          "hint": {
+            "gearScoreDelta": -1.5,
+            "basis": "Against the same weapon."
+          },
+          "warns": [
+            "It is worn: it is taken off first"
+          ]
+        },
+        {
+          "item": 13,
+          "name": "Buckler",
+          "slot": "shield",
+          "where": "pack",
+          "quality": "normal",
+          "adds": {
+            "text": "Becomes rare with 4 to 6 random properties"
+          }
+        }
+      ]
+    }
+  ]
+}
