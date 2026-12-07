@@ -209,6 +209,8 @@ One warning outside this review's scope (S): the loadout condition words (`docs/
 
 ### 4.5 Hardcore
 
+> status: amended 2026-12-07 by [ADR 0035](../adr/0035-one-system-mode-keyed-variables.md): the decision data stays mode-blind as below, but per-mode values of existing variables (chicken, retreat, potion lines) are allowed as mode-keyed data rows ([design note](mode-keyed-variables-2026-12-07.md)).
+
 Found (V):
 
 1. `hc` is part of every context key (`internal/decide/context.go` line 85). A rule or streak made on a softcore hero does not apply to a hardcore hero. The two modes would behave differently as soon as anything is taught.
