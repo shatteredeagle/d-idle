@@ -298,7 +298,7 @@
  ],
  "plan": {
   "name": "Sorceress Blizzard",
-  "style": "Teleporting cold caster.",
+  "style": "Fights from range and teleports between packs.",
   "proof": "Proof: written for this class, not yet measured on a played hero."
  }
 }
