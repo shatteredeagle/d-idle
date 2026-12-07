@@ -131,6 +131,9 @@ type Runner struct {
 	e *env.Env
 	d Deps
 
+	mode    atomic.Pointer[ModeInfo] // resolved once per character (mode.go)
+	modeFor string
+
 	sellMemo sellMemo  // the last sell count and its snapshot (sellable.go)
 	planWarn sync.Once // a failing town planner is logged once (routeguard.go kitPlanOf)
 	kitRelax kitRelax  // the road kit self-heal clock (kitrelax.go)

@@ -1,10 +1,13 @@
 ---
 id: TASK-2191
-title: 'townbuyfloor: goldfloor: poor-mode gold line and sell value per difficulty as data'
-status: In Progress
+title: >-
+  townbuyfloor: goldfloor: poor-mode gold line and sell value per difficulty as
+  data
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T22:00:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - bot
   - feature
@@ -15,7 +18,7 @@ card: "townbuyfloor"
 no_milestone: "owner priority 2026-12-05: implement the research strategies"
 branch: agent/townbuy
 lane: now
-verified: U
+verified: offline
 owns:
   - "internal/loot/goldfloor.go"
   - "internal/loot/goldfloor.json"
@@ -24,6 +27,7 @@ owns:
 result: "Ships ON. goldfloor.json raises the poor line and sell value for Nightmare (1000, 60) and Hell (3000, 150), numbers U; Normal is the knob values (300, 20), so the Andariel gate cell is unchanged by construction. Offline tests pass (loot). Pack pressure guard already existed. Not verified live."
 exclusive: []
 contracts: []
+evidence: "merged to origin/main in 14b37e0c0 (agent/townbuy); internal/loot/poor_test.go"
 ---
 
 ## Description

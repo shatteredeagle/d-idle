@@ -121,7 +121,7 @@ decision-makers: user ("Fully player-only", 2026-11-10)
 ---
 # 0022: The bot makes no equipment decision
 
-Amends [ADR 0004](0004-den-first-and-early-gear-policy.md) (no early vendor gear: now no gear decisions at all).
+Amends [ADR 0004](../adr/0004-den-first-and-early-gear-policy.md) (no early vendor gear: now no gear decisions at all).
 
 ## Context
 Bot-managed equipping, shopping and rebuy kept deciding things the player wants to own, and an idle game that picks gear removes the best questions. docs/gear-policy.md lists every path.
@@ -177,7 +177,7 @@ decision-makers: user ("Guided journey", 2026-11-11)
 ---
 # 0024: Progression is a guided journey; chapters are advice, never locks
 
-Amends the level-gate part of [ADR 0011](0011-readiness-power-vs-danger.md) (readiness stays; walls become bands) and the "campaign" term (GLOSSARY).
+Amends the level-gate part of [ADR 0011](../adr/0011-readiness-power-vs-danger.md) (readiness stays; walls become bands) and the "campaign" term (GLOSSARY).
 
 ## Context
 The hero ground "level up to 16" with Cain, Countess and Charsi's hammer invisible: the old planner is a list of walls (docs/campaign.md section 1). The user: "We shouldn't FORCE the players to do anything, but progression should generally follow the game."

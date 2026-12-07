@@ -1,11 +1,11 @@
 ---
 id: TASK-2340
 title: 'questionsreview: Fable review, should d.idle drop the player questions'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:00:00Z'
-updated_date: '2026-12-05T21:00:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - docs
   - research
@@ -17,7 +17,7 @@ card: "questionsreview"
 no_milestone: "player questions review 2026-12-05, pending the owner's decision"
 branch: agent/questionsreview
 lane: now
-verified: V
+verified: offline
 owns:
   - "docs/design/player-questions-review-2026-12-05.md"
   - "backlog/tasks/task-2341 - hcparity-softcore-and-hardcore-decide-the-same-in-the-decision-data.md"
