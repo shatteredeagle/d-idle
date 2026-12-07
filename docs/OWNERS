@@ -253,6 +253,7 @@ docs/gear-score-equip.md  live-agent  slgearres
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stalls
+docs/nav-transitions.md  credit-runner  navexec
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
@@ -357,6 +358,7 @@ internal/bot/failcause_test.go  credit-runner  navbot
 internal/bot/failhazard_test.go  credit-runner  navbot
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  stalls
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/invariants.go  credit-runner  thrashfix
@@ -451,6 +453,7 @@ internal/delivery/rotation.go  live-agent  palskills
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stalls
 internal/env/tuning_combat.go  credit-runner  antidotestack
+internal/env/tuning_nav.go  credit-runner  navexec
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  credit-runner  stalls
 internal/fidvendor  live-agent  fidprobe-vendor
@@ -462,6 +465,7 @@ internal/loot/goldfloor.go  credit-runner  townbuyfloor
 internal/loot/goldfloor.json  credit-runner  townbuyfloor
 internal/loot/loot.go  credit-runner  townbuyfloor
 internal/loot/poor_test.go  credit-runner  townbuyfloor
+internal/nav/  credit-runner  navexec
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navbot
