@@ -178,7 +178,6 @@
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
-| monkgate | in-progress | - | `internal/bot/failfight.go`<br>`internal/bot/failfight_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_bot.go`<br>`docs/probes/monkgate-2026-12-06.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |

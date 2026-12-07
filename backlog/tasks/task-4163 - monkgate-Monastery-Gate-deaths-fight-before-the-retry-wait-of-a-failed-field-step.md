@@ -1,11 +1,13 @@
 ---
 id: TASK-4163
-title: 'monkgate: Monastery Gate deaths: fight before the retry wait of a failed field step'
-status: In Progress
+title: >-
+  monkgate: Monastery Gate deaths: fight before the retry wait of a failed field
+  step
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-06T20:30:00Z'
-updated_date: '2026-12-06T20:30:00Z'
+updated_date: '2026-12-07T01:29:00Z'
 labels:
   - bot
   - bug
