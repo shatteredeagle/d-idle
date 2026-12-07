@@ -359,6 +359,10 @@ func (s *corpusSeed) buildWorld(from int) (*corpusWorld, bool) {
 				uid++
 				objs[id] = append(objs[id], d2Obj{d2Unit(uid, d.Class, x, y)})
 				w.doors[uid] = d2map.Rect{X: x - 1, Y: y - 1, W: 3, H: 3}
+			case d.Kind == "object" && strings.EqualFold(d.Name, "gate"): // the Act 5 town gate: 1x7, opened by use like a door
+				uid++
+				objs[id] = append(objs[id], d2Obj{d2Unit(uid, d.Class, x, y)})
+				w.doors[uid] = d2map.Rect{X: x - 2, Y: y - 3, W: 5, H: 7}
 			}
 		}
 	}

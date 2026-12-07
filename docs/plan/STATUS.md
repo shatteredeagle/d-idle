@@ -38,6 +38,7 @@
 | fid-matrix-refresh | deferred | - | `docs/probes/fid/fid-matrix-refresh.md` | - |
 | fid-poison-res-diag | proposed | - | `docs/research/fid-poisonres-trace.md` | - |
 | fid-fixtures | proposed | - | `docs/probes/test-characters.md` | - |
+| navbridge | in-progress | - | `internal/nav/transition.go`<br>`internal/nav/transition_acts_test.go`<br>`internal/nav/corpus_test.go`<br>`docs/nav-transitions.md` | - |
 | sliceab3 | proposed | - | `docs/probes/slice-ab2-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab2.json` | - |
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
@@ -256,6 +257,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6bad8c032 12-07 15:34 `Merge agent/navbridge2: Merge branch 'main' into navbridge` (navbridge2)
+- c395aea56 12-07 15:32 `Merge branch 'main' into navbridge` (-)
 - aa471f6d4 12-07 15:32 `Merge agent/corpseprior: Merge branch 'main' into corpseprior` (corpseprior)
 - 9a17c916b 12-07 15:30 `Merge branch 'main' into corpseprior` (-)
 - 32e598d58 12-07 15:26 `Merge agent/levelgen: Merge branch 'main' into levelgen` (levelgen)
@@ -264,6 +267,4 @@
 - 28bd591d3 12-07 15:24 `Merge branch 'main' into navprior` (-)
 - 9e17b7f52 12-07 15:15 `Merge agent/navvoid9905: Merge branch 'main' into navvoid9905` (navvoid9905)
 - c5f1a2445 12-07 15:13 `Merge branch 'main' into navvoid9905` (-)
-- 52445ee0a 12-07 15:08 `Merge agent/sliceab3: Merge branch 'main' into sliceab3` (sliceab3)
-- 3286e5080 12-07 15:07 `Merge branch 'main' into sliceab3` (-)
 <!-- statusgen:end -->
