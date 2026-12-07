@@ -1,11 +1,11 @@
 ---
 id: TASK-1518
 title: 'palproof5: Paladin quests long-budget row (3000 min), seeds 13 and 11'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T18:54:00Z'
-updated_date: '2026-12-03T00:43:00Z'
+updated_date: '2026-12-07T21:39:00Z'
 labels:
   - bot
   - probe

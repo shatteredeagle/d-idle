@@ -1,10 +1,13 @@
 ---
 id: TASK-1450
-title: 'standaloneupd: stand-alone release process, update path, Windows installer (research)'
-status: Proposed
+title: >-
+  standaloneupd: stand-alone release process, update path, Windows installer
+  (research)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T08:06:00Z'
+updated_date: '2026-12-07T21:39:00Z'
 labels:
   - docs
   - research
