@@ -315,6 +315,7 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/fork-rebase-status-2026-12-06.md  credit-runner  forkrebasefix
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
+docs/questboard.md  credit-runner  parkletgo
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -347,9 +348,11 @@ internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/run.go  credit-runner  townbuycure
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/actgate.go  credit-runner  parkletgo
 internal/bot/failcause.go  credit-runner  navbot
 internal/bot/failcause_test.go  credit-runner  navbot
 internal/bot/failhazard_test.go  credit-runner  navbot
+internal/bot/fix2_test.go  credit-runner  parkletgo
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  stalls
@@ -363,8 +366,11 @@ internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
 internal/bot/plan.go  live-agent  sorcfields
+internal/bot/questauto.go  credit-runner  parkletgo
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
+internal/bot/questboard.go  credit-runner  parkletgo
+internal/bot/questrelease.go  credit-runner  parkletgo
 internal/bot/respec.go  credit-runner  respecdriver
 internal/bot/respec_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_test.go  credit-runner  respecdriver
@@ -446,6 +452,7 @@ internal/delivery/rotation.go  live-agent  palskills
 internal/env/tuning_bot.go  credit-runner  navstall
 internal/env/tuning_bot.go  credit-runner  stalls
 internal/env/tuning_combat.go  credit-runner  antidotestack
+internal/env/tuning_quests.go  credit-runner  parkletgo
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  credit-runner  stalls
 internal/fidvendor  live-agent  fidprobe-vendor
@@ -472,9 +479,16 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
+internal/questboard/auto.go  credit-runner  parkletgo
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
+internal/questboard/desk.go  credit-runner  parkletgo
+internal/questboard/desk_release.go  credit-runner  parkletgo
 internal/questboard/exec.go  credit-runner  navstall
+internal/questboard/exec.go  credit-runner  parkletgo
 internal/questboard/exec_sm.go  credit-runner  navstall
+internal/questboard/plan.go  credit-runner  parkletgo
+internal/questboard/release.go  credit-runner  parkletgo
+internal/questboard/release_test.go  credit-runner  parkletgo
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
@@ -486,6 +500,7 @@ internal/scenario/result.go  credit-runner  levelfresh
 internal/scenario/scenario.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  arenagates
 internal/scenario/setup_test.go  credit-runner  arenagates
+internal/scenario/taps.go  credit-runner  parkletgo
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
 internal/sweep/classify_test.go  credit-runner  sweepnight

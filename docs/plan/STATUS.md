@@ -183,6 +183,7 @@
 | forkrebasefix | in-progress | - | `docs/process/fork-rebase-status-2026-12-06.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
+| parkletgo | in-progress | - | `internal/questboard/release.go`<br>`internal/questboard/release_test.go`<br>`internal/questboard/desk_release.go`<br>`internal/questboard/plan.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/desk.go`<br>`internal/scenario/taps.go`<br>`internal/env/tuning_quests.go`<br>`internal/bot/questauto.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questrelease.go`<br>`internal/bot/questboard.go`<br>`internal/bot/fix2_test.go`<br>`docs/questboard.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -249,6 +250,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 85c0b9ba5 12-06 22:39 `Merge agent/parkletgo: Merge branch 'main' into parkletgo` (parkletgo)
+- 42dd0a399 12-06 22:37 `Merge branch 'main' into parkletgo` (-)
 - e1314bed3 12-06 22:11 `Merge agent/parkedhead: parkedhead: card, TapRetryMin doc` (parkedhead)
 - 2f11a3d52 12-06 21:49 `Merge agent/forkrebasefix: forkrebasefix: fork rebase status 2026-12-06 (three failing fork tests: causes, fixes, private fork commit)` (forkrebasefix)
 - 210999a75 12-06 21:16 `Merge agent/issuefinal: Merge branch 'main' into issuefinal` (issuefinal)
@@ -257,6 +260,4 @@
 - ff4a1d1d6 12-06 21:08 `Merge branch 'main' into uidecisions` (-)
 - 1e2c6007e 12-06 21:01 `Merge agent/repairauto: repairauto: leakcheck wording` (repairauto)
 - c844dd820 12-06 20:32 `Merge agent/potionpause: Merge branch 'main' into potionpause` (potionpause)
-- da74667fd 12-06 20:31 `Merge branch 'main' into potionpause` (-)
-- 02819458b 12-06 20:23 `Merge origin/main into potionpause` (-)
 <!-- statusgen:end -->
