@@ -101,6 +101,15 @@ func (g *grid) comp(x, y, r int) int32 {
 	return best
 }
 
+// snapR is how far from a target the nearest open cell may be: tile exits sit inside the wall line (the hero walks to
+// the nearest open ground and clicks), borders are on open ground.
+func snapR(p point) int {
+	if p.Kind == "tile exit" {
+		return 25
+	}
+	return 6
+}
+
 type point struct {
 	Label string
 	Kind  string // "arrival", "tile exit", "open border", "closed border"
@@ -291,10 +300,10 @@ func walkCmd(args []string) error {
 						byClass[k] = wt
 					}
 					wt.Pairs++
-					okA := ea != 0 && ea == ga.comp(t.X, t.Y, 6)
-					okU := eu != 0 && eu == gu.comp(t.X, t.Y, 6)
-					okD := ed != 0 && ed == gd.comp(t.X, t.Y, 6)
-					if ea == 0 || eu == 0 || gu.comp(t.X, t.Y, 6) == 0 {
+					okA := ea != 0 && ea == ga.comp(t.X, t.Y, snapR(t))
+					okU := eu != 0 && eu == gu.comp(t.X, t.Y, snapR(t))
+					okD := ed != 0 && ed == gd.comp(t.X, t.Y, snapR(t))
+					if ea == 0 || eu == 0 || gu.comp(t.X, t.Y, snapR(t)) == 0 {
 						noEntry++
 						wt.Snap++
 					}

@@ -84,8 +84,9 @@ func TestScanLogIncidents(t *testing.T) {
 	if incs[0].Came != 25 {
 		t.Errorf("approach side %d, want 25", incs[0].Came)
 	}
-	if !incs[1].Reached || incs[1].Lost < 4.9 || incs[1].Lost > 5.1 { // 50s to 100s at 1 minute per 10s
-		t.Errorf("second incident lost %.2f reached %v", incs[1].Lost, incs[1].Reached)
+	// one episode: 20s to the arrival at 100s is 8 game minutes, charged once to the first incident
+	if !incs[0].Reached || incs[0].Lost < 7.9 || incs[0].Lost > 8.1 || incs[1].Lost != 0 {
+		t.Errorf("episode charge: first %.2f reached %v, second %.2f", incs[0].Lost, incs[0].Reached, incs[1].Lost)
 	}
 	if incs[0].Minutes < 2.9 || incs[0].Minutes > 3.1 { // 20s to the next incident's start at 50s
 		t.Errorf("first span %.2f", incs[0].Minutes)

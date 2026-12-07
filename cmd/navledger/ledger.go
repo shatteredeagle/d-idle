@@ -189,12 +189,9 @@ type incident struct {
 	End      time.Time // when the hero left From (next arrival elsewhere) or the next incident started; Last if neither
 	Resolved bool
 	Minutes  float64 // game minutes First..End (the span the hero stayed in this transition's failure); -1 without a clock
-	Lost     float64 // minutes until the hero first arrived at To (capped at lostCap), else Minutes; -1 without a clock
+	Lost     float64 // game minutes charged to this incident (see chargeEpisodes); -1 without a clock
 	Reached  bool    // the hero arrived at To later in the same log
 }
-
-// lostCap bounds the minutes charged to one incident: after an hour the hero has usually done other things.
-const lostCap = 60.0
 
 type clockPt struct {
 	T   time.Time
@@ -344,22 +341,71 @@ func scanLog(r io.Reader, name string) (incs []*incident, lines int, err error) 
 			in.Minutes = a1 - a0
 			in.Lost = in.Minutes
 			in.Reached = in.Class == cPocket // an escape has no target to reach
-			if in.To != 0 && in.Class != cPocket {
-				for _, a := range arrivals {
-					if a.T.After(in.First) && a.Area == in.To {
-						if ar, ok := gameAge(clock, a.T); ok {
-							in.Lost, in.Reached = min(ar-a0, lostCap), true
-						}
-						break
-					}
-				}
-			}
 		}
 	}
-	if e := err; e != nil {
-		return incs, lines, e
+	chargeEpisodes(incs, clock, arrivals)
+	return incs, lines, err
+}
+
+// episodeGap is the longest quiet stretch (game minutes) between two incidents of one transition that still counts as
+// the same stuck episode.
+const episodeGap = 30.0
+
+// chargeEpisodes sets Lost. Repeated incidents of one (from, to) in one log form an episode until the hero arrives at
+// to or stays away from it for episodeGap game minutes; the episode is charged ONCE, to its first incident, from the
+// first failure to the hero's arrival at to (when that comes within episodeGap of the last failure) else to the end
+// of the last incident. The other incidents of the episode keep their span in Minutes and get Lost 0, so the sums
+// never count a minute twice.
+func chargeEpisodes(incs []*incident, clock []clockPt, arrivals []struct {
+	T    time.Time
+	Area int
+}) {
+	type ep struct {
+		first *incident
+		a0    float64
+		lastE float64 // game age of the end of the last incident
+		lastF time.Time
 	}
-	return incs, lines, nil
+	open := map[[2]int]*ep{}
+	finish := func(e *ep) {
+		end := e.lastE
+		for _, a := range arrivals {
+			if a.T.After(e.first.First) && a.Area == e.first.To {
+				if ar, ok := gameAge(clock, a.T); ok && ar-e.lastE <= episodeGap {
+					end, e.first.Reached = ar, true
+				}
+				break
+			}
+		}
+		e.first.Lost = max(end-e.a0, 0)
+	}
+	for _, in := range incs {
+		if in.Minutes < 0 || in.To == 0 || in.Class == cPocket {
+			continue
+		}
+		a0, _ := gameAge(clock, in.First)
+		a1, _ := gameAge(clock, in.End)
+		k := [2]int{in.From, in.To}
+		if e := open[k]; e != nil {
+			arrived := false
+			for _, a := range arrivals {
+				if a.T.After(e.first.First) && a.Area == in.To && a.T.Before(in.First) {
+					arrived = true
+					break
+				}
+			}
+			if !arrived && a0-e.lastE <= episodeGap {
+				in.Lost = 0
+				e.lastE, e.lastF = a1, in.End
+				continue
+			}
+			finish(e)
+		}
+		open[k] = &ep{first: in, a0: a0, lastE: a1, lastF: in.End}
+	}
+	for _, e := range open {
+		finish(e)
+	}
 }
 
 type row struct {
@@ -557,8 +603,8 @@ func printLedger(w io.Writer, all []*incident, logsRead, logsWith, lines, top in
 			noClock++
 		}
 	}
-	fmt.Fprintf(w, "logs read: %d, logs with a nav failure: %d, failure lines: %d, incidents: %d (%d without a game clock), game minutes lost in incidents: %.0f (per incident: first failure until the hero first arrives at the target, capped at %.0f, else the failure span)\n\n",
-		logsRead, logsWith, lines, len(all), noClock, tot, lostCap)
+	fmt.Fprintf(w, "logs read: %d, logs with a nav failure: %d, failure lines: %d, incidents: %d (%d without a game clock), game minutes lost in incidents: %.0f (each stuck episode of a transition charged once, from its first failure to the hero's arrival at the target)\n\n",
+		logsRead, logsWith, lines, len(all), noClock, tot)
 	fmt.Fprintln(w, "### By transition and error class (ranked by game minutes)")
 	fmt.Fprintln(w, "\n| # | from | to | kind | error class | incidents | logs | lines | game min lost | median | p90 | span min | never reached | usual approach from | last seen |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 	rows := group(all, func(in *incident) string { return fmt.Sprintf("%d>%d>%s>%s", in.From, in.To, in.ToName, in.Class) })
