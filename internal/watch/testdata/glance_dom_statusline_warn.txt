@@ -14,8 +14,6 @@
       <dd> "Life under my retreat line sends me to town."
       <dt> "Next"
       <dd> "Farm Blood Moor."
-      <dt> "Risk here"
-      <dd> "risky"
       <dt> "Uptime"
       <dd> "94% of the time making progress"
       <dt> "Voice"

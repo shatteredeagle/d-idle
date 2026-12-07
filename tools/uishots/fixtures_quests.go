@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"strings"
 	"sync"
 	"time"
 
@@ -127,6 +128,10 @@ func questView(variant, class string) questboard.View {
 	if variant == "done" {
 		f.DoneQuest["den_of_evil"] = questboard.TierMemory
 	}
+	if strings.HasPrefix(variant, "journey") { // the Journey page (card uijourney): two finished quests, Den of Evil paid in Ether
+		f.DoneQuest["den_of_evil"] = questboard.TierMemory
+		f.DoneQuest["sisters_burial_grounds"] = questboard.TierMemory
+	}
 	now = now.Add(2 * time.Second)
 	v := d.View()
 	hand := func(state, reason string) {
@@ -171,6 +176,36 @@ func questView(variant, class string) questboard.View {
 			v.Meter = &questboard.Meter{Mode: "train", Target: v.Offers[0].Quest, TargetName: v.Offers[0].QuestTitle, Word: questboard.ReadyTooHard, LevelsToGo: 2,
 				Line: "Training toward " + v.Offers[0].QuestTitle + ": 2 levels to go."}
 		}
+	case "journey", "journeyparked", "journeychoice":
+		pay := []questboard.Pay{{Kind: questboard.KindEther, Amount: 2, Key: "quest/den_of_evil/-/normal"}}
+		for i := range v.Quests {
+			if v.Quests[i].ID == "den_of_evil" {
+				v.Quests[i].Paid = pay
+			}
+		}
+		if variant == "journeyparked" {
+			for i := range v.Quests {
+				q := &v.Quests[i]
+				if q.State == questboard.Ready || q.State == questboard.Available {
+					q.State = questboard.Blocked
+					q.Chunks[0].State = questboard.Blocked
+					q.Chunks[0].WhyNot = &questboard.WhyNotView{Admission: "the step failed", Wake: "the hero stands in the Blood Moor"}
+					bl := questboard.RunView{Quest: q.ID, QuestTitle: q.Title, Chunk: q.Chunks[0].ID, Title: q.Chunks[0].Title, State: questboard.Blocked, Why: "could not find the Cairn Stone"}
+					v.Blocked = &bl
+					break
+				}
+			}
+		}
+		if variant == "journeychoice" {
+			for i := range v.Quests {
+				if v.Quests[i].ID == "tools_of_the_trade" {
+					c := &v.Quests[i].Chunks[0]
+					v.Quests[i].State, c.State = questboard.AwaitingChoice, questboard.AwaitingChoice
+					ch := questboard.ChoiceView{Quest: v.Quests[i].ID, QuestTitle: v.Quests[i].Title, Chunk: c.ID, Service: "imbue", NPC: "Charsi", Deferred: true, Prompt: "Choose an item", Permanent: true, Nonce: "n", Candidates: []questboard.Candidate{}, Reward: "unspent"}
+					v.Choices = []questboard.ChoiceView{ch}
+				}
+			}
+		}
 	case "mid":
 		v.History = []questboard.HistoryRow{{Quest: "den_of_evil", Chunk: "clear_den", Title: "Clear the Den and report to Akara", Confirmed: true}}
 	}
@@ -206,6 +241,7 @@ var questJS = map[string]string{}
 func init() {
 	defectCSS["q-clip"] = `[data-panel="quest-board"] .qb-r { white-space: nowrap !important; overflow: hidden !important; inline-size: 60px !important; }`
 	defectCSS["q-small"] = `[data-panel^="quest-"] :is(.qb-btn, .qb-seg, .qb-sw, .qs-btn, .qs-seg) { min-block-size: 0 !important; block-size: 20px !important; }`
+	defectCSS["j-small"] = `[data-panel^="quest-"] :is(.jn-btn, .jn-seg) { min-block-size: 0 !important; block-size: 20px !important; }`
 	defectCSS["q-two"] = `.d-drawer[hidden] { display: flex !important; }`
 	questJS["q-words"] = `setInterval(function () {
   var n = document.querySelector('[data-panel="quest-strip"] .qs-sub');

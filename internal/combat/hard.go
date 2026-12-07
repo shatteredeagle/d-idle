@@ -84,11 +84,11 @@ func (f *Fighter) antidoteReady() bool {
 func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, st *fightState) error {
 	p := snap.Player
 	t := f.tune()
-	if p.Difficulty == d2.Normal && t.AntidoteNormal == 0 {
+	if p.Difficulty == d2.Normal {
 		return nil
 	}
 	hc := f.hellCtx(snap, hs)
-	if resource.AntidoteNeededOn(p.Difficulty, hc, t.AntidoteNormal != 0) && pct(p.Life, p.MaxLife) > t.ChickenHellPct+10 {
+	if resource.AntidoteNeeded(p.Difficulty, hc) && pct(p.Life, p.MaxLife) > t.ChickenHellPct+10 {
 		if f.antidoteReady() {
 			if err := f.Antidote(ctx); err == nil {
 				return errHardActed

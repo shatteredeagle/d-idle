@@ -234,6 +234,32 @@ func (n *Navigator) gateClick(ctl input.Controller, p input.Point) (input.Point,
 	}
 	if areas, rest := n.splitAreas(lm, exits); len(areas) > 0 {
 		q, ok := clickClear(from, p, areas)
+		if !ok && n.gateRewrites < gateMaxRewrites {
+			// The plan's waypoint lies in the area but the corridor goes on past it: the engine takes the warp for a
+			// click inside the area, not for a walk across its edge, so the click goes on to the first cell beyond it.
+			if c, found := n.areaBeyond(lm, from, p, areas); found {
+				n.gateRewrites++
+				n.log.Info("nav mouth gate: click moved beyond a read trigger area", "from", from, "to", p, "as", c)
+				q, ok = c, true
+			}
+		}
+		if !ok && areasHit(areas, from) && n.gateRewrites < gateMaxRewrites {
+			// The hero stands inside the area (it arrived by the exit, or a swing moved it): a click that only
+			// leaves is not the click the gate guards against, and refusing it strands the walk (coverage gate, Act 3 and 5).
+			if c, found := n.areaEscape(lm, from, p, areas); found {
+				n.gateRewrites++
+				n.log.Info("nav mouth gate: step out of a read trigger area", "from", from, "to", p, "as", c)
+				q, ok = c, true
+			}
+		}
+		if !ok && dist(from, p) < gateMinClip && n.goalSet && n.gateRewrites < gateMaxRewrites {
+			// the waypoint lies a step from the hero, in the area, and the line through it ends in rock: go for the walk's goal
+			if c, found := n.areaProgress(lm, from, areas); found {
+				n.gateRewrites++
+				n.log.Info("nav mouth gate: click aimed past a read trigger area", "from", from, "to", p, "as", c, "goal", n.goal)
+				q, ok = c, true
+			}
+		}
 		if !ok {
 			return n.hold(lm, from, p, rest, "inside a read trigger area")
 		}
@@ -561,4 +587,94 @@ func (n *Navigator) OffLevel(p input.Point) bool {
 		return false
 	}
 	return !lm.Grid.Known(p.X, p.Y)
+}
+
+// areaEscape: a walkable cell 3 to 20 subtiles from the hero, in line of sight, that no read trigger area takes and
+// whose straight segment from the hero leaves the areas at once; of those the one nearest the click's target.
+func (n *Navigator) areaEscape(lm *d2map.LevelMap, from, to input.Point, areas []*d2map.Trigger) (input.Point, bool) {
+	var f *Field
+	if lm != nil {
+		f = n.fieldFor(lm)
+	}
+	var best input.Point
+	bestD, found := math.MaxFloat64, false
+	for _, l := range []float64{12, 8, 5, 3} {
+		for deg := 0.0; deg < 360; deg += 22.5 {
+			a := deg * math.Pi / 180
+			c := input.Point{X: from.X + int(math.Round(l*math.Cos(a))), Y: from.Y + int(math.Round(l*math.Sin(a)))}
+			if f != nil {
+				x, y, ok := f.nearestWalkable(c.X, c.Y, 2)
+				if !ok || !f.los(from.X, from.Y, x, y, 0) {
+					continue
+				}
+				c = input.Point{X: x, Y: y}
+			}
+			if dist(from, c) < gateMinClip || areasHit(areas, c) {
+				continue
+			}
+			if d := dist(c, to); d < bestD {
+				best, bestD, found = c, d, true
+			}
+		}
+		if found {
+			break
+		}
+	}
+	return best, found
+}
+
+// areaBeyond: the click p lies in a read trigger area and cannot be clipped. Along the line from the hero through p, the
+// first walkable cell no area takes (up to 30 subtiles past p, in line of sight, within 15 degrees of the line).
+func (n *Navigator) areaBeyond(lm *d2map.LevelMap, from, p input.Point, areas []*d2map.Trigger) (input.Point, bool) {
+	l := dist(from, p)
+	if l < 1 || lm == nil {
+		return input.Point{}, false
+	}
+	f := n.fieldFor(lm)
+	ux, uy := float64(p.X-from.X)/l, float64(p.Y-from.Y)/l
+	for k := 1.0; k <= 30; k++ {
+		for _, deg := range []float64{0, 15, -15} {
+			a := deg * math.Pi / 180
+			vx, vy := ux*math.Cos(a)-uy*math.Sin(a), ux*math.Sin(a)+uy*math.Cos(a)
+			c := input.Point{X: from.X + int(math.Round(vx*(l+k))), Y: from.Y + int(math.Round(vy*(l+k)))}
+			x, y, ok := f.nearestWalkable(c.X, c.Y, 1)
+			if !ok || !f.los(from.X, from.Y, x, y, 0) {
+				continue
+			}
+			c = input.Point{X: x, Y: y}
+			if !areasHit(areas, c) {
+				return c, true
+			}
+		}
+	}
+	return input.Point{}, false
+}
+
+// areaProgress: the walkable cell 3 to 20 subtiles from the hero, in line of sight and outside every read area, that is
+// nearest the walk's goal and nearer to it than the hero.
+func (n *Navigator) areaProgress(lm *d2map.LevelMap, from input.Point, areas []*d2map.Trigger) (input.Point, bool) {
+	if lm == nil {
+		return input.Point{}, false
+	}
+	f := n.fieldFor(lm)
+	var best input.Point
+	bestD, found := dist(from, n.goal), false
+	for _, l := range []float64{3, 6, 10, 15, 20} {
+		for deg := 0.0; deg < 360; deg += 22.5 {
+			a := deg * math.Pi / 180
+			c := input.Point{X: from.X + int(math.Round(l*math.Cos(a))), Y: from.Y + int(math.Round(l*math.Sin(a)))}
+			x, y, ok := f.nearestWalkable(c.X, c.Y, 1)
+			if !ok || !f.los(from.X, from.Y, x, y, 0) {
+				continue
+			}
+			c = input.Point{X: x, Y: y}
+			if areasHit(areas, c) || dist(from, c) < gateMinClip {
+				continue
+			}
+			if d := dist(c, n.goal); d < bestD {
+				best, bestD, found = c, d, true
+			}
+		}
+	}
+	return best, found
 }

@@ -13,7 +13,7 @@ func TestQuestUIJS(t *testing.T) {
 	runNode(t, "testdata/questui/quest_ui.mjs", "web/panels")
 }
 
-var questPanels = []string{"quest-strip", "quest-board", "quest-list"}
+var questPanels = []string{"quest-strip", "quest-board", "quest-list", "journey"}
 
 // The three quest panels keep the page rules (no timers, requests or queries of their own, text through textContent, no style
 // writes) and declare themselves as opt-in cockpit slot panels reading the one /api/quests endpoint.
@@ -74,9 +74,18 @@ func TestQuestBoardDrawsWhyNot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"c.whyNot", "wakes when", "last refused", "dataset.whyNot"} {
+	for _, want := range []string{"c.whyNot", "wakes when", "last refused"} {
 		if !strings.Contains(string(b), want) {
 			t.Errorf("quest-board panel lacks %q", want)
+		}
+	}
+	j, err := webFS.ReadFile("web/panels/journey/panel.js") // the Journey page draws it (card uijourney)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"head.whyNot", "Wakes when"} {
+		if !strings.Contains(string(j), want) {
+			t.Errorf("journey panel lacks %q", want)
 		}
 	}
 }

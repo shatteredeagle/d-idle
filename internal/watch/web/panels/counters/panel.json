@@ -1,0 +1,21 @@
+{
+  "schema": "watch.panel/1",
+  "version": 1,
+  "id": "counters",
+  "title": "Now and why",
+  "band": "side",
+  "size": "m",
+  "priority": 24,
+  "tab": "hero",
+  "defaultOpen": true,
+  "endpoint": "/api/glance",
+  "poll": 2,
+  "unlock": "",
+  "skeleton": 0,
+  "optIn": true,
+  "fit": true,
+  "slot": true,
+  "cockpitOnly": true,
+  "owner": "uilive2",
+  "doc": "docs/research/ui-audit-2026-12-07.md"
+}
