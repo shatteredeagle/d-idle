@@ -16,8 +16,8 @@ import (
 
 // Skill unlocks (TASK-133, ADR 0018 item 6, docs/skill-unlocks.md). A per-class table says which skills the hero may
 // not spend a point on until an event happened (a quest, a waypoint, a boss, an item, a clvl). The unlock is one more
-// refusal of the Rule; points are never banked: a refused row flows to the next legal row exactly as it does for a
-// skills.txt prerequisite, so an unlock can reorder the build but never saves a point.
+// refusal of the Rule, so a locked row holds its points until the event, exactly as a row whose required level is not
+// reached (BUILDDRIFT, owner direction 2026-12-07: a point never goes to a later row). Not wired in production.
 
 // UnlockEntry locks one skill until its event.
 type UnlockEntry struct {
