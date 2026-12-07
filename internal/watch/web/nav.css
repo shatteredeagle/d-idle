@@ -96,7 +96,7 @@
   :root[data-mode="overlay"] { --d-hdr-h: 0px; }
   /* the pages that kept their old band: the brand moved up here; Skills, Points and Loadout lose the band's second status line (this header says it) */
   .d-band-status > .d-brand:empty { display: none; }
-  body[data-page="skills"] .d-band-status { display: none; }
+  [data-page="skills"] .d-band-status { display: none; }
 
   /* fixed frames of the pages that are not part of this card subtract the header too (their own files still say 100dvh) */
   :root [data-chars], :root .cs, :root .cv, :root .cv-root { block-size: calc(100dvh - var(--d-nav-h, 0px) - var(--d-hdr-h, 0px)); }
