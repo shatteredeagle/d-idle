@@ -200,7 +200,6 @@ cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navcorpus
 cmd/navinfer/main.go  credit-runner  navbot
-cmd/navtemplate/  pro-runner  navtemplate
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -229,7 +228,6 @@ data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
-data/navtemplate/  pro-runner  navtemplate
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
@@ -289,7 +287,6 @@ docs/knobs.md  credit-runner  stage2
 docs/knobs.md  credit-runner  stalls
 docs/knobs.md  live-agent  barbsmelevers
 docs/nav-corpus.md  credit-runner  navcorpus
-docs/nav-template-coverage.md  pro-runner  navtemplate
 docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/potions-belt.json  credit-runner  sorcenergy2
 docs/probes/  credit-runner  palproof5
