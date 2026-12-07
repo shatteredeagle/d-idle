@@ -20,6 +20,7 @@ verified: U
 owns:
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"
+  - "internal/bot/goal.go"
   - "docs/invariants.md"
 evidence: "go vet and go test -p 1 ./internal/bot on the worker host; no live run"
 result: "potion-not-drunk counts only with a hostile near now or seen near within 5 s (row field Recent); idle hurt hero (hostiles=0, life 49% under line 50%) no longer fires, a fight with no drink still does, tested on the Sorceress and Paladin heroes. Not verified live. Finding: the same run (job 76af5b) also had a real hit with hostiles=3 at life 43% during a quest travel step (the quest step preempted the fight, the drink did not fire); that stays a hit and needs its own card."

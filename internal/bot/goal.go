@@ -381,9 +381,13 @@ func (r *Runner) holdForReward(s *d2.Snapshot, plan ChorePlan) bool {
 	if s != nil && s.Player != nil && s.Player.InTown() && !restockReason(plan.Reason) {
 		return false
 	}
+	pending := r.questRewardPending(s) && r.rewardWalkedHome()
+	now := r.e.Clock.Now()
+	r.obMu.Lock() // the guard goroutine and the loop both get here
 	began := r.loop.rewardSince.IsZero()
-	hold, since := holdTripForReward(r.questRewardPending(s) && r.rewardWalkedHome(), r.loop.rewardSince, r.e.Clock.Now())
+	hold, since := holdTripForReward(pending, r.loop.rewardSince, now)
 	r.loop.rewardSince = since
+	r.obMu.Unlock()
 	if hold && began { // once per hold: the line was written three times a second (live 2026-11-28, L4)
 		r.e.Log.Info("trip held: a quest reward is pending, the board walks home first", "reason", plan.Reason)
 	}
