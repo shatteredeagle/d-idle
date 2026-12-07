@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb623faf2 12-07 03:05 `Merge agent/andykit: andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level` (andykit)
 - 27558967d 12-07 01:53 `Merge agent/healholdtap: healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold` (healholdtap)
 - 2fdf5744c 12-07 01:25 `Merge agent/beltslotlift: Merge branch 'main' into beltslotlift` (beltslotlift)
 - 02d44b621 12-07 01:22 `Merge branch 'main' into beltslotlift` (-)
@@ -258,5 +259,4 @@
 - 71b6dba26 12-07 00:48 `Merge branch 'main' into questgates` (-)
 - 09bcf6dce 12-07 00:43 `Merge agent/slpaths: slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains` (slpaths)
 - 453ed279d 12-06 23:56 `Merge agent/handintap: handintap: scenario tapper hands in again after a finished hand-in` (handintap)
-- 85c0b9ba5 12-06 22:39 `Merge agent/parkletgo: Merge branch 'main' into parkletgo` (parkletgo)
 <!-- statusgen:end -->
