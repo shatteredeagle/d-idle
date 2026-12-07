@@ -536,3 +536,52 @@ func TestTapperLogsTheOfferReasonOfAHeldRow(t *testing.T) {
 		t.Fatalf("log %s", log.String())
 	}
 }
+
+// Job 20261206-225729-3dcf12-8cf1c8 (Paladin seed 2600): the Den hand-in finished at minute 13 and the board kept it as its
+// last hand-in (state done). That view held every later Hand in tap, so The Search for Cain waited for its report hand-in
+// until the bot's 60-minute stall watchdog ended the run. A finished hand-in must not block the next one; a running one must.
+func TestTapperHandsInAgainAfterAFinishedHandIn(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	ctx := context.Background()
+	for _, quests := range []string{"*", "den_of_evil,search_for_cain"} {
+		tp := newTapper(srv.URL, srv.URL, "tok", quests, nil, io.Discard)
+		rows := `"quests":[{"id":"den_of_evil","chunks":[{"id":"clear_den","state":"done"}]},
+		 {"id":"search_for_cain","chunks":[{"id":"report","state":"awaiting_handin","action":{"verb":"handin","label":"Hand in"}}]}]`
+		for _, st := range []string{"done", "failed", "blocked"} {
+			b.set(`{"awaiting":{"quest":"search_for_cain","chunk":"report","state":"awaiting_handin"},
+			 "handIn":{"quest":"den_of_evil","chunk":"clear_den","state":"` + st + `"},` + rows + `}`)
+			if tap, _, _ := tp.Step(ctx); tap != "handin report" {
+				t.Fatalf("%s: last hand-in %s: tap %q, want handin report", quests, st, tap)
+			}
+			tp.handing = ""
+		}
+		for _, st := range []string{"running", "confirming"} {
+			b.set(`{"awaiting":{"quest":"search_for_cain","chunk":"report","state":"awaiting_handin"},
+			 "handIn":{"quest":"den_of_evil","chunk":"clear_den","state":"` + st + `"},` + rows + `}`)
+			if tap, _, _ := tp.Step(ctx); tap != "" {
+				t.Fatalf("%s: hand-in %s: tapped %q while a dialogue is on", quests, st, tap)
+			}
+		}
+	}
+}
+
+// The scripted-taps engine had the same hold as the HTTP tapper: a finished hand-in kept in the view blocked the next one.
+func TestTapEngineHandsInAgainAfterAFinishedHandIn(t *testing.T) {
+	press := func(string, string, string) {}
+	for i, st := range []string{"done", "failed", "blocked", "running", "confirming"} {
+		e := scenario.NewTapEngine(scenario.TapScript{Quest: "*", EveryS: 10})
+		v := boardWith("search_for_cain", "report", "handin")
+		v.Quests[0].Chunks[0].State = "awaiting_handin"
+		v.Awaiting = &questboard.RunView{Quest: "search_for_cain", Chunk: "report"}
+		v.HandIn = &questboard.HandInView{Quest: "den_of_evil", Chunk: "clear_den", State: st}
+		want := "handin report"
+		if i >= 3 {
+			want = "" // a dialogue is still on
+		}
+		if got := e.Poll(v, 10, press); got != want {
+			t.Fatalf("last hand-in %s: tap %q, want %q", st, got, want)
+		}
+	}
+}

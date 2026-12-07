@@ -66,7 +66,9 @@ type boardView struct {
 	Blocked *struct {
 		Quest, Chunk, Why string
 	} `json:"blocked"`
-	HandIn any `json:"handIn"`
+	// HandIn is the hand-in in flight OR the last one that finished (questboard.HandInView): only running and
+	// confirming mean a dialogue is still on (inFlight).
+	HandIn *handInView `json:"handIn"`
 	Offers []struct {
 		Quest, Chunk, Why string
 		Startable         bool
@@ -84,6 +86,12 @@ type boardView struct {
 		}
 	} `json:"quests"`
 }
+
+type handInView struct{ Quest, Chunk, State string }
+
+// inFlight says whether the view is a dialogue still going on (scenario.HandInInFlight): the board keeps the last hand-in
+// after it ended, so a non-nil view alone is not a hand-in in flight.
+func (h *handInView) inFlight() bool { return h != nil && scenario.HandInInFlight(h.State) }
 
 // wants says whether the tapper plays this quest: quest is one id, a comma list in board order, or "*" for every quest of the
 // board (a campaign driver: Start on each startable chunk, in the board's own order, until the budget ends).
@@ -213,7 +221,8 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 	if t.handing != "" && t.handInPending(v) {
 		return "", false, nil // a Start tap now would cancel the hand-in dialogue (necro.act1-stage1, 2026-11-23: 'waiting: context canceled')
 	}
-	if v.HandIn == nil || v.Running == nil && v.Awaiting == nil {
+	handInBusy := v.HandIn.inFlight()
+	if !handInBusy || v.Running == nil && v.Awaiting == nil {
 		for _, q := range v.Quests {
 			if !t.wants(q.ID) {
 				continue
@@ -226,7 +235,7 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 				if a.Verb != "handin" && t.campaign() && t.skipped(q.ID, c.ID) {
 					continue
 				}
-				if a.Verb == "handin" && v.HandIn != nil || (a.Verb == "start" || a.Verb == "try") && v.Running != nil {
+				if a.Verb == "handin" && handInBusy || (a.Verb == "start" || a.Verb == "try") && v.Running != nil {
 					continue
 				}
 				tap = a.Verb + " " + c.ID
