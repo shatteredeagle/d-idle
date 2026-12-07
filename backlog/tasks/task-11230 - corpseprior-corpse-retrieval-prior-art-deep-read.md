@@ -21,7 +21,7 @@ owns:
   - "docs/research/priorart/corpse-retrieval-prior-art-2026-12-07.md"
   - "docs/research/priorart/REGISTER.md"
 evidence: "docs only; sources read at clones f74106d, cf741fd, e938a70, 91a0455 with files and functions cited"
-result: "Prior-art note on corpse retrieval: detection, decision, preparation, tracker failure classes, compared with internal/bot death.go and corpsereset.go, gaps and 5 ideas tagged V or S; register rows P074 to P076. Docs only, no code, nothing run live."
+result: "Prior-art note on corpse retrieval: detection, decision, preparation, tracker failure classes, compared with internal/bot death.go and corpsereset.go, gaps and 5 ideas tagged V or S; register rows P075 to P077 (P074 is the nav prior-art note, agent/navprior). Docs only, no code, nothing run live."
 exclusive: []
 contracts: []
 ---
