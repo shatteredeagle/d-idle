@@ -20,6 +20,8 @@ controls: TODO
 owns:
   - "docs/probes/slice-ab-2026-12-07.md"
   - "data/seeds/heldout.d/sliceab.json"
+partial: true
+partial_reason: "A/B not run: M4 lab disk full, M1 over cap; blocked on the lab, see the probe doc"
 result: "NOT RUN: #2376 merged 13:06 EST (merge commit dc731ef37, A = aea09fcd3), but the M4 Mac lab disk was full (about 110 MB free, 46 GB of old run dirs under maclab/runs) so every job died in the Go build with no space left on device; M1 over cap. No kill counts exist. Seeds registered, exact launch commands in docs/probes/slice-ab-2026-12-07.md. Not verified live."
 exclusive: []
 contracts: []
