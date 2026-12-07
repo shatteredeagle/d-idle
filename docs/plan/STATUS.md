@@ -248,6 +248,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f0654fa56 12-07 16:57 `Merge agent/dlreview1207: Merge branch 'main' into dlreview1207` (dlreview1207)
+- 3f34f6002 12-07 16:56 `Merge branch 'main' into dlreview1207` (-)
 - 6bb82e6ed 12-07 16:53 `Merge agent/backlogdrift1207: Merge branch 'main' into backlogdrift1207` (backlogdrift1207)
 - 781cdf1f4 12-07 16:53 `Merge agent/decisions1207: Merge branch 'main' into decisions1207` (decisions1207)
 - 5841b33e5 12-07 16:53 `Merge agent/uiaudit: Merge branch 'main' into uiaudit` (uiaudit)
@@ -256,6 +258,4 @@
 - 08d69dc12 12-07 16:47 `Merge branch 'main' into decisions1207` (-)
 - b86f6c80c 12-07 16:47 `Merge branch 'main' into uiaudit` (-)
 - 417b32aef 12-07 16:47 `Merge branch 'main' into cruftA` (-)
-- 18949d0ef 12-07 16:36 `Merge agent/navcorpus: Merge branch 'main' into navcorpus` (navcorpus)
-- 504238399 12-07 16:34 `Merge branch 'main' into navcorpus` (-)
 <!-- statusgen:end -->
