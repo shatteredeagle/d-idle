@@ -253,6 +253,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 23099ad78 12-07 13:14 `Merge agent/navledger: Merge branch 'main' into navledger` (navledger)
+- 9beffd43e 12-07 13:13 `Merge branch 'main' into navledger` (-)
 - 5da99c089 12-07 13:08 `Merge agent/itemsvc: Merge branch 'main' into itemsvc` (itemsvc)
 - b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
 - dc731ef37 12-07 12:56 `Merge agent/gameclock: Merge branch 'main' into gameclock` (gameclock)
@@ -261,6 +263,4 @@
 - 3d11db26c 12-07 12:51 `Merge branch 'main' into imbuesock` (-)
 - 82cb0d182 12-07 12:48 `Merge agent/imbuechoice: Merge branch 'main' into imbuechoice` (imbuechoice)
 - 835550e9c 12-07 12:47 `Merge branch 'main' into imbuechoice` (-)
-- ea2e5a15e 12-07 12:46 `Merge agent/navroot: Merge branch 'main' into navroot` (navroot)
-- f02fbfe6b 12-07 12:44 `Merge branch 'main' into navroot` (-)
 <!-- statusgen:end -->
