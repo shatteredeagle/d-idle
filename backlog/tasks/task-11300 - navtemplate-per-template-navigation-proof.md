@@ -1,11 +1,11 @@
 ---
 id: TASK-11300
 title: 'navtemplate: per-template navigation proof over the level templates'
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-07T20:40:00Z'
-updated_date: '2026-12-07T20:40:00Z'
+updated_date: '2026-12-07T21:38:00Z'
 labels:
   - bot
   - feature
