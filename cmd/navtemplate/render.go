@@ -29,7 +29,9 @@ func newTileSet(g *gameData, cache map[string][]dt1Tile, files []string) (*tileS
 			}
 			cache[f] = tl
 		}
-		for i := range tl {
+		// Each file's tiles in reverse file order (the game's hash bucket lists are built by inserting at the front; V:
+		// the d2d fork's tile_candidates, FUN_00604ae0): the first candidate is the one a key without rarity places.
+		for i := len(tl) - 1; i >= 0; i-- {
 			k := tl[i].Key
 			if len(ts.byKey[k]) < 40 {
 				ts.byKey[k] = append(ts.byKey[k], &tl[i])
@@ -157,10 +159,12 @@ func render(d *ds1, ts *tileSet, o renderOpts) *coll {
 					seen[k] = true
 					c.usedKeys = append(c.usedKeys, k)
 				}
-				if len(vs) == 0 {
-					// No tile for the key (hidden marker walls such as style 49 with bit 31): nothing is placed, so
-					// it adds no collision (calib: drlg-dump's grids are open there).
+				if len(ts.byKey[k]) == 0 {
+					// No tile of its own: the game places the list's fallback (orientation 10 style 0 sequence 0,
+					// pickable), or nothing when the list has none. Missing counts these for the level type fit.
 					c.Missing[k] = true
+				}
+				if len(vs) == 0 {
 					continue
 				}
 				frames := o.animate && ts.byKey[k] != nil && ts.byKey[k][0].Animated

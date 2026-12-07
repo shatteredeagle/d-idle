@@ -52,7 +52,7 @@ func Act4() map[string]*Script {
 // builds are weak against him; his Holy Freeze-like chill is old lore (U), so the script steps away when hurt like
 // Duriel's. Floor 30 (runs.json R).
 func izual() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameIzual, Act: 4, WP: AreaCityOfTheDamned, Route: []int{AreaPlainsOfDespair}, Arena: AreaPlainsOfDespair,
 		Match:  Match{Class: ClassIzual, UniqueNo: -1},
 		Anchor: Anchor{Preset: &PresetRef{Kind: PresetNPC, ID: ClassIzual}},
@@ -60,13 +60,13 @@ func izual() *Script {
 			{Name: "west", Pos: Pt{-14, 14}, Rel: true},
 			{Name: "east", Pos: Pt{14, 14}, Rel: true},
 		},
-		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
-		Hazards:  []Hazard{NoPotionLowLife(35), ColdAura(7, 12, 55), RaisedAdds(6, 12, 10*time.Second)},
-		MinLevel: [3]int{30, 55, 78}, MinPotions: 4, RouteMinLifePct: 50,
-		Timeout: 15 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Kite:         &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
+		Hazards:      []Hazard{NoPotionLowLife(35), ColdAura(7, 12, 55), RaisedAdds(6, 12, 10*time.Second)},
+		MinLevel:     [3]int{30, 55, 78},
+		Timeout:      15 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 25,
 		Loot: LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // Hephasto the Armorer: super unique 41 standing at the Hellforge in the River of Flame (waypoint 29). The preset of
@@ -74,7 +74,7 @@ func izual() *Script {
 // always taken. Normal poison resist is -50 (V). The task layer only sends the character when the Soulstone is in
 // the pack.
 func hephasto() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameHephasto, Act: 4, WP: AreaRiverOfFlame, Arena: AreaRiverOfFlame,
 		Match:  Match{Class: ClassHephasto, UniqueNo: uniqueHephasto, Name: "Hephasto the Armorer"},
 		Anchor: Anchor{Preset: &PresetRef{Kind: PresetObject, ID: presetHellforge}},
@@ -82,13 +82,13 @@ func hephasto() *Script {
 			{Name: "west", Pos: Pt{-12, 12}, Rel: true},
 			{Name: "east", Pos: Pt{12, 12}, Rel: true},
 		},
-		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
-		Hazards:  []Hazard{NoPotionLowLife(35), RaisedAdds(6, 12, 10*time.Second)},
-		MinLevel: [3]int{28, 55, 78}, MinPotions: 3,
-		Timeout: 10 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Kite:         &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
+		Hazards:      []Hazard{NoPotionLowLife(35), RaisedAdds(6, 12, 10*time.Second)},
+		MinLevel:     [3]int{28, 55, 78},
+		Timeout:      10 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 20,
 		Loot: LootSpec{Radius: 30, Quest: []string{"Hell Forge Hammer"}, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // FireWall steps away from a Diablo fire wall (Fire Storm / Lightning Hose pools, S) when the player stands within
@@ -104,7 +104,7 @@ func FireWall(near, away int) Hazard {
 // escapes. Floor 30 (runs.json R, progression-normal). The script is run through RunDiablo.
 func diablo() *Script {
 	star := ChaosStar
-	return &Script{
+	return withLines(&Script{
 		Name: NameDiablo, Act: 4, WP: AreaRiverOfFlame, Route: []int{AreaChaosSanctuary}, Arena: AreaChaosSanctuary,
 		Match:  Match{Class: ClassDiablo, UniqueNo: -1, Name: NameDiablo},
 		Anchor: Anchor{Boss: true, Hint: &star},
@@ -112,13 +112,13 @@ func diablo() *Script {
 			{Name: "west", Pos: Pt{-16, 14}, Rel: true},
 			{Name: "east", Pos: Pt{16, 14}, Rel: true},
 		},
-		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 14},
-		Hazards:  []Hazard{NoPotionLowLife(35), FireWall(6, 14), RaisedAdds(8, 12, 10*time.Second)},
-		MinLevel: [3]int{30, 55, 80}, MinPotions: 5, RouteMinLifePct: 50,
-		Timeout: 20 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Kite:         &Kite{Range: 8, Every: 2 * time.Second, Away: 14},
+		Hazards:      []Hazard{NoPotionLowLife(35), FireWall(6, 14), RaisedAdds(8, 12, 10*time.Second)},
+		MinLevel:     [3]int{30, 55, 80},
+		Timeout:      20 * time.Minute,
 		PostKillWait: 3 * time.Second, PostClear: 30,
 		Loot: LootSpec{Radius: 35, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // RunDiablo is the whole Terror's End leg: reach the Sanctuary (River of Flame waypoint, then the Vis hop), open the

@@ -1,10 +1,11 @@
 ---
 id: TASK-1411
 title: 'sorcnew: Sorceress proof run on the new build (sorcstd table, seed 12)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-30T22:49:00Z'
+updated_date: '2026-12-07T21:38:00Z'
 labels:
   - bot
   - probe

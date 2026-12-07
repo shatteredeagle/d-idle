@@ -410,7 +410,7 @@ func (f *Fighter) curseUp(nd *NecroParams, u d2.Unit, sp SkillSpec) bool {
 	rec, seen := f.necro.curseAt[curseKey{u.ID, sp.ID}]
 	if !seen {
 		for k, r := range f.necro.curseAt {
-			if k.skill == sp.ID && r.tries < 3 && f.now().Sub(r.at) < nd.curseLife() && dist(u.X, u.Y, r.x, r.y) <= nd.curseCover() {
+			if k.skill == sp.ID && r.tries < 3 && f.now().Sub(r.at) < f.curseLifeFor(nd, sp) && dist(u.X, u.Y, r.x, r.y) <= nd.curseCover() {
 				return true
 			}
 		}
@@ -422,7 +422,26 @@ func (f *Fighter) curseUp(nd *NecroParams, u d2.Unit, sp SkillSpec) bool {
 	if st := nd.curseState(sp.Name); st != 0 && f.necro.learned[st] {
 		return f.now().Sub(rec.at) < 2*time.Second // cast just now: give the state time to show
 	}
-	return f.now().Sub(rec.at) < nd.curseLife()
+	return f.now().Sub(rec.at) < f.curseLifeFor(nd, sp)
+}
+
+// curseLifeFor is how long a cast of this curse is remembered when its state is not readable: the table duration at the
+// skill's level (auralencalc, V skills.txt 1.14d: every Necromancer curse is ln34, Decrepify 4 s and Amplify Damage 8 s at
+// level 1) when the catalog has it, never longer than the profile's curseLifeSec. The profile number alone said 30 s for
+// a curse that lasts 4 s, so a lapsed curse still counted as up.
+func (f *Fighter) curseLifeFor(nd *NecroParams, sp SkillSpec) time.Duration {
+	life := nd.curseLife()
+	if f.cat == nil {
+		return life
+	}
+	if sk := f.cat.Skill(sp.ID); sk != nil {
+		if fr, ok := sk.AuraFrames(max(sp.Level, 1)); ok {
+			if d := time.Duration(fr) * time.Second / 25; d < life {
+				return d
+			}
+		}
+	}
+	return life
 }
 
 // Curse casts the best curse at the best target of the pack, once, and re-reads the state to learn whether the state
