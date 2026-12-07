@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into issuefinal <!--sg:agent/issuefinal-->
 - Merge branch 'main' into uidecisions <!--sg:agent/uidecisions-->
 - repairauto: leakcheck wording <!--sg:agent/repairauto-->
 - Merge branch 'main' into potionpause <!--sg:agent/potionpause-->

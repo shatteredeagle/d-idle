@@ -248,6 +248,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 210999a75 12-06 21:16 `Merge agent/issuefinal: Merge branch 'main' into issuefinal` (issuefinal)
+- b7c286878 12-06 21:15 `Merge branch 'main' into issuefinal` (-)
 - 3dfc7795f 12-06 21:10 `Merge agent/uidecisions: Merge branch 'main' into uidecisions` (uidecisions)
 - ff4a1d1d6 12-06 21:08 `Merge branch 'main' into uidecisions` (-)
 - 1e2c6007e 12-06 21:01 `Merge agent/repairauto: repairauto: leakcheck wording` (repairauto)
@@ -256,6 +258,4 @@
 - 02819458b 12-06 20:23 `Merge origin/main into potionpause` (-)
 - c51a2e589 12-06 20:22 `Merge agent/armorrebuy: Merge branch 'main' into brokengear` (armorrebuy)
 - 6a061ceb7 12-06 20:21 `Merge branch 'main' into brokengear` (-)
-- 5d73c5573 12-06 20:11 `Merge agent/monkgate: monkgate: card result and criteria` (monkgate)
-- 9c239e325 12-06 19:48 `Merge agent/corpseretrieve: corpseretrieve: knobs.md for the three corpse knobs` (corpseretrieve)
 <!-- statusgen:end -->
