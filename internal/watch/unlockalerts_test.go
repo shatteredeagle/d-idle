@@ -503,3 +503,23 @@ func TestShippedLadderHasTheAlertsRow(t *testing.T) {
 		}
 	}
 }
+
+// A waiting item choice alerts once the alerts row is bought (it is no safety alert, so never free) and never names an item.
+func TestChoiceWaitingAlertIsGenericAndGated(t *testing.T) {
+	l, _ := unlock.Parse([]byte(alertsLadder))
+	eng, _ := unlock.Open("", "p", l, nil)
+	now := 1000.0
+	if got := newTestAlerts(t, "sorceress", &now, &Unlocks{Engine: eng}).Emit(AlertEvent{Kind: "choice_waiting"}); len(got) != 0 {
+		t.Fatalf("raised while the row is locked: %+v", got)
+	}
+	if _, err := eng.Buy("alerts", okSpender{}); err != nil {
+		t.Fatal(err)
+	}
+	got := newTestAlerts(t, "sorceress", &now, &Unlocks{Engine: eng}).Emit(AlertEvent{Kind: "choice_waiting"})
+	if len(got) != 1 || got[0].Rule != "choice_waiting" || got[0].Free || got[0].Severity != "info" {
+		t.Fatalf("%+v", got)
+	}
+	if strings.Contains(strings.ToLower(got[0].Text), "imbue") || strings.Contains(got[0].Text, "{") {
+		t.Fatalf("text %q", got[0].Text)
+	}
+}
