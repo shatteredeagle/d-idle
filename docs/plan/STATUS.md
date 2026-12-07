@@ -249,7 +249,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 502794e40 12-07 17:01 `Merge agent/necrorerun: Merge branch 'main' into TASK-12420` (necrorerun)
 - ecefeb7b8 12-07 17:01 `Merge agent/navtemplate2: Merge branch 'main' into navtemplate2` (navtemplate2)
+- f30b140ce 12-07 16:57 `Merge branch 'main' into TASK-12420` (-)
 - c5d8bd997 12-07 16:57 `Merge branch 'main' into navtemplate2` (-)
 - f0654fa56 12-07 16:57 `Merge agent/dlreview1207: Merge branch 'main' into dlreview1207` (dlreview1207)
 - 3f34f6002 12-07 16:56 `Merge branch 'main' into dlreview1207` (-)
@@ -257,6 +259,4 @@
 - 781cdf1f4 12-07 16:53 `Merge agent/decisions1207: Merge branch 'main' into decisions1207` (decisions1207)
 - 5841b33e5 12-07 16:53 `Merge agent/uiaudit: Merge branch 'main' into uiaudit` (uiaudit)
 - 5aca618d0 12-07 16:53 `Merge agent/cruftA: Merge branch 'main' into cruftA` (cruftA)
-- 1976d1fd5 12-07 16:47 `Merge branch 'main' into backlogdrift1207` (-)
-- 08d69dc12 12-07 16:47 `Merge branch 'main' into decisions1207` (-)
 <!-- statusgen:end -->
