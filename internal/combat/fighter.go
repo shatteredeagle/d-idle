@@ -75,12 +75,13 @@ type Fighter struct {
 	commit  commitState // target commitment and requeues (commit.go)
 	rng     *rand.Rand
 
-	keys          map[int]string // skill id -> verified F-key
-	dmu           sync.Mutex     // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
-	board         atomic.Bool    // a board boss run is running (SetBoard): a boss kill line says path=board
-	staged        atomic.Bool    // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
-	mercWatchOff  atomic.Bool    // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
-	sendMu        sync.Mutex     // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
+	keys          map[int]string                // skill id -> verified F-key
+	dmu           sync.Mutex                    // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
+	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
+	staged        atomic.Bool                   // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
+	stagedYield   atomic.Pointer[StagedYieldFn] // the boss runner's retreat line while staged (SetStagedYield, stagedyield.go)
+	mercWatchOff  atomic.Bool                   // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
+	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	heal          healEffect // the healing potion still working (potioneffect.go)
 	manaChickenAt time.Time  // last chicken caused by the mana-burn watch (hard.go)

@@ -318,6 +318,14 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			continue
 		}
 
+		// 1.4 staged boss fight: the runner's retreat line is crossed, hand the decision back now, not at the end of the slice.
+		// Only the runner's own Kill or Clear yields; a fight a walk yielded into (the retreat walk itself) fights on.
+		if !sp.yield && !sp.noRetreat && f.stagedYieldNow(pct(p.Life, p.MaxLife), hs) {
+			st.endWhy = "stagedYield"
+			f.info("staged: retreat line crossed, back to the boss runner", "life", pct(p.Life, p.MaxLife), "hostiles", len(hs))
+			return res, ErrStagedYield
+		}
+
 		// 1.5 a healing potion for a hurt merc (after survival: the player's own potions come first)
 		if f.mercPotion(snap, hs) {
 			f.eng(st, journal.CodePreemptedBy, journal.FamPotion, nil, "act", "merc_potion")
