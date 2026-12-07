@@ -47,6 +47,7 @@
 | auraoffclass | proposed | - | `internal/bot/` | - |
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
+| navexec2 | in-progress | - | `internal/nav/`<br>`docs/nav-executor-coverage.md` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
@@ -233,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e97eb0df4 12-07 17:36 `Merge agent/navexec2: Merge branch 'main' into navexec2` (navexec2)
+- 5300fec33 12-07 17:30 `Merge branch 'main' into navexec2` (-)
 - b1eb8fe6d 12-07 17:24 `Merge agent/uihdr: Merge branch 'main' into uihdr` (uihdr)
 - 23cd56c3b 12-07 17:23 `Merge branch 'main' into uihdr` (-)
 - c0480a91c 12-07 17:22 `Merge agent/dlapply1207: Merge branch 'main' into dlapply1207` (dlapply1207)
@@ -241,6 +244,4 @@
 - e3b40d2c0 12-07 17:10 `Merge agent/backlogdrift2: Merge branch 'main' into backlogdrift2` (backlogdrift2)
 - 2c741413f 12-07 17:10 `Merge agent/feedretire: Merge branch 'main' into feedretire` (feedretire)
 - 7e865cfb4 12-07 17:10 `Merge agent/modeflag: Merge branch 'main' into modeflag` (modeflag)
-- a263d2880 12-07 17:06 `Merge branch 'main' into dochyg` (-)
-- c79c6f5f3 12-07 17:06 `Merge branch 'main' into backlogdrift2` (-)
 <!-- statusgen:end -->
