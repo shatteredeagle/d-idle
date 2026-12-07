@@ -56,7 +56,7 @@ func fitHarness(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, `<!doctype html><html><head><meta charset="utf-8"><title>fit</title></head><body style="margin:0;background:#888">
 <iframe id="f" src="%s" width="%d" height="%d" style="border:0;display:block"></iframe><pre id="fit-result"></pre>
 <script type="module">
-import { measure, hits, expects, overlayState, charsNow, vaultNow, navNow, textScale } from '/__fit/fit.js';
+import { measure, hits, expects, overlayState, charsNow, vaultNow, navNow, journeyNow, textScale } from '/__fit/fit.js';
 const pop = (d, sel, c) => {
   const n = d.querySelector(sel), r = n && !n.hidden ? n.getBoundingClientRect() : null;
   if (!r || !r.width) return { open: false, sel };
@@ -111,6 +111,7 @@ f.addEventListener('load', async () => {
       }
     }
     m.ov = overlayState(f.contentWindow);
+    if (steps.length) m.journey = journeyNow(f.contentWindow);
     if (steps.length) m.nav = navNow(f.contentWindow); // the page after its pressing: the More sheet is open now
     if (o.ts) m.ts = textScale(f.contentWindow);
     m.flow = !!o.flow; // a page that is a document (Skills, Points, Return ...): it scrolls on purpose
@@ -186,14 +187,15 @@ type fitResult struct {
 		Covers bool   `json:"covers"`
 		Sheet  any    `json:"sheet"`
 	} `json:"pop"`
-	Expect map[string]bool `json:"expect"`
-	Flow   bool            `json:"flow"`
-	TS     *fitTS          `json:"ts"`
-	Nav    *fitNav         `json:"nav"`
-	Builds *fitBuilds      `json:"builds"`
-	Chars  *fitChars       `json:"chars"`
-	Vault  *fitVault       `json:"vault"`
-	Ov     *struct {
+	Expect  map[string]bool `json:"expect"`
+	Flow    bool            `json:"flow"`
+	TS      *fitTS          `json:"ts"`
+	Nav     *fitNav         `json:"nav"`
+	Builds  *fitBuilds      `json:"builds"`
+	Journey *fitJourney     `json:"journey"`
+	Chars   *fitChars       `json:"chars"`
+	Vault   *fitVault       `json:"vault"`
+	Ov      *struct {
 		Open       []string `json:"open"`
 		Menu       []string `json:"menu"`
 		MenuScroll []string `json:"menuScroll"`
@@ -346,6 +348,7 @@ func (r fitResult) judge() []string {
 		}
 		bad := r.Nav.judge(r.VW)
 		bad = append(bad, r.Builds.judge(r.VW, r.ScrollW)...)
+		bad = append(bad, r.Journey.judge(r.VW, r.ScrollW)...)
 		if r.Builds != nil { // the Build tab's detail page presses Details and expects Choose to be reachable
 			bad = append(bad, r.clickVerdict()...)
 		}
@@ -515,6 +518,51 @@ func (r fitResult) clickVerdict() []string {
 				bad = append(bad, "after pressing "+r.Clicked+", "+sel+" is not hittable (the sheet is clipped or covered)")
 			}
 		}
+	}
+	return bad
+}
+
+// fitJourney is the Journey page as the page shows it (fit.js journeyPage).
+type fitJourney struct {
+	Header   bool     `json:"header"`
+	Sections []string `json:"sections"`
+	Small    []string `json:"small"`
+	Question []string `json:"question"`
+	Past     []string `json:"past"`
+	Names    []string `json:"names"`
+}
+
+// judge says what is wrong with the Journey page: the shared header is there, the Now and Finished sections (and the count of what is
+// still ahead) are there, no control is under 44 px, nothing asks a question, nothing runs past the window or the page scrolls sideways.
+// A nil one (a page without the Journey) is not judged here; fitDir requires it on journey-NAME pages.
+func (j *fitJourney) judge(vw, scrollW int) []string {
+	if j == nil {
+		return nil
+	}
+	var bad []string
+	if !j.Header {
+		bad = append(bad, "the Journey has no shared header")
+	}
+	for _, want := range []string{"jn-current", "jn-finished", "jn-ahead"} {
+		found := false
+		for _, s := range j.Sections {
+			found = found || s == want
+		}
+		if !found {
+			bad = append(bad, "the Journey has no "+want+" section")
+		}
+	}
+	for _, s := range j.Small {
+		bad = append(bad, "Journey target under 44 px: "+s)
+	}
+	for _, s := range j.Question {
+		bad = append(bad, "Journey asks a question: "+s)
+	}
+	for _, s := range j.Past {
+		bad = append(bad, "Journey ends outside the window: "+s)
+	}
+	if scrollW > vw {
+		bad = append(bad, fmt.Sprintf("the page scrolls sideways: scrollWidth %d > innerWidth %d", scrollW, vw))
 	}
 	return bad
 }
@@ -712,6 +760,8 @@ var mustFail = map[string]string{
 	"fit-questdefect-small-": "target under 44 px",
 	"fit-questdefect-words-": "quest words",
 	"fit-questdefect-two-":   "more than one overlay is open",
+	// the Journey page (card uijourney): the real page with one defect put back (defectCSS j-small, fixtures_quests.go)
+	"fit-journeydefect-small-": "Journey target under 44 px",
 	// the phone's storage tab (card uiphone): the real page with one defect of the 2026-11-15 screenshot put back (defectCSS in fixtures_phone.go)
 	"fit-phonedefect-label-":     "label over art",
 	"fit-phonedefect-acts-":      "action buttons: ",
@@ -793,6 +843,9 @@ func fitDir(dir string) ([]string, bool, error) {
 			continue
 		}
 		bad := r.judge()
+		if strings.HasPrefix(name, "fit-journey-") && r.Journey == nil {
+			bad = append(bad, "the page has no Journey")
+		}
 		// the browser window must really be the size the name says, or the numbers are for another page
 		if wh := reSize.FindStringSubmatch(name); wh != nil && (strconv.Itoa(r.VW) != wh[1] || strconv.Itoa(r.VH) != wh[2]) {
 			lines = append(lines, fmt.Sprintf("FAIL %s: the viewport is %dx%d, not %sx%s", name, r.VW, r.VH, wh[1], wh[2]))

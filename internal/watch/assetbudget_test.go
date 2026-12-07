@@ -91,6 +91,8 @@ func cockpitPanelFiles(t *testing.T) []string {
 			}
 		}
 	}
+	// the Journey page is imported by quest-board and quest-list (a ../ import the scan above does not follow): count it
+	out = append(out, "panels/journey/panel.js", "panels/journey/panel.css")
 	sort.Strings(out)
 	return out
 }
@@ -119,5 +121,6 @@ func TestAssetBudget(t *testing.T) {
 }
 
 // budgetCeiling is today's measured gzip total plus about 8 percent (docs/ui-design-system.md "Asset budget").
+// Cockpit 184,000 (card uijourney, was 182,000): measured 182,730 (V: the test log) with uilive2 merged; the Journey page (panels/journey, its jn-* rules and the Journey files the scan does not follow) is the added ~0.7 KB over the board list it replaces.
 // watch.html 182000 (was 180000, card uilive2): the new counters panel (Now line, counter row, Why feed) adds about 3 KB of gzip JS and CSS; the same card removes the question buttons and answers from needs-you.
-var budgetCeiling = map[string]int{"watch.html": 182000, "vault.html": 110000}
+var budgetCeiling = map[string]int{"watch.html": 184000, "vault.html": 110000}
