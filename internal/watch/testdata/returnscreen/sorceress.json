@@ -8,6 +8,43 @@
  "deaths": [
   "killed by Corpsefire in Den of Evil"
  ],
+ "stats": [
+  {
+   "label": "Time away",
+   "value": "4 h 00 min"
+  },
+  {
+   "label": "Monsters killed",
+   "value": "3"
+  },
+  {
+   "label": "Deaths",
+   "value": "1"
+  },
+  {
+   "label": "Close calls",
+   "value": "1"
+  },
+  {
+   "label": "Town trips",
+   "value": "1"
+  },
+  {
+   "label": "Quests done",
+   "value": "1"
+  },
+  {
+   "label": "Items kept",
+   "value": "2"
+  }
+ ],
+ "deathNotes": [
+  "Killed by Corpsefire in Den of Evil. Then I got back up and carried on."
+ ],
+ "waiting": [],
+ "questNames": [
+  "Sisters to the Slaughter"
+ ],
  "drops": [
   "Tyrael's Might (unique)",
   "Ort Rune (rune)"
