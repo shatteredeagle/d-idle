@@ -18,7 +18,7 @@ func releaseLine(d *Desk, ev AutoEvent, later []AutoEvent) string {
 		s += " (" + ev.Note + ")"
 	}
 	for _, n := range later {
-		if (n.Kind == EvAutoStart || n.Kind == EvReleaseRetry) && (n.Quest != ev.Quest || n.Chunk != ev.Chunk) {
+		if (n.Kind == EvAutoStart || n.Kind == EvParkRetry) && (n.Quest != ev.Quest || n.Chunk != ev.Chunk) {
 			return s + ". Moved on to " + d.title(n.Quest) + "."
 		}
 	}

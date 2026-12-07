@@ -82,15 +82,15 @@ const autoLogMax = 100
 
 // Plan is the whole per-hero store: only the player's decisions, never derived progress.
 type Plan struct {
-	Accepted []Record     `json:"accepted,omitempty"`
-	Skipped  []SkipRecord `json:"skipped,omitempty"`
-	Auto     []AutoRecord `json:"autoStart,omitempty"`
-	Seen     []string     `json:"seen,omitempty"` // payoff toasts already shown
-	Mode     string       `json:"mode,omitempty"` // the between-chunks mode the player picked (S4 stores it, S6 acts on it)
-	AutoLog  []AutoEvent  `json:"autoLog,omitempty"`
-	Tries    []Try        `json:"tries,omitempty"`    // the attempt ledger of autoStart ready quests (additive in plan file v1)
-	Released []Release    `json:"released,omitempty"` // parked chunks the board let go of, and player stops (release.go; additive in v1)
-	AwaySeen time.Time    `json:"awaySeen,omitempty"` // the player dismissed the "while you were away" card at this time
+	Accepted []Record      `json:"accepted,omitempty"`
+	Skipped  []SkipRecord  `json:"skipped,omitempty"`
+	Auto     []AutoRecord  `json:"autoStart,omitempty"`
+	Seen     []string      `json:"seen,omitempty"` // payoff toasts already shown
+	Mode     string        `json:"mode,omitempty"` // the between-chunks mode the player picked (S4 stores it, S6 acts on it)
+	AutoLog  []AutoEvent   `json:"autoLog,omitempty"`
+	Tries    []Try         `json:"tries,omitempty"`    // the attempt ledger of autoStart ready quests (additive in plan file v1)
+	Released []ParkRelease `json:"released,omitempty"` // parked chunks the board let go of, and player stops (release.go; additive in v1)
+	AwaySeen time.Time     `json:"awaySeen,omitempty"` // the player dismissed the "while you were away" card at this time
 	// Based lists the difficulties whose done quests were recorded when the board first saw the hero; Baseline holds
 	// those award keys. A key in Baseline never pays (user decision 2026-11-16: no backfill for old saves).
 	Based    []string `json:"based,omitempty"`

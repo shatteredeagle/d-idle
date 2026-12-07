@@ -8,7 +8,7 @@ import (
 // The park release (card parkrelease, owner decision 2026-12-06): a parked chunk is a live run, and with one quest live at
 // a time (D5) it held the whole board. A fresh earned Paladin froze Andariel, the Cain scroll and the Countess for 1.7 h
 // behind Tools of the Trade (gave up: the route guard wanted 180 life, the hero had 165). With quests.parkReleaseMin above
-// 0 the board lets go of a park after that many minutes: the run is closed (as a Stop would), a Release record keeps what
+// 0 the board lets go of a park after that many minutes: the run is closed (as a Stop would), a ParkRelease record keeps what
 // happened, and the other ready quests can start under their own readiness and gates (nothing here loosens them).
 //
 // The released chunk is retried by the board later with a back-off: retry k is due ReleaseMin * 2^(k-1) minutes after the
@@ -20,8 +20,8 @@ import (
 // that the board never retries itself (and an opted-in auto-start of that chunk waits out the same back-off); the player's
 // own Start clears the record. Softcore and hardcore are the same.
 
-// Release is one parked chunk the board let go of (By "board"), or one the player stopped (By "player").
-type Release struct {
+// ParkRelease is one parked chunk the board let go of (By "board"), or one the player stopped (By "player").
+type ParkRelease struct {
 	Quest string    `json:"quest"`
 	Chunk string    `json:"chunk"`
 	Diff  string    `json:"difficulty"`
@@ -40,16 +40,16 @@ const (
 	ReleaseByBoard  = "board"
 	ReleaseByPlayer = "player"
 
-	EvParkRelease   = "parkRelease"  // the board let go of a parked chunk (release.go)
-	EvReleaseRetry  = "releaseRetry" // the board started a released chunk again (release.go)
-	releasedMax     = 50             // records kept in the plan file
-	releaseShiftMax = 6              // the back-off doubles at most this many times
-	goldWakeMin     = 1000           // a gold change below this never wakes a spent chunk
-	goldWakeDiv     = 5              // nor one below a fifth of the gold at the release
+	EvParkRelease   = "parkRelease" // the board let go of a parked chunk (release.go)
+	EvParkRetry     = "parkRetry"   // the board started a released chunk again (release.go)
+	releasedMax     = 50            // records kept in the plan file
+	releaseShiftMax = 6             // the back-off doubles at most this many times
+	goldWakeMin     = 1000          // a gold change below this never wakes a spent chunk
+	goldWakeDiv     = 5             // nor one below a fifth of the gold at the release
 )
 
 // releaseOf is the record of a chunk in one difficulty, or nil.
-func (p Plan) releaseOf(diff, quest, chunk string) *Release {
+func (p Plan) releaseOf(diff, quest, chunk string) *ParkRelease {
 	for i := range p.Released {
 		r := &p.Released[i]
 		if r.Quest == quest && r.Chunk == chunk && r.Diff == diff {
@@ -60,7 +60,7 @@ func (p Plan) releaseOf(diff, quest, chunk string) *Release {
 }
 
 // setRelease stores r in place of an older record of the same chunk.
-func (s *Store) setRelease(r Release) error {
+func (s *Store) setRelease(r ParkRelease) error {
 	return s.update(func(p *Plan) error {
 		out := p.Released[:0]
 		for _, o := range p.Released {
@@ -70,7 +70,7 @@ func (s *Store) setRelease(r Release) error {
 		}
 		out = append(out, r)
 		if n := len(out) - releasedMax; n > 0 {
-			out = append([]Release(nil), out[n:]...)
+			out = append([]ParkRelease(nil), out[n:]...)
 		}
 		p.Released = out
 		return nil
@@ -97,13 +97,13 @@ func (s *Store) dropRelease(quest, chunk, diff string) error {
 
 // releaseWait is how long after the record the chunk may start by itself again: ReleaseMin doubled for every release
 // after the first.
-func releaseWait(o AutoOptions, r Release) time.Duration {
+func releaseWait(o AutoOptions, r ParkRelease) time.Duration {
 	k := max(r.N, 1) - 1
 	return mins(o.ReleaseMin) << min(k, releaseShiftMax)
 }
 
 // heroChanged is the wake of a chunk whose timed retries are spent: a level, the worn gear or the gold moved.
-func heroChanged(r Release, in AutoInput) bool {
+func heroChanged(r ParkRelease, in AutoInput) bool {
 	if in.Level > r.Level && in.Level > 0 {
 		return true
 	}
@@ -119,12 +119,12 @@ func heroChanged(r Release, in AutoInput) bool {
 
 // releaseHold says why a released or player-stopped chunk does not start by itself now ("" when it may). The board's own
 // knobs are read from o; with quests.parkReleaseMin 0 nothing is held.
-func releaseHold(o AutoOptions, r *Release, in AutoInput, now time.Time) string {
+func releaseHold(o AutoOptions, r *ParkRelease, in AutoInput, now time.Time) string {
 	if r == nil || o.ReleaseMin <= 0 {
 		return ""
 	}
 	if due := r.At.Add(releaseWait(o, *r)); now.Before(due) {
-		left := int(due.Sub(now).Minutes()) + 1
+		left := ceilMin(due.Sub(now))
 		if r.By == ReleaseByPlayer {
 			return fmt.Sprintf("you stopped it; it does not start by itself for about %d min", left)
 		}
@@ -151,8 +151,11 @@ func (e *Exec) ReleaseIn(run Run) (int, bool) {
 	if left <= 0 {
 		return 0, true
 	}
-	return int(left.Minutes()) + 1, true
+	return ceilMin(left), true
 }
+
+// ceilMin is d in whole minutes, rounded up.
+func ceilMin(d time.Duration) int { return int((d + time.Minute - 1) / time.Minute) }
 
 // ReleaseHolds lists, by chunk key, why a released or player-stopped chunk of the current difficulty does not start by
 // itself now; the desk shows it on the row and the scripted tapper leaves such a row alone. It reads the hero as the last
@@ -228,7 +231,7 @@ func (e *Exec) releaseTick(in AutoInput, now time.Time) (Ref, bool) {
 	if prev := plan.releaseOf(d, run.Quest, run.Chunk); prev != nil && prev.By == ReleaseByBoard {
 		n = prev.N + 1
 	}
-	rel := Release{Quest: run.Quest, Chunk: run.Chunk, Diff: d, By: ReleaseByBoard, At: now.UTC(), N: n, Code: run.Code, Why: why,
+	rel := ParkRelease{Quest: run.Quest, Chunk: run.Chunk, Diff: d, By: ReleaseByBoard, At: now.UTC(), N: n, Code: run.Code, Why: why,
 		Level: in.Level, Gold: in.Gold, Kit: in.Kit}
 	if err := e.st.setRelease(rel); err != nil {
 		e.o.Log("quest board: release not saved", "chunk", key, "err", err)
@@ -254,10 +257,10 @@ func (e *Exec) releaseTick(in AutoInput, now time.Time) (Ref, bool) {
 	return Ref{run.Quest, run.Chunk}, true
 }
 
-// releaseRetryLocked starts the first chunk the board released whose back-off is over, when the hero is calm and the
+// parkRetryLocked starts the first chunk the board released whose back-off is over, when the hero is calm and the
 // player neither paused nor stopped anything. A boss quest the board starts itself is left to its own retry rule
 // (autoCandidate). Callers hold e.mu, and call it only when no auto-start candidate wants the board.
-func (e *Exec) releaseRetryLocked(vs []QuestView, plan Plan, diff int, in AutoInput, now time.Time) (AutoAct, bool) {
+func (e *Exec) parkRetryLocked(vs []QuestView, plan Plan, diff int, in AutoInput, now time.Time) (AutoAct, bool) {
 	o := e.o.Auto
 	if !e.o.SM || o.ReleaseMin <= 0 {
 		return AutoAct{}, false
@@ -279,7 +282,7 @@ func (e *Exec) releaseRetryLocked(vs []QuestView, plan Plan, diff int, in AutoIn
 		if _, cv, ok := chunkView(vs, r.Quest, r.Chunk); !ok || cv.State != Ready {
 			continue
 		}
-		ev := AutoEvent{At: now.UTC(), Quest: r.Quest, Chunk: r.Chunk, Kind: EvReleaseRetry, Away: e.awayAtLocked(now), Note: fmt.Sprintf("retry %d", r.N)}
+		ev := AutoEvent{At: now.UTC(), Quest: r.Quest, Chunk: r.Chunk, Kind: EvParkRetry, Away: e.awayAtLocked(now), Note: fmt.Sprintf("retry %d", r.N)}
 		if err := e.acceptLocked(vs, plan, diff, r.Quest, r.Chunk, &ev); err != nil {
 			e.o.Log("quest board: release retry refused", "chunk", ChunkKey(r.Quest, r.Chunk), "err", err)
 			continue
@@ -311,7 +314,7 @@ func (e *Exec) noteStop(quest, chunk string) {
 	if prev := plan.releaseOf(d, quest, chunk); prev != nil {
 		n = prev.N
 	}
-	if err := e.st.setRelease(Release{Quest: quest, Chunk: chunk, Diff: d, By: ReleaseByPlayer, At: e.o.Now().UTC(), N: n, Code: "stopped"}); err != nil {
+	if err := e.st.setRelease(ParkRelease{Quest: quest, Chunk: chunk, Diff: d, By: ReleaseByPlayer, At: e.o.Now().UTC(), N: n, Code: "stopped"}); err != nil {
 		e.o.Log("quest board: stop record not saved", "chunk", ChunkKey(quest, chunk), "err", err)
 	}
 }

@@ -750,7 +750,7 @@ func (d *Desk) awayCard(x *Exec) *AwayCard {
 			a.Kind, a.Text = "bossFailed", t+" stays for you: "+ev.Note
 		case EvParkRelease:
 			a.Kind, a.Text = "released", releaseLine(d, ev, evs[i+1:])
-		case EvReleaseRetry:
+		case EvParkRetry:
 			a.Kind, a.Text = "retried", t+" tried again by itself after it was parked ("+ev.Note+")"
 		case EvAutoHandIn:
 			a.Kind, a.Text, a.Awarded = "handedIn", "Handed in "+t, ev.Awarded

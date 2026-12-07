@@ -402,7 +402,7 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 		e.ax.am.Unlock()
 		if cand.Quest == "" {
 			// no quest wants the board by itself: a chunk the board released may go again once its back-off is over
-			if act, ok := e.releaseRetryLocked(vs, plan, diff, in, now); ok {
+			if act, ok := e.parkRetryLocked(vs, plan, diff, in, now); ok {
 				return act, nil
 			}
 		}
