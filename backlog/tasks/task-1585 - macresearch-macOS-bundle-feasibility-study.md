@@ -1,10 +1,11 @@
 ---
 id: TASK-1585
 title: 'macresearch: macOS bundle feasibility study'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T00:41:00Z'
+updated_date: '2026-12-07T21:39:00Z'
 labels:
   - docs
   - research
