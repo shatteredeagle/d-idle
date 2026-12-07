@@ -18,6 +18,7 @@ lane: next
 verified: U
 owns:
   - "docs/research/imbue-socket-verbs-feasibility-2026-12-07.md"
+result: "docs/research/imbue-socket-verbs-feasibility-2026-12-07.md: game.exe 0x38 handler 00579d60 (Charsi 0x9a, Larzuk 0x1ff) spends the real pending quest bit; range 0x32 and act checked, no dialog test; V read only, not V run, not verified live."
 exclusive: []
 contracts: []
 ---
