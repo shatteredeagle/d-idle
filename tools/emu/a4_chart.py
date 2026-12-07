@@ -166,10 +166,10 @@ B(fam("A4B1", "Izual (izual, Plains of Despair; quest boss)", ["izual"], [256], 
       c("UNTESTED", "V read", None, "first-think greeting (a4q1 dialog), the melee-or-nova choice read in covmonai2 Q2; hero-kill and death-quest events not run; cold 75 and physical 30 resist (D)"),
       "not applicable (act-boss row, no mods in Normal)", "UNTESTED", "bosses"))
 B(fam("A4B2", "Diablo (diablo, Chaos Sanctuary; act boss)", ["diablo"], [243], ["diablo"], "77-197 (A1TH 313)", "0", "6 / 6",
-      c("DEVIATES", "V run", 3000, "72 of 3,000 differ (seed 20261206): act 4 skill cast with no unit and act 15 unit fields, the signature of covmonai2 D4 (pending Skill1 with the target gone, FUN_005dead0 third argument) and D5; the rest of the 72 not isolated (I); other cases 2,928 equal"),
+      c("MATCH", "V run", 3000, "Diablo 0 of 3,000 differ on upstream main 32caac4 (card act345refresh, seed 20261207); was 72 of 3,000 at the fork head (seed 20261206): fixed upstream by 39b189c6 (2026-12-06: the solo Bone Prison difficulty gate, the null-target unit, the portal-prison arguments), the signature of covmonai2 D4 / D5"),
       c("UNTESTED", "D", None, "seven skills: DiabLight (Lightning Hose, do-func 152, diablight ltng EMin 25, Vel 20), DiabCold (100, nova), DiabFire (22, diabfire fire EMin 20, Vel 30), DiabWall (102), DiabRun (103), PrimeFirewall (24) and DiabPrison (104): records and flights never run"),
       c("UNTESTED", "V read", None, "weighted chooser over 17 acts (covmonai2 Q2) equal in the replay except D4 / D5; the skills' outcomes, Bone Prison fitting (FUN_005b34c0 dry run) and the seal / spawn event never run; DamageRegen 0, resists 33 fire / light / cold, 50 poison (D)"),
-      "not applicable (act-boss row)", "DEVIATES", "bosses"))
+      "not applicable (act-boss row)", "UNTESTED", "bosses"))
 B(fam("A4B3", "Hephasto the Armorer (superunique 41, class hephasto, Smith AI; River of Flame)", ["hephasto"], [409], ["hephasto"], "151-226", "0", "8 / 8",
       think_ok(3000, "Smith AI think 3,000 cases 0 differ (V run, seed 20261206); the same think as the Act 1 Smith"),
       NOMISS,
