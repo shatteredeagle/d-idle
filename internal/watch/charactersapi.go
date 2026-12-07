@@ -22,7 +22,7 @@ const (
 // CharactersDesk is what the routes need from the backend (charsel.Manager implements it; fakes in tests).
 type CharactersDesk interface {
 	List() (any, *charsel.Refusal)
-	Create(name, class string, hardcore bool) (any, *charsel.Refusal)
+	Create(name, class, plan string, hardcore bool) (any, *charsel.Refusal)
 	Switch(name string) (any, *charsel.Refusal)
 	Delete(name, confirm string) (any, *charsel.Refusal)
 	Restore(archive string) (any, *charsel.Refusal)
@@ -75,6 +75,7 @@ func (a *CharactersAPI) PostHandler(o AnswerOptions, route string) http.Handler 
 		var b struct {
 			Name     string `json:"name"`
 			Class    string `json:"class"`
+			Plan     string `json:"plan"`
 			Hardcore bool   `json:"hardcore"`
 			Confirm  string `json:"confirm"`
 			Archive  string `json:"archive"`
@@ -102,22 +103,22 @@ func (a *CharactersAPI) PostHandler(o AnswerOptions, route string) http.Handler 
 			if bad(b.Confirm, b.Archive) {
 				return
 			}
-			v, no := d.Create(b.Name, b.Class, b.Hardcore)
+			v, no := d.Create(b.Name, b.Class, b.Plan, b.Hardcore)
 			charReply(w, v, no)
 		case CharactersSwitchRoute:
-			if bad(b.Class, b.Confirm, b.Archive) || b.Hardcore {
+			if bad(b.Class, b.Plan, b.Confirm, b.Archive) || b.Hardcore {
 				return
 			}
 			v, no := d.Switch(b.Name)
 			charReply(w, v, no)
 		case CharactersDeleteRoute:
-			if bad(b.Class, b.Archive) || b.Hardcore {
+			if bad(b.Class, b.Plan, b.Archive) || b.Hardcore {
 				return
 			}
 			v, no := d.Delete(b.Name, b.Confirm)
 			charReply(w, v, no)
 		case CharactersRestoreRoute:
-			if bad(b.Name, b.Class, b.Confirm) || b.Hardcore {
+			if bad(b.Name, b.Class, b.Plan, b.Confirm) || b.Hardcore {
 				return
 			}
 			v, no := d.Restore(b.Archive)
