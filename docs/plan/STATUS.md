@@ -229,6 +229,7 @@
 | fid-adapter-rows | deferred | - | `docs/probes/fid/fid-adapter-rows.md` | - |
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
+| sliceab2 | proposed | - | `docs/probes/slice-ab-2026-12-07.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
 | classorder1 | proposed | - | `docs/probes/classorder1.md` | - |
 
@@ -254,6 +255,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 42f485093 12-07 14:16 `Merge agent/sliceab2: Merge branch 'main' into sliceab2` (sliceab2)
+- f2ef1d6a9 12-07 14:14 `Merge branch 'main' into sliceab2` (-)
 - 92e8e5ed3 12-07 13:59 `Merge agent/navexec: Merge branch 'main' into navexec` (navexec)
 - 70b4e2447 12-07 13:57 `Merge branch 'main' into navexec` (-)
 - 80240bd71 12-07 13:47 `Merge agent/choiceservice: Merge branch 'main' into choiceservice` (choiceservice)
@@ -262,6 +265,4 @@
 - ae98d9a91 12-07 13:36 `Merge branch 'main' into macprune` (-)
 - 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
 - 803622886 12-07 13:28 `Merge branch 'main' into sliceab` (-)
-- 4319039c1 12-07 13:22 `Merge agent/choiceboard: Merge branch 'main' into choiceboard` (choiceboard)
-- 471bcb823 12-07 13:21 `Merge branch 'main' into choiceboard` (-)
 <!-- statusgen:end -->
