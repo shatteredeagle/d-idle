@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+
+	"d2lod-bot/internal/nav"
 )
 
 // wrec is the part of a navinfer record the walk rate needs (cmd/navinfer Rec, same JSON).
@@ -108,6 +110,32 @@ func snapR(p point) int {
 		return 25
 	}
 	return 6
+}
+
+// reaches reports whether any open cell within r of (x,y) is in component c: the hero walks to open ground near an exit and
+// clicks it (S: the nearest cell alone can be a one-cell speck or a pocket the stairs stand in).
+func (g *grid) reaches(x, y, r int, c int32) bool {
+	if c == 0 {
+		return false
+	}
+	for dy := -r; dy <= r; dy++ {
+		for dx := -r; dx <= r; dx++ {
+			if dx*dx+dy*dy <= r*r && g.open(x+dx, y+dy) && g.label[(y+dy)*g.w+x+dx] == c {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// actTally is the per-act result of the walk with the transition table: arr is walkable at arrival, up after rooms up
+// (the ledger's measure), tab the pairs the table makes walkable (a row with a door obstacle opens the level's doors), reach
+// the same with any open cell near the exit counting as its approach.
+type actTally struct {
+	pairs, arr, up, tab, reach, notWalk int
+	seeds                               map[string]bool
+	levels                              map[int]bool
+	visits                              int
 }
 
 type point struct {
@@ -262,6 +290,12 @@ func walkCmd(args []string) error {
 	byClass := map[walkKey]*walkTally{}
 	unw := map[string]*unwalk{}
 	var seeds, visits, skipped, closedBorders, borders, noEntry int
+	rows := map[[2]int]nav.Transition{}
+	for _, r := range nav.TransitionRows() {
+		rows[[2]int{r.From, r.To}] = r
+	}
+	byAct := map[int]*actTally{}
+	var noRow = map[[2]int]int{}
 	for _, tj := range dirs {
 		dir := filepath.Dir(tj)
 		recs, _ := filepath.Glob(filepath.Join(dir, "L*.json.gz"))
@@ -287,6 +321,14 @@ func walkCmd(args []string) error {
 			entries := append([]point{arrival}, pts...)
 			cls := levelClass(&rec)
 			act := "act " + itoa(actOf(rec.Level))
+			at := byAct[actOf(rec.Level)]
+			if at == nil {
+				at = &actTally{seeds: map[string]bool{}, levels: map[int]bool{}}
+				byAct[actOf(rec.Level)] = at
+			}
+			at.seeds[filepath.Base(dir)] = true
+			at.levels[rec.Level] = true
+			at.visits++
 			for _, e := range entries {
 				ea, eu, ed := ga.comp(e.X, e.Y, 12), gu.comp(e.X, e.Y, 12), gd.comp(e.X, e.Y, 12)
 				for _, t := range pts {
@@ -315,6 +357,29 @@ func walkCmd(args []string) error {
 					}
 					if okU {
 						wt.Up++
+					}
+					doorRow, walks := false, true
+					if r, ok := rows[[2]int{rec.Level, t.N}]; ok {
+						doorRow = r.Obstacle.Kind == nav.ObsDoor || r.Obstacle.Kind == nav.ObsDoorOrBreakable || r.Obstacle.Kind == nav.ObsFarSideDoor
+						walks = r.Kind != nav.KindPortal && r.Kind != nav.KindWaypoint
+					} else if t.N != 0 {
+						noRow[[2]int{rec.Level, t.N}]++
+					}
+					if !walks {
+						at.notWalk++
+					} else {
+						at.pairs++
+						g := gu
+						ed2 := eu
+						if doorRow {
+							g, ed2 = gd, ed
+						}
+						at.arr += b2i(okA)
+						at.up += b2i(okU)
+						okT := okU || doorRow && okD
+						at.tab += b2i(okT)
+						tc := g.comp(t.X, t.Y, snapR(t))
+						at.reach += b2i(okT || ed2 != 0 && g.reaches(t.X, t.Y, snapR(t), ed2) || tc != 0 && tc == ed2)
 					}
 					uk := fmt.Sprintf("%d|%s|%s", rec.Level, e.Label, t.Label)
 					u := unw[uk]
@@ -357,6 +422,28 @@ func walkCmd(args []string) error {
 		tot.Up += t.Up
 	}
 	fmt.Printf("| TOTAL | | %d | %d | %d | %.1f%% | %d | %d |\n", tot.Pairs, tot.Arr, tot.Up, 100*float64(tot.Up)/float64(max(tot.Pairs, 1)), tot.Doors, tot.Snap)
+	fmt.Print("\nPer act, with the transition table (rows of internal/nav/transitions; a pair whose row is a portal or waypoint is not a walk and is left out):\n\n")
+	fmt.Println("| act | seeds | levels | level visits | pairs | walkable at arrival | after rooms up (before) | with the table (door rows open the level's doors) | table, any open cell near the exit | pairs of non-walk rows |\n|---|---|---|---|---|---|---|---|---|---|")
+	var acts []int
+	for a := range byAct {
+		acts = append(acts, a)
+	}
+	sort.Ints(acts)
+	pct := func(n, d int) string { return fmt.Sprintf("%d (%.1f%%)", n, 100*float64(n)/float64(max(d, 1))) }
+	for _, a := range acts {
+		x := byAct[a]
+		fmt.Printf("| act %d | %d | %d | %d | %d | %s | %s | %s | %s | %d |\n", a, len(x.seeds), len(x.levels), x.visits, x.pairs, pct(x.arr, x.pairs), pct(x.up, x.pairs), pct(x.tab, x.pairs), pct(x.reach, x.pairs), x.notWalk)
+	}
+	var nr [][2]int
+	for k := range noRow {
+		nr = append(nr, k)
+	}
+	sort.Slice(nr, func(i, j int) bool { return nr[i][0] < nr[j][0] || nr[i][0] == nr[j][0] && nr[i][1] < nr[j][1] })
+	var nrs []string
+	for _, k := range nr {
+		nrs = append(nrs, fmt.Sprintf("%d>%d", k[0], k[1]))
+	}
+	fmt.Printf("\nExits and borders seen in the maps with no table row (default row): %d: %s\n", len(nr), strings.Join(nrs, " "))
 	var list []*unwalk
 	for _, u := range unw {
 		if u.Seeds > 0 {
@@ -378,4 +465,11 @@ func walkCmd(args []string) error {
 		fmt.Printf("| %d | %s | %s | %s | %d | %d | %v | %d |\n", u.Level, areaLabel(u.Level), u.Entry, u.To, u.Seeds, u.Seen, u.Arr, u.Doors)
 	}
 	return nil
+}
+
+func b2i(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
 }

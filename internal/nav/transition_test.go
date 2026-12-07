@@ -98,7 +98,7 @@ func TestTransitionTableRows(t *testing.T) {
 	for _, s := range fixtureSeeds(t) {
 		for k, r := range tab {
 			rec := s.rec(k[0])
-			if rec == nil || !r.walkable() {
+			if rec == nil || !r.walkable() || r.Kind == KindBridge { // a bridge row is a tile exit or a border whose approach is shut: either form
 				continue
 			}
 			tile := false

@@ -6,6 +6,7 @@ import (
 	"os"
 	"runtime"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -18,6 +19,17 @@ func act1Crossings() [][2]int {
 	var out [][2]int
 	for _, h := range append([][2]int{{1, 2}}, act1Hints...) {
 		out = append(out, h, [2]int{h[1], h[0]})
+	}
+	return out
+}
+
+// actCrossings are the walkable rows of one act's table (the hero walks them; portal and waypoint rows are not walks).
+func actCrossings(act int) [][2]int {
+	var out [][2]int
+	for _, r := range TransitionRows() {
+		if r.walkable() && actOfLevel(r.From) == act {
+			out = append(out, [2]int{r.From, r.To})
+		}
 	}
 	return out
 }
@@ -156,6 +168,20 @@ func TestCorpusCrossings(t *testing.T) {
 		seeds = keep
 	}
 	list := act1Crossings()
+	if a := os.Getenv("NAV_CORPUS_ACT"); a != "" { // 2..5: the walkable rows of that act's table (default 1: the Act 1 hints)
+		act, _ := strconv.Atoi(a)
+		if _, err := transitionTable(); err != nil {
+			t.Fatal(err)
+		}
+		list = actCrossings(act)
+		if os.Getenv("NAV_TABLE") == "default" { // the old state: no rows for Acts 2 to 5, every crossing a default row read off the map
+			for k := range table {
+				if actOfLevel(k[0]) > 1 {
+					delete(table, k)
+				}
+			}
+		}
+	}
 	if only := os.Getenv("NAV_CORPUS_ONLY"); only != "" {
 		var keep [][2]int
 		for _, c := range list {

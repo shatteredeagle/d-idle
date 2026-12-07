@@ -56,7 +56,8 @@ type Transition struct {
 	Entry     []int    `json:"entry,omitempty"` // the approach sides the row was proven from (documentation; empty: any)
 	Obstacle  Obstacle `json:"obstacle"`
 	Arrive    int      `json:"arrive"`
-	Elsewhere string   `json:"elsewhere"` // what to do when the hero ends on another level: replan (the only policy)
+	Elsewhere string   `json:"elsewhere"`     // what to do when the hero ends on another level: replan (the only policy)
+	Tag       string   `json:"tag,omitempty"` // V: read off a game table, S: inferred (Acts 2 to 5; Act 1 rows carry none)
 	Note      string   `json:"note,omitempty"`
 	Default   bool     `json:"-"` // synthesised, no row in the table
 }
