@@ -392,6 +392,7 @@
       "npc": "Charsi",
       "pick": "imbue"
      },
+     "choice": "imbue",
      "steps": [
       "accept_charsi",
       "travel_barracks",

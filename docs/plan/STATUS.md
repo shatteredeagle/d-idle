@@ -206,7 +206,6 @@
 | fid-teleport | deferred | - | `docs/probes/fid/fid-teleport.md` | - |
 | fid-lab-rebase | deferred | - | `docs/probes/fid/fid-lab-rebase.md` | - |
 | fid-quest-den-raven | deferred | - | `docs/probes/fid/fid-quest-den-raven.md` | - |
-| itemsvc | proposed | - | `internal/d2dctl/item_service.go`<br>`internal/d2dctl/item_service_test.go`<br>`internal/input/itemservice.go`<br>`internal/input/itemservice_test.go`<br>`internal/d2dinput/itemservice.go`<br>`internal/d2dinput/itemservice_test.go` | `fork-branch:didle/item-verbs` |
 | epic-act1 | proposed | - | `docs/epics/epic-act1.md` | - |
 | epic-act2 | proposed | - | `docs/epics/epic-act2.md` | - |
 | epic-act3 | proposed | - | `docs/epics/epic-act3.md` | - |
@@ -222,6 +221,7 @@
 | epic-normal | proposed | - | `docs/epics/epic-normal.md` | - |
 | epic-nightmare | proposed | - | `docs/epics/epic-nightmare.md` | - |
 | epic-hell | proposed | - | `docs/epics/epic-hell.md` | - |
+| sliceab | proposed | - | `docs/probes/slice-ab-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab.json` | - |
 | epic-merc | proposed | - | `docs/epics/epic-merc.md` | - |
 | fid-death | deferred | - | `docs/probes/fid/fid-death.md` | - |
 | fid-gatea-ab | deferred | - | `docs/probes/fid/fid-gatea-ab.md` | - |
@@ -253,14 +253,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 5da99c089 12-07 13:08 `Merge agent/itemsvc: Merge branch 'main' into itemsvc` (itemsvc)
-- b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
-- dc731ef37 12-07 12:56 `Merge agent/gameclock: Merge branch 'main' into gameclock` (gameclock)
-- adb17c50a 12-07 12:53 `Merge branch 'main' into gameclock` (-)
-- 3eb85f557 12-07 12:53 `Merge agent/imbuesock: Merge branch 'main' into imbuesock` (imbuesock)
-- 3d11db26c 12-07 12:51 `Merge branch 'main' into imbuesock` (-)
-- 82cb0d182 12-07 12:48 `Merge agent/imbuechoice: Merge branch 'main' into imbuechoice` (imbuechoice)
-- 835550e9c 12-07 12:47 `Merge branch 'main' into imbuechoice` (-)
-- ea2e5a15e 12-07 12:46 `Merge agent/navroot: Merge branch 'main' into navroot` (navroot)
-- f02fbfe6b 12-07 12:44 `Merge branch 'main' into navroot` (-)
+- 80240bd71 12-07 13:47 `Merge agent/choiceservice: Merge branch 'main' into choiceservice` (choiceservice)
+- cef32f66a 12-07 13:45 `Merge branch 'main' into choiceservice` (-)
+- 86fec41e7 12-07 13:37 `Merge agent/macprune: Merge branch 'main' into macprune` (macprune)
+- ae98d9a91 12-07 13:36 `Merge branch 'main' into macprune` (-)
+- 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
+- 803622886 12-07 13:28 `Merge branch 'main' into sliceab` (-)
+- 4319039c1 12-07 13:22 `Merge agent/choiceboard: Merge branch 'main' into choiceboard` (choiceboard)
+- 471bcb823 12-07 13:21 `Merge branch 'main' into choiceboard` (-)
+- 23099ad78 12-07 13:14 `Merge agent/navledger: Merge branch 'main' into navledger` (navledger)
+- 9beffd43e 12-07 13:13 `Merge branch 'main' into navledger` (-)
 <!-- statusgen:end -->

@@ -100,6 +100,10 @@ type Plan struct {
 	// live and finished runs for one release (store_sm.go).
 	Runs    []Run   `json:"runs,omitempty"`
 	Latches []Latch `json:"latches,omitempty"`
+	// Choices holds, per chunk whose hand-in is an item choice, whether the one first-appearance notification went out and
+	// whether the player deferred it (Skip, "Decide later"). Additive inside file version 1; the game's own reward state
+	// stays the truth about the reward, nothing here counts uses (choice.go).
+	Choices []ChoiceRec `json:"choices,omitempty"`
 	// Legacy is LegacySchema once the retired Journey's decisions were imported (ImportLegacy).
 	Legacy string `json:"legacy,omitempty"`
 }
@@ -582,4 +586,39 @@ func (s *Store) legacyQuest(name string) string {
 		}
 	}
 	return ""
+}
+
+// ChoiceRec is the stored side of one item choice: the notification that went out once and the player's Skip.
+type ChoiceRec struct {
+	Quest    string    `json:"quest"`
+	Chunk    string    `json:"chunk"`
+	Diff     string    `json:"difficulty"`
+	Notified time.Time `json:"notified,omitempty"`
+	Deferred bool      `json:"deferred,omitempty"`
+}
+
+func (p Plan) choice(diff, quest, chunk string) (ChoiceRec, bool) {
+	for _, c := range p.Choices {
+		if c.Quest == quest && c.Chunk == chunk && c.Diff == diff {
+			return c, true
+		}
+	}
+	return ChoiceRec{}, false
+}
+
+// updateChoice edits (creating when absent) the record of one chunk in one save.
+func (s *Store) updateChoice(diff, quest, chunk string, f func(*ChoiceRec)) error {
+	return s.update(func(p *Plan) error {
+		for i := range p.Choices {
+			c := &p.Choices[i]
+			if c.Quest == quest && c.Chunk == chunk && c.Diff == diff {
+				f(c)
+				return nil
+			}
+		}
+		c := ChoiceRec{Quest: quest, Chunk: chunk, Diff: diff}
+		f(&c)
+		p.Choices = append(p.Choices, c)
+		return nil
+	})
 }

@@ -1,10 +1,11 @@
 ---
 id: TASK-9301
 title: 'itemsvc: bot client for the fork''s item imbue, socket and personalize verbs'
-status: Proposed
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-07T17:55:00Z'
+updated_date: '2026-12-07T18:28:00Z'
 labels:
   - d2d
   - feature

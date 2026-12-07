@@ -69,6 +69,12 @@ func (d *Desk) chunkReason(quest string, cv ChunkView, run *Run, a *Active, hand
 		if a.Hold != "" {
 			return reasonView(a.Hold, map[string]string{"quest": titles["quest"]}, a.HoldWhy)
 		}
+	case AwaitingChoice:
+		args := map[string]string{"quest": titles["quest"], "npc": titles["npc"]}
+		if handing {
+			return reasonView("confirming", args, "")
+		}
+		return reasonView("choice_wanted", args, "")
 	case Awaiting:
 		args := map[string]string{"quest": titles["quest"], "npc": titles["npc"]}
 		if handing {

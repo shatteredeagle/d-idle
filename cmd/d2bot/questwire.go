@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
@@ -71,10 +72,40 @@ func wireQuestBoard(stateDir string, ref *runnerRef, r *bot.Runner, logf func(ms
 		Queued:    r.QuestQueued,
 		HandInWhy: r.QuestHandInWhy,
 		Refusal:   r.QuestRefusal,
+		Choice:    r.QuestChoice,
+		Feed:      questFeedLine,
 	})
+	r.SetChoiceNotify(questChoiceWaiting)
 	ref.qd = d
 	startOperator(stateDir, d, r, logf)
 	return d
+}
+
+// questFun is the watch screen's Fun (set by bindQuests): the alerts the choice notice raises are read from it at call time,
+// because the Alerts are built after the board.
+var questFun atomic.Pointer[watch.Fun]
+
+// questFeedLine puts a line of the item choice flow in the feed ("the item is gone, choose again").
+func questFeedLine(line string) {
+	if h := opsHub.Load(); h != nil {
+		h.Note("idle", line)
+	}
+}
+
+// questChoiceWaiting is the one feed line and the one alert (the push, when the outbound channel is on) of an item choice that
+// first appears (Exec option OnChoiceWaiting, once per quest and chunk). It runs under the executor lock, so the work goes
+// off the call. The alert text never names an item.
+func questChoiceWaiting(ev questboard.ChoiceEvent) {
+	go func() {
+		who := ev.NPC
+		if who == "" {
+			who = "The quest giver"
+		}
+		questFeedLine(fmt.Sprintf("%s is waiting for your choice: pick the item for %s. It happens once and cannot be undone.", who, ev.QuestTitle))
+		if f := questFun.Load(); f != nil && f.Alerts != nil {
+			f.Alerts.Emit(watch.AlertEvent{Kind: "choice_waiting"})
+		}
+	}()
 }
 
 // bindQuests mounts the quest board routes on the watch screen.
@@ -85,6 +116,7 @@ func bindQuests(f *watch.Fun, d *questboard.Desk) {
 	api := watch.NewQuestsAPI()
 	api.Bind(d)
 	f.QuestBoard = api
+	questFun.Store(f)
 }
 
 func init() {

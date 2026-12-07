@@ -55,7 +55,7 @@ func (d *Desk) whyNot(q Quest, c Chunk, cv ChunkView, cr ChunkRow, rf *RefusalFa
 			}
 		}
 	}
-	live := cv.State == Accepted || cv.State == InProgress || cv.State == Awaiting || cv.State == Blocked
+	live := cv.State == Accepted || cv.State == InProgress || cv.State == Awaiting || cv.State == AwaitingChoice || cv.State == Blocked
 	if live && rf != nil {
 		if rf.Need != "" {
 			w.Need = rf.Need
