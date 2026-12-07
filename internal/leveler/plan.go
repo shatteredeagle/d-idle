@@ -82,6 +82,7 @@ func (b *Build) PlanWhy(h Have, rule Rule, skip map[string]bool) ([]Action, map[
 	}
 	stat, skill := 0, 0
 	blocked := map[string]bool{}
+	holdFuture := false
 	questLeft := h.QuestPts
 	needed := b.prereqSet(h.Req)
 	ok := func(name string) bool { return !skip[name] && (rule == nil || rule(name, h.Level, levels)) }
@@ -136,7 +137,7 @@ func (b *Build) PlanWhy(h Have, rule Rule, skip map[string]bool) ([]Action, map[
 					owned[sp.Skill]--
 					continue
 				}
-				if skill >= h.SkillPts || blocked[sp.Skill] {
+				if skill >= h.SkillPts || blocked[sp.Skill] || holdFuture {
 					continue
 				}
 				if !ok(sp.Skill) {
@@ -148,6 +149,13 @@ func (b *Build) PlanWhy(h Have, rule Rule, skip map[string]bool) ([]Action, map[
 				if !ok(sp.Skill) {
 					blocked[sp.Skill] = true
 					why[sp.Skill] = b.blocker(h, sp.Skill, levels, skip)
+					if r.Clvl > h.Level {
+						// A future row the game refuses today (its level is not reached): keep the point for it instead
+						// of buying a skill from a still later row out of order (seed 2710, 2026-12-07: a Sorceress one
+						// point ahead at clvl 11 bought the clvl 23 Telekinesis because Fire Ball needs clvl 12, and the
+						// off-table skill then moved her onto the legacy Charged Bolt table for good).
+						holdFuture = true
+					}
 					continue
 				}
 				out = append(out, Action{Kind: KindSkill, Skill: sp.Skill, Prereq: needed[sp.Skill]})
