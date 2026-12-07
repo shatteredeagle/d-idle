@@ -44,7 +44,8 @@ func TestQuestResumeLiftsParkUnderEveryGoalKind(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		for _, goal := range kinds {
 			t.Run(class.String()+"/"+string(goal.Type), func(t *testing.T) {
-				g, x, st := smBoardRig(t, class, nil)
+				// the park release (quests.parkReleaseMin, card parkletgo) would let go of the park before the 45 min resume
+				g, x, st := smBoardRig(t, class, func(tu *env.Tuning) { tu.Quests.ParkReleaseMin = 0 })
 				parked := make(chan struct{})
 				g.mover.exploreFn = func(ctx context.Context, done func() bool) error { // the goal's own work holds until the park is stored
 					select {
