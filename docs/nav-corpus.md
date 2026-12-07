@@ -77,4 +77,16 @@ A record is keyed by (seed, level). The level-generation research gives each lev
 
 ## Current coverage
 
-Filled from the runs of this card; see the card result for the exact commands.
+V, the worker host at nice 19, 2026-12-07, `TestTransitionCoverage` (executor, `nav.executor` 1), every walkable row of act1..act5. A pair is (seed, from, to, entry); play entries only (tile exits, border contacts, waypoints; never the goto cell).
+
+| corpus | act 1 | act 2 | act 3 | act 4 | act 5 | all | run time |
+|---|---|---|---|---|---|---|---|
+| 31 seeds (full mode, 7 of them partial: their missing levels count as `no_map`) | 89.2 % of 3662 | 83.7 % of 3911 | 73.2 % of 4588 | 51.3 % of 415 | 77.3 % of 1787 | 80.0 % of 14363 | 126 s, 8 cores |
+| the 24 complete seeds | 94.9 % of 2948 | 94.1 % of 3477 | 80.3 % of 4182 | 61.7 % of 345 | 90.0 % of 1535 | 88.3 % of 12487 | 157 s |
+| CI sample, 20 of those seeds | 94.7 % of 2457 | 94.1 % of 2898 | 80.0 % of 3450 | 62.9 % of 286 | 89.7 % of 1278 | 88.1 % of 10369 | 99 s (`-short`: 29 s) |
+
+Unwalkable pairs of the 24 complete seeds by reason: bridge 455 (Kurast bridges 80 to 95, 81 to 97, 82 to 99), sealed_pocket 440 (the Kurast causeway and docks levels of Act 3 and 107 to 108 in Act 4 dominate: the map itself does not join them as recorded), executor 373 (no_path 123, other 130, timeout 69, cut_off 28, no_exit 23), quest_state 79 (40 to 50 the Harem), needs_door 76 (32 to 33 and 33 to 32 the Cathedral door, 24 of 24 seeds), no_map 34, no_entry 6.
+
+The `executor` rows are the fix list (the map allows the walk): top rows 110 to 109 (timeout 22), 27 to 26 (timeout 21), 112 to 113 (13), 78 to 76 and 76 to 78 (`no_map` 12 each: the sim cannot lay them out), 86 to 78, 117 to 115, 10 to 4, 88 to 78, 48 to 49, 118 to 120. U: part of them may be sim artifacts (the straight-line walker at cave corners, [nav-transitions.md](nav-transitions.md) "Open items").
+
+The first lite batch (seeds 900001 to 900100) had not started when this was written: the M4 was full (5 lockstep slots of 4), so the driver waits. Its numbers, and the measured lite rate, go here when it is fetched.
