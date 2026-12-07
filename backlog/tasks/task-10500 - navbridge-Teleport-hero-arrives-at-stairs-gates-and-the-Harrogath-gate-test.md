@@ -1,11 +1,13 @@
 ---
 id: TASK-10500
-title: 'navbridge: Teleport hero arrives at stairs gates (no more "already there: empty path"), Harrogath gate proof'
-status: In Progress
+title: >-
+  navbridge: Teleport hero arrives at stairs gates (no more "already there:
+  empty path"), Harrogath gate proof
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-07T20:30:00Z'
-updated_date: '2026-12-07T20:30:00Z'
+updated_date: '2026-12-07T21:01:00Z'
 labels:
   - bot
   - bot-fix

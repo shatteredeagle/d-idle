@@ -38,7 +38,6 @@
 | fid-matrix-refresh | deferred | - | `docs/probes/fid/fid-matrix-refresh.md` | - |
 | fid-poison-res-diag | proposed | - | `docs/research/fid-poisonres-trace.md` | - |
 | fid-fixtures | proposed | - | `docs/probes/test-characters.md` | - |
-| navbridge | in-progress | - | `internal/nav/transition.go`<br>`internal/nav/transition_acts_test.go`<br>`internal/nav/corpus_test.go`<br>`docs/nav-transitions.md` | - |
 | sliceab3 | proposed | - | `docs/probes/slice-ab2-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab2.json` | - |
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
