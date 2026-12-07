@@ -896,7 +896,8 @@ func tripHeadline(t *Trip) string {
 // ---- Hub glue --------------------------------------------------------------------------------------------------
 
 // WaitingFromBoard turns the quest board view into the page's waiting list: the item choice that waits (imbue, sockets,
-// personalize; a deferred one is the player's own "later" and is not listed) and a hand-in that failed and needs a tap.
+// personalize; a deferred one is the player's own "later" and is not listed), a hand-in that failed and needs a tap, and a
+// chunk awaiting its hand-in that the player started (a chunk the board started by itself, Record.Auto, hands in by itself).
 // Everything is a statement.
 func WaitingFromBoard(v questboard.View) []WaitingItem {
 	var out []WaitingItem
@@ -913,6 +914,15 @@ func WaitingFromBoard(v questboard.View) []WaitingItem {
 		t := questTitle(h.Quest)
 		out = append(out, WaitingItem{Kind: "handin", Text: "The hand-in for " + t + " did not go through. Tap to let the hero try again.",
 			Buttons: []SectionButton{{Label: "Hand in " + t, Row: h.Quest, Option: h.Chunk, Act: "handin"}}})
+	}
+	if a := v.Awaiting; a != nil && a.State == questboard.Awaiting && !a.Auto && (v.HandIn == nil || v.HandIn.Quest != a.Quest || v.HandIn.Chunk != a.Chunk || v.HandIn.State != "failed" && v.HandIn.State != "blocked") {
+		t := firstNonEmpty(a.QuestTitle, questTitle(a.Quest))
+		text := t + " is ready to hand in."
+		if a.NPC != "" {
+			text = t + " is ready to hand in to " + a.NPC + "."
+		}
+		out = append(out, WaitingItem{Kind: "handin", Text: text,
+			Buttons: []SectionButton{{Label: "Hand in " + t, Row: a.Quest, Option: a.Chunk, Act: "handin"}}})
 	}
 	return out
 }
