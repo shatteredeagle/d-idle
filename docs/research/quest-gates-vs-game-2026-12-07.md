@@ -78,3 +78,5 @@ Tags. **V** read at the cited source or file. **S** secondary or recollection of
 - Does the Arcane portal need the Cube in the pack (U, G3)?
 - The clvl 20/40/60 credit floor (V Arreat) against our `rite_of_passage` legacy floors 36/38/39 (V `act5.json`), and the Nightmare and Hell floors in `docs/progression`.
 - These are board data edits plus tag lines. `docs/goals/execution.md` s3 (the "Req" column that the board tags cite) would need the same corrections; it is not owned by this card.
+
+Correction 2026-12-07: the Seven Tombs softening was reverted because V lab 2026-11-23 shows the Canyon needs the Summoner's portal; the softAfter verdict stands as U.
