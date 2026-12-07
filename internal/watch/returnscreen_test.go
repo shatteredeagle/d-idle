@@ -482,6 +482,39 @@ func TestWaitingFromBoard(t *testing.T) {
 	}
 }
 
+func TestWaitingFromBoardAwaitingHandIn(t *testing.T) {
+	run := func(auto bool) *questboard.RunView {
+		return &questboard.RunView{Quest: "tools_of_the_trade", QuestTitle: "Tools of the Trade", Chunk: "c1", State: questboard.Awaiting, NPC: "Charsi", Auto: auto}
+	}
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		t.Run(class, func(t *testing.T) {
+			if w := WaitingFromBoard(questboard.View{}); len(w) != 0 {
+				t.Fatalf("empty board: %+v", w)
+			}
+			w := WaitingFromBoard(questboard.View{Awaiting: run(false)})
+			if len(w) != 1 || w[0].Text != "Tools of the Trade is ready to hand in to Charsi." || w[0].Buttons[0].Act != "handin" || w[0].Buttons[0].Row != "tools_of_the_trade" {
+				t.Fatalf("non-auto: %+v", w)
+			}
+			if w := WaitingFromBoard(questboard.View{Awaiting: run(true)}); len(w) != 0 {
+				t.Fatalf("auto chunk listed: %+v", w)
+			}
+			w = WaitingFromBoard(questboard.View{Choice: &questboard.ChoiceView{Quest: "q", QuestTitle: "Imbue", Service: "imbue", NPC: "Charsi"}})
+			if len(w) != 1 || w[0].Mount != ChoiceMount {
+				t.Fatalf("choice: %+v", w)
+			}
+			w = WaitingFromBoard(questboard.View{Awaiting: run(false), HandIn: &questboard.HandInView{Quest: "tools_of_the_trade", Chunk: "c1", State: "failed"}})
+			if len(w) != 1 || !strings.Contains(w[0].Text, "did not go through") {
+				t.Fatalf("failed: %+v", w)
+			}
+			in := input(t, class, evSorc)
+			in.Waiting = WaitingFromBoard(questboard.View{Awaiting: run(false)})
+			if p := string(RenderReturn(BuildReturn(in), false)); !strings.Contains(p, "ready to hand in to Charsi") {
+				t.Errorf("page lacks the line")
+			}
+		})
+	}
+}
+
 type viewDesk struct {
 	QuestsDesk
 	v questboard.View
