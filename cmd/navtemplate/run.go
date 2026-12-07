@@ -16,6 +16,7 @@ type summary struct {
 	Schema    string         `json:"schema"`
 	Seeds     map[string]int `json:"seeds"`
 	Calib     []calibRow     `json:"calib,omitempty"`
+	Gen       []genResult    `json:"generator_check,omitempty"`
 	Presets   []presetRes    `json:"presets"`
 	Families  []famRes       `json:"families"`
 	Templates []failRes      `json:"template_failures"`
@@ -102,6 +103,7 @@ func runCmd(args []string) error {
 	bin := fs.String("drlg", defaultDRLG(), "drlg-dump of the d2d fork ($D2_DRLG_DUMP); empty: no level mapping, calibration or outdoor sampling")
 	mazeSeeds := fs.Int("seeds", 20, "map seeds per maze level for the level-to-template map")
 	calSeeds := fs.Int("calseeds", 2, "map seeds per level for the renderer check (0: skip)")
+	genSeeds := fs.Int("genseeds", 10, "map seeds per maze level for the generator cross-check (whole level, all warps joined)")
 	outSeeds := fs.Int("outseeds", 10, "map seeds per outdoor level for the library report")
 	work := fs.String("work", os.TempDir()+"/navtemplate", "scratch folder for the dumps (not committed)")
 	jsonOut := fs.String("json", "", "write the summary JSON here")
@@ -131,6 +133,7 @@ func runCmd(args []string) error {
 	if *bin != "" {
 		sum.Seeds["maze_map"] = *mazeSeeds
 		sum.Seeds["calib"] = *calSeeds
+		sum.Seeds["generator_check"] = *genSeeds
 		sum.Seeds["outdoor"] = *outSeeds
 		for _, id := range levels {
 			lv := tb.levels[id]
@@ -162,16 +165,26 @@ func runCmd(args []string) error {
 				sum.Outdoor = append(sum.Outdoor, outdoorStats(lv, dls))
 			}
 		}
-		if *calSeeds > 0 {
+		if *calSeeds > 0 || *genSeeds > 0 {
 			for _, id := range levels {
 				lv := tb.levels[id]
 				if lv.Drlg != 1 && lv.Drlg != 2 || lv.Type == 1 || lv.Type == 12 || lv.Type == 20 || lv.Type == 26 || lv.Type == 29 {
 					continue // towns: drlg-dump's collision mode leaves most town rooms 0x01 (U), not comparable
 				}
-				dls, err := runDump(*bin, *mpqDir, id, 1, *calSeeds, *work, true)
+				k := *calSeeds
+				if lv.Drlg == 1 {
+					k = max(k, *genSeeds)
+				}
+				if k == 0 {
+					continue
+				}
+				dls, err := runDump(*bin, *mpqDir, id, 1, k, *work, true)
 				if err != nil {
 					fmt.Fprintln(os.Stderr, "warn:", err)
 					continue
+				}
+				if lv.Drlg == 1 && *genSeeds > 0 {
+					sum.Gen = append(sum.Gen, genCheck(l, lv, dls))
 				}
 				t := calibLevel(l, dls, false)
 				if calib[lv.Act] == nil {
@@ -229,7 +242,7 @@ func runCmd(args []string) error {
 			} else {
 				ts := presetTargets(c)
 				res.Targets = len(ts)
-				res.Reason, res.Detail = classify(c, ts)
+				res.Reason, res.Detail = classify(c, ts, true)
 				if res.Reason == reasonPocket {
 					res.Reason = reasonBridge
 					res.Row = special[id]
@@ -340,11 +353,11 @@ func presetTargets(c *coll) []target {
 	for _, s := range []int{1, 2, 4, 8} {
 		line := edgeLine(c, s)
 		for k, r := range runsOn(g, line) {
-			ts = append(ts, target{Name: fmt.Sprintf("%s%d", sideNames[s], k), Cells: runCells(line, r)})
+			ts = append(ts, target{Name: fmt.Sprintf("%s%d", sideNames[s], k), Key: sideNames[s], Cells: runCells(line, r)})
 		}
 	}
 	for k, w := range c.Warps {
-		ts = append(ts, target{Name: fmt.Sprintf("warp%d", k), Cells: warpCells(c, w)})
+		ts = append(ts, target{Name: fmt.Sprintf("warp%d", k), Key: fmt.Sprintf("warp%d", k), Cells: warpCells(c, w)})
 	}
 	return ts
 }
@@ -383,7 +396,7 @@ func maze(l *lib, f *family, sum *summary) famRes {
 				}
 			}
 			if reason == "" {
-				reason, detail = classify(c, t.targets(0))
+				reason, detail = classify(c, t.targets(0), false)
 			}
 			if reason != "" {
 				fr.TmplFail[reason]++

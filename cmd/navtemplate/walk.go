@@ -83,7 +83,8 @@ func labels(g *bgrid) []int32 {
 // target is a place a hero enters or leaves a template through: an opening run on an edge line or a warp tile.
 type target struct {
 	Name  string
-	Cells []int // cell indices on the template grid
+	Key   string // what must be reached: the side ("W", "E", "S", "N") for an opening run, the name for a warp
+	Cells []int  // cell indices on the template grid
 }
 
 func labelSet(lab []int32, cells []int) map[int32]bool {

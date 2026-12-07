@@ -81,12 +81,19 @@ const (
 	reasonBridge    = "sealed pocket needs bridge row"
 	reasonMissing   = "opening missing"
 	reasonMisalign  = "opening misaligned"
+	reasonSplit     = "split room" // openings join only through neighbours: not a failure by itself, see the generator check
 )
 
-// connectedAll reports whether all targets fall into one group on grid g (targets sharing a component join).
-func connectedAll(g *bgrid, ts []target) (bool, []int) {
-	if len(ts) < 2 {
-		return true, nil
+// connectedAll reports whether one group of joined targets (targets sharing a component join) reaches every key: at
+// least one opening run of each side and every warp. A second run of a side that only joins through the neighbour
+// (a corridor stub on the shared edge) is not required. It returns the keys the best group misses.
+func connectedAll(g *bgrid, ts []target) (bool, []string, []string) {
+	keys := map[string]bool{}
+	for _, t := range ts {
+		keys[t.Key] = true
+	}
+	if len(keys) < 2 {
+		return true, nil, nil
 	}
 	lab := labels(g)
 	sets := make([]map[int32]bool, len(ts))
@@ -101,39 +108,87 @@ func connectedAll(g *bgrid, ts []target) (bool, []int) {
 			}
 		}
 	}
-	var alone []int
-	root := u.find(0)
-	for i := range ts {
-		if u.find(int32(i)) != root {
-			alone = append(alone, i)
+	cover := map[int32]map[string]bool{}
+	for i, t := range ts {
+		if len(sets[i]) == 0 {
+			continue
+		}
+		r := u.find(int32(i))
+		if cover[r] == nil {
+			cover[r] = map[string]bool{}
+		}
+		cover[r][t.Key] = true
+	}
+	var best map[string]bool
+	for _, c := range cover {
+		if len(c) > len(best) {
+			best = c
 		}
 	}
-	return len(alone) == 0, alone
+	var miss []string
+	for k := range keys {
+		if !best[k] {
+			miss = append(miss, k)
+		}
+	}
+	sort.Strings(miss)
+	// A warp is sealed when its group holds no opening (or, with no openings at all, when it is not in the best group).
+	var sealed []string
+	for i, t := range ts {
+		if !strings.HasPrefix(t.Key, "warp") {
+			continue
+		}
+		cv := map[string]bool{}
+		if len(sets[i]) > 0 {
+			cv = cover[u.find(int32(i))]
+		}
+		open := false
+		for k := range cv {
+			if !strings.HasPrefix(k, "warp") {
+				open = true
+			}
+		}
+		if !open && (len(sideKeys(keys)) > 0 || !best[t.Key]) {
+			sealed = append(sealed, t.Key)
+		}
+	}
+	return len(miss) == 0, miss, sealed
+}
+
+func sideKeys(keys map[string]bool) []string {
+	var out []string
+	for k := range keys {
+		if !strings.HasPrefix(k, "warp") {
+			out = append(out, k)
+		}
+	}
+	return out
 }
 
 // classify walks the targets under the three collision variants: pass when they join with doors shut on the worst
-// variant; door needed when only open doors join them; collision differs when only the best tile variant does; else a
-// sealed pocket.
-func classify(c *coll, ts []target) (string, string) {
-	ok, alone := connectedAll(c.grid(vWorstShut), ts)
+// variant; door needed when only open doors join them; collision differs when only the best tile variant does. Past
+// that, a warp no opening reaches is a sealed pocket; openings that fall into separate groups make a split room, which
+// joins only through its neighbours (maze rooms) and is a pocket for a preset level (split counts as one).
+func classify(c *coll, ts []target, splitIsPocket bool) (string, string) {
+	ok, miss, _ := connectedAll(c.grid(vWorstShut), ts)
 	if ok {
 		return reasonPass, ""
 	}
-	detail := func(idx []int) string {
-		var n []string
-		for _, i := range idx {
-			n = append(n, ts[i].Name)
-		}
-		return "apart: " + strings.Join(n, ",")
+	apart := "apart: " + strings.Join(miss, ",")
+	if ok, _, _ := connectedAll(c.grid(vWorstOpen), ts); ok {
+		return reasonDoor, apart
 	}
-	if ok, _ := connectedAll(c.grid(vWorstOpen), ts); ok {
-		return reasonDoor, detail(alone)
+	ok, miss, sealed := connectedAll(c.grid(vBestOpen), ts)
+	if ok {
+		return reasonCollision, apart
 	}
-	if ok, _ := connectedAll(c.grid(vBestOpen), ts); ok {
-		return reasonCollision, detail(alone)
+	switch {
+	case len(sealed) > 0:
+		return reasonPocket, "sealed: " + strings.Join(sealed, ",")
+	case splitIsPocket:
+		return reasonPocket, "apart: " + strings.Join(miss, ",")
 	}
-	_, alone = connectedAll(c.grid(vBestOpen), ts)
-	return reasonPocket, detail(alone)
+	return reasonSplit, "apart: " + strings.Join(miss, ",")
 }
 
 // family is one maze tileset: the defs that join each other on a grid.
@@ -225,11 +280,11 @@ func (t *tmpl) targets(skipSide int) []target {
 		}
 		line := edgeLine(t.C, s)
 		for k, r := range t.Runs[s] {
-			ts = append(ts, target{Name: fmt.Sprintf("%s%d", sideNames[s], k), Cells: runCells(line, r)})
+			ts = append(ts, target{Name: fmt.Sprintf("%s%d", sideNames[s], k), Key: sideNames[s], Cells: runCells(line, r)})
 		}
 	}
 	for k, w := range t.C.Warps {
-		ts = append(ts, target{Name: fmt.Sprintf("warp%d", k), Cells: warpCells(t.C, w)})
+		ts = append(ts, target{Name: fmt.Sprintf("warp%d", k), Key: fmt.Sprintf("warp%d", k), Cells: warpCells(t.C, w)})
 	}
 	return ts
 }

@@ -173,7 +173,7 @@ func markdown(s *summary) string {
 	for _, c := range s.Calib {
 		w("| %d | %d | %d | %d | %s | %d | %d | %d |\n", c.Act, c.Levels, c.Rooms, c.Subtiles, pct(c.Agree, c.Subtiles), c.RenderOpen, c.RenderShut, c.Edge)
 	}
-	type actT struct{ pl, pv, pf, ft, tt, tf, pp, pa, pfail int }
+	type actT struct{ pl, pv, pd, pf, ft, tt, td, ts, tf, pp, pa, pdoor, pfail int }
 	acts := map[int]*actT{}
 	get := func(a int) *actT {
 		if acts[a] == nil {
@@ -189,7 +189,11 @@ func markdown(s *summary) string {
 			a.pl++
 		}
 		a.pv++
-		if p.Reason != "" {
+		switch p.Reason {
+		case "":
+		case reasonDoor:
+			a.pd++
+		default:
 			a.pf++
 		}
 	}
@@ -197,31 +201,47 @@ func markdown(s *summary) string {
 		a := get(f.Act)
 		a.ft++
 		a.tt += f.Templates
-		for _, n := range f.TmplFail {
-			a.tf += n
+		for r, n := range f.TmplFail {
+			switch r {
+			case reasonDoor:
+				a.td += n
+			case reasonSplit:
+				a.ts += n
+			default:
+				a.tf += n
+			}
 		}
 		a.pp += f.Pairs
 		a.pa += f.Aligned
-		for _, n := range f.PairFail {
-			a.pfail += n
+		for r, n := range f.PairFail {
+			if r == reasonDoor {
+				a.pdoor += n
+			} else {
+				a.pfail += n
+			}
 		}
 	}
-	w("\n## Coverage per act\n\n| act | preset levels | preset DS1 variants | preset fail | maze tilesets | maze templates | template fail | room pairs | pairs aligned | pair fail |\n|---|---|---|---|---|---|---|---|---|---|\n")
+	w("\n## Coverage per act\n\nDoor needed: the walk joins only with door tiles open (the executor opens doors). Split room: the room's openings join only through its neighbours (the generator cross-check covers the composition). Fail: sealed pocket, opening missing or misaligned, collision differs.\n\n")
+	w("| act | preset levels | preset DS1 variants | door needed | fail | maze tilesets | maze templates | door needed | split room | fail | room pairs | aligned | door needed | fail |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n")
 	tot := actT{}
 	for a := 1; a <= 5; a++ {
 		x := get(a)
-		w("| %d | %d | %d | %d | %d | %d | %d | %d | %d | %d |\n", a, x.pl, x.pv, x.pf, x.ft, x.tt, x.tf, x.pp, x.pa, x.pfail)
+		w("| %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d |\n", a, x.pl, x.pv, x.pd, x.pf, x.ft, x.tt, x.td, x.ts, x.tf, x.pp, x.pa, x.pdoor, x.pfail)
 		tot.pl += x.pl
 		tot.pv += x.pv
+		tot.pd += x.pd
 		tot.pf += x.pf
 		tot.ft += x.ft
 		tot.tt += x.tt
+		tot.td += x.td
+		tot.ts += x.ts
 		tot.tf += x.tf
 		tot.pp += x.pp
 		tot.pa += x.pa
+		tot.pdoor += x.pdoor
 		tot.pfail += x.pfail
 	}
-	w("| all | %d | %d | %d | %d | %d | %d | %d | %d | %d |\n", tot.pl, tot.pv, tot.pf, tot.ft, tot.tt, tot.tf, tot.pp, tot.pa, tot.pfail)
+	w("| all | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d |\n", tot.pl, tot.pv, tot.pd, tot.pf, tot.ft, tot.tt, tot.td, tot.ts, tot.tf, tot.pp, tot.pa, tot.pdoor, tot.pfail)
 	if len(s.Unmapped) > 0 {
 		w("\nMaze levels with no tileset mapped: %s\n", ints(s.Unmapped))
 	}
@@ -243,6 +263,12 @@ func markdown(s *summary) string {
 			}
 		}
 		w("| %s | %d | %s | %d | %d | %s | %d | %d | %s | %d | %s | %d |\n", f.Base, f.Act, ints(f.Levels), f.Defs, f.Templates, reasons(f.TmplFail), f.Pairs, f.Aligned, reasons(f.PairFail), f.OneOrder, strings.Join(sides, ", "), f.SizeOdd)
+	}
+	if len(s.Gen) > 0 {
+		w("\n## Generator cross-check (maze levels, drlg-dump, all rooms up, doors open)\n\n| level | act | seeds | seeds with all warps joined | warps seen | first failing |\n|---|---|---|---|---|---|\n")
+		for _, g := range s.Gen {
+			w("| %d | %d | %d | %d | %d | %s |\n", g.Level, g.Act, g.Seeds, g.Joined, g.Warps, g.Example)
+		}
 	}
 	w("\n## Failing maze templates\n\n| template (def/file) | act | tileset | reason | detail |\n|---|---|---|---|---|\n")
 	for _, t := range s.Templates {

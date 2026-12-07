@@ -7,6 +7,7 @@
 //	navtemplate run   -mpq DIR [-drlg BIN -seeds K -work DIR] [-json OUT] [-md OUT] [-failing OUT]
 //	navtemplate check -summary OUT.json [-baseline data/navtemplate/failing.json]
 //	navtemplate calib -mpq DIR -drlg BIN -levels 25,8 [-seeds K] [-v]
+//	navtemplate show  -mpq DIR -def D -file F [-type T]   (ASCII of one template, to the terminal only)
 package main
 
 import (
@@ -30,6 +31,8 @@ func main() {
 		err = checkCmd(os.Args[2:])
 	case "calib":
 		err = calibCmd(os.Args[2:])
+	case "show":
+		err = showCmd(os.Args[2:])
 	default:
 		err = fmt.Errorf("unknown command %q", os.Args[1])
 	}

@@ -158,11 +158,9 @@ func render(d *ds1, ts *tileSet, o renderOpts) *coll {
 					c.usedKeys = append(c.usedKeys, k)
 				}
 				if len(vs) == 0 {
-					// No tile for the key: the generator leaves the cell blocked (0x05 in drlg-dump's grids, calib).
+					// No tile for the key (hidden marker walls such as style 49 with bit 31): nothing is placed, so
+					// it adds no collision (calib: drlg-dump's grids are open there).
 					c.Missing[k] = true
-					for s := range worst {
-						worst[s], best[s] = true, true
-					}
 					continue
 				}
 				frames := o.animate && ts.byKey[k] != nil && ts.byKey[k][0].Animated
