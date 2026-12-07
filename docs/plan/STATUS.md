@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c0480a91c 12-07 17:22 `Merge agent/dlapply1207: Merge branch 'main' into dlapply1207` (dlapply1207)
+- 6bab67053 12-07 17:21 `Merge branch 'main' into dlapply1207` (-)
 - 668ea99a8 12-07 17:10 `Merge agent/dochyg: Merge branch 'main' into dochyg` (dochyg)
 - e3b40d2c0 12-07 17:10 `Merge agent/backlogdrift2: Merge branch 'main' into backlogdrift2` (backlogdrift2)
 - 2c741413f 12-07 17:10 `Merge agent/feedretire: Merge branch 'main' into feedretire` (feedretire)
@@ -241,6 +243,4 @@
 - c79c6f5f3 12-07 17:06 `Merge branch 'main' into backlogdrift2` (-)
 - 63a8f1906 12-07 17:06 `Merge branch 'main' into feedretire` (-)
 - 05627aca0 12-07 17:06 `Merge branch 'main' into modeflag` (-)
-- bcb4987dd 12-07 17:01 `Merge agent/judgeminion: Merge branch 'main' into judgeminion` (judgeminion)
-- 6f732d36a 12-07 17:01 `Merge agent/bossliterals: Merge branch 'main' into bossliterals` (bossliterals)
 <!-- statusgen:end -->
