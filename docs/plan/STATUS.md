@@ -36,7 +36,6 @@
 |---|---|---|---|---|
 | m3-act1run | deferred | m3-act1run | `docs/act1-run.md`<br>`docs/probes/act1run/**` | `soak-slot:3` |
 | fid-matrix-refresh | deferred | - | `docs/probes/fid/fid-matrix-refresh.md` | - |
-| navact25 | in-progress | - | `internal/nav/transitions/`<br>`internal/nav/transition.go`<br>`internal/nav/transition_test.go`<br>`internal/nav/transition_acts_test.go`<br>`internal/nav/corpusrun_test.go`<br>`internal/nav/testdata/`<br>`cmd/navtable/`<br>`cmd/navledger/`<br>`docs/nav-transitions.md` | - |
 | fid-poison-res-diag | proposed | - | `docs/research/fid-poisonres-trace.md` | - |
 | fid-fixtures | proposed | - | `docs/probes/test-characters.md` | - |
 | sliceab3 | proposed | - | `docs/probes/slice-ab2-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab2.json` | - |
