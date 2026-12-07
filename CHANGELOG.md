@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- casterrestock: gate kit short in the field holds for gold, then walks home; caster mana floor follows the belt plan <!--sg:agent/casterrestock-->
 - monkgatenav: card TASK-6040 <!--sg:agent/monkgatenav-->
 - sorcearned: final probe doc and card result (0 of 4 kills, blockers) <!--sg:agent/sorcearned-->
 - andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level <!--sg:agent/andykit-->
