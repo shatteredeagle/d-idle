@@ -251,14 +251,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8ffba293c 12-07 10:17 `Merge agent/fetishaura: Merge branch 'main' into fetishaura` (fetishaura)
+- b650f1e89 12-07 10:16 `Merge agent/questbot: Merge branch 'main' into questbot` (questbot)
+- 26ccc562d 12-07 10:15 `Merge branch 'main' into fetishaura` (-)
+- 0d855038d 12-07 10:15 `Merge branch 'main' into questbot` (-)
 - 116d003e9 12-07 10:14 `Merge agent/q31check: Merge branch 'main' into q31check` (q31check)
 - a09ba2f6b 12-07 10:13 `Merge branch 'main' into q31check` (-)
 - 1a0944ab9 12-07 10:02 `Merge agent/rewardpaid: Merge branch 'main' into rewardpaid` (rewardpaid)
 - c4509fb33 12-07 10:01 `Merge branch 'main' into rewardpaid` (-)
 - f7defc67c 12-07 10:00 `Merge agent/questverbs: Merge branch 'main' into questverbs` (questverbs)
 - 343f05642 12-07 09:59 `Merge branch 'main' into questverbs` (-)
-- 28d3a323b 12-07 09:46 `Merge agent/act2earned: Merge branch 'main' into act2earned` (act2earned)
-- 081fe68d2 12-07 09:44 `Merge branch 'main' into act2earned` (-)
-- fd5eedb81 12-07 09:34 `Merge agent/rewardheal: rewardheal: a pending quest reward never blocks town healing or any service chore` (rewardheal)
-- 1519754d0 12-07 08:09 `Merge agent/slgearfix: slgear: seed 2602 arm B was a kill (coordinator-cancelled later)` (slgearfix)
 <!-- statusgen:end -->

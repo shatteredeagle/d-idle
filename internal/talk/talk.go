@@ -57,18 +57,29 @@ var akaraRespecSeen atomic.Bool
 
 // Talk runs one dialog path. The Den reward claim retries with the other main-menu line count when the skill point
 // does not come (a click one line off opens the shop or hits the title) after resetting the dialog.
+//
+// With the quest verbs on (knob quests.talkVerb, the build lists input.quest-talk) the talk goes through them first
+// (verbs.go); a verb failure before the talk opened that is not a game rule falls back to the clicks below.
 func (d Adapter) Talk(ctx context.Context, npc, pick string) error {
-	// The item pickers (town/imbue.go, U live): Larzuk's Talk is part of the socket flow; Charsi first takes the Malus
-	// with the plain Talk, then the Imbue line and the item.
-	switch {
-	case npc == task.NPCLarzuk && pick == "sockets":
-		_, err := d.T.Socket(ctx, town.SocketWant{})
-		return err
-	case npc == task.NPCCharsi && pick == "imbue:best":
-		if err := d.talkOnce(ctx, npc, pick, false); err != nil {
+	if v, ok := d.questVerbs(); ok && verbPath(npc, pick) {
+		handled, err := d.talkByVerb(ctx, v, npc, pick)
+		if handled {
 			return err
 		}
-		_, err := d.T.Imbue(ctx, town.ImbueWant{})
+		d.E.Log.Warn("npc: quest verb failed before the talk opened, using the click dialogue", "npc", npc, "pick", pick, "err", err)
+	}
+	// The item pickers (town/imbue.go, U live): Larzuk's Talk is part of the socket flow; Charsi first takes the Malus
+	// with the plain Talk, then the Imbue line and the item ("imbue:<item id>" or "sockets:<item id>": the player's
+	// choice; "imbue:best" and "sockets" let the town choose).
+	if kind, item, ok := servicePick(npc, pick); ok {
+		if kind == "sockets" {
+			_, err := d.T.Socket(ctx, town.SocketWant{Item: item})
+			return err
+		}
+		if err := d.talkOnce(ctx, npc, "imbue", false); err != nil {
+			return err
+		}
+		_, err := d.T.Imbue(ctx, town.ImbueWant{Item: item})
 		return err
 	}
 	if npc != task.NPCAkara || pick != "reward" {

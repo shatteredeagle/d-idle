@@ -107,7 +107,12 @@ func (t *Town) socketedProof(before d2.Unit, s *d2.Snapshot) bool {
 
 // Socket talks to Larzuk and picks the item.
 func (t *Town) Socket(ctx context.Context, w SocketWant) (ServiceReport, error) {
-	return t.itemService(ctx, SocketFlow, func(s *d2.Snapshot) (Pick, error) {
+	return t.itemService(ctx, SocketFlow, t.socketChoice(w), t.socketedProof)
+}
+
+// socketChoice is the item the sockets serve: the one asked for, else PickSocket's.
+func (t *Town) socketChoice(w SocketWant) func(*d2.Snapshot) (Pick, error) {
+	return func(s *d2.Snapshot) (Pick, error) {
 		if w.Item != 0 {
 			u, ok := findIn(s.Inventory, w.Item)
 			if !ok {
@@ -120,5 +125,5 @@ func (t *Town) Socket(ctx context.Context, w SocketWant) (ServiceReport, error) 
 			return Pick{}, ErrNoTarget
 		}
 		return pk, nil
-	}, t.socketedProof)
+	}
 }
