@@ -617,6 +617,9 @@ func (n *Navigator) recover(o *obs, w *walkState, wp input.Point) {
 		n.sidestep(f, o.pos, heading, d, w)
 		w.have = false
 	case 2:
+		if dist(o.pos, wp) >= 3 { // a waypoint at the hero is a pocket, not a corner
+			n.wallNudge(f, o.pos, heading)
+		}
 		w.have = false // the cells ahead are already blocked above
 	case 3:
 		n.tryDoor(o, heading)
@@ -1029,3 +1032,38 @@ func (n *Navigator) recentMouthSteps(k mouthKey) []time.Time {
 
 // mouthLoop reports that the exit has had its step-aways for now.
 func (n *Navigator) mouthLoop(k mouthKey) bool { return len(n.recentMouthSteps(k)) >= mouthLoopMax }
+
+// wallNudge: the character stands against a wall corner on its heading (the straight line to the waypoint grazes a
+// blocked cell, so it never moves; a corridor 2 cells wide has no side to step to). It clicks a walkable cell 1 to 2
+// subtiles away from that blocked cell, in line of sight, so the next plan starts clear of the corner. False when no
+// blocked cell lies within 2 subtiles ahead.
+func (n *Navigator) wallNudge(f *Field, pos input.Point, heading float64) bool {
+	bx, by, found := 0.0, 0.0, false
+	best := 3.0
+	for dy := -2; dy <= 2; dy++ {
+		for dx := -2; dx <= 2; dx++ {
+			if dx == 0 && dy == 0 || f.Walkable(pos.X+dx, pos.Y+dy) {
+				continue
+			}
+			d := math.Hypot(float64(dx), float64(dy))
+			ang := math.Atan2(float64(dy), float64(dx)) - heading
+			if math.Abs(math.Remainder(ang, 2*math.Pi)) > math.Pi/2 || d >= best {
+				continue
+			}
+			best, bx, by, found = d, float64(dx), float64(dy), true
+		}
+	}
+	if !found {
+		return false
+	}
+	ux, uy := -bx/best, -by/best
+	for _, l := range []float64{2, 1} {
+		p := input.Point{X: pos.X + int(math.Round(ux*l)), Y: pos.Y + int(math.Round(uy*l))}
+		if p != pos && f.Walkable(p.X, p.Y) && f.los(pos.X, pos.Y, p.X, p.Y, 0) {
+			n.log.Info("nav: stepping off a wall corner", "from", pos, "to", p)
+			_ = n.in.ClickWorld(p)
+			return true
+		}
+	}
+	return false
+}
