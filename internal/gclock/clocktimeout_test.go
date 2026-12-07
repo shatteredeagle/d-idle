@@ -3,12 +3,14 @@ package gclock
 import (
 	"context"
 	"errors"
+	"sync"
 	"testing"
 	"time"
 )
 
 // stepped is a GameTimer whose time moves only in step (the shape of the lockstep lab clock).
 type stepped struct {
+	mu     sync.Mutex // stop runs on AfterFunc and timer goroutines while the test steps
 	now    time.Duration
 	timers []*steppedTimer
 	off    bool // not stepped: AfterGame says no
@@ -20,21 +22,33 @@ type steppedTimer struct {
 }
 
 func (s *stepped) AfterGame(d time.Duration, fn func()) (func(), bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
 	if s.off {
 		return nil, false
 	}
 	t := &steppedTimer{at: s.now + d, fn: fn}
 	s.timers = append(s.timers, t)
-	return func() { t.fn = nil }, true
+	return func() {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		t.fn = nil
+	}, true
 }
 
 func (s *stepped) step(d time.Duration) {
+	s.mu.Lock()
 	s.now += d
+	var due []func()
 	for _, t := range s.timers {
-		if fn := t.fn; fn != nil && s.now >= t.at {
+		if t.fn != nil && s.now >= t.at {
+			due = append(due, t.fn)
 			t.fn = nil
-			fn()
 		}
+	}
+	s.mu.Unlock()
+	for _, fn := range due {
+		fn()
 	}
 }
 
