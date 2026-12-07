@@ -50,7 +50,6 @@ var (
 
 // Town is the Townsman implementation.
 type Town struct {
-	rh     rewardHold      // NPCs whose quest reward the player claims (rewardhold.go)
 	pulled map[uint32]bool // belt potions beltgrade already pulled out for order (once each)
 	mover  invdesk.Mover   // verb-first item actions (nil: clicks only)
 	e      *env.Env

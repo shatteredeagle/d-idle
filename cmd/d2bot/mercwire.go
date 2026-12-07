@@ -1239,18 +1239,3 @@ func guardMercHook(rd merc.Reader, now func() time.Time) func() (bool, bool) {
 		return alive, known
 	}
 }
-
-// HealHeld forwards to the wrapped town.
-func (t *mercTown) HealHeld(level int) bool {
-	h, ok := t.Townsman.(interface{ HealHeld(int) bool })
-	return ok && h.HealHeld(level)
-}
-
-// SetRewardHold forwards the quest-reward hold to the wrapped town.
-func (t *mercTown) SetRewardHold(held map[int]string, note func(what, need string)) {
-	if h, ok := t.Townsman.(interface {
-		SetRewardHold(map[int]string, func(string, string))
-	}); ok {
-		h.SetRewardHold(held, note)
-	}
-}

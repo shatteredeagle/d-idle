@@ -10,10 +10,11 @@ import (
 )
 
 // Quest rewards the player claims (owner decision 2026-11-28, live1 L4): the game pays a quest reward on the first
-// contact with the reward NPC, and any chore that passes him counts (the act 1 potion seller is Akara). A quest whose
-// reward step is a talk row with `claim: "player"` (data/questspec) is therefore never reached by the bot while its
-// reward waits: the town skips every vendor visit to that NPC, the legacy claim list and the step executor refuse, and
+// contact with the reward NPC. A quest whose reward step is a talk row with `claim: "player"` (data/questspec) is never
+// claimed by the bot while its reward waits: the legacy claim list and the step executor refuse the talk, and
 // `ops status --why` carries a line that says so. A row with no claim (or "bot") is claimed by the bot as before.
+// Owner decision 2026-12-07: the reward never blocks a service chore. The town heals, shops, repairs and stashes at
+// that NPC as at any other; only the reward dialogue (the hand-in) stays the player's.
 
 // rewardHeld lists the NPC classes whose reward is waiting for the player, with the quests, from the live quest reader.
 func (r *Runner) rewardHeld(s *d2.Snapshot) map[int][]string {
@@ -55,32 +56,6 @@ func (r *Runner) rewardOfQuestHeld(s *d2.Snapshot, quest string) bool {
 		}
 	}
 	return false
-}
-
-// townRewardHolder is what the town adds to Townsman for the hold (an optional interface: a fake Town may not have it).
-type townRewardHolder interface {
-	SetRewardHold(held map[int]string, note func(what, need string))
-}
-
-// healHeld says the healer of this town is the NPC whose reward waits for the player: a heal trip cannot succeed there,
-// so the below-the-resume-line trip is not started (it ran every tick and starved the player's hand-in tap, V: Proving
-// Ground resume, 2026-12-03). The hero heals by regeneration and potions meanwhile.
-func (r *Runner) healHeld(area int) bool {
-	h, ok := r.d.Town.(interface{ HealHeld(int) bool })
-	return ok && h.HealHeld(area)
-}
-
-// syncRewardHold hands the held NPCs to the town once per tick, and clears them when nothing waits.
-func (r *Runner) syncRewardHold(s *d2.Snapshot) {
-	th, ok := r.d.Town.(townRewardHolder)
-	if !ok {
-		return
-	}
-	held := map[int]string{}
-	for class, qs := range r.rewardHeld(s) {
-		held[class] = strings.Join(qs, ", ")
-	}
-	th.SetRewardHold(held, r.noteStanding)
 }
 
 // rewardLeftToPlayer says whether the step executor must not talk to the NPC class: a cleared quest's reward there is
