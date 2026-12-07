@@ -237,12 +237,12 @@ func TestInvariantCountersHardAndSince(t *testing.T) {
 				got = &cs[i]
 			}
 		}
-		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile"} {
+		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile", "build-drift"} {
 			if !hard[n] {
 				t.Errorf("%s: %s is not hard", h.name, n)
 			}
 		}
-		if hard["town-thrash"] || len(hard) != 7 {
+		if hard["town-thrash"] || len(hard) != 8 {
 			t.Errorf("%s: hard set %v", h.name, hard)
 		}
 		if got == nil || got.Count == 0 || got.Since.IsZero() || got.First.IsZero() || got.Last.Before(got.First) {
@@ -481,5 +481,25 @@ func TestInvariantPotionNotDrunkNeedsHostiles(t *testing.T) {
 		if got := runInv(&invMon{}, h.facts(t0), 30, gone); got["potion-not-drunk"] != 0 {
 			t.Errorf("%s: hostiles gone at 3 s still fired %v", h.name, got)
 		}
+	}
+}
+
+// BUILDDRIFT: the drift check runs once per level-up or spend (the key) and a divergence is a hard build-drift hit;
+// a hero whose points match its table (held points included) gives none.
+func TestInvariantBuildDrift(t *testing.T) {
+	if r := invRowOf("build-drift"); !r.Hard || r.GapSec == 0 {
+		t.Fatalf("build-drift is a hard, rate limited row: %+v", r)
+	}
+	m := &invMon{lastLog: map[string]time.Time{}, total: map[string]int{}}
+	calls := 0
+	drift := func(out string) func() string { return func() string { calls++; return out } }
+	m.checkDrift("12/1/0", drift("")) // a held point: no drift
+	m.checkDrift("12/1/0", drift("x"))
+	if calls != 1 || len(m.pending) != 0 {
+		t.Fatalf("same key checked again or a clean hero flagged: calls %d pending %v", calls, m.pending)
+	}
+	m.checkDrift("12/0/0", drift("table t: skills off the first 12 table points: Telekinesis 1 (table 0)"))
+	if calls != 2 || len(m.pending) != 1 || m.pending[0].Name != "build-drift" {
+		t.Fatalf("drift not recorded: calls %d pending %v", calls, m.pending)
 	}
 }

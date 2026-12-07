@@ -1053,7 +1053,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Fire Bolt",
+     "skill": "Static Field",
      "points": 1
     }
    ]
@@ -1280,5 +1280,5 @@
    ]
   }
  ],
- "note": "No respec needed. Points through clvl 25 identical to primary pre-respec. Validate prereqs against skills.txt. SORC2 fix (V tablecheck against skills.txt rules): Lightning Mastery needs clvl 30 and Chain Lightning needs Lightning, so clvl 26/28/29 take Lightning and the last three Lightning rows (83-85) became Lightning Mastery; totals unchanged (20 each)."
+ "note": "No respec needed. Points through clvl 25 identical to primary pre-respec. Validate prereqs against skills.txt. SORC2 fix (V tablecheck against skills.txt rules): Lightning Mastery needs clvl 30 and Chain Lightning needs Lightning, so clvl 26/28/29 take Lightning and the last three Lightning rows (83-85) became Lightning Mastery; totals unchanged (20 each). BUILDDRIFT (2026-12-07): the clvl 82 Fire Bolt point goes to Static Field: the class's free start level (charstats StartSkill) counts toward the maximum 20, so the 20th table point is refused by the game."
 }

@@ -45,6 +45,10 @@ type Have struct {
 	QuestPts int
 	// Req lists the prerequisites of a skill (skills.txt reqskill1-3 by name, DBReq). Nil: no prerequisite handling.
 	Req func(name string) []string
+	// Free is the skill levels the class owns without spending a point (charstats.txt StartSkill: Fire Bolt 1 for a new
+	// Sorceress, V live seed 2710 2026-12-07). They count for the game rule (prerequisites) but not against the table,
+	// whose rows count spent points only; without this the hero was one point ahead of its table.
+	Free map[string]int
 }
 
 // Rule says whether the game would accept one more point in skill name given the levels the character will have
@@ -55,7 +59,8 @@ type Rule func(name string, level int, levels map[string]int) bool
 // It counts what the character already owns against the table (so a rerun after a partial spend, a quest point,
 // or a hand-spent point continues where the table says) and walks the table past the current level when more points
 // are unspent than the level grants (quest points pull future rows forward, data/quest-points.json policy).
-// A skill the Rule refuses is skipped together with its later points; skip lists skills refused by the game earlier.
+// A skill the Rule refuses holds the remaining skill points (no later row is bought ahead of it, owner direction
+// 2026-12-07); skip lists skills refused by the game earlier.
 // Points tagged with a quest count only once the character holds that many quest points (the first h.QuestPts tagged
 // points in table order): the rows count level points, and a bonus point is spent as soon as it is granted.
 //
@@ -78,7 +83,7 @@ func (b *Build) PlanWhy(h Have, rule Rule, skip map[string]bool) ([]Action, map[
 	levels := map[string]int{}
 	owned := map[string]int{}
 	for k, v := range h.Skills {
-		levels[k], owned[k] = v, v
+		levels[k], owned[k] = v, max(0, v-h.Free[k])
 	}
 	stat, skill := 0, 0
 	blocked := map[string]bool{}
@@ -149,13 +154,12 @@ func (b *Build) PlanWhy(h Have, rule Rule, skip map[string]bool) ([]Action, map[
 				if !ok(sp.Skill) {
 					blocked[sp.Skill] = true
 					why[sp.Skill] = b.blocker(h, sp.Skill, levels, skip)
-					if r.Clvl > h.Level {
-						// A future row the game refuses today (its level is not reached): keep the point for it instead
-						// of buying a skill from a still later row out of order (seed 2710, 2026-12-07: a Sorceress one
-						// point ahead at clvl 11 bought the clvl 23 Telekinesis because Fire Ball needs clvl 12, and the
-						// off-table skill then moved her onto the legacy Charged Bolt table for good).
-						holdFuture = true
-					}
+					// A row the game refuses today keeps the point (HELD) until it can be bought; a later row never gets
+					// it (owner direction 2026-12-07: a hero stays on its table exactly. Seed 2710: a Sorceress one
+					// point ahead at clvl 11 bought the clvl 23 Telekinesis because Fire Ball needs clvl 12, and the
+					// off-table skill then moved her onto the legacy Charged Bolt table for good). A row the game can
+					// never take at its own level is a data defect TestEveryTableStaysOnItsRows reports.
+					holdFuture = true
 					continue
 				}
 				out = append(out, Action{Kind: KindSkill, Skill: sp.Skill, Prereq: needed[sp.Skill]})
