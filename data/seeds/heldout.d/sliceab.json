@@ -1,0 +1,15 @@
+{
+ "sliceab": {
+  "decided": "2026-12-07 (owner-approved A/B: boss slice cadence fix #2376 gameclock vs the commit before it)",
+  "registered_before_any_run": true,
+  "state": "fresh (9900-9911, 9920-9931, 9950-9951 and 9960-9961 appear nowhere in data/seeds before this file)",
+  "claim": "Andariel kills of 12 for a clvl 18 Paladin and Sorceress with the fixed T18 kit, from town, on the tree before #2376 (wall-clock boss slices, arm A) and on the #2376 merge commit (game-time boss slices, arm B), same host, same seeds, runner-judged, writes after start 0",
+  "attempts": "one run per seed and arm; a VOID run is rerun unchanged on the same seed; the A/A noise check runs arm A twice on the two seeds per class listed under aa",
+  "rule": "direction only: the two arms are compared with Wilson 95 percent intervals, no release claim",
+  "seeds": {
+   "Paladin": [9900, 9901, 9902, 9903, 9904, 9905, 9906, 9907, 9908, 9909, 9910, 9911],
+   "Sorceress": [9920, 9921, 9922, 9923, 9924, 9925, 9926, 9927, 9928, 9929, 9930, 9931],
+   "aa": {"Paladin": [9950, 9951], "Sorceress": [9960, 9961]}
+  }
+ }
+}
