@@ -36,23 +36,23 @@ func FarmScripts() map[string]*Script {
 // pindleskin stands beside the portal arrival in the temple area (runs.json note). Arena is the temple, so Run starts
 // from there once RunPindleskin crossed the portal; never go on to the Halls of Anguish (122).
 func pindleskin() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NamePindleskin, Act: 5, Arena: AreaNihlathakTemple,
-		Match:    Match{UniqueNo: uniquePindleskin, Name: NamePindleskin},
-		Anchor:   Anchor{Boss: true},
-		Hazards:  []Hazard{NoPotionLowLife(35), RaisedAdds(7, 12, 12*time.Second)},
-		MinLevel: [3]int{25, 50, 70}, MinPotions: 3,
-		Timeout: 6 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Match:        Match{UniqueNo: uniquePindleskin, Name: NamePindleskin},
+		Anchor:       Anchor{Boss: true},
+		Hazards:      []Hazard{NoPotionLowLife(35), RaisedAdds(7, 12, 12*time.Second)},
+		MinLevel:     [3]int{25, 50, 70},
+		Timeout:      6 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 20,
 		Loot: LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
 		Exit: ExitTown,
-	}
+	})
 }
 
 // eldritch: the Frigid Highlands waypoint area is the arena (he stands near the waypoint side, S Kolbot), so there is
 // no route. The run leaves the character in the Highlands for Shenk (Bloody Foothills, next door), so Exit is Stay.
 func eldritch() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameEldritch, Act: 5, WP: AreaFrigidHighlands, Arena: AreaFrigidHighlands,
 		Match:  Match{UniqueNo: uniqueEldritch, Name: NameEldritch},
 		Anchor: Anchor{Boss: true},
@@ -62,11 +62,11 @@ func eldritch() *Script {
 		},
 		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
 		Hazards:  []Hazard{NoPotionLowLife(35), RaisedAdds(7, 12, 12*time.Second)},
-		MinLevel: [3]int{25, 50, 70}, MinPotions: 3,
-		Timeout: 8 * time.Minute, ExploreBudget: 2 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		MinLevel: [3]int{25, 50, 70},
+		Timeout:  8 * time.Minute, ExploreBudget: 2 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 25,
 		Loot: LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // RunPindleskin walks to Harrogath if needed, clicks Anya's red portal, waits for the temple and runs the Pindleskin
