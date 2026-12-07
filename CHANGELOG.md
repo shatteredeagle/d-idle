@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- sorcearned: final probe doc and card result (0 of 4 kills, blockers) <!--sg:agent/sorcearned-->
 - andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level <!--sg:agent/andykit-->
 - healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold <!--sg:agent/healholdtap-->
 - Merge branch 'main' into beltslotlift <!--sg:agent/beltslotlift-->

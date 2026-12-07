@@ -249,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7cebd62eb 12-07 04:49 `Merge agent/sorcearned: sorcearned: final probe doc and card result (0 of 4 kills, blockers)` (sorcearned)
+- 0aca4d0b2 12-07 04:44 `Merge remote-tracking branch 'origin/main' into agent/sorcearned` (-)
 - eb623faf2 12-07 03:05 `Merge agent/andykit: andykit: the Andariel gate's chores buy the antidotes the gate checks, at any level` (andykit)
 - 27558967d 12-07 01:53 `Merge agent/healholdtap: healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold` (healholdtap)
 - 2fdf5744c 12-07 01:25 `Merge agent/beltslotlift: Merge branch 'main' into beltslotlift` (beltslotlift)
@@ -257,6 +259,4 @@
 - bbcf4dd79 12-07 01:03 `Merge agent/questgatefix: questgatefix: board gates match the game (rite_of_passage, terrors_end, seven_tombs)` (questgatefix)
 - 9a1cfddde 12-07 00:51 `Merge agent/questgates: Merge branch 'main' into questgates` (questgates)
 - 71b6dba26 12-07 00:48 `Merge branch 'main' into questgates` (-)
-- 09bcf6dce 12-07 00:43 `Merge agent/slpaths: slpaths: SoloLeveling and SoloPlay Act 2 to 5 paths against our quest board chains` (slpaths)
-- 453ed279d 12-06 23:56 `Merge agent/handintap: handintap: scenario tapper hands in again after a finished hand-in` (handintap)
 <!-- statusgen:end -->
