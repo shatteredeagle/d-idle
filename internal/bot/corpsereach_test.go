@@ -139,8 +139,8 @@ func TestCorpseSpotRunsCountsNearbyRecent(t *testing.T) {
 	now := g.clock.Now()
 	g.r.obMu.Lock()
 	g.r.dlog.add(DeathRecord{Time: now.Add(-10 * time.Minute), Area: 26, Pos: input.Point{X: 150, Y: 80}, CorpseRuns: 1})
-	g.r.dlog.add(DeathRecord{Time: now.Add(-13 * time.Hour), Area: 26, Pos: input.Point{X: 150, Y: 80}, CorpseRuns: 5}) // too old
-	g.r.dlog.add(DeathRecord{Time: now.Add(-5 * time.Minute), Area: 28, Pos: input.Point{X: 150, Y: 80}, CorpseRuns: 5})  // other area
+	g.r.dlog.add(DeathRecord{Time: now.Add(-13 * time.Hour), Area: 26, Pos: input.Point{X: 150, Y: 80}, CorpseRuns: 5})  // too old
+	g.r.dlog.add(DeathRecord{Time: now.Add(-5 * time.Minute), Area: 28, Pos: input.Point{X: 150, Y: 80}, CorpseRuns: 5}) // other area
 	at := now.Add(-time.Minute)
 	g.r.dlog.add(DeathRecord{Time: at, Area: 26, Pos: input.Point{X: 155, Y: 85}})
 	g.r.obMu.Unlock()

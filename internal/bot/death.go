@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/resource"
+	"d2lod-bot/internal/task"
 )
 
 // Death handling (PLAN.md "Death is normal"). Death is a first-class state: the observer detects the transition
@@ -299,9 +300,9 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		return false, "killed by a boss"
 	case t.CorpseSpotTries > 0 && r.corpseSpotRuns(rec.area, rec.pos, now) >= t.CorpseSpotTries:
 		return false, fmt.Sprintf("gave up on this death spot after %d corpse runs", r.corpseSpotRuns(rec.area, rec.pos, now))
-	case !bossRow && r.areaGuardWhy(snap, rec.area) != "": // a boss row's corpse run follows the restock chores, which fill the kit the guard reads
-		r.e.Log.Info(fmt.Sprintf("corpse: skipped (guarded area %d)", rec.area), "area", rec.area, "why", r.areaGuardWhy(snap, rec.area))
-		return false, "route guard closed (" + r.areaGuardWhy(snap, rec.area) + ")"
+	case !bossRow && r.corpseGuardWhy(snap, rec.area) != "": // a boss row's corpse run follows the restock chores, which fill the kit the guard reads
+		r.e.Log.Info(fmt.Sprintf("corpse: skipped (guarded area %d)", rec.area), "area", rec.area, "why", r.corpseGuardWhy(snap, rec.area))
+		return false, "route guard closed (" + r.corpseGuardWhy(snap, rec.area) + ")"
 	case !rec.target.IsZero() && r.areaMLvl(rec.area, snap.Player.Difficulty) > snap.Player.Level-2:
 		return false, fmt.Sprintf("a naked character must not walk into monster level %d at clvl %d", r.areaMLvl(rec.area, snap.Player.Difficulty), snap.Player.Level)
 	}
@@ -611,4 +612,23 @@ func (r *Runner) sweepDeathGold(ctx context.Context, c control, rec *recovery) {
 func (r *Runner) corpseWorthChasing(rec *recovery) bool {
 	return !r.cfg.Hardcore && rec.area != 0 && !r.d.Plan.IsTown(rec.area) && corpseWorth(rec.rec) > 0 && rec.why != "corpse holds nothing" &&
 		r.e.Tune.Bot.CorpseRetries > 0
+}
+
+// corpseGuardWhy is areaGuardWhy for the corpse decision, which runs at the respawn before the after-death chores: a refusal
+// for the kit alone (potions, portal) is left to those chores, which heal and restock first; gotoDeathArea asks the full
+// guard again when the run sets out, so the guard itself is unchanged. Level and merc refusals stand.
+func (r *Runner) corpseGuardWhy(s *d2.Snapshot, a int) string {
+	why := r.areaGuardWhy(s, a)
+	if why == "" {
+		return ""
+	}
+	if w := r.guardWorld(s); w != nil {
+		switch {
+		case task.RouteGuarded(task.Area(a)) && why == task.RouteKitWhy(*w):
+			return ""
+		case task.TowerGuarded(task.Area(a)) && why == task.TowerKitWhy(*w):
+			return ""
+		}
+	}
+	return why
 }
