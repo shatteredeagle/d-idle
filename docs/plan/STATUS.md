@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 80b90c6ea 12-07 18:15 `Merge agent/needsquiet: Merge branch 'main' into needsquiet` (needsquiet)
+- 92e53bd59 12-07 18:12 `Merge branch 'main' into needsquiet` (-)
 - 6ec71daee 12-07 18:05 `Merge agent/heroplan14001: Merge branch 'main' into heroplan` (heroplan14001)
 - 451d490b8 12-07 18:04 `Merge agent/uilive2: Merge branch 'main' into uilive2` (uilive2)
 - 80e952c45 12-07 18:04 `Merge agent/builddrift2: Merge branch 'main' into builddrift2` (builddrift2)
@@ -241,6 +243,4 @@
 - a25b5993c 12-07 18:01 `Merge branch 'main' into uilive2` (-)
 - e26743632 12-07 18:01 `Merge branch 'main' into builddrift2` (-)
 - 32ee137a8 12-07 18:01 `Merge branch 'main' into uipolicy2` (-)
-- accf72eb2 12-07 17:50 `Merge agent/dlretire1207: Merge branch 'main' into dlretire1207` (dlretire1207)
-- b28739948 12-07 17:49 `Merge branch 'main' into dlretire1207` (-)
 <!-- statusgen:end -->
