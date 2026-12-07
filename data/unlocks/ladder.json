@@ -305,12 +305,6 @@
       "reveal": {"title": "Repair every half hour", "text": "The hero repairs its gear at a town visit every half hour. Policy sheet, row Repair gear.", "teaser": "Costs tally."}
     },
     {
-      "id": "repair_always", "group": "ui",
-      "trigger": {"kind": "tally_spend"},
-      "price": 90,
-      "reveal": {"title": "Always repair", "text": "The hero repairs damaged gear at every town visit. Policy sheet, row Repair gear.", "teaser": "Costs tally."}
-    },
-    {
       "id": "orderloop", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "manual_repair_cycle"}},
       "reveal": {"title": "Loop order", "text": "Send the hero to an area for a set time, home to repair, and out again, as many rounds as you say. One loop at a time; it stops when the hero dies or the repair cannot be paid.", "teaser": "Send the hero out, then repair its gear yourself once."}

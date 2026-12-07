@@ -279,10 +279,10 @@ func TestTripKnobsAreData(t *testing.T) {
 	if tb.Trip.GoldMult != 1.3 || tb.Trip.CooldownSecs != 1200 || tb.Trip.MaxTrips != 2 || tb.Trip.SafeWaitSecs != 60 || tb.Trip.PortalClearTiles != 10 {
 		t.Errorf("%+v", tb.Trip)
 	}
-	if _, err := ParseTable([]byte(`{"warnPct":30,"default":"m","trip":{"goldMult":0.5},"modes":[{"id":"m","label":"M"}]}`)); err == nil {
+	if _, err := ParseTable([]byte(`{"warnPct":30,"default":"m","trip":{"goldMult":0.5},"modes":[{"id":"m","label":"M","always":true}]}`)); err == nil {
 		t.Error("a multiplier under 1 must be refused")
 	}
-	if tb, err := ParseTable([]byte(`{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M"}]}`)); err != nil || tb.Trip.MaxTrips != 2 {
+	if tb, err := ParseTable([]byte(`{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M","always":true}]}`)); err != nil || tb.Trip.MaxTrips != 2 {
 		t.Errorf("missing trip block takes the defaults: %v %+v", err, tb)
 	}
 }

@@ -1,6 +1,8 @@
 # Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip)
 
 > status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The repair trip" below). Open choice 4 and the "Fix 2026-11-09" wait wording are history; the rest of this page (modes, unlock ladder, Pacts, controller) stands.
+> status: SUPERSEDED in part, 2026-12-06 (owner popup "Always automatic", docs/decisions.md Current truth): the default mode is `always`, the bot repairs any damaged gear at every town visit and skips it while the gold is short; `manual` stays as a free stricter policy; the `repair_always` unlock row is gone (saved ladders that list it keep loading, the id is ignored). The 2026-11-09 text below is history.
+
 
 User decision 2026-11-09: repairing gear is not automatic at first. The player tracks it (inventory page, gear strip on the watch screen) and tells the hero to repair. Repair stays manual and is not an equipment decision (docs/gear-policy.md). Automatic repair (once an hour, every half hour, when an item breaks, always) comes later as unlockable features. Tags: V verified by the offline test named, U unverified (needs a live run), S secondary.
 
@@ -21,14 +23,13 @@ User decision 2026-11-09: repairing gear is not automatic at first. The player t
 
 ## Policy row `repair` and the unlock ladder
 
-Row `repair` of `internal/decide/policy_chores.json`: Manual (default), When an item breaks, Every hour, Every half hour, Always, and the two hidden Pact options. The default changes nothing on the sheet but its meaning is now manual. The four automatic modes are rows of `data/unlocks/ladder.json` (group ui, bought with tally through `POST /api/unlocks/buy`):
+Row `repair` of `internal/decide/policy_chores.json`: Always (default since 2026-12-06), Manual (free, stricter), When an item breaks, Every hour, Every half hour, and the two hidden Pact options. The default changes nothing on the sheet but its meaning is now manual. The three in-between modes are rows of `data/unlocks/ladder.json` (group ui, bought with tally through `POST /api/unlocks/buy`):
 
 | mode | unlock id | price (tally) |
 |---|---|---|
 | When an item breaks | `repair_break` | 30 |
 | Every hour | `repair_hour` | 50 |
 | Every half hour | `repair_half` | 70 |
-| Always | `repair_always` | 90 |
 
 Prices are U (a guess: neighbours are alerts 60, loot markers 40, danger rating 80; more eager means dearer). Only Manual is open at the start. The sheet lists a locked option disabled with its teaser, price and an Unlock button; `POST /api/policy` for a locked option answers 403 `locked` (V `TestPolicyRepairModesLockedUntilBought`, both classes). `PolicySheet.SetUnlocker` connects the ladder; `decide.PolicyOption.Unlock` and `Hidden` are the new fields.
 
