@@ -59,8 +59,9 @@ def fams():
                 "status_effects": STATUS, "regeneration": regen_c, "velocity": VEL, "special": special, "uniques_champions": uniq}
 
     add("F1", "Flayer, Soul Killer, Undead Flayer line (Fetish AI)", ["fetish2", "fetish3", "fetish4", "bonefetish3", "bonefetish4", "bonefetish5"],
-        ["fetish2", "fetish3", "fetish4", "bonefetish3", "bonefetish4", "bonefetish5"], "DEVIATES",
-        mk(think("Fetish", 3000, 13, "; one extra back-off ask (the Act 1 deviation, 14 of 3,000, same code)"), melee(), CAD, NAMISS,
+        ["fetish2", "fetish3", "fetish4", "bonefetish3", "bonefetish4", "bonefetish5"], "UNTESTED",
+        mk(c("MATCH", "V run", 3000, "Fetish 0 of 3,000 differ on upstream main 32caac4 (card act345refresh, seed 20261207); the 13 of 3,000 at the fork head were the replay feed of the target's life (upstream test 70a2d11; the Act 1 refresh control reproduces them)"),
+           melee(), CAD, NAMISS,
            c("UNTESTED", "I", None, "SkeletonRaise (seq_fethisraise) is a spawn skill U; the pack walks as a rally group (L12 U); the pack leader's FetishAura is not a deviation (game.exe never applies it, V read, V run; see F3)", True),
            regen("2")))
     add("F2", "Flayer dart (Fetish Blowgun AI: fetishblow2 to 4)", ["fetishblow2", "fetishblow3", "fetishblow4"], ["fetishblow2", "fetishblow3", "fetishblow4"], "MATCH",
@@ -79,7 +80,7 @@ def fams():
            CAD, c("UNTESTED", "U", None, "ZakarumLightning (monsterlight), MonBlizzard (monblizcenter) records not in the launch table (U); flight U", True),
            c("UNTESTED", "V read", None, "ZakarumHeal (do 96 as Bestow, ai.cpp:2814), MonTeleport (ai.cpp:2821), summons its zealot; the effects never compared (MA23)", True), regen("2")))
     add("F6", "Thorned Hulk, Bramble Hulk, Thrasher (Thorn Hulk AI)", ["thornhulk1", "thornhulk2", "thornhulk3"], ["thornhulk1", "thornhulk2", "thornhulk3"], "UNTESTED",
-        mk(think("ThornHulk", 3000, 0, ""), melee("A2 El type stun 100 percent, duration 7: d2d types stun and mana as -2 (no effect, gamedata_load.cpp:205-210, monsters.cpp:320-321, V read), game.exe side I (D3)"),
+        mk(think("ThornHulk", 3000, 0, ""), melee("A2 El type stun 100 percent, duration 7: applied since upstream 9baf321c (stun length, V read; the drain oracle covers life, mana, stamina, not the stun, U)"),
            CAD, NAMISS, c("UNTESTED", "V read", None, "MonFrenzy (do 109): d2d has it (ai.cpp:2986), state `monfrenzy` velocity percent; not compared by value", True), regen("4")))
     add("F7", "Preserved Dead, Cadaver (Mummy AI)", ["mummy4", "mummy5"], ["mummy4", "mummy5"], "UNTESTED",
         mk(think("Mummy", 3000, 0, ""), melee("A1 El poison 10 percent, 33 over 200 frames: the conversion of a long poison row is not understood (MA20)"),
@@ -95,15 +96,15 @@ def fams():
         mk(think("BloodHawk", 3000, 0, ""), melee(), CAD, NAMISS, c("NA", "I", None, "no skill; A1 El poison row has no numbers (no damage on either side, I)"), regen("2")))
     add("F11", "Drowned Carcass (Zombie AI)", ["zombie4"], ["zombie4"], "UNTESTED",
         mk(think("Zombie", 3000, 0, ""), melee("A1 El cold 75 percent, 21 to 42, duration 25; roll unit U (MA19)"), CAD, NAMISS, c("NA", "I", None, "runs when aware inside aip2"), regen("2")))
-    add("F12", "Poison Spinner, Flame Spider, Spider Magus (Arach AI)", ["arach3", "arach4", "arach5"], ["arach3", "arach4", "arach5"], "DEVIATES",
-        mk(think("Arach", 3000, 832, "; the charge is a run in game.exe and a walk in the head, Spider Lay casts at no unit (the Act 1 deviation, 923 of 3,000 there; branch didle/monfid1-arach reaches 101 residual there)"),
+    add("F12", "Poison Spinner, Flame Spider, Spider Magus (Arach AI)", ["arach3", "arach4", "arach5"], ["arach3", "arach4", "arach5"], "UNTESTED",
+        mk(c("MATCH", "V run", 3000, "Arach 0 of 3,000 differ on upstream main 32caac4 (card act345refresh, seed 20261207) (was 832 at the fork head: the walk and Spider Lay at no unit were fixed upstream by cc46d2c and 43a9c27, the oracle's flags-0 back-offs by 967600d)"),
            melee("A1 El poison 33 / 50 percent (Spinner, Magus), fire 40 percent (Flame Spider); roll U (MA19)"), CAD, NAMISS,
            c("UNTESTED", "V read", None, "SpiderLay (do 23, A2): web laying effect read on both sides, never compared", True), regen("3")))
     add("F13", "Fiend, Gloombat, Blood Diver (Bat Demon AI)", ["batdemon2", "batdemon3", "batdemon4"], ["batdemon2", "batdemon3", "batdemon4"], "UNTESTED",
         mk(c("MATCH", "V run", 6000, "Bat Demon 3,000 own think and 3,000 other (curse) think, 0 differ against the fork head (this run)"),
            melee("A2 El lightning 70 to 80 percent, 61 to 100; roll U (MA19)"), CAD, NAMISS, c("NA", "I", None, "flyer: crowd and door path cases U (L9)"), regen("2")))
     add("F14", "Hell Swarm (Swarm AI)", ["swarm4"], ["swarm4"], "UNTESTED",
-        mk(think("Swarm", 3000, 0, ""), melee("A1 El type stam 90 percent, 78 to 92: d2d gives no effect (V read), game side I (MA18)"), CAD, NAMISS,
+        mk(think("Swarm", 3000, 0, ""), melee("A1 El type stam 90 percent, 78 to 92: lands on the player since upstream 9baf321c (V read; monster_drain.py 4,000 fresh cases 0 differ, V run); the per-row roll unit U (MA18)"), CAD, NAMISS,
            c("UNTESTED", "U", None, "Swarm Move (do 90, seq_swarmmove) never compared; Normal physical resist 90 on the row (D)", True), regen("2")))
     add("F15", "Water Watcher limb and head (Tentacle, Tentacle Head AI)", ["tentacle1", "tentacle2", "tentacle3", "tentaclehead1", "tentaclehead2", "tentaclehead3"],
         ["tentacle1", "tentacle2", "tentacle3", "tentaclehead1", "tentaclehead2", "tentaclehead3"], "UNTESTED",
@@ -114,16 +115,16 @@ def fams():
         mk(think("Vampire", 3000, 0, " (the first own run of this AI; Act 1 had only the upstream corpus)"), melee("A1 El cold 65 to 75 percent, 40 to 68, duration 25; roll U (MA19)"),
            CAD, c("UNTESTED", "S", None, "vampirefirewallmaker and vampiremeteorcenter records V run (S monster-missile-trace); VampireFireball and VampireMissile records U; flight U", True),
            c("UNTESTED", "V read", None, "four skills at SC; Firewall (do 24) and Fireball go through the generic skill path (ai.cpp:1713); never compared", True), regen("3")))
-    add("F17", "Sucker, Feeder, Blood Wing (Mosquito AI)", ["mosquito1", "mosquito2", "mosquito4"], ["mosquito1", "mosquito2", "mosquito4"], "DEVIATES",
-        mk(think("Mosquito", 3000, 0, ""), melee("A1 El type stam 60 to 90 percent, 357 to 562: d2d no effect (V read), game side I (MA18)"), CAD, NAMISS,
-           c("DEVIATES", "V read", None, "Mosquito skill (do 107, FUN_005cda00; table 0x7322b0 entry 107): game.exe strikes (FUN_0057c6c0) and heals the mosquito by a share of the damage; d2d has no do-function 107 (skills.hpp), so the aip4 percent of melee thinks that cast it do nothing (D2); effect size I", True), regen("2")))
+    add("F17", "Sucker, Feeder, Blood Wing (Mosquito AI)", ["mosquito1", "mosquito2", "mosquito4"], ["mosquito1", "mosquito2", "mosquito4"], "UNTESTED",
+        mk(think("Mosquito", 3000, 0, ""), melee("A1 El type stam 60 to 90 percent, 357 to 562: lands on the player since upstream 9baf321c (V read; the drain record monster_drain.py, 4,000 fresh cases, 0 differ, V run, act345refresh); the per-row roll unit U (MA19)"), CAD, NAMISS,
+           c("UNTESTED", "V run", 2000, "Mosquito skill (do 107, FUN_005cda00): ported upstream by 4a0de480; its oracle mosquito_bite.py, 2,000 fresh game.exe cases (seed 20261207), 0 differ against test_mosquito_bite (V run, act345refresh); the skill inside a live fight U (was D2)", True), regen("2")))
     add("F18", "Swamp Dweller, Bog Creature, Slime Prince (Frog Demon AI)", ["frogdemon1", "frogdemon2", "frogdemon3"], ["frogdemon1", "frogdemon2", "frogdemon3"], "UNTESTED",
         mk(c("MATCH", "V run", 6000, "Frog Demon 3,000 own think and 3,000 other think, 0 differ against the fork head (this run)"), melee("Slime Prince A1 El poison 10 percent, 100 over 600; conversion U (MA20)"),
            CAD, c("UNTESTED", "U", None, "frogfire and frogpois missiles (MissA2): records not in the launch table (U); flight U", True),
            c("UNTESTED", "V read", None, "Submerge and Emerge: d2d kEmerge path (ai.cpp:1712, 1760); never compared", True), regen("2")))
-    add("F19", "Gloam (Will-o-Wisp AI)", ["willowisp1"], ["willowisp1"], "DEVIATES",
-        mk(c("MATCH", "V run", 3000, "52 of 3,000 differ, all at dance state 5 with word 3 = 0, which the effects never set (they set word 3 = 1..5, I): 325 of 325 state-5 cases with word 3 >= 1 equal (this run); counted MATCH on the reachable inputs"),
-           c("DEVIATES", "V read", 100000, "physical roll 0 differ (S); A1 El type mana 40 percent, 14 to 64: d2d types mana as -2, no effect (V read, D3), game side V read in act2 c D1 (MA18)"), CAD,
+    add("F19", "Gloam (Will-o-Wisp AI)", ["willowisp1"], ["willowisp1"], "UNTESTED",
+        mk(c("MATCH", "V run", 3000, "57 of 3,000 differ on unrestricted scenes (all at dance state 5 with word 3 = 0, which the effects never set, I); 0 of 3,000 on reachable scenes (a4_gen.py with A4_WISP_REACHABLE, %s)" % "upstream main 32caac4 (card act345refresh, seed 20261207)"),
+           c("UNTESTED", "V read", 100000, "physical roll 0 differ (S); A1 El type mana 40 percent, 14 to 64: lands on the player since upstream 9baf321c (V read; monster_drain.py 4,000 fresh cases 0 differ, V run); the per-row roll unit U (MA18, MA19)", True), CAD,
            c("UNTESTED", "U", None, "chainlightning and willowisplightningbolt records U; flight U", True),
            c("UNTESTED", "V read", None, "dance of four or five wisps and the magic-find blessing: d2d effect `bless` (ai.cpp:1536); value never compared", True), regen("2")))
     add("F20", "Arrow traps (Trap-LeftArrow, Trap-RightArrow AI)", ["trap-vertmissile", "trap-horzmissile"], ["trap-vertmissile", "trap-horzmissile"], "UNTESTED",
@@ -157,9 +158,9 @@ def fams():
            c("UNTESTED", "V read", None, "Serpent Charge (do 67): path mask 0xc01 read, never run (MA23)", True), regen("2")))
     add("F29", "Wailing Beast (Brute AI)", ["brute5"], ["brute5"], "MATCH",
         mk(think("Brute", 3000, 0, ""), melee(), CAD, NAMISS, c("NA", "I", None, "no skill; A1 El fire row has no numbers (I)"), regen("2")))
-    add("F30", "Dark Shape (Wraith AI)", ["wraith5"], ["wraith5"], "DEVIATES",
-        mk(c("MATCH", "V run", 3000, "pace corpus 0 of 3,000 differ against the fork head (this run, seed 20261206); the act-file run shows 516 differing cases, the `keep` y label of the Act 1 audit"),
-           c("DEVIATES", "V read", 100000, "physical roll 0 differ (S); A1 El type mana 70 percent, 50 to 107: d2d types mana as -2, no effect (gamedata_load.cpp:205-210, monsters.cpp:320-321, V read), game.exe writes the mana stats (FUN_005a4f50, S act2 c D1) (D3)"),
+    add("F30", "Dark Shape (Wraith AI)", ["wraith5"], ["wraith5"], "UNTESTED",
+        mk(c("MATCH", "V run", 3000, "pace corpus 0 of 3,000 differ (Act 1 refresh, upstream main 32caac4, seed 20261207); the act-file run shows 499 differing cases, the `keep` y label of the Act 1 audit (act345refresh)"),
+           c("UNTESTED", "V read", 100000, "physical roll 0 differ (S); A1 El type mana 70 percent, 50 to 107: lands on the player since upstream 9baf321c (V read; monster_drain.py 4,000 fresh cases 0 differ, V run); the per-row roll unit U (D3 fixed upstream)", True),
            CAD, NAMISS, c("NA", "I", None, "drifts to 12 subtiles (keep); phys 60 resist, poison 50"), regen("2")))
     add("F31", "Infidel (Sand Raider AI)", ["sandraider4"], ["sandraider4"], "UNTESTED",
         mk(think("SandRaider", 3000, 0, ""), melee("S1 El cold 100 percent, 100 to 130, duration 75 on Fire Hit; roll U (MA19)"), CAD, NAMISS,
