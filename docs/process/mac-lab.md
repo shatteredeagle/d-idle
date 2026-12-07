@@ -17,6 +17,9 @@ tools/labmac.sh official [--host m4] [--dry] (--seeds "S S" | --seeds-file F) RO
 - Examples: `tools/labmac.sh run --sc rows run -id loadout.pallheld-t18 -class Paladin -parallel 3` | `tools/labmac.sh run bossarena -class Paladin -axis level -values 15,17 -gear T10 -merc on -attempts 8` | `tools/labmac.sh run staged Paladin 421` (needs `tools/provingground/staged.sh`, card stagedtier).
 - Ledger rows carry host role `mac-m4` / `mac-m1`: never mix them into a Linux stability streak. A lab result names the engine: `~/maclab/engine/ENGINE.txt` (commit and sha256), printed in RUN.txt.
 
+## Disk guard and prune
+The M4 once ran out of disk (170 finished run dirs of about 2 GB) and five jobs died in the Go build. Guards now: `tools/mac/capacity-mac.sh` answers NO (`disk free N GB < 15 GB after prune`, exit 75) when the data volume has under `MAC_MIN_FREE_GB` (15) free, after first pruning runs older than `MAC_PRUNE_HOURS` (6). `tools/labmac.sh prune [--host m4|m1] [--hours N]` removes finished `~/maclab/runs/*` dirs older than N hours (default 6) and prints what it removed and the free space; it never removes a dir whose job id is listed by `labrun jobs` as running or appears in a running process, nor one touched (dir, `log`, `RUN.txt`) within N hours, so fetched-but-unread evidence survives its first hours. `labmac.sh run` and `official` prune (6 h) before the capacity check when under `MACLAB_PRUNE_BELOW_GB` (25) is free. `labmac.sh fetch JOB --prune` deletes the Mac copy right after a clean copy. Offline tests: `tools/labmac_test.sh`, `tools/mac/capacity-mac-test.sh` (fake ssh, rsync, labrun, df).
+
 ## Host names (not in the repo)
 `tools/labmac.sh` reads `~/.config/d2lab/labmac.env` (or the environment): `MACLAB_M4_LABRUN`, `MACLAB_M1_LABRUN` (the names `labrun hosts` shows), `MACLAB_M4_SSH`, `MACLAB_M1_SSH` (ssh aliases), `MACLAB_CORPUS` (hero corpus dir to copy). Without them it stops with "set ...".
 
