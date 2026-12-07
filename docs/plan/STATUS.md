@@ -251,6 +251,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e82f984f6 12-07 11:42 `Merge agent/sorcandy: sorcaheadhold: card keys` (sorcandy)
 - 25a07f56b 12-07 11:13 `Merge agent/chartsync: chartsync: Act 1 and combined fidelity charts follow the upstream-main refresh` (chartsync)
 - 0829204e0 12-07 11:09 `Merge remote-tracking branch 'origin/main' into agent/chartsync` (-)
 - 95ff797ac 12-07 11:09 `Merge agent/act345refresh: Merge branch 'main' into act345refresh` (act345refresh)
@@ -260,5 +261,4 @@
 - 1851bb4fe 12-07 10:23 `Merge agent/fetishfix: Merge branch 'main' into fetishfix` (fetishfix)
 - f8a451e0f 12-07 10:22 `Merge branch 'main' into fetishfix` (-)
 - 8ffba293c 12-07 10:17 `Merge agent/fetishaura: Merge branch 'main' into fetishaura` (fetishaura)
-- b650f1e89 12-07 10:16 `Merge agent/questbot: Merge branch 'main' into questbot` (questbot)
 <!-- statusgen:end -->
