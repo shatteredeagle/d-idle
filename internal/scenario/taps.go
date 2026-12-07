@@ -86,6 +86,12 @@ func (e *TapEngine) allowed(chunk string) bool {
 	return false
 }
 
+// HandInInFlight says whether a board hand-in view (questboard.HandInView.State) is a dialogue still going on. The view keeps
+// the LAST hand-in after it ended (done, failed, blocked), so testing the view for nil held every later Hand in tap of a
+// campaign: job 20261206-225729-3dcf12-8cf1c8 handed in the Den, then left The Search for Cain awaiting its hand-in for 60
+// virtual minutes until the bot's stall watchdog ended the run.
+func HandInInFlight(state string) bool { return state == "running" || state == "confirming" }
+
 // Due reports whether the virtual second v is at or past the next grid point (cheap: the caller reads the board only then).
 func (e *TapEngine) Due(v float64) bool { return v >= e.next }
 
@@ -101,7 +107,8 @@ func (e *TapEngine) Poll(v questboard.View, at float64, press func(verb, quest, 
 	if e.handing != "" && e.handInPending(v) {
 		return ""
 	}
-	if v.HandIn != nil && (v.Running != nil || v.Awaiting != nil) {
+	busy := v.HandIn != nil && HandInInFlight(v.HandIn.State)
+	if busy && (v.Running != nil || v.Awaiting != nil) {
 		return ""
 	}
 	for _, q := range v.Quests {
@@ -113,7 +120,7 @@ func (e *TapEngine) Poll(v questboard.View, at float64, press func(verb, quest, 
 			if a == nil || a.Disabled || !e.allowed(c.ID) || a.Verb != "start" && a.Verb != "handin" {
 				continue
 			}
-			if a.Verb == "handin" && v.HandIn != nil || a.Verb == "start" && v.Running != nil {
+			if a.Verb == "handin" && busy || a.Verb == "start" && v.Running != nil {
 				continue
 			}
 			if a.Verb == "start" && c.Cooling != "" {
