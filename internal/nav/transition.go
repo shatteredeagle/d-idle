@@ -422,8 +422,12 @@ func (n *Navigator) Cross(ctx context.Context, t Transition) (err error) {
 				}
 			}
 		}
-		if errors.Is(err, ErrAlreadyThere) && !g.border && dist(o.pos, g.at) <= 6 {
-			err = nil
+		if errors.Is(err, ErrAlreadyThere) && !g.border {
+			// the walk found nothing to do: the hero already stands at the gate. The distance is read from where the hero
+			// stands now (after a Teleport hop that is not where this attempt started), and the push below takes the exit.
+			if cur, oerr := n.observeWait(ctx); oerr == nil && cur.level == o.level && dist(cur.pos, g.at) <= 6 {
+				err = nil
+			}
 		}
 		if err != nil {
 			if errors.Is(err, ErrLevelChanged) {
