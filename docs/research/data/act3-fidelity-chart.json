@@ -43,8 +43,8 @@
  ],
  "verdict_tally": {
   "MATCH": 8,
-  "DEVIATES": 6,
-  "UNTESTED": 20
+  "DEVIATES": 5,
+  "UNTESTED": 21
  },
  "families": [
   {
@@ -120,7 +120,7 @@
      "value": "UNTESTED",
      "tag": "I",
      "count": null,
-     "note": "SkeletonRaise (seq_fethisraise) is a spawn skill U; the pack walks as a rally group (L12 U); pack leader is a shaman whose FetishAura is missing in d2d (see F3, D1)",
+     "note": "SkeletonRaise (seq_fethisraise) is a spawn skill U; the pack walks as a rally group (L12 U); the pack leader's FetishAura is not a deviation (game.exe never applies it, V read, V run; see F3)",
      "partial": true
     },
     "uniques_champions": {
@@ -229,7 +229,7 @@
     "fetishshaman3",
     "fetishshaman4"
    ],
-   "verdict": "DEVIATES",
+   "verdict": "UNTESTED",
    "layers": {
     "stats": {
      "value": "MATCH",
@@ -289,10 +289,10 @@
      "note": "velocity base 75 percent, 122,646 cases x 2 seeds 0 differ (class-wide, S matrix MA12); not re-run here"
     },
     "special": {
-     "value": "DEVIATES",
-     "tag": "V read",
+     "value": "UNTESTED",
+     "tag": "V run",
      "count": null,
-     "note": "FetishAura (do 111, FUN_005ce670): game.exe scans the units about it and puts state 25 `fetishaura` (stat attackrate) on valid monsters through FUN_0056ebe0; d2d has no do-function and its skill list says no think casts it (ai.cpp:809): the pack's attack-rate buff is missing (D1); Resurrect2 outcome U",
+     "note": "FetishAura (do 111, FUN_005ce670): not a deviation. game.exe applies no state: the function skips a unit when the hostility test FUN_00554200 is non-zero and its filter FUN_005c3420 then passes only when that same test is non-zero; 1,008 shaman and fetish pairs run natively, none got the state (V read, V run); d2d never casts it, so it matches by omission. Resurrect2 outcome U",
      "partial": true
     },
     "uniques_champions": {
