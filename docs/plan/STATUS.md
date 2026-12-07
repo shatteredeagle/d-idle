@@ -226,7 +226,6 @@
 | fid-death | deferred | - | `docs/probes/fid/fid-death.md` | - |
 | fid-gatea-ab | deferred | - | `docs/probes/fid/fid-gatea-ab.md` | - |
 | fid-adapter-rows | deferred | - | `docs/probes/fid/fid-adapter-rows.md` | - |
-| macprune | in-progress | - | `tools/labmac.sh`<br>`tools/labmac_test.sh`<br>`tools/mac/capacity-mac.sh`<br>`tools/mac/capacity-mac-test.sh`<br>`docs/process/mac-lab.md` | - |
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
