@@ -628,7 +628,6 @@ func (w *corpusWorld) entries(s *corpusSeed) []corpusEntry {
 	return out
 }
 
-
 // corpusResult is one crossing attempt.
 type corpusResult struct {
 	seed      string

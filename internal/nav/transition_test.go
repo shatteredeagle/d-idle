@@ -242,7 +242,7 @@ func TestCrossFarSideDoorFailsFast(t *testing.T) {
 
 // Regression, ledger rank 3 (Burial Grounds to the Crypt and the Mausoleum, no_exit_seen and blocked_by_objects): the mouth
 // of each is a tile exit; the records show it open, the incident shape is a barrel group in front of it (U: the live
-// placement is not recorded, the barrels are put on the walk line 4 to 8 subtiles before the tile). The one handler breaks
+// placement is not recorded, a ring of barrels seals the open ground in front of the tile). The one handler breaks
 // them and the hero enters; with every barrel spent the cause is blocked_by_objects, never "no exit".
 func TestCrossBreaksBarrelsBeforeTheBurialGroundsMouth(t *testing.T) {
 	for _, dest := range []int{18, 19} {
@@ -254,15 +254,12 @@ func TestCrossBreaksBarrelsBeforeTheBurialGroundsMouth(t *testing.T) {
 					t.Fatal("no world")
 				}
 				e := entryNamed(t, w, s, "border>3")
-				if h.teleport {
-					t.Skip("a Teleport hop passes a barrel line; the walk is the case")
-				}
 				sealMouth(t, w, dest, e.at)
 				r, log := crossWith(t, w, dest, e, h, true)
 				if !r.arrived {
 					t.Fatalf("ended in %d: %v\n%s", r.ended, r.err, log)
 				}
-				if !strings.Contains(log, "a breakable object") {
+				if !h.teleport && !strings.Contains(log, "a breakable object") { // a Teleport hop may pass the ring
 					t.Fatalf("no barrel broken:\n%s", log)
 				}
 			})
@@ -270,8 +267,8 @@ func TestCrossBreaksBarrelsBeforeTheBurialGroundsMouth(t *testing.T) {
 	}
 }
 
-// sealMouth puts a wall of barrels (3x3 footprint each, class 1 of the harness) across the corridor in front of the tile
-// exit to dest, on the hero's side.
+// sealMouth rings the open ground in front of the tile exit to dest with barrels (3x3 footprint each, class 1 of the
+// harness), so the doorway is sealed from every side.
 func sealMouth(t *testing.T, w *corpusWorld, dest int, from input.Point) {
 	t.Helper()
 	var ex *d2map.Exit
@@ -290,34 +287,34 @@ func sealMouth(t *testing.T, w *corpusWorld, dest int, from input.Point) {
 	if !ok || !ok2 {
 		t.Skip("exit not on open ground")
 	}
-	cells, partial := n.pl.Plan(f, sx, sy, gx, gy, 2, 1)
-	if partial || len(cells) < 12 {
+	if _, partial := n.pl.Plan(f, sx, sy, gx, gy, 1, 1); partial {
 		t.Skip("no walk to the mouth")
 	}
-	// the cell 6 steps before the mouth: block a 9-wide band across the path there, barrels on it
-	x, y := f.pt(cells[len(cells)-7])
-	px, py := f.pt(cells[len(cells)-8])
-	dx, dy := x-px, y-py
-	nx, ny := -dy, dx // across the path
+	// a ring of barrels (3x3 each) around the mouth, radius 7 from the open cell in front of it: the doorway is sealed
 	const id0 = 900000
 	var uid uint32 = id0
-	for k := -12; k <= 12; k += 3 {
-		bx, by := x+nx*k, y+ny*k
-		box := d2map.Rect{X: bx - 1, Y: by - 1, W: 3, H: 3}
-		block := make([]uint16, 9)
-		for i := range block {
-			block[i] = d2map.BlockWalk
+	block := make([]uint16, 9)
+	for i := range block {
+		block[i] = d2map.BlockWalk
+	}
+	const r = 7
+	for dy := -r; dy <= r; dy++ {
+		for dx := -r; dx <= r; dx++ {
+			if max(abs(dx), abs(dy)) != r || (dx+dy)%2 != 0 {
+				continue
+			}
+			bx, by := gx+dx, gy+dy
+			if !w.s.truth.Walkable(bx, by) && !w.s.truth.Walkable(bx+1, by) && !w.s.truth.Walkable(bx, by+1) {
+				continue
+			}
+			box := d2map.Rect{X: bx - 1, Y: by - 1, W: 3, H: 3}
+			w.s.truth.SetBlock(box, block)
+			w.levels[w.from].known.SetBlock(box, block)
+			uid++
+			w.objs[w.from] = append(w.objs[w.from], d2Obj{d2Unit(uid, 1, bx, by)})
+			w.doors[uid] = box
+			w.levels[w.from].lm.Presets = append(w.levels[w.from].lm.Presets, d2map.Preset{Kind: d2map.PresetObject, ID: 1, Pos: d2map.Point{X: bx, Y: by}})
 		}
-		if !w.s.truth.Walkable(bx, by) {
-			continue
-		}
-		w.s.truth.SetBlock(box, block)
-		w.levels[w.from].known.SetBlock(box, block)
-		uid++
-		u := d2Unit(uid, 1, bx, by)
-		w.objs[w.from] = append(w.objs[w.from], d2Obj{u})
-		w.doors[uid] = box
-		w.levels[w.from].lm.Presets = append(w.levels[w.from].lm.Presets, d2map.Preset{Kind: d2map.PresetObject, ID: 1, Pos: d2map.Point{X: bx, Y: by}})
 	}
 	w.setObjects()
 	if uid == id0 {

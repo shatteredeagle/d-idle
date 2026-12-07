@@ -183,7 +183,6 @@ func (n *Navigator) pickObstacle(o *obs, goals []obstacleGoal, units []obstacleU
 		pts = append(pts, input.Point{X: x, Y: y})
 	}
 	n.planMu.Unlock()
-	n.log.Debug("nav: obstacle plan", "cells", len(pts), "fok", fok)
 	for _, p := range pts {
 		if !o.lm.Grid.Known(p.X, p.Y) || o.lm.Grid.Walkable(p.X, p.Y) {
 			continue
@@ -197,7 +196,6 @@ func (n *Navigator) pickObstacle(o *obs, goals []obstacleGoal, units []obstacleU
 		if bestD <= float64(doorBox)*2 {
 			return best, true, false
 		}
-		n.log.Debug("nav: obstacle plan meets a wall", "at", p, "nearest", best.at, "d", bestD)
 		break // a wall cell no obstacle explains: the freed plan squeezed past a corner, use rule 4
 	}
 	// rule 4: the obstacle the hero's part touches that is nearest to the goal, nearer to it than the hero
