@@ -129,6 +129,14 @@
       "free": false,
       "cooldownSecs": 600,
       "text": "The hero would like to leave {from} for {to} and awaits your word."
+    },
+    {
+      "id": "choice_waiting",
+      "event": "choice_waiting",
+      "severity": "info",
+      "free": false,
+      "cooldownSecs": 0,
+      "text": "Something is waiting for you: a quest reward needs your choice of an item."
     }
   ]
 }

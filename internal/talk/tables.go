@@ -91,6 +91,10 @@ var actTalkPaths = map[[2]string][]string{
 	{task.NPCMalah, "potion"}:             {"Talk"},
 	{task.NPCMalah, "scroll"}:             {"Talk"},
 	{task.NPCAnya, "personalize"}:         {"Talk"},
+	// The choice picks never click (Adapter.Talk answers ErrChoiceNeeded first); the rows exist so the step table resolves.
+	{task.NPCCharsi, task.PickImbueChoice}:     {"Talk"},
+	{task.NPCLarzuk, task.PickSocketsChoice}:   {"Talk"},
+	{task.NPCAnya, task.PickPersonalizeChoice}: {"Talk"},
 }
 
 // Paths maps (npc, pick) to the row labels to click.

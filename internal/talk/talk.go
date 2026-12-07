@@ -2,6 +2,7 @@ package talk
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sync/atomic"
 	"time"
@@ -51,6 +52,16 @@ type Adapter struct {
 	Status func(quest string) quest.Status // row visibility; nil assumes every conditional row is shown
 }
 
+// ErrChoiceNeeded is the answer to a step whose pick is a one-time item service (task.PickImbueChoice and its siblings):
+// the player aims the reward in the UI, so no step chooses an item and nothing is clicked or sent. The quest board spends
+// the reward through ChoiceSource (choice.go).
+var ErrChoiceNeeded = errors.New("talk: the item for this reward is the player's choice (nothing was sent)")
+
+// isChoicePick says pick is one of the three item service words that wait for the player.
+func isChoicePick(pick string) bool {
+	return pick == task.PickImbueChoice || pick == task.PickSocketsChoice || pick == task.PickPersonalizeChoice
+}
+
 // akaraRespecSeen: Akara's main menu has the fourth line "Reset Stat/Skill Points" once she paid the Den reward
 // (the save word that proves it lags until Save and Exit, so the process remembers).
 var akaraRespecSeen atomic.Bool
@@ -61,6 +72,9 @@ var akaraRespecSeen atomic.Bool
 // With the quest verbs on (knob quests.talkVerb, the build lists input.quest-talk) the talk goes through them first
 // (verbs.go); a verb failure before the talk opened that is not a game rule falls back to the clicks below.
 func (d Adapter) Talk(ctx context.Context, npc, pick string) error {
+	if isChoicePick(pick) {
+		return ErrChoiceNeeded
+	}
 	if v, ok := d.questVerbs(); ok && verbPath(npc, pick) {
 		handled, err := d.talkByVerb(ctx, v, npc, pick)
 		if handled {

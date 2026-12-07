@@ -276,8 +276,17 @@ func cainReportNodes() []Node {
 		stageAtLeast(QCain, StageDone), stageAtLeast(QCain, StageCleared))}}
 }
 
+// Pick words of the three one-time item services. The PLAYER aims them in the UI (docs/design/imbue-socket-ui-2026-12-07.md):
+// a step that carries one of these never chooses an item itself; the dialogue layer refuses it (talk.ErrChoiceNeeded) and
+// the quest board spends the reward on the item the player picked (questboard Chunk.Choice).
+const (
+	PickImbueChoice       = "imbue:choose"
+	PickSocketsChoice     = "sockets:choose"
+	PickPersonalizeChoice = "personalize:choose"
+)
+
 // Tools of the Trade: needs clvl 8 (V). Smith in the Barracks drops the Horadric Malus; Charsi imbues one item
-// (which item is U: the imbue pick is "best" until the item chooser exists).
+// (the item is the player's pick, PickImbueChoice).
 func toolsNodes() []Node {
 	q := QTools
 	cleared := stageAtLeast(q, StageCleared)
@@ -296,7 +305,7 @@ func toolsNodes() []Node {
 		// required step would click the stand for ever); Charsi's imbue talk needs hdm in the pack anyway.
 		{Step: optional(StepStandPickUp(id(q, "malus"), "Malus stand", ItemMalus, stageAtLeast(q, StageDone), func(w World) bool { return w.Killed[BossSmith] || w.Area == Barracks }))},
 		{Step: StepTravel(id(q, "home"), "Return to camp", RogueEncampment, not(turnIn(q)))},
-		{Step: StepTalk(id(q, "reward"), "Give the Malus to Charsi", NPCCharsi, "imbue:best", not(turnIn(q)), nil)},
+		{Step: StepTalk(id(q, "reward"), "Give the Malus to Charsi", NPCCharsi, PickImbueChoice, not(turnIn(q)), nil)},
 	}
 }
 
