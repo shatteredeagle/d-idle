@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into navroot <!--sg:agent/navroot-->
 - navid: a preset barrel blocker takes the listed object's unit id so the sealed gate opens <!--sg:agent/navid-->
 - Merge branch 'main' into builddrift <!--sg:agent/builddrift-->
 - sorcstandoff: card and diagnosis doc <!--sg:agent/sorcstandoff-->
