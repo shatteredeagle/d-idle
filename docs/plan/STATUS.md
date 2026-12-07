@@ -42,6 +42,7 @@
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
 | h3verdict | proposed | - | `docs/probes/h3-verdict.md` | - |
+| navtemplate | in-progress | - | `cmd/navtemplate/`<br>`docs/nav-template-coverage.md`<br>`data/navtemplate/` | - |
 | missilekind | proposed | - | `internal/combat/`<br>`internal/d2/`<br>`tools/provingground/scenarios/evidence.json` | - |
 | amazonbow | proposed | - | `internal/plandata/`<br>`internal/bot/`<br>`tools/provingground/scenarios/amazon-assassin.json` | - |
 | auraoffclass | proposed | - | `internal/bot/` | - |
@@ -256,14 +257,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 6bad8c032 12-07 15:34 `Merge agent/navbridge2: Merge branch 'main' into navbridge` (navbridge2)
-- c395aea56 12-07 15:32 `Merge branch 'main' into navbridge` (-)
-- aa471f6d4 12-07 15:32 `Merge agent/corpseprior: Merge branch 'main' into corpseprior` (corpseprior)
-- 9a17c916b 12-07 15:30 `Merge branch 'main' into corpseprior` (-)
-- 32e598d58 12-07 15:26 `Merge agent/levelgen: Merge branch 'main' into levelgen` (levelgen)
-- b7f642f30 12-07 15:26 `Merge agent/navprior: Merge branch 'main' into navprior` (navprior)
-- 4ea83575e 12-07 15:24 `Merge branch 'main' into levelgen` (-)
-- 28bd591d3 12-07 15:24 `Merge branch 'main' into navprior` (-)
-- 9e17b7f52 12-07 15:15 `Merge agent/navvoid9905: Merge branch 'main' into navvoid9905` (navvoid9905)
-- c5f1a2445 12-07 15:13 `Merge branch 'main' into navvoid9905` (-)
+- 84577c54b 12-07 16:31 `Merge agent/deathprior: Merge branch 'main' into deathprior` (deathprior)
+- 918b809f4 12-07 16:31 `Merge agent/hcmodevars: Merge branch 'main' into hcmodevars` (hcmodevars)
+- 2d104a000 12-07 16:29 `Merge branch 'main' into deathprior` (-)
+- 8caaa8d56 12-07 16:29 `Merge branch 'main' into hcmodevars` (-)
+- 8beb5fa82 12-07 16:20 `Merge agent/navtemplate: Merge branch 'main' into navtemplate` (navtemplate)
+- 0787667d8 12-07 16:19 `Merge agent/corpseidea: Merge branch 'main' into corpseidea` (corpseidea)
+- 555853a36 12-07 16:18 `Merge branch 'main' into navtemplate` (-)
+- 7beeb8862 12-07 16:18 `Merge branch 'main' into corpseidea` (-)
+- b88efc378 12-07 15:43 `Merge branch 'main' into corpseidea` (-)
+- 9c37c2d52 12-07 15:39 `Merge origin/main into corpseidea` (-)
 <!-- statusgen:end -->

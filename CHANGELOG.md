@@ -8,6 +8,10 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into deathprior <!--sg:agent/deathprior-->
+- Merge branch 'main' into hcmodevars <!--sg:agent/hcmodevars-->
+- Merge branch 'main' into navtemplate <!--sg:agent/navtemplate-->
+- Merge branch 'main' into corpseidea <!--sg:agent/corpseidea-->
 - Merge branch 'main' into navbridge <!--sg:agent/navbridge2-->
 - Merge branch 'main' into corpseprior <!--sg:agent/corpseprior-->
 - Merge branch 'main' into levelgen <!--sg:agent/levelgen-->

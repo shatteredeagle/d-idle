@@ -112,3 +112,5 @@ Live evidence: fresh earned Paladin seed 2601 (lab job 20261206-183352-61d8d-c30
 - Kolbot-style cap: `bot.corpseSpotTries` (3) corpse runs per death spot (same area, 20 subtiles, 12 h, counted over all deaths there via `DeathRecord.CorpseRuns`), then abandon.
 - Spiral, crowd spot, recent deaths: still abandon by default (fresh game, body taken in town: V in that run, the worn set came back right after 6 of the 7 resets). `bot.corpseSpiralRun` [dark-launch] makes it a gear-first run that may cross the ban of the corpse area only (`corpseLiftsBan`).
 - Softcore and hardcore decide the same; only the hardcore consequence branch (no corpse) differs, as before.
+
+> status: the line above is amended 2026-12-07 by [ADR 0035](adr/0035-one-system-mode-keyed-variables.md): the death and spiral logic stays one system for both modes, but its variables (for example `bot.spiralDeaths`, `bot.corpseReachLvl`) may take a hardcore value through a mode-keyed data row ([design note](design/mode-keyed-variables-2026-12-07.md)).

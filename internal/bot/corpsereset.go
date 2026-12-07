@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/input"
 )
 
 // The corpse in town (user request 2026-11-25): a corpse that could not be fetched in the field is not given up. The game
@@ -17,19 +18,32 @@ import (
 // corpseTownMaxAge: a pending corpse pickup older than this is dropped (the game was lost, the hero was moved on).
 const corpseTownMaxAge = 15 * time.Minute
 
+// corpseLoadGrace: a corpse click that finds nothing in the first seconds of the new game is not a try: the corpse unit may not
+// have loaded yet (idea 1 of docs/research/priorart/corpse-retrieval-prior-art-2026-12-07.md; Kolbot polls 2.5 s, UNVERIFIED for
+// d2d). Game seconds on the bot clock, like every decision cadence (gclock). corpseLoadPoll is the wait between two looks.
+const (
+	corpseLoadGrace = 3 * time.Second
+	corpseLoadPoll  = 500 * time.Millisecond
+)
+
+// corpseNudgeRing: subtile offsets tried, in order, when a click did not take the corpse (idea 2): stepping a few cells away and
+// clicking again clears a click that landed on a blocked or overlapped spot. A free cell is one the mover can path to.
+var corpseNudgeRing = []input.Point{{X: 3, Y: 0}, {X: -3, Y: 0}, {X: 0, Y: 3}, {X: 0, Y: -3}, {X: 3, Y: 3}, {X: -3, Y: -3}, {X: 3, Y: -3}, {X: -3, Y: 3}}
+
 type corpseTownState struct {
 	mu          sync.Mutex
 	pending     bool
 	since       time.Time
 	equipBefore int
 	tries       int
+	arrived     time.Time // the first step in town of the new game (zero until then): the start of the load grace
 	sweepNext   time.Time // the next standing sweep (corpseSweep)
 	sweepFails  int
 }
 
 func (c *corpseTownState) set(now time.Time, equip int) {
 	c.mu.Lock()
-	c.pending, c.since, c.equipBefore, c.tries = true, now, equip, 0
+	c.pending, c.since, c.equipBefore, c.tries, c.arrived = true, now, equip, 0, time.Time{}
 	c.mu.Unlock()
 }
 
@@ -49,6 +63,25 @@ func (c *corpseTownState) tried() {
 	c.mu.Lock()
 	c.tries++
 	c.mu.Unlock()
+}
+
+// untried gives a try back (the click was inside the load grace and found nothing).
+func (c *corpseTownState) untried() {
+	c.mu.Lock()
+	if c.tries > 0 {
+		c.tries--
+	}
+	c.mu.Unlock()
+}
+
+// arrive stamps the first step in town and reports how long the hero has been there.
+func (c *corpseTownState) arrive(now time.Time) time.Duration {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.arrived.IsZero() {
+		c.arrived = now
+	}
+	return now.Sub(c.arrived)
 }
 
 // resetForCorpse abandons the corpse of the field and starts a fresh game, so the game moves it to town. It goes home first
@@ -95,10 +128,16 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 		r.corpseTown.clear()
 		return false
 	}
+	inTown := r.corpseTown.arrive(r.e.Clock.Now())
 	r.corpseTown.tried()
 	found, err := r.d.CorpseTake.TakeCorpse(ctx, snap.Player.Area)
 	if err != nil {
 		r.e.Log.Warn("corpse: the click failed", "err", err)
+	}
+	if !found && err == nil && inTown < corpseLoadGrace {
+		r.corpseTown.untried()
+		r.pause(ctx, corpseLoadPoll)
+		return true
 	}
 	after := before
 	if s := r.poll(); s != nil && s.Player != nil {
@@ -107,9 +146,47 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 	if found && after > before {
 		r.e.Log.Info("corpse: recovered in town", "worn", after, "before", before)
 		r.corpseTown.clear()
-		r.baselineAfterCorpse()
+		r.afterTownPickup(ctx)
+		return true
 	}
+	r.nudgeForCorpse(ctx, snap, tries)
 	return true
+}
+
+// nudgeForCorpse steps to a free cell near the hero before the next click (idea 2). The cell varies with the try number so two
+// failures do not retry the same spot. No path to any cell of the ring: no step, the next click is the same as before.
+func (r *Runner) nudgeForCorpse(ctx context.Context, snap *d2.Snapshot, try int) {
+	if r.d.Mover == nil || snap == nil || snap.Player == nil || ctx.Err() != nil {
+		return
+	}
+	p := snap.Player
+	for i := range corpseNudgeRing {
+		o := corpseNudgeRing[(try+i)%len(corpseNudgeRing)]
+		to := input.Point{X: p.X + o.X, Y: p.Y + o.Y}
+		if _, err := r.d.Mover.PathTo(to); err != nil {
+			continue
+		}
+		if err := r.d.Mover.GoTo(ctx, to); err != nil {
+			r.e.Log.Warn("corpse: the nudge failed", "err", err)
+		}
+		return
+	}
+}
+
+// afterTownPickup: the hero stands in town in its recovered kit. The returned gear is not a drop (baseline); the buffs are
+// re-read (idea 3: the town path only baselined items while the field path asked for a buff) and the loop's need-buff edge is
+// set; the fighter reads the worn weapon set again itself and casts only what its expiry state or recast timers say is due,
+// so a kit recovered after a long reset leaves town with live buffs (idea 5). A failed buff is a warning, never a stop.
+func (r *Runner) afterTownPickup(ctx context.Context) {
+	r.baselineAfterCorpse()
+	r.loop.needBuff = true
+	if r.d.Fighter == nil || ctx.Err() != nil {
+		return
+	}
+	if err := r.d.Fighter.Buff(ctx); err != nil {
+		r.e.Log.Warn("corpse: buff after the pickup failed", "err", err)
+		return
+	}
 }
 
 // baselineAfterCorpse: the returned gear is not a drop.
@@ -162,25 +239,20 @@ func (r *Runner) corpseSweep(ctx context.Context, snap *d2.Snapshot) bool {
 	if s := r.poll(); s != nil && s.Player != nil {
 		after = equipCount(s)
 	}
-	r.corpseTown.mu.Lock()
-	defer r.corpseTown.mu.Unlock()
 	if after > before {
 		r.e.Log.Info("corpse: recovered in town", "worn", after, "before", before)
+		r.corpseTown.mu.Lock()
 		r.corpseTown.sweepFails = 0
-		r.baselineAfterCorpseLocked()
+		r.corpseTown.mu.Unlock()
+		r.afterTownPickup(ctx)
 		return true
 	}
+	r.nudgeForCorpse(ctx, snap, r.corpseTown.sweepFails)
+	r.corpseTown.mu.Lock()
+	defer r.corpseTown.mu.Unlock()
 	if r.corpseTown.sweepFails++; r.corpseTown.sweepFails >= corpseSweepTries {
 		r.corpseTown.sweepFails = 0
 		r.corpseTown.sweepNext = now.Add(corpseSweepBackoff)
 	}
 	return true
-}
-
-func (r *Runner) baselineAfterCorpseLocked() {
-	if s := r.latest(); s != nil && s.Player != nil {
-		r.obMu.Lock()
-		r.baselineItems(s)
-		r.obMu.Unlock()
-	}
 }
