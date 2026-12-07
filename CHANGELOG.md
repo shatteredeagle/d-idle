@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into uisetup <!--sg:agent/uisetup-->
 - Merge branch 'main' into uiret2 <!--sg:agent/uiret2-->
 - Merge branch 'main' into needsquiet <!--sg:agent/needsquiet-->
 - Merge branch 'main' into heroplan <!--sg:agent/heroplan14001-->
