@@ -39,6 +39,7 @@
 | navact25 | in-progress | - | `internal/nav/transitions/`<br>`internal/nav/transition.go`<br>`internal/nav/transition_test.go`<br>`internal/nav/transition_acts_test.go`<br>`internal/nav/corpusrun_test.go`<br>`internal/nav/testdata/`<br>`cmd/navtable/`<br>`cmd/navledger/`<br>`docs/nav-transitions.md` | - |
 | fid-poison-res-diag | proposed | - | `docs/research/fid-poisonres-trace.md` | - |
 | fid-fixtures | proposed | - | `docs/probes/test-characters.md` | - |
+| sliceab3 | proposed | - | `docs/probes/slice-ab2-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab2.json` | - |
 | h1baseline | proposed | - | `docs/probes/h1-baseline.md` | - |
 | qdensity | proposed | - | `internal/decide/variants.go`<br>`internal/decide/variants_test.go`<br>`docs/t0-variants.md` | - |
 | h3verdict | proposed | - | `docs/probes/h3-verdict.md` | - |
@@ -256,6 +257,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 52445ee0a 12-07 15:08 `Merge agent/sliceab3: Merge branch 'main' into sliceab3` (sliceab3)
+- 3286e5080 12-07 15:07 `Merge branch 'main' into sliceab3` (-)
 - 10eaa06bf 12-07 14:58 `Merge agent/imbuepick2: Merge branch 'main' into imbuepick` (imbuepick2)
 - 7d9b68ef0 12-07 14:58 `Merge agent/navact25: Merge branch 'main' into navact25` (navact25)
 - be8793a80 12-07 14:58 `Merge agent/choiceui: Merge branch 'main' into choiceui` (choiceui)
@@ -264,6 +267,4 @@
 - 0551cc5a2 12-07 14:55 `Merge branch 'main' into choiceui` (-)
 - 42f485093 12-07 14:16 `Merge agent/sliceab2: Merge branch 'main' into sliceab2` (sliceab2)
 - f2ef1d6a9 12-07 14:14 `Merge branch 'main' into sliceab2` (-)
-- e3e1de75b 12-07 14:10 `Merge branch 'main' into choiceui` (-)
-- 92e8e5ed3 12-07 13:59 `Merge agent/navexec: Merge branch 'main' into navexec` (navexec)
 <!-- statusgen:end -->
