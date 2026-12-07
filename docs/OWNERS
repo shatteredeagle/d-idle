@@ -228,8 +228,10 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+data/unlocks/ladder.json  credit-runner  repairauto
 docs/away-drill.md  live-agent  awaydrill
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/decisions.md  credit-runner  repairauto
 docs/design/player-questions-review-2026-12-05.md  credit-runner  questionsreview
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/design/ui-inspiration-wireframe-2026-12-06.html  credit-runner  uiwire
@@ -314,6 +316,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
+docs/repair.md  credit-runner  repairauto
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -437,6 +440,7 @@ internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
+internal/decide/policy_chores.json  credit-runner  repairauto
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
@@ -477,6 +481,7 @@ internal/questboard/exec_sm.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
+internal/repair/  credit-runner  repairauto
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
 internal/scenario/geartier_test.go  credit-runner  arenagates
@@ -503,11 +508,13 @@ internal/town/npcpreset.go  credit-runner  townnpcpreset
 internal/town/npcpreset_test.go  credit-runner  townnpcpreset
 internal/town/potionact.go  credit-runner  townbuyact
 internal/town/potionact_test.go  credit-runner  townbuyact
+internal/town/repairgate_test.go  credit-runner  repairauto
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/tracedetect  credit-runner  stalls
+internal/watch/repairapi_test.go  credit-runner  repairauto
 internal/watch/testdata/vault_identall.mjs  credit-runner  vaultmenu
 internal/watch/web/update.js  credit-runner  updwire
 internal/watch/web/vault-logic.js  credit-runner  vaultmenu

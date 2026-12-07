@@ -26,7 +26,7 @@ func TestShippedTable(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if tb.Default != "manual" || len(tb.Modes) != 7 {
+	if tb.Default != "always" || len(tb.Modes) != 7 {
 		t.Fatalf("table: %+v", tb)
 	}
 	for _, id := range []string{"manual", "break", "hour", "half", "always"} {
@@ -41,12 +41,13 @@ func TestShippedTable(t *testing.T) {
 
 func TestParseTableErrors(t *testing.T) {
 	cases := map[string]string{
-		"no test":     `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M"},{"id":"x","label":"X","unlock":"u"}]}`,
-		"no unlock":   `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M"},{"id":"x","label":"X","always":true}]}`,
-		"default act": `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M","always":true}]}`,
-		"no default":  `{"warnPct":30,"default":"q","modes":[{"id":"m","label":"M"}]}`,
-		"dup":         `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M"},{"id":"m","label":"M"}]}`,
-		"warn":        `{"warnPct":0,"default":"m","modes":[{"id":"m","label":"M"}]}`,
+		"no test":        `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M"},{"id":"x","label":"X","unlock":"u"}]}`,
+		"no unlock":      `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M"},{"id":"x","label":"X","always":true}]}`,
+		"default unlock": `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M","always":true,"unlock":"u"}]}`,
+		"manual act":     `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M","always":true},{"id":"x","label":"X","manual":true,"always":true}]}`,
+		"no default":     `{"warnPct":30,"default":"q","modes":[{"id":"m","label":"M"}]}`,
+		"dup":            `{"warnPct":30,"default":"m","modes":[{"id":"m","label":"M"},{"id":"m","label":"M"}]}`,
+		"warn":           `{"warnPct":0,"default":"m","modes":[{"id":"m","label":"M"}]}`,
 	}
 	for name, js := range cases {
 		if _, err := ParseTable([]byte(js)); err == nil {
@@ -72,11 +73,26 @@ func gearFor(class string, durs map[string]int) func() []Cond {
 	}
 }
 
-func TestManualNeverRepairsOnItsOwn(t *testing.T) {
+func TestDefaultRepairsEveryVisitManualDoesNot(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
 		r, _ := New(Config{Gear: gearFor(class, map[string]int{"rhand": 0, "torso": 10}), Now: func() time.Time { return t0 }})
-		if got := r.ModeID(); got != "manual" {
+		if got := r.ModeID(); got != "always" {
 			t.Fatalf("%s: default mode %q", class, got)
+		}
+		if ok, req := r.Permit(Facts{Now: t0, Damaged: true, Broken: true}); !ok || req {
+			t.Errorf("%s: default mode did not repair at the visit", class)
+		}
+		if ok, _ := r.Permit(Facts{Now: t0, Damaged: false}); ok {
+			t.Errorf("%s: repaired undamaged gear", class)
+		}
+	}
+}
+
+func TestManualNeverRepairsOnItsOwn(t *testing.T) {
+	for _, class := range []string{"sorceress", "paladin"} {
+		r, _ := New(Config{Mode: func() string { return "manual" }, Gear: gearFor(class, map[string]int{"rhand": 0, "torso": 10}), Now: func() time.Time { return t0 }})
+		if got := r.ModeID(); got != "manual" {
+			t.Fatalf("%s: mode %q", class, got)
 		}
 		if ok, req := r.Permit(Facts{Now: t0, Damaged: true, Broken: true}); ok || req {
 			t.Errorf("%s: manual mode repaired without a request", class)
@@ -86,7 +102,7 @@ func TestManualNeverRepairsOnItsOwn(t *testing.T) {
 
 func TestRequestThenRepairedTwoClasses(t *testing.T) {
 	for _, class := range []string{"sorceress", "paladin"} {
-		r, _ := New(Config{Gear: gearFor(class, map[string]int{"rhand": 50}), Now: func() time.Time { return t0 }})
+		r, _ := New(Config{Mode: func() string { return "manual" }, Gear: gearFor(class, map[string]int{"rhand": 50}), Now: func() time.Time { return t0 }})
 		if _, err := r.Request(); err != nil {
 			t.Fatal(err)
 		}
@@ -137,7 +153,7 @@ func TestBlockedKeepsRequestAndCancel(t *testing.T) {
 
 func TestModes(t *testing.T) {
 	mode := "manual"
-	r, _ := New(Config{Mode: func() string { return mode }, Allowed: open("repair_break", "repair_hour", "repair_always")})
+	r, _ := New(Config{Mode: func() string { return mode }, Allowed: open("repair_break", "repair_hour")})
 	f := func(now time.Time, dmg, brk bool) Facts { return Facts{Now: now, Damaged: dmg, Broken: brk} }
 
 	mode = "break"
@@ -167,18 +183,18 @@ func TestModes(t *testing.T) {
 	}
 }
 
-func TestLockedModeActsAsManual(t *testing.T) {
+func TestLockedModeActsAsDefault(t *testing.T) {
 	mode := "half" // not bought
 	r, _ := New(Config{Mode: func() string { return mode }, Allowed: open()})
-	if r.ModeID() != "manual" {
+	if r.ModeID() != "always" {
 		t.Fatalf("locked mode in force: %s", r.ModeID())
 	}
-	if ok, _ := r.Permit(Facts{Now: t0, Damaged: true}); ok {
-		t.Error("locked mode repaired")
+	if ok, _ := r.Permit(Facts{Now: t0, Damaged: true}); !ok {
+		t.Error("locked mode did not fall back to the default repair")
 	}
 	mode = "nonsense"
-	if r.ModeID() != "manual" {
-		t.Error("unknown mode must act as manual")
+	if r.ModeID() != "always" {
+		t.Error("unknown mode must act as the default")
 	}
 	v := r.View()
 	locked := 0
@@ -187,8 +203,8 @@ func TestLockedModeActsAsManual(t *testing.T) {
 			locked++
 		}
 	}
-	if locked != 4 {
-		t.Errorf("locked modes %d, want 4", locked)
+	if locked != 3 {
+		t.Errorf("locked modes %d, want 3", locked)
 	}
 }
 
