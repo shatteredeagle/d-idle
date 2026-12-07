@@ -1,11 +1,14 @@
 package nav
 
 import (
+	"archive/tar"
 	"bufio"
+	"bytes"
 	"compress/gzip"
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"math"
 	"os"
 	"path/filepath"
@@ -57,26 +60,60 @@ type corpusRec struct {
 	DoorsPost []corpusObj
 }
 
-// corpusSeed is one seed dir; levels load lazily and are cached.
+// corpusSeed is one seed, a dir or a packed sample (`<seed>.tar.gz`, docs/nav-corpus.md); levels load lazily and are cached.
+// A file is read plain or gzipped: collect writes `.gz` files, a pack holds them plain.
 type corpusSeed struct {
 	dir    string
 	name   string
 	frames map[int]corpusFrame
+	packed map[string][]byte // the files of a packed seed by base name; nil for a dir
 	mu     sync.Mutex
 	recs   map[int]*corpusRec
 	rows   map[int][]string
 }
 
-func loadCorpusSeed(dir string) (*corpusSeed, error) {
-	b, err := os.ReadFile(filepath.Join(dir, "truth.json"))
+// open returns the named file of the seed, plain or gzipped (name without .gz), or nil.
+func (s *corpusSeed) open(name string) io.ReadCloser {
+	if s.packed != nil {
+		if b, ok := s.packed[name]; ok {
+			return io.NopCloser(bytes.NewReader(b))
+		}
+		if b, ok := s.packed[name+".gz"]; ok {
+			if zr, err := gzip.NewReader(bytes.NewReader(b)); err == nil {
+				return zr
+			}
+		}
+		return nil
+	}
+	if f, err := os.Open(filepath.Join(s.dir, name)); err == nil {
+		return f
+	}
+	f, err := os.Open(filepath.Join(s.dir, name+".gz"))
 	if err != nil {
-		return nil, err
+		return nil
 	}
+	zr, err := gzip.NewReader(f)
+	if err != nil {
+		f.Close()
+		return nil
+	}
+	return struct {
+		io.Reader
+		io.Closer
+	}{zr, f}
+}
+
+func newCorpusSeed(dir, name string, packed map[string][]byte) (*corpusSeed, error) {
+	s := &corpusSeed{dir: dir, name: name, packed: packed, frames: map[int]corpusFrame{}, recs: map[int]*corpusRec{}, rows: map[int][]string{}}
+	r := s.open("truth.json")
+	if r == nil {
+		return nil, fmt.Errorf("%s: no truth.json", name)
+	}
+	defer r.Close()
 	raw := map[string]corpusFrame{}
-	if err := json.Unmarshal(b, &raw); err != nil {
+	if err := json.NewDecoder(r).Decode(&raw); err != nil {
 		return nil, err
 	}
-	s := &corpusSeed{dir: dir, name: filepath.Base(dir), frames: map[int]corpusFrame{}, recs: map[int]*corpusRec{}, rows: map[int][]string{}}
 	for k, f := range raw {
 		id, err := strconv.Atoi(k)
 		if err == nil {
@@ -86,15 +123,59 @@ func loadCorpusSeed(dir string) (*corpusSeed, error) {
 	return s, nil
 }
 
+func loadCorpusSeed(dir string) (*corpusSeed, error) {
+	return newCorpusSeed(dir, filepath.Base(dir), nil)
+}
+
+// loadPackedSeed reads a `<seed>.tar.gz` (one top dir named after the seed, plain or gzipped files) into memory.
+func loadPackedSeed(path string) (*corpusSeed, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	zr, err := gzip.NewReader(f)
+	if err != nil {
+		return nil, err
+	}
+	files := map[string][]byte{}
+	tr := tar.NewReader(zr)
+	for {
+		h, err := tr.Next()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		if h.Typeflag != tar.TypeReg {
+			continue
+		}
+		b, err := io.ReadAll(tr)
+		if err != nil {
+			return nil, err
+		}
+		files[filepath.Base(h.Name)] = b
+	}
+	return newCorpusSeed(path, strings.TrimSuffix(filepath.Base(path), ".tar.gz"), files)
+}
+
+// corpusSeeds loads every seed under root: dirs with a truth.json and packed `<seed>.tar.gz` files, sorted by name.
 func corpusSeeds(root string) []*corpusSeed {
 	dirs, _ := filepath.Glob(filepath.Join(root, "*", "truth.json"))
-	sort.Strings(dirs)
+	packs, _ := filepath.Glob(filepath.Join(root, "*.tar.gz"))
 	var out []*corpusSeed
 	for _, d := range dirs {
 		if s, err := loadCorpusSeed(filepath.Dir(d)); err == nil {
 			out = append(out, s)
 		}
 	}
+	for _, p := range packs {
+		if s, err := loadPackedSeed(p); err == nil {
+			out = append(out, s)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].name < out[j].name })
 	return out
 }
 
@@ -105,12 +186,10 @@ func (s *corpusSeed) rec(level int) *corpusRec {
 		return r
 	}
 	var r *corpusRec
-	if f, err := os.Open(filepath.Join(s.dir, fmt.Sprintf("L%d.json.gz", level))); err == nil {
-		if zr, err := gzip.NewReader(f); err == nil {
-			var rr corpusRec
-			if json.NewDecoder(zr).Decode(&rr) == nil && rr.Err == "" {
-				r = &rr
-			}
+	if f := s.open(fmt.Sprintf("L%d.json", level)); f != nil {
+		var rr corpusRec
+		if json.NewDecoder(f).Decode(&rr) == nil && rr.Err == "" {
+			r = &rr
 		}
 		f.Close()
 	}
@@ -125,14 +204,12 @@ func (s *corpusSeed) grid(level int) []string {
 		return r
 	}
 	var out []string
-	if f, err := os.Open(filepath.Join(s.dir, fmt.Sprintf("L%d-grid-up.txt.gz", level))); err == nil {
-		if zr, err := gzip.NewReader(f); err == nil {
-			sc := bufio.NewScanner(zr)
-			sc.Buffer(nil, 1<<22)
-			for sc.Scan() {
-				if l := sc.Text(); l != "" && l != "ok" && strings.Trim(l, ".#") == "" {
-					out = append(out, l)
-				}
+	if f := s.open(fmt.Sprintf("L%d-grid-up.txt", level)); f != nil {
+		sc := bufio.NewScanner(f)
+		sc.Buffer(nil, 1<<22)
+		for sc.Scan() {
+			if l := sc.Text(); l != "" && l != "ok" && strings.Trim(l, ".#") == "" {
+				out = append(out, l)
 			}
 		}
 		f.Close()
