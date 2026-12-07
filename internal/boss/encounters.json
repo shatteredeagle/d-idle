@@ -25,7 +25,8 @@
       "preAntidotes": 1,
       "carryAntidotes": 4,
       "mercAntidotes": 4,
-      "restockVisit": true
+      "restockVisit": true,
+      "pullMinPotions": 6
     },
     {
       "boss": "Andariel",
@@ -53,7 +54,8 @@
       "preAntidotes": 1,
       "carryAntidotes": 4,
       "mercAntidotes": 4,
-      "restockVisit": true
+      "restockVisit": true,
+      "pullMinPotions": 6
     },
     {
       "boss": "Andariel",
@@ -85,7 +87,7 @@
       "boss": "Andariel",
       "class": "sorceress",
       "enabled": true,
-      "stage": {"area": 37, "at": "arrival", "note": "Sorceress row (docs/research/sorceress-andariel-damage-plan-2026-12-04.md section 6, EXP, U until the arena measures it): stand at the door, in the cleared antechamber next to an open town portal, cast the moment she is visible. No script kite (she runs at 8, faster than the walk, V monstats in that doc), no melee back-off (a caster profile has no melee block, V internal/combat MeleeClass). Portal out at about 40 percent life, heal in town, return."},
+      "stage": {"area": 37, "at": "arrival", "note": "Sorceress row (docs/research/sorceress-andariel-damage-plan-2026-12-04.md section 6, EXP, U until the arena measures it): stand at the door, in the cleared antechamber next to an open town portal, cast the moment she is visible. No script kite (she runs at 8, faster than the walk, V monstats in that doc), no melee back-off (a caster profile has no melee block, V internal/combat MeleeClass). Portal out at about 40 percent life, heal in town, return. Card sorcstandoff (2026-12-07, earned seed 2710, V docs/probes/earned-sorc-andariel-2710-2026-12-07.md): the crowd line of the melee rows (5 adds within 12, retreat at 65 percent; the number is the Paladin's, U for her) because every earned death was to the Dark Ones at 42 percent or less with 8 to 27 adds around, and pullMinPotions 6 (the board gate's potion count, checked at the door)."},
       "portalBeforePull": true,
       "retreat": "portal",
       "retreatPct": 40,
@@ -94,13 +96,17 @@
       "sliceMs": 1000,
       "kite": "none",
       "stageAt": "lair_door",
+      "crowdN": 5,
+      "crowdRadius": 12,
+      "crowdRetreatPct": 65,
       "corpseRetrieve": true,
       "pullHoldMs": 3000,
       "pullHoldRadius": 30,
       "preAntidotes": 1,
       "carryAntidotes": 4,
       "mercAntidotes": 4,
-      "restockVisit": true
+      "restockVisit": true,
+      "pullMinPotions": 6
     },
     {
       "boss": "Andariel",
@@ -126,7 +132,8 @@
       "preAntidotes": 1,
       "carryAntidotes": 4,
       "mercAntidotes": 4,
-      "restockVisit": true
+      "restockVisit": true,
+      "pullMinPotions": 6
     },
     {
       "boss": "Duriel",

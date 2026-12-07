@@ -275,6 +275,8 @@ func mapKillErr(parent, slice context.Context, err error) error {
 		return fmt.Errorf("%w: %v", boss.ErrChicken, err)
 	case errors.Is(err, combat.ErrDead):
 		return fmt.Errorf("%w: %v", boss.ErrDead, err)
+	case errors.Is(err, combat.ErrStagedYield):
+		return nil // the row's retreat line: the runner reads it now (boss.RetreatYielder)
 	case parent.Err() != nil:
 		return parent.Err()
 	case slice.Err() != nil && (errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)):
@@ -359,6 +361,15 @@ func (a bossActs) BossSurvival(chickenPct int) func() {
 			a.g.f.SetStaged(false)
 		}
 	}
+}
+
+// YieldBelow implements boss.RetreatYielder: the fighter ends a staged slice as soon as the row's retreat line is crossed.
+func (a bossActs) YieldBelow(line func(lifePct int, crowd func(radius int) int) bool) func() {
+	if a.g.f == nil {
+		return func() {}
+	}
+	a.g.f.SetStagedYield(line)
+	return func() { a.g.f.SetStagedYield(nil) }
 }
 
 // MercWatch implements boss.MercWatcher: a script with MercWatchOff (Andariel) switches the fighter's merc-down leave rule off
