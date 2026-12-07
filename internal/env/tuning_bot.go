@@ -66,7 +66,7 @@ type BotTuning struct {
 	PauseDeathsPerHour int // deaths in the last hour (any area) after which the bot pauses itself
 	PauseCapMin        int // minutes a player Pause (frozen game) lasts before it resumes by itself (docs/pause.md); 0 = no cap
 	PovertyTier        int // gear tier bought when rebuilding from vendors after an abandoned corpse: 0 cheapest viable
-	GoldFloor          int // gold the town visit must not spend, kept for rebuying gear
+	GoldFloor          int // purse a poverty rebuy tops the pack up to from the stash, then spends whole
 
 	// Leveling (docs/leveler.md, docs/bot.md "Leveling"): points, gear, poverty, difficulty.
 	PointsRetrySec   int // wait before spending unspent points again after a failed attempt

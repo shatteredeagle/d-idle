@@ -232,9 +232,9 @@ func (a townAdapter) Chores(ctx context.Context, p bot.ChorePlan) (bot.ChoreRepo
 		}
 	}
 	if err == nil && p.Poverty {
-		budget := max(rep.GoldAfter-p.GoldFloor, 0)
-		rb, rerr := a.t.Rebuy(ctx, budget)
-		a.e.Log.Info("poverty rebuy", "budget", budget, "equipped", rb.Equipped, "missing", rb.Missing, "spent", rb.Spent, "errors", rb.Errors)
+		budget := rep.GoldAfter
+		rb, rerr := a.t.PovertyRebuy(ctx, p.GoldFloor)
+		a.e.Log.Info("poverty rebuy", "budget", budget, "purse", p.GoldFloor, "equipped", rb.Equipped, "missing", rb.Missing, "spent", rb.Spent, "errors", rb.Errors)
 		out.Blocked = rb.Blocked
 		out.NeedStr, out.NeedDex = rb.NeedStr, rb.NeedDex
 		if rerr != nil {
