@@ -299,3 +299,44 @@ func TestImbueSlotWeightsTable(t *testing.T) {
 		t.Errorf("a class without a row weighs every slot 1: %v %v", w, err)
 	}
 }
+
+// The game swallowed the first item click (the Paladin run of seed 2605: "did not change after the pick: Scepter" with
+// no second look). The pick is repeated from a fresh read of the pack, for the imbue and, as the second item-service
+// quest, for Larzuk's sockets; two builds for the imbue.
+func TestServicePickIsRetriedWhenTheGameIgnoresIt(t *testing.T) {
+	geartest.Need(t)
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		r := charsiRig(t)
+		r.W.Player.Class = class
+		r.W.ServiceIgnore = 1
+		u := packItem(r, "lbt", d2.QualityNormal, 0, 0)
+		if _, err := r.T.Imbue(context.Background(), town.ImbueWant{}); err != nil {
+			t.Fatalf("class %v: %v", class, err)
+		}
+		if got := packBy(r, u.ID); got == nil || got.Item.Quality != d2.QualityRare || r.W.Cursor != nil {
+			t.Fatalf("class %v: %+v", class, got)
+		}
+	}
+	r := charsiRig(t)
+	r.W.ServiceIgnore = 5
+	packItem(r, "lbt", d2.QualityNormal, 0, 0)
+	if _, err := r.T.Imbue(context.Background(), town.ImbueWant{}); !errors.Is(err, town.ErrNotApplied) {
+		t.Fatalf("a pick that never lands must still fail: %v", err)
+	}
+	if r.W.Cursor != nil {
+		t.Fatal("the item stays held after the failure")
+	}
+}
+
+func TestSocketPickIsRetriedWhenTheGameIgnoresIt(t *testing.T) {
+	geartest.Need(t)
+	r := larzukRig(t)
+	r.W.ServiceIgnore = 1
+	u := packItem(r, "ssd", d2.QualityNormal, 0, 0)
+	if _, err := r.T.Socket(context.Background(), town.SocketWant{}); err != nil {
+		t.Fatal(err)
+	}
+	if got := packBy(r, u.ID); got == nil || !got.Item.Socketed() {
+		t.Fatalf("%+v", got)
+	}
+}
