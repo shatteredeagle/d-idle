@@ -249,7 +249,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c741413f 12-07 17:10 `Merge agent/feedretire: Merge branch 'main' into feedretire` (feedretire)
 - 7e865cfb4 12-07 17:10 `Merge agent/modeflag: Merge branch 'main' into modeflag` (modeflag)
+- 63a8f1906 12-07 17:06 `Merge branch 'main' into feedretire` (-)
 - 05627aca0 12-07 17:06 `Merge branch 'main' into modeflag` (-)
 - bcb4987dd 12-07 17:01 `Merge agent/judgeminion: Merge branch 'main' into judgeminion` (judgeminion)
 - 6f732d36a 12-07 17:01 `Merge agent/bossliterals: Merge branch 'main' into bossliterals` (bossliterals)
@@ -257,6 +259,4 @@
 - ecefeb7b8 12-07 17:01 `Merge agent/navtemplate2: Merge branch 'main' into navtemplate2` (navtemplate2)
 - e743ba9dd 12-07 16:57 `Merge branch 'main' into judgeminion` (-)
 - 82df9dbf8 12-07 16:57 `Merge branch 'main' into bossliterals` (-)
-- f30b140ce 12-07 16:57 `Merge branch 'main' into TASK-12420` (-)
-- c5d8bd997 12-07 16:57 `Merge branch 'main' into navtemplate2` (-)
 <!-- statusgen:end -->
