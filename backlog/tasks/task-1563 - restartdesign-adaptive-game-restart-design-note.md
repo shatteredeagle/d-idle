@@ -1,11 +1,11 @@
 ---
 id: TASK-1563
 title: 'restartdesign: adaptive game restart design note'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T12:19:00Z'
-updated_date: '2026-12-03T12:23:00Z'
+updated_date: '2026-12-07T21:39:00Z'
 labels:
   - docs
   - research

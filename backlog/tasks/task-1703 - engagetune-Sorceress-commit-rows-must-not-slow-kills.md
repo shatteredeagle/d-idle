@@ -1,18 +1,19 @@
 ---
 id: TASK-1703
 title: 'engagetune: Sorceress commit rows must not slow kills'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T23:00:00Z'
+updated_date: '2026-12-07T21:39:00Z'
 labels:
   - bot
   - probe
+milestone: m-17
 dependencies: []
 priority: high
 ordinal: 739000
 card: "engagetune"
-milestone: m-17
 branch: agent/engagetune
 lane: now
 evidence: docs/probes/engagement-tune-2026-12-04.md
