@@ -1,0 +1,203 @@
+{
+ "_note": "Per-script safety lines of the boss scripts (card bossliterals, ADR 0035): the values that were Go literals in act1.go to act5.go and farm_scripts.go, today's values unchanged. Rows are keyed by Script.Name; every script must have one (lines_test.go). escapePct: life below this with no potions, town portal. chickenPct: life below this, leave the game (0 = off). drinkPct: the script's own healing drink line. retreatPct and maxRetreats: walk back to the entry and drink (0 = off). minPotions: approach refuses with fewer healing potions. routeMinLifePct: life below this after a route hop, escape. Values are the tuned softcore defaults; per-mode rows are a later card (ADR 0035). Source: moved from the Go literals, not re-measured.",
+ "scripts": {
+  "Andariel": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "Baal": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 5,
+   "retreatPct": 0,
+   "routeMinLifePct": 50
+  },
+  "Blood Raven": {
+   "chickenPct": 0,
+   "drinkPct": 45,
+   "escapePct": 25,
+   "maxRetreats": 2,
+   "minPotions": 0,
+   "retreatPct": 40,
+   "routeMinLifePct": 0
+  },
+  "Diablo": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 5,
+   "retreatPct": 0,
+   "routeMinLifePct": 50
+  },
+  "Duriel": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 0,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "Eldritch the Rectifier": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "Hephasto the Armorer": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "High Council": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "High Council 2": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "High Council 3": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "Izual": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 4,
+   "retreatPct": 0,
+   "routeMinLifePct": 50
+  },
+  "Korlic": {
+   "chickenPct": 12,
+   "drinkPct": 55,
+   "escapePct": 25,
+   "maxRetreats": 0,
+   "minPotions": 6,
+   "retreatPct": 0,
+   "routeMinLifePct": 60
+  },
+  "Madawc": {
+   "chickenPct": 12,
+   "drinkPct": 55,
+   "escapePct": 25,
+   "maxRetreats": 0,
+   "minPotions": 6,
+   "retreatPct": 0,
+   "routeMinLifePct": 60
+  },
+  "Mephisto": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 4,
+   "retreatPct": 0,
+   "routeMinLifePct": 50
+  },
+  "Nihlathak": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 4,
+   "retreatPct": 0,
+   "routeMinLifePct": 50
+  },
+  "Pindleskin": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "Radament": {
+   "chickenPct": 0,
+   "drinkPct": 45,
+   "escapePct": 25,
+   "maxRetreats": 0,
+   "minPotions": 0,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "Shenk the Overseer": {
+   "chickenPct": 12,
+   "drinkPct": 50,
+   "escapePct": 30,
+   "maxRetreats": 0,
+   "minPotions": 3,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "Talic": {
+   "chickenPct": 12,
+   "drinkPct": 55,
+   "escapePct": 25,
+   "maxRetreats": 0,
+   "minPotions": 6,
+   "retreatPct": 0,
+   "routeMinLifePct": 60
+  },
+  "The Countess": {
+   "chickenPct": 0,
+   "drinkPct": 40,
+   "escapePct": 25,
+   "maxRetreats": 0,
+   "minPotions": 2,
+   "retreatPct": 0,
+   "routeMinLifePct": 40
+  },
+  "The Smith": {
+   "chickenPct": 0,
+   "drinkPct": 45,
+   "escapePct": 25,
+   "maxRetreats": 0,
+   "minPotions": 1,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  },
+  "The Summoner": {
+   "chickenPct": 0,
+   "drinkPct": 45,
+   "escapePct": 25,
+   "maxRetreats": 0,
+   "minPotions": 0,
+   "retreatPct": 0,
+   "routeMinLifePct": 0
+  }
+ }
+}

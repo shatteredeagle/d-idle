@@ -1,6 +1,6 @@
 # Nav template coverage: the per-template navigation proof
 
-> status: current. Card navtemplate (TASK-11300). Plan: [d2-level-generation-chunks-2026-12-07](research/d2-level-generation-chunks-2026-12-07.md) section 4, steps 1 to 5. Tool: `cmd/navtemplate`. Offline only; nothing verified live.
+> status: current. Cards navtemplate (TASK-11300) and navtemplate2 (TASK-11742: presets 120/121, Act 3 renderer). Plan: [d2-level-generation-chunks-2026-12-07](research/d2-level-generation-chunks-2026-12-07.md) section 4, steps 1 to 5. Tool: `cmd/navtemplate`. Offline only; nothing verified live.
 > Tags: V = shown by the run below (renderer checked against the d2d fork's generator), S = inferred, U = not shown.
 
 ## What it is
@@ -20,10 +20,12 @@ In the lab the MPQs are the d2d lab's data folder and `drlg-dump` comes from a b
 ### Rendering rules (V: calibrated against drlg-dump, table "Renderer check")
 
 - DS1 v4+ layers (walls with their orientation streams, floors); tile key (orientation, style bits 20..25, sequence bits 8..15); DT1 flags rows are stored bottom-up (index `(4-y)*5+x`).
+- A def's DT1 list is its level type's files selected by Dt1Mask, then `Act1/Outdoors/Blank.dt1`, `Act1/Barracks/InvisWal.dt1` and `Act1/Barracks/Warp.dt1`, which the game appends to every room's list; each file's candidates come in reverse file order (the game builds its hash buckets by inserting at the front). A key with no tile of its own takes the list's first orientation 10 style 0 sequence 0 tile. (V: navtemplate2. Before this the renderer read the files in file order without the three appended ones, so the hidden style 49 marker walls of Mephisto's Durance and the Kurast temples took a blocking fallback from the Travincal walls; that was the whole Act 3 disagreement (10,667 subtiles, now 0; no DT1 flag was mis-read). The same fix took Act 2's dump-blocked-render-open count from 269 to 120 and Act 5's from 2,343 to 34, and Act 5's dump-open-render-blocked from 60 to 0.)
 - A pickable tile is any candidate with rarity, else the first (the game's rarity roll). Worst case blocks a subtile when any pickable variant blocks it, best case only when all do.
 - A cell without a visible floor (none, or the hidden style 30 sequence 0/1 FillBlanks floor) is blocked. A floor or wall word with bit 0x20000 blocks the whole cell (the Act 4 lava; without this rule the River of Flame renders as open lava). A key with no tile adds nothing (hidden marker walls).
 - Orientation 3 also places orientation 4; orientations 10/11 with style 7 or less are warps (stairs, exits); 8/9 are door tiles. An Animate def places all frames of an animated key.
 - Walk variants: worst with door tiles shut (pass), worst with doors open (door needed), best (collision differs).
+- A preset level whose Levels.txt links all go by warp (Vis slots with a Warp, none with Warp -1: Arreat Summit, Nihlathak's Temple, the Kurast temples, Catacombs 4, Durance of Hate 3) has no border exit: only its warps are targets. A DS1 is one tile wider and taller than its level (drlg-dump level size = DS1 size - 1 for levels 26, 33, 102, 120, 121, 124, 131); the extra row and column are the neighbour's first tile, so edge runs stay on them for levels with border links.
 
 ## Answers to the open questions
 
@@ -33,9 +35,9 @@ In the lab the MPQs are the d2d lab's data folder and `drlg-dump` comes from a b
 
 ## Findings by class
 
-- **Door needed** (the executor opens doors, `clearObstacle`): 14 preset DS1 variants (Monastery Gate, Outer Cloister, Cathedral, Catacombs 4, four Kurast temples, Durance of Hate 3), 204 maze templates and 13,955 pairs of the Crypt, Barracks, Jail, Catacombs, Tomb, Lair and cellar tilesets. The Act 1 presets agree with the table's special gate and door rows (26 to 27, 33 to 32).
+- **Door needed** (the executor opens doors, `clearObstacle`): 5 preset DS1 variants (Monastery Gate, Outer Cloister, Cathedral; the Kurast temples, Catacombs 4 and Durance of Hate 3 were edge runs of warp-only levels, now pass), 204 maze templates and 13,955 pairs of the Crypt, Barracks, Jail, Catacombs, Tomb, Lair and cellar tilesets. The Act 1 presets agree with the table's special gate and door rows (26 to 27, 33 to 32).
 - **Split room**: 18 templates (Catacombs 3, Harem 1, Arcane 11, Spider 2, Act 3 Sewer 1): stairs or openings reach the rest only through a neighbour. Covered by the generator check above (S: only on the sampled seeds).
-- **Sealed pocket needs bridge row**: presets 120 (Arreat Summit) and 121 (Worldstone Keep entrance): their warps sit in parts no border run reaches (U: the Ancients' gate or a warp our renderer misreads; no transition row covers them yet).
+- **Presets 120 (Arreat Summit) and 121 (Nihlathak's Temple): a grid bug, not a missing mechanic (V, navtemplate2).** Both pass now. drlg-dump builds them as 20x28 and 22x27 tiles from 21x29 and 23x28 DS1s; the extra corner tile outside the level holds one lone floor tile (a hidden word, bit 31) that opened a 5x5 pocket on the N/E (120) and S/E (121) edge lines. The walk took that pocket for an edge exit and reported the warps, which join each other, as sealed. Both levels link only by warp (120: Ancients' Way and Worldstone Keep 1; 121: Halls of Anguish, entered by Anya's red portal), so they have no edge exit at all. No transition row was missing; act5.json is unchanged. Whether the Worldstone Keep warp waits on the Ancients is a quest gate, not a grid question (U, not checked here).
 - **Opening missing / misaligned, sealed pairs**: only the shape-maker tilesets: Act 4 Lava (River of Flame: 25 templates, 577 pairs), Act 5 Lava (8, 32), the Arcane Sanctuary (1 template; 749 sealed and 69 misaligned pairs), the Spider caves (34 pairs) and the Act 5 temples (8 pairs). Their rooms are placed by fixed shapes (arms, bridges, lava fill), not by free link masks, so "every mask-compatible pair" overstates the joins that occur (S). The generator check passes on all their seeds.
 - **Collision differs**: 0.
 
@@ -52,7 +54,6 @@ Outdoor levels are not enumerable as maps. Their library is below (defs and DS1 
 - Outdoor walk over the sampled corpus (above), and Nightmare and Hell layouts (drlg-dump ran on Normal).
 - Door tiles are modelled as a whole blocked tile when shut; the real door unit is smaller (S).
 - Town levels are walked (pass) but left out of the renderer check: drlg-dump's collision mode leaves most town rooms 0x01.
-- Act 3 renderer agreement is 99.72 %: 10,667 subtiles the renderer blocks and the generator leaves open (mostly Mephisto's Durance); not yet traced.
 - Waypoints and boss spots are not targets yet (warps and border runs only).
 
 ## Result tables (generated by `navtemplate run` / `navtemplate report`)
@@ -62,10 +63,10 @@ Outdoor levels are not enumerable as maps. Their library is below (defs and DS1 
 | act | levels | rooms | subtiles | agree | dump blocked, render open | dump open, render blocked | edge-tile disagreements |
 |---|---|---|---|---|---|---|---|
 | 1 | 30 | 4671 | 8818900 | 99.99 % | 396 | 0 | 887 |
-| 2 | 28 | 6452 | 12981500 | 99.99 % | 269 | 0 | 860 |
-| 3 | 19 | 2124 | 4152050 | 99.72 % | 20 | 10667 | 860 |
+| 2 | 28 | 6452 | 12981500 | 99.99 % | 120 | 0 | 634 |
+| 3 | 19 | 2124 | 4152050 | 100.00 % | 0 | 0 | 0 |
 | 4 | 1 | 3006 | 4809600 | 100.00 % | 0 | 0 | 150 |
-| 5 | 22 | 11889 | 18943350 | 99.98 % | 2343 | 60 | 466 |
+| 5 | 22 | 11889 | 18943350 | 100.00 % | 34 | 0 | 106 |
 
 ### Coverage per act
 
@@ -73,12 +74,12 @@ Door needed: the walk joins only with door tiles open (the executor opens doors)
 
 | act | preset levels | preset DS1 variants | door needed | fail | maze tilesets | maze templates | door needed | split room | fail | room pairs | aligned | door needed | fail |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 13 | 19 | 6 | 0 | 5 | 417 | 136 | 3 | 0 | 16098 | 15889 | 9439 | 0 |
+| 1 | 13 | 19 | 5 | 0 | 5 | 417 | 136 | 3 | 0 | 16098 | 15889 | 9439 | 0 |
 | 2 | 4 | 5 | 0 | 0 | 7 | 327 | 68 | 12 | 1 | 11547 | 11339 | 4516 | 818 |
-| 3 | 11 | 28 | 8 | 0 | 4 | 216 | 0 | 3 | 0 | 6067 | 5968 | 0 | 34 |
+| 3 | 11 | 28 | 0 | 0 | 4 | 216 | 0 | 3 | 0 | 6067 | 5968 | 0 | 34 |
 | 4 | 1 | 1 | 0 | 0 | 1 | 34 | 0 | 0 | 25 | 577 | 0 | 0 | 577 |
-| 5 | 10 | 30 | 0 | 2 | 4 | 148 | 0 | 0 | 8 | 3908 | 3868 | 0 | 40 |
-| all | 39 | 83 | 14 | 2 | 21 | 1142 | 204 | 18 | 34 | 38197 | 37064 | 13955 | 1469 |
+| 5 | 10 | 30 | 0 | 0 | 4 | 148 | 0 | 0 | 8 | 3908 | 3868 | 0 | 40 |
+| all | 39 | 83 | 5 | 0 | 21 | 1142 | 204 | 18 | 34 | 38197 | 37064 | 13955 | 1469 |
 
 ### Preset levels (DrlgType 2)
 
@@ -92,20 +93,20 @@ Door needed: the walk joins only with door tiles open (the executor opens doors)
 | 14 | 1 | Act 1 - Cave 3 Treasure | 105 | 0 | 1 | pass |  |  |
 | 15 | 1 | Act 1 - Cave 4 Treasure | 106 | 0 | 1 | pass |  |  |
 | 16 | 1 | Act 1 - Cave 5 Treasure | 107 | 0 | 1 | pass |  |  |
-| 20 | 1 | Act 1 - Tower 2 | 164 | 0 | 4 | pass |  |  |
+| 20 | 1 | Act 1 - Tower 2 | 164 | 0 | 2 | pass |  |  |
 | 25 | 1 | Act 1 - Crypt 3 E | 159 | 0 | 2 | pass |  |  |
 | 25 | 1 | Act 1 - Crypt 3 E | 159 | 1 | 2 | pass |  |  |
 | 26 | 1 | Act 1 - Monastery | 165 | 0 | 2 | door needed | apart: N |  |
-| 27 | 1 | Act 1 - Courtyard 1 | 166 | 0 | 3 | door needed | apart: S,W |  |
-| 27 | 1 | Act 1 - Courtyard 1 | 166 | 1 | 3 | door needed | apart: N,S |  |
+| 27 | 1 | Act 1 - Courtyard 1 | 166 | 0 | 3 | door needed | apart: N,S |  |
+| 27 | 1 | Act 1 - Courtyard 1 | 166 | 1 | 3 | door needed | apart: N,W |  |
 | 27 | 1 | Act 1 - Courtyard 1 | 166 | 2 | 4 | door needed | apart: E,N,S |  |
 | 32 | 1 | Act 1 - Courtyard 2 | 256 | 0 | 4 | pass |  |  |
 | 33 | 1 | Act 1 - Cathedral | 257 | 0 | 6 | door needed | apart: S |  |
-| 37 | 1 | Act 1 - Catacombs 4 | 299 | 0 | 4 | door needed | apart: warp0,warp1 |  |
+| 37 | 1 | Act 1 - Catacombs 4 | 299 | 0 | 2 | pass |  |  |
 | 38 | 1 | Act 1 - Tristram | 300 | 0 | 0 | pass |  |  |
-| 40 | 2 | Act 2 - Town | 301 | 1 | 4 | pass |  |  |
-| 40 | 2 | Act 2 - Town | 301 | 2 | 4 | pass |  |  |
-| 50 | 2 | Act 2 - Harem | 353 | 0 | 5 | pass |  |  |
+| 40 | 2 | Act 2 - Town | 301 | 1 | 3 | pass |  |  |
+| 40 | 2 | Act 2 - Town | 301 | 2 | 3 | pass |  |  |
+| 50 | 2 | Act 2 - Harem | 353 | 0 | 3 | pass |  |  |
 | 73 | 2 | Act 2 - Duriel's Lair | 481 | 0 | 0 | pass |  |  |
 | 75 | 3 | Act 3 - Town | 529 | 0 | 1 | pass |  |  |
 | 90 | 3 | Act 3 - Dungeon 1 Treasure | 703 | 0 | 2 | pass |  |  |
@@ -121,52 +122,52 @@ Door needed: the walk joins only with door tiles open (the executor opens doors)
 | 91 | 3 | Act 3 - Dungeon 2 Treasure | 704 | 4 | 2 | pass |  |  |
 | 91 | 3 | Act 3 - Dungeon 2 Treasure | 704 | 5 | 2 | pass |  |  |
 | 93 | 3 | Act 3 - Sewer 2 | 747 | 0 | 2 | pass |  |  |
-| 94 | 3 | Act 3 - Temple 1 | 748 | 0 | 7 | door needed | apart: warp0 |  |
-| 94 | 3 | Act 3 - Temple 1 | 748 | 1 | 7 | door needed | apart: W |  |
-| 94 | 3 | Act 3 - Temple 1 | 748 | 2 | 2 | pass |  |  |
+| 94 | 3 | Act 3 - Temple 1 | 748 | 0 | 1 | pass |  |  |
+| 94 | 3 | Act 3 - Temple 1 | 748 | 1 | 1 | pass |  |  |
+| 94 | 3 | Act 3 - Temple 1 | 748 | 2 | 1 | pass |  |  |
 | 95 | 3 | Act 3 - Temple 2 | 749 | 0 | 1 | pass |  |  |
 | 95 | 3 | Act 3 - Temple 2 | 749 | 1 | 1 | pass |  |  |
-| 96 | 3 | Act 3 - Temple 3 | 750 | 0 | 3 | pass |  |  |
+| 96 | 3 | Act 3 - Temple 3 | 750 | 0 | 1 | pass |  |  |
 | 96 | 3 | Act 3 - Temple 3 | 750 | 1 | 1 | pass |  |  |
-| 97 | 3 | Act 3 - Temple 4 | 751 | 0 | 2 | door needed | apart: warp0 |  |
-| 97 | 3 | Act 3 - Temple 4 | 751 | 1 | 3 | door needed | apart: N |  |
-| 98 | 3 | Act 3 - Temple 5 | 752 | 0 | 2 | door needed | apart: warp0 |  |
-| 98 | 3 | Act 3 - Temple 5 | 752 | 1 | 3 | door needed | apart: N |  |
+| 97 | 3 | Act 3 - Temple 4 | 751 | 0 | 1 | pass |  |  |
+| 97 | 3 | Act 3 - Temple 4 | 751 | 1 | 1 | pass |  |  |
+| 98 | 3 | Act 3 - Temple 5 | 752 | 0 | 1 | pass |  |  |
+| 98 | 3 | Act 3 - Temple 5 | 752 | 1 | 1 | pass |  |  |
 | 99 | 3 | Act 3 - Temple 6 | 753 | 0 | 1 | pass |  |  |
-| 99 | 3 | Act 3 - Temple 6 | 753 | 1 | 3 | door needed | apart: W |  |
-| 102 | 3 | Act 3 - Mephisto 3 | 796 | 0 | 6 | door needed | apart: warp0,warp1 |  |
+| 99 | 3 | Act 3 - Temple 6 | 753 | 1 | 1 | pass |  |  |
+| 102 | 3 | Act 3 - Mephisto 3 | 796 | 0 | 2 | pass |  |  |
 | 103 | 4 | Act 4 - Town | 797 | 0 | 1 | pass |  |  |
 | 109 | 5 | Act 5 - Town | 863 | 0 | 1 | pass |  |  |
-| 120 | 5 | Act 5 - Mountain Top | 1089 | 0 | 4 | sealed pocket needs bridge row | sealed: warp0,warp1 |  |
-| 121 | 5 | Act 5 - Temple Entrance | 1088 | 0 | 4 | sealed pocket needs bridge row | sealed: warp0,warp1 |  |
+| 120 | 5 | Act 5 - Mountain Top | 1089 | 0 | 2 | pass |  |  |
+| 121 | 5 | Act 5 - Temple Entrance | 1088 | 0 | 2 | pass |  |  |
 | 124 | 5 | Act 5 - Temple Boss | 864 | 0 | 2 | pass |  |  |
 | 124 | 5 | Act 5 - Temple Boss | 864 | 1 | 2 | pass |  |  |
 | 124 | 5 | Act 5 - Temple Boss | 864 | 2 | 2 | pass |  |  |
 | 124 | 5 | Act 5 - Temple Boss | 864 | 3 | 2 | pass |  |  |
-| 131 | 5 | Act 5 - Throne Room | 1086 | 0 | 5 | pass |  |  |
+| 131 | 5 | Act 5 - Throne Room | 1086 | 0 | 2 | pass |  |  |
 | 132 | 5 | Act 5 - World Stone | 1087 | 0 | 0 | pass |  |  |
 | 136 | 5 | Act 5 - Pandemonium Finale | 1090 | 0 | 0 | pass |  |  |
 | 61 | 2 | Act 2 - Tomb 3 Treasure (maze of one def) | 480 | 0 | 1 | pass |  |  |
 | 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1038 | 0 | 2 | pass |  |  |
-| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1038 | 1 | 3 | pass |  |  |
-| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1038 | 2 | 3 | pass |  |  |
-| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1038 | 3 | 3 | pass |  |  |
+| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1038 | 1 | 2 | pass |  |  |
+| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1038 | 2 | 2 | pass |  |  |
+| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1038 | 3 | 2 | pass |  |  |
 | 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1039 | 0 | 2 | pass |  |  |
-| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1039 | 1 | 3 | pass |  |  |
-| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1039 | 2 | 3 | pass |  |  |
-| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1039 | 3 | 3 | pass |  |  |
-| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 0 | 3 | pass |  |  |
-| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 1 | 3 | pass |  |  |
-| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 2 | 3 | pass |  |  |
-| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 3 | 3 | pass |  |  |
-| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 4 | 3 | pass |  |  |
-| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 5 | 3 | pass |  |  |
-| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 0 | 3 | pass |  |  |
-| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 1 | 3 | pass |  |  |
-| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 2 | 3 | pass |  |  |
-| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 3 | 3 | pass |  |  |
-| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 4 | 3 | pass |  |  |
-| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 5 | 3 | pass |  |  |
+| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1039 | 1 | 2 | pass |  |  |
+| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1039 | 2 | 2 | pass |  |  |
+| 114 | 5 | Act 5 - Ice Cave 1A (maze of one def) | 1039 | 3 | 2 | pass |  |  |
+| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 0 | 2 | pass |  |  |
+| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 1 | 2 | pass |  |  |
+| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 2 | 2 | pass |  |  |
+| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 3 | 2 | pass |  |  |
+| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 4 | 2 | pass |  |  |
+| 116 | 5 | Act 5 - Ice Cave 2A (maze of one def) | 1040 | 5 | 2 | pass |  |  |
+| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 0 | 2 | pass |  |  |
+| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 1 | 2 | pass |  |  |
+| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 2 | 2 | pass |  |  |
+| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 3 | 2 | pass |  |  |
+| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 4 | 2 | pass |  |  |
+| 119 | 5 | Act 5 - Ice Cave 3A (maze of one def) | 1041 | 5 | 2 | pass |  |  |
 
 ### Maze tilesets (DrlgType 1)
 
@@ -393,4 +394,3 @@ Sampled levels (drlg-dump, 8x8 rooms: plain = random fill, preset = a template p
 Rows by class: maze 164, not a walk 20, outdoor 68, preset 6.
 
 Maze rows with no template evidence: 0
-

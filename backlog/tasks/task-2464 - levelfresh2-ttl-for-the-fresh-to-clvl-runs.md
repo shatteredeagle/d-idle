@@ -1,10 +1,11 @@
 ---
 id: TASK-2464
 title: 'levelfresh2: ttl for the fresh-to-clvl runs'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T06:10:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - bot
   - chore
@@ -21,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "levelfresh.sh passes --ttl 28800 (env LEVELFRESH_TTL); not run live: the first live run (1900 Sorceress on) was cut by the 7200 s default at clvl 17 after 1296 game minutes."
+evidence: "merged to origin/main in 7d20a9701 (agent/levelfresh2); tools/provingground/levelfresh.sh"
 ---
 
 ## Description

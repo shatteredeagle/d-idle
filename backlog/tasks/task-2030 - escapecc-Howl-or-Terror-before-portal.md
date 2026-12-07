@@ -1,10 +1,13 @@
 ---
 id: TASK-2030
-title: 'escapecc: Howl or Terror before the town portal for the two classes that own them'
-status: In Progress
+title: >-
+  escapecc: Howl or Terror before the town portal for the two classes that own
+  them
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
+updated_date: '2026-12-07T21:39:00Z'
 labels:
   - bot
   - feature

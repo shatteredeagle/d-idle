@@ -205,8 +205,7 @@ func (k *killStop) Feed(line []byte, now time.Time) bool {
 		}
 	}
 	if !k.killed {
-		l := bytes.ToLower(line)
-		if bytes.Contains(l, []byte(`"msg":"combat kill"`)) && bytes.Contains(l, []byte(`"monster":"`+k.boss+`"`)) {
+		if scenario.IsBossDeathLine(line, k.boss) {
 			k.killed, k.killVt, k.killWall = true, k.lastVt, now
 		}
 		return false

@@ -1,10 +1,11 @@
 ---
 id: TASK-2330
 title: 'viewerfps2mac: Mac app video at the viewerfps1 rate (framefeed ring, -fps 25)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T22:37:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - watch
   - bug
@@ -15,7 +16,7 @@ ordinal: 2272000
 card: "viewerfps2mac"
 branch: agent/viewerfps2
 lane: next
-verified: S
+verified: live
 owns:
   - "cmd/didlebundle"
   - "cmd/d2dview"

@@ -101,7 +101,14 @@ func (t *table) num(r []string, c string) int {
 type levelRow struct {
 	ID, Act, Type, Drlg int
 	Name                string
+	VisTo               []int // Vis slots with a level
+	WalkTo              []int // of those, Warp -1: the levels joined across the border (no warp tile)
 }
+
+// warpOnly reports a level whose Levels.txt links all go through warp tiles (Arreat Summit, Nihlathak's Temple, the
+// Kurast temples): its border has no exit, so an open run on a DS1 edge is not a target. A level with no Vis at all
+// (the towns: their links come from the act layout at run time) keeps its edge runs.
+func (r levelRow) warpOnly() bool { return len(r.VisTo) > 0 && len(r.WalkTo) == 0 }
 
 // prestRow is one LvlPrest def.
 type prestRow struct {
@@ -133,7 +140,18 @@ func loadTables(g *gameData) (*tables, error) {
 		if id == 0 {
 			continue
 		}
-		tb.levels[id] = levelRow{ID: id, Act: lv.num(r, "Act") + 1, Type: lv.num(r, "LevelType"), Drlg: lv.num(r, "DrlgType"), Name: lv.str(r, "Name")}
+		row := levelRow{ID: id, Act: lv.num(r, "Act") + 1, Type: lv.num(r, "LevelType"), Drlg: lv.num(r, "DrlgType"), Name: lv.str(r, "Name")}
+		for k := 0; k < 8; k++ {
+			to := lv.num(r, fmt.Sprintf("Vis%d", k))
+			if to <= 0 {
+				continue
+			}
+			row.VisTo = append(row.VisTo, to)
+			if strings.TrimSpace(lv.str(r, fmt.Sprintf("Warp%d", k))) == "-1" {
+				row.WalkTo = append(row.WalkTo, to)
+			}
+		}
+		tb.levels[id] = row
 	}
 	lp, err := g.table("LvlPrest")
 	if err != nil {
@@ -191,7 +209,13 @@ func loadTables(g *gameData) (*tables, error) {
 	return tb, nil
 }
 
-// dt1Files is the DT1 list a def loads: the level type's files selected by the def's Dt1Mask (bit i = File i+1).
+// alwaysDT1 are the files the game appends to every room's DT1 list after the masked ones (V: the d2d fork's
+// room_dt1_list, FUN_0066f240). Their tiles matter where a key has no tile in the level's own files: the fallback
+// pick, orientation 10 style 0 sequence 0, then comes from the first list file that has one.
+var alwaysDT1 = []string{"Act1/Outdoors/Blank.dt1", "Act1/Barracks/InvisWal.dt1", "Act1/Barracks/Warp.dt1"}
+
+// dt1Files is the DT1 list a def loads: the level type's files selected by the def's Dt1Mask (bit i = File i+1),
+// then the three files every room lists.
 func (tb *tables) dt1Files(levelType, mask int) []string {
 	var out []string
 	for i, f := range tb.types[levelType] {
@@ -199,5 +223,5 @@ func (tb *tables) dt1Files(levelType, mask int) []string {
 			out = append(out, f)
 		}
 	}
-	return out
+	return append(out, alwaysDT1...)
 }
