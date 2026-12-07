@@ -34,12 +34,12 @@ function ctxFor(posts, reply) {
   const body = node('div', 'd-slotbody');
   const c = { body, toasts: [], refreshed: 0, hidden: null, st: '', el: node, ui: { clear(n) { n.children.length = 0; } },
     hide(on) { c.hidden = !!on; }, state(s) { c.st = s; }, toast(sev, t) { c.toasts.push([sev, t]); }, later() {}, refresh() { c.refreshed++; },
-    openDrawer() { return true; },
+    openDrawer() { return true; }, tileSheet() { c.sheet = node('div', 'd-tilesheet'); return { el: c.sheet, place() {} }; },
     post(p, b) { posts.push([p, b]); return Promise.resolve(typeof reply === 'function' ? reply(p, b) : reply); } };
   return c;
 }
 const tick = () => new Promise((r) => setImmediate(r));
-const overlay = (ctx) => all(ctx.body, (x) => x.className === 'ch-back')[0];
+const overlay = (ctx) => ctx.sheet;
 
 // ---- the words ----
 assert.equal(C.titleOf({ service: 'imbue' }), 'Choose your imbue');

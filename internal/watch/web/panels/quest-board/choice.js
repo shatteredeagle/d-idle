@@ -61,9 +61,9 @@ export function sortCands(items, key) {
 // createChoiceUI makes the sheet and the dialog of one panel. hooks.redraw() re-renders the panel after a change.
 export function createChoiceUI(ctx, hooks = {}) {
   const st = { open: false, quest: '', chunk: '', sel: 0, sort: 'hint', say: '', confirm: false, nonce: '', busy: false, focus: '', choice: null };
-  const back = ctx.el('div', 'ch-back');
+  // The shell owns overlays: the sheet is the panel's tile sheet (covers its tile, floats over a short one).
+  const ts = ctx.tileSheet('self'), back = ts.el;
   back.hidden = true;
-  ctx.body.append(back);
   const live = ctx.el('div', 'ch-live');
   live.setAttribute('role', 'status');
   live.setAttribute('aria-live', 'polite');
@@ -128,6 +128,7 @@ export function createChoiceUI(ctx, hooks = {}) {
     st.sort = (c.candidates || []).some((x) => x.hint) ? 'hint' : 'name';
     st.opener = opener || null;
     st.focus = 'close';
+    ts.place();
     draw(true);
   }
   function close() {
@@ -162,8 +163,7 @@ export function createChoiceUI(ctx, hooks = {}) {
       return;
     }
     if (k !== 'Tab') return;
-    const kids = [...back.children];
-    const fs = focusables((st.confirm && kids.find((x) => x.dataset && x.dataset.dialog === 'confirm')) || kids[0] || back);
+    const fs = focusables([...back.children][0] || back);
     if (!fs.length) return;
     const first = fs[0], last = fs[fs.length - 1], at = e.target;
     if (e.shiftKey && at === first) { if (e.preventDefault) e.preventDefault(); last.focus(); }
@@ -224,7 +224,6 @@ export function createChoiceUI(ctx, hooks = {}) {
     sh.setAttribute('role', 'dialog');
     sh.setAttribute('aria-modal', 'true');
     sh.setAttribute('aria-labelledby', 'ch-title');
-    if (st.confirm) sh.setAttribute('aria-hidden', 'true');
     const title = ctx.el('h2', 'ch-title', titleOf(c));
     title.id = 'ch-title';
     const top = ctx.el('div', 'ch-top');
@@ -265,7 +264,7 @@ export function createChoiceUI(ctx, hooks = {}) {
     row.append(go);
     if (!c.chosen && !c.deferred) row.append(btn('Decide later', 'ch-btn', 'skip', () => skip(c)));
     sh.append(row);
-    back.append(sh);
+    if (!st.confirm) back.append(sh); // the confirm dialog takes the whole sheet: nothing behind it can be reached
     if (st.confirm) {
       const it = item();
       const dlg = ctx.el('div', 'ch-dialog');
