@@ -186,6 +186,7 @@ cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
 cmd/navinfer/main.go  credit-runner  navbot
+cmd/navtemplate/  pro-runner  navtemplate
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -212,6 +213,7 @@ data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
+data/navtemplate/  pro-runner  navtemplate
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/farmmana.json  credit-runner  farmmana
@@ -254,6 +256,7 @@ docs/gear-score-equip.md  live-agent  slgearres
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stalls
+docs/nav-template-coverage.md  pro-runner  navtemplate
 docs/nav-transitions.md  credit-runner  navexec
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
