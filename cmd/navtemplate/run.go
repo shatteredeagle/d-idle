@@ -25,6 +25,7 @@ type summary struct {
 	Outdoor   []outdoorRow   `json:"outdoor"`
 	Rows      []rowRes       `json:"transition_rows"`
 	Unmapped  []int          `json:"maze_levels_unmapped,omitempty"`
+	OutLib    []outLib       `json:"outdoor_library"`
 }
 
 type calibRow struct {
@@ -84,9 +85,14 @@ type outdoorRow struct {
 	Act          int     `json:"act"`
 	Name         string  `json:"name"`
 	Seeds        int     `json:"seeds"`
-	PresetDefs   int     `json:"preset_defs_seen"`
+	PresetRooms  float64 `json:"preset_rooms_per_seed"`
 	RoomsPerSeed float64 `json:"rooms_per_seed"`
 	PlainShare   float64 `json:"plain_room_share"`
+}
+
+// outLib is the outdoor template library of an act: LvlPrest defs flagged Outdoors with no LevelId, and their DS1s.
+type outLib struct {
+	Act, Defs, Files int
 }
 
 type rowRes struct {
@@ -230,30 +236,7 @@ func runCmd(args []string) error {
 		if p == nil {
 			continue
 		}
-		worst := ""
-		for fi, f := range p.Files {
-			if f == "" {
-				continue
-			}
-			c, _, err := l.template(p.Def, fi)
-			res := presetRes{Level: id, Act: lv.Act, Name: lv.Name, Def: p.Def, File: fi}
-			if err != nil {
-				res.Reason, res.Detail = "unreadable", err.Error()
-			} else {
-				ts := presetTargets(c)
-				res.Targets = len(ts)
-				res.Reason, res.Detail = classify(c, ts, true)
-				if res.Reason == reasonPocket {
-					res.Reason = reasonBridge
-					res.Row = special[id]
-				}
-			}
-			if res.Reason != "" {
-				worst = res.Reason
-			}
-			sum.Presets = append(sum.Presets, res)
-		}
-		presetOK[id] = worst
+		presetOK[id] = walkPreset(l, sum, lv, p, special[id], "")
 	}
 
 	// (b) maze families
@@ -269,9 +252,42 @@ func runCmd(args []string) error {
 		}
 	}
 	for _, id := range levels {
-		if tb.levels[id].Drlg == 1 && !mapped[id] {
+		if tb.levels[id].Drlg != 1 || mapped[id] {
+			continue
+		}
+		// A maze level built from one unmasked def (the Tainted Sun tomb, the Ice River caves): walked like a preset.
+		var defs []int
+		for d := range levelDefs[id] {
+			defs = append(defs, d)
+		}
+		sort.Ints(defs)
+		if len(defs) == 0 {
 			sum.Unmapped = append(sum.Unmapped, id)
 		}
+		worst := ""
+		for _, d := range defs {
+			if w := walkPreset(l, sum, tb.levels[id], tb.prestDef[d], special[id], " (maze of one def)"); w != "" {
+				worst = w
+			}
+		}
+		if len(defs) > 0 {
+			presetOK[id] = worst
+		}
+	}
+
+	for act := 1; act <= 5; act++ {
+		o := outLib{Act: act}
+		for _, p := range tb.prest {
+			if p.Outdoors && p.LevelID == 0 && nameAct(p.Name) == act {
+				o.Defs++
+				for _, f := range p.Files {
+					if f != "" {
+						o.Files++
+					}
+				}
+			}
+		}
+		sum.OutLib = append(sum.OutLib, o)
 	}
 
 	// (c) tile variants
@@ -293,17 +309,15 @@ func runCmd(args []string) error {
 				maze = true
 				if fr := famOf[lv]; fr != nil && fr.Pairs > 0 {
 					ev = append(ev, fmt.Sprintf("L%d %s: %d templates, %d pairs", lv, fr.Base, fr.Templates, fr.Pairs))
+				} else if w, ok := presetOK[lv]; ok {
+					ev = append(ev, fmt.Sprintf("L%d one-def maze walk: %s", lv, orPass(w)))
 				} else {
 					rr.None = true
 					ev = append(ev, fmt.Sprintf("L%d: no maze template evidence", lv))
 				}
 			case 2:
 				if w, ok := presetOK[lv]; ok {
-					s := "pass"
-					if w != "" {
-						s = w
-					}
-					ev = append(ev, fmt.Sprintf("L%d preset walk: %s", lv, s))
+					ev = append(ev, fmt.Sprintf("L%d preset walk: %s", lv, orPass(w)))
 				}
 			case 3:
 				outdoor = true
@@ -449,21 +463,18 @@ func maze(l *lib, f *family, sum *summary) famRes {
 
 func outdoorStats(lv levelRow, dls []*dumpLevel) outdoorRow {
 	o := outdoorRow{Level: lv.ID, Act: lv.Act, Name: lv.Name, Seeds: len(dls)}
-	defs := map[int]bool{}
 	var rooms, plain int
 	for _, dl := range dls {
 		for _, r := range dl.Rooms {
 			rooms++
-			if r.HasDef {
-				defs[r.Def] = true
-			} else {
+			if r.Kind == 1 {
 				plain++
 			}
 		}
 	}
-	o.PresetDefs = len(defs)
 	if len(dls) > 0 {
 		o.RoomsPerSeed = float64(rooms) / float64(len(dls))
+		o.PresetRooms = float64(rooms-plain) / float64(len(dls))
 	}
 	if rooms > 0 {
 		o.PlainShare = float64(plain) / float64(rooms)
@@ -512,4 +523,40 @@ func variantStats(l *lib) []variantRow {
 		}
 	}
 	return out
+}
+
+func orPass(r string) string {
+	if r == "" {
+		return "pass"
+	}
+	return r
+}
+
+// walkPreset walks every file variant of a preset def (warps and border runs, one group needed) and returns the last
+// non-pass reason.
+func walkPreset(l *lib, sum *summary, lv levelRow, p *prestRow, row, suffix string) string {
+	worst := ""
+	for fi, f := range p.Files {
+		if f == "" {
+			continue
+		}
+		c, _, err := l.template(p.Def, fi)
+		res := presetRes{Level: lv.ID, Act: lv.Act, Name: lv.Name + suffix, Def: p.Def, File: fi}
+		if err != nil {
+			res.Reason, res.Detail = "unreadable", err.Error()
+		} else {
+			ts := presetTargets(c)
+			res.Targets = len(ts)
+			res.Reason, res.Detail = classify(c, ts, true)
+			if res.Reason == reasonPocket {
+				res.Reason = reasonBridge
+				res.Row = row
+			}
+		}
+		if res.Reason != "" {
+			worst = res.Reason
+		}
+		sum.Presets = append(sum.Presets, res)
+	}
+	return worst
 }

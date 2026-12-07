@@ -29,6 +29,9 @@ func failingIDs(s *summary) []string {
 		out = append(out, fmt.Sprintf("tmpl:%s:%s", t.ID, t.Reason))
 	}
 	for _, p := range s.Pairs {
+		if p.Reason == reasonDoor {
+			continue // door-needed pairs follow from their templates' doors; counted in the tables
+		}
 		out = append(out, fmt.Sprintf("pair:%s:%s", p.ID, p.Reason))
 	}
 	sort.Strings(out)
@@ -295,9 +298,13 @@ func markdown(s *summary) string {
 	for _, v := range s.Variants {
 		w("| %d | %d | %d | %d | %d | %d |\n", v.Act, v.Templates, v.KeysUsed, v.KeysVariants, v.KeysDiffer, v.TemplatesDiff)
 	}
-	w("\n## Outdoor levels (DrlgType 3): library and sampling\n\n| level | act | name | seeds | preset defs seen | rooms per seed | plain-room share |\n|---|---|---|---|---|---|---|\n")
+	w("\n## Outdoor levels (DrlgType 3): library and sampling\n\nLibrary per act (LvlPrest defs flagged Outdoors, no LevelId):\n\n| act | outdoor defs | DS1 files |\n|---|---|---|\n")
+	for _, o := range s.OutLib {
+		w("| %d | %d | %d |\n", o.Act, o.Defs, o.Files)
+	}
+	w("\nSampled levels (drlg-dump, 8x8 rooms: plain = random fill, preset = a template piece):\n\n| level | act | name | seeds | rooms per seed | preset rooms per seed | plain-room share |\n|---|---|---|---|---|---|---|\n")
 	for _, o := range s.Outdoor {
-		w("| %d | %d | %s | %d | %d | %.1f | %.0f %% |\n", o.Level, o.Act, o.Name, o.Seeds, o.PresetDefs, o.RoomsPerSeed, 100*o.PlainShare)
+		w("| %d | %d | %s | %d | %.1f | %.1f | %.0f %% |\n", o.Level, o.Act, o.Name, o.Seeds, o.RoomsPerSeed, o.PresetRooms, 100*o.PlainShare)
 	}
 	w("\n## Transition rows against template evidence\n\n")
 	cls := map[string]int{}
