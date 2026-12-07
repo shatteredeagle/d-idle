@@ -206,7 +206,6 @@
 | fid-teleport | deferred | - | `docs/probes/fid/fid-teleport.md` | - |
 | fid-lab-rebase | deferred | - | `docs/probes/fid/fid-lab-rebase.md` | - |
 | fid-quest-den-raven | deferred | - | `docs/probes/fid/fid-quest-den-raven.md` | - |
-| itemsvc | proposed | - | `internal/d2dctl/item_service.go`<br>`internal/d2dctl/item_service_test.go`<br>`internal/input/itemservice.go`<br>`internal/input/itemservice_test.go`<br>`internal/d2dinput/itemservice.go`<br>`internal/d2dinput/itemservice_test.go` | `fork-branch:didle/item-verbs` |
 | epic-act1 | proposed | - | `docs/epics/epic-act1.md` | - |
 | epic-act2 | proposed | - | `docs/epics/epic-act2.md` | - |
 | epic-act3 | proposed | - | `docs/epics/epic-act3.md` | - |
