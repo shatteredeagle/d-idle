@@ -1,11 +1,11 @@
 ---
 id: TASK-4860
 title: 'parkedhead: earned campaign tapper stops a parked head so Andariel can start'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T23:00:00Z'
-updated_date: '2026-12-06T23:00:00Z'
+updated_date: '2026-12-07T03:21:00Z'
 labels:
   - bot
   - bug
