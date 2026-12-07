@@ -444,6 +444,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `design/`
 
+- [imbue-socket-ui-2026-12-07.md](design/imbue-socket-ui-2026-12-07.md): Player chooses the imbue and socket item in the UI (2026-12-07) (status: design (card TASK-8901), docs only. Nothing is built. Cards in section 8. Owner addition 2026-12-07...)
 - [input-cast-verbs.md](design/input-cast-verbs.md): Input: cast verbs (cast-unit, cast-point, cast-hold) (status: bot side built offline (TASK-726, card dlv-cast-verbs, 2026-11-27), dark behind `input.planner` (0). Fork...)
 - [input-i3.md](design/input-i3.md): Input layer I3: town portal by verb; stat and skill points by verb (status: bot side built offline (TASK-986, card inputl3, 2026-11-27), dark behind `input.planner` (0). Town portal...)
 - [input-i4.md](design/input-i4.md): Input layer I4: fork verbs buy, sell, repair, take-waypoint, menu-choose (status: client side built offline (TASK-988, card inputl4, 2026-11-27), dark behind `input.planner` (0). The fork...)
@@ -1606,6 +1607,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [viewer-brightness-2026-11-17.md](probes/viewer-brightness-2026-11-17.md): Probe: why the watch viewer looks "a bit too bright" (card brightness, 2026-11-17)
 - [viewer-fps-2026-11-15.md](probes/viewer-fps-2026-11-15.md): Viewer game picture, fps report (2026-11-15)
 - [waits-audit.md](probes/waits-audit.md): Waits audit: wall-clock waits for the game (card waits-audit) (status: current. Offline audit of every wait in the bot, the d2d wiring and the d2d backends; fixes in the same...)
+- [wallclock-vs-gameclock-2026-12-07.md](probes/wallclock-vs-gameclock-2026-12-07.md): Wall clock versus game clock in the bot's decision cadence (2026-12-07) (status: current (card gameclock, TASK-8417). Offline audit and fix, NOT verified live or in the arena; the...)
 - [warp-sandbox-2026-11-12.md](probes/warp-sandbox-2026-11-12.md): Warp-arrival fix on the play sandbox (devp4), 2026-11-12
 - [warpclick-2026-11-14.md](probes/warpclick-2026-11-14.md): Warps on the rebased d2d need a Select-box click (TASK-412, 2026-11-14) (status: result record. Tags: V = run and seen on the worker host (headless throwaway heroes, seed 7 unless said);...)
 - [warptrigger-2026-11-22.md](probes/warptrigger-2026-11-22.md): warptrigger: the trigger areas of warps, read from the engine (card warptrigger, 2026-11-22) (status: current. Card `warptrigger` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
