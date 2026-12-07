@@ -8,27 +8,27 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 
 | Knob | Status | Since | Review by | Enable criteria |
 |---|---|---|---|---|
-| quests.stepExec | enabled | 2026-11-26 | 2026-12-03 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
 | bot.savePointCapMin | by_design | 2026-12-03 | 2026-12-06 | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
 | bot.savePointInPlace | by_design | 2026-12-03 | 2026-12-06 | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
 | bot.savePointRiskPct | by_design | 2026-12-03 | 2026-12-06 | Same arm as bot.savePointCapMin. |
 | respec.driver | by_design | 2026-12-04 | 2026-12-07 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
 | combat.antidoteNormal | dark | 2026-12-05 | 2026-12-08 | a Normal soak where poison damage taken from non-boss monsters (Fallen, spiders, Dark Ones) is a measured loss and the drink lowers it with no potion shortage |
 | merc.earlyHireLevel | dark | 2026-12-05 | 2026-12-08 | Pace table clvl 8 to 15 with the early hire: game minutes, deaths and gold per hour no worse than today; proposed on value 8 (Koolo) |
-| bot.arbiterControl | enabled | 2026-11-26 | 2026-12-09 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
-| bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-09 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
-| bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-09 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
 | bot.corpseSpiralRun | dark | 2026-12-06 | 2026-12-09 | a fresh earned soak with the knob on where gear-first corpse runs after a spiral end with 'corpse attempt ... retrieved true' and add no second death at the same spot (bot.corpseSpotTries holds) |
-| combat.missileDodge | enabled | 2026-10-30 | 2026-12-09 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
-| combat.standOK | enabled | 2026-11-01 | 2026-12-09 | Live drill with a standing Fallen |
 | items.ladderRunewords | by_design | 2026-11-20 | 2026-12-09 | Owner go (ladder context) |
 | ladder.enabled | by_design | 2026-11-05 | 2026-12-09 | None: permanent mode switch |
 | resource.gearDecisions | by_design | 2026-11-10 | 2026-12-09 | Owner go only; stays 0 by design |
 | resource.pointsDecisions | by_design | 2026-11-19 | 2026-12-09 | Owner go only (product decision, not a defect); stays 0 by design |
 | town.identifyTome | by_design | 2026-11-15 | 2026-12-09 | None: permanent player option |
-| town.plan | enabled | 2026-11-20 | 2026-12-09 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
-| items.advisor | enabled | 2026-11-27 | 2026-12-11 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
-| loot.rulesEngine | enabled | 2026-11-14 | 2026-12-12 | stage 2: tidy stash/drop decisions replay differential then a 2 h flip window |
+| items.advisor | enabled | 2026-11-27 | 2026-12-14 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
+| quests.stepExec | enabled | 2026-11-26 | 2026-12-14 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
+| town.plan | enabled | 2026-11-20 | 2026-12-14 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
+| bot.arbiterControl | enabled | 2026-11-26 | 2026-12-17 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
+| bot.arbiterFamilies | enabled | 2026-11-26 | 2026-12-17 | Accelerated soak green plus a 45 min live watch on one sandbox with automatic revert on a hard breach (docs/process/dark-launch.md, bundle flip) |
+| bot.checkpointEnable | enabled | 2026-11-25 | 2026-12-17 | Live drill green (portal cast healthy, retreat at low life, return after death); scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach |
+| combat.missileDodge | enabled | 2026-10-30 | 2026-12-17 | Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail |
+| combat.standOK | enabled | 2026-11-01 | 2026-12-17 | Live drill with a standing Fallen |
+| loot.rulesEngine | enabled | 2026-11-14 | 2026-12-19 | stage 2: tidy stash/drop decisions replay differential then a 2 h flip window |
 | boss.retreat | by_design | 2026-12-03 | 2026-12-31 | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 
 ## Milestones
@@ -37,17 +37,17 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 450 | 131 | 14 | 2 | 191 | 0 | 112 | 29% | 2026-12-07 | 229 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 456 | 140 | 7 | 2 | 198 | 0 | 109 | 31% | 2026-12-07 | 229 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
-| m-24 Research and reviews | 68 | 61 | 0 | 0 | 4 | 0 | 2 | 90% | 2026-12-07 | 5 | TASK-1512 didlestatus, TASK-8902 imbuesock |
-| m-8 Fork and upstream sync | 17 | 15 | 1 | 0 | 1 | 0 | 0 | 88% | 2026-12-06 | 0 | TASK-4610 forkrebasefix |
-| m-10 Backlog and merge tooling | 31 | 25 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-06 | 0 | TASK-2463 cardfixdup |
+| m-24 Research and reviews | 68 | 62 | 0 | 0 | 4 | 0 | 1 | 91% | 2026-12-07 | 5 | TASK-1512 didlestatus |
+| m-8 Fork and upstream sync | 17 | 16 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-06 | 0 | - |
+| m-10 Backlog and merge tooling | 31 | 26 | 0 | 0 | 5 | 0 | 0 | 84% | 2026-12-06 | 0 | - |
 | m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 116 | 107 | 1 | 0 | 4 | 0 | 3 | 92% | 2026-12-05 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
-| m-19 Watch screen and UI | 120 | 118 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-05 | 0 | TASK-2330 viewerfps2mac |
-| m-21 Bot core and arbiter | 147 | 125 | 3 | 0 | 9 | 0 | 7 | 85% | 2026-12-05 | 24 | TASK-2291 stalls, TASK-2024 antidotestack, TASK-2026 awaydensity |
-| m-23 Lab ops and tooling | 20 | 17 | 1 | 0 | 0 | 0 | 2 | 85% | 2026-12-05 | 4 | TASK-1812 wintestsci, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-19 Watch screen and UI | 120 | 119 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-05 | 0 | - |
+| m-21 Bot core and arbiter | 147 | 126 | 2 | 0 | 9 | 0 | 7 | 86% | 2026-12-05 | 24 | TASK-2024 antidotestack, TASK-2026 awaydensity, TASK-973 arbmig |
+| m-23 Lab ops and tooling | 20 | 18 | 0 | 0 | 0 | 0 | 2 | 90% | 2026-12-05 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
 | m-17 Combat (legacy) | 88 | 75 | 0 | 0 | 0 | 0 | 12 | 85% | 2026-12-04 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |

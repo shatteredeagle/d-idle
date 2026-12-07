@@ -6,7 +6,7 @@ const { Ev, makeDoc, page } = require('./nav_dom.cjs');
 Object.defineProperty(globalThis, 'CustomEvent', { value: Ev, configurable: true, writable: true });
 const dir = process.argv[2];
 const cfg = JSON.parse(fs.readFileSync(path.join(dir, 'nav.json'), 'utf8'));
-const { pickCurrent, createNav, subtabs } = require(path.join(dir, 'nav.cjs'));
+const { pickCurrent, createNav, subtabs, createHeader, heroLine, stateWords } = require(path.join(dir, 'nav.cjs'));
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 const want = ['Live', 'Gear', 'Skills', 'Vault', 'More'];
@@ -117,4 +117,40 @@ for (const [p, q, sub] of [['/watch/skills', '', 'tree'], ['/watch/points', '', 
   ok(doc.body.dataset.subtab === sub, 'body[data-subtab] is ' + sub);
 }
 ok(subtabs({ doc: makeDoc(), cfg }, pickCurrent(cfg, '/watch/vault', '')) === null, 'no sub-tabs on the Vault');
+
+// 6. the shared header (card uihdr): title, who, plan chip, state in plain words, the nav host; the old h1 is adopted, not duplicated
+{
+  const doc = makeDoc();
+  const old = doc.createElement('h1'); old.textContent = 'd.idle';
+  const h = createHeader({ doc, adopt: old, title: 'Skills' });
+  const all = h.el.all();
+  ok(h.el.tag === 'header' && h.el.className === 'd-hdr', 'the header is a <header class="d-hdr">');
+  ok(all.filter((n) => n.tag === 'h1').length === 1 && h.title === old && old.textContent === 'Skills', 'the band page h1 moves in and takes the page title');
+  const plain = createHeader({ doc, adopt: null, title: 'Vault' });
+  ok(plain.el.all().every((n) => n.tag !== 'h1') && plain.title.textContent === 'Vault', 'a page that owns its h1 gets a plain title');
+  ok('navHost' in h.host.dataset, 'the nav host is in the header');
+  const st = all.find((n) => n.attrs && n.attrs.role === 'status');
+  ok(st && st.attrs['aria-live'] === 'polite', 'the state is a polite status');
+  ok(all.some((n) => n.tag === 'a' && n.href === '#main'), 'a skip link');
+  const who = all.find((n) => n.className === 'd-hdr-who');
+  ok(who.hidden, 'no hero: the who row is hidden');
+  h.setHero({ known: true, name: 'Zed', class: 'sor', level: 12, state: 'progress', stateLabel: 'fighting', plan: { name: 'Lightning Sorc', style: 'fights from range' } });
+  const txt = (c) => all.find((n) => n.className === c).textContent;
+  ok(!who.hidden && txt('d-hdr-hero') === 'Zed' && txt('d-hdr-class') === 'Sorceress, level 12', 'name, class and level');
+  ok(txt('d-hdr-plan') === 'Lightning Sorc: fights from range', 'plan chip: name and one line of play style');
+  ok(txt('d-hdr-word') === 'Playing' && all.find((n) => n.className === 'd-hdr-dot').dataset.level === 'ok', 'state in plain words with its level');
+  ok(st.attrs['aria-label'] === 'State: Playing', 'the state has a spoken label');
+  h.setHero({ known: true, name: 'Zed', class: 'sor', level: 12, state: 'death' });
+  ok(all.find((n) => n.className === 'd-hdr-plan').hidden && txt('d-hdr-word') === 'Died, getting back up' && all.find((n) => n.className === 'd-hdr-dot').dataset.level === 'bad', 'no plan: no chip; death is bad');
+  h.setHero(null);
+  ok(txt('d-hdr-word') === 'Cannot reach the game' && who.hidden, 'unreachable says so in words');
+  ok(stateWords({ state: 'odd', stateLabel: 'custom words' }).word === 'custom words', 'an unknown state shows the server label');
+  ok(heroLine({ known: false }).who === '', 'an unknown hero shows nothing');
+  // createNav with the header: the nav goes into the header host on a wide window
+  const m = makeDoc(); const hh = createHeader({ doc: m, adopt: null, title: 'Gear' }); m.body.appendChild(hh.el);
+  const env = { doc: m, cfg, header: hh, loc: { pathname: '/watch/inventory', search: '' }, narrow: () => false, width: () => 1200, store: { get: () => null, set() {} }, later: (f) => f(), onNarrow() {}, onResize() {} };
+  const n = createNav(env); n.mount();
+  ok(hh.host.children[0] === n.nav, 'wide: the nav is the first thing in the header host');
+}
+
 console.log(JSON.stringify({ fails }));

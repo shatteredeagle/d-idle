@@ -1,10 +1,11 @@
 ---
 id: TASK-2462
 title: 'uiwire: UI inspiration wireframe from Kolbot and SoloLeveling'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T05:24:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - docs
   - research
@@ -21,6 +22,7 @@ owns:
   - "docs/design/ui-inspiration-wireframe-2026-12-06.html"
 exclusive: []
 contracts: []
+evidence: "merged to origin/main in a86fd9dc0 (agent/uiwire); docs/design/ui-inspiration-wireframe-2026-12-06.html"
 ---
 
 ## Description

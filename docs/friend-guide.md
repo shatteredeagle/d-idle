@@ -50,7 +50,7 @@ Open the watch page (`./didle status` prints the address). A welcome card explai
 | `./didle update` | asks the update source for a signed release; shows the version; applies it after you type `y` |
 | `./didle report` | writes `didle-report-<time>.tar.gz` (logs, container state, update state; tokens, your home path and the game path replaced) to send back when something breaks |
 
-Update with the hero standing in town: the bot is stopped to swap the release, and an update while the hero fights has not been tested. An update is only installed when its signature matches the key built into the image; a failed start rolls back to the previous release automatically. Your hero and token are never part of a release. The only network call the bot makes is the update check to the source set in `.env` (`D2BOT_UPDATE_FEED`); `D2BOT_UPDATE_CHECK=off` in `.env` (then `./didle stop && ./didle start`) switches it off.
+Update with the hero standing in town: the bot is stopped to swap the release, and an update while the hero fights has not been tested. An update is only installed when its signature matches the key built into the image; a failed start rolls back to the previous release automatically. Your hero and token are never part of a release. No update feed is currently running (retired 2026-12-07; a new update path is planned), so there is nothing to update from for now. The only network call the bot makes is the update check; `D2BOT_UPDATE_CHECK=off` in `.env` (then `./didle stop && ./didle start`) switches it off.
 
 ## Sending a support bundle
 
@@ -94,6 +94,6 @@ What it is and is not (honest limits, from `docs/capabilities.md`):
 - Not yet run live or only partly: the all-mana belt plan, the Farm gold button, the minimap on a real level, phone alerts (none).
 - Not tested: updating while the hero is fighting (update in town), Windows and macOS (Linux only).
 
-How to update: `./didle update` asks the update source (the address in `UPDATE_FEED`) for a signed release, shows the version and applies it after you type `y`. Only a release signed by the beta key built into the image is accepted; a bad start rolls back by itself; your hero and token are untouched.
+How to update: no update feed is currently running (retired 2026-12-07) and a new update path is planned, so for now keep release 0.1.3. When an update source exists, `./didle update` asks it for a signed release, shows the version and applies it after you type `y`. Only a release signed by the beta key built into the image is accepted; a bad start rolls back by itself; your hero and token are untouched.
 
 How to report: `./didle report` writes `didle-report-<time>.tar.gz` (logs and state with tokens and paths removed). Send it to the person who gave you the pack, with one line on what you saw (time, what the hero was doing, a screenshot of the page without any game art if you can).

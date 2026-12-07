@@ -1,11 +1,11 @@
 ---
 id: TASK-11742
 title: 'navtemplate2: presets 120/121 pockets explained, Act 3 renderer agreement'
-status: In Progress
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-07T21:30:00Z'
-updated_date: '2026-12-07T21:30:00Z'
+updated_date: '2026-12-07T22:21:00Z'
 labels:
   - bot
   - bug
