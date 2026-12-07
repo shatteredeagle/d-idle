@@ -98,7 +98,8 @@ const (
 	EvAreaChange EventType = "area_change"
 	EvPotion     EventType = "potion"
 	EvError      EventType = "error"
-	EvQuest      EventType = "quest" // a quest changed stage; Quest, Stage, Done, Diff say which
+	EvRewardPaid EventType = "reward_paid" // a quest reward the player was to claim was paid in passing (town service); Quest, Message = NPC name
+	EvQuest      EventType = "quest"       // a quest changed stage; Quest, Stage, Done, Diff say which
 
 	// Emitted by the manager itself.
 	EvGoalAdded     EventType = "goal_added"
