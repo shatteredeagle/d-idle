@@ -1,0 +1,627 @@
+package nav
+
+import (
+	"bufio"
+	"compress/gzip"
+	"context"
+	"encoding/json"
+	"fmt"
+	"math"
+	"os"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+	"sync"
+
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2map"
+	"d2lod-bot/internal/input"
+)
+
+// The recorded-world harness (card navexec, offline proof 1): a sim built from the `navinfer collect` raw dumps (one dir per
+// seed: truth.json with every level's frame in tiles, L<n>.json.gz with the bot's own view of the level, L<n>-grid-up.txt.gz
+// the engine's whole grid after `debug rooms up`). The levels are placed in one frame (tile origin x 5), the door objects of
+// the record stand in the snapshot, a used door opens a 5x5 box around it (U: the real footprint is not recorded; the same
+// rule as `navledger walk`), a used barrel a 3x3 box (U), and a click into a tile exit's trigger area takes the warp once the
+// hero stands within warpReach of it (U: the engine's own rule is the Reach list; close enough for "does the executor get
+// there"). Every level is fully known and every neighbour linked, so the unproven-strip and pending machinery of a live
+// d2dworld is NOT exercised (U).
+
+type corpusFrame struct {
+	ID         int
+	W, H       int
+	OX, OY     int
+	HX, HY     float64
+	gridLoaded bool
+}
+
+type corpusObj struct {
+	Class int
+	Name  string
+	Kind  string
+	X, Y  float64
+}
+
+type corpusRec struct {
+	Level   int
+	Err     string
+	UpLevel int
+	Bot     struct {
+		Exits    []d2map.Exit
+		Presets  []d2map.Preset
+		Adjacent []d2map.Adjacent
+		Unproven []d2map.Adjacent
+		Pending  int
+	}
+	DoorsPost []corpusObj
+}
+
+// corpusSeed is one seed dir; levels load lazily and are cached.
+type corpusSeed struct {
+	dir    string
+	name   string
+	frames map[int]corpusFrame
+	mu     sync.Mutex
+	recs   map[int]*corpusRec
+	rows   map[int][]string
+}
+
+func loadCorpusSeed(dir string) (*corpusSeed, error) {
+	b, err := os.ReadFile(filepath.Join(dir, "truth.json"))
+	if err != nil {
+		return nil, err
+	}
+	raw := map[string]corpusFrame{}
+	if err := json.Unmarshal(b, &raw); err != nil {
+		return nil, err
+	}
+	s := &corpusSeed{dir: dir, name: filepath.Base(dir), frames: map[int]corpusFrame{}, recs: map[int]*corpusRec{}, rows: map[int][]string{}}
+	for k, f := range raw {
+		id, err := strconv.Atoi(k)
+		if err == nil {
+			s.frames[id] = f
+		}
+	}
+	return s, nil
+}
+
+func corpusSeeds(root string) []*corpusSeed {
+	dirs, _ := filepath.Glob(filepath.Join(root, "*", "truth.json"))
+	sort.Strings(dirs)
+	var out []*corpusSeed
+	for _, d := range dirs {
+		if s, err := loadCorpusSeed(filepath.Dir(d)); err == nil {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+func (s *corpusSeed) rec(level int) *corpusRec {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if r, ok := s.recs[level]; ok {
+		return r
+	}
+	var r *corpusRec
+	if f, err := os.Open(filepath.Join(s.dir, fmt.Sprintf("L%d.json.gz", level))); err == nil {
+		if zr, err := gzip.NewReader(f); err == nil {
+			var rr corpusRec
+			if json.NewDecoder(zr).Decode(&rr) == nil && rr.Err == "" {
+				r = &rr
+			}
+		}
+		f.Close()
+	}
+	s.recs[level] = r
+	return r
+}
+
+func (s *corpusSeed) grid(level int) []string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if r, ok := s.rows[level]; ok {
+		return r
+	}
+	var out []string
+	if f, err := os.Open(filepath.Join(s.dir, fmt.Sprintf("L%d-grid-up.txt.gz", level))); err == nil {
+		if zr, err := gzip.NewReader(f); err == nil {
+			sc := bufio.NewScanner(zr)
+			sc.Buffer(nil, 1<<22)
+			for sc.Scan() {
+				if l := sc.Text(); l != "" && l != "ok" && strings.Trim(l, ".#") == "" {
+					out = append(out, l)
+				}
+			}
+		}
+		f.Close()
+	}
+	s.rows[level] = out
+	return out
+}
+
+// rect is the level's rectangle in the shared subtile frame.
+func (s *corpusSeed) rect(level int) (d2map.Rect, bool) {
+	f, ok := s.frames[level]
+	if !ok || f.W == 0 {
+		return d2map.Rect{}, false
+	}
+	return d2map.Rect{X: f.OX * 5, Y: f.OY * 5, W: f.W * 5, H: f.H * 5}, true
+}
+
+func (s *corpusSeed) origin(level int) input.Point {
+	r, _ := s.rect(level)
+	return input.Point{X: r.X, Y: r.Y}
+}
+
+// corpusWorld is one built sim for a crossing from -> to with the levels it needs.
+type corpusWorld struct {
+	s      *sim
+	from   int
+	levels map[int]*simLevel
+	exits  map[int][]d2map.Exit // per level, shared frame
+	warps  []corpusWarp
+	doors  map[uint32]d2map.Rect
+	objs   map[int][]d2Obj // per level: the snapshot lists the objects of the hero's own level only
+}
+
+type d2Obj struct{ Unit d2.Unit }
+
+// setObjects puts the objects of the hero's level (still standing) into the snapshot: a door of the neighbour is in its
+// own level's object list and cannot be operated from here (docs/probes/doors-verb-2026-12-04.md).
+func (w *corpusWorld) setObjects() {
+	cur := w.s.cur().no
+	w.s.objects = w.s.objects[:0]
+	for _, o := range w.objs[cur] {
+		if _, standing := w.doors[o.Unit.ID]; standing {
+			w.s.objects = append(w.s.objects, o.Unit)
+		}
+	}
+}
+
+type corpusWarp struct {
+	exit  d2map.Exit
+	level int
+}
+
+// warpReach is how near (subtiles) the hero must stand to a tile exit whose trigger area was clicked for the warp to fire.
+const warpReach = 6.0
+
+func offsetExit(e d2map.Exit, o input.Point) d2map.Exit {
+	e.Pos = d2map.Point{X: e.Pos.X + o.X, Y: e.Pos.Y + o.Y}
+	e.Click = d2map.Point{X: e.Click.X + o.X, Y: e.Click.Y + o.Y}
+	e.HasExact = false
+	if e.Trigger != nil {
+		t := &d2map.Trigger{Truncated: e.Trigger.Truncated}
+		for _, r := range e.Trigger.Click {
+			t.Click = append(t.Click, d2map.TriggerRun{Y: r.Y + o.Y, X0: r.X0 + o.X, X1: r.X1 + o.X})
+		}
+		for _, r := range e.Trigger.Reach {
+			t.Reach = append(t.Reach, d2map.TriggerRun{Y: r.Y + o.Y, X0: r.X0 + o.X, X1: r.X1 + o.X})
+		}
+		e.Trigger = t
+	}
+	return e
+}
+
+// actOfLevel is the act of a level id (levels.txt ranges).
+func actOfLevel(l int) int {
+	switch {
+	case l <= 39:
+		return 1
+	case l <= 74:
+		return 2
+	case l <= 102:
+		return 3
+	case l <= 108:
+		return 4
+	}
+	return 5
+}
+
+// buildWorld lays out from, its walk neighbours of the same act and the destinations of its tile exits. It reports false
+// when the from level has no record or grid, or a destination overlaps it in the shared frame.
+func (s *corpusSeed) buildWorld(from int) (*corpusWorld, bool) {
+	fr := s.rec(from)
+	frect, ok := s.rect(from)
+	if fr == nil || !ok || len(s.grid(from)) != frect.H {
+		return nil, false
+	}
+	include := []int{from}
+	seen := map[int]bool{from: true}
+	for id := range s.frames {
+		if seen[id] || actOfLevel(id) != actOfLevel(from) {
+			continue
+		}
+		r, ok := s.rect(id)
+		if !ok || contact(frect, r).Empty() || len(s.grid(id)) != r.H {
+			continue
+		}
+		include, seen[id] = append(include, id), true
+	}
+	for _, e := range fr.Bot.Exits {
+		if seen[e.Dest] {
+			continue
+		}
+		r, ok := s.rect(e.Dest)
+		if !ok || len(s.grid(e.Dest)) != r.H {
+			continue
+		}
+		if overlaps(r, frect) {
+			return nil, false
+		}
+		include, seen[e.Dest] = append(include, e.Dest), true
+	}
+	sort.Ints(include[1:])
+	truth := d2map.NewGrid()
+	w := &corpusWorld{from: from, levels: map[int]*simLevel{}, exits: map[int][]d2map.Exit{}, doors: map[uint32]d2map.Rect{}}
+	var lvls []*simLevel
+	for _, id := range include {
+		r, _ := s.rect(id)
+		cells := make([]uint16, r.W*r.H)
+		for y, row := range s.grid(id) {
+			for x := 0; x < r.W && x < len(row); x++ {
+				if row[x] != '.' {
+					cells[y*r.W+x] = d2map.BlockWalk
+				}
+			}
+			for x := len(row); x < r.W; x++ {
+				cells[y*r.W+x] = d2map.BlockWalk
+			}
+		}
+		truth.SetBlock(r, cells)
+		l := &simLevel{no: id, rect: r}
+		lvls = append(lvls, l)
+		w.levels[id] = l
+	}
+	start := input.Point{X: frect.X + frect.W/2, Y: frect.Y + frect.H/2}
+	sm := newSim(truth, start, lvls...)
+	b := truth.Bounds()
+	sm.reveal = max(b.W, b.H) + 80
+	sm.px, sm.py = float64(b.X+b.W/2), float64(b.Y+b.H/2)
+	sm.revealRooms()
+	sm.reveal = 0
+	var uid uint32 = 1000
+	objs := map[int][]d2Obj{}
+	for _, id := range include {
+		rec := s.rec(id)
+		if rec == nil {
+			continue
+		}
+		o := s.origin(id)
+		l := w.levels[id]
+		for _, p := range rec.Bot.Presets {
+			p.Pos = d2map.Point{X: p.Pos.X + o.X, Y: p.Pos.Y + o.Y}
+			l.lm.Presets = append(l.lm.Presets, p)
+		}
+		for _, e := range rec.Bot.Exits {
+			ge := offsetExit(e, o)
+			w.exits[id] = append(w.exits[id], ge)
+		}
+		l.lm.Exits = w.exits[id]
+		// the bot's own view at arrival: the proven contacts, the unproven strips and the pending count; a neighbour in neither
+		// list keeps the sim's whole-edge contact (d2dworld links it later)
+		off := func(a d2map.Adjacent) d2map.Adjacent {
+			a.Rect.X, a.Rect.Y = a.Rect.X+o.X, a.Rect.Y+o.Y
+			a.Contact.X, a.Contact.Y = a.Contact.X+o.X, a.Contact.Y+o.Y
+			return a
+		}
+		listed := map[int]bool{}
+		var adj, unp []d2map.Adjacent
+		for _, a := range rec.Bot.Adjacent {
+			if w.levels[a.LevelNo] != nil {
+				adj, listed[a.LevelNo] = append(adj, off(a)), true
+			}
+		}
+		for _, a := range rec.Bot.Unproven {
+			if w.levels[a.LevelNo] != nil {
+				unp, listed[a.LevelNo] = append(unp, off(a)), true
+			}
+		}
+		for _, a := range l.lm.Adjacent {
+			if !listed[a.LevelNo] {
+				adj = append(adj, a)
+			}
+		}
+		l.lm.Adjacent, l.lm.Unproven = adj, unp
+		if len(unp) > 0 {
+			l.lm.Pending = rec.Bot.Pending
+		}
+		for _, d := range rec.DoorsPost {
+			x, y := o.X+int(5*d.X), o.Y+int(5*d.Y)
+			switch {
+			case d.Kind == "door":
+				uid++
+				objs[id] = append(objs[id], d2Obj{d2Unit(uid, d.Class, x, y)})
+				w.doors[uid] = d2map.Rect{X: x - 2, Y: y - 2, W: 5, H: 5}
+			case strings.Contains(strings.ToLower(d.Name), "barrel"):
+				uid++
+				objs[id] = append(objs[id], d2Obj{d2Unit(uid, d.Class, x, y)})
+				w.doors[uid] = d2map.Rect{X: x - 1, Y: y - 1, W: 3, H: 3}
+			}
+		}
+	}
+	// What d2dworld reports for a linked neighbour whose cells across every abutting edge read closed (ClosedAcross), and
+	// FarSideDoor when the neighbour owns a door within 3 subtiles of the shared edge (the engine's "debug doors").
+	for _, l := range lvls {
+		for _, a := range l.lm.Adjacent {
+			nb := w.levels[a.LevelNo]
+			if nb == nil {
+				continue
+			}
+			open := false
+			for _, c := range l.lm.BorderCells(a.LevelNo) {
+				for _, dd := range [][2]int{{0, 1}, {0, -1}, {1, 0}, {-1, 0}} {
+					if x, y := c.X+dd[0], c.Y+dd[1]; nb.rect.Contains(x, y) && truth.Walkable(x, y) {
+						open = true
+					}
+				}
+			}
+			if open {
+				continue
+			}
+			if l.lm.ClosedAcross == nil {
+				l.lm.ClosedAcross, l.lm.FarSideDoor = map[int]bool{}, map[int]bool{}
+			}
+			l.lm.ClosedAcross[a.LevelNo] = true
+			for _, o := range objs[a.LevelNo] {
+				if u := o.Unit; nb.rect.Contains(u.X, u.Y) && strings.EqualFold(objName(s, a.LevelNo, u.Class), "door") && rectDist(a.Contact, u.X, u.Y) <= 3 {
+					l.lm.FarSideDoor[a.LevelNo] = true
+				}
+			}
+		}
+	}
+	for id, es := range w.exits {
+		for _, e := range es {
+			w.warps = append(w.warps, corpusWarp{exit: e, level: id})
+		}
+	}
+	w.s = sm
+	var pendingWarp *corpusWarp
+	sm.onInteract = func(sm *sim, t input.Target) error {
+		if t.ID == 0 { // a click on the object's position: the standing object of this level there
+			for _, o := range w.objs[sm.cur().no] {
+				if _, ok := w.doors[o.Unit.ID]; ok && dist(input.Point{X: o.Unit.X, Y: o.Unit.Y}, t.Pos) <= 2 {
+					t.ID = o.Unit.ID
+				}
+			}
+		}
+		if !w.ownsObject(sm.cur().no, t.ID) {
+			return nil
+		}
+		box, ok := w.doors[t.ID]
+		if !ok || dist(sm.pos(), input.Point{X: box.X + box.W/2, Y: box.Y + box.H/2}) > doorUseReach+2 {
+			return nil
+		}
+		openDoor(sm, box)
+		delete(w.doors, t.ID)
+		return nil
+	}
+	sm.onClickWorld = func(sm *sim, p input.Point) {
+		cur := sm.cur().no
+		pendingWarp = nil
+		for i := range w.warps {
+			wp := &w.warps[i]
+			if wp.level != cur {
+				continue
+			}
+			hit := dist(p, input.Point{X: wp.exit.Pos.X, Y: wp.exit.Pos.Y}) <= 2
+			if wp.exit.HasClick && dist(p, input.Point{X: wp.exit.Click.X, Y: wp.exit.Click.Y}) <= 2 {
+				hit = true
+			}
+			if wp.exit.Trigger != nil && wp.exit.Trigger.ClickNear(p.X, p.Y, 0) {
+				hit = true
+			}
+			if hit {
+				pendingWarp = wp
+				return
+			}
+		}
+	}
+	w.objs = objs
+	w.setObjects()
+	sm.onStep = func(sm *sim) {
+		w.setObjects()
+		if pendingWarp == nil || sm.cur().no != pendingWarp.level {
+			return
+		}
+		if dist(sm.pos(), input.Point{X: pendingWarp.exit.Pos.X, Y: pendingWarp.exit.Pos.Y}) > warpReach {
+			return
+		}
+		dest := pendingWarp.exit.Dest
+		pendingWarp = nil
+		if p, ok := w.arrivalIn(s, dest, w.from); ok {
+			sm.px, sm.py = float64(p.X)+0.5, float64(p.Y)+0.5
+			sm.target = nil
+		}
+	}
+	return w, true
+}
+
+func overlaps(a, b d2map.Rect) bool {
+	return a.X < b.Right() && b.X < a.Right() && a.Y < b.Bottom() && b.Y < a.Bottom()
+}
+
+func (w *corpusWorld) ownsObject(level int, id uint32) bool {
+	for _, o := range w.objs[level] {
+		if o.Unit.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+func objName(s *corpusSeed, level, class int) string {
+	if r := s.rec(level); r != nil {
+		for _, d := range r.DoorsPost {
+			if d.Class == class {
+				return d.Kind
+			}
+		}
+	}
+	return ""
+}
+
+func rectDist(r d2map.Rect, x, y int) float64 {
+	dx := math.Max(0, math.Max(float64(r.X-x), float64(x-(r.Right()-1))))
+	dy := math.Max(0, math.Max(float64(r.Y-y), float64(y-(r.Bottom()-1))))
+	return math.Hypot(dx, dy)
+}
+
+// arrivalIn is where a warp into dest from level puts the hero: the open cell nearest to dest's exit back to level, else
+// the recorded arrival cell of dest.
+func (w *corpusWorld) arrivalIn(s *corpusSeed, dest, from int) (input.Point, bool) {
+	l := w.levels[dest]
+	if l == nil {
+		return input.Point{}, false
+	}
+	o := s.origin(dest)
+	if rec := s.rec(dest); rec != nil {
+		for _, e := range rec.Bot.Exits {
+			if e.Dest == from {
+				if p, ok := nearestOpen(w.s.truth, l.rect, input.Point{X: e.Pos.X + o.X, Y: e.Pos.Y + o.Y}, 25); ok {
+					return p, true
+				}
+			}
+		}
+	}
+	f := s.frames[dest]
+	return nearestOpen(w.s.truth, l.rect, input.Point{X: o.X + int(5*f.HX), Y: o.Y + int(5*f.HY)}, 25)
+}
+
+func nearestOpen(g *d2map.Grid, r d2map.Rect, p input.Point, rad int) (input.Point, bool) {
+	best, bd := input.Point{}, math.MaxFloat64
+	for dy := -rad; dy <= rad; dy++ {
+		for dx := -rad; dx <= rad; dx++ {
+			x, y := p.X+dx, p.Y+dy
+			if !r.Contains(x, y) || !g.Walkable(x, y) {
+				continue
+			}
+			// two open cells around it, or the hero stands on a lone cell of a wall
+			if !g.Walkable(x+1, y) && !g.Walkable(x-1, y) || !g.Walkable(x, y+1) && !g.Walkable(x, y-1) {
+				continue
+			}
+			if d := math.Hypot(float64(dx), float64(dy)); d < bd {
+				best, bd = input.Point{X: x, Y: y}, d
+			}
+		}
+	}
+	return best, bd < math.MaxFloat64
+}
+
+// corpusEntry is a place the hero stands in the from level when the crossing starts.
+type corpusEntry struct {
+	label string
+	at    input.Point
+}
+
+// entries are the gates of from toward every neighbour (where a hero arriving from it stands) and the recorded arrival
+// cell; a gate that cannot be placed on open ground is left out.
+func (w *corpusWorld) entries(s *corpusSeed) []corpusEntry {
+	l := w.levels[w.from]
+	var out []corpusEntry
+	f := s.frames[w.from]
+	o := s.origin(w.from)
+	if p, ok := nearestOpen(w.s.truth, l.rect, input.Point{X: o.X + int(5*f.HX), Y: o.Y + int(5*f.HY)}, 12); ok {
+		out = append(out, corpusEntry{"arrival", p})
+	}
+	for _, e := range w.exits[w.from] {
+		if p, ok := nearestOpen(w.s.truth, l.rect, input.Point{X: e.Pos.X, Y: e.Pos.Y}, 25); ok {
+			out = append(out, corpusEntry{fmt.Sprintf("tile>%d", e.Dest), p})
+		}
+	}
+	byLevel := map[int][]d2map.Point{}
+	for _, a := range l.lm.Adjacent {
+		byLevel[a.LevelNo] = append(byLevel[a.LevelNo], l.lm.BorderCells(a.LevelNo)...)
+	}
+	var nbs []int
+	for no := range byLevel {
+		nbs = append(nbs, no)
+	}
+	sort.Ints(nbs)
+	for _, no := range nbs {
+		cells := byLevel[no]
+		if len(cells) == 0 {
+			continue
+		}
+		var sx, sy int
+		for _, c := range cells {
+			sx, sy = sx+c.X, sy+c.Y
+		}
+		mid := cells[0]
+		bd := math.MaxFloat64
+		for _, c := range cells {
+			if d := math.Hypot(float64(c.X*len(cells)-sx), float64(c.Y*len(cells)-sy)); d < bd {
+				mid, bd = c, d
+			}
+		}
+		// three cells inside the level from the strip, so the hero does not stand on the neighbour's edge
+		in := input.Point{X: mid.X, Y: mid.Y}
+		cx, cy := l.rect.X+l.rect.W/2, l.rect.Y+l.rect.H/2
+		for k := 0; k < 3; k++ {
+			nx, ny := in.X+sign(cx-in.X), in.Y+sign(cy-in.Y)
+			if mid.X == l.rect.X || mid.X == l.rect.Right()-1 {
+				ny = in.Y
+			} else {
+				nx = in.X
+			}
+			if !w.s.truth.Walkable(nx, ny) {
+				break
+			}
+			in = input.Point{X: nx, Y: ny}
+		}
+		out = append(out, corpusEntry{fmt.Sprintf("border>%d", no), in})
+	}
+	return out
+}
+
+func sign(v int) int {
+	switch {
+	case v > 0:
+		return 1
+	case v < 0:
+		return -1
+	}
+	return 0
+}
+
+// corpusResult is one crossing attempt.
+type corpusResult struct {
+	seed      string
+	from, to  int
+	entry     string
+	arrived   bool
+	ended     int
+	err       error
+	gameSecs  float64
+	skipped   bool
+	reasonTag string
+}
+
+// runCrossing starts the hero at e and asks the navigator for the crossing; cross is ExitTo or the executor.
+func (w *corpusWorld) runCrossing(ctx context.Context, to int, e corpusEntry, cross func(context.Context, *Navigator, int) error) corpusResult {
+	sm := w.s
+	sm.px, sm.py = float64(e.at.X)+0.5, float64(e.at.Y)+0.5
+	sm.target = nil
+	n := sm.navigator()
+	n.w = fkSim{sm}
+	isDoor := map[int]bool{}
+	isBarrel := map[int]bool{}
+	for _, os := range w.objs {
+		for _, o := range os {
+			box := w.doors[o.Unit.ID]
+			if box.W == 5 {
+				isDoor[o.Unit.Class] = true
+			} else if box.W == 3 {
+				isBarrel[o.Unit.Class] = true
+			}
+		}
+	}
+	n.doorFn = func(c int) bool { return isDoor[c] }
+	n.breakFn = func(c int) bool { return isBarrel[c] && !isDoor[c] }
+	n.exploreFn = func(context.Context, func() bool, *input.Point) error { return ErrExplored }
+	t0 := sm.Now()
+	err := cross(ctx, n, to)
+	return corpusResult{from: w.from, to: to, entry: e.label, arrived: sm.cur().no == to, ended: sm.cur().no, err: err, gameSecs: sm.Now().Sub(t0).Seconds()}
+}

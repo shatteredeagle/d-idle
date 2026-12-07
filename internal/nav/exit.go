@@ -95,11 +95,11 @@ func farSideShut(lm *d2map.LevelMap, levelNo int, stood time.Duration) bool {
 // exitMaxDoors bounds the doors one ExitTo call opens without counting them as attempts.
 const exitMaxDoors = 24
 
-// ExitTo leaves the current level for the neighbouring level levelNo. Outdoor links are borders: the cells of
+// exitToLegacy is the ExitTo of before the transition executor (knob nav.executor 0). It leaves the current level for the neighbouring level levelNo. Outdoor links are borders: the cells of
 // this level that touch the neighbour (d2map LevelMap.BorderCells; the Rogue Encampment's 15-cell gap to the
 // Blood Moor at x=5960, y=4945..4959 is VERIFIED LIVE by MAP). Tile exits (LevelMap.Exits: caves, stairs) are
 // UNVERIFIED on this client. If no way out is known yet, the level is explored until one shows up.
-func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
+func (n *Navigator) exitToLegacy(ctx context.Context, levelNo int) (err error) {
 	defer func() {
 		if err != nil && (errors.Is(err, ErrNoPath) || errors.Is(err, ErrNoExit)) {
 			n.dumpFailure(levelNo, err)
