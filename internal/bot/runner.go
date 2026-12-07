@@ -148,6 +148,9 @@ type Runner struct {
 	gfArea   int                      // last farm zone logged
 	rep      *repair.Controller       // the player's Repair now request (SetRepairTrip); nil: no repair trips
 
+	// qbChoiceNotify is the push and feed line of a new item choice (questchoice.go); guarded by qbMu.
+	qbChoiceNotify func(questboard.ChoiceEvent)
+
 	wpHook func(areaID int, name string) // SetWaypointHook
 	firsts *decide.Firsts                // SetLadderFirsts
 

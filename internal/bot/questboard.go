@@ -48,6 +48,7 @@ type boardRT struct {
 	// reportAt is the last campaign progress report (boardprogress.go); the loop thread only.
 	reportAt time.Time
 	reqs     chan boardHandInReq
+	jobs     chan boardJob // item reward spends the loop runs (questchoice.go)
 	// handWhy is what holds a queued hand-in tap, in words ("" when none is queued or the loop serves it); guarded by mu.
 	handWhy string
 
@@ -97,7 +98,7 @@ func (r *Runner) NewQuestBoard(b *questboard.Board, st *questboard.Store) *quest
 }
 
 func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero string) *questboard.Exec {
-	rt := &boardRT{r: r, board: b, st: st, hero: hero, reqs: make(chan boardHandInReq, 1), handed: map[string]bool{}, reached: map[string]bool{}, near: map[string]bool{},
+	rt := &boardRT{r: r, board: b, st: st, hero: hero, reqs: make(chan boardHandInReq, 1), jobs: make(chan boardJob, 4), handed: map[string]bool{}, reached: map[string]bool{}, near: map[string]bool{},
 		lastFail: map[string]time.Time{}, doneSince: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
 	rt.exec = questboard.NewExec(b, st, boardEnv{rt}, boardActions{rt}, questboard.Options{
 		Enabled:          r.questBoardOn(),
@@ -108,6 +109,7 @@ func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero s
 		Auto:             r.questAutoOptions(),
 		Resume:           r.questResumeOptions(),
 		RefusalParkAfter: r.questRefusalParkAfter(),
+		OnChoiceWaiting:  r.choiceWaiting,
 		Ledger: func() questboard.Ledger {
 			r.qbMu.Lock()
 			f := r.qbLedger
@@ -906,7 +908,7 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	rt.exec.SetEnabled(true)
 	rt.exec.SetAutoOptions(r.questAutoOptions())
 	r.parkedBoard.Store(false)
-	if r.boardServeHandIn(ctx, snap, c) {
+	if r.boardServeHandIn(ctx, snap, c) || r.boardServeJob(ctx, snap, c) {
 		return true
 	}
 	r.boardAutoTick(rt, snap)

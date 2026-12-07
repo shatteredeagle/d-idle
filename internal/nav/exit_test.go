@@ -244,6 +244,7 @@ func TestExitToEndingInThirdLevelIsNotNoExit(t *testing.T) {
 		}
 	}
 	n := s.navigator()
+	tuningOf(n).Nav.Executor = false // the old ExitTo reports the third level; the executor replans (TestCrossReplansFromTheLevelItEndedOn)
 	err := n.ExitTo(ctxT(t), 27)
 	if !errors.Is(err, ErrLevelChanged) || errors.Is(err, ErrNoExit) {
 		t.Fatalf("err = %v, want ErrLevelChanged", err)

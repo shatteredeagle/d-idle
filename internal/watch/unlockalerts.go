@@ -52,6 +52,9 @@ var alertEvents = map[string][]string{
 	"town":        {"area", "hero"},
 	"pact_pause":  {"reason", "hero"},
 	"proposal":    {"from", "to", "hero"},
+	// choice_waiting: a one-time item reward waits for the player's pick (quest.choice_waiting, questboard card C2). The text
+	// never names an item.
+	"choice_waiting": {"hero"},
 }
 
 var alertSeverities = []string{"info", "good", "warn", "alarm"}

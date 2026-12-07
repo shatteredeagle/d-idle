@@ -34,8 +34,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | nav.replanMs | 1500 | 500..8000 | ms | 8000 | accessor | Earliest time a changed map or monster layout triggers a new plan. |
 | nav.stuckMs | 1200 | 600..4000 | ms | 4000 | accessor | No progress for this long starts the recovery ladder. |
 | nav.maxRecoveries | 6 | 2..12 | count | 2 | 1 | Stuck-ladder rungs tried before the walk fails with ErrStuck. |
-| nav.wallClearance | 3 | 0..6 | cells | 0 | 3 | Cells next to walls that cost extra, keeping paths off corners. |
-| nav.wallWeight | 0.75 | 0..3 | cost/cell | 0 | 3 | Extra path cost per cell of missing wall clearance. |
+| nav.wallClearance | 3 | 0..6 | cells | 0 | 5 | Cells next to walls that cost extra, keeping paths off corners. |
+| nav.wallWeight | 0.75 | 0..3 | cost/cell | 0 | 5 | Extra path cost per cell of missing wall clearance. |
 | nav.monsterRadius | 8 | 0..16 | subtiles | 0 | 3 | Paths keep this distance from monsters and NPCs when a detour is cheap. |
 | nav.monsterPenalty | 6 | 0..20 | cost | 0 | 2 | Extra cost of a cell at a monster, fading to zero at the avoid radius. |
 | nav.exploreInformed | 1 | 0..1 | bool | 0 | 1 | 1 prefers large, forward frontiers; 0 always walks to the nearest frontier. |
@@ -48,6 +48,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | nav.useWaypoints | 1 | 0..1 | bool | 1 | 8 | 1: travel, the corpse run and the way back from town take an activated waypoint instead of walking (saves minutes and walking deaths; the route guard still applies to every area on the way). 0 walks everything. |
 | nav.wpMinDistance | 2 | 2..8 | levels | 2 | 4 | A waypoint trip is taken only when it skips at least this many level hops; shorter routes walk. 2 is the shortest trip that saves a level. |
 | nav.wpCooldownSec | 0 | 0..20 | s | 0 | 2 | Deprecated, default 0 (no wait): game.exe has no arrival cooldown in single player (docs/research/waypoint-trace.md) and d2d dropped its own in #153. A value above 0 makes the bot wait this long (plus 1 s) after arriving before clicking a row, for an old d2d binary. |
+| nav.executor | 1 | 0..1 | bool | 1 | 2 | 1: every level crossing runs the transition executor on its table row (one obstacle handler for doors and breakables, far-side doors fail fast, a crossing that ends on another level replans from there; docs/nav-transitions.md). 0: the old ExitTo with its fixed chain of door rules, kept for one release as the way back. |
 | nav.badEdgeTTLSec | 300 | 0..3600 | s | 300 | 2 | A level link or gate that a walk failed on is routed around for this long (game time), and forgotten at once when the game is re-entered; a link the level map itself shows is never marked. 0 restores the old behaviour: marks last for the rest of the run, and a character cut off from a gate it can see is not walked out of its pocket (townwedge). |
 | nav.cautionRadius | 20 | 8..40 | subtiles | 8 | 1 | A corpse run stops and reports when a living monster comes this close; its paths avoid monsters at twice the usual radius. |
 | nav.roamSpacing | 16 | 5..30 | subtiles | 16 | 1 | Distance between the coverage points a fully known level is roamed by (d2d). Fewer, farther points mean shorter clears; the bot fights whatever comes within its clear radius on the way. Read when a level is first roamed. docs/roamspacing.md. |

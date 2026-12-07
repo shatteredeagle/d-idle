@@ -95,11 +95,11 @@ func farSideShut(lm *d2map.LevelMap, levelNo int, stood time.Duration) bool {
 // exitMaxDoors bounds the doors one ExitTo call opens without counting them as attempts.
 const exitMaxDoors = 24
 
-// ExitTo leaves the current level for the neighbouring level levelNo. Outdoor links are borders: the cells of
+// exitToLegacy is the ExitTo of before the transition executor (knob nav.executor 0). It leaves the current level for the neighbouring level levelNo. Outdoor links are borders: the cells of
 // this level that touch the neighbour (d2map LevelMap.BorderCells; the Rogue Encampment's 15-cell gap to the
 // Blood Moor at x=5960, y=4945..4959 is VERIFIED LIVE by MAP). Tile exits (LevelMap.Exits: caves, stairs) are
 // UNVERIFIED on this client. If no way out is known yet, the level is explored until one shows up.
-func (n *Navigator) ExitTo(ctx context.Context, levelNo int) (err error) {
+func (n *Navigator) exitToLegacy(ctx context.Context, levelNo int) (err error) {
 	defer func() {
 		if err != nil && (errors.Is(err, ErrNoPath) || errors.Is(err, ErrNoExit)) {
 			n.dumpFailure(levelNo, err)
@@ -550,13 +550,71 @@ func hasGate(lm *d2map.LevelMap, levelNo int) bool {
 
 // findGate picks the nearest reachable gate to levelNo.
 func (n *Navigator) findGate(o *obs, levelNo int) (gate, bool) {
-	for _, c := range n.gateCands(o, levelNo) {
+	cands := n.gateCands(o, levelNo)
+	for _, c := range cands {
 		res, err := n.plan(o.lm, o.pos, c.at, 3, o.snap.Monsters, 0)
 		if err == nil && !res.partial && !res.optimistic {
 			return c, true
 		}
 	}
+	if n.tune().Executor && len(cands) > 0 {
+		return n.localBorderGate(o, levelNo, cands)
+	}
 	return gate{}, false
+}
+
+// localBorderGates bounds the border cells localBorderGate plans to.
+const localBorderGates = 6
+
+// localBorderGate: no gate (the middle of a run of border cells) is reachable, but a border cell of the same strip is: the
+// hero stands in a nook of the border that only the neighbour joins to the rest (V offline, card navexec: the Monastery
+// Gate's south rim has 5-cell nooks open only to the Tamoe Highland; the middle of the long run was out of reach and the
+// pocket rule found no way). The nearest reachable border cell whose cell across is not known blocked is the gate, pushed
+// the way the nearest gate pushes.
+func (n *Navigator) localBorderGate(o *obs, levelNo int, cands []gate) (gate, bool) {
+	cells := o.lm.BorderCells(levelNo)
+	sort.Slice(cells, func(i, j int) bool {
+		return dist(o.pos, input.Point{X: cells[i].X, Y: cells[i].Y}) < dist(o.pos, input.Point{X: cells[j].X, Y: cells[j].Y})
+	})
+	var ref gate
+	for _, c := range cands {
+		if c.border {
+			ref = c
+			break
+		}
+	}
+	if !ref.border {
+		return gate{}, false
+	}
+	dx, dy := sign(ref.push.X-ref.at.X), sign(ref.push.Y-ref.at.Y)
+	nb := n.w.Level(levelNo)
+	for i, c := range cells {
+		if i >= localBorderGates {
+			break
+		}
+		if nb != nil && nb.Grid != nil && nb.Grid.Known(c.X+dx, c.Y+dy) && !nb.Grid.Walkable(c.X+dx, c.Y+dy) {
+			continue
+		}
+		at := input.Point{X: c.X, Y: c.Y}
+		res, err := n.plan(o.lm, o.pos, at, 1, o.snap.Monsters, 0)
+		if err == nil && !res.partial && !res.optimistic {
+			g := gate{at: at, push: input.Point{X: at.X + ref.push.X - ref.at.X, Y: at.Y + ref.push.Y - ref.at.Y}, border: true}
+			if !n.gateIsBad(o.level, levelNo, g.at) {
+				return g, true
+			}
+		}
+	}
+	return gate{}, false
+}
+
+func sign(v int) int {
+	switch {
+	case v > 0:
+		return 1
+	case v < 0:
+		return -1
+	}
+	return 0
 }
 
 // gateCands lists the usable (not marked bad) gates to levelNo on the current map, nearest first.
@@ -575,8 +633,19 @@ func (n *Navigator) gateCands(o *obs, levelNo int) []gate {
 			cands = append(cands, g)
 		}
 	}
-	cands = append(cands, n.borderGates(o.lm, levelNo)...)
-	sort.Slice(cands, func(i, j int) bool { return dist(o.pos, cands[i].at) < dist(o.pos, cands[j].at) })
+	bg := n.borderGates(o.lm, levelNo)
+	cands = append(cands, bg...)
+	ref := o.pos
+	if p := n.preferGate; p != nil {
+		ref = input.Point{X: p.X - o.lm.Origin.X, Y: p.Y - o.lm.Origin.Y} // a detour's re-entry point, in this level's frame
+		// a gate is the middle of a run of border cells; the re-entry needs the cell of the run nearest to the point
+		if c, ok := nearestCell(o.lm.BorderCells(levelNo), ref); ok && len(bg) > 0 {
+			sort.Slice(bg, func(i, j int) bool { return dist(ref, bg[i].at) < dist(ref, bg[j].at) })
+			at := input.Point{X: c.X, Y: c.Y}
+			cands = append(cands, gate{at: at, push: input.Point{X: at.X + bg[0].push.X - bg[0].at.X, Y: at.Y + bg[0].push.Y - bg[0].at.Y}, border: true})
+		}
+	}
+	sort.Slice(cands, func(i, j int) bool { return dist(ref, cands[i].at) < dist(ref, cands[j].at) })
 	out := cands[:0:0]
 	for _, c := range cands {
 		if !n.gateIsBad(o.level, levelNo, c.at) {
@@ -592,6 +661,16 @@ func (n *Navigator) gateCands(o *obs, levelNo int) []gate {
 		}
 	}
 	return out
+}
+
+func nearestCell(cells []d2map.Point, p input.Point) (d2map.Point, bool) {
+	best, bd := d2map.Point{}, math.MaxFloat64
+	for _, c := range cells {
+		if d := dist(p, input.Point{X: c.X, Y: c.Y}); d < bd {
+			best, bd = c, d
+		}
+	}
+	return best, bd < math.MaxFloat64
 }
 
 // borderGates groups the border cells toward levelNo into gaps and returns the middle of each.
