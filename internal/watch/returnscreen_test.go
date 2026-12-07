@@ -481,3 +481,41 @@ func TestWaitingFromBoard(t *testing.T) {
 		t.Fatalf("%+v", w)
 	}
 }
+
+type viewDesk struct {
+	QuestsDesk
+	v questboard.View
+}
+
+func (d viewDesk) View() questboard.View { return d.v }
+
+func TestReturnWaitingWiredFromBoard(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		t.Run(class, func(t *testing.T) {
+			f := &Fun{QuestBoard: NewQuestsAPI()}
+			if w := f.returnWaiting(); w != nil {
+				t.Fatalf("no desk bound: %+v", w)
+			}
+			f.QuestBoard.Bind(viewDesk{v: questboard.View{}})
+			in := input(t, class, evSorc)
+			in.Waiting = f.returnWaiting()
+			if h := string(RenderReturn(BuildReturn(in), false)); !strings.Contains(h, "Nothing needs you") {
+				t.Error("empty board must show the empty state")
+			}
+			f.QuestBoard.Bind(viewDesk{v: questboard.View{
+				Choice: &questboard.ChoiceView{Quest: "q", QuestTitle: "Imbue", Service: "imbue", NPC: "Charsi"},
+				HandIn: &questboard.HandInView{Quest: "den_of_evil", Chunk: "c1", State: "failed"}}})
+			cfg := ReturnConfig{Waiting: f.returnWaiting}
+			in.Waiting = cfg.Waiting()
+			h := string(RenderReturn(BuildReturn(in), false))
+			for _, want := range []string{"Charsi waits for you", "data-mount=\"choice\"", "data-act=\"handin\"", "den_of_evil"} {
+				if !strings.Contains(h, want) {
+					t.Errorf("missing %q", want)
+				}
+			}
+			if strings.Contains(h, "Nothing needs you") {
+				t.Error("empty state shown")
+			}
+		})
+	}
+}
