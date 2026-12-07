@@ -45,4 +45,4 @@ We are ahead of all four bots on the decision (value, reach, spot cap, boss rows
 | 4 | One hardcore death summary line (level, play time, killer, area) in the death log as a consequence-only entry. | SoloPlay `reportHardcoreDeath` (V) | S | XS |
 | 5 | Buff expiry check before leaving town with a recovered kit: chickens right after a corpse run came from expired buffs. | issue 344 (V) | S | S |
 
-Not adopted: Koolo's uncapped click loop and Kolbot's profile stop (ours caps and moves on); SoloPlay's higher hardcore chicken lines conflict with the owner rule that both modes decide the same, so they are a question for the owner, not a card (S).
+Not adopted: Koolo's uncapped click loop and Kolbot's profile stop (ours caps and moves on); SoloPlay's higher hardcore chicken lines conflict with the owner rule that both modes decide the same, so they are a question for the owner, not a card (S). (Answered 2026-12-07 by [ADR 0035](../../adr/0035-one-system-mode-keyed-variables.md): per-mode chicken lines are allowed as mode-keyed data rows; see [mode-keyed-variables](../../design/mode-keyed-variables-2026-12-07.md).)
