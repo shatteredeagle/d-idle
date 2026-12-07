@@ -254,7 +254,6 @@ docs/gear-score-equip.md  live-agent  slgearres
 docs/invariants.md  credit-runner  thrashfix
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stalls
-docs/nav-transitions.md  credit-runner  navbridge
 docs/nav-transitions.md  credit-runner  navexec
 docs/probes/  credit-runner  palproof5
 docs/probes/  credit-runner  skb-unsupported
@@ -472,7 +471,6 @@ internal/loot/poor_test.go  credit-runner  townbuyfloor
 internal/nav/  credit-runner  navexec
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
-internal/nav/corpus_test.go  credit-runner  navbridge
 internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
@@ -484,8 +482,6 @@ internal/nav/navdump.go  credit-runner  navsweep
 internal/nav/seed104_test.go  credit-runner  navsweep
 internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
-internal/nav/transition.go  credit-runner  navbridge
-internal/nav/transition_acts_test.go  credit-runner  navbridge
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/power/  credit-runner  dlv-cleanup
