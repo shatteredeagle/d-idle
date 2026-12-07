@@ -142,10 +142,15 @@ ok(refusalText({ code: 'exists', error: 'raw' }, T) === T.refusals.exists && ref
 
 // the page against a fake bot
 let view = JSON.parse(JSON.stringify(LIST)), posts = [], reply = null, getFail = null, rules = RULES, clock = Date.parse('2026-11-15T12:00:00Z');
-const get = async (p) => { if (p === '/api/characters/rules') return rules; return getFail || view; };
+const mem = {}; const store = { get: (k) => mem[k] || '', set: (k, v) => { mem[k] = v; } };
+const BUILD = { class: 'Paladin', cards: [
+  { id: 'paladin_hammerdin', name: 'Paladin Hammerdin', class: 'paladin', identity: 'The magic-hammer Paladin.', variants: [{ name: 'paladin-normal30', label: 'Early', tier: 'supported', default: true, recommended: true }] },
+  { id: 'paladin_zeal_start', name: 'Paladin Zealot', class: 'paladin', identity: 'Fights up close.', variants: [{ name: 'paladin_zeal', label: 'Zeal', tier: 'experimental', default: true }] },
+  { id: 'sorceress_fire', name: 'Fire Sorceress', class: 'sorceress', identity: 'Fights from range.', variants: [{ name: 'sorc-fire', label: 'Fire', tier: 'supported', default: true, recommended: true }] }] };
+const get = async (p) => { if (p === '/api/characters/rules') return rules; if (p === '/api/hero/build') return BUILD; return getFail || view; };
 const post = async (p, b) => { posts.push(p + ' ' + JSON.stringify(b)); return typeof reply === 'function' ? reply(p, b) : reply; };
 const later = (f) => { later.q.push(f); }; later.q = [];
-const page = mountCharacters({ doc, get, post, later, texts: T, now: () => clock });
+const page = mountCharacters({ doc, get, post, later, texts: T, now: () => clock, store });
 await page.start(); await tick();
 
 ok(all(doc.body).filter((n) => n.className === 'cs-card' || n.className.startsWith('cs-card')).length === 3, 'two heroes and the new tile');
@@ -231,26 +236,55 @@ reply = { schema: 'watch.characters.result/1', action: 'restore', name: 'Zapp' }
 await find('sheet-go').click();
 ok(posts[0] === '/api/characters/restore {"archive":"Zapp@20261115T120000Z"}' && has('Zapp is back in the list'), 'restore posted and read back');
 
-// create: the rules come from the API, the class chips from its table, hardcore is a note
+// setup (card uisetup): five steps in place of the list, one button per step, the rules from the API
 posts = [];
+view = JSON.parse(JSON.stringify(LIST)); await page.refresh();
 await find('new-top').click();
+const nxt = () => find('setup-next');
+const stepOf = () => page.setupEl.dataset.step;
+ok(stepOf() === 'game' && has('Step 1 of 5: the game') && has(T.gameOk) && !nxt().disabled && doc.activeElement.id === 'cs-setup-h', 'step 1: game ready, focus on the heading');
+ok(page.main.hidden && !page.setupEl.hidden, 'the list gives way to the setup page');
+await nxt().click();
 const nm = all(doc.body).find((n) => n.id === 'cs-name');
-const radios = all(doc.body).filter((n) => n.type === 'radio'), go = () => find('sheet-go');
-ok(radios.length === RULES.classes.length && radios.length === 7 && has('Hardcore is not available yet.') && doc.activeElement === nm, 'class chips from the table, hardcore note, focus');
-ok(go().disabled, 'create starts off');
-nm.value = 'Zapp'; await fire(nm, 'input'); ok(go().disabled && has('already exists'), 'duplicate named in words');
-nm.value = 'Newb'; await fire(nm, 'input'); ok(go().disabled && has('Pick a class.'), 'class needed');
-radios[3].checked = true; await fire(radios[3], 'change');
-ok(!go().disabled && go().textContent === 'Create Newb', 'valid name and class');
+ok(stepOf() === 'name' && doc.activeElement === nm && nxt().disabled, 'step 2: name field focused, Next off');
+nm.value = 'Zapp'; await fire(nm, 'input'); ok(nxt().disabled && has('already exists'), 'duplicate named in words');
+nm.value = 'Newb'; await fire(nm, 'input'); ok(!nxt().disabled, 'valid name');
+await fire(nm, 'keydown', { key: 'Enter', preventDefault() {} });
+const radios = () => all(doc.body).filter((n) => n.type === 'radio');
+ok(stepOf() === 'class' && radios().length === RULES.classes.length && nxt().disabled, 'step 3: classes from the table, Next off until one is picked');
+const paladin = radios().find((r) => r.value === 'paladin'); paladin.checked = true; await fire(paladin, 'change');
+ok(!nxt().disabled, 'class picked');
+await nxt().click();
+ok(stepOf() === 'plan' && has('Paladin Hammerdin') && has('The magic-hammer Paladin.') && has(T.planTested) && has(T.planNewer) && !has('Fire Sorceress') && has(T.planOwn), 'step 4: only this class plans, name + style + proof line');
+ok(!all(doc.body).some((n) => /\bstars?\b|rating/i.test(n.textContent || '')), 'no ratings on a plan card');
+const hammer = radios().find((r) => r.value === 'paladin-normal30'); hammer.checked = true; await fire(hammer, 'change');
+await nxt().click();
+const hard = radios().find((r) => r.value === 'hard');
+ok(stepOf() === 'mode' && hard.disabled && has('Hardcore is not available yet.') && has(T.modeSame) && has('Start Newb') && has('Paladin Hammerdin'), 'step 5: mode stated plainly, hardcore off, summary');
 reply = { schema: 'watch.characters.result/1', action: 'create', name: 'Newb' };
 view = Object.assign(JSON.parse(JSON.stringify(LIST)), { switch: { from: 'Holy', to: 'Newb', creating: true, since: 'x' } });
-await go().click();
-ok(posts[0] === '/api/characters {"name":"Newb","class":"paladin"}' && find('strip').textContent.startsWith('Creating Newb'), 'create body from the table id and the creating strip');
-// Escape closes the top sheet
+await nxt().click();
+ok(posts[0] === '/api/characters {"name":"Newb","class":"paladin","hardcore":false}' && find('strip').textContent.startsWith('Creating Newb') && !page.main.hidden && page.setupEl.hidden, 'create body, creating strip, list back');
+ok(mem.d2setupplan && JSON.parse(mem.d2setupplan).build === 'paladin-normal30', 'the plan pick waits for the hero');
+// the pick is set once the new hero plays
+posts = []; reply = { ok: true };
+view = Object.assign(JSON.parse(JSON.stringify(LIST)), { active: 'Newb' });
+await page.refresh(); await tick();
+ok(posts.includes('/api/hero/build {"build":"paladin-normal30","confirm":false}') && !mem.d2setupplan && has('Paladin Hammerdin is now the plan for Newb.'), 'plan posted once and cleared');
+// a refusal keeps the setup page and says why; Back and Escape work
 view = JSON.parse(JSON.stringify(LIST)); page.state.pend = null; await page.refresh();
-await find('new-top').click(); const sh2 = all(doc.body).find((n) => n.id === 'cs-sheet');
-await fire(sh2, 'keydown', { key: 'Escape', preventDefault() {} });
-ok(sh2.hidden && doc.activeElement === find('new-top'), 'Escape closes and returns focus');
+await find('new-top').click(); await nxt().click();
+const nm2 = all(doc.body).find((n) => n.id === 'cs-name'); nm2.value = 'Newc'; await fire(nm2, 'input'); await nxt().click();
+await find('setup-back').click(); ok(stepOf() === 'name', 'Back goes one step');
+await fire(page.setupEl, 'keydown', { key: 'Escape', preventDefault() {} });
+ok(page.setupEl.hidden && !page.main.hidden && doc.activeElement === find('new-top'), 'Escape leaves the setup page and returns focus');
+// a game that is not ready says so in plain words and blocks Next
+view = Object.assign(JSON.parse(JSON.stringify(LIST)), { caps: { create: false, switch: false, delete: true, restore: true, why: 'a measured run is in progress (D2BOT_RUN)' } });
+await page.refresh(); page.openSetup(find('new-top')); await tick();
+ok(nxt().disabled && has('Creating a hero is off: a measured run') && !!find('setup-recheck'), 'problem in words, check again offered, no Next');
+page.closeSetup();
+// no create when the backend cannot
+await page.refresh();
 // no create when the backend cannot
 view = Object.assign(JSON.parse(JSON.stringify(LIST)), { caps: { create: false, switch: false, delete: true, restore: true, why: 'a measured run is in progress (D2BOT_RUN)' } });
 await page.refresh();

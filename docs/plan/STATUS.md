@@ -81,7 +81,6 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
-| dlretire1207 | in-progress | - | `data/darklaunch/bot.corpseSpiralRun.json`<br>`data/darklaunch/combat.antidoteNormal.json`<br>`data/darklaunch/merc.earlyHireLevel.json`<br>`internal/env`<br>`internal/bot`<br>`internal/combat/hard.go`<br>`internal/resource`<br>`internal/merc`<br>`docs/knobs.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
@@ -234,14 +233,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- accf72eb2 12-07 17:50 `Merge agent/dlretire1207: Merge branch 'main' into dlretire1207` (dlretire1207)
-- b28739948 12-07 17:49 `Merge branch 'main' into dlretire1207` (-)
-- e97eb0df4 12-07 17:36 `Merge agent/navexec2: Merge branch 'main' into navexec2` (navexec2)
-- 1749ade34 12-07 17:30 `Merge branch 'main' into dlretire1207` (-)
-- 5300fec33 12-07 17:30 `Merge branch 'main' into navexec2` (-)
-- b1eb8fe6d 12-07 17:24 `Merge agent/uihdr: Merge branch 'main' into uihdr` (uihdr)
-- 23cd56c3b 12-07 17:23 `Merge branch 'main' into uihdr` (-)
-- c0480a91c 12-07 17:22 `Merge agent/dlapply1207: Merge branch 'main' into dlapply1207` (dlapply1207)
-- 6bab67053 12-07 17:21 `Merge branch 'main' into dlapply1207` (-)
-- 668ea99a8 12-07 17:10 `Merge agent/dochyg: Merge branch 'main' into dochyg` (dochyg)
+- 683589ffa 12-07 18:15 `Merge agent/uisetup: Merge branch 'main' into uisetup` (uisetup)
+- 6390e89fc 12-07 18:15 `Merge agent/uiret2: Merge branch 'main' into uiret2` (uiret2)
+- 80b90c6ea 12-07 18:15 `Merge agent/needsquiet: Merge branch 'main' into needsquiet` (needsquiet)
+- 2c5c0c8ef 12-07 18:12 `Merge branch 'main' into uisetup` (-)
+- 73fcaebb0 12-07 18:12 `Merge branch 'main' into uiret2` (-)
+- 92e53bd59 12-07 18:12 `Merge branch 'main' into needsquiet` (-)
+- 6ec71daee 12-07 18:05 `Merge agent/heroplan14001: Merge branch 'main' into heroplan` (heroplan14001)
+- 451d490b8 12-07 18:04 `Merge agent/uilive2: Merge branch 'main' into uilive2` (uilive2)
+- 80e952c45 12-07 18:04 `Merge agent/builddrift2: Merge branch 'main' into builddrift2` (builddrift2)
+- 0c89959d6 12-07 18:04 `Merge agent/uipolicy2: Merge branch 'main' into uipolicy2` (uipolicy2)
 <!-- statusgen:end -->

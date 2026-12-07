@@ -1,11 +1,13 @@
 ---
 id: TASK-13600
-title: 'dlretire1207: retire bot.corpseSpiralRun, combat.antidoteNormal, merc.earlyHireLevel'
-status: In Progress
+title: >-
+  dlretire1207: retire bot.corpseSpiralRun, combat.antidoteNormal,
+  merc.earlyHireLevel
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-07T21:00:00Z'
-updated_date: '2026-12-07T21:00:00Z'
+updated_date: '2026-12-07T23:11:00Z'
 labels:
   - ops
   - chore

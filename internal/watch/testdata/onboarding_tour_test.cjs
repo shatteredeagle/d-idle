@@ -27,6 +27,7 @@ const ls = mkStore();
 let { tour } = mk(ls);
 tour.feed({ hero: { area: 'Harrogath' }, uptime: { deaths: 0 } });
 ok(!tour.card.hidden && tour.state().cur === 'launch', 'the first launch tip shows first');
+ok(tour.card.tag === 'aside' && tour.card.attrs.role !== 'dialog' && !/dialog/.test(String(tour.card.attrs.role || '')), 'the tour is a side help, not a dialog over the page');
 ok(btns(tour.card).every((b) => b.dataset.key !== 'tour-back'), 'no Back on the first tip');
 press(tour.card, 'tour-next');
 ok(tour.state().cur === 'town', 'Got it brings the next due tip');
