@@ -5,7 +5,7 @@
   "title": "Journey",
   "band": "side",
   "size": "m",
-  "priority": 24,
+  "priority": 26,
   "tab": "hero",
   "defaultOpen": true,
   "endpoint": "/api/quests",
