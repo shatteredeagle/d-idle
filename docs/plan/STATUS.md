@@ -257,7 +257,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 84577c54b 12-07 16:31 `Merge agent/deathprior: Merge branch 'main' into deathprior` (deathprior)
 - 918b809f4 12-07 16:31 `Merge agent/hcmodevars: Merge branch 'main' into hcmodevars` (hcmodevars)
+- 2d104a000 12-07 16:29 `Merge branch 'main' into deathprior` (-)
 - 8caaa8d56 12-07 16:29 `Merge branch 'main' into hcmodevars` (-)
 - 8beb5fa82 12-07 16:20 `Merge agent/navtemplate: Merge branch 'main' into navtemplate` (navtemplate)
 - 0787667d8 12-07 16:19 `Merge agent/corpseidea: Merge branch 'main' into corpseidea` (corpseidea)
@@ -265,6 +267,4 @@
 - 7beeb8862 12-07 16:18 `Merge branch 'main' into corpseidea` (-)
 - b88efc378 12-07 15:43 `Merge branch 'main' into corpseidea` (-)
 - 9c37c2d52 12-07 15:39 `Merge origin/main into corpseidea` (-)
-- 6bad8c032 12-07 15:34 `Merge agent/navbridge2: Merge branch 'main' into navbridge` (navbridge2)
-- c395aea56 12-07 15:32 `Merge branch 'main' into navbridge` (-)
 <!-- statusgen:end -->
