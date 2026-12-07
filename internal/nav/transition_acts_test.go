@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -248,7 +249,7 @@ func TestActs25GatedRows(t *testing.T) {
 }
 
 // Regression, Acts 2 to 5 shapes with a walking (Paladin) and a Teleport (Sorceress) hero on the recorded seeds:
-// a door maze with tile stairs (Palace Cellar 1 to Harem 2, Act 2; the way down, 51 to 52, is not in the list: the Teleport hero ends "already there: empty path" beside the stairs, see docs/nav-transitions.md), a border walk through a town-sized level (Kurast Bazaar
+// a door maze with tile stairs (Palace Cellar 1 to Harem 2, Act 2; the way down is TestCrossBridgeStairsBothHeroes), a border walk through a town-sized level (Kurast Bazaar
 // to Upper Kurast, Act 3), a tile exit into a cave (City of the Damned to the River of Flame, Act 4) and an open border
 // (Bloody Foothills to Frigid Highlands, Act 5). The crossing from the recorded arrival cell arrives, on every fixture seed
 // and for both heroes; the executor never arrives less often than the old ExitTo.
@@ -323,6 +324,65 @@ func TestCrossActs25EndsTyped(t *testing.T) {
 			if ran[act] == 0 {
 				t.Errorf("%s: no act %d row ran on the fixture seeds", h.name, act)
 			}
+		}
+	}
+}
+
+// Regression (card navbridge): a Teleport hero hops to within a few subtiles of a stairs gate, and the walk to the gate is then
+// empty ("already there"). The crossing used the distance from where the attempt STARTED, so it dropped the push and ended "no
+// path: already there: empty path" while the walking hero (whose walk ends on the gate) arrived. Rows: Lut Gholein side Harem
+// 1 to 2 (50 to 51), Harem 2 to Palace Cellar 1 (51 to 52) and 52 to 53 (stairs in a door level, the `bridge` row 52 to 53)
+// from the recorded arrival cell on the fixture seeds 204, 207 and 246, for the Paladin AND the Sorceress; the pocket exit
+// River of Flame to the City of the Damned (107 to 106) for the Teleport hero (the walking hero sticks short of it, a separate
+// finding of docs/nav-transitions.md). Acts 3 (Kurast pockets) have no recorded map in the fixture seeds.
+func TestCrossBridgeStairsBothHeroes(t *testing.T) {
+	for _, c := range []struct {
+		from, to int
+		walker   bool
+	}{{50, 51, true}, {51, 52, true}, {52, 53, true}, {107, 106, false}} {
+		for _, s := range fixtureSeeds(t) {
+			for _, h := range transitHeroes {
+				if h.name == "Paladin" && !c.walker {
+					continue
+				}
+				t.Run(fmt.Sprintf("%d_%d/%s/%s", c.from, c.to, s.name, h.name), func(t *testing.T) {
+					w, ok := s.buildWorld(c.from)
+					if !ok || w.levels[c.to] == nil {
+						t.Skipf("seed %s has no world for %d->%d", s.name, c.from, c.to)
+					}
+					e := entryNamed(t, w, s, "arrival")
+					r, log := crossWith(t, w, c.to, e, h, true)
+					if !r.arrived {
+						t.Fatalf("ended in %d: %v\n%s", r.ended, r.err, log)
+					}
+				})
+			}
+		}
+	}
+}
+
+// Harrogath west gate (109 to 110): the town's `gate` object (class 449, 1x7, selectable) shuts the way and is opened by use
+// like a door. It was reported "cut_off" for both heroes because the recorded-map loader did not model that object (units=0
+// in the obstacle handler), not because of the executor or a quest state: nothing in internal/quest/act5.go gates the town
+// exit (the quest steps go to the Bloody Foothills straight after Larzuk). With the object modelled, both heroes open it and
+// arrive on every fixture seed. Whether the real game also needs a quest state to open it is U (no live proof here).
+func TestCrossHarrogathGateOpensByUse(t *testing.T) {
+	for _, s := range fixtureSeeds(t) {
+		for _, h := range transitHeroes {
+			t.Run(s.name+"/"+h.name, func(t *testing.T) {
+				w, ok := s.buildWorld(109)
+				if !ok || w.levels[110] == nil {
+					t.Skipf("seed %s has no world for 109->110", s.name)
+				}
+				e := entryNamed(t, w, s, "arrival")
+				r, log := crossWith(t, w, 110, e, h, true)
+				if !r.arrived {
+					t.Fatalf("ended in %d: %v\n%s", r.ended, r.err, log)
+				}
+				if !strings.Contains(log, "class=449") || !strings.Contains(log, "door used") {
+					t.Fatalf("the gate object (class 449) was not opened by use:\n%s", log)
+				}
+			})
 		}
 	}
 }
