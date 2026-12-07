@@ -1,6 +1,9 @@
 package task
 
-import "testing"
+import (
+	"context"
+	"testing"
+)
 
 // A gate that fails on antidotes must insert a chores step that actually runs (andyfix): StepChores alone only needed
 // healing potions and skipped itself.
@@ -54,6 +57,28 @@ func TestChoresStepRunsForCasterMana(t *testing.T) {
 		w := World{Potions: 8, Gold: 500, ManaPotions: c.mana, Caster: c.caster, InTown: true}
 		if need, _ := StepChores("x").Need(w); need != c.want {
 			t.Errorf("caster=%v mana=%d: need = %v, want %v", c.caster, c.mana, need, c.want)
+		}
+	}
+}
+
+type antidoteActs struct {
+	Actions
+	got int
+}
+
+func (a *antidoteActs) Chores(ctx context.Context) error { a.got = AntidotesFor(ctx); return nil }
+
+// Card andykit: the Andariel gate's chores step tells the shop it runs for the gate's antidotes; a gate without antidotes
+// and the plain chores step do not.
+func TestGateChoresStepAsksForAntidotes(t *testing.T) {
+	a := &antidoteActs{}
+	if err := bossGates[QAndariel].choresStep("x").Do(context.Background(), a); err != nil || a.got != bossGates[QAndariel].Antidotes {
+		t.Fatalf("andariel chores asked for %d antidotes (err %v), want %d", a.got, err, bossGates[QAndariel].Antidotes)
+	}
+	for _, s := range []Step{bossGates[QTools].choresStep("y"), StepChores("z")} {
+		a.got = -1
+		if err := s.Do(context.Background(), a); err != nil || a.got != 0 {
+			t.Errorf("%s asked for %d antidotes (err %v), want 0", s.ID, a.got, err)
 		}
 	}
 }
