@@ -338,12 +338,12 @@ func SelectBuild(class string, level int, owned map[string]int) string {
 	if err1 != nil || err2 != nil {
 		return legacy
 	}
-	// Only the rows up to clvl v2Rows differ (rows after that are copies of the old table).
+	// A skill the new table buys at any level keeps the hero on it: the old check looked at the new table's rows up to
+	// clvl v2Rows only, so a Fire Ball Sorceress who bought the table's own clvl 23 Telekinesis moved to the legacy
+	// Charged Bolt table at clvl 23 (BUILDDRIFT, TestEveryTableStaysOnItsRows). Only a skill the new table never buys
+	// and the legacy rows up to v2Rows do (Charged Bolt, Holy Fire) marks a hero that began on the legacy table.
 	inNew := map[string]bool{}
 	for _, r := range nb.Rows {
-		if r.Clvl > v2Rows {
-			break
-		}
 		for _, s := range r.Skills {
 			inNew[s.Skill] = true
 		}

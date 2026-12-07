@@ -2,7 +2,7 @@
  "build": "necromancer_summoner_guide",
  "class": "necromancer",
  "combat": "summoner",
- "note": "NECRO1 (Fable roadmap Q8, user decision 2026-11-19): the Necromancer Summoner, class 2 after the Sorceress fire build; review row N1 of docs/design/fable-review-2026-11-19/03-classes-plan.md section 3.3. Guide-track provenance [S: Maxroll summoner and leveling guides via docs/classes/necromancer.md section 3, V there; the row order is this repo's own arrangement, U]. Tier experimental: the summon upkeep and Amplify Damage have a short live check (docs/summon.md), Corpse Explosion, Weaken, Lower Resist, Fire Golem and Revive were never run live, and Decrepify, Terror and the Blood and Iron Golem points are prerequisite points only (docs/process/necromancer-support.md). Opt-in by name (levelerBuild necromancer_summoner_guide); the default Necromancer table (necromancer_summoner_normal30 then necromancer_summoner_endgame90) is unchanged.",
+ "note": "NECRO1 (Fable roadmap Q8, user decision 2026-11-19): the Necromancer Summoner, class 2 after the Sorceress fire build; review row N1 of docs/design/fable-review-2026-11-19/03-classes-plan.md section 3.3. Guide-track provenance [S: Maxroll summoner and leveling guides via docs/classes/necromancer.md section 3, V there; the row order is this repo's own arrangement, U]. Tier experimental: the summon upkeep and Amplify Damage have a short live check (docs/summon.md), Corpse Explosion, Weaken, Lower Resist, Fire Golem and Revive were never run live, and Decrepify, Terror and the Blood and Iron Golem points are prerequisite points only (docs/process/necromancer-support.md). Opt-in by name (levelerBuild necromancer_summoner_guide); the default Necromancer table (necromancer_summoner_normal30 then necromancer_summoner_endgame90) is unchanged. BUILDDRIFT (2026-12-07): the clvl 64 Raise Skeleton point goes to Raise Skeletal Mage: the class's free start level (charstats StartSkill) counts toward the maximum 20, so the 20th table point is refused by the game.",
  "respec": null,
  "rows": [
   {
@@ -660,7 +660,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Raise Skeleton",
+     "skill": "Raise Skeletal Mage",
      "points": 1
     }
    ]

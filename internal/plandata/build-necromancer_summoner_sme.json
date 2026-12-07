@@ -2,7 +2,7 @@
  "build": "necromancer_summoner_sme",
  "class": "necromancer",
  "combat": "summoner",
- "note": "NECRO3: Summoner per the d2-sme answers of 2026-11-22. Tier experimental, opt-in by name (levelerBuild necromancer_summoner_sme); defaults unchanged. Point counts after clvl 30 and every number the SME tagged UNVERIFIED (Revive count and duration, curse durations, Blood/Iron Golem prerequisites) are U until read from skills.txt.",
+ "note": "NECRO3: Summoner per the d2-sme answers of 2026-11-22. Tier experimental, opt-in by name (levelerBuild necromancer_summoner_sme); defaults unchanged. Point counts after clvl 30 and every number the SME tagged UNVERIFIED (Revive count and duration, curse durations, Blood/Iron Golem prerequisites) are U until read from skills.txt. BUILDDRIFT (2026-12-07): the clvl 56 Raise Skeleton point goes to Raise Skeletal Mage: the class's free start level (charstats StartSkill) counts toward the maximum 20, so the 20th table point is refused by the game.",
  "rows": [
   {
    "clvl": 2,
@@ -639,7 +639,7 @@
    "energy": 1,
    "skills": [
     {
-     "skill": "Raise Skeleton",
+     "skill": "Raise Skeletal Mage",
      "points": 1
     },
     {

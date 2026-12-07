@@ -192,25 +192,12 @@ func (l *Leveler) Spend(ctx context.Context, snap *d2.Snapshot) error {
 
 // have builds the planner input from a snapshot and memory (base attributes, so item bonuses do not count as spent points).
 func (l *Leveler) have(p *d2.Player) Have {
-	h := Have{Level: p.Level, StatPts: p.StatPoints, SkillPts: p.SkillPoints, Skills: map[string]int{}}
-	h.Attr = [numAttr]int{p.Strength, p.Dexterity, p.Vitality, p.Energy}
+	var base *[4]int
 	if a, ok := l.BaseAttrs(p); ok {
-		h.Attr = a
+		base = &a
 	}
+	h := HaveFor(l.e.Data, p, base)
 	h.Floor = l.floor(p)
-	h.Start = [numAttr]int{p.Strength, p.Dexterity, p.Vitality, p.Energy}
-	if db := l.e.Data; db != nil {
-		if c := db.ClassByName(p.Class.String()); c != nil {
-			h.Start = [numAttr]int{c.Str, c.Dex, c.Vit, c.Int}
-		}
-		for _, s := range p.Skills {
-			if sk := db.SkillByID(s.ID); sk != nil {
-				h.Skills[sk.Key] = s.Level
-			}
-		}
-		h.QuestPts = QuestPoints(db, p)
-		h.Req = DBReq(db)
-	}
 	return h
 }
 

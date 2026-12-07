@@ -71,10 +71,34 @@ func HaveFor(db *data.DB, p *d2.Player, base *[4]int) Have {
 			h.Start = [numAttr]int{c.Str, c.Dex, c.Vit, c.Int}
 		}
 		h.Skills = OwnedSkills(db, p)
+		h.Free = FreeSkills(db, p)
 		h.QuestPts = QuestPoints(db, p)
 		h.Req = DBReq(db)
 	}
 	return h
+}
+
+// FreeSkills is the skill levels p owns without having spent a point: the class's starting skill (charstats.txt
+// StartSkill, level 1 when the hero has it). V live for the Sorceress (Fire Bolt 1 at clvl 1, seed 2710 2026-12-07,
+// docs/leveler.md "Start skill"); the Necromancer's Raise Skeleton comes from the same column, UNVERIFIED live.
+func FreeSkills(db *data.DB, p *d2.Player) map[string]int {
+	if db == nil || p == nil {
+		return nil
+	}
+	c := db.ClassByName(p.Class.String())
+	if c == nil || c.StartSkill == "" {
+		return nil
+	}
+	sk := db.SkillByName(c.StartSkill)
+	if sk == nil {
+		return nil
+	}
+	for _, s := range p.Skills {
+		if s.ID == sk.ID && s.Level > 0 {
+			return map[string]int{sk.Key: 1}
+		}
+	}
+	return nil
 }
 
 // QuestPoints is the number of skill points p holds beyond the clvl-1 its levels grant: hard points in skill-tree
@@ -89,6 +113,9 @@ func QuestPoints(db *data.DB, p *d2.Player) int {
 		if sk := db.SkillByID(s.ID); sk != nil && sk.Page > 0 {
 			n += s.Level
 		}
+	}
+	for _, v := range FreeSkills(db, p) {
+		n -= v // the starting skill was not paid by a quest
 	}
 	return max(0, n-max(0, p.Level-1))
 }
