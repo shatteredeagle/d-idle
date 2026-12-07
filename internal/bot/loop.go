@@ -563,6 +563,9 @@ func (r *Runner) fail(ctx context.Context, c control, what string, err error) {
 	// refused steps ("area banned", "no eligible reachable leveling area") for about 100 s of game time, life fell from
 	// 99 to 18 percent with four healing potions in the belt and the first drink came when an action ran again.
 	r.hazard(ctx, r.latest())
+	if r.failFight(ctx, c, r.latest()) && r.hostileNear(r.latest(), r.e.Tune.Bot.ClearRadius) > 0 {
+		return // the sweep left hostiles near (unreachable or a fresh pack): the next step decides, no blind wait among them
+	}
 	r.pause(ctx, r.failWait(causeOf(err), l.failures))
 }
 
