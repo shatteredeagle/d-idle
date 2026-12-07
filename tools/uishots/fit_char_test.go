@@ -228,6 +228,15 @@ func TestFitPhoneRules(t *testing.T) {
 			}
 			continue
 		}
+		if rest, ok := strings.CutPrefix(name, "j-"); ok { // the Journey page: journeydefect-NAME (fixtures_quests.go)
+			if !strings.Contains(string(sh), "\njourneydefect-"+rest+" ") {
+				t.Errorf("no fit page journeydefect-%s", rest)
+			}
+			if _, ok := mustFail["fit-journeydefect-"+rest+"-"]; !ok {
+				t.Errorf("mustFail has no entry for journeydefect-%s", rest)
+			}
+			continue
+		}
 		if rest, ok := strings.CutPrefix(name, "vault-"); ok { // the Vault page: vaultdefect-NAME (fixtures_vault.go)
 			if !strings.Contains(string(sh), "\nvaultdefect-"+rest+" ") {
 				t.Errorf("no fit page vaultdefect-%s", rest)

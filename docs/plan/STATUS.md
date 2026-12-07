@@ -233,14 +233,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 683589ffa 12-07 18:15 `Merge agent/uisetup: Merge branch 'main' into uisetup` (uisetup)
-- 6390e89fc 12-07 18:15 `Merge agent/uiret2: Merge branch 'main' into uiret2` (uiret2)
-- 80b90c6ea 12-07 18:15 `Merge agent/needsquiet: Merge branch 'main' into needsquiet` (needsquiet)
-- 2c5c0c8ef 12-07 18:12 `Merge branch 'main' into uisetup` (-)
-- 73fcaebb0 12-07 18:12 `Merge branch 'main' into uiret2` (-)
-- 92e53bd59 12-07 18:12 `Merge branch 'main' into needsquiet` (-)
-- 6ec71daee 12-07 18:05 `Merge agent/heroplan14001: Merge branch 'main' into heroplan` (heroplan14001)
-- 451d490b8 12-07 18:04 `Merge agent/uilive2: Merge branch 'main' into uilive2` (uilive2)
-- 80e952c45 12-07 18:04 `Merge agent/builddrift2: Merge branch 'main' into builddrift2` (builddrift2)
-- 0c89959d6 12-07 18:04 `Merge agent/uipolicy2: Merge branch 'main' into uipolicy2` (uipolicy2)
+- 950fd42a2 12-07 18:31 `Merge agent/setupapi: Merge branch 'main' into setupapi` (setupapi)
+- da73763ea 12-07 18:31 `Merge agent/retwait14800: Merge branch 'main' into retwait14800` (retwait14800)
+- c90823fe4 12-07 18:29 `Merge branch 'main' into setupapi` (-)
+- fd64cb7ea 12-07 18:29 `Merge branch 'main' into retwait14800` (-)
+- a8d1001f0 12-07 18:24 `Merge agent/hallfit14900: Merge branch 'main' into hallfit` (hallfit14900)
+- 1db94196d 12-07 18:24 `Merge agent/uijourney: Merge branch 'main' into uijourney` (uijourney)
+- 6be809c4a 12-07 18:24 `Merge agent/uiret2wait: Merge branch 'main' into TASK-14400` (uiret2wait)
+- 64093ff5a 12-07 18:21 `Merge branch 'main' into hallfit` (-)
+- 800880a74 12-07 18:21 `Merge branch 'main' into uijourney` (-)
+- c438aee4d 12-07 18:21 `Merge branch 'main' into TASK-14400` (-)
 <!-- statusgen:end -->

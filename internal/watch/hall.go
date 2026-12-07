@@ -554,31 +554,58 @@ func HallHandler(s *HallStore) http.Handler {
 	return readOnly(m)
 }
 
-// RenderHall is the page: one row per hero.
+// hallCSS is inline on purpose (the page is built by this function, not a file under web/): cards that wrap, no table, so a
+// 390 px phone shows every name and number without sideways scrolling.
+const hallCSS = "body{font:var(--d-fs-2)/1.4 var(--d-font-body, system-ui, sans-serif);background:var(--d-bg);color:var(--d-text);margin:0}" +
+	"main{padding:var(--d-sp-4);max-inline-size:72rem;margin-inline:auto}h1{font-size:1.3rem;margin:0 0 var(--d-sp-2)}" +
+	".heroes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:var(--d-sp-3);padding:0;margin:var(--d-sp-4) 0 0;list-style:none}" +
+	".hero{min-inline-size:0;border:1px solid var(--d-line);border-radius:8px;padding:var(--d-sp-3) var(--d-sp-4);overflow-wrap:anywhere}" +
+	".hero h2{font-size:1.1rem;margin:0}.hero .sub{margin:var(--d-sp-1) 0 var(--d-sp-2);color:var(--d-text-2)}" +
+	".hero dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--d-sp-1) var(--d-sp-3);margin:0}.hero dt{color:var(--d-text-2)}.hero dd{margin:0;min-inline-size:0}" +
+	".dead h2,.dead .end{color:var(--d-bad)}.fl{color:var(--d-text-2);font-style:italic}"
+
+func capFirst(s string) string {
+	if s == "" {
+		return s
+	}
+	return strings.ToUpper(s[:1]) + s[1:]
+}
+
+// RenderHall is the page: one card per hero, in plain words.
 func RenderHall(v *HallView) []byte {
 	var b bytes.Buffer
 	b.WriteString("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Hall of Fame</title>")
 	b.WriteString("<meta name=\"color-scheme\" content=\"dark light\"><link rel=\"stylesheet\" href=\"/watch/tokens.css\"><link rel=\"stylesheet\" href=\"/watch/components.css\"><link rel=\"stylesheet\" href=\"/watch/nav.css\">")
-	b.WriteString("<style>body{font:var(--d-fs-2)/1.4 var(--d-font-body, system-ui, sans-serif);background:var(--d-bg);color:var(--d-text);margin:0}main{padding:var(--d-sp-4);overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--d-line);padding:.4rem .5rem;text-align:left}h1{font-size:1.3rem}.dead{color:var(--d-bad)}.fl{color:var(--d-text-2);font-style:italic}a{color:var(--d-accent-text)}</style></head><body><main>")
+	b.WriteString("<style>" + hallCSS + "</style></head><body><main id=\"main\" tabindex=\"-1\">")
 	b.WriteString("<h1>Hall of Fame</h1><p>" + html.EscapeString(v.Account) + "</p>")
 	if len(v.Heroes) == 0 {
 		b.WriteString("<p>No hero has retired or fallen yet.</p>")
 	} else {
-		b.WriteString("<table><thead><tr><th>Hero</th><th>Class</th><th>Level</th><th>Title</th><th>Kills</th><th>Deaths</th><th>Game time</th><th>Wall time</th><th>Best item</th><th>End</th></tr></thead><tbody>")
+		b.WriteString("<ul class=\"heroes\">")
 		for _, h := range v.Heroes {
-			cls := ""
+			cls := "hero"
 			if h.Status == "dead" {
-				cls = " class=\"dead\""
+				cls += " dead"
 			}
-			title := html.EscapeString(h.Title)
+			title := h.Title
+			if title == "" {
+				title = "No title yet"
+			}
+			titleHTML := html.EscapeString(title)
 			if h.Flavour != "" {
-				title += " <span class=\"fl\">" + html.EscapeString(h.Flavour) + "</span>"
+				titleHTML += " <span class=\"fl\">" + html.EscapeString(h.Flavour) + "</span>"
 			}
-			fmt.Fprintf(&b, "<tr%s><td>%s</td><td>%s</td><td>%d</td><td>%s</td><td>%d</td><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>",
-				cls, html.EscapeString(h.Name), html.EscapeString(h.Class), h.Level, title, h.Kills, h.Deaths,
-				fmtDur(h.GameSecs), fmtDur(h.WallSecs), html.EscapeString(h.BestItem), html.EscapeString(h.Cause))
+			best := h.BestItem
+			if best == "" || best == "-" {
+				best = "None"
+			}
+			fmt.Fprintf(&b, "<li class=\"%s\"><h2>%s</h2><p class=\"sub\">%s, level %d. %s</p><dl>"+
+				"<dt>Kills</dt><dd>%d</dd><dt>Deaths</dt><dd>%d</dd><dt>Time in game</dt><dd>%s</dd><dt>Real time</dt><dd>%s</dd>"+
+				"<dt>Best find</dt><dd>%s</dd><dt>How it ended</dt><dd class=\"end\">%s</dd></dl></li>",
+				cls, html.EscapeString(h.Name), html.EscapeString(capFirst(h.Class)), h.Level, titleHTML, h.Kills, h.Deaths,
+				fmtDur(h.GameSecs), fmtDur(h.WallSecs), html.EscapeString(best), html.EscapeString(capFirst(h.Cause)))
 		}
-		b.WriteString("</tbody></table>")
+		b.WriteString("</ul>")
 	}
 	b.WriteString("</main><script src=\"/watch/nav.js\"></script></body></html>")
 	return b.Bytes()

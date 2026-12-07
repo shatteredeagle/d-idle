@@ -489,7 +489,7 @@ func NewFun(c FunConfig) (*Fun, error) {
 		f.Hall = hd
 		sec.Register(HallSectionID, hd.Section())
 	}
-	f.Return = ReturnConfig{Hub: c.Hub, Events: f.Away, Visit: c.Visit, Speed: c.Speed, Sections: sec, Notes: c.Notes, Rules: c.Rules}
+	f.Return = ReturnConfig{Hub: c.Hub, Events: f.Away, Visit: c.Visit, Speed: c.Speed, Sections: sec, Notes: c.Notes, Rules: c.Rules, Waiting: f.returnWaiting}
 	if f.Unlocks != nil {
 		f.Return.OnRead = func(d ReturnData) { // the first expedition card the viewer is shown
 			if len(d.Trips) > 0 {
@@ -1147,4 +1147,17 @@ func short(s string, n int) string {
 		return s[:n]
 	}
 	return s
+}
+
+// returnWaiting is ReturnConfig.Waiting: what the quest board holds for the player (a pending item choice, a failed
+// hand-in). QuestBoard is bound after NewFun, so it is read at request time; no board or no desk: nothing waits.
+func (f *Fun) returnWaiting() []WaitingItem {
+	if f.QuestBoard == nil {
+		return nil
+	}
+	d := f.QuestBoard.desk()
+	if d == nil {
+		return nil
+	}
+	return WaitingFromBoard(d.View())
 }
