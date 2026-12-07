@@ -79,7 +79,7 @@ func (f *Fighter) evadeBounded(ctx context.Context, from, to input.Point) error 
 // end of the step, not an error.
 func (f *Fighter) boundedMove(ctx context.Context, to input.Point) error {
 	step := time.Duration(max(f.tune().CrowdStepSec, 1)) * time.Second
-	wctx, cancel := gclock.WithTimeout(input.WithNoYield(ctx), step)
+	wctx, cancel := gclock.ClockTimeout(input.WithNoYield(ctx), f.e.Clock, step) // game time (card gameclock)
 	defer cancel()
 	err := f.move(wctx, to)
 	if err != nil && ctx.Err() == nil && wctx.Err() != nil {

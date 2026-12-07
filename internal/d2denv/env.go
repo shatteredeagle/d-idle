@@ -396,6 +396,16 @@ func (l *LateClock) StopAfter(d time.Duration, fn func()) bool {
 	return true
 }
 
+// AfterGame is gclock.GameTimer: under lockstep fn runs on the stepping goroutine after d of virtual time (Pacer.AfterGame);
+// ok is false on a wall clock, where gclock.ClockTimeout keeps its wall deadline.
+func (l *LateClock) AfterGame(d time.Duration, fn func()) (stop func(), ok bool) {
+	p := l.p.Load()
+	if p == nil {
+		return nil, false
+	}
+	return p.AfterGame(d, fn)
+}
+
 type stepHook struct {
 	fn   func()
 	busy atomic.Bool

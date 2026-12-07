@@ -35,6 +35,7 @@ type Pacer struct {
 	ticks  int
 	err    error
 	watch  *watcher
+	timers []*gameTimer // AfterGame registrations, fired on the stepping goroutine
 }
 
 func (p *Pacer) ctx() context.Context {
@@ -106,7 +107,11 @@ func (p *Pacer) Sleep(d time.Duration) {
 			lost := n * int(TickDur/time.Millisecond)
 			p.carry += lost
 			p.cur += lost
+			due := p.dueTimers()
 			p.mu.Unlock()
+			for _, fn := range due {
+				fn()
+			}
 			// A dead channel must not race the virtual clock: live (D2DPACE) the vanished socket let 27000 virtual
 			// seconds pass in 5 wall minutes, every no-progress timer fired at once and the ladder burned its rungs
 			// in a second. Wait the real time too, so an outage is timed as in real time.
@@ -116,8 +121,12 @@ func (p *Pacer) Sleep(d time.Duration) {
 		p.ticks += k
 		p.lastOK.Store(time.Now().UnixNano())
 		p.follow(ci.GameMS)
+		due := p.dueTimers()
 		fn := p.dueWatch()
 		p.mu.Unlock()
+		for _, t := range due {
+			t()
+		}
 		if fn != nil {
 			fn()
 		}
@@ -169,6 +178,50 @@ func (p *Pacer) dueWatch() func() {
 		}()
 		w.fn()
 	}
+}
+
+// gameTimer is one AfterGame registration: fn runs once when virtual time reaches at (ms).
+type gameTimer struct {
+	at int
+	fn func()
+}
+
+// AfterGame runs fn once, on the goroutine that steps the game, right after the step with which d of virtual time has passed
+// (at most one Sleep chunk late). It is the game-time deadline of gclock.ClockTimeout: a wall timer does not follow virtual
+// time (the lab steps about ten game seconds per wall second), and a timer goroutine would make two same-seed runs diverge
+// (docs/d2d-determinism.md). fn must not block; it may call stop. ok is always true.
+func (p *Pacer) AfterGame(d time.Duration, fn func()) (stop func(), ok bool) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	p.sync()
+	t := &gameTimer{at: p.cur + max(int(d/time.Millisecond), 0), fn: fn}
+	p.timers = append(p.timers, t)
+	return func() {
+		p.mu.Lock()
+		defer p.mu.Unlock()
+		for i, x := range p.timers {
+			if x == t {
+				p.timers = append(p.timers[:i], p.timers[i+1:]...)
+				return
+			}
+		}
+	}, true
+}
+
+// dueTimers (caller holds mu) removes and returns the fns of the timers virtual time has reached, in registration order.
+func (p *Pacer) dueTimers() []func() {
+	var due []func()
+	keep := p.timers[:0]
+	for _, t := range p.timers {
+		if p.cur >= t.at {
+			due = append(due, t.fn)
+		} else {
+			keep = append(keep, t)
+		}
+	}
+	clear(p.timers[len(keep):])
+	p.timers = keep
+	return due
 }
 
 // Stats returns the step calls and ticks stepped so far, and the virtual time elapsed.

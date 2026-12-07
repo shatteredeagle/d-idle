@@ -65,3 +65,39 @@ func TestPacerNowIsNotZeroTime(t *testing.T) {
 		t.Fatal("virtual time 0 must not read as the zero Time")
 	}
 }
+
+// AfterGame fires on the stepping goroutine after the step that reached d of virtual time; a stopped timer never fires (card
+// gameclock: the game-time slice deadline of gclock.ClockTimeout).
+func TestPacerAfterGame(t *testing.T) {
+	path, cleanup, err := fake.TempSocket()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cleanup()
+	srv, err := fake.New(path, fake.Sample(), fake.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer srv.Close()
+	c := d2dctl.New(path, d2dctl.Options{Timeout: 2 * time.Second})
+	defer c.Close()
+	p := &Pacer{C: c, Chunk: 4}
+	var fired, stopped int
+	if _, ok := p.AfterGame(200*time.Millisecond, func() { fired++ }); !ok {
+		t.Fatal("not ok")
+	}
+	stop, _ := p.AfterGame(100*time.Millisecond, func() { stopped++ })
+	stop()
+	p.Sleep(160 * time.Millisecond) // 4 ticks
+	if fired != 0 {
+		t.Fatalf("fired at %v", p.Now())
+	}
+	p.Sleep(40 * time.Millisecond)
+	if fired != 1 || stopped != 0 {
+		t.Fatalf("fired %d stopped %d", fired, stopped)
+	}
+	p.Sleep(400 * time.Millisecond)
+	if fired != 1 || len(p.timers) != 0 {
+		t.Fatalf("fired %d timers left %d", fired, len(p.timers))
+	}
+}
