@@ -251,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1851bb4fe 12-07 10:23 `Merge agent/fetishfix: Merge branch 'main' into fetishfix` (fetishfix)
+- f8a451e0f 12-07 10:22 `Merge branch 'main' into fetishfix` (-)
 - 8ffba293c 12-07 10:17 `Merge agent/fetishaura: Merge branch 'main' into fetishaura` (fetishaura)
 - b650f1e89 12-07 10:16 `Merge agent/questbot: Merge branch 'main' into questbot` (questbot)
 - 26ccc562d 12-07 10:15 `Merge branch 'main' into fetishaura` (-)
@@ -259,6 +261,4 @@
 - a09ba2f6b 12-07 10:13 `Merge branch 'main' into q31check` (-)
 - 1a0944ab9 12-07 10:02 `Merge agent/rewardpaid: Merge branch 'main' into rewardpaid` (rewardpaid)
 - c4509fb33 12-07 10:01 `Merge branch 'main' into rewardpaid` (-)
-- f7defc67c 12-07 10:00 `Merge agent/questverbs: Merge branch 'main' into questverbs` (questverbs)
-- 343f05642 12-07 09:59 `Merge branch 'main' into questverbs` (-)
 <!-- statusgen:end -->
