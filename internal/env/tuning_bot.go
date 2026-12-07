@@ -58,7 +58,6 @@ type BotTuning struct {
 	CorpseMinValue      int // gold-equivalent below which the in-field corpse run is skipped outright
 	CorpseReachLvl      int // a corpse area is in reach when its monster level (else its plan enter level) is at most clvl plus this
 	CorpseSpotTries     int // corpse runs to one death spot (area and nearby cells, 12 h) before the bot gives up on that spot (0 = no limit)
-	CorpseSpiralRun     int // [dark-launch] 1: a death spiral or crowd spot with the weapon or body armour on the body becomes a gear-first corpse run, not an abandon
 	// Early death (TASK-39): a pack we fled from is not walked back into, and a potion burst becomes a retreat.
 	StalePackHostiles   int // hostiles within the fight radius at a chicken, portal or crowd exit that make the area a stale pack (0 = rule off)
 	StalePackMinutes    int // minutes the stale pack keeps the area out of the planner and the portal return unless the kit is rebuilt
@@ -184,7 +183,7 @@ func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
 		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, FieldPauseWatch: 1,
-		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 1, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, CorpseReachLvl: 2, CorpseSpotTries: 3, CorpseSpiralRun: 0, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
+		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 1, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
 		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		Invariants: 1, TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
@@ -272,8 +271,6 @@ func botKnobs() []Knob {
 			Desc: "A corpse is fetched when its area's monster level is at most the character level plus this (the plan's enter level when the monster level is unknown). 2 matches the death rule that calls an area clearly too high at 3 levels over. Card corpseretrieve."},
 		{Key: "bot.corpseSpotTries", Label: "Corpse runs per death spot", Unit: "count", Default: 3, Min: 0, Max: 9, HigherIsBetter: true,
 			Desc: "Corpse runs the bot makes to one death spot (same area, nearby cells, last 12 h, counted over all deaths there) before it gives up on that spot and lets a fresh game move the corpse to town. 0 = no limit. Card corpseretrieve."},
-		{Key: "bot.corpseSpiralRun", Label: "Corpse run after a death spiral", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
-			Desc: "[dark-launch] 1: when a death spiral, a crowd spot or recent deaths would abandon a body that holds the weapon or the body armour, the bot heals, buys potions and rebuys gear in town first and then goes back for it (the area ban is lifted for that corpse run only, bot.corpseSpotTries still caps it). 0 = abandon and let a fresh game move the corpse to town. Card corpseretrieve."},
 		{Key: "bot.navSkipSec", Label: "Nav-stuck area skip", Unit: "s", Default: 150, Min: 30, Max: 900,
 			Desc: "How long a navigation fault (stuck, no exit to the area) keeps the planner out of an area. Short on purpose: it is a bot fault, not danger."},
 		{Key: "bot.noExitCoolSec", Label: "Cool-down after a no-exit failure", Unit: "s", Default: 20, Min: 0, Max: 300,
