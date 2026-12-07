@@ -45,8 +45,8 @@ type WaveOpts struct {
 	Poll         time.Duration // default 250 ms
 	BaalGoneWait time.Duration // wait for the throne Baal to leave after wave 5 (default 3 min, S)
 	SeenWait     time.Duration // without a throne Baal in view after this long the loop assumes the waves are over (default 10 s)
-	DrinkPct     int           // default 50
-	ChickenPct   int           // default 12
+	DrinkPct     int           // default: the Baal row of scriptlines.json
+	ChickenPct   int           // default: the Baal row of scriptlines.json
 	// AbortClasses end the run when one is in view: souls and dolls in the throne (S Kolbot quits on them; ids U).
 	AbortClasses []int
 }
@@ -76,11 +76,17 @@ func (o WaveOpts) withDefaults() WaveOpts {
 	if o.SeenWait <= 0 {
 		o.SeenWait = 10 * time.Second
 	}
-	if o.DrinkPct <= 0 {
-		o.DrinkPct = 50
-	}
-	if o.ChickenPct <= 0 {
-		o.ChickenPct = 12
+	if o.DrinkPct <= 0 || o.ChickenPct <= 0 { // the wave loop is Baal's fight: his script row owns the lines
+		l, err := ScriptLines(NameBaal)
+		if err != nil {
+			panic(err)
+		}
+		if o.DrinkPct <= 0 {
+			o.DrinkPct = l.DrinkPct
+		}
+		if o.ChickenPct <= 0 {
+			o.ChickenPct = l.ChickenPct
+		}
 	}
 	return o
 }

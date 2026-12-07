@@ -625,7 +625,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merchire.md](merchire.md): merchire: drill D8.h, paid hire at the hirer (status: current. Tags: V verified, S secondary, U unverified. Offline only: nothing here ran on the game (not...)
 - [merclive.md](merclive.md): merclive: P18 merc claim, hire and revive live on d2d (2026-11-04) (status: current. Tags: V = ran live this card, S = secondary, U = unverified. d2d lab fork binary d2d.lab-cheats3...)
 - [mercrevive.md](mercrevive.md): Merc revive stall: knob first (card mercrevive) (status: offline, nothing verified live. Source: user decision 2026-11-04; analysis in docs/andarielplan.md section 5.)
-- [nav-template-coverage.md](nav-template-coverage.md): Nav template coverage: the per-template navigation proof (status: current. Card navtemplate (TASK-11300). Plan: d2-level-generation-chunks-2026-12-07 section 4, steps 1 to...)
+- [nav-corpus.md](nav-corpus.md): Nav map corpus and the transition coverage gate (status: current. Card navcorpus (TASK-10910), after navexec and navact25 of the nav rebuild...)
+- [nav-template-coverage.md](nav-template-coverage.md): Nav template coverage: the per-template navigation proof (status: current. Cards navtemplate (TASK-11300) and navtemplate2 (TASK-11742: presets 120/121, Act 3 renderer)....)
 - [nav-transitions.md](nav-transitions.md): Nav transitions: the table and the executor (status: current. Card navexec (TASK-9610), step T3 of nav-root-cause-2026-12-07, ordered by the ledger in...)
 - [nav.md](nav.md): nav: walking, exits, waypoints, exploration (agent NAV)
 - [navexit21.md](navexit21.md): NAVEXIT21: "no exit to that level: level 1 from 2"
@@ -1083,6 +1084,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [api-credits.md](process/api-credits.md): API credits: PR review and the optional Haiku tick
 - [autoflip.md](process/autoflip.md): Autoflip
 - [backlog-board-nas.md](process/backlog-board-nas.md): Backlog.md web board on the NAS (read-only mirror) (status: DEPLOYED 2026-11-05 as a NAS Docker-tab template (variant B: own br0 address behind Nginx Proxy Manager...)
+- [backlog-drift-2026-12-07.md](process/backlog-drift-2026-12-07.md): Backlog drift, 2026-12-07
 - [barbarian-support.md](process/barbarian-support.md): Barbarian Frenzy: what the engine plays, and what a later card must build (status: current (card barb1, 2026-11-20; Fable roadmap Q8, class 4 after the Sorceress fire build, the Necromancer...)
 - [baseline-runs.md](process/baseline-runs.md): Baseline runs: the extra original-game runs (card baselineruns) (status: current, PREPARED ONLY (2026-11-01). Nothing here was run live; no game was started. The launcher is...)
 - [board-cards.md](process/board-cards.md): Board cards (status: moved to the private ops repo (d2lod-ops, `docs/process/board-cards.md`). Not part of the public tree.)
@@ -1106,6 +1108,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [d2d-worker-host.md](process/d2d-worker-host.md): d2d worker host (status: moved to the private ops repo (d2lod-ops, `docs/process/d2d-worker-host.md`). Not part of the public tree.)
 - [d2dfarm.md](process/d2dfarm.md): d2dfarm: distributed d2d test nodes (status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden...)
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default (fast-lane.md, card...)
+- [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
 - [dispatcher-brief-proposed.md](process/dispatcher-brief-proposed.md): Dispatcher brief, proposed replacement (agent ROADMAP, 2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [dispatcher-brief.md](process/dispatcher-brief.md): Dispatcher brief (status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree.)
 - [doc-audit.md](process/doc-audit.md): Doc audit (2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
@@ -1463,6 +1466,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [necromancer-act1-drill-2026-11-22.md](probes/necromancer-act1-drill-2026-11-22.md): Necromancer earned Act 1 drill (card necrodrill, 2026-11-22) (status: current. Verdict: BLOCKED, NOT ready to play. Tags: V verified in a named run, S read in a log, U...)
 - [necromancer-compare-2026-12-05.md](probes/necromancer-compare-2026-12-05.md): Necromancer build comparison: Andariel arena, table A against table B (2026-12-05) (status: INTERIM. Phase 1 merged (agent/necroready2); necroneeds landed on agent/necroready3; the Phase 2 sweep is...)
 - [necromancer-readiness-2026-11-22.md](probes/necromancer-readiness-2026-11-22.md): Necromancer readiness audit (card necro2, 2026-11-22) (status: current; section 6 (update after the merges of the same day) supersedes sections 1 to 3 where they differ....)
+- [necrorerun-2026-12-07.md](probes/necrorerun-2026-12-07.md): Necromancer readiness gaps and the Verified arena rerun (card necrorerun, 2026-12-07) (status: current. Tags: V = read or run this card, S = read in code or data, U = not shown. Nothing here ran in the...)
 - [necrosolid-2026-12-06.md](probes/necrosolid-2026-12-06.md): Necromancer clvl 18 Andariel: why the cell was about 50 percent, and what moved it (card necrosolid,... (status: current. Tags: V = read from a run file or log of this card, S = derived, I = interpretation, U = not...)
 - [needs-owner-2026-11-28.md](probes/needs-owner-2026-11-28.md): Needs owner (2026-11-28 night)
 - [neo-incident-2026-12-05.md](probes/neo-incident-2026-12-05.md): Neo incident 2026-12-05 12:30: a surrounded Paladin that did not swing (status: current analysis of one owner report (card neoincident, TASK-1890). Evidence: the Neo's bot, viewer and...)

@@ -247,3 +247,42 @@ func TestCommittedBaselineParses(t *testing.T) {
 		}
 	}
 }
+
+func TestTileListOrderMatchesTheGame(t *testing.T) {
+	k := tileKey{1, 5, 0}
+	open, wall := dt1Tile{Key: k}, dt1Tile{Key: k}
+	wall.Flags[0] = blockWalk
+	fb := dt1Tile{Key: tileKey{10, 0, 0}}
+	cache := map[string][]dt1Tile{"a.dt1": {open, wall}, "b.dt1": {fb}}
+	ts, err := newTileSet(nil, cache, []string{"a.dt1", "b.dt1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// No rarity: the game places the first candidate, which is the file's LAST tile of the key.
+	if vs := ts.pickable(k); len(vs) != 1 || vs[0].Flags[0] != blockWalk {
+		t.Fatalf("no-rarity pick should be the file's last tile of the key: %+v", vs)
+	}
+	// A key with no tile falls back to orientation 10 style 0 sequence 0 of the list (the appended files count).
+	if vs := ts.pickable(tileKey{1, 49, 0}); len(vs) != 1 || vs[0].Key != fb.Key {
+		t.Fatalf("fallback: %+v", vs)
+	}
+	tb := &tables{types: map[int][]string{7: {"x.dt1", "y.dt1"}}}
+	if got := tb.dt1Files(7, 2); len(got) != 1+len(alwaysDT1) || got[0] != "y.dt1" || got[1] != alwaysDT1[0] {
+		t.Fatalf("dt1Files: %v", got)
+	}
+}
+
+func TestWarpOnlyLevelHasNoEdgeTargets(t *testing.T) {
+	if !(levelRow{VisTo: []int{118, 128}}).warpOnly() || (levelRow{VisTo: []int{31, 33}, WalkTo: []int{33}}).warpOnly() || (levelRow{}).warpOnly() {
+		t.Fatal("warpOnly: Vis all by warp only")
+	}
+	tp := tmplOf(3, 1, box(8, "WE", 0))
+	tp.C.Warps = []tilePos{{X: 3, Y: 3}}
+	if n := len(presetTargets(tp.C, true)); n != 3 {
+		t.Fatalf("edges on: %d targets, want W, E and the warp", n)
+	}
+	ts := presetTargets(tp.C, false)
+	if len(ts) != 1 || ts[0].Key != "warp0" {
+		t.Fatalf("edges off: %+v", ts)
+	}
+}
