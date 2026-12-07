@@ -176,6 +176,8 @@ type Fun struct {
 	Support *SupportAPI
 	// Characters mounts GET /api/characters and the four POST routes (charactersapi.go, docs/charselect.md); nil: no routes.
 	Characters *CharactersAPI
+	// Setup mounts GET /api/setup/gamecheck and GET /api/plans (setupapi.go); nil: no routes.
+	Setup *SetupAPI
 	// Merc mounts the mercenary state and Revive mercenary routes (mercapi.go); set it before Serve, nil: no routes.
 	Merc *MercAPI
 	// Vault mounts the Ethereal Vault page and /api/vault (vaultapi.go, docs/vault.md); nil: no routes.
@@ -843,6 +845,10 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	if f.Characters != nil {
 		m.Handle(CharactersRoute, f.Characters.Handler())
 		m.Handle(CharactersRulesRoute, f.Characters.RulesHandler())
+	}
+	if f.Setup != nil {
+		m.Handle(SetupGameCheckRoute, f.Setup.GameCheckHandler())
+		m.Handle(PlansRoute, f.Setup.PlansHandler())
 	}
 	if f.Repair != nil {
 		for _, p := range RepairRoutes {

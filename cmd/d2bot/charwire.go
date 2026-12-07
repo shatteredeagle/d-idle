@@ -14,6 +14,7 @@ import (
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/charsel"
 	"d2lod-bot/internal/paths"
+	"d2lod-bot/internal/points"
 	"d2lod-bot/internal/watch"
 )
 
@@ -43,6 +44,11 @@ func charactersDesk(ip paths.Instance, active func() string, roots []string, r *
 		ExitCode:   exitSwitch,
 		ExitDelay:  switchDelay,
 		SaveDir:    saveFolder(roots, active),
+		// a new hero chosen with a plan starts locked to it: the same state as POST /api/hero/build after the start
+		RecordPlan: func(hero, table string) error {
+			_, err := points.NewStore(questStoreDir(ip.State()), hero).LockBuild(table, 1, time.Now())
+			return err
+		},
 	}
 	if r != nil {
 		m.Begin = func() { r.BeginHardReset() } // the runner must not rejoin the old character while we leave
