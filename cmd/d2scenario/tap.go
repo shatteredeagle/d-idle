@@ -33,13 +33,23 @@ type tapper struct {
 	retryEvery                 float64           // virtual seconds after a park before the player taps "Try again"; 0: a park ends the tapper
 	retries                    int               // "Try again" taps made
 	parkedAt                   float64           // virtual second the current park was first seen (0: none)
+	// A campaign (a quest list or "*") does not end on a park: the player taps Stop on the parked chunk so the board frees
+	// up for the next quest, and leaves that chunk alone for a while (card parkedhead).
+	skipUntil map[string]float64 // "quest/chunk" -> tapper second until which its Start is not tapped
+	stops     map[string]int     // Stop taps per chunk; at tapRetryMax the chunk is skipped for the rest of the run
+	t0        time.Time          // wall start, the clock of a run without a readable virtual clock
 }
 
 // tapRetryMax bounds the "Try again" taps of one run: a chunk the hero cannot do stays parked in the end.
 const tapRetryMax = 8
 
+// tapParkSkipS is how long (tapper seconds) a campaign leaves a chunk it stopped after a park when the scenario sets no
+// tap_retry_min: the other quests of the list get the board meanwhile.
+const tapParkSkipS = 600
+
 func newTapper(view, answer, token, quest string, chunks []string, log io.Writer) *tapper {
-	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log}
+	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log,
+		skipUntil: map[string]float64{}, stops: map[string]int{}, t0: time.Now()}
 	for _, c := range chunks {
 		t.chunks[c] = true
 	}
@@ -58,8 +68,8 @@ type boardView struct {
 	} `json:"blocked"`
 	HandIn any `json:"handIn"`
 	Offers []struct {
-		Quest, Chunk string
-		Startable    bool
+		Quest, Chunk, Why string
+		Startable         bool
 	} `json:"offers"`
 	History []struct{ Quest, Chunk string } `json:"history"`
 	Quests  []struct {
@@ -90,6 +100,47 @@ func (t *tapper) wants(id string) bool {
 }
 
 func (t *tapper) allowed(chunk string) bool { return len(t.chunks) == 0 || t.chunks[chunk] }
+
+// campaign says whether the tapper plays several quests: a park then does not end it.
+func (t *tapper) campaign() bool { return t.quest == "*" || strings.Contains(t.quest, ",") }
+
+// now is the tapper's clock: the bot's virtual second when RunVirtual reads it, else wall seconds since the tapper began.
+func (t *tapper) now() float64 {
+	if t.vnow > 0 {
+		return t.vnow
+	}
+	return time.Since(t.t0).Seconds()
+}
+
+// skipped says whether a campaign leaves this chunk alone after it stopped its park.
+func (t *tapper) skipped(quest, chunk string) bool {
+	k := quest + "/" + chunk
+	return t.stops[k] >= tapRetryMax || t.now() < t.skipUntil[k]
+}
+
+// stopParked is the player's answer to a parked chunk of a campaign (job 20261206-200220-173a4b-f1fcec: Tools of the Trade
+// gave up at 20:19 and held the board, so Andariel read ready and risky with the act gate met for 1.5 h and no Start was ever
+// offered). It taps Stop on the parked chunk, which frees the board, and skips that chunk for a while (tap_retry_min, else
+// tapParkSkipS); after tapRetryMax stops the chunk is left for the rest of the run.
+func (t *tapper) stopParked(ctx context.Context, quest, chunk, why string) string {
+	k := quest + "/" + chunk
+	if t.now() < t.skipUntil[k] && t.now()-(t.skipUntil[k]-t.skipFor()) < 60 {
+		return "" // just stopped: give the board a minute to show it
+	}
+	t.stops[k]++
+	t.skipUntil[k] = t.now() + t.skipFor()
+	tap := "stop " + chunk
+	fmt.Fprintf(t.log, "%s board parked %s/%s: the player taps Stop and plays the other quests (stop %d of %d, skipped for %.0f s): %s\n", time.Now().Format("15:04:05"), quest, chunk, t.stops[k], tapRetryMax, t.skipFor(), why)
+	fmt.Fprintf(t.log, "%s tap %s: %s\n", time.Now().Format("15:04:05"), tap, t.post(ctx, "/api/quests/"+quest+"/cancel", chunk))
+	return tap
+}
+
+func (t *tapper) skipFor() float64 {
+	if t.retryEvery > 0 {
+		return t.retryEvery
+	}
+	return tapParkSkipS
+}
 
 func (t *tapper) get(ctx context.Context) (boardView, error) {
 	var v boardView
@@ -131,7 +182,14 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 	if err != nil {
 		return "", false, err
 	}
-	if v.Blocked != nil && t.quest != "*" && !strings.Contains(t.quest, ",") && v.Blocked.Quest == t.quest {
+	if v.Blocked != nil && t.campaign() && t.wants(v.Blocked.Quest) && t.allowed(v.Blocked.Chunk) {
+		if tap = t.stopParked(ctx, v.Blocked.Quest, v.Blocked.Chunk, v.Blocked.Why); tap != "" {
+			t.Taps = append(t.Taps, tap)
+			t.TapsAt = append(t.TapsAt, t.vnow)
+		}
+		return tap, false, nil
+	}
+	if v.Blocked != nil && !t.campaign() && v.Blocked.Quest == t.quest {
 		if t.retryEvery <= 0 || t.retries >= tapRetryMax || t.vnow <= 0 || !t.allowed(v.Blocked.Chunk) {
 			return "", true, nil
 		}
@@ -163,6 +221,9 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 			for _, c := range q.Chunks {
 				a := c.Action
 				if a == nil || a.Disabled || !t.allowed(c.ID) || a.Verb != "start" && a.Verb != "handin" && !(t.try && a.Verb == "try") {
+					continue
+				}
+				if a.Verb != "handin" && t.campaign() && t.skipped(q.ID, c.ID) {
 					continue
 				}
 				if a.Verb == "handin" && v.HandIn != nil || (a.Verb == "start" || a.Verb == "try") && v.Running != nil {
@@ -218,6 +279,14 @@ func (t *tapper) logWhyNot(v boardView) {
 				continue
 			}
 			line := fmt.Sprintf("not startable %s/%s: state %s readiness %q why %q", q.ID, c.ID, c.State, c.Readiness, c.Why)
+			for _, o := range v.Offers { // a ready chunk with no button: the offer says what holds it (a parked head, a pause)
+				if o.Quest == q.ID && o.Chunk == c.ID && !o.Startable && o.Why != "" {
+					line += fmt.Sprintf(" offer %q", o.Why)
+				}
+			}
+			if t.campaign() && t.skipped(q.ID, c.ID) {
+				line += " (stopped after a park: skipped for now)"
+			}
 			if key := q.ID + "/" + c.ID; line != t.lastWhy[key] {
 				if t.lastWhy == nil {
 					t.lastWhy = map[string]string{}

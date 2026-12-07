@@ -462,3 +462,77 @@ func TestTapperTapsTryAgainAfterThePark(t *testing.T) {
 		t.Fatal("after tapRetryMax retries the park stands")
 	}
 }
+
+// Card parkedhead (job 20261206-200220-173a4b-f1fcec): a campaign list whose earlier quest the board parked never started
+// Andariel, although the act gate lifted its word to risky and the row read ready: the parked head holds the board, so no
+// row offers Start. The player taps Stop on the parked chunk, plays the other quests, and comes back to it later. The tapper
+// holds no class: the two cases are the Paladin evidence (the Smith parked) and a Sorceress-shaped one (the Countess parked).
+func TestTapperCampaignStopsAParkedHead(t *testing.T) {
+	for _, c := range []struct{ class, parkedQuest, parkedChunk string }{
+		{"Paladin", "tools_of_the_trade", "malus"},
+		{"Sorceress", "forgotten_tower", "countess"},
+	} {
+		b := &board{}
+		srv := httptest.NewServer(b.handler(t))
+		var log strings.Builder
+		tp := newTapper(srv.URL, srv.URL, "tok", c.parkedQuest+",sisters_to_the_slaughter", nil, &log)
+		ctx := context.Background()
+		held := fmt.Sprintf(`{"blocked":{"quest":%q,"chunk":%q,"why":"gave up after 3 tries"},
+		 "offers":[{"quest":"sisters_to_the_slaughter","chunk":"andariel","why":"held","startable":false}],
+		 "quests":[{"id":%q,"chunks":[{"id":%q,"state":"blocked","action":{"verb":"retry"}}]},
+		 {"id":"sisters_to_the_slaughter","chunks":[{"id":"andariel","state":"ready","readiness":"risky"}]}]}`, c.parkedQuest, c.parkedChunk, c.parkedQuest, c.parkedChunk)
+		freed := fmt.Sprintf(`{"quests":[{"id":%q,"chunks":[{"id":%q,"state":"ready","readiness":"risky","action":{"verb":"start"}}]},
+		 {"id":"sisters_to_the_slaughter","chunks":[{"id":"andariel","state":"ready","readiness":"risky","action":{"verb":"start"}}]}]}`, c.parkedQuest, c.parkedChunk)
+		b.set(held)
+		tp.vnow = 100
+		if tap, blocked, _ := tp.Step(ctx); tap != "stop "+c.parkedChunk || blocked {
+			t.Fatalf("%s: a parked head of a campaign: tap %q blocked %v, want stop", c.class, tap, blocked)
+		}
+		tp.vnow = 130
+		if tap, _, _ := tp.Step(ctx); tap != "" {
+			t.Fatalf("%s: stop tapped twice before the board moved: %q", c.class, tap)
+		}
+		b.set(freed)
+		tp.vnow = 160
+		if tap, _, _ := tp.Step(ctx); tap != "start andariel" {
+			t.Fatalf("%s: after the stop the risky Andariel row must be tapped, not the stopped chunk: %q", c.class, tap)
+		}
+		tp.vnow = 100 + tapParkSkipS + 1
+		if tap, _, _ := tp.Step(ctx); tap != "start "+c.parkedChunk {
+			t.Fatalf("%s: after the skip the stopped chunk is tapped again in board order: %q", c.class, tap)
+		}
+		b.mu.Lock()
+		got := strings.Join(b.got, ",")
+		b.mu.Unlock()
+		if want := "/api/quests/" + c.parkedQuest + "/cancel,/api/quests/sisters_to_the_slaughter/start,/api/quests/" + c.parkedQuest + "/start"; got != want {
+			t.Fatalf("%s: posts %s, want %s", c.class, got, want)
+		}
+		// after tapRetryMax stops the chunk stays skipped for the rest of the run
+		for i := 1; i < tapRetryMax; i++ {
+			b.set(held)
+			tp.vnow += 2 * tapParkSkipS
+			tp.Step(ctx)
+		}
+		b.set(freed)
+		tp.vnow += 10 * tapParkSkipS
+		if tap, _, _ := tp.Step(ctx); tap != "start andariel" {
+			t.Fatalf("%s: a chunk stopped %d times stays skipped: %q", c.class, tapRetryMax, tap)
+		}
+		srv.Close()
+	}
+}
+
+// The why-not line of a ready row with no button carries the offer's reason (the evidence log read only `why ""`).
+func TestTapperLogsTheOfferReasonOfAHeldRow(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "sisters_to_the_slaughter", nil, &log)
+	b.set(`{"offers":[{"quest":"sisters_to_the_slaughter","chunk":"andariel","why":"Tools of the Trade is paused and holds the board.","startable":false}],
+	 "quests":[{"id":"sisters_to_the_slaughter","chunks":[{"id":"andariel","state":"ready","readiness":"risky"}]}]}`)
+	tp.Step(context.Background())
+	if !strings.Contains(log.String(), `offer "Tools of the Trade is paused and holds the board."`) {
+		t.Fatalf("log %s", log.String())
+	}
+}

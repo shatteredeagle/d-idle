@@ -320,7 +320,9 @@ type Trigger struct {
 	TapTry bool `json:"tap_try,omitempty"`
 	// TapRetryMin makes the tapper press "Try again" (verb retry) on a chunk of its quest the board parked, once this many virtual
 	// minutes have passed since the park, at most tapRetryMax times (the player who levels the hero and tries again; 0: a park
-	// ends the tapper, as before). HTTP tapper on the virtual grid only.
+	// ends the tapper, as before). HTTP tapper on the virtual grid only. A campaign (a comma list or "*") never ends on a park:
+	// it taps Stop on the parked chunk, plays the other quests and taps that chunk again after this many minutes (0: 10
+	// virtual minutes), at most tapRetryMax times (card parkedhead).
 	TapRetryMin int `json:"tap_retry_min,omitempty"`
 	// TapChunks limits the taps to these chunks of the scenario's quest (empty: every chunk, a whole chain).
 	TapChunks []string `json:"tap_chunks,omitempty"`
