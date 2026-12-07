@@ -249,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c51a2e589 12-06 20:22 `Merge agent/armorrebuy: Merge branch 'main' into brokengear` (armorrebuy)
+- 6a061ceb7 12-06 20:21 `Merge branch 'main' into brokengear` (-)
 - 5d73c5573 12-06 20:11 `Merge agent/monkgate: monkgate: card result and criteria` (monkgate)
 - 9c239e325 12-06 19:48 `Merge agent/corpseretrieve: corpseretrieve: knobs.md for the three corpse knobs` (corpseretrieve)
 - 2827db2c4 12-06 19:16 `Merge agent/weaponrebuy: weaponrebuy: the poverty rebuy spends the whole purse and tops it up from the stash` (weaponrebuy)
@@ -257,6 +259,4 @@
 - df71a6aab 12-06 18:40 `Merge remote-tracking branch 'origin/main' into agent/necrosolid` (-)
 - 26117f773 12-06 18:38 `Merge agent/mercchores: Merge branch 'main' into mercchores` (mercchores)
 - abc88cee8 12-06 18:37 `Merge branch 'main' into mercchores` (-)
-- 81de3819a 12-06 18:27 `Merge agent/mirrorfacts: Merge origin/main into mirrorfacts` (mirrorfacts)
-- 7d4a387b3 12-06 18:23 `Merge origin/main into mirrorfacts` (-)
 <!-- statusgen:end -->
