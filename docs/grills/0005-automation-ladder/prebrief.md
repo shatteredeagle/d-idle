@@ -15,7 +15,7 @@ This is ONE decision (the ladder as the product shape). Anything else found on t
 - [ADR 0015](../../adr/0015-goals-acceptance-on-game-exe.md) (goals G-A to G-F, "done means", the parked list) and [ADR 0009](../../adr/0009-d2d-primary-backend.md) (d2d is the primary backend, so custom objects are possible).
 - [docs/decisions.md](../../decisions.md) block "Current truth" (wins over older text).
 - `PLAN.md` lines 85 to 87: softcore first, hardcore later as the rebirth (prestige) mechanic, the meta-game layer PARKED, `Tuning` metadata and the data-only `goals.Upgrade` contract.
-- [docs/roadmap.md](../../roadmap.md) M6 (idle layer: "defined by a grill after M5", parked), [docs/capabilities.md](../../capabilities.md) (what is proven live), [docs/cards.md](../../cards.md) (cap of 12 open cards, each mapped to one goal).
+- [docs/roadmap.md](../../roadmap.md) M6 (idle layer: "defined by a grill after M5", parked), [docs/capabilities.md](../../capabilities.md) (what is proven live), [docs/cards.md](../../BACKLOG.md) (cap of 12 open cards, each mapped to one goal).
 
 ## 3. Already DECIDED by the user (do not re-ask; challenge only if the user reopens)
 

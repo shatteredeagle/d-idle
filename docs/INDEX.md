@@ -625,6 +625,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merchire.md](merchire.md): merchire: drill D8.h, paid hire at the hirer (status: current. Tags: V verified, S secondary, U unverified. Offline only: nothing here ran on the game (not...)
 - [merclive.md](merclive.md): merclive: P18 merc claim, hire and revive live on d2d (2026-11-04) (status: current. Tags: V = ran live this card, S = secondary, U = unverified. d2d lab fork binary d2d.lab-cheats3...)
 - [mercrevive.md](mercrevive.md): Merc revive stall: knob first (card mercrevive) (status: offline, nothing verified live. Source: user decision 2026-11-04; analysis in docs/andarielplan.md section 5.)
+- [nav-corpus.md](nav-corpus.md): Nav map corpus and the transition coverage gate (status: current. Card navcorpus (TASK-10910), after navexec and navact25 of the nav rebuild...)
 - [nav-template-coverage.md](nav-template-coverage.md): Nav template coverage: the per-template navigation proof (status: current. Card navtemplate (TASK-11300). Plan: d2-level-generation-chunks-2026-12-07 section 4, steps 1 to...)
 - [nav-transitions.md](nav-transitions.md): Nav transitions: the table and the executor (status: current. Card navexec (TASK-9610), step T3 of nav-root-cause-2026-12-07, ordered by the ledger in...)
 - [nav.md](nav.md): nav: walking, exits, waypoints, exploration (agent NAV)
@@ -1083,6 +1084,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [api-credits.md](process/api-credits.md): API credits: PR review and the optional Haiku tick
 - [autoflip.md](process/autoflip.md): Autoflip
 - [backlog-board-nas.md](process/backlog-board-nas.md): Backlog.md web board on the NAS (read-only mirror) (status: DEPLOYED 2026-11-05 as a NAS Docker-tab template (variant B: own br0 address behind Nginx Proxy Manager...)
+- [backlog-drift-2026-12-07.md](process/backlog-drift-2026-12-07.md): Backlog drift, 2026-12-07
 - [barbarian-support.md](process/barbarian-support.md): Barbarian Frenzy: what the engine plays, and what a later card must build (status: current (card barb1, 2026-11-20; Fable roadmap Q8, class 4 after the Sorceress fire build, the Necromancer...)
 - [baseline-runs.md](process/baseline-runs.md): Baseline runs: the extra original-game runs (card baselineruns) (status: current, PREPARED ONLY (2026-11-01). Nothing here was run live; no game was started. The launcher is...)
 - [board-cards.md](process/board-cards.md): Board cards (status: moved to the private ops repo (d2lod-ops, `docs/process/board-cards.md`). Not part of the public tree.)
@@ -1106,6 +1108,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [d2d-worker-host.md](process/d2d-worker-host.md): d2d worker host (status: moved to the private ops repo (d2lod-ops, `docs/process/d2d-worker-host.md`). Not part of the public tree.)
 - [d2dfarm.md](process/d2dfarm.md): d2dfarm: distributed d2d test nodes (status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden...)
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default (fast-lane.md, card...)
+- [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
 - [dispatcher-brief-proposed.md](process/dispatcher-brief-proposed.md): Dispatcher brief, proposed replacement (agent ROADMAP, 2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [dispatcher-brief.md](process/dispatcher-brief.md): Dispatcher brief (status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree.)
 - [doc-audit.md](process/doc-audit.md): Doc audit (2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
