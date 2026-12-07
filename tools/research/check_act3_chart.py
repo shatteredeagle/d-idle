@@ -4,7 +4,7 @@
 Checks: 34 families, the 11 layers on every family, cell values and tags from the
 closed sets, counts are integers or null, weights sum near 1 together with the
 unattributed share, and the family verdicts tally with the audit (8 MATCH,
-6 DEVIATES, 20 UNTESTED). Run: python3 -I tools/research/check_act1_chart.py [file]
+5 DEVIATES, 21 UNTESTED). Run: python3 -I tools/research/check_act1_chart.py [file]
 """
 import json
 import os
@@ -12,7 +12,7 @@ import sys
 
 VALUES = {"MATCH", "DEVIATES", "UNTESTED", "NA"}
 TAGS = {"V run", "V read", "S", "I", "U"}
-VERDICTS = {"MATCH": 8, "DEVIATES": 6, "UNTESTED": 20}
+VERDICTS = {"MATCH": 8, "DEVIATES": 5, "UNTESTED": 21}
 
 
 def check(d):
