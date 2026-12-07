@@ -274,6 +274,7 @@ type Runner struct {
 type loopState struct {
 	gen              uint64 // generation the fields below belong to
 	failures         int    // consecutive failed actions
+	failFighting     bool   // failFight runs its sweep: a failure inside it waits as before (card monkgate)
 	stuckStage       int
 	legFail          legFault // the last travel leg that failed (L1: one cause is charged once)
 	legFailAt        time.Time
