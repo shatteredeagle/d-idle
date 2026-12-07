@@ -60,6 +60,7 @@ def check(d):
     rest = d.get("kill_mix", {}).get("unattributed_pct", 0) / 100.0
     if not 0.98 <= total + rest <= 1.02:
         errs.append("weights %.4f + unattributed %.4f not near 1" % (total, rest))
+    tally = {k: tally.get(k, 0) for k in VERDICTS}
     if tally != VERDICTS:
         errs.append("verdict tally %r, audit says %r" % (tally, VERDICTS))
     return errs
