@@ -1,7 +1,7 @@
 ---
 id: TASK-11300
 title: 'navtemplate: per-template navigation proof over the level templates'
-status: Queued
+status: In Progress
 assignee:
   - pro-runner
 created_date: '2026-12-07T20:40:00Z'
