@@ -1226,6 +1226,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
 - [actmetrics.md](probes/actmetrics.md): Per-act segment metrics for Proving Ground runs (card actmetrics, 2026-12-02) (status: tool and assert merged with the card; numbers below are from the finished Paladin quests proof...)
 - [admission-differential-2026-11-28.md](probes/admission-differential-2026-11-28.md): Admission differential, 2026-11-28 (card admissiondiff) (status: current. Offline only: no game, no soak, no live run. Tags: V = run today in this worktree, U = not verified.)
