@@ -255,14 +255,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be8793a80 12-07 14:58 `Merge agent/choiceui: Merge branch 'main' into choiceui` (choiceui)
+- 0551cc5a2 12-07 14:55 `Merge branch 'main' into choiceui` (-)
 - 42f485093 12-07 14:16 `Merge agent/sliceab2: Merge branch 'main' into sliceab2` (sliceab2)
 - f2ef1d6a9 12-07 14:14 `Merge branch 'main' into sliceab2` (-)
+- e3e1de75b 12-07 14:10 `Merge branch 'main' into choiceui` (-)
 - 92e8e5ed3 12-07 13:59 `Merge agent/navexec: Merge branch 'main' into navexec` (navexec)
 - 70b4e2447 12-07 13:57 `Merge branch 'main' into navexec` (-)
 - 80240bd71 12-07 13:47 `Merge agent/choiceservice: Merge branch 'main' into choiceservice` (choiceservice)
 - cef32f66a 12-07 13:45 `Merge branch 'main' into choiceservice` (-)
 - 86fec41e7 12-07 13:37 `Merge agent/macprune: Merge branch 'main' into macprune` (macprune)
-- ae98d9a91 12-07 13:36 `Merge branch 'main' into macprune` (-)
-- 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
-- 803622886 12-07 13:28 `Merge branch 'main' into sliceab` (-)
 <!-- statusgen:end -->
