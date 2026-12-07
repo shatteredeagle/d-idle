@@ -23,6 +23,8 @@ owns:
   - "internal/watch/web/vault.css"
   - "internal/watch/web/vault.json"
   - "internal/watch/testdata/vault_logic.mjs"
+  - "internal/watch/assetbudget_test.go"
+  - "docs/ui-design-system.md"
   - "tools/uishots/vaultcheck.py"
   - "tools/uishots/vaultwords_test.go"
 evidence: "tools/uishots/vaultcheck.py on the fixture server (pop, empty, eth, eth-short, revealing at 390 and 1280 px): one header, no sideways scroll, no control under 44 px, no question text, no Ether; go test ./tools/uishots -run VaultPageWords"

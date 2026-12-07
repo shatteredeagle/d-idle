@@ -244,13 +244,9 @@ export function mountVault(d) {
   const floatG = el('div', 'vt-float'); floatG.hidden = true; floatG.setAttribute('aria-hidden', 'true'); // follows the pointer during a drag
   page.append(head, legend, banner, tabBar, tools, fbar, identWhys, saChip, filters, bar, body, floatG);
   root.replaceChildren ? root.replaceChildren(page, sheetWrap) : (root.appendChild(page), root.appendChild(sheetWrap));
-  // Server lines (the quote, the wallet chip, reasons) still say Ether: one sweep keeps every word on the page plain.
-  const sweep = (n) => {
-    if (!doc.createTreeWalker) return;
-    const w = doc.createTreeWalker(n, 4); let t;
-    while ((t = w.nextNode())) { const x = plain(t.nodeValue); if (x !== t.nodeValue) t.nodeValue = x; }
-  };
-  if (win && win.MutationObserver) { let busy = false; new win.MutationObserver(() => { if (busy) return; busy = true; sweep(page); sweep(sheetWrap); busy = false; }).observe(root, { childList: true, subtree: true, characterData: true }); }
+  // Server lines still say Ether: one sweep keeps every word on the page plain.
+  const sweep = (n) => { const w = doc.createTreeWalker(n, 4); let t, x; while ((t = w.nextNode())) if ((x = plain(t.nodeValue)) !== t.nodeValue) t.nodeValue = x; };
+  if (win && win.MutationObserver && doc.createTreeWalker) new win.MutationObserver(() => { sweep(page); sweep(sheetWrap); }).observe(root, { childList: true, subtree: true, characterData: true });
 
   // ---- loading ----
   const tabParam = () => (S.tab && S.tab !== TAB_ALL ? S.tab : '');
@@ -362,7 +358,6 @@ export function mountVault(d) {
 
   function drawHead() {
     const v = S.view, c = v && v.capacity;
-    heroName.textContent = ''; // the shared header already names the hero
     const kept = v && v.capacity ? v.capacity.count : 0, tv0 = v && v.tabs ? tabsView() : null, tabsN = tv0 ? tv0.tabs.length : 0;
     heroName.textContent = v ? [fmt(tabsN ? T.keptCount : T.keptCountNoTabs, { n: kept, t: tabsN })].filter(Boolean).join(', ') : '';
     const cv = capacityView(c, T, v);

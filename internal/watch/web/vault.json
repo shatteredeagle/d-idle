@@ -1,10 +1,8 @@
 {
   "title": "Vault",
   "headTitle": "What your hero kept",
-  "currencyName": "Vault points",
   "keptCount": "{n} items kept in {t} tabs",
   "keptCountNoTabs": "{n} items kept",
-  "legendLead": "Letters on a tile:",
   "loading": "Loading the vault...",
   "loadError": "The vault could not be read.",
   "retry": "Try again",

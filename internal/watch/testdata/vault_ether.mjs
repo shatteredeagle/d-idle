@@ -45,8 +45,8 @@ ok(posts.length === 0 && has('needs the vault switched on'), 'a placeholder pres
 // a wallet with 35 Ether: the chip, a real Upgrade, no Refund yet
 wallet = eth(35, []);
 await page.reload(false);
-ok(!find('wallet').hidden && find('wallet').textContent === 'Ether 35', 'wallet chip');
-ok(find('upgrade').attrs['aria-disabled'] === 'false' && find('upgrade').textContent === 'Upgrade +200 for 20 Ether', 'upgrade enabled with the price: ' + find('upgrade').textContent);
+ok(!find('wallet').hidden && find('wallet').textContent === 'Vault points 35', 'wallet chip');
+ok(find('upgrade').attrs['aria-disabled'] === 'false' && find('upgrade').textContent === 'Upgrade +200 for 20 Vault points', 'upgrade enabled with the price: ' + find('upgrade').textContent);
 ok(find('downgrade').hidden, 'no refund with nothing owned');
 
 // the confirm sheet: words, cancel posts nothing
@@ -60,11 +60,11 @@ await find('upgrade').click();
 reply = () => { vcap = 600; wallet = eth(15, ['v1']); return { ok: true, changed: true, step: 'v1', price: 20, balance: 15, capacity: 600 }; };
 await find('sheet-go').click();
 ok(posts[0] === '/api/vault/upgrade {"step":"v1"}', 'post body ' + posts[0]);
-ok(find('wallet').textContent === 'Ether 15' && has('Capacity is now 600. 15 Ether left.'), 'read back after the press');
+ok(find('wallet').textContent === 'Vault points 15' && has('Capacity is now 600. 15 Vault points left.'), 'read back after the press');
 ok(sheet().hidden, 'sheet closed');
 
 // a short balance: aria-disabled with the number, a press says it, no sheet
-ok(find('upgrade').attrs['aria-disabled'] === 'true' && has('Need 25 more Ether'), 'short balance reason');
+ok(find('upgrade').attrs['aria-disabled'] === 'true' && has('Need 25 more Vault points'), 'short balance reason');
 posts = [];
 await find('upgrade').click();
 ok(sheet().hidden && posts.length === 0, 'no sheet and no post when short');
@@ -75,19 +75,19 @@ ok(!find('downgrade').hidden && find('downgrade').attrs['aria-disabled'] === 'tr
 await find('downgrade').click();
 ok(sheet().hidden && posts.length === 0, 'refused refund opens nothing');
 vcount = 100; wallet = eth(15, ['v1']); await page.reload(false);
-ok(find('downgrade').attrs['aria-disabled'] === 'false' && find('downgrade').textContent === 'Refund last step for 20 Ether', 'refund label');
+ok(find('downgrade').attrs['aria-disabled'] === 'false' && find('downgrade').textContent === 'Refund last step for 20 Vault points', 'refund label');
 await find('downgrade').click();
-ok(has('Gives back step v1 for 20 Ether (15 becomes 35)') && has('holds 100 records'), 'refund sheet words');
+ok(has('Gives back step v1 for 20 Vault points (15 becomes 35)') && has('holds 100 records'), 'refund sheet words');
 reply = () => { vcap = 400; wallet = eth(35, []); return { ok: true, changed: true, step: 'v1', price: 20, balance: 35, capacity: 400 }; };
 await find('sheet-go').click();
-ok(posts[0] === '/api/vault/downgrade {"step":"v1"}' && has('Refunded. Capacity is now 400. 35 Ether in the wallet.'), 'refund pressed and read back');
+ok(posts[0] === '/api/vault/downgrade {"step":"v1"}' && has('Refunded. Capacity is now 400. 35 Vault points in the wallet.'), 'refund pressed and read back');
 
 // refusals from the server are never drawn as success and carry their numbers
 wallet = eth(35, []); await page.reload(false);
 await find('upgrade').click();
 reply = { ok: false, code: 'insufficient', need: 7, error: 'raw' };
 await find('sheet-go').click();
-ok(has('Not enough Ether: 7 more needed.') && !has('Capacity is now'), '402 text');
+ok(has('Not enough Vault points: 7 more needed.') && !has('Capacity is now'), '402 text');
 wallet = eth(35, ['v1']); vcount = 560; vcap = 600; await page.reload(false);
 reply = { ok: false, code: 'in-use', count: 560, fitsTier: 400, error: 'raw' };
 await page.pressEther('downgrade', 'v1');
@@ -101,7 +101,7 @@ ok(has('the server says'), 'unknown code falls back to the server sentence');
 
 // the poll refreshes the balance when only it moved
 wallet = eth(99, ['v1']); later.q.splice(0).forEach((f) => f()); await tick(); await tick();
-ok(find('wallet').textContent === 'Ether 99', 'poll refreshes the chip: ' + find('wallet').textContent);
+ok(find('wallet').textContent === 'Vault points 99', 'poll refreshes the chip: ' + find('wallet').textContent);
 
 for (const w of dWhy.unexplained(all(root))) fails.push('why: ' + w);
 console.log(JSON.stringify({ fails }));
