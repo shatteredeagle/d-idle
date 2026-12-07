@@ -256,6 +256,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b7f642f30 12-07 15:26 `Merge agent/navprior: Merge branch 'main' into navprior` (navprior)
+- 28bd591d3 12-07 15:24 `Merge branch 'main' into navprior` (-)
 - 9e17b7f52 12-07 15:15 `Merge agent/navvoid9905: Merge branch 'main' into navvoid9905` (navvoid9905)
 - c5f1a2445 12-07 15:13 `Merge branch 'main' into navvoid9905` (-)
 - 52445ee0a 12-07 15:08 `Merge agent/sliceab3: Merge branch 'main' into sliceab3` (sliceab3)
@@ -264,6 +266,4 @@
 - 7d9b68ef0 12-07 14:58 `Merge agent/navact25: Merge branch 'main' into navact25` (navact25)
 - be8793a80 12-07 14:58 `Merge agent/choiceui: Merge branch 'main' into choiceui` (choiceui)
 - 00e19f36f 12-07 14:55 `Merge branch 'main' into imbuepick` (-)
-- 262198b69 12-07 14:55 `Merge branch 'main' into navact25` (-)
-- 0551cc5a2 12-07 14:55 `Merge branch 'main' into choiceui` (-)
 <!-- statusgen:end -->
