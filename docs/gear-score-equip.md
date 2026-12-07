@@ -28,3 +28,6 @@ Results, seed 2600, UNDECIDED (one seed per arm, no Andariel fight started, the 
 | writes after start | 0 (no setup writes) | 0 |
 
 Both runs looped on the early-route potion guard (`route guard: blocked tower (N healing potions < 6)`, `< 5` for arm B, with 3 to 5 potions in the pack) from about game minute 1100 (A) and 700 (B), farming Dark Wood and Stony Field while burning potions (A used 509, B 422; 15 and 37 bot restarts). A had no gold; B had gold and did not refill. Cancelled at 15:05 EST to free the Mac slots. The fix is card earnpath (potion floor); seeds 2600 to 2605 are to be relaunched on the fixed tip, both arms, one worktree per concurrent job. Full bot logs, journals and board files are kept in ~/.cache/slgear/evidence/<job>/out (not in git).
+
+
+Earned A/B on seeds 2600 to 2603 (partial, UNDECIDED, n small): docs/probes/slgear-earned-2026-12-07.md.
