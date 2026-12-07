@@ -233,6 +233,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 01f44e98c 12-07 18:45 `Merge agent/uivault2: Merge branch 'main' into uivault2` (uivault2)
+- 198837c67 12-07 18:44 `Merge branch 'main' into uivault2` (-)
+- fbcbf15e6 12-07 18:40 `Merge origin/main into uivault2; budgetCeiling one entry per line` (-)
 - c6d43cde2 12-07 18:38 `Merge agent/setupwire: Merge branch 'main' into setupwire` (setupwire)
 - 08b601261 12-07 18:37 `Merge branch 'main' into setupwire` (-)
 - 950fd42a2 12-07 18:31 `Merge agent/setupapi: Merge branch 'main' into setupapi` (setupapi)
@@ -240,7 +243,4 @@
 - c90823fe4 12-07 18:29 `Merge branch 'main' into setupapi` (-)
 - fd64cb7ea 12-07 18:29 `Merge branch 'main' into retwait14800` (-)
 - a8d1001f0 12-07 18:24 `Merge agent/hallfit14900: Merge branch 'main' into hallfit` (hallfit14900)
-- 1db94196d 12-07 18:24 `Merge agent/uijourney: Merge branch 'main' into uijourney` (uijourney)
-- 7d3d76606 12-07 18:24 `Merge origin/main into setupwire` (-)
-- 6be809c4a 12-07 18:24 `Merge agent/uiret2wait: Merge branch 'main' into TASK-14400` (uiret2wait)
 <!-- statusgen:end -->
