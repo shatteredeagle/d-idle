@@ -401,8 +401,8 @@ func TestTransitionTableEvidence(t *testing.T) {
 			t.Errorf("state %s is never entered in the table", s)
 		}
 	}
-	if len(AllStates) != 9 {
-		t.Fatalf("%d states, want 9", len(AllStates))
+	if len(AllStates) != 10 { // the nine of design 1.3 and awaiting_choice
+		t.Fatalf("%d states, want 10", len(AllStates))
 	}
 	// Done needs T1 to be QUIET-confirmed and T3 shows only "confirming": the table's Need for "" -> Done is T1.
 	for _, tr := range Transitions {

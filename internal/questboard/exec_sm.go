@@ -147,7 +147,7 @@ func (e *Exec) smAccept(vs []QuestView, diff int, quest, chunk string, ev *AutoE
 			switch {
 			case !ok:
 				return fmt.Errorf("unknown chunk")
-			case r.Chunk == chunk && ev == nil && (afterOnly(cv) || cv.State == Awaiting):
+			case r.Chunk == chunk && ev == nil && (afterOnly(cv) || cv.State == Awaiting || cv.State == AwaitingChoice):
 				return nil // Awaiting without a run: the game counts the field work done (C5), the run starts at the hand-in
 			case r.Chunk != chunk && (cv.State == Ready || cv.State == Locked && strings.HasPrefix(cv.Why, "after ")):
 				return nil

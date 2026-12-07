@@ -34,6 +34,7 @@ var (
 	risks     = set("routine", "boss", "hazard")
 	autoModes = set("allowed", "never", "ready")
 	endsKinds = set("handin", "item", "auto")
+	choices   = set("imbue", "sockets", "personalize")
 )
 
 func set(v ...string) map[string]bool {
@@ -91,6 +92,9 @@ type Chunk struct {
 	// NoGold says the chunk buys nothing on its way (no shop, no gamble): the purse recovery that refills gold and kit
 	// does not hold its start (cainfix3 F3). Default false: the recovery waits, as before.
 	NoGold bool `json:"noGold,omitempty"`
+	// Choice says the chunk's hand-in is a one-time item service the PLAYER aims in the UI (imbue, sockets or personalize):
+	// the chunk waits in awaiting_choice and the bot never picks (docs/design/imbue-socket-ui-2026-12-07.md). Needs ends handin.
+	Choice string `json:"choice,omitempty"`
 }
 
 // ChunkByID returns the chunk of q with that id; an unknown id is an error naming it.
@@ -436,6 +440,9 @@ func (b *Board) validateQuest(q Quest) error {
 		}
 		if err := b.checkMeta(cat, c.Meta); err != nil {
 			return err
+		}
+		if c.Choice != "" && (!choices[c.Choice] || c.Ends != "handin") {
+			return fmt.Errorf("questboard: %s: choice %q must be imbue, sockets or personalize and needs ends handin", cat, c.Choice)
 		}
 		if c.HandInStep != "" && c.Ends != "handin" {
 			return fmt.Errorf("questboard: %s: handInStep needs ends handin", cat)
