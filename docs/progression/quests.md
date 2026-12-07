@@ -98,7 +98,7 @@ difficulties with its own bits (V game rule: quest arrays are per difficulty), *
 | Spoke to Tyrael | 24 | bit | talk | same | none |
 | The Fallen Angel | 25 | bit; proxy: Izual kill event + stat 5 +2 | Tyrael talk | 2 skill points all difficulties (V quest-points.json) | points spent |
 | Hell's Forge | 26 | bit; proxy: Soulstone gone from pack, forge object used | Mephisto drop picked up | optional; rewards a rune (S) | soulstone is a ground quest item: pickit must take it (V loot has a `quest` field) |
-| Terror's End | 27 | bit; proxy: Diablo kill event + Tyrael portal object | n/a | **Req** | none |
+| Terror's End | 27 | bit; proxy: Diablo kill event + Tyrael portal object | n/a | **Req**; board `requires` guardian (Act 3), not Izual (V Blizzard Given-by lines) | none |
 | Able to go to Act 5 | 28 | bit | Tyrael talk | needs expansion | none |
 
 ### Act 5
@@ -108,8 +108,8 @@ difficulties with its own bits (V game rule: quest arrays are per difficulty), *
 | Siege on Harrogath | 35 | bit; proxy: Shenk kill event + Larzuk socket dialog | Larzuk talk | socket reward all difficulties (S) | none |
 | Rescue on Mount Arreat | 36 | bit (can be *failed*: record separately); proxy: reward runes in pack | barbarian doors broken | quest can fail (V "create a new game" in battle.net text, execution.md) | none |
 | Prison of Ice | 37 | bit; proxy: Scroll of Resistance in pack then used | Anya in Frozen River | **Req** to open the Nihlathak portal (U) | scroll used |
-| Betrayal of Harrogath | 38 | bit; proxy: Nihlathak kill event | Anya portal | **Req** | revived Tomb Vipers abort the run (prior-art 02) |
-| Rite of Passage | 39 | bit; proxy: three Ancients kill events in sequence | Qual-Kehk talk, enter Arreat Summit | **Req**; level gate 20/40/60 by difficulty (V battle.net) | leaving the area resets the fight |
+| Betrayal of Harrogath | 38 | bit; proxy: Nihlathak kill event | Anya portal | optional on the board (Skip in the handler) | revived Tomb Vipers abort the run (prior-art 02) |
+| Rite of Passage | 39 | bit; proxy: three Ancients kill events in sequence | Qual-Kehk talk, enter Arreat Summit | **Req**; board `requires` siege_harrogath only, not Betrayal (V Blizzard Given-by lines); level gate 20/40/60 by difficulty (V battle.net) | leaving the area resets the fight |
 | Eve of Destruction | 40 | bit; proxy: Baal kill event in the Worldstone Chamber | enter Throne | difficulty complete | none |
 
 Special state (no quest index, U): Cow level (Wirt's Leg + kill the King: "killed in this difficulty" flag, location unknown; fallback: remember in

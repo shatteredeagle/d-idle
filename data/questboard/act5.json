@@ -343,7 +343,7 @@
     "nm",
     "hell"
    ],
-   "kind": "story",
+   "kind": "optional",
    "chunks": [
     {
      "id": "nihlathak",
@@ -451,7 +451,7 @@
    "risk": "hazard",
    "autoStart": "never",
    "tags": {
-    "requires": "V docs/goals/execution.md s3 (Req)",
+    "requires": "V Blizzard Arreat Summit Given-by lines (docs/research/quest-gates-vs-game-2026-12-07.md): offered from Qual-Kehk, Betrayal is not a prerequisite",
     "chunks": "V docs/goals/execution.md s3 (never split: leaving or a town portal resets the fight)",
     "steps": "V internal/task/act5.go ancientsNodes",
     "floor": "U (the task layer clvl gate; caster +2 and summoner +3 as in act 1)",
@@ -459,7 +459,7 @@
     "meta": "U placeholder"
    },
    "requires": [
-    "betrayal_harrogath"
+    "siege_harrogath"
    ],
    "boss": "ancients",
    "meta": {
