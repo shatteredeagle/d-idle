@@ -224,9 +224,9 @@
 | sliceab | proposed | - | `docs/probes/slice-ab-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab.json` | - |
 | epic-merc | proposed | - | `docs/epics/epic-merc.md` | - |
 | fid-death | deferred | - | `docs/probes/fid/fid-death.md` | - |
+| navexec | in-progress | - | `internal/nav/`<br>`internal/env/tuning_nav.go`<br>`internal/bot/goal.go`<br>`docs/nav-transitions.md` | - |
 | fid-gatea-ab | deferred | - | `docs/probes/fid/fid-gatea-ab.md` | - |
 | fid-adapter-rows | deferred | - | `docs/probes/fid/fid-adapter-rows.md` | - |
-| macprune | in-progress | - | `tools/labmac.sh`<br>`tools/labmac_test.sh`<br>`tools/mac/capacity-mac.sh`<br>`tools/mac/capacity-mac-test.sh`<br>`docs/process/mac-lab.md` | - |
 | fid-lowvalue | deferred | - | `docs/probes/fid/fid-lowvalue.md` | - |
 | ckptlive | proposed | - | `docs/probes/checkpoint-live-drill.md` | - |
 | flipwave2 | proposed | - | `docs/probes/flipwave2.md` | - |
@@ -254,14 +254,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 92e8e5ed3 12-07 13:59 `Merge agent/navexec: Merge branch 'main' into navexec` (navexec)
+- 70b4e2447 12-07 13:57 `Merge branch 'main' into navexec` (-)
+- 80240bd71 12-07 13:47 `Merge agent/choiceservice: Merge branch 'main' into choiceservice` (choiceservice)
+- cef32f66a 12-07 13:45 `Merge branch 'main' into choiceservice` (-)
 - 86fec41e7 12-07 13:37 `Merge agent/macprune: Merge branch 'main' into macprune` (macprune)
 - ae98d9a91 12-07 13:36 `Merge branch 'main' into macprune` (-)
 - 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
 - 803622886 12-07 13:28 `Merge branch 'main' into sliceab` (-)
 - 4319039c1 12-07 13:22 `Merge agent/choiceboard: Merge branch 'main' into choiceboard` (choiceboard)
 - 471bcb823 12-07 13:21 `Merge branch 'main' into choiceboard` (-)
-- 23099ad78 12-07 13:14 `Merge agent/navledger: Merge branch 'main' into navledger` (navledger)
-- 9beffd43e 12-07 13:13 `Merge branch 'main' into navledger` (-)
-- 5da99c089 12-07 13:08 `Merge agent/itemsvc: Merge branch 'main' into itemsvc` (itemsvc)
-- b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
 <!-- statusgen:end -->

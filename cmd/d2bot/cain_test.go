@@ -30,7 +30,7 @@ func TestAct1CampaignNamesResolve(t *testing.T) {
 			t.Errorf("the Act 1 campaign never asked for %q", o)
 		}
 	}
-	for _, k := range [][2]string{{task.NPCAkara, "bark"}, {task.NPCCharsi, "imbue:best"}} {
+	for _, k := range [][2]string{{task.NPCAkara, "bark"}, {task.NPCCharsi, task.PickImbueChoice}} {
 		if !r.talks[k] {
 			t.Errorf("the Act 1 campaign never asked for %v", k)
 		}

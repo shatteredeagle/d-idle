@@ -27,6 +27,7 @@
      "handin": {
       "npc": "Larzuk"
      },
+     "choice": "sockets",
      "steps": [
       "travel_bloody_foothills",
       "kill_shenk",
@@ -356,6 +357,7 @@
      "handin": {
       "npc": "Anya"
      },
+     "choice": "personalize",
      "steps": [
       "travel_halls_of_pain",
       "kill_nihlathak",

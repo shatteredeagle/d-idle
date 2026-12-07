@@ -1,11 +1,11 @@
 ---
 id: TASK-9850
 title: 'macprune: disk guard and run prune for the Mac lab'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T18:40:00Z'
-updated_date: '2026-12-07T18:40:00Z'
+updated_date: '2026-12-07T18:57:00Z'
 labels:
   - ops
   - chore

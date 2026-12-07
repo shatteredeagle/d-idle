@@ -126,8 +126,9 @@ type Navigator struct {
 	mouthLastOK    bool
 	goal           input.Point // fixed goal of the GoTo in progress (goalSet): the mouth gate treats exits around it as pockets
 	goalSet        bool
-	wantExit       int // level whose exit tiles ExitTo is deliberately walking onto (0: none)
-	wpLevel        int // level of the last observation and when it was first seen: the waypoint cooldown (waypoint.go)
+	wantExit       int          // level whose exit tiles ExitTo is deliberately walking onto (0: none)
+	preferGate     *d2map.Point // act-absolute point the next crossing picks its gate nearest to (a detour's re-entry; nil: nearest to the hero)
+	wpLevel        int          // level of the last observation and when it was first seen: the waypoint cooldown (waypoint.go)
 	wpSince        time.Time
 	wpClicks       int // interactions and row clicks of the current TakeWaypoint
 
