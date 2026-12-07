@@ -23,8 +23,13 @@ func TestOpenQuestionIsANeedsRow(t *testing.T) {
 				found = &n
 			}
 		}
-		if found == nil {
-			t.Fatalf("%s: no question row for thought %d", build, th.ID)
+		if found != nil {
+			t.Fatalf("%s: chore thought %d (%s) shows as a need: %+v", build, th.ID, th.Point, found)
+		}
+		found = &GlanceNeed{}
+		for _, n := range needsOfThoughts([]ThoughtItem{{ID: th.ID, Point: "t1.quest.imbue", Kind: "question", Headline: "Choose", Choices: th.Choices}}) {
+			n := n
+			found = &n
 		}
 		if found.Text == "" || len(found.Actions) == 0 || len(found.Actions) > 8 {
 			t.Fatalf("%s: row %+v", build, found)
@@ -60,5 +65,27 @@ func TestConfirmNeedPostsToConfirm(t *testing.T) {
 	n := confirmNeedFor(ThoughtItem{ID: 7, Kind: "confirm", Learn: "Always drink here. OK?", Choices: []ChoiceView{{"yes", "Yes, always", ""}, {"no", "No", ""}}})
 	if len(n.Actions) != 2 || n.Actions[0].Post != "/api/confirm" || !strings.Contains(string(n.Actions[0].Body), `"yes":true`) || !strings.Contains(string(n.Actions[1].Body), `"yes":false`) {
 		t.Errorf("confirm row: %+v", n)
+	}
+}
+
+// ADR 0034: repair, every chore or tactical point and every learn-a-rule confirm never show as Needs you; the quest
+// choices do. Both classes: the filter is by point, not by build.
+func TestChoreAndRepairThoughtsAreNotNeeds(t *testing.T) {
+	ch := []ChoiceView{{"yes", "Repair", ""}, {"no", "Skip", ""}}
+	for _, build := range []string{"sorceress", "paladin"} {
+		r := newRig(t, build)
+		_ = r
+		var ts []ThoughtItem
+		for i, pt := range []string{"t1.repair", "t1.restock", "t0.retreat.drink", "t1.identify", "t2.mercenary"} {
+			ts = append(ts, ThoughtItem{ID: i + 1, Point: pt, Kind: "question", Headline: "Weapon broken, repair now?", Choices: ch})
+		}
+		ts = append(ts, ThoughtItem{ID: 9, Point: "t1.quest.imbue", Kind: "confirm", Learn: "Always. OK?", Choices: ch})
+		if n := needsOfThoughts(ts); len(n) != 0 {
+			t.Fatalf("%s: %+v", build, n)
+		}
+		ts = append(ts, ThoughtItem{ID: 10, Point: "t1.quest.imbue", Kind: "question", Headline: "Pick the imbue", Choices: ch})
+		if n := needsOfThoughts(ts); len(n) != 1 || n[0].ID != "thought:10" {
+			t.Fatalf("%s: the imbue choice must stay a need: %+v", build, n)
+		}
 	}
 }
