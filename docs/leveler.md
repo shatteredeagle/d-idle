@@ -27,6 +27,15 @@ Code: `internal/leveler` (point spending, gear scoring, equip, shop), `internal/
   gives up for the level after 3 such attempts (a visible `points not spent` warning each time).
 - After a spend that learned a skill the fighter's `EnsureHotkeys` binds it (hook `Options.Rebind`; Charged Bolt went to F4, VERIFIED LIVE in the d2bot run).
 
+### Build adherence (BUILDDRIFT, owner direction 2026-12-07)
+
+A hero stays on its table exactly. In the game only a skill's required level and its prerequisites decide when a point can go in; item +skills change neither. So the planner (`Build.PlanWhy`) holds a point the next table row cannot take yet (the row's level is not reached, or the game refused it) instead of buying a later row; quest points still pull rows forward when the game takes them. A row the game can never take at its own level is a data defect.
+
+- Start skill: a new character owns its charstats `StartSkill` at base level 1 (Sorceress Fire Bolt, VERIFIED LIVE seed 2710: Fire Bolt=2 after the first point; Necromancer Raise Skeleton, same column, UNVERIFIED live). `HaveFor` puts it in `Have.Free`: it counts for prerequisites but not against the table, and `QuestPoints` no longer reads it as a quest point. Before, every Sorceress and Necromancer table ran one point ahead (seed 2710: Telekinesis at clvl 11, then the legacy table). The free level counts toward the skill's maximum 20: tables that put 20 points into the start skill now give the 20th to the next skill (fallback-lightning v1/v2/v3, necromancer summoner tables, sololeveling_necromancer_summon; note key in each file).
+- `SelectBuild` keeps a hero on the fresh table while it owns only skills that table buys at any level (it looked at rows up to clvl 15 only, so a Fire Ball Sorceress moved to the legacy table at clvl 23 with the table's own Telekinesis).
+- `primary` (legacy Blizzard, respec never implemented): the first Ice Bolt, Ice Blast, Frost Nova and Glacial Spike points moved ahead of Blizzard (rows 27-30) so no prerequisite is bought off the table.
+- Property test `TestEveryTableStaysOnItsRows`: every table, clvl 2 to 30, the production path (`HaveFor` on a `d2.Player` with the start skill and item bonuses, `DBRule`, `Plan`), checks the prefix rule, `Build.Drift`, item-bonus independence, prerequisite order, the max level and that `SelectBuild` never leaves the fresh table. Runtime: invariant `build-drift` (docs/invariants.md). Live logs checked 2026-12-07: the earned Paladin runs of arm A (`paladin-normal30-v2`, seeds 2600-2604) and arm B (`sololeveling_paladin_start`) show no skill drift.
+
 ### Hover rule (VERIFIED LIVE, matters for every UI click)
 The stock `Click` (move, short settle, press) does not switch the NPC vendor tabs, and a click that places an item into an equipment slot behaves the same way:
 the game needs the pointer to have been over the button for a few frames. `hoverClick` = move, 450 ms, click, 350 ms works (Akara's Weapons/Misc tabs: grid content
