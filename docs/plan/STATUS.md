@@ -248,6 +248,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9c239e325 12-06 19:48 `Merge agent/corpseretrieve: corpseretrieve: knobs.md for the three corpse knobs` (corpseretrieve)
 - 2827db2c4 12-06 19:16 `Merge agent/weaponrebuy: weaponrebuy: the poverty rebuy spends the whole purse and tops it up from the stash` (weaponrebuy)
 - 7894e970c 12-06 18:50 `Merge agent/necrosolid: Merge branch 'main' into necrosolid` (necrosolid)
 - dc6a4d3c3 12-06 18:49 `Merge branch 'main' into necrosolid` (-)
@@ -257,5 +258,4 @@
 - 81de3819a 12-06 18:27 `Merge agent/mirrorfacts: Merge origin/main into mirrorfacts` (mirrorfacts)
 - 7d4a387b3 12-06 18:23 `Merge origin/main into mirrorfacts` (-)
 - 6f6f9f7e8 12-06 18:16 `Merge agent/slbuilds: Merge branch 'main' into runlabel2` (slbuilds)
-- ee8b4756b 12-06 18:15 `Merge branch 'main' into runlabel2` (-)
 <!-- statusgen:end -->
