@@ -26,7 +26,7 @@ owns:
   - "internal/env/tuning_bot.go"
   - "docs/probes/monkgate-2026-12-06.md"
 evidence: "job 20261206-183352-61d8d-c306c6 (fresh earned Paladin, seed 2601, Mac lab): 11 of 12 deaths in the Monastery Gate arrival nook; offline test TestFailedStepFightsBeforeTheWait (Paladin, Sorceress)"
-result: ""
+result: "Cause: all 11 Monastery Gate deaths (clvl 13-18, merc alive, 4-8 Minor potions, def 5-40) came within seconds of the arrival from Tamoe Highland: the walk to the Outer Cloister failed (gate door unreachable from the nook with the pack around, no exit to that level) and Runner.fail slept bot.noExitCoolSec 20 s among 5-16 Dark Stalkers with 0 casts. Fix: knob bot.failFightN (3, ON, class generic): a failed field step with that many hostiles within bot.clearRadius sweeps in place before the wait; failure count kept. Not build-specific. Tests: TestFailedStepFightsBeforeTheWait (Paladin, Sorceress); go vet and go test internal/bot, internal/env on the worker host. NOT verified live yet: run 20261206-200220-173a4b-f1fcec (M1, same row and seed) started, result pending. Analysis docs/probes/monkgate-2026-12-06.md."
 exclusive: []
 contracts: []
 ---
@@ -39,7 +39,7 @@ Why: a fresh earned Paladin (job 20261206-183352-61d8d-c306c6) died 11 times at 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Per-death analysis of the 12 deaths (pack, hero stats, merc, belt, retreat rules) in docs/probes/monkgate-2026-12-06.md
-- [ ] #2 Knob bot.failFightN (3, ON): a failed field step with that many hostiles near sweeps before the wait; failure count kept; offline test on Paladin and Sorceress
-- [ ] #3 Fresh earned Paladin lab run started (job id in the result)
+- [x] #1 Per-death analysis of the 12 deaths (pack, hero stats, merc, belt, retreat rules) in docs/probes/monkgate-2026-12-06.md
+- [x] #2 Knob bot.failFightN (3, ON): a failed field step with that many hostiles near sweeps before the wait; failure count kept; offline test on Paladin and Sorceress
+- [x] #3 Fresh earned Paladin lab run started (job id in the result)
 <!-- AC:END -->
