@@ -35,7 +35,7 @@ func TestChoiceModuleFollowsTheContract(t *testing.T) {
 	}
 	for _, id := range []string{"quest-board", "quest-strip", "quest-list"} {
 		css, _ := webFS.ReadFile("web/panels/" + id + "/panel.css")
-		if !strings.Contains(string(css), `[data-panel="`+id+`"] .ch-sheet`) {
+		if !strings.Contains(string(css), `[data-panel="`+id+`"] .ch-card`) {
 			t.Errorf("%s/panel.css has no sheet styles", id)
 		}
 	}

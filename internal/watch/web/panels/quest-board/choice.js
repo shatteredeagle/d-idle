@@ -62,7 +62,7 @@ export function sortCands(items, key) {
 export function createChoiceUI(ctx, hooks = {}) {
   const st = { open: false, quest: '', chunk: '', sel: 0, sort: 'hint', say: '', confirm: false, nonce: '', busy: false, focus: '', choice: null };
   // The shell owns overlays: the sheet is the panel's tile sheet (covers its tile, floats over a short one).
-  const ts = ctx.tileSheet('self'), back = ts.el;
+  const ts = ctx.tileSheet ? ctx.tileSheet('self') : { el: ctx.el('div', 'ch-sheet-host'), place() {} }, back = ts.el;
   back.hidden = true;
   const live = ctx.el('div', 'ch-live');
   live.setAttribute('role', 'status');
