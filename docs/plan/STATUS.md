@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b1eb8fe6d 12-07 17:24 `Merge agent/uihdr: Merge branch 'main' into uihdr` (uihdr)
+- 23cd56c3b 12-07 17:23 `Merge branch 'main' into uihdr` (-)
 - c0480a91c 12-07 17:22 `Merge agent/dlapply1207: Merge branch 'main' into dlapply1207` (dlapply1207)
 - 6bab67053 12-07 17:21 `Merge branch 'main' into dlapply1207` (-)
 - 668ea99a8 12-07 17:10 `Merge agent/dochyg: Merge branch 'main' into dochyg` (dochyg)
@@ -241,6 +243,4 @@
 - 7e865cfb4 12-07 17:10 `Merge agent/modeflag: Merge branch 'main' into modeflag` (modeflag)
 - a263d2880 12-07 17:06 `Merge branch 'main' into dochyg` (-)
 - c79c6f5f3 12-07 17:06 `Merge branch 'main' into backlogdrift2` (-)
-- 63a8f1906 12-07 17:06 `Merge branch 'main' into feedretire` (-)
-- 05627aca0 12-07 17:06 `Merge branch 'main' into modeflag` (-)
 <!-- statusgen:end -->

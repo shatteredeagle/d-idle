@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into uihdr <!--sg:agent/uihdr-->
 - Merge branch 'main' into dlapply1207 <!--sg:agent/dlapply1207-->
 - Merge branch 'main' into dochyg <!--sg:agent/dochyg-->
 - Merge branch 'main' into backlogdrift2 <!--sg:agent/backlogdrift2-->
