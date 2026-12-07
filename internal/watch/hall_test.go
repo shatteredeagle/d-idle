@@ -322,3 +322,23 @@ func goldenFile(t *testing.T, path, got string) {
 		t.Errorf("%s differs from the golden file\n got: %s\nwant: %s", path, got, want)
 	}
 }
+
+// The Hall page is cards in plain words (card hallfit): no table, no question marks, the shared header's skip target is there,
+// and every label a reader sees is a plain phrase.
+func TestHallPagePlainWords(t *testing.T) {
+	v := &HallView{Account: "1 retired, 1 fallen", Heroes: []HallLine{
+		{HallRecord: HallRecord{Name: "Zapp", Class: "sorceress", Level: 31, Kills: 9, GameSecs: 90000, WallSecs: 40000, BestItem: "-", Cause: "retired"}, Status: "retired", Title: "Slayer of Andariel"},
+		{HallRecord: HallRecord{Name: "Holy", Class: "paladin", Level: 24, Deaths: 1, Cause: "killed by Mephisto"}, Status: "dead"},
+	}}
+	page := string(RenderHall(v))
+	for _, want := range []string{"<main id=\"main\"", "Time in game", "Real time", "Best find", "How it ended", "Sorceress, level 31", "Paladin, level 24", "No title yet", "<dd>None</dd>", "/watch/nav.js"} {
+		if !strings.Contains(page, want) {
+			t.Errorf("page lacks %q", want)
+		}
+	}
+	for _, bad := range []string{"<table", "<th", "Wall time", "Game time", "?"} {
+		if strings.Contains(page, bad) {
+			t.Errorf("page contains %q", bad)
+		}
+	}
+}
