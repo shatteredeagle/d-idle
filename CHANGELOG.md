@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- chartsync: Act 1 and combined fidelity charts follow the upstream-main refresh <!--sg:agent/chartsync-->
 - Merge branch 'main' into act345refresh <!--sg:agent/act345refresh-->
 - Merge branch 'main' into act1refresh <!--sg:agent/act1refresh-->
 - Merge branch 'main' into fetishfix <!--sg:agent/fetishfix-->
