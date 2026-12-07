@@ -14,7 +14,7 @@ priority: medium
 ordinal: 735000
 card: "invdrink"
 no_milestone: "invariant false positive on idle hurt hero"
-branch: agent/questgatefix
+branch: agent/invdrinkfix
 lane: next
 verified: U
 owns:
