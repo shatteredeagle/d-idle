@@ -36,7 +36,6 @@
 |---|---|---|---|---|
 | m3-act1run | deferred | m3-act1run | `docs/act1-run.md`<br>`docs/probes/act1run/**` | `soak-slot:3` |
 | fid-matrix-refresh | deferred | - | `docs/probes/fid/fid-matrix-refresh.md` | - |
-| navact25 | in-progress | - | `internal/nav/transitions/`<br>`internal/nav/transition.go`<br>`internal/nav/transition_test.go`<br>`internal/nav/transition_acts_test.go`<br>`internal/nav/corpusrun_test.go`<br>`internal/nav/testdata/`<br>`cmd/navtable/`<br>`cmd/navledger/`<br>`docs/nav-transitions.md` | - |
 | fid-poison-res-diag | proposed | - | `docs/research/fid-poisonres-trace.md` | - |
 | fid-fixtures | proposed | - | `docs/probes/test-characters.md` | - |
 | sliceab3 | proposed | - | `docs/probes/slice-ab2-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab2.json` | - |
@@ -257,14 +256,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aa471f6d4 12-07 15:32 `Merge agent/corpseprior: Merge branch 'main' into corpseprior` (corpseprior)
+- 9a17c916b 12-07 15:30 `Merge branch 'main' into corpseprior` (-)
+- 32e598d58 12-07 15:26 `Merge agent/levelgen: Merge branch 'main' into levelgen` (levelgen)
+- b7f642f30 12-07 15:26 `Merge agent/navprior: Merge branch 'main' into navprior` (navprior)
+- 4ea83575e 12-07 15:24 `Merge branch 'main' into levelgen` (-)
+- 28bd591d3 12-07 15:24 `Merge branch 'main' into navprior` (-)
+- 9e17b7f52 12-07 15:15 `Merge agent/navvoid9905: Merge branch 'main' into navvoid9905` (navvoid9905)
+- c5f1a2445 12-07 15:13 `Merge branch 'main' into navvoid9905` (-)
 - 52445ee0a 12-07 15:08 `Merge agent/sliceab3: Merge branch 'main' into sliceab3` (sliceab3)
 - 3286e5080 12-07 15:07 `Merge branch 'main' into sliceab3` (-)
-- 10eaa06bf 12-07 14:58 `Merge agent/imbuepick2: Merge branch 'main' into imbuepick` (imbuepick2)
-- 7d9b68ef0 12-07 14:58 `Merge agent/navact25: Merge branch 'main' into navact25` (navact25)
-- be8793a80 12-07 14:58 `Merge agent/choiceui: Merge branch 'main' into choiceui` (choiceui)
-- 00e19f36f 12-07 14:55 `Merge branch 'main' into imbuepick` (-)
-- 262198b69 12-07 14:55 `Merge branch 'main' into navact25` (-)
-- 0551cc5a2 12-07 14:55 `Merge branch 'main' into choiceui` (-)
-- 42f485093 12-07 14:16 `Merge agent/sliceab2: Merge branch 'main' into sliceab2` (sliceab2)
-- f2ef1d6a9 12-07 14:14 `Merge branch 'main' into sliceab2` (-)
 <!-- statusgen:end -->
