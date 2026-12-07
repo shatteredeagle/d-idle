@@ -312,6 +312,7 @@ docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/townstall-2026-12-05.md  credit-runner  stalls
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/boss-arena.md  credit-runner  arenagates
+docs/process/fork-rebase-status-2026-12-06.md  credit-runner  forkrebasefix
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/research/adaptive-restart-design-2026-12-03.md  credit-runner  restartdesign

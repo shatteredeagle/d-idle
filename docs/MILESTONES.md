@@ -38,6 +38,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 380 | 127 | 11 | 11 | 130 | 0 | 101 | 33% | 2026-12-06 | 218 | TASK-1627 maclab, TASK-1628 arenagates, TASK-1742 dlmana |
+| m-8 Fork and upstream sync | 17 | 15 | 1 | 0 | 1 | 0 | 0 | 88% | 2026-12-06 | 0 | TASK-4610 forkrebasefix |
 | m-10 Backlog and merge tooling | 31 | 25 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-06 | 0 | TASK-2463 cardfixdup |
 | m-6 Combat loadout | 57 | 33 | 2 | 1 | 4 | 0 | 17 | 58% | 2026-12-05 | 69 | TASK-1714 necroarena, TASK-1658 sorcstatic, TASK-1661 respecdriver |
 | m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
@@ -48,7 +49,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-23 Lab ops and tooling | 20 | 17 | 1 | 0 | 0 | 0 | 2 | 85% | 2026-12-05 | 4 | TASK-1812 wintestsci, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 67 | 59 | 0 | 0 | 4 | 0 | 3 | 88% | 2026-12-05 | 5 | TASK-1450 standaloneupd, TASK-1512 didlestatus, TASK-1585 macresearch |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
-| m-8 Fork and upstream sync | 16 | 15 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-04 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
 | m-17 Combat (legacy) | 88 | 74 | 1 | 1 | 0 | 0 | 11 | 84% | 2026-12-04 | 26 | TASK-1650 engagefix, TASK-1703 engagetune, TASK-723 dlv-upkeep-minions |
 | m-1 Friends build | 56 | 49 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-03 | 17 | TASK-120 ghcrpublish, TASK-29 testerpack |

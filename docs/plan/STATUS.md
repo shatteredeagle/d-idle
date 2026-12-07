@@ -180,6 +180,7 @@
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
+| forkrebasefix | in-progress | - | `docs/process/fork-rebase-status-2026-12-06.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
@@ -248,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2f11a3d52 12-06 21:49 `Merge agent/forkrebasefix: forkrebasefix: fork rebase status 2026-12-06 (three failing fork tests: causes, fixes, private fork commit)` (forkrebasefix)
 - 210999a75 12-06 21:16 `Merge agent/issuefinal: Merge branch 'main' into issuefinal` (issuefinal)
 - b7c286878 12-06 21:15 `Merge branch 'main' into issuefinal` (-)
 - 3dfc7795f 12-06 21:10 `Merge agent/uidecisions: Merge branch 'main' into uidecisions` (uidecisions)
@@ -257,5 +259,4 @@
 - da74667fd 12-06 20:31 `Merge branch 'main' into potionpause` (-)
 - 02819458b 12-06 20:23 `Merge origin/main into potionpause` (-)
 - c51a2e589 12-06 20:22 `Merge agent/armorrebuy: Merge branch 'main' into brokengear` (armorrebuy)
-- 6a061ceb7 12-06 20:21 `Merge branch 'main' into brokengear` (-)
 <!-- statusgen:end -->
