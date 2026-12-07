@@ -205,7 +205,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
+data/darklaunch/bot.corpseSpiralRun.json  credit-runner  dlretire1207
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
+data/darklaunch/combat.antidoteNormal.json  credit-runner  dlretire1207
+data/darklaunch/merc.earlyHireLevel.json  credit-runner  dlretire1207
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
@@ -258,6 +261,7 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/knobs.md  credit-runner  andystage
+docs/knobs.md  credit-runner  dlretire1207
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
@@ -369,6 +373,7 @@ internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  townbuycure
+internal/bot  credit-runner  dlretire1207
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/beltfill_test.go  credit-runner  beltrefill
@@ -465,6 +470,7 @@ internal/combat/fighter.go  live-agent  palskills
 internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
+internal/combat/hard.go  credit-runner  dlretire1207
 internal/combat/mark.go  live-agent  barbsmelevers
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/mercfield_test.go  credit-runner  andystage
@@ -520,6 +526,7 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
+internal/env  credit-runner  dlretire1207
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
@@ -550,6 +557,7 @@ internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/leveler/score.go  live-agent  slgear
 internal/leveler/shop.go  live-agent  slgear
 internal/levelplan/levelplan.go  live-agent  sorcfields
+internal/merc  credit-runner  dlretire1207
 internal/merc  credit-runner  stage2
 internal/merc/gear_test.go  credit-runner  andystage
 internal/merc/logs_test.go  credit-runner  andystage
@@ -583,6 +591,7 @@ internal/questboard/exec_sm.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
+internal/resource  credit-runner  dlretire1207
 internal/resource  credit-runner  stage2
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
