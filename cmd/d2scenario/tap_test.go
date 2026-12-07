@@ -602,3 +602,81 @@ func TestTapEngineHandsInAgainAfterAFinishedHandIn(t *testing.T) {
 		}
 	}
 }
+
+// Card tapperrearm: a chunk whose stop budget is spent is left alone only until the hero levels up or an hour of virtual time
+// passes, and never past tapStopHardMax stops. The tapper holds no class: a Paladin-shaped and a Sorceress-shaped campaign.
+func TestTapperRearmsASpentStopBudget(t *testing.T) {
+	for _, c := range []struct{ class, quest, chunk string }{
+		{"Paladin", "tools_of_the_trade", "malus"},
+		{"Sorceress", "forgotten_tower", "countess"},
+	} {
+		var mu sync.Mutex
+		level := 20
+		posts := 0
+		var view string
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			mu.Lock()
+			defer mu.Unlock()
+			switch {
+			case r.Method == http.MethodPost:
+				posts++
+				w.WriteHeader(202)
+			case r.URL.Path == "/api/hero":
+				fmt.Fprintf(w, `{"level":%d}`, level)
+			default:
+				io.WriteString(w, view)
+			}
+		}))
+		held := fmt.Sprintf(`{"blocked":{"quest":%q,"chunk":%q,"why":"gave up"},"quests":[{"id":%q,"chunks":[{"id":%q,"state":"blocked"}]}]}`, c.quest, c.chunk, c.quest, c.chunk)
+		freed := fmt.Sprintf(`{"quests":[{"id":%q,"chunks":[{"id":%q,"state":"ready","action":{"verb":"start"}}]}]}`, c.quest, c.chunk)
+		var log strings.Builder
+		tp := newTapper(srv.URL, srv.URL, "tok", c.quest+",other", nil, &log)
+		ctx := context.Background()
+		step := func(v string, dv float64) string {
+			mu.Lock()
+			view = v
+			mu.Unlock()
+			tp.vnow += dv
+			tap, _, _ := tp.Step(ctx)
+			return tap
+		}
+		tp.vnow = 100
+		for i := 0; i < tapRetryMax; i++ {
+			if tap := step(held, 2*tapParkSkipS); tap != "stop "+c.chunk {
+				t.Fatalf("%s: stop %d: %q", c.class, i+1, tap)
+			}
+		}
+		// spent: no Start, no re-arm without a trigger (less than an hour, same level)
+		if tap := step(freed, 10); tap != "" {
+			t.Fatalf("%s: spent budget but tapped %q", c.class, tap)
+		}
+		if tap := step(freed, 2*tapParkSkipS); tap != "" || strings.Contains(log.String(), "re-armed") {
+			t.Fatalf("%s: re-armed without a trigger: %q\n%s", c.class, tap, log.String())
+		}
+		// level up re-arms
+		mu.Lock()
+		level = 21
+		mu.Unlock()
+		if tap := step(freed, 10); tap != "start "+c.chunk || !strings.Contains(log.String(), "re-armed (level up 20 to 21") {
+			t.Fatalf("%s: level up did not re-arm: %q\n%s", c.class, tap, log.String())
+		}
+		// the cap: a long wait re-arms too, but never past tapStopHardMax stops
+		for tp.stops[c.quest+"/"+c.chunk] < tapStopHardMax {
+			step(held, 2*tapParkSkipS)
+			if tp.spent(c.quest + "/" + c.chunk) {
+				step(freed, tapRearmEveryS+1) // first sight of the spent budget
+				step(freed, tapRearmEveryS+1)
+			}
+		}
+		if !strings.Contains(log.String(), "s waited") {
+			t.Fatalf("%s: no re-arm by waiting:\n%s", c.class, log.String())
+		}
+		if tap := step(freed, 100*tapRearmEveryS); tap != "" {
+			t.Fatalf("%s: tapped after the hard cap: %q", c.class, tap)
+		}
+		if n := tp.stops[c.quest+"/"+c.chunk]; n != tapStopHardMax {
+			t.Fatalf("%s: %d stops, want the cap %d", c.class, n, tapStopHardMax)
+		}
+		srv.Close()
+	}
+}
