@@ -242,12 +242,28 @@ func (g BossGate) kitShort(w World) string {
 		return fmt.Sprintf("%d healing potions < %d", w.Potions, g.Potions)
 	case g.NeedTP && !w.HasTP:
 		return "no town portal"
-	case g.ManaPots > 0 && w.Caster && w.ManaPotions < g.ManaPots:
-		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, g.ManaPots)
+	case g.manaFloor(w) > 0 && w.ManaPotions < g.manaFloor(w):
+		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, g.manaFloor(w))
 	case g.Antidotes > 0 && w.Antidotes < g.Antidotes && w.Gold >= antidoteGold:
 		return fmt.Sprintf("%d antidotes < %d", w.Antidotes, g.Antidotes)
 	}
 	return ""
+}
+
+// manaFloor is the mana potions the gate asks of a caster (0 = none): ManaPots, lowered to the supply plan's minimum when
+// the plan is on (World.KitPlan: the profile's beltSlots row, clamped to the belt's mana boxes plus the pack buffer, and
+// absent for a build whose data says it uses no mana potions) and to what the pool can use (fitMana), as the road guards
+// do (kitWhyAt). The flat 3 of the Andariel gate was above the 2 the andariel profile asks of an 8-box belt, so a
+// Sorceress that drank one on the way parked the quest (V lab level.fresh-andariel-sorc-a seed 2712, 2026-12-07).
+func (g BossGate) manaFloor(w World) int {
+	if g.ManaPots <= 0 || !w.Caster {
+		return 0
+	}
+	n := g.ManaPots
+	if k := w.KitPlan; k != nil {
+		n = min(n, k.Mana)
+	}
+	return fitMana(w, n)
 }
 
 // GateFor returns the gate of quest q.
@@ -272,7 +288,14 @@ func gateReady(q string) func(World) *Fault {
 			// only gold is short: a chores trip buys nothing, the planner levels and farms first (recovery)
 			return refusal(w, "needs_gold_farm", "not ready: "+why)
 		}
-		return &Fault{Kind: KindResource, Why: "not ready: " + why, Insert: []Step{g.choresStep(id(q, "chores"))}}
+		chores := g.choresStep(id(q, "chores"))
+		if need, _ := chores.Need(w); !need && !w.boardLegacy() && (w.Gold < manaPotGold || w.KitPlan != nil && w.KitPlan.Short != "") {
+			// the purse cannot pay the restock: the chores step would skip itself, the gate would fault again and the chunk park
+			// after three tries (V lab seed 2712, 2026-12-07: a Sorceress at clvl 11 with 50 gold, "2 mana potions < 3"). A hold
+			// with the gold code instead: the board farms meanwhile and the gate opens once the purse can pay.
+			return refusal(w, "needs_gold_farm", "not ready: "+why)
+		}
+		return &Fault{Kind: KindResource, Why: "not ready: " + why, Insert: []Step{chores}}
 	}
 }
 
@@ -289,7 +312,7 @@ func (g BossGate) choresStep(stepID string) Step {
 		}
 		// a caster short of the gate's mana potions: the farm bands (Catacombs) drink them and healing alone never sent the hero
 		// shopping, so the quest parked after three tries ("2 mana potions < 3 (caster)", regress1 2026-12-05, 7 of 12 seeds)
-		if g.ManaPots > 0 && w.Caster && w.ManaPotions < g.ManaPots && w.Gold >= manaPotGold {
+		if f := g.manaFloor(w); f > 0 && w.ManaPotions < f && w.Gold >= manaPotGold {
 			return true, EvMemory
 		}
 		return base(w)
