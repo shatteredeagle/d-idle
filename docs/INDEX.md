@@ -44,7 +44,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0031-synthetic-proof-over-user-look.md](adr/0031-synthetic-proof-over-user-look.md): 0031: Synthetic proof replaces "the user has seen it work live"
 - [0032-standalone-app.md](adr/0032-standalone-app.md): 0032: d.idle ships as a stand-alone app; free Akara respec from plan data
 - [0033-setup-equipped.md](adr/0033-setup-equipped.md): 0033: SETUP-EQUIPPED, a run label for fixed gear tiers
-- [0034-no-live-questions.md](adr/0034-no-live-questions.md): 0034: d.idle drops the live player questions
+- [0034-no-live-questions.md](adr/0034-no-live-questions.md): 0034: d.idle drops the live player questions (status: accepted; hardcore parity amended 2026-12-07 by ADR 0035 (owner): the item 1 sentence "Softcore and...)
+- [0035-one-system-mode-keyed-variables.md](adr/0035-one-system-mode-keyed-variables.md): 0035: One difficulty-agnostic system, mode-keyed variables (hardcore)
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 
@@ -455,6 +456,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [loot-vault-2026-11-16.md](design/loot-vault-2026-11-16.md): Ethereal Vault: a database of every drop, created in the game only on Keep (design and feasibility) (status: PARTLY SUPERSEDED 2026-11-29 (card tabs-docs): the vault becomes TABS with physical grid space, a gold...)
 - [loot-vault-player-agency-2026-11-28.md](design/loot-vault-player-agency-2026-11-28.md): Loot, vault and player agency: the bot's pack, the player's vault, the loot filter and the UI cube (status: DESIGN, 2026-11-28 (card lootspec, TASK-1171). Nothing here is built. Docs only; no game ran. It amends...)
 - [merc-aura-by-archetype.md](design/merc-aura-by-archetype.md): Merc aura by class archetype (design note, no code) (status: built (card mercaura): classtraits.json mercAura, town.HirePolicy(class, ...), task.MercAuraChooser....)
+- [mode-keyed-variables-2026-12-07.md](design/mode-keyed-variables-2026-12-07.md): Mode-keyed variables: hardcore values for the existing safety lines (2026-12-07) (status: design note, docs only (card `hcmodevars`, TASK-11800). No code or data value changed. Rule: ADR 0035. All...)
 - [necromancer-sme-answers-2026-11-22.md](design/necromancer-sme-answers-2026-11-22.md): Necromancer build answers for the unattended bot (SME, 2026-11-22) (status: current. Answers the five questions of `docs/probes/necromancer-readiness-2026-11-22.md` section 4 (card...)
 - [player-questions-review-2026-12-05.md](design/player-questions-review-2026-12-05.md): Player questions review, 2026-12-05: should d.idle stop asking? (status: review for an owner decision (card questionsreview, TASK-2340). Read-only: no code, no decision data and...)
 - [proptest-t3.md](design/proptest-t3.md): Property tests on the pure deciders (T3) (status: current (TASK-980, card proptest1). Roadmap row T3, docs/research/fable-logic-review-2026-11-25.md section...)
@@ -623,6 +625,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merchire.md](merchire.md): merchire: drill D8.h, paid hire at the hirer (status: current. Tags: V verified, S secondary, U unverified. Offline only: nothing here ran on the game (not...)
 - [merclive.md](merclive.md): merclive: P18 merc claim, hire and revive live on d2d (2026-11-04) (status: current. Tags: V = ran live this card, S = secondary, U = unverified. d2d lab fork binary d2d.lab-cheats3...)
 - [mercrevive.md](mercrevive.md): Merc revive stall: knob first (card mercrevive) (status: offline, nothing verified live. Source: user decision 2026-11-04; analysis in docs/andarielplan.md section 5.)
+- [nav-corpus.md](nav-corpus.md): Nav map corpus and the transition coverage gate (status: current. Card navcorpus (TASK-10910), after navexec and navact25 of the nav rebuild...)
+- [nav-template-coverage.md](nav-template-coverage.md): Nav template coverage: the per-template navigation proof (status: current. Card navtemplate (TASK-11300). Plan: d2-level-generation-chunks-2026-12-07 section 4, steps 1 to...)
 - [nav-transitions.md](nav-transitions.md): Nav transitions: the table and the executor (status: current. Card navexec (TASK-9610), step T3 of nav-root-cause-2026-12-07, ordered by the ledger in...)
 - [nav.md](nav.md): nav: walking, exits, waypoints, exploration (agent NAV)
 - [navexit21.md](navexit21.md): NAVEXIT21: "no exit to that level: level 1 from 2"
@@ -1080,6 +1084,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [api-credits.md](process/api-credits.md): API credits: PR review and the optional Haiku tick
 - [autoflip.md](process/autoflip.md): Autoflip
 - [backlog-board-nas.md](process/backlog-board-nas.md): Backlog.md web board on the NAS (read-only mirror) (status: DEPLOYED 2026-11-05 as a NAS Docker-tab template (variant B: own br0 address behind Nginx Proxy Manager...)
+- [backlog-drift-2026-12-07.md](process/backlog-drift-2026-12-07.md): Backlog drift, 2026-12-07
 - [barbarian-support.md](process/barbarian-support.md): Barbarian Frenzy: what the engine plays, and what a later card must build (status: current (card barb1, 2026-11-20; Fable roadmap Q8, class 4 after the Sorceress fire build, the Necromancer...)
 - [baseline-runs.md](process/baseline-runs.md): Baseline runs: the extra original-game runs (card baselineruns) (status: current, PREPARED ONLY (2026-11-01). Nothing here was run live; no game was started. The launcher is...)
 - [board-cards.md](process/board-cards.md): Board cards (status: moved to the private ops repo (d2lod-ops, `docs/process/board-cards.md`). Not part of the public tree.)
@@ -1103,6 +1108,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [d2d-worker-host.md](process/d2d-worker-host.md): d2d worker host (status: moved to the private ops repo (d2lod-ops, `docs/process/d2d-worker-host.md`). Not part of the public tree.)
 - [d2dfarm.md](process/d2dfarm.md): d2dfarm: distributed d2d test nodes (status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden...)
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default (fast-lane.md, card...)
+- [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
 - [dispatcher-brief-proposed.md](process/dispatcher-brief-proposed.md): Dispatcher brief, proposed replacement (agent ROADMAP, 2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [dispatcher-brief.md](process/dispatcher-brief.md): Dispatcher brief (status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree.)
 - [doc-audit.md](process/doc-audit.md): Doc audit (2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)

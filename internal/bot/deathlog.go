@@ -2,11 +2,13 @@ package bot
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
 	"time"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/input"
 )
 
@@ -249,4 +251,21 @@ func (l *deathLog) save(path string) error {
 		return err
 	}
 	return os.Rename(tmp, path)
+}
+
+// deathSummaryLine is the one line a death leaves in the log (idea 4 of docs/research/priorart/corpse-retrieval-prior-art-2026-12-07.md):
+// hero, class, level, area, killer, what the body carried, and the mode. Softcore and hardcore write the same line and decide the
+// same way (ADR 0034, owner rule 2026-12-05); only the consequence differs: softcore keeps the hero and may fetch the body,
+// hardcore ends the hero, so everything the line lists is lost. No threshold reads the mode.
+func (r *Runner) deathSummaryLine(p *d2.Player, rec DeathRecord) string {
+	mode, fate := "softcore", "body may be fetched"
+	if r.cfg.Hardcore {
+		mode, fate = "hardcore", "hero lost"
+	}
+	killer := rec.Killer
+	if killer == "" {
+		killer = "unknown"
+	}
+	return fmt.Sprintf("death summary: hero=%s class=%s level=%d area=%q killer=%q mode=%s lostValue=%d lostGold=%d fate=%q",
+		p.Name, p.Class, rec.Level, rec.AreaName, killer, mode, rec.CorpseValue, p.Gold, fate)
 }
