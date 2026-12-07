@@ -400,10 +400,31 @@ func (e *Exec) AcceptRuns(quest, chunk string) ([]Ref, error) {
 	if err := e.st.dropRelease(quest, chunk, Difficulties[diff]); err != nil { // the player's own Start: a fresh count
 		e.o.Log("quest board: release record not cleared", "chunk", ChunkKey(quest, chunk), "err", err)
 	}
+	out := e.lastChanged
 	if e.boardLegacy() {
-		return []Ref{{quest, chunk}}, nil
+		out = []Ref{{quest, chunk}}
 	}
-	return e.lastChanged, nil
+	e.unparkRefs(out)
+	return out, nil
+}
+
+// unparkRefs lifts the task executor's block of each chunk's group. The player's Start is a fresh count on the board
+// (acceptLocked drops the counters) and must be one in the executor too: a Stop does not lift the group's block, so
+// without this every Start after a Stop parked again at the first slice with the old reason and nothing run (V earned
+// Paladin seed 2602, job 20261207-025828-37a37b-47b8c1: Andariel parked "to-catacombs ran 12 times", then 8 Start taps
+// re-parked within a second each and the boss was never tried again in 55 game hours). Callers hold e.mu.
+func (e *Exec) unparkRefs(refs []Ref) {
+	u, ok := e.act.(unparker)
+	if !ok {
+		return
+	}
+	for _, r := range refs {
+		if q, err := e.b.Quest(r.Quest); err == nil {
+			if c, err := q.ChunkByID(r.Chunk); err == nil {
+				u.Unpark(q, c)
+			}
+		}
+	}
 }
 
 // acceptLocked records an accept; ev (the auto-start controller) makes it an auto record with its log line. Callers

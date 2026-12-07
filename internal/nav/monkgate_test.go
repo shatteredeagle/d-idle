@@ -1,7 +1,10 @@
 package nav
 
 import (
+	"bytes"
 	"context"
+	"log/slog"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2map"
@@ -76,6 +79,53 @@ func TestExitToOpensTheMonasteryGateDoorFromTheNook(t *testing.T) {
 			}
 			if opened != 1 || s.cur().no != 27 {
 				t.Fatalf("%s: door used %d times, level %d at %v", cls, opened, s.cur().no, s.pos())
+			}
+		})
+	}
+}
+
+// A fight that cancels the walk to the gate door is no reach failure (card gatedoorlog): Sorceress seed 2710 logged
+// "could not reach the gate door" 21 times, every one "context canceled" or "left the game to survive", and spent the
+// once-per-game grid on the town. The interrupted walk logs as such and keeps the grid for a real failure.
+func TestGateDoorWalkCancelledByAFightIsNoReachFailure(t *testing.T) {
+	for _, cls := range []string{"Paladin", "Sorceress"} {
+		t.Run(cls, func(t *testing.T) {
+			g := asciiTruth(110, 63, monkGateNook...)
+			g.SetBlock(d2map.Rect{X: 110, Y: 90, W: 70, H: 30}, make([]uint16, 70*30))
+			g.SetBlock(d2map.Rect{X: 110, Y: 33, W: 70, H: 30}, make([]uint16, 70*30))
+			l26 := &simLevel{no: 26, rect: d2map.Rect{X: 110, Y: 63, W: 70, H: 27}}
+			l7 := &simLevel{no: 7, rect: d2map.Rect{X: 110, Y: 90, W: 70, H: 30}}
+			l27 := &simLevel{no: 27, rect: d2map.Rect{X: 110, Y: 33, W: 70, H: 30}}
+			s := newSim(g, input.Point{X: 162, Y: 83}, l26, l7, l27)
+			s.reveal = 300
+			s.objects = append(s.objects, d2Unit(77, 27, 140, 78))
+			l26.lm.Presets = []d2map.Preset{{Kind: d2map.PresetObject, ID: 27, Pos: d2map.Point{X: 140, Y: 78}}}
+			s.revealRooms()
+			ctx, cancel := context.WithCancel(ctxT(t))
+			defer cancel()
+			steps := 0
+			s.onStep = func(*sim) {
+				if steps++; steps == 3 { // the fight preempts the walk (safety decision crowd-retreat in the run)
+					cancel()
+				}
+			}
+			n := s.navigator()
+			var buf bytes.Buffer
+			n.log = slog.New(slog.NewTextHandler(&buf, nil))
+			n.doorFn = func(class int) bool { return class == 27 }
+			n.exploreFn = func(_ context.Context, _ func() bool, _ *input.Point) error { return ErrExplored }
+			if err := n.ExitTo(ctx, 27); err == nil {
+				t.Fatalf("%s: exit succeeded under a cancelled context", cls)
+			}
+			out := buf.String()
+			if !strings.Contains(out, "gate door walk interrupted") {
+				t.Fatalf("%s: no interrupted line in\n%s", cls, out)
+			}
+			if strings.Contains(out, "could not reach the gate door") || strings.Contains(out, "grid around the gate door") {
+				t.Fatalf("%s: a cancelled walk logged as a reach failure:\n%s", cls, out)
+			}
+			if n.doorMapLogged {
+				t.Fatalf("%s: the once-per-game grid was spent on a cancelled walk", cls)
 			}
 		})
 	}
