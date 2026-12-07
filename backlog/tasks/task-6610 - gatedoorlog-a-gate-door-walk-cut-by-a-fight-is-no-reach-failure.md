@@ -1,11 +1,11 @@
 ---
 id: TASK-6610
 title: 'gatedoorlog: a gate door walk cut by a fight is no reach failure'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-07T12:05:00Z'
-updated_date: '2026-12-07T12:05:00Z'
+updated_date: '2026-12-07T12:30:00Z'
 labels:
   - bot
   - bug
