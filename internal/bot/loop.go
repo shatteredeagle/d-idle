@@ -50,15 +50,9 @@ func (r *Runner) Run(ctx context.Context) error {
 	}
 }
 
-// pause sleeps d in slices so a cancelled ctx or a control change is noticed quickly.
-func (r *Runner) pause(ctx context.Context, d time.Duration) {
-	const slice = 100 * time.Millisecond
-	for d > 0 && ctx.Err() == nil {
-		s := min(d, slice)
-		r.e.Clock.Sleep(s)
-		d -= s
-	}
-}
+// pause sleeps d in slices so a cancelled ctx or a control change is noticed quickly; in the field it is watched
+// (fieldpause.go, bot.fieldPauseWatch).
+func (r *Runner) pause(ctx context.Context, d time.Duration) { r.waitIn(ctx, d, false) }
 
 // step runs one decision and at most one action. It reports whether an action ran (false: the caller sleeps a tick).
 func (r *Runner) step(ctx context.Context) bool {
