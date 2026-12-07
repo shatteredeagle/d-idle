@@ -86,7 +86,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.crowdFarPct | 55 | 30..90 | % | 30 | 1 | In a far crowd, leave by portal (else drink a healing potion) at or below this life percent. |
 | combat.crowdFarRadius | 14 | 8..30 | subtiles | 30 | 2 | Radius that counts hostiles for the far crowd rule (crowdN counts within 8). |
 | combat.crowdAbandonQuestN | 40 | 0..60 | count | 60 | 0 | Like crowdAbandonN, but while a quest chunk the player started runs and the hero's readiness for it is not too hard: the hero fights the crowd instead of leaving. 0 = use crowdAbandonN. The drink, portal and chicken lines still apply. |
-| combat.potionGapMs | 1000 | 900..3000 | ms | 3000 | 5 | Minimum time between healing or mana potions. |
+| combat.potionGapMs | 1000 | 900..3000 | ms | 3000 | 6 | Minimum time between healing or mana potions. |
 | combat.potionEmergencyPct | 30 | 10..50 | % | 10 | 2 | Below this life percent a healing potion is drunk even while an earlier one is still working. Above it the bot drinks again only for a higher tier: the game adds a same-tier drink to the running effect (longer, not faster; fid-potions.md Q5). |
 | combat.rejuvGapMs | 300 | 250..1500 | ms | 1500 | 2 | Minimum time between rejuvenation potions. |
 | combat.reactionMs | 120 | 40..700 | ms | 700 | 1 | Delay before the bot acts on a survival event. |
@@ -94,7 +94,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.targetQuality | 100 | 20..100 | % | 20 | 3 | 100 picks the best target; lower picks the nearest more often and loses ticks. |
 | combat.rangeMargin | 3 | 0..8 | subtiles | 0 | 1 | Distance kept inside a skill's maximum range. |
 | combat.clearRadius | 40 | 15..80 | subtiles | 15 | 1 | Radius around the start point cleared when the caller gives none. |
-| combat.fightRadius | 22 | 10..40 | subtiles | 10 | 24 | A hostile monster this close counts as a fight. |
+| combat.fightRadius | 22 | 10..40 | subtiles | 10 | 25 | A hostile monster this close counts as a fight. |
 | combat.maxTargetSec | 45 | 20..90 | s | 90 | 1 | Give up on one target after this long. |
 | combat.noProgressSec | 12 | 5..30 | s | 30 | 1 | Give up on a target whose life did not drop for this long. |
 | combat.clearMaxSec | 180 | 30..600 | s | 30 | 2 | Upper bound of one Clear call. |
@@ -277,6 +277,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.farmResetPct | 85 | 50..100 | % | 85 | 2 | Share of a zone's roam coverage points that must be visited before the farm loop may reset it (docs/farmloop.md). A zone below this share is never reset. |
 | bot.farmResetCooldownMin | 5 | 1..60 | min | 5 | 2 | Least minutes between two farm resets: a reset that did not pay cannot repeat at once. |
 | bot.reflexDrink | 1 | 0..1 | bool | 1 | 3 | 1: when the safety check wants a life or rejuvenation potion from the belt, the guard sends the key itself through the input controller and does not cancel the running action (a drink needs no stop). 0: the old way, the guard cancels the action and the loop drinks after it returns. A drink that needs the pack, a portal, a chicken and a crowd retreat always cancel. Measured by safetyLatAvgMs, safetyLatMaxMs and reflexDrinks on the minute line. |
+| bot.fieldPauseWatch | 1 | 0..1 | bool | 1 | 1 | 1: while the loop pauses outside town with no action running (the wait after a refused or failed step, a gate, a retry), it reads the game every slice and the safety check drinks, portals or leaves as in a fight; the wait after a refused step ends early when a hostile is within the fight radius, so the next step can fight. 0: the old blind pause, where no guard runs (earned Paladin 2026-12-06: clvl 7, 15 s refusal pauses in Stony Field, died with 8 healing potions in the belt and none drunk). |
 | bot.reflexDeadlineMs | 1000 | 0..5000 | ms | 1000 | 3 | A portal, chicken or crowd cancel gives the running action this long to return; after that the guard carries the safety action out itself, so a stuck action cannot hold a flee back. 0 turns the deadline off. |
 | bot.yieldRoundSec | 4 | 2..20 | s | 4 | 0 | A walk that meets a pack hands over to the fight in rounds of this length (short so the stuck guard can see a character that is going nowhere); rounds repeat while the pack loses units or life (bot.yieldStaleRounds, bot.yieldMaxRounds). |
 | bot.yieldStaleRounds | 4 | 1..10 | count | 4 | 0 | Rounds in a row of a walk's pack fight with no kill and no fall in the hostiles' life percent that end the fight and let the walk go on. Was 2 and counted kills only; 25 to 42 percent of Paladin fights ended with the pack alive (docs/research/combat-flow-review-2026-12-04.md E1). |

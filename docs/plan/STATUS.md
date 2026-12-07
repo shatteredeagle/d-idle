@@ -248,6 +248,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c844dd820 12-06 20:32 `Merge agent/potionpause: Merge branch 'main' into potionpause` (potionpause)
+- da74667fd 12-06 20:31 `Merge branch 'main' into potionpause` (-)
+- 02819458b 12-06 20:23 `Merge origin/main into potionpause` (-)
 - c51a2e589 12-06 20:22 `Merge agent/armorrebuy: Merge branch 'main' into brokengear` (armorrebuy)
 - 6a061ceb7 12-06 20:21 `Merge branch 'main' into brokengear` (-)
 - 5d73c5573 12-06 20:11 `Merge agent/monkgate: monkgate: card result and criteria` (monkgate)
@@ -255,7 +258,4 @@
 - 2827db2c4 12-06 19:16 `Merge agent/weaponrebuy: weaponrebuy: the poverty rebuy spends the whole purse and tops it up from the stash` (weaponrebuy)
 - 7894e970c 12-06 18:50 `Merge agent/necrosolid: Merge branch 'main' into necrosolid` (necrosolid)
 - dc6a4d3c3 12-06 18:49 `Merge branch 'main' into necrosolid` (-)
-- df71a6aab 12-06 18:40 `Merge remote-tracking branch 'origin/main' into agent/necrosolid` (-)
-- 26117f773 12-06 18:38 `Merge agent/mercchores: Merge branch 'main' into mercchores` (mercchores)
-- abc88cee8 12-06 18:37 `Merge branch 'main' into mercchores` (-)
 <!-- statusgen:end -->
