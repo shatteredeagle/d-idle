@@ -6,6 +6,11 @@
  "enable_criteria": "a Normal soak where poison damage taken from non-boss monsters (Fallen, spiders, Dark Ones) is a measured loss and the drink lowers it with no potion shortage",
  "owner": "coordinator",
  "review_by": "2026-12-08",
- "status": "dark",
- "flip_plan": {"instance": "doofer", "bundle": "antidote-normal", "window": "2h"}
+ "status": "retired",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "antidote-normal",
+  "window": "2h"
+ },
+ "note": "Retired 2026-12-07 by owner decision (card dlretire1207). The arena (docs/probes/drink-thresholds-2026-12-05.md) showed no gain and the Andariel script drinks reactively; knob removed, Normal never drinks an ordinary-combat antidote (today). AntidoteNeededOn deleted."
 }

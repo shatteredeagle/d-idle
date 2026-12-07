@@ -626,6 +626,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merclive.md](merclive.md): merclive: P18 merc claim, hire and revive live on d2d (2026-11-04) (status: current. Tags: V = ran live this card, S = secondary, U = unverified. d2d lab fork binary d2d.lab-cheats3...)
 - [mercrevive.md](mercrevive.md): Merc revive stall: knob first (card mercrevive) (status: offline, nothing verified live. Source: user decision 2026-11-04; analysis in docs/andarielplan.md section 5.)
 - [nav-corpus.md](nav-corpus.md): Nav map corpus and the transition coverage gate (status: current. Card navcorpus (TASK-10910), after navexec and navact25 of the nav rebuild...)
+- [nav-executor-coverage.md](nav-executor-coverage.md): Executor failures of the transition coverage gate (status: current. Card navexec2 (TASK-11510), after navcorpus (nav-corpus.md). Offline only (the recorded-world...)
 - [nav-template-coverage.md](nav-template-coverage.md): Nav template coverage: the per-template navigation proof (status: current. Cards navtemplate (TASK-11300) and navtemplate2 (TASK-11742: presets 120/121, Act 3 renderer)....)
 - [nav-transitions.md](nav-transitions.md): Nav transitions: the table and the executor (status: current. Card navexec (TASK-9610), step T3 of nav-root-cause-2026-12-07, ordered by the ledger in...)
 - [nav.md](nav.md): nav: walking, exits, waypoints, exploration (agent NAV)

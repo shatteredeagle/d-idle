@@ -21,7 +21,6 @@ type MercTuning struct {
 	ReviveReserveLow     int // gold a revive keeps back below ReviveReserveClvl (the hire keeps merc.kitReservePct)
 	ReviveReserveHigh    int // gold a revive keeps back from ReviveReserveClvl on
 	ReviveReserveClvl    int // clvl band edge between the two
-	EarlyHireLevel       int // [dark-launch] paid Act 1 Rogue at this clvl even before Blood Raven is done; 0 = off
 	RehireRatio          int // [dark-launch] rehire a bare dead merc when the revive quote is at least this x the hire quote; 0 = off
 	QuoteMaxAgeHours     int // a read revive quote is reused for this many game hours while the merc level is unchanged; 0 = no age limit
 	LeaveGapSec          int // a merc-down leave (portal or retreat step) is offered at most once per this many seconds; 0 = every tick
@@ -72,8 +71,6 @@ func mercKnobs() []Knob {
 			Desc: "Minutes after a budget end before the gold farm may arm again."},
 		{Key: "merc.goldFarmMaxLevel", Label: "Merc gold farm up to clvl", Unit: "levels", Default: 17, Min: 0, Max: 40, NoHandicap: true,
 			Desc: "While the merc is dead or missing and gold cannot pay for a revive or hire, a Normal Act 1 character below this clvl levels only in Blood Moor, Cold Plains, Stony Field, Den, Caves, Burial Grounds and Crypt. 17 equals boss.andarielMinLevel, the no-merc Andariel floor: at that level farming buys nothing. 0 turns it off."},
-		{Key: "merc.earlyHireLevel", Label: "Early paid Rogue hire, clvl", Unit: "clvl", Default: 0, Min: 0, Max: 30, NoHandicap: true,
-			Desc: "[dark-launch] From this clvl a paid Act 1 Rogue is hired even while Blood Raven is not done (Koolo: merc on once the quest is done or clvl 8). It forfeits the free Rogue, so it ships dark until the pace table clvl 8 to 15 shows no worse minutes, deaths and gold per hour (card mercwhen, docs/research/mercwhen-2026-12.md). 0 (default) = the free Rogue after Blood Raven, or the class trait mercEarlyRogue."},
 		{Key: "merc.rehireRatio", Label: "Rehire instead of revive, price ratio", Unit: "x", Default: 0, Min: 0, Max: 20, NoHandicap: true,
 			Desc: "[dark-launch] A dead merc that wears no gear is replaced by a new hire when the revive quote is at least this many times the hire quote and the offered level is within 1 of his; unknown quote, level or gear means revive. 0 (default) = revive only. Ships dark because no hire-window reader is wired in production and town.Hire picks the menu line by a fixed index, so with a dead merc it could click Resurrect (docs/research/merc-revive-economics-2026-12-02.md section 6); the proposed on value is 3."},
 		{Key: "merc.quoteMaxAgeHours", Label: "Merc quote max age", Unit: "h", Default: 4, Min: 0, Max: 48, NoHandicap: true,
