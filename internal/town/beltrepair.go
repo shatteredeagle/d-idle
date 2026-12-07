@@ -103,7 +103,8 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 			wornBelt = w.ID
 		}
 	}
-	if err := t.h.E.In.Click(input.Left, p.X, p.Y); err != nil {
+	click := func() error { return t.h.E.In.Click(input.Left, p.X, p.Y) } // the box click; also puts a lifted belt back
+	if err := click(); err != nil {
 		return err
 	}
 	if s, ok, err := t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool {
@@ -116,7 +117,7 @@ func (t *Town) beltToPack(ctx context.Context, lay *panel.Layout, u d2.Unit, slo
 			// (V lab run level.fresh-andariel-sorc-a seed 2712, 2026-12-07: the Sash went to the cursor, the pack was full, the
 			// cursor could not be cleared and the hero lost its belt and could not use a waypoint). Put it straight back.
 			t.e.Log.Warn("belt box click lifted the worn belt; putting it back", "box", box)
-			if err := t.h.E.In.Click(input.Left, p.X, p.Y); err != nil {
+			if err := click(); err != nil {
 				return err
 			}
 			if _, back, err := t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool {
