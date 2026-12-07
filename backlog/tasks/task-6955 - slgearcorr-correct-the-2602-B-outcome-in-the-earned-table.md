@@ -1,11 +1,11 @@
 ---
 id: TASK-6955
 title: 'slgearcorr: correct the seed 2602 arm B outcome in the earned table'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-07T08:30:00Z'
-updated_date: '2026-12-07T08:30:00Z'
+updated_date: '2026-12-07T13:13:00Z'
 labels:
   - bot
   - chore
