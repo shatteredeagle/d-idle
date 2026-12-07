@@ -249,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3dfc7795f 12-06 21:10 `Merge agent/uidecisions: Merge branch 'main' into uidecisions` (uidecisions)
+- ff4a1d1d6 12-06 21:08 `Merge branch 'main' into uidecisions` (-)
 - 1e2c6007e 12-06 21:01 `Merge agent/repairauto: repairauto: leakcheck wording` (repairauto)
 - c844dd820 12-06 20:32 `Merge agent/potionpause: Merge branch 'main' into potionpause` (potionpause)
 - da74667fd 12-06 20:31 `Merge branch 'main' into potionpause` (-)
@@ -257,6 +259,4 @@
 - 6a061ceb7 12-06 20:21 `Merge branch 'main' into brokengear` (-)
 - 5d73c5573 12-06 20:11 `Merge agent/monkgate: monkgate: card result and criteria` (monkgate)
 - 9c239e325 12-06 19:48 `Merge agent/corpseretrieve: corpseretrieve: knobs.md for the three corpse knobs` (corpseretrieve)
-- 2827db2c4 12-06 19:16 `Merge agent/weaponrebuy: weaponrebuy: the poverty rebuy spends the whole purse and tops it up from the stash` (weaponrebuy)
-- 7894e970c 12-06 18:50 `Merge agent/necrosolid: Merge branch 'main' into necrosolid` (necrosolid)
 <!-- statusgen:end -->
