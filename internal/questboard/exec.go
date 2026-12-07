@@ -71,6 +71,9 @@ type Options struct {
 	Resume           ResumeOptions    // the pause policy (resume.go); the zero value resumes nothing
 	RefusalParkAfter int              // quests.refusalPark: identical coded refusals that park a chunk as refused_repeatedly (refusal.go); 0: off
 	Ledger           func() Ledger    // the account wallet (ledger.go); nil, or a nil result, makes the Ether hook inert
+	// OnChoiceWaiting is called once per quest and chunk when an item choice first appears (the chunk enters awaiting_choice):
+	// the one push and the one feed line (choice.go). It runs under the executor lock: it must not block or call back into the board.
+	OnChoiceWaiting func(ChoiceEvent)
 }
 
 func (o Options) norm() Options {
@@ -136,6 +139,9 @@ type Exec struct {
 	// a restart ends it, and the gates then hold the chunk again.
 	try    string
 	tryNow bool
+	// flight is the chunk keys whose item spend is in flight (the desk's runChoice); memory only, so after a restart a
+	// handing_in run of a choice chunk is back to choosing (choice.go).
+	flight map[string]bool
 }
 
 // NewExec builds the executor of one hero. env and act are the bot adapter (or the Fake in tests).
@@ -248,6 +254,12 @@ func (e *Exec) derive() ([]QuestView, Plan, int, error) {
 	if err == nil && sm != nil && e.smAutoFinish(vs, diff) {
 		return e.derive()
 	}
+	if err == nil && sm != nil && e.smChoosing(vs, diff) {
+		return e.derive()
+	}
+	if err == nil {
+		e.choiceNotify(vs, diff)
+	}
 	if err == nil && !plan.based(diff) {
 		// First sight of this hero in this difficulty: whatever is done now never pays (no backfill).
 		if berr := e.st.RecordBaseline(diff, doneKeys(vs, diff)); berr != nil {
@@ -311,7 +323,7 @@ func (e *Exec) open(vs []QuestView, plan Plan, diff int) []Ref {
 	live := out[:0]
 	for _, r := range out {
 		for _, run := range plan.Runs {
-			if run.Quest == r.Quest && run.Chunk == r.Chunk && run.Diff == d && run.Status.Live() {
+			if run.Quest == r.Quest && run.Chunk == r.Chunk && run.Diff == d && run.Status.Live() && run.Status != RunChoosing {
 				live = append(live, r)
 				break
 			}
@@ -433,7 +445,7 @@ func (e *Exec) acceptLocked(vs []QuestView, plan Plan, diff int, quest, chunk st
 	if !e.boardLegacy() {
 		return e.smAccept(vs, diff, quest, chunk, ev)
 	}
-	if _, cur, ok := chunkView(vs, quest, chunk); ok && (cur.State == Accepted || cur.State == InProgress || cur.State == Awaiting) {
+	if _, cur, ok := chunkView(vs, quest, chunk); ok && (cur.State == Accepted || cur.State == InProgress || cur.State == Awaiting || cur.State == AwaitingChoice) {
 		return nil // the same tap again is a no-op
 	}
 	if ev == nil {
@@ -527,7 +539,7 @@ func (e *Exec) prereqChain(vs []QuestView, quest, chunk string) ([]string, error
 			continue
 		}
 		switch {
-		case cv.State == Ready || cv.State == Accepted || cv.State == InProgress || cv.State == Awaiting || afterOnly(cv):
+		case cv.State == Ready || cv.State == Accepted || cv.State == InProgress || cv.State == Awaiting || cv.State == AwaitingChoice || afterOnly(cv):
 			out = append(out, c.ID)
 		default:
 			return nil, fmt.Errorf("questboard: start %q first: it is %s%s", c.Title, cv.State, because(cv.Why))
@@ -805,7 +817,7 @@ func (e *Exec) next() (Decision, error) {
 	_, c, _ := chunkView(vs, r.Quest, r.Chunk)
 	d := Decision{Quest: r.Quest, Chunk: r.Chunk, Why: c.Why}
 	switch c.State {
-	case Awaiting:
+	case Awaiting, AwaitingChoice:
 		d.Kind = DecAwait
 	case Accepted, InProgress:
 		d.Kind = DecRun
