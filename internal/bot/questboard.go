@@ -878,6 +878,9 @@ func (r *Runner) boardResumeTick(snap *d2.Snapshot) {
 	if ref, ok := rt.exec.ResumeTick(r.questResumeInput(snap)); ok {
 		r.boardNote("resume "+questboard.ChunkKey(ref.Quest, ref.Chunk), "quest board: "+questboard.ChunkKey(ref.Quest, ref.Chunk)+" resumed by the pause policy")
 	}
+	if ref, ok := rt.exec.ReleaseTick(r.autoInput(snap)); ok {
+		r.boardNote("release "+questboard.ChunkKey(ref.Quest, ref.Chunk), "quest board: "+questboard.ChunkKey(ref.Quest, ref.Chunk)+" parked too long: released, the board moves on")
+	}
 }
 
 // boardAutoTick is the opt-in auto-start (slice S8, questauto.go): it counts a safe offer down and starts it, or hands in

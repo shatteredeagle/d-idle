@@ -10,7 +10,8 @@ import (
 
 func (r *Runner) questAutoOptions() questboard.AutoOptions {
 	q := r.e.Tune.Quests
-	return questboard.AutoOptions{DelaySec: q.AutoDelaySec, AwayMin: q.AwayMin, HoldMin: q.AutoHoldMin, GapMin: q.AutoGapMin, DayCap: q.AutoDayCap}
+	return questboard.AutoOptions{DelaySec: q.AutoDelaySec, AwayMin: q.AwayMin, HoldMin: q.AutoHoldMin, GapMin: q.AutoGapMin, DayCap: q.AutoDayCap,
+		ReleaseMin: q.ParkReleaseMin, ReleaseRetries: q.ParkReleaseRetries}
 }
 
 // noteQuestHold tells the board the player paused, resumed or reset: no auto-start for quests.autoHoldMin minutes.
