@@ -81,6 +81,7 @@
 | fam-vaulttabs | proposed | - | `backlog/` | - |
 | fam-vaultv | proposed | - | `backlog/` | - |
 | legacycharm | deferred | - | `docs/research/legacy-charm.md` | - |
+| dlretire1207 | in-progress | - | `data/darklaunch/bot.corpseSpiralRun.json`<br>`data/darklaunch/combat.antidoteNormal.json`<br>`data/darklaunch/merc.earlyHireLevel.json`<br>`internal/env`<br>`internal/bot`<br>`internal/combat/hard.go`<br>`internal/resource`<br>`internal/merc`<br>`docs/knobs.md` | - |
 | bundleuserdir | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-windows.md`<br>`docs/standalone-bundle.md` | - |
 | updwire | proposed | - | `cmd/didlebundle/`<br>`docs/design/standalone-selfupdate-2026-12-01.md`<br>`internal/watch/web/update.js` | - |
 | skpbarb | proposed | - | `tools/provingground/scenarios/skpbarb.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/`<br>`docs/probes/skill-proof-barbarian-2026-12-01.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
@@ -233,14 +234,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- accf72eb2 12-07 17:50 `Merge agent/dlretire1207: Merge branch 'main' into dlretire1207` (dlretire1207)
+- b28739948 12-07 17:49 `Merge branch 'main' into dlretire1207` (-)
+- e97eb0df4 12-07 17:36 `Merge agent/navexec2: Merge branch 'main' into navexec2` (navexec2)
+- 1749ade34 12-07 17:30 `Merge branch 'main' into dlretire1207` (-)
+- 5300fec33 12-07 17:30 `Merge branch 'main' into navexec2` (-)
 - b1eb8fe6d 12-07 17:24 `Merge agent/uihdr: Merge branch 'main' into uihdr` (uihdr)
 - 23cd56c3b 12-07 17:23 `Merge branch 'main' into uihdr` (-)
 - c0480a91c 12-07 17:22 `Merge agent/dlapply1207: Merge branch 'main' into dlapply1207` (dlapply1207)
 - 6bab67053 12-07 17:21 `Merge branch 'main' into dlapply1207` (-)
 - 668ea99a8 12-07 17:10 `Merge agent/dochyg: Merge branch 'main' into dochyg` (dochyg)
-- e3b40d2c0 12-07 17:10 `Merge agent/backlogdrift2: Merge branch 'main' into backlogdrift2` (backlogdrift2)
-- 2c741413f 12-07 17:10 `Merge agent/feedretire: Merge branch 'main' into feedretire` (feedretire)
-- 7e865cfb4 12-07 17:10 `Merge agent/modeflag: Merge branch 'main' into modeflag` (modeflag)
-- a263d2880 12-07 17:06 `Merge branch 'main' into dochyg` (-)
-- c79c6f5f3 12-07 17:06 `Merge branch 'main' into backlogdrift2` (-)
 <!-- statusgen:end -->

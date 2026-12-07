@@ -261,7 +261,6 @@ type Runner struct {
 	freshBusy      atomic.Bool                  // startFreshGame is running (task.go)
 	mlvlFn         func(int, d2.Difficulty) int // test hook for areaMLvl
 	corpseRun      atomic.Bool                  // a corpse decision or run is under way: the early road guard does not apply
-	corpseLift     atomic.Int32                 // area whose ban a gear-first corpse run may cross (bot.corpseSpiralRun), 0 none
 	corpseTown     corpseTownState              // a corpse waits in town after a fresh game (corpsereset.go)
 	freshEnd       atomic.Int64                 // clock nanos when the last startFreshGame ended
 	rst            playerReset                  // the player's Reset command (playerreset.go), guarded by mu

@@ -10,8 +10,8 @@ import (
 )
 
 // Card corpseretrieve (live 2026-12-06, seed 2601): the corpse decision is by reach (monster level within clvl plus
-// bot.corpseReachLvl), a death spot gets at most bot.corpseSpotTries corpse runs, and with bot.corpseSpiralRun a spiral
-// with the weapon or body armour on the body becomes a gear-first run that may cross the area's ban. Two builds each.
+// bot.corpseReachLvl), a death spot gets at most bot.corpseSpotTries corpse runs, and a spiral
+// always abandons (bot.corpseSpiralRun retired 2026-12-07). Two builds each.
 var corpseClasses = []d2.Class{d2.Paladin, d2.Sorceress}
 
 func TestCorpseDecisionByReach(t *testing.T) {
@@ -87,50 +87,24 @@ func TestCorpseSpotTriesGiveUp(t *testing.T) {
 	}
 }
 
-func TestCorpseSpiralGearFirstRun(t *testing.T) {
+// bot.corpseSpiralRun was retired 2026-12-07 (kept at 0): a spiral, crowd spot or recent deaths always abandon, in every class.
+func TestCorpseSpiralAbandons(t *testing.T) {
 	for _, class := range corpseClasses {
 		g, _, _ := repeatRig(t)
 		g.r.mlvlFn = func(int, d2.Difficulty) int { return 8 }
-		g.w.set(func(w *world) { w.level, w.area, w.class, w.items = 14, 1, class, nil }) // respawned naked
+		g.w.set(func(w *world) { w.level, w.area, w.class, w.items = 14, 1, class, nil })
 		s, _ := g.w.snapshot()
 		now := g.clock.Now()
 		g.r.skipArea(26, time.Hour, whyDeath)
-		mk := func() *recovery {
-			return &recovery{rec: DeathRecord{Time: now, Area: 26, CorpseValue: 2000, Pos: input.Point{X: 158, Y: 86}}, area: 26, pos: input.Point{X: 158, Y: 86}, equipBefore: 7}
-		}
-		g.r.e.Tune.Bot.CorpseSpiralRun = 0
-		if ok, why := g.r.retrievalDecision(mk(), s); ok || !strings.Contains(why, "death spiral") {
-			t.Errorf("%v: knob off must abandon: ok=%v %q", class, ok, why)
-		}
-		g.r.e.Tune.Bot.CorpseSpiralRun = 1
-		rec := mk()
-		ok, why := g.r.retrievalDecision(rec, s)
-		if !ok || !rec.gearFirst || !rec.liftBan || !strings.Contains(rec.lostCore, "body armour") || !strings.Contains(why, "gear-first") {
-			t.Errorf("%v: spiral with the gear on the body: ok=%v %q rec=%+v", class, ok, why, rec)
-		}
-		// nothing core lost (same worn count): still the abandon
-		rec = mk()
-		rec.equipBefore = 0
-		if ok, _ := g.r.retrievalDecision(rec, s); ok {
-			t.Errorf("%v: spiral without core gear on the body ran", class)
-		}
-		// the ban is crossed only by that corpse run
-		if why := g.r.areaAllowed(s, 26); why == "" {
-			t.Errorf("%v: ban open without a corpse run", class)
-		}
-		g.r.corpseLift.Store(26)
-		if why := g.r.areaAllowed(s, 26); why == "" {
-			t.Errorf("%v: ban open with the lift but no run under way", class)
+		rec := &recovery{rec: DeathRecord{Time: now, Area: 26, CorpseValue: 2000, Pos: input.Point{X: 158, Y: 86}}, area: 26, pos: input.Point{X: 158, Y: 86}, equipBefore: 7}
+		if ok, why := g.r.retrievalDecision(rec, s); ok || !strings.Contains(why, "death spiral") {
+			t.Errorf("%v: spiral must abandon: ok=%v %q", class, ok, why)
 		}
 		g.r.corpseRun.Store(true)
-		if g.r.routeBanned(26, 26) {
-			t.Errorf("%v: the corpse run could not route into its own area", class)
-		}
-		if g.r.corpseLiftsBan(27) {
-			t.Errorf("%v: the lift opened another area", class)
+		if !g.r.routeBanned(26, 26) {
+			t.Errorf("%v: a corpse run crossed the area ban", class)
 		}
 		g.r.corpseRun.Store(false)
-		g.r.corpseLift.Store(0)
 	}
 }
 

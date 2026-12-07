@@ -120,12 +120,7 @@ func (r *Runner) areaAllowed(s *d2.Snapshot, area int) string {
 // an area (gate, nav-stuck, route ...), only by a danger ban (deaths). Card bossbehaviour, V smoke: the level planner's first
 // refused walks banned Catacombs 2 as "gate" and the Andariel chunk the owner had just started was parked as too_weak.
 func (r *Runner) tryLiftsBan(area int) bool {
-	return task.TryActive() && !dangerBan(r.avoidWhyOf(area)) || r.corpseLiftsBan(area)
-}
-
-// corpseLiftsBan: a gear-first corpse run after a death spiral (bot.corpseSpiralRun) may enter the corpse area itself.
-func (r *Runner) corpseLiftsBan(area int) bool {
-	return area != 0 && r.corpseRun.Load() && r.corpseLift.Load() == int32(area)
+	return task.TryActive() && !dangerBan(r.avoidWhyOf(area))
 }
 
 // areaRulesWhy is areaAllowed without the ban check (routeAllowed judges bans per hop with routeBanned).
