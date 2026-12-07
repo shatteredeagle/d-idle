@@ -1,11 +1,13 @@
 ---
 id: TASK-10100
-title: 'navact25: transition tables for Acts 2 to 5 from the game tables, with the gated rows'
-status: In Progress
+title: >-
+  navact25: transition tables for Acts 2 to 5 from the game tables, with the
+  gated rows
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-07T20:00:00Z'
-updated_date: '2026-12-07T20:00:00Z'
+updated_date: '2026-12-07T20:23:00Z'
 labels:
   - bot
   - bot-fix
