@@ -37,11 +37,20 @@ type tapper struct {
 	// up for the next quest, and leaves that chunk alone for a while (card parkedhead).
 	skipUntil map[string]float64 // "quest/chunk" -> tapper second until which its Start is not tapped
 	stops     map[string]int     // Stop taps per chunk; at tapRetryMax the chunk is skipped for the rest of the run
+	stopBase  map[string]int     // stops already spent when the budget was last re-armed (card tapperrearm)
+	spentAt   map[string]float64 // tapper second a chunk's stop budget was first seen spent
+	spentLvl  map[string]int     // hero level then (0: unknown)
 	t0        time.Time          // wall start, the clock of a run without a readable virtual clock
 }
 
 // tapRetryMax bounds the "Try again" taps of one run: a chunk the hero cannot do stays parked in the end.
 const tapRetryMax = 8
+
+// tapStopHardMax is the overall cap of Stop taps per chunk and run: re-arming never loops past it.
+const tapStopHardMax = 40
+
+// tapRearmEveryS is the virtual wait after which a spent stop budget is re-armed without any other trigger (60 minutes).
+const tapRearmEveryS = 3600
 
 // tapParkSkipS is how long (tapper seconds) a campaign leaves a chunk it stopped after a park when the scenario sets no
 // tap_retry_min: the other quests of the list get the board meanwhile.
@@ -49,7 +58,7 @@ const tapParkSkipS = 600
 
 func newTapper(view, answer, token, quest string, chunks []string, log io.Writer) *tapper {
 	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log,
-		skipUntil: map[string]float64{}, stops: map[string]int{}, t0: time.Now()}
+		skipUntil: map[string]float64{}, stops: map[string]int{}, stopBase: map[string]int{}, spentAt: map[string]float64{}, spentLvl: map[string]int{}, t0: time.Now()}
 	for _, c := range chunks {
 		t.chunks[c] = true
 	}
@@ -123,7 +132,61 @@ func (t *tapper) now() float64 {
 // skipped says whether a campaign leaves this chunk alone after it stopped its park.
 func (t *tapper) skipped(quest, chunk string) bool {
 	k := quest + "/" + chunk
-	return t.stops[k] >= tapRetryMax || t.now() < t.skipUntil[k]
+	return t.spent(k) || t.now() < t.skipUntil[k]
+}
+
+// spent says whether the chunk's current stop budget is used up (or the hard cap is reached).
+func (t *tapper) spent(k string) bool {
+	return t.stops[k]-t.stopBase[k] >= tapRetryMax || t.stops[k] >= tapStopHardMax
+}
+
+// heroLevel reads the hero's level from the watch view (0: unknown). It is the board's own wake signal (a level change).
+func (t *tapper) heroLevel(ctx context.Context) int {
+	req, _ := http.NewRequestWithContext(ctx, "GET", t.view+"/api/hero", nil)
+	req.Header.Set("Authorization", "Bearer "+t.token)
+	resp, err := t.client.Do(req)
+	if err != nil {
+		return 0
+	}
+	defer resp.Body.Close()
+	var h struct{ Level int }
+	if resp.StatusCode != 200 || json.NewDecoder(resp.Body).Decode(&h) != nil {
+		return 0
+	}
+	return h.Level
+}
+
+// rearm gives a chunk whose stop budget is spent a new budget when the hero levelled up since it was spent, or tapRearmEveryS
+// tapper seconds passed (job 20261207-025828-37a37b-47b8c1: Andariel was skipped for the rest of the run while the hero outlevelled
+// her). It never exceeds tapStopHardMax stops per chunk. Each re-arm is logged with its reason.
+func (t *tapper) rearm(ctx context.Context) {
+	lvl := -1
+	for k := range t.stops {
+		if !t.spent(k) || t.stops[k] >= tapStopHardMax {
+			continue
+		}
+		if lvl < 0 {
+			lvl = t.heroLevel(ctx)
+		}
+		if _, ok := t.spentAt[k]; !ok {
+			t.spentAt[k], t.spentLvl[k] = t.now(), lvl
+			continue
+		}
+		reason := ""
+		switch {
+		case lvl > t.spentLvl[k] && t.spentLvl[k] > 0:
+			reason = fmt.Sprintf("level up %d to %d", t.spentLvl[k], lvl)
+		case t.now()-t.spentAt[k] >= tapRearmEveryS:
+			reason = fmt.Sprintf("%.0f s waited", t.now()-t.spentAt[k])
+		}
+		if reason == "" {
+			continue
+		}
+		t.stopBase[k] = t.stops[k]
+		delete(t.spentAt, k)
+		delete(t.skipUntil, k)
+		fmt.Fprintf(t.log, "%s stop budget of %s re-armed (%s; %d of %d stops used overall)\n", time.Now().Format("15:04:05"), k, reason, t.stops[k], tapStopHardMax)
+	}
 }
 
 // stopParked is the player's answer to a parked chunk of a campaign (job 20261206-200220-173a4b-f1fcec: Tools of the Trade
@@ -138,7 +201,7 @@ func (t *tapper) stopParked(ctx context.Context, quest, chunk, why string) strin
 	t.stops[k]++
 	t.skipUntil[k] = t.now() + t.skipFor()
 	tap := "stop " + chunk
-	fmt.Fprintf(t.log, "%s board parked %s/%s: the player taps Stop and plays the other quests (stop %d of %d, skipped for %.0f s): %s\n", time.Now().Format("15:04:05"), quest, chunk, t.stops[k], tapRetryMax, t.skipFor(), why)
+	fmt.Fprintf(t.log, "%s board parked %s/%s: the player taps Stop and plays the other quests (stop %d of %d, skipped for %.0f s): %s\n", time.Now().Format("15:04:05"), quest, chunk, t.stops[k]-t.stopBase[k], tapRetryMax, t.skipFor(), why)
 	fmt.Fprintf(t.log, "%s tap %s: %s\n", time.Now().Format("15:04:05"), tap, t.post(ctx, "/api/quests/"+quest+"/cancel", chunk))
 	return tap
 }
@@ -189,6 +252,9 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 	v, err := t.get(ctx)
 	if err != nil {
 		return "", false, err
+	}
+	if t.campaign() {
+		t.rearm(ctx)
 	}
 	if v.Blocked != nil && t.campaign() && t.wants(v.Blocked.Quest) && t.allowed(v.Blocked.Chunk) {
 		if tap = t.stopParked(ctx, v.Blocked.Quest, v.Blocked.Chunk, v.Blocked.Why); tap != "" {

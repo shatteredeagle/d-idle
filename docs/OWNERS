@@ -463,7 +463,9 @@ internal/nav/exit.go  credit-runner  navbot
 internal/nav/exit.go  credit-runner  navsweep
 internal/nav/farside_test.go  credit-runner  navbot
 internal/nav/gatedoor.go  credit-runner  navsweep
+internal/nav/gatedoor.go  live-agent  gatedoorlog
 internal/nav/gatedoor.go  live-agent  monkgatenav
+internal/nav/monkgate_test.go  live-agent  gatedoorlog
 internal/nav/monkgate_test.go  live-agent  monkgatenav
 internal/nav/nav.go  credit-runner  navbot
 internal/nav/navdump.go  credit-runner  navsweep
