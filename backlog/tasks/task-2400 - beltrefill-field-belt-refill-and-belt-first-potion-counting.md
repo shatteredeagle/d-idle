@@ -1,7 +1,7 @@
 ---
 id: TASK-2400
 title: 'beltrefill: field belt refill and belt-first potion counting for the road guard and the kit gate'
-status: Queued
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-05T23:00:00Z'
@@ -55,7 +55,7 @@ owns:
   - "internal/town/town.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-06 02:31'
+updated_date: '2026-12-07 21:47'
 ---
 
 ## Description
