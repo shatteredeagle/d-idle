@@ -251,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 107399925 12-07 12:11 `Merge agent/builddrift: Merge branch 'main' into builddrift` (builddrift)
+- 793318a8f 12-07 12:09 `Merge branch 'main' into builddrift` (-)
 - b2c3d4f2a 12-07 12:04 `Merge agent/sorcstandoff: sorcstandoff: card and diagnosis doc` (sorcstandoff)
 - e82f984f6 12-07 11:42 `Merge agent/sorcandy: sorcaheadhold: card keys` (sorcandy)
 - 25a07f56b 12-07 11:13 `Merge agent/chartsync: chartsync: Act 1 and combined fidelity charts follow the upstream-main refresh` (chartsync)
@@ -259,6 +261,4 @@
 - d0391ef0e 12-07 11:07 `Merge branch 'main' into act345refresh` (-)
 - 72c7015a2 12-07 10:34 `Merge agent/act1refresh: Merge branch 'main' into act1refresh` (act1refresh)
 - e8da8fe2f 12-07 10:33 `Merge branch 'main' into act1refresh` (-)
-- 1851bb4fe 12-07 10:23 `Merge agent/fetishfix: Merge branch 'main' into fetishfix` (fetishfix)
-- f8a451e0f 12-07 10:22 `Merge branch 'main' into fetishfix` (-)
 <!-- statusgen:end -->
