@@ -190,6 +190,7 @@
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
+| slgearcorr | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -251,6 +252,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1519754d0 12-07 08:09 `Merge agent/slgearfix: slgear: seed 2602 arm B was a kill (coordinator-cancelled later)` (slgearfix)
 - e33cadb89 12-07 08:06 `Merge agent/slgear2: slgear: earned A/B table for seeds 2600 to 2603` (slgear2)
 - ef114b675 12-07 07:38 `Merge agent/invdrinkfix: Merge branch 'main' into invdrinkfix` (invdrinkfix)
 - a36857798 12-07 07:37 `Merge branch 'main' into invdrinkfix` (-)
@@ -260,5 +262,4 @@
 - 7028bce9e 12-07 07:18 `Merge branch 'main' into farsidetp` (-)
 - cc052d4f5 12-07 07:17 `Merge branch 'main' into tapperrearm` (-)
 - da13afa68 12-07 07:12 `Merge agent/gatedoorlog: Merge branch 'main' into gatedoorlog` (gatedoorlog)
-- 71a66dc19 12-07 07:11 `Merge branch 'main' into gatedoorlog` (-)
 <!-- statusgen:end -->
