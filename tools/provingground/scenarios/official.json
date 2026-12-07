@@ -351,6 +351,112 @@
      "kind": "no_writes"
     }
    ]
+  },
+  {
+   "id": "official.necromancer-andariel-t18-town",
+   "title": "CERTIFICATION: Necromancer kills Andariel from town at clvl 18 wearing the fixed T18 kit (setup-equipped, Rogue merc, staging retreat on), the run ends itself 90 game seconds after the kill",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/bot/",
+    "internal/questboard/",
+    "internal/plandata/",
+    "data/gearTiers/"
+   ],
+   "matrix": {
+    "classes": [
+     "Necromancer"
+    ],
+    "seeds": [
+     9760,
+     9761,
+     9762,
+     9763,
+     9764,
+     9765,
+     9766,
+     9767,
+     9768,
+     9769
+    ]
+   },
+   "pre": {
+    "start": "town",
+    "level": 18,
+    "gear_tier": "Necromancer/T18",
+    "hero_profile": "played",
+    "gold": 2900,
+    "difficulty": "normal",
+    "waypoints": [
+     -1
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 1,
+      "word": 1
+     },
+     {
+      "record": 2,
+      "word": 1
+     }
+    ],
+    "belt": [
+     "hp1",
+     "hp1",
+     "mp1",
+     "mp1"
+    ],
+    "merc": 0,
+    "merc_level": 18,
+    "full_life": true
+   },
+   "trigger": {
+    "goals": "reach:45",
+    "knobs": {
+     "boss.andarielHold": 0,
+     "boss.andarielMinLevel": 1,
+     "boss.andarielMinLevelMerc": 1,
+     "boss.retreat": 1,
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "tap_try": true,
+    "tap_chunks": [
+     "andariel"
+    ]
+   },
+   "build": "lab",
+   "budget": {
+    "virtual_min": 45,
+    "wall_min": 360,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "CHEATED/IMPOSSIBLE-setup, SETUP-EQUIPPED (card officialtown): a fresh played-profile Necromancer hero written to clvl 18 (level, maxima, Andariel chunk offered, waypoints, Rogue merc, fixed Necromancer/T18 kit, purse at the tier's entry gold_max) before the run starts, all ledgered verbs; started in town, the board's Start tap runs the boss run. Zero writes after the start (no_writes assert). Label kit-solid Necromancer/T18 (setup-equipped) only; never earned or uncheated.",
+   "notes": "From-town form of the certification row (the clone sets official-<class>-andariel are not in the lab corpus). Same setup as the boss-arena cell `bossarena plan -axis level -values 18 -gear auto -merc on -retreat on -from-town`, run through `d2scenario run -id <row> -seed N` from a clean tree at a commit on origin/main. Seeds are the fresh 4-digit set registered in data/seeds/heldout.d/officialtown.json before any run. Necromancer form (card necrorerun): 10 matrix seeds (9760-9769; the run passes all 12 registered seeds 9760-9771 with --seeds), belt hp1,hp1,mp1,mp1 as the arena cell; the arena judge also counts the observer killtime line (card necrosolid), the official regex in official.go is unchanged.",
+   "assert": [
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the attempt's verdict: the boss died"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
   }
  ]
 }
