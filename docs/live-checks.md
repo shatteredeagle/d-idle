@@ -182,3 +182,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1797 mactray | #5 | Owner notarizes with notarize-app2.sh and checks the icon by eye | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-3210 potionloop2 | #3 | Live fresh-Paladin earned run on the Mac lab: route guard open, then the Andariel fight starts (writes after start 0) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-9301 itemsvc | #3 | live check on the lab engine with didle/item-verbs (checklist in the result) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-10100 navact25 | #4 | Live smoke (coordinator) | live drill on the sandbox, fresh hero, per the card result | open |
