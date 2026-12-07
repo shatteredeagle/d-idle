@@ -47,6 +47,7 @@
 | auraoffclass | proposed | - | `internal/bot/` | - |
 | designbrief | proposed | - | `docs/research/design-brief-v1.md` | - |
 | qqueue | proposed | - | `internal/decide/queue.go`<br>`internal/decide/queue_test.go`<br>`docs/contracts/decision-queue.md` | - |
+| navtemplate2 | in-progress | - | `cmd/navtemplate/`<br>`docs/nav-template-coverage.md`<br>`data/navtemplate/` | - |
 | dark-items.ladderRunewords | deferred | - | `data/darklaunch/items.ladderRunewords.json` | - |
 | dark-ladder.enabled | deferred | - | `data/darklaunch/ladder.enabled.json` | - |
 | dark-resource.gearDecisions | deferred | - | `data/darklaunch/resource.gearDecisions.json` | - |
@@ -248,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ecefeb7b8 12-07 17:01 `Merge agent/navtemplate2: Merge branch 'main' into navtemplate2` (navtemplate2)
+- c5d8bd997 12-07 16:57 `Merge branch 'main' into navtemplate2` (-)
 - f0654fa56 12-07 16:57 `Merge agent/dlreview1207: Merge branch 'main' into dlreview1207` (dlreview1207)
 - 3f34f6002 12-07 16:56 `Merge branch 'main' into dlreview1207` (-)
 - 6bb82e6ed 12-07 16:53 `Merge agent/backlogdrift1207: Merge branch 'main' into backlogdrift1207` (backlogdrift1207)
@@ -256,6 +259,4 @@
 - 5aca618d0 12-07 16:53 `Merge agent/cruftA: Merge branch 'main' into cruftA` (cruftA)
 - 1976d1fd5 12-07 16:47 `Merge branch 'main' into backlogdrift1207` (-)
 - 08d69dc12 12-07 16:47 `Merge branch 'main' into decisions1207` (-)
-- b86f6c80c 12-07 16:47 `Merge branch 'main' into uiaudit` (-)
-- 417b32aef 12-07 16:47 `Merge branch 'main' into cruftA` (-)
 <!-- statusgen:end -->
