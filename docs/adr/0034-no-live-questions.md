@@ -5,6 +5,8 @@ decision-makers: user
 ---
 # 0034: d.idle drops the live player questions
 
+> status: accepted; hardcore parity amended 2026-12-07 by [ADR 0035](0035-one-system-mode-keyed-variables.md) (owner): the item 1 sentence "Softcore and hardcore differ only in what follows a death" and the "What was built" bullet on decision data now mean one system with no hardcore code path or decision rows, while per-mode values of existing variables (chicken, retreat, potion lines) are allowed as mode-keyed data rows.
+
 Source: owner, 2026-12-05, after the Fable review [player-questions-review-2026-12-05](../design/player-questions-review-2026-12-05.md) (card questionsreview, TASK-2340; section 6 of the review proposed the text of item 1). Evidence record: [questions-evidence-2026-12-05](../probes/questions-evidence-2026-12-05.md). Amends [ADR 0016](0016-automation-ladder.md) and [ADR 0020](0020-proving-ground-and-stat-skill-agency.md); neither is rewritten, the lines below are the ones this record replaces.
 
 ## Decision
