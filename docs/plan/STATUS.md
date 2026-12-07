@@ -179,6 +179,7 @@
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
+| repairauto | in-progress | - | `internal/repair/`<br>`internal/decide/policy_chores.json`<br>`internal/watch/repairapi_test.go`<br>`internal/town/repairgate_test.go`<br>`data/unlocks/ladder.json`<br>`docs/repair.md`<br>`docs/decisions.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -248,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1e2c6007e 12-06 21:01 `Merge agent/repairauto: repairauto: leakcheck wording` (repairauto)
 - c844dd820 12-06 20:32 `Merge agent/potionpause: Merge branch 'main' into potionpause` (potionpause)
 - da74667fd 12-06 20:31 `Merge branch 'main' into potionpause` (-)
 - 02819458b 12-06 20:23 `Merge origin/main into potionpause` (-)
@@ -257,5 +259,4 @@
 - 9c239e325 12-06 19:48 `Merge agent/corpseretrieve: corpseretrieve: knobs.md for the three corpse knobs` (corpseretrieve)
 - 2827db2c4 12-06 19:16 `Merge agent/weaponrebuy: weaponrebuy: the poverty rebuy spends the whole purse and tops it up from the stash` (weaponrebuy)
 - 7894e970c 12-06 18:50 `Merge agent/necrosolid: Merge branch 'main' into necrosolid` (necrosolid)
-- dc6a4d3c3 12-06 18:49 `Merge branch 'main' into necrosolid` (-)
 <!-- statusgen:end -->
