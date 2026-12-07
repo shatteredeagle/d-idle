@@ -75,7 +75,7 @@ func TestInvariantMustFail(t *testing.T) {
 		want string
 	}{
 		{"low life, potions, none drunk", 20, func(h invHero) func(*invFacts, int) {
-			return func(f *invFacts, _ int) { f.life, f.lifePct = h.maxLife/5, 20 }
+			return func(f *invFacts, _ int) { f.life, f.lifePct, f.hostiles = h.maxLife/5, 20, 2 }
 		}, "potion-not-drunk"},
 		{"chicken line, scrolls, hostiles", 20, func(h invHero) func(*invFacts, int) {
 			return func(f *invFacts, _ int) { f.lifePct, f.hostiles, f.life = h.chicken-1, 3, 1 }
@@ -170,7 +170,7 @@ func TestInvariantRefusals(t *testing.T) {
 func TestInvariantRateLimitAndMinute(t *testing.T) {
 	m := &invMon{}
 	f := invHeroes[0].facts(t0)
-	got := runInv(m, f, 300, func(f *invFacts, _ int) { f.life, f.lifePct = 1, 1 })
+	got := runInv(m, f, 300, func(f *invFacts, _ int) { f.life, f.lifePct, f.hostiles = 1, 1, 2 })
 	if n := got["potion-not-drunk"]; n < 3 || n > 6 {
 		t.Fatalf("a 5 minute episode logged %d lines, want one per minute or so", n)
 	}
@@ -224,7 +224,7 @@ func TestInvariantCountersHardAndSince(t *testing.T) {
 	for _, h := range invHeroes {
 		var mm invMon
 		f := h.facts(t0)
-		f.life, f.lifePct, f.beltHP = 1, 1, 4
+		f.life, f.lifePct, f.beltHP, f.hostiles = 1, 1, 4, 2
 		runInv(&mm, f, 20, nil) // potion-not-drunk fires for every hero
 		hard := map[string]bool{}
 		var got *InvCounter
@@ -457,5 +457,29 @@ func TestInvariantTownThrashGap(t *testing.T) {
 	got := runInv(m, f, 120*60, func(f *invFacts, i int) { f.inTown = i%120 < 60 })
 	if n := got["town-thrash"]; n < 1 || n > 13 { // 7200 s over a 600 s gap
 		t.Fatalf("town-thrash lines = %d, want 1..13", n)
+	}
+}
+
+// A hurt hero with nothing near (idle, walking, regenerating) is not a drink bug; a fight still is.
+func TestInvariantPotionNotDrunkNeedsHostiles(t *testing.T) {
+	for _, h := range invHeroes {
+		low := h.drinkPct - 1
+		idle := func(f *invFacts, _ int) { f.lifePct, f.life, f.hostiles = low, h.maxLife*low/100, 0 }
+		if got := runInv(&invMon{}, h.facts(t0), 90, idle); got["potion-not-drunk"] != 0 {
+			t.Errorf("%s: idle hurt hero with nothing near fired %v", h.name, got)
+		}
+		fight := func(f *invFacts, _ int) { f.lifePct, f.life, f.hostiles = low, h.maxLife*low/100, 3 }
+		if got := runInv(&invMon{}, h.facts(t0), 20, fight); got["potion-not-drunk"] == 0 {
+			t.Errorf("%s: fight with no drink did not fire", h.name)
+		}
+		gone := func(f *invFacts, i int) {
+			fight(f, i)
+			if i >= 3 {
+				f.hostiles = 0
+			}
+		}
+		if got := runInv(&invMon{}, h.facts(t0), 30, gone); got["potion-not-drunk"] != 0 {
+			t.Errorf("%s: hostiles gone at 3 s still fired %v", h.name, got)
+		}
 	}
 }

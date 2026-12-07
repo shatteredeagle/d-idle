@@ -24,6 +24,7 @@ type invRow struct {
 	Count  int // count threshold, meaning per row
 	Pct    int // percent threshold, meaning per row
 	GapSec int // minimum seconds between two lines of this name
+	Recent int // potion-not-drunk: a hostile counts as near this many seconds after it was last seen near
 	Why    string
 	Hard   bool // a hard breach: the flip watcher (tools/flip) reverts a knob on any hit since the flip
 }
@@ -31,7 +32,7 @@ type invRow struct {
 const invDefaultGapSec = 60
 
 var invRows = []invRow{
-	{Name: "potion-not-drunk", Hard: true, Secs: 8, Why: "in the field under the drink line with a healing potion in the belt and none drunk for Secs"},
+	{Name: "potion-not-drunk", Hard: true, Secs: 8, Recent: 5, Why: "in the field under the drink line with a healing potion in the belt and none drunk for Secs, with a hostile near now or seen near within Recent seconds (a hurt hero alone, with nothing near, regenerates and is not a drink bug)"},
 	{Name: "portal-not-cast", Secs: 6, Why: "in the field at or under the chicken line with hostiles near and a town portal scroll, still in the same area after Secs"},
 	{Name: "guard-stall", Secs: 60, Count: 2, GapSec: 300, Why: "no log line for Secs while Count or more hostiles are near (stall.go logs the goroutine stack once per five minutes)"},
 	{Name: "no-earn", Secs: 300, Why: "in a clearing, traveling or resupplying state for Secs with no change of xp, kills or gold (area changes do not count: Questy 2026-11-26 walked camp and Blood Moor for 28 minutes with nothing to kill), not paused or parked"},
@@ -157,6 +158,7 @@ type invMon struct {
 	townKitMissing        []string // (the first field tick comes late, after potions were drunk: 2026-12-03 analysis)
 	lowSince              time.Time
 	lowDrank              int64
+	lowHostileAt          time.Time // last tick with a hostile near in the field
 	tpSince               time.Time
 	tpArea                int
 	packSince             time.Time
@@ -322,10 +324,15 @@ func (m *invMon) tick(f invFacts) []invHit {
 
 	r := invRowOf("potion-not-drunk")
 	low := field && f.maxLife > 0 && f.lifePct < f.drinkPct && f.beltHP >= 1
+	if field && f.hostiles > 0 {
+		m.lowHostileAt = f.now
+	}
 	if !low || f.drank != m.lowDrank {
 		m.lowSince, m.lowDrank = time.Time{}, f.drank
 	}
-	if d := invSince(&m.lowSince, low, f.now); d >= r.dur() {
+	d := invSince(&m.lowSince, low, f.now)
+	fighting := f.hostiles > 0 || (!m.lowHostileAt.IsZero() && f.now.Sub(m.lowHostileAt) <= time.Duration(r.Recent)*time.Second)
+	if d >= r.dur() && fighting {
 		hit(r.Name, "life=%d%% line=%d%% beltHP=%d drank=%d for=%ds hostiles=%d step=%q", f.lifePct, f.drinkPct, f.beltHP, f.drank, int(d.Seconds()), f.hostiles, f.step)
 	}
 
