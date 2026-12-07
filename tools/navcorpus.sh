@@ -33,7 +33,7 @@ gen)
 	sel; first=${1:?FIRST}; last=${2:?LAST}
 	# the driver takes a slot only when capacity-mac.sh --add 1 says yes (its own seeds counted), so a busy Mac only delays it
 	echo "navcorpus: $host capacity now: $(rssh 'bash -s -- --add 1' < tools/mac/capacity-mac.sh)" >&2
-	inner="PATH=\$PWD/tools/macshims:\$PATH bash tools/macshims/agentrun-mac.sh navcorpus --ttl $ttl -- nice -n 19 bash tools/mac/navcorpus-mac.sh drive $first $last $slots"
+	inner="PATH=\$HOME/maclab/bin:\$HOME/.local/go/bin:\$PATH bash tools/macshims/agentrun-mac.sh navcorpus --ttl $ttl -- nice -n 19 bash tools/mac/navcorpus-mac.sh drive $first $last $slots"
 	jid=$(labrun "$lh" --detach --no-pull -- "$inner" | tail -1) || exit 4
 	echo "$jid"; echo "navcorpus: job $jid on $host; labrun watch $jid | labrun cancel $jid; tools/navcorpus.sh status|fetch" >&2 ;;
 status)
