@@ -254,6 +254,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 80240bd71 12-07 13:47 `Merge agent/choiceservice: Merge branch 'main' into choiceservice` (choiceservice)
+- cef32f66a 12-07 13:45 `Merge branch 'main' into choiceservice` (-)
 - 86fec41e7 12-07 13:37 `Merge agent/macprune: Merge branch 'main' into macprune` (macprune)
 - ae98d9a91 12-07 13:36 `Merge branch 'main' into macprune` (-)
 - 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
@@ -262,6 +264,4 @@
 - 471bcb823 12-07 13:21 `Merge branch 'main' into choiceboard` (-)
 - 23099ad78 12-07 13:14 `Merge agent/navledger: Merge branch 'main' into navledger` (navledger)
 - 9beffd43e 12-07 13:13 `Merge branch 'main' into navledger` (-)
-- 5da99c089 12-07 13:08 `Merge agent/itemsvc: Merge branch 'main' into itemsvc` (itemsvc)
-- b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
 <!-- statusgen:end -->
