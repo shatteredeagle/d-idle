@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e1314bed3 12-06 22:11 `Merge agent/parkedhead: parkedhead: card, TapRetryMin doc` (parkedhead)
 - 2f11a3d52 12-06 21:49 `Merge agent/forkrebasefix: forkrebasefix: fork rebase status 2026-12-06 (three failing fork tests: causes, fixes, private fork commit)` (forkrebasefix)
 - 210999a75 12-06 21:16 `Merge agent/issuefinal: Merge branch 'main' into issuefinal` (issuefinal)
 - b7c286878 12-06 21:15 `Merge branch 'main' into issuefinal` (-)
@@ -258,5 +259,4 @@
 - c844dd820 12-06 20:32 `Merge agent/potionpause: Merge branch 'main' into potionpause` (potionpause)
 - da74667fd 12-06 20:31 `Merge branch 'main' into potionpause` (-)
 - 02819458b 12-06 20:23 `Merge origin/main into potionpause` (-)
-- c51a2e589 12-06 20:22 `Merge agent/armorrebuy: Merge branch 'main' into brokengear` (armorrebuy)
 <!-- statusgen:end -->
