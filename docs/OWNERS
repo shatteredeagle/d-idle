@@ -423,9 +423,13 @@ internal/combat/staticboss.go  credit-runner  staticboss
 internal/combat/staticboss_test.go  credit-runner  staticboss
 internal/combat/upkeep.go  live-agent  palskills
 internal/d2/  credit-runner  missilekind
+internal/d2dctl/item_service.go  pro-runner  itemsvc
+internal/d2dctl/item_service_test.go  pro-runner  itemsvc
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
+internal/d2dinput/itemservice.go  pro-runner  itemsvc
+internal/d2dinput/itemservice_test.go  pro-runner  itemsvc
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/doors_test.go  credit-runner  navbot
@@ -452,6 +456,8 @@ internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  credit-runner  stalls
 internal/fidvendor  live-agent  fidprobe-vendor
+internal/input/itemservice.go  pro-runner  itemsvc
+internal/input/itemservice_test.go  pro-runner  itemsvc
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver

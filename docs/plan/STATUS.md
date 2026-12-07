@@ -206,6 +206,7 @@
 | fid-teleport | deferred | - | `docs/probes/fid/fid-teleport.md` | - |
 | fid-lab-rebase | deferred | - | `docs/probes/fid/fid-lab-rebase.md` | - |
 | fid-quest-den-raven | deferred | - | `docs/probes/fid/fid-quest-den-raven.md` | - |
+| itemsvc | proposed | - | `internal/d2dctl/item_service.go`<br>`internal/d2dctl/item_service_test.go`<br>`internal/input/itemservice.go`<br>`internal/input/itemservice_test.go`<br>`internal/d2dinput/itemservice.go`<br>`internal/d2dinput/itemservice_test.go` | `fork-branch:didle/item-verbs` |
 | epic-act1 | proposed | - | `docs/epics/epic-act1.md` | - |
 | epic-act2 | proposed | - | `docs/epics/epic-act2.md` | - |
 | epic-act3 | proposed | - | `docs/epics/epic-act3.md` | - |
@@ -252,6 +253,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5da99c089 12-07 13:08 `Merge agent/itemsvc: Merge branch 'main' into itemsvc` (itemsvc)
+- b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
 - dc731ef37 12-07 12:56 `Merge agent/gameclock: Merge branch 'main' into gameclock` (gameclock)
 - adb17c50a 12-07 12:53 `Merge branch 'main' into gameclock` (-)
 - 3eb85f557 12-07 12:53 `Merge agent/imbuesock: Merge branch 'main' into imbuesock` (imbuesock)
@@ -260,6 +263,4 @@
 - 835550e9c 12-07 12:47 `Merge branch 'main' into imbuechoice` (-)
 - ea2e5a15e 12-07 12:46 `Merge agent/navroot: Merge branch 'main' into navroot` (navroot)
 - f02fbfe6b 12-07 12:44 `Merge branch 'main' into navroot` (-)
-- adcfb7d57 12-07 12:39 `Merge agent/navid: navid: a preset barrel blocker takes the listed object's unit id so the sealed gate opens` (navid)
-- 32a9380b0 12-07 12:21 `Merge branch 'main' into gameclock` (-)
 <!-- statusgen:end -->
