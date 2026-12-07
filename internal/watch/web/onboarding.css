@@ -18,6 +18,6 @@
 @layer components {
   @media (min-width: 64rem) {
     .d-tour { position: fixed; inset-block-start: var(--d-hdr-h, 3.5rem); inset-inline-end: 0; inset-block-end: var(--d-nav-h, 0px); inline-size: 20rem; max-inline-size: none; margin: 0; align-content: start; overflow-y: auto; border-radius: 0; border-inline-end: 0; }
-    body[data-sidehelp] .d-shell { margin-inline-end: 20rem; }
+    [data-sidehelp] .d-shell { margin-inline-end: 20rem; }
   }
 }
