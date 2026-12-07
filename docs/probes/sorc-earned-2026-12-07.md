@@ -12,8 +12,9 @@
 |---|---|---|---|---|---|---|---|---|
 | 2710 | running | | | | | | | |
 | 2711 | running | | | | | | | |
-| 2712 | not started | | | | | | | |
-| 2713 | not started | | | | | | | |
+| 2712 (bot 0e76c6835) | STOPPED at game minute about 350, clvl 8: Sash stuck on the cursor (blocker 1) | | | | | | | |
+| 2712 (bot c3b31534a = branch + beltslotlift) | running | | | | | | | |
+| 2713 (bot c3b31534a) | running | | | | | | | |
 
 ## Blockers found
-(none yet)
+1. Belt grade click lifts the worn belt (class-agnostic; fixed by card beltslotlift, TASK-5420, queued #2345). V seed 2712: at game minute 52 (den hand-in, town) `belt grade: could not move a potion out ... belt box 3 did not lift`, then the worn set lost body 8 and the cursor held the Sash; the pack was full and six ground clicks did not drop it; from then on `leveler: equip failed Sash -> belt: cursor not empty`, `wp: not usable: item on the cursor blocks the waypoint panel`, 378 `cursor: stuck` lines in 22 wall minutes, restarts 3 to 27, gold 995 to 4, clvl 8 at game minute 350 farming Blood Moor and Cold Plains. Cause: `beltToPack` clicks `lay.Slots["belt"]`, the paper-doll belt slot (inventory.txt), not a belt box: in d2d that lifts the worn belt. The same storm is in the Paladin 2601 arm A logs of 2026-12-06 (736 and 389 `cursor: stuck`). The swap has never moved a potion in any of the 21 earned logs read (0 repaired). The fix puts a lifted belt straight back; the swap itself stays without effect in d2d (no belt-box click point known, U).
