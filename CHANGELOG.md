@@ -8,6 +8,11 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- Merge branch 'main' into navbridge <!--sg:agent/navbridge2-->
+- Merge branch 'main' into corpseprior <!--sg:agent/corpseprior-->
+- Merge branch 'main' into levelgen <!--sg:agent/levelgen-->
+- Merge branch 'main' into navprior <!--sg:agent/navprior-->
+- Merge branch 'main' into navvoid9905 <!--sg:agent/navvoid9905-->
 - Merge branch 'main' into sliceab3 <!--sg:agent/sliceab3-->
 - Merge branch 'main' into imbuepick <!--sg:agent/imbuepick2-->
 - Merge branch 'main' into navact25 <!--sg:agent/navact25-->
