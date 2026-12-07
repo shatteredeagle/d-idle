@@ -257,6 +257,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5aca618d0 12-07 16:53 `Merge agent/cruftA: Merge branch 'main' into cruftA` (cruftA)
+- 417b32aef 12-07 16:47 `Merge branch 'main' into cruftA` (-)
 - 18949d0ef 12-07 16:36 `Merge agent/navcorpus: Merge branch 'main' into navcorpus` (navcorpus)
 - 504238399 12-07 16:34 `Merge branch 'main' into navcorpus` (-)
 - 84577c54b 12-07 16:31 `Merge agent/deathprior: Merge branch 'main' into deathprior` (deathprior)
@@ -265,6 +267,4 @@
 - 8caaa8d56 12-07 16:29 `Merge branch 'main' into hcmodevars` (-)
 - 8beb5fa82 12-07 16:20 `Merge agent/navtemplate: Merge branch 'main' into navtemplate` (navtemplate)
 - 0787667d8 12-07 16:19 `Merge agent/corpseidea: Merge branch 'main' into corpseidea` (corpseidea)
-- 555853a36 12-07 16:18 `Merge branch 'main' into navtemplate` (-)
-- 7beeb8862 12-07 16:18 `Merge branch 'main' into corpseidea` (-)
 <!-- statusgen:end -->
