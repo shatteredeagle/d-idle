@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- da73763ea 12-07 18:31 `Merge agent/retwait14800: Merge branch 'main' into retwait14800` (retwait14800)
+- fd64cb7ea 12-07 18:29 `Merge branch 'main' into retwait14800` (-)
 - a8d1001f0 12-07 18:24 `Merge agent/hallfit14900: Merge branch 'main' into hallfit` (hallfit14900)
 - 1db94196d 12-07 18:24 `Merge agent/uijourney: Merge branch 'main' into uijourney` (uijourney)
 - 6be809c4a 12-07 18:24 `Merge agent/uiret2wait: Merge branch 'main' into TASK-14400` (uiret2wait)
@@ -241,6 +243,4 @@
 - c438aee4d 12-07 18:21 `Merge branch 'main' into TASK-14400` (-)
 - 869e5295e 12-07 18:18 `Merge origin/main into uijourney` (-)
 - 683589ffa 12-07 18:15 `Merge agent/uisetup: Merge branch 'main' into uisetup` (uisetup)
-- 6390e89fc 12-07 18:15 `Merge agent/uiret2: Merge branch 'main' into uiret2` (uiret2)
-- 80b90c6ea 12-07 18:15 `Merge agent/needsquiet: Merge branch 'main' into needsquiet` (needsquiet)
 <!-- statusgen:end -->
