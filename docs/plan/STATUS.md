@@ -251,14 +251,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f7defc67c 12-07 10:00 `Merge agent/questverbs: Merge branch 'main' into questverbs` (questverbs)
+- 343f05642 12-07 09:59 `Merge branch 'main' into questverbs` (-)
+- 28d3a323b 12-07 09:46 `Merge agent/act2earned: Merge branch 'main' into act2earned` (act2earned)
+- 081fe68d2 12-07 09:44 `Merge branch 'main' into act2earned` (-)
 - fd5eedb81 12-07 09:34 `Merge agent/rewardheal: rewardheal: a pending quest reward never blocks town healing or any service chore` (rewardheal)
 - 1519754d0 12-07 08:09 `Merge agent/slgearfix: slgear: seed 2602 arm B was a kill (coordinator-cancelled later)` (slgearfix)
 - e33cadb89 12-07 08:06 `Merge agent/slgear2: slgear: earned A/B table for seeds 2600 to 2603` (slgear2)
 - ef114b675 12-07 07:38 `Merge agent/invdrinkfix: Merge branch 'main' into invdrinkfix` (invdrinkfix)
 - a36857798 12-07 07:37 `Merge branch 'main' into invdrinkfix` (-)
 - 75b126fc0 12-07 07:29 `Merge remote-tracking branch 'origin/main' into agent/invdrinkfix` (-)
-- 706add842 12-07 07:19 `Merge agent/farsidetp: Merge branch 'main' into farsidetp` (farsidetp)
-- 90eaba6e5 12-07 07:19 `Merge agent/tapperrearm: Merge branch 'main' into tapperrearm` (tapperrearm)
-- 7028bce9e 12-07 07:18 `Merge branch 'main' into farsidetp` (-)
-- cc052d4f5 12-07 07:17 `Merge branch 'main' into tapperrearm` (-)
 <!-- statusgen:end -->

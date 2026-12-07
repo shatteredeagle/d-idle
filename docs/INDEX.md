@@ -458,6 +458,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [player-questions-review-2026-12-05.md](design/player-questions-review-2026-12-05.md): Player questions review, 2026-12-05: should d.idle stop asking? (status: review for an owner decision (card questionsreview, TASK-2340). Read-only: no code, no decision data and...)
 - [proptest-t3.md](design/proptest-t3.md): Property tests on the pure deciders (T3) (status: current (TASK-980, card proptest1). Roadmap row T3, docs/research/fable-logic-review-2026-11-25.md section...)
 - [quest-board-2026-11-16.md](design/quest-board-2026-11-16.md): Quest board: quests as events the player takes part in (status: design proposal (2026-11-16, card questdesign, TASK-575), not built; waits for the user's answers (section...)
+- [quest-verbs-and-ui-text-2026-12-07.md](design/quest-verbs-and-ui-text-2026-12-07.md): Quest verbs and quest text in the UI (2026-12-07) (status: design (card TASK-7314) plus the fork verb, built and tested on private fork branch `didle/quest-verbs`...)
 - [questions-ui-wave1-2026-12-05.md](design/questions-ui-wave1-2026-12-05.md): Questions UI wave 1 (card questionsui, 2026-12-05) (status: current. Owner decisions of 2026-12-05 after docs/design/player-questions-review-2026-12-05.md (on...)
 - [respec-2026-11-30.md](design/respec-2026-11-30.md): The free Akara respec at build transitions (design, 2026-11-30) (status: DESIGN only (card respecdesign). No code, no game run. Tags: **V** verified (how said), **S** secondary...)
 - [standalone-selfupdate-2026-12-01.md](design/standalone-selfupdate-2026-12-01.md): Stand-alone d.idle: user-clicked self-update (design, 2026-12-01) (status: design (card selfupdate-design). Nothing here is built. Builds on...)
@@ -1226,6 +1227,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
 - [actmetrics.md](probes/actmetrics.md): Per-act segment metrics for Proving Ground runs (card actmetrics, 2026-12-02) (status: tool and assert merged with the card; numbers below are from the finished Paladin quests proof...)
 - [admission-differential-2026-11-28.md](probes/admission-differential-2026-11-28.md): Admission differential, 2026-11-28 (card admissiondiff) (status: current. Offline only: no game, no soak, no live run. Tags: V = run today in this worktree, U = not verified.)
