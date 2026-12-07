@@ -238,6 +238,21 @@ func TestGearAlertsOncePerChange(t *testing.T) {
 	if len(v.Alerts) != 2 || v.Alerts[1].Rule != "gear_broken" || !strings.Contains(v.Alerts[1].Text, "Sword") {
 		t.Fatalf("broken: %+v", v.Alerts)
 	}
+	if strings.Contains(v.Alerts[1].Text, "Repair now") || strings.Contains(v.Alerts[1].Text, "?") {
+		t.Errorf("broken gear is a statement, not a question: %q", v.Alerts[1].Text)
+	}
+	// the hero repairs it: a statement in the feed, and no Needs you row at any point
+	fixedTorso, _ := repair.Classify("torso", "Plate", 100, 100, 30)
+	fixedHand, _ := repair.Classify("rhand", "Sword", 100, 100, 30)
+	conds = []repair.Cond{ok, fixedTorso, fixedHand}
+	a.Tick()
+	v = alertsOf(r, 0)
+	if len(v.Alerts) != 3 || v.Alerts[2].Rule != "gear_repaired" || v.Alerts[2].Text != "Repaired your Plate, Sword." {
+		t.Fatalf("repaired: %+v", v.Alerts)
+	}
+	if n := len(r.hub.Glance().Needs); n != 0 {
+		t.Errorf("gear states raised %d needs", n)
+	}
 }
 
 // The page CSP is style-src 'self': a <style> element injected by script is blocked and the strip loses its layout

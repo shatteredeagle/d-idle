@@ -42,16 +42,16 @@ const (
 
 // Alert event kinds the code can raise. The table must use only these.
 var alertEvents = map[string][]string{
-	"drop":        {"item", "quality", "area", "hero"},
-	"death":       {"monster", "area", "level", "hero"},
-	"low_life":    {"pct", "area", "hero"},
-	"gear_low":    {"item", "pct", "hero"},
-	"gear_broken": {"item", "hero"},
-	"kill":        {"monster", "area", "hero"},
-	"level_up":    {"level", "hero"},
-	"town":        {"area", "hero"},
-	"pact_pause":  {"reason", "hero"},
-	"proposal":    {"from", "to", "hero"},
+	"drop":          {"item", "quality", "area", "hero"},
+	"death":         {"monster", "area", "level", "hero"},
+	"low_life":      {"pct", "area", "hero"},
+	"gear_low":      {"item", "pct", "hero"},
+	"gear_broken":   {"item", "hero"},
+	"kill":          {"monster", "area", "hero"},
+	"level_up":      {"level", "hero"},
+	"town":          {"area", "hero"},
+	"pact_pause":    {"reason", "hero"},
+	"gear_repaired": {"item", "hero"},
 	// choice_waiting: a one-time item reward waits for the player's pick (quest.choice_waiting, questboard card C2). The text
 	// never names an item.
 	"choice_waiting": {"hero"},
@@ -628,7 +628,7 @@ func (a *Alerts) tickGear() {
 	if a.gear == nil {
 		return
 	}
-	var low, broken []string
+	var low, broken, fixed []string
 	lowest := 100
 	a.mu.Lock()
 	for _, c := range a.gear() {
@@ -640,6 +640,9 @@ func (a *Alerts) tickGear() {
 			state = "low"
 		}
 		if state == "" {
+			if _, told := a.gearSeen[c.Slot]; told {
+				fixed = append(fixed, c.Name)
+			}
 			delete(a.gearSeen, c.Slot)
 			continue
 		}
@@ -655,6 +658,9 @@ func (a *Alerts) tickGear() {
 		}
 	}
 	a.mu.Unlock()
+	if len(fixed) > 0 {
+		a.Emit(AlertEvent{Kind: "gear_repaired", Item: safeText(strings.Join(fixed, ", "), 120)})
+	}
 	if len(broken) > 0 {
 		a.Emit(AlertEvent{Kind: "gear_broken", Item: safeText(strings.Join(broken, ", "), 120)})
 	}
@@ -663,20 +669,9 @@ func (a *Alerts) tickGear() {
 	}
 }
 
-// Tick looks for the two signals that have no event: a new pending proposal and a Pact pause. Call it from Settle.
+// Tick looks for the signals that have no event: gear readings and a Pact pause (a pending zone proposal is not an alert: ADR 0034). Call it from Settle.
 func (a *Alerts) Tick() {
 	a.tickGear()
-	if a.proposals != nil {
-		for _, p := range a.proposals() {
-			a.mu.Lock()
-			seen := a.seenProp[p.ID]
-			a.seenProp[p.ID] = true
-			a.mu.Unlock()
-			if !seen {
-				a.Emit(AlertEvent{Kind: "proposal", From: safeText(p.From, 60), To: safeText(p.To, 60)})
-			}
-		}
-	}
 	if a.incidents != nil {
 		for _, l := range a.incidents() {
 			reason, ok := strings.CutPrefix(l.Text, "Pact: ")

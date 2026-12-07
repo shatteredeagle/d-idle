@@ -119,4 +119,6 @@ func TestAssetBudget(t *testing.T) {
 }
 
 // budgetCeiling is today's measured gzip total plus about 8 percent (docs/ui-design-system.md "Asset budget").
-var budgetCeiling = map[string]int{"watch.html": 180000, "vault.html": 111000}
+// watch.html 182000 (was 180000, card uilive2): the new counters panel (Now line, counter row, Why feed) adds about 3 KB of gzip JS and CSS; the same card removes the question buttons and answers from needs-you.
+// vault.html 111000 (was 110000, card uivault2): see docs/ui-design-system.md "Asset budget".
+var budgetCeiling = map[string]int{"watch.html": 182000, "vault.html": 111000}
