@@ -444,6 +444,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `design/`
 
+- [imbue-socket-ui-2026-12-07.md](design/imbue-socket-ui-2026-12-07.md): Player chooses the imbue and socket item in the UI (2026-12-07) (status: design (card TASK-8901), docs only. Nothing is built. Cards in section 8. Owner addition 2026-12-07...)
 - [input-cast-verbs.md](design/input-cast-verbs.md): Input: cast verbs (cast-unit, cast-point, cast-hold) (status: bot side built offline (TASK-726, card dlv-cast-verbs, 2026-11-27), dark behind `input.planner` (0). Fork...)
 - [input-i3.md](design/input-i3.md): Input layer I3: town portal by verb; stat and skill points by verb (status: bot side built offline (TASK-986, card inputl3, 2026-11-27), dark behind `input.planner` (0). Town portal...)
 - [input-i4.md](design/input-i4.md): Input layer I4: fork verbs buy, sell, repair, take-waypoint, menu-choose (status: client side built offline (TASK-988, card inputl4, 2026-11-27), dark behind `input.planner` (0). The fork...)

@@ -201,6 +201,7 @@
 | fid-missile-monster | deferred | - | `docs/probes/fid/fid-missile-monster.md` | - |
 | fid-boss-skills | deferred | - | `docs/probes/fid/fid-boss-skills.md` | - |
 | fid-sorc-upstream | deferred | - | `docs/probes/fid/fid-sorc-upstream.md` | - |
+| imbuesock | proposed | - | `docs/research/imbue-socket-verbs-feasibility-2026-12-07.md` | - |
 | m1-liveproof | deferred | drills | `docs/basics-audit.md`<br>`docs/basics-live.md`<br>`docs/primitives.md`<br>`docs/probes/basics/**`<br>`cmd/d2drill/**`<br>`internal/drill/**`<br>`docs/probes/drills/**` | `soak-slot:0` |
 | fid-teleport | deferred | - | `docs/probes/fid/fid-teleport.md` | - |
 | fid-lab-rebase | deferred | - | `docs/probes/fid/fid-lab-rebase.md` | - |
@@ -251,14 +252,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3eb85f557 12-07 12:53 `Merge agent/imbuesock: Merge branch 'main' into imbuesock` (imbuesock)
+- 3d11db26c 12-07 12:51 `Merge branch 'main' into imbuesock` (-)
+- 82cb0d182 12-07 12:48 `Merge agent/imbuechoice: Merge branch 'main' into imbuechoice` (imbuechoice)
+- 835550e9c 12-07 12:47 `Merge branch 'main' into imbuechoice` (-)
+- ea2e5a15e 12-07 12:46 `Merge agent/navroot: Merge branch 'main' into navroot` (navroot)
+- f02fbfe6b 12-07 12:44 `Merge branch 'main' into navroot` (-)
+- adcfb7d57 12-07 12:39 `Merge agent/navid: navid: a preset barrel blocker takes the listed object's unit id so the sealed gate opens` (navid)
 - 107399925 12-07 12:11 `Merge agent/builddrift: Merge branch 'main' into builddrift` (builddrift)
 - 793318a8f 12-07 12:09 `Merge branch 'main' into builddrift` (-)
 - b2c3d4f2a 12-07 12:04 `Merge agent/sorcstandoff: sorcstandoff: card and diagnosis doc` (sorcstandoff)
-- e82f984f6 12-07 11:42 `Merge agent/sorcandy: sorcaheadhold: card keys` (sorcandy)
-- 25a07f56b 12-07 11:13 `Merge agent/chartsync: chartsync: Act 1 and combined fidelity charts follow the upstream-main refresh` (chartsync)
-- 0829204e0 12-07 11:09 `Merge remote-tracking branch 'origin/main' into agent/chartsync` (-)
-- 95ff797ac 12-07 11:09 `Merge agent/act345refresh: Merge branch 'main' into act345refresh` (act345refresh)
-- d0391ef0e 12-07 11:07 `Merge branch 'main' into act345refresh` (-)
-- 72c7015a2 12-07 10:34 `Merge agent/act1refresh: Merge branch 'main' into act1refresh` (act1refresh)
-- e8da8fe2f 12-07 10:33 `Merge branch 'main' into act1refresh` (-)
 <!-- statusgen:end -->
