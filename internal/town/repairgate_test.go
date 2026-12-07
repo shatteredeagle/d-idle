@@ -146,3 +146,23 @@ func TestRepairRequestShortOfGoldSaysHowMuch(t *testing.T) {
 		t.Errorf("request %+v", q)
 	}
 }
+
+// Default policy (owner decision 2026-12-06): with the controller's default mode the town repairs at the visit on its
+// own, and a visit with too little gold skips the repair without failing or blocking the other chores.
+func TestRepairDefaultModeRepairsAndSkipsWhenGoldIsShort(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		r, _ := gated(t, class, "") // "" = the table's default mode
+		if rep := run(t, r); !rep.Repaired {
+			t.Errorf("%v: the default mode did not repair: %+v", class, rep.Steps)
+		}
+		r, _ = gated(t, class, "")
+		r.W.Player.Gold = 0
+		rep, err := r.T.Chores(t.Context(), townPlan())
+		if err != nil {
+			t.Fatalf("%v: a short purse must not fail the visit: %v", class, err)
+		}
+		if rep.Repaired {
+			t.Errorf("%v: repaired with no gold", class)
+		}
+	}
+}
