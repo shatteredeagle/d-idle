@@ -270,8 +270,11 @@ func markdown(s *summary) string {
 			w("| %d | %d | %d | %d | %d | %s |\n", g.Level, g.Act, g.Seeds, g.Joined, g.Warps, g.Example)
 		}
 	}
-	w("\n## Failing maze templates\n\n| template (def/file) | act | tileset | reason | detail |\n|---|---|---|---|---|\n")
+	w("\n## Failing maze templates\n\nDoor-needed and split-room templates are counted in the tileset table; their ids are in data/navtemplate/failing.json.\n\n| template (def/file) | act | tileset | reason | detail |\n|---|---|---|---|---|\n")
 	for _, t := range s.Templates {
+		if t.Reason == reasonDoor || t.Reason == reasonSplit {
+			continue
+		}
 		w("| %s | %d | %s | %s | %s |\n", t.ID, t.Act, t.Family, t.Reason, t.Detail)
 	}
 	w("\n## Failing pairs, by tileset and reason\n\n| tileset | reason | pairs | example |\n|---|---|---|---|\n")
@@ -314,4 +317,24 @@ func markdown(s *summary) string {
 		}
 	}
 	return b.String()
+}
+
+func reportCmd(args []string) error {
+	fs := flag.NewFlagSet("report", flag.ExitOnError)
+	in := fs.String("json", "", "summary JSON of a run")
+	out := fs.String("md", "", "write the tables here (default stdout)")
+	fs.Parse(args)
+	b, err := os.ReadFile(*in)
+	if err != nil {
+		return err
+	}
+	var s summary
+	if err := json.Unmarshal(b, &s); err != nil {
+		return err
+	}
+	if *out == "" {
+		fmt.Print(markdown(&s))
+		return nil
+	}
+	return os.WriteFile(*out, []byte(markdown(&s)), 0o644)
 }

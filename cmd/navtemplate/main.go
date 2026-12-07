@@ -4,8 +4,9 @@
 // outdoor template library. The d2d fork's drlg-dump (optional) maps maze levels to templates, checks the renderer
 // against the generator and samples outdoor levels.
 //
-//	navtemplate run   -mpq DIR [-drlg BIN -seeds K -work DIR] [-json OUT] [-md OUT] [-failing OUT]
-//	navtemplate check -summary OUT.json [-baseline data/navtemplate/failing.json]
+//	navtemplate run   -mpq DIR [-drlg BIN -seeds K -work DIR] [-json OUT] [-md OUT] [-failing OUT] [-baseline FILE]
+//	navtemplate check [-current FAILING_OR_SUMMARY.json] [-baseline data/navtemplate/failing.json]
+//	navtemplate report -json SUMMARY.json [-md OUT.md]   (re-renders the tables from a saved run, no game data)
 //	navtemplate calib -mpq DIR -drlg BIN -levels 25,8 [-seeds K] [-v]
 //	navtemplate show  -mpq DIR -def D -file F [-type T]   (ASCII of one template, to the terminal only)
 package main
@@ -33,6 +34,8 @@ func main() {
 		err = calibCmd(os.Args[2:])
 	case "show":
 		err = showCmd(os.Args[2:])
+	case "report":
+		err = reportCmd(os.Args[2:])
 	default:
 		err = fmt.Errorf("unknown command %q", os.Args[1])
 	}
