@@ -61,10 +61,11 @@
       b.addEventListener('click', fn);
       return b;
     };
-    const card = mk('section', 'd-tour');
+    // A side help, not a pop-up: it sits beside the page (wide) or after it (phone), never over a control, and takes no focus.
+    const card = mk('aside', 'd-tour d-sidehelp');
     card.hidden = true;
-    card.setAttribute('role', 'dialog');
     card.setAttribute('aria-label', T.tourButton);
+    const place = () => { if (doc.body && doc.body.dataset) { if (card.hidden) delete doc.body.dataset.sidehelp; else doc.body.dataset.sidehelp = '1'; } };
     const now = mk('div', 'd-now');
     now.hidden = true;
     now.setAttribute('role', 'status');
@@ -76,15 +77,14 @@
 
     function paintCard() {
       const s = byId(cur);
-      if (!s) { card.hidden = true; card.replaceChildren(); return; }
+      if (!s) { card.hidden = true; card.replaceChildren(); place(); return; }
       const row = mk('div', 'row');
       if (pos > 0) row.append(btn(T.back, 'tour-back', () => { pos--; cur = shown[pos]; paintCard(); }, 'ghost'));
       row.append(btn(T.next, 'tour-next', () => dismiss(false)));
       row.append(btn(T.skip, 'tour-skip', () => dismiss(true), 'ghost'));
       card.replaceChildren(mk('span', 'meta', fill(T.step, { n: pos + 1, total: Math.max(shown.length, due.length) })), mk('h2', '', s.title), mk('p', '', s.body), row);
       card.hidden = false;
-      const nb = Array.from(row.children).find((c) => c.dataset.key === 'tour-next');
-      if (nb && nb.focus) nb.focus();
+      place();
     }
     function dismiss(all) {
       const s = st.read();
@@ -92,12 +92,12 @@
       st.write(s);
       cur = ''; pos = -1;
       if (!all) next();
-      else { card.hidden = true; card.replaceChildren(); }
+      else { card.hidden = true; card.replaceChildren(); place(); }
     }
     function next() {
       const s = st.read();
       const id = due.find((x) => !s.seen[x] && !shown.includes(x)) || due.find((x) => !s.seen[x]);
-      if (s.off || !id) { card.hidden = true; card.replaceChildren(); return; }
+      if (s.off || !id) { card.hidden = true; card.replaceChildren(); place(); return; }
       cur = id;
       if (!shown.includes(id)) shown.push(id);
       pos = shown.indexOf(id);
