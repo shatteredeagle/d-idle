@@ -84,6 +84,7 @@ type coll struct {
 	Missing     map[tileKey]bool
 	VarKeys     map[tileKey]bool // keys of this template with more than one pickable variant
 	DiffKeys    map[tileKey]bool // of those, keys whose variants differ in BlockWalk
+	usedKeys    []tileKey
 }
 
 type tilePos struct{ X, Y, Style, Seq int }
@@ -106,6 +107,7 @@ func render(d *ds1, ts *tileSet, o renderOpts) *coll {
 	c := &coll{W: d.W * 5, H: d.H * 5, Missing: map[tileKey]bool{}, VarKeys: map[tileKey]bool{}, DiffKeys: map[tileKey]bool{}}
 	c.Worst = make([]bool, c.W*c.H)
 	c.Best = make([]bool, c.W*c.H)
+	seen := map[tileKey]bool{}
 	for ty := 0; ty < d.H; ty++ {
 		for tx := 0; tx < d.W; tx++ {
 			i := ty*d.W + tx
@@ -151,6 +153,10 @@ func render(d *ds1, ts *tileSet, o renderOpts) *coll {
 			}
 			for _, k := range keys {
 				vs := ts.pickable(k)
+				if !seen[k] {
+					seen[k] = true
+					c.usedKeys = append(c.usedKeys, k)
+				}
 				if len(vs) == 0 {
 					// No tile for the key: the generator leaves the cell blocked (0x05 in drlg-dump's grids, calib).
 					c.Missing[k] = true
