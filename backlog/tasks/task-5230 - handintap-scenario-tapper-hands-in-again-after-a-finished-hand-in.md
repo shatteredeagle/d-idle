@@ -1,11 +1,11 @@
 ---
 id: TASK-5230
 title: 'handintap: scenario tapper hands in again after a finished hand-in'
-status: In Progress
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-06T23:40:00Z'
-updated_date: '2026-12-06T23:40:00Z'
+updated_date: '2026-12-07T05:08:00Z'
 labels:
   - ops
   - bug
