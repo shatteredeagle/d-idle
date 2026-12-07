@@ -183,6 +183,7 @@
 | forkrebasefix | in-progress | - | `docs/process/fork-rebase-status-2026-12-06.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
+| handintap | in-progress | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`internal/scenario/taps.go` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -249,6 +250,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 453ed279d 12-06 23:56 `Merge agent/handintap: handintap: scenario tapper hands in again after a finished hand-in` (handintap)
 - 85c0b9ba5 12-06 22:39 `Merge agent/parkletgo: Merge branch 'main' into parkletgo` (parkletgo)
 - 42dd0a399 12-06 22:37 `Merge branch 'main' into parkletgo` (-)
 - e1314bed3 12-06 22:11 `Merge agent/parkedhead: parkedhead: card, TapRetryMin doc` (parkedhead)
@@ -258,5 +260,4 @@
 - 3dfc7795f 12-06 21:10 `Merge agent/uidecisions: Merge branch 'main' into uidecisions` (uidecisions)
 - ff4a1d1d6 12-06 21:08 `Merge branch 'main' into uidecisions` (-)
 - 1e2c6007e 12-06 21:01 `Merge agent/repairauto: repairauto: leakcheck wording` (repairauto)
-- c844dd820 12-06 20:32 `Merge agent/potionpause: Merge branch 'main' into potionpause` (potionpause)
 <!-- statusgen:end -->

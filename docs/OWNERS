@@ -167,6 +167,8 @@ cmd/d2scenario/run.go  credit-runner  levelfresh
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
+cmd/d2scenario/tap.go  pro-runner  handintap
+cmd/d2scenario/tap_test.go  pro-runner  handintap
 cmd/didlebundle  credit-runner  viewerfps2mac
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -486,6 +488,7 @@ internal/scenario/result.go  credit-runner  levelfresh
 internal/scenario/scenario.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  arenagates
 internal/scenario/setup_test.go  credit-runner  arenagates
+internal/scenario/taps.go  pro-runner  handintap
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
 internal/sweep/classify_test.go  credit-runner  sweepnight
