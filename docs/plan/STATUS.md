@@ -221,6 +221,7 @@
 | epic-normal | proposed | - | `docs/epics/epic-normal.md` | - |
 | epic-nightmare | proposed | - | `docs/epics/epic-nightmare.md` | - |
 | epic-hell | proposed | - | `docs/epics/epic-hell.md` | - |
+| sliceab | proposed | - | `docs/probes/slice-ab-2026-12-07.md`<br>`data/seeds/heldout.d/sliceab.json` | - |
 | epic-merc | proposed | - | `docs/epics/epic-merc.md` | - |
 | fid-death | deferred | - | `docs/probes/fid/fid-death.md` | - |
 | fid-gatea-ab | deferred | - | `docs/probes/fid/fid-gatea-ab.md` | - |
@@ -252,6 +253,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2f5cd18a5 12-07 13:30 `Merge agent/sliceab: Merge branch 'main' into sliceab` (sliceab)
+- 803622886 12-07 13:28 `Merge branch 'main' into sliceab` (-)
 - 4319039c1 12-07 13:22 `Merge agent/choiceboard: Merge branch 'main' into choiceboard` (choiceboard)
 - 471bcb823 12-07 13:21 `Merge branch 'main' into choiceboard` (-)
 - 23099ad78 12-07 13:14 `Merge agent/navledger: Merge branch 'main' into navledger` (navledger)
@@ -260,6 +263,4 @@
 - b785fbdc3 12-07 13:06 `Merge branch 'main' into itemsvc` (-)
 - dc731ef37 12-07 12:56 `Merge agent/gameclock: Merge branch 'main' into gameclock` (gameclock)
 - adb17c50a 12-07 12:53 `Merge branch 'main' into gameclock` (-)
-- 3eb85f557 12-07 12:53 `Merge agent/imbuesock: Merge branch 'main' into imbuesock` (imbuesock)
-- 3d11db26c 12-07 12:51 `Merge branch 'main' into imbuesock` (-)
 <!-- statusgen:end -->
