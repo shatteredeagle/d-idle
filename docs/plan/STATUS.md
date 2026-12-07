@@ -234,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0c89959d6 12-07 18:04 `Merge agent/uipolicy2: Merge branch 'main' into uipolicy2` (uipolicy2)
+- 32ee137a8 12-07 18:01 `Merge branch 'main' into uipolicy2` (-)
 - accf72eb2 12-07 17:50 `Merge agent/dlretire1207: Merge branch 'main' into dlretire1207` (dlretire1207)
 - b28739948 12-07 17:49 `Merge branch 'main' into dlretire1207` (-)
 - e97eb0df4 12-07 17:36 `Merge agent/navexec2: Merge branch 'main' into navexec2` (navexec2)
@@ -242,6 +244,4 @@
 - b1eb8fe6d 12-07 17:24 `Merge agent/uihdr: Merge branch 'main' into uihdr` (uihdr)
 - 23cd56c3b 12-07 17:23 `Merge branch 'main' into uihdr` (-)
 - c0480a91c 12-07 17:22 `Merge agent/dlapply1207: Merge branch 'main' into dlapply1207` (dlapply1207)
-- 6bab67053 12-07 17:21 `Merge branch 'main' into dlapply1207` (-)
-- 668ea99a8 12-07 17:10 `Merge agent/dochyg: Merge branch 'main' into dochyg` (dochyg)
 <!-- statusgen:end -->
