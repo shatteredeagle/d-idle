@@ -16,10 +16,14 @@ import (
 const pauseSlice = 100 * time.Millisecond
 
 // waitIn sleeps d in slices. When the pause is watched (fieldWatch), each slice reads the game and runs the safety check
-// (hazard: drink, portal, chicken) like the guard does during an action; with breakOnHostile the wait ends as soon as a
-// hostile is within the fight radius, after at least one slice so a lockstep clock always advances.
+// like the guard does during an action: a portal or chicken at once, a drink at most once per combat.potionGapMs (the
+// caller asked the check just before the pause). With breakOnHostile the wait ends as soon as a hostile is within the
+// fight radius, after at least one slice so a lockstep clock always advances. The read does not feed the observer: the
+// pause changes nothing the loop's own facts depend on.
 func (r *Runner) waitIn(ctx context.Context, d time.Duration, breakOnHostile bool) {
 	watch := r.fieldWatch()
+	lastDrink := r.e.Clock.Now()
+	gap := time.Duration(r.e.Tune.Combat.PotionGapMs) * time.Millisecond
 	for d > 0 && ctx.Err() == nil {
 		s := min(d, pauseSlice)
 		r.e.Clock.Sleep(s)
@@ -27,15 +31,23 @@ func (r *Runner) waitIn(ctx context.Context, d time.Duration, breakOnHostile boo
 		if !watch || ctx.Err() != nil {
 			continue
 		}
-		snap := r.poll()
-		if snap == nil || snap.Player == nil || isDead(snap.Player) {
+		snap, err := r.d.Snapshot()
+		if err != nil || snap == nil || snap.Player == nil || isDead(snap.Player) {
 			return // nothing to watch (menus, a lost game, a dead hero): the next step handles it
 		}
 		if snap.Player.InTown() {
 			watch = false // a town pause stays a plain sleep
 			continue
 		}
-		r.hazard(ctx, snap)
+		if a := r.d.Fighter.Safety(snap); a != SafetyNone {
+			drink := a == SafetyDrinkLife || a == SafetyDrinkMana || a == SafetyDrinkRejuv
+			if now := r.e.Clock.Now(); !drink || now.Sub(lastDrink) >= gap {
+				if drink {
+					lastDrink = now
+				}
+				r.carryOut(ctx, a)
+			}
+		}
 		if breakOnHostile && r.hostileNear(snap, r.e.Tune.Combat.FightRadius) > 0 {
 			return
 		}
