@@ -252,6 +252,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dc731ef37 12-07 12:56 `Merge agent/gameclock: Merge branch 'main' into gameclock` (gameclock)
+- adb17c50a 12-07 12:53 `Merge branch 'main' into gameclock` (-)
 - 3eb85f557 12-07 12:53 `Merge agent/imbuesock: Merge branch 'main' into imbuesock` (imbuesock)
 - 3d11db26c 12-07 12:51 `Merge branch 'main' into imbuesock` (-)
 - 82cb0d182 12-07 12:48 `Merge agent/imbuechoice: Merge branch 'main' into imbuechoice` (imbuechoice)
@@ -259,7 +261,5 @@
 - ea2e5a15e 12-07 12:46 `Merge agent/navroot: Merge branch 'main' into navroot` (navroot)
 - f02fbfe6b 12-07 12:44 `Merge branch 'main' into navroot` (-)
 - adcfb7d57 12-07 12:39 `Merge agent/navid: navid: a preset barrel blocker takes the listed object's unit id so the sealed gate opens` (navid)
-- 107399925 12-07 12:11 `Merge agent/builddrift: Merge branch 'main' into builddrift` (builddrift)
-- 793318a8f 12-07 12:09 `Merge branch 'main' into builddrift` (-)
-- b2c3d4f2a 12-07 12:04 `Merge agent/sorcstandoff: sorcstandoff: card and diagnosis doc` (sorcstandoff)
+- 32a9380b0 12-07 12:21 `Merge branch 'main' into gameclock` (-)
 <!-- statusgen:end -->
