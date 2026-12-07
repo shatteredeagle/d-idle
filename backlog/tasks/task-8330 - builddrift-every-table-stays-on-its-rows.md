@@ -36,12 +36,17 @@ owns:
   - "internal/plandata/build-necromancer_summoner_sme.json"
   - "internal/plandata/build-primary-blizzard.json"
   - "internal/plandata/build-sololeveling_necromancer_summon.json"
+  - "internal/buildfile/testdata/necromancer-summoner-guide.json"
+  - "internal/buildfile/testdata/necromancer-summoner-sme.json"
+  - "docs/plan/data/build-necromancer_summoner_guide.json"
+  - "docs/plan/data/build-necromancer_summoner_sme.json"
+  - "internal/combat/testdata/tablerotations.golden.txt"
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"
   - "docs/leveler.md"
   - "docs/invariants.md"
 evidence: "go test -run TestEveryTableStaysOnItsRows ./internal/leveler (all 66 tables, clvl 2-30, production HaveFor/DBRule/Plan path with start skill and item +skills); go vet + go test -p 1 of internal/leveler, internal/plandata, internal/bot on the worker host at nice 19; Paladin earned logs arm A and B checked offline"
-result: "Property test over every build table (all classes, SoloLeveling and defaults): before the fix every Sorceress and Necromancer table ran one point ahead (the charstats start skill counted as a table point and as a quest point) and the Fire Ball Sorceress switched to the legacy table at clvl 22-23 (SelectBuild looked at new-table rows to clvl 15 only); primary-blizzard bought Blizzard prerequisites off the table; seven tables put a 20th point into the start skill (refused by the game). Paladin, Amazon, Assassin, Barbarian, Druid tables passed. Fixed: Have.Free (start skill free, QuestPoints too), the planner HOLDS a point whenever the next row is refused (never a later row), SelectBuild checks the whole fresh table, data rows fixed, runtime hard invariant build-drift (first divergence named, held points not drift). Class-agnostic: start skill from charstats data. Live Paladin earned logs: arm A (paladin-normal30-v2, 17 logs) no drift; arm B (sololeveling_paladin_start) no skill drift. NOT verified live (no run)."
+result: "Property test over every build table (all classes, SoloLeveling and defaults): before the fix every Sorceress and Necromancer table ran one point ahead (the charstats start skill counted as a table point and as a quest point) and the Fire Ball Sorceress switched to the legacy table at clvl 22-23 (SelectBuild looked at new-table rows to clvl 15 only); primary-blizzard bought Blizzard prerequisites off the table; seven tables put a 20th point into the start skill (refused by the game). Paladin, Amazon, Assassin, Barbarian, Druid tables passed. Fixed: Have.Free (start skill free, QuestPoints too), the planner HOLDS a point whenever the next row is refused (never a later row), SelectBuild checks the whole fresh table, data rows fixed (necromancer summoner guide/sme through their goal files, Raise Skeleton to 19 hard points, tables regenerated; tablerotations golden regenerated for primary-blizzard), runtime hard invariant build-drift (first divergence named, held points not drift). Class-agnostic: start skill from charstats data. Live Paladin earned logs: arm A (paladin-normal30-v2, 17 logs) no drift; arm B (sololeveling_paladin_start) no skill drift. NOT verified live (no run)."
 exclusive: []
 contracts: []
 ---
