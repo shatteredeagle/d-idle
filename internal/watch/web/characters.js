@@ -279,7 +279,6 @@ export function mountCharacters(d) {
     const st = draw();
     if (S.setup && STEPS[S.setup.step] === 'game') drawSetup(false); // the other steps keep what is typed
     schedule(st);
-    applyPendingPlan();
     return j;
   }
   function schedule(st) {
@@ -409,19 +408,11 @@ export function mountCharacters(d) {
   // Nothing here asks a live question: every pick is made once, here. The plan list is read from the build picker the hero
   // already has (GET /api/hero/build); a class that is not playing yet has no list, and the page says so in words.
   const STEPS = ['game', 'name', 'class', 'plan', 'mode'];
-  const PLAN_KEY = 'd2setupplan';
-  const planStore = () => d.store || { get: () => '', set: () => {} };
 
-  function planOptions(view, cls) {
-    const out = [];
-    for (const c of (view && view.cards) || []) {
-      if (String(c.class || '').toLowerCase() !== cls) continue;
-      const vs = c.variants || [];
-      const v = vs.find((x) => x.recommended) || vs.find((x) => x.default) || vs[0];
-      if (!v) continue;
-      out.push({ build: v.name, name: c.name, style: c.identity || '', tested: v.tier === 'supported' });
-    }
-    return out;
+  // The plans of the chosen class come from GET /api/plans?class=<class> (any class, played or not): name, one line on how the
+  // hero fights and the proof line (empty until a plan is measured on a played hero).
+  function planOptions(j) {
+    return ((j && j.plans) || []).filter((p) => p && p.id).map((p) => ({ build: p.id, name: p.name, style: p.playStyle || p.identity || '', proof: p.proof || '' }));
   }
 
   // gameState says in plain words whether a hero can be made now; text is '' when it can.
@@ -434,7 +425,24 @@ export function mountCharacters(d) {
     if (!S.rules) return { ok: false, text: T.rulesMissing, retry: true };
     if (!caps().create) return { ok: false, text: fmt(T.createOff, { why: caps().why || '' }), retry: true };
     if (busy()) return { ok: false, text: T.gameBusy, retry: true };
+    // the game files (GET /api/setup/gamecheck): said in plain words, never a path
+    const g = S.gamecheck;
+    if (g === undefined) return { ok: false, text: T.gameChecking, retry: false };
+    if (!g || g.code) return { ok: false, text: T.gameFilesNoAnswer, retry: true };
+    if (!g.ready) {
+      const lines = [g.summary, g.fix].filter(Boolean);
+      for (const p of g.problems || []) lines.push(fmt(T.gameFileLine, { name: p.name, state: p.state === 'damaged' ? T.gameFileDamaged : T.gameFileMissing, why: p.why || '' }));
+      return { ok: false, text: lines.join(' ') || T.gameFilesNoAnswer, retry: true };
+    }
     return { ok: true, text: T.gameOk };
+  }
+
+  async function loadGameCheck() {
+    S.gamecheck = undefined;
+    if (S.setup && STEPS[S.setup.step] === 'game') drawSetup(false);
+    const j = await d.get('/api/setup/gamecheck');
+    S.gamecheck = j && !j.code ? j : null;
+    if (S.setup && STEPS[S.setup.step] === 'game') drawSetup(false);
   }
 
   function closeSetup() {
@@ -454,6 +462,7 @@ export function mountCharacters(d) {
     main.hidden = true; newTop.hidden = true; setupEl.hidden = false;
     title.textContent = T.setupTitle;
     drawSetup(true);
+    loadGameCheck();
   }
 
   const stepOk = (u) => {
@@ -481,10 +490,12 @@ export function mountCharacters(d) {
   async function loadPlans(u) {
     u.plans = []; u.planErr = false;
     if (!u.cls) return;
-    const j = await d.get('/api/hero/build');
-    u.plans = j && !j.code ? planOptions(j, u.cls) : [];
+    const cls = u.cls;
+    const j = await d.get('/api/plans?class=' + encodeURIComponent(cls));
+    if (S.setup !== u || u.cls !== cls) return;
+    u.plans = j && !j.code ? planOptions(j) : [];
     u.planErr = !j || !!j.code;
-    if (S.setup === u && STEPS[u.step] === 'plan') drawSetup(false);
+    if (STEPS[u.step] === 'plan') drawSetup(false);
   }
 
   function drawSetup(focusHead) {
@@ -517,7 +528,7 @@ export function mountCharacters(d) {
       body.append(box);
       if (g.retry) {
         const again = btn(T.gameAgain, { key: 'setup-recheck' });
-        again.addEventListener('click', async () => { again.disabled = true; await Promise.all([loadRules(), refresh()]); drawSetup(false); });
+        again.addEventListener('click', async () => { again.disabled = true; await Promise.all([loadRules(), refresh(), loadGameCheck()]); drawSetup(false); });
         body.append(again); focus.push(again);
       }
     } else if (k === 'name') {
@@ -551,7 +562,7 @@ export function mountCharacters(d) {
       const fs = el('fieldset', 'cs-opts');
       fs.append(el('legend', '', T.steps.plan.title));
       for (const p of u.plans) {
-        const o = radio('cs-plan', p.build, p.name, [p.style, p.tested ? T.planTested : T.planNewer], u.plan === p.build, false, (v) => { u.plan = v; });
+        const o = radio('cs-plan', p.build, p.name, [p.style, p.proof || T.planNotMeasured], u.plan === p.build, false, (v) => { u.plan = v; });
         o.lb.dataset.plan = p.build;
         fs.append(o.lb); focus.push(o.rd);
       }
@@ -559,7 +570,7 @@ export function mountCharacters(d) {
       own.lb.dataset.plan = 'own';
       fs.append(own.lb); focus.push(own.rd);
       body.append(fs);
-      if (!u.plans.length) body.append(el('p', 'cs-sub', fmt(T.planNone, { class: className(u.cls, u.cls) })));
+      if (!u.plans.length) body.append(el('p', 'cs-sub', fmt(u.planErr ? T.planNoAnswer : T.planNone, { class: className(u.cls, u.cls) })));
     } else if (k === 'mode') {
       const fs = el('fieldset', 'cs-opts');
       fs.append(el('legend', '', T.steps.mode.title));
@@ -579,9 +590,8 @@ export function mountCharacters(d) {
       if (go.disabled) return;
       if (!last) { u.step++; u.err = ''; if (STEPS[u.step] === 'plan') { u.plans = []; loadPlans(u); } drawSetup(true); return; }
       go.disabled = true; back.disabled = true;
-      const res = await act(ROUTE, { name: u.name, class: u.cls, hardcore: !!u.hard }, () => '', () => {
+      const res = await act(ROUTE, { name: u.name, class: u.cls, plan: u.plan, hardcore: false }, () => '', () => {
         S.pend = { to: u.name, from: S.view && S.view.active, at: now(), creating: true };
-        if (u.plan) planStore().set(PLAN_KEY, JSON.stringify({ hero: u.name, build: u.plan, plan: (u.plans.find((p) => p.build === u.plan) || {}).name || '' }));
         setNote('good', fmt(T.startedCreate, { name: u.name }));
       });
       if (res.ok) { closeSetup(); return; }
@@ -596,30 +606,13 @@ export function mountCharacters(d) {
   }
   setupEl.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeSetup(); } });
 
-  // The plan picked at setup is set once the new hero is playing (the create call takes no plan): read the picker, post the pick,
-  // keep it until the hero is in the game; a refusal other than "not in a game yet" is said in words and dropped.
-  let planBusy = false;
-  async function applyPendingPlan() {
-    if (planBusy) return;
-    let p = null;
-    try { p = JSON.parse(planStore().get(PLAN_KEY) || 'null'); } catch (e) { p = null; }
-    if (!p || !S.view || S.view.switch || S.view.active !== p.hero) return;
-    planBusy = true;
-    try {
-      const j = await d.post('/api/hero/build', { build: p.build, confirm: false });
-      if (j && j.ok) { planStore().set(PLAN_KEY, ''); setNote('good', fmt(T.planSet, { name: p.hero, plan: p.plan })); return; }
-      if (j && j.code === 'no_hero') return; // not in a game yet: the next read tries again
-      planStore().set(PLAN_KEY, '');
-      setNote('warn', fmt(T.planNotSet, { name: p.hero, why: (j && (j.reason || j.error)) || T.noAnswer }));
-    } finally { planBusy = false; }
-  }
   newTop.addEventListener('click', () => openSetup(newTop));
 
   if (d.overlays) d.overlays.register('characters-sheet', sheetWrap, closeSheet); // the page's one modal: Escape and the one-at-a-time rule are the manager's (docs/ui-overlays.md)
 
   async function start() {
     draw();
-    await Promise.all([loadRules(), refresh()]);
+    await Promise.all([loadRules(), refresh(), loadGameCheck()]);
     draw();
     // the first run: no hero at all, or the link asked for it (?new=1), opens the Setup page once
     const v = S.view;
@@ -634,14 +627,6 @@ export function mountCharacters(d) {
 }
 
 // ---- the page in a browser ----
-// planLocal keeps the plan picked at setup until the new hero plays (localStorage; a blocked store falls back to memory).
-function planLocal() {
-  let mem = '';
-  return {
-    get: (k) => { try { return localStorage.getItem(k) || mem; } catch (e) { return mem; } },
-    set: (k, v) => { mem = v; try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { /* memory only */ } },
-  };
-}
 async function boot() {
   const doc = document, qs = new URLSearchParams(location.search);
   let theme = 'dark';
@@ -659,6 +644,6 @@ async function boot() {
   if (!texts || !root) { if (root) root.textContent = 'The Characters page could not load its texts.'; return; }
   let overlays = null;
   try { overlays = (await import('/watch/overlay.js')).overlays; } catch (e) { /* the sheet closes itself on Escape */ }
-  mountCharacters({ doc, root, overlays, get, post, openNew: qs.get('new') === '1', store: planLocal(), later: (f, ms) => setTimeout(f, ms), texts, now: Date.now }).start();
+  mountCharacters({ doc, root, overlays, get, post, openNew: qs.get('new') === '1', later: (f, ms) => setTimeout(f, ms), texts, now: Date.now }).start();
 }
 if (typeof document !== 'undefined' && document.body && document.body.dataset && document.body.dataset.chars !== undefined) boot();

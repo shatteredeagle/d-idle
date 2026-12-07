@@ -455,6 +455,15 @@ func NewFun(c FunConfig) (*Fun, error) {
 			return nil, err
 		}
 		f.Policy = ps
+		ps.SetPlanTable(func() string {
+			h.mu.Lock()
+			f := h.planTable
+			h.mu.Unlock()
+			if f == nil {
+				return ""
+			}
+			return f()
+		})
 		h.OnClass(func() {
 			if err := ps.EnsureStart(); err != nil {
 				slog.Warn("policy sheet: class start", "err", err)
