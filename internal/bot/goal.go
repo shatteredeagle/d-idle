@@ -13,6 +13,7 @@ import (
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/ladder"
+	"d2lod-bot/internal/nav"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/repair"
 	"d2lod-bot/internal/resource"
@@ -1426,6 +1427,7 @@ func (r *Runner) waitArea(ctx context.Context, area int, d time.Duration) error 
 type boardYieldKey struct{}
 
 func (r *Runner) travelTo(ctx context.Context, target int) error {
+	farSideTried := false
 	for hops := 0; hops < 40; hops++ {
 		if y, _ := ctx.Value(boardYieldKey{}).(func() bool); y != nil && hops > 0 && y() {
 			return nil // a started chunk is runnable: the goal loop decides next tick, between two hops
@@ -1485,6 +1487,9 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		r.touchWaypointHere(ctx)
 		next := path[1]
 		if err := r.d.Mover.ExitTo(ctx, next); err != nil {
+			if r.farSideToTown(ctx, cur, next, err, &farSideTried) {
+				continue
+			}
 			return &legFault{from: cur, to: next, err: fmt.Errorf("exit to %s: %w", r.areaName(next), err)}
 		}
 		if err := r.waitArea(ctx, next, 30*time.Second); err != nil {
@@ -1492,6 +1497,25 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		}
 	}
 	return errors.New("travel: too many hops")
+}
+
+// farSideToTown leaves by town portal when the walk out of cur failed because the way is a shut door of the neighbour
+// (nav.ErrFarSideDoor: it cannot be opened from this side, so a retry from here fails the same way). The route then
+// starts from town and takes a waypoint. Without it the goal travel retried the walk until the failsafe ladder skipped
+// the target (Sorceress seed 2710, job 20261207-055605-186141-b691d8: Cathedral to the Inner Cloister, 35 failures,
+// each after a 12 s linger at the door). Once per travelTo; it reports whether the hero is in town now.
+func (r *Runner) farSideToTown(ctx context.Context, cur, next int, err error, tried *bool) bool {
+	if *tried || !errors.Is(err, nav.ErrFarSideDoor) || ctx.Err() != nil || r.d.Town == nil || r.d.Plan.IsTown(cur) || r.deadNow() {
+		return false
+	}
+	*tried = true
+	r.e.Log.Warn("travel: the way out is a shut door of the neighbour, leaving by town portal", "from", r.areaName(cur), "to", r.areaName(next))
+	if terr := r.d.Town.ToTown(ctx); terr != nil {
+		r.e.Log.Warn("travel: town portal failed", "err", terr)
+		return false
+	}
+	s := r.poll()
+	return s != nil && s.Player != nil && r.d.Plan.IsTown(s.Player.Area)
 }
 
 // legFault is a travel error that names the leg that failed: the exit from one area to the next. The fault belongs to
