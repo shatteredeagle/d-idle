@@ -61,16 +61,16 @@ def fams():
     add("F1", "Flayer, Soul Killer, Undead Flayer line (Fetish AI)", ["fetish2", "fetish3", "fetish4", "bonefetish3", "bonefetish4", "bonefetish5"],
         ["fetish2", "fetish3", "fetish4", "bonefetish3", "bonefetish4", "bonefetish5"], "DEVIATES",
         mk(think("Fetish", 3000, 13, "; one extra back-off ask (the Act 1 deviation, 14 of 3,000, same code)"), melee(), CAD, NAMISS,
-           c("UNTESTED", "I", None, "SkeletonRaise (seq_fethisraise) is a spawn skill U; the pack walks as a rally group (L12 U); pack leader is a shaman whose FetishAura is missing in d2d (see F3, D1)", True),
+           c("UNTESTED", "I", None, "SkeletonRaise (seq_fethisraise) is a spawn skill U; the pack walks as a rally group (L12 U); the pack leader's FetishAura is not a deviation (game.exe never applies it, V read, V run; see F3)", True),
            regen("2")))
     add("F2", "Flayer dart (Fetish Blowgun AI: fetishblow2 to 4)", ["fetishblow2", "fetishblow3", "fetishblow4"], ["fetishblow2", "fetishblow3", "fetishblow4"], "MATCH",
         mk(think("FetishBlowgun", 3000, 0, ""), melee(),
            CAD, c("UNTESTED", "V run", None, "blowgun missile record V run (fetishblow1 and 2 rows, S monster-missile-trace: physical, ToHit set, blockable, reach 84.4); flight, aim, collision U (L6)", True),
            c("UNTESTED", "I", None, "SkeletonRaise spawn skill U; poison El row is blank on the Normal rows (no damage on either side, I)", True), regen("2")))
-    add("F3", "Flayer Shaman, Soul Killer Shaman (Fetish Shaman AI)", ["fetishshaman2", "fetishshaman3", "fetishshaman4"], ["fetishshaman2", "fetishshaman3", "fetishshaman4"], "DEVIATES",
+    add("F3", "Flayer Shaman, Soul Killer Shaman (Fetish Shaman AI)", ["fetishshaman2", "fetishshaman3", "fetishshaman4"], ["fetishshaman2", "fetishshaman3", "fetishshaman4"], "UNTESTED",
         mk(think("FetishShaman", 6000, 0, " (3,000 own think + 3,000 other think)"), melee(),
            CAD, c("UNTESTED", "U", None, "FetishInferno fire breath (do 95): d2d has the do-function (V read), record fetishinferno1 is not in the launch table (U)", True),
-           c("DEVIATES", "V read", None, "FetishAura (do 111, FUN_005ce670): game.exe scans the units about it and puts state 25 `fetishaura` (stat attackrate) on valid monsters through FUN_0056ebe0; d2d has no do-function and its skill list says no think casts it (ai.cpp:809): the pack's attack-rate buff is missing (D1); Resurrect2 outcome U", True),
+           c("UNTESTED", "V run", None, "FetishAura (do 111, FUN_005ce670): not a deviation. game.exe applies no state: the function skips a unit when the hostility test FUN_00554200 is non-zero and its filter FUN_005c3420 then passes only when that same test is non-zero; 1,008 shaman and fetish pairs run natively, none got the state (V read, V run); d2d never casts it, so it matches by omission. Resurrect2 outcome U", True),
            regen("2")))
     add("F4", "Zakarumite, Faithful, Zealot (Zakarum Zealot AI)", ["zealot1", "zealot2", "zealot3"], ["zealot1", "zealot2", "zealot3"], "MATCH",
         mk(think("ZakarumZealot", 3000, 0, ""), melee(), CAD, NAMISS, c("NA", "I", None, "no skill; Run 8 / 9 / 11"), regen("2")))

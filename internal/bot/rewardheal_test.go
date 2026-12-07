@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/task"
 )
 
@@ -58,6 +59,69 @@ func TestPendingRewardNeverBlocksTheHeal(t *testing.T) {
 			}
 			if n := g.w.count("claim"); n != 0 {
 				t.Fatalf("%v pending=%v: the bot claimed %d rewards", class, pending, n)
+			}
+		}
+	}
+}
+
+// paidTown flips the held quest to Done while the chores run: the game pays the reward on the first contact with the NPC.
+type paidTown struct {
+	*planRecTown
+	q *fakeQuests
+}
+
+func (t *paidTown) Chores(ctx context.Context, p ChorePlan) (ChoreReport, error) {
+	rep, err := t.planRecTown.Chores(ctx, p)
+	if p.Heal {
+		t.q.set(task.QCain, task.QuestState{Stage: task.StageDone, Ev: task.EvMemory})
+	}
+	return rep, err
+}
+
+// Owner decision 2026-12-07: a reward paid in passing at a town service is said once in the feed; no line when none was
+// paid; the player's hand-in tap path stays unchanged (the held set is empty then, so nothing is emitted).
+func TestRewardPaidInPassingEmitsOneEvent(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, pending := range []bool{true, false} {
+			g := newRig(t)
+			q := &fakeQuests{}
+			tw := &paidTown{planRecTown: &planRecTown{fakeTown: g.town}, q: q}
+			g.r.d.Town = tw
+			g.r.d.Task = &TaskDeps{Quests: q, QuestsLive: true}
+			if pending {
+				q.set(task.QCain, task.QuestState{Stage: task.StageCleared, Ev: task.EvMemory})
+			}
+			g.w.set(func(w *world) { w.class, w.area, w.life, w.maxL = class, 1, 64, 100 })
+			snap, _ := g.w.snapshot()
+			g.r.obMu.Lock()
+			g.r.ob.lastSnap = snap
+			g.r.obMu.Unlock()
+			if _, err := g.r.townChores(context.Background(), ChorePlan{Reason: "heal", Heal: true}); err != nil {
+				t.Fatal(err)
+			}
+			var evs []goals.Event
+			for drained := false; !drained; {
+				select {
+				case ev := <-g.r.Events():
+					if ev.Type == goals.EvRewardPaid {
+						evs = append(evs, ev)
+					}
+				default:
+					drained = true
+				}
+			}
+			n := len(evs)
+			want := 0
+			if pending {
+				want = 1
+			}
+			if n != want {
+				t.Fatalf("%v pending=%v: %d reward events, want %d", class, pending, n, want)
+			}
+			if pending {
+				if ev := evs[0]; ev.Quest != task.QCain || ev.Message == "" {
+					t.Fatalf("%v: event %+v lacks the quest or the NPC name", class, ev)
+				}
 			}
 		}
 	}
