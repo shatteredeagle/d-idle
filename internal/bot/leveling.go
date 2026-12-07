@@ -170,7 +170,7 @@ func (r *Runner) scrollShort(snap *d2.Snapshot) bool {
 // after a 156 gold gear pass, used it, and had none 15 virtual minutes from the next town (docs/research/g2g-diagnosis.md).
 func (r *Runner) scrollFirst(ctx context.Context, snap *d2.Snapshot, budget int) int {
 	t := r.e.Tune.Bot
-	rep, err := r.d.Town.Chores(ctx, ChorePlan{Reason: "scroll before gear", GoldFloor: t.GoldFloor})
+	rep, err := r.townChores(ctx, ChorePlan{Reason: "scroll before gear", GoldFloor: t.GoldFloor})
 	gold := snap.Player.Gold
 	if s := r.poll(); s != nil && s.Player != nil {
 		gold = s.Player.Gold

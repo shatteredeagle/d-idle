@@ -471,7 +471,7 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 		}
 		r.setWhy(WhyAfterDeath)
 		if !r.do(ctx, c, StateRecovering, "Restocking after death", sec(r.cfg.TownTimeoutSec), "post-death chores", func(ctx context.Context) error {
-			_, err := r.d.Town.Chores(ctx, plan)
+			_, err := r.townChores(ctx, plan)
 			return err
 		}) {
 			return true

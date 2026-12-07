@@ -69,6 +69,7 @@ const (
 	AwayQuest  = "quest"
 	AwayClose  = "close"
 	AwayGold   = "gold"
+	AwayReward = "reward_paid" // a quest reward was paid in passing at a town service (Quest, Monster = NPC name)
 )
 
 // AwayLog keeps the last events for the return screen. Safe for concurrent use. Feed it from the loop that already
@@ -109,6 +110,9 @@ func (l *AwayLog) Add(e AwayEvent) {
 func (l *AwayLog) OnGoalEvent(ev goals.Event) {
 	switch ev.Type {
 	case goals.EvKill, goals.EvDrop, goals.EvDeath, goals.EvLevelUp, goals.EvAreaChange, goals.EvPotion, goals.EvQuest:
+	case goals.EvRewardPaid:
+		l.Add(AwayEvent{Kind: AwayReward, Quest: safeText(ev.Quest, 40), Monster: safeText(ev.Message, 60)})
+		return
 	default:
 		return
 	}
@@ -339,6 +343,7 @@ type ReturnData struct {
 	Drops    []string       `json:"drops"` // worth noting, best first
 	Areas    []string       `json:"areas"` // entered in the window, in order, towns left out
 	Quests   []string       `json:"quests"`
+	Rewards  []string       `json:"rewards,omitempty"` // feed sentences of quest rewards paid in passing at a town service
 	Moments  []Moment       `json:"moments"`
 	Trips    []Trip         `json:"trips"` // newest first
 	Decided  []DecidedGroup `json:"decided"`
@@ -567,6 +572,8 @@ func BuildReturn(in ReturnInput) ReturnData {
 			if e.Done {
 				d.Quests = append(d.Quests, e.Quest)
 			}
+		case AwayReward:
+			d.Rewards = append(d.Rewards, RewardPaidLine(e.Monster, e.Quest))
 		case AwayDrop:
 			if _, r := rankOf(e); r >= dropRank["rare"] {
 				d.Drops = append(d.Drops, fmt.Sprintf("%s (%s)", e.Item, dropLabel(e)))
@@ -622,6 +629,9 @@ func BuildReturn(in ReturnInput) ReturnData {
 			txt += " Quests done: " + strings.Join(names, ", ") + "."
 		}
 		d.Moments = append(d.Moments, Moment{"level", "Level up", txt})
+	}
+	if len(d.Rewards) > 0 {
+		d.Moments = append(d.Moments, Moment{"reward", "Reward paid", strings.Join(d.Rewards, " ")})
 	}
 	if kills+nd > 0 || totalXP > 0 {
 		d.Moments = append(d.Moments, Moment{"stats", "What moved", fmt.Sprintf("%s killed, %d XP, %s, %s drunk, %s entered.",
