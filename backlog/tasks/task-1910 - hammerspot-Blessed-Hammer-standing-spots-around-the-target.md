@@ -1,10 +1,13 @@
 ---
 id: TASK-1910
-title: 'hammerspot: Blessed Hammer standing spots around the target (SoloLeveling idea)'
-status: In Progress
+title: >-
+  hammerspot: Blessed Hammer standing spots around the target (SoloLeveling
+  idea)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - bot
   - feature
@@ -15,7 +18,7 @@ card: "hammerspot"
 no_milestone: "follows sololeveling research"
 branch: agent/kolbotlane2
 lane: later
-verified: U
+verified: offline
 result: "Difference read: our hammer aim casts at the target from wherever the hero stands (stance.go H1 unresolved), SoloLeveling stands at fixed offsets with a collision check. Pure chooser hammerSpot with polar offsets as profile data (hammerSpots on the four Paladin hammer profiles) lands with tests; not wired into the fight loop (U live, H1)."
 owns:
   - "internal/combat/hammerspot.go"
@@ -24,6 +27,7 @@ owns:
   - "internal/combat/classdata/profiles.json"
 exclusive: []
 contracts: []
+evidence: "merged to origin/main in 5d0543fb8 (agent/kolbotlane2); internal/combat/hammerspot_test.go"
 ---
 
 ## Description

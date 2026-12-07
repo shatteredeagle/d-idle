@@ -1,11 +1,11 @@
 ---
 id: TASK-4610
 title: 'forkrebasefix: three failing fork regression tests after the 2026-12-05 rebase'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T21:40:00Z'
-updated_date: '2026-12-06T21:40:00Z'
+updated_date: '2026-12-07T21:46:00Z'
 labels:
   - docs
   - chore
@@ -20,6 +20,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Private fork branch didle/rebase-20261205-fix tip 1eacba09a (private remote only). save_atomic: hook ported back behind --lab-verbs; paygold: test waits for a World tick after writes (12/12 under load vs 5/12 failing before); input_verbs2_diff: not a drop-roll change but a test timing race (Fallen Shaman missiles draw the game seed in Cold Plains), pickups moved before field visits, 3/3 green. Regression set 18/18 and save/store unit tests pass on a nice-19 build on the worker host; full ctest not run. Doc docs/process/fork-rebase-status-2026-12-06.md. Not verified live (no rollout)."
+evidence: "merged to origin/main in 2f11a3d52 (agent/forkrebasefix); docs/process/fork-rebase-status-2026-12-06.md; private fork tip 1eacba09a"
+verified: offline
 ---
 
 ## Description
