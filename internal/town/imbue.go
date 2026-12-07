@@ -205,7 +205,12 @@ func imbuedProof(before d2.Unit, s *d2.Snapshot) bool {
 
 // Imbue talks to Charsi, picks the Imbue line and the item. Proof: the item in that cell is no longer normal.
 func (t *Town) Imbue(ctx context.Context, w ImbueWant) (ServiceReport, error) {
-	return t.itemService(ctx, ImbueFlow, func(s *d2.Snapshot) (Pick, error) {
+	return t.itemService(ctx, ImbueFlow, t.imbueChoice(w), imbuedProof)
+}
+
+// imbueChoice is the item the imbue serves: the one asked for, else PickImbue's.
+func (t *Town) imbueChoice(w ImbueWant) func(*d2.Snapshot) (Pick, error) {
+	return func(s *d2.Snapshot) (Pick, error) {
 		if w.Item != 0 {
 			u, ok := findIn(s.Inventory, w.Item)
 			if !ok {
@@ -218,7 +223,7 @@ func (t *Town) Imbue(ctx context.Context, w ImbueWant) (ServiceReport, error) {
 			return Pick{}, ErrNoTarget
 		}
 		return pk, nil
-	}, imbuedProof)
+	}
 }
 
 func (t *Town) statsOf(u d2.Unit) d2.Stats {
@@ -230,33 +235,9 @@ func (t *Town) statsOf(u d2.Unit) d2.Stats {
 // worn target off, open the dialog, click the path, wait for the picker, click the item, confirm, wait for the proof.
 func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.Snapshot) (Pick, error),
 	proof func(before d2.Unit, s *d2.Snapshot) bool) (ServiceReport, error) {
-	var rep ServiceReport
-	s, err := t.current()
+	rep, pk, err := t.serviceTarget(ctx, f, choose)
 	if err != nil {
 		return rep, err
-	}
-	if a := ActOfLevel(s.Player.Area); a == nil || a.No != f.Act {
-		return rep, fmt.Errorf("%w: %s needs act %d", ErrNotInTown, f.Name, f.Act)
-	}
-	pk, err := choose(s)
-	if err != nil {
-		return rep, err
-	}
-	rep.Name, rep.Why, rep.WasWorn = pk.Name, pk.Why, pk.Worn
-	rep.Steps = append(rep.Steps, fmt.Sprintf("target %s: %s", pk.Name, pk.Why))
-	if pk.Worn {
-		if err := t.h.Unequip(ctx, pk.Unit.ID); err != nil {
-			return rep, fmt.Errorf("take %s off: %w", pk.Name, err)
-		}
-		if s, err = t.current(); err != nil {
-			return rep, err
-		}
-		u, ok := findIn(s.Inventory, pk.Unit.ID)
-		if !ok || u.Item.Where != d2.ContInventory {
-			return rep, fmt.Errorf("%w: %s is not in the pack after taking it off", ErrNoTarget, pk.Name)
-		}
-		pk.Unit = u
-		rep.Steps = append(rep.Steps, "took it off")
 	}
 	// The dialog box is clicked with the NPC in the unit table; the picker needs the inventory, not a walk.
 	npc, err := t.openNPC(ctx, []int{f.NPC}, t.npcPreset(f.NPC))
@@ -276,7 +257,7 @@ func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.S
 			return rep, err
 		}
 	}
-	s, err = t.h.OpenInventory(ctx) // shows by itself or not (U): the hotkey is idempotent here
+	s, err := t.h.OpenInventory(ctx) // shows by itself or not (U): the hotkey is idempotent here
 	if err != nil {
 		_ = t.h.CloseAll(ctx)
 		return rep, fmt.Errorf("%w: %v", ErrServiceUnshown, err)
@@ -319,4 +300,38 @@ func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.S
 	}
 	rep.Steps = append(rep.Steps, "back in the pack")
 	return rep, t.h.CloseAll(ctx)
+}
+
+// serviceTarget is the first half of a service: in the service's act, choose the item before talking (so a missing
+// target never burns the one-time reward) and take a worn target off into the pack.
+func (t *Town) serviceTarget(ctx context.Context, f ServiceFlow, choose func(*d2.Snapshot) (Pick, error)) (ServiceReport, Pick, error) {
+	var rep ServiceReport
+	s, err := t.current()
+	if err != nil {
+		return rep, Pick{}, err
+	}
+	if a := ActOfLevel(s.Player.Area); a == nil || a.No != f.Act {
+		return rep, Pick{}, fmt.Errorf("%w: %s needs act %d", ErrNotInTown, f.Name, f.Act)
+	}
+	pk, err := choose(s)
+	if err != nil {
+		return rep, Pick{}, err
+	}
+	rep.Name, rep.Why, rep.WasWorn = pk.Name, pk.Why, pk.Worn
+	rep.Steps = append(rep.Steps, fmt.Sprintf("target %s: %s", pk.Name, pk.Why))
+	if pk.Worn {
+		if err := t.h.Unequip(ctx, pk.Unit.ID); err != nil {
+			return rep, pk, fmt.Errorf("take %s off: %w", pk.Name, err)
+		}
+		if s, err = t.current(); err != nil {
+			return rep, pk, err
+		}
+		u, ok := findIn(s.Inventory, pk.Unit.ID)
+		if !ok || u.Item.Where != d2.ContInventory {
+			return rep, pk, fmt.Errorf("%w: %s is not in the pack after taking it off", ErrNoTarget, pk.Name)
+		}
+		pk.Unit = u
+		rep.Steps = append(rep.Steps, "took it off")
+	}
+	return rep, pk, nil
 }
