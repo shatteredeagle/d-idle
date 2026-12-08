@@ -335,6 +335,7 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
+docs/process/run-labels.md  credit-runner  labelrows2
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
@@ -597,6 +598,7 @@ internal/resource/tuning.go  credit-runner  packbuffer
 internal/resource/types.go  credit-runner  beltrefill
 internal/resource/types.go  credit-runner  packbuffer
 internal/scenario/geartier_test.go  credit-runner  arenagates
+internal/scenario/labelrows_test.go  credit-runner  labelrows2
 internal/scenario/official.go  credit-runner  levelfresh
 internal/scenario/result.go  credit-runner  levelfresh
 internal/scenario/scenario.go  credit-runner  arenagates
