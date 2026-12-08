@@ -17,6 +17,24 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into macsoakprog <!--sg:agent/macsoakprog-->
+- snappromote: d2splits promote copies an EARNED split snapshot into the hero corpus <!--sg:agent/snappromote-->
+- Merge branch 'main' into splitbandy <!--sg:agent/splitbandy-->
+- Merge branch 'main' into gateprof <!--sg:agent/gateprof-->
+- Merge branch 'main' into fightdesk <!--sg:agent/fightdesk-->
+- Merge branch 'main' into bossmoderows <!--sg:agent/bossmoderows-->
+- Merge branch 'main' into marks <!--sg:agent/marks-->
+- Merge branch 'main' into vfromgate <!--sg:agent/vfromgate-->
+- Merge branch 'main' into ignorelist <!--sg:agent/ignorelist-->
+- Merge branch 'main' into macsoakread <!--sg:agent/macsoakread-->
+- Merge branch 'main' into earnedsnap <!--sg:agent/earnedsnap-->
+- Merge branch 'main' into modevars <!--sg:agent/modevars-->
+- Merge branch 'main' into fightmerc <!--sg:agent/fightmerc-->
+- Merge branch 'main' into sorcvit <!--sg:agent/sorcvit-->
+- Merge branch 'main' into labelrows2 <!--sg:agent/labelfix-->
+- Merge branch 'main' into upd014compat <!--sg:agent/upd014compat-->
+- Merge branch 'main' into sorcbslow <!--sg:agent/sorcbslow-->
+- modeguard: guard test for hardcore-flag reads outside the consequence allowlist (TASK-18301) <!--sg:agent/modeguard-->
 - Merge branch 'main' into macsmoke <!--sg:agent/macsmoke-->
 - earned13: register seeds 2720-2727 and 2620-2627 for earned Andariel runs <!--sg:agent/earned13-->
 - Merge branch 'main' into uicheckwait <!--sg:agent/uicheckwait-->

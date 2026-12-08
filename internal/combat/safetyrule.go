@@ -1,6 +1,8 @@
 package combat
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
 
 	"d2lod-bot/internal/env"
@@ -14,6 +16,79 @@ type SafetyRule struct {
 	CrowdN         int    `json:"crowdN,omitempty"`         // hostiles within 8 subtiles that make a crowd
 	CrowdPortalPct int    `json:"crowdPortalPct,omitempty"` // town portal at or below this life percent in a crowd
 	Source         string `json:"source,omitempty"`         // V, S or U first; required when a field is set
+	// Modes holds optional per-mode value overrides (ADR 0035, card bossmoderows); nil = this block for every mode.
+	Modes *SafetyModes `json:"modes,omitempty"`
+}
+
+// SafetyModes is the per-mode block of a safety rule. Softcore has none: the rule itself is the softcore row.
+type SafetyModes struct {
+	Hardcore *SafetyOverride `json:"hardcore,omitempty"`
+}
+
+// SafetyOverride replaces values the rule already has; a nil field keeps the rule's value. Source is required.
+type SafetyOverride struct {
+	CrowdN         *int   `json:"crowdN,omitempty"`
+	CrowdPortalPct *int   `json:"crowdPortalPct,omitempty"`
+	Source         string `json:"source"`
+}
+
+// UnmarshalJSON is strict: an unknown mode or field is an error that names it.
+func (m *SafetyModes) UnmarshalJSON(b []byte) error {
+	type plain SafetyModes
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	return dec.Decode((*plain)(m))
+}
+
+// UnmarshalJSON is strict, like SafetyModes.
+func (o *SafetyOverride) UnmarshalJSON(b []byte) error {
+	type plain SafetyOverride
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	return dec.Decode((*plain)(o))
+}
+
+// ForMode returns the rule for a mode: "" and "softcore" keep it, "hardcore" merges the rule's hardcore block over it
+// and validates the result like a plain rule. A nil rule stays nil; an unknown mode is an error that names it.
+func (r *SafetyRule) ForMode(mode string) (*SafetyRule, error) {
+	switch mode {
+	case "", "softcore":
+		return r, nil
+	case "hardcore":
+	default:
+		return nil, fmt.Errorf("safety rule: unknown mode %q", mode)
+	}
+	if r == nil || r.Modes == nil || r.Modes.Hardcore == nil {
+		return r, nil
+	}
+	o := r.Modes.Hardcore
+	if o.CrowdN == nil && o.CrowdPortalPct == nil {
+		return nil, fmt.Errorf("safety rule: modes.hardcore sets no field")
+	}
+	if !validSource(o.Source) {
+		return nil, fmt.Errorf("safety rule: modes.hardcore needs a source tag (V, S or U)")
+	}
+	out := *r
+	if o.CrowdN != nil {
+		out.CrowdN = *o.CrowdN
+	}
+	if o.CrowdPortalPct != nil {
+		out.CrowdPortalPct = *o.CrowdPortalPct
+	}
+	if err := out.check(); err != nil {
+		return nil, fmt.Errorf("modes.hardcore: %w", err)
+	}
+	return &out, nil
+}
+
+func (r *SafetyRule) check() error {
+	switch {
+	case r.CrowdN < 0 || r.CrowdPortalPct < 0 || r.CrowdPortalPct > 90:
+		return fmt.Errorf("safety crowdN or crowdPortalPct out of range")
+	case (r.CrowdN > 0 || r.CrowdPortalPct > 0) && !validSource(r.Source):
+		return fmt.Errorf("safety needs a source tag (V, S or U)")
+	}
+	return nil
 }
 
 // apply returns t with the rule's non-zero fields in place of the knobs.
@@ -37,11 +112,11 @@ func validateSafety(ps []Profile) error {
 		if r == nil {
 			continue
 		}
-		switch {
-		case r.CrowdN < 0 || r.CrowdPortalPct < 0 || r.CrowdPortalPct > 90:
-			return fmt.Errorf("profile %q: safety crowdN or crowdPortalPct out of range", p.ProfileID())
-		case (r.CrowdN > 0 || r.CrowdPortalPct > 0) && !validSource(r.Source):
-			return fmt.Errorf("profile %q: safety needs a source tag (V, S or U)", p.ProfileID())
+		if err := r.check(); err != nil {
+			return fmt.Errorf("profile %q: %w", p.ProfileID(), err)
+		}
+		if _, err := r.ForMode("hardcore"); err != nil {
+			return fmt.Errorf("profile %q: %w", p.ProfileID(), err)
 		}
 	}
 	return nil

@@ -59,6 +59,12 @@ with sync_playwright() as p:
                 first = r["summary"][0] if r["summary"] else ""
                 if not re.match(rf"Your {cls} fights with .+\.$", first): e.append("summary starts: " + first)
                 if len(r["summary"]) < 2: e.append("summary has one line")
+                # card fightmerc: a merc line and a gear line, each a read value or "not read yet", never an empty word
+                ml = [x for x in r["summary"] if x.startswith("Mercenary: ")]
+                gl = [x for x in r["summary"] if x.startswith("Gear: ")]
+                if len(ml) != 1 or len(gl) != 1: e.append(f"summary needs one Mercenary and one Gear line, has {len(ml)} and {len(gl)}")
+                elif name == "sorceress" and not (re.match(r"Mercenary: .+, level \d+, alive\.$", ml[0]) and re.match(r"Gear: .+ \(weapon\), .+ \(armor\), gear tier (\d|normal|exceptional|elite)\.$", gl[0])): e.append("merc/gear lines: " + ml[0] + " / " + gl[0])
+                elif name == "paladin" and gl[0] != "Gear: not read yet.": e.append("paladin gear line should say not read yet: " + gl[0])
                 if r["advOpen"] or not r["advVis"]: e.append("Advanced is not collapsed by default")
                 if w == 390 and r["height"] > 1400: e.append(f"page is {r['height']} px tall at 390 px with Advanced collapsed")
                 if r["small"]: e.append("controls under 44 px (collapsed): " + "; ".join(r["small"]))

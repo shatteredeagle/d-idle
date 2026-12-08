@@ -348,7 +348,7 @@ func DefaultSections() *SectionRegistry {
 		return &SectionView{ID: "proposals", Title: "Waiting for your yes", Placeholder: "Nothing is waiting. The hero keeps farming where it is."}
 	}))
 	r.Register("tally", SectionFunc(func(*ReturnData) *SectionView {
-		return &SectionView{ID: "tally", Title: "Tally", After: true, Off: true}
+		return &SectionView{ID: "tally", Title: "Marks", After: true, Off: true}
 	}))
 	return r
 }

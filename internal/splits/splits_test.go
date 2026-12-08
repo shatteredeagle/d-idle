@@ -69,3 +69,67 @@ func TestTrackerDeltasOncePre(t *testing.T) {
 		}
 	}
 }
+
+// The before_andariel state split fires once, in the act 1 town, after Blood Raven, from clvl 18, before Andariel is done.
+// Two tables (the shipped one and a second route) prove the tracker carries no quest or class knowledge.
+func TestStateSplitBeforeAndariel(t *testing.T) {
+	def, err := Default()
+	if err != nil {
+		t.Fatal(err)
+	}
+	other, err := Parse([]byte(`{"schema":"didle.splits/1","acts":[{"act":1,"splits":[{"id":"x","title":"X","quest":"qb","when":{"after":"qa","before":"qb","min_clvl":5,"area":40}}]}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cases := []struct {
+		name  string
+		tb    Table
+		id    string
+		after string
+		befor string
+		clvl  int
+		area  int
+	}{{"shipped", def, "before_andariel", "sisters_burial", "sisters_to_slaughter", 18, 1}, {"other", other, "x", "qa", "qb", 5, 40}}
+	for _, c := range cases {
+		k := NewTracker(c.tb)
+		fire := func(done map[string]bool, clvl, area int) int {
+			n := 0
+			for _, sp := range k.Poll(0, done, Counters{Clvl: clvl, Area: area}, false) {
+				if sp.ID == c.id {
+					n++
+				}
+			}
+			return n
+		}
+		if n := fire(map[string]bool{}, c.clvl, c.area); n != 0 {
+			t.Errorf("%s: fired without the After quest", c.name)
+		}
+		d := map[string]bool{c.after: true}
+		if n := fire(d, c.clvl-1, c.area); n != 0 {
+			t.Errorf("%s: fired below min_clvl", c.name)
+		}
+		if n := fire(d, c.clvl, c.area+1); n != 0 {
+			t.Errorf("%s: fired outside the area", c.name)
+		}
+		if n := fire(d, c.clvl, c.area); n != 1 {
+			t.Errorf("%s: want 1 split, got %d", c.name, n)
+		}
+		if n := fire(d, c.clvl, c.area); n != 0 {
+			t.Errorf("%s: fired twice", c.name)
+		}
+		k2 := NewTracker(c.tb)
+		d[c.befor] = true
+		for _, sp := range k2.Poll(0, d, Counters{Clvl: c.clvl, Area: c.area}, false) {
+			if sp.ID == c.id {
+				t.Errorf("%s: Before quest done must not fire the state split", c.name)
+			}
+		}
+	}
+	for _, s := range []string{
+		`{"schema":"didle.splits/1","acts":[{"act":1,"splits":[{"id":"x","title":"X","quest":"q","when":{"after":"a"}}]}]}`,
+	} {
+		if _, err := Parse([]byte(s)); err == nil {
+			t.Errorf("accepted when without before: %s", s)
+		}
+	}
+}

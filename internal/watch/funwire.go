@@ -1084,7 +1084,7 @@ func (h *Hub) heroNow() HeroInfo {
 // TallySection is the return screen's tally section (replaces the placeholder). nil strip: it keeps the placeholder text.
 func TallySection(s *TallyStrip) ReturnSection {
 	return SectionFunc(func(*ReturnData) *SectionView {
-		v := &SectionView{ID: "tally", Title: "Tally", After: true, Off: true}
+		v := &SectionView{ID: "tally", Title: "Marks", After: true, Off: true}
 		if s == nil {
 			return v
 		}

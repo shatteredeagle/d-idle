@@ -171,6 +171,7 @@
     "start": "town",
     "level": 18,
     "gear_tier": "Paladin/T18",
+    "gate_profile": "andariel-town-gate",
     "kit_extra": [
      {
       "code": "hp1",
@@ -233,7 +234,7 @@
     "stop_on": "boss_killed",
     "stop_grace_s": 90
    },
-   "provenance": "CHEATED/IMPOSSIBLE-setup, SETUP-EQUIPPED (card officialtown): a fresh played-profile Paladin hero written to clvl 18 (level, maxima, Andariel chunk offered, waypoints, Rogue merc, fixed Paladin/T18 kit, purse at the tier's entry gold_max) before the run starts, all ledgered verbs; started in town, the board's Start tap runs the boss run. Zero writes after the start (no_writes assert). Label kit-solid Paladin/T18 (setup-equipped) only; never earned or uncheated.",
+   "provenance": "CHEATED/IMPOSSIBLE-setup, SETUP-GATE (gate_profile andariel-town-gate, label Verified from gate, user decision 2026-12-08; card officialtown): a fresh played-profile Paladin hero written to clvl 18 (level, maxima, Andariel chunk offered, waypoints, Rogue merc, fixed Paladin/T18 kit, purse at the tier's entry gold_max) before the run starts, all ledgered verbs; started in town, the board's Start tap runs the boss run. Zero writes after the start (no_writes assert). Label Verified from gate (kit-solid Paladin/T18 at the gate), never Verified or earned.",
    "notes": "From-town form of the certification row (the clone sets official-<class>-andariel are not in the lab corpus). Same setup as the boss-arena cell `bossarena plan -axis level -values 18 -gear auto -merc on -retreat on -from-town`, run through `d2scenario run -id <row> -seed N` from a clean tree at a commit on origin/main. Seeds are the fresh 4-digit set registered in data/seeds/heldout.d/officialtown.json before any run.",
    "assert": [
     {
@@ -283,6 +284,7 @@
     "start": "town",
     "level": 18,
     "gear_tier": "Sorceress/T18",
+    "gate_profile": "andariel-town-gate",
     "hero_profile": "played",
     "gold": 2900,
     "difficulty": "normal",
@@ -339,7 +341,7 @@
     "stop_on": "boss_killed",
     "stop_grace_s": 90
    },
-   "provenance": "CHEATED/IMPOSSIBLE-setup, SETUP-EQUIPPED (card officialtown): a fresh played-profile Sorceress hero written to clvl 18 (level, maxima, Andariel chunk offered, waypoints, Rogue merc, fixed Sorceress/T18 kit, purse at the tier's entry gold_max) before the run starts, all ledgered verbs; started in town, the board's Start tap runs the boss run. Zero writes after the start (no_writes assert). Label kit-solid Sorceress/T18 (setup-equipped) only; never earned or uncheated.",
+   "provenance": "CHEATED/IMPOSSIBLE-setup, SETUP-GATE (gate_profile andariel-town-gate, label Verified from gate, user decision 2026-12-08; card officialtown): a fresh played-profile Sorceress hero written to clvl 18 (level, maxima, Andariel chunk offered, waypoints, Rogue merc, fixed Sorceress/T18 kit, purse at the tier's entry gold_max) before the run starts, all ledgered verbs; started in town, the board's Start tap runs the boss run. Zero writes after the start (no_writes assert). Label Verified from gate (kit-solid Sorceress/T18 at the gate), never Verified or earned.",
    "notes": "From-town form of the certification row (the clone sets official-<class>-andariel are not in the lab corpus). Same setup as the boss-arena cell `bossarena plan -axis level -values 18 -gear auto -merc on -retreat on -from-town`, run through `d2scenario run -id <row> -seed N` from a clean tree at a commit on origin/main. Seeds are the fresh 4-digit set registered in data/seeds/heldout.d/officialtown.json before any run.",
    "assert": [
     {
@@ -392,6 +394,7 @@
     "start": "town",
     "level": 18,
     "gear_tier": "Necromancer/T18",
+    "gate_profile": "andariel-town-gate",
     "kit_extra": [
      {
       "code": "hp1",
@@ -454,7 +457,7 @@
     "stop_on": "boss_killed",
     "stop_grace_s": 90
    },
-   "provenance": "CHEATED/IMPOSSIBLE-setup, SETUP-EQUIPPED (card officialtown): a fresh played-profile Necromancer hero written to clvl 18 (level, maxima, Andariel chunk offered, waypoints, Rogue merc, fixed Necromancer/T18 kit, purse at the tier's entry gold_max) before the run starts, all ledgered verbs; started in town, the board's Start tap runs the boss run. Zero writes after the start (no_writes assert). Label kit-solid Necromancer/T18 (setup-equipped) only; never earned or uncheated.",
+   "provenance": "CHEATED/IMPOSSIBLE-setup, SETUP-GATE (gate_profile andariel-town-gate, label Verified from gate, user decision 2026-12-08; card officialtown): a fresh played-profile Necromancer hero written to clvl 18 (level, maxima, Andariel chunk offered, waypoints, Rogue merc, fixed Necromancer/T18 kit, purse at the tier's entry gold_max) before the run starts, all ledgered verbs; started in town, the board's Start tap runs the boss run. Zero writes after the start (no_writes assert). Label Verified from gate (kit-solid Necromancer/T18 at the gate), never Verified or earned.",
    "notes": "From-town form of the certification row (the clone sets official-<class>-andariel are not in the lab corpus). Same setup as the boss-arena cell `bossarena plan -axis level -values 18 -gear auto -merc on -retreat on -from-town`, run through `d2scenario run -id <row> -seed N` from a clean tree at a commit on origin/main. Seeds are the fresh 4-digit set registered in data/seeds/heldout.d/officialtown.json before any run. Necromancer form (card necrorerun): 10 matrix seeds (9760-9769; the run passes all 12 registered seeds 9760-9771 with --seeds), belt hp1,hp1,mp1,mp1 as the arena cell; the arena judge also counts the observer killtime line (card necrosolid), the official regex in official.go is unchanged.",
    "assert": [
     {
