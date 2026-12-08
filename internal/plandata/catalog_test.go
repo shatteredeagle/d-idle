@@ -38,7 +38,7 @@ func TestCatalogRejectsBadData(t *testing.T) {
 	}
 	good := func() string {
 		r := `{"stars":3,"source":"estimate","note":"n"}`
-		return `{"version":1,"thresholds":{},"builds":[{"id":"b","name":"B","class":"paladin","tables":["a"],"variants":[{"table":"a","label":"Leveling to level 30","why":"The first thirty levels."}],"defaultVariant":"a","identity":"i","summary":"s",
+		return `{"version":1,"thresholds":{},"skillWords":{"Zeal":{"role":"attack","words":"swinging fast"},"Might":{"role":"aura","words":"a red glow"}},"builds":[{"id":"b","name":"B","class":"paladin","tables":["a"],"variants":[{"table":"a","label":"Leveling to level 30","why":"The first thirty levels."}],"defaultVariant":"a","identity":"i","summary":"s",
 "pros":["a","b","c"],"cons":["a","b","c"],"thresholdsRef":"thresholds","ratings":{"leveling":` + r + `,"farmingItems":` + r +
 			`,"farmingXP":` + r + `,"bossing":` + r + `,"defense":` + r + `,"clearSpeed":` + r + `,"idle":` + r + `}}]}`
 	}
@@ -53,6 +53,9 @@ func TestCatalogRejectsBadData(t *testing.T) {
 		"empty note":       {`"note":"n"`, `"note":" "`, "empty"},
 		"two pros":         {`"pros":["a","b","c"]`, `"pros":["a","b"]`, "want 3"},
 		"missing rating":   {`,"idle":{"stars":3,"source":"estimate","note":"n"}`, ``, "seven"},
+		"bad skill role":   {`"role":"attack"`, `"role":"tank"`, "tank"},
+		"words name skill": {`"swinging fast"`, `"zeal and swinging"`, "name the skill"},
+		"bad group":        {`"identity":"i"`, `"group":"fans","identity":"i"`, "fans"},
 		"too long":         {`"identity":"i"`, `"identity":"` + strings.Repeat("x", 81) + `"`, "limit"},
 	} {
 		_, err := ParseCatalog([]byte(strings.Replace(good(), c.from, c.to, 1)), fsys)
