@@ -131,6 +131,7 @@
 | sorcgear | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`cmd/d2scenario/earnedrows_test.go` | - |
 | macsoakprog | proposed | - | `tools/macsoak.sh` | - |
 | labelpredict | proposed | - | `internal/scenario/predict.go`<br>`cmd/d2scenario/validate.go`<br>`cmd/d2scenario/validate_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/official.json` | - |
+| reachtest | proposed | - | `internal/reach`<br>`cmd/reachcheck` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
@@ -248,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 706317fa1 12-08 10:24 `Merge agent/reachtest: Merge branch 'main' into reachtest` (reachtest)
+- ea7e1a8f1 12-08 10:22 `Merge branch 'main' into reachtest` (-)
 - 6abcaf2ca 12-08 10:20 `Merge agent/labelpredict: labelpredict: predict best run label per scenario row, expect_label fails validate` (labelpredict)
 - d5c961a8b 12-08 09:50 `Merge agent/modeclass: Merge branch 'main' into modeclass` (modeclass)
 - 33783796a 12-08 09:48 `Merge branch 'main' into modeclass` (-)
@@ -256,6 +259,4 @@
 - 8c5d750c7 12-08 09:29 `Merge branch 'main' into modewire` (-)
 - ed264b252 12-08 09:24 `Merge agent/sorcgear: sorcgear: earned-rows test no longer needs the seed register (gate checkout has no .git)` (sorcgear)
 - f2bff1087 12-08 09:20 `Merge origin/main into modewire (modevars.md: keep wiring and bossmoderows)` (-)
-- 2a6c2b831 12-08 09:16 `Merge remote-tracking branch 'origin/main' into agent/sorcgear` (-)
-- d9275af74 12-08 09:04 `Merge agent/macsoakprog: Merge branch 'main' into macsoakprog` (macsoakprog)
 <!-- statusgen:end -->
