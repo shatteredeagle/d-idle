@@ -155,6 +155,7 @@
 | mercwire | proposed | - | `internal/town/mercplan_wire.go` | - |
 | ready-calibrate | deferred | - | `docs/probes/ready-calibrate.md` | - |
 | kolbotlane2 | in-progress | - | `docs/probes/kolbotlane2-2026-12.md`<br>`data/seeds/heldout.d/kolbotlane2.json` | - |
+| d2dbin | proposed | - | `tools/lib/d2dbin.sh`<br>`tools/lib/d2dbin-test.sh`<br>`tools/smoke-worker.sh`<br>`tools/sweeps/nightly.sh` | - |
 | beltrefill | proposed | - | `internal/bot/resource.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/runner.go`<br>`internal/bot/beltfill_test.go`<br>`internal/bot/beltrefill_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`cmd/d2bot/resource_test.go`<br>`internal/d2/classtraits.json`<br>`data/seeds/heldout.d/beltrefill.json`<br>`docs/probes/belt-refill-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md`<br>`backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md`<br>`cmd/d2bot/adapters.go`<br>`data/seeds/heldout.json`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/d2/classtraits.go`<br>`internal/d2/classtraits_test.go`<br>`internal/resource/policy_test.go`<br>`internal/resource/town.go`<br>`internal/resource/types.go`<br>`internal/town/chores.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go` | - |
 | palskills | in-progress | - | `internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/auraconds_test.go`<br>`internal/combat/aura.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro.go`<br>`internal/combat/upkeep.go`<br>`internal/combat/hammerspot.go`<br>`internal/combat/hammerspot_test.go`<br>`internal/combat/rotation.go`<br>`internal/combat/preset.go`<br>`internal/delivery/rotation.go`<br>`data/seeds/heldout.d/palskills.json`<br>`docs/probes/palskills-2026-12.md` | - |
 | stage2 | proposed | - | `internal/boss`<br>`internal/merc`<br>`internal/resource`<br>`internal/bot/townloop.go`<br>`internal/bot/townstall_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/loop.go`<br>`internal/combat/mercfield.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_merc.go`<br>`internal/env/tuning_resource.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/resource_test.go`<br>`data/darklaunch/merc.earlyHireLevel.json`<br>`data/seeds/heldout.d/stage2.json`<br>`docs/knobs.md` | - |
@@ -253,14 +254,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 659415f06 12-08 14:56 `Merge agent/d2dbin: Merge branch 'main' into d2dbin` (d2dbin)
+- 62fe0e4c8 12-08 14:55 `Merge agent/hardknobs: Merge branch 'main' into hardknobs` (hardknobs)
+- b8212a88f 12-08 14:51 `Merge branch 'main' into d2dbin` (-)
+- 3b107edfb 12-08 14:51 `Merge branch 'main' into hardknobs` (-)
+- 5f8919222 12-08 14:51 `Merge agent/earnedsave: Merge branch 'main' into earnedsave` (earnedsave)
+- 96a589324 12-08 14:47 `Merge branch 'main' into earnedsave` (-)
+- 201c91661 12-08 14:33 `Merge agent/denpair: Merge branch 'main' into denpair` (denpair)
+- 8b8df7053 12-08 14:28 `Merge branch 'main' into denpair` (-)
 - 8028c4efe 12-08 14:22 `Merge agent/hardgates: Merge branch 'main' into hardgates` (hardgates)
 - b363d7566 12-08 14:21 `Merge agent/forkrule: Merge branch 'main' into forkrule` (forkrule)
-- abf489052 12-08 14:18 `Merge branch 'main' into hardgates` (-)
-- 712961ef2 12-08 14:18 `Merge branch 'main' into forkrule` (-)
-- 9f67ff9c1 12-08 14:11 `Merge agent/dangerscore: Merge branch 'main' into dangerscore` (dangerscore)
-- e6acece63 12-08 14:07 `Merge branch 'main' into dangerscore` (-)
-- 8a0ec1317 12-08 14:00 `Merge agent/policyfix: Merge branch 'main' into policyfix` (policyfix)
-- c6573fee5 12-08 14:00 `Merge agent/hcarena: Merge branch 'main' into hcarena` (hcarena)
-- d79dd3c53 12-08 13:57 `Merge branch 'main' into policyfix` (-)
-- a73e566af 12-08 13:57 `Merge branch 'main' into hcarena` (-)
 <!-- statusgen:end -->

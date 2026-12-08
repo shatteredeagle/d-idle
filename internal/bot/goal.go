@@ -304,10 +304,7 @@ func (r *Runner) beltAndInv(s *d2.Snapshot) (healing int, fullPct int, known boo
 // denPotionEntry is the belt healing count the Den needs to be entered; denPotionStay is the count below which a hero
 // already inside leaves it (docs/denshuttle.md: drinking the second to last potion in the Den flipped the farm target to
 // Blood Moor mid fight, and every crossing of that mouth is a d2d arrival bounce).
-const (
-	denPotionEntry = 2
-	denPotionStay  = 1
-)
+// The counts are knobs campaign.denPotionEntry / denPotionStay (defaults 2 and 1).
 
 // denKitShort reports that the potion buffer rule keeps the hero out of the Den now. It has a gap between entering and
 // staying so one drink inside the Den does not turn the target around.
@@ -317,13 +314,10 @@ func (r *Runner) denKitShort(s *d2.Snapshot) bool {
 		return false
 	}
 	if s.Player.Area == areaDenOfEvil {
-		return healing < denPotionStay
+		return healing < r.e.Tune.Campaign.DenPotionStay
 	}
-	return healing < denPotionEntry
+	return healing < r.e.Tune.Campaign.DenPotionEntry
 }
-
-// denYieldGap is how many levels below its Den floor a character may be when the floor yields.
-const denYieldGap = 1
 
 // fullKitPotions is the healing potion count that counts as a full belt for the planner.
 const fullKitPotions = 4
@@ -1221,11 +1215,11 @@ func (r *Runner) target0(s *d2.Snapshot, c control) (int, bool) {
 			return st, ok
 		}
 		step, ok := pick()
-		if !ok && r.denGated(s) && p.Level >= r.denFloor(s)-denYieldGap && !cleared[areaDenOfEvil] && !r.banned(areaDenOfEvil) {
+		if !ok && r.denGated(s) && p.Level >= r.denFloor(s)-r.e.Tune.Campaign.DenYieldGap && !cleared[areaDenOfEvil] && !r.banned(areaDenOfEvil) {
 			// Blood Moor is cleared in this game and nothing else fits: waiting in town gains nothing, so the Den floor
 			// yields (the potion buffer rule above still holds). Only one level below the floor: a clvl 1 caster in the
 			// Den drinks 4 potions in 12 s (D2DPACE live); it waits for a fresh game instead.
-			if healing, _, known := r.beltAndInv(s); !known || healing >= 2 {
+			if healing, _, known := r.beltAndInv(s); !known || healing >= r.e.Tune.Campaign.DenWaiverPotions {
 				delete(ex, areaDenOfEvil)
 				r.e.Log.Info("den: floor waived, nothing else to level in", "level", p.Level)
 				step, ok = pick()
