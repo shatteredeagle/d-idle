@@ -234,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cfeb9a2d3 12-08 02:32 `Merge agent/macsmoke: Merge branch 'main' into macsmoke` (macsmoke)
+- 389fabb03 12-08 02:31 `Merge branch 'main' into macsmoke` (-)
 - edbe6eb67 12-08 02:29 `Merge agent/earned13: earned13: register seeds 2720-2727 and 2620-2627 for earned Andariel runs` (earned13)
 - b25adabf1 12-08 01:33 `Merge agent/uicheckwait: Merge branch 'main' into uicheckwait` (uicheckwait)
 - 764909a9a 12-08 01:31 `Merge branch 'main' into uicheckwait` (-)
@@ -242,6 +244,4 @@
 - 134d08609 12-08 01:17 `Merge agent/policycompact: Merge branch 'main' into TASK-17600` (policycompact)
 - 8eb2f6d5b 12-08 01:04 `Merge branch 'main' into TASK-17600` (-)
 - 26db9533f 12-08 00:55 `Merge agent/uitreeplan: Merge branch 'main' into uitreeplan` (uitreeplan)
-- ad4761bb3 12-08 00:55 `Merge agent/uifighting: Merge branch 'main' into uifighting` (uifighting)
-- d558f0c32 12-08 00:53 `Merge branch 'main' into uitreeplan` (-)
 <!-- statusgen:end -->
