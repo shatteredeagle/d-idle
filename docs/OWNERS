@@ -250,6 +250,7 @@ data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
 data/seeds/heldout.d/dangerscore.json  credit-runner  dangerscore
 data/seeds/heldout.d/earned17.json  credit-runner  phase2arms
+data/seeds/heldout.d/earnedpal2.json  credit-runner  earnedpal2
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/slgear.json  live-agent  slgear

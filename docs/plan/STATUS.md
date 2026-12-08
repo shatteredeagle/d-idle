@@ -172,6 +172,7 @@
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | phase2arms | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/earned17.json`<br>`docs/research/phase2-next-arms-2026-12-08.md` | - |
+| earnedpal2 | proposed | - | `data/seeds/heldout.d/earnedpal2.json` | - |
 | slgear | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -260,14 +261,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 37d0cf946 12-08 17:23 `Merge agent/earnedpal2: Merge branch 'main' into earnedpal2` (earnedpal2)
 - c54e1e582 12-08 17:23 `Merge agent/phase2arms: Merge branch 'main' into phase2arms` (phase2arms)
 - 9b5240a93 12-08 17:23 `Merge agent/taskids: Merge branch 'main' into taskids` (taskids)
 - a14c480d4 12-08 17:23 `Merge agent/dlapply: Merge branch 'main' into dlapply` (dlapply)
+- 9ecb5646d 12-08 17:17 `Merge branch 'main' into earnedpal2` (-)
 - ed9fa9521 12-08 17:17 `Merge branch 'main' into phase2arms` (-)
 - 0c9529cce 12-08 17:17 `Merge branch 'main' into taskids` (-)
 - 16e2ebb33 12-08 17:17 `Merge branch 'main' into dlapply` (-)
 - 38ab4eb5f 12-08 17:17 `Merge agent/relstable: Merge branch 'main' into relstable` (relstable)
 - 35a03ea72 12-08 17:15 `Merge branch 'main' into relstable` (-)
-- 1fd1b66e9 12-08 17:04 `Merge agent/planrespecgold: Merge branch 'main' into planrespecgold` (planrespecgold)
-- 53a0f4ab1 12-08 17:01 `Merge branch 'main' into planrespecgold` (-)
 <!-- statusgen:end -->
