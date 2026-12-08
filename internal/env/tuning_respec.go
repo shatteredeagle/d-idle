@@ -17,6 +17,9 @@ type RespecTuning struct {
 	// Driver 1: the free Akara respec chore runs on the d2d backend (the real Akara dialog; the fork verb as the typed fallback).
 	// 0 (default): the chore is not wired and nothing is ever clicked (card respecdriver, irreversible hero effect).
 	Driver int
+	// PlanSwitch 1: the Plan page may change plan by a respec of the player's order (free Akara token first, else gold).
+	// 0 (default): the page and POST /api/respec refuse and today's behaviour stays (card planrespecgo).
+	PlanSwitch int
 }
 
 func DefaultRespecTuning() RespecTuning {
@@ -31,6 +34,8 @@ func respecKnobs() []Knob {
 	return []Knob{
 		{Key: "respec.driver", Label: "Free Akara respec driver", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "[dark-launch] 1: the free Akara respec (docs/design/respec-2026-11-30.md, docs/respec-driver.md) runs on the d2d backend for a hero with a locked build whose plan data has an enabled respec row: it walks to Akara, picks Reset Stat/Skill Points, confirms Yes, reads the points back, and re-spends toward the target table; the fork verb `debug respec` is only the typed fallback. Irreversible (one token per difficulty). 0 (default): the chore is not wired and nothing is clicked. Card respecdriver, ledger row data/darklaunch/respec.driver.json."},
+		{Key: "respec.planSwitch", Label: "Plan page respec", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 1: the Plan page can change plan by a respec the player orders (POST /api/respec): the open free Akara respec of the difficulty is spent first, else a paid gold respec from the stash. Irreversible (a token or gold). 0 (default): the button stays closed and a locked plan only changes as today. Card planrespecgo, ledger row data/darklaunch/respec.planSwitch.json."},
 		k("baseGold", "Respec base price", "gold", "Fixed part of the price of a respec (all skill and stat points refunded). price = clamp(minGold, maxGold, baseGold + perLevel x level) x (1 + perRespecPct/100 x paid respecs).", 500, 1000000),
 		k("perLevel", "Respec price per level", "gold", "Gold added per character level before the escalation.", 250, 100000),
 		k("perRespecPct", "Respec escalation", "%", "Percent added to the price for every respec this hero already paid for.", 50, 1000),

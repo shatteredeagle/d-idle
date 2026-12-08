@@ -101,7 +101,7 @@
   function planReason(road) {
     if (!bview) return '';
     if (!bview.autoAlloc) return 'Plan choice is switched off for this hero, so you can read the plans but not pick one.';
-    if (road && road.status && road.gold && road.gold.button !== 'none') return road.gold.text;
+    if (road && road.status && road.gold && road.gold.button !== 'none' && road.gold.button !== 'ready') return road.gold.text;
     return '';
   }
   function renderPlans(road) {
@@ -145,8 +145,23 @@
       var exp = function (n) { return (det.variants || []).some(function (v) { return v.name === n && v.tier === 'experimental'; }); };
       var o = { opener: btn, onCancel: function () { modal = null; }, onConfirm: function (name) { modal = null; pickPlan(name, exp(name)); } };
       if (p.buildId) { o.pick = p.id; o.title = 'Choose ' + p.name + '?'; }
+      var sw = locked() && bview.respec && bview.respec.switch;
+      if (sw && sw.legal) { // a plan is chosen already: the switch is a respec, and the sheet says exactly what it spends
+        o.lines = [sw.sentence + ' Every skill and stat point is refunded, then spent again on the new plan.'];
+        o.confirmText = 'Switch plan'; o.title = 'Switch to ' + det.name + '?';
+        o.onConfirm = function (name) { modal = null; switchPlan(name, sw.spend); };
+      }
       modal = BC.chooseSheet(document, det, bview && bview.respec ? bview.respec.price : undefined, o);
     }).catch(function () { say('Could not read the plan details. Try again.'); });
+  }
+  function locked() { return !!(bview && bview.state && bview.state.locked); }
+  // The respec order: the page names what it showed (spend), so a token spent meanwhile is told, never turned into gold.
+  function switchPlan(name, spend) {
+    post('/api/respec', { build: name, confirm: true, spend: spend }).then(function (j) {
+      say(j.ok ? 'The respec is ordered. It runs in town, then the points are spent on the new plan.' : (j.reason || j.error || ('error ' + j.status)));
+      lastKey = ''; load();
+      var h = $('t-plans'); if (h) h.focus();
+    }).catch(function () { say('d.idle did not answer. Reload the page and try again.'); });
   }
   function pickPlan(name, confirmed) {
     post('/api/hero/build', { build: name, confirm: confirmed }).then(function (j) {

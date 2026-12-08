@@ -39,6 +39,17 @@ const BuildRoute = "/api/hero/build"
 // rev; no locked build is a 409 "no_build". The state is hero data (<hero>.points.json), not a knob.
 const AutoSpendRoute = "/api/hero/build/autospend"
 
+// RespecRoute is the player's plan switch by respec (card planrespecgo): POST {"build": name, "confirm": bool, "spend": "free"|"gold"}
+// on the answer listener. The free Akara respec is spent when it is still open, else a paid one; "spend" is what the page showed
+// (GET /api/hero/build respec.switch.spend) and a different answer is a 409 "changed" with the new sentence. Every refusal is a
+// 409 "not_now" with one plain reason; the knob respec.planSwitch (default 0) answers 409 "off".
+const RespecRoute = "/api/respec"
+
+// SwitchDesk is the optional part of the points desk the respec route needs; a desk without it answers 501.
+type SwitchDesk interface {
+	SwitchPlan(name string, confirm bool, expect string) points.Reply
+}
+
 // BuildDesk is the part of the points desk the build routes need; a desk without it answers 501.
 type BuildDesk interface {
 	BuildView() points.BuildView
@@ -288,6 +299,41 @@ func (a *PointsAPI) AutoSpendPostHandler(o AnswerOptions) http.Handler {
 		}
 		d.Record(points.Event{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent()), Action: "autospend",
 			Target: map[bool]string{true: "on", false: "off"}[*b.On], OK: rep.OK, Status: code, Code: rep.Code, Reason: rep.Reason})
+		writeJSON(w, code, rep)
+	})
+}
+
+type respecBody struct {
+	Build   string `json:"build"`
+	Confirm bool   `json:"confirm"`
+	Spend   string `json:"spend"`
+}
+
+// RespecPostHandler serves POST /api/respec behind the same gate as the build POST. Audited like it.
+func (a *PointsAPI) RespecPostHandler(o AnswerOptions) http.Handler {
+	return http.HandlerFunc(func(w0 http.ResponseWriter, r *http.Request) {
+		w := &statusWriter{ResponseWriter: w0, code: http.StatusOK}
+		var b respecBody
+		if !policyGate(o, w, r, &b) {
+			return
+		}
+		d := a.desk()
+		sd, _ := d.(SwitchDesk)
+		if sd == nil {
+			writeJSON(w, http.StatusNotImplemented, policyReply{Code: "off", Error: "changing plan by a respec is not available"})
+			return
+		}
+		if strings.TrimSpace(b.Build) == "" || (b.Spend != "" && b.Spend != points.SpendFree && b.Spend != points.SpendGold) {
+			writeJSON(w, http.StatusBadRequest, policyReply{Code: "body", Error: `send {"build": "<name>", "confirm": true, "spend": "free" or "gold"}`})
+			return
+		}
+		rep := sd.SwitchPlan(b.Build, b.Confirm, b.Spend)
+		code := rep.Status
+		if code == 0 {
+			code = http.StatusOK
+		}
+		d.Record(points.Event{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent()), Action: "respec",
+			Target: safeID(b.Build), Confirm: b.Confirm, OK: rep.OK, Status: code, Code: rep.Code, Reason: rep.Reason})
 		writeJSON(w, code, rep)
 	})
 }

@@ -27,6 +27,9 @@ type Reply struct {
 	Left int `json:"left,omitempty"`
 	// Rev is the settings revision after an Auto-spend toggle (and the current one on a "conflict").
 	Rev int `json:"rev,omitempty"`
+	// Spend and Price say what a plan switch spends ("free" or "gold", with the gold price): see switch.go.
+	Spend string `json:"spend,omitempty"`
+	Price int    `json:"price,omitempty"`
 }
 
 // Config wires a Desk to the bot. Every function may be nil: the desk then refuses with a reason instead of guessing.
@@ -71,6 +74,7 @@ type Desk struct {
 	store *Store
 	audit *Audit
 	auto  autoState
+	sw    *SwitchHooks // plan switch by respec (switch.go); nil = closed
 }
 
 // NewDesk builds the desk. It reads no game state until asked.
