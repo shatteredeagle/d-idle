@@ -268,11 +268,11 @@ var (
 // respecDriverOn reads the dark knob respec.driver (default 0).
 func respecDriverOn(e *env.Env) bool { return e != nil && e.Tune != nil && e.Tune.Respec.Driver == 1 }
 
-// wireRespecD2D installs the chore for the d2d backend. Inert unless the knob respec.driver is 1 and the hero has a locked build
+// wireRespecD2D installs the chore for the d2d backend. Inert unless the knob respec.planSwitch is 1 (the player's switch only) or respec.driver is 1 and the hero has a locked build
 // with an enabled respec row (buildRespecDeps). The verb is built only when the fork answers `caps` with hero.respec; the dialog
 // path needs nothing from the flags. PreferVerb comes from D2BOT_RESPEC_VERB=1 (lab and tests).
 func wireRespecD2D(r *bot.Runner, d *points.Desk, e *env.Env, c *d2dctl.Client, db *data.DB, rebind func(context.Context) error, hero func() string) {
-	if r == nil || d == nil || e == nil || c == nil || db == nil || !respecDriverOn(e) {
+	if r == nil || d == nil || e == nil || c == nil || db == nil || !(respecDriverOn(e) || planSwitchOn(e)) {
 		return
 	}
 	rd, ok := e.Read.(*d2denv.Reader)
@@ -287,9 +287,12 @@ func wireRespecD2D(r *bot.Runner, d *points.Desk, e *env.Env, c *d2dctl.Client, 
 	}
 	token := respecTokenFunc(func() (*d2.PlayerProgress, error) { return prog(context.Background()) }, nil)
 	load := func(n string) (*leveler.Build, error) { return leveler.LoadBuild(n, "") }
-	deps := buildRespecDeps(d.Store(), load, token, ak)
+	deps := buildRespecDepsFor(d.Store(), load, token, ak, planSwitchOn(e), respecDriverOn(e))
 	if deps == nil {
 		return
+	}
+	if planSwitchOn(e) { // the page's plan switch: the desk decides, this chore runs the order
+		d.SetSwitch(planSwitchHooks(token, measuredRun))
 	}
 	deps.Verb = ak
 	deps.PreferVerb = os.Getenv("D2BOT_RESPEC_VERB") == "1" && ak.Verb != nil

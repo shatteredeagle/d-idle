@@ -34,25 +34,26 @@ const (
 
 // Status is the JSON of `didle status --json` (schema 1). Fields never carry the dashboard token.
 type Status struct {
-	Schema          int       `json:"schema"`
-	Level           string    `json:"level"`
-	Running         bool      `json:"running"`
-	Summary         string    `json:"summary"`
-	PID             int       `json:"pid,omitempty"`
-	Version         string    `json:"version,omitempty"`
-	Dashboard       string    `json:"dashboard,omitempty"`
-	Ports           *Ports    `json:"ports,omitempty"`
-	Started         string    `json:"started,omitempty"`
-	UptimeSec       int64     `json:"uptime_sec,omitempty"`
-	HeartbeatAgeSec *int64    `json:"heartbeat_age_sec,omitempty"` // nil: a schema 1 launcher has no heartbeat
-	Game            string    `json:"game,omitempty"`
-	Hero            string    `json:"hero,omitempty"`
-	Attention       int       `json:"attention,omitempty"`
-	Reason          string    `json:"reason,omitempty"`
-	LastExit        *lastExit `json:"last_exit,omitempty"`
-	LogDir          string    `json:"log_dir,omitempty"`
-	StateSchema     int       `json:"state_schema,omitempty"`
-	Orphans         []Orphan  `json:"orphans,omitempty"` // processes of this data folder that run without a launcher
+	Schema          int             `json:"schema"`
+	Level           string          `json:"level"`
+	Running         bool            `json:"running"`
+	Summary         string          `json:"summary"`
+	PID             int             `json:"pid,omitempty"`
+	Version         string          `json:"version,omitempty"`
+	Dashboard       string          `json:"dashboard,omitempty"`
+	Ports           *Ports          `json:"ports,omitempty"`
+	Started         string          `json:"started,omitempty"`
+	UptimeSec       int64           `json:"uptime_sec,omitempty"`
+	HeartbeatAgeSec *int64          `json:"heartbeat_age_sec,omitempty"` // nil: a schema 1 launcher has no heartbeat
+	Game            string          `json:"game,omitempty"`
+	Hero            string          `json:"hero,omitempty"`
+	Attention       int             `json:"attention,omitempty"`
+	AttentionItems  []AttentionItem `json:"attention_items,omitempty"` // what each one is, with a hint (state_schema 2, additive)
+	Reason          string          `json:"reason,omitempty"`
+	LastExit        *lastExit       `json:"last_exit,omitempty"`
+	LogDir          string          `json:"log_dir,omitempty"`
+	StateSchema     int             `json:"state_schema,omitempty"`
+	Orphans         []Orphan        `json:"orphans,omitempty"` // processes of this data folder that run without a launcher
 	code            int
 }
 
@@ -77,7 +78,7 @@ func classify(now time.Time, st *stateDoc, le *lastExit, alive func(int) bool) S
 		return s.finish(lvStopped, exitStopped, "not running")
 	}
 	s.PID, s.Version, s.Dashboard, s.Started, s.Game = st.PID, st.Version, st.Dashboard, st.Started, st.Game
-	s.Hero, s.Attention, s.StateSchema = st.Hero, st.Attention, st.Schema
+	s.Hero, s.Attention, s.AttentionItems, s.StateSchema = st.Hero, st.Attention, st.AttentionItems, st.Schema
 	p := st.Ports
 	s.Ports = &p
 	if !alive(st.PID) {
@@ -108,6 +109,15 @@ func classify(now time.Time, st *stateDoc, le *lastExit, alive func(int) bool) S
 	case st.State == stStarting:
 		return s.finish(lvStarting, exitStarting, "starting")
 	case st.Attention > 0 || st.Hero == "death":
+		switch {
+		case len(st.AttentionItems) > 0:
+			s.Reason = st.AttentionItems[0].Text
+			if len(st.AttentionItems) > 1 {
+				s.Reason += fmt.Sprintf(" (and %d more)", len(st.AttentionItems)-1)
+			}
+		case st.Hero == "death":
+			s.Reason = "the hero died; the bot is recovering it"
+		}
 		return s.finish(lvAttention, exitOK, "running, needs your attention")
 	case st.Update == "ready":
 		return s.finish(lvUpdateReady, exitOK, "running, an update is ready")
@@ -177,6 +187,17 @@ func (s Status) Human() string {
 	b.WriteString("\n")
 	if s.Dashboard != "" && s.Running {
 		fmt.Fprintf(&b, "dashboard: %s (run didle --open for the login link)\n", s.Dashboard)
+	}
+	if s.Level == lvAttention {
+		for _, it := range s.AttentionItems {
+			fmt.Fprintf(&b, "needs you: %s\n", it.Text)
+			if it.Hint != "" {
+				fmt.Fprintf(&b, "  hint: %s\n", it.Hint)
+			}
+		}
+		if len(s.AttentionItems) == 0 && s.Reason != "" {
+			fmt.Fprintf(&b, "needs you: %s\n", s.Reason)
+		}
 	}
 	if s.Level == lvCrashed && s.LastExit != nil && s.LastExit.Time != "" {
 		fmt.Fprintf(&b, "last exit: %s, code %d\n", s.LastExit.Time, s.LastExit.Code)

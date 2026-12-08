@@ -84,6 +84,8 @@ type respecRig struct {
 	ak    *fakeAkara
 	store *points.Store
 	asks  []string
+	// src and target name the plan switch of respecswitch_test.go.
+	src, target string
 }
 
 // newRespecRig wires the chore for a hero of class cls on build src (a locked build, Auto-spend on).

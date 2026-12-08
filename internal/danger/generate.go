@@ -46,7 +46,7 @@ func build(db *data.DB, p Params, ov *Overrides, bossRaw []byte) (*Table, error)
 	if len(t.Zones) == 0 {
 		return nil, errors.New("danger: no area has spawns in the level table")
 	}
-	bs, err := buildBosses(db, byKey, bossRaw)
+	bs, err := buildBosses(db, byKey, bossRaw, p)
 	if err != nil {
 		return nil, err
 	}
@@ -81,8 +81,16 @@ func pct(v int, s *data.MonLevel, pick func(*data.MonLevel) [3]int, d int, noRat
 }
 
 // stats returns life, defence, to-hit and mean attack damage of a monster at difficulty d on monster level mlvl.
-func stats(db *data.DB, m *data.Monster, mlvl, d int) (life, def, th, dmg float64) {
+//
+// The elemental on-hit term is a percent of the monlvl DM row like the physical columns (clawviper3: A1 51 to 92,
+// El1 fire 50 to 91; sandraider3: S1 80 to 100, fire 100 to 130; same scale, so not points). With p.ElemDMPct false it
+// is added as points, the shipped table. A missing monlvl row is an error then, never a flat guess.
+func stats(db *data.DB, m *data.Monster, mlvl, d int, p Params) (life, def, th, dmg float64, err error) {
 	s := scaleRow(db, mlvl)
+	if p.ElemDMPct && s == nil && !m.NoRatio {
+		return 0, 0, 0, 0, fmt.Errorf("danger: monster %q at %s: no monlvl row for monster level %d (%d rows), cannot scale the elemental damage",
+			m.Key, DiffNames[d], mlvl, len(db.MonLevels))
+	}
 	hp := func(s *data.MonLevel) [3]int { return s.HP }
 	life = pct((m.HPMin[d]+m.HPMax[d])/2, s, hp, d, m.NoRatio)
 	def = pct(m.AC[d], s, func(s *data.MonLevel) [3]int { return s.AC }, d, m.NoRatio)
@@ -99,15 +107,19 @@ func stats(db *data.DB, m *data.Monster, mlvl, d int) (life, def, th, dmg float6
 	add(m.A2Min[d], m.A2Max[d], m.A2TH[d])
 	add(m.S1Min[d], m.S1Max[d], m.S1TH[d])
 	if n == 0 {
-		return life, def, 0, 0
+		return life, def, 0, 0, nil
 	}
 	dmg = sum / n
 	for _, e := range m.Elem { // elemental on-hit damage rides on the attack at its percent chance
 		if e.Pct > 0 && e.Max > 0 {
-			dmg += float64(e.Pct) / 100 * float64(e.Min+e.Max) / 2
+			mean := float64(e.Min+e.Max) / 2
+			if p.ElemDMPct {
+				mean = pct(e.Min+e.Max, s, func(s *data.MonLevel) [3]int { return s.DM }, d, m.NoRatio) / 2
+			}
+			dmg += float64(e.Pct) / 100 * mean
 		}
 	}
-	return life, def, thSum / n, dmg
+	return life, def, thSum / n, dmg, nil
 }
 
 func hitChance(th, def float64, mlvl, clvl int) float64 {
@@ -164,7 +176,10 @@ func buildZone(db *data.DB, byKey map[string]*data.Monster, l *data.Level, pool 
 	period := p.AttackFrames / p.FPS
 	var meleeShare, rangedShare, groupMean, xpMean float64
 	for i, m := range mons {
-		life, def, th, dmg := stats(db, m, mlvl, d)
+		life, def, th, dmg, err := stats(db, m, mlvl, d, p)
+		if err != nil {
+			return nil, err
+		}
 		hc := hitChance(th, float64(p.RefDefense), mlvl, mlvl)
 		mon := Monster{Key: m.Key, Share: weights[i] / wsum, Life: int(life), Def: int(def), ToHit: int(th), Dmg: round2(dmg),
 			Dps: round2(dmg * hc / period), Reach: "melee", Speed: m.Run, Group: [2]int{m.MinGrp, m.MaxGrp}, Hazards: hazardsOf(m, d, p)}
