@@ -10,6 +10,8 @@ type CampaignTuning struct {
 	DenPotionEntry    int // belt healing potions the Den needs to be entered (below it the planner drops the Den in Normal); 2 = the old constant
 	DenPotionStay     int // belt healing potions below which a hero inside the Den leaves it; 1 = the old constant
 	DenWaiverPotions  int // belt healing potions the Den floor waiver needs (the floor yields when nothing else fits); 2 = the old literal
+	WorthFloor        int // levels below the hero a farm area's leave level may be when better areas are only excluded; 0 = rule off; 4 = the old constant (bot.worthFloor)
+	EarlyGap          int // levels below its entry level a step is refused as the first-eligible fallback while a cleared step covers the level; 2 = the old constant (bot.earlyGap)
 	DenYieldGap       int // levels below its Den floor a hero may be when the floor yields; 1 = the old constant
 	ImbueNeedsMerc    int // 1: the Imbue quest also needs a living merc (the Barracks walk is the Soaky death road)
 	// Guided journey (docs/campaign.md): the veto window of a floor question, the level-step time before the hero offers
@@ -45,7 +47,7 @@ type RouteTuning struct {
 
 func DefaultCampaignTuning() CampaignTuning {
 	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3, DenNoKitMinLevel: 5,
-		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1,
+		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1, WorthFloor: 4, EarlyGap: 2,
 		JourneyAskWaitMin: 10, JourneyFarmBudgetMin: 30}
 }
 func DefaultRouteTuning() RouteTuning {
@@ -77,6 +79,10 @@ func routeKnobs() []Knob {
 			Desc: "When the Den floor yields because nothing else fits (cleared Blood Moor), the hero still needs this many belt healing potions (an unreadable belt counts as enough). H04, the old literal 2."},
 		{Key: "campaign.denYieldGap", Label: "Den: levels the floor may yield", Unit: "levels", Default: 1, Min: 0, Max: 4, HigherIsBetter: true, NoHandicap: true,
 			Desc: "The Den floor may yield for a hero at most this many levels below it (see campaign.denWaiverPotions). 0 = only at the floor. H04; the old constant 1. A clvl 1 caster in the Den drank 4 potions in 12 s (D2DPACE live, S)."},
+		{Key: "campaign.worthFloor", Label: "Farm area: levels below the hero", Unit: "levels", Default: 4, Min: 0, Max: 12, HigherIsBetter: true, NoHandicap: true,
+			Desc: "A farm area whose leave level is more than this many levels below the hero is not picked when better areas are only excluded (cleared, unreachable): the experience penalty makes it worthless, so the bot starts a fresh game instead. 0 = rule off. H11 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: none: SoloLeveling B16 has no level floor on areas and SoloPlay only has upper XP windows (priorart-sololeveling-gates-2026-12-08.md, priorart-soloplay-gates-2026-12-08.md, S); the old constant 4."},
+		{Key: "campaign.earlyGap", Label: "Farm area: levels below entry", Unit: "levels", Default: 2, Min: 1, Max: 8, HigherIsBetter: true, NoHandicap: true,
+			Desc: "A step whose entry level is this many levels or more above the hero is refused as the first-eligible fallback while a cleared step still covers the level (the hero waits or starts a fresh game); a step with its own early_gap in the plan data keeps it. H11. Prior art: none: SoloLeveling and SoloPlay do not gate this (same two rows); the old constant 2."},
 		{Key: "campaign.journeyAskWaitMin", Label: "Journey: question veto window", Unit: "minutes", Default: 10, Min: 0, Max: 240, NoHandicap: true,
 			Desc: "RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). Guided journey (docs/campaign.md): a 'go to the next chapter at the floor?' question with no answer counts as yes after this many minutes; 0 = never by default (the hero keeps farming until answered). U: judgment."},
 		{Key: "campaign.journeyFarmBudgetMin", Label: "Journey: level step before the floor offer", Unit: "minutes", Default: 30, Min: 0, Max: 600, NoHandicap: true,
