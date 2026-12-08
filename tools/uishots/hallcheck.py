@@ -8,6 +8,9 @@ fully readable: each card lies inside the viewport width, none of its texts is c
 column words (Kills, Deaths, Time in game, Real time, Best find, How it ended) are present with a value. With OUT_DIR it writes one PNG per
 width. Exit 1 when a check fails."""
 import sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -23,13 +26,13 @@ JS = """()=>{
  return {hdrs:document.querySelectorAll('.d-hdr').length,h1:[...document.querySelectorAll('h1')].filter(vis).length,small,cards,
   q:document.body.innerText.includes('?'),hscroll:document.documentElement.scrollWidth>innerWidth+1,w:innerWidth}}"""
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, hgt in ((390, 844), (1280, 800)):
         ctx = b.new_context(viewport={"width": w, "height": hgt})
         pg = ctx.new_page()
-        pg.goto(base + "watch/hall?theme=dark", wait_until="load")
-        pg.wait_for_timeout(1500)
+        uiwait.go(pg, base + "watch/hall?theme=dark")
         r = pg.evaluate(JS)
         errs = []
         if r["hdrs"] != 1: errs.append(f"{r['hdrs']} headers")

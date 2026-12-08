@@ -7,6 +7,9 @@ BASE_URL is a running `uishots serve` (loopback fixtures only). At 390 and 1280 
 no sideways scroll and no control under 44 px (the zone map's node rows, a graph that is another card's, are only counted).
 With OUT_DIR it writes one PNG per width. Exit 1 when a check fails."""
 import re, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -22,12 +25,12 @@ JS = """()=>{
   why:[...document.querySelectorAll('[data-panel="counters"] .c-why dd')].filter(vis).length,small,
   hscroll:document.documentElement.scrollWidth>innerWidth+1}}"""
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, hgt in ((390, 844), (1280, 800)):
         pg = b.new_context(viewport={"width": w, "height": hgt}).new_page()
-        pg.goto(base + "watch?first=0&theme=dark", wait_until="load")
-        pg.wait_for_timeout(2000)
+        uiwait.go(pg, base + "watch?first=0&theme=dark")
         r = pg.evaluate(JS)
         errs = []
         m = QUESTION.search(r["text"])

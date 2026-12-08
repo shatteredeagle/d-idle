@@ -10,6 +10,9 @@ no taller than MAX_H.
 MAX_H: the height leaves out the lock lines the fixture adds (a real hero has few or none); the brief measured about 1,240 px, this fixture 1,320 px at 390 px (eight cards, the locked buttons still in); card uipolicyplan added the plan band and the Open plan row (about 230 px at 390 px, 1,547 px measured), so the bound is 1,600 px (about 3 percent spare), where it was 1,400 px (6 percent over 1,320 px); the bound still fails when a row, a preview or a card is added without anyone noticing. Raise it only with a reason.
 With OUT_DIR it writes one full-page PNG per width. Exit 1 when a check fails."""
 import re, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -36,12 +39,12 @@ JS = """()=>{
   labels:[...document.querySelectorAll('[aria-label],[title],[placeholder]')].map(e=>(e.getAttribute('aria-label')||'')+' '+(e.getAttribute('title')||'')+' '+(e.getAttribute('placeholder')||'')).join(' '),
   height:document.documentElement.scrollHeight-[...main.querySelectorAll('p.lock')].reduce((a,e)=>a+e.getBoundingClientRect().height+16,0),hscroll:document.documentElement.scrollWidth>innerWidth+1}}"""
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, hgt in ((390, 844), (1280, 800)):
         pg = b.new_page(viewport={"width": w, "height": hgt})
-        pg.goto(base + "watch/policy?theme=dark", wait_until="load")
-        pg.wait_for_timeout(1500)
+        uiwait.go(pg, base + "watch/policy?theme=dark")
         r = pg.evaluate(JS)
         build = (r["name"].split() or ["?"])[0].lower()
         errs = []

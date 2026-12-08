@@ -6,6 +6,9 @@ BASE_URL is a running `uishots serve` (loopback fixtures only). For each fixture
 one shared header (.d-hdr), no sideways scrolling, no visible control under 44x44 px, no question text, and none of the jargon in
 DENY on the page. With OUT_DIR it writes one PNG per state and width. Exit 1 when a check fails."""
 import json, re, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -18,13 +21,13 @@ JS = """()=>{const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(
  return {small,hs:document.documentElement.scrollWidth>innerWidth+1,hdrs:document.querySelectorAll('.d-hdr').length,text:t,
   labels:[...document.querySelectorAll('[aria-label],[title],[placeholder]')].map(e=>(e.getAttribute('aria-label')||'')+' '+(e.getAttribute('title')||'')+' '+(e.getAttribute('placeholder')||'')).join(' ')}}"""
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, h in ((390, 844), (1280, 800)):
         for st in STATES:
             pg = b.new_page(viewport={"width": w, "height": h})
-            pg.goto(base + f"watch/vault?theme=dark&vault={st}", wait_until="load")
-            pg.wait_for_timeout(1500)
+            uiwait.go(pg, base + f"watch/vault?theme=dark&vault={st}")
             r = pg.evaluate(JS)
             errs = []
             if r["hdrs"] != 1: errs.append(f"{r['hdrs']} headers")

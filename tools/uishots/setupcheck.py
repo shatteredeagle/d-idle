@@ -14,6 +14,9 @@ every card shows three "You will see" lines and a name that is not repeated or p
 arrow keys move the pick and back, and no developer word, question or "Not measured" line is on the page.
 With OUT_DIR it writes one PNG per step, class and width. Exit 1 when a check fails."""
 import json, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -51,13 +54,14 @@ def tab_to(pg, key, limit=40):
         pg.keyboard.press("Tab")
     return False
 
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for cls in ("sorceress", "paladin"):
         for w, hgt in ((390, 844), (1280, 800)):
             ctx = b.new_context(viewport={"width": w, "height": hgt})
             pg = ctx.new_page()
-            pg.goto(base + "watch/characters?theme=dark&chars=empty", wait_until="load")
+            uiwait.go(pg, base + "watch/characters?theme=dark&chars=empty")
             pg.wait_for_selector("#cs-setup:not([hidden])", timeout=8000)
             for i in range(5):
                 pg.wait_for_timeout(400)
