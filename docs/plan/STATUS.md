@@ -164,6 +164,7 @@
 | beltrefill | proposed | - | `internal/bot/resource.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/runner.go`<br>`internal/bot/beltfill_test.go`<br>`internal/bot/beltrefill_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`cmd/d2bot/resource_test.go`<br>`internal/d2/classtraits.json`<br>`data/seeds/heldout.d/beltrefill.json`<br>`docs/probes/belt-refill-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md`<br>`backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md`<br>`cmd/d2bot/adapters.go`<br>`data/seeds/heldout.json`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/d2/classtraits.go`<br>`internal/d2/classtraits_test.go`<br>`internal/resource/policy_test.go`<br>`internal/resource/town.go`<br>`internal/resource/types.go`<br>`internal/town/chores.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go` | - |
 | palskills | in-progress | - | `internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/auraconds_test.go`<br>`internal/combat/aura.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro.go`<br>`internal/combat/upkeep.go`<br>`internal/combat/hammerspot.go`<br>`internal/combat/hammerspot_test.go`<br>`internal/combat/rotation.go`<br>`internal/combat/preset.go`<br>`internal/delivery/rotation.go`<br>`data/seeds/heldout.d/palskills.json`<br>`docs/probes/palskills-2026-12.md` | - |
 | stage2 | proposed | - | `internal/boss`<br>`internal/merc`<br>`internal/resource`<br>`internal/bot/townloop.go`<br>`internal/bot/townstall_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/runner.go`<br>`internal/bot/loop.go`<br>`internal/combat/mercfield.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_bot.go`<br>`internal/env/tuning_merc.go`<br>`internal/env/tuning_resource.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/resource_test.go`<br>`data/darklaunch/merc.earlyHireLevel.json`<br>`data/seeds/heldout.d/stage2.json`<br>`docs/knobs.md` | - |
+| knobwf | proposed | - | `internal/bot/goal.go`<br>`internal/bot/plan.go`<br>`internal/bot/gatefloor_test.go`<br>`internal/env/tuning_route.go` | - |
 | wiredeliv | proposed | - | `internal/input/evasive.go`<br>`internal/nav/walk.go`<br>`internal/nav/teleport.go`<br>`internal/nav/evasive_test.go`<br>`internal/combat/evademask.go`<br>`internal/combat/evademask_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/escapecc_test.go`<br>`internal/bot/shrine.go`<br>`internal/bot/shrinerules.json`<br>`internal/bot/shrinestep.go`<br>`internal/bot/shrinestep_test.go`<br>`internal/bot/fieldstall.go`<br>`internal/bot/fieldstall_test.go`<br>`internal/bot/fieldstallrungs.json`<br>`internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`data/seeds/heldout.d/wiring.json`<br>`docs/probes/wiring-2026-12.md` | - |
 | sessions | proposed | - | `docs/session-record.md` | - |
 | levelfresh | proposed | - | `cmd/d2scenario/clvlstop.go`<br>`cmd/d2scenario/clvlstop_test.go`<br>`cmd/d2scenario/official.go`<br>`cmd/d2scenario/run.go`<br>`internal/scenario/official.go`<br>`internal/scenario/result.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/levelfresh.sh`<br>`docs/probes/levelfresh-2026-12-05.md` | - |
@@ -264,14 +265,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 630fcea48 12-08 18:16 `Merge agent/knobwf: Merge branch 'main' into knobwf` (knobwf)
+- cb1896755 12-08 18:14 `Merge branch 'main' into knobwf` (-)
 - d0a10712c 12-08 18:08 `Merge agent/defaultplan: Merge branch 'main' into defaultplan` (defaultplan)
+- 71fd55339 12-08 18:07 `Merge origin/main into knobwf (keep worthFloor/earlyGap and fullKitPotions; regenerate knobs.md)` (-)
 - a7655ae32 12-08 18:05 `Merge branch 'main' into defaultplan` (-)
 - f59099233 12-08 18:03 `Merge agent/soakamend: Merge branch 'main' into soakamend` (soakamend)
 - 6494408fd 12-08 18:00 `Merge branch 'main' into soakamend` (-)
 - 84661e9c0 12-08 17:49 `Merge agent/phase2arms9: Merge branch 'main' into phase2arms9` (phase2arms9)
 - c5e5a5e23 12-08 17:47 `Merge branch 'main' into phase2arms9` (-)
 - db830847c 12-08 17:46 `Merge agent/soakstall: Merge branch 'main' into soakstall` (soakstall)
-- d1c60783c 12-08 17:44 `Merge branch 'main' into soakstall` (-)
-- 4311096a8 12-08 17:33 `Merge agent/gatekn2: Merge branch 'main' into gatekn2` (gatekn2)
-- 9741e9d92 12-08 17:31 `Merge branch 'main' into gatekn2` (-)
 <!-- statusgen:end -->

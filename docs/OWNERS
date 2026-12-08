@@ -457,8 +457,10 @@ internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/freshratio_test.go  live-agent  sorcfields
+internal/bot/gatefloor_test.go  credit-runner  knobwf
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  gatekn2
+internal/bot/goal.go  credit-runner  knobwf
 internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
@@ -486,6 +488,7 @@ internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer.go  credit-runner  packbuffer
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  packbuffer
+internal/bot/plan.go  credit-runner  knobwf
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
@@ -648,6 +651,7 @@ internal/env/tuning_respec.go  credit-runner  planrespecgo
 internal/env/tuning_respec.go  credit-runner  planrespecgold
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  gatekn2
+internal/env/tuning_route.go  credit-runner  knobwf
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/evasive.go  credit-runner  wiredeliv
