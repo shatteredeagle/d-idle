@@ -72,7 +72,7 @@ navpages="nav-live watch?first=0&theme=dark&needs=0
 nav-gear watch/inventory?theme=dark
 nav-skills watch/skills?theme=dark
 nav-points watch/points?theme=dark
-nav-build watch/points?theme=dark&tab=build
+nav-fighting watch/loadout?theme=dark
 nav-vault watch/vault?theme=dark&vault=pop
 nav-characters watch/characters?theme=dark&chars=3
 nav-return watch/return?theme=dark
@@ -90,18 +90,16 @@ navdefect-covers watch/skills?theme=dark&defect=nav-covers
 navdefect-small watch/skills?theme=dark&defect=nav-small
 navdefect-sheet watch/skills?theme=dark&defect=nav-sheet #btn-more #menu-more,#btn-more
 navdefect-wide watch/skills?theme=dark&defect=nav-wide"
-# The Build tab (card buildcards; web/buildcards.js): name, query, click, hit. --fit judges them (builds-NAME: one column on a phone, a grid
-# above, no scroll box, 44 px buttons, a text equivalent on every star row) and --builds draws them.
-buildspages="builds-list watch/points?theme=dark&tab=build
+# The Plan page (card uiplanpage; web/points.js, buildcards.js, planband.js): name, query, click, hit. --builds draws them; the page itself is
+# judged by tools/uishots/plancheck.py (band, road, one switch, 44 px controls, no developer words). The Build tab and its cards are gone.
+buildspages="builds-list watch/points?theme=dark
 ts200-vault watch/vault?theme=dark&vault=pop
 ts200-quests watch?first=0&theme=dark&needs=0&quests=offer&tab=Quests
-ts200-build watch/points?theme=dark&tab=build
+ts200-build watch/points?theme=dark
 ts200-settings watch/skills?theme=dark&settings=rules
 tsdefect-vcut watch/vault?theme=dark&vault=pop&defect=ts-vcut
-builds-plan watch/points?theme=dark&tab=build&plan=1
-builds-detail watch/points?theme=dark&tab=build .bc-details .bc-choose
-builds-choose watch/points?theme=dark&tab=build .bc-details|.bc-choose .d-sheet-ok,.d-sheet-adv-btn
-builds-choose-adv watch/points?theme=dark&tab=build .bc-details|.bc-choose|.d-sheet-adv-btn .d-sheet-ok,.d-sheet-opt"
+builds-plan watch/points?theme=dark&plan=1
+builds-choose watch/points?theme=dark .pl-choose .d-sheet-ok,.d-sheet-adv-btn"
 # The Journey page (card uijourney; panels/journey): name, query, click. --fit judges them (journey-NAME: the shared header, Now and Finished
 # and Still ahead sections, every control 44 px, no question, nothing past the window): the phone's Quests tab at 390 px, the board drawer at 1280 px.
 journeypages="journey-tab watch?first=0&theme=dark&needs=0&quests=journey&tab=Quests
