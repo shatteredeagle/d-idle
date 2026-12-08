@@ -25,7 +25,17 @@ func mountPages(m *http.ServeMux, sim *watch.Sim, class string) {
 	if cat, err := decide.Shipped(); err == nil {
 		if tbl, err := decide.ShippedPolicy(cat); err == nil {
 			if st, err := decide.New(cat, "fixture", &decide.ManualClock{}); err == nil {
-				if ps, err := watch.NewPolicySheet(st, cat, tbl, func() string { return class }, func() float64 { return 30 }, watch.NewAwayLog(nil), nil); err == nil {
+				if ps, err := watch.NewPolicySheet(st, cat, tbl, func() string { return class }, func() float64 { return 30 }, watch.NewAwayLog(nil), func(map[string]*float64) error { return nil }); err == nil {
+					// two repair options sit behind unlock rows, so the page shows locked options with their price
+					ps.SetUnlocker(func(id string) (bool, int64, string) {
+						switch id {
+						case "repair_break":
+							return false, 40, "Repair the moment an item breaks."
+						case "repair_hour":
+							return false, 120, "Repair once an hour."
+						}
+						return true, 0, ""
+					})
 					ph := ps.PolicyHandler()
 					for _, p := range watch.PolicyRoutes {
 						m.Handle(p, ph)

@@ -19,6 +19,7 @@
 #     a picture map-VARIANT-WxH.png and a MAPPHONE PASS|FAIL line per case; exit 1 when one fails
 # Exit: 0 ok, 1 a check failed, 2 a tool is missing. Every process has a hard limit; one run per port at a time (flock).
 # UISHOTS_PORT and UISHOTS_DISPLAY pick another port and private display; UISHOTS_GOLDEN another golden directory.
+# tools/uishots/pagechecks.sh runs every headless page check (tools/uishots/*check.py) against the fixture viewer, once per build.
 set -u
 update=0 out=${TMPDIR:-/tmp}/uishots-$(id -u)/run only= fit=0 cockpit=0 char=0 map=0 skills=0 charu= extra= sizes_only= theme=dark fx= tag= pics=0 pq= cs=0 vt=0 nav=0 builds=0
 while [ $# -gt 0 ]; do
