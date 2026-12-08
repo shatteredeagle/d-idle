@@ -1,4 +1,5 @@
 # Known reach flags on main (card reachtest, 2026-12-08): table|source pairs whose life floor is NOT met by the wanted clvl from class base and stat rows alone (item bonuses ignored).
+# Triage (card reachtriage, docs/probes/reachtest-triage-2026-12-08.md): the planner tests these floors against live max life WITH gear; 39 of the 131 are REAL (table under-invests in vitality beyond a 60 life gear allowance, U), 92 GEAR-DEPENDENT. 14 of the REAL ones are the underground_passage melee 180 at clvl 7 row, itself suspect. Lines stay bare keys (the test reads them exact).
 # The reach test fails on a flag not listed here and on a line listed here that no longer fails (delete it). Regenerate: go run ./cmd/reachcheck -keys
 amazon_bow_normal30|admission road underground_passage (melee)
 amazon_javelin_normal30|admission road underground_passage (melee)

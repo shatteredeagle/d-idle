@@ -28,7 +28,8 @@ const MarginLevels = 0
 // MaxClvl is how far the curve is scanned.
 const MaxClvl = 99
 
-// Class is one class row of charstats.json (gains in quarter points, as charstats.txt).
+// Class is one class row of charstats.json (gains in quarter points, as charstats.txt). Everything except StartLife and
+// StartMana is generated from the extracted charstats.txt (V, gen.go); the start pools are S (Sorceress V).
 type Class struct {
 	StartLife     int `json:"startLife"`
 	StartMana     int `json:"startMana"`

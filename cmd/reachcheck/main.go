@@ -12,7 +12,17 @@ import (
 
 func main() {
 	keys := flag.Bool("keys", false, "print only the table|source key of each FAIL (the format of internal/reach/known_flags.txt)")
+	gen := flag.String("gen-charstats", "", "print internal/reach/charstats.json regenerated from this extracted charstats.txt (tsv) and exit")
 	flag.Parse()
+	if *gen != "" {
+		out, err := reach.GenerateCharstats(*gen)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "reachcheck:", err)
+			os.Exit(2)
+		}
+		os.Stdout.Write(out)
+		return
+	}
 	rs, err := reach.CheckAll()
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "reachcheck:", err)

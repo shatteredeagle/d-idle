@@ -184,3 +184,45 @@ func TestUnknownClassIsAnError(t *testing.T) {
 		t.Errorf("Check error %v does not name the class", err)
 	}
 }
+
+// The generator on two classes of a synthetic extract (a caster and a melee class, mirroring charstats.txt columns).
+func TestFromCharstatsTSV(t *testing.T) {
+	tsv := "class\tstr\tdex\tint\tvit\tLifePerLevel\tManaPerLevel\tLifePerVitality\tManaPerMagic\tStatPerLevel\n" +
+		"Sorceress\t10\t25\t35\t10\t4\t8\t8\t8\t5\nExpansion\t\t\t\t\t\t\t\t\t\nBarbarian\t30\t20\t10\t25\t8\t4\t16\t4\t5\n"
+	got, err := FromCharstatsTSV(strings.NewReader(tsv), map[string][2]int{"sorceress": {40, 35}, "barbarian": {55, 10}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c := got.Classes["barbarian"]; c.LifePerVit != 16 || c.StartLife != 55 || got.BaseStats["barbarian"] != [4]int{30, 20, 25, 10} {
+		t.Fatalf("barbarian row %+v %v", c, got.BaseStats["barbarian"])
+	}
+	if c := got.Classes["sorceress"]; c.LifePerLevel != 4 || c.ManaPerEnergy != 8 || got.BaseStats["sorceress"] != [4]int{10, 25, 10, 35} {
+		t.Fatalf("sorceress row %+v", c)
+	}
+	if _, err := FromCharstatsTSV(strings.NewReader(tsv), map[string][2]int{"sorceress": {40, 35}}); err == nil {
+		t.Fatal("a class without start pools must be an error")
+	}
+}
+
+// The committed table equals the real extract when this box has it (V source); otherwise skipped.
+func TestCharstatsMatchExtract(t *testing.T) {
+	path := os.Getenv("D2_CHARSTATS_TSV")
+	if path == "" {
+		home, _ := os.UserHomeDir()
+		path = home + "/.cache/d2lod-cheat-data/charstats.tsv"
+	}
+	if _, err := os.Stat(path); err != nil {
+		t.Skip("no extracted charstats.tsv at " + path)
+	}
+	want, err := GenerateCharstats(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	have, err := os.ReadFile("charstats.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(want) != string(have) {
+		t.Fatal("charstats.json differs from the extract: go run ./cmd/reachcheck -gen-charstats " + path + " > internal/reach/charstats.json")
+	}
+}
