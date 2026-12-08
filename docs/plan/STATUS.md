@@ -167,6 +167,7 @@
 | sessions | proposed | - | `docs/session-record.md` | - |
 | levelfresh | proposed | - | `cmd/d2scenario/clvlstop.go`<br>`cmd/d2scenario/clvlstop_test.go`<br>`cmd/d2scenario/official.go`<br>`cmd/d2scenario/run.go`<br>`internal/scenario/official.go`<br>`internal/scenario/result.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/levelfresh.sh`<br>`docs/probes/levelfresh-2026-12-05.md` | - |
 | barbsme | proposed | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
+| taskids | proposed | - | `tools/backlog/taskids.py`<br>`tools/backlog/test_taskids.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_new_task.py`<br>`tools/backlog/check.py`<br>`docs/backlog-howto.md` | - |
 | barbsmelevers | proposed | - | `internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fighter.go`<br>`internal/combat/mark.go`<br>`internal/combat/slot_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`internal/town/shop.go`<br>`internal/town/town_test.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`docs/probes/barbarian-levers-2026-12-06.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
@@ -258,7 +259,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b5240a93 12-08 17:23 `Merge agent/taskids: Merge branch 'main' into taskids` (taskids)
 - a14c480d4 12-08 17:23 `Merge agent/dlapply: Merge branch 'main' into dlapply` (dlapply)
+- 0c9529cce 12-08 17:17 `Merge branch 'main' into taskids` (-)
 - 16e2ebb33 12-08 17:17 `Merge branch 'main' into dlapply` (-)
 - 38ab4eb5f 12-08 17:17 `Merge agent/relstable: Merge branch 'main' into relstable` (relstable)
 - 35a03ea72 12-08 17:15 `Merge branch 'main' into relstable` (-)
@@ -266,6 +269,4 @@
 - 53a0f4ab1 12-08 17:01 `Merge branch 'main' into planrespecgold` (-)
 - bcf03bd2e 12-08 16:44 `Merge agent/cloudlab2: cloudlab2: leakcheck fix` (cloudlab2)
 - cde0f90f2 12-08 16:44 `Merge agent/soloplaygates2: soloplaygates2: SoloPlay class files, attack overrides, boss scripts addendum` (soloplaygates2)
-- ab7c9b7b4 12-08 16:44 `Merge agent/slgatesadd: slgatesadd: card assignee` (slgatesadd)
-- f5e07bbf6 12-08 16:24 `Merge branch 'main' into relstable` (-)
 <!-- statusgen:end -->

@@ -270,6 +270,7 @@ data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
 docs/away-drill.md  live-agent  awaydrill
+docs/backlog-howto.md  credit-runner  taskids
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
@@ -802,6 +803,11 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
 tools/agentreap.sh  live-agent  maclab
+tools/backlog/check.py  credit-runner  taskids
+tools/backlog/new_task.py  credit-runner  taskids
+tools/backlog/taskids.py  credit-runner  taskids
+tools/backlog/test_new_task.py  credit-runner  taskids
+tools/backlog/test_taskids.py  credit-runner  taskids
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
 tools/emu/ign_build.py  credit-runner  ignorelist
