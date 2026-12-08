@@ -1,0 +1,10 @@
+{
+ "dmgunits_andariel": {
+  "key": "dmgunits",
+  "decided": "2026-12-08 (coordinator brief, card dmgunits)",
+  "registered_before_any_run": true,
+  "claim": "Reading the monstats damage columns as percentages of the monlvl DM row (bot.monDmgPct 1: cast guard and shooter kill-first) against the paired -b arms: fresh Paladin (level.fresh-andariel-b-dmgfix) and fresh Sorceress (level.fresh-andariel-sorc-b-dmgfix), same setup and build, zero setup writes; metric portal refusals, deaths and game minutes to Andariel",
+  "seeds": {"paladin": [3000, 3001, 3002, 3003, 3004, 3005], "sorceress": [3006, 3007, 3008, 3009, 3010, 3011]},
+  "judge": "runner boss_killed, portalGuard evidence lines (allowed or refused) and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
