@@ -262,6 +262,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- db830847c 12-08 17:46 `Merge agent/soakstall: Merge branch 'main' into soakstall` (soakstall)
+- d1c60783c 12-08 17:44 `Merge branch 'main' into soakstall` (-)
 - 4311096a8 12-08 17:33 `Merge agent/gatekn2: Merge branch 'main' into gatekn2` (gatekn2)
 - 9741e9d92 12-08 17:31 `Merge branch 'main' into gatekn2` (-)
 - 8cadce7b8 12-08 17:31 `Merge agent/macsoakfinal: Merge branch 'main' into macsoakfinal` (macsoakfinal)
@@ -270,6 +272,4 @@
 - c54e1e582 12-08 17:23 `Merge agent/phase2arms: Merge branch 'main' into phase2arms` (phase2arms)
 - 9b5240a93 12-08 17:23 `Merge agent/taskids: Merge branch 'main' into taskids` (taskids)
 - a14c480d4 12-08 17:23 `Merge agent/dlapply: Merge branch 'main' into dlapply` (dlapply)
-- 0bf71aae3 12-08 17:19 `Merge branch 'main' into gatekn2` (-)
-- 9ecb5646d 12-08 17:17 `Merge branch 'main' into earnedpal2` (-)
 <!-- statusgen:end -->
