@@ -2,6 +2,7 @@ package bot
 
 import (
 	"fmt"
+	"log/slog"
 	"strings"
 
 	modevarsdata "d2lod-bot/data/modevars"
@@ -124,7 +125,57 @@ func (r *Runner) noteMode(snap *d2.Snapshot) {
 	r.mode.Store(&mi)
 	r.modeFor = p.Name
 	r.e.Log.Info("mode", "mode", string(mi.Mode), "source", mi.Source, "mismatch", mi.Mismatch)
+	if f := r.modeApply.Load(); f != nil {
+		if err := (*f)(mi, p.Class); err != nil {
+			r.e.Log.Error("mode rows not applied", "err", err)
+		}
+	}
 	if mi.Mismatch {
 		r.e.Log.Warn("mode: operator config says hardcore, the game says softcore; the override wins")
+	}
+}
+
+// ModeApply is called by the runner each time the mode of the loaded character is resolved (the game's own bit,
+// else the operator field) with the character's class.
+type ModeApply func(mi ModeInfo, class d2.Class) error
+
+// SetModeApply installs the character-load hook (NewModeApply). Nil: the start overlay stays as it is.
+func (r *Runner) SetModeApply(f ModeApply) { r.modeApply.Store(&f) }
+
+// ClassKey is the lowercase class name the overlay files key by; a class outside the table is an error naming it.
+func ClassKey(c d2.Class) (string, error) {
+	k := strings.ToLower(c.String())
+	for _, n := range classNames() {
+		if n == k {
+			return k, nil
+		}
+	}
+	return "", fmt.Errorf("mode rows: unknown character class %s", c)
+}
+
+// NewModeApply re-applies the mode overlay to the tuner once the character is known: the shared rows plus the rows
+// of the character's class (hardcore), nothing for softcore. Same tables as StartOverlay; an unknown class is an
+// error and leaves the start overlay in place.
+func NewModeApply(tuner *Tuner, log *slog.Logger) ModeApply {
+	return newModeApply(tuner, log, modevarsdata.Hardcore)
+}
+
+func newModeApply(tuner *Tuner, log *slog.Logger, hardcore []byte) ModeApply {
+	return func(mi ModeInfo, c d2.Class) error {
+		class, err := ClassKey(c)
+		if err != nil {
+			return err
+		}
+		var ov *modevars.Overlay
+		if mi.Mode == Hardcore {
+			if ov, err = modevars.Parse(hardcore, string(Hardcore), classNames()); err != nil {
+				return err
+			}
+		}
+		if err := tuner.SetMode(mi.Mode, ov.Values(class)); err != nil {
+			return err
+		}
+		log.Info(ModeLine(mi, ov, class), "class", class)
+		return nil
 	}
 }
