@@ -16,6 +16,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: ad hoc signed, not notarized (Open Anyway needed), Apple silicon only, lab-tested only.
 
 ## Unreleased / known issues
+- rel015: macOS arm64 wording in notes, README, CHANGELOG <!--sg:agent/rel015-->
 - necroofficial: Necromancer official row declares read.minions and the arena potion kit <!--sg:agent/necroofficial-->
 - Merge branch 'main' into policycheck <!--sg:agent/policycheck-->
 - verify15100: card labels <!--sg:agent/verify15100-->

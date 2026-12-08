@@ -233,6 +233,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c6661d60e 12-07 20:56 `Merge agent/rel015: rel015: macOS arm64 wording in notes, README, CHANGELOG` (rel015)
 - 01537a935 12-07 19:58 `Merge agent/necroofficial: necroofficial: Necromancer official row declares read.minions and the arena potion kit` (necroofficial)
 - 5f7f902c5 12-07 19:36 `Merge agent/policycheck: Merge branch 'main' into policycheck` (policycheck)
 - 96b8a741c 12-07 19:35 `Merge branch 'main' into policycheck` (-)
@@ -242,5 +243,4 @@
 - fbcbf15e6 12-07 18:40 `Merge origin/main into uivault2; budgetCeiling one entry per line` (-)
 - c6d43cde2 12-07 18:38 `Merge agent/setupwire: Merge branch 'main' into setupwire` (setupwire)
 - 08b601261 12-07 18:37 `Merge branch 'main' into setupwire` (-)
-- 950fd42a2 12-07 18:31 `Merge agent/setupapi: Merge branch 'main' into setupapi` (setupapi)
 <!-- statusgen:end -->
