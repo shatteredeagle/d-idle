@@ -108,6 +108,8 @@ type RespecView struct {
 	Price     int    `json:"price"`
 	Available bool   `json:"available"`
 	Note      string `json:"note"`
+	// Switch is the player's plan switch (switch.go); nil while the knob respec.planSwitch is 0.
+	Switch *SwitchView `json:"switch,omitempty"`
 }
 
 // BuildView is GET /api/hero/build.
@@ -229,6 +231,11 @@ func (d *Desk) BuildView() BuildView {
 		rp = d.c.Respec()
 	}
 	v.Respec = RespecView{Price: RespecPrice(rp, level, s.Respecs), Note: "Respec is not available yet. The price shown is what it will cost."}
+	if d.sw != nil {
+		sv := d.switchState(p, s)
+		v.Respec.Switch, v.Respec.Available = &sv, sv.Legal
+		v.Respec.Note = strings.TrimSpace(sv.Sentence + " " + sv.Why)
+	}
 	d.auto.mu.Lock()
 	v.Held = append(v.Held, d.auto.held...)
 	v.Spent, v.Waiting = d.auto.spent, d.auto.waiting
@@ -289,6 +296,9 @@ func (d *Desk) SetBuild(name string, confirm bool) Reply {
 		rp := RespecParams{}
 		if d.c.Respec != nil {
 			rp = d.c.Respec()
+		}
+		if d.sw != nil {
+			return refuse(http.StatusConflict, "locked", fmt.Sprintf("this hero follows %s since level %d; changing plan is a respec, order it with POST /api/respec", planWord(s.Build), s.LockedAtLevel))
 		}
 		return refuse(http.StatusConflict, "locked", fmt.Sprintf("this hero follows %s since level %d; a respec (%d gold) is the only way to change it, and respec is not available yet", planWord(s.Build), s.LockedAtLevel, RespecPrice(rp, p.Level, s.Respecs)))
 	}
