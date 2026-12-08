@@ -125,6 +125,7 @@
 | packbuffer | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/types.go`<br>`internal/resource/town.go`<br>`internal/resource/policy_test.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go`<br>`internal/town/chores.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/resource.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/resource_test.go`<br>`data/seeds/heldout.json`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
 | vfromgate | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md` | - |
 | upd014compat | proposed | - | `docs/probes/manifest-014-compat-2026-12-08.md` | - |
+| modewire | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`internal/bot/mode.go`<br>`internal/bot/tuner.go`<br>`internal/bot/modewire_test.go`<br>`internal/modevars/modevars.go`<br>`internal/api/tuning.go`<br>`data/modevars/embed.go`<br>`docs/modevars.md`<br>`data/modevars/hardcore.json`<br>`internal/bot/config.go`<br>`backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md` | - |
 | gateprof | proposed | - | `tools/provingground/scenarios/official.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md`<br>`backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md` | - |
 | sorcgear | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`cmd/d2scenario/earnedrows_test.go` | - |
 | macsoakprog | proposed | - | `tools/macsoak.sh` | - |
@@ -245,14 +246,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 11e21869c 12-08 09:30 `Merge agent/modewire: Merge branch 'main' into modewire` (modewire)
+- 8c5d750c7 12-08 09:29 `Merge branch 'main' into modewire` (-)
 - ed264b252 12-08 09:24 `Merge agent/sorcgear: sorcgear: earned-rows test no longer needs the seed register (gate checkout has no .git)` (sorcgear)
+- f2bff1087 12-08 09:20 `Merge origin/main into modewire (modevars.md: keep wiring and bossmoderows)` (-)
 - 2a6c2b831 12-08 09:16 `Merge remote-tracking branch 'origin/main' into agent/sorcgear` (-)
 - d9275af74 12-08 09:04 `Merge agent/macsoakprog: Merge branch 'main' into macsoakprog` (macsoakprog)
 - e63bd0903 12-08 08:59 `Merge branch 'main' into macsoakprog` (-)
 - e05f78ffa 12-08 08:59 `Merge branch 'main' into sorcgear` (-)
 - b1d3c107d 12-08 08:48 `Merge agent/snappromote: snappromote: d2splits promote copies an EARNED split snapshot into the hero corpus` (snappromote)
 - 201ac011e 12-08 08:48 `Merge agent/splitbandy: Merge branch 'main' into splitbandy` (splitbandy)
-- e5d05765d 12-08 08:48 `Merge agent/gateprof: Merge branch 'main' into gateprof` (gateprof)
-- e2048c88b 12-08 08:48 `Merge agent/fightdesk: Merge branch 'main' into fightdesk` (fightdesk)
-- 7d87c5a2b 12-08 08:45 `Merge branch 'main' into splitbandy` (-)
 <!-- statusgen:end -->
