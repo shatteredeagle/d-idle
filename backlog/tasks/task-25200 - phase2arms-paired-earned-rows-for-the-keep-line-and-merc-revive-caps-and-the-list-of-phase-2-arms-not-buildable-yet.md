@@ -1,0 +1,41 @@
+---
+id: TASK-25200
+title: 'phase2arms: paired earned rows for the keep line and merc revive caps, and the list of phase-2 arms not buildable yet'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-08T21:41:00Z'
+labels:
+  - bot
+  - bot-fix
+milestone: m-14
+dependencies: []
+priority: medium
+ordinal: 18212000
+card: "phase2arms"
+branch: agent/phase2arms
+lane: next
+verified: U
+result: "Rows level.fresh-andariel-b-keep, -sorc-b-keep, -b-mercrev, -sorc-b-mercrev (Earned, seeds 3700 to 3723 in earned17.json, existing knobs only: town.stashGoldBase/PerLvl and merc.reviveMaxPerHour/stopDeathsPerHour, defaults unchanged); tiers and setup golden updated (only 4 added rows, no existing row moved); P3, P8, P9, P10 and the mechanic-less ideas listed in docs/research/phase2-next-arms-2026-12-08.md. Not run live."
+owns:
+  - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "tools/provingground/golden/setup-banked.tsv"
+  - "data/seeds/heldout.d/earned17.json"
+  - "docs/research/phase2-next-arms-2026-12-08.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 Rows -keep and -mercrev for Paladin and Sorceress, Earned, fresh seeds 3700 to 3723, existing knobs only
+- [x] #2 docs/research/phase2-next-arms-2026-12-08.md lists every other synthesis change as built, owner-gated or missing a mechanic
+- [ ] #3 Paired earned runs judged (live check, not done here)
+<!-- AC:END -->

@@ -214,3 +214,16 @@ func TestEngineDefaultStageIsGround(t *testing.T) {
 		t.Fatalf("default stage %d, want %d (ground)", got, StageGround)
 	}
 }
+
+// loot.rulesEngineLate carries stages 2 and 3; the higher of the two knobs wins and nothing moves at the defaults.
+func TestEngineStageLate(t *testing.T) {
+	l, _ := synthLooter(t)
+	for _, c := range []struct{ engine, late, want int }{
+		{1, 0, StageGround}, {0, 2, StageOff}, {1, 1, StageTidy}, {1, 2, StageSell}, {2, 0, StageTidy}, {3, 1, StageSell}, {2, 2, StageSell},
+	} {
+		l.e.Tune.Loot.RulesEngine, l.e.Tune.Loot.RulesEngineLate = c.engine, c.late
+		if got := l.EngineStage(); got != c.want {
+			t.Errorf("engine %d late %d: stage %d, want %d", c.engine, c.late, got, c.want)
+		}
+	}
+}

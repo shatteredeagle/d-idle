@@ -95,3 +95,33 @@ func TestDenPotionKnobsDefaultsAndOverride(t *testing.T) {
 		}
 	}
 }
+
+// Card gatekn2: fullKitPotions 4 and minPotionPrice 30 are knobs at today's values (zero diff over class x potions),
+// and the knobs move the rule.
+func TestFullKitAndPotionPriceKnobs(t *testing.T) {
+	for _, cl := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for potions := 0; potions <= 6; potions++ {
+			g, _ := farmRig(t, 5, cl)
+			ids := []uint32{}
+			for i := 0; i < potions; i++ {
+				ids = append(ids, uint32(701+i))
+			}
+			g.w.belt(ids...)
+			g.r.poll()
+			s := g.r.latest()
+			c := &g.r.e.Tune.Campaign
+			if c.FullKitPotions != 4 || g.r.e.Tune.Resource.PotionTripMinGold != 30 || g.r.e.Tune.Resource.GearGateLevel != 5 {
+				t.Fatalf("defaults moved: %d %d %d", c.FullKitPotions, g.r.e.Tune.Resource.PotionTripMinGold, g.r.e.Tune.Resource.GearGateLevel)
+			}
+			base := g.r.fullKit(s)
+			c.FullKitPotions = 6
+			if potions < 6 && g.r.fullKit(s) {
+				t.Errorf("%v potions %d: fullKitPotions 6 still full", cl, potions)
+			}
+			c.FullKitPotions = 0
+			if !g.r.fullKit(s) && base {
+				t.Errorf("%v potions %d: fullKitPotions 0 lost a kit", cl, potions)
+			}
+		}
+	}
+}
