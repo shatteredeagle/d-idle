@@ -256,7 +256,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 17f43d8a3 12-08 15:29 `Merge agent/linuxsmoke: Merge branch 'main' into linuxsmoke` (linuxsmoke)
 - 3cb84b496 12-08 15:29 `Merge agent/planrespec: Merge branch 'main' into planrespec` (planrespec)
+- 83519951f 12-08 15:22 `Merge branch 'main' into linuxsmoke` (-)
 - 695703e35 12-08 15:22 `Merge branch 'main' into planrespec` (-)
 - b877a7420 12-08 15:14 `Merge agent/setupupd: Merge branch 'main' into setupupd` (setupupd)
 - 957422c0a 12-08 15:14 `Merge agent/clockmask: Merge branch 'main' into clockmask` (clockmask)
@@ -264,6 +266,4 @@
 - 0f11181ac 12-08 15:07 `Merge branch 'main' into setupupd` (-)
 - 71bd54bc0 12-08 15:07 `Merge branch 'main' into clockmask` (-)
 - db9c0d064 12-08 15:07 `Merge branch 'main' into dmgunits` (-)
-- 659415f06 12-08 14:56 `Merge agent/d2dbin: Merge branch 'main' into d2dbin` (d2dbin)
-- 62fe0e4c8 12-08 14:55 `Merge agent/hardknobs: Merge branch 'main' into hardknobs` (hardknobs)
 <!-- statusgen:end -->
