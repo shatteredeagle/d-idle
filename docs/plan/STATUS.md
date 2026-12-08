@@ -246,6 +246,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ecbdc3e87 12-08 09:46 `Merge agent/macsoakfix: macsoakfix: macsoak finds the bot log under the bundle data dir` (macsoakfix)
 - 11e21869c 12-08 09:30 `Merge agent/modewire: Merge branch 'main' into modewire` (modewire)
 - 8c5d750c7 12-08 09:29 `Merge branch 'main' into modewire` (-)
 - ed264b252 12-08 09:24 `Merge agent/sorcgear: sorcgear: earned-rows test no longer needs the seed register (gate checkout has no .git)` (sorcgear)
@@ -255,5 +256,4 @@
 - e63bd0903 12-08 08:59 `Merge branch 'main' into macsoakprog` (-)
 - e05f78ffa 12-08 08:59 `Merge branch 'main' into sorcgear` (-)
 - b1d3c107d 12-08 08:48 `Merge agent/snappromote: snappromote: d2splits promote copies an EARNED split snapshot into the hero corpus` (snappromote)
-- 201ac011e 12-08 08:48 `Merge agent/splitbandy: Merge branch 'main' into splitbandy` (splitbandy)
 <!-- statusgen:end -->
