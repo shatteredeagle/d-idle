@@ -233,7 +233,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f56da14be 12-08 00:24 `Merge agent/updnotes17100: Merge branch 'main' into updnotes` (updnotes17100)
 - 4427daf10 12-08 00:24 `Merge agent/planfacts: Merge branch 'main' into planfacts` (planfacts)
+- df5e43bd8 12-08 00:22 `Merge branch 'main' into updnotes` (-)
 - 79e725c1f 12-08 00:22 `Merge branch 'main' into planfacts` (-)
 - d0fa3aa5b 12-08 00:22 `Merge agent/updatepath16742: Merge branch 'main' into updatepath` (updatepath16742)
 - f615d4c6d 12-08 00:19 `Merge branch 'main' into updatepath` (-)
@@ -241,6 +243,4 @@
 - b3594d4a3 12-07 23:52 `Merge agent/buildpagesreview: Merge branch 'main' into uibuildreview` (buildpagesreview)
 - 9ef6d779e 12-07 23:50 `Merge branch 'main' into uibuildreview` (-)
 - 0cba2d431 12-07 23:50 `Merge agent/qsave16100: Merge branch 'main' into qsave` (qsave16100)
-- 25127ccff 12-07 23:48 `Merge branch 'main' into qsave` (-)
-- 7171421b0 12-07 23:42 `Merge agent/savedirs15800: savedirs: card` (savedirs15800)
 <!-- statusgen:end -->
