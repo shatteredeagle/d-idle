@@ -34,7 +34,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 513 | 141 | 8 | 2 | 247 | 0 | 115 | 27% | 2026-12-08 | 235 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 514 | 141 | 8 | 2 | 247 | 0 | 116 | 27% | 2026-12-08 | 235 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-14 Proving Ground and lab | 123 | 111 | 2 | 0 | 4 | 0 | 4 | 90% | 2026-12-08 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-18 Upstream PRs (decomp) | 101 | 99 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-12-08 | 2 | TASK-18902 ignorelist, TASK-45 upstream-next |
 | m-23 Lab ops and tooling | 22 | 18 | 0 | 0 | 1 | 0 | 3 | 82% | 2026-12-08 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |

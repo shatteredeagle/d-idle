@@ -126,6 +126,7 @@
 | vfromgate | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md` | - |
 | upd014compat | proposed | - | `docs/probes/manifest-014-compat-2026-12-08.md` | - |
 | modewire | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`internal/bot/mode.go`<br>`internal/bot/tuner.go`<br>`internal/bot/modewire_test.go`<br>`internal/modevars/modevars.go`<br>`internal/api/tuning.go`<br>`data/modevars/embed.go`<br>`docs/modevars.md`<br>`data/modevars/hardcore.json`<br>`internal/bot/config.go`<br>`backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md` | - |
+| modeclass | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`internal/bot/mode.go`<br>`internal/bot/runner.go`<br>`internal/bot/modeclass_test.go`<br>`docs/modevars.md` | - |
 | gateprof | proposed | - | `tools/provingground/scenarios/official.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md`<br>`backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md` | - |
 | sorcgear | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`cmd/d2scenario/earnedrows_test.go` | - |
 | macsoakprog | proposed | - | `tools/macsoak.sh` | - |
@@ -246,6 +247,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d5c961a8b 12-08 09:50 `Merge agent/modeclass: Merge branch 'main' into modeclass` (modeclass)
+- 33783796a 12-08 09:48 `Merge branch 'main' into modeclass` (-)
 - ecbdc3e87 12-08 09:46 `Merge agent/macsoakfix: macsoakfix: macsoak finds the bot log under the bundle data dir` (macsoakfix)
 - 11e21869c 12-08 09:30 `Merge agent/modewire: Merge branch 'main' into modewire` (modewire)
 - 8c5d750c7 12-08 09:29 `Merge branch 'main' into modewire` (-)
@@ -254,6 +257,4 @@
 - 2a6c2b831 12-08 09:16 `Merge remote-tracking branch 'origin/main' into agent/sorcgear` (-)
 - d9275af74 12-08 09:04 `Merge agent/macsoakprog: Merge branch 'main' into macsoakprog` (macsoakprog)
 - e63bd0903 12-08 08:59 `Merge branch 'main' into macsoakprog` (-)
-- e05f78ffa 12-08 08:59 `Merge branch 'main' into sorcgear` (-)
-- b1d3c107d 12-08 08:48 `Merge agent/snappromote: snappromote: d2splits promote copies an EARNED split snapshot into the hero corpus` (snappromote)
 <!-- statusgen:end -->

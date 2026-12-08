@@ -147,8 +147,10 @@ cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
+cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
@@ -271,6 +273,7 @@ docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
+docs/modevars.md  credit-runner  modeclass
 docs/modevars.md  credit-runner  modevars
 docs/modevars.md  credit-runner  modewire
 docs/nav-transitions.md  credit-runner  navexec
@@ -420,9 +423,11 @@ internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
 internal/bot/loop.go  live-agent  engagefix
+internal/bot/mode.go  credit-runner  modeclass
 internal/bot/mode.go  credit-runner  modevars
 internal/bot/mode.go  credit-runner  modewire
 internal/bot/mode_test.go  credit-runner  modevars
+internal/bot/modeclass_test.go  credit-runner  modeclass
 internal/bot/modeguard_test.go  credit-runner  modeguard
 internal/bot/modewire_test.go  credit-runner  modewire
 internal/bot/navstall.go  credit-runner  navstall
@@ -448,6 +453,7 @@ internal/bot/routeguard.go  credit-runner  towerguard
 internal/bot/routeguard_test.go  credit-runner  towerguard
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
+internal/bot/runner.go  credit-runner  modeclass
 internal/bot/runner.go  credit-runner  navstall
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  wiredeliv
