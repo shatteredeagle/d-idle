@@ -1,9 +1,13 @@
 package bot
 
 import (
+	"sync"
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/modevars"
+	"d2lod-bot/internal/resource"
 )
 
 func TestResolveMode(t *testing.T) {
@@ -50,5 +54,33 @@ func TestBuildTuningForSameInBothModes(t *testing.T) {
 	}
 	if _, _, err := c.BuildTuningFor("nightmare"); err == nil {
 		t.Error("unknown mode must error")
+	}
+}
+
+var regOnceModevars sync.Once
+
+func TestBuildTuningWithOverlayOrder(t *testing.T) {
+	regOnceModevars.Do(func() { env.RegisterKnobs(resource.Knobs) })
+	ov, err := modevars.Load("../../data/modevars/hardcore.json", "hardcore", []string{"sorceress", "barbarian"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	soft, _, _ := Config{}.BuildTuningFor(Softcore)
+	for _, class := range []string{"sorceress", "barbarian"} {
+		hc, _, err := Config{}.BuildTuningWith(Hardcore, ov, class)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if hc.Combat.ChickenPct <= soft.Combat.ChickenPct {
+			t.Errorf("%s: overlay not applied (%d vs %d)", class, hc.Combat.ChickenPct, soft.Combat.ChickenPct)
+		}
+		// explicit overrides win over the overlay
+		hc2, _, err := Config{Tuning: map[string]float64{"combat.chickenPct": 20}}.BuildTuningWith(Hardcore, ov, class)
+		if err != nil || hc2.Combat.ChickenPct != 20 {
+			t.Errorf("%s: override must win: %v %d", class, err, hc2.Combat.ChickenPct)
+		}
+	}
+	if _, _, err := (Config{}).BuildTuningWith(Softcore, ov, ""); err == nil {
+		t.Error("hardcore overlay with softcore mode must error")
 	}
 }
