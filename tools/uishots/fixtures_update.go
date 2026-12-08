@@ -3,9 +3,11 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/url"
 	"strings"
+	"sync"
 
 	"d2lod-bot/internal/selfupdate"
 	"d2lod-bot/internal/watch"
@@ -71,3 +73,31 @@ func (c *captured) Write(b []byte) (int, error) { return c.buf.Write(b) }
 func (c *captured) WriteHeader(code int)        { c.code = code }
 
 var _ = watch.UpdateHandler
+
+// registerUpdateSettingFixtures answers the update switch and Check now that the Setup wizard's Updates step (card setupupd)
+// reads and posts: the switch starts off and keeps what was posted for the life of the viewer, a check finds nothing.
+func registerUpdateSettingFixtures(m *http.ServeMux) {
+	var mu sync.Mutex
+	on := false
+	m.HandleFunc("/api/update/settings", func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		js(w, map[string]bool{"available": true, "check_on_start": on})
+	})
+	m.HandleFunc("/api/update/setting", func(w http.ResponseWriter, r *http.Request) {
+		var b struct {
+			On *bool `json:"check_on_start"`
+		}
+		if json.NewDecoder(r.Body).Decode(&b) != nil || b.On == nil {
+			http.Error(w, "bad body", http.StatusBadRequest)
+			return
+		}
+		mu.Lock()
+		on = *b.On
+		mu.Unlock()
+		js(w, map[string]bool{"ok": true})
+	})
+	m.HandleFunc("/api/update/check", func(w http.ResponseWriter, r *http.Request) {
+		js(w, map[string]any{"ok": true, "status": selfupdate.Status{State: "idle", Running: "0.1.2", CheckEnabled: true}})
+	})
+}

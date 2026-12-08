@@ -3,7 +3,7 @@
 
 usage: python3 -I tools/uishots/setupcheck.py BASE_URL [OUT_DIR]
 BASE_URL is a running `uishots serve` (loopback fixtures only). At 390 and 1280 px, for the Sorceress and the Paladin, it opens
-/watch/characters with an empty hero list (the first run opens Setup by itself) and walks all five steps with the KEYBOARD only (Tab,
+/watch/characters with an empty hero list (the first run opens Setup by itself) and walks all six steps with the KEYBOARD only (Tab,
 Space, arrows, Enter, typing), checking on every step: the shared header is there once, no control under 44x44 px (a radio counts by
 its label), no question text, the page does not scroll sideways, the step's Next/Start button is reachable by Tab, and Start is never
 pressed. The plan list and the game check come from the fixture viewer (the real /api/plans handler over the real catalogue, and
@@ -45,6 +45,13 @@ PLANJS = """()=>{
   hdef:root.querySelectorAll('.cs-chip-def').length,
   jarg:new RegExp(%s,"i").test([...root.querySelectorAll('*')].filter(vis).map(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')).join(' ')),
   named:rs.every(r=>r.getAttribute('aria-labelledby')||!r.closest('.cs-plan'))}}""" % json.dumps(JARGON)
+UPDJS = """()=>{
+ const root=document.getElementById('cs-setup');
+ const sw=[...root.querySelectorAll('input[data-key=setup-update-auto]')];
+ const t=root.innerText;
+ return {n:sw.length,checked:sw.length?sw[0].checked:null,check:root.querySelectorAll('[data-key=setup-update-check]').length,
+  words:/GitHub/.test(t)&&/internet address/.test(t)&&/version/.test(t)&&/off unless you turn it on/i.test(t)&&/skip this step it stays off/.test(t),
+  jarg:new RegExp(%s,"i").test(t)}}""" % json.dumps(JARGON)
 bad = []
 
 def tab_to(pg, key, limit=40):
@@ -63,16 +70,16 @@ with sync_playwright() as p:
             pg = ctx.new_page()
             uiwait.go(pg, base + "watch/characters?theme=dark&chars=empty")
             pg.wait_for_selector("#cs-setup:not([hidden])", timeout=8000)
-            for i in range(5):
+            for i in range(6):
                 pg.wait_for_timeout(400)
                 r = pg.evaluate(JS)
                 errs = []
-                if r["step"] != ["game", "name", "class", "plan", "mode"][i]: errs.append("step is " + str(r["step"]))
+                if r["step"] != ["game", "name", "class", "plan", "updates", "mode"][i]: errs.append("step is " + str(r["step"]))
                 if r["hdrs"] != 1: errs.append(f"{r['hdrs']} headers")
                 if r["small"]: errs.append("controls under 44 px: " + "; ".join(r["small"]))
                 if r["question"]: errs.append("question text on the page")
                 if r["hscroll"]: errs.append("scrolls sideways")
-                last = i == 4
+                last = i == 5
                 info = {"head": r["head"], "controls": r["n"]}
                 tag = f"setup-{r['step']}-{cls}-{w}"
                 # keyboard: do this step's work, then reach Next (or Start) by Tab only
@@ -111,6 +118,20 @@ with sync_playwright() as p:
                     if q2["checked"] != [q["first"]] or q2["jarg"]: errs.append("opening the community group changed the pick or showed a developer word")
                     if out: pg.screenshot(path=f"{out}/{tag}-community.png", full_page=True)
                     pg.click("details.cs-comm summary")
+                elif r["step"] == "updates":
+                    u = pg.evaluate(UPDJS)
+                    info.update({"switch": u["checked"]})
+                    if u["n"] != 1 or u["checked"]: errs.append(f"the update switch must exist once and start off: {u}")
+                    if not u["words"]: errs.append("the step does not say GitHub sees the address and version, off by default, skip keeps it off")
+                    if u["jarg"]: errs.append("developer word or question on the updates step")
+                    if u["check"] != 1: errs.append("no Check now button")
+                    if out: pg.screenshot(path=f"{out}/{tag}.png", full_page=True)
+                    # keyboard: Tab reaches the switch, Space turns it on, Space again turns it off (the server keeps it: one source with Settings)
+                    if not tab_to(pg, "setup-update-auto"): errs.append("the switch is not reachable by Tab")
+                    pg.keyboard.press("Space"); pg.wait_for_timeout(400)
+                    if not pg.evaluate(UPDJS)["checked"]: errs.append("Space did not turn the switch on")
+                    pg.keyboard.press("Space"); pg.wait_for_timeout(400)
+                    if pg.evaluate(UPDJS)["checked"]: errs.append("Space did not turn the switch off again")
                 if not tab_to(pg, "setup-next"): errs.append("Next is not reachable by Tab")
                 if not pg.evaluate("!document.querySelector('[data-key=setup-next]').disabled"): errs.append("Next is off after the step's work")
                 print(("FAIL " if errs else "ok   ") + tag, json.dumps(info), errs or "")
