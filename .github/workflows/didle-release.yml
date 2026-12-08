@@ -5,7 +5,9 @@
 #   - the signing key is the secret D2SIGN_PRIVATE_KEY of the environment `app-release` (the existing updater key) (required reviewer);
 #   - the last job creates a DRAFT release only; a person reads the asset list and presses Publish;
 #   - the macOS arm64 bundle (job `mac`, docs/research/macos-release-2026-12-03.md) is OFF: it needs the repository variable
-#     DIDLE_MAC_ENABLED=true or, on a manual run, the input `mac`. With neither the draft is exactly the six files it was.
+#     DIDLE_MAC_ENABLED=true or, on a manual run, the input `mac`. With neither the draft is exactly the six files it was;
+#     with it seven (the darwin tar.gz); with the job `mac-sign` too (DIDLE_MAC_SIGN) eight (the notarized d.idle-<version>.dmg,
+#     a download only: in SHA256SUMS, never in MANIFEST.json). The set is checked by tools/didle-release-files.sh.
 # Warning: GitHub creates a missing environment on first use WITHOUT reviewers. Set the variable last.
 name: didle-release
 on:
@@ -235,7 +237,8 @@ jobs:
           # the signature adds bytes: the manifest wants the unpacked size of the SIGNED folder
           find "mac-work/didle-$version" -type f -exec stat -f %z {} + | awk '{s+=$1} END {print s}' > mac-out/unpacked.txt
       # The installer: d.idle.app (the signed bundle above plus the launcher cmd/didleapp and the menu bar helper) in a dmg, notarized and stapled
-      # (docs/research/mac-installer-2026-12-04.md). Uploaded as its own artifact; nothing here attaches it to a release.
+      # (docs/research/mac-installer-2026-12-04.md). Uploaded as its own artifact; the build job adds it to SHA256SUMS and the
+      # draft job attaches it (owner decision 2026-12-07). It is not a manifest asset: the updater ships the tar.gz.
       - name: Build, sign and notarize d.idle.app and the dmg
         env:
           RAW_TAG: ${{ inputs.tag || github.ref_name }}
@@ -282,6 +285,7 @@ jobs:
       channel: ${{ steps.meta.outputs.channel }}
       bot_commit: ${{ steps.meta.outputs.bot_commit }}
       mac: ${{ steps.macin.outputs.present }}
+      dmg: ${{ steps.dmgin.outputs.present }}
     steps:
       - name: Resolve the tag
         id: tag
@@ -455,6 +459,27 @@ jobs:
           { echo; echo "=== macOS arm64 bundle ==="; cat mac-in/SOURCE-mac.txt; } >> didle-out/SOURCE.txt
           echo "present=true" >> "$GITHUB_OUTPUT"
 
+      - name: Add the notarized dmg (only when the mac-sign job ran)
+        if: ${{ needs.mac.result == 'success' && needs['mac-sign'].result == 'success' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: didle-mac-app
+          path: mac-app-in
+
+      # A download for people, not an updater asset: it goes into SHA256SUMS and the draft, never into MANIFEST.json.
+      - name: Place the dmg next to the other assets
+        id: dmgin
+        if: ${{ needs.mac.result == 'success' && needs['mac-sign'].result == 'success' }}
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -eu
+          ls -la mac-app-in
+          [ "$(find mac-app-in -mindepth 1 -maxdepth 1 | wc -l)" = 1 ] || { echo "didle-mac-app must hold exactly one file" >&2; exit 1; }
+          [ -f "mac-app-in/d.idle-$VERSION.dmg" ] || { echo "didle-mac-app does not hold d.idle-$VERSION.dmg" >&2; exit 1; }
+          cp "mac-app-in/d.idle-$VERSION.dmg" didle-out/
+          echo "present=true" >> "$GITHUB_OUTPUT"
+
       - name: Build the manifest and the checksums (unsigned)
         env:
           VERSION: ${{ steps.meta.outputs.version }}
@@ -468,11 +493,9 @@ jobs:
           set -eu
           lin=$(du -sb "bundle-linux/didle-$VERSION" | cut -f1)
           win=$(du -sb "bundle-windows/didle-$VERSION" | cut -f1)
-          sums="didle-$VERSION-linux-x86_64.tar.gz didle-$VERSION-windows-x86_64.zip"
           set --
           if [ -f mac-in/unpacked.txt ]; then
             set -- -asset "darwin/arm64=didle-out/didle-$VERSION-darwin-arm64.tar.gz,$(cat mac-in/unpacked.txt)"
-            sums="$sums didle-$VERSION-darwin-arm64.tar.gz"
           fi
           out/tools/didlemanifest build -version "$VERSION" -seq "$SEQ" -channel "$CHANNEL" \
             -min-from "$MIN_FROM" -data-schema "$DATA_SCHEMA" -notes "$(cat notes.txt)" \
@@ -480,8 +503,8 @@ jobs:
             -asset "linux/x86_64=didle-out/didle-$VERSION-linux-x86_64.tar.gz,$lin" \
             -asset "windows/x86_64=didle-out/didle-$VERSION-windows-x86_64.zip,$win" \
             "$@" -out didle-out/MANIFEST.json
-          # shellcheck disable=SC2086
-          ( cd didle-out && sha256sum $sums SOURCE.txt MANIFEST.json > SHA256SUMS )
+          # the archives present (linux, windows, darwin tar.gz, the dmg) plus SOURCE.txt and MANIFEST.json
+          bash tools/didle-release-files.sh sums didle-out "$VERSION"
 
       - name: Verify what was built (nothing is published here)
         env:
@@ -497,6 +520,10 @@ jobs:
           if [ -f "didle-out/didle-$VERSION-darwin-arm64.tar.gz" ]; then
             tar tzf "didle-out/didle-$VERSION-darwin-arm64.tar.gz" | grep -q "^didle-$VERSION/d2d/d2d$"
             out/tools/didlemanifest summary -in didle-out/MANIFEST.json | grep -q "darwin/arm64"
+          fi
+          if [ -f "didle-out/d.idle-$VERSION.dmg" ]; then
+            grep -q "  d.idle-$VERSION.dmg\$" didle-out/SHA256SUMS
+            ! grep -q "d.idle-$VERSION.dmg" didle-out/MANIFEST.json || { echo "the dmg must not be a manifest asset" >&2; exit 1; }
           fi
           # sign and verify with a THROWAWAY key made here, only to prove the tool chain; the real key is never used in this job
           out/tools/d2sign keygen -dir "$RUNNER_TEMP/throwaway" -name t
@@ -611,6 +638,12 @@ jobs:
     permissions:
       contents: write
     steps:
+      # only for tools/didle-release-files.sh (the release file set); nothing is built here
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: ${{ needs.build.outputs.bot_commit }}
+          persist-credentials: false
+          path: src
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: didle-signed
@@ -622,20 +655,14 @@ jobs:
           VERSION: ${{ needs.build.outputs.version }}
           CHANNEL: ${{ needs.build.outputs.channel }}
           MAC: ${{ needs.build.outputs.mac }}
+          DMG: ${{ needs.build.outputs.dmg }}
         run: |
           set -eu
           # Only the files the build and sign jobs made, at the top level; nothing else is a release asset.
-          # Six files; seven when the macOS archive is on (DIDLE_MAC_ENABLED or the `mac` input).
-          want="didle-$VERSION-linux-x86_64.tar.gz didle-$VERSION-windows-x86_64.zip SOURCE.txt MANIFEST.json MANIFEST.json.sig SHA256SUMS"
-          expect=6
-          if [ "$MAC" = true ]; then want="$want didle-$VERSION-darwin-arm64.tar.gz"; expect=7; fi
-          files=""
-          for f in $want; do
-            [ -f "didle-out/$f" ] || { echo "missing release file didle-out/$f" >&2; exit 1; }
-            files="$files didle-out/$f"
-          done
-          n=$(find didle-out -maxdepth 1 -type f | wc -l)
-          [ "$n" = "$expect" ] || { echo "didle-out holds $n top-level files, expected $expect" >&2; find didle-out -maxdepth 1 >&2; exit 1; }
+          # Six files; seven with the macOS archive (DIDLE_MAC_ENABLED or the `mac` input); eight with the notarized dmg
+          # (mac-sign ran). The check also requires SHA256SUMS to name exactly the summed files and every line to match.
+          # no pipe here: the default run shell has no pipefail, a pipe would hide a failed check
+          files=$(bash src/tools/didle-release-files.sh check didle-out "$VERSION" "$MAC" "$DMG")
           pre=""
           [ "$CHANNEL" = rc ] && pre="--prerelease"
           # A release for this tag may exist (drafts are not found by tag lookup, so list): refill a draft, never touch a published one.
