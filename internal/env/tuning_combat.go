@@ -23,7 +23,18 @@ type CombatTuning struct {
 	CrowdAdjacent  int // subtiles: a hostile this close is in melee reach and counts as adjacent (crowd rule, melee cast guard)
 	CrowdAbandonN  int // hostiles within 8 subtiles on a walk: abandon the walk, retreat 20+ subtiles, then portal
 	CrowdStepSec   int // a crowd-retreat step walk ends after this many seconds and counts as failed when the hero did not move (card nestfight)
-	CrowdFailSec   int // a failed retreat within this many seconds blocks another retreat: the potion and the fight come first (card pinfirst)
+	// Danger score (card dangerscore, internal/combat/danger.go): expected damage over the horizon against the life above the chicken line.
+	DangerScore       int // 0 = off (the crowd count rules and life lines decide alone)
+	DangerHorizonMs   int // damage window
+	DangerHitMs       int // one monster's time between two attacks (U)
+	DangerHitChance   int // percent of attacks that land (U: the hero's defence is not read)
+	DangerEliteMult   int // percent: damage of a unique, champion or minion over its base row (U)
+	DangerMeleeReach  int // subtiles a melee monster hits from
+	DangerRangedReach int // subtiles a shooter hits from
+	DangerDrinkAt     int // score in percent from which a potion is drunk before the normal lines
+	DangerLeaveAt     int // score in percent from which the hero drinks, else leaves (portal, else a step away)
+	DangerDrinkMaxPct int // a pre-emptive drink only at or below this life percent (no potion wasted on a full hero)
+	CrowdFailSec      int // a failed retreat within this many seconds blocks another retreat: the potion and the fight come first (card pinfirst)
 	// CrowdAbandonQuestN replaces CrowdAbandonN while a player-started quest chunk runs and its readiness is not "too hard"
 	// (0 = no override). Proving Ground L3: 21 to 30 hostiles stand at the arrival of the Dark Wood and Underground Passage.
 	CrowdAbandonQuestN int
@@ -113,7 +124,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
 		DrinkLifePct: 55, DrinkRejuvPct: 35, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
-		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
+		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastPerSkill: 1, CastMarginMs: 90, CastFCR: 0, LowManaWaitMs: 700, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
@@ -145,6 +156,16 @@ func combatKnobs() []Knob {
 		k("crowdAdjacent", "Melee reach for adjacent", "subtiles", "A hostile within this distance (centre to centre) is in melee reach and counts as adjacent: three or more make a town portal cast a non-escape (potion, else leave the game) and a crowd 'surrounded'. Default 8 from the live zombie reads (drills11), UNVERIFIED for other monsters.", float64(d.CrowdAdjacent), 3, 12, false),
 		k("crowdAbandonN", "Crowd abandon size", "count", "Hostiles within 8 subtiles on a travel or quest walk that make the bot abandon the walk at once, retreat 20+ subtiles and open a portal. 0 turns it off.", float64(d.CrowdAbandonN), 0, 30, false),
 		k("crowdStepSec", "Crowd retreat step limit", "s", "A crowd-retreat step walk is cut off after this many seconds and does not yield into a fight; a step that left the hero within 2 subtiles counts as a failed retreat at once (the old rule counted it when the 15 s safety context ended).", float64(d.CrowdStepSec), 1, 8, false),
+		k("dangerScore", "Danger score", "bool", "[dark-launch] 1 adds the expected damage score to the safety decision: damage the hostiles near the hero can deal in the next 2 s over the life above the chicken line; from 100 percent a potion is drunk, else the hero leaves (portal, else a step away), from 60 percent a potion is drunk early. 0 = the crowd count rules and life lines alone. Falls back to them whenever a monster has no damage term (card dangerscore).", float64(d.DangerScore), 0, 1, true),
+		k("dangerHorizonMs", "Danger horizon", "ms", "Damage window of the danger score.", float64(d.DangerHorizonMs), 1000, 4000, false),
+		k("dangerHitMs", "Danger attack interval", "ms", "Time between two attacks of one monster in the danger score (U: monstats has no attack frames; Andariel measured 1500 to 2000).", float64(d.DangerHitMs), 600, 3000, true),
+		k("dangerHitChance", "Danger hit chance", "%", "Share of attacks that land in the danger score (U: the hero's defence is not read).", float64(d.DangerHitChance), 30, 100, false),
+		k("dangerEliteMult", "Danger elite multiplier", "%", "Damage of a unique, champion or minion in the danger score over its base row (U).", float64(d.DangerEliteMult), 100, 300, false),
+		k("dangerMeleeReach", "Danger melee reach", "subtiles", "A melee monster at most this far hits at once; farther ones lose their walking time from the window.", float64(d.DangerMeleeReach), 1, 6, false),
+		k("dangerRangedReach", "Danger ranged reach", "subtiles", "A shooter at most this far hits at once.", float64(d.DangerRangedReach), 6, 20, false),
+		k("dangerDrinkAt", "Danger early drink at", "%", "Score in percent from which a healing potion is drunk before the normal drink line.", float64(d.DangerDrinkAt), 30, 100, false),
+		k("dangerLeaveAt", "Danger leave at", "%", "Score in percent from which the hero drinks if a potion is ready, else leaves.", float64(d.DangerLeaveAt), 60, 200, false),
+		k("dangerDrinkMaxPct", "Danger drink life ceiling", "%", "The early danger drink only happens at or below this life percent.", float64(d.DangerDrinkMaxPct), 50, 100, false),
 		k("crowdFailSec", "Failed retreat memory", "s", "After a failed crowd retreat the hero does not retreat again for this many seconds: it drinks when a potion is ready, else fights in place.", float64(d.CrowdFailSec), 1, 30, false),
 		k("crowdFarN", "Far crowd size", "count", "Hostiles within crowdFarRadius subtiles (archers and casters stand outside the 8 of crowdN) that make a far crowd: with life at or below crowdFarPct the hero opens a town portal, else drinks. 0 turns the far crowd rule off.", float64(d.CrowdFarN), 0, 20, false),
 		k("crowdFarPct", "Far crowd portal at life", "%", "In a far crowd, leave by portal (else drink a healing potion) at or below this life percent.", float64(d.CrowdFarPct), 30, 90, true),
