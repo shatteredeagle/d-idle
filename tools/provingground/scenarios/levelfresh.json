@@ -225,7 +225,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-b) = trigger.build sololeveling_sorceress_leveling. Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
+   "notes": "Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-b) = trigger.build sololeveling_sorceress_leveling plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
    "assert": [
     {
      "kind": "no_writes"
@@ -239,7 +239,7 @@
   },
   {
    "id": "level.fresh-andariel-sorc-b",
-   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (default equip), zero setup writes",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -271,7 +271,8 @@
      "quests.board": 1,
      "resource.pointsDecisions": 1,
      "resource.gearDecisions": 1,
-     "boss.retreat": 1
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
@@ -284,7 +285,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-b) = trigger.build sololeveling_sorceress_leveling. Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
+   "notes": "Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-b) = trigger.build sololeveling_sorceress_leveling plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
    "assert": [
     {
      "kind": "no_writes"
