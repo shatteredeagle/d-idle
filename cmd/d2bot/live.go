@@ -161,6 +161,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 		log.Warn("difficulty go state unreadable, starting without it", "err", err)
 	}
 	ref.p.Store(runner)
+	runner.SetModeApply(bot.NewModeApply(tuner, log))
 	wireGoldFarm(ref, runner)
 	wireQuestBoard(ip.State(), ref, runner, log.Info)
 	wirePoints(ip.State(), charName(), ref, runner, e, nil, db, nil)
