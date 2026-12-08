@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0cba2d431 12-07 23:50 `Merge agent/qsave16100: Merge branch 'main' into qsave` (qsave16100)
+- 25127ccff 12-07 23:48 `Merge branch 'main' into qsave` (-)
 - 7171421b0 12-07 23:42 `Merge agent/savedirs15800: savedirs: card` (savedirs15800)
 - 3a7c8fa39 12-07 22:30 `Merge agent/plandataflake: Merge branch 'main' into plandataflake` (plandataflake)
 - 7eb1dd90a 12-07 22:29 `Merge branch 'main' into plandataflake` (-)
@@ -241,6 +243,4 @@
 - eb85f8fb5 12-07 22:16 `Merge agent/macnotes0715: macnotes: card assignee` (macnotes0715)
 - c6661d60e 12-07 20:56 `Merge agent/rel015: rel015: macOS arm64 wording in notes, README, CHANGELOG` (rel015)
 - 01537a935 12-07 19:58 `Merge agent/necroofficial: necroofficial: Necromancer official row declares read.minions and the arena potion kit` (necroofficial)
-- 5f7f902c5 12-07 19:36 `Merge agent/policycheck: Merge branch 'main' into policycheck` (policycheck)
-- 96b8a741c 12-07 19:35 `Merge branch 'main' into policycheck` (-)
 <!-- statusgen:end -->
