@@ -133,14 +133,18 @@
 | labelpredict | proposed | - | `internal/scenario/predict.go`<br>`cmd/d2scenario/validate.go`<br>`cmd/d2scenario/validate_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/official.json` | - |
 | reachtest | proposed | - | `internal/reach`<br>`cmd/reachcheck` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
+| dangerscore | in-progress | - | `internal/combat/danger.go`<br>`internal/combat/danger_test.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/safety.go`<br>`internal/combat/crowd.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/dodge.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`docs/probes/dangerscore-2026-12.md`<br>`docs/research/danger-score-2026-12-05.md`<br>`docs/research/danger-score-fight-decisions-2026-12-08.md`<br>`docs/probes/dangerscore-2026-12.rows.json`<br>`data/darklaunch/combat.dangerScore.json`<br>`data/seeds/heldout.d/dangerscore.json`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/smokegame.go`<br>`cmd/d2scenario/herostage_test.go` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
+| updbase | proposed | - | `internal/didleupdate/base_override.go`<br>`internal/didleupdate/base_override_test.go`<br>`internal/didleupdate/adapter_env.go`<br>`docs/standalone-update.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
 | townbuycure | in-progress | - | `internal/boss/encounter.go`<br>`internal/boss/encounters.json`<br>`internal/boss/run.go`<br>`internal/boss/cure_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/hellrules_test.go`<br>`data/seeds/heldout.d/townbuy.json` | - |
+| updui | proposed | - | `internal/watch/update.go`<br>`internal/watch/update_test.go`<br>`internal/watch/web/settings.js`<br>`internal/watch/testdata/settings_test.cjs`<br>`internal/didleupdate/adapter.go`<br>`internal/didleupdate/adapter_test.go`<br>`internal/didleupdate/autocheck.go`<br>`internal/didleupdate/autocheck_test.go`<br>`cmd/didlebundle/update.go` | - |
+| rel016draft | proposed | - | `docs/releases/0.1.6-draft.md` | - |
 | decisions-mirror | deferred | - | `tools/backlog/decisions_mirror.py`<br>`backlog/decisions/` | - |
 | ready-meter | deferred | - | `internal/watch/unlockrisk.go`<br>`internal/watch/unlockrisk_test.go` | - |
 | andystage | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/encounter.go`<br>`internal/boss/run.go`<br>`internal/boss/pullhold_test.go`<br>`internal/env/tuning_boss.go`<br>`internal/env/tuning_merc.go`<br>`internal/merc/logs_test.go`<br>`internal/combat/position.go`<br>`internal/combat/pure_test.go`<br>`internal/combat/mercfield_test.go`<br>`cmd/d2bot/boss.go`<br>`docs/knobs.md`<br>`docs/contracts/merc-policy.md`<br>`internal/merc/gear_test.go`<br>`docs/research/andariel-staging-2026-12-05.md`<br>`docs/probes/andystage-2026-12-05.md`<br>`data/seeds/heldout.d/andystage.json`<br>`data/darklaunch/boss.pullHold.json` | - |
@@ -249,14 +253,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4c842f9bd 12-08 13:41 `Merge agent/gatefix: gatefix: pin attended B03/B12 floors, correct the inert claims in the gate registers` (gatefix)
-- 00987f8fd 12-08 12:48 `Merge agent/potiontrig: potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (potiontrig)
-- 19c0d4c38 12-08 12:33 `potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (-)
-- e6e615187 12-08 12:21 `Merge agent/gatefloors: gatefloors: card owns tiers.json` (gatefloors)
-- 807d48d8b 12-08 12:07 `gatefloors: merge origin/main, tiers rows for the nofloor scenarios` (-)
-- 6bd15e7f9 12-08 12:06 `Merge branch 'main' into potiontrig` (-)
-- c1e87d19b 12-08 11:56 `Merge agent/chickenprior: Merge branch 'main' into chickenprior` (chickenprior)
-- 8cd9da196 12-08 11:54 `Merge branch 'main' into chickenprior` (-)
-- 2fec938d1 12-08 11:41 `Merge branch 'main' into gatefloors` (-)
-- 0caed0e28 12-08 11:41 `Merge agent/gateconf: gateconf: leakcheck wording` (gateconf)
+- 5f8919222 12-08 14:51 `Merge agent/earnedsave: Merge branch 'main' into earnedsave` (earnedsave)
+- 96a589324 12-08 14:47 `Merge branch 'main' into earnedsave` (-)
+- 201c91661 12-08 14:33 `Merge agent/denpair: Merge branch 'main' into denpair` (denpair)
+- 8b8df7053 12-08 14:28 `Merge branch 'main' into denpair` (-)
+- 8028c4efe 12-08 14:22 `Merge agent/hardgates: Merge branch 'main' into hardgates` (hardgates)
+- b363d7566 12-08 14:21 `Merge agent/forkrule: Merge branch 'main' into forkrule` (forkrule)
+- abf489052 12-08 14:18 `Merge branch 'main' into hardgates` (-)
+- 712961ef2 12-08 14:18 `Merge branch 'main' into forkrule` (-)
+- 9f67ff9c1 12-08 14:11 `Merge agent/dangerscore: Merge branch 'main' into dangerscore` (dangerscore)
+- e6acece63 12-08 14:07 `Merge branch 'main' into dangerscore` (-)
 <!-- statusgen:end -->

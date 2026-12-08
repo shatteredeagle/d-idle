@@ -39,6 +39,8 @@ type smokeGame struct {
 	exp      int
 	gold     int
 	maxLife  int // `debug stat 7` (x256); 0 reads as 45
+	lifeCur  int // `debug stat 6` (x256) and `debug hit`; 0 follows the maximum (a hero never hurt)
+	hurt     bool
 	maxMana  int // `debug stat 9` (x256); 0 reads as the stand-in's 25
 	statPts  int
 	skillPts int
@@ -95,6 +97,13 @@ func (g *smokeGame) lifeMax() int {
 	return 45
 }
 
+func (g *smokeGame) lifeNow() int {
+	if !g.hurt {
+		return g.lifeMax()
+	}
+	return min(g.lifeCur, g.lifeMax())
+}
+
 func (g *smokeGame) manaMax() int {
 	if g.maxMana > 0 {
 		return g.maxMana
@@ -142,7 +151,7 @@ func (g *smokeGame) handle(line string) string {
 		return "frame=1 game_ms=40 tick=1\nok\n"
 	case f[0] == "state":
 		return fmt.Sprintf("screen=ingame class=%s name=Smoke difficulty=0 cam=30.70,13.70 walking=0 gold=%d str=15 life=%d/%d mana=%d/%d stamina=100/100 level=%d exp=%d pmode=NU gamemenu=0:0 merc=-\nok\n",
-			g.class, g.gold, g.lifeMax(), g.lifeMax(), g.manaMax(), g.manaMax(), g.level, g.exp)
+			g.class, g.gold, g.lifeNow(), g.lifeMax(), g.manaMax(), g.manaMax(), g.level, g.exp)
 	case f[0] == "items":
 		var b strings.Builder
 		for i, code := range g.pack {
@@ -203,6 +212,8 @@ func (g *smokeGame) handle(line string) string {
 				g.exp = num(3)
 			case 14:
 				g.gold = num(3)
+			case 6:
+				g.hurt, g.lifeCur = true, num(3)/256
 			case 7:
 				g.maxLife = num(3) / 256
 			case 9:
@@ -214,6 +225,9 @@ func (g *smokeGame) handle(line string) string {
 			return "ok\n"
 		case "skillpts":
 			g.skillPts = num(2)
+			return "ok\n"
+		case "hit": // the game's hurt path: current life down by the damage (V docs/forkcheats.md)
+			g.hurt, g.lifeCur = true, max(g.lifeNow()-num(2), 1)
 			return "ok\n"
 		case "give":
 			if len(f) < 3 {

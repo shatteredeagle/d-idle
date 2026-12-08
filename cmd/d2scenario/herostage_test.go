@@ -156,3 +156,50 @@ func TestPrepGrantsTheManaOfTheLevel(t *testing.T) {
 		}
 	}
 }
+
+// The requested life percentage is the LAST setup write (V nest-fight rows 2026-12-05: 35 requested, 73 to 75 read, because the
+// cut came before the points, the gear and the second full-life fill). Two classes; the read back is checked too.
+func TestLifePctSurvivesTheLaterFills(t *testing.T) {
+	scs, err := loadAll(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		s, err := findScenario(scs, "loadout.paladin-example-clone")
+		if err != nil {
+			t.Fatal(err)
+		}
+		s.Pre.FromSave, s.Pre.Level, s.Pre.FullLife, s.Pre.LifePct = "", 14, true, 35
+		s.Pre.HeroProfile = scenario.HeroPlayed
+		s.Matrix.Classes = []string{class}
+		su, err := scenario.BuildSetup(s, class, 11)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if su.LifePct != 35 {
+			t.Fatalf("%s: setup life pct %d", class, su.LifePct)
+		}
+		g, err := startSmokeGame(class)
+		if err != nil {
+			t.Fatal(err)
+		}
+		c := d2dctl.New(g.Path(), d2dctl.Options{})
+		ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+		work := t.TempDir()
+		_, why := prepHero(ctx, c, s, scenario.Run{ID: s.ID, Class: class, Seed: 11}, su, gainTables{hero.NameTables(), map[string]int{"Paladin": 6, "Sorceress": 8}, map[string]int{"Paladin": 8, "Sorceress": 4}},
+			prepPaths{ledger: filepath.Join(work, "l.jsonl"), data: work, state: work, hero: "Doofer"})
+		sv, _, serr := c.State(ctx)
+		c.Close()
+		cancel()
+		g.Close()
+		if serr != nil {
+			t.Fatal(serr)
+		}
+		if strings.Contains(why, "life percentage") {
+			t.Errorf("%s: %q", class, why)
+		}
+		if got := sv.Life.Cur * 100 / sv.Life.Max; got < 31 || got > 39 {
+			t.Errorf("%s: hero starts at %d%% life (%d of %d), want 35", class, got, sv.Life.Cur, sv.Life.Max)
+		}
+	}
+}

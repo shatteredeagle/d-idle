@@ -148,10 +148,59 @@
     const needsSw = mkSwitch(NEEDS_KEY, 'notify-needs', 'Tell me when something is waiting for me');
     alerts.append(at, mk(doc, 'p', 'd-set-hint', 'Kept on this device. They apply while this tab is open. The desktop launcher has its own switches (didle notify).'), soundLab, diedSw, needsSw, noteRow.row);
 
-    const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts], confirmText: 'Close', opener: env.opener, parent: env.parent });
+    // ---- Updates (design docs/design/update-path-2026-12-08.md, D3): the version, a Check now button (a click is the consent),
+    // and the opt-in "check when d.idle starts" (off by default). Nothing is downloaded here: a found update shows in the banner.
+    const upd = mk(doc, 'section', 'd-set-sec'); upd.dataset.section = 'updates'; upd.setAttribute('aria-labelledby', id + '-ut');
+    const ut = mk(doc, 'h3', 'd-set-h', 'Updates'); ut.id = id + '-ut';
+    const ver = mk(doc, 'p', 'd-set-hint', '');
+    const chk = btn(doc, 'Check now', 'primary', 'update-check');
+    const chkRow = row(doc, chk, id + '-chkwhy');
+    const auto = mk(doc, 'input'); auto.type = 'checkbox'; auto.id = id + '-update-auto'; auto.dataset.key = 'update-auto';
+    const autoLab = mk(doc, 'label', 'd-set-check'); autoLab.setAttribute('for', auto.id);
+    autoLab.append(auto, mk(doc, 'span', '', 'Check for updates when d.idle starts'));
+    const autoWhy = mk(doc, 'p', 'd-set-hint', 'Off unless you turn it on. At most once a day it asks github.com whether a newer d.idle exists (your address and version are visible to GitHub). Nothing is downloaded without your click.');
+    upd.append(ut, ver, chkRow.row, autoLab, autoWhy);
+    upd.hidden = true; // shown only when the updater answers (a build without one has nothing to show)
+    const getJ = (path) => env.fetch(path, { cache: 'no-store', credentials: 'same-origin' }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+    function paintVer(st) {
+      const bits = ['d.idle ' + (st.running || 'unknown version')];
+      const lc = st.last_check && Date.parse(st.last_check) > 0 ? new Date(st.last_check) : null;
+      bits.push(lc ? 'Last check: ' + lc.toLocaleString() : 'Not checked since this start');
+      ver.textContent = bits.join('. ') + '.';
+      if (st.available && st.available.version) chkRow.line.textContent = 'Update ' + st.available.version + ' is available. The bar at the bottom of the page has the Download button.';
+      else if (st.last_error) chkRow.line.textContent = 'The last check failed: ' + st.last_error;
+      else if (lc) chkRow.line.textContent = 'You are up to date.';
+      chkRow.line.hidden = !chkRow.line.textContent;
+    }
+    let updBusy = false;
+    chk.addEventListener('click', () => {
+      if (updBusy) return;
+      updBusy = true; chk.disabled = true; chkRow.line.textContent = 'Checking...'; chkRow.line.hidden = false;
+      post('/api/update/check', {}).then((r) => getJ('/api/update/status').then((st) => { paintVer(st); if (!r.ok) { chkRow.line.textContent = r.error; toast('bad', r.error); } }, () => { chkRow.line.textContent = r.ok ? '' : r.error; }))
+        .then(() => { updBusy = false; chk.disabled = false; });
+    });
+    auto.addEventListener('change', () => {
+      const want = auto.checked;
+      auto.disabled = true;
+      post('/api/update/setting', { check_on_start: want }).then((r) => {
+        auto.disabled = false;
+        if (r.ok) toast('good', want ? 'Update check on start is on.' : 'Update check on start is off.');
+        else { auto.checked = !want; toast('bad', r.error); }
+      });
+    });
+    function loadUpd() {
+      return getJ('/api/update/status').then((st) => {
+        if (typeof st.state !== 'string') return;
+        paintVer(st);
+        upd.hidden = false;
+        return getJ('/api/update/settings').then((v) => { autoLab.hidden = autoWhy.hidden = !v.available; auto.checked = !!v.check_on_start; }, () => { autoLab.hidden = autoWhy.hidden = true; });
+      }, () => {}); // no updater on this server: the section stays hidden
+    }
+
+    const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts, upd], confirmText: 'Close', opener: env.opener, parent: env.parent });
     h.sheet.className += ' d-set';
-    const ready = load().then(() => {
-      const want = env.section === 'alerts' ? alerts : env.section === 'rules' ? rules : null;
+    const ready = Promise.all([load(), loadUpd()]).then(() => {
+      const want = env.section === 'alerts' ? alerts : env.section === 'rules' ? rules : env.section === 'updates' ? upd : null;
       if (want && want.scrollIntoView) want.scrollIntoView({ block: 'start' });
     });
     return Object.assign(h, { ready, reload: load });
