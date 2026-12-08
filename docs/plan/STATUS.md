@@ -249,14 +249,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0f79fb4d9 12-08 11:20 `Merge agent/gatesA: Merge branch 'main' into gatesA` (gatesA)
 - 6568e6ff4 12-08 11:20 `Merge agent/gatesD: Merge branch 'main' into gatesd` (gatesD)
 - c8994a3b9 12-08 11:20 `Merge agent/gatesB: Merge branch 'main' into gatesb` (gatesB)
 - 2e01b066b 12-08 11:20 `Merge agent/soloplaygates: Merge branch 'main' into soloplaygates` (soloplaygates)
 - 1048936f4 12-08 11:20 `Merge agent/gatesC: Merge branch 'main' into gatesC` (gatesC)
+- 6d4974e52 12-08 11:15 `Merge branch 'main' into gatesA` (-)
 - 69a39e50a 12-08 11:15 `Merge branch 'main' into gatesd` (-)
 - ac1dcb714 12-08 11:15 `Merge branch 'main' into gatesb` (-)
 - 4894ba23a 12-08 11:15 `Merge branch 'main' into soloplaygates` (-)
 - 99ba96ebf 12-08 11:15 `Merge branch 'main' into gatesC` (-)
-- 7ab59c7e6 12-08 11:10 `Merge agent/sorcfaith: sorcfaith: faithful SoloLeveling Sorceress table restored, vitality-first kept as variant, sorc-c row` (sorcfaith)
-- 49a377828 12-08 10:37 `Merge agent/meleefloor: meleefloor: research doc on the melee life floor of the underground_passage road, card` (meleefloor)
 <!-- statusgen:end -->
