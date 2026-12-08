@@ -1425,6 +1425,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ladder-live-2026-11-29.md](probes/ladder-live-2026-11-29.md): Ladder rows in the real game.exe 1.14d, single player (live check for fidelity PR L1) (status: final 2026-11-29 (agent ladderlive). Tags: V verified live (how said), U unverified. Real game.exe under...)
 - [ledger-review-2026-11-28.md](probes/ledger-review-2026-11-28.md): Dark ledger review, 2026-11-28 (reviewer, branch agent/ledgerrev) (status: current. Read-only review of every open row in `data/darklaunch/*.json` at main `11261bcc9`. Question per...)
 - [levelfresh-2026-12-05.md](probes/levelfresh-2026-12-05.md): Fresh to clvl 18 leveling, farmSchedule off against on (card levelfresh) (status: PARTIAL (2026-12-06). Row `level.fresh-clvl18`, runner `tools/provingground/levelfresh.sh`. Tags: V = run...)
+- [linux-bundle-smoke-2026-12-08.md](probes/linux-bundle-smoke-2026-12-08.md): Packaged Linux bundle smoke (2026-12-08)
 - [live-feed-resume-2-2026-12-05.md](probes/live-feed-resume-2-2026-12-05.md): Live video resume, second look (2026-12-05)
 - [live-feed-resume-2026-12-05.md](probes/live-feed-resume-2026-12-05.md): Live video resume after a page switch (2026-12-05)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
