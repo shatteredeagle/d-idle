@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -371,5 +372,34 @@ func TestKillStopCountsKilltime(t *testing.T) {
 	k.Feed([]byte(`{"msg":"killtime","monster":"Andariel","vtMs":2000}`), t0)
 	if !k.killed {
 		t.Fatal("a minion or merc kill (killtime only) starts the grace")
+	}
+}
+
+// A minion class's official row must declare read.minions (the d2d is started with --read-combat only then): without it the
+// army census falls back to the snapshot, the upkeep reads no minion alive and the hero fights alone (card necroofficial,
+// seeds 9763-9771 read RED 0 of 9). Checked for every shipped official row of any class, from the combat profile, no class names.
+func TestOfficialRowsDeclareReadMinionsFromTheProfile(t *testing.T) {
+	scs, err := scenario.LoadDir("../../tools/provingground/scenarios")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for _, sc := range scs {
+		if !strings.HasPrefix(sc.ID, "official.") {
+			continue
+		}
+		for _, class := range sc.Matrix.Classes {
+			want, err := arenaNeeds(class, sc.Trigger.Build)
+			if err != nil {
+				t.Fatalf("%s: %v", sc.ID, err)
+			}
+			seen[class] = true
+			if got := slices.Contains(sc.Needs, d2dctl.CapReadMinions); got != (len(want) > 0) {
+				t.Errorf("%s (%s): needs read.minions = %v, the combat profile says %v", sc.ID, class, got, len(want) > 0)
+			}
+		}
+	}
+	if !seen["Necromancer"] || !seen["Sorceress"] {
+		t.Errorf("the check must cover a minion class and a plain caster, saw %v", seen)
 	}
 }
