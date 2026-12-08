@@ -63,7 +63,7 @@ with sync_playwright() as p:
                 ml = [x for x in r["summary"] if x.startswith("Mercenary: ")]
                 gl = [x for x in r["summary"] if x.startswith("Gear: ")]
                 if len(ml) != 1 or len(gl) != 1: e.append(f"summary needs one Mercenary and one Gear line, has {len(ml)} and {len(gl)}")
-                elif name == "sorceress" and not (re.match(r"Mercenary: .+, level \d+, alive\.$", ml[0]) and re.match(r"Gear: .+ \(weapon\), .+ \(armor\), gear tier \d\.$", gl[0])): e.append("merc/gear lines: " + ml[0] + " / " + gl[0])
+                elif name == "sorceress" and not (re.match(r"Mercenary: .+, level \d+, alive\.$", ml[0]) and re.match(r"Gear: .+ \(weapon\), .+ \(armor\), gear tier (\d|normal|exceptional|elite)\.$", gl[0])): e.append("merc/gear lines: " + ml[0] + " / " + gl[0])
                 elif name == "paladin" and gl[0] != "Gear: not read yet.": e.append("paladin gear line should say not read yet: " + gl[0])
                 if r["advOpen"] or not r["advVis"]: e.append("Advanced is not collapsed by default")
                 if w == 390 and r["height"] > 1400: e.append(f"page is {r['height']} px tall at 390 px with Advanced collapsed")
