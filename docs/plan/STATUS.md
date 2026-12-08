@@ -245,14 +245,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 201ac011e 12-08 08:48 `Merge agent/splitbandy: Merge branch 'main' into splitbandy` (splitbandy)
 - e5d05765d 12-08 08:48 `Merge agent/gateprof: Merge branch 'main' into gateprof` (gateprof)
 - e2048c88b 12-08 08:48 `Merge agent/fightdesk: Merge branch 'main' into fightdesk` (fightdesk)
+- 7d87c5a2b 12-08 08:45 `Merge branch 'main' into splitbandy` (-)
 - e88f52399 12-08 08:45 `Merge branch 'main' into gateprof` (-)
 - e4fb84faa 12-08 08:45 `Merge branch 'main' into fightdesk` (-)
 - a345468c4 12-08 08:39 `Merge agent/bossmoderows: Merge branch 'main' into bossmoderows` (bossmoderows)
 - 44bbc3c85 12-08 08:39 `Merge agent/marks: Merge branch 'main' into marks` (marks)
 - 8c8587f93 12-08 08:39 `Merge agent/vfromgate: Merge branch 'main' into vfromgate` (vfromgate)
 - 45a6df3e8 12-08 08:38 `Merge agent/ignorelist: Merge branch 'main' into ignorelist` (ignorelist)
-- e934aa84d 12-08 08:35 `Merge branch 'main' into bossmoderows` (-)
-- 8e9f757fb 12-08 08:35 `Merge branch 'main' into marks` (-)
 <!-- statusgen:end -->
