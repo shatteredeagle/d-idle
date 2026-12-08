@@ -639,8 +639,6 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 |---|---|---|---|---|---|---|
 | leveler.gearScore | 0 | 0..1 | bool | 0 | 1 | 0 (default): the leveler's equip and shop steps rate items with leveler.scoreOf. 1: they rate worn and pack items (and vendor stock) with internal/gearscore, a resist-capped weighted sum whose weights are data (weights.json), measured against the hero's resists without the replaced piece. Opt-in experiment (card slgear), documented in docs/gear-score-equip.md; applies only where the bot decides gear (resource.gearDecisions 1). Not a dark-launch row: default stays 0 and it is not a feature rollout. |
 | leveler.farmSchedule | 1 | 0..1 | bool | 1 | 1 | 1 (default): a class whose level plan v3 row is not active (the default Sorceress) farms Act 1 by the level banded schedule internal/plandata/farmband.json (measured XP: Catacombs from clvl 13 to 21 instead of Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains); Act 2 and later rows stay as in progression-normal.json. 0 keeps progression-normal.json for Act 1 too. Classes with an active v3 plan are never changed. Card farmsched, docs/research/farm-schedule-2026-12-05.md. |
-
-Fields without a knob entry:
 <!-- knobdump:end -->
 
 ### Fields without a Knob entry (V)
