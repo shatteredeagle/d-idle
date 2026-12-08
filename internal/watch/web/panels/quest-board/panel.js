@@ -61,19 +61,19 @@ export function minutesText(m) {
   return m[1] && m[1] !== m[0] ? 'about ' + m[0] + ' to ' + m[1] + ' min' : 'about ' + m[0] + ' min';
 }
 
-// The Ether the API reports as [{kind, amount}]: `pays` on an offer (what Hand in will pay), `awarded` / `paid` after it.
+// The Vault points (the API's ether kind) the API reports as [{kind, amount}]: `pays` on an offer (what Hand in will pay), `awarded` / `paid` after it.
 // Empty while the API omits them (no wallet, or nothing left to earn).
 function etherSum(p) {
   return Array.isArray(p) ? p.reduce((n, x) => n + (x && x.kind === 'ether' && x.amount > 0 ? x.amount : 0), 0) : 0;
 }
 export function paysText(p) {
   const n = etherSum(p);
-  return n ? 'pays ' + n + ' Ether' : '';
+  return n ? 'pays ' + n + ' Vault points' : '';
 }
-// awardText is the payoff: '+N Ether' in the toast and under the reward line of a done quest.
+// awardText is the payoff: '+N Vault points' in the toast and under the reward line of a done quest.
 export function awardText(p) {
   const n = etherSum(p);
-  return n ? '+' + n + ' Ether' : '';
+  return n ? '+' + n + ' Vault points' : '';
 }
 
 export function modeLine(mode) {

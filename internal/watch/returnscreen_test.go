@@ -532,7 +532,7 @@ func TestReturnWaitingWiredFromBoard(t *testing.T) {
 			f.QuestBoard.Bind(viewDesk{v: questboard.View{}})
 			in := input(t, class, evSorc)
 			in.Waiting = f.returnWaiting()
-			if h := string(RenderReturn(BuildReturn(in), false)); !strings.Contains(h, "Nothing needs you") {
+			if h := string(RenderReturn(BuildReturn(in), false)); !strings.Contains(h, "Nothing is waiting for you") {
 				t.Error("empty board must show the empty state")
 			}
 			f.QuestBoard.Bind(viewDesk{v: questboard.View{
@@ -546,7 +546,7 @@ func TestReturnWaitingWiredFromBoard(t *testing.T) {
 					t.Errorf("missing %q", want)
 				}
 			}
-			if strings.Contains(h, "Nothing needs you") {
+			if strings.Contains(h, "Nothing is waiting for you") {
 				t.Error("empty state shown")
 			}
 		})
