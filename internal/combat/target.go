@@ -127,6 +127,9 @@ type HostileCtx struct {
 	ThreatReactSec float64
 	// ShooterKillMin > 0: ranged monsters whose peak hit (ShooterPeak) is at least this, unblockable, are fought first.
 	ShooterKillMin int
+	// Data and MonDmgPct (bot.monDmgPct 1) make the ShooterKillMin test read the damage columns as percentages.
+	Data      *data.DB
+	MonDmgPct bool
 	// OffLevel, when set, reports a subtile the current level does not contain: a unit standing there belongs to the
 	// neighbouring level (d2d lists it across a shared border) and is no target (card smithfix).
 	OffLevel func(x, y int) bool
@@ -227,7 +230,11 @@ func Hostiles(snap *d2.Snapshot, hc HostileCtx) []Target {
 			t.KillFast = true
 		}
 		if hc.ShooterKillMin > 0 {
-			if peak, unb := ShooterPeak(mon, p.Difficulty); unb && peak >= hc.ShooterKillMin {
+			peak, unb := ShooterPeak(mon, p.Difficulty)
+			if hc.MonDmgPct {
+				peak, unb = ShooterPeakPct(hc.Data, mon, p.Difficulty)
+			}
+			if unb && peak >= hc.ShooterKillMin {
 				t.KillFast = true
 			}
 		}
