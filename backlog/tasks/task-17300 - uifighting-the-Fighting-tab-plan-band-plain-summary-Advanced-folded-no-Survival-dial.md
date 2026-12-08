@@ -95,6 +95,4 @@ Why: build pages redesign review problems 9, 10 and 11 (docs/research/ui-build-p
 - [x] #4 fightcheck.py passes at 390 and 1280 px for Sorceress and Paladin; page at most 1400 px tall at 390 px collapsed; Go and node tests pass
 <!-- AC:END -->
 
-## Result
-
 result: "Fighting page: plan band, summary from GET /api/loadout summary[] (loadoutSummary: casts, support, movement, not learned, where the list comes from; merc and gear are not in the view so they are not said), editor behind Advanced (opens with ?advanced=1 or ?words=1), Survival card removed from the page and its script. The Survival routes and stored choice stay and are readable; no mapping from the stored value to the Policy Boldness dial exists in the backend, so the stored value is inert. Advisor switch is a 44 px switch; locked Apply: new optional price and have on the advisor view show the price against the balance (cmd/d2bot wiring is not in this card, so a real bot shows how it is earned: Apply is earned by saving, it has no price today); tally is not on the page. Tests: fightcheck.py, TestLoadoutSummary, TestLoadoutPanelsJS. Not verified live."
