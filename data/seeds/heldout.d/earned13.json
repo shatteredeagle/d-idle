@@ -1,0 +1,10 @@
+{
+ "earned13_andariel": {
+  "key": "earned13",
+  "decided": "2026-12-08 (coordinator brief, card earned13)",
+  "registered_before_any_run": true,
+  "claim": "More earned Andariel evidence on the current main tip: fresh Sorceress (level.fresh-andariel-sorc-a, default build) and fresh Paladin (level.fresh-andariel-b, sololeveling_paladin_start + leveler.gearScore 1); zero setup writes",
+  "seeds": {"sorceress": [2720, 2721, 2722, 2723, 2724, 2725, 2726, 2727], "paladin": [2620, 2621, 2622, 2623, 2624, 2625, 2626, 2627]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
