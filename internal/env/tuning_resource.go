@@ -48,17 +48,19 @@ type ResourceTuning struct {
 	ManaPaysCasts    int // below the mana-drink line a caster still skips the potion while its mana pays this many casts of the cheapest spell; 0 = always drink at the line
 	MinFieldBeltPct  int // leave town only with at least this % of the planned healing potions; 0 = off
 
-	GearGateMode    int // 0 hard (old binary gate), 1 graded risk (docs/gear-gate.md)
-	GearRiskMedium  int // risk points at which gear risk is medium
-	GearRiskHigh    int // risk points at which gear risk is high and the field is closed
-	GearDeathsHigh  int // deaths in the hour or in one area from which deaths add gear risk
-	GearDecisions   int // who makes equipment decisions: 0 = the player (the bot never equips, swaps or buys gear), 1 = the bot (legacy; drills, soaks, measured runs, the Gear Sets unlock); docs/gear-policy.md
-	PointsApi       int // 1: the read-only points sheet (GET /api/hero/points) and the Points tile are served; spending is always an explicit player POST (docs/points.md)
-	PointsDecisions int // who spends stat and skill points: 0 = the player (the bot banks them and asks), 1 = the bot from its plan table (legacy; drills, soaks, measured runs, or a hero whose autopilot switch is on); docs/points.md
-	EarlyGearMax    int // below this clvl armor is ignored and only weapon-dependent classes need a weapon (docs/sme/early-gear-policy.md); 0 = off
-	TripBudget      int // finished town trips allowed per TripWindowMin before a thin belt no longer sends the bot home; 0 = no budget
-	TripWindowMin   int // minutes the trip budget looks back
-	TripGoldFloor   int // below this gold a thin belt does not trigger a retreat (a trip could not restock) and town buys only one portal scroll; 0 = off
+	GearGateMode      int // 0 hard (old binary gate), 1 graded risk (docs/gear-gate.md)
+	GearRiskMedium    int // risk points at which gear risk is medium
+	GearRiskHigh      int // risk points at which gear risk is high and the field is closed
+	GearDeathsHigh    int // deaths in the hour or in one area from which deaths add gear risk
+	GearGateLevel     int // clvl from which missing potions and gold count against the character in the gear gate; 5 = the old constant (resource.GearGateLevel)
+	PotionTripMinGold int // gold below which no potion is bought and no potion trip is raised; 30 = the old constant (a Minor Healing Potion)
+	GearDecisions     int // who makes equipment decisions: 0 = the player (the bot never equips, swaps or buys gear), 1 = the bot (legacy; drills, soaks, measured runs, the Gear Sets unlock); docs/gear-policy.md
+	PointsApi         int // 1: the read-only points sheet (GET /api/hero/points) and the Points tile are served; spending is always an explicit player POST (docs/points.md)
+	PointsDecisions   int // who spends stat and skill points: 0 = the player (the bot banks them and asks), 1 = the bot from its plan table (legacy; drills, soaks, measured runs, or a hero whose autopilot switch is on); docs/points.md
+	EarlyGearMax      int // below this clvl armor is ignored and only weapon-dependent classes need a weapon (docs/sme/early-gear-policy.md); 0 = off
+	TripBudget        int // finished town trips allowed per TripWindowMin before a thin belt no longer sends the bot home; 0 = no budget
+	TripWindowMin     int // minutes the trip budget looks back
+	TripGoldFloor     int // below this gold a thin belt does not trigger a retreat (a trip could not restock) and town buys only one portal scroll; 0 = off
 
 	RecoveryOn           int // 1: a broke character pauses its quest step and farms gold in a safe area (docs/recovery.md); 0 = old behaviour
 	RecoveryKitGold      int // recovery starts when gold is below this and the missing kit costs more than the gold
@@ -102,7 +104,7 @@ func DefaultResourceTuning() ResourceTuning {
 		MercDeadPack: 2,
 		FleeLifePct:  50, KitTPGold: 100, KitPotionGold: 30, PovertyMargin: 60, PovertyLevels: 4,
 		RetreatBelt: 0, RetreatCountPack: 1, ManaPaysCasts: 3, MinFieldBeltPct: 0,
-		PointsApi: 1, GearGateMode: 1, GearRiskMedium: 3, GearRiskHigh: 6, GearDeathsHigh: 4, EarlyGearMax: 15,
+		PointsApi: 1, GearGateMode: 1, GearRiskMedium: 3, GearRiskHigh: 6, GearDeathsHigh: 4, EarlyGearMax: 15, GearGateLevel: 5, PotionTripMinGold: 30,
 		TripBudget: 3, TripWindowMin: 10, TripGoldFloor: 300,
 		PackBufferPct: 100, PackBufferGold: 250, PackBufferKeepCells: 8, PackBufferLowPct: 50, BeltRefillSec: 60, BeltRefillRadius: 12,
 		RecoveryOn: 1, RecoveryKitGold: 500, RecoveryTargetGold: 900, RecoveryMaxMin: 45, RecoveryCooldownMin: 15, RecoveryStallMin: 20, RecoveryStallGold: 100, RecoveryStallHoldMin: 60, RecoveryPotionFloor: 2, RecoveryManaFloor: 2, RecoveryXPPick: 1, RecoveryKitGate: 1, KitGateLevel: 8, KitMinHP: 4, KitMinMP: 3, KitTripCap: 2, RecoveryMaxAreaAbove: 1, BRAttempts: 3, BRLevelGap: 2,
