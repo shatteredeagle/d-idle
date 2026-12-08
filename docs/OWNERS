@@ -136,8 +136,10 @@ backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-poti
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  packbuffer
 backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md  credit-runner  bossmoderows
 backlog/tasks/task-18300 - fightmerc-the-Fighting-summary-shows-the-hired-mercenary-and-the-gear-line.md  live-agent  fightdesk
+backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md  credit-runner  gateprof
 backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md  credit-runner  vfromgate
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
+backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md  credit-runner  gateprof
 backlog/tasks/task-19200 - fightdesk-wire-the-real-desk-to-the-Fighting-merc-and-gear-lines.md  live-agent  fightdesk
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
@@ -350,6 +352,7 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
+docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
 docs/process/run-labels.md  credit-runner  vfromgate
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
@@ -631,19 +634,27 @@ internal/resource/tuning.go  credit-runner  beltrefill
 internal/resource/tuning.go  credit-runner  packbuffer
 internal/resource/types.go  credit-runner  beltrefill
 internal/resource/types.go  credit-runner  packbuffer
+internal/scenario/earned.go  credit-runner  gateprof
 internal/scenario/earned.go  credit-runner  vfromgate
+internal/scenario/gateprofile.go  credit-runner  gateprof
 internal/scenario/gateprofile.go  credit-runner  vfromgate
+internal/scenario/gateprofile_test.go  credit-runner  gateprof
 internal/scenario/gateprofile_test.go  credit-runner  vfromgate
 internal/scenario/geartier_test.go  credit-runner  arenagates
+internal/scenario/labelrows_test.go  credit-runner  gateprof
 internal/scenario/labelrows_test.go  credit-runner  labelrows2
 internal/scenario/labelrows_test.go  credit-runner  vfromgate
+internal/scenario/ledger.go  credit-runner  gateprof
 internal/scenario/ledger.go  credit-runner  vfromgate
 internal/scenario/official.go  credit-runner  levelfresh
 internal/scenario/result.go  credit-runner  levelfresh
+internal/scenario/runlabel.go  credit-runner  gateprof
 internal/scenario/runlabel.go  credit-runner  vfromgate
 internal/scenario/scenario.go  credit-runner  arenagates
+internal/scenario/scenario.go  credit-runner  gateprof
 internal/scenario/scenario.go  credit-runner  vfromgate
 internal/scenario/setup.go  credit-runner  arenagates
+internal/scenario/setup.go  credit-runner  gateprof
 internal/scenario/setup.go  credit-runner  vfromgate
 internal/scenario/setup_test.go  credit-runner  arenagates
 internal/splits/splits.json  credit-runner  sweepnight
@@ -717,6 +728,7 @@ tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
+tools/provingground/golden/setup-played.tsv  credit-runner  gateprof
 tools/provingground/golden/setup-played.tsv  live-agent  engagefix
 tools/provingground/levelfresh.sh  credit-runner  levelfresh
 tools/provingground/levelfresh.sh  live-agent  slgear
@@ -749,6 +761,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-blizzard
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
+tools/provingground/scenarios/official.json  credit-runner  gateprof
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb

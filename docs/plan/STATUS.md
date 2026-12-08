@@ -127,6 +127,7 @@
 | upd014compat | proposed | - | `docs/probes/manifest-014-compat-2026-12-08.md` | - |
 | fightdesk | in-progress | - | `cmd/d2bot/loadoutgear.go`<br>`cmd/d2bot/loadoutgear_test.go`<br>`cmd/d2bot/loadoutwire.go`<br>`cmd/d2bot/loadoutwire_test.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go`<br>`tools/uishots/fightcheck.py`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`tools/uishots/fixtures_loadout.go`<br>`backlog/tasks/task-18300 - fightmerc-the-Fighting-summary-shows-the-hired-mercenary-and-the-gear-line.md`<br>`backlog/tasks/task-19200 - fightdesk-wire-the-real-desk-to-the-Fighting-merc-and-gear-lines.md` | - |
 | bossmoderows | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encmodes.go`<br>`internal/boss/encmodes_test.go`<br>`internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`docs/modevars.md`<br>`backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md`<br>`data/modevars/hardcore.json`<br>`internal/bot/config.go`<br>`internal/bot/mode.go`<br>`internal/bot/mode_test.go`<br>`internal/modevars/modevars.go`<br>`internal/modevars/modevars_test.go` | - |
+| gateprof | proposed | - | `tools/provingground/scenarios/official.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md`<br>`backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
@@ -244,7 +245,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e5d05765d 12-08 08:48 `Merge agent/gateprof: Merge branch 'main' into gateprof` (gateprof)
 - e2048c88b 12-08 08:48 `Merge agent/fightdesk: Merge branch 'main' into fightdesk` (fightdesk)
+- e88f52399 12-08 08:45 `Merge branch 'main' into gateprof` (-)
 - e4fb84faa 12-08 08:45 `Merge branch 'main' into fightdesk` (-)
 - a345468c4 12-08 08:39 `Merge agent/bossmoderows: Merge branch 'main' into bossmoderows` (bossmoderows)
 - 44bbc3c85 12-08 08:39 `Merge agent/marks: Merge branch 'main' into marks` (marks)
@@ -252,6 +255,4 @@
 - 45a6df3e8 12-08 08:38 `Merge agent/ignorelist: Merge branch 'main' into ignorelist` (ignorelist)
 - e934aa84d 12-08 08:35 `Merge branch 'main' into bossmoderows` (-)
 - 8e9f757fb 12-08 08:35 `Merge branch 'main' into marks` (-)
-- 616499017 12-08 08:35 `Merge branch 'main' into vfromgate` (-)
-- 39da9b1f8 12-08 08:35 `Merge branch 'main' into ignorelist` (-)
 <!-- statusgen:end -->
