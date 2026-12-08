@@ -249,6 +249,7 @@ data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
 data/seeds/heldout.d/dangerscore.json  credit-runner  dangerscore
+data/seeds/heldout.d/earned17.json  credit-runner  phase2arms
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/slgear.json  live-agent  slgear
@@ -396,6 +397,7 @@ docs/research/ignore-list-draft-2026-12-08.md  credit-runner  ignorelist
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/pack-buffer-2026-12-05.md  credit-runner  packbuffer
+docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/plan-page-respec-2026-12-08.md  credit-runner  planrespec
 docs/research/plan-page-respec-2026-12-08.md  credit-runner  planrespecgo
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -826,6 +828,7 @@ tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  credit-runner  sorcenergy2
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
+tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  credit-runner  sorcgear
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
@@ -839,6 +842,7 @@ tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  labelpredict
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
+tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
 tools/provingground/scenarios/levelfresh.json  credit-runner  sorcgear
 tools/provingground/scenarios/levelfresh.json  live-agent  slgear
 tools/provingground/scenarios/loadout-atk.json  credit-runner  arenagates
@@ -868,6 +872,7 @@ tools/provingground/scenarios/official.json  credit-runner  gateprof
 tools/provingground/scenarios/official.json  credit-runner  labelpredict
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
+tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  engagefix
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
