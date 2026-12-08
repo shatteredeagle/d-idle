@@ -234,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b25adabf1 12-08 01:33 `Merge agent/uicheckwait: Merge branch 'main' into uicheckwait` (uicheckwait)
+- 764909a9a 12-08 01:31 `Merge branch 'main' into uicheckwait` (-)
 - d5afd7732 12-08 01:24 `Merge agent/labelrows: Merge branch 'main' into labelrows` (labelrows)
 - 55faf9052 12-08 01:22 `Merge branch 'main' into labelrows` (-)
 - 134d08609 12-08 01:17 `Merge agent/policycompact: Merge branch 'main' into TASK-17600` (policycompact)
@@ -242,6 +244,4 @@
 - ad4761bb3 12-08 00:55 `Merge agent/uifighting: Merge branch 'main' into uifighting` (uifighting)
 - d558f0c32 12-08 00:53 `Merge branch 'main' into uitreeplan` (-)
 - 975de3126 12-08 00:53 `Merge branch 'main' into uifighting` (-)
-- 1a8a9de29 12-08 00:47 `Merge agent/uipolicyplan: Merge branch 'main' into uipolicyplan` (uipolicyplan)
-- 52a3e907b 12-08 00:47 `Merge agent/ordercreate17500: Merge branch 'main' into ordercreate` (ordercreate17500)
 <!-- statusgen:end -->
