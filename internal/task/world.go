@@ -212,6 +212,8 @@ type World struct {
 	BarracksLifeWaiver                int // levels above BarracksMinLevel after which the life floor is waived (0 = never)
 	// DenMinLevel is the Normal clvl floor of Den of Evil for this class (caster or melee knob, bot fills it); 0 = no class floor.
 	DenMinLevel int
+	// DenNoKitMinLevel overrides the Den entry's kit-less floor (campaign.denNoKitMinLevel, the bot fills it); 0 = the entry's own constant.
+	DenNoKitMinLevel int
 
 	NoTownPortal bool // the running step carries Constraints.NoTownPortal (Ancients): no step may plan a town portal
 }

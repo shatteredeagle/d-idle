@@ -5,6 +5,7 @@ type CampaignTuning struct {
 	ImbueMinLevel     int // clvl below which the optional Imbue quest (Tools of the Trade) is skipped
 	DenMinLevelCaster int // clvl at which a caster (or a bow-less Amazon) enters the Den of Evil
 	DenMinLevelMelee  int // same for melee classes and a bowed Amazon
+	DenNoKitMinLevel  int // clvl floor of the Den for a hero with no town portal and under 3 healing potions (a fresh hero); 5 = the old constant
 	ImbueNeedsMerc    int // 1: the Imbue quest also needs a living merc (the Barracks walk is the Soaky death road)
 	// Guided journey (docs/campaign.md): the veto window of a floor question, the level-step time before the hero offers
 	// to go at the floor, and the default go-at policy of a hero that never chose one.
@@ -38,7 +39,7 @@ type RouteTuning struct {
 }
 
 func DefaultCampaignTuning() CampaignTuning {
-	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3,
+	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3, DenNoKitMinLevel: 5,
 		JourneyAskWaitMin: 10, JourneyFarmBudgetMin: 30}
 }
 func DefaultRouteTuning() RouteTuning {
@@ -58,6 +59,8 @@ func routeKnobs() []Knob {
 			Desc: "Sorceress, Necromancer, Druid and a bow-less Amazon enter the Den of Evil (always the first quest) only from this clvl; below it they level in Blood Moor (log: den: waiting for clvl N in Blood Moor). SME: a ~40 life caster dies to Fallen packs on floor 1; 5 is the safe end of clvl 4-5."},
 		{Key: "campaign.denMinLevelMelee", Label: "Den of Evil level floor (melee)", Unit: "levels", Default: 3, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Same for Barbarian, Paladin, Assassin and a bowed Amazon."},
+		{Key: "campaign.denNoKitMinLevel", Label: "Den of Evil level floor (no kit)", Unit: "levels", Default: 5, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,
+			Desc: "The Den floor of a hero with neither a town portal nor 3 healing potions (every fresh hero), on top of campaign.denMinLevel*: the larger of the two applies. Found offline 2026-10-29 (a kit-less clvl 1-3 hero died or stalled in the Den, S, U: 5 is a judgment). 1 lets the class knob alone decide, the SoloLeveling rule (Den first at clvl 1; opt-in treatment rows level.fresh-andariel-b-den1, docs/research/gates-synthesis-2026-12-08.md A19)."},
 		{Key: "campaign.journeyAskWaitMin", Label: "Journey: question veto window", Unit: "minutes", Default: 10, Min: 0, Max: 240, NoHandicap: true,
 			Desc: "RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). Guided journey (docs/campaign.md): a 'go to the next chapter at the floor?' question with no answer counts as yes after this many minutes; 0 = never by default (the hero keeps farming until answered). U: judgment."},
 		{Key: "campaign.journeyFarmBudgetMin", Label: "Journey: level step before the floor offer", Unit: "minutes", Default: 30, Min: 0, Max: 600, NoHandicap: true,

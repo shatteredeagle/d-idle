@@ -204,3 +204,26 @@ func TestBeltAtLeast(t *testing.T) {
 		t.Error("min is required")
 	}
 }
+
+// trigger.mode hardcore reaches the setup for two classes; an unknown mode is refused naming it.
+func TestSetupCarriesHardcoreMode(t *testing.T) {
+	for _, c := range []struct{ class, build string }{{"Sorceress", "sorceress_normal30"}, {"Paladin", "paladin-normal30"}} {
+		s := baseScenario()
+		s.Matrix.Classes = []string{c.class}
+		s.Trigger.Build = c.build
+		if su, err := BuildSetup(s, c.class, 1); err != nil || su.Hardcore {
+			t.Fatalf("%s default: %+v %v", c.class, su, err)
+		}
+		s.Trigger.Mode = "hardcore"
+		if err := s.Validate(); err != nil {
+			t.Fatalf("%s: %v", c.class, err)
+		}
+		if su, err := BuildSetup(s, c.class, 1); err != nil || !su.Hardcore {
+			t.Fatalf("%s hardcore: %+v %v", c.class, su, err)
+		}
+		s.Trigger.Mode = "ironman"
+		if err := s.Validate(); err == nil || !strings.Contains(err.Error(), "ironman") {
+			t.Fatalf("%s: unknown mode accepted: %v", c.class, err)
+		}
+	}
+}

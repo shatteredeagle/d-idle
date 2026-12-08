@@ -64,14 +64,14 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
-| combat.drinkLifePct | 55 | 35..80 | % | 35 | 5 | Life percent that triggers a healing potion. |
+| combat.drinkLifePct | 55 | 35..80 | % | 35 | 6 | Life percent that triggers a healing potion. |
 | combat.drinkRejuvPct | 35 | 20..60 | % | 20 | 4 | Life percent that triggers a rejuvenation potion. |
 | combat.fightRefillN | 4 | 0..16 | potions | 0 | 2 | With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md. |
 | combat.packDrinkPct | 55 | 0..80 | % | 0 | 2 | Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md. |
 | combat.drinkRejuvBossPct | 50 | 0..70 | % | 0 | 0 | Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP. |
 | combat.championEarlyPct | 10 | 0..25 | pp | 0 | 0 | Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP. |
-| combat.chickenPct | 25 | 10..45 | % | 10 | 3 | Life percent at or below which the bot leaves the game (Normal, Nightmare). |
-| combat.chickenHellPct | 30 | 20..50 | % | 20 | 2 | Same as chicken, in Hell. |
+| combat.chickenPct | 25 | 10..45 | % | 10 | 4 | Life percent at or below which the bot leaves the game (Normal, Nightmare). |
+| combat.chickenHellPct | 30 | 20..50 | % | 20 | 3 | Same as chicken, in Hell. |
 | combat.drinkManaPct | 25 | 5..60 | % | 5 | 2 | Mana percent that triggers a mana potion. |
 | combat.townPotionMin | 2 | 0..4 | count | 0 | 2 | Healing potions left in the belt at which the bot wants a town trip. |
 | combat.crowdN | 8 | 0..20 | count | 20 | 18 | Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off. |
@@ -80,6 +80,16 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.crowdAdjacent | 8 | 3..12 | subtiles | 12 | 7 | A hostile within this distance (centre to centre) is in melee reach and counts as adjacent: three or more make a town portal cast a non-escape (potion, else leave the game) and a crowd 'surrounded'. Default 8 from the live zombie reads (drills11), UNVERIFIED for other monsters. |
 | combat.crowdAbandonN | 15 | 0..30 | count | 30 | 1 | Hostiles within 8 subtiles on a travel or quest walk that make the bot abandon the walk at once, retreat 20+ subtiles and open a portal. 0 turns it off. |
 | combat.crowdStepSec | 3 | 1..8 | s | 8 | 1 | A crowd-retreat step walk is cut off after this many seconds and does not yield into a fight; a step that left the hero within 2 subtiles counts as a failed retreat at once (the old rule counted it when the 15 s safety context ended). |
+| combat.dangerScore | 0 | 0..1 | bool | 0 | 4 | [dark-launch] 1 adds the expected damage score to the safety decision: damage the hostiles near the hero can deal in the next 2 s over the life above the chicken line; from 100 percent a potion is drunk, else the hero leaves (portal, else a step away), from 60 percent a potion is drunk early. 0 = the crowd count rules and life lines alone. Falls back to them whenever a monster has no damage term (card dangerscore). |
+| combat.dangerHorizonMs | 2000 | 1000..4000 | ms | 4000 | 1 | Damage window of the danger score. |
+| combat.dangerHitMs | 1500 | 600..3000 | ms | 600 | 1 | Time between two attacks of one monster in the danger score (U: monstats has no attack frames; Andariel measured 1500 to 2000). |
+| combat.dangerHitChance | 80 | 30..100 | % | 100 | 1 | Share of attacks that land in the danger score (U: the hero's defence is not read). |
+| combat.dangerEliteMult | 150 | 100..300 | % | 300 | 1 | Damage of a unique, champion or minion in the danger score over its base row (U). |
+| combat.dangerMeleeReach | 3 | 1..6 | subtiles | 6 | 1 | A melee monster at most this far hits at once; farther ones lose their walking time from the window. |
+| combat.dangerRangedReach | 12 | 6..20 | subtiles | 20 | 1 | A shooter at most this far hits at once. |
+| combat.dangerDrinkAt | 60 | 30..100 | % | 100 | 2 | Score in percent from which a healing potion is drunk before the normal drink line. |
+| combat.dangerLeaveAt | 100 | 60..200 | % | 200 | 2 | Score in percent from which the hero drinks if a potion is ready, else leaves. |
+| combat.dangerDrinkMaxPct | 90 | 50..100 | % | 100 | 1 | The early danger drink only happens at or below this life percent. |
 | combat.crowdFailSec | 5 | 1..30 | s | 30 | 1 | After a failed crowd retreat the hero does not retreat again for this many seconds: it drinks when a potion is ready, else fights in place. |
 | combat.crowdFarN | 5 | 0..20 | count | 20 | 2 | Hostiles within crowdFarRadius subtiles (archers and casters stand outside the 8 of crowdN) that make a far crowd: with life at or below crowdFarPct the hero opens a town portal, else drinks. 0 turns the far crowd rule off. |
 | combat.crowdFarPct | 55 | 30..90 | % | 30 | 1 | In a far crowd, leave by portal (else drink a healing potion) at or below this life percent. |
@@ -432,6 +442,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | campaign.imbueNeedsMerc | 1 | 0..1 | bool | 1 | 2 | 1: the Imbue quest is also skipped while no mercenary is alive (an unknown merc counts as none). 0: the level floor alone decides. |
 | campaign.denMinLevelCaster | 5 | 1..12 | levels | 5 | 1 | Sorceress, Necromancer, Druid and a bow-less Amazon enter the Den of Evil (always the first quest) only from this clvl; below it they level in Blood Moor (log: den: waiting for clvl N in Blood Moor). SME: a ~40 life caster dies to Fallen packs on floor 1; 5 is the safe end of clvl 4-5. |
 | campaign.denMinLevelMelee | 3 | 1..12 | levels | 3 | 1 | Same for Barbarian, Paladin, Assassin and a bowed Amazon. |
+| campaign.denNoKitMinLevel | 5 | 1..12 | levels | 5 | 3 | The Den floor of a hero with neither a town portal nor 3 healing potions (every fresh hero), on top of campaign.denMinLevel*: the larger of the two applies. Found offline 2026-10-29 (a kit-less clvl 1-3 hero died or stalled in the Den, S, U: 5 is a judgment). 1 lets the class knob alone decide, the SoloLeveling rule (Den first at clvl 1; opt-in treatment rows level.fresh-andariel-b-den1, docs/research/gates-synthesis-2026-12-08.md A19). |
 | campaign.journeyAskWaitMin | 10 | 0..240 | minutes | 10 | 0 | RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). Guided journey (docs/campaign.md): a 'go to the next chapter at the floor?' question with no answer counts as yes after this many minutes; 0 = never by default (the hero keeps farming until answered). U: judgment. |
 | campaign.journeyFarmBudgetMin | 30 | 0..600 | minutes | 30 | 0 | RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). After this many minutes in a level step for a chapter that is ready at its floor (but under its recommended level) the hero asks whether to go at the floor; 0 = never asks. U: judgment, one level step budget. |
 | campaign.journeyGoAtFloor | 0 | 0..1 | bool | 0 | 0 | RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). 0: Auto chapters go at the recommended level (comfortable); 1: at the floor (ready). The default for a hero that never set the policy row on the Journey panel; the hero's own choice wins. |

@@ -324,6 +324,12 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 	}
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
 	in.CastGuard = castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs)
+	if t.DangerScore != 0 && in.InFight {
+		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
+		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {
+			in.CanRetreat = f.canRetreat(snap, hs)
+		}
+	}
 	if in.Tune.CrowdN > 0 {
 		if in.Crowd >= in.Tune.CrowdN {
 			in.CanRetreat = f.canRetreat(snap, hs)
@@ -333,6 +339,9 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
 	a := Decide(in)
+	if a != SafetyNone && in.Danger.Known && int(in.Danger.Score*100) >= t.DangerDrinkAt && t.DangerScore != 0 {
+		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
+	}
 	f.noteCastGuard(in, a)
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)
