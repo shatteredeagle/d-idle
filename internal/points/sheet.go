@@ -84,19 +84,21 @@ type StatRow struct {
 
 // Sheet is the whole points page for one hero.
 type Sheet struct {
-	Schema      string    `json:"schema"`
-	Enabled     bool      `json:"enabled"` // resource.pointsApi
-	Hero        string    `json:"hero,omitempty"`
-	Class       string    `json:"class,omitempty"`
-	Level       int       `json:"level,omitempty"`
-	StatPoints  int       `json:"statPoints"`
-	SkillPoints int       `json:"skillPoints"`
-	Banked      int       `json:"banked"`
-	Waiting     string    `json:"waiting,omitempty"` // "3 stat points and 2 skill points waiting for you"
-	Autopilot   bool      `json:"autopilot"`
-	Verbs       Verbs     `json:"verbs"`
-	Stats       []StatRow `json:"stats"`
-	Gear        []GearReq `json:"gear,omitempty"`
+	Schema      string `json:"schema"`
+	Enabled     bool   `json:"enabled"` // resource.pointsApi
+	Hero        string `json:"hero,omitempty"`
+	Class       string `json:"class,omitempty"`
+	Level       int    `json:"level,omitempty"`
+	StatPoints  int    `json:"statPoints"`
+	SkillPoints int    `json:"skillPoints"`
+	Banked      int    `json:"banked"`
+	Waiting     string `json:"waiting,omitempty"` // "3 stat points and 2 skill points waiting for you"
+	Autopilot   bool   `json:"autopilot"`         // DEPRECATED: the one Auto-spend switch, read Road.AutoSpend (card planroad)
+	// Road is the plan band (road.go), set by the desk for a hero with a build; Waiting stays empty while Auto-spend is on.
+	Road  *Road     `json:"road,omitempty"`
+	Verbs Verbs     `json:"verbs"`
+	Stats []StatRow `json:"stats"`
+	Gear  []GearReq `json:"gear,omitempty"`
 	// SkillsPage is where the skill tree with the per-skill verdicts lives.
 	SkillsPage string `json:"skillsPage"`
 	Note       string `json:"note,omitempty"` // the honest line when the sheet is partial
@@ -125,7 +127,9 @@ func BuildSheet(in Input) Sheet {
 	s.Class, s.Level = p.Class.String(), p.Level
 	s.StatPoints, s.SkillPoints = max(p.StatPoints, 0), max(p.SkillPoints, 0)
 	s.Banked = s.StatPoints + s.SkillPoints
-	s.Waiting = waiting(s.StatPoints, s.SkillPoints)
+	if !in.Autopilot { // ADR 0034: nothing waits for the player while the bot spends
+		s.Waiting = waiting(s.StatPoints, s.SkillPoints)
+	}
 	s.Gear = shortages(in.Gear, p)
 	if in.Class == nil {
 		s.Note = "no class table for " + p.Class.String() + ": per-point effects are not shown"
