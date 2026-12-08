@@ -1541,6 +1541,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "arena.andariel.sorceress-atk.l18-t10-merc-hc": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "loadout.paladin-example-clone": {
    "tier": "T4",
    "source": "map",
@@ -1732,6 +1737,16 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "level.fresh-andariel-b": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-necro-b": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-necro-c": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

@@ -21,6 +21,8 @@ function rig(rules, over) {
   const st = { rules, posts: [], answer: { ok: true }, kv: {}, getFails: false };
   const fetch = (url, o) => {
     if (o && o.method === 'POST') { st.posts.push({ url, body: JSON.parse(o.body), creds: o.credentials }); return Promise.resolve({ status: 200, json: () => Promise.resolve(st.answer) }); }
+    if (/\/api\/update\/status/.test(url) && st.update) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(st.update) });
+    if (/\/api\/update\/settings/.test(url) && st.update) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(st.updSet) });
     if (st.getFails) return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({}) });
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ rules: st.rules, live: st.rules.filter((r) => !r.revoked).length }) });
   };
@@ -40,7 +42,7 @@ const byKey = (d, k) => nodes(d).filter((n) => n.dataset && n.dataset.key === k)
     ok(h.sheet.attrs.role === 'dialog' && h.sheet.attrs['aria-modal'] === 'true', 'Settings is a modal dialog');
     ok(r.doc.getElementById(h.sheet.attrs['aria-labelledby']).textContent === 'Settings', 'titled Settings');
     ok(h.sheet.contains(r.doc.activeElement), 'focus is inside the sheet');
-    ok(nodes(r.doc).filter((n) => n.tag === 'h3').map((n) => n.textContent).join() === 'Rules,Alerts', 'two sections: Rules, Alerts');
+    ok(nodes(r.doc).filter((n) => n.tag === 'h3').map((n) => n.textContent).join() === 'Rules,Alerts,Updates', 'three sections: Rules, Alerts, Updates (the last hidden without an updater)');
     ok(h.confirm.textContent === 'Close' && !h.cancel.parent, 'one Close button');
     key(h.node, 'Escape');
     ok(!r.doc.body.children.includes(h.node) && r.doc.activeElement === r.opener, 'Escape closes it and the focus goes back to the opener');
@@ -117,6 +119,36 @@ const byKey = (d, k) => nodes(d).filter((n) => n.dataset && n.dataset.key === k)
   {
     const r = rig([rule('a', 'x')]); const h = Set.open(r.env); await h.ready;
     for (const n of nodes(r.doc).filter((n) => n.tag === 'button')) ok(String(n.textContent).trim() !== '', 'a button without a visible label: ' + (n.dataset.key || n.className));
+  }
+  // 7. Updates: hidden without an updater; with one, the version, Check now (a click posts the check) and the opt-in row (off by default)
+  {
+    const r = rig([]); const h = Set.open(r.env); await h.ready;
+    const sec = nodes(r.doc).find((n) => n.dataset && n.dataset.section === 'updates');
+    ok(sec && sec.hidden === true, 'no updater: the Updates section stays hidden');
+  }
+  {
+    const r = rig([]);
+    r.st.update = { state: 'idle', running: '0.1.6', last_check: '0001-01-01T00:00:00Z', check_enabled: true };
+    r.st.updSet = { available: true, check_on_start: false };
+    const h = Set.open(r.env); await h.ready;
+    const sec = nodes(r.doc).find((n) => n.dataset && n.dataset.section === 'updates');
+    ok(sec && sec.hidden === false && /d\.idle 0\.1\.6/.test(text(r.doc)), 'the version is shown');
+    const auto = byKey(r.doc, 'update-auto')[0];
+    ok(auto && auto.checked === false, 'check on start is off by default');
+    const lab = nodes(r.doc).find((n) => n.tag === 'label' && n.attrs.for === auto.id);
+    ok(lab && /Check for updates when d\.idle starts/.test(lab.children.map((c) => c.textContent).join('')), 'with a visible label');
+    ok(/at most once a day/i.test(text(r.doc)) && /Nothing is downloaded without your click/.test(text(r.doc)), 'the line says once a day and no download');
+    byKey(r.doc, 'update-check')[0].click(); await tick(); await tick(); await tick();
+    ok(r.st.posts.length === 1 && r.st.posts[0].url === 'http://answer.test/api/update/check', 'Check now posts the check to the answer route');
+    r.st.update.available = { version: '0.1.7' }; byKey(r.doc, 'update-check')[0].click(); await tick(); await tick(); await tick();
+    ok(/Update 0\.1\.7 is available/.test(text(r.doc)), 'a found update is named');
+    auto.checked = true; auto.dispatchEvent(new Ev('change')); await tick(); await tick();
+    const last = r.st.posts[r.st.posts.length - 1];
+    ok(last.url === 'http://answer.test/api/update/setting' && last.body.check_on_start === true, 'ticking the row posts the setting');
+    r.st.answer = { ok: false, error: 'cannot save' };
+    auto.checked = false; auto.dispatchEvent(new Ev('change')); await tick(); await tick();
+    ok(auto.checked === true && /cannot save/.test(text(r.doc)), 'a refused save puts the box back and says why');
+    ok(Why.unexplained(nodes(r.doc)).length === 0, 'every off control has a reason: ' + Why.unexplained(nodes(r.doc)).join('; '));
   }
   console.log(JSON.stringify({ fails }));
   process.exit(0);

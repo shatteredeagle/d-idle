@@ -1078,6 +1078,138 @@
      "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
     }
    ]
+  },
+  {
+   "id": "level.fresh-andariel-necro-b",
+   "expect_label": "Earned",
+   "title": "Fresh Necromancer on the SoloLeveling start table (Teeth then Bone Spear, Clay Golem, Corpse Explosion) plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Necromancer"
+    ],
+    "seeds": [
+     2860,
+     2861,
+     2862,
+     2863,
+     2864,
+     2865
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_necromancer_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Necromancer made by the lab d2d, town start, kit earned by play (potions, belt and hirelings bought by the bot). Not CHEATED if no_writes holds.",
+   "notes": "Card necroearned (TASK-21500, coordinator brief 2026-12-08, earned-snapshots E5): the Necromancer copy of level.fresh-andariel-sorc-b (same knobs, board-taps driver and taps, leveler.gearScore 1, zero writes after the start; the official row's setup verbs and kit_extra are setup writes and have no place here: the bot buys its own potions). Arm b = trigger.build sololeveling_necromancer_start, the SoloLeveling Start phase (clvl 1 to 25, respec at 26) as the Paladin row uses its start table; slotest measured the SoloLeveling necromancer tables 0 of 8 under the old judge with setup writes (docs/probes/necrosolid-2026-12-06.md, U for earned play). Skeletons, golems and mages that kill Andariel count (user 2026-12-07): the judge keys on the boss-dead evidence (combat kill or the observer killtime line, necrosolid), and read.minions is declared as in official.necromancer-andariel-t18-town. The Necromancer campaign bot may not clear Act 1 unaided (U): a RED or capped run is data, not a harness fault. Seeds registered in data/seeds/heldout.d/necroearned.json before any run. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ],
+   "needs": [
+    "read.minions"
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-necro-c",
+   "expect_label": "Earned",
+   "title": "Fresh Necromancer on the shipped summoner table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Necromancer"
+    ],
+    "seeds": [
+     2866,
+     2867,
+     2868,
+     2869,
+     2870,
+     2871
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "necromancer_summoner_normal30"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Necromancer made by the lab d2d, town start, kit earned by play (potions, belt and hirelings bought by the bot). Not CHEATED if no_writes holds.",
+   "notes": "Card necroearned (TASK-21500, coordinator brief 2026-12-08, earned-snapshots E5): the Necromancer copy of level.fresh-andariel-sorc-b (same knobs, board-taps driver and taps, leveler.gearScore 1, zero writes after the start; the official row's setup verbs and kit_extra are setup writes and have no place here: the bot buys its own potions). Arm c = trigger.build necromancer_summoner_normal30, the shipped default summoner table (the table behind the official row's 21 of 24 cells, necrosolid), explicit so the build is the one under test; gearScore 1 so the label basis reads Earned. Skeletons, golems and mages that kill Andariel count (user 2026-12-07): the judge keys on the boss-dead evidence (combat kill or the observer killtime line, necrosolid), and read.minions is declared as in official.necromancer-andariel-t18-town. The Necromancer campaign bot may not clear Act 1 unaided (U): a RED or capped run is data, not a harness fault. Seeds registered in data/seeds/heldout.d/necroearned.json before any run. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ],
+   "needs": [
+    "read.minions"
+   ]
   }
  ]
 }
