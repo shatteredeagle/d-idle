@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 49a377828 12-08 10:37 `Merge agent/meleefloor: meleefloor: research doc on the melee life floor of the underground_passage road, card` (meleefloor)
 - d05cf36f2 12-08 10:28 `Merge agent/reachtriage: Merge branch 'main' into reachtriage` (reachtriage)
 - def528243 12-08 10:27 `Merge branch 'main' into reachtriage` (-)
 - 706317fa1 12-08 10:24 `Merge agent/reachtest: Merge branch 'main' into reachtest` (reachtest)
@@ -258,5 +259,4 @@
 - 33783796a 12-08 09:48 `Merge branch 'main' into modeclass` (-)
 - ecbdc3e87 12-08 09:46 `Merge agent/macsoakfix: macsoakfix: macsoak finds the bot log under the bundle data dir` (macsoakfix)
 - 11e21869c 12-08 09:30 `Merge agent/modewire: Merge branch 'main' into modewire` (modewire)
-- 8c5d750c7 12-08 09:29 `Merge branch 'main' into modewire` (-)
 <!-- statusgen:end -->
