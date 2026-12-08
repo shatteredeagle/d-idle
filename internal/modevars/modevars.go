@@ -125,6 +125,21 @@ func (o *Overlay) Summary(class string) string {
 	return fmt.Sprintf("mode %s: %d rows", o.Mode, len(o.Values(class)))
 }
 
+// Describe lists the applied rows as "key=value" in key order, for the start log line.
+func (o *Overlay) Describe(class string) string {
+	vals := o.Values(class)
+	keys := make([]string, 0, len(vals))
+	for k := range vals {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	parts := make([]string, len(keys))
+	for i, k := range keys {
+		parts[i] = fmt.Sprintf("%s=%v", k, vals[k])
+	}
+	return strings.Join(parts, " ")
+}
+
 func sortedKeys(m map[string]Row) []string {
 	k := make([]string, 0, len(m))
 	for key := range m {
