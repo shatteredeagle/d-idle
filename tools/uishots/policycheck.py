@@ -65,7 +65,7 @@ with sync_playwright() as p:
         if "How much risk the hero takes" not in r["text"]: errs.append("Boldness has no plain explanation line")
         if not r["locks"]: errs.append("no locked option in the fixture (nothing to check)")
         for l in r["locks"]:
-            if not re.search(r"\b\d+ points", l["text"]): errs.append("locked option without a price: " + l["text"].strip()[:60])
+            if not re.search(r"\b\d+ Marks", l["text"]): errs.append("locked option without a price: " + l["text"].strip()[:60])
             if not re.search(r"You have \d+", l["text"]): errs.append("locked option without the balance: " + l["text"].strip()[:60])
             if not l["tap"]: errs.append("locked option without an Unlock tap")
         if True in r["buys"] and False not in r["buys"]: errs.append("every buy tap is off although the fixture balance covers one price")

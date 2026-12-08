@@ -316,6 +316,11 @@ type Trigger struct {
 	// Acts are the acts the bot may travel in (1-based), written as acts into the bot's config file. Empty keeps the bot's
 	// default ([1] plus the act the hero stands in, internal/bot allowedActs).
 	Acts []int `json:"acts,omitempty"`
+	// Mode is the play mode the run is for: "" or "softcore" (the default) or "hardcore". Hardcore makes the runner write the
+	// operator field (config.json hardcore true), so the bot loads the hardcore overlay (card hcarena, ADR 0035); the game's own
+	// hardcore bit must agree or the bot refuses to start (card modeflag), so the row needs a hardcore character. The scenario
+	// never reads the flag itself.
+	Mode string `json:"mode,omitempty"`
 	// Driver plays the part of the person: "" (none) or "board-taps", which runs the bot like the friend sandbox does
 	// (--ladder --watch, the quest board is built) and taps Start and Hand in on the board of Quest (V docs/probes/cainl3/poll.py).
 	Driver string `json:"driver,omitempty"`
@@ -555,6 +560,11 @@ func (s Scenario) Validate() error {
 		if a < 1 || a > 5 {
 			return fmt.Errorf("%s: trigger.acts %d is not an act (1 to 5)", at, a)
 		}
+	}
+	switch s.Trigger.Mode {
+	case "", "softcore", "hardcore":
+	default:
+		return fmt.Errorf("%s: trigger.mode %q is not softcore or hardcore", at, s.Trigger.Mode)
 	}
 	if s.Trigger.Build != "" {
 		lb, err := leveler.LoadBuild(s.Trigger.Build, "")

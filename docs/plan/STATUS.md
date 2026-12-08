@@ -133,6 +133,7 @@
 | labelpredict | proposed | - | `internal/scenario/predict.go`<br>`cmd/d2scenario/validate.go`<br>`cmd/d2scenario/validate_test.go`<br>`internal/scenario/scenario.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/official.json` | - |
 | reachtest | proposed | - | `internal/reach`<br>`cmd/reachcheck` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
+| dangerscore | in-progress | - | `internal/combat/danger.go`<br>`internal/combat/danger_test.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/safety.go`<br>`internal/combat/crowd.go`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/dodge.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`docs/probes/dangerscore-2026-12.md`<br>`docs/research/danger-score-2026-12-05.md`<br>`docs/research/danger-score-fight-decisions-2026-12-08.md`<br>`docs/probes/dangerscore-2026-12.rows.json`<br>`data/darklaunch/combat.dangerScore.json`<br>`data/seeds/heldout.d/dangerscore.json`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/smokegame.go`<br>`cmd/d2scenario/herostage_test.go` | - |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
@@ -252,14 +253,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9f67ff9c1 12-08 14:11 `Merge agent/dangerscore: Merge branch 'main' into dangerscore` (dangerscore)
+- e6acece63 12-08 14:07 `Merge branch 'main' into dangerscore` (-)
+- 8a0ec1317 12-08 14:00 `Merge agent/policyfix: Merge branch 'main' into policyfix` (policyfix)
+- c6573fee5 12-08 14:00 `Merge agent/hcarena: Merge branch 'main' into hcarena` (hcarena)
+- d79dd3c53 12-08 13:57 `Merge branch 'main' into policyfix` (-)
+- a73e566af 12-08 13:57 `Merge branch 'main' into hcarena` (-)
 - 838c2905d 12-08 13:50 `Merge agent/updcards: Merge branch 'main' into updbase` (updcards)
 - 80d059e85 12-08 13:50 `Merge agent/gateconf2: Merge branch 'main' into gateconf2` (gateconf2)
 - 0dfdcbcbc 12-08 13:50 `Merge agent/earnednecro: Merge branch 'main' into necroearned` (earnednecro)
 - 18e43efe0 12-08 13:45 `Merge branch 'main' into updbase` (-)
-- 0c64ad529 12-08 13:45 `Merge branch 'main' into gateconf2` (-)
-- 179da5fc1 12-08 13:45 `Merge branch 'main' into necroearned` (-)
-- 4c842f9bd 12-08 13:41 `Merge agent/gatefix: gatefix: pin attended B03/B12 floors, correct the inert claims in the gate registers` (gatefix)
-- 00987f8fd 12-08 12:48 `Merge agent/potiontrig: potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (potiontrig)
-- 19c0d4c38 12-08 12:33 `potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (-)
-- e6e615187 12-08 12:21 `Merge agent/gatefloors: gatefloors: card owns tiers.json` (gatefloors)
 <!-- statusgen:end -->
