@@ -17,7 +17,7 @@ You bring your own Diablo II 1.14d game files. No game files are in this reposit
 ## Status
 
 - Pre-release: the first stand-alone bundles are published as a pre-release,
-  [didle-v0.1.5](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.5), for Linux, Windows and (new, Apple silicon only; ad hoc signed, not notarized, so macOS asks you to use Open Anyway; tested on lab Macs only) macOS. Expect rough edges.
+  [didle-v0.1.5](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.5), for Linux, Windows and (new, Apple silicon with macOS 15 or newer only; signed with the project's Developer ID and notarized by Apple; tested on the project's own Macs only; the release carries the tar.gz, a dmg installer is not attached yet) macOS. Expect rough edges.
 - Checked so far: the bundle drill for 0.1.5 built the Linux bundle from the release commit, checked the hashes and the launcher's own checks and compared the licence files ([docs/probes/bundle-drill-0.1.5.md](docs/probes/bundle-drill-0.1.5.md)); the 0.1.3 drill did the same on Linux and Windows ([docs/probes/bundle-drill-0.1.3.md](docs/probes/bundle-drill-0.1.3.md)).
   Neither drill played a hero with a real game folder, and a Windows machine without the Visual C++ runtime was not tested. The official arena rows were not rerun for 0.1.5, so this release claims no new verified numbers (release notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md)).
 - What the bot can play: the longest unattended results are in early Normal Act 1 with a Sorceress; Acts 2 to 5, Nightmare,
@@ -37,6 +37,8 @@ One folder, no installer, no Docker. Download from the [release page](https://gi
 | `SHA256SUMS` | hashes of the files above |
 | `MANIFEST.json`, `MANIFEST.json.sig` | the release manifest and its signature (checked by the updater) |
 | `SOURCE.txt` | where the source of each shipped binary is |
+
+macOS: unpack the `darwin-arm64.tar.gz` and start `didle` (Developer ID signed and notarized; Apple silicon, macOS 15 or newer). The dmg installer with `d.idle.app` is built in CI but not attached to this release yet.
 
 > **Windows: you will see "Windows protected your PC".** That is expected. The Windows program is not signed yet (signing is a later
 > decision), so Windows SmartScreen does not know it. If you trust the download (check the hash in step 1 first if you want to be sure),
