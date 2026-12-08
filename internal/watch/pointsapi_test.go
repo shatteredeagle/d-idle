@@ -134,7 +134,7 @@ func TestPointsAPIGate(t *testing.T) {
 
 func TestPointsPageAndAssets(t *testing.T) {
 	r := newPointsRig(t, d2.Sorceress)
-	for path, want := range map[string]string{"/watch/points": "<title>d.idle - points</title>", "/watch/points.js": "/api/hero/points/stat", "/watch/points.css": ".pt-stat"} {
+	for path, want := range map[string]string{"/watch/points": "<title>d.idle - plan</title>", "/watch/points.js": "/api/hero/points/stat", "/watch/points.css": ".pb-state", "/watch/planband.js": "dPlanBand", "/watch/buildcards.js": "dBuildCards"} {
 		w := httptest.NewRecorder()
 		r.view.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != 200 || !strings.Contains(w.Body.String(), want) {

@@ -16,8 +16,8 @@ const cases = [['/watch', '', 'live'], ['/watch/', '', 'live'], ['/watch/invento
   ['/watch/characters', '', 'more'], ['/watch/return', '', 'more'], ['/watch/policy', '', 'more'], ['/watch/hall', '', 'more'], ['/watch/nowhere', '', null]];
 for (const [p, q, d] of cases) ok(pickCurrent(cfg, p, q).dest === d, p + ' -> ' + d + ', got ' + pickCurrent(cfg, p, q).dest);
 ok(pickCurrent(cfg, '/watch/skills', '').sub === 'tree', 'skills is the Tree sub-tab');
-ok(pickCurrent(cfg, '/watch/points', '').sub === 'points', 'points is the Points sub-tab');
-ok(pickCurrent(cfg, '/watch/points', '?tab=build').sub === 'build', 'points?tab=build is the Build sub-tab');
+ok(pickCurrent(cfg, '/watch/points', '').sub === 'plan', 'points is the Plan sub-tab');
+ok(pickCurrent(cfg, '/watch/points', '?tab=build').sub === 'plan', 'the old points?tab=build address opens the Plan sub-tab');
 ok(pickCurrent(cfg, '/watch/vault', '').sub === null, 'the Vault has no sub-tab');
 
 // 2. every page: five destinations, exactly one aria-current, on the bar (narrow) and in the band (wide)
@@ -35,7 +35,7 @@ for (const [p, , d] of cases.filter((c) => c[2])) {
     ok(items.map((i) => i.children[1].textContent).join() === want.join(), p + ': five destinations in order, got ' + items.map((i) => i.children[1].textContent));
     ok(items.filter((i) => i.attrs['aria-current'] === 'page').length === 1, p + ': exactly one aria-current');
     ok(items.find((i) => i.attrs['aria-current']).dataset.nav === d, p + ': the current one is ' + d);
-    ok(items.filter((i) => i.href).map((i) => i.href).join() === '/watch?live=1,/watch/inventory,/watch/skills,/watch/vault', p + ': the four links');
+    ok(items.filter((i) => i.href).map((i) => i.href).join() === '/watch?live=1,/watch/inventory,/watch/points,/watch/vault', p + ': the four links');
     const inBody = m.doc.body.children.includes(m.n.nav);
     ok(inBody === nar, p + ': the nav is in <body> on a phone and in the band above (' + kind + ', narrow=' + nar + ')');
     ok(nar || kind !== 'band' || m.doc.querySelector('[data-nav-host]').children[0] === m.n.nav, p + ': in the page band, first');
@@ -109,10 +109,10 @@ for (const [p, kind] of [['/watch/inventory', 'band'], ['/watch/vault', 'bare'],
   t.click(); ok(m.doc.documentElement.dataset.theme === 'light', 'it switches the theme');
 }
 // 6. sub-tabs of the Skills area (Loadout: card loadouteditor)
-for (const [p, q, sub] of [['/watch/skills', '', 'tree'], ['/watch/points', '', 'points'], ['/watch/points', '?tab=build', 'build'], ['/watch/loadout', '', 'loadout']]) {
+for (const [p, q, sub] of [['/watch/skills', '', 'tree'], ['/watch/points', '', 'plan'], ['/watch/points', '?tab=build', 'plan'], ['/watch/loadout', '', 'loadout']]) {
   const doc = makeDoc(); const cur = pickCurrent(cfg, p, q);
   const bar = subtabs({ doc, cfg }, cur);
-  ok(bar && bar.children.map((a) => a.textContent).join() === 'Tree,Points,Build,Loadout', p + q + ': four sub-tabs');
+  ok(bar && bar.children.map((a) => a.textContent).join() === 'Plan,Tree,Fighting', p + q + ': three sub-tabs');
   ok(bar.children.filter((a) => a.attrs['aria-current']).length === 1 && bar.children.find((a) => a.attrs['aria-current']).dataset.sub === sub, p + q + ': ' + sub + ' is current');
   ok(doc.body.dataset.subtab === sub, 'body[data-subtab] is ' + sub);
 }
