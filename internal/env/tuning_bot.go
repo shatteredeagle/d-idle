@@ -172,6 +172,10 @@ type BotTuning struct {
 	PortalWalkMs  int // walk into the portal after the cast (U until drill R3)
 	PortalHitMs   int // assumed time between two hits of one monster (every swing lands: an upper bound)
 	PortalLifePct int // block the cast when the expected damage reaches this % of current life
+	// MonDmgPct [dark-launch] 1 reads the monstats damage columns as percentages of the monlvl DM row (the game's own
+	// rule, data.MonsterHit) in the cast guard and the shooter kill-first test; 0 reads them as points (about 12 times too
+	// high at monster level 12, docs/research/monster-damage-units-2026-12-08.md).
+	MonDmgPct int
 
 	// Mercenary chore (docs/merc-farm.md). Hiring clicks a verified dialog; reviving clicks an UNVERIFIED one, so it is off.
 	MercRetryMin    int // minutes between merc chore attempts (a failed hire or revive is not retried sooner)
@@ -205,6 +209,8 @@ func botKnobs() []Knob {
 			Desc: "Assumed time between two hits of one adjacent monster in the guard (its strongest attack lands every time: an upper bound, U). Shorter blocks more casts."},
 		{Key: "bot.portalLifePct", Label: "Portal guard life share", Unit: "%", Default: 50, Min: 10, Max: 100, HigherIsBetter: true,
 			Desc: "The guard blocks a portal cast when the expected damage over the exposure reaches this share of current life. Lower blocks more casts."},
+		{Key: "bot.monDmgPct", Label: "Monster damage in percent units", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 1 reads the monstats damage columns as percentages of the monlvl DM row of the monster level (what game.exe does) in the portal cast guard and in bot.shooterKillMin; 0 reads them as points, which overstates a hit about 12 times at monster level 12 and 4 times at 40. With 1 the guard blocks far fewer casts at the same bot.portalHitMs and bot.portalLifePct; to keep today's blocking divide bot.portalLifePct by the ratio, or lower bot.portalHitMs (docs/research/monster-damage-units-2026-12-08.md section 5). An unknown monster or monlvl row falls back to the count rule."},
 		{Key: "bot.tickMs", Label: "Decision period", Unit: "ms", Default: 100, Min: 100, Max: 1000,
 			Desc: "How often the bot re-plans between actions. Slower means more idle gaps."},
 		{Key: "bot.watchMs", Label: "Watch period", Unit: "ms", Default: 50, Min: 50, Max: 300,

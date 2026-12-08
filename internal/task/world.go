@@ -214,6 +214,8 @@ type World struct {
 	DenMinLevel int
 	// DenNoKitMinLevel overrides the Den entry's kit-less floor (campaign.denNoKitMinLevel, the bot fills it); 0 = the entry's own constant.
 	DenNoKitMinLevel int
+	// KitMinPotions overrides the potion count that counts as a kit (campaign.kitMinPotions, the bot fills it); 0 = kitMinPotions.
+	KitMinPotions int
 
 	NoTownPortal bool // the running step carries Constraints.NoTownPortal (Ancients): no step may plan a town portal
 }

@@ -18,6 +18,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | resource.gearDecisions | by_design | 2026-11-10 | 2026-12-09 | Owner go only; stays 0 by design |
 | resource.pointsDecisions | by_design | 2026-11-19 | 2026-12-09 | Owner go only (product decision, not a defect); stays 0 by design |
 | town.identifyTome | by_design | 2026-11-15 | 2026-12-09 | None: permanent player option |
+| bot.monDmgPct | by_design | 2026-12-08 | 2026-12-11 | Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default. |
 | town.beltTrigger | by_design | 2026-12-08 | 2026-12-11 | Paired Earned runs (6 seeds per row, 2780 to 2791): no more deaths, chickens or stalls than the control rows, and fewer town/field loops |
 | items.advisor | enabled | 2026-11-27 | 2026-12-14 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-14 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
@@ -36,9 +37,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 537 | 141 | 8 | 2 | 267 | 0 | 119 | 26% | 2026-12-08 | 241 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 546 | 141 | 9 | 2 | 274 | 0 | 120 | 26% | 2026-12-08 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-14 Proving Ground and lab | 125 | 111 | 2 | 0 | 5 | 0 | 5 | 89% | 2026-12-08 | 9 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-18 Upstream PRs (decomp) | 101 | 99 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-12-08 | 2 | TASK-18902 ignorelist, TASK-45 upstream-next |
+| m-19 Watch screen and UI | 121 | 119 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-08 | 0 | TASK-23101 planrespec |
 | m-21 Bot core and arbiter | 151 | 126 | 3 | 0 | 12 | 0 | 7 | 83% | 2026-12-08 | 22 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 22 | 18 | 0 | 0 | 1 | 0 | 3 | 82% | 2026-12-08 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
@@ -47,7 +49,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-10 Backlog and merge tooling | 31 | 26 | 0 | 0 | 5 | 0 | 0 | 84% | 2026-12-06 | 0 | - |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 116 | 107 | 1 | 0 | 4 | 0 | 3 | 92% | 2026-12-05 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
-| m-19 Watch screen and UI | 120 | 119 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-05 | 0 | - |
 | m-25 Fidelity gates | 25 | 16 | 0 | 0 | 1 | 0 | 1 | 64% | 2026-12-05 | 7 | TASK-216 ready-audit |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
 | m-17 Combat (legacy) | 88 | 75 | 0 | 0 | 0 | 0 | 12 | 85% | 2026-12-04 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |

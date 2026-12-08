@@ -133,7 +133,11 @@ func (j *Journal) Tick() int {
 func ReplyHash(r *Reply) string {
 	h := sha256.New()
 	for _, l := range r.Lines {
-		h.Write([]byte(camRe.ReplaceAllString(frameRe.ReplaceAllString(l, ""), "cam=")))
+		l = camRe.ReplaceAllString(frameRe.ReplaceAllString(l, ""), "cam=")
+		if isState(l) {
+			l = clockRe.ReplaceAllString(l, "")
+		}
+		h.Write([]byte(l))
 		h.Write([]byte{'\n'})
 	}
 	h.Write([]byte(r.Rest))
@@ -146,7 +150,13 @@ func ReplyHash(r *Reply) string {
 var (
 	frameRe = regexp.MustCompile(`"frame":[0-9]+,?`)
 	camRe   = regexp.MustCompile(`cam=[-0-9.,]+`)
+	// clockRe: the " clock=<n>" token newer d2d binaries add to the "state" reply (upstream PR 1019, the game clock).
+	// Masked so replies recorded with an older binary hash the same; a reply without the token is unchanged.
+	clockRe = regexp.MustCompile(` clock=[-0-9.]+`)
 )
+
+// isState reports whether a reply line is a "state" line (it starts with its first key, screen=).
+func isState(l string) bool { return strings.HasPrefix(l, "screen=") }
 
 // clockVerb reports whether the reply carries the lockstep counters (step, clock), whose frame field is not hashed.
 func clockVerb(line string) bool {

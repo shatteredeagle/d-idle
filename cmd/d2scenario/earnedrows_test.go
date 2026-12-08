@@ -23,6 +23,8 @@ func TestEarnedAndarielRowsLabel(t *testing.T) {
 	}{
 		{"level.fresh-andariel-sorc-b", "Sorceress", scenario.RunEarned},
 		{"level.fresh-andariel-b", "Paladin", scenario.RunEarned},
+		{"level.fresh-andariel-sorc-b-dmgfix", "Sorceress", scenario.RunEarned},
+		{"level.fresh-andariel-b-dmgfix", "Paladin", scenario.RunEarned},
 		{"level.fresh-andariel-sorc-a", "Sorceress", scenario.RunUnverified},
 		{"level.fresh-andariel-a", "Paladin", scenario.RunUnverified},
 	}

@@ -1,6 +1,7 @@
 package combat
 
 import (
+	"math"
 	"strings"
 	"testing"
 
@@ -35,7 +36,7 @@ func portalDecision(cls d2.Class, mode, life int, hs []Target) (SafetyAction, Sa
 	belt.Cols[0] = BeltColumn{PotionHealing, 3, 2, false}
 	in := SafetyInput{Life: life, Max: 400, Belt: belt, InFight: true, HasPortal: true, HealReady: true, Tune: ct}
 	in.Crowd, in.Adjacent = Crowd(p, hs, float64(ct.CrowdAdjacent))
-	in.CastGuard = castGuard(bt, ct, p, hs)
+	in.CastGuard = castGuard(nil, bt, ct, p, hs)
 	if mode == 0 {
 		in.CastGuard = resource.CastGuard{}
 	}
@@ -89,5 +90,38 @@ func TestPortalGuardReason(t *testing.T) {
 	_, in := portalDecision(d2.Sorceress, 1, 200, guardTargets(1, guardMon(120), true))
 	if b, why := in.castBlocked(); !b || !strings.Contains(why, "expected damage") {
 		t.Fatalf("blocked=%v why=%q", b, why)
+	}
+}
+
+func pctDB() *data.DB {
+	db := &data.DB{MonLevels: make([]*data.MonLevel, 13)}
+	db.MonLevels[12] = &data.MonLevel{Level: 12, DM: [3]int{8, 11, 15}}
+	return db
+}
+
+// Andariel Normal, copied from the extracted tables: 238 percent of the level 12 DM row (8) is 19 points, not 238.
+func TestMonDmgPctSwitch(t *testing.T) {
+	andy := &data.Monster{Key: "andariel"}
+	andy.A1Max = [3]int{238, 220, 220}
+	andy.Level = [3]int{12, 49, 75}
+	hs := guardTargets(1, andy, false)
+	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		p := &d2.Player{Class: cls, Difficulty: d2.Normal}
+		bt, ct := env.DefaultBotTuning(), env.DefaultCombatTuning()
+		if bt.MonDmgPct != 0 {
+			t.Fatalf("%v: the switch must default off", cls)
+		}
+		old := castGuard(pctDB(), bt, ct, p, hs)
+		if want := 238 / 0.7; old.Incoming != want {
+			t.Errorf("%v: switch off must keep the flat reading, got %v want %v", cls, old.Incoming, want)
+		}
+		bt.MonDmgPct = 1
+		on := castGuard(pctDB(), bt, ct, p, hs)
+		if want := 19 / 0.7; !on.DmgKnown || math.Abs(on.Incoming-want) > 1e-9 {
+			t.Errorf("%v: switch on: %+v want incoming %v", cls, on, want)
+		}
+		if g := castGuard(nil, bt, ct, p, hs); g.DmgKnown {
+			t.Errorf("%v: no monlvl table must fall back to the count rule, not read zero or flat", cls)
+		}
 	}
 }

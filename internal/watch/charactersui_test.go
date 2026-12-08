@@ -157,7 +157,8 @@ const PLANS = {
       facts: { shortName: 'Blizzard', sentence: 'Teleporting cold caster.', playsLike: 'Fights from range and teleports between packs.', youWillSee: mkSee('a', 'b', 'c'), fromLevel: 1, toLevel: 30, respecs: [], proof: { state: 'untested', text: '' } } }], community: [] } };
 let gc = { schema: 'watch.setup.gamecheck/1', installed: true, ready: true, found: true, version: '1.14d', verdict: 'ok', summary: 'The game files are in place.', fix: '', problems: [] };
 const gets = [];
-const get = async (p) => { gets.push(p); if (p === '/api/characters/rules') return rules; if (p === '/api/setup/gamecheck') return gc; if (p.startsWith('/api/plans?class=')) return PLANS[p.split('=')[1]] || { code: 'bad_class', error: 'no class' }; return getFail || view; };
+let updOn = false;
+const get = async (p) => { gets.push(p); if (p === '/api/characters/rules') return rules; if (p === '/api/setup/gamecheck') return gc; if (p === '/api/update/settings') return { available: true, check_on_start: updOn }; if (p.startsWith('/api/plans?class=')) return PLANS[p.split('=')[1]] || { code: 'bad_class', error: 'no class' }; return getFail || view; };
 const post = async (p, b) => { posts.push(p + ' ' + JSON.stringify(b)); return typeof reply === 'function' ? reply(p, b) : reply; };
 const later = (f) => { later.q.push(f); }; later.q = [];
 const page = mountCharacters({ doc, get, post, later, texts: T, now: () => clock });
@@ -246,13 +247,13 @@ reply = { schema: 'watch.characters.result/1', action: 'restore', name: 'Zapp' }
 await find('sheet-go').click();
 ok(posts[0] === '/api/characters/restore {"archive":"Zapp@20261115T120000Z"}' && has('Zapp is back in the list'), 'restore posted and read back');
 
-// setup (card uisetup): five steps in place of the list, one button per step, the rules from the API
+// setup (card uisetup): six steps in place of the list, one button per step, the rules from the API
 posts = [];
 view = JSON.parse(JSON.stringify(LIST)); await page.refresh();
 await find('new-top').click();
 const nxt = () => find('setup-next');
 const stepOf = () => page.setupEl.dataset.step;
-ok(stepOf() === 'game' && has('Step 1 of 5: the game') && has(T.gameOk) && !nxt().disabled && doc.activeElement.id === 'cs-setup-h', 'step 1: game ready, focus on the heading');
+ok(stepOf() === 'game' && has('Step 1 of 6: the game') && has(T.gameOk) && !nxt().disabled && doc.activeElement.id === 'cs-setup-h', 'step 1: game ready, focus on the heading');
 ok(page.main.hidden && !page.setupEl.hidden, 'the list gives way to the setup page');
 await nxt().click();
 const nm = all(doc.body).find((n) => n.id === 'cs-name');
@@ -279,8 +280,20 @@ ok(!all(doc.body).some((n) => /\bstars?\b|rating/i.test(n.textContent || '')), '
 const hammerR = radios().find((r) => r.value === 'paladin_zeal'); hammerR.checked = true; await fire(hammerR, 'change');
 const hammer = radios().find((r) => r.value === 'paladin-normal30-v2'); hammer.checked = true; await fire(hammer, 'change');
 await nxt().click();
+const sw = () => all(doc.body).find((n) => n.dataset && n.dataset.key === 'setup-update-auto');
+ok(stepOf() === 'updates' && has('Step 5 of 6: updates') && has('shows GitHub your internet address') && has('If you skip this step it stays off') && !!sw() && !sw().checked && !!find('setup-update-check') && !nxt().disabled, 'step 5: updates explained in words, the switch starts off, Check now offered, Next on (skipping keeps it off)');
+ok(gets.includes('/api/update/settings') && !posts.some((p) => p.startsWith('/api/update/')), 'the switch is read from the server and nothing is posted by arriving or skipping');
+reply = { ok: true }; sw().checked = true; await fire(sw(), 'change'); await tick();
+ok(posts[posts.length - 1] === '/api/update/setting {"check_on_start":true}' && sw().checked && has('Update check on start is on.'), 'the switch posts the same setting Settings uses and shows it on');
+reply = { ok: false, error: 'refused' }; sw().checked = false; await fire(sw(), 'change'); await tick();
+ok(sw().checked && has('refused'), 'a refused change puts the switch back and says why');
+reply = { ok: true, status: { state: 'idle' } }; await find('setup-update-check').click(); await tick();
+ok(posts[posts.length - 1] === '/api/update/check {}' && has('You are up to date.'), 'Check now posts the check and says the result');
+reply = { ok: true }; sw().checked = false; await fire(sw(), 'change'); await tick();
+await nxt().click();
 const hard = radios().find((r) => r.value === 'hard');
 ok(stepOf() === 'mode' && hard.disabled && has('Hardcore is not available yet.') && has(T.modeSame) && has('Start Newb') && has('Hammerdin'), 'step 5: mode stated plainly, hardcore off, summary');
+posts = [];
 reply = { schema: 'watch.characters.result/1', action: 'create', name: 'Newb' };
 view = Object.assign(JSON.parse(JSON.stringify(LIST)), { switch: { from: 'Holy', to: 'Newb', creating: true, since: 'x' } });
 await nxt().click();

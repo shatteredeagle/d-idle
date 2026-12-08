@@ -102,3 +102,22 @@ func TestReplyHashIgnoresDumpFrame(t *testing.T) {
 		t.Error("cam masking")
 	}
 }
+
+func TestReplyHashMasksStateClock(t *testing.T) {
+	old := &d2dctl.Reply{Lines: []string{"screen=ingame cam=1,2 walking=0 gold=0"}}
+	a := &d2dctl.Reply{Lines: []string{"screen=ingame cam=1,2 walking=0 gold=0 clock=1200"}}
+	b := &d2dctl.Reply{Lines: []string{"screen=ingame cam=1,2 walking=0 gold=0 clock=987654"}}
+	mid := &d2dctl.Reply{Lines: []string{"screen=ingame clock=5 cam=1,2 walking=0 gold=0"}}
+	if d2dctl.ReplyHash(a) != d2dctl.ReplyHash(old) || d2dctl.ReplyHash(a) != d2dctl.ReplyHash(b) || d2dctl.ReplyHash(mid) != d2dctl.ReplyHash(old) {
+		t.Error("clock= not masked")
+	}
+	if d2dctl.ReplyHash(old) != d2dctl.ReplyHash(&d2dctl.Reply{Lines: []string{"screen=ingame cam=9,9 walking=0 gold=0"}}) {
+		t.Error("old reply changed")
+	}
+	// another verb keeps its clock token
+	c1 := &d2dctl.Reply{Lines: []string{"gold=5 clock=1"}}
+	c2 := &d2dctl.Reply{Lines: []string{"gold=5 clock=2"}}
+	if d2dctl.ReplyHash(c1) == d2dctl.ReplyHash(c2) {
+		t.Error("non-state reply masked")
+	}
+}
