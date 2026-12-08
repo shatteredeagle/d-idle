@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7ab59c7e6 12-08 11:10 `Merge agent/sorcfaith: sorcfaith: faithful SoloLeveling Sorceress table restored, vitality-first kept as variant, sorc-c row` (sorcfaith)
 - 49a377828 12-08 10:37 `Merge agent/meleefloor: meleefloor: research doc on the melee life floor of the underground_passage road, card` (meleefloor)
 - d05cf36f2 12-08 10:28 `Merge agent/reachtriage: Merge branch 'main' into reachtriage` (reachtriage)
 - def528243 12-08 10:27 `Merge branch 'main' into reachtriage` (-)
@@ -258,5 +259,4 @@
 - d5c961a8b 12-08 09:50 `Merge agent/modeclass: Merge branch 'main' into modeclass` (modeclass)
 - 33783796a 12-08 09:48 `Merge branch 'main' into modeclass` (-)
 - ecbdc3e87 12-08 09:46 `Merge agent/macsoakfix: macsoakfix: macsoak finds the bot log under the bundle data dir` (macsoakfix)
-- 11e21869c 12-08 09:30 `Merge agent/modewire: Merge branch 'main' into modewire` (modewire)
 <!-- statusgen:end -->
