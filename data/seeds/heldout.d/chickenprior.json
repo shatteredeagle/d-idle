@@ -1,0 +1,10 @@
+{
+ "chickenprior_andariel": {
+  "key": "chickenprior",
+  "decided": "2026-12-08 (coordinator brief, card chickenprior)",
+  "registered_before_any_run": true,
+  "claim": "Prior-art potion and chicken lines (combat.chickenPct 10, drinkLifePct 75, drinkManaPct 55) against the paired -b arms: fresh Paladin (level.fresh-andariel-b-chicken) and fresh Sorceress (level.fresh-andariel-sorc-b-chicken), same setup and build, zero setup writes; metric deaths and game minutes to Andariel",
+  "seeds": {"paladin": [2820, 2821, 2822, 2823, 2824, 2825], "sorceress": [2826, 2827, 2828, 2829, 2830, 2831]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
