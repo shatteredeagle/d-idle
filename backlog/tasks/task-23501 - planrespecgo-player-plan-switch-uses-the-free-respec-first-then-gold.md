@@ -18,6 +18,9 @@ lane: next
 verified: U
 owns:
   - "internal/points/switch.go"
+  - "internal/points/desk.go"
+  - "cmd/d2bot/switchwire.go"
+  - "cmd/d2bot/switchwire_test.go"
   - "docs/knobs.md"
   - "backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not-built.md"
   - "docs/research/plan-page-respec-2026-12-08.md"
