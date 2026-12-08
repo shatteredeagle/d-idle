@@ -1,7 +1,7 @@
 ---
 id: TASK-16501
 title: 'planfacts: plan facts in the catalogue, /api/plans and the Setup fixtures'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-08T05:07:00Z'
@@ -41,7 +41,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every plan has a facts set with You will see lines at level 12, 18 and 30 derived from its plan table, no raw ids
-- [ ] #2 /api/plans lists vetted plans first with default on the first, community orders apart; /api/hero plan carries facts
-- [ ] #3 The fixture viewer serves /api/plans and the game check for Sorceress and Paladin
+- [x] #1 Every plan has a facts set with You will see lines at level 12, 18 and 30 derived from its plan table, no raw ids
+- [x] #2 /api/plans lists vetted plans first with default on the first, community orders apart; /api/hero plan carries facts
+- [x] #3 The fixture viewer serves /api/plans and the game check for Sorceress and Paladin
 <!-- AC:END -->
