@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3a7c8fa39 12-07 22:30 `Merge agent/plandataflake: Merge branch 'main' into plandataflake` (plandataflake)
+- 7eb1dd90a 12-07 22:29 `Merge branch 'main' into plandataflake` (-)
 - ce84566da 12-07 22:24 `Merge agent/macdmg2112: Merge branch 'main' into macdmg` (macdmg2112)
 - 3c98bfc5b 12-07 22:23 `Merge branch 'main' into macdmg` (-)
 - eb85f8fb5 12-07 22:16 `Merge agent/macnotes0715: macnotes: card assignee` (macnotes0715)
@@ -241,6 +243,4 @@
 - 5f7f902c5 12-07 19:36 `Merge agent/policycheck: Merge branch 'main' into policycheck` (policycheck)
 - 96b8a741c 12-07 19:35 `Merge branch 'main' into policycheck` (-)
 - 4ff9ac3ac 12-07 19:30 `Merge agent/verify15100: verify15100: card labels` (verify15100)
-- 01f44e98c 12-07 18:45 `Merge agent/uivault2: Merge branch 'main' into uivault2` (uivault2)
-- 198837c67 12-07 18:44 `Merge branch 'main' into uivault2` (-)
 <!-- statusgen:end -->
