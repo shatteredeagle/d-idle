@@ -42,3 +42,6 @@ Residual limits, stated plainly: the facts are the dispatcher's statement, not a
 - Release mapping: "solid against d2d" rests on Verified results; the standalone-app claim also needs Earned.
 - Earned results are reported with confidence intervals (drop randomness widens them). The 8-of-10 pass rule stays on Verified until Earned has enough data.
 - Quote an old word (EARNED, SETUP-EQUIPPED) only as the internal tag; say Verified or Earned in a claim.
+
+## 5. Declared fixed-kit write (user decision 2026-12-08, option B, card labelrows2)
+A declared fixed-kit write counts as Verified, not CHEATED: the gear tier (`pre.gear_tier`, tag SETUP-EQUIPPED) is ALL that is written before the start and nothing is written after (`writes after start: 0`). The rule already lives in `internal/scenario/setup.go` (`gearLabel != "" && !cheated && !otherWrites`) and `RunLabelOf`; no code change was needed. Any other setup write (level, purse, items beyond the kit, skills, merc, quests, waypoints, belt) still tags CHEATED and prints Unverified, and any gameplay write after the start is still CHEATED. Tests: `internal/scenario/labelrows_test.go` (Sorceress and Paladin, shipped official ledger fixtures). Past ledger lines need no regeneration: the label is derived and no line was wrongly tagged.
