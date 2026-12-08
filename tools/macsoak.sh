@@ -9,6 +9,9 @@
 # `minute` line of d2bot.log in status log_dir; the bot's own log, no API call and no token), `disk` (free MB of the
 # data volume and of $HOME), `d2d pids=N` and `relaunch total=N`. At the end d2bot.log* is copied into the folder and
 # verdict.txt gets one line per gate criterion (PASS/FAIL/UNKNOWN); the same line goes to samples.log.
+# The bot log is found by search: newest <bundle>/data/instances/*/logs/bot.log* (JSON lines; `minute` line with
+# clvl, area, kills, deaths, xp), else the old status log_dir/d2bot.log (key=value lines). Each sample also records
+# `status level=.. attention=..` from the status JSON (no token). Copies land in the folder as d2bot.log*.
 # Offline: --verdict-only DIR re-judges an existing folder; --samples N and --settle S shorten a rehearsal.
 set -eu
 
@@ -27,11 +30,20 @@ while [ $# -gt 0 ]; do
     --settle) shift; settle=${1:-} ;;
     --logdir) shift; logdir=${1:-} ;;
     --verdict-only) shift; vonly=${1:-} ;;
-    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "macsoak: unknown argument $1" >&2; exit 2 ;;
   esac
   shift
 done
+
+# findlog BUNDLE LOGDIR: print the bot log directory (holding bot.log or d2bot.log), or nothing.
+findlog() {
+  f=$(ls -t "$1"/data/instances/*/logs/bot.log 2>/dev/null | head -n 1) || true
+  if [ -n "$f" ]; then dirname "$f"; return 0; fi
+  if [ -n "$2" ] && [ -f "$2/d2bot.log" ]; then printf '%s\n' "$2"; fi
+}
+# jv KEY: value of a JSON key ("k":123 or "k":"s") in the line on stdin
+jv() { sed -n 's/.*"'"$1"'": *"\{0,1\}\([^",}]*\).*/\1/p' | head -n 1; }
 
 # verdict DIR: judge the gate criteria from DIR/samples.log (and DIR/d2bot.log*). One line, PASS/FAIL/UNKNOWN each.
 verdict() {
@@ -76,7 +88,7 @@ samples=$(( hours * 3600 / interval ))
 if [ "$dry" = 1 ]; then
   echo "would create $out (mode 0700) with samples.log"
   echo "would run: $bundle/didle --background --game $game --name $name --class $class"
-  echo "would sample $samples times, every ${interval}s: $bundle/didle status --json, ps of the bundle's processes"
+  echo "would find the bot log under $bundle/data/instances/*/logs/bot.log*; would sample $samples times, every ${interval}s: $bundle/didle status --json, ps of the bundle's processes"
   echo "would run: $bundle/didle stop, then ps again, and write the result to $out/samples.log"
   exit 0
 fi
@@ -99,14 +111,22 @@ while [ "$i" -lt "$samples" ]; do
   printf '%s\n' "$st" | sed 's/\([?&]t=\)[^"& ]*/\1REDACTED/g' >> "$log"
   psout=$(ps -axo pid=,rss=,etime=,comm= | grep -F "$bundle" | grep -v grep) || true
   if [ -n "$psout" ]; then printf '%s\n' "$psout" >> "$log"; else note "no bundle process"; fi
-  ld=$logdir
-  [ -n "$ld" ] || ld=$(printf '%s' "$st" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
+  lg=$logdir
+  [ -n "$lg" ] || lg=$(printf '%s' "$st" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
+  ld=$(findlog "$bundle" "$lg")
+  note "status level=$(printf '%s' "$st" | jv level) attention=$(printf '%s' "$st" | jv attention)"
   prog=""; rel=0; lkb=""
-  if [ -n "$ld" ] && [ -f "$ld/d2bot.log" ]; then
-    m=$(grep -E ' minute |msg=minute' "$ld/d2bot.log" | tail -n 1)
-    pv() { printf '%s' "$m" | tr ' ' '\n' | sed -n "s/^$1=//p" | head -n 1; }
+  if [ -n "$ld" ]; then
+    if [ -f "$ld/bot.log" ]; then
+      m=$(grep '"msg":"minute"' "$ld/bot.log" | tail -n 1)
+      pv() { printf '%s' "$m" | jv "$1"; }
+      rel=$(cat "$ld"/bot.log* 2>/dev/null | grep -c 'relaunch reason=' || true)
+    else
+      m=$(grep -E ' minute |msg=minute' "$ld/d2bot.log" | tail -n 1)
+      pv() { printf '%s' "$m" | tr ' ' '\n' | sed -n "s/^$1=//p" | head -n 1; }
+      rel=$(cat "$ld"/d2bot.log* 2>/dev/null | grep -c 'relaunch reason=' || true)
+    fi
     [ -z "$m" ] || prog="clvl=$(pv clvl) area=$(pv area) kills=$(pv kills) deaths=$(pv deaths) xp=$(pv xp)"
-    rel=$(cat "$ld"/d2bot.log* 2>/dev/null | grep -c 'relaunch reason=' || true)
     lkb=$(du -sk "$ld" | cut -f1)
   fi
   note "progress ts=$(date +%s) ${prog:-unavailable}"
@@ -119,12 +139,16 @@ note "stopping"
 "$bundle/didle" stop >> "$log" 2>&1; note "stop exit $?"
 sleep "$settle"
 ps -axo pid=,comm= | grep -F "$bundle" | grep -v grep >> "$log" || note "after stop: no bundle process left"
-ld=$logdir
-[ -n "$ld" ] || ld=$(printf '%s' "${st:-}" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
+lg=$logdir
+[ -n "$lg" ] || lg=$(printf '%s' "${st:-}" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
+ld=$(findlog "$bundle" "$lg")
 if [ -n "$ld" ]; then
-  cp "$ld"/d2bot.log* "$out"/ 2>/dev/null || note "d2bot.log copy failed"
+  for f in "$ld"/bot.log* "$ld"/d2bot.log*; do
+    [ -f "$f" ] || continue
+    b=$(basename "$f"); cp "$f" "$out/d2bot.${b#*.}" 2>/dev/null || note "log copy failed: $b"
+  done
   chmod 600 "$out"/d2bot.log* 2>/dev/null || true
-  grep -h 'relaunch reason=' "$out"/d2bot.log* 2>/dev/null | sed -n 's/.*relaunch reason=\([^ ]*\).*/\1/p' | sort | uniq -c | sed 's/^ */relaunch by reason: /' >> "$log" || true
+  grep -h 'relaunch reason=' "$out"/d2bot.log* 2>/dev/null | sed -n 's/.*relaunch reason=\([^ ",]*\).*/\1/p' | sort | uniq -c | sed 's/^ */relaunch by reason: /' >> "$log" || true
 fi
 v=$(verdict "$out"); note "$v"; printf '%s\n' "$v" > "$out/verdict.txt"
 echo "macsoak: done, see $log"; echo "$v"
