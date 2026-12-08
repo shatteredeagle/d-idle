@@ -58,6 +58,9 @@ func (e Entry) baseFloor(w World) int {
 }
 
 func (e Entry) noKitFloor(w World) int {
+	if e.Den && w.DenNoKitMinLevel > 0 {
+		e.NoKitMinLevel = w.DenNoKitMinLevel
+	}
 	if e.NoKitMinLevel > e.MinLevel && !w.HasTP && w.Potions < kitMinPotions {
 		return e.NoKitMinLevel
 	}
