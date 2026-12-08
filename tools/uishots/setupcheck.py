@@ -4,7 +4,7 @@
 usage: python3 -I tools/uishots/setupcheck.py BASE_URL [OUT_DIR]
 BASE_URL is a running `uishots serve` (loopback fixtures only). At 390 and 1280 px, for the Sorceress and the Paladin, it opens
 /watch/characters with an empty hero list (the first run opens Setup by itself) and walks all six steps with the KEYBOARD only (Tab,
-Space, arrows, Enter, typing), checking on every step: the shared header is there once, no control under 44x44 px (a radio counts by
+Space, arrows, Enter, typing), checking on every step: the shared header is there once, no control under 44x44 px (a radio or checkbox counts by
 its label), no question text, the page does not scroll sideways, the step's Next/Start button is reachable by Tab, and Start is never
 pressed. The plan list and the game check come from the fixture viewer (the real /api/plans handler over the real catalogue, and
 GET /api/setup/gamecheck).
@@ -25,8 +25,8 @@ JARGON = r"\b(clvl|tables?|variants?|auto-?spend|backend|json|api|adr|stars?|rat
 JS = """()=>{
  const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!='hidden'&&s.display!='none'};
  const root=document.getElementById('cs-setup');
- const hit=e=>{const t=e.type==='radio'?(e.closest('label')||e):e;return t.getBoundingClientRect()};
- const ctl=[...root.querySelectorAll('a[href],button,input,select,textarea,summary')].filter(e=>vis(e.type==='radio'?(e.closest('label')||e):e));
+ const hit=e=>{const t=(e.type==='radio'||e.type==='checkbox')?(e.closest('label')||e):e;return t.getBoundingClientRect()};
+ const ctl=[...root.querySelectorAll('a[href],button,input,select,textarea,summary')].filter(e=>vis((e.type==='radio'||e.type==='checkbox')?(e.closest('label')||e):e));
  const small=ctl.filter(e=>{const r=hit(e);return r.width<44||r.height<44}).map(e=>(e.dataset.key||e.className||e.tagName)+' '+Math.round(hit(e).width)+'x'+Math.round(hit(e).height));
  const text=[...root.querySelectorAll('*')].filter(vis).map(e=>[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')).join(' ');
  return {step:root.dataset.step,hidden:root.hidden,hdrs:document.querySelectorAll('.d-hdr').length,small,question:/\\?/.test(text),
