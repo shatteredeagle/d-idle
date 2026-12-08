@@ -174,6 +174,7 @@
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | phase2arms | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/earned17.json`<br>`docs/research/phase2-next-arms-2026-12-08.md` | - |
+| knobh2 | proposed | - | `internal/bot/goal.go`<br>`internal/bot/povertysell_test.go`<br>`internal/bot/townconst_test.go`<br>`internal/env/tuning_town.go`<br>`internal/env/tuning_route.go`<br>`internal/task/world.go`<br>`internal/task/act2.go`<br>`internal/task/act3.go`<br>`internal/task/act5.go`<br>`internal/task/hiregold_test.go`<br>`internal/bot/task.go`<br>`internal/bot/plan.go`<br>`internal/bot/gatefloor_test.go`<br>`backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaults-unchanged.md` | - |
 | earnedpal2 | proposed | - | `data/seeds/heldout.d/earnedpal2.json` | - |
 | slgear | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | soakamend | proposed | - | `docs/probes/mac-soak-0.1.5-final-2026-12-08.md` | - |
@@ -265,6 +266,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bbe0b9e95 12-08 18:40 `Merge agent/knobh2: Merge branch 'main' into knobh2` (knobh2)
+- 4bdb7002f 12-08 18:38 `Merge branch 'main' into knobh2` (-)
+- c3a90ef2e 12-08 18:31 `Merge origin/main into knobh2 (keep hire gold knobs, regenerate knobs.md)` (-)
 - 0af142b44 12-08 18:17 `Merge agent/soakplan: Merge branch 'main' into soakplan` (soakplan)
 - 630fcea48 12-08 18:16 `Merge agent/knobwf: Merge branch 'main' into knobwf` (knobwf)
 - cc54d8f7b 12-08 18:14 `Merge branch 'main' into soakplan` (-)
@@ -272,7 +276,4 @@
 - d0a10712c 12-08 18:08 `Merge agent/defaultplan: Merge branch 'main' into defaultplan` (defaultplan)
 - 71fd55339 12-08 18:07 `Merge origin/main into knobwf (keep worthFloor/earlyGap and fullKitPotions; regenerate knobs.md)` (-)
 - a7655ae32 12-08 18:05 `Merge branch 'main' into defaultplan` (-)
-- f59099233 12-08 18:03 `Merge agent/soakamend: Merge branch 'main' into soakamend` (soakamend)
-- 6494408fd 12-08 18:00 `Merge branch 'main' into soakamend` (-)
-- 84661e9c0 12-08 17:49 `Merge agent/phase2arms9: Merge branch 'main' into phase2arms9` (phase2arms9)
 <!-- statusgen:end -->

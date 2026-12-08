@@ -141,6 +141,7 @@ backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-
 backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md  credit-runner  gateprof
 backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not-built.md  credit-runner  planrespecgo
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
+backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaults-unchanged.md  credit-runner  knobh2
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
@@ -454,9 +455,11 @@ internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/freshratio_test.go  live-agent  sorcfields
+internal/bot/gatefloor_test.go  credit-runner  knobh2
 internal/bot/gatefloor_test.go  credit-runner  knobwf
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  gatekn2
+internal/bot/goal.go  credit-runner  knobh2
 internal/bot/goal.go  credit-runner  knobwf
 internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  wiredeliv
@@ -485,8 +488,10 @@ internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer.go  credit-runner  packbuffer
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  packbuffer
+internal/bot/plan.go  credit-runner  knobh2
 internal/bot/plan.go  credit-runner  knobwf
 internal/bot/plan.go  live-agent  sorcfields
+internal/bot/povertysell_test.go  credit-runner  knobh2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/resource.go  credit-runner  beltrefill
@@ -520,6 +525,8 @@ internal/bot/shrinerules.json  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
+internal/bot/task.go  credit-runner  knobh2
+internal/bot/townconst_test.go  credit-runner  knobh2
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/tuner.go  credit-runner  modewire
@@ -648,7 +655,9 @@ internal/env/tuning_respec.go  credit-runner  planrespecgo
 internal/env/tuning_respec.go  credit-runner  planrespecgold
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  gatekn2
+internal/env/tuning_route.go  credit-runner  knobh2
 internal/env/tuning_route.go  credit-runner  knobwf
+internal/env/tuning_town.go  credit-runner  knobh2
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/evasive.go  credit-runner  wiredeliv
@@ -760,6 +769,11 @@ internal/sweep/data.go  credit-runner  sweepnight
 internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
+internal/task/act2.go  credit-runner  knobh2
+internal/task/act3.go  credit-runner  knobh2
+internal/task/act5.go  credit-runner  knobh2
+internal/task/hiregold_test.go  credit-runner  knobh2
+internal/task/world.go  credit-runner  knobh2
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
