@@ -177,7 +177,6 @@
 | earnedpal2 | proposed | - | `data/seeds/heldout.d/earnedpal2.json` | - |
 | slgear | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | soakamend | proposed | - | `docs/probes/mac-soak-0.1.5-final-2026-12-08.md` | - |
-| defaultplan | proposed | - | `internal/points`<br>`internal/plandata/catalog.go`<br>`internal/plandata/catalog_test.go`<br>`internal/plandata/build-catalog.json`<br>`cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/watch/web/points.js`<br>`tools/uishots/fixtures_builds.go`<br>`tools/uishots/plancheck.py`<br>`docs/autoalloc.md` | - |
 | soakplan | proposed | - | `tools/macsoak.sh`<br>`tools/macdeploy_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |

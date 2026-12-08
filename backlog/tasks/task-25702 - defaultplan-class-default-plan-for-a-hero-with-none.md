@@ -1,10 +1,11 @@
 ---
 id: TASK-25702
 title: 'defaultplan: class default plan for a hero with none'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-08T22:56:00Z'
+updated_date: '2026-12-08T23:37:00Z'
 labels:
   - bot
   - feature
