@@ -18,7 +18,7 @@
     }
   },
   "tags": {
-    "level": "S docs/sme/class-paladin.md and class-sorceress.md readiness rows: Andariel clvl 15-17 (Paladin) and 16-18 (Sorceress); the auto-start takes the low end of that range, one above the recommended 14/13 of boss_levels.go (user recalibration 2026-11-24: a human kills her at clvl 9 to 10, so this is the unattended margin, not the game's floor)",
+    "level": "S docs/sme/class-paladin.md and class-sorceress.md readiness rows: Andariel clvl 15-17 (Paladin) and 16-18 (Sorceress); the rows above are the values the board reads: caster, Paladin and Sorceress 18 (owner decisions below), melee and summoner archetypes 15/14, one above the recommended 14/13 of boss_levels.go (user recalibration 2026-11-24: a human kills her at clvl 9 to 10, so this is the unattended margin, not the game's floor)",
     "levelMerc": "I: one below, as boss_levels.go does for a living merc",
     "potions": "S class-paladin.md: 6 health potions; the quest gate (task.BossGate) keeps its own minimum and the town trip refills first",
     "torso": "I from the proof hero that stood at clvl 23 with an empty torso slot (docs/research/act-progression-design-2026-12-02.md F3); geargate.go treats an empty body slot as naked",
