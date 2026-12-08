@@ -55,15 +55,23 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 		cfg.DisableObserve = []string{"kill", "drop", "potion"}
 	}
 	cfg = withGearPolicy(withPlayerTuning(cfg, o.ladder))
-	tune, warns, err := cfg.BuildTuning()
+	mi, overlay, err := bot.StartOverlay(cfg)
 	if err != nil {
 		return err
 	}
+	tune, warns, err := cfg.BuildTuningWith(mi.Mode, overlay, "")
+	if err != nil {
+		return err
+	}
+	log.Info(bot.ModeLine(mi, overlay, ""))
 	for _, w := range warns {
 		log.Warn("tuning knob skipped", "detail", w)
 	}
 	tuner, err := bot.NewTuner(&tune, cfg, filepath.Join(ip.State(), "tuning.json"), ladderPost(o.ladder))
 	if err != nil {
+		return err
+	}
+	if err := tuner.SetMode(mi.Mode, overlay.Values("")); err != nil {
 		return err
 	}
 	g, err := openGame(ctx, o, log)

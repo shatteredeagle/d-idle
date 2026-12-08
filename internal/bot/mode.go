@@ -2,7 +2,9 @@ package bot
 
 import (
 	"fmt"
+	"strings"
 
+	modevarsdata "d2lod-bot/data/modevars"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/modevars"
@@ -69,6 +71,36 @@ func (c Config) BuildTuningWith(m Mode, ov *modevars.Overlay, class string) (env
 		return env.Tuning{}, nil, fmt.Errorf("bot config: overlay for mode %q used with mode %q", ov.Mode, m)
 	}
 	return c.buildTuning(ov.Values(class))
+}
+
+// classNames are the lowercase class names the overlay files may key by.
+func classNames() []string {
+	var out []string
+	for c := d2.Amazon; c <= d2.Assassin; c++ {
+		out = append(out, strings.ToLower(c.String()))
+	}
+	return out
+}
+
+// StartOverlay is the mode known at process start (the operator field, else softcore) and its overlay: the embedded
+// data/modevars file for hardcore, nil for softcore. The class of the character is not known yet, so only the shared
+// rows apply here; class rows follow with the character (Tuner.SetMode). The registry of knobs must be complete
+// (env.RegisterKnobs(resource.Knobs)) before this call, the file is validated against it.
+func StartOverlay(c Config) (ModeInfo, *modevars.Overlay, error) {
+	mi := ModeFromConfig(c)
+	if mi.Mode != Hardcore {
+		return mi, nil, nil
+	}
+	ov, err := modevars.Parse(modevarsdata.Hardcore, string(Hardcore), classNames())
+	return mi, ov, err
+}
+
+// ModeLine is the start log line: the mode, where it came from and the overlay values applied.
+func ModeLine(mi ModeInfo, ov *modevars.Overlay, class string) string {
+	if ov == nil {
+		return fmt.Sprintf("mode %s (%s): no overlay, knob defaults", mi.Mode, mi.Source)
+	}
+	return fmt.Sprintf("mode %s (%s): %s; %s", mi.Mode, mi.Source, ov.Summary(class), ov.Describe(class))
 }
 
 // Mode is the resolved mode of the character on the game (zero until the first in-game snapshot).
