@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b3594d4a3 12-07 23:52 `Merge agent/buildpagesreview: Merge branch 'main' into uibuildreview` (buildpagesreview)
+- 9ef6d779e 12-07 23:50 `Merge branch 'main' into uibuildreview` (-)
 - 0cba2d431 12-07 23:50 `Merge agent/qsave16100: Merge branch 'main' into qsave` (qsave16100)
 - 25127ccff 12-07 23:48 `Merge branch 'main' into qsave` (-)
 - 7171421b0 12-07 23:42 `Merge agent/savedirs15800: savedirs: card` (savedirs15800)
@@ -241,6 +243,4 @@
 - ce84566da 12-07 22:24 `Merge agent/macdmg2112: Merge branch 'main' into macdmg` (macdmg2112)
 - 3c98bfc5b 12-07 22:23 `Merge branch 'main' into macdmg` (-)
 - eb85f8fb5 12-07 22:16 `Merge agent/macnotes0715: macnotes: card assignee` (macnotes0715)
-- c6661d60e 12-07 20:56 `Merge agent/rel015: rel015: macOS arm64 wording in notes, README, CHANGELOG` (rel015)
-- 01537a935 12-07 19:58 `Merge agent/necroofficial: necroofficial: Necromancer official row declares read.minions and the arena potion kit` (necroofficial)
 <!-- statusgen:end -->
