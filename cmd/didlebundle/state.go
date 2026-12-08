@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sync"
 	"time"
 )
@@ -44,7 +45,9 @@ type stateDoc struct {
 	Game      string `json:"game,omitempty"` // game folder verdict (ok, wrong-version, ...)
 	Hero      string `json:"hero,omitempty"` // progress, stall, recovery, death
 	Attention int    `json:"attention,omitempty"`
-	Update    string `json:"update,omitempty"` // "ready" when a staged update waits
+	// AttentionItems names each open row behind Attention (additive, same schema).
+	AttentionItems []AttentionItem `json:"attention_items,omitempty"`
+	Update         string          `json:"update,omitempty"` // "ready" when a staged update waits
 }
 
 // lastExit is last-exit.json, written by the launcher on every exit that gets as far as the lock.
@@ -181,12 +184,20 @@ func writeLastExit(dataDir string, l lastExit) error {
 
 // setProbe records what the dashboard probe saw (monitor.go); it writes only when something changed, the heartbeat
 // carries the rest.
-func (k *stateKeeper) setProbe(hero string, attention int, update string) {
+func (k *stateKeeper) setProbe(hero string, items []AttentionItem, update string) {
 	k.mu.Lock()
-	changed := k.doc.Hero != hero || k.doc.Attention != attention || k.doc.Update != update
-	k.doc.Hero, k.doc.Attention, k.doc.Update = hero, attention, update
+	changed := k.doc.Hero != hero || !slices.Equal(k.doc.AttentionItems, items) || k.doc.Update != update
+	k.doc.Hero, k.doc.Attention, k.doc.AttentionItems, k.doc.Update = hero, len(items), items, update
 	k.mu.Unlock()
 	if changed {
 		k.write()
 	}
+}
+
+// AttentionItem is one thing the player has to do: a question, a stuck hero, a blocked quest step. Hint is the
+// one-line next step the dashboard shows under the text.
+type AttentionItem struct {
+	ID   string `json:"id"`
+	Text string `json:"text"`
+	Hint string `json:"hint,omitempty"`
 }

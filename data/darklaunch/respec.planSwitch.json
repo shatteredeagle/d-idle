@@ -1,0 +1,15 @@
+{
+ "name": "respec.planSwitch",
+ "built_by": "planrespecgo (player plan switch: free Akara respec first, else gold; POST /api/respec)",
+ "dark_since": "2026-12-08",
+ "why_off": "Irreversible hero effect (the one free token per difficulty or stash gold) on a path no live run has driven yet; the gold reset verb does not exist (the fork verb debug respec needs and consumes the open token).",
+ "enable_criteria": "go test ./internal/points ./internal/bot ./internal/watch ./cmd/d2bot green; one lab run on a played-clone hero (not CHEATED): lock plan A, press Switch on plan B, word 41 goes 0x2002 to 0x2001, base skills zero then re-spent per plan B, writes after start 0",
+ "owner": "coordinator",
+ "review_by": "2026-12-11",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "respec",
+  "window": "2h"
+ },
+ "status": "dark"
+}

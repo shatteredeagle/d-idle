@@ -37,7 +37,7 @@ const (
 	superXPMult     = 5
 )
 
-func buildBosses(db *data.DB, byKey map[string]*data.Monster, raw []byte) ([]*Boss, error) {
+func buildBosses(db *data.DB, byKey map[string]*data.Monster, raw []byte, p Params) ([]*Boss, error) {
 	var f bossFile
 	if err := json.Unmarshal(raw, &f); err != nil {
 		return nil, fmt.Errorf("danger: bosses.json: %w", err)
@@ -59,12 +59,18 @@ func buildBosses(db *data.DB, byKey map[string]*data.Monster, raw []byte) ([]*Bo
 		}
 		for d := 0; d < 3; d++ {
 			lvl := m.Level[d]
-			life, def, _, _ := stats(db, m, lvl, d)
+			life, def, _, _, err := stats(db, m, lvl, d, p)
+			if err != nil {
+				return nil, err
+			}
 			bonus, lifeMult, xpMult := 0, 1, 1
 			if kind == "superunique" {
 				bonus, lifeMult, xpMult = superLevelBonus, superLifeMult, superXPMult
 			}
-			_, _, th, dmg := stats(db, m, lvl+bonus, d)
+			_, _, th, dmg, err := stats(db, m, lvl+bonus, d, p)
+			if err != nil {
+				return nil, err
+			}
 			if r.DmgPct > 0 {
 				dmg = dmg * float64(r.DmgPct) / 100
 			}

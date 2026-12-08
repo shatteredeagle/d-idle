@@ -139,6 +139,7 @@ backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test
 backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md  credit-runner  vfromgate
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
 backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md  credit-runner  gateprof
+backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not-built.md  credit-runner  planrespecgo
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
@@ -153,13 +154,18 @@ cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/pointswire.go  credit-runner  planrespecgo
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  packbuffer
 cmd/d2bot/resource_test.go  credit-runner  stage2
+cmd/d2bot/respecd2d.go  credit-runner  planrespecgo
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
+cmd/d2bot/respecwire.go  credit-runner  planrespecgo
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2bot/switchwire.go  credit-runner  planrespecgo
+cmd/d2bot/switchwire_test.go  credit-runner  planrespecgo
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -225,6 +231,7 @@ data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/modevars/  credit-runner  modevars
@@ -280,6 +287,7 @@ docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  dangerscore
+docs/knobs.md  credit-runner  planrespecgo
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
@@ -380,11 +388,14 @@ docs/research/ignore-list-draft-2026-12-08.md  credit-runner  ignorelist
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/pack-buffer-2026-12-05.md  credit-runner  packbuffer
+docs/research/plan-page-respec-2026-12-08.md  credit-runner  planrespec
+docs/research/plan-page-respec-2026-12-08.md  credit-runner  planrespecgo
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/upstream-next.md  credit-runner  upstream-next
+docs/respec-driver.md  credit-runner  planrespecgo
 docs/respec-driver.md  credit-runner  respecdriver
 docs/session-record.md  live-agent  sessions
 docs/sorcnormal30.md  credit-runner  sorcenergy2
@@ -458,10 +469,13 @@ internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  packbuffer
+internal/bot/respec.go  credit-runner  planrespecgo
 internal/bot/respec.go  credit-runner  respecdriver
+internal/bot/respec_test.go  credit-runner  planrespecgo
 internal/bot/respec_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
+internal/bot/respecswitch_test.go  credit-runner  planrespecgo
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/routeguard.go  credit-runner  beltrefill
@@ -602,6 +616,7 @@ internal/env/tuning_nav.go  credit-runner  navexec
 internal/env/tuning_resource.go  credit-runner  beltrefill
 internal/env/tuning_resource.go  credit-runner  packbuffer
 internal/env/tuning_resource.go  credit-runner  stage2
+internal/env/tuning_respec.go  credit-runner  planrespecgo
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
@@ -645,6 +660,13 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
+internal/points/autoalloc.go  credit-runner  planrespecgo
+internal/points/desk.go  credit-runner  planrespecgo
+internal/points/respecstate.go  credit-runner  planrespecgo
+internal/points/road.go  credit-runner  planrespecgo
+internal/points/store.go  credit-runner  planrespecgo
+internal/points/switch.go  credit-runner  planrespecgo
+internal/points/switch_test.go  credit-runner  planrespecgo
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
@@ -722,7 +744,10 @@ internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/currency.go  credit-runner  marks
 internal/watch/currency_test.go  credit-runner  marks
 internal/watch/funwire.go  credit-runner  marks
+internal/watch/funwire.go  credit-runner  planrespecgo
 internal/watch/funwire_test.go  credit-runner  marks
+internal/watch/pointsapi.go  credit-runner  planrespecgo
+internal/watch/pointsswitch_test.go  credit-runner  planrespecgo
 internal/watch/policyplancard_test.go  credit-runner  marks
 internal/watch/policysheet.go  credit-runner  marks
 internal/watch/returnscreen.go  credit-runner  marks
@@ -741,11 +766,15 @@ internal/watch/testdata/zonemap/zonemap_dom.js  credit-runner  marks
 internal/watch/testdata/zonemap/zonemap_dom.txt  credit-runner  marks
 internal/watch/update.go  credit-runner  updui
 internal/watch/update_test.go  credit-runner  updui
+internal/watch/web/buildcards.js  credit-runner  planrespecgo
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/panels/tally/panel.js  credit-runner  marks
 internal/watch/web/panels/tally/panel.json  credit-runner  marks
 internal/watch/web/panels/zone-map/panel.js  credit-runner  marks
+internal/watch/web/planband.js  credit-runner  planrespecgo
+internal/watch/web/points.css  credit-runner  planrespecgo
+internal/watch/web/points.js  credit-runner  planrespecgo
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
 tools/agentreap.sh  live-agent  maclab
@@ -819,7 +848,9 @@ tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  d2dbin
 tools/sweeps/nightly.sh  credit-runner  sweepnight
 tools/tester-pack.sh  credit-runner  testerpack
+tools/uishots/fixtures_builds.go  credit-runner  planrespecgo
 tools/uishots/fixtures_update.go  live-agent  setupupd
+tools/uishots/plancheck.py  credit-runner  planrespecgo
 tools/uishots/serve.go  credit-runner  marks
 tools/uishots/serve.go  live-agent  setupupd
 tools/uishots/setupcheck.py  live-agent  setupupd

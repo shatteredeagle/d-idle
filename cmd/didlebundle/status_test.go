@@ -431,3 +431,19 @@ func TestStopDoesNotClaimStoppedWithSurvivors(t *testing.T) {
 		t.Errorf("rc %d out %q err %q", rc, out, errs)
 	}
 }
+
+func TestAttentionNamesItsReason(t *testing.T) {
+	st := stateDoc{Schema: 2, State: stRunning, PID: 1, Attention: 2, AttentionItems: []AttentionItem{{ID: "a", Text: "Quest step blocked", Hint: "Open the dashboard"}, {ID: "b", Text: "x"}}}
+	s := classify(time.Now(), &st, nil, func(int) bool { return true })
+	if s.Level != lvAttention || len(s.AttentionItems) != 2 || !strings.Contains(s.Reason, "Quest step blocked (and 1 more)") {
+		t.Fatalf("%+v", s)
+	}
+	h := s.Human()
+	if !strings.Contains(h, "needs you: Quest step blocked") || !strings.Contains(h, "hint: Open the dashboard") {
+		t.Errorf("human: %s", h)
+	}
+	d := classify(time.Now(), &stateDoc{State: stRunning, PID: 1, Hero: "death"}, nil, func(int) bool { return true })
+	if d.Level != lvAttention || d.Reason == "" {
+		t.Errorf("death: %+v", d)
+	}
+}
