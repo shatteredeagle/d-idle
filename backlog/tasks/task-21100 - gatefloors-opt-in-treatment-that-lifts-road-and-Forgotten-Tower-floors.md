@@ -24,6 +24,7 @@ owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/earlyroute_test.go"
   - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/"
   - "data/seeds/heldout.d/earned15.json"
 exclusive: []
