@@ -243,7 +243,7 @@ func TestBuildAPICardsAndDetail(t *testing.T) {
 		if w := get(""); w.Code != 200 || !strings.Contains(w.Body.String(), `"cards":[`) || !strings.Contains(w.Body.String(), `"id":"`+c.mine+`"`) || strings.Contains(w.Body.String(), `"id":"`+c.other+`"`) {
 			t.Errorf("%s list: %d %s", c.class, w.Code, w.Body)
 		}
-		if w := get("?detail=" + c.mine); w.Code != 200 || !strings.Contains(w.Body.String(), `"summary"`) || !strings.Contains(w.Body.String(), `"estimate"`) {
+		if w := get("?detail=" + c.mine); w.Code != 200 || !strings.Contains(w.Body.String(), `"summary"`) || strings.Contains(w.Body.String(), `"estimate"`) {
 			t.Errorf("%s detail: %d %s", c.class, w.Code, w.Body)
 		}
 		for _, id := range []string{c.other, "nope"} {

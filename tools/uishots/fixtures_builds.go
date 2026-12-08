@@ -17,7 +17,7 @@ import (
 // Paladin: the cards and details come from the shipped build catalogue (internal/plandata), the build files are a few of its
 // real plan table names with an experimental one, and auto-allocation is on. No real hero data. Card buildcards.
 func mountBuilds(m *http.ServeMux) {
-	p := d2.Player{Class: d2.Paladin, Level: 14, Strength: 30, Vitality: 40, StatPoints: 3, SkillPoints: 1}
+	p := d2.Player{Class: d2.Paladin, Level: 14, Strength: 30, Vitality: 40, StatPoints: 3, SkillPoints: 1, Gold: 1500}
 	tb := points.Tables{
 		Classes: []*data.CharClass{{Name: "Paladin", Code: "pal", Str: 25, LifePerVit: 12, ManaPerEnergy: 6}},
 		Skills:  []*data.Skill{{ID: 96, Key: "Might", Name: "Might", Class: "pal", Page: 1, ReqLevel: 1, MaxLevel: 20, Aura: true}},
@@ -35,7 +35,7 @@ func mountBuilds(m *http.ServeMux) {
 		return points.NewDesk(points.Config{
 			Hero: hero, T: tb, Dir: dir,
 			Builds: func() []points.BuildInfo {
-				pre := []points.PreviewRow{row(2, "Might", 1), row(4, "Holy Fire", 1), row(6, "Blessed Hammer", 2)}
+				pre := []points.PreviewRow{row(2, "Might", 1), row(4, "Holy Fire", 1), row(6, "Blessed Hammer", 2), row(12, "Might", 1), row(14, "Holy Fire", 1), row(18, "Blessed Hammer", 3), row(30, "Might", 2)}
 				mk := func(name, tier string) points.BuildInfo {
 					return points.BuildInfo{Name: name, Label: name, Class: "paladin", Tier: tier, Preview: pre}
 				}
