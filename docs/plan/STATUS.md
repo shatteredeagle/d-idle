@@ -234,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b73d111c7 12-08 00:34 `Merge agent/roadfull: Merge branch 'main' into roadfull` (roadfull)
+- b85719b45 12-08 00:33 `Merge branch 'main' into roadfull` (-)
 - 28fb40fa8 12-08 00:32 `Merge agent/soakmac1208: Merge branch 'main' into soakmac1208` (soakmac1208)
 - eac89a171 12-08 00:30 `Merge branch 'main' into soakmac1208` (-)
 - f56da14be 12-08 00:24 `Merge agent/updnotes17100: Merge branch 'main' into updnotes` (updnotes17100)
@@ -242,6 +244,4 @@
 - 79e725c1f 12-08 00:22 `Merge branch 'main' into planfacts` (-)
 - d0fa3aa5b 12-08 00:22 `Merge agent/updatepath16742: Merge branch 'main' into updatepath` (updatepath16742)
 - f615d4c6d 12-08 00:19 `Merge branch 'main' into updatepath` (-)
-- 6857b7f50 12-08 00:13 `Merge agent/planroad: planroad: card labels` (planroad)
-- b3594d4a3 12-07 23:52 `Merge agent/buildpagesreview: Merge branch 'main' into uibuildreview` (buildpagesreview)
 <!-- statusgen:end -->
