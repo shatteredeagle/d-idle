@@ -217,6 +217,9 @@ type World struct {
 	// KitMinPotions overrides the potion count that counts as a kit (campaign.kitMinPotions, the bot fills it); 0 = kitMinPotions.
 	KitMinPotions int
 
+	// MercHireGold is the purse the merc hire step waits for in Act 2, 3 and 5 (campaign.hireGoldAct2/3/5, the bot fills it); 0 = the step's own constant.
+	MercHireGold [3]int
+
 	NoTownPortal bool // the running step carries Constraints.NoTownPortal (Ancients): no step may plan a town portal
 }
 
@@ -249,4 +252,12 @@ type Actions interface {
 	Chores(ctx context.Context) error
 	// LevelTo runs one bounded slice of the bot's existing reach_level loop toward the level.
 	LevelTo(ctx context.Context, level int) error
+}
+
+// hireGold is the purse the merc hire step of act 2 (i 0), 3 (1) or 5 (2) waits for: the knob value when set, else def.
+func hireGold(w World, i, def int) int {
+	if g := w.MercHireGold[i]; g > 0 {
+		return g
+	}
+	return def
 }

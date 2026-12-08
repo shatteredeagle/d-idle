@@ -400,6 +400,7 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 	w.DenMinLevel = r.denFloor(s)
 	w.DenNoKitMinLevel = r.e.Tune.Campaign.DenNoKitMinLevel
 	w.KitMinPotions = r.e.Tune.Campaign.KitMinPotions
+	w.MercHireGold = [3]int{r.e.Tune.Campaign.HireGoldAct2, r.e.Tune.Campaign.HireGoldAct3, r.e.Tune.Campaign.HireGoldAct5}
 	w.NoTownPortal = r.noTP.Load()
 	if c, ok := r.d.Mover.(interface{ CanTeleport() bool }); ok {
 		w.CanTeleport = c.CanTeleport()

@@ -593,7 +593,7 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 	// also raised when something in the pack can be sold, at most once per town.makeRoomMin minutes after any trip; with
 	// nothing to sell it stays quiet (a pack of keepers does not loop trips). The 80 percent line stays the fallback.
 	// V (Neo log 2026-12-05 10:14 to 10:21): five items left with the pack at 70 to 77 percent and no trip.
-	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && !r.packFullQuiet() && (full >= leftBehindPackPct || r.makeRoomDue(s)) {
+	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && !r.packFullQuiet() && (full >= r.e.Tune.Town.LeftBehindPackPct || r.makeRoomDue(s)) {
 		if n := lb.LeftBehind(); n > 0 {
 			hard = true
 			plan.Sell, plan.Stash, plan.Identify = true, true, true
@@ -604,13 +604,13 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 	// V live: a trip every 6 virtual minutes, about 40 % of the farming time, for 1 to 2 items and 2 to 30 gold).
 	sellMin := r.e.Tune.Resource.PovertySellMin // XPGAP knob, 0 = the built-in minimums
 	if sell, left := r.sellable(s), r.povertySellLeft(); r.inPoverty() && sell > left &&
-		povertySellOK(sell, r.resInput(s).HasTP, sellMin) {
+		povertySellOK(sell, r.resInput(s).HasTP, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
 		// poor: junk is the quickest gold, sell it before anything else (one item is enough, the pack need not be full); also in town:
 		// Questy 2026-11-26 stood in the camp with 7 sellable items and 19 gold, and every visit skipped the sell chore
 		hard = true
 		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
 		why = append(why, fmt.Sprintf("poverty: %d items to sell, %d gold", sell, p.Gold))
-	} else if !p.InTown() && p.Gold < t.GearMinGold && lowGoldSellOK(r.sellable(s), r.resInput(s).HasTP, t.SellMinItems, sellMin) {
+	} else if !p.InTown() && p.Gold < t.GearMinGold && lowGoldSellOK(r.sellable(s), r.resInput(s).HasTP, t.SellMinItems, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
 		hard = true
 		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
 		why = append(why, fmt.Sprintf("%d items to sell, %d gold", r.sellable(s), p.Gold))
@@ -844,31 +844,31 @@ func (r *Runner) setSellLeft(n int) {
 	r.obMu.Unlock()
 }
 
-// povertyWalkMinItems is the pack junk a poor character wants before it walks to town without a portal scroll.
+// povertyWalkMinItems (default of town.povertyWalkMinItems) is the pack junk a poor character wants before it walks to town without a portal scroll.
 const povertyWalkMinItems = 4
 
-// povertyPortalMinItems is the same with a portal scroll: the trip burns the scroll (100 gold, KitTPGold) and junk sells for
+// povertyPortalMinItems (default of town.povertyPortalMinItems) is the same with a portal scroll: the trip burns the scroll (100 gold, KitTPGold) and junk sells for
 // about 25 gold an item, so fewer items lose money (D2DECON, V d2d g11: 8 of 14 trips sold one item with a scroll and the
 // next shop visit bought a new scroll, gold stayed under 100 all run; the kit was never complete).
 const povertyPortalMinItems = 6
 
 // povertySellWorth says whether a poor character's pack junk justifies a sell trip.
-func povertySellWorth(sell int, hasTP bool) bool {
+func povertySellWorth(sell int, hasTP bool, walkMin, portalMin int) bool {
 	if hasTP {
-		return sell >= povertyPortalMinItems
+		return sell >= portalMin
 	}
-	return sell >= povertyWalkMinItems
+	return sell >= walkMin
 }
 
 // povertySellOK is povertySellWorth with the povertySellMin knob (XPGAP) on top: min 0 keeps the built-in rule.
-func povertySellOK(sell int, hasTP bool, min int) bool {
-	return povertySellWorth(sell, hasTP) && sell >= min
+func povertySellOK(sell int, hasTP bool, min, walkMin, portalMin int) bool {
+	return povertySellWorth(sell, hasTP, walkMin, portalMin) && sell >= min
 }
 
 // lowGoldSellOK is the second sell-trip door (gold under GearMinGold): the item minimum, and with the povertySellMin
 // knob set the poor-character rule of povertySellOK too. Knob 0 keeps the old rule.
-func lowGoldSellOK(sell int, hasTP bool, minItems, min int) bool {
-	return sell >= max(minItems, min) && (min == 0 || povertySellOK(sell, hasTP, min))
+func lowGoldSellOK(sell int, hasTP bool, minItems, min, walkMin, portalMin int) bool {
+	return sell >= max(minItems, min) && (min == 0 || povertySellOK(sell, hasTP, min, walkMin, portalMin))
 }
 
 // ---- target selection ----------------------------------------------------------------------------
