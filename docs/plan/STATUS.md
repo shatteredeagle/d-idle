@@ -118,6 +118,7 @@
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | modeguard | proposed | - | `internal/bot/modeguard_test.go` | - |
 | labelrows2 | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/labelrows_test.go` | - |
+| marks | proposed | - | `docs/tally-strip.md`<br>`internal/currency/registry.json`<br>`internal/watch/currency.go`<br>`internal/watch/currency_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/funwire_test.go`<br>`internal/watch/policyplancard_test.go`<br>`internal/watch/policysheet.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/returnscreen_test.go`<br>`internal/watch/tallystrip.go`<br>`internal/watch/tallystrip_test.go`<br>`internal/watch/testdata/compat/panels-v1/tally.json`<br>`internal/watch/testdata/currency-paladin.json`<br>`internal/watch/testdata/currency-sorceress.json`<br>`internal/watch/testdata/returnscreen/paladin.json`<br>`internal/watch/testdata/returnscreen/sorceress.json`<br>`internal/watch/testdata/tally-paladin.json`<br>`internal/watch/testdata/tally-sorceress.json`<br>`internal/watch/testdata/zonemap/zonemap_dom.js`<br>`internal/watch/testdata/zonemap/zonemap_dom.txt`<br>`internal/watch/web/panels/tally/panel.js`<br>`internal/watch/web/panels/tally/panel.json`<br>`internal/watch/web/panels/zone-map/panel.js`<br>`tools/uishots/serve.go`<br>`docs/tally-strip.md` | - |
 | ignorelist | proposed | - | `docs/research/ignore-list-draft-2026-12-08.md`<br>`docs/research/ignore-list-draft-2026-12-08.library.tsv`<br>`tools/emu/ign_build.py` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | earnedsnap | proposed | - | `docs/probes/earned-snapshots-2026-12-08.md` | - |
@@ -241,14 +242,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44bbc3c85 12-08 08:39 `Merge agent/marks: Merge branch 'main' into marks` (marks)
 - 8c8587f93 12-08 08:39 `Merge agent/vfromgate: Merge branch 'main' into vfromgate` (vfromgate)
 - 45a6df3e8 12-08 08:38 `Merge agent/ignorelist: Merge branch 'main' into ignorelist` (ignorelist)
+- 8e9f757fb 12-08 08:35 `Merge branch 'main' into marks` (-)
 - 616499017 12-08 08:35 `Merge branch 'main' into vfromgate` (-)
 - 39da9b1f8 12-08 08:35 `Merge branch 'main' into ignorelist` (-)
 - 2c9f456ca 12-08 08:35 `Merge agent/macsoakread: Merge branch 'main' into macsoakread` (macsoakread)
 - a47537a8f 12-08 08:33 `Merge branch 'main' into macsoakread` (-)
 - 5393ab586 12-08 08:33 `Merge agent/earnedsnap: Merge branch 'main' into earnedsnap` (earnedsnap)
 - d4d723cfa 12-08 08:32 `Merge branch 'main' into earnedsnap` (-)
-- d7db1b548 12-08 08:21 `Merge agent/modevars: Merge branch 'main' into modevars` (modevars)
-- af97680d9 12-08 08:21 `Merge agent/fightmerc: Merge branch 'main' into fightmerc` (fightmerc)
 <!-- statusgen:end -->

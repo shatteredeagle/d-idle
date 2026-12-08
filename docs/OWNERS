@@ -366,6 +366,7 @@ docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
+docs/tally-strip.md  credit-runner  marks
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/boss  credit-runner  stage2
@@ -498,6 +499,7 @@ internal/combat/skillrows_test.go  live-agent  palskills
 internal/combat/slot_test.go  live-agent  barbsmelevers
 internal/combat/target.go  live-agent  engagefix
 internal/combat/upkeep.go  live-agent  palskills
+internal/currency/registry.json  credit-runner  marks
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  beltrefill
 internal/d2/classtraits.go  credit-runner  packbuffer
@@ -650,6 +652,28 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town.go  credit-runner  packbuffer
 internal/town/town_test.go  live-agent  barbsmelevers
+internal/watch/currency.go  credit-runner  marks
+internal/watch/currency_test.go  credit-runner  marks
+internal/watch/funwire.go  credit-runner  marks
+internal/watch/funwire_test.go  credit-runner  marks
+internal/watch/policyplancard_test.go  credit-runner  marks
+internal/watch/policysheet.go  credit-runner  marks
+internal/watch/returnscreen.go  credit-runner  marks
+internal/watch/returnscreen_test.go  credit-runner  marks
+internal/watch/tallystrip.go  credit-runner  marks
+internal/watch/tallystrip_test.go  credit-runner  marks
+internal/watch/testdata/compat/panels-v1/tally.json  credit-runner  marks
+internal/watch/testdata/currency-paladin.json  credit-runner  marks
+internal/watch/testdata/currency-sorceress.json  credit-runner  marks
+internal/watch/testdata/returnscreen/paladin.json  credit-runner  marks
+internal/watch/testdata/returnscreen/sorceress.json  credit-runner  marks
+internal/watch/testdata/tally-paladin.json  credit-runner  marks
+internal/watch/testdata/tally-sorceress.json  credit-runner  marks
+internal/watch/testdata/zonemap/zonemap_dom.js  credit-runner  marks
+internal/watch/testdata/zonemap/zonemap_dom.txt  credit-runner  marks
+internal/watch/web/panels/tally/panel.js  credit-runner  marks
+internal/watch/web/panels/tally/panel.json  credit-runner  marks
+internal/watch/web/panels/zone-map/panel.js  credit-runner  marks
 internal/watch/web/update.js  credit-runner  updwire
 tools/agentreap.sh  live-agent  maclab
 tools/ci/  credit-runner  dlv-cleanup
@@ -711,4 +735,5 @@ tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
 tools/tester-pack.sh  credit-runner  testerpack
+tools/uishots/serve.go  credit-runner  marks
 # END GENERATED OWNERS
