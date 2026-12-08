@@ -118,6 +118,7 @@
 | modeguard | proposed | - | `internal/bot/modeguard_test.go` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | packbuffer | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/types.go`<br>`internal/resource/town.go`<br>`internal/resource/policy_test.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go`<br>`internal/town/chores.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/resource.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/resource_test.go`<br>`data/seeds/heldout.json`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
+| upd014compat | proposed | - | `docs/probes/manifest-014-compat-2026-12-08.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
@@ -235,6 +236,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 86fd45e12 12-08 08:16 `Merge agent/upd014compat: Merge branch 'main' into upd014compat` (upd014compat)
+- 66333833e 12-08 08:14 `Merge branch 'main' into upd014compat` (-)
 - 1b3d5ac9f 12-08 08:14 `Merge agent/sorcbslow: Merge branch 'main' into sorcbslow` (sorcbslow)
 - a27a90b83 12-08 08:12 `Merge branch 'main' into sorcbslow` (-)
 - 4e4d091ea 12-08 08:02 `Merge agent/modeguard: modeguard: guard test for hardcore-flag reads outside the consequence allowlist (TASK-18301)` (modeguard)
@@ -243,6 +246,4 @@
 - edbe6eb67 12-08 02:29 `Merge agent/earned13: earned13: register seeds 2720-2727 and 2620-2627 for earned Andariel runs` (earned13)
 - b25adabf1 12-08 01:33 `Merge agent/uicheckwait: Merge branch 'main' into uicheckwait` (uicheckwait)
 - 764909a9a 12-08 01:31 `Merge branch 'main' into uicheckwait` (-)
-- d5afd7732 12-08 01:24 `Merge agent/labelrows: Merge branch 'main' into labelrows` (labelrows)
-- 55faf9052 12-08 01:22 `Merge branch 'main' into labelrows` (-)
 <!-- statusgen:end -->
