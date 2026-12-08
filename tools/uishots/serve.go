@@ -108,6 +108,7 @@ func serve(addr, class string) error {
 	m.HandleFunc(watch.CommandsRoute, commandsFixture(class))
 	m.HandleFunc(watch.ResetRoute, resetFixture)
 	m.HandleFunc(watch.CharactersRoute, charsFixture)
+	registerSetupFixtures(m)
 	m.Handle(watch.CharactersRulesRoute, charsRules)
 	m.HandleFunc(watch.PauseRoute, pauseFixture)
 	m.HandleFunc(watch.LabelsRoute, labelsFixture)
