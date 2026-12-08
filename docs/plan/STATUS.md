@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4c842f9bd 12-08 13:41 `Merge agent/gatefix: gatefix: pin attended B03/B12 floors, correct the inert claims in the gate registers` (gatefix)
 - 00987f8fd 12-08 12:48 `Merge agent/potiontrig: potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (potiontrig)
 - 19c0d4c38 12-08 12:33 `potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (-)
 - e6e615187 12-08 12:21 `Merge agent/gatefloors: gatefloors: card owns tiers.json` (gatefloors)
@@ -258,5 +259,4 @@
 - 8cd9da196 12-08 11:54 `Merge branch 'main' into chickenprior` (-)
 - 2fec938d1 12-08 11:41 `Merge branch 'main' into gatefloors` (-)
 - 0caed0e28 12-08 11:41 `Merge agent/gateconf: gateconf: leakcheck wording` (gateconf)
-- 9e506f496 12-08 11:30 `Merge agent/gatesyn: Merge branch 'main' into gatesyn` (gatesyn)
 <!-- statusgen:end -->
