@@ -385,10 +385,19 @@
      9769
     ]
    },
+   "needs": [
+    "read.minions"
+   ],
    "pre": {
     "start": "town",
     "level": 18,
     "gear_tier": "Necromancer/T18",
+    "kit_extra": [
+     {
+      "code": "hp1",
+      "count": 4
+     }
+    ],
     "hero_profile": "played",
     "gold": 2900,
     "difficulty": "normal",
