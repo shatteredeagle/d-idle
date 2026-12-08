@@ -234,14 +234,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a8a9de29 12-08 00:47 `Merge agent/uipolicyplan: Merge branch 'main' into uipolicyplan` (uipolicyplan)
 - 52a3e907b 12-08 00:47 `Merge agent/ordercreate17500: Merge branch 'main' into ordercreate` (ordercreate17500)
+- 1721962cc 12-08 00:45 `Merge branch 'main' into uipolicyplan` (-)
 - 29f39d352 12-08 00:45 `Merge branch 'main' into ordercreate` (-)
 - 34f4dd416 12-08 00:40 `Merge agent/uisetupplan: Merge branch 'main' into uisetupplan` (uisetupplan)
+- 0b500ca11 12-08 00:40 `Merge origin/main into uipolicyplan` (-)
 - 277e7bbd3 12-08 00:40 `Merge agent/uiplanpage: Merge branch 'main' into uiplanpage` (uiplanpage)
 - 83919f0d3 12-08 00:37 `Merge branch 'main' into uisetupplan` (-)
 - e68697d29 12-08 00:37 `Merge branch 'main' into uiplanpage` (-)
 - b73d111c7 12-08 00:34 `Merge agent/roadfull: Merge branch 'main' into roadfull` (roadfull)
-- b85719b45 12-08 00:33 `Merge branch 'main' into roadfull` (-)
-- 28fb40fa8 12-08 00:32 `Merge agent/soakmac1208: Merge branch 'main' into soakmac1208` (soakmac1208)
-- eac89a171 12-08 00:30 `Merge branch 'main' into soakmac1208` (-)
 <!-- statusgen:end -->
