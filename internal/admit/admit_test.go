@@ -296,3 +296,46 @@ func TestOnRoadKitSkipStopsAtTheObjectiveLevel(t *testing.T) {
 		t.Errorf("62->63 on the road: %+v, want allow", got)
 	}
 }
+
+// Treatment route.roadFloorsOff (gates synthesis 2026-12-08 items 1 and 5): over every shipped road and both archetypes the
+// default View (NoRoadFloors false) refuses on level or life exactly as the original rule, and the treatment never refuses on
+// either floor (the kit still refuses). The default half is the zero-diff proof: it recomputes the old floor from the rows.
+func TestRoadFloorsOffTreatment(t *testing.T) {
+	r := mustRows(t)
+	for _, rd := range r.Roads {
+		for _, arch := range []string{"melee", "caster"} {
+			for _, lvl := range []int{1, 7, 8, 12, 20, 26, 40} {
+				for _, life := range []int{50, 100, 180, 400, 1500} {
+					v := hero(arch)
+					v.Level, v.MaxLife, v.Life = lvl, life, life
+					v.Area = rogueCamp
+					area := rd.Areas[0]
+					got := r.MayEnter(v, area, Level)
+					weak := false
+					for _, x := range r.Roads {
+						if !r.has(x.Areas, area) {
+							continue
+						}
+						if m := x.MinLevel[arch]; m > 0 && lvl < m {
+							weak = true
+						}
+						if m := x.MinMaxLife[arch]; m > 0 && life < m {
+							weak = true
+						}
+					}
+					if weak && (!got.Refused || got.Need != NeedTooWeak) {
+						t.Errorf("default %s %s clvl %d life %d: %+v, want too_weak", rd.ID, arch, lvl, life, got)
+					}
+					v.NoRoadFloors = true
+					if off := r.MayEnter(v, area, Level); off.Need == NeedTooWeak && off.Row == rd.ID {
+						t.Errorf("treatment %s %s clvl %d life %d still refused on a floor: %+v", rd.ID, arch, lvl, life, off)
+					}
+					v.Healing = 0
+					if k := r.MayEnter(v, area, Level); !k.Refused || k.Need != NeedPotions {
+						t.Errorf("treatment %s %s: the kit must still refuse, got %+v", rd.ID, arch, k)
+					}
+				}
+			}
+		}
+	}
+}

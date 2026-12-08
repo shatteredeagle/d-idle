@@ -107,3 +107,25 @@ func TestObjectiveKitRefusalWithoutPortalWalksHome(t *testing.T) {
 		}
 	}
 }
+
+// route.roadFloorsOff 1 lifts the level and life floors of the roads and keeps the kit; the default (0) keeps today's refusal.
+func TestRoadFloorsOffKnob(t *testing.T) {
+	const lair3 = 64
+	if env.DefaultRouteTuning().RoadFloorsOff != 0 {
+		t.Fatal("route.roadFloorsOff must default to 0")
+	}
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, off := range []int{0, 1} {
+			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1; tu.Route.RoadFloorsOff = off })
+			g.w.set(func(w *world) { w.class, w.level, w.area, w.maxL, w.life = class, 3, 62, 60, 60 })
+			g.r.poll()
+			got := g.r.earlyRouteWhy(g.r.latest(), lair3)
+			if off == 0 && !strings.Contains(got, "needed for the act2_maggot_lair road") {
+				t.Errorf("%v default: %q, want the level refusal", class, got)
+			}
+			if off == 1 && strings.Contains(got, "needed for the act2_maggot_lair road") {
+				t.Errorf("%v treatment: %q, floors must be off", class, got)
+			}
+		}
+	}
+}
