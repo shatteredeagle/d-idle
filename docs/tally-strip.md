@@ -62,3 +62,6 @@ A charter is the price of a "go" order to an area above the hero's recommended r
 
 - Order slot 2 (`MaxOpenOrders` from a ledger value) and the first perk are not built; `next` lists registry upgrades that exist (unwired). TASK-129 AC 2 stays open for that part.
 - U: every amount and price above; the pace (60 to 75 tally in hour one) is not measured.
+
+## Naming (user decision 2026-12-08)
+- The earned currency is called "Marks" in all user-visible text (strip "Marks 37", panel and return-screen titles, "Costs 120 Marks", the charter price). The internal name stays `tally` (JSON keys, Go identifiers, routes). Skill points, stat points and Vault points keep their names.
