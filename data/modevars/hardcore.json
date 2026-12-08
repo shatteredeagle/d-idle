@@ -1,0 +1,65 @@
+{
+ "mode": "hardcore",
+ "knobs": {
+  "combat.chickenPct": {
+   "value": 45,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 1 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "combat.chickenHellPct": {
+   "value": 50,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 2 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "combat.crowdPortalPct": {
+   "value": 80,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 5 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "combat.crowdFarPct": {
+   "value": 70,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 5 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "combat.townPotionMin": {
+   "value": 4,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 6 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "town.tripMinHPPotions": {
+   "value": 4,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 6 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "bot.resupplyPotions": {
+   "value": 4,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 6 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "resource.minEngageLifePct": {
+   "value": 55,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 7 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "resource.retreatBelt": {
+   "value": 2,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 7 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "bot.portalLifePct": {
+   "value": 30,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 8 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "boss.brPotions": {
+   "value": 6,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 9 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  },
+  "bot.zoneDial": {
+   "value": 0,
+   "tag": "S",
+   "source": "docs/design/mode-keyed-variables-2026-12-07.md section 5 row 10 (inferred, UNVERIFIED until a hardcore arena cell measures it)"
+  }
+ }
+}

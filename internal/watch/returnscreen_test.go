@@ -144,7 +144,7 @@ func TestReturnJournalOnlyFallsBack(t *testing.T) {
 func TestReturnSectionRegistryReplaces(t *testing.T) {
 	r := DefaultSections()
 	r.Register("tally", SectionFunc(func(d *ReturnData) *SectionView {
-		return &SectionView{Title: "Tally", After: true, Lines: []string{"plus 12 tally"}}
+		return &SectionView{Title: "Marks", After: true, Lines: []string{"plus 12 tally"}}
 	}))
 	r.Register("policy", SectionFunc(func(*ReturnData) *SectionView { return nil })) // hidden
 	in := input(t, "Sorceress", evSorc)

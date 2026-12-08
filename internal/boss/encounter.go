@@ -108,6 +108,8 @@ type Encounter struct {
 	// board gate wants 6, because the gate is read when the board starts the boss, not at the door) makes the restock visit also go
 	// when the healing and rejuvenation potions held are fewer than this. 0 = no potion check at the door.
 	PullMinPotions int `json:"pullMinPotions,omitempty"`
+	// Modes holds optional per-mode value overrides (encmodes.go, ADR 0035); nil = the row as written for every mode.
+	Modes *EncModes `json:"modes,omitempty"`
 }
 
 // retreatLine is the life percent under which the hero retreats now: the row's line, raised to the crowd line while a crowd
@@ -259,6 +261,11 @@ func Encounters() (map[string]Encounter, error) {
 		for _, e := range f.Encounters {
 			if encErr = e.Validate(); encErr != nil {
 				return
+			}
+			if e.Modes != nil && e.Modes.Hardcore != nil {
+				if _, encErr = e.ForMode("hardcore"); encErr != nil {
+					return
+				}
 			}
 			k := [3]string{e.Boss, e.Class, e.Style}
 			if seen[k] {
