@@ -125,6 +125,7 @@
 | packbuffer | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/types.go`<br>`internal/resource/town.go`<br>`internal/resource/policy_test.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go`<br>`internal/town/chores.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/resource.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/resource_test.go`<br>`data/seeds/heldout.json`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
 | vfromgate | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md` | - |
 | upd014compat | proposed | - | `docs/probes/manifest-014-compat-2026-12-08.md` | - |
+| fightdesk | in-progress | - | `cmd/d2bot/loadoutgear.go`<br>`cmd/d2bot/loadoutgear_test.go`<br>`cmd/d2bot/loadoutwire.go`<br>`cmd/d2bot/loadoutwire_test.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go`<br>`tools/uishots/fightcheck.py`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`tools/uishots/fixtures_loadout.go`<br>`backlog/tasks/task-18300 - fightmerc-the-Fighting-summary-shows-the-hired-mercenary-and-the-gear-line.md`<br>`backlog/tasks/task-19200 - fightdesk-wire-the-real-desk-to-the-Fighting-merc-and-gear-lines.md` | - |
 | bossmoderows | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/encmodes.go`<br>`internal/boss/encmodes_test.go`<br>`internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`docs/modevars.md`<br>`backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md`<br>`data/modevars/hardcore.json`<br>`internal/bot/config.go`<br>`internal/bot/mode.go`<br>`internal/bot/mode_test.go`<br>`internal/modevars/modevars.go`<br>`internal/modevars/modevars_test.go` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
@@ -243,6 +244,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e2048c88b 12-08 08:48 `Merge agent/fightdesk: Merge branch 'main' into fightdesk` (fightdesk)
+- e4fb84faa 12-08 08:45 `Merge branch 'main' into fightdesk` (-)
 - a345468c4 12-08 08:39 `Merge agent/bossmoderows: Merge branch 'main' into bossmoderows` (bossmoderows)
 - 44bbc3c85 12-08 08:39 `Merge agent/marks: Merge branch 'main' into marks` (marks)
 - 8c8587f93 12-08 08:39 `Merge agent/vfromgate: Merge branch 'main' into vfromgate` (vfromgate)
@@ -251,6 +254,4 @@
 - 8e9f757fb 12-08 08:35 `Merge branch 'main' into marks` (-)
 - 616499017 12-08 08:35 `Merge branch 'main' into vfromgate` (-)
 - 39da9b1f8 12-08 08:35 `Merge branch 'main' into ignorelist` (-)
-- 2c9f456ca 12-08 08:35 `Merge agent/macsoakread: Merge branch 'main' into macsoakread` (macsoakread)
-- a47537a8f 12-08 08:33 `Merge branch 'main' into macsoakread` (-)
 <!-- statusgen:end -->
