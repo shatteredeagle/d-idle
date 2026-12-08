@@ -233,6 +233,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6857b7f50 12-08 00:13 `Merge agent/planroad: planroad: card labels` (planroad)
 - b3594d4a3 12-07 23:52 `Merge agent/buildpagesreview: Merge branch 'main' into uibuildreview` (buildpagesreview)
 - 9ef6d779e 12-07 23:50 `Merge branch 'main' into uibuildreview` (-)
 - 0cba2d431 12-07 23:50 `Merge agent/qsave16100: Merge branch 'main' into qsave` (qsave16100)
@@ -242,5 +243,4 @@
 - 7eb1dd90a 12-07 22:29 `Merge branch 'main' into plandataflake` (-)
 - ce84566da 12-07 22:24 `Merge agent/macdmg2112: Merge branch 'main' into macdmg` (macdmg2112)
 - 3c98bfc5b 12-07 22:23 `Merge branch 'main' into macdmg` (-)
-- eb85f8fb5 12-07 22:16 `Merge agent/macnotes0715: macnotes: card assignee` (macnotes0715)
 <!-- statusgen:end -->

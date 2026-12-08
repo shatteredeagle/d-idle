@@ -42,21 +42,14 @@ else if (fs.readFileSync(golden, 'utf8') !== out) { fs.writeFileSync(path.join(d
 
 // 2. accessibility facts, independent of the golden
 const rates = card.all().filter((n) => n.className === 'bc-r');
-ok(rates.length === 4, 'the small card shows four ratings, got ' + rates.length);
-ok(rates[0].children[0].textContent.trim() === 'Defense', 'the first one is Defense');
-for (const r of rates) {
-  const st = r.children[1];
-  ok(st.attrs.role === 'img' && /^[A-Za-z() ]+: [1-5] of 5 stars, (estimate|measured)/.test(st.attrs['aria-label']), 'text equivalent: ' + st.attrs['aria-label']);
-  ok(/^[★☆]{5}$/.test(st.textContent), 'visible stars: ' + st.textContent);
-}
-ok(card.all().some((n) => n.className === 'bc-src' && n.textContent === 'Estimate'), 'the card says Estimate next to the stars');
+ok(rates.length === 0, 'stars are no longer emitted (owner 2026-12-08), got ' + rates.length);
 ok(card.all().filter((n) => n.tag === 'button').length === 1 && card.all().find((n) => n.tag === 'button').attrs['aria-expanded'] === 'false', 'one Details button, collapsed');
 let detailsCalled = 0; BC.cardNode(doc, data.card, { onDetails: () => { detailsCalled++; } }).all().find((n) => n.tag === 'button').click();
 ok(detailsCalled === 1, 'Details calls back');
 const offDet = BC.detailNode(doc, data.detail, { autoAlloc: false, locked: false }, {});
 const offBtn = offDet.all().find((n) => n.className.includes('bc-choose'));
 ok(offBtn.disabled && offDet.all().some((n) => n.className === 'bc-why' && n.textContent === 'Auto-allocation is off'), 'off: Choose is disabled and the reason line is visible');
-ok(offDet.all().filter((n) => n.className === 'bc-r').length === 7, 'the detail shows all seven ratings');
+ok(offDet.all().filter((n) => n.className === 'bc-r').length === 0, 'the detail shows no ratings');
 
 // 3. the confirm sheet
 {

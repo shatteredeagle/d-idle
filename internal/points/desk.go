@@ -93,8 +93,9 @@ func (d *Desk) verbs() Verbs {
 // CanSpendSkills says whether a skill point can be spent by verb on this backend now.
 func (d *Desk) CanSpendSkills() bool { v := d.verbs(); return v.Skill && d.c.SpendSkill != nil }
 
-// Autopilot is the per-hero switch (default off).
-func (d *Desk) Autopilot() bool { return d.store.Get().Autopilot }
+// Autopilot is the per-hero Auto-spend switch (default off for a hero without a build; on with a fresh lock). One switch
+// for the Points and Build pages (card planroad); the name stays for the callers of the old one.
+func (d *Desk) Autopilot() bool { return d.store.Get().AutoOn() }
 
 // Waiting returns the banked counts and the sentence for the Needs-you row; ok is false with nothing banked.
 func (d *Desk) Waiting() (text string, stat, skill int, ok bool) {
@@ -106,6 +107,9 @@ func (d *Desk) Waiting() (text string, stat, skill int, ok bool) {
 		return "", 0, 0, false
 	}
 	stat, skill = max(p.StatPoints, 0), max(p.SkillPoints, 0)
+	if d.store.Get().AutoOn() { // ADR 0034: "waiting for you" never shows while the bot spends the points
+		return "", stat, skill, false
+	}
 	text = Waiting(stat, skill)
 	return text, stat, skill, text != ""
 }
@@ -127,7 +131,11 @@ func (d *Desk) View(ctx context.Context) Sheet {
 	if d.c.Gear != nil {
 		in.Gear = d.c.Gear()
 	}
-	return BuildSheet(in)
+	sh := BuildSheet(in)
+	if in.Player != nil && d.Locked() {
+		sh.Road = d.BuildView().Road
+	}
+	return sh
 }
 
 // Recent is the trail for the page's "who did this" line.
