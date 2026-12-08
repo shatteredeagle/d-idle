@@ -189,6 +189,7 @@ cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
+cmd/didlebundle/update.go  credit-runner  updui
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -358,6 +359,7 @@ docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
 docs/process/run-labels.md  credit-runner  vfromgate
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
+docs/releases/0.1.6-draft.md  credit-runner  rel016draft
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/design-brief-v1.md  credit-runner  designbrief
@@ -380,6 +382,7 @@ docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
+docs/standalone-update.md  credit-runner  updbase
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tally-strip.md  credit-runner  marks
@@ -559,6 +562,13 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
+internal/didleupdate/adapter.go  credit-runner  updui
+internal/didleupdate/adapter_env.go  credit-runner  updbase
+internal/didleupdate/adapter_test.go  credit-runner  updui
+internal/didleupdate/autocheck.go  credit-runner  updui
+internal/didleupdate/autocheck_test.go  credit-runner  updui
+internal/didleupdate/base_override.go  credit-runner  updbase
+internal/didleupdate/base_override_test.go  credit-runner  updbase
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
@@ -703,13 +713,17 @@ internal/watch/testdata/currency-paladin.json  credit-runner  marks
 internal/watch/testdata/currency-sorceress.json  credit-runner  marks
 internal/watch/testdata/returnscreen/paladin.json  credit-runner  marks
 internal/watch/testdata/returnscreen/sorceress.json  credit-runner  marks
+internal/watch/testdata/settings_test.cjs  credit-runner  updui
 internal/watch/testdata/tally-paladin.json  credit-runner  marks
 internal/watch/testdata/tally-sorceress.json  credit-runner  marks
 internal/watch/testdata/zonemap/zonemap_dom.js  credit-runner  marks
 internal/watch/testdata/zonemap/zonemap_dom.txt  credit-runner  marks
+internal/watch/update.go  credit-runner  updui
+internal/watch/update_test.go  credit-runner  updui
 internal/watch/web/panels/tally/panel.js  credit-runner  marks
 internal/watch/web/panels/tally/panel.json  credit-runner  marks
 internal/watch/web/panels/zone-map/panel.js  credit-runner  marks
+internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
 tools/agentreap.sh  live-agent  maclab
 tools/ci/  credit-runner  dlv-cleanup
