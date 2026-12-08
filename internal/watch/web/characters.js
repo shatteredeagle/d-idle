@@ -614,12 +614,15 @@ export function mountCharacters(d) {
     draw();
     await Promise.all([loadRules(), refresh(), loadGameCheck()]);
     draw();
-    // the first run: no hero at all, or the link asked for it (?new=1), opens the Setup page once
+    // the first run: no hero at all, or the link asked for it (?new=1), opens the Setup page once. Only after a list call
+    // that ANSWERED: a failed call or no_save_dir (the save folder was not found) is not an empty list, and a hero may
+    // exist (release bug 0.1.5): the page shows the error with its retry instead.
     const v = S.view;
     if (!S.auto) {
       S.auto = true;
-      const empty = !!v && !(v.characters || []).length && !v.active && !(v.unsaved || []).length;
-      if ((d.openNew || empty) && gameState().ok) openSetup('new-top');
+      const listed = !!v && !S.err;
+      const empty = listed && !(v.characters || []).length && !v.active && !(v.unsaved || []).length;
+      if (listed && (d.openNew || empty) && gameState().ok) openSetup('new-top');
     }
     return S;
   }

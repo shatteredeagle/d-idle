@@ -40,6 +40,8 @@ import (
 	"sync/atomic"
 	"syscall"
 	"time"
+
+	"d2lod-bot/internal/enginesave"
 )
 
 const (
@@ -70,7 +72,7 @@ type deps struct {
 	WebSetup       bool                                       // the first-run questions are a browser page (--terminal asks in the console instead)
 	Home           string
 	GOOS           string
-	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (EngineSaveDirs)
+	SaveDirs       []string                  // where d2d keeps hero saves outside the data folder (enginesave.EngineDirs)
 	PatchSrc       PatchSource               // the pinned patch (zero: DefaultPatchSource)
 	Upd            updSeams                  // self-update seams (update.go); zero is the real thing
 	Now            func() time.Time          // nil: time.Now
@@ -114,7 +116,7 @@ func realDeps() deps {
 		},
 		Tick:  func() <-chan time.Time { return time.After(250 * time.Millisecond) },
 		Stdin: os.Stdin, Interactive: isTerminal(os.Stdin), WebSetup: true, GOOS: runtime.GOOS, Home: home(),
-		SaveDirs: EngineSaveDirs(runtime.GOOS, os.Getenv, documentsFolder()),
+		SaveDirs: enginesave.EngineDirs(runtime.GOOS, os.Getenv, enginesave.Documents()),
 		Spawn:    realSpawn, StartTray: realStartTray, DoubleClick: doubleClicked, HideLink: !isTerminal(os.Stdout),
 	}
 }
@@ -394,7 +396,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		return fail(exitSetup, "%v", err)
 	}
 	saved := HasSave(os.DirFS(l.Data), set.Name)
-	if !saved && (HasLegacySave(os.DirFS(l.Data), set.Name) || HasEngineSave(d.SaveDirs, set.Name)) {
+	if !saved && (HasLegacySave(os.DirFS(l.Data), set.Name) || enginesave.HasSave(d.SaveDirs, set.Name)) {
 		// winfix2 rule: never create a level-1 hero over an existing save.
 		return fail(exitSetup, "hero %s has a saved game outside the bundle (%s), but this launcher keeps heroes in %s. "+
 			"Copy %s.d2s (and its .key/.ma0 files) from that folder into %s, or pick another --name; nothing was started or created.",
