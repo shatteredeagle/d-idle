@@ -283,6 +283,7 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
       channel: ${{ steps.meta.outputs.channel }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
       bot_commit: ${{ steps.meta.outputs.bot_commit }}
       mac: ${{ steps.macin.outputs.present }}
       dmg: ${{ steps.dmgin.outputs.present }}
@@ -317,11 +318,12 @@ jobs:
           VERSION: ${{ steps.tag.outputs.version }}
         run: |
           set -eu
-          [ "$(jq -r .version release/release.json)" = "$VERSION" ] || { echo "release/release.json version differs from the tag" >&2; exit 1; }
+          # version vs tag, channel (stable|rc) and the prerelease flag are checked and derived in one place
+          # (no pipe: the default run shell has no pipefail)
+          meta=$(bash tools/didle-release-meta.sh "didle-v$VERSION" release/release.json --dry-run)
+          echo "$meta"
           {
-            echo "version=$VERSION"
-            echo "seq=$(jq -r .seq release/release.json)"
-            echo "channel=$(jq -r .channel release/release.json)"
+            echo "$meta" | grep -E '^(version|seq|channel|prerelease)='
             echo "min_from=$(jq -r .min_updatable_from release/release.json)"
             echo "data_schema=$(jq -r .data_schema release/release.json)"
             echo "fork_repo=$(jq -r .repo release/fork-pins.json)"
@@ -653,7 +655,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
           VERSION: ${{ needs.build.outputs.version }}
-          CHANNEL: ${{ needs.build.outputs.channel }}
+          PRERELEASE: ${{ needs.build.outputs.prerelease }}
           MAC: ${{ needs.build.outputs.mac }}
           DMG: ${{ needs.build.outputs.dmg }}
         run: |
@@ -664,7 +666,7 @@ jobs:
           # no pipe here: the default run shell has no pipefail, a pipe would hide a failed check
           files=$(bash src/tools/didle-release-files.sh check didle-out "$VERSION" "$MAC" "$DMG")
           pre=""
-          [ "$CHANNEL" = rc ] && pre="--prerelease"
+          [ "$PRERELEASE" = true ] && pre="--prerelease"
           # A release for this tag may exist (drafts are not found by tag lookup, so list): refill a draft, never touch a published one.
           state=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName,isDraft --jq "map(select(.tagName==\"$TAG\"))[0].isDraft // \"none\"")
           case "$state" in

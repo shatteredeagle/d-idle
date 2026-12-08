@@ -83,7 +83,7 @@ type RespecDeps struct {
 	// GoldReset is the reset that needs no free token. Both nil until the fork has them: a paid order then fails typed,
 	// before any gold moves.
 	PayGold   func(ctx context.Context, amount int, order string) error
-	GoldReset func(ctx context.Context) (RespecReadback, error)
+	GoldReset func(ctx context.Context, order string) (RespecReadback, error)
 }
 
 const (
@@ -349,7 +349,7 @@ func (r *Runner) respecPaidReset(ctx context.Context, in points.RespecIntent) (R
 			return RespecReadback{}, err
 		}
 	}
-	return d.GoldReset(ctx)
+	return d.GoldReset(ctx, in.Order)
 }
 
 // respecFailed: backoff, and after the third backoff of a difficulty give the step up (MISSED, Needs-you row).
