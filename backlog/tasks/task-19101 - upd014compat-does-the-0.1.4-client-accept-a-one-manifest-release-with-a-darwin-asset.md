@@ -20,6 +20,7 @@ controls: TODO
 owns:
   - "docs/probes/manifest-014-compat-2026-12-08.md"
 exclusive: []
+result: "0.1.4 client REJECTS a manifest with a darwin entry (unknown os darwin; signature still verifies); run offline against the 0.1.4 tag parser, see docs/probes/manifest-014-compat-2026-12-08.md."
 contracts: []
 ---
 
