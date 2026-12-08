@@ -253,7 +253,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8028c4efe 12-08 14:22 `Merge agent/hardgates: Merge branch 'main' into hardgates` (hardgates)
 - b363d7566 12-08 14:21 `Merge agent/forkrule: Merge branch 'main' into forkrule` (forkrule)
+- abf489052 12-08 14:18 `Merge branch 'main' into hardgates` (-)
 - 712961ef2 12-08 14:18 `Merge branch 'main' into forkrule` (-)
 - 9f67ff9c1 12-08 14:11 `Merge agent/dangerscore: Merge branch 'main' into dangerscore` (dangerscore)
 - e6acece63 12-08 14:07 `Merge branch 'main' into dangerscore` (-)
@@ -261,6 +263,4 @@
 - c6573fee5 12-08 14:00 `Merge agent/hcarena: Merge branch 'main' into hcarena` (hcarena)
 - d79dd3c53 12-08 13:57 `Merge branch 'main' into policyfix` (-)
 - a73e566af 12-08 13:57 `Merge branch 'main' into hcarena` (-)
-- 838c2905d 12-08 13:50 `Merge agent/updcards: Merge branch 'main' into updbase` (updcards)
-- 80d059e85 12-08 13:50 `Merge agent/gateconf2: Merge branch 'main' into gateconf2` (gateconf2)
 <!-- statusgen:end -->

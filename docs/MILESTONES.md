@@ -36,7 +36,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 534 | 141 | 8 | 2 | 264 | 0 | 119 | 26% | 2026-12-08 | 239 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 535 | 141 | 8 | 2 | 265 | 0 | 119 | 26% | 2026-12-08 | 239 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-14 Proving Ground and lab | 125 | 111 | 2 | 0 | 5 | 0 | 5 | 89% | 2026-12-08 | 9 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-18 Upstream PRs (decomp) | 101 | 99 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-12-08 | 2 | TASK-18902 ignorelist, TASK-45 upstream-next |
 | m-21 Bot core and arbiter | 151 | 126 | 3 | 0 | 12 | 0 | 7 | 83% | 2026-12-08 | 22 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
