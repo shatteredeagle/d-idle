@@ -249,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0dfdcbcbc 12-08 13:50 `Merge agent/earnednecro: Merge branch 'main' into necroearned` (earnednecro)
+- 179da5fc1 12-08 13:45 `Merge branch 'main' into necroearned` (-)
 - 4c842f9bd 12-08 13:41 `Merge agent/gatefix: gatefix: pin attended B03/B12 floors, correct the inert claims in the gate registers` (gatefix)
 - 00987f8fd 12-08 12:48 `Merge agent/potiontrig: potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (potiontrig)
 - 19c0d4c38 12-08 12:33 `potiontrig: merge origin/main (gatefloors, chickenprior), keep both row sets` (-)
@@ -257,6 +259,4 @@
 - 6bd15e7f9 12-08 12:06 `Merge branch 'main' into potiontrig` (-)
 - c1e87d19b 12-08 11:56 `Merge agent/chickenprior: Merge branch 'main' into chickenprior` (chickenprior)
 - 8cd9da196 12-08 11:54 `Merge branch 'main' into chickenprior` (-)
-- 2fec938d1 12-08 11:41 `Merge branch 'main' into gatefloors` (-)
-- 0caed0e28 12-08 11:41 `Merge agent/gateconf: gateconf: leakcheck wording` (gateconf)
 <!-- statusgen:end -->
