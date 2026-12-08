@@ -1,10 +1,13 @@
 ---
 id: TASK-25303
-title: 'phase2arms9: P9 Act 2 order without the staff cross term, opt-in knob and paired earned rows'
-status: Proposed
+title: >-
+  phase2arms9: P9 Act 2 order without the staff cross term, opt-in knob and
+  paired earned rows
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T22:06:00Z'
+updated_date: '2026-12-08T23:14:00Z'
 labels:
   - bot
   - feature

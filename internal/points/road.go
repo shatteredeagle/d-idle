@@ -96,14 +96,16 @@ type RoadSwitch struct {
 
 // Road is the plan band's data.
 type Road struct {
-	Plan      string      `json:"plan,omitempty"` // the plan's name in words
-	Status    RoadStatus  `json:"status"`
-	Meter     RoadMeter   `json:"meter"`
-	Next      *RoadNext   `json:"next,omitempty"`
-	Rows      []RoadRow   `json:"road"`
-	Handoff   RoadHandoff `json:"handoff"`
-	Gold      RoadGold    `json:"gold"`
-	AutoSpend RoadSwitch  `json:"autoSpend"`
+	Plan    string      `json:"plan,omitempty"` // the plan's name in words
+	Status  RoadStatus  `json:"status"`
+	Meter   RoadMeter   `json:"meter"`
+	Next    *RoadNext   `json:"next,omitempty"`
+	Rows    []RoadRow   `json:"road"`
+	Handoff RoadHandoff `json:"handoff"`
+	Gold    RoadGold    `json:"gold"`
+	// Default is true while the plan was picked by the app for a hero with none; the page says so and choosing is free.
+	Default   bool       `json:"default,omitempty"`
+	AutoSpend RoadSwitch `json:"autoSpend"`
 	// Waiting is the "waiting for you" line; it is empty while Auto-spend is on (ADR 0034) and says what to do when off.
 	Waiting string `json:"waiting,omitempty"`
 }
@@ -168,6 +170,8 @@ type RoadIn struct {
 	Price  int
 	Respec bool // the respec is available
 	Rev    int
+	// Default: the lock is the class default (Settings.Source), so changing plan is a free choice, not a respec.
+	Default bool
 }
 
 // BuildRoad is the road of one hero. Position is by level and unspent points: a row is due when its level is reached; the
@@ -303,6 +307,8 @@ func BuildRoad(in RoadIn) Road {
 	switch {
 	case !in.Locked:
 		g.Button, g.Text = "none", "No plan is chosen, so there is nothing to respec."
+	case in.Default:
+		g.Button, g.Text = "none", "Using the default plan: change anytime."
 	case in.Switch != nil && in.Switch.On && in.Switch.Legal:
 		g.Button, g.Text = "ready", "Changing plan means a respec. "+in.Switch.Sentence
 	case in.Switch != nil && in.Switch.On:
@@ -321,6 +327,7 @@ func BuildRoad(in RoadIn) Road {
 		g.Text = "Changing plan means a respec, and it is free right now."
 	}
 	rd.Gold = g
+	rd.Default = in.Default
 
 	sw := RoadSwitch{On: in.AutoOn, Rev: in.Rev, Label: "Let the bot spend my points"}
 	if in.AutoOn {
@@ -352,7 +359,7 @@ func (d *Desk) Road(v *BuildView) (Road, bool) {
 	}
 	s := d.store.Get()
 	in := RoadIn{Level: p.Level, SkillPts: p.SkillPoints, StatPts: p.StatPoints, Held: v.Held, AutoOn: s.AutoOn(), Locked: s.Locked && s.Build != "",
-		OffPlan: len(v.OffBuild) > 0, Gold: p.Gold, Price: v.Respec.Price, Respec: v.Respec.Available, Rev: s.Rev, Switch: v.Respec.Switch}
+		OffPlan: len(v.OffBuild) > 0, Gold: p.Gold, Price: v.Respec.Price, Respec: v.Respec.Available, Rev: s.Rev, Switch: v.Respec.Switch, Default: s.Locked && s.Source == "default"}
 	cb := catalogBuild(s.Build)
 	if cb != nil {
 		in.PlanName = cb.Name

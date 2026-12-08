@@ -226,3 +226,29 @@ func TestAllocPreviewFullTableAndQuestTags(t *testing.T) {
 		t.Errorf("preview payload %d bytes is too large; paginate", total)
 	}
 }
+
+// The class default plan is data (catalogue classDefault), loads as a table the allocator can read, and is never
+// experimental; an unknown class is an error naming it.
+func TestClassDefaultPlanEveryClass(t *testing.T) {
+	w := testAllocWire(t)
+	tier := map[string]string{}
+	for _, b := range w.builds() {
+		tier[b.Name] = b.Tier
+	}
+	for _, class := range []string{"Sorceress", "Paladin", "Necromancer", "Amazon", "Assassin", "Barbarian", "Druid"} {
+		table, err := classDefaultPlan(class, 1)
+		if err != nil {
+			t.Errorf("%s: %v", class, err)
+			continue
+		}
+		if tier[table] == "" {
+			t.Errorf("%s: default table %q is not a build file", class, table)
+		} else if tier[table] != points.BuildSupported {
+			// an experimental default still spends the stats and the skills the fighter can play (held ones wait)
+			t.Logf("%s: default table %q is %s", class, table, tier[table])
+		}
+	}
+	if _, err := classDefaultPlan("Monk", 1); err == nil || !strings.Contains(err.Error(), "Monk") {
+		t.Errorf("unknown class: %v", err)
+	}
+}

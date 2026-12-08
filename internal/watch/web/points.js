@@ -107,7 +107,9 @@
   function renderPlans(road) {
     var gold = $('plangold');
     var g = road && road.gold;
-    gold.textContent = g && g.button === 'none'
+    gold.textContent = road && road.default
+      ? 'Using the default plan: change anytime. Pick another plan below and the hero follows it from now on.'
+      : g && g.button === 'none'
       ? 'Pick one plan and the hero puts every new point where it says. Changing it later is a respec' + (g.price ? ': ' + num(g.price) + ' gold, and you have ' + num(g.have) + ' gold.' : ', and it is free right now.')
       : '';
     gold.hidden = !gold.textContent;
@@ -145,7 +147,7 @@
       var exp = function (n) { return (det.variants || []).some(function (v) { return v.name === n && v.tier === 'experimental'; }); };
       var o = { opener: btn, onCancel: function () { modal = null; }, onConfirm: function (name) { modal = null; pickPlan(name, exp(name)); } };
       if (p.buildId) { o.pick = p.id; o.title = 'Choose ' + p.name + '?'; }
-      var sw = locked() && bview.respec && bview.respec.switch;
+      var sw = locked() && !isDefault() && bview.respec && bview.respec.switch;
       if (sw && sw.legal) { // a plan is chosen already: the switch is a respec, and the sheet says exactly what it spends
         o.lines = [sw.sentence + ' Every skill and stat point is refunded, then spent again on the new plan.'];
         o.confirmText = 'Switch plan'; o.title = 'Switch to ' + det.name + '?';
@@ -154,6 +156,7 @@
       modal = BC.chooseSheet(document, det, bview && bview.respec ? bview.respec.price : undefined, o);
     }).catch(function () { say('Could not read the plan details. Try again.'); });
   }
+  function isDefault() { return !!(bview && bview.state && bview.state.source === 'default'); }
   function locked() { return !!(bview && bview.state && bview.state.locked); }
   // The respec order: the page names what it showed (spend), so a token spent meanwhile is told, never turned into gold.
   function switchPlan(name, spend) {

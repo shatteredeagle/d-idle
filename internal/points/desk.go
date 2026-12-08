@@ -65,7 +65,10 @@ type Config struct {
 	Next     func(build, active string, p *d2.Player) ([]Step, error)
 	OffBuild func(build, active string, p *d2.Player) []string
 	Respec   func() RespecParams
-	Logf     func(msg string, kv ...any)
+	// DefaultPlan is the plan table a hero of the class follows when none was chosen (the catalogue's classDefault);
+	// an unknown class is an error naming it. Nil switches the default plan off.
+	DefaultPlan func(class string, level int) (table string, err error)
+	Logf        func(msg string, kv ...any)
 }
 
 // Desk is the points service of one hero.
