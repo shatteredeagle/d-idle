@@ -254,7 +254,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 957422c0a 12-08 15:14 `Merge agent/clockmask: Merge branch 'main' into clockmask` (clockmask)
 - a2a97c239 12-08 15:14 `Merge agent/dmgunits: Merge branch 'main' into dmgunits` (dmgunits)
+- 71bd54bc0 12-08 15:07 `Merge branch 'main' into clockmask` (-)
 - db9c0d064 12-08 15:07 `Merge branch 'main' into dmgunits` (-)
 - 659415f06 12-08 14:56 `Merge agent/d2dbin: Merge branch 'main' into d2dbin` (d2dbin)
 - 62fe0e4c8 12-08 14:55 `Merge agent/hardknobs: Merge branch 'main' into hardknobs` (hardknobs)
@@ -262,6 +264,4 @@
 - 3b107edfb 12-08 14:51 `Merge branch 'main' into hardknobs` (-)
 - 5f8919222 12-08 14:51 `Merge agent/earnedsave: Merge branch 'main' into earnedsave` (earnedsave)
 - 80e055f25 12-08 14:50 `Merge origin/main into dmgunits (keep denpair and dmgunits rows)` (-)
-- 96a589324 12-08 14:47 `Merge branch 'main' into earnedsave` (-)
-- 201c91661 12-08 14:33 `Merge agent/denpair: Merge branch 'main' into denpair` (denpair)
 <!-- statusgen:end -->
