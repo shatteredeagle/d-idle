@@ -9,8 +9,8 @@ import (
 
 // loadoutpanels.js in a stub DOM (node, skipped without it), over a fake list (window.dLoadout) and fake routes, for a
 // Paladin and a Sorceress: the preview follows a reorder of the list and shows the saved-versus-edited line; advisor
-// notes are off by default, Apply is greyed with "Not yet earned" until earned, then edits the draft; Dismiss hides a
-// note; the dial words, a slider that moves the dial to Custom, the words-only comparison and Save.
+// notes are off by default, Apply is greyed with "Not yet earned" and the way to earn it until earned, then edits the draft; Dismiss
+// hides a note. The Survival dial is gone from the page (card uifighting).
 func TestLoadoutPanelsJS(t *testing.T) {
 	node, err := exec.LookPath("node")
 	if err != nil {
@@ -27,19 +27,13 @@ function mk(t){var e={tag:t,children:[],attrs:{},hidden:false,className:'',_text
  setAttribute:function(k,v){this.attrs[k]=String(v);},getAttribute:function(k){return k in this.attrs?this.attrs[k]:null;},
  addEventListener:function(n,f){this.listeners[n]=f;}};return e;}
 var ids={};
-['msg','lopreviewc','lopvintro','lopvpresets','lopvtweaks','lopvout','loadvc','loadvapply','loadvon','loadvnotes','losurv','losurvp','losvintro','lodial','losliders','locompare','losvalways','losvsave','losvrevert'].forEach(function(i){ids[i]=mk('div');});
-ids.lopreviewc.hidden=true; ids.loadvc.hidden=true; ids.losurvp.hidden=true;
+['msg','lopreviewc','lopvintro','lopvpresets','lopvtweaks','lopvout','loadvc','loadvapply','loadvon','loadvnotes','loadvlock'].forEach(function(i){ids[i]=mk('div');});
+ids.lopreviewc.hidden=true; ids.loadvc.hidden=true; ids.loadvlock.hidden=true;
 global.document={getElementById:function(i){return ids[i]||null;},createElement:mk};
 global.location={origin:'http://h',protocol:'http:',hostname:'h'};
 var CLASS='` + tc.class + `', A='` + tc.first + `', B='` + tc.second + `';
 var list=[A,B], saved=[A,B], editable=true, applied=[], L=[], puts=[], posts=[];
 var ADV={schema:'watch.loadoutadvisor/1',show:false,dismissed:[],apply:false,caption:'Not yet earned',teaser:'Save a loadout of your own three times.'};
-var SURV={schema:'watch.loadoutsurvival/1',rev:'',choice:{dial:'balanced',base:'balanced',stops:[2,2,2]},table:{intro:'Not part of the rotation.',always:'Always on.',custom:'Custom',ends:['sooner','later'],
- dials:[{id:'cautious',label:'Cautious',stop:1},{id:'balanced',label:'Balanced',stop:2},{id:'aggressive',label:'Aggressive',stop:3}],
- sliders:[{id:'drink',title:'Drinking a potion',stops:['at the first scratch','early','at the usual point','late','only when badly hurt'],sooner:'drinks sooner',later:'drinks later'},
-  {id:'leave',title:'Leaving the game',stops:['very early','early','at the usual point','late','as a last resort'],sooner:'leaves sooner',later:'stays longer'},
-  {id:'crowd',title:'Backing away from crowds',stops:['at once','early','at the usual point','late','stands its ground'],sooner:'steps back sooner',later:'holds the line longer'}],
- read:{now:'Now (saved)',new:'With your change',careful:'Reads as more careful: the hero',bolder:'Reads as bolder: the hero',mixed:'Reads as mixed: the hero',same:'No change from what is saved.'}}};
 global.window={dLoadout:{view:function(){return {class:CLASS,lanes:[{id:'cast',label:'Casts'}]};},
  file:function(){return {schema:'didle.loadout/1',class:CLASS,follow:'',slots:list.map(function(s){return {skill:s};})};},
  editable:function(){return editable;}, apply:function(op){applied.push(op);return true;}, on:function(f){L.push(f);}}};
@@ -55,9 +49,7 @@ global.fetch=function(u,o){
      lanes:[{lane:'cast',pick:c,rows:b.loadout.slots.map(function(s,i){return {slot:i,skill:s.skill,state:i?'later':'picked',why:i?'a row above was picked':'no word, so it always applies'};})}],
      notes:[{id:'melee_first:'+c+':'+b.loadout.slots[1].skill,rule:'melee_first',text:c+' comes first and has no word.',apply:{op:'move',slot:1,to:0,label:'Move '+b.loadout.slots[1].skill+' above '+c}},{id:'all_mana',rule:'all_mana',text:'Every attack on this list uses mana.'}]});}
  if(u==='/api/loadout/advisor')return reply(ADV);
- if(u==='/api/loadout/survival')return reply(SURV);
  if(u==='http://h/api/loadout/advisor'){puts.push(b);if(b.show!==undefined)ADV.show=b.show;if(b.dismiss)ADV.dismissed=ADV.dismissed.concat([b.dismiss]);if(b.restore)ADV.dismissed=[];return reply({ok:true,view:JSON.parse(JSON.stringify(ADV))});}
- if(u==='http://h/api/loadout/survival'){puts.push(b);SURV.choice={dial:b.dial,base:b.base,stops:b.stops};SURV.rev='r1';return reply({ok:true,view:JSON.parse(JSON.stringify(SURV))});}
  return reply({code:'off'},503);
 };
 ` + string(js) + `
@@ -75,20 +67,14 @@ function fire(){L.forEach(function(f){f();});}
  var sel=find(ids.lopvtweaks,'aria-label','Target')[0]; sel.value='ordinary'; sel.listeners.change(); await tick();
  out.custom=!!find(ids.lopvpresets,'id','lopvcustom').length; out.lastPost=posts[posts.length-1];
  out.advOff=ids.loadvnotes.textContent;
- ids.loadvon.checked=true; ids.loadvon.listeners.change(); await tick();
+ ids.loadvon.listeners.click(); await tick();
  var ap=find(ids.loadvnotes,'data-apply')[0];
- out.lockedDisabled=ap.disabled; out.lockcap=find(ids.loadvnotes,'data-lockcap')[0].textContent; out.notes=find(ids.loadvnotes,'data-note').length;
- ADV.apply=true; ids.loadvon.listeners.change(); await tick();
+ out.lockedDisabled=ap.disabled; out.lockline=ids.loadvlock.textContent; out.lockShown=!ids.loadvlock.hidden; out.aria=ids.loadvon.attrs['aria-checked']; out.lockcap=find(ids.loadvnotes,'data-lockcap')[0].textContent; out.notes=find(ids.loadvnotes,'data-note').length;
+ ADV.apply=true; ADV.show=true; ADV.price=0; ids.loadvon.listeners.click(); await tick(); ADV.show=true; ids.loadvon.listeners.click(); await tick();
  ap=find(ids.loadvnotes,'data-apply')[0]; out.unlockedDisabled=ap.disabled; ap.listeners.click(); out.applied=applied; out.msg=ids.msg.textContent;
  find(ids.loadvnotes,'data-dismiss','all_mana')[0].listeners.click(); await tick();
  out.afterDismiss=find(ids.loadvnotes,'data-note').map(function(n){return n.attrs['data-note'];}); out.restore=!!find(ids.loadvnotes,'id','loadvrestore').length;
- out.survShown=!ids.losurvp.hidden&&ids.losurv.hidden; out.dial=find(ids.lodial,'data-dial').map(function(b){return b.textContent;}).join();
- find(ids.lodial,'data-dial','cautious')[0].listeners.click();
- out.cautiousPressed=find(ids.lodial,'data-dial','cautious')[0].attrs['aria-pressed']; out.word=find(ids.losliders,'id','losw-drink')[0].textContent;
- var sl=find(ids.losliders,'id','losl-drink')[0]; sl.value='4'; sl.listeners.input();
- out.customShown=!find(ids.lodial,'id','lodialcustom')[0].hidden; out.read=find(ids.locompare,'id','losvread')[0].textContent; out.saveEnabled=!ids.losvsave.disabled;
- out.numbers=/[0-9]/.test(ids.losurvp.textContent+ids.lodial.textContent+ids.losliders.textContent+ids.locompare.textContent);
- ids.losvsave.listeners.click(); await tick(); out.put=puts[puts.length-1]; out.savedMsg=ids.msg.textContent;
+ ADV.apply=false; ADV.price=800; ADV.have=300; ids.loadvon.listeners.click(); await tick(); out.priceLine=ids.loadvlock.textContent;
  console.log(JSON.stringify(out));
 })();`
 			cmd := exec.Command(node, "-e", harness)
@@ -97,13 +83,12 @@ function fire(){L.forEach(function(f){f();});}
 				t.Fatalf("node: %v\n%s", err, b)
 			}
 			var out struct {
-				Intro, Head1, Head2, Presets, AdvOff, Lockcap, Msg, Dial, CautiousPressed, Word, Read, SavedMsg                        string
-				PvShown, Same1, Diff2, Custom, LockedDisabled, UnlockedDisabled, Restore, SurvShown, CustomShown, SaveEnabled, Numbers bool
-				Notes                                                                                                                  int
-				Applied                                                                                                                []map[string]any
-				AfterDismiss                                                                                                           []string
-				LastPost                                                                                                               map[string]any
-				Put                                                                                                                    map[string]any
+				Intro, Head1, Head2, Presets, AdvOff, Lockcap, Msg, Lockline, Aria, PriceLine       string
+				PvShown, Same1, Diff2, Custom, LockedDisabled, UnlockedDisabled, Restore, LockShown bool
+				Notes                                                                               int
+				Applied                                                                             []map[string]any
+				AfterDismiss                                                                        []string
+				LastPost                                                                            map[string]any
 			}
 			lines := strings.Split(strings.TrimSpace(string(b)), "\n")
 			if err := json.Unmarshal([]byte(lines[len(lines)-1]), &out); err != nil {
@@ -124,11 +109,9 @@ function fire(){L.forEach(function(f){f();});}
 			check(out.Notes == 2 && out.LockedDisabled && out.Lockcap == "Not yet earned", "locked Apply greyed with the caption", out.Notes, out.LockedDisabled, out.Lockcap)
 			check(!out.UnlockedDisabled && len(out.Applied) == 1 && out.Applied[0]["op"] == "move" && strings.HasPrefix(out.Msg, "Applied: Move"), "earned Apply edits the draft", out.Applied, out.Msg)
 			check(len(out.AfterDismiss) == 1 && out.Restore, "dismiss hides the note", out.AfterDismiss)
-			check(out.SurvShown && out.Dial == "Cautious,Balanced,Aggressive", "dial words", out.Dial)
-			check(out.CautiousPressed == "true" && out.Word == "early", "Cautious sets the sliders", out.CautiousPressed, out.Word)
-			check(out.CustomShown && strings.HasPrefix(out.Read, "Reads as") && out.SaveEnabled, "a slider makes the dial Custom", out.Read)
-			check(!out.Numbers, "no number on the survival panel")
-			check(out.Put["dial"] == "custom" && out.Put["base"] == "cautious" && out.SavedMsg == "Saved.", "Save sends custom on its base", out.Put, out.SavedMsg)
+			check(out.LockShown && strings.Contains(out.Lockline, "earned by playing: save a loadout of your own three times."), "locked Apply says how it is earned", out.Lockline)
+			check(out.PriceLine == "Apply costs 800 gold. You have 300 gold, so you need 500 gold more.", "a priced lock says the price and the balance", out.PriceLine)
+			check(out.Aria == "true", "the notes switch reports its state", out.Aria)
 		})
 	}
 }

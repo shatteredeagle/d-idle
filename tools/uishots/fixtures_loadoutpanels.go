@@ -140,7 +140,7 @@ func (s *fxSurvival) PutSurvival(rev string, c loadout.SurvivalChoice) (watch.Lo
 }
 
 // bindFxPanels binds the in-memory advisor and survival desks (survival starts on the given dial word).
-func bindFxPanels(a *watch.LoadoutAPI, show, apply, amounts bool, dial string) {
+func bindFxPanels(a *watch.LoadoutAPI, show, apply, amounts bool, dial string) *fxAdvisor {
 	t, err := loadout.ShippedSurvival()
 	if err != nil {
 		panic(err)
@@ -153,6 +153,7 @@ func bindFxPanels(a *watch.LoadoutAPI, show, apply, amounts bool, dial string) {
 		adv.v.Caption, adv.v.Teaser = "Not yet earned", "Save a loadout of your own three times."
 	}
 	a.BindPanels(adv, &fxSurvival{c: t.ChoiceFor(dial)})
+	return adv
 }
 
 // fxPanelsModes are the panel modes: a Paladin with an own list the advisor has notes on, and a Sorceress naming the
@@ -174,7 +175,8 @@ func fxPanelsModes(m map[string]*watch.LoadoutAPI) {
 		tray: map[string]int{"Attack": 1, "Frozen Armor": 3, "Frost Nova": 4, "Ice Bolt": 8, "Lightning": 1, "Chain Lightning": 1}}
 	a := watch.NewLoadoutAPI()
 	a.Bind(sorc)
-	bindFxPanels(a, true, false, false, "balanced")
+	adv := bindFxPanels(a, true, false, false, "balanced")
+	adv.v.Price, adv.v.Have = 800, 300 // the locked Apply for sale: the page says the price and the balance (card uifighting)
 	m["panelssorc"] = a
 }
 
