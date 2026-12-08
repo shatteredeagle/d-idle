@@ -8,6 +8,9 @@ sideways, and every visible control (a, button, input, select, [role=tab]) at le
 Controls elsewhere on the page belong to the later page cards and are only counted. With OUT_DIR it writes one PNG per page and width.
 Exit 1 when a check fails."""
 import json, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -33,6 +36,7 @@ JS = """()=>{
   hscroll:document.documentElement.scrollWidth>innerWidth+1,navs:document.querySelectorAll('nav[aria-label]').length,
   tabFirst:null}}"""
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, hgt in ((390, 844), (1280, 800)):
@@ -40,8 +44,7 @@ with sync_playwright() as p:
         ctx.route("**/api/hero", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(HERO)))
         for name, path in PAGES:
             pg = ctx.new_page()
-            pg.goto(base + path, wait_until="load")
-            pg.wait_for_timeout(1500)
+            uiwait.go(pg, base + path)
             r = pg.evaluate(JS)
             # keyboard: the skip link is the first stop in the document order (nothing before it can take the focus)
             r["firstStop"] = pg.evaluate("""()=>{const f=[...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(e=>e.tabIndex>=0&&!e.closest('[hidden]'));return f.length?f[0].className:''}""")

@@ -7,6 +7,9 @@ the summary sections exist (at a glance with its figures, waiting for you with t
 quests done), no question text (no '?' in the page text), no control under 44x44 px anywhere on the page, no sideways scroll.
 With OUT_DIR it writes one PNG per width. Exit 1 when a check fails."""
 import json, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -24,13 +27,13 @@ JS = """()=>{
 WANT_PARTS = {"glance", "waiting", "quests", "deaths", "kept"}
 WANT_STATS = ["Time away", "Monsters killed", "Deaths", "Close calls", "Town trips", "Quests done", "Items kept"]
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, hgt in ((390, 844), (1280, 800)):
         ctx = b.new_context(viewport={"width": w, "height": hgt})
         pg = ctx.new_page()
-        pg.goto(base + "watch/return?theme=dark", wait_until="load")
-        pg.wait_for_timeout(1500)
+        uiwait.go(pg, base + "watch/return?theme=dark")
         r = pg.evaluate(JS)
         errs = []
         if r["hdrs"] != 1: errs.append(f"{r['hdrs']} headers")

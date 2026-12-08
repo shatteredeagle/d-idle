@@ -10,6 +10,9 @@ text, no developer words, no control under 44x44 px (collapsed, and again with A
 Advisor notes of a fixture whose Apply is locked and asserts the lock says how it is earned or its price against the gold balance (and never the
 word tally). With OUT_DIR it writes one PNG per page and width (pictures stay out of the repo). Exit 1 when a check fails."""
 import re, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -31,16 +34,17 @@ JARGON = re.compile(r"backend|knob|tuning|tally|survival|boldness|\bnull\b|undef
 WORDS = {"On plan", "Held point", "Paused", "Blocked", "Off plan"}
 CASES = [("sorceress", "Sorceress", "lo=sorceress"), ("paladin", "Paladin", "lo=paladin")]
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, hgt in ((390, 844), (1280, 800)):
         for name, cls, q in CASES + [("locked", "Sorceress", "lo=panelssorc&advanced=1")]:
             ctx = b.new_context(viewport={"width": w, "height": hgt})
             pg = ctx.new_page()
-            pg.goto(base + f"watch/loadout?theme=dark&plan=1&{q}", wait_until="load")
+            uiwait.go(pg, base + f"watch/loadout?theme=dark&plan=1&{q}")
             pg.wait_for_selector(".pb .pb-state", timeout=8000)
             pg.wait_for_selector("#losummary .lo-line", timeout=8000)
-            pg.wait_for_timeout(600)
+            uiwait.settle(pg)
             r = pg.evaluate(JS)
             e = []
             if r["hdrs"] != 1: e.append(f"{r['hdrs']} headers")

@@ -10,6 +10,9 @@ list with Choose buttons and the community orders folded and nothing preselected
 no control under 44x44 px, no developer words, no question text (no '?'), no sideways scroll. With OUT_DIR it writes one PNG per page and width
 (pictures stay out of the repo). Exit 1 when a check fails."""
 import re, sys
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import uiwait
 from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -37,16 +40,17 @@ JARGON = re.compile(r"backend|knob|tuning|locked to|not built|fixture|autopilot|
 WORDS = {"On plan", "Held point", "Paused", "Blocked", "Off plan"}
 PAGES = [("none", "watch/points?theme=dark"), ("plan", "watch/points?theme=dark&plan=1"), ("paused", "watch/points?theme=dark&plan=paused")]
 bad = []
+uiwait.wait_ready(base)
 with sync_playwright() as p:
     b = p.chromium.launch()
     for w, hgt in ((390, 844), (1280, 800)):
         for name, path in PAGES:
             ctx = b.new_context(viewport={"width": w, "height": hgt})
             pg = ctx.new_page()
-            pg.goto(base + path, wait_until="load")
+            uiwait.go(pg, base + path)
             pg.wait_for_selector(".pb .pb-state", timeout=8000)
             pg.wait_for_selector(".pl-item", timeout=8000)
-            pg.wait_for_timeout(500)
+            uiwait.settle(pg)
             r = pg.evaluate(JS)
             e = []
             if r["hdrs"] != 1: e.append(f"{r['hdrs']} headers")

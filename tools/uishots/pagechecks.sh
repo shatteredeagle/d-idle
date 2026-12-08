@@ -10,9 +10,10 @@ bin=$(mktemp -d) || exit 2
 go build -o "$bin/uishots" ./tools/uishots || exit 2
 rc=0
 for class in sorceress paladin; do
-	"$bin/uishots" serve -addr 127.0.0.1:$port -class $class >"$bin/serve-$class.log" 2>&1 &
+	( [ -n "$UISHOTS_DELAY" ] && sleep "$UISHOTS_DELAY"; exec "$bin/uishots" serve -addr 127.0.0.1:$port -class $class ) >"$bin/serve-$class.log" 2>&1 &
 	pid=$!
-	i=0; until curl -sf "http://127.0.0.1:$port/watch/policy" >/dev/null 2>&1; do i=$((i+1)); [ $i -gt 60 ] && { echo "viewer ($class) did not start" >&2; kill $pid; rc=1; continue 2; }; sleep 0.5; done
+	# readiness, not a fixed sleep: the page and a JSON route must answer 200 (60 s), UISHOTS_DELAY (test only) delays the listener
+	i=0; until curl -sf "http://127.0.0.1:$port/watch/policy" >/dev/null 2>&1 && curl -sf "http://127.0.0.1:$port/api/hero" >/dev/null 2>&1; do kill -0 $pid 2>/dev/null || { echo "viewer ($class) exited (port $port busy?)" >&2; cat "$bin/serve-$class.log" >&2; rc=1; continue 2; }; i=$((i+1)); [ $i -gt 120 ] && { echo "viewer ($class) not ready after 60 s: see $bin/serve-$class.log" >&2; cat "$bin/serve-$class.log" >&2; kill $pid; rc=1; continue 2; }; sleep 0.5; done
 	for c in tools/uishots/*check.py; do
 		echo "== $class $(basename "$c")"
 		python3 -I "$c" "http://127.0.0.1:$port" ${out:+"$out"} || rc=1
