@@ -14,6 +14,10 @@ const (
 	RunUnverified = "Unverified"
 	// RunVerified (kit): clean, runner-judged, zero writes after start, registered seed, a declared gear tier.
 	RunVerified = "Verified"
+	// RunVerifiedFromGate: clean like Verified, but the setup is a declared fixed gate-state profile (SETUP-GATE: tier plus level,
+	// purse, merc, quest words, waypoints, belt, all before the start). Below Verified, above Unverified; never counted as
+	// strict Verified (owner decision 2026-12-08, docs/process/run-labels.md section 6).
+	RunVerifiedFromGate = "Verified from gate"
 	// RunEarned (play): the same clean conditions, a played hero and the bot's own scored equip decisions.
 	RunEarned = "Earned"
 )
@@ -116,9 +120,9 @@ func RunLabelOf(r Result) (label, why string) {
 	}
 	tag := SetupTag(r.Tags)
 	switch tag {
-	case SetupEarned, SetupEquipped:
+	case SetupEarned, SetupEquipped, SetupGate:
 	default:
-		return un("setup %q is not EARNED or SETUP-EQUIPPED (CHEATED, IMPOSSIBLE, SETUP and unbuilt runs carry no weight)", tag)
+		return un("setup %q is not EARNED, SETUP-EQUIPPED or SETUP-GATE (CHEATED, IMPOSSIBLE, SETUP and unbuilt runs carry no weight)", tag)
 	}
 	if r.State == nil || r.State.Source == "none" {
 		return un("no state was observed, so writes after start are unknown")
@@ -136,6 +140,15 @@ func RunLabelOf(r Result) (label, why string) {
 		return un("dirty tree%s", b.noteSuffix())
 	case !b.OnMain:
 		return un("commit is not on origin/main%s", b.noteSuffix())
+	}
+	if tag == SetupGate {
+		switch {
+		case GearTierOf(r.Tags) == "" || GateProfileOf(r.Tags) == "":
+			return un("SETUP-GATE without a declared gear tier and gate profile")
+		case r.WornStartOK == nil || !*r.WornStartOK:
+			return un("the declared kit was not confirmed worn at the run start")
+		}
+		return RunVerifiedFromGate, ""
 	}
 	if tag == SetupEquipped {
 		if GearTierOf(r.Tags) == "" && r.FromSave == "" {
