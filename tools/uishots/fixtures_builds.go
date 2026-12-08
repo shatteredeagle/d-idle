@@ -39,6 +39,10 @@ func mountBuilds(m *http.ServeMux, class string) {
 				os.WriteFile(filepath.Join(dir, h+".points.json"), []byte(kind.locked), 0o600)
 			}
 		}
+		// the class default plan picked by the app for a hero with none (plan=default): the page says so and choosing is free
+		if hero == "Default" {
+			os.WriteFile(filepath.Join(dir, "Default.points.json"), []byte(strings.Replace(kind.locked, `"locked":true`, `"locked":true,"source":"default"`, 1)), 0o600)
+		}
 		// the same hero with Auto-spend off (plan=paused): the points wait, the plus buttons and the Waiting on you section show
 		if hero == "Paused" {
 			os.WriteFile(filepath.Join(dir, "Paused.points.json"), []byte(strings.Replace(kind.locked, `"autopilot":true`, `"autopilot":true,"autoSpend":false`, 1)), 0o600)
@@ -79,7 +83,7 @@ func mountBuilds(m *http.ServeMux, class string) {
 		return api.Handler()
 	}
 	plain, locked, paused := serve("Fixture"), serve("Locked"), serve("Paused")
-	sw, swGold := serve("Switch"), serve("SwitchGold")
+	sw, swGold, dflt := serve("Switch"), serve("SwitchGold"), serve("Default")
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.Contains(r.Referer(), "plan=switchgold") {
 			swGold.ServeHTTP(w, r)
@@ -87,6 +91,10 @@ func mountBuilds(m *http.ServeMux, class string) {
 		}
 		if strings.Contains(r.Referer(), "plan=switch") {
 			sw.ServeHTTP(w, r)
+			return
+		}
+		if strings.Contains(r.Referer(), "plan=default") {
+			dflt.ServeHTTP(w, r)
 			return
 		}
 		if strings.Contains(r.Referer(), "plan=paused") {
