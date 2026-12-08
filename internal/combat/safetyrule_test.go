@@ -1,6 +1,7 @@
 package combat
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -106,5 +107,51 @@ func TestMarkCrowdGate(t *testing.T) {
 		if !ok || got.sp.Name != c.skill || got.at != (input.Point{X: 100, Y: 100}) {
 			t.Errorf("%s: 5 near at 85 percent: %+v ok=%v", c.name, got, ok)
 		}
+	}
+}
+
+// Per-mode rows (card bossmoderows): no block is the identity in every mode (shipped data: zero diff); a block merges
+// over the rule and is validated; the same on a second class's rule.
+func TestSafetyRuleForMode(t *testing.T) {
+	for _, p := range Profiles() {
+		if p.Safety != nil && p.Safety.Modes != nil {
+			t.Errorf("profile %q: shipped safety block carries modes; hardcore values are not filled yet", p.ProfileID())
+		}
+		for _, m := range []string{"", "softcore", "hardcore"} {
+			got, err := p.Safety.ForMode(m)
+			if err != nil || got != p.Safety {
+				t.Errorf("profile %q mode %q: changed or error %v", p.ProfileID(), m, err)
+			}
+		}
+	}
+	ip := func(v int) *int { return &v }
+	for _, class := range []string{"barbarian", "other"} {
+		r := &SafetyRule{CrowdN: 4, CrowdPortalPct: 45, Source: "U test " + class,
+			Modes: &SafetyModes{Hardcore: &SafetyOverride{CrowdPortalPct: ip(60), Source: "U test only, not shipped"}}}
+		hc, err := r.ForMode("hardcore")
+		if err != nil || hc.CrowdPortalPct != 60 || hc.CrowdN != 4 || r.CrowdPortalPct != 45 {
+			t.Errorf("%s: %+v err %v", class, hc, err)
+		}
+		if sc, _ := r.ForMode("softcore"); sc.CrowdPortalPct != 45 {
+			t.Errorf("%s: softcore changed", class)
+		}
+		r.Modes.Hardcore.CrowdPortalPct = ip(95)
+		if _, err := r.ForMode("hardcore"); err == nil || !strings.Contains(err.Error(), "out of range") {
+			t.Errorf("%s: bad merge accepted: %v", class, err)
+		}
+		r.Modes.Hardcore = &SafetyOverride{CrowdN: ip(3)}
+		if _, err := r.ForMode("hardcore"); err == nil || !strings.Contains(err.Error(), "source") {
+			t.Errorf("%s: no source accepted: %v", class, err)
+		}
+		if _, err := r.ForMode("nightmare"); err == nil || !strings.Contains(err.Error(), "nightmare") {
+			t.Errorf("unknown mode: %v", err)
+		}
+	}
+	var m SafetyModes
+	if err := json.Unmarshal([]byte(`{"hardcore":{"crowdNn":3,"source":"U x"}}`), &m); err == nil || !strings.Contains(err.Error(), "crowdNn") {
+		t.Errorf("unknown field: %v", err)
+	}
+	if err := json.Unmarshal([]byte(`{"softcore":{"source":"U x"}}`), &m); err == nil || !strings.Contains(err.Error(), "softcore") {
+		t.Errorf("unknown mode: %v", err)
 	}
 }
