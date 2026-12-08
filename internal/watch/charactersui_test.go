@@ -310,5 +310,30 @@ getFail = { code: 'no_save_dir', error: 'x' }; await page.refresh(); ok(has('No 
 getFail = null; view = { schema: 'watch.characters/1', active: '', caps: { create: true, switch: true, delete: true, restore: true }, characters: [], deleted: [] };
 await page.refresh(); ok(has('No saved heroes') && !!find('new-tile-btn'), 'empty list');
 getFail = { }; page.state.view = null; view = null; getFail = null; const g2 = get; 
+// the Setup page opens by itself only after a list call that answered with no hero (release bug 0.1.5: a hero existed but
+// its save folder was not found, the list said no_save_dir, and Setup must not offer to make a new hero over it)
+const fresh = async (listReply, openNew) => {
+  const d2 = { activeElement: null, body: mk('body'), createElement: mk, addEventListener() {}, listeners: {} };
+  const g = async (p) => { if (p === '/api/characters/rules') return RULES; if (p === '/api/setup/gamecheck') return gc; if (p.startsWith('/api/plans?class=')) return PLANS[p.split('=')[1]]; return listReply; };
+  const pg = mountCharacters({ doc: d2, get: g, post, later: () => {}, texts: T, now: () => clock, openNew });
+  await pg.start(); await tick();
+  const vis = all(d2.body).filter((n) => !n.hidden).map((n) => n.textContent).filter(Boolean);
+  return { pg, retry: !!all(d2.body).find((n) => n.dataset && n.dataset.key === 'retry'), has: (x) => vis.some((t) => t.includes(x)) };
+};
+const EMPTY = { schema: 'watch.characters/1', active: '', caps: { create: true, switch: true, delete: true, restore: true }, characters: [], deleted: [] };
+for (const openNew of [false, true]) {
+  let r = await fresh({ code: 'no_save_dir', error: 'the save folder is not known yet' }, openNew);
+  ok(r.pg.setupEl.hidden && !r.pg.main.hidden && r.retry && r.has('No saves yet'), 'no_save_dir shows the retry, not Setup (new=' + openNew + ')');
+  r = await fresh(null, openNew);
+  ok(r.pg.setupEl.hidden && r.retry, 'no answer shows the retry, not Setup (new=' + openNew + ')');
+  r = await fresh({ code: 'list_failed', error: 'x' }, openNew);
+  ok(r.pg.setupEl.hidden, 'a failed list does not open Setup (new=' + openNew + ')');
+}
+let r1 = await fresh(EMPTY, false);
+ok(!r1.pg.setupEl.hidden && r1.pg.main.hidden, 'an answered empty list opens Setup by itself');
+r1 = await fresh(LIST, false);
+ok(r1.pg.setupEl.hidden, 'a list with heroes does not open Setup');
+r1 = await fresh(LIST, true);
+ok(!r1.pg.setupEl.hidden, '?new=1 opens Setup over an answered list');
 console.log(JSON.stringify({ fails }));
 `

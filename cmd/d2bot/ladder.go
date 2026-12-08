@@ -120,6 +120,7 @@ type ladderOptions struct {
 	farmReset                              func() int
 	supportKnobs                           func() any                            // the tuner's values for the support bundle (supportwire.go); nil: none
 	supportLayout                          paths.Layout                          // data directory layout of the support bundle's logs and saves
+	heroSaves                              func() string                         // the d2d backend's hero save folder (saveFolder over d2dSaveRoots); nil: the layout's instance SaveDir
 	knobValue                              func(string) (float64, string, error) // the tuner's Value: the zone clear settings read through it
 	db                                     *data.DB                              // the game tables, for the Vault page's tooltip facts; nil: none
 	vaultRoot                              string                                // <data>/vaults, where the recorder keeps the hero vaults; empty: no Vault page routes (docs/vault.md)

@@ -24,9 +24,6 @@ import (
 // Save safety (docs/ops/save-backups.md): a startup repair of the character file, a rolling backup while the bot runs
 // and a disk-space guard. Always on for a managed d2d; nothing here writes game state.
 
-// d2dSaveFolder is where a managed d2d keeps the character files under its home (the path classForStart reads).
-func d2dSaveFolder(home string) string { return filepath.Join(home, "config", "d2d", "save") }
-
 const (
 	defaultSaveFolder = "/data/instances/main/d2d/config/d2d/save"
 	defaultStateDir   = "/data/instances/main/state"

@@ -1,12 +1,12 @@
 package main
 
 import (
-	"io/fs"
 	"os"
 	"path/filepath"
 	"sync"
 	"time"
 
+	"d2lod-bot/internal/enginesave"
 	"d2lod-bot/internal/saves"
 )
 
@@ -50,11 +50,11 @@ func savedExpDep(dir string, name func() string) func() (uint32, bool) {
 	return savedExpReader(func() string { return dir }, name, saves.ExpFile)
 }
 
-// d2dSaveDir returns a dir func for savedExpReader on d2d: the managed slot's d2d writes the character under its own
-// home (XDG data dir; the exact subfolders are d2d's), so the folder holding <name>.d2s is searched once and kept; a
-// miss is retried at most every retry (the character file appears at the first save). VERIFIED LIVE only through the
-// drill harness, which finds the file the same way (docs/probes/drills D10).
-func d2dSaveDir(home string, name func() string, retry time.Duration, now func() time.Time) func() string {
+// d2dSaveDir returns a dir func for savedExpReader on d2d: the folder holding <name>.d2s under roots (d2dHeroRoots: the
+// folder the managed d2d writes to, then every save root; enginesave.Find walks them in order) is searched once and
+// kept; a miss is retried at most every retry (the character file appears at the first save). VERIFIED LIVE only
+// through the drill harness on the lab layout (docs/probes/drills D10); the packaged app's <data>/save is UNVERIFIED live.
+func d2dSaveDir(roots []string, name func() string, retry time.Duration, now func() time.Time) func() string {
 	var (
 		mu   sync.Mutex
 		dir  string
@@ -62,7 +62,7 @@ func d2dSaveDir(home string, name func() string, retry time.Duration, now func()
 	)
 	return func() string {
 		n := name()
-		if home == "" || n == "" {
+		if len(roots) == 0 || n == "" {
 			return ""
 		}
 		mu.Lock()
@@ -78,24 +78,18 @@ func d2dSaveDir(home string, name func() string, retry time.Duration, now func()
 		} else {
 			last = t
 		}
-		_ = filepath.WalkDir(home, func(p string, d fs.DirEntry, err error) error {
-			if err == nil && !d.IsDir() && d.Name() == n+".d2s" {
-				dir = filepath.Dir(p)
-				return filepath.SkipAll
-			}
-			return nil
-		})
+		dir = enginesave.Find(roots, n)
 		return dir
 	}
 }
 
-// d2dSavedExp is bot.Deps.SavedExp on d2d: the exp in the character's save file under the slot's d2d home, re-read when
+// d2dSavedExp is bot.Deps.SavedExp on d2d: the exp in the character's save file under roots (d2dHeroRoots), re-read when
 // the file changes (d2d rewrites it on Save and Exit, which every save point and game restart does). Between saves it
 // is the exp as of the last save, so xpRisk is the exp gained since. Nil without a managed home (attached d2d: the
 // observer falls back to the exp at the last entry or restart).
-func d2dSavedExp(home string, name func() string) func() (uint32, bool) {
-	if home == "" {
+func d2dSavedExp(roots []string, name func() string) func() (uint32, bool) {
+	if len(roots) == 0 {
 		return nil
 	}
-	return savedExpReader(d2dSaveDir(home, name, 10*time.Second, time.Now), name, saves.ExpFile)
+	return savedExpReader(d2dSaveDir(roots, name, 10*time.Second, time.Now), name, saves.ExpFile)
 }

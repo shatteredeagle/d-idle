@@ -129,9 +129,16 @@ func (d *supportDesk) Collect(o support.Options, local http.Handler) (support.In
 		add(support.ShotName, d.screenshot())
 	}
 	if o.IncludeSave {
-		// U: Instance.SaveDir is a placeholder for fresh setups (internal/paths); a real install keeps saves in the Wine prefix.
-		if inst, err := d.l.supportLayout.Instance(d.l.instance); err == nil {
-			saves, _ := filepath.Glob(filepath.Join(inst.SaveDir(), "*.d2s"))
+		// d2d: the hero save folder the Characters page lists (d2dSaveRoots). Game.exe: U, Instance.SaveDir is a placeholder
+		// for fresh setups (internal/paths); a real install keeps saves in the Wine prefix.
+		dir := ""
+		if d.l.heroSaves != nil {
+			dir = d.l.heroSaves()
+		} else if inst, err := d.l.supportLayout.Instance(d.l.instance); err == nil {
+			dir = inst.SaveDir()
+		}
+		if dir != "" {
+			saves, _ := filepath.Glob(filepath.Join(dir, "*.d2s"))
 			for _, p := range saves {
 				if b, err := os.ReadFile(p); err == nil {
 					add(support.SavePfx+filepath.Base(p), b)
