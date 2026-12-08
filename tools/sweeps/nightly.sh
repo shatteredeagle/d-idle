@@ -19,7 +19,8 @@ W=${PG_DIR:-$HOME/d2d-lab/provingground}; mkdir -p "$W/bin"
 SWEEP_ROOT=${SWEEP_ROOT:-$HOME/d2d-lab/sweeps}; mkdir -p "$SWEEP_ROOT"
 go build -o "$W/bin/d2scenario" ./cmd/d2scenario || exit 1
 [ -n "$dry" ] || go build -trimpath -buildvcs=false -o "$W/bin/d2bot" ./cmd/d2bot || exit 1
-export D2D_BIN=${PG_D2D_BIN:-$HOME/d2d-lab/fork/bin/d2d.lab} D2D_DATA=${PG_DATA:-$HOME/d2d-lab/data} D2BOT_BIN=$W/bin/d2bot
+[ -n "${PG_D2D_BIN:-}" ] || PG_D2D_BIN=$("$repo/tools/lib/d2dbin.sh") || exit 1
+export D2D_BIN=$PG_D2D_BIN D2D_DATA=${PG_DATA:-$HOME/d2d-lab/data} D2BOT_BIN=$W/bin/d2bot
 . "$repo/tools/provingground/pgenv.sh"
 export PG_EVENT=${PG_EVENT:-nightly}
 export D2D_HOST_ROLE=${D2D_HOST_ROLE:-builder} D2LOD_BOT_COMMIT=${D2LOD_BOT_COMMIT:-$(git rev-parse --short HEAD 2>/dev/null || true)}
