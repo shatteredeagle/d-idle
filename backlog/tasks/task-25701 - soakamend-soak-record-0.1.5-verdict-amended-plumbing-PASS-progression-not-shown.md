@@ -18,6 +18,7 @@ lane: next
 verified: U
 owns:
   - "docs/probes/mac-soak-0.1.5-final-2026-12-08.md"
+result: "Record amended from section 7 of the soakstall analysis: criterion 2 PASS on throughput, PROGRESSION-STALLED; verdict plumbing PASS, progression not demonstrated. Docs only, not run live."
 exclusive: []
 contracts: []
 ---
