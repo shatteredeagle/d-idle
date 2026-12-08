@@ -403,11 +403,11 @@ export function mountCharacters(d) {
     });
   }
 
-  // ---- the Setup page: one view in place of the list, five steps, a button per step (card uisetup, ADR 0034) ----
-  // The steps: the game is ready, the name, the class, the plan from the vetted list, softcore or hardcore (with the summary and Start).
+  // ---- the Setup page: one view in place of the list, six steps, a button per step (card uisetup, ADR 0034) ----
+  // The steps: the game is ready, the name, the class, the plan from the vetted list, the optional update check (off unless switched on, card setupupd), softcore or hardcore (with the summary and Start).
   // Nothing here asks a live question: every pick is made once, here. The plan list is read from the build picker the hero
   // already has (GET /api/hero/build); a class that is not playing yet has no list, and the page says so in words.
-  const STEPS = ['game', 'name', 'class', 'plan', 'mode'];
+  const STEPS = ['game', 'name', 'class', 'plan', 'updates', 'mode'];
 
   // The plans of the chosen class come from GET /api/plans?class=<class> (any class, played or not): the vetted plans in
   // catalogue order with the default flag on the first, each with its facts (short name, one sentence, how it plays, what
@@ -485,6 +485,15 @@ export function mountCharacters(d) {
     title.textContent = T.setupTitle;
     drawSetup(true);
     loadGameCheck();
+  }
+
+  // The Updates step shares its one switch with the Settings sheet: the server keeps it (GET /api/update/settings, POST
+  // /api/update/setting), so a change here is the same change there. Skipping the step touches nothing: it stays off.
+  async function loadUpdates(u) {
+    const j = await d.get('/api/update/settings');
+    if (S.setup !== u) return;
+    u.upd = { loaded: true, available: !!(j && j.available), on: !!(j && j.check_on_start), busy: false, line: '' };
+    if (STEPS[u.step] === 'updates') drawSetup(false);
   }
 
   const stepOk = (u) => {
@@ -658,6 +667,41 @@ export function mountCharacters(d) {
       fs.append(own.lb); focus.push(own.rd);
       body.append(fs);
       if (noPlans) body.append(el('p', 'cs-sub', fmt(u.planErr ? T.planNoAnswer : T.planNone, { class: className(u.cls, u.cls) })));
+    } else if (k === 'updates') {
+      const w = u.upd || {};
+      if (!w.loaded) body.append(el('p', 'cs-sub', T.updLoading));
+      else if (!w.available) body.append(el('p', 'cs-sub', T.updNone));
+      else {
+        const fs = el('fieldset', 'cs-opts');
+        fs.append(el('legend', '', T.steps.updates.title));
+        const lb = el('label', 'cs-opt');
+        const cb = doc.createElement('input');
+        cb.type = 'checkbox'; cb.checked = w.on; cb.disabled = w.busy; cb.dataset.key = 'setup-update-auto';
+        cb.addEventListener('change', async () => {
+          const want = cb.checked;
+          w.busy = true; cb.disabled = true;
+          const j = await d.post('/api/update/setting', { check_on_start: want });
+          w.busy = false;
+          if (j && j.ok) { w.on = want; w.line = want ? T.updOn : T.updOff; } else { w.on = !want; w.line = (j && j.error) || T.updNoAnswer; }
+          drawSetup(false);
+          if (S.setup && S.setup.focus[0]) S.setup.focus[0].focus();
+        });
+        const tx = el('span', 'cs-opt-text');
+        tx.append(el('b', 'cs-opt-name', T.updSwitch), el('span', 'cs-opt-sub', T.updSwitchSub));
+        lb.append(cb, tx);
+        fs.append(lb); focus.push(cb);
+        const chk = btn(T.updCheck, { key: 'setup-update-check' });
+        chk.addEventListener('click', async () => {
+          chk.disabled = true; w.line = T.updChecking; hint.textContent = w.line;
+          const j = await d.post('/api/update/check', {});
+          const a = j && j.status && j.status.available;
+          w.line = !j ? T.updNoAnswer : !j.ok ? (j.error || T.updNoAnswer) : a && a.version ? fmt(T.updFound, { v: a.version }) : T.updCurrent;
+          drawSetup(false);
+          if (S.setup && S.setup.focus[1]) S.setup.focus[1].focus();
+        });
+        hint.textContent = w.line || '';
+        body.append(fs, chk, hint); focus.push(chk);
+      }
     } else if (k === 'mode') {
       const fs = el('fieldset', 'cs-opts');
       fs.append(el('legend', '', T.steps.mode.title));
@@ -674,7 +718,7 @@ export function mountCharacters(d) {
     }
     go.addEventListener('click', async () => {
       if (go.disabled) return;
-      if (!last) { u.step++; u.err = ''; if (STEPS[u.step] === 'plan') { loadPlans(u); } drawSetup(true); return; }
+      if (!last) { u.step++; u.err = ''; if (STEPS[u.step] === 'plan') { loadPlans(u); } if (STEPS[u.step] === 'updates' && !u.upd) { loadUpdates(u); } drawSetup(true); return; }
       go.disabled = true; back.disabled = true;
       const res = await act(ROUTE, { name: u.name, class: u.cls, plan: pickPost(u), hardcore: false }, () => '', () => {
         S.pend = { to: u.name, from: S.view && S.view.active, at: now(), creating: true };
