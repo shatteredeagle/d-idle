@@ -20,8 +20,8 @@ owns:
   - "data/seeds/heldout.d/earned17.json"
 exclusive: []
 contracts: []
----
 result: "Seeds 2628-2631 registered as earned17 for level.fresh-andariel-b; no run yet, offline only (not verified live)."
+---
 
 ## Description
 
