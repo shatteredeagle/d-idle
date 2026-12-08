@@ -65,3 +65,12 @@ func (r *Runner) questResumeInput(snap *d2.Snapshot) questboard.ResumeInput {
 		Level:     r.QuestLevel(),
 	}
 }
+
+// questDropRequires is the one data cross term the knob quests.staffNeedsRadament 0 removes: the Horadric Staff quest's
+// lock on Radament. Nil with the default, so the board is unchanged.
+func (r *Runner) questDropRequires() map[string][]string {
+	if r.e.Tune.Quests.StaffNeedsRadament != 0 {
+		return nil
+	}
+	return map[string][]string{"horadric_staff": {"radament"}}
+}

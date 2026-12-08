@@ -31,10 +31,14 @@ type QuestsTuning struct {
 	// TalkVerb 1 (default): the NPC quest talk (hand-in, reward, Charsi's imbue, Larzuk's sockets) goes through the fork's
 	// quest verbs when the connected d2d lists input.quest-talk, with the click dialogue as the fallback; 0: clicks only.
 	TalkVerb int
+
+	// StaffNeedsRadament 1 (default): the Horadric Staff quest is locked until Radament is done (the data row `requires` of
+	// data/questboard/act2.json); 0 drops that one cross term, so the Cube, shaft and amulet chunks can run while Radament waits.
+	StaffNeedsRadament int
 }
 
 func DefaultQuestsTuning() QuestsTuning {
-	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, LegacyWall: 2, GateOverWall: 1, TalkVerb: 1}
+	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, LegacyWall: 2, GateOverWall: 1, TalkVerb: 1, StaffNeedsRadament: 1}
 }
 
 func questsKnobs() []Knob {
@@ -63,5 +67,7 @@ func questsKnobs() []Knob {
 			Desc: "1 (default): an act boss quest whose act gate row (internal/plandata/actgates.json: level, potions, body armour, resist; the merc-less level while no merc lives) is met reads risky, not too hard, when the survival margin walls it, so the player's Start (and a scenario tap) can start it; the margin stays as a 'hard fight' reason. A missing or dead merc lowers the odds but never blocks the boss by itself (owner direction 2026-12-06, Kolbot and SoloLeveling practice, card mercchores). Auto-start still takes safe words only. 0: the margin wall stands."},
 		{Key: "quests.talkVerb", Label: "Quest talk by verb", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 (default): the NPC quest talk (the hand-in, a reward, Charsi's imbue, Larzuk's sockets) uses the d2d quest verbs (quest talk, hear, close, service) when the connected d2d lists input.quest-talk: no pointer, the same client messages. A verb that fails for any reason but a game rule (an older build, a joined game, a talk that never opened) falls back to the click dialogue; a rule refusal (no such topic, the service does not take the item) fails the step with its reason. Owner decision 2026-12-07 (docs/design/quest-verbs-and-ui-text-2026-12-07.md). 0: the click dialogue only. The game.exe backend has no verbs and always clicks."},
+		{Key: "quests.staffNeedsRadament", Label: "Horadric Staff waits for Radament", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1 (default): the Horadric Staff quest (Cube, shaft, assemble) is locked until Radament is done, as data/questboard/act2.json has it (S: docs/goals/execution.md s3, the scroll gates the quest). 0: that one cross term is dropped, so the Act 2 order does not stall on Radament; SoloLeveling and SoloPlay both run the order cube, Radament, amulet, Summoner, tombs, tunnels, staff, Duriel with no such lock (S, docs/research/gates-synthesis-2026-12-08.md A38). Used by the paired row level.fresh-act2-nostaffx only."},
 	}
 }
