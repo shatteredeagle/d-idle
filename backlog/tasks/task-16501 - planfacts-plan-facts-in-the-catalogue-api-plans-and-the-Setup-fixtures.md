@@ -29,6 +29,7 @@ owns:
   - "tools/uishots/fixtures_setup.go"
   - "tools/uishots/fixtures_setup_test.go"
   - "tools/uishots/serve.go"
+result: "internal/plandata/planfacts.go: facts (shortName, sentence, playsLike, You will see lines at level 12/18/30 derived from the default plan table rows and the new catalogue skillWords, plan length, planned re-spends, proof state); GET /api/plans lists vetted plans first (default on the first) and community orders apart; /api/hero plan carries facts; distinct vetted styles; fixture viewer serves /api/plans and /api/setup/gamecheck. Build-specific data: skillWords and playStyle in build-catalog.json. Offline tests only, not verified live; page JS untouched (card uisetupplan)."
 exclusive: []
 contracts: []
 ---
@@ -36,7 +37,7 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: build pages redesign card 1 (docs/research/ui-build-pages-review-2026-12-07.md): the plan cards need facts, a default and a community group. Done when: /api/plans and /api/hero plan carry the facts and the fixture viewer serves them.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
