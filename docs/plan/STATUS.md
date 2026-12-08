@@ -115,6 +115,7 @@
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
+| modeguard | proposed | - | `internal/bot/modeguard_test.go` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | packbuffer | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/types.go`<br>`internal/resource/town.go`<br>`internal/resource/policy_test.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go`<br>`internal/town/chores.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/resource.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/resource_test.go`<br>`data/seeds/heldout.json`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
@@ -234,6 +235,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1b3d5ac9f 12-08 08:14 `Merge agent/sorcbslow: Merge branch 'main' into sorcbslow` (sorcbslow)
+- a27a90b83 12-08 08:12 `Merge branch 'main' into sorcbslow` (-)
+- 4e4d091ea 12-08 08:02 `Merge agent/modeguard: modeguard: guard test for hardcore-flag reads outside the consequence allowlist (TASK-18301)` (modeguard)
 - cfeb9a2d3 12-08 02:32 `Merge agent/macsmoke: Merge branch 'main' into macsmoke` (macsmoke)
 - 389fabb03 12-08 02:31 `Merge branch 'main' into macsmoke` (-)
 - edbe6eb67 12-08 02:29 `Merge agent/earned13: earned13: register seeds 2720-2727 and 2620-2627 for earned Andariel runs` (earned13)
@@ -241,7 +245,4 @@
 - 764909a9a 12-08 01:31 `Merge branch 'main' into uicheckwait` (-)
 - d5afd7732 12-08 01:24 `Merge agent/labelrows: Merge branch 'main' into labelrows` (labelrows)
 - 55faf9052 12-08 01:22 `Merge branch 'main' into labelrows` (-)
-- 134d08609 12-08 01:17 `Merge agent/policycompact: Merge branch 'main' into TASK-17600` (policycompact)
-- 8eb2f6d5b 12-08 01:04 `Merge branch 'main' into TASK-17600` (-)
-- 26db9533f 12-08 00:55 `Merge agent/uitreeplan: Merge branch 'main' into uitreeplan` (uitreeplan)
 <!-- statusgen:end -->
