@@ -44,7 +44,7 @@ func (r *Runner) logSplits(p *d2.Player, diff int, v QuestView) {
 	}
 	o.splitPolled[diff] = true
 	c := splits.Counters{Clvl: p.Level, Kills: int(r.lifetimeKills(p.Name)), KillsGame: o.kills, Deaths: o.deaths,
-		Potions: int(r.drank.Load()), Gold: p.Gold + p.StashGold, Restarts: restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts)}
+		Potions: int(r.drank.Load()), Gold: p.Gold + p.StashGold, Area: int(p.Area), Restarts: restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts)}
 	fired := o.splits.Poll(diff, done, c, first)
 	saved := false // one save covers every split of this poll
 	tried := false
