@@ -161,7 +161,7 @@ func serve(addr, class string) error {
 	}
 	m.Handle(watch.DropsRoute, watch.DropsHandler(drops, func() float64 { return 400 }))
 	m.Handle(watch.LogRoute, sim.Hub.LogHandler(m))
-	mountSkills(m)
+	mountSkills(m, class)
 	mountVault(m)
 	mountVaultRecipes(m)
 	mountVaultCube(m)
