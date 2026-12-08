@@ -3,6 +3,7 @@
  "scenarios": [
   {
    "id": "official.paladin-andariel-t10",
+   "expect_label": "Verified",
    "title": "CERTIFICATION: Paladin kills Andariel at the T10 gate level wearing the fixed T10 kit (setup-equipped), the run ends itself 90 game seconds after the kill",
    "kind": "e2e",
    "tier": "nightly",
@@ -70,6 +71,7 @@
   },
   {
    "id": "official.sorceress-andariel-t18",
+   "expect_label": "Verified",
    "title": "CERTIFICATION: Sorceress kills Andariel at the T18 gate level wearing the fixed T18 kit (setup-equipped), the run ends itself 90 game seconds after the kill",
    "kind": "e2e",
    "tier": "nightly",
@@ -136,6 +138,7 @@
   },
   {
    "id": "official.paladin-andariel-t18-town",
+   "expect_label": "Verified from gate",
    "title": "CERTIFICATION: Paladin kills Andariel from town at clvl 18 wearing the fixed T18 kit (setup-equipped, Rogue merc, staging retreat on), the run ends itself 90 game seconds after the kill",
    "kind": "e2e",
    "tier": "nightly",
@@ -249,6 +252,7 @@
   },
   {
    "id": "official.sorceress-andariel-t18-town",
+   "expect_label": "Verified from gate",
    "title": "CERTIFICATION: Sorceress kills Andariel from town at clvl 18 wearing the fixed T18 kit (setup-equipped, Rogue merc, staging retreat on), the run ends itself 90 game seconds after the kill",
    "kind": "e2e",
    "tier": "nightly",
@@ -356,6 +360,7 @@
   },
   {
    "id": "official.necromancer-andariel-t18-town",
+   "expect_label": "Verified from gate",
    "title": "CERTIFICATION: Necromancer kills Andariel from town at clvl 18 wearing the fixed T18 kit (setup-equipped, Rogue merc, staging retreat on), the run ends itself 90 game seconds after the kill",
    "kind": "e2e",
    "tier": "nightly",
