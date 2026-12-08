@@ -1,0 +1,16 @@
+{
+ "_comment": "Per-class life and mana model for the offline reach check (card reachtest). Gains are in quarter points exactly as charstats.txt stores them (4 = 1 per level or per point). startLife and startMana are the level 1 pools with the class base vitality and energy. Tag S: the values are the public D2 class tables (wiki), NOT read from a charstats.txt of this repo (none is committed). Only the Sorceress row (40 life, lifePerLevel 4, lifePerVit 8) is V: the sorc-b probe of 2026-12-08 (docs/probes/sorc-b-slow-2026-12-08.md) measured 51 max life at clvl 12 and 55 after two vitality points, which fits it. To verify the rest on the lab: d2cheat or the data test reading charstats.txt from the user's install and compare these rows. A class with no row here is an error naming it.",
+ "classes": {
+  "amazon":      {"startLife": 50, "startMana": 15, "lifePerLevel": 8, "lifePerVit": 12, "manaPerLevel": 6, "manaPerEnergy": 6, "statPerLevel": 5},
+  "sorceress":   {"startLife": 40, "startMana": 35, "lifePerLevel": 4, "lifePerVit": 8,  "manaPerLevel": 8, "manaPerEnergy": 8, "statPerLevel": 5},
+  "necromancer": {"startLife": 45, "startMana": 25, "lifePerLevel": 6, "lifePerVit": 8,  "manaPerLevel": 8, "manaPerEnergy": 8, "statPerLevel": 5},
+  "paladin":     {"startLife": 55, "startMana": 15, "lifePerLevel": 8, "lifePerVit": 12, "manaPerLevel": 6, "manaPerEnergy": 6, "statPerLevel": 5},
+  "barbarian":   {"startLife": 55, "startMana": 10, "lifePerLevel": 8, "lifePerVit": 16, "manaPerLevel": 4, "manaPerEnergy": 4, "statPerLevel": 5},
+  "druid":       {"startLife": 55, "startMana": 20, "lifePerLevel": 6, "lifePerVit": 8,  "manaPerLevel": 8, "manaPerEnergy": 8, "statPerLevel": 5},
+  "assassin":    {"startLife": 50, "startMana": 25, "lifePerLevel": 8, "lifePerVit": 12, "manaPerLevel": 6, "manaPerEnergy": 6, "statPerLevel": 5}
+ },
+ "baseStats": {
+  "amazon": [20, 25, 20, 15], "sorceress": [10, 25, 10, 35], "necromancer": [15, 25, 15, 25], "paladin": [25, 20, 25, 15],
+  "barbarian": [30, 20, 25, 10], "druid": [15, 20, 25, 20], "assassin": [20, 20, 20, 25]
+ }
+}
