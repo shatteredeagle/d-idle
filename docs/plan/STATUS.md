@@ -239,6 +239,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c9f456ca 12-08 08:35 `Merge agent/macsoakread: Merge branch 'main' into macsoakread` (macsoakread)
+- a47537a8f 12-08 08:33 `Merge branch 'main' into macsoakread` (-)
 - 5393ab586 12-08 08:33 `Merge agent/earnedsnap: Merge branch 'main' into earnedsnap` (earnedsnap)
 - d4d723cfa 12-08 08:32 `Merge branch 'main' into earnedsnap` (-)
 - d7db1b548 12-08 08:21 `Merge agent/modevars: Merge branch 'main' into modevars` (modevars)
@@ -247,6 +249,4 @@
 - 85e7d14c7 12-08 08:20 `Merge agent/labelfix: Merge branch 'main' into labelrows2` (labelfix)
 - 6935f566b 12-08 08:17 `Merge branch 'main' into modevars` (-)
 - 049262357 12-08 08:17 `Merge branch 'main' into fightmerc` (-)
-- fa10bef73 12-08 08:17 `Merge branch 'main' into sorcvit` (-)
-- 0a35b1048 12-08 08:17 `Merge branch 'main' into labelrows2` (-)
 <!-- statusgen:end -->
