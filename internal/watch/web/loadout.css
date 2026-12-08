@@ -1,4 +1,4 @@
-/* Loadout tab (card loadouteditor): the lanes of rows (grip, name, controls, word chips), which stack on a phone, the tray of the hero's skills, the
+/* Fighting tab (cards loadouteditor, uifighting): the lanes of rows (grip, name, controls, word chips), which stack on a phone, the tray of the hero's skills, the
    tooltip. Greyed parts the player cannot edit yet carry a dotted underline. Tokens only; no inline style (CSP). */
 @layer shell {
   .lo-page { display: grid; gap: var(--d-gap); padding: 0 var(--d-gap) var(--d-gap); grid-template-columns: minmax(0, 1fr); max-inline-size: 78rem; margin-inline: auto; inline-size: 100%; box-sizing: border-box; }
@@ -91,15 +91,19 @@
   .lo-note-adv { padding: var(--d-sp-2); background: var(--d-surface-3); border: 1px solid var(--d-line-strong); border-radius: var(--d-r-1); }
   .lo-note-adv p { margin: 0 0 var(--d-sp-2); }
   .lo-acts { display: flex; flex-wrap: wrap; gap: var(--d-sp-2); align-items: center; }
-  .lo-sliders { display: grid; gap: var(--d-sp-3); grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); margin-block: var(--d-sp-2); }
-  .lo-slider h3 { font-size: var(--d-fs-1); margin: 0; }
-  .lo-slword { font-weight: 700; color: var(--d-accent); min-block-size: 1.4em; }
-  .lo-range { inline-size: 100%; accent-color: var(--d-accent); }
-  .lo-ends { display: flex; justify-content: space-between; font-size: var(--d-fs-0); color: var(--d-text-3); }
-  .lo-compare { display: grid; gap: var(--d-sp-3); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); padding: var(--d-sp-2); background: var(--d-surface-2); border-radius: var(--d-r-2); }
-  .lo-compare h3 { font-size: var(--d-fs-1); margin: 0 0 var(--d-sp-1); }
-  .lo-compare p { margin: 0 0 var(--d-sp-1); font-size: var(--d-fs-1); }
-  .lo-chg { font-weight: 700; color: var(--d-accent); }
-  .lo-read { color: var(--d-text-2); }
   .lo-tip { position: fixed; inset: 0 auto auto 0; z-index: var(--d-z-sheet); max-inline-size: min(22rem, calc(100vw - 16px)); padding: var(--d-sp-2) var(--d-sp-3); background: var(--d-tip-bg); color: var(--d-tip-text); border: 1px solid var(--d-tip-line); border-radius: var(--d-r-1); font-size: var(--d-fs-1); box-shadow: var(--d-shadow-2); pointer-events: none; }
+  /* the page (card uifighting): the plan band, the plain summary, Advanced folded. Every control is at least 44 px (wide and high). */
+  .lo-band { min-inline-size: 0; }
+  .lo-sum .lo-says { display: grid; gap: var(--d-sp-2); }
+  .lo-line { margin: 0; font-size: var(--d-fs-2); line-height: 1.45; overflow-wrap: anywhere; }
+  .lo-adv { border: 1px solid var(--d-line-strong); border-radius: var(--d-r-2); background: var(--d-surface-1); }
+  .lo-adv > summary { display: flex; align-items: center; min-block-size: 2.75rem; padding: 0 var(--d-sp-3); cursor: pointer; font-weight: 700; }
+  .lo-adv > summary:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+  .lo-adv-body { display: grid; gap: var(--d-gap); padding: var(--d-sp-2); }
+  .lo-page .d-btn, .lo-page .lo-pick, .lo-page .lo-grip, .lo-page .lo-chip-btn, .lo-page input, .lo-page [tabindex="0"]:not(.lo-slot) { min-block-size: 2.75rem; min-inline-size: 2.75rem; }
+  .lo-page .lo-ctl .d-btn, .lo-page .lo-myword .d-btn { min-inline-size: 2.75rem; }
+  .lo-page .lo-locked, .lo-page .lo-word, .lo-page .lo-how { display: inline-flex; align-items: center; justify-content: center; }
+  .lo-page .lo-pick { padding-block: var(--d-sp-2); }
+  .lo-page .lo-wordpick { font-size: var(--d-fs-1); }
+  .lo-page .lo-tweak { font-size: var(--d-fs-1); }
 }

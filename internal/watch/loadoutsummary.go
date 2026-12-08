@@ -1,0 +1,83 @@
+package watch
+
+import "strings"
+
+// The plain summary of the Fighting page (card uifighting, build pages redesign 2026-12-07, problem 9): a few sentences on how the hero
+// fights, built from the list it plays now. Only what the view knows is said: the casts, the support skills, the way it gets around, the
+// skills still to learn and where the list comes from. No lane names, no ids, no numbers a player cannot act on.
+
+// withSummary fills v.Summary (the desk does not).
+func withSummary(v LoadoutView) LoadoutView {
+	v.Summary = loadoutSummary(v)
+	return v
+}
+
+func loadoutSummary(v LoadoutView) []string {
+	class := strings.ToLower(strings.TrimSpace(v.Class))
+	who := "Your hero"
+	if class != "" {
+		who = "Your " + strings.ToUpper(class[:1]) + class[1:]
+	}
+	var cast, support, move, later []string
+	add := func(l []string, n string) []string {
+		for _, x := range l {
+			if x == n {
+				return l
+			}
+		}
+		return append(l, n)
+	}
+	for _, r := range v.Slots {
+		switch {
+		case r.State == "not-learned":
+			later = add(later, r.Skill)
+		case r.State != "usable" && r.State != "":
+		case r.Lane == "cast" && r.Skill != "Attack":
+			cast = add(cast, r.Skill)
+		case r.Lane == "aura":
+			support = add(support, r.Skill)
+		case r.Lane == "move":
+			move = add(move, r.Skill)
+		}
+	}
+	var out []string
+	if len(cast) == 0 {
+		out = append(out, who+" fights with its plain attack.")
+	} else {
+		out = append(out, who+" fights with "+joinWords(cast)+".")
+	}
+	if len(support) > 0 {
+		out = append(out, "It keeps "+joinWords(support)+" running to help while it fights.")
+	}
+	if len(move) > 0 {
+		out = append(out, "To get around it uses "+joinWords(move)+".")
+	}
+	if len(later) > 0 {
+		out = append(out, "Not learned yet: "+joinWords(later)+". The list uses them as soon as the hero has them.")
+	}
+	switch {
+	case v.Ceiling != "":
+		out = append(out, v.Ceiling)
+	case v.Follow == "" || v.Origin == "own":
+		out = append(out, "This is your own list.")
+	case v.Origin == "auto":
+		out = append(out, "The list picks itself as the hero learns skills.")
+	default:
+		out = append(out, "This is the ready-made list for your class. Open Advanced to make it your own.")
+	}
+	if v.Survival != "" {
+		out = append(out, v.Survival)
+	}
+	return out
+}
+
+// joinWords is "A", "A and B", "A, B and C".
+func joinWords(l []string) string {
+	switch len(l) {
+	case 0:
+		return ""
+	case 1:
+		return l[0]
+	}
+	return strings.Join(l[:len(l)-1], ", ") + " and " + l[len(l)-1]
+}
