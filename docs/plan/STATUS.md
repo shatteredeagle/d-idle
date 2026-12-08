@@ -174,8 +174,9 @@
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
 | phase2arms | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/earned17.json`<br>`docs/research/phase2-next-arms-2026-12-08.md` | - |
 | earnedpal2 | proposed | - | `data/seeds/heldout.d/earnedpal2.json` | - |
-| phase2arms9 | proposed | - | `internal/env/tuning_quests.go`<br>`internal/env/staffx_test.go`<br>`internal/questboard/state.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/dropreq_test.go`<br>`internal/bot/questauto.go`<br>`internal/bot/questboard.go`<br>`internal/bot/questdrop_test.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/act2arm9.json` | - |
 | slgear | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
+| soakamend | proposed | - | `docs/probes/mac-soak-0.1.5-final-2026-12-08.md` | - |
+| defaultplan | proposed | - | `internal/points`<br>`internal/plandata/catalog.go`<br>`internal/plandata/catalog_test.go`<br>`internal/plandata/build-catalog.json`<br>`cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/watch/web/points.js`<br>`tools/uishots/fixtures_builds.go`<br>`tools/uishots/plancheck.py`<br>`docs/autoalloc.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -263,14 +264,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d0a10712c 12-08 18:08 `Merge agent/defaultplan: Merge branch 'main' into defaultplan` (defaultplan)
+- a7655ae32 12-08 18:05 `Merge branch 'main' into defaultplan` (-)
+- f59099233 12-08 18:03 `Merge agent/soakamend: Merge branch 'main' into soakamend` (soakamend)
+- 6494408fd 12-08 18:00 `Merge branch 'main' into soakamend` (-)
 - 84661e9c0 12-08 17:49 `Merge agent/phase2arms9: Merge branch 'main' into phase2arms9` (phase2arms9)
 - c5e5a5e23 12-08 17:47 `Merge branch 'main' into phase2arms9` (-)
 - db830847c 12-08 17:46 `Merge agent/soakstall: Merge branch 'main' into soakstall` (soakstall)
 - d1c60783c 12-08 17:44 `Merge branch 'main' into soakstall` (-)
 - 4311096a8 12-08 17:33 `Merge agent/gatekn2: Merge branch 'main' into gatekn2` (gatekn2)
 - 9741e9d92 12-08 17:31 `Merge branch 'main' into gatekn2` (-)
-- 8cadce7b8 12-08 17:31 `Merge agent/macsoakfinal: Merge branch 'main' into macsoakfinal` (macsoakfinal)
-- 1e416d8a0 12-08 17:29 `Merge branch 'main' into macsoakfinal` (-)
-- 37d0cf946 12-08 17:23 `Merge agent/earnedpal2: Merge branch 'main' into earnedpal2` (earnedpal2)
-- c54e1e582 12-08 17:23 `Merge agent/phase2arms: Merge branch 'main' into phase2arms` (phase2arms)
 <!-- statusgen:end -->
