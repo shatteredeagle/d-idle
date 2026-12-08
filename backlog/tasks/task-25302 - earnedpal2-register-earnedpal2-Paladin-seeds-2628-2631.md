@@ -1,6 +1,6 @@
 ---
 id: TASK-25302
-title: 'earnedpal2: register earned17 Paladin seeds 2628-2631'
+title: 'earnedpal2: register earnedpal2 Paladin seeds 2628-2631'
 status: Proposed
 assignee:
   - credit-runner
@@ -17,10 +17,12 @@ branch: agent/earnedpal2
 lane: next
 verified: U
 owns:
+  - "data/seeds/heldout.d/earnedpal2.json"
   - "data/seeds/heldout.d/earned17.json"
+  - "backlog/tasks/task-25302 - earnedpal2-register-earned17-Paladin-seeds-2628-2631.md"
 exclusive: []
 contracts: []
-result: "Seeds 2628-2631 registered as earned17 for level.fresh-andariel-b; no run yet, offline only (not verified live)."
+result: "Seeds 2628-2631 registered as earnedpal2 for level.fresh-andariel-b; no run yet, offline only (not verified live)."
 ---
 
 ## Description
