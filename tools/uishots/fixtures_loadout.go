@@ -190,6 +190,15 @@ func (d *fxLoadout) view() watch.LoadoutView {
 		Sealed:   map[string]string{"groups": "only against a group", "resting": "only while the hero rests and its life is low", "hurt": "in a fight, when life is low and the belt runs short"},
 		Lanes: []watch.LoadoutLaneLabel{{ID: "cast", Label: "Casts", Hint: "the first that has something to do is cast"},
 			{ID: "aura", Label: "Aura", Hint: "the first that applies is on"}, {ID: "move", Label: "Move", Hint: "closes gaps on its own rules"}}}
+	// the Sorceress fixture reads merc and gear in full, the Paladin only the merc (its gear shows "not read yet")
+	alive := true
+	switch d.class {
+	case "sorceress":
+		v.Merc = &watch.LoadoutMerc{Name: "Greiz", Type: "Desert Mercenary", Level: 17, Alive: &alive}
+		v.Gear = &watch.LoadoutGear{Weapon: "Gnarled Staff", Armor: "Quilted Armor", Tier: "2"}
+	case "paladin":
+		v.Merc = &watch.LoadoutMerc{None: true}
+	}
 	if d.ceiling {
 		v.Ceiling = "Your hero follows its example for now."
 	}
