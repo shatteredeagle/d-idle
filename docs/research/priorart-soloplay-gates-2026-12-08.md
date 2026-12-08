@@ -76,7 +76,7 @@ SoloPlay runs ONE ordered list of scripts once per game and each script has a `s
 | A15 | Andariel quest bug | in Nightmare and Hell without the quest done the first run is a deliberate act-change bug: pickup off, town trips off, heal and merc off, then change act | `Scripts/andariel.js:20, 40-47, 74-97`; `Core/SoloEvents.js:601-610` | clear |
 | A16 | Cows | needs the quest not done and the difficulty completed; skipped in Normal unless broke; Barbarian only for Whirlwind, Immortal Whirl, Singer builds; Druid skips in Nightmare above 65; Sorceress skips in Nightmare above 50 | `Tools/SoloIndex.js:271-291` | clear |
 | A17 | Act 1 chests | not classic, not Normal; skip for Barbarian in several cases; otherwise only at level 70 or more and with teleport | `Tools/SoloIndex.js:253-270` | clear |
-| A18 | Hell-only Act 1 | Corpsefire (Hell, Den done, not Druid and Paladin together... code is `me.druid && me.paladin`, always false: a bug, the skip never fires); Pits in Hell and by class level (Amazon final build at 85, Sorceress 85); Jail for a Hell Amazon before Mephisto on a non-final build | `Tools/SoloIndex.js:43-54, 181-213` | clear |
+| A18 | Hell-only Act 1 | Corpsefire (Hell with Den done, and Andariel not done or broke; its skip test is `me.druid && me.paladin`, which can never be true, so I read it as a typo and no class skips it: inferred); Pits in Hell and by class level (Amazon final build at 85, Sorceress 85); Jail for a Hell Amazon before Mephisto on a non-final build | `Tools/SoloIndex.js:43-54, 181-213` | clear |
 | A19 | Hell Sorceress early stop | after Blood Raven in Hell with level under 68, end the pass early ("not ready to keep pushing") | `Core/LoaderOverrides.js:175-179` | clear |
 | A20 | Act 2 level windows | Creeping Feature and Beetleburst only from level 12 to 20; Fire Eye from 16 to 23 while Summoner is not done and the Tainted Sun quest is complete; Maggot Lair only Normal, level 21 or less, teleport needed; Seven Tombs only Normal, level 22 or less, Summoner dead | `Tools/SoloIndex.js:292-303, 373-435` | clear |
 | A21 | Act 2 core order | cube (Sorceress waits until 18), radament, amulet, summoner, tombs, ancient tunnels, staff, duriel; details in the 2026-12-07 doc, section 2.1 | `Tools/SoloIndex.js:304-460` | clear |
@@ -110,7 +110,7 @@ SoloPlay runs ONE ordered list of scripts once per game and each script has a `s
 | B17 | lightning enchanted skip | a teleporting Sorceress with lightning resist under 75 skips lightning enchanted monsters except the Chaos Sanctuary seal bosses | `Config/Sorceress.js:93-105` | clear |
 | B18 | static field gate | Sorceress casts Static Field only while the target is above a life percent by difficulty: classic 15, Normal 25, Nightmare 33, Hell 50 | `Config/Sorceress.js:113` | clear |
 | B19 | skip a stuck monster | a non-unique monster is dropped from the clear list after 15 attacks (not in the Throne), a unique is never dropped by count | `Core/AttackOverrides.js:721-725` | clear |
-| B20 | runes and gold at Andariel/Radament in Hell | Hell Amazon not on final build and classic Sorceress before Diablo still run Radament for XP | `Tools/SoloIndex.js:316-331` | clear |
+| B20 | Radament repeats in Hell | Hell Amazon not on final build and classic Sorceress before Diablo still run Radament for XP | `Tools/SoloIndex.js:316-331` | clear |
 
 ## 4. Area C: combat, safety, retreat, chicken, potions
 
