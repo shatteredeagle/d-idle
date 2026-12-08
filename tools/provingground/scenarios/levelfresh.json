@@ -922,7 +922,12 @@
      "leveler.gearScore": 1,
      "campaign.denMinLevelMelee": 1,
      "campaign.denMinLevelCaster": 1,
-     "campaign.denNoKitMinLevel": 1
+     "campaign.denNoKitMinLevel": 1,
+     "campaign.kitMinPotions": 1,
+     "campaign.denPotionEntry": 0,
+     "campaign.denPotionStay": 0,
+     "campaign.denWaiverPotions": 0,
+     "campaign.denYieldGap": 1
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
@@ -935,7 +940,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 1, campaign.denMinLevelCaster 1, campaign.denNoKitMinLevel 1 (SoloLeveling rule: Den of Evil first at clvl 1, no kit floor; their Den needs no level or gold). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
+   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 1, campaign.denMinLevelCaster 1, campaign.denNoKitMinLevel 1, plus the hardknobs potion overrides campaign.kitMinPotions 1, denPotionEntry 0, denPotionStay 0, denWaiverPotions 0 (without them a clvl 1 hero with no potions is still kept out of the Den by goal.go denKitShort; SoloLeveling rule: Den of Evil first at clvl 1, no kit floor; their Den needs no level or gold). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
    "assert": [
     {
      "kind": "no_writes"
@@ -1117,7 +1122,12 @@
      "leveler.gearScore": 1,
      "campaign.denMinLevelMelee": 1,
      "campaign.denMinLevelCaster": 1,
-     "campaign.denNoKitMinLevel": 1
+     "campaign.denNoKitMinLevel": 1,
+     "campaign.kitMinPotions": 1,
+     "campaign.denPotionEntry": 0,
+     "campaign.denPotionStay": 0,
+     "campaign.denWaiverPotions": 0,
+     "campaign.denYieldGap": 1
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
@@ -1130,7 +1140,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 1, campaign.denMinLevelCaster 1, campaign.denNoKitMinLevel 1 (SoloLeveling rule: Den of Evil first at clvl 1, no kit floor; their Den needs no level or gold). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
+   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 1, campaign.denMinLevelCaster 1, campaign.denNoKitMinLevel 1, plus the hardknobs potion overrides campaign.kitMinPotions 1, denPotionEntry 0, denPotionStay 0, denWaiverPotions 0 (without them a clvl 1 hero with no potions is still kept out of the Den by goal.go denKitShort; SoloLeveling rule: Den of Evil first at clvl 1, no kit floor; their Den needs no level or gold). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
    "assert": [
     {
      "kind": "no_writes"
