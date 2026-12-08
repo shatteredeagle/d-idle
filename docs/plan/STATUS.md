@@ -256,7 +256,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d334acc38 12-08 15:39 `Merge agent/attnfix: Merge branch 'main' into attnfix` (attnfix)
 - 0b10d75b2 12-08 15:39 `Merge agent/dangerelem: Merge branch 'main' into dangerelem` (dangerelem)
+- eaa899076 12-08 15:35 `Merge branch 'main' into attnfix` (-)
 - 0ffdd5a20 12-08 15:35 `Merge branch 'main' into dangerelem` (-)
 - db375686f 12-08 15:29 `Merge agent/cloudlab: Merge branch 'main' into cloudlab` (cloudlab)
 - 17f43d8a3 12-08 15:29 `Merge agent/linuxsmoke: Merge branch 'main' into linuxsmoke` (linuxsmoke)
@@ -264,6 +266,4 @@
 - b46442f60 12-08 15:22 `Merge branch 'main' into cloudlab` (-)
 - 83519951f 12-08 15:22 `Merge branch 'main' into linuxsmoke` (-)
 - 695703e35 12-08 15:22 `Merge branch 'main' into planrespec` (-)
-- b877a7420 12-08 15:14 `Merge agent/setupupd: Merge branch 'main' into setupupd` (setupupd)
-- 957422c0a 12-08 15:14 `Merge agent/clockmask: Merge branch 'main' into clockmask` (clockmask)
 <!-- statusgen:end -->
