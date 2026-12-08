@@ -261,7 +261,7 @@ func TestLoadoutDeskEdges(t *testing.T) {
 // wireLoadout gives the Fighter its provider; without a fighter or a state dir nothing is wired.
 func TestWireLoadout(t *testing.T) {
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
-	if wireLoadout("", func() string { return "x" }, &combat.Fighter{}, &runnerRef{}, log) != nil || wireLoadout(t.TempDir(), nil, nil, &runnerRef{}, log) != nil {
+	if wireLoadout("", func() string { return "x" }, &combat.Fighter{}, &runnerRef{}, nil, log) != nil || wireLoadout(t.TempDir(), nil, nil, &runnerRef{}, nil, log) != nil {
 		t.Error("nothing to wire must give nil")
 	}
 	var nilWire *loadoutWire
@@ -269,7 +269,7 @@ func TestWireLoadout(t *testing.T) {
 		t.Error("nil wire: nil API")
 	}
 	f := &combat.Fighter{}
-	w := wireLoadout(t.TempDir(), func() string { return "x" }, f, &runnerRef{}, log)
+	w := wireLoadout(t.TempDir(), func() string { return "x" }, f, &runnerRef{}, nil, log)
 	if w == nil || f.Loadout == nil || w.api() == nil || w.plan != nil {
 		t.Errorf("wired: %+v", w)
 	}

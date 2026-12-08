@@ -16,6 +16,7 @@ import (
 
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/delivery"
 	"d2lod-bot/internal/loadout"
 	"d2lod-bot/internal/watch"
@@ -56,6 +57,7 @@ type loadoutWire struct {
 	hero    func() string
 	caps    *loadout.Caps
 	snap    func() *d2.Snapshot
+	db      *data.DB // item and hireling names for the merc and gear lines; nil: those lines say not read
 	example func(p *d2.Player) (*combat.Profile, map[string]combat.SkillSpec, error)
 	plan    func() (delivery.Rotation, error) // the planner's rotation (Auto); nil: no Auto offered
 	now     func() time.Time
@@ -82,7 +84,7 @@ type loadoutAuto struct {
 
 // wireLoadout gives the Fighter its loadout provider and returns the wire (the API desk). nil without a fighter or a
 // state dir, or when the capability table does not load (one warning): the hero then plays its profile, as before.
-func wireLoadout(dir string, hero func() string, f *combat.Fighter, ref *runnerRef, log *slog.Logger) *loadoutWire {
+func wireLoadout(dir string, hero func() string, f *combat.Fighter, ref *runnerRef, db *data.DB, log *slog.Logger) *loadoutWire {
 	if f == nil || dir == "" {
 		return nil
 	}
@@ -91,7 +93,7 @@ func wireLoadout(dir string, hero func() string, f *combat.Fighter, ref *runnerR
 		log.Warn("combat loadout off: the capability table does not load", "err", err)
 		return nil
 	}
-	w := &loadoutWire{dir: dir, hero: hero, caps: caps, example: f.LoadoutExample, now: time.Now, log: log,
+	w := &loadoutWire{dir: dir, hero: hero, db: db, caps: caps, example: f.LoadoutExample, now: time.Now, log: log,
 		snap: func() *d2.Snapshot {
 			if r := ref.p.Load(); r != nil {
 				return r.LastSnapshot()
@@ -292,6 +294,9 @@ func (w *loadoutWire) view(p *d2.Player) (watch.LoadoutView, error) {
 			}
 			v.Slots = append(v.Slots, r)
 		}
+	}
+	if s := w.snap(); s != nil {
+		v.Merc, v.Gear = loadoutMerc(s, w.db), loadoutGear(s, w.db)
 	}
 	v.Tray = w.tray(known)
 	v.Presets = presetsOf(pr, lib, w.plan != nil)
