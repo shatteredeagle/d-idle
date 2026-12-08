@@ -336,6 +336,7 @@
  "builds": [
   {
    "id": "paladin_hammerdin",
+   "classDefault": true,
    "name": "Paladin Hammerdin",
    "class": "paladin",
    "tables": [
@@ -500,6 +501,7 @@
   },
   {
    "id": "sorceress_blizzard",
+   "classDefault": true,
    "name": "Sorceress Blizzard",
    "class": "sorceress",
    "tables": [
@@ -730,6 +732,7 @@
   },
   {
    "id": "necromancer_summoner",
+   "classDefault": true,
    "name": "Necromancer Summoner",
    "class": "necromancer",
    "tables": [
@@ -958,6 +961,7 @@
   },
   {
    "id": "amazon_bow",
+   "classDefault": true,
    "name": "Amazon Bow",
    "class": "amazon",
    "tables": [
@@ -1099,6 +1103,7 @@
   },
   {
    "id": "assassin_traps",
+   "classDefault": true,
    "name": "Assassin Traps",
    "class": "assassin",
    "tables": [
@@ -1173,6 +1178,7 @@
   },
   {
    "id": "barbarian_frenzy",
+   "classDefault": true,
    "name": "Barbarian Frenzy",
    "class": "barbarian",
    "tables": [
@@ -1313,6 +1319,7 @@
   },
   {
    "id": "druid_fire",
+   "classDefault": true,
    "name": "Druid Fire",
    "class": "druid",
    "tables": [

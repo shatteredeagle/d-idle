@@ -40,7 +40,8 @@ JS = """()=>{
 JARGON = re.compile(r"backend|knob|tuning|locked to|not built|fixture|autopilot|variant|table id|[a-z]+[-_][a-z]+\d{2}|endgame\d|\bstars?\b|\bpros\b|\bcons\b|\bnull\b|undefined|\btally\b", re.I)
 WORDS = {"On plan", "Held point", "Paused", "Blocked", "Off plan"}
 PAGES = [("none", "watch/points?theme=dark"), ("plan", "watch/points?theme=dark&plan=1"), ("paused", "watch/points?theme=dark&plan=paused"),
-         ("switch", "watch/points?theme=dark&plan=switch"), ("switchgold", "watch/points?theme=dark&plan=switchgold")]
+         ("switch", "watch/points?theme=dark&plan=switch"), ("switchgold", "watch/points?theme=dark&plan=switchgold"),
+         ("default", "watch/points?theme=dark&plan=default")]
 bad = []
 uiwait.wait_ready(base)
 with sync_playwright() as p:
@@ -98,6 +99,9 @@ with sync_playwright() as p:
                         if out: pg.screenshot(path=f"{out}/plan-{name}-sheet-{w}.png")
                     except Exception as ex:
                         e.append("no confirm sheet: " + str(ex)[:80])
+            if name == "default":
+                if "Using the default plan: change anytime" not in r["text"]: e.append("no default-plan line: " + r["text"][:160])
+                if r["open"] < 1 or r["why"]: e.append(f"choosing must be open and free: {r['open']} open, why '{r['why']}'")
             if name == "paused":
                 if r["word"] != "Paused": e.append("Auto-spend off should read Paused, got " + str(r["word"]))
                 if r["held"] != "Waiting on you": e.append("no Waiting on you while Auto-spend is off")
