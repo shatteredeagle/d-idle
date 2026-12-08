@@ -253,14 +253,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5f8919222 12-08 14:51 `Merge agent/earnedsave: Merge branch 'main' into earnedsave` (earnedsave)
+- 96a589324 12-08 14:47 `Merge branch 'main' into earnedsave` (-)
+- 201c91661 12-08 14:33 `Merge agent/denpair: Merge branch 'main' into denpair` (denpair)
+- 8b8df7053 12-08 14:28 `Merge branch 'main' into denpair` (-)
 - 8028c4efe 12-08 14:22 `Merge agent/hardgates: Merge branch 'main' into hardgates` (hardgates)
 - b363d7566 12-08 14:21 `Merge agent/forkrule: Merge branch 'main' into forkrule` (forkrule)
 - abf489052 12-08 14:18 `Merge branch 'main' into hardgates` (-)
 - 712961ef2 12-08 14:18 `Merge branch 'main' into forkrule` (-)
 - 9f67ff9c1 12-08 14:11 `Merge agent/dangerscore: Merge branch 'main' into dangerscore` (dangerscore)
 - e6acece63 12-08 14:07 `Merge branch 'main' into dangerscore` (-)
-- 8a0ec1317 12-08 14:00 `Merge agent/policyfix: Merge branch 'main' into policyfix` (policyfix)
-- c6573fee5 12-08 14:00 `Merge agent/hcarena: Merge branch 'main' into hcarena` (hcarena)
-- d79dd3c53 12-08 13:57 `Merge branch 'main' into policyfix` (-)
-- a73e566af 12-08 13:57 `Merge branch 'main' into hcarena` (-)
 <!-- statusgen:end -->
