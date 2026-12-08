@@ -143,6 +143,196 @@
    }
   ]
  },
+ "skillWords": {
+  "Blessed Hammer": {
+   "role": "attack",
+   "words": "swinging hammers that spiral around it"
+  },
+  "Zeal": {
+   "role": "attack",
+   "words": "striking in quick flurries of blows"
+  },
+  "Charge": {
+   "role": "attack",
+   "words": "rushing at enemies with its weapon lowered"
+  },
+  "Smite": {
+   "role": "attack",
+   "words": "slamming its shield into enemies"
+  },
+  "Sacrifice": {
+   "role": "attack",
+   "words": "hitting hard with a blow that hurts it too"
+  },
+  "Holy Bolt": {
+   "role": "attack",
+   "words": "firing bolts of light at enemies"
+  },
+  "Holy Fire": {
+   "role": "aura",
+   "words": "a burning holy aura around it"
+  },
+  "Might": {
+   "role": "aura",
+   "words": "a red aura around it that adds weight to its blows"
+  },
+  "Concentration": {
+   "role": "aura",
+   "words": "a steady aura around it that keeps its blows from being interrupted"
+  },
+  "Blessed Aim": {
+   "role": "aura",
+   "words": "a blue aura around it that sharpens its aim"
+  },
+  "Vigor": {
+   "role": "aura",
+   "words": "a quickening aura around it that lets it move faster"
+  },
+  "Resist Fire": {
+   "role": "aura",
+   "words": "a protective aura around it that turns away flames"
+  },
+  "Fire Bolt": {
+   "role": "attack",
+   "words": "throwing small bolts of fire"
+  },
+  "Fire Ball": {
+   "role": "attack",
+   "words": "hurling balls of fire that burst on impact"
+  },
+  "Ice Bolt": {
+   "role": "attack",
+   "words": "firing bolts of ice"
+  },
+  "Ice Blast": {
+   "role": "attack",
+   "words": "freezing enemies with blasts of ice"
+  },
+  "Charged Bolt": {
+   "role": "attack",
+   "words": "loosing crackling bolts of lightning that wander"
+  },
+  "Blizzard": {
+   "role": "attack",
+   "words": "calling ice storms down on whole packs"
+  },
+  "Nova": {
+   "role": "attack",
+   "words": "sending rings of lightning out in every direction"
+  },
+  "Raise Skeleton": {
+   "role": "summon",
+   "words": "raising skeletons to fight beside it"
+  },
+  "Raise Skeletal Mage": {
+   "role": "summon",
+   "words": "raising skeletal mages to cast beside it"
+  },
+  "Bone Spear": {
+   "role": "attack",
+   "words": "throwing spears of bone"
+  },
+  "Teeth": {
+   "role": "attack",
+   "words": "firing volleys of sharp bone shards"
+  },
+  "Corpse Explosion": {
+   "role": "attack",
+   "words": "blowing up the corpses around it"
+  },
+  "Poison Dagger": {
+   "role": "attack",
+   "words": "stabbing with a poisoned blade"
+  },
+  "Magic Arrow": {
+   "role": "attack",
+   "words": "shooting glowing arrows"
+  },
+  "Fire Arrow": {
+   "role": "attack",
+   "words": "shooting arrows that burn"
+  },
+  "Cold Arrow": {
+   "role": "attack",
+   "words": "shooting arrows that chill"
+  },
+  "Exploding Arrow": {
+   "role": "attack",
+   "words": "shooting arrows that burst on impact"
+  },
+  "Multiple Shot": {
+   "role": "attack",
+   "words": "shooting several arrows at once"
+  },
+  "Strafe": {
+   "role": "attack",
+   "words": "shooting a rapid spray of arrows at many enemies"
+  },
+  "Poison Javelin": {
+   "role": "attack",
+   "words": "throwing javelins that leave a poison cloud"
+  },
+  "Lightning Bolt": {
+   "role": "attack",
+   "words": "throwing javelins that turn to lightning"
+  },
+  "Power Strike": {
+   "role": "attack",
+   "words": "striking with a blow that crackles"
+  },
+  "Charged Strike": {
+   "role": "attack",
+   "words": "striking with a blow that throws out bolts"
+  },
+  "Fire Trauma": {
+   "role": "attack",
+   "words": "striking with fiery blows"
+  },
+  "Charged Bolt Sentry": {
+   "role": "attack",
+   "words": "setting traps that shoot bolts of lightning"
+  },
+  "Lightning Sentry": {
+   "role": "attack",
+   "words": "setting traps that lash out with lightning"
+  },
+  "Wake of Fire Sentry": {
+   "role": "attack",
+   "words": "setting traps that spit fire"
+  },
+  "Bash": {
+   "role": "attack",
+   "words": "bashing enemies with heavy blows"
+  },
+  "Double Swing": {
+   "role": "attack",
+   "words": "swinging two weapons at once"
+  },
+  "Firestorm": {
+   "role": "attack",
+   "words": "setting the ground around it on fire"
+  },
+  "Eruption": {
+   "role": "attack",
+   "words": "splitting the ground open under enemies"
+  },
+  "Arctic Blast": {
+   "role": "attack",
+   "words": "breathing a cone of frost"
+  },
+  "Feral Rage": {
+   "role": "attack",
+   "words": "tearing into enemies in beast form"
+  },
+  "Oak Sage": {
+   "role": "summon",
+   "words": "calling up a tree spirit that heals its master"
+  },
+  "Plague Poppy": {
+   "role": "summon",
+   "words": "growing poisonous plants that attack enemies"
+  }
+ },
  "builds": [
   {
    "id": "paladin_hammerdin",
@@ -318,7 +508,7 @@
     "sorceress_blizzard_endgame90"
    ],
    "identity": "Teleporting cold caster.",
-   "playStyle": "Fights from range and teleports between packs.",
+   "playStyle": "Builds toward ice storms from afar and teleporting between packs.",
    "summary": "Ground cold from range with Teleport. The classic Baal and Hell runner. Thin life, cold-immune packs must be skipped, and the bot cannot swap element.",
    "pros": [
     "Kills at range and slows",
@@ -400,7 +590,7 @@
     "sorceress_fire_normal30"
    ],
    "identity": "Fire caster, simple and strong early.",
-   "playStyle": "Fights from range with fire spells.",
+   "playStyle": "Hurls balls of fire from a safe distance.",
    "summary": "Fire Bolt then Fire Ball is the simplest strong early caster. Fire immunes in Nightmare and Hell cut farming. Experimental in the bot today.",
    "pros": [
     "Strong and simple early",
@@ -469,7 +659,7 @@
     "fallback-lightning-v3"
    ],
    "identity": "Chain Lightning caster.",
-   "playStyle": "Fights from range and clears packs fast.",
+   "playStyle": "Sends lightning through whole packs from range.",
    "summary": "The highest clear speed when it works, with uneven damage and the biggest mana bill. The fighter cannot use its attacks well yet.",
    "pros": [
     "Fastest clear",
@@ -549,7 +739,7 @@
     "necromancer_summoner_sme"
    ],
    "identity": "Army caster with skeletons and mages.",
-   "playStyle": "Lets an army of minions do the fighting.",
+   "playStyle": "Lets raised skeletons and mages do the fighting.",
    "summary": "Minions take the hits, so the hero rarely dies in Normal. Slow on bosses at clvl 25 to 35 and the army needs upkeep in every area.",
    "pros": [
     "Minions take the hits",
@@ -636,7 +826,7 @@
     "necromancer_leveling_normal30"
    ],
    "identity": "Ranged bone caster.",
-   "playStyle": "Fights from range with bone spells.",
+   "playStyle": "Throws bone spears and blows up corpses.",
    "summary": "Teeth and Bone Spear from range, magic damage and a cheap start. Corpse Explosion needs a corpse and aim, and there is no tank.",
    "pros": [
     "Works early with Teeth and Bone Spear",
@@ -703,7 +893,7 @@
     "necromancer_poison_nova_sme"
    ],
    "identity": "Poison caster, no aim needed.",
-   "playStyle": "Fights from range with a poison cloud around the hero.",
+   "playStyle": "Builds toward a spreading poison cloud around the hero.",
    "summary": "Flat 20 mana and strong on packs from clvl 36 to 40. Poison immunes hurt and life is thin (about 320 at clvl 30). Experimental.",
    "pros": [
     "No aim needed",
@@ -775,7 +965,7 @@
     "amazon_multishot_endgame90"
    ],
    "identity": "Exploding Arrow then Multishot archer.",
-   "playStyle": "Fights from range with a bow.",
+   "playStyle": "Shoots arrows from a distance.",
    "summary": "Strong from range with a merc. Arrows and quiver need upkeep and the Multishot endgame needs real gear. Second-pass rating, lower confidence.",
    "pros": [
     "Range",
@@ -990,7 +1180,7 @@
     "barbarian_frenzy_guide"
    ],
    "identity": "Tanky melee fighter with Frenzy.",
-   "playStyle": "Fights in melee and takes hits.",
+   "playStyle": "Charges in and swings fast, taking hits.",
    "summary": "No mana problem and plenty of life, but it needs gear and a merc. Second-pass rating, lower confidence.",
    "pros": [
     "Tanky",
@@ -1130,7 +1320,7 @@
     "druid_fire_guide"
    ],
    "identity": "Fissure, Firestorm and Molten Boulder.",
-   "playStyle": "Fights from range with fire and boulders.",
+   "playStyle": "Calls fire up from the ground and rolls boulders.",
    "summary": "Easy early with strong area damage and cheap points. Fire immunes and mana limit it. Second-pass rating, lower confidence.",
    "pros": [
     "Simple early",
@@ -1202,7 +1392,7 @@
     "druid_tornado_endgame90"
    ],
    "identity": "Endgame tornado caster.",
-   "playStyle": "Fights from range with tornadoes.",
+   "playStyle": "Spins tornadoes through packs from range.",
    "summary": "Random hits at a distance with strong sustained damage. Random aim and heavy mana use, endgame table only. Second-pass rating, lower confidence.",
    "pros": [
     "Ranged random hits",
@@ -1289,7 +1479,7 @@
    ],
    "defaultVariant": "sololeveling_paladin_start",
    "identity": "Every Paladin skill order of the SoloLeveling bot, kept as data.",
-   "playStyle": "Skill orders kept as data; no single style.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Four Paladin skill and stat orders taken from a public leveling bot: its opening, the hammer build and the smite build. Each is a plan from level 2. Unproven: nothing here replaces the standard Paladin plans.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1338,7 +1528,8 @@
      "note": "Unproven, not measured"
     }
    },
-   "thresholdsRef": "thresholds"
+   "thresholdsRef": "thresholds",
+   "group": "community"
   },
   {
    "id": "sololeveling_sorceress",
@@ -1386,7 +1577,7 @@
    ],
    "defaultVariant": "sololeveling_sorceress_start",
    "identity": "Every Sorceress skill order of the SoloLeveling bot, kept as data.",
-   "playStyle": "Skill orders kept as data; no single style.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Skill and stat orders taken from a public leveling bot: a lightning opening, its fire leveling plan and four endgame builds, each applied from level 2. Unproven: the lightning-line Chain Lightning build is left out because the fighter blocks it.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1435,7 +1626,8 @@
      "note": "Unproven, not measured"
     }
    },
-   "thresholdsRef": "thresholds"
+   "thresholdsRef": "thresholds",
+   "group": "community"
   },
   {
    "id": "sololeveling_necromancer",
@@ -1477,7 +1669,7 @@
    ],
    "defaultVariant": "sololeveling_necromancer_start",
    "identity": "Every Necromancer skill order of the SoloLeveling bot, kept as data.",
-   "playStyle": "Skill orders kept as data; no single style.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Skill and stat orders taken from a public leveling bot: a Teeth opening, a bone and curse leveling plan, a summoner, a bone final and a poison final. Unproven: a level 18 boss test did not separate any necromancer plan.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1526,7 +1718,8 @@
      "note": "Unproven, not measured"
     }
    },
-   "thresholdsRef": "thresholds"
+   "thresholdsRef": "thresholds",
+   "group": "community"
   },
   {
    "id": "sololeveling_amazon",
@@ -1562,7 +1755,7 @@
    ],
    "defaultVariant": "sololeveling_amazon_start",
    "identity": "Every Amazon skill order of the SoloLeveling bot, kept as data.",
-   "playStyle": "Skill orders kept as data; no single style.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Skill and stat orders taken from a public leveling bot: a fire arrow opening, a javelin leveling plan and two final builds, each applied from level 2. Unproven: most final-build skills are out of reach before level 30.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1611,7 +1804,8 @@
      "note": "Unproven, not measured"
     }
    },
-   "thresholdsRef": "thresholds"
+   "thresholdsRef": "thresholds",
+   "group": "community"
   },
   {
    "id": "sololeveling_assassin",
@@ -1641,7 +1835,7 @@
    ],
    "defaultVariant": "sololeveling_assassin_start",
    "identity": "Every Assassin skill order of the SoloLeveling bot, kept as data.",
-   "playStyle": "Skill orders kept as data; no single style.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Skill and stat orders taken from a public leveling bot: a fire blast opening, a leveling plan and the trap final build, each applied from level 2. Unproven: the sentry and shadow skills are out of reach before level 30.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1690,7 +1884,8 @@
      "note": "Unproven, not measured"
     }
    },
-   "thresholdsRef": "thresholds"
+   "thresholdsRef": "thresholds",
+   "group": "community"
   },
   {
    "id": "sololeveling_barbarian",
@@ -1732,7 +1927,7 @@
    ],
    "defaultVariant": "sololeveling_barbarian_start",
    "identity": "Every Barbarian skill order of the SoloLeveling bot, kept as data.",
-   "playStyle": "Skill orders kept as data; no single style.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Skill and stat orders taken from a public leveling bot: a melee opening, a war cry leveling plan and three final builds, each applied from level 2. Unproven: several of the final builds live on shouts, not melee.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1781,7 +1976,8 @@
      "note": "Unproven, not measured"
     }
    },
-   "thresholdsRef": "thresholds"
+   "thresholdsRef": "thresholds",
+   "group": "community"
   },
   {
    "id": "sololeveling_druid",
@@ -1829,7 +2025,7 @@
    ],
    "defaultVariant": "sololeveling_druid_start",
    "identity": "Every Druid skill order of the SoloLeveling bot, kept as data.",
-   "playStyle": "Skill orders kept as data; no single style.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
    "summary": "Skill and stat orders taken from a public leveling bot: a fire opening, a wind leveling plan and four final builds, each applied from level 2. Unproven: our fighter has no werewolf rotation, so the two shapeshift orders only buy the points.",
    "pros": [
     "Every skill order comes from a public bot",
@@ -1878,7 +2074,8 @@
      "note": "Unproven, not measured"
     }
    },
-   "thresholdsRef": "thresholds"
+   "thresholdsRef": "thresholds",
+   "group": "community"
   }
  ],
  "uncovered": [
