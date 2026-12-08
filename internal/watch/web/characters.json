@@ -138,7 +138,7 @@
     "plan": {
       "title": "Pick a plan",
       "short": "plan",
-      "intro": "A plan decides where the hero puts its skill points. A card says only how much of it we have tested."
+      "intro": "A plan is a ready-made order for spending the hero's skill points as it levels. The hero follows it by itself, so you never spend points by hand. Some plans re-spend their points once, at a set level, to change course."
     },
     "mode": {
       "title": "Softcore or hardcore",
@@ -156,9 +156,18 @@
   "gameFileMissing": "missing",
   "gameFileDamaged": "damaged",
   "gameAgain": "Check again",
-  "planNotMeasured": "Not measured on a played hero yet.",
-  "planOwn": "My own points",
-  "planOwnSub": "You spend the skill points by hand on the Skills page.",
+  "planSuggested": "Suggested",
+  "planSee": "You will see",
+  "planRuns": "Covers levels 1 to {to}",
+  "planRunsOn": "Covers levels 1 to {to}, then goes on to level {more}",
+  "planRespecOne": "Re-spends its points once, at level {at}",
+  "planRespecMany": "Re-spends its points at levels {at}",
+  "planUnmeasured": "No plan has been measured on a played hero yet. Each card says what its plan sets out to do.",
+  "planLoading": "Loading the plans...",
+  "planCommunity": "Community orders ({n})",
+  "planCommunityNote": "Skill orders from the SoloLeveling bot. Not tested by us. Pick one only if you know it.",
+  "planOwn": "No plan",
+  "planOwnSub": "Points wait until you spend them yourself on the Skills page. The hero stays weaker while they wait.",
   "planNone": "There are no plans for {class} yet. The hero starts with its points free to spend on the Skills page.",
   "planNoAnswer": "The plans for {class} could not be loaded. Go on without one and pick it on the Skills page, or go back and try again.",
   "planLabel": "Plan",

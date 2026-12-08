@@ -85,6 +85,20 @@
   .cs-opt-text { display: grid; gap: 2px; min-inline-size: 0; }
   .cs-opt-name { overflow-wrap: anywhere; }
   .cs-opt-sub { color: var(--d-text-2); font-size: var(--d-fs-1); overflow-wrap: anywhere; }
+  /* The plan step (card uisetupplan): a card says what the plan is, how it plays and what the hero shows at 12, 18 and 30. */
+  .cs-plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--d-sp-2); }
+  .cs-chip { display: inline-flex; align-items: center; padding: 2px var(--d-sp-2); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-2); font-size: var(--d-fs-1); color: var(--d-text-2); overflow-wrap: anywhere; }
+  .cs-chip-def { border-color: var(--d-accent); color: var(--d-text); font-weight: 600; }
+  .cs-chips { display: flex; flex-wrap: wrap; gap: var(--d-sp-1) var(--d-sp-2); }
+  .cs-see-h { font-size: var(--d-fs-1); font-weight: 600; color: var(--d-text-2); margin-block-start: var(--d-sp-1); }
+  .cs-see { margin: 0; padding-inline-start: 1.1em; display: grid; gap: 2px; font-size: var(--d-fs-1); color: var(--d-text-2); }
+  .cs-see li { overflow-wrap: anywhere; }
+  .cs-foot { margin: 0; font-size: var(--d-fs-1); color: var(--d-text-2); }
+  .cs-comm { border: var(--d-bw) dashed var(--d-line-strong); border-radius: var(--d-r-2); padding: 0 var(--d-sp-3) var(--d-sp-2); display: grid; gap: var(--d-sp-2); }
+  .cs-comm:not([open]) { padding-block-end: 0; }
+  .cs-comm-sum { display: flex; align-items: center; min-block-size: 44px; cursor: pointer; font-weight: 600; }
+  .cs-comm-sum:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+  .cs-comm > .cs-sub { margin: 0; }
   .cs-sum { display: grid; grid-template-columns: max-content 1fr; gap: var(--d-sp-1) var(--d-sp-3); margin: 0; }
   .cs-sum dt { color: var(--d-text-2); } .cs-sum dd { margin: 0; overflow-wrap: anywhere; }
   .cs-setup .cs-row { justify-content: space-between; }
