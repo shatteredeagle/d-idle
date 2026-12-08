@@ -237,14 +237,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- af97680d9 12-08 08:21 `Merge agent/fightmerc: Merge branch 'main' into fightmerc` (fightmerc)
 - a03f32a58 12-08 08:21 `Merge agent/sorcvit: Merge branch 'main' into sorcvit` (sorcvit)
 - 85e7d14c7 12-08 08:20 `Merge agent/labelfix: Merge branch 'main' into labelrows2` (labelfix)
+- 049262357 12-08 08:17 `Merge branch 'main' into fightmerc` (-)
 - fa10bef73 12-08 08:17 `Merge branch 'main' into sorcvit` (-)
 - 0a35b1048 12-08 08:17 `Merge branch 'main' into labelrows2` (-)
 - 86fd45e12 12-08 08:16 `Merge agent/upd014compat: Merge branch 'main' into upd014compat` (upd014compat)
 - 66333833e 12-08 08:14 `Merge branch 'main' into upd014compat` (-)
 - 1b3d5ac9f 12-08 08:14 `Merge agent/sorcbslow: Merge branch 'main' into sorcbslow` (sorcbslow)
 - a27a90b83 12-08 08:12 `Merge branch 'main' into sorcbslow` (-)
-- 4e4d091ea 12-08 08:02 `Merge agent/modeguard: modeguard: guard test for hardcore-flag reads outside the consequence allowlist (TASK-18301)` (modeguard)
-- cfeb9a2d3 12-08 02:32 `Merge agent/macsmoke: Merge branch 'main' into macsmoke` (macsmoke)
 <!-- statusgen:end -->
