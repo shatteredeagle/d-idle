@@ -80,9 +80,9 @@ necro.revive-after-death	Necromancer	36	0	0	Attack	left	39	e87114893d08
 necro.soak-3h-kit	Necromancer	14	0	0	Teeth	right	17	c06342fe63a6
 necro.tools-paladin-control	Paladin	60	150	30	Blessed Hammer	left	33	6c8ad8649a87
 necro.upkeep-pack	Necromancer	24	0	0	Attack	left	27	871d85a1c57c
-official.necromancer-andariel-t18-town	Necromancer	18	0	0	Corpse Explosion	right	21	a46cece60349
-official.paladin-andariel-t18-town	Paladin	18	0	0	Zeal	left	21	63eb90f13f59
-official.sorceress-andariel-t18-town	Sorceress	18	0	0	Fire Bolt	left	19	72ea75bae96b
+official.necromancer-andariel-t18-town	Necromancer	18	0	0	Corpse Explosion	right	21	aebfb7de00a2
+official.paladin-andariel-t18-town	Paladin	18	0	0	Zeal	left	21	93e60565cdef
+official.sorceress-andariel-t18-town	Sorceress	18	0	0	Fire Bolt	left	19	da6f3e76f54a
 points.amazon-bow-normal30-lands-at-30	Amazon	30	0	0	Exploding Arrow	right	33	a494880fcd9d
 points.amazon-javelin-normal30-lands-at-30	Amazon	30	0	0	Lightning Bolt	right	33	70b9a5277bff
 points.assassin-fireblast-normal30-lands-at-30	Assassin	30	0	0	Wake of Fire Sentry	right	33	4a4558ee0c03

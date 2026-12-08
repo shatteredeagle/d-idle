@@ -277,6 +277,9 @@ func (s Scenario) CheckProvenance() error {
 		if tag == SetupEquipped && !strings.Contains(s.Provenance, SetupEquipped) {
 			return fmt.Errorf("scenario %s (%s): the setup is SETUP-EQUIPPED (gear tier %s) but provenance does not say SETUP-EQUIPPED", s.ID, c, s.Pre.GearTier)
 		}
+		if tag == SetupGate && !strings.Contains(s.Provenance, SetupGate) {
+			return fmt.Errorf("scenario %s (%s): the setup is SETUP-GATE (gate profile %s) but provenance does not say SETUP-GATE", s.ID, c, s.Pre.GateProfile)
+		}
 		if s.Pre.FromSave != "" && tag != SetupEarned && !(tag == SetupEquipped && s.Pre.GearTier != "") {
 			return fmt.Errorf("scenario %s (%s): from_save but the setup is %s", s.ID, c, tag)
 		}

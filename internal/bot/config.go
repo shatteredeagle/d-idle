@@ -166,11 +166,19 @@ func ParseConfig(b []byte) (Config, error) {
 // Knobs whose key does not resolve to a Tuning field (a naming mismatch in some domain) are skipped and returned as
 // warnings, so one domain's typo never stops the bot; the knob stays at its default.
 func (c Config) BuildTuning() (t env.Tuning, warnings []string, err error) {
+	return c.buildTuning(nil)
+}
+
+// buildTuning applies, in order: defaults, profile, mode overlay (nil = none), explicit overrides (ADR 0035).
+func (c Config) buildTuning(overlay map[string]float64) (t env.Tuning, warnings []string, err error) {
 	t = env.DefaultTuning()
 	p, err := c.ResolveProfile()
 	if err != nil {
 		return t, nil, err
 	}
 	warnings = p.Apply(&t)
+	if err := ApplyOverrides(&t, overlay); err != nil {
+		return t, warnings, fmt.Errorf("mode overlay: %w", err)
+	}
 	return t, warnings, ApplyOverrides(&t, c.Tuning)
 }

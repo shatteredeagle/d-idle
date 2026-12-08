@@ -47,9 +47,28 @@ type LoadoutView struct {
 	Notes    []loadout.Note     `json:"notes,omitempty"`
 	Problem  string             `json:"problem,omitempty"` // the stored file could not be played; the hero plays its example
 	Survival string             `json:"survival"`          // the one plain line of what the hero always does to stay alive, whatever the list says
+	Merc     *LoadoutMerc       `json:"merc,omitempty"`    // the hired mercenary as the desk read it; nil: not read yet (card fightmerc)
+	Gear     *LoadoutGear       `json:"gear,omitempty"`    // weapon, armor and gear tier as the desk read them; nil: not read yet
 	Summary  []string           `json:"summary"`           // how the hero fights, in sentences (loadoutSummary; card uifighting)
 	Sealed   map[string]string  `json:"sealed,omitempty"`  // word -> its one-line meaning, for the tooltip of a sealed word
 	Lanes    []LoadoutLaneLabel `json:"lanes"`
+}
+
+// LoadoutMerc is the mercenary line of the Fighting summary. None says the hero has none hired; a field left empty (or Alive nil) is
+// not read and is left out of the sentence, never guessed.
+type LoadoutMerc struct {
+	None  bool   `json:"none,omitempty"`
+	Name  string `json:"name,omitempty"`
+	Type  string `json:"type,omitempty"`
+	Level int    `json:"level,omitempty"`
+	Alive *bool  `json:"alive,omitempty"`
+}
+
+// LoadoutGear is the gear line of the Fighting summary; empty fields are left out.
+type LoadoutGear struct {
+	Weapon string `json:"weapon,omitempty"`
+	Armor  string `json:"armor,omitempty"`
+	Tier   string `json:"tier,omitempty"`
 }
 
 // LoadoutRow is one slot as the tab shows it. State is usable, not-learned or unsupported; Sealed are the words of a
