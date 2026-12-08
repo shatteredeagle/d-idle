@@ -14,7 +14,7 @@ import (
 
 // policyDeny are the strings the audit (docs/research/ui-audit-2026-12-07.md finding 5) calls jargon: build words, file paths and
 // internal ids must not reach the Policy page.
-var policyDeny = []string{"partly wired", "not wired", "(U)", "docs/", ".md", "user decision", "pickit", "t1.", "risk dial", "today's rule", "Knobs", "knob", "tally)."}
+var policyDeny = []string{"partly wired", "not wired", "(U)", "docs/", ".md", "user decision", "pickit", "t1.", "risk dial", "today's rule", "Knobs", "knob", "tally", "Tally"}
 
 func policyFixture(t *testing.T, class string) *httptest.Server {
 	t.Helper()

@@ -200,7 +200,7 @@ func (p *PolicySheet) Set(rowID, optID string) (PolicyChange, bool, error) {
 		return PolicyChange{}, false, fmt.Errorf("%w %q of row %q", ErrPolicyOption, safeText(optID, 40), row.ID)
 	}
 	if lk, price, _ := p.locked(opt); lk && p.current(row) != opt.ID {
-		return PolicyChange{}, false, fmt.Errorf("%w: %q of row %q needs the unlock %q (%d tally)", ErrPolicyLocked, opt.ID, row.ID, opt.Unlock, price)
+		return PolicyChange{}, false, fmt.Errorf("%w: %q of row %q needs the unlock %q (%d points)", ErrPolicyLocked, opt.ID, row.ID, opt.Unlock, price)
 	}
 	return p.set(row, opt, true)
 }
@@ -973,12 +973,12 @@ var policyTmpl = template.Must(template.New("policy").Funcs(template.FuncMap{"sh
 <main class="ret" id="policy">
 <section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Plan and chores</h1>
 {{with .Plan}}<p class="plan"><strong>{{.Name}}</strong> <span class="d-hint">{{.Style}}</span></p><p class="d-hint">{{.Proof}}</p>{{end}}
-<div id="pband" data-href="{{.PlanHref}}"></div>
-<p class="planlinks"><a class="pbtn" href="{{.PlanHref}}">Open plan</a> <span class="d-hint">To change the plan, open it and pick another.</span></p>
+<p class="d-hint">To change the plan, open it and pick another.</p>
+<div class="planlinks"><div id="pband" data-href="{{.PlanHref}}"></div><a class="pbtn" href="{{.PlanHref}}">Open plan</a></div>
 </section>
 {{range .Rows}}<section class="d-card" data-row="{{.ID}}" aria-labelledby="row-{{.ID}}"><h2 id="row-{{.ID}}">{{.Label}} <span class="d-hint">{{.Help}}</span></h2>
 <div class="seg" role="group" aria-labelledby="row-{{.ID}}">{{$row := .ID}}{{range .Options}}{{if .Locked}}<button type="button" class="pbtn" disabled aria-disabled="true">{{.Label}}</button>{{else}}<button type="button" class="pbtn{{if .Current}} on{{end}}" data-act="policy" data-row="{{$row}}" data-option="{{.ID}}" aria-pressed="{{if .Current}}true{{else}}false{{end}}">{{.Label}}</button>{{end}}{{end}}</div>
-{{range .Options}}{{if .Current}}{{if .Says}}<p class="says">{{.Says}}</p>{{end}}{{if .Suboptimal}}{{if .Risk}}<p class="d-hint">{{.Risk}}</p>{{end}}{{end}}{{end}}{{if .Locked}}<p class="lock"><span class="d-hint">Locked: {{.Label}}. {{.Teaser}}{{if .Price}} Costs {{.Price}} tally.{{end}}{{if $.Tally}} You have {{$.Tally.Have}}{{if gt .Price $.Tally.Have}}, {{short .Price $.Tally.Have}} short{{end}}.{{end}}</span> <button type="button" class="pbtn" data-act="buy" data-unlock="{{.Unlock}}"{{if and $.Tally (gt .Price $.Tally.Have)}} disabled aria-disabled="true"{{end}}>Unlock{{if .Price}} ({{.Price}} tally){{end}}</button></p>{{end}}{{end}}
+{{range .Options}}{{if .Current}}{{if .Says}}<p class="says">{{.Says}}</p>{{end}}{{if .Suboptimal}}{{if .Risk}}<p class="d-hint">{{.Risk}}</p>{{end}}{{end}}{{end}}{{if .Locked}}<p class="lock"><span class="d-hint">Locked: {{.Label}}. {{.Teaser}}{{if .Price}} Costs {{.Price}} points.{{end}}{{if $.Tally}} You have {{$.Tally.Have}}{{if gt .Price $.Tally.Have}}, {{short .Price $.Tally.Have}} short{{end}}.{{end}}</span> <button type="button" class="pbtn" data-act="buy" data-unlock="{{.Unlock}}"{{if and $.Tally (gt .Price $.Tally.Have)}} disabled aria-disabled="true"{{end}}>Unlock{{if .Price}} ({{.Price}} points){{end}}</button></p>{{end}}{{end}}
 <div class="preview" data-preview="{{.ID}}" hidden></div>
 {{if .Effect}}<p class="effect">{{.Effect.Text}}</p>{{end}}
 </section>{{end}}
@@ -996,11 +996,12 @@ const policyCSS = `.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .pbtn.save{background:var(--accent,#4a7);color:var(--on-accent,#fff)}
 .says,.effect{margin:var(--d-sp-1,4px) 0}
 .lock{display:flex;align-items:center;gap:var(--d-sp-2,8px);flex-wrap:wrap}
-#policy .d-card{padding:var(--d-sp-2,8px) var(--d-sp-3,12px);margin-bottom:6px}
+#policy .d-card{padding:6px var(--d-sp-3,12px);margin-bottom:4px}
 #policy h1,#policy h2,#policy p{margin:0}
 #policy h2{font-size:1rem}
 #policy .plan{margin-top:4px}
-.planlinks{display:flex;align-items:center;gap:var(--d-sp-2,8px);flex-wrap:wrap;margin-top:var(--d-sp-2,8px)}
+.planlinks{display:flex;align-items:center;gap:var(--d-sp-2,8px);margin-top:var(--d-sp-1,4px)}
+.planlinks #pband{flex:1 1 auto;margin:0;min-width:0}
 .planlinks .pbtn,#pband .pb-open{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:0 0 auto}
 #pband{margin-top:var(--d-sp-2,8px)}
 .d-hint{font-weight:400}
@@ -1018,7 +1019,7 @@ func RenderPolicy(v PolicyView) []byte {
 // policyJS posts a change to the answer route (another port, like the return screen). All text via textContent.
 const policyJS = `(function(){'use strict';
 var msg=document.getElementById('msg');
-var pb=document.getElementById('pband');if(pb&&window.dPlanBand)window.dPlanBand.mount(pb,{every:0,heading:'h3'});
+var pb=document.getElementById('pband');if(pb&&window.dPlanBand)window.dPlanBand.mount(pb,{every:0,heading:'h3',compact:true});
 function say(t){msg.textContent=t||'';}
 function base(){return fetch('/api/config',{cache:'no-store'}).then(function(r){return r.json();}).then(function(c){
  if(c.answerBase)return c.answerBase;return location.protocol+'//'+location.hostname+':'+c.answerPort;});}

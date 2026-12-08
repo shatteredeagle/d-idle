@@ -89,7 +89,7 @@ const charterDone = (async () => {
   reply = { ok: false, code: 'charter-needed', charter: { price: 20, text: 'Above range.' } };
   btn(sheet, 'go').fire('click');
   await new Promise((r) => setImmediate(r));
-  assert.ok(/Charter: 20 tally/.test(text(sheet)), 'the charter price is shown inline');
+  assert.ok(/Charter: 20 points/.test(text(sheet)), 'the charter price is shown inline');
   out += '== menu-charter\n' + dump(sheet, 0);
   reply = { ok: true };
   btn(sheet, 'charter').fire('click');

@@ -72,7 +72,7 @@ func (h *Hub) Currency() *CurrencyView {
 		return v
 	}
 	if w.Mode == currency.EventsMode {
-		v.Text = "Marks and the bank need the d.idle overlay; the tally runs without it (see the tally strip)."
+		v.Text = "Marks and the bank need the d.idle overlay; points still count without it (see the points strip)."
 		v.Strip = v.Text
 		return v
 	}
@@ -107,7 +107,7 @@ func (h *Hub) Currency() *CurrencyView {
 		}
 	}
 	v.Strip = strings.Join(parts, " · ")
-	v.Text = "Marks the hero finds are banked in town as tally. Tally buys upgrades."
+	v.Text = "Marks the hero finds are banked in town as points. Points buy upgrades."
 	for _, u := range w.Reg.Upgrades {
 		lv := levels[u.ID]
 		r := SpendRow{ID: u.ID, Name: u.Name, Effect: u.Effect, Tier: u.Tier, Currency: u.Currency, Level: lv, MaxLevel: len(u.Costs)}
