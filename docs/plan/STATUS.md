@@ -233,6 +233,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5f7f902c5 12-07 19:36 `Merge agent/policycheck: Merge branch 'main' into policycheck` (policycheck)
+- 96b8a741c 12-07 19:35 `Merge branch 'main' into policycheck` (-)
 - 4ff9ac3ac 12-07 19:30 `Merge agent/verify15100: verify15100: card labels` (verify15100)
 - 01f44e98c 12-07 18:45 `Merge agent/uivault2: Merge branch 'main' into uivault2` (uivault2)
 - 198837c67 12-07 18:44 `Merge branch 'main' into uivault2` (-)
@@ -241,6 +243,4 @@
 - 08b601261 12-07 18:37 `Merge branch 'main' into setupwire` (-)
 - 950fd42a2 12-07 18:31 `Merge agent/setupapi: Merge branch 'main' into setupapi` (setupapi)
 - da73763ea 12-07 18:31 `Merge agent/retwait14800: Merge branch 'main' into retwait14800` (retwait14800)
-- c90823fe4 12-07 18:29 `Merge branch 'main' into setupapi` (-)
-- fd64cb7ea 12-07 18:29 `Merge branch 'main' into retwait14800` (-)
 <!-- statusgen:end -->
