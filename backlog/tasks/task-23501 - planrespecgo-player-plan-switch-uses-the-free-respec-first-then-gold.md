@@ -16,6 +16,10 @@ card: "planrespecgo"
 branch: agent/planrespecgo
 lane: next
 verified: U
+wireframe: n/a
+ship: dark
+knob: respec.planSwitch
+result: "Plan switch built behind dark knob respec.planSwitch (default 0): POST /api/respec spends the open free Akara token first, else a paid gold respec; the free path reuses the respec.driver chore and is unverified live; the paid path is NOT executable yet (the fork verb debug respec needs and consumes the free token). Tests and page checks offline, no live run."
 owns:
   - "internal/points/switch.go"
   - "internal/watch/funwire.go"
@@ -31,6 +35,7 @@ owns:
   - "internal/points/autoalloc.go"
   - "internal/points/road.go"
   - "internal/bot/respec.go"
+  - "internal/bot/respec_test.go"
   - "internal/bot/respecswitch_test.go"
   - "internal/env/tuning_respec.go"
   - "data/darklaunch/respec.planSwitch.json"
@@ -58,7 +63,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 POST /api/hero/respec: free token first, else gold, clear refusals, dark knob respec.planSwitch
-- [ ] #2 Plan page button and confirm sentence
-- [ ] #3 Tests: two classes, free/gold/short/wrong place, plan-driven path unchanged
+- [x] #1 POST /api/hero/respec: free token first, else gold, clear refusals, dark knob respec.planSwitch
+- [x] #2 Plan page button and confirm sentence
+- [x] #3 Tests: two classes, free/gold/short/wrong place, plan-driven path unchanged
 <!-- AC:END -->

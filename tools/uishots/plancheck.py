@@ -32,13 +32,15 @@ JS = """()=>{
   rows:q('.pr-row[data-kind=row]',main).length,marked:q('.pr-row[data-next="1"]',main).length,
   switches:q('[role=switch]',main).length,plus:q('.pa-plus',main).filter(vis).length,
   held:(q('#held')[0]&&!q('#held')[0].hidden)?q('#t-held')[0].textContent:'',
+  why:((main.querySelector('.pl-why')||{}).textContent)||'',open:q('.pl-item[data-group=vetted] .pl-choose',main).filter(e=>!e.disabled).length,
   plans:q('.pl-item[data-group=vetted]',main).length,choose:q('.pl-item[data-group=vetted] .pl-choose',main).filter(vis).length,
   comFolded:!!com&&!com.open,comN:q('.pl-item[data-group=community]',main).length,
   preselected:q('.pl-item[data-current="1"]',main).length,
   small,text:txt,q:(txt.match(/\\?/g)||[]).length,hscroll:document.documentElement.scrollWidth>innerWidth+1}}"""
 JARGON = re.compile(r"backend|knob|tuning|locked to|not built|fixture|autopilot|variant|table id|[a-z]+[-_][a-z]+\d{2}|endgame\d|\bstars?\b|\bpros\b|\bcons\b|\bnull\b|undefined|\btally\b", re.I)
 WORDS = {"On plan", "Held point", "Paused", "Blocked", "Off plan"}
-PAGES = [("none", "watch/points?theme=dark"), ("plan", "watch/points?theme=dark&plan=1"), ("paused", "watch/points?theme=dark&plan=paused")]
+PAGES = [("none", "watch/points?theme=dark"), ("plan", "watch/points?theme=dark&plan=1"), ("paused", "watch/points?theme=dark&plan=paused"),
+         ("switch", "watch/points?theme=dark&plan=switch"), ("switchgold", "watch/points?theme=dark&plan=switchgold")]
 bad = []
 uiwait.wait_ready(base)
 with sync_playwright() as p:
@@ -72,10 +74,30 @@ with sync_playwright() as p:
                 if not r["meter"]: e.append("no level meter")
                 if not r["next"]: e.append("band has no next point")
                 if r["preselected"] != 1: e.append("the current plan is not marked")
-            if name == "plan":
+            if name == "plan" or name == "switch" or name == "switchgold":
                 if r["word"] != "On plan": e.append("Auto-spend on should read On plan, got " + str(r["word"]))
                 if r["plus"]: e.append("plus buttons while Auto-spend is on")
                 if r["held"] == "Waiting on you" or re.search(r"waiting for you", r["text"], re.I): e.append("waiting wording while Auto-spend is on")
+            # the player's plan switch (card planrespecgo): closed with its reason, or open and the confirm sheet says what is spent
+            if name in ("plan", "paused"):
+                if r["open"]: e.append(f"{r['open']} Choose buttons open while a plan is locked and no respec is possible")
+                if name == "plan" and "not available yet" not in r["why"]: e.append("no reason why Choose is closed: " + r["why"])
+            if name in ("switch", "switchgold"):
+                if r["open"] != r["plans"] - 1: e.append(f"{r['open']} open Choose buttons for {r['plans']} plans")
+                if r["why"]: e.append("a reason is shown although the switch is open: " + r["why"])
+                want = "This spends your free respec at Akara." if name == "switch" else "This costs 2400 gold from your stash."
+                btn = pg.query_selector(".pl-item[data-group=vetted]:not([data-current]) .pl-choose:not([disabled])")
+                if btn:
+                    btn.click()
+                    try:
+                        pg.wait_for_selector("[role=dialog]:visible", timeout=8000)
+                        txt = pg.inner_text("[role=dialog]:visible")
+                        if want not in txt: e.append("confirm sheet lacks '" + want + "': " + txt[:200])
+                        if "Switch plan" not in txt: e.append("confirm sheet has no Switch plan button")
+                        if name == "switch" and "gold" in txt: e.append("free switch sheet mentions gold")
+                        if out: pg.screenshot(path=f"{out}/plan-{name}-sheet-{w}.png")
+                    except Exception as ex:
+                        e.append("no confirm sheet: " + str(ex)[:80])
             if name == "paused":
                 if r["word"] != "Paused": e.append("Auto-spend off should read Paused, got " + str(r["word"]))
                 if r["held"] != "Waiting on you": e.append("no Waiting on you while Auto-spend is off")

@@ -91,7 +91,7 @@ func (d *Desk) switchState(p *d2.Player, s Settings) SwitchView {
 	v.Price = RespecPrice(rp, p.Level, s.Respecs)
 	switch {
 	case !h.GoldReady:
-		return no("Your free respec is used. The paid respec is not available yet (the game has no verb for it), so nothing was spent.")
+		return no("Your free respec is used. The paid respec is not available yet, so nothing was spent.")
 	case p.StashGold < v.Price:
 		return no(fmt.Sprintf("Your free respec is used. A paid respec costs %d gold and your stash has %d gold (%d short).", v.Price, p.StashGold, v.Price-p.StashGold))
 	}
