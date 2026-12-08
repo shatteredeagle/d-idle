@@ -257,6 +257,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cde0f90f2 12-08 16:44 `Merge agent/soloplaygates2: soloplaygates2: SoloPlay class files, attack overrides, boss scripts addendum` (soloplaygates2)
 - ab7c9b7b4 12-08 16:44 `Merge agent/slgatesadd: slgatesadd: card assignee` (slgatesadd)
 - 9e8e7a2e1 12-08 16:05 `Merge agent/dlreview: Merge branch 'main' into dlreview` (dlreview)
 - 1d3f21f1d 12-08 16:05 `Merge agent/attnlive: Merge branch 'main' into attnlive` (attnlive)
@@ -266,5 +267,4 @@
 - a8098ebf6 12-08 15:46 `Merge branch 'main' into planrespecgo` (-)
 - d334acc38 12-08 15:39 `Merge agent/attnfix: Merge branch 'main' into attnfix` (attnfix)
 - 0b10d75b2 12-08 15:39 `Merge agent/dangerelem: Merge branch 'main' into dangerelem` (dangerelem)
-- eaa899076 12-08 15:35 `Merge branch 'main' into attnfix` (-)
 <!-- statusgen:end -->
