@@ -64,6 +64,8 @@ type View struct {
 	// BeltTrigger (knob town.beltTrigger, treatment): the potion-count rows (road kit, kit floor tiers) give way to one
 	// rule: an empty healing belt is refused only for a hero that could buy a potion (env.BeltTriggerReady).
 	BeltTrigger bool
+	// NoRoadFloors: the level and max life floors of the road rows are not asked (the kit still is). Treatment knob route.roadFloorsOff.
+	NoRoadFloors bool
 
 	IsTown func(area int) bool // nil: no area is town
 	MLvl   func(area int) int  // monster level of an area; nil: the poverty row is skipped
@@ -135,6 +137,9 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 	}
 	for _, rd := range r.Roads {
 		if !r.has(rd.Areas, area) {
+			continue
+		}
+		if v.NoRoadFloors {
 			continue
 		}
 		if min := rd.MinLevel[v.Archetype]; min > 0 && v.Level < min {

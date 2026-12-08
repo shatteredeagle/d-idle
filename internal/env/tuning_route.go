@@ -33,6 +33,7 @@ type RouteTuning struct {
 	FreshMinXP             int // experience a cycle must gain to count as progress and reset the no-gain count
 	FreshBlockedSec        int // seconds between restart probes once FreshMaxNoGain was reached (the blocked state waits in town)
 	KitRelaxMin            int // game minutes the road may stay closed on healing potions alone before its floor forgives one more potion; 0 = off
+	RoadFloorsOff          int // 1: the level and max life floors of every admission road are not asked (the kit still is); 0 = floors on (default)
 	EarlyRoute             int // 1: the early road (Underground Passage level 1 and the Dark Wood, plandata/earlyroutes.json) is closed below its class level or short of its kit; 0 = off
 }
 
@@ -101,5 +102,7 @@ func routeKnobs() []Knob {
 			Desc: "When the Monastery road and the Forgotten Tower stay closed on healing potions alone (the hero holds fewer than the kit floor) for this many game minutes, the road guards forgive one more potion until the hero holds the full floor again (log: route guard: kit self-heal). The boss gate stays strict. Live 2026-12-06: fresh Paladins at clvl 19-20 with 2700 gold looped 114-122 times between town and the field on 'healing potions < 5'. U: judgment, one long farm loop. 0 = off."},
 		{Key: "route.earlyRoute", Label: "Early road guard", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 (default): the Underground Passage level 1 and the Dark Wood, the only way to the Tree of Inifuss, stay closed to a hero under the class level in plandata/earlyroutes.json (melee 7, caster 8, U) or short of 2 healing potions and a town portal source; the board says 'level N needed' and the hero levels in the first fields instead. The owner's try anyway opens it. 0: no guard (a clvl 4 Paladin with no potions died there, Questy bed 2026-11-25)."},
+		{Key: "route.roadFloorsOff", Label: "Road floors off (treatment)", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "0 (default): every road row of plandata/admission.json (Underground Passage, the Act 2 dungeons) keeps its level and max life floor. 1: those two floors are not asked on any road, the kit (potions, portal) still is. A paired-run treatment (gates synthesis 2026-12-08 items 1 and 5: neither SoloLeveling nor Kolbot-SoloPlay has a level or life gate on these roads; ours caused the 1412-refusal stall of sorc-b 2722). Pair it with route.towerMinLevel 1, route.towerMinLevelMerc 1, route.towerMinLife 0, route.towerMinLevelNoLife 1 to lift the Forgotten Tower floors and keep its kit. Never part of a gate or soak without the control row."},
 	}
 }

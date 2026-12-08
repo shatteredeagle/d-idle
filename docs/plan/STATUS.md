@@ -249,14 +249,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e6e615187 12-08 12:21 `Merge agent/gatefloors: gatefloors: card owns tiers.json` (gatefloors)
+- 807d48d8b 12-08 12:07 `gatefloors: merge origin/main, tiers rows for the nofloor scenarios` (-)
 - c1e87d19b 12-08 11:56 `Merge agent/chickenprior: Merge branch 'main' into chickenprior` (chickenprior)
 - 8cd9da196 12-08 11:54 `Merge branch 'main' into chickenprior` (-)
+- 2fec938d1 12-08 11:41 `Merge branch 'main' into gatefloors` (-)
 - 0caed0e28 12-08 11:41 `Merge agent/gateconf: gateconf: leakcheck wording` (gateconf)
 - 9e506f496 12-08 11:30 `Merge agent/gatesyn: Merge branch 'main' into gatesyn` (gatesyn)
 - 734d343fd 12-08 11:29 `Merge branch 'main' into gatesyn` (-)
 - 23f10b744 12-08 11:27 `Merge branch 'main' into gatesyn` (gatesyn)
 - eae6ba9eb 12-08 11:26 `Merge agent/sorcseeds: Merge branch 'main' into sorcseeds` (sorcseeds)
-- 6001f3981 12-08 11:25 `Merge branch 'main' into sorcseeds` (-)
-- 645cf89fb 12-08 11:24 `Merge agent/slgates: Merge branch 'main' into slgates` (slgates)
-- caaeb5ba5 12-08 11:23 `Merge branch 'main' into slgates` (-)
 <!-- statusgen:end -->

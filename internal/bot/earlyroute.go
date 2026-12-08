@@ -95,6 +95,9 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 	}
 	in := r.resInput(s)
 	for _, rt := range rts {
+		if r.e.Tune.Route.RoadFloorsOff != 0 {
+			break
+		}
 		if min := rt.MinLevel[family]; min > 0 && s.Player.Level < min {
 			return fmt.Sprintf("level %d needed for the %s road (clvl %d)", min, rt.Name, s.Player.Level), false
 		}
