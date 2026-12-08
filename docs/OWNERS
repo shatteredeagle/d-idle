@@ -157,6 +157,7 @@ cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
+cmd/d2bot/resource_test.go  credit-runner  gatekn2
 cmd/d2bot/resource_test.go  credit-runner  packbuffer
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  planrespecgo
@@ -296,6 +297,7 @@ docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  dangerscore
+docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  planrespecgo
 docs/knobs.md  credit-runner  planrespecgold
 docs/knobs.md  credit-runner  respecdriver
@@ -440,6 +442,8 @@ internal/bot/config.go  credit-runner  modevars
 internal/bot/config.go  credit-runner  modewire
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/contracts.go  credit-runner  packbuffer
+internal/bot/death.go  credit-runner  gatekn2
+internal/bot/denshuttle_test.go  credit-runner  gatekn2
 internal/bot/engaged.go  live-agent  engagefix
 internal/bot/engaged_test.go  live-agent  engagefix
 internal/bot/failcause.go  credit-runner  navbot
@@ -450,11 +454,13 @@ internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
+internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  packbuffer
@@ -631,11 +637,13 @@ internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_nav.go  credit-runner  navexec
 internal/env/tuning_resource.go  credit-runner  beltrefill
+internal/env/tuning_resource.go  credit-runner  gatekn2
 internal/env/tuning_resource.go  credit-runner  packbuffer
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  planrespecgo
 internal/env/tuning_respec.go  credit-runner  planrespecgold
 internal/env/tuning_respec.go  credit-runner  respecdriver
+internal/env/tuning_route.go  credit-runner  gatekn2
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/evasive.go  credit-runner  wiredeliv
@@ -701,6 +709,8 @@ internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
 internal/reach  credit-runner  reachtest
 internal/resource  credit-runner  stage2
+internal/resource/gear.go  credit-runner  gatekn2
+internal/resource/gear_test.go  credit-runner  gatekn2
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
 internal/resource/manaheavy_test.go  credit-runner  sorcenergy2
@@ -709,6 +719,7 @@ internal/resource/policy_test.go  credit-runner  packbuffer
 internal/resource/town.go  credit-runner  beltrefill
 internal/resource/town.go  credit-runner  packbuffer
 internal/resource/tuning.go  credit-runner  beltrefill
+internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/tuning.go  credit-runner  packbuffer
 internal/resource/types.go  credit-runner  beltrefill
 internal/resource/types.go  credit-runner  packbuffer
