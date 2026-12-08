@@ -249,6 +249,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eae6ba9eb 12-08 11:26 `Merge agent/sorcseeds: Merge branch 'main' into sorcseeds` (sorcseeds)
+- 6001f3981 12-08 11:25 `Merge branch 'main' into sorcseeds` (-)
 - 645cf89fb 12-08 11:24 `Merge agent/slgates: Merge branch 'main' into slgates` (slgates)
 - caaeb5ba5 12-08 11:23 `Merge branch 'main' into slgates` (-)
 - 0f79fb4d9 12-08 11:20 `Merge agent/gatesA: Merge branch 'main' into gatesA` (gatesA)
@@ -257,6 +259,4 @@
 - 2e01b066b 12-08 11:20 `Merge agent/soloplaygates: Merge branch 'main' into soloplaygates` (soloplaygates)
 - 1048936f4 12-08 11:20 `Merge agent/gatesC: Merge branch 'main' into gatesC` (gatesC)
 - 6d4974e52 12-08 11:15 `Merge branch 'main' into gatesA` (-)
-- 69a39e50a 12-08 11:15 `Merge branch 'main' into gatesd` (-)
-- ac1dcb714 12-08 11:15 `Merge branch 'main' into gatesb` (-)
 <!-- statusgen:end -->
