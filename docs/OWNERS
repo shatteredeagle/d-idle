@@ -134,12 +134,10 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  packbuffer
-backlog/tasks/task-18300 - fightmerc-the-Fighting-summary-shows-the-hired-mercenary-and-the-gear-line.md  live-agent  fightdesk
 backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md  credit-runner  gateprof
 backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md  credit-runner  vfromgate
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
 backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md  credit-runner  gateprof
-backlog/tasks/task-19200 - fightdesk-wire-the-real-desk-to-the-Fighting-merc-and-gear-lines.md  live-agent  fightdesk
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
@@ -149,12 +147,6 @@ cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
-cmd/d2bot/d2dbackend.go  live-agent  fightdesk
-cmd/d2bot/live.go  live-agent  fightdesk
-cmd/d2bot/loadoutgear.go  live-agent  fightdesk
-cmd/d2bot/loadoutgear_test.go  live-agent  fightdesk
-cmd/d2bot/loadoutwire.go  live-agent  fightdesk
-cmd/d2bot/loadoutwire_test.go  live-agent  fightdesk
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  packbuffer
@@ -675,9 +667,6 @@ internal/watch/currency.go  credit-runner  marks
 internal/watch/currency_test.go  credit-runner  marks
 internal/watch/funwire.go  credit-runner  marks
 internal/watch/funwire_test.go  credit-runner  marks
-internal/watch/loadoutapi.go  live-agent  fightdesk
-internal/watch/loadoutsummary.go  live-agent  fightdesk
-internal/watch/loadoutsummary_test.go  live-agent  fightdesk
 internal/watch/policyplancard_test.go  credit-runner  marks
 internal/watch/policysheet.go  credit-runner  marks
 internal/watch/returnscreen.go  credit-runner  marks
@@ -760,7 +749,5 @@ tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
 tools/tester-pack.sh  credit-runner  testerpack
-tools/uishots/fightcheck.py  live-agent  fightdesk
-tools/uishots/fixtures_loadout.go  live-agent  fightdesk
 tools/uishots/serve.go  credit-runner  marks
 # END GENERATED OWNERS

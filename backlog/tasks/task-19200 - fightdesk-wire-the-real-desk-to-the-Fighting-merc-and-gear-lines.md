@@ -1,10 +1,11 @@
 ---
 id: TASK-19200
 title: 'fightdesk: the real desk fills the Fighting merc and gear lines'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-08T12:00:00Z'
+updated_date: '2026-12-08T14:10:00Z'
 labels:
   - watch
   - feature
