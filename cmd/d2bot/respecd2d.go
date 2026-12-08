@@ -41,7 +41,10 @@ type akaraD2D struct {
 	Snap     func() (*d2.Snapshot, error)
 	Progress func(ctx context.Context) (*d2.PlayerProgress, error)
 	Verb     d2dctl.Respecer // nil: no verb
-	Desk     *points.Desk    // Spend runs its allocator; nil: nothing to spend with
+	// Payer and GoldVerb are the paid respec (both nil unless the fork lists vault.paygold and hero.respecgold).
+	Payer    d2dctl.GoldPayer
+	GoldVerb d2dctl.GoldRespecer
+	Desk     *points.Desk // Spend runs its allocator; nil: nothing to spend with
 	RebindFn func(ctx context.Context) error
 	Now      func() time.Time
 	Sleep    func(time.Duration)
@@ -207,6 +210,29 @@ func (a *akaraD2D) ReadBack(ctx context.Context) (bot.RespecReadback, error) {
 	return rb, nil
 }
 
+// PayGold takes the price of a paid respec out of the stash, once per order id (idempotent in the fork).
+func (a *akaraD2D) PayGold(ctx context.Context, amount int, order string) error {
+	if a.Payer == nil {
+		return bot.ErrRespecGoldNotWired
+	}
+	_, err := a.Payer.PayGold(ctx, amount, order)
+	return err
+}
+
+// GoldReset runs `debug respecgold <order>` (no free token) and reads back from its reply. Token is unknown: the free token is
+// not part of a paid respec.
+func (a *akaraD2D) GoldReset(ctx context.Context, order string) (bot.RespecReadback, error) {
+	if a.GoldVerb == nil {
+		return bot.RespecReadback{}, bot.ErrRespecGoldNotWired
+	}
+	a.notePre(ctx)
+	res, err := a.GoldVerb.RespecGold(ctx, order)
+	if err != nil {
+		return bot.RespecReadback{}, err
+	}
+	return bot.RespecReadback{SkillsZero: res.After.SkillLevels == 0, SkillPts: res.After.SkillPts, StatPts: res.After.StatPts, Token: d2.TokenUnknown}, nil
+}
+
 // ResetByVerb runs `debug respec <scope>` and reads back from the reply (before and after of the fork, not a second probe).
 func (a *akaraD2D) ResetByVerb(ctx context.Context, scope string) (bot.RespecReadback, error) {
 	if a.Verb == nil {
@@ -285,6 +311,14 @@ func wireRespecD2D(r *bot.Runner, d *points.Desk, e *env.Env, c *d2dctl.Client, 
 		ak.Verb = &d2dctl.RespecVerb{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:respec", Instance: os.Getenv("D2BOT_INSTANCE"),
 			Character: hero(), Reason: "free Akara respec through the fork verb (card respecdriver)", Measured: measuredRun}
 	}
+	goldReady := false
+	if caps, err := c.Caps(context.Background()); err == nil && goldRespecReady(caps) {
+		goldReady = true
+		inst, who := os.Getenv("D2BOT_INSTANCE"), hero()
+		ak.Payer = &d2dctl.Pay{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:respec", Instance: inst, Character: who,
+			Measured: measuredRun, ReasonPrefix: d2dctl.ReasonRespecGold}
+		ak.GoldVerb = &d2dctl.RespecGoldVerb{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:respec", Instance: inst, Character: who, Measured: measuredRun}
+	}
 	token := respecTokenFunc(func() (*d2.PlayerProgress, error) { return prog(context.Background()) }, nil)
 	load := func(n string) (*leveler.Build, error) { return leveler.LoadBuild(n, "") }
 	deps := buildRespecDepsFor(d.Store(), load, token, ak, planSwitchOn(e), respecDriverOn(e))
@@ -292,9 +326,12 @@ func wireRespecD2D(r *bot.Runner, d *points.Desk, e *env.Env, c *d2dctl.Client, 
 		return
 	}
 	if planSwitchOn(e) { // the page's plan switch: the desk decides, this chore runs the order
-		d.SetSwitch(planSwitchHooks(token, measuredRun))
+		d.SetSwitch(planSwitchHooks(token, measuredRun, goldReady))
 	}
 	deps.Verb = ak
+	if goldReady {
+		deps.PayGold, deps.GoldReset = ak.PayGold, ak.GoldReset
+	}
 	deps.PreferVerb = os.Getenv("D2BOT_RESPEC_VERB") == "1" && ak.Verb != nil
 	deps.Expected = func(s *d2.Snapshot, scope string) (int, int, bool) { return ak.expected(s, scope) }
 	r.SetRespec(deps)
