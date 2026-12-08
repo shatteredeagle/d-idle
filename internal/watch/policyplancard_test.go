@@ -48,7 +48,7 @@ func TestPolicyPlanCardWords(t *testing.T) {
 			}
 		}
 		text := regexp.MustCompile(`<[^>]+>`).ReplaceAllString(page, " ")
-		locks := regexp.MustCompile(`Costs (\d+) points\. You have 42(, \d+ short)?\.`).FindAllStringSubmatch(text, -1)
+		locks := regexp.MustCompile(`Costs (\d+) Marks\. You have 42(, \d+ short)?\.`).FindAllStringSubmatch(text, -1)
 		n := 0
 		for _, o := range v.Rows {
 			for _, op := range o.Options {
@@ -61,7 +61,7 @@ func TestPolicyPlanCardWords(t *testing.T) {
 			t.Errorf("%s: %d locked options but %d price-and-balance lines: %s", class, n, len(locks), text)
 		}
 		// 40 is affordable (buy tap on), 120 is 78 short (buy tap off)
-		if !strings.Contains(text, "Costs 120 points. You have 42, 78 short.") || strings.Contains(text, "Costs 40 points. You have 42, ") {
+		if !strings.Contains(text, "Costs 120 Marks. You have 42, 78 short.") || strings.Contains(text, "Costs 40 Marks. You have 42, ") {
 			t.Errorf("%s: shortfall words wrong: %s", class, text)
 		}
 		if strings.Count(page, `data-act="buy"`) != n || strings.Count(page, `data-act="buy" data-unlock="repair_hour" disabled`) != 1 || strings.Contains(page, `data-unlock="repair_break" disabled`) {

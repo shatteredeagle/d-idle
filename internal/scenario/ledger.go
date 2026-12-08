@@ -100,6 +100,8 @@ func SetupTag(tags []string) string {
 		return SetupImpossible
 	case has[SetupCheated]:
 		return SetupCheated
+	case has[SetupGate]:
+		return SetupGate
 	case has[SetupEquipped]:
 		return SetupEquipped
 	case has[SetupEarned]:
@@ -149,6 +151,9 @@ func NewLedgerRecord(r Result, c LedgerCtx) (LedgerRecord, error) {
 	if rec.Setup == SetupEquipped && r.State != nil && r.State.Source != "none" && r.State.WritesAfterStart > 0 {
 		rec.Setup = SetupCheated // a write after the start ends the claim: gear before runstart, nothing after
 	}
+	if rec.Setup == SetupGate && r.State != nil && r.State.Source != "none" && r.State.WritesAfterStart > 0 {
+		rec.Setup = SetupCheated // same rule as the kit: the profile before runstart, nothing after
+	}
 	rec.RunLabel, _ = RunLabelOf(r)
 	rec.Run = fmt.Sprintf("%s/%s", c.Job, r.Key())
 	return rec, rec.Validate()
@@ -172,6 +177,16 @@ func (l LedgerRecord) Validate() error {
 	}
 	if l.Setup == SetupEarned && l.WritesN != nil && *l.WritesN > 0 {
 		return fmt.Errorf("ledger line refused: EARNED with %d writes after the start (a written hero is CHEATED)", *l.WritesN)
+	}
+	if l.Setup == SetupGate {
+		switch {
+		case l.Verdict != Blocked && (l.WritesN == nil || *l.WritesN != 0):
+			return fmt.Errorf("ledger line refused: SETUP-GATE needs writes_after_start recorded and 0 (the profile before the start, nothing after)")
+		case l.Verdict != Blocked && (l.WornStartOK == nil || !*l.WornStartOK):
+			return fmt.Errorf("ledger line refused: SETUP-GATE needs the worn set read at the run start to match the tier table (worn_start_ok)")
+		case GearTierOf(l.SetupTags) == "" || GateProfileOf(l.SetupTags) == "":
+			return fmt.Errorf("ledger line refused: SETUP-GATE needs a %s and a %s tag", GearTierTagPrefix+"<class>/T<n>", GateProfileTagPrefix+"<name>")
+		}
 	}
 	if l.Setup == SetupEquipped {
 		switch {

@@ -118,6 +118,10 @@ type Pre struct {
 	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
 	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
 	GearTier string `json:"gear_tier,omitempty"`
+	// GateProfile declares the row as a fixed gate-state profile (owner decision 2026-12-08, docs/process/run-labels.md section 6):
+	// the gear tier PLUS level, purse, merc, quest words, waypoints and belt, all written before the start and identical every
+	// run. Needs gear_tier; any other pre field leaves the row CHEATED. The setup tag is SETUP-GATE (label "Verified from gate").
+	GateProfile string `json:"gate_profile,omitempty"`
 	// KitExtra is given into the pack after the tier's own kit (the tier clears the pack first, so items in Items or Pack
 	// would be wiped; card arenagates: the gate's six healing potions). Needs GearTier; ledgered as part of the tier.
 	KitExtra []Item `json:"kit_extra,omitempty"`
@@ -613,6 +617,14 @@ func (s Scenario) Validate() error {
 		return fmt.Errorf("%s: pre.hero_profile is missing (say %s or %s; tools/provingground/migrate_hero_profile.py)", at, HeroBanked, HeroPlayed)
 	default:
 		return fmt.Errorf("%s: pre.hero_profile %q (want %s or %s)", at, s.Pre.HeroProfile, HeroPlayed, HeroBanked)
+	}
+	if s.Pre.GateProfile != "" {
+		if s.Pre.GearTier == "" {
+			return fmt.Errorf("%s: pre.gate_profile needs pre.gear_tier (the gate state is the tier plus the declared profile fields)", at)
+		}
+		if !s.Pre.gateFieldsOnly() {
+			return fmt.Errorf("%s: pre.gate_profile allows only level, gold, merc, quests, waypoints, belt, board, full_life and kit_extra besides the gear tier (any other write is CHEATED)", at)
+		}
 	}
 	if s.Pre.HeroProfile == HeroPlayed && s.rawPoints() {
 		return fmt.Errorf("%s: pre.hero_profile played with raw pre.stats of the level or the points (the stats declare the points; use banked or drop them)", at)

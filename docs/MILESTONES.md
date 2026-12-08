@@ -34,12 +34,13 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 502 | 140 | 8 | 2 | 241 | 0 | 111 | 28% | 2026-12-08 | 232 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 509 | 140 | 8 | 2 | 244 | 0 | 115 | 28% | 2026-12-08 | 234 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| m-14 Proving Ground and lab | 121 | 111 | 2 | 0 | 4 | 0 | 2 | 92% | 2026-12-08 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
+| m-18 Upstream PRs (decomp) | 101 | 99 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-12-08 | 2 | TASK-18902 ignorelist, TASK-45 upstream-next |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-24 Research and reviews | 68 | 62 | 0 | 0 | 4 | 0 | 1 | 91% | 2026-12-07 | 5 | TASK-1512 didlestatus |
 | m-8 Fork and upstream sync | 17 | 16 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-06 | 0 | - |
 | m-10 Backlog and merge tooling | 31 | 26 | 0 | 0 | 5 | 0 | 0 | 84% | 2026-12-06 | 0 | - |
-| m-14 Proving Ground and lab | 119 | 111 | 2 | 0 | 4 | 0 | 0 | 93% | 2026-12-05 | 8 | TASK-1632 sweepnight, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 63 | 49 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-05 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 116 | 107 | 1 | 0 | 4 | 0 | 3 | 92% | 2026-12-05 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
 | m-19 Watch screen and UI | 120 | 119 | 0 | 0 | 1 | 0 | 0 | 99% | 2026-12-05 | 0 | - |
@@ -55,7 +56,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-4 Find the fun | 91 | 76 | 0 | 0 | 0 | 0 | 7 | 84% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
 | m-5 Vault tabs | 33 | 31 | 0 | 0 | 1 | 0 | 1 | 94% | 2026-11-30 | 1 | TASK-1333 fam-vaulttabs |
 | m-20 Loot and vault (legacy) | 59 | 57 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-11-30 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
-| m-18 Upstream PRs (decomp) | 100 | 99 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-11-27 | 2 | TASK-45 upstream-next |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |

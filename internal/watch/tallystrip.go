@@ -88,7 +88,7 @@ func (s *TallyStrip) dropView() {
 
 // TallyOffText is the strip when no ledger is attached: the human setting (the ladder and the watch screen) is off.
 // The overlay is not a reason; tally runs on vanilla d2d and game.exe too.
-const TallyOffText = "Tally is off: it runs when the ladder and the watch screen are on (-ladder -watch)."
+const TallyOffText = "Marks are off: it runs when the ladder and the watch screen are on (-ladder -watch)."
 
 // NewTallyStrip checks the parts.
 func NewTallyStrip(h *Hub, w *currency.Wallet, t *currency.Tally, isTown func(string) bool) (*TallyStrip, error) {
@@ -222,7 +222,7 @@ func (s *TallyStrip) build() *TallyView {
 	all, err := s.Tally.SummaryFor(currency.Window{})
 	if err != nil {
 		v.Error = "The ledger failed its check, so tally is hidden: " + err.Error()
-		v.Strip = "Tally -"
+		v.Strip = "Marks -"
 		return v
 	}
 	v.Balance, v.Sealed = all.Balance, all.Sealed
@@ -253,7 +253,7 @@ func (s *TallyStrip) build() *TallyView {
 	if len(v.Next) > 3 {
 		v.Next = v.Next[:3]
 	}
-	v.Strip = fmt.Sprintf("Tally %d", v.Balance)
+	v.Strip = fmt.Sprintf("Marks %d", v.Balance)
 	if v.Expedition != nil {
 		v.Strip += fmt.Sprintf(" (%+d this trip)", v.Expedition.Net)
 	} else if v.Last != nil {

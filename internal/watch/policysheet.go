@@ -200,7 +200,7 @@ func (p *PolicySheet) Set(rowID, optID string) (PolicyChange, bool, error) {
 		return PolicyChange{}, false, fmt.Errorf("%w %q of row %q", ErrPolicyOption, safeText(optID, 40), row.ID)
 	}
 	if lk, price, _ := p.locked(opt); lk && p.current(row) != opt.ID {
-		return PolicyChange{}, false, fmt.Errorf("%w: %q of row %q needs the unlock %q (%d points)", ErrPolicyLocked, opt.ID, row.ID, opt.Unlock, price)
+		return PolicyChange{}, false, fmt.Errorf("%w: %q of row %q needs the unlock %q (%d Marks)", ErrPolicyLocked, opt.ID, row.ID, opt.Unlock, price)
 	}
 	return p.set(row, opt, true)
 }
@@ -978,7 +978,7 @@ var policyTmpl = template.Must(template.New("policy").Funcs(template.FuncMap{"sh
 </section>
 {{range .Rows}}<section class="d-card" data-row="{{.ID}}" aria-labelledby="row-{{.ID}}"><h2 id="row-{{.ID}}">{{.Label}} <span class="d-hint">{{.Help}}</span></h2>
 <div class="seg" role="group" aria-labelledby="row-{{.ID}}">{{$row := .ID}}{{range .Options}}{{if .Locked}}<button type="button" class="pbtn" disabled aria-disabled="true">{{.Label}}</button>{{else}}<button type="button" class="pbtn{{if .Current}} on{{end}}" data-act="policy" data-row="{{$row}}" data-option="{{.ID}}" aria-pressed="{{if .Current}}true{{else}}false{{end}}">{{.Label}}</button>{{end}}{{end}}</div>
-{{range .Options}}{{if .Current}}{{if .Says}}<p class="says">{{.Says}}</p>{{end}}{{if .Suboptimal}}{{if .Risk}}<p class="d-hint">{{.Risk}}</p>{{end}}{{end}}{{end}}{{if .Locked}}<p class="lock"><span class="d-hint">Locked: {{.Label}}. {{.Teaser}}{{if .Price}} Costs {{.Price}} points.{{end}}{{if $.Tally}} You have {{$.Tally.Have}}{{if gt .Price $.Tally.Have}}, {{short .Price $.Tally.Have}} short{{end}}.{{end}}</span> <button type="button" class="pbtn" data-act="buy" data-unlock="{{.Unlock}}"{{if and $.Tally (gt .Price $.Tally.Have)}} disabled aria-disabled="true"{{end}}>Unlock{{if .Price}} ({{.Price}} points){{end}}</button></p>{{end}}{{end}}
+{{range .Options}}{{if .Current}}{{if .Says}}<p class="says">{{.Says}}</p>{{end}}{{if .Suboptimal}}{{if .Risk}}<p class="d-hint">{{.Risk}}</p>{{end}}{{end}}{{end}}{{if .Locked}}<p class="lock"><span class="d-hint">Locked: {{.Label}}. {{.Teaser}}{{if .Price}} Costs {{.Price}} Marks.{{end}}{{if $.Tally}} You have {{$.Tally.Have}}{{if gt .Price $.Tally.Have}}, {{short .Price $.Tally.Have}} short{{end}}.{{end}}</span> <button type="button" class="pbtn" data-act="buy" data-unlock="{{.Unlock}}"{{if and $.Tally (gt .Price $.Tally.Have)}} disabled aria-disabled="true"{{end}}>Unlock{{if .Price}} ({{.Price}} Marks){{end}}</button></p>{{end}}{{end}}
 <div class="preview" data-preview="{{.ID}}" hidden></div>
 {{if .Effect}}<p class="effect">{{.Effect.Text}}</p>{{end}}
 </section>{{end}}
