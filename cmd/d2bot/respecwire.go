@@ -95,6 +95,12 @@ func respecTokenFunc(prog func() (*d2.PlayerProgress, error), probe d2.RespecLin
 // buildRespecDeps assembles the chore wiring; nil when the hero has no locked build with an enabled respec row or a
 // part is missing (builds without a row keep Deps.Respec nil). akara is the live adapter, notLiveAkara until then.
 func buildRespecDeps(st *points.Store, load func(string) (*leveler.Build, error), token func(int) (d2.RespecToken, error), akara bot.Respecer) *bot.RespecDeps {
+	return buildRespecDepsFor(st, load, token, akara, false, true)
+}
+
+// buildRespecDepsFor is buildRespecDeps with the knobs: planSwitch wires the chore for the player's plan switch even when the
+// locked build has no respec row, and driver says whether the plan's own steps may also run (respec.driver).
+func buildRespecDepsFor(st *points.Store, load func(string) (*leveler.Build, error), token func(int) (d2.RespecToken, error), akara bot.Respecer, planSwitch, driver bool) *bot.RespecDeps {
 	if st == nil || load == nil || token == nil || akara == nil {
 		return nil
 	}
@@ -105,10 +111,11 @@ func buildRespecDeps(st *points.Store, load func(string) (*leveler.Build, error)
 		}
 		return load(s.Build)
 	}
-	if b, err := source(); err != nil || !hasRespecRow(b) {
+	b, err := source()
+	if !planSwitch && (err != nil || !hasRespecRow(b)) {
 		return nil
 	}
-	return &bot.RespecDeps{Store: st, Source: source, Load: load, Token: token, Akara: akara, Ask: addRespecAsk}
+	return &bot.RespecDeps{Store: st, Source: source, Load: load, Token: token, Akara: akara, Ask: addRespecAsk, NoPlanSteps: !driver}
 }
 
 // wireRespec installs the chore on the runner. Only the memory backend has a token reader today; the d2d backend keeps

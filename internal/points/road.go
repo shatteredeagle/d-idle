@@ -76,7 +76,7 @@ type RoadHandoff struct {
 }
 
 // RoadGold is the respec price against the gold balance and the state of its button: "ready", "short" (cannot pay yet),
-// "soon" (the respec is not available yet) or "none" (nothing to respec: no plan is locked).
+// "soon" (the respec is not available yet), "blocked" (the plan switch is on but not possible now, Text says why) or "none" (nothing to respec: no plan is locked).
 type RoadGold struct {
 	Price      int    `json:"price"`
 	Have       int    `json:"have"`
@@ -163,9 +163,11 @@ type RoadIn struct {
 	PlanName  string
 	HandoffAt int
 	Gold      int
-	Price     int
-	Respec    bool // the respec is available
-	Rev       int
+	// Switch is the player's plan switch (switch.go); nil keeps the gold line as it was.
+	Switch *SwitchView
+	Price  int
+	Respec bool // the respec is available
+	Rev    int
 }
 
 // BuildRoad is the road of one hero. Position is by level and unspent points: a row is due when its level is reached; the
@@ -301,6 +303,10 @@ func BuildRoad(in RoadIn) Road {
 	switch {
 	case !in.Locked:
 		g.Button, g.Text = "none", "No plan is chosen, so there is nothing to respec."
+	case in.Switch != nil && in.Switch.On && in.Switch.Legal:
+		g.Button, g.Text = "ready", "Changing plan means a respec. "+in.Switch.Sentence
+	case in.Switch != nil && in.Switch.On:
+		g.Button, g.Text = "blocked", "Changing plan means a respec. "+in.Switch.Why
 	case !in.Respec:
 		g.Button = "soon"
 		g.Text = fmt.Sprintf("Changing plan means a respec: %d gold. You have %d gold. The respec is not available yet.", in.Price, in.Gold)
@@ -346,7 +352,7 @@ func (d *Desk) Road(v *BuildView) (Road, bool) {
 	}
 	s := d.store.Get()
 	in := RoadIn{Level: p.Level, SkillPts: p.SkillPoints, StatPts: p.StatPoints, Held: v.Held, AutoOn: s.AutoOn(), Locked: s.Locked && s.Build != "",
-		OffPlan: len(v.OffBuild) > 0, Gold: p.Gold, Price: v.Respec.Price, Respec: v.Respec.Available, Rev: s.Rev}
+		OffPlan: len(v.OffBuild) > 0, Gold: p.Gold, Price: v.Respec.Price, Respec: v.Respec.Available, Rev: s.Rev, Switch: v.Respec.Switch}
 	cb := catalogBuild(s.Build)
 	if cb != nil {
 		in.PlanName = cb.Name
