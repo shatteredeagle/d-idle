@@ -36,6 +36,7 @@ func mountPages(m *http.ServeMux, sim *watch.Sim, class string) {
 						}
 						return true, 0, ""
 					})
+					ps.SetBalance(func() (int64, bool) { return 42, true }) // the tally the fixture strip shows (serve.go tallyFixture)
 					ph := ps.PolicyHandler()
 					for _, p := range watch.PolicyRoutes {
 						m.Handle(p, ph)

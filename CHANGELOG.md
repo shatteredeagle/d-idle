@@ -11,11 +11,22 @@ else, it is offline-tested. This file was written from merge subjects and `docs/
 Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`; fork engine unchanged from 0.1.4.
 - Dashboard rebuilt: one header on every page, Live without questions, Policy, Return, Setup flow, Journey, Vault, Hall (offline and fixtures, not hand-checked on every screen).
 - Quest reward choices (imbue, socket, personalize) are yours to make or postpone; quest verbs replace dialog clicking.
+- The Characters page now finds saves in the packaged app.
 - Earned-play fixes: skill table drift (Sorceress, Necromancer), boss retreat timing, the way back to the Andariel lair, nav transitions, automatic repair, solo kill counting (any killer in a solo game).
-- Known issues: no update feed and no update check (install by hand); no new Verified numbers (official arena rows not rerun on this tip); hardcore is off in setup; Necromancer official cell pending.
+- Known issues: 0.1.4 and earlier cannot update themselves to 0.1.5 and the update path is being finished (install by hand; docs/design/update-path-2026-12-08.md); no new Verified numbers (official arena rows not rerun on this tip); hardcore is off in setup; Necromancer official cell pending.
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into uipolicyplan <!--sg:agent/uipolicyplan-->
+- Merge branch 'main' into ordercreate <!--sg:agent/ordercreate17500-->
+- Merge branch 'main' into uisetupplan <!--sg:agent/uisetupplan-->
+- Merge branch 'main' into uiplanpage <!--sg:agent/uiplanpage-->
+- Merge branch 'main' into roadfull <!--sg:agent/roadfull-->
+- Merge branch 'main' into soakmac1208 <!--sg:agent/soakmac1208-->
+- Merge branch 'main' into updnotes <!--sg:agent/updnotes17100-->
+- Merge branch 'main' into planfacts <!--sg:agent/planfacts-->
+- Merge branch 'main' into updatepath <!--sg:agent/updatepath16742-->
+- planroad: card labels <!--sg:agent/planroad-->
 - Merge branch 'main' into uibuildreview <!--sg:agent/buildpagesreview-->
 - Merge branch 'main' into qsave <!--sg:agent/qsave16100-->
 - savedirs: card <!--sg:agent/savedirs15800-->

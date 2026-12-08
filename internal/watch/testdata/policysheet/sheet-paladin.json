@@ -200,7 +200,7 @@
   {
    "id": "stance",
    "label": "Boldness",
-   "help": "How boldly the hero fights.",
+   "help": "How much risk the hero takes in a fight: how far it chases, when it drinks and when it leaves.",
    "current": "default",
    "default": "default",
    "changed": false,
@@ -253,5 +253,6 @@
   "name": "Paladin Hammerdin",
   "style": "Fights up close with hammers that circle the hero.",
   "proof": "Proof: written for this class, not yet measured on a played hero."
- }
+ },
+ "planHref": "/watch/points"
 }

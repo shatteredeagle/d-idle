@@ -71,6 +71,8 @@ type PolicySheet struct {
 	plan   func(class string) *PolicyPlan
 	// planTable tells the plan table the hero follows (SetPlanTable); nil: the class's first catalogue build.
 	planTable func() string
+	// balance tells the tally the hero holds (SetBalance); nil: the page shows prices without a balance.
+	balance func() (int64, bool)
 
 	mu      sync.Mutex
 	changes []PolicyChange
@@ -612,7 +614,23 @@ type PolicyView struct {
 	Legend string          `json:"legend,omitempty"`
 	// Plan is the hero's plan card (name, play style, proof line); absent when the class has no plan in the catalogue.
 	Plan *PolicyPlan `json:"plan,omitempty"`
+	// Tally is the balance beside the prices of the locked options (card uipolicyplan); absent when it is not known.
+	Tally *PolicyTally `json:"tally,omitempty"`
+	// PlanHref is the Plan tab: the plan band on this page links there and the plan is changed there, not here.
+	PlanHref string `json:"planHref"`
 }
+
+// PolicyTally is what the hero holds toward the price of a locked option.
+type PolicyTally struct {
+	Have int64 `json:"have"`
+}
+
+// policyPlanHref is the Plan tab of the Skills area (web/nav.json).
+const policyPlanHref = "/watch/points"
+
+// SetBalance sets where the tally balance comes from (the tally strip); the page then shows it beside every price and
+// switches a buy tap off while the balance is short.
+func (p *PolicySheet) SetBalance(f func() (int64, bool)) { p.balance = f }
 
 // PolicyPlan is the plan card on top of the page (ADR 0034, docs/design/ui-inspiration-decisions-2026-12-06.md item 5):
 // the name, one line of play style in neutral words and how far the plan is proven. No ratings, no comparisons.
@@ -674,7 +692,12 @@ func (p *PolicySheet) View() (PolicyView, error) {
 		return PolicyView{}, err
 	}
 	now := p.now()
-	v := PolicyView{Schema: policySchema, Class: class, Now: now, Rows: []PolicyRowView{}, Plan: p.planFor(class)}
+	v := PolicyView{Schema: policySchema, Class: class, Now: now, Rows: []PolicyRowView{}, Plan: p.planFor(class), PlanHref: policyPlanHref}
+	if p.balance != nil {
+		if have, ok := p.balance(); ok {
+			v.Tally = &PolicyTally{Have: have}
+		}
+	}
 	byRow := map[string]*decide.PolicyRow{}
 	for _, r := range rows {
 		byRow[r.ID] = r
@@ -942,24 +965,26 @@ func (p *PolicySheet) PolicyAnswerHandler(o AnswerOptions) http.Handler {
 
 // ---- page ------------------------------------------------------------------------------------------------------------
 
-var policyTmpl = template.Must(template.New("policy").Parse(`<!DOCTYPE html>
+var policyTmpl = template.Must(template.New("policy").Funcs(template.FuncMap{"short": func(price, have int64) int64 { return price - have }}).Parse(`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>d.idle - plan and chores</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css"><link rel="stylesheet" href="/watch/policy.css">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css"><link rel="stylesheet" href="/watch/points.css"><link rel="stylesheet" href="/watch/policy.css">
 </head><body>
 <main class="ret" id="policy">
 <section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Plan and chores</h1>
 {{with .Plan}}<p class="plan"><strong>{{.Name}}</strong> <span class="d-hint">{{.Style}}</span></p><p class="d-hint">{{.Proof}}</p>{{end}}
+<div id="pband" data-href="{{.PlanHref}}"></div>
+<p class="planlinks"><a class="pbtn" href="{{.PlanHref}}">Open plan</a> <span class="d-hint">To change the plan, open it and pick another.</span></p>
 </section>
 {{range .Rows}}<section class="d-card" data-row="{{.ID}}" aria-labelledby="row-{{.ID}}"><h2 id="row-{{.ID}}">{{.Label}} <span class="d-hint">{{.Help}}</span></h2>
 <div class="seg" role="group" aria-labelledby="row-{{.ID}}">{{$row := .ID}}{{range .Options}}{{if .Locked}}<button type="button" class="pbtn" disabled aria-disabled="true">{{.Label}}</button>{{else}}<button type="button" class="pbtn{{if .Current}} on{{end}}" data-act="policy" data-row="{{$row}}" data-option="{{.ID}}" aria-pressed="{{if .Current}}true{{else}}false{{end}}">{{.Label}}</button>{{end}}{{end}}</div>
-{{range .Options}}{{if .Current}}{{if .Says}}<p class="says">{{.Says}}</p>{{end}}{{if .Suboptimal}}{{if .Risk}}<p class="d-hint">{{.Risk}}</p>{{end}}{{end}}{{end}}{{if .Locked}}<p class="lock"><span class="d-hint">Locked: {{.Label}}. {{.Teaser}}{{if .Price}} Costs {{.Price}} tally.{{end}}</span> <button type="button" class="pbtn" data-act="buy" data-unlock="{{.Unlock}}">Unlock{{if .Price}} ({{.Price}} tally){{end}}</button></p>{{end}}{{end}}
+{{range .Options}}{{if .Current}}{{if .Says}}<p class="says">{{.Says}}</p>{{end}}{{if .Suboptimal}}{{if .Risk}}<p class="d-hint">{{.Risk}}</p>{{end}}{{end}}{{end}}{{if .Locked}}<p class="lock"><span class="d-hint">Locked: {{.Label}}. {{.Teaser}}{{if .Price}} Costs {{.Price}} tally.{{end}}{{if $.Tally}} You have {{$.Tally.Have}}{{if gt .Price $.Tally.Have}}, {{short .Price $.Tally.Have}} short{{end}}.{{end}}</span> <button type="button" class="pbtn" data-act="buy" data-unlock="{{.Unlock}}"{{if and $.Tally (gt .Price $.Tally.Have)}} disabled aria-disabled="true"{{end}}>Unlock{{if .Price}} ({{.Price}} tally){{end}}</button></p>{{end}}{{end}}
 <div class="preview" data-preview="{{.ID}}" hidden></div>
 {{if .Effect}}<p class="effect">{{.Effect.Text}}</p>{{end}}
 </section>{{end}}
 </main>
 <p id="msg" class="d-hint" role="status"></p>
-<script src="/watch/policy.js"></script>
+<script src="/watch/planband.js"></script><script src="/watch/policy.js"></script>
 <script src="/watch/nav.js"></script>
 </body></html>`))
 
@@ -975,6 +1000,9 @@ const policyCSS = `.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 #policy h1,#policy h2,#policy p{margin:0}
 #policy h2{font-size:1rem}
 #policy .plan{margin-top:4px}
+.planlinks{display:flex;align-items:center;gap:var(--d-sp-2,8px);flex-wrap:wrap;margin-top:var(--d-sp-2,8px)}
+.planlinks .pbtn,#pband .pb-open{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:0 0 auto}
+#pband{margin-top:var(--d-sp-2,8px)}
 .d-hint{font-weight:400}
 `
 
@@ -990,6 +1018,7 @@ func RenderPolicy(v PolicyView) []byte {
 // policyJS posts a change to the answer route (another port, like the return screen). All text via textContent.
 const policyJS = `(function(){'use strict';
 var msg=document.getElementById('msg');
+var pb=document.getElementById('pband');if(pb&&window.dPlanBand)window.dPlanBand.mount(pb,{every:0,heading:'h3'});
 function say(t){msg.textContent=t||'';}
 function base(){return fetch('/api/config',{cache:'no-store'}).then(function(r){return r.json();}).then(function(c){
  if(c.answerBase)return c.answerBase;return location.protocol+'//'+location.hostname+':'+c.answerPort;});}
