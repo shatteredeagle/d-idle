@@ -409,10 +409,32 @@ export function mountCharacters(d) {
   // already has (GET /api/hero/build); a class that is not playing yet has no list, and the page says so in words.
   const STEPS = ['game', 'name', 'class', 'plan', 'mode'];
 
-  // The plans of the chosen class come from GET /api/plans?class=<class> (any class, played or not): name, one line on how the
-  // hero fights and the proof line (empty until a plan is measured on a played hero).
+  // The plans of the chosen class come from GET /api/plans?class=<class> (any class, played or not): the vetted plans in
+  // catalogue order with the default flag on the first, each with its facts (short name, one sentence, how it plays, what
+  // you will see at levels 12, 18 and 30, how far it runs, planned re-spends, proof), then a separate list of community
+  // orders (card uisetupplan). A proof is shown only when it was measured; no ratings, no pros and cons.
+  const arr = (x) => (Array.isArray(x) ? x : []);
   function planOptions(j) {
-    return ((j && j.plans) || []).filter((p) => p && p.id).map((p) => ({ build: p.id, name: p.name, style: p.playStyle || p.identity || '', proof: p.proof || '' }));
+    const list = arr(j && j.plans).filter((p) => p && p.id).map((p) => {
+      const f = p.facts || {};
+      return {
+        build: p.id, name: f.shortName || p.shortName || p.name, full: p.name, sentence: f.sentence || p.identity || '', plays: f.playsLike || p.playStyle || '',
+        see: arr(f.youWillSee).filter((m) => m && m.text), from: f.fromLevel || 0, to: f.toLevel || 0, more: f.continuesTo || 0, respecs: arr(f.respecs),
+        proof: f.proof && f.proof.state === 'measured' ? f.proof.text || '' : '', def: !!p.default,
+      };
+    });
+    const defId = (j && j.default) || (list.find((p) => p.def) || list[0] || {}).build || '';
+    for (const p of list) p.def = p.build === defId;
+    const orders = arr(j && j.community).filter((o) => o && o.id).map((o) => ({ build: o.id, post: o.id, name: o.name, sentence: o.description || '' }));
+    return { plans: list, orders, def: defId };
+  }
+
+  // The plan chip lines: how far the plan runs and when it re-spends its points, in plain words.
+  function planChips(p, T) {
+    const out = [];
+    if (p.to) out.push(fmt(p.more ? T.planRunsOn : T.planRuns, { to: p.to, more: p.more }));
+    if (p.respecs.length) out.push(fmt(p.respecs.length === 1 ? T.planRespecOne : T.planRespecMany, { at: p.respecs.join(', ') }));
+    return out;
   }
 
   // gameState says in plain words whether a hero can be made now; text is '' when it can.
@@ -458,7 +480,7 @@ export function mountCharacters(d) {
 
   function openSetup(opener) {
     if (S.setup) return;
-    S.setup = { step: 0, name: '', cls: '', plan: '', hard: false, plans: [], planErr: false, err: '', opener: opener && opener.dataset ? opener.dataset.key : opener || '' };
+    S.setup = { step: 0, name: '', cls: '', plan: '', chosen: false, hard: false, plans: [], orders: [], planLoaded: false, commOpen: false, planErr: false, err: '', opener: opener && opener.dataset ? opener.dataset.key : opener || '' };
     main.hidden = true; newTop.hidden = true; setupEl.hidden = false;
     title.textContent = T.setupTitle;
     drawSetup(true);
@@ -471,6 +493,7 @@ export function mountCharacters(d) {
     if (k === 'game') return gameState().ok;
     if (k === 'name') return !!r && checkName(u.name, r, S.view && S.view.characters, T).ok;
     if (k === 'class') return !!u.cls;
+    if (k === 'plan') return u.planLoaded;
     return true;
   };
 
@@ -488,15 +511,62 @@ export function mountCharacters(d) {
   }
 
   async function loadPlans(u) {
-    u.plans = []; u.planErr = false;
+    u.plans = []; u.orders = []; u.planErr = false; u.planLoaded = false;
     if (!u.cls) return;
     const cls = u.cls;
     const j = await d.get('/api/plans?class=' + encodeURIComponent(cls));
     if (S.setup !== u || u.cls !== cls) return;
-    u.plans = j && !j.code ? planOptions(j) : [];
+    const o = j && !j.code ? planOptions(j) : { plans: [], orders: [], def: '' };
+    u.plans = o.plans; u.orders = o.orders;
     u.planErr = !j || !!j.code;
+    u.planLoaded = true;
+    // the first vetted plan is picked on arrival; "No plan" is never the starting pick
+    if (!u.chosen) u.plan = o.def;
     if (STEPS[u.step] === 'plan') drawSetup(false);
   }
+
+  // planCard is one plan as a radio: the name, one sentence, how it plays, three "you will see" lines and chips for how far it
+  // runs and when it re-spends. The input is named by the plan's name and described by the rest, so a screen reader reads a
+  // short name first and the detail after.
+  function planCard(u, p, T, onPick) {
+    const id = 'cs-p-' + p.build.replace(/[^a-z0-9]+/gi, '-');
+    const lb = el('label', 'cs-opt cs-plan');
+    lb.dataset.value = p.build;
+    const rd = doc.createElement('input');
+    rd.type = 'radio'; rd.name = 'cs-plan'; rd.value = p.build; rd.checked = u.plan === p.build;
+    rd.addEventListener('change', () => onPick(p.build));
+    const tx = el('span', 'cs-opt-text');
+    const head = el('span', 'cs-plan-head');
+    const nm = el('b', 'cs-opt-name', p.name); nm.id = id + '-n';
+    head.append(nm);
+    const desc = [];
+    if (p.def) { const m = el('span', 'cs-chip cs-chip-def', T.planSuggested); m.id = id + '-d'; head.append(m); desc.push(m.id); }
+    tx.append(head);
+    if (p.sentence) { const e = el('span', 'cs-opt-sub', p.sentence); e.id = id + '-s'; tx.append(e); desc.push(e.id); }
+    if (p.plays) { const e = el('span', 'cs-opt-sub', p.plays); e.id = id + '-p'; tx.append(e); desc.push(e.id); }
+    if (p.see.length) {
+      const ul = el('ul', 'cs-see'); ul.id = id + '-v';
+      for (const m of p.see) ul.append(el('li', '', m.text));
+      tx.append(el('span', 'cs-see-h', T.planSee), ul); desc.push(ul.id);
+    }
+    const chips = planChips(p, T).concat(p.proof ? [p.proof] : []);
+    if (chips.length) {
+      const row = el('span', 'cs-chips'); row.id = id + '-c';
+      for (const c of chips) row.append(el('span', 'cs-chip', c));
+      tx.append(row); desc.push(row.id);
+    }
+    rd.setAttribute('aria-labelledby', nm.id);
+    rd.setAttribute('aria-describedby', desc.join(' '));
+    lb.append(rd, tx);
+    return { lb, rd };
+  }
+
+  // The label of a chosen pick for the summary, and the plan id the create call carries (a community order is sent as its own order id).
+  function pickName(u) {
+    const p = u.plans.find((x) => x.build === u.plan) || u.orders.find((x) => x.build === u.plan);
+    return p ? p.name : T.planOwn;
+  }
+  const pickPost = (u) => { const o = u.orders.find((x) => x.build === u.plan); return o ? o.post : u.plan; };
 
   function drawSetup(focusHead) {
     const u = S.setup;
@@ -553,24 +623,41 @@ export function mountCharacters(d) {
       const fs = el('fieldset', 'cs-opts');
       fs.append(el('legend', '', T.classLabel));
       for (const c of (r && r.classes) || []) {
-        const o = radio('cs-class', c.id, c.name, '', u.cls === c.id, false, (v) => { u.cls = v; u.plan = ''; syncGo(); });
+        const o = radio('cs-class', c.id, c.name, '', u.cls === c.id, false, (v) => { u.cls = v; u.plan = ''; u.chosen = false; syncGo(); });
         o.lb.dataset.class = c.id;
         fs.append(o.lb); focus.push(o.rd);
       }
       body.append(fs);
     } else if (k === 'plan') {
+      const pick = (v) => { u.plan = v; u.chosen = true; };
       const fs = el('fieldset', 'cs-opts');
       fs.append(el('legend', '', T.steps.plan.title));
+      if (!u.planLoaded) body.append(el('p', 'cs-sub', T.planLoading));
       for (const p of u.plans) {
-        const o = radio('cs-plan', p.build, p.name, [p.style, p.proof || T.planNotMeasured], u.plan === p.build, false, (v) => { u.plan = v; });
-        o.lb.dataset.plan = p.build;
+        const o = planCard(u, p, T, pick);
         fs.append(o.lb); focus.push(o.rd);
       }
-      const own = radio('cs-plan', '', T.planOwn, T.planOwnSub, u.plan === '', false, (v) => { u.plan = v; });
+      if (u.planLoaded && u.plans.length && !u.plans.some((p) => p.proof)) fs.append(el('p', 'cs-foot', T.planUnmeasured));
+      if (u.orders.length) {
+        const det = el('details', 'cs-comm');
+        det.open = !!u.commOpen;
+        det.addEventListener('toggle', () => { u.commOpen = !!det.open; });
+        const sm = el('summary', 'cs-comm-sum', fmt(T.planCommunity, { n: u.orders.length }));
+        det.append(sm, el('p', 'cs-sub', T.planCommunityNote));
+        for (const c of u.orders) {
+          const o = radio('cs-plan', c.build, c.name, c.sentence, u.plan === c.build, false, pick);
+          o.lb.dataset.plan = c.build; o.lb.className += ' cs-order';
+          det.append(o.lb);
+        }
+        fs.append(det);
+      }
+      // "No plan" is last and never the starting pick (unless there is nothing else to pick)
+      const noPlans = u.planLoaded && !u.plans.length && !u.orders.length;
+      const own = radio('cs-plan', '', T.planOwn, T.planOwnSub, u.plan === '' && (u.chosen || noPlans), false, pick);
       own.lb.dataset.plan = 'own';
       fs.append(own.lb); focus.push(own.rd);
       body.append(fs);
-      if (!u.plans.length) body.append(el('p', 'cs-sub', fmt(u.planErr ? T.planNoAnswer : T.planNone, { class: className(u.cls, u.cls) })));
+      if (noPlans) body.append(el('p', 'cs-sub', fmt(u.planErr ? T.planNoAnswer : T.planNone, { class: className(u.cls, u.cls) })));
     } else if (k === 'mode') {
       const fs = el('fieldset', 'cs-opts');
       fs.append(el('legend', '', T.steps.mode.title));
@@ -581,16 +668,15 @@ export function mountCharacters(d) {
       fs.append(soft.lb, hard.lb); focus.push(soft.rd, hard.rd);
       body.append(fs, el('p', 'cs-sub', T.modeSame));
       const sum = el('dl', 'cs-sum');
-      const plan = u.plans.find((p) => p.build === u.plan);
-      for (const [a, b] of [[T.nameLabel, u.name], [T.classLabel, className(u.cls, u.cls)], [T.planLabel, plan ? plan.name : T.planOwn]]) sum.append(el('dt', '', a), el('dd', '', b));
+      for (const [a, b] of [[T.nameLabel, u.name], [T.classLabel, className(u.cls, u.cls)], [T.planLabel, pickName(u)]]) sum.append(el('dt', '', a), el('dd', '', b));
       body.append(sum, el('p', 'cs-sub', fmt(T.startNote, { name: u.name })));
       go.textContent = fmt(T.startGo, { name: u.name });
     }
     go.addEventListener('click', async () => {
       if (go.disabled) return;
-      if (!last) { u.step++; u.err = ''; if (STEPS[u.step] === 'plan') { u.plans = []; loadPlans(u); } drawSetup(true); return; }
+      if (!last) { u.step++; u.err = ''; if (STEPS[u.step] === 'plan') { loadPlans(u); } drawSetup(true); return; }
       go.disabled = true; back.disabled = true;
-      const res = await act(ROUTE, { name: u.name, class: u.cls, plan: u.plan, hardcore: false }, () => '', () => {
+      const res = await act(ROUTE, { name: u.name, class: u.cls, plan: pickPost(u), hardcore: false }, () => '', () => {
         S.pend = { to: u.name, from: S.view && S.view.active, at: now(), creating: true };
         setNote('good', fmt(T.startedCreate, { name: u.name }));
       });

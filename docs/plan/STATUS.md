@@ -103,6 +103,7 @@
 | engagefix | proposed | - | `internal/bot/yield.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/engaged.go`<br>`internal/bot/engaged_test.go`<br>`internal/bot/loop.go`<br>`internal/bot/goal.go`<br>`internal/combat/target.go`<br>`internal/combat/fight.go`<br>`internal/combat/commit.go`<br>`internal/combat/commit_test.go`<br>`internal/combat/palprobe_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_bot.go`<br>`cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/runner.go`<br>`internal/combat/fighter.go`<br>`internal/combat/reach.go`<br>`tools/provingground/golden/setup-played.tsv`<br>`data/seeds/heldout.json`<br>`tools/provingground/scenarios/engagement.json`<br>`tools/provingground/engagement_stats.py`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/engagement-fix-2026-12-04.md`<br>`docs/contracts/combat-loop.md` | - |
 | townnpcpreset | proposed | - | `docs/probes/town-npc-presets-2026-12-04.md`<br>`docs/probes/townnpc/`<br>`internal/town/npcpreset.go`<br>`internal/town/npcpreset_test.go`<br>`internal/town/testdata/townnpc/`<br>`internal/town/acts.go`<br>`internal/town/npc.go`<br>`internal/town/seed_test.go` | - |
 | sorcstatic | proposed | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
+| soakmac1208 | in-progress | - | `docs/process/soak-mac-2026-12-08.md` | - |
 | respecdriver | in-progress | - | `docs/research/respec-driver-2026-12.md`<br>`docs/respec-driver.md`<br>`docs/probes/respec-verb-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`internal/leveler/build.go`<br>`internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecdriver_test.go`<br>`internal/d2dctl/respec.go`<br>`internal/d2dctl/respec_test.go`<br>`internal/d2dctl/testdata/respec_stats_reply.txt`<br>`internal/env/tuning_respec.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/respecd2d_test.go`<br>`cmd/d2bot/respeclive_test.go`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`data/darklaunch/respec.driver.json`<br>`docs/knobs.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
 | pacthall | deferred | - | `internal/watch/pacthall.go`<br>`internal/watch/pacthall_test.go` | - |
@@ -233,14 +234,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b3594d4a3 12-07 23:52 `Merge agent/buildpagesreview: Merge branch 'main' into uibuildreview` (buildpagesreview)
-- 9ef6d779e 12-07 23:50 `Merge branch 'main' into uibuildreview` (-)
-- 0cba2d431 12-07 23:50 `Merge agent/qsave16100: Merge branch 'main' into qsave` (qsave16100)
-- 25127ccff 12-07 23:48 `Merge branch 'main' into qsave` (-)
-- 7171421b0 12-07 23:42 `Merge agent/savedirs15800: savedirs: card` (savedirs15800)
-- 3a7c8fa39 12-07 22:30 `Merge agent/plandataflake: Merge branch 'main' into plandataflake` (plandataflake)
-- 7eb1dd90a 12-07 22:29 `Merge branch 'main' into plandataflake` (-)
-- ce84566da 12-07 22:24 `Merge agent/macdmg2112: Merge branch 'main' into macdmg` (macdmg2112)
-- 3c98bfc5b 12-07 22:23 `Merge branch 'main' into macdmg` (-)
-- eb85f8fb5 12-07 22:16 `Merge agent/macnotes0715: macnotes: card assignee` (macnotes0715)
+- 1a8a9de29 12-08 00:47 `Merge agent/uipolicyplan: Merge branch 'main' into uipolicyplan` (uipolicyplan)
+- 52a3e907b 12-08 00:47 `Merge agent/ordercreate17500: Merge branch 'main' into ordercreate` (ordercreate17500)
+- 1721962cc 12-08 00:45 `Merge branch 'main' into uipolicyplan` (-)
+- 29f39d352 12-08 00:45 `Merge branch 'main' into ordercreate` (-)
+- 34f4dd416 12-08 00:40 `Merge agent/uisetupplan: Merge branch 'main' into uisetupplan` (uisetupplan)
+- 0b500ca11 12-08 00:40 `Merge origin/main into uipolicyplan` (-)
+- 277e7bbd3 12-08 00:40 `Merge agent/uiplanpage: Merge branch 'main' into uiplanpage` (uiplanpage)
+- 83919f0d3 12-08 00:37 `Merge branch 'main' into uisetupplan` (-)
+- e68697d29 12-08 00:37 `Merge branch 'main' into uiplanpage` (-)
+- b73d111c7 12-08 00:34 `Merge agent/roadfull: Merge branch 'main' into roadfull` (roadfull)
 <!-- statusgen:end -->

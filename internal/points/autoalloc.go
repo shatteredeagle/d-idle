@@ -42,6 +42,8 @@ type PreviewSkill struct {
 	Skill  string `json:"skill"`
 	Points int    `json:"points"`
 	Tier   string `json:"tier,omitempty"`
+	// Quest names the quest whose bonus point pays for this entry ("" for a level point); copied from the table row.
+	Quest string `json:"quest,omitempty"`
 }
 
 // Need is a skill of the build the hero cannot use well yet (the capability table says so).

@@ -19,4 +19,4 @@
 
 - Windows bundle: not built or drilled here (the workflow builds it; it needs the fork's Windows artifact and a Windows PC for the launcher checks). The 0.1.3 drill is the last Windows drill.
 - The signed `MANIFEST.json` and `SHA256SUMS` of the release: they exist only after the tag-triggered workflow and its `sign` approval. Re-run the 0.1.3-style download drill on the draft before pressing Publish.
-- Any play with a real game folder, and a real update from 0.1.4 (there is no update feed: install by hand).
+- Any play with a real game folder, and a real update from 0.1.4 (0.1.4 cannot update itself to 0.1.5, see docs/design/update-path-2026-12-08.md: install by hand).
