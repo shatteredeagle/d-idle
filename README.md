@@ -17,7 +17,7 @@ You bring your own Diablo II 1.14d game files. No game files are in this reposit
 ## Status
 
 - Pre-release: the first stand-alone bundles are published as a pre-release,
-  [didle-v0.1.5](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.5), for Linux and Windows. Expect rough edges.
+  [didle-v0.1.5](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.5), for Linux, Windows and (new, Apple silicon only; ad hoc signed, not notarized, so macOS asks you to use Open Anyway; tested on lab Macs only) macOS. Expect rough edges.
 - Checked so far: the bundle drill for 0.1.5 built the Linux bundle from the release commit, checked the hashes and the launcher's own checks and compared the licence files ([docs/probes/bundle-drill-0.1.5.md](docs/probes/bundle-drill-0.1.5.md)); the 0.1.3 drill did the same on Linux and Windows ([docs/probes/bundle-drill-0.1.3.md](docs/probes/bundle-drill-0.1.3.md)).
   Neither drill played a hero with a real game folder, and a Windows machine without the Visual C++ runtime was not tested. The official arena rows were not rerun for 0.1.5, so this release claims no new verified numbers (release notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md)).
 - What the bot can play: the longest unattended results are in early Normal Act 1 with a Sorceress; Acts 2 to 5, Nightmare,
@@ -27,13 +27,13 @@ You bring your own Diablo II 1.14d game files. No game files are in this reposit
   a skill is called proven only after a lab run on d2d with no memory writes after the start.
 - Fidelity: d2d differs from the original game. We measure the gap and have not closed it ([docs/d2d-baselines-early.md](docs/d2d-baselines-early.md)).
 
-## Install the stand-alone bundle (Linux, Windows)
+## Install the stand-alone bundle (Linux, Windows, macOS arm64)
 
 One folder, no installer, no Docker. Download from the [release page](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.5):
 
 | File | What |
 |---|---|
-| `didle-<version>-linux-x86_64.tar.gz`, `didle-<version>-windows-x86_64.zip` | the bundles |
+| `didle-<version>-linux-x86_64.tar.gz`, `didle-<version>-windows-x86_64.zip`, `didle-<version>-darwin-arm64.tar.gz` (macOS) | the bundles |
 | `SHA256SUMS` | hashes of the files above |
 | `MANIFEST.json`, `MANIFEST.json.sig` | the release manifest and its signature (checked by the updater) |
 | `SOURCE.txt` | where the source of each shipped binary is |
