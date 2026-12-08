@@ -257,6 +257,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ab7c9b7b4 12-08 16:44 `Merge agent/slgatesadd: slgatesadd: card assignee` (slgatesadd)
 - 9e8e7a2e1 12-08 16:05 `Merge agent/dlreview: Merge branch 'main' into dlreview` (dlreview)
 - 1d3f21f1d 12-08 16:05 `Merge agent/attnlive: Merge branch 'main' into attnlive` (attnlive)
 - aa214caad 12-08 16:01 `Merge branch 'main' into dlreview` (-)
@@ -266,5 +267,4 @@
 - d334acc38 12-08 15:39 `Merge agent/attnfix: Merge branch 'main' into attnfix` (attnfix)
 - 0b10d75b2 12-08 15:39 `Merge agent/dangerelem: Merge branch 'main' into dangerelem` (dangerelem)
 - eaa899076 12-08 15:35 `Merge branch 'main' into attnfix` (-)
-- 0ffdd5a20 12-08 15:35 `Merge branch 'main' into dangerelem` (-)
 <!-- statusgen:end -->
