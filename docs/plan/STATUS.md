@@ -245,6 +245,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b1d3c107d 12-08 08:48 `Merge agent/snappromote: snappromote: d2splits promote copies an EARNED split snapshot into the hero corpus` (snappromote)
 - 201ac011e 12-08 08:48 `Merge agent/splitbandy: Merge branch 'main' into splitbandy` (splitbandy)
 - e5d05765d 12-08 08:48 `Merge agent/gateprof: Merge branch 'main' into gateprof` (gateprof)
 - e2048c88b 12-08 08:48 `Merge agent/fightdesk: Merge branch 'main' into fightdesk` (fightdesk)
@@ -254,5 +255,4 @@
 - a345468c4 12-08 08:39 `Merge agent/bossmoderows: Merge branch 'main' into bossmoderows` (bossmoderows)
 - 44bbc3c85 12-08 08:39 `Merge agent/marks: Merge branch 'main' into marks` (marks)
 - 8c8587f93 12-08 08:39 `Merge agent/vfromgate: Merge branch 'main' into vfromgate` (vfromgate)
-- 45a6df3e8 12-08 08:38 `Merge agent/ignorelist: Merge branch 'main' into ignorelist` (ignorelist)
 <!-- statusgen:end -->
