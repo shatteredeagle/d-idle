@@ -12,10 +12,16 @@
 # The bot log is found by search: newest <bundle>/data/instances/*/logs/bot.log* (JSON lines; `minute` line with
 # clvl, area, kills, deaths, xp), else the old status log_dir/d2bot.log (key=value lines). Each sample also records
 # `status level=.. attention=..` from the status JSON (no token). Copies land in the folder as d2bot.log*.
+# Plan check (card soakplan): each sample also gets `plan name=.. source=chosen|default|none stat=N skill=N ts=..` from GET
+# /api/hero/build on the bundle's watch port (the token comes from the status JSON's dashboard link, goes to curl through
+# stdin and is never written; `plan unavailable` when the call fails). Verdict 7-points-spent: FAIL when the plan source is
+# `none` after 10 minutes or more than 5 points stay unspent for over an hour; UNKNOWN without data.
+# --plan ID: after the start, choose that plan with POST /api/hero/build on the answer port (U: not run live; the hero is
+# still created by the bundle's --name/--class); without it the app's own default applies. The plan is named in the header.
 # Offline: --verdict-only DIR re-judges an existing folder; --samples N and --settle S shorten a rehearsal.
 set -eu
 
-dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir=""
+dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir="" plan=""
 while [ $# -gt 0 ]; do
   case $1 in
     --dry-run) dry=1 ;;
@@ -28,9 +34,10 @@ while [ $# -gt 0 ]; do
     --interval) shift; interval=${1:-} ;;
     --samples) shift; samples_n=${1:-} ;;
     --settle) shift; settle=${1:-} ;;
+    --plan) shift; plan=${1:-} ;;
     --logdir) shift; logdir=${1:-} ;;
     --verdict-only) shift; vonly=${1:-} ;;
-    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
     *) echo "macsoak: unknown argument $1" >&2; exit 2 ;;
   esac
   shift
@@ -44,6 +51,27 @@ findlog() {
 }
 # jv KEY: value of a JSON key ("k":123 or "k":"s") in the line on stdin
 jv() { sed -n 's/.*"'"$1"'": *"\{0,1\}\([^",}]*\).*/\1/p' | head -n 1; }
+
+# apicall METHOD PORT PATH DASHBOARD [BODY]: one local API call; the bearer token (the t= of the dashboard link) goes in through
+# curl's config on stdin, so it is in no argument list and no log. Prints the body, fails on a non-2xx answer.
+apicall() {
+  tok=$(printf '%s' "$4" | sed -n 's/.*[?&]t=\([^&" ]*\).*/\1/p')
+  body=${5:-}
+  { printf 'header = "Authorization: Bearer %s"\n' "$tok"; printf 'header = "Origin: http://127.0.0.1:%s"\n' "$2"
+    [ -z "$body" ] || printf 'header = "Content-Type: application/json"\n'; } |
+    curl -sf -m 10 -K - -X "$1" ${body:+--data-raw "$body"} "http://127.0.0.1:$2$3"
+}
+# planline STATUSJSON: the `plan` line text for one sample (no token in it)
+planline() {
+  dash=$(printf '%s' "$1" | sed -n 's/.*"dashboard": *"\([^"]*\)".*/\1/p'); wp=$(printf '%s' "$1" | sed -n 's/.*"Watch": *\([0-9]*\).*/\1/p' | head -n 1)
+  [ -n "$wp" ] && [ -n "$dash" ] || { echo unavailable; return; }
+  b=$(apicall GET "$wp" /api/hero/build "$dash") || { echo unavailable; return; }
+  stt=$(printf '%s' "$b" | sed -n 's/.*"state": *{\([^}]*\)}.*/\1/p')
+  un=$(printf '%s' "$b" | sed -n 's/.*"unspent": *{\([^}]*\)}.*/\1/p')
+  lk=$(printf '%s' "$stt" | jv locked); src=$(printf '%s' "$stt" | jv source)
+  case $lk in true) [ "$src" = default ] || src=chosen ;; *) src=none ;; esac
+  echo "name=$(printf '%s' "$stt" | jv build) source=$src stat=$(printf '%s' "$un" | jv stat) skill=$(printf '%s' "$un" | jv skill)"
+}
 
 # verdict DIR: judge the gate criteria from DIR/samples.log (and DIR/d2bot.log*). One line, PASS/FAIL/UNKNOWN each.
 verdict() {
@@ -72,7 +100,15 @@ verdict() {
   elif grep -q 'stop exit' "$L"; then c5=FAIL; else c5=UNKNOWN; fi
   lk=$(grep -o ' logkb=[0-9]*' "$L" | tail -n 1 | cut -d= -f2)
   if [ -z "$lk" ]; then c6=UNKNOWN; elif [ "$lk" -gt 102400 ]; then c6=FAIL; else c6=PASS; fi
-  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB)"
+  # 7 points spent: from the `plan` lines (ts, source, stat, skill); t0 is the first sample
+  c7=$(grep ' plan ' "$L" | awk '
+    { ts=0;src="";st="";sk=""; for(i=1;i<=NF;i++){ split($i,a,"="); if(a[1]=="ts")ts=a[2]+0; if(a[1]=="source")src=a[2]; if(a[1]=="stat")st=a[2]; if(a[1]=="skill")sk=a[2] }
+      if(ts==0||src=="") next
+      if(!t0)t0=ts; n++
+      if(src=="none"&&ts-t0>=600)bad=1
+      if(st!=""&&sk!=""){ np++; if(st+sk>5){ if(!b0)b0=ts; if(ts-b0>3600)bad=1 } else b0=0 } }
+    END { if(n==0)print "UNKNOWN"; else if(bad)print "FAIL"; else if(np==0)print "UNKNOWN"; else print "PASS" }')
+  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB)"
 }
 
 [ -z "$vonly" ] || { verdict "$vonly"; exit $?; }
@@ -87,7 +123,9 @@ samples=$(( hours * 3600 / interval ))
 
 if [ "$dry" = 1 ]; then
   echo "would create $out (mode 0700) with samples.log"
+  echo "macsoak: plan=${plan:-none chosen by the soak (the app default applies)}"
   echo "would run: $bundle/didle --background --game $game --name $name --class $class"
+  [ -z "$plan" ] || echo "would choose the plan after the start: POST /api/hero/build {\"build\": \"$plan\"} on the answer port"
   echo "would find the bot log under $bundle/data/instances/*/logs/bot.log*; would sample $samples times, every ${interval}s: $bundle/didle status --json, ps of the bundle's processes"
   echo "would run: $bundle/didle stop, then ps again, and write the result to $out/samples.log"
   exit 0
@@ -100,8 +138,21 @@ log=$out/samples.log
 note() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$log"; }
 
 "$bundle/didle" --version | head -n 1 >> "$log"
-note "start: $name $class game=$game"
+note "start: $name $class game=$game plan=${plan:-default}"
+echo "macsoak: plan=${plan:-none chosen by the soak (the app default applies)}"
 "$bundle/didle" --background --game "$game" --name "$name" --class "$class" >> "$log" 2>&1 || { note "start failed"; exit 1; }
+if [ -n "$plan" ]; then
+  k=0; ok=""
+  while [ "$k" -lt 12 ] && [ -z "$ok" ]; do
+    sleep 5; k=$((k + 1))
+    st0=$("$bundle/didle" status --json 2>/dev/null) || true
+    ap=$(printf '%s' "$st0" | sed -n 's/.*"Answer": *\([0-9]*\).*/\1/p' | head -n 1)
+    da=$(printf '%s' "$st0" | sed -n 's/.*"dashboard": *"\([^"]*\)".*/\1/p')
+    [ -n "$ap" ] && [ -n "$da" ] || continue
+    apicall POST "$ap" /api/hero/build "$da" "{\"build\":\"$plan\",\"confirm\":true}" >/dev/null && ok=1
+  done
+  if [ -n "$ok" ]; then note "plan chosen: $plan"; else note "plan choose failed: $plan"; fi
+fi
 i=0
 while [ "$i" -lt "$samples" ]; do
   sleep "$interval"
@@ -133,6 +184,7 @@ while [ "$i" -lt "$samples" ]; do
   dfk() { df -Pk "$1" 2>/dev/null | awk 'NR==2{printf "%d", $4/1024}'; }
   dd_=${ld:+$(dirname "$ld")}
   note "disk datafreeMB=$(dfk "${dd_:-$HOME}") homefreeMB=$(dfk "$HOME") logkb=${lkb:-unknown}"
+  note "plan $(planline "$st") ts=$(date +%s)"
   note "d2d pids=$(printf '%s\n' "$psout" | grep -c '/d2d$' || true) relaunch total=$rel"
 done
 note "stopping"
