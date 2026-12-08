@@ -152,3 +152,37 @@ func TestPlayerGate(t *testing.T) {
 		t.Errorf("no potions and no gold must still gate: %+v", v)
 	}
 }
+
+// Card gatekn2: the potion/gold clause of the gear gate starts at the old constant 5 by default (zero diff over class
+// x level x potions x gold x mode) and resource.gearGateLevel moves it.
+func TestGearGateLevelKnob(t *testing.T) {
+	if DefaultTuning().GearGateLevel != GearGateLevel || DefaultGearTune().GateLevel != GearGateLevel {
+		t.Fatalf("default moved: %d", DefaultTuning().GearGateLevel)
+	}
+	for _, caster := range []bool{true, false} {
+		for _, mode := range []int{GateHard, GateGraded} {
+			for lvl := 1; lvl <= 12; lvl++ {
+				for _, potions := range []int{0, 2} {
+					for _, gold := range []int{0, 90} {
+						in := GearInput{Level: lvl, Gold: gold, Potions: potions, Weapon: true, Body: true, Caster: caster, MaxLife: 300, Act: 1}
+						old := GearTune{Mode: mode, MediumAt: 3, HighAt: 6, DeathsHigh: 4, EarlyMax: DefaultEarlyGearMax}
+						def := old
+						def.GateLevel = GearGateLevel
+						a, b := GearGate(in, 150, old), GearGate(in, 150, def)
+						if a != b {
+							t.Errorf("caster %v mode %d clvl %d potions %d gold %d: zero tune %+v, default %+v", caster, mode, lvl, potions, gold, a, b)
+						}
+						if want := lvl >= 5 && potions == 0 && gold == 0; want != (b.Points > 0 && potions == 0 && gold == 0) && mode == GateGraded {
+							t.Errorf("caster %v clvl %d: destitute points %d, want counted %v", caster, lvl, b.Points, want)
+						}
+						one := def
+						one.GateLevel = 1
+						if v := GearGate(in, 150, one); potions == 0 && gold == 0 && !v.Gated {
+							t.Errorf("caster %v mode %d clvl %d: gateLevel 1 left a destitute hero open", caster, mode, lvl)
+						}
+					}
+				}
+			}
+		}
+	}
+}

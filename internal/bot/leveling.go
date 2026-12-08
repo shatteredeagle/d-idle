@@ -19,10 +19,6 @@ import (
 // Leveling pieces of the loop (docs/bot.md "Leveling"): spend points, wear better gear, farm gold when poor,
 // the Run abstraction the planner works with, and the difficulty switch rules.
 
-// minPotionPrice is the cheapest potion a vendor sells in Normal (Minor Healing Potion, VERIFIED LIVE: 30 gold).
-// With less gold a potion trip cannot buy anything.
-const minPotionPrice = 30
-
 // ---- points --------------------------------------------------------------------------------------
 
 func pointsPending(s *d2.Snapshot) bool {
