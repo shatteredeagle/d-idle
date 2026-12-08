@@ -1765,6 +1765,16 @@
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-b-potion": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-sorc-b-potion": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
   }
  }
 }

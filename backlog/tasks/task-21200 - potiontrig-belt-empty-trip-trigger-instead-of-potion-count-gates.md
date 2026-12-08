@@ -38,6 +38,7 @@ owns:
   - "data/darklaunch/town.beltTrigger.json"
   - "data/seeds/heldout.d/earned15.json"
   - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/setup-banked.tsv"
 result: "Knob town.beltTrigger (default 0, dark; main unchanged, existing package tests pass with it off). On: hero goes to town when the belt and pack hold no healing potion, from clvl 3, gold above 500, a portal source (SoloLeveling's numbers; SoloPlay says clvl above 2, gold above 1000); the count gates stop holding or rerouting it: town count trips, road/tower kit counts and portal charges (task.kitWhyAt), admit road kit and kit floor tiers, kit band minimums. Rows level.fresh-andariel-b-potion and level.fresh-andariel-sorc-b-potion (Earned, 6 seeds each, 2780 to 2791 in earned15.json). Not run live."
 evidence: "go vet and go test of env, town, task, admit, bot; go run ./cmd/d2scenario validate; tools/preflight-local.sh"
