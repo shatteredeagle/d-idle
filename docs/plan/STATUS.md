@@ -261,6 +261,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8cadce7b8 12-08 17:31 `Merge agent/macsoakfinal: Merge branch 'main' into macsoakfinal` (macsoakfinal)
+- 1e416d8a0 12-08 17:29 `Merge branch 'main' into macsoakfinal` (-)
 - 37d0cf946 12-08 17:23 `Merge agent/earnedpal2: Merge branch 'main' into earnedpal2` (earnedpal2)
 - c54e1e582 12-08 17:23 `Merge agent/phase2arms: Merge branch 'main' into phase2arms` (phase2arms)
 - 9b5240a93 12-08 17:23 `Merge agent/taskids: Merge branch 'main' into taskids` (taskids)
@@ -269,6 +271,4 @@
 - ed9fa9521 12-08 17:17 `Merge branch 'main' into phase2arms` (-)
 - 0c9529cce 12-08 17:17 `Merge branch 'main' into taskids` (-)
 - 16e2ebb33 12-08 17:17 `Merge branch 'main' into dlapply` (-)
-- 38ab4eb5f 12-08 17:17 `Merge agent/relstable: Merge branch 'main' into relstable` (relstable)
-- 35a03ea72 12-08 17:15 `Merge branch 'main' into relstable` (-)
 <!-- statusgen:end -->
