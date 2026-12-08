@@ -7,13 +7,15 @@
 
 ## 0. Summary
 
+> CORRECTED 2026-12-08 (card gatefix): the registers' "inert" column was wrong for 3 of the 4 candidates checked (B03, B11, B12 are read on the attended bossrun path or the board-off campaign path; only B20 is inert). So EVERY other REMOVE verdict that rests on "inert" or "redundant" must be re-verified by reading ALL readers (grep the knob and the field in Go, in data and in docs/contracts) before any removal. Counts below are adjusted for B03, B11, B12 (REMOVE 45 to 42, KEEP 77 to 80); the rest of the table is unchanged.
+
 Verdicts over 209 rows (one per id of the four registers: A 47, B 47, C 60 plus one row for its unnumbered hardcore overlay, D 54), counted by script from the table in section 1:
 
 | verdict | rows | meaning here |
 |---|---|---|
 | ADOPT-PRIOR-ART | 64 | replace our rule or number with theirs (a concrete prior-art rule exists) |
-| KEEP | 77 | a measured failure is behind ours, it covers a mechanism they lack, it is the game rule, a user decision, meta/product, a fixture or a pointer whose target is judged elsewhere |
-| REMOVE | 45 | both sources have no such gate (their "none" is the decision we adopt) or ours is inert, and no measurement of ours stands behind it |
+| KEEP | 80 | a measured failure is behind ours, it covers a mechanism they lack, it is the game rule, a user decision, meta/product, a fixture or a pointer whose target is judged elsewhere |
+| REMOVE | 42 | both sources have no such gate (their "none" is the decision we adopt) or ours is inert, and no measurement of ours stands behind it |
 | UNKNOWN | 23 | cannot decide without a run, or the sources do not cover it |
 
 Top 5 changes (section 3 has the plan):
@@ -89,7 +91,7 @@ Columns: id; ours (value, short); origin of ours (from the register); SL; SP; ag
 |---|---|---|---|---|---|---|---|
 | B01 | Blood Raven clvl 9 caster / 8 melee | U SME | none (Normal while not done; after Den) | none (Normal until done) | SL=SP none | REMOVE | The only V (Soaky, clvl 6, belt 0) is a kit failure, not a level one. |
 | B02 | BR kit 4/2/2 and 250 gold hold | U | general chores | general chores | SL=SP none | ADOPT-PRIOR-ART | Drop the gold hold; kit via the trip rule (P5). U. |
-| B03 | act1 script MinLevel 6 | U | none | none | none | REMOVE | Inert (below B01). |
+| B03 | act1 script MinLevel 6 | U | none | none | none | KEEP | CORRECTED 2026-12-08: not inert, readers: cmd/d2bot/boss.go:427 (attended bossrun, B01 not in front), internal/boss/run.go:144. Was REMOVE. |
 | B04 | Smith gate clvl 8 + kit | V deaths on the walk + U count | no Smith | above clvl 6 | SP 7 ~ us 8 | ADOPT-PRIOR-ART | SP 7. Same as A26. |
 | B05 | barracks 11 (= A25) | S user | | | | ADOPT-PRIOR-ART | Duplicate of A25; NEEDS USER GO. |
 | B06 | imbue 20 (= A26) | V+U | | | | ADOPT-PRIOR-ART | Duplicate of A26. |
@@ -97,8 +99,8 @@ Columns: id; ours (value, short); origin of ours (from the register); SL; SP; ag
 | B08 | Andariel floor 11 / 10 merc | S user 2026-11-24 | none | refused under 11 (index), aborted under 12 in the script | SL none; SP = us (+1 in script) | KEEP | User-set and SP agrees. Optionally add SP's script abort at 12 (U). |
 | B09 | board act gate Andariel: melee 15/14, caster 18, Paladin 18 (21 without retreat), Sorc 18, Necro 18 provisional, 6 potions, torso | V CHEATED arena + owner decisions 2026-12-04/05 | none: no level, life, potion, resist, merc or gear test before any boss | 11 / 12 as B08 | SL none, SP 11; both far below us | ADOPT-PRIOR-ART | SP 11 (SL is stricter only in having no gate). Our 18 has CHEATED cells only (no weight under the run-label rule). NEEDS USER GO (owner decision rows). P3. |
 | B10 | Andariel kit 4 potions, TP, 3 mana, 2 antidotes at gold >= 150 | V parked heroes (andykit) + U counts | walk to the door, town for chores + 8 antidotes, drink when poison resist < 75 (almost always) | antidote (and thawing) trip when poison (cold) resist < 75 | SL=SP: buy at the door, never a hold | ADOPT-PRIOR-ART | Measured failure of our hold (andykit: Sorceress parked for antidotes, V register B). Their door trip instead. Claim that the shop sells no antidote before clvl 16 is U (register B, not checked). |
-| B11 | boss.andarielHold | U | none | none | | REMOVE | Inert with quests.board on (register B V). |
-| B12 | scriptlines Andariel minPotions 3 | U | none | none | | REMOVE | Redundant (B10 binds first). Its chicken 12 see C69. |
+| B11 | boss.andarielHold | U | none | none | | KEEP | CORRECTED 2026-12-08: not inert, readers: internal/task/gate.go:128, internal/task/campaign.go:49, internal/bot/routeguard.go:560 (board-off campaign path; docs/contracts/merc-policy.md, soak-gates.md). Was REMOVE. |
+| B12 | scriptlines Andariel minPotions 3 | U | none | none | | KEEP | CORRECTED 2026-12-08: not inert, reader: internal/boss/run.go:446 on the attended path (B10 does not cover it). Was REMOVE. Its chicken 12 see C69. |
 | B13 | OuterClear 5 hostiles, 70 % life | V attempts 7-9 (16 Dark Ones) | none | walkers kill Dark Shamans first along fixed points | SP similar intent | KEEP | Measured crowd. |
 | B14 | Andariel script 11 / NM 45 / Hell 65 | U for NM/Hell | none; NM/Hell Andariel every game | NM/Hell while teleport or clvl < 60, no floor | SL=SP no NM/Hell floor | REMOVE | NM/Hell parts U; Normal = B08. |
 | B20 | Duriel/Mephisto/Diablo encounter stubs disabled | U | n/a | n/a | | REMOVE | Inert. |
