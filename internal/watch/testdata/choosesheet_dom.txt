@@ -1,7 +1,7 @@
 == choose sheet, collapsed ==
 div.d-sheet [aria-describedby=d-sheet-5-d aria-labelledby=d-sheet-5-t aria-modal=true role=dialog]
   h2.d-sheet-title [tabindex=-1 id=d-sheet-5-t] "Choose Paladin Hammerdin?"
-  p.d-sheet-line [id=d-sheet-5-d] "Your hero will spend every new skill and stat point following this build. You can change it later for gold: a respec now costs 1234 gold and refunds every point."
+  p.d-sheet-line [id=d-sheet-5-d] "Your hero will spend every new skill and stat point following this plan. You can change it later for gold: a respec now costs 1234 gold and refunds every point."
   div.d-sheet-adv
     button.d-sheet-adv-btn [aria-controls=d-sheet-5-adv aria-expanded=false type=button] "Advanced: pick a different plan"
   div.d-sheet-row
@@ -10,7 +10,7 @@ div.d-sheet [aria-describedby=d-sheet-5-d aria-labelledby=d-sheet-5-t aria-modal
 == choose sheet, advanced open ==
 div.d-sheet [aria-describedby=d-sheet-5-d aria-labelledby=d-sheet-5-t aria-modal=true role=dialog]
   h2.d-sheet-title [tabindex=-1 id=d-sheet-5-t] "Choose Paladin Hammerdin?"
-  p.d-sheet-line [id=d-sheet-5-d] "Your hero will spend every new skill and stat point following this build. You can change it later for gold: a respec now costs 1234 gold and refunds every point."
+  p.d-sheet-line [id=d-sheet-5-d] "Your hero will spend every new skill and stat point following this plan. You can change it later for gold: a respec now costs 1234 gold and refunds every point."
   div.d-sheet-adv
     button.d-sheet-adv-btn [aria-controls=d-sheet-5-adv aria-expanded=true type=button] "Advanced: pick a different plan"
     div.d-sheet-pick [aria-label=Plan role=radiogroup id=d-sheet-5-adv]

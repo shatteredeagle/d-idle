@@ -59,7 +59,7 @@ func TestPageLinkMatrix(t *testing.T) {
 			links[s.Href] = true
 		}
 	}
-	for _, want := range []string{"/watch?live=1", "/watch/inventory", "/watch/skills", "/watch/points", "/watch/points?tab=build", "/watch/vault",
+	for _, want := range []string{"/watch?live=1", "/watch/inventory", "/watch/skills", "/watch/points", "/watch/loadout", "/watch/vault",
 		"/watch/characters", "/watch/return", "/watch/hall", "/watch/policy", "/watch?live=1&drawer=onboarding"} {
 		if !links[want] {
 			t.Errorf("nav.json has no link to %s", want)

@@ -53,7 +53,7 @@ func mountPages(m *http.ServeMux, sim *watch.Sim, class string) {
 	m.Handle("/watch/art/", artH)
 	mountDemos(m)
 	hallFixture(m)
-	mountBuilds(m)
+	mountBuilds(m, class)
 	rc := returnFixture()
 	rh := rc.ReturnHandler(nil)
 	for _, p := range watch.ReturnRoutes {
