@@ -258,6 +258,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a14c480d4 12-08 17:23 `Merge agent/dlapply: Merge branch 'main' into dlapply` (dlapply)
+- 16e2ebb33 12-08 17:17 `Merge branch 'main' into dlapply` (-)
 - 38ab4eb5f 12-08 17:17 `Merge agent/relstable: Merge branch 'main' into relstable` (relstable)
 - 35a03ea72 12-08 17:15 `Merge branch 'main' into relstable` (-)
 - 1fd1b66e9 12-08 17:04 `Merge agent/planrespecgold: Merge branch 'main' into planrespecgold` (planrespecgold)
@@ -266,6 +268,4 @@
 - cde0f90f2 12-08 16:44 `Merge agent/soloplaygates2: soloplaygates2: SoloPlay class files, attack overrides, boss scripts addendum` (soloplaygates2)
 - ab7c9b7b4 12-08 16:44 `Merge agent/slgatesadd: slgatesadd: card assignee` (slgatesadd)
 - f5e07bbf6 12-08 16:24 `Merge branch 'main' into relstable` (-)
-- 9c0c295b7 12-08 16:09 `Merge branch 'main' into planrespecgold` (-)
-- 9e8e7a2e1 12-08 16:05 `Merge agent/dlreview: Merge branch 'main' into dlreview` (dlreview)
 <!-- statusgen:end -->
