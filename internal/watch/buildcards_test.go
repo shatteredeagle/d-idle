@@ -39,9 +39,6 @@ func TestBuildCardsDOM(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if det.DefenseByDifficulty == nil {
-		t.Log("note: the first catalogue build has no defenseByDifficulty; the golden does not show that line")
-	}
 	// the Auto-spend switch reads the real state JSON: unlocked, locked and on, locked and paused (card autoallocgrad)
 	unlocked := d.BuildView().State
 	if r := d.SetBuild("paladin-normal30", false); !r.OK {

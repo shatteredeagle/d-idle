@@ -146,7 +146,7 @@ func TestSetBuildLocksAndRefusesSwitch(t *testing.T) {
 		t.Errorf("idempotent: %+v", r)
 	}
 	r := d.SetBuild("pal_x", true)
-	if r.OK || r.Status != 409 || r.Code != "locked" || !strings.Contains(r.Reason, "pal_a") || !strings.Contains(r.Reason, "respec") {
+	if r.OK || r.Status != 409 || r.Code != "locked" || strings.Contains(r.Reason, "pal_a") || !strings.Contains(r.Reason, "respec") {
 		t.Errorf("switch while locked: %+v", r)
 	}
 	// the lock survives a restart (new desk, same state dir)
@@ -279,7 +279,8 @@ func TestAutoSpendToggleTwoClasses(t *testing.T) {
 		f := newAllocFake(c.class)
 		d := f.desk(t, dir)
 		f.p.Level, f.p.SkillPoints = 5, 1
-		if r := d.SetAutoSpend(false, 0); r.OK || r.Status != 409 || r.Code != "no_build" {
+		// one switch for a hero with or without a build: no refusal without a lock (card planroad)
+		if r := d.SetAutoSpend(false, 0); !r.OK || !r.Already {
 			t.Errorf("%s: toggle without a lock: %+v", c.build, r)
 		}
 		d.SetBuild(c.build, false)

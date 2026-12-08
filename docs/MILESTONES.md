@@ -34,7 +34,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 482 | 140 | 7 | 2 | 224 | 0 | 109 | 29% | 2026-12-08 | 230 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 484 | 140 | 7 | 2 | 226 | 0 | 109 | 29% | 2026-12-08 | 230 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-24 Research and reviews | 68 | 62 | 0 | 0 | 4 | 0 | 1 | 91% | 2026-12-07 | 5 | TASK-1512 didlestatus |
 | m-8 Fork and upstream sync | 17 | 16 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-06 | 0 | - |
