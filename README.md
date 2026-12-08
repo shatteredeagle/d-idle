@@ -71,7 +71,7 @@ didle never checks or downloads by itself. `didle --update --check` asks whether
 downloads, verifies signature, size and hash, stages the new version and asks before installing; `didle --rollback` goes back one
 version. Your `data/` folder is never replaced. A once-per-start version check can be switched on in the settings
 (`update_check`, default off), and `DIDLE_UPDATE=off` disables every outbound update call. Details: [docs/standalone-update.md](docs/standalone-update.md).
-No update feed is currently running (the old friends' feed was retired 2026-12-07) and a new update path is planned; install 0.1.5 by hand (see the release notes) and expect no update prompt.
+Install 0.1.5 by hand: stop didle, download the bundle for your system, unpack over the old folder (your hero saves stay in your data folder). 0.1.4 and earlier cannot update themselves to this release (details: docs/design/update-path-2026-12-08.md). Automatic updates are off by default (`update_check`) and the update path is being finished: see Known issues in the release notes.
 
 ### Licence and source
 
