@@ -12,6 +12,9 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
       (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
       [--branch agent/x]
 
+The id is the next free number across this checkout, origin/main and every other worktree, reserved under the git common dir
+(tools/backlog/taskids.py); a reserved id of an abandoned branch is skipped, never reused, so gaps are fine.
+
 `branch:` is written from the current git branch when it is agent/*, or from --branch. A harness worktree branch
 (worktree-agent-...) is not the branch that merges, so nothing is written and a note asks for --branch. Several cards
 may carry the same `branch:` (one branch, many cards, docs/backlog-howto.md): auto-done sets all of them Done.
@@ -34,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check as scheme  # noqa: E402
 import milestone_map  # noqa: E402
+import taskids  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -157,6 +161,21 @@ def created_path(output):
     return Path(m.group(1).strip())
 
 
+def renumber(path, n):
+    """Give the card the allocated id n (id line and file name); -> the new path."""
+    m = taskids.NAME.match(path.name)
+    text = path.read_text()
+    if not m or int(m.group(1)) == n:
+        return path
+    text = re.sub(r"^id: TASK-\d+", f"id: TASK-{n}", text, count=1, flags=re.M)
+    new = path.with_name(f"task-{n} - {m.group(2)}.md")
+    if new.exists():
+        raise ValueError(f"{new} exists")
+    path.write_text(text)
+    path.rename(new)
+    return new
+
+
 def resolve_milestone(want, branch, ms_dir):
     """-> (milestone id, "") or (None, error). want: an id or a title (any case); None: the branch map's default."""
     names = milestone_map.load_milestones(ms_dir)
@@ -173,7 +192,7 @@ def resolve_milestone(want, branch, ms_dir):
                   + ", ".join(f"{i} {t}" for i, t in names.items()))
 
 
-def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.parents[1] / "backlog" / "tasks", milestones_dir=None):
+def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.parents[1] / "backlog" / "tasks", milestones_dir=None, alloc=taskids.allocate):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("title")
     ap.add_argument("--card", required=True)
@@ -233,6 +252,8 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     shared = siblings(tasks_dir, branch) if branch else []
     if shared:
         sys.stderr.write(f"note: {branch} already carries {', '.join(shared)}; this card joins that branch group (all are set Done at merge)\n")
+    # The CLI numbers from its own checkout; take a reserved id that is free in every worktree and origin/main instead.
+    new_id = alloc(Path(tasks_dir).resolve().parents[1])
     cmd = ["backlog", "task", "create", a.title, "-s", a.status, "--plain", "-a", a.assignee]
     for x in [a.component, a.kind] + a.label:
         cmd += ["-l", x]
@@ -253,6 +274,8 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
         sys.stderr.write(r.stdout + r.stderr)
         return 1
     path = created_path(r.stdout)
+    if new_id:
+        path = renumber(path, new_id)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
                                                                        a.no_milestone, a.verify, a.wireframe,
                                                                        controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))

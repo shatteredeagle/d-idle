@@ -10,7 +10,7 @@ import (
 // rules with the constants over the item counts that reach them (zero-diff proof).
 func TestTownConstKnobsZeroDiff(t *testing.T) {
 	d := env.DefaultTownTuning()
-	if d.PotionTripMinGold != minPotionPrice || d.LeftBehindPackPct != leftBehindPackPct ||
+	if d.LeftBehindPackPct != leftBehindPackPct ||
 		d.PovertyWalkMinItems != povertyWalkMinItems || d.PovertyPortalMinItems != povertyPortalMinItems {
 		t.Fatalf("defaults %+v differ from the old constants", d)
 	}

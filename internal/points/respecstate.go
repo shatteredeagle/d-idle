@@ -26,6 +26,11 @@ type RespecIntent struct {
 	Table      string    `json:"table"` // source table the step belongs to
 	Phase      string    `json:"phase"`
 	At         time.Time `json:"at"`
+	// A respec the player ordered to change plan (switch.go): Kind is SpendFree or SpendGold ("" = a plan step), To is the
+	// new build, Order the payment id, Price the gold of a gold respec. The lock moves to To when the reset is read back.
+	Kind  string `json:"kind,omitempty"`
+	Order string `json:"order,omitempty"`
+	Price int    `json:"price,omitempty"`
 }
 
 // BeginRespec stores the intent (phase reset). It refuses nothing: a second call replaces the first (a retry).
@@ -46,9 +51,24 @@ func (s *Store) ResetDone(now time.Time) (bool, error) {
 		if c.RespecIntent == nil {
 			return false
 		}
-		c.RespecIntent.Phase = PhaseSpend
-		c.ActiveTable = c.RespecIntent.To
+		in := c.RespecIntent
+		in.Phase = PhaseSpend
 		c.Changed = now
+		if in.Kind == "" {
+			c.ActiveTable = in.To
+			return true
+		}
+		// The player's switch: the reset is booked now (a token used or a gold respec paid) and the hero follows the new plan.
+		if in.Kind == SpendFree {
+			if c.FreeRespecs == nil {
+				c.FreeRespecs = map[string]string{}
+			}
+			c.FreeRespecs[in.Difficulty] = RespecDone
+		} else {
+			c.Respecs++
+		}
+		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt = in.To, true, in.AtClvl, now
+		c.Plan, c.PlanAtLevel, c.ActiveTable = "", 0, ""
 		return true
 	})
 }
@@ -57,6 +77,10 @@ func (s *Store) ResetDone(now time.Time) (bool, error) {
 // respec seen done by the quest word alone (taken by hand, design 3.7) flips the table the same way.
 func (s *Store) CompleteRespec(difficulty, to string, now time.Time) error {
 	_, err := s.update(func(c *Settings) bool {
+		if in := c.RespecIntent; in != nil && in.Kind != "" { // the player's switch was booked by ResetDone
+			c.RespecIntent, c.Changed = nil, now
+			return true
+		}
 		if c.FreeRespecs == nil {
 			c.FreeRespecs = map[string]string{}
 		}

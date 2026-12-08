@@ -1,0 +1,10 @@
+{
+ "earnedpal2_paladin_before_andariel": {
+  "key": "earnedpal2",
+  "decided": "2026-12-08 (coordinator brief, card earnedpal2)",
+  "registered_before_any_run": true,
+  "claim": "Fresh Paladin (level.fresh-andariel-b, sololeveling_paladin_start + leveler.gearScore 1) plays to Andariel; the run exports the earned before_andariel snapshot (split merged after runs 2620-2627), zero setup writes",
+  "seeds": {"paladin": [2628, 2629, 2630, 2631]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}

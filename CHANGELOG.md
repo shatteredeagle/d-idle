@@ -17,6 +17,20 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into gatekn2 <!--sg:agent/gatekn2-->
+- Merge branch 'main' into macsoakfinal <!--sg:agent/macsoakfinal-->
+- Merge branch 'main' into earnedpal2 <!--sg:agent/earnedpal2-->
+- Merge branch 'main' into phase2arms <!--sg:agent/phase2arms-->
+- Merge branch 'main' into taskids <!--sg:agent/taskids-->
+- Merge branch 'main' into dlapply <!--sg:agent/dlapply-->
+- Merge branch 'main' into relstable <!--sg:agent/relstable-->
+- Merge branch 'main' into planrespecgold <!--sg:agent/planrespecgold-->
+- cloudlab2: leakcheck fix <!--sg:agent/cloudlab2-->
+- soloplaygates2: SoloPlay class files, attack overrides, boss scripts addendum <!--sg:agent/soloplaygates2-->
+- slgatesadd: card assignee <!--sg:agent/slgatesadd-->
+- Merge branch 'main' into dlreview <!--sg:agent/dlreview-->
+- Merge branch 'main' into attnlive <!--sg:agent/attnlive-->
+- Merge branch 'main' into planrespecgo <!--sg:agent/planrespecgo-->
 - Merge branch 'main' into attnfix <!--sg:agent/attnfix-->
 - Merge branch 'main' into dangerelem <!--sg:agent/dangerelem-->
 - Merge branch 'main' into cloudlab <!--sg:agent/cloudlab-->

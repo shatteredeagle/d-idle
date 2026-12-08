@@ -33,7 +33,7 @@ owns:
   - "backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaults-unchanged.md"
 exclusive: []
 contracts: []
-result: "H08-H10, H14 are knobs (town.potionTripMinGold 30, leftBehindPackPct 80, povertyWalkMinItems 4, povertyPortalMinItems 6; campaign.hireGoldAct2/3/5 1000/1500/20000), defaults unchanged, zero-diff tests; not verified live."
+result: "H08-H10, H14 are knobs (H08 potionTripMinGold is the gatekn2 knob resource.potionTripMinGold 30, not duplicated here; leftBehindPackPct 80, povertyWalkMinItems 4, povertyPortalMinItems 6; campaign.hireGoldAct2/3/5 1000/1500/20000), defaults unchanged, zero-diff tests; not verified live."
 ---
 
 ## Description

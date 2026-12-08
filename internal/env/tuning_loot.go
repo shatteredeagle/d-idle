@@ -48,6 +48,7 @@ type LootTuning struct {
 	VaultRevealGoldConfirm int // gold from which the page asks for a confirm step before a gold reveal
 	VaultRevealMethods     int // which payments the Vault page offers for a reveal, a bit mask: 1 Free (Cain, scrolls, tome charge), 2 Ether, 4 Gold; default 4 (hidden for now: user decision 2026-11-21)
 	RulesEngine            int // loot rules engine stage: 0 off, 1 ground (default), 2 ground and tidy, 3 plus sell
+	RulesEngineLate        int // [dark-launch] stages 2 and 3 as their own knob: 0 off (default), 1 tidy, 2 tidy and sell; needs RulesEngine >= 1
 }
 
 func DefaultLootTuning() LootTuning {
@@ -112,6 +113,7 @@ func lootKnobs() []Knob {
 		lootK("goldMaxDanger", "Gold: max pack danger", "level", "Highest pack danger (0 none, 1 champions or shamans, 2 elite, 3 deadly) at which a mid-fight grab is still made.", d.GoldMaxDanger, 0, 3, true),
 		lootK("goldMinLifePct", "Gold: min life", "percent", "Below this life percent gold is ignored (survival comes first).", d.GoldMinLifePct, 0, 100, false),
 		lootK("rulesEngine", "Loot rules engine stage", "stage", "0: today's pickit and tidy table decide. 1 (default): the loot rules engine (docs/lootrules.md, Starter preset = today's pickit written as rules) decides what to pick up from the ground, with today's strictness, minimum priority, per-cell and small-gold filters still applied on top. 2: ground and the tidy chore's stash and drop decisions. 3: plus the sell chore (the five sell decisions of docs/lootrules.md section 13: marks first, then the sell rules, then the ground rules as the pickit judges today). If the engine errors or panics, that one decision falls back to today's code and is logged once.", d.RulesEngine, 0, 3, false),
+		lootK("rulesEngineLate", "Loot rules engine: tidy and sell stages", "stage", "[dark-launch] Stages 2 and 3 of loot.rulesEngine as their own knob (split 2026-12-08, docs/research/darklaunch-review-2026-12-08.md; stage 1 is the closed default of loot.rulesEngine). 0 (default): the ground stage only. 1: also the tidy chore's stash and drop decisions. 2: also the sell chore. Needs loot.rulesEngine 1 or more; the higher of the two settings wins, so an old loot.rulesEngine 2 or 3 still works. Not proven: the tidy replay differential comes first.", d.RulesEngineLate, 0, 2, false),
 		lootK("goldRetries", "Gold: pickup retries", "count", "Failed pickups of one pile, over all calls, before it is given up.", d.GoldRetries, 1, 10, true),
 		lootK("memCap", "Loot memory: size", "count", "Remembered drops kept at most; the lowest value is evicted.", d.MemCap, 4, 512, true),
 	}

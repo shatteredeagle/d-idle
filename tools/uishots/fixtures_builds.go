@@ -22,7 +22,7 @@ func mountBuilds(m *http.ServeMux, class string) {
 	if kind.name == "" {
 		kind = builtClasses["paladin"]
 	}
-	p := d2.Player{Class: kind.class, Level: 14, Strength: 30, Vitality: 40, StatPoints: 3, SkillPoints: 1, Gold: 1240}
+	p := d2.Player{Class: kind.class, Level: 14, Strength: 30, Vitality: 40, StatPoints: 3, SkillPoints: 1, Gold: 1240, StashGold: 20000, Area: 1}
 	tb := points.Tables{
 		Classes: []*data.CharClass{{Name: kind.name, Code: kind.code, Str: 25, LifePerVit: 12, ManaPerEnergy: 6}},
 		Skills:  []*data.Skill{{ID: 96, Key: kind.skills[0], Name: kind.skills[0], Class: kind.code, Page: 1, ReqLevel: 1, MaxLevel: 20, Aura: true}},
@@ -34,14 +34,16 @@ func mountBuilds(m *http.ServeMux, class string) {
 	newDesk := func(hero string) *points.Desk {
 		// a locked build that took over its later table (the allocator handoff line, cards #1155 and #1176): the Build tab and the Points page
 		// then carry the long plan sentence and the spent / unspent / waiting text
-		if hero == "Locked" {
-			os.WriteFile(filepath.Join(dir, "Locked.points.json"), []byte(kind.locked), 0o600)
+		for _, h := range []string{"Locked", "Switch", "SwitchGold"} {
+			if hero == h {
+				os.WriteFile(filepath.Join(dir, h+".points.json"), []byte(kind.locked), 0o600)
+			}
 		}
 		// the same hero with Auto-spend off (plan=paused): the points wait, the plus buttons and the Waiting on you section show
 		if hero == "Paused" {
 			os.WriteFile(filepath.Join(dir, "Paused.points.json"), []byte(strings.Replace(kind.locked, `"autopilot":true`, `"autopilot":true,"autoSpend":false`, 1)), 0o600)
 		}
-		return points.NewDesk(points.Config{
+		d := points.NewDesk(points.Config{
 			Hero: hero, T: tb, Dir: dir,
 			Builds: func() []points.BuildInfo {
 				k := kind.skills
@@ -61,6 +63,13 @@ func mountBuilds(m *http.ServeMux, class string) {
 			Player: func() *d2.Player { q := p; return &q },
 			Fresh:  func(context.Context) (*d2.Player, error) { q := p; return &q, nil },
 		})
+		// the player's plan switch (card planrespecgo): Switch has the free respec open, SwitchGold has it used and a paid respec ready,
+		// Locked has it used and no paid respec (the plan page then says why the button is closed)
+		tok := map[string]d2.RespecToken{"Switch": d2.TokenOpen, "SwitchGold": d2.TokenUsed, "Locked": d2.TokenUsed}
+		if t, ok := tok[hero]; ok {
+			d.SetSwitch(&points.SwitchHooks{Token: func(int) d2.RespecToken { return t }, GoldReady: hero == "SwitchGold"})
+		}
+		return d
 	}
 	// the page's query plan=1 (the poll carries it as the Referer) picks the hero whose build is locked on its later plan; every other
 	// builds page keeps the unlocked hero (the Choose flow needs it)
@@ -70,7 +79,16 @@ func mountBuilds(m *http.ServeMux, class string) {
 		return api.Handler()
 	}
 	plain, locked, paused := serve("Fixture"), serve("Locked"), serve("Paused")
+	sw, swGold := serve("Switch"), serve("SwitchGold")
 	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.Contains(r.Referer(), "plan=switchgold") {
+			swGold.ServeHTTP(w, r)
+			return
+		}
+		if strings.Contains(r.Referer(), "plan=switch") {
+			sw.ServeHTTP(w, r)
+			return
+		}
 		if strings.Contains(r.Referer(), "plan=paused") {
 			paused.ServeHTTP(w, r)
 			return

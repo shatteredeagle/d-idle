@@ -48,7 +48,6 @@ type TownTuning struct {
 	GreetingWaitS         int // after clicking an NPC, wait this long for its menu (first contact plays a speech of about 60 s)
 	GreetingSkip          int // how a first-contact NPC greeting is skipped: 0 wait, 1 click the NPC again, 2 Esc then click, 3 click the NPC tile without hover (internal/town/skip.go)
 	SpareKeep             int // spare potions (pickit tier C) and identify scrolls kept per item code when a full pack is sold down; the surplus is sold
-	PotionTripMinGold     int // no potion purchase or potion-driven trip below this gold; 30 = the old constant (cheapest potion)
 	LeftBehindPackPct     int // pack fill (percent) from which left-behind valuables raise a trip; 80 = the old constant
 	PovertyWalkMinItems   int // sellable items a poor hero wants before walking to town without a portal scroll; 4 = the old constant
 	PovertyPortalMinItems int // the same with a portal scroll; 6 = the old constant
@@ -85,7 +84,7 @@ func DefaultTownTuning() TownTuning {
 		BeltFillPct: 100, TPScrollTarget: 2, TPTomeTarget: 7, LooseScrollKeep: 2, TPReserve: 2, TPTomeMinGold: 450, IDScrollTarget: 2, MinGoldReserve: 100, KeyTarget: 0,
 		RepairBelowPct: 30, StashGoldBase: 300, StashGoldPerLvl: 50, SellJunk: 1, BeltBuyLevel: 10,
 		NPCStopDist: 4, NPCOpenTries: 3, UITimeoutMs: 2500, ClickSettleMs: 150, MoveTries: 3, BeltUpgradeMax: 8, DropTries: 6, CursorStuckMax: 3,
-		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, BeltTrigger: 0, MPCapEarly: 0, MPCapLevel: 0, FutileMinutes: 10, MakeRoomMin: 5, PotionTripMinGold: 30, LeftBehindPackPct: 80, PovertyWalkMinItems: 4, PovertyPortalMinItems: 6, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
+		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, BeltTrigger: 0, MPCapEarly: 0, MPCapLevel: 0, FutileMinutes: 10, MakeRoomMin: 5, LeftBehindPackPct: 80, PovertyWalkMinItems: 4, PovertyPortalMinItems: 6, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
 		PotionsFirst: 1, TPFirstLevel: 0, TPScrollPotions: 2, SellLowGems: 1, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, WithdrawShop: 1, RepairLatch: 1, EquipKindFails: 2,
 		TidyEnabled: 1, TidyMaxActions: 12, TidyMinPackPct: 60, MercReserve: 1,
 	}
@@ -143,7 +142,6 @@ func townKnobs() []Knob {
 		townK("greetingSkip", "NPC greeting skip", "mode", "How the first-contact greeting is skipped when the menu is not open 1 s after the click: 0 wait it out (greetingWaitS), 1 click the NPC again, 2 Esc then click again, 3 left click on the NPC tile without hover. docs/npc-skip.md.", d.GreetingSkip, 0, 3, false),
 		townK("futileGoldStep", "Futile trip back-off", "gold", "After a town visit could not fix a trip reason, do not ask again until gold grew by this.", d.FutileGoldStep, 0, 5000, false),
 		townK("makeRoomMin", "Make room: trip interval", "min", "Valuables left on the ground for lack of room raise a town trip below the 80 percent pack line when the pack holds something sellable, but not sooner than this after the last trip. 0 keeps only the 80 percent line.", d.MakeRoomMin, 0, 60, false),
-		townK("potionTripMinGold", "Potion trip: min gold", "gold", "No potion purchase and no potion-driven town trip below this much gold (the cheapest potion, a Minor Healing Potion, costs 30). H08 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: SoloLeveling C18 buys no potion under 450 gold, Kolbot-SoloPlay C19 checks potions only above 1000 gold (priorart-sololeveling-gates-2026-12-08.md, priorart-soloplay-gates-2026-12-08.md, S); the old constant 30.", d.PotionTripMinGold, 0, 2000, false),
 		townK("leftBehindPackPct", "Left-behind trip: pack full", "%", "Valuables left on the ground raise a town trip once the pack is at least this full (town.makeRoomMin can raise it earlier when something is sellable). H10 in docs/research/gates-hardcoded-2026-12-08.md. Prior art: none; the old constant 80.", d.LeftBehindPackPct, 0, 100, false),
 		townK("povertyWalkMinItems", "Poverty sell: items on foot", "items", "A poor hero without a portal scroll walks to town to sell junk only with this many sellable items (resource.povertySellMin can only raise it). H09. Prior art: none: SoloLeveling and SoloPlay trip on an empty belt, not on junk; the old constant 4.", d.PovertyWalkMinItems, 1, 16, false),
 		townK("povertyPortalMinItems", "Poverty sell: items with portal", "items", "The same with a town portal scroll, which the trip burns (100 gold): fewer items lose money (D2DECON, V). H09. Prior art: none; the old constant 6.", d.PovertyPortalMinItems, 1, 20, false),
