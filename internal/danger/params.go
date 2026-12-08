@@ -15,6 +15,10 @@ type Params struct {
 	BadScreens           float64         `json:"badScreens"` // bad pack = typical + this many screens of units (I)
 	FastRun              int             `json:"fastRun"`    // run velocity from which a monster is flagged fast (U)
 	ClvlBands            []int           `json:"clvlBands"`  // clvl columns of Pay.XPByClvl (as areamon-table.csv)
+	// ElemDMPct scales the elemental on-hit term by the monlvl DM row like the physical term (the game's own rule,
+	// bot.monDmgPct 1; V read of the columns, docs/research/danger-elemental-scale-2026-12-08.md). false is the shipped
+	// table (points); the callers that build a table from the bot knobs set it from bot.monDmgPct.
+	ElemDMPct bool `json:"elemDmgPct"`
 	// AreaUnits is the measured population (areaunits.json); nil keeps the Levels.txt formula for everything.
 	AreaUnits *AreaUnits `json:"-"`
 }
