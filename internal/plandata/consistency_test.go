@@ -297,6 +297,8 @@ func TestBuildTablesConsistent(t *testing.T) {
 			t.Errorf("%s finding is fixed, remove it from %s: %s", what, ratchetPath, a)
 		}
 	}
+	// Shown only when a finding below fails: a one-off failure then names the inputs it saw.
+	t.Logf("inputs: %d build tables, %d profiles, %d capability skills, ratchet %d cap + %d known", tables, len(profiles.Profiles), len(caps.Skills), len(rt.Cap), len(rt.Known))
 	compare("cap", capHits, rt.Cap)
 	compare("consistency", hits, rt.Known)
 	t.Logf("reported, not failing: %d rows above the per-level skill cap (U on Game.exe), %d other known findings", len(capHits), len(hits))
