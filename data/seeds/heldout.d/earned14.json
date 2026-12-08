@@ -1,0 +1,10 @@
+{
+ "earned14_sorc_c": {
+  "key": "earned14",
+  "decided": "2026-12-08 (coordinator brief, card sorcseeds)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Sorceress to a killed Andariel on the vitality-first variant build (level.fresh-andariel-sorc-c, sololeveling table variant plus leveler.gearScore 1); fresh seeds because 2710 to 2713 are spent; zero setup writes",
+  "seeds": {"sorc-c": [2730, 2731, 2732, 2733, 2734, 2735, 2736, 2737]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
