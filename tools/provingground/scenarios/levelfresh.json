@@ -302,6 +302,67 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-sorc-c",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the vitality-first variant of the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2710,
+     2711,
+     2712,
+     2713
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sorceress_leveling_vitfirst"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card sorcfaith (sorc-c = sorc-b on the OUR vitfirst variant, sorc-b is back on the faithful SoloLeveling table). Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-c) = trigger.build sololeveling_sorceress_leveling plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-act2",
    "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays on after Andariel into Act 2, zero setup writes; the run ends at the cap, not at the kill",
    "kind": "e2e",

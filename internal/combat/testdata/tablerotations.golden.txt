@@ -3082,6 +3082,35 @@ build-sorceress_fire_normal30.json clvl 6: attack Fire Bolt; buffs [Frozen Armor
 build-sorceress_fire_normal30.json clvl 7: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sorceress_fire_normal30.json clvl 8: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sorceress_fire_normal30.json clvl 9: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 10: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 11: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 12: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 13: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 14: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 15: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 16: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 17: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 18: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 19: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 20: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 21: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 22: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 23: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 24: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 25: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 26: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 27: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 28: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 29: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 2: attack Fire Bolt; buffs ; auras 
+build-sorceress_leveling_vitfirst.json clvl 30: attack Fire Ball|Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 3: attack Fire Bolt; buffs ; auras 
+build-sorceress_leveling_vitfirst.json clvl 4: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 5: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 6: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 7: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 8: attack Fire Bolt; buffs [Frozen Armor]; auras 
+build-sorceress_leveling_vitfirst.json clvl 9: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sorceress_normal30.json clvl 10: attack Charged Bolt; buffs ; auras 
 build-sorceress_normal30.json clvl 11: attack Charged Bolt; buffs ; auras 
 build-sorceress_normal30.json clvl 12: attack Charged Bolt; buffs [Frozen Armor]; auras 

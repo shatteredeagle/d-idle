@@ -75,9 +75,9 @@ func TestMainTablesReachDeclaredFloors(t *testing.T) {
 			t.Errorf("known_flags.txt lists %q but it no longer fails: delete the line", k)
 		}
 	}
-	// the card's own table is clean, every road
+	// the card's own table (our vitality-first variant, card sorcfaith) is clean, every road
 	for _, r := range rs {
-		if r.Table == "sololeveling_sorceress_leveling" && r.Status != OK {
+		if r.Table == "sorceress_leveling_vitfirst" && r.Status != OK {
 			t.Errorf("%s", r.Line())
 		}
 	}

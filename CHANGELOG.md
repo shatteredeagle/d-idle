@@ -17,6 +17,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into gatesA <!--sg:agent/gatesA-->
+- Merge branch 'main' into gatesd <!--sg:agent/gatesD-->
+- Merge branch 'main' into gatesb <!--sg:agent/gatesB-->
+- Merge branch 'main' into soloplaygates <!--sg:agent/soloplaygates-->
+- Merge branch 'main' into gatesC <!--sg:agent/gatesC-->
+- sorcfaith: faithful SoloLeveling Sorceress table restored, vitality-first kept as variant, sorc-c row <!--sg:agent/sorcfaith-->
 - meleefloor: research doc on the melee life floor of the underground_passage road, card <!--sg:agent/meleefloor-->
 - Merge branch 'main' into reachtriage <!--sg:agent/reachtriage-->
 - Merge branch 'main' into reachtest <!--sg:agent/reachtest-->
