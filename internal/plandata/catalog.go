@@ -76,7 +76,9 @@ type Build struct {
 	DefaultVariant string       `json:"defaultVariant"`
 	Identity       string       `json:"identity"`
 	// PlayStyle is one plain line on how the hero fights ("Fights from range."); empty when not written. No strength words.
-	PlayStyle           string               `json:"playStyle,omitempty"`
+	PlayStyle string `json:"playStyle,omitempty"`
+	// Group is "" for a plan we vetted and GroupCommunity for the skill orders of a public bot (shown folded, never preselected).
+	Group               string               `json:"group,omitempty"`
 	Summary             string               `json:"summary"`
 	Pros                []string             `json:"pros"`
 	Cons                []string             `json:"cons"`
@@ -107,8 +109,10 @@ type CatalogDoc struct {
 	Version    int             `json:"version"`
 	Note       string          `json:"note"`
 	Thresholds json.RawMessage `json:"thresholds"`
-	Builds     []Build         `json:"builds"`
-	Uncovered  []Uncovered     `json:"uncovered"`
+	// SkillWords is the plain on-screen wording of the skills a plan can feature (see planfacts.go).
+	SkillWords map[string]SkillWord `json:"skillWords"`
+	Builds     []Build              `json:"builds"`
+	Uncovered  []Uncovered          `json:"uncovered"`
 }
 
 //go:embed build-catalog.json
@@ -166,6 +170,9 @@ func ParseCatalog(raw []byte, fsys fs.FS) (*CatalogDoc, error) {
 	classes := classIDs(fsys)
 	if len(d.Thresholds) == 0 || string(d.Thresholds) == "null" {
 		return nil, fmt.Errorf("catalog: no thresholds block")
+	}
+	if err := validateSkillWords(d.SkillWords); err != nil {
+		return nil, err
 	}
 	owner := map[string]string{}
 	ids := map[string]bool{}
@@ -235,6 +242,9 @@ func (b *Build) validate(tables, classes map[string]bool) error {
 	}
 	if err := b.validateVariants(); err != nil {
 		return fail(err)
+	}
+	if b.Group != "" && b.Group != GroupCommunity {
+		return fail(fmt.Errorf("group %q is neither empty nor %q", b.Group, GroupCommunity))
 	}
 	if err := textOK("identity", b.Identity, maxIdentity); err != nil {
 		return fail(err)

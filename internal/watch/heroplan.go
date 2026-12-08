@@ -13,6 +13,9 @@ type HeroPlan struct {
 	Name  string `json:"name"`
 	Style string `json:"style"`
 	Proof string `json:"proof"`
+	// Facts is the plan's plain-words facts for the table the hero follows (the "You will see" lines among them); nil when
+	// they cannot be built.
+	Facts *plandata.Facts `json:"facts,omitempty"`
 }
 
 // SetPlanSource sets where /api/hero reads the plan table the hero follows (nil or "": no plan block).
@@ -32,5 +35,9 @@ func PlanForTable(table, class string) *HeroPlan {
 	if err != nil || (class != "" && !strings.EqualFold(b.Class, class)) {
 		return nil
 	}
-	return &HeroPlan{Name: b.Name, Style: b.PlayStyle, Proof: b.ProofLine()}
+	hp := &HeroPlan{Name: b.Name, Style: b.PlayStyle, Proof: b.ProofLine()}
+	if f, err := doc.Facts(b, table); err == nil {
+		hp.Facts = f
+	}
+	return hp
 }

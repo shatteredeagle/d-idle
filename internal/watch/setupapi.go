@@ -76,21 +76,39 @@ func (a *SetupAPI) gameCheck() GameCheckView {
 	return GameCheckView{Schema: GameCheckSchema, Installed: rep.Found, Ready: rep.Ready(), Report: rep}
 }
 
-// PlanView is one vetted plan of the catalogue.
+// PlanView is one plan of the catalogue. Facts says what the plan is and what the hero will be doing at levels 12, 18 and
+// 30 in plain words (no ratings, no pros and cons); the older flat fields stay for the pages that read them.
 type PlanView struct {
-	ID        string `json:"id"`
-	Name      string `json:"name"`
-	Class     string `json:"class"`
-	Identity  string `json:"identity"`
-	PlayStyle string `json:"playStyle"` // one plain line on how the hero fights; empty when not written
-	Proof     string `json:"proof"`     // empty until a rating comes from a measured scenario
+	ID        string          `json:"id"`
+	Name      string          `json:"name"`
+	ShortName string          `json:"shortName"`
+	Class     string          `json:"class"`
+	Group     string          `json:"group"`   // "vetted"
+	Default   bool            `json:"default"` // the plan a new hero is offered: the first vetted plan, never "no plan"
+	Identity  string          `json:"identity"`
+	PlayStyle string          `json:"playStyle"` // one plain line on how the hero fights; empty when not written
+	Proof     string          `json:"proof"`     // empty until a rating comes from a measured scenario
+	Facts     *plandata.Facts `json:"facts"`
 }
 
-// PlansView is the reply of /api/plans.
+// OrderView is one skill order of the community group: named, described, not tested by us, never the default.
+type OrderView struct {
+	ID          string          `json:"id"` // the plan table of the order
+	BuildID     string          `json:"buildId"`
+	Name        string          `json:"name"`
+	Description string          `json:"description"`
+	Group       string          `json:"group"` // "community"
+	Facts       *plandata.Facts `json:"facts"`
+}
+
+// PlansView is the reply of /api/plans: the vetted plans in catalogue order (the first is the default), then the
+// community orders as a separate list the page folds.
 type PlansView struct {
-	Schema string     `json:"schema"`
-	Class  string     `json:"class"`
-	Plans  []PlanView `json:"plans"`
+	Schema    string      `json:"schema"`
+	Class     string      `json:"class"`
+	Default   string      `json:"default"` // id of the first vetted plan, "" when the class has none
+	Plans     []PlanView  `json:"plans"`
+	Community []OrderView `json:"community"`
 }
 
 // planProof is the catalogue's proof line: empty until a rating is measured (same words as heroplan14001's ProofLine).
@@ -121,9 +139,10 @@ func (a *SetupAPI) PlansHandler() http.Handler {
 			writeJSON(w, http.StatusBadRequest, policyReply{Code: "bad_class", Error: "there is no class named " + class})
 			return
 		}
-		v := PlansView{Schema: PlansSchema, Class: bs0class(bs, class), Plans: []PlanView{}}
-		for _, b := range bs {
-			v.Plans = append(v.Plans, PlanView{ID: b.ID, Name: b.Name, Class: b.Class, Identity: b.Identity, PlayStyle: b.PlayStyle, Proof: planProof(b)})
+		v, err := plansFor(cat, bs, class)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, policyReply{Code: "facts", Error: err.Error()})
+			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
 		writeJSON(w, 200, v)
@@ -135,4 +154,32 @@ func bs0class(bs []*plandata.Build, asked string) string {
 		return bs[0].Class
 	}
 	return asked
+}
+
+// plansFor builds the reply for a class: vetted plans first in catalogue order with the default flag on the first, the
+// community orders apart. A plan whose facts cannot be built is an error, never a card without its lines.
+func plansFor(cat *plandata.CatalogDoc, bs []*plandata.Build, asked string) (PlansView, error) {
+	v := PlansView{Schema: PlansSchema, Class: bs0class(bs, asked), Plans: []PlanView{}, Community: []OrderView{}}
+	vetted, community := plandata.Vetted(bs)
+	for i, b := range vetted {
+		f, err := cat.Facts(b, b.DefaultVariant)
+		if err != nil {
+			return v, err
+		}
+		v.Plans = append(v.Plans, PlanView{ID: b.ID, Name: b.Name, ShortName: f.ShortName, Class: b.Class, Group: "vetted", Default: i == 0,
+			Identity: b.Identity, PlayStyle: b.PlayStyle, Proof: planProof(b), Facts: f})
+	}
+	if len(v.Plans) > 0 {
+		v.Default = v.Plans[0].ID
+	}
+	for _, b := range community {
+		for _, o := range b.Variants {
+			f, err := cat.Facts(b, o.Table)
+			if err != nil {
+				return v, err
+			}
+			v.Community = append(v.Community, OrderView{ID: o.Table, BuildID: b.ID, Name: o.Label, Description: o.Why, Group: plandata.GroupCommunity, Facts: f})
+		}
+	}
+	return v, nil
 }
