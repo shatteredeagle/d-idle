@@ -27,6 +27,8 @@ var (
 	ErrRespecWrongDifficulty = errors.New("bot: respec: the step belongs to another difficulty")
 	// ErrRespecNotInTown: the hero is not in town (no Akara to walk to).
 	ErrRespecNotInTown = errors.New("bot: respec: not in town")
+	// ErrRespecGoldNotWired: a paid respec was ordered but no payer or token-free reset is wired; nothing was paid or reset.
+	ErrRespecGoldNotWired = errors.New("bot: respec: the paid respec is not wired (no payer or no reset without the free token)")
 	// ErrRespecNeedsVerb: a refund other than both can only be done through the fork verb and none is wired.
 	ErrRespecNeedsVerb = errors.New("bot: respec: refund skills or stats needs the fork verb, which is not wired")
 )
@@ -74,6 +76,14 @@ type RespecDeps struct {
 	// Expected is the unspent skill and stat points the reset should return for a refund scope (the model of design section 1);
 	// nil skips the amount check (the token is still required).
 	Expected func(s *d2.Snapshot, scope string) (skill, stat int, ok bool)
+	// NoPlanSteps keeps the chore to the player's own plan switch (a stored intent with Kind set): the plan's `respec_steps`
+	// are not looked at. Set when only respec.planSwitch is on, so respec.driver 0 still means no step ever runs.
+	NoPlanSteps bool
+	// PayGold takes the gold of a paid respec out of the stash once per order id (the fork's paygold verb, ADR 0029);
+	// GoldReset is the reset that needs no free token. Both nil until the fork has them: a paid order then fails typed,
+	// before any gold moves.
+	PayGold   func(ctx context.Context, amount int, order string) error
+	GoldReset func(ctx context.Context, order string) (RespecReadback, error)
 }
 
 const (
@@ -106,6 +116,9 @@ func (r *Runner) respecStep(ctx context.Context, snap *d2.Snapshot, c control) (
 	st := d.Store.Get()
 	if st.RespecIntent != nil {
 		return r.respecResume(ctx, snap, c, st)
+	}
+	if d.NoPlanSteps {
+		return false, false
 	}
 	src, err := d.Source()
 	if err != nil || src == nil || len(src.RespecSteps) == 0 {
@@ -179,7 +192,11 @@ func (r *Runner) respecResume(ctx context.Context, snap *d2.Snapshot, c control,
 		return false, false
 	}
 	tok, _ := d.Token(diff)
-	switch points.ResumeRespec(&in, tok == d2.TokenOpen, tok == d2.TokenUsed) {
+	open, used := tok == d2.TokenOpen, tok == d2.TokenUsed
+	if in.Kind == points.SpendGold { // a paid respec never touches the token: the phase alone says where it stopped
+		open, used = in.Phase != points.PhaseSpend, false
+	}
+	switch points.ResumeRespec(&in, open, used) {
 	case points.ResumeSpend:
 		if in.Phase != points.PhaseSpend { // the reset was seen through the token but ResetDone did not land
 			if _, err := d.Store.ResetDone(r.e.Clock.Now()); err != nil {
@@ -199,6 +216,9 @@ func (r *Runner) respecResume(ctx context.Context, snap *d2.Snapshot, c control,
 // respecScope is the refund scope of the stored intent: the step of the source table it came from (both when the table
 // has gone or the key is absent).
 func (r *Runner) respecScope(in points.RespecIntent) string {
+	if in.Kind != "" { // the player's switch refunds everything, like the Akara line and the paid respec
+		return leveler.RefundBoth
+	}
 	if src, err := r.d.Respec.Source(); err == nil && src != nil {
 		for _, st := range src.RespecSteps {
 			if st.Difficulty == in.Difficulty && st.To == in.To {
@@ -275,22 +295,29 @@ func (r *Runner) respecReset(ctx context.Context, snap *d2.Snapshot, c control, 
 	}
 	ok := rerr == nil && r.do(ctx, c, StateInTown, "Resetting stat and skill points at Akara", sec(r.cfg.TownTimeoutSec), "respec reset", func(ctx context.Context) error {
 		var err error
-		rb, err = r.respecDoReset(ctx, scope)
+		if in.Kind == points.SpendGold {
+			rb, err = r.respecPaidReset(ctx, in)
+		} else {
+			rb, err = r.respecDoReset(ctx, scope)
+		}
 		rerr = err
 		return err
 	})
-	if rerr != nil && (errors.Is(rerr, ErrRespecNoToken) || errors.Is(rerr, ErrRespecWrongDifficulty) || errors.Is(rerr, ErrRespecNotInTown) || errors.Is(rerr, ErrRespecNeedsVerb)) {
+	if rerr != nil && (errors.Is(rerr, ErrRespecNoToken) || errors.Is(rerr, ErrRespecWrongDifficulty) || errors.Is(rerr, ErrRespecNotInTown) || errors.Is(rerr, ErrRespecNeedsVerb) || errors.Is(rerr, ErrRespecGoldNotWired)) {
 		// A typed refusal: nothing was reset and nothing is retried in a loop. The intent goes away (it is rewritten when the
 		// chore is due again), the step is not burned, and the next try waits one backoff.
 		_, _ = d.Store.ClearRespecIntent(r.e.Clock.Now())
 		r.loop.respec.skipUntil = r.e.Clock.Now().Add(respecBackoff)
 		r.e.Log.Info("respec: refused, nothing reset", "difficulty", in.Difficulty, "why", rerr.Error())
+		if in.Kind != "" { // the player ordered it: say plainly that nothing happened (never a silent no-op)
+			r.respecAsk("Plan switch did not start", "The respec for the new plan was not done and nothing was spent: "+rerr.Error())
+		}
 		if errors.Is(rerr, ErrRespecNeedsVerb) {
 			r.noteStanding("free respec", "the plan asks for a refund of "+scope+" only, which needs the fork verb; not wired, nothing was reset")
 		}
 		return true, false
 	}
-	if !ok || rb.Token != d2.TokenUsed || (scope != leveler.RefundStats && !rb.SkillsZero) {
+	if !ok || (in.Kind != points.SpendGold && rb.Token != d2.TokenUsed) || (scope != leveler.RefundStats && !rb.SkillsZero) {
 		r.respecFailed(in)
 		return true, true
 	}
@@ -310,6 +337,21 @@ func (r *Runner) respecReset(ctx context.Context, snap *d2.Snapshot, c control, 
 	return r.respecSpend(ctx, c, in)
 }
 
+// respecPaidReset pays the stash once for the order and runs the reset that needs no free token (D7: the free token and
+// word 41 stay as they are). Unwired, it fails typed before any gold moves.
+func (r *Runner) respecPaidReset(ctx context.Context, in points.RespecIntent) (RespecReadback, error) {
+	d := r.d.Respec
+	if d.PayGold == nil || d.GoldReset == nil {
+		return RespecReadback{}, ErrRespecGoldNotWired
+	}
+	if in.Phase == points.PhaseReset { // the payment is idempotent by order id, so a retry never charges twice
+		if err := d.PayGold(ctx, in.Price, in.Order); err != nil {
+			return RespecReadback{}, err
+		}
+	}
+	return d.GoldReset(ctx, in.Order)
+}
+
 // respecFailed: backoff, and after the third backoff of a difficulty give the step up (MISSED, Needs-you row).
 func (r *Runner) respecFailed(in points.RespecIntent) {
 	d := r.d.Respec
@@ -324,6 +366,10 @@ func (r *Runner) respecFailed(in points.RespecIntent) {
 		return
 	}
 	_, _ = d.Store.ClearRespecIntent(now)
+	if in.Kind != "" { // the player's switch: the token stays open, the order is dropped, the player may order again
+		r.respecAsk("Plan switch did not work", fmt.Sprintf("The respec failed %d times and the order is dropped; nothing was spent that the game did not confirm.", respecMaxBackoffs))
+		return
+	}
 	_, _ = d.Store.MarkRespecMissed(in.Difficulty, now)
 	r.respecAsk("Free respec did not work", fmt.Sprintf("Akara's free reset failed %d times in %s; the step is given up. Spend the points yourself.", respecMaxBackoffs, in.Difficulty))
 }
@@ -332,15 +378,22 @@ func (r *Runner) respecFailed(in points.RespecIntent) {
 // hero in town (design 3.4).
 func (r *Runner) respecSpend(ctx context.Context, c control, in points.RespecIntent) (bool, bool) {
 	d := r.d.Respec
-	src, err := d.Source()
-	if err != nil || src == nil {
-		return false, true
+	var tbl *leveler.Build
+	var err error
+	if in.Kind != "" {
+		// The player's switch: ResetDone moved the lock to the chosen plan, whose first table is the one to spend toward.
+		tbl, err = d.Load(in.To)
+	} else {
+		src, serr := d.Source()
+		if serr != nil || src == nil {
+			return false, true
+		}
+		cls := ""
+		if s := r.poll(); s != nil && s.Player != nil {
+			cls = strings.ToLower(s.Player.Class.String())
+		}
+		tbl, err = leveler.ResolveActive(src, in.To, cls, d.Load)
 	}
-	cls := ""
-	if s := r.poll(); s != nil && s.Player != nil {
-		cls = strings.ToLower(s.Player.Class.String())
-	}
-	tbl, err := leveler.ResolveActive(src, in.To, cls, d.Load)
 	if err != nil {
 		r.e.Log.Warn("respec: target table not resolved", "to", in.To, "err", err)
 		return false, true

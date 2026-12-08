@@ -162,6 +162,15 @@ class T(unittest.TestCase):
                 new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--after", "nope"],
                               run=lambda *a, **k: self.fail("CLI must not run"), tasks_dir=d)
 
+    def test_renumber_to_allocated_id(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "task-9 - x.md"
+            f.write_text(FM)
+            g = new_task.renumber(f, 25001)
+            self.assertEqual(g.name, "task-25001 - x.md")
+            self.assertIn("id: TASK-25001\n", g.read_text())
+            self.assertFalse(f.exists())
+
     def test_owns_required(self):
         with self.assertRaises(SystemExit):
             new_task.main(["t", "--card", "c", "--component", "bot", "--kind", "bug"])

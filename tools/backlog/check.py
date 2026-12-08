@@ -428,6 +428,9 @@ def split_findings(findings, touched):
 def main(argv):
     """Usage: check.py [TASKS_DIR] [--base REF]; --base (or $CHECK_BASE) judges only the cards the branch changes since REF."""
     args = list(argv[1:])
+    if "--ids-across-worktrees" in args:  # optional hygiene check, not run by CI (no sibling worktrees there)
+        import taskids
+        return taskids.main(["--ids-across-worktrees"])
     base = os.environ.get("CHECK_BASE", "")
     if "--base" in args:
         i = args.index("--base")

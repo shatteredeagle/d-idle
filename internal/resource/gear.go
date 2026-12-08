@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// GearGateLevel is the character level from which missing potions and gold count against the character, and below
+// GearGateLevel is the default of knob resource.gearGateLevel: the character level from which missing potions and gold count against the character, and below
 // which the old hard gate does not apply. A fresh character has no body armor (U: classic starting kits).
 const GearGateLevel = 5
 
@@ -51,13 +51,21 @@ type GearTune struct {
 	MediumAt   int  // risk points at which risk is medium
 	HighAt     int  // risk points at which risk is high (gated)
 	DeathsHigh int  // deaths in the last hour (or in one area) from which deaths add risk
+	GateLevel  int  // clvl from which missing potions and gold count; 0 = GearGateLevel (knob resource.gearGateLevel is at least 1)
 	EarlyMax   int  // below this clvl armor never counts and a weapon only for classes that need one; 0 = policy off
 	Player     bool // gear.decisions = player: a missing weapon or body armor is the player's to fix; it is shown (medium risk) but never gates and never earns a rebuy trip
 }
 
+func (t GearTune) gateLevel() int {
+	if t.GateLevel <= 0 {
+		return GearGateLevel
+	}
+	return t.GateLevel
+}
+
 // DefaultGearTune are the shipped defaults.
 func DefaultGearTune() GearTune {
-	return GearTune{Mode: GateGraded, MediumAt: 3, HighAt: 6, DeathsHigh: 4, EarlyMax: DefaultEarlyGearMax}
+	return GearTune{Mode: GateGraded, GateLevel: GearGateLevel, MediumAt: 3, HighAt: 6, DeathsHigh: 4, EarlyMax: DefaultEarlyGearMax}
 }
 
 // GearVerdict says how dangerous the kit is and whether the character may enter the dangerous field at all.
@@ -89,7 +97,7 @@ func GearGate(in GearInput, rebuyGold int, t GearTune) GearVerdict {
 		return playerGate(in, rebuyGold, t, v, missW, missB)
 	}
 	if t.Mode == GateHard {
-		return hardGate(in, rebuyGold, v, missW, missB)
+		return hardGate(in, t, rebuyGold, v, missW, missB)
 	}
 	var why []string
 	add := func(n int, s string) {
@@ -129,7 +137,7 @@ func GearGate(in GearInput, rebuyGold int, t GearTune) GearVerdict {
 			add(1, fmt.Sprintf("area mlvl %d vs clvl %d", in.AreaMLvl, in.Level))
 		}
 	}
-	if in.Level >= GearGateLevel {
+	if in.Level >= t.gateLevel() {
 		switch {
 		case in.Potions == 0 && in.Gold == 0:
 			add(t.HighAt, "no potions and no gold")
@@ -164,8 +172,8 @@ func GearGate(in GearInput, rebuyGold int, t GearTune) GearVerdict {
 	return v
 }
 
-func hardGate(in GearInput, rebuyGold int, v GearVerdict, missW, missB bool) GearVerdict {
-	if in.Level < GearGateLevel {
+func hardGate(in GearInput, t GearTune, rebuyGold int, v GearVerdict, missW, missB bool) GearVerdict {
+	if in.Level < t.gateLevel() {
 		return v
 	}
 	destitute := in.Potions == 0 && in.Gold == 0

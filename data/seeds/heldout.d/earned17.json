@@ -1,0 +1,43 @@
+{
+ "earned17_keepline_mercrevive": {
+  "key": "earned17",
+  "decided": "2026-12-08 (coordinator brief, card phase2arms)",
+  "registered_before_any_run": true,
+  "claim": "Paired treatment rows from the gates synthesis: fresh Paladin and Sorceress with the SoloLeveling keep line (town.stashGoldBase 0, town.stashGoldPerLvl 100) or uncapped merc revives (merc.reviveMaxPerHour 12, merc.stopDeathsPerHour 12), against level.fresh-andariel-b and -sorc-b; zero setup writes",
+  "seeds": {
+   "b-keep": [
+    3700,
+    3701,
+    3702,
+    3703,
+    3704,
+    3705
+   ],
+   "sorc-b-keep": [
+    3706,
+    3707,
+    3708,
+    3709,
+    3710,
+    3711
+   ],
+   "b-mercrev": [
+    3712,
+    3713,
+    3714,
+    3715,
+    3716,
+    3717
+   ],
+   "sorc-b-mercrev": [
+    3718,
+    3719,
+    3720,
+    3721,
+    3722,
+    3723
+   ]
+  },
+  "judge": "runner boss_killed, deaths, chickens, gold lost at death, writes after start 0; no setup, so not CHEATED"
+ }
+}
