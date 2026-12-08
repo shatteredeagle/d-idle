@@ -12,7 +12,7 @@ import (
 func glanceJSON(word string, needs ...string) []byte {
 	var n []string
 	for _, id := range needs {
-		n = append(n, `{"id":"`+id+`","kind":"question","text":"Question `+id+`"}`)
+		n = append(n, `{"id":"`+id+`","kind":"question","sev":"warn","text":"Question `+id+`","sub":"Answer it on the dashboard"}`)
 	}
 	return []byte(`{"schema":"watch.glance/1","sentence":{"word":"` + word + `","place":"Rogue Encampment"},"needs":[` + strings.Join(n, ",") + `]}`)
 }
@@ -119,5 +119,25 @@ func TestProbeWithoutTokenIsQuiet(t *testing.T) {
 	p.once(context.Background())
 	if called || rec.n() != 0 {
 		t.Error("the probe asked the dashboard without a token")
+	}
+}
+
+// Info rows (points to spend, an optional farm reset) stay on the dashboard and never raise the level (user report:
+// a healthy install said "needs your attention"); warn and danger rows are named.
+func TestProbeInfoRowsAreNotAttention(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		body := []byte(`{"sentence":{"word":"Active"},"needs":[{"id":"points","kind":"points","sev":"info","text":"` + class + ` has 5 points to spend"},` +
+			`{"id":"stuck","kind":"stuck","sev":"warn","text":"` + class + ` is stuck","sub":"Press Reset"}]}`)
+		var err error
+		p, _, k := newProbe(t, &body, &err, &NotifyPrefs{})
+		p.once(context.Background())
+		if k.doc.Attention != 1 || len(k.doc.AttentionItems) != 1 || k.doc.AttentionItems[0].ID != "stuck" || k.doc.AttentionItems[0].Hint != "Press Reset" {
+			t.Fatalf("%s: %+v", class, k.doc)
+		}
+		body = []byte(`{"sentence":{"word":"Active"},"needs":[{"id":"points","kind":"points","sev":"info","text":"x"}]}`)
+		p.once(context.Background())
+		if k.doc.Attention != 0 || k.doc.AttentionItems != nil {
+			t.Fatalf("%s: info raised attention: %+v", class, k.doc)
+		}
 	}
 }
