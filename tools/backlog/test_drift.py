@@ -14,11 +14,11 @@ import drift  # noqa: E402
 G = ["git", "-c", "user.name=t", "-c", "user.email=t@t"]
 
 
-def task(n, card, status, boxes, owns=(), branch=None):
+def task(n, card, status, boxes, owns=(), branch=None, updated=None):
     ac = "\n".join("- [%s] #%d step" % ("x" if b else " ", i + 1) for i, b in enumerate(boxes))
     o = "owns:\n" + "".join('  - "%s"\n' % p for p in owns) if owns else "owns: []\n"
-    return ('---\nid: TASK-%d\ntitle: "%s: what"\nstatus: %s\nlabels:\n  - "G-A"\ncard: "%s"\n%sbranch: "agent/%s"\n---\n\n'
-            '## Acceptance Criteria\n<!-- AC:BEGIN -->\n%s\n<!-- AC:END -->\n') % (n, card, status, card, o, branch or card, ac)
+    return ('---\nid: TASK-%d\ntitle: "%s: what"\nstatus: %s\nlabels:\n  - "G-A"\ncard: "%s"\n%sbranch: "agent/%s"\n%s---\n\n'
+            '## Acceptance Criteria\n<!-- AC:BEGIN -->\n%s\n<!-- AC:END -->\n') % (n, card, status, card, o, branch or card, "updated_date: '%sT00:00:00Z'\n" % updated if updated else "", ac)
 
 
 class Drift(unittest.TestCase):
@@ -101,7 +101,7 @@ class Drift(unittest.TestCase):
         self.assertEqual(sorted(d), ["TASK-1", "TASK-3"])
 
     def test_d_branch_group_and_json(self):
-        self.put(1, "w1", "In Progress", [0], branch="words")
+        self.put(1, "w1", "In Progress", [0], branch="words", updated="2020-01-01")
         self.put(2, "w2", "Proposed", [1, 1], branch="words")
         self.put(3, "w3", "Done", [1], branch="words")
         self.commit("base")
@@ -121,9 +121,9 @@ class Drift(unittest.TestCase):
         self.assertEqual(sorted(j["ids"]["D"]), ["TASK-1", "TASK-2"])
 
     def test_e_stale_in_progress(self):
-        self.put(1, "idle", "In Progress", [0])
-        self.put(2, "named", "In Progress", [0])
-        self.put(3, "queued", "In Progress", [0])
+        self.put(1, "idle", "In Progress", [0], updated="2020-01-01")
+        self.put(2, "named", "In Progress", [0], updated="2020-01-01")
+        self.put(3, "queued", "In Progress", [0], updated="2020-01-01")
         self.put(4, "branchy", "In Progress", [0])
         self.put(5, "waiting", "Proposed", [0])
         self.commit("old", date="2020-01-01T00:00:00")
@@ -141,8 +141,24 @@ class Drift(unittest.TestCase):
         e = [l.split()[1] for l in drift.report(self.r, "main", 3, queue=q) if l.startswith("E ")]
         self.assertEqual(e, ["TASK-1", "TASK-2", "TASK-3"])
 
+    def test_stale_never_reports_epoch_zero(self):
+        # no commits and no dates: unknown, not stale; old owns commit: real age; recent owns commit: not stale; updated_date fallback
+        self.put(1, "nodata", "In Progress", [0], owns=["pkg/none.go"])
+        self.put(2, "oldcommit", "In Progress", [0], owns=["pkg/old.go"])
+        self.put(3, "newcommit", "In Progress", [0], owns=["pkg/new.go"])
+        self.put(4, "datedonly", "In Progress", [0], owns=["pkg/dated.go"], updated="2026-12-01")
+        (self.r / "pkg").mkdir()
+        (self.r / "pkg" / "old.go").write_text("1")
+        self.commit("old", date="2026-12-01T12:00:00+00:00")
+        (self.r / "pkg" / "new.go").write_text("1")
+        self.commit("new", date="2026-12-07T10:00:00+00:00")
+        now = drift.stamp_epoch("2026-12-07T12:00:00+00:00")
+        hits = drift.stale(self.r, "main", drift.load(self.r), 3, now=now, queue={})
+        self.assertEqual([(t["id"], age) for t, age, _ in hits], [("TASK-2", 6), ("TASK-4", 6)])
+        self.assertTrue(all(last > 0 for _, _, last in hits))
+
     def test_dark_cards_are_exempt_from_every_stale_rule(self):
-        self.put(1, "idle", "In Progress", [0])
+        self.put(1, "idle", "In Progress", [0], updated="2020-01-01")
         self.put(2, "dark-bot.x", "Dark", [1])
         self.commit("old", date="2020-01-01T00:00:00")
         lines = drift.report(self.r, "main", 3, queue={})

@@ -1,6 +1,7 @@
 package task
 
 import (
+	"context"
 	"fmt"
 
 	"d2lod-bot/internal/env"
@@ -84,6 +85,10 @@ func BRLine(w World) string {
 // antidoteGold is the gold from which a missing antidote counts as a kit shortfall (an antidote costs about 20 gold at
 // Akara; U: price not read from the install here). Below it the gate passes without them.
 const antidoteGold = 150
+
+// manaPotGold is the gold from which a missing mana potion counts as a kit shortfall a chores trip can fix (a Minor Mana
+// Potion costs about 30 gold at the shop, three of them about 100, U: judgment; below it the trip would end "ran but still needed").
+const manaPotGold = 100
 
 // MercAlive is the optional merc state reader hook (M3 fills it): alive is meaningful only when known. The default,
 // nil, means unknown and the merc rule passes. Set it once at start-up, before the bot runs.
@@ -237,12 +242,28 @@ func (g BossGate) kitShort(w World) string {
 		return fmt.Sprintf("%d healing potions < %d", w.Potions, g.Potions)
 	case g.NeedTP && !w.HasTP:
 		return "no town portal"
-	case g.ManaPots > 0 && w.Caster && w.ManaPotions < g.ManaPots:
-		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, g.ManaPots)
+	case g.manaFloor(w) > 0 && w.ManaPotions < g.manaFloor(w):
+		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, g.manaFloor(w))
 	case g.Antidotes > 0 && w.Antidotes < g.Antidotes && w.Gold >= antidoteGold:
 		return fmt.Sprintf("%d antidotes < %d", w.Antidotes, g.Antidotes)
 	}
 	return ""
+}
+
+// manaFloor is the mana potions the gate asks of a caster (0 = none): ManaPots, lowered to the supply plan's minimum when
+// the plan is on (World.KitPlan: the profile's beltSlots row, clamped to the belt's mana boxes plus the pack buffer, and
+// absent for a build whose data says it uses no mana potions) and to what the pool can use (fitMana), as the road guards
+// do (kitWhyAt). The flat 3 of the Andariel gate was above the 2 the andariel profile asks of an 8-box belt, so a
+// Sorceress that drank one on the way parked the quest (V lab level.fresh-andariel-sorc-a seed 2712, 2026-12-07).
+func (g BossGate) manaFloor(w World) int {
+	if g.ManaPots <= 0 || !w.Caster {
+		return 0
+	}
+	n := g.ManaPots
+	if k := w.KitPlan; k != nil {
+		n = min(n, k.Mana)
+	}
+	return fitMana(w, n)
 }
 
 // GateFor returns the gate of quest q.
@@ -267,11 +288,18 @@ func gateReady(q string) func(World) *Fault {
 			// only gold is short: a chores trip buys nothing, the planner levels and farms first (recovery)
 			return refusal(w, "needs_gold_farm", "not ready: "+why)
 		}
-		return &Fault{Kind: KindResource, Why: "not ready: " + why, Insert: []Step{g.choresStep(id(q, "chores"))}}
+		chores := g.choresStep(id(q, "chores"))
+		if need, _ := chores.Need(w); !need && !w.boardLegacy() && (w.Gold < manaPotGold || w.KitPlan != nil && w.KitPlan.Short != "") {
+			// the purse cannot pay the restock: the chores step would skip itself, the gate would fault again and the chunk park
+			// after three tries (V lab seed 2712, 2026-12-07: a Sorceress at clvl 11 with 50 gold, "2 mana potions < 3"). A hold
+			// with the gold code instead: the board farms meanwhile and the gate opens once the purse can pay.
+			return refusal(w, "needs_gold_farm", "not ready: "+why)
+		}
+		return &Fault{Kind: KindResource, Why: "not ready: " + why, Insert: []Step{chores}}
 	}
 }
 
-// choresStep is StepChores that also runs while the gate's antidotes are short (only those: a missing potion or scroll
+// choresStep is StepChores that also runs while the gate's antidotes or a caster's mana potions are short (only those: a missing potion or scroll
 // the purse cannot buy must not loop the chores, TestFreshCharacterStartsWithTheDen...). StepChores alone only needs
 // healing potions, so a gate that failed on antidotes inserted a step that skipped itself and the quest parked after
 // three tries ("0 antidotes < 2" with 7 town visits that bought none, probe andariel-setup-equipped-2026-12-03).
@@ -282,9 +310,35 @@ func (g BossGate) choresStep(stepID string) Step {
 		if g.Antidotes > 0 && w.Antidotes < g.Antidotes && w.Gold >= antidoteGold {
 			return true, EvMemory
 		}
+		// a caster short of the gate's mana potions: the farm bands (Catacombs) drink them and healing alone never sent the hero
+		// shopping, so the quest parked after three tries ("2 mana potions < 3 (caster)", regress1 2026-12-05, 7 of 12 seeds)
+		if f := g.manaFloor(w); f > 0 && w.ManaPotions < f && w.Gold >= manaPotGold {
+			return true, EvMemory
+		}
 		return base(w)
 	}
+	if g.Antidotes > 0 {
+		// the shop buys antidotes only from the act gate's level minus 2 (bot antidotesWanted, clvl 16 for the Sorceress and the
+		// Paladin), while this gate opens at the boss floor (clvl 10 or 11): a hero tapped into Andariel at clvl 13 ran the
+		// chores, bought none and parked the quest after three tries (V lab run level.fresh-andariel-sorc-a seed 2711,
+		// 2026-12-07, card andykit). The step tells the shop what it is for.
+		do := s.Do
+		s.Do = func(ctx context.Context, x Actions) error { return do(WithAntidotes(ctx, g.Antidotes), x) }
+	}
 	return s
+}
+
+type antidotesKey struct{}
+
+// WithAntidotes marks a chores run as one a boss gate inserted for its antidotes: the town visit buys at least n.
+func WithAntidotes(ctx context.Context, n int) context.Context {
+	return context.WithValue(ctx, antidotesKey{}, n)
+}
+
+// AntidotesFor is the antidotes a gate's chores run asks for (0 = none).
+func AntidotesFor(ctx context.Context) int {
+	n, _ := ctx.Value(antidotesKey{}).(int)
+	return n
 }
 
 // isTown reports the five act towns (levels.txt ids, V: world.go constants).

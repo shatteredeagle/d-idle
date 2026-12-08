@@ -1,0 +1,10 @@
+{
+ "act2earned_paladin_act2": {
+  "key": "act2earned",
+  "decided": "2026-12-07 (coordinator brief, card act2earned)",
+  "registered_before_any_run": true,
+  "claim": "Where the fresh earned Paladin (sololeveling_paladin_start, leveler.gearScore 1) stops after Andariel in Act 2 and beyond; one run, no stop at the kill, 6000 game minute cap",
+  "seeds": {"act2": [2800]},
+  "judge": "bot log reading (quest board chunks, parked, campaign stalled), writes after start 0; no setup, so not CHEATED"
+ }
+}

@@ -157,7 +157,7 @@ func (r *Runner) firstFieldArea(s *d2.Snapshot) int {
 // rules decide when it leaves.
 func (r *Runner) kitFloorWhy(s *d2.Snapshot, a int) string {
 	d := loadPovertyFarm()
-	if d.KitFloor.PotionsBelow <= 0 || s == nil || s.Player == nil || r.e.Tune.Route.EarlyRoute == 0 || s.Player.Difficulty != d2.Normal ||
+	if d.KitFloor.PotionsBelow <= 0 || r.e.Tune.Town.BeltTrigger > 0 || s == nil || s.Player == nil || r.e.Tune.Route.EarlyRoute == 0 || s.Player.Difficulty != d2.Normal ||
 		s.Player.Level < d.KitFloor.FromLevel || a == 0 || a == s.Player.Area || r.d.Plan.IsTown(a) || task.TryActive() || r.corpseRun.Load() {
 		return ""
 	}

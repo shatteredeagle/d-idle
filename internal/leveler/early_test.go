@@ -25,6 +25,7 @@ type skillRow struct {
 	ReqLevel int      `json:"req_level"`
 	Req      []string `json:"req"`
 	Passive  bool     `json:"passive"`
+	ID       int      `json:"id"`
 }
 
 func gearSkills(t *testing.T) map[string]skillRow {

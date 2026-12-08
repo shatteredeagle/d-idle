@@ -1,0 +1,10 @@
+{
+  "venuslab_smoke": {
+    "decided": "2026-12-05 (owner request: move lab work off the worker host; coordinator brief of card venuslab)",
+    "seeds": [9701],
+    "purpose": "routing smoke and twin check of the lab hosts (Windows PC lab, the two Mac minis, the worker host): same seed, same row, same bot; compares the map and the outcome class, not a number",
+    "pass_rule": "none: this is no gate and no release claim. It spends no held-out seed for any class; 9701 is registered only so that the run is not tuned on and not reused as exploratory evidence for a gate.",
+    "note": "A lab result from this seed says which host it ran on (role in RUN.txt). Never mix host roles in one stability streak.",
+    "status": "registered"
+  }
+}

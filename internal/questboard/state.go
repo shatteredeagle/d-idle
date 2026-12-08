@@ -15,13 +15,16 @@ const (
 	Accepted   State = "accepted"
 	InProgress State = "in_progress"
 	Awaiting   State = "awaiting_handin"
-	Done       State = "done"
-	Skipped    State = "skipped"
-	Blocked    State = "blocked"
+	// AwaitingChoice is a hand-in that is an item service (imbue, sockets, personalize): the player picks the item in the
+	// UI. Only chunks with Chunk.Choice reach it; the plain hand-in tap is refused (docs/design/imbue-socket-ui-2026-12-07.md).
+	AwaitingChoice State = "awaiting_choice"
+	Done           State = "done"
+	Skipped        State = "skipped"
+	Blocked        State = "blocked"
 )
 
-// AllStates lists the nine states.
-var AllStates = []State{Locked, Available, Ready, Accepted, InProgress, Awaiting, Done, Skipped, Blocked}
+// AllStates lists the nine states of design 1.3 and awaiting_choice (the item-choice wait, a sibling of awaiting_handin).
+var AllStates = []State{Locked, Available, Ready, Accepted, InProgress, Awaiting, AwaitingChoice, Done, Skipped, Blocked}
 
 // Tier is the evidence tier of docs/progression/quests.md section 1; the order matches quest.Evidence so S3
 // converts by value. A step may SKIP work, and a prerequisite may UNLOCK, only on TierSave or above.
@@ -248,6 +251,9 @@ func deriveChunk(b *Board, q Quest, c Chunk, fact Fact, in Input) ChunkView {
 		if fact.Known && fact.Pending && fact.Tier.Exact() {
 			cv.Tier = fact.Tier
 		}
+		if c.Choice != "" {
+			cv.State = AwaitingChoice // the player picks the item; the plain hand-in never reaches it
+		}
 		return cv
 	}
 	if rec {
@@ -340,7 +346,7 @@ func firstOpenStep(c Chunk, cf ChunkFact) (int, string) {
 }
 
 // priority orders chunk states for the quest's headline state (highest wins). Done chunks are excluded.
-var priority = map[State]int{Skipped: 1, Locked: 2, Available: 3, Ready: 4, Accepted: 5, InProgress: 6, Awaiting: 7, Blocked: 8}
+var priority = map[State]int{Skipped: 1, Locked: 2, Available: 3, Ready: 4, Accepted: 5, InProgress: 6, Awaiting: 7, AwaitingChoice: 8, Blocked: 9}
 
 func aggregate(cs []ChunkView, fact Fact) (st State, tier Tier, confirmed bool, why string) {
 	open, done := 0, 0
@@ -450,6 +456,8 @@ var Transitions = []Transition{
 	{Accepted, InProgress, "the executor runs the chunk", TierNone},
 	{InProgress, Awaiting, "objective met (T3 enough to stop) or pending bit on T1/T2", TierProxy},
 	{Accepted, Awaiting, "restart with the objective already met", TierProxy},
+	{InProgress, AwaitingChoice, "as awaiting_handin, for a chunk whose hand-in is an item service (Chunk.Choice)", TierProxy},
+	{AwaitingChoice, Done, "the player chose, the game spent the reward and the quest word reads Done", TierProxy},
 	{Awaiting, Done, "quest word Done; T3 shows done as confirming", TierProxy},
 	{InProgress, Blocked, "the executor gave up (no quest evidence needed)", TierNone},
 	{"", Blocked, "the game failed the quest (Rescue on Mount Arreat, U)", TierProxy},

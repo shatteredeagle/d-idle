@@ -57,6 +57,7 @@ var reasonTable = []ReasonInfo{
 	{"loading", KindHold, RemedyWait, 2, "Waiting for the game."},
 
 	{"handin_wanted", KindNeeds, RemedyPlayer, 0, "{npc} is waiting: hand in {quest}."},
+	{"choice_wanted", KindNeeds, RemedyPlayer, 0, "{npc} is waiting for your choice: pick the item for {quest}."},
 	{"paused", KindNeeds, RemedyPlayer, 0, "Paused: the hero continues when you resume."},
 	{"gave_up", KindNeeds, RemedyPlayer, 0, "{quest} is stuck: gave up after {n} tries: {why}"},
 	{"no_path", KindNeeds, RemedyPlayer, 0, "{quest} is stuck: no walkable way after {n} tries: {why}"},

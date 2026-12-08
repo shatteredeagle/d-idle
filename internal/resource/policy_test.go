@@ -211,6 +211,11 @@ func TestTownTripTrigger(t *testing.T) {
 			i.MaxMana = 400
 			i.Mana = 20
 		}), true, false, ByPortal},
+		{"pack buffer low, mana (sorceress)", with(func(i *Input) { i.Belt.MP, i.HaveMP, i.LowMP = 1, 1, 3 }), true, false, ByPortal},
+		{"pack buffer low, healing (paladin)", with(func(i *Input) { i.Class = d2.Paladin; i.HaveHP, i.LowHP = 3, 5 }), true, false, ByPortal},
+		{"pack buffer at the mark", with(func(i *Input) { i.HaveMP, i.LowMP, i.HaveHP, i.LowHP = 3, 3, 5, 5 }), false, false, NoTrip},
+		{"pack buffer low but the last trip left the gold the same", with(func(i *Input) { i.HaveMP, i.LowMP, i.Gold, i.LastTripGold = 1, 3, 500, 480 }), false, true, ByPortal},
+		{"pack buffer low, no way home", with(func(i *Input) { i.HaveMP, i.LowMP, i.HasTP = 1, 3, false }), false, false, NoTrip},
 		{"walk when no portal", with(func(i *Input) { i.Belt.HP = 0; i.HasTP = false; i.NearTown = true }), true, false, ByWalk},
 		{"no way", with(func(i *Input) { i.Belt.HP = 0; i.HasTP = false }), false, false, NoTrip},
 		{"free heal even when broke", with(func(i *Input) { i.Life = 20; i.Gold = 0 }), true, false, ByPortal},
@@ -597,5 +602,31 @@ func TestChainHomeIncludesTheTowerAndTheMonasteryRoute(t *testing.T) {
 	}
 	if ChainHomeArea(37) {
 		t.Error("the lair is no chain home")
+	}
+}
+
+// Card manaidle: an early caster with no mana potion swings the basic attack instead of waiting or backing off, whatever the pack
+// size; a mana potion, a higher level, the knob at 0 or an elite pack keep the old ladder. Two classes (Sorceress, Paladin).
+func TestAttackChoiceEarlyCasterSwings(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, c := range []struct {
+			name string
+			mod  func(*Input)
+			knob int
+			want AttackKind
+		}{
+			{"early, no mana potion, big pack", func(i *Input) { i.Level, i.Hostiles = 5, 6 }, 12, Melee},
+			{"early, mana potion held", func(i *Input) { i.Level, i.Hostiles, i.Belt.MP = 5, 6, 2 }, 12, Retreat},
+			{"clvl 12", func(i *Input) { i.Level, i.Hostiles = 12, 6 }, 12, Retreat},
+			{"knob off", func(i *Input) { i.Level, i.Hostiles = 5, 6 }, 0, Retreat},
+			{"early, elite pack", func(i *Input) { i.Level, i.Hostiles, i.PackDanger = 5, 6, 2 }, 12, Retreat},
+		} {
+			tu := DefaultTuning()
+			tu.IdleBasicClvl = c.knob
+			in := with(func(i *Input) { i.Class, i.Mana, i.Belt.MP = class, 1, 0; c.mod(i) })
+			if got := AttackChoice(in, tu); got.Kind != c.want {
+				t.Errorf("%v %s: got %v (%s), want %v", class, c.name, got.Kind, got.Reason, c.want)
+			}
+		}
 	}
 }

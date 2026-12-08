@@ -23,6 +23,7 @@ type BotTuning struct {
 	FarmResetCooldownMin int // least minutes between two farm resets
 	ReflexDrink          int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
 	ReflexDeadlineMs     int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
+	FieldPauseWatch      int // 1: a loop pause in the field (a refused step, a failed step, a gate) asks the safety check every slice; a refusal pause ends when a hostile comes near (internal/bot/fieldpause.go)
 	// Engagement discipline (card engagefix, docs/probes/engagement-fix-2026-12-04.md): a walk that meets a pack fights it out.
 	YieldRoundSec    int // length of one hand-over round of a walk that meets a pack (was the literal 4 s of cmd/d2bot packYield)
 	YieldStaleRounds int // rounds in a row without a kill or a fall in the hostiles' life that end the hand-over (was the literal 2)
@@ -38,9 +39,12 @@ type BotTuning struct {
 	DangerBanMin        int // minutes the breaker keeps the character out of an area (a Config.DangerBanSec above 0 overrides)
 	NavSkipSec          int // seconds a nav fault (stuck, no exit) keeps the planner out of an area
 	NoExitCoolSec       int // seconds the loop waits after a travel step found no exit (instead of retrying at once)
+	FailFightN          int // card monkgate: hostiles within bot.clearRadius that make a failed field step fight in place before its retry wait (0 = off)
 	NavStallReplans     int // card navstall: a board step the watchdog cancelled for no progress is replanned this many times at the same spot, then it fails typed as nav_no_progress (0 = never typed, the old silent retry)
 	NavStallRadius      int // card navstall: subtiles; two watchdog cancels of one step closer together than this (same area) are the same stall
 	StallWarnMin        int // campaign stall ladder (internal/bot/stall.go): virtual minutes without campaign progress before the WARN and a fresh game (0 = ladder off)
+	TownLoopTrips       int // town loop guard (internal/bot/townloop.go): town arrivals in a row with no kill, xp or quest step before the trip cause is skipped; 0 = off
+	TownStallMin        int // town stall watchdog (internal/bot/townstall.go): virtual minutes in town with an active goal and no campaign progress per rung (replan, then forget the game); 0 = off
 	StallExitMin        int // virtual minutes still without progress after the fresh game before the bot exits for a supervisor restart
 	AreaIdleSec         int // longest wait in town for area bans that are not a death streak before the least bad area is farmed anyway
 	QuestBlockedFarmMin int // minutes a quest step may stay blocked before the hero farms the level plan and retries the step with a growing wait (staletarget)
@@ -52,6 +56,8 @@ type BotTuning struct {
 	RepeatSiteWindowMin int // window in which a second death in one area counts as a repeat site
 	RepeatSiteGapSec    int // a death this soon after the previous one (any area) counts as a repeat site
 	CorpseMinValue      int // gold-equivalent below which the in-field corpse run is skipped outright
+	CorpseReachLvl      int // a corpse area is in reach when its monster level (else its plan enter level) is at most clvl plus this
+	CorpseSpotTries     int // corpse runs to one death spot (area and nearby cells, 12 h) before the bot gives up on that spot (0 = no limit)
 	// Early death (TASK-39): a pack we fled from is not walked back into, and a potion burst becomes a retreat.
 	StalePackHostiles   int // hostiles within the fight radius at a chicken, portal or crowd exit that make the area a stale pack (0 = rule off)
 	StalePackMinutes    int // minutes the stale pack keeps the area out of the planner and the portal return unless the kit is rebuilt
@@ -64,7 +70,7 @@ type BotTuning struct {
 	PauseDeathsPerHour int // deaths in the last hour (any area) after which the bot pauses itself
 	PauseCapMin        int // minutes a player Pause (frozen game) lasts before it resumes by itself (docs/pause.md); 0 = no cap
 	PovertyTier        int // gear tier bought when rebuilding from vendors after an abandoned corpse: 0 cheapest viable
-	GoldFloor          int // gold the town visit must not spend, kept for rebuying gear
+	GoldFloor          int // purse a poverty rebuy tops the pack up to from the stash, then spends whole
 
 	// Leveling (docs/leveler.md, docs/bot.md "Leveling"): points, gear, poverty, difficulty.
 	PointsRetrySec   int // wait before spending unspent points again after a failed attempt
@@ -176,8 +182,8 @@ type BotTuning struct {
 func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
-		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000,
-		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 1, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, NavSkipSec: 150, NoExitCoolSec: 20, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
+		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, FieldPauseWatch: 1,
+		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 1, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
 		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		Invariants: 1, TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
@@ -227,6 +233,8 @@ func botKnobs() []Knob {
 			Desc: "Least minutes between two farm resets: a reset that did not pay cannot repeat at once."},
 		{Key: "bot.reflexDrink", Label: "Reflex drink", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: when the safety check wants a life or rejuvenation potion from the belt, the guard sends the key itself through the input controller and does not cancel the running action (a drink needs no stop). 0: the old way, the guard cancels the action and the loop drinks after it returns. A drink that needs the pack, a portal, a chicken and a crowd retreat always cancel. Measured by safetyLatAvgMs, safetyLatMaxMs and reflexDrinks on the minute line."},
+		{Key: "bot.fieldPauseWatch", Label: "Watched field pause", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1: while the loop pauses outside town with no action running (the wait after a refused or failed step, a gate, a retry), it reads the game every slice and the safety check drinks, portals or leaves as in a fight; the wait after a refused step ends early when a hostile is within the fight radius, so the next step can fight. 0: the old blind pause, where no guard runs (earned Paladin 2026-12-06: clvl 7, 15 s refusal pauses in Stony Field, died with 8 healing potions in the belt and none drunk)."},
 		{Key: "bot.reflexDeadlineMs", Label: "Reflex deadline", Unit: "ms", Default: 1000, Min: 0, Max: 5000, NoHandicap: true,
 			Desc: "A portal, chicken or crowd cancel gives the running action this long to return; after that the guard carries the safety action out itself, so a stuck action cannot hold a flee back. 0 turns the deadline off."},
 		{Key: "bot.yieldRoundSec", Label: "Pack fight round", Unit: "s", Default: 4, Min: 2, Max: 20, NoHandicap: true,
@@ -259,10 +267,16 @@ func botKnobs() []Knob {
 			Desc: "A death within this many seconds of the previous death (any area) makes the area a repeat site."},
 		{Key: "bot.corpseMinValue", Label: "Corpse run minimum value", Unit: "gold", Default: 50, Min: 0, Max: 5000,
 			Desc: "No longer read: a corpse with anything on it is chased (user 2026-11-25); one worth 0 is skipped."},
+		{Key: "bot.corpseReachLvl", Label: "Corpse run level reach", Unit: "levels", Default: 2, Min: 0, Max: 5,
+			Desc: "A corpse is fetched when its area's monster level is at most the character level plus this (the plan's enter level when the monster level is unknown). 2 matches the death rule that calls an area clearly too high at 3 levels over. Card corpseretrieve."},
+		{Key: "bot.corpseSpotTries", Label: "Corpse runs per death spot", Unit: "count", Default: 3, Min: 0, Max: 9, HigherIsBetter: true,
+			Desc: "Corpse runs the bot makes to one death spot (same area, nearby cells, last 12 h, counted over all deaths there) before it gives up on that spot and lets a fresh game move the corpse to town. 0 = no limit. Card corpseretrieve."},
 		{Key: "bot.navSkipSec", Label: "Nav-stuck area skip", Unit: "s", Default: 150, Min: 30, Max: 900,
 			Desc: "How long a navigation fault (stuck, no exit to the area) keeps the planner out of an area. Short on purpose: it is a bot fault, not danger."},
 		{Key: "bot.noExitCoolSec", Label: "Cool-down after a no-exit failure", Unit: "s", Default: 20, Min: 0, Max: 300,
 			Desc: "After an action failed with \"no exit to that level\" the loop waits this long before the next try (the map link may appear when the hero is near the edge) instead of five immediate retries; 0 keeps the short retry pause."},
+		{Key: "bot.failFightN", Label: "Fight before the retry wait", Unit: "count", Default: 3, Min: 0, Max: 20,
+			Desc: "A step that failed in the field (a travel with no exit, a refused step) waits before its retry: up to bot.noExitCoolSec, during which nothing fights. With this many hostiles within bot.clearRadius the hero fights where it stands first (one sweep, the fight's own crowd, drink and portal rules apply) and waits only once none is near. Card monkgate: a clvl 13 to 17 Paladin died 11 times in the Monastery Gate arrival nook, standing 20 s among 5 to 16 Dark Stalkers after the walk to the Outer Cloister failed (job 20261206-183352-61d8d-c306c6). U: the count. 0 = the old blind wait."},
 		{Key: "bot.navStallReplans", Label: "Watchdog replans before a typed park", Unit: "tries", Default: 1, Min: 0, Max: 5,
 			Desc: "Card navstall. A board step the progress watchdog cancelled (no kill, no damage, no real move) is replanned this many times at the same spot; the next cancel there fails the step as nav_no_progress, a park code the pause policy retries on a timer. 0 keeps the old silent retry (the step starts over without a count)."},
 		{Key: "bot.navStallRadius", Label: "Watchdog: same-spot radius", Unit: "subtiles", Default: 15, Min: 2, Max: 60,
@@ -277,6 +291,10 @@ func botKnobs() []Knob {
 			Desc: "How long a parked quest step stays parked before the planner offers it again. The reason shows as journeyBlocked in the status."},
 		{Key: "bot.stallWarnMin", Label: "Campaign stall: warn and fresh game", Unit: "min", Default: 30, Min: 0, Max: 240,
 			Desc: "Virtual minutes without campaign progress (no kill or xp, no non-town area entered, no purchase, no quest step) before the bot logs 'campaign stalled' and starts a fresh game. 0 turns the stall ladder off. Longest legitimate stretch in the navsoak logs: 19 min."},
+		{Key: "bot.townStallMin", Label: "Town stall: rung window", Unit: "min", Default: 10, Min: 0, Max: 60,
+			Desc: "Virtual minutes the hero stays in town with an active goal and no campaign progress before the town stall watchdog acts: first rung logs the cause and drops the trip so the chores are planned again, second rung (one window later) forgets the per-game memory (cleared areas, buffs, steps); the campaign stall ladder (bot.stallWarnMin) stays the last resort. 0 turns the watchdog off."},
+		{Key: "bot.townLoopTrips", Label: "Town loop guard: arrivals", Unit: "trips", Default: 3, Min: 0, Max: 10,
+			Desc: "Town arrivals in a row with no kill, xp or quest step between them (the first one only arms the count, so 3 means two full round trips) before the bot logs 'town loop:' and drops the trip and its cooldown clock so the same chore sequence is not planned again at once (card townloopguard; Kolbot-SoloPlay issues 86 and 66: town loops that never end). 0 turns the guard off."},
 		{Key: "bot.stallExitMin", Label: "Campaign stall: exit window", Unit: "min", Default: 30, Min: 5, Max: 240,
 			Desc: "Virtual minutes still without campaign progress after the fresh game before the bot exits (status 5) so the supervisor restarts the whole process."},
 		{Key: "bot.spiralMinutes", Label: "Spiral breaker window", Unit: "min", Default: 15, Min: 5, Max: 15, HigherIsBetter: true,

@@ -176,6 +176,8 @@ type Fun struct {
 	Support *SupportAPI
 	// Characters mounts GET /api/characters and the four POST routes (charactersapi.go, docs/charselect.md); nil: no routes.
 	Characters *CharactersAPI
+	// Setup mounts GET /api/setup/gamecheck and GET /api/plans (setupapi.go); nil: no routes.
+	Setup *SetupAPI
 	// Merc mounts the mercenary state and Revive mercenary routes (mercapi.go); set it before Serve, nil: no routes.
 	Merc *MercAPI
 	// Vault mounts the Ethereal Vault page and /api/vault (vaultapi.go, docs/vault.md); nil: no routes.
@@ -298,7 +300,13 @@ func NewFun(c FunConfig) (*Fun, error) {
 		sec.Register(QuestSectionID, QuestSection(c.Quests))
 	}
 	if c.Advice != nil {
-		sec.Register(AdviceSectionID, AdviceSection(c.Advice))
+		adv := c.Advice
+		sec.Register(AdviceSectionID, AdviceSection(func() []string {
+			if c.Unlock == nil || !c.Unlock.Has(AdviceUnlockID) {
+				return nil
+			}
+			return adv()
+		}))
 	}
 	sec.Register("points", PointsSection(func() PointsDesk {
 		if f.Points == nil {
@@ -447,6 +455,15 @@ func NewFun(c FunConfig) (*Fun, error) {
 			return nil, err
 		}
 		f.Policy = ps
+		ps.SetPlanTable(func() string {
+			h.mu.Lock()
+			f := h.planTable
+			h.mu.Unlock()
+			if f == nil {
+				return ""
+			}
+			return f()
+		})
 		h.OnClass(func() {
 			if err := ps.EnsureStart(); err != nil {
 				slog.Warn("policy sheet: class start", "err", err)
@@ -472,7 +489,7 @@ func NewFun(c FunConfig) (*Fun, error) {
 		f.Hall = hd
 		sec.Register(HallSectionID, hd.Section())
 	}
-	f.Return = ReturnConfig{Hub: c.Hub, Events: f.Away, Visit: c.Visit, Speed: c.Speed, Sections: sec, Notes: c.Notes, Rules: c.Rules}
+	f.Return = ReturnConfig{Hub: c.Hub, Events: f.Away, Visit: c.Visit, Speed: c.Speed, Sections: sec, Notes: c.Notes, Rules: c.Rules, Waiting: f.returnWaiting}
 	if f.Unlocks != nil {
 		f.Return.OnRead = func(d ReturnData) { // the first expedition card the viewer is shown
 			if len(d.Trips) > 0 {
@@ -838,6 +855,10 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 		m.Handle(CharactersRoute, f.Characters.Handler())
 		m.Handle(CharactersRulesRoute, f.Characters.RulesHandler())
 	}
+	if f.Setup != nil {
+		m.Handle(SetupGameCheckRoute, f.Setup.GameCheckHandler())
+		m.Handle(PlansRoute, f.Setup.PlansHandler())
+	}
 	if f.Repair != nil {
 		for _, p := range RepairRoutes {
 			m.Handle(p, f.Repair.Handler())
@@ -1063,7 +1084,7 @@ func (h *Hub) heroNow() HeroInfo {
 // TallySection is the return screen's tally section (replaces the placeholder). nil strip: it keeps the placeholder text.
 func TallySection(s *TallyStrip) ReturnSection {
 	return SectionFunc(func(*ReturnData) *SectionView {
-		v := &SectionView{ID: "tally", Title: "Tally", After: true, Off: true}
+		v := &SectionView{ID: "tally", Title: "Marks", After: true, Off: true}
 		if s == nil {
 			return v
 		}
@@ -1126,4 +1147,17 @@ func short(s string, n int) string {
 		return s[:n]
 	}
 	return s
+}
+
+// returnWaiting is ReturnConfig.Waiting: what the quest board holds for the player (a pending item choice, a failed
+// hand-in). QuestBoard is bound after NewFun, so it is read at request time; no board or no desk: nothing waits.
+func (f *Fun) returnWaiting() []WaitingItem {
+	if f.QuestBoard == nil {
+		return nil
+	}
+	d := f.QuestBoard.desk()
+	if d == nil {
+		return nil
+	}
+	return WaitingFromBoard(d.View())
 }

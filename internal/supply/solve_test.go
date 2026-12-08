@@ -49,6 +49,9 @@ func TestSolveGuardBlockedRestock(t *testing.T) {
 			// min clamped to the capacity 3: nothing to buy to reach the min, the 4th is not asked for
 			t.Fatalf("%s: buys %d healing, want 0 (min clamped to capacity 3)", name, got)
 		}
+		if !pl.ClampedLine(Healing) || pl.ClampedLine(Portal) {
+			t.Errorf("%s: ClampedLine healing/portal = %v/%v, want true/false", name, pl.ClampedLine(Healing), pl.ClampedLine(Portal))
+		}
 		if pl.Lines[lineIdx(pl, Healing)].Status != "clamped" {
 			t.Errorf("%s: status %q, want clamped", name, pl.Lines[lineIdx(pl, Healing)].Status)
 		}

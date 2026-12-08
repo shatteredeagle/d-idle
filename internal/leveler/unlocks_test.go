@@ -150,15 +150,16 @@ func TestBuildV3WithUnlocks(t *testing.T) {
 	}
 }
 
-// Points are never banked: a Catacombs waypoint that is lit late moves Teleport behind the clvl 19 row (Ice Bolt), every point is
-// still spent.
-func TestLateTeleportUnlockReordersWithoutBanking(t *testing.T) {
+// A Catacombs waypoint that is lit late holds the Teleport row's point (owner direction 2026-12-07, BUILDDRIFT: a
+// point never goes to a later row): Ice Bolt (the clvl 19 row) is not bought before Teleport, and once the waypoint
+// is lit every held point is spent.
+func TestLateTeleportUnlockHoldsThePoint(t *testing.T) {
 	u := mustUnlocks(t, "sorceress")
 	quests := map[int]int{7: 1, 20: 1, 33: 2}
 	late := firedAt(map[string]int{"quest:den_of_evil": 5, "boss:bishibosh": 8, "boss:blood_raven": 9, "waypoint:catacombs_2": 21})
 	spent, _, free := replayUnlocks(t, FallbackV3, u, late, 24, quests)
 	if free != 0 {
-		t.Fatalf("%d points left unspent: points were banked", free)
+		t.Fatalf("%d points left unspent after the waypoint", free)
 	}
 	ti, ci := -1, -1
 	for i, s := range spent {
@@ -169,13 +170,13 @@ func TestLateTeleportUnlockReordersWithoutBanking(t *testing.T) {
 			ci = i
 		}
 	}
-	if ci < 0 || (ti >= 0 && ti < ci) {
-		t.Fatalf("expected Ice Bolt (the old Chain Lightning row) before Teleport, got teleport at %d, chain at %d", ti, ci)
+	if ti < 0 || (ci >= 0 && ci < ti) {
+		t.Fatalf("expected Teleport before the later Ice Bolt row, got teleport at %d, ice bolt at %d", ti, ci)
 	}
 }
 
 // Two classes: the unlock refusal is class-agnostic data. A Paladin table that locks Prayer (build row clvl 4) until
-// Bishibosh flows the point to the next row and gives it back to Prayer afterwards.
+// Bishibosh holds the points and gives them to Prayer afterwards.
 func TestUnlockRuleTwoClasses(t *testing.T) {
 	pal, err := ParseUnlocks([]byte(`{"class":"paladin","unlocks":[{"skill":"Prayer","event":"boss:bishibosh"},{"skill":"Vengeance","event":"boss:blood_raven|clvl:30"}]}`))
 	if err != nil {
@@ -225,9 +226,9 @@ func TestUnlockRuleTwoClasses(t *testing.T) {
 		}
 		return strings.Join(s, ",")
 	}
-	locked := skills(NewProgress())
-	if strings.Contains(locked, "Prayer") || len(strings.Split(locked, ",")) != 3 {
-		t.Errorf("locked Prayer must flow on and bank nothing: %s", locked)
+	// a locked row holds its point: nothing from a later row is bought ahead of it (BUILDDRIFT)
+	if locked := skills(NewProgress()); locked != "" {
+		t.Errorf("locked Prayer must hold the points: %s", locked)
 	}
 	p := NewProgress()
 	p.Fire("boss:bishibosh")

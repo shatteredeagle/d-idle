@@ -35,7 +35,7 @@ func TestSetLadderFirstsAddsTheCodexPoint(t *testing.T) {
 		g := newRig(t)
 		ladder.Install(nil)
 		t.Cleanup(func() { ladder.Install(nil) })
-		g.e.Tune.Ladder.Enabled = 1
+		g.e.Tune.Ladder.Enabled, g.e.Tune.Ladder.Cards = 1, 1
 		if withFirsts {
 			tbl, err := decide.ShippedFirsts()
 			if err != nil {

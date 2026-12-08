@@ -95,6 +95,14 @@ func TestCorpseNotRetrievedFromClosedRoadOrCrowdSpot(t *testing.T) {
 	s := g.r.latest()
 	now := g.clock.Now()
 	rec := &recovery{rec: DeathRecord{Time: now, Area: 7, CorpseValue: 5000, Autopsy: &Autopsy{HostilesNear: 22}}, area: 7}
+	// a kit-only refusal ("no town portal") is left to the after-death chores, which restock before the run (card
+	// corpseretrieve); gotoDeathArea asks the full guard again when the run sets out
+	if ok, why := g.r.retrievalDecision(rec, s); !ok {
+		t.Fatalf("kit-only guard refusal decided the corpse: %q (guard %q)", why, g.r.areaGuardWhy(s, 7))
+	}
+	// a level refusal stands
+	g.r.e.Tune.Route.MonasteryMinLevel = 20
+	rec = &recovery{rec: rec.rec, area: 7}
 	ok, why := g.r.retrievalDecision(rec, s)
 	if ok || !strings.Contains(why, "route guard") {
 		t.Fatalf("guarded area corpse: %v %q", ok, why)

@@ -62,3 +62,33 @@ func TestSeed242TypedError(t *testing.T) {
 		t.Fatalf("error %v is not typed", err)
 	}
 }
+
+// Card navid (Paladin 2604/2605, Tower Cellar Level 3): a barrel found through the map presets has no unit id, and
+// the interact the nav layer sent for id 0 was refused ("a field object ... NPC range"), so the sealed stairs never
+// opened. The snapshot's listed object at the same spot supplies the id.
+func TestBlockerTakesListedObjectID(t *testing.T) {
+	for _, build := range []string{"Paladin", "Sorceress"} {
+		t.Run(build, func(t *testing.T) {
+			n, lm := seed242(t)
+			n.breakFn = func(class int) bool { return class == 7 || class == 11 }
+			o := &obs{lm: lm, pos: input.Point{X: 268, Y: 173}, level: 31, snap: &d2.Snapshot{}}
+			bare := n.blockersOnTheWay(o, 32)
+			if len(bare) == 0 {
+				t.Fatal("no blockers")
+			}
+			snap := &d2.Snapshot{}
+			for i, b := range bare {
+				if b.id != 0 {
+					t.Fatalf("preset blocker has id %d", b.id)
+				}
+				snap.Objects = append(snap.Objects, d2.Unit{Type: d2.TypeObject, Class: b.class, ID: uint32(0x40000000 + i), X: b.at.X, Y: b.at.Y})
+			}
+			o.snap = snap
+			for _, b := range n.blockersOnTheWay(o, 32) {
+				if b.id == 0 {
+					t.Fatalf("blocker %+v kept id 0", b)
+				}
+			}
+		})
+	}
+}

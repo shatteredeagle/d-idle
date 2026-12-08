@@ -89,7 +89,7 @@ ok(quotes.length === 2 && quotes[0].body.ids.length === 150 && quotes[1].body.id
 const sheet = () => all(root).filter((n) => !n.hidden && n.dataset && n.dataset.key === 'sheet-go');
 ok(sheet().length === 1, 'the total (5,400) is above loot.vaultSellConfirm: the sheet asks first');
 const sheetText = shownText(root);
-ok(/Sell 180 items for 5,400 gold\?/.test(sheetText) && /Stash after: 7,400 \(2,000 \+ 5,400\)/.test(sheetText), 'the sheet states the gold and the stash after: ' + (sheetText.match(/Sell 180[^]{0,160}/) || [''])[0]);
+ok(/Sell 180 items for 5,400 gold/.test(sheetText) && /Stash after: 7,400 \(2,000 \+ 5,400\)/.test(sheetText), 'the sheet states the gold and the stash after: ' + (sheetText.match(/Sell 180[^]{0,160}/) || [''])[0]);
 ok(/Not selling 80 of 260/.test(sheetText) && /20 pinned/.test(sheetText) && /60 already sold/.test(sheetText), 'and who is left out');
 ok(!posts.some((p) => p.route === '/api/vault/sell'), 'nothing is sold before the confirm');
 await sheet()[0].click();

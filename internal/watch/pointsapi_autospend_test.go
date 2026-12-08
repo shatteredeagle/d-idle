@@ -35,7 +35,7 @@ func TestAutoSpendAPITwoClasses(t *testing.T) {
 			}
 			return v.State
 		}
-		if w := do(`{"on":false,"rev":0}`); w.Code != 409 || !strings.Contains(w.Body.String(), `"code":"no_build"`) {
+		if w := do(`{"on":false,"rev":0}`); w.Code != 200 || !strings.Contains(w.Body.String(), `"already":true`) {
 			t.Errorf("%s no build: %d %s", c.class, w.Code, w.Body)
 		}
 		if w := invPost(lock, BuildRoute, `{"build":"`+c.build+`"}`, questAuth); w.Code != 200 {

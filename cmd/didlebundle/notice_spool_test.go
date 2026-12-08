@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -54,13 +55,17 @@ func TestNoticeViaHelper(t *testing.T) {
 	if len(files) != 1 {
 		t.Fatalf("spool files: %v", files)
 	}
-	fi, _ := os.Stat(files[0])
-	if fi.Mode().Perm() != 0o600 {
-		t.Errorf("mode %v", fi.Mode().Perm())
-	}
-	di, _ := os.Stat(filepath.Join(data, noticeDirName))
-	if di.Mode().Perm() != 0o700 {
-		t.Errorf("dir mode %v", di.Mode().Perm())
+	// Windows has no POSIX permission bits (os.Stat reports 0666/0777); the spool
+	// is only used by the macOS helper, so the mode check is Unix only.
+	if runtime.GOOS != "windows" {
+		fi, _ := os.Stat(files[0])
+		if fi.Mode().Perm() != 0o600 {
+			t.Errorf("mode %v", fi.Mode().Perm())
+		}
+		di, _ := os.Stat(filepath.Join(data, noticeDirName))
+		if di.Mode().Perm() != 0o700 {
+			t.Errorf("dir mode %v", di.Mode().Perm())
+		}
 	}
 	var got spooledNotice
 	b, _ := os.ReadFile(files[0])

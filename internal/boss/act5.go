@@ -82,7 +82,7 @@ func Act5() map[string]*Script {
 // anchor and the first one is only a hint. Floor 25 (runs.json R).
 func shenk() *Script {
 	hint := Pt{3883, 5113}
-	return &Script{
+	return withLines(&Script{
 		Name: NameShenk, Act: 5, Arena: AreaBloodyFoothills,
 		Match:  Match{Class: ClassShenk, UniqueNo: uniqueShenk, Name: NameShenk},
 		Anchor: Anchor{Boss: true, Hint: &hint, HintSlop: 80},
@@ -90,13 +90,13 @@ func shenk() *Script {
 			{Name: "west", Pos: Pt{-12, 12}, Rel: true},
 			{Name: "east", Pos: Pt{12, 12}, Rel: true},
 		},
-		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
-		Hazards:  []Hazard{NoPotionLowLife(35), RaisedAdds(7, 12, 12*time.Second)},
-		MinLevel: [3]int{25, 50, 72}, MinPotions: 3,
-		Timeout: 12 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Kite:         &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
+		Hazards:      []Hazard{NoPotionLowLife(35), RaisedAdds(7, 12, 12*time.Second)},
+		MinLevel:     [3]int{25, 50, 72},
+		Timeout:      12 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 30,
 		Loot: LootSpec{Radius: 35, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // AbortOnClasses aborts the run when at least min living hostiles of the given classes are in view. With no classes
@@ -119,7 +119,7 @@ func AbortOnClasses(name string, classes []int, min int) Hazard {
 // on revived Tomb Vipers (S, classes U). Normal cold and poison resist is 70 (V). Floor 30 (U; Nihlathak's area is
 // level 36 in the table, V).
 func nihlathak() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameNihlathak, Act: 5, WP: AreaHallsOfPain, Route: []int{AreaHallsOfVaught}, Arena: AreaHallsOfVaught,
 		Match:  Match{Class: ClassNihlathak, UniqueNo: uniqueNihlathak, Name: NameNihlathak},
 		Anchor: Anchor{Preset: &PresetRef{Kind: PresetObject, ID: presetNihlathakPlatform}},
@@ -127,13 +127,13 @@ func nihlathak() *Script {
 			{Name: "west", Pos: Pt{-14, 12}, Rel: true},
 			{Name: "east", Pos: Pt{14, 12}, Rel: true},
 		},
-		Kite:     &Kite{Range: 9, Every: 2 * time.Second, Away: 14},
-		Hazards:  []Hazard{NoPotionLowLife(35), AbortOnClasses("revived-tomb-vipers", TombViperClasses, 1), RaisedAdds(5, 12, 10*time.Second)},
-		MinLevel: [3]int{30, 55, 78}, MinPotions: 4, RouteMinLifePct: 50,
-		Timeout: 12 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Kite:         &Kite{Range: 9, Every: 2 * time.Second, Away: 14},
+		Hazards:      []Hazard{NoPotionLowLife(35), AbortOnClasses("revived-tomb-vipers", TombViperClasses, 1), RaisedAdds(5, 12, 10*time.Second)},
+		MinLevel:     [3]int{30, 55, 78},
+		Timeout:      12 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 25,
 		Loot: LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // ancient is one of Talic, Madawc, Korlic. No town portal, never leave the area (V text); NoTP turns every escape
@@ -141,7 +141,7 @@ func nihlathak() *Script {
 // fight ended. Hard floors are the credit levels 20/40/60 (V Arreat text); the planner uses a higher soft floor.
 // Normal resists (V): Talic phys/fire/poison 70, Madawc lightning/cold 70, Korlic phys/fire/poison 70.
 func ancient(name string, class, unique int) *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: name, Act: 5, WP: AreaAncientsWay, Route: []int{AreaArreatSummit}, Arena: AreaArreatSummit,
 		Match:  Match{Class: class, UniqueNo: unique, Name: name},
 		Anchor: Anchor{Boss: true},
@@ -151,11 +151,11 @@ func ancient(name string, class, unique int) *Script {
 		},
 		Kite:     &Kite{Range: 7, Every: 2 * time.Second, Away: 10},
 		Hazards:  []Hazard{NoPotionLowLife(30)},
-		MinLevel: [3]int{20, 40, 60}, MinPotions: 6, RouteMinLifePct: 60, NoTP: true,
-		Timeout: 12 * time.Minute, ChickenPct: 12, DrinkPct: 55, EscapePct: 25,
+		MinLevel: [3]int{20, 40, 60}, NoTP: true,
+		Timeout:      12 * time.Minute,
 		PostKillWait: 0,
 		Loot:         LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // DefaultAncientsOrder fights Korlic first (poison/physical/fire walls vs cold/lightning casters), then Talic, then
@@ -271,7 +271,7 @@ func presetPos(ps []Preset, class int) (Pt, bool) {
 // through the portal object after the waves, so it is run through RunBaal. Floor 32 (runs.json R).
 func baal() *Script {
 	hint := Pt{15134, 5923}
-	return &Script{
+	return withLines(&Script{
 		Name: NameBaal, Act: 5, WP: AreaWorldstoneKeep2, Route: []int{AreaWorldstoneKeep3, AreaThrone}, Arena: AreaWorldstoneChamb,
 		Match:  Match{Class: ClassBaal, UniqueNo: -1},
 		Anchor: Anchor{Boss: true, Hint: &hint},
@@ -279,11 +279,11 @@ func baal() *Script {
 			{Name: "west", Pos: Pt{-14, 14}, Rel: true},
 			{Name: "east", Pos: Pt{14, 14}, Rel: true},
 		},
-		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 14},
-		Hazards:  []Hazard{NoPotionLowLife(35), RaisedAdds(8, 12, 10*time.Second)},
-		MinLevel: [3]int{32, 58, 80}, MinPotions: 5, RouteMinLifePct: 50,
-		Timeout: 20 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Kite:         &Kite{Range: 8, Every: 2 * time.Second, Away: 14},
+		Hazards:      []Hazard{NoPotionLowLife(35), RaisedAdds(8, 12, 10*time.Second)},
+		MinLevel:     [3]int{32, 58, 80},
+		Timeout:      20 * time.Minute,
 		PostKillWait: 3 * time.Second, PostClear: 30,
 		Loot: LootSpec{Radius: 35, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }

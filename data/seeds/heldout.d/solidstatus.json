@@ -1,0 +1,16 @@
+{
+ "solidstatus": {
+  "decided": "2026-12-06 (coordinator brief: how solid are Paladin and Sorceress on current origin/main)",
+  "registered_before_any_run": true,
+  "state": "fresh (9100-9111, 9200-9211, 9300-9311, 9400-9411 never used before; the register has no seed in 9100 to 9499)",
+  "claim": "on origin/main 2c5295ec7 a Paladin and a Sorceress at clvl 18 from town kill Andariel in at least 8 of 10 (here 12) fresh seeds, same host, runner-judged, writes after start 0",
+  "cell": "bossarena -class C -axis level -values 18 -gear auto -merc on -retreat on -from-town -budget 20 (casters add -belt hp1,hp1,mp1,mp1), runner judged (boss_killed, no_writes)",
+  "arms": "one arm per class on the current tree with default knobs; same host (M4 Mac lab) and same flags for both classes; A/A reserved for the weaker class if it is below 10 of 12",
+  "attempts": "one run per seed; a VOID run (no result, exit 124) is rerun unchanged on the same seed",
+  "rule": "8 of 10 is the release rule; with n = 12 the table reports the count and the Clopper-Pearson interval, 10 of 12 is the bar for calling a class comfortably solid",
+  "seeds": {
+   "Paladin": {"main": [9100,9101,9102,9103,9104,9105,9106,9107,9108,9109,9110,9111], "aa": [9400,9401,9402,9403,9404,9405,9406,9407,9408,9409,9410,9411]},
+   "Sorceress": {"main": [9200,9201,9202,9203,9204,9205,9206,9207,9208,9209,9210,9211], "aa": [9300,9301,9302,9303,9304,9305,9306,9307,9308,9309,9310,9311]}
+  }
+ }
+}

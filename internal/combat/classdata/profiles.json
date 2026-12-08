@@ -246,6 +246,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
@@ -359,6 +374,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin",
    "bands": [
     {
@@ -572,6 +602,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "bands": [
     {
      "minLevel": 18,
@@ -692,6 +728,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "bonespear",
    "bands": [
     {
@@ -807,6 +849,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "summoner",
    "bands": [
     {
@@ -929,6 +977,29 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "bands": [
     {
      "minLevel": 18,
@@ -958,10 +1029,17 @@
    ],
    "upkeep": {
     "vital": [
-     "Battle Orders"
+     "Battle Orders",
+     "Shout"
     ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
+    "Howl": "f3",
     "Battle Orders": "f1",
     "Shout": "f2",
     "Battle Command": "f4"
@@ -1009,8 +1087,8 @@
     "reach": 4,
     "holdMs": 500,
     "retreatLifePct": 40,
-    "surround": 4,
-    "surroundLifePct": 65,
+    "surround": 6,
+    "surroundLifePct": 50,
     "manaReserve": 4
    }
   },
@@ -1154,6 +1232,29 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "frenzy",
    "bands": [
     {
@@ -1190,6 +1291,18 @@
     [
      "Shout"
     ]
+   ],
+   "upkeep": {
+    "vital": [
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
+    ]
+   },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
    ],
    "layout": {
     "Bash": "f1",
@@ -1326,6 +1439,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "poisonnova",
    "bands": [
     {
@@ -1502,6 +1621,29 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "warcry",
    "bands": [
     {
@@ -1533,7 +1675,20 @@
      "Shout"
     ]
    ],
+   "upkeep": {
+    "vital": [
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
+    ]
+   },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
+    "Howl": "f7",
     "Bash": "f1",
     "War Cry": "f2",
     "Shout": "f3",
@@ -1663,6 +1818,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "build": "hammerdin_zeal",
    "bands": [
     {
@@ -1766,6 +1936,21 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
+   "hammerSpots": [
+    {
+     "name": "Blessed Hammer",
+     "still": [{"dist": 3, "deg": 0}, {"dist": 3, "deg": 60}, {"dist": 3, "deg": 120}, {"dist": 3, "deg": 180}, {"dist": 3, "deg": 240}, {"dist": 3, "deg": 300}],
+     "walking": [{"dist": 5, "deg": 0}, {"dist": 5, "deg": 60}, {"dist": 5, "deg": 120}, {"dist": 5, "deg": 180}, {"dist": 5, "deg": 240}, {"dist": 5, "deg": 300}],
+     "bigExtra": 1,
+     "source": "U ours: a ring of six spots, nearest free one to the hero; the hammer spiral crossing the target from a spot is the live look H1"
+    }
+   ],
    "bands": [
     {
      "minLevel": 23,
@@ -1885,6 +2070,29 @@
   },
   {
    "class": "barbarian",
+   "safety": {
+    "crowdN": 4,
+    "crowdPortalPct": 45,
+    "source": "U card barbsme (SME review docs/probes/barbarian-sme-review-2026-12-06.md lever 1): the clvl 22 Catacombs 4 crowds are 4 to 7 hostiles (below the global crowdN 8) and 19 of 23 chickens came at 16 to 28 percent life with no portal tried; the chicken line (combat.chickenPct) stays the last resort"
+   },
+   "marks": [
+    {
+     "name": "Howl",
+     "when": "any",
+     "group": "howl",
+     "self": true,
+     "radius": 6,
+     "minNear": 4,
+     "maxLifePct": 85,
+     "source": "S Kolbot SoloPlay idea, paraphrased (GPL, no code copied): the Barbarian attack rules cast Howl when more than the near-monster limit stand within 6 and life is 85 percent or less; radius 6, minNear 4 and 85 are those numbers, U live effect (card barbsme)"
+    }
+   ],
+   "escapeCC": [
+    {
+     "name": "Howl",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "whirlwind",
    "bands": [
     {
@@ -1926,9 +2134,16 @@
    ],
    "upkeep": {
     "vital": [
-     "Battle Orders"
+     "Battle Command",
+     "Battle Orders",
+     "Shout"
     ]
    },
+   "skillRows": [
+    {"name": "Battle Command", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, the real duration is read per level (marginSec is replaced by nothing when the skill has no real duration), U for the number"},
+    {"name": "Battle Orders", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"},
+    {"name": "Shout", "marginSec": 30, "source": "S Kolbot Precast.js recasts when under 25 percent of the duration remains; 30 s is a quarter of a 120 s buff, U for the number"}
+   ],
    "layout": {
     "Bash": "f1",
     "Double Swing": "f2",
@@ -2293,6 +2508,12 @@
   },
   {
    "class": "necromancer",
+   "escapeCC": [
+    {
+     "name": "Terror",
+     "source": "S Kolbot SoloPlay casts it before the town trip (Workers/TownChicken.js); idea only, ours: once per portal, never on a boss, U live effect"
+    }
+   ],
    "build": "poisonmage",
    "bands": [
     {
@@ -2583,6 +2804,12 @@
   },
   {
    "class": "paladin",
+   "skillRows": [
+    {"name": "Holy Bolt", "only": "undead", "source": "S Kolbot Attacks/Paladin.js and Attack.js: Holy Bolt damages undead only; no band names it today (inert)"},
+    {"name": "Smite", "noWalk": true, "source": "S Kolbot Attacks/Paladin.js: Smite never walks into position; U the click walks the hero when out of reach"},
+    {"name": "Blessed Hammer", "keepFromExploders": 4, "source": "S Kolbot AvoidDolls casts the hammer at dolls from a dodge point; U distance 4 = rules.go dollSpacing"},
+    {"name": "Holy Shield", "needsWorn": "shield", "source": "S Kolbot Precast.js casts Holy Shield only with a shield worn; U item type shld through gear.IsA"}
+   ],
    "build": "zealer",
    "bands": [
     {
@@ -2594,6 +2821,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2617,6 +2847,9 @@
       "Attack"
      ],
      "aura": [
+      {"name": "Cleansing", "whenPoisoned": true},
+      {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+      {"name": "Vigor", "travel": true},
       {
        "name": "Fanaticism"
       },
@@ -2654,10 +2887,9 @@
     "Sacrifice"
    ],
    "aura": [
-    {
-     "name": "Redemption",
-     "restLifePct": 50
-    },
+    {"name": "Cleansing", "whenPoisoned": true},
+    {"name": "Redemption", "restLifePct": 50, "restManaPct": 50, "minCorpses": 3},
+    {"name": "Vigor", "travel": true},
     {
      "name": "Prayer",
      "restLifePct": 70,

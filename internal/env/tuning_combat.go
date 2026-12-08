@@ -7,7 +7,8 @@ type CombatTuning struct {
 	// Survival thresholds (docs/plan/data/potions-belt.json).
 	DrinkLifePct      int // drink a healing potion below this life %
 	DrinkRejuvPct     int // drink a rejuvenation potion below this life %
-	AntidoteNormal    int // 1: a poisoned Normal hero drinks an antidote like Hell does (card antidotestack); 0 = today
+	PackDrinkPct      int // belt holds no healing potion: drink one from the pack below this life % (0 = only below DrinkRejuvPct, the old rule; card potsupply)
+	FightRefillN      int // belt holds no healing potion and the pack holds two or more: one panel visit shift-clicks up to this many into the belt (0 = right-click drink of one, the old rule; card potgrade)
 	DrinkRejuvBossPct int // same against a champion/boss pack once the fight is on (0 = off)
 	ChampionEarlyPct  int // extra life percentage points on the drink lines against champions in Normal below clvl 15 (0 = off)
 	ChickenPct        int // leave the game at or below this life % (Normal, Nightmare)
@@ -122,7 +123,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
-		DrinkLifePct: 55, DrinkRejuvPct: 35, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
+		DrinkLifePct: 55, DrinkRejuvPct: 35, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
 		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
@@ -141,11 +142,12 @@ func combatKnobs() []Knob {
 	return []Knob{
 		k("drinkLifePct", "Drink healing potion below", "%", "Life percent that triggers a healing potion.", float64(d.DrinkLifePct), 35, 80, true),
 		k("drinkRejuvPct", "Drink rejuvenation below", "%", "Life percent that triggers a rejuvenation potion.", float64(d.DrinkRejuvPct), 20, 60, true),
+		k("fightRefillN", "In-fight belt refill", "potions", "With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md.", float64(d.FightRefillN), 0, 16, true),
+		k("packDrinkPct", "Pack potion drink below", "%", "Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md.", float64(d.PackDrinkPct), 0, 80, true),
 		k("drinkRejuvBossPct", "Drink rejuvenation below (boss)", "%", "Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP.", float64(d.DrinkRejuvBossPct), 0, 70, true),
 		k("championEarlyPct", "Champion early extra", "pp", "Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP.", float64(d.ChampionEarlyPct), 0, 25, true),
-		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 15, 45, true),
+		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 10, 45, true),
 		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
-		k("antidoteNormal", "Antidote on poison in Normal", "bool", "[dark-launch] 1: a poisoned Normal hero with an antidote in the belt and poison resist under 75 drinks one (once per 30 s duration, the Hell rule); 0 = no ordinary-combat antidote in Normal (the boss script's own poison hazard is separate). Card antidotestack, docs/probes/drink-thresholds-2026-12-05.md.", float64(d.AntidoteNormal), 0, 1, true),
 		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 60, true),
 		k("townPotionMin", "Town trip at potions left", "count", "Healing potions left in the belt at which the bot wants a town trip.", float64(d.TownPotionMin), 0, 4, true),
 		k("crowdN", "Crowd size", "count", "Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off.", float64(d.CrowdN), 0, 20, false),

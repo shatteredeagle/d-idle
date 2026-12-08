@@ -91,6 +91,9 @@ type Player struct {
 	Pets       int
 	PetsKnown  bool
 	Difficulty Difficulty
+	// Hardcore is the character's own hardcore bit when HardcoreKnown: d2d dump `hardcore` (U live: present in the dump fixtures, not read back from a hardcore hero yet). The degraded state-verb path does not carry it.
+	Hardcore      bool
+	HardcoreKnown bool
 }
 
 // InTown reports whether the area is a town (act I-V town level ids).

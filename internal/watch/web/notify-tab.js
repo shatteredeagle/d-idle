@@ -1,7 +1,7 @@
 // Browser notifications from the open dashboard tab (card notiftray; ux review I13/R5, user decision 2026-12-03). On by default once the
 // browser has granted permission: "the hero died" and "the hero needs you" (a new question or task in /api/glance needs). Two switches in
 // Settings (settings.js) keep the choice on this device: key '0' is off, anything else on. A permission can only be asked from a click, so
-// after the first hour with the dashboard open one question is asked once ("Tell me when the hero needs you?"). The tab must be open: there is
+// after the first hour with the dashboard open one question is asked once ("Get hero notices"). The tab must be open: there is
 // no background push. There is no vault-full or boss-ready event in the API, so this does not offer them. Text goes through textContent only.
 // Classic script: starts itself in a browser; module.exports for the node test (internal/watch/testdata/notifytab_test.cjs).
 (function (g) {
@@ -25,7 +25,7 @@
       if (isDead && !dead && on(K.died)) show('d.idle: your hero died', 'The hero is dead. The bot is recovering it.', 'd2lod-died');
       dead = isDead;
       const ids = new Set((v && v.needs || []).map((n) => n.id));
-      if (seen && on(K.needs)) for (const n of (v.needs || [])) if (!seen.has(n.id)) show('d.idle: the hero needs you', n.text || '', n.id);
+      if (seen && on(K.needs)) for (const n of (v.needs || [])) if (!seen.has(n.id)) show('d.idle: the hero is waiting for you', n.text || '', n.id);
       seen = ids;
     }
     function ask() {
@@ -34,7 +34,7 @@
       if (!t0) { env.store.set(K.first, String(env.now())); return; }
       if (env.now() - t0 < HOUR) return;
       env.store.set(K.asked, '1');
-      env.sheet.ask(env.doc, { title: 'Tell me when the hero needs you?', lines: ['Your browser shows a notice when the hero dies or has a question for you, while this tab is open. You can change it later in Settings.'], confirmText: 'Yes, tell me', cancelText: 'No thanks' })
+      env.sheet.ask(env.doc, { title: 'Get hero notices', lines: ['Your browser shows a notice when the hero dies or is waiting for you, while this tab is open. You can change it later in Settings.'], confirmText: 'Yes, tell me', cancelText: 'No thanks' })
         .then((yes) => { if (yes) return env.notif.requestPermission(); }).catch(() => {});
     }
     function tick() {

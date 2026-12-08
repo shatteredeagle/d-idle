@@ -84,6 +84,32 @@ type Encounter struct {
 	CrowdRetreatPct int `json:"crowdRetreatPct,omitempty"`
 	ClearSliceMs    int `json:"clearSliceMs,omitempty"`
 	MaxTopUps       int `json:"maxTopUps,omitempty"`
+	// PullHoldMs is the short hold at the stage point before the pull (card andystage, idea from the Rush script of the Kolbot family, a
+	// 3 s hold with a wide clear): with the portal open and the crowd cleared, anything that followed the hero to the stage point is
+	// killed there for this long, so the boss is looked for with an empty room behind the hero. 0 = no hold. PullHoldRadius is the clear
+	// radius (subtiles around the stage point) and is required when the hold is set. Opts.PullHold (knob boss.pullHold) switches it.
+	PullHoldMs     int `json:"pullHoldMs,omitempty"`
+	PullHoldRadius int `json:"pullHoldRadius,omitempty"`
+	// Cure potions per boss (card bosscure, community sweep 2026-12-05 A28: guides carry 3 to 5 antidotes and drink one on arrival).
+	// PreAntidotes is how many are drunk before the first attack (0 = the script's own single drink); CarryAntidotes is the stock
+	// the town visits buy before the pull (0 = the gate's own count). The game adds 30 s per drink and the resist does not stack
+	// (V read, docs/probes/drink-thresholds-2026-12-05.md), so more than one drink only lengthens the window. Read for any enabled
+	// row, with the retreat tactic on or off.
+	PreAntidotes   int `json:"preAntidotes,omitempty"`
+	CarryAntidotes int `json:"carryAntidotes,omitempty"`
+	// MercAntidotes (card mercantidote, Koolo: 4 antidotes for the hero, 8 with a merc) is the share added to the stock while a merc
+	// lives and handed to the merc after the restock visit (Opts.MercShare, knob boss.mercShare). 0 = none.
+	MercAntidotes int `json:"mercAntidotes,omitempty"`
+	// RestockVisit (card stageonce, Koolo: arrive, portal out, restock, portal back, one fixed stand point) runs one restock trip through
+	// the staging portal at the arrival, before the crowd and the pull, when the kit is short or the merc is owed its share. The hero
+	// returns to the one fixed stand point (the stage point). Opts.Restock (knob boss.restockVisit) switches it.
+	RestockVisit bool `json:"restockVisit,omitempty"`
+	// PullMinPotions (card sorcstandoff, earned Sorceress seed 2710: the second try entered the lair with 3 healing potions while the
+	// board gate wants 6, because the gate is read when the board starts the boss, not at the door) makes the restock visit also go
+	// when the healing and rejuvenation potions held are fewer than this. 0 = no potion check at the door.
+	PullMinPotions int `json:"pullMinPotions,omitempty"`
+	// Modes holds optional per-mode value overrides (encmodes.go, ADR 0035); nil = the row as written for every mode.
+	Modes *EncModes `json:"modes,omitempty"`
 }
 
 // retreatLine is the life percent under which the hero retreats now: the row's line, raised to the crowd line while a crowd
@@ -96,12 +122,16 @@ func (e *Encounter) retreatLine(v View) int {
 	return line
 }
 
+func (e *Encounter) crowdRadius() int {
+	if e.CrowdRadius <= 0 {
+		return 12
+	}
+	return e.CrowdRadius
+}
+
 // crowdAround counts the living hostile non-minion monsters within CrowdRadius (default 12) of the hero that are not the boss.
 func (e *Encounter) crowdAround(v View) int {
-	r := e.CrowdRadius
-	if r <= 0 {
-		r = 12
-	}
+	r := e.crowdRadius()
 	n := 0
 	for _, m := range v.Monsters {
 		if m.Alive() && m.Hostile && !m.Minion && m.Pos.Dist(v.Pos) <= r && !strings.EqualFold(m.Name, e.Boss) {
@@ -161,6 +191,15 @@ func (e Encounter) Validate() error {
 	default:
 		return fmt.Errorf("encounter %s: kite %q (want none or empty)", e.Boss, e.Kite)
 	}
+	if e.PreAntidotes < 0 || e.PreAntidotes > 9 || e.CarryAntidotes < 0 || e.CarryAntidotes > 12 || e.PreAntidotes > e.CarryAntidotes && e.CarryAntidotes > 0 {
+		return fmt.Errorf("encounter %s: preAntidotes %d / carryAntidotes %d out of range", e.Boss, e.PreAntidotes, e.CarryAntidotes)
+	}
+	if e.PullMinPotions < 0 || e.PullMinPotions > 16 || e.PullMinPotions > 0 && !e.RestockVisit {
+		return fmt.Errorf("encounter %s: pullMinPotions %d (want 0 to 16, and restockVisit on)", e.Boss, e.PullMinPotions)
+	}
+	if e.MercAntidotes < 0 || e.MercAntidotes > 8 || e.MercAntidotes > 0 && e.CarryAntidotes <= 0 || e.RestockVisit && e.CarryAntidotes <= 0 {
+		return fmt.Errorf("encounter %s: mercAntidotes %d / restockVisit need carryAntidotes > 0 (have %d)", e.Boss, e.MercAntidotes, e.CarryAntidotes)
+	}
 	if !e.Enabled {
 		return nil
 	}
@@ -188,6 +227,9 @@ func (e Encounter) Validate() error {
 	}
 	if e.CrowdRetreatPct < 0 || e.CrowdRetreatPct > 100 || e.CrowdN < 0 || e.MaxTopUps < 0 || e.ClearSliceMs < 0 {
 		return fmt.Errorf("encounter %s: crowd fields out of range", e.Boss)
+	}
+	if e.PullHoldMs < 0 || e.PullHoldMs > 0 && e.PullHoldRadius <= 0 || e.PullHoldRadius < 0 {
+		return fmt.Errorf("encounter %s: pullHoldMs %d needs pullHoldRadius > 0 (have %d)", e.Boss, e.PullHoldMs, e.PullHoldRadius)
 	}
 	if e.PullMinPct < 0 || e.PullMinPct > 100 {
 		return fmt.Errorf("encounter %s: pullMinPct %d (want 0 to 100)", e.Boss, e.PullMinPct)
@@ -219,6 +261,11 @@ func Encounters() (map[string]Encounter, error) {
 		for _, e := range f.Encounters {
 			if encErr = e.Validate(); encErr != nil {
 				return
+			}
+			if e.Modes != nil && e.Modes.Hardcore != nil {
+				if _, encErr = e.ForMode("hardcore"); encErr != nil {
+					return
+				}
 			}
 			k := [3]string{e.Boss, e.Class, e.Style}
 			if seen[k] {
@@ -265,6 +312,34 @@ func pickEncounter(boss string, h Hero) (Encounter, bool, error) {
 		}
 	}
 	return best, bestN >= 0, nil
+}
+
+// CureFor returns the antidotes the picked enabled row of the boss drinks before the pull and the stock the town buys for it;
+// ok is false without an enabled row (the caller keeps its own default, never a class guess).
+func CureFor(bossName string, h Hero) (pre, carry int, ok bool) {
+	e, found, err := pickEncounter(bossName, h)
+	if err != nil || !found || !e.Enabled || (e.PreAntidotes == 0 && e.CarryAntidotes == 0) {
+		return 0, 0, false
+	}
+	return e.PreAntidotes, e.CarryAntidotes, true
+}
+
+// StockFor is the antidote stock the town visits buy for the boss: the row's carry count plus its merc share while a merc lives
+// (card mercantidote). ok is false without an enabled row; share reports the merc part.
+func StockFor(bossName string, h Hero, mercAlive bool) (stock, share int, ok bool) {
+	e, found, err := pickEncounter(bossName, h)
+	if err != nil || !found || !e.Enabled || e.CarryAntidotes == 0 {
+		return 0, 0, false
+	}
+	if mercAlive {
+		share = e.MercAntidotes
+	}
+	return e.CarryAntidotes + share, share, true
+}
+
+// MercFeeder is the optional Actions extension that hands the merc n antidotes (the hero's cursor onto the merc, as with potions).
+type MercFeeder interface {
+	FeedMerc(ctx context.Context, antidotes int) error
 }
 
 // RetreatOn reports whether the staged retreat runs for the boss and hero: the picked row is enabled and either the knob
@@ -332,6 +407,60 @@ func (r *runner) pickEncounter(ctx context.Context) error {
 	return nil
 }
 
+// restockVisit is the one staged restock trip at the arrival (card stageonce, mercantidote): with the portal open it goes to town
+// when the antidote stock is short of the row's carry count (plus the merc share while a merc lives) or the life is under the
+// pull line, hands the merc its share, and walks back to the one fixed stand point. It does not use up a retreat trip.
+func (r *runner) restockVisit(ctx context.Context) error {
+	e := r.enc
+	if e == nil || !r.portal || !r.o.Restock || !e.RestockVisit {
+		return nil
+	}
+	sg, ok := r.a.(Stager)
+	if !ok {
+		return nil
+	}
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	share := 0
+	if v.MercAlive && r.o.MercShare {
+		share = e.MercAntidotes
+	}
+	want := e.CarryAntidotes + share
+	potsShort := e.PullMinPotions > 0 && v.Potions < e.PullMinPotions
+	if v.Antidotes >= want && (e.PullMinPct <= 0 || v.LifePct() >= e.PullMinPct) && !potsShort {
+		return nil
+	}
+	r.phase("restock-visit")
+	r.note("restock visit: %d antidotes of %d (merc share %d), life %d%%, potions %d of %d", v.Antidotes, want, share, v.LifePct(), v.Potions, e.PullMinPotions)
+	if err := sg.PortalTrip(ctx); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		r.note("restock trip: %v", err)
+		return passFatal(err)
+	}
+	if share > 0 {
+		if mf, ok := r.a.(MercFeeder); ok {
+			if err := mf.FeedMerc(ctx, share); err != nil {
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
+				r.note("feed merc: %v", err)
+			}
+		}
+	}
+	if p := r.stagePoint(); r.w != nil {
+		if v2, err := r.w.View(ctx); err == nil && v2.Pos.Dist(p) > 6 {
+			if err := r.a.GoTo(ctx, p); err != nil {
+				r.note("stand point goto: %v", err)
+			}
+		}
+	}
+	return nil
+}
+
 func (r *runner) stagePoint() Pt {
 	if r.enc.Stage.At == "point" {
 		return r.enc.Stage.Pos
@@ -373,15 +502,55 @@ func (r *runner) stageUp(ctx context.Context) error {
 	return nil
 }
 
+// RetreatYielder is the optional Actions extension that hands the fighter the row's retreat line for the staged fight (card
+// sorcstandoff). The fighter asks line at every tick with the hero's life percent and a counter of the hostiles (the boss left
+// out) within a radius; a true answer ends the attack or clear slice at once, so the runner reads its retreat line in game time
+// and not only between slices (V earned Sorceress seed 2710: a 1 s wall slice ran 11 s of game time in the lockstep lab, life went
+// 70 to 42 percent inside one slice and 42 to 0 inside the next, the 40 percent line was never read under it). The returned func
+// removes the line.
+type RetreatYielder interface {
+	YieldBelow(line func(lifePct int, crowd func(radius int) int) bool) (restore func())
+}
+
 // tune applies the row's fighter line for this fight; the caller defers the returned restore.
 func (r *runner) tune() func() {
 	if r.enc == nil || !r.portal || r.enc.ChickenPct <= 0 {
 		return func() {}
 	}
+	undo := []func(){}
 	if t, ok := r.a.(FightTuner); ok {
-		return t.BossSurvival(r.enc.ChickenPct)
+		undo = append(undo, t.BossSurvival(r.enc.ChickenPct))
 	}
-	return func() {}
+	if y, ok := r.a.(RetreatYielder); ok && r.o.Behaviour {
+		undo = append(undo, y.YieldBelow(r.yieldLine))
+	}
+	return func() {
+		for i := len(undo) - 1; i >= 0; i-- {
+			undo[i]()
+		}
+	}
+}
+
+// yieldLine answers the fighter: true when the row's portal retreat would fire now (the line, raised by the crowd line while a
+// crowd stands around the hero) and a trip is left. It remembers the answer, so the next stageRetreat acts on it even when its own
+// view reads the crowd a step later (no slice that ends and then does nothing).
+func (r *runner) yieldLine(lifePct int, crowd func(radius int) int) bool {
+	e := r.enc
+	if e == nil || e.Retreat != "portal" || e.RetreatPct <= 0 || !r.portal || r.trips >= e.MaxTrips {
+		return false
+	}
+	if _, ok := r.a.(Stager); !ok {
+		return false
+	}
+	line := e.RetreatPct
+	if e.CrowdN > 0 && e.CrowdRetreatPct > line && crowd != nil && crowd(e.crowdRadius()) >= e.CrowdN {
+		line = e.CrowdRetreatPct
+	}
+	if lifePct < line {
+		r.yielded = true
+		return true
+	}
+	return false
 }
 
 func (r *runner) slice() time.Duration {
@@ -404,7 +573,9 @@ func (r *runner) stageRetreat(ctx context.Context, v View) (bool, error) {
 	if r.o.Behaviour {
 		line = e.retreatLine(v)
 	}
-	if v.LifePct() >= line {
+	forced := r.yielded && e.Retreat == "portal" // the fighter ended its slice on this line (yieldLine)
+	r.yielded = false
+	if v.LifePct() >= line && !forced {
 		return false, nil
 	}
 	switch e.Retreat {

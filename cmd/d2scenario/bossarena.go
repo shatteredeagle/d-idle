@@ -8,12 +8,17 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
 	"text/tabwriter"
 	"time"
 
+	"d2lod-bot/internal/combat"
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2dctl"
+	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/scenario"
 )
 
@@ -64,6 +69,8 @@ type arenaParams struct {
 	KitHP1 int `json:"kit_hp1,omitempty"`
 	// KitAntidotes are antidotes given after the tier kit (pre.kit_extra, code yps), on top of the tier's own (card antidotestack).
 	KitAntidotes int `json:"kit_antidotes,omitempty"`
+	// KitHP2 is the number of Light Healing potions given to the pack after the tier kit (pre.kit_extra, card beltgrade; SETUP, declared in the run record).
+	KitHP2 int `json:"kit_hp2,omitempty"`
 	// Budget is the virtual minutes of one run (0: 20). The boss is decided in the first minutes; a shorter budget saves wall time
 	// (the bot plays on after the kill until the budget ends); a run that reaches no boss decision in it is VOID.
 	Budget float64 `json:"budget_min,omitempty"`
@@ -84,6 +91,10 @@ type arenaParams struct {
 	Knobs map[string]float64 `json:"knobs,omitempty"`
 	// Rings is "" (knob untouched), "on" or "off": knob boss.holdRings (the stairs-room ring clear of the encounter row).
 	Rings string `json:"rings,omitempty"`
+	// Needs are the d2d capabilities the cell's scenario declares (scenario.Needs). arenaBuild fills read.minions for a hero whose
+	// combat profile has a minions or necro block (card necroneeds): without it the bot's census is blind on d2d, the golem is
+	// recast every tick and Corpse Explosion never fires (V docs/probes/necro-summons-2026-12-01.md).
+	Needs []string `json:"needs,omitempty"`
 }
 
 // arenaGold is the faithful starting purse (see arenaParams.Gold). arenaHealing is the gate's healing potion count
@@ -140,6 +151,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	retreat := fs.String("retreat", "off", "staging retreat on or off unless the axis is retreat")
 	chicken := fs.Int("chicken", 0, "combat.chickenPct unless the axis is chicken (0 keeps the default)")
 	belt := fs.String("belt", "hp1,hp1,hp1,hp1", "belt potion codes in order (a caster: hp1,hp1,mp1,mp1)")
+	packHP2 := fs.Int("packhp2", 0, "Light Healing potions given to the pack after the tier kit (pre.kit_extra, SETUP)")
 	antidotes := fs.Int("antidotes", 0, "antidote potions given after the tier kit (pre.kit_extra), on top of the tier's own")
 	strength := fs.Int("strength", 0, "strength stat written by SETUP so the gear tier can be worn (0 leaves it; a Sorceress needs 15 for leather armor)")
 	build := fs.String("build", "", "leveler build (skill and stat table) by name, e.g. an opt-in table such as sorceress_normal30_atk; empty keeps the class default")
@@ -164,7 +176,7 @@ func arenaPlanCmd(args []string, w io.Writer) error {
 	if !ok {
 		return fmt.Errorf("bossarena: no arena row for boss %q", *boss)
 	}
-	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, KitAntidotes: *antidotes, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget, FromTown: *fromTown, Goal: *goal, Behaviour: *behaviour, Rings: *rings}
+	base := arenaParams{Level: *level, Gear: *gear, Belt: *belt, Chicken: *chicken, Strength: *strength, KitAntidotes: *antidotes, KitHP2: *packHP2, Build: *build, Gold: *gold, Tag: *tag, Budget: *budget, FromTown: *fromTown, Goal: *goal, Behaviour: *behaviour, Rings: *rings}
 	base.Knobs = knobFlags.m
 	var err error
 	if *seeds != "" {
@@ -302,6 +314,9 @@ func arenaBuild(b arenaBoss, class string, seed int64, attempts int, axis string
 				return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: gear tier %s has no %s item: the arena hero must be dressed", id, label, slot)
 			}
 		}
+		if p.Needs, err = arenaNeeds(class, p.Build); err != nil {
+			return arenaPlan{}, nil, fmt.Errorf("bossarena: cell %s: %w", id, err)
+		}
 		p.KitHP1 = max(0, arenaHealing-countCode(splitList(p.Belt), "hp1")-kitCount(tier, "hp1"))
 		s := arenaScenario(b, class, seed, id, p, hasRetreat)
 		if err := s.Validate(); err != nil {
@@ -350,7 +365,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 		// The tier clears the pack before it gives its items (V, setup.go: `debug clearinv`), so potions or scrolls given as plain
 		// items before it are wiped; the first arena sweeps wrote Items that never reached the hero (docs/probes/arena-gates-2026-12-04.md
 		// section 1). The healing count the gate wants comes as pre.kit_extra, after the tier's own kit.
-		KitExtra: append(kitExtra(p.KitHP1), kitAntidotes(p.KitAntidotes)...),
+		KitExtra: append(append(kitExtra(p.KitHP1), kitAntidotes(p.KitAntidotes)...), kitHP2(p.KitHP2)...),
 		// The Act 1 board state the drills of questdrill.json use (Andariel's chunk is offered, Den and Blood Raven done) and
 		// every waypoint, so the boss script runs the way a played hero reaches it (goal `boss:` only farms the area, V smoke run).
 		Quests:    []scenario.QWord{{Record: 4, Word: 8209}, {Record: 1, Word: 1}, {Record: 2, Word: 1}},
@@ -376,7 +391,7 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 	}
 	return scenario.Scenario{
 		ID: id, Title: fmt.Sprintf("Boss arena: %s %s clvl %d, gear %s, %s, retreat %v", b.Name, class, p.Level, p.Gear, merc, p.Retreat),
-		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab",
+		Kind: scenario.KindBehaviour, Tier: scenario.TierNightly, Build: "lab", Needs: slices.Clone(p.Needs),
 		Pre:     pre,
 		Trigger: scenario.Trigger{Goals: goal, Driver: scenario.DriverBoardTaps, TapQuest: "sisters_to_the_slaughter", TapTry: true, TapChunks: []string{strings.ToLower(b.Name)}, Knobs: knobs, Build: p.Build},
 		Budget:  scenario.Budget{VirtualMin: float64(cmpOr(int(p.Budget), 20))},
@@ -389,6 +404,39 @@ func arenaScenario(b arenaBoss, class string, seed int64, id string, p arenaPara
 			{Kind: scenario.ANoWrites},
 		},
 	}
+}
+
+// arenaNeeds is the capability list of a hero's cell: read.minions when the combat profile the leveler table names (table ""
+// = the class default table) has a minions or necro block. Decided from the profile data, not the class name; an unknown
+// class, table or profile is an error that names it (never a silent default).
+func arenaNeeds(class, table string) ([]string, error) {
+	if table == "" {
+		if table = leveler.DefaultBuildName(class); table == "" {
+			return nil, fmt.Errorf("no default table for class %q", class)
+		}
+	}
+	cls := d2.Class(-1)
+	for c := d2.Amazon; c <= d2.Assassin; c++ {
+		if strings.EqualFold(c.String(), class) {
+			cls = c
+		}
+	}
+	if cls < 0 {
+		return nil, fmt.Errorf("unknown class %q", class)
+	}
+	// a table with no combat key fights with the class default profile (LookupProfile "")
+	bd, err := leveler.LoadBuild(table, "")
+	if err != nil {
+		return nil, fmt.Errorf("class %q: %w", class, err)
+	}
+	pr, err := combat.LookupProfile(cls, combat.Build(bd.Combat))
+	if err != nil {
+		return nil, fmt.Errorf("table %q: %w", table, err)
+	}
+	if pr.Necro != nil || pr.Minions != nil {
+		return []string{d2dctl.CapReadMinions}, nil
+	}
+	return nil, nil
 }
 
 func tierHasSlot(t scenario.GearTier, slot string) bool {
@@ -419,6 +467,13 @@ func kitExtra(n int) []scenario.Item {
 		return nil
 	}
 	return []scenario.Item{{Code: "hp1", Count: n}}
+}
+
+func kitHP2(n int) []scenario.Item {
+	if n <= 0 {
+		return nil
+	}
+	return []scenario.Item{{Code: "hp2", Count: n}}
 }
 
 func kitAntidotes(n int) []scenario.Item {
@@ -603,7 +658,7 @@ func ParseAttempt(r io.Reader, area int, boss string, merc bool) (Attempt, error
 			if h := num("hpMinPct"); h < 100 && (a.LowestLife < 0 || h < a.LowestLife) {
 				a.LowestLife = h
 			}
-		case "combat kill":
+		case "combat kill", "killtime": // any death of the boss counts in a solo game (owner 2026-12-07)
 			if strings.EqualFold(str("monster"), boss) {
 				a.Killed = true
 			}

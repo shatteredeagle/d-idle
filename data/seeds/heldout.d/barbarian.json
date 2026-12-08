@@ -1,0 +1,172 @@
+{
+ "barbarian_andariel": {
+  "decided": "2026-12-05 (owner: Barbarian full treatment, card barbarianfull 2410)",
+  "registered_before_any_run": true,
+  "claim": "Barbarian Andariel from town, crowd, dressed kit (data/gearTiers/barbarian.json, SETUP-EQUIPPED), Rogue merc, staged retreat on, Normal, 45 virtual minutes, runner judged, writes after start 0: kills of 8 per cell at clvl 14, 16, 18, 20, 22; build comparison at clvl 18; A/A on the default at clvl 18",
+  "builds": {
+   "default": "barbarian_melee_normal30",
+   "frenzy": "barbarian_frenzy_guide",
+   "warcry": "barbarian_warcry_endgame90"
+  },
+  "seeds": {
+   "default_14": [
+    7200,
+    7201,
+    7202,
+    7203,
+    7204,
+    7205,
+    7206,
+    7207
+   ],
+   "default_16": [
+    7210,
+    7211,
+    7212,
+    7213,
+    7214,
+    7215,
+    7216,
+    7217
+   ],
+   "default_18": [
+    7220,
+    7221,
+    7222,
+    7223,
+    7224,
+    7225,
+    7226,
+    7227
+   ],
+   "default_20": [
+    7230,
+    7231,
+    7232,
+    7233,
+    7234,
+    7235,
+    7236,
+    7237
+   ],
+   "default_22": [
+    7240,
+    7241,
+    7242,
+    7243,
+    7244,
+    7245,
+    7246,
+    7247
+   ],
+   "frenzy_18": [
+    7300,
+    7301,
+    7302,
+    7303,
+    7304,
+    7305,
+    7306,
+    7307
+   ],
+   "warcry_18": [
+    7310,
+    7311,
+    7312,
+    7313,
+    7314,
+    7315,
+    7316,
+    7317
+   ],
+   "default_18_aa": [
+    7320,
+    7321,
+    7322,
+    7323,
+    7324,
+    7325,
+    7326,
+    7327
+   ],
+   "default_20_noretreat": [
+    7330,
+    7331,
+    7332,
+    7333,
+    7334,
+    7335,
+    7336,
+    7337
+   ],
+   "default_22_after": [
+    7340,
+    7341,
+    7342,
+    7343,
+    7344,
+    7345,
+    7346,
+    7347
+   ],
+   "default_18_belt_hp1x4": [
+    7350,
+    7351,
+    7352,
+    7353,
+    7354,
+    7355,
+    7356,
+    7357
+   ],
+   "default_18_belt_hp2x4": [
+    7360,
+    7361,
+    7362,
+    7363,
+    7364,
+    7365,
+    7366,
+    7367
+   ],
+   "default_24": [
+    7250,
+    7251,
+    7252,
+    7253,
+    7254,
+    7255,
+    7256,
+    7257
+   ]
+  },
+  "superseded_seeds": "12000 to 12149 were registered first and every run was BLOCKED at the prep save (hero name of 16 characters: the name is Pg + 8 letters + class letter + the last 5 seed digits, 15 characters at most): no run reached the boss, no outcome was seen, so none was cherry-picked; 4-digit seeds replace them (checked free in data/seeds and docs/probes)",
+  "belt_arms": "registered 2026-12-05 after the first default_18 cell (2 of 8) and before any belt run: the arena belt hp1,hp1,mp1,mp1 gives a mana-free Barbarian two empty mana columns and only two healing columns (bot log: mana 2, 'needs 3 potions, have 0' at the boss, Minor Healing potions); arms: belt hp1,hp1,hp1,hp1 (seeds 7350) and hp2,hp2,hp2,hp2 (seeds 7360), same cell otherwise (clvl 18, default table)",
+  "default_24": "registered 2026-12-05 before any clvl 24 run: 20 failed, 22 is running, so the next level is 24 (gear tier T24)"
+ },
+ "barbarian_andariel_levers": {
+  "decided": "2026-12-06 (card barbsmelevers, TASK-2472), registered before any run of it",
+  "registered_before_any_run": true,
+  "claim": "Barbarian Andariel from town at clvl 22, default table barbarian_melee_normal30, Rogue merc, retreat on, belt hp1,hp1,mp1,mp1, 45 virtual minutes, runner judged: arms base (commit before the levers) twice (A/A) and levers (portal-first safety rule plus Howl crowd row); paired seeds, continuous metrics (chickens, Andariel life at end, anim_lock s, hostiles near, kills)",
+  "seeds": {
+   "paired_16": [
+    7400,
+    7401,
+    7402,
+    7403,
+    7404,
+    7405,
+    7406,
+    7407,
+    7408,
+    7409,
+    7410,
+    7411,
+    7412,
+    7413,
+    7414,
+    7415
+   ]
+  }
+ }
+}

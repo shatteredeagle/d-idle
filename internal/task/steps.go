@@ -120,6 +120,9 @@ func StepGoHome(id string) Step {
 func StepChores(id string) Step {
 	return Step{ID: id, Title: "Buy potions and supplies", Phase: "chore", Budget: 6 * time.Minute, Est: 2 * time.Minute,
 		Need: func(w World) (bool, Evidence) {
+			if w.Caster && w.ManaPotions < manaMin(w) && w.Gold >= manaPotGold && (w.KitPlan == nil || w.KitPlan.Short == "") {
+				return true, EvMemory // a road guard refused for mana: healing alone never sent the caster shopping (farmmana)
+			}
 			return w.Potions < healingMin(w) && (w.KitPlan == nil || w.KitPlan.Short == ""), EvMemory
 		},
 		Ready: func(w World) *Fault {
@@ -144,6 +147,14 @@ func healingMin(w World) int {
 		return w.KitPlan.Healing
 	}
 	return minPotions
+}
+
+// manaMin is the mana potions a chores trip aims at for a caster: the plan's minimum under knob town.plan >= 2, else the road guard's.
+func manaMin(w World) int {
+	if w.KitPlan != nil {
+		return w.KitPlan.Mana
+	}
+	return RouteKitMana
 }
 
 const (

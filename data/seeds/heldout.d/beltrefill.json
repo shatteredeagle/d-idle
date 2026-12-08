@@ -1,0 +1,14 @@
+{
+  "beltrefill": {
+    "key": "beltrefill",
+    "decided": "2026-12-05 (owner priority brief, agent beltrefill)",
+    "registered": "2026-12-05, before any run of this block",
+    "state": "fresh (never used before)",
+    "build": "Sorceress",
+    "row": "route.manakitfit-sorc (banked clvl 16, 0 gold, CHEATED setup, mechanics only), copy with these seeds kept outside the repo",
+    "seeds": [4000, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015],
+    "arms": "A current main (caster pack buffer off); B belt refill and counting rules on, buffer off; C belt refill on, caster buffer on (data/classtraits restored for the Sorceress); same seeds, one run per seed per arm",
+    "pass_rule": "C may ship ON only when its pooled deaths are not above A's (the off arm); else the caster buffer stays off",
+    "judge": "death lines, route guard blocked lines and kills of the bot log and the runner's results.json per run; writes after start must be 0"
+  }
+}

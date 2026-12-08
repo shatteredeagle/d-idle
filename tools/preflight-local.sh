@@ -5,7 +5,9 @@
 # Ground setup golden files. Exit 0 clean, 1 when any check fails. No game, no network except `git fetch`.
 # Usage: tools/preflight-local.sh [--no-fetch] [--base REF]   (default base origin/main)
 set -u
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
+# Go temp files on disk, not on a tmpfs /tmp (see tools/agentrun.sh); only when GOTMPDIR is unset.
+if [ -z "${GOTMPDIR:-}" ]; then GOTMPDIR=$HOME/.cache/gotmp; mkdir -p "$GOTMPDIR" 2>/dev/null && export GOTMPDIR; fi
+cd "$(dirname "$0")/.." || exit 2
 base=origin/main fetch=1
 while [ $# -gt 0 ]; do
 	case $1 in
@@ -54,7 +56,7 @@ else
 fi
 
 # 3. the preflight gates
-step "leakcheck" go run ./cmd/leakcheck -mode fail
+step "leakcheck (changed files vs $base; the queue runs the full scan)" tools/leakcheck.sh -mode fail -base "$base"
 step "hygiene (tools/ci/check.sh --hygiene-only)" tools/ci/check.sh --hygiene-only
 # a bad card this branch does not touch is a WARN (as in the queue); one it changes fails
 step "backlog check" env CHECK_BASE="$base" python3 -I tools/backlog/check.py

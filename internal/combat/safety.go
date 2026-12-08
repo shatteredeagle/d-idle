@@ -45,10 +45,9 @@ func BeltOf(inv *d2.Inventory, cat Catalog) Belt {
 			bc.Mixed = true
 		}
 		if bc.Count == 0 || box < front[col] {
-			bc.Kind, front[col] = c.Potion, box
-		}
-		if c.Tier > bc.Tier {
-			bc.Tier = c.Tier
+			// the hotkey drinks the lowest box of the column, so that is the tier the column offers (card beltgrade: the
+			// best tier anywhere in the column made the bot trust a Light Healing that sat behind a Minor one)
+			bc.Kind, front[col], bc.Tier = c.Potion, box, c.Tier
 		}
 		bc.Count++
 	}

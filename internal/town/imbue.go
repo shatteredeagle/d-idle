@@ -205,7 +205,12 @@ func imbuedProof(before d2.Unit, s *d2.Snapshot) bool {
 
 // Imbue talks to Charsi, picks the Imbue line and the item. Proof: the item in that cell is no longer normal.
 func (t *Town) Imbue(ctx context.Context, w ImbueWant) (ServiceReport, error) {
-	return t.itemService(ctx, ImbueFlow, func(s *d2.Snapshot) (Pick, error) {
+	return t.itemService(ctx, ImbueFlow, t.imbueChoice(w), imbuedProof)
+}
+
+// imbueChoice is the item the imbue serves: the one asked for, else PickImbue's.
+func (t *Town) imbueChoice(w ImbueWant) func(*d2.Snapshot) (Pick, error) {
+	return func(s *d2.Snapshot) (Pick, error) {
 		if w.Item != 0 {
 			u, ok := findIn(s.Inventory, w.Item)
 			if !ok {
@@ -218,7 +223,7 @@ func (t *Town) Imbue(ctx context.Context, w ImbueWant) (ServiceReport, error) {
 			return Pick{}, ErrNoTarget
 		}
 		return pk, nil
-	}, imbuedProof)
+	}
 }
 
 func (t *Town) statsOf(u d2.Unit) d2.Stats {
@@ -230,33 +235,9 @@ func (t *Town) statsOf(u d2.Unit) d2.Stats {
 // worn target off, open the dialog, click the path, wait for the picker, click the item, confirm, wait for the proof.
 func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.Snapshot) (Pick, error),
 	proof func(before d2.Unit, s *d2.Snapshot) bool) (ServiceReport, error) {
-	var rep ServiceReport
-	s, err := t.current()
+	rep, pk, err := t.serviceTarget(ctx, f, choose)
 	if err != nil {
 		return rep, err
-	}
-	if a := ActOfLevel(s.Player.Area); a == nil || a.No != f.Act {
-		return rep, fmt.Errorf("%w: %s needs act %d", ErrNotInTown, f.Name, f.Act)
-	}
-	pk, err := choose(s)
-	if err != nil {
-		return rep, err
-	}
-	rep.Name, rep.Why, rep.WasWorn = pk.Name, pk.Why, pk.Worn
-	rep.Steps = append(rep.Steps, fmt.Sprintf("target %s: %s", pk.Name, pk.Why))
-	if pk.Worn {
-		if err := t.h.Unequip(ctx, pk.Unit.ID); err != nil {
-			return rep, fmt.Errorf("take %s off: %w", pk.Name, err)
-		}
-		if s, err = t.current(); err != nil {
-			return rep, err
-		}
-		u, ok := findIn(s.Inventory, pk.Unit.ID)
-		if !ok || u.Item.Where != d2.ContInventory {
-			return rep, fmt.Errorf("%w: %s is not in the pack after taking it off", ErrNoTarget, pk.Name)
-		}
-		pk.Unit = u
-		rep.Steps = append(rep.Steps, "took it off")
 	}
 	// The dialog box is clicked with the NPC in the unit table; the picker needs the inventory, not a walk.
 	npc, err := t.openNPC(ctx, []int{f.NPC}, t.npcPreset(f.NPC))
@@ -276,7 +257,7 @@ func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.S
 			return rep, err
 		}
 	}
-	s, err = t.h.OpenInventory(ctx) // shows by itself or not (U): the hotkey is idempotent here
+	s, err := t.h.OpenInventory(ctx) // shows by itself or not (U): the hotkey is idempotent here
 	if err != nil {
 		_ = t.h.CloseAll(ctx)
 		return rep, fmt.Errorf("%w: %v", ErrServiceUnshown, err)
@@ -290,23 +271,52 @@ func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.S
 		_ = t.h.CloseAll(ctx)
 		return rep, fmt.Errorf("%w: %s vanished", ErrNoTarget, pk.Name)
 	}
-	w, hh := t.h.Size(cur)
-	c := lay.Inventory.ItemCenter(cur.X, cur.Y, w, hh)
-	if err := t.e.In.Click(input.Left, c.X, c.Y); err != nil {
-		return rep, err
-	}
-	t.sleep(t.tune().ClickSettleMs)
-	if f.Confirm != (panel.Pt{}) {
-		if err := t.e.In.Click(input.Left, f.Confirm.X, f.Confirm.Y); err != nil {
+	// A pick the game swallowed (the picker not armed yet, a click on a cell that moved) is retried from a fresh read
+	// of the item list: the item is looked up again by id, else as the one unchanged item of its base, and the proof
+	// also accepts the served item anywhere in the pack or in hand (its id or cell may change, U).
+	prior := priorOfBase(s, cur)
+	var done bool
+	for try := 0; try <= pickRetries && !done; try++ {
+		if try > 0 {
+			if s, err = t.h.OpenInventory(ctx); err != nil {
+				break
+			}
+			u, ok := findIn(s.Inventory, cur.ID)
+			if !ok {
+				if u, ok = unservedOfBase(s, cur, prior); !ok {
+					break
+				}
+			}
+			cur = u
+			rep.Steps = append(rep.Steps, "pick retried")
+		}
+		w, hh := t.h.Size(cur)
+		c := lay.Inventory.ItemCenter(cur.X, cur.Y, w, hh)
+		if err := t.e.In.Click(input.Left, c.X, c.Y); err != nil {
 			return rep, err
 		}
-	}
-	_, done, err := t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool { return proof(cur, s) })
-	if err != nil {
-		return rep, err
+		t.sleep(t.tune().ClickSettleMs)
+		if f.Confirm != (panel.Pt{}) {
+			if err := t.e.In.Click(input.Left, f.Confirm.X, f.Confirm.Y); err != nil {
+				return rep, err
+			}
+		}
+		before := cur
+		_, done, err = t.h.Wait(ctx, t.uiTimeout(), func(s *d2.Snapshot) bool {
+			if proof(before, s) {
+				return true
+			}
+			_, ok := servedItem(s, before, prior, func(u d2.Unit) bool { return proof(u, s) })
+			return ok
+		})
+		if err != nil {
+			return rep, err
+		}
+		if !done {
+			_ = t.h.ClearCursor(ctx) // a refused pick leaves the item held
+		}
 	}
 	if !done {
-		_ = t.h.ClearCursor(ctx) // a refused pick leaves the item held
 		_ = t.h.CloseAll(ctx)
 		return rep, fmt.Errorf("%w: %s", ErrNotApplied, pk.Name)
 	}
@@ -319,4 +329,55 @@ func (t *Town) itemService(ctx context.Context, f ServiceFlow, choose func(*d2.S
 	}
 	rep.Steps = append(rep.Steps, "back in the pack")
 	return rep, t.h.CloseAll(ctx)
+}
+
+// serviceTarget is the first half of a service: in the service's act, choose the item before talking (so a missing
+// target never burns the one-time reward) and take a worn target off into the pack.
+func (t *Town) serviceTarget(ctx context.Context, f ServiceFlow, choose func(*d2.Snapshot) (Pick, error)) (ServiceReport, Pick, error) {
+	var rep ServiceReport
+	s, err := t.current()
+	if err != nil {
+		return rep, Pick{}, err
+	}
+	if a := ActOfLevel(s.Player.Area); a == nil || a.No != f.Act {
+		return rep, Pick{}, fmt.Errorf("%w: %s needs act %d", ErrNotInTown, f.Name, f.Act)
+	}
+	pk, err := choose(s)
+	if err != nil {
+		return rep, Pick{}, err
+	}
+	rep.Name, rep.Why, rep.WasWorn = pk.Name, pk.Why, pk.Worn
+	rep.Steps = append(rep.Steps, fmt.Sprintf("target %s: %s", pk.Name, pk.Why))
+	if pk.Worn {
+		if err := t.h.Unequip(ctx, pk.Unit.ID); err != nil {
+			return rep, pk, fmt.Errorf("take %s off: %w", pk.Name, err)
+		}
+		if s, err = t.current(); err != nil {
+			return rep, pk, err
+		}
+		u, ok := findIn(s.Inventory, pk.Unit.ID)
+		if !ok || u.Item.Where != d2.ContInventory {
+			return rep, pk, fmt.Errorf("%w: %s is not in the pack after taking it off", ErrNoTarget, pk.Name)
+		}
+		pk.Unit = u
+		rep.Steps = append(rep.Steps, "took it off")
+	}
+	return rep, pk, nil
+}
+
+// pickRetries is how many times the item click is repeated from a fresh read of the pack when the game ignored it.
+const pickRetries = 2
+
+// unservedOfBase finds the target again when its id is gone from the pack: the one carried item of its base that is
+// not one of the other items the pack held before.
+func unservedOfBase(s *d2.Snapshot, before d2.Unit, prior map[uint32]bool) (d2.Unit, bool) {
+	if s == nil || s.Inventory == nil {
+		return d2.Unit{}, false
+	}
+	for _, u := range s.Inventory.Container(d2.ContInventory) {
+		if u.Item != nil && u.Class == before.Class && !prior[u.ID] {
+			return u, true
+		}
+	}
+	return d2.Unit{}, false
 }

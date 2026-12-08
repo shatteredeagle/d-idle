@@ -134,7 +134,7 @@ func TestPointsAPIGate(t *testing.T) {
 
 func TestPointsPageAndAssets(t *testing.T) {
 	r := newPointsRig(t, d2.Sorceress)
-	for path, want := range map[string]string{"/watch/points": "<title>d.idle - points</title>", "/watch/points.js": "/api/hero/points/stat", "/watch/points.css": ".pt-stat"} {
+	for path, want := range map[string]string{"/watch/points": "<title>d.idle - plan</title>", "/watch/points.js": "/api/hero/points/stat", "/watch/points.css": ".pb-state", "/watch/planband.js": "dPlanBand", "/watch/buildcards.js": "dBuildCards"} {
 		w := httptest.NewRecorder()
 		r.view.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		if w.Code != 200 || !strings.Contains(w.Body.String(), want) {
@@ -243,7 +243,7 @@ func TestBuildAPICardsAndDetail(t *testing.T) {
 		if w := get(""); w.Code != 200 || !strings.Contains(w.Body.String(), `"cards":[`) || !strings.Contains(w.Body.String(), `"id":"`+c.mine+`"`) || strings.Contains(w.Body.String(), `"id":"`+c.other+`"`) {
 			t.Errorf("%s list: %d %s", c.class, w.Code, w.Body)
 		}
-		if w := get("?detail=" + c.mine); w.Code != 200 || !strings.Contains(w.Body.String(), `"summary"`) || !strings.Contains(w.Body.String(), `"estimate"`) {
+		if w := get("?detail=" + c.mine); w.Code != 200 || !strings.Contains(w.Body.String(), `"summary"`) || strings.Contains(w.Body.String(), `"estimate"`) {
 			t.Errorf("%s detail: %d %s", c.class, w.Code, w.Body)
 		}
 		for _, id := range []string{c.other, "nope"} {

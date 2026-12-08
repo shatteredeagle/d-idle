@@ -32,6 +32,8 @@ type RouteTuning struct {
 	FreshMaxNoGain         int // fresh-game restarts in a row without FreshMinXP gained before the blocked state; 0 = bound off
 	FreshMinXP             int // experience a cycle must gain to count as progress and reset the no-gain count
 	FreshBlockedSec        int // seconds between restart probes once FreshMaxNoGain was reached (the blocked state waits in town)
+	KitRelaxMin            int // game minutes the road may stay closed on healing potions alone before its floor forgives one more potion; 0 = off
+	RoadFloorsOff          int // 1: the level and max life floors of every admission road are not asked (the kit still is); 0 = floors on (default)
 	EarlyRoute             int // 1: the early road (Underground Passage level 1 and the Dark Wood, plandata/earlyroutes.json) is closed below its class level or short of its kit; 0 = off
 }
 
@@ -43,7 +45,7 @@ func DefaultRouteTuning() RouteTuning {
 	return RouteTuning{MonasteryMinLevel: 10, MonasteryMinLevelMerc: 10, TowerMinLevel: 15, TowerMinLevelMerc: 14, TowerNeedsMerc: 0,
 		TowerMinLife: 150, TowerMinLevelNoLife: 16, TowerKitMana: 3,
 		BarracksMinLevel: 11, BarracksMinLevelCaster: 11, BarracksMinLife: 0, BarracksMinLifeCaster: 0, BarracksLifeWaiver: 4,
-		FreshGapSec: 600, FreshMaxNoGain: 3, FreshMinXP: 200, FreshBlockedSec: 1800, EarlyRoute: 1}
+		FreshGapSec: 600, FreshMaxNoGain: 3, FreshMinXP: 200, FreshBlockedSec: 1800, EarlyRoute: 1, KitRelaxMin: 30}
 }
 
 func routeKnobs() []Knob {
@@ -96,7 +98,11 @@ func routeKnobs() []Knob {
 			Desc: "Experience gained between two fresh-game restarts that resets the no-gain count (log field xpGained). U: a starting number, tune from the Gate logs."},
 		{Key: "route.freshBlockedSec", Label: "Fresh game: probe interval when blocked", Unit: "s", Default: 1800, Min: 0, Max: 14400, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Once the no-gain bound is reached the bot waits this long in town between restart probes, so the loop never spins; bans expire and the picker is asked again after each wait."},
+		{Key: "route.kitRelaxMin", Label: "Road kit: self-heal after N game minutes", Unit: "minutes", Default: 30, Min: 0, Max: 600, NoHandicap: true,
+			Desc: "When the Monastery road and the Forgotten Tower stay closed on healing potions alone (the hero holds fewer than the kit floor) for this many game minutes, the road guards forgive one more potion until the hero holds the full floor again (log: route guard: kit self-heal). The boss gate stays strict. Live 2026-12-06: fresh Paladins at clvl 19-20 with 2700 gold looped 114-122 times between town and the field on 'healing potions < 5'. U: judgment, one long farm loop. 0 = off."},
 		{Key: "route.earlyRoute", Label: "Early road guard", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 (default): the Underground Passage level 1 and the Dark Wood, the only way to the Tree of Inifuss, stay closed to a hero under the class level in plandata/earlyroutes.json (melee 7, caster 8, U) or short of 2 healing potions and a town portal source; the board says 'level N needed' and the hero levels in the first fields instead. The owner's try anyway opens it. 0: no guard (a clvl 4 Paladin with no potions died there, Questy bed 2026-11-25)."},
+		{Key: "route.roadFloorsOff", Label: "Road floors off (treatment)", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "0 (default): every road row of plandata/admission.json (Underground Passage, the Act 2 dungeons) keeps its level and max life floor. 1: those two floors are not asked on any road, the kit (potions, portal) still is. A paired-run treatment (gates synthesis 2026-12-08 items 1 and 5: neither SoloLeveling nor Kolbot-SoloPlay has a level or life gate on these roads; ours caused the 1412-refusal stall of sorc-b 2722). Pair it with route.towerMinLevel 1, route.towerMinLevelMerc 1, route.towerMinLife 0, route.towerMinLevelNoLife 1 to lift the Forgotten Tower floors and keep its kit. Never part of a gate or soak without the control row."},
 	}
 }

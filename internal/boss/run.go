@@ -39,6 +39,12 @@ type Opts struct {
 	// Rings (knob boss.holdRings) clears the outer crowd in the rings of Encounter.HoldRings with a fall back to the stage point
 	// between rings; off keeps the single sweep of Script.OuterClear.
 	Rings bool
+	// PullHold (knob boss.pullHold, default on) runs the row's short hold at the stage point before the boss is looked for
+	// (Encounter.PullHoldMs); it needs the staging portal open and Behaviour on.
+	PullHold bool
+	// Restock (knob boss.restockVisit, default on) runs the row's one restock visit at the arrival portal (Encounter.RestockVisit, card
+	// stageonce); MercShare (knob boss.mercShare, default on) adds the merc's antidote share to the stock and feeds it (card mercantidote).
+	Restock, MercShare bool
 }
 
 func (o Opts) canTeleport() bool {
@@ -102,6 +108,7 @@ type runner struct {
 	enc       *Encounter // the boss's encounter row, nil = none (encounter.go)
 	portal    bool       // the staging portal is open
 	trips     int        // portal trips of this run
+	yielded   bool       // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
 }
 
 // Run executes the script from wherever the character is: in town, on the route, or already in the arena.
@@ -145,6 +152,9 @@ func (r *runner) run(ctx context.Context) error {
 		return err
 	}
 	r.st.Arrival = v.Pos
+	if mw, ok := r.a.(MercWatcher); ok && r.s.MercWatchOff {
+		defer mw.MercWatch(false)()
+	}
 	if r.o.Behaviour {
 		if err := r.pickEncounter(ctx); err != nil {
 			return err
@@ -153,6 +163,9 @@ func (r *runner) run(ctx context.Context) error {
 	if r.stageFirst() {
 		// the portal before the door crowd, a top-up trip when the walk down hurt, the crowd fought with the retreat line live
 		if err := r.stageUp(ctx); err != nil {
+			return err
+		}
+		if err := r.restockVisit(ctx); err != nil {
 			return err
 		}
 		if err := r.topUp(ctx); err != nil {
@@ -168,6 +181,12 @@ func (r *runner) run(ctx context.Context) error {
 		if err := r.stageUp(ctx); err != nil {
 			return err
 		}
+		if err := r.restockVisit(ctx); err != nil {
+			return err
+		}
+	}
+	if err := r.pullHold(ctx); err != nil {
+		return err
 	}
 	boss, err := r.locate(ctx)
 	if err != nil {
@@ -293,6 +312,35 @@ func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget tim
 			}
 			return nil
 		}
+	}
+	return nil
+}
+
+// pullHold is the short hold at the stage point before the pull (Encounter.PullHoldMs): the retreat line is read first, then the
+// hero clears around the stage point for the row's time, so followers die at the portal and not at the boss. It does nothing
+// without the open portal, the behaviour switch, the knob or a row that asks for it.
+func (r *runner) pullHold(ctx context.Context) error {
+	e := r.enc
+	if e == nil || !r.o.PullHold || !r.o.Behaviour || !r.portal || e.PullHoldMs <= 0 {
+		return nil
+	}
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	if v.Dead {
+		return ErrDead
+	}
+	if acted, err := r.stageRetreat(ctx, v); err != nil || acted {
+		return err
+	}
+	r.phase("pull-hold")
+	defer r.tune()()
+	if err := r.a.ClearAround(ctx, r.stagePoint(), e.PullHoldRadius, time.Duration(e.PullHoldMs)*time.Millisecond); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		return passFatal(err)
 	}
 	return nil
 }
@@ -842,7 +890,11 @@ func (r *runner) fight(ctx context.Context) error {
 		if !buffed {
 			buffed = true
 			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 && r.o.PreAntidotes >= 0 {
-				for i := 0; i < max(r.o.PreAntidotes, 1) && i < v.Antidotes; i++ {
+				n := r.o.PreAntidotes // the knob wins; 0 asks the encounter row (bosscure), then the script's one drink
+				if n == 0 {
+					n, _, _ = CureFor(r.s.Name, Hero{Class: v.Class, Melee: v.Melee})
+				}
+				for i := 0; i < max(n, 1) && i < v.Antidotes; i++ {
 					if err := r.a.Antidote(ctx); err != nil {
 						r.note("pre antidote: %v", err)
 						break

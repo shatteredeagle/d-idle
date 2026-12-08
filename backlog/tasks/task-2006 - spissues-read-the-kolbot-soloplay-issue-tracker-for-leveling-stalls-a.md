@@ -17,6 +17,8 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 owns:
   - "docs/research/priorart/spissues.md"
+result: "Read all 38 tracker issues; note section 1 of reading-round2-2026-12-05.md. Mostly install and branch errors; a few stall classes (town loop, event pause, attack error) became cards 2253 and 2254. Fix commits not read. Not run in game."
+verified: U
 exclusive: []
 contracts: []
 ---
@@ -29,6 +31,6 @@ Why: register row P002 is a High relevance source we only skimmed or never opene
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
-- [ ] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
+- [x] #1 The real files named in the card were read and the note answers each question with V, S or U tags (file and line or URL)
+- [x] #2 The note ends with the proposed register row changes (read status, owner, new rows found) and says what was not read
 <!-- AC:END -->

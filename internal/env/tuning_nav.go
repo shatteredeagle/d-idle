@@ -42,6 +42,7 @@ type NavTuning struct {
 	PursuitMinLifePct    float64 // the pursuit rule applies at or above this % life (below it the safety guard and the stuck ladder decide)
 	RoamSpacing          float64 // distance between roam coverage points on a fully known level (subtiles); the grid is made when the level is first roamed
 	RoamCover            float64 // a coverage point counts as visited when the hero comes within this Chebyshev radius (clamped to RoamSpacing)
+	Executor             bool    // level crossings run the transition executor on the table rows (internal/nav/transitions); false: the old ExitTo, kept for one release
 	CautionRadius        float64 // CorpseApproach stops when a living monster is this close (subtiles); its paths avoid monsters at twice the usual radius
 }
 
@@ -51,7 +52,7 @@ func DefaultNavTuning() NavTuning {
 		StuckMs: 1200, MaxRecoveries: 6, WallClearance: 3, WallWeight: 0.75, MonsterRadius: 8, MonsterPenalty: 6,
 		ExploreInformed: true, ExploreBucket: 10, WalkTimeoutSec: 120, ExploreTimeoutSec: 300, ExitPush: 8,
 		LoadWaitSec: 20, PanelWaitMs: 2500, CautionRadius: 20, RoamSpacing: 16, RoamCover: 10, TeleReservePct: 40, TeleMinLeg: 13, TeleEscapeReservePct: 15, StuckFightLifePct: 60, PursuitRadius: 10, PursuitPolls: 4, PursuitMinLifePct: 50,
-		UseWaypoints: true, WpMinDistance: 2, WpCooldownSec: 0, BadEdgeTTLSec: 300,
+		UseWaypoints: true, WpMinDistance: 2, WpCooldownSec: 0, BadEdgeTTLSec: 300, Executor: true,
 	}
 }
 
@@ -127,6 +128,8 @@ func navKnobs() []Knob {
 			Desc: "A waypoint trip is taken only when it skips at least this many level hops; shorter routes walk. 2 is the shortest trip that saves a level."},
 		{Key: "nav.wpCooldownSec", Label: "Waypoint cooldown", Unit: "s", Default: d.WpCooldownSec, Min: 0, Max: 20, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Deprecated, default 0 (no wait): game.exe has no arrival cooldown in single player (docs/research/waypoint-trace.md) and d2d dropped its own in #153. A value above 0 makes the bot wait this long (plus 1 s) after arriving before clicking a row, for an old d2d binary."},
+		{Key: "nav.executor", Label: "Transition executor", Unit: "bool", Default: b2f(d.Executor), Min: 0, Max: 1, HigherIsBetter: true, NoHandicap: true,
+			Desc: "1: every level crossing runs the transition executor on its table row (one obstacle handler for doors and breakables, far-side doors fail fast, a crossing that ends on another level replans from there; docs/nav-transitions.md). 0: the old ExitTo with its fixed chain of door rules, kept for one release as the way back."},
 		{Key: "nav.badEdgeTTLSec", Label: "Bad route edge lifetime", Unit: "s", Default: d.BadEdgeTTLSec, Min: 0, Max: 3600, HigherIsBetter: false, NoHandicap: true,
 			Desc: "A level link or gate that a walk failed on is routed around for this long (game time), and forgotten at once when the game is re-entered; a link the level map itself shows is never marked. 0 restores the old behaviour: marks last for the rest of the run, and a character cut off from a gate it can see is not walked out of its pocket (townwedge)."},
 		{Key: "nav.cautionRadius", Label: "Corpse approach caution", Unit: "subtiles", Default: d.CautionRadius, Min: 8, Max: 40, HigherIsBetter: true,

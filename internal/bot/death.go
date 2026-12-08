@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/resource"
+	"d2lod-bot/internal/task"
 )
 
 // Death handling (PLAN.md "Death is normal"). Death is a first-class state: the observer detects the transition
@@ -52,6 +53,8 @@ type recovery struct {
 	escs        int
 	lastEsc     time.Time
 	nextSample  time.Duration
+	lostCore    string // "weapon", "body armour" or both: core gear the body holds (empty: none or unknown)
+	gearFirst   bool   // the after-death chores rebuy gear before the corpse run (the gear gate would close the road)
 }
 
 // deathWait runs while the character is dead: it opens the recovery once per death and waits for the respawn.
@@ -282,6 +285,7 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 	bossRow := r.bossCorpseWanted(src.Killer, rec.area, snap)
 	switch {
 	case r.cfg.Hardcore:
+		// Allowed branch (owner rule 2026-12-05): what follows a death differs, no decision changes. No hardcore hero exists yet.
 		return false, "hardcore: no corpse policy yet"
 	case rec.why != "":
 		return false, rec.why
@@ -293,28 +297,115 @@ func (r *Runner) retrievalDecision(rec *recovery, snap *d2.Snapshot) (bool, stri
 		return false, "corpse holds nothing"
 	case src.KillerBoss && !bossRow:
 		return false, "killed by a boss"
-	case r.banned(rec.area):
-		return false, "area avoided after a death spiral"
-	case !bossRow && r.areaGuardWhy(snap, rec.area) != "": // a boss row's corpse run follows the restock chores, which fill the kit the guard reads
-		r.e.Log.Info(fmt.Sprintf("corpse: skipped (guarded area %d)", rec.area), "area", rec.area, "why", r.areaGuardWhy(snap, rec.area))
-		return false, "route guard closed (" + r.areaGuardWhy(snap, rec.area) + ")"
-	case r.crowdSpotAgain(src, rec.rec.Time):
-		return false, "a crowd killed it here and this area took a death in the last 12 h: not walking into it again"
+	case t.CorpseSpotTries > 0 && r.corpseSpotRuns(rec.area, rec.pos, now) >= t.CorpseSpotTries:
+		return false, fmt.Sprintf("gave up on this death spot after %d corpse runs", r.corpseSpotRuns(rec.area, rec.pos, now))
+	case !bossRow && r.corpseGuardWhy(snap, rec.area) != "": // a boss row's corpse run follows the restock chores, which fill the kit the guard reads
+		r.e.Log.Info(fmt.Sprintf("corpse: skipped (guarded area %d)", rec.area), "area", rec.area, "why", r.corpseGuardWhy(snap, rec.area))
+		return false, "route guard closed (" + r.corpseGuardWhy(snap, rec.area) + ")"
 	case !rec.target.IsZero() && r.areaMLvl(rec.area, snap.Player.Difficulty) > snap.Player.Level-2:
 		return false, fmt.Sprintf("a naked character must not walk into monster level %d at clvl %d", r.areaMLvl(rec.area, snap.Player.Difficulty), snap.Player.Level)
 	}
-	for _, s := range r.d.Plan.Steps[difficultyName(snap.Player.Difficulty)] {
-		if s.Area == rec.area && snap.Player.Level < s.EnterLvl {
-			return false, fmt.Sprintf("area needs level %d, character is %d", s.EnterLvl, snap.Player.Level)
-		}
+	if why := r.corpseOutOfReach(rec.area, snap); why != "" {
+		return false, why
+	}
+	if r.banned(rec.area) {
+		return retrievalAbandon("area avoided after a death spiral")
+	}
+	if r.crowdSpotAgain(src, rec.rec.Time) {
+		return retrievalAbandon("a crowd killed it here and this area took a death in the last 12 h: not walking into it again")
 	}
 	r.obMu.Lock()
 	recent := r.dlog.since(now.Add(-time.Duration(t.SpiralMinutes)*time.Minute), rec.area)
 	r.obMu.Unlock()
 	if recent >= t.SpiralDeaths-1 {
-		return false, fmt.Sprintf("%d recent deaths in this area", recent)
+		return retrievalAbandon(fmt.Sprintf("%d recent deaths in this area", recent))
 	}
 	return true, fmt.Sprintf("corpse worth about %d gold, area survivable", worth)
+}
+
+// corpseOutOfReach says why the corpse area is beyond the hero's level ("" = in reach). The hero already stood there, so the
+// test is survival, not the plan's farming entry level (live 2026-12-06, seed 2601: a clvl 7 Paladin abandoned its whole
+// worn set in Stony Field, monster level 4 in Normal, because the plan enters it at 8). In reach: monster level at most clvl
+// plus bot.corpseReachLvl; when the monster level is unknown, the plan's enter level with the same slack.
+func (r *Runner) corpseOutOfReach(area int, snap *d2.Snapshot) string {
+	reach := max(r.e.Tune.Bot.CorpseReachLvl, 0)
+	clvl := snap.Player.Level
+	if m := r.areaMLvl(area, snap.Player.Difficulty); m > 0 {
+		if m > clvl+reach {
+			return fmt.Sprintf("monster level %d is out of reach at clvl %d (reach +%d)", m, clvl, reach)
+		}
+		return ""
+	}
+	for _, s := range r.d.Plan.Steps[difficultyName(snap.Player.Difficulty)] {
+		if s.Area == area && clvl+reach < s.EnterLvl {
+			return fmt.Sprintf("area needs level %d, character is %d (reach +%d)", s.EnterLvl, clvl, reach)
+		}
+	}
+	return ""
+}
+
+// retrievalAbandon is the answer to a death spiral, a crowd spot or recent deaths in the corpse area: abandon, a fresh game
+// moves the corpse to town (corpsereset.go). The gear-first run past the area ban (knob bot.corpseSpiralRun) was retired
+// 2026-12-07 with the knob at 0: no live evidence it was safe.
+func retrievalAbandon(why string) (bool, string) { return false, why }
+
+// lostCore names the core gear the body holds: the hero respawned with fewer worn items than it died with and now lacks
+// a weapon (classes that need one) or body armour. UNVERIFIED that the missing piece was worn at death (only the count is
+// recorded): a hero that never wore body armour reads as having lost it.
+func (r *Runner) lostCore(rec *recovery, snap *d2.Snapshot) string {
+	if snap == nil || snap.Player == nil || snap.Inventory == nil || equipCount(snap) >= rec.equipBefore {
+		return ""
+	}
+	inv := snap.Inventory
+	var lost []string
+	if resource.NeedsWeapon(snap.Player.Class) && inv.Equipped(d2.BodyRHand) == nil && inv.Equipped(d2.BodyAltR) == nil {
+		lost = append(lost, "weapon")
+	}
+	if inv.Equipped(d2.BodyTorso) == nil {
+		lost = append(lost, "body armour")
+	}
+	return strings.Join(lost, " and ")
+}
+
+// corpseSpotRadius: deaths this close (subtiles) in one area count as one death spot for bot.corpseSpotTries.
+const corpseSpotRadius = 20
+
+// corpseSpotRuns counts the corpse runs made in the last 12 h to bodies in area within corpseSpotRadius of pos.
+func (r *Runner) corpseSpotRuns(area int, pos input.Point, now time.Time) int {
+	r.obMu.Lock()
+	defer r.obMu.Unlock()
+	n := 0
+	for i := range r.dlog.Records {
+		rc := &r.dlog.Records[i]
+		if rc.Area != area || rc.CorpseRuns == 0 || now.Sub(rc.Time) > repeatEscalateWindow {
+			continue
+		}
+		if dx, dy := rc.Pos.X-pos.X, rc.Pos.Y-pos.Y; dx*dx+dy*dy <= corpseSpotRadius*corpseSpotRadius {
+			n += rc.CorpseRuns
+		}
+	}
+	return n
+}
+
+// noteCorpseRun counts one corpse run on the death record stamped at.
+func (r *Runner) noteCorpseRun(at time.Time) {
+	r.obMu.Lock()
+	defer r.obMu.Unlock()
+	for i := range r.dlog.Records {
+		if rc := &r.dlog.Records[i]; rc.Time.Equal(at) {
+			rc.CorpseRuns++
+			return
+		}
+	}
+}
+
+// ownedCount is the worn plus carried (pack) items: a corpse taken while the slots hold rebought gear puts its items in the
+// pack (UNVERIFIED for d2d), so a gear-first run counts both.
+func ownedCount(s *d2.Snapshot) int {
+	if s == nil || s.Inventory == nil {
+		return 0
+	}
+	return len(s.Inventory.Container(d2.ContEquipment)) + len(s.Inventory.Container(d2.ContInventory))
 }
 
 // bossCorpseWanted: the encounter row of the boss that killed the hero says to go back for the corpse (data, card
@@ -344,19 +435,31 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 		if c.goal == nil {
 			rec.retrieve, rec.why = false, "no goal"
 		}
+		if rec.retrieve && !rec.gearFirst {
+			// The gear gate closes every road but the first field to a hero without a weapon or body armour (live 2026-12-06:
+			// "area not allowed now: Cold Plains (3): no weapon ... only the first field is open" ended a corpse run at once):
+			// rebuy first, then fetch the body. The gate itself is not loosened.
+			if lost := r.lostCore(rec, snap); lost != "" && r.gearVerdict(snap).Gated {
+				rec.lostCore, rec.gearFirst = lost, true
+			}
+		}
 		r.e.Log.Info("corpse decision", "retrieve", rec.retrieve, "why", rec.why, "area", rec.area, "x", rec.pos.X, "y", rec.pos.Y,
-			"value", rec.rec.CorpseValue, "naked", r.gearVerdict(snap).Naked, "older", !rec.target.IsZero())
+			"value", rec.rec.CorpseValue, "naked", r.gearVerdict(snap).Naked, "older", !rec.target.IsZero(), "gearFirst", rec.gearFirst, "lost", rec.lostCore)
 	}
 	lost := equipCount(snap) < rec.equipBefore
 	if snap.Player.InTown() {
-		plan := r.fullChores("after death")
-		if !rec.retrieve && lost {
+		plan := r.fullChores("after death") // heals and restocks potions before any corpse run
+		if rec.gearFirst {
+			plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
+			plan.Reason = "gear-first town trip before the corpse run"
+			r.e.Log.Info("corpse: gear-first town trip", "lost", rec.lostCore, "area", rec.area)
+		} else if !rec.retrieve && lost {
 			plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
 			plan.Reason = "poverty rebuild after death"
 		}
 		r.setWhy(WhyAfterDeath)
 		if !r.do(ctx, c, StateRecovering, "Restocking after death", sec(r.cfg.TownTimeoutSec), "post-death chores", func(ctx context.Context) error {
-			_, err := r.d.Town.Chores(ctx, plan)
+			_, err := r.townChores(ctx, plan)
 			return err
 		}) {
 			return true
@@ -365,11 +468,21 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 	retrieved := false
 	if rec.retrieve {
 		tries := max(r.e.Tune.Bot.CorpseRetries, 1)
-		before := equipCount(snap)
+		lostN := max(rec.equipBefore-equipCount(snap), 1)
+		runAt := rec.rec.Time
+		if !rec.target.IsZero() {
+			runAt = rec.target
+		}
 		for try := 1; try <= tries && !retrieved; try++ {
 			rec.tries++
 			rec.attempting = true
-			r.e.Log.Info("corpse: retrieving", "try", try, "of", tries, "area", rec.area)
+			// Counted from just before the run: the after-death chores may already have equipped rebought or stashed gear
+			// (live 2026-12-06: equipBefore 0 at the respawn, 2 after the chores, the failed run read as a retrieval and the
+			// body was never reset to town).
+			pre := r.latest()
+			before, ownedBefore := equipCount(pre), ownedCount(pre)
+			r.noteCorpseRun(runAt)
+			r.e.Log.Info("corpse: retrieving", "try", try, "of", tries, "area", rec.area, "gearFirst", rec.gearFirst)
 			r.setWhy(WhyDeathCorpse)
 			ok := r.do(ctx, c, StateRecovering, "Retrieving the corpse", sec(r.cfg.TravelTimeoutSec), "corpse", func(ctx context.Context) error {
 				return r.retrieveCorpse(ctx, rec.area, rec.pos)
@@ -379,8 +492,9 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			}
 			rec.attempting = false
 			if s := r.latest(); s != nil {
-				retrieved = equipCount(s) > before
-				r.e.Log.Info("corpse attempt", "ok", ok, "equipBefore", before, "equipAfter", equipCount(s), "try", try)
+				retrieved = (equipCount(s) > before || (rec.gearFirst && ownedCount(s) >= ownedBefore+lostN))
+				r.e.Log.Info("corpse attempt", "ok", ok, "retrieved", retrieved, "equipBefore", before, "equipAfter", equipCount(s),
+					"ownedBefore", ownedBefore, "ownedAfter", ownedCount(s), "try", try)
 			}
 			if ctx.Err() != nil {
 				break
@@ -478,7 +592,27 @@ func (r *Runner) sweepDeathGold(ctx context.Context, c control, rec *recovery) {
 }
 
 // corpseWorthChasing: the body holds something and the game can move it (softcore, a death in the field).
+// A hardcore hero has no corpse to chase: a consequence of death, the one branch the owner rule 2026-12-05 allows.
 func (r *Runner) corpseWorthChasing(rec *recovery) bool {
 	return !r.cfg.Hardcore && rec.area != 0 && !r.d.Plan.IsTown(rec.area) && corpseWorth(rec.rec) > 0 && rec.why != "corpse holds nothing" &&
 		r.e.Tune.Bot.CorpseRetries > 0
+}
+
+// corpseGuardWhy is areaGuardWhy for the corpse decision, which runs at the respawn before the after-death chores: a refusal
+// for the kit alone (potions, portal) is left to those chores, which heal and restock first; gotoDeathArea asks the full
+// guard again when the run sets out, so the guard itself is unchanged. Level and merc refusals stand.
+func (r *Runner) corpseGuardWhy(s *d2.Snapshot, a int) string {
+	why := r.areaGuardWhy(s, a)
+	if why == "" {
+		return ""
+	}
+	if w := r.guardWorld(s); w != nil {
+		switch {
+		case task.RouteGuarded(task.Area(a)) && why == task.RouteKitWhy(*w):
+			return ""
+		case task.TowerGuarded(task.Area(a)) && why == task.TowerKitWhy(*w):
+			return ""
+		}
+	}
+	return why
 }

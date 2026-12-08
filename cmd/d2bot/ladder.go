@@ -103,6 +103,7 @@ type ladderOptions struct {
 	recall        watch.RecallDesk     // the player's Recall now command (recallwire.go); nil: none
 	labels        watch.LabelsDesk     // the item labels toggle (labelswire.go); nil: none
 	reset         watch.ResetDesk      // the player's Reset command (resetwire.go); nil: none
+	gameDir       string               // the folder with the game's .mpq files, for GET /api/setup/gamecheck ("" = none set)
 	characters    watch.CharactersDesk // the Character Select backend (charwire.go, docs/charselect.md); nil: no routes (the Game.exe backend is not wired yet)
 	repair        *repair.Controller   // the repair policy (repairwire.go); nil: none
 	farm          *goldfarm.Controller // the Farm gold order (repairwire.go); nil: none
@@ -119,6 +120,7 @@ type ladderOptions struct {
 	farmReset                              func() int
 	supportKnobs                           func() any                            // the tuner's values for the support bundle (supportwire.go); nil: none
 	supportLayout                          paths.Layout                          // data directory layout of the support bundle's logs and saves
+	heroSaves                              func() string                         // the d2d backend's hero save folder (saveFolder over d2dSaveRoots); nil: the layout's instance SaveDir
 	knobValue                              func(string) (float64, string, error) // the tuner's Value: the zone clear settings read through it
 	db                                     *data.DB                              // the game tables, for the Vault page's tooltip facts; nil: none
 	vaultRoot                              string                                // <data>/vaults, where the recorder keeps the hero vaults; empty: no Vault page routes (docs/vault.md)
@@ -318,6 +320,12 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		hub.SetExplainSource(explainNow)
 		hub.SetExploredSource(l.explored)
 		hub.SetFarmResetSource(l.farmReset)
+		hub.SetPlanSource(func() string {
+			if l.points == nil {
+				return ""
+			}
+			return l.points.ActiveTable()
+		})
 		if l.knobs != nil && l.knobValue != nil {
 			rig.Fun.ZoneClear = &watch.ZoneClear{Value: l.knobValue, Set: l.knobs}
 		}
@@ -339,6 +347,8 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 			rig.Fun.Reset.Bind(l.reset)
 		}
 		rig.Fun.Support = newSupportAPI(l, stateDir, watchTok, apiToken)
+		rig.Fun.Setup = watch.NewSetupAPI()
+		rig.Fun.Setup.BindGameDir(func() string { return l.gameDir })
 		if l.characters != nil {
 			rig.Fun.Characters = watch.NewCharactersAPI()
 			rig.Fun.Characters.Bind(l.characters)
@@ -611,6 +621,9 @@ func feedHub(ctx context.Context, hub *watch.Hub, o *watch.GoalsOrders, fun *wat
 func ladderEnv(l ladderOptions, t *env.Tuning) {
 	if l.on {
 		t.Ladder.Enabled = 1
+		if l.profile != "" {
+			t.Ladder.Cards = 1 // a scripted player exists to answer cards: the drills that use one need them open
+		}
 	}
 }
 

@@ -31,6 +31,8 @@ Kolbot `https://raw.githubusercontent.com/blizzhackers/kolbot/master/d2bs/kolbot
 | Terror's End (27) | "Tyrael after destroying Mephisto's Soulstone" (V text), but Kolbot's `Questing.diablo` runs without it (S) | Chaos Sanctuary (108): open the five seals, kill the three seal bosses, Diablo (class 243); Tyrael appears and a portal to Harrogath opens | Act 5 access | **Req** |
 | Act 4 done (28) | Tyrael's talk / portal to Harrogath | `A4->A5` hop; needs the Expansion flag (V-02 in docs/progression/verification.md) | | S word |
 
+Board gate (2026-12-07, V Blizzard Given-by lines, docs/research/quest-gates-vs-game-2026-12-07.md): `terrors_end` requires `guardian` (Act 3), not `izual`; Izual stays independent. Act 2: `seven_tombs` keeps `requires` summoner (V lab 2026-11-23: no exit leads to the Canyon until the Summoner's portal exists).
+
 Quest facts the planner must know: Izual and Hellforge are independent of Diablo; Hellforge is the only quest that needs an item from the previous act (a Mephisto
 kill without picking the Soulstone up forces a new game and another kill, S/U).
 

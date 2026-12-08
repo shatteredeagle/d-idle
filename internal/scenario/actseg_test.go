@@ -96,3 +96,16 @@ func TestBossKilledAssert(t *testing.T) {
 		t.Fatalf("%+v", rs)
 	}
 }
+
+// A boss that dies to the minions after the fight loop ended has the observer's killtime line and no `combat kill`.
+func TestBossKilledAssertAcceptsObserverKill(t *testing.T) {
+	as := []Assert{{Kind: ABossKilled, Code: "Andariel"}}
+	log := fakeLog([]fakeMin{{2, 1, 0, 0, 0, 0}, {37, 20, 5, 0, 0, 0}}, map[int][]string{1: {`{"time":"2026-01-01T00:00:30Z","level":"INFO","msg":"killtime","monster":"Andariel","area":37}`}})
+	lines, ok := CollectLog(as, []byte(log), 10)
+	if !ok {
+		t.Fatal("log not read")
+	}
+	if rs := Evaluate(as, State{Has: []string{"log"}, LogLines: lines}); !rs[0].OK {
+		t.Fatalf("%+v", rs)
+	}
+}

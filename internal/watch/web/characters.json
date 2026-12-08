@@ -100,6 +100,9 @@
     "dead_hardcore": "That hardcore hero has died and cannot be played.",
     "exists": "A hero with that name already exists.",
     "hardcore_unbuilt": "Hardcore is not available yet.",
+    "bad_plan": "That plan does not fit this class.",
+    "no_plan_store": "This version cannot start a hero on a chosen plan.",
+    "plan_failed": "The plan could not be saved. Nothing was changed.",
     "save_failed": "The game did not save, so nothing was changed. The hero keeps playing.",
     "delete_failed": "The delete did not finish. Look at the list and the archive before trying again.",
     "restore_failed": "The restore did not finish. Look at the list before trying again.",
@@ -112,5 +115,68 @@
     "token": "You are not signed in for changes. Open the page from the watch screen.",
     "method": "The request was not understood.",
     "content-type": "The request was not understood."
-  }
+  },
+  "setupTitle": "New hero",
+  "setupStep": "Step {n} of {total}: {what}",
+  "setupLeave": "Back to heroes",
+  "back": "Back",
+  "next": "Next",
+  "steps": {
+    "game": {
+      "title": "The game check",
+      "short": "the game"
+    },
+    "name": {
+      "title": "Name your hero",
+      "short": "name",
+      "intro": "The name shows on the heroes list and in the game."
+    },
+    "class": {
+      "title": "Pick a class",
+      "short": "class"
+    },
+    "plan": {
+      "title": "Pick a plan",
+      "short": "plan",
+      "intro": "A plan is a ready-made order for spending the hero's skill points as it levels. The hero follows it by itself, so you never spend points by hand. Some plans re-spend their points once, at a set level, to change course."
+    },
+    "mode": {
+      "title": "Softcore or hardcore",
+      "short": "mode"
+    }
+  },
+  "gameOk": "The game is ready and the heroes list works. You can go on.",
+  "gameOff": "The app is running, but it cannot change heroes right now. Close the app completely, open it again and come back here.",
+  "gameNoSave": "The game has not saved anything yet, so it has no hero folder. Start the game once, let it run for a minute, then check again.",
+  "gameNoAnswer": "The app did not answer. Check that it is still running, then check again.",
+  "gameBusy": "The game is changing heroes right now. Wait until it finishes, then check again.",
+  "gameChecking": "Checking the game files...",
+  "gameFilesNoAnswer": "The app did not say whether the game files are in place. Check again.",
+  "gameFileLine": "{name} is {state}: {why}",
+  "gameFileMissing": "missing",
+  "gameFileDamaged": "damaged",
+  "gameAgain": "Check again",
+  "planSuggested": "Suggested",
+  "planSee": "You will see",
+  "planRuns": "Covers levels 1 to {to}",
+  "planRunsOn": "Covers levels 1 to {to}, then goes on to level {more}",
+  "planRespecOne": "Re-spends its points once, at level {at}",
+  "planRespecMany": "Re-spends its points at levels {at}",
+  "planUnmeasured": "No plan has been measured on a played hero yet. Each card says what its plan sets out to do.",
+  "planLoading": "Loading the plans...",
+  "planCommunity": "Community orders ({n})",
+  "planCommunityNote": "Skill orders from the SoloLeveling bot. Not tested by us. Pick one only if you know it.",
+  "planOwn": "No plan",
+  "planOwnSub": "Points wait until you spend them yourself on the Skills page. The hero stays weaker while they wait.",
+  "planNone": "There are no plans for {class} yet. The hero starts with its points free to spend on the Skills page.",
+  "planNoAnswer": "The plans for {class} could not be loaded. Go on without one and pick it on the Skills page, or go back and try again.",
+  "planLabel": "Plan",
+  "softcore": "Softcore",
+  "softcoreSub": "If the hero dies, it comes back and plays on.",
+  "hardcoreName": "Hardcore",
+  "hardcoreSub": "If the hero dies, it is finished for good and is listed in the Hall.",
+  "modeSame": "The hero plays the same in both. Only what follows a death is different.",
+  "startNote": "Starting leaves the current game and begins {name} at level 1. The hero you play now is saved first.",
+  "startGo": "Start {name}",
+  "startBlank": "Start"
 }

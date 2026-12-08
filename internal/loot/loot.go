@@ -94,6 +94,7 @@ type Looter struct {
 	// recovering: the bot's recovery phase (docs/recovery.md) is on. Every gold pile and every sellable magic or rare is
 	// taken then, up to a higher gold line than the poor mode, and sell pickups may use the last cells of the pack.
 	recovering atomic.Bool
+	diff       atomic.Int32    // difficulty of the newest snapshot read by ctxFrom; picks the gold floor row (goldfloor.go)
 	recTotals  [3]atomic.Int64 // picked items, gold gained, "no room" skips since the process started (RecoveryTotals)
 
 	leftBehind atomic.Int64 // valuable items the last pickup left for lack of room (LeftBehind)
@@ -158,7 +159,10 @@ func (l *Looter) goldBar(s *d2.Snapshot) int {
 
 // poorBelow is the gold under which the looter is in poor mode: the tuned line, or the recovery kit line while recovering.
 func (l *Looter) poorBelow() int {
-	n := l.e.Tune.Loot.PoorGoldBelow
+	n, _, err := GoldFloor(d2.Difficulty(l.diff.Load()), l.e.Tune.Loot.PoorGoldBelow, l.e.Tune.Loot.PoorMinSell)
+	if err != nil {
+		n = l.e.Tune.Loot.PoorGoldBelow
+	}
 	if l.recovering.Load() {
 		n = max(n, l.e.Tune.Resource.RecoveryKitGold)
 	}
@@ -295,7 +299,11 @@ func (l *Looter) poorSellable(b *data.ItemBase, it *d2.Item) bool {
 	if !l.isAny(b, []string{"weap", "armo", "tors", "helm", "shld", "boot", "glov", "belt"}) {
 		return false
 	}
-	return SellValue(l.e.Data, b, it, 0) >= l.e.Tune.Loot.PoorMinSell
+	_, minSell, err := GoldFloor(d2.Difficulty(l.diff.Load()), l.e.Tune.Loot.PoorGoldBelow, l.e.Tune.Loot.PoorMinSell)
+	if err != nil {
+		minSell = l.e.Tune.Loot.PoorMinSell
+	}
+	return SellValue(l.e.Data, b, it, 0) >= minSell
 }
 
 func (l *Looter) evaluate(b *data.ItemBase, it *d2.Item, c Ctx, u *d2.Unit) Verdict {
@@ -439,6 +447,7 @@ func MaxBuyOf(p *d2.Player) int {
 // ctxFrom builds a rule context (level, gold, needs) from a snapshot.
 func (l *Looter) ctxFrom(s *d2.Snapshot) Ctx {
 	c := Ctx{CLvl: s.Player.Level, Gold: s.Player.Gold}
+	l.diff.Store(int32(s.Player.Difficulty))
 	c.Needs = needsOf{l: l, s: s}
 	if inv := s.Inventory; inv != nil {
 		c.NeedWeapon = !hand.FilledEither(inv, d2.BodyRHand)

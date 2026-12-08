@@ -7,11 +7,10 @@ import (
 	"testing"
 )
 
-// The allocator wording of cards allochandoff and the Points page (plan line, held, spent / unspent / waiting) wraps on a phone: the
-// elements that carry it are plain hint paragraphs, and no rule makes a hint one line or hides its end (card uiloot; picture
-// docs/ui/settings/build-plan-handoff-390.png, fit page builds-list at 390x844 and 1366x768).
+// The wording of the Plan page (held points, the respec price with the gold balance, the handoff line) wraps on a phone: the elements
+// that carry it are plain hint paragraphs, and no rule makes a hint one line or hides its end (cards uiloot, uiplanpage).
 func TestPlanWordingWrapsOnAPhone(t *testing.T) {
-	for _, id := range []string{"bplan", "waiting"} {
+	for _, id := range []string{"heldtext", "plangold", "attrnote"} {
 		if !regexp.MustCompile(`<p class="d-hint" id="` + id + `"`).MatchString(pointsPage) {
 			t.Errorf("#%s is not a plain d-hint paragraph", id)
 		}
@@ -25,9 +24,13 @@ func TestPlanWordingWrapsOnAPhone(t *testing.T) {
 		}
 	}
 	js, _ := os.ReadFile("web/points.js")
-	for _, want := range []string{"Spent by the build so far this run: ", "Unspent now: ", "' Waiting: '"} {
+	for _, want := range []string{"Waiting on you", "Held points", "Changing it later is a respec"} {
 		if !strings.Contains(string(js), want) {
 			t.Errorf("points.js lost the wording %q", want)
 		}
+	}
+	// ADR 0034: "waiting for you" never shows while Auto-spend is on, and the page asks no question
+	if strings.Contains(string(js), "waiting for you") {
+		t.Error("points.js writes \"waiting for you\": the held section is \"Held points\" while Auto-spend is on")
 	}
 }

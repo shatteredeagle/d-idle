@@ -75,11 +75,13 @@ type Fighter struct {
 	commit  commitState // target commitment and requeues (commit.go)
 	rng     *rand.Rand
 
-	keys          map[int]string // skill id -> verified F-key
-	dmu           sync.Mutex     // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
-	board         atomic.Bool    // a board boss run is running (SetBoard): a boss kill line says path=board
-	staged        atomic.Bool    // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
-	sendMu        sync.Mutex     // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
+	keys          map[int]string                // skill id -> verified F-key
+	dmu           sync.Mutex                    // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
+	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
+	staged        atomic.Bool                   // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
+	stagedYield   atomic.Pointer[StagedYieldFn] // the boss runner's retreat line while staged (SetStagedYield, stagedyield.go)
+	mercWatchOff  atomic.Bool                   // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
+	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	heal          healEffect // the healing potion still working (potioneffect.go)
 	manaChickenAt time.Time  // last chicken caused by the mana-burn watch (hard.go)
@@ -133,6 +135,7 @@ type Fighter struct {
 	auraPotions  int            // healing and rejuvenation potions in the belt, read by keepAura
 	auraPotKnown bool           // the snapshot had an inventory
 	auraFightAt  time.Time      // the last keepAura call with a target (auraHold)
+	auraCorpses  int            // corpses near the hero at the last resting aura check (AuraPref.MinCorpses)
 	auraCrowd    int            // hostiles close, set by the fight loop before KeepAura (AuraPref.NeedsCrowd)
 	lifePrice    lifePriceState // noteLifePrice, read by attackSkills
 	necro        necroState
@@ -301,7 +304,8 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		RejuvReady: ready(PotionRejuv, t.RejuvGapMs),
 		Tune:       t,
 	}
-	in.Tune.DrinkManaPct = 0 // the mana potion is the resource policy's call (below), not Decide's
+	in.Tune = f.profileFor(p).Safety.apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
+	in.Tune.DrinkManaPct = 0                        // the mana potion is the resource policy's call (below), not Decide's
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -325,8 +329,8 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
-	if t.CrowdN > 0 {
-		if in.Crowd >= t.CrowdN {
+	if in.Tune.CrowdN > 0 {
+		if in.Crowd >= in.Tune.CrowdN {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
@@ -340,6 +344,12 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 	f.noteCastGuard(in, a)
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)
+	}
+	// Card potgrade (V, bot logs of the potsupply cells: the pack drink above never ran, 0 healing pack drinks in 8 runs):
+	// with no healing potion in the belt Decide answers TownPortal below the drink line, so the pack was never reached. A
+	// pack of two or more potions is refilled into the belt instead of a portal walk (combat.fightRefillN).
+	if (a == TownPortal || a == SafetyNone) && f.refillWanted(snap, in) {
+		a = DrinkLife
 	}
 	if why := drinkSkipReason(in, a); why != "" {
 		f.noteDrinkSkip(why, in)
@@ -421,6 +431,9 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	}
 	kind := map[SafetyAction]PotionKind{DrinkLife: PotionHealing, DrinkMana: PotionMana, DrinkRejuv: PotionRejuv}[a]
 	belt := BeltOf(snap.Inventory, f.cat)
+	if !beltOnly && kind == PotionHealing && f.refillOK(snap, belt) && f.refillVisit(ctx, snap, kind) > 0 {
+		return nil // the belt drinks by hotkey on the next tick
+	}
 	// an emergency takes the strongest potion, a scratch the weakest
 	best := a == DrinkRejuv || pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct
 	lp := pct(snap.Player.Life, snap.Player.MaxLife)
@@ -437,7 +450,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 			return errNoBeltColumn
 		}
 		if kind == PotionHealing || kind == PotionRejuv {
-			if pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct {
+			if pct(snap.Player.Life, snap.Player.MaxLife) < packDrinkLine(f.tune()) {
 				return f.drinkFromPack(ctx, snap, kind)
 			}
 		}
@@ -468,6 +481,10 @@ func (f *Fighter) killPath() string {
 	}
 	return "leveler"
 }
+
+// SetMercWatch switches the merc-down leave rule (mercDownLeave) on or off; a boss script with MercWatchOff turns it off for
+// its run (card mercchores).
+func (f *Fighter) SetMercWatch(on bool) { f.mercWatchOff.Store(!on) }
 
 // Staged reports SetStaged.
 func (f *Fighter) Staged() bool { return f.staged.Load() }
@@ -824,7 +841,7 @@ func (f *Fighter) buffPass(ctx context.Context, snap *d2.Snapshot) (cast bool, e
 	for _, group := range f.rotationFor(p, prof, has).Groups() {
 		for _, name := range group {
 			sp, ok := known[name]
-			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) {
+			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) || !f.wornOK(snap, prof, name) {
 				continue
 			}
 			mark := curses[name]

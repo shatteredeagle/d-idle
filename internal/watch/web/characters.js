@@ -71,7 +71,7 @@ export function mountCharacters(d) {
     if (o && o.key) b.dataset.key = o.key;
     return b;
   };
-  const S = { view: null, rules: null, err: null, pend: null, waiting: false, last: '', keys: {}, sheet: null };
+  const S = { view: null, rules: null, err: null, pend: null, waiting: false, last: '', keys: {}, sheet: null, setup: null, auto: false };
 
   // ---- the page frame ----
   const root = d.root || doc.body;
@@ -89,13 +89,16 @@ export function mountCharacters(d) {
   noteEl.append(noteText, noteX);
   const main = el('main', 'cs-main');
   main.id = 'cs-main'; main.tabIndex = -1; main.dataset.vscroll = '1';
+  const setupEl = el('section', 'cs-setup');
+  setupEl.id = 'cs-setup'; setupEl.hidden = true; setupEl.dataset.vscroll = '1';
+  setupEl.setAttribute('aria-labelledby', 'cs-setup-h');
   const sheetWrap = el('div', 'cs-sheet');
   sheetWrap.id = 'cs-sheet'; sheetWrap.hidden = true;
   sheetWrap.setAttribute('role', 'dialog'); sheetWrap.setAttribute('aria-modal', 'true'); sheetWrap.setAttribute('aria-labelledby', 'cs-sheet-title');
   const sheetCard = el('div', 'cs-sheet-card');
   sheetCard.dataset.vscroll = '1';
   sheetWrap.appendChild(sheetCard);
-  root.append(head, stripEl, noteEl, main, sheetWrap);
+  root.append(head, stripEl, noteEl, main, setupEl, sheetWrap);
 
   const setNote = (sev, text) => {
     noteEl.hidden = !text;
@@ -184,7 +187,7 @@ export function mountCharacters(d) {
     const b = btn(T.newTile, { key: 'new-tile-btn' });
     b.classList.add('cs-newbtn');
     b.disabled = !S.rules || !caps().create || busy();
-    b.addEventListener('click', () => openCreate(b));
+    b.addEventListener('click', () => openSetup(b));
     S.keys['new-tile-btn'] = b;
     li.append(b, el('p', 'cs-sub', T.newTileSub));
     return li;
@@ -252,7 +255,7 @@ export function mountCharacters(d) {
       kids.push(del);
     }
     main.replaceChildren(...kids);
-    newTop.hidden = !v;
+    newTop.hidden = !v || !!S.setup;
     newTop.disabled = !v || !S.rules || !caps().create || busy();
     S.keys['new-top'] = newTop;
     const st = strip(v, S.pend, now(), T);
@@ -274,6 +277,7 @@ export function mountCharacters(d) {
     } else if (j && j.code) S.err = { code: j.code, text: refusalText(j, T) }, S.view = null;
     else S.err = { code: 'noanswer' }, S.view = null;
     const st = draw();
+    if (S.setup && STEPS[S.setup.step] === 'game') drawSetup(false); // the other steps keep what is typed
     schedule(st);
     return j;
   }
@@ -399,68 +403,316 @@ export function mountCharacters(d) {
     });
   }
 
-  function openCreate(opener) {
-    const c = caps(), r = S.rules;
-    if (!c.create || !r) {
-      const why = !r ? T.rulesMissing : fmt(T.createOff, { why: c.why || '' });
-      openSheet({ kind: 'create-off', opener: opener.dataset.key, title: T.createTitle, body: [el('p', '', why)], noLabel: T.close });
-      return;
+  // ---- the Setup page: one view in place of the list, five steps, a button per step (card uisetup, ADR 0034) ----
+  // The steps: the game is ready, the name, the class, the plan from the vetted list, softcore or hardcore (with the summary and Start).
+  // Nothing here asks a live question: every pick is made once, here. The plan list is read from the build picker the hero
+  // already has (GET /api/hero/build); a class that is not playing yet has no list, and the page says so in words.
+  const STEPS = ['game', 'name', 'class', 'plan', 'mode'];
+
+  // The plans of the chosen class come from GET /api/plans?class=<class> (any class, played or not): the vetted plans in
+  // catalogue order with the default flag on the first, each with its facts (short name, one sentence, how it plays, what
+  // you will see at levels 12, 18 and 30, how far it runs, planned re-spends, proof), then a separate list of community
+  // orders (card uisetupplan). A proof is shown only when it was measured; no ratings, no pros and cons.
+  const arr = (x) => (Array.isArray(x) ? x : []);
+  function planOptions(j) {
+    const list = arr(j && j.plans).filter((p) => p && p.id).map((p) => {
+      const f = p.facts || {};
+      return {
+        build: p.id, name: f.shortName || p.shortName || p.name, full: p.name, sentence: f.sentence || p.identity || '', plays: f.playsLike || p.playStyle || '',
+        see: arr(f.youWillSee).filter((m) => m && m.text), from: f.fromLevel || 0, to: f.toLevel || 0, more: f.continuesTo || 0, respecs: arr(f.respecs),
+        proof: f.proof && f.proof.state === 'measured' ? f.proof.text || '' : '', def: !!p.default,
+      };
+    });
+    const defId = (j && j.default) || (list.find((p) => p.def) || list[0] || {}).build || '';
+    for (const p of list) p.def = p.build === defId;
+    const orders = arr(j && j.community).filter((o) => o && o.id).map((o) => ({ build: o.id, post: o.id, name: o.name, sentence: o.description || '' }));
+    return { plans: list, orders, def: defId };
+  }
+
+  // The plan chip lines: how far the plan runs and when it re-spends its points, in plain words.
+  function planChips(p, T) {
+    const out = [];
+    if (p.to) out.push(fmt(p.more ? T.planRunsOn : T.planRuns, { to: p.to, more: p.more }));
+    if (p.respecs.length) out.push(fmt(p.respecs.length === 1 ? T.planRespecOne : T.planRespecMany, { at: p.respecs.join(', ') }));
+    return out;
+  }
+
+  // gameState says in plain words whether a hero can be made now; text is '' when it can.
+  function gameState() {
+    if (!S.view) {
+      const e = S.err || {};
+      const code = e.code === 'off' ? T.gameOff : e.code === 'no_save_dir' ? T.gameNoSave : T.gameNoAnswer;
+      return { ok: false, text: code, retry: true };
     }
-    const lab = el('label', 'cs-label', T.nameLabel);
-    const input = doc.createElement('input');
-    input.className = 'cs-input'; input.id = 'cs-name'; input.type = 'text'; lab.htmlFor = 'cs-name';
-    input.setAttribute('autocomplete', 'off'); input.setAttribute('autocapitalize', 'off'); input.setAttribute('spellcheck', 'false');
-    input.setAttribute('aria-describedby', 'cs-hint');
+    if (!S.rules) return { ok: false, text: T.rulesMissing, retry: true };
+    if (!caps().create) return { ok: false, text: fmt(T.createOff, { why: caps().why || '' }), retry: true };
+    if (busy()) return { ok: false, text: T.gameBusy, retry: true };
+    // the game files (GET /api/setup/gamecheck): said in plain words, never a path
+    const g = S.gamecheck;
+    if (g === undefined) return { ok: false, text: T.gameChecking, retry: false };
+    if (!g || g.code) return { ok: false, text: T.gameFilesNoAnswer, retry: true };
+    if (!g.ready) {
+      const lines = [g.summary, g.fix].filter(Boolean);
+      for (const p of g.problems || []) lines.push(fmt(T.gameFileLine, { name: p.name, state: p.state === 'damaged' ? T.gameFileDamaged : T.gameFileMissing, why: p.why || '' }));
+      return { ok: false, text: lines.join(' ') || T.gameFilesNoAnswer, retry: true };
+    }
+    return { ok: true, text: T.gameOk };
+  }
+
+  async function loadGameCheck() {
+    S.gamecheck = undefined;
+    if (S.setup && STEPS[S.setup.step] === 'game') drawSetup(false);
+    const j = await d.get('/api/setup/gamecheck');
+    S.gamecheck = j && !j.code ? j : null;
+    if (S.setup && STEPS[S.setup.step] === 'game') drawSetup(false);
+  }
+
+  function closeSetup() {
+    if (!S.setup) return;
+    const opener = S.setup.opener;
+    S.setup = null;
+    setupEl.hidden = true; setupEl.replaceChildren();
+    main.hidden = false; title.textContent = T.title;
+    draw();
+    const t = (opener && S.keys[opener]) || (opener === 'new-top' ? newTop : null);
+    (t && !t.disabled ? t : main).focus();
+  }
+
+  function openSetup(opener) {
+    if (S.setup) return;
+    S.setup = { step: 0, name: '', cls: '', plan: '', chosen: false, hard: false, plans: [], orders: [], planLoaded: false, commOpen: false, planErr: false, err: '', opener: opener && opener.dataset ? opener.dataset.key : opener || '' };
+    main.hidden = true; newTop.hidden = true; setupEl.hidden = false;
+    title.textContent = T.setupTitle;
+    drawSetup(true);
+    loadGameCheck();
+  }
+
+  const stepOk = (u) => {
+    const r = S.rules;
+    const k = STEPS[u.step];
+    if (k === 'game') return gameState().ok;
+    if (k === 'name') return !!r && checkName(u.name, r, S.view && S.view.characters, T).ok;
+    if (k === 'class') return !!u.cls;
+    if (k === 'plan') return u.planLoaded;
+    return true;
+  };
+
+  function radio(group, value, label, sub, checked, off, onPick) {
+    const lb = el('label', 'cs-opt');
+    lb.dataset.value = value;
+    const rd = doc.createElement('input');
+    rd.type = 'radio'; rd.name = group; rd.value = value; rd.checked = !!checked; rd.disabled = !!off;
+    rd.addEventListener('change', () => onPick(value));
+    const tx = el('span', 'cs-opt-text');
+    tx.append(el('b', 'cs-opt-name', label));
+    for (const s of [].concat(sub || [])) if (s) tx.append(el('span', 'cs-opt-sub', s));
+    lb.append(rd, tx);
+    return { lb, rd };
+  }
+
+  async function loadPlans(u) {
+    u.plans = []; u.orders = []; u.planErr = false; u.planLoaded = false;
+    if (!u.cls) return;
+    const cls = u.cls;
+    const j = await d.get('/api/plans?class=' + encodeURIComponent(cls));
+    if (S.setup !== u || u.cls !== cls) return;
+    const o = j && !j.code ? planOptions(j) : { plans: [], orders: [], def: '' };
+    u.plans = o.plans; u.orders = o.orders;
+    u.planErr = !j || !!j.code;
+    u.planLoaded = true;
+    // the first vetted plan is picked on arrival; "No plan" is never the starting pick
+    if (!u.chosen) u.plan = o.def;
+    if (STEPS[u.step] === 'plan') drawSetup(false);
+  }
+
+  // planCard is one plan as a radio: the name, one sentence, how it plays, three "you will see" lines and chips for how far it
+  // runs and when it re-spends. The input is named by the plan's name and described by the rest, so a screen reader reads a
+  // short name first and the detail after.
+  function planCard(u, p, T, onPick) {
+    const id = 'cs-p-' + p.build.replace(/[^a-z0-9]+/gi, '-');
+    const lb = el('label', 'cs-opt cs-plan');
+    lb.dataset.value = p.build;
+    const rd = doc.createElement('input');
+    rd.type = 'radio'; rd.name = 'cs-plan'; rd.value = p.build; rd.checked = u.plan === p.build;
+    rd.addEventListener('change', () => onPick(p.build));
+    const tx = el('span', 'cs-opt-text');
+    const head = el('span', 'cs-plan-head');
+    const nm = el('b', 'cs-opt-name', p.name); nm.id = id + '-n';
+    head.append(nm);
+    const desc = [];
+    if (p.def) { const m = el('span', 'cs-chip cs-chip-def', T.planSuggested); m.id = id + '-d'; head.append(m); desc.push(m.id); }
+    tx.append(head);
+    if (p.sentence) { const e = el('span', 'cs-opt-sub', p.sentence); e.id = id + '-s'; tx.append(e); desc.push(e.id); }
+    if (p.plays) { const e = el('span', 'cs-opt-sub', p.plays); e.id = id + '-p'; tx.append(e); desc.push(e.id); }
+    if (p.see.length) {
+      const ul = el('ul', 'cs-see'); ul.id = id + '-v';
+      for (const m of p.see) ul.append(el('li', '', m.text));
+      tx.append(el('span', 'cs-see-h', T.planSee), ul); desc.push(ul.id);
+    }
+    const chips = planChips(p, T).concat(p.proof ? [p.proof] : []);
+    if (chips.length) {
+      const row = el('span', 'cs-chips'); row.id = id + '-c';
+      for (const c of chips) row.append(el('span', 'cs-chip', c));
+      tx.append(row); desc.push(row.id);
+    }
+    rd.setAttribute('aria-labelledby', nm.id);
+    rd.setAttribute('aria-describedby', desc.join(' '));
+    lb.append(rd, tx);
+    return { lb, rd };
+  }
+
+  // The label of a chosen pick for the summary, and the plan id the create call carries (a community order is sent as its own order id).
+  function pickName(u) {
+    const p = u.plans.find((x) => x.build === u.plan) || u.orders.find((x) => x.build === u.plan);
+    return p ? p.name : T.planOwn;
+  }
+  const pickPost = (u) => { const o = u.orders.find((x) => x.build === u.plan); return o ? o.post : u.plan; };
+
+  function drawSetup(focusHead) {
+    const u = S.setup;
+    if (!u) return;
+    const r = S.rules, k = STEPS[u.step], last = u.step === STEPS.length - 1;
+    const focus = [];
+    const head = el('h2', 'cs-setup-h', T.steps[k].title);
+    head.id = 'cs-setup-h'; head.tabIndex = -1;
+    const prog = el('p', 'cs-step', fmt(T.setupStep, { n: u.step + 1, total: STEPS.length, what: T.steps[k].short }));
+    prog.setAttribute('role', 'status');
+    const body = el('div', 'cs-setup-body');
+    if (T.steps[k].intro) body.append(el('p', 'cs-sub', T.steps[k].intro));
     const hint = el('p', 'cs-hint', '');
     hint.id = 'cs-hint'; hint.setAttribute('role', 'status');
-    const fs = el('fieldset', 'cs-classes');
-    fs.appendChild(el('legend', '', T.classLabel));
-    const radios = [];
-    let picked = '';
-    for (const k of r.classes || []) {
-      const lb = el('label', 'cs-chipbtn');
-      lb.dataset.class = k.id;
-      const rd = doc.createElement('input');
-      rd.type = 'radio'; rd.name = 'cs-class'; rd.value = k.id;
-      rd.addEventListener('change', () => { picked = k.id; sync(); });
-      radios.push(rd);
-      lb.append(rd, el('span', '', k.name));
-      fs.appendChild(lb);
+    const err = el('p', 'cs-err', u.err || '');
+    err.hidden = !u.err; err.setAttribute('role', 'alert');
+    const row = el('div', 'cs-row');
+    const back = btn(u.step === 0 ? T.setupLeave : T.back, { variant: 'ghost', key: 'setup-back' });
+    back.addEventListener('click', () => { if (u.step === 0) closeSetup(); else { u.step--; u.err = ''; drawSetup(true); } });
+    const go = btn(last ? T.startBlank : T.next, { variant: 'primary', key: 'setup-next' });
+    go.id = 'cs-go';
+    row.append(back, go);
+    const syncGo = () => { go.disabled = !stepOk(u); };
+
+    if (k === 'game') {
+      const g = gameState();
+      const box = el('p', g.ok ? 'cs-gameok' : 'cs-gamebad', g.text);
+      box.setAttribute('role', 'status'); box.dataset.state = g.ok ? 'ok' : 'problem';
+      body.append(box);
+      if (g.retry) {
+        const again = btn(T.gameAgain, { key: 'setup-recheck' });
+        again.addEventListener('click', async () => { again.disabled = true; await Promise.all([loadRules(), refresh(), loadGameCheck()]); drawSetup(false); });
+        body.append(again); focus.push(again);
+      }
+    } else if (k === 'name') {
+      const lab = el('label', 'cs-label', T.nameLabel);
+      const input = doc.createElement('input');
+      input.className = 'cs-input'; input.id = 'cs-name'; input.type = 'text'; lab.htmlFor = 'cs-name'; input.value = u.name;
+      input.setAttribute('autocomplete', 'off'); input.setAttribute('autocapitalize', 'off'); input.setAttribute('spellcheck', 'false');
+      input.setAttribute('aria-describedby', 'cs-hint');
+      const sync = () => {
+        u.name = input.value;
+        const n = checkName(u.name, r, S.view && S.view.characters, T);
+        hint.textContent = n.text; hint.dataset.level = n.level;
+        input.setAttribute('aria-invalid', String(n.level === 'bad'));
+        syncGo();
+      };
+      input.addEventListener('input', sync);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !go.disabled) { e.preventDefault(); go.click(); } });
+      body.append(lab, input, hint); focus.push(input);
+      u.first = input;
+      sync();
+    } else if (k === 'class') {
+      const fs = el('fieldset', 'cs-opts');
+      fs.append(el('legend', '', T.classLabel));
+      for (const c of (r && r.classes) || []) {
+        const o = radio('cs-class', c.id, c.name, '', u.cls === c.id, false, (v) => { u.cls = v; u.plan = ''; u.chosen = false; syncGo(); });
+        o.lb.dataset.class = c.id;
+        fs.append(o.lb); focus.push(o.rd);
+      }
+      body.append(fs);
+    } else if (k === 'plan') {
+      const pick = (v) => { u.plan = v; u.chosen = true; };
+      const fs = el('fieldset', 'cs-opts');
+      fs.append(el('legend', '', T.steps.plan.title));
+      if (!u.planLoaded) body.append(el('p', 'cs-sub', T.planLoading));
+      for (const p of u.plans) {
+        const o = planCard(u, p, T, pick);
+        fs.append(o.lb); focus.push(o.rd);
+      }
+      if (u.planLoaded && u.plans.length && !u.plans.some((p) => p.proof)) fs.append(el('p', 'cs-foot', T.planUnmeasured));
+      if (u.orders.length) {
+        const det = el('details', 'cs-comm');
+        det.open = !!u.commOpen;
+        det.addEventListener('toggle', () => { u.commOpen = !!det.open; });
+        const sm = el('summary', 'cs-comm-sum', fmt(T.planCommunity, { n: u.orders.length }));
+        det.append(sm, el('p', 'cs-sub', T.planCommunityNote));
+        for (const c of u.orders) {
+          const o = radio('cs-plan', c.build, c.name, c.sentence, u.plan === c.build, false, pick);
+          o.lb.dataset.plan = c.build; o.lb.className += ' cs-order';
+          det.append(o.lb);
+        }
+        fs.append(det);
+      }
+      // "No plan" is last and never the starting pick (unless there is nothing else to pick)
+      const noPlans = u.planLoaded && !u.plans.length && !u.orders.length;
+      const own = radio('cs-plan', '', T.planOwn, T.planOwnSub, u.plan === '' && (u.chosen || noPlans), false, pick);
+      own.lb.dataset.plan = 'own';
+      fs.append(own.lb); focus.push(own.rd);
+      body.append(fs);
+      if (noPlans) body.append(el('p', 'cs-sub', fmt(u.planErr ? T.planNoAnswer : T.planNone, { class: className(u.cls, u.cls) })));
+    } else if (k === 'mode') {
+      const fs = el('fieldset', 'cs-opts');
+      fs.append(el('legend', '', T.steps.mode.title));
+      const soft = radio('cs-mode', 'soft', T.softcore, T.softcoreSub, !u.hard, false, () => { u.hard = false; });
+      const hardOff = !(r && r.hardcore);
+      const hard = radio('cs-mode', 'hard', T.hardcoreName, hardOff ? T.hardcoreNote : T.hardcoreSub, u.hard && !hardOff, hardOff, () => { u.hard = true; });
+      soft.lb.dataset.mode = 'soft'; hard.lb.dataset.mode = 'hard';
+      fs.append(soft.lb, hard.lb); focus.push(soft.rd, hard.rd);
+      body.append(fs, el('p', 'cs-sub', T.modeSame));
+      const sum = el('dl', 'cs-sum');
+      for (const [a, b] of [[T.nameLabel, u.name], [T.classLabel, className(u.cls, u.cls)], [T.planLabel, pickName(u)]]) sum.append(el('dt', '', a), el('dd', '', b));
+      body.append(sum, el('p', 'cs-sub', fmt(T.startNote, { name: u.name })));
+      go.textContent = fmt(T.startGo, { name: u.name });
     }
-    const hc = el('p', 'cs-sub', r.hardcore ? '' : T.hardcoreNote);
-    hc.hidden = !!r.hardcore;
-    const body = [lab, input, hint, fs, hc];
-    const ok = () => checkName(input.value, r, S.view && S.view.characters, T).ok && !!picked;
-    const sh = openSheet({
-      kind: 'create', opener: opener.dataset.key, title: T.createTitle, body, fields: [input, ...radios], first: input, goLabel: T.createGoBlank, goOff: () => !ok(),
-      run: () => act(ROUTE, { name: input.value, class: picked }, () => '', () => {
-        S.pend = { to: input.value, from: S.view && S.view.active, at: now(), creating: true };
-        setNote('good', fmt(T.startedCreate, { name: input.value }));
-      }),
+    go.addEventListener('click', async () => {
+      if (go.disabled) return;
+      if (!last) { u.step++; u.err = ''; if (STEPS[u.step] === 'plan') { loadPlans(u); } drawSetup(true); return; }
+      go.disabled = true; back.disabled = true;
+      const res = await act(ROUTE, { name: u.name, class: u.cls, plan: pickPost(u), hardcore: false }, () => '', () => {
+        S.pend = { to: u.name, from: S.view && S.view.active, at: now(), creating: true };
+        setNote('good', fmt(T.startedCreate, { name: u.name }));
+      });
+      if (res.ok) { closeSetup(); return; }
+      u.err = res.text; back.disabled = false; go.disabled = false;
+      drawSetup(false);
     });
-    function sync() {
-      const n = checkName(input.value, r, S.view && S.view.characters, T);
-      hint.textContent = n.ok && !picked ? T.classPick : n.text;
-      hint.dataset.level = n.ok && !picked ? 'hint' : n.level;
-      input.setAttribute('aria-invalid', String(n.level === 'bad'));
-      sh.go.disabled = !ok();
-      sh.go.textContent = n.ok ? fmt(T.createGo, { name: input.value }) : T.createGoBlank;
-    }
-    input.addEventListener('input', sync);
-    input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !sh.go.disabled) { e.preventDefault(); sh.go.click(); } });
-    sync();
+    setupEl.replaceChildren(prog, head, body, err, row);
+    setupEl.dataset.step = k;
+    S.setup.focus = [...focus, back, go];
+    if (k !== 'game' || !gameState().ok) syncGo(); else go.disabled = false;
+    if (focusHead) (k === 'name' && u.first ? u.first : head).focus();
   }
-  newTop.addEventListener('click', () => openCreate(newTop));
+  setupEl.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeSetup(); } });
+
+  newTop.addEventListener('click', () => openSetup(newTop));
 
   if (d.overlays) d.overlays.register('characters-sheet', sheetWrap, closeSheet); // the page's one modal: Escape and the one-at-a-time rule are the manager's (docs/ui-overlays.md)
 
   async function start() {
     draw();
-    await Promise.all([loadRules(), refresh()]);
+    await Promise.all([loadRules(), refresh(), loadGameCheck()]);
     draw();
+    // the first run: no hero at all, or the link asked for it (?new=1), opens the Setup page once. Only after a list call
+    // that ANSWERED: a failed call or no_save_dir (the save folder was not found) is not an empty list, and a hero may
+    // exist (release bug 0.1.5): the page shows the error with its retry instead.
+    const v = S.view;
+    if (!S.auto) {
+      S.auto = true;
+      const listed = !!v && !S.err;
+      const empty = listed && !(v.characters || []).length && !v.active && !(v.unsaved || []).length;
+      if (listed && (d.openNew || empty) && gameState().ok) openSetup('new-top');
+    }
     return S;
   }
-  return { start, refresh, draw, state: S, openCreate, closeSheet, main };
+  return { start, refresh, draw, state: S, openSetup, closeSetup, closeSheet, main, setupEl };
 }
 
 // ---- the page in a browser ----
@@ -481,6 +733,6 @@ async function boot() {
   if (!texts || !root) { if (root) root.textContent = 'The Characters page could not load its texts.'; return; }
   let overlays = null;
   try { overlays = (await import('/watch/overlay.js')).overlays; } catch (e) { /* the sheet closes itself on Escape */ }
-  mountCharacters({ doc, root, overlays, get, post, later: (f, ms) => setTimeout(f, ms), texts, now: Date.now }).start();
+  mountCharacters({ doc, root, overlays, get, post, openNew: qs.get('new') === '1', later: (f, ms) => setTimeout(f, ms), texts, now: Date.now }).start();
 }
 if (typeof document !== 'undefined' && document.body && document.body.dataset && document.body.dataset.chars !== undefined) boot();

@@ -28,6 +28,8 @@ func TestChunkActionEveryState(t *testing.T) {
 		{name: "awaiting handin_ready", st: Awaiting, reason: hand, verb: "start"},
 		{name: "awaiting handin_ready paused", st: Awaiting, reason: hand, paused: true, verb: "start", off0: true},
 		{name: "handing in", st: Awaiting, run: &Run{Status: RunHandingIn}, verb: "handin", off0: true},
+		{name: "awaiting choice", st: AwaitingChoice, verb: "choose"},
+		{name: "choice being spent", st: AwaitingChoice, reason: &ReasonView{Code: "confirming"}, verb: "choose", off0: true},
 		{name: "blocked", st: Blocked, verb: "retry"},
 		{name: "available (readiness refusal)", st: Available, verb: "try"},
 		{name: "available paused", st: Available, paused: true},
@@ -50,7 +52,7 @@ func TestChunkActionEveryState(t *testing.T) {
 		}
 	}
 	for _, s := range AllStates { // a new state must be added to the table above
-		if s != Locked && s != Available && s != Ready && s != Accepted && s != InProgress && s != Awaiting && s != Done && s != Skipped && s != Blocked {
+		if s != Locked && s != Available && s != Ready && s != Accepted && s != InProgress && s != Awaiting && s != AwaitingChoice && s != Done && s != Skipped && s != Blocked {
 			t.Errorf("state %s has no row in the table", s)
 		}
 	}

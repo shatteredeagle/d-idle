@@ -8,7 +8,9 @@
 # at nice 19 through labrun (run it from INSIDE your worktree; the worktree is synced by labrun). --here runs on this machine.
 # Usage: tools/ci/gowhole-early.sh [--here]
 set -eu
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+# Go temp files on disk, not on a tmpfs /tmp (see tools/agentrun.sh); only when GOTMPDIR is unset.
+if [ -z "${GOTMPDIR:-}" ]; then GOTMPDIR=$HOME/.cache/gotmp; mkdir -p "$GOTMPDIR" 2>/dev/null && export GOTMPDIR; fi
+cd "$(dirname "$0")/../.."
 if [ "${1:-}" != "--here" ]; then
 	command -v labrun >/dev/null || { echo "gowhole-early: no labrun; run with --here on a machine with enough memory" >&2; exit 2; }
 	exec labrun auto -- nice -n 19 tools/ci/gowhole-early.sh --here

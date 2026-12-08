@@ -44,6 +44,10 @@ type TuneBody struct {
 	Profiles  []Profile          `json:"profiles"`
 	Upgrades  []Upgrade          `json:"upgrades"`
 	Telemetry map[string]any     `json:"telemetry,omitempty"`
+	// Mode is the resolved play mode and Sources names where each value comes from: default, profile, overlay (the
+	// hardcore mode overlay, ADR 0035) or override. Both are empty on a server without a Tuner that knows them.
+	Mode    string            `json:"mode,omitempty"`
+	Sources map[string]string `json:"sources,omitempty"`
 	// ReadOnly tells the dashboard to hide the edit and unlock controls.
 	ReadOnly bool `json:"readonly,omitempty"`
 }

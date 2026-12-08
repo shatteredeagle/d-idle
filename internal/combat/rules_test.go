@@ -49,7 +49,6 @@ func TestPlanMonsterRules(t *testing.T) {
 	cases := map[string]func(Plan) bool{
 		"doomknight3": func(p Plan) bool { return p.KillFirst && p.KeepRange >= 5 },
 		"fetish5":     func(p Plan) bool { return p.KeepRange >= dollSpacing },
-		"fingermage2": func(p Plan) bool { return p.NoMelee },
 		"megademon6":  func(p Plan) bool { return p.Skip },
 		"unraveler4":  func(p Plan) bool { return p.KillFirst },
 		"fallen1":     func(p Plan) bool { return p == Plan{Kite: true} },
@@ -167,5 +166,33 @@ func TestEffectiveGameOrder(t *testing.T) {
 		if got := [4]int{g.Fire, g.Cold, g.Lightning, g.Poison}; got != c.want {
 			t.Errorf("%s: got %v want %v", c.name, got, c.want)
 		}
+	}
+}
+
+// fingerMage builds a fingermage2 target with the monstats lightning resist per difficulty (V read: 50/60/100).
+func fingerMage() Target {
+	m := &data.Monster{Key: "fingermage2"}
+	m.Res[data.Normal][data.Lightning] = 50
+	m.Res[data.Nightmare][data.Lightning] = 60
+	m.Res[data.Hell][data.Lightning] = 100
+	return Target{Mon: m}
+}
+
+// TestPlanFingerMageByResist: melee is only forbidden where the unit is really lightning immune (Hell), for a melee
+// class and a caster alike; Normal and Nightmare (resist 50/60) are fought normally.
+func TestPlanFingerMageByResist(t *testing.T) {
+	for _, c := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for diff, want := range map[d2.Difficulty]bool{d2.Normal: false, d2.Nightmare: false, d2.Hell: true} {
+			p := PlanForBuildTarget(fingerMage(), c, "", diff, 85)
+			if p.NoMelee != want || (p.KeepRange >= 5) != want {
+				t.Errorf("class %v diff %v: NoMelee %v KeepRange %d, want %v", c, diff, p.NoMelee, p.KeepRange, want)
+			}
+		}
+	}
+	// the effective resist of the live stat list wins over the table row (Lightning Enchanted does not matter here)
+	tg := fingerMage()
+	tg.HasRes, tg.Res[data.Lightning] = true, 100
+	if p := PlanForTarget(tg, d2.Paladin, d2.Normal, 20); !p.NoMelee {
+		t.Errorf("live immune resist ignored: %+v", p)
 	}
 }

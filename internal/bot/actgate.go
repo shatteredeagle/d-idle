@@ -42,6 +42,9 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 		}
 		rt.logGate(q.ID, short)
 		if len(short) == 0 {
+			if err == nil {
+				rt.gateOverWall(q)
+			}
 			continue
 		}
 		for _, c := range q.Chunks {
@@ -56,6 +59,43 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 			rd := rt.explain[k]
 			rd.Word = questboard.ReadySafe
 			rt.explain[k] = rd.WithShort(short)
+		}
+	}
+}
+
+// gateOverWall lifts a margin wall on the chunks of an act boss quest whose act gate row the hero meets (knob
+// quests.gateOverWall): the word becomes risky, so a Start tap can start it, and the margin stays as a reason. The row
+// already reads the merc-less level while no merc lives (ActGate.Short), so a missing or dead merc lowers the odds but
+// never holds the boss by itself (owner direction 2026-12-06). Auto-start is untouched: it takes safe words only.
+// Callers hold rt.mu.
+func (rt *boardRT) gateOverWall(q questboard.Quest) {
+	if rt.r.e.Tune.Quests.GateOverWall == 0 {
+		return
+	}
+	for _, c := range q.Chunks {
+		k := questboard.ChunkKey(q.ID, c.ID)
+		if rt.ready[k] != questboard.ReadyTooHard {
+			continue
+		}
+		rd, ok := rt.explain[k]
+		if !ok {
+			rd = questboard.Readiness{Word: questboard.ReadyTooHard}
+		}
+		rd = rd.OverWall(questboard.Reason{Code: questboard.ReasonGateMet, Text: "meet the act gate, so the fight is allowed"})
+		if rd.Word == questboard.ReadyTooHard {
+			continue
+		}
+		rt.ready[k] = rd.Word
+		if rt.explain == nil {
+			rt.explain = map[string]questboard.Readiness{}
+		}
+		rt.explain[k] = rd
+		if rt.gateSeen == nil {
+			rt.gateSeen = map[string]string{}
+		}
+		if rt.gateSeen["overwall/"+k] != rd.Sentence {
+			rt.gateSeen["overwall/"+k] = rd.Sentence
+			rt.r.e.Log.Info("act gate met over the margin wall: the boss may start", "chunk", k, "why", rd.Sentence)
 		}
 	}
 }
@@ -103,6 +143,7 @@ func (r *Runner) autoInput(snap *d2.Snapshot) questboard.AutoInput {
 		in.Level = snap.Player.Level
 		in.Torso = snap.Inventory.Equipped(d2.BodyTorso) != nil
 		in.Merc = d2.FindMerc(snap).Alive
+		in.Gold, in.Kit = releaseWake(snap)
 	}
 	return in
 }

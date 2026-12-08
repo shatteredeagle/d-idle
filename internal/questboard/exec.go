@@ -71,6 +71,9 @@ type Options struct {
 	Resume           ResumeOptions    // the pause policy (resume.go); the zero value resumes nothing
 	RefusalParkAfter int              // quests.refusalPark: identical coded refusals that park a chunk as refused_repeatedly (refusal.go); 0: off
 	Ledger           func() Ledger    // the account wallet (ledger.go); nil, or a nil result, makes the Ether hook inert
+	// OnChoiceWaiting is called once per quest and chunk when an item choice first appears (the chunk enters awaiting_choice):
+	// the one push and the one feed line (choice.go). It runs under the executor lock: it must not block or call back into the board.
+	OnChoiceWaiting func(ChoiceEvent)
 }
 
 func (o Options) norm() Options {
@@ -136,6 +139,9 @@ type Exec struct {
 	// a restart ends it, and the gates then hold the chunk again.
 	try    string
 	tryNow bool
+	// flight is the chunk keys whose item spend is in flight (the desk's runChoice); memory only, so after a restart a
+	// handing_in run of a choice chunk is back to choosing (choice.go).
+	flight map[string]bool
 }
 
 // NewExec builds the executor of one hero. env and act are the bot adapter (or the Fake in tests).
@@ -248,6 +254,12 @@ func (e *Exec) derive() ([]QuestView, Plan, int, error) {
 	if err == nil && sm != nil && e.smAutoFinish(vs, diff) {
 		return e.derive()
 	}
+	if err == nil && sm != nil && e.smChoosing(vs, diff) {
+		return e.derive()
+	}
+	if err == nil {
+		e.choiceNotify(vs, diff)
+	}
 	if err == nil && !plan.based(diff) {
 		// First sight of this hero in this difficulty: whatever is done now never pays (no backfill).
 		if berr := e.st.RecordBaseline(diff, doneKeys(vs, diff)); berr != nil {
@@ -311,7 +323,7 @@ func (e *Exec) open(vs []QuestView, plan Plan, diff int) []Ref {
 	live := out[:0]
 	for _, r := range out {
 		for _, run := range plan.Runs {
-			if run.Quest == r.Quest && run.Chunk == r.Chunk && run.Diff == d && run.Status.Live() {
+			if run.Quest == r.Quest && run.Chunk == r.Chunk && run.Diff == d && run.Status.Live() && run.Status != RunChoosing {
 				live = append(live, r)
 				break
 			}
@@ -397,10 +409,34 @@ func (e *Exec) AcceptRuns(quest, chunk string) ([]Ref, error) {
 	if err := e.acceptLocked(vs, plan, diff, quest, chunk, nil); err != nil {
 		return nil, err
 	}
-	if e.boardLegacy() {
-		return []Ref{{quest, chunk}}, nil
+	if err := e.st.dropRelease(quest, chunk, Difficulties[diff]); err != nil { // the player's own Start: a fresh count
+		e.o.Log("quest board: release record not cleared", "chunk", ChunkKey(quest, chunk), "err", err)
 	}
-	return e.lastChanged, nil
+	out := e.lastChanged
+	if e.boardLegacy() {
+		out = []Ref{{quest, chunk}}
+	}
+	e.unparkRefs(out)
+	return out, nil
+}
+
+// unparkRefs lifts the task executor's block of each chunk's group. The player's Start is a fresh count on the board
+// (acceptLocked drops the counters) and must be one in the executor too: a Stop does not lift the group's block, so
+// without this every Start after a Stop parked again at the first slice with the old reason and nothing run (V earned
+// Paladin seed 2602, job 20261207-025828-37a37b-47b8c1: Andariel parked "to-catacombs ran 12 times", then 8 Start taps
+// re-parked within a second each and the boss was never tried again in 55 game hours). Callers hold e.mu.
+func (e *Exec) unparkRefs(refs []Ref) {
+	u, ok := e.act.(unparker)
+	if !ok {
+		return
+	}
+	for _, r := range refs {
+		if q, err := e.b.Quest(r.Quest); err == nil {
+			if c, err := q.ChunkByID(r.Chunk); err == nil {
+				u.Unpark(q, c)
+			}
+		}
+	}
 }
 
 // acceptLocked records an accept; ev (the auto-start controller) makes it an auto record with its log line. Callers
@@ -409,7 +445,7 @@ func (e *Exec) acceptLocked(vs []QuestView, plan Plan, diff int, quest, chunk st
 	if !e.boardLegacy() {
 		return e.smAccept(vs, diff, quest, chunk, ev)
 	}
-	if _, cur, ok := chunkView(vs, quest, chunk); ok && (cur.State == Accepted || cur.State == InProgress || cur.State == Awaiting) {
+	if _, cur, ok := chunkView(vs, quest, chunk); ok && (cur.State == Accepted || cur.State == InProgress || cur.State == Awaiting || cur.State == AwaitingChoice) {
 		return nil // the same tap again is a no-op
 	}
 	if ev == nil {
@@ -503,7 +539,7 @@ func (e *Exec) prereqChain(vs []QuestView, quest, chunk string) ([]string, error
 			continue
 		}
 		switch {
-		case cv.State == Ready || cv.State == Accepted || cv.State == InProgress || cv.State == Awaiting || afterOnly(cv):
+		case cv.State == Ready || cv.State == Accepted || cv.State == InProgress || cv.State == Awaiting || cv.State == AwaitingChoice || afterOnly(cv):
 			out = append(out, c.ID)
 		default:
 			return nil, fmt.Errorf("questboard: start %q first: it is %s%s", c.Title, cv.State, because(cv.Why))
@@ -603,6 +639,9 @@ func (e *Exec) CancelRuns(quest, chunk string) ([]Ref, error) {
 	if !e.boardLegacy() {
 		e.lastChanged = nil
 		err := e.smCancel(q, c)
+		if err == nil && len(e.lastChanged) > 0 {
+			e.noteStop(quest, chunk) // the board does not start it again by itself before its back-off (release.go)
+		}
 		return e.lastChanged, err
 	}
 	deps := e.dependantsLocked(quest, chunk)
@@ -778,7 +817,7 @@ func (e *Exec) next() (Decision, error) {
 	_, c, _ := chunkView(vs, r.Quest, r.Chunk)
 	d := Decision{Quest: r.Quest, Chunk: r.Chunk, Why: c.Why}
 	switch c.State {
-	case Awaiting:
+	case Awaiting, AwaitingChoice:
 		d.Kind = DecAwait
 	case Accepted, InProgress:
 		d.Kind = DecRun

@@ -94,6 +94,7 @@ type observer struct {
 	rearmAt       time.Time
 	real          uint64       // progress that resets the failsafe ladder
 	realWall      atomic.Int64 // wall-clock unix nanos of the last progress the acting goroutine made (beat; heartbeat for the d2bot watchdog, see LastStep)
+	questStepAt   time.Time    // last quest step (townloop.go)
 	killXPAt      time.Time    // last kill or xp gain (drought watchdog); fieldSince: entry into the current non-town area
 	fieldSince    time.Time
 	townLeftAt    time.Time   // last departure from a town area (the farm loop measures the walk back from it)
@@ -1089,6 +1090,7 @@ func (r *Runner) recordDeath(p *d2.Player, now time.Time) {
 		di.Distance = float64(max(abs(a.killer.X-p.X), abs(a.killer.Y-p.Y)))
 	}
 	r.noteDeathWeights(di, a.killer)
+	r.e.Log.Warn(r.deathSummaryLine(p, rec))
 	r.e.Log.Warn(di.Line() + " build=" + r.buildName(p)) // key=value, parsed by cmd/d2soak ParseDeathLines (docs/difficulty.md P2, W10)
 	r.emit(goals.Event{Type: goals.EvDeath, Message: msg, Monster: rec.Killer, Area: rec.AreaName, AreaID: rec.Area})
 }
@@ -1142,7 +1144,7 @@ func (r *Runner) pollQuests(p *d2.Player, now time.Time) {
 			continue
 		}
 		o.questSeen[key] = st
-		o.campaignAt = now
+		o.campaignAt, o.questStepAt = now, now
 		done := st >= task.StageDone
 		ev := goals.Event{Type: goals.EvQuest, Quest: id, Stage: int(st), Done: done, Diff: diff}
 		if done {

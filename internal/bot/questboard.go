@@ -48,6 +48,7 @@ type boardRT struct {
 	// reportAt is the last campaign progress report (boardprogress.go); the loop thread only.
 	reportAt time.Time
 	reqs     chan boardHandInReq
+	jobs     chan boardJob // item reward spends the loop runs (questchoice.go)
 	// handWhy is what holds a queued hand-in tap, in words ("" when none is queued or the loop serves it); guarded by mu.
 	handWhy string
 
@@ -97,7 +98,7 @@ func (r *Runner) NewQuestBoard(b *questboard.Board, st *questboard.Store) *quest
 }
 
 func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero string) *questboard.Exec {
-	rt := &boardRT{r: r, board: b, st: st, hero: hero, reqs: make(chan boardHandInReq, 1), handed: map[string]bool{}, reached: map[string]bool{}, near: map[string]bool{},
+	rt := &boardRT{r: r, board: b, st: st, hero: hero, reqs: make(chan boardHandInReq, 1), jobs: make(chan boardJob, 4), handed: map[string]bool{}, reached: map[string]bool{}, near: map[string]bool{},
 		lastFail: map[string]time.Time{}, doneSince: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
 	rt.exec = questboard.NewExec(b, st, boardEnv{rt}, boardActions{rt}, questboard.Options{
 		Enabled:          r.questBoardOn(),
@@ -108,6 +109,7 @@ func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero s
 		Auto:             r.questAutoOptions(),
 		Resume:           r.questResumeOptions(),
 		RefusalParkAfter: r.questRefusalParkAfter(),
+		OnChoiceWaiting:  r.choiceWaiting,
 		Ledger: func() questboard.Ledger {
 			r.qbMu.Lock()
 			f := r.qbLedger
@@ -878,6 +880,9 @@ func (r *Runner) boardResumeTick(snap *d2.Snapshot) {
 	if ref, ok := rt.exec.ResumeTick(r.questResumeInput(snap)); ok {
 		r.boardNote("resume "+questboard.ChunkKey(ref.Quest, ref.Chunk), "quest board: "+questboard.ChunkKey(ref.Quest, ref.Chunk)+" resumed by the pause policy")
 	}
+	if ref, ok := rt.exec.ReleaseTick(r.autoInput(snap)); ok {
+		r.boardNote("release "+questboard.ChunkKey(ref.Quest, ref.Chunk), "quest board: "+questboard.ChunkKey(ref.Quest, ref.Chunk)+" parked too long: released, the board moves on")
+	}
 }
 
 // boardAutoTick is the opt-in auto-start (slice S8, questauto.go): it counts a safe offer down and starts it, or hands in
@@ -903,7 +908,7 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	rt.exec.SetEnabled(true)
 	rt.exec.SetAutoOptions(r.questAutoOptions())
 	r.parkedBoard.Store(false)
-	if r.boardServeHandIn(ctx, snap, c) {
+	if r.boardServeHandIn(ctx, snap, c) || r.boardServeJob(ctx, snap, c) {
 		return true
 	}
 	r.boardAutoTick(rt, snap)
@@ -1068,12 +1073,7 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		r.boardNote("fail "+k, fmt.Sprintf("quest board: %s: %s", k, out.Why))
 	}
 	rt.exec.Report(d, out)
-	if d := failSpend(failed, idle); d > 0 {
-		// A refused step that ran nothing (a path or exit error, Proving Ground necro.act1-stage1 2026-11-23: the hero stood in
-		// the Barracks and the tick loop spun 49 minutes wall with the lockstep clock stopped) spends no game time, so the
-		// failure gap never elapses and the three counted failures that park the chunk never come. Spend a third of the gap.
-		r.e.Clock.Sleep(d)
-	}
+	r.boardFailSpend(ctx, failed, idle)
 	if held {
 		return r.boardTrain(ctx, snap, c)
 	}
@@ -1089,6 +1089,19 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		return r.rest(ctx, snap, c)
 	}
 	return ok
+}
+
+// boardFailSpend spends the game time of a failed board step. A refused step that ran nothing (a path or exit error,
+// Proving Ground necro.act1-stage1 2026-11-23: the hero stood in the Barracks and the tick loop spun 49 minutes wall with
+// the lockstep clock stopped) spends no game time, so the failure gap never elapses and the three counted failures that
+// park the chunk never come: spend a third of the gap. It is a loop pause, watched in the field (fieldpause.go): no
+// action runs, so no guard reads life. V earned Paladin seed 2603, 2026-12-07 (job 76af5b): the Tools of the Trade step
+// failed at once every tick in Catacombs Level 3 (nav: no exit), each blind 5 s sleep stepped the lockstep game with 7
+// hostiles near; life fell to 43 % (drink line 50 %) with 5 healing potions in the belt and none drunk for 70 s.
+func (r *Runner) boardFailSpend(ctx context.Context, failed, idle bool) {
+	if d := failSpend(failed, idle); d > 0 {
+		r.pause(ctx, d)
+	}
 }
 
 // failSpend is the game time one board tick spends after a failed step that did not already wait (idle ticks spend theirs below).
@@ -1185,8 +1198,8 @@ func (r *Runner) boardAwait(ctx context.Context, snap *d2.Snapshot, c control, d
 	seen := rt.near[k]
 	rt.mu.Unlock()
 	if !seen && snap.Player.InTown() && r.rewardOfQuestHeld(snap, d.Quest) {
-		// The walk to the giver is a first contact and would pay the reward the player claims with his own tap (the hold
-		// refused it and the failed action stalled the tap, V: Proving Ground resume 2026-12-03). Stand and wait.
+		// The walk to the giver is the bot's own claim of the reward the player claims with his own tap (the failed
+		// action stalled the tap, V: Proving Ground resume 2026-12-03). Stand and wait.
 		rt.mu.Lock()
 		rt.near[k] = true
 		rt.mu.Unlock()
@@ -1247,11 +1260,9 @@ func (r *Runner) boardHandIn(ctx context.Context, snap *d2.Snapshot, c control, 
 	if !snap.Player.InTown() {
 		return errors.New("not in town")
 	}
-	// The player's tap IS the claim the hold keeps for him (the hold only stops the bot's own chores and steps): lift it
-	// in the town for this dialogue (V: Proving Ground resume runs 2026-12-03, the tap failed 3 times with
-	// ErrRewardHold at Akara). The loop holds this step, so no chore runs meanwhile; the next tick syncs the hold again.
+	// The player's tap IS the claim the hold keeps for him (the hold only stops the bot's own claim steps): lift it for
+	// this dialogue so the step executor does not refuse the talk.
 	r.playerHandIn.Store(true)
-	r.syncRewardHold(snap)
 	defer func() { r.playerHandIn.Store(false) }()
 	var derr error
 	okDo := r.do(ctx, c, StateResupplying, "Quest: handing in "+req.q.Title, 3*time.Minute, "quest hand-in", func(ctx context.Context) error {

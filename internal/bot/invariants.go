@@ -24,6 +24,7 @@ type invRow struct {
 	Count  int // count threshold, meaning per row
 	Pct    int // percent threshold, meaning per row
 	GapSec int // minimum seconds between two lines of this name
+	Recent int // potion-not-drunk: a hostile counts as near this many seconds after it was last seen near
 	Why    string
 	Hard   bool // a hard breach: the flip watcher (tools/flip) reverts a knob on any hit since the flip
 }
@@ -31,7 +32,7 @@ type invRow struct {
 const invDefaultGapSec = 60
 
 var invRows = []invRow{
-	{Name: "potion-not-drunk", Hard: true, Secs: 8, Why: "in the field under the drink line with a healing potion in the belt and none drunk for Secs"},
+	{Name: "potion-not-drunk", Hard: true, Secs: 8, Recent: 5, Why: "in the field under the drink line with a healing potion in the belt and none drunk for Secs, with a hostile near now or seen near within Recent seconds (a hurt hero alone, with nothing near, regenerates and is not a drink bug)"},
 	{Name: "portal-not-cast", Secs: 6, Why: "in the field at or under the chicken line with hostiles near and a town portal scroll, still in the same area after Secs"},
 	{Name: "guard-stall", Secs: 60, Count: 2, GapSec: 300, Why: "no log line for Secs while Count or more hostiles are near (stall.go logs the goroutine stack once per five minutes)"},
 	{Name: "no-earn", Secs: 300, Why: "in a clearing, traveling or resupplying state for Secs with no change of xp, kills or gold (area changes do not count: Questy 2026-11-26 walked camp and Blood Moor for 28 minutes with nothing to kill), not paused or parked"},
@@ -51,6 +52,7 @@ var invRows = []invRow{
 	{Name: "aura-off", Secs: 10, Why: "in the field with an aura skill learned and the state line reading no active aura (aura=0) for Secs; only where the backend reports the aura (d2d)"},
 	{Name: "summon-missing", Secs: 10, Why: "in the field with hostiles near, a summon skill learned and its mana in hand, and the state line reading no own minion (pets=0) for Secs; only where the backend reports the count (d2d); soft: the count rule is unverified live"},
 	{Name: "no-combat-profile", Hard: true, GapSec: 300, Why: "the fighter has no combat profile for the hero's class and build (Fighter.ProfileErr): it refuses to fight instead of using another class's profile and the runner parks the hero in town; hard, so a deploy or flip that loses a profile does not pass its watch"},
+	{Name: "build-drift", Hard: true, GapSec: 600, Why: "the hero's base skill or stat points are not the first points of its build table (BUILDDRIFT, owner direction 2026-12-07: only a skill's required level and prerequisites decide when a point goes in, item +skills never; a point the next row cannot take yet is held, and held points are not drift). Checked after every level-up and spend; the detail names the table and the first divergence (leveler.Build.Drift)"},
 	{Name: "economy-stall", Secs: 7200, Count: 100, Why: "gold in purse and stash under Count for Secs while kills continue"},
 	// The absence watchdog (card whymvp1, docs/research/bot-troubleshooting-tools-2026-12-04.md): a defect that leaves no line.
 	{Name: "boss-gate-unevaluated", Secs: 1800, GapSec: 1800, Why: "a boss quest the board starts by itself reads ready (a safe word, an act at or under the hero's, not done) and no act gate evaluation of it ran for Secs (the board is not being asked)"},
@@ -157,6 +159,7 @@ type invMon struct {
 	townKitMissing        []string // (the first field tick comes late, after potions were drunk: 2026-12-03 analysis)
 	lowSince              time.Time
 	lowDrank              int64
+	lowHostileAt          time.Time // last tick with a hostile near in the field
 	tpSince               time.Time
 	tpArea                int
 	packSince             time.Time
@@ -165,6 +168,7 @@ type invMon struct {
 	summonSince           time.Time
 	xpAt                  time.Time
 	lastXP                uint32
+	driftKey              string // clvl and unspent points of the last build-drift check
 	modeKey               string
 	modeSince             time.Time
 	modeProg              string
@@ -294,6 +298,23 @@ func (m *invMon) noteNoProfile(what string) {
 	m.mu.Unlock()
 }
 
+// checkDrift runs drift once per new key (clvl and unspent points: a level-up or a spend) and records a non-empty
+// result as a build-drift hit.
+func (m *invMon) checkDrift(key string, drift func() string) {
+	m.mu.Lock()
+	if key == m.driftKey {
+		m.mu.Unlock()
+		return
+	}
+	m.driftKey = key
+	m.mu.Unlock()
+	if d := drift(); d != "" {
+		m.mu.Lock()
+		m.pending = append(m.pending, invHit{"build-drift", d})
+		m.mu.Unlock()
+	}
+}
+
 // noteStarved records that the arbiter left one source's proposal unserved for too long (soft row arbiter-starved).
 func (m *invMon) noteStarved(what string) {
 	m.mu.Lock()
@@ -322,10 +343,15 @@ func (m *invMon) tick(f invFacts) []invHit {
 
 	r := invRowOf("potion-not-drunk")
 	low := field && f.maxLife > 0 && f.lifePct < f.drinkPct && f.beltHP >= 1
+	if field && f.hostiles > 0 {
+		m.lowHostileAt = f.now
+	}
 	if !low || f.drank != m.lowDrank {
 		m.lowSince, m.lowDrank = time.Time{}, f.drank
 	}
-	if d := invSince(&m.lowSince, low, f.now); d >= r.dur() {
+	d := invSince(&m.lowSince, low, f.now)
+	fighting := f.hostiles > 0 || (!m.lowHostileAt.IsZero() && f.now.Sub(m.lowHostileAt) <= time.Duration(r.Recent)*time.Second)
+	if d >= r.dur() && fighting {
 		hit(r.Name, "life=%d%% line=%d%% beltHP=%d drank=%d for=%ds hostiles=%d step=%q", f.lifePct, f.drinkPct, f.beltHP, f.drank, int(d.Seconds()), f.hostiles, f.step)
 	}
 
@@ -571,6 +597,9 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	if err := r.profileErr(p); err != nil {
 		r.inv.noteNoProfile(err.Error())
 	}
+	if dl, ok := r.d.Leveler.(driftReader); ok {
+		r.inv.checkDrift(fmt.Sprintf("%d/%d/%d", p.Level, p.SkillPoints, p.StatPoints), func() string { return dl.Drift(p) })
+	}
 	for _, h := range r.inv.tick(f) {
 		r.e.Log.Warn("invariant "+h.Name, "detail", h.Detail)
 		if r.d.OnInvariant != nil {
@@ -578,6 +607,12 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 		}
 		r.noteMonitorIncident(snap, h)
 	}
+}
+
+// driftReader is the leveler's build-drift check (leveler.Leveler.Drift): "" when the hero's base points are the
+// first points of its table.
+type driftReader interface {
+	Drift(p *d2.Player) string
 }
 
 func (m *invMon) wasInTown() bool {

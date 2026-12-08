@@ -146,10 +146,12 @@ func evalLogLine(a Assert, st State) AssertResult {
 
 // logPattern is the regexp a log assertion matches: the pattern itself, or for boss_killed the kill line of that monster.
 // V: the combat module logs `combat kill` with monster=<name> (internal/combat/fight.go); the boss flag is not used because
-// whether d2d marks Andariel as a boss is U.
+// whether d2d marks Andariel as a boss is U. The observer's `killtime` line (internal/bot/observe.go) counts too: it
+// follows the monster table, so it also sees a boss that dies to the minions after the hero's fight loop has ended
+// (V necrosolid seed 6500: boss run killed:true, quest done, loot picked, no `combat kill` line).
 func (a Assert) logPattern() string {
 	if a.Kind == ABossKilled {
-		return `(?i)^combat kill .*\bmonster=` + regexp.QuoteMeta(a.Code) + `\b`
+		return `(?i)^(?:combat kill|killtime) .*\bmonster=` + regexp.QuoteMeta(a.Code) + `\b`
 	}
 	return a.Pattern
 }

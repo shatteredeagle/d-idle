@@ -3,6 +3,7 @@
 //	d2splits compare [-baseline NAME] [-diff N] [-json] [-label L] NAME=results.json|RUN.bot.log[,...] ...
 //	d2splits snapshot -run R -split S -class C -hero H -label L -save DIR [-root DIR] [-clvl N -min N -lag N -seed N -fork H -commit H -resumed R/S]
 //	d2splits restore [-root DIR] [-log FILE] KEY INSTANCE SAVEDIR
+//	d2splits promote [-root DIR] [-corpus DIR] -results results.json KEY CORPUSKEY
 //	d2splits prune [-root DIR] [-keep N] [-days N] [-n]
 package main
 
@@ -16,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"d2lod-bot/internal/scenario"
 	"d2lod-bot/internal/splits"
 	"d2lod-bot/internal/splits/snap"
 )
@@ -29,7 +31,7 @@ func main() {
 
 func run(args []string, w io.Writer) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: d2splits compare|snapshot|restore|prune ... (see the header of cmd/d2splits/main.go)")
+		return fmt.Errorf("usage: d2splits compare|snapshot|restore|promote|prune ... (see the header of cmd/d2splits/main.go)")
 	}
 	switch args[0] {
 	case "compare":
@@ -38,6 +40,8 @@ func run(args []string, w io.Writer) error {
 		return cmdSnapshot(args[1:], w)
 	case "restore":
 		return cmdRestore(args[1:], w)
+	case "promote":
+		return cmdPromote(args[1:], w)
 	case "prune":
 		return cmdPrune(args[1:], w)
 	}
@@ -272,6 +276,26 @@ func cmdRestore(args []string, w io.Writer) error {
 		return err
 	}
 	fmt.Fprintf(w, "restored %s (%s, clvl %d, label %s) into %s; start the run with pre.from_save: %s and PG_HERO_CORPUS=%s\n", m.Key, m.Hero, m.Clvl, m.Label, fs.Arg(2), m.Key, *root)
+	return nil
+}
+
+// cmdPromote copies an EARNED snapshot into the lab hero corpus so pre.from_save: CORPUSKEY resolves it.
+func cmdPromote(args []string, w io.Writer) error {
+	fs := flag.NewFlagSet("promote", flag.ContinueOnError)
+	root := fs.String("root", coldRoot(), "snapshot root")
+	corpus := fs.String("corpus", os.Getenv(scenario.HeroCorpusEnv), "hero corpus (default $PG_HERO_CORPUS)")
+	results := fs.String("results", "", "results.json of the run the snapshot came from (writes after start and the EARNED tag are read from it)")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() != 2 {
+		return fmt.Errorf("usage: promote [-root DIR] [-corpus DIR] -results results.json KEY CORPUSKEY")
+	}
+	p, err := snap.Promote(*root, fs.Arg(0), *corpus, fs.Arg(1), *results)
+	if err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "promoted %s to %s (%s, clvl %d, EARNED, writes after start 0)\nuse pre.from_save: %s with PG_HERO_CORPUS=%s\nrow for docs/probes/test-characters.md:\n%s\n", p.From, p.Dir, p.Class, p.Clvl, p.Key, *corpus, p.Row())
 	return nil
 }
 

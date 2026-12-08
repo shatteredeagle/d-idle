@@ -167,6 +167,10 @@
   .vt-drow { display: flex; flex-wrap: wrap; gap: var(--d-sp-2); }
   .vt-drow .d-btn { align-items: center; flex: 1 1 6rem; }
 
+  .vt-menu { position: fixed; inset-inline-start: var(--vt-menu-x, 8px); inset-block-start: var(--vt-menu-y, 8px); z-index: var(--d-z-banner); inline-size: min(17rem, calc(100vw - 16px)); max-block-size: calc(100vh - var(--vt-menu-y, 8px) - 8px); overflow-y: auto; display: grid; gap: var(--d-sp-2); padding: var(--d-sp-2); background: var(--d-surface-3); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-3); box-shadow: var(--d-shadow-2); }
+  .vt-menu-list { display: grid; gap: var(--d-sp-1); }
+  .vt-menu-item { justify-content: flex-start; text-align: start; min-block-size: 2.75rem; }
+  @media (max-width: 640px) { .vt-menu { inset-inline: var(--d-sp-3); inset-block: auto var(--d-sp-3); inline-size: auto; max-block-size: 70vh; } }
   .vt-sheet { position: fixed; inset: 0; z-index: var(--d-z-banner); display: grid; place-items: center; padding: var(--d-sp-3); background: var(--d-scrim); }
   .vt-sheet-card { display: grid; gap: var(--d-sp-3); inline-size: min(100%, 30rem); max-block-size: 100%; overflow-y: auto; padding: var(--d-sp-4); background: var(--d-surface-3); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-3); box-shadow: var(--d-shadow-2); }
   .vt-sheet-card h2 { margin: 0; font: 600 var(--d-fs-3)/var(--d-lh-tight) var(--d-font-display); overflow-wrap: anywhere; }
@@ -196,7 +200,7 @@
 
 @layer panels {
   /* the quick filter row: one line that scrolls sideways on its own on a phone (a window wraps it) (pan-y stays with the page), so it never traps the page's scroll */
-  .vt-slots { flex: 1 1 100%; display: flex; gap: var(--d-sp-2); overflow-x: auto; touch-action: pan-x pan-y; scrollbar-width: none; }
+  .vt-slots { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: var(--d-sp-2); } /* the slot chips wrap: nothing scrolls off the edge (card uivault2) */
   @media (min-width: 900px) { .vt-slots { flex: 1 1 auto; flex-wrap: wrap; overflow: visible; } }
   .vt-slot { flex: none; min-block-size: 44px; align-items: center; white-space: nowrap; border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-round); padding-inline: var(--d-sp-3); }
   .vt-slot[aria-pressed="true"] { background: var(--d-accent); border-color: var(--d-accent); color: var(--d-on-accent); font-weight: 650; }

@@ -18,7 +18,23 @@ type Def struct {
 	Title    string `json:"title"`
 	Quest    string `json:"quest"`
 	Optional bool   `json:"optional,omitempty"`
-	Act      int    `json:"-"`
+	// When makes a state split: it fires when the condition first holds, not when a quest turns done (Quest then only
+	// labels the line and may repeat the quest of another split).
+	When *When `json:"when,omitempty"`
+	Act  int   `json:"-"`
+}
+
+// When is the condition of a state split. After must read done, Before must not, the character must be at MinClvl or
+// more, and when Area is set the character must stand in that area id.
+type When struct {
+	After   string `json:"after"`
+	Before  string `json:"before"`
+	MinClvl int    `json:"min_clvl"`
+	Area    int    `json:"area,omitempty"`
+}
+
+func (w When) holds(done map[string]bool, c Counters) bool {
+	return done[w.After] && !done[w.Before] && c.Clvl >= w.MinClvl && (w.Area == 0 || c.Area == w.Area)
 }
 
 // Table is the ordered split list over all acts.
@@ -58,10 +74,16 @@ func Parse(b []byte) (Table, error) {
 			if d.ID == "" || d.Quest == "" || d.Title == "" {
 				return Table{}, fmt.Errorf("splits table: act %d: id, title and quest are required (%+v)", a.Act, d)
 			}
-			if ids[d.ID] || quests[d.Quest] {
+			if d.When != nil && (d.When.After == "" || d.When.Before == "") {
+				return Table{}, fmt.Errorf("splits table: split %q: when needs after and before", d.ID)
+			}
+			if ids[d.ID] || (d.When == nil && quests[d.Quest]) {
 				return Table{}, fmt.Errorf("splits table: duplicate id %q or quest %q", d.ID, d.Quest)
 			}
-			ids[d.ID], quests[d.Quest] = true, true
+			ids[d.ID] = true
+			if d.When == nil {
+				quests[d.Quest] = true
+			}
 			d.Act = a.Act
 			t.Defs = append(t.Defs, d)
 		}
@@ -90,6 +112,8 @@ type Counters struct {
 	Potions   int `json:"potionsUsed"`
 	Gold      int `json:"gold"` // carried plus stash
 	Restarts  int `json:"restarts"`
+	// Area is the area id the character stands in; only a state split reads it, so it is not logged.
+	Area int `json:"-"`
 }
 
 // Split is one fired split: the totals at the moment and the change since the previous split of the same difficulty.
@@ -134,7 +158,14 @@ func (k *Tracker) Poll(diff int, done map[string]bool, c Counters, pre bool) []S
 	var out []Split
 	for _, d := range k.t.Defs {
 		key := fmt.Sprintf("%d/%s", diff, d.ID)
-		if !done[d.Quest] || k.fired[key] {
+		if k.fired[key] {
+			continue
+		}
+		if d.When != nil {
+			if !d.When.holds(done, c) {
+				continue
+			}
+		} else if !done[d.Quest] {
 			continue
 		}
 		k.fired[key] = true

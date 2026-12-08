@@ -9,12 +9,19 @@ import (
 	"d2lod-bot/internal/watch"
 )
 
-// fakeSkills serves the Skills page (/watch/skills) a Sorceress with three small trees, so the size of the board can be seen at
-// every window size. Fake tables, no game data.
-type fakeSkills struct{}
+// fakeSkills serves the Skills page (/watch/skills) a hero of the viewer's class with three small trees, so the size of the board and the
+// plan marks can be seen at every window size. The three plan skills of the build fixture (fixtures_builds.go) sit in the SECOND tree,
+// so the page has to put that tree first; the points in them are below their goal, so some read "Next" and some "Later". Fake tables, no
+// game data.
+type fakeSkills struct {
+	name, code string
+	plan       []string // the build fixture's three plan skills
+}
 
-func (fakeSkills) View() skilltree.View {
+func (f fakeSkills) View() skilltree.View {
 	var sk []*data.Skill
+	own := map[int]int{} // column of row 1 of tree 2 -> skill id
+	pts := map[int]skilltree.Points{}
 	id := 1
 	for page := 1; page <= 3; page++ {
 		for row := 1; row <= 6; row++ {
@@ -22,21 +29,34 @@ func (fakeSkills) View() skilltree.View {
 				if (row+col)%2 == 0 && row != 1 {
 					continue
 				}
-				s := &data.Skill{ID: id, Key: fmt.Sprintf("Skill %d", id), Name: fmt.Sprintf("Skill %d", id), Class: "sor", Page: page, Row: row, Column: col, ReqLevel: row * 6, MaxLevel: 20}
+				name := fmt.Sprintf("Skill %d", id)
+				if page == 2 && row == 1 {
+					name = f.plan[col-1]
+					own[col] = id
+				}
+				s := &data.Skill{ID: id, Key: name, Name: name, Class: f.code, Page: page, Row: row, Column: col, ReqLevel: row * 6, MaxLevel: 20}
 				s.Passive, s.Aura = id%4 == 0, id%7 == 0 // a mix of the three kinds so the badges show
 				sk = append(sk, s)
 				id++
 			}
 		}
 	}
-	pts := map[int]skilltree.Points{1: {Base: 4}, 2: {Base: 1}, 3: {Base: 3, Bonus: 1}}
+	for col, base := range map[int]int{1: 2, 2: 1} {
+		pts[own[col]] = skilltree.Points{Base: base}
+	}
+	pts[1] = skilltree.Points{Base: 4}
+	pts[3] = skilltree.Points{Base: 3, Bonus: 1}
 	return skilltree.Build(skilltree.Tables{Skills: sk, Text: func(string) string { return "" }},
-		skilltree.Hero{ClassCode: "sor", ClassName: "Sorceress", Level: 18, Unspent: 2, Points: pts}, nil)
+		skilltree.Hero{ClassCode: f.code, ClassName: f.name, Level: 18, Unspent: 2, Points: pts}, nil)
 }
 
-func mountSkills(m *http.ServeMux) {
+func mountSkills(m *http.ServeMux, class string) {
+	kind := builtClasses[class]
+	if kind.name == "" {
+		kind = builtClasses["paladin"]
+	}
 	api := watch.NewSkillsAPI()
-	api.Bind(fakeSkills{})
+	api.Bind(fakeSkills{name: kind.name, code: kind.code, plan: kind.skills})
 	h := api.Handler()
 	for _, p := range watch.SkillsRoutes {
 		m.Handle(p, h)

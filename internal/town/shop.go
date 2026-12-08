@@ -530,7 +530,9 @@ func (t *Town) buyScrolls(ctx context.Context, npc d2.Unit, rep *ChoreReport) er
 				hasTome = true
 			}
 		}
-		if hasTome && j.target < 5 {
+		if hasTome && j.scroll == "tsc" && j.target < t.tune().TPTomeTarget {
+			j.target = min(t.tune().TPTomeTarget, tomeCap)
+		} else if hasTome && j.target < 5 {
 			j.target = 5
 		}
 		// Poor: one scroll gets the character home, the rest of the gold is for potions (G1 attempt 8 burned 100 gold a trip).

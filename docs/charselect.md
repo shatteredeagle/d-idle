@@ -87,3 +87,9 @@ A Characters page reachable from the "..." menu and the Orders More sheet (not a
 
 ### A hero the game has not saved yet (card uichars)
 The list shows only saved heroes (V: charsel.Store.List reads the .d2s files). So the page shows what the listing cannot: the hero being created or playing but not in the list is a "Creating <name>..." row with "it appears in this list after the game saves" (no Delete or Switch: nothing to act on), and `GET /api/characters` carries `unsaved` (`Store.Unsaved`: parked state folders under the instance's `characters/` with no .d2s, apart from the playing hero) which the page shows as "not saved yet", with no Delete (nothing to lose; creating the same name again is not blocked by it, because Create checks the save folder). Tests: `TestUnsavedParkedHeroes`, the Characters node test; fit pages `chars-unsaved`, `chars-switching`.
+
+## Setup page backend (card setupapi)
+
+- `POST /api/characters` takes an optional `plan`: a catalogue build id (`GET /api/plans?class=X`). It must belong to the chosen class (400 `bad_plan` otherwise). The new hero starts locked to the build's default plan table (`<hero>.points.json`, the state `POST /api/hero/build` writes), recorded before the switch; a failed record stops the switch. Hardcore stays off.
+- `GET /api/plans?class=Sorceress` lists the catalogue builds of any class: id, name, class, identity, `playStyle` (empty until #2424 heroplan14001 merges; then read `Build.PlayStyle` in `internal/watch/setupapi.go`) and `proof` (empty until a rating is measured). An unknown class is a 400 that names it.
+- `GET /api/setup/gamecheck` (`internal/gamecheck`): game folder found, version 1.14d, each required file that is missing or damaged named plainly, no path in the reply. Table kept equal to `cmd/d2dsetup/tables.json` by a test.

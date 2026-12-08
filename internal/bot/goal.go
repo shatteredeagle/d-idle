@@ -13,6 +13,7 @@ import (
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/ladder"
+	"d2lod-bot/internal/nav"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/repair"
 	"d2lod-bot/internal/resource"
@@ -27,7 +28,6 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 	p := snap.Player
 	inTown := p.InTown()
 	r.syncGames()
-	r.syncRewardHold(snap)
 
 	if r.d.Prepare != nil && !l.prepared && l.prepTries < 3 && r.hostileNear(snap, r.e.Tune.Bot.ClearRadius) == 0 {
 		l.prepTries++
@@ -169,7 +169,7 @@ func (r *Runner) choresStep(ctx context.Context, snap *d2.Snapshot, c control) b
 			r.e.Log.Info("town trip", "reason", plan.Reason, "emergency", emergency)
 			return r.advanceTrip(ctx, snap, c)
 		}
-		if inTown && plan.Heal && r.belowResume(p) && !r.healHeld(p.Area) {
+		if inTown && plan.Heal && r.belowResume(p) {
 			// The cooldown paces the shopping trips, it must not keep a wounded character walking back out: the heal
 			// is free and takes seconds (found live 2026-10-29: Booti re-entered at 25% life, the cooldown from the
 			// failed field trip blocked the heal, she walked out and chickened again, about every 20 s).
@@ -231,6 +231,7 @@ func (r *Runner) forgetGame() {
 	l := &r.loop
 	l.cleared = map[int]bool{}
 	l.sweepKills = nil
+	l.shrineSeen, l.shrineTries, l.shrineUsed = nil, nil, 0
 	l.needBuff = true
 	l.stepArea = 0
 	l.waitNote = false
@@ -379,9 +380,13 @@ func (r *Runner) holdForReward(s *d2.Snapshot, plan ChorePlan) bool {
 	if s != nil && s.Player != nil && s.Player.InTown() && !restockReason(plan.Reason) {
 		return false
 	}
+	pending := r.questRewardPending(s) && r.rewardWalkedHome()
+	now := r.e.Clock.Now()
+	r.obMu.Lock() // the guard goroutine and the loop both get here
 	began := r.loop.rewardSince.IsZero()
-	hold, since := holdTripForReward(r.questRewardPending(s) && r.rewardWalkedHome(), r.loop.rewardSince, r.e.Clock.Now())
+	hold, since := holdTripForReward(pending, r.loop.rewardSince, now)
 	r.loop.rewardSince = since
+	r.obMu.Unlock()
 	if hold && began { // once per hold: the line was written three times a second (live 2026-11-28, L4)
 		r.e.Log.Info("trip held: a quest reward is pending, the board walks home first", "reason", plan.Reason)
 	}
@@ -593,7 +598,11 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 	// valuables were left on the ground for lack of room: make room (sell, stash, identify) and come back for them.
 	// Pack >= 80 percent only, so a lone 2x3 item that does not fit a nearly empty pack cannot loop trips; the trip
 	// rides the same gates as every routine trip (boss run, no-portal step, cooldown) in tripDue.
-	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && full >= leftBehindPackPct && !r.packFullQuiet() {
+	// Need-driven (card stalls, owner 2026-12-05, the Kolbot/SoloLeveling rule: ideas only): below that line the trip is
+	// also raised when something in the pack can be sold, at most once per town.makeRoomMin minutes after any trip; with
+	// nothing to sell it stays quiet (a pack of keepers does not loop trips). The 80 percent line stays the fallback.
+	// V (Neo log 2026-12-05 10:14 to 10:21): five items left with the pack at 70 to 77 percent and no trip.
+	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && !r.packFullQuiet() && (full >= leftBehindPackPct || r.makeRoomDue(s)) {
 		if n := lb.LeftBehind(); n > 0 {
 			hard = true
 			plan.Sell, plan.Stash, plan.Identify = true, true, true
@@ -698,7 +707,7 @@ func (r *Runner) advanceTrip(ctx context.Context, snap *d2.Snapshot, c control) 
 		ok := r.do(ctx, c, StateResupplying, "Chores in town ("+t.plan.Reason+")", town, "chores", func(ctx context.Context) error {
 			r.chores.begin()
 			defer r.chores.end()
-			rep, err := r.d.Town.Chores(ctx, r.withRouteKit(t.plan))
+			rep, err := r.townChores(ctx, r.withRouteKit(t.plan))
 			if err == nil {
 				r.e.Log.Info("chores done", "done", rep.Done, "skipped", rep.Skipped)
 				r.choreHolds(rep)
@@ -1421,6 +1430,7 @@ func (r *Runner) waitArea(ctx context.Context, area int, d time.Duration) error 
 type boardYieldKey struct{}
 
 func (r *Runner) travelTo(ctx context.Context, target int) error {
+	farSideTried := false
 	for hops := 0; hops < 40; hops++ {
 		if y, _ := ctx.Value(boardYieldKey{}).(func() bool); y != nil && hops > 0 && y() {
 			return nil // a started chunk is runnable: the goal loop decides next tick, between two hops
@@ -1480,6 +1490,12 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		r.touchWaypointHere(ctx)
 		next := path[1]
 		if err := r.d.Mover.ExitTo(ctx, next); err != nil {
+			if errors.Is(err, nav.ErrArrivedElsewhere) && ctx.Err() == nil {
+				continue // the crossing ended on another level (nav logged why): plan again from the level the hero is on
+			}
+			if r.farSideToTown(ctx, cur, next, err, &farSideTried) {
+				continue
+			}
 			return &legFault{from: cur, to: next, err: fmt.Errorf("exit to %s: %w", r.areaName(next), err)}
 		}
 		if err := r.waitArea(ctx, next, 30*time.Second); err != nil {
@@ -1487,6 +1503,25 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		}
 	}
 	return errors.New("travel: too many hops")
+}
+
+// farSideToTown leaves by town portal when the walk out of cur failed because the way is a shut door of the neighbour
+// (nav.ErrFarSideDoor: it cannot be opened from this side, so a retry from here fails the same way). The route then
+// starts from town and takes a waypoint. Without it the goal travel retried the walk until the failsafe ladder skipped
+// the target (Sorceress seed 2710, job 20261207-055605-186141-b691d8: Cathedral to the Inner Cloister, 35 failures,
+// each after a 12 s linger at the door). Once per travelTo; it reports whether the hero is in town now.
+func (r *Runner) farSideToTown(ctx context.Context, cur, next int, err error, tried *bool) bool {
+	if *tried || !errors.Is(err, nav.ErrFarSideDoor) || ctx.Err() != nil || r.d.Town == nil || r.d.Plan.IsTown(cur) || r.deadNow() {
+		return false
+	}
+	*tried = true
+	r.e.Log.Warn("travel: the way out is a shut door of the neighbour, leaving by town portal", "from", r.areaName(cur), "to", r.areaName(next))
+	if terr := r.d.Town.ToTown(ctx); terr != nil {
+		r.e.Log.Warn("travel: town portal failed", "err", terr)
+		return false
+	}
+	s := r.poll()
+	return s != nil && s.Player != nil && r.d.Plan.IsTown(s.Player.Area)
 }
 
 // legFault is a travel error that names the leg that failed: the exit from one area to the next. The fault belongs to
@@ -1666,6 +1701,9 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 		}
 	}
 	if !hostile() {
+		if r.shrineStep(ctx, radius) {
+			return nil // the next pass looks again
+		}
 		r.walkBackLoot(ctx, area, hostile)
 		if r.emptyAreaLeave(area) {
 			r.goldBeforeLeaving(ctx, area, radius, hostile)
@@ -2047,7 +2085,7 @@ func (r *Runner) lowLifeWait(why string) bool {
 	}
 	r.setWhy(WhyWaitHeal, "why", why)
 	r.setState(StateResupplying, why+"; retrying in "+l.lowLifeUntil.Sub(now).Round(time.Second).String())
-	r.e.Clock.Sleep(time.Duration(r.e.Tune.Bot.WatchMs) * time.Millisecond)
+	r.pause(context.Background(), time.Duration(r.e.Tune.Bot.WatchMs)*time.Millisecond) // watched in the field: the chicken line still applies
 	return true
 }
 
@@ -2203,4 +2241,14 @@ func levelGapRefusal(diff string, level, mlvl int) string {
 		return ""
 	}
 	return fmt.Sprintf("clvl %d too far below monster level %d", level, mlvl)
+}
+
+// makeRoomDue is the need-driven part of the left-behind trip: the pack holds something the town will sell and the last
+// trip is at least town.makeRoomMin minutes ago (0 = the rule is off, only the 80 percent line raises the trip).
+func (r *Runner) makeRoomDue(s *d2.Snapshot) bool {
+	gap := time.Duration(r.e.Tune.Town.MakeRoomMin) * time.Minute
+	if gap <= 0 || r.e.Clock.Now().Sub(r.getLastTrip()) < gap {
+		return false
+	}
+	return r.sellable(s) > 0
 }

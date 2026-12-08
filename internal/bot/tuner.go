@@ -25,6 +25,8 @@ type Tuner struct {
 	overrides map[string]float64
 	dash      map[string]bool // overrides set by an edit (the dashboard) or loaded from the saved file; the rest came from the config
 	post      []func(*env.Tuning)
+	mode      Mode               // the mode the overlay belongs to ("" until SetMode)
+	overlay   map[string]float64 // the mode overlay rows of the character's class; applied between profile and overrides
 }
 
 type tunerState struct {
@@ -106,6 +108,9 @@ func (t *Tuner) build(profile string, over map[string]float64) (env.Tuning, erro
 		return nt, err
 	}
 	p.Apply(&nt)
+	if err := ApplyOverrides(&nt, t.overlay); err != nil {
+		return nt, fmt.Errorf("mode overlay: %w", err)
+	}
 	if err := ApplyOverrides(&nt, over); err != nil {
 		return nt, err
 	}
@@ -131,14 +136,47 @@ func (t *Tuner) rebuild() error {
 	return nil
 }
 
+// SetMode records the mode and its overlay rows (ov.Values(class), nil for softcore) so that every later rebuild
+// (a dashboard edit, the saved file) keeps them between the profile and the overrides, and GET /knobs can name the
+// source of each value.
+func (t *Tuner) SetMode(m Mode, ov map[string]float64) error {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.mode, t.overlay = m, ov
+	return t.rebuild()
+}
+
+// source names where a knob's live value comes from: default, profile, overlay (the hardcore overlay), override
+// (the config's tuning map or a dashboard edit). Callers hold mu.
+func (t *Tuner) source(k env.Knob) string {
+	if _, set := t.overrides[k.Key]; set {
+		return "override"
+	}
+	if _, set := t.overlay[k.Key]; set {
+		return "overlay"
+	}
+	if p, err := t.resolve(t.profile); err == nil {
+		def, pr := env.DefaultTuning(), env.DefaultTuning()
+		p.Apply(&pr)
+		dv, e1 := GetKnob(&def, k)
+		pv, e2 := GetKnob(&pr, k)
+		if e1 == nil && e2 == nil && dv != pv {
+			return "profile"
+		}
+	}
+	return "default"
+}
+
 // Snapshot implements api.Tuning.
 func (t *Tuner) Snapshot() api.TuneBody {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	b := api.TuneBody{Knobs: env.Knobs(), Values: map[string]float64{}, Profile: t.profile, Upgrades: []api.Upgrade{}, ReadOnly: false}
+	b := api.TuneBody{Knobs: env.Knobs(), Values: map[string]float64{}, Profile: t.profile, Upgrades: []api.Upgrade{}, ReadOnly: false,
+		Mode: string(t.mode), Sources: map[string]string{}}
 	for _, k := range b.Knobs {
 		if v, err := GetKnob(t.tune, k); err == nil {
 			b.Values[k.Key] = v
+			b.Sources[k.Key] = t.source(k)
 		}
 	}
 	profs := Profiles()
@@ -196,7 +234,7 @@ func (t *Tuner) Edit(e api.TuneEdit) error {
 }
 
 // Value is the live value of one knob and where it comes from: "dashboard" (an edit, kept in tuning.json), "config"
-// (the config file's tuning map) or "default" (the profile's or the built-in value).
+// (the config file's tuning map), "overlay" (the mode overlay), "profile" or "default".
 func (t *Tuner) Value(key string) (v float64, source string, err error) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
@@ -207,8 +245,8 @@ func (t *Tuner) Value(key string) (v float64, source string, err error) {
 		if v, err = GetKnob(t.tune, k); err != nil {
 			return 0, "", err
 		}
-		source = "default"
-		if _, set := t.overrides[key]; set {
+		source = t.source(k)
+		if source == "override" {
 			source = "config"
 			if t.dash[key] {
 				source = "dashboard"

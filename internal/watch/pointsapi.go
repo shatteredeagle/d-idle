@@ -17,7 +17,7 @@ import (
 //	GET  /api/hero/points                the sheet: banked points, per-stat rows with the preview line, worn-gear needs, autopilot, the recent trail
 //	POST /api/hero/points/stat           {"stat":"str|dex|vit|ene"} one stat point, by verb, read back
 //	POST /api/hero/points/skill          {"skill":<id>,"confirm":false} one skill point after the legality check; an unsupported attack asks for confirm
-//	POST /api/hero/points/autopilot      {"on":true|false} the per-hero switch (default off: points are banked and you are asked)
+//	POST /api/hero/points/autopilot      {"on":true|false} DEPRECATED alias of the ONE Auto-spend switch below (card planroad); writes the same value
 //
 // The POSTs sit on the answer listener behind policyGate like every control route. Spending is always an explicit action
 // of the player: nothing here runs on its own. Each POST is audited (client class and user-agent family, never an address).
@@ -28,13 +28,13 @@ const (
 )
 
 // PointsRoutes are the viewer routes the handler serves: the sheet, the page and its two assets.
-var PointsRoutes = []string{PointsRoute, BuildRoute, "/watch/points", "/watch/points.js", "/watch/buildcards.js", "/watch/points.css"}
+var PointsRoutes = []string{PointsRoute, BuildRoute, "/watch/points", "/watch/points.js", "/watch/planband.js", "/watch/buildcards.js", "/watch/points.css"}
 
 // BuildRoute is the automatic allocator's build choice: GET on the viewer listener (the picker and the lock state), POST
 // {"build": name, "confirm": bool} on the answer listener (docs/autoalloc.md). Idempotent; refused while locked.
 const BuildRoute = "/api/hero/build"
 
-// AutoSpendRoute is the player's per-hero Auto-spend switch of a locked build: POST {"on": bool, "rev": N} on the
+// AutoSpendRoute is the player's ONE per-hero Auto-spend switch (with or without a locked build; GET /api/hero/build road.autoSpend carries it): POST {"on": bool, "rev": N} on the
 // answer listener, where rev is state.rev of GET /api/hero/build. A stale rev is a 409 "conflict" carrying the current
 // rev; no locked build is a 409 "no_build". The state is hero data (<hero>.points.json), not a knob.
 const AutoSpendRoute = "/api/hero/build/autospend"
@@ -101,7 +101,7 @@ func (a *PointsAPI) Handler() http.Handler {
 			pactHdr(w, "text/html; charset=utf-8")
 			io.WriteString(w, pointsPage)
 			return
-		case "/watch/points.js", "/watch/buildcards.js", "/watch/points.css":
+		case "/watch/points.js", "/watch/planband.js", "/watch/buildcards.js", "/watch/points.css":
 			b, err := webFS.ReadFile("web/" + strings.TrimPrefix(r.URL.Path, "/watch/"))
 			if err != nil {
 				http.NotFound(w, r)

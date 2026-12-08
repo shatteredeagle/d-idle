@@ -23,6 +23,7 @@ const (
 type mercFieldState struct {
 	mu                          sync.Mutex // Safety is also called from the bot's guard goroutine
 	potionAt, noVerbAt, leaveAt time.Time
+	actAt                       time.Time // last merc-down leave action (merc.leaveGapSec)
 }
 
 // mercSnapshot reads the merc state through the wiring (cached there). ok is false when the rules are off or unknown.
@@ -40,8 +41,10 @@ func (f *Fighter) mercSnapshot() (merc.MercState, bool) {
 // the ordinary crowd rule decides). SafetyNone: the rule has nothing to say.
 func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction {
 	t := in.Tune
-	if in.InTown || !in.InFight || t.CrowdN <= 0 || in.Staged {
-		return SafetyNone // staged boss fight (card bossbehaviour): the row's retreat line decides, a step away would cancel the run
+	if in.InTown || !in.InFight || t.CrowdN <= 0 || in.Staged || f.mercWatchOff.Load() {
+		// staged boss fight (card bossbehaviour): the row's retreat line decides, a step away would cancel the run; a boss script
+		// with MercWatchOff (Andariel): a dead merc does not end the fight (card mercchores)
+		return SafetyNone
 	}
 	st, ok := f.mercSnapshot()
 	if !ok || !merc.LeaveWithMercDown(st, in.Crowd >= t.CrowdN) {
@@ -56,10 +59,17 @@ func (f *Fighter) mercDownLeave(snap *d2.Snapshot, in SafetyInput) SafetyAction 
 	default:
 		return SafetyNone
 	}
+	// one merc trip per merc.leaveGapSec (Kolbot: a mid-fight merc trip at most every 5 s); the safety ladder asks every tick
+	now := f.now()
 	f.mercSt.mu.Lock()
-	due := f.now().Sub(f.mercSt.leaveAt) >= mercLogEvery
+	if gap := time.Duration(f.e.Tune.Merc.LeaveGapSec) * time.Second; gap > 0 && !f.mercSt.actAt.IsZero() && now.Sub(f.mercSt.actAt) < gap {
+		f.mercSt.mu.Unlock()
+		return SafetyNone
+	}
+	f.mercSt.actAt = now
+	due := now.Sub(f.mercSt.leaveAt) >= mercLogEvery
 	if due {
-		f.mercSt.leaveAt = f.now()
+		f.mercSt.leaveAt = now
 	}
 	f.mercSt.mu.Unlock()
 	if due {
@@ -125,3 +135,29 @@ func (f *Fighter) mercPotion(snap *d2.Snapshot, hs []Target) bool {
 }
 
 func castBlockedBool(in SafetyInput) bool { b, _ := in.castBlocked(); return b }
+
+// GiveMercAntidotes hands the merc up to n antidotes from the belt (card mercantidote), one verb per potion with the same gap as
+// the healing potion. It reports how many went; an input without the semantic verb gives none (logged once a minute elsewhere).
+func (f *Fighter) GiveMercAntidotes(n int) int {
+	sem, ok := input.AsSemantic(f.e.In)
+	if !ok {
+		return 0
+	}
+	gave := 0
+	for ; gave < n; gave++ {
+		snap, err := f.e.Snapshot()
+		if err != nil || snap.Player == nil {
+			break
+		}
+		col, ok := BeltOf(snap.Inventory, f.cat).ColumnFor(PotionAntidote, false)
+		if !ok {
+			break
+		}
+		if err := sem.Belt(col, true); err != nil {
+			f.log().Info(fmt.Sprintf("%santidote failed col=%d err=%v", merc.Prefix, col+1, err))
+			break
+		}
+		f.log().Info(fmt.Sprintf("%sgave antidote col=%d", merc.Prefix, col+1))
+	}
+	return gave
+}

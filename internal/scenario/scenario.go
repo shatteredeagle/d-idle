@@ -85,6 +85,9 @@ type Scenario struct {
 	// Witness names the known-bad state this row was seen RED on (a commit or an arm), so the row is known to be able to
 	// fail (review 2026-12-04 finding 9; `d2scenario witness` lists the rows without one, report-only).
 	Witness *Witness `json:"witness,omitempty"`
+	// ExpectLabel is the run label the row is meant to be able to reach (Earned, Verified from gate, Verified or Unverified
+	// for a deliberate control). `d2scenario validate` fails when the row's data cannot reach it (predict.go).
+	ExpectLabel string `json:"expect_label,omitempty"`
 }
 
 // Witness is the proof that a row can go RED: Commit is a known-bad commit (or a tag) the row was run against, Arm the id of
@@ -118,6 +121,10 @@ type Pre struct {
 	// GearTier is "<class>/T<n>": the hero wears the fixed gear tier of data/gearTiers before the start (card gearsetup, ADR 0033).
 	// With no other pre write the setup is SETUP-EQUIPPED, with any other it is CHEATED; items outside the table are refused.
 	GearTier string `json:"gear_tier,omitempty"`
+	// GateProfile declares the row as a fixed gate-state profile (owner decision 2026-12-08, docs/process/run-labels.md section 6):
+	// the gear tier PLUS level, purse, merc, quest words, waypoints and belt, all written before the start and identical every
+	// run. Needs gear_tier; any other pre field leaves the row CHEATED. The setup tag is SETUP-GATE (label "Verified from gate").
+	GateProfile string `json:"gate_profile,omitempty"`
 	// KitExtra is given into the pack after the tier's own kit (the tier clears the pack first, so items in Items or Pack
 	// would be wiped; card arenagates: the gate's six healing potions). Needs GearTier; ledgered as part of the tier.
 	KitExtra []Item `json:"kit_extra,omitempty"`
@@ -320,7 +327,9 @@ type Trigger struct {
 	TapTry bool `json:"tap_try,omitempty"`
 	// TapRetryMin makes the tapper press "Try again" (verb retry) on a chunk of its quest the board parked, once this many virtual
 	// minutes have passed since the park, at most tapRetryMax times (the player who levels the hero and tries again; 0: a park
-	// ends the tapper, as before). HTTP tapper on the virtual grid only.
+	// ends the tapper, as before). HTTP tapper on the virtual grid only. A campaign (a comma list or "*") never ends on a park:
+	// it taps Stop on the parked chunk, plays the other quests and taps that chunk again after this many minutes (0: 10
+	// virtual minutes), at most tapRetryMax times (card parkedhead).
 	TapRetryMin int `json:"tap_retry_min,omitempty"`
 	// TapChunks limits the taps to these chunks of the scenario's quest (empty: every chunk, a whole chain).
 	TapChunks []string `json:"tap_chunks,omitempty"`
@@ -611,6 +620,14 @@ func (s Scenario) Validate() error {
 		return fmt.Errorf("%s: pre.hero_profile is missing (say %s or %s; tools/provingground/migrate_hero_profile.py)", at, HeroBanked, HeroPlayed)
 	default:
 		return fmt.Errorf("%s: pre.hero_profile %q (want %s or %s)", at, s.Pre.HeroProfile, HeroPlayed, HeroBanked)
+	}
+	if s.Pre.GateProfile != "" {
+		if s.Pre.GearTier == "" {
+			return fmt.Errorf("%s: pre.gate_profile needs pre.gear_tier (the gate state is the tier plus the declared profile fields)", at)
+		}
+		if !s.Pre.gateFieldsOnly() {
+			return fmt.Errorf("%s: pre.gate_profile allows only level, gold, merc, quests, waypoints, belt, board, full_life and kit_extra besides the gear tier (any other write is CHEATED)", at)
+		}
 	}
 	if s.Pre.HeroProfile == HeroPlayed && s.rawPoints() {
 		return fmt.Errorf("%s: pre.hero_profile played with raw pre.stats of the level or the points (the stats declare the points; use banked or drop them)", at)

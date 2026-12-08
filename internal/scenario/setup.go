@@ -356,7 +356,15 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	writeNeeds := needsWrites(s.Needs)
 	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
+	// a declared gate profile (Pre.GateProfile, validated to hold only the gate-state fields) allows the level, purse, merc, quest,
+	// waypoint and belt writes on top of the tier; the seeds still have to be the tier's own and nothing may need a write after
+	// the start. Anything else falls through to CHEATED as before.
+	gate := gearLabel != "" && p.GateProfile != "" && p.gateFieldsOnly() && !writeNeeds && len(su.Seeds) <= gearN && len(su.Unsupported) == 0 &&
+		!tags["hand-skill"] && !tags["summon"] && !tags["worn"] && !tags["vault-records"] && !tags["ether"] && !tags["position"] &&
+		!tags["given-item"] && !tags["stat-write"] && !tags["difficulty"] && !su.Field && su.Ether == 0 && su.LifePct == 0
 	switch {
+	case gate:
+		su.Tags = append(su.Tags, SetupGate, GearTierTagPrefix+gearLabel, GateProfileTagPrefix+p.GateProfile)
 	case gearLabel != "" && !cheated && !otherWrites:
 		su.Tags = append(su.Tags, SetupEquipped, GearTierTagPrefix+gearLabel)
 	case gearLabel != "":

@@ -84,7 +84,7 @@ await page.reload(false);
 
 // the Ether pick and its press go to the ordinary route
 await find('pay-ether').click();
-ok(bt(find('reveal-bar-go')) === 'Identify 2 with 2 Ether' && has('2 skipped') && has('the vault holds no affixes'), 'ether words and the skipped line: ' + bt(find('reveal-bar-go')));
+ok(bt(find('reveal-bar-go')) === 'Identify 2 with 2 Vault points' && has('2 skipped') && has('the vault holds no affixes'), 'ether words and the skipped line: ' + bt(find('reveal-bar-go')));
 reply = { ok: true, done: ['v1', 'v2'] };
 await find('reveal-bar-go').click();
 ok(posts[0] === '/api/vault/reveal {"ids":["v1","v2"],"ether":true}', 'ether post ' + posts[0]);

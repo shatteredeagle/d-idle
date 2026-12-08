@@ -85,9 +85,17 @@ type QuestState struct {
 // guards compare against, already clamped to what the hero can carry, and the line the plan cannot close.
 type KitPlan struct {
 	Healing, Mana, Portals int
-	GoldCarry              int    // the purse the excursion wants when the stash has it (profile gold_carry; the boss profiles)
-	Short                  string // "" = the plan closes every min with the gold owned; else "short of gold: needs N more for healing"
-	Hand                   string // the hand-over of a short-gold plan ("needs N more gold for X: sell, then recovery"); "" when the plan is not short of gold
+	// HealingSlack is the healing potions the road guards forgive below Healing: 1 when the plan's floor was clamped to
+	// the carry limit (a hero that leaves town with exactly the floor drank one in the first fight and the road closed
+	// again, a restock loop: V lab 2026-12-06, Paladin clvl 19-20, 509 potions, 6 < 6). The boss gate stays strict.
+	HealingSlack int
+	// Relax is the healing potions the road guards forgive on top of HealingSlack after the road stayed closed on healing
+	// alone for route.kitRelaxMin game minutes (the self-heal, card potionloop2): a floor the shop and the farm cannot hold
+	// must not loop the hero between town and the field. Set by the bot; the boss gate stays strict.
+	Relax     int
+	GoldCarry int    // the purse the excursion wants when the stash has it (profile gold_carry; the boss profiles)
+	Short     string // "" = the plan closes every min with the gold owned; else "short of gold: needs N more for healing"
+	Hand      string // the hand-over of a short-gold plan ("needs N more gold for X: sell, then recovery"); "" when the plan is not short of gold
 }
 
 // EarlyBlock is why an area of the early road is closed now.
@@ -97,15 +105,18 @@ type EarlyBlock struct {
 }
 
 type World struct {
-	Act            int
-	Difficulty     string
-	Area           Area
-	InTown         bool
-	Dead           bool
-	Level          int
-	Gold           int
-	Potions        int // usable healing potions in belt and pack
-	HasTP          bool
+	Act        int
+	Difficulty string
+	Area       Area
+	InTown     bool
+	Dead       bool
+	Level      int
+	Gold       int
+	Potions    int // usable healing potions in belt and pack
+	HasTP      bool
+	// BeltTrigger (knob town.beltTrigger, treatment): the road and tower kit is the prior art's trigger, not counts: it
+	// lacks only a healing potion once the hero could buy one (env.BeltTriggerReady), and the portal source itself.
+	BeltTrigger    bool
 	KitPlan        *KitPlan              // the town planner's view of the guard kit (knob town.plan >= 2); nil = the constants below
 	ManaPotions    int                   // mana potions in belt and pack
 	MaxMana        int                   // the hero's max mana, for ManaKitBarPct

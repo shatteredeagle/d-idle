@@ -14,13 +14,27 @@ type QuestsTuning struct {
 	AutoGapMin   int // minutes between two auto-started chunks
 	AutoDayCap   int // auto-started chunks per 24 hours
 
+	// The park release (internal/questboard/release.go, card parkrelease): a parked chunk stops holding the board after
+	// ParkReleaseMin minutes (0: it holds the board until the player acts) and the board retries it at most
+	// ParkReleaseRetries times on a doubling wait, then after the hero changed (a level, the gear, the gold).
+	ParkReleaseMin     int
+	ParkReleaseRetries int
+
 	// LegacyWall: levels under a quest's legacy level floor at which a chunk judged by that floor alone reads too hard and is not
 	// offered; 0 = warn only (ADR 0011, "warn, never wall"). Default 2: a hero more than two levels under the floor waits.
 	LegacyWall int
+
+	// GateOverWall 1 (default): an act boss quest whose act gate row is met (the merc-less level without a living merc) reads
+	// risky instead of too hard when the margin model walls it, so a missing or dead merc never blocks the boss by itself.
+	GateOverWall int
+
+	// TalkVerb 1 (default): the NPC quest talk (hand-in, reward, Charsi's imbue, Larzuk's sockets) goes through the fork's
+	// quest verbs when the connected d2d lists input.quest-talk, with the click dialogue as the fallback; 0: clicks only.
+	TalkVerb int
 }
 
 func DefaultQuestsTuning() QuestsTuning {
-	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, LegacyWall: 2}
+	return QuestsTuning{Board: 1, AutoDelaySec: 20, AwayMin: 10, AutoHoldMin: 15, AutoGapMin: 30, AutoDayCap: 6, ParkReleaseMin: 10, ParkReleaseRetries: 3, LegacyWall: 2, GateOverWall: 1, TalkVerb: 1}
 }
 
 func questsKnobs() []Knob {
@@ -39,7 +53,15 @@ func questsKnobs() []Knob {
 			Desc: "At least this long between two auto-started chunks (a bug can then not chain starts)."},
 		{Key: "quests.autoDayCap", Label: "Auto-starts per day", Unit: "count", Default: 6, Min: 0, Max: 100, NoHandicap: true,
 			Desc: "At most this many auto-started chunks in 24 hours; 0 turns auto-start off."},
+		{Key: "quests.parkReleaseMin", Label: "Release a parked quest after", Unit: "min", Default: 10, Min: 0, Max: 240, NoHandicap: true,
+			Desc: "Minutes a parked chunk (the bot gave up on it) holds the board before the board lets go of it and the other ready quests can start under their own readiness and gates; the released chunk is tried again later by itself (see quests.parkReleaseRetries). Owner decision 2026-12-06: a Tools of the Trade park held Andariel, the Cain scroll and the Countess for 1.7 h. A player-paused bot releases and retries nothing; the player's Stop is never undone by the board. 0: a park holds the board until the player taps Try again or Stop."},
+		{Key: "quests.parkReleaseRetries", Label: "Retries of a released quest", Unit: "count", Default: 3, Min: 0, Max: 20, NoHandicap: true,
+			Desc: "Times the board starts a released chunk again by itself, the wait doubling each time (quests.parkReleaseMin, then twice that, ...), and only while no other quest wants the board; after that it waits for the hero to gain a level, change the worn gear or the gold by a fifth."},
 		{Key: "quests.legacyWall", Label: "Level wall for floor-only quests", Unit: "levels", Default: 2, Min: 0, Max: 10, NoHandicap: true,
 			Desc: "A chunk judged only by the old level guide (no boss margin) reads too hard, and is not startable, when the hero is more than this many levels under its floor: the board said risky for a clvl 4 Paladin and the Cain scroll walk through the Underground Passage killed it (Questy bed 2026-11-25, floor 9). 0: warn only, as ADR 0011 had it (the owner's Start anyway still starts it)."},
+		{Key: "quests.gateOverWall", Label: "Act gate over the margin wall", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1 (default): an act boss quest whose act gate row (internal/plandata/actgates.json: level, potions, body armour, resist; the merc-less level while no merc lives) is met reads risky, not too hard, when the survival margin walls it, so the player's Start (and a scenario tap) can start it; the margin stays as a 'hard fight' reason. A missing or dead merc lowers the odds but never blocks the boss by itself (owner direction 2026-12-06, Kolbot and SoloLeveling practice, card mercchores). Auto-start still takes safe words only. 0: the margin wall stands."},
+		{Key: "quests.talkVerb", Label: "Quest talk by verb", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1 (default): the NPC quest talk (the hand-in, a reward, Charsi's imbue, Larzuk's sockets) uses the d2d quest verbs (quest talk, hear, close, service) when the connected d2d lists input.quest-talk: no pointer, the same client messages. A verb that fails for any reason but a game rule (an older build, a joined game, a talk that never opened) falls back to the click dialogue; a rule refusal (no such topic, the service does not take the item) fails the step with its reason. Owner decision 2026-12-07 (docs/design/quest-verbs-and-ui-text-2026-12-07.md). 0: the click dialogue only. The game.exe backend has no verbs and always clicks."},
 	}
 }

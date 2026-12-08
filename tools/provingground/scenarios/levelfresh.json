@@ -1,0 +1,821 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "level.fresh-clvl18",
+   "title": "Fresh hero levels to clvl 18 through the campaign leveler, zero setup writes; the run ends itself at clvl 18 (leveler.farmSchedule off against on)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     1900,
+     1901,
+     1902,
+     1903,
+     1904,
+     1905
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 2400,
+    "wall_min": 600,
+    "stop_on": "level_at_least"
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d, town start, default knobs. Not CHEATED if no_writes holds. The farm schedule arm is the env knob D2SCEN_KNOBS=leveler.farmSchedule=0 or 1 (tools/provingground/levelfresh.sh).",
+   "notes": "Card levelfresh, measurement for card farmsched (TASK-2230, data/seeds/heldout.d/farmsched.json: seeds 1900 to 1907 registered before any run; this row uses 1900 to 1905). The run ends itself on the first minute line that reads clvl 18 (budget.stop_on level_at_least); result.leveling has min_to_target (game minutes of the lockstep clock), ticks_to_target, deaths and the first minute of every clvl. A run that hits the 2400 virtual minute cap is RED and censored (reached false): count it as 'not reached by 2400', never as a time. The default Paladin has an active level plan v3, so the schedule never changes it: its on and off arms are an A/A pair for the noise. Deaths is the bot's own deaths counter on the minute line.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "level_at_least",
+     "min": 18,
+     "why": "the measured event: clvl 18 reached by play (the run stops on the minute line that reads it)"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-a",
+   "expect_label": "Unverified",
+   "title": "Fresh default Paladin plays the campaign to Andariel (default build, default equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2600,
+     2601,
+     2602,
+     2603,
+     2604,
+     2605
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order. Fix 2026-12-06 (card potionloop2): the rows set resource.pointsDecisions but not resource.gearDecisions, so the bot never equipped (gear.decisions = player, no D2BOT_RUN in a scenario run): jobs 20261206-152559-270820-b52af1 and 20261206-152619-270d5d-21b61f stood at clvl 19-20 in the starter weapon and shield (no torso, no belt, defence 5), the act gate read 'gate_torso: have no body armour on', the board's margin read too_hard and no tap could start Andariel; arm B's leveler.gearScore had no effect. Both rows now set resource.gearDecisions 1 ('default equip' is the bot's equip path).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2600,
+     2601,
+     2602,
+     2603,
+     2604,
+     2605
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card slgear (owner request 2026-12-06). Arm A = default Paladin table and default equip; arm B = trigger.build sololeveling_paladin_start plus knob leveler.gearScore 1. Seeds 2600 to 2605 registered in data/seeds/heldout.d/slgear.json before any run. Per-run record: game minutes to clvl 10/14/18 (minute lines of the bot log, tools/provingground/levelfresh.sh report), deaths, chickens, worn items at the end, boss_killed or the reason not (d2why), writes after start. Not an official row (no certification guards). Fix 2026-12-06: tap_quest was act1_done, which is locked until Sisters to the Slaughter, so the first live runs (jobs 20261206-102552-2c3f61-245a7f and 20261206-111536-709c0-f6946b) farmed at clvl 20 and never started Blood Raven or Andariel; the tapper now taps the Act 1 quests in board order. Fix 2026-12-06 (card potionloop2): the rows set resource.pointsDecisions but not resource.gearDecisions, so the bot never equipped (gear.decisions = player, no D2BOT_RUN in a scenario run): jobs 20261206-152559-270820-b52af1 and 20261206-152619-270d5d-21b61f stood at clvl 19-20 in the starter weapon and shield (no torso, no belt, defence 5), the act gate read 'gate_torso: have no body armour on', the board's margin read too_hard and no tap could start Andariel; arm B's leveler.gearScore had no effect. Both rows now set resource.gearDecisions 1 ('default equip' is the bot's equip path).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-chicken",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes (prior-art potion and chicken lines)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2820,
+     2821,
+     2822,
+     2823,
+     2824,
+     2825
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "combat.chickenPct": 10,
+     "combat.drinkLifePct": 75,
+     "combat.drinkManaPct": 55
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card chickenprior (synthesis item 3, user go 2026-12-08): arm of level.fresh-andariel-b with identical setup and build, differing only in trigger.knobs combat.chickenPct 10, combat.drinkLifePct 75, combat.drinkManaPct 55 (SoloLeveling/SoloPlay softcore lines, docs/research/gates-synthesis-2026-12-08.md C01/C04/C05/C10/C11; drink lines sit above the chicken line so a potion comes first). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/chickenprior.json before any run. Proof metric: deaths and game minutes to Andariel against the paired -b arm; the risk is fewer escapes. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-a",
+   "expect_label": "Unverified",
+   "title": "Fresh default Sorceress plays the campaign to Andariel (default build, default equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2710,
+     2711,
+     2712,
+     2713
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-b) = trigger.build sololeveling_sorceress_leveling plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2710,
+     2711,
+     2712,
+     2713
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-b) = trigger.build sololeveling_sorceress_leveling plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-chicken",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (prior-art potion and chicken lines)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2826,
+     2827,
+     2828,
+     2829,
+     2830,
+     2831
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "combat.chickenPct": 10,
+     "combat.drinkLifePct": 75,
+     "combat.drinkManaPct": 55
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card chickenprior (synthesis item 3, user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs combat.chickenPct 10, combat.drinkLifePct 75, combat.drinkManaPct 55 (SoloLeveling/SoloPlay softcore lines, docs/research/gates-synthesis-2026-12-08.md C01/C04/C05/C10/C11; drink lines sit above the chicken line so a potion comes first). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/chickenprior.json before any run. Proof metric: deaths and game minutes to Andariel against the paired -b arm; the risk is fewer escapes. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-c",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the vitality-first variant of the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2730,
+     2731,
+     2732,
+     2733,
+     2734,
+     2735,
+     2736,
+     2737
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sorceress_leveling_vitfirst"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card sorcfaith (sorc-c = sorc-b on the OUR vitfirst variant, sorc-b is back on the faithful SoloLeveling table). Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-c) = trigger.build sorceress_leveling_vitfirst (OUR vitality-first variant; the faithful SoloLeveling table runs in sorc-b) plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-act2",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays on after Andariel into Act 2, zero setup writes; the run ends at the cap, not at the kill",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2800
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,radament",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 6000,
+    "wall_min": 600
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card act2earned (2026-12-07). Same build and knobs as level.fresh-andariel-b (the build that kills most reliably), but no budget.stop_on: the run does not end at the Andariel kill, it plays on and ends at the 6000 game minute cap (RED and censored by design; the result is read from the bot log, docs/probes/act2-earned-2026-12-07.md). The tapper also taps radament once Act 2 is reached. Seed 2800 registered in data/seeds/heldout.d/act2earned.json before the run. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-nofloor",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip with the road and Forgotten Tower level and life floors off plays the campaign to Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2740,
+     2741,
+     2742,
+     2743,
+     2744,
+     2745
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "route.roadFloorsOff": 1,
+     "route.towerMinLevel": 1,
+     "route.towerMinLevelMerc": 1,
+     "route.towerMinLife": 0,
+     "route.towerMinLevelNoLife": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gatefloors (user go 2026-12-08, gates synthesis items 1 and 5): TREATMENT arm of level.fresh-andariel-b. Same setup, build, taps and knobs, plus route.roadFloorsOff 1 (no level or max life floor on the underground_passage and Act 2 roads of admission.json) and the Forgotten Tower floors lifted (route.towerMinLevel 1, route.towerMinLevelMerc 1, route.towerMinLife 0, route.towerMinLevelNoLife 1; the tower kit stays). Neither SoloLeveling nor Kolbot-SoloPlay has these floors; ours caused the 1412-refusal stall of sorc-b 2722. The defaults are unchanged: only this row turns the floors off. Seeds 2740 to 2745 registered in data/seeds/heldout.d/earned15.json before any run. Compare against the control row on deaths, road refusals, game minutes to clvl 17 and to the kill. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-nofloor",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table with the road and Forgotten Tower level and life floors off plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2746,
+     2747,
+     2748,
+     2749,
+     2750,
+     2751
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "route.roadFloorsOff": 1,
+     "route.towerMinLevel": 1,
+     "route.towerMinLevelMerc": 1,
+     "route.towerMinLife": 0,
+     "route.towerMinLevelNoLife": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gatefloors (user go 2026-12-08, gates synthesis items 1 and 5): TREATMENT arm of level.fresh-andariel-sorc-b. Same setup, build, taps and knobs, plus route.roadFloorsOff 1 (no level or max life floor on the underground_passage and Act 2 roads of admission.json) and the Forgotten Tower floors lifted (route.towerMinLevel 1, route.towerMinLevelMerc 1, route.towerMinLife 0, route.towerMinLevelNoLife 1; the tower kit stays). Neither SoloLeveling nor Kolbot-SoloPlay has these floors; ours caused the 1412-refusal stall of sorc-b 2722. The defaults are unchanged: only this row turns the floors off. Seeds 2746 to 2751 registered in data/seeds/heldout.d/earned15.json before any run. Compare against the control row on deaths, road refusals, game minutes to clvl 17 and to the kill. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-potion",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes (treatment: belt-empty trip trigger instead of potion-count gates)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2780,
+     2781,
+     2782,
+     2783,
+     2784,
+     2785
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "town.beltTrigger": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card potiontrig (gates synthesis item 4, user go 2026-12-08). TREATMENT row paired with level.fresh-andariel-b: same setup and build, plus knob town.beltTrigger 1 (the prior art's trigger replaces the potion-count gates: A16, A21, A22 and the town count trips; clvl 3, gold above 500, a tome). Fresh seeds 2780 to 2785 registered in data/seeds/heldout.d/earned15.json before any run. Judge: boss_killed, deaths, chickens, town/field loops (the 114 to 122 loop signature), writes after start 0. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-potion",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (treatment: belt-empty trip trigger instead of potion-count gates)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2786,
+     2787,
+     2788,
+     2789,
+     2790,
+     2791
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "town.beltTrigger": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card potiontrig (gates synthesis item 4, user go 2026-12-08). TREATMENT row paired with level.fresh-andariel-sorc-b: same setup and build, plus knob town.beltTrigger 1 (the prior art's trigger replaces the potion-count gates: A16, A21, A22 and the town count trips; clvl 3, gold above 500, a tome). Fresh seeds 2786 to 2791 registered in data/seeds/heldout.d/earned15.json before any run. Judge: boss_killed, deaths, chickens, town/field loops (the 114 to 122 loop signature), writes after start 0. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  }
+ ]
+}

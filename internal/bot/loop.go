@@ -10,6 +10,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
@@ -49,15 +50,9 @@ func (r *Runner) Run(ctx context.Context) error {
 	}
 }
 
-// pause sleeps d in slices so a cancelled ctx or a control change is noticed quickly.
-func (r *Runner) pause(ctx context.Context, d time.Duration) {
-	const slice = 100 * time.Millisecond
-	for d > 0 && ctx.Err() == nil {
-		s := min(d, slice)
-		r.e.Clock.Sleep(s)
-		d -= s
-	}
-}
+// pause sleeps d in slices so a cancelled ctx or a control change is noticed quickly; in the field it is watched
+// (fieldpause.go, bot.fieldPauseWatch).
+func (r *Runner) pause(ctx context.Context, d time.Duration) { r.waitIn(ctx, d, false) }
 
 // step runs one decision and at most one action. It reports whether an action ran (false: the caller sleeps a tick).
 func (r *Runner) step(ctx context.Context) bool {
@@ -86,6 +81,7 @@ func (r *Runner) step(ctx context.Context) bool {
 	if snap == nil {
 		return r.notInGame(ctx, c)
 	}
+	r.noteMode(snap)
 	r.invTick(snap, c)
 	p := snap.Player
 	r.obMu.Lock()
@@ -98,7 +94,13 @@ func (r *Runner) step(ctx context.Context) bool {
 	if isDead(p) {
 		return r.deathWait(c)
 	}
-	if r.campaignStall(ctx, snap, c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load()) {
+	active := c.goal != nil && !c.paused && !r.parkedBoard.Load() && !r.noProfile.Load()
+	r.townStall(snap, active)
+	r.townLoop(snap, active)
+	if r.fieldStall(ctx, snap, active, c) {
+		return true
+	}
+	if r.campaignStall(ctx, snap, active) {
 		return true
 	}
 	if r.droughtCheck(ctx, snap, c) {
@@ -306,7 +308,7 @@ func (r *Runner) pausedFight(ctx context.Context, snap *d2.Snapshot) {
 		r.carryOut(ctx, a)
 		return
 	}
-	fctx, cancel := gclock.WithTimeout(ctx, 15*time.Second)
+	fctx, cancel := gclock.ClockTimeout(ctx, r.e.Clock, 15*time.Second) // a fight slice: game time (card gameclock)
 	defer cancel()
 	if _, err := r.d.Fighter.Clear(fctx, ClearOpts{Radius: r.e.Tune.Bot.ClearRadius}); err != nil && fctx.Err() == nil {
 		r.e.Log.Warn("paused: fight failed", "err", err)
@@ -562,6 +564,9 @@ func (r *Runner) fail(ctx context.Context, c control, what string, err error) {
 	// refused steps ("area banned", "no eligible reachable leveling area") for about 100 s of game time, life fell from
 	// 99 to 18 percent with four healing potions in the belt and the first drink came when an action ran again.
 	r.hazard(ctx, r.latest())
+	if r.failFight(ctx, c, r.latest()) && r.hostileNear(r.latest(), r.e.Tune.Bot.ClearRadius) > 0 {
+		return // the sweep left hostiles near (unreachable or a fresh pack): the next step decides, no blind wait among them
+	}
 	r.pause(ctx, r.failWait(causeOf(err), l.failures))
 }
 
@@ -1039,6 +1044,7 @@ func (r *Runner) fullChores(reason string) ChorePlan {
 	p := ChorePlan{Reason: reason, Heal: true, Potions: true, Repair: true, Identify: true, Sell: true, Stash: true, GoldFloor: r.e.Tune.Bot.GoldFloor,
 		Antidotes: r.antidotesWanted()}
 	p.KitHealing, p.KitMana = r.routeKit()
+	r.fillPackBuffer(&p, r.latest())
 	p.BossPurse = r.bossPurse()
 	return p
 }
@@ -1050,6 +1056,9 @@ func (r *Runner) fullChores(reason string) ChorePlan {
 func (r *Runner) withRouteKit(p ChorePlan) ChorePlan {
 	if p.Potions && p.KitHealing == 0 {
 		p.KitHealing, p.KitMana = r.routeKit()
+	}
+	if p.Potions && p.BufHealing+p.BufMana == 0 {
+		r.fillPackBuffer(&p, r.latest())
 	}
 	if p.Potions && p.Antidotes == 0 { // the potion and heal trips of the resource policy bought none; the Andariel gate checks the stock
 		p.Antidotes = r.antidotesWanted()
@@ -1095,6 +1104,26 @@ func (r *Runner) antidotesWanted() int {
 	}
 	if s.Player.Difficulty != d2.Normal || s.Player.Level < r.andarielKitFrom(s.Player.Class)-2 || r.killedBoss(task.BossAndy) {
 		return 0
+	}
+	return r.antidoteStock()
+}
+
+// antidoteStock is the antidotes a Normal hero carries to Andariel, whatever its level (antidotesWanted adds the level rule).
+func (r *Runner) antidoteStock() int {
+	s := r.latest()
+	if s == nil || s.Player == nil {
+		return 0
+	}
+	// the encounter row of the boss carries the community count (card bosscure); no enabled row keeps the old two
+	h := boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class)}
+	if r.e.Tune.Boss.MercShare != 0 {
+		// card mercantidote: with a living merc the row's merc share is bought on top (Koolo: 4 for the hero, 8 with a merc)
+		if stock, _, ok := boss.StockFor(boss.NameAndariel, h, mercUp()); ok {
+			return stock
+		}
+	}
+	if _, carry, ok := boss.CureFor(boss.NameAndariel, h); ok && carry > 0 {
+		return carry
 	}
 	return 2
 }

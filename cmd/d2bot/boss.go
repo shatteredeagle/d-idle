@@ -144,6 +144,11 @@ func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 	}
 	v.Melee = g.f.MeleeClass(p)
 	v.Class = g.f.ProfileClass(p)
+	if g.f != nil && g.f.MercState != nil {
+		if st, err := g.f.MercState(); err == nil && st.Known && st.Alive {
+			v.MercAlive = true
+		}
+	}
 	v.HasTP = combat.PortalSource(s, g.cat, g.stats()) != nil
 	hostile := map[uint32]bool{}
 	for _, t := range combat.Hostiles(s, combat.HostileCtx{Cat: g.cat, Diff: p.Difficulty, ClassLvl: p.Level}) {
@@ -209,6 +214,15 @@ func (g *bossGame) Presets(ctx context.Context) ([]boss.Preset, error) {
 	return out, nil
 }
 
+// clock is the env's clock for gclock.ClockTimeout (the lockstep lab clock steps game time; nil and wall clocks fall back
+// to the scaled wall deadline).
+func (g *bossGame) clock() any {
+	if g.e == nil {
+		return nil
+	}
+	return g.e.Clock
+}
+
 // ---- Actions ----
 
 type bossActs struct{ g *bossGame }
@@ -226,7 +240,7 @@ func (a bossActs) GoTo(ctx context.Context, p boss.Pt) error {
 // Explore reveals the level for at most budget and stops as soon as stop() is true. Nothing left to explore and the
 // budget running out are both a normal end.
 func (a bossActs) Explore(ctx context.Context, budget time.Duration, stop func() bool) error {
-	ectx, cancel := gclock.WithTimeout(ctx, budget)
+	ectx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), budget)
 	defer cancel()
 	err := a.g.nv.Explore(ectx, stop)
 	if errors.Is(err, nav.ErrExplored) || ctx.Err() == nil && errors.Is(err, context.DeadlineExceeded) {
@@ -235,9 +249,11 @@ func (a bossActs) Explore(ctx context.Context, budget time.Duration, stop func()
 	return err
 }
 
-// Attack is Fighter.Kill for one slice. Combat's escapes become the package's errors; the slice ending is not one.
+// Attack is Fighter.Kill for one slice. Combat's escapes become the package's errors; the slice ending is not one. The slice is
+// game time (gclock.ClockTimeout): the runner reads its retreat, drink and hazard lines between slices, so a wall slice under
+// the lockstep lab clock spaced those checks about ten game seconds apart (card gameclock).
 func (a bossActs) Attack(ctx context.Context, id uint32, slice time.Duration) error {
-	sctx, cancel := gclock.WithTimeout(ctx, slice)
+	sctx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), slice)
 	defer cancel()
 	// V live (i2, Combi, 2026-10-29): pinned in the escort crowd, combat's kite and missile dodge moved nowhere for 10 minutes
 	// and never cast (Countess stayed at 75%); with both off she died in 10 s. See unpinned.
@@ -270,12 +286,14 @@ func mapKillErr(parent, slice context.Context, err error) error {
 		return fmt.Errorf("%w: %v", boss.ErrChicken, err)
 	case errors.Is(err, combat.ErrDead):
 		return fmt.Errorf("%w: %v", boss.ErrDead, err)
+	case errors.Is(err, combat.ErrStagedYield):
+		return nil // the row's retreat line: the runner reads it now (boss.RetreatYielder)
 	case parent.Err() != nil:
 		return parent.Err()
 	case slice.Err() != nil && (errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)):
 		return nil // the slice ran out: the script polls and attacks again
 	}
-	// A fight that failed for its own reason is an error even when the slice ended meanwhile: the slice is wall time, and a
+	// A fight that failed for its own reason is an error even when the slice ended meanwhile: the slice was wall time, and a
 	// lockstep run that fails each approach in almost no game time never counted a failed attack (V lab night 2026-11-28,
 	// drill.act2.summoner.stepexec: 251 failed approaches, fail counter 0, ended by the runner watchdog).
 	return err
@@ -283,7 +301,7 @@ func mapKillErr(parent, slice context.Context, err error) error {
 
 func (a bossActs) ClearAround(ctx context.Context, p boss.Pt, radius int, budget time.Duration) error {
 	origin := input.Point{X: p.X, Y: p.Y}
-	sctx, cancel := gclock.WithTimeout(ctx, budget)
+	sctx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), budget)
 	defer cancel()
 	_, err := a.g.f.Clear(sctx, combat.ClearOpts{Radius: radius, Origin: &origin, Timeout: budget})
 	return mapKillErr(ctx, sctx, err)
@@ -355,6 +373,29 @@ func (a bossActs) BossSurvival(chickenPct int) func() {
 		}
 	}
 }
+
+// YieldBelow implements boss.RetreatYielder: the fighter ends a staged slice as soon as the row's retreat line is crossed.
+func (a bossActs) YieldBelow(line func(lifePct int, crowd func(radius int) int) bool) func() {
+	if a.g.f == nil {
+		return func() {}
+	}
+	a.g.f.SetStagedYield(line)
+	return func() { a.g.f.SetStagedYield(nil) }
+}
+
+// MercWatch implements boss.MercWatcher: a script with MercWatchOff (Andariel) switches the fighter's merc-down leave rule off
+// for its run (card mercchores).
+func (a bossActs) MercWatch(on bool) func() {
+	if a.g.f == nil {
+		return func() {}
+	}
+	a.g.f.SetMercWatch(on)
+	if !on {
+		a.g.e.Log.Info("merc: watch off for the boss fight (a dead merc does not end it)")
+	}
+	return func() { a.g.f.SetMercWatch(true) }
+}
+
 func (a bossActs) Chicken(ctx context.Context) error {
 	return a.g.f.Act(ctx, combat.Chicken)
 }
@@ -383,7 +424,7 @@ func newBossRunner(g *bossGame) *actRunner {
 		acts = stagedActs{bossActs{g}, k}
 	}
 	return &actRunner{FarmRunner: boss.FarmRunner{Act45Runner: boss.Act45Runner{
-		Runner: boss.Runner{W: g, A: acts, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, RetreatForce: g.e != nil && g.e.Tune.Boss.Retreat != 0, Behaviour: g.e != nil && g.e.Tune.Boss.Behaviour != 0, Rings: g.e != nil && g.e.Tune.Boss.Behaviour != 0 && g.e.Tune.Boss.HoldRings != 0, MaxRetreats: brMaxRetreats(g.e), DrinkPct: bossDrinkPct(g.e), PreAntidotes: bossPreAntidotes(g.e), Hooks: boss.Hooks{
+		Runner: boss.Runner{W: g, A: acts, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, RetreatForce: g.e != nil && g.e.Tune.Boss.Retreat != 0, Behaviour: g.e != nil && g.e.Tune.Boss.Behaviour != 0, Rings: g.e != nil && g.e.Tune.Boss.Behaviour != 0 && g.e.Tune.Boss.HoldRings != 0, PullHold: g.e != nil && g.e.Tune.Boss.Behaviour != 0 && g.e.Tune.Boss.PullHold != 0, Restock: g.e != nil && g.e.Tune.Boss.RestockVisit != 0, MercShare: g.e != nil && g.e.Tune.Boss.MercShare != 0, MaxRetreats: brMaxRetreats(g.e), DrinkPct: bossDrinkPct(g.e), PreAntidotes: bossPreAntidotes(g.e), Hooks: boss.Hooks{
 			BeforeAttack: func(ctx context.Context, _ boss.View, _ boss.Mon) error { return g.f.Buff(ctx) },
 		}}},
 		Ops: objectAdapter{e: g.e, nv: g.nv},

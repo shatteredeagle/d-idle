@@ -21,9 +21,6 @@ import (
 // a locked build wants next, and the loop that asks the desk to spend one point at a time. The desk does the spending
 // by the same verbs and the same legality checks as the Points page.
 
-// previewLevels is how many levels of a build the picker shows (the normal30 tables end at 30).
-const previewLevels = 30
-
 type allocWire struct {
 	db    *data.DB
 	caps  *agency.Caps
@@ -62,7 +59,7 @@ func (w *allocWire) tier(name string) (tier, why string, attack bool) {
 	return c.Tier, c.Note, c.Role == agency.RoleAttack || c.Role == agency.RoleSummon
 }
 
-// builds lists every build file with its class, preview and what it needs. A build is experimental when any skill of its
+// builds lists every build file with its class, preview (every row of the table, quest-point rows tagged) and what it needs. A build is experimental when any skill of its
 // first levels has an ATTACK or summon skill with no engine support (unsupported). Every other skill that is not supported (utility,
 // movement, merely unproven) is listed in Needs as a warning but does not make the build experimental: nearly every build
 // would be (the tier is computed from capabilities.json, docs/agency.md).
@@ -80,11 +77,13 @@ func (w *allocWire) builds() []points.BuildInfo {
 				bi.Note = cb.Name + ": " + cb.Identity
 			}
 		}
+		if b.Unproven {
+			// An unmeasured table is experimental whatever its skills' tiers say (data key "unproven").
+			bi.Tier = points.BuildExperimental
+			bi.Note = strings.TrimSpace("Experimental, not measured in a real run. " + bi.Note)
+		}
 		seen := map[string]bool{}
 		for _, r := range b.Rows {
-			if r.Clvl > previewLevels {
-				break
-			}
 			pr := points.PreviewRow{Clvl: r.Clvl}
 			for a, n := range r.Attr {
 				if n > 0 {
@@ -96,7 +95,7 @@ func (w *allocWire) builds() []points.BuildInfo {
 			}
 			for _, s := range r.Skills {
 				t, why, atk := w.tier(s.Skill)
-				pr.Skills = append(pr.Skills, points.PreviewSkill{Skill: s.Skill, Points: s.Points, Tier: t})
+				pr.Skills = append(pr.Skills, points.PreviewSkill{Skill: s.Skill, Points: s.Points, Tier: t, Quest: s.Quest})
 				if t != "" && t != agency.Supported && !seen[s.Skill] {
 					seen[s.Skill] = true
 					bi.Needs = append(bi.Needs, points.Need{Skill: s.Skill, Tier: t, Reason: why})

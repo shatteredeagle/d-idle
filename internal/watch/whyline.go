@@ -36,6 +36,7 @@ type whyCode struct {
 }
 
 type whyTable struct {
+	Feed    map[string]whyCode `json:"feed"` // one-off feed lines (not reasons): reward_paid
 	Neutral string             `json:"neutral"`
 	Codes   map[string]whyCode `json:"codes"`
 }
@@ -209,4 +210,23 @@ func (w *Whyline) Handler() http.Handler {
 		}
 		writeJSON(rw, 200, w.View())
 	})
+}
+
+// RewardPaidLine is the feed sentence for a quest reward the town paid in passing (owner decision 2026-12-07): the NPC
+// and the quest come from the data, the wording from whyline.json "feed". Empty when the table lacks the row.
+func RewardPaidLine(npc, quest string) string {
+	var t whyTable
+	if json.Unmarshal(whylineJSON, &t) != nil {
+		return ""
+	}
+	c, ok := t.Feed["reward_paid"]
+	if !ok || len(c.Say) == 0 {
+		return ""
+	}
+	if strings.TrimSpace(npc) == "" {
+		npc = "The quest giver"
+	}
+	w := &Whyline{tab: whyTable{Codes: map[string]whyCode{"reward_paid": c}}}
+	text, _ := w.render("reward_paid", map[string]string{"npc": npc, "quest": questTitle(quest)}, 0)
+	return text
 }

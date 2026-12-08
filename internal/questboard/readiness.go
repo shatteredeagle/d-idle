@@ -21,6 +21,7 @@ const (
 	ReasonOffenceUnread = "offence_unread" // the hero's kill speed is not read, the margin is discounted
 	ReasonLegacyOnly    = "legacy_only"    // no margin data for this boss or zone: the old floor stands, warn never wall
 	ReasonNoData        = "no_data"        // neither a margin nor a floor: unknown
+	ReasonGateMet       = "gate_met"       // the act gate row is met (merc-less level without a living merc): a margin wall reads risky
 )
 
 // Thresholds is data/questboard/readiness.json.
@@ -281,6 +282,34 @@ func (r Readiness) WithShort(add []Reason) Readiness {
 	}
 	r.Unknown = false
 	r.Reasons = append(append([]Reason(nil), r.Reasons...), add...)
+	r.Sentence = sentence(r, AssessInput{}, nil)
+	return r
+}
+
+// OverWall reads a too-hard word as risky because a gate calibrated for this fight is met (the act gate rows of
+// internal/plandata/actgates.json, owner direction 2026-12-06: Kolbot and SoloLeveling never hold Andariel back on the merc
+// or the margin). The margin wall stays as a warning ("face a hard fight against X"), the other reasons stay, add is
+// appended. Any other word, or an unknown one, is returned unchanged.
+func (r Readiness) OverWall(add Reason) Readiness {
+	if r.Word != ReadyTooHard || r.Unknown {
+		return r
+	}
+	r.Word = ReadyRisky
+	out := make([]Reason, 0, len(r.Reasons)+1)
+	for _, rs := range r.Reasons {
+		if rs.Code == ReasonMarginWall {
+			name := "the boss"
+			if r.Debug != nil && r.Debug.Encounter != "" {
+				name = r.Debug.Encounter
+			}
+			rs = Reason{ReasonMarginLow, "face a hard fight against " + name}
+		}
+		out = append(out, rs)
+	}
+	if add.Code != "" {
+		out = append(out, add)
+	}
+	r.Reasons = out
 	r.Sentence = sentence(r, AssessInput{}, nil)
 	return r
 }

@@ -86,6 +86,17 @@ func (n *Navigator) openDoorToward(ctx context.Context, o *obs, cands []gate, le
 	return n.useDoorAt(ctx, o, at, levelNo)
 }
 
+// doorUseReach is how near (subtiles) the character must end beside a door to use it.
+const doorUseReach = 8.0
+
+// doorApproach: useDoorAt walks to the cell on the character's side nearest to the door, not to the door cell. The planner
+// snaps a blocked goal to the nearest walkable cell, and on a tie it took the cell BEHIND the door: V lab 2026-12-06/07,
+// Monastery Gate door (140,78), the goal snapped to (140,76) beyond the door, the plan was partial, and with the hard
+// border cells toward the Tamoe Highland cutting the only way from the south nook (the two rows under the pillar at x 151)
+// the closest reachable point was (154,85) in the nook: "could not reach the gate door ... reached the closest reachable
+// point {154 85} to {140 78}" 24 times (Sorceress seed 2711) and 128 times (Paladin seed 2601), then "no exit to that level:
+// level 27 from 26". A reachable goal makes the plan complete, so the soft-border retry of planSearch finds the way.
+
 // useDoorAt walks next to the door at at, uses it once and lets the planner re-read the grid (the second half of openDoorToward).
 // It always reports true: the attempt is booked in doorTried, which bounds the retries.
 func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, levelNo int) bool {
@@ -94,11 +105,22 @@ func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, level
 	}
 	n.doorTried[d2map.Point{X: at.X, Y: at.Y}]++
 	n.doorIntent = doorIntent{at: at, goal: n.doorGoal, until: n.clk.Now().Add(doorIntentFor), level: o.level, uses: n.doorIntent.uses + 1}
-	n.log.Info("nav: the gate is cut off by a door, opening it", "to", levelNo, "door", at, "from", o.pos)
-	err := n.walk(ctx, func(*obs) (input.Point, float64, error) { return at, 4, nil }, goalOpts(at, false))
+	dest, tol := at, 4.0
+	if c, ok := n.nearestReachableTo(o, at, levelNo); ok && dist(c, at) <= doorUseReach {
+		dest, tol = c, 2 // the character's own side of the door (doorApproach)
+	}
+	n.log.Info("nav: the gate is cut off by a door, opening it", "to", levelNo, "door", at, "from", o.pos, "approach", dest)
+	err := n.walk(ctx, func(*obs) (input.Point, float64, error) { return dest, tol, nil }, goalOpts(dest, false))
 	cur, oerr := n.observeWait(ctx)
-	if err != nil && !errors.Is(err, ErrAlreadyThere) && (oerr != nil || dist(cur.pos, at) > 8) {
+	if err != nil && !errors.Is(err, ErrAlreadyThere) && (oerr != nil || dist(cur.pos, at) > doorUseReach) {
 		// a walk onto the door's own blocked cell ends stuck beside it, which is close enough to use it
+		if ctx.Err() != nil || oerr != nil || cur.level != o.level {
+			// a fight or a retreat stopped the walk, or the character left the level: no reach failure, and the
+			// once-per-game grid stays for a real one (card gatedoorlog: Sorceress seed 2710 logged 21 "could not
+			// reach" lines, 19 "context canceled" and 2 "left the game to survive", and its one grid was the town's)
+			n.log.Info("nav: gate door walk interrupted", "err", err, "door", at)
+			return true
+		}
 		n.log.Info("nav: could not reach the gate door", "err", err)
 		if cur != nil && cur.lm != nil && cur.lm.Grid != nil && !n.doorMapLogged {
 			// diagnosis (card smithfix): the grid around the door, the walk's start and its end, once per game; the Gate

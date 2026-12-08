@@ -27,6 +27,7 @@ const (
 	// CodeNotOverridable refuses a try anyway for a part whose refusal is not a readiness one (locked, done, parked, running).
 	CodeNotOverridable = "not_overridable"
 	CodeNotAwait       = "not_awaiting"
+	CodeChoiceNeeded   = "choice_needed"
 	CodeUnknown        = "unknown"
 	CodeDone           = "done"
 	CodeBadMode        = "bad_mode"
@@ -63,6 +64,14 @@ type DeskConfig struct {
 	Refusal func() (RefusalFacts, bool)
 	// Ctx bounds the asynchronous hand-in goroutines (the process); default Background.
 	Ctx context.Context
+	// Choice returns the item choice source (candidates, spend, reward state; choice.go); nil or a nil result: the choice
+	// card says the list is not available. Feed gets the player-facing lines of the choice flow ("the item is gone, choose
+	// again"). SpendRetry is the wait between spend tries while the hero is not at the NPC (default 3 s); VerifyWait the wait
+	// before each read of the game's reward state after a spend (default 400 ms: a few frames).
+	Choice     func() ChoiceSource
+	Feed       func(line string)
+	SpendRetry time.Duration
+	VerifyWait time.Duration
 }
 
 // Desk serves the API of one process. It is safe for concurrent use.
@@ -75,6 +84,10 @@ type Desk struct {
 	cached time.Time
 	hand   map[string]*handRun // by chunk key
 	last   *HandInView
+	// choices is the item choice recorded or in flight per chunk key, spent the keys whose reward the game's state showed
+	// used a moment ago (memory only; the game's reward state is the truth, choice.go).
+	choices map[string]*choiceRun
+	spent   map[string]bool
 
 	refused map[string]time.Time // last refused start by chunk key (whynot.go)
 }
@@ -89,7 +102,13 @@ func NewDesk(b *Board, cfg DeskConfig) *Desk {
 	if cfg.Ctx == nil {
 		cfg.Ctx = context.Background()
 	}
-	return &Desk{b: b, cfg: cfg, hand: map[string]*handRun{}}
+	if cfg.SpendRetry <= 0 {
+		cfg.SpendRetry = 3 * time.Second
+	}
+	if cfg.VerifyWait <= 0 {
+		cfg.VerifyWait = 400 * time.Millisecond
+	}
+	return &Desk{b: b, cfg: cfg, hand: map[string]*handRun{}, choices: map[string]*choiceRun{}, spent: map[string]bool{}}
 }
 
 // Reply is the answer of every action.
@@ -119,28 +138,32 @@ func refuse(status int, code, format string, a ...any) Reply {
 
 // View is GET /api/quests.
 type View struct {
-	Schema     string       `json:"schema"`
-	Enabled    bool         `json:"enabled"`
-	Reason     string       `json:"reason,omitempty"` // why the board shows nothing (off, no hero)
-	Difficulty string       `json:"difficulty,omitempty"`
-	Paused     bool         `json:"paused,omitempty"`
-	Mode       string       `json:"mode"`
-	ModeActs   bool         `json:"modeActs"` // the modes act (slice S6); true whenever the board is on
-	Meter      *Meter       `json:"meter,omitempty"`
-	AutoStart  AutoView     `json:"autoStart"`
-	Offers     []OfferView  `json:"offers"`
-	Quests     []QuestRow   `json:"quests"`
-	Running    *RunView     `json:"running,omitempty"`
-	Awaiting   *RunView     `json:"awaiting,omitempty"`
-	Blocked    *RunView     `json:"blocked,omitempty"`
-	HandIn     *HandInView  `json:"handIn,omitempty"`
-	History    []HistoryRow `json:"history"`
-	Stopped    []StoppedRow `json:"stopped,omitempty"` // quests the player stopped in the last day (audit ring)
-	Needs      []NeedRow    `json:"needs"`
-	Strip      *Strip       `json:"strip,omitempty"`
-	Extra      []string     `json:"extra,omitempty"`     // further accepted chunks in the plan file, each waits for the running one
-	WhileAway  *AwayCard    `json:"whileAway,omitempty"` // what the board did by itself while the player was away (slice S8)
-	Generated  time.Time    `json:"generated"`
+	Schema     string      `json:"schema"`
+	Enabled    bool        `json:"enabled"`
+	Reason     string      `json:"reason,omitempty"` // why the board shows nothing (off, no hero)
+	Difficulty string      `json:"difficulty,omitempty"`
+	Paused     bool        `json:"paused,omitempty"`
+	Mode       string      `json:"mode"`
+	ModeActs   bool        `json:"modeActs"` // the modes act (slice S6); true whenever the board is on
+	Meter      *Meter      `json:"meter,omitempty"`
+	AutoStart  AutoView    `json:"autoStart"`
+	Offers     []OfferView `json:"offers"`
+	Quests     []QuestRow  `json:"quests"`
+	Running    *RunView    `json:"running,omitempty"`
+	Awaiting   *RunView    `json:"awaiting,omitempty"`
+	// Choice is the item choice that waits for the player now (else the first deferred one); Choices lists every one that
+	// reads awaiting_choice, deferred or not (the Journey entries). Both nil without a chunk that waits (choice.go).
+	Choice    *ChoiceView  `json:"choice,omitempty"`
+	Choices   []ChoiceView `json:"choices,omitempty"`
+	Blocked   *RunView     `json:"blocked,omitempty"`
+	HandIn    *HandInView  `json:"handIn,omitempty"`
+	History   []HistoryRow `json:"history"`
+	Stopped   []StoppedRow `json:"stopped,omitempty"` // quests the player stopped in the last day (audit ring)
+	Needs     []NeedRow    `json:"needs"`
+	Strip     *Strip       `json:"strip,omitempty"`
+	Extra     []string     `json:"extra,omitempty"`     // further accepted chunks in the plan file, each waits for the running one
+	WhileAway *AwayCard    `json:"whileAway,omitempty"` // what the board did by itself while the player was away (slice S8)
+	Generated time.Time    `json:"generated"`
 }
 
 // AutoView is the auto-start block (slice S8). Available is true while the board is on; the per-quest flag is
@@ -232,6 +255,9 @@ type ChunkRow struct {
 	Action *ActionView `json:"action,omitempty"`
 	// WhyNot is the "Why not?" row: readiness word, floor, need, wake, last refusal; nil for a part that moves.
 	WhyNot *WhyNotView `json:"whyNot,omitempty"`
+	// Cooling says why the board does not start this part by itself now: it was parked and released, or the player
+	// stopped it (release.go). The player's Start still works; a scripted tapper leaves the row alone.
+	Cooling string `json:"cooling,omitempty"`
 }
 
 // RunView is the accepted chunk: running, awaiting the tap or parked.
@@ -411,6 +437,9 @@ func (d *Desk) build() View {
 	for k := range d.hand {
 		handing[k] = true
 	}
+	for k := range d.choices {
+		handing[k] = true
+	}
 	d.mu.Unlock()
 	var rfacts *RefusalFacts
 	if d.cfg.Refusal != nil {
@@ -422,6 +451,7 @@ func (d *Desk) build() View {
 	if d.cfg.Class != nil {
 		class = d.cfg.Class()
 	}
+	cooling := x.ReleaseHolds()
 	for _, qv := range status.Views {
 		q, qerr := d.b.Quest(qv.ID)
 		if qerr != nil {
@@ -447,6 +477,9 @@ func (d *Desk) build() View {
 				}
 			}
 			cr := ChunkRow{ID: cv.ID, Title: c.Title, State: cv.State, Readiness: cv.Reason, Why: why, Confirmed: cv.Confirmed}
+			if cv.State == Ready || cv.State == Available {
+				cr.Cooling = cooling[ChunkKey(qv.ID, cv.ID)]
+			}
 			cr.Auto, cr.WaitingFor = autoWord(row.Auto, row.AutoOK), ""
 			if cv.State == Ready {
 				cr.WaitingFor = waitingFor(row.Auto, row.AutoOK, cv.Reason)
@@ -479,6 +512,9 @@ func (d *Desk) build() View {
 					o.Why = d.title(status.Active.Quest) + " is paused and holds the board."
 					if r, ok := smRuns[ChunkKey(status.Active.Quest, status.Active.Chunk)]; ok {
 						o.Why += " " + x.ResumeNote(r)
+						if n, ok := x.ReleaseIn(r); ok {
+							o.Why += " " + releaseInText(n)
+						}
 					}
 				}
 				off = &o
@@ -496,6 +532,34 @@ func (d *Desk) build() View {
 			}
 		}
 		v.Quests = append(v.Quests, row)
+	}
+	d.mu.Lock()
+	for k := range d.spent {
+		keep := false
+		for _, qv := range status.Views {
+			for _, cv := range qv.Chunks {
+				keep = keep || cv.State == AwaitingChoice && ChunkKey(qv.ID, cv.ID) == k
+			}
+		}
+		if !keep {
+			delete(d.spent, k) // the quest word caught up (or the difficulty changed): the next choice starts clean
+		}
+	}
+	d.mu.Unlock()
+	for _, qv := range status.Views {
+		for _, cv := range qv.Chunks {
+			if cv.State != AwaitingChoice {
+				continue
+			}
+			if ch := d.choiceViewFor(qv, cv, plan, status.Diff); ch != nil {
+				v.Choices = append(v.Choices, *ch)
+			}
+		}
+	}
+	for i := range v.Choices {
+		if v.Choice == nil || v.Choice.Deferred && !v.Choices[i].Deferred {
+			v.Choice = &v.Choices[i]
+		}
 	}
 	// newest first, capped
 	for i, j := 0, len(v.History)-1; i < j; i, j = i+1, j-1 {
@@ -521,6 +585,8 @@ func (d *Desk) build() View {
 			}
 		}
 		switch {
+		case a.State == AwaitingChoice:
+			// the choice card (View.Choice) is the player's Needs-you row; no hand-in tap exists for it
 		case a.State == Awaiting:
 			v.Awaiting = &rv
 		case a.State == Blocked:
@@ -599,7 +665,7 @@ func (d *Desk) run(a Active) RunView {
 		switch {
 		case a.State == Accepted:
 			cur = 0 // nothing has run yet
-		case a.State == Awaiting || cur < 0 || cur > len(c.Steps):
+		case a.State == Awaiting || a.State == AwaitingChoice || cur < 0 || cur > len(c.Steps):
 			cur = len(c.Steps) // every step is done: the hero waits at the NPC
 		}
 		rv.StepCount = len(c.Steps)
@@ -652,6 +718,9 @@ func (d *Desk) needs(v View) []NeedRow {
 		out = append(out, NeedRow{ID: "quest:handin:" + a.Quest + "/" + a.Chunk, Kind: "quest_handin", Sev: "event",
 			Text:    fmt.Sprintf("%s is waiting: hand in %s", who, a.QuestTitle),
 			Actions: []Verb{{Label: "Hand in", Post: QuestRoute(a.Quest, "handin"), Body: map[string]any{"chunk": a.Chunk}}}})
+	}
+	if c := v.Choice; c != nil && !c.Deferred {
+		out = append(out, choiceNeed(c))
 	}
 	if b := v.Blocked; b != nil {
 		why := b.Why
@@ -726,7 +795,7 @@ func (d *Desk) awayCard(x *Exec) *AwayCard {
 		return nil
 	}
 	card := &AwayCard{Events: []AwayEvent{}}
-	for _, ev := range evs {
+	for i, ev := range evs {
 		t := d.title(ev.Quest)
 		a := AwayEvent{At: ev.At, Quest: ev.Quest, QuestTitle: t, Chunk: ev.Chunk}
 		switch ev.Kind {
@@ -738,6 +807,10 @@ func (d *Desk) awayCard(x *Exec) *AwayCard {
 			a.Kind, a.Text = "retried", t+" tried again by itself after a change ("+ev.Note+")"
 		case EvBossFailed:
 			a.Kind, a.Text = "bossFailed", t+" stays for you: "+ev.Note
+		case EvParkRelease:
+			a.Kind, a.Text = "released", releaseLine(d, ev, evs[i+1:])
+		case EvParkRetry:
+			a.Kind, a.Text = "retried", t+" tried again by itself after it was parked ("+ev.Note+")"
 		case EvAutoHandIn:
 			a.Kind, a.Text, a.Awarded = "handedIn", "Handed in "+t, ev.Awarded
 			if ev.Note != "" {
@@ -822,10 +895,12 @@ func (d *Desk) pick(x *Exec, quest, chunk string, start bool) (string, State, *R
 				}
 			}
 		}
-		if id, s, ok := order(func(s State) bool { return s == Accepted || s == InProgress || s == Awaiting }); ok {
+		if id, s, ok := order(func(s State) bool { return s == Accepted || s == InProgress || s == Awaiting || s == AwaitingChoice }); ok {
 			return id, s, nil
 		}
-	} else if id, s, ok := order(func(s State) bool { return s == Accepted || s == InProgress || s == Awaiting || s == Blocked }); ok {
+	} else if id, s, ok := order(func(s State) bool {
+		return s == Accepted || s == InProgress || s == Awaiting || s == AwaitingChoice || s == Blocked
+	}); ok {
 		return id, s, nil
 	}
 	if len(qv.Chunks) > 0 {
@@ -885,6 +960,8 @@ func (d *Desk) start(quest, chunk string) Reply {
 		base.OK, base.Already, base.State, base.Status = true, true, string(state), http.StatusOK
 		base.Reason = d.title(quest) + " is already started."
 		return base
+	case state == AwaitingChoice:
+		return withBase(base, refuse(http.StatusConflict, CodeChoiceNeeded, "%s waits for you to choose the item; the hero does not pick it.", d.title(quest)))
 	case state == Done:
 		return withBase(base, refuse(http.StatusConflict, CodeDone, "%s is already done.", d.title(quest)))
 	}
@@ -1005,7 +1082,7 @@ func (d *Desk) Cancel(quest, chunk string) Reply {
 	switch state {
 	case Done:
 		return withBase(base, refuse(http.StatusConflict, CodeDone, "%s is already done; nothing to stop.", d.title(quest)))
-	case Accepted, InProgress, Awaiting, Blocked:
+	case Accepted, InProgress, Awaiting, AwaitingChoice, Blocked:
 	default:
 		// A queued chunk (accepted, but its predecessor is not done) derives Locked; the player's Stop still withdraws it.
 		if !x.HasRecord(quest, chunk) {
@@ -1082,6 +1159,8 @@ func (d *Desk) HandIn(quest, chunk string) Reply {
 		base.Awarded = x.settleChunk(quest, chunk)
 		base.Already = len(base.Awarded) == 0
 		return base
+	case state == AwaitingChoice:
+		return withBase(base, refuse(http.StatusConflict, CodeChoiceNeeded, "%s waits for you to choose the item: use Choose an item; the plain hand-in does not apply.", d.title(quest)))
 	case state != Awaiting:
 		return withBase(base, refuse(http.StatusConflict, CodeNotAwait, "%s is not waiting for the hand-in%s.", d.title(quest), whyState(state)))
 	case d.paused():

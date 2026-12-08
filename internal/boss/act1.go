@@ -89,7 +89,7 @@ func (s *Script) WithUniqueNo(no int) *Script {
 // Blood Raven: Burial Grounds, reached from the Cold Plains waypoint. She shoots fire arrows and raises skeletons;
 // she moves around the graveyard, so there is no preset: wait for her in the monster list, else explore.
 func bloodRaven() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameBloodRaven, Act: 1, WP: AreaColdPlains, Route: []int{AreaBurialGrounds}, Arena: AreaBurialGrounds,
 		Match: Match{Class: ClassBloodRaven, UniqueNo: -1, Name: NameBloodRaven},
 		// Her spawn is a monster preset (kind 1, id 805, V live) when the map data has one: walk there first, because the client
@@ -103,10 +103,10 @@ func bloodRaven() *Script {
 		// Tactic (docs/sme/blood-raven-caster.md section 3, U live): thin the ring around the entry first, and when hurt walk
 		// back to the entry (the fence gap we came in by, the only chokepoint the script knows without area geometry) and
 		// drink; the second retreat is a town portal. MaxRetreats is overridden from the boss.brMaxRetreats knob.
-		OuterClear: OuterClear{Radius: 28, Budget: 45 * time.Second}, RetreatPct: 40, MaxRetreats: 2,
-		Timeout: 8 * time.Minute, EscapePct: 25, DrinkPct: 45, PostKillWait: 2 * time.Second,
+		OuterClear: OuterClear{Radius: 28, Budget: 45 * time.Second},
+		Timeout:    8 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Kinds: []string{"any"}},
-	}
+	})
 }
 
 // The Countess: Black Marsh waypoint, then Forgotten Tower and Tower Cellar 1 to 5 (no waypoints inside, stairs only).
@@ -114,7 +114,7 @@ func bloodRaven() *Script {
 // Her chest is not opened. Runes are why this run exists: the loot spec asks for runes and keys first.
 func countess() *Script {
 	hint := Pt{12578, 11043}
-	return &Script{
+	return withLines(&Script{
 		Name: NameCountess, Act: 1, WP: AreaBlackMarsh,
 		Route: []int{AreaForgottenTower, AreaTowerCellar1, 22, 23, 24, AreaTowerCellar5}, Arena: AreaTowerCellar5,
 		Match: Match{UniqueNo: -1, Name: NameCountess},
@@ -125,18 +125,18 @@ func countess() *Script {
 			Preset: &PresetRef{Kind: PresetNPC, ID: presetCountessSpawn, Name: NameCountess},
 			Hint:   &hint,
 		},
-		Hazards:  []Hazard{NoPotionLowLife(30), RaisedAdds(5, 12, 10*time.Second)},
-		MinLevel: [3]int{14, 42, 67}, RouteMinLifePct: 40, MinPotions: 2,
-		Timeout: 10 * time.Minute, EscapePct: 25, DrinkPct: 40,
+		Hazards:      []Hazard{NoPotionLowLife(30), RaisedAdds(5, 12, 10*time.Second)},
+		MinLevel:     [3]int{14, 42, 67},
+		Timeout:      10 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 20,
 		Loot: LootSpec{Radius: 30, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare"}},
-	}
+	})
 }
 
 // The Smith: Barracks, one hop from the Outer Cloister waypoint. The Barracks are crowded: retreat to the arrival
 // point when hurt among many. The Horadric Malus is a quest item and is always taken.
 func smith() *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: NameSmith, Act: 1, WP: AreaOuterCloister, Route: []int{AreaBarracks}, Arena: AreaBarracks,
 		Match: Match{Class: ClassSmith, UniqueNo: -1, Name: NameSmith},
 		// Preset 754 = 734 + The Smith's superuniques hcIdx 20 (S: Kolbot's superunique presets run from 734; V: 754@15119,4389
@@ -148,10 +148,10 @@ func smith() *Script {
 		// outer skeletons, instead of walking through it.
 		OuterClear: OuterClear{Radius: 40, Budget: 90 * time.Second},
 		Hazards:    []Hazard{NoPotionLowLife(30), CrowdedAndHurt(6, 15, 50), RaisedAdds(8, 12, 10*time.Second)},
-		MinLevel:   [3]int{8, 40, 60}, MinPotions: 1,
-		Timeout: 8 * time.Minute, ExploreBudget: 4 * time.Minute, EscapePct: 25, DrinkPct: 45, PostKillWait: 2 * time.Second,
+		MinLevel:   [3]int{8, 40, 60},
+		Timeout:    8 * time.Minute, ExploreBudget: 4 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Quest: []string{"Horadric Malus"}, Kinds: []string{"any"}},
-	}
+	})
 }
 
 // Andariel: Catacombs 2 waypoint, Catacombs 3, Catacombs 4. Poison is the danger: antidote when poisoned (and one
@@ -159,7 +159,7 @@ func smith() *Script {
 // alternating sides (Kolbot's dance, S). Side points are relative to where she is first seen, not Kolbot's world X.
 func andariel() *Script {
 	hint := Pt{22549, 9520}
-	return &Script{
+	return withLines(&Script{
 		Name: NameAndariel, Act: 1, WP: AreaCatacombs2, Route: []int{AreaCatacombs3, AreaCatacombs4}, Arena: AreaCatacombs4,
 		Match:  Match{Class: ClassAndariel, UniqueNo: -1, Name: NameAndariel},
 		Anchor: Anchor{Boss: true, Hint: &hint},
@@ -171,11 +171,12 @@ func andariel() *Script {
 		OuterClear: OuterClear{Radius: 30, Budget: 90 * time.Second, MinHostiles: 5, MinLifePct: 70},
 		Kite:       &Kite{Range: 10, Every: 1500 * time.Millisecond, Away: 12},
 		Hazards:    []Hazard{NoPotionLowLife(35), PoisonStatus(), PoisonCloud(6, 10), RaisedAdds(5, 12, 10*time.Second)},
-		MinLevel:   [3]int{env.DefaultAndarielMinLevel, 45, 65}, PreAntidoteBelow: 75, MinPotions: 3,
-		Timeout: 12 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		MinLevel:   [3]int{env.DefaultAndarielMinLevel, 45, 65}, PreAntidoteBelow: 75,
+		Timeout:      12 * time.Minute,
+		MercWatchOff: true, // the merc is not a gate for her: a dead merc does not end the fight (owner direction 2026-12-06, card mercchores)
 		PostKillWait: 2 * time.Second,
 		Loot:         LootSpec{Radius: 25, Kinds: []string{"any"}},
-	}
+	})
 }
 
 // Runner is the adapter-facing entry point: construct once with the live World and Actions, then the task layer

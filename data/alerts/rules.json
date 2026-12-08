@@ -96,7 +96,7 @@
       "severity": "warn",
       "free": true,
       "cooldownSecs": 1800,
-      "text": "Worn gear is getting thin: {item} (lowest {pct} percent). Press Repair now on the Inventory page when you are ready."
+      "text": "Worn gear is getting thin: {item} (lowest {pct} percent). The hero repairs it on the next town visit."
     },
     {
       "id": "gear_broken",
@@ -104,7 +104,15 @@
       "severity": "alarm",
       "free": true,
       "cooldownSecs": 900,
-      "text": "Gear has broken: {item}. It gives no protection until it is repaired. Press Repair now on the Inventory page."
+      "text": "Gear has broken: {item}. The hero repairs it on the next town visit."
+    },
+    {
+      "id": "gear_repaired",
+      "event": "gear_repaired",
+      "severity": "info",
+      "free": true,
+      "cooldownSecs": 0,
+      "text": "Repaired your {item}."
     },
     {
       "id": "back_in_town",
@@ -123,12 +131,12 @@
       "text": "A Pact holds the hero in town and waits for you: {reason}"
     },
     {
-      "id": "proposal_waiting",
-      "event": "proposal",
+      "id": "choice_waiting",
+      "event": "choice_waiting",
       "severity": "info",
       "free": false,
-      "cooldownSecs": 600,
-      "text": "The hero would like to leave {from} for {to} and awaits your word."
+      "cooldownSecs": 0,
+      "text": "Something is waiting for you: a quest reward needs your choice of an item."
     }
   ]
 }

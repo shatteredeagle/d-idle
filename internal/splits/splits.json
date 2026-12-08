@@ -1,6 +1,6 @@
 {
  "schema": "didle.splits/1",
- "note": "Quest-triggered run splits. A split fires when its quest reads done in the quest state (stage done, not area entry). quest is the task-layer quest id. optional: the quest may be skipped (reported as skipped when a later split is reached). Acts without splits are room for later. Order inside an act is the display order.",
+ "note": "Quest-triggered run splits. A split fires when its quest reads done in the quest state (stage done, not area entry). quest is the task-layer quest id. optional: the quest may be skipped (reported as skipped when a later split is reached). Acts without splits are room for later. Order inside an act is the display order. A split with a when object is a state split: it fires once when the quest named after is done, the quest named before is not, the clvl is at least min_clvl and (area set) the hero stands in that area id (1 is the act 1 town).",
  "acts": [
   {"act": 1, "splits": [
    {"id": "den",         "title": "Den of Evil",               "quest": "den_of_evil"},
@@ -8,6 +8,7 @@
    {"id": "blood_raven", "title": "Blood Raven",               "quest": "sisters_burial"},
    {"id": "countess",    "title": "Countess (Forgotten Tower)", "quest": "forgotten_tower", "optional": true},
    {"id": "smith",       "title": "Tools of the Trade",        "quest": "tools_of_the_trade"},
+   {"id": "before_andariel", "title": "Before Andariel (town, clvl 18)", "quest": "sisters_to_slaughter", "when": {"after": "sisters_burial", "before": "sisters_to_slaughter", "min_clvl": 18, "area": 1}},
    {"id": "andariel",    "title": "Andariel",                  "quest": "sisters_to_slaughter"}
   ]},
   {"act": 2, "splits": [

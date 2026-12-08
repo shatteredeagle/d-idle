@@ -25,6 +25,19 @@ func TestOfficialRowValidates(t *testing.T) {
 	}
 }
 
+func TestOfficialRowFromTownValidates(t *testing.T) {
+	s := officialRow("Paladin", "T18")
+	s.Pre.FromSave = ""
+	s.Pre.HeroProfile, s.Pre.Level, s.Pre.Start = HeroPlayed, 18, StartTown
+	if err := s.Validate(); err != nil {
+		t.Errorf("from-town row: %v", err)
+	}
+	s.Pre.Start = StartField
+	if err := s.Validate(); err == nil {
+		t.Error("a field start without a clone must be refused")
+	}
+}
+
 func TestOfficialRowRejects(t *testing.T) {
 	cases := map[string]func(*Scenario){
 		"no stop_on":        func(s *Scenario) { s.Budget.StopOn = "" },
@@ -363,6 +376,43 @@ func TestLevelerKillIsVoid(t *testing.T) {
 		}
 		if got := ClassifyMeasured(resultWith(Green, "", 30), row, []byte(`{"msg":"combat kill","monster":"Andariel","boss":true}`+"\n")); got.Status != Green {
 			t.Errorf("%s: an unlabelled old log keeps its reading: %s", cls, got.Status)
+		}
+	}
+}
+
+// TestBossDeathAnyKiller: in a solo game any death of the target counts (owner 2026-12-07), for every class alike.
+func TestBossDeathAnyKiller(t *testing.T) {
+	hero := `{"msg":"combat kill","monster":"Andariel"}`
+	kt := `{"msg":"killtime","monster":"Andariel","total":"41.2s"}`
+	other := `{"msg":"killtime","monster":"Duriel","total":"9s"}`
+	died := `{"msg":"character died"}`
+	for _, c := range []struct {
+		name, class, log string
+		want             bool
+	}{
+		{"a hero kill", "Sorceress", hero, true},
+		{"a hero kill", "Paladin", hero, true},
+		{"a hero kill", "Necromancer", hero, true},
+		{"b minion killtime only", "Necromancer", kt, true},
+		{"b killtime only", "Sorceress", kt, true},
+		{"c no kill", "Paladin", `{"msg":"minute"}`, false},
+		{"c no kill", "Necromancer", ``, false},
+		{"d other boss", "Sorceress", other, false},
+		{"d other boss", "Paladin", `{"msg":"combat kill","monster":"Duriel"}`, false},
+		{"e killtime after a hero death", "Necromancer", died + "\n" + kt, true},
+		{"e hero kill after a death", "Paladin", died + "\n" + hero, true},
+		{"f merc-only kill", "Paladin", `{"msg":"merc: attack"}` + "\n" + kt, true},
+		{"g damage-over-time kill", "Sorceress", `{"msg":"minute","poison":1}` + "\n" + kt, true},
+	} {
+		if got := BossDecision([]byte(c.log), "Andariel"); got != c.want {
+			t.Errorf("%s %s: BossDecision %v", c.name, c.class, got)
+		}
+		var any bool
+		for _, l := range strings.Split(c.log, "\n") {
+			any = any || IsBossDeathLine([]byte(l), "Andariel")
+		}
+		if any != c.want {
+			t.Errorf("%s %s: IsBossDeathLine %v", c.name, c.class, any)
 		}
 	}
 }

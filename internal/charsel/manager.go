@@ -131,8 +131,9 @@ type Manager struct {
 	ExitCode   int
 	ExitDelay  time.Duration
 	Now        func() time.Time
-	SaveDir    func() string           // resolves the save folder each call (a d2d finds it after its first save); nil keeps Store.SaveDir
-	Verify     func(path string) error // the save check at switch time; nil = saves.VerifyFile (checksum, sections)
+	SaveDir    func() string                  // resolves the save folder each call (a d2d finds it after its first save); nil keeps Store.SaveDir
+	RecordPlan func(hero, table string) error // locks the new hero to a plan table before the switch; nil refuses a plan
+	Verify     func(path string) error        // the save check at switch time; nil = saves.VerifyFile (checksum, sections)
 
 	mu sync.Mutex
 }
@@ -220,7 +221,10 @@ func (m *Manager) gateSwitch() *Refusal {
 }
 
 // Create asks for a new level 1 character and switches to it. hardcore stays unbuilt (docs/decisions.md Current truth).
-func (m *Manager) Create(name, class string, hardcore bool) (any, *Refusal) {
+//
+// plan is an optional catalogue build id (GET /api/plans): it must belong to the chosen class, and the new hero then starts
+// locked to that build's default plan table (the same state as POST /api/hero/build after the start).
+func (m *Manager) Create(name, class, plan string, hardcore bool) (any, *Refusal) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.sync()
@@ -237,6 +241,13 @@ func (m *Manager) Create(name, class string, hardcore bool) (any, *Refusal) {
 	if err != nil {
 		return nil, no(400, "bad_class", err.Error())
 	}
+	table, refuse := planTable(cl, plan)
+	if refuse != nil {
+		return nil, refuse
+	}
+	if table != "" && m.RecordPlan == nil {
+		return nil, no(409, "no_plan_store", "this backend cannot record a plan for a new hero")
+	}
 	if _, err := m.Store.Find(name); err == nil {
 		return nil, no(409, "exists", "a character named "+name+" exists (names are not case sensitive)")
 	} else if !errors.Is(err, ErrNotFound) && !errors.Is(err, ErrNoSave) {
@@ -244,6 +255,11 @@ func (m *Manager) Create(name, class string, hardcore bool) (any, *Refusal) {
 	}
 	if sameName(name, m.active()) {
 		return nil, no(409, "exists", name+" is the character playing now")
+	}
+	if table != "" {
+		if err := m.RecordPlan(name, table); err != nil {
+			return nil, no(500, "plan_failed", "could not record the plan: "+err.Error())
+		}
 	}
 	return m.leave(Intent{From: m.active(), To: name, Create: true, ClassIndex: cl.D2DIndex}, "create")
 }

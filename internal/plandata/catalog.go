@@ -68,19 +68,34 @@ type VariantDef struct {
 
 // Build is one real build: its text, its ratings and the plan tables that implement it.
 type Build struct {
-	ID                  string               `json:"id"`
-	Name                string               `json:"name"`
-	Class               string               `json:"class"`
-	Tables              []string             `json:"tables"`
-	Variants            []VariantDef         `json:"variants"`
-	DefaultVariant      string               `json:"defaultVariant"`
-	Identity            string               `json:"identity"`
+	ID             string       `json:"id"`
+	Name           string       `json:"name"`
+	Class          string       `json:"class"`
+	Tables         []string     `json:"tables"`
+	Variants       []VariantDef `json:"variants"`
+	DefaultVariant string       `json:"defaultVariant"`
+	Identity       string       `json:"identity"`
+	// PlayStyle is one plain line on how the hero fights ("Fights from range."); empty when not written. No strength words.
+	PlayStyle string `json:"playStyle,omitempty"`
+	// Group is "" for a plan we vetted and GroupCommunity for the skill orders of a public bot (shown folded, never preselected).
+	Group               string               `json:"group,omitempty"`
 	Summary             string               `json:"summary"`
 	Pros                []string             `json:"pros"`
 	Cons                []string             `json:"cons"`
 	Ratings             map[string]Rating    `json:"ratings"`
 	DefenseByDifficulty *DefenseByDifficulty `json:"defenseByDifficulty,omitempty"`
 	ThresholdsRef       string               `json:"thresholdsRef"`
+}
+
+// ProofLine is the one-line proof of the build for the header chip: empty until a rating of it comes from a named
+// measured scenario (Source "measured"); it never counts or guesses.
+func (b *Build) ProofLine() string {
+	for _, r := range b.Ratings {
+		if r.Source == SourceMeasured {
+			return "Measured on played heroes."
+		}
+	}
+	return ""
 }
 
 // Uncovered is a plan table that deliberately has no catalogue build, with the reason.
@@ -94,8 +109,10 @@ type CatalogDoc struct {
 	Version    int             `json:"version"`
 	Note       string          `json:"note"`
 	Thresholds json.RawMessage `json:"thresholds"`
-	Builds     []Build         `json:"builds"`
-	Uncovered  []Uncovered     `json:"uncovered"`
+	// SkillWords is the plain on-screen wording of the skills a plan can feature (see planfacts.go).
+	SkillWords map[string]SkillWord `json:"skillWords"`
+	Builds     []Build              `json:"builds"`
+	Uncovered  []Uncovered          `json:"uncovered"`
 }
 
 //go:embed build-catalog.json
@@ -153,6 +170,9 @@ func ParseCatalog(raw []byte, fsys fs.FS) (*CatalogDoc, error) {
 	classes := classIDs(fsys)
 	if len(d.Thresholds) == 0 || string(d.Thresholds) == "null" {
 		return nil, fmt.Errorf("catalog: no thresholds block")
+	}
+	if err := validateSkillWords(d.SkillWords); err != nil {
+		return nil, err
 	}
 	owner := map[string]string{}
 	ids := map[string]bool{}
@@ -222,6 +242,9 @@ func (b *Build) validate(tables, classes map[string]bool) error {
 	}
 	if err := b.validateVariants(); err != nil {
 		return fail(err)
+	}
+	if b.Group != "" && b.Group != GroupCommunity {
+		return fail(fmt.Errorf("group %q is neither empty nor %q", b.Group, GroupCommunity))
 	}
 	if err := textOK("identity", b.Identity, maxIdentity); err != nil {
 		return fail(err)

@@ -1,10 +1,11 @@
 ---
 id: TASK-1581
 title: 'thrashfix: kit read at departure edge, town-thrash gap 600 s'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T23:17:00Z'
+updated_date: '2026-12-07T21:39:00Z'
 labels:
   - bot
   - bot-fix

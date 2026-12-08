@@ -35,14 +35,15 @@ var execObjectNames = map[int]string{
 const OrificeObject = "tal-orifice"
 
 var (
-	execOnce      sync.Once
-	execSteps     map[string]questspec.Step
-	execTalks     map[string]string // "<npc class>/<pick>" -> "<chain>/<step>" of the talk steps that carry an exec row
-	execInteracts map[string]string // object adapter name -> "<chain>/<step>" of the interact steps
-	execCubes     map[string]string // sorted input names joined by "+" -> "<chain>/<step>" of the transmute steps
-	execKills     map[string]string // normalized monster name -> "<chain>/<step>" of the kill steps (no exec row needed)
-	execPlayerNPC map[string]int    // quest id -> class of the NPC whose reward the player claims (a talk step with claim "player")
-	execErr       error
+	execOnce       sync.Once
+	execSteps      map[string]questspec.Step
+	execTalks      map[string]string // "<npc class>/<pick>" -> "<chain>/<step>" of the talk steps that carry an exec row
+	execInteracts  map[string]string // object adapter name -> "<chain>/<step>" of the interact steps
+	execCubes      map[string]string // sorted input names joined by "+" -> "<chain>/<step>" of the transmute steps
+	execKills      map[string]string // normalized monster name -> "<chain>/<step>" of the kill steps (no exec row needed)
+	execPlayerName map[string]string // quest id -> name of that NPC (the step's target, for the "reward paid" feed line)
+	execPlayerNPC  map[string]int    // quest id -> class of the NPC whose reward the player claims (a talk step with claim "player")
+	execErr        error
 )
 
 // execStep returns the step row "<chain>/<step>" of the embedded act files.
@@ -74,6 +75,10 @@ func execStep(chain, step string) (questspec.Step, error) {
 							execPlayerNPC = map[string]int{}
 						}
 						execPlayerNPC[c.Quest] = s.Target.Class
+						if execPlayerName == nil {
+							execPlayerName = map[string]string{}
+						}
+						execPlayerName[c.Quest] = s.Target.Name
 					}
 				}
 			}

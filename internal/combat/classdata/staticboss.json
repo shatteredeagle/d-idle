@@ -1,0 +1,4 @@
+{
+ "doc": "Static Field opener rows (card staticboss, internal/combat/staticboss.go). A field left out keeps the combat.static* knobs and the skill's own range. Fields: class, build, boss (monster key), casts, stopLifePct {normal, nightmare, hell}, range (subtiles).",
+ "rows": []
+}

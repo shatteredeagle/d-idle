@@ -1,0 +1,2 @@
+# Links docs_hygiene.py does not resolve. One per line: path | link target as written | reason. Empty by default; never add a dead link without a reason.
+docs/fork-publication/FORK-README.md | LICENSE | copied to the fork's root as its README, where LICENSE sits beside it (the repo's own LICENSE is at the root)

@@ -6,11 +6,11 @@
  "enable_criteria": "Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach.",
  "owner": "coordinator",
  "review_by": "2026-12-06",
- "status": "dark",
+ "status": "by_design",
  "flip_plan": {
   "instance": "questy",
   "bundle": "savepoint",
   "window": "2h"
  },
- "note": "Brief asked review_by 2026-12-17; the dark-launch check allows at most 3 days after dark_since, so extend with a new date at the first review. Soak plan: docs/adaptive-save.md."
+ "note": "Brief asked review_by 2026-12-17; the dark-launch check allows at most 3 days after dark_since, so extend with a new date at the first review. Soak plan: docs/adaptive-save.md. 2026-12-05: status by_design (owner-gated, no review date): owner decision pending (adaptive save design)."
 }

@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/questboard"
 )
 
@@ -88,5 +89,76 @@ func TestActGateLogsEachChange(t *testing.T) {
 				t.Fatalf("lines:\n%s", buf)
 			}
 		})
+	}
+}
+
+// Card mercchores (owner direction 2026-12-06): a margin wall no longer holds an act boss whose act gate row the hero meets.
+// The merc state only moves the odds: dead, none or alive, the word is risky (startable by a tap) with the margin kept as a
+// "hard fight" reason, for a melee and a caster build. Under the gate level, or with quests.gateOverWall 0, the wall stands.
+func TestActGateMetLiftsTheMarginWall(t *testing.T) {
+	type mercCase struct {
+		name         string
+		hired, alive bool
+	}
+	mercs := []mercCase{{"dead", true, false}, {"none", false, false}, {"alive", true, true}}
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, mc := range mercs {
+			for _, tc := range []struct {
+				name  string
+				level int
+				knob  int
+				want  questboard.Word
+			}{{"gate met", 20, 1, questboard.ReadyRisky}, {"under gate", 12, 1, questboard.ReadyTooHard}, {"knob off", 20, 0, questboard.ReadyTooHard}} {
+				t.Run(class.String()+"/"+mc.name+"/"+tc.name, func(t *testing.T) {
+					g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.GateOverWall = tc.knob })
+					g.w.set(func(w *world) { w.level, w.maxL, w.life = tc.level, 1400, 1400 })
+					g.w.belt(101, 102, 103, 104, 105, 106, 107, 108)
+					dbg := &bytes.Buffer{}
+					g.r.e.Log = slog.New(slog.NewTextHandler(dbg, nil))
+					defer func() {
+						if t.Failed() {
+							t.Log(dbg.String())
+						}
+					}()
+					g.r.SetQuestMargin(func(s *d2.Snapshot, boss, diff string, potions int) (questboard.Hero, *questboard.Encounter, bool) {
+						h := questboard.Hero{Class: class.String(), Level: s.Player.Level, MercHired: mc.hired, MercAlive: mc.alive, Potions: 8}
+						if boss == "" {
+							return h, nil, true
+						}
+						return h, &questboard.Encounter{Name: boss, Kind: "boss", Best: 0.4, Low: 0.3, Known: true}, true
+					})
+					g.run()
+					defer g.finish()
+					g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
+					q, c := sistersAndariel(t, g.r)
+					rd, ok := g.r.QuestReadiness(q, c)
+					if !ok {
+						t.Fatal("no readiness")
+					}
+					gateShort := false
+					for _, r := range rd.Reasons {
+						gateShort = gateShort || strings.HasPrefix(r.Code, "gate_") && r.Code != questboard.ReasonGateMet
+					}
+					if tc.name == "gate met" && gateShort {
+						t.Fatalf("the rig hero does not meet the gate: %+v", rd.Reasons)
+					}
+					if rd.Word != tc.want {
+						t.Fatalf("word %v, want %v: %s %+v", rd.Word, tc.want, rd.Sentence, rd.Reasons)
+					}
+					if tc.want == questboard.ReadyRisky {
+						codes := map[string]bool{}
+						for _, r := range rd.Reasons {
+							codes[r.Code] = true
+						}
+						if !codes[questboard.ReasonGateMet] || !codes[questboard.ReasonMarginLow] || codes[questboard.ReasonMarginWall] {
+							t.Fatalf("reasons %+v", rd.Reasons)
+						}
+						if mc.alive == codes[questboard.ReasonNoMerc] {
+							t.Fatalf("merc %s: no_merc reason %v: %+v", mc.name, codes[questboard.ReasonNoMerc], rd.Reasons)
+						}
+					}
+				})
+			}
+		}
 	}
 }

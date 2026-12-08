@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -330,5 +331,75 @@ func TestWitnessCommand(t *testing.T) {
 	}
 	if !strings.Contains(out.String(), "rows without one:") || !strings.Contains(out.String(), "report-only") {
 		t.Errorf("%s", out.String())
+	}
+}
+
+// The label basis reads the seed register from the git root of the checkout the runner runs in (the lab host too): a
+// listed seed registers, an unlisted four-digit seed does not, and a tree with no git root registers nothing.
+func TestRunBasisSeedRegisterFromCheckout(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("no git")
+	}
+	repo := t.TempDir()
+	gitIn(t, repo, "init", "-q")
+	sd := filepath.Join(repo, "data", "seeds")
+	if err := os.MkdirAll(filepath.Join(sd, "heldout.d"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	os.WriteFile(filepath.Join(sd, "heldout.json"), []byte(`{"seeds":[101]}`), 0o644)
+	os.WriteFile(filepath.Join(sd, "heldout.d", "x.json"), []byte(`{"x":{"seeds":{"Paladin":[4000],"Sorceress":[4100]}}}`), 0o644)
+	gitIn(t, repo, "add", "-A")
+	gitIn(t, repo, "commit", "-qm", "one")
+	gitIn(t, repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+	for seed, want := range map[int64]bool{101: true, 4000: true, 4100: true, 4001: false, 1500: false} {
+		b := runBasis(scenario.Scenario{}, scenario.Run{Seed: seed}, repo)
+		if b.SeedRegistered != want || !b.TreeClean || !b.OnMain {
+			t.Errorf("seed %d: %+v", seed, b)
+		}
+	}
+	bare := t.TempDir() // a rsync mirror without .git
+	if b := runBasis(scenario.Scenario{}, scenario.Run{Seed: 101}, bare); b.SeedRegistered || b.TreeClean {
+		t.Errorf("no git root: %+v", b)
+	}
+}
+
+func TestKillStopCountsKilltime(t *testing.T) {
+	k, t0 := ks("Andariel"), time.Unix(1000, 0)
+	k.Feed([]byte(`{"msg":"killtime","monster":"Duriel","vtMs":1000}`), t0)
+	if k.killed {
+		t.Fatal("another monster's killtime does not count")
+	}
+	k.Feed([]byte(`{"msg":"killtime","monster":"Andariel","vtMs":2000}`), t0)
+	if !k.killed {
+		t.Fatal("a minion or merc kill (killtime only) starts the grace")
+	}
+}
+
+// A minion class's official row must declare read.minions (the d2d is started with --read-combat only then): without it the
+// army census falls back to the snapshot, the upkeep reads no minion alive and the hero fights alone (card necroofficial,
+// seeds 9763-9771 read RED 0 of 9). Checked for every shipped official row of any class, from the combat profile, no class names.
+func TestOfficialRowsDeclareReadMinionsFromTheProfile(t *testing.T) {
+	scs, err := scenario.LoadDir("../../tools/provingground/scenarios")
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	for _, sc := range scs {
+		if !strings.HasPrefix(sc.ID, "official.") {
+			continue
+		}
+		for _, class := range sc.Matrix.Classes {
+			want, err := arenaNeeds(class, sc.Trigger.Build)
+			if err != nil {
+				t.Fatalf("%s: %v", sc.ID, err)
+			}
+			seen[class] = true
+			if got := slices.Contains(sc.Needs, d2dctl.CapReadMinions); got != (len(want) > 0) {
+				t.Errorf("%s (%s): needs read.minions = %v, the combat profile says %v", sc.ID, class, got, len(want) > 0)
+			}
+		}
+	}
+	if !seen["Necromancer"] || !seen["Sorceress"] {
+		t.Errorf("the check must cover a minion class and a plain caster, saw %v", seen)
 	}
 }

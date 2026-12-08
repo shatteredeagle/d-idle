@@ -315,6 +315,10 @@ func (c *Input) left(p panel.Pt) error {
 		return nil
 	}
 	if w.pick != "" {
+		if _, i := w.hitPack(p); i >= 0 && w.ServiceIgnore > 0 {
+			w.ServiceIgnore--
+			return nil
+		}
 		if _, i := w.hitPack(p); i >= 0 && w.applyService(&w.Items[i]) {
 			w.pick = ""
 			if w.ServiceInHand {
@@ -333,7 +337,7 @@ func (c *Input) left(p panel.Pt) error {
 		}
 		return nil
 	}
-	if w.Cursor == nil && w.packVisible() {
+	if w.Cursor == nil && w.packVisible() && !w.BeltSlotLifts {
 		// a left click on a belt box lifts its potion (game.exe; U for d2d): the box is read from the belt slot rectangle
 		if r, ok := w.Lay.Slots["belt"]; ok && r.Contains(p) {
 			rows := max(w.BeltRows, 1)

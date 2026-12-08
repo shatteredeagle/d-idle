@@ -1,6 +1,7 @@
 package main
 
 import (
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -164,7 +165,7 @@ func TestEntrypointDriftEnv(t *testing.T) {
 				t.Errorf("DRIFT: the entrypoint exports %s, the launcher plan does not (add it to the plan or to entryOnlyEnv with a reason)", k)
 			}
 		case v != "" && pv != v:
-			if _, known := differentValue[k]; !known && !strings.Contains(pv, "/") {
+			if _, known := differentValue[k]; !known && !strings.Contains(filepath.ToSlash(pv), "/") {
 				t.Errorf("DRIFT: %s is %q in the entrypoint and %q in the plan", k, v, pv)
 			}
 		}
@@ -243,6 +244,9 @@ func TestEntrypointDriftFlags(t *testing.T) {
 	delete(tap, "-fps") // examples inside the D2DVIEW_FLAGS note, not flags the entrypoint passes
 	delete(tap, "-feed")
 	ptap := planFlags(live.Tap.Args)
+	// The app turns the video knobs on (card viewerfps2); the container sets them through D2DVIEW_FLAGS instead.
+	delete(ptap, "-fps")
+	delete(ptap, "-feed")
 	for f := range tap {
 		if _, ok := ptap[f]; !ok {
 			t.Errorf("DRIFT: the entrypoint passes d2dview %s, the launcher does not", f)

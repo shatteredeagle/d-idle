@@ -28,11 +28,15 @@ type AutoOptions struct {
 	HoldMin  int // no auto-start this long after the player paused or reset (quests.autoHoldMin)
 	GapMin   int // at least this long between two auto-started chunks (quests.autoGapMin)
 	DayCap   int // at most this many auto-started chunks per 24 hours; 0 means none (quests.autoDayCap)
+	// The park release (release.go): a parked chunk stops holding the board after ReleaseMin minutes (0: never) and is
+	// retried by the board at most ReleaseRetries times on a doubling wait, then only after the hero changed.
+	ReleaseMin     int // quests.parkReleaseMin
+	ReleaseRetries int // quests.parkReleaseRetries
 }
 
 // DefaultAutoOptions are the values of the knobs.
 func DefaultAutoOptions() AutoOptions {
-	return AutoOptions{DelaySec: 20, AwayMin: 10, HoldMin: 15, GapMin: 30, DayCap: 6}
+	return AutoOptions{DelaySec: 20, AwayMin: 10, HoldMin: 15, GapMin: 30, DayCap: 6, ReleaseMin: 10, ReleaseRetries: 3}
 }
 
 func mins(n int) time.Duration {
@@ -50,6 +54,10 @@ type AutoInput struct {
 	Level int
 	Torso bool
 	Merc  bool
+	// The wake of a released chunk whose timed retries are spent (release.go): the gold carried and stashed, and a
+	// fingerprint of the worn gear ("" unknown: never a change).
+	Gold int
+	Kit  string
 }
 
 // AutoKind is what a tick did.
@@ -84,6 +92,7 @@ type autoState struct {
 	muted   map[string]bool // chunks whose countdown the player cancelled, until they leave the offer
 	tried   map[string]bool // chunks the board handed in (or tried to) this process
 	why     string          // why an opted-in offer does not start now, in words
+	lastIn  AutoInput       // the input of the last tick (ReleaseHolds words the rows with it)
 	logged  string          // the last why that was logged, so a lasting reason logs once
 }
 
@@ -211,15 +220,10 @@ func (e *Exec) AwayEvents() ([]AutoEvent, error) {
 // plan's event log, so a restart cannot reset them.
 func (e *Exec) autoGate(plan Plan, in AutoInput, now time.Time) string {
 	o := e.o.Auto
+	if why := e.stateGate(in, now); why != "" {
+		return why
+	}
 	switch {
-	case in.Paused:
-		return "the bot is paused"
-	case !e.ax.hold.IsZero() && now.Sub(e.ax.hold) < mins(o.HoldMin):
-		return "you paused or reset a moment ago"
-	case !in.Calm:
-		return "a fight is on"
-	case e.o.Mode == "idle":
-		return "the mode is idle, which waits for you"
 	case o.DayCap <= 0:
 		return "auto-start is limited to zero starts a day"
 	}
@@ -241,6 +245,22 @@ func (e *Exec) autoGate(plan Plan, in AutoInput, now time.Time) string {
 	}
 	if day >= o.DayCap {
 		return fmt.Sprintf("the limit of %d auto-starts a day is reached", o.DayCap)
+	}
+	return ""
+}
+
+// stateGate is the part of autoGate that every start by the board obeys, the release retry too (it has no rate limit of
+// its own beyond its back-off). Callers hold ax.am.
+func (e *Exec) stateGate(in AutoInput, now time.Time) string {
+	switch {
+	case in.Paused:
+		return "the bot is paused"
+	case !e.ax.hold.IsZero() && now.Sub(e.ax.hold) < mins(e.o.Auto.HoldMin):
+		return "you paused or reset a moment ago"
+	case !in.Calm:
+		return "a fight is on"
+	case e.o.Mode == "idle":
+		return "the mode is idle, which waits for you"
 	}
 	return ""
 }
@@ -270,6 +290,12 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) 
 			if cv.Reason != ReadySafe {
 				if held == "" {
 					held = v.Title + " is not safe enough to start by itself; it waits for you"
+				}
+				continue
+			}
+			if why := releaseHold(e.o.Auto, plan.releaseOf(Difficulties[diff], v.ID, cv.ID), in, e.o.Now()); why != "" {
+				if held == "" {
+					held = v.Title + ": " + why
 				}
 				continue
 			}
@@ -324,10 +350,17 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 		e.ax.hold = now
 		e.dropPendingLocked("the bot is paused")
 	}
+	e.ax.lastIn = in
 	away := e.awayAt(now, e.o.Auto)
 	e.ax.am.Unlock()
 
 	e.autoRetryTick(plan, diff, in, now) // a parked boss counts as open below: lift it first when the retry rule allows
+	if _, ok := e.releaseTick(in, now); ok {
+		// a park older than quests.parkReleaseMin no longer holds the board: derive again, the other quests are free
+		if vs2, _, _, err := e.derive(); err == nil {
+			vs = vs2
+		}
+	}
 	if p2, _, err := e.st.Load(); err == nil {
 		plan = p2
 	}
@@ -367,6 +400,12 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 			e.setWhyLocked(reason)
 		}
 		e.ax.am.Unlock()
+		if cand.Quest == "" {
+			// no quest wants the board by itself: a chunk the board released may go again once its back-off is over
+			if act, ok := e.parkRetryLocked(vs, plan, diff, in, now); ok {
+				return act, nil
+			}
+		}
 		return AutoAct{}, nil
 	}
 	if why := e.autoGate(plan, in, now); why != "" {

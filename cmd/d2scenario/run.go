@@ -317,6 +317,7 @@ func cmdExecOne(args []string) error {
 	res.BudgetMin = s.Budget.VirtualMin
 	res.WallSec = int(time.Since(start).Seconds())
 	res.Prov = collectProv(*bot)
+	res.Basis = runBasis(s, r, *dir)
 	res.Prov.Pace = scenario.PaceOf(res.VirtualMin, res.WallSec)
 	res.Prov.Parallel = slotParallel()
 	if s.Budget.StopOn != "" { // VOID against FAIL, then the official record (card officialrows)
@@ -506,6 +507,13 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		kw = newKillWatch(trace, newKillStop(boss.Code, s.Budget.StopGrace()), stopBot)
 		kw.Start()
 	}
+	var cs *clvlStop
+	if s.Budget.StopOn == scenario.StopOnLevel {
+		la, _ := s.LevelAssert()
+		cs = newClvlStop(la.Min)
+		kw = newKillWatch(trace, cs, stopBot)
+		kw.Start()
+	}
 	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
 	stoppedAt := ""
 	if sw != nil {
@@ -559,7 +567,13 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		lb, _ := os.ReadFile(trace)
 		res.VirtualMin = lastVirtualMin(lb)
 	}
-	if s.Budget.StopOn != "" || seeded.Entry != nil {
+	if cs != nil { // a level stop: the minutes come from the bot's own clock at the minute line that read the level, never the cap
+		res.Leveling = cs.record()
+		if cs.didFire() {
+			res.VirtualMin = res.Leveling.MinToTarget
+		}
+	}
+	if s.Budget.StopOn == scenario.StopOnBossKilled || seeded.Entry != nil {
 		res.Official = &scenario.OfficialRecord{Entry: seeded.Entry}
 		if bossStopped {
 			res.Official.StoppedOn = fmt.Sprintf("%s + %d s", s.Budget.StopOn, s.Budget.StopGrace())
@@ -1514,4 +1528,39 @@ func grantLevelMana(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, 
 		}
 	}
 	return nil
+}
+
+// runBasis records what the display label needs beyond the result itself (internal/scenario/runlabel.go): the effective
+// equip policy (a measured run's bot decides gear unless the row sets resource.gearDecisions to 0), whether the seed is in
+// a register and the state of the tree the runner came from. Git failures leave the tree not clean, never clean by guess.
+func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasis {
+	knobs := map[string]any{}
+	for k, v := range s.Trigger.Knobs {
+		knobs[k] = v
+	}
+	knobs = envKnobs(knobs, os.Getenv("D2SCEN_KNOBS"))
+	st := gitRepoState(dir)
+	// The register is read from the checkout the runner runs in (git root of dir), so a lab host with a real checkout
+	// finds it. A mirror without .git (the Mac and Windows labs) carries MIRROR_FACTS.json from its dispatcher instead
+	// (docs/process/run-labels.md); with neither there are no register bytes and the run is Unverified.
+	var reg []byte
+	clean, onMain, source, note := st.Root != "" && len(st.Dirty) == 0, st.OnMain, "git", ""
+	switch {
+	case st.Root != "":
+		reg = scenario.ReadHeldOut(st.Root)
+	default:
+		if root := scenario.FindMirrorRoot(dir); root != "" {
+			mb := scenario.ReadMirrorBasis(root)
+			reg, clean, onMain, source, note = mb.Register, mb.TreeClean, mb.OnMain, "mirror", mb.Note
+		}
+	}
+	return &scenario.RunBasis{
+		GearDecisions:  scenario.KnobOn(knobs, scenario.KnobGearDecisions, true),
+		GearScore:      scenario.KnobOn(knobs, scenario.KnobGearScore, false),
+		SeedRegistered: scenario.SeedRegistered(reg, r.Seed),
+		TreeClean:      clean,
+		OnMain:         onMain,
+		Source:         source,
+		Note:           note,
+	}
 }

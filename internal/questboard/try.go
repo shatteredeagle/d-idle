@@ -54,6 +54,11 @@ func (e *Exec) AcceptTry(quest, chunk string) (refused string, err error) {
 		return refused, err
 	}
 	e.try = ChunkKey(quest, chunk)
+	if e.boardLegacy() {
+		e.unparkRefs([]Ref{{quest, chunk}})
+	} else {
+		e.unparkRefs(e.lastChanged)
+	}
 	e.o.Log("override: try anyway", "chunk", e.try, "refused", refused)
 	return refused, nil
 }

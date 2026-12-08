@@ -7,7 +7,7 @@
 # Usage: tools/precommit-cards.sh [--base REF] [--staged]   (default base origin/main; --staged: leakcheck the index only, for the hook)
 # Install as a git hook: tools/install-hooks.sh. Exit 0 clean, 1 on a finding. Skip once with SKIP_CARD_CHECKS=1.
 set -u
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 2
+cd "$(dirname "$0")/.." || exit 2
 [ "${SKIP_CARD_CHECKS:-}" = 1 ] && { echo "precommit-cards: skipped (SKIP_CARD_CHECKS=1)"; exit 0; }
 base=origin/main staged=0
 while [ $# -gt 0 ]; do
@@ -35,8 +35,8 @@ agent/*)
 *) echo "skip  cardstate, ownscheck (branch $branch is not agent/*)" ;;
 esac
 if [ $staged = 1 ]; then
-	run "leakcheck (staged)" go run ./cmd/leakcheck -mode fail -staged
+	run "leakcheck (staged)" tools/leakcheck.sh -mode fail -staged
 else
-	run "leakcheck (diff against $base)" go run ./cmd/leakcheck -mode fail -staged -range "$base..HEAD"
+	run "leakcheck (diff against $base)" tools/leakcheck.sh -mode fail -base "$base"
 fi
 exit $fail

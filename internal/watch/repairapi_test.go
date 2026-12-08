@@ -111,7 +111,7 @@ func TestShippedRepairRowMatchesModesAndLadder(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if row.Default != "manual" || row.Default != modes.Default {
+	if row.Default != "always" || row.Default != modes.Default {
 		t.Fatalf("default %q / %q", row.Default, modes.Default)
 	}
 	if len(row.Options) != len(modes.Modes) {
@@ -170,7 +170,7 @@ func TestPolicyRepairModesLockedUntilBought(t *testing.T) {
 			}
 			return false, 0, ""
 		})
-		if sheet.CurrentOption("repair") != "manual" {
+		if sheet.CurrentOption("repair") != "always" {
 			t.Fatalf("%s: start option %q", class, sheet.CurrentOption("repair"))
 		}
 		if _, _, err := sheet.Set("repair", "hour"); !errors.Is(err, ErrPolicyLocked) {
@@ -186,7 +186,7 @@ func TestPolicyRepairModesLockedUntilBought(t *testing.T) {
 				continue
 			}
 			for _, o := range r.Options {
-				if want := o.ID != "manual"; o.Locked != want || (want && o.Price <= 0) {
+				if want := o.ID == "break" || o.ID == "hour" || o.ID == "half"; o.Locked != want || (want && o.Price <= 0) {
 					t.Errorf("%s: option %s locked=%v price=%d", class, o.ID, o.Locked, o.Price)
 				}
 			}
@@ -202,8 +202,11 @@ func TestPolicyRepairModesLockedUntilBought(t *testing.T) {
 		if c.ModeID() != "hour" {
 			t.Errorf("%s: controller mode %q", class, c.ModeID())
 		}
-		if _, _, err := sheet.Set("repair", "always"); !errors.Is(err, ErrPolicyLocked) {
-			t.Errorf("%s: always opened by another purchase: %v", class, err)
+		if _, _, err := sheet.Set("repair", "half"); !errors.Is(err, ErrPolicyLocked) {
+			t.Errorf("%s: half opened by another purchase: %v", class, err)
+		}
+		if _, _, err := sheet.Set("repair", "manual"); err != nil {
+			t.Errorf("%s: the free manual policy refused: %v", class, err)
 		}
 	}
 }
@@ -234,6 +237,21 @@ func TestGearAlertsOncePerChange(t *testing.T) {
 	v = alertsOf(r, 0)
 	if len(v.Alerts) != 2 || v.Alerts[1].Rule != "gear_broken" || !strings.Contains(v.Alerts[1].Text, "Sword") {
 		t.Fatalf("broken: %+v", v.Alerts)
+	}
+	if strings.Contains(v.Alerts[1].Text, "Repair now") || strings.Contains(v.Alerts[1].Text, "?") {
+		t.Errorf("broken gear is a statement, not a question: %q", v.Alerts[1].Text)
+	}
+	// the hero repairs it: a statement in the feed, and no Needs you row at any point
+	fixedTorso, _ := repair.Classify("torso", "Plate", 100, 100, 30)
+	fixedHand, _ := repair.Classify("rhand", "Sword", 100, 100, 30)
+	conds = []repair.Cond{ok, fixedTorso, fixedHand}
+	a.Tick()
+	v = alertsOf(r, 0)
+	if len(v.Alerts) != 3 || v.Alerts[2].Rule != "gear_repaired" || v.Alerts[2].Text != "Repaired your Plate, Sword." {
+		t.Fatalf("repaired: %+v", v.Alerts)
+	}
+	if n := len(r.hub.Glance().Needs); n != 0 {
+		t.Errorf("gear states raised %d needs", n)
 	}
 }
 

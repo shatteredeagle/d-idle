@@ -231,7 +231,7 @@ type Wizard struct {
 	Tables     Tables                 // game file rules
 	Classes    []Class                // from LoadClasses
 	DefaultCls string                 // class id
-	SaveDirs   []string               // engine save folders outside Data (EngineSaveDirs)
+	SaveDirs   []string               // engine save folders outside Data (enginesave.EngineDirs)
 	OfferPatch bool                   // --offer-patch: a wrong_version folder may be offered the vendor patch
 	Patch      PatchSource            // where the patch is
 	Download   func(context.Context, PatchSource, string) (string, error)

@@ -65,6 +65,9 @@ func TestGoldenViews(t *testing.T) {
 	}
 }
 
+// The golden file keeps its old name "thoughts-confirm": since 2026-12-05 the Paladin sim is no longer risky (softcore and
+// hardcore decide the same), so the view shows the learned rule in the feed and no confirm thought; the confirm shape is
+// pinned by the decide store tests.
 func TestGoldenRuleViews(t *testing.T) {
 	r := newRig(t, "paladin")
 	r.fight()

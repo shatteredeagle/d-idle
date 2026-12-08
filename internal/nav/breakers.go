@@ -77,9 +77,15 @@ func (n *Navigator) blockers(o *obs, levelNo int, withSpent bool) []blocker {
 		for i := range o.snap.Objects {
 			u := &o.snap.Objects[i]
 			dup := false
-			for _, b := range all {
+			for i := range all {
+				b := &all[i]
 				if dist(b.at, input.Point{X: u.X, Y: u.Y}) <= 2 {
 					dup = true
+					// a preset has no unit id; the listed object at the same spot carries the one Interact needs (d2dsrc:
+					// NPCIDBase + preset index), without it the interact is refused and the gate stays sealed
+					if b.id == 0 && b.class == u.Class {
+						b.id = u.ID
+					}
 				}
 			}
 			if !dup {
@@ -175,16 +181,22 @@ func (n *Navigator) breakBlockers(ctx context.Context, o *obs, levelNo int) (boo
 		}
 		return false, nil
 	}
-	b := bl[0]
+	n.log.Info("nav: breakable objects seal the way to the gate, breaking one", "to", levelNo, "object", bl[0].at, "class", bl[0].class, "from", o.pos, "sealing", len(bl))
+	n.breakAt(ctx, o, bl[0], levelNo)
+	return true, nil
+}
+
+// breakAt walks next to the breakable object b, operates it once and lets the planner re-read the grid; the attempt is
+// booked in doorTried (maxBreakTries bounds it). Shared by breakBlockers and the transition executor's obstacle handler.
+func (n *Navigator) breakAt(ctx context.Context, o *obs, b blocker, levelNo int) {
 	if n.doorTried == nil {
 		n.doorTried = map[d2map.Point]int{}
 	}
 	n.doorTried[d2map.Point{X: b.at.X, Y: b.at.Y}]++
-	n.log.Info("nav: breakable objects seal the way to the gate, breaking one", "to", levelNo, "object", b.at, "class", b.class, "from", o.pos, "sealing", len(bl))
 	err := n.walk(ctx, func(*obs) (input.Point, float64, error) { return b.at, 5, nil }, goalOpts(b.at, false))
 	if err != nil && !errors.Is(err, ErrAlreadyThere) {
-		n.log.Info("nav: could not reach the breakable object", "err", err)
-		return true, nil
+		n.log.Info("nav: could not reach the breakable object", "err", err, "to", levelNo)
+		return
 	}
 	tg := input.Target{Type: uint32(d2.TypeObject), ID: b.id, Pos: b.at}
 	if ierr := n.in.Interact(tg); ierr != nil {
@@ -197,7 +209,6 @@ func (n *Navigator) breakBlockers(ctx context.Context, o *obs, levelNo int) (boo
 		}
 		n.invalidate()
 	}
-	return true, nil
 }
 
 // blockedErr is the error ExitTo returns when objects seal the way and none can be broken any more.

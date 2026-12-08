@@ -17,10 +17,9 @@ You bring your own Diablo II 1.14d game files. No game files are in this reposit
 ## Status
 
 - Pre-release: the first stand-alone bundles are published as a pre-release,
-  [didle-v0.1.3](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.3), for Linux and Windows. Expect rough edges.
-- Checked so far: the bundle drill for 0.1.3 downloaded the release into an empty folder, checked the hashes, ran the
-  launcher's own checks on Linux and Windows and compared the licence files ([docs/probes/bundle-drill-0.1.3.md](docs/probes/bundle-drill-0.1.3.md)).
-  That drill did not play a hero with a real game folder, and a Windows machine without the Visual C++ runtime was not tested.
+  [didle-v0.1.5](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.5), for Linux, Windows and (new, Apple silicon with macOS 15 or newer only; signed with the project's Developer ID and notarized by Apple; tested on the project's own Macs only; the release carries the tar.gz, a dmg installer is not attached yet) macOS. Expect rough edges.
+- Checked so far: the bundle drill for 0.1.5 built the Linux bundle from the release commit, checked the hashes and the launcher's own checks and compared the licence files ([docs/probes/bundle-drill-0.1.5.md](docs/probes/bundle-drill-0.1.5.md)); the 0.1.3 drill did the same on Linux and Windows ([docs/probes/bundle-drill-0.1.3.md](docs/probes/bundle-drill-0.1.3.md)).
+  Neither drill played a hero with a real game folder, and a Windows machine without the Visual C++ runtime was not tested. The official arena rows were not rerun for 0.1.5, so this release claims no new verified numbers (release notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md)).
 - What the bot can play: the longest unattended results are in early Normal Act 1 with a Sorceress; Acts 2 to 5, Nightmare,
   Hell and the other classes are code, offline simulations and short runs, not proven play. The evidence for every row is in
   [docs/capabilities.md](docs/capabilities.md); the generated project state is [docs/plan/STATUS.md](docs/plan/STATUS.md).
@@ -28,16 +27,18 @@ You bring your own Diablo II 1.14d game files. No game files are in this reposit
   a skill is called proven only after a lab run on d2d with no memory writes after the start.
 - Fidelity: d2d differs from the original game. We measure the gap and have not closed it ([docs/d2d-baselines-early.md](docs/d2d-baselines-early.md)).
 
-## Install the stand-alone bundle (Linux, Windows)
+## Install the stand-alone bundle (Linux, Windows, macOS arm64)
 
-One folder, no installer, no Docker. Download from the [release page](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.3):
+One folder, no installer, no Docker. Download from the [release page](https://github.com/shatteredeagle/d-idle/releases/tag/didle-v0.1.5):
 
 | File | What |
 |---|---|
-| `didle-<version>-linux-x86_64.tar.gz`, `didle-<version>-windows-x86_64.zip` | the bundles |
+| `didle-<version>-linux-x86_64.tar.gz`, `didle-<version>-windows-x86_64.zip`, `didle-<version>-darwin-arm64.tar.gz` (macOS) | the bundles |
 | `SHA256SUMS` | hashes of the files above |
 | `MANIFEST.json`, `MANIFEST.json.sig` | the release manifest and its signature (checked by the updater) |
 | `SOURCE.txt` | where the source of each shipped binary is |
+
+macOS: unpack the `darwin-arm64.tar.gz` and start `didle` (Developer ID signed and notarized; Apple silicon, macOS 15 or newer). The dmg installer with `d.idle.app` is built in CI but not attached to this release yet.
 
 > **Windows: you will see "Windows protected your PC".** That is expected. The Windows program is not signed yet (signing is a later
 > decision), so Windows SmartScreen does not know it. If you trust the download (check the hash in step 1 first if you want to be sure),
@@ -59,7 +60,7 @@ Player guide (first hour, where files and saves live, the launcher's messages): 
 
 - **Your own Diablo II: Lord of Destruction at version 1.14d** (not Diablo II: Resurrected). A folder or a `.zip` of it. The launcher only reads it.
 - **Linux (x86_64):** glibc 2.38 or newer and libstdc++ with GLIBCXX 3.4.32 or newer (read from the shipped files with `readelf`; not run on an
-  older distribution) ([drill](docs/probes/bundle-drill-0.1.3.md), section 3). The release manifest's note says glibc 2.41; that is the build gate's ceiling, not the real floor.
+  older distribution) ([drill](docs/probes/bundle-drill-0.1.3.md), section 3; same engine build in 0.1.5). The 2.41 in the release gate is its ceiling, not the real floor.
 - **Windows (x86_64):** the bundle ships the Visual C++ runtime DLLs it needs next to the engine. It ran on a PC that has the runtime installed;
   a PC without it is untested.
 - Offline single player only. Nothing here talks to Battle.net.
@@ -70,6 +71,7 @@ didle never checks or downloads by itself. `didle --update --check` asks whether
 downloads, verifies signature, size and hash, stages the new version and asks before installing; `didle --rollback` goes back one
 version. Your `data/` folder is never replaced. A once-per-start version check can be switched on in the settings
 (`update_check`, default off), and `DIDLE_UPDATE=off` disables every outbound update call. Details: [docs/standalone-update.md](docs/standalone-update.md).
+Install 0.1.5 by hand: stop didle, download the bundle for your system, unpack over the old folder (your hero saves stay in your data folder). 0.1.4 and earlier cannot update themselves to this release (details: docs/design/update-path-2026-12-08.md). Automatic updates are off by default (`update_check`) and the update path is being finished: see Known issues in the release notes.
 
 ### Licence and source
 

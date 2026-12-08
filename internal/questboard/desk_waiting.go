@@ -43,8 +43,9 @@ func waitingFor(on, ok bool, word Word) string {
 // runs nothing. nil when there are none.
 func (d *Desk) WaitingLines() []string {
 	v := d.View()
+	lines := choiceWaitingLines(v)
 	if !v.Enabled || v.Running != nil || v.Awaiting != nil || v.Blocked != nil || v.Paused {
-		return nil
+		return lines
 	}
 	var names []string
 	for _, q := range v.Quests {
@@ -55,7 +56,7 @@ func (d *Desk) WaitingLines() []string {
 		}
 	}
 	if len(names) == 0 {
-		return nil
+		return lines
 	}
-	return []string{"Waiting for you to start: " + strings.Join(names, ", ") + "."}
+	return append(lines, "Waiting for you to start: "+strings.Join(names, ", ")+".")
 }

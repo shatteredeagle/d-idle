@@ -65,12 +65,52 @@
   .cs-chipbtn:has(input:focus-visible) { outline: 2px solid var(--d-focus); outline-offset: 2px; }
   .cs-chipbtn input { inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--d-accent); }
 
+  /* The Setup page (card uisetup): one view in place of the list, one step at a time; every control 44 px or more. */
+  .cs-setup { flex: 1 1 auto; min-block-size: 0; overflow-y: auto; overflow-x: hidden; padding: var(--d-sp-3) var(--d-sp-4) var(--d-sp-5); display: grid; gap: var(--d-sp-3); align-content: start; max-inline-size: 40rem; inline-size: 100%; margin-inline: auto; box-sizing: border-box; }
+  .cs-setup-h { margin: 0; font: 600 var(--d-fs-3)/var(--d-lh-tight) var(--d-font-display); }
+  .cs-setup-h:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+  .cs-step { margin: 0; color: var(--d-text-2); font-size: var(--d-fs-1); }
+  .cs-setup-body { display: grid; gap: var(--d-sp-3); min-inline-size: 0; justify-items: start; }
+  .cs-setup-body > * { max-inline-size: 100%; }
+  .cs-gameok, .cs-gamebad { margin: 0; padding: var(--d-sp-2) var(--d-sp-3); border-radius: var(--d-r-2); overflow-wrap: anywhere; }
+  .cs-gameok { background: var(--d-state-bg-ok); border: var(--d-bw) solid var(--d-good); }
+  .cs-gamebad { background: var(--d-state-bg-warn); border: var(--d-bw) solid var(--d-warn); }
+  .cs-opts { display: grid; gap: var(--d-sp-2); margin: 0; padding: 0; border: 0; min-inline-size: 0; inline-size: 100%; }
+  .cs-opts legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the step heading is the visible label */
+  .cs-opt { display: flex; align-items: flex-start; gap: var(--d-sp-3); min-block-size: 44px; box-sizing: border-box; padding: var(--d-sp-2) var(--d-sp-3); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-2); background: var(--d-surface-1); cursor: pointer; }
+  .cs-opt:has(input:checked) { border-color: var(--d-accent); border-inline-start-width: 4px; background: var(--d-surface-2); }
+  .cs-opt:has(input:focus-visible) { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+  .cs-opt:has(input:disabled) { opacity: .6; cursor: not-allowed; }
+  .cs-opt input { flex: none; inline-size: 24px; block-size: 24px; margin: 0; accent-color: var(--d-accent); }
+  .cs-opt-text { display: grid; gap: 2px; min-inline-size: 0; }
+  .cs-opt-name { overflow-wrap: anywhere; }
+  .cs-opt-sub { color: var(--d-text-2); font-size: var(--d-fs-1); overflow-wrap: anywhere; }
+  /* The plan step (card uisetupplan): a card says what the plan is, how it plays and what the hero shows at 12, 18 and 30. */
+  .cs-plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--d-sp-2); }
+  .cs-chip { display: inline-flex; align-items: center; padding: 2px var(--d-sp-2); border: var(--d-bw) solid var(--d-line-strong); border-radius: var(--d-r-2); font-size: var(--d-fs-1); color: var(--d-text-2); overflow-wrap: anywhere; }
+  .cs-chip-def { border-color: var(--d-accent); color: var(--d-text); font-weight: 600; }
+  .cs-chips { display: flex; flex-wrap: wrap; gap: var(--d-sp-1) var(--d-sp-2); }
+  .cs-see-h { font-size: var(--d-fs-1); font-weight: 600; color: var(--d-text-2); margin-block-start: var(--d-sp-1); }
+  .cs-see { margin: 0; padding-inline-start: 1.1em; display: grid; gap: 2px; font-size: var(--d-fs-1); color: var(--d-text-2); }
+  .cs-see li { overflow-wrap: anywhere; }
+  .cs-foot { margin: 0; font-size: var(--d-fs-1); color: var(--d-text-2); }
+  .cs-comm { border: var(--d-bw) dashed var(--d-line-strong); border-radius: var(--d-r-2); padding: 0 var(--d-sp-3) var(--d-sp-2); display: grid; gap: var(--d-sp-2); }
+  .cs-comm:not([open]) { padding-block-end: 0; }
+  .cs-comm-sum { display: flex; align-items: center; min-block-size: 44px; cursor: pointer; font-weight: 600; }
+  .cs-comm-sum:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+  .cs-comm > .cs-sub { margin: 0; }
+  .cs-sum { display: grid; grid-template-columns: max-content 1fr; gap: var(--d-sp-1) var(--d-sp-3); margin: 0; }
+  .cs-sum dt { color: var(--d-text-2); } .cs-sum dd { margin: 0; overflow-wrap: anywhere; }
+  .cs-setup .cs-row { justify-content: space-between; }
+  .cs-setup .cs-row .d-btn { min-inline-size: 7rem; align-items: center; }
+
   @media (max-width: 700px) {
     .cs-head { padding: var(--d-sp-1) var(--d-sp-3); gap: var(--d-sp-1) var(--d-sp-2); }
     .cs-head h1 { font-size: var(--d-fs-3); }
     .cs-main { padding: var(--d-sp-2) var(--d-sp-3) var(--d-sp-4); gap: var(--d-sp-3); }
     .cs-sheet { align-items: end; padding: 0; }
     .cs-sheet-card { inline-size: 100%; border-end-start-radius: 0; border-end-end-radius: 0; }
+    .cs-setup { padding: var(--d-sp-2) var(--d-sp-3) var(--d-sp-4); }
     .cs-now { margin-inline-start: 0; flex: 1 1 100%; order: 3; }
   }
   @media (prefers-reduced-motion: no-preference) {

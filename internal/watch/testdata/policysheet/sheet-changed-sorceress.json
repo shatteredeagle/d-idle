@@ -5,8 +5,8 @@
  "rows": [
   {
    "id": "repair",
-   "label": "Repair gear",
-   "help": "When the hero repairs its gear in town.",
+   "label": "Repairs",
+   "help": "When the hero mends its gear in town.",
    "current": "default",
    "default": "default",
    "changed": false,
@@ -16,92 +16,30 @@
      "label": "Repair under 30 percent durability (today's rule)",
      "current": true,
      "default": true
-    },
-    {
-     "id": "low",
-     "label": "Repair only under 20 percent",
-     "current": false,
-     "rules": [
-      "Repair gear now? (durability lt20): repair",
-      "Repair gear now? (always): skip repair"
-     ]
-    },
-    {
-     "id": "always",
-     "label": "Repair every town visit",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Pays for repairs that are not needed yet.",
-     "rules": [
-      "Repair gear now? (always): repair"
-     ]
-    },
-    {
-     "id": "never",
-     "label": "Never repair",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Gear wears out; defence and damage fall until it breaks.",
-     "rules": [
-      "Repair gear now? (always): skip repair"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
-   "id": "restock",
-   "label": "Spend spare gold on belt potions",
-   "help": "Whether a trip with little gold still tops up the belt before buying scrolls.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Top up when the trip has the gold (today's rule)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "always",
-     "label": "Always top up the belt first",
-     "current": false,
-     "rules": [
-      "Restock belt potions now? (always): restock"
-     ]
-    },
-    {
-     "id": "never",
-     "label": "Never top up on a poor trip",
-     "current": false,
-     "suboptimal": true,
-     "risk": "The belt stays thin after a poor trip.",
-     "rules": [
-      "Restock belt potions now? (always): not now"
-     ]
     }
    ],
    "effectNote": "Not changed. This row follows today's behaviour."
   },
   {
    "id": "town",
-   "label": "When to go to town",
-   "help": "What sends the hero home on its own: a full pack, a thin belt, or nothing.",
+   "label": "Trips to town",
+   "help": "What sends the hero home.",
    "current": "default",
    "default": "default",
    "changed": false,
    "options": [
     {
      "id": "default",
-     "label": "Resource rule: pack at 80 percent or a thin belt (today's rule)",
+     "label": "Usual",
      "current": true,
-     "default": true
+     "default": true,
+     "says": "Home when the pack is nearly full or the belt runs thin."
     },
     {
      "id": "early",
-     "label": "Go early: half belt or pack at 80 percent",
+     "label": "Early",
      "current": false,
+     "says": "Home sooner: half a belt or a mostly full pack.",
      "rules": [
       "Go to town now? (belt half|low): go to town",
       "Go to town now? (packused ge80): go to town",
@@ -110,171 +48,14 @@
     },
     {
      "id": "pack",
-     "label": "Only when the pack is full",
+     "label": "Pack only",
      "current": false,
      "suboptimal": true,
      "risk": "The belt can run dry far from town.",
+     "says": "Home only when the pack is full. The belt can run dry far from town.",
      "rules": [
       "Go to town now? (packused ge80): go to town",
       "Go to town now? (always): keep going"
-     ]
-    },
-    {
-     "id": "never",
-     "label": "Never on its own",
-     "current": false,
-     "suboptimal": true,
-     "risk": "The pack fills and the belt empties; only a death or an order brings the hero home.",
-     "rules": [
-      "Go to town now? (always): keep going"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
-   "id": "return",
-   "label": "Leaving town",
-   "help": "Whether the hero goes back out after a town visit.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Go back out when the field gate allows (today's rule)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "fullkit",
-     "label": "Wait in town until the kit is full",
-     "current": false,
-     "applies": "part",
-     "note": "A 'no' becomes a restock round, bounded by the gate's restock limit; a 'yes' never lifts a refusal (docs/t0-slice.md).",
-     "rules": [
-      "Return to the field after town? (kit THIN|NONE): stay in town"
-     ]
-    },
-    {
-     "id": "stay",
-     "label": "Stay in town (restock rounds only)",
-     "current": false,
-     "suboptimal": true,
-     "risk": "The hero stops farming until the restock limit lets it out.",
-     "applies": "part",
-     "note": "A 'no' becomes a restock round, bounded by the gate's restock limit (docs/t0-slice.md).",
-     "rules": [
-      "Return to the field after town? (always): stay in town"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
-   "id": "tp",
-   "label": "A lost town portal scroll",
-   "help": "Buy a scroll when there is none, or walk back.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Buy one when gold allows (today's rule)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "buy",
-     "label": "Always buy one",
-     "current": false,
-     "rules": [
-      "No town portal scroll: buy one or walk? (always): buy a scroll"
-     ]
-    },
-    {
-     "id": "walk",
-     "label": "Always walk back",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Long, dangerous walks, especially from boss areas.",
-     "rules": [
-      "No town portal scroll: buy one or walk? (always): walk back"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
-   "id": "tpreserve",
-   "label": "Town portal scroll reserve",
-   "help": "How many scrolls a poor hero buys once it has its minimal healing kit.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Two scrolls (today's rule)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "three",
-     "label": "Three scrolls",
-     "current": false,
-     "knobs": [
-      "town.tpReserve = 3"
-     ]
-    },
-    {
-     "id": "one",
-     "label": "One scroll",
-     "current": false,
-     "suboptimal": true,
-     "risk": "A dive can start with the only scroll spent.",
-     "knobs": [
-      "town.tpReserve = 1"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
-   "id": "retreat",
-   "label": "When life is low",
-   "help": "What the hero does at low life when the survival step found nothing to drink. The usual potion drinking comes first and does not change.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Today's rule (drink, then portal or leave by life and kit)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "early",
-     "label": "Portal out early when no potion is held",
-     "current": false,
-     "applies": "part",
-     "note": "Acts at the abort step only; the stage-2 urgency key does not carry the life band (U, docs/t0-slice.md).",
-     "rules": [
-      "Life is low: keep fighting, drink, run, portal or leave the game? (drinklife 26-49|50-54|55-64, held none): take a town portal"
-     ]
-    },
-    {
-     "id": "bold",
-     "label": "Keep fighting down to 18 percent",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Death risk rises sharply under 25 percent life.",
-     "applies": "part",
-     "note": "Acts at the abort step only; the stage-2 urgency key does not carry the life band (U, docs/t0-slice.md).",
-     "rules": [
-      "Life is low: keep fighting, drink, run, portal or leave the game? (drinklife 18-25): keep fighting"
      ]
     }
    ],
@@ -282,40 +63,35 @@
   },
   {
    "id": "potionmix",
-   "label": "Potion mix",
-   "help": "What the four belt columns hold, so what the hero buys and refills in town. The default is the build's own plan (casters about half mana, a Barbarian no mana). Rejuvenation columns buy healing until the shop sells rejuvenation. docs/belt-plan.md.",
+   "label": "Belt potions",
+   "help": "What the belt holds.",
    "current": "allmana",
    "default": "default",
    "changed": true,
    "options": [
     {
      "id": "default",
-     "label": "The build's own mix (today's rule)",
+     "label": "Plan's own",
      "current": false,
-     "default": true
+     "default": true,
+     "says": "The mix the plan was written for."
     },
     {
      "id": "balanced",
-     "label": "Balanced: two healing, one mana, one rejuvenation",
+     "label": "Balanced",
      "current": false,
+     "says": "Two healing, one mana, one rejuvenation.",
      "knobs": [
       "resource.beltPlan = 1"
      ]
     },
     {
      "id": "h3m1",
-     "label": "Three healing columns to one mana column",
+     "label": "Mostly healing",
      "current": false,
+     "says": "Three healing columns to one mana.",
      "knobs": [
       "resource.beltPlan = 4"
-     ]
-    },
-    {
-     "id": "h1m1",
-     "label": "Healing and mana in equal parts",
-     "current": false,
-     "knobs": [
-      "resource.beltPlan = 5"
      ]
     },
     {
@@ -327,34 +103,12 @@
      "knobs": [
       "resource.beltPlan = 3"
      ]
-    },
-    {
-     "id": "allhealth",
-     "label": "All healing potions",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Casters run dry of mana and fight with the cheap attack.",
-     "knobs": [
-      "combat.drinkManaPct = 5",
-      "resource.beltPlan = 2",
-      "town.tripMinMPPotions = 0"
-     ]
-    },
-    {
-     "id": "rejuv",
-     "label": "Rejuvenation only",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Expensive, and early on the shop does not sell it, so the belt stays empty.",
-     "knobs": [
-      "resource.beltPlan = 6"
-     ]
     }
    ],
    "effect": {
     "since": 1000,
     "option": "allmana",
-    "text": "Since you changed this to \"All mana potions\" (17 min ago): mana potions drunk: 3, healing potions drunk: 0, rejuvenation potions drunk: 0, deaths: 2, deaths with no potion drunk just before: 1 (U).",
+    "text": "Since the change (17 min ago): mana potions drunk 3, healing potions drunk 0, rejuvenation potions drunk 0, deaths 2, deaths with no potion drunk just before 1.",
     "counters": [
      {
       "counter": "potions_mana",
@@ -391,91 +145,27 @@
    }
   },
   {
-   "id": "potiontier",
-   "label": "Which potions to buy",
-   "help": "Best affordable potions, or the cheapest that are enough.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Best affordable (today's rule)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "cheapest",
-     "label": "Cheapest sufficient",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Weak potions heal little; more drinks and more deaths in a hard fight.",
-     "applies": "record",
-     "note": "The bot does not ask this point yet (docs/t0-slice.md); the choice is stored for when it does.",
-     "rules": [
-      "Which potions to buy? (always): cheapest sufficient"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
-   "id": "belt",
-   "label": "Belt fill",
-   "help": "How full each column of the belt plan (see Potion mix) is refilled in town.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Fill every planned column (today's rule)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "half",
-     "label": "Fill half of each column",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Fewer potions per trip; more trips and thinner fights.",
-     "knobs": [
-      "town.beltFillPct = 50"
-     ]
-    },
-    {
-     "id": "quarter",
-     "label": "Fill a quarter of each column",
-     "current": false,
-     "suboptimal": true,
-     "risk": "The belt is nearly empty after every visit.",
-     "knobs": [
-      "town.beltFillPct = 25"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
    "id": "whites",
-   "label": "Pick up plain (white) items",
-   "help": "How much loot the hero walks to: only keepers, or also what sells.",
+   "label": "Plain items",
+   "help": "How much loot the hero walks to.",
    "current": "default",
    "default": "default",
    "changed": false,
    "options": [
     {
      "id": "default",
-     "label": "Normal pickup (today's rule)",
+     "label": "Usual",
      "current": true,
-     "default": true
+     "default": true,
+     "says": "Picks up the plain items worth carrying."
     },
     {
      "id": "sellable",
-     "label": "Also pick up what sells",
+     "label": "Also sellables",
      "current": false,
      "suboptimal": true,
      "risk": "The pack fills with whites; more town trips.",
+     "says": "Picks up what sells too. The pack fills faster.",
      "knobs": [
       "loot.pickStrictness = 0"
      ]
@@ -486,6 +176,7 @@
      "current": false,
      "suboptimal": true,
      "risk": "Leaves the gold that white items would sell for.",
+     "says": "Leaves the gold plain items would sell for.",
      "knobs": [
       "loot.pickStrictness = 2"
      ]
@@ -495,24 +186,26 @@
   },
   {
    "id": "sell",
-   "label": "Sell junk in town",
-   "help": "Whether the hero sells what the pickit rates as sell.",
+   "label": "Selling",
+   "help": "What happens to junk in town.",
    "current": "default",
    "default": "default",
    "changed": false,
    "options": [
     {
      "id": "default",
-     "label": "Sell junk (today's rule)",
+     "label": "Sell junk",
      "current": true,
-     "default": true
+     "default": true,
+     "says": "Sells what is not worth keeping."
     },
     {
      "id": "keep",
-     "label": "Keep everything",
+     "label": "Keep all",
      "current": false,
      "suboptimal": true,
      "risk": "The pack and the stash fill; the hero stops picking up.",
+     "says": "Sells nothing. The pack and stash fill up.",
      "knobs": [
       "town.sellJunk = 0"
      ]
@@ -521,86 +214,31 @@
    "effectNote": "Not changed. This row follows today's behaviour."
   },
   {
-   "id": "identify",
-   "label": "Identify items",
-   "help": "Scrolls for the items that matter, every item, or nothing.",
-   "current": "default",
-   "default": "default",
-   "changed": false,
-   "options": [
-    {
-     "id": "default",
-     "label": "Scroll for rare and better, leave magic items (today's rule)",
-     "current": true,
-     "default": true
-    },
-    {
-     "id": "all",
-     "label": "Scroll for every item",
-     "current": false,
-     "applies": "part",
-     "note": "The bot does not ask t1.identify yet; only the scroll knob acts (docs/t0-slice.md).",
-     "rules": [
-      "Identify this item: scroll, Cain or leave it? (always): use a scroll"
-     ],
-     "knobs": [
-      "town.idScrollNeed = 0"
-     ]
-    },
-    {
-     "id": "none",
-     "label": "Never identify",
-     "current": false,
-     "suboptimal": true,
-     "risk": "Unidentified finds sell cheap and their worth is never seen.",
-     "applies": "part",
-     "note": "The bot does not ask t1.identify yet; only the scroll knob acts (docs/t0-slice.md).",
-     "rules": [
-      "Identify this item: scroll, Cain or leave it? (always): leave unidentified"
-     ],
-     "knobs": [
-      "town.idScrollTarget = 0"
-     ]
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
    "id": "stash",
-   "label": "A full stash",
-   "help": "Sell the surplus, drop it, or pause.",
+   "label": "Full stash",
+   "help": "What the hero does with a surplus.",
    "current": "default",
    "default": "default",
    "changed": false,
    "options": [
     {
      "id": "default",
-     "label": "Sell the surplus (today's rule)",
+     "label": "Sell it",
      "current": true,
-     "default": true
+     "default": true,
+     "says": "Sells the surplus."
     },
     {
      "id": "drop",
-     "label": "Drop the surplus",
+     "label": "Drop it",
      "current": false,
      "suboptimal": true,
      "risk": "Dropped items are gone for good.",
+     "says": "Drops the surplus for good.",
      "applies": "record",
      "note": "The bot does not ask t1.stash.full yet (docs/t0-slice.md).",
      "rules": [
       "The stash is full: sell, drop or pause? (always): drop the surplus"
-     ]
-    },
-    {
-     "id": "pause",
-     "label": "Pause until the player acts",
-     "current": false,
-     "suboptimal": true,
-     "risk": "The hero idles with a full stash.",
-     "applies": "record",
-     "note": "The bot does not ask t1.stash.full yet (docs/t0-slice.md).",
-     "rules": [
-      "The stash is full: sell, drop or pause? (always): pause"
      ]
     }
    ],
@@ -608,17 +246,18 @@
   },
   {
    "id": "stance",
-   "label": "How boldly the hero fights",
-   "help": "How far the hero notices and chases monsters and how early it backs off. It moves existing fight settings together: how far away a monster is noticed, how long a chase lasts, the life lines for potions and for leaving the game, extra care against champions, and when the potion count sends the hero to town. A melee hero and a caster get different numbers for the same stance (sheet: Knobs).",
+   "label": "Boldness",
+   "help": "How much risk the hero takes in a fight.",
    "current": "default",
    "default": "default",
    "changed": false,
+   "dial": true,
    "options": [
     {
      "id": "cautious",
      "label": "Cautious",
      "current": false,
-     "says": "Cautious: only fights what comes close (noticed within about 4 tiles for a melee hero, 5 for a caster), gives up a chase sooner, drinks a healing potion at 65 percent life, leaves the game at 35 percent, takes extra care with champions and goes to town when 3 healing potions are left.",
+     "says": "Fights only what comes close, drinks early, leaves a fight sooner.",
      "knobs": [
       "bot.clearRadius = 24",
       "combat.championEarlyPct = 20",
@@ -635,13 +274,13 @@
      "label": "Balanced",
      "current": true,
      "default": true,
-     "says": "Balanced: today's behaviour. Monsters within 6 tiles are fought, a healing potion at 55 percent life, the game is left at 25 percent, a town trip at 2 healing potions."
+     "says": "The usual balance of risk and speed."
     },
     {
      "id": "aggressive",
-     "label": "Aggressive",
+     "label": "Bold",
      "current": false,
-     "says": "Aggressive: goes after monsters from farther away (about 8 tiles for a melee hero, 7 for a caster), chases longer, drinks at 50 percent life, leaves the game at 22 percent (20 for a caster), takes less extra care with champions and goes to town only when 1 healing potion is left. A melee hero starts here: it has to walk up to its target.",
+     "says": "Chases from farther away and takes more risk.",
      "knobs": [
       "bot.clearRadius = 36",
       "combat.championEarlyPct = 5",
@@ -655,37 +294,12 @@
     }
    ],
    "effectNote": "Not changed. This row follows today's behaviour."
-  },
-  {
-   "id": "questhints",
-   "label": "How I handle quests in town",
-   "help": "When the hero walks into town it looks at the people who give quests. Hints: it says out loud which quest giver it should visit (when it feels strong enough) or why it is not ready yet. It never changes which quest the campaign works on next. Hints and ask me: the same, and it also asks you the two quest questions it cannot settle alone (which kind of item Charsi should imbue, and whether to do the long Search for Cain chain).",
-   "current": "quiet",
-   "default": "quiet",
-   "changed": false,
-   "options": [
-    {
-     "id": "quiet",
-     "label": "Quiet",
-     "current": true,
-     "default": true,
-     "says": "Quiet: the hero says nothing about quest givers when it enters town. Today's behaviour."
-    },
-    {
-     "id": "hints",
-     "label": "Hints",
-     "current": false,
-     "says": "Hints: when it enters town the hero says which quest giver it is ready to visit, or that something is not for it yet, at most once per visit."
-    },
-    {
-     "id": "ask",
-     "label": "Hints and ask me",
-     "current": false,
-     "says": "Hints and ask me: the same hints, and two questions in the feed: what kind of item Charsi should imbue, and whether to do the Search for Cain chain now. The answers are kept; the campaign plan does not read them yet."
-    }
-   ],
-   "effectNote": "Not changed. This row follows today's behaviour."
   }
  ],
- "legend": "(U) marks a counter whose link to the setting is a guess, not a measurement. 'Not reported' means no event carries it yet."
+ "plan": {
+  "name": "Sorceress Blizzard",
+  "style": "Builds toward ice storms from afar and teleporting between packs.",
+  "proof": "Proof: written for this class, not yet measured on a played hero."
+ },
+ "planHref": "/watch/points"
 }

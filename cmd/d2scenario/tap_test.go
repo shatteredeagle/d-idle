@@ -462,3 +462,221 @@ func TestTapperTapsTryAgainAfterThePark(t *testing.T) {
 		t.Fatal("after tapRetryMax retries the park stands")
 	}
 }
+
+// Card parkedhead (job 20261206-200220-173a4b-f1fcec): a campaign list whose earlier quest the board parked never started
+// Andariel, although the act gate lifted its word to risky and the row read ready: the parked head holds the board, so no
+// row offers Start. The player taps Stop on the parked chunk, plays the other quests, and comes back to it later. The tapper
+// holds no class: the two cases are the Paladin evidence (the Smith parked) and a Sorceress-shaped one (the Countess parked).
+func TestTapperCampaignStopsAParkedHead(t *testing.T) {
+	for _, c := range []struct{ class, parkedQuest, parkedChunk string }{
+		{"Paladin", "tools_of_the_trade", "malus"},
+		{"Sorceress", "forgotten_tower", "countess"},
+	} {
+		b := &board{}
+		srv := httptest.NewServer(b.handler(t))
+		var log strings.Builder
+		tp := newTapper(srv.URL, srv.URL, "tok", c.parkedQuest+",sisters_to_the_slaughter", nil, &log)
+		ctx := context.Background()
+		held := fmt.Sprintf(`{"blocked":{"quest":%q,"chunk":%q,"why":"gave up after 3 tries"},
+		 "offers":[{"quest":"sisters_to_the_slaughter","chunk":"andariel","why":"held","startable":false}],
+		 "quests":[{"id":%q,"chunks":[{"id":%q,"state":"blocked","action":{"verb":"retry"}}]},
+		 {"id":"sisters_to_the_slaughter","chunks":[{"id":"andariel","state":"ready","readiness":"risky"}]}]}`, c.parkedQuest, c.parkedChunk, c.parkedQuest, c.parkedChunk)
+		freed := fmt.Sprintf(`{"quests":[{"id":%q,"chunks":[{"id":%q,"state":"ready","readiness":"risky","action":{"verb":"start"}}]},
+		 {"id":"sisters_to_the_slaughter","chunks":[{"id":"andariel","state":"ready","readiness":"risky","action":{"verb":"start"}}]}]}`, c.parkedQuest, c.parkedChunk)
+		b.set(held)
+		tp.vnow = 100
+		if tap, blocked, _ := tp.Step(ctx); tap != "stop "+c.parkedChunk || blocked {
+			t.Fatalf("%s: a parked head of a campaign: tap %q blocked %v, want stop", c.class, tap, blocked)
+		}
+		tp.vnow = 130
+		if tap, _, _ := tp.Step(ctx); tap != "" {
+			t.Fatalf("%s: stop tapped twice before the board moved: %q", c.class, tap)
+		}
+		b.set(freed)
+		tp.vnow = 160
+		if tap, _, _ := tp.Step(ctx); tap != "start andariel" {
+			t.Fatalf("%s: after the stop the risky Andariel row must be tapped, not the stopped chunk: %q", c.class, tap)
+		}
+		tp.vnow = 100 + tapParkSkipS + 1
+		if tap, _, _ := tp.Step(ctx); tap != "start "+c.parkedChunk {
+			t.Fatalf("%s: after the skip the stopped chunk is tapped again in board order: %q", c.class, tap)
+		}
+		b.mu.Lock()
+		got := strings.Join(b.got, ",")
+		b.mu.Unlock()
+		if want := "/api/quests/" + c.parkedQuest + "/cancel,/api/quests/sisters_to_the_slaughter/start,/api/quests/" + c.parkedQuest + "/start"; got != want {
+			t.Fatalf("%s: posts %s, want %s", c.class, got, want)
+		}
+		// after tapRetryMax stops the chunk stays skipped for the rest of the run
+		for i := 1; i < tapRetryMax; i++ {
+			b.set(held)
+			tp.vnow += 2 * tapParkSkipS
+			tp.Step(ctx)
+		}
+		b.set(freed)
+		tp.vnow += 10 * tapParkSkipS
+		if tap, _, _ := tp.Step(ctx); tap != "start andariel" {
+			t.Fatalf("%s: a chunk stopped %d times stays skipped: %q", c.class, tapRetryMax, tap)
+		}
+		srv.Close()
+	}
+}
+
+// The why-not line of a ready row with no button carries the offer's reason (the evidence log read only `why ""`).
+func TestTapperLogsTheOfferReasonOfAHeldRow(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "sisters_to_the_slaughter", nil, &log)
+	b.set(`{"offers":[{"quest":"sisters_to_the_slaughter","chunk":"andariel","why":"Tools of the Trade is paused and holds the board.","startable":false}],
+	 "quests":[{"id":"sisters_to_the_slaughter","chunks":[{"id":"andariel","state":"ready","readiness":"risky"}]}]}`)
+	tp.Step(context.Background())
+	if !strings.Contains(log.String(), `offer "Tools of the Trade is paused and holds the board."`) {
+		t.Fatalf("log %s", log.String())
+	}
+}
+
+// Job 20261206-225729-3dcf12-8cf1c8 (Paladin seed 2600): the Den hand-in finished at minute 13 and the board kept it as its
+// last hand-in (state done). That view held every later Hand in tap, so The Search for Cain waited for its report hand-in
+// until the bot's 60-minute stall watchdog ended the run. A finished hand-in must not block the next one; a running one must.
+func TestTapperHandsInAgainAfterAFinishedHandIn(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	ctx := context.Background()
+	for _, quests := range []string{"*", "den_of_evil,search_for_cain"} {
+		tp := newTapper(srv.URL, srv.URL, "tok", quests, nil, io.Discard)
+		rows := `"quests":[{"id":"den_of_evil","chunks":[{"id":"clear_den","state":"done"}]},
+		 {"id":"search_for_cain","chunks":[{"id":"report","state":"awaiting_handin","action":{"verb":"handin","label":"Hand in"}}]}]`
+		for _, st := range []string{"done", "failed", "blocked", "confirming"} {
+			b.set(`{"awaiting":{"quest":"search_for_cain","chunk":"report","state":"awaiting_handin"},
+			 "handIn":{"quest":"den_of_evil","chunk":"clear_den","state":"` + st + `"},` + rows + `}`)
+			if tap, _, _ := tp.Step(ctx); tap != "handin report" {
+				t.Fatalf("%s: last hand-in %s: tap %q, want handin report", quests, st, tap)
+			}
+			tp.handing = ""
+		}
+		for _, st := range []string{"running"} {
+			b.set(`{"awaiting":{"quest":"search_for_cain","chunk":"report","state":"awaiting_handin"},
+			 "handIn":{"quest":"den_of_evil","chunk":"clear_den","state":"` + st + `"},` + rows + `}`)
+			if tap, _, _ := tp.Step(ctx); tap != "" {
+				t.Fatalf("%s: hand-in %s: tapped %q while a dialogue is on", quests, st, tap)
+			}
+		}
+	}
+}
+
+// Jobs 20261206-235208-415bd-0c750d and 20261207-001529-87ea4-d7b582 (Paladin arm A, seeds 2600 and 2601): the Cain read
+// hand-in ended "confirming" (dialogue over, evidence pending) and the board kept it; the report chunk then RAN awaiting its
+// tap, and with a run in the view the tapper pressed nothing for 30 virtual minutes.
+func TestTapperHandsInTheRunningReportAfterAConfirmingHandIn(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, io.Discard)
+	b.set(`{"running":{"quest":"search_for_cain","chunk":"report","state":"running"},
+	 "handIn":{"quest":"search_for_cain","chunk":"read","state":"confirming"},
+	 "quests":[{"id":"search_for_cain","chunks":[{"id":"read","state":"done"},
+	  {"id":"report","state":"awaiting_handin","action":{"verb":"handin","label":"Hand in"}}]}]}`)
+	if tap, _, _ := tp.Step(context.Background()); tap != "handin report" {
+		t.Fatalf("tap %q, want handin report", tap)
+	}
+}
+
+// The scripted-taps engine had the same hold as the HTTP tapper: a finished hand-in kept in the view blocked the next one.
+func TestTapEngineHandsInAgainAfterAFinishedHandIn(t *testing.T) {
+	press := func(string, string, string) {}
+	for i, st := range []string{"done", "failed", "blocked", "confirming", "running"} {
+		e := scenario.NewTapEngine(scenario.TapScript{Quest: "*", EveryS: 10})
+		v := boardWith("search_for_cain", "report", "handin")
+		v.Quests[0].Chunks[0].State = "awaiting_handin"
+		v.Awaiting = &questboard.RunView{Quest: "search_for_cain", Chunk: "report"}
+		v.HandIn = &questboard.HandInView{Quest: "den_of_evil", Chunk: "clear_den", State: st}
+		want := "handin report"
+		if i >= 4 {
+			want = "" // a dialogue is still on
+		}
+		if got := e.Poll(v, 10, press); got != want {
+			t.Fatalf("last hand-in %s: tap %q, want %q", st, got, want)
+		}
+	}
+}
+
+// Card tapperrearm: a chunk whose stop budget is spent is left alone only until the hero levels up or an hour of virtual time
+// passes, and never past tapStopHardMax stops. The tapper holds no class: a Paladin-shaped and a Sorceress-shaped campaign.
+func TestTapperRearmsASpentStopBudget(t *testing.T) {
+	for _, c := range []struct{ class, quest, chunk string }{
+		{"Paladin", "tools_of_the_trade", "malus"},
+		{"Sorceress", "forgotten_tower", "countess"},
+	} {
+		var mu sync.Mutex
+		level := 20
+		posts := 0
+		var view string
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			mu.Lock()
+			defer mu.Unlock()
+			switch {
+			case r.Method == http.MethodPost:
+				posts++
+				w.WriteHeader(202)
+			case r.URL.Path == "/api/hero":
+				fmt.Fprintf(w, `{"level":%d}`, level)
+			default:
+				io.WriteString(w, view)
+			}
+		}))
+		held := fmt.Sprintf(`{"blocked":{"quest":%q,"chunk":%q,"why":"gave up"},"quests":[{"id":%q,"chunks":[{"id":%q,"state":"blocked"}]}]}`, c.quest, c.chunk, c.quest, c.chunk)
+		freed := fmt.Sprintf(`{"quests":[{"id":%q,"chunks":[{"id":%q,"state":"ready","action":{"verb":"start"}}]}]}`, c.quest, c.chunk)
+		var log strings.Builder
+		tp := newTapper(srv.URL, srv.URL, "tok", c.quest+",other", nil, &log)
+		ctx := context.Background()
+		step := func(v string, dv float64) string {
+			mu.Lock()
+			view = v
+			mu.Unlock()
+			tp.vnow += dv
+			tap, _, _ := tp.Step(ctx)
+			return tap
+		}
+		tp.vnow = 100
+		for i := 0; i < tapRetryMax; i++ {
+			if tap := step(held, 2*tapParkSkipS); tap != "stop "+c.chunk {
+				t.Fatalf("%s: stop %d: %q", c.class, i+1, tap)
+			}
+		}
+		// spent: no Start, no re-arm without a trigger (less than an hour, same level)
+		if tap := step(freed, 10); tap != "" {
+			t.Fatalf("%s: spent budget but tapped %q", c.class, tap)
+		}
+		if tap := step(freed, 2*tapParkSkipS); tap != "" || strings.Contains(log.String(), "re-armed") {
+			t.Fatalf("%s: re-armed without a trigger: %q\n%s", c.class, tap, log.String())
+		}
+		// level up re-arms
+		mu.Lock()
+		level = 21
+		mu.Unlock()
+		if tap := step(freed, 10); tap != "start "+c.chunk || !strings.Contains(log.String(), "re-armed (level up 20 to 21") {
+			t.Fatalf("%s: level up did not re-arm: %q\n%s", c.class, tap, log.String())
+		}
+		// the cap: a long wait re-arms too, but never past tapStopHardMax stops
+		for tp.stops[c.quest+"/"+c.chunk] < tapStopHardMax {
+			step(held, 2*tapParkSkipS)
+			if tp.spent(c.quest + "/" + c.chunk) {
+				step(freed, tapRearmEveryS+1) // first sight of the spent budget
+				step(freed, tapRearmEveryS+1)
+			}
+		}
+		if !strings.Contains(log.String(), "s waited") {
+			t.Fatalf("%s: no re-arm by waiting:\n%s", c.class, log.String())
+		}
+		if tap := step(freed, 100*tapRearmEveryS); tap != "" {
+			t.Fatalf("%s: tapped after the hard cap: %q", c.class, tap)
+		}
+		if n := tp.stops[c.quest+"/"+c.chunk]; n != tapStopHardMax {
+			t.Fatalf("%s: %d stops, want the cap %d", c.class, n, tapStopHardMax)
+		}
+		srv.Close()
+	}
+}

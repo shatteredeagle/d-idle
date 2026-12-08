@@ -25,6 +25,9 @@ type World struct {
 
 	BeltRows   int  // rows of the belt grid for belt-box clicks (0 = 1, the four-box rig belt)
 	NoAutoBelt bool // d2d: a bought or picked potion lands in the pack, never in the belt
+	// BeltSlotLifts: a click on the paper-doll belt slot lifts the worn belt, never a belt potion (d2d, V lab run 2026-12-07,
+	// card sorcearned); off keeps the old belt-box model (game.exe, U).
+	BeltSlotLifts bool
 
 	Player  d2.Player
 	Items   []d2.Unit // player inventory lists: backpack, belt, stash, equipment
@@ -101,6 +104,8 @@ type World struct {
 	pick     string
 	// ServiceInHand models d2d (V d2d source): the picked item is taken up, served, and stays on the cursor.
 	ServiceInHand bool
+	// ServiceIgnore is the number of item-picker clicks the game swallows (the picker armed but the click did nothing).
+	ServiceIgnore int
 	// MenuInert is the number of dialog-line left clicks the game ignores while the menu flag stays set (V live i5/G2
 	// 2026-10-30: 18 visits where every click from -30 to +15 px did nothing); 1<<30 is "forever".
 	MenuInert int
