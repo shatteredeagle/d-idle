@@ -13,7 +13,7 @@ go build -o "$W/bin/d2bot.$T" ./cmd/d2bot || fail "bot build failed"
 go build -o "$W/bin/d2smoke" ./cmd/d2smoke || fail "judge build failed"
 go build -o "$W/bin/d2cheat" ./cmd/d2cheat || fail "d2cheat build failed"
 cp tools/d2dslot.sh tools/agentrun.sh tools/agentreap.sh "$W/bin/" 2>/dev/null
-B=${D2D_LAB_BIN:-$HOME/d2d-lab/fork/bin/d2d.lab3-labverbs-f75816c6-linuxbuild}
+B=$("$(cd "$(dirname "$0")" && pwd)/lib/d2dbin.sh") || exit 1   # D2D_LAB_BIN wins, else d2d.current (tools/lib/d2dbin.sh)
 # wall time: about 18 virtual minutes per wall minute (docs/soaks/classpacing.md) with margin and startup
 RF=$(( MIN / 12 + 3 ))m
 export D2D_AGENT=smoke D2BOT_RUN=smoke-$T

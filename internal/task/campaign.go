@@ -57,11 +57,18 @@ func (e Entry) baseFloor(w World) int {
 	return max(e.MinLevel, e.noKitFloor(w))
 }
 
+func (w World) kitMin() int {
+	if w.KitMinPotions > 0 {
+		return w.KitMinPotions
+	}
+	return kitMinPotions
+}
+
 func (e Entry) noKitFloor(w World) int {
 	if e.Den && w.DenNoKitMinLevel > 0 {
 		e.NoKitMinLevel = w.DenNoKitMinLevel
 	}
-	if e.NoKitMinLevel > e.MinLevel && !w.HasTP && w.Potions < kitMinPotions {
+	if e.NoKitMinLevel > e.MinLevel && !w.HasTP && w.Potions < w.kitMin() {
 		return e.NoKitMinLevel
 	}
 	return 0

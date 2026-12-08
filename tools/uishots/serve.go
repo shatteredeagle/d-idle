@@ -120,6 +120,7 @@ func serve(addr, class string) error {
 	}
 	m.Handle(watch.ZoneClearRoute, zoneClearFixture())
 	m.HandleFunc("/api/update/status", updateStatusFixture)
+	registerUpdateSettingFixtures(m)
 	m.Handle("/watch/update.js", watch.UpdateHandler(fixtureUpdater{}))
 	m.HandleFunc(watch.GlanceRoute, glanceFixture(sim.Hub))
 	m.HandleFunc(watch.QuestsRoute, questsFixture)

@@ -58,3 +58,40 @@ func TestGoldFarmStaysInTheDenAfterOneDrink(t *testing.T) {
 		}
 	}
 }
+
+// Card hardknobs: the Den potion rule is the old literal pair at the default knobs (zero diff over area x potions x
+// class) and the knobs move it: entry 0 / stay 0 lets a potion-less clvl 1 hero in (the SoloLeveling Den, H03).
+func TestDenPotionKnobsDefaultsAndOverride(t *testing.T) {
+	for _, cl := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, area := range []int{2, areaDenOfEvil} {
+			for potions := 0; potions <= 5; potions++ {
+				for _, lvl := range []int{1, 5} {
+					g, _ := farmRig(t, lvl, cl)
+					ids := []uint32{}
+					for i := 0; i < potions; i++ {
+						ids = append(ids, uint32(701+i))
+					}
+					g.w.belt(ids...)
+					g.w.set(func(w *world) { w.area = area })
+					g.r.poll()
+					s := g.r.latest()
+					old := potions < 2
+					if area == areaDenOfEvil {
+						old = potions < 1
+					}
+					if got := g.r.denKitShort(s); got != old {
+						t.Errorf("%v clvl %d area %d potions %d: default short %v, old rule %v", cl, lvl, area, potions, got, old)
+					}
+					c := &g.r.e.Tune.Campaign
+					if c.DenPotionEntry != 2 || c.DenPotionStay != 1 || c.DenWaiverPotions != 2 || c.DenYieldGap != 1 || c.KitMinPotions != 3 {
+						t.Fatalf("defaults moved: %+v", *c)
+					}
+					c.DenPotionEntry, c.DenPotionStay = 0, 0
+					if g.r.denKitShort(s) {
+						t.Errorf("%v clvl %d area %d potions %d: entry/stay 0 still short", cl, lvl, area, potions)
+					}
+				}
+			}
+		}
+	}
+}
