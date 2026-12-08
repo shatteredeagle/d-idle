@@ -17,7 +17,7 @@ branch: agent/planrespecgold
 lane: next
 ship: dark
 verified: U
-result: "Paid plan switch wired to the fork verb debug respecgold (private fork branch didle/respec-gold-20261208): the bot pays the stash (paygold) then resets without the free token; GoldReady is true only when caps list vault.paygold and hero.respecgold. Knob respec.planSwitch stays default 0. Fakes only (free spent + gold ok on two classes, gold short, no verb = plain refusal); not run live, no lab run."
+result: "Paid plan switch wired to the fork verb debug respecgold (private fork branch didle/respec-gold-20261208, commit bd4dcbf6f): the bot pays the stash (paygold) then resets without the free token; GoldReady is true only when caps list vault.paygold and hero.respecgold. Knob respec.planSwitch stays default 0. Fakes only (free spent + gold ok on two classes, gold short, no verb = plain refusal); not run live, no lab run."
 owns:
   - "internal/d2dctl/respecgold.go"
   - "internal/d2dctl/respecgold_test.go"
