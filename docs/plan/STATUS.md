@@ -159,6 +159,7 @@
 | d2dbin | proposed | - | `tools/lib/d2dbin.sh`<br>`tools/lib/d2dbin-test.sh`<br>`tools/smoke-worker.sh`<br>`tools/sweeps/nightly.sh` | - |
 | planrespec | proposed | - | `docs/research/plan-page-respec-2026-12-08.md` | - |
 | planrespecgo | proposed | - | `internal/points/switch.go`<br>`internal/watch/funwire.go`<br>`internal/points/desk.go`<br>`cmd/d2bot/switchwire.go`<br>`cmd/d2bot/switchwire_test.go`<br>`docs/knobs.md`<br>`backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not-built.md`<br>`docs/research/plan-page-respec-2026-12-08.md`<br>`internal/points/switch_test.go`<br>`internal/points/respecstate.go`<br>`internal/points/store.go`<br>`internal/points/autoalloc.go`<br>`internal/points/road.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecswitch_test.go`<br>`internal/env/tuning_respec.go`<br>`data/darklaunch/respec.planSwitch.json`<br>`internal/watch/pointsapi.go`<br>`internal/watch/pointsswitch_test.go`<br>`internal/watch/web/points.js`<br>`internal/watch/web/buildcards.js`<br>`internal/watch/web/planband.js`<br>`internal/watch/web/points.css`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/pointswire.go`<br>`docs/respec-driver.md`<br>`tools/uishots/fixtures_builds.go`<br>`tools/uishots/plancheck.py` | - |
+| gatekn2 | proposed | - | `internal/env/tuning_resource.go`<br>`internal/env/tuning_route.go`<br>`internal/resource/tuning.go`<br>`internal/resource/gear.go`<br>`internal/resource/gear_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/death.go`<br>`internal/bot/leveling.go`<br>`internal/bot/denshuttle_test.go`<br>`docs/knobs.md`<br>`cmd/d2bot/resource_test.go` | - |
 | planrespecgold | proposed | - | `internal/d2dctl/respecgold.go`<br>`internal/d2dctl/respecgold_test.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/switchwire.go`<br>`cmd/d2bot/switchwire_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respecswitch_test.go`<br>`docs/respec-driver.md`<br>`internal/points/autoalloc.go`<br>`internal/points/desk.go`<br>`internal/points/respecstate.go`<br>`internal/points/road.go`<br>`internal/points/switch.go`<br>`internal/points/switch_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/pointsapi.go`<br>`internal/watch/pointsswitch_test.go`<br>`internal/watch/web/points.js`<br>`tools/uishots/fixtures_builds.go`<br>`tools/uishots/plancheck.py`<br>`cmd/d2bot/respecwire.go`<br>`data/darklaunch/respec.planSwitch.json`<br>`docs/knobs.md`<br>`internal/bot/respec_test.go`<br>`internal/env/tuning_respec.go`<br>`backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md` | - |
 | beltrefill | proposed | - | `internal/bot/resource.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/kitgate.go`<br>`internal/bot/runner.go`<br>`internal/bot/beltfill_test.go`<br>`internal/bot/beltrefill_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`cmd/d2bot/resource_test.go`<br>`internal/d2/classtraits.json`<br>`data/seeds/heldout.d/beltrefill.json`<br>`docs/probes/belt-refill-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md`<br>`backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md`<br>`cmd/d2bot/adapters.go`<br>`data/seeds/heldout.json`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/d2/classtraits.go`<br>`internal/d2/classtraits_test.go`<br>`internal/resource/policy_test.go`<br>`internal/resource/town.go`<br>`internal/resource/types.go`<br>`internal/town/chores.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go` | - |
 | palskills | in-progress | - | `internal/combat/skillrows.go`<br>`internal/combat/skillrows_test.go`<br>`internal/combat/auraconds_test.go`<br>`internal/combat/aura.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro.go`<br>`internal/combat/upkeep.go`<br>`internal/combat/hammerspot.go`<br>`internal/combat/hammerspot_test.go`<br>`internal/combat/rotation.go`<br>`internal/combat/preset.go`<br>`internal/delivery/rotation.go`<br>`data/seeds/heldout.d/palskills.json`<br>`docs/probes/palskills-2026-12.md` | - |
@@ -167,9 +168,12 @@
 | sessions | proposed | - | `docs/session-record.md` | - |
 | levelfresh | proposed | - | `cmd/d2scenario/clvlstop.go`<br>`cmd/d2scenario/clvlstop_test.go`<br>`cmd/d2scenario/official.go`<br>`cmd/d2scenario/run.go`<br>`internal/scenario/official.go`<br>`internal/scenario/result.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/levelfresh.sh`<br>`docs/probes/levelfresh-2026-12-05.md` | - |
 | barbsme | proposed | - | `docs/probes/barbarian-sme-review-2026-12-06.md` | - |
+| taskids | proposed | - | `tools/backlog/taskids.py`<br>`tools/backlog/test_taskids.py`<br>`tools/backlog/new_task.py`<br>`tools/backlog/test_new_task.py`<br>`tools/backlog/check.py`<br>`docs/backlog-howto.md` | - |
 | barbsmelevers | proposed | - | `internal/combat/safetyrule.go`<br>`internal/combat/safetyrule_test.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/combat/fighter.go`<br>`internal/combat/mark.go`<br>`internal/combat/slot_test.go`<br>`data/seeds/heldout.d/barbarian.json`<br>`internal/town/shop.go`<br>`internal/town/town_test.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`docs/probes/barbarian-levers-2026-12-06.md` | - |
 | awaydrill | proposed | - | `docs/away-drill.md` | - |
 | palprofile | deferred | - | `docs/sme/class-paladin.md`<br>`docs/sme/class-early-game.md`<br>`internal/combat/classdata` | - |
+| phase2arms | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/earned17.json`<br>`docs/research/phase2-next-arms-2026-12-08.md` | - |
+| earnedpal2 | proposed | - | `data/seeds/heldout.d/earnedpal2.json` | - |
 | slgear | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -258,14 +262,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 38ab4eb5f 12-08 17:17 `Merge agent/relstable: Merge branch 'main' into relstable` (relstable)
-- 35a03ea72 12-08 17:15 `Merge branch 'main' into relstable` (-)
-- 1fd1b66e9 12-08 17:04 `Merge agent/planrespecgold: Merge branch 'main' into planrespecgold` (planrespecgold)
-- 53a0f4ab1 12-08 17:01 `Merge branch 'main' into planrespecgold` (-)
-- bcf03bd2e 12-08 16:44 `Merge agent/cloudlab2: cloudlab2: leakcheck fix` (cloudlab2)
-- cde0f90f2 12-08 16:44 `Merge agent/soloplaygates2: soloplaygates2: SoloPlay class files, attack overrides, boss scripts addendum` (soloplaygates2)
-- ab7c9b7b4 12-08 16:44 `Merge agent/slgatesadd: slgatesadd: card assignee` (slgatesadd)
-- f5e07bbf6 12-08 16:24 `Merge branch 'main' into relstable` (-)
-- 9c0c295b7 12-08 16:09 `Merge branch 'main' into planrespecgold` (-)
-- 9e8e7a2e1 12-08 16:05 `Merge agent/dlreview: Merge branch 'main' into dlreview` (dlreview)
+- 4311096a8 12-08 17:33 `Merge agent/gatekn2: Merge branch 'main' into gatekn2` (gatekn2)
+- 9741e9d92 12-08 17:31 `Merge branch 'main' into gatekn2` (-)
+- 8cadce7b8 12-08 17:31 `Merge agent/macsoakfinal: Merge branch 'main' into macsoakfinal` (macsoakfinal)
+- 1e416d8a0 12-08 17:29 `Merge branch 'main' into macsoakfinal` (-)
+- 37d0cf946 12-08 17:23 `Merge agent/earnedpal2: Merge branch 'main' into earnedpal2` (earnedpal2)
+- c54e1e582 12-08 17:23 `Merge agent/phase2arms: Merge branch 'main' into phase2arms` (phase2arms)
+- 9b5240a93 12-08 17:23 `Merge agent/taskids: Merge branch 'main' into taskids` (taskids)
+- a14c480d4 12-08 17:23 `Merge agent/dlapply: Merge branch 'main' into dlapply` (dlapply)
+- 0bf71aae3 12-08 17:19 `Merge branch 'main' into gatekn2` (-)
+- 9ecb5646d 12-08 17:17 `Merge branch 'main' into earnedpal2` (-)
 <!-- statusgen:end -->

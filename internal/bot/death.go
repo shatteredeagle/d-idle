@@ -228,7 +228,7 @@ func (r *Runner) deathUnfavorable(area int) bool {
 		return true
 	}
 	healing, _, known := r.beltAndInv(s)
-	return known && healing == 0 && s.Player.Gold == 0 && s.Player.Level >= resource.GearGateLevel
+	return known && healing == 0 && s.Player.Gold == 0 && s.Player.Level >= r.e.Tune.Resource.GearGateLevel
 }
 
 func orUnknown(s string) string {
