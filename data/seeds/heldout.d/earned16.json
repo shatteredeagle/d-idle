@@ -1,0 +1,10 @@
+{
+ "earned16_from_save": {
+  "key": "earned16",
+  "decided": "2026-12-08 (coordinator brief, card earnedsave)",
+  "registered_before_any_run": true,
+  "claim": "Sorceress started from the earned before_andariel save sorc-earned-before-andariel-2730 (pre.from_save, zero setup writes) kills Andariel; fresh seeds",
+  "seeds": {"sorc-from-earned-save": [3600, 3601, 3602, 3603, 3604, 3605, 3606, 3607]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
