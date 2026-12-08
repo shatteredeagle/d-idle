@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>d.idle - plan and chores</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css"><link rel="stylesheet" href="/watch/policy.css">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/return.css"><link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/nav.css"><link rel="stylesheet" href="/watch/points.css"><link rel="stylesheet" href="/watch/policy.css">
 </head><body>
 <main class="ret" id="policy">
 <section class="d-card" aria-labelledby="p-head"><h1 id="p-head">Plan and chores</h1>
 <p class="plan"><strong>Sorceress Blizzard</strong> <span class="d-hint">Builds toward ice storms from afar and teleporting between packs.</span></p><p class="d-hint">Proof: written for this class, not yet measured on a played hero.</p>
+<div id="pband" data-href="/watch/points"></div>
+<p class="planlinks"><a class="pbtn" href="/watch/points">Open plan</a> <span class="d-hint">To change the plan, open it and pick another.</span></p>
 </section>
 <section class="d-card" data-row="repair" aria-labelledby="row-repair"><h2 id="row-repair">Repairs <span class="d-hint">When the hero mends its gear in town.</span></h2>
 <div class="seg" role="group" aria-labelledby="row-repair"><button type="button" class="pbtn on" data-act="policy" data-row="repair" data-option="default" aria-pressed="true">Repair under 30 percent durability (today&#39;s rule)</button></div>
@@ -37,7 +39,7 @@
 <p class="says">Sells the surplus.</p>
 <div class="preview" data-preview="stash" hidden></div>
 
-</section><section class="d-card" data-row="stance" aria-labelledby="row-stance"><h2 id="row-stance">Boldness <span class="d-hint">How boldly the hero fights.</span></h2>
+</section><section class="d-card" data-row="stance" aria-labelledby="row-stance"><h2 id="row-stance">Boldness <span class="d-hint">How much risk the hero takes in a fight: how far it chases, when it drinks and when it leaves.</span></h2>
 <div class="seg" role="group" aria-labelledby="row-stance"><button type="button" class="pbtn" data-act="policy" data-row="stance" data-option="cautious" aria-pressed="false">Cautious</button><button type="button" class="pbtn on" data-act="policy" data-row="stance" data-option="default" aria-pressed="true">Balanced</button><button type="button" class="pbtn" data-act="policy" data-row="stance" data-option="aggressive" aria-pressed="false">Bold</button></div>
 <p class="says">The usual balance of risk and speed.</p>
 <div class="preview" data-preview="stance" hidden></div>
@@ -45,6 +47,6 @@
 </section>
 </main>
 <p id="msg" class="d-hint" role="status"></p>
-<script src="/watch/policy.js"></script>
+<script src="/watch/planband.js"></script><script src="/watch/policy.js"></script>
 <script src="/watch/nav.js"></script>
 </body></html>
