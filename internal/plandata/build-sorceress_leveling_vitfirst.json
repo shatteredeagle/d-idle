@@ -1,0 +1,410 @@
+{
+ "build": "sorceress_leveling_vitfirst",
+ "selector": "sorceress_leveling_vitfirst",
+ "class": "sorceress",
+ "combat": "fire",
+ "mana_heavy": false,
+ "tier": "experimental",
+ "unproven": true,
+ "schema": "per-clvl allocation, same shape as build-paladin-normal30-v2.json (leveler.ParseBuild). Quest points use the same clvl rows as the class's own default table (den_of_evil 5, radament, izual) so only the order differs.",
+ "note": "OPT-IN VARIANT, never a default: this is OUR variant derived from the SoloLeveling Sorceress leveling table (build-sololeveling_sorceress_leveling.json, which stays their faithful transcription), NOT their build. Why: the admission road underground_passage refuses a caster under max life 100 and their stat order held the hero at 51 life at clvl 12. Evidence: seed 2722 on the faithful table took 3 h and 6 deaths; seed 2720 on this variant reached clvl 17 in 75 min with 1 death (mixed with the road-floor factor, so not a clean comparison; docs/probes/sorc-b-slow-2026-12-08.md). OPT-IN VARIANT, never a default (card slotest, owner request 2026-12-05 to test SoloLeveling builds). Leveling build (their phase after the clvl 28 respec) applied from clvl 2: Fire Bolt, Warmth, Ice/Frost line, Fire Ball to 7 early then 15. Closest to our own fire table; runs with the fire profile. PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/sorceress.LevelingBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. Their Kolbot engine spends toward the list in order; this table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked) and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Fire Bolt 1, Warmth 1, Frozen Armor 1, Ice Bolt 1, Ice Blast 1, Static Field 1, Telekinesis 1, Inferno 1, Blaze 1, Frost Nova 1, Fire Ball 7, Teleport 1, Glacial Spike 1, Fire Wall 1, Fire Ball 15, Blizzard 1, Meteor 1, Fire Mastery 1, Cold Mastery 1, Fire Ball 20, Blizzard 20, Glacial Spike 20, Meteor 20, Cold Mastery 5, Fire Bolt 20. Stat targets: energy 50, strength 48, vitality 165, strength 61, vitality 252, strength 95, vitality all. The optional flag some source entries carry is ignored. STAT ORDER CHANGED 2026-12-08 (card sorcvit): vitality takes every point from clvl 2 to 15 (max life 117 at clvl 8, 194 at clvl 15 from the class base, item bonuses ignored) because the admission road underground_passage refuses a caster under max life 100 and the SoloLeveling order (energy, strength first) held her at 51 life at clvl 12 (docs/probes/sorc-b-slow-2026-12-08.md); from clvl 16 vitality 2 per row beside energy 15 then strength 38, same stat totals at clvl 30 as before. Skill rows unchanged. Not verified live.",
+ "rows": [
+  {
+   "clvl": 2,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 3,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Warmth",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 4,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Frozen Armor",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 5,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Ice Bolt",
+     "points": 1
+    },
+    {
+     "skill": "Fire Bolt",
+     "points": 1,
+     "quest": "den_of_evil"
+    }
+   ]
+  },
+  {
+   "clvl": 6,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Ice Blast",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 7,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Static Field",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 8,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Telekinesis",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 9,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Inferno",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 10,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Frost Nova",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 11,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Bolt",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 12,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blaze",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 13,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 14,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 15,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 5,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 16,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 3,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 17,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 3,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 18,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 3,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 19,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 3,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 20,
+   "strength": 0,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 3,
+   "skills": [
+    {
+     "skill": "Teleport",
+     "points": 1
+    },
+    {
+     "skill": "Glacial Spike",
+     "points": 1,
+     "quest": "radament"
+    }
+   ]
+  },
+  {
+   "clvl": 21,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Wall",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 22,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 23,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 24,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 25,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 26,
+   "strength": 3,
+   "dexterity": 0,
+   "vitality": 2,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 27,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 28,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 29,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Fire Ball",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "clvl": 30,
+   "strength": 5,
+   "dexterity": 0,
+   "vitality": 0,
+   "energy": 0,
+   "skills": [
+    {
+     "skill": "Blizzard",
+     "points": 1
+    },
+    {
+     "skill": "Meteor",
+     "points": 1,
+     "quest": "izual"
+    },
+    {
+     "skill": "Fire Mastery",
+     "points": 1,
+     "quest": "izual"
+    }
+   ]
+  }
+ ]
+}
