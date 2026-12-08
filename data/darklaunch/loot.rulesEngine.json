@@ -2,16 +2,15 @@
  "name": "loot.rulesEngine",
  "built_by": "lootrules (ae9166e99)",
  "dark_since": "2026-11-14",
- "why_off": "Stages 0..3; stage 1 (ground, Starter preset = today's pickit) is the shipped default since 2026-11-28; stages 2 (stash/drop) and 3 (sell) stay behind the knob.",
- "enable_criteria": "stage 2: tidy stash/drop decisions replay differential then a 2 h flip window",
+ "why_off": "Stage 1 (ground, Starter preset = today's pickit) is the code default since 2026-11-28. Stages 2 and 3 moved to the knob loot.rulesEngineLate (split 2026-12-08).",
+ "enable_criteria": "Stage 1: closed clean (2 h window 2026-11-28, value 1). Stages 2 and 3: see data/darklaunch/loot.rulesEngineLate.json",
  "owner": "coordinator",
- "review_by": "2026-12-19",
- "status": "enabled",
+ "review_by": "2026-12-08",
+ "status": "default-on",
  "flip_plan": {
   "instance": "both",
   "bundle": "loot.rulesEngine",
   "window": "2h"
  },
- "graduate_by": "2026-12-19",
- "note": "2026-12-05 dlgrad3: runtime ledger says closed clean (2 h window 2026-11-28, value 1); the code default is already 1, so stage 1 is graduated. Stages 2 and 3 are further values of this one knob and are not proven: graduate_by is the date to either raise the default after the tidy replay differential or split the knob."
+ "note": "2026-12-08 dlapply: closed as default-on for stage 1, user approval of docs/research/darklaunch-review-2026-12-08.md row 11; loot.rulesEngine still accepts 2 and 3 (the higher of it and loot.rulesEngineLate wins)."
 }
