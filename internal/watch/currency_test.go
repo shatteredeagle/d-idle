@@ -65,7 +65,7 @@ func TestCurrencyViewContent(t *testing.T) {
 	r := currencyRig(t, "sorceress", testMode)
 	var v CurrencyView
 	r.get("/api/currency", &v)
-	if !v.Enabled || v.Schema != "watch.currency/1" || v.Strip != "Raven's Mark 5 in pack · Tally 37 banked" {
+	if !v.Enabled || v.Schema != "watch.currency/1" || v.Strip != "Raven's Mark 5 in pack · Marks 37 banked" {
 		t.Fatalf("view %+v", v)
 	}
 	// 37 tally: level 1 (30) is affordable but not wired, so every Buy button stays off
