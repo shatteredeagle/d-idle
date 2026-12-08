@@ -65,3 +65,8 @@ Results of the live proof: [probes/split-restore-2026-12-03.md](probes/split-res
 
 - Smith and Andariel snapshots of an earned run (an earned Paladin never reaches them yet, see the probe doc). The quest words of Cain and Countess in a real game are U.
 - Game.exe has no control channel: no exact snapshot there (see "Snapshots").
+
+## State split before_andariel (card splitbandy, 2026-12-08)
+
+`before_andariel` is the one split that is not "quest turned done": a `when` object in `splits.json` (`after`, `before`, `min_clvl`, optional `area`) makes it fire once when Blood Raven is done, Andariel is not, the hero is clvl 18 or more and stands in area 1 (the act 1 town). The bot's `saveAtSplit` then writes the character file and the runner's auto-snapshot (`splitwatch.go`) captures it like any other split, so a finished earned run keeps the hero just before the fight (key `<run>__before_andariel`). U: the first live earned rerun shows whether the bot is in town at clvl 18 before it walks into the Catacombs; a run that levels up inside the Catacombs never fires it. Tests: `TestStateSplitBeforeAndariel` (shipped table and a second table). The `smith` split still waits on its quest word (not changed here).
+
