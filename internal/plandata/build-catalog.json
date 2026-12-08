@@ -2088,6 +2088,10 @@
    "reason": "opt-in Strength variant of sorceress_normal30 (5 points Vitality to Strength at clvl 11 to 13 so Leather Armor is wearable; card sorcstr); not a player build"
   },
   {
+   "table": "sorceress_leveling_vitfirst",
+   "reason": "opt-in OUR variant of sololeveling_sorceress_leveling (vitality first through clvl 15 for the 100-life underground_passage floor; card sorcfaith); not a player build and not SoloLeveling's"
+  },
+  {
    "table": "sorceress_normal30_vit",
    "reason": "opt-in Vitality-first stats variant of sorceress_normal30 (the default until 2026-12-02; card sorcenergy2); not a player build"
   },
