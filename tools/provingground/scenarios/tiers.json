@@ -1741,6 +1741,16 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "level.fresh-andariel-necro-b": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-necro-c": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-andariel-sorc-a": {
    "tier": "T4",
    "source": "map",

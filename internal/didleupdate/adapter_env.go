@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"d2lod-bot/internal/selfupdate"
 )
@@ -74,10 +75,15 @@ func FromEnv(getenv func(string) string, fallbackVersion, goos, goarch string, v
 		goarch = "x86_64" // the manifest's name for it
 	}
 	off := strings.EqualFold(getenv(EnvOff), "off")
+	client := &Client{Offline: off, UserAgent: "didle-updater/" + running}
+	_, berr := ApplyBase(client, getenv)
+	if berr != nil {
+		return nil, false, berr
+	}
 	cfg := AdapterConfig{
-		Bundle: bundle, Running: running, GOOS: goos, Arch: goarch, Validate: validate,
+		Bundle: bundle, DataDir: data, CheckOnStart: set.UpdateCheck, Running: running, GOOS: goos, Arch: goarch, Validate: validate,
 		Install: Install{Version: running, DataSchema: max(set.Schema, 1), Channel: set.UpdateChannel},
-		Fetcher: &Client{Offline: off, UserAgent: "didle-updater/" + running},
+		Fetcher: client,
 		Floor: func() (Floor, error) {
 			var st stateFile
 			err := readJSON(filepath.Join(data, "update", "state.json"), &st)
@@ -91,5 +97,7 @@ func FromEnv(getenv func(string) string, fallbackVersion, goos, goarch string, v
 	} else if off {
 		cfg.Disabled = "updates are switched off (" + EnvOff + "=off)"
 	}
-	return NewAdapter(cfg), set.UpdateCheck && cfg.Disabled == "", nil
+	// The start check is the opt-in setting, at most once a day (the launcher's start line shares the stamp).
+	check := set.UpdateCheck && cfg.Disabled == "" && AutoCheckTake(data, time.Now())
+	return NewAdapter(cfg), check, nil
 }
