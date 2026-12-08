@@ -2,7 +2,7 @@ Author: Claude (research agent, card `slgates`)
 
 # SoloLeveling progression gates: every rule, with file and line (2026-12-08)
 
-> status: research, offline, docs only (no Go, no game, nothing pushed or posted). Owner directive 2026-12-08: re-evaluate all in-game progression gates against prior art and trust the prior art until proven false. This is the gate-by-gate companion to [sololeveling-deep-read-2026-12-05.md](../sololeveling-deep-read-2026-12-05.md) and [sololeveling-act2-5-paths-2026-12-07.md](sololeveling-act2-5-paths-2026-12-07.md). It does not repeat their prose; it lists the rules as rows and adds the ones they missed.
+> status: research, offline, docs only (no Go, no game, nothing pushed or posted). Owner directive 2026-12-08: re-evaluate all in-game progression gates against prior art and trust the prior art until proven false. This is the gate-by-gate companion to [sololeveling-deep-read-2026-12-05.md](sololeveling-deep-read-2026-12-05.md) and [sololeveling-act2-5-paths-2026-12-07.md](priorart/sololeveling-act2-5-paths-2026-12-07.md). It does not repeat their prose; it lists the rules as rows and adds the ones they missed.
 
 Source: `isid0re/SoloLeveling`, local read-only clone at commit `e938a70` (GPL-3.0: ideas only, no code copied, rules restated in our words). Paths are under `libs/` of that checkout. Target is classic 1.14d offline; the bot is written for the Kolbot D2BS engine and runs expansion first. D2R facts: none needed.
 
