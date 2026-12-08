@@ -189,6 +189,7 @@ func fillAutoAlloc(cfg *points.Config, db *data.DB, e *env.Env, log *slog.Logger
 		return
 	}
 	cfg.Builds, cfg.Next, cfg.OffBuild = w.builds, w.next, w.offBuild
+	cfg.DefaultPlan = classDefaultPlan
 	cfg.Respec = func() points.RespecParams {
 		t := env.DefaultRespecTuning()
 		if e.Tune != nil {
@@ -197,6 +198,20 @@ func fillAutoAlloc(cfg *points.Config, db *data.DB, e *env.Env, log *slog.Logger
 		return points.RespecParams{BaseGold: t.BaseGold, PerLevel: t.PerLevel, PerRespecPct: t.PerRespecPct, FirstFree: t.FirstFree, MinGold: t.MinGold, MaxGold: t.MaxGold}
 	}
 	cfg.Logf = func(msg string, kv ...any) { log.Info(msg, kv...) }
+}
+
+// classDefaultPlan is the plan table of the class's default build (build-catalog.json "classDefault"); an unknown class
+// is an error that names it, never another class's plan.
+func classDefaultPlan(class string, _ int) (string, error) {
+	cat, err := plandata.Catalog()
+	if err != nil {
+		return "", err
+	}
+	b, err := cat.DefaultForClass(class)
+	if err != nil {
+		return "", err
+	}
+	return b.DefaultVariant, nil
 }
 
 // runAutoAlloc asks the desk for one point every few seconds while a build is locked and Auto-spend is on. The desk checks

@@ -38,7 +38,7 @@ func TestCatalogRejectsBadData(t *testing.T) {
 	}
 	good := func() string {
 		r := `{"stars":3,"source":"estimate","note":"n"}`
-		return `{"version":1,"thresholds":{},"skillWords":{"Zeal":{"role":"attack","words":"swinging fast"},"Might":{"role":"aura","words":"a red glow"}},"builds":[{"id":"b","name":"B","class":"paladin","tables":["a"],"variants":[{"table":"a","label":"Leveling to level 30","why":"The first thirty levels."}],"defaultVariant":"a","identity":"i","summary":"s",
+		return `{"version":1,"thresholds":{},"skillWords":{"Zeal":{"role":"attack","words":"swinging fast"},"Might":{"role":"aura","words":"a red glow"}},"builds":[{"id":"b","classDefault":true,"name":"B","class":"paladin","tables":["a"],"variants":[{"table":"a","label":"Leveling to level 30","why":"The first thirty levels."}],"defaultVariant":"a","identity":"i","summary":"s",
 "pros":["a","b","c"],"cons":["a","b","c"],"thresholdsRef":"thresholds","ratings":{"leveling":` + r + `,"farmingItems":` + r +
 			`,"farmingXP":` + r + `,"bossing":` + r + `,"defense":` + r + `,"clearSpeed":` + r + `,"idle":` + r + `}}]}`
 	}
@@ -166,5 +166,32 @@ func TestCatalogVariants(t *testing.T) {
 	}
 	if got := b.RecommendedVariant(50, func(string) bool { return false }); got != b.DefaultVariant {
 		t.Errorf("unusable full plan still recommended: %q", got)
+	}
+}
+
+func TestDefaultForClassEveryClass(t *testing.T) {
+	cat, err := Catalog()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, class := range []string{"sorceress", "paladin", "Necromancer", "amazon", "assassin", "barbarian", "druid"} {
+		b, err := cat.DefaultForClass(class)
+		if err != nil || b.Group != "" || !strings.EqualFold(b.Class, class) {
+			t.Errorf("%s: %v %+v", class, err, b)
+		}
+	}
+	if _, err := cat.DefaultForClass("monk"); err == nil || !strings.Contains(err.Error(), "monk") {
+		t.Errorf("unknown class must name itself, got %v", err)
+	}
+}
+
+func TestClassDefaultValidation(t *testing.T) {
+	two := []Build{{ID: "a", Class: "x", ClassDefault: true}, {ID: "b", Class: "x", ClassDefault: true}}
+	none := []Build{{ID: "a", Class: "x"}}
+	comm := []Build{{ID: "a", Class: "x", Group: GroupCommunity, ClassDefault: true}}
+	for name, bs := range map[string][]Build{"two": two, "none": none, "community": comm} {
+		if validateClassDefaults(bs) == nil {
+			t.Errorf("%s: want an error", name)
+		}
 	}
 }

@@ -1,0 +1,28 @@
+{
+ "act2arm9_staffcross": {
+  "key": "act2arm9",
+  "decided": "2026-12-08 (coordinator brief, card phase2arms9)",
+  "registered_before_any_run": true,
+  "claim": "Act 2 order without the staff cross term (quests.staffNeedsRadament 0) against the default order: fresh Paladin and Sorceress, zero setup writes; Paladin control level.fresh-act2 is seed 2800 (act2earned.json)",
+  "seeds": {
+   "act2-nostaffx": [
+    3800,
+    3801,
+    3802,
+    3803
+   ],
+   "act2-sorc": [
+    3804,
+    3805,
+    3806,
+    3807
+   ],
+   "act2-sorc-nostaffx": [
+    3808,
+    3809,
+    3810,
+    3811
+   ]
+  }
+ }
+}

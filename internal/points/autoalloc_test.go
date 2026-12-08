@@ -2,6 +2,7 @@ package points
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -33,12 +34,13 @@ func TestRespecPrice(t *testing.T) {
 
 // allocFake is a two-class hero with build tables as plain skill-name lists.
 type allocFake struct {
-	p      d2.Player
-	logs   []string
-	busy   bool
-	builds map[string][]string
-	late   string // tier of the endgame tables when set (a test makes them experimental)
-	prereq map[string]bool
+	p        d2.Player
+	logs     []string
+	busy     bool
+	builds   map[string][]string
+	late     string // tier of the endgame tables when set (a test makes them experimental)
+	prereq   map[string]bool
+	defaults map[string]string // class -> default table; nil keeps the default plan off
 }
 
 func (f *allocFake) lateTier(def string) string {
@@ -115,6 +117,17 @@ func (f *allocFake) desk(t *testing.T, dir string) *Desk {
 			return out, nil
 		},
 		Logf: func(msg string, kv ...any) { f.logs = append(f.logs, msg) },
+		DefaultPlan: func() func(string, int) (string, error) {
+			if f.defaults == nil {
+				return nil
+			}
+			return func(class string, _ int) (string, error) {
+				if t, ok := f.defaults[class]; ok {
+					return t, nil
+				}
+				return "", fmt.Errorf("no default plan for class %q", class)
+			}
+		}(),
 	})
 }
 
@@ -493,5 +506,111 @@ func TestAutoAllocSpendsUnsupportedPrerequisite(t *testing.T) {
 		if got := d.AutoAllocOnce(context.Background()); got != "skill "+c.skill {
 			t.Fatalf("%s: prerequisite not spent: %q", c.build, got)
 		}
+	}
+}
+
+func TestDefaultPlanTwoClasses(t *testing.T) {
+	ctx := context.Background()
+	for _, c := range []struct {
+		class d2.Class
+		table string
+		want  string
+	}{
+		{d2.Paladin, "pal_a", "Might"},
+		{d2.Sorceress, "sor_a", "Fire Bolt"},
+	} {
+		f := newAllocFake(c.class)
+		f.defaults = map[string]string{"Paladin": "pal_a", "Sorceress": "sor_a"}
+		d := f.desk(t, t.TempDir())
+		f.p.Level, f.p.SkillPoints = 3, 1
+		if got := d.AutoAllocOnce(ctx); got != "skill "+c.want {
+			t.Fatalf("%s: no plan -> %q, want the default plan's first skill", c.table, got)
+		}
+		s := d.store.Get()
+		if !s.Locked || s.Build != c.table || s.Source != "default" || !s.AutoOn() {
+			t.Errorf("%s: stored %+v", c.table, s)
+		}
+		st := d.BuildView().State
+		if st.Source != "default" || !st.Locked {
+			t.Errorf("%s: view %+v", c.table, st)
+		}
+		n := 0
+		for _, l := range f.logs {
+			if strings.HasPrefix(l, "plan: no plan chosen, using the class default") {
+				n++
+			}
+		}
+		if n != 1 {
+			t.Errorf("%s: %d default lines in %q", c.table, n, f.logs)
+		}
+		// the road says so and the page's gold line is the free-choice one
+		v := d.BuildView()
+		if rd, ok := d.Road(&v); !ok || !rd.Default || !strings.Contains(rd.Gold.Text, "Using the default plan: change anytime") {
+			t.Errorf("%s: road %+v", c.table, rd.Gold)
+		}
+		// a later player choice replaces it without a respec; it is then the player's lock
+		other := map[string]string{"pal_a": "pal_x", "sor_a": "sor_a"}[c.table]
+		if r := d.SetBuild(other, true); !r.OK {
+			t.Fatalf("%s: replace default: %+v", c.table, r)
+		}
+		if s := d.store.Get(); s.Build != other || s.Source != "" || !s.Locked {
+			t.Errorf("%s: after the player's choice %+v", c.table, s)
+		}
+		if r := d.SetBuild("pal_a", true); c.class == d2.Paladin && (r.OK || r.Code != "locked") {
+			t.Errorf("a player's lock must still refuse a switch: %+v", r)
+		}
+		if got := d.AutoAllocOnce(ctx); strings.Contains(strings.Join(f.logs[n:], ";"), "using the class default") {
+			t.Errorf("default re-adopted: %q", got)
+		}
+	}
+}
+
+func TestDefaultPlanLeavesChosenAndUnknown(t *testing.T) {
+	ctx := context.Background()
+	f := newAllocFake(d2.Paladin)
+	f.defaults = map[string]string{"Paladin": "pal_a"}
+	d := f.desk(t, t.TempDir())
+	f.p.Level, f.p.SkillPoints = 3, 1
+	if r := d.SetBuild("pal_x", true); !r.OK {
+		t.Fatal(r)
+	}
+	d.AutoAllocOnce(ctx)
+	if s := d.store.Get(); s.Build != "pal_x" || s.Source != "" {
+		t.Errorf("a chosen plan was touched: %+v", s)
+	}
+	// a hero whose player paused or set the switch, or respecced, has had a say: never given a default
+	for name, prep := range map[string]func(*Desk){
+		"respecced": func(d *Desk) { _ = d.store.ClearBuild(time.Unix(2000, 0)) },
+		"switch":    func(d *Desk) { _, _ = d.store.SetAutopilot(true, time.Unix(2000, 0)) },
+	} {
+		g := newAllocFake(d2.Paladin)
+		g.defaults = f.defaults
+		d := g.desk(t, t.TempDir())
+		prep(d)
+		g.p.Level, g.p.SkillPoints = 3, 1
+		d.AutoAllocOnce(ctx)
+		if s := d.store.Get(); s.Locked {
+			t.Errorf("%s: default set anyway %+v", name, s)
+		}
+	}
+	// unknown class: error naming it, nothing locked, one log line however often the allocator asks
+	u := newAllocFake(d2.Druid)
+	u.defaults = map[string]string{"Paladin": "pal_a"}
+	du := u.desk(t, t.TempDir())
+	u.p.Level, u.p.SkillPoints = 3, 1
+	for range 3 {
+		du.AutoAllocOnce(ctx)
+	}
+	if s := du.store.Get(); s.Locked || s.Build != "" {
+		t.Errorf("unknown class locked %+v", s)
+	}
+	n := 0
+	for _, l := range u.logs {
+		if strings.Contains(l, "no class default") && strings.Contains(l, "Druid") {
+			n++
+		}
+	}
+	if n != 1 {
+		t.Errorf("want one line naming the class, got %q", u.logs)
 	}
 }

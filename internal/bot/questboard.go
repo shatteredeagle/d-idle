@@ -109,6 +109,7 @@ func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero s
 		Auto:             r.questAutoOptions(),
 		Resume:           r.questResumeOptions(),
 		RefusalParkAfter: r.questRefusalParkAfter(),
+		DropRequires:     r.questDropRequires(),
 		OnChoiceWaiting:  r.choiceWaiting,
 		Ledger: func() questboard.Ledger {
 			r.qbMu.Lock()

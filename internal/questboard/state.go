@@ -93,6 +93,8 @@ type Input struct {
 	Chunks map[string]ChunkFact
 	Ready  map[string]Word // by ChunkKey
 	Plan   Plan
+	// DropRequires lists quest ids per quest whose Requires entry is ignored (quest id to dropped ids); nil changes nothing.
+	DropRequires map[string][]string
 }
 
 // ChunkView is the derived state of one chunk.
@@ -296,6 +298,9 @@ func lockedBy(b *Board, q Quest, c Chunk, in Input) string {
 		}
 	}
 	for _, id := range append(append([]string{}, q.Requires...), c.Requires...) {
+		if dropped(in.DropRequires[q.ID], id) {
+			continue
+		}
 		f := in.Facts.Quest(in.Diff, id)
 		// An act hop (kind unlock) waits for the boss's objective, not for its hand-in: the Warriv talk that sets the
 		// quest's done bit is the hop itself (V docs/d2d-probes.md: Andariel dead is 0x200a, the talk makes it 0x2009 and
@@ -311,6 +316,15 @@ func lockedBy(b *Board, q Quest, c Chunk, in Input) string {
 		}
 	}
 	return ""
+}
+
+func dropped(ids []string, id string) bool {
+	for _, d := range ids {
+		if d == id {
+			return true
+		}
+	}
+	return false
 }
 
 func lockedUntil(b *Board, id string) string {
