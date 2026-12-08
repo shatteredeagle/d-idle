@@ -60,6 +60,8 @@ type View struct {
 	FirstField int   // the first non-town area of the hero's act
 	Fields     []int // the act's fields in plan order (FirstField first); nil: only FirstField is known
 	Try        bool  // the owner's try anyway: nothing is refused
+	// NoRoadFloors: the level and max life floors of the road rows are not asked (the kit still is). Treatment knob route.roadFloorsOff.
+	NoRoadFloors bool
 
 	IsTown func(area int) bool // nil: no area is town
 	MLvl   func(area int) int  // monster level of an area; nil: the poverty row is skipped
@@ -131,6 +133,9 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 	}
 	for _, rd := range r.Roads {
 		if !r.has(rd.Areas, area) {
+			continue
+		}
+		if v.NoRoadFloors {
 			continue
 		}
 		if min := rd.MinLevel[v.Archetype]; min > 0 && v.Level < min {

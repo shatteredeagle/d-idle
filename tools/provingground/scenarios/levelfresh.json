@@ -552,6 +552,142 @@
      "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
     }
    ]
+  },
+  {
+   "id": "level.fresh-andariel-b-nofloor",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip with the road and Forgotten Tower level and life floors off plays the campaign to Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2740,
+     2741,
+     2742,
+     2743,
+     2744,
+     2745
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "route.roadFloorsOff": 1,
+     "route.towerMinLevel": 1,
+     "route.towerMinLevelMerc": 1,
+     "route.towerMinLife": 0,
+     "route.towerMinLevelNoLife": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gatefloors (user go 2026-12-08, gates synthesis items 1 and 5): TREATMENT arm of level.fresh-andariel-b. Same setup, build, taps and knobs, plus route.roadFloorsOff 1 (no level or max life floor on the underground_passage and Act 2 roads of admission.json) and the Forgotten Tower floors lifted (route.towerMinLevel 1, route.towerMinLevelMerc 1, route.towerMinLife 0, route.towerMinLevelNoLife 1; the tower kit stays). Neither SoloLeveling nor Kolbot-SoloPlay has these floors; ours caused the 1412-refusal stall of sorc-b 2722. The defaults are unchanged: only this row turns the floors off. Seeds 2740 to 2745 registered in data/seeds/heldout.d/earned15.json before any run. Compare against the control row on deaths, road refusals, game minutes to clvl 17 and to the kill. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-nofloor",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table with the road and Forgotten Tower level and life floors off plays the campaign to Andariel (gear score equip), zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2746,
+     2747,
+     2748,
+     2749,
+     2750,
+     2751
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "route.roadFloorsOff": 1,
+     "route.towerMinLevel": 1,
+     "route.towerMinLevelMerc": 1,
+     "route.towerMinLife": 0,
+     "route.towerMinLevelNoLife": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card gatefloors (user go 2026-12-08, gates synthesis items 1 and 5): TREATMENT arm of level.fresh-andariel-sorc-b. Same setup, build, taps and knobs, plus route.roadFloorsOff 1 (no level or max life floor on the underground_passage and Act 2 roads of admission.json) and the Forgotten Tower floors lifted (route.towerMinLevel 1, route.towerMinLevelMerc 1, route.towerMinLife 0, route.towerMinLevelNoLife 1; the tower kit stays). Neither SoloLeveling nor Kolbot-SoloPlay has these floors; ours caused the 1412-refusal stall of sorc-b 2722. The defaults are unchanged: only this row turns the floors off. Seeds 2746 to 2751 registered in data/seeds/heldout.d/earned15.json before any run. Compare against the control row on deaths, road refusals, game minutes to clvl 17 and to the kill. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
   }
  ]
 }

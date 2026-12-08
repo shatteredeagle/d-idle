@@ -1,0 +1,10 @@
+{
+ "earned15_nofloor": {
+  "key": "earned15",
+  "decided": "2026-12-08 (coordinator brief, card gatefloors; user go for phase 2 of the progression-gate review)",
+  "registered_before_any_run": true,
+  "claim": "Paired treatment: fresh earned Paladin and Sorceress to a killed Andariel with the road, Forgotten level and life floors lifted (route.roadFloorsOff 1 plus the four route.towerMin knobs; kit unchanged), against the control rows level.fresh-andariel-b and level.fresh-andariel-sorc-b; fresh seeds, zero setup writes",
+  "seeds": {"b-nofloor": [2740, 2741, 2742, 2743, 2744, 2745], "sorc-b-nofloor": [2746, 2747, 2748, 2749, 2750, 2751]},
+  "judge": "runner boss_killed, deaths, chickens, road refusals and game minutes to clvl 17 and to the kill in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
