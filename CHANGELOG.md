@@ -8,6 +8,7 @@ section 1); **offline** = unit tests, simulation or fake memory only; **research
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
 ## Unreleased / known issues
+- necroofficial: Necromancer official row declares read.minions and the arena potion kit <!--sg:agent/necroofficial-->
 - Merge branch 'main' into policycheck <!--sg:agent/policycheck-->
 - verify15100: card labels <!--sg:agent/verify15100-->
 - Merge branch 'main' into uivault2 <!--sg:agent/uivault2-->
