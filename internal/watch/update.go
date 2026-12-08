@@ -17,12 +17,12 @@ import (
 // Nothing is silent: a download and an apply each need a click, and apply names the version it was shown.
 
 // UpdateRoutes are the GET routes on the viewer. /api/update is the same body as /api/update/status.
-var UpdateRoutes = []string{"/api/update", "/api/update/status", "/watch/update.js"}
+var UpdateRoutes = []string{"/api/update", "/api/update/status", "/api/update/settings", "/watch/update.js"}
 
 // UpdatePostRoutes are the POST routes on the answer listener.
 var UpdatePostRoutes = []string{
 	"/api/update/check", "/api/update/download", "/api/update/apply", "/api/update/cancel",
-	"/api/update/rollback", "/api/update/inbox", "/api/update/seen",
+	"/api/update/rollback", "/api/update/inbox", "/api/update/seen", "/api/update/setting",
 }
 
 // Updater is what the screen needs from the engine (selfupdate.Engine implements it).
@@ -39,6 +39,20 @@ type Updater interface {
 
 var _ Updater = (*selfupdate.Engine)(nil)
 
+// UpdateSettings is the optional part of an Updater behind the Settings row "Check for updates when d.idle starts"
+// (design docs/design/update-path-2026-12-08.md, D3). The portable updater implements it; the container engine does
+// not, and the page then shows only "Check now".
+type UpdateSettings interface {
+	SettingsAvailable() bool
+	CheckOnStart() bool
+	SetCheckOnStart(on bool) error
+}
+
+type updateSettingsView struct {
+	Available    bool `json:"available"`
+	CheckOnStart bool `json:"check_on_start"`
+}
+
 type updateReply struct {
 	OK     bool               `json:"ok"`
 	Code   string             `json:"code,omitempty"`
@@ -49,6 +63,8 @@ type updateReply struct {
 type updateBody struct {
 	Confirm string `json:"confirm"`
 	Force   bool   `json:"force"`
+	// CheckOnStart is read by /api/update/setting only; nil there is a bad request.
+	CheckOnStart *bool `json:"check_on_start,omitempty"`
 }
 
 // UpdateHandler serves the GET routes (read only).
@@ -57,6 +73,13 @@ func UpdateHandler(u Updater) http.Handler {
 	status := func(w http.ResponseWriter, r *http.Request) { writeJSON(w, 200, u.Status()) }
 	m.HandleFunc("/api/update", status)
 	m.HandleFunc("/api/update/status", status)
+	m.HandleFunc("/api/update/settings", func(w http.ResponseWriter, r *http.Request) {
+		v := updateSettingsView{}
+		if us, ok := u.(UpdateSettings); ok && us.SettingsAvailable() {
+			v = updateSettingsView{Available: true, CheckOnStart: us.CheckOnStart()}
+		}
+		writeJSON(w, 200, v)
+	})
 	m.HandleFunc("/watch/update.js", func(w http.ResponseWriter, r *http.Request) {
 		b, err := webFS.ReadFile("web/update.js")
 		if err != nil {
@@ -130,6 +153,17 @@ func UpdateAnswerHandler(u Updater, o AnswerOptions) http.Handler {
 			err = u.Inbox()
 		case "/api/update/seen":
 			err = u.MarkSeen()
+		case "/api/update/setting":
+			us, ok := u.(UpdateSettings)
+			if !ok || !us.SettingsAvailable() {
+				fail(http.StatusNotFound, "route", "this install keeps no update setting")
+				return
+			}
+			if b.CheckOnStart == nil {
+				fail(http.StatusBadRequest, "body", "setting needs check_on_start true or false")
+				return
+			}
+			err = us.SetCheckOnStart(*b.CheckOnStart)
 		default:
 			fail(http.StatusNotFound, "route", "no such route")
 			return

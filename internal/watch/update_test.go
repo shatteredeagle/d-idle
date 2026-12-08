@@ -144,3 +144,45 @@ func TestUpdateAnswerRoutes(t *testing.T) {
 		t.Fatalf("error mapping: %d", code)
 	}
 }
+
+type settingsUpdater struct {
+	fakeUpdater
+	on, avail bool
+}
+
+func (s *settingsUpdater) SettingsAvailable() bool { return s.avail }
+func (s *settingsUpdater) CheckOnStart() bool      { return s.on }
+func (s *settingsUpdater) SetCheckOnStart(on bool) error {
+	s.rec("setting")
+	s.on = on
+	return nil
+}
+
+func TestUpdateSettingsRoutes(t *testing.T) {
+	// the container engine has no setting: the page gets available:false and the write is refused
+	plain := &fakeUpdater{}
+	view, answer := serveUpdate(t, "tok", plain)
+	if code, body := req(t, "GET", view+"/api/update/settings", "tok", "", nil); code != 200 || !strings.Contains(body, `"available":false`) {
+		t.Fatalf("plain updater settings: %d %s", code, body)
+	}
+	if code, _ := req(t, "POST", answer+"/api/update/setting", "tok", `{"check_on_start":true}`, nil); code != 404 {
+		t.Fatalf("a write to an updater without settings: %d", code)
+	}
+	s := &settingsUpdater{avail: true}
+	view, answer = serveUpdate(t, "tok", s)
+	if code, body := req(t, "GET", view+"/api/update/settings", "tok", "", nil); code != 200 || !strings.Contains(body, `"available":true`) || !strings.Contains(body, `"check_on_start":false`) {
+		t.Fatalf("off by default: %d %s", code, body)
+	}
+	if code, _ := req(t, "POST", answer+"/api/update/setting", "", `{"check_on_start":true}`, nil); code != 401 || s.on {
+		t.Fatalf("a write without the token: %d", code)
+	}
+	if code, _ := req(t, "POST", answer+"/api/update/setting", "tok", `{}`, nil); code != 400 || s.on {
+		t.Fatalf("a body without the value: %d", code)
+	}
+	if code, _ := req(t, "POST", answer+"/api/update/setting", "tok", `{"check_on_start":true}`, nil); code != 200 || !s.on {
+		t.Fatalf("write: %d on=%v", code, s.on)
+	}
+	if _, body := req(t, "GET", view+"/api/update/settings", "tok", "", nil); !strings.Contains(body, `"check_on_start":true`) {
+		t.Fatalf("read back: %s", body)
+	}
+}
