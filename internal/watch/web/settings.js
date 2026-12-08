@@ -145,7 +145,7 @@
       return l;
     };
     const diedSw = mkSwitch(DIED_KEY, 'notify-died', 'Tell me when the hero dies');
-    const needsSw = mkSwitch(NEEDS_KEY, 'notify-needs', 'Tell me when the hero needs me (a question or a task)');
+    const needsSw = mkSwitch(NEEDS_KEY, 'notify-needs', 'Tell me when something is waiting for me');
     alerts.append(at, mk(doc, 'p', 'd-set-hint', 'Kept on this device. They apply while this tab is open. The desktop launcher has its own switches (didle notify).'), soundLab, diedSw, needsSw, noteRow.row);
 
     const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts], confirmText: 'Close', opener: env.opener, parent: env.parent });

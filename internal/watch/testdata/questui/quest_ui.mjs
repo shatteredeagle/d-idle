@@ -178,8 +178,8 @@ for (const cls of ['paladin', 'sorceress']) {
   const L3 = fresh();
   const aw = gold('awaiting-paladin'); B.settle(aw, L3);
   const d2 = clone(done); d2.handIn = { quest: 'den_of_evil', chunk: 'clear_den', state: 'done', awarded: [{ kind: 'ether', amount: 5, key: 'quest/den_of_evil/-/normal' }] };
-  assert.equal(B.settle(d2, L3).text, 'Done: Den of Evil   +5 Ether');
-  assert.equal(B.paysText([{ kind: 'ether', amount: 2 }]), 'pays 2 Ether');
+  assert.equal(B.settle(d2, L3).text, 'Done: Den of Evil   +5 Vault points');
+  assert.equal(B.paysText([{ kind: 'ether', amount: 2 }]), 'pays 2 Vault points');
   assert.equal(B.paysText(undefined), '', 'no wallet, no chip');
   assert.equal(B.awardText([]), '');
   // the page never says a number for a margin or a chapter
@@ -334,8 +334,8 @@ for (const cls of ['paladin', 'sorceress']) {
   b.update(pd);
   t = texts(c.body);
   assert.match(t, /1 quest finished/);
-  assert.match(t, /FinishedAct IDen of EvilEarned 2 Ether/);
-  assert.doesNotMatch(t, /pays 2 Ether/);
+  assert.match(t, /FinishedAct IDen of EvilEarned 2 Vault points/);
+  assert.doesNotMatch(t, /pays 2 Vault points/);
   const pn = gold('running-paladin'); pn.quests[0].state = 'done'; pn.quests[0].chunks[0].state = 'done'; pn.running = null;
   b.update(pn);
   assert.match(texts(c.body), /Den of EvilDone/, 'no wallet: just done');
