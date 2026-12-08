@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RETIRED 2026-12-07: the update feed is removed and the update path will be redesigned (see docs/decisions.md).
+# RETIRED 2026-12-07: the container update feed (not used by the standalone app) is removed and the update path will be redesigned (see docs/decisions.md).
 # Publish a signed app release to a static update feed (docs/friend-feed.md). Host-agnostic: it writes a feed tree
 # into a directory, checks it with the real update client and the pinned public key, and only then runs YOUR upload
 # step. No host, credential or key is stored here; a private key path is only ever passed to d2sign.

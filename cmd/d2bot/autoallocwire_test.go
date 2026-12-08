@@ -2,6 +2,7 @@ package main
 
 import (
 	"d2lod-bot/internal/leveler"
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -32,7 +33,7 @@ func TestAllocBuildListTwoClasses(t *testing.T) {
 		if b.Tier != points.BuildSupported && b.Tier != points.BuildExperimental {
 			t.Errorf("%s: tier %q", b.Name, b.Tier)
 		}
-		if len(b.Preview) == 0 || b.Preview[len(b.Preview)-1].Clvl > previewLevels {
+		if len(b.Preview) == 0 || b.Preview[len(b.Preview)-1].Clvl < 1 {
 			t.Errorf("%s: preview rows %d", b.Name, len(b.Preview))
 		}
 		if b.Tier == points.BuildExperimental && len(b.Needs) == 0 {
@@ -180,5 +181,48 @@ func TestEveryCatalogueBuildHasAPlanOrAReason(t *testing.T) {
 	}
 	if noPlan == 0 || noPlan == len(cat.Builds) {
 		t.Errorf("%d of %d builds without a plan: the capability table changed, check the list", noPlan, len(cat.Builds))
+	}
+}
+
+// roadfull: the preview covers the whole table (no cut at level 30) and tags quest-point entries.
+func TestAllocPreviewFullTableAndQuestTags(t *testing.T) {
+	w := testAllocWire(t)
+	beyond, quests, total := false, map[string]int{}, 0
+	for _, b := range w.builds() {
+		tb, err := leveler.LoadBuild(b.Name, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(b.Preview) != len(tb.Rows) {
+			t.Errorf("%s: preview %d rows, table %d", b.Name, len(b.Preview), len(tb.Rows))
+		}
+		if len(tb.Rows) > 0 && tb.Rows[len(tb.Rows)-1].Clvl > 30 {
+			beyond = true
+		}
+		for i, r := range b.Preview {
+			for j, s := range r.Skills {
+				if s.Quest != tb.Rows[i].Skills[j].Quest {
+					t.Errorf("%s clvl %d %s: quest %q want %q", b.Name, r.Clvl, s.Skill, s.Quest, tb.Rows[i].Skills[j].Quest)
+				}
+				if s.Quest != "" {
+					quests[strings.ToLower(b.Class)]++
+				}
+			}
+		}
+		if j, err := json.Marshal(b.Preview); err == nil {
+			total += len(j)
+		}
+	}
+	if !beyond {
+		t.Error("no table runs beyond level 30")
+	}
+	for _, c := range []string{"paladin", "sorceress"} {
+		if quests[c] == 0 {
+			t.Errorf("%s: no quest-tagged entry in any preview", c)
+		}
+	}
+	t.Logf("preview payload of all builds: %d bytes; quest entries %v", total, quests)
+	if total > 4<<20 {
+		t.Errorf("preview payload %d bytes is too large; paginate", total)
 	}
 }
