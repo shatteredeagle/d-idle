@@ -235,6 +235,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1b3d5ac9f 12-08 08:14 `Merge agent/sorcbslow: Merge branch 'main' into sorcbslow` (sorcbslow)
+- a27a90b83 12-08 08:12 `Merge branch 'main' into sorcbslow` (-)
 - 4e4d091ea 12-08 08:02 `Merge agent/modeguard: modeguard: guard test for hardcore-flag reads outside the consequence allowlist (TASK-18301)` (modeguard)
 - cfeb9a2d3 12-08 02:32 `Merge agent/macsmoke: Merge branch 'main' into macsmoke` (macsmoke)
 - 389fabb03 12-08 02:31 `Merge branch 'main' into macsmoke` (-)
@@ -243,6 +245,4 @@
 - 764909a9a 12-08 01:31 `Merge branch 'main' into uicheckwait` (-)
 - d5afd7732 12-08 01:24 `Merge agent/labelrows: Merge branch 'main' into labelrows` (labelrows)
 - 55faf9052 12-08 01:22 `Merge branch 'main' into labelrows` (-)
-- 134d08609 12-08 01:17 `Merge agent/policycompact: Merge branch 'main' into TASK-17600` (policycompact)
-- 8eb2f6d5b 12-08 01:04 `Merge branch 'main' into TASK-17600` (-)
 <!-- statusgen:end -->
