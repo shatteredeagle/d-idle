@@ -345,6 +345,8 @@ docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/ignore-list-draft-2026-12-08.library.tsv  credit-runner  ignorelist
+docs/research/ignore-list-draft-2026-12-08.md  credit-runner  ignorelist
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/pack-buffer-2026-12-05.md  credit-runner  packbuffer
@@ -642,6 +644,7 @@ internal/watch/web/update.js  credit-runner  updwire
 tools/agentreap.sh  live-agent  maclab
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
+tools/emu/ign_build.py  credit-runner  ignorelist
 tools/labmac.sh  live-agent  maclab
 tools/mac  live-agent  maclab
 tools/macdeploy.sh  credit-runner  macdeploy

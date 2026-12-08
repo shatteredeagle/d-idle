@@ -118,6 +118,7 @@
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | modeguard | proposed | - | `internal/bot/modeguard_test.go` | - |
 | labelrows2 | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/labelrows_test.go` | - |
+| ignorelist | proposed | - | `docs/research/ignore-list-draft-2026-12-08.md`<br>`docs/research/ignore-list-draft-2026-12-08.library.tsv`<br>`tools/emu/ign_build.py` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | earnedsnap | proposed | - | `docs/probes/earned-snapshots-2026-12-08.md` | - |
 | packbuffer | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/types.go`<br>`internal/resource/town.go`<br>`internal/resource/policy_test.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go`<br>`internal/town/chores.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/resource.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/resource_test.go`<br>`data/seeds/heldout.json`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
@@ -239,6 +240,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 45a6df3e8 12-08 08:38 `Merge agent/ignorelist: Merge branch 'main' into ignorelist` (ignorelist)
+- 39da9b1f8 12-08 08:35 `Merge branch 'main' into ignorelist` (-)
 - 2c9f456ca 12-08 08:35 `Merge agent/macsoakread: Merge branch 'main' into macsoakread` (macsoakread)
 - a47537a8f 12-08 08:33 `Merge branch 'main' into macsoakread` (-)
 - 5393ab586 12-08 08:33 `Merge agent/earnedsnap: Merge branch 'main' into earnedsnap` (earnedsnap)
@@ -247,6 +250,4 @@
 - af97680d9 12-08 08:21 `Merge agent/fightmerc: Merge branch 'main' into fightmerc` (fightmerc)
 - a03f32a58 12-08 08:21 `Merge agent/sorcvit: Merge branch 'main' into sorcvit` (sorcvit)
 - 85e7d14c7 12-08 08:20 `Merge agent/labelfix: Merge branch 'main' into labelrows2` (labelfix)
-- 6935f566b 12-08 08:17 `Merge branch 'main' into modevars` (-)
-- 049262357 12-08 08:17 `Merge branch 'main' into fightmerc` (-)
 <!-- statusgen:end -->
