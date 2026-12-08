@@ -113,6 +113,7 @@
 | dlmana | queued | - | `data/darklaunch/route.manaKitFit.json` | - |
 | roadmanasupply | in-progress | - | `docs/research/roadmanasupply.md` | - |
 | openwait | proposed | - | `cmd/didlebundle/openwait.go`<br>`cmd/didlebundle/openwait_test.go`<br>`cmd/didlebundle/background.go`<br>`cmd/didlebundle/background_test.go`<br>`cmd/didlebundle/main.go`<br>`cmd/didlebundle/monitor.go`<br>`cmd/didlebundle/orphans_test.go`<br>`cmd/didlebundle/run_test.go`<br>`cmd/didlebundle/tray_model.go`<br>`docs/probes/open-wait-2026-12-05.md`<br>`docs/standalone-bundle.md` | - |
+| modevars | proposed | - | `internal/modevars/`<br>`data/modevars/`<br>`docs/modevars.md`<br>`internal/bot/config.go`<br>`internal/bot/mode.go`<br>`internal/bot/mode_test.go` | - |
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | modeguard | proposed | - | `internal/bot/modeguard_test.go` | - |
@@ -237,14 +238,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d7db1b548 12-08 08:21 `Merge agent/modevars: Merge branch 'main' into modevars` (modevars)
 - af97680d9 12-08 08:21 `Merge agent/fightmerc: Merge branch 'main' into fightmerc` (fightmerc)
 - a03f32a58 12-08 08:21 `Merge agent/sorcvit: Merge branch 'main' into sorcvit` (sorcvit)
 - 85e7d14c7 12-08 08:20 `Merge agent/labelfix: Merge branch 'main' into labelrows2` (labelfix)
+- 6935f566b 12-08 08:17 `Merge branch 'main' into modevars` (-)
 - 049262357 12-08 08:17 `Merge branch 'main' into fightmerc` (-)
 - fa10bef73 12-08 08:17 `Merge branch 'main' into sorcvit` (-)
 - 0a35b1048 12-08 08:17 `Merge branch 'main' into labelrows2` (-)
 - 86fd45e12 12-08 08:16 `Merge agent/upd014compat: Merge branch 'main' into upd014compat` (upd014compat)
 - 66333833e 12-08 08:14 `Merge branch 'main' into upd014compat` (-)
-- 1b3d5ac9f 12-08 08:14 `Merge agent/sorcbslow: Merge branch 'main' into sorcbslow` (sorcbslow)
-- a27a90b83 12-08 08:12 `Merge branch 'main' into sorcbslow` (-)
 <!-- statusgen:end -->
