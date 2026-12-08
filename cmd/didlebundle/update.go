@@ -82,7 +82,13 @@ func (u *updater) client() *didleupdate.Client {
 	if u.d.Upd.Client != nil {
 		return u.d.Upd.Client
 	}
-	return &didleupdate.Client{Offline: u.offline(), UserAgent: "didle-updater/" + u.installed()}
+	c := &didleupdate.Client{Offline: u.offline(), UserAgent: "didle-updater/" + u.installed()}
+	// Dev-only drill override (DIDLE_DEV=1 and DIDLE_UPDATE_BASE); a bad value must not fall back to GitHub.
+	if _, err := didleupdate.ApplyBase(c, u.d.Getenv); err != nil {
+		u.warn("%v", err)
+		c.Offline = true
+	}
+	return c
 }
 
 // installed is the first line of the bundle's VERSION file (what the swap compares), else the build's own version.
@@ -400,7 +406,7 @@ func (u *updater) selfTest(to string) int {
 // startupCheck is the opt-in check (update_check): one request, one message, no download. Failures are a log line.
 func (u *updater) startupCheck(ctx context.Context) {
 	in, code := u.preflightQuiet()
-	if code != exitOK {
+	if code != exitOK || !didleupdate.AutoCheckTake(u.data, time.Now()) { // at most one automatic check a day
 		return
 	}
 	ctx, cancel := context.WithTimeout(ctx, startupCheckMax)

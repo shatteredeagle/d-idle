@@ -1,0 +1,10 @@
+{
+ "necroearned_necromancer_andariel": {
+  "key": "necroearned",
+  "decided": "2026-12-08 (coordinator brief, card necroearned, earned-snapshots E5)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Necromancer to a killed Andariel (minion kills count, the judge keys on the boss-dead evidence): SoloLeveling start table (necro-b) and the shipped summoner table (necro-c), leveler.gearScore 1; zero setup writes",
+  "seeds": {"necro-b": [2860, 2861, 2862, 2863, 2864, 2865], "necro-c": [2866, 2867, 2868, 2869, 2870, 2871]},
+  "judge": "runner boss_killed (combat kill or observer killtime), chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}

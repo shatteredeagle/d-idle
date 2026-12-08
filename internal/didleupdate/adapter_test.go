@@ -189,6 +189,9 @@ func TestFromEnv(t *testing.T) {
 	os.WriteFile(filepath.Join(bundle, "data", "update", "state.json"), []byte(`{"seq":4,"version":"0.1.0"}`), 0o644)
 	env := map[string]string{EnvBundleDir: bundle}
 
+	if _, _, err := FromEnv(get(map[string]string{EnvBundleDir: bundle, EnvDev: "1", EnvUpdateBase: "http://example.invalid"}), "0.1.0", "linux", "amd64", nil); err == nil {
+		t.Error("a bad drill base must be an error, not a fall back to GitHub")
+	}
 	a, check, err := FromEnv(get(env), "dev", "linux", "amd64", nil)
 	if err != nil || a == nil {
 		t.Fatal(a, err)

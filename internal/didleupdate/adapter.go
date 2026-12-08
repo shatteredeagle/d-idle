@@ -42,16 +42,18 @@ var _ Fetcher = (*Client)(nil)
 
 // AdapterConfig wires an Adapter to one bundle folder.
 type AdapterConfig struct {
-	Fetcher  Fetcher
-	Bundle   string // the bundle folder (DIDLE_BUNDLE_DIR)
-	Running  string // installed version
-	Install  Install
-	Floor    func() (Floor, error) // anti-rollback floor (data/update/state.json); nil means none
-	GOOS     string
-	Arch     string // the manifest's name (x86_64, arm64)
-	Validate func(dir string) error
-	Disabled string // non-empty: updates are off in this build; every call returns ErrNotEnabled
-	Now      func() time.Time
+	Fetcher      Fetcher
+	Bundle       string // the bundle folder (DIDLE_BUNDLE_DIR)
+	Running      string // installed version
+	Install      Install
+	Floor        func() (Floor, error) // anti-rollback floor (data/update/state.json); nil means none
+	GOOS         string
+	Arch         string // the manifest's name (x86_64, arm64)
+	Validate     func(dir string) error
+	DataDir      string // the data folder; when set, the settings row and the once-a-day stamp work
+	CheckOnStart bool   // update_check as read at start
+	Disabled     string // non-empty: updates are off in this build; every call returns ErrNotEnabled
+	Now          func() time.Time
 }
 
 // Adapter implements watch.Updater.
@@ -67,6 +69,7 @@ type Adapter struct {
 	last    time.Time
 	lastErr string
 	cancel  context.CancelFunc
+	onStart bool // update_check, moved by SetCheckOnStart
 }
 
 // NewAdapter starts idle, or ready when a complete stage from an earlier download sits in the bundle.
@@ -74,7 +77,7 @@ func NewAdapter(cfg AdapterConfig) *Adapter {
 	if cfg.Now == nil {
 		cfg.Now = time.Now
 	}
-	a := &Adapter{cfg: cfg, state: selfupdate.StateIdle}
+	a := &Adapter{cfg: cfg, state: selfupdate.StateIdle, onStart: cfg.CheckOnStart}
 	if cfg.Disabled == "" {
 		if r, err := ReadReady(cfg.Bundle); err == nil && selfupdate.CompareVersions(r.Version, cfg.Running) > 0 {
 			a.state = selfupdate.StateReady
@@ -275,3 +278,27 @@ func (a *Adapter) Cancel() {
 func (a *Adapter) Rollback() error { return ErrRollback }
 func (a *Adapter) Inbox() error    { return ErrNoInbox }
 func (a *Adapter) MarkSeen() error { return nil }
+
+// CheckOnStart is the update_check setting as the Settings row shows it.
+func (a *Adapter) CheckOnStart() bool {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	return a.onStart
+}
+
+// SettingsAvailable is false when the build cannot update or has no data folder to keep the setting in.
+func (a *Adapter) SettingsAvailable() bool { return a.cfg.Disabled == "" && a.cfg.DataDir != "" }
+
+// SetCheckOnStart saves update_check to data/didle.json. It takes effect at the next start; nothing is fetched now.
+func (a *Adapter) SetCheckOnStart(on bool) error {
+	if !a.SettingsAvailable() {
+		return ErrNotEnabled
+	}
+	if err := SetUpdateCheck(a.cfg.DataDir, on); err != nil {
+		return err
+	}
+	a.mu.Lock()
+	a.onStart = on
+	a.mu.Unlock()
+	return nil
+}

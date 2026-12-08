@@ -15,6 +15,7 @@ Updates happen only when you ask. didle never downloads or installs anything by 
 - `update_check` (default off, absent means off): when `true`, each start sends one request to GitHub's release list (host `api.github.com`; it sends only `User-Agent: didle-updater/<version>`) and prints "Update X is available: run didle --update". It downloads nothing.
 - `update_channel`: `rc` shows release candidates (release-candidate manifests are marked `channel: rc`; their versions are plain x.y.z); empty or `stable` hides them.
 - Environment `DIDLE_UPDATE=off` disables every outbound update call (for packagers).
+- Drill override, DEV ONLY: `DIDLE_UPDATE_BASE=<https URL>` together with `DIDLE_DEV=1` points the release list and asset downloads at a test location (plain http only on a loopback address) so a drill never publishes a visible release. Ignored without `DIDLE_DEV=1`; a bad value is an error, never a fall back to GitHub. It adds no trust: the manifest must still verify against the embedded key, match its tag and pass the floor (tests: `internal/didleupdate/base_override_test.go`, unsigned, wrong-key and tampered manifests refused). Only the override host is reachable while it is set.
 
 ## Files
 
