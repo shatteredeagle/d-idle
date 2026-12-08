@@ -1,8 +1,8 @@
 {
-  "version": "0.1.4",
-  "seq": 5,
+  "version": "0.1.5",
+  "seq": 6,
   "channel": "rc",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Self-update now works from this release on (0.1.2 and 0.1.3 need one manual install). Adds didle status, stop, open, autostart and background start, a browser setup page, notifications and a Windows tray; fixes supervision and log leaks. Linux needs glibc 2.38 or newer."
+  "notes": "Rebuilt dashboard (header, Live, Policy, Return, Setup, Journey, Vault, Hall), quest reward choices, earned-play fixes for Sorceress and Paladin, automatic repair. No update feed: install by hand. No new verified numbers. Linux needs glibc 2.38 or newer."
 }
