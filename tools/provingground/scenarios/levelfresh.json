@@ -1348,6 +1348,185 @@
    "needs": [
     "read.minions"
    ]
+  },
+  {
+   "id": "level.fresh-act2-sorc",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table with gear score equip plays on after Andariel into Act 2, zero setup writes; the run ends at the cap, not at the kill",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     3804,
+     3805,
+     3806,
+     3807
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,radament",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 6000,
+    "wall_min": 600
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card phase2arms9 (gates synthesis A38, P9). Sorceress CONTROL of level.fresh-act2 (same knobs, driver, taps, 6000 game minute cap), no staff chain taps, default quest order. Seeds 3804 to 3807 registered in data/seeds/heldout.d/act2arm9.json before any run. Ends at the cap (RED and censored by design, as level.fresh-act2); read from the bot log. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ],
+   "expect_label": "Earned"
+  },
+  {
+   "id": "level.fresh-act2-nostaffx",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays on into Act 2 with the Horadric Staff quest not locked on Radament, zero setup writes (treatment: quests.staffNeedsRadament 0); the run ends at the cap",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     3800,
+     3801,
+     3802,
+     3803
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.staffNeedsRadament": 0
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,radament,tainted_sun,horadric_staff",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 6000,
+    "wall_min": 600
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card phase2arms9 (gates synthesis A38, P9: SoloLeveling and SoloPlay run the Act 2 order cube, Radament, amulet, Summoner, tombs, staff, Duriel with no lock of the staff on Radament; ours has `requires: radament` on horadric_staff in data/questboard/act2.json). TREATMENT paired with level.fresh-act2: same setup, build and knobs, plus quests.staffNeedsRadament 0 (that one cross term dropped) and the tapper also taps tainted_sun and horadric_staff, because the control never taps the staff chain (the cross term could not fire there). So the pair measures the switch together with the extra taps; the strict knob-only control is this row with the knob 1 (U, not built, one knob edit). Fresh seeds 3800 to 3803 registered in data/seeds/heldout.d/act2arm9.json before any run. Ends at the cap (RED and censored by design); judge from the bot log: quest order, minutes from Act 2 entry to the Staff in the pack and to Duriel, a stall on Radament (park without progress), deaths, writes after start 0. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ],
+   "expect_label": "Earned"
+  },
+  {
+   "id": "level.fresh-act2-sorc-nostaffx",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays on into Act 2 with the Horadric Staff quest not locked on Radament, zero setup writes (treatment: quests.staffNeedsRadament 0); the run ends at the cap",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     3808,
+     3809,
+     3810,
+     3811
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.staffNeedsRadament": 0
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter,radament,tainted_sun,horadric_staff",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 6000,
+    "wall_min": 600
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card phase2arms9 (gates synthesis A38, P9: SoloLeveling and SoloPlay run the Act 2 order cube, Radament, amulet, Summoner, tombs, staff, Duriel with no lock of the staff on Radament; ours has `requires: radament` on horadric_staff in data/questboard/act2.json). TREATMENT paired with level.fresh-act2-sorc: same setup, build and knobs, plus quests.staffNeedsRadament 0 (that one cross term dropped) and the tapper also taps tainted_sun and horadric_staff, because the control never taps the staff chain (the cross term could not fire there). So the pair measures the switch together with the extra taps; the strict knob-only control is this row with the knob 1 (U, not built, one knob edit). Fresh seeds 3808 to 3811 registered in data/seeds/heldout.d/act2arm9.json before any run. Ends at the cap (RED and censored by design); judge from the bot log: quest order, minutes from Act 2 entry to the Staff in the pack and to Duriel, a stall on Radament (park without progress), deaths, writes after start 0. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ],
+   "expect_label": "Earned"
   }
  ]
 }
