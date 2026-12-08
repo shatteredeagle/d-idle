@@ -19,6 +19,7 @@ verified: U
 owns:
   - "tools/macsoak.sh"
 exclusive: []
+result: "tools/macsoak.sh: per sample progress (clvl area kills deaths xp from the bot minute line), disk free, d2d pid count, relaunch total; token redacted; at the end copies d2bot.log, relaunch counts, verdict.txt; --verdict-only DIR. Tested offline with a fake bundle. NOT run on the Mac, not a live soak."
 contracts: []
 ---
 
