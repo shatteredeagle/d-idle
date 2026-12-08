@@ -159,6 +159,15 @@ func bindRepair(f *watch.Fun, c *repair.Controller, gf *goldfarm.Controller) {
 	if f.Policy != nil {
 		mode = func() string { return f.Policy.CurrentOption("repair") }
 		f.Policy.SetUnlocker(lock)
+		if f.Strip != nil {
+			strip := f.Strip
+			f.Policy.SetBalance(func() (int64, bool) {
+				if v := strip.View(); v != nil && v.Enabled {
+					return v.Balance, true
+				}
+				return 0, false
+			})
+		}
 	}
 	c.Bind(mode, allowed)
 	if f.Alerts != nil {
