@@ -175,6 +175,8 @@ cmd/d2scenario/run.go  credit-runner  levelfresh
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
+cmd/d2scenario/validate.go  credit-runner  labelpredict
+cmd/d2scenario/validate_test.go  credit-runner  labelpredict
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -191,6 +193,7 @@ cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
 cmd/navinfer/main.go  credit-runner  navbot
+cmd/reachcheck  credit-runner  reachtest
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -620,6 +623,7 @@ internal/questboard/exec_sm.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
+internal/reach  credit-runner  reachtest
 internal/resource  credit-runner  stage2
 internal/resource/hell.go  credit-runner  antidotestack
 internal/resource/hell_test.go  credit-runner  antidotestack
@@ -645,11 +649,13 @@ internal/scenario/labelrows_test.go  credit-runner  vfromgate
 internal/scenario/ledger.go  credit-runner  gateprof
 internal/scenario/ledger.go  credit-runner  vfromgate
 internal/scenario/official.go  credit-runner  levelfresh
+internal/scenario/predict.go  credit-runner  labelpredict
 internal/scenario/result.go  credit-runner  levelfresh
 internal/scenario/runlabel.go  credit-runner  gateprof
 internal/scenario/runlabel.go  credit-runner  vfromgate
 internal/scenario/scenario.go  credit-runner  arenagates
 internal/scenario/scenario.go  credit-runner  gateprof
+internal/scenario/scenario.go  credit-runner  labelpredict
 internal/scenario/scenario.go  credit-runner  vfromgate
 internal/scenario/setup.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  gateprof
@@ -733,6 +739,7 @@ tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  labelpredict
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
 tools/provingground/scenarios/levelfresh.json  credit-runner  sorcgear
 tools/provingground/scenarios/levelfresh.json  live-agent  slgear
@@ -760,6 +767,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/official.json  credit-runner  gateprof
+tools/provingground/scenarios/official.json  credit-runner  labelpredict
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb

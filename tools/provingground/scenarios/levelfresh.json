@@ -59,6 +59,7 @@
   },
   {
    "id": "level.fresh-andariel-a",
+   "expect_label": "Unverified",
    "title": "Fresh default Paladin plays the campaign to Andariel (default build, default equip), zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
@@ -119,6 +120,7 @@
   },
   {
    "id": "level.fresh-andariel-b",
+   "expect_label": "Earned",
    "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
@@ -181,6 +183,7 @@
   },
   {
    "id": "level.fresh-andariel-sorc-a",
+   "expect_label": "Unverified",
    "title": "Fresh default Sorceress plays the campaign to Andariel (default build, default equip), zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
@@ -239,6 +242,7 @@
   },
   {
    "id": "level.fresh-andariel-sorc-b",
+   "expect_label": "Earned",
    "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes",
    "kind": "e2e",
    "tier": "nightly",
