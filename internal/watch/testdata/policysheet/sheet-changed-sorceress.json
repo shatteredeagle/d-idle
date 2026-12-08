@@ -247,7 +247,7 @@
   {
    "id": "stance",
    "label": "Boldness",
-   "help": "How much risk the hero takes in a fight: how far it chases, when it drinks and when it leaves.",
+   "help": "How much risk the hero takes in a fight.",
    "current": "default",
    "default": "default",
    "changed": false,

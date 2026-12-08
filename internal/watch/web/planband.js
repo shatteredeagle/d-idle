@@ -6,6 +6,7 @@
 //   dPlanBand.node(doc, road, o)   the band as a <section class="pb">. road is GET /api/hero/build "road" (internal/points/road.go);
 //                                  null or an unreadable road gives a quiet one-line band. o.href adds an "Open plan" link (Policy),
 //                                  o.heading is the heading level tag, default 'h2'.
+//                                  o.compact drops the name, the next point and the reason: the state chip and the level meter only (Policy page).
 //   dPlanBand.mount(host, o)       draws into the element host and keeps it fresh: o.fetch (default window.fetch), o.every ms (default 5000,
 //                                  0 = once), o.href. Returns { refresh(): Promise, stop() }. It reads GET /api/hero/build itself.
 //   dPlanBand.states               the five state codes with their glyph and level: on_plan, held, paused, blocked, off_plan.
@@ -38,7 +39,7 @@
 
   function node(doc, road, o) {
     o = o || {};
-    const root = mk(doc, 'section', 'pb');
+    const root = mk(doc, 'section', o.compact ? 'pb pb-compact' : 'pb');
     root.setAttribute('aria-label', 'Your plan');
     if (!road || !road.status) {
       root.dataset.state = 'none';
@@ -47,12 +48,13 @@
     }
     const st = states[road.status.code] || states.off_plan;
     root.dataset.state = road.status.code;
-    const head = mk(doc, o.heading || 'h2', 'pb-plan', road.plan || 'No plan');
+    const head = o.compact ? null : mk(doc, o.heading || 'h2', 'pb-plan', road.plan || 'No plan');
     const chip = mk(doc, 'span', 'd-chip pb-state');
     chip.dataset.level = st.level;
     chip.append(mk(doc, 'span', 'pb-glyph', st.glyph), mk(doc, 'span', 'pb-word', road.status.label));
     const top = mk(doc, 'div', 'pb-top');
-    top.append(head, chip);
+    if (head) top.append(head);
+    top.append(chip);
     root.append(top);
     const m = road.meter || {};
     if (m.total > 0) {
@@ -67,9 +69,9 @@
     } else {
       root.append(mk(doc, 'p', 'pb-lvl', 'Level ' + (m.level || '')));
     }
-    const nx = nextLine(road.next);
+    const nx = o.compact ? '' : nextLine(road.next);
     if (nx) root.append(mk(doc, 'p', 'pb-next', nx));
-    if (road.status.code !== 'on_plan' && road.status.reason) root.append(mk(doc, 'p', 'pb-reason d-hint', road.status.reason));
+    if (!o.compact && road.status.code !== 'on_plan' && road.status.reason) root.append(mk(doc, 'p', 'pb-reason d-hint', road.status.reason));
     if (o.href) {
       const a = mk(doc, 'a', 'd-btn pb-open', 'Open plan');
       a.href = o.href;

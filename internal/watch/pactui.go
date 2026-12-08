@@ -31,7 +31,7 @@ function query(){var p=Object.keys(sel).map(function(k){return k+':'+sel[k];}).j
 function load(init){var q=init?'':'?propose='+encodeURIComponent(query());
  fetch('/api/pacts'+q,{cache:'no-store'}).then(function(r){return r.json();}).then(function(v){
   if(v.error){say(v.error);return;}if(init)(v.current.picks||[]).forEach(function(p){sel[p.id]=p.rank;});draw(v);}).catch(function(){say('cannot reach the bot');});}
-function setLine(s){var t=(s.picks.length?s.picks.map(function(p){return p.name+' '+p.rank;}).join(', '):'no Pact')+' | heat '+s.heat+' | tally +'+s.tallyPct+'%';
+function setLine(s){var t=(s.picks.length?s.picks.map(function(p){return p.name+' '+p.rank;}).join(', '):'no Pact')+' | heat '+s.heat+' | points +'+s.tallyPct+'%';
  if(s.charmPoints)t+=' | charm points +'+s.charmPoints;return t;}
 function draw(v){note.textContent=v.note;
  var h=document.getElementById('heat');h.textContent='';var shown=v.proposed||v.current;
@@ -51,7 +51,7 @@ function draw(v){note.textContent=v.note;
    p.ranks.forEach(function(r){var rd=el('div','rank'+(r.status==='ok'?'':' bad')+(sel[p.id]===r.rank?' sel':''));
     var b=el('button','',sel[p.id]===r.rank?'Drop':'Rank '+r.rank);b.disabled=p.locked;
     b.onclick=function(){if(sel[p.id]===r.rank)delete sel[p.id];else sel[p.id]=r.rank;load(false);};rd.appendChild(b);
-    rd.appendChild(el('span','','heat '+r.heat+', tally +'+r.tallyPct+'%'+(r.charmPoints?', charm +'+r.charmPoints:'')+(r.title?', title "'+r.title+'"':'')));
+    rd.appendChild(el('span','','heat '+r.heat+', points +'+r.tallyPct+'%'+(r.charmPoints?', charm +'+r.charmPoints:'')+(r.title?', title "'+r.title+'"':'')));
     rd.appendChild(el('span','',r.effect||''));if(r.status!=='ok'&&!p.locked)rd.appendChild(el('span','err',r.status));pd.appendChild(rd);});
    d.appendChild(pd);});f.appendChild(d);});}
 document.getElementById('clear').onclick=function(){sel={};load(false);};

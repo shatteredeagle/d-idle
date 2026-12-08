@@ -26,7 +26,7 @@
      "text": {"default": {"label": "Sell it", "says": "Sells the surplus."},
               "drop": {"label": "Drop it", "says": "Drops the surplus for good."}}}
   ],
-  "dial": {"id": "stance", "title": "Boldness", "line": "How much risk the hero takes in a fight: how far it chases, when it drinks and when it leaves.", "options": ["cautious", "default", "aggressive"],
+  "dial": {"id": "stance", "title": "Boldness", "line": "How much risk the hero takes in a fight.", "options": ["cautious", "default", "aggressive"],
     "text": {"cautious": {"label": "Cautious", "says": "Fights only what comes close, drinks early, leaves a fight sooner."},
              "default": {"label": "Balanced", "says": "The usual balance of risk and speed."},
              "aggressive": {"label": "Bold", "says": "Chases from farther away and takes more risk."}}}
