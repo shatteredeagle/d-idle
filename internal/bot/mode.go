@@ -5,6 +5,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/modevars"
 )
 
 // Mode is the character's play mode, the key of the mode-keyed variables (ADR 0035). It is resolved once per
@@ -53,13 +54,21 @@ func ResolveMode(c Config, p *d2.Player) ModeInfo {
 	return ModeInfo{Mode: Softcore, Source: "game"}
 }
 
-// BuildTuningFor is BuildTuning for a resolved mode. No mode rows exist yet (card hcrows), so every mode builds the
-// same Tuning; the mode overlay is applied here, between the profile and the explicit overrides, once rows exist.
+// BuildTuningFor is BuildTuning for a resolved mode without overlay rows (softcore: the knob defaults are the rows).
 func (c Config) BuildTuningFor(m Mode) (env.Tuning, []string, error) {
+	return c.BuildTuningWith(m, nil, "")
+}
+
+// BuildTuningWith applies the mode overlay (nil for softcore) of the character's class (lowercase classdata name)
+// between the profile and the explicit overrides. An overlay whose mode differs from m is an error.
+func (c Config) BuildTuningWith(m Mode, ov *modevars.Overlay, class string) (env.Tuning, []string, error) {
 	if !m.valid() {
 		return env.Tuning{}, nil, fmt.Errorf("bot config: unknown mode %q", m)
 	}
-	return c.BuildTuning()
+	if ov != nil && ov.Mode != string(m) {
+		return env.Tuning{}, nil, fmt.Errorf("bot config: overlay for mode %q used with mode %q", ov.Mode, m)
+	}
+	return c.buildTuning(ov.Values(class))
 }
 
 // Mode is the resolved mode of the character on the game (zero until the first in-game snapshot).
