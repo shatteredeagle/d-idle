@@ -182,6 +182,72 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-b-chicken",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes (prior-art potion and chicken lines)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2820,
+     2821,
+     2822,
+     2823,
+     2824,
+     2825
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "combat.chickenPct": 10,
+     "combat.drinkLifePct": 75,
+     "combat.drinkManaPct": 55
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card chickenprior (synthesis item 3, user go 2026-12-08): arm of level.fresh-andariel-b with identical setup and build, differing only in trigger.knobs combat.chickenPct 10, combat.drinkLifePct 75, combat.drinkManaPct 55 (SoloLeveling/SoloPlay softcore lines, docs/research/gates-synthesis-2026-12-08.md C01/C04/C05/C10/C11; drink lines sit above the chicken line so a potion comes first). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/chickenprior.json before any run. Proof metric: deaths and game minutes to Andariel against the paired -b arm; the risk is fewer escapes. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-sorc-a",
    "expect_label": "Unverified",
    "title": "Fresh default Sorceress plays the campaign to Andariel (default build, default equip), zero setup writes",
@@ -302,6 +368,72 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-sorc-b-chicken",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (prior-art potion and chicken lines)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2826,
+     2827,
+     2828,
+     2829,
+     2830,
+     2831
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "combat.chickenPct": 10,
+     "combat.drinkLifePct": 75,
+     "combat.drinkManaPct": 55
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card chickenprior (synthesis item 3, user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs combat.chickenPct 10, combat.drinkLifePct 75, combat.drinkManaPct 55 (SoloLeveling/SoloPlay softcore lines, docs/research/gates-synthesis-2026-12-08.md C01/C04/C05/C10/C11; drink lines sit above the chicken line so a potion comes first). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/chickenprior.json before any run. Proof metric: deaths and game minutes to Andariel against the paired -b arm; the risk is fewer escapes. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-sorc-c",
    "expect_label": "Earned",
    "title": "Fresh Sorceress on the vitality-first variant of the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes",
@@ -354,7 +486,7 @@
     "stop_grace_s": 90
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
-   "notes": "Card sorcfaith (sorc-c = sorc-b on the OUR vitfirst variant, sorc-b is back on the faithful SoloLeveling table). Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-c) = trigger.build sololeveling_sorceress_leveling plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
+   "notes": "Card sorcfaith (sorc-c = sorc-b on the OUR vitfirst variant, sorc-b is back on the faithful SoloLeveling table). Card sorcearned (TASK-5410, coordinator brief 2026-12-07): the Sorceress copy of level.fresh-andariel-a (same knobs, driver and taps). Arm A = default Sorceress table and default equip; arm B (level.fresh-andariel-sorc-c) = trigger.build sorceress_leveling_vitfirst (OUR vitality-first variant; the faithful SoloLeveling table runs in sorc-b) plus knob leveler.gearScore 1 (as Paladin arm B; since 2026-12-08 only B can read Earned, A is the default-equip control and reads Unverified because its label basis has gear_score false). Seeds 2710 to 2713 registered in data/seeds/heldout.d/sorcearned.json before any run (2714 to 2717 spare). Per-run record and results: docs/probes/sorc-earned-2026-12-07.md. Not an official row (no certification guards).",
    "assert": [
     {
      "kind": "no_writes"
