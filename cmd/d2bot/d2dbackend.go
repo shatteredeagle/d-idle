@@ -331,9 +331,12 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if charName == "" {
 		charName = "D2dbot"
 	}
+	// Every folder d2d may keep saves in on this system and layout (d2dsaveroots.go): the Characters page, the saved exp
+	// and the support bundle search the same list.
+	saveRoots := d2dSaveRootsHere(ip.Dir(), dataRootOf(o))
 	var savedExp func() (uint32, bool)
 	if o.managed {
-		savedExp = d2dSavedExp(filepath.Join(ip.Dir(), "d2d"), func() string { return charName })
+		savedExp = d2dSavedExp(d2dHeroRoots(filepath.Join(ip.Dir(), "d2d"), saveRoots), func() string { return charName })
 	}
 	ref.aw = wireAgency(db, e, func() string { return charName }, be.Clock.Now, log)
 	deps := bot.Deps{SavedExp: savedExp, Mover: moverAdapter{nv}, Cycler: be.Cycler, CorpseTake: d2dCorpse{be.Client}, Catalog: cat, Health: d2dHealth(be.Proc, be.Beat, func() bool { return be.Clock.Lockstep() || ref.frozen() }, be.Clock.LastStep, log),
@@ -455,15 +458,13 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if o.managed { // the bot owns this d2d: Save and Exit it (not Cycler.LeaveGame, which would re-enter the old character)
 		leave = be.Proc.SaveExit
 	}
-	saveRoots := []string{filepath.Join(ip.Dir(), "d2d")}
-	if x := os.Getenv("XDG_DATA_HOME"); x != "" {
-		saveRoots = append(saveRoots, x)
-	}
 	o.ladder.gameDir = o.gameDir
 	if o.ladder.gameDir == "" {
 		o.ladder.gameDir = o.d2d.data
 	}
-	o.ladder.characters = charactersDesk(ip, func() string { return charName }, saveRoots, runner, leave)
+	heroSaves := saveFolder(saveRoots, func() string { return charName })
+	o.ladder.characters = charactersDesk(ip, func() string { return charName }, heroSaves, runner, leave)
+	o.ladder.heroSaves = heroSaves
 	o.ladder.sensesTier = tune.Senses.Tier
 	o.ladder.proposalFacts = runner.ProposalFacts
 	o.ladder.adviceSnap = runner.LastSnapshot

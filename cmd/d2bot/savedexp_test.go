@@ -46,7 +46,7 @@ func TestD2DSavedExpFindsTheFileUnderHome(t *testing.T) {
 	home := t.TempDir()
 	now := time.Unix(0, 0)
 	exp := uint32(0)
-	dir := d2dSaveDir(home, func() string { return "Dbot" }, 10*time.Second, func() time.Time { return now })
+	dir := d2dSaveDir([]string{home}, func() string { return "Dbot" }, 10*time.Second, func() time.Time { return now })
 	if dir() != "" {
 		t.Fatal("no file yet must give no dir")
 	}
@@ -65,7 +65,7 @@ func TestD2DSavedExpFindsTheFileUnderHome(t *testing.T) {
 	if v, ok := f(); !ok || v != 777 {
 		t.Fatalf("saved exp %d %v, want 777", v, ok)
 	}
-	if d2dSavedExp("", func() string { return "Dbot" }) != nil {
+	if d2dSavedExp(nil, func() string { return "Dbot" }) != nil {
 		t.Fatal("no home (attached d2d) must leave SavedExp nil")
 	}
 }

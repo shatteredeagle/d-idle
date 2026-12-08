@@ -1,4 +1,4 @@
-package main
+package enginesave
 
 import (
 	"syscall"
@@ -14,8 +14,8 @@ var (
 	folderIDDocuments = syscall.GUID{Data1: 0xFDD39AD0, Data2: 0x238F, Data3: 0x46AF, Data4: [8]byte{0xAD, 0xB4, 0x6C, 0x85, 0x48, 0x03, 0x69, 0xC7}}
 )
 
-// documentsFolder is the user's Documents folder as Windows resolves it (also when OneDrive moved it); "" on failure.
-func documentsFolder() string {
+// Documents is the user's Documents folder as Windows resolves it (also when OneDrive moved it); "" on failure.
+func Documents() string {
 	var p *uint16
 	r, _, _ := procSHGetKnownFolderPath.Call(uintptr(unsafe.Pointer(&folderIDDocuments)), 0, 0, uintptr(unsafe.Pointer(&p)))
 	if p == nil {
