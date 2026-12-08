@@ -158,6 +158,19 @@ func ShooterPeak(m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) 
 	return peak, phys == 0 && elem > 0
 }
 
+// ShooterPeakPct is ShooterPeak in points: the columns read as percentages of the monlvl DM row (data.MonsterHit).
+// An unknown row or table gives (0, false): the monster is not kill-first, never a flat guess.
+func ShooterPeakPct(db *data.DB, m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) {
+	if m == nil || !m.Shooter() || d < 0 || int(d) > 2 {
+		return 0, false
+	}
+	h, err := db.MonsterHit(m, data.Difficulty(d), m.Level[d])
+	if err != nil {
+		return 0, false
+	}
+	return h.Peak(), h.Phys == 0 && h.Elem > 0
+}
+
 // runnerAIs are the AI column values whose think sets a pace and runs at the player (V run, docs/research/
 // monster-ai-trace.md D1-D5; the Lancer and Arach spellings are U). A walk-away retreat does not break contact.
 var runnerAIs = map[string]bool{"zombie": true, "brute": true, "bloodhawk": true, "corruptrogue": true,

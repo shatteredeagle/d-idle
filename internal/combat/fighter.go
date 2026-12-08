@@ -264,6 +264,7 @@ func (f *Fighter) hostileCtx(p *d2.Player) HostileCtx {
 	t := f.tune()
 	hc.ThreatReactSec = float64(t.DodgeReactMs) / 1000
 	hc.ShooterKillMin = t.ShooterKillMin
+	hc.Data, hc.MonDmgPct = f.e.Data, f.e.Tune.Bot.MonDmgPct == 1
 	if ol, ok := f.mv.(interface{ OffLevel(input.Point) bool }); ok {
 		hc.OffLevel = func(x, y int) bool { return ol.OffLevel(input.Point{X: x, Y: y}) }
 	}
@@ -322,7 +323,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		in.CanRetreat = f.canRetreat(snap, hs)
 	}
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
-	in.CastGuard = castGuard(f.e.Tune.Bot, t, p, hs)
+	in.CastGuard = castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs)
 	if t.DangerScore != 0 && in.InFight {
 		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
 		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {

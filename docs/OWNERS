@@ -718,6 +718,7 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town.go  credit-runner  packbuffer
 internal/town/town_test.go  live-agent  barbsmelevers
+internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/currency.go  credit-runner  marks
 internal/watch/currency_test.go  credit-runner  marks
 internal/watch/funwire.go  credit-runner  marks
@@ -740,6 +741,8 @@ internal/watch/testdata/zonemap/zonemap_dom.js  credit-runner  marks
 internal/watch/testdata/zonemap/zonemap_dom.txt  credit-runner  marks
 internal/watch/update.go  credit-runner  updui
 internal/watch/update_test.go  credit-runner  updui
+internal/watch/web/characters.js  live-agent  setupupd
+internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/panels/tally/panel.js  credit-runner  marks
 internal/watch/web/panels/tally/panel.json  credit-runner  marks
 internal/watch/web/panels/zone-map/panel.js  credit-runner  marks
@@ -816,5 +819,8 @@ tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  d2dbin
 tools/sweeps/nightly.sh  credit-runner  sweepnight
 tools/tester-pack.sh  credit-runner  testerpack
+tools/uishots/fixtures_update.go  live-agent  setupupd
 tools/uishots/serve.go  credit-runner  marks
+tools/uishots/serve.go  live-agent  setupupd
+tools/uishots/setupcheck.py  live-agent  setupupd
 # END GENERATED OWNERS

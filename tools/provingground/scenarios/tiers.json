@@ -1806,6 +1806,11 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "level.fresh-andariel-b-dmgfix": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-andariel-b-den1": {
    "tier": "T4",
    "source": "map",
@@ -1822,6 +1827,11 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "level.fresh-andariel-sorc-b-den8": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-sorc-b-dmgfix": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
