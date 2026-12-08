@@ -1,10 +1,13 @@
 ---
 id: TASK-19500
-title: 'bossmoderows: optional modes.hardcore on encounter rows and class safety blocks'
-status: Proposed
+title: >-
+  bossmoderows: optional modes.hardcore on encounter rows and class safety
+  blocks
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T13:11:00Z'
+updated_date: '2026-12-08T13:59:00Z'
 labels:
   - bot
   - feature

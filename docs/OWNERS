@@ -134,7 +134,6 @@ backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  packbuffer
-backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md  credit-runner  bossmoderows
 backlog/tasks/task-18300 - fightmerc-the-Fighting-summary-shows-the-hired-mercenary-and-the-gear-line.md  live-agent  fightdesk
 backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md  credit-runner  gateprof
 backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md  credit-runner  vfromgate
@@ -223,7 +222,6 @@ data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/modevars/  credit-runner  modevars
-data/modevars/hardcore.json  credit-runner  bossmoderows
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
@@ -275,7 +273,6 @@ docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
-docs/modevars.md  credit-runner  bossmoderows
 docs/modevars.md  credit-runner  modevars
 docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/potions-belt.json  credit-runner  sorcenergy2
@@ -385,10 +382,7 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/boss  credit-runner  stage2
 internal/boss/cure_test.go  credit-runner  townbuycure
-internal/boss/encmodes.go  credit-runner  bossmoderows
-internal/boss/encmodes_test.go  credit-runner  bossmoderows
 internal/boss/encounter.go  credit-runner  andystage
-internal/boss/encounter.go  credit-runner  bossmoderows
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounters.json  credit-runner  andystage
 internal/boss/encounters.json  credit-runner  townbuycure
@@ -400,7 +394,6 @@ internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
-internal/bot/config.go  credit-runner  bossmoderows
 internal/bot/config.go  credit-runner  modevars
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/contracts.go  credit-runner  packbuffer
@@ -426,9 +419,7 @@ internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
 internal/bot/loop.go  live-agent  engagefix
-internal/bot/mode.go  credit-runner  bossmoderows
 internal/bot/mode.go  credit-runner  modevars
-internal/bot/mode_test.go  credit-runner  bossmoderows
 internal/bot/mode_test.go  credit-runner  modevars
 internal/bot/modeguard_test.go  credit-runner  modeguard
 internal/bot/navstall.go  credit-runner  navstall
@@ -511,9 +502,7 @@ internal/combat/preset.go  live-agent  palskills
 internal/combat/pure_test.go  credit-runner  andystage
 internal/combat/reach.go  live-agent  engagefix
 internal/combat/rotation.go  live-agent  palskills
-internal/combat/safetyrule.go  credit-runner  bossmoderows
 internal/combat/safetyrule.go  live-agent  barbsmelevers
-internal/combat/safetyrule_test.go  credit-runner  bossmoderows
 internal/combat/safetyrule_test.go  live-agent  barbsmelevers
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/combat/skillrows.go  live-agent  palskills
@@ -591,8 +580,6 @@ internal/merc  credit-runner  stage2
 internal/merc/gear_test.go  credit-runner  andystage
 internal/merc/logs_test.go  credit-runner  andystage
 internal/modevars/  credit-runner  modevars
-internal/modevars/modevars.go  credit-runner  bossmoderows
-internal/modevars/modevars_test.go  credit-runner  bossmoderows
 internal/nav/  credit-runner  navexec
 internal/nav/borderhard_test.go  credit-runner  navbot
 internal/nav/breakers.go  credit-runner  navbot
