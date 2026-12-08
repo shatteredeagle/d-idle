@@ -64,7 +64,7 @@ func (g *switchRig) wireGold() {
 		g.paid = append(g.paid, order+":"+string(rune('0'+amount/1000)))
 		return nil
 	}
-	g.r.d.Respec.GoldReset = func(context.Context) (RespecReadback, error) {
+	g.r.d.Respec.GoldReset = func(context.Context, string) (RespecReadback, error) {
 		g.resets++
 		g.w.set(func(w *world) { w.skillPts, w.statPts = g.ak.skillPts, g.ak.statPts })
 		return RespecReadback{SkillsZero: true, SkillPts: g.ak.skillPts, StatPts: g.ak.statPts, Token: g.ak.tok}, nil
@@ -161,12 +161,12 @@ func TestSwitchGoldCrashBeforeResetRetriesWithTheSameOrder(t *testing.T) {
 	g.wireGold()
 	fail := true
 	reset := g.r.d.Respec.GoldReset
-	g.r.d.Respec.GoldReset = func(ctx context.Context) (RespecReadback, error) {
+	g.r.d.Respec.GoldReset = func(ctx context.Context, order string) (RespecReadback, error) {
 		if fail {
 			fail = false
 			return RespecReadback{}, errors.New("verb lost")
 		}
-		return reset(ctx)
+		return reset(ctx, order)
 	}
 	g.ak.tok = d2.TokenUsed
 	g.order(points.SpendGold, 3000)
