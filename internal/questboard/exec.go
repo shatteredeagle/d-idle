@@ -66,11 +66,12 @@ type Options struct {
 	Release          string // the bot release id; a gave_up park from another release is retried once (exec_sm.go)
 	Mode             string // recorded on the plan record (train, idle, farm); default train
 	Log              func(msg string, kv ...any)
-	Now              func() time.Time // the clock of the auto-start controller (default time.Now); tests pass a fake
-	Auto             AutoOptions      // the auto-start limits (auto.go); the zero value never starts anything by itself
-	Resume           ResumeOptions    // the pause policy (resume.go); the zero value resumes nothing
-	RefusalParkAfter int              // quests.refusalPark: identical coded refusals that park a chunk as refused_repeatedly (refusal.go); 0: off
-	Ledger           func() Ledger    // the account wallet (ledger.go); nil, or a nil result, makes the Ether hook inert
+	Now              func() time.Time    // the clock of the auto-start controller (default time.Now); tests pass a fake
+	Auto             AutoOptions         // the auto-start limits (auto.go); the zero value never starts anything by itself
+	Resume           ResumeOptions       // the pause policy (resume.go); the zero value resumes nothing
+	DropRequires     map[string][]string // quest id to Requires ids ignored (knob quests.staffNeedsRadament 0); nil: none
+	RefusalParkAfter int                 // quests.refusalPark: identical coded refusals that park a chunk as refused_repeatedly (refusal.go); 0: off
+	Ledger           func() Ledger       // the account wallet (ledger.go); nil, or a nil result, makes the Ether hook inert
 	// OnChoiceWaiting is called once per quest and chunk when an item choice first appears (the chunk enters awaiting_choice):
 	// the one push and the one feed line (choice.go). It runs under the executor lock: it must not block or call back into the board.
 	OnChoiceWaiting func(ChoiceEvent)
@@ -214,7 +215,7 @@ func (e *Exec) derive() ([]QuestView, Plan, int, error) {
 			return nil, Plan{}, 0, err
 		}
 	}
-	in := Input{Diff: diff, Facts: e.env.Facts(), Plan: plan,
+	in := Input{Diff: diff, Facts: e.env.Facts(), Plan: plan, DropRequires: e.o.DropRequires,
 		Chunks: map[string]ChunkFact{}, Ready: map[string]Word{}}
 	for _, q := range e.b.Quests() {
 		if !q.Exists(diff) {
