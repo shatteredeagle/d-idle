@@ -707,6 +707,7 @@ tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
 tools/macsoak.sh  credit-runner  macdeploy
+tools/macsoak.sh  credit-runner  macsoakprog
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  skpbarb
