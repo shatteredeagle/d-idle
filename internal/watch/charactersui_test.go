@@ -398,4 +398,7 @@ func TestCharactersPlanStepWords(t *testing.T) {
 	if strings.Contains(string(js), "plan: ''") && !strings.Contains(string(js), "chosen: false") {
 		t.Error("the plan step preselects no plan")
 	}
+	if !strings.Contains(string(js), "post: o.id,") {
+		t.Error("a community order must be created with its own order id, not its build id")
+	}
 }
