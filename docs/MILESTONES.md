@@ -38,11 +38,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 548 | 141 | 9 | 2 | 276 | 0 | 120 | 26% | 2026-12-08 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 550 | 141 | 9 | 2 | 278 | 0 | 120 | 26% | 2026-12-08 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-14 Proving Ground and lab | 125 | 111 | 2 | 0 | 5 | 0 | 5 | 89% | 2026-12-08 | 9 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-18 Upstream PRs (decomp) | 101 | 99 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-12-08 | 2 | TASK-18902 ignorelist, TASK-45 upstream-next |
 | m-19 Watch screen and UI | 122 | 119 | 0 | 0 | 1 | 0 | 2 | 98% | 2026-12-08 | 0 | TASK-23101 planrespec, TASK-23501 planrespecgo |
-| m-21 Bot core and arbiter | 151 | 126 | 3 | 0 | 12 | 0 | 7 | 83% | 2026-12-08 | 22 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
+| m-21 Bot core and arbiter | 152 | 126 | 3 | 0 | 13 | 0 | 7 | 83% | 2026-12-08 | 22 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 22 | 18 | 0 | 0 | 1 | 0 | 3 | 82% | 2026-12-08 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-24 Research and reviews | 68 | 62 | 0 | 0 | 4 | 0 | 1 | 91% | 2026-12-07 | 5 | TASK-1512 didlestatus |
