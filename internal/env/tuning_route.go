@@ -5,6 +5,12 @@ type CampaignTuning struct {
 	ImbueMinLevel     int // clvl below which the optional Imbue quest (Tools of the Trade) is skipped
 	DenMinLevelCaster int // clvl at which a caster (or a bow-less Amazon) enters the Den of Evil
 	DenMinLevelMelee  int // same for melee classes and a bowed Amazon
+	DenNoKitMinLevel  int // clvl floor of the Den for a hero with no town portal and under 3 healing potions (a fresh hero); 5 = the old constant
+	KitMinPotions     int // healing potions that count as a kit for the Den kit-less floor (with a town portal); 3 = the old constant
+	DenPotionEntry    int // belt healing potions the Den needs to be entered (below it the planner drops the Den in Normal); 2 = the old constant
+	DenPotionStay     int // belt healing potions below which a hero inside the Den leaves it; 1 = the old constant
+	DenWaiverPotions  int // belt healing potions the Den floor waiver needs (the floor yields when nothing else fits); 2 = the old literal
+	DenYieldGap       int // levels below its Den floor a hero may be when the floor yields; 1 = the old constant
 	ImbueNeedsMerc    int // 1: the Imbue quest also needs a living merc (the Barracks walk is the Soaky death road)
 	// Guided journey (docs/campaign.md): the veto window of a floor question, the level-step time before the hero offers
 	// to go at the floor, and the default go-at policy of a hero that never chose one.
@@ -38,7 +44,8 @@ type RouteTuning struct {
 }
 
 func DefaultCampaignTuning() CampaignTuning {
-	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3,
+	return CampaignTuning{ImbueMinLevel: 20, ImbueNeedsMerc: 1, DenMinLevelCaster: 5, DenMinLevelMelee: 3, DenNoKitMinLevel: 5,
+		KitMinPotions: 3, DenPotionEntry: 2, DenPotionStay: 1, DenWaiverPotions: 2, DenYieldGap: 1,
 		JourneyAskWaitMin: 10, JourneyFarmBudgetMin: 30}
 }
 func DefaultRouteTuning() RouteTuning {
@@ -58,6 +65,18 @@ func routeKnobs() []Knob {
 			Desc: "Sorceress, Necromancer, Druid and a bow-less Amazon enter the Den of Evil (always the first quest) only from this clvl; below it they level in Blood Moor (log: den: waiting for clvl N in Blood Moor). SME: a ~40 life caster dies to Fallen packs on floor 1; 5 is the safe end of clvl 4-5."},
 		{Key: "campaign.denMinLevelMelee", Label: "Den of Evil level floor (melee)", Unit: "levels", Default: 3, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,
 			Desc: "Same for Barbarian, Paladin, Assassin and a bowed Amazon."},
+		{Key: "campaign.denNoKitMinLevel", Label: "Den of Evil level floor (no kit)", Unit: "levels", Default: 5, Min: 1, Max: 12, HigherIsBetter: true, NoHandicap: true,
+			Desc: "The Den floor of a hero with neither a town portal nor 3 healing potions (every fresh hero), on top of campaign.denMinLevel*: the larger of the two applies. Found offline 2026-10-29 (a kit-less clvl 1-3 hero died or stalled in the Den, S, U: 5 is a judgment). 1 lets the class knob alone decide, the SoloLeveling rule (Den first at clvl 1; opt-in treatment rows level.fresh-andariel-b-den1, docs/research/gates-synthesis-2026-12-08.md A19)."},
+		{Key: "campaign.kitMinPotions", Label: "Kit: healing potions that count as a kit", Unit: "potions", Default: 3, Min: 0, Max: 8, HigherIsBetter: false, NoHandicap: true,
+			Desc: "A hero with no town portal and fewer healing potions than this is kit-less: the Den floor is then campaign.denNoKitMinLevel (and the same rule on other entries that carry a kit-less floor). H05 in docs/research/gates-hardcoded-2026-12-08.md; the old constant 3."},
+		{Key: "campaign.denPotionEntry", Label: "Den: belt potions to enter", Unit: "potions", Default: 2, Min: 0, Max: 8, HigherIsBetter: false, NoHandicap: true,
+			Desc: "Normal only: below this many belt healing potions the farm planner removes the Den of Evil from every pick (a dungeon quest needs a potion buffer). 0 = never removed. A second wall behind campaign.denNoKitMinLevel for a clvl 1 Den entry (H03); the old constant 2."},
+		{Key: "campaign.denPotionStay", Label: "Den: belt potions to stay", Unit: "potions", Default: 1, Min: 0, Max: 8, HigherIsBetter: false, NoHandicap: true,
+			Desc: "A hero already inside the Den leaves it below this many belt healing potions (docs/denshuttle.md: a lower stay than entry stops a flip at the second to last potion). 0 = never leaves for potions. H03; the old constant 1."},
+		{Key: "campaign.denWaiverPotions", Label: "Den: belt potions for the floor waiver", Unit: "potions", Default: 2, Min: 0, Max: 8, HigherIsBetter: false, NoHandicap: true,
+			Desc: "When the Den floor yields because nothing else fits (cleared Blood Moor), the hero still needs this many belt healing potions (an unreadable belt counts as enough). H04, the old literal 2."},
+		{Key: "campaign.denYieldGap", Label: "Den: levels the floor may yield", Unit: "levels", Default: 1, Min: 0, Max: 4, HigherIsBetter: true, NoHandicap: true,
+			Desc: "The Den floor may yield for a hero at most this many levels below it (see campaign.denWaiverPotions). 0 = only at the floor. H04; the old constant 1. A clvl 1 caster in the Den drank 4 potions in 12 s (D2DPACE live, S)."},
 		{Key: "campaign.journeyAskWaitMin", Label: "Journey: question veto window", Unit: "minutes", Default: 10, Min: 0, Max: 240, NoHandicap: true,
 			Desc: "RETIRED, no effect (the Journey was removed with the quest board, docs/questboard.md S9; the key stays so saved overrides still load). Guided journey (docs/campaign.md): a 'go to the next chapter at the floor?' question with no answer counts as yes after this many minutes; 0 = never by default (the hero keeps farming until answered). U: judgment."},
 		{Key: "campaign.journeyFarmBudgetMin", Label: "Journey: level step before the floor offer", Unit: "minutes", Default: 30, Min: 0, Max: 600, NoHandicap: true,

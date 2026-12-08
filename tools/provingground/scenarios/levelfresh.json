@@ -248,6 +248,70 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-b-dmgfix",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes (monster damage read as percent of the monlvl row)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     3000,
+     3001,
+     3002,
+     3003,
+     3004,
+     3005
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "bot.monDmgPct": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card dmgunits (user go 2026-12-08): arm of level.fresh-andariel-b with identical setup and build, differing only in trigger.knobs bot.monDmgPct 1 (the cast guard and the shooter kill-first test read the monstats damage columns as percentages of the monlvl DM row, as game.exe does; default 0 reads them as points, about 12 times too high at monster level 12, docs/research/monster-damage-units-2026-12-08.md). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/dmgunits.json before any run. Proof metric: portal refusals (`portal cast refused`), deaths and game minutes to Andariel against the paired -b arm; the risk is a TP cast the old guard would have refused. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-sorc-a",
    "expect_label": "Unverified",
    "title": "Fresh default Sorceress plays the campaign to Andariel (default build, default equip), zero setup writes",
@@ -422,6 +486,70 @@
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
    "notes": "Card chickenprior (synthesis item 3, user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs combat.chickenPct 10, combat.drinkLifePct 75, combat.drinkManaPct 55 (SoloLeveling/SoloPlay softcore lines, docs/research/gates-synthesis-2026-12-08.md C01/C04/C05/C10/C11; drink lines sit above the chicken line so a potion comes first). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/chickenprior.json before any run. Proof metric: deaths and game minutes to Andariel against the paired -b arm; the risk is fewer escapes. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-dmgfix",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (monster damage read as percent of the monlvl row)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     3006,
+     3007,
+     3008,
+     3009,
+     3010,
+     3011
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "bot.monDmgPct": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card dmgunits (user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs bot.monDmgPct 1 (the cast guard and the shooter kill-first test read the monstats damage columns as percentages of the monlvl DM row, as game.exe does; default 0 reads them as points, about 12 times too high at monster level 12, docs/research/monster-damage-units-2026-12-08.md). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/dmgunits.json before any run. Proof metric: portal refusals (`portal cast refused`), deaths and game minutes to Andariel against the paired -b arm; the risk is a TP cast the old guard would have refused. Not an official row.",
    "assert": [
     {
      "kind": "no_writes"
@@ -754,6 +882,142 @@
    ]
   },
   {
+   "id": "level.fresh-andariel-b-den1",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table plays the campaign to Andariel, zero setup writes (Den at clvl 1)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2940,
+     2941,
+     2942,
+     2943,
+     2944,
+     2945
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 1,
+     "campaign.denMinLevelCaster": 1,
+     "campaign.denNoKitMinLevel": 1,
+     "campaign.kitMinPotions": 1,
+     "campaign.denPotionEntry": 0,
+     "campaign.denPotionStay": 0,
+     "campaign.denWaiverPotions": 0,
+     "campaign.denYieldGap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 1, campaign.denMinLevelCaster 1, campaign.denNoKitMinLevel 1, plus the hardknobs potion overrides campaign.kitMinPotions 1, denPotionEntry 0, denPotionStay 0, denWaiverPotions 0 (without them a clvl 1 hero with no potions is still kept out of the Den by goal.go denKitShort; SoloLeveling rule: Den of Evil first at clvl 1, no kit floor; their Den needs no level or gold). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-den8",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table plays the campaign to Andariel, zero setup writes (Den at clvl 8)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2952,
+     2953,
+     2954,
+     2955,
+     2956,
+     2957
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 8,
+     "campaign.denMinLevelCaster": 8
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 8, campaign.denMinLevelCaster 8 (SoloPlay level only: Den at clvl 8; the 1000 gold test, the skip window 9-11 (Sorceress 9-17) and Cave and Bishibosh before the Den are NOT expressible). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
    "id": "level.fresh-andariel-sorc-b-potion",
    "expect_label": "Earned",
    "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (treatment: belt-empty trip trigger instead of potion-count gates)",
@@ -806,6 +1070,142 @@
    },
    "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
    "notes": "Card potiontrig (gates synthesis item 4, user go 2026-12-08). TREATMENT row paired with level.fresh-andariel-sorc-b: same setup and build, plus knob town.beltTrigger 1 (the prior art's trigger replaces the potion-count gates: A16, A21, A22 and the town count trips; clvl 3, gold above 500, a tome). Fresh seeds 2786 to 2791 registered in data/seeds/heldout.d/earned15.json before any run. Judge: boss_killed, deaths, chickens, town/field loops (the 114 to 122 loop signature), writes after start 0. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-den1",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel, zero setup writes (Den at clvl 1)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2946,
+     2947,
+     2948,
+     2949,
+     2950,
+     2951
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 1,
+     "campaign.denMinLevelCaster": 1,
+     "campaign.denNoKitMinLevel": 1,
+     "campaign.kitMinPotions": 1,
+     "campaign.denPotionEntry": 0,
+     "campaign.denPotionStay": 0,
+     "campaign.denWaiverPotions": 0,
+     "campaign.denYieldGap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 1, campaign.denMinLevelCaster 1, campaign.denNoKitMinLevel 1, plus the hardknobs potion overrides campaign.kitMinPotions 1, denPotionEntry 0, denPotionStay 0, denWaiverPotions 0 (without them a clvl 1 hero with no potions is still kept out of the Den by goal.go denKitShort; SoloLeveling rule: Den of Evil first at clvl 1, no kit floor; their Den needs no level or gold). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-den8",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel, zero setup writes (Den at clvl 8)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2958,
+     2959,
+     2960,
+     2961,
+     2962,
+     2963
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 8,
+     "campaign.denMinLevelCaster": 8
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denpair (gates synthesis A19/B39, phase 2, user go 2026-12-08): arm of level.fresh-andariel-sorc-b with identical setup and build, differing only in trigger.knobs campaign.denMinLevelMelee 8, campaign.denMinLevelCaster 8 (SoloPlay level only: Den at clvl 8; the 1000 gold test, the skip window 9-11 (Sorceress 9-17) and Cave and Bishibosh before the Den are NOT expressible). Defaults unchanged: this is an opt-in treatment. Seeds registered in data/seeds/heldout.d/denpair.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel against the paired -b arm. Not an official row.",
    "assert": [
     {
      "kind": "no_writes"

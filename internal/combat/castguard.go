@@ -33,10 +33,29 @@ func MonsterDps(m *data.Monster, d d2.Difficulty, hitSec float64, elite bool) (d
 	return dps, true
 }
 
+// MonsterDpsPct is MonsterDps with the damage columns read as the game reads them: percentages of the monlvl DM row
+// (data.MonsterHit) at the row's own level of the difficulty (U for Nightmare and Hell, where the area level applies
+// to a ratio row, docs/research/monster-stats-trace.md D1). ok is false for an unknown row, difficulty or table, so the
+// caller falls back to the count rule; there is no flat fallback.
+func MonsterDpsPct(db *data.DB, m *data.Monster, d d2.Difficulty, hitSec float64, elite bool) (dps float64, ok bool) {
+	if m == nil || d < 0 || int(d) > 2 || hitSec <= 0 {
+		return 0, false
+	}
+	h, err := db.MonsterHit(m, data.Difficulty(d), m.Level[d])
+	if err != nil || h.Peak() <= 0 {
+		return 0, false
+	}
+	dps = float64(h.Peak()) / hitSec
+	if elite {
+		dps *= eliteDmgMult
+	}
+	return dps, true
+}
+
 // castGuard builds the portal exposure test of the current hostiles: the knobs and the summed damage of those in
 // melee reach. A cast is a scroll or tome read: its time is the bot.portalCastMs knob (the Skills.txt frames of the
 // scroll/tome row are not parsed by internal/data; R3 measures it), plus the walk into the portal.
-func castGuard(bt env.BotTuning, ct env.CombatTuning, p *d2.Player, hs []Target) resource.CastGuard {
+func castGuard(db *data.DB, bt env.BotTuning, ct env.CombatTuning, p *d2.Player, hs []Target) resource.CastGuard {
 	g := resource.CastGuard{
 		Mode:        1, // expected damage (bot.portalGuard graduated); a missing term falls back to the count rule
 		ExposureSec: float64(bt.PortalCastMs+bt.PortalWalkMs) / 1000,
@@ -50,7 +69,13 @@ func castGuard(bt env.BotTuning, ct env.CombatTuning, p *d2.Player, hs []Target)
 		if h.Dist > float64(ct.CrowdAdjacent) {
 			continue
 		}
-		dps, ok := MonsterDps(h.Mon, p.Difficulty, float64(bt.PortalHitMs)/1000, h.Elite || h.Boss)
+		var dps float64
+		var ok bool
+		if bt.MonDmgPct == 1 {
+			dps, ok = MonsterDpsPct(db, h.Mon, p.Difficulty, float64(bt.PortalHitMs)/1000, h.Elite || h.Boss)
+		} else {
+			dps, ok = MonsterDps(h.Mon, p.Difficulty, float64(bt.PortalHitMs)/1000, h.Elite || h.Boss)
+		}
 		if !ok {
 			g.DmgKnown = false
 			return g

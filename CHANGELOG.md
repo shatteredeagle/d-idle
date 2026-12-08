@@ -17,6 +17,16 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into cloudlab <!--sg:agent/cloudlab-->
+- Merge branch 'main' into linuxsmoke <!--sg:agent/linuxsmoke-->
+- Merge branch 'main' into planrespec <!--sg:agent/planrespec-->
+- Merge branch 'main' into setupupd <!--sg:agent/setupupd-->
+- Merge branch 'main' into clockmask <!--sg:agent/clockmask-->
+- Merge branch 'main' into dmgunits <!--sg:agent/dmgunits-->
+- Merge branch 'main' into d2dbin <!--sg:agent/d2dbin-->
+- Merge branch 'main' into hardknobs <!--sg:agent/hardknobs-->
+- Merge branch 'main' into earnedsave <!--sg:agent/earnedsave-->
+- Merge branch 'main' into denpair <!--sg:agent/denpair-->
 - Merge branch 'main' into hardgates <!--sg:agent/hardgates-->
 - Merge branch 'main' into forkrule <!--sg:agent/forkrule-->
 - Merge branch 'main' into dangerscore <!--sg:agent/dangerscore-->
