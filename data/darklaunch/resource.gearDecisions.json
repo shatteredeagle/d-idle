@@ -6,5 +6,6 @@
  "enable_criteria": "Owner go only; stays 0 by design",
  "owner": "owner",
  "review_by": "2026-12-09",
- "status": "by_design"
+ "status": "by_design",
+ "note": "2026-12-08 dlapply: KEEP DARK, permanent owner or mode switch, no change (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
 }

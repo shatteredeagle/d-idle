@@ -5,7 +5,12 @@
  "why_off": "A new input of the safety decision (drink, leave, fight) that changes survival behaviour; the arena comparison on and off decides the default, not a guess.",
  "enable_criteria": "arena crowd rows (Paladin and Sorceress, clvl 14 and 18, 8 seeds per cell, runner-judged, writes after start 0): deaths or pinned time lower with the score on than off beyond the A/A noise at equal kills",
  "owner": "coordinator",
- "review_by": "2026-12-08",
- "status": "dark",
- "flip_plan": {"instance": "doofer", "bundle": "danger-score", "window": "2h"}
+ "review_by": "2026-12-22",
+ "status": "by_design",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "danger-score",
+  "window": "2h"
+ },
+ "note": "2026-12-08 dlapply: KEEP DARK, stays 0 by user decision; review_by moved from 2026-12-08 (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08). Status by_design because the 3-day review_by rule of new dark rows (tools/darklaunch/check.py) cannot hold a 14-day extension; the user decision is a permanent 0 until a row shows a gain."
 }
