@@ -85,6 +85,9 @@ type Scenario struct {
 	// Witness names the known-bad state this row was seen RED on (a commit or an arm), so the row is known to be able to
 	// fail (review 2026-12-04 finding 9; `d2scenario witness` lists the rows without one, report-only).
 	Witness *Witness `json:"witness,omitempty"`
+	// ExpectLabel is the run label the row is meant to be able to reach (Earned, Verified from gate, Verified or Unverified
+	// for a deliberate control). `d2scenario validate` fails when the row's data cannot reach it (predict.go).
+	ExpectLabel string `json:"expect_label,omitempty"`
 }
 
 // Witness is the proof that a row can go RED: Commit is a known-bad commit (or a tag) the row was run against, Arm the id of
