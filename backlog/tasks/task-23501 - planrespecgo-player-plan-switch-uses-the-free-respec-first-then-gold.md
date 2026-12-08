@@ -18,6 +18,7 @@ lane: next
 verified: U
 owns:
   - "internal/points/switch.go"
+  - "internal/watch/funwire.go"
   - "internal/points/desk.go"
   - "cmd/d2bot/switchwire.go"
   - "cmd/d2bot/switchwire_test.go"
