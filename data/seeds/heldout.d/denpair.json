@@ -1,0 +1,10 @@
+{
+ "denpair_andariel": {
+  "key": "denpair",
+  "decided": "2026-12-08 (coordinator brief, card denpair)",
+  "registered_before_any_run": true,
+  "claim": "Den of Evil gate against the paired -b arms (fresh Paladin, fresh Sorceress, same setup and build, zero setup writes): den1 = SoloLeveling rule (Den first at clvl 1: campaign.denMinLevelMelee/Caster 1 and campaign.denNoKitMinLevel 1); den8 = SoloPlay level only (clvl 8; the 1000 gold test and the 9-11 skip window are not expressible); metric deaths and game minutes to Andariel",
+  "seeds": {"paladin_den1": [2940, 2941, 2942, 2943, 2944, 2945], "sorceress_den1": [2946, 2947, 2948, 2949, 2950, 2951], "paladin_den8": [2952, 2953, 2954, 2955, 2956, 2957], "sorceress_den8": [2958, 2959, 2960, 2961, 2962, 2963]},
+  "judge": "runner boss_killed, deaths in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}

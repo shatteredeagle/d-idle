@@ -1124,7 +1124,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [flaky-tests.md](process/flaky-tests.md): Flaky tests: the waiting pattern (status: current. Load-sensitive tests cost 45-minute gate re-runs; this is the rule that keeps new ones out.)
 - [fork-rebase-status-2026-12-06.md](process/fork-rebase-status-2026-12-06.md): Fork rebase status 2026-12-06: the three failing regression tests (status: current (card forkrebasefix, owner decision 2026-12-06 "Port the hook back and investigate"). Follows the...)
 - [fork-rebase.md](process/fork-rebase.md): Fork rebase routine (status: current (task forkrebase, user decision 2026-11-19: rebase the private d2d fork onto upstream main...)
-- [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23; amended by card forksyncdoc 2026-11-29: rule 2 and the mechanics)....)
+- [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23; amended by card forksyncdoc 2026-11-29: rule 2 and the mechanics;...)
 - [friends-gamedata-2026-11-15.md](process/friends-gamedata-2026-11-15.md): Friends game-data bundle (2026-11-15)
 - [gamecode-guard.md](process/gamecode-guard.md): Game-code guard, labpath class, path scrubber
 - [generated-files.md](process/generated-files.md): Generated and single-source files (dedupdata, 2026-11-27) (status: current. Reason: most merge conflicts of the speed review (docs/research/speed-review-2026-11-27.md) were...)
@@ -1315,6 +1315,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [currency1.md](probes/currency1.md): Probe: currency slice 1, the Raven's Mark rows (TASK-63) (status: UNVERIFIED live, 2026-11-06. Offline checks passed; the live run was not started because Gate 2 seeds were...)
 - [d2d-quest-save-reader-2026-12-07.md](probes/d2d-quest-save-reader-2026-12-07.md): d2d quest save reader (cmd/d2bot/task.go saveDirOf), 2026-12-07
 - [d2denv-darwin-userdir-2026-12-05.md](probes/d2denv-darwin-userdir-2026-12-05.md): d2denv darwin D2D_USER_DIR regression (2026-12-05)
+- [dangerscore-2026-12.md](probes/dangerscore-2026-12.md): Danger score probe notes (card dangerscore, 2026-12-05 to 12-08) (status: current. Result and table: docs/research/danger-score-fight-decisions-2026-12-08.md; design:...)
 - [dark-queue-final-2026-11-27.md](probes/dark-queue-final-2026-11-27.md): Dark queue: the final flip list (2026-11-27) (status: current (docs only; nothing was flipped, no lab run was made in this card). Supersedes the verdict column...)
 - [dark-queue-plan-2026-11-27.md](probes/dark-queue-plan-2026-11-27.md): Dark queue: plan to clear it (2026-11-27) (status: current (docs-only plan, nothing run, nothing flipped). Sources: `data/darklaunch.json` (38 rows),...)
 - [darklaunch-ready-arbiter-2026-12-03.md](probes/darklaunch-ready-arbiter-2026-12-03.md): Are the arbiter control switches ready to be default-on? (card readyarb, 2026-12-03) (status: current. TEST AND REPORT only: no default was changed. Tags: V = read this run from logs, results.json and...)
