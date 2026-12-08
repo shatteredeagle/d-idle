@@ -20,6 +20,7 @@ owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/golden/setup-banked.tsv"
   - "cmd/d2scenario/earnedrows_test.go"
+result: "level.fresh-andariel-sorc-b now sets leveler.gearScore 1 (Paladin arm B way: a row knob that runBasis reads into label_basis.gear_score), so a clean Sorceress run reads Earned; sorc-a stays the default-equip control (Unverified, like Paladin a). Golden regenerated, test TestEarnedAndarielRowsLabel. Offline only, not verified live."
 exclusive: []
 contracts: []
 ---
