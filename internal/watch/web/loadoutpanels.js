@@ -1,7 +1,8 @@
-// The Loadout tab's panels (cards loadoutpreview, loadoutadvisor, loadoutsurvival; wireframe v2, user 2026-11-29):
-// Preview (which row each lane would pick in a sample situation, for the list as edited, beside the saved one),
-// Advisor notes (read-only hints, the setting off by default; Apply is an earned unlock and edits the draft only) and
-// Survival (a dial and three word sliders; Save writes through the answer route). It reads the edited list from
+// The Fighting tab's panels, behind Advanced (cards loadoutpreview, loadoutadvisor; wireframe v2, user 2026-11-29):
+// Preview (which row each lane would pick in a sample situation, for the list as edited, beside the saved one) and
+// Advisor notes (read-only hints, the setting off by default; Apply is an earned unlock and edits the draft only).
+// The Survival dial left this page (card uifighting, owner decision 2026-12-08: one risk dial, the Policy Boldness);
+// its stored choice stays readable on /api/loadout/survival and is not drawn. It reads the edited list from
 // window.dLoadout (loadout.js). Every route is optional: an older bot answers 503 and the panel stays hidden. Text through
 // textContent only; nothing inline (CSP).
 (function () {
@@ -20,12 +21,10 @@
     applied: 'Applied: ',
     undoHint: '. Undo change takes it back.',
     notEditable: 'Make it mine first: Apply edits your own list.',
-    saved: 'Saved.',
-    conflict: 'Survival changed elsewhere, so the panel reloaded it.',
     states: { picked: 'picked', skipped: 'skipped', later: 'later', kept: 'kept up' }
   };
   var lo = window.dLoadout;
-  var sit = null, pick = { preset: '', tweaks: {} }, last = null, adv = null, surv = null, cur = null, timer = null, seq = 0, base = null;
+  var sit = null, pick = { preset: '', tweaks: {} }, last = null, adv = null, timer = null, seq = 0, base = null;
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
@@ -114,9 +113,10 @@
   function renderNotes() {
     if (!adv) return;
     if (lo && lo.setAmounts) lo.setAmounts(adv.amounts, adv.amountsTeaser);
-    var on = $('loadvon'); on.checked = !!adv.show;
+    var on = $('loadvon'); on.setAttribute('aria-checked', String(!!adv.show)); on.textContent = adv.show ? 'On' : 'Off';
     var tag = $('loadvapply'); tag.textContent = adv.apply ? 'Apply: yours' : 'Apply: ' + T.locked.toLowerCase();
     tag.setAttribute('data-sev', adv.apply ? 'good' : 'info');
+    var lk = $('loadvlock'); lk.hidden = !!adv.apply; lk.textContent = adv.apply ? '' : lockLine();
     var u = $('loadvnotes'); clear(u);
     if (!adv.show) { u.appendChild(el('li', 'd-hint', T.advOff)); return; }
     var dis = adv.dismissed || [], notes = ((last && last.notes) || []).filter(function (n) { return dis.indexOf(n.id) < 0; });
@@ -131,7 +131,7 @@
           if (lo.apply(n.apply)) say(T.applied + n.apply.label + T.undoHint);
         }, can ? '' : 'ghost');
         a.disabled = !can; a.setAttribute('data-apply', n.id); acts.appendChild(a);
-        if (!adv.apply) { var c = el('span', 'lo-tag', T.locked); c.setAttribute('data-lockcap', '1'); c.title = adv.teaser || ''; acts.appendChild(c); if (adv.teaser) acts.appendChild(el('span', 'd-hint', adv.teaser)); }
+        if (!adv.apply) { var c = el('span', 'lo-tag', T.locked); c.setAttribute('data-lockcap', '1'); acts.appendChild(c); acts.appendChild(el('span', 'd-hint', lockLine())); }
         else if (!lo.editable()) acts.appendChild(el('span', 'd-hint', T.notEditable));
       }
       var x = btn('Dismiss', function () { advPut({ dismiss: n.id }); }, 'ghost'); x.setAttribute('data-dismiss', n.id); acts.appendChild(x);
@@ -139,81 +139,21 @@
     });
     if (dis.length) { var r = btn('Show ' + dis.length + ' dismissed', function () { advPut({ restore: true }); }, 'ghost'); r.id = 'loadvrestore'; var li2 = el('li'); li2.appendChild(r); u.appendChild(li2); }
   }
+  // what a locked Apply asks for, in words: the price against the stash when it is for sale, else how it is earned
+  function lockLine() {
+    if (adv.price > 0) return 'Apply costs ' + gold(adv.price) + '. You have ' + gold(adv.have || 0) + (adv.have >= adv.price ? '.' : ', so you need ' + gold(adv.price - (adv.have || 0)) + ' more.');
+    return adv.teaser ? 'Apply is earned by playing: ' + lower(adv.teaser) : 'Apply is earned by playing.';
+  }
+  function gold(n) { return Number(n || 0).toLocaleString('en-US') + ' gold'; }
+  function lower(t) { return t.charAt(0).toLowerCase() + t.slice(1); }
   function advPut(body) {
     put('/api/loadout/advisor', body).then(function (j) { if (j.ok && j.view) { adv = j.view; renderNotes(); } else say(j.error || ('error ' + j.status)); })
       .catch(function () { say('d.idle did not answer. Reload the page and try again.'); });
   }
 
-  // ---- survival ----
-  function dialOf(stops) {
-    var ds = surv.table.dials;
-    for (var i = 0; i < ds.length; i++) if (stops.every(function (s) { return s === ds[i].stop; })) return ds[i].id;
-    return 'custom';
-  }
-  function renderSurv() {
-    var t = surv.table, d = $('lodial'); clear(d);
-    t.dials.forEach(function (x) {
-      var b = btn(x.label, function () {
-        cur = { dial: x.id, base: x.id, stops: t.sliders.map(function () { return x.stop; }) }; renderSurv();
-      });
-      b.setAttribute('data-dial', x.id); b.setAttribute('aria-pressed', String(cur.dial === x.id)); d.appendChild(b);
-    });
-    var c = el('span', 'lo-tag', t.custom); c.id = 'lodialcustom'; c.hidden = cur.dial !== 'custom'; d.appendChild(c);
-    var s = $('losliders'); clear(s);
-    t.sliders.forEach(function (x, i) {
-      var box = el('div', 'lo-slider');
-      box.appendChild(el('h3', '', x.title));
-      var w = el('div', 'lo-slword', x.stops[cur.stops[i]]); w.id = 'losw-' + x.id; box.appendChild(w);
-      var inp = el('input', 'lo-range'); inp.type = 'range'; inp.min = '0'; inp.max = String(x.stops.length - 1); inp.step = '1';
-      inp.value = String(cur.stops[i]); inp.id = 'losl-' + x.id; inp.setAttribute('aria-label', x.title); inp.setAttribute('aria-valuetext', x.stops[cur.stops[i]]);
-      inp.addEventListener('input', function () {
-        cur.stops[i] = Number(inp.value);
-        var dl = dialOf(cur.stops);
-        if (dl !== 'custom') cur.base = dl;
-        cur.dial = dl; renderSurv();
-      });
-      box.appendChild(inp);
-      var ends = el('div', 'lo-ends'); ends.appendChild(el('span', '', t.ends[0])); ends.appendChild(el('span', '', t.ends[1])); box.appendChild(ends);
-      s.appendChild(box);
-    });
-    var cmp = $('locompare'); clear(cmp);
-    var now = el('div', 'lo-col'), nw = el('div', 'lo-col'), bits = [], delta = 0, sv = surv.choice;
-    now.appendChild(el('h3', '', t.read.now)); nw.appendChild(el('h3', '', t.read.new));
-    t.sliders.forEach(function (x, i) {
-      var a = sv.stops[i], b = cur.stops[i];
-      now.appendChild(el('p', '', x.title + ': ' + x.stops[a]));
-      var p = el('p', a !== b ? 'lo-chg' : '', x.title + ': ' + x.stops[b]); nw.appendChild(p);
-      if (a !== b) { delta += b - a; bits.push(b > a ? x.later : x.sooner); }
-    });
-    var read = !bits.length ? t.read.same : (delta < 0 ? t.read.careful : delta > 0 ? t.read.bolder : t.read.mixed) + ' ' + bits.join(', and ') + '.';
-    var rd = el('p', 'lo-read', read); rd.id = 'losvread'; nw.appendChild(rd);
-    cmp.appendChild(now); cmp.appendChild(nw);
-    var same = cur.dial === sv.dial && cur.stops.join() === sv.stops.join();
-    $('losvsave').disabled = same; $('losvrevert').disabled = same;
-  }
-  function survSave() {
-    put('/api/loadout/survival', { rev: surv.rev, dial: cur.dial, base: cur.base, stops: cur.stops }).then(function (j) {
-      if (j.ok && j.view) { surv = j.view; cur = copyChoice(surv.choice); renderSurv(); say(T.saved); return; }
-      if (j.code === 'conflict') { say(T.conflict); loadSurv(); return; }
-      say(j.error || ('error ' + j.status));
-    }).catch(function () { say('d.idle did not answer. Reload the page and try again.'); });
-  }
-  function copyChoice(c) { return { dial: c.dial, base: c.base || c.dial, stops: (c.stops || []).slice() }; }
-  function loadSurv() {
-    return getJSON('/api/loadout/survival').then(function (j) {
-      if (j.schema !== 'watch.loadoutsurvival/1') return;
-      surv = j; cur = copyChoice(j.choice);
-      $('losurv').hidden = true; $('losurvp').hidden = false;
-      $('losvintro').textContent = j.table.intro; $('losvalways').textContent = j.table.always;
-      renderSurv();
-    }).catch(function () {});
-  }
-
   function init() {
     if (!$('lopreviewc')) return;
-    $('losvsave').addEventListener('click', survSave);
-    $('losvrevert').addEventListener('click', function () { cur = copyChoice(surv.choice); renderSurv(); });
-    $('loadvon').addEventListener('change', function () { advPut({ show: $('loadvon').checked }); });
+    $('loadvon').addEventListener('click', function () { advPut({ show: !(adv && adv.show) }); });
     getJSON('/api/loadout/preview').then(function (j) {
       if (j.schema !== 'watch.loadoutpreview/1') return;
       sit = j; var p = j.presets[0]; pick = { preset: p.id, tweaks: copy(p.tweaks) };
@@ -224,7 +164,6 @@
         adv = a; $('loadvc').hidden = false; renderNotes();
       });
     }).catch(function () {});
-    loadSurv();
     if (lo) lo.on(function () { refresh(); renderNotes(); });
   }
   init();

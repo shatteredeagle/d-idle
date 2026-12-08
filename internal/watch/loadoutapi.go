@@ -46,8 +46,9 @@ type LoadoutView struct {
 	Presets  []LoadoutPreset    `json:"presets"`
 	Notes    []loadout.Note     `json:"notes,omitempty"`
 	Problem  string             `json:"problem,omitempty"` // the stored file could not be played; the hero plays its example
-	Survival string             `json:"survival"`
-	Sealed   map[string]string  `json:"sealed,omitempty"` // word -> its one-line meaning, for the tooltip of a sealed word
+	Survival string             `json:"survival"`          // the one plain line of what the hero always does to stay alive, whatever the list says
+	Summary  []string           `json:"summary"`           // how the hero fights, in sentences (loadoutSummary; card uifighting)
+	Sealed   map[string]string  `json:"sealed,omitempty"`  // word -> its one-line meaning, for the tooltip of a sealed word
 	Lanes    []LoadoutLaneLabel `json:"lanes"`
 }
 
@@ -157,7 +158,7 @@ func (a *LoadoutAPI) Handler() http.Handler {
 			loadoutFail(w, err)
 			return
 		}
-		writeJSON(w, 200, v)
+		writeJSON(w, 200, withSummary(v))
 	})
 	m.HandleFunc(LoadoutWordsRoute, a.wordsGet)
 	m.HandleFunc(LoadoutPreviewRoute, a.previewGet)
@@ -244,6 +245,7 @@ func loadoutDone(w http.ResponseWriter, v LoadoutView, err error) {
 		loadoutFail(w, err)
 		return
 	}
+	v = withSummary(v)
 	writeJSON(w, 200, loadoutReply{OK: true, Rev: v.Rev, View: &v})
 }
 

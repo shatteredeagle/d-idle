@@ -425,7 +425,7 @@ export function mountCharacters(d) {
     });
     const defId = (j && j.default) || (list.find((p) => p.def) || list[0] || {}).build || '';
     for (const p of list) p.def = p.build === defId;
-    const orders = arr(j && j.community).filter((o) => o && o.id).map((o) => ({ build: o.id, post: o.buildId || o.id, name: o.name, sentence: o.description || '' }));
+    const orders = arr(j && j.community).filter((o) => o && o.id).map((o) => ({ build: o.id, post: o.id, name: o.name, sentence: o.description || '' }));
     return { plans: list, orders, def: defId };
   }
 
@@ -561,7 +561,7 @@ export function mountCharacters(d) {
     return { lb, rd };
   }
 
-  // The label of a chosen pick for the summary, and the plan id the create call carries (a community order is sent as its build).
+  // The label of a chosen pick for the summary, and the plan id the create call carries (a community order is sent as its own order id).
   function pickName(u) {
     const p = u.plans.find((x) => x.build === u.plan) || u.orders.find((x) => x.build === u.plan);
     return p ? p.name : T.planOwn;

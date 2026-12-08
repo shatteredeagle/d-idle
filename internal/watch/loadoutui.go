@@ -5,13 +5,13 @@ import (
 	"net/http"
 )
 
-// The Loadout tab of the Skills area (card loadouteditor, design section 5): the lanes (Casts, Aura, Move) of rows the player
-// orders, drawn by web/loadout.js from GET /api/loadout. Every text goes through textContent and nothing is inline
+// The Fighting tab of the Skills area (cards loadouteditor and uifighting): the plan band, a plain summary of how the hero fights and, behind
+// Advanced, the lanes (Casts, Aura, Move) of rows the player orders, drawn by web/loadout.js from GET /api/loadout. Every text goes through textContent and nothing is inline
 // (CSP style-src 'self'). The page is served even when the loadout is off; the script then says so.
 
 const loadoutPage = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light"><title>d.idle - loadout</title><link rel="icon" href="data:,">
+<meta name="color-scheme" content="dark light"><title>d.idle - fighting</title><link rel="icon" href="data:,">
 <link rel="stylesheet" href="/watch/tokens.css"><link rel="stylesheet" href="/watch/reset.css"><link rel="stylesheet" href="/watch/shell.css">
 <link rel="stylesheet" href="/watch/components.css"><link rel="stylesheet" href="/watch/utilities.css"><link rel="stylesheet" href="/watch/loadout.css"><link rel="stylesheet" href="/watch/nav.css">
 </head><body>
@@ -25,14 +25,22 @@ const loadoutPage = `<!DOCTYPE html>
 </header>
 <main class="lo-page" id="lo">
  <p class="d-note" data-sev="bad" id="msg" role="status" hidden></p>
- <section class="d-card" aria-labelledby="t-lo">
-  <div class="d-card-head"><h2 id="t-lo">Loadout</h2><span class="meta" id="lometa"></span></div>
-  <p class="d-hint" id="lofollow"></p>
+ <div class="lo-band" id="band"></div>
+ <section class="d-card lo-sum" aria-labelledby="t-fight">
+  <div class="d-card-head"><h2 id="t-fight">How your hero fights</h2><span class="meta" id="lometa"></span></div>
+  <div class="lo-says" id="losummary" aria-live="polite"></div>
   <p class="d-note" data-sev="info" id="loceiling" hidden></p>
   <p class="d-note" data-sev="warn" id="loproblem" hidden></p>
-  <div class="lo-tools" id="lotools" role="group" aria-label="Loadout choices"></div>
-  <p class="d-hint" id="lorule">Each lane picks the first row that has something to do, top to bottom. Drag the grip, press Alt with the arrow keys, or use the arrow buttons. The order across lanes means nothing.</p>
-  <div class="lo-lanes" id="lobar" role="group" aria-label="Skill lanes"></div>
+ </section>
+ <details class="lo-adv" id="loadvanced">
+  <summary>Advanced: change the skill list</summary>
+  <div class="lo-adv-body">
+ <section class="d-card" aria-labelledby="t-lo">
+  <div class="d-card-head"><h2 id="t-lo">Your skill list</h2></div>
+  <p class="d-hint" id="lofollow"></p>
+  <div class="lo-tools" id="lotools" role="group" aria-label="Skill list choices"></div>
+  <p class="d-hint" id="lorule">Each group picks the first row that has something to do, top to bottom. Drag the grip, press Alt with the arrow keys, or use the arrow buttons. The order across groups means nothing.</p>
+  <div class="lo-lanes" id="lobar" role="group" aria-label="Skill groups"></div>
   <div class="lo-addbar" id="loaddbar"></div>
   <ul class="lo-notes" id="lonotes" aria-live="polite"></ul>
   <div class="lo-save" id="losave"></div>
@@ -55,27 +63,19 @@ const loadoutPage = `<!DOCTYPE html>
  </section>
  <section class="d-card" id="loadvc" aria-labelledby="t-adv" hidden>
   <div class="d-card-head"><h2 id="t-adv">Advisor notes</h2><span class="lo-tag" id="loadvapply"></span></div>
-  <label class="lo-switch"><input type="checkbox" id="loadvon"> Show advisor notes <span class="d-hint">(account setting, off by default)</span></label>
+  <p class="d-hint" id="loadvlock" hidden></p>
+  <div class="lo-switch"><button class="d-btn" data-size="sm" id="loadvon" type="button" role="switch" aria-checked="false" aria-labelledby="loadvlbl"></button><span id="loadvlbl">Show advisor notes</span></div>
   <ul class="lo-advnotes" id="loadvnotes" aria-live="polite"></ul>
  </section>
- <section class="d-card" aria-labelledby="t-surv">
-  <div class="d-card-head"><h2 id="t-surv">Survival</h2></div>
-  <p class="d-hint" id="losurv"></p>
-  <div id="losurvp" hidden>
-   <p class="d-hint" id="losvintro"></p>
-   <div class="lo-tools lo-dial" id="lodial" role="group" aria-label="How boldly the hero looks after itself"></div>
-   <div class="lo-sliders" id="losliders"></div>
-   <div class="lo-compare" id="locompare" aria-live="polite"></div>
-   <p class="d-hint" id="losvalways"></p>
-   <div class="lo-save"><button class="d-btn" data-size="sm" data-variant="primary" id="losvsave" type="button" disabled>Save</button><button class="d-btn" data-size="sm" data-variant="ghost" id="losvrevert" type="button" disabled>Revert</button></div>
   </div>
- </section>
+ </details>
 </main>
 </div>
 <div id="lo-tip" class="lo-tip" role="tooltip" hidden></div>
 <div id="toasts" class="d-toasts" role="status" aria-live="polite"></div>
 <script src="/watch/nav.js"></script>
 <script type="module" src="/watch/shell.js"></script>
+<script src="/watch/planband.js"></script>
 <script src="/watch/loadoutlanes.js"></script>
 <script src="/watch/loadout.js"></script>
 <script src="/watch/loadoutpanels.js"></script></body></html>`
