@@ -1633,6 +1633,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [windows-hands-on-2026-12-05.md](probes/windows-hands-on-2026-12-05.md): Windows hands-on checks over ssh, didle 0.1.4 (2026-12-05) (status: current (card wincheck, TASK-1794). Continues the 0.1.4 Windows soak and the Windows list in...)
 - [wiring-2026-12.md](probes/wiring-2026-12.md): Wiring probe, 2026-12-05 (card wiring, TASK-2440) (status: current. Offline work; tags: V verified, S source idea, U unverified.)
 - [zone-pooledk.md](probes/zone-pooledk.md): Why the zone model never picks the Tower Cellars (toolstrade39, 2026-11-24)
+
+`process/`
+
+- [soak-mac-2026-12-08.md](process/soak-mac-2026-12-08.md): Mac 8 hour soak, didle 0.1.5 bundle on the M4 (card soakmac1208, TASK-16600) (status: running. Started 2026-12-08 00:14 EST, ends about 08:15 EST. Tags: V = seen this run, U = unverified.)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)
 - [soak-analysis.md](soak-analysis.md): Soaky soak analysis (SOAKANALYSIS, 2026-10-29) (status: SUPERSEDED in part: pre-fix baseline; the approved death rule is plan-v2 section 10.2 and...)
 - [soak-hosts.md](soak-hosts.md): Soak hosts (status: moved to the private ops repo (d2lod-ops, `docs/soak-hosts.md`). Not part of the public tree.)
