@@ -118,9 +118,15 @@
 | navstall | proposed | - | `internal/combat/commit.go`<br>`internal/combat/fight.go`<br>`internal/combat/blockedswings_test.go`<br>`internal/env/tuning_bot.go`<br>`internal/questboard/resume.go`<br>`internal/questboard/exec.go`<br>`internal/questboard/exec_sm.go`<br>`internal/questboard/sm_reason.go`<br>`data/questboard/resume.json`<br>`internal/bot/navstall.go`<br>`internal/bot/navstall_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`data/seeds/heldout.json`<br>`docs/probes/nav-stall-2026-12-05.md` | `instance:mac-lab` |
 | modeguard | proposed | - | `internal/bot/modeguard_test.go` | - |
 | labelrows2 | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/labelrows_test.go` | - |
+| marks | proposed | - | `docs/tally-strip.md`<br>`internal/currency/registry.json`<br>`internal/watch/currency.go`<br>`internal/watch/currency_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/funwire_test.go`<br>`internal/watch/policyplancard_test.go`<br>`internal/watch/policysheet.go`<br>`internal/watch/returnscreen.go`<br>`internal/watch/returnscreen_test.go`<br>`internal/watch/tallystrip.go`<br>`internal/watch/tallystrip_test.go`<br>`internal/watch/testdata/compat/panels-v1/tally.json`<br>`internal/watch/testdata/currency-paladin.json`<br>`internal/watch/testdata/currency-sorceress.json`<br>`internal/watch/testdata/returnscreen/paladin.json`<br>`internal/watch/testdata/returnscreen/sorceress.json`<br>`internal/watch/testdata/tally-paladin.json`<br>`internal/watch/testdata/tally-sorceress.json`<br>`internal/watch/testdata/zonemap/zonemap_dom.js`<br>`internal/watch/testdata/zonemap/zonemap_dom.txt`<br>`internal/watch/web/panels/tally/panel.js`<br>`internal/watch/web/panels/tally/panel.json`<br>`internal/watch/web/panels/zone-map/panel.js`<br>`tools/uishots/serve.go`<br>`docs/tally-strip.md` | - |
+| ignorelist | proposed | - | `docs/research/ignore-list-draft-2026-12-08.md`<br>`docs/research/ignore-list-draft-2026-12-08.library.tsv`<br>`tools/emu/ign_build.py` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
+| earnedsnap | proposed | - | `docs/probes/earned-snapshots-2026-12-08.md` | - |
 | packbuffer | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/types.go`<br>`internal/resource/town.go`<br>`internal/resource/policy_test.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go`<br>`internal/town/chores.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/resource.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/resource_test.go`<br>`data/seeds/heldout.json`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
+| vfromgate | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md` | - |
 | upd014compat | proposed | - | `docs/probes/manifest-014-compat-2026-12-08.md` | - |
+| fightdesk | in-progress | - | `cmd/d2bot/loadoutgear.go`<br>`cmd/d2bot/loadoutgear_test.go`<br>`cmd/d2bot/loadoutwire.go`<br>`cmd/d2bot/loadoutwire_test.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go`<br>`tools/uishots/fightcheck.py`<br>`internal/watch/loadoutapi.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`tools/uishots/fixtures_loadout.go`<br>`backlog/tasks/task-18300 - fightmerc-the-Fighting-summary-shows-the-hired-mercenary-and-the-gear-line.md`<br>`backlog/tasks/task-19200 - fightdesk-wire-the-real-desk-to-the-Fighting-merc-and-gear-lines.md` | - |
+| gateprof | proposed | - | `tools/provingground/scenarios/official.json`<br>`tools/provingground/golden/setup-played.tsv`<br>`docs/process/run-labels.md`<br>`internal/scenario/gateprofile.go`<br>`internal/scenario/gateprofile_test.go`<br>`internal/scenario/runlabel.go`<br>`internal/scenario/ledger.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/earned.go`<br>`internal/scenario/labelrows_test.go`<br>`backlog/tasks/task-18302 - labelrows2-fixed-kit-label-rule-note-and-relabel-test.md`<br>`backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-Verified.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
 | antidotestack | in-progress | - | `internal/combat/hard.go`<br>`internal/resource/hell.go`<br>`internal/boss/preantidote_test.go`<br>`internal/resource/hell_test.go`<br>`internal/env/tuning_combat.go`<br>`cmd/d2scenario/bossarena.go`<br>`data/darklaunch/combat.antidoteNormal.json` | - |
 | awaydensity | in-progress | - | `internal/combat/position.go`<br>`internal/combat/position_test.go`<br>`docs/probes/awaydensity-2026-12.md` | - |
@@ -238,14 +244,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- d7db1b548 12-08 08:21 `Merge agent/modevars: Merge branch 'main' into modevars` (modevars)
-- af97680d9 12-08 08:21 `Merge agent/fightmerc: Merge branch 'main' into fightmerc` (fightmerc)
-- a03f32a58 12-08 08:21 `Merge agent/sorcvit: Merge branch 'main' into sorcvit` (sorcvit)
-- 85e7d14c7 12-08 08:20 `Merge agent/labelfix: Merge branch 'main' into labelrows2` (labelfix)
-- 6935f566b 12-08 08:17 `Merge branch 'main' into modevars` (-)
-- 049262357 12-08 08:17 `Merge branch 'main' into fightmerc` (-)
-- fa10bef73 12-08 08:17 `Merge branch 'main' into sorcvit` (-)
-- 0a35b1048 12-08 08:17 `Merge branch 'main' into labelrows2` (-)
-- 86fd45e12 12-08 08:16 `Merge agent/upd014compat: Merge branch 'main' into upd014compat` (upd014compat)
-- 66333833e 12-08 08:14 `Merge branch 'main' into upd014compat` (-)
+- b1d3c107d 12-08 08:48 `Merge agent/snappromote: snappromote: d2splits promote copies an EARNED split snapshot into the hero corpus` (snappromote)
+- 201ac011e 12-08 08:48 `Merge agent/splitbandy: Merge branch 'main' into splitbandy` (splitbandy)
+- e5d05765d 12-08 08:48 `Merge agent/gateprof: Merge branch 'main' into gateprof` (gateprof)
+- e2048c88b 12-08 08:48 `Merge agent/fightdesk: Merge branch 'main' into fightdesk` (fightdesk)
+- 7d87c5a2b 12-08 08:45 `Merge branch 'main' into splitbandy` (-)
+- e88f52399 12-08 08:45 `Merge branch 'main' into gateprof` (-)
+- e4fb84faa 12-08 08:45 `Merge branch 'main' into fightdesk` (-)
+- a345468c4 12-08 08:39 `Merge agent/bossmoderows: Merge branch 'main' into bossmoderows` (bossmoderows)
+- 44bbc3c85 12-08 08:39 `Merge agent/marks: Merge branch 'main' into marks` (marks)
+- 8c8587f93 12-08 08:39 `Merge agent/vfromgate: Merge branch 'main' into vfromgate` (vfromgate)
 <!-- statusgen:end -->

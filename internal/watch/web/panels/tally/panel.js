@@ -15,7 +15,7 @@ export function mount(root, ctx) {
       const e = t.expedition || t.last;
       trip.set(e ? (e.net >= 0 ? '+' : '') + e.net : '-', t.expedition ? 'under way' : t.last ? 'last trip' : 'no trip yet');
       const n = (t.next || [])[0];
-      next.textContent = t.error || (n ? 'Next: ' + (n.name || n.id) + (n.cost ? ' for ' + n.cost + ' points' : '') + (n.affordable ? ', affordable now' : '') : t.strip || '');
+      next.textContent = t.error || (n ? 'Next: ' + (n.name || n.id) + (n.cost ? ' for ' + n.cost + ' Marks' : '') + (n.affordable ? ', affordable now' : '') : t.strip || '');
     },
   };
 }

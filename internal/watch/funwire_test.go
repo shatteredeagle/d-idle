@@ -193,7 +193,7 @@ func TestFunWiringEndToEnd(t *testing.T) {
 				secs[s.ID] = s
 			}
 			tallyText := strings.Join(secs["tally"].Lines, "\n")
-			if !strings.Contains(tallyText, "Tally 53") || !strings.Contains(tallyText, "Last trip: +53") {
+			if !strings.Contains(tallyText, "Marks 53") || !strings.Contains(tallyText, "Last trip: +53") {
 				t.Errorf("tally section: %q", tallyText)
 			}
 			codexText := strings.Join(secs[CodexSectionID].Lines, "\n")
