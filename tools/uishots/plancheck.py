@@ -36,7 +36,7 @@ JS = """()=>{
   comFolded:!!com&&!com.open,comN:q('.pl-item[data-group=community]',main).length,
   preselected:q('.pl-item[data-current="1"]',main).length,
   small,text:txt,q:(txt.match(/\\?/g)||[]).length,hscroll:document.documentElement.scrollWidth>innerWidth+1}}"""
-JARGON = re.compile(r"backend|knob|tuning|locked to|not built|fixture|autopilot|variant|table id|[a-z]+[-_][a-z]+\d{2}|endgame\d|\bstars?\b|\bpros\b|\bcons\b|\bnull\b|undefined", re.I)
+JARGON = re.compile(r"backend|knob|tuning|locked to|not built|fixture|autopilot|variant|table id|[a-z]+[-_][a-z]+\d{2}|endgame\d|\bstars?\b|\bpros\b|\bcons\b|\bnull\b|undefined|\btally\b", re.I)
 WORDS = {"On plan", "Held point", "Paused", "Blocked", "Off plan"}
 PAGES = [("none", "watch/points?theme=dark"), ("plan", "watch/points?theme=dark&plan=1"), ("paused", "watch/points?theme=dark&plan=paused")]
 bad = []

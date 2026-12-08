@@ -17,9 +17,9 @@ from playwright.sync_api import sync_playwright
 
 base = sys.argv[1].rstrip('/') + '/'
 out = sys.argv[2] if len(sys.argv) > 2 else None
-MAX_H = 1600
+MAX_H = 1400
 # the audit's jargon list; the same strings as policyDeny in tools/uishots/policy_page_test.go (the Go test checks the template, this the render)
-DENY = ["partly wired", "not wired", "(U)", "docs/", ".md", "user decision", "pickit", "t1.", "risk dial", "today's rule", "Knobs", "knob", "tally)."]
+DENY = ["partly wired", "not wired", "(U)", "docs/", ".md", "user decision", "pickit", "t1.", "risk dial", "today's rule", "Knobs", "knob", "tally"]
 JS = """()=>{
  const vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!='hidden'&&s.display!='none'};
  const small=[...document.querySelectorAll('a[href],button,input,select,textarea,[role=tab]')].filter(vis).filter(e=>{const r=e.getBoundingClientRect();return r.width<44||r.height<44})
@@ -53,7 +53,7 @@ with sync_playwright() as p:
         if r["hscroll"]: errs.append("scrolls sideways")
         if r["small"]: errs.append("controls under 44 px: " + "; ".join(r["small"][:6]))
         if r["q"]: errs.append(f"{r['q']} question marks in the page text")
-        hits = [d for d in DENY if d in r["text"] or d in r["labels"]]
+        hits = [d for d in DENY if d.lower() in (r["text"] + " " + r["labels"]).lower()]
         if hits: errs.append("jargon on the page: " + ", ".join(hits))
         if len(r["name"].split()) < 2: errs.append("plan card has no plan name: " + repr(r["name"]))
         if not r["style"]: errs.append("plan card has no play style")
@@ -65,7 +65,7 @@ with sync_playwright() as p:
         if "How much risk the hero takes" not in r["text"]: errs.append("Boldness has no plain explanation line")
         if not r["locks"]: errs.append("no locked option in the fixture (nothing to check)")
         for l in r["locks"]:
-            if not re.search(r"\b\d+ tally", l["text"]): errs.append("locked option without a price: " + l["text"].strip()[:60])
+            if not re.search(r"\b\d+ points", l["text"]): errs.append("locked option without a price: " + l["text"].strip()[:60])
             if not re.search(r"You have \d+", l["text"]): errs.append("locked option without the balance: " + l["text"].strip()[:60])
             if not l["tap"]: errs.append("locked option without an Unlock tap")
         if True in r["buys"] and False not in r["buys"]: errs.append("every buy tap is off although the fixture balance covers one price")

@@ -27,6 +27,9 @@
   .pb-next, .pb-reason, .pb-lvl, .pb-quiet { margin: 0; overflow-wrap: anywhere; }
   .pb-next { font-weight: 600; }
   .pb-open { justify-self: start; }
+  .pb-compact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--d-sp-2) var(--d-sp-3); padding: var(--d-sp-1) var(--d-sp-2); }
+  .pb-compact .pb-state { min-block-size: 28px; }
+  .pb-compact .pb-meter { flex: 1 1 160px; }
 
   /* the switch */
   .pt-switch { display: grid; gap: var(--d-sp-2); justify-items: start; }
