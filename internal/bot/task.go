@@ -399,6 +399,7 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 	r.fillRoute(&w, p.Class, p)
 	w.DenMinLevel = r.denFloor(s)
 	w.DenNoKitMinLevel = r.e.Tune.Campaign.DenNoKitMinLevel
+	w.KitMinPotions = r.e.Tune.Campaign.KitMinPotions
 	w.NoTownPortal = r.noTP.Load()
 	if c, ok := r.d.Mover.(interface{ CanTeleport() bool }); ok {
 		w.CanTeleport = c.CanTeleport()
