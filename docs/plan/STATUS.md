@@ -233,6 +233,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4ff9ac3ac 12-07 19:30 `Merge agent/verify15100: verify15100: card labels` (verify15100)
 - 01f44e98c 12-07 18:45 `Merge agent/uivault2: Merge branch 'main' into uivault2` (uivault2)
 - 198837c67 12-07 18:44 `Merge branch 'main' into uivault2` (-)
 - fbcbf15e6 12-07 18:40 `Merge origin/main into uivault2; budgetCeiling one entry per line` (-)
@@ -242,5 +243,4 @@
 - da73763ea 12-07 18:31 `Merge agent/retwait14800: Merge branch 'main' into retwait14800` (retwait14800)
 - c90823fe4 12-07 18:29 `Merge branch 'main' into setupapi` (-)
 - fd64cb7ea 12-07 18:29 `Merge branch 'main' into retwait14800` (-)
-- a8d1001f0 12-07 18:24 `Merge agent/hallfit14900: Merge branch 'main' into hallfit` (hallfit14900)
 <!-- statusgen:end -->
