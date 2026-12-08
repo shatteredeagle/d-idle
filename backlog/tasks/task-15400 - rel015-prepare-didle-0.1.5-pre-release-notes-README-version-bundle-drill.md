@@ -25,7 +25,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "docs/probes/bundle-drill-0.1.5.md"
-result: "PLACEHOLDER"
+result: "release.json 0.1.5 seq 6 rc (fork pin unchanged), notes docs/releases/0.1.5.md and a CHANGELOG section, README moved from 0.1.3 to 0.1.5, Linux bundle built locally with the workflow steps and drilled (docs/probes/bundle-drill-0.1.5.md: VERSION, selftest, ABI floor glibc 2.38, licences byte-equal). NOT done: Windows bundle, signed manifest, tag, GitHub draft; no new Verified numbers claimed."
 ---
 
 ## Description
