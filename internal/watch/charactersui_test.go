@@ -142,12 +142,19 @@ ok(refusalText({ code: 'exists', error: 'raw' }, T) === T.refusals.exists && ref
 
 // the page against a fake bot
 let view = JSON.parse(JSON.stringify(LIST)), posts = [], reply = null, getFail = null, rules = RULES, clock = Date.parse('2026-11-15T12:00:00Z');
+const mkSee = (a, b, c) => [{ clvl: 12, text: a }, { clvl: 18, text: b }, { clvl: 30, text: c }];
 const PLANS = {
-  paladin: { schema: 'watch.setup.plans/1', class: 'paladin', plans: [
-    { id: 'paladin-normal30-v2', name: 'Paladin Hammerdin', class: 'paladin', identity: 'The magic-hammer Paladin.', playStyle: 'Fights up close with hammers that circle the hero.', proof: '' },
-    { id: 'paladin_zeal', name: 'Paladin Zealot', class: 'paladin', identity: 'Fights up close.', playStyle: 'Fights in melee and keeps swinging.', proof: 'Measured on played heroes.' }] },
-  sorceress: { schema: 'watch.setup.plans/1', class: 'sorceress', plans: [
-    { id: 'sorceress_normal30', name: 'Sorceress Blizzard', class: 'sorceress', identity: 'Teleporting cold caster.', playStyle: 'Fights from range and teleports between packs.', proof: '' }] } };
+  paladin: { schema: 'watch.setup.plans/1', class: 'paladin', default: 'paladin-normal30-v2', plans: [
+    { id: 'paladin-normal30-v2', name: 'Paladin Hammerdin', shortName: 'Hammerdin', class: 'paladin', group: 'vetted', default: true, identity: 'The magic-hammer Paladin.', playStyle: 'Fights up close with hammers that circle the hero.', proof: '',
+      facts: { shortName: 'Hammerdin', sentence: 'The magic-hammer Paladin.', playsLike: 'Fights up close with hammers that circle the hero.', youWillSee: mkSee('Around level 12 the hero is hitting hard with a blow.', 'By level 18 the hero strikes in quick flurries.', 'By level 30 the hero swings hammers that spiral around it.'), fromLevel: 1, toLevel: 30, continuesTo: 90, respecs: [19], proof: { state: 'untested', text: '' } } },
+    { id: 'paladin_zeal', name: 'Paladin Zealot', shortName: 'Zealot', class: 'paladin', group: 'vetted', default: false, identity: 'Fights up close.', playStyle: 'Fights in melee and keeps swinging.', proof: 'Measured on played heroes.',
+      facts: { shortName: 'Zealot', sentence: 'Melee Paladin that holds Zeal.', playsLike: 'Fights in melee and keeps swinging.', youWillSee: mkSee('Around level 12 the hero swings fast.', 'By level 18 the hero swings faster.', 'By level 30 the hero hits in flurries.'), fromLevel: 1, toLevel: 30, respecs: [], proof: { state: 'measured', text: 'Killed the act boss on a played hero.' } } }],
+    community: [
+    { id: 'sololeveling_paladin_start', buildId: 'sololeveling_paladin', name: 'Opening order, Holy Fire and Zeal', description: 'Tested once: 8 of 8 boss kills at level 18.', group: 'community', facts: null },
+    { id: 'sololeveling_paladin_smiter', buildId: 'sololeveling_paladin', name: 'Smite order from level 2', description: 'Smite first, Holy Bolt next.', group: 'community', facts: null }] },
+  sorceress: { schema: 'watch.setup.plans/1', class: 'sorceress', default: 'sorceress_normal30', plans: [
+    { id: 'sorceress_normal30', name: 'Sorceress Blizzard', shortName: 'Blizzard', class: 'sorceress', group: 'vetted', default: true, identity: 'Teleporting cold caster.', playStyle: 'Fights from range and teleports between packs.', proof: '',
+      facts: { shortName: 'Blizzard', sentence: 'Teleporting cold caster.', playsLike: 'Fights from range and teleports between packs.', youWillSee: mkSee('a', 'b', 'c'), fromLevel: 1, toLevel: 30, respecs: [], proof: { state: 'untested', text: '' } } }], community: [] } };
 let gc = { schema: 'watch.setup.gamecheck/1', installed: true, ready: true, found: true, version: '1.14d', verdict: 'ok', summary: 'The game files are in place.', fix: '', problems: [] };
 const gets = [];
 const get = async (p) => { gets.push(p); if (p === '/api/characters/rules') return rules; if (p === '/api/setup/gamecheck') return gc; if (p.startsWith('/api/plans?class=')) return PLANS[p.split('=')[1]] || { code: 'bad_class', error: 'no class' }; return getFail || view; };
@@ -259,12 +266,21 @@ const paladin = radios().find((r) => r.value === 'paladin'); paladin.checked = t
 ok(!nxt().disabled, 'class picked');
 await nxt().click();
 ok(gets.includes('/api/setup/gamecheck') && gets.includes('/api/plans?class=paladin') && !gets.includes('/api/hero/build'), 'step 1 reads the game check, step 4 reads the plans of the chosen class');
-ok(stepOf() === 'plan' && has('Paladin Hammerdin') && has('Fights up close with hammers that circle the hero.') && has('Measured on played heroes.') && has(T.planNotMeasured) && !has('Sorceress Blizzard') && has(T.planOwn), 'step 4: only this class plans, name + play style + proof line');
+ok(stepOf() === 'plan' && has('Hammerdin') && has('The magic-hammer Paladin.') && has('Fights up close with hammers that circle the hero.') && has('Zealot') && has(T.planOwn) && !has('Blizzard'), 'step 4: only this class plans, short names, sentence and how it plays');
+const planRadios = () => radios().filter((r) => r.name === 'cs-plan');
+const checkedPlan = () => planRadios().filter((r) => r.checked).map((r) => r.value);
+ok(checkedPlan().length === 1 && checkedPlan()[0] === 'paladin-normal30-v2' && !nxt().disabled, 'the first vetted plan is preselected on arrival, Next is on');
+ok(planRadios()[planRadios().length - 1].value === '' && !planRadios()[planRadios().length - 1].checked, 'No plan is the last radio and not preselected');
+ok(has(T.planSuggested) && has(T.planSee) && has('By level 30 the hero swings hammers that spiral around it.') && has('Covers levels 1 to 30, then goes on to level 90') && has('Re-spends its points once, at level 19'), 'you will see lines and plan chips');
+ok(has('Killed the act boss on a played hero.') && !has(T.planUnmeasured) && !has('Not measured'), 'a measured proof is shown, no unmeasured line on a card');
+const det = all(doc.body).find((n) => n.tag === 'details' || n.className === 'cs-comm');
+ok(!!det && !det.open && has('Community orders (2)') && has('Not tested by us') && has('Smite order from level 2') && !planRadios().some((r) => /^sololeveling/.test(r.value) && r.checked), 'community orders are folded, named and never preselected');
 ok(!all(doc.body).some((n) => /\bstars?\b|rating/i.test(n.textContent || '')), 'no ratings on a plan card');
+const hammerR = radios().find((r) => r.value === 'paladin_zeal'); hammerR.checked = true; await fire(hammerR, 'change');
 const hammer = radios().find((r) => r.value === 'paladin-normal30-v2'); hammer.checked = true; await fire(hammer, 'change');
 await nxt().click();
 const hard = radios().find((r) => r.value === 'hard');
-ok(stepOf() === 'mode' && hard.disabled && has('Hardcore is not available yet.') && has(T.modeSame) && has('Start Newb') && has('Paladin Hammerdin'), 'step 5: mode stated plainly, hardcore off, summary');
+ok(stepOf() === 'mode' && hard.disabled && has('Hardcore is not available yet.') && has(T.modeSame) && has('Start Newb') && has('Hammerdin'), 'step 5: mode stated plainly, hardcore off, summary');
 reply = { schema: 'watch.characters.result/1', action: 'create', name: 'Newb' };
 view = Object.assign(JSON.parse(JSON.stringify(LIST)), { switch: { from: 'Holy', to: 'Newb', creating: true, since: 'x' } });
 await nxt().click();
@@ -274,7 +290,7 @@ posts = []; view = JSON.parse(JSON.stringify(LIST)); page.state.pend = null; awa
 await find('new-top').click(); await nxt().click();
 const nmS = all(doc.body).find((n) => n.id === 'cs-name'); nmS.value = 'Sorcy'; await fire(nmS, 'input'); await nxt().click();
 const sorc = radios().find((r) => r.value === 'sorceress'); sorc.checked = true; await fire(sorc, 'change'); await nxt().click();
-ok(stepOf() === 'plan' && has('Sorceress Blizzard') && has('Fights from range and teleports between packs.') && !has('Paladin Hammerdin'), 'a class that is not playing shows its own plans');
+ok(stepOf() === 'plan' && has('Blizzard') && has('Fights from range and teleports between packs.') && !has('Hammerdin') && checkedPlan()[0] === 'sorceress_normal30' && !all(doc.body).some((n) => n.className === 'cs-comm'), 'a class that is not playing shows its own plans, the default preselected, no community group when there is none');
 await find('setup-back').click(); await find('setup-back').click(); await find('setup-back').click(); await find('setup-back').click();
 page.closeSetup();
 // a refusal keeps the setup page and says why; Back and Escape work
@@ -337,3 +353,49 @@ r1 = await fresh(LIST, true);
 ok(!r1.pg.setupEl.hidden, '?new=1 opens Setup over an answered list');
 console.log(JSON.stringify({ fails }));
 `
+
+// The plan step speaks to a player (card uisetupplan): the plan texts carry no question, no developer word, no rating, and
+// the two lines that must not come back on every card ("Not measured on a played hero yet." and a preselected "My own points").
+func TestCharactersPlanStepWords(t *testing.T) {
+	b, err := webFS.ReadFile("web/characters.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tx map[string]json.RawMessage
+	if json.Unmarshal(b, &tx) != nil {
+		t.Fatal("characters.json unreadable")
+	}
+	bad := regexp.MustCompile(`(?i)\?|_|\btables?\b|\bbuild\b|\bvariants?\b|auto-?spend|\bapi\b|\bjson\b|\bclvl\b|\bstars?\b|rating|pros|cons|\bbackend\b`)
+	keys := []string{"planSuggested", "planSee", "planRuns", "planRunsOn", "planRespecOne", "planRespecMany", "planUnmeasured", "planLoading", "planCommunity", "planCommunityNote", "planOwn", "planOwnSub", "planNone", "planNoAnswer"}
+	for _, k := range keys {
+		var s string
+		if json.Unmarshal(tx[k], &s) != nil || s == "" {
+			t.Errorf("text %q is missing", k)
+			continue
+		}
+		if bad.MatchString(s) {
+			t.Errorf("text %q is not for a player: %q", k, s)
+		}
+	}
+	var st map[string]json.RawMessage
+	json.Unmarshal(tx["steps"], &st)
+	var plan struct {
+		Intro string `json:"intro"`
+	}
+	json.Unmarshal(st["plan"], &plan)
+	if plan.Intro == "" || bad.MatchString(plan.Intro) || !strings.Contains(plan.Intro, "plan is") {
+		t.Errorf("the what-is-a-plan line is missing or not plain: %q", plan.Intro)
+	}
+	if _, ok := tx["planNotMeasured"]; ok {
+		t.Error("planNotMeasured came back: an identical proof line on every card is noise")
+	}
+	var own string
+	json.Unmarshal(tx["planOwn"], &own)
+	if own != "No plan" {
+		t.Errorf("the last option is called %q, want No plan", own)
+	}
+	js, _ := webFS.ReadFile("web/characters.js")
+	if strings.Contains(string(js), "plan: ''") && !strings.Contains(string(js), "chosen: false") {
+		t.Error("the plan step preselects no plan")
+	}
+}
