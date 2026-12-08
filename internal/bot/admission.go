@@ -41,6 +41,7 @@ func (r *Runner) admitView(s *d2.Snapshot) admit.View {
 		Healing: healingOf(in), HasTP: in.HasTP, Gold: p.Gold,
 		InTown: p.InTown(), Area: p.Area, Fields: fields,
 		Try:          task.TryActive(),
+		BeltTrigger:  r.e.Tune.Town.BeltTrigger > 0,
 		NoRoadFloors: r.e.Tune.Route.RoadFloorsOff != 0,
 		IsTown:       r.d.Plan.IsTown,
 		MLvl:         func(a int) int { return r.areaMLvl(a, p.Difficulty) },

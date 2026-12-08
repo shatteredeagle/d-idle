@@ -546,6 +546,7 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 			w.ManaPotions += c.Pack[supply.MP]
 		}
 	}
+	w.BeltTrigger = r.e.Tune.Town.BeltTrigger > 0
 	if !r.kitPlanOn() {
 		return
 	}

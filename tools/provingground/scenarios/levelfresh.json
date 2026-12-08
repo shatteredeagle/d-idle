@@ -688,6 +688,134 @@
      "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
     }
    ]
+  },
+  {
+   "id": "level.fresh-andariel-b-potion",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes (treatment: belt-empty trip trigger instead of potion-count gates)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     2780,
+     2781,
+     2782,
+     2783,
+     2784,
+     2785
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "town.beltTrigger": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card potiontrig (gates synthesis item 4, user go 2026-12-08). TREATMENT row paired with level.fresh-andariel-b: same setup and build, plus knob town.beltTrigger 1 (the prior art's trigger replaces the potion-count gates: A16, A21, A22 and the town count trips; clvl 3, gold above 500, a tome). Fresh seeds 2780 to 2785 registered in data/seeds/heldout.d/earned15.json before any run. Judge: boss_killed, deaths, chickens, town/field loops (the 114 to 122 loop signature), writes after start 0. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-potion",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (treatment: belt-empty trip trigger instead of potion-count gates)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     2786,
+     2787,
+     2788,
+     2789,
+     2790,
+     2791
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "town.beltTrigger": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card potiontrig (gates synthesis item 4, user go 2026-12-08). TREATMENT row paired with level.fresh-andariel-sorc-b: same setup and build, plus knob town.beltTrigger 1 (the prior art's trigger replaces the potion-count gates: A16, A21, A22 and the town count trips; clvl 3, gold above 500, a tome). Fresh seeds 2786 to 2791 registered in data/seeds/heldout.d/earned15.json before any run. Judge: boss_killed, deaths, chickens, town/field loops (the 114 to 122 loop signature), writes after start 0. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
   }
  ]
 }

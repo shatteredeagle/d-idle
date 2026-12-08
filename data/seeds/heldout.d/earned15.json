@@ -1,4 +1,12 @@
 {
+ "earned15_potion_trigger": {
+  "key": "earned15",
+  "decided": "2026-12-08 (coordinator brief, card potiontrig)",
+  "registered_before_any_run": true,
+  "claim": "Paired treatment rows of the gates synthesis item 4: fresh Paladin (level.fresh-andariel-b-potion) and fresh Sorceress (level.fresh-andariel-sorc-b-potion) on the same setup and build as their control rows plus knob town.beltTrigger 1; zero setup writes",
+  "seeds": {"paladin-b-potion": [2780, 2781, 2782, 2783, 2784, 2785], "sorc-b-potion": [2786, 2787, 2788, 2789, 2790, 2791]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, town/field loop count, writes after start 0; no setup, so not CHEATED"
+ },
  "earned15_nofloor": {
   "key": "earned15",
   "decided": "2026-12-08 (coordinator brief, card gatefloors; user go for phase 2 of the progression-gate review)",

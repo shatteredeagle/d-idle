@@ -105,15 +105,18 @@ type EarlyBlock struct {
 }
 
 type World struct {
-	Act            int
-	Difficulty     string
-	Area           Area
-	InTown         bool
-	Dead           bool
-	Level          int
-	Gold           int
-	Potions        int // usable healing potions in belt and pack
-	HasTP          bool
+	Act        int
+	Difficulty string
+	Area       Area
+	InTown     bool
+	Dead       bool
+	Level      int
+	Gold       int
+	Potions    int // usable healing potions in belt and pack
+	HasTP      bool
+	// BeltTrigger (knob town.beltTrigger, treatment): the road and tower kit is the prior art's trigger, not counts: it
+	// lacks only a healing potion once the hero could buy one (env.BeltTriggerReady), and the portal source itself.
+	BeltTrigger    bool
 	KitPlan        *KitPlan              // the town planner's view of the guard kit (knob town.plan >= 2); nil = the constants below
 	ManaPotions    int                   // mana potions in belt and pack
 	MaxMana        int                   // the hero's max mana, for ManaKitBarPct
