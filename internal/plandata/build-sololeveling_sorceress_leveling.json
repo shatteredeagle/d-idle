@@ -7,14 +7,14 @@
  "tier": "experimental",
  "unproven": true,
  "schema": "per-clvl allocation, same shape as build-paladin-normal30-v2.json (leveler.ParseBuild). Quest points use the same clvl rows as the class's own default table (den_of_evil 5, radament, izual) so only the order differs.",
- "note": "OPT-IN VARIANT, never a default (card slotest, owner request 2026-12-05 to test SoloLeveling builds). Leveling build (their phase after the clvl 28 respec) applied from clvl 2: Fire Bolt, Warmth, Ice/Frost line, Fire Ball to 7 early then 15. Closest to our own fire table; runs with the fire profile. PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/sorceress.LevelingBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. Their Kolbot engine spends toward the list in order; this table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked) and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Fire Bolt 1, Warmth 1, Frozen Armor 1, Ice Bolt 1, Ice Blast 1, Static Field 1, Telekinesis 1, Inferno 1, Blaze 1, Frost Nova 1, Fire Ball 7, Teleport 1, Glacial Spike 1, Fire Wall 1, Fire Ball 15, Blizzard 1, Meteor 1, Fire Mastery 1, Cold Mastery 1, Fire Ball 20, Blizzard 20, Glacial Spike 20, Meteor 20, Cold Mastery 5, Fire Bolt 20. Stat targets: energy 50, strength 48, vitality 165, strength 61, vitality 252, strength 95, vitality all. The optional flag some source entries carry is ignored. STAT ORDER CHANGED 2026-12-08 (card sorcvit): vitality takes every point from clvl 2 to 15 (max life 117 at clvl 8, 194 at clvl 15 from the class base, item bonuses ignored) because the admission road underground_passage refuses a caster under max life 100 and the SoloLeveling order (energy, strength first) held her at 51 life at clvl 12 (docs/probes/sorc-b-slow-2026-12-08.md); from clvl 16 vitality 2 per row beside energy 15 then strength 38, same stat totals at clvl 30 as before. Skill rows unchanged. Not verified live.",
+ "note": "OPT-IN VARIANT, never a default (card slotest, owner request 2026-12-05 to test SoloLeveling builds). Leveling build (their phase after the clvl 28 respec) applied from clvl 2: Fire Bolt, Warmth, Ice/Frost line, Fire Ball to 7 early then 15. Closest to our own fire table; runs with the fire profile. PROVENANCE AND LICENCE: the build facts (skill spending order with target levels, stat targets) are read from the public SoloLeveling prior-art repository (GPL-3.0, libs/SoloLeveling/BuildFiles/sorceress.LevelingBuild.js, studied at commit e938a70) and RE-WRITTEN here as data in our own row schema by a simulation; no code, text, structure or comments of that repo are copied. Their Kolbot engine spends toward the list in order; this table assumes (S) the first eligible entry in list order gets each point (required level, prerequisite and the per-level skill cap min(20, clvl - reqLevel + 1) of data/capabilities respected, a blocked entry is skipped, not banked) and that stat points go to the first unmet target, 5 per level from clvl 2, class base stats as the game's. Target levels in the source: Fire Bolt 1, Warmth 1, Frozen Armor 1, Ice Bolt 1, Ice Blast 1, Static Field 1, Telekinesis 1, Inferno 1, Blaze 1, Frost Nova 1, Fire Ball 7, Teleport 1, Glacial Spike 1, Fire Wall 1, Fire Ball 15, Blizzard 1, Meteor 1, Fire Mastery 1, Cold Mastery 1, Fire Ball 20, Blizzard 20, Glacial Spike 20, Meteor 20, Cold Mastery 5, Fire Bolt 20. Stat targets: energy 50, strength 48, vitality 165, strength 61, vitality 252, strength 95, vitality all. The optional flag some source entries carry is ignored. Not verified live.",
  "rows": [
   {
    "clvl": 2,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 5,
-   "energy": 0,
+   "vitality": 0,
+   "energy": 5,
    "skills": [
     {
      "skill": "Fire Bolt",
@@ -26,8 +26,8 @@
    "clvl": 3,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 5,
-   "energy": 0,
+   "vitality": 0,
+   "energy": 5,
    "skills": [
     {
      "skill": "Warmth",
@@ -39,8 +39,8 @@
    "clvl": 4,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 5,
-   "energy": 0,
+   "vitality": 0,
+   "energy": 5,
    "skills": [
     {
      "skill": "Frozen Armor",
@@ -50,9 +50,9 @@
   },
   {
    "clvl": 5,
-   "strength": 0,
+   "strength": 5,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 0,
    "energy": 0,
    "skills": [
     {
@@ -68,9 +68,9 @@
   },
   {
    "clvl": 6,
-   "strength": 0,
+   "strength": 5,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 0,
    "energy": 0,
    "skills": [
     {
@@ -81,9 +81,9 @@
   },
   {
    "clvl": 7,
-   "strength": 0,
+   "strength": 5,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 0,
    "energy": 0,
    "skills": [
     {
@@ -94,9 +94,9 @@
   },
   {
    "clvl": 8,
-   "strength": 0,
+   "strength": 5,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 0,
    "energy": 0,
    "skills": [
     {
@@ -107,9 +107,9 @@
   },
   {
    "clvl": 9,
-   "strength": 0,
+   "strength": 5,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 0,
    "energy": 0,
    "skills": [
     {
@@ -120,9 +120,9 @@
   },
   {
    "clvl": 10,
-   "strength": 0,
+   "strength": 5,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 0,
    "energy": 0,
    "skills": [
     {
@@ -133,9 +133,9 @@
   },
   {
    "clvl": 11,
-   "strength": 0,
+   "strength": 5,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 0,
    "energy": 0,
    "skills": [
     {
@@ -146,9 +146,9 @@
   },
   {
    "clvl": 12,
-   "strength": 0,
+   "strength": 3,
    "dexterity": 0,
-   "vitality": 5,
+   "vitality": 2,
    "energy": 0,
    "skills": [
     {
@@ -200,8 +200,8 @@
    "clvl": 16,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
-   "energy": 3,
+   "vitality": 5,
+   "energy": 0,
    "skills": [
     {
      "skill": "Fire Ball",
@@ -213,8 +213,8 @@
    "clvl": 17,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
-   "energy": 3,
+   "vitality": 5,
+   "energy": 0,
    "skills": [
     {
      "skill": "Fire Ball",
@@ -226,8 +226,8 @@
    "clvl": 18,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
-   "energy": 3,
+   "vitality": 5,
+   "energy": 0,
    "skills": [
     {
      "skill": "Fire Ball",
@@ -239,8 +239,8 @@
    "clvl": 19,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
-   "energy": 3,
+   "vitality": 5,
+   "energy": 0,
    "skills": [
     {
      "skill": "Fire Ball",
@@ -252,8 +252,8 @@
    "clvl": 20,
    "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
-   "energy": 3,
+   "vitality": 5,
+   "energy": 0,
    "skills": [
     {
      "skill": "Teleport",
@@ -268,9 +268,9 @@
   },
   {
    "clvl": 21,
-   "strength": 3,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -281,9 +281,9 @@
   },
   {
    "clvl": 22,
-   "strength": 3,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -294,9 +294,9 @@
   },
   {
    "clvl": 23,
-   "strength": 3,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -307,9 +307,9 @@
   },
   {
    "clvl": 24,
-   "strength": 3,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -320,9 +320,9 @@
   },
   {
    "clvl": 25,
-   "strength": 3,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -333,9 +333,9 @@
   },
   {
    "clvl": 26,
-   "strength": 3,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 2,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -346,9 +346,9 @@
   },
   {
    "clvl": 27,
-   "strength": 5,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 0,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -359,9 +359,9 @@
   },
   {
    "clvl": 28,
-   "strength": 5,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 0,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -372,9 +372,9 @@
   },
   {
    "clvl": 29,
-   "strength": 5,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 0,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
@@ -385,9 +385,9 @@
   },
   {
    "clvl": 30,
-   "strength": 5,
+   "strength": 0,
    "dexterity": 0,
-   "vitality": 0,
+   "vitality": 5,
    "energy": 0,
    "skills": [
     {
