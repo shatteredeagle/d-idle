@@ -249,6 +249,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0caed0e28 12-08 11:41 `Merge agent/gateconf: gateconf: leakcheck wording` (gateconf)
 - 9e506f496 12-08 11:30 `Merge agent/gatesyn: Merge branch 'main' into gatesyn` (gatesyn)
 - 734d343fd 12-08 11:29 `Merge branch 'main' into gatesyn` (-)
 - 23f10b744 12-08 11:27 `Merge branch 'main' into gatesyn` (gatesyn)
@@ -258,5 +259,4 @@
 - caaeb5ba5 12-08 11:23 `Merge branch 'main' into slgates` (-)
 - 0f79fb4d9 12-08 11:20 `Merge agent/gatesA: Merge branch 'main' into gatesA` (gatesA)
 - 6568e6ff4 12-08 11:20 `Merge agent/gatesD: Merge branch 'main' into gatesd` (gatesD)
-- c8994a3b9 12-08 11:20 `Merge agent/gatesB: Merge branch 'main' into gatesb` (gatesB)
 <!-- statusgen:end -->
