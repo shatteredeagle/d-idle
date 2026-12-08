@@ -25,6 +25,7 @@ var threatTable ThreatTable
 // defaults and disables the sidestep.
 func SetTables(db *data.DB) {
 	curseIDs, missileKinds, threatTable = d2.DefaultCurseIDs, nil, nil
+	setDangerTables(nil)
 	if db == nil {
 		return
 	}
@@ -35,6 +36,7 @@ func SetTables(db *data.DB) {
 		return 0, false
 	})
 	threatTable = BuildThreatTable(db)
+	setDangerTables(db)
 	missileKinds = func(class int) d2.MissileKind {
 		if m := db.MissileByID(class); m != nil {
 			return d2.MissileKindByName(m.Name)

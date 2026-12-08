@@ -673,6 +673,9 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
 		}
 	}
+	if err := hurtLast(ctx, c, su, p.ledger); err != nil {
+		return seedOut{}, fmt.Sprintf("life percentage: %v", err)
+	}
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
 	}
@@ -781,10 +784,7 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 			return err
 		}
 	}
-	if su.LifePct > 0 {
-		return hurtTo(ctx, c, su.LifePct, enc)
-	}
-	return nil
+	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
 }
 
 // fillAgain is the second full-life write, after the points and the gear (ledgered like the first).
@@ -830,25 +830,65 @@ func fillLife(ctx context.Context, c *d2dctl.Client, enc *json.Encoder) error {
 	return err
 }
 
+// lifePctSlack is how far the life read back after hurtLast may be from the requested percentage (maximum life moves by a
+// point or two while the state settles).
+const lifePctSlack = 4
+
+// hurtLast brings the hero to the requested life percentage as the LAST setup write and reads it back. Defect (card
+// dangerscore, V nest-fight rows 2026-12-05: 35 percent requested, 73 to 75 read at the start): the cut was made inside
+// applySetup, before the points, the gear and the second full-life fill (fillAgain, grantLevelMana), which set the
+// life to the maximum again. A read-back that is not within lifePctSlack is a setup failure, not a silent hero at the
+// wrong life.
+func hurtLast(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger string) error {
+	if su.LifePct <= 0 {
+		return nil
+	}
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	said, err := hurtTo(ctx, c, su.LifePct, json.NewEncoder(lf))
+	if err != nil {
+		return err
+	}
+	var got int
+	var cur, max int
+	for try := 0; try < 3; try++ { // the game's hurt path may land on the next frame: step once before reading
+		if _, err := c.Step(ctx, 2); err != nil {
+			return err
+		}
+		sv, _, err := c.State(ctx)
+		if err != nil || sv.Life.Max <= 0 {
+			return fmt.Errorf("life read back: %v", err)
+		}
+		cur, max = sv.Life.Cur, sv.Life.Max
+		if got = cur * 100 / max; got >= su.LifePct-lifePctSlack && got <= su.LifePct+lifePctSlack {
+			return nil
+		}
+	}
+	return fmt.Errorf("asked for %d%% life, read %d%% (%d of %d) after %q", su.LifePct, got, cur, max, said)
+}
+
 // hurtTo brings the hero to pct percent of maximum life with `debug hit` (the game's own hurt path, V docs/forkcheats.md),
 // a ledgered SETUP verb whose damage is computed from the live life.
-func hurtTo(ctx context.Context, c *d2dctl.Client, pct int, enc *json.Encoder) error {
+func hurtTo(ctx context.Context, c *d2dctl.Client, pct int, enc *json.Encoder) (string, error) {
 	sv, _, err := c.State(ctx)
 	if err != nil || sv.Life.Max <= 0 {
-		return fmt.Errorf("life setup: no life read (%v)", err)
+		return "", fmt.Errorf("life setup: no life read (%v)", err)
 	}
 	dmg := sv.Life.Cur - sv.Life.Max*pct/100
 	if dmg <= 0 {
-		return nil
+		return "", nil
 	}
 	line := fmt.Sprintf("debug hit %d", dmg)
 	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: life to %d%% (%d of %d)", pct, sv.Life.Max*pct/100, sv.Life.Max)}
 	rep, err := c.Do(ctx, line)
 	if rep != nil {
-		l.Reply = rep.Rest
+		l.Reply = strings.Join(append([]string{rep.Rest}, rep.Lines...), " | ")
 	}
 	_ = enc.Encode(l)
-	return err
+	return line + " -> " + l.Reply, err
 }
 
 // writeBoardAndTuning writes the player's accepted chunk with the real plan store and the knob overrides.
