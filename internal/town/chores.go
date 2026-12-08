@@ -10,6 +10,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/gear"
 	"d2lod-bot/internal/ladder"
 	"d2lod-bot/internal/loot"
@@ -76,12 +77,17 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 	add := func(gold bool, key, f string, a ...any) {
 		out = append(out, tripReason{fmt.Sprintf(f, a...), key, gold})
 	}
-	if band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) < tn.TripMinHPPotions {
+	bt := tn.BeltTrigger > 0 // treatment: the count trips below give way to the empty-belt trigger
+	if !bt && band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) < tn.TripMinHPPotions {
 		add(true, "hp", "low on healing potions")
 	}
 	// Gate 2 g2b: 3 mana columns plus one Rejuvenation counted as a kit while no healing potion was left (BELT gate).
 	if tn.TripEmptyHPBelt > 0 && band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) == 0 {
-		if price := t.e.Tune.Resource.KitPotionGold; p.Gold >= price {
+		if bt {
+			if _, tome := t.scrollCount(s, "tsc", "tbk"); env.BeltTriggerReady(p.Level, p.Gold, tome) {
+				add(false, "emptyhp", "belt has no healing potion, gold %d", p.Gold)
+			}
+		} else if price := t.e.Tune.Resource.KitPotionGold; p.Gold >= price {
 			add(false, "emptyhp", "belt has no healing potion, gold %d", p.Gold)
 		} else if !t.emptyHPLogged {
 			t.emptyHPLogged = true
@@ -101,6 +107,9 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 		add(true, "mp", "low on mana potions")
 	}
 	for _, k := range []belt.Kind{belt.HP, belt.MP} {
+		if bt && k == belt.HP {
+			continue
+		}
 		if (mpTrips || k != belt.MP) && band.Capacity(k, st.Slots) > 0 && band.FillPct(st, k) < tn.TripBeltColumnPct && belt.PackCount(t.e.Data, inv, k) == 0 {
 			add(true, "belt"+k.String(), "%s belt columns below %d%%", k, tn.TripBeltColumnPct)
 		}

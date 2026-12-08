@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/resource"
 )
 
@@ -45,6 +46,9 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 	if r.packIsStock(s) {
 		k.HP += in.Belt.PackHP + in.Belt.PackRV
 	}
+	if r.e.Tune.Town.BeltTrigger > 0 { // treatment: a healing potion, not a count, is the kit (town.beltTrigger)
+		k.minHP = min(k.minHP, 1)
+	}
 	spec := resource.SpecOfEnv(rt)
 	if !spec.IsDefault() {
 		plan, err := spec.PlanFor(in)
@@ -61,6 +65,9 @@ func (r *Runner) kitRead(s *d2.Snapshot) (k kit, known bool) {
 		if plan.HasMana() {
 			k.minMP = rt.KitMinMP
 		}
+	}
+	if r.e.Tune.Town.BeltTrigger > 0 { // the prior art trips on no mana potion at all, not on a count
+		k.minMP = min(k.minMP, 1)
 	}
 	// the belt plan's mana columns bound what can be carried: a minimum above them is never met
 	if c := resource.ManaCapacity(in, resource.FromEnv(*r.e.Tune)); c > 0 && k.minMP > c {
@@ -166,6 +173,11 @@ func (r *Runner) kitTripWhy(s *d2.Snapshot) (string, bool, *Refused) {
 	price := rt.KitPotionGold
 	if !k.TP && k.HP >= k.minHP {
 		price = rt.KitTPGold
+	}
+	// treatment (town.beltTrigger): the trip needs a portal source and a purse above env.BeltTriggerGold (clvl is the band);
+	// without them the hero goes on, as in the prior art, instead of being held back.
+	if r.e.Tune.Town.BeltTrigger > 0 && (!k.TP || s.Player.Gold <= env.BeltTriggerGold) {
+		return "", false, nil
 	}
 	if s.Player.Gold < price {
 		return "", false, holdNeed("needs_gold_farm", "kit trip held back: "+strings.Join(miss, ", ")+" missing, gold below the price")

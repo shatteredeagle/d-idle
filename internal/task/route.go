@@ -1,6 +1,10 @@
 package task
 
-import "fmt"
+import (
+	"fmt"
+
+	"d2lod-bot/internal/env"
+)
 
 // Route guard and the optional Imbue quest (SME decision EXP after Soaky died three times on the same stretch of the
 // Monastery road, docs/sme/play-safety.md). Both are pure functions of the World; a zero knob field disables the rule,
@@ -246,6 +250,9 @@ func kitWhyFor(w World, healing, mana int) string { return kitWhyAt(w, healing, 
 
 // kitWhyAt is kitWhyFor, with the potion floors halved when mid is set (a hero already on the road).
 func kitWhyAt(w World, healing, mana int, mid bool) string {
+	if w.BeltTrigger {
+		return beltTriggerWhy(w)
+	}
 	portals := routePortals
 	if k := w.KitPlan; k != nil { // the plan's minima, clamped to what the hero can carry (an impossible line never blocks)
 		healing, mana, portals = KitHealingFloor(w), k.Mana, k.Portals
@@ -263,6 +270,19 @@ func kitWhyAt(w World, healing, mana int, mid bool) string {
 		return fmt.Sprintf("%d portal charges < %d", w.TPCharges, portals)
 	case mana > 0 && w.ManaPotions < mana:
 		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, mana)
+	}
+	return ""
+}
+
+// beltTriggerWhy is the kit check under town.beltTrigger: the hero is held for a town trip only when the belt and pack
+// hold no healing potion and it could buy one (clvl 3, gold above 500, a tome); portal charges and the mana potion count
+// no longer close a road. "" = enough.
+func beltTriggerWhy(w World) string {
+	switch {
+	case w.Potions < 1 && env.BeltTriggerReady(w.Level, w.Gold, w.HasTP):
+		return "no healing potion"
+	case !w.HasTP:
+		return "no town portal"
 	}
 	return ""
 }

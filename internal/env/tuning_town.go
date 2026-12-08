@@ -61,6 +61,7 @@ type TownTuning struct {
 	BankFirst          int // 1: deposit the gold above the keep line (never below the minimal kit) before the shop; 0 = after it
 	RepairLatch        int // 1: a repair that changed nothing is not retried until durability changed or gold grew by FutileGoldStep; 0 = retry every visit
 	TripEmptyHPBelt    int // NeedsTrip: 1 = go to town when no healing potion (not Rejuvenation) is in belt or pack and the purse buys one (KitPotionGold); 0 = off
+	BeltTrigger        int // [dark-launch] treatment: replace the potion-COUNT gates by the prior-art trip trigger (BeltTriggerMinLevel, BeltTriggerGold, a tome); 0 = off, today's gates
 	TripMinSpend       int // goldfloor: a pure restock trip with a healing potion in the belt needs a planned purchase of at least this gold; a poor character (gold under the kit line, under 2 healing potions) buys no portal scroll (0 = off, old behaviour)
 	MPCapEarly         int // goldfloor: mana potions bought per visit below MPCapLevel
 	MPCapLevel         int // goldfloor: clvl below which MPCapEarly applies and a low mana belt raises no trip (0 = off, old behaviour)
@@ -80,7 +81,7 @@ func DefaultTownTuning() TownTuning {
 		BeltFillPct: 100, TPScrollTarget: 2, TPTomeTarget: 7, LooseScrollKeep: 2, TPReserve: 2, TPTomeMinGold: 450, IDScrollTarget: 2, MinGoldReserve: 100, KeyTarget: 0,
 		RepairBelowPct: 30, StashGoldBase: 300, StashGoldPerLvl: 50, SellJunk: 1, BeltBuyLevel: 10,
 		NPCStopDist: 4, NPCOpenTries: 3, UITimeoutMs: 2500, ClickSettleMs: 150, MoveTries: 3, BeltUpgradeMax: 8, DropTries: 6, CursorStuckMax: 3,
-		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, MPCapEarly: 0, MPCapLevel: 0, FutileMinutes: 10, MakeRoomMin: 5, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
+		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, BeltTrigger: 0, MPCapEarly: 0, MPCapLevel: 0, FutileMinutes: 10, MakeRoomMin: 5, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
 		PotionsFirst: 1, TPFirstLevel: 0, TPScrollPotions: 2, SellLowGems: 1, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, WithdrawShop: 1, RepairLatch: 1, EquipKindFails: 2,
 		TidyEnabled: 1, TidyMaxActions: 12, TidyMinPackPct: 60, MercReserve: 1,
 	}
@@ -153,10 +154,24 @@ func townKnobs() []Knob {
 		townK("withdrawShop", "Withdraw for the shop", "bool", "1 takes gold out of the stash up to the shopping list (portal scrolls, tome, potions) when the pack cannot pay it; 0 = only when no healing potion is carried.", d.WithdrawShop, 0, 1, true),
 		townK("bankFirst", "Bank before shop", "bool", "1 deposits gold above the keep line (never below the minimal kit) before the shop; 0 = the shop spends first (old).", d.BankFirst, 0, 1, true),
 		townK("repairLatch", "Failed repair latch", "bool", "1 retries a repair that changed nothing only after durability changed or gold grew by futileGoldStep; 0 = every visit (old).", d.RepairLatch, 0, 1, true),
+		townK("beltTrigger", "Potion trip trigger instead of count gates", "on/off", "[dark-launch] Treatment, off by default (gates synthesis 2026-12-08, item 4). 1 = the prior art's trigger replaces the potion-COUNT gates: the hero goes to town when no healing potion is left in the belt and pack, from clvl 3, with more than 500 gold and a town portal tome; the count rules (trip below N potions, belt column fill, road and tower kit counts, kit floor tiers, road kit portal charges, kit band minimum) stop holding or rerouting the hero. 0 = today's count gates.", d.BeltTrigger, 0, 1, true),
 		townK("tripEmptyHPBelt", "Trip: empty healing belt", "on/off", "Go to town when the belt and pack hold no healing potion (Rejuvenation does not count, as in the BELT gate) and the gold buys one. 0 = off.", d.TripEmptyHPBelt, 0, 1, true),
 		townK("tripMinSpend", "Trip floor: min purchase", "gold", "A pure restock trip (healing potions below the resupply line, mana, belt columns, portal scroll) with a healing potion still in the belt starts only when the planned purchase is worth this much; a character with gold under the kit line and under 2 healing potions also buys no portal scroll (potions first). docs/goldfloor.md: 83% of NAVSOAK trips bought under 30 gold. 0 = off (old), the default: levers A and B are off after the failed A/B of 2026-10-31.", d.TripMinSpend, 0, 500, false),
 		townK("mpCapEarly", "Early mana potions per visit", "count", "Mana potions one visit buys below mpCapLevel; only used while mpCapLevel > 0, so set mpCapEarly 1 together with mpCapLevel 10 for the goldfloor lever (OFF by default after the failed A/B, docs/goldfloor.md finding 3: mana was 74 to 305 gold/h at clvl 1-10).", d.MPCapEarly, 0, 8, true),
 		townK("mpCapLevel", "Early mana cap below clvl", "clvl", "Below this level mpCapEarly caps the mana purchase and a low mana belt raises no town trip. 0 = off (old).", d.MPCapLevel, 0, 40, false),
 		townK("choreBudgetS", "Chore budget", "s", "Time one Chores call may take before it gives up.", d.ChoreBudgetS, 30, 600, true),
 	}
+}
+
+// The prior-art trip trigger (SoloLeveling, adopted over SoloPlay's 1000 gold and clvl above 2 where they differ):
+// docs/research/priorart-sololeveling-gates-2026-12-08.md rule 5. Used only with town.beltTrigger 1.
+const (
+	BeltTriggerMinLevel = 3
+	BeltTriggerGold     = 500 // the purse must be above this
+)
+
+// BeltTriggerReady reports whether the hero may be sent to town for an empty potion belt: clvl 3 or more, more than
+// 500 gold and a portal tome (the trigger's three conditions).
+func BeltTriggerReady(level, gold int, hasTome bool) bool {
+	return level >= BeltTriggerMinLevel && gold > BeltTriggerGold && hasTome
 }

@@ -11,6 +11,7 @@ package admit
 import (
 	"fmt"
 
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/quest"
 )
 
@@ -60,6 +61,9 @@ type View struct {
 	FirstField int   // the first non-town area of the hero's act
 	Fields     []int // the act's fields in plan order (FirstField first); nil: only FirstField is known
 	Try        bool  // the owner's try anyway: nothing is refused
+	// BeltTrigger (knob town.beltTrigger, treatment): the potion-count rows (road kit, kit floor tiers) give way to one
+	// rule: an empty healing belt is refused only for a hero that could buy a potion (env.BeltTriggerReady).
+	BeltTrigger bool
 
 	IsTown func(area int) bool // nil: no area is town
 	MLvl   func(area int) int  // monster level of an area; nil: the poverty row is skipped
@@ -151,12 +155,12 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 			// The exception to the entry rule (review 14 H3): the boss or chest level of the road (a quest handler row
 			// works there) keeps the potion half. With a portal a trip restocks; without one the refusal is a hold, the
 			// trip rules walk the hero out (U: not shown live).
-			if area != v.Area && quest.ObjectiveAreas()[area] && v.Healing < rd.Kit.Healing {
+			if area != v.Area && quest.ObjectiveAreas()[area] && v.lacksHealing(rd.Kit.Healing) {
 				return refuse(rd.ID, NeedPotions, fmt.Sprintf("%d healing potions < %d for the %s road's objective level", v.Healing, rd.Kit.Healing, rd.ID), v.HasTP)
 			}
 			continue
 		}
-		if v.Healing < rd.Kit.Healing {
+		if v.lacksHealing(rd.Kit.Healing) {
 			return refuse(rd.ID, NeedPotions, fmt.Sprintf("%d healing potions < %d for the %s road", v.Healing, rd.Kit.Healing, rd.ID), true)
 		}
 		if rd.Kit.Portal > 0 && !v.HasTP {
@@ -179,7 +183,7 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 		}
 	}
 	if area != v.Area {
-		if kf := r.KitFloor; kf.PotionsBelow > 0 && v.Level >= kf.FromLevel && v.Healing < kf.PotionsBelow && !kf.Open(v.Healing, v.Level, area, v.fields(), v.MLvl) {
+		if kf := r.KitFloor; !v.BeltTrigger && kf.PotionsBelow > 0 && v.Level >= kf.FromLevel && v.Healing < kf.PotionsBelow && !kf.Open(v.Healing, v.Level, area, v.fields(), v.MLvl) {
 			return refuse("kit-floor", NeedPotions, fmt.Sprintf("%d healing potions < %d: the first field only (area %d) unless a tier opens more, not area %d", v.Healing, kf.PotionsBelow, v.FirstField, area), false)
 		}
 		if why := r.leanWhy(v); why != "" {
@@ -246,4 +250,13 @@ func (r Rows) MayLeaveTown(v View, p Purpose) Verdict {
 		}
 	}
 	return Allow
+}
+
+// lacksHealing is the road kit's potion test: fewer than need healing potions, or under the belt trigger none at all
+// while the hero could buy one (a poor or tome-less hero is never held for potions it cannot get).
+func (v View) lacksHealing(need int) bool {
+	if v.BeltTrigger {
+		return v.Healing < 1 && env.BeltTriggerReady(v.Level, v.Gold, v.HasTP)
+	}
+	return v.Healing < need
 }
