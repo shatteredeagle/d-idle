@@ -360,9 +360,11 @@ func TestCreateWithPlan(t *testing.T) {
 	var got [][2]string
 	r.m.RecordPlan = func(hero, table string) error { got = append(got, [2]string{hero, table}); return nil }
 	for _, c := range []struct{ name, class, plan, want string }{
-		{"Newb", "paladin", "sorceress_fire", "bad_plan"},        // another class's plan
-		{"Newb", "sorceress", "no_such_plan", "bad_plan"},        // unknown plan
-		{"Newb", "necromancer", "paladin_hammerdin", "bad_plan"}, // wrong class again
+		{"Newb", "paladin", "sorceress_fire", "bad_plan"},               // another class's plan
+		{"Newb", "sorceress", "no_such_plan", "bad_plan"},               // unknown plan
+		{"Newb", "necromancer", "paladin_hammerdin", "bad_plan"},        // wrong class again
+		{"Newb", "paladin", "sololeveling_sorceress_start", "bad_plan"}, // an order of another class
+		{"Newb", "necromancer", "no_such_order", "bad_plan"},
 	} {
 		if _, ref := r.m.Create(c.name, c.class, c.plan, false); code(ref) != c.want {
 			t.Errorf("%+v: %v", c, ref)
@@ -375,6 +377,9 @@ func TestCreateWithPlan(t *testing.T) {
 		{"Pally", "paladin", "paladin_hammerdin", "paladin-normal30-v2"},
 		{"Sorc", "Sorceress", "sorceress_fire", "sorceress_fire_normal30"},
 		{"Necro", "necromancer", "necromancer_bone", "necromancer_leveling_normal30"},
+		{"PalO", "paladin", "sololeveling_paladin_smiter", "sololeveling_paladin_smiter"}, // community orders lock their own table
+		{"SorO", "sorceress", "sololeveling_sorceress_blova", "sololeveling_sorceress_blova"},
+		{"NecO", "necromancer", "sololeveling_necromancer_bone", "sololeveling_necromancer_bone"},
 	} {
 		if _, ref := r.m.Create(c.name, c.class, c.plan, false); ref != nil {
 			t.Fatalf("%+v: %v", c, ref)
