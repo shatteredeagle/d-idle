@@ -68,7 +68,7 @@ func (s *Store) ResetDone(now time.Time) (bool, error) {
 			c.Respecs++
 		}
 		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt = in.To, true, in.AtClvl, now
-		c.Plan, c.PlanAtLevel, c.ActiveTable = "", 0, ""
+		c.Plan, c.PlanAtLevel, c.ActiveTable, c.Source = "", 0, "", ""
 		return true
 	})
 }

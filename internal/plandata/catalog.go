@@ -78,7 +78,9 @@ type Build struct {
 	// PlayStyle is one plain line on how the hero fights ("Fights from range."); empty when not written. No strength words.
 	PlayStyle string `json:"playStyle,omitempty"`
 	// Group is "" for a plan we vetted and GroupCommunity for the skill orders of a public bot (shown folded, never preselected).
-	Group               string               `json:"group,omitempty"`
+	Group string `json:"group,omitempty"`
+	// ClassDefault marks the one vetted build a hero of this class follows when no plan was chosen (DefaultForClass).
+	ClassDefault        bool                 `json:"classDefault,omitempty"`
 	Summary             string               `json:"summary"`
 	Pros                []string             `json:"pros"`
 	Cons                []string             `json:"cons"`
@@ -191,6 +193,9 @@ func ParseCatalog(raw []byte, fsys fs.FS) (*CatalogDoc, error) {
 			owner[t] = b.ID
 		}
 	}
+	if err := validateClassDefaults(d.Builds); err != nil {
+		return nil, err
+	}
 	for _, u := range d.Uncovered {
 		if !tables[u.Table] {
 			return nil, fmt.Errorf("catalog: uncovered table %q does not exist", u.Table)
@@ -209,6 +214,32 @@ func ParseCatalog(raw []byte, fsys fs.FS) (*CatalogDoc, error) {
 		}
 	}
 	return &d, nil
+}
+
+// validateClassDefaults: a class with a vetted build has exactly one class default, and a community order is never one.
+func validateClassDefaults(builds []Build) error {
+	vetted, marked := map[string]bool{}, map[string]string{}
+	for _, b := range builds {
+		if b.Group == "" {
+			vetted[b.Class] = true
+		}
+		if !b.ClassDefault {
+			continue
+		}
+		if b.Group != "" {
+			return fmt.Errorf("catalog: build %q is a community order and cannot be the class default", b.ID)
+		}
+		if prev := marked[b.Class]; prev != "" {
+			return fmt.Errorf("catalog: class %q has two defaults, %q and %q", b.Class, prev, b.ID)
+		}
+		marked[b.Class] = b.ID
+	}
+	for c := range vetted {
+		if marked[c] == "" {
+			return fmt.Errorf("catalog: class %q has vetted builds but no classDefault", c)
+		}
+	}
+	return nil
 }
 
 func textOK(what, s string, max int) error {
@@ -456,6 +487,18 @@ func (d *CatalogDoc) BuildForTable(table string) (*Build, error) {
 		}
 	}
 	return nil, fmt.Errorf("catalog: no build owns plan table %q", table)
+}
+
+// DefaultForClass is the build a hero of the class follows when no plan was chosen. A class with no marked default
+// (or an unknown one) is an error naming it: there is no fallback to another class.
+func (d *CatalogDoc) DefaultForClass(class string) (*Build, error) {
+	c := strings.ToLower(strings.TrimSpace(class))
+	for i := range d.Builds {
+		if b := &d.Builds[i]; b.ClassDefault && b.Class == c {
+			return b, nil
+		}
+	}
+	return nil, fmt.Errorf("catalog: no default plan for class %q", class)
 }
 
 // ForClass returns the builds of a class in catalogue order. A class without an unlocks table is an error that names it

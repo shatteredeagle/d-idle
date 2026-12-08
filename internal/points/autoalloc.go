@@ -97,6 +97,8 @@ type BuildState struct {
 	Locked        bool   `json:"locked"`
 	LockedAtLevel int    `json:"lockedAtLevel,omitempty"`
 	Respecs       int    `json:"respecs"`
+	// Source is "default" while the app chose the class default plan for a hero with none (the page says so).
+	Source string `json:"source,omitempty"`
 	// AutoSpend is the player's per-hero switch (on unless paused; meaningful only while locked). Rev is the revision
 	// a toggle must name (POST /api/hero/build/autospend).
 	AutoSpend bool `json:"autoSpend"`
@@ -148,11 +150,12 @@ type UnspentView struct {
 }
 
 type autoState struct {
-	mu      sync.Mutex
-	held    []Held
-	logged  map[string]bool // held skill and reason already logged (logHeld)
-	spent   int
-	waiting string
+	mu            sync.Mutex
+	held          []Held
+	logged        map[string]bool // held skill and reason already logged (logHeld)
+	spent         int
+	waiting       string
+	defaultWarned bool // the "no class default" line was logged
 }
 
 // PausedWaiting is the Waiting line while the player has Auto-spend off.
@@ -207,7 +210,7 @@ func (d *Desk) buildsOf(class string) []BuildInfo {
 func (d *Desk) BuildView() BuildView {
 	v := BuildView{Builds: []BuildInfo{}, Cards: []BuildCard{}, AutoAlloc: true}
 	s := d.store.Get()
-	v.State = BuildState{Build: s.Build, Locked: s.Locked, LockedAtLevel: s.LockedAtLevel, Respecs: s.Respecs, AutoSpend: s.AutoOn(), Rev: s.Rev}
+	v.State = BuildState{Build: s.Build, Locked: s.Locked, LockedAtLevel: s.LockedAtLevel, Respecs: s.Respecs, Source: s.Source, AutoSpend: s.AutoOn(), Rev: s.Rev}
 	var p *d2.Player
 	if d.c.Player != nil {
 		p = d.c.Player()
@@ -265,6 +268,39 @@ func (d *Desk) BuildView() BuildView {
 	return v
 }
 
+// adoptDefault locks the class default plan for a hero with no plan (user decision 2026-12-08), so an unattended hero
+// never stalls on unspent points, and returns the settings after. It spends nothing itself: the allocator then follows
+// the plan like any chosen one. A class with no default is logged once and left alone.
+func (d *Desk) adoptDefault(s Settings) Settings {
+	if d.c.DefaultPlan == nil || d.c.Player == nil {
+		return s
+	}
+	p := d.c.Player()
+	if p == nil {
+		return s
+	}
+	table, err := d.c.DefaultPlan(p.Class.String(), p.Level)
+	if err != nil {
+		d.auto.mu.Lock()
+		warned := d.auto.defaultWarned
+		d.auto.defaultWarned = true
+		d.auto.mu.Unlock()
+		if !warned {
+			d.logf("plan: no plan chosen and no class default: "+err.Error(), "class", p.Class.String())
+		}
+		return s
+	}
+	changed, err := d.store.LockDefault(table, p.Level, d.c.Now())
+	if err != nil {
+		d.logf("plan: could not store the class default: "+err.Error(), "table", table)
+		return s
+	}
+	if changed {
+		d.logf("plan: no plan chosen, using the class default "+planWord(table), "table", table, "clvl", p.Level)
+	}
+	return d.store.Get()
+}
+
 // SetBuild chooses a build and locks it. The same build again is ok (already). Another build while locked is refused:
 // the lock ends only with a paid respec.
 func (d *Desk) SetBuild(name string, confirm bool) Reply {
@@ -289,7 +325,7 @@ func (d *Desk) SetBuild(name string, confirm bool) Reply {
 	if !strings.EqualFold(pick.Class, p.Class.String()) {
 		return refuse(http.StatusConflict, "other_class", fmt.Sprintf("build %q is for the %s, this hero is a %s", name, pick.Class, p.Class.String()))
 	}
-	if s.Locked {
+	if s.Locked && s.Source != "default" { // a default lock is the app's, not the player's: choosing replaces it
 		if s.Build == name {
 			return Reply{OK: true, Already: true}
 		}
@@ -332,6 +368,9 @@ func (d *Desk) logf(msg string, kv ...any) {
 // spent silently.
 func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 	s := d.store.Get()
+	if !s.Locked && d.c.Next != nil {
+		s = d.adoptDefault(s)
+	}
 	if !s.Locked || s.Build == "" || d.c.Next == nil {
 		return ""
 	}
