@@ -844,9 +844,11 @@ tools/lib/d2dbin.sh  credit-runner  d2dbin
 tools/mac  live-agent  maclab
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
+tools/macdeploy_test.sh  credit-runner  soakplan
 tools/macshims  live-agent  maclab
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
+tools/macsoak.sh  credit-runner  soakplan
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  skpbarb
