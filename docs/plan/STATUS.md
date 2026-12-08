@@ -119,6 +119,7 @@
 | modeguard | proposed | - | `internal/bot/modeguard_test.go` | - |
 | labelrows2 | proposed | - | `docs/process/run-labels.md`<br>`internal/scenario/labelrows_test.go` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
+| earnedsnap | proposed | - | `docs/probes/earned-snapshots-2026-12-08.md` | - |
 | packbuffer | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/env/tuning_resource.go`<br>`internal/resource/tuning.go`<br>`internal/resource/types.go`<br>`internal/resource/town.go`<br>`internal/resource/policy_test.go`<br>`internal/town/packbuffer.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/town.go`<br>`internal/town/chores.go`<br>`internal/bot/packbuffer.go`<br>`internal/bot/packbuffer_test.go`<br>`internal/bot/contracts.go`<br>`internal/bot/loop.go`<br>`internal/bot/resource.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/resource_test.go`<br>`data/seeds/heldout.json`<br>`docs/research/pack-buffer-2026-12-05.md`<br>`docs/probes/pack-buffer-2026-12-05.md`<br>`backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md` | - |
 | upd014compat | proposed | - | `docs/probes/manifest-014-compat-2026-12-08.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
@@ -238,6 +239,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5393ab586 12-08 08:33 `Merge agent/earnedsnap: Merge branch 'main' into earnedsnap` (earnedsnap)
+- d4d723cfa 12-08 08:32 `Merge branch 'main' into earnedsnap` (-)
 - d7db1b548 12-08 08:21 `Merge agent/modevars: Merge branch 'main' into modevars` (modevars)
 - af97680d9 12-08 08:21 `Merge agent/fightmerc: Merge branch 'main' into fightmerc` (fightmerc)
 - a03f32a58 12-08 08:21 `Merge agent/sorcvit: Merge branch 'main' into sorcvit` (sorcvit)
@@ -246,6 +249,4 @@
 - 049262357 12-08 08:17 `Merge branch 'main' into fightmerc` (-)
 - fa10bef73 12-08 08:17 `Merge branch 'main' into sorcvit` (-)
 - 0a35b1048 12-08 08:17 `Merge branch 'main' into labelrows2` (-)
-- 86fd45e12 12-08 08:16 `Merge agent/upd014compat: Merge branch 'main' into upd014compat` (upd014compat)
-- 66333833e 12-08 08:14 `Merge branch 'main' into upd014compat` (-)
 <!-- statusgen:end -->
