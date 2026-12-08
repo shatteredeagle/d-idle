@@ -62,9 +62,12 @@ type Step struct {
 	NoMercAdd int
 }
 
-func (s Step) earlyGap() int {
+func (s Step) earlyGap(def int) int {
 	if s.EarlyGap > 0 {
 		return s.EarlyGap
+	}
+	if def > 0 {
+		return def
 	}
 	return earlyGap
 }
@@ -500,6 +503,8 @@ type PickOptions struct {
 	// character gives next to no experience (LIVE: Den of Evil at clvl 12 yielded 8 XP in 12 minutes), so Pick reports
 	// nothing eligible and the caller starts a fresh game instead.
 	Floor int
+	// EarlyGap is the package default for steps without their own early_gap (campaign.earlyGap); 0 = the constant earlyGap.
+	EarlyGap int
 	// FullKit says the character has a full belt and a town portal: steps with a KitLvl above the level are allowed.
 	FullKit bool
 	// Melee: the character is a Barbarian or Paladin (steps with a MeleeEnter level open earlier).
@@ -564,7 +569,7 @@ func (p *Plan) Pick(diff string, level int, o PickOptions) (Step, bool) {
 	// Below every entry level: the first step is still better than nothing, but not when it is far above the character
 	// and an excluded (cleared) step covers the level: a clvl 3 Sorceress with no potions was sent to Burial Grounds
 	// (enter 6) after Blood Moor was cleared (live 2026-10-29, Soaky). The caller starts a fresh game instead.
-	if first := eligible[0]; o.Floor > 0 && first.entry(o)-level >= first.earlyGap() {
+	if first := eligible[0]; o.Floor > 0 && first.entry(o)-level >= first.earlyGap(o.EarlyGap) {
 		strict := o
 		if first.EarlyGap > 0 {
 			strict.Cleared = nil // a step with its own gap counts every excluded step, not only the cleared ones
