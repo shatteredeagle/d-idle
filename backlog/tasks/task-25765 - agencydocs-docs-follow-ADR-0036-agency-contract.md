@@ -38,5 +38,5 @@ Why: ADR 0036 accepted 2026-12-09. Done when: the six docs match the agency cont
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 release notes, quickstart, vault, questboard, gear-policy, decisions follow ADR 0036
+- [x] #1 release notes, quickstart, vault, questboard, gear-policy, decisions follow ADR 0036
 <!-- AC:END -->
