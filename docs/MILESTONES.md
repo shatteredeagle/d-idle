@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-10 Backlog and merge tooling | 32 | 26 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-09 | 0 | TASK-25713 clfix |
 | m-15 Town and economy | 65 | 49 | 0 | 0 | 3 | 0 | 9 | 75% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-23 Lab ops and tooling | 24 | 18 | 0 | 0 | 1 | 0 | 5 | 75% | 2026-12-09 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
-| m-25 Fidelity gates | 26 | 16 | 0 | 0 | 1 | 0 | 2 | 62% | 2026-12-09 | 7 | TASK-216 ready-audit, TASK-25719 decomp47 |
+| m-25 Fidelity gates | 27 | 16 | 0 | 0 | 1 | 0 | 3 | 59% | 2026-12-09 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
 | m-14 Proving Ground and lab | 126 | 111 | 2 | 0 | 5 | 0 | 6 | 88% | 2026-12-08 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-18 Upstream PRs (decomp) | 101 | 99 | 0 | 0 | 0 | 0 | 2 | 98% | 2026-12-08 | 2 | TASK-18902 ignorelist, TASK-45 upstream-next |
 | m-19 Watch screen and UI | 123 | 119 | 0 | 0 | 1 | 0 | 3 | 97% | 2026-12-08 | 1 | TASK-23101 planrespec, TASK-23501 planrespecgo, TASK-23901 planrespecgold |

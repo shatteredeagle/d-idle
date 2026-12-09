@@ -192,6 +192,7 @@
 | decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
 | decomp47 | proposed | - | `docs/research/decomp47-missile-flight-hitrecovery-trace.md`<br>`tools/emu/d47_life.py`<br>`tools/emu/d47_flinch.py` | - |
 | act2offline | proposed | - | `docs/probes/act2-offline-2026-12-09.md` | - |
+| decomp48 | proposed | - | `docs/research/decomp48-attack-cadence-trace.md`<br>`tools/emu/d48_cadence.py` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -279,14 +280,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ee5c3b650 12-09 00:44 `Merge agent/decomp48: Merge branch 'main' into decomp48` (decomp48)
 - eb454b4a4 12-09 00:44 `Merge agent/decomp45: Merge branch 'main' into decomp45` (decomp45)
 - 8025b000b 12-09 00:44 `Merge agent/decomp47: Merge branch 'main' into decomp47` (decomp47)
 - dc692fd93 12-09 00:43 `Merge agent/vaultgold-on: Merge branch 'main' into vaultgold` (vaultgold-on)
+- d081e1563 12-09 00:37 `Merge branch 'main' into decomp48` (-)
 - d5f2a262b 12-09 00:37 `Merge branch 'main' into decomp45` (-)
 - 7839891d4 12-09 00:37 `Merge branch 'main' into decomp47` (-)
 - 4b9d111b4 12-09 00:37 `Merge branch 'main' into vaultgold` (-)
 - 4507f6476 12-09 00:36 `Merge agent/act2offline: Merge branch 'main' into act2offline` (act2offline)
 - 1ea58a73b 12-09 00:33 `Merge branch 'main' into act2offline` (-)
-- 61a324081 12-09 00:29 `Merge agent/act2val: act2val: card result` (act2val)
-- 8dff0c368 12-09 00:28 `Merge agent/decomp46: decomp46: leakcheck wording` (decomp46)
 <!-- statusgen:end -->
