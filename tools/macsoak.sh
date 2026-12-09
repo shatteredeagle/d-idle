@@ -47,6 +47,12 @@ TRIP_TORSO_CLVL=${TRIP_TORSO_CLVL:-8}
 # --vault-pay = vault.paygold, --read-combat = read.combat-events, --item-verbs = the item verbs (item.equip, item.move ...).
 # One table here until effcfg's list lands (S: a flag implies its cap in the fork build; the engine's own `caps` is not logged).
 TRIP_FLAGS=${TRIP_FLAGS:---vault-pay,--read-combat,--item-verbs}
+# TRIP_SHIPPED=1 (the app's SHIPPED config, no player: gear manual, quests tap, locked unlocks, ADR 0036; the 60 minute play-time
+# cap parks the hero in town when nobody taps the dashboard): skips what only a player or an unlocked automation can do, that is
+# the gear (h1 def, torso), merc, Blood Raven (h6) and the post-cap progress floors (h4, h8). Kept: m10 (plan, auto-alloc, kills,
+# level, flags, measured env) and the h1 level floor. The verdict criteria (crash, stall, memory, deaths, clean stop, disk) are
+# unchanged: after the park the kills stop, so criterion 2 (no stall) reads FAIL by design in such a run; read it with GET /api/playcap.
+TRIP_SHIPPED=${TRIP_SHIPPED:-0}
 
 dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir="" plan=""
 while [ $# -gt 0 ]; do
@@ -114,7 +120,7 @@ tripeval() {
   [ -f "$L" ] || { echo "all: samples.log missing"; return; }
   h1=$TRIP_H1_CLVL; h4=$TRIP_H4_CLVL; h8=$TRIP_H8_CLVL
   tout=$(awk -v m10s="$TRIP_M10_S" -v m10k="$TRIP_M10_KILLS" -v h1s="$TRIP_H1_S" -v h1c="$h1" -v h1d="$TRIP_H1_DEF" -v mgs="$TRIP_MERC_GRACE_S" -v brs="$TRIP_BR_S" \
-      -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" -v tqc="$TRIP_TORSO_CLVL" '
+      -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" -v tqc="$TRIP_TORSO_CLVL" -v shp="$TRIP_SHIPPED" '
     function kv(line, key,   i, n, a, f) { n = split(line, f, " "); for (i = 1; i <= n; i++) { split(f[i], a, "="); if (a[1] == key && index(f[i], "=")) return substr(f[i], length(key) + 2) } return "" }
     function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; to[n]=cto; open=0 }
     function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl=""; cbr=""; cto="" }
@@ -134,16 +140,17 @@ tripeval() {
       reached = 0
       # merc: only owed once Blood Raven is dead (the free rogue comes from Kashya as her reward); the first sample that saw
       # the kill sets br, and a merc still none/missing mgs seconds later is the miss. Checked on every sample.
-      for (i = 1; i <= n; i++) if (num(br[i]) && num(ts[i]) && ts[i] - br[i] >= mgs && (mc[i] == "" || mc[i] == "none" || mc[i] == "?")) {
+      if (shp != "1") for (i = 1; i <= n; i++) if (num(br[i]) && num(ts[i]) && ts[i] - br[i] >= mgs && (mc[i] == "" || mc[i] == "none" || mc[i] == "?")) {
         printf "merc: no merc hired %ds after Blood Raven died (merc %s)\n", ts[i] - br[i], (mc[i] == "" ? "missing" : mc[i]); reached = 1; break }
       # body armor: the first sample at clvl >= tqc must show slot 3 worn (missing worn line fails closed)
-      for (i = 1; i <= n; i++) if (num(cl[i]) && cl[i] + 0 >= tqc + 0) {
+      if (shp != "1") for (i = 1; i <= n; i++) if (num(cl[i]) && cl[i] + 0 >= tqc + 0) {
         if (to[i] != "1") { printf "gear: no body armor worn at clvl %s (torso %s; the hero needs Str for armor)\n", cl[i], (to[i] == "" ? "missing" : to[i]); reached = 1 }
         break }
       # first record at or after each checkpoint
       cps_[1] = m10s; cps_[2] = h1s; cps_[3] = brs; cps_[4] = h4s; cps_[5] = h8s
       name[1] = "m10"; name[2] = "h1"; name[3] = "h6"; name[4] = "h4"; name[5] = "h8"
       for (c = 1; c <= 5; c++) {
+        if (shp == "1" && c >= 3) continue
         if (el < cps_[c]) continue
         reached = 1; r = 0
         for (i = 1; i <= n; i++) if (num(ts[i]) && ts[i] - t0 >= cps_[c]) { r = i; break }
@@ -158,7 +165,7 @@ tripeval() {
           for (k = 1; k <= nreq; k++) if (req[k] != "" && index("," fl[r] ",", "," req[k] ",") == 0) bad = bad "engine flag " req[k] " missing; "
         } else if (c == 2) {
           if (!num(cl[r]) || cl[r] + 0 < h1c + 0) bad = bad "clvl " (cl[r] == "" ? "missing" : cl[r]) " < " h1c "; "
-          if (!num(df[r]) || df[r] + 0 < h1d + 0) bad = bad "no gear equipped (def " (df[r] == "" ? "missing" : df[r]) " < " h1d "); "
+          if (shp != "1" && (!num(df[r]) || df[r] + 0 < h1d + 0)) bad = bad "no gear equipped (def " (df[r] == "" ? "missing" : df[r]) " < " h1d "); "
         } else if (c == 3) {
           if (!num(br[r])) bad = bad "Blood Raven not dead after " brs "s (clvl " (cl[r] == "" ? "missing" : cl[r]) "); "
         } else if (c == 4) {
@@ -311,7 +318,7 @@ while [ "$i" -lt "$samples" ]; do
   for f in $(printf '%s' "$TRIP_FLAGS" | tr ',' ' '); do
     printf '%s' "$args" | grep -qF -- "$f" && fl="${fl:+$fl,}$f"
   done
-  note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} br=$(cat "$out/br.first" 2>/dev/null) measured=$([ -n "${D2BOT_RUN:-}" && echo 1 || echo 0) flags=${fl:-} torso=${tov:-}"
+  note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} br=$(cat "$out/br.first" 2>/dev/null) measured=$([ -n "${D2BOT_RUN:-}" ] && echo 1 || echo 0) flags=${fl:-} torso=${tov:-}"
   tw=$(tripeval "$out")
   case $tw in OK|NA) ;; *)
     note "TRIPWIRE: $(printf '%s' "$tw" | tr '\n' ' ')"; echo "macsoak: TRIPWIRE, aborting the soak: $tw" >&2

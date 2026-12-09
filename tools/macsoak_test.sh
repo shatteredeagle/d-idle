@@ -78,6 +78,14 @@ h8() { h4 "$1" 11 4; rec "$1" 28850 "$2" 4 5000 default 70 rogue 30 0 $FL 8000; 
 h8 h8ok 15;      want_pass h8ok
 h8 h8stall 13;   want_fail h8stall "clvl 13 < 14"
 
+# TRIP_SHIPPED=1 (shipped config, no player): no gear, no merc, no Blood Raven, no post-cap floors; m10 and the h1 level stay
+sw() { r=$(TRIP_SHIPPED=1 v "$1"); [ "$r" = "$2" ] || fail "shipped $1: want $2, got $r"; }
+swf() { r=$(TRIP_SHIPPED=1 v "$1"); case $r in "FAIL("*"$2"*) ;; *) fail "shipped $1: want FAIL containing '$2', got $r" ;; esac; }
+sw h1gear PASS; sw h1nogear PASS; sw h6no PASS; sw h4lvl PASS; sw h4never PASS; sw h8stall PASS; sw mrmiss PASS; sw tor0 PASS
+swf h1lvl "clvl 3 < 4"; swf m10noplan "plan source none"; swf m10kills "kills 5 < 30"; swf m10flag "engine flag"; swf m10noalloc "no point spent"
+# and without it the same folders still fail
+want_fail h1gear "no gear equipped"; want_fail h6no "Blood Raven not dead"; want_fail tor0 "no body armor"
+
 # the verdict never prints UNKNOWN for a tripwire on an empty log, and a missing folder is an error
 mkdir "$tmp/empty"; : > "$tmp/empty/samples.log"
 r=$(v empty); case $r in FAIL*) ;; *) fail "empty samples.log: want FAIL, got $r" ;; esac
