@@ -666,7 +666,7 @@
       "killed(summoner)|quest_state(summoner,cleared)"
      ],
      "post": [
-      "quest_state(summoner,done)"
+      "quest_bits(arcane_sanctuary,0x0001)|quest_state(arcane_sanctuary,done)"
      ],
      "discover": "preset_always",
      "budget_s": 300,
@@ -680,6 +680,35 @@
       ],
       "wait_polls": 4,
       "wait_ms": 1000,
+      "backoff_ms": 500,
+      "backoff_cap_ms": 4000
+     }
+    },
+    {
+     "id": "thanks_atma",
+     "act": "talk",
+     "target": {
+      "kind": "npc",
+      "name": "atma",
+      "class": 176
+     },
+     "chunk": "kill_summoner",
+     "board": [],
+     "pre": [
+      "quest_bits(summoner,0x0002)|quest_state(summoner,cleared)"
+     ],
+     "post": [
+      "quest_bits(summoner,0x0001)|quest_state(summoner,done)"
+     ],
+     "discover": "preset_always",
+     "budget_s": 120,
+     "on_fail": "retry",
+     "tries": 2,
+     "exec": {
+      "verb": "talk",
+      "pick": "thanks",
+      "wait_polls": 4,
+      "wait_ms": 500,
       "backoff_ms": 500,
       "backoff_cap_ms": 4000
      }
