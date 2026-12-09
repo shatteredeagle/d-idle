@@ -2,6 +2,8 @@
 
 > status: interim snapshot, n is below 4 for most treatment arms; read-only analysis. Design: `docs/research/phase2-next-arms-2026-12-08.md`, `docs/research/gates-synthesis-2026-12-08.md`. No default is recommended for a flip here.
 
+> engine note (card forkflip, 2026-12-09 16:45 EST): every run in this document ran on lab engine `d7e6d7769` (`d2d.rebase-20261130-d7e6d776-linuxbuild`). The lab default `d2d.current` now points at the `didle/rebase-20261208` line (`e1c33aac0`); runs after the flip are a different engine (monster think fixes, the ladder unique pick in single player, ground item timers) and are compared only through the control seeds in `docs/probes/fork-flip-2026-12-09.md`. No number below is changed.
+
 Tags: V = read from a run output (job id or run dir), U = unverified or derived by me. Times are EST. vmin = virtual minutes at run end (`boss_killed + 90 s`). Source of every run row: `python3 ~/.cache/earnedrun/compare.py --refresh` (V), checked against each run's `results.json`.
 
 ## 1. Correction first: two "not killed" rows are classifier artifacts
