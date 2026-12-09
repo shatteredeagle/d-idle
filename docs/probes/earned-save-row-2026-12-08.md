@@ -28,3 +28,18 @@ The save was written by the lab d2d with pin `d2d.lab` (V manifest). Whether the
 
 ## Proposed test-characters.md row
 Added to `docs/probes/test-characters.md` (below).
+
+## Paladin section (card palearned, 2026-12-08)
+Tags: V verified today (how named), U unverified. Offline only; no game ran.
+
+- Promoted the Paladin earned run 2628 `before_andariel` snapshot (V `d2splits promote`: "Paladin, clvl 18, EARNED, writes after start 0", exit 0; run level.fresh-andariel-b, job 20261208-181908-197616-0ceb94, copied off the M4 read-only) as corpus key `pal-earned-before-andariel-2628`, hero `Pglevelfrep2628`, set sha256 prefix `f4f302e1b59f`. Row added to `docs/probes/test-characters.md`.
+- Row `arena.andariel.paladin.from-earned-save` in `tools/provingground/scenarios/earnedsave.json`: same shape as the Sorceress row, build `sololeveling_paladin_start`, `pre {hero_profile banked, from_save}`, no setup verb, `expect_label` Earned (V `d2scenario validate`: "best Earned, expect Earned"). Seeds 3610 to 3617 free (V grep of data and tools) and registered in `data/seeds/heldout.d/earned18.json`; tiers.json row (T4) and `setup-banked.tsv` regenerated (V `d2scenario setup-golden -write`). V `labrun <worker host> -- nice -n 19 go test -count=1 ./cmd/d2scenario ./internal/scenario` ok.
+- Not an official row. Two-class test coverage: the existing scenario tests iterate every row, so both classes are covered.
+
+### Run command (coordinator, worker host; not run here)
+```
+PG_HERO_CORPUS=<lab dir>/hero-corpus PG_DIR=<lab dir>/earnedsave PG_D2D_BIN=<lab d2d binary> PG_DATA=<lab dir>/data D2D_AGENT=earnedsave \
+  tools/agentrun.sh earnedsave -- nice -n 10 tools/provingground/run.sh -id arena.andariel.paladin.from-earned-save -class Paladin -seed 3610 -parallel 1 -out <lab dir>/earnedsave/out-pal1
+```
+### Portability check (U until run)
+Same as above: run the Paladin row on unregistered seed 13, stop after the first prep line, read the slot log for `hero level 18` and Act 1 town. Label reads Unverified; fine for a load check. Do not spend 3610 to 3617.
