@@ -1010,8 +1010,9 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 	r.setQuestCrowd(word != questboard.ReadyTooHard)
 	res, ok := r.boardSlice(ctx, snap, c, boardPlan{q: q, c: ch}, "Quest: "+q.Title)
 	out := questboard.StepResult{Outcome: questboard.StepRan}
-	idle := false // nothing ran this tick: the loop must still spend time (below)
-	held := false // a hold: the hero trains instead (below)
+	idle := false    // nothing ran this tick: the loop must still spend time (below)
+	held := false    // a hold: the hero trains instead (below)
+	restock := false // the hold is a potion shortage: a town trip fixes it
 	switch {
 	case r.deadNow() || res.Outcome == task.OutDeath:
 		out = questboard.StepResult{Outcome: questboard.StepDied, Why: nonEmptyStr(whyOf(res), "died on the way")}
@@ -1026,6 +1027,13 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: res.Code, Why: nonEmptyStr(whyOf(res), "the step was refused")}
 		held = true
 		r.boardNote("hold "+questboard.ChunkKey(d.Quest, d.Chunk)+" "+res.Code, "quest board: hold "+res.Code+": "+out.Why)
+	case (res.Outcome == task.OutRetry || res.Outcome == task.OutBlocked) && res.Code == "" && boardTransient(res):
+		// The guard of a walk hop refused for a kit, gold, level or ban reason: a hold, not one of the three tries.
+		code, words, _ := transientRefusal(whyOf(res))
+		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: code, Why: words}
+		held = true
+		restock = code == "needs_potions"
+		r.boardNote("hold "+questboard.ChunkKey(d.Quest, d.Chunk)+" "+code, "quest board: hold "+code+": "+words)
 	case res.Outcome == task.OutRetry && res.Kind == task.KindExploring:
 		// still walking toward an object that is not built yet: progress, so the failure counter stays at zero
 		r.boardNote("explore "+questboard.ChunkKey(d.Quest, d.Chunk), "quest board: "+whyOf(res))
@@ -1076,6 +1084,9 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 	rt.exec.Report(d, out)
 	r.boardFailSpend(ctx, failed, idle)
 	if held {
+		if restock && r.boardRestock(ctx, snap, c, out.Why) {
+			return true
+		}
 		return r.boardTrain(ctx, snap, c)
 	}
 	if idle {
@@ -1491,4 +1502,32 @@ func botReleaseID() string {
 		return v
 	}
 	return buildinfo.Current()
+}
+
+// boardTransient is true when the failed step's error is a refusal the board should hold on.
+func boardTransient(res task.Result) bool {
+	if res.Err == nil {
+		return false
+	}
+	_, _, ok := transientRefusal(res.Err.Error())
+	return ok
+}
+
+// boardRestock sends the hero to town for the potions a held guard asks for. The plan carries the route kit
+// (withRouteKit), so the shop buys to the guard's floor whatever combat.townPotionMin says (that knob only starts a trip when hurt).
+// It honours the quarter cooldown of an emergency trip, so a shop that cannot sell does not repeat every tick; false: no trip started.
+func (r *Runner) boardRestock(ctx context.Context, snap *d2.Snapshot, c control, why string) bool {
+	l := &r.loop
+	if l.trip != nil || snap.Player == nil {
+		return false
+	}
+	now := r.e.Clock.Now()
+	if now.Sub(r.getLastTrip()) < sec(r.cfg.ResupplyCooldownSec)/4 {
+		return false
+	}
+	plan := r.withRouteKit(ChorePlan{Reason: "quest guard: " + why, Heal: true, Potions: true, GoldFloor: r.e.Tune.Bot.GoldFloor})
+	l.trip = &trip{plan: plan, returnTo: fieldArea(snap.Player), emergency: true}
+	r.setLastTrip(now)
+	r.e.Log.Info("town trip", "reason", plan.Reason, "emergency", true)
+	return r.advanceTrip(ctx, snap, c)
 }
