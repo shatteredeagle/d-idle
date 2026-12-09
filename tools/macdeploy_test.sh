@@ -32,4 +32,43 @@ mk spent chosen 0 0;        [ "$(v7 spent)" = PASS ]    || fail "points spent no
 mk banked default 4 4;      [ "$(v7 banked)" = FAIL ]   || fail "points banked not FAIL"
 mk noplan none 0 0;         [ "$(v7 noplan)" = FAIL ]   || fail "plan none not FAIL"
 mk missing unavailable;     [ "$(v7 missing)" = UNKNOWN ] || fail "missing data not UNKNOWN"
+# plan sampler token source: fake bundle + fake API that demands the bearer token (card soaktoken)
+if command -v python3 >/dev/null && command -v curl >/dev/null; then
+  SECRET=fakeval-9f3a
+  cat > "$tmp/api.py" <<PY
+import http.server, sys
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(s):
+        ok = s.headers.get("Authorization") == "Bearer " + "$SECRET"
+        s.send_response(200 if ok else 401); s.end_headers()
+        if ok: s.wfile.write(b'{"state":{"build":"fake","locked":true,"source":"chosen"},"unspent":{"stat":0,"skill":0}}')
+    def log_message(*a): pass
+srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+open(sys.argv[1], "w").write(str(srv.server_address[1]))
+srv.serve_forever()
+PY
+  python3 -I "$tmp/api.py" "$tmp/port" & apid=$!
+  trap 'kill $apid 2>/dev/null; rm -rf "$tmp"' EXIT
+  n=0; while [ ! -s "$tmp/port" ] && [ $n -lt 50 ]; do sleep 0.1; n=$((n + 1)); done
+  port=$(cat "$tmp/port")
+  mkb() { # NAME TOKENMODE(file|none): fake bundle whose status link has no ?t=
+    mkdir -p "$tmp/$1/data"
+    printf '#!/bin/sh\ncase $1 in status) echo "{\\"running\\": true, \\"dashboard\\": \\"http://127.0.0.1:%s\\", \\"ports\\": {\\"Watch\\": %s}}";; esac\nexit 0\n' "$port" "$port" > "$tmp/$1/didle"
+    chmod +x "$tmp/$1/didle"
+    [ "$2" != file ] || printf '%s\n' "$SECRET" > "$tmp/$1/data/watch.token"
+  }
+  for m in file none; do
+    mkb "b-$m" "$m"
+    "$here/macsoak.sh" --bundle "$tmp/b-$m" --game /g --name S --class Sorceress --samples 1 --interval 0 --settle 0 --out "$tmp/o-$m" > "$tmp/stdout-$m" 2>&1 || true
+  done
+  grep -q ' plan name=fake source=chosen' "$tmp/o-file/samples.log" || fail "token file: plan line not read from the API"
+  grep -q ' plan unavailable' "$tmp/o-none/samples.log" || fail "no token: plan not unavailable"
+  [ "$("$here/macsoak.sh" --verdict-only "$tmp/o-none" | sed -n 's/.*7-points-spent=\([A-Z]*\).*/\1/p')" = UNKNOWN ] || fail "no token: verdict not UNKNOWN"
+  for m in file none; do
+    if grep -rq "$SECRET" "$tmp/o-$m" "$tmp/stdout-$m"; then fail "token leaked ($m)"; fi
+  done
+  kill $apid 2>/dev/null || true
+else
+  echo "macdeploy_test: python3 or curl missing, token cases skipped"
+fi
 echo "macdeploy_test: ok"
