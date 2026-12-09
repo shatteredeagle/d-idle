@@ -206,6 +206,7 @@
 | fidelity-apply | proposed | - | `docs/research/act1-monster-fidelity-2026-12-04.md` | - |
 | appprog | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/env/tuning_quests.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/desk.go`<br>`internal/questboard/auto_test.go`<br>`internal/bot/questauto.go`<br>`docs/knobs.md`<br>`data/darklaunch/`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | phase2int | proposed | - | `docs/research/phase2-interim-results-2026-12-09.md` | - |
+| decomparms | proposed | - | `internal/combat/affix.go`<br>`internal/combat/danger.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerhit.go`<br>`internal/combat/dangerhit.json`<br>`internal/combat/dangerhit_test.go`<br>`internal/combat/hard.go`<br>`internal/env/tuning_combat.go`<br>`tools/provingground/scenarios`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/decomparms.json`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/research/decomp-arms-2026-12-09.md` | - |
 | questnext | proposed | - | `internal/questboard/nextunlock.go`<br>`internal/questboard/nextunlock_test.go`<br>`internal/questboard/desk.go`<br>`internal/watch/web/panels/quest-board`<br>`internal/watch/questnext_test.go`<br>`internal/watch/questsapi_test.go`<br>`internal/watch/testdata/quests`<br>`internal/watch/testdata/questui` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -294,6 +295,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7e92d8985 12-09 11:17 `Merge agent/decomparms: Merge branch 'main' into decomparms` (decomparms)
+- 20fe53afd 12-09 11:15 `Merge branch 'main' into decomparms` (-)
 - b79aa4621 12-09 11:09 `Merge agent/questnext: questnext: wireframe n/a (copy only)` (questnext)
 - 6586fb7a0 12-09 09:26 `Merge agent/phase2-interim: Merge branch 'main' into phase2int` (phase2-interim)
 - f103ec584 12-09 09:25 `Merge agent/fidelity-edits: Merge branch 'main' into fidelity-apply` (fidelity-edits)
@@ -302,6 +305,4 @@
 - e92afab29 12-09 09:12 `Merge agent/appprog: appprog: d.idle app preset turns on gear, points, gear score and quest auto-start` (appprog)
 - 66e328519 12-09 03:13 `Merge agent/soak016: soak016: Linux 0.1.6 soak verdict and clvl 13 plateau analysis` (soak016)
 - 51eec9d31 12-09 01:25 `Merge agent/timingfix: Merge branch 'main' into timingfix` (timingfix)
-- fef2f3b7a 12-09 01:22 `Merge branch 'main' into timingfix` (-)
-- 719432fb0 12-09 01:16 `Merge agent/bfdata: Merge branch 'main' into bfdata` (bfdata)
 <!-- statusgen:end -->
