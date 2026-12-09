@@ -1,0 +1,10 @@
+{
+ "andy11_arm": {
+  "key": "andy11",
+  "decided": "2026-12-09 (coordinator brief, card andy11arm; user decision: build an arm at 11)",
+  "registered_before_any_run": true,
+  "claim": "Paired treatment: fresh earned Paladin (level.fresh-andariel-b-andy11) and fresh Sorceress (level.fresh-andariel-sorc-b-andy11) to a killed Andariel with the act gate level at 11 (quests.andarielGateLevel 11) against the control rows level.fresh-andariel-b and level.fresh-andariel-sorc-b (gate 18); fresh seeds, zero setup writes",
+  "seeds": {"paladin-b-andy11": [3900, 3901, 3902, 3903], "sorc-b-andy11": [3904, 3905, 3906, 3907]},
+  "judge": "runner boss_killed, deaths, chickens and game minutes to the kill in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}

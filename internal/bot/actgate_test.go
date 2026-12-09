@@ -3,6 +3,7 @@ package bot
 import (
 	"bytes"
 	"log/slog"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -159,6 +160,42 @@ func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 					}
 				})
 			}
+		}
+	}
+}
+
+// The knob quests.andarielGateLevel lowers only the level item of the Andariel gate: a clvl 11 hero is short of the data row
+// (18) by default and meets it at knob 11, for a melee and a caster class; the default path (knob 0) is the row.
+func TestActGateAndarielLevelKnob(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, knob := range []int{0, 11} {
+			t.Run(class.String()+"/"+strconv.Itoa(knob), func(t *testing.T) {
+				g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.AndarielGateLevel = knob })
+				g.w.set(func(w *world) { w.level, w.maxL, w.life = 11, 1400, 1400 })
+				g.w.belt(101, 102, 103, 104, 105, 106, 107, 108)
+				g.r.SetQuestMargin(func(s *d2.Snapshot, boss, diff string, potions int) (questboard.Hero, *questboard.Encounter, bool) {
+					h := questboard.Hero{Class: class.String(), Level: s.Player.Level, MercHired: true, MercAlive: true, Potions: 8}
+					if boss == "" {
+						return h, nil, true
+					}
+					return h, &questboard.Encounter{Name: boss, Kind: "boss", Best: 3, Low: 2, Known: true}, true
+				})
+				g.run()
+				defer g.finish()
+				g.waitFor("snapshot", func() bool { return g.r.QuestClass() != "" })
+				q, c := sistersAndariel(t, g.r)
+				rd, ok := g.r.QuestReadiness(q, c)
+				if !ok {
+					t.Fatal("no readiness")
+				}
+				levelShort := false
+				for _, r := range rd.Reasons {
+					levelShort = levelShort || r.Code == "gate_level"
+				}
+				if want := knob == 0; levelShort != want {
+					t.Fatalf("knob %d: gate_level short = %v, want %v: %+v", knob, levelShort, want, rd.Reasons)
+				}
+			})
 		}
 	}
 }

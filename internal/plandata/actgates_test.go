@@ -133,3 +133,18 @@ func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 		t.Errorf("melee archetype (barbarian) %+v", bar)
 	}
 }
+
+func TestActGateWithLevel(t *testing.T) {
+	for _, class := range []string{"paladin", "sorceress"} {
+		g, err := ActGateFor(GateAndariel, "normal", "caster", class)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := g.WithLevel(0); got != g {
+			t.Fatalf("%s: WithLevel(0) changed the row: %+v", class, got)
+		}
+		if got := g.WithLevel(11); got.Level != 11 || got.LevelMerc != 11 || got.Potions != g.Potions || got.Torso != g.Torso {
+			t.Fatalf("%s: WithLevel(11) = %+v", class, got)
+		}
+	}
+}
