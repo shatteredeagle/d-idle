@@ -40,6 +40,9 @@ TRIP_H1_S=${TRIP_H1_S:-3600} TRIP_H1_CLVL=${TRIP_H1_CLVL:-4} TRIP_H1_DEF=${TRIP_
 TRIP_MERC_GRACE_S=${TRIP_MERC_GRACE_S:-1800} TRIP_BR_S=${TRIP_BR_S:-21600}
 TRIP_H4_S=${TRIP_H4_S:-14400} TRIP_H4_CLVL=${TRIP_H4_CLVL:-10} TRIP_H4_AREA=${TRIP_H4_AREA:-3}
 TRIP_H8_S=${TRIP_H8_S:-28800} TRIP_H8_CLVL=${TRIP_H8_CLVL:-14}
+# Body armor (card strfloor): the soak Sorceress sat at Str 10 and never wore armor (docs/probes/soak-no-body-armor-2026-12-09.md).
+# From the first sample at clvl >= TRIP_TORSO_CLVL the `worn at zone entry` line must carry slot 3 (torso, V: slot numbers of that line).
+TRIP_TORSO_CLVL=${TRIP_TORSO_CLVL:-8}
 # The engine flags the app passes (cmd/didlebundle/plan.go D2DArgs), each one enabling a capability the app preset needs:
 # --vault-pay = vault.paygold, --read-combat = read.combat-events, --item-verbs = the item verbs (item.equip, item.move ...).
 # One table here until effcfg's list lands (S: a flag implies its cap in the fork build; the engine's own `caps` is not logged).
@@ -111,16 +114,16 @@ tripeval() {
   [ -f "$L" ] || { echo "all: samples.log missing"; return; }
   h1=$TRIP_H1_CLVL; h4=$TRIP_H4_CLVL; h8=$TRIP_H8_CLVL
   tout=$(awk -v m10s="$TRIP_M10_S" -v m10k="$TRIP_M10_KILLS" -v h1s="$TRIP_H1_S" -v h1c="$h1" -v h1d="$TRIP_H1_DEF" -v mgs="$TRIP_MERC_GRACE_S" -v brs="$TRIP_BR_S" \
-      -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" '
+      -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" -v tqc="$TRIP_TORSO_CLVL" '
     function kv(line, key,   i, n, a, f) { n = split(line, f, " "); for (i = 1; i <= n; i++) { split(f[i], a, "="); if (a[1] == key && index(f[i], "=")) return substr(f[i], length(key) + 2) } return "" }
-    function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; open=0 }
-    function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl=""; cbr="" }
+    function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; to[n]=cto; open=0 }
+    function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl=""; cbr=""; cto="" }
     function num(x) { return x ~ /^[0-9]+$/ }
     / start ts=/ { t0 = kv($0, "ts") + 0 }
     / sample [0-9]+ of / { commit(); reset() }
     / progress ts=/ && open { cts = kv($0, "ts"); ccl = kv($0, "clvl"); car = kv($0, "area"); cki = kv($0, "kills") }
     / plan name=/ && open { cps = kv($0, "source") }
-    / trip ts=/ && open { caa = kv($0, "autoalloc"); cmc = kv($0, "merc"); cdf = kv($0, "def"); cms = kv($0, "measured"); cfl = kv($0, "flags"); cbr = kv($0, "br") }
+    / trip ts=/ && open { caa = kv($0, "autoalloc"); cmc = kv($0, "merc"); cdf = kv($0, "def"); cms = kv($0, "measured"); cfl = kv($0, "flags"); cbr = kv($0, "br"); cto = kv($0, "torso") }
     END {
       commit()
       if (n == 0) { print "all: no sample"; exit }
@@ -133,6 +136,10 @@ tripeval() {
       # the kill sets br, and a merc still none/missing mgs seconds later is the miss. Checked on every sample.
       for (i = 1; i <= n; i++) if (num(br[i]) && num(ts[i]) && ts[i] - br[i] >= mgs && (mc[i] == "" || mc[i] == "none" || mc[i] == "?")) {
         printf "merc: no merc hired %ds after Blood Raven died (merc %s)\n", ts[i] - br[i], (mc[i] == "" ? "missing" : mc[i]); reached = 1; break }
+      # body armor: the first sample at clvl >= tqc must show slot 3 worn (missing worn line fails closed)
+      for (i = 1; i <= n; i++) if (num(cl[i]) && cl[i] + 0 >= tqc + 0) {
+        if (to[i] != "1") { printf "gear: no body armor worn at clvl %s (torso %s; the hero needs Str for armor)\n", cl[i], (to[i] == "" ? "missing" : to[i]); reached = 1 }
+        break }
       # first record at or after each checkpoint
       cps_[1] = m10s; cps_[2] = h1s; cps_[3] = brs; cps_[4] = h4s; cps_[5] = h8s
       name[1] = "m10"; name[2] = "h1"; name[3] = "h6"; name[4] = "h4"; name[5] = "h8"
@@ -287,7 +294,7 @@ while [ "$i" -lt "$samples" ]; do
   note "plan $(planline "$st") ts=$(date +%s)"
   note "d2d pids=$(printf '%s\n' "$psout" | grep -c '/d2d$' || true) relaunch total=$rel"
   # tripwire inputs; an empty value stays empty so the checkpoint fails closed
-  aa=""; mcv=""; dfv=""; brv=""
+  aa=""; mcv=""; dfv=""; brv=""; tov=""
   if [ -n "$ld" ]; then
     # brdone: Blood Raven is dead once the bot logs the kill (`blood raven: attempt N/M end(killed)`) or starts the claim
     # (`merc: claiming the free rogue`, which needs the quest objective met); the first sighting is stored, sampling-granular.
@@ -297,12 +304,14 @@ while [ "$i" -lt "$samples" ]; do
     aa=$(cat "$ld"/bot.log* "$ld"/d2bot.log* 2>/dev/null | grep -c 'auto-alloc: clvl' || true)
     ze=$(ls -t "$ld"/bot.log* 2>/dev/null | while read -r f; do grep '"msg":"zone entry"' "$f" | tail -n 1; done | head -n 1)
     mcv=$(printf '%s' "$ze" | jv merc); dfv=$(printf '%s' "$ze" | jv def)
+    wz=$(ls -t "$ld"/bot.log* 2>/dev/null | while read -r f; do grep '"msg":"worn at zone entry"' "$f" | tail -n 1; done | head -n 1)
+    [ -z "$wz" ] || { if printf '%s' "$wz" | jv worn | grep -qE '(^| )3:'; then tov=1; else tov=0; fi; }
   fi
   fl=""; args=$(ps -axo args= 2>/dev/null | grep -F d2d | grep -v grep) || true
   for f in $(printf '%s' "$TRIP_FLAGS" | tr ',' ' '); do
     printf '%s' "$args" | grep -qF -- "$f" && fl="${fl:+$fl,}$f"
   done
-  note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} br=$(cat "$out/br.first" 2>/dev/null) measured=$([ -n "${D2BOT_RUN:-}" && echo 1 || echo 0) flags=${fl:-}"
+  note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} br=$(cat "$out/br.first" 2>/dev/null) measured=$([ -n "${D2BOT_RUN:-}" && echo 1 || echo 0) flags=${fl:-} torso=${tov:-}"
   tw=$(tripeval "$out")
   case $tw in OK|NA) ;; *)
     note "TRIPWIRE: $(printf '%s' "$tw" | tr '\n' ' ')"; echo "macsoak: TRIPWIRE, aborting the soak: $tw" >&2

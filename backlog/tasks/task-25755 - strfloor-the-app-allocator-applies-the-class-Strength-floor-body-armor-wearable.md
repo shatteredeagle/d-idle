@@ -1,0 +1,41 @@
+---
+id: TASK-25755
+title: 'strfloor: the app allocator applies the class Strength floor (body armor wearable)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-09T20:34:00Z'
+labels:
+  - bot
+  - bug
+dependencies: []
+priority: medium
+ordinal: 25627000
+card: "strfloor"
+no_milestone: "bug fix from the 2026-12-09 soak"
+branch: agent/strfloor
+lane: next
+verified: U
+owns:
+  - "cmd/d2bot/autoallocwire.go"
+  - "cmd/d2bot/autoallocwire_test.go"
+  - "internal/leveler/leveler.go"
+  - "tools/macsoak.sh"
+  - "tools/macsoak_test.sh"
+exclusive: []
+contracts: []
+result: "Fixed offline, NOT verified live. allocWire.next now sets Have.Floor from leveler.ClassFloor (Sorceress Str 12): 2 table stat points shift behind the floor points; Necromancer unchanged. Tripwire gear: torso worn by clvl 8 added to macsoak. No release/features.json row: that file asserts knobs/flags only. gate_torso untouched. Live recheck: new 8 h soak, hour-1 Str 12 by clvl 4, body armor by clvl 8, gear shop spent > 0."
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Root cause: the Points desk allocator (allocWire.next) built its planner input without Have.Floor, so the class Str floor only the leveler path applied never reached the app hero (pointsDecisions 1). Fix: pass leveler.ClassFloor. Done when the tests pass.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 Sorceress at the app preset has Str 12 after the first 2 stat points (test, 2 classes, clvl 2-6)
+- [x] #2 macsoak tripwire: slot 3 worn by clvl 8, fail closed
+- [ ] #3 live recheck: 8 h soak, hour-1 Str 12 by clvl 4, body armor by clvl 8, gear shop spent > 0 (not run)
+<!-- AC:END -->

@@ -16,7 +16,7 @@ rec() {
   { echo "2026-12-09 11:00:00 sample $sn of 99"
     if [ -n "$3" ]; then echo "2026-12-09 11:00:00 progress ts=$ts clvl=$3 area=$4 kills=$5 deaths=0 xp=1"; else echo "2026-12-09 11:00:00 progress ts=$ts unavailable"; fi
     if [ -n "$6" ]; then echo "2026-12-09 11:00:00 plan name=x source=$6 stat=0 skill=0 ts=$ts"; else echo "2026-12-09 11:00:00 plan unavailable ts=$ts"; fi
-    echo "2026-12-09 11:00:00 trip ts=$ts autoalloc=$7 merc=$8 def=$9 br=${12:+$((1000 + ${12}))} measured=${10} flags=${11}"; } >> "$d/samples.log"
+    echo "2026-12-09 11:00:00 trip ts=$ts autoalloc=$7 merc=$8 def=$9 br=${12:+$((1000 + ${12}))} measured=${10} flags=${11} torso=${13-1}"; } >> "$d/samples.log"
 }
 v() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 8-tripwires=\(.*\) (deaths.*/\1/p'; }
 want_pass() { r=$(v "$1"); [ "$r" = PASS ] || fail "$1: want PASS, got $r"; }
@@ -58,6 +58,12 @@ mk mrok;  rec mrok 650 3 2 80 default 3 none 6 0 $FL; rec mrok 9900 9 3 1700 def
 mk mrmiss; rec mrmiss 650 3 2 80 default 3 none 6 0 $FL; rec mrmiss 9900 9 3 1700 default 22 "" 30 0 $FL 8000; want_fail mrmiss "merc missing"
 mk h6no;  rec h6no 650 3 2 80 default 3 none 6 0 $FL; rec h6no 21650 12 4 9000 default 60 none 30 0 $FL; want_fail h6no "Blood Raven not dead after 21600s"
 mk h6ok;  rec h6ok 650 3 2 80 default 3 none 6 0 $FL; rec h6ok 21650 12 4 9000 default 60 rogue 30 0 $FL 15000; want_pass h6ok
+
+# body armor: slot 3 must be worn at the first sample with clvl >= 8; arg 13 is torso (0 = not worn, "" = unknown)
+mk tor0; rec tor0 650 3 2 80 default 3 none 6 0 $FL; rec tor0 7250 8 3 1500 default 20 none 30 0 $FL "" 0; want_fail tor0 "no body armor worn at clvl 8"
+mk tor1; rec tor1 650 3 2 80 default 3 none 6 0 $FL; rec tor1 7250 8 3 1500 default 20 none 30 0 $FL "" 1; want_pass tor1
+mk torx; rec torx 650 3 2 80 default 3 none 6 0 $FL; rec torx 7250 8 3 1500 default 20 none 30 0 $FL "" "";  want_fail torx "torso missing"
+mk torlow; rec torlow 650 3 2 80 default 3 none 6 0 $FL; rec torlow 3650 5 2 900 default 9 none 20 0 $FL "" 0; want_pass torlow
 
 # hour 4: clvl and the areas reached so far
 h4() { h2 "$1" rogue; rec "$1" 14450 "$2" "$3" 3000 default 40 rogue 30 0 $FL 8000; }
