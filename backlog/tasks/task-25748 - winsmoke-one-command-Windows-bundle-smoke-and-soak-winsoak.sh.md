@@ -16,6 +16,9 @@ card: "winsmoke"
 branch: agent/winsmoke
 lane: next
 verified: U
+partial: true
+partial_reason: "live smoke needs the PC reachable over ssh"
+result: "Script, Windows-side sampler, offline fake-ssh test and docs done (V offline). NOT run live: the PC answered ping but not ssh on 2026-12-09, so the 30-minute smoke is U; box 3 stays open."
 owns:
   - "tools/winsoak.sh"
   - "tools/winsoak-win.ps1"
@@ -34,7 +37,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tools/winsoak.sh smoke and soak, offline test with fake ssh
-- [ ] #2 docs/process/windows-soak.md
+- [x] #1 tools/winsoak.sh smoke and soak, offline test with fake ssh
+- [x] #2 docs/process/windows-soak.md
 - [ ] #3 30-minute smoke run live on the test PC (needs the PC reachable)
 <!-- AC:END -->
