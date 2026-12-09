@@ -527,6 +527,51 @@ func TestHoldConsoleOnFailedDoubleClick(t *testing.T) {
 	}
 }
 
+func TestBuildPlanEngineArgs(t *testing.T) {
+	c := 2
+	for _, rt := range []bool{true, false} {
+		in := testInput(false, &c)
+		in.Realtime = rt
+		p, err := BuildPlan(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		args := strings.Join(p.Bot.Args, " ")
+		for _, w := range []string{"--item-verbs", "--vault-verbs", "--vault-pay"} {
+			if !strings.Contains(args, w) {
+				t.Errorf("realtime %v: bot args lack %s: %s", rt, w, args)
+			}
+		}
+		for _, w := range []string{"--lab-verbs", "--no-save", "--respec-verb"} {
+			if strings.Contains(args, w) {
+				t.Errorf("realtime %v: bot args carry %s", rt, w)
+			}
+		}
+		if rt && strings.Contains(args, "--lockstep") {
+			t.Errorf("realtime plan has --lockstep")
+		}
+	}
+}
+
+func TestBuildPlanStripsMeasuredEnv(t *testing.T) {
+	c := 2
+	in := testInput(false, &c)
+	in.BaseEnv = []string{"PATH=/bin", "D2BOT_RUN=old", "D2D_MEASURED_RUN=x", "D2BOT_RUNNER=keep"}
+	if got := StaleMeasured(in.BaseEnv); len(got) != 2 {
+		t.Errorf("StaleMeasured = %v", got)
+	}
+	p, err := BuildPlan(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range [][]string{p.Bot.Env, p.Tap.Env} {
+		all := strings.Join(e, "\n")
+		if strings.Contains(all, "D2BOT_RUN=") || strings.Contains(all, "D2D_MEASURED_RUN") || !strings.Contains(all, "D2BOT_RUNNER=keep") {
+			t.Errorf("env %v", e)
+		}
+	}
+}
+
 // d.idle mode (user decision 2026-12-08): a bundle that carries the overlay hands it to d2bot, which forwards it to d2d
 // and turns the ladder runewords on from it; a bundle without one plays vanilla as before. The ladder runewords have
 // no switch of their own here (one route: the knob, cmd/d2bot TestDIdleTuningLadderRunewords).
