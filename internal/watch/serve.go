@@ -56,6 +56,7 @@ type ServeOptions struct {
 	Fun                  *Fun            // return screen, tally strip and Codex (funwire.go); nil: the plain live screen only
 	PalFeed              *PalFeed        // lossless picture feed (palfeed.go); nil: MJPEG only
 	Update               Updater         // self-update status, banner and answer routes (update.go); nil: no update UI
+	Automation           AutomationDesk  // earned automations of the options (automationapi.go); nil: no Automation section
 	Notices              func() []string // standing operator warnings shown as a banner (notices.go); nil: none
 	Profiler             *Profiler       // on-demand CPU profile routes on the answer listener (pprofapi.go); nil: off
 }
@@ -138,6 +139,12 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 		}
 		viewH = withUpdateBanner(m)
 	}
+	if o.Automation != nil {
+		ah := AutomationHandler(o.Automation)
+		for _, p := range AutomationRoutes {
+			m.Handle(p, ah)
+		}
+	}
 	if o.Notices != nil {
 		nh := NoticesHandler(o.Notices)
 		for _, p := range NoticeRoutes {
@@ -166,6 +173,15 @@ func (h *Hub) Serve(ctx context.Context, o ServeOptions) (Served, error) {
 			um.Handle(p, uah)
 		}
 		ansH = um
+	}
+	if o.Automation != nil {
+		am := http.NewServeMux()
+		am.Handle("/", ansH)
+		aah := AutomationAnswerHandler(o.Automation, ansOpts)
+		for _, p := range AutomationPostRoutes {
+			am.Handle(p, aah)
+		}
+		ansH = am
 	}
 	if o.Profiler != nil {
 		pm := http.NewServeMux()

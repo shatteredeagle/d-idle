@@ -32,6 +32,11 @@ func TestSettingsSheetDOM(t *testing.T) {
 		}
 		os.WriteFile(filepath.Join(dir, f), b, 0o600)
 	}
+	if b, err := webFS.ReadFile("web/automation.json"); err == nil {
+		os.WriteFile(filepath.Join(dir, "automation.json"), b, 0o600)
+	} else {
+		t.Fatal(err)
+	}
 	out, err := exec.Command(node, filepath.Join(dir, "settings_test.cjs"), dir).CombinedOutput()
 	if err != nil {
 		t.Fatalf("node: %v\n%s", err, out)

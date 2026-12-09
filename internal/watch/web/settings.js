@@ -197,10 +197,51 @@
       }, () => {}); // no updater on this server: the section stays hidden
     }
 
-    const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts, upd], confirmText: 'Close', opener: env.opener, parent: env.parent });
+
+    // ---- Automation (ADR 0036 item 5): each earned automation is Locked (what to do, how far the account is) or Unlocked with a
+    // per-hero switch, default On. The section stays hidden when the server has none (a lab run). Strings: automation.json.
+    const aut = mk(doc, 'section', 'd-set-sec'); aut.dataset.section = 'automation'; aut.setAttribute('aria-labelledby', id + '-aut');
+    const aut_h = mk(doc, 'h3', 'd-set-h', 'Automation'); aut_h.id = id + '-aut';
+    const autHint = mk(doc, 'p', 'd-set-hint', '');
+    const autList = mk(doc, 'ul', 'd-set-list');
+    aut.append(aut_h, autHint, autList);
+    aut.hidden = true;
+    let S = null; // the string table
+    const fmt = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : m));
+    function paintAuto(v) {
+      autList.replaceChildren();
+      for (const a of v.automations || []) {
+        const li = mk(doc, 'li', 'd-set-auto'); li.dataset.key = 'automation-' + a.id; li.dataset.state = a.unlocked ? 'unlocked' : 'locked';
+        li.append(mk(doc, 'strong', '', a.title + ' (' + (a.unlocked ? S.unlocked : S.locked) + ')'), mk(doc, 'p', 'd-set-hint', a.text));
+        if (!a.unlocked) {
+          li.append(mk(doc, 'p', 'd-set-why', a.unlockText + '.'), mk(doc, 'p', 'd-set-hint', fmt(S.progress, { have: a.have, need: a.need })));
+        } else {
+          const c = mk(doc, 'input'); c.type = 'checkbox'; c.id = id + '-auto-' + a.id; c.dataset.key = 'automation-switch'; c.dataset.id = a.id; c.checked = !!a.on;
+          const l = mk(doc, 'label', 'd-set-check'); l.setAttribute('for', c.id);
+          l.append(c, mk(doc, 'span', '', fmt(S.switchLabel, { title: a.title })));
+          c.addEventListener('change', () => {
+            const want = c.checked;
+            c.disabled = true;
+            post('/api/automation/switch', { id: a.id, on: want }).then((r) => {
+              c.disabled = false;
+              if (r.ok) toast('good', fmt(want ? S.switchOn : S.switchOff, { title: a.title }));
+              else { c.checked = !want; toast('bad', S.switchFail); }
+            });
+          });
+          li.append(l, mk(doc, 'p', 'd-set-hint', a.scope === 'dev' ? S.scopeDev : a.scope === 'account' ? S.scopeAccount : S.scopeHero));
+        }
+        autList.append(li);
+      }
+    }
+    function loadAuto() {
+      return getJ('/watch/automation.json').then((tbl) => { if (!tbl || !tbl.heading) throw new Error('no strings'); S = tbl; aut_h.textContent = S.heading; autHint.textContent = S.hint; return getJ('/api/automation'); })
+        .then((v) => { if (!v || !(v.automations || []).length) return; paintAuto(v); aut.hidden = false; }, () => {}); // no gate on this server: the section stays hidden
+    }
+
+    const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts, upd, aut], confirmText: 'Close', opener: env.opener, parent: env.parent });
     h.sheet.className += ' d-set';
-    const ready = Promise.all([load(), loadUpd()]).then(() => {
-      const want = env.section === 'alerts' ? alerts : env.section === 'rules' ? rules : env.section === 'updates' ? upd : null;
+    const ready = Promise.all([load(), loadUpd(), loadAuto()]).then(() => {
+      const want = env.section === 'alerts' ? alerts : env.section === 'rules' ? rules : env.section === 'updates' ? upd : env.section === 'automation' ? aut : null;
       if (want && want.scrollIntoView) want.scrollIntoView({ block: 'start' });
     });
     return Object.assign(h, { ready, reload: load });
