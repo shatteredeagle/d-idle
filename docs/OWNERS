@@ -150,6 +150,7 @@ backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-
 backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not-built.md  credit-runner  planrespecgo
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaults-unchanged.md  credit-runner  knobh2
+cmd/d2bot  credit-runner  unlock
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
@@ -317,8 +318,11 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+data/unlocks/automations.json  credit-runner  unlock
+data/unlocks/unlocks.go  credit-runner  unlock
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036acc
+docs/automation-unlocks.md  credit-runner  unlock
 docs/away-drill.md  live-agent  awaydrill
 docs/backlog-howto.md  credit-runner  taskids
 docs/contracts/combat-loop.md  live-agent  engagefix
@@ -528,7 +532,9 @@ docs/tally-strip.md  credit-runner  marks
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/api/tuning.go  credit-runner  modewire
+internal/apppreset  credit-runner  unlock
 internal/apppreset/  credit-runner  effcfg
+internal/automation  credit-runner  unlock
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bfdata
 internal/boss/boss_test.go  credit-runner  bfdata
@@ -761,6 +767,7 @@ internal/didleupdate/autocheck.go  credit-runner  updui
 internal/didleupdate/autocheck_test.go  credit-runner  updui
 internal/didleupdate/base_override.go  credit-runner  updbase
 internal/didleupdate/base_override_test.go  credit-runner  updbase
+internal/effcfg  credit-runner  unlock
 internal/effcfg/  credit-runner  effcfg
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
@@ -935,6 +942,7 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town.go  credit-runner  packbuffer
 internal/town/town_test.go  live-agent  barbsmelevers
+internal/watch  credit-runner  unlock
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/currency.go  credit-runner  marks
 internal/watch/currency_test.go  credit-runner  marks
@@ -982,6 +990,7 @@ internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
 packaging/release.sh  credit-runner  clfix
 release/features.json  credit-runner  effcfg
+release/features.json  credit-runner  unlock
 release/fork-pins.json  credit-runner  engline1209
 release/release.json  credit-runner  rel016
 tools/agentreap.sh  live-agent  maclab
@@ -1061,6 +1070,7 @@ tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios  credit-runner  decomparms
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/apppreset.json  credit-runner  soaktrip
+tools/provingground/scenarios/apppreset.json  credit-runner  unlock
 tools/provingground/scenarios/earnedsave.json  credit-runner  palearned
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind

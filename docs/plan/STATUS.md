@@ -227,6 +227,7 @@
 | soakarmor | proposed | - | `docs/probes/soak-no-body-armor-2026-12-09.md` | - |
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | adr0036 | proposed | - | `docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/grills/0006-idle-vs-play-balance/outcome.md` | - |
+| unlock | proposed | - | `internal/automation`<br>`data/unlocks/automations.json`<br>`data/unlocks/unlocks.go`<br>`internal/apppreset`<br>`cmd/d2bot`<br>`internal/watch`<br>`internal/effcfg`<br>`release/features.json`<br>`tools/provingground/scenarios/apppreset.json`<br>`docs/automation-unlocks.md` | - |
 | classfloor | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/leveler`<br>`cmd/d2bot/autoallocwire.go` | - |
 | playcap | proposed | - | `internal/playcap`<br>`data/playcap`<br>`internal/watch/playcapapi.go`<br>`internal/watch/playcapapi_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/testdata/glancepanels`<br>`internal/bot/playcap.go`<br>`internal/bot/playcap_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/runner.go`<br>`cmd/d2bot/playcapwire.go`<br>`cmd/d2bot/playcapwire_test.go`<br>`cmd/d2bot/glancewire.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/ladder.go`<br>`docs/playcap.md` | - |
 | adr0036acc | proposed | - | `docs/grills/0006-idle-vs-play-balance/outcome.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md` | - |
@@ -318,6 +319,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 02a1962fb 12-09 16:23 `Merge agent/unlock: Merge branch 'main' into unlock` (unlock)
+- 860aa3d0c 12-09 16:21 `Merge branch 'main' into unlock` (-)
 - 44b2acbb5 12-09 16:10 `Merge agent/decomp54: Merge branch 'main' into decomp54` (decomp54)
 - 0d0ce2f90 12-09 16:10 `Merge agent/playcap: Merge branch 'main' into playcap` (playcap)
 - 42dc5714d 12-09 16:08 `Merge branch 'main' into decomp54` (-)
@@ -326,6 +329,4 @@
 - b1bbe728b 12-09 16:06 `Merge branch 'main' into adr0036acc` (-)
 - 4d638b75c 12-09 16:00 `Merge agent/classfloor: classfloor: fix card owns and result` (classfloor)
 - 077639e52 12-09 15:45 `Merge agent/adr0036: Merge branch 'main' into adr0036` (adr0036)
-- d28246cb3 12-09 15:44 `Merge branch 'main' into adr0036` (-)
-- 03ee86b62 12-09 15:38 `Merge agent/strfloor: Merge branch 'main' into strfloor` (strfloor)
 <!-- statusgen:end -->
