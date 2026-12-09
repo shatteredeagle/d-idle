@@ -20,12 +20,13 @@ owns:
   - "docs/research/vault-actions-audit-2026-12-09.md"
 exclusive: []
 contracts: []
+result: "docs/research/vault-actions-audit-2026-12-09.md: 25-action table, failure map, 10 ranked refinements in 4 fix cards, 9 quick wins, 5 owner questions; offline code read, not verified live."
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: owner asked for a refinement pass on the Vault page actions and flows. Done when: the audit doc ranks the refinements.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
