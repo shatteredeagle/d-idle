@@ -227,7 +227,6 @@
 | soakarmor | proposed | - | `docs/probes/soak-no-body-armor-2026-12-09.md` | - |
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | adr0036 | proposed | - | `docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/grills/0006-idle-vs-play-balance/outcome.md` | - |
-| unlock | proposed | - | `internal/automation`<br>`data/unlocks/automations.json`<br>`data/unlocks/unlocks.go`<br>`internal/apppreset`<br>`cmd/d2bot`<br>`internal/watch`<br>`internal/effcfg`<br>`release/features.json`<br>`tools/provingground/scenarios/apppreset.json`<br>`docs/automation-unlocks.md` | - |
 | decomp55 | proposed | - | `docs/research/decomp55-active-rooms-first-think-2026-12-09.md`<br>`tools/emu/dp55_*`<br>`docs/research/data/decomp55-*` | - |
 | classfloor | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/leveler`<br>`cmd/d2bot/autoallocwire.go` | - |
 | adr0036acc | proposed | - | `docs/grills/0006-idle-vs-play-balance/outcome.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md` | - |

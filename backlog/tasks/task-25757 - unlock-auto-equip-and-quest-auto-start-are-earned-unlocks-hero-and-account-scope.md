@@ -1,10 +1,13 @@
 ---
 id: TASK-25757
-title: 'unlock: auto-equip and quest auto-start are earned unlocks (hero and account scope)'
-status: Proposed
+title: >-
+  unlock: auto-equip and quest auto-start are earned unlocks (hero and account
+  scope)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T20:47:00Z'
+updated_date: '2026-12-09T21:38:00Z'
 labels:
   - bot
   - feature
