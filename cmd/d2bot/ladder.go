@@ -652,6 +652,9 @@ var dIdleTuning = map[string]float64{
 	"loot.vaultEquip":       1,
 	"loot.vaultSellPrompt":  1,
 	"items.advisor":         1,
+	// The Plan page respec (user decision 2026-12-08): on with the free Akara token. The paid half stays closed with an
+	// honest reason until the pinned fork lists hero.respecgold in `caps` (goldRespecReady, switchwire.go).
+	"respec.planSwitch": 1,
 }
 
 // withPlayerTuning returns cfg with the player preset laid under its own tuning keys. A copy: cfg.Tuning is not changed.

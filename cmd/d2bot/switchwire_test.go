@@ -110,3 +110,11 @@ func (p *paidMirror) PayGold(ctx context.Context, amount int, order string) (d2d
 	}
 	return r, err
 }
+
+// The app preset turns the plan switch on (free token only; the gold half is gated by goldRespecReady).
+func TestDIdlePresetTurnsPlanSwitchOn(t *testing.T) {
+	cfg := withPlayerTuning(bot.Config{}, ladderOptions{on: true, overlayDir: "x"})
+	if cfg.Tuning["respec.planSwitch"] != 1 {
+		t.Fatalf("preset: %v", cfg.Tuning["respec.planSwitch"])
+	}
+}
