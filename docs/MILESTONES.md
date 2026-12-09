@@ -41,7 +41,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 571 | 143 | 9 | 2 | 285 | 0 | 132 | 25% | 2026-12-09 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 572 | 143 | 9 | 2 | 285 | 0 | 133 | 25% | 2026-12-09 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-5 Vault tabs | 34 | 31 | 0 | 0 | 1 | 0 | 2 | 91% | 2026-12-09 | 1 | TASK-1333 fam-vaulttabs, TASK-25714 vaultgold |
 | m-10 Backlog and merge tooling | 32 | 26 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-09 | 0 | TASK-25713 clfix |
 | m-15 Town and economy | 65 | 49 | 0 | 0 | 3 | 0 | 9 | 75% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

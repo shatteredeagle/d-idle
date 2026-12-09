@@ -205,6 +205,7 @@
 | soak016 | proposed | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md` | - |
 | fidelity-apply | proposed | - | `docs/research/act1-monster-fidelity-2026-12-04.md` | - |
 | appprog | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/env/tuning_quests.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/desk.go`<br>`internal/questboard/auto_test.go`<br>`internal/bot/questauto.go`<br>`docs/knobs.md`<br>`data/darklaunch/`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
+| phase2int | proposed | - | `docs/research/phase2-interim-results-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -292,7 +293,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6586fb7a0 12-09 09:26 `Merge agent/phase2-interim: Merge branch 'main' into phase2int` (phase2-interim)
 - f103ec584 12-09 09:25 `Merge agent/fidelity-edits: Merge branch 'main' into fidelity-apply` (fidelity-edits)
+- ac8802910 12-09 09:23 `Merge branch 'main' into phase2int` (-)
 - 9ec656767 12-09 09:23 `Merge branch 'main' into fidelity-apply` (-)
 - e92afab29 12-09 09:12 `Merge agent/appprog: appprog: d.idle app preset turns on gear, points, gear score and quest auto-start` (appprog)
 - 66e328519 12-09 03:13 `Merge agent/soak016: soak016: Linux 0.1.6 soak verdict and clvl 13 plateau analysis` (soak016)
@@ -300,6 +303,4 @@
 - fef2f3b7a 12-09 01:22 `Merge branch 'main' into timingfix` (-)
 - 719432fb0 12-09 01:16 `Merge agent/bfdata: Merge branch 'main' into bfdata` (bfdata)
 - eb5095b5c 12-09 01:16 `Merge agent/planswitchon: Merge branch 'main' into planswitchon` (planswitchon)
-- 3c02e1490 12-09 01:15 `Merge agent/decomp50: Merge branch 'main' into decomp50` (decomp50)
-- c9db9b3a2 12-09 01:09 `Merge branch 'main' into bfdata` (-)
 <!-- statusgen:end -->
