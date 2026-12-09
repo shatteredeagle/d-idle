@@ -187,6 +187,7 @@
 | decisions1208 | proposed | - | `docs/decisions.md` | - |
 | rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
 | clfix | proposed | - | `packaging/release.sh` | - |
+| act2val | proposed | - | `docs/research/act2-validation-plan-2026-12-09.md` | - |
 | decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -275,6 +276,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 61a324081 12-09 00:29 `Merge agent/act2val: act2val: card result` (act2val)
 - 8dff0c368 12-09 00:28 `Merge agent/decomp46: decomp46: leakcheck wording` (decomp46)
 - 0f95641b5 12-08 21:44 `Merge agent/rel016: Merge branch 'main' into rel016` (rel016)
 - 6f6113946 12-08 21:41 `Merge branch 'main' into rel016` (-)
@@ -284,5 +286,4 @@
 - a5651c638 12-08 21:22 `Merge branch 'main' into ladderrows` (-)
 - 9c9b746f6 12-08 21:11 `Merge agent/didle-app-on: Merge branch 'main' into didleon` (didle-app-on)
 - c6c58908d 12-08 21:09 `Merge branch 'main' into didleon` (-)
-- 4ca2eda3a 12-08 21:07 `Merge agent/readcombat: Merge branch 'main' into readcombat` (readcombat)
 <!-- statusgen:end -->
