@@ -8,6 +8,8 @@ replaced the whole preset/config knob map with the saved `<state>/tuning.json` a
 preset knob missing from the file (a file written by one dashboard edit, or by an older build before the knob
 existed) fell back to the code default. `effcfg` resolves without that file, so it could not see it.
 
+The per-character file (`characters/<name>/state/tuning.json`, parked and swapped in by charsel as `state/tuning.json`) goes through the same load (`TestTunerCharacterFileLayersOverPreset`). Both files on the Mac need the same check (use `--state` on each dir).
+
 Now: the preset and config file are the base; saved keys are applied on top (an explicit saved 0 wins); only keys
 edited in the dashboard are written to the file; a reset of a knob falls back to the preset value. The bot logs
 `saved tuning overrides preset/config knobs` with the key list at start when a saved key differs from the base.
