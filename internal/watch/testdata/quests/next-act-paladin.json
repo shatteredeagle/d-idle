@@ -1,0 +1,25 @@
+{
+  "schema": "watch.quests/1",
+  "enabled": true,
+  "mode": "",
+  "modeActs": false,
+  "autoStart": {
+    "available": false,
+    "note": "",
+    "delaySec": 0
+  },
+  "offers": [],
+  "next": {
+    "kind": "act",
+    "quest": "radament",
+    "questTitle": "Radament's Lair",
+    "act": 2,
+    "needs": "act1_done",
+    "needsTitle": "Sail east to Act 2",
+    "text": "Next: Radament's Lair needs Act 2"
+  },
+  "quests": null,
+  "history": null,
+  "needs": null,
+  "generated": "0001-01-01T00:00:00Z"
+}

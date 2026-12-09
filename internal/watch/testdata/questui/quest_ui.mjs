@@ -527,4 +527,32 @@ for (const cls of ['paladin', 'sorceress']) {
   assert.equal(rows.find((r) => r.id === 'den_of_evil').boss, '');
 }
 
+// ---- the empty state: no quest on offer, and why the next one is not (View.next, goldens testdata/quests/next-*) ----
+for (const cls of ['paladin', 'sorceress']) {
+  const lvl = cls === 'paladin' ? 7 : 8;
+  const want = {
+    level: "No quest available. Next: Sisters' Burial Grounds at level " + lvl,
+    prereq: "No quest available. Next: The Guardian, finish Khalim's Will first",
+    act: "No quest available. Next: Radament's Lair needs Act 2",
+    alldone: 'All quests done for this difficulty',
+  };
+  for (const [name, text] of Object.entries(want)) {
+    const g = gold('next-' + name + '-' + cls);
+    for (const mode of ['train', 'idle', 'farm']) for (const paused of [false, true]) {
+      const v = clone(g); v.mode = mode; v.paused = paused;
+      const m = B.stripModel(v, fresh());
+      assert.equal(m.kind, 'idle', name + ' ' + cls);
+      assert.equal(m.sub, text, 'the mode and the pause never change the message: ' + name + ' ' + cls + ' ' + mode + ' ' + paused);
+      assert.equal(m.primary, null);
+    }
+    const c = ctxFor([], { ok: true });
+    B.mount(node('div', 'd-panel'), c).update(clone(g));
+    assert.ok(texts(c.body).includes(text), 'the Journey says it: ' + name + ' ' + cls);
+  }
+}
+{ // an older server without View.next keeps a plain line
+  const v = clone(gold('next-level-paladin')); delete v.next;
+  assert.equal(B.stripModel(v, fresh()).sub, 'No quest available');
+}
+
 console.log('quest ui ok');

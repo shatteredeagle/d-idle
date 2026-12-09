@@ -1,0 +1,24 @@
+{
+  "schema": "watch.quests/1",
+  "enabled": true,
+  "mode": "",
+  "modeActs": false,
+  "autoStart": {
+    "available": false,
+    "note": "",
+    "delaySec": 0
+  },
+  "offers": [],
+  "next": {
+    "kind": "quest",
+    "quest": "guardian",
+    "questTitle": "The Guardian",
+    "needs": "khalims_will",
+    "needsTitle": "Khalim's Will",
+    "text": "Next: The Guardian, finish Khalim's Will first"
+  },
+  "quests": null,
+  "history": null,
+  "needs": null,
+  "generated": "0001-01-01T00:00:00Z"
+}
