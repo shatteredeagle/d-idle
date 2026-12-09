@@ -20,6 +20,7 @@ owns:
   - "docs/research/decomp45-50-synthesis-2026-12-09.md"
 exclusive: []
 contracts: []
+result: "docs/research/decomp45-50-synthesis-2026-12-09.md: synthesis of decomp45 to 50 (deviation table, ranked bot cards, stale fidelity rows, next 5 targets); docs only, no run, not verified live"
 ---
 
 ## Description
