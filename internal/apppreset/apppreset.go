@@ -36,16 +36,8 @@ var DIdleTuning = map[string]float64{
 	// The Plan page respec (user decision 2026-12-08): on with the free Akara token. The paid half stays closed with an
 	// honest reason until the pinned fork lists hero.respecgold in `caps` (goldRespecReady, switchwire.go).
 	"respec.planSwitch": 1,
-	// An unattended hero progresses like the earned rows (user decision 2026-12-08, card appprog; the 0.1.6 Linux soak
-	// stood at clvl 13 with defence 6, no merc and no quest because both were player-gated): the bot decides gear (equip,
-	// buy, fill empty slots, the free Act 1 Rogue comes with Blood Raven) and spends points from the plan table, rates
-	// gear with the resist-capped score the earned rows use, and the quest board starts its quests by itself (the page
-	// still lists them; Cancel, pause and Idle stop it). The limits are looser than the lab: the Act 1 chain is about a
-	// dozen chunks. Route, combat, boss and gate knobs stay at the code defaults.
-	"resource.gearDecisions":   1,
+	// Points come from the plan table or the class default plan, always (ADR 0036 item 1; Auto-spend is the player's switch).
+	// Gear decisions, the gear score and quest auto-start are NOT here: they are earned unlocks (data/unlocks/automations.json,
+	// internal/automation), laid per hero when unlocked. Lab and Proving Ground runs keep them on as the player stand-in.
 	"resource.pointsDecisions": 1,
-	"leveler.gearScore":        1,
-	"quests.autoAll":           1,
-	"quests.autoGapMin":        10,
-	"quests.autoDayCap":        24,
 }

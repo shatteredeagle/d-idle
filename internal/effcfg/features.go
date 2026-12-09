@@ -8,6 +8,8 @@ import (
 	"slices"
 	"sort"
 	"strings"
+
+	"d2lod-bot/internal/automation"
 )
 
 // Feature is one player-facing feature the release notes advertise and what must be ON in the app preset for it to work.
@@ -15,7 +17,8 @@ import (
 type Feature struct {
 	ID      string             `json:"id"`
 	Title   string             `json:"title"`
-	Knobs   map[string]float64 `json:"knobs,omitempty"`   // resolved knob values the app config must have
+	Knobs   map[string]float64 `json:"knobs,omitempty"`   // resolved knob values the app config must have (with Unlock: the values when unlocked)
+	Unlock  string             `json:"unlock,omitempty"`  // an earned automation (data/unlocks/automations.json): off in the app config, Knobs are what the unlock lays
 	Flags   []string           `json:"flags,omitempty"`   // d2d flags that must be in the app argv
 	Caps    []string           `json:"caps,omitempty"`    // engine capabilities `caps` must list (checked live by CheckCaps)
 	Overlay bool               `json:"overlay,omitempty"` // d.idle mode (the table overlay) must be on
@@ -116,7 +119,29 @@ func (f Features) Check(c Config) []string {
 	if c.Mode != ModeApp {
 		return []string{fmt.Sprintf("config mode is %q: features are asserted against the app config only", c.Mode)}
 	}
+	cat, cerr := automation.Shipped()
 	for _, x := range f.Features {
+		if x.Unlock != "" {
+			a, ok := cat.Find(x.Unlock)
+			switch {
+			case cerr != nil:
+				add(x.ID, "unlock catalog: %v", cerr)
+			case !ok:
+				add(x.ID, "unlock %q is not in data/unlocks/automations.json", x.Unlock)
+			}
+			for _, k := range sortedKeys(x.Knobs) {
+				got, known := c.Knobs[k]
+				switch {
+				case !known:
+					add(x.ID, "knob %s does not exist (renamed or retired?)", k)
+				case ok && a.Knobs[k] != x.Knobs[k]:
+					add(x.ID, "unlock %s lays knob %s as %v, the feature says %v", x.Unlock, k, a.Knobs[k], x.Knobs[k])
+				case got.Value == x.Knobs[k]:
+					add(x.ID, "knob %s is already %v in the app config, but the feature is an unlock (locked by default)", k, got.Value)
+				}
+			}
+			continue
+		}
 		for _, k := range sortedKeys(x.Knobs) {
 			got, ok := c.Knobs[k]
 			switch {
