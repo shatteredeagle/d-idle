@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-19 Watch screen and UI | 124 | 119 | 0 | 0 | 1 | 0 | 4 | 96% | 2026-12-09 | 1 | TASK-23101 planrespec, TASK-23501 planrespecgo, TASK-23901 planrespecgold |
 | m-21 Bot core and arbiter | 156 | 126 | 3 | 0 | 13 | 0 | 11 | 81% | 2026-12-09 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 25 | 18 | 0 | 0 | 1 | 0 | 6 | 72% | 2026-12-09 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
-| m-25 Fidelity gates | 28 | 16 | 0 | 0 | 1 | 0 | 4 | 57% | 2026-12-09 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
+| m-25 Fidelity gates | 29 | 16 | 0 | 0 | 1 | 0 | 5 | 55% | 2026-12-09 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
 | m-14 Proving Ground and lab | 126 | 111 | 2 | 0 | 5 | 0 | 6 | 88% | 2026-12-08 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-26 Skill proof | 53 | 26 | 0 | 1 | 2 | 0 | 24 | 49% | 2026-12-08 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |

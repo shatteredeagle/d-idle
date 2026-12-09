@@ -203,6 +203,7 @@
 | bfdata | proposed | - | `internal/danger`<br>`internal/boss/act1.go`<br>`internal/boss/hazard.go`<br>`internal/boss/boss_test.go` | - |
 | timingfix | proposed | - | `internal/bot/outcome_test.go`<br>`internal/bot/playerpause_test.go` | - |
 | soak016 | proposed | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md` | - |
+| fidelity-apply | proposed | - | `docs/research/act1-monster-fidelity-2026-12-04.md` | - |
 | appprog | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/env/tuning_quests.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/desk.go`<br>`internal/questboard/auto_test.go`<br>`internal/bot/questauto.go`<br>`docs/knobs.md`<br>`data/darklaunch/`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -291,6 +292,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f103ec584 12-09 09:25 `Merge agent/fidelity-edits: Merge branch 'main' into fidelity-apply` (fidelity-edits)
+- 9ec656767 12-09 09:23 `Merge branch 'main' into fidelity-apply` (-)
 - e92afab29 12-09 09:12 `Merge agent/appprog: appprog: d.idle app preset turns on gear, points, gear score and quest auto-start` (appprog)
 - 66e328519 12-09 03:13 `Merge agent/soak016: soak016: Linux 0.1.6 soak verdict and clvl 13 plateau analysis` (soak016)
 - 51eec9d31 12-09 01:25 `Merge agent/timingfix: Merge branch 'main' into timingfix` (timingfix)
@@ -299,6 +302,4 @@
 - eb5095b5c 12-09 01:16 `Merge agent/planswitchon: Merge branch 'main' into planswitchon` (planswitchon)
 - 3c02e1490 12-09 01:15 `Merge agent/decomp50: Merge branch 'main' into decomp50` (decomp50)
 - c9db9b3a2 12-09 01:09 `Merge branch 'main' into bfdata` (-)
-- ada4b8ce3 12-09 01:09 `Merge branch 'main' into planswitchon` (-)
-- 52ae3fc46 12-09 01:09 `Merge branch 'main' into decomp50` (-)
 <!-- statusgen:end -->
