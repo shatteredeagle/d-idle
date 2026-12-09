@@ -1,0 +1,34 @@
+---
+id: TASK-25753
+title: 'soakboss: why Andariel waits in soak linuxsoak2'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-09T20:21:00Z'
+labels:
+  - docs
+  - research
+dependencies: []
+priority: medium
+ordinal: 25626000
+card: "soakboss"
+no_milestone: "one-off soak probe note"
+branch: agent/soakboss
+lane: next
+verified: U
+owns:
+  - "docs/probes/soak-quest-board-boss-tap-2026-12-09.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Read-only log analysis; Done when the note is merged.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 Probe note answers sisters_to_the_slaughter gate, tap design, timeline, options
+<!-- AC:END -->
