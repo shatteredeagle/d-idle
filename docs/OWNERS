@@ -150,6 +150,8 @@ backlog/tasks/task-19100 - vfromgate-Verified-from-gate-label-tier-below-strict-
 backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not-built.md  credit-runner  planrespecgo
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaults-unchanged.md  credit-runner  knobh2
+backlog/tasks/task-25757 - unlock-auto-equip-and-quest-auto-start-are-earned-unlocks-hero-and-account-scope.md  credit-runner  hcdouble
+cmd/d2bot  credit-runner  hcdouble
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
@@ -310,8 +312,10 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+data/unlocks  credit-runner  hcdouble
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036acc
+docs/automation-unlocks.md  credit-runner  hcdouble
 docs/away-drill.md  live-agent  awaydrill
 docs/backlog-howto.md  credit-runner  taskids
 docs/contracts/combat-loop.md  live-agent  engagefix
@@ -470,6 +474,8 @@ docs/research/data/decomp51-game-grid.txt  credit-runner  decomp51
 docs/research/data/decomp52-counts.txt  credit-runner  decomp52
 docs/research/data/decomp53-crowd.txt  credit-runner  decomp53
 docs/research/data/decomp53-path.txt  credit-runner  decomp53
+docs/research/data/decomp54-counts.txt  credit-runner  decomp54
+docs/research/data/decomp55-*  credit-runner  decomp55
 docs/research/decomp-arms-2026-12-09.md  credit-runner  decomparms
 docs/research/decomp45-50-synthesis-2026-12-09.md  credit-runner  decomp-syn
 docs/research/decomp46-countess-bloodraven-trace.md  credit-runner  decomp46
@@ -481,6 +487,8 @@ docs/research/decomp51-review-2026-12-09.md  credit-runner  dp51rev
 docs/research/decomp51-shaman-raise-d2d-harness.md  credit-runner  decomp51
 docs/research/decomp52-act1-head-replay-2026-12-09.md  credit-runner  decomp52
 docs/research/decomp53-path-crowd-2026-12-09.md  credit-runner  decomp53
+docs/research/decomp54-act2-head-replay-2026-12-09.md  credit-runner  decomp54
+docs/research/decomp55-active-rooms-first-think-2026-12-09.md  credit-runner  decomp55
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/engine-flags-audit-2026-12-08.md  credit-runner  engflags
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -518,7 +526,9 @@ docs/tally-strip.md  credit-runner  marks
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/api/tuning.go  credit-runner  modewire
+internal/apppreset  credit-runner  hcdouble
 internal/apppreset/  credit-runner  effcfg
+internal/automation  credit-runner  hcdouble
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bfdata
 internal/boss/boss_test.go  credit-runner  bfdata
@@ -747,6 +757,7 @@ internal/didleupdate/autocheck.go  credit-runner  updui
 internal/didleupdate/autocheck_test.go  credit-runner  updui
 internal/didleupdate/base_override.go  credit-runner  updbase
 internal/didleupdate/base_override_test.go  credit-runner  updbase
+internal/effcfg  credit-runner  hcdouble
 internal/effcfg/  credit-runner  effcfg
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
@@ -920,6 +931,8 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town.go  credit-runner  packbuffer
 internal/town/town_test.go  live-agent  barbsmelevers
+internal/watch/automationapi.go  credit-runner  hcdouble
+internal/watch/automationapi_test.go  credit-runner  hcdouble
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/currency.go  credit-runner  marks
 internal/watch/currency_test.go  credit-runner  marks
@@ -935,6 +948,8 @@ internal/watch/policyplancard_test.go  credit-runner  marks
 internal/watch/policysheet.go  credit-runner  marks
 internal/watch/returnscreen.go  credit-runner  marks
 internal/watch/returnscreen_test.go  credit-runner  marks
+internal/watch/serve.go  credit-runner  hcdouble
+internal/watch/settingsjs_test.go  credit-runner  hcdouble
 internal/watch/tallystrip.go  credit-runner  marks
 internal/watch/tallystrip_test.go  credit-runner  marks
 internal/watch/testdata/compat/panels-v1/tally.json  credit-runner  marks
@@ -942,6 +957,7 @@ internal/watch/testdata/currency-paladin.json  credit-runner  marks
 internal/watch/testdata/currency-sorceress.json  credit-runner  marks
 internal/watch/testdata/returnscreen/paladin.json  credit-runner  marks
 internal/watch/testdata/returnscreen/sorceress.json  credit-runner  marks
+internal/watch/testdata/settings_test.cjs  credit-runner  hcdouble
 internal/watch/testdata/settings_test.cjs  credit-runner  updui
 internal/watch/testdata/tally-paladin.json  credit-runner  marks
 internal/watch/testdata/tally-sorceress.json  credit-runner  marks
@@ -949,6 +965,7 @@ internal/watch/testdata/zonemap/zonemap_dom.js  credit-runner  marks
 internal/watch/testdata/zonemap/zonemap_dom.txt  credit-runner  marks
 internal/watch/update.go  credit-runner  updui
 internal/watch/update_test.go  credit-runner  updui
+internal/watch/web/automation.json  credit-runner  hcdouble
 internal/watch/web/buildcards.js  credit-runner  planrespecgo
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
@@ -959,10 +976,12 @@ internal/watch/web/planband.js  credit-runner  planrespecgo
 internal/watch/web/points.css  credit-runner  planrespecgo
 internal/watch/web/points.js  credit-runner  planrespecgo
 internal/watch/web/points.js  credit-runner  planrespecgold
+internal/watch/web/settings.js  credit-runner  hcdouble
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
 packaging/release.sh  credit-runner  clfix
 release/features.json  credit-runner  effcfg
+release/features.json  credit-runner  hcdouble
 release/fork-pins.json  credit-runner  engline1209
 release/release.json  credit-runner  rel016
 tools/agentreap.sh  live-agent  maclab
@@ -982,6 +1001,10 @@ tools/emu/d52_count.py  credit-runner  decomp52
 tools/emu/d52_gen.sh  credit-runner  decomp52
 tools/emu/d52_patch.py  credit-runner  decomp52
 tools/emu/d52_replay.sh  credit-runner  decomp52
+tools/emu/d54_count.py  credit-runner  decomp54
+tools/emu/d54_gen.py  credit-runner  decomp54
+tools/emu/d54_gen.sh  credit-runner  decomp54
+tools/emu/d54_replay.sh  credit-runner  decomp54
 tools/emu/dp49_dis.sh  credit-runner  decomp49
 tools/emu/dp49_raise.py  credit-runner  decomp49
 tools/emu/dp51_d2d_raise.py  credit-runner  decomp51
@@ -991,6 +1014,7 @@ tools/emu/dp53_crowd_oracle.py  credit-runner  decomp53
 tools/emu/dp53_crowd_repro.py  credit-runner  decomp53
 tools/emu/dp53_harness  credit-runner  decomp53
 tools/emu/dp53_path_oracle.py  credit-runner  decomp53
+tools/emu/dp55_*  credit-runner  decomp55
 tools/emu/ign_build.py  credit-runner  ignorelist
 tools/emu/um50_blast.py  credit-runner  decomp50
 tools/emu/um50_data.py  credit-runner  decomp50

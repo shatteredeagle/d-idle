@@ -17,6 +17,7 @@ import (
 	"sync"
 
 	"d2lod-bot/internal/apppreset"
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/plandata"
@@ -84,6 +85,16 @@ type Plan struct {
 	TablesHash string `json:"tables_hash"` // hash of the embedded plan data (internal/plandata)
 }
 
+// Unlock is one earned automation in the app config (data/unlocks/automations.json): the app starts with it locked, and
+// Knobs are what the bot lays for a hero that has earned it (internal/automation). The knob table of the dump shows them at
+// their locked value.
+type Unlock struct {
+	ID              string             `json:"id"`
+	LockedByDefault bool               `json:"locked_by_default"`
+	Unlock          string             `json:"unlock"`
+	Knobs           map[string]float64 `json:"knobs"`
+}
+
 // Config is the whole resolved configuration. Hash covers everything but itself.
 type Config struct {
 	Schema   int                  `json:"schema"`
@@ -94,6 +105,7 @@ type Config struct {
 	Knobs    map[string]KnobValue `json:"knobs"`
 	Env      map[string]string    `json:"env"`
 	Plan     Plan                 `json:"plan"`
+	Unlocks  []Unlock             `json:"unlocks,omitempty"` // app mode: the earned automations, locked until a hero or the account earns them
 	Warnings []string             `json:"warnings,omitempty"`
 	Hash     string               `json:"hash"`
 }
@@ -130,6 +142,13 @@ func Resolve(in Input) (Config, error) {
 		c.Engine.Argv = AppArgv()
 		layers = append(layers, layer{SrcPlayer, apppreset.PlayerTuning}, layer{SrcDIdle, apppreset.DIdleTuning})
 		c.Plan.Source = "class default plan unless the player chose one (internal/points autoalloc)"
+		cat, err := automation.Shipped()
+		if err != nil {
+			return c, err
+		}
+		for _, a := range cat.Automations {
+			c.Unlocks = append(c.Unlocks, Unlock{ID: a.ID, LockedByDefault: true, Unlock: a.UnlockText, Knobs: a.Knobs})
+		}
 		for _, n := range BehaviourEnv {
 			c.Env[n] = ""
 		}

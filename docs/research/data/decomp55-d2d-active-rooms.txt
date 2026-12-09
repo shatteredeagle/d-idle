@@ -1,0 +1,64 @@
+L 1 2 rooms 79 spots 2803 heroes 400 | both 2040 game_only 0 d2d_only 6057 neither 7903 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 838 15..30 5219
+L 1 3 rooms 97 spots 3687 heroes 400 | both 1599 game_only 0 d2d_only 5478 neither 8923 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 722 15..30 4756
+L 1 4 rooms 91 spots 3353 heroes 400 | both 1696 game_only 0 d2d_only 5557 neither 8747 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 793 15..30 4764
+L 1 8 rooms 27 spots 550 heroes 400 | both 4407 game_only 0 d2d_only 8760 neither 2833 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1593 15..30 7167
+L 1 9 rooms 54 spots 971 heroes 400 | both 2459 game_only 0 d2d_only 4401 neither 9140 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 820 15..30 3581
+L 1 10 rooms 63 spots 1024 heroes 400 | both 2015 game_only 0 d2d_only 5347 neither 8638 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 648 15..30 4699
+L 1 18 rooms 13 spots 444 heroes 400 | both 7434 game_only 0 d2d_only 8566 neither 0 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 2069 15..30 6497
+L 2 2 rooms 81 spots 2909 heroes 400 | both 1835 game_only 0 d2d_only 5854 neither 8311 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 818 15..30 5036
+L 2 3 rooms 95 spots 3599 heroes 400 | both 1658 game_only 0 d2d_only 5283 neither 9059 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 786 15..30 4497
+L 2 4 rooms 91 spots 3356 heroes 400 | both 1764 game_only 0 d2d_only 5746 neither 8490 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 757 15..30 4989
+L 2 8 rooms 27 spots 529 heroes 400 | both 4459 game_only 0 d2d_only 8498 neither 3043 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1501 15..30 6997
+L 2 9 rooms 54 spots 915 heroes 400 | both 2536 game_only 0 d2d_only 6248 neither 7216 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 827 15..30 5421
+L 2 10 rooms 72 spots 1162 heroes 400 | both 2001 game_only 0 d2d_only 6414 neither 7585 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 752 15..30 5662
+L 2 18 rooms 12 spots 408 heroes 400 | both 8276 game_only 0 d2d_only 7697 neither 27 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 2143 15..30 5554
+L 3 2 rooms 83 spots 2912 heroes 400 | both 1862 game_only 0 d2d_only 5303 neither 8835 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 788 15..30 4515
+L 3 3 rooms 97 spots 3470 heroes 400 | both 1685 game_only 0 d2d_only 4992 neither 9323 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 704 15..30 4288
+L 3 4 rooms 89 spots 3256 heroes 400 | both 1738 game_only 0 d2d_only 5332 neither 8930 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 738 15..30 4594
+L 3 8 rooms 27 spots 469 heroes 400 | both 4351 game_only 0 d2d_only 8507 neither 3142 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1447 15..30 7060
+L 3 9 rooms 54 spots 813 heroes 400 | both 2619 game_only 0 d2d_only 6838 neither 6543 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 906 15..30 5932
+L 3 10 rooms 72 spots 1201 heroes 400 | both 1913 game_only 0 d2d_only 5773 neither 8314 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 649 15..30 5124
+L 3 18 rooms 13 spots 437 heroes 400 | both 5700 game_only 0 d2d_only 6441 neither 3859 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1188 15..30 5253
+L 4 2 rooms 84 spots 2832 heroes 400 | both 2003 game_only 0 d2d_only 6294 neither 7703 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 926 15..30 5368
+L 4 3 rooms 94 spots 3431 heroes 400 | both 1686 game_only 0 d2d_only 4781 neither 9533 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 728 15..30 4053
+L 4 4 rooms 92 spots 3566 heroes 400 | both 1787 game_only 0 d2d_only 5899 neither 8314 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 767 15..30 5132
+L 4 8 rooms 27 spots 550 heroes 400 | both 4525 game_only 0 d2d_only 8547 neither 2928 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1544 15..30 7003
+L 4 9 rooms 63 spots 1051 heroes 400 | both 2054 game_only 0 d2d_only 6000 neither 7946 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 835 15..30 5165
+L 4 10 rooms 72 spots 1286 heroes 400 | both 1760 game_only 0 d2d_only 5411 neither 8829 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 697 15..30 4714
+L 4 18 rooms 13 spots 456 heroes 400 | both 7087 game_only 0 d2d_only 8286 neither 627 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1683 15..30 6603
+L 5 2 rooms 83 spots 2853 heroes 400 | both 1883 game_only 0 d2d_only 5794 neither 8323 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 766 15..30 5028
+L 5 3 rooms 94 spots 3581 heroes 400 | both 1700 game_only 0 d2d_only 5782 neither 8518 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 754 15..30 5028
+L 5 4 rooms 92 spots 3158 heroes 400 | both 1788 game_only 0 d2d_only 5229 neither 8983 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 767 15..30 4462
+L 5 8 rooms 27 spots 550 heroes 400 | both 4542 game_only 0 d2d_only 8750 neither 2708 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1596 15..30 7154
+L 5 9 rooms 63 spots 946 heroes 400 | both 2197 game_only 0 d2d_only 5905 neither 7898 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 712 15..30 5193
+L 5 10 rooms 54 spots 833 heroes 400 | both 2394 game_only 0 d2d_only 4376 neither 9230 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 804 15..30 3572
+L 5 18 rooms 14 spots 482 heroes 400 | both 7692 game_only 0 d2d_only 8308 neither 0 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 2200 15..30 6108
+L 6 2 rooms 82 spots 2769 heroes 400 | both 2267 game_only 0 d2d_only 6353 neither 7380 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 891 15..30 5462
+L 6 3 rooms 96 spots 3549 heroes 400 | both 1683 game_only 0 d2d_only 4922 neither 9395 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 758 15..30 4164
+L 6 4 rooms 92 spots 3218 heroes 400 | both 1680 game_only 0 d2d_only 5562 neither 8758 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 686 15..30 4876
+L 6 8 rooms 27 spots 469 heroes 400 | both 4326 game_only 0 d2d_only 8727 neither 2947 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1555 15..30 7172
+L 6 9 rooms 45 spots 750 heroes 400 | both 2975 game_only 0 d2d_only 7082 neither 5943 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 919 15..30 6163
+L 6 10 rooms 72 spots 1091 heroes 400 | both 1844 game_only 0 d2d_only 3844 neither 10312 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 669 15..30 3175
+L 6 18 rooms 12 spots 380 heroes 400 | both 7361 game_only 0 d2d_only 8427 neither 212 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1854 15..30 6573
+L 7 2 rooms 84 spots 2850 heroes 400 | both 2037 game_only 0 d2d_only 6353 neither 7610 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 924 15..30 5429
+L 7 3 rooms 96 spots 3399 heroes 400 | both 1759 game_only 0 d2d_only 5016 neither 9225 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 710 15..30 4306
+L 7 4 rooms 89 spots 3172 heroes 400 | both 1900 game_only 0 d2d_only 5634 neither 8466 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 815 15..30 4819
+L 7 8 rooms 27 spots 469 heroes 400 | both 4625 game_only 0 d2d_only 8664 neither 2711 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1472 15..30 7192
+L 7 9 rooms 54 spots 888 heroes 400 | both 2455 game_only 0 d2d_only 6367 neither 7178 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 830 15..30 5537
+L 7 10 rooms 63 spots 1072 heroes 400 | both 2224 game_only 0 d2d_only 6092 neither 7684 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 675 15..30 5417
+L 7 18 rooms 12 spots 365 heroes 400 | both 8052 game_only 0 d2d_only 7924 neither 24 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1920 15..30 6004
+L 8 2 rooms 79 spots 2795 heroes 400 | both 1981 game_only 0 d2d_only 6249 neither 7770 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 877 15..30 5372
+L 8 3 rooms 95 spots 3776 heroes 400 | both 1724 game_only 0 d2d_only 5488 neither 8788 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 713 15..30 4775
+L 8 4 rooms 95 spots 3341 heroes 400 | both 1724 game_only 0 d2d_only 4920 neither 9356 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 706 15..30 4214
+L 8 8 rooms 27 spots 529 heroes 400 | both 4492 game_only 0 d2d_only 8546 neither 2962 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1441 15..30 7105
+L 8 9 rooms 45 spots 720 heroes 400 | both 2763 game_only 0 d2d_only 7037 neither 6200 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 927 15..30 6110
+L 8 10 rooms 63 spots 1054 heroes 400 | both 2133 game_only 0 d2d_only 5088 neither 8779 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 681 15..30 4407
+L 8 18 rooms 13 spots 434 heroes 400 | both 6409 game_only 0 d2d_only 8230 neither 1361 | min_dist_game_only 1000000000.0 max 0.0 | game_only_within_7 0 | d2d_only_by_dist <7 0 7..15 1404 15..30 6826
+# aggregate over seeds 1-8 (400 heroes x 40 spots per level and seed): level both game_only d2d_only neither | d2d_only at <7 tiles, 7..15, 15..30
+# 2 15908 0 48257 63835 | 0 6828 41429
+# 3 13494 0 41742 72764 | 0 5875 35867
+# 4 14077 0 43879 70044 | 0 6029 37850
+# 8 35727 0 68999 23274 | 0 12149 56850
+# 9 20058 0 49878 58064 | 0 6776 43102
+# 10 16284 0 42345 69371 | 0 5575 36770
+# 18 58011 0 63879 6110 | 0 14461 49418

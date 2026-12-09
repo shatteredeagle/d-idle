@@ -1,0 +1,6 @@
+# decomp55 E3: dp55_restore_think.py 1-4 on levels 2,3,4,9 (Normal): every monster unit of a room stored by FUN_005433f0 (as FUN_0052d240 does), game frame 5000, remade by FUN_00542b40
+# level rooms stored left_after_store remade | (class mode ev2-frame) tally
+2 116 380 0 380 | {('m1', 'ev2+15'): 380}
+3 154 794 0 794 | {('m1', 'ev2+15'): 794}
+4 137 632 0 632 | {('m1', 'ev2+15'): 632}
+9 123 532 0 532 | {('m1', 'ev2+15'): 532}

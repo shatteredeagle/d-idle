@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/rand"
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/paths"
 	"d2lod-bot/internal/points"
@@ -49,6 +50,9 @@ import (
 // without -ladder nothing in this file runs, no directory is made and no port is opened.
 
 type ladderOptions struct {
+	// automation is the unlock gate of the app preset (automation.go); nil in lab and measured runs: no Automation section.
+	automation *automation.Gate
+
 	// idleSafe gates the in-app updater's Apply (bot.Runner.IdleSafe); nil: always safe (tests, no runner).
 	idleSafe func() bool
 
@@ -101,6 +105,7 @@ type ladderOptions struct {
 	loadout       *watch.LoadoutAPI    // the combat loadout routes (loadoutwire.go); nil: the page says it is off
 	art           watch.ArtSource      // the game art of the install (artwire.go); nil: /api/art says available:false
 	pause         watch.PauseDesk      // the player's Pause command (pausewire.go); nil: none
+	playcap       watch.PlayCapDesk    // the play-time cap (playcapwire.go); nil: none (a measured run)
 	recall        watch.RecallDesk     // the player's Recall now command (recallwire.go); nil: none
 	labels        watch.LabelsDesk     // the item labels toggle (labelswire.go); nil: none
 	reset         watch.ResetDesk      // the player's Reset command (resetwire.go); nil: none
@@ -335,6 +340,10 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 			rig.Fun.Pause = watch.NewPauseAPI()
 			rig.Fun.Pause.Bind(l.pause)
 		}
+		if l.playcap != nil {
+			rig.Fun.PlayCap = watch.NewPlayCapAPI()
+			rig.Fun.PlayCap.Bind(l.playcap)
+		}
 		if l.recall != nil {
 			rig.Fun.Recall = watch.NewRecallAPI()
 			rig.Fun.Recall.Bind(l.recall)
@@ -432,6 +441,9 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		so.Senses = &watch.Senses{Src: rig.Senses, Lock: watch.NewSensesLock(eng, l.sensesTier)}
 	}
 	so.Update = startUpdater(ctx, l.idleSafe)
+	if l.automation != nil {
+		so.Automation = l.automation
+	}
 	if l.watchAccessFile != "" {
 		so.Access = &watch.Access{Store: access.NewStore(l.watchAccessFile), Limiter: access.NewLimiter()}
 	}

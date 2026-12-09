@@ -136,6 +136,18 @@ func (r *saveQuestReader) load() (saves.Progress, bool) {
 	return prog, true
 }
 
+// reader is the Reader over the live words (when there is a source) and the save.
+func (r *saveQuestReader) reader() quest.Reader {
+	var srcs []quest.Source
+	if r.mem != nil {
+		srcs = append(srcs, r.mem)
+	}
+	if prog, ok := r.load(); ok {
+		srcs = append(srcs, quest.SaveSource{P: prog})
+	}
+	return quest.NewReader(srcs...)
+}
+
 // status is the quest status the save shows (Needed when unknown); it decides which rows a dialog shows.
 func (r *saveQuestReader) status(quest_ string) quest.Status {
 	var srcs []quest.Source

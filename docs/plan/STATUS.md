@@ -227,8 +227,11 @@
 | soakarmor | proposed | - | `docs/probes/soak-no-body-armor-2026-12-09.md` | - |
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | adr0036 | proposed | - | `docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/grills/0006-idle-vs-play-balance/outcome.md` | - |
+| decomp55 | proposed | - | `docs/research/decomp55-active-rooms-first-think-2026-12-09.md`<br>`tools/emu/dp55_*`<br>`docs/research/data/decomp55-*` | - |
 | classfloor | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/leveler`<br>`cmd/d2bot/autoallocwire.go` | - |
 | adr0036acc | proposed | - | `docs/grills/0006-idle-vs-play-balance/outcome.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md` | - |
+| decomp54 | proposed | - | `docs/research/decomp54-act2-head-replay-2026-12-09.md`<br>`tools/emu/d54_gen.py`<br>`tools/emu/d54_gen.sh`<br>`tools/emu/d54_replay.sh`<br>`tools/emu/d54_count.py`<br>`docs/research/data/decomp54-counts.txt` | - |
+| hcdouble | proposed | - | `internal/automation`<br>`data/unlocks`<br>`docs/automation-unlocks.md`<br>`internal/watch/web/automation.json`<br>`internal/watch/testdata/settings_test.cjs`<br>`cmd/d2bot`<br>`internal/apppreset`<br>`internal/effcfg`<br>`internal/watch/automationapi.go`<br>`internal/watch/automationapi_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/settingsjs_test.go`<br>`internal/watch/web/settings.js`<br>`release/features.json`<br>`backlog/tasks/task-25757 - unlock-auto-equip-and-quest-auto-start-are-earned-unlocks-hero-and-account-scope.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -316,14 +319,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- a7dd8ea2b 12-09 16:08 `Merge agent/adr0036acc: Merge branch 'main' into adr0036acc` (adr0036acc)
-- b1bbe728b 12-09 16:06 `Merge branch 'main' into adr0036acc` (-)
-- 4d638b75c 12-09 16:00 `Merge agent/classfloor: classfloor: fix card owns and result` (classfloor)
-- 077639e52 12-09 15:45 `Merge agent/adr0036: Merge branch 'main' into adr0036` (adr0036)
-- d28246cb3 12-09 15:44 `Merge branch 'main' into adr0036` (-)
-- 03ee86b62 12-09 15:38 `Merge agent/strfloor: Merge branch 'main' into strfloor` (strfloor)
-- dfbf016e9 12-09 15:36 `Merge branch 'main' into strfloor` (-)
-- eb1dd2441 12-09 15:32 `Merge agent/soak-armor: Merge branch 'main' into soakarmor` (soak-armor)
-- 8b65a903b 12-09 15:31 `Merge branch 'main' into soakarmor` (-)
-- efb2de826 12-09 15:28 `Merge agent/soakboss: soakboss: result line` (soakboss)
+- b805c0f1f 12-09 16:30 `Merge agent/hcdouble: Merge branch 'main' into hcdouble` (hcdouble)
+- ad1dc3887 12-09 16:29 `Merge branch 'main' into hcdouble` (-)
+- 2aeaaa4cb 12-09 16:23 `Merge agent/decomp55: Merge branch 'main' into decomp55` (decomp55)
+- 02a1962fb 12-09 16:23 `Merge agent/unlock: Merge branch 'main' into unlock` (unlock)
+- 4dffedfb1 12-09 16:21 `Merge branch 'main' into decomp55` (-)
+- 860aa3d0c 12-09 16:21 `Merge branch 'main' into unlock` (-)
+- 44b2acbb5 12-09 16:10 `Merge agent/decomp54: Merge branch 'main' into decomp54` (decomp54)
+- 0d0ce2f90 12-09 16:10 `Merge agent/playcap: Merge branch 'main' into playcap` (playcap)
+- 42dc5714d 12-09 16:08 `Merge branch 'main' into decomp54` (-)
+- e7012790b 12-09 16:08 `Merge branch 'main' into playcap` (-)
 <!-- statusgen:end -->

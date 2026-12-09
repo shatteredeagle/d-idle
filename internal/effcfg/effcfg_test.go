@@ -62,6 +62,12 @@ func TestCheckNamesTheMiss(t *testing.T) {
 	if bad := strings.Join(f.Check(c), "\n"); !strings.Contains(bad, "knob quests.autoAll does not exist") {
 		t.Errorf("a vanished knob must fail, got:\n%s", bad)
 	}
+	// An unlock feature fails when the app config already has it on (it must be locked by default), and names a stale catalog.
+	c = appConfig(t)
+	c.Knobs["resource.gearDecisions"] = KnobValue{Value: 1, Source: SrcDIdle}
+	if bad := strings.Join(f.Check(c), "\n"); !strings.Contains(bad, `feature "gear-decisions": knob resource.gearDecisions is already 1`) {
+		t.Errorf("an unlock that is on by default must fail, got:\n%s", bad)
+	}
 	if got := f.Check(Config{Mode: ModeLab}); len(got) != 1 {
 		t.Errorf("features are asserted against the app only, got %v", got)
 	}
@@ -124,7 +130,7 @@ func TestHashBindsTheConfig(t *testing.T) {
 	if a.Hash == "" || a.Hash != b.Hash || !a.Verify() {
 		t.Fatalf("hash not stable: %q %q", a.Hash, b.Hash)
 	}
-	b.Knobs["quests.autoAll"] = KnobValue{Value: 0, Source: SrcDefault}
+	b.Knobs["loot.vaultEquip"] = KnobValue{Value: 0, Source: SrcDefault}
 	if b.Verify() {
 		t.Error("an edited dump must not verify")
 	}
@@ -223,5 +229,30 @@ func TestResolveFailsClosedOnMissingPin(t *testing.T) {
 	}
 	if _, err := Resolve(Input{Mode: ModeApp, Repo: repo, ConfigFile: filepath.Join(t.TempDir(), "none.json")}); err == nil {
 		t.Error("a named config file that cannot be read must be an error")
+	}
+}
+
+// The app dump lists the earned automations as locked by default, with every knob at its locked value; the lab dump has none.
+func TestAppDumpShowsLockedAutomations(t *testing.T) {
+	c := appConfig(t)
+	if len(c.Unlocks) != 2 {
+		t.Fatalf("unlocks: %+v", c.Unlocks)
+	}
+	for _, u := range c.Unlocks {
+		if !u.LockedByDefault || u.Unlock == "" {
+			t.Errorf("%+v", u)
+		}
+		for k, on := range u.Knobs {
+			if got := c.Knobs[k]; got.Value == on {
+				t.Errorf("%s: knob %s is already %v in the app config", u.ID, k, on)
+			}
+		}
+	}
+	lab, err := Resolve(Input{Mode: ModeLab, Repo: repo, Getenv: func(string) string { return "" }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(lab.Unlocks) != 0 {
+		t.Errorf("lab lists unlocks: %+v", lab.Unlocks)
 	}
 }

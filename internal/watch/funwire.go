@@ -166,6 +166,9 @@ type Fun struct {
 	Repair *RepairAPI
 	// Pause mounts GET and POST /api/pause (pauseapi.go); nil: no routes.
 	Pause *PauseAPI
+	// PlayCap mounts GET /api/playcap and POST /api/playcap/resume (playcapapi.go) and counts every accepted answer-listener
+	// POST as a player action for the play-time cap; nil: no routes, nothing counted.
+	PlayCap *PlayCapAPI
 	// Recall mounts GET and POST /api/recall (recallapi.go); nil: no routes.
 	Recall *RecallAPI
 	// Labels mounts GET and POST /api/labels (labelsapi.go); nil: no routes.
@@ -814,6 +817,9 @@ func (f *Fun) mountView(m *http.ServeMux, live http.Handler) {
 	if f.Pause != nil {
 		m.Handle(PauseRoute, f.Pause.Handler())
 	}
+	if f.PlayCap != nil {
+		m.Handle(PlayCapRoute, f.PlayCap.Handler())
+	}
 	if f.Recall != nil {
 		m.Handle(RecallRoute, f.Recall.Handler())
 	}
@@ -982,6 +988,9 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 	if f.Pause != nil {
 		m.Handle(PauseRoute, f.Pause.PostHandler(o))
 	}
+	if f.PlayCap != nil {
+		m.Handle(PlayCapResumeRoute, f.PlayCap.ResumeHandler(o))
+	}
 	if f.Recall != nil {
 		m.Handle(RecallRoute, f.Recall.PostHandler(o))
 	}
@@ -1063,7 +1072,7 @@ func (f *Fun) wrapAnswer(base http.Handler, o AnswerOptions) http.Handler {
 		m.Handle(PolicyPostRoute, f.Policy.PolicyAnswerHandler(o))
 		m.Handle(PolicyPreviewRoute, f.Policy.PolicyPreviewHandler(o))
 	}
-	return f.Onboarding.Observe(m)
+	return f.PlayCap.Observe(f.Onboarding.Observe(m))
 }
 
 func tallyOff() http.Handler {
