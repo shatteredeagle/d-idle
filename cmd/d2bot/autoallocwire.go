@@ -120,7 +120,10 @@ func (w *allocWire) next(build, active string, p *d2.Player) ([]points.Step, err
 		return nil, err
 	}
 	have := leveler.HaveFor(w.db, p, nil)
-	have.Floor = leveler.ClassFloor(p) // same floor the leveler's own path applies; without it the app hero stays at Str 10
+	// same floor the leveler's own path applies; without it the app hero stays at Str 10
+	if have.Floor, err = leveler.ClassFloor(p); err != nil {
+		return nil, err
+	}
 	acts, why := b.PlanWhy(have, leveler.DBRule(w.db, leveler.ClassCode(w.db, p.Class.String())), nil)
 	w.logBlockers(build, p.Level, why)
 	var out []points.Step

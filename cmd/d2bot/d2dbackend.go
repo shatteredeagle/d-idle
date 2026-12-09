@@ -472,6 +472,8 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	o.ladder.plan = ref.aw
 	o.ladder.townPlan = townPlanSource(ref)
 	o.ladder.pause = pauseDesk(runner, ip.State())
+	ref.pc = newPlayCap(runner, ip.State(), be.Clock.Now, log)
+	o.ladder.playcap = capDesk(ref.pc)
 	o.ladder.recall = recallDesk(runner)
 	if labels != nil {
 		o.ladder.labels = labels
