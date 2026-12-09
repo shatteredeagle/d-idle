@@ -1,10 +1,11 @@
 ---
 id: TASK-25736
 title: 'questnext: Journey says when the next quest unlocks'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-09T16:01:00Z'
+updated_date: '2026-12-09T16:26:00Z'
 labels:
   - watch
   - feature

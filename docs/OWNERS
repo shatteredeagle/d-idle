@@ -788,11 +788,8 @@ internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/auto_test.go  credit-runner  appprog
 internal/questboard/desk.go  credit-runner  appprog
-internal/questboard/desk.go  credit-runner  questnext
 internal/questboard/exec.go  credit-runner  navstall
 internal/questboard/exec_sm.go  credit-runner  navstall
-internal/questboard/nextunlock.go  credit-runner  questnext
-internal/questboard/nextunlock_test.go  credit-runner  questnext
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
@@ -884,8 +881,6 @@ internal/watch/pointsswitch_test.go  credit-runner  planrespecgo
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/policyplancard_test.go  credit-runner  marks
 internal/watch/policysheet.go  credit-runner  marks
-internal/watch/questnext_test.go  credit-runner  questnext
-internal/watch/questsapi_test.go  credit-runner  questnext
 internal/watch/returnscreen.go  credit-runner  marks
 internal/watch/returnscreen_test.go  credit-runner  marks
 internal/watch/tallystrip.go  credit-runner  marks
@@ -893,8 +888,6 @@ internal/watch/tallystrip_test.go  credit-runner  marks
 internal/watch/testdata/compat/panels-v1/tally.json  credit-runner  marks
 internal/watch/testdata/currency-paladin.json  credit-runner  marks
 internal/watch/testdata/currency-sorceress.json  credit-runner  marks
-internal/watch/testdata/quests  credit-runner  questnext
-internal/watch/testdata/questui  credit-runner  questnext
 internal/watch/testdata/returnscreen/paladin.json  credit-runner  marks
 internal/watch/testdata/returnscreen/sorceress.json  credit-runner  marks
 internal/watch/testdata/settings_test.cjs  credit-runner  updui
@@ -907,7 +900,6 @@ internal/watch/update_test.go  credit-runner  updui
 internal/watch/web/buildcards.js  credit-runner  planrespecgo
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
-internal/watch/web/panels/quest-board  credit-runner  questnext
 internal/watch/web/panels/tally/panel.js  credit-runner  marks
 internal/watch/web/panels/tally/panel.json  credit-runner  marks
 internal/watch/web/panels/zone-map/panel.js  credit-runner  marks

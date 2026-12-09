@@ -208,7 +208,6 @@
 | phase2int | proposed | - | `docs/research/phase2-interim-results-2026-12-09.md` | - |
 | decomparms | proposed | - | `internal/combat/affix.go`<br>`internal/combat/danger.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerhit.go`<br>`internal/combat/dangerhit.json`<br>`internal/combat/dangerhit_test.go`<br>`internal/combat/hard.go`<br>`internal/env/tuning_combat.go`<br>`tools/provingground/scenarios`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/decomparms.json`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/research/decomp-arms-2026-12-09.md` | - |
 | decomp51 | proposed | - | `docs/research/decomp51-shaman-raise-d2d-harness.md`<br>`tools/emu/dp51_game_oracle.py`<br>`tools/emu/dp51_d2d_raise.py`<br>`docs/research/data/decomp51-game-grid.txt`<br>`docs/research/data/decomp51-d2d-run.txt`<br>`docs/research/data/decomp51-act1-pop.txt` | - |
-| questnext | proposed | - | `internal/questboard/nextunlock.go`<br>`internal/questboard/nextunlock_test.go`<br>`internal/questboard/desk.go`<br>`internal/watch/web/panels/quest-board`<br>`internal/watch/questnext_test.go`<br>`internal/watch/questsapi_test.go`<br>`internal/watch/testdata/quests`<br>`internal/watch/testdata/questui` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
