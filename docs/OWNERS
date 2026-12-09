@@ -252,6 +252,7 @@ data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
 data/seeds/heldout.d/dangerscore.json  credit-runner  dangerscore
 data/seeds/heldout.d/earned17.json  credit-runner  phase2arms
+data/seeds/heldout.d/earned18.json  credit-runner  palearned
 data/seeds/heldout.d/earnedpal2.json  credit-runner  earnedpal2
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
@@ -343,6 +344,7 @@ docs/probes/classorder1.md  user  classorder1
 docs/probes/dangerscore-2026-12.md  credit-runner  dangerscore
 docs/probes/dangerscore-2026-12.rows.json  credit-runner  dangerscore
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
+docs/probes/earned-save-row-2026-12-08.md  credit-runner  palearned
 docs/probes/earned-snapshots-2026-12-08.md  credit-runner  earnedsnap
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
@@ -374,6 +376,7 @@ docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab2
 docs/probes/slice-ab2-2026-12-07.md  live-agent  sliceab3
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  earnedsorc
+docs/probes/test-characters.md  credit-runner  palearned
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
@@ -863,6 +866,7 @@ tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  credit-runner  sorcenergy2
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
+tools/provingground/golden/setup-banked.tsv  credit-runner  palearned
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  credit-runner  sorcgear
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
@@ -873,6 +877,7 @@ tools/provingground/levelfresh.sh  credit-runner  levelfresh
 tools/provingground/levelfresh.sh  live-agent  slgear
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
+tools/provingground/scenarios/earnedsave.json  credit-runner  palearned
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/levelfresh.json  credit-runner  labelpredict
@@ -907,6 +912,7 @@ tools/provingground/scenarios/official.json  credit-runner  gateprof
 tools/provingground/scenarios/official.json  credit-runner  labelpredict
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
+tools/provingground/scenarios/tiers.json  credit-runner  palearned
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  engagefix
