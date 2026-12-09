@@ -211,6 +211,7 @@
 | dp51rev | proposed | - | `docs/research/decomp51-review-2026-12-09.md` | - |
 | setupfail | in-progress | - | `docs/research/setup-failures-fable-review-2026-12-09.md` | - |
 | decomp52 | proposed | - | `docs/research/decomp52-act1-head-replay-2026-12-09.md`<br>`tools/emu/d52_replay.sh`<br>`tools/emu/d52_patch.py`<br>`tools/emu/d52_count.py`<br>`tools/emu/d52_gen.sh`<br>`docs/research/data/decomp52-counts.txt` | - |
+| soaktrip | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/soaktrip.json`<br>`cmd/d2bot/apppreset_row_test.go`<br>`docs/process/soak-gates.md`<br>`backlog/tasks` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -298,6 +299,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 26d9a11ba 12-09 12:18 `Merge agent/soaktrip: soaktrip: card result` (soaktrip)
 - d8638fb5a 12-09 12:02 `Merge agent/decomp52: Merge branch 'main' into decomp52` (decomp52)
 - ef0cf889c 12-09 12:00 `Merge branch 'main' into decomp52` (-)
 - 5935fc201 12-09 11:55 `Merge agent/setupfail-review: setupfail: register of setup-caused run failures, root causes, recommendations` (setupfail-review)
@@ -307,5 +309,4 @@
 - 0fd69273a 12-09 11:23 `Merge branch 'main' into decomp51` (-)
 - 7e92d8985 12-09 11:17 `Merge agent/decomparms: Merge branch 'main' into decomparms` (decomparms)
 - 20fe53afd 12-09 11:15 `Merge branch 'main' into decomparms` (-)
-- b79aa4621 12-09 11:09 `Merge agent/questnext: questnext: wireframe n/a (copy only)` (questnext)
 <!-- statusgen:end -->

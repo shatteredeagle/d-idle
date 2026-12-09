@@ -135,6 +135,7 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks  credit-runner  soaktrip
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  packbuffer
 backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md  credit-runner  modewire
@@ -148,6 +149,7 @@ backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaul
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
+cmd/d2bot/apppreset_row_test.go  credit-runner  soaktrip
 cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
@@ -278,6 +280,7 @@ data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/slgear.json  live-agent  slgear
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
 data/seeds/heldout.d/sliceab2.json  live-agent  sliceab3
+data/seeds/heldout.d/soaktrip.json  credit-runner  soaktrip
 data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/seeds/heldout.d/townbuy.json  credit-runner  townbuycure
 data/seeds/heldout.d/wiring.json  credit-runner  wiredeliv
@@ -415,6 +418,7 @@ docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
 docs/process/run-labels.md  credit-runner  vfromgate
+docs/process/soak-gates.md  credit-runner  soaktrip
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
@@ -952,9 +956,12 @@ tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
 tools/macsoak.sh  credit-runner  soakplan
 tools/macsoak.sh  credit-runner  soaktoken
+tools/macsoak.sh  credit-runner  soaktrip
+tools/macsoak_test.sh  credit-runner  soaktrip
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden  credit-runner  decomparms
+tools/provingground/golden  credit-runner  soaktrip
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  credit-runner  sorcenergy2
 tools/provingground/golden/  live-agent  skp-sorceress-cold
@@ -971,6 +978,7 @@ tools/provingground/levelfresh.sh  live-agent  slgear
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios  credit-runner  decomparms
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
+tools/provingground/scenarios/apppreset.json  credit-runner  soaktrip
 tools/provingground/scenarios/earnedsave.json  credit-runner  palearned
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
@@ -1010,6 +1018,7 @@ tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
 tools/provingground/scenarios/tiers.json  credit-runner  palearned
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  credit-runner  soaktrip
 tools/provingground/scenarios/tiers.json  live-agent  engagefix
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/tiers.json  live-agent  slgear
