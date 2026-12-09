@@ -94,8 +94,8 @@ func TestDIdleTuningVaultFeatures(t *testing.T) {
 	}
 }
 
-// Card appprog (user decision 2026-12-08): the app preset turns on gear decisions, the gear score, the points plan and
-// the quest board's own starts for both classes; the lab and Proving Ground defaults (no overlay) stay what the code
+// Card appprog (user decision 2026-12-08) as changed by ADR 0036: the app preset turns on the points plan for both classes
+// but not gear decisions, the gear score or the quest board's own starts (earned unlocks, automation_test.go); the lab and Proving Ground defaults (no overlay) stay what the code
 // says, and the app preset never carries a route, combat, boss or gate knob.
 func TestDIdleTuningProgression(t *testing.T) {
 	for _, class := range []string{"optimal", "relaxed"} {
@@ -108,11 +108,13 @@ func TestDIdleTuningProgression(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if on.Resource.GearDecisions != 1 || on.Resource.PointsDecisions != 1 || on.Leveler.GearScore != 1 || on.Quests.AutoAll != 1 || on.Quests.Board != 1 {
-			t.Errorf("%s: app preset lacks the progression set: %+v %+v %+v", class, on.Resource, on.Leveler, on.Quests)
+		// ADR 0036: points are automatic, gear decisions, the gear score and quest auto-start are locked until earned.
+		if on.Resource.PointsDecisions != 1 || on.Quests.Board != 1 {
+			t.Errorf("%s: app preset lacks the points plan or the board: %+v %+v", class, on.Resource, on.Quests)
 		}
-		if on.Quests.AutoGapMin != 10 || on.Quests.AutoDayCap != 24 {
-			t.Errorf("%s: auto limits %+v", class, on.Quests)
+		if on.Resource.GearDecisions != base.Resource.GearDecisions || on.Leveler.GearScore != base.Leveler.GearScore || on.Quests.AutoAll != base.Quests.AutoAll ||
+			on.Quests.AutoGapMin != base.Quests.AutoGapMin || on.Quests.AutoDayCap != base.Quests.AutoDayCap {
+			t.Errorf("%s: the app preset turns on an earned automation: %+v %+v %+v", class, on.Resource, on.Leveler, on.Quests)
 		}
 		for _, lab := range []ladderOptions{{}, {on: true}, {overlayDir: "/ov"}} {
 			got, _, err := withPlayerTuning(cfg, lab).BuildTuning()

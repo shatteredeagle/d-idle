@@ -178,7 +178,12 @@ func (g *Gate) Observe(r quest.Reader, hardcore bool, now time.Time) ([]Feat, er
 	if g.Hero != nil {
 		hero = g.Hero()
 	}
-	if hero == "" || g.Ledger == nil {
+	return g.ObserveAs(hero, r, hardcore, now)
+}
+
+// ObserveAs is Observe for a named hero (the save scan records every character of the account, not only the one in play).
+func (g *Gate) ObserveAs(hero string, r quest.Reader, hardcore bool, now time.Time) ([]Feat, error) {
+	if hero == "" || g.Ledger == nil || g.Dev {
 		return nil, nil
 	}
 	var added []Feat

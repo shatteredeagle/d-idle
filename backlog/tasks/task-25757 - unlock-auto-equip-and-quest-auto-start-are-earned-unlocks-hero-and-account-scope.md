@@ -18,6 +18,7 @@ lane: next
 ship: on
 evidence: "tests: internal/automation, cmd/d2bot TestAutomation*, internal/effcfg"
 verified: U
+result: "Auto-equip (Baal on Nightmare) and quest auto-start (Baal on Normal) are locked in the app preset and unlock per hero or for the account at 3 heroes; ledger data-dir/account-feats.jsonl; hardcore counts like softcore; unit tests only, not live (Baal feat detection U)"
 owns:
   - "internal/automation"
   - "data/unlocks/automations.json"
@@ -41,9 +42,9 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 App preset drops gearDecisions, gearScore, quests.autoAll; lab unchanged
-- [ ] #2 Unlock data, ledger, hero and account scope, DIDLE_DEV override
-- [ ] #3 Options Automation section with locked progress and per-hero switch
-- [ ] #4 features.json unlock state, effcfg dump shows locked
-- [ ] #5 Tests: two classes, locked, hero, account, switch, lab golden
+- [x] #1 App preset drops gearDecisions, gearScore, quests.autoAll; lab unchanged
+- [x] #2 Unlock data, ledger, hero and account scope, DIDLE_DEV override
+- [x] #3 Options Automation section with locked progress and per-hero switch
+- [x] #4 features.json unlock state, effcfg dump shows locked
+- [x] #5 Tests: two classes, locked, hero, account, switch, lab golden
 <!-- AC:END -->

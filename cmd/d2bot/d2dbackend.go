@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"d2lod-bot/internal/automation"
 	"errors"
 	"flag"
 	"fmt"
@@ -249,7 +250,14 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	for _, w := range warns {
 		log.Warn("tuning knob skipped", "detail", w)
 	}
-	tuner, err := bot.NewTuner(&tune, cfg, filepath.Join(ip.State(), "tuning.json"), ladderPost(o.ladder))
+	var gate *automation.Gate
+	if automationWanted(o) {
+		if gate, err = newAutomationGate(o, ip.State()); err != nil {
+			return err
+		}
+		o.ladder.automation = gate
+	}
+	tuner, err := bot.NewTuner(&tune, cfg, filepath.Join(ip.State(), "tuning.json"), ladderPost(o.ladder), automationPost(gate, cfg))
 	if err != nil {
 		return err
 	}
@@ -319,6 +327,11 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		defer os.Remove(ownerFile(d2dSock(o)))
 	}
 	log.Info("d2d backend up", "sock", d2dSock(o), "managed", o.managed, "lockstep", be.Clock.Lockstep())
+	if gate != nil {
+		qr := newSaveQuestReader(func() string { return saveDirOf(ctx, o) }, func() string { return d2dCharName(o) })
+		qr.mem = memQuestSource(e)
+		go watchFeats(ctx, gate, qr, saveDirOf(ctx, o), tuner, mi.Mode, overlay.Values(""), log, 30*time.Second)
+	}
 
 	var cat bot.Catalog
 	if db != nil {
