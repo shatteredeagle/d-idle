@@ -1039,6 +1039,7 @@ tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  soakplan
 tools/macdeploy_test.sh  credit-runner  soaktoken
 tools/macshims  live-agent  maclab
+tools/macsoak.sh  credit-runner  linuxsoak3
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
 tools/macsoak.sh  credit-runner  soakplan
@@ -1046,6 +1047,7 @@ tools/macsoak.sh  credit-runner  soaktoken
 tools/macsoak.sh  credit-runner  soaktrip
 tools/macsoak.sh  credit-runner  soaktrip2
 tools/macsoak.sh  credit-runner  strfloor
+tools/macsoak_test.sh  credit-runner  linuxsoak3
 tools/macsoak_test.sh  credit-runner  soaktrip
 tools/macsoak_test.sh  credit-runner  soaktrip2
 tools/macsoak_test.sh  credit-runner  strfloor
