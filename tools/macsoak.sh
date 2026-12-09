@@ -13,7 +13,7 @@
 # clvl, area, kills, deaths, xp), else the old status log_dir/d2bot.log (key=value lines). Each sample also records
 # `status level=.. attention=..` from the status JSON (no token). Copies land in the folder as d2bot.log*.
 # Plan check (card soakplan): each sample also gets `plan name=.. source=chosen|default|none stat=N skill=N ts=..` from GET
-# /api/hero/build on the bundle's watch port (the token comes from the status JSON's dashboard link, goes to curl through
+# /api/hero/build on the bundle's watch port (the token comes from the status JSON's dashboard link, else <data dir>/watch.token (Linux link has no ?t=), goes to curl through
 # stdin and is never written; `plan unavailable` when the call fails). Verdict 7-points-spent: FAIL when the plan source is
 # `none` after 10 minutes or more than 5 points stay unspent for over an hour; UNKNOWN without data.
 # --plan ID: after the start, choose that plan with POST /api/hero/build on the answer port (U: not run live; the hero is
@@ -56,6 +56,13 @@ jv() { sed -n 's/.*"'"$1"'": *"\{0,1\}\([^",}]*\).*/\1/p' | head -n 1; }
 # curl's config on stdin, so it is in no argument list and no log. Prints the body, fails on a non-2xx answer.
 apicall() {
   tok=$(printf '%s' "$4" | sed -n 's/.*[?&]t=\([^&" ]*\).*/\1/p')
+  # no ?t= in the link (Linux): the token is the first line of <data dir>/watch.token
+  if [ -z "$tok" ]; then
+    for f in "$bundle/data/watch.token" "${ld:+$ld/../../../watch.token}" "${lg:+$lg/../watch.token}" "$HOME/Library/Application Support/d.idle/watch.token"; do
+      [ -n "$f" ] && [ -f "$f" ] || continue
+      tok=$(head -n 1 "$f" | tr -d '\r\n '); [ -z "$tok" ] || break
+    done
+  fi
   body=${5:-}
   { printf 'header = "Authorization: Bearer %s"\n' "$tok"; printf 'header = "Origin: http://127.0.0.1:%s"\n' "$2"
     [ -z "$body" ] || printf 'header = "Content-Type: application/json"\n'; } |
