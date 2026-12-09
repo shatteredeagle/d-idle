@@ -222,6 +222,7 @@
 | grill0006 | proposed | - | `docs/grills/0006-idle-vs-play-balance/prebrief.md`<br>`docs/grills/README.md` | - |
 | ghclean | proposed | - | `docs/probes/github-cleanup-2026-12-09.md` | - |
 | rel016docs | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
+| rel016fix | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -309,6 +310,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 79f59fe68 12-09 14:44 `Merge agent/rel016-fix: rel016fix: fill the card result line` (rel016-fix)
 - 5228a2aba 12-09 14:39 `Merge agent/rel016-docs: rel016docs: card result` (rel016-docs)
 - f5d04b39a 12-09 14:09 `Merge agent/ghclean: ghclean: record of the 2026-12-09 GitHub cleanup` (ghclean)
 - 1a3515640 12-09 13:58 `Merge agent/winsmoke: Merge branch 'main' into winsmoke` (winsmoke)
@@ -318,5 +320,4 @@
 - 07a83e6f3 12-09 13:55 `Merge agent/grill0006: Merge branch 'main' into grill0006` (grill0006)
 - 6da2a1603 12-09 13:53 `Merge branch 'main' into grill0006` (-)
 - 782f4367c 12-09 13:42 `Merge agent/andy11-arm: Merge branch 'main' into andy11arm` (andy11-arm)
-- f2b3454f6 12-09 13:40 `Merge branch 'main' into andy11arm` (-)
 <!-- statusgen:end -->
