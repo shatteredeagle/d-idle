@@ -17,8 +17,13 @@ branch: agent/classfloor
 lane: next
 verified: U
 owns:
-  - "internal/d2/classtraits.go,internal/d2/classtraits.json,internal/d2/classtraits_test.go,internal/leveler,cmd/d2bot/autoallocwire.go"
+  - "internal/d2/classtraits.go"
+  - "internal/d2/classtraits.json"
+  - "internal/d2/classtraits_test.go"
+  - "internal/leveler"
+  - "cmd/d2bot/autoallocwire.go"
 exclusive: []
+result: "Strength floor now data (baseStr per class, starterArmorStr in classtraits.json, d2.StrFloorFor); values unchanged (golden), unknown class errors; not live"
 contracts: []
 ---
 
