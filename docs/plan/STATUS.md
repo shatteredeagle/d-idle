@@ -197,6 +197,7 @@
 | act2floors | proposed | - | `internal/plandata` | - |
 | summjournal | proposed | - | `data/questspec/act2.json`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/task/act2.go`<br>`internal/talk/tables.go` | - |
 | decomp49 | proposed | - | `docs/research/decomp49-fallen-pack-raise-trace.md`<br>`docs/research/data/decomp49-raise-run.txt`<br>`tools/emu/dp49_dis.sh`<br>`tools/emu/dp49_raise.py` | - |
+| decomp50 | proposed | - | `docs/research/decomp50-act1-unique-mods-trace.md`<br>`tools/emu/um50_blast.py`<br>`tools/emu/um50_data.py`<br>`tools/emu/um50_stats.py` | - |
 | decomp-syn | proposed | - | `docs/research/decomp45-50-synthesis-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -285,6 +286,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3c02e1490 12-09 01:15 `Merge agent/decomp50: Merge branch 'main' into decomp50` (decomp50)
+- 52ae3fc46 12-09 01:09 `Merge branch 'main' into decomp50` (-)
 - d2e50abe2 12-09 01:09 `Merge agent/decomp-syn: Merge branch 'main' into decomp-syn` (decomp-syn)
 - ef2ccca02 12-09 01:06 `Merge branch 'main' into decomp-syn` (-)
 - 1a727cc23 12-09 00:55 `Merge agent/summjournal: Merge branch 'main' into summjournal` (summjournal)
@@ -293,6 +296,4 @@
 - b7c7630b0 12-09 00:54 `Merge agent/nightlytriage: Merge branch 'main' into nightflake` (nightlytriage)
 - 603406f45 12-09 00:48 `Merge branch 'main' into summjournal` (-)
 - 2756be407 12-09 00:48 `Merge branch 'main' into act2floors` (-)
-- 185ff6e8d 12-09 00:48 `Merge branch 'main' into decomp49` (-)
-- c61ccdfa8 12-09 00:48 `Merge branch 'main' into nightflake` (-)
 <!-- statusgen:end -->
