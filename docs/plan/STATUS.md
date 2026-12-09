@@ -220,6 +220,7 @@
 | glossaryticks | proposed | - | `GLOSSARY.md` | - |
 | winsmoke | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`tools/winsoak_test.sh`<br>`docs/process/windows-soak.md`<br>`docs/probes/windows-smoke-2026-12-09.md` | - |
 | grill0006 | proposed | - | `docs/grills/0006-idle-vs-play-balance/prebrief.md`<br>`docs/grills/README.md` | - |
+| ghclean | proposed | - | `docs/probes/github-cleanup-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -307,6 +308,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f5d04b39a 12-09 14:09 `Merge agent/ghclean: ghclean: record of the 2026-12-09 GitHub cleanup` (ghclean)
 - 1a3515640 12-09 13:58 `Merge agent/winsmoke: Merge branch 'main' into winsmoke` (winsmoke)
 - 06e58f867 12-09 13:58 `Merge agent/engine-line-1209: Merge branch 'main' into engline1209` (engine-line-1209)
 - 4578cac74 12-09 13:55 `Merge branch 'main' into winsmoke` (-)
@@ -316,5 +318,4 @@
 - 782f4367c 12-09 13:42 `Merge agent/andy11-arm: Merge branch 'main' into andy11arm` (andy11-arm)
 - f2b3454f6 12-09 13:40 `Merge branch 'main' into andy11arm` (-)
 - af537c088 12-09 13:39 `Merge agent/glossary-ticks: glossaryticks: define mode end tick and strike tick` (glossary-ticks)
-- afdfad4f1 12-09 12:52 `Merge agent/soaktrip2: soaktrip2: merc tripwire counts from the Blood Raven kill, hour-6 Blood Raven checkpoint` (soaktrip2)
 <!-- statusgen:end -->
