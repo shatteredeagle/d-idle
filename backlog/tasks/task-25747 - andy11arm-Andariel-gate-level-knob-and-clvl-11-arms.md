@@ -1,10 +1,11 @@
 ---
 id: TASK-25747
 title: 'andy11arm: Andariel gate level knob and clvl 11 arms'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T18:29:00Z'
+updated_date: '2026-12-09T19:02:00Z'
 labels:
   - bot
   - feature

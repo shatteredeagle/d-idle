@@ -263,7 +263,6 @@ data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
 data/darklaunch/items.advisor.json  credit-runner  vaultgold
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
-data/darklaunch/quests.andarielGateLevel.json  credit-runner  andy11arm
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
@@ -276,7 +275,6 @@ data/modevars/hardcore.json  credit-runner  modewire
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/questspec/act2.json  credit-runner  summjournal
-data/seeds/heldout.d/andy11.json  credit-runner  andy11arm
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
@@ -332,7 +330,6 @@ docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/grills/0006-idle-vs-play-balance/prebrief.md  credit-runner  grill0006
 docs/grills/README.md  credit-runner  grill0006
-docs/knobs.md  credit-runner  andy11arm
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  appprog
 docs/knobs.md  credit-runner  dangerscore
@@ -446,7 +443,6 @@ docs/releases/0.1.6.md  credit-runner  rel016
 docs/research/act1-monster-fidelity-2026-12-04.md  credit-runner  fidelity-apply
 docs/research/act2-validation-plan-2026-12-09.md  credit-runner  act2val
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
-docs/research/andy11-arm-2026-12-09.md  credit-runner  andy11arm
 docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
@@ -521,8 +517,6 @@ internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  townbuycure
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
-internal/bot/actgate.go  credit-runner  andy11arm
-internal/bot/actgate_test.go  credit-runner  andy11arm
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
 internal/bot/config.go  credit-runner  modevars
@@ -746,7 +740,6 @@ internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_nav.go  credit-runner  navexec
-internal/env/tuning_quests.go  credit-runner  andy11arm
 internal/env/tuning_quests.go  credit-runner  appprog
 internal/env/tuning_resource.go  credit-runner  beltrefill
 internal/env/tuning_resource.go  credit-runner  gatekn2
@@ -801,8 +794,6 @@ internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata  credit-runner  act2floors
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
-internal/plandata/actgates.go  credit-runner  andy11arm
-internal/plandata/actgates_test.go  credit-runner  andy11arm
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/points/autoalloc.go  credit-runner  planrespecgo
@@ -1009,7 +1000,6 @@ tools/provingground/golden  credit-runner  soaktrip
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  credit-runner  sorcenergy2
 tools/provingground/golden/  live-agent  skp-sorceress-cold
-tools/provingground/golden/setup-banked.tsv  credit-runner  andy11arm
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
 tools/provingground/golden/setup-banked.tsv  credit-runner  palearned
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
@@ -1027,7 +1017,6 @@ tools/provingground/scenarios/apppreset.json  credit-runner  soaktrip
 tools/provingground/scenarios/earnedsave.json  credit-runner  palearned
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
-tools/provingground/scenarios/levelfresh.json  credit-runner  andy11arm
 tools/provingground/scenarios/levelfresh.json  credit-runner  labelpredict
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
@@ -1060,7 +1049,6 @@ tools/provingground/scenarios/official.json  credit-runner  gateprof
 tools/provingground/scenarios/official.json  credit-runner  labelpredict
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  summjournal
-tools/provingground/scenarios/tiers.json  credit-runner  andy11arm
 tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
 tools/provingground/scenarios/tiers.json  credit-runner  palearned
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms

@@ -218,7 +218,6 @@
 | engline1209 | proposed | - | `release/fork-pins.json` | - |
 | soaktrip2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/process/soak-gates.md` | - |
 | glossaryticks | proposed | - | `GLOSSARY.md` | - |
-| andy11arm | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/andy11.json`<br>`data/darklaunch/quests.andarielGateLevel.json`<br>`docs/research/andy11-arm-2026-12-09.md`<br>`docs/knobs.md` | - |
 | winsmoke | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`tools/winsoak_test.sh`<br>`docs/process/windows-soak.md`<br>`docs/probes/windows-smoke-2026-12-09.md` | - |
 | grill0006 | proposed | - | `docs/grills/0006-idle-vs-play-balance/prebrief.md`<br>`docs/grills/README.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
