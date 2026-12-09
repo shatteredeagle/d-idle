@@ -131,6 +131,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 CHANGELOG.md  credit-runner  appprog
 CHANGELOG.md  credit-runner  planswitchon
 CHANGELOG.md  credit-runner  rel016
+CHANGELOG.md  credit-runner  rel016docs
 GLOSSARY.md  credit-runner  glossaryticks
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -441,6 +442,7 @@ docs/releases/0.1.6-draft.md  credit-runner  rel016draft
 docs/releases/0.1.6.md  credit-runner  appprog
 docs/releases/0.1.6.md  credit-runner  planswitchon
 docs/releases/0.1.6.md  credit-runner  rel016
+docs/releases/0.1.6.md  credit-runner  rel016docs
 docs/research/act1-monster-fidelity-2026-12-04.md  credit-runner  fidelity-apply
 docs/research/act2-validation-plan-2026-12-09.md  credit-runner  act2val
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage

@@ -221,6 +221,7 @@
 | winsmoke | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`tools/winsoak_test.sh`<br>`docs/process/windows-soak.md`<br>`docs/probes/windows-smoke-2026-12-09.md` | - |
 | grill0006 | proposed | - | `docs/grills/0006-idle-vs-play-balance/prebrief.md`<br>`docs/grills/README.md` | - |
 | ghclean | proposed | - | `docs/probes/github-cleanup-2026-12-09.md` | - |
+| rel016docs | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -308,6 +309,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5228a2aba 12-09 14:39 `Merge agent/rel016-docs: rel016docs: card result` (rel016-docs)
 - f5d04b39a 12-09 14:09 `Merge agent/ghclean: ghclean: record of the 2026-12-09 GitHub cleanup` (ghclean)
 - 1a3515640 12-09 13:58 `Merge agent/winsmoke: Merge branch 'main' into winsmoke` (winsmoke)
 - 06e58f867 12-09 13:58 `Merge agent/engine-line-1209: Merge branch 'main' into engline1209` (engine-line-1209)
@@ -317,5 +319,4 @@
 - 6da2a1603 12-09 13:53 `Merge branch 'main' into grill0006` (-)
 - 782f4367c 12-09 13:42 `Merge agent/andy11-arm: Merge branch 'main' into andy11arm` (andy11-arm)
 - f2b3454f6 12-09 13:40 `Merge branch 'main' into andy11arm` (-)
-- af537c088 12-09 13:39 `Merge agent/glossary-ticks: glossaryticks: define mode end tick and strike tick` (glossary-ticks)
 <!-- statusgen:end -->
