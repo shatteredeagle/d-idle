@@ -186,6 +186,7 @@
 | readcombat | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | decisions1208 | proposed | - | `docs/decisions.md` | - |
 | rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
+| clfix | proposed | - | `packaging/release.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
