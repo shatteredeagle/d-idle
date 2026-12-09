@@ -156,3 +156,12 @@ func TestNeedsRowButtonsByCode(t *testing.T) {
 		}
 	}
 }
+
+// A potion hold shows the guard's own words (the table sentence has open placeholders): owner report 2026-12-09.
+func TestPotionHoldShowsTheGuardWords(t *testing.T) {
+	why := "needs 2 healing potions (have 1); the hero restocks at the next town visit"
+	rv := reasonView("needs_potions", map[string]string{"quest": "Tools of the Trade"}, why)
+	if rv == nil || rv.Text != why || rv.Remedy != RemedyChore {
+		t.Fatalf("%+v", rv)
+	}
+}
