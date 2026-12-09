@@ -402,8 +402,15 @@ One Chain Lightning missile after the first: aimed at the next unit within radiu
 **justhit**:
 Game.exe unit state 0x56, put on a unit struck by a NextHit missile until the missile pass of frame + NextDelay has run. While it is on, every NextHit missile passes the unit by. d2d has no such state, only a per-missile timer. `docs/research/pr-nexthit-v2-addendum.md`.
 
+**mode end tick**:
+The tick at which a monster's attack or hit-recovery mode ends and the next think can run. game.exe ends an attack mode at `max(2, ceil(frames x 256 / rate))` ticks after it starts; d2d truncates the frame length and ends it one tick short for some monsters (Skeleton at Normal: 18 against 19). `docs/research/decomp48-attack-cadence-trace.md`.
+_Related_: **strike tick**.
+
 **pierce**:
 A resistance-reduction stat, for example Cold Mastery's stat 335. It is subtracted from a monster's resistance only when that resistance is under 100, with a floor of -100; it never breaks an immunity (100 or more). It is not a damage bonus. `docs/research/sk-passives-trace.md`.
+
+**strike tick**:
+The tick within an attack animation at which damage is applied (the action marker of the animation). game.exe and d2d agree on it in all 3,072 traced cases, so only the **mode end tick** differs. `docs/research/decomp48-attack-cadence-trace.md`.
 
 **synergy**:
 A bonus to one skill's damage (or duration, for Frozen Armor) per base point spent in other named skills; the feeding skills are listed in Skills.txt columns such as EDmgSymPerCalc. Synergies read base points (**blvl**) only, never gear bonuses. `docs/research/sk-passives-trace.md`.
