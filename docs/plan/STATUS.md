@@ -185,6 +185,7 @@
 | bundlepay | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | readcombat | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | decisions1208 | proposed | - | `docs/decisions.md` | - |
+| rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -272,6 +273,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0f95641b5 12-08 21:44 `Merge agent/rel016: Merge branch 'main' into rel016` (rel016)
+- 6f6113946 12-08 21:41 `Merge branch 'main' into rel016` (-)
 - 7c6d75d5d 12-08 21:26 `Merge agent/decisions1208: Merge branch 'main' into decisions1208` (decisions1208)
 - 844d25db7 12-08 21:24 `Merge branch 'main' into decisions1208` (-)
 - 59fbde75d 12-08 21:24 `Merge agent/ladderrows: Merge branch 'main' into ladderrows` (ladderrows)
@@ -280,6 +283,4 @@
 - c6c58908d 12-08 21:09 `Merge branch 'main' into didleon` (-)
 - 4ca2eda3a 12-08 21:07 `Merge agent/readcombat: Merge branch 'main' into readcombat` (readcombat)
 - 22d75bb6b 12-08 21:05 `Merge branch 'main' into readcombat` (-)
-- 74201ea89 12-08 21:05 `Merge origin/main into didle-app-on` (-)
-- 7d9c62e7e 12-08 21:02 `Merge agent/bundlepay: bundlepay: bundle starts d2d with --vault-pay, strips stale D2BOT_RUN` (bundlepay)
 <!-- statusgen:end -->

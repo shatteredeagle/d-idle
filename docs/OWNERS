@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+CHANGELOG.md  credit-runner  rel016
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -395,7 +396,9 @@ docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
 docs/process/run-labels.md  credit-runner  vfromgate
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
+docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
+docs/releases/0.1.6.md  credit-runner  rel016
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
@@ -844,6 +847,7 @@ internal/watch/web/points.js  credit-runner  planrespecgo
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
+release/release.json  credit-runner  rel016
 tools/agentreap.sh  live-agent  maclab
 tools/backlog/check.py  credit-runner  taskids
 tools/backlog/new_task.py  credit-runner  taskids
@@ -852,6 +856,7 @@ tools/backlog/test_new_task.py  credit-runner  taskids
 tools/backlog/test_taskids.py  credit-runner  taskids
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
+tools/didle-release-meta_test.sh  credit-runner  rel016
 tools/emu/ign_build.py  credit-runner  ignorelist
 tools/labmac.sh  live-agent  maclab
 tools/lib/d2dbin-test.sh  credit-runner  d2dbin
