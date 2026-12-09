@@ -30,7 +30,7 @@ bad bash $s didle-v0.1.7 "$tmp/r.json"
 bad bash $s didle-v0.1.6-rc1 "$tmp/r.json"
 bad bash $s v0.1.6 "$tmp/r.json"
 
-ok bash $s didle-v0.1.5 release/release.json; has channel=rc
+ok bash $s didle-v0.1.6 release/release.json; has channel=stable; has prerelease=false
 # the workflow must take channel and prerelease from the script, not from its own jq or a channel comparison
 w=.github/workflows/didle-release.yml
 grep -q 'tools/didle-release-meta.sh' $w || { echo "FAIL: workflow does not call didle-release-meta.sh"; fail=1; }

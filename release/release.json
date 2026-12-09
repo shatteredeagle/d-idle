@@ -1,8 +1,8 @@
 {
-  "version": "0.1.5",
-  "seq": 6,
-  "channel": "rc",
+  "version": "0.1.6",
+  "seq": 7,
+  "channel": "stable",
   "min_updatable_from": "0.1.0",
   "data_schema": 1,
-  "notes": "Rebuilt dashboard (header, Live, Policy, Return, Setup, Journey, Vault, Hall), quest reward choices, earned-play fixes for Sorceress and Paladin, automatic repair. Install by hand: 0.1.4 and earlier cannot update themselves to this release, and automatic updates are off by default. No new verified numbers. Linux needs glibc 2.38 or newer."
+  "notes": "First stable release. d.idle mode on by default, gold features and summon counts on, the hero picks its class default plan when you choose none, and an Updates section in Settings and Setup (Check now; automatic checks off by default). 0.1.4 on Linux and Windows needs one manual reinstall. Linux needs glibc 2.38 or newer."
 }
