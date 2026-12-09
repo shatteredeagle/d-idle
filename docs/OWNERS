@@ -428,6 +428,9 @@ docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
 docs/research/data/decomp49-raise-run.txt  credit-runner  decomp49
+docs/research/data/decomp51-act1-pop.txt  credit-runner  decomp51
+docs/research/data/decomp51-d2d-run.txt  credit-runner  decomp51
+docs/research/data/decomp51-game-grid.txt  credit-runner  decomp51
 docs/research/decomp-arms-2026-12-09.md  credit-runner  decomparms
 docs/research/decomp45-50-synthesis-2026-12-09.md  credit-runner  decomp-syn
 docs/research/decomp46-countess-bloodraven-trace.md  credit-runner  decomp46
@@ -435,6 +438,7 @@ docs/research/decomp47-missile-flight-hitrecovery-trace.md  credit-runner  decom
 docs/research/decomp48-attack-cadence-trace.md  credit-runner  decomp48
 docs/research/decomp49-fallen-pack-raise-trace.md  credit-runner  decomp49
 docs/research/decomp50-act1-unique-mods-trace.md  credit-runner  decomp50
+docs/research/decomp51-shaman-raise-d2d-harness.md  credit-runner  decomp51
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/engine-flags-audit-2026-12-08.md  credit-runner  engflags
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -929,6 +933,8 @@ tools/emu/d47_life.py  credit-runner  decomp47
 tools/emu/d48_cadence.py  credit-runner  decomp48
 tools/emu/dp49_dis.sh  credit-runner  decomp49
 tools/emu/dp49_raise.py  credit-runner  decomp49
+tools/emu/dp51_d2d_raise.py  credit-runner  decomp51
+tools/emu/dp51_game_oracle.py  credit-runner  decomp51
 tools/emu/ign_build.py  credit-runner  ignorelist
 tools/emu/um50_blast.py  credit-runner  decomp50
 tools/emu/um50_data.py  credit-runner  decomp50
