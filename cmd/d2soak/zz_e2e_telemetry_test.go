@@ -154,9 +154,8 @@ func TestE2E24hSyntheticLog(t *testing.T) {
 	out := logSummary(path)
 	el := time.Since(start)
 	runtime.ReadMemStats(&m1)
-	if el > 20*time.Second {
-		t.Errorf("parse took %v", el)
-	}
+	// No wall-clock ceiling (docs/process/timing-tests.md): it failed at 20.3 s on a loaded worker host. The allocation
+	// bound below still catches a parser that goes quadratic or keeps the whole log in memory.
 	if alloc := (m1.TotalAlloc - m0.TotalAlloc) >> 20; alloc > 1500 {
 		t.Errorf("allocated %d MiB", alloc)
 	}

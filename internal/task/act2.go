@@ -367,6 +367,8 @@ func summonerNodes() []Node {
 		req(Node{Step: StepKill(id(q, "kill"), BossSummoner, ArcaneSanctuary, killed, 12*time.Minute)}, id(q, "to-arcane")),
 		{Step: journal},
 		{Step: home2(id(q, "home"), ArcaneSanctuary, killed)},
+		// The word the game sets: the kill gives 0x2002 and the town's thanks line (any Act 2 town talk, Atma here) bit 0 (V fork source).
+		{Step: StepTalk(id(q, "reward"), "Talk to Atma", NPCAtma, "thanks", not(a2Is(q, StageCleared)), nil)},
 	}
 }
 
