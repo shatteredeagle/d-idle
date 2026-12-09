@@ -272,6 +272,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 59fbde75d 12-08 21:24 `Merge agent/ladderrows: Merge branch 'main' into ladderrows` (ladderrows)
+- a5651c638 12-08 21:22 `Merge branch 'main' into ladderrows` (-)
 - 9c9b746f6 12-08 21:11 `Merge agent/didle-app-on: Merge branch 'main' into didleon` (didle-app-on)
 - c6c58908d 12-08 21:09 `Merge branch 'main' into didleon` (-)
 - 4ca2eda3a 12-08 21:07 `Merge agent/readcombat: Merge branch 'main' into readcombat` (readcombat)
@@ -280,6 +282,4 @@
 - 7d9c62e7e 12-08 21:02 `Merge agent/bundlepay: bundlepay: bundle starts d2d with --vault-pay, strips stale D2BOT_RUN` (bundlepay)
 - f1468c794 12-08 20:53 `Merge agent/engflags: engflags: card result and boxes` (engflags)
 - 7d1394ea5 12-08 19:50 `Merge agent/palearned: palearned: fix leak, result` (palearned)
-- 1d78cfddc 12-08 19:32 `Merge agent/soaktoken: soaktoken: leakcheck-clean test` (soaktoken)
-- bbe0b9e95 12-08 18:40 `Merge agent/knobh2: Merge branch 'main' into knobh2` (knobh2)
 <!-- statusgen:end -->
