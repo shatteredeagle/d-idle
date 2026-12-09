@@ -428,6 +428,7 @@ docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
 docs/process/run-labels.md  credit-runner  vfromgate
 docs/process/soak-gates.md  credit-runner  soaktrip
+docs/process/soak-gates.md  credit-runner  soaktrip2
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
@@ -981,7 +982,9 @@ tools/macsoak.sh  credit-runner  macsoakprog
 tools/macsoak.sh  credit-runner  soakplan
 tools/macsoak.sh  credit-runner  soaktoken
 tools/macsoak.sh  credit-runner  soaktrip
+tools/macsoak.sh  credit-runner  soaktrip2
 tools/macsoak_test.sh  credit-runner  soaktrip
+tools/macsoak_test.sh  credit-runner  soaktrip2
 tools/preflight-local.sh  credit-runner  effcfg
 tools/provingground/  credit-runner  effcfg
 tools/provingground/bossarena.sh  credit-runner  arenagates

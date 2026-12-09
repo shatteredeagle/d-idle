@@ -215,6 +215,7 @@
 | soaktrip | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/soaktrip.json`<br>`cmd/d2bot/apppreset_row_test.go`<br>`docs/process/soak-gates.md`<br>`backlog/tasks` | - |
 | labdriver | proposed | - | `tools/labdriver`<br>`docs/process/lab-driver.md` | - |
 | effcfg | proposed | - | `cmd/effcfg/`<br>`internal/effcfg/`<br>`internal/apppreset/`<br>`release/features.json`<br>`docs/process/effective-config.md`<br>`internal/scenario/d2dargs.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/gearpolicy.go`<br>`cmd/d2bot/effcfg_test.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/effcfg_test.go`<br>`tools/preflight-local.sh`<br>`tools/ci/`<br>`internal/scenario/result.go`<br>`tools/provingground/` | - |
+| soaktrip2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/process/soak-gates.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -302,6 +303,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- afdfad4f1 12-09 12:52 `Merge agent/soaktrip2: soaktrip2: merc tripwire counts from the Blood Raven kill, hour-6 Blood Raven checkpoint` (soaktrip2)
 - 9321b3c14 12-09 12:29 `Merge agent/effcfg: Merge branch 'main' into effcfg` (effcfg)
 - 3b8450783 12-09 12:27 `Merge branch 'main' into effcfg` (-)
 - 20269e599 12-09 12:24 `Merge agent/labdriver: Merge branch 'main' into labdriver` (labdriver)
@@ -311,5 +313,4 @@
 - 26d9a11ba 12-09 12:18 `Merge agent/soaktrip: soaktrip: card result` (soaktrip)
 - d8638fb5a 12-09 12:02 `Merge agent/decomp52: Merge branch 'main' into decomp52` (decomp52)
 - ef0cf889c 12-09 12:00 `Merge branch 'main' into decomp52` (-)
-- 5935fc201 12-09 11:55 `Merge agent/setupfail-review: setupfail: register of setup-caused run failures, root causes, recommendations` (setupfail-review)
 <!-- statusgen:end -->
