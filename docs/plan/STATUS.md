@@ -228,6 +228,7 @@
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | adr0036 | proposed | - | `docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/grills/0006-idle-vs-play-balance/outcome.md` | - |
 | classfloor | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/leveler`<br>`cmd/d2bot/autoallocwire.go` | - |
+| adr0036acc | proposed | - | `docs/grills/0006-idle-vs-play-balance/outcome.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -315,6 +316,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a7dd8ea2b 12-09 16:08 `Merge agent/adr0036acc: Merge branch 'main' into adr0036acc` (adr0036acc)
+- b1bbe728b 12-09 16:06 `Merge branch 'main' into adr0036acc` (-)
 - 4d638b75c 12-09 16:00 `Merge agent/classfloor: classfloor: fix card owns and result` (classfloor)
 - 077639e52 12-09 15:45 `Merge agent/adr0036: Merge branch 'main' into adr0036` (adr0036)
 - d28246cb3 12-09 15:44 `Merge branch 'main' into adr0036` (-)
@@ -323,6 +326,4 @@
 - eb1dd2441 12-09 15:32 `Merge agent/soak-armor: Merge branch 'main' into soakarmor` (soak-armor)
 - 8b65a903b 12-09 15:31 `Merge branch 'main' into soakarmor` (-)
 - efb2de826 12-09 15:28 `Merge agent/soakboss: soakboss: result line` (soakboss)
-- 79f59fe68 12-09 14:44 `Merge agent/rel016-fix: rel016fix: fill the card result line` (rel016-fix)
-- 5228a2aba 12-09 14:39 `Merge agent/rel016-docs: rel016docs: card result` (rel016-docs)
 <!-- statusgen:end -->
