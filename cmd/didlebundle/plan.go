@@ -194,7 +194,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
 		"--d2d-class", class, "--goals", s.Goals}
 	// One argv word: d2bot splits it. User decision 2026-12-01: the item and vault verbs are on (without them the bot
-	// logs "vault is inert"); 2026-12-08 adds --vault-pay; --lab-verbs is the lab's and is not shipped.
+	// logs "vault is inert"); 2026-12-08 adds --vault-pay and --read-combat (reads only); --lab-verbs is the lab's and is not shipped.
 	d2dArgs := D2DArgs
 	if !in.Realtime {
 		d2dArgs = "--lockstep " + d2dArgs
@@ -219,7 +219,7 @@ const TapFPS = "25"
 //
 // User decision 2026-12-08 (reverses 2026-12-01 "never --vault-pay"): the vault verbs and the player-paid vault cost are on
 // by default. --lab-verbs, --lockstep (added only for the lab clock), --no-save and --respec-verb are never shipped.
-const D2DArgs = "--item-verbs --vault-verbs --vault-pay"
+const D2DArgs = "--item-verbs --vault-verbs --vault-pay --read-combat"
 
 // MeasuredEnv are the variables that mark a measured run. d2d and the bot silently refuse paygold and direct equip when
 // one is set, so a stale value in the player's environment must not reach the children.
