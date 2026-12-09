@@ -37,7 +37,13 @@ func (db *DB) StatLines(props string) []string {
 		if e1 != nil || e2 != nil || e3 != nil || s == nil {
 			continue
 		}
-		e := &ent{s: s, param: par, val: s.FromMemory(val)}
+		// A zero value is never rolled; dropped so no line reads "+0 to Life".
+		if val == 0 {
+			continue
+		}
+		// No ValShift undo: the list comes from the save reader (item.decode), whose life and mana are already in whole
+		// points (S: fixtures "7:0:20" = +20 Life); shifting by 8 turned every value below 256 into 0.
+		e := &ent{s: s, param: par, val: val}
 		ents = append(ents, e)
 		if _, dup := byName[lc(s.Name)]; !dup {
 			byName[lc(s.Name)] = e
