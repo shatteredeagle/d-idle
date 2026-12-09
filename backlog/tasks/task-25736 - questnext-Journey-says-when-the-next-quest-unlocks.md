@@ -18,6 +18,7 @@ lane: next
 ship: on
 evidence: "display only: GET /api/quests carries next when no offer exists"
 verified: U
+wireframe: n/a
 result: "Not verified live. When no quest is on offer, GET /api/quests carries next and the Journey and strip say No quest available. Next: Den of Evil at level 3 (or: The Guardian, finish Khalims Will first / Radaments Lair needs Act 2 / All quests done for this difficulty). Release note: the Journey now says when the next quest unlocks."
 owns:
   - "internal/questboard/nextunlock.go"
