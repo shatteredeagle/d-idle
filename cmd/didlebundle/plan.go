@@ -160,7 +160,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		class = strconv.Itoa(*s.Class)
 	}
 
-	env := append([]string(nil), in.BaseEnv...)
+	env := stripMeasured(in.BaseEnv)
 	env = append(env,
 		"D2BOT_DATA="+in.L.Data,
 		// d2d honours this on every OS: saves in <data>/save, d2d.cfg and d2d.log beside it. Absolute, so the engine's
@@ -194,7 +194,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
 		"--d2d-class", class, "--goals", s.Goals}
 	// One argv word: d2bot splits it. User decision 2026-12-01: the item and vault verbs are on (without them the bot
-	// logs "vault is inert"); --vault-pay is the sandbox's and --lab-verbs the lab's, neither is shipped.
+	// logs "vault is inert"); 2026-12-08 adds --vault-pay; --lab-verbs is the lab's and is not shipped.
 	d2dArgs := D2DArgs
 	if !in.Realtime {
 		d2dArgs = "--lockstep " + d2dArgs
@@ -216,7 +216,44 @@ func BuildPlan(in PlanInput) (Plan, error) {
 const TapFPS = "25"
 
 // D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags).
-const D2DArgs = "--item-verbs --vault-verbs"
+//
+// User decision 2026-12-08 (reverses 2026-12-01 "never --vault-pay"): the vault verbs and the player-paid vault cost are on
+// by default. --lab-verbs, --lockstep (added only for the lab clock), --no-save and --respec-verb are never shipped.
+const D2DArgs = "--item-verbs --vault-verbs --vault-pay"
+
+// MeasuredEnv are the variables that mark a measured run. d2d and the bot silently refuse paygold and direct equip when
+// one is set, so a stale value in the player's environment must not reach the children.
+var MeasuredEnv = []string{"D2BOT_RUN", "D2D_MEASURED_RUN"}
+
+// StaleMeasured returns the MeasuredEnv names set (non-empty) in env.
+func StaleMeasured(env []string) []string {
+	var out []string
+	for _, n := range MeasuredEnv {
+		for _, kv := range env {
+			if v, ok := strings.CutPrefix(kv, n+"="); ok && v != "" {
+				out = append(out, n)
+				break
+			}
+		}
+	}
+	return out
+}
+
+func stripMeasured(env []string) []string {
+	var out []string
+	for _, kv := range env {
+		drop := false
+		for _, n := range MeasuredEnv {
+			if strings.HasPrefix(kv, n+"=") {
+				drop = true
+			}
+		}
+		if !drop {
+			out = append(out, kv)
+		}
+	}
+	return out
+}
 
 // DashboardURL is the page the app opens: the loopback address plus the token d2bot created in the token file (the
 // owner is "logged in" by the URL, decision D6; the same /watch?t= form d2bot play prints). Without a token yet it
