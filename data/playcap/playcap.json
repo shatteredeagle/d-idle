@@ -1,0 +1,4 @@
+{
+  "minutes": 60,
+  "note": "ADR 0036 item 6: minutes of play time after the player's last action before the hero parks in town and waits for the player; 0 turns the cap off. The packaged app only; lab runs (D2BOT_RUN) never park."
+}
