@@ -188,6 +188,7 @@
 | rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
 | clfix | proposed | - | `packaging/release.sh` | - |
 | vaultgold | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`data/darklaunch/items.advisor.json` | - |
+| nightflake | proposed | - | `internal/invdesk/capflap_test.go`<br>`cmd/didleboot/dev_test.go`<br>`cmd/d2soak/zz_e2e_telemetry_test.go` | - |
 | act2val | proposed | - | `docs/research/act2-validation-plan-2026-12-09.md` | - |
 | decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
 | decomp47 | proposed | - | `docs/research/decomp47-missile-flight-hitrecovery-trace.md`<br>`tools/emu/d47_life.py`<br>`tools/emu/d47_flinch.py` | - |
@@ -280,6 +281,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b7c7630b0 12-09 00:54 `Merge agent/nightlytriage: Merge branch 'main' into nightflake` (nightlytriage)
+- c61ccdfa8 12-09 00:48 `Merge branch 'main' into nightflake` (-)
 - ee5c3b650 12-09 00:44 `Merge agent/decomp48: Merge branch 'main' into decomp48` (decomp48)
 - eb454b4a4 12-09 00:44 `Merge agent/decomp45: Merge branch 'main' into decomp45` (decomp45)
 - 8025b000b 12-09 00:44 `Merge agent/decomp47: Merge branch 'main' into decomp47` (decomp47)
@@ -288,6 +291,4 @@
 - d5f2a262b 12-09 00:37 `Merge branch 'main' into decomp45` (-)
 - 7839891d4 12-09 00:37 `Merge branch 'main' into decomp47` (-)
 - 4b9d111b4 12-09 00:37 `Merge branch 'main' into vaultgold` (-)
-- 4507f6476 12-09 00:36 `Merge agent/act2offline: Merge branch 'main' into act2offline` (act2offline)
-- 1ea58a73b 12-09 00:33 `Merge branch 'main' into act2offline` (-)
 <!-- statusgen:end -->

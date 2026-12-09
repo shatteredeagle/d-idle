@@ -26,6 +26,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into nightflake <!--sg:agent/nightlytriage-->
 - Merge branch 'main' into decomp48 <!--sg:agent/decomp48-->
 - Merge branch 'main' into decomp45 <!--sg:agent/decomp45-->
 - Merge branch 'main' into decomp47 <!--sg:agent/decomp47-->

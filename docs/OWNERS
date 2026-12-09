@@ -196,6 +196,8 @@ cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/validate.go  credit-runner  labelpredict
 cmd/d2scenario/validate_test.go  credit-runner  labelpredict
+cmd/d2soak/zz_e2e_telemetry_test.go  credit-runner  nightflake
+cmd/didleboot/dev_test.go  credit-runner  nightflake
 cmd/didlebundle  credit-runner  bundlepay
 cmd/didlebundle  credit-runner  readcombat
 cmd/didlebundle/  credit-runner  bundleuserdir
@@ -681,6 +683,7 @@ internal/env/tuning_town.go  credit-runner  knobh2
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/evasive.go  credit-runner  wiredeliv
+internal/invdesk/capflap_test.go  credit-runner  nightflake
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcenergy2
