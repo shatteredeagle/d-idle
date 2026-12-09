@@ -97,7 +97,7 @@ apicall() {
     done
   fi
   body=${5:-}
-  { printf 'header = "Authorization: Bearer %s"\n' "$tok"; printf 'header = "Origin: http://127.0.0.1:%s"\n' "$2"
+  { printf 'header = "Authorization: Bearer %s"\n' "$tok"; printf 'header = "Origin: http://127.0.0.1:%s"\n' "${orgport:-$2}"
     [ -z "$body" ] || printf 'header = "Content-Type: application/json"\n'; } |
     curl -sf -m 10 -K - -X "$1" ${body:+--data-raw "$body"} "http://127.0.0.1:$2$3"
 }
@@ -306,7 +306,8 @@ while [ "$i" -lt "$samples" ]; do
   dsh=$(printf '%s' "$st" | sed -n 's/.*"dashboard": *"\([^"]*\)".*/\1/p'); wpt=$(printf '%s' "$st" | sed -n 's/.*"Watch": *\([0-9]*\).*/\1/p' | head -n 1)
   apt=$(printf '%s' "$st" | sed -n 's/.*"Answer": *\([0-9]*\).*/\1/p' | head -n 1)
   if [ "${SOAK_TAP_S:-0}" -gt 0 ] && [ $(( $(date +%s) - ${lasttap:-0} )) -ge "$SOAK_TAP_S" ] && [ -n "$apt" ] && [ -n "$dsh" ]; then
-    if apicall POST "$apt" /api/playcap/resume "$dsh" '{}' >/dev/null; then note "tap ok"; else note "tap failed"; fi
+    # the answer port refuses an Origin of its own port (V: 403 origin not allowed); the viewer's port (or none) is accepted
+    if orgport=$wpt apicall POST "$apt" /api/playcap/resume "$dsh" '{}' >/dev/null; then note "tap ok"; else note "tap failed"; fi
     lasttap=$(date +%s)
   fi
   pc=""; [ -z "$wpt" ] || [ -z "$dsh" ] || pc=$(apicall GET "$wpt" /api/playcap "$dsh" 2>/dev/null) || true
