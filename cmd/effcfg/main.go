@@ -2,6 +2,7 @@
 // release/features.json (docs/process/effective-config.md).
 //
 //	go run ./cmd/effcfg --app                      the packaged app (ladder preset, overlay on)
+//	go run ./cmd/effcfg --app --state DIR          also layer DIR/tuning.json (source "dashboard") over the preset
 //	go run ./cmd/effcfg --lab                      the Proving Ground default
 //	go run ./cmd/effcfg --scenario ROW [--class C] one scenario row
 //	go run ./cmd/effcfg --app --check              also assert release/features.json (exit 1 on a miss)
@@ -32,6 +33,7 @@ func run(args []string, stdout, stderr *os.File) int {
 	row := fs.String("scenario", "", "resolve this scenario row id")
 	class := fs.String("class", "", "class name for a scenario row (default Sorceress)")
 	repo := fs.String("repo", ".", "repository root")
+	state := fs.String("state", "", "instance state dir whose tuning.json (dashboard edits) is layered last, as the bot does")
 	cfgFile := fs.String("config", "", "bot config JSON whose tuning is layered last")
 	check := fs.Bool("check", false, "assert release/features.json against the app config (needs --app)")
 	caps := fs.String("caps", "", "with --check: the engine's capability names, comma separated (from its `caps` reply)")
@@ -39,7 +41,7 @@ func run(args []string, stdout, stderr *os.File) int {
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
-	in := effcfg.Input{Repo: *repo, Class: *class, ConfigFile: *cfgFile}
+	in := effcfg.Input{Repo: *repo, Class: *class, ConfigFile: *cfgFile, StateDir: *state}
 	switch {
 	case *app && !*lab && *row == "":
 		in.Mode = effcfg.ModeApp
