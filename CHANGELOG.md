@@ -7,6 +7,15 @@ Marks: **live** = a live result is named in the merge subject or in `docs/` (see
 section 1); **offline** = unit tests, simulation or fake memory only; **research** = documents only. When a line says nothing
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
+## didle 0.1.6 (first stable release, prepared 2026-12-08, not yet tagged)
+Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel stable, seq 7.
+- 0.1.4 on Linux and Windows cannot update itself to 0.1.6: one manual reinstall (the shared MANIFEST.json lists macOS too); 0.1.5 can use `didle --update`.
+- d.idle mode on by default: Marks bank, currency rows, ladder runewords (offline tested).
+- Engine flags on: gold Reveal and Identify all, vault shop, instant sell (only on your order), summon counts for Necromancer and Druid.
+- A hero with no plan chosen gets its class default plan automatically.
+- Updates: Settings and Setup wizard step with a Check now button; automatic checks stay off by default; one MANIFEST for all platforms.
+- Not in this release: the Plan page respec (`respec.planSwitch`) is off. No new Verified numbers; the Mac soak of 0.1.5 shows plumbing PASS, progression not shown.
+
 ## didle 0.1.5 (pre-release, release candidate, 2026-12-07)
 Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`; fork engine unchanged from 0.1.4.
 - Dashboard rebuilt: one header on every page, Live without questions, Policy, Return, Setup flow, Journey, Vault, Hall (offline and fixtures, not hand-checked on every screen).
