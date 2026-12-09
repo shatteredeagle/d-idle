@@ -1653,6 +1653,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `process/`
 
+- [soak-gates.md](process/soak-gates.md): Soak gates: what must be green before an 8 h soak starts (status: current (card soaktrip, 2026-12-09). Source: `docs/research/setup-failures-fable-review-2026-12-09.md`...)
 - [soak-mac-2026-12-08.md](process/soak-mac-2026-12-08.md): Mac 8 hour soak, didle 0.1.5 bundle on the M4 (card soakmac1208, TASK-16600) (status: running. Started 2026-12-08 00:14 EST, ends about 08:15 EST. Tags: V = seen this run, U = unverified.)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)
 - [soak-analysis.md](soak-analysis.md): Soaky soak analysis (SOAKANALYSIS, 2026-10-29) (status: SUPERSEDED in part: pre-fix baseline; the approved death rule is plan-v2 section 10.2 and...)

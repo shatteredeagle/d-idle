@@ -1,0 +1,17 @@
+{
+ "soaktrip_app_preset": {
+  "key": "soaktrip",
+  "decided": "2026-12-09 (coordinator brief, card soaktrip)",
+  "registered_before_any_run": true,
+  "claim": "Fresh Paladin and Sorceress on the d.idle app preset kill Andariel with no setup write and no board taps",
+  "seeds": {
+   "app-preset": [
+    5300,
+    5301,
+    5302,
+    5303
+   ]
+  },
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}

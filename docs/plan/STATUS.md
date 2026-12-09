@@ -209,6 +209,9 @@
 | decomparms | proposed | - | `internal/combat/affix.go`<br>`internal/combat/danger.go`<br>`internal/combat/dangerwire.go`<br>`internal/combat/dangerhit.go`<br>`internal/combat/dangerhit.json`<br>`internal/combat/dangerhit_test.go`<br>`internal/combat/hard.go`<br>`internal/env/tuning_combat.go`<br>`tools/provingground/scenarios`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/decomparms.json`<br>`data/darklaunch`<br>`docs/knobs.md`<br>`docs/research/decomp-arms-2026-12-09.md` | - |
 | decomp51 | proposed | - | `docs/research/decomp51-shaman-raise-d2d-harness.md`<br>`tools/emu/dp51_game_oracle.py`<br>`tools/emu/dp51_d2d_raise.py`<br>`docs/research/data/decomp51-game-grid.txt`<br>`docs/research/data/decomp51-d2d-run.txt`<br>`docs/research/data/decomp51-act1-pop.txt` | - |
 | dp51rev | proposed | - | `docs/research/decomp51-review-2026-12-09.md` | - |
+| setupfail | in-progress | - | `docs/research/setup-failures-fable-review-2026-12-09.md` | - |
+| decomp52 | proposed | - | `docs/research/decomp52-act1-head-replay-2026-12-09.md`<br>`tools/emu/d52_replay.sh`<br>`tools/emu/d52_patch.py`<br>`tools/emu/d52_count.py`<br>`tools/emu/d52_gen.sh`<br>`docs/research/data/decomp52-counts.txt` | - |
+| soaktrip | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/soaktrip.json`<br>`cmd/d2bot/apppreset_row_test.go`<br>`docs/process/soak-gates.md`<br>`backlog/tasks` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -296,14 +299,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 26d9a11ba 12-09 12:18 `Merge agent/soaktrip: soaktrip: card result` (soaktrip)
+- d8638fb5a 12-09 12:02 `Merge agent/decomp52: Merge branch 'main' into decomp52` (decomp52)
+- ef0cf889c 12-09 12:00 `Merge branch 'main' into decomp52` (-)
+- 5935fc201 12-09 11:55 `Merge agent/setupfail-review: setupfail: register of setup-caused run failures, root causes, recommendations` (setupfail-review)
 - 11c70f77a 12-09 11:31 `Merge agent/dp51rev: Merge branch 'main' into dp51rev` (dp51rev)
 - e5e0345ae 12-09 11:29 `Merge branch 'main' into dp51rev` (-)
 - 9742b8681 12-09 11:25 `Merge agent/dp51: Merge branch 'main' into decomp51` (dp51)
 - 0fd69273a 12-09 11:23 `Merge branch 'main' into decomp51` (-)
 - 7e92d8985 12-09 11:17 `Merge agent/decomparms: Merge branch 'main' into decomparms` (decomparms)
 - 20fe53afd 12-09 11:15 `Merge branch 'main' into decomparms` (-)
-- b79aa4621 12-09 11:09 `Merge agent/questnext: questnext: wireframe n/a (copy only)` (questnext)
-- 6586fb7a0 12-09 09:26 `Merge agent/phase2-interim: Merge branch 'main' into phase2int` (phase2-interim)
-- f103ec584 12-09 09:25 `Merge agent/fidelity-edits: Merge branch 'main' into fidelity-apply` (fidelity-edits)
-- ac8802910 12-09 09:23 `Merge branch 'main' into phase2int` (-)
 <!-- statusgen:end -->
