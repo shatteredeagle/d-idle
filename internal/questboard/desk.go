@@ -457,7 +457,7 @@ func (d *Desk) build() View {
 		if qerr != nil {
 			continue
 		}
-		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready", AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
+		row := QuestRow{ID: qv.ID, Title: qv.Title, Act: q.Act, State: qv.State, Auto: plan.AutoStart(status.Diff, qv.ID) || q.AutoStart == "ready" || (q.AutoStart == "allowed" && x.autoAll()), AutoOK: q.AutoStart == "allowed", Chunks: []ChunkRow{}}
 		if q.AutoStart == "ready" {
 			row.Boss = q.Boss
 		}
@@ -506,7 +506,7 @@ func (d *Desk) build() View {
 			}
 			var off *OfferView
 			if cv.State == Ready {
-				o := d.offer(q, c, cv, plan.AutoStart(status.Diff, qv.ID), !busy, class, level, v.Paused, status.Diff, l)
+				o := d.offer(q, c, cv, plan.AutoStart(status.Diff, qv.ID) || (q.AutoStart == "allowed" && x.autoAll()), !busy, class, level, v.Paused, status.Diff, l)
 				if busy && status.Active.State == Blocked && !v.Paused {
 					// a parked head holds every other chunk: say so, not "another chunk is running"
 					o.Why = d.title(status.Active.Quest) + " is paused and holds the board."
