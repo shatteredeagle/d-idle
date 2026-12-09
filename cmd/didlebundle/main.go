@@ -402,6 +402,9 @@ func run(ctx context.Context, args []string, d deps) int {
 			"Copy %s.d2s (and its .key/.ma0 files) from that folder into %s, or pick another --name; nothing was started or created.",
 			set.Name, legacyWhere(d.SaveDirs, l.Data), filepath.Join(l.Data, "save"), set.Name, filepath.Join(l.Data, "save"))
 	}
+	if stale := StaleMeasured(d.Environ); len(stale) > 0 {
+		fmt.Fprintf(d.Stderr, "didle: warning: %s is set in this environment (a measured-run marker); it is removed for the game and the bot, which would otherwise refuse paygold and direct equip. Unset it to silence this.\n", strings.Join(stale, ", "))
+	}
 	runDir := RunDir(d.Getenv, d.Tmp, d.UID, l.Data)
 	ports, err := PickPorts(d.Listen)
 	if err != nil {

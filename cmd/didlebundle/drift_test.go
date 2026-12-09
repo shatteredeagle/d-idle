@@ -228,15 +228,17 @@ func TestEntrypointDriftFlags(t *testing.T) {
 		}
 	}
 
-	// The engine flags differ from the sandbox by decision (2026-12-01): the bundle ships the verbs and never
-	// --vault-pay (the sandbox profile keeps it) or --lab-verbs.
-	if D2DArgs != "--item-verbs --vault-verbs" {
-		t.Errorf("bundle d2d args %q, want the item and vault verbs", D2DArgs)
+	// The bundle ships the item and vault verbs and --vault-pay (user decision 2026-12-08), never the lab flags.
+	if D2DArgs != "--item-verbs --vault-verbs --vault-pay" {
+		t.Errorf("bundle d2d args %q, want the item verbs, vault verbs and vault pay", D2DArgs)
 	}
-	for _, f := range []string{"--vault-pay", "--lab-verbs"} {
+	for _, f := range []string{"--lab-verbs", "--no-save", "--respec-verb"} {
 		if strings.Contains(strings.Join(live.Bot.Args, " "), f) {
 			t.Errorf("the bundle passes %s", f)
 		}
+	}
+	if strings.Contains(strings.Join(live.Bot.Args, " "), "--lockstep") {
+		t.Errorf("the realtime bundle passes --lockstep")
 	}
 
 	// the tap: the entrypoint line plus the tester's -jpeg
