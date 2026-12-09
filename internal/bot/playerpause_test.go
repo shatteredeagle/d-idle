@@ -59,8 +59,9 @@ func TestPlayerPauseInTownStopsAtOnce(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		g := pauseRig(t, class, 1)
 		g.run()
-		g.r.Start(reach(10))
+		// Pause first: with Start first the loop can take its first step (a walk home) before the request lands.
 		g.r.PlayerPause(true)
+		g.r.Start(reach(10))
 		g.waitFor("paused", func() bool { return g.pauseState() == PausePaused })
 		if n := g.w.count("totown"); n != 0 {
 			t.Fatalf("%v: walked home from town: %d", class, n)
