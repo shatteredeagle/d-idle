@@ -154,6 +154,7 @@ cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
 cmd/d2bot/apppreset_row_test.go  credit-runner  soaktrip
+cmd/d2bot/autoallocwire.go  credit-runner  classfloor
 cmd/d2bot/autoallocwire.go  credit-runner  strfloor
 cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
 cmd/d2bot/behaviors.go  live-agent  engagefix
@@ -697,10 +698,13 @@ internal/combat/upkeep.go  live-agent  palskills
 internal/currency/registry.json  credit-runner  marks
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  beltrefill
+internal/d2/classtraits.go  credit-runner  classfloor
 internal/d2/classtraits.go  credit-runner  packbuffer
 internal/d2/classtraits.json  credit-runner  beltrefill
+internal/d2/classtraits.json  credit-runner  classfloor
 internal/d2/classtraits.json  credit-runner  packbuffer
 internal/d2/classtraits_test.go  credit-runner  beltrefill
+internal/d2/classtraits_test.go  credit-runner  classfloor
 internal/d2/classtraits_test.go  credit-runner  packbuffer
 internal/d2dcombat/rig.go  live-agent  engagefix
 internal/d2dctl/respec.go  credit-runner  respecdriver
@@ -769,6 +773,7 @@ internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/evasive.go  credit-runner  wiredeliv
 internal/invdesk/capflap_test.go  credit-runner  nightflake
+internal/leveler  credit-runner  classfloor
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcenergy2
