@@ -1,0 +1,15 @@
+grid cases 3844 (aip4 10/24/26/40, dx and dy -60..60 step 4), far corpses 4
+d2d before (BIN_BEFORE:test_dp51_before): game.exe vs d2d differ in 3256 of 3844 grid cases, 4 of 4 far corpses; d2d vs its expression dx^2 + dy^2 <= aip4^2 differ in 0 of 3848
+  aip4 10: game found  961, d2d found   21, differ  940
+  aip4 24: game found  961, d2d found  113, differ  848
+  aip4 26: game found  961, d2d found  137, differ  824
+  aip4 40: game found  961, d2d found  317, differ  644
+  first differing (aip4, dx, dy, game, d2d): [(10, -60, -60, 1, 0), (10, -60, -56, 1, 0), (10, -60, -52, 1, 0), (10, -60, -48, 1, 0)]
+  aip4 24, dy 0: farthest dx d2d raises: 24
+d2d after (BIN_AFTER:test_dp51_shaman_raise): game.exe vs d2d differ in 0 of 3844 grid cases, 0 of 4 far corpses; d2d vs its expression dx^2 + dy^2 <= aip4^2 differ in 3260 of 3848
+  aip4 10: game found  961, d2d found  961, differ    0
+  aip4 24: game found  961, d2d found  961, differ    0
+  aip4 26: game found  961, d2d found  961, differ    0
+  aip4 40: game found  961, d2d found  961, differ    0
+  first differing (aip4, dx, dy, game, d2d): []
+  aip4 24, dy 0: farthest dx d2d raises: 500

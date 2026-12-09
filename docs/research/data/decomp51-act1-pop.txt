@@ -1,0 +1,4 @@
+game.exe room fill (ms_spawn.py via ms_run.sh, seeds 1-8, Normal): units per seed
+Blood Moor all 99.1 {'fallen1': 55.25, 'other': 43.88}
+Cold Plains all 204.2 {'fallen1': 107.62, 'fallenshaman1': 24.5, 'other': 72.12}
+Stony Field all 151.5 {'fallen1': 15.38, 'fallen2': 31.12, 'fallenshaman1': 3.5, 'other': 101.5}
