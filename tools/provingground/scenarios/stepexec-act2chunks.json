@@ -688,7 +688,9 @@
     "nodes": [
      "travel_arcane",
      "find_summoner",
-     "kill_summoner"
+     "kill_summoner",
+     "touch_journal",
+     "thanks_atma"
     ]
    },
    "touches": [
@@ -833,9 +835,15 @@
    "assert": [
     {
      "kind": "quest_bits",
+     "record": 12,
+     "set": 1,
+     "why": "V fork source (ArcaneQuest::journal_credit): the journal credits record 12 bit 0, not record 13; U live"
+    },
+    {
+     "kind": "quest_bits",
      "record": 13,
      "set": 1,
-     "why": "U docs/progression/quests.md: the Summoner quest word"
+     "why": "V fork source (SummonerQuest::said): record 13 bit 0 comes only from the town thanks talk, after the kill word 0x2002 (which that talk turns into 0x2001); U live"
     },
     {
      "kind": "log_line",
