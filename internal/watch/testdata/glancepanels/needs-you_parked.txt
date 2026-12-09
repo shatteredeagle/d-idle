@@ -1,0 +1,20 @@
+<div class="d-panel">
+  <div class="d-slotbody">
+    <div class="n-head">
+      <span> "What the hero sees"
+      <button class="n-dots" data-key="menu" data-more="" aria-haspopup="true" aria-label="All notes and notification setting" type="button"> "..."
+    <div class="n-list" data-scroll="">
+      <div class="n-row" data-id="playcap:parked" data-need="warn" title="Parked: waiting for you - tap Start on a quest, or any order, to send the hero on">
+        <span class="n-shape">
+        <span class="n-t">
+          <b> "Parked: waiting for you"
+          <span class="n-s"> " tap Start on a quest, or any order, to send the hero on"
+    <div class="n-pop" aria-label="Everything the hero sees" popover="auto" role="dialog">
+      <div class="n-all">
+        <div class="n-row" data-id="playcap:parked" data-need="warn" title="Parked: waiting for you - tap Start on a quest, or any order, to send the hero on">
+          <span class="n-shape">
+          <span class="n-t">
+            <b> "Parked: waiting for you"
+            <span class="n-s"> " tap Start on a quest, or any order, to send the hero on"
+      <button class="n-sw" data-key="notify" data-on="0" aria-checked="false" role="switch" type="button"> "Desktop notification for a new red alert"
+        <em> "off"

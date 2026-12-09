@@ -63,12 +63,15 @@ const gear = need('gear', 'danger', 'Weapon broken', 'repair is about 180 gold',
 const raven = Object.assign(need('raven', 'warn', 'Go for Blood Raven at level 9?', '', [verb('Go now', '/api/orders', { verb: 'go', zone: 'Cold Plains' }), verb('Not yet', '/api/journey/hold')]), { kind: 'proposal' });
 const belt = need('belt', 'info', 'Belt is empty', 'buy potions in town', [verb('Buy', '/api/buy')]);
 const merc = need('merc', 'warn', 'Mercenary is dead', '', [verb('Revive', '/api/merc/revive')]);
+const parked = need('playcap:parked', 'warn', 'Parked: waiting for you', 'tap Start on a quest, or any order, to send the hero on', [verb('Resume', '/api/playcap/resume', {})]);
+const soon = need('playcap:soon', 'info', 'The hero checks in at the cap in 8 min', 'any tap on the dashboard restarts the clock');
 const stash = need('stash', 'info', 'Stash is full', '', []);
 const glance = (o) => Object.assign({ schema: 'watch.glance/1', needs: [], health: {}, progress: {} }, o);
 
 // ---- needs-you
 const NY = {
   empty: [], 'one-red': [gear], 'red-amber': [raven, gear], 'five-rows': [gear, raven, belt, merc, stash],
+  parked: [parked], 'check-in-soon': [soon],
 };
 for (const [st, needs] of Object.entries(NY)) {
   const r = render('needs-you', glance({ needs }));
