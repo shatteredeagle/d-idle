@@ -1,0 +1,10 @@
+{
+ "forkflip_engine_control": {
+  "key": "forkflip",
+  "decided": "2026-12-09 (coordinator brief, card forkflip)",
+  "registered_before_any_run": true,
+  "claim": "Engine control after the lab line switch to didle/rebase-20261208: one fresh Paladin and one fresh Sorceress run of the paired -b chicken rows on the new engine, same setup and build as the phase-2 arms (which ran on engine d7e6d7769). Controls only, no arm comparison and no default recommendation.",
+  "seeds": {"paladin": [3020], "sorceress": [3021]},
+  "judge": "runner boss_killed, status, no_writes (writes after start 0); no setup beyond the row's own, so not CHEATED"
+ }
+}
