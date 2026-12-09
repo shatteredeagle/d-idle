@@ -22,6 +22,7 @@ import (
 	"d2lod-bot/internal/leveler/townvendor"
 	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/nav"
+	"d2lod-bot/internal/playcap"
 	"d2lod-bot/internal/points"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/repair"
@@ -42,6 +43,7 @@ type runnerRef struct {
 	qd   *questboard.Desk            // the quest board desk (questwire.go); nil until wireQuestBoard
 	pd   *points.Desk                // the points desk (pointswire.go); nil until wirePoints
 	hold atomic.Pointer[d2.Snapshot] // a fresh snapshot the desk reads while a vault Equip runs (deskSnap)
+	pc   *playcap.Cap                // the play-time cap (playcapwire.go); nil in a measured run
 	aw   *agencyWire                 // the shadow skill planner (agencywire.go); nil without game tables
 }
 

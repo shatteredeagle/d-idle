@@ -1,0 +1,1 @@
+# decomp55 E1 check: upstream main 0142971cb (ce498c64e in), test_dp51_shaman_raise from decomp51 on the 3,848 game.exe grid cases of decomp51-game-grid.txt: d2d vs game differ 0 of 3848 (lab pin cbd04ef7b: 3,260)

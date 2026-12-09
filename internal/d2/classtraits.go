@@ -11,8 +11,12 @@ import (
 // to 29). Caster: every attack costs mana and life is thin (gear gate, den floor, merc auras). ManaNeed ranks the mana
 // dependence: 0 none, 1 occasional, 2 every attack (docs/classes/*.md section 7, S). The numbers live in classtraits.json.
 type ClassTraits struct {
-	Caster   bool `json:"caster"`
-	ManaNeed int  `json:"manaNeed"`
+	// BaseStr: the class's level 1 Strength (V: charstats.txt). StarterArmorStr (default row only): the Strength of the
+	// cheapest body armor, Quilted Armor (V: armor.txt). See StrFloorFor.
+	BaseStr         int  `json:"baseStr"`
+	StarterArmorStr int  `json:"starterArmorStr"`
+	Caster          bool `json:"caster"`
+	ManaNeed        int  `json:"manaNeed"`
 	// ManaKitBarPct: the road guard asks a caster for mana potions worth at least this
 	// percent of its max mana (rounded up, at least one, never above the flat count). 0 = the flat count (U: judgment; a
 	// 65 mana Sorceress with 30 mana potions is asked 1, one with 100 mana is asked 2 as before).
@@ -90,6 +94,14 @@ var classTraits = func() map[string]ClassTraits {
 			prev = r.FromClvl
 		}
 	}
+	for _, n := range classNames {
+		if m[n].BaseStr <= 0 {
+			panic("d2: classtraits.json: no baseStr for " + n)
+		}
+	}
+	if m[defaultTraitsRow].StarterArmorStr <= 0 {
+		panic("d2: classtraits.json: the default row has no starterArmorStr")
+	}
 	for _, k := range []string{"normal", "nightmare", "hell", "rogue"} {
 		if m[defaultTraitsRow].MercAura[k] == "" {
 			panic("d2: classtraits.json: the default row has no mercAura " + k)
@@ -114,6 +126,19 @@ func TraitsByName(name string) (ClassTraits, error) {
 		return ClassTraits{}, fmt.Errorf("d2: no class traits for %q", name)
 	}
 	return t, nil
+}
+
+// StrFloorFor is the base Strength a class needs before it can wear the cheapest body armor: Quilted Armor's requirement
+// when the class starts below it (Sorceress, Str 10), else 0 (no floor). An unknown class is an error naming it.
+func StrFloorFor(c Class) (int, error) {
+	t, err := TraitsOf(c)
+	if err != nil {
+		return 0, err
+	}
+	if need := classTraits[defaultTraitsRow].StarterArmorStr; t.BaseStr < need {
+		return need, nil
+	}
+	return 0, nil
 }
 
 // Caster reports the caster trait; false for an unknown class (a corrupt class byte is not a caster, and TraitsOf names it).

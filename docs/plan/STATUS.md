@@ -227,6 +227,12 @@
 | soakarmor | proposed | - | `docs/probes/soak-no-body-armor-2026-12-09.md` | - |
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | adr0036 | proposed | - | `docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/grills/0006-idle-vs-play-balance/outcome.md` | - |
+| unlock | proposed | - | `internal/automation`<br>`data/unlocks/automations.json`<br>`data/unlocks/unlocks.go`<br>`internal/apppreset`<br>`cmd/d2bot`<br>`internal/watch`<br>`internal/effcfg`<br>`release/features.json`<br>`tools/provingground/scenarios/apppreset.json`<br>`docs/automation-unlocks.md` | - |
+| decomp55 | proposed | - | `docs/research/decomp55-active-rooms-first-think-2026-12-09.md`<br>`tools/emu/dp55_*`<br>`docs/research/data/decomp55-*` | - |
+| classfloor | proposed | - | `internal/d2/classtraits.go`<br>`internal/d2/classtraits.json`<br>`internal/d2/classtraits_test.go`<br>`internal/leveler`<br>`cmd/d2bot/autoallocwire.go` | - |
+| playcap | proposed | - | `internal/playcap`<br>`data/playcap`<br>`internal/watch/playcapapi.go`<br>`internal/watch/playcapapi_test.go`<br>`internal/watch/funwire.go`<br>`internal/watch/testdata/glancepanels`<br>`internal/bot/playcap.go`<br>`internal/bot/playcap_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/runner.go`<br>`cmd/d2bot/playcapwire.go`<br>`cmd/d2bot/playcapwire_test.go`<br>`cmd/d2bot/glancewire.go`<br>`cmd/d2bot/behaviors.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/ladder.go`<br>`docs/playcap.md` | - |
+| adr0036acc | proposed | - | `docs/grills/0006-idle-vs-play-balance/outcome.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md` | - |
+| decomp54 | proposed | - | `docs/research/decomp54-act2-head-replay-2026-12-09.md`<br>`tools/emu/d54_gen.py`<br>`tools/emu/d54_gen.sh`<br>`tools/emu/d54_replay.sh`<br>`tools/emu/d54_count.py`<br>`docs/research/data/decomp54-counts.txt` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -314,14 +320,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 077639e52 12-09 15:45 `Merge agent/adr0036: Merge branch 'main' into adr0036` (adr0036)
-- d28246cb3 12-09 15:44 `Merge branch 'main' into adr0036` (-)
-- 03ee86b62 12-09 15:38 `Merge agent/strfloor: Merge branch 'main' into strfloor` (strfloor)
-- dfbf016e9 12-09 15:36 `Merge branch 'main' into strfloor` (-)
-- eb1dd2441 12-09 15:32 `Merge agent/soak-armor: Merge branch 'main' into soakarmor` (soak-armor)
-- 8b65a903b 12-09 15:31 `Merge branch 'main' into soakarmor` (-)
-- efb2de826 12-09 15:28 `Merge agent/soakboss: soakboss: result line` (soakboss)
-- 79f59fe68 12-09 14:44 `Merge agent/rel016-fix: rel016fix: fill the card result line` (rel016-fix)
-- 5228a2aba 12-09 14:39 `Merge agent/rel016-docs: rel016docs: card result` (rel016-docs)
-- f5d04b39a 12-09 14:09 `Merge agent/ghclean: ghclean: record of the 2026-12-09 GitHub cleanup` (ghclean)
+- 2aeaaa4cb 12-09 16:23 `Merge agent/decomp55: Merge branch 'main' into decomp55` (decomp55)
+- 02a1962fb 12-09 16:23 `Merge agent/unlock: Merge branch 'main' into unlock` (unlock)
+- 4dffedfb1 12-09 16:21 `Merge branch 'main' into decomp55` (-)
+- 860aa3d0c 12-09 16:21 `Merge branch 'main' into unlock` (-)
+- 44b2acbb5 12-09 16:10 `Merge agent/decomp54: Merge branch 'main' into decomp54` (decomp54)
+- 0d0ce2f90 12-09 16:10 `Merge agent/playcap: Merge branch 'main' into playcap` (playcap)
+- 42dc5714d 12-09 16:08 `Merge branch 'main' into decomp54` (-)
+- e7012790b 12-09 16:08 `Merge branch 'main' into playcap` (-)
+- a7dd8ea2b 12-09 16:08 `Merge agent/adr0036acc: Merge branch 'main' into adr0036acc` (adr0036acc)
+- b1bbe728b 12-09 16:06 `Merge branch 'main' into adr0036acc` (-)
 <!-- statusgen:end -->

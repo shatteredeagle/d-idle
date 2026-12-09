@@ -6,6 +6,7 @@ import (
 	"io"
 	"log/slog"
 	"reflect"
+	"strings"
 	"testing"
 )
 
@@ -126,5 +127,14 @@ func TestNeedStatsRaisesFloorAndClassFloor(t *testing.T) {
 	l.NeedStats(0, 30)
 	if f := l.floor(p); f[Str] != 40 || f[Dex] != 30 {
 		t.Fatalf("floor %v", f)
+	}
+}
+
+func TestClassFloorUnknownClassErrors(t *testing.T) {
+	if _, err := ClassFloor(&d2.Player{Class: d2.Class(42)}); err == nil || !strings.Contains(err.Error(), "Class(42)") {
+		t.Fatalf("err %v", err)
+	}
+	if f, err := ClassFloor(&d2.Player{Class: d2.Barbarian}); err != nil || f[Str] != 0 {
+		t.Fatalf("barbarian %v %v", f, err)
 	}
 }
