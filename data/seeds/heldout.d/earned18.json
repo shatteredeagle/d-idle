@@ -1,0 +1,10 @@
+{
+ "earned18_pal_from_save": {
+  "key": "earned18",
+  "decided": "2026-12-08 (coordinator brief, card palearned)",
+  "registered_before_any_run": true,
+  "claim": "Paladin started from the earned before_andariel save pal-earned-before-andariel-2628 (pre.from_save, zero setup writes) kills Andariel; fresh seeds",
+  "seeds": {"pal-from-earned-save": [3610, 3611, 3612, 3613, 3614, 3615, 3616, 3617]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
