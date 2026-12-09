@@ -219,6 +219,7 @@
 | soaktrip2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/process/soak-gates.md` | - |
 | glossaryticks | proposed | - | `GLOSSARY.md` | - |
 | andy11arm | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/andy11.json`<br>`data/darklaunch/quests.andarielGateLevel.json`<br>`docs/research/andy11-arm-2026-12-09.md`<br>`docs/knobs.md` | - |
+| winsmoke | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`tools/winsoak_test.sh`<br>`docs/process/windows-soak.md`<br>`docs/probes/windows-smoke-2026-12-09.md` | - |
 | grill0006 | proposed | - | `docs/grills/0006-idle-vs-play-balance/prebrief.md`<br>`docs/grills/README.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -307,7 +308,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a3515640 12-09 13:58 `Merge agent/winsmoke: Merge branch 'main' into winsmoke` (winsmoke)
 - 06e58f867 12-09 13:58 `Merge agent/engine-line-1209: Merge branch 'main' into engline1209` (engine-line-1209)
+- 4578cac74 12-09 13:55 `Merge branch 'main' into winsmoke` (-)
 - 534cc5add 12-09 13:55 `Merge branch 'main' into engline1209` (-)
 - 07a83e6f3 12-09 13:55 `Merge agent/grill0006: Merge branch 'main' into grill0006` (grill0006)
 - 6da2a1603 12-09 13:53 `Merge branch 'main' into grill0006` (-)
@@ -315,6 +318,4 @@
 - f2b3454f6 12-09 13:40 `Merge branch 'main' into andy11arm` (-)
 - af537c088 12-09 13:39 `Merge agent/glossary-ticks: glossaryticks: define mode end tick and strike tick` (glossary-ticks)
 - afdfad4f1 12-09 12:52 `Merge agent/soaktrip2: soaktrip2: merc tripwire counts from the Blood Raven kill, hour-6 Blood Raven checkpoint` (soaktrip2)
-- 9321b3c14 12-09 12:29 `Merge agent/effcfg: Merge branch 'main' into effcfg` (effcfg)
-- 3b8450783 12-09 12:27 `Merge branch 'main' into effcfg` (-)
 <!-- statusgen:end -->
