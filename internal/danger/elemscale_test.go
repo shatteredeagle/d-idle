@@ -98,3 +98,25 @@ func TestElemDMPctDefaultOff(t *testing.T) {
 		t.Fatal("ElemDMPct must default to false")
 	}
 }
+
+// A monster with no physical attack column keeps its elemental pair (Skeleton Mage: fire 4 to 12 at Normal, V read
+// decomp45); a melee monster is unchanged. A second monster shape (physical plus elemental) is covered above.
+func TestElemOnlyAttackKeepsDamage(t *testing.T) {
+	db, ms := elemRows()
+	mage := &data.Monster{Key: "skmage_fire1", Elem: [3]data.MonElem{{Type: "fire", Pct: 100, Min: 4, Max: 12}}}
+	_, _, th, dmg, err := stats(db, mage, 12, 0, Params{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if dmg != 8 || th != 0 {
+		t.Errorf("elem-only dmg %.2f th %.2f, want 8 and 0", dmg, th)
+	}
+	_, _, _, on, _ := stats(db, mage, 12, 0, Params{ElemDMPct: true})
+	if math.Abs(on-8.0*8/100) > 0.01 {
+		t.Errorf("elem-only percent dmg %.3f", on)
+	}
+	_, _, _, sk, _ := stats(db, ms["skeleton1"], 12, 0, Params{})
+	if math.Abs(sk-67.0*8/100) > 0.01 {
+		t.Errorf("melee changed: %.3f", sk)
+	}
+}

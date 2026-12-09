@@ -14,7 +14,9 @@ Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel stable, se
 - Engine flags on: gold Reveal and Identify all, vault shop, instant sell (only on your order), summon counts for Necromancer and Druid.
 - A hero with no plan chosen gets its class default plan automatically.
 - Updates: Settings and Setup wizard step with a Check now button; automatic checks stay off by default; one MANIFEST for all platforms.
-- Not in this release: the Plan page respec (`respec.planSwitch`) is off. No new Verified numbers; the Mac soak of 0.1.5 shows plumbing PASS, progression not shown.
+- Plan page respec is on in the app with your free Akara respec (one per difficulty); the paid gold respec follows a later engine update and until then the page says so and spends nothing.
+- Vault: Reveal now offers Gold, plus Equip, the sell prompt and Return advice, on by default in the app.
+- No new Verified numbers; the Mac soak of 0.1.5 shows plumbing PASS, progression not shown.
 
 ## didle 0.1.5 (pre-release, release candidate, 2026-12-07)
 Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`; fork engine unchanged from 0.1.4.
@@ -26,6 +28,18 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bfdata <!--sg:agent/bfdata-->
+- Merge branch 'main' into planswitchon <!--sg:agent/planswitchon-->
+- Merge branch 'main' into decomp50 <!--sg:agent/decomp50-->
+- Merge branch 'main' into decomp-syn <!--sg:agent/decomp-syn-->
+- Merge branch 'main' into summjournal <!--sg:agent/summjournal-->
+- Merge branch 'main' into act2floors <!--sg:agent/act2floors-->
+- Merge branch 'main' into decomp49 <!--sg:agent/decomp49-->
+- Merge branch 'main' into nightflake <!--sg:agent/nightlytriage-->
+- Merge branch 'main' into decomp48 <!--sg:agent/decomp48-->
+- Merge branch 'main' into decomp45 <!--sg:agent/decomp45-->
+- Merge branch 'main' into decomp47 <!--sg:agent/decomp47-->
+- Merge branch 'main' into vaultgold <!--sg:agent/vaultgold-on-->
 - Merge branch 'main' into act2offline <!--sg:agent/act2offline-->
 - act2val: card result <!--sg:agent/act2val-->
 - decomp46: leakcheck wording <!--sg:agent/decomp46-->

@@ -187,9 +187,20 @@
 | decisions1208 | proposed | - | `docs/decisions.md` | - |
 | rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
 | clfix | proposed | - | `packaging/release.sh` | - |
+| vaultgold | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`data/darklaunch/items.advisor.json` | - |
+| planswitchon | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/switchwire_test.go`<br>`internal/points/switch_test.go`<br>`data/darklaunch/respec.planSwitch.json`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
+| nightflake | proposed | - | `internal/invdesk/capflap_test.go`<br>`cmd/didleboot/dev_test.go`<br>`cmd/d2soak/zz_e2e_telemetry_test.go` | - |
 | act2val | proposed | - | `docs/research/act2-validation-plan-2026-12-09.md` | - |
 | decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
+| decomp47 | proposed | - | `docs/research/decomp47-missile-flight-hitrecovery-trace.md`<br>`tools/emu/d47_life.py`<br>`tools/emu/d47_flinch.py` | - |
 | act2offline | proposed | - | `docs/probes/act2-offline-2026-12-09.md` | - |
+| decomp48 | proposed | - | `docs/research/decomp48-attack-cadence-trace.md`<br>`tools/emu/d48_cadence.py` | - |
+| act2floors | proposed | - | `internal/plandata` | - |
+| summjournal | proposed | - | `data/questspec/act2.json`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/task/act2.go`<br>`internal/talk/tables.go` | - |
+| decomp49 | proposed | - | `docs/research/decomp49-fallen-pack-raise-trace.md`<br>`docs/research/data/decomp49-raise-run.txt`<br>`tools/emu/dp49_dis.sh`<br>`tools/emu/dp49_raise.py` | - |
+| decomp50 | proposed | - | `docs/research/decomp50-act1-unique-mods-trace.md`<br>`tools/emu/um50_blast.py`<br>`tools/emu/um50_data.py`<br>`tools/emu/um50_stats.py` | - |
+| decomp-syn | proposed | - | `docs/research/decomp45-50-synthesis-2026-12-09.md` | - |
+| bfdata | proposed | - | `internal/danger`<br>`internal/boss/act1.go`<br>`internal/boss/hazard.go`<br>`internal/boss/boss_test.go` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -277,14 +288,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4507f6476 12-09 00:36 `Merge agent/act2offline: Merge branch 'main' into act2offline` (act2offline)
-- 1ea58a73b 12-09 00:33 `Merge branch 'main' into act2offline` (-)
-- 61a324081 12-09 00:29 `Merge agent/act2val: act2val: card result` (act2val)
-- 8dff0c368 12-09 00:28 `Merge agent/decomp46: decomp46: leakcheck wording` (decomp46)
-- 0f95641b5 12-08 21:44 `Merge agent/rel016: Merge branch 'main' into rel016` (rel016)
-- 6f6113946 12-08 21:41 `Merge branch 'main' into rel016` (-)
-- 7c6d75d5d 12-08 21:26 `Merge agent/decisions1208: Merge branch 'main' into decisions1208` (decisions1208)
-- 844d25db7 12-08 21:24 `Merge branch 'main' into decisions1208` (-)
-- 59fbde75d 12-08 21:24 `Merge agent/ladderrows: Merge branch 'main' into ladderrows` (ladderrows)
-- a5651c638 12-08 21:22 `Merge branch 'main' into ladderrows` (-)
+- 719432fb0 12-09 01:16 `Merge agent/bfdata: Merge branch 'main' into bfdata` (bfdata)
+- eb5095b5c 12-09 01:16 `Merge agent/planswitchon: Merge branch 'main' into planswitchon` (planswitchon)
+- 3c02e1490 12-09 01:15 `Merge agent/decomp50: Merge branch 'main' into decomp50` (decomp50)
+- c9db9b3a2 12-09 01:09 `Merge branch 'main' into bfdata` (-)
+- ada4b8ce3 12-09 01:09 `Merge branch 'main' into planswitchon` (-)
+- 52ae3fc46 12-09 01:09 `Merge branch 'main' into decomp50` (-)
+- d2e50abe2 12-09 01:09 `Merge agent/decomp-syn: Merge branch 'main' into decomp-syn` (decomp-syn)
+- ef2ccca02 12-09 01:06 `Merge branch 'main' into decomp-syn` (-)
+- 1a727cc23 12-09 00:55 `Merge agent/summjournal: Merge branch 'main' into summjournal` (summjournal)
+- f55a13939 12-09 00:55 `Merge agent/act2floors: Merge branch 'main' into act2floors` (act2floors)
 <!-- statusgen:end -->

@@ -170,3 +170,25 @@ func TestSwitchRefusals(t *testing.T) {
 		t.Errorf("today's refusal changed: %+v", rep)
 	}
 }
+
+// With no gold verb in the fork the page spends the free token when open, and once it is used shows a plain reason
+// instead of a button: nothing is paid.
+func TestSwitchNoGoldVerbTwoClasses(t *testing.T) {
+	for _, c := range switchClasses {
+		t.Run(c.name, func(t *testing.T) {
+			r := newSwitchRig(t, c.class, c.from, c.target)
+			r.d.sw.GoldReady = false
+			if v := r.d.BuildView().Respec.Switch; !v.Legal || v.Spend != SpendFree {
+				t.Fatalf("free token open: %+v", v)
+			}
+			r.tok = d2.TokenUsed
+			v := r.d.BuildView().Respec.Switch
+			if v.Legal || !strings.Contains(v.Why, "not available yet") || !strings.Contains(v.Why, "nothing was spent") {
+				t.Fatalf("token used: %+v", v)
+			}
+			if rep := r.d.SwitchPlan(c.target, true, ""); rep.OK || rep.Code != "not_now" || r.d.store.Get().RespecIntent != nil {
+				t.Fatalf("order: %+v", rep)
+			}
+		})
+	}
+}

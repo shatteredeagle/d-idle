@@ -29,15 +29,7 @@
   "areas": [
    73
   ],
-  "minLevel": {
-   "melee": 24,
-   "caster": 26
-  },
-  "minMaxLife": {
-   "melee": 220,
-   "caster": 150
-  },
-  "why": "cold aura and crushing blow (SME); floors = the Seven Tombs legacyFloor (V) and SME life, U live"
+  "why": "cold aura and crushing blow (SME); the level and life floors live in admission.json road act2_duriel_lair (card act2floors)"
  },
  "classes": {
   "paladin": {

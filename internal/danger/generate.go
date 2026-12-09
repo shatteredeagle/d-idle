@@ -106,10 +106,11 @@ func stats(db *data.DB, m *data.Monster, mlvl, d int, p Params) (life, def, th, 
 	add(m.A1Min[d], m.A1Max[d], m.A1TH[d])
 	add(m.A2Min[d], m.A2Max[d], m.A2TH[d])
 	add(m.S1Min[d], m.S1Max[d], m.S1TH[d])
-	if n == 0 {
-		return life, def, 0, 0, nil
+	if n > 0 {
+		dmg = sum / n
 	}
-	dmg = sum / n
+	// A monster with no physical attack column but elemental slots (Skeleton Mage: the whole attack is the El pair)
+	// keeps the elemental term, rated as the only attack; th stays 0 (no to-hit column).
 	for _, e := range m.Elem { // elemental on-hit damage rides on the attack at its percent chance
 		if e.Pct > 0 && e.Max > 0 {
 			mean := float64(e.Min+e.Max) / 2
@@ -118,6 +119,9 @@ func stats(db *data.DB, m *data.Monster, mlvl, d int, p Params) (life, def, th, 
 			}
 			dmg += float64(e.Pct) / 100 * mean
 		}
+	}
+	if n == 0 {
+		return life, def, 0, dmg, nil
 	}
 	return life, def, thSum / n, dmg, nil
 }
@@ -181,6 +185,9 @@ func buildZone(db *data.DB, byKey map[string]*data.Monster, l *data.Level, pool 
 			return nil, err
 		}
 		hc := hitChance(th, float64(p.RefDefense), mlvl, mlvl)
+		if th == 0 && dmg > 0 {
+			hc = 0.95 // elemental-only attack: no to-hit column, same fallback as hitChance's no-data case
+		}
 		mon := Monster{Key: m.Key, Share: weights[i] / wsum, Life: int(life), Def: int(def), ToHit: int(th), Dmg: round2(dmg),
 			Dps: round2(dmg * hc / period), Reach: "melee", Speed: m.Run, Group: [2]int{m.MinGrp, m.MaxGrp}, Hazards: hazardsOf(m, d, p)}
 		if m.Ranged {
