@@ -1,0 +1,18 @@
+{
+ "decomparms_packdanger": {
+  "key": "decomparms",
+  "decided": "2026-12-09 (coordinator brief, card decomparms)",
+  "registered_before_any_run": true,
+  "claim": "combat.packDangerNormal 1 (Normal affix rating: Lightning Enchanted 2, Cold Enchanted and Cursed 1, Aura Enchanted 1) against the control rows level.fresh-andariel-b and -sorc-b: fresh Paladin and Sorceress, zero setup writes",
+  "seeds": {"paladin": [4700, 4701, 4702, 4703], "sorceress": [4704, 4705, 4706, 4707]},
+  "judge": "runner boss_killed, deaths, chicken and poverty-skip lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ },
+ "decomparms_hitclass": {
+  "key": "decomparms",
+  "decided": "2026-12-09 (coordinator brief, card decomparms)",
+  "registered_before_any_run": true,
+  "claim": "combat.dangerHitClass 1 against its control with combat.dangerScore 1 and the flat interval (rows -dangerflat and -hitclass share the seeds): fresh Paladin and Sorceress, zero setup writes",
+  "seeds": {"paladin": [4710, 4711, 4712, 4713], "sorceress": [4714, 4715, 4716, 4717]},
+  "judge": "runner boss_killed, deaths, chickens, danger-leave lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}
