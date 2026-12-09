@@ -2488,6 +2488,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - ghclean: GitHub cleanup of open PRs and issues 2026-12-09 (TASK-25750, merged 2026-12-09, acceptance 1 of 1): Closed #18 as resolved; status comments on #20 #24 #25 #26; PRs #27 and #28 reviewed clean, not merged (they add a Python script). Not verified live. <!--sg:agent/ghclean-->
 - rel016docs: 0.1.6 notes update (TASK-25751, merged 2026-12-09, acceptance 1 of 1): 0.1.6 notes and CHANGELOG section updated (engine line, Journey, earned numbers, Windows caveat, soak note); docs only, not verified live. <!--sg:agent/rel016-docs-->
 - rel016fix: correct the Paladin earned control count in the 0.1.6 notes (9 of 9, not 13 of 13) (TASK-25752, merged 2026-12-09, acceptance 1 of 1): Paladin earned control count corrected to 9 of 9 in docs/releases/0.1.6.md and the CHANGELOG 0.1.6 section (13 was the Paladin plus faithful Sorceress controls combined). Docs only, not verified live. <!--sg:agent/rel016-fix-->
+- soakboss: why Andariel waits in soak linuxsoak2 (TASK-25753, merged 2026-12-09, acceptance 1 of 1): probe note from soak log and code reading; not verified live (read-only) <!--sg:agent/soakboss-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
