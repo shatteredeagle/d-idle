@@ -478,6 +478,7 @@ docs/research/data/decomp51-game-grid.txt  credit-runner  decomp51
 docs/research/data/decomp52-counts.txt  credit-runner  decomp52
 docs/research/data/decomp53-crowd.txt  credit-runner  decomp53
 docs/research/data/decomp53-path.txt  credit-runner  decomp53
+docs/research/data/decomp54-counts.txt  credit-runner  decomp54
 docs/research/decomp-arms-2026-12-09.md  credit-runner  decomparms
 docs/research/decomp45-50-synthesis-2026-12-09.md  credit-runner  decomp-syn
 docs/research/decomp46-countess-bloodraven-trace.md  credit-runner  decomp46
@@ -489,6 +490,7 @@ docs/research/decomp51-review-2026-12-09.md  credit-runner  dp51rev
 docs/research/decomp51-shaman-raise-d2d-harness.md  credit-runner  decomp51
 docs/research/decomp52-act1-head-replay-2026-12-09.md  credit-runner  decomp52
 docs/research/decomp53-path-crowd-2026-12-09.md  credit-runner  decomp53
+docs/research/decomp54-act2-head-replay-2026-12-09.md  credit-runner  decomp54
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/engine-flags-audit-2026-12-08.md  credit-runner  engflags
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -999,6 +1001,10 @@ tools/emu/d52_count.py  credit-runner  decomp52
 tools/emu/d52_gen.sh  credit-runner  decomp52
 tools/emu/d52_patch.py  credit-runner  decomp52
 tools/emu/d52_replay.sh  credit-runner  decomp52
+tools/emu/d54_count.py  credit-runner  decomp54
+tools/emu/d54_gen.py  credit-runner  decomp54
+tools/emu/d54_gen.sh  credit-runner  decomp54
+tools/emu/d54_replay.sh  credit-runner  decomp54
 tools/emu/dp49_dis.sh  credit-runner  decomp49
 tools/emu/dp49_raise.py  credit-runner  decomp49
 tools/emu/dp51_d2d_raise.py  credit-runner  decomp51
