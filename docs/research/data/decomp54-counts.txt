@@ -1,0 +1,25 @@
+# decomp54 Act 2 think replay: mismatching cases per AI and head. Corpus: d54_gen.sh upstream/main, seed 20261204, 3000 per AI (BatDemon and SandMaggot rows hold the AI and its other think, 6000). pin=didle/rebase-20261130 d7e6d7769, r1208=didle/rebase-20261208 e1c33aac0, line=didle-line-20261209 e882f88bd, um=upstream/main 0142971cb.
+AI	cases	pin	r1208	line	um
+Baboon	3000	954	0	0	0
+BatDemon	6000	0	0	0	0
+ClawViper	3000	0	0	0	0
+DimVision	3000	0	0	0	0
+Duriel	3000	0	0	0	0
+GreaterMummy	3000	0	0	0	0
+MaggotEgg	3000	0	0	0	0
+MaggotLarva	3000	0	0	0	0
+Mummy	3000	0	0	0	0
+PantherJavelin	3000	0	0	0	0
+PantherWoman	3000	506	0	0	0
+PinHead	3000	0	0	0	0
+SandLeaper	3000	0	0	0	0
+SandMaggot	6000	0	0	0	0
+SandMaggotQueen	3000	0	0	0	0
+SandRaider	3000	0	0	0	0
+Scarab	3000	0	0	0	0
+SkeletonMage	3000	0	0	0	0
+Summoner	3000	0	0	0	0
+Swarm	3000	0	0	0	0
+Terror	3000	0	0	0	0
+Vampire	3000	0	0	0	0
+Vulture	3000	0	0	0	0
