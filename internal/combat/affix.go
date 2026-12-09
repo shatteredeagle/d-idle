@@ -77,6 +77,12 @@ const (
 // Arreat, the thresholds R). Fire Enchanted explodes on death only in Normal/Nightmare (Hell 0.75-1.25% of life,
 // negligible), so it counts there only.
 func TargetDanger(t Target, diff d2.Difficulty, clvl int) int {
+	return targetDanger(t, diff, clvl, false)
+}
+
+// normalRows (knob combat.packDangerNormal, card decomparms) adds the Normal rows of normalAffixDanger and rates Aura
+// Enchanted as a mild modifier in Normal; false is the rating above, unchanged.
+func targetDanger(t Target, diff d2.Difficulty, clvl int, normalRows bool) int {
 	d := DangerNone
 	switch {
 	case t.Boss || t.Danger >= 1:
@@ -95,8 +101,19 @@ func TargetDanger(t Target, diff d2.Difficulty, clvl int) int {
 	if a&(AffixStoneSkin|AffixMagicResistant) != 0 {
 		d = max(d, DangerShaman) // slow to kill, not lethal
 	}
-	if a&AffixAura != 0 {
+	switch {
+	case a&AffixAura == 0:
+	case normalRows && diff == d2.Normal:
+		d = max(d, DangerShaman) // level 1 to 3 aura at a boss level of 4 to 17 (decomp50 B5, V run table)
+	default:
 		d = max(d, DangerElite)
+	}
+	if normalRows && diff == d2.Normal {
+		for _, r := range normalAffixDanger {
+			if a&r.affix != 0 {
+				d = max(d, r.level)
+			}
+		}
 	}
 	if a&AffixFireEnchanted != 0 && diff != d2.Hell {
 		d = max(d, DangerShaman)
@@ -109,11 +126,27 @@ func TargetDanger(t Target, diff d2.Difficulty, clvl int) int {
 	return d
 }
 
+// normalAffixDanger are the Normal-only rows of the knob combat.packDangerNormal (decomp50, S): Lightning Enchanted is the
+// most dangerous effect of a Normal Act 1 pack (up to 8 bolts of 2L-1 lightning per 10 frames, V read), Cold Enchanted
+// (death nova 14 to 36 cold and a 5 to 10 s chill) and Cursed come next; Fire Enchanted (1 to 15 points) stays below them.
+var normalAffixDanger = []struct {
+	affix Affix
+	level int
+}{
+	{AffixLightningEnchanted, DangerElite},
+	{AffixColdEnchanted, DangerShaman},
+	{AffixCursed, DangerShaman},
+}
+
 // PackDanger is the highest TargetDanger in the pack, raised to DangerDeadly in Hell by a crowd of unique minions.
 func PackDanger(ts []Target, diff d2.Difficulty, clvl int) int {
+	return packDanger(ts, diff, clvl, false)
+}
+
+func packDanger(ts []Target, diff d2.Difficulty, clvl int, normalRows bool) int {
 	d, minions := DangerNone, 0
 	for _, t := range ts {
-		d = max(d, TargetDanger(t, diff, clvl))
+		d = max(d, targetDanger(t, diff, clvl, normalRows))
 		if t.Unit.Monster != nil && t.Unit.Monster.Kind() == d2.MonKindMinion {
 			minions++
 		}
