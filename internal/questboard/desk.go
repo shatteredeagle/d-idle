@@ -148,9 +148,11 @@ type View struct {
 	Meter      *Meter      `json:"meter,omitempty"`
 	AutoStart  AutoView    `json:"autoStart"`
 	Offers     []OfferView `json:"offers"`
-	Quests     []QuestRow  `json:"quests"`
-	Running    *RunView    `json:"running,omitempty"`
-	Awaiting   *RunView    `json:"awaiting,omitempty"`
+	// Next is why no quest is on offer and what the nearest locked one waits for; omitted while an offer or a running chunk exists.
+	Next     *NextView  `json:"next,omitempty"`
+	Quests   []QuestRow `json:"quests"`
+	Running  *RunView   `json:"running,omitempty"`
+	Awaiting *RunView   `json:"awaiting,omitempty"`
 	// Choice is the item choice that waits for the player now (else the first deferred one); Choices lists every one that
 	// reads awaiting_choice, deferred or not (the Journey entries). Both nil without a chunk that waits (choice.go).
 	Choice    *ChoiceView  `json:"choice,omitempty"`
@@ -387,6 +389,7 @@ func (d *Desk) build() View {
 	x, st := d.exec()
 	if x == nil || st == nil {
 		v.Reason = "No hero is loaded yet."
+		v.Next = &NextView{Kind: NextUnknown, Text: "Next quest unknown until a hero is loaded"}
 		return v
 	}
 	x.Settle() // a hand-in the board saw only as T3 pays once T1/T2 confirm it; a booked key pays nothing twice
@@ -595,6 +598,9 @@ func (d *Desk) build() View {
 			v.Running = &rv
 		}
 		v.Strip = &Strip{Quest: rv.Quest, QuestTitle: rv.QuestTitle, Chunk: rv.Chunk, Title: rv.Title, State: rv.State, Step: rv.Step, StepNo: rv.StepNo, StepCount: rv.StepCount, NPC: rv.NPC, Queued: rv.Queued}
+	}
+	if len(v.Offers) == 0 && status.Active == nil {
+		v.Next = NextUnlock(d.b, status.Views, class, level)
 	}
 	v.WhileAway = d.awayCard(x)
 	for _, r := range status.Extra {

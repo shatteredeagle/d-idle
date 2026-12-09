@@ -51,6 +51,12 @@ func newQuestRig(t *testing.T, class string, clvl int) *questRig {
 
 func newQuestRigWith(t *testing.T, class string, clvl int, led questboard.Ledger) *questRig {
 	t.Helper()
+	return newQuestRigLevel(t, class, clvl, led, nil)
+}
+
+// newQuestRigLevel is the rig with the desk's hero level source wired (nil: left out, as the older goldens have it).
+func newQuestRigLevel(t *testing.T, class string, clvl int, led questboard.Ledger, level func() int) *questRig {
+	t.Helper()
 	b, err := questboard.Load()
 	if err != nil {
 		t.Fatal(err)
@@ -65,6 +71,7 @@ func newQuestRigWith(t *testing.T, class string, clvl int, led questboard.Ledger
 	r.desk = questboard.NewDesk(b, questboard.DeskConfig{
 		Exec:  func() (*questboard.Exec, *questboard.Store) { return x, st },
 		Class: func() string { return class },
+		Level: level,
 		Now:   func() time.Time { r.mu.Lock(); defer r.mu.Unlock(); return r.now },
 	})
 	r.api.Bind(r.desk)
