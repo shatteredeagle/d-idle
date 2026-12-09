@@ -154,9 +154,11 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/ladder.go  credit-runner  vaultgold
 cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/playertuning_test.go  credit-runner  vaultgold
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
@@ -239,6 +241,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
+data/darklaunch/items.advisor.json  credit-runner  vaultgold
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo
@@ -336,6 +339,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/act2-offline-2026-12-09.md  credit-runner  act2offline
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
@@ -399,10 +403,14 @@ docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
 docs/releases/0.1.6.md  credit-runner  rel016
+docs/research/act2-validation-plan-2026-12-09.md  credit-runner  act2val
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
+docs/research/decomp46-countess-bloodraven-trace.md  credit-runner  decomp46
+docs/research/decomp47-missile-flight-hitrecovery-trace.md  credit-runner  decomp47
+docs/research/decomp48-attack-cadence-trace.md  credit-runner  decomp48
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/engine-flags-audit-2026-12-08.md  credit-runner  engflags
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -847,6 +855,7 @@ internal/watch/web/points.js  credit-runner  planrespecgo
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
+packaging/release.sh  credit-runner  clfix
 release/release.json  credit-runner  rel016
 tools/agentreap.sh  live-agent  maclab
 tools/backlog/check.py  credit-runner  taskids
@@ -857,6 +866,9 @@ tools/backlog/test_taskids.py  credit-runner  taskids
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
 tools/didle-release-meta_test.sh  credit-runner  rel016
+tools/emu/d47_flinch.py  credit-runner  decomp47
+tools/emu/d47_life.py  credit-runner  decomp47
+tools/emu/d48_cadence.py  credit-runner  decomp48
 tools/emu/ign_build.py  credit-runner  ignorelist
 tools/labmac.sh  live-agent  maclab
 tools/lib/d2dbin-test.sh  credit-runner  d2dbin
