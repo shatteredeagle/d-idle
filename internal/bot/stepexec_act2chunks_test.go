@@ -213,8 +213,30 @@ func TestSummonerRows(t *testing.T) {
 		if err := a.Interact(context.Background(), "Summoner's journal"); err == nil || len(cw.clicks) != 2 {
 			t.Fatalf("class %v: must fail: err %v clicks %v", cl, err, cw.clicks)
 		}
-		cw.setWord(task.QSummoner, task.StageDone, 0)
+		// V fork source: the journal credits record 12 (Arcane Sanctuary), not the Summoner's own word
+		cw.setWord(task.QSummoner, task.StageCleared, 0x2002)
+		if err := a.Interact(context.Background(), "Summoner's journal"); err == nil {
+			t.Fatalf("class %v: the kill word alone must not satisfy the journal row", cl)
+		}
+		cw.setWord(task.QArcane, task.StageDone, 0x2007)
 		if err := a.Interact(context.Background(), "Summoner's journal"); err != nil {
+			t.Fatalf("class %v: %v", cl, err)
+		}
+	}
+}
+
+// The chunk ends at the town thanks talk: the fork word goes 0x2002 -> 0x2001 (V fork source, SummonerQuest::said; U live).
+// The talk row is satisfied only by bit 0 of the Summoner's word, so a talk that leaves 0x2002 fails.
+func TestSummonerThanksTalk(t *testing.T) {
+	for _, cl := range execClasses {
+		a, cw := chunkRig(t, cl)
+		cw.setWord(task.QSummoner, task.StageCleared, 0x2002)
+		ctx := context.Background()
+		if err := a.Talk(ctx, task.NPCAtma, "thanks"); err == nil || !strings.Contains(err.Error(), "not observed") {
+			t.Fatalf("class %v: must fail while the word stays 0x2002: %v", cl, err)
+		}
+		cw.onTalk["Atma/thanks"] = func(c *chunkWorld) { c.setWord(task.QSummoner, task.StageDone, 0x2001) }
+		if err := a.Talk(ctx, task.NPCAtma, "thanks"); err != nil {
 			t.Fatalf("class %v: %v", cl, err)
 		}
 	}

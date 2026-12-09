@@ -48,6 +48,8 @@ func TestFastLaneEmptyCapReadExpiresQuickly(t *testing.T) {
 		if v := e.d.View().Instant; v.Why != "reading what the backend offers" {
 			t.Errorf("%v stale empty: %q", class, v.Why)
 		}
+		awaitBackgroundRead(t, e.fl)               // the view started a read of fv.caps; do not change it under that goroutine
+		now = now.Add(capsEmptyLife + time.Second) // and the empty answer it cached is stale again
 		e.fv.caps = allCaps
 		e.fl.capSet(context.Background())
 		if !e.d.View().Instant.Equip {
@@ -68,5 +70,16 @@ func TestFastLaneFarKeepsCaps(t *testing.T) {
 		if r, err := e.d.RequestEquip(e.good, ""); err != nil || r.How != HowFast {
 			t.Errorf("%v: equip after far %+v %v", class, r, err)
 		}
+	}
+}
+
+// awaitBackgroundRead waits (bounded, no timing assertion) until the view's background capability read has finished.
+func awaitBackgroundRead(t *testing.T, fl *FastLane) {
+	t.Helper()
+	for i := 0; i < 5000 && fl.reading.Load(); i++ {
+		time.Sleep(time.Millisecond)
+	}
+	if fl.reading.Load() {
+		t.Fatal("the background capability read never finished")
 	}
 }
