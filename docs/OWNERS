@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+CHANGELOG.md  credit-runner  planswitchon
 CHANGELOG.md  credit-runner  rel016
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -154,6 +155,7 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/ladder.go  credit-runner  planswitchon
 cmd/d2bot/ladder.go  credit-runner  vaultgold
 cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
@@ -176,6 +178,7 @@ cmd/d2bot/switchwire.go  credit-runner  planrespecgo
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgo
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
+cmd/d2bot/switchwire_test.go  credit-runner  planswitchon
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -248,6 +251,7 @@ data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
+data/darklaunch/respec.planSwitch.json  credit-runner  planswitchon
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/modevars/  credit-runner  modevars
@@ -405,6 +409,7 @@ docs/process/run-labels.md  credit-runner  vfromgate
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
+docs/releases/0.1.6.md  credit-runner  planswitchon
 docs/releases/0.1.6.md  credit-runner  rel016
 docs/research/act2-validation-plan-2026-12-09.md  credit-runner  act2val
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -743,6 +748,7 @@ internal/points/switch.go  credit-runner  planrespecgo
 internal/points/switch.go  credit-runner  planrespecgold
 internal/points/switch_test.go  credit-runner  planrespecgo
 internal/points/switch_test.go  credit-runner  planrespecgold
+internal/points/switch_test.go  credit-runner  planswitchon
 internal/power/  credit-runner  dlv-cleanup
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep

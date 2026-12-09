@@ -188,6 +188,7 @@
 | rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
 | clfix | proposed | - | `packaging/release.sh` | - |
 | vaultgold | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`data/darklaunch/items.advisor.json` | - |
+| planswitchon | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/switchwire_test.go`<br>`internal/points/switch_test.go`<br>`data/darklaunch/respec.planSwitch.json`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | nightflake | proposed | - | `internal/invdesk/capflap_test.go`<br>`cmd/didleboot/dev_test.go`<br>`cmd/d2soak/zz_e2e_telemetry_test.go` | - |
 | act2val | proposed | - | `docs/research/act2-validation-plan-2026-12-09.md` | - |
 | decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
@@ -286,7 +287,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb5095b5c 12-09 01:16 `Merge agent/planswitchon: Merge branch 'main' into planswitchon` (planswitchon)
 - 3c02e1490 12-09 01:15 `Merge agent/decomp50: Merge branch 'main' into decomp50` (decomp50)
+- ada4b8ce3 12-09 01:09 `Merge branch 'main' into planswitchon` (-)
 - 52ae3fc46 12-09 01:09 `Merge branch 'main' into decomp50` (-)
 - d2e50abe2 12-09 01:09 `Merge agent/decomp-syn: Merge branch 'main' into decomp-syn` (decomp-syn)
 - ef2ccca02 12-09 01:06 `Merge branch 'main' into decomp-syn` (-)
@@ -294,6 +297,4 @@
 - f55a13939 12-09 00:55 `Merge agent/act2floors: Merge branch 'main' into act2floors` (act2floors)
 - 2c6ae22ed 12-09 00:55 `Merge agent/decomp49: Merge branch 'main' into decomp49` (decomp49)
 - b7c7630b0 12-09 00:54 `Merge agent/nightlytriage: Merge branch 'main' into nightflake` (nightlytriage)
-- 603406f45 12-09 00:48 `Merge branch 'main' into summjournal` (-)
-- 2756be407 12-09 00:48 `Merge branch 'main' into act2floors` (-)
 <!-- statusgen:end -->
