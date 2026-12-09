@@ -267,7 +267,7 @@ if [ -n "$plan" ]; then
   if [ -n "$ok" ]; then note "plan chosen: $plan"; else note "plan choose failed: $plan"; fi
 fi
 aborted=""
-i=0
+lasttap=$(date +%s); i=0
 while [ "$i" -lt "$samples" ]; do
   sleep "$interval"
   i=$((i + 1))
@@ -299,6 +299,16 @@ while [ "$i" -lt "$samples" ]; do
   dd_=${ld:+$(dirname "$ld")}
   note "disk datafreeMB=$(dfk "${dd_:-$HOME}") homefreeMB=$(dfk "$HOME") logkb=${lkb:-unknown}"
   note "plan $(planline "$st") ts=$(date +%s)"
+  # play-time cap (ADR 0036 item 6): one `playcap` line per sample from GET /api/playcap (no token in it); with SOAK_TAP_S=N the
+  # sampler is the stand-in player and POSTs /api/playcap/resume (a player action, restarts the cap clock) every N seconds
+  dsh=$(printf '%s' "$st" | sed -n 's/.*"dashboard": *"\([^"]*\)".*/\1/p'); wpt=$(printf '%s' "$st" | sed -n 's/.*"Watch": *\([0-9]*\).*/\1/p' | head -n 1)
+  apt=$(printf '%s' "$st" | sed -n 's/.*"Answer": *\([0-9]*\).*/\1/p' | head -n 1)
+  if [ "${SOAK_TAP_S:-0}" -gt 0 ] && [ $(( $(date +%s) - ${lasttap:-0} )) -ge "$SOAK_TAP_S" ] && [ -n "$apt" ] && [ -n "$dsh" ]; then
+    if apicall POST "$apt" /api/playcap/resume "$dsh" '{}' >/dev/null; then note "tap ok"; else note "tap failed"; fi
+    lasttap=$(date +%s)
+  fi
+  pc=""; [ -z "$wpt" ] || [ -z "$dsh" ] || pc=$(apicall GET "$wpt" /api/playcap "$dsh" 2>/dev/null) || true
+  note "playcap enabled=$(printf '%s' "$pc" | jv enabled) remainingSec=$(printf '%s' "$pc" | jv remainingSec) parked=$(printf '%s' "$pc" | jv parked)"
   note "d2d pids=$(printf '%s\n' "$psout" | grep -c '/d2d$' || true) relaunch total=$rel"
   # tripwire inputs; an empty value stays empty so the checkpoint fails closed
   aa=""; mcv=""; dfv=""; brv=""; tov=""
