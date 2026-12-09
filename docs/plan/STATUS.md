@@ -213,6 +213,7 @@
 | decomp52 | proposed | - | `docs/research/decomp52-act1-head-replay-2026-12-09.md`<br>`tools/emu/d52_replay.sh`<br>`tools/emu/d52_patch.py`<br>`tools/emu/d52_count.py`<br>`tools/emu/d52_gen.sh`<br>`docs/research/data/decomp52-counts.txt` | - |
 | decomp53 | proposed | - | `docs/research/decomp53-path-crowd-2026-12-09.md`<br>`tools/emu/dp53_path_oracle.py`<br>`tools/emu/dp53_crowd_oracle.py`<br>`tools/emu/dp53_cmp.py`<br>`tools/emu/dp53_crowd_repro.py`<br>`tools/emu/dp53_harness`<br>`docs/research/data/decomp53-path.txt`<br>`docs/research/data/decomp53-crowd.txt` | - |
 | soaktrip | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/soaktrip.json`<br>`cmd/d2bot/apppreset_row_test.go`<br>`docs/process/soak-gates.md`<br>`backlog/tasks` | - |
+| labdriver | proposed | - | `tools/labdriver`<br>`docs/process/lab-driver.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -300,7 +301,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20269e599 12-09 12:24 `Merge agent/labdriver: Merge branch 'main' into labdriver` (labdriver)
 - 70d471303 12-09 12:24 `Merge agent/decomp53: Merge branch 'main' into decomp53` (decomp53)
+- 7730ce393 12-09 12:21 `Merge branch 'main' into labdriver` (-)
 - a597f84e5 12-09 12:21 `Merge branch 'main' into decomp53` (-)
 - 26d9a11ba 12-09 12:18 `Merge agent/soaktrip: soaktrip: card result` (soaktrip)
 - d8638fb5a 12-09 12:02 `Merge agent/decomp52: Merge branch 'main' into decomp52` (decomp52)
@@ -308,6 +311,4 @@
 - 5935fc201 12-09 11:55 `Merge agent/setupfail-review: setupfail: register of setup-caused run failures, root causes, recommendations` (setupfail-review)
 - 11c70f77a 12-09 11:31 `Merge agent/dp51rev: Merge branch 'main' into dp51rev` (dp51rev)
 - e5e0345ae 12-09 11:29 `Merge branch 'main' into dp51rev` (-)
-- 9742b8681 12-09 11:25 `Merge agent/dp51: Merge branch 'main' into decomp51` (dp51)
-- 0fd69273a 12-09 11:23 `Merge branch 'main' into decomp51` (-)
 <!-- statusgen:end -->

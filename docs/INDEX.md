@@ -1136,6 +1136,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [hammerdin-support.md](process/hammerdin-support.md): Paladin Hammerdin: what the engine plays, and what a later card must build (status: current (card hammer1, 2026-11-20; Fable roadmap Q8, class 3 after the Sorceress fire build and the...)
 - [hooks.md](process/hooks.md): Hooks (change card `hooks`) (status: current since OpenSpec removal stage 5 (2026-11-04): changecheck and `openspec/` are gone; the pre-push...)
 - [input-verbs2.md](process/input-verbs2.md): Input verbs, second set: buy, sell, waypoint, portal, pickup (Q13, ADR 0021; 2026-11-21) (status: candidate. Fork branch `didle/input-verbs2-20261121` (private remote only, never upstream without the...)
+- [lab-driver.md](process/lab-driver.md): Lab driver (card labdriver) (status: current (card labdriver, 2026-12-09). Source: recommendation 3 of...)
 - [lab-routing-2026-12-05.md](process/lab-routing-2026-12-05.md): Lab routing: which job goes where (card venuslab, 2026-12-05) (status: current. Owner request 2026-12-05: the desktop worker ran at load 49 on 16 cores with 15 agents, so lab...)
 - [labels-and-claims.md](process/labels-and-claims.md): Labels and claims: what a run may be called (status: current (task govlabels, owner decisions 2026-12-03 from the governance review). Sources: docs/cheats.md,...)
 - [layout-read.md](process/layout-read.md): Level layout read (K1, ADR 0022) (status: current (2026-11-20). Tags: V = verified (say how), U = unverified.)
