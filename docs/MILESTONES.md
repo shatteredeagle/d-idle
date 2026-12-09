@@ -41,6 +41,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 567 | 143 | 9 | 2 | 284 | 0 | 129 | 25% | 2026-12-09 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| m-5 Vault tabs | 34 | 31 | 0 | 0 | 1 | 0 | 2 | 91% | 2026-12-09 | 1 | TASK-1333 fam-vaulttabs, TASK-25714 vaultgold |
 | m-10 Backlog and merge tooling | 32 | 26 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-09 | 0 | TASK-25713 clfix |
 | m-15 Town and economy | 65 | 49 | 0 | 0 | 3 | 0 | 9 | 75% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-23 Lab ops and tooling | 24 | 18 | 0 | 0 | 1 | 0 | 5 | 75% | 2026-12-09 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
@@ -60,7 +61,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-22 Agency, ladder and epics | 46 | 26 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-01 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-4 Find the fun | 91 | 76 | 0 | 0 | 0 | 0 | 7 | 84% | 2026-11-30 | 31 | TASK-107 h1baseline, TASK-108 qdensity, TASK-115 qqueue |
-| m-5 Vault tabs | 33 | 31 | 0 | 0 | 1 | 0 | 1 | 94% | 2026-11-30 | 1 | TASK-1333 fam-vaulttabs |
 | m-20 Loot and vault (legacy) | 59 | 57 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-11-30 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-0 Gate 2 pass | 17 | 16 | 0 | 0 | 0 | 0 | 1 | 94% | 2026-11-07 | 2 | TASK-40 tpreserve-live |

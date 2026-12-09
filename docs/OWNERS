@@ -154,9 +154,11 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/ladder.go  credit-runner  vaultgold
 cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/playertuning_test.go  credit-runner  vaultgold
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
@@ -239,6 +241,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
+data/darklaunch/items.advisor.json  credit-runner  vaultgold
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo

@@ -187,6 +187,7 @@
 | decisions1208 | proposed | - | `docs/decisions.md` | - |
 | rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
 | clfix | proposed | - | `packaging/release.sh` | - |
+| vaultgold | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`data/darklaunch/items.advisor.json` | - |
 | act2val | proposed | - | `docs/research/act2-validation-plan-2026-12-09.md` | - |
 | decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
 | act2offline | proposed | - | `docs/probes/act2-offline-2026-12-09.md` | - |
@@ -277,6 +278,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dc692fd93 12-09 00:43 `Merge agent/vaultgold-on: Merge branch 'main' into vaultgold` (vaultgold-on)
+- 4b9d111b4 12-09 00:37 `Merge branch 'main' into vaultgold` (-)
 - 4507f6476 12-09 00:36 `Merge agent/act2offline: Merge branch 'main' into act2offline` (act2offline)
 - 1ea58a73b 12-09 00:33 `Merge branch 'main' into act2offline` (-)
 - 61a324081 12-09 00:29 `Merge agent/act2val: act2val: card result` (act2val)
@@ -285,6 +288,4 @@
 - 6f6113946 12-08 21:41 `Merge branch 'main' into rel016` (-)
 - 7c6d75d5d 12-08 21:26 `Merge agent/decisions1208: Merge branch 'main' into decisions1208` (decisions1208)
 - 844d25db7 12-08 21:24 `Merge branch 'main' into decisions1208` (-)
-- 59fbde75d 12-08 21:24 `Merge agent/ladderrows: Merge branch 'main' into ladderrows` (ladderrows)
-- a5651c638 12-08 21:22 `Merge branch 'main' into ladderrows` (-)
 <!-- statusgen:end -->
