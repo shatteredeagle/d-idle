@@ -1120,6 +1120,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [doc-audit.md](process/doc-audit.md): Doc audit (2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
 - [docs-hygiene.md](process/docs-hygiene.md): Docs hygiene check (status: current. Added by the cruft audit of 2026-12-07 (item 1.20, section 6).)
 - [druid-support.md](process/druid-support.md): Druid fire: what the engine plays, and what a later card must build (status: current (card druid1, 2026-11-20; Fable roadmap Q8, class 5 after the Sorceress fire build, the...)
+- [effective-config.md](process/effective-config.md): Effective config: one resolved dump, asserted (status: current (card effcfg). Recommendation 1 of `docs/research/setup-failures-fable-review-2026-12-09.md`: what...)
 - [fast-lane.md](process/fast-lane.md): Fast lane: new work ships on by default (status: current (card fastlane, TASK-1145, 2026-11-28; owner goal of the same day, step 1 of the pre-approved...)
 - [feed-after-events.md](process/feed-after-events.md): Feed after events (status: current rule (card feeds, 2026-11-01). The helper is `tools/discord/feed.py`; details in...)
 - [flaky-tests.md](process/flaky-tests.md): Flaky tests: the waiting pattern (status: current. Load-sensitive tests cost 45-minute gate re-runs; this is the rule that keeps new ones out.)
