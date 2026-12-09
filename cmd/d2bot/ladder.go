@@ -642,7 +642,17 @@ var playerTuning = map[string]float64{
 // dIdleTuning is laid under the player preset when the d.idle overlay is on (user decision 2026-12-08, ADR 0024): the
 // ladder-only runewords are part of d.idle mode. The knob is the one switch: d2dConfig adds the engine's
 // --ladder-runewords from it, so the flag and the planner cannot disagree. Vanilla runs (no overlay) keep the knob at 0.
-var dIdleTuning = map[string]float64{"items.ladderRunewords": 1}
+// The same preset turns on the finished player-facing Vault and Return features (user rule 2026-12-08: no advertised
+// feature ships off in the app): the gold reveal (the bundle passes the engine's --vault-pay), the Equip order flow that
+// backs the instant equip, the sell prompt, and the advice lines (lines only, never moves an item). Measured runs stay
+// forced off by their own guards (D2BOT_RUN) and lab defaults are untouched.
+var dIdleTuning = map[string]float64{
+	"items.ladderRunewords": 1,
+	"loot.vaultRevealGold":  1,
+	"loot.vaultEquip":       1,
+	"loot.vaultSellPrompt":  1,
+	"items.advisor":         1,
+}
 
 // withPlayerTuning returns cfg with the player preset laid under its own tuning keys. A copy: cfg.Tuning is not changed.
 func withPlayerTuning(cfg bot.Config, l ladderOptions) bot.Config {
