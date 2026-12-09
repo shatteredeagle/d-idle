@@ -695,7 +695,7 @@
      "chunk": "kill_summoner",
      "board": [],
      "pre": [
-      "quest_bits(summoner,0x0002)|quest_state(summoner,cleared)"
+      "killed(summoner)|quest_state(summoner,cleared)"
      ],
      "post": [
       "quest_bits(summoner,0x0001)|quest_state(summoner,done)"
