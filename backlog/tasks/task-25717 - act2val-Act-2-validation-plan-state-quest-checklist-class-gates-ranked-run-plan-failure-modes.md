@@ -16,6 +16,7 @@ no_milestone: "research doc, consumer is the coordinator's Act 2 run queue"
 branch: agent/act2val
 lane: next
 verified: U
+result: "Plan doc written offline: state, 15-row quest checklist, class gates vs prior art, ranked run plan, 5 failure modes; not verified live; no after-Andariel corpus set exists (only before_andariel)"
 owns:
   - "docs/research/act2-validation-plan-2026-12-09.md"
 exclusive: []
