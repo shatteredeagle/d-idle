@@ -410,7 +410,7 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	// 1. SETUP on a lab d2d (lab verbs on), every verb ledgered with its reason before it is sent.
 	bin, gamedata := os.Getenv("D2D_BIN"), os.Getenv("D2D_DATA")
 	prep := &d2dinput.Process{Bin: bin, Data: gamedata, Sock: sock, ConfigDir: filepath.Join(home, "config"), DataDir: filepath.Join(home, "data"),
-		Nice: 10, ExtraArgs: withItemVerbs(withPay(withVault([]string{"--lockstep", "--lab-verbs", "--toggle", "autoloot=off,autoparty=off"}, su.VaultVerbs), s.Needs), s.Needs)}
+		Nice: 10, ExtraArgs: scenario.SetupD2DArgs(s.Needs, su.VaultVerbs)}
 	ctx, cancel := context.WithTimeout(stopCtx, time.Duration(s.Budget.WallMin+15)*time.Minute)
 	defer cancel()
 	if err := prep.Start(ctx, spec); err != nil {
@@ -1381,59 +1381,12 @@ func readPointDump(lines []string, rest string) (pointDump, bool) {
 	return d, json.Unmarshal([]byte(line), &d) == nil
 }
 
-// withVault adds --vault-verbs (the fork's item create, item full and item vault) to d2d's arguments when asked.
-func withVault(args []string, on bool) []string {
-	if on {
-		return append(args, "--vault-verbs")
-	}
-	return args
-}
+// needsPay: see scenario.NeedsPay (the argument builders moved to internal/scenario/d2dargs.go so the effective-config tool reads them).
+func needsPay(needs []string) bool { return scenario.NeedsPay(needs) }
 
-// needsPay is true for a scenario that needs a stash write of the fork: the gold reveal's paygold or the instant sale's creditgold
-// (both behind --vault-pay, both refused under --lockstep).
-// The direct equip verbs (item.equipdirect, ADR 0029 amended 2026-11-25) are the same kind of player-ordered write and are refused
-// under --lockstep too, so they run unmeasured with --vault-verbs (which gates them); --vault-pay is harmless there.
-func needsPay(needs []string) bool {
-	return slices.Contains(needs, "vault.paygold") || slices.Contains(needs, "vault.creditgold") || slices.Contains(needs, "item.equipdirect")
-}
-
-// withPay adds --vault-pay when the scenario needs the capability vault.paygold, so the SETUP d2d lists it in `caps` (it pays nothing: the
-// fork refuses the verb under --lockstep).
-func withPay(args, needs []string) []string {
-	if needsPay(needs) {
-		return append(args, "--vault-pay")
-	}
-	return args
-}
-
-// botD2dArgs are the d2d arguments of the bot phase. A scenario that needs `vault.paygold` is an UNMEASURED run (the stash payment is
-// a player-paid write, ADR 0029, which the fork refuses under --lockstep): d2d then runs in real time with --vault-pay, and the
-// scenario's provenance names the write. Every other scenario keeps --lockstep.
+// botD2dArgs are the d2d arguments of the bot phase (scenario.BotD2DArgs).
 func botD2dArgs(needs []string, vaultVerbs bool) []string {
-	if needsPay(needs) {
-		return append(withVault(nil, true), "--vault-pay")
-	}
-	return withItemVerbs(withRead(withVault([]string{"--lockstep"}, vaultVerbs), needs), needs)
-}
-
-// withItemVerbs adds --item-verbs (the fork's `item equip` and the other player item verbs) when the scenario lists the
-// marker need "flag.item-verbs" (not a capability name: missingCaps ignores it). The sandbox runs with the flag.
-func withItemVerbs(args, needs []string) []string {
-	if slices.Contains(needs, "flag.item-verbs") {
-		return append(args, "--item-verbs")
-	}
-	return args
-}
-
-// withRead adds the fork's combat read verbs (`debug minions`, skillstate, combatlog: reads, never writes, ADR 0022) when the
-// scenario needs a read.* capability. --lab-verbs implies it already, so a field start needs nothing.
-func withRead(args, needs []string) []string {
-	for _, n := range needs {
-		if strings.HasPrefix(n, "read.") {
-			return append(args, "--read-combat")
-		}
-	}
-	return args
+	return scenario.BotD2DArgs(needs, vaultVerbs)
 }
 
 // missingCaps lists the d2d capabilities in needs (the fork's names: item.*, ground.*, vault.*) that caps does not list.
@@ -1448,22 +1401,8 @@ func missingCaps(needs, caps []string) []string {
 	return out
 }
 
-// envKnobs layers "k=v,k=v" (env D2SCEN_KNOBS, numbers only) over the scenario's tuning, so one scenario runs with and
-// without a knob (A/B probes) without a second scenario file. Anything that is not a number is ignored.
-func envKnobs(base map[string]any, spec string) map[string]any {
-	for _, kv := range strings.Split(spec, ",") {
-		k, v, ok := strings.Cut(strings.TrimSpace(kv), "=")
-		f, err := strconv.ParseFloat(v, 64)
-		if !ok || err != nil || k == "" {
-			continue
-		}
-		if base == nil {
-			base = map[string]any{}
-		}
-		base[k] = f
-	}
-	return base
-}
+// envKnobs: see scenario.EnvKnobs.
+func envKnobs(base map[string]any, spec string) map[string]any { return scenario.EnvKnobs(base, spec) }
 
 // readScriptedTaps reads the taps the bot made itself (d2bot --scripted-taps writes <script>.taps.json); none when the file is missing.
 func readScriptedTaps(path string) (taps []string, at []float64) {

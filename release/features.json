@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "features": [
+    {"id": "gold-reveal-identify", "title": "Gold Reveal and Identify all in the Vault", "knobs": {"loot.vaultKeep": 1, "loot.vaultRevealGold": 1}, "flags": ["--vault-verbs", "--vault-pay"], "caps": ["vault.paygold"], "notes": "docs/releases/0.1.6.md Gold features; R09 of docs/research/setup-failures-fable-review-2026-12-09.md"},
+    {"id": "vault-equip", "title": "Vault one-tap Equip and Wear set", "knobs": {"loot.vaultKeep": 1, "loot.vaultEquip": 1, "loot.vaultDirectEquip": 1}, "flags": ["--vault-verbs", "--item-verbs"], "caps": ["item.equipdirect"], "notes": "docs/releases/0.1.6.md Vault"},
+    {"id": "vault-sell", "title": "Vault shop, instant Sell and the short-on-gold sell prompt", "knobs": {"loot.vaultSellInstant": 1, "loot.vaultSellPrompt": 1}, "flags": ["--vault-verbs", "--vault-pay"], "caps": ["vault.creditgold"], "notes": "docs/releases/0.1.6.md Gold features"},
+    {"id": "return-advice", "title": "Return screen advice lines", "knobs": {"items.advisor": 1}, "notes": "docs/releases/0.1.6.md Vault"},
+    {"id": "plan-switch-free-token", "title": "Plan page respec with the free Akara token", "knobs": {"respec.planSwitch": 1}, "notes": "docs/releases/0.1.6.md Known issues"},
+    {"id": "class-default-plan", "title": "A hero with no plan chosen plays its class default plan", "knobs": {"resource.pointsDecisions": 1}, "notes": "docs/releases/0.1.6.md Plans; the 0.1.5 soak had no plan and spent no point"},
+    {"id": "gear-decisions", "title": "The bot decides equipment (equip, swap, buy, fill empty slots) by the resist-capped score", "knobs": {"resource.gearDecisions": 1, "leveler.gearScore": 1}, "notes": "docs/releases/0.1.6.md Unattended progress; R06"},
+    {"id": "auto-quests", "title": "The safe Act 1 quests start by themselves (Blood Raven brings the free Rogue)", "knobs": {"quests.board": 1, "quests.autoAll": 1, "quests.autoGapMin": 10, "quests.autoDayCap": 24, "resource.gearDecisions": 1}, "notes": "docs/releases/0.1.6.md Unattended progress"},
+    {"id": "didle-mode", "title": "d.idle mode: table overlay, Marks bank and ladder runewords", "knobs": {"items.ladderRunewords": 1}, "flags": ["--ladder-runewords", "--overlay-dir"], "overlay": true, "notes": "docs/releases/0.1.6.md d.idle mode; ADR 0024"},
+    {"id": "combat-reads", "title": "Summon counts read from the engine (Necromancer and Druid)", "flags": ["--read-combat"], "caps": ["read.minions"], "notes": "docs/releases/0.1.6.md Gold features and summons"},
+    {"id": "item-verbs", "title": "Item and vault verbs of the engine", "flags": ["--item-verbs", "--vault-verbs"], "notes": "docs/standalone-bundle.md Engine flags"}
+  ],
+  "off": [
+    {"id": "update-check", "title": "Check for updates when d.idle starts", "reason": "opt-in, off by default (docs/design/update-path-2026-12-08.md D3)", "setting": {"update_check": false}},
+    {"id": "respec-gold-half", "title": "Paid gold respec of the Plan page", "reason": "needs the engine capability hero.respecgold; the page says not available yet and spends nothing", "flags_absent": ["--respec-gold", "--respec-verb"]}
+  ],
+  "never_flags": ["--lab-verbs", "--lockstep", "--no-save", "--respec-verb", "--respec-gold"]
+}
