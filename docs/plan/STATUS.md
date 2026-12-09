@@ -185,6 +185,7 @@
 | bundlepay | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | readcombat | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | didleon | proposed | - | `cmd/didlepack`<br>`cmd/didlebundle`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`cmd/d2bot/d2dloadsave_test.go`<br>`docs/standalone-bundle.md`<br>`.github/workflows/didle-release.yml`<br>`.github/workflows/didle-mac-bundle.yml` | - |
+| decisions1208 | proposed | - | `docs/decisions.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -272,6 +273,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7c6d75d5d 12-08 21:26 `Merge agent/decisions1208: Merge branch 'main' into decisions1208` (decisions1208)
+- 844d25db7 12-08 21:24 `Merge branch 'main' into decisions1208` (-)
 - 59fbde75d 12-08 21:24 `Merge agent/ladderrows: Merge branch 'main' into ladderrows` (ladderrows)
 - a5651c638 12-08 21:22 `Merge branch 'main' into ladderrows` (-)
 - 9c9b746f6 12-08 21:11 `Merge agent/didle-app-on: Merge branch 'main' into didleon` (didle-app-on)
@@ -280,6 +283,4 @@
 - 22d75bb6b 12-08 21:05 `Merge branch 'main' into readcombat` (-)
 - 74201ea89 12-08 21:05 `Merge origin/main into didle-app-on` (-)
 - 7d9c62e7e 12-08 21:02 `Merge agent/bundlepay: bundlepay: bundle starts d2d with --vault-pay, strips stale D2BOT_RUN` (bundlepay)
-- f1468c794 12-08 20:53 `Merge agent/engflags: engflags: card result and boxes` (engflags)
-- 7d1394ea5 12-08 19:50 `Merge agent/palearned: palearned: fix leak, result` (palearned)
 <!-- statusgen:end -->
