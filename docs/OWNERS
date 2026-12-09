@@ -133,6 +133,7 @@ CHANGELOG.md  credit-runner  planswitchon
 CHANGELOG.md  credit-runner  rel016
 CHANGELOG.md  credit-runner  rel016docs
 CHANGELOG.md  credit-runner  rel016fix
+GLOSSARY.md  credit-runner  adr0036
 GLOSSARY.md  credit-runner  glossaryticks
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -308,11 +309,13 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036
 docs/away-drill.md  live-agent  awaydrill
 docs/backlog-howto.md  credit-runner  taskids
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
+docs/decisions.md  credit-runner  adr0036
 docs/decisions.md  credit-runner  decisions1208
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -332,6 +335,7 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
+docs/grills/0006-idle-vs-play-balance/outcome.md  credit-runner  adr0036
 docs/grills/0006-idle-vs-play-balance/prebrief.md  credit-runner  grill0006
 docs/grills/README.md  credit-runner  grill0006
 docs/knobs.md  credit-runner  andystage

@@ -226,6 +226,7 @@
 | soakboss | proposed | - | `docs/probes/soak-quest-board-boss-tap-2026-12-09.md` | - |
 | soakarmor | proposed | - | `docs/probes/soak-no-body-armor-2026-12-09.md` | - |
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| adr0036 | proposed | - | `docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md`<br>`GLOSSARY.md`<br>`docs/grills/0006-idle-vs-play-balance/outcome.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -313,6 +314,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 077639e52 12-09 15:45 `Merge agent/adr0036: Merge branch 'main' into adr0036` (adr0036)
+- d28246cb3 12-09 15:44 `Merge branch 'main' into adr0036` (-)
 - 03ee86b62 12-09 15:38 `Merge agent/strfloor: Merge branch 'main' into strfloor` (strfloor)
 - dfbf016e9 12-09 15:36 `Merge branch 'main' into strfloor` (-)
 - eb1dd2441 12-09 15:32 `Merge agent/soak-armor: Merge branch 'main' into soakarmor` (soak-armor)
@@ -321,6 +324,4 @@
 - 79f59fe68 12-09 14:44 `Merge agent/rel016-fix: rel016fix: fill the card result line` (rel016-fix)
 - 5228a2aba 12-09 14:39 `Merge agent/rel016-docs: rel016docs: card result` (rel016-docs)
 - f5d04b39a 12-09 14:09 `Merge agent/ghclean: ghclean: record of the 2026-12-09 GitHub cleanup` (ghclean)
-- 1a3515640 12-09 13:58 `Merge agent/winsmoke: Merge branch 'main' into winsmoke` (winsmoke)
-- 06e58f867 12-09 13:58 `Merge agent/engine-line-1209: Merge branch 'main' into engline1209` (engine-line-1209)
 <!-- statusgen:end -->
