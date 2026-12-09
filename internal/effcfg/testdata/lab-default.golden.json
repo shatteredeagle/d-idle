@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "--lockstep"
+  ],
+  "overrides": {
+    "resource.gearDecisions": {
+      "value": 1,
+      "source": "measured-run policy (D2BOT_RUN)"
+    },
+    "resource.pointsDecisions": {
+      "value": 1,
+      "source": "measured-run policy (D2BOT_RUN)"
+    }
+  },
+  "env": {
+    "D2BOT_CONFIG": "",
+    "D2BOT_GEAR": "",
+    "D2BOT_RUN": "\u003cset by the runner for every measured run\u003e",
+    "D2D_MEASURED_RUN": "",
+    "D2SCEN_KNOBS": "",
+    "D2_OVERLAY_DIR": ""
+  },
+  "overlay": false
+}

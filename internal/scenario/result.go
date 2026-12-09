@@ -55,6 +55,11 @@ type Result struct {
 	AssertDigest string `json:"assert_digest,omitempty"`
 	// Journal is the path of the d2dctl command journal of the bot run (run -journal), for d2ddet compare.
 	Journal string `json:"journal,omitempty"`
+	// ConfigHash is the short hash of the resolved effective configuration the run started with and ConfigDump the path of
+	// that dump (`effcfg --scenario ROW`, docs/process/effective-config.md). Empty when it could not be resolved (a mirror
+	// host without release/fork-pins.json); then ConfigDump says why and the run is not comparable by config.
+	ConfigHash string `json:"config_hash,omitempty"`
+	ConfigDump string `json:"config_dump,omitempty"`
 	// Prov records the binaries, host role, load and pace of the run (nil in results written before it existed).
 	Prov *Provenance `json:"prov,omitempty"`
 	// FromSave, SaveRun and SavePort record the earned save the hero started from (pre.from_save), see LedgerRecord.

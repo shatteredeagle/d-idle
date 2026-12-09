@@ -23,6 +23,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/access"
+	"d2lod-bot/internal/apppreset"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/currency"
 	"d2lod-bot/internal/data"
@@ -632,12 +633,7 @@ func ladderEnv(l ladderOptions, t *env.Tuning) {
 // soak runs do not set the ladder and keep the code defaults. A key the config file already sets wins, and a saved
 // tuning.json (a viewer edit, a drill arm) replaces the whole override map as before, so an arm can switch the preset off
 // by writing the old values.
-var playerTuning = map[string]float64{
-	"resource.recoveryEndOnKit":  1,  // recovery ends when the kit is affordable, not at the 900 gold gear target
-	"resource.recoveryStallMin":  10, // a recovery with under 50 gold gained after 10 minutes is a stall (default 20 / 100)
-	"resource.recoveryStallGold": 50,
-	"resource.povertySellMin":    8, // a poor hero walks to town to sell only with 8 junk items (default 4 on foot)
-}
+var playerTuning = apppreset.PlayerTuning
 
 // dIdleTuning is laid under the player preset when the d.idle overlay is on (user decision 2026-12-08, ADR 0024): the
 // ladder-only runewords are part of d.idle mode. The knob is the one switch: d2dConfig adds the engine's
@@ -646,28 +642,7 @@ var playerTuning = map[string]float64{
 // feature ships off in the app): the gold reveal (the bundle passes the engine's --vault-pay), the Equip order flow that
 // backs the instant equip, the sell prompt, and the advice lines (lines only, never moves an item). Measured runs stay
 // forced off by their own guards (D2BOT_RUN) and lab defaults are untouched.
-var dIdleTuning = map[string]float64{
-	"items.ladderRunewords": 1,
-	"loot.vaultRevealGold":  1,
-	"loot.vaultEquip":       1,
-	"loot.vaultSellPrompt":  1,
-	"items.advisor":         1,
-	// The Plan page respec (user decision 2026-12-08): on with the free Akara token. The paid half stays closed with an
-	// honest reason until the pinned fork lists hero.respecgold in `caps` (goldRespecReady, switchwire.go).
-	"respec.planSwitch": 1,
-	// An unattended hero progresses like the earned rows (user decision 2026-12-08, card appprog; the 0.1.6 Linux soak
-	// stood at clvl 13 with defence 6, no merc and no quest because both were player-gated): the bot decides gear (equip,
-	// buy, fill empty slots, the free Act 1 Rogue comes with Blood Raven) and spends points from the plan table, rates
-	// gear with the resist-capped score the earned rows use, and the quest board starts its quests by itself (the page
-	// still lists them; Cancel, pause and Idle stop it). The limits are looser than the lab: the Act 1 chain is about a
-	// dozen chunks. Route, combat, boss and gate knobs stay at the code defaults.
-	"resource.gearDecisions":   1,
-	"resource.pointsDecisions": 1,
-	"leveler.gearScore":        1,
-	"quests.autoAll":           1,
-	"quests.autoGapMin":        10,
-	"quests.autoDayCap":        24,
-}
+var dIdleTuning = apppreset.DIdleTuning
 
 // withPlayerTuning returns cfg with the player preset laid under its own tuning keys. A copy: cfg.Tuning is not changed.
 func withPlayerTuning(cfg bot.Config, l ladderOptions) bot.Config {

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"d2lod-bot/internal/apppreset"
 	"errors"
 	"fmt"
 	"net"
@@ -191,7 +192,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		// S: the line carries commit 80cc7adc); a d2d without it falls back to screenshots by itself. Both are idle while nobody watches.
 		"-fps", TapFPS, "-feed", "auto"}
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
-		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
+		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", apppreset.Toggles,
 		"--d2d-class", class, "--goals", s.Goals}
 	// d.idle mode (user decision 2026-12-08): the bundle's table fragments go to d2bot, which hands them to d2d (--overlay-dir)
 	// and reads its own tables through them. With the overlay on, d2bot's player preset also switches the knob
@@ -221,11 +222,9 @@ func BuildPlan(in PlanInput) (Plan, error) {
 // least half of that. d2dview picks the nearest even divisor of d2d's draw rate and backs off by its own encode cost.
 const TapFPS = "25"
 
-// D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags).
-//
-// User decision 2026-12-08 (reverses 2026-12-01 "never --vault-pay"): the vault verbs and the player-paid vault cost are on
-// by default. --lab-verbs, --lockstep (added only for the lab clock), --no-save and --respec-verb are never shipped.
-const D2DArgs = "--item-verbs --vault-verbs --vault-pay --read-combat"
+// D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags); the text lives in
+// internal/apppreset so the effective-config tool reads the same copy.
+const D2DArgs = apppreset.D2DArgs
 
 // MeasuredEnv are the variables that mark a measured run. d2d and the bot silently refuse paygold and direct equip when
 // one is set, so a stale value in the player's environment must not reach the children.
