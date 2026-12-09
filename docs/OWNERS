@@ -154,6 +154,7 @@ cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
 cmd/d2bot/apppreset_row_test.go  credit-runner  soaktrip
+cmd/d2bot/autoallocwire.go  credit-runner  classfloor
 cmd/d2bot/autoallocwire.go  credit-runner  strfloor
 cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
 cmd/d2bot/behaviors.go  live-agent  engagefix
@@ -310,12 +311,14 @@ data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036
+docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036acc
 docs/away-drill.md  live-agent  awaydrill
 docs/backlog-howto.md  credit-runner  taskids
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
 docs/decisions.md  credit-runner  adr0036
+docs/decisions.md  credit-runner  adr0036acc
 docs/decisions.md  credit-runner  decisions1208
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -336,6 +339,7 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/grills/0006-idle-vs-play-balance/outcome.md  credit-runner  adr0036
+docs/grills/0006-idle-vs-play-balance/outcome.md  credit-runner  adr0036acc
 docs/grills/0006-idle-vs-play-balance/prebrief.md  credit-runner  grill0006
 docs/grills/README.md  credit-runner  grill0006
 docs/knobs.md  credit-runner  andystage
@@ -697,10 +701,13 @@ internal/combat/upkeep.go  live-agent  palskills
 internal/currency/registry.json  credit-runner  marks
 internal/d2/  credit-runner  missilekind
 internal/d2/classtraits.go  credit-runner  beltrefill
+internal/d2/classtraits.go  credit-runner  classfloor
 internal/d2/classtraits.go  credit-runner  packbuffer
 internal/d2/classtraits.json  credit-runner  beltrefill
+internal/d2/classtraits.json  credit-runner  classfloor
 internal/d2/classtraits.json  credit-runner  packbuffer
 internal/d2/classtraits_test.go  credit-runner  beltrefill
+internal/d2/classtraits_test.go  credit-runner  classfloor
 internal/d2/classtraits_test.go  credit-runner  packbuffer
 internal/d2dcombat/rig.go  live-agent  engagefix
 internal/d2dctl/respec.go  credit-runner  respecdriver
@@ -769,6 +776,7 @@ internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/input/evasive.go  credit-runner  wiredeliv
 internal/invdesk/capflap_test.go  credit-runner  nightflake
+internal/leveler  credit-runner  classfloor
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcenergy2
