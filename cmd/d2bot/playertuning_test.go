@@ -93,3 +93,43 @@ func TestDIdleTuningVaultFeatures(t *testing.T) {
 		}
 	}
 }
+
+// Card appprog (user decision 2026-12-08): the app preset turns on gear decisions, the gear score, the points plan and
+// the quest board's own starts for both classes; the lab and Proving Ground defaults (no overlay) stay what the code
+// says, and the app preset never carries a route, combat, boss or gate knob.
+func TestDIdleTuningProgression(t *testing.T) {
+	for _, class := range []string{"optimal", "relaxed"} {
+		cfg := bot.Config{Profile: class}
+		base, _, err := cfg.BuildTuning()
+		if err != nil {
+			t.Fatal(err)
+		}
+		on, _, err := withPlayerTuning(cfg, ladderOptions{on: true, overlayDir: "/ov"}).BuildTuning()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if on.Resource.GearDecisions != 1 || on.Resource.PointsDecisions != 1 || on.Leveler.GearScore != 1 || on.Quests.AutoAll != 1 || on.Quests.Board != 1 {
+			t.Errorf("%s: app preset lacks the progression set: %+v %+v %+v", class, on.Resource, on.Leveler, on.Quests)
+		}
+		if on.Quests.AutoGapMin != 10 || on.Quests.AutoDayCap != 24 {
+			t.Errorf("%s: auto limits %+v", class, on.Quests)
+		}
+		for _, lab := range []ladderOptions{{}, {on: true}, {overlayDir: "/ov"}} {
+			got, _, err := withPlayerTuning(cfg, lab).BuildTuning()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got.Resource.GearDecisions != base.Resource.GearDecisions || got.Resource.PointsDecisions != base.Resource.PointsDecisions ||
+				got.Leveler != base.Leveler || got.Quests != base.Quests || got.Boss != base.Boss || got.Combat != base.Combat || got.Route != base.Route {
+				t.Errorf("%s: lab defaults shifted for %+v", class, lab)
+			}
+		}
+	}
+	for k := range dIdleTuning {
+		for _, bad := range []string{"route.", "combat.", "boss.", "nav."} {
+			if strings.HasPrefix(k, bad) {
+				t.Errorf("app preset carries the measured-run knob %s", k)
+			}
+		}
+	}
+}
