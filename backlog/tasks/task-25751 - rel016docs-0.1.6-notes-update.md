@@ -16,6 +16,7 @@ card: "rel016docs"
 branch: agent/rel016-docs
 lane: next
 verified: U
+result: "0.1.6 notes and CHANGELOG section updated (engine line, Journey, earned numbers, Windows caveat, soak note); docs only, not verified live."
 owns:
   - "docs/releases/0.1.6.md"
   - "CHANGELOG.md"
@@ -31,5 +32,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 notes updated
+- [x] #1 notes updated
 <!-- AC:END -->
