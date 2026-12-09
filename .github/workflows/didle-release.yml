@@ -146,7 +146,7 @@ jobs:
           go run ./cmd/didlepack --os darwin --out "bundle-mac/didle-$VERSION" --version "$VERSION" \
             --didle out/mac/didle --d2bot out/mac/d2bot --d2dview out/mac/d2dview \
             --d2d "$fork_root/d2d" $args \
-            --licenses stage-lic \
+            --licenses stage-lic --overlay data/overlay/didle-v1 \
             --d2d-repo "https://github.com/$(jq -r .repo release/fork-pins.json)" --d2d-commit "$fork_sha" \
             --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$(git rev-parse HEAD)" --bot-tag "$BOT_TAG" \
             --tar "mac-out/didle-$VERSION-darwin-arm64.tar.gz"
@@ -399,7 +399,7 @@ jobs:
             go run ./cmd/didlepack --os "$os" --out "bundle-$os/didle-$VERSION" --version "$VERSION" \
               --didle "out/$os/didle$ext" --d2bot "out/$os/d2bot$ext" --d2dview "out/$os/d2dview$ext" \
               --d2d "fork/$os-root/$(jq -r ".binary.$os" release/fork-pins.json)" $args \
-              --licenses stage-lic \
+              --licenses stage-lic --overlay data/overlay/didle-v1 \
               --d2d-repo "https://github.com/$FORK_REPO" --d2d-commit "$FORK_COMMIT" --d2d-tag "$FORK_TAG" \
               --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$BOT_COMMIT" --bot-tag "$BOT_TAG" \
               $pk

@@ -25,6 +25,7 @@ type Inputs struct {
 	Didle, D2Bot, D2DView, D2D string
 	Libs                       []string
 	Licenses                   string
+	Overlay                    string // folder with excel/*.txt: the d.idle table fragments (data/overlay/didle-v1), goes to d2d/overlay
 	D2DRepo, D2DCommit, D2DTag string
 	BotRepo, BotCommit, BotTag string
 }
@@ -42,6 +43,9 @@ const (
 	relD2D   = "d2d/d2d"
 	relLibs  = "d2d/lib"
 	relLic   = "licenses"
+	// relOverlay sits inside d2d/ on purpose: d2d is a top-level name every installed launcher's update allow-list and swap
+	// already know, so a bundle with the overlay can still be installed by an older launcher.
+	relOverlay = "d2d/overlay"
 )
 
 // names are the folder's file names for the target OS: Windows programs end in .exe and the DLLs sit next to d2d.exe
@@ -76,6 +80,9 @@ func (in Inputs) validate() error {
 	}
 	if fi, err := os.Stat(filepath.Join(in.Licenses, "GPL-3.0.txt")); err != nil || !fi.Mode().IsRegular() {
 		return fmt.Errorf("--licenses %q must hold GPL-3.0.txt (the bundle ships GPL programs)", in.Licenses)
+	}
+	if ents, err := filepath.Glob(filepath.Join(in.Overlay, "excel", "*.txt")); in.Overlay == "" || err != nil || len(ents) == 0 {
+		return fmt.Errorf("--overlay %q must hold excel/*.txt (the d.idle table fragments; the app runs in d.idle mode)", in.Overlay)
 	}
 	for _, c := range []struct{ name, repo, commit string }{{"d2d", in.D2DRepo, in.D2DCommit}, {"bot", in.BotRepo, in.BotCommit}} {
 		if !strings.HasPrefix(c.repo, "https://") {
@@ -132,6 +139,12 @@ func Assemble(in Inputs) (err error) {
 			if err = put(filepath.Join(in.Licenses, e.Name()), filepath.Join(relLic, e.Name()), 0o644); err != nil {
 				return err
 			}
+		}
+	}
+	frags, _ := filepath.Glob(filepath.Join(in.Overlay, "excel", "*.txt"))
+	for _, f := range frags {
+		if err = put(f, filepath.Join(relOverlay, "excel", filepath.Base(f)), 0o644); err != nil {
+			return err
 		}
 	}
 	if err = os.WriteFile(filepath.Join(in.Out, "SOURCE.txt"), []byte(SourceText(in)), 0o644); err != nil {

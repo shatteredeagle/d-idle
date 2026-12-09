@@ -15,6 +15,7 @@ import (
 //	bin/d2bot             the bot (Go, our code)
 //	bin/d2dview           the video and control tap (Go, our code)
 //	d2d/d2d               the fork's engine (GPL, built from a public tag)
+//	d2d/overlay/excel/    the d.idle table fragments (data/overlay/didle-v1); inside d2d/ so an older launcher's update allow-list takes it
 //	licenses/             third-party and GPL texts
 //	SOURCE.txt            where the Corresponding Source of every binary is
 //	data/                 created on first run
@@ -25,11 +26,15 @@ const (
 	relLicenses = "licenses"
 	relSource   = "SOURCE.txt"
 	relData     = "data"
+	relOverlay  = "d2d/overlay"
 )
 
 // Layout holds the absolute paths of the bundled parts.
 type Layout struct {
 	Root, Bot, Tap, Daemon, Data string
+	// Overlay is the d.idle fragment folder, "" when this bundle has none (a bundle from before the app ran in d.idle mode,
+	// or a hand-made folder): the app then plays vanilla tables, as it did before, rather than refusing to start.
+	Overlay string
 }
 
 // FindLayout checks the bundle in fsys (rooted at the bundle folder; root is its real path) and returns the paths.
@@ -57,6 +62,9 @@ func FindLayoutOS(fsys fs.FS, root, goos string) (Layout, error) {
 		case goos != "windows" && hostHasModeBits && fi.Mode().Perm()&0o111 == 0:
 			return l, fmt.Errorf("%s is not executable; run chmod +x on it", rel)
 		}
+	}
+	if fi, err := fs.Stat(fsys, relOverlay+"/excel"); err == nil && fi.IsDir() {
+		l.Overlay = at(relOverlay)
 	}
 	// the licence duty travels with the binaries: a folder without them is not a distributable bundle
 	if fi, err := fs.Stat(fsys, relLicenses); err != nil || !fi.IsDir() {

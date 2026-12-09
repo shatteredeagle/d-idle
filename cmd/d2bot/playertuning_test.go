@@ -1,6 +1,8 @@
 package main
 
 import (
+	"log/slog"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/bot"
@@ -28,6 +30,44 @@ func TestPlayerTuningPreset(t *testing.T) {
 		}
 		if cfg.Tuning["resource.recoveryEndOnKit"] != 0 {
 			t.Fatalf("%s: the caller's config map was changed", class)
+		}
+	}
+}
+
+// The d.idle app (user decision 2026-12-08): with the overlay on, the player preset turns items.ladderRunewords on and
+// d2dConfig turns that into both engine flags; without the overlay, or with the config saying 0, it stays off.
+func TestDIdleTuningLadderRunewords(t *testing.T) {
+	for _, class := range []string{"optimal", "relaxed"} {
+		cfg := bot.Config{Profile: class}
+		for _, c := range []struct {
+			name string
+			l    ladderOptions
+			cfg  map[string]float64
+			want int
+		}{
+			{"overlay", ladderOptions{on: true, overlayDir: "/ov"}, nil, 1},
+			{"no overlay", ladderOptions{on: true}, nil, 0},
+			{"no ladder", ladderOptions{overlayDir: "/ov"}, nil, 0},
+			{"config wins", ladderOptions{on: true, overlayDir: "/ov"}, map[string]float64{"items.ladderRunewords": 0}, 0},
+		} {
+			cfg.Tuning = c.cfg
+			tune, _, err := withPlayerTuning(cfg, c.l).BuildTuning()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if tune.Items.LadderRunewords != c.want {
+				t.Errorf("%s/%s: items.ladderRunewords %d, want %d", class, c.name, tune.Items.LadderRunewords, c.want)
+			}
+			if c.name != "overlay" {
+				continue
+			}
+			var o options
+			o.managed = true
+			o.d2d.overlay = "/ov"
+			got := strings.Join(d2dConfig(o, slog.New(slog.DiscardHandler), &tune, nil, "/home").ExtraArgs, " ")
+			if !strings.Contains(got, "--overlay-dir /ov") || !strings.Contains(got, "--ladder-runewords") || strings.Count(got, "--ladder-runewords") != 1 {
+				t.Errorf("%s: d2d args %q lack the overlay or the ladder runewords flag", class, got)
+			}
 		}
 	}
 }

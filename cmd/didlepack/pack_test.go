@@ -35,12 +35,14 @@ func fake(t *testing.T) Inputs {
 		Didle: write(t, d+"/in/didle", "didle"), D2Bot: write(t, d+"/in/d2bot", "bot"),
 		D2DView: write(t, d+"/in/d2dview", "tap"), D2D: write(t, d+"/in/d2d", "engine"),
 		Libs:     []string{write(t, d+"/in/libSDL3.so.0", "sdl"), write(t, d+"/in/libopenal.so.1", "al")},
-		Licenses: d + "/lic",
-		D2DRepo:  "https://example.invalid/d2d", D2DCommit: hash40, D2DTag: "didle-line-1",
+		Licenses: d + "/lic", Overlay: d + "/ov",
+		D2DRepo: "https://example.invalid/d2d", D2DCommit: hash40, D2DTag: "didle-line-1",
 		BotRepo: "https://example.invalid/bot", BotCommit: strings.Repeat("ab", 20),
 	}
 	write(t, d+"/lic/GPL-3.0.txt", "gpl text")
 	write(t, d+"/lic/SDL3.txt", "zlib text")
+	write(t, d+"/ov/excel/Misc.txt", "code\tname\nmrk\tMark\n")
+	write(t, d+"/ov/excel/CubeMain.txt", "description\n")
 	return in
 }
 
@@ -51,7 +53,7 @@ func TestAssemble(t *testing.T) {
 	}
 	for rel, mode := range map[string]os.FileMode{
 		"didle": 0o755, "bin/d2bot": 0o755, "bin/d2dview": 0o755, "d2d/d2d": 0o755,
-		"d2d/lib/libSDL3.so.0": 0o644, "d2d/lib/libopenal.so.1": 0o644,
+		"d2d/overlay/excel/Misc.txt": 0o644, "d2d/overlay/excel/CubeMain.txt": 0o644, "d2d/lib/libSDL3.so.0": 0o644, "d2d/lib/libopenal.so.1": 0o644,
 		"licenses/GPL-3.0.txt": 0o644, "licenses/SDL3.txt": 0o644, "SOURCE.txt": 0o644, "VERSION": 0o644,
 	} {
 		fi, err := os.Stat(filepath.Join(in.Out, rel))
@@ -86,6 +88,11 @@ func TestAssembleRefusals(t *testing.T) {
 		{"http repo", func(i *Inputs) { i.D2DRepo = "http://x" }, "https"},
 		{"no d2d", func(i *Inputs) { i.D2D = "/nope" }, "--d2d"},
 		{"no gpl text", func(i *Inputs) { os.Remove(i.Licenses + "/GPL-3.0.txt") }, "GPL-3.0.txt"},
+		{"no overlay", func(i *Inputs) { i.Overlay = "" }, "--overlay"},
+		{"empty overlay", func(i *Inputs) {
+			os.Remove(i.Overlay + "/excel/Misc.txt")
+			os.Remove(i.Overlay + "/excel/CubeMain.txt")
+		}, "--overlay"},
 		{"bad version", func(i *Inputs) { i.Version = "../x" }, "--version"},
 		{"duplicate lib name", func(i *Inputs) {
 			i.Libs = append(i.Libs, write(t, filepath.Dir(i.Out)+"/other/libSDL3.so.0", "x"))
@@ -175,7 +182,7 @@ func TestRunFlags(t *testing.T) {
 	var out, errb bytes.Buffer
 	tgz := filepath.Join(t.TempDir(), "x.tgz")
 	args := []string{"--out", in.Out, "--version", in.Version, "--didle", in.Didle, "--d2bot", in.D2Bot, "--d2dview", in.D2DView,
-		"--d2d", in.D2D, "--lib", in.Libs[0], "--lib", in.Libs[1], "--licenses", in.Licenses, "--d2d-repo", in.D2DRepo,
+		"--d2d", in.D2D, "--lib", in.Libs[0], "--lib", in.Libs[1], "--licenses", in.Licenses, "--overlay", in.Overlay, "--d2d-repo", in.D2DRepo,
 		"--d2d-commit", in.D2DCommit, "--bot-repo", in.BotRepo, "--bot-commit", in.BotCommit, "--tar", tgz}
 	if c := run(args, &out, &errb); c != 0 {
 		t.Fatalf("exit %d: %s", c, errb.String())

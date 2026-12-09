@@ -229,6 +229,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		return err
 	}
 	o.ladder.currencyDir = currencyDirFor(ip.State()) // early: the vault keeper wires its Ether payer from it
+	o.ladder.overlayDir = o.d2d.overlay               // early: the player preset turns the ladder runewords on only in d.idle mode
 	if cfg.DeathLogPath == "" {
 		cfg.DeathLogPath = ip.Deaths()
 	}
