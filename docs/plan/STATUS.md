@@ -232,6 +232,7 @@
 | adr0036acc | proposed | - | `docs/grills/0006-idle-vs-play-balance/outcome.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/decisions.md` | - |
 | decomp54 | proposed | - | `docs/research/decomp54-act2-head-replay-2026-12-09.md`<br>`tools/emu/d54_gen.py`<br>`tools/emu/d54_gen.sh`<br>`tools/emu/d54_replay.sh`<br>`tools/emu/d54_count.py`<br>`docs/research/data/decomp54-counts.txt` | - |
 | hcdouble | proposed | - | `internal/automation`<br>`data/unlocks`<br>`docs/automation-unlocks.md`<br>`internal/watch/web/automation.json`<br>`internal/watch/testdata/settings_test.cjs`<br>`cmd/d2bot`<br>`internal/apppreset`<br>`internal/effcfg`<br>`internal/watch/automationapi.go`<br>`internal/watch/automationapi_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/settingsjs_test.go`<br>`internal/watch/web/settings.js`<br>`release/features.json`<br>`backlog/tasks/task-25757 - unlock-auto-equip-and-quest-auto-start-are-earned-unlocks-hero-and-account-scope.md` | - |
+| forkflip | proposed | - | `docs/probes/fork-flip-2026-12-09.md`<br>`data/seeds/heldout.d/forkflip.json`<br>`docs/research/phase2-interim-results-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -319,6 +320,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c50a41859 12-09 16:53 `Merge agent/forkflip: Merge branch 'main' into forkflip` (forkflip)
+- bee30f97b 12-09 16:52 `Merge branch 'main' into forkflip` (-)
 - b805c0f1f 12-09 16:30 `Merge agent/hcdouble: Merge branch 'main' into hcdouble` (hcdouble)
 - ad1dc3887 12-09 16:29 `Merge branch 'main' into hcdouble` (-)
 - 2aeaaa4cb 12-09 16:23 `Merge agent/decomp55: Merge branch 'main' into decomp55` (decomp55)
@@ -327,6 +330,4 @@
 - 860aa3d0c 12-09 16:21 `Merge branch 'main' into unlock` (-)
 - 44b2acbb5 12-09 16:10 `Merge agent/decomp54: Merge branch 'main' into decomp54` (decomp54)
 - 0d0ce2f90 12-09 16:10 `Merge agent/playcap: Merge branch 'main' into playcap` (playcap)
-- 42dc5714d 12-09 16:08 `Merge branch 'main' into decomp54` (-)
-- e7012790b 12-09 16:08 `Merge branch 'main' into playcap` (-)
 <!-- statusgen:end -->

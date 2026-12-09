@@ -291,6 +291,7 @@ data/seeds/heldout.d/decomparms.json  credit-runner  decomparms
 data/seeds/heldout.d/earned17.json  credit-runner  phase2arms
 data/seeds/heldout.d/earned18.json  credit-runner  palearned
 data/seeds/heldout.d/earnedpal2.json  credit-runner  earnedpal2
+data/seeds/heldout.d/forkflip.json  credit-runner  forkflip
 data/seeds/heldout.d/kolbotlane2.json  credit-runner  kolbotlane2
 data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/slgear.json  live-agent  slgear
@@ -401,6 +402,7 @@ docs/probes/earned-snapshots-2026-12-08.md  credit-runner  earnedsnap
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
 docs/probes/flipwave2.md  live-agent  flipwave2
+docs/probes/fork-flip-2026-12-09.md  credit-runner  forkflip
 docs/probes/github-cleanup-2026-12-09.md  credit-runner  ghclean
 docs/probes/h1-baseline.md  user  h1baseline
 docs/probes/h3-verdict.md  user  h3verdict
@@ -498,6 +500,7 @@ docs/research/ignore-list-draft-2026-12-08.md  credit-runner  ignorelist
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/pack-buffer-2026-12-05.md  credit-runner  packbuffer
+docs/research/phase2-interim-results-2026-12-09.md  credit-runner  forkflip
 docs/research/phase2-interim-results-2026-12-09.md  credit-runner  phase2int
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/plan-page-respec-2026-12-08.md  credit-runner  planrespec
