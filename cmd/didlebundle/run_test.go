@@ -526,3 +526,47 @@ func TestHoldConsoleOnFailedDoubleClick(t *testing.T) {
 		}
 	}
 }
+
+// d.idle mode (user decision 2026-12-08): a bundle that carries the overlay hands it to d2bot, which forwards it to d2d
+// and turns the ladder runewords on from it; a bundle without one plays vanilla as before. The ladder runewords have
+// no switch of their own here (one route: the knob, cmd/d2bot TestDIdleTuningLadderRunewords).
+func TestBuildPlanOverlay(t *testing.T) {
+	in := testInput(true, nil)
+	in.L.Overlay = pj("/b/d2d/overlay")
+	p, err := BuildPlan(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	args := strings.Join(p.Bot.Args, " ")
+	if !strings.Contains(args, "--overlay-dir "+absPath(in.L.Overlay)) {
+		t.Errorf("bot args lack the overlay: %s", args)
+	}
+	if strings.Contains(args, "--ladder-runewords") || strings.Contains(args, "items.ladderRunewords") {
+		t.Errorf("the ladder runewords must come from the knob, not a second switch: %s", args)
+	}
+	in.L.Overlay = ""
+	if p, err = BuildPlan(in); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(strings.Join(p.Bot.Args, " "), "overlay") {
+		t.Errorf("a bundle without the overlay passes one: %v", p.Bot.Args)
+	}
+}
+
+func TestFindLayoutOverlay(t *testing.T) {
+	defer func(old bool) { hostHasModeBits = old }(hostHasModeBits)
+	hostHasModeBits = true
+	fsys := goodBundle()
+	if l, err := FindLayoutOS(fsys, "/b", "linux"); err != nil || l.Overlay != "" {
+		t.Fatalf("no overlay folder: %+v, %v", l, err)
+	}
+	fsys["d2d/overlay/excel/Misc.txt"] = plain()
+	if l, err := FindLayoutOS(fsys, "/b", "linux"); err != nil || l.Overlay != pj("/b/d2d/overlay") {
+		t.Fatalf("with overlay: %+v, %v", l, err)
+	}
+	win := winBundle()
+	win["d2d/overlay/excel/Misc.txt"] = plain()
+	if l, err := FindLayoutOS(win, `C:\didle`, "windows"); err != nil || l.Overlay == "" {
+		t.Fatalf("windows: %+v, %v", l, err)
+	}
+}
