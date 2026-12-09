@@ -143,6 +143,34 @@ func TestStatLinesGroupedAndOrdered(t *testing.T) {
 	}
 }
 
+// A rare armor as the owner saw it: Enhanced Defense, Life, Mana, Light Radius. Life carries ValShift 8 in the tables but the
+// decoded list is in whole points: the old code shifted 20 to 0 ("+0 to Life"). Zero values never print.
+func TestStatLinesRareArmorLifeNotShifted(t *testing.T) {
+	db := statDB()
+	db.StatByID(27).ValShift = 8
+	for _, c := range []struct {
+		name, props string
+		want        []string
+	}{
+		{"life 20 whole points", "27:0:20", []string{"+20 to Life"}},
+		{"life 1", "27:0:1", []string{"+1 to Life"}},
+		{"percent next to it", "1:0:29;27:0:20", []string{"29% Enhanced Damage", "+20 to Life"}},
+		{"zero life dropped", "27:0:0;0:0:3", []string{"+3 to Strength"}},
+		{"only zeros", "27:0:0;1:0:0", nil},
+	} {
+		got := db.StatLines(c.props)
+		if len(got) != len(c.want) {
+			t.Errorf("%s: %v want %v", c.name, got, c.want)
+			continue
+		}
+		for i := range got {
+			if got[i] != c.want[i] {
+				t.Errorf("%s: %v want %v", c.name, got, c.want)
+			}
+		}
+	}
+}
+
 func TestGfmt(t *testing.T) {
 	for _, c := range []struct {
 		f    string
