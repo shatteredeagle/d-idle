@@ -68,6 +68,7 @@ func ClassIn(npc string, act int) (int, bool) {
 var actTalkPaths = map[[2]string][]string{
 	{task.NPCAtma, "quest"}:           {"Talk"},
 	{task.NPCAtma, "reward"}:          {"Talk"},
+	{task.NPCAtma, "thanks"}:          {"Talk"}, // the Summoner's town line: the fork sets record 13 bit 0 when it is heard (V source, U live)
 	{task.NPCCain, "horadric scroll"}: {"Talk"},
 	{task.NPCCain, "horadric staff"}:  {"Talk"}, // U: the board's staff hand-in (slice S7b)
 	{task.NPCDrognan, "arcane"}:       {"Talk"},
