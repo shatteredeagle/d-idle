@@ -53,10 +53,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-19 Watch screen and UI | 124 | 119 | 0 | 0 | 1 | 0 | 4 | 96% | 2026-12-09 | 1 | TASK-23101 planrespec, TASK-23501 planrespecgo, TASK-23901 planrespecgold |
 | m-21 Bot core and arbiter | 156 | 126 | 3 | 0 | 13 | 0 | 11 | 81% | 2026-12-09 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 25 | 18 | 0 | 0 | 1 | 0 | 6 | 72% | 2026-12-09 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
+| m-24 Research and reviews | 69 | 62 | 1 | 0 | 4 | 0 | 1 | 90% | 2026-12-09 | 5 | TASK-25738 setupfail, TASK-1512 didlestatus |
 | m-25 Fidelity gates | 29 | 16 | 0 | 0 | 1 | 0 | 5 | 55% | 2026-12-09 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
 | m-26 Skill proof | 53 | 26 | 0 | 1 | 2 | 0 | 24 | 49% | 2026-12-08 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
-| m-24 Research and reviews | 68 | 62 | 0 | 0 | 4 | 0 | 1 | 91% | 2026-12-07 | 5 | TASK-1512 didlestatus |
 | m-8 Fork and upstream sync | 17 | 16 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-06 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
 | m-17 Combat (legacy) | 88 | 75 | 0 | 0 | 0 | 0 | 12 | 85% | 2026-12-04 | 26 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
