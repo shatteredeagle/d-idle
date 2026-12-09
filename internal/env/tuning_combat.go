@@ -27,6 +27,8 @@ type CombatTuning struct {
 	DangerScore       int // 0 = off (the crowd count rules and life lines decide alone)
 	DangerHorizonMs   int // damage window
 	DangerHitMs       int // one monster's time between two attacks (U)
+	DangerHitClass    int // 1 = a monster family listed in internal/combat/dangerhit.json uses its own cycle instead of DangerHitMs (card decomparms)
+	PackDangerNormal  int // 1 = the Normal affix rating of internal/combat/affix.go (card decomparms); 0 = today's rating
 	DangerHitChance   int // percent of attacks that land (U: the hero's defence is not read)
 	DangerEliteMult   int // percent: damage of a unique, champion or minion over its base row (U)
 	DangerMeleeReach  int // subtiles a melee monster hits from
@@ -159,6 +161,8 @@ func combatKnobs() []Knob {
 		k("dangerScore", "Danger score", "bool", "[dark-launch] 1 adds the expected damage score to the safety decision: damage the hostiles near the hero can deal in the next 2 s over the life above the chicken line; from 100 percent a potion is drunk, else the hero leaves (portal, else a step away), from 60 percent a potion is drunk early. 0 = the crowd count rules and life lines alone. Falls back to them whenever a monster has no damage term (card dangerscore).", float64(d.DangerScore), 0, 1, true),
 		k("dangerHorizonMs", "Danger horizon", "ms", "Damage window of the danger score.", float64(d.DangerHorizonMs), 1000, 4000, false),
 		k("dangerHitMs", "Danger attack interval", "ms", "Time between two attacks of one monster in the danger score (U: monstats has no attack frames; Andariel measured 1500 to 2000).", float64(d.DangerHitMs), 600, 3000, true),
+		k("dangerHitClass", "Danger attack interval per family", "bool", "[dark-launch] 1 = a monster family in the cycle table (Fallen 1000 ms, Shaman 1280, Zombie 1240, Brute 1080, Crow 1040, Rogue 1240, Skeleton 1360, Wraith 1320, Arach 1080; game.exe mode length plus think delay, decomp48, I) uses its own attack interval in the danger score instead of dangerHitMs; other rows keep dangerHitMs. Has no effect while dangerScore is 0. 0 = the flat interval (card decomparms).", float64(d.DangerHitClass), 0, 1, true),
+		k("packDangerNormal", "Normal affix danger rating", "bool", "[dark-launch] 1 = in Normal a Lightning Enchanted pack counts as danger 2 (elite), Cold Enchanted and Cursed as danger 1, Aura Enchanted as danger 1 instead of 2 (decomp50 B1, B2, B4, B5, S); the rating feeds the poverty pack skip and the unique-fight ladder. 0 = today's rating (card decomparms).", float64(d.PackDangerNormal), 0, 1, true),
 		k("dangerHitChance", "Danger hit chance", "%", "Share of attacks that land in the danger score (U: the hero's defence is not read).", float64(d.DangerHitChance), 30, 100, false),
 		k("dangerEliteMult", "Danger elite multiplier", "%", "Damage of a unique, champion or minion in the danger score over its base row (U).", float64(d.DangerEliteMult), 100, 300, false),
 		k("dangerMeleeReach", "Danger melee reach", "subtiles", "A melee monster at most this far hits at once; farther ones lose their walking time from the window.", float64(d.DangerMeleeReach), 1, 6, false),

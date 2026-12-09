@@ -19,7 +19,7 @@ var errHardActed = errors.New("combat: hard tick acted")
 // packDanger is the pack danger with the curse bump; from Nightmare on also raised one step when an elemental affix meets
 // a negative effective resist of ours (ResistDanger; U: whether Player.Resist already holds the difficulty penalty).
 func (f *Fighter) packDanger(p *d2.Player, hs []Target) int {
-	d := CurseDanger(p, PackDanger(hs, p.Difficulty, p.Level))
+	d := CurseDanger(p, packDanger(hs, p.Difficulty, p.Level, f.tune().PackDangerNormal != 0))
 	if p.Difficulty != d2.Normal {
 		d = ResistDanger(d, hs, ResistsOf(p), p.Difficulty)
 	}

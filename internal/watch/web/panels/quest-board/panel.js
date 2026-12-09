@@ -186,7 +186,14 @@ export function stripModel(v, local = shared, now = Date.now()) {
     const lv = levelsText(mt || hard.levelsToGo);
     return { kind: 'training', label: modeLine(v.mode), head: (v.mode === 'farm' ? 'Farming before ' : 'Training toward ') + hard.questTitle, sub: lv || why || 'Not ready for it yet', primary: null, secondary: null };
   }
-  return { kind: 'idle', label: modeLine(v.mode), head: modeLine(v.mode), sub: offers.length ? 'Quests wait for you in the board' : 'No quest is on offer right now', primary: null, secondary: null };
+  return { kind: 'idle', label: modeLine(v.mode), head: modeLine(v.mode), sub: offers.length ? 'Quests wait for you in the board' : noQuestText(v.next), primary: null, secondary: null };
+}
+
+// noQuestText is the empty state of the board: no quest on offer, and what the nearest locked one waits for. The sentence comes from the
+// server (View.next, a pure function of the quest data and the hero); the mode and the pause never change it.
+export function noQuestText(next) {
+  if (!next || !next.text) return 'No quest available';
+  return next.kind === 'allDone' ? next.text : 'No quest available. ' + next.text;
 }
 
 export function offText(v) {
