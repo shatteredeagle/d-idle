@@ -202,6 +202,7 @@
 | decomp-syn | proposed | - | `docs/research/decomp45-50-synthesis-2026-12-09.md` | - |
 | bfdata | proposed | - | `internal/danger`<br>`internal/boss/act1.go`<br>`internal/boss/hazard.go`<br>`internal/boss/boss_test.go` | - |
 | timingfix | proposed | - | `internal/bot/outcome_test.go`<br>`internal/bot/playerpause_test.go` | - |
+| soak016 | proposed | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -289,6 +290,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 66e328519 12-09 03:13 `Merge agent/soak016: soak016: Linux 0.1.6 soak verdict and clvl 13 plateau analysis` (soak016)
 - 51eec9d31 12-09 01:25 `Merge agent/timingfix: Merge branch 'main' into timingfix` (timingfix)
 - fef2f3b7a 12-09 01:22 `Merge branch 'main' into timingfix` (-)
 - 719432fb0 12-09 01:16 `Merge agent/bfdata: Merge branch 'main' into bfdata` (bfdata)
@@ -298,5 +300,4 @@
 - ada4b8ce3 12-09 01:09 `Merge branch 'main' into planswitchon` (-)
 - 52ae3fc46 12-09 01:09 `Merge branch 'main' into decomp50` (-)
 - d2e50abe2 12-09 01:09 `Merge agent/decomp-syn: Merge branch 'main' into decomp-syn` (decomp-syn)
-- ef2ccca02 12-09 01:06 `Merge branch 'main' into decomp-syn` (-)
 <!-- statusgen:end -->
