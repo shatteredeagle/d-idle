@@ -179,6 +179,7 @@
 | slgear | proposed | - | `internal/leveler/gearscore.go`<br>`internal/leveler/gearscore_test.go`<br>`internal/leveler/equip.go`<br>`internal/leveler/score.go`<br>`internal/leveler/shop.go`<br>`internal/env/tuning_leveler.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/levelfresh.sh`<br>`data/seeds/heldout.d/slgear.json`<br>`docs/gear-score-equip.md`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json` | - |
 | soakamend | proposed | - | `docs/probes/mac-soak-0.1.5-final-2026-12-08.md` | - |
 | soakplan | proposed | - | `tools/macsoak.sh`<br>`tools/macdeploy_test.sh` | - |
+| soaktoken | proposed | - | `tools/macsoak.sh`<br>`tools/macdeploy_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -266,6 +267,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1d78cfddc 12-08 19:32 `Merge agent/soaktoken: soaktoken: leakcheck-clean test` (soaktoken)
 - bbe0b9e95 12-08 18:40 `Merge agent/knobh2: Merge branch 'main' into knobh2` (knobh2)
 - 4bdb7002f 12-08 18:38 `Merge branch 'main' into knobh2` (-)
 - c3a90ef2e 12-08 18:31 `Merge origin/main into knobh2 (keep hire gold knobs, regenerate knobs.md)` (-)
@@ -275,5 +277,4 @@
 - cb1896755 12-08 18:14 `Merge branch 'main' into knobwf` (-)
 - d0a10712c 12-08 18:08 `Merge agent/defaultplan: Merge branch 'main' into defaultplan` (defaultplan)
 - 71fd55339 12-08 18:07 `Merge origin/main into knobwf (keep worthFloor/earlyGap and fullKitPotions; regenerate knobs.md)` (-)
-- a7655ae32 12-08 18:05 `Merge branch 'main' into defaultplan` (-)
 <!-- statusgen:end -->
