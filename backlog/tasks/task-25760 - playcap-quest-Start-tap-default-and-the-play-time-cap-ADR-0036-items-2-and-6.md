@@ -18,6 +18,7 @@ lane: next
 ship: on
 evidence: "log line 'play-time cap: N min without a player action' and GET /api/playcap in the app"
 verified: U
+result: "Play-time cap (data/playcap, 60 min, ON in the app; lab never parks): one clock from the player's last accepted dashboard POST, parks the hero idle in town at the cap, stored quest resumes on the next action, Needs-you row 'Parked: waiting for you' (launcher notifies once), GET /api/playcap. The quest Start tap is already the default (quests.autoAll 0). Not verified live. Release note: 'Your hero now checks in after an hour without you: it waits in town until you tap Start or any order.' Follow-up: Grind zone order, stay-in-safe-zone mode, Resume button in the panel."
 owns:
   - "internal/playcap"
   - "data/playcap"
@@ -43,13 +44,13 @@ contracts: []
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: ADR 0036 items 2 and 6 (the choices are the player's; the hero checks in after an hour). Done when: the cap parks and resumes, the dashboard says so, tests pass.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Play-time cap clock with fake-clock tests (parks once, a player action resets, auto-start does not, off and lab never park)
-- [ ] #2 Runner parks the hero in town (idle) at the cap and resumes the stored quest on the next action; two classes
-- [ ] #3 Dashboard: GET /api/playcap, Resume route, Needs-you row Parked: waiting for you (launcher notifies once); DOM golden
-- [ ] #4 Quest Start tap is the default (quests.autoAll off) confirmed; Grind zone order listed as follow-up
+- [x] #1 Play-time cap clock with fake-clock tests (parks once, a player action resets, auto-start does not, off and lab never park)
+- [x] #2 Runner parks the hero in town (idle) at the cap and resumes the stored quest on the next action; two classes
+- [x] #3 Dashboard: GET /api/playcap, Resume route, Needs-you row Parked: waiting for you (launcher notifies once); DOM golden
+- [x] #4 Quest Start tap is the default (quests.autoAll off) confirmed; Grind zone order listed as follow-up
 <!-- AC:END -->
