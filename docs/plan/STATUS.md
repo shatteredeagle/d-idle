@@ -194,6 +194,7 @@
 | decomp47 | proposed | - | `docs/research/decomp47-missile-flight-hitrecovery-trace.md`<br>`tools/emu/d47_life.py`<br>`tools/emu/d47_flinch.py` | - |
 | act2offline | proposed | - | `docs/probes/act2-offline-2026-12-09.md` | - |
 | decomp48 | proposed | - | `docs/research/decomp48-attack-cadence-trace.md`<br>`tools/emu/d48_cadence.py` | - |
+| decomp49 | proposed | - | `docs/research/decomp49-fallen-pack-raise-trace.md`<br>`docs/research/data/decomp49-raise-run.txt`<br>`tools/emu/dp49_dis.sh`<br>`tools/emu/dp49_raise.py` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -281,7 +282,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c6ae22ed 12-09 00:55 `Merge agent/decomp49: Merge branch 'main' into decomp49` (decomp49)
 - b7c7630b0 12-09 00:54 `Merge agent/nightlytriage: Merge branch 'main' into nightflake` (nightlytriage)
+- 185ff6e8d 12-09 00:48 `Merge branch 'main' into decomp49` (-)
 - c61ccdfa8 12-09 00:48 `Merge branch 'main' into nightflake` (-)
 - ee5c3b650 12-09 00:44 `Merge agent/decomp48: Merge branch 'main' into decomp48` (decomp48)
 - eb454b4a4 12-09 00:44 `Merge agent/decomp45: Merge branch 'main' into decomp45` (decomp45)
@@ -289,6 +292,4 @@
 - dc692fd93 12-09 00:43 `Merge agent/vaultgold-on: Merge branch 'main' into vaultgold` (vaultgold-on)
 - d081e1563 12-09 00:37 `Merge branch 'main' into decomp48` (-)
 - d5f2a262b 12-09 00:37 `Merge branch 'main' into decomp45` (-)
-- 7839891d4 12-09 00:37 `Merge branch 'main' into decomp47` (-)
-- 4b9d111b4 12-09 00:37 `Merge branch 'main' into vaultgold` (-)
 <!-- statusgen:end -->
