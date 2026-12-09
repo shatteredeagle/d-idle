@@ -30,8 +30,9 @@ type AutoOptions struct {
 	DayCap   int // at most this many auto-started chunks per 24 hours; 0 means none (quests.autoDayCap)
 	// The park release (release.go): a parked chunk stops holding the board after ReleaseMin minutes (0: never) and is
 	// retried by the board at most ReleaseRetries times on a doubling wait, then only after the hero changed.
-	ReleaseMin     int // quests.parkReleaseMin
-	ReleaseRetries int // quests.parkReleaseRetries
+	ReleaseMin     int  // quests.parkReleaseMin
+	ReleaseRetries int  // quests.parkReleaseRetries
+	All            bool // quests.autoAll: every autoStart allowed quest counts as opted in; the board hands in its own chunks at any time
 }
 
 // DefaultAutoOptions are the values of the knobs.
@@ -128,6 +129,13 @@ func (e *Exec) awayAt(now time.Time, o AutoOptions) bool {
 		ref = e.ax.born
 	}
 	return now.Sub(ref) >= mins(o.AwayMin)
+}
+
+// autoAll reports the knob quests.autoAll (every allowed quest counts as opted in).
+func (e *Exec) autoAll() bool {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.o.Auto.All
 }
 
 // Away reports whether no watch client has asked for the board for AwayMin minutes.
@@ -272,10 +280,13 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) 
 	for _, v := range vs {
 		q, err := e.b.Quest(v.ID)
 		selfStart := err == nil && q.AutoStart == "ready" // the act boss quest: no opt-in, the knob quests.board is the consent
-		if !selfStart && !plan.AutoStart(diff, v.ID) {
+		if !selfStart && !plan.AutoStart(diff, v.ID) && !e.o.Auto.All {
 			continue
 		}
 		if err != nil || (q.AutoStart != "allowed" && !selfStart) {
+			if err == nil && e.o.Auto.All && !plan.AutoStart(diff, v.ID) {
+				continue // opted in by the knob, not by the player: a never quest is silently not auto
+			}
 			if held == "" {
 				held = v.Title + " is marked auto but the quest is never auto-started"
 			}
@@ -351,7 +362,7 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 		e.dropPendingLocked("the bot is paused")
 	}
 	e.ax.lastIn = in
-	away := e.awayAt(now, e.o.Auto)
+	away := e.awayAt(now, e.o.Auto) || e.o.Auto.All
 	e.ax.am.Unlock()
 
 	e.autoRetryTick(plan, diff, in, now) // a parked boss counts as open below: lift it first when the retry rule allows

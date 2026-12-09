@@ -16,6 +16,7 @@ Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel stable, se
 - Updates: Settings and Setup wizard step with a Check now button; automatic checks stay off by default; one MANIFEST for all platforms.
 - Plan page respec is on in the app with your free Akara respec (one per difficulty); the paid gold respec follows a later engine update and until then the page says so and spends nothing.
 - Vault: Reveal now offers Gold, plus Equip, the sell prompt and Return advice, on by default in the app.
+- Headline: the hero now buys and equips gear, hires its merc and runs the Act 1 quests on its own (the 0.1.6 Linux soak sat at level 13 with defence 6, no merc and no quest because all three waited for taps; the app now turns them on; offline tested only, not played live yet).
 - No new Verified numbers; the Mac soak of 0.1.5 shows plumbing PASS, progression not shown.
 
 ## didle 0.1.5 (pre-release, release candidate, 2026-12-07)
