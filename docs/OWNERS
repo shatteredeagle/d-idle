@@ -127,9 +127,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
-.github/workflows/didle-mac-bundle.yml  credit-runner  didleon
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
-.github/workflows/didle-release.yml  credit-runner  didleon
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -152,16 +150,12 @@ cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
-cmd/d2bot/d2dbackend.go  credit-runner  didleon
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
-cmd/d2bot/d2dloadsave_test.go  credit-runner  didleon
-cmd/d2bot/ladder.go  credit-runner  didleon
 cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
-cmd/d2bot/playertuning_test.go  credit-runner  didleon
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
@@ -200,7 +194,6 @@ cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/validate.go  credit-runner  labelpredict
 cmd/d2scenario/validate_test.go  credit-runner  labelpredict
 cmd/didlebundle  credit-runner  bundlepay
-cmd/didlebundle  credit-runner  didleon
 cmd/didlebundle  credit-runner  readcombat
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -215,7 +208,6 @@ cmd/didlebundle/orphans_test.go  credit-runner  openwait
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/update.go  credit-runner  updui
-cmd/didlepack  credit-runner  didleon
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -432,7 +424,6 @@ docs/session-record.md  live-agent  sessions
 docs/sorcnormal30.md  credit-runner  sorcenergy2
 docs/standalone-bundle.md  credit-runner  bundlepay
 docs/standalone-bundle.md  credit-runner  bundleuserdir
-docs/standalone-bundle.md  credit-runner  didleon
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-bundle.md  credit-runner  readcombat

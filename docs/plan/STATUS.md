@@ -184,7 +184,6 @@
 | engflags | proposed | - | `docs/research/engine-flags-audit-2026-12-08.md` | - |
 | bundlepay | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | readcombat | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
-| didleon | proposed | - | `cmd/didlepack`<br>`cmd/didlebundle`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`cmd/d2bot/d2dloadsave_test.go`<br>`docs/standalone-bundle.md`<br>`.github/workflows/didle-release.yml`<br>`.github/workflows/didle-mac-bundle.yml` | - |
 | decisions1208 | proposed | - | `docs/decisions.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |

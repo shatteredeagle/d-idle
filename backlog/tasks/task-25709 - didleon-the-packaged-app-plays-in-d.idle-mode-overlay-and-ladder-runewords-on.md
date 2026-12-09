@@ -1,10 +1,13 @@
 ---
 id: TASK-25709
-title: 'didleon: the packaged app plays in d.idle mode (overlay and ladder runewords on)'
-status: Proposed
+title: >-
+  didleon: the packaged app plays in d.idle mode (overlay and ladder runewords
+  on)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-09T02:02:00Z'
+updated_date: '2026-12-09T02:33:00Z'
 labels:
   - bot
   - feature
