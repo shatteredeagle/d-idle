@@ -330,6 +330,8 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
+docs/grills/0006-idle-vs-play-balance/prebrief.md  credit-runner  grill0006
+docs/grills/README.md  credit-runner  grill0006
 docs/knobs.md  credit-runner  andy11arm
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  appprog

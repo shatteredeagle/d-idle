@@ -218,6 +218,7 @@
 | soaktrip2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/process/soak-gates.md` | - |
 | glossaryticks | proposed | - | `GLOSSARY.md` | - |
 | andy11arm | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/andy11.json`<br>`data/darklaunch/quests.andarielGateLevel.json`<br>`docs/research/andy11-arm-2026-12-09.md`<br>`docs/knobs.md` | - |
+| grill0006 | proposed | - | `docs/grills/0006-idle-vs-play-balance/prebrief.md`<br>`docs/grills/README.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -305,6 +306,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 07a83e6f3 12-09 13:55 `Merge agent/grill0006: Merge branch 'main' into grill0006` (grill0006)
+- 6da2a1603 12-09 13:53 `Merge branch 'main' into grill0006` (-)
 - 782f4367c 12-09 13:42 `Merge agent/andy11-arm: Merge branch 'main' into andy11arm` (andy11-arm)
 - f2b3454f6 12-09 13:40 `Merge branch 'main' into andy11arm` (-)
 - af537c088 12-09 13:39 `Merge agent/glossary-ticks: glossaryticks: define mode end tick and strike tick` (glossary-ticks)
@@ -313,6 +316,4 @@
 - 3b8450783 12-09 12:27 `Merge branch 'main' into effcfg` (-)
 - 20269e599 12-09 12:24 `Merge agent/labdriver: Merge branch 'main' into labdriver` (labdriver)
 - 70d471303 12-09 12:24 `Merge agent/decomp53: Merge branch 'main' into decomp53` (decomp53)
-- 7730ce393 12-09 12:21 `Merge branch 'main' into labdriver` (-)
-- a597f84e5 12-09 12:21 `Merge branch 'main' into decomp53` (-)
 <!-- statusgen:end -->

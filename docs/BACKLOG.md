@@ -2482,6 +2482,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - soaktrip2: merc tripwire conditional on Blood Raven (TASK-25745, merged 2026-12-09, acceptance 2 of 2): merc tripwire owed only after the Blood Raven kill (+30 min); new hour-6 Blood Raven checkpoint; synthetic tests pass, not run against a live soak <!--sg:agent/soaktrip2-->
 - glossaryticks: add mode end tick and strike tick to the glossary (TASK-25746, merged 2026-12-09, acceptance 1 of 1): Added mode end tick and strike tick to GLOSSARY.md (Skills and missiles), defined from docs/research/decomp48-attack-cadence-trace.md. Docs only, not run live. <!--sg:agent/glossary-ticks-->
 - andy11arm: Andariel gate level knob and clvl 11 arms (TASK-25747, merged 2026-12-09, acceptance 3 of 3): Knob quests.andarielGateLevel (dark, default 0 = row 18), arms level.fresh-andariel-b-andy11 and -sorc-b-andy11 (seeds 3900-3907), golden +2 rows 0 changed, validate clean, design note. Not run live. <!--sg:agent/andy11-arm-->
+- grill0006: prebrief for idle-vs-play-balance (TASK-25749, merged 2026-12-09, acceptance 1 of 1): Prebrief for grill 0006 written and tagged; docs only, nothing run live <!--sg:agent/grill0006-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
