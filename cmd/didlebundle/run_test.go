@@ -537,7 +537,7 @@ func TestBuildPlanEngineArgs(t *testing.T) {
 			t.Fatal(err)
 		}
 		args := strings.Join(p.Bot.Args, " ")
-		for _, w := range []string{"--item-verbs", "--vault-verbs", "--vault-pay"} {
+		for _, w := range []string{"--item-verbs", "--vault-verbs", "--vault-pay", "--read-combat"} {
 			if !strings.Contains(args, w) {
 				t.Errorf("realtime %v: bot args lack %s: %s", rt, w, args)
 			}
