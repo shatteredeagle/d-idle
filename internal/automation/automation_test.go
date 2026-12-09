@@ -1,6 +1,7 @@
 package automation
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -180,5 +181,51 @@ func TestCatalogFailsClosed(t *testing.T) {
 		if _, err := Parse([]byte(body)); err == nil {
 			t.Errorf("%s: want an error", name)
 		}
+	}
+}
+
+func TestHardcoreCountsDouble(t *testing.T) {
+	cases := []struct {
+		name  string
+		heros map[string]bool // hero -> hardcore
+		raw   string          // extra ledger lines without a mode field
+		have  int
+		acct  bool
+	}{
+		{"softcore only needs 3", map[string]bool{"A": false, "B": false}, "", 2, false},
+		{"three softcore", map[string]bool{"A": false, "B": false, "C": false}, "", 3, true},
+		{"one hardcore one softcore", map[string]bool{"A": true, "B": false}, "", 3, true},
+		{"two hardcore", map[string]bool{"A": true, "B": true}, "", 4, true},
+		{"one hardcore alone", map[string]bool{"A": true}, "", 2, false},
+		{"missing mode field is softcore", map[string]bool{"A": true}, `{"hero":"Old","feat":"%s","at":"2026-12-01T00:00:00Z"}` + "\n", 3, true},
+	}
+	for _, c := range cases {
+		g, led := gateFor(t, "Newbie", false)
+		f := g.Cat.Feats()[0]
+		for h, hc := range c.heros {
+			led.Record(h, f, hc, time.Now())
+		}
+		if c.raw != "" {
+			fh, _ := os.OpenFile(led.Path, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+			fmt.Fprintf(fh, c.raw, f.Key())
+			fh.Close()
+		}
+		for _, a := range g.Cat.Automations {
+			if a.Feat.Key() != f.Key() {
+				continue
+			}
+			for _, s := range g.Statuses() {
+				if s.ID != a.ID {
+					continue
+				}
+				if s.Have != c.have || (s.Scope == ScopeAccount) != c.acct {
+					t.Errorf("%s: %+v want have %d account %v", c.name, s, c.have, c.acct)
+				}
+			}
+		}
+	}
+	cat, _ := Parse([]byte(`{"schema":"unlock.automations/1","account_heroes":3,"automations":[{"id":"x","title":"x","unlock_text":"x","feat":{"kind":"boss_killed","boss":"baal","difficulty":0},"knobs":{"a":1}}]}`))
+	if cat.HardcoreWeight != 2 {
+		t.Errorf("default weight %d", cat.HardcoreWeight)
 	}
 }

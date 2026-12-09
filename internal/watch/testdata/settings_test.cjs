@@ -170,7 +170,7 @@ const byKey = (d, k) => nodes(d).filter((n) => n.dataset && n.dataset.key === k)
     const sec = nodes(r.doc).find((n) => n.dataset && n.dataset.section === 'automation');
     ok(sec && sec.hidden === false, label + ': the Automation section shows');
     const t = text(r.doc);
-    ok(/Auto-equip \(Locked\)/.test(t) && /Kill Baal on Nightmare to unlock auto-equip\./.test(t) && /2 of 3 heroes have done it/.test(t), label + ': a locked row names the feat and the progress');
+    ok(/Auto-equip \(Locked\)/.test(t) && /Kill Baal on Nightmare to unlock auto-equip\./.test(t) && /2 of 3 \(hardcore counts double\)/.test(t), label + ': a locked row names the feat and the progress');
     ok(/Quest auto-start \(Unlocked\)/.test(t) && (scope === 'hero' ? /Unlocked for this hero/ : /every hero of the account/).test(t), label + ': an unlocked row says its scope');
     ok(byKey(r.doc, 'automation-switch').length === 1, label + ': only the unlocked row has a switch');
     const sw = byKey(r.doc, 'automation-switch')[0];

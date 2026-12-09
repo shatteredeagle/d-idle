@@ -17,8 +17,8 @@ import (
 const LedgerFile = "account-feats.jsonl"
 
 // Entry is one observed feat. The bot writes it the first time it sees the feat on a hero; nothing rewrites or removes it, so
-// a deleted hero still counts toward the account scope (the achievement happened). Hardcore heroes count like softcore ones
-// (ADR 0035: one system); Hardcore is recorded only so the choice can change later.
+// a deleted hero still counts toward the account scope (the achievement happened). A hardcore hero counts Catalog.HardcoreWeight
+// toward the account threshold, a softcore one 1; a line without the field (written before the weight existed) is softcore.
 type Entry struct {
 	Hero     string `json:"hero"`
 	Feat     string `json:"feat"` // Feat.Key()
@@ -103,4 +103,26 @@ func Heroes(entries []Entry, f Feat) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// Points is the account score for the feat: each distinct hero counts 1, or weight when its entry says hardcore.
+func Points(entries []Entry, f Feat, weight int) int {
+	by := map[string]int{}
+	for _, e := range entries {
+		if e.Feat != f.Key() {
+			continue
+		}
+		w := 1
+		if e.Hardcore {
+			w = weight
+		}
+		if w > by[e.Hero] {
+			by[e.Hero] = w
+		}
+	}
+	n := 0
+	for _, w := range by {
+		n += w
+	}
+	return n
 }

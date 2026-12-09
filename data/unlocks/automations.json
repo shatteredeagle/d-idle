@@ -2,6 +2,7 @@
   "schema": "unlock.automations/1",
   "doc": "docs/automation-unlocks.md",
   "account_heroes": 3,
+  "hardcore_weight": 2,
   "automations": [
     {
       "id": "auto_equip",
