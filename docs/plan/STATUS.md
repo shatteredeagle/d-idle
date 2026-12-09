@@ -206,6 +206,7 @@
 | fidelity-apply | proposed | - | `docs/research/act1-monster-fidelity-2026-12-04.md` | - |
 | appprog | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`internal/env/tuning_quests.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/desk.go`<br>`internal/questboard/auto_test.go`<br>`internal/bot/questauto.go`<br>`docs/knobs.md`<br>`data/darklaunch/`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | phase2int | proposed | - | `docs/research/phase2-interim-results-2026-12-09.md` | - |
+| questnext | proposed | - | `internal/questboard/nextunlock.go`<br>`internal/questboard/nextunlock_test.go`<br>`internal/questboard/desk.go`<br>`internal/watch/web/panels/quest-board`<br>`internal/watch/questnext_test.go`<br>`internal/watch/questsapi_test.go`<br>`internal/watch/testdata/quests`<br>`internal/watch/testdata/questui` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -293,6 +294,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b79aa4621 12-09 11:09 `Merge agent/questnext: questnext: wireframe n/a (copy only)` (questnext)
 - 6586fb7a0 12-09 09:26 `Merge agent/phase2-interim: Merge branch 'main' into phase2int` (phase2-interim)
 - f103ec584 12-09 09:25 `Merge agent/fidelity-edits: Merge branch 'main' into fidelity-apply` (fidelity-edits)
 - ac8802910 12-09 09:23 `Merge branch 'main' into phase2int` (-)
@@ -302,5 +304,4 @@
 - 51eec9d31 12-09 01:25 `Merge agent/timingfix: Merge branch 'main' into timingfix` (timingfix)
 - fef2f3b7a 12-09 01:22 `Merge branch 'main' into timingfix` (-)
 - 719432fb0 12-09 01:16 `Merge agent/bfdata: Merge branch 'main' into bfdata` (bfdata)
-- eb5095b5c 12-09 01:16 `Merge agent/planswitchon: Merge branch 'main' into planswitchon` (planswitchon)
 <!-- statusgen:end -->
