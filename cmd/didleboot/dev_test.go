@@ -9,6 +9,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -127,6 +128,13 @@ func TestSignalShimRejectsNonShimPid(t *testing.T) {
 		t.Skip(err)
 	}
 	defer func() { sl.Process.Kill(); sl.Wait() }()
+	// between fork and exec the child still carries this test binary's cmdline (it contains "boot"); wait for the exec
+	for i := 0; i < 5000; i++ {
+		if b, _ := os.ReadFile(fmt.Sprintf("/proc/%d/cmdline", sl.Process.Pid)); strings.Contains(string(b), "sleep") {
+			break
+		}
+		time.Sleep(time.Millisecond)
+	}
 	os.WriteFile(pidFile(l), []byte(strconv.Itoa(sl.Process.Pid)+" 19190170\n"), 0o644)
 	if err := signalShim(l); err == nil || strings.Contains(err.Error(), "not a pid") {
 		t.Errorf("two-column pid file: %v", err)
