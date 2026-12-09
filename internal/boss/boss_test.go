@@ -223,7 +223,7 @@ func TestBloodRavenLureAndSkeletons(t *testing.T) {
 	if err != nil || !res.Killed {
 		t.Fatalf("%v", err)
 	}
-	if !has(res, "hazard:raised-skeletons") {
+	if !has(res, "hazard:raised-minions") {
 		t.Fatalf("%v", res.Phases)
 	}
 	if res.Phases[0] != "outer-clear" || res.Phases[1] != "locate" || has(res, "lure") {
