@@ -181,6 +181,7 @@
 | soakplan | proposed | - | `tools/macsoak.sh`<br>`tools/macdeploy_test.sh` | - |
 | soaktoken | proposed | - | `tools/macsoak.sh`<br>`tools/macdeploy_test.sh` | - |
 | palearned | proposed | - | `tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/earned18.json`<br>`docs/probes/earned-save-row-2026-12-08.md`<br>`docs/probes/test-characters.md` | - |
+| engflags | proposed | - | `docs/research/engine-flags-audit-2026-12-08.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -268,6 +269,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f1468c794 12-08 20:53 `Merge agent/engflags: engflags: card result and boxes` (engflags)
 - 7d1394ea5 12-08 19:50 `Merge agent/palearned: palearned: fix leak, result` (palearned)
 - 1d78cfddc 12-08 19:32 `Merge agent/soaktoken: soaktoken: leakcheck-clean test` (soaktoken)
 - bbe0b9e95 12-08 18:40 `Merge agent/knobh2: Merge branch 'main' into knobh2` (knobh2)
@@ -277,5 +279,4 @@
 - 630fcea48 12-08 18:16 `Merge agent/knobwf: Merge branch 'main' into knobwf` (knobwf)
 - cc54d8f7b 12-08 18:14 `Merge branch 'main' into soakplan` (-)
 - cb1896755 12-08 18:14 `Merge branch 'main' into knobwf` (-)
-- d0a10712c 12-08 18:08 `Merge agent/defaultplan: Merge branch 'main' into defaultplan` (defaultplan)
 <!-- statusgen:end -->
