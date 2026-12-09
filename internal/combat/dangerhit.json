@@ -1,0 +1,15 @@
+{
+ "note": "Attack cycle per monster family for the danger score (knob combat.dangerHitClass). Source: docs/research/decomp48-attack-cadence-trace.md table: game.exe A1 mode length (V run, 1632 of 1632 cases equal) plus the aidel think delay of 15 ticks (I: an upper bound on the rate, the pace and aip rolls only lengthen it). A row matches a monster whose id starts with the prefix; the longest prefix wins. A monster with no row keeps combat.dangerHitMs. Not listed: Skeleton Archer 1440 (id prefix U), Skeleton Mage (cast, no row).",
+ "rows": [
+  {"prefix": "fallenshaman", "ms": 1280},
+  {"prefix": "fallen", "ms": 1000},
+  {"prefix": "zombie", "ms": 1240},
+  {"prefix": "brute", "ms": 1080},
+  {"prefix": "bloodhawk", "ms": 1040},
+  {"prefix": "crow", "ms": 1040},
+  {"prefix": "rogue", "ms": 1240},
+  {"prefix": "skeleton", "ms": 1360},
+  {"prefix": "wraith", "ms": 1320},
+  {"prefix": "arach", "ms": 1080}
+ ]
+}

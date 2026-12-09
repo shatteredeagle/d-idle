@@ -36,11 +36,15 @@ func setDangerTables(db *data.DB) {
 
 // DangerParamsOf reads the knobs.
 func DangerParamsOf(t env.CombatTuning) DangerParams {
-	return DangerParams{
+	pr := DangerParams{
 		HorizonSec: float64(t.DangerHorizonMs) / 1000, HitSec: float64(t.DangerHitMs) / 1000,
 		HitChance: float64(t.DangerHitChance) / 100, EliteMult: float64(t.DangerEliteMult) / 100,
 		MeleeReach: float64(t.DangerMeleeReach), RangedReach: float64(t.DangerRangedReach),
 	}
+	if t.DangerHitClass != 0 {
+		pr.HitSecOf = HitSecOfFamily
+	}
+	return pr
 }
 
 // chickenLifeOf is the life at which the chicken line fires for the hero's difficulty.
