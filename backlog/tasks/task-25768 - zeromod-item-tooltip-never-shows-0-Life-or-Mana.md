@@ -21,12 +21,13 @@ owns:
   - "internal/data/statdesc_test.go"
 exclusive: []
 contracts: []
+result: "Cause: StatLines shifted values right by ValShift (8) though decoded item lists are whole points, so +20 Life showed +0. Fixed, zero values dropped. Not verified on the owner's item."
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: a rare tooltip showed +0 to Life and Mana. Done when: decoded life/mana print their real value and zero values never print.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
