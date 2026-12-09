@@ -101,6 +101,7 @@ type ladderOptions struct {
 	loadout       *watch.LoadoutAPI    // the combat loadout routes (loadoutwire.go); nil: the page says it is off
 	art           watch.ArtSource      // the game art of the install (artwire.go); nil: /api/art says available:false
 	pause         watch.PauseDesk      // the player's Pause command (pausewire.go); nil: none
+	playcap       watch.PlayCapDesk    // the play-time cap (playcapwire.go); nil: none (a measured run)
 	recall        watch.RecallDesk     // the player's Recall now command (recallwire.go); nil: none
 	labels        watch.LabelsDesk     // the item labels toggle (labelswire.go); nil: none
 	reset         watch.ResetDesk      // the player's Reset command (resetwire.go); nil: none
@@ -334,6 +335,10 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		if l.pause != nil {
 			rig.Fun.Pause = watch.NewPauseAPI()
 			rig.Fun.Pause.Bind(l.pause)
+		}
+		if l.playcap != nil {
+			rig.Fun.PlayCap = watch.NewPlayCapAPI()
+			rig.Fun.PlayCap.Bind(l.playcap)
 		}
 		if l.recall != nil {
 			rig.Fun.Recall = watch.NewRecallAPI()
