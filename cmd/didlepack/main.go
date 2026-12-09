@@ -48,6 +48,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	fl.StringVar(&in.D2D, "d2d", "", "the fork's d2d binary")
 	fl.Var(&libs, "lib", "a shared library d2d links (repeatable); goes to d2d/lib/")
 	fl.StringVar(&in.Licenses, "licenses", "", "folder with the licence texts (must hold GPL-3.0.txt)")
+	fl.StringVar(&in.Overlay, "overlay", "", "folder with excel/*.txt, the d.idle table fragments (data/overlay/didle-v1); goes to d2d/overlay/")
 	fl.StringVar(&in.D2DRepo, "d2d-repo", "", "public URL of the d2d source")
 	fl.StringVar(&in.D2DCommit, "d2d-commit", "", "full commit hash the d2d binary was built from")
 	fl.StringVar(&in.D2DTag, "d2d-tag", "", "tag of that commit (optional)")

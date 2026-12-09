@@ -639,14 +639,24 @@ var playerTuning = map[string]float64{
 	"resource.povertySellMin":    8, // a poor hero walks to town to sell only with 8 junk items (default 4 on foot)
 }
 
+// dIdleTuning is laid under the player preset when the d.idle overlay is on (user decision 2026-12-08, ADR 0024): the
+// ladder-only runewords are part of d.idle mode. The knob is the one switch: d2dConfig adds the engine's
+// --ladder-runewords from it, so the flag and the planner cannot disagree. Vanilla runs (no overlay) keep the knob at 0.
+var dIdleTuning = map[string]float64{"items.ladderRunewords": 1}
+
 // withPlayerTuning returns cfg with the player preset laid under its own tuning keys. A copy: cfg.Tuning is not changed.
 func withPlayerTuning(cfg bot.Config, l ladderOptions) bot.Config {
 	if !l.on {
 		return cfg
 	}
-	m := make(map[string]float64, len(playerTuning)+len(cfg.Tuning))
+	m := make(map[string]float64, len(playerTuning)+len(dIdleTuning)+len(cfg.Tuning))
 	for k, v := range playerTuning {
 		m[k] = v
+	}
+	if l.overlayDir != "" {
+		for k, v := range dIdleTuning {
+			m[k] = v
+		}
 	}
 	for k, v := range cfg.Tuning {
 		m[k] = v

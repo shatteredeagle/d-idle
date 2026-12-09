@@ -184,6 +184,7 @@
 | engflags | proposed | - | `docs/research/engine-flags-audit-2026-12-08.md` | - |
 | bundlepay | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | readcombat | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
+| didleon | proposed | - | `cmd/didlepack`<br>`cmd/didlebundle`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`cmd/d2bot/d2dloadsave_test.go`<br>`docs/standalone-bundle.md`<br>`.github/workflows/didle-release.yml`<br>`.github/workflows/didle-mac-bundle.yml` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -271,14 +272,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9c9b746f6 12-08 21:11 `Merge agent/didle-app-on: Merge branch 'main' into didleon` (didle-app-on)
+- c6c58908d 12-08 21:09 `Merge branch 'main' into didleon` (-)
 - 4ca2eda3a 12-08 21:07 `Merge agent/readcombat: Merge branch 'main' into readcombat` (readcombat)
 - 22d75bb6b 12-08 21:05 `Merge branch 'main' into readcombat` (-)
+- 74201ea89 12-08 21:05 `Merge origin/main into didle-app-on` (-)
 - 7d9c62e7e 12-08 21:02 `Merge agent/bundlepay: bundlepay: bundle starts d2d with --vault-pay, strips stale D2BOT_RUN` (bundlepay)
 - f1468c794 12-08 20:53 `Merge agent/engflags: engflags: card result and boxes` (engflags)
 - 7d1394ea5 12-08 19:50 `Merge agent/palearned: palearned: fix leak, result` (palearned)
 - 1d78cfddc 12-08 19:32 `Merge agent/soaktoken: soaktoken: leakcheck-clean test` (soaktoken)
 - bbe0b9e95 12-08 18:40 `Merge agent/knobh2: Merge branch 'main' into knobh2` (knobh2)
-- 4bdb7002f 12-08 18:38 `Merge branch 'main' into knobh2` (-)
-- c3a90ef2e 12-08 18:31 `Merge origin/main into knobh2 (keep hire gold knobs, regenerate knobs.md)` (-)
-- 0af142b44 12-08 18:17 `Merge agent/soakplan: Merge branch 'main' into soakplan` (soakplan)
 <!-- statusgen:end -->

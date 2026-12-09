@@ -193,6 +193,12 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
 		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
 		"--d2d-class", class, "--goals", s.Goals}
+	// d.idle mode (user decision 2026-12-08): the bundle's table fragments go to d2bot, which hands them to d2d (--overlay-dir)
+	// and reads its own tables through them. With the overlay on, d2bot's player preset also switches the knob
+	// items.ladderRunewords on and adds d2d's --ladder-runewords from it: one route, no second switch here.
+	if in.L.Overlay != "" {
+		botArgs = append(botArgs, "--overlay-dir", absPath(in.L.Overlay))
+	}
 	// One argv word: d2bot splits it. User decision 2026-12-01: the item and vault verbs are on (without them the bot
 	// logs "vault is inert"); 2026-12-08 adds --vault-pay and --read-combat (reads only); --lab-verbs is the lab's and is not shipped.
 	d2dArgs := D2DArgs

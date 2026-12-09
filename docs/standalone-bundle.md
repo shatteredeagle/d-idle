@@ -11,6 +11,7 @@ didle                 the launcher (go build -o didle ./cmd/didlebundle)
 bin/d2bot             the bot
 bin/d2dview           the tap: video and the one control socket d2d allows
 d2d/d2d               the fork's engine (GPL; built from a public tag, never in this repo)
+d2d/overlay/excel/    the d.idle table fragments (data/overlay/didle-v1); inside d2d/ so an installed launcher's update allow-list takes them
 licenses/  SOURCE.txt the notices and where each binary's source is (the launcher refuses a folder without them)
 data/                 created on first run: settings, saves, logs, watch token (--data or DIDLE_DATA moves it)
 ```
@@ -59,6 +60,16 @@ Commands: `go vet ./cmd/didlebundle && go test -short -count=1 -p 1 ./cmd/didleb
 ## Engine flags
 
 User decision 2026-12-08 (reverses 2026-12-01 "never `--vault-pay`"): the launcher starts d2d (through `d2bot --d2d-args`, one word) with `--item-verbs --vault-verbs --vault-pay --read-combat`. Never `--lab-verbs`, `--no-save` or `--respec-verb`. `--lockstep` is added in front only for the lab clock. `didle --dry-run --json` shows them in `bot.args`; `TestEntrypointDriftFlags` and `TestBuildPlanEngineArgs` pin them. A stale `D2BOT_RUN` or `D2D_MEASURED_RUN` in the user's environment makes d2d and the bot silently refuse paygold and direct equip, so the launcher warns once at start and removes both from the environment of the tap and the bot (`TestBuildPlanStripsMeasuredEnv`). `--read-combat` only turns on the read verbs and a bounded ring of combat events (nothing reads it back, no game-state write, allowed in a measured run; cost: one relaxed atomic load per event, V fork source). U: not run live with these flags.
+
+## d.idle mode (user decision 2026-12-08: "ship it on, and ladder runewords as well")
+
+The packaged app on every OS plays in d.idle mode ([overlay.md](overlay.md)); the plan adds nothing per OS.
+- `didlepack --overlay data/overlay/didle-v1` (required; all three workflows pass it) copies the fragments to `d2d/overlay/excel/`. It sits inside `d2d/` on purpose: an installed launcher's update allow-list and swap order know `d2d` but not a new top-level name, so older launchers can still install this bundle. V `cmd/didlepack` tests.
+- `FindLayout` sets `Layout.Overlay` when `d2d/overlay/excel` exists; the plan then adds `--overlay-dir <abs path>` to `d2bot`, which forwards it to d2d and reads its own tables through it. A folder without the overlay plays vanilla as before (no refusal). V `TestBuildPlanOverlay`, `TestFindLayoutOverlay`.
+- `--ladder-runewords` has ONE route: the knob `items.ladderRunewords`. With the overlay on, the ladder player preset (`dIdleTuning` in `cmd/d2bot/ladder.go`) sets it to 1; `d2dConfig` adds the engine flag from it and the planner (`db.LadderRunewords`) reads the same value, so flag and planner cannot disagree. A key in the config file wins; a saved `tuning.json` replaces the preset as for the other preset keys. Vanilla runs (gates, no overlay) keep 0. V `TestDIdleTuningLadderRunewords` (two profiles).
+- Other "ladder" switches: the engine has only `--ladder-runewords`; the fork's ladder-only unique, set and cube rows (`Special.ladder`, `recipe.ladder`) have no flag and stay off, a fork change if ever wanted. The bot's `D2BOT_LADDER` is the decision ladder, not the game's ladder, and was already on; `ladder.cards` (0, owner decision 2026-12-05) and the dark `items.advisor` stay as they are.
+- Heroes: nothing in the bot stamps or checks a mode on the `.d2s`; the `didle:<hash8>` stamp is on ledger entries and the table cache. A hero saved before this change loads and plays under the overlay (V `TestVanillaHeroLoadsUnderOverlay`); the engine appends rows, saves hold codes. U: a vanilla save under the pinned engine's overlay, live.
+- Live check (Linux soak bundle): start it, `printf 'caps\n' | nc -U "$RUNDIR/d2d.sock.ctl"` and `printf 'info\n' | nc -U ...` (expect ` overlay=<hash8>`, not `overlay=off`); `grep -- '--overlay-dir\|--ladder-runewords' data/logs/d2d.out` or `didle --dry-run --json`; the d2d log says `ladder runewords: on (d.idle mode)`; the log line `mode ... ` and the first ledger entry `mode` read `didle:<hash8>`; then a hero saved by the previous bundle loads and reaches town.
 
 `didle --check` validates the bundle and the game folder only: it needs no `--name` and no `--class` (V `TestRun`, the run test with `--game` alone).
 

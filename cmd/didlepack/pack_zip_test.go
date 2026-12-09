@@ -19,7 +19,7 @@ func TestAssembleWindows(t *testing.T) {
 	if err := Assemble(in); err != nil {
 		t.Fatal(err)
 	}
-	for _, rel := range []string{"didle.exe", "bin/d2bot.exe", "bin/d2dview.exe", "d2d/d2d.exe", "d2d/SDL3.dll", "d2d/OpenAL32.dll", "licenses/GPL-3.0.txt"} {
+	for _, rel := range []string{"d2d/overlay/excel/Misc.txt", "didle.exe", "bin/d2bot.exe", "bin/d2dview.exe", "d2d/d2d.exe", "d2d/SDL3.dll", "d2d/OpenAL32.dll", "licenses/GPL-3.0.txt"} {
 		if _, err := os.Stat(filepath.Join(in.Out, rel)); err != nil {
 			t.Errorf("%s: %v", rel, err)
 		}
@@ -95,7 +95,7 @@ func TestRunFlagsZipWindows(t *testing.T) {
 	var out, errb bytes.Buffer
 	z := filepath.Join(t.TempDir(), "x.zip")
 	args := []string{"--os", "windows", "--out", in.Out, "--version", in.Version, "--didle", in.Didle, "--d2bot", in.D2Bot, "--d2dview", in.D2DView,
-		"--d2d", in.D2D, "--licenses", in.Licenses, "--d2d-repo", in.D2DRepo, "--d2d-commit", in.D2DCommit,
+		"--d2d", in.D2D, "--licenses", in.Licenses, "--overlay", in.Overlay, "--d2d-repo", in.D2DRepo, "--d2d-commit", in.D2DCommit,
 		"--bot-repo", in.BotRepo, "--bot-commit", in.BotCommit, "--zip", z}
 	if c := run(args, &out, &errb); c != 0 {
 		t.Fatalf("exit %d: %s", c, errb.String())
