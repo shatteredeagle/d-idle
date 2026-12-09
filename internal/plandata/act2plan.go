@@ -48,11 +48,11 @@ type Act2Plan struct {
 		ReviveAlways bool              `json:"reviveAlways"`
 		Note         string            `json:"note"`
 	} `json:"merc"`
+	// Duriel carries the lair's areas only: its level and life floors live in admission.json (road act2_duriel_lair),
+	// the one owner the bot reads (card act2floors).
 	Duriel struct {
-		Areas      []int          `json:"areas"`
-		MinLevel   map[string]int `json:"minLevel"`
-		MinMaxLife map[string]int `json:"minMaxLife"`
-		Why        string         `json:"why"`
+		Areas []int  `json:"areas"`
+		Why   string `json:"why"`
 	} `json:"duriel"`
 	Classes map[string]*Act2Class `json:"classes"`
 }

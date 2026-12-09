@@ -187,6 +187,17 @@
 | decisions1208 | proposed | - | `docs/decisions.md` | - |
 | rel016 | proposed | - | `release/release.json`<br>`CHANGELOG.md`<br>`docs/releases/0.1.6.md`<br>`docs/releases/0.1.6-draft.md`<br>`tools/didle-release-meta_test.sh` | - |
 | clfix | proposed | - | `packaging/release.sh` | - |
+| vaultgold | proposed | - | `cmd/d2bot/ladder.go`<br>`cmd/d2bot/playertuning_test.go`<br>`data/darklaunch/items.advisor.json` | - |
+| nightflake | proposed | - | `internal/invdesk/capflap_test.go`<br>`cmd/didleboot/dev_test.go`<br>`cmd/d2soak/zz_e2e_telemetry_test.go` | - |
+| act2val | proposed | - | `docs/research/act2-validation-plan-2026-12-09.md` | - |
+| decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
+| decomp47 | proposed | - | `docs/research/decomp47-missile-flight-hitrecovery-trace.md`<br>`tools/emu/d47_life.py`<br>`tools/emu/d47_flinch.py` | - |
+| act2offline | proposed | - | `docs/probes/act2-offline-2026-12-09.md` | - |
+| decomp48 | proposed | - | `docs/research/decomp48-attack-cadence-trace.md`<br>`tools/emu/d48_cadence.py` | - |
+| act2floors | proposed | - | `internal/plandata` | - |
+| summjournal | proposed | - | `data/questspec/act2.json`<br>`tools/provingground/scenarios/stepexec-act2chunks.json`<br>`internal/bot/stepexec_act2chunks_test.go`<br>`internal/task/act2.go`<br>`internal/talk/tables.go` | - |
+| decomp49 | proposed | - | `docs/research/decomp49-fallen-pack-raise-trace.md`<br>`docs/research/data/decomp49-raise-run.txt`<br>`tools/emu/dp49_dis.sh`<br>`tools/emu/dp49_raise.py` | - |
+| decomp-syn | proposed | - | `docs/research/decomp45-50-synthesis-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -274,14 +285,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0f95641b5 12-08 21:44 `Merge agent/rel016: Merge branch 'main' into rel016` (rel016)
-- 6f6113946 12-08 21:41 `Merge branch 'main' into rel016` (-)
-- 7c6d75d5d 12-08 21:26 `Merge agent/decisions1208: Merge branch 'main' into decisions1208` (decisions1208)
-- 844d25db7 12-08 21:24 `Merge branch 'main' into decisions1208` (-)
-- 59fbde75d 12-08 21:24 `Merge agent/ladderrows: Merge branch 'main' into ladderrows` (ladderrows)
-- a5651c638 12-08 21:22 `Merge branch 'main' into ladderrows` (-)
-- 9c9b746f6 12-08 21:11 `Merge agent/didle-app-on: Merge branch 'main' into didleon` (didle-app-on)
-- c6c58908d 12-08 21:09 `Merge branch 'main' into didleon` (-)
-- 4ca2eda3a 12-08 21:07 `Merge agent/readcombat: Merge branch 'main' into readcombat` (readcombat)
-- 22d75bb6b 12-08 21:05 `Merge branch 'main' into readcombat` (-)
+- d2e50abe2 12-09 01:09 `Merge agent/decomp-syn: Merge branch 'main' into decomp-syn` (decomp-syn)
+- ef2ccca02 12-09 01:06 `Merge branch 'main' into decomp-syn` (-)
+- 1a727cc23 12-09 00:55 `Merge agent/summjournal: Merge branch 'main' into summjournal` (summjournal)
+- f55a13939 12-09 00:55 `Merge agent/act2floors: Merge branch 'main' into act2floors` (act2floors)
+- 2c6ae22ed 12-09 00:55 `Merge agent/decomp49: Merge branch 'main' into decomp49` (decomp49)
+- b7c7630b0 12-09 00:54 `Merge agent/nightlytriage: Merge branch 'main' into nightflake` (nightlytriage)
+- 603406f45 12-09 00:48 `Merge branch 'main' into summjournal` (-)
+- 2756be407 12-09 00:48 `Merge branch 'main' into act2floors` (-)
+- 185ff6e8d 12-09 00:48 `Merge branch 'main' into decomp49` (-)
+- c61ccdfa8 12-09 00:48 `Merge branch 'main' into nightflake` (-)
 <!-- statusgen:end -->

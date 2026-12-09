@@ -8,5 +8,5 @@
  "review_by": "2026-12-28",
  "status": "enabled",
  "graduate_by": "2026-12-28",
- "note": "2026-12-08 dlapply: KEEP DARK until the d2-sme review and the stock gatherer exist (or the owner says ship, lines only) (docs/research/darklaunch-review-2026-12-08.md, user approval 2026-12-08)."
+ "note": "2026-12-08 vaultgold: ON in the d.idle app preset (overlay on; cmd/d2bot/ladder.go dIdleTuning), user rule 2026-12-08 (every app default on, lines only); code and lab default stays 0."
 }

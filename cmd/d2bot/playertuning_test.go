@@ -71,3 +71,25 @@ func TestDIdleTuningLadderRunewords(t *testing.T) {
 		}
 	}
 }
+
+// The d.idle app preset also turns on the finished Vault and Return features, so the Vault page offers Gold and the
+// advice section shows; without the overlay (lab, Proving Ground) the code defaults stay.
+func TestDIdleTuningVaultFeatures(t *testing.T) {
+	for _, class := range []string{"optimal", "relaxed"} {
+		cfg := bot.Config{Profile: class}
+		on, _, err := withPlayerTuning(cfg, ladderOptions{on: true, overlayDir: "/ov"}).BuildTuning()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if on.Loot.VaultKeep != 1 || on.Loot.VaultRevealGold != 1 || on.Loot.VaultEquip != 1 || on.Loot.VaultSellPrompt != 1 || on.Items.Advisor != 1 {
+			t.Errorf("%s: app preset lacks the vault features: %+v %+v", class, on.Loot, on.Items)
+		}
+		off, _, err := withPlayerTuning(cfg, ladderOptions{on: true}).BuildTuning()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if off.Loot.VaultRevealGold != 0 || off.Items.Advisor != 0 {
+			t.Errorf("%s: lab defaults shifted without the overlay", class)
+		}
+	}
+}
