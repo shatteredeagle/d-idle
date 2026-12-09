@@ -1,10 +1,11 @@
 ---
 id: TASK-25769
 title: 'qwait: guard refusals hold the quest instead of giving up'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-09T22:53:00Z'
+updated_date: '2026-12-09T23:27:00Z'
 labels:
   - bot
   - bug

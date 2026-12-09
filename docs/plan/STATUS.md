@@ -237,7 +237,6 @@
 | linuxsoak3 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | tunefix | proposed | - | `internal/bot/tuner.go`<br>`internal/bot/tuner_test.go`<br>`internal/bot/tuner_charsel_test.go`<br>`internal/effcfg`<br>`cmd/effcfg`<br>`docs/tuning-saved-file.md` | - |
 | zeromod | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go` | - |
-| qwait | proposed | - | `internal/bot/boardrefusal.go`<br>`internal/bot/boardrefusal_test.go`<br>`internal/bot/questboard.go`<br>`internal/questboard/desk_reason_test.go` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |

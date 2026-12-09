@@ -558,8 +558,6 @@ internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
-internal/bot/boardrefusal.go  credit-runner  qwait
-internal/bot/boardrefusal_test.go  credit-runner  qwait
 internal/bot/config.go  credit-runner  modevars
 internal/bot/config.go  credit-runner  modewire
 internal/bot/contracts.go  credit-runner  beltrefill
@@ -617,7 +615,6 @@ internal/bot/povertysell_test.go  credit-runner  knobh2
 internal/bot/questauto.go  credit-runner  appprog
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
-internal/bot/questboard.go  credit-runner  qwait
 internal/bot/resource.go  credit-runner  beltrefill
 internal/bot/resource.go  credit-runner  packbuffer
 internal/bot/respec.go  credit-runner  planrespecgo
@@ -870,7 +867,6 @@ internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/auto_test.go  credit-runner  appprog
 internal/questboard/desk.go  credit-runner  appprog
-internal/questboard/desk_reason_test.go  credit-runner  qwait
 internal/questboard/exec.go  credit-runner  navstall
 internal/questboard/exec_sm.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navstall
