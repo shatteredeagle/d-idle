@@ -1,0 +1,65 @@
+# decomp53 path differential, upstream/main 0142971cb scratch build; game.exe 1.14d under the emulator
+# d2d:  test_dp53_path 8 600 DUMP   (seeds 1..8, 600 pairs per level and shape; levels 2 Blood Moor, 9 Cave Level 1; shapes plus 0x3c01, box 0x3c01, plus 0x1804)
+# game: tools/emu/dp53_path_oracle.py game DUMP > game.tsv ; compare: tools/emu/dp53_cmp.py path DUMP game.tsv
+[d2d as is] path pairs 28800: points equal 28784, differ 16; frames equal 28786, differ 14; rig faults skipped 0
+   ('2', 'pts_DIFF') 12
+   ('2', 'pts_ok') 14388
+   ('9', 'pts_DIFF') 4
+   ('9', 'pts_ok') 14396
+   ('level2', 'pts_DIFF') 12
+   ('level2', 'pts_ok') 14388
+   ('level9', 'pts_DIFF') 4
+   ('level9', 'pts_ok') 14396
+   ('shape0', 'pts_DIFF') 4
+   ('shape0', 'pts_ok') 9596
+   ('shape1', 'pts_DIFF') 8
+   ('shape1', 'pts_ok') 9592
+   ('shape2', 'pts_DIFF') 4
+   ('shape2', 'pts_ok') 9596
+  e.g. (('1', '2', '1', '63'), (62, 395, 58, 397, 'spot', 40), 'd2d', ['60,396', '60,396', '59,397'], 9, 'game', ['60,396'], 5, 'ptype', '13')
+  e.g. (('2', '2', '0', '548'), (31, 193, 47, 204, 'spot', 5), 'd2d', ['45,203', '45,203', '46,203'], 72, 'game', ['45,203'], 68, 'ptype', '13')
+  e.g. (('2', '2', '1', '548'), (253, 242, 243, 231, 'spot', 5), 'd2d', ['244,233', '244,233', '243,232'], 56, 'game', ['244,233'], 50, 'ptype', '13')
+  e.g. (('2', '2', '2', '2'), (216, 410, 217, 388, 'spot', 14), 'd2d', ['217,391', '217,391', '216,390', '216,389'], 86, 'game', ['217,391'], 76, 'ptype', '13')
+  e.g. (('2', '9', '0', '452'), (78, 170, 69, 164, 'spot', 5), 'd2d', ['71,165', '71,165', '70,165'], 38, 'game', ['71,165'], 34, 'ptype', '13')
+  e.g. (('3', '2', '1', '312'), (107, 54, 103, 61, 'spot', 5), 'd2d', ['104,59', '104,59', '103,60'], 19, 'game', ['104,59'], 15, 'ptype', '13')
+  e.g. (('4', '2', '2', '206'), (85, 328, 92, 303, 'spot', 14), 'd2d', ['92,306', '92,306', '91,305', '91,304'], 102, 'game', ['92,306'], 92, 'ptype', '13')
+  e.g. (('4', '9', '2', '500'), (228, 185, 225, 196, 'spot', 5), 'd2d', ['225,193', '225,193', '226,194', '226,195'], 28, 'game', ['225,193'], 28, 'ptype', '13')
+  e.g. (('5', '2', '0', '413'), (179, 125, 175, 131, 'spot', 5), 'd2d', ['176,129', '176,129', '176,130'], 24, 'game', ['176,129'], 20, 'ptype', '13')
+  e.g. (('5', '2', '1', '371'), (126, 209, 128, 206, 'spot', 40), 'd2d', ['127,208', '127,208', '128,207'], 11, 'game', ['127,208'], 5, 'ptype', '13')
+  e.g. (('5', '2', '1', '563'), (299, 79, 292, 73, 'spot', 40), 'd2d', ['294,74', '294,74', '293,73'], 34, 'game', ['294,74'], 28, 'ptype', '13')
+  e.g. (('5', '9', '1', '56'), (316, 168, 315, 170, 'spot', 5), 'd2d', ['315,169'], 5, 'game', [], 0, 'ptype', '15')
+[near 1 always] path pairs 28800: points equal 28800, differ 0; frames equal 28800, differ 0; rig faults skipped 0
+   ('2', 'pts_ok') 14400
+   ('9', 'pts_ok') 14400
+   ('level2', 'pts_ok') 14400
+   ('level9', 'pts_ok') 14400
+   ('shape0', 'pts_ok') 9600
+   ('shape1', 'pts_ok') 9600
+   ('shape2', 'pts_ok') 9600
+
+# means per pair (frames are 40 ms ticks of the walker, FUN_00650840)
+2 pairs 14400 mean frames d2d 62.61 game 62.61 mean points d2d 1.95 game 1.95 no path d2d 532 game 532 wall pather (0xf) used by game 541
+2 spot pairs 9600 mean frames d2d 73.84 game 73.83 mean points d2d 1.95 game 1.94 no path d2d 366 game 366 wall pather (0xf) used by game 371
+2 unit pairs 4800 mean frames d2d 40.16 game 40.16 mean points d2d 1.97 game 1.97 no path d2d 166 game 166 wall pather (0xf) used by game 170
+9 pairs 14400 mean frames d2d 70.12 game 70.12 mean points d2d 1.42 game 1.42 no path d2d 480 game 481 wall pather (0xf) used by game 489
+9 spot pairs 9600 mean frames d2d 83.22 game 83.22 mean points d2d 1.42 game 1.42 no path d2d 321 game 322 wall pather (0xf) used by game 327
+9 unit pairs 4800 mean frames d2d 43.92 game 43.92 mean points d2d 1.43 game 1.43 no path d2d 159 game 159 wall pather (0xf) used by game 162
+all pairs 28800 mean frames d2d 66.37 game 66.36 mean points d2d 1.69 game 1.69 no path d2d 1012 game 1013 wall pather (0xf) used by game 1030
+
+# the 16 differing pairs (as is): seed level shape pid sx sy tx ty to_unit steps vel
+1 2 1 63 62 395 58 397 0 40 1536 | d2d ['60,396', '60,396', '59,397'] F 9 | game ['60,396'] F 5 ptype 13
+2 2 0 548 31 193 47 204 0 5 1024 | d2d ['45,203', '45,203', '46,203'] F 72 | game ['45,203'] F 68 ptype 13
+2 2 1 548 253 242 243 231 0 5 1024 | d2d ['244,233', '244,233', '243,232'] F 56 | game ['244,233'] F 50 ptype 13
+2 2 2 2 216 410 217 388 0 14 1024 | d2d ['217,391', '217,391', '216,390', '216,389'] F 86 | game ['217,391'] F 76 ptype 13
+2 9 0 452 78 170 69 164 0 5 1024 | d2d ['71,165', '71,165', '70,165'] F 38 | game ['71,165'] F 34 ptype 13
+3 2 1 312 107 54 103 61 0 5 1536 | d2d ['104,59', '104,59', '103,60'] F 19 | game ['104,59'] F 15 ptype 13
+4 2 2 206 85 328 92 303 0 14 1024 | d2d ['92,306', '92,306', '91,305', '91,304'] F 102 | game ['92,306'] F 92 ptype 13
+4 9 2 500 228 185 225 196 0 5 1024 | d2d ['225,193', '225,193', '226,194', '226,195'] F 28 | game ['225,193'] F 28 ptype 13
+5 2 0 413 179 125 175 131 0 5 1024 | d2d ['176,129', '176,129', '176,130'] F 24 | game ['176,129'] F 20 ptype 13
+5 2 1 371 126 209 128 206 0 40 1024 | d2d ['127,208', '127,208', '128,207'] F 11 | game ['127,208'] F 5 ptype 13
+5 2 1 563 299 79 292 73 0 40 1024 | d2d ['294,74', '294,74', '293,73'] F 34 | game ['294,74'] F 28 ptype 13
+5 9 1 56 316 168 315 170 0 5 1024 | d2d ['315,169'] F 5 | game [] F 0 ptype 15
+6 9 2 18 304 121 274 97 0 14 1536 | d2d ['276,98', '276,98', '275,98'] F 99 | game ['276,98'] F 96 ptype 13
+8 2 0 170 209 184 231 189 0 14 1024 | d2d ['228,189', '228,189', '229,188', '230,188'] F 88 | game ['228,189'] F 78 ptype 13
+8 2 1 467 209 162 212 173 0 40 1024 | d2d ['212,170', '212,170', '211,171', '211,172'] F 28 | game ['212,170'] F 28 ptype 13
+8 2 1 491 235 435 231 431 0 40 1024 | d2d ['233,433', '233,433', '233,432', '232,431'] F 21 | game ['233,433'] F 11 ptype 13
