@@ -1,6 +1,6 @@
 # Grill 0006 outcome: idle versus play balance
 
-Session 2026-12-09, the owner as interviewee, grill agent. Result: [ADR 0036](../../adr/0036-idle-vs-play-balance.md) (proposed; the owner flips it to accepted). The owner asked to step through the questions one at a time instead of numbered rounds.
+Session 2026-12-09, the owner as interviewee, grill agent. Result: [ADR 0036](../../adr/0036-idle-vs-play-balance.md) (accepted by the owner 2026-12-09). The owner asked to step through the questions one at a time instead of numbered rounds.
 
 ## Rounds (question, owner's answer)
 

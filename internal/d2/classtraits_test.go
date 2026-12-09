@@ -1,6 +1,9 @@
 package d2
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestClassTraitsTable(t *testing.T) {
 	casters := map[Class]bool{Sorceress: true, Necromancer: true, Druid: true}
@@ -122,5 +125,19 @@ func TestPackBufferManaScales(t *testing.T) {
 		if _, mp := packBufferOf(rows, 16, tc.mana, 30); mp != tc.want {
 			t.Errorf("max mana %d: %d spare mana potions, want %d", tc.mana, mp, tc.want)
 		}
+	}
+}
+
+// Golden: the Strength floors before the data move (a Go map: only the Sorceress had one, Str 12).
+func TestStrFloorForGolden(t *testing.T) {
+	want := map[Class]int{Amazon: 0, Sorceress: 12, Necromancer: 0, Paladin: 0, Barbarian: 0, Druid: 0, Assassin: 0}
+	for c, w := range want {
+		got, err := StrFloorFor(c)
+		if err != nil || got != w {
+			t.Errorf("%v: floor %d err %v, want %d", c, got, err, w)
+		}
+	}
+	if _, err := StrFloorFor(Class(42)); err == nil || !strings.Contains(err.Error(), "Class(42)") {
+		t.Errorf("unknown class error %v", err)
 	}
 }
