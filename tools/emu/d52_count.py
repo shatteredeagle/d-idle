@@ -1,6 +1,6 @@
 """decomp52: count mismatches per (corpus, AI) for a replay dir made by d52_replay.sh. Usage: d52_count.py OUTDIR  (prints TSV: corpus, AI, cases, mismatches, kinds)."""
 import sys,os,re,collections
-out=sys.argv[1]; corp=os.path.expanduser('~/d2d-lab/monfid1/run')
+out=sys.argv[1]; corp=os.environ.get('CORP') or os.path.expanduser('~/d2d-lab/monfid1/run')
 names=[m.group(1) for m in (re.match(r'\s*\{\s*"([^"]+)"',l) for l in open(out+'/t/mon_ais_names.inc')) if m]
 files={'act1':corp+'/act1/mon_ais_act1_cases.inc','pace':corp+'/pace/mon_ais_pace_cases.inc'}
 src={};tot=collections.Counter()

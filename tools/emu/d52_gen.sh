@@ -5,7 +5,7 @@
 REF=$1; OUT=$2; SEED=${3:-20261204}; FORK=${FORK:-$HOME/d2d-lab/fork/src}
 . ~/d2d-lab/emu/env.sh
 mkdir -p "$OUT/tree" "$OUT/act1" "$OUT/pace"
-git -C "$FORK" archive "$REF" tools/emu | tar -x -C "$OUT/tree"
+git -C "$FORK" archive "$REF" tools/emu docs/research/re | tar -x -C "$OUT/tree"
 H=$OUT/tree/tools/emu
 cd "$EMU" && export PYTHONPATH=$H:$EMU D2_MPQ_DIR=$D2_MPQ_DIR
 nice -n 19 $PY $H/mon_ais_act1.py all 3000 $SEED --dump $OUT/act1/mon_ais_act1_cases.inc > $OUT/act1.log 2>&1
