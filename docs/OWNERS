@@ -721,6 +721,7 @@ internal/nav/seed208_test.go  credit-runner  navsweep
 internal/nav/seed242_test.go  credit-runner  navbot
 internal/nav/teleport.go  credit-runner  wiredeliv
 internal/nav/walk.go  credit-runner  wiredeliv
+internal/plandata  credit-runner  act2floors
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
