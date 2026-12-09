@@ -2161,6 +2161,130 @@
      "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
     }
    ]
+  },
+  {
+   "id": "level.fresh-andariel-b-andy11",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip and the Andariel act gate at clvl 11 plays the campaign to Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     3900,
+     3901,
+     3902,
+     3903
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.andarielGateLevel": 11
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card andy11arm (user decision 2026-12-09: build an arm at 11, the SoloPlay line, docs/research/priorart-soloplay-gates-2026-12-08.md A13). TREATMENT arm of level.fresh-andariel-b: identical setup, build, taps and knobs, plus quests.andarielGateLevel 11 (the Andariel act gate row of actgates.json wants clvl 11 instead of 18, with or without a merc; potions, torso, resist and the boss kit gate unchanged). Default stays 18: only this row lowers it. Seeds 3900 to 3903 registered in data/seeds/heldout.d/andy11.json before any run. Compare against the level.fresh-andariel-b control on kill rate, deaths, game minutes to the kill and virtual minutes to Andariel; design note docs/research/andy11-arm-2026-12-09.md. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-andy11",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling start table with gear score equip and the Andariel act gate at clvl 11 plays the campaign to Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     3904,
+     3905,
+     3906,
+     3907
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "quests.andarielGateLevel": 11
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card andy11arm (user decision 2026-12-09: build an arm at 11, the SoloPlay line, docs/research/priorart-soloplay-gates-2026-12-08.md A13). TREATMENT arm of level.fresh-andariel-sorc-b: identical setup, build, taps and knobs, plus quests.andarielGateLevel 11 (the Andariel act gate row of actgates.json wants clvl 11 instead of 18, with or without a merc; potions, torso, resist and the boss kit gate unchanged). Default stays 18: only this row lowers it. Seeds 3904 to 3907 registered in data/seeds/heldout.d/andy11.json before any run. Compare against the level.fresh-andariel-sorc-b control on kill rate, deaths, game minutes to the kill and virtual minutes to Andariel; design note docs/research/andy11-arm-2026-12-09.md. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
   }
  ]
 }

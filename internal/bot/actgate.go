@@ -28,6 +28,9 @@ func (rt *boardRT) applyActGates(s *d2.Snapshot) {
 		var row plandata.ActGate
 		if err == nil {
 			row, err = plandata.ActGateFor(strings.ToLower(q.Boss), diff, fam, rt.class)
+			if q.Boss == plandata.GateAndariel {
+				row = row.WithLevel(rt.r.e.Tune.Quests.AndarielGateLevel)
+			}
 		}
 		if err != nil {
 			short = []questboard.Reason{{Code: "gate_row", Text: "have no act gate row for this boss yet"}}
@@ -180,5 +183,6 @@ func (r *Runner) andarielKitFrom(class d2.Class) int {
 	if err != nil {
 		return low
 	}
+	g = g.WithLevel(r.e.Tune.Quests.AndarielGateLevel)
 	return max(low, min(g.Level, g.LevelMerc))
 }
