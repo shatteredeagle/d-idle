@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+CHANGELOG.md  credit-runner  appprog
 CHANGELOG.md  credit-runner  planswitchon
 CHANGELOG.md  credit-runner  rel016
 backlog/  credit-runner  fam-dlv
@@ -155,11 +156,13 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/ladder.go  credit-runner  appprog
 cmd/d2bot/ladder.go  credit-runner  planswitchon
 cmd/d2bot/ladder.go  credit-runner  vaultgold
 cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/playertuning_test.go  credit-runner  appprog
 cmd/d2bot/playertuning_test.go  credit-runner  vaultgold
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
@@ -243,6 +246,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch/  credit-runner  appprog
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
@@ -312,6 +316,7 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/knobs.md  credit-runner  andystage
+docs/knobs.md  credit-runner  appprog
 docs/knobs.md  credit-runner  dangerscore
 docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  planrespecgo
@@ -410,6 +415,7 @@ docs/process/run-labels.md  credit-runner  vfromgate
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
+docs/releases/0.1.6.md  credit-runner  appprog
 docs/releases/0.1.6.md  credit-runner  planswitchon
 docs/releases/0.1.6.md  credit-runner  rel016
 docs/research/act2-validation-plan-2026-12-09.md  credit-runner  act2val
@@ -530,6 +536,7 @@ internal/bot/plan.go  credit-runner  knobwf
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/playerpause_test.go  credit-runner  timingfix
 internal/bot/povertysell_test.go  credit-runner  knobh2
+internal/bot/questauto.go  credit-runner  appprog
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/resource.go  credit-runner  beltrefill
@@ -687,6 +694,7 @@ internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_nav.go  credit-runner  navexec
+internal/env/tuning_quests.go  credit-runner  appprog
 internal/env/tuning_resource.go  credit-runner  beltrefill
 internal/env/tuning_resource.go  credit-runner  gatekn2
 internal/env/tuning_resource.go  credit-runner  packbuffer
@@ -757,8 +765,11 @@ internal/points/switch_test.go  credit-runner  planrespecgo
 internal/points/switch_test.go  credit-runner  planrespecgold
 internal/points/switch_test.go  credit-runner  planswitchon
 internal/power/  credit-runner  dlv-cleanup
+internal/questboard/auto.go  credit-runner  appprog
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
+internal/questboard/auto_test.go  credit-runner  appprog
+internal/questboard/desk.go  credit-runner  appprog
 internal/questboard/exec.go  credit-runner  navstall
 internal/questboard/exec_sm.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navstall

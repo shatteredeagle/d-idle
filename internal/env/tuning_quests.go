@@ -13,6 +13,9 @@ type QuestsTuning struct {
 	AutoHoldMin  int // minutes after the player paused or reset when nothing starts by itself
 	AutoGapMin   int // minutes between two auto-started chunks
 	AutoDayCap   int // auto-started chunks per 24 hours
+	// AutoAll 1: every quest the data allows to auto-start counts as opted in and the board hands in its own chunks even
+	// while a page is open; 0 (default): only the quests the player marked, handed in only while the player is away.
+	AutoAll int
 
 	// The park release (internal/questboard/release.go, card parkrelease): a parked chunk stops holding the board after
 	// ParkReleaseMin minutes (0: it holds the board until the player acts) and the board retries it at most
@@ -57,6 +60,8 @@ func questsKnobs() []Knob {
 			Desc: "At least this long between two auto-started chunks (a bug can then not chain starts)."},
 		{Key: "quests.autoDayCap", Label: "Auto-starts per day", Unit: "count", Default: 6, Min: 0, Max: 100, NoHandicap: true,
 			Desc: "At most this many auto-started chunks in 24 hours; 0 turns auto-start off."},
+		{Key: "quests.autoAll", Label: "Every quest starts by itself", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 1 (the d.idle app preset): every quest whose data allows auto-start counts as opted in without a tap (the safe-offer, calm, countdown, gap and day-cap rules above still apply, and the player's Cancel, pause and Idle mode still stop it), and the board hands in a chunk it started itself even while a page is open, so an unattended hero runs the Act 1 chain. The page still lists, reorders and skips quests. 0 (default, lab and measured runs): only quests the player marked auto start by themselves, and the board hands in only while the player is away. Card appprog."},
 		{Key: "quests.parkReleaseMin", Label: "Release a parked quest after", Unit: "min", Default: 10, Min: 0, Max: 240, NoHandicap: true,
 			Desc: "Minutes a parked chunk (the bot gave up on it) holds the board before the board lets go of it and the other ready quests can start under their own readiness and gates; the released chunk is tried again later by itself (see quests.parkReleaseRetries). Owner decision 2026-12-06: a Tools of the Trade park held Andariel, the Cain scroll and the Countess for 1.7 h. A player-paused bot releases and retries nothing; the player's Stop is never undone by the board. 0: a park holds the board until the player taps Try again or Stop."},
 		{Key: "quests.parkReleaseRetries", Label: "Retries of a released quest", Unit: "count", Default: 3, Min: 0, Max: 20, NoHandicap: true,
