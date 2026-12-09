@@ -256,3 +256,22 @@ func TestAppDumpShowsLockedAutomations(t *testing.T) {
 		t.Errorf("lab lists unlocks: %+v", lab.Unlocks)
 	}
 }
+
+func TestResolveStateLayersSavedTuning(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "tuning.json"), []byte(`{"version":1,"data":{"overrides":{"loot.vaultRevealGold":0}}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	base, err := Resolve(Input{Mode: ModeApp, Repo: "../.."})
+	if err != nil {
+		t.Fatal(err)
+	}
+	c, err := Resolve(Input{Mode: ModeApp, Repo: "../..", StateDir: dir})
+	if err != nil {
+		t.Fatal(err)
+	}
+	k := c.Knobs["loot.vaultRevealGold"]
+	if k.Value != 0 || k.Source != SrcDash || base.Knobs["loot.vaultKeep"] != c.Knobs["loot.vaultKeep"] {
+		t.Fatalf("%+v vs %+v", k, base.Knobs["loot.vaultRevealGold"])
+	}
+}

@@ -234,6 +234,8 @@
 | hcdouble | proposed | - | `internal/automation`<br>`data/unlocks`<br>`docs/automation-unlocks.md`<br>`internal/watch/web/automation.json`<br>`internal/watch/testdata/settings_test.cjs`<br>`cmd/d2bot`<br>`internal/apppreset`<br>`internal/effcfg`<br>`internal/watch/automationapi.go`<br>`internal/watch/automationapi_test.go`<br>`internal/watch/serve.go`<br>`internal/watch/settingsjs_test.go`<br>`internal/watch/web/settings.js`<br>`release/features.json`<br>`backlog/tasks/task-25757 - unlock-auto-equip-and-quest-auto-start-are-earned-unlocks-hero-and-account-scope.md` | - |
 | forkflip | proposed | - | `docs/probes/fork-flip-2026-12-09.md`<br>`data/seeds/heldout.d/forkflip.json`<br>`docs/research/phase2-interim-results-2026-12-09.md` | - |
 | agencydocs | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md`<br>`docs/standalone-quickstart.md`<br>`docs/vault.md`<br>`docs/questboard.md`<br>`docs/gear-policy.md`<br>`docs/decisions.md` | - |
+| linuxsoak3 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| tunefix | proposed | - | `internal/bot/tuner.go`<br>`internal/bot/tuner_test.go`<br>`internal/bot/tuner_charsel_test.go`<br>`internal/effcfg`<br>`cmd/effcfg`<br>`docs/tuning-saved-file.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -321,14 +323,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 72f9850c6 12-09 17:54 `Merge agent/tunefix: Merge branch 'main' into tunefix` (tunefix)
+- 74edd6c00 12-09 17:51 `Merge branch 'main' into tunefix` (-)
+- e9b6bd2ed 12-09 17:48 `Merge agent/linuxsoak3: Merge branch 'main' into linuxsoak3` (linuxsoak3)
+- 91f4221ce 12-09 17:45 `Merge branch 'main' into linuxsoak3` (-)
 - 0c54c6cc5 12-09 17:06 `Merge agent/agencydocs: agencydocs: tick criterion` (agencydocs)
 - c50a41859 12-09 16:53 `Merge agent/forkflip: Merge branch 'main' into forkflip` (forkflip)
 - bee30f97b 12-09 16:52 `Merge branch 'main' into forkflip` (-)
 - b805c0f1f 12-09 16:30 `Merge agent/hcdouble: Merge branch 'main' into hcdouble` (hcdouble)
 - ad1dc3887 12-09 16:29 `Merge branch 'main' into hcdouble` (-)
 - 2aeaaa4cb 12-09 16:23 `Merge agent/decomp55: Merge branch 'main' into decomp55` (decomp55)
-- 02a1962fb 12-09 16:23 `Merge agent/unlock: Merge branch 'main' into unlock` (unlock)
-- 4dffedfb1 12-09 16:21 `Merge branch 'main' into decomp55` (-)
-- 860aa3d0c 12-09 16:21 `Merge branch 'main' into unlock` (-)
-- 44b2acbb5 12-09 16:10 `Merge agent/decomp54: Merge branch 'main' into decomp54` (decomp54)
 <!-- statusgen:end -->

@@ -237,6 +237,7 @@ cmd/didlebundle/plan.go  credit-runner  effcfg
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/update.go  credit-runner  updui
+cmd/effcfg  credit-runner  tunefix
 cmd/effcfg/  credit-runner  effcfg
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
@@ -533,6 +534,7 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tally-strip.md  credit-runner  marks
 docs/tester-guide.md  credit-runner  testerpack
+docs/tuning-saved-file.md  credit-runner  tunefix
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/vault.md  credit-runner  agencydocs
 internal/api/tuning.go  credit-runner  modewire
@@ -650,6 +652,9 @@ internal/bot/townconst_test.go  credit-runner  knobh2
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/tuner.go  credit-runner  modewire
+internal/bot/tuner.go  credit-runner  tunefix
+internal/bot/tuner_charsel_test.go  credit-runner  tunefix
+internal/bot/tuner_test.go  credit-runner  tunefix
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
@@ -768,6 +773,7 @@ internal/didleupdate/autocheck_test.go  credit-runner  updui
 internal/didleupdate/base_override.go  credit-runner  updbase
 internal/didleupdate/base_override_test.go  credit-runner  updbase
 internal/effcfg  credit-runner  hcdouble
+internal/effcfg  credit-runner  tunefix
 internal/effcfg/  credit-runner  effcfg
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
@@ -1039,6 +1045,7 @@ tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  soakplan
 tools/macdeploy_test.sh  credit-runner  soaktoken
 tools/macshims  live-agent  maclab
+tools/macsoak.sh  credit-runner  linuxsoak3
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
 tools/macsoak.sh  credit-runner  soakplan
@@ -1046,6 +1053,7 @@ tools/macsoak.sh  credit-runner  soaktoken
 tools/macsoak.sh  credit-runner  soaktrip
 tools/macsoak.sh  credit-runner  soaktrip2
 tools/macsoak.sh  credit-runner  strfloor
+tools/macsoak_test.sh  credit-runner  linuxsoak3
 tools/macsoak_test.sh  credit-runner  soaktrip
 tools/macsoak_test.sh  credit-runner  soaktrip2
 tools/macsoak_test.sh  credit-runner  strfloor

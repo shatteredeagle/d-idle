@@ -23,7 +23,8 @@ type Tuner struct {
 	custom    *Profile
 	profile   string
 	overrides map[string]float64
-	dash      map[string]bool // overrides set by an edit (the dashboard) or loaded from the saved file; the rest came from the config
+	base      map[string]float64 // cfg.Tuning (app preset + config file): the layer a saved edit sits on and a reset falls back to
+	dash      map[string]bool    // overrides set by an edit (the dashboard) or loaded from the saved file; the rest came from the config
 	post      []func(*env.Tuning)
 	mode      Mode               // the mode the overlay belongs to ("" until SetMode)
 	overlay   map[string]float64 // the mode overlay rows of the character's class; applied between profile and overrides
@@ -52,8 +53,10 @@ func newTuner(log *slog.Logger, tune *env.Tuning, cfg Config, path string, post 
 	if t.profile == "" {
 		t.profile = "optimal"
 	}
+	t.base = map[string]float64{}
 	for k, v := range cfg.Tuning {
 		t.overrides[k] = v
+		t.base[k] = v
 	}
 	if path != "" {
 		t.file = &store.File[tunerState]{Path: path, Version: 1}
@@ -70,12 +73,19 @@ func newTuner(log *slog.Logger, tune *env.Tuning, cfg Config, path string, post 
 			if st.Profile != "" {
 				t.profile = st.Profile
 			}
-			t.overrides = st.Overrides
-			if t.overrides == nil {
-				t.overrides = map[string]float64{}
-			}
-			for k := range t.overrides {
+			// the saved edits sit ON TOP of the preset/config base: a file written before a preset knob existed (or by
+			// an edit of one unrelated knob) must not drop the rest of the preset. A saved 0 still wins.
+			var changed []string
+			for k, v := range st.Overrides {
+				if bv, ok := t.base[k]; ok && bv != v {
+					changed = append(changed, k)
+				}
+				t.overrides[k] = v
 				t.dash[k] = true
+			}
+			if len(changed) > 0 {
+				sort.Strings(changed)
+				log.Info("saved tuning overrides preset/config knobs", "path", path, "keys", changed)
 			}
 			if err := t.rebuild(); err != nil { // a saved edit that no longer resolves must not stop the bot
 				return nil, fmt.Errorf("saved tuning %s: %w", path, err)
@@ -214,8 +224,12 @@ func (t *Tuner) Edit(e api.TuneEdit) error {
 	sort.Strings(keys)
 	for _, k := range keys {
 		if v := e.Overrides[k]; v == nil {
-			delete(over, k)
 			delete(dash, k)
+			if bv, ok := t.base[k]; ok {
+				over[k] = bv // reset falls back to the preset/config value, not the code default
+			} else {
+				delete(over, k)
+			}
 		} else {
 			over[k] = *v
 			dash[k] = true
@@ -228,7 +242,11 @@ func (t *Tuner) Edit(e api.TuneEdit) error {
 	t.profile, t.overrides, t.dash = profile, over, dash
 	*t.tune = nt
 	if t.file != nil {
-		return t.file.Save(tunerState{Profile: profile, Overrides: over})
+		saved := make(map[string]float64, len(dash))
+		for k := range dash {
+			saved[k] = over[k]
+		}
+		return t.file.Save(tunerState{Profile: profile, Overrides: saved})
 	}
 	return nil
 }

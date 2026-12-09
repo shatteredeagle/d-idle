@@ -8,6 +8,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/fs"
 	"os"
@@ -40,6 +41,7 @@ const (
 	SrcPlayer   = "app-player-preset"
 	SrcDIdle    = "app-didle-preset"
 	SrcConfig   = "config-file"
+	SrcDash     = "dashboard"
 	SrcRow      = "scenario-row"
 	SrcEnvKnobs = "env D2SCEN_KNOBS"
 	SrcMeasured = "measured-run policy (D2BOT_RUN)"
@@ -51,6 +53,7 @@ type Input struct {
 	Row        string // scenario id for ModeScenario
 	Class      string // class name for a scenario's setup ("" = sorceress)
 	Repo       string // repository root (release/fork-pins.json, the scenario dir); "" = the working directory
+	StateDir   string // optional instance state dir: its tuning.json (dashboard edits) is layered over the preset and config, as the bot does
 	ConfigFile string // optional bot config JSON (its "tuning" and "profile" are layered); "" = none
 	Getenv     func(string) string
 	// Scenarios are the loaded rows (ModeScenario); the CLI loads them from Repo.
@@ -224,6 +227,14 @@ func Resolve(in Input) (Config, error) {
 			c.Warnings = append(c.Warnings, "the config file names a handicap profile; its knob rows are applied by the bot and are not shown here")
 		}
 		layers = append(layers, layer{SrcConfig, cfg.Tuning})
+	}
+
+	if in.StateDir != "" {
+		saved, err := readSavedTuning(filepath.Join(in.StateDir, "tuning.json"))
+		if err != nil {
+			return c, err
+		}
+		layers = append(layers, layer{SrcDash, saved})
 	}
 
 	knobs, err := applyLayers(layers)
@@ -408,4 +419,25 @@ func (c Config) Overrides() map[string]KnobValue {
 		}
 	}
 	return out
+}
+
+// readSavedTuning reads the overrides of a saved tuning.json ({"version":N,"data":{"overrides":{...}}}, the bot's
+// store.File format). A missing file is no layer.
+func readSavedTuning(path string) (map[string]float64, error) {
+	b, err := os.ReadFile(path)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf("effcfg: %w", err)
+	}
+	var f struct {
+		Data struct {
+			Overrides map[string]float64 `json:"overrides"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(b, &f); err != nil {
+		return nil, fmt.Errorf("effcfg: %s: %w", path, err)
+	}
+	return f.Data.Overrides, nil
 }
