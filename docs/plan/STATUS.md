@@ -200,6 +200,7 @@
 | decomp49 | proposed | - | `docs/research/decomp49-fallen-pack-raise-trace.md`<br>`docs/research/data/decomp49-raise-run.txt`<br>`tools/emu/dp49_dis.sh`<br>`tools/emu/dp49_raise.py` | - |
 | decomp50 | proposed | - | `docs/research/decomp50-act1-unique-mods-trace.md`<br>`tools/emu/um50_blast.py`<br>`tools/emu/um50_data.py`<br>`tools/emu/um50_stats.py` | - |
 | decomp-syn | proposed | - | `docs/research/decomp45-50-synthesis-2026-12-09.md` | - |
+| bfdata | proposed | - | `internal/danger`<br>`internal/boss/act1.go`<br>`internal/boss/hazard.go`<br>`internal/boss/boss_test.go` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -287,14 +288,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 719432fb0 12-09 01:16 `Merge agent/bfdata: Merge branch 'main' into bfdata` (bfdata)
 - eb5095b5c 12-09 01:16 `Merge agent/planswitchon: Merge branch 'main' into planswitchon` (planswitchon)
 - 3c02e1490 12-09 01:15 `Merge agent/decomp50: Merge branch 'main' into decomp50` (decomp50)
+- c9db9b3a2 12-09 01:09 `Merge branch 'main' into bfdata` (-)
 - ada4b8ce3 12-09 01:09 `Merge branch 'main' into planswitchon` (-)
 - 52ae3fc46 12-09 01:09 `Merge branch 'main' into decomp50` (-)
 - d2e50abe2 12-09 01:09 `Merge agent/decomp-syn: Merge branch 'main' into decomp-syn` (decomp-syn)
 - ef2ccca02 12-09 01:06 `Merge branch 'main' into decomp-syn` (-)
 - 1a727cc23 12-09 00:55 `Merge agent/summjournal: Merge branch 'main' into summjournal` (summjournal)
 - f55a13939 12-09 00:55 `Merge agent/act2floors: Merge branch 'main' into act2floors` (act2floors)
-- 2c6ae22ed 12-09 00:55 `Merge agent/decomp49: Merge branch 'main' into decomp49` (decomp49)
-- b7c7630b0 12-09 00:54 `Merge agent/nightlytriage: Merge branch 'main' into nightflake` (nightlytriage)
 <!-- statusgen:end -->

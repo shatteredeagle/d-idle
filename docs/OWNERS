@@ -459,11 +459,14 @@ docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/api/tuning.go  credit-runner  modewire
 internal/boss  credit-runner  stage2
+internal/boss/act1.go  credit-runner  bfdata
+internal/boss/boss_test.go  credit-runner  bfdata
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounters.json  credit-runner  andystage
 internal/boss/encounters.json  credit-runner  townbuycure
+internal/boss/hazard.go  credit-runner  bfdata
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  andystage
@@ -657,6 +660,7 @@ internal/d2dworld/world.go  credit-runner  navbot
 internal/d2dworld/world.go  credit-runner  navsweep
 internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
+internal/danger  credit-runner  bfdata
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
