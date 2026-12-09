@@ -33,9 +33,11 @@ func RaisedAdds(min, radius int, budget time.Duration) Hazard {
 		Detect: func(c Ctx) bool { return countAdds(c, radius) >= min }}
 }
 
-// Skeletons fires on raised skeleton minions by name (Blood Raven); U: the name or minion flag of raised units.
+// Skeletons fires on raised minions (Blood Raven; the Minion flag or a "skeleton" name). Blood Raven raises zombie2
+// (MonStats minion1, D, decomp46 B5), so in practice the Minion flag is what matches. The name is kept as the rule
+// implemented (a pack of raised adds); U: the name or minion flag of raised units.
 func Skeletons(min, radius int, budget time.Duration) Hazard {
-	return Hazard{Name: "raised-skeletons", Cooldown: 10 * time.Second, Do: Response{Kind: RespClearAdds, Radius: radius, Budget: budget},
+	return Hazard{Name: "raised-minions", Cooldown: 10 * time.Second, Do: Response{Kind: RespClearAdds, Radius: radius, Budget: budget},
 		Detect: func(c Ctx) bool {
 			n := 0
 			for _, m := range c.V.Hostiles() {

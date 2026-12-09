@@ -86,7 +86,7 @@ func (s *Script) WithUniqueNo(no int) *Script {
 	return &c
 }
 
-// Blood Raven: Burial Grounds, reached from the Cold Plains waypoint. She shoots fire arrows and raises skeletons;
+// Blood Raven: Burial Grounds, reached from the Cold Plains waypoint. She shoots arrows (her weapon's roll, not always fire) and raises zombie2 (MonStats minion1, D, decomp46 B5);
 // she moves around the graveyard, so there is no preset: wait for her in the monster list, else explore.
 func bloodRaven() *Script {
 	return withLines(&Script{
