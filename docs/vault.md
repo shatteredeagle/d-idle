@@ -6,6 +6,12 @@
 
 > status: V2 store BUILT offline, V3 bot wiring BUILT offline (section 'Bot wiring (V3)'), V4 read API and page BUILT offline (section 'UI and API (slice V4)'), V5 Keep queue BUILT offline (section 'Keep (slice V5)', live drill NOT run) (slice V2 of docs/design/loot-vault-2026-11-16.md). Sell is instant since 2026-11-22: section "Sell is instant" below. Additive and unused until V3 (rules action) and V5 (keep queue) call it. Not run against a live game: every claim below is about the offline package (V: `go test ./internal/vault/`). Item hex comes from the fork codec later (V1); here it is opaque bytes.
 
+## One place, reversed (ADR 0036 item 8, 2026-12-09)
+
+> status: current. It reverses the "the item exists in exactly one place" rule of [the vault design](design/loot-vault-2026-11-16.md) section 1.2. Tags: V = in the ADR text, U = unverified in code.
+
+A drop may be both recorded in the vault (the player's copy, which the player may restore and use) and picked up and sold by the hero for its own purse (its copy). The UI never says the hero sold one. The hero picks up and sells for itself only when it is poor (early game, or after a bad stretch) and is otherwise funded by the stash gold (owner statement 2026-12-09; U in the repo: the stash-funding rule is not checked against code). The resulting double gold is accepted. Every vault action (keep, sell, identify, discard, cube) stays the player's order; vault auto-sort and auto-sell are earned automations, not built.
+
 ## Layout (per hero)
 
 `<root>/<hero>/vault/` (`vault.HeroDir`), hero key validated (no `/ \ :`, no `..`, 64 chars max).

@@ -2,6 +2,14 @@
 
 > status: S9 DONE offline 2026-11-17 (card retirej, TASK-629): the Journey is retired and `quests.board` defaults to 1, see 'Journey retired'. S7 chunked quests (Acts 1 to 5 data, per-chunk handlers) built and tested offline, NOT verified live (see 'Chunked quests'); S1 model built and tested offline (card quests1, TASK-577); S3 executor built and tested offline behind the knob `quests.board` (default 0; card quests3, TASK-585), NOT verified live (the drill below has not run). Design: [docs/design/quest-board-2026-11-16.md](design/quest-board-2026-11-16.md). Tags: V verified by the named test or file, S secondary, U unverified live, I design choice.
 
+## Start tap, auto-start and the play-time cap (ADR 0036, 2026-12-09)
+
+> status: current. Tags: V = read in code or data on main 2026-12-09, U = not played live.
+
+- **Default: the Start tap.** In the packaged app the board waits for the player's Start tap on every quest (V: `quests.autoAll` is not in the app preset, `internal/apppreset/apppreset.go`). The hero trains and farms in the meantime.
+- **`quests.autoAll` is an unlock, not a default.** Quest auto-start (`auto_quests`: `quests.autoAll` 1, `quests.autoGapMin` 10, `quests.autoDayCap` 24) turns on for a hero that killed Baal on Normal, or for every hero of an account once the same feat stands on 3 heroes (hardcore counts double). Then it is a per-hero switch in Settings, default On (V: `data/unlocks/automations.json`, [automation-unlocks.md](automation-unlocks.md)). U: the Baal feat has not been checked against a character that really killed Baal. The per-quest opt-ins and the safe-only rule of the S8 section below are unchanged. Lab and measured runs lay `quests.autoAll` as the player stand-in.
+- **The cap.** A play-time cap of 60 minutes (V: `data/playcap/playcap.json`, `internal/playcap`) is counted from the player's last action; a quest the board started by itself does not reset it. At the cap whatever runs pauses, a running quest is stored, and the hero waits in town with the Needs you row "Parked: waiting for you". The next Start tap or any order sends it on, and the stored quest resumes on the next Start. The row also carries a Resume action (V: `cmd/d2bot/playcapwire.go`; U: not hand-checked in the app). Measured runs never park.
+
 ## What is here
 
 | piece | where | notes |

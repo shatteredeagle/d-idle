@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+CHANGELOG.md  credit-runner  agencydocs
 CHANGELOG.md  credit-runner  appprog
 CHANGELOG.md  credit-runner  planswitchon
 CHANGELOG.md  credit-runner  rel016
@@ -324,6 +325,7 @@ docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
 docs/decisions.md  credit-runner  adr0036
 docs/decisions.md  credit-runner  adr0036acc
+docs/decisions.md  credit-runner  agencydocs
 docs/decisions.md  credit-runner  decisions1208
 docs/design/standalone-selfupdate-2026-12-01.md  credit-runner  updwire
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -341,6 +343,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/gear-policy.md  credit-runner  agencydocs
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/grills/0006-idle-vs-play-balance/outcome.md  credit-runner  adr0036
@@ -456,8 +459,10 @@ docs/process/soak-gates.md  credit-runner  soaktrip
 docs/process/soak-gates.md  credit-runner  soaktrip2
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/windows-soak.md  credit-runner  winsmoke
+docs/questboard.md  credit-runner  agencydocs
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
+docs/releases/0.1.6.md  credit-runner  agencydocs
 docs/releases/0.1.6.md  credit-runner  appprog
 docs/releases/0.1.6.md  credit-runner  planswitchon
 docs/releases/0.1.6.md  credit-runner  rel016
@@ -522,12 +527,14 @@ docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-bundle.md  credit-runner  readcombat
 docs/standalone-macos.md  credit-runner  macdeploy
+docs/standalone-quickstart.md  credit-runner  agencydocs
 docs/standalone-update.md  credit-runner  updbase
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/tally-strip.md  credit-runner  marks
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/vault.md  credit-runner  agencydocs
 internal/api/tuning.go  credit-runner  modewire
 internal/apppreset  credit-runner  hcdouble
 internal/apppreset/  credit-runner  effcfg

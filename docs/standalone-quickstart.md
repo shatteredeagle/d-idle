@@ -6,17 +6,23 @@ At first the hero asks you to decide most things. Each unlock hands one more dec
 
 ## How it plays
 
-d.idle plays a classic Diablo II hero for you while you watch on a local web page. At the start the hero fights, loots and walks town by itself, but you make the choices: what to wear, what to sell, which quest to start next. As you progress, the dashboard shows the next unlock in a chip on the live screen, with what earns it. Unlocks are how the hero learns to do more on its own. If you do not see a chip, no unlock data reached the page yet.
+d.idle plays a classic Diablo II hero for you while you watch on a local web page. The contract (ADR 0036, 2026-12-09): the hero fights and survives on its own; the choices are yours until you earn the automation that makes them.
+
+- **The hero does alone:** fights and skills, potions, retreats, town portals, dying and fetching its corpse, repair and the other town chores, spending stat and skill points from your plan (or the class default plan if you pick none; Auto-spend can be turned off), and the free Rogue after Blood Raven.
+- **You do:** what to wear (equip, swap, empty slots, merc gear), the Start tap on every quest, and every action on a vault item (keep, sell, identify, discard).
+- **You earn the automation for:** auto-equip (kill Baal on Nightmare with a hero) and quest auto-start (kill Baal on Normal). The same feat on 3 heroes unlocks it for the whole account, every hero including new ones; a hardcore hero counts double. Once earned, each is a switch per hero in Settings, default On. Until then it stays locked (the catalog carries the unlock text; U: how Settings words it was not hand-checked). Tags: V that the build ships these two as unlocks (`data/unlocks/automations.json`); U that the Baal feat was never checked against a hero that really killed Baal.
+- **What parks it:** after 60 minutes (V: `data/playcap/playcap.json`) without any action of yours the hero checks in: it waits in town and shows "Parked: waiting for you". Tap Start on a quest or give any order (or use Resume on that row) and it carries on; a quest it was running is kept. A hero you tend does not park; the clock restarts on any tap.
 
 ## Your first hour
 
 The dashboard opens with a welcome card and a short "first 30 minutes" list. In order:
 
-1. Equip your starter gear on the Inventory page. It suggests; you decide. The bot leaves gear you equipped alone.
-2. Look at the Policy sheet. Each row is a rule the hero follows; the defaults are safe.
-3. Watch the first fight on the video, or read the Thoughts feed.
-4. Open the Quests tile and start the next quest when you want it done. Nothing starts until you tap Start.
-5. Mark junk in the inventory; the hero sells it on its next town visit.
+1. Create your hero (pick a class). Pick a plan on the Plan page, or take the class default plan the hero gets by itself (change it any time).
+2. Equip your starter gear on the Inventory page. It suggests; you decide. A low Strength is lifted so that body armor is wearable. Once auto-equip is earned, a hero that equips by the gear score is meant to leave what you equipped by hand alone (U: not checked against the code yet, ADR 0036 gate).
+3. Look at the Policy sheet. Each row is a rule the hero follows; the defaults are safe.
+4. Watch the first fight on the video, or read the Thoughts feed.
+5. Open the Quests tile and tap Start on the quest you want done. Nothing starts until you tap Start, until quest auto-start is earned. If none is ready the Journey says "No quest available. Next: ..." and the hero trains meanwhile.
+6. Mark junk in the inventory; the hero sells it on its next town visit.
 
 Good drops are kept in the **Vault** (its own page), so nothing is lost when the pack is full. Open an item to see it, equip it or discard it. **Identify** shows an unidentified item's properties (a scroll, gold or Ether pays). **Pins** protect items you want to keep; **Ether** is the account currency the Vault spends. Deaths happen: the bot recovers its body and carries on; if they repeat, make the Policy safer. The Help button on the dashboard brings back the welcome card and the list, and links to this guide.
 
