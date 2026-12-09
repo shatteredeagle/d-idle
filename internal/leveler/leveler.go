@@ -211,8 +211,14 @@ var classFloor = map[string][numAttr]int{
 // maxNeed caps a reported requirement so a mistaken report cannot drain the table.
 var maxNeed = [numAttr]int{Str: 40, Dex: 40}
 
+// ClassFloor is the class's gear floor without gear-reported needs, for planners that run without a Leveler (the
+// Points desk allocator).
+func ClassFloor(p *d2.Player) [numAttr]int {
+	return classFloor[strings.ToLower(p.Class.String())]
+}
+
 func (l *Leveler) floor(p *d2.Player) [numAttr]int {
-	f := classFloor[strings.ToLower(p.Class.String())]
+	f := ClassFloor(p)
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	for a := range f {
