@@ -403,6 +403,7 @@ docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
+docs/research/decomp46-countess-bloodraven-trace.md  credit-runner  decomp46
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/engine-flags-audit-2026-12-08.md  credit-runner  engflags
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -847,6 +848,7 @@ internal/watch/web/points.js  credit-runner  planrespecgo
 internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
+packaging/release.sh  credit-runner  clfix
 release/release.json  credit-runner  rel016
 tools/agentreap.sh  live-agent  maclab
 tools/backlog/check.py  credit-runner  taskids
