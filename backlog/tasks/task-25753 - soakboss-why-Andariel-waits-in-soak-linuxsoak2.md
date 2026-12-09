@@ -20,6 +20,7 @@ owns:
   - "docs/probes/soak-quest-board-boss-tap-2026-12-09.md"
 exclusive: []
 contracts: []
+result: "probe note from soak log and code reading; not verified live (read-only)"
 ---
 
 ## Description
