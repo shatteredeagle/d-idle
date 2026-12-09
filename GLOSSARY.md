@@ -571,5 +571,9 @@ a request the bot makes to the player that waits for a yes, for example `Difficu
 **Loadout**:
 the hero's combat skill rotation and the lanes that choose it: a per-hero file `loadout-<hero>.json`, no file means the class example (docs/loadout.md, internal/loadout/README.md). Not the Vault or inventory "sets", which are worn gear.
 
+**Earned automation**:
+an automation of a player choice (auto-equip, quest auto-start, route picker, auto-cube and the like) that is off in player runs until earned: a **hero unlock** (a feat turns it on for that hero) or an **account unlock** (the same feat on N heroes turns it on for every hero of the account, existing and new); once earned it is a per-hero switch in the options, default On. Lab runs lay it on as the **player stand-in** (a median, competent player). ADR 0036.
+_Not to be confused with_: **Earned**, the run label of a clean played run.
+
 **Act segment**:
 the part of a long Proving Ground run spent in one act, reported with its own metrics and judged against the act boss kill inside the time cap (`budget.virtual_min`); `d2scenario acts` prints the rows (docs/probes/actmetrics.md).
