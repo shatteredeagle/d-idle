@@ -338,7 +338,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.potionBurstSec | 20 | 5..60 | s | 60 | 2 | Window in which the life drinks are counted. |
 | bot.potionBurstHostiles | 3 | 1..8 | count | 8 | 1 | Hostiles within the fight radius the potion burst rule needs before it retreats. |
 | bot.povertyTier | 0 | 0..2 | tier | 2 | 4 | Gear tier bought after an abandoned corpse: 0 is the cheapest viable weapon and armor, potions first. |
-| bot.goldFloor | 2000 | 0..2000 | gold | 0 | 6 | Gold town visits must not spend, kept to rebuy gear after a death. |
+| bot.goldFloor | 2000 | 0..2000 | gold | 0 | 7 | Gold town visits must not spend, kept to rebuy gear after a death. |
 | bot.pointsRetrySec | 30 | 30..300 | s | 300 | 2 | Wait before spending stat and skill points again after an attempt that did not finish. Longer leaves points unspent. |
 | bot.gearCheckSec | 60 | 60..600 | s | 600 | 1 | Minimum time between gear passes in town (equip better items, shop). Longer wears worse gear for longer. |
 | bot.gearMinGold | 150 | 150..1500 | gold | 1500 | 4 | Gold needed before the bot shops for weapons and armor. Higher shops rarely. |

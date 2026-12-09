@@ -237,6 +237,7 @@
 | linuxsoak3 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | tunefix | proposed | - | `internal/bot/tuner.go`<br>`internal/bot/tuner_test.go`<br>`internal/bot/tuner_charsel_test.go`<br>`internal/effcfg`<br>`cmd/effcfg`<br>`docs/tuning-saved-file.md` | - |
 | zeromod | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go` | - |
+| qwait | proposed | - | `internal/bot/boardrefusal.go`<br>`internal/bot/boardrefusal_test.go`<br>`internal/bot/questboard.go`<br>`internal/questboard/desk_reason_test.go` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -324,7 +325,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d6967091a 12-09 18:07 `Merge agent/qwait: Merge branch 'main' into qwait` (qwait)
 - f2523bd27 12-09 18:07 `Merge agent/zeromod: Merge branch 'main' into zeromod` (zeromod)
+- 810d2423f 12-09 18:04 `Merge branch 'main' into qwait` (-)
 - 6998e97e3 12-09 18:04 `Merge branch 'main' into zeromod` (-)
 - 72f9850c6 12-09 17:54 `Merge agent/tunefix: Merge branch 'main' into tunefix` (tunefix)
 - 74edd6c00 12-09 17:51 `Merge branch 'main' into tunefix` (-)
@@ -332,6 +335,4 @@
 - 91f4221ce 12-09 17:45 `Merge branch 'main' into linuxsoak3` (-)
 - 0c54c6cc5 12-09 17:06 `Merge agent/agencydocs: agencydocs: tick criterion` (agencydocs)
 - c50a41859 12-09 16:53 `Merge agent/forkflip: Merge branch 'main' into forkflip` (forkflip)
-- bee30f97b 12-09 16:52 `Merge branch 'main' into forkflip` (-)
-- b805c0f1f 12-09 16:30 `Merge agent/hcdouble: Merge branch 'main' into hcdouble` (hcdouble)
 <!-- statusgen:end -->
