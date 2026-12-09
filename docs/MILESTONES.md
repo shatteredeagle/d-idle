@@ -22,6 +22,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | town.beltTrigger | by_design | 2026-12-08 | 2026-12-11 | Paired Earned runs (6 seeds per row, 2780 to 2791): no more deaths, chickens or stalls than the control rows, and fewer town/field loops |
 | combat.dangerHitClass | by_design | 2026-12-09 | 2026-12-12 | Paired Earned runs, level.fresh-andariel-b-hitclass and level.fresh-andariel-sorc-b-hitclass against -dangerflat (seeds 4710 to 4717): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
 | combat.packDangerNormal | by_design | 2026-12-09 | 2026-12-12 | Paired Earned runs, level.fresh-andariel-b-packdanger and level.fresh-andariel-sorc-b-packdanger against level.fresh-andariel-b and -sorc-b (seeds 4700 to 4707): no more deaths or chickens than the control, at equal or shorter game minutes to Andariel, writes after start 0 |
+| quests.andarielGateLevel | by_design | 2026-12-09 | 2026-12-12 | The paired arms level.fresh-andariel-b-andy11 and level.fresh-andariel-sorc-b-andy11 against their -b controls: kill rate not lower, deaths and vmin to the kill read per docs/research/andy11-arm-2026-12-09.md; the owner then decides the row value. |
 | quests.stepExec | enabled | 2026-11-26 | 2026-12-14 | Scenarios cain.scroll.stepexec, cain.read.stepexec, drill.act2.assemble.stepexec and drill.act2.duriel.stepexec green 2 of 3 runs each on the lab, then flip on one sandbox with a 24 h watch and auto-revert on a hard breach (docs/process/dark-launch.md); the old handler is deleted after the watch. |
 | quests.autoAll | by_design | 2026-12-09 | 2026-12-16 | DECIDED 2026-12-08 (user popup 'Yes, both on, re-cut'): ON in the d.idle app preset only (cmd/d2bot/ladder.go dIdleTuning). Lab default stays 0. Live check: Linux soak with the new bundle, clvl above 13 by hour 4 and Blood Raven done. |
 | bot.arbiterControl | enabled | 2026-11-26 | 2026-12-17 | Per family: d2scenario arbiter-replay verdict passes and the incident scenario rows green on a lockstep run, then flip on ONE sandbox with bot.arbiterShadow 1, 24 h invariant-monitor watch with automatic revert on a hard breach (docs/process/dark-launch.md), owner go per family |
@@ -43,16 +44,16 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 574 | 143 | 9 | 2 | 286 | 0 | 134 | 25% | 2026-12-09 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 580 | 143 | 9 | 2 | 286 | 0 | 140 | 25% | 2026-12-09 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-5 Vault tabs | 34 | 31 | 0 | 0 | 1 | 0 | 2 | 91% | 2026-12-09 | 1 | TASK-1333 fam-vaulttabs, TASK-25714 vaultgold |
 | m-10 Backlog and merge tooling | 32 | 26 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-09 | 0 | TASK-25713 clfix |
 | m-14 Proving Ground and lab | 127 | 111 | 2 | 0 | 5 | 0 | 7 | 87% | 2026-12-09 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-15 Town and economy | 65 | 49 | 0 | 0 | 3 | 0 | 9 | 75% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 118 | 107 | 1 | 0 | 4 | 0 | 5 | 91% | 2026-12-09 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
-| m-18 Upstream PRs (decomp) | 105 | 99 | 0 | 0 | 0 | 0 | 6 | 94% | 2026-12-09 | 2 | TASK-18902 ignorelist, TASK-25725 decomp49, TASK-25726 decomp50 |
+| m-18 Upstream PRs (decomp) | 106 | 99 | 0 | 0 | 0 | 0 | 7 | 93% | 2026-12-09 | 2 | TASK-18902 ignorelist, TASK-25725 decomp49, TASK-25726 decomp50 |
 | m-19 Watch screen and UI | 124 | 119 | 0 | 0 | 1 | 0 | 4 | 96% | 2026-12-09 | 1 | TASK-23101 planrespec, TASK-23501 planrespecgo, TASK-23901 planrespecgold |
 | m-21 Bot core and arbiter | 156 | 126 | 3 | 0 | 13 | 0 | 11 | 81% | 2026-12-09 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
-| m-23 Lab ops and tooling | 25 | 18 | 0 | 0 | 1 | 0 | 6 | 72% | 2026-12-09 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
+| m-23 Lab ops and tooling | 26 | 18 | 0 | 0 | 1 | 0 | 7 | 69% | 2026-12-09 | 4 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
 | m-24 Research and reviews | 69 | 62 | 1 | 0 | 4 | 0 | 1 | 90% | 2026-12-09 | 5 | TASK-25738 setupfail, TASK-1512 didlestatus |
 | m-25 Fidelity gates | 29 | 16 | 0 | 0 | 1 | 0 | 5 | 55% | 2026-12-09 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
 | m-26 Skill proof | 53 | 26 | 0 | 1 | 2 | 0 | 24 | 49% | 2026-12-08 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |

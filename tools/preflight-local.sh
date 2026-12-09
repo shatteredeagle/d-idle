@@ -70,5 +70,11 @@ fi
 if printf '%s\n' "$changed" | grep -qE '^(cmd/d2scenario/|internal/scenario/|internal/plandata/|internal/combat/classdata/|tools/provingground/)'; then
 	step "setup golden (go run ./cmd/d2scenario setup-golden; regenerate with -write)" go run ./cmd/d2scenario setup-golden
 fi
+# The release dry run (packaging/release.sh --dry-run ci, which runs packaging/release_test.sh) is a CI-only step in
+# tools/ci/scripts.sh; it turned main red on 2026-12-08 (docs/research/setup-failures-fable-review-2026-12-09.md, R23). Run it
+# here when the diff touches what it checks. A cheap path filter, about a minute.
+if printf '%s\n' "$changed" | grep -qE '^(CHANGELOG\.md|release/|packaging/|docs/releases/|tools/didle-release)'; then
+	step "release dry run (packaging/release.sh --dry-run ci)" bash packaging/release.sh --dry-run ci
+fi
 if [ "$fail" = 0 ]; then echo "preflight-local: clean"; else echo "preflight-local: FAILED (the merge queue would refuse this branch)"; fi
 exit $fail

@@ -131,10 +131,12 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 CHANGELOG.md  credit-runner  appprog
 CHANGELOG.md  credit-runner  planswitchon
 CHANGELOG.md  credit-runner  rel016
+GLOSSARY.md  credit-runner  glossaryticks
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
+backlog/tasks  credit-runner  soaktrip
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  packbuffer
 backlog/tasks/task-18101 - modevars-mode-overlay-file-loader-and-validation.md  credit-runner  modewire
@@ -148,6 +150,7 @@ backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaul
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
+cmd/d2bot/apppreset_row_test.go  credit-runner  soaktrip
 cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
@@ -156,7 +159,10 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/effcfg_test.go  credit-runner  effcfg
+cmd/d2bot/gearpolicy.go  credit-runner  effcfg
 cmd/d2bot/ladder.go  credit-runner  appprog
+cmd/d2bot/ladder.go  credit-runner  effcfg
 cmd/d2bot/ladder.go  credit-runner  planswitchon
 cmd/d2bot/ladder.go  credit-runner  vaultgold
 cmd/d2bot/live.go  credit-runner  modeclass
@@ -195,6 +201,7 @@ cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/official.go  credit-runner  levelfresh
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  dangerscore
+cmd/d2scenario/run.go  credit-runner  effcfg
 cmd/d2scenario/run.go  credit-runner  levelfresh
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/smokegame.go  credit-runner  dangerscore
@@ -211,14 +218,17 @@ cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
 cmd/didlebundle/background.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  openwait
+cmd/didlebundle/effcfg_test.go  credit-runner  effcfg
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
+cmd/didlebundle/plan.go  credit-runner  effcfg
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/didlebundle/update.go  credit-runner  updui
+cmd/effcfg/  credit-runner  effcfg
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -253,6 +263,7 @@ data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
 data/darklaunch/items.advisor.json  credit-runner  vaultgold
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
+data/darklaunch/quests.andarielGateLevel.json  credit-runner  andy11arm
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
@@ -265,6 +276,7 @@ data/modevars/hardcore.json  credit-runner  modewire
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/questspec/act2.json  credit-runner  summjournal
+data/seeds/heldout.d/andy11.json  credit-runner  andy11arm
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
@@ -278,6 +290,7 @@ data/seeds/heldout.d/palskills.json  live-agent  palskills
 data/seeds/heldout.d/slgear.json  live-agent  slgear
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
 data/seeds/heldout.d/sliceab2.json  live-agent  sliceab3
+data/seeds/heldout.d/soaktrip.json  credit-runner  soaktrip
 data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/seeds/heldout.d/townbuy.json  credit-runner  townbuycure
 data/seeds/heldout.d/wiring.json  credit-runner  wiredeliv
@@ -317,6 +330,9 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
+docs/grills/0006-idle-vs-play-balance/prebrief.md  credit-runner  grill0006
+docs/grills/README.md  credit-runner  grill0006
+docs/knobs.md  credit-runner  andy11arm
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  appprog
 docs/knobs.md  credit-runner  dangerscore
@@ -409,12 +425,16 @@ docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
+docs/process/effective-config.md  credit-runner  effcfg
+docs/process/lab-driver.md  credit-runner  labdriver
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
 docs/process/run-labels.md  credit-runner  vfromgate
+docs/process/soak-gates.md  credit-runner  soaktrip
+docs/process/soak-gates.md  credit-runner  soaktrip2
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
@@ -424,6 +444,7 @@ docs/releases/0.1.6.md  credit-runner  rel016
 docs/research/act1-monster-fidelity-2026-12-04.md  credit-runner  fidelity-apply
 docs/research/act2-validation-plan-2026-12-09.md  credit-runner  act2val
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
+docs/research/andy11-arm-2026-12-09.md  credit-runner  andy11arm
 docs/research/build-catalog-2026-11-30.md  credit-runner  sorcenergy2
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
@@ -432,6 +453,8 @@ docs/research/data/decomp51-act1-pop.txt  credit-runner  decomp51
 docs/research/data/decomp51-d2d-run.txt  credit-runner  decomp51
 docs/research/data/decomp51-game-grid.txt  credit-runner  decomp51
 docs/research/data/decomp52-counts.txt  credit-runner  decomp52
+docs/research/data/decomp53-crowd.txt  credit-runner  decomp53
+docs/research/data/decomp53-path.txt  credit-runner  decomp53
 docs/research/decomp-arms-2026-12-09.md  credit-runner  decomparms
 docs/research/decomp45-50-synthesis-2026-12-09.md  credit-runner  decomp-syn
 docs/research/decomp46-countess-bloodraven-trace.md  credit-runner  decomp46
@@ -442,6 +465,7 @@ docs/research/decomp50-act1-unique-mods-trace.md  credit-runner  decomp50
 docs/research/decomp51-review-2026-12-09.md  credit-runner  dp51rev
 docs/research/decomp51-shaman-raise-d2d-harness.md  credit-runner  decomp51
 docs/research/decomp52-act1-head-replay-2026-12-09.md  credit-runner  decomp52
+docs/research/decomp53-path-crowd-2026-12-09.md  credit-runner  decomp53
 docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/engine-flags-audit-2026-12-08.md  credit-runner  engflags
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -479,6 +503,7 @@ docs/tally-strip.md  credit-runner  marks
 docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/api/tuning.go  credit-runner  modewire
+internal/apppreset/  credit-runner  effcfg
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bfdata
 internal/boss/boss_test.go  credit-runner  bfdata
@@ -494,6 +519,8 @@ internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  townbuycure
 internal/bot/  credit-runner  amazonbow
 internal/bot/  credit-runner  auraoffclass
+internal/bot/actgate.go  credit-runner  andy11arm
+internal/bot/actgate_test.go  credit-runner  andy11arm
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
 internal/bot/config.go  credit-runner  modevars
@@ -704,6 +731,7 @@ internal/didleupdate/autocheck.go  credit-runner  updui
 internal/didleupdate/autocheck_test.go  credit-runner  updui
 internal/didleupdate/base_override.go  credit-runner  updbase
 internal/didleupdate/base_override_test.go  credit-runner  updbase
+internal/effcfg/  credit-runner  effcfg
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
@@ -716,6 +744,7 @@ internal/env/tuning_leveler.go  live-agent  slgear
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_nav.go  credit-runner  navexec
+internal/env/tuning_quests.go  credit-runner  andy11arm
 internal/env/tuning_quests.go  credit-runner  appprog
 internal/env/tuning_resource.go  credit-runner  beltrefill
 internal/env/tuning_resource.go  credit-runner  gatekn2
@@ -770,6 +799,8 @@ internal/nav/walk.go  credit-runner  wiredeliv
 internal/plandata  credit-runner  act2floors
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
+internal/plandata/actgates.go  credit-runner  andy11arm
+internal/plandata/actgates_test.go  credit-runner  andy11arm
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/points/autoalloc.go  credit-runner  planrespecgo
@@ -813,6 +844,7 @@ internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/tuning.go  credit-runner  packbuffer
 internal/resource/types.go  credit-runner  beltrefill
 internal/resource/types.go  credit-runner  packbuffer
+internal/scenario/d2dargs.go  credit-runner  effcfg
 internal/scenario/earned.go  credit-runner  gateprof
 internal/scenario/earned.go  credit-runner  vfromgate
 internal/scenario/gateprofile.go  credit-runner  gateprof
@@ -827,6 +859,7 @@ internal/scenario/ledger.go  credit-runner  gateprof
 internal/scenario/ledger.go  credit-runner  vfromgate
 internal/scenario/official.go  credit-runner  levelfresh
 internal/scenario/predict.go  credit-runner  labelpredict
+internal/scenario/result.go  credit-runner  effcfg
 internal/scenario/result.go  credit-runner  levelfresh
 internal/scenario/runlabel.go  credit-runner  gateprof
 internal/scenario/runlabel.go  credit-runner  vfromgate
@@ -914,6 +947,7 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
 packaging/release.sh  credit-runner  clfix
+release/features.json  credit-runner  effcfg
 release/release.json  credit-runner  rel016
 tools/agentreap.sh  live-agent  maclab
 tools/backlog/check.py  credit-runner  taskids
@@ -922,6 +956,7 @@ tools/backlog/taskids.py  credit-runner  taskids
 tools/backlog/test_new_task.py  credit-runner  taskids
 tools/backlog/test_taskids.py  credit-runner  taskids
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/  credit-runner  effcfg
 tools/d2dslot.sh  live-agent  maclab
 tools/didle-release-meta_test.sh  credit-runner  rel016
 tools/emu/d47_flinch.py  credit-runner  decomp47
@@ -935,10 +970,16 @@ tools/emu/dp49_dis.sh  credit-runner  decomp49
 tools/emu/dp49_raise.py  credit-runner  decomp49
 tools/emu/dp51_d2d_raise.py  credit-runner  decomp51
 tools/emu/dp51_game_oracle.py  credit-runner  decomp51
+tools/emu/dp53_cmp.py  credit-runner  decomp53
+tools/emu/dp53_crowd_oracle.py  credit-runner  decomp53
+tools/emu/dp53_crowd_repro.py  credit-runner  decomp53
+tools/emu/dp53_harness  credit-runner  decomp53
+tools/emu/dp53_path_oracle.py  credit-runner  decomp53
 tools/emu/ign_build.py  credit-runner  ignorelist
 tools/emu/um50_blast.py  credit-runner  decomp50
 tools/emu/um50_data.py  credit-runner  decomp50
 tools/emu/um50_stats.py  credit-runner  decomp50
+tools/labdriver  credit-runner  labdriver
 tools/labmac.sh  live-agent  maclab
 tools/lib/d2dbin-test.sh  credit-runner  d2dbin
 tools/lib/d2dbin.sh  credit-runner  d2dbin
@@ -952,12 +993,20 @@ tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
 tools/macsoak.sh  credit-runner  soakplan
 tools/macsoak.sh  credit-runner  soaktoken
+tools/macsoak.sh  credit-runner  soaktrip
+tools/macsoak.sh  credit-runner  soaktrip2
+tools/macsoak_test.sh  credit-runner  soaktrip
+tools/macsoak_test.sh  credit-runner  soaktrip2
+tools/preflight-local.sh  credit-runner  effcfg
+tools/provingground/  credit-runner  effcfg
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden  credit-runner  decomparms
+tools/provingground/golden  credit-runner  soaktrip
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  credit-runner  sorcenergy2
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-banked.tsv  credit-runner  andy11arm
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
 tools/provingground/golden/setup-banked.tsv  credit-runner  palearned
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
@@ -971,9 +1020,11 @@ tools/provingground/levelfresh.sh  live-agent  slgear
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios  credit-runner  decomparms
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
+tools/provingground/scenarios/apppreset.json  credit-runner  soaktrip
 tools/provingground/scenarios/earnedsave.json  credit-runner  palearned
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  andy11arm
 tools/provingground/scenarios/levelfresh.json  credit-runner  labelpredict
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
@@ -1006,10 +1057,12 @@ tools/provingground/scenarios/official.json  credit-runner  gateprof
 tools/provingground/scenarios/official.json  credit-runner  labelpredict
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  summjournal
+tools/provingground/scenarios/tiers.json  credit-runner  andy11arm
 tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
 tools/provingground/scenarios/tiers.json  credit-runner  palearned
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  credit-runner  soaktrip
 tools/provingground/scenarios/tiers.json  live-agent  engagefix
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/tiers.json  live-agent  slgear

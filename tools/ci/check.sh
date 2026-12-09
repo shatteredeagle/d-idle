@@ -117,6 +117,11 @@ fi
 # The first failure's output is kept and printed: a rerun that passes (one flaky run seen 2026-12-07) must not hide which table failed.
 if ! out=$(go test -count=1 ./internal/plandata -run TestBuildTablesConsistent 2>&1); then bad "build data consistency (internal/plandata TestBuildTablesConsistent):"$'\n'"$out"; fi
 
+# --- effective config (docs/process/effective-config.md): the app preset and the engine argv deliver every feature of
+# release/features.json, and the lab default is the golden one. Offline, a few seconds; the failure names the feature and the knob. ---
+if ! out=$(go run ./cmd/effcfg --app --check 2>&1 >/dev/null); then bad "effective config (release/features.json):"$'\n'"$out"; fi
+if ! out=$(go test -count=1 ./internal/effcfg 2>&1); then bad "effective config tests (internal/effcfg):"$'\n'"$out"; fi
+
 [ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 
 # --- gofmt ---

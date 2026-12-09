@@ -126,6 +126,14 @@ func (g ActGate) Short(h ActHero) []ActShort {
 	return out
 }
 
+// WithLevel returns the row with both character levels set to n (n <= 0 keeps the row), for the knob quests.andarielGateLevel.
+func (g ActGate) WithLevel(n int) ActGate {
+	if n > 0 {
+		g.Level, g.LevelMerc = n, n
+	}
+	return g
+}
+
 // LevelFor is the level the gate wants with or without a living merc, with the retreat on.
 func (g ActGate) LevelFor(mercAlive bool) int { return g.levelFor(mercAlive, true) }
 

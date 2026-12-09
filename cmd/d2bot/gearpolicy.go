@@ -3,16 +3,17 @@ package main
 import (
 	"os"
 
+	"d2lod-bot/internal/apppreset"
 	"d2lod-bot/internal/bot"
 )
 
 // gearDecisionsKey is the one knob behind the player-only gear policy (docs/gear-policy.md): 0 = the player decides
 // equipment (the default), 1 = the bot does (legacy behaviour).
-const gearDecisionsKey = "resource.gearDecisions"
+const gearDecisionsKey = apppreset.GearDecisionsKey
 
 // pointsDecisionsKey is the knob behind who spends stat and skill points (docs/points.md): 0 = the player (the default),
 // 1 = the bot from its plan table.
-const pointsDecisionsKey = "resource.pointsDecisions"
+const pointsDecisionsKey = apppreset.PointsDecisionsKey
 
 // withGearPolicy lays gear.decisions = bot and points.decisions = bot under cfg when the process is a measured or drill
 // run (D2BOT_RUN is set) or D2BOT_GEAR=bot says so, so gates, soaks and drills keep the old equip, swap, buy and

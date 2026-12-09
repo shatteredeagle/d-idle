@@ -1,0 +1,16 @@
+{
+ "name": "quests.andarielGateLevel",
+ "built_by": "andy11-arm",
+ "dark_since": "2026-12-09",
+ "why_off": "Default 0 keeps the Andariel act gate row of actgates.json (clvl 18, owner decisions 2026-12-04 and 2026-12-05). Owner direction 2026-12-09: build an arm at 11 (the SoloPlay line) and compare before anything changes.",
+ "enable_criteria": "The paired arms level.fresh-andariel-b-andy11 and level.fresh-andariel-sorc-b-andy11 against their -b controls: kill rate not lower, deaths and vmin to the kill read per docs/research/andy11-arm-2026-12-09.md; the owner then decides the row value.",
+ "owner": "coordinator",
+ "review_by": "2026-12-12",
+ "status": "by_design",
+ "note": "Lab lever for the paired arms only (scenario knob); the actgates.json row is the shipped state. Owner decides the row value after the arms.",
+ "flip_plan": {
+  "instance": "questy",
+  "bundle": "andariel-gate",
+  "window": "2h"
+ }
+}

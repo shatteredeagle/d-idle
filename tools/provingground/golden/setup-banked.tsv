@@ -21,6 +21,8 @@ agency.plan-matches-profile	Paladin	18	85	17	-	-	0	030b3e24c89a
 agency.plan-matches-profile	Sorceress	18	85	17	-	-	0	959ef9f6b983
 amazon.earned-act2	Amazon	1	0	0	-	-	0	44a777a512d7
 amazon.level-1-30	Amazon	1	0	0	-	-	0	44a777a512d7
+app.preset-fresh-andariel	Paladin	1	0	0	-	-	0	2ca9a8e50306
+app.preset-fresh-andariel	Sorceress	1	0	0	-	-	0	2ca9a8e50306
 arena.andariel.paladin.from-earned-save	Paladin	1	0	0	-	-	0	513f81cb2ec7
 arena.andariel.sorceress.from-earned-save	Sorceress	1	0	0	-	-	0	ab0deb5596c1
 assassin.earned-act2	Assassin	1	0	0	-	-	0	44a777a512d7
@@ -210,6 +212,7 @@ level.fresh-act2-sorc	Sorceress	1	0	0	-	-	0	f1ab831f37d7
 level.fresh-act2-sorc-nostaffx	Sorceress	1	0	0	-	-	0	b7456ec5de28
 level.fresh-andariel-a	Paladin	1	0	0	-	-	0	826ceb4a4d51
 level.fresh-andariel-b	Paladin	1	0	0	-	-	0	96abe6cbc079
+level.fresh-andariel-b-andy11	Paladin	1	0	0	-	-	0	0e3a92c578b7
 level.fresh-andariel-b-chicken	Paladin	1	0	0	-	-	0	acdacf031ae8
 level.fresh-andariel-b-dangerflat	Paladin	1	0	0	-	-	0	956432d674e5
 level.fresh-andariel-b-den1	Paladin	1	0	0	-	-	0	72f447310b68
@@ -225,6 +228,7 @@ level.fresh-andariel-necro-b	Necromancer	1	0	0	-	-	0	0a2edc2d136b
 level.fresh-andariel-necro-c	Necromancer	1	0	0	-	-	0	c644088cc2b1
 level.fresh-andariel-sorc-a	Sorceress	1	0	0	-	-	0	826ceb4a4d51
 level.fresh-andariel-sorc-b	Sorceress	1	0	0	-	-	0	f1ab831f37d7
+level.fresh-andariel-sorc-b-andy11	Sorceress	1	0	0	-	-	0	e0c57555b112
 level.fresh-andariel-sorc-b-chicken	Sorceress	1	0	0	-	-	0	0102d3fd5eaa
 level.fresh-andariel-sorc-b-dangerflat	Sorceress	1	0	0	-	-	0	833979ade348
 level.fresh-andariel-sorc-b-den1	Sorceress	1	0	0	-	-	0	35e290c4f6fc
