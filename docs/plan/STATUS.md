@@ -183,6 +183,7 @@
 | palearned | proposed | - | `tools/provingground/scenarios/earnedsave.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/earned18.json`<br>`docs/probes/earned-save-row-2026-12-08.md`<br>`docs/probes/test-characters.md` | - |
 | engflags | proposed | - | `docs/research/engine-flags-audit-2026-12-08.md` | - |
 | bundlepay | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
+| readcombat | proposed | - | `cmd/didlebundle`<br>`docs/standalone-bundle.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -270,6 +271,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4ca2eda3a 12-08 21:07 `Merge agent/readcombat: Merge branch 'main' into readcombat` (readcombat)
+- 22d75bb6b 12-08 21:05 `Merge branch 'main' into readcombat` (-)
 - 7d9c62e7e 12-08 21:02 `Merge agent/bundlepay: bundlepay: bundle starts d2d with --vault-pay, strips stale D2BOT_RUN` (bundlepay)
 - f1468c794 12-08 20:53 `Merge agent/engflags: engflags: card result and boxes` (engflags)
 - 7d1394ea5 12-08 19:50 `Merge agent/palearned: palearned: fix leak, result` (palearned)
@@ -278,6 +281,4 @@
 - 4bdb7002f 12-08 18:38 `Merge branch 'main' into knobh2` (-)
 - c3a90ef2e 12-08 18:31 `Merge origin/main into knobh2 (keep hire gold knobs, regenerate knobs.md)` (-)
 - 0af142b44 12-08 18:17 `Merge agent/soakplan: Merge branch 'main' into soakplan` (soakplan)
-- 630fcea48 12-08 18:16 `Merge agent/knobwf: Merge branch 'main' into knobwf` (knobwf)
-- cc54d8f7b 12-08 18:14 `Merge branch 'main' into soakplan` (-)
 <!-- statusgen:end -->

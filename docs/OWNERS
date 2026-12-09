@@ -194,6 +194,7 @@ cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/validate.go  credit-runner  labelpredict
 cmd/d2scenario/validate_test.go  credit-runner  labelpredict
 cmd/didlebundle  credit-runner  bundlepay
+cmd/didlebundle  credit-runner  readcombat
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/  credit-runner  updwire
@@ -424,6 +425,7 @@ docs/standalone-bundle.md  credit-runner  bundlepay
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
+docs/standalone-bundle.md  credit-runner  readcombat
 docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-update.md  credit-runner  updbase
 docs/standalone-windows.md  credit-runner  bundleuserdir
