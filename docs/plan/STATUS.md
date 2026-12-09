@@ -225,6 +225,7 @@
 | rel016fix | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | soakboss | proposed | - | `docs/probes/soak-quest-board-boss-tap-2026-12-09.md` | - |
 | soakarmor | proposed | - | `docs/probes/soak-no-body-armor-2026-12-09.md` | - |
+| strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -312,6 +313,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 03ee86b62 12-09 15:38 `Merge agent/strfloor: Merge branch 'main' into strfloor` (strfloor)
+- dfbf016e9 12-09 15:36 `Merge branch 'main' into strfloor` (-)
 - eb1dd2441 12-09 15:32 `Merge agent/soak-armor: Merge branch 'main' into soakarmor` (soak-armor)
 - 8b65a903b 12-09 15:31 `Merge branch 'main' into soakarmor` (-)
 - efb2de826 12-09 15:28 `Merge agent/soakboss: soakboss: result line` (soakboss)
@@ -320,6 +323,4 @@
 - f5d04b39a 12-09 14:09 `Merge agent/ghclean: ghclean: record of the 2026-12-09 GitHub cleanup` (ghclean)
 - 1a3515640 12-09 13:58 `Merge agent/winsmoke: Merge branch 'main' into winsmoke` (winsmoke)
 - 06e58f867 12-09 13:58 `Merge agent/engine-line-1209: Merge branch 'main' into engline1209` (engine-line-1209)
-- 4578cac74 12-09 13:55 `Merge branch 'main' into winsmoke` (-)
-- 534cc5add 12-09 13:55 `Merge branch 'main' into engline1209` (-)
 <!-- statusgen:end -->

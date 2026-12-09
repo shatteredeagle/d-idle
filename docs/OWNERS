@@ -153,6 +153,8 @@ cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  packbuffer
 cmd/d2bot/apppreset_row_test.go  credit-runner  soaktrip
+cmd/d2bot/autoallocwire.go  credit-runner  strfloor
+cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
 cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
@@ -770,6 +772,7 @@ internal/leveler/early_test.go  credit-runner  sorcstatic
 internal/leveler/equip.go  live-agent  slgear
 internal/leveler/gearscore.go  live-agent  slgear
 internal/leveler/gearscore_test.go  live-agent  slgear
+internal/leveler/leveler.go  credit-runner  strfloor
 internal/leveler/palzeal_test.go  credit-runner  sorcstatic
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
@@ -996,8 +999,10 @@ tools/macsoak.sh  credit-runner  soakplan
 tools/macsoak.sh  credit-runner  soaktoken
 tools/macsoak.sh  credit-runner  soaktrip
 tools/macsoak.sh  credit-runner  soaktrip2
+tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  soaktrip
 tools/macsoak_test.sh  credit-runner  soaktrip2
+tools/macsoak_test.sh  credit-runner  strfloor
 tools/preflight-local.sh  credit-runner  effcfg
 tools/provingground/  credit-runner  effcfg
 tools/provingground/bossarena.sh  credit-runner  arenagates
