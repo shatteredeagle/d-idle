@@ -28,6 +28,7 @@ owns:
   - "backlog/tasks"
 exclusive: []
 contracts: []
+result: "macsoak.sh tripwires (m10, h1, h2, h4, h8) fail closed and abort the soak, tested offline with synthetic samples and a fake bundle; row app.preset-fresh-andariel (Paladin and Sorceress, seeds 5300-5303) validates and its knobs equal dIdleTuning; docs/process/soak-gates.md. Not verified live: the row and the tripwires against a real bundle were not run."
 ---
 
 ## Description
@@ -38,8 +39,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 macsoak tripwires at minute 10, hour 1, hour 4 fail closed and stop the bundle
-- [ ] #2 shell tests cover each tripwire pass and fail
-- [ ] #3 app preset lab row validates and its knobs equal dIdleTuning
-- [ ] #4 docs/process/soak-gates.md order effcfg, row, soak
+- [x] #1 macsoak tripwires at minute 10, hour 1, hour 4 fail closed and stop the bundle
+- [x] #2 shell tests cover each tripwire pass and fail
+- [x] #3 app preset lab row validates and its knobs equal dIdleTuning
+- [x] #4 docs/process/soak-gates.md order effcfg, row, soak
 <!-- AC:END -->
