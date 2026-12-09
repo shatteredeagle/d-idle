@@ -19,10 +19,12 @@ verified: U
 owns:
   - "internal/bot/tuner.go"
   - "internal/bot/tuner_test.go"
+  - "internal/bot/tuner_charsel_test.go"
   - "internal/effcfg"
   - "cmd/effcfg"
   - "docs/tuning-saved-file.md"
 exclusive: []
+result: "Saved tuning.json (instance and per-character) layers over the preset; explicit saved 0 wins; reset returns to the preset; effcfg --state; startup log line. Offline tests only, not verified live."
 contracts: []
 ---
 
