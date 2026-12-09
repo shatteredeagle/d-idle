@@ -1,0 +1,30 @@
+# Decomp arms: knobs and paired rows for synthesis ranks 3, 6 (2026-12-09)
+
+> status: current (card decomparms). Source: [decomp45-50-synthesis-2026-12-09.md](decomp45-50-synthesis-2026-12-09.md) section 2. Code plus data, nothing run. Tags: V = read in this worktree or tested offline, S = from the synthesis or a trace, U = inference.
+
+User rules applied: play follows proven prior art until a measured failure in OUR lab; a default flips only through a paired Proving Ground arm (one card per flip); new knobs ship with today's default (0) and a row. Nothing was run. Every arm is a fresh earned hero (zero setup writes, `expect_label Earned`), 4 seeds per row, registered in `data/seeds/heldout.d/decomparms.json` (4700 to 4717, free in every worktree at write time, V grep).
+
+## 1. Rank 3: Normal affix rating (`combat.packDangerNormal`, default 0)
+
+- **Premise check (V).** The rating is not data only: `Fighter.packDanger` (`internal/combat/hard.go`) feeds `resource.Input.PackDanger`, which drives the poverty pack skip (`SetPoverty`, `recoveryPackDanger` 1: a poor hero skips packs above 1) and the unique-fight ladder (`internal/combat/resource.go:456`). So it is play-changing and gets an arm.
+- **What changes.** In Normal only: Lightning Enchanted 0 to 2 (elite), Cold Enchanted 0 to 1, Cursed 0 to 1, Aura Enchanted 2 to 1 (S, decomp50 B5: level 1 to 3 aura at boss level 4 to 17). Fire Enchanted stays 1, so it ends below Lightning Enchanted as asked. Nightmare and Hell are untouched (V test). The rows are the table `normalAffixDanger` in `affix.go`. They are not build-specific.
+- **Rows.** `level.fresh-andariel-b-packdanger` (Paladin 4700 to 4703) and `level.fresh-andariel-sorc-b-packdanger` (Sorceress 4704 to 4707). Control: the existing `level.fresh-andariel-b` and `-sorc-b` (the faithful SoloLeveling tables, same build and setup).
+- **Compare.** Deaths, chickens, poverty skips (log line of the pack skip), unique kills per run, game minutes to Andariel (`boss_killed`). vmin: the row cap is 4000 virtual min per run; expect 600 wall min cap like the `-chicken` rows, about the cost of one chickenprior row each (S). The expected effect is small in Normal (Lightning Enchanted packs are a few per run, U); a pass is no more deaths at equal time.
+- **How to read.** A poor hero (no belt potion) skipping a Lightning Enchanted pack saves a death but may stall a quest on a unique; read skips together with time. A worse time with equal deaths means the rating is too cautious: lower Lightning Enchanted to 1 and rerun on new seeds.
+
+## 2. Rank 6: per-family attack interval (`combat.dangerHitClass`, default 0)
+
+- **Premise check (V).** The interval is read only by `DangerScore`, which runs only when `combat.dangerScore` is 1; that knob is 0 by user decision 2026-12-08. So the card is data-only today and an arm only makes sense with the score on. The control row therefore also sets `combat.dangerScore` 1.
+- **What changes.** The score's flat 1500 ms (`combat.dangerHitMs`) is replaced for the families of `internal/combat/dangerhit.json` (Fallen 1000, Shaman 1280, Zombie 1240, Brute 1080, Crow 1040, Rogue 1240, Skeleton 1360, Wraith 1320, Arach 1080 ms; S decomp48 table, cycle = A1 mode length V run + 15 tick think delay I, an upper bound on the rate). A monster with no row keeps the flat value (V test). The Fallen are 41.5 percent of kills (S), so the score for a Fallen pack rises by 1.5 times (V test: 1.5 exactly). `PortalHitMs 700` is untouched. The table is data keyed by id prefix, not class code. Skeleton Archer (1440) is left out: its id prefix is U.
+- **Rows.** Control `-dangerflat` (`combat.dangerScore` 1) and treatment `-hitclass` (`combat.dangerScore` 1, `combat.dangerHitClass` 1), same seeds: Paladin 4710 to 4713 (`level.fresh-andariel-b-*`), Sorceress 4714 to 4717 (`level.fresh-andariel-sorc-b-*`). Compare to `-b` only as context: the score itself is not under test here.
+- **Compare.** Deaths, chickens, danger leaves and early drinks (danger lines in the bot log), game minutes to Andariel. Cost: two rows per class, about 2 rows x 4 seeds of the chickenprior size (S).
+- **How to read.** More leaves and drinks with equal or fewer deaths: the 1.5 times pressure on Fallen packs does what the doc says; more time at equal deaths: the score is now too eager (then `combat.dangerLeaveAt` is the next lever, not this table). The result says nothing about turning `combat.dangerScore` on by default: that is its own arm.
+
+## 3. Skipped
+
+- **Rank 5 (Countess hazard row).** Skipped. `Hazard.Detect` reads `Danger` entries of kind `fire-wall` or `poison-cloud` that the adapter must produce from missiles and objects (`internal/boss/hazard.go`, `act4.go:95`, both marked U). Nothing in `cmd` or `internal` produces `fire-wall` today, so a Countess row would never fire, and the knob switch would need the adapter (new code, not a switch). It also has no Proving Ground row that reaches the Countess in this family. Needs its own card: adapter first.
+- **Rank 7 (`ShooterPeak` and kite choice).** Skipped, premise out of date (V). `Monster.Shooter()` already includes monsters whose missile slots or skill rows fire a missile (`internal/data/monsters.go:95-98`, test `monshoot_test.go`), so Blood Raven and the other 19 rows are shooters today. The kite and the danger reach use `Shooter()` only (`danger.go:126`, `fight.go:1020`); `ShooterPeak` is read in one place, the kill-first test, behind `combat.shooterKillMin` (default 0, `target.go:232`). There is no blank-`rangedtype` fix left to arm. If an arm of `combat.shooterKillMin` is wanted it uses an existing knob and is its own card.
+
+## 4. Zero-diff proof
+
+`TestDangerHitClassKnob` (defaults 0, `HitSecOf` nil, a row without a family unchanged) and `TestPackDangerNormalKnob` (off equals the old `PackDanger` for five affixes, Nightmare untouched), both for Paladin and Sorceress. Gate: `the worker host at nice 19: go test -count=1 ./internal/combat ./internal/env ./cmd/d2scenario ./tools/knobdump`. `d2scenario validate` clean, setup golden regenerated (6 new rows, no existing row moved).
