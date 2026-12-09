@@ -198,3 +198,86 @@ func TestTunerZeroByteFileNoBackupWarnsKnobsLost(t *testing.T) {
 		t.Fatalf("log %q", buf.String())
 	}
 }
+
+// A saved tuning.json used to REPLACE the preset/config map, so one dashboard edit (or a file from an older build)
+// dropped every other preset knob. Saved keys now sit on top of the base.
+func TestTunerSavedFileLayersOverPreset(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "tuning.json")
+	preset := Config{Tuning: map[string]float64{"bot.exploredPct": 90, "bot.farmResetPct": 80, "loot.vaultRevealGold": 1}}
+	var seed env.Tuning
+	tn, err := NewTuner(&seed, preset, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pct := 70.0
+	if err := tn.Edit(api.TuneEdit{Overrides: map[string]*float64{"bot.farmResetPct": &pct}}); err != nil {
+		t.Fatal(err)
+	}
+	// only the dashboard key is saved, so a later preset change is not frozen into the file
+	if b, _ := os.ReadFile(path); strings.Contains(string(b), "exploredPct") {
+		t.Fatalf("preset knob frozen into the file: %s", b)
+	}
+
+	// (a) unrelated saved key: preset keys intact
+	var a env.Tuning
+	var buf bytes.Buffer
+	tn2, err := newTuner(slog.New(slog.NewTextHandler(&buf, nil)), &a, preset, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if a.Loot.VaultRevealGold != 1 || a.Bot.ExploredPct != 90 || a.Bot.FarmResetPct != 70 {
+		t.Fatalf("preset lost or edit lost: %+v", a.Bot)
+	}
+	if _, src, _ := tn2.Value("bot.exploredPct"); src != "config" {
+		t.Fatalf("source %q", src)
+	}
+	if !strings.Contains(buf.String(), "farmResetPct") {
+		t.Fatalf("no startup line for a saved key that changes a preset knob: %s", buf.String())
+	}
+
+	// (b) an explicit saved 0 wins over the preset
+	zero := 0.0
+	if err := tn2.Edit(api.TuneEdit{Overrides: map[string]*float64{"loot.vaultRevealGold": &zero}}); err != nil {
+		t.Fatal(err)
+	}
+	var b env.Tuning
+	tn3, err := NewTuner(&b, preset, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b.Loot.VaultRevealGold != 0 || b.Bot.ExploredPct != 90 {
+		t.Fatalf("saved 0 lost: %+v", b.Loot)
+	}
+
+	// (d) reset falls back to the preset value, not the code default
+	if err := tn3.Edit(api.TuneEdit{Overrides: map[string]*float64{"loot.vaultRevealGold": nil, "bot.farmResetPct": nil}}); err != nil {
+		t.Fatal(err)
+	}
+	if b.Loot.VaultRevealGold != 1 || b.Bot.FarmResetPct != 80 {
+		t.Fatalf("reset: %+v", b.Bot)
+	}
+	if v, src, _ := tn3.Value("loot.vaultRevealGold"); v != 1 || src != "config" {
+		t.Fatalf("reset source %v %q", v, src)
+	}
+}
+
+// (c) no preset (lab, scenario rows): merge equals replace.
+func TestTunerSavedFileNoPresetUnchanged(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "tuning.json")
+	if err := os.WriteFile(path, []byte(`{"version":1,"data":{"overrides":{"bot.exploredPct":55}}}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var tune env.Tuning
+	tn, err := NewTuner(&tune, Config{}, path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := env.DefaultTuning()
+	want.Bot.ExploredPct = 55
+	if tune != want {
+		t.Fatalf("lab resolution changed: %+v", tune.Bot)
+	}
+	if v, src, _ := tn.Value("bot.exploredPct"); v != 55 || src != "dashboard" {
+		t.Fatalf("%v %q", v, src)
+	}
+}

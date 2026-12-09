@@ -52,7 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-16 Quests and navigation | 118 | 107 | 1 | 0 | 4 | 0 | 5 | 91% | 2026-12-09 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
 | m-18 Upstream PRs (decomp) | 108 | 99 | 0 | 0 | 0 | 0 | 9 | 92% | 2026-12-09 | 2 | TASK-18902 ignorelist, TASK-25725 decomp49, TASK-25726 decomp50 |
 | m-19 Watch screen and UI | 124 | 119 | 0 | 0 | 1 | 0 | 4 | 96% | 2026-12-09 | 1 | TASK-23101 planrespec, TASK-23501 planrespecgo, TASK-23901 planrespecgold |
-| m-21 Bot core and arbiter | 157 | 126 | 3 | 0 | 13 | 0 | 12 | 80% | 2026-12-09 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
+| m-21 Bot core and arbiter | 158 | 126 | 3 | 0 | 13 | 0 | 13 | 80% | 2026-12-09 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-22 Agency, ladder and epics | 47 | 26 | 0 | 0 | 0 | 0 | 16 | 55% | 2026-12-09 | 109 | TASK-25763 hcdouble, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 28 | 18 | 0 | 0 | 1 | 0 | 9 | 64% | 2026-12-09 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
 | m-24 Research and reviews | 70 | 62 | 1 | 0 | 4 | 0 | 2 | 89% | 2026-12-09 | 5 | TASK-25738 setupfail, TASK-1512 didlestatus, TASK-25750 ghclean |
