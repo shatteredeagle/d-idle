@@ -21,6 +21,7 @@ import (
 
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/d2dinput"
+	"d2lod-bot/internal/effcfg"
 	"d2lod-bot/internal/faultproxy"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/scenario"
@@ -331,6 +332,7 @@ func cmdExecOne(args []string) error {
 		res.Digest = scenario.DigestState(*res.State)
 	}
 	res.AssertDigest = scenario.AssertDigest(res)
+	res.ConfigHash, res.ConfigDump = writeEffectiveConfig(s, r, *dir, *out)
 	b, _ := json.MarshalIndent(res, "", " ")
 	if err := os.WriteFile(filepath.Join(*out, resultName(r)), b, 0o644); err != nil {
 		return err
@@ -1505,4 +1507,28 @@ func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasi
 		Source:         source,
 		Note:           note,
 	}
+}
+
+// writeEffectiveConfig resolves the row's effective configuration (internal/effcfg), writes the dump beside the result and
+// returns its hash and path. It never fails the run: when it cannot resolve, the hash is empty and the path field says why.
+func writeEffectiveConfig(s scenario.Scenario, r scenario.Run, dir, out string) (hash, dump string) {
+	repo := dir
+	for i := 0; i < 6; i++ {
+		if _, err := os.Stat(filepath.Join(repo, "release", "fork-pins.json")); err == nil {
+			break
+		}
+		repo = filepath.Join(repo, "..")
+	}
+	scs, err := scenario.LoadDir(dir)
+	if err == nil {
+		var c effcfg.Config
+		if c, err = effcfg.Resolve(effcfg.Input{Mode: effcfg.ModeScenario, Row: s.ID, Class: r.Class, Repo: repo, Scenarios: scs}); err == nil {
+			b, _ := json.MarshalIndent(c, "", " ")
+			p := filepath.Join(out, strings.TrimSuffix(resultName(r), ".json")+".effcfg.json")
+			if err = os.WriteFile(p, b, 0o644); err == nil {
+				return c.Hash, p
+			}
+		}
+	}
+	return "", "unresolved: " + err.Error()
 }

@@ -30,7 +30,7 @@ func run(args []string, stdout, stderr *os.File) int {
 	app := fs.Bool("app", false, "resolve the packaged app")
 	lab := fs.Bool("lab", false, "resolve the Proving Ground default")
 	row := fs.String("scenario", "", "resolve this scenario row id")
-	class := fs.String("class", "", "class name for a scenario row (default sorceress)")
+	class := fs.String("class", "", "class name for a scenario row (default Sorceress)")
 	repo := fs.String("repo", ".", "repository root")
 	cfgFile := fs.String("config", "", "bot config JSON whose tuning is layered last")
 	check := fs.Bool("check", false, "assert release/features.json against the app config (needs --app)")

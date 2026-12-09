@@ -151,7 +151,7 @@ func Resolve(in Input) (Config, error) {
 			}
 			class := in.Class
 			if class == "" {
-				class = "sorceress"
+				class = "Sorceress"
 			}
 			su, err := scenario.BuildSetup(s, class, 1)
 			if err != nil {
@@ -279,12 +279,25 @@ type layer struct {
 	m   map[string]float64
 }
 
+var registerMu sync.Mutex
+
+// ensureResourceKnobs registers the resource knobs (internal/resource imports env, so env cannot) unless the process has
+// already done it: cmd/d2bot registers them in init and a second registration would list every one of them twice.
+func ensureResourceKnobs() {
+	registerMu.Lock()
+	defer registerMu.Unlock()
+	for _, k := range env.Knobs() {
+		if k.Key == apppreset.GearDecisionsKey {
+			return
+		}
+	}
+	env.RegisterKnobs(resource.Knobs)
+}
+
 // applyLayers applies the layers in order over the code defaults and records, per knob, its final value and the last
 // layer that set it. An unknown knob key is an error (the bot refuses it too); retired keys are ignored as the bot does.
-var registerOnce sync.Once
-
 func applyLayers(layers []layer) (map[string]KnobValue, error) {
-	registerOnce.Do(func() { env.RegisterKnobs(resource.Knobs) }) // cmd/d2bot registers the same set; duplicates are harmless
+	ensureResourceKnobs()
 	t := env.DefaultTuning()
 	src := map[string]string{}
 	for _, l := range layers {
