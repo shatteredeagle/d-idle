@@ -35,11 +35,15 @@ type Automation struct {
 
 // Catalog is automations.json.
 type Catalog struct {
-	Schema        string       `json:"schema"`
-	Doc           string       `json:"doc"`
-	AccountHeroes int          `json:"account_heroes"` // N: heroes with the same feat that unlock it for the account
-	Automations   []Automation `json:"automations"`
+	Schema         string       `json:"schema"`
+	Doc            string       `json:"doc"`
+	AccountHeroes  int          `json:"account_heroes"`  // N: weighted heroes with the same feat that unlock it for the account
+	HardcoreWeight int          `json:"hardcore_weight"` // what a hardcore hero counts toward N (softcore counts 1); absent means 2
+	Automations    []Automation `json:"automations"`
 }
+
+// DefaultHardcoreWeight is used when the catalog omits hardcore_weight (owner decision 2026-12-09: hardcore counts double).
+const DefaultHardcoreWeight = 2
 
 // Schema is the catalog schema string.
 const Schema = "unlock.automations/1"
@@ -60,6 +64,12 @@ func Parse(b []byte) (Catalog, error) {
 	}
 	if c.AccountHeroes < 1 {
 		return c, fmt.Errorf("automation: account_heroes %d, want at least 1", c.AccountHeroes)
+	}
+	if c.HardcoreWeight == 0 {
+		c.HardcoreWeight = DefaultHardcoreWeight
+	}
+	if c.HardcoreWeight < 1 {
+		return c, fmt.Errorf("automation: hardcore_weight %d, want at least 1", c.HardcoreWeight)
 	}
 	if len(c.Automations) == 0 {
 		return c, fmt.Errorf("automation: catalog lists no automation")

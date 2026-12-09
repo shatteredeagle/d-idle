@@ -30,7 +30,7 @@ type Status struct {
 	Unlocked   bool   `json:"unlocked"`
 	Scope      string `json:"scope,omitempty"` // hero, account or dev, when unlocked
 	On         bool   `json:"on"`              // the per-hero switch (default On); meaningful when Unlocked
-	Have       int    `json:"have"`            // heroes of the account with the feat
+	Have       int    `json:"have"`            // account points for the feat (softcore hero 1, hardcore hero hardcore_weight)
 	Need       int    `json:"need"`            // N of the account scope
 	Active     bool   `json:"active"`          // unlocked and switched on: its knobs are laid
 }
@@ -92,13 +92,14 @@ func (g *Gate) Statuses() []Status {
 	out := make([]Status, 0, len(g.Cat.Automations))
 	for _, a := range g.Cat.Automations {
 		heroes := Heroes(entries, a.Feat)
-		s := Status{ID: a.ID, Title: a.Title, Text: a.Text, UnlockText: a.UnlockText, Have: len(heroes), Need: g.Cat.AccountHeroes, On: !off[a.ID]}
+		pts := Points(entries, a.Feat, g.Cat.HardcoreWeight)
+		s := Status{ID: a.ID, Title: a.Title, Text: a.Text, UnlockText: a.UnlockText, Have: pts, Need: g.Cat.AccountHeroes, On: !off[a.ID]}
 		switch {
 		case g.Dev:
 			s.Unlocked, s.Scope = true, ScopeDev
 		case hero != "" && contains(heroes, hero):
 			s.Unlocked, s.Scope = true, ScopeHero
-		case len(heroes) >= g.Cat.AccountHeroes:
+		case pts >= g.Cat.AccountHeroes:
 			s.Unlocked, s.Scope = true, ScopeAccount
 		}
 		s.Active = s.Unlocked && s.On
