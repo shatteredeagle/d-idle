@@ -160,7 +160,6 @@ cmd/d2bot/apppreset_row_test.go  credit-runner  soaktrip
 cmd/d2bot/autoallocwire.go  credit-runner  classfloor
 cmd/d2bot/autoallocwire.go  credit-runner  strfloor
 cmd/d2bot/autoallocwire_test.go  credit-runner  strfloor
-cmd/d2bot/behaviors.go  credit-runner  playcap
 cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
@@ -168,21 +167,16 @@ cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
-cmd/d2bot/d2dbackend.go  credit-runner  playcap
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/effcfg_test.go  credit-runner  effcfg
 cmd/d2bot/gearpolicy.go  credit-runner  effcfg
-cmd/d2bot/glancewire.go  credit-runner  playcap
 cmd/d2bot/ladder.go  credit-runner  appprog
 cmd/d2bot/ladder.go  credit-runner  effcfg
 cmd/d2bot/ladder.go  credit-runner  planswitchon
-cmd/d2bot/ladder.go  credit-runner  playcap
 cmd/d2bot/ladder.go  credit-runner  vaultgold
 cmd/d2bot/live.go  credit-runner  modeclass
 cmd/d2bot/live.go  credit-runner  modewire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
-cmd/d2bot/playcapwire.go  credit-runner  playcap
-cmd/d2bot/playcapwire_test.go  credit-runner  playcap
 cmd/d2bot/playertuning_test.go  credit-runner  appprog
 cmd/d2bot/playertuning_test.go  credit-runner  vaultgold
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
@@ -287,7 +281,6 @@ data/gearTiers/sorceress.json  credit-runner  arenagates
 data/modevars/  credit-runner  modevars
 data/modevars/embed.go  credit-runner  modewire
 data/modevars/hardcore.json  credit-runner  modewire
-data/playcap  credit-runner  playcap
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/questspec/act2.json  credit-runner  summjournal
@@ -372,7 +365,6 @@ docs/modevars.md  credit-runner  modevars
 docs/modevars.md  credit-runner  modewire
 docs/nav-transitions.md  credit-runner  navexec
 docs/plan/data/potions-belt.json  credit-runner  sorcenergy2
-docs/playcap.md  credit-runner  playcap
 docs/probes/  credit-runner  skb-unsupported
 docs/probes/  live-agent  skp-amazon-default
 docs/probes/  live-agent  skp-amazon-javelin
@@ -582,7 +574,6 @@ internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  knobh2
 internal/bot/goal.go  credit-runner  knobwf
 internal/bot/goal.go  credit-runner  navexec
-internal/bot/goal.go  credit-runner  playcap
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
 internal/bot/hellrules_test.go  credit-runner  townbuycure
@@ -613,8 +604,6 @@ internal/bot/packbuffer_test.go  credit-runner  packbuffer
 internal/bot/plan.go  credit-runner  knobh2
 internal/bot/plan.go  credit-runner  knobwf
 internal/bot/plan.go  live-agent  sorcfields
-internal/bot/playcap.go  credit-runner  playcap
-internal/bot/playcap_test.go  credit-runner  playcap
 internal/bot/playerpause_test.go  credit-runner  timingfix
 internal/bot/povertysell_test.go  credit-runner  knobh2
 internal/bot/questauto.go  credit-runner  appprog
@@ -641,7 +630,6 @@ internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  modeclass
 internal/bot/runner.go  credit-runner  navstall
-internal/bot/runner.go  credit-runner  playcap
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  wiredeliv
 internal/bot/runner.go  live-agent  engagefix
@@ -848,7 +836,6 @@ internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
-internal/playcap  credit-runner  playcap
 internal/points/autoalloc.go  credit-runner  planrespecgo
 internal/points/autoalloc.go  credit-runner  planrespecgold
 internal/points/desk.go  credit-runner  planrespecgo
@@ -960,10 +947,7 @@ internal/watch/currency_test.go  credit-runner  marks
 internal/watch/funwire.go  credit-runner  marks
 internal/watch/funwire.go  credit-runner  planrespecgo
 internal/watch/funwire.go  credit-runner  planrespecgold
-internal/watch/funwire.go  credit-runner  playcap
 internal/watch/funwire_test.go  credit-runner  marks
-internal/watch/playcapapi.go  credit-runner  playcap
-internal/watch/playcapapi_test.go  credit-runner  playcap
 internal/watch/pointsapi.go  credit-runner  planrespecgo
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgo
@@ -979,7 +963,6 @@ internal/watch/tallystrip_test.go  credit-runner  marks
 internal/watch/testdata/compat/panels-v1/tally.json  credit-runner  marks
 internal/watch/testdata/currency-paladin.json  credit-runner  marks
 internal/watch/testdata/currency-sorceress.json  credit-runner  marks
-internal/watch/testdata/glancepanels  credit-runner  playcap
 internal/watch/testdata/returnscreen/paladin.json  credit-runner  marks
 internal/watch/testdata/returnscreen/sorceress.json  credit-runner  marks
 internal/watch/testdata/settings_test.cjs  credit-runner  hcdouble

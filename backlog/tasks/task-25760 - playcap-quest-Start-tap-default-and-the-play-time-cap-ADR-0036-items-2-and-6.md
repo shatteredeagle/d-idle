@@ -1,10 +1,13 @@
 ---
 id: TASK-25760
-title: 'playcap: quest Start tap default and the play-time cap (ADR 0036 items 2 and 6)'
-status: Proposed
+title: >-
+  playcap: quest Start tap default and the play-time cap (ADR 0036 items 2 and
+  6)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-09T20:51:00Z'
+updated_date: '2026-12-09T21:34:00Z'
 labels:
   - bot
   - feature
