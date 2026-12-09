@@ -21,7 +21,7 @@ Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel stable, se
 - The Journey now says when the next quest unlocks (No quest available. Next: ...).
 - Windows: the zip is built and its manifest signed but not yet run on a Windows machine.
 - The 8 hour Linux soak of this build is running (4 hour check: clvl 10, 1 death); no final result claimed.
-- No new strict Verified numbers (lab-path earned runs: Paladin 13 of 13, Sorceress 4 of 4 and 5 of 5 Andariel kills, not the packaged app); the Mac soak of 0.1.5 shows plumbing PASS, progression not shown.
+- No new strict Verified numbers (lab-path earned runs: Paladin 9 of 9, Sorceress 4 of 4 and 5 of 5 Andariel kills, not the packaged app); the Mac soak of 0.1.5 shows plumbing PASS, progression not shown.
 
 ## didle 0.1.5 (pre-release, release candidate, 2026-12-07)
 Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`; fork engine unchanged from 0.1.4.
