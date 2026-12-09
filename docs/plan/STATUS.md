@@ -279,14 +279,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb454b4a4 12-09 00:44 `Merge agent/decomp45: Merge branch 'main' into decomp45` (decomp45)
 - 8025b000b 12-09 00:44 `Merge agent/decomp47: Merge branch 'main' into decomp47` (decomp47)
 - dc692fd93 12-09 00:43 `Merge agent/vaultgold-on: Merge branch 'main' into vaultgold` (vaultgold-on)
+- d5f2a262b 12-09 00:37 `Merge branch 'main' into decomp45` (-)
 - 7839891d4 12-09 00:37 `Merge branch 'main' into decomp47` (-)
 - 4b9d111b4 12-09 00:37 `Merge branch 'main' into vaultgold` (-)
 - 4507f6476 12-09 00:36 `Merge agent/act2offline: Merge branch 'main' into act2offline` (act2offline)
 - 1ea58a73b 12-09 00:33 `Merge branch 'main' into act2offline` (-)
 - 61a324081 12-09 00:29 `Merge agent/act2val: act2val: card result` (act2val)
 - 8dff0c368 12-09 00:28 `Merge agent/decomp46: decomp46: leakcheck wording` (decomp46)
-- 0f95641b5 12-08 21:44 `Merge agent/rel016: Merge branch 'main' into rel016` (rel016)
-- 6f6113946 12-08 21:41 `Merge branch 'main' into rel016` (-)
 <!-- statusgen:end -->
