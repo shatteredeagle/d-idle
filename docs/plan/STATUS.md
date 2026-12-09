@@ -215,6 +215,7 @@
 | soaktrip | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden`<br>`data/seeds/heldout.d/soaktrip.json`<br>`cmd/d2bot/apppreset_row_test.go`<br>`docs/process/soak-gates.md`<br>`backlog/tasks` | - |
 | labdriver | proposed | - | `tools/labdriver`<br>`docs/process/lab-driver.md` | - |
 | effcfg | proposed | - | `cmd/effcfg/`<br>`internal/effcfg/`<br>`internal/apppreset/`<br>`release/features.json`<br>`docs/process/effective-config.md`<br>`internal/scenario/d2dargs.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/gearpolicy.go`<br>`cmd/d2bot/effcfg_test.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/effcfg_test.go`<br>`tools/preflight-local.sh`<br>`tools/ci/`<br>`internal/scenario/result.go`<br>`tools/provingground/` | - |
+| engline1209 | proposed | - | `release/fork-pins.json` | - |
 | soaktrip2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/process/soak-gates.md` | - |
 | glossaryticks | proposed | - | `GLOSSARY.md` | - |
 | andy11arm | proposed | - | `internal/env/tuning_quests.go`<br>`internal/plandata/actgates.go`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`data/seeds/heldout.d/andy11.json`<br>`data/darklaunch/quests.andarielGateLevel.json`<br>`docs/research/andy11-arm-2026-12-09.md`<br>`docs/knobs.md` | - |
@@ -306,6 +307,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 06e58f867 12-09 13:58 `Merge agent/engine-line-1209: Merge branch 'main' into engline1209` (engine-line-1209)
+- 534cc5add 12-09 13:55 `Merge branch 'main' into engline1209` (-)
 - 07a83e6f3 12-09 13:55 `Merge agent/grill0006: Merge branch 'main' into grill0006` (grill0006)
 - 6da2a1603 12-09 13:53 `Merge branch 'main' into grill0006` (-)
 - 782f4367c 12-09 13:42 `Merge agent/andy11-arm: Merge branch 'main' into andy11arm` (andy11-arm)
@@ -314,6 +317,4 @@
 - afdfad4f1 12-09 12:52 `Merge agent/soaktrip2: soaktrip2: merc tripwire counts from the Blood Raven kill, hour-6 Blood Raven checkpoint` (soaktrip2)
 - 9321b3c14 12-09 12:29 `Merge agent/effcfg: Merge branch 'main' into effcfg` (effcfg)
 - 3b8450783 12-09 12:27 `Merge branch 'main' into effcfg` (-)
-- 20269e599 12-09 12:24 `Merge agent/labdriver: Merge branch 'main' into labdriver` (labdriver)
-- 70d471303 12-09 12:24 `Merge agent/decomp53: Merge branch 'main' into decomp53` (decomp53)
 <!-- statusgen:end -->
