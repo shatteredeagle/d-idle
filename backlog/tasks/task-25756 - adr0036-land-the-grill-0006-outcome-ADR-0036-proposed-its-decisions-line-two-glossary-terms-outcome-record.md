@@ -1,10 +1,13 @@
 ---
 id: TASK-25756
-title: 'adr0036: land the grill 0006 outcome: ADR 0036 (proposed), its decisions line, two glossary terms, outcome record'
+title: >-
+  adr0036: land the grill 0006 outcome: ADR 0036 (proposed), its decisions line,
+  two glossary terms, outcome record
 status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-09T20:39:00Z'
+updated_date: '2026-12-09T20:39:00Z'
 labels:
   - docs
   - chore
@@ -35,5 +38,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ADR 0036, its decisions line, the glossary terms and the outcome record are on main
+- [x] #1 ADR 0036, its decisions line, the glossary terms and the outcome record are on main
 <!-- AC:END -->
