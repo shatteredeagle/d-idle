@@ -1,6 +1,7 @@
 package main
 
 import (
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/leveler"
 	"encoding/json"
 	"strings"
@@ -250,5 +251,44 @@ func TestClassDefaultPlanEveryClass(t *testing.T) {
 	}
 	if _, err := classDefaultPlan("Monk", 1); err == nil || !strings.Contains(err.Error(), "Monk") {
 		t.Errorf("unknown class: %v", err)
+	}
+}
+
+// The app's allocator must meet the class Strength floor (Str 12 = the cheapest body armor) before the table gets its
+// points, or a Sorceress at Str 10 can never wear armor (soak 2026-12-09). A class above the floor loses no table points.
+func TestAllocStrengthFloorTwoClasses(t *testing.T) {
+	w := testAllocWire(t)
+	for _, tc := range []struct {
+		class   d2.Class
+		build   string
+		str     int
+		shifted int
+	}{
+		{d2.Sorceress, "sorceress_normal30", 10, 2},
+		{d2.Necromancer, "necromancer_summoner_normal30", 15, 0},
+	} {
+		for clvl := 2; clvl <= 6; clvl++ {
+			p := &d2.Player{Class: tc.class, Level: clvl, StatPoints: 5 * (clvl - 1), Strength: tc.str}
+			steps, err := w.next(tc.build, "", p)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var stats []string
+			for _, s := range steps {
+				if s.Kind == "stat" {
+					stats = append(stats, s.Stat)
+				}
+			}
+			n := 0
+			for _, s := range stats {
+				if s != "str" {
+					break
+				}
+				n++
+			}
+			if n != tc.shifted {
+				t.Errorf("%v clvl %d: %d leading str points, want %d (stats %v)", tc.class, clvl, n, tc.shifted, stats)
+			}
+		}
 	}
 }
