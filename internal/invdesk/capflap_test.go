@@ -48,7 +48,7 @@ func TestFastLaneEmptyCapReadExpiresQuickly(t *testing.T) {
 		if v := e.d.View().Instant; v.Why != "reading what the backend offers" {
 			t.Errorf("%v stale empty: %q", class, v.Why)
 		}
-		awaitBackgroundRead(t, e.fl) // the view started a read of fv.caps; do not change it under that goroutine
+		awaitBackgroundRead(t, e.fl)               // the view started a read of fv.caps; do not change it under that goroutine
 		now = now.Add(capsEmptyLife + time.Second) // and the empty answer it cached is stale again
 		e.fv.caps = allCaps
 		e.fl.capSet(context.Background())
