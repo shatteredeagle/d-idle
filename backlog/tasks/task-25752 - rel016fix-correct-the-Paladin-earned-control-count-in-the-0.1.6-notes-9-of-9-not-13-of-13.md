@@ -17,6 +17,7 @@ ordinal: 25625000
 card: "rel016fix"
 no_milestone: "release notes correction"
 branch: agent/rel016-fix
+result: "Paladin earned control count corrected to 9 of 9 in docs/releases/0.1.6.md and the CHANGELOG 0.1.6 section (13 was the Paladin plus faithful Sorceress controls combined). Docs only, not verified live."
 lane: next
 verified: U
 owns:
