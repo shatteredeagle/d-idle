@@ -274,7 +274,9 @@ while [ "$i" -lt "$samples" ]; do
   note "sample $i of $samples"
   st=$("$bundle/didle" status --json 2>&1) || note "status exit $?"
   printf '%s\n' "$st" | sed 's/\([?&]t=\)[^"& ]*/\1REDACTED/g' >> "$log"
-  psout=$(ps -axo pid=,rss=,etime=,comm= | grep -F "$bundle" | grep -v grep) || true
+  # args=, not comm=: on Linux comm is the bare name, so a path filter on it matched nothing (the 12-09 soaks had "no bundle
+  # process" and d2d pids=0 all night). Keep only processes whose executable is under the bundle; print pid rss etime exe.
+  psout=$(ps -axo pid=,rss=,etime=,args= | awk -v b="$bundle/" 'index($4, b) == 1 { print $1, $2, $3, $4 }') || true
   if [ -n "$psout" ]; then printf '%s\n' "$psout" >> "$log"; else note "no bundle process"; fi
   lg=$logdir
   [ -n "$lg" ] || lg=$(printf '%s' "$st" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
@@ -338,7 +340,8 @@ done
 note "stopping"
 "$bundle/didle" stop >> "$log" 2>&1; note "stop exit $?"
 sleep "$settle"
-ps -axo pid=,comm= | grep -F "$bundle" | grep -v grep >> "$log" || note "after stop: no bundle process left"
+left=$(ps -axo pid=,args= | awk -v b="$bundle/" 'index($2, b) == 1 { print $1, $2 }') || true
+if [ -n "$left" ]; then printf '%s\n' "$left" >> "$log"; else note "after stop: no bundle process left"; fi
 lg=$logdir
 [ -n "$lg" ] || lg=$(printf '%s' "${st:-}" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
 ld=$(findlog "$bundle" "$lg")
