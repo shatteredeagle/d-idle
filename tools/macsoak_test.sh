@@ -16,7 +16,7 @@ rec() {
   { echo "2026-12-09 11:00:00 sample $sn of 99"
     if [ -n "$3" ]; then echo "2026-12-09 11:00:00 progress ts=$ts clvl=$3 area=$4 kills=$5 deaths=0 xp=1"; else echo "2026-12-09 11:00:00 progress ts=$ts unavailable"; fi
     if [ -n "$6" ]; then echo "2026-12-09 11:00:00 plan name=x source=$6 stat=0 skill=0 ts=$ts"; else echo "2026-12-09 11:00:00 plan unavailable ts=$ts"; fi
-    echo "2026-12-09 11:00:00 trip ts=$ts autoalloc=$7 merc=$8 def=$9 measured=${10} flags=${11}"; } >> "$d/samples.log"
+    echo "2026-12-09 11:00:00 trip ts=$ts autoalloc=$7 merc=$8 def=$9 br=${12:+$((1000 + ${12}))} measured=${10} flags=${11}"; } >> "$d/samples.log"
 }
 v() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 8-tripwires=\(.*\) (deaths.*/\1/p'; }
 want_pass() { r=$(v "$1"); [ "$r" = PASS ] || fail "$1: want PASS, got $r"; }
@@ -45,14 +45,22 @@ h1 h1gear 5 6;   want_fail h1gear "no gear equipped"
 h1 h1nogear 5 ""; want_fail h1nogear "def missing"
 h1 h1nolvl "" 20; want_fail h1nolvl "clvl missing"
 
-# hour 2: merc
+# merc: owed only after Blood Raven (br= is the epoch the sampler first saw the kill). rec gets the br value in field 12.
+# Before Blood Raven a merc of none passes; 30 min after it fails; and Blood Raven missing at hour 6 fails.
 h2() { h1 "$1" 5 20; rec "$1" 7250 7 3 1500 default 20 "$2" 30 0 $FL; }
 h2 h2ok rogue;   want_pass h2ok
-h2 h2none none;  want_fail h2none "no merc hired"
-h2 h2miss "";    want_fail h2miss "merc missing"
+h2 h2none none;  want_pass h2none          # clvl 7, merc none, Blood Raven not reached: healthy
+h2 h2miss "";    want_pass h2miss
+mk mrbr;  rec mrbr 650 3 2 80 default 3 none 6 0 $FL; rec mrbr 7250 7 3 1500 default 20 none 30 0 $FL 8000
+rec mrbr 9500 8 3 1700 default 22 none 30 0 $FL 8000;   want_pass mrbr     # 1500 s after: inside the 1800 s grace
+rec mrbr 10000 8 3 1800 default 22 none 30 0 $FL 8000;  want_fail mrbr "no merc hired 2000s after Blood Raven"
+mk mrok;  rec mrok 650 3 2 80 default 3 none 6 0 $FL; rec mrok 9900 9 3 1700 default 22 rogue 30 0 $FL 8000; want_pass mrok
+mk mrmiss; rec mrmiss 650 3 2 80 default 3 none 6 0 $FL; rec mrmiss 9900 9 3 1700 default 22 "" 30 0 $FL 8000; want_fail mrmiss "merc missing"
+mk h6no;  rec h6no 650 3 2 80 default 3 none 6 0 $FL; rec h6no 21650 12 4 9000 default 60 none 30 0 $FL; want_fail h6no "Blood Raven not dead after 21600s"
+mk h6ok;  rec h6ok 650 3 2 80 default 3 none 6 0 $FL; rec h6ok 21650 12 4 9000 default 60 rogue 30 0 $FL 15000; want_pass h6ok
 
 # hour 4: clvl and the areas reached so far
-h4() { h2 "$1" rogue; rec "$1" 14450 "$2" "$3" 3000 default 40 rogue 30 0 $FL; }
+h4() { h2 "$1" rogue; rec "$1" 14450 "$2" "$3" 3000 default 40 rogue 30 0 $FL 8000; }
 h4 h4ok 11 4;    want_pass h4ok
 h4 h4lvl 9 4;    want_fail h4lvl "clvl 9 < 10"
 mk h4never; rec h4never 650 3 2 80 default 3 none 6 0 $FL; rec h4never 3650 5 1 900 default 9 none 20 0 $FL
@@ -60,7 +68,7 @@ rec h4never 7250 7 1 1500 default 20 rogue 30 0 $FL; rec h4never 14450 11 1 3000
 want_fail h4never "never left the Rogue Encampment"
 
 # hour 8: above the stall level 13
-h8() { h4 "$1" 11 4; rec "$1" 28850 "$2" 4 5000 default 70 rogue 30 0 $FL; }
+h8() { h4 "$1" 11 4; rec "$1" 28850 "$2" 4 5000 default 70 rogue 30 0 $FL 8000; }
 h8 h8ok 15;      want_pass h8ok
 h8 h8stall 13;   want_fail h8stall "clvl 13 < 14"
 

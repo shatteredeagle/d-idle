@@ -32,10 +32,12 @@ set -eu
 # both runs. The Paladin floors reuse the Sorceress numbers (U: no 1x Paladin soak exists; the lab rows reach Andariel
 # at about clvl 20-25 in 19-41 wall minutes). Gear: the starter defence is 6 (V zone entry line "def":6 at clvl 1, and
 # "def 6 all night" in the 12-08 run), so def > 6 means something was equipped. Merc: the zone entry field "merc" is
-# "none" until hired (V); the free Act 1 rogue comes with Blood Raven, reached in the 12-08 run after about 77 min (cave).
+# "none" until hired (V); the free Act 1 rogue is claimed from Kashya only after Blood Raven is dead (V: the 12-09 run was
+# clvl 7 on Den of Evil at 2 h 14 with merc none and no Blood Raven attempt yet), so the merc check is conditional: it counts
+# from the first sample that saw the Blood Raven kill (`br=` in the trip line, see brdone below), not from a clock.
 TRIP_M10_S=${TRIP_M10_S:-600} TRIP_M10_KILLS=${TRIP_M10_KILLS:-30}
 TRIP_H1_S=${TRIP_H1_S:-3600} TRIP_H1_CLVL=${TRIP_H1_CLVL:-4} TRIP_H1_DEF=${TRIP_H1_DEF:-7}
-TRIP_H2_S=${TRIP_H2_S:-7200}
+TRIP_MERC_GRACE_S=${TRIP_MERC_GRACE_S:-1800} TRIP_BR_S=${TRIP_BR_S:-21600}
 TRIP_H4_S=${TRIP_H4_S:-14400} TRIP_H4_CLVL=${TRIP_H4_CLVL:-10} TRIP_H4_AREA=${TRIP_H4_AREA:-3}
 TRIP_H8_S=${TRIP_H8_S:-28800} TRIP_H8_CLVL=${TRIP_H8_CLVL:-14}
 # The engine flags the app passes (cmd/didlebundle/plan.go D2DArgs), each one enabling a capability the app preset needs:
@@ -103,22 +105,22 @@ planline() {
 }
 
 # tripeval DIR: judge the progression checkpoints from DIR/samples.log. Prints OK, NA (no checkpoint reached yet) or the
-# reasons, one per line, prefixed by the checkpoint (m10 h1 h2 h4 h8). Fail closed: a missing field fails its checkpoint.
+# reasons, one per line, prefixed by the checkpoint (m10 h1 h4 h6 h8, plus merc). Fail closed: a missing field fails its checkpoint.
 tripeval() {
   L=$1/samples.log
   [ -f "$L" ] || { echo "all: samples.log missing"; return; }
   h1=$TRIP_H1_CLVL; h4=$TRIP_H4_CLVL; h8=$TRIP_H8_CLVL
-  tout=$(awk -v m10s="$TRIP_M10_S" -v m10k="$TRIP_M10_KILLS" -v h1s="$TRIP_H1_S" -v h1c="$h1" -v h1d="$TRIP_H1_DEF" -v h2s="$TRIP_H2_S" \
+  tout=$(awk -v m10s="$TRIP_M10_S" -v m10k="$TRIP_M10_KILLS" -v h1s="$TRIP_H1_S" -v h1c="$h1" -v h1d="$TRIP_H1_DEF" -v mgs="$TRIP_MERC_GRACE_S" -v brs="$TRIP_BR_S" \
       -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" '
     function kv(line, key,   i, n, a, f) { n = split(line, f, " "); for (i = 1; i <= n; i++) { split(f[i], a, "="); if (a[1] == key && index(f[i], "=")) return substr(f[i], length(key) + 2) } return "" }
-    function commit() { if (!open) return; n++; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; open=0 }
-    function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl="" }
+    function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; open=0 }
+    function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl=""; cbr="" }
     function num(x) { return x ~ /^[0-9]+$/ }
     / start ts=/ { t0 = kv($0, "ts") + 0 }
     / sample [0-9]+ of / { commit(); reset() }
     / progress ts=/ && open { cts = kv($0, "ts"); ccl = kv($0, "clvl"); car = kv($0, "area"); cki = kv($0, "kills") }
     / plan name=/ && open { cps = kv($0, "source") }
-    / trip ts=/ && open { caa = kv($0, "autoalloc"); cmc = kv($0, "merc"); cdf = kv($0, "def"); cms = kv($0, "measured"); cfl = kv($0, "flags") }
+    / trip ts=/ && open { caa = kv($0, "autoalloc"); cmc = kv($0, "merc"); cdf = kv($0, "def"); cms = kv($0, "measured"); cfl = kv($0, "flags"); cbr = kv($0, "br") }
     END {
       commit()
       if (n == 0) { print "all: no sample"; exit }
@@ -127,9 +129,13 @@ tripeval() {
       el = last - t0
       nreq = split(flags, req, ",")
       reached = 0
+      # merc: only owed once Blood Raven is dead (the free rogue comes from Kashya as her reward); the first sample that saw
+      # the kill sets br, and a merc still none/missing mgs seconds later is the miss. Checked on every sample.
+      for (i = 1; i <= n; i++) if (num(br[i]) && num(ts[i]) && ts[i] - br[i] >= mgs && (mc[i] == "" || mc[i] == "none" || mc[i] == "?")) {
+        printf "merc: no merc hired %ds after Blood Raven died (merc %s)\n", ts[i] - br[i], (mc[i] == "" ? "missing" : mc[i]); reached = 1; break }
       # first record at or after each checkpoint
-      cps_[1] = m10s; cps_[2] = h1s; cps_[3] = h2s; cps_[4] = h4s; cps_[5] = h8s
-      name[1] = "m10"; name[2] = "h1"; name[3] = "h2"; name[4] = "h4"; name[5] = "h8"
+      cps_[1] = m10s; cps_[2] = h1s; cps_[3] = brs; cps_[4] = h4s; cps_[5] = h8s
+      name[1] = "m10"; name[2] = "h1"; name[3] = "h6"; name[4] = "h4"; name[5] = "h8"
       for (c = 1; c <= 5; c++) {
         if (el < cps_[c]) continue
         reached = 1; r = 0
@@ -147,7 +153,7 @@ tripeval() {
           if (!num(cl[r]) || cl[r] + 0 < h1c + 0) bad = bad "clvl " (cl[r] == "" ? "missing" : cl[r]) " < " h1c "; "
           if (!num(df[r]) || df[r] + 0 < h1d + 0) bad = bad "no gear equipped (def " (df[r] == "" ? "missing" : df[r]) " < " h1d "); "
         } else if (c == 3) {
-          if (mc[r] == "" || mc[r] == "none" || mc[r] == "?") bad = bad "no merc hired (merc " (mc[r] == "" ? "missing" : mc[r]) "); "
+          if (!num(br[r])) bad = bad "Blood Raven not dead after " brs "s (clvl " (cl[r] == "" ? "missing" : cl[r]) "); "
         } else if (c == 4) {
           if (!num(cl[r]) || cl[r] + 0 < h4c + 0) bad = bad "clvl " (cl[r] == "" ? "missing" : cl[r]) " < " h4c "; "
           mx = -1; for (i = 1; i <= r; i++) if (num(ar[i]) && ar[i] + 0 > mx) mx = ar[i] + 0
@@ -281,8 +287,13 @@ while [ "$i" -lt "$samples" ]; do
   note "plan $(planline "$st") ts=$(date +%s)"
   note "d2d pids=$(printf '%s\n' "$psout" | grep -c '/d2d$' || true) relaunch total=$rel"
   # tripwire inputs; an empty value stays empty so the checkpoint fails closed
-  aa=""; mcv=""; dfv=""
+  aa=""; mcv=""; dfv=""; brv=""
   if [ -n "$ld" ]; then
+    # brdone: Blood Raven is dead once the bot logs the kill (`blood raven: attempt N/M end(killed)`) or starts the claim
+    # (`merc: claiming the free rogue`, which needs the quest objective met); the first sighting is stored, sampling-granular.
+    if [ ! -s "$out/br.first" ] && cat "$ld"/bot.log* "$ld"/d2bot.log* 2>/dev/null | grep -qE 'blood raven: attempt [0-9]+/[0-9]+ end\(killed\)|merc: claiming the free rogue'; then
+      date +%s > "$out/br.first"
+    fi
     aa=$(cat "$ld"/bot.log* "$ld"/d2bot.log* 2>/dev/null | grep -c 'auto-alloc: clvl' || true)
     ze=$(ls -t "$ld"/bot.log* 2>/dev/null | while read -r f; do grep '"msg":"zone entry"' "$f" | tail -n 1; done | head -n 1)
     mcv=$(printf '%s' "$ze" | jv merc); dfv=$(printf '%s' "$ze" | jv def)
@@ -291,7 +302,7 @@ while [ "$i" -lt "$samples" ]; do
   for f in $(printf '%s' "$TRIP_FLAGS" | tr ',' ' '); do
     printf '%s' "$args" | grep -qF -- "$f" && fl="${fl:+$fl,}$f"
   done
-  note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} measured=$([ -n "${D2BOT_RUN:-}" ] && echo 1 || echo 0) flags=${fl:-}"
+  note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} br=$(cat "$out/br.first" 2>/dev/null) measured=$([ -n "${D2BOT_RUN:-}" && echo 1 || echo 0) flags=${fl:-}"
   tw=$(tripeval "$out")
   case $tw in OK|NA) ;; *)
     note "TRIPWIRE: $(printf '%s' "$tw" | tr '\n' ' ')"; echo "macsoak: TRIPWIRE, aborting the soak: $tw" >&2

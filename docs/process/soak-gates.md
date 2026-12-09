@@ -19,11 +19,12 @@ An 8 h soak is an endurance test. It must never be the first test of the configu
 |---|---|---|
 | m10 | 10 min | plan source `default` or `chosen`; at least 1 `auto-alloc` line (a point was spent); `D2BOT_RUN` not set in the harness env; hero level above 1 and kills at least 30; every flag of `TRIP_FLAGS` on the engine command line |
 | h1 | 1 h | clvl at least 4; defence above 6 (the starter value, so something was equipped) |
-| h2 | 2 h | merc field of the last zone entry is not `none` |
+| merc | any sample | owed only after Blood Raven: once the sampler has seen the kill (`br=`: bot log `blood raven: attempt N/M end(killed)` or `merc: claiming the free rogue`), a merc field still `none` or missing `TRIP_MERC_GRACE_S` (1800 s) later fails. Before Blood Raven a merc of `none` is healthy |
+| h6 | 6 h | Blood Raven dead (`br=` set; `TRIP_BR_S` 21600), else the run made no progress |
 | h4 | 4 h | clvl at least 10; Cold Plains (area 3) or beyond reached |
 | h8 | 8 h | clvl at least 14 (the 12-08 soak stalled at 13) |
 
-Thresholds are one table at the top of `tools/macsoak.sh` (`TRIP_*`, environment overrides). Derivation (V: `docs/probes/linux-soak-0.1.6-2026-12-09.md` minute lines and the 12-09 soak `samples.log`): the stalled run was clvl 5 at minute 46, 6 at 77, 10 at 235 and 13 at 414; the 12-09 default-plan run was clvl 4 at 25, 5 at 50, 6 at 80; kills at minute 10 were 77 to 85. The floors sit one level or more below both runs, so a healthy default-plan Sorceress passes and the 12-08 symptom (no gear, no merc, plateau at 13) fails at hour 1, 2 or 8 instead of after 8 hours. Paladin uses the same numbers (U: no 1x Paladin soak exists; tune after the first one).
+Thresholds are one table at the top of `tools/macsoak.sh` (`TRIP_*`, environment overrides). Derivation (V: `docs/probes/linux-soak-0.1.6-2026-12-09.md` minute lines and the 12-09 soak `samples.log`): the stalled run was clvl 5 at minute 46, 6 at 77, 10 at 235 and 13 at 414; the 12-09 default-plan run was clvl 4 at 25, 5 at 50, 6 at 80; kills at minute 10 were 77 to 85. The floors sit one level or more below both runs, so a healthy default-plan Sorceress passes and the 12-08 symptom (no gear, no merc, plateau at 13) fails at hour 1, 6 or 8 (merc: V, the 12-09 soak was clvl 7 on Den of Evil at 2 h 14 with merc none and Blood Raven not yet attempted, so an hour-2 merc check would have aborted a healthy run; the free rogue is a Blood Raven reward claimed from Kashya, d2dwire.go:101 and leveling.go rogueClaimStep wire that claim; only the PAID hire has no window reader, internal/d2dmerc/d2dmerc.go:23) instead of after 8 hours. Paladin uses the same numbers (U: no 1x Paladin soak exists; tune after the first one).
 
 ## Not done here
 - Tests: `bash tools/macsoak_test.sh` (synthetic samples, one pass and the fail cases per checkpoint, plus a live-loop abort against a fake bundle).
