@@ -16,11 +16,11 @@ Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel stable, se
 - Updates: Settings and Setup wizard step with a Check now button; automatic checks stay off by default; one MANIFEST for all platforms.
 - Plan page respec is on in the app with your free Akara respec (one per difficulty); the paid gold respec follows a later engine update and until then the page says so and spends nothing.
 - Vault: Reveal now offers Gold, plus Equip, the sell prompt and Return advice, on by default in the app.
-- Headline: the hero now buys and equips gear, hires its merc and runs the Act 1 quests on its own (the 0.1.6 Linux soak sat at level 13 with defence 6, no merc and no quest because all three waited for taps; the app now turns them on; offline tested only, not played live yet).
+- Headline: the hero fights and survives on its own; the choices are yours until you earn the automation that makes them (ADR 0036). Automatic: fights, potions, town chores, repair, points from the plan, the free Rogue after Blood Raven. Yours: gear, quest Start taps, vault actions. Earned: auto-equip (Baal on Nightmare), quest auto-start (Baal on Normal), account unlock at 3 heroes, hardcore counts double. Your hero checks in after an hour without you: it waits in town until you tap Start or give any order. Offline tested only, not played live yet.
 - Engine rebuilt from the newest upstream line (tag didle-line-20261209): Andariel, Fetish, Arach and Foul Crow Nest decisions and the Fallen Shaman raise match game.exe in 3,000 cases per monster (0 mismatches; the previous engine had 1,112 on Andariel).
 - The Journey now says when the next quest unlocks (No quest available. Next: ...).
 - Windows: the zip is built and its manifest signed but not yet run on a Windows machine.
-- The 8 hour Linux soak of this build is running (4 hour check: clvl 10, 1 death); no final result claimed.
+- The earlier 8 hour Linux soak ran the superseded everything-on preset (4 hour check: clvl 10, 1 death); no soak result is claimed for the shipped app.
 - No new strict Verified numbers (lab-path earned runs: Paladin 9 of 9, Sorceress 4 of 4 and 5 of 5 Andariel kills, not the packaged app); the Mac soak of 0.1.5 shows plumbing PASS, progression not shown.
 
 ## didle 0.1.5 (pre-release, release candidate, 2026-12-07)

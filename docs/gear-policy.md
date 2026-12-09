@@ -1,6 +1,8 @@
 # Gear policy: the player decides equipment (TASK gearplayer)
 
-User decision 2026-11-10 ("Fully player-only"): the bot never makes equipment decisions. Equipping, swapping and buying equipment belong to the player. Gear Sets (bot-managed equipping) may come later as an unlockable feature; the upgrade advisor (TASK-213, suggestions only) is the supported direction. Tags: V verified by the offline test named, U unverified (needs a live run), S secondary.
+> status: current, reaffirmed by [ADR 0036](adr/0036-idle-vs-play-balance.md) (2026-12-09). In the packaged app gear is the player's from minute one; auto-equip by the gear score is an EARNED unlock (hero: Baal killed on Nightmare; account: the same feat on 3 heroes, hardcore counts double; [automation-unlocks.md](automation-unlocks.md)), laid per hero as `resource.gearDecisions` 1 and `leveler.gearScore` 1 once earned and switchable per hero in Settings. Lab and measured runs lay both on as the player stand-in. The 0.1.6 app preset that turned them on from the start (2026-12-08) is reversed. U: that auto-equip leaves hand-equipped items alone is not checked against the code yet (ADR 0036 gate).
+
+User decision 2026-11-10 ("Fully player-only"): the bot never makes equipment decisions. Equipping, swapping and buying equipment belong to the player. Gear Sets (player-applied sets, docs/gearsets.md) are the unlockable feature; the upgrade advisor (TASK-213, suggestions only) is the supported direction. Tags: V verified by the offline test named, U unverified (needs a live run), S secondary.
 
 ## The knob
 `resource.gearDecisions` (docs/knobs.md): `0` = player (default), `1` = bot (legacy). The brief called it `gear.decisions`; the knob groups are a closed set, so it lives in `resource`. Go: `env.ResourceTuning.BotDecidesGear()`.
