@@ -224,6 +224,7 @@
 | rel016docs | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | rel016fix | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | soakboss | proposed | - | `docs/probes/soak-quest-board-boss-tap-2026-12-09.md` | - |
+| soakarmor | proposed | - | `docs/probes/soak-no-body-armor-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -311,6 +312,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eb1dd2441 12-09 15:32 `Merge agent/soak-armor: Merge branch 'main' into soakarmor` (soak-armor)
+- 8b65a903b 12-09 15:31 `Merge branch 'main' into soakarmor` (-)
 - efb2de826 12-09 15:28 `Merge agent/soakboss: soakboss: result line` (soakboss)
 - 79f59fe68 12-09 14:44 `Merge agent/rel016-fix: rel016fix: fill the card result line` (rel016-fix)
 - 5228a2aba 12-09 14:39 `Merge agent/rel016-docs: rel016docs: card result` (rel016-docs)
@@ -319,6 +322,4 @@
 - 06e58f867 12-09 13:58 `Merge agent/engine-line-1209: Merge branch 'main' into engline1209` (engine-line-1209)
 - 4578cac74 12-09 13:55 `Merge branch 'main' into winsmoke` (-)
 - 534cc5add 12-09 13:55 `Merge branch 'main' into engline1209` (-)
-- 07a83e6f3 12-09 13:55 `Merge agent/grill0006: Merge branch 'main' into grill0006` (grill0006)
-- 6da2a1603 12-09 13:53 `Merge branch 'main' into grill0006` (-)
 <!-- statusgen:end -->
