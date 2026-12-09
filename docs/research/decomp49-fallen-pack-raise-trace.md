@@ -1,0 +1,101 @@
+# decomp49: Fallen pack integration (rally, corpse search, dying scan) and the raise outcome, game.exe 1.14d vs d2d (card decomp49, 2026-12-09)
+
+> status: research, current. Source: `act1-monster-fidelity-2026-12-04.md` section 6 ranks 4 (L12 pack integration) and 5 (F2 raise outcome). Docs and `tools/emu/dp49_*` only: no game, no d2d slot, no Go change, nothing pushed or posted. Read first and not redone: `decomp34-fallen-flee.md` (the dying scan and the death ring), `monsterai2-trace.md` (Fallen and shaman thinks, V run), `monsterskill-trace.md` (D1, the usability gate), `fid-revive-mode.md` (decomp9: the revive step and the raised mode), `mon-wake-trace.md` (wake rule, active rooms open), decomp43 to 48 (missile flight, hit recovery, cadence, skeleton mage, Countess: untouched).
+
+Tags: **V run** game.exe's own code run under the emulator on a scene I built (`tools/emu/dp49_raise.py`, output kept in `docs/research/data/decomp49-raise-run.txt`; the units are made by the real `FUN_00555230`, the group list by the real `FUN_0058f100`, the links the spawner leaves are written by hand: `+0x28` game, `+0x2c` / `+0x30` leader id and type of the unit control); **V read** disassembly (address) or the fork source (file:line); **D** MPQ table; **S** an existing trace; **I** inferred; **U** unverified. d2d read: the fork checkout `src`, branch `didle/line-ci-nosndio`, head `cbd04ef7b` (on the private remote). A claim a PR could rest on needs V run on BOTH sides: here the d2d side is V read only, so there is no PR candidate (section 5).
+
+## 0. Answer in eight lines
+
+1. **A non-unique Fallen Shaman raises its own minions' corpses at ANY distance in game.exe; d2d only within 24 subtiles (D1, the main finding).** The group callback `FUN_005dcda0` compares `FUN_005dc380` (the linear `ai_distance` minus the shaman's size, NOT squared) with the limit `aip4` squared (576 on Normal). In 3,844 grid cases game.exe equals `near_distance(dx, dy, size) <= aip4^2` in all 3,844 and d2d's `dx^2 + dy^2 <= aip4^2` in 588 (3,256 differ); a corpse 500 subtiles away is still found (V run). Direction: game.exe is HARDER (more raises); d2d is EASIER.
+2. **Who a shaman can raise is the same in both**: only units whose leader link is the shaman itself (its own minions and itself). A shaman that is a minion of a Fallen leader finds nothing (V run E3b, equals d2d). Act 1 shaman packs are shaman-led (D: `fallenshaman1..5` have `minion1` = a Fallen row, 2 to 6 followers), so the rule is live.
+3. **The rally goes to the whole group of the sender's leader, dead members included (V read + V run).** d2d sends only to living members (D2). A Fallen that dies, gets the command and is raised keeps it (V run); d2d clears its command and state on the raise (D3). Direction: game.exe's raised Fallens charge at once (I), d2d's start from rest. Effect size I.
+4. **The raise result in game.exe is life = max life, mode S1 (8) for a Fallen (a pending event 32 frames on, I: the mode end), group links and AI control untouched (V run).** d2d raises into NU at once and resets the AI words (D4, D3). The usability mask is `0x3c01` for a monster corpse at BOTH the think gate and the do (V read: `0x1ff8 + 0x1c09` for a unit type other than 0); this closes decomp9 D3 (it read 0x1c09 for monsters).
+5. **The dying scan (flee) is as decomp34 measured** (3,976 of 4,000 equal on the older d2d; the head still scans the whole level at `ai.cpp:1380`): game.exe's ring holds the last four deaths of a room, so only a 5th death in one room while the 1st is still DT can differ (S). No new work.
+6. **Active rooms and the first think stay U**: the event handler tests no room (V read, mon-wake), the gate is not found; d2d thinks every monster within 30 cells (150 subtiles) of a hero (`tick.cpp:473`), a superset (I). Recipe in section 7.
+7. **No PR candidate**: the d2d side of D1 is the inline lambda `ai/act1.cpp:50-56`, not a function a harness can call; a PR needs the rule moved to `rules/` and a harness that runs it (the `mon_shaman_corpse` method), then before > 0 and after 0. Written as the next step.
+8. **Bot**: kill-first shaman in melee only within 8 subtiles (`internal/combat/target.go:330-336`) while the game shaman re-raises its pack from anywhere on the level (B1).
+
+## 1. Questions (Q) with addresses
+
+| Q | Question | Answer | Tag |
+|---|---|---|---|
+| Q1 | What does the rally `FUN_0058f730` address? | `edx` = the sender; it reads the sender's leader link in the unit control (`unit+0x14` -> `+0x28` ctrl; `ctrl+0x28` is the game pointer, `+0x2c` / `+0x30` the leader's id and type), looks the leader up (`FUN_00552f60`), then walks the **leader's group list** (`ctrl+0x34`, 8-byte nodes {id, next}, filled by `FUN_0058f100` newest first) and for every id that resolves to a type 1 unit with a control calls `FUN_0058ec90` (allocate a 0x1c-byte command node, append at `ctrl+0x24`) and fills five words from the caller's block (+8), then sets `ctrl+0x20` (the current command) to it. **No distance, no room, no life or mode test**: the leader, the sender and the dead are in the list. | V read (`0x58f730..0x58f80d`, `0x58ec90`) |
+| Q2 | Does the rally reach a dead member, and does the raise keep it? | Scene: shaman S (leader) with Fallen F1 and F2, F2 made a corpse (mode 12, corpse bit, life 0). Rally kind 1 sent by F1 (a minion): command kind **S 1, F1 1, F2 (dead) 1**; after the real revive step and mode request F2's `ctrl+0x20` is still kind 1 and **none of the first 0x40 bytes of its AI control changed**; the leader's group list is `[3, 2, 1]` before and after; F2's leader link words unchanged. | V run (`dp49_raise.py` E1, E2) |
+| Q3 | What does the revive step do to the unit? | `FUN_005cc960` (V read `0x5cc960..0x5cca78`): life (stat 6) := stat 7; flags `|= 0xe`, then `|= 0x4020000` for a monster; `FUN_00573780` (drops the unit's pending type 2 events, `FUN_00540e60(2, 0)`; schedules a think at frame + 2 only for mode 1 or a few classes, **not for a mode 12 corpse**: `0x5737c7` returns); `FUN_00547e90` / `FUN_00545cd0` (back into the lists and the room); `FUN_00648c30`, `FUN_00649ca0`, `FUN_0064ea90` (the collision footprint). No write to the AI control or the group list. Run on the scene: mode 12 -> **8**, flags `0x0008200e` -> `0x040a200f`, life 0 -> 768 (256ths, the Fallen's max). | V read; V run (E2) |
+| Q4 | How long is the raised mode and when does the first think come? | After the mode request (`FUN_005fd7b0` = MonStats2 `ResurrectMode`: S1 for Fallen, S: decomp9 703 rows) the unit has one pending event of type 1 at **frame + 32** (`FUN_005415a0(unit, type)`, game frame 0 in the scene; types 0, 2 to 7 none): the mode end, so the raised Fallen is in S1 about 32 frames (1.3 s at 25 fps), then NU, then `FUN_005a73e0` schedules the think (`aidel` 15 frames, S mon-wake). That the type 1 event IS the S1 end is I (the event type was not decoded). decomp9's "about 24 ticks" (AnimData) was an estimate; 32 is the run. | V run (E5), I |
+| Q5 | What gates a Resurrect cast (`FUN_005fd470`)? | V read `0x5fd470..0x5fd506`: skill 0xa7 never; skill `+8 & mask[0x6ce268]` (Resurrect 181, Resurrect2 327): needs the target unit with the corpse bit (`+0xc4` bit 1) and `FUN_0064d910(room, x, y, pattern(FUN_00649180), 0x3c01) == 0`. The do `FUN_005ccb10` repeats the spot test with `0x1ff8 + 0x1c09` when the corpse's unit type is not 0 (`neg edi; sbb edi, edi; and edi, 0x1ff8` at `0x5ccbb5..0x5ccbbf`): **0x3c01 for a monster**, 0x1c09 for a player corpse. | V read |
+| Q6 | Who does a non-unique shaman raise, and from how far? | The think (`0x5f14bc..0x5f1513`): limit = `aip4` squared (`imul` at `0x5f14cf`; `aip4` 24 for all five shaman rows on Normal, 24 to 28 Nightmare, 26 to 30 Hell, D); unique flag combination (`FUN_005a0180` bit 8 set, bit 4 clear) picks the room search (callback `FUN_005f1380`, S monsterai2 Q4), else search type 9 (`FUN_005dd0b0` -> `FUN_005dd050` -> `FUN_0058f380`: the **leader's group list**, callback `FUN_005dcda0`). The callback takes a member that is type 1, mode 12, corpse bit, not used (`FUN_0063a770`), whose **leader link is the searcher itself** (`FUN_0058f0d0(member) == searcher`), with `FUN_005dc380(searcher, member) <= limit`; the last match wins (newest first). Run: leader shaman finds its own corpse (limits 0, 100, 1e6 all found at distance 0); a shaman that is a minion of a Fallen leader finds **nothing** with limit 1e6 (E3b); the corpse in another room (distance 198) is rejected at limit 100 and found at 1e6 (E3d). Grid E4 (corpse of the shaman's own minion at dx, dy in -60..60 step 4, aip4 in {10, 24, 26, 40}): **game = `near_distance(dx, dy, size) <= aip4^2` in 3,844 of 3,844; game vs `dx^2 + dy^2 <= aip4^2` differs in 3,256**; far corpses (dx 100 to 500, limit 576) all found. | V read + V run (E3, E4) |
+| Q7 | What is `FUN_005dc380`? | The AI distance family: `(min + 2 max) / 2` of `max(|dx| - size, 0)` per axis, size = `FUN_00620510(searcher)`; same as d2d's `rules::near_distance` (`monsters.cpp:495`). The type 1 callback `FUN_005f1380` (unique shamans) uses the squared distance `FUN_005b0bd0` instead (S mon_shaman_corpse). | V read; V run (4 of 4 printed distances, 3,844 grid) |
+| Q8 | Is the dying scan (Fallen flee) as d2d models it? | Read: `FUN_005f02c0` scans the near rooms' death rings. d2d head: any monster of the level in DT within `ai_distance < 15` (`ai.cpp:1380-1382`). Equal except ring overflow (24 of 4,000, S decomp34, older d2d; the head code is the same expression). Death handler `FUN_005a6ff0` writes the ring for every monster class, pets of the hero included (I; d2d's `pack` holds level monsters only: U). | S; V read |
+| Q9 | Which monsters think (active rooms), and when does a spawned monster first think? | The think timer handlers test only frozen and dead, not a room (S mon-wake). Not found in this card: the code that lets only rooms of the near lists run (dead end: the event pump near `0x5415e0..0x5417bd` takes (game, unit, type, frame) with no room argument). d2d: `Fight::near_players` = within 30 cells (150 subtiles) on both axes of a hero (`fight/tick.cpp:473-475`, used at `:567`). | S; U |
+
+## 2. d2d at the head, read (V read; file:line)
+
+- Group corpse search: `components/game/ai/act1.cpp:50-62`, non-unique shaman: `other.leader == int(self) && off_x * off_x + off_y * off_y <= input.aip[3] * input.aip[3]` over `pack` in pack order, first match. Same candidate set as game.exe (own leader link), different metric and, with it, a different reach.
+- Unique shaman: `rules::shaman_corpse_reach` (`monsters.cpp:338`), the room search, already run against `FUN_005f1380` by `tools/emu/mon_shaman_corpse.py` in the fork (S).
+- Rally: `ai.cpp:1588-1592` `other.alive() && other.leader == monster.leader` (the Fallen and the shaman, kind 1); `ai.cpp:1527-1535` the fetish shaman (`other.leader == self`, alive).
+- Dying: `ai.cpp:1380-1382`.
+- Raise: `ai.cpp:2474-2486`: `no_exp = no_drop = true`, life back, `ai_state = ai_command = 0`, `skill = -1`, `set_mode(..., "NU")`, no mode from MonStats2 `ResurrectMode`; the target needs `usable_corpse()` only at the do (no spot retest).
+- The usability gate (`ai/internal.hpp:corpse_place`): the corpse's spot open to its pattern under mask `0x3c01` plus the crowd: same mask as game.exe (Q5).
+
+## 3. Deviations (d2d vs game.exe)
+
+| id | game.exe | d2d head | tag | differential |
+|---|---|---|---|---|
+| D1 | non-unique shaman raises any own minion corpse with `near_distance <= aip4^2` (576 Normal, up to 900): the whole level in practice | Euclid `dx^2 + dy^2 <= aip4^2` = 24 subtiles | V run (game, 3,844 cases) / V read (d2d expression) | **game side built (`dp49_raise.py` E4)**. d2d side: move the lambda to `rules::shaman_group_reach(off_x, off_y, size, aip4)`, then a harness like `mon_shaman_corpse_harness.cpp` that runs it on the E4 grid (`--old` = today's expression copied in); oracle = the E4 lines; before = 3,256 differ, after 0 |
+| D2 | rally to every id of the leader's group list, dead and alive, sender included | `alive()` only (`ai.cpp:1590`) | V read + V run (game) / V read | game side E1; d2d side: a `test_monster_ai` scene with a dead member, read `ai_command` |
+| D3 | a raise leaves the AI control (command, state words) and the group links alone | `ai_state = ai_command = 0` on the raise (`ai.cpp:2484`) | V run (game, 0 of the first 0x40 control bytes change) / V read | game side E2; d2d side as D2 |
+| D4 | raised Fallen / Mummy in S1 (8), skeleton families SQ (14), others NU, from MonStats2 `ResurrectMode`; first think after the mode end plus `aidel`; about 32 frames of S1 for a Fallen | NU at once | V run (game, 703 rows decomp9, event E5) / V read | decomp9 D1; d2d side: a `test_game` scene, a shaman, a corpse in DD, step, read the corpse's `mode`; oracle the `M` lines of `d9_revive.py` |
+| D5 | the death ring keeps 4 per room (S decomp34): five deaths in one room hide the oldest from the dying scan | whole level | V run (older d2d) | decomp34 `dc34_flee.py` / `dc34_cmp.py` (rare) |
+| D6 | the do retests the corpse's spot (mask 0x3c01) when the cast ends | no retest | V read / V read | `FUN_005ccb10` on a scene with a unit placed on the corpse after the think (collision scene as `sk_tele_spot`); U |
+| D7 | event-driven thinks only for the active rooms; first think after spawn U | every monster within 150 subtiles thinks; first think on the first frame | U / V read | section 7 |
+
+Not a deviation: the usability mask (Q5), the candidate set of the group search (own leader link), the rally group (leader's group; d2d: same `leader`), who is a leader (D: the shaman leads its pack, Fallen lead theirs).
+
+Effect on Act 1 kill time and hero danger (I, no run measures it): D1 makes d2d EASIER and kills of a shaman-led pack longer in game.exe: a Sorceress who blizzards a pack at range leaves corpses far from the shaman, and in game.exe the shaman (7.7 percent of kills) walks to each and raises it (S1 32 frames, then the Fallen charges if a rally was pending, D3); in d2d the shaman only raises corpses within 24 subtiles of it. D2 and D3 push the same way (game.exe's raised Fallen rejoin at once). D4 pushes the other way (d2d's raised Fallen act about 32 frames earlier). Net direction: d2d is EASIER for the hero in clears with a living shaman; the size is U until D1 is run against d2d (the number of raises per pack is the quantity to measure, not a kill rate).
+
+## 4. Bot findings (described, NOT changed)
+
+- B1 `internal/combat/target.go:76, 219` (`killFirstNames` contains `shaman`) and `target.go:330-336` (`meleeKillFastReach = 8`): a melee class drops the kill-first bonus of a shaman farther than 8 subtiles. In game.exe the shaman re-raises its pack's corpses from anywhere (D1), so leaving a living shaman at 9 or more subtiles means corpses it raises behind the hero. The comment at `target.go:330` (a walk to a shaman behind its pack loops, live d2play-20261108) is a real cost the other way; this trace only says the reach of the shaman is not 24. Ranged classes keep the bonus (the Sorceress build is unaffected).
+- B2 `internal/combat/threat.go:184-189` (`standerAIs`, "fallen waits until the player is inside its aware distance"): true for a fresh pack (S mon-wake), not for a raised Fallen that carries a rally (D3, I); do not read "a Fallen that does not approach" as final once a shaman has raised.
+- B3 `internal/d2/units.go:80` `Alive()` (decomp9 B1): a raised Fallen is in mode 8 with life > 0, alive; fine.
+
+## 5. PR candidate
+
+No PR candidate. D1 is proven on the game side (V run, 3,844 cases) and the d2d side is a V read of an inline expression (`ai/act1.cpp:50-56`) that no existing harness calls (AGENTS: a PR needs mismatches before > 0 and 0 after with d2d's code running). Next step, for a later card with the fork: extract the rule into `rules/`, add `tools/emu/` oracle lines from E4 and a harness; expected before 3,256 of 3,844 differ, after 0. Not built here.
+
+## 6. Matrix-cell updates (proposed text; `fidelity-matrix.md` is not edited here)
+
+- MA24 (pack integration): "UPDATE 2026-12-09 (decomp49, decomp49-fallen-pack-raise-trace.md): the rally goes to the leader's whole group, dead members included (V read + V run); a non-unique Fallen Shaman raises only corpses whose leader link is itself, from any distance (`FUN_005dc380 <= aip4^2`, linear metric; V run 3,844 of 3,844); d2d uses a 24 subtile Euclid radius (DEVIATES, D1; d2d side V read). Dying scan: decomp34 (ring of 4 per room)."
+- MA23 (corpse and line gates): "UPDATE 2026-12-09 (decomp49): FUN_005fd470 and the do FUN_005ccb10 both test the corpse's spot with mask 0x3c01 for a monster (0x1c09 only for a player corpse): d2d's mask is right; decomp9 D3 closes. The do retests at the end of the cast (D6, U)."
+- MA08 (Fallen, shaman rally): "UPDATE 2026-12-09 (decomp49): a raise keeps the AI control and the pending command (V run); the raised mode is S1 for about 32 frames (event E5, I); d2d resets the AI words and raises into NU (D3, D4)."
+
+## 7. Drill recipe for the fork verbs (docs/forkdbg.md, docs/d2d-fork.md, docs/forkcheats.md; written, not run)
+
+1. D1: `debug spawn fallenshaman1 1 near`, `debug spawn fallen1 3 near` (a shaman-led pack in d2d: confirm the shaman is the leader in `dump monsters`), kill one Fallen with `debug kill` from a far spot (the hero 40 or more subtiles from the corpse, the shaman near the hero), `step 1` until the corpse's mode changes; game.exe (this trace): the shaman walks to the corpse and raises it from any distance; d2d (expected from the read): no raise while the corpse is more than 24 subtiles from the shaman.
+2. D2 and D3: `debug kill` a Fallen, let the others' rally fire (a living target within 15), wait for the raise, print the raised Fallen's `ai_command` (a verb that dumps it is U; else read the first think's act): game.exe (V run): command 1 pending, the Fallen charges after S1; d2d: rest.
+3. D4: print the raised unit's `mode` per tick for 60 ticks: game.exe 12 -> 8 for about 32 ticks -> 1; d2d 12 -> 1.
+4. Q9: spawn a Fallen pack 100 subtiles from the hero (outside the near list but inside 150), `step` 100 and see whether the pack's units move: d2d moves them; game.exe (U) should not.
+
+## 8. Limits and dead ends
+
+- The group links of the scene are written by hand (+0x28, +0x2c, +0x30 of the unit control), the list by the real `FUN_0058f100`. A real spawn leaves +0x28 as 0 and +0x2c as -1 until the pack builder links the member (V run, printed `link:` lines); how the real builder sets them (`FUN_005b2a00` family) was not decoded (U). The rule of the scene (callback compares leader == searcher) is read from `0x5dcda0..0x5dcdff` and `0x5dd020`, not from the builder.
+- The scene has no collision and no real think: the raise do `FUN_005ccb10` itself (with its spot test) was not run; only the revive step and the mode request (decomp9's recipe, repeated). D6 is V read only.
+- The event type 1 at +32 frames is read as the mode end, not decoded (I). Whether `FUN_005a7c20` for mode 8 starts the S1 animation at the Fallen's own rate (the "rate" of a monster skill mode) is the same open point as decomp9 Q5.
+- Experience and drop of a raised unit (flags `0x4020000`, d2d `no_exp`/`no_drop`): still U (decomp9 Q6, dead end of the flag scan).
+- Active rooms (Q9): searched the event pump, found no room argument; the gate is elsewhere (unit list per room, `FUN_0061afa0` family is the death ring, not the gate). Dead end for this card.
+- `tools/emu/dp49_raise.py` answers outside the claim come from the emulator (the engine boot of `mm_launch.G`, difficulty 0, Blood Moor); aip4 is a parameter of E4, not read from a real think.
+
+## 9. Reproduce
+
+```sh
+tools/emu/run-on-worker.sh --ttl 1000 dp49_raise.py 0 > docs/research/data/decomp49-raise-run.txt   # D2D_JOB=<name>; the worker host (here the same machine)
+tools/emu/dp49_dis.sh 0x58f730:70 0x5dcda0:40 0x5dc380:50 0x5fd470:90 0x5ccb10:130   # disassembly
+```
+
+Tables: `bash tools/emu/mpq-table.sh monstats` (aip4 columns, minion1, MinGrp, PartyMin).
+
+## 10. Report items for the coordinator
+
+- No glossary term missing.
+- Cards: this trace consumes `act1-monster-fidelity-2026-12-04.md` ranks 4 and 5; ranks 6 and 7 (path, monster hit recovery) are not touched here.
