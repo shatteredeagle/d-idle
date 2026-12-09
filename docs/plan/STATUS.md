@@ -189,6 +189,7 @@
 | clfix | proposed | - | `packaging/release.sh` | - |
 | act2val | proposed | - | `docs/research/act2-validation-plan-2026-12-09.md` | - |
 | decomp46 | proposed | - | `docs/research/decomp46-countess-bloodraven-trace.md` | - |
+| act2offline | proposed | - | `docs/probes/act2-offline-2026-12-09.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -276,6 +277,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4507f6476 12-09 00:36 `Merge agent/act2offline: Merge branch 'main' into act2offline` (act2offline)
+- 1ea58a73b 12-09 00:33 `Merge branch 'main' into act2offline` (-)
 - 61a324081 12-09 00:29 `Merge agent/act2val: act2val: card result` (act2val)
 - 8dff0c368 12-09 00:28 `Merge agent/decomp46: decomp46: leakcheck wording` (decomp46)
 - 0f95641b5 12-08 21:44 `Merge agent/rel016: Merge branch 'main' into rel016` (rel016)
@@ -284,6 +287,4 @@
 - 844d25db7 12-08 21:24 `Merge branch 'main' into decisions1208` (-)
 - 59fbde75d 12-08 21:24 `Merge agent/ladderrows: Merge branch 'main' into ladderrows` (ladderrows)
 - a5651c638 12-08 21:22 `Merge branch 'main' into ladderrows` (-)
-- 9c9b746f6 12-08 21:11 `Merge agent/didle-app-on: Merge branch 'main' into didleon` (didle-app-on)
-- c6c58908d 12-08 21:09 `Merge branch 'main' into didleon` (-)
 <!-- statusgen:end -->
