@@ -1,10 +1,11 @@
 ---
 id: TASK-25771
 title: 'vaulttab: per-tab Identify all and Sell all, manual Tidy, earned auto Tidy'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T00:07:00Z'
+updated_date: '2026-12-10T01:21:00Z'
 labels:
   - watch
   - feature
