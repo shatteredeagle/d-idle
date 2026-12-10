@@ -20,9 +20,10 @@ owns:
   - "cmd/d2bot/glancewire_reset.go"
   - "cmd/d2bot/resetwire_test.go"
   - "tools/macsoak.sh"
+  - "tools/macsoak_test.sh"
   - "backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md"
 exclusive: []
-result: "While parked by the play-time cap (ADR 0036) the stuck row is suppressed; macsoak's leftover check skips the by-design Linux tray helper; unit tests only, not verified live."
+result: "While parked by the play-time cap (ADR 0036) the stuck row is suppressed; macsoak skips the by-design Linux tray in the clean-stop check and, for TRIP_SHIPPED runs, a parked hero passes no-stall and the h1..h8 checkpoints; unit and fixture tests only, not verified live."
 contracts: []
 ---
 
