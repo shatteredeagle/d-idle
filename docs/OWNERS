@@ -130,6 +130,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 CHANGELOG.md  live-agent  notes017
+CHANGELOG.md  live-agent  notes017c
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -368,6 +369,7 @@ docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  resistown
 docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
 docs/releases/0.1.7-draft.md  live-agent  notes017
+docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
@@ -379,6 +381,8 @@ docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
+docs/research/decomp58b-duriel-hf-differential-2026-12-10.md  credit-runner  decomp58b
+docs/research/decomp58c-duriel-hf-verify-2026-12-10.md  credit-runner  decomp58c
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -406,6 +410,7 @@ docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/cure_test.go  credit-runner  townbuycure
@@ -707,12 +712,17 @@ tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/emu/d57_*  credit-runner  decomp57
 tools/emu/d58_*  credit-runner  decomp58
+tools/emu/d58b_*  credit-runner  decomp58b
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
+tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
+tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
+tools/macsoak-gate-evidence.sh  pro-runner  g3prep
+tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  parkstuck
 tools/macsoak.sh  credit-runner  soakh4
