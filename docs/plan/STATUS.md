@@ -302,6 +302,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2d10324ef 12-10 16:58 `Merge agent/whopcheck: Merge branch 'main' into whopcheck` (whopcheck)
+- 7fd350309 12-10 16:57 `Merge branch 'main' into whopcheck` (-)
 - 84a6b9b99 12-10 16:55 `Merge agent/night018: Merge branch 'main' into night018` (night018)
 - 0f35d3bfa 12-10 16:54 `Merge branch 'main' into night018` (-)
 - 13a029e97 12-10 16:49 `Merge agent/decomp75: Merge branch 'main' into decomp75` (decomp75)
@@ -310,6 +312,4 @@
 - 044b1196d 12-10 16:35 `Merge branch 'main' into decbatch3` (-)
 - e306b26d9 12-10 16:34 `Merge agent/decomp74: Merge branch 'main' into decomp74` (decomp74)
 - 61afe3625 12-10 16:33 `Merge branch 'main' into decomp74` (-)
-- 885efa239 12-10 16:33 `Merge agent/g1cards: Merge branch 'main' into g1cards` (g1cards)
-- ff7612891 12-10 16:30 `Merge branch 'main' into g1cards` (-)
 <!-- statusgen:end -->
