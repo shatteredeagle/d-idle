@@ -179,3 +179,42 @@ func TestActiveFileRejectsBadNames(t *testing.T) {
 		t.Error("bad file content accepted")
 	}
 }
+
+// A swap that fails (a parked file whose live path is taken) leaves the old hero in charge: active-char and
+// the live files are untouched, and the next start heals an active-char that a crash left pointing at the other hero.
+func TestFailedSwitchKeepsTheOldHeroAndHealsActiveChar(t *testing.T) {
+	w, dir := switchRig(t)
+	os.WriteFile(filepath.Join(dir, "goals.json"), []byte("holy"), 0o600)
+	_ = charsel.WriteActive(dir, "Holy")
+	_ = charsel.WriteOwner(dir, "Holy")
+	os.MkdirAll(filepath.Join(dir, "characters", "Zapp"), 0o755)
+	os.WriteFile(filepath.Join(dir, "characters", "Zapp", "goals.json"), []byte("zapp"), 0o600)
+	// a live path that unpark refuses to overwrite: the swap fails after parking Holy and must put it back
+	os.WriteFile(filepath.Join(dir, "characters", "Zapp", "shared.txt"), []byte("z"), 0o600)
+	os.WriteFile(filepath.Join(dir, "shared.txt"), []byte("live"), 0o600)
+	writeIntentFor(t, dir, charsel.Intent{From: "Holy", To: "Zapp", ClassIndex: -1})
+	if w.apply() {
+		t.Fatal("a failing swap was accepted")
+	}
+	if got := charsel.ReadActive(dir); got != "Holy" {
+		t.Errorf("active-char %q after a failed switch", got)
+	}
+	if b, _ := os.ReadFile(filepath.Join(dir, "goals.json")); string(b) != "holy" {
+		t.Errorf("live goals %q", b)
+	}
+	if a := w.args(1, 0); slices.Contains(a, "Zapp") {
+		t.Errorf("the restart names the other hero: %v", a)
+	}
+	// a switch that died between "files moved" and "active-char written"
+	_ = charsel.WriteActive(dir, "Zapp")
+	if charsel.Heal(dir) != "Holy" || charsel.ReadActive(dir) != "Holy" {
+		t.Error("not healed")
+	}
+}
+
+// exitSwitch must not collide with exitStartup, or a switch is counted as d2d failing to start.
+func TestExitSwitchIsNotExitStartup(t *testing.T) {
+	if exitSwitch == exitStartup || exitSwitch == exitFatal || exitSwitch == exitStorm || exitSwitch == exitStalled {
+		t.Fatalf("exitSwitch %d collides", exitSwitch)
+	}
+}

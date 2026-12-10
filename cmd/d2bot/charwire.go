@@ -24,7 +24,9 @@ import (
 
 // exitSwitch is the exit code of a deliberate character switch: the supervisor restarts at once with the intent's
 // character and does not count it as a crash.
-const exitSwitch = 6
+//
+// Not 6: that is exitStartup (d2d died before it answered); a shared code made a switch count as a startup failure.
+const exitSwitch = 7
 
 // switchDelay lets the HTTP reply leave before the process exits (as hardResetDelay).
 const switchDelay = 750 * time.Millisecond
@@ -44,6 +46,7 @@ func charactersDesk(ip paths.Instance, active func() string, saveDir func() stri
 		Measured:   os.Getenv("D2BOT_RUN") != "",
 		Supervised: os.Getenv(superviseMarker) != "" && !underFleet(),
 		Leave:      leave,
+		Preflight:  func(from, to string) error { return charsel.CheckSwap(ip.Dir(), from, to) },
 		Exit:       os.Exit,
 		ExitCode:   exitSwitch,
 		ExitDelay:  switchDelay,
@@ -167,20 +170,18 @@ func (w *switcher) apply() bool {
 	}
 	defer charsel.ClearIntent(dir)
 	_, noGoals := os.Stat(filepath.Join(dir, "characters", in.To, "goals.json"))
-	// the active-char file goes first and is put back when the swap fails, so a container restart never loads a hero
-	// whose state was not swapped in
-	prev := charsel.ReadActive(dir)
-	if err := charsel.WriteActive(dir, in.To); err != nil {
-		w.log.Error("supervise: cannot record the active character, staying on the old one", "to", in.To, "err", err)
+	// Transactional order: the per-character files move first, the active-char file is written LAST. A failure at any
+	// step puts the files back and leaves active-char on the old hero, so a half switch never names a hero whose state
+	// is not live (a container restart reads active-char, entrypoint.sh).
+	if err := charsel.SwapState(dir, in.From, in.To); err != nil {
+		w.log.Error("supervise: character switch failed, staying on the old character", "from", in.From, "to", in.To, "err", err)
 		return false
 	}
-	if err := charsel.SwapState(dir, in.From, in.To); err != nil {
-		if prev != "" {
-			_ = charsel.WriteActive(dir, prev)
-		} else {
-			_ = os.Remove(filepath.Join(dir, charsel.ActiveFile))
-		}
-		w.log.Error("supervise: character switch failed, staying on the old character", "from", in.From, "to", in.To, "err", err)
+	_ = charsel.WriteOwner(dir, in.To) // before active-char: a crash between the two is healed from the owner (charsel.Heal)
+	if err := charsel.WriteActive(dir, in.To); err != nil {
+		_ = charsel.SwapState(dir, in.To, in.From)
+		_ = charsel.WriteOwner(dir, in.From)
+		w.log.Error("supervise: cannot record the active character, staying on the old one", "to", in.To, "err", err)
 		return false
 	}
 	w.cur = setArg(setArg(w.cur, "--char", in.To), "--d2d-class", strconv.Itoa(in.ClassIndex))

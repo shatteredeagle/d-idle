@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 // Per-character bot state (docs/charselect.md section "State"): the bot keeps it per INSTANCE, not per character, so a
@@ -74,6 +75,40 @@ func SwapState(inst, from, to string) error {
 	return nil
 }
 
+// OwnerFile names the file that says whose per-character files are live in the instance dir. SwapState-callers write it
+// (WriteOwner) once a swap went through; Heal compares it with ActiveFile.
+const OwnerFile = "state-owner"
+
+// WriteOwner records name as the owner of the live per-character files.
+func WriteOwner(inst, name string) error {
+	if err := ValidName(name); err != nil {
+		return err
+	}
+	tmp := filepath.Join(inst, OwnerFile+".tmp")
+	if err := os.WriteFile(tmp, []byte(name+"\n"), 0o600); err != nil {
+		return err
+	}
+	return os.Rename(tmp, filepath.Join(inst, OwnerFile))
+}
+
+// Heal repairs a switch that died half way: when the live files belong to one hero and ActiveFile names another, the
+// files are the truth (they are what the game and the goals continue from), so ActiveFile is set back. It reports the
+// repaired name, or "" when nothing was wrong.
+func Heal(inst string) string {
+	b, err := os.ReadFile(filepath.Join(inst, OwnerFile))
+	if err != nil {
+		return ""
+	}
+	owner := strings.TrimSpace(string(b))
+	if ValidName(owner) != nil || ReadActive(inst) == owner || ReadActive(inst) == "" {
+		return ""
+	}
+	if WriteActive(inst, owner) != nil {
+		return ""
+	}
+	return owner
+}
+
 // move renames every owned path of inst into dst (keeping relative paths) ; on a failure it moves back what it moved.
 func move(inst, dst string) (err error) {
 	paths, err := owned(inst)
@@ -95,12 +130,66 @@ func move(inst, dst string) (err error) {
 			return err
 		}
 		if _, e := os.Stat(to); e == nil {
-			return fmt.Errorf("%s is already parked", rel)
+			// A parked copy is left over from an earlier or half-done switch. Never refuse (the game is already gone
+			// by now) and never delete: the newer of the two stays parked, the other is kept in characters-stale.
+			if err = keepNewer(inst, dst, p, to, rel); err != nil {
+				return err
+			}
+			moved = append(moved, rel)
+			continue
 		}
 		if err = os.Rename(p, to); err != nil {
 			return err
 		}
 		moved = append(moved, rel)
+	}
+	return nil
+}
+
+// StaleDir holds the older copy of a file that was parked twice (kept, never deleted). Outside characters/ so that
+// unpark does not bring it back.
+const StaleDir = "characters-stale"
+
+// keepNewer resolves "live" against an existing parked copy: the newer by mtime ends up at parked, the other goes to
+// StaleDir/<character>/<rel>.stale-<timestamp>.
+func keepNewer(inst, dst, live, parked, rel string) error {
+	li, err := os.Stat(live)
+	if err != nil {
+		return err
+	}
+	pi, err := os.Stat(parked)
+	if err != nil {
+		return err
+	}
+	aside := filepath.Join(inst, StaleDir, filepath.Base(dst), rel+".stale-"+time.Now().UTC().Format("20060102T150405.000000000Z"))
+	if err := os.MkdirAll(filepath.Dir(aside), 0o700); err != nil {
+		return err
+	}
+	if li.ModTime().After(pi.ModTime()) {
+		if err := os.Rename(parked, aside); err != nil {
+			return err
+		}
+		return os.Rename(live, parked)
+	}
+	return os.Rename(live, aside)
+}
+
+// CheckSwap is the preflight of a switch, run BEFORE the game is left: it fails when the swap could not even start
+// (a bad name, an unwritable state folder), so the hero keeps playing and the page shows the error.
+func CheckSwap(inst, from, to string) error {
+	if from == "" {
+		from = UnnamedState
+	}
+	if err := ValidFileName(to); err != nil {
+		return err
+	}
+	if err := ValidFileName(from); err != nil {
+		return err
+	}
+	for _, d := range []string{filepath.Join(inst, "characters", from), filepath.Join(inst, StaleDir)} {
+		if err := os.MkdirAll(d, 0o700); err != nil {
+			return fmt.Errorf("charsel: state folder: %w", err)
+		}
 	}
 	return nil
 }
