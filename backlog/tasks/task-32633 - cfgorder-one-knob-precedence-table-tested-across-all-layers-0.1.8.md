@@ -50,5 +50,5 @@ Why: the tuner replaced the app preset twice; tunefix fixed and tested that, but
 - [x] #2 for --app, --lab and every scenario row the knob table effcfg prints equals the tuning the bot builds; profile and mode overlay are modelled or reported as a warning the test asserts
 - [x] #3 docs/knobs.md section 1, docs/process/effective-config.md Limits and the comment at cmd/d2bot/ladder.go:646 state the tested order; a marker block makes the test fail when doc and table drift
 - [x] #4 the automation-versus-dashboard order (an earned automation's knob overwrites a saved dashboard edit, a config-file key beats it) is tested as it is today and the owner question is in the result; no order changes without the owner's line
-- [ ] #5 zero behaviour change: no non-test Go statement changes (comment only in ladder.go); the config hash of --app, --lab and all scenario rows is equal before and after (list in the result)
+- [x] #5 (revised 2026-12-10, owner decision) the only intended behaviour change is dashboard beats earned automation; the config hash of --app, --lab and all 455 scenario rows is equal before and after the effcfg order fix (app bfaf8094fdc6)
 <!-- AC:END -->
