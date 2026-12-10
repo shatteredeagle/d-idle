@@ -50,4 +50,20 @@ with tempfile.TemporaryDirectory() as d:
     out = run(d, led, "--write", w)                                   # a VOID run is not a miss, but only 9 valid
     assert out.rstrip().endswith("GATE G1: PARTIAL") and "INCOMPLETE" in out
     assert "GATE G1: PARTIAL" in open(w).read()
+with tempfile.TemporaryDirectory() as d:                              # the runner wraps the row in {"results": [row]}
+    led = [mk(d, "Paladin", i, True) for i in range(10)] + [mk(d, "Sorceress", i, True) for i in range(10)]
+    for f in [os.path.join(a, "results.json") for a, _, fs in os.walk(d) if "results.json" in fs]:
+        json.dump({"version": "x", "results": [json.load(open(f))]}, open(f, "w"))
+    assert "Paladin: kills 10 of 10" in run(d, led)
+with tempfile.TemporaryDirectory() as d:                              # --write: MET line only on 8+ Earned kills of 10 per class
+    led = [mk(d, "Paladin", i, True) for i in range(10)] + [mk(d, "Sorceress", i, i < 8) for i in range(10)]
+    w = os.path.join(d, "met.md")
+    run(d, led, "--write", w)
+    assert "GATE G1: MET" in open(w).read()
+    for x in led:
+        if x["class"] == "Paladin":
+            x["run_label"] = "Unverified"                              # killed but not Earned: no kill counts
+    w2 = os.path.join(d, "no.md")
+    out = run(d, led, "--write", w2)
+    assert "Paladin: kills 0 of 10" in out and "GATE G1: MET" not in open(w2).read()
 print("ok")
