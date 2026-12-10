@@ -264,6 +264,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 25bfdb1d0 12-10 11:54 `Merge agent/storagesurvey4: Merge branch 'main' into storagesurvey4` (storagesurvey4)
+- 3793a3ab1 12-10 11:52 `Merge branch 'main' into storagesurvey4` (-)
 - 1752b123f 12-10 11:52 `Merge agent/decisions1210b: decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm` (decisions1210b)
 - 0c5a08eec 12-10 11:33 `Merge agent/storagesurvey3: Merge branch 'main' into storagesurvey3` (storagesurvey3)
 - 68f66424f 12-10 11:32 `Merge agent/act2m4: act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback` (act2m4)
@@ -272,6 +274,4 @@
 - 65d73aee5 12-10 11:09 `Merge branch 'main' into g2rejudge` (-)
 - 2cb4cc629 12-10 11:09 `Merge agent/refuted58: Merge branch 'main' into refuted58` (refuted58)
 - 1df4e2d52 12-10 11:07 `Merge branch 'main' into refuted58` (-)
-- 4abc11090 12-10 11:04 `Merge agent/decomp59: Merge branch 'main' into decomp59` (decomp59)
-- c99cbbe37 12-10 11:04 `Merge agent/nightv2: Merge branch 'main' into nightv2` (nightv2)
 <!-- statusgen:end -->
