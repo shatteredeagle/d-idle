@@ -1,10 +1,11 @@
 ---
 id: TASK-25773
 title: 'vaultwords: Vault refusals say cause and fix in plain words'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T00:13:00Z'
+updated_date: '2026-12-10T00:57:00Z'
 labels:
   - watch
   - feature

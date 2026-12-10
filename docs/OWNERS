@@ -197,9 +197,7 @@ cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgo
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planswitchon
-cmd/d2bot/vaultact_test.go  credit-runner  vaultwords
 cmd/d2bot/vaultkeep.go  credit-runner  vaultorders
-cmd/d2bot/vaultkeep.go  credit-runner  vaultwords
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -955,7 +953,6 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town.go  credit-runner  packbuffer
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/vaultkeep  credit-runner  vaultorders
-internal/vaultkeep  credit-runner  vaultwords
 internal/watch/assetbudget_test.go  credit-runner  vaultorders
 internal/watch/automationapi.go  credit-runner  hcdouble
 internal/watch/automationapi_test.go  credit-runner  hcdouble
@@ -979,7 +976,6 @@ internal/watch/settingsjs_test.go  credit-runner  hcdouble
 internal/watch/tallystrip.go  credit-runner  marks
 internal/watch/tallystrip_test.go  credit-runner  marks
 internal/watch/testdata  credit-runner  vaultorders
-internal/watch/testdata  credit-runner  vaultwords
 internal/watch/testdata/compat/panels-v1/tally.json  credit-runner  marks
 internal/watch/testdata/currency-paladin.json  credit-runner  marks
 internal/watch/testdata/currency-sorceress.json  credit-runner  marks
@@ -994,8 +990,6 @@ internal/watch/testdata/zonemap/zonemap_dom.txt  credit-runner  marks
 internal/watch/update.go  credit-runner  updui
 internal/watch/update_test.go  credit-runner  updui
 internal/watch/vaultapi.go  credit-runner  vaultorders
-internal/watch/vaultapi_gold.go  credit-runner  vaultwords
-internal/watch/vaultcache.go  credit-runner  vaultwords
 internal/watch/vaultorders.go  credit-runner  vaultorders
 internal/watch/vaultorders_ui_test.go  credit-runner  vaultorders
 internal/watch/web/automation.json  credit-runner  hcdouble
@@ -1013,12 +1007,9 @@ internal/watch/web/settings.js  credit-runner  hcdouble
 internal/watch/web/settings.js  credit-runner  updui
 internal/watch/web/update.js  credit-runner  updwire
 internal/watch/web/vault-logic.js  credit-runner  vaultorders
-internal/watch/web/vault-logic.js  credit-runner  vaultwords
 internal/watch/web/vault.css  credit-runner  vaultorders
 internal/watch/web/vault.js  credit-runner  vaultorders
-internal/watch/web/vault.js  credit-runner  vaultwords
 internal/watch/web/vault.json  credit-runner  vaultorders
-internal/watch/web/vault.json  credit-runner  vaultwords
 packaging/release.sh  credit-runner  clfix
 release/features.json  credit-runner  effcfg
 release/features.json  credit-runner  hcdouble
