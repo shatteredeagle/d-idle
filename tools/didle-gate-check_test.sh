@@ -29,6 +29,7 @@ bash "$s" nonsense >out 2>err; [ $? = 2 ] || { echo "FAIL: bad tag accepted"; fa
 # the real data parses and the workflow runs both checks
 cd "$root"
 jq -e '.config_hash and (.gates | length == 8)' release/gates.json >/dev/null || { echo "FAIL: release/gates.json shape"; fail=1; }
+jq -e '.gates[] | select(.id=="G4") | (.files[0] | test("windows-smoke")) and (.files | length == 1)' release/gates.json >/dev/null || { echo "FAIL: G4 must need the Windows smoke only"; fail=1; }
 grep -q 'effcfg --app --check' .github/workflows/didle-release.yml || { echo "FAIL: workflow lacks effcfg check"; fail=1; }
 grep -q 'didle-gate-check.sh' .github/workflows/didle-release.yml || { echo "FAIL: workflow lacks gate check"; fail=1; }
 [ $fail = 0 ] && echo "didle-gate-check_test: ok"; exit $fail
