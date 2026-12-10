@@ -7,9 +7,14 @@
 //	B2 a skill's first point is spent at or above its required character level (capabilities.json reqLevel; V Sorceress, S others).
 //	B3 both prerequisite skills hold a point before the dependent skill's first point (reqSkills, same sources as B2).
 //	B4 the skill exists, belongs to the build's class, and never exceeds level 20 (S: skills.txt maxlvl, not read here).
-//	B5 stat points spent by clvl L never exceed 5 per level from clvl 2 plus the stat quest rewards (V: 5 per level).
+//	B5 stat points spent by clvl L never exceed 5 per level from clvl 2 plus the stat quest rewards, one Lam Esen per
+//	   difficulty credited only from clvl 20, 40, 60 (V: 5 per level; U: the quest levels).
 //	B6 every class of the class traits table has a default build in the catalogue.
 //	B7 every reference (catalogue tables, hotkey and main attack skills, respec target) resolves.
+//	B8 per-skill cap: a point is bought only while clvl >= reqlevel + points already held, so the nth point needs
+//	   clvl >= reqlevel+n-1 (V run: game.exe 1.14d FUN_0054bd90, docs/research/decomp71-skill-cap-2026-12-10.md).
+//	B9 every hotkey and main-attack class skill gets at least one point in the table.
+//	B10 a hotkey or main attack is not in use (from_clvl) before its skill's first point.
 //
 // Stat minimums for equipped kit are not checked: plan rows carry no kit (U, no warning can be derived).
 package buildlint
@@ -31,7 +36,15 @@ const (
 	RuleStats    = "B5"
 	RuleDefault  = "B6"
 	RuleRefs     = "B7"
+	RuleCap      = "B8"
+	RuleUnbought = "B9"
+	RuleEarly    = "B10"
 )
+
+// lamEsenFrom is the character level from which each further Lam Esen's Tome is credited to the B5 stat allowance, one
+// per difficulty (U: Act 3 of Normal, Nightmare and Hell; the levels are a conservative reading of the usual clvl at
+// that point, not a measured value). Before this a table cannot hold the quest's 5 points.
+var lamEsenFrom = [...]int{20, 40, 60}
 
 const maxSkillLevel = 20
 
@@ -43,6 +56,7 @@ type Violation struct {
 	Rule   string
 	Key    string
 	Detail string
+	Late   int // B8: levels the point is bought too early (needs clvl minus the row's clvl)
 }
 
 // Skill is the slice of the capability table the lint needs.
@@ -70,6 +84,13 @@ type Row struct {
 	Skills             []Spend
 }
 
+// Use is a hotkey or main-attack reference: the skill and the clvl it is first used at.
+type Use struct {
+	Skill string
+	From  int
+	Kind  string // "hotkey" or "main attack"
+}
+
 // Spend is points put into one skill at a level; Quest is the quest tag, empty for level points.
 type Spend struct {
 	Skill  string
@@ -82,6 +103,7 @@ type Build struct {
 	Name, Class string
 	Rows        []Row
 	Refs        []string // skill names referenced by hotkeys and main_attack
+	Uses        []Use    // the same references with the level they take effect
 	RespecTo    string
 }
 
@@ -125,9 +147,15 @@ func ParseBuild(raw []byte) (Build, error) {
 			Ene    int `json:"energy"`
 			Skills []Spend
 		} `json:"rows"`
-		Hotkeys []struct{ Skill string } `json:"hotkeys"`
-		Main    []struct{ Skill string } `json:"main_attack"`
-		Respec  *struct{ To string }     `json:"respec"`
+		Hotkeys []struct {
+			Skill string
+			From  int `json:"from_clvl"`
+		} `json:"hotkeys"`
+		Main []struct {
+			Skill string
+			From  int `json:"from_clvl"`
+		} `json:"main_attack"`
+		Respec *struct{ To string } `json:"respec"`
 	}
 	// Spend has no tags: decode its fields by their json names.
 	type spend struct {
@@ -156,9 +184,11 @@ func ParseBuild(raw []byte) (Build, error) {
 	}
 	for _, h := range d.Hotkeys {
 		b.Refs = append(b.Refs, h.Skill)
+		b.Uses = append(b.Uses, Use{h.Skill, h.From, "hotkey"})
 	}
 	for _, h := range d.Main {
 		b.Refs = append(b.Refs, h.Skill)
+		b.Uses = append(b.Uses, Use{h.Skill, h.From, "main attack"})
 	}
 	if d.Respec != nil {
 		b.RespecTo = d.Respec.To
@@ -197,11 +227,12 @@ func LintBuild(t Tables, b Build) []Violation {
 		diffs = 3
 	}
 	held := map[string]int{}
+	first := map[string]int{} // clvl of a skill's first point
 	levelPts, statPts := 0, 0
 	questPts := map[string]int{}
 	rows := append([]Row(nil), b.Rows...)
 	sort.SliceStable(rows, func(i, j int) bool { return rows[i].Clvl < rows[j].Clvl })
-	statQuest := 0
+	statQuest := 0 // stat points of one difficulty's quests
 	for _, q := range t.Quests {
 		statQuest += q.StatPoints
 	}
@@ -228,6 +259,18 @@ func LintBuild(t Tables, b Build) []Violation {
 					}
 				}
 			}
+			if ok && (held[s.Skill] > 0 || s.Points > 1) {
+				if need := sk.ReqLevel + held[s.Skill] + s.Points - 1; r.Clvl < need {
+					n := len(out)
+					add(r.Clvl, RuleCap, s.Skill, "%s holds %d at clvl %d, the cap is %d (needs clvl %d)", s.Skill, held[s.Skill]+s.Points, r.Clvl, r.Clvl-sk.ReqLevel+1, need)
+					if len(out) > n {
+						out[n].Late = need - r.Clvl
+					}
+				}
+			}
+			if held[s.Skill] == 0 {
+				first[s.Skill] = r.Clvl
+			}
 			held[s.Skill] += s.Points
 			if held[s.Skill] > maxSkillLevel {
 				add(r.Clvl, RuleSkill, s.Skill+"/max", "%s reaches level %d, the maximum is %d", s.Skill, held[s.Skill], maxSkillLevel)
@@ -253,8 +296,14 @@ func LintBuild(t Tables, b Build) []Violation {
 			}
 			statPts += v
 		}
-		if limit := 5*(r.Clvl-1) + statQuest*diffs; statPts > limit {
-			add(r.Clvl, RuleStats, "stat-points", "%d stat points spent by clvl %d, only %d exist (5 per level plus quests)", statPts, r.Clvl, limit)
+		credited := 0
+		for d := 0; d < diffs && d < len(lamEsenFrom); d++ {
+			if r.Clvl >= lamEsenFrom[d] {
+				credited++
+			}
+		}
+		if limit := 5*(r.Clvl-1) + statQuest*credited; statPts > limit {
+			add(r.Clvl, RuleStats, "stat-points", "%d stat points spent by clvl %d, only %d exist (5 per level plus %d quest tome(s) credited from clvl %v)", statPts, r.Clvl, limit, credited, lamEsenFrom)
 		}
 	}
 	for _, n := range b.Refs {
@@ -264,6 +313,18 @@ func LintBuild(t Tables, b Build) []Violation {
 			add(0, RuleRefs, "ref:"+n, "hotkey or main attack %q belongs to class %q, build class is %q", n, sk.Class, b.Class)
 		case !ok && !t.Generic[n]:
 			add(0, RuleRefs, "ref:"+n, "hotkey or main attack %q is not in the skill table", n)
+		}
+	}
+	for _, u := range b.Uses {
+		sk, ok := t.Skills[u.Skill]
+		if !ok || sk.Class != b.Class || t.Generic[u.Skill] {
+			continue // B4 and B7 report these
+		}
+		switch f, bought := first[u.Skill]; {
+		case !bought:
+			add(0, RuleUnbought, u.Skill, "%s %q is never bought in the table", u.Kind, u.Skill)
+		case u.From < f:
+			add(u.From, RuleEarly, u.Skill, "%s %q is used from clvl %d, its first point is at clvl %d", u.Kind, u.Skill, u.From, f)
 		}
 	}
 	return out
