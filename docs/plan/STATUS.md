@@ -154,6 +154,9 @@
 | nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
 | soakh4 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/probes/standin-soak-tonight-2026-12-10.md` | - |
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
+| neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
+| sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
+| hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -237,14 +240,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 24baf0ae2 12-10 09:51 `Merge agent/hcscope: hcscope: hardcore variables scope doc` (hcscope)
+- 6335aa094 12-10 09:51 `Merge agent/sandboxroll: Merge branch 'main' into sandboxroll` (sandboxroll)
+- 0390a871b 12-10 09:51 `Merge agent/cloudrecheck: Merge branch 'main' into cloudrecheck` (cloudrecheck)
+- a1662ca5b 12-10 09:47 `Merge branch 'main' into sandboxroll` (-)
+- 859d874b0 12-10 09:47 `Merge branch 'main' into cloudrecheck` (-)
+- 8d89afa81 12-10 09:37 `Merge agent/neocheck: Merge branch 'main' into neocheck` (neocheck)
+- b507af02a 12-10 09:35 `Merge branch 'main' into neocheck` (-)
 - 536aa55c8 12-10 09:32 `Merge agent/soakh4: Merge branch 'main' into soakh4` (soakh4)
 - 854f082d8 12-10 09:32 `Merge agent/gatelaunch: Merge branch 'main' into gatelaunch` (gatelaunch)
 - d3549e8f6 12-10 09:32 `Merge agent/decomp56: Merge branch 'main' into decomp56` (decomp56)
-- 7af71979b 12-10 09:31 `Merge agent/placerlive: Merge branch 'main' into placerlive` (placerlive)
-- 7390e4be4 12-10 09:27 `Merge branch 'main' into soakh4` (-)
-- a8430808e 12-10 09:27 `Merge branch 'main' into gatelaunch` (-)
-- 107b20e73 12-10 09:27 `Merge branch 'main' into decomp56` (-)
-- c0c20ea71 12-10 09:27 `Merge branch 'main' into placerlive` (-)
-- b3fb01b4d 12-10 09:25 `Merge agent/soakwrite: Merge branch 'main' into soakwrite` (soakwrite)
-- 29517fe35 12-10 09:23 `Merge branch 'main' into soakwrite` (-)
 <!-- statusgen:end -->
