@@ -232,6 +232,7 @@
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
+| runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -305,14 +306,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 71eefa8d3 12-10 17:36 `Merge agent/runegap: Merge branch 'main' into runegap` (runegap)
+- 02c265ce1 12-10 17:35 `Merge branch 'main' into runegap` (-)
+- 7c030d9ed 12-10 17:32 `Merge agent/g7faithful: Merge branch 'main' into g7faithful` (g7faithful)
+- 6ca210bc2 12-10 17:31 `Merge branch 'main' into g7faithful` (-)
+- c849a9d27 12-10 17:30 `Merge agent/decomp77: Merge branch 'main' into decomp77` (decomp77)
+- da0f1a265 12-10 17:29 `Merge branch 'main' into decomp77` (-)
 - d09173a57 12-10 17:25 `Merge agent/decomp76: Merge branch 'main' into decomp76` (decomp76)
 - 8645d824c 12-10 17:23 `Merge branch 'main' into decomp76` (-)
 - 1c335a8ba 12-10 17:23 `Merge agent/clvl30: Merge branch 'main' into clvl30` (clvl30)
 - eb3c53e6e 12-10 17:22 `Merge branch 'main' into clvl30` (-)
-- 4de14fb9d 12-10 17:22 `Merge agent/heldint: heldint: held Group 1 integration check` (heldint)
-- 0a76cf30a 12-10 17:16 `Merge agent/campready: Merge branch 'main' into campready` (campready)
-- 8ab971e55 12-10 17:15 `Merge branch 'main' into campready` (-)
-- ce1ec9d82 12-10 17:09 `Merge agent/sealcheck: Merge branch 'main' into sealcheck` (sealcheck)
-- 7172994ec 12-10 17:08 `Merge branch 'main' into sealcheck` (-)
-- 2d10324ef 12-10 16:58 `Merge agent/whopcheck: Merge branch 'main' into whopcheck` (whopcheck)
 <!-- statusgen:end -->

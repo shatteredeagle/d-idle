@@ -350,6 +350,7 @@ docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
+docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
