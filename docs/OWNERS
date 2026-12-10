@@ -140,6 +140,7 @@ backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
+backlog/tasks/task-27520 - andyrecert-G1-recertification-of-Andariel-kills-on-the-shipped-engine-20-control-rows.md  credit-runner  nightv2
 backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md  pro-runner  cut017
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
@@ -228,6 +229,7 @@ data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard  credit-runner  resistown
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
+data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
@@ -305,6 +307,7 @@ docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act2-offline-results-2026-12-10.md  credit-runner  act2off
+docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
@@ -330,9 +333,13 @@ docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightplan
+docs/probes/night-plan-2026-12-10.md  credit-runner  nightv2
+docs/probes/night-plan-v2-2026-12-10.md  credit-runner  nightv2
 docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/palskills-2026-12.md  live-agent  palskills
+docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
+docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
@@ -340,6 +347,7 @@ docs/probes/shrinewell-2026-12.md  credit-runner  shrinewell
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slgear-earned-2026-12-07.md  live-agent  slgearres
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
+docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  nightv2
 docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  soakh4
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  earnedsorc
@@ -379,10 +387,12 @@ docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
 docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
+docs/research/data/decomp59-*  credit-runner  decomp59
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
 docs/research/decomp58b-duriel-hf-differential-2026-12-10.md  credit-runner  decomp58b
 docs/research/decomp58c-duriel-hf-verify-2026-12-10.md  credit-runner  decomp58c
+docs/research/decomp59-duriel-smite-stun-2026-12-10.md  credit-runner  decomp59
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -713,6 +723,7 @@ tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/emu/d57_*  credit-runner  decomp57
 tools/emu/d58_*  credit-runner  decomp58
 tools/emu/d58b_*  credit-runner  decomp58b
+tools/emu/d59_*  credit-runner  decomp59
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
@@ -730,10 +741,15 @@ tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
+tools/provingground/andyrecert.py  credit-runner  nightv2
+tools/provingground/andyrecert.sh  credit-runner  nightv2
+tools/provingground/andyrecert_test.py  credit-runner  nightv2
 tools/provingground/bossarena.sh  credit-runner  arenagates
+tools/provingground/bossarena.sh  credit-runner  nightv2
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-banked.tsv  credit-runner  nightv2
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
@@ -743,6 +759,7 @@ tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  nightv2
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
 tools/provingground/scenarios/levelfresh.json  live-agent  slgear
 tools/provingground/scenarios/loadout-atk.json  credit-runner  arenagates
@@ -768,6 +785,7 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
+tools/provingground/scenarios/tiers.json  credit-runner  nightv2
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  engagefix

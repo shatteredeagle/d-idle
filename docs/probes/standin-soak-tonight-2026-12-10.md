@@ -18,29 +18,29 @@ A fresh 8 h stand-in soak (`DIDLE_DEV=1`, tap every 1200 s) of the exact 0.1.6 r
 | agent | `linuxsoak5e` (the waiting launcher is `linuxsoak5w`) |
 | hero | `Soakg`, Sorceress, default plan |
 | env | `TRIP_SHIPPED=0`, `SOAK_TAP_S=1200`, `DIDLE_DEV=1`, `HOME=run-E/home` |
-| window | starts 23:00 EST (the launcher waits), `--hours 8` plus settle, ends about 07:05 EST, ttl 30000 s |
+| window | starts 00:00 EST (the launcher waits; window moved by the owner decision of 2026-12-10, see night-plan-v2), `--hours 8` plus settle, ends by about 08:10 EST, ttl 29400 s |
 
 ## Launch (V: the prep part ran today with `PREP_ONLY=1`: sha ok, bundle prints bot commit `1767faa24`, `effcfg: 12 features and 2 off items hold (config bfaf8094fdc6)`)
 
-The launcher `~/.cache/linuxsoak5/launch.sh` does, in order: check the bundle sha256 and unpack it; check `didle --version` is `1767faa24`; copy the game folder from `linuxsoak4/run-D/game` (no key, no saves); clone `d2lod-bot` shared into `linuxsoak5/effrepo` at `1767faa24` and `go build -o ~/.cache/linuxsoak5/effcfg ./cmd/effcfg` (the `--effcfg-bin` binary; `--effcfg-repo` is that checkout so the binding line sees HEAD equal to the bot commit); check the config hash; wait until 23:00 EST; then `exec` the soak through agentrun.
+The launcher `~/.cache/linuxsoak5/launch.sh` does, in order: check the bundle sha256 and unpack it; check `didle --version` is `1767faa24`; copy the game folder from `linuxsoak4/run-D/game` (no key, no saves); clone `d2lod-bot` shared into `linuxsoak5/effrepo` at `1767faa24` and `go build -o ~/.cache/linuxsoak5/effcfg ./cmd/effcfg` (the `--effcfg-bin` binary; `--effcfg-repo` is that checkout so the binding line sees HEAD equal to the bot commit); check the config hash; wait until 00:00 EST; then `exec` the soak through agentrun.
 
 ```
-# any time before 23:00 (prep only, starts nothing)
+# any time before 00:00 (prep only, starts nothing)
 PREP_ONLY=1 ~/.cache/linuxsoak5/launch.sh
-# arm it (waits until 23:00 EST, then starts)
-cd ~/code/d2lod-wt/soakh4 && tools/agentrun.sh linuxsoak5w --ttl 40000 -- ~/.cache/linuxsoak5/launch.sh
+# arm it (waits until 00:00 EST, then starts)
+cd ~/code/d2lod-wt/soakh4 && tools/agentrun.sh linuxsoak5w --ttl 86400 -- ~/.cache/linuxsoak5/launch.sh
 ```
 
 The command the launcher ends in (V as written in the script):
 
 ```
 HOME=$RUN/home DIDLE_DEV=1 SOAK_TAP_S=1200 TRIP_SHIPPED=0 \
-tools/agentrun.sh linuxsoak5e --ttl 30000 -- tools/macsoak.sh --bundle $RUN/bundle/didle-0.1.6 --game $RUN/game \
+tools/agentrun.sh linuxsoak5e --ttl 29400 -- tools/macsoak.sh --bundle $RUN/bundle/didle-0.1.6 --game $RUN/game \
   --name Soakg --class Sorceress --hours 8 --out $RUN/out --effcfg-bin ~/.cache/linuxsoak5/effcfg \
   --effcfg-repo ~/.cache/linuxsoak5/effrepo --bundle-sha256 997cf512b7e9a4ae4fcd499d61f3a1ef2eb2fef29afcf0923c00ab84c2b61416
 ```
 
-Start the arm command from a shell that stays up (a terminal multiplexer pane); the waiter is registered under `linuxsoak5w`, so `tools/agentreap.sh linuxsoak5w` cancels it before 23:00. U: a start between 00:00 and 07:00 waits for the next 23:00; check `tools/agentreap.sh --list` after arming.
+Start the arm command from a shell that stays up (a terminal multiplexer pane); the waiter is registered under `linuxsoak5w`, so `tools/agentreap.sh linuxsoak5w` cancels it before 00:00. A start between 00:00 and 07:59 starts at once (give it a shorter ttl by hand after 00:20 so it ends by 08:30); check `tools/agentreap.sh --list` after arming.
 
 ## Check, stop, verdict
 
