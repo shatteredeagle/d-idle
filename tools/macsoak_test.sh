@@ -68,7 +68,10 @@ mk torlow; rec torlow 650 3 2 80 default 3 none 6 0 $FL; rec torlow 3650 5 2 900
 # hour 4: clvl and the areas reached so far
 h4() { h2 "$1" rogue; rec "$1" 14450 "$2" "$3" 3000 default 40 rogue 30 0 $FL 8000; }
 h4 h4ok 11 4;    want_pass h4ok
-h4 h4lvl 9 4;    want_fail h4lvl "clvl 9 < 10"
+h4 h4lvl 9 4;    want_pass h4lvl   # record-only: clvl 9 at 4 h only adds a NOTE to the verdict line
+[ "$("$here/macsoak.sh" --verdict-only "$tmp/h4lvl" | grep -c 'NOTE record-only: h4: clvl 9 < 10')" = 1 ] || fail "h4lvl: no record-only note"
+mk h4lvl8; rec h4lvl8 650 3 2 80 default 3 none 6 0 $FL; rec h4lvl8 14450 9 4 3000 default 40 rogue 30 0 $FL 8000
+rec h4lvl8 28850 12 4 5000 default 70 rogue 30 0 $FL 8000; want_fail h4lvl8 "clvl 12 < 14"   # the final floor still fails
 mk h4never; rec h4never 650 3 2 80 default 3 none 6 0 $FL; rec h4never 3650 5 1 900 default 9 none 20 0 $FL
 rec h4never 7250 7 1 1500 default 20 rogue 30 0 $FL; rec h4never 14450 11 1 3000 default 40 rogue 30 0 $FL
 want_fail h4never "never left the Rogue Encampment"

@@ -151,7 +151,19 @@
 | cardtriage | proposed | - | `docs/research/proposed-cards-triage-2026-12-10.md` | - |
 | promote | proposed | - | `docs/process/didle-promote-rc-to-stable.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
+| nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
+| soakh4 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/probes/standin-soak-tonight-2026-12-10.md` | - |
+| gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
+| neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
+| sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
+| hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
+| decisions1210 | in-progress | - | `docs/decisions.md`<br>`docs/adr/0037-release-gates-and-night-window.md` | - |
+| cut017 | in-progress | - | `docs/process/didle-cut-0.1.7-from-rc.md`<br>`backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md` | - |
+| gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
+| storagesurvey | in-progress | - | `docs/research/lab-storage-survey-2026-12-10.md`<br>`docs/research/lab-storage-cleanup-log-2026-12-10.md` | - |
+| gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
+| notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
@@ -228,20 +240,20 @@
 - contract [process-hygiene](../contracts/process-hygiene.md): 9 requirements
 - contract [public-split](../contracts/public-split.md): 10 requirements
 - contract [replay](../contracts/replay.md): 7 requirements
-- contract [soak-gates](../contracts/soak-gates.md): 26 requirements
+- contract [soak-gates](../contracts/soak-gates.md): 28 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 453c606b2 12-10 09:15 `Merge agent/placerscope: Merge origin/main into placerscope` (placerscope)
-- 1ec9a5a1d 12-10 09:10 `Merge origin/main into placerscope` (-)
-- 166762af1 12-10 09:04 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
-- 494d7a7b2 12-10 09:02 `Merge branch 'main' into updfix` (-)
-- de310f5e0 12-10 08:59 `Merge agent/cardretire: cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded)` (cardretire)
-- ec2a384b6 12-10 08:53 `Merge agent/cardclose: Merge branch 'main' into cardclose` (cardclose)
-- cec1e6275 12-10 08:51 `Merge branch 'main' into cardclose` (-)
-- 8264d1787 12-10 08:46 `Merge agent/placerwire: Merge branch 'main' into placerwire` (placerwire)
-- 58be970f4 12-10 08:45 `Merge branch 'main' into placerwire` (-)
-- ebec5980c 12-10 08:42 `Merge agent/promote: Merge branch 'main' into promote` (promote)
+- cec080391 12-10 10:22 `Merge agent/storagesurvey: Merge branch 'main' into storagesurvey` (storagesurvey)
+- 0af1d5e68 12-10 10:20 `Merge branch 'main' into storagesurvey` (-)
+- 44ba733b5 12-10 10:18 `Merge agent/reviewstatus: Merge branch 'main' into reviewstatus` (reviewstatus)
+- 7fc3f7d7a 12-10 10:18 `Merge agent/gateplan: Merge branch 'main' into gateplan` (gateplan)
+- d93e8b1b6 12-10 10:15 `Merge branch 'main' into reviewstatus` (-)
+- d816c302c 12-10 10:15 `Merge branch 'main' into gateplan` (-)
+- 9557fd59d 12-10 10:07 `Merge agent/notes017: Merge branch 'main' into notes017` (notes017)
+- 1df292798 12-10 10:07 `Merge agent/gatelines: Merge branch 'main' into gatelines` (gatelines)
+- 93c6f3c53 12-10 10:05 `Merge branch 'main' into notes017` (-)
+- 2258debaf 12-10 10:05 `Merge branch 'main' into gatelines` (-)
 <!-- statusgen:end -->
