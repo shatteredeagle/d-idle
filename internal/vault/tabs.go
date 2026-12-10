@@ -471,6 +471,9 @@ func (s *Store) applyMoves(moves []Move) error {
 	return nil
 }
 
+// InTab reports whether the record lies in the tab (ShelfTab: unplaced). A per-tab Order and the tab filter share it.
+func (r *Rec) InTab(tab string) bool { return inTab(r, tab) }
+
 func inTab(r *Rec, tab string) bool {
 	if tab == ShelfTab {
 		return r.At == nil

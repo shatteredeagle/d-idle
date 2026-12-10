@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -206,15 +207,34 @@ type VaultSaleActor interface {
 type VaultSellAll struct {
 	N    int               `json:"n"`
 	Left []VaultSaleReason `json:"left,omitempty"`
+	// Tabs is the same count per tab id (the shelf under vault.ShelfTab): the per-tab "Sell all in Gems (N)" button.
+	Tabs map[string]int `json:"tabs,omitempty"`
 }
 
 // VaultSellAllActor is the optional whole-vault sale of a VaultSaleActor (scope all_sellable). The bot lists the records
 // itself when it runs; ids are never sent. Quote works the plan out without changing anything; IDs is the list the old
 // town-visit queue takes when the instant sale is not available.
 type VaultSellAllActor interface {
-	SellAllQuote(ctx context.Context) VaultSaleQuote
-	SellAll(ctx context.Context, orderID string) (code, why string, sale *VaultSale)
-	SellAllIDs() []string
+	SellAllQuote(ctx context.Context, tab string) VaultSaleQuote
+	SellAll(ctx context.Context, orderID, tab string) (code, why string, sale *VaultSale)
+	SellAllIDs(tab string) []string
+}
+
+// scopeTab reads the scope of a whole-vault or per-tab Order: tab "" for the whole scope word named by all, the tab id for
+// scope "tab" (a real tab or the shelf). ok false answers code and msg; ids are never sent with a scope.
+func scopeTab(st *vault.Store, b *vaultBody, all string) (tab, code, msg string, ok bool) {
+	bad := "scope is " + all + " (the whole vault) or tab with a tab id, without ids"
+	switch {
+	case len(b.IDs) > 0:
+		return "", "scope", bad, false
+	case b.Scope == all && b.Tab == "":
+		return "", "", "", true
+	case b.Scope != bulkid.ScopeTab:
+		return "", "scope", bad, false
+	case b.Tab != vault.ShelfTab && !slices.ContainsFunc(st.Tabs(), func(t vault.Tab) bool { return t.ID == b.Tab }):
+		return "", "tab", "there is no tab " + b.Tab, false
+	}
+	return b.Tab, "", "", true
 }
 
 type VaultSellView struct {
@@ -1093,6 +1113,7 @@ func (a *VaultAPI) Handler() http.Handler {
 
 type vaultBody struct {
 	IDs     []string `json:"ids"`
+	Tab     string   `json:"tab,omitempty"`     // with scope "tab": the tab the order covers (revealgold, sell, sellquote); a tab id or the shelf
 	Scope   string   `json:"scope,omitempty"`   // revealgold: all_unrevealed names every unrevealed record of the whole vault instead of ids; sell and sellquote: all_sellable
 	OrderID string   `json:"orderId,omitempty"` // sell, all_sellable: the page's idempotent id of the order (a resend never sells twice)
 	Confirm bool     `json:"confirm"`
@@ -1206,8 +1227,8 @@ func (a *VaultAPI) PostHandler(o AnswerOptions, route string) http.Handler {
 			return
 		}
 		if route == VaultRevealGoldRoute && b.Scope != "" {
-			if b.Scope != bulkid.ScopeAllUnrevealed || len(b.IDs) > 0 {
-				writeJSON(w, http.StatusBadRequest, policyReply{Code: "scope", Error: "scope is all_unrevealed, without ids"})
+			if _, code, msg, ok := scopeTab(st, &b, bulkid.ScopeAllUnrevealed); !ok {
+				writeJSON(w, http.StatusBadRequest, policyReply{Code: code, Error: msg})
 				return
 			}
 			a.goldRoute(w, r, d, route, &b)
@@ -1296,13 +1317,17 @@ func (a *VaultAPI) sellAll(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 	if ok {
 		all, ok = sa.(VaultSellAllActor)
 	}
-	if b.Scope != "all_sellable" || len(b.IDs) > 0 || !ok {
-		writeJSON(w, http.StatusBadRequest, policyReply{Code: "scope", Error: "scope is all_sellable, without ids (and this bot must have Sell all)"})
+	tab, code, msg, scoped := scopeTab(d.store(), b, "all_sellable")
+	if !scoped || !ok {
+		if scoped {
+			code, msg = "scope", "this bot must have Sell all"
+		}
+		writeJSON(w, http.StatusBadRequest, policyReply{Code: code, Error: msg})
 		return
 	}
 	on, why := sa.SaleOn(r.Context())
 	if route == VaultSellQuote {
-		q := all.SellAllQuote(r.Context())
+		q := all.SellAllQuote(r.Context(), tab)
 		if !on && q.Why == "" {
 			q.Why = why
 		}
@@ -1314,7 +1339,7 @@ func (a *VaultAPI) sellAll(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 		return
 	}
 	if on {
-		code, msg, sale := all.SellAll(r.Context(), b.OrderID)
+		code, msg, sale := all.SellAll(r.Context(), b.OrderID, tab)
 		rep := vaultReply{Done: []string{}, Sale: sale}
 		if code != "" {
 			writeJSON(w, http.StatusConflict, policyReply{Code: code, Error: msg})
@@ -1340,7 +1365,7 @@ func (a *VaultAPI) sellAll(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 		writeJSON(w, http.StatusConflict, policyReply{Code: code, Error: why})
 		return
 	}
-	ids := all.SellAllIDs()
+	ids := all.SellAllIDs(tab)
 	if len(ids) == 0 {
 		writeJSON(w, http.StatusConflict, policyReply{Code: "state", Error: "nothing in the vault can be queued for sale now"})
 		return

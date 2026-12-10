@@ -173,17 +173,22 @@ func goldShort(price, stash int) string {
 // order may cost (0: no cap). A cost at or over the confirm threshold needs confirm. Refusals have a code: off, noshop,
 // measured, state, missing, nosealed, active, gold (the stash is short or the cap too low), confirm, payoff, pay.
 func (k *Keeper) EnqueueRevealGold(ctx context.Context, ids []string, maxGold int, confirm bool) (res []Result, view *GoldView) {
-	return k.enqueueGold(ctx, ids, maxGold, confirm, false)
+	return k.enqueueGold(ctx, ids, maxGold, confirm, false, "")
 }
 
 // EnqueueRevealGoldAll is the order of scope all_unrevealed ("Identify all"): the keeper itself lists every unrevealed
 // record of the whole vault at the moment of the call (best value first), so the page never has to hold or send them. The
 // same refusals, cap, confirm and partial reveal as EnqueueRevealGold; one more code, "state", says nothing is left.
 func (k *Keeper) EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool) ([]Result, *GoldView) {
-	return k.enqueueGold(ctx, nil, maxGold, confirm, true)
+	return k.enqueueGold(ctx, nil, maxGold, confirm, true, "")
 }
 
-func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, confirm, all bool) (res []Result, view *GoldView) {
+// EnqueueRevealGoldTab is the same order for the records of ONE tab (scope tab): the per-tab "Identify all in Gems".
+func (k *Keeper) EnqueueRevealGoldTab(ctx context.Context, maxGold int, confirm bool, tab string) ([]Result, *GoldView) {
+	return k.enqueueGold(ctx, nil, maxGold, confirm, true, tab)
+}
+
+func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, confirm, all bool, tab string) (res []Result, view *GoldView) {
 	fail := func(code, why string) ([]Result, *GoldView) {
 		out := make([]Result, len(ids))
 		for i, id := range ids {
@@ -227,7 +232,7 @@ func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, con
 	}
 	if all {
 		no := false
-		recs, _ := st.Query(vault.Filter{Identified: &no})
+		recs, _ := st.Query(vault.Filter{Identified: &no, Tab: tab})
 		ids = bulkid.UnrevealedIDs(recs, true) // recomputed here, under the lock, from the records as they are now
 		if len(ids) == 0 {
 			return []Result{{Code: "state", Why: "nothing is left to identify"}}, nil
