@@ -177,6 +177,7 @@
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
 | decomp59 | in-progress | - | `docs/research/decomp59-duriel-smite-stun-2026-12-10.md`<br>`tools/emu/d59_*`<br>`docs/research/data/decomp59-*` | - |
 | decomp58b | in-progress | - | `docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md`<br>`tools/emu/d58b_*` | `fork-branch:didle/duriel-hf-level` |
+| g1ready | in-progress | - | `docs/probes/andariel-gate-readiness-2026-12-10.md` | - |
 | decomp61d | in-progress | - | `docs/research/decomp61d-fire-hit-verify2-2026-12-10.md`<br>`docs/research/data/decomp61d-*`<br>`docs/research/data/d61d_*` | - |
 | storagesurvey3 | in-progress | - | `docs/research/lab-storage-cleanup-pass2-2026-12-10.md` | - |
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |
@@ -300,6 +301,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d0adfa82f 12-10 15:51 `Merge agent/g1ready: Merge branch 'main' into g1ready` (g1ready)
+- aa87e4b4a 12-10 15:49 `Merge branch 'main' into g1ready` (-)
 - 39005ab26 12-10 15:46 `Merge agent/act4plan: Merge branch 'main' into act4plan` (act4plan)
 - 16f773f6b 12-10 15:45 `Merge branch 'main' into act4plan` (-)
 - d9ef8aff1 12-10 15:45 `Merge agent/andypoison: Merge branch 'main' into andypoison` (andypoison)
@@ -308,6 +311,4 @@
 - 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
 - e539e3ad2 12-10 15:37 `Merge agent/audit-necro: Merge branch 'main' into necroaudit2` (audit-necro)
 - ee80fd587 12-10 15:36 `Merge branch 'main' into necroaudit2` (-)
-- 05ea23d3a 12-10 15:34 `Merge agent/riskreg: riskreg: earned-run risk register Acts 1 to 5` (riskreg)
-- 73f1585c4 12-10 14:50 `Merge agent/decomp69: Merge branch 'main' into decomp69` (decomp69)
 <!-- statusgen:end -->
