@@ -1,0 +1,31 @@
+block_chance skeleton1:75 fallen1:75 goatman1:0 zombie1:0 sandraider1:0 skmage_pois1:0 corruptrogue1:75 fallenshaman1:0
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av0:bit1 1:f6:AR1845:b50:th1:av0:bit1	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av0:bit1	loss 	trace f1:m14:AR1291 f6:m14:AR1845 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av0:bit1 1:f6:AR1845:b50:th1:av0:bit1	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av0:bit1	loss 	trace f1:m14:AR1291 f6:m14:AR1845 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av0:bit1	loss 	trace f1:m14:AR1291 f6:m14:AR1845 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av0:bit1	loss 	trace f1:m14:AR1291 f6:m14:AR1845 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av0:bit1 1:f6:AR1845:b50:th1:av0:bit1	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider1	vs skeleton1	0:f0:AR1291:b50:th1:av1:bit0 1:f6:AR1291:b50:th1:av1:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th1:av1:bit0 2:f14:AR1845:b100:th1:av1:bit0 3:f25:AR1845:b100:th1:av0:bit1	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th1:av1:bit0 2:f14:AR1845:b100:th1:av0:bit1 3:f25:AR1845:b100:th1:av1:bit0	loss 6,25	trace f1:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av1:bit0 3:f25:AR1107:b100:th1:av0:bit1	loss 	trace f1:m14:AR1107 f25:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av1:bit0 3:f25:AR1107:b100:th1:av1:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av0:bit1 3:f25:AR1845:b100:th1:av1:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av1:bit0 3:f25:AR1107:b100:th1:av1:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av0:bit1 2:f14:AR1845:b100:th1:av1:bit0 3:f25:AR1845:b100:th1:av1:bit0	loss 14	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av1:bit0 3:f25:AR1107:b100:th1:av1:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av0:bit1 3:f25:AR1845:b100:th1:av0:bit1	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av0:bit1 3:f25:AR1845:b100:th1:av1:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th1:av1:bit0 2:f14:AR1845:b100:th1:av1:bit0 3:f25:AR1845:b100:th1:av1:bit0	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av0:bit1 3:f25:AR1845:b100:th1:av1:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th1:av1:bit0 2:f14:AR1845:b100:th1:av1:bit0 3:f25:AR1845:b100:th1:av1:bit0	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av1:bit0 1:f6:AR1107:b100:th1:av1:bit0 2:f14:AR1107:b100:th1:av1:bit0 3:f25:AR1107:b100:th1:av1:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+block	sandraider6	vs skeleton1	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th1:av0:bit1 2:f14:AR1845:b100:th1:av1:bit0 3:f25:AR1845:b100:th1:av0:bit1	loss 6,14	trace f1:m14:AR1845 f33:m1:AR1107

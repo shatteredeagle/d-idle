@@ -46,6 +46,27 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into hopwords <!--sg:agent/hopwords-->
+- Merge branch 'main' into decomp67 <!--sg:agent/decomp67-->
+- Merge branch 'main' into buildlint <!--sg:agent/buildlint-->
+- Merge branch 'main' into padfix <!--sg:agent/padfix-->
+- Merge branch 'main' into druidaudit <!--sg:agent/audit-druid-->
+- Merge branch 'main' into act3portal <!--sg:agent/act3portal-->
+- Merge branch 'main' into decomp66 <!--sg:agent/decomp66-->
+- Merge branch 'main' into cfgorder <!--sg:agent/cfgorder2-->
+- Merge branch 'main' into macE <!--sg:agent/macE-->
+- Merge branch 'main' into barbaudit <!--sg:agent/audit-barb-->
+- Merge branch 'main' into classaudit-assassin <!--sg:agent/audit-assassin-->
+- Merge branch 'main' into amazonaudit <!--sg:agent/audit-amazon-->
+- Merge branch 'main' into decomp70 <!--sg:agent/decomp70-->
+- Merge branch 'main' into decomp61d <!--sg:agent/decomp61d-->
+- Merge branch 'main' into decomp65 <!--sg:agent/decomp65-->
+- Merge branch 'main' into cfgorder <!--sg:agent/cfgorder-->
+- Merge branch 'main' into durfix <!--sg:agent/durfix-->
+- Merge branch 'main' into shipdigest <!--sg:agent/shipdigest-->
+- Merge branch 'main' into radfix <!--sg:agent/radfix-->
+- Merge branch 'main' into decomp64 <!--sg:agent/decomp64-->
+- Merge branch 'main' into necroscope <!--sg:agent/necroscope-->
 - Merge branch 'main' into notes018b <!--sg:agent/notes018b-->
 - Merge branch 'main' into decomp61e <!--sg:agent/decomp61e-->
 - Merge branch 'main' into cutrehearse <!--sg:agent/cutrehearse-->
