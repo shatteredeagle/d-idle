@@ -160,6 +160,9 @@ func TestSealSimBossNeverSpawnsOpensSealsThenFailsAlive(t *testing.T) {
 			if m.UniqueNo >= uniqueInfector && m.UniqueNo <= uniqueVizier {
 				m.area = 0
 			}
+			if m.Class == ClassDiablo {
+				m.area = 0
+			}
 		}
 	}
 	t0 := s.Now()

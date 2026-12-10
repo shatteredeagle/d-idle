@@ -74,6 +74,9 @@ func TestOpenSealsBossNotSeenIsNotConfirmed(t *testing.T) {
 					if m.UniqueNo == uniqueSeis {
 						m.area = 0 // never in the monster list
 					}
+					if m.Class == ClassDiablo {
+						m.area = 0 // the game releases him only when all three died
+					}
 				}
 			}
 			res, err := OpenSeals(context.Background(), o, o, o, SealOpts{})
@@ -124,6 +127,59 @@ func TestOpenSealClearsAroundBeforeRetry(t *testing.T) {
 			}
 			if first < 0 || !between {
 				t.Fatalf("no ClearAround between the two clicks: %v", o.log)
+			}
+		})
+	}
+}
+
+// A boss that died unseen still counts in the game (D73 Q15): Diablo shows up, so the run goes on.
+func TestOpenSealsBossDiedUnseenButDiabloIsHereContinues(t *testing.T) {
+	for _, r := range sealClassRows {
+		t.Run(r.name, func(t *testing.T) {
+			o := chaos(true, true, true)
+			inner := o.onUse
+			o.onUse = func(o *objFake, class int) {
+				inner(o, class)
+				for _, m := range o.mons {
+					if m.UniqueNo == uniqueSeis {
+						m.area = 0
+					}
+				}
+			}
+			res, err := OpenSeals(context.Background(), o, o, o, SealOpts{})
+			if err != nil || !res.Diablo || len(res.Unkilled) != 1 {
+				t.Fatalf("res %+v err %v", res, err)
+			}
+		})
+	}
+}
+
+// A rerun with every seal open must not presume the boss dead: it finds it and fights it.
+func TestOpenSealsRerunFightsLivingBossOfOpenSeals(t *testing.T) {
+	for _, r := range sealClassRows {
+		t.Run(r.name, func(t *testing.T) {
+			o := chaos(true, true, true)
+			o.onUse = nil
+			for _, c := range []int{SealVizier1, SealVizier2, SealSeis, SealInfector1, SealInfector2} {
+				o.modes[c] = 1
+			}
+			for _, u := range []struct {
+				no   int
+				name string
+			}{{uniqueVizier, "Grand Vizier of Chaos"}, {uniqueSeis, "Lord De Seis"}, {uniqueInfector, "Infector of Souls"}} {
+				o.addBoss(Mon{Class: 330, UniqueNo: u.no, Name: u.name, Pos: Pt{7660, 5300}}, AreaChaosSanctuary, 60)
+			}
+			dead := 0
+			o.onAttack = func(f *fake, m *fmon) {
+				if m.hp <= 30 {
+					if dead++; dead == 3 {
+						f.addBoss(Mon{Class: ClassDiablo, UniqueNo: -1, Name: NameDiablo, Pos: Pt{7791, 5293}}, AreaChaosSanctuary, 90)
+					}
+				}
+			}
+			res, err := OpenSeals(context.Background(), o, o, o, SealOpts{})
+			if err != nil || !res.Diablo || len(res.Bosses) != 3 {
+				t.Fatalf("res %+v err %v", res, err)
 			}
 		})
 	}

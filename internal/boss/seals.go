@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 )
@@ -239,11 +240,13 @@ func OpenSeals(ctx context.Context, w World, a Actions, ops ObjectOps, o SealOpt
 	// D73 Q15/Q18 (V run): Diablo is released by five open seals AND the deaths of exactly the three seal bosses, so a
 	// boss that is not confirmed dead blocks the run. A boss never seen is unconfirmed too.
 	confirmed := make([]bool, len(SealGroups))
+	seenAlive := make([]bool, len(SealGroups)) // seen alive after the fight budget: certainly not dead
 	fight := func(gi int) error {
 		g := SealGroups[gi]
 		killed, err := killSealBoss(ctx, w, a, o, g)
 		switch {
 		case errors.Is(err, ErrTimeout):
+			seenAlive[gi] = true
 			res.Notes = append(res.Notes, g.Name+": boss not killed in budget")
 		case err != nil:
 			return err
@@ -278,9 +281,8 @@ func OpenSeals(ctx context.Context, w World, a Actions, ops ObjectOps, o SealOpt
 			}
 		}
 		if open == len(g.Seals) {
-			// opened by an earlier run that fought the boss; a visit could not tell a corpse from a vanished boss (U)
-			confirmed[gi] = true
-			res.Notes = append(res.Notes, g.Name+": seals already open, boss presumed dead")
+			// opened by an earlier run: its boss may still live (a rerun after ErrSealBossAlive), so the retry rounds visit it
+			res.Notes = append(res.Notes, g.Name+": seals already open, boss not confirmed dead")
 			continue
 		}
 		if err := walk(path); err != nil {
@@ -330,27 +332,41 @@ func OpenSeals(ctx context.Context, w World, a Actions, ops ObjectOps, o SealOpt
 	}
 	if len(alive) > 0 {
 		res.Unkilled = alive
+		// A boss killed unseen still counts in the game (D73 Q15), so Diablo may be coming: wait for him unless a
+		// boss was seen alive, which makes the wait futile.
+		if !slices.Contains(seenAlive, true) {
+			if err := waitDiablo(ctx, w, o, &res); err == nil {
+				res.Notes = append(res.Notes, "seal boss not seen but Diablo is here: the boss died unseen")
+				return res, nil
+			} else if !errors.Is(err, ErrBossNotFound) {
+				return res, err
+			}
+		}
 		return res, fmt.Errorf("%w: %s", ErrSealBossAlive, strings.Join(alive, ", "))
 	}
-	// Diablo: Kolbot waits for the lights packet; the monster list poll is our substitute (U).
+	return res, waitDiablo(ctx, w, o, &res)
+}
+
+// waitDiablo polls the monster list for Diablo for DiabloWait (Kolbot waits for the lights packet, U).
+func waitDiablo(ctx context.Context, w World, o SealOpts, res *SealResult) error {
 	end := w.Now().Add(o.DiabloWait)
 	for {
 		v, err := w.View(ctx)
 		if err != nil {
-			return res, err
+			return err
 		}
 		if v.Dead {
-			return res, ErrDead
+			return ErrDead
 		}
 		if m, ok := findClass(v, ClassDiablo); ok && m.Alive() {
 			res.Diablo, res.DiabloAt = true, m.Pos
-			return res, nil
+			return nil
 		}
 		if !w.Now().Before(end) {
-			return res, ErrBossNotFound
+			return ErrBossNotFound
 		}
 		if err := w.Sleep(ctx, o.Poll); err != nil {
-			return res, err
+			return err
 		}
 	}
 }
