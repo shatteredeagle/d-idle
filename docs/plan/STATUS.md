@@ -198,6 +198,7 @@
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
 | shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md` | - |
 | cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
+| radfix | proposed | - | `internal/boss/act2.go`<br>`internal/quest/act2.go`<br>`internal/quest/state.go` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | decomp61e | in-progress | - | `docs/upstream/drafts/sandraider-fire-hit.md` | `fork-branch:didle/sandraider-firehit-pr` |
@@ -283,7 +284,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 555b8fc84 12-10 13:54 `Merge agent/radfix: Merge branch 'main' into radfix` (radfix)
 - 6cb592f69 12-10 13:54 `Merge agent/decomp64: Merge branch 'main' into decomp64` (decomp64)
+- cedcbd3a4 12-10 13:52 `Merge branch 'main' into radfix` (-)
 - 677ff333e 12-10 13:52 `Merge branch 'main' into decomp64` (-)
 - ec005452a 12-10 13:51 `Merge agent/necroscope: Merge branch 'main' into necroscope` (necroscope)
 - cc1b11a1e 12-10 13:48 `Merge branch 'main' into necroscope` (-)
@@ -291,6 +294,4 @@
 - 75ae26f9d 12-10 13:46 `Merge agent/decomp61e: Merge branch 'main' into decomp61e` (decomp61e)
 - e2cc7cad5 12-10 13:46 `Merge agent/cutrehearse: Merge branch 'main' into cutrehearse` (cutrehearse)
 - 1438a4b0e 12-10 13:42 `Merge branch 'main' into notes018b` (-)
-- 7a34716e6 12-10 13:42 `Merge branch 'main' into decomp61e` (-)
-- f49026a3e 12-10 13:42 `Merge branch 'main' into cutrehearse` (-)
 <!-- statusgen:end -->

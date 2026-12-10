@@ -468,6 +468,7 @@ docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
+internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
@@ -714,6 +715,8 @@ internal/points/road.go  credit-runner  planrespecgold
 internal/points/switch.go  credit-runner  planrespecgold
 internal/points/switch_test.go  credit-runner  planrespecgold
 internal/power/  credit-runner  dlv-cleanup
+internal/quest/act2.go  credit-runner  radfix
+internal/quest/state.go  credit-runner  radfix
 internal/questboard  credit-runner  resistown
 internal/questboard/act2order_test.go  credit-runner  act2off
 internal/questboard/auto.go  credit-runner  act34auto
