@@ -26,6 +26,7 @@ owns:
   - "internal/bulkid"
   - "internal/watch"
   - "cmd/d2bot/vaultkeep.go"
+  - "cmd/d2bot/vaultpage.go"
   - "cmd/d2bot/vaulttidy.go"
   - "internal/env/tuning_loot.go"
   - "data/unlocks/automations.json"

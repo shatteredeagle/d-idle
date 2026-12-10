@@ -269,6 +269,21 @@ ok('Equip v2 toast: worn pieces, what went to the vault, each refused piece with
   const four = L.equipWornWords({ failed: [1, 2, 3, 4].map((i) => ({ id: 'a', error: 'x' + i })) }, names, TT);
   assert.ok(four.text.endsWith('1 more refused.'));
 });
+ok('tooltip quote: which rows ask, how the answer is read, how the view carries it', () => {
+  assert.equal(L.needsQuote(row({ quality: 'rare', sellPrice: 530 })), true);
+  assert.equal(L.needsQuote(row({ quality: 'normal', sellPrice: 530 })), false);
+  assert.equal(L.needsQuote(row({ quality: 'low', sellPrice: 5 })), false);
+  assert.equal(L.needsQuote(row({ quality: 'magic', sellPrice: 0 })), false);
+  assert.equal(L.quoteGold({ lines: [{ id: 'a', gold: 1200 }] }, 'a'), 1200);
+  assert.equal(L.quoteGold({ lines: [{ id: 'a', gold: 1200 }] }, 'b'), 0); // skipped record: no line
+  assert.equal(L.quoteGold({ why: 'sale is off', lines: [] }, 'a'), 0);
+  assert.equal(L.quoteGold({ error: 'x' }, 'a'), 0);
+  assert.equal(L.quoteGold(null, 'a'), 0);
+  const items = [row({ id: 'a', sellPrice: 530 }), row({ id: 'b', sellPrice: 9 }), row({ id: 'c', sellPrice: 9 })];
+  const bp = L.toTipView(items, new Map([['a', 1200], ['b', 'checking'], ['c', 7.5]])).view.backpack;
+  assert.equal(bp[0].quote, 1200); assert.equal(bp[0].sell, 530); assert.equal(bp[1].quote, 'checking'); assert.equal(bp[2].quote, 7.5);
+  assert.equal(L.toTipView(items).view.backpack[0].quote, undefined);
+});
 ok('Equip on merc toast names the mercenary slot', () => {
   const TT = { okWornOne: 'Worn in {slot}.', okWornOff: '{old} went to the {where}.', mercSlots: { mhead: "the mercenary's helm" } };
   const r = L.equipWornWords({ equipped: [{ id: 'a', slot: 'mhead', removed: ['Old Cap'], where: 'vault' }] }, { a: 'Cap' }, TT);
