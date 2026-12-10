@@ -249,7 +249,6 @@
 | pgnight | proposed | - | `tools/provingground/nightly.sh`<br>`internal/scenario/pgpage.go`<br>`docs/process/proving-ground-status.md`<br>`docs/probes/pg-nightly-red-2026-12-10.md` | - |
 | gateown | proposed | - | `data/gates`<br>`internal/plandata/gateowners_test.go`<br>`docs/research/gates-conflicts-2026-12-08.md` | - |
 | denarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/seeds/heldout.d/denarm.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
-| dangerdoc | proposed | - | `docs/research/danger-score-2026-12-10.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
