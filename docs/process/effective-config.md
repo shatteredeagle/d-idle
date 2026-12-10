@@ -19,6 +19,10 @@ Fields: `engine` (pin from `release/fork-pins.json`, `argv`, `setup_argv`, `caps
 
 Read a dump: look at the knobs whose `source` is not `default` (that is the whole difference from the code defaults), then `engine.argv`, then `env`.
 
+## Shipped-closure digest
+
+The config hash does not cover shipped Go code or most embedded data. `--digest` and `--digest-diff A B` print a separate, report-only digest of the shipped closure; see `docs/process/ship-digest.md`. `D2BOT_RUN` and other environment warnings are not hashed, so `--app` prints the same hash in a measured-run shell.
+
 ## Where it runs
 
 - `go test ./internal/effcfg` (default `go test`, no game, no network): the app config satisfies every feature, a miss names the feature and the knob or flag, a lab default golden (`internal/effcfg/testdata/lab-default.golden.json`, regenerate with `go test ./internal/effcfg -update` only on purpose), and the loader fails closed (empty list, a feature that checks nothing, unknown field, missing pin).

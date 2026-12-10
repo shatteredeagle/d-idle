@@ -1,7 +1,7 @@
 ---
 id: TASK-32633
 title: 'cfgorder: one knob precedence table, tested across all layers (0.1.8)'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:26:00Z'
@@ -34,6 +34,7 @@ owns:
   - "internal/automation/order_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-10 18:31'
 partial: true
 partial_reason: "AC2 (effcfg table vs bot for lab and scenario rows) not done; AC5 superseded by the owner decision of 2026-12-10 (dashboard beats automation is a deliberate behaviour change, app hash unchanged)"
 result: "Partial and scope-changed by the owner decision 2026-12-10. Done: tested order (internal/bot/tuner_order_test.go: matrix over two classes and two heroes, adjacent pairs, doc marker check), docs/knobs.md section 1, effective-config Limits and the ladder.go comment state it; dashboard edit now beats an earned automation (bot.NewTunerAuto, cmd/d2bot automationPost; tests in internal/bot, internal/automation, cmd/d2bot). Not done: AC2 (effcfg table vs bot for lab and scenario rows) and the merge of the three sites (the table test shows no disagreement). Behaviour change is intended (AC4/AC5 superseded by the owner line); effcfg hash bfaf8094fdc6 for --app unchanged (go run ./cmd/effcfg --app --check). Env-dependent hash fix is agent/shipdigest. Not verified live."

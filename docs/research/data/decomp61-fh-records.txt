@@ -1,0 +1,326 @@
+# monsters: sandraider1 sandraider6
+0	sandraider1	0	0	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:815 4:a10 5:2 13:1225
+0	sandraider1	0	6	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:73e 4:9fc 5:2 13:113a
+0	sandraider1	0	0	life	134217472	134217472
+0	sandraider1	0	6	life	134217472	134212827
+0	sandraider1	0	7	life	134212827	134217472
+0	sandraider1	1	0	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:8c3 4:95a 5:2 13:121d
+0	sandraider1	1	6	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:78c 4:944 5:2 13:10d0
+0	sandraider1	1	0	life	134217472	134217472
+0	sandraider1	1	6	life	134217472	134212835
+0	sandraider1	1	7	life	134212835	134217472
+0	sandraider1	2	0	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:8d3 4:9e9 5:2 13:12bc
+0	sandraider1	2	6	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:8ef 4:970 5:2 13:125f
+0	sandraider1	2	0	life	134217472	134217472
+0	sandraider1	2	6	life	134217472	134212676
+0	sandraider1	2	7	life	134212676	134217472
+0	sandraider1	3	0	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:72d 4:915 5:2 13:1042
+0	sandraider1	3	6	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:7c7 4:927 5:2 13:10ee
+0	sandraider1	3	0	life	134217472	134217472
+0	sandraider1	3	6	life	134217472	134213310
+0	sandraider1	3	7	life	134213310	134217472
+0	sandraider1	4	0	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:ff8 4:1224 5:2 13:221c 18:10
+0	sandraider1	4	6	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:711 4:91e 5:2 13:102f
+0	sandraider1	4	0	life	134217472	134217472
+0	sandraider1	4	6	life	134217472	134208740
+0	sandraider1	4	7	life	134208740	134217472
+0	sandraider1	5	0	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:737 4:a72 5:2 13:11a9
+0	sandraider1	5	6	apply	lvl	1	mode	14	start	1	stats	7	9	9	11	w	0:20 1:1 2:7bc 4:9a2 5:2 13:115e
+0	sandraider1	5	0	life	134217472	134217472
+0	sandraider1	5	6	life	134217472	134212951
+0	sandraider1	5	7	life	134212951	134217472
+0	sandraider6	0	0	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:25ba 4:2db6 5:2 13:5370 18:10
+0	sandraider6	0	6	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:12e3 4:1981 5:2 13:2c64
+0	sandraider6	0	14	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:1466 4:1770 5:2 13:2bd6
+0	sandraider6	0	0	life	134217472	134217472
+0	sandraider6	0	6	life	134217472	134196112
+0	sandraider6	0	7	life	134196112	134217472
+0	sandraider6	0	14	life	134217472	134206108
+0	sandraider6	0	15	life	134206108	134217472
+0	sandraider6	1	0	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:1201 4:18af 5:2 13:2ab0
+0	sandraider6	1	6	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:12cb 4:162b 5:2 13:28f6
+0	sandraider6	1	14	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:13e6 4:19cc 5:2 13:2db2
+0	sandraider6	1	0	life	134217472	134217472
+0	sandraider6	1	6	life	134217472	134206544
+0	sandraider6	1	7	life	134206544	134217472
+0	sandraider6	1	14	life	134217472	134206986
+0	sandraider6	1	15	life	134206986	134217472
+0	sandraider6	2	0	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:141b 4:1af1 5:2 13:2f0c
+0	sandraider6	2	6	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:14c8 4:1828 5:2 13:2cf0
+0	sandraider6	2	14	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:1250 4:18d0 5:2 13:2b20
+0	sandraider6	2	0	life	134217472	134217472
+0	sandraider6	2	6	life	134217472	134205428
+0	sandraider6	2	7	life	134205428	134217472
+0	sandraider6	2	14	life	134217472	134205968
+0	sandraider6	2	15	life	134205968	134217472
+0	sandraider6	3	0	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:10cb 4:1628 5:2 13:26f3
+0	sandraider6	3	6	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:109d 4:1882 5:2 13:291f
+0	sandraider6	3	14	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:1244 4:1927 5:2 13:2b6b
+0	sandraider6	3	0	life	134217472	134217472
+0	sandraider6	3	6	life	134217472	134207501
+0	sandraider6	3	7	life	134207501	134217472
+0	sandraider6	3	14	life	134217472	134206945
+0	sandraider6	3	15	life	134206945	134217472
+0	sandraider6	4	0	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:13c0 4:18b9 5:2 13:2c79
+0	sandraider6	4	6	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:143b 4:15d0 5:2 13:2a0b
+0	sandraider6	4	14	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:1461 4:1a11 5:2 13:2e72
+0	sandraider6	4	0	life	134217472	134217472
+0	sandraider6	4	6	life	134217472	134206087
+0	sandraider6	4	7	life	134206087	134217472
+0	sandraider6	4	14	life	134217472	134206709
+0	sandraider6	4	15	life	134206709	134217472
+0	sandraider6	5	0	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:1047 4:1525 5:2 13:256c
+0	sandraider6	5	6	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:10f7 4:1811 5:2 13:2908
+0	sandraider6	5	14	apply	lvl	6	mode	14	start	1	stats	16	21	21	27	w	0:20 1:1 2:115d 4:1861 5:2 13:29be
+0	sandraider6	5	0	life	134217472	134217472
+0	sandraider6	5	6	life	134217472	134207892
+0	sandraider6	5	7	life	134207892	134217472
+0	sandraider6	5	14	life	134217472	134206968
+0	sandraider6	5	15	life	134206968	134217472
+1	sandraider1	0	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1a15 4:2910 5:2 13:4325
+1	sandraider1	0	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1a15 4:2910 5:2 13:4325
+1	sandraider1	0	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:183e 4:2bfc 5:2 13:443a
+1	sandraider1	0	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:183e 4:2bfc 5:2 13:443a
+1	sandraider1	0	0	life	134217472	134217472
+1	sandraider1	0	6	life	134217472	134200283
+1	sandraider1	0	7	life	134200283	134217472
+1	sandraider1	1	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1cc3 4:255a 5:2 13:421d
+1	sandraider1	1	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1cc3 4:255a 5:2 13:421d
+1	sandraider1	1	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1e8c 4:2544 5:2 13:43d0
+1	sandraider1	1	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1e8c 4:2544 5:2 13:43d0
+1	sandraider1	1	0	life	134217472	134217472
+1	sandraider1	1	6	life	134217472	134200547
+1	sandraider1	1	7	life	134200547	134217472
+1	sandraider1	2	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1bd3 4:2ae9 5:2 13:46bc
+1	sandraider1	2	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1bd3 4:2ae9 5:2 13:46bc
+1	sandraider1	2	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1def 4:2670 5:2 13:445f
+1	sandraider1	2	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1def 4:2670 5:2 13:445f
+1	sandraider1	2	0	life	134217472	134217472
+1	sandraider1	2	6	life	134217472	134199364
+1	sandraider1	2	7	life	134199364	134217472
+1	sandraider1	3	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1c2d 4:2a15 5:2 13:4642
+1	sandraider1	3	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1c2d 4:2a15 5:2 13:4642
+1	sandraider1	3	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1cc7 4:2c27 5:2 13:48ee
+1	sandraider1	3	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1cc7 4:2c27 5:2 13:48ee
+1	sandraider1	3	0	life	134217472	134217472
+1	sandraider1	3	6	life	134217472	134199486
+1	sandraider1	3	7	life	134199486	134217472
+1	sandraider1	4	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:35f8 4:4e24 5:2 13:841c 18:10
+1	sandraider1	4	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:35f8 4:4e24 5:2 13:841c 18:10
+1	sandraider1	4	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1911 4:271e 5:2 13:402f
+1	sandraider1	4	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1911 4:271e 5:2 13:402f
+1	sandraider1	4	0	life	134217472	134217472
+1	sandraider1	4	6	life	134217472	134183652
+1	sandraider1	4	7	life	134183652	134217472
+1	sandraider1	5	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1837 4:2972 5:2 13:41a9
+1	sandraider1	5	0	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:1837 4:2972 5:2 13:41a9
+1	sandraider1	5	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:18bc 4:26a2 5:2 13:3f5e
+1	sandraider1	5	6	apply	lvl	4	mode	14	start	1	stats	24	31	37	46	w	0:20 1:1 2:18bc 4:26a2 5:2 13:3f5e
+1	sandraider1	5	0	life	134217472	134217472
+1	sandraider1	5	6	life	134217472	134200663
+1	sandraider1	5	7	life	134200663	134217472
+1	sandraider6	0	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:35ba 4:47b6 5:2 13:7d70 18:10
+1	sandraider6	0	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:35ba 4:47b6 5:2 13:7d70 18:10
+1	sandraider6	0	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ee3 4:2681 5:2 13:4564
+1	sandraider6	0	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ee3 4:2681 5:2 13:4564
+1	sandraider6	0	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b66 4:2770 5:2 13:42d6
+1	sandraider6	0	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b66 4:2770 5:2 13:42d6
+1	sandraider6	0	0	life	134217472	134217472
+1	sandraider6	0	6	life	134217472	134185360
+1	sandraider6	0	7	life	134185360	134217472
+1	sandraider6	0	14	life	134217472	134199708
+1	sandraider6	0	15	life	134199708	134217472
+1	sandraider6	1	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1d01 4:22af 5:2 13:3fb0
+1	sandraider6	1	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1d01 4:22af 5:2 13:3fb0
+1	sandraider6	1	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1bcb 4:262b 5:2 13:41f6
+1	sandraider6	1	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1bcb 4:262b 5:2 13:41f6
+1	sandraider6	1	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ee6 4:26cc 5:2 13:45b2
+1	sandraider6	1	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ee6 4:26cc 5:2 13:45b2
+1	sandraider6	1	0	life	134217472	134217472
+1	sandraider6	1	6	life	134217472	134201168
+1	sandraider6	1	7	life	134201168	134217472
+1	sandraider6	1	14	life	134217472	134200586
+1	sandraider6	1	15	life	134200586	134217472
+1	sandraider6	2	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b1b 4:27f1 5:2 13:430c
+1	sandraider6	2	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b1b 4:27f1 5:2 13:430c
+1	sandraider6	2	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:19c8 4:1f28 5:2 13:38f0
+1	sandraider6	2	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:19c8 4:1f28 5:2 13:38f0
+1	sandraider6	2	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1c50 4:1fd0 5:2 13:3c20
+1	sandraider6	2	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1c50 4:1fd0 5:2 13:3c20
+1	sandraider6	2	0	life	134217472	134217472
+1	sandraider6	2	6	life	134217472	134200308
+1	sandraider6	2	7	life	134200308	134217472
+1	sandraider6	2	14	life	134217472	134202896
+1	sandraider6	2	15	life	134202896	134217472
+1	sandraider6	3	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ccb 4:2328 5:2 13:3ff3
+1	sandraider6	3	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ccb 4:2328 5:2 13:3ff3
+1	sandraider6	3	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1c9d 4:1f82 5:2 13:3c1f
+1	sandraider6	3	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1c9d 4:1f82 5:2 13:3c1f
+1	sandraider6	3	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1844 4:2327 5:2 13:3b6b
+1	sandraider6	3	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1844 4:2327 5:2 13:3b6b
+1	sandraider6	3	0	life	134217472	134217472
+1	sandraider6	3	6	life	134217472	134201101
+1	sandraider6	3	7	life	134201101	134217472
+1	sandraider6	3	14	life	134217472	134202081
+1	sandraider6	3	15	life	134202081	134217472
+1	sandraider6	4	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ec0 4:1fb9 5:2 13:3e79
+1	sandraider6	4	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1ec0 4:1fb9 5:2 13:3e79
+1	sandraider6	4	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b3b 4:1fd0 5:2 13:3b0b
+1	sandraider6	4	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b3b 4:1fd0 5:2 13:3b0b
+1	sandraider6	4	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1d61 4:2111 5:2 13:3e72
+1	sandraider6	4	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1d61 4:2111 5:2 13:3e72
+1	sandraider6	4	0	life	134217472	134217472
+1	sandraider6	4	6	life	134217472	134201479
+1	sandraider6	4	7	life	134201479	134217472
+1	sandraider6	4	14	life	134217472	134202357
+1	sandraider6	4	15	life	134202357	134217472
+1	sandraider6	5	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1847 4:2525 5:2 13:3d6c
+1	sandraider6	5	0	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1847 4:2525 5:2 13:3d6c
+1	sandraider6	5	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1cf7 4:1f11 5:2 13:3c08
+1	sandraider6	5	6	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1cf7 4:1f11 5:2 13:3c08
+1	sandraider6	5	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b5d 4:2561 5:2 13:40be
+1	sandraider6	5	14	apply	lvl	9	mode	14	start	1	stats	24	31	31	40	w	0:20 1:1 2:1b5d 4:2561 5:2 13:40be
+1	sandraider6	5	0	life	134217472	134217472
+1	sandraider6	5	6	life	134217472	134201748
+1	sandraider6	5	7	life	134201748	134217472
+1	sandraider6	5	14	life	134217472	134202104
+1	sandraider6	5	15	life	134202104	134217472
+2	sandraider1	0	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:248a 4:8310 5:2 13:a79a
+2	sandraider1	0	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:248a 4:8310 5:2 13:a79a
+2	sandraider1	0	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:248a 4:8310 5:2 13:a79a
+2	sandraider1	0	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:241f 4:6afc 5:2 13:8f1b
+2	sandraider1	0	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:241f 4:6afc 5:2 13:8f1b
+2	sandraider1	0	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:241f 4:6afc 5:2 13:8f1b
+2	sandraider1	0	0	life	134217472	134217472
+2	sandraider1	0	6	life	134217472	134174566
+2	sandraider1	0	7	life	134174566	134217472
+2	sandraider1	1	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1ee1 4:705a 5:2 13:8f3b
+2	sandraider1	1	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1ee1 4:705a 5:2 13:8f3b
+2	sandraider1	1	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1ee1 4:705a 5:2 13:8f3b
+2	sandraider1	1	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2146 4:7044 5:2 13:918a
+2	sandraider1	1	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2146 4:7044 5:2 13:918a
+2	sandraider1	1	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2146 4:7044 5:2 13:918a
+2	sandraider1	1	0	life	134217472	134217472
+2	sandraider1	1	6	life	134217472	134180805
+2	sandraider1	1	7	life	134180805	134217472
+2	sandraider1	2	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1ee9 4:7ee9 5:2 13:9dd2
+2	sandraider1	2	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1ee9 4:7ee9 5:2 13:9dd2
+2	sandraider1	2	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1ee9 4:7ee9 5:2 13:9dd2
+2	sandraider1	2	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:20f7 4:8670 5:2 13:a767
+2	sandraider1	2	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:20f7 4:8670 5:2 13:a767
+2	sandraider1	2	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:20f7 4:8670 5:2 13:a767
+2	sandraider1	2	0	life	134217472	134217472
+2	sandraider1	2	6	life	134217472	134177070
+2	sandraider1	2	7	life	134177070	134217472
+2	sandraider1	3	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2216 4:8415 5:2 13:a62b
+2	sandraider1	3	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2216 4:8415 5:2 13:a62b
+2	sandraider1	3	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2216 4:8415 5:2 13:a62b
+2	sandraider1	3	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1f63 4:8627 5:2 13:a58a
+2	sandraider1	3	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1f63 4:8627 5:2 13:a58a
+2	sandraider1	3	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:1f63 4:8627 5:2 13:a58a
+2	sandraider1	3	0	life	134217472	134217472
+2	sandraider1	3	6	life	134217472	134174933
+2	sandraider1	3	7	life	134174933	134217472
+2	sandraider1	4	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:42fc 4:f024 5:2 13:13320 18:10
+2	sandraider1	4	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:42fc 4:f024 5:2 13:13320 18:10
+2	sandraider1	4	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:42fc 4:f024 5:2 13:13320 18:10
+2	sandraider1	4	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2408 4:7e1e 5:2 13:a226
+2	sandraider1	4	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2408 4:7e1e 5:2 13:a226
+2	sandraider1	4	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:2408 4:7e1e 5:2 13:a226
+2	sandraider1	4	0	life	134217472	134217472
+2	sandraider1	4	6	life	134217472	134138848
+2	sandraider1	4	7	life	134138848	134204383
+2	sandraider1	4	8	life	134204383	134217472
+2	sandraider1	5	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:201b 4:7172 5:2 13:918d
+2	sandraider1	5	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:201b 4:7172 5:2 13:918d
+2	sandraider1	5	0	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:201b 4:7172 5:2 13:918d
+2	sandraider1	5	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:245e 4:74a2 5:2 13:9900
+2	sandraider1	5	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:245e 4:74a2 5:2 13:9900
+2	sandraider1	5	6	apply	lvl	8	mode	14	start	1	stats	60	76	106	136	w	0:20 1:1 2:245e 4:74a2 5:2 13:9900
+2	sandraider1	5	0	life	134217472	134217472
+2	sandraider1	5	6	life	134217472	134180211
+2	sandraider1	5	7	life	134180211	134217472
+2	sandraider6	0	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:4add 4:9fb6 5:2 13:ea93 18:10
+2	sandraider6	0	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:4add 4:9fb6 5:2 13:ea93 18:10
+2	sandraider6	0	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:4add 4:9fb6 5:2 13:ea93 18:10
+2	sandraider6	0	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2071 4:5e81 5:2 13:7ef2
+2	sandraider6	0	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2071 4:5e81 5:2 13:7ef2
+2	sandraider6	0	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2071 4:5e81 5:2 13:7ef2
+2	sandraider6	0	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2533 4:5270 5:2 13:77a3
+2	sandraider6	0	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2533 4:5270 5:2 13:77a3
+2	sandraider6	0	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2533 4:5270 5:2 13:77a3
+2	sandraider6	0	0	life	134217472	134217472
+2	sandraider6	0	6	life	134217472	134157421
+2	sandraider6	0	7	life	134157421	134217472
+2	sandraider6	0	14	life	134217472	134184974
+2	sandraider6	0	15	life	134184974	134217472
+2	sandraider6	1	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2180 4:51af 5:2 13:732f
+2	sandraider6	1	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2180 4:51af 5:2 13:732f
+2	sandraider6	1	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2180 4:51af 5:2 13:732f
+2	sandraider6	1	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2565 4:612b 5:2 13:8690
+2	sandraider6	1	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2565 4:612b 5:2 13:8690
+2	sandraider6	1	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2565 4:612b 5:2 13:8690
+2	sandraider6	1	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:21f3 4:52cc 5:2 13:74bf
+2	sandraider6	1	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:21f3 4:52cc 5:2 13:74bf
+2	sandraider6	1	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:21f3 4:52cc 5:2 13:74bf
+2	sandraider6	1	0	life	134217472	134217472
+2	sandraider6	1	6	life	134217472	134187985
+2	sandraider6	1	7	life	134187985	134217472
+2	sandraider6	1	14	life	134217472	134183024
+2	sandraider6	1	15	life	134183024	134217472
+2	sandraider6	2	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:200d 4:59f1 5:2 13:79fe
+2	sandraider6	2	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:200d 4:59f1 5:2 13:79fe
+2	sandraider6	2	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:200d 4:59f1 5:2 13:79fe
+2	sandraider6	2	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:1ee4 4:4f28 5:2 13:6e0c
+2	sandraider6	2	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:1ee4 4:4f28 5:2 13:6e0c
+2	sandraider6	2	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:1ee4 4:4f28 5:2 13:6e0c
+2	sandraider6	2	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:23a8 4:5dd0 5:2 13:8178
+2	sandraider6	2	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:23a8 4:5dd0 5:2 13:8178
+2	sandraider6	2	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:23a8 4:5dd0 5:2 13:8178
+2	sandraider6	2	0	life	134217472	134217472
+2	sandraider6	2	6	life	134217472	134186242
+2	sandraider6	2	7	life	134186242	134217472
+2	sandraider6	2	14	life	134217472	134189300
+2	sandraider6	2	15	life	134189300	134217472
+2	sandraider6	3	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2365 4:5b28 5:2 13:7e8d
+2	sandraider6	3	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2365 4:5b28 5:2 13:7e8d
+2	sandraider6	3	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2365 4:5b28 5:2 13:7e8d
+2	sandraider6	3	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:244e 4:5b82 5:2 13:7fd0
+2	sandraider6	3	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:244e 4:5b82 5:2 13:7fd0
+2	sandraider6	3	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:244e 4:5b82 5:2 13:7fd0
+2	sandraider6	3	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:25a2 4:4e27 5:2 13:73c9
+2	sandraider6	3	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:25a2 4:4e27 5:2 13:73c9
+2	sandraider6	3	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:25a2 4:4e27 5:2 13:73c9
+2	sandraider6	3	0	life	134217472	134217472
+2	sandraider6	3	6	life	134217472	134185075
+2	sandraider6	3	7	life	134185075	134217472
+2	sandraider6	3	14	life	134217472	134184752
+2	sandraider6	3	15	life	134184752	134217472
+2	sandraider6	4	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2060 4:55b9 5:2 13:7619
+2	sandraider6	4	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2060 4:55b9 5:2 13:7619
+2	sandraider6	4	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2060 4:55b9 5:2 13:7619
+2	sandraider6	4	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:259d 4:54d0 5:2 13:7a6d
+2	sandraider6	4	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:259d 4:54d0 5:2 13:7a6d
+2	sandraider6	4	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:259d 4:54d0 5:2 13:7a6d
+2	sandraider6	4	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:21b0 4:4f11 5:2 13:70c1
+2	sandraider6	4	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:21b0 4:4f11 5:2 13:70c1
+2	sandraider6	4	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:21b0 4:4f11 5:2 13:70c1
+2	sandraider6	4	0	life	134217472	134217472
+2	sandraider6	4	6	life	134217472	134187239
+2	sandraider6	4	7	life	134187239	134217472
+2	sandraider6	4	14	life	134217472	134186131
+2	sandraider6	4	15	life	134186131	134217472
+2	sandraider6	5	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2023 4:4c25 5:2 13:6c48
+2	sandraider6	5	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2023 4:4c25 5:2 13:6c48
+2	sandraider6	5	0	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:2023 4:4c25 5:2 13:6c48
+2	sandraider6	5	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:227b 4:4d11 5:2 13:6f8c
+2	sandraider6	5	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:227b 4:4d11 5:2 13:6f8c
+2	sandraider6	5	6	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:227b 4:4d11 5:2 13:6f8c
+2	sandraider6	5	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:242e 4:6161 5:2 13:858f
+2	sandraider6	5	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:242e 4:6161 5:2 13:858f
+2	sandraider6	5	14	apply	lvl	13	mode	14	start	1	stats	60	76	76	98	w	0:20 1:1 2:242e 4:6161 5:2 13:858f
+2	sandraider6	5	0	life	134217472	134217472
+2	sandraider6	5	6	life	134217472	134189752
+2	sandraider6	5	7	life	134189752	134217472
+2	sandraider6	5	14	life	134217472	134188916
+2	sandraider6	5	15	life	134188916	134217472

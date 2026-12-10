@@ -1,0 +1,4 @@
+sandraider1 diff 0 unit_level 13 skill_level 1 skill_tohit_bonus 20 target_level 1 target_defence 500 AR_A1 213 AR_S1 305 N 3000 chain 0.5583 roll_A1 0.5843 roll_S1 0.7313
+sandraider1 diff 1 unit_level 36 skill_level 4 skill_tohit_bonus 50 target_level 36 target_defence 2200 AR_A1 1291 AR_S1 1845 N 3000 chain 0.3723 roll_A1 0.3663 roll_S1 0.4567
+sandraider6 diff 0 unit_level 33 skill_level 6 skill_tohit_bonus 70 target_level 1 target_defence 3000 AR_A1 513 AR_S1 855 N 3000 chain 0.3150 roll_A1 0.4560 roll_S1 0.4357
+sandraider3 diff 2 unit_level 67 skill_level 10 skill_tohit_bonus 110 target_level 67 target_defence 9000 AR_A1 4767 AR_S1 6810 N 3000 chain 0.3543 roll_A1 0.3523 roll_S1 0.4143
