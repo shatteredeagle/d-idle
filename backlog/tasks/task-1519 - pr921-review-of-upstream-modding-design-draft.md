@@ -20,6 +20,8 @@ owns:
   - "docs/upstream/"
 exclusive: []
 contracts: []
+result: "Draft review of upstream PR 921 (modding design) written to docs/upstream/pr921-modding-design-review-DRAFT.md with evidence appendix; docs only, not posted, not verified live."
+evidence: "docs/upstream/pr921-modding-design-review-DRAFT.md evidence appendix (static reading of the PR text and repo docs; no live drill)"
 ---
 
 ## Description
