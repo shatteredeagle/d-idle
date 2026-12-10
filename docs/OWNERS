@@ -407,6 +407,7 @@ docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/mac-lab.md  live-agent  maclab
+docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
 docs/process/route-sweeps.md  credit-runner  sweepnight
@@ -890,6 +891,8 @@ tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
+tools/night.sh  credit-runner  nightsh
+tools/night_test.sh  credit-runner  nightsh
 tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
