@@ -188,6 +188,8 @@ cmd/d2scenario/herostage_test.go  credit-runner  dangerscore
 cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  dangerscore
+cmd/d2scenario/run.go  credit-runner  saveedit
+cmd/d2scenario/saveedit_test.go  credit-runner  saveedit
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/smokegame.go  credit-runner  dangerscore
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
@@ -399,6 +401,7 @@ docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
+docs/process/proving-ground.md  credit-runner  saveedit
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft
@@ -780,9 +783,14 @@ internal/resource/town.go  credit-runner  beltrefill
 internal/resource/tuning.go  credit-runner  beltrefill
 internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/types.go  credit-runner  beltrefill
+internal/scenario/earned.go  credit-runner  saveedit
 internal/scenario/geartier_test.go  credit-runner  arenagates
+internal/scenario/saveedit.go  credit-runner  saveedit
+internal/scenario/saveedit_test.go  credit-runner  saveedit
 internal/scenario/scenario.go  credit-runner  arenagates
+internal/scenario/scenario.go  credit-runner  saveedit
 internal/scenario/setup.go  credit-runner  arenagates
+internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
