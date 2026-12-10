@@ -23,6 +23,7 @@ owns:
   - "internal/boss/sim_test.go"
 exclusive: []
 contracts: []
+result: 'W-BAALWALK and W-WAVES done (offline, fakes only, not verified live); W-ACT4SEALS and Decrepify not done. Red on the old code (scratch copy plus no-behaviour shims): TestRunWavesWalkingBaalIsWaitedFor "the loop attacked Baal in his walking form (class 559)"; TestRunBaalRetriesThePortalClickUntilItOpens "wanted area 132, in 131 uses [563]"; TestRunBaalGivesUpOnThePortalAfterThirtySeconds "portal clicked 1 times"; TestRunWavesFightsAStragglerOutsideTheRectangle "run timed out"; TestRunWavesRaisesWhenTheWaveStalls "got run timed out"; TestBlocksWaveBoundary. Build-specific: none. effcfg bfaf8094fdc6 unchanged.'
 ---
 
 ## Description
