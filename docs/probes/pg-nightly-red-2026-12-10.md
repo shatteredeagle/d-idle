@@ -18,6 +18,6 @@ Author: agent pgnight (weekly review 2026-12-09, action A-3). Tags: V = read fro
 - `/pg` 404: the board (ops repo, `agentstatus`) has no `/pg` route at all; no link to it exists in this repo except the generated banner, which now says so. Building the page is an ops-repo task (data: `d2scenario ledger page-json`, read by `internal/scenario/pgpage.go` PGPageVersion 1).
 
 ## Next steps (U, owner decides)
-1. Triage the three red families with one lab run each in the 23:00 to 07:00 EST window (board first: run `board.sm.stop-idempotent` Paladin 11 with `-parallel 1`; if green, the family is load flake and the API trigger times need a virtual-time trigger).
+1. Triage the three red families with one lab run each in the 00:00 to 08:30 EST window (owner decision 2026-12-10) (board first: run `board.sm.stop-idempotent` Paladin 11 with `-parallel 1`; if green, the family is load flake and the API trigger times need a virtual-time trigger).
 2. Set `D2D_BIN_SANDBOX` in the nightly env or tag `cain.scroll.sandbox` tier none for the nightly.
 3. Ops repo: ledger pull from the mirror, `/pg` route, age tile.

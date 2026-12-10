@@ -970,6 +970,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `upstream/drafts/`
 
 - [cold-enchanted-length.md](upstream/drafts/cold-enchanted-length.md): Draft (local, NOT posted): "Cold Enchanted chills for its level x 5 + 100 frames (FUN_005a1c70)" (status: r4, ready for the verifier's second pass (prprep2, 2026-11-11). Branch `fid/cold-enchanted-length-r4` on...)
+- [duriel-hf-level.md](upstream/drafts/duriel-hf-level.md): DRAFT (not posted; needs the owner's go): Duriel's own aura takes his skill level, not aip1 (status: REFUTED 2026-12-10 by decomp58c, see docs/research/decomp58c-duriel-hf-verify-2026-12-10.md: game.exe sets...)
 - [hitrec-interrupt.md](upstream/drafts/hitrec-interrupt.md): Draft (local, NOT posted): "A hit interrupts a swing or cast whose skill allows it" (P04) (status: 2026-11-15 (card prfix7, TASK-509). Fork branch `fid/hitrec-interrupt-r3` (private fork remote only), two...)
 - [hitrec-knock-in-hit.md](upstream/drafts/hitrec-knock-in-hit.md): Draft (local, NOT posted): "A knocking hit does not start a knockback in a get-hit" (P03c) (status: 2026-11-15 (card decomp27, supersedes the decomp26 candidate note). Fork branch `fid/knock-in-gethit-r1`...)
 - [hitrec-modes.md](upstream/drafts/hitrec-modes.md): Draft (local, NOT posted): "A player's block holds game.exe's length" (status: r2, **all required changes of the verifier done** (card prfix2, 2026-11-14; verifier report...)
@@ -1266,6 +1267,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
+- [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)
 - [act2-offline-results-2026-12-10.md](probes/act2-offline-results-2026-12-10.md): Act 2 offline validation, results (2026-12-10) (status: probe result (card act2off). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2; earlier...)
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
@@ -1288,6 +1290,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [autoalloc-lab-2026-11-28.md](probes/autoalloc-lab-2026-11-28.md): agency.autoAlloc: the five points.autoalloc-* scenarios on the lab, 2026-11-28 (status: current (lab operator autoalloc, no task card; docs and one scenario-fix card only, hidden lab slots, no...)
 - [autoalloc-necro-summoner-default-2026-11-23.md](probes/autoalloc-necro-summoner-default-2026-11-23.md): Necromancer Summoner auto-alloc: what the table says, which default (2026-11-23) (status: recommendation, no data defaults changed here (the build-choice card owns `defaultVariant`).)
 - [awaydensity-2026-12.md](probes/awaydensity-2026-12.md): awaydensity (TASK-2026), 2026-12-05
+- [baal-unlock-synthetic-2026-12-10.md](probes/baal-unlock-synthetic-2026-12-10.md): Baal unlock detection, synthetic save (gate G7) (status: evidence for gate G7. SYNTHETIC SAVE, mechanics only, not a real Baal kill (owner decision 2026-12-10).)
 - [backlog-drift-2026-11-29.md](probes/backlog-drift-2026-11-29.md): Backlog drift, category B (Done with unticked boxes), 2026-11-29
 - [backlog-inprogress-2026-11-29.md](probes/backlog-inprogress-2026-11-29.md): In Progress triage, 2026-11-29 (status: one-off record of card `boardfix`. The permanent rule and tools are in docs/backlog-howto.md, "The board...)
 - [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
@@ -1522,7 +1525,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [neo-incident-2026-12-05.md](probes/neo-incident-2026-12-05.md): Neo incident 2026-12-05 12:30: a surrounded Paladin that did not swing (status: current analysis of one owner report (card neoincident, TASK-1890). Evidence: the Neo's bot, viewer and...)
 - [nest-fight-2026-12-05.md](probes/nest-fight-2026-12-05.md): Nested fight inside a crowd retreat (cards nestfight 1891, pinfirst 1892, stallwatch 1893) (status: current. Fix and measurement for the Neo incident of 2026-12-05 (docs/probes/neo-incident-2026-12-05.md,...)
 - [night-log-2026-11-28.md](probes/night-log-2026-11-28.md): Night log 2026-11-28 (coordinator, unattended) (status: living. One line per coordinator tick. Rules: memory 'OVERNIGHT RULES' of 2026-11-28 00:30 (model:...)
-- [night-plan-2026-12-10.md](probes/night-plan-2026-12-10.md): Night plan, worker-host window 2026-12-10 23:00 to 07:00 EST (docs only, nothing started)
+- [night-plan-2026-12-10.md](probes/night-plan-2026-12-10.md): Night plan, worker-host window 2026-12-10 23:00 to 07:00 EST (docs only, nothing started) (status: window and slot count superseded by `docs/probes/night-plan-v2-2026-12-10.md` (00:00 to 08:30 EST, up to 8...)
+- [night-plan-v2-2026-12-10.md](probes/night-plan-v2-2026-12-10.md): Night plan v2, worker-host window 2026-12-11 00:00 to 08:30 EST (docs only, nothing started) (status: current; replaces the schedule of `docs/probes/night-plan-2026-12-10.md` (its 23:00 to 07:00, 3-slot...)
 - [official-cert-2026-12-06.md](probes/official-cert-2026-12-06.md): Certifying run of the two official Andariel rows from town (2026-12-06) (status: current (card officialcert, TASK-2838). Follows officialtown (TASK-2655,...)
 - [official-rows-label-2026-12-08.md](probes/official-rows-label-2026-12-08.md): Official Andariel rows: why every cell prints `Unverified, OFFICIAL [CHEATED setup]` (status: current (card labelrows, diagnosis only; no label rule, gate or classifier changed, nothing relabelled)....)
 - [official-town-2026-12-06.md](probes/official-town-2026-12-06.md): Official Andariel rows from town, Paladin and Sorceress, n = 10 each (2026-12-06) (status: current (card officialtown, TASK-2655). Tags: V = read from the runner results named below, U = not shown.)
