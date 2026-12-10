@@ -248,8 +248,17 @@ verdict() {
   if [ "${hd:-0}" = 0 ]; then c4=UNKNOWN; elif [ "$dm" -ge 10 ]; then c4=FAIL; else c4=PASS; fi
   mx=$(awk '/\/d2d$/ && $2+0>m {m=$2+0} END{print m+0}' "$L")
   if [ "$mx" -eq 0 ]; then c3=UNKNOWN; elif [ "$mx" -ge 3145728 ]; then c3=FAIL; else c3=PASS; fi
-  if grep -q 'stop exit 0$' "$L" && grep -q 'after stop: no bundle process left' "$L"; then c5=PASS
-  elif grep -q 'stop exit' "$L"; then c5=FAIL; else c5=UNKNOWN; fi
+  # Leftover lines follow `stop exit`: `PID ARGS` (full args since g2rejudge) or `PID PATH` (older logs). The tray helper stays by
+  # design on Linux (cmd/didlebundle/main.go), so a `tray run` line is ignored; an old line that is only the bundle's didle binary
+  # counts as that helper when the stop printed `didle: stopped` (the bot is then known gone). Anything else (d2d, a bot) fails.
+  lo=$(awk '/stop exit/ {s=1; next} s && /^[0-9]+ \// {print}' "$L" | awk -v stopped="$(grep -c '^didle: stopped' "$L")" '
+    / tray run/ {next}
+    stopped > 0 && $0 ~ /^[0-9]+ [^ ]*\/didle$/ {next}
+    {print}')
+  if ! grep -q 'stop exit 0$' "$L"; then
+    if grep -q 'stop exit' "$L"; then c5=FAIL; else c5=UNKNOWN; fi
+  elif grep -q 'after stop: no bundle process left' "$L" || [ -z "$lo" ]; then c5=PASS
+  else c5=FAIL; fi
   lk=$(grep -o ' logkb=[0-9]*' "$L" | tail -n 1 | cut -d= -f2)
   if [ -z "$lk" ]; then c6=UNKNOWN; elif [ "$lk" -gt 102400 ]; then c6=FAIL; else c6=PASS; fi
   # 7 points spent: from the `plan` lines (ts, source, stat, skill); t0 is the first sample

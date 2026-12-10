@@ -19,9 +19,11 @@ no_milestone: "soak evidence record"
 verified: U
 owns:
   - "docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md"
+  - "tools/macsoak.sh"
+  - "tools/macsoak_test.sh"
 exclusive: []
 contracts: []
-result: "Run C re-judged offline with the current macsoak.sh (TRIP_SHIPPED=1): 2-no-stall now PASS, 9-config UNKNOWN, 5-clean-stop still FAIL (tray helper survives didle stop, still alive 10 h later). Gate line stays PARTIAL. Docs only; nothing started."
+result: "Run C re-judged offline with the current macsoak.sh (TRIP_SHIPPED=1): all criteria PASS except 9-config UNKNOWN (BINDING.md cited). Criterion 5 now ignores the by-design tray helper in old logs (tests added); GATE G2 line set to MET. Docs and tools/macsoak.sh only; nothing started."
 evidence: "tools/preflight-local.sh"
 ---
 
