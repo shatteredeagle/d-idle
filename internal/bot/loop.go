@@ -1115,7 +1115,7 @@ func (r *Runner) antidoteStock() int {
 		return 0
 	}
 	// the encounter row of the boss carries the community count (card bosscure); no enabled row keeps the old two
-	h := boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class)}
+	h := boss.Hero{Class: strings.ToLower(s.Player.Class.String()), Melee: MeleeTank(s.Player.Class), Hardcore: r.Mode().Mode == Hardcore}
 	if r.e.Tune.Boss.MercShare != 0 {
 		// card mercantidote: with a living merc the row's merc share is bought on top (Koolo: 4 for the hero, 8 with a merc)
 		if stock, _, ok := boss.StockFor(boss.NameAndariel, h, mercUp()); ok {
