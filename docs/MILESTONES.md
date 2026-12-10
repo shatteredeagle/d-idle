@@ -45,7 +45,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 628 | 201 | 19 | 2 | 294 | 0 | 112 | 32% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 629 | 201 | 20 | 2 | 294 | 0 | 112 | 32% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| m-1 Friends build | 57 | 50 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-10 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs |
 | m-5 Vault tabs | 40 | 34 | 0 | 0 | 5 | 0 | 1 | 85% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs |
 | m-10 Backlog and merge tooling | 34 | 27 | 2 | 0 | 5 | 0 | 0 | 79% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c |
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
@@ -64,7 +65,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-8 Fork and upstream sync | 17 | 16 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-06 | 0 | - |
 | m-13 Dark ledger | 34 | 12 | 0 | 0 | 0 | 17 | 0 | 35% | 2026-12-04 | 22 | - |
 | m-17 Combat (legacy) | 88 | 76 | 0 | 0 | 0 | 0 | 11 | 86% | 2026-12-04 | 24 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-1 Friends build | 56 | 50 | 0 | 0 | 1 | 0 | 1 | 89% | 2026-12-03 | 14 | TASK-120 ghcrpublish |
 | m-12 Sandboxes and autodeploy | 29 | 28 | 0 | 0 | 0 | 0 | 1 | 97% | 2026-12-02 | 3 | TASK-998 flipwave2 |
 | m-4 Find the fun | 91 | 81 | 0 | 0 | 0 | 0 | 2 | 89% | 2026-11-30 | 22 | TASK-108 qdensity, TASK-115 qqueue |
 | m-2 Fidelity Gate A | 39 | 20 | 0 | 0 | 0 | 0 | 3 | 51% | 2026-11-08 | 55 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
