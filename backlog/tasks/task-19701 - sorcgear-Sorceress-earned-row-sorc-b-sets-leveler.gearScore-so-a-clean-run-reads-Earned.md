@@ -1,10 +1,13 @@
 ---
 id: TASK-19701
-title: 'sorcgear: Sorceress earned row sorc-b sets leveler.gearScore so a clean run reads Earned'
-status: Proposed
+title: >-
+  sorcgear: Sorceress earned row sorc-b sets leveler.gearScore so a clean run
+  reads Earned
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T13:29:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - bug
@@ -16,6 +19,7 @@ card: "sorcgear"
 branch: agent/sorcgear
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/golden/setup-banked.tsv"

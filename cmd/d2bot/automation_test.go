@@ -43,7 +43,7 @@ func tuningFor(t *testing.T, profile string, g *automation.Gate) env.Tuning {
 	if err != nil {
 		t.Fatal(err)
 	}
-	tu, err := bot.NewTuner(&tune, cfg, "", ladderPost(ladderOptions{on: true}), automationPost(g, cfg))
+	tu, err := bot.NewTunerAuto(&tune, cfg, "", automationPost(g, cfg), ladderPost(ladderOptions{on: true}))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -97,7 +97,7 @@ func TestAutomationLockedHeroAccountSwitch(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := bot.NewTuner(&tune, cfg, "", automationPost(fresh, cfg)); err != nil {
+		if _, err := bot.NewTunerAuto(&tune, cfg, "", automationPost(fresh, cfg)); err != nil {
 			t.Fatal(err)
 		}
 		if tune.Quests.AutoAll != 0 || tune.Resource.GearDecisions != 1 {
