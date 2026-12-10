@@ -47,7 +47,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 608 | 196 | 11 | 2 | 291 | 0 | 108 | 32% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-5 Vault tabs | 40 | 34 | 0 | 0 | 5 | 0 | 1 | 85% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs |
-| m-14 Proving Ground and lab | 131 | 119 | 2 | 0 | 7 | 0 | 1 | 91% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
+| m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
 | m-16 Quests and navigation | 120 | 109 | 1 | 0 | 4 | 0 | 5 | 91% | 2026-12-10 | 11 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-27312 placerwire |
 | m-25 Fidelity gates | 30 | 21 | 0 | 0 | 1 | 0 | 1 | 70% | 2026-12-10 | 7 | TASK-216 ready-audit |
 | m-10 Backlog and merge tooling | 32 | 27 | 0 | 0 | 5 | 0 | 0 | 84% | 2026-12-09 | 0 | - |

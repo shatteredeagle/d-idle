@@ -235,6 +235,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 166762af1 12-10 09:04 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
+- 494d7a7b2 12-10 09:02 `Merge branch 'main' into updfix` (-)
 - de310f5e0 12-10 08:59 `Merge agent/cardretire: cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded)` (cardretire)
 - ec2a384b6 12-10 08:53 `Merge agent/cardclose: Merge branch 'main' into cardclose` (cardclose)
 - cec1e6275 12-10 08:51 `Merge branch 'main' into cardclose` (-)
@@ -243,6 +245,4 @@
 - ebec5980c 12-10 08:42 `Merge agent/promote: Merge branch 'main' into promote` (promote)
 - 51a2f0282 12-10 08:42 `Merge agent/upd3: Merge branch 'main' into upd3` (upd3)
 - b5ed164d8 12-10 08:42 `Merge agent/cardtriage: Merge branch 'main' into cardtriage` (cardtriage)
-- 5c65e36cd 12-10 08:39 `Merge branch 'main' into promote` (-)
-- 18946fecd 12-10 08:39 `Merge branch 'main' into upd3` (-)
 <!-- statusgen:end -->
