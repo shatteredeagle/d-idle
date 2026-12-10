@@ -77,7 +77,7 @@ func PlanTidy(p *vaultplace.Placer, size Sizer, st *vault.Store, skip func(vault
 		switch {
 		case !r.State.Live() || (r.At != nil && r.At.Tab == vault.CubeTab):
 			continue
-		case r.InFlight || r.Stage != "" || (skip != nil && skip(r)):
+		case r.InFlight || r.Stage != "" || r.Hold != "" || (skip != nil && skip(r)):
 			fixed[r.ID] = r
 			plan.Left = append(plan.Left, TidyLeft{ID: r.ID, Name: r.Name, Why: "an order is working on it"})
 		case !known:

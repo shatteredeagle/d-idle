@@ -50,7 +50,7 @@ const (
 // VaultRoutes are the viewer paths (the page and its files, the two GET routes); VaultPostRoutes the answer ones.
 var (
 	VaultRoutes     = []string{VaultRoute, VaultItemRoute, VaultEquipGet, "/watch/vault", "/watch/vault.js", "/watch/vault-logic.js", "/watch/vault.css", "/watch/vault.json"}
-	VaultPostRoutes = []string{VaultPinRoute, VaultUnpinRoute, VaultDiscardRoute, VaultKeepRoute, VaultRevealRoute, VaultSellRoute, VaultCancelRoute, VaultPromptRoute, VaultMissedRoute, VaultEquipRoute, VaultEquipCancel, VaultCarryRoute, VaultStowRoute, VaultRevealGoldRoute, VaultRevealGoldCancelRoute, VaultSellQuote, VaultMoveRoute, VaultTabsRoute}
+	VaultPostRoutes = []string{VaultPinRoute, VaultUnpinRoute, VaultDiscardRoute, VaultKeepRoute, VaultRevealRoute, VaultSellRoute, VaultCancelRoute, VaultPromptRoute, VaultMissedRoute, VaultEquipRoute, VaultEquipCancel, VaultCarryRoute, VaultStowRoute, VaultRevealGoldRoute, VaultRevealGoldCancelRoute, VaultSellQuote, VaultMoveRoute, VaultTabsRoute, VaultTidyRoute}
 )
 
 // VaultDesk is what the routes need from the bot side (cmd/d2bot/vaultwire.go). Every field is a func read per request, so a
@@ -1174,6 +1174,9 @@ func vaultCode(err error) string {
 func (a *VaultAPI) PostHandler(o AnswerOptions, route string) http.Handler {
 	if route == VaultMoveRoute || route == VaultTabsRoute {
 		return a.tabsPost(o, route)
+	}
+	if route == VaultTidyRoute {
+		return a.tidyPost(o)
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var b vaultBody
