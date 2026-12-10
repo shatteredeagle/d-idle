@@ -18,6 +18,7 @@ lane: next
 verified: U
 result: "Fixed offline (not verified live): parking keeps both copies, preflight, active-char last, Heal, exitSwitch=7. Root cause from the owner Mac logs."
 owns:
+  - internal/watch/web/characters.json
   - "internal/charsel"
   - "cmd/d2bot/charwire.go"
   - "cmd/d2bot/charwire_test.go"
