@@ -12,6 +12,8 @@
 
 ## 1. Gate evidence needed (the ladder)
 
+Evidence naming (release/gates.json, narrowed 2026-12-10 so older or stand-in files cannot satisfy a gate): G2 is MET only when BOTH `docs/probes/linux-soak-{soaked}-rc-bound-*.md` (the shipped-config soak of the rc bundle) and `docs/probes/linux-soak-{soaked}-standin-*.md` (the stand-in 8 h soak write-up) exist and carry `GATE G2: MET`; G5 matches only `docs/probes/update-drill-real-*.md` (a drill on a real client against a real release). The pre-rc soak `linux-soak-0.1.6-2026-12-09.md` and the stand-in drill `update-drill-standin-2026-12-10.md` stay as supporting docs and are not matched.
+
 Sources of the rule: `docs/contracts/soak-gates.md` (line 149: Gate 0 drills, Gate 1 2 h soak, Gate 2 8 h soak; cheated gold or levels never count), `docs/process/run-labels.md`, owner rule on the Linux soak (shipped config parks cleanly, the stand-in judges progression), and `docs/releases/0.1.6.md` "About this release" (the rc reasons: Windows never run, Baal unlock unverified, no long soak of the exact final bundle on all three systems).
 
 | # | gate item | state today | evidence |
