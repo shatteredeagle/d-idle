@@ -238,6 +238,7 @@
 | tunefix | proposed | - | `internal/bot/tuner.go`<br>`internal/bot/tuner_test.go`<br>`internal/bot/tuner_charsel_test.go`<br>`internal/effcfg`<br>`cmd/effcfg`<br>`docs/tuning-saved-file.md` | - |
 | zeromod | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go` | - |
 | vaultaudit | proposed | - | `docs/research/vault-actions-audit-2026-12-09.md` | - |
+| vaulttip3 | proposed | - | `cmd/d2bot/vaulttip.go`<br>`internal/data/statdesc.go`<br>`internal/data/statdesc_test.go`<br>`internal/watch/web/inventory-tip.js`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/testdata`<br>`docs/vault.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -325,6 +326,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 25df4bd86 12-09 19:14 `Merge agent/vaulttip: vaulttip3: Vault tooltip shows the engine's sell price; unknown properties get a fallback line` (vaulttip)
 - c2b8ad25c 12-09 19:02 `Merge agent/vaultaudit: vaultaudit: fill card result` (vaultaudit)
 - d6967091a 12-09 18:07 `Merge agent/qwait: Merge branch 'main' into qwait` (qwait)
 - f2523bd27 12-09 18:07 `Merge agent/zeromod: Merge branch 'main' into zeromod` (zeromod)
@@ -334,5 +336,4 @@
 - 74edd6c00 12-09 17:51 `Merge branch 'main' into tunefix` (-)
 - e9b6bd2ed 12-09 17:48 `Merge agent/linuxsoak3: Merge branch 'main' into linuxsoak3` (linuxsoak3)
 - 91f4221ce 12-09 17:45 `Merge branch 'main' into linuxsoak3` (-)
-- 0c54c6cc5 12-09 17:06 `Merge agent/agencydocs: agencydocs: tick criterion` (agencydocs)
 <!-- statusgen:end -->
