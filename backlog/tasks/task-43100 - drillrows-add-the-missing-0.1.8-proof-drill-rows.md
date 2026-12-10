@@ -25,7 +25,7 @@ exclusive: []
 contracts: []
 controls: "not a measurement: scenario data only, never run; no game, no memory writes, rows are CHEATED by design and say so in provenance"
 evidence: "docs/probes/night-plan-018-proof-2026-12-10.md section 1; docs/process/didle-0.1.8-group1-cards-2026-12-10.md (card drill ids and success lines)"
-result: "Six CHEATED mechanics rows added to questdrill.json (Paladin and Sorceress, seeds 11 and 3; act4.hop seed 11 only), six tiers.json entries, 12 setup-banked golden rows (additions only). Data only, no bot code, no knob: effcfg --app --check unchanged. Never run live; the log strings in the asserts are the cards' and are U until the first run. The earned proof of the Act 1 to 2 sail is the existing level.fresh-act2 rows."
+result: "Eight CHEATED mechanics rows added (the six, plus drill.act4.seals for agent/w-seals 1d93024aa and drill.act5.baal-restart for agent/w-baalrestart 769efe3be, seeds 11 and 3 and 11) to questdrill.json (Paladin and Sorceress, seeds 11 and 3; act4.hop seed 11 only), eight tiers.json entries, 16 setup-banked golden rows (additions only). Data only, no bot code, no knob: effcfg --app --check unchanged. Never run live; the log strings in the asserts are the cards' and are U until the first run. The earned proof of the Act 1 to 2 sail is the existing level.fresh-act2 rows."
 ---
 
 ## Description

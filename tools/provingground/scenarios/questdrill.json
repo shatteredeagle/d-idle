@@ -7138,6 +7138,299 @@
      "kind": "no_writes"
     }
    ]
+  },
+  {
+   "id": "drill.act4.seals",
+   "title": "Act 4 seals: a seal boss left alive is retried, never skipped (ErrSealBossAlive), and Diablo is waited for only once no boss was seen alive",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "terrors_end",
+    "chunk": "diablo"
+   },
+   "step": {
+    "action": "kill",
+    "target": "Diablo",
+    "nodes": [
+     "open_seals",
+     "kill_diablo"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [
+    "quest.terrors_end.diablo"
+   ],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "field",
+    "area": 103,
+    "level": 60,
+    "gold": 20000,
+    "waypoints": [
+     1,
+     -1
+    ],
+    "quests": [
+     {
+      "record": 4,
+      "word": 8209
+     },
+     {
+      "record": 6,
+      "word": 1
+     },
+     {
+      "record": 7,
+      "word": 1
+     },
+     {
+      "record": 15,
+      "word": 1
+     },
+     {
+      "record": 22,
+      "word": 1
+     },
+     {
+      "record": 23,
+      "word": 1
+     },
+     {
+      "record": 25,
+      "word": 1
+     },
+     {
+      "record": 26,
+      "word": 1
+     }
+    ],
+    "items": [
+     {
+      "code": "hp5",
+      "count": 10
+     },
+     {
+      "code": "mp1",
+      "count": 6
+     }
+    ],
+    "belt": [
+     "hp5",
+     "hp5",
+     "hp5",
+     "hp5"
+    ],
+    "merc": 12,
+    "worn": [
+     {
+      "code": "cap",
+      "slot": "head",
+      "quality": 4
+     },
+     {
+      "code": "qui",
+      "slot": "torso",
+      "quality": 4
+     },
+     {
+      "code": "bsd",
+      "slot": "rhand",
+      "quality": 6
+     },
+     {
+      "code": "buc",
+      "slot": "lhand",
+      "quality": 4
+     }
+    ],
+    "stats": [
+     {
+      "stat": 0,
+      "value": 150
+     },
+     {
+      "stat": 2,
+      "value": 100
+     },
+     {
+      "stat": 7,
+      "value": 768000
+     },
+     {
+      "stat": 6,
+      "value": 768000
+     },
+     {
+      "stat": 4,
+      "value": 0
+     },
+     {
+      "stat": 5,
+      "value": 0
+     }
+    ],
+    "merc_level": 40
+   },
+   "trigger": {
+    "goals": "reach:90",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "driver": "board-taps",
+    "tap_chunks": [
+     "diablo"
+    ]
+   },
+   "budget": {
+    "virtual_min": 60
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11,
+     3
+    ]
+   },
+   "provenance": "CHEATED: start in the Pandemonium Fortress (area 103), level 60, gold, waypoints, quest words of Acts 1 to 3 plus Izual (25) and Terror's End started (26 = 1) by SETUP verbs. Mechanics only. Seal progress has no durable evidence (data/questboard/act4.json), so the diablo chunk runs the five seals itself; nothing is written after the start.",
+   "notes": "Card W-ACT4SEALS (branch agent/w-seals 1d93024aa, held): a seal boss not confirmed dead gets RetryRounds (3) rounds then ErrSealBossAlive (maps to the boss retry in cmd/d2bot); no Diablo poll while a boss was seen alive; a boss killed unseen is accepted when Diablo is here (D73 Q15). The two refusal paths are unit tests (TestOpenSealsBossNeverDiesReturnsSealBossAlive, TestOpenSealsBossDiedUnseenButDiabloIsHereContinues), not drills. Log strings are U until the first run.",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "ErrSealBossAlive",
+     "max": 0,
+     "why": "U card W-ACT4SEALS: every seal boss died inside the retry rounds (the refusal path is a unit test)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "seals already open, boss presumed dead",
+     "max": 0,
+     "why": "U card W-ACT4SEALS: the old presumption is gone; an open group is revisited"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "Diablo",
+     "min": 1,
+     "why": "U card W-ACT4SEALS: Diablo was waited for and fought after the three seal bosses (exact string unverified)"
+    },
+    {
+     "kind": "quest_bits",
+     "record": 26,
+     "set": 1,
+     "why": "U docs/progression/quests.md: Terror's End record touched"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
+  },
+  {
+   "id": "drill.act5.baal-restart",
+   "title": "Baal restart: a hero past Baal (progression byte >= 5) restarts, the character select difficulty box is answered and the hero reaches ingame in Nightmare",
+   "kind": "step",
+   "tier": "full",
+   "quest": {
+    "quest": "eve_of_destruction",
+    "chunk": "baal"
+   },
+   "step": {
+    "action": "talk",
+    "target": "character select",
+    "nodes": [
+     "difficulty_box"
+    ]
+   },
+   "touches": [
+    "internal/task/",
+    "internal/bot/questboard.go",
+    "internal/questboard/",
+    "data/questboard/",
+    "internal/boss/"
+   ],
+   "covers": [],
+   "pre": {
+    "hero_profile": "banked",
+    "start": "town",
+    "level": 60,
+    "gold": 20000,
+    "difficulty": "normal",
+    "quests": [
+     {
+      "record": 40,
+      "word": 32769
+     }
+    ]
+   },
+   "trigger": {
+    "goals": "reach:90",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "town.bankFirst": 0,
+     "town.plan": 1
+    },
+    "restart_at_s": 60
+   },
+   "budget": {
+    "virtual_min": 15
+   },
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     11
+    ]
+   },
+   "provenance": "CHEATED/IMPOSSIBLE as a Baal kill: Eve of Destruction (record 40) set to 0x8001 by a SETUP verb, level 60, gold. The faithful fixture is the synthetic save of cmd/d2bot/automation_baal_synth_test.go (word 0x2001 plus progression byte 5*(d+1), hand-written, no game); U whether the setup verbs can set the header progression byte, if not the row is red as a fixture fault and the unit test TestLoadSavedDifficultyBox is the only proof. Mechanics only: never evidence about game behaviour.",
+   "notes": "Card baalrestart (branch agent/w-baalrestart 769efe3be, held; decomp76 B1, B2): d2dinput.LoadSaved sends the pick key at the box for progression >= 5 (classic 4); pick = the requested hop target or the hero's last played difficulty. Success: the restarted hero reaches ingame in Nightmare after the Baal kill. The box name and keys are U until the first run. Hell only from progression 10 (ErrUnsupported otherwise).",
+   "assert": [
+    {
+     "kind": "log_line",
+     "pattern": "difficulty box",
+     "min": 1,
+     "why": "U card baalrestart: the box at character select was answered (exact string unverified)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "state ingame",
+     "min": 1,
+     "why": "U card baalrestart: the hero reached ingame after the restart (exact string unverified)"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "ErrUnsupported",
+     "max": 0,
+     "why": "U card baalrestart: no refused difficulty on a Normal-past-Baal hero"
+    },
+    {
+     "kind": "log_line",
+     "pattern": "^character died ",
+     "max": 0,
+     "why": "no death"
+    },
+    {
+     "kind": "no_writes"
+    }
+   ]
   }
  ]
 }

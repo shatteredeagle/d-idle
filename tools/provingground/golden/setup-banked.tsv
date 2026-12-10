@@ -172,10 +172,14 @@ drill.act4.hop	Paladin	60	0	0	-	-	0	e2b2c244d399
 drill.act4.hop	Sorceress	60	0	0	-	-	0	08dee9d16266
 drill.act4.izual	Paladin	60	0	0	-	-	0	dbd82fc116b1
 drill.act4.izual	Sorceress	60	0	0	-	-	0	0df9c17feb56
+drill.act4.seals	Paladin	60	0	0	-	-	0	03854fbd4074
+drill.act4.seals	Sorceress	60	0	0	-	-	0	145f3690abb7
 drill.act5.ancients	Paladin	60	0	0	-	-	0	5235a031dbd7
 drill.act5.ancients	Sorceress	60	0	0	-	-	0	b54a5f613da5
 drill.act5.baal	Paladin	60	0	0	-	-	0	025d616e20ec
 drill.act5.baal	Sorceress	60	0	0	-	-	0	b8364d2ffee7
+drill.act5.baal-restart	Paladin	60	295	59	-	-	0	a32f235fa587
+drill.act5.baal-restart	Sorceress	60	295	59	-	-	0	9bb2cc67ecd0
 drill.act5.betrayal	Paladin	60	0	0	-	-	0	b0112baf8568
 drill.act5.betrayal	Sorceress	60	0	0	-	-	0	398b83878416
 drill.act5.prison	Paladin	60	0	0	-	-	0	6b3d1d9a20ab
