@@ -38,7 +38,9 @@ type Deps struct {
 	Plan    *Plan
 	Health  Health // nil: game loss is inferred from unreadable memory
 	Cycler  Cycler // nil: no fresh games, no re-entry after a chicken exit
-	Corpse  Corpse // nil: click-the-spot default
+	// Saver writes the character file on demand (d2d control verb save); nil: no save at a split (game.exe, --no-save).
+	Saver  Saver
+	Corpse Corpse // nil: click-the-spot default
 	// CorpseTake clicks the player's corpse (optional; nil: the walk onto the spot is all the bot does).
 	CorpseTake CorpseTaker
 	Leveler    Leveler // nil: points are not spent
@@ -118,6 +120,8 @@ type control struct {
 // Runner is the real goals.Runner: a state machine driven by a tick loop on d2.Snapshot. Create it with New, start
 // its goroutine with Run, and hand it to goals.New. See docs/bot.md.
 type Runner struct {
+	capParked  atomic.Bool
+	playCap    atomic.Pointer[PlayCapGate] // the play-time cap (playcap.go); nil: none
 	pointsGate atomic.Pointer[func() bool] // who spends points: nil = the bot (pointsgate.go)
 	readiness  *readiness.Evaluator        // nil: no readiness model wired (TASK-218)
 
@@ -129,8 +133,13 @@ type Runner struct {
 	e *env.Env
 	d Deps
 
+	mode      atomic.Pointer[ModeInfo] // resolved once per character (mode.go)
+	modeFor   string
+	modeApply atomic.Pointer[ModeApply] // character-load hook (SetModeApply)
+
 	sellMemo sellMemo  // the last sell count and its snapshot (sellable.go)
 	planWarn sync.Once // a failing town planner is logged once (routeguard.go kitPlanOf)
+	kitRelax kitRelax  // the road kit self-heal clock (kitrelax.go)
 	cfg      Config
 	ch       chan goals.Event
 	bus      *event.Bus
@@ -144,6 +153,9 @@ type Runner struct {
 	gfRepair func() int               // gold Repair All would cost now
 	gfArea   int                      // last farm zone logged
 	rep      *repair.Controller       // the player's Repair now request (SetRepairTrip); nil: no repair trips
+
+	// qbChoiceNotify is the push and feed line of a new item choice (questchoice.go); guarded by qbMu.
+	qbChoiceNotify func(questboard.ChoiceEvent)
 
 	wpHook func(areaID int, name string) // SetWaypointHook
 	firsts *decide.Firsts                // SetLadderFirsts
@@ -185,12 +197,14 @@ type Runner struct {
 
 	tpd            tpDumper // inv-tp-dump rate limit (tpdump.go)
 	obMu           sync.Mutex
-	healthMu       sync.Mutex // serialises Health.Step, which runs outside obMu (see healthProbe)
-	tpBuyMin       int        // scrolls bought this minute, set by tpDiag under obMu for failsafeKV
+	navStall       stallMemory // card navstall: watchdog cancels of board steps by spot (navstall.go)
+	healthMu       sync.Mutex  // serialises Health.Step, which runs outside obMu (see healthProbe)
+	tpBuyMin       int         // scrolls bought this minute, set by tpDiag under obMu for failsafeKV
 	ob             observer
 	cp             checkpointState         // checkpoint portals (checkpoint.go)
 	admit          admitState              // admission wiring state (admission.go)
 	explain        explainState            // decision ring and standing refusals (explain.go)
+	jr             journalRT               // board run journal and the watchdog's board facts (journal.go)
 	inv            invMon                  // invariant monitor (invariants.go)
 	relaunch       relaunchLog             // relaunches by reason (relaunch.go)
 	arb            arbShadow               // intent arbiter in shadow mode (shadow.go); always on
@@ -220,6 +234,7 @@ type Runner struct {
 	noProfileWhat  string                       // the park line last logged; loop goroutine only
 	boardTraining  atomic.Bool                  // the board's last slice was its training slice: the leveling filler's own work (starvedcause.go)
 	parkedBoard    atomic.Bool                  // quest board Idle mode: standing in town on purpose, the stall watchdog stays quiet (boardmode.go)
+	cpCasting      atomic.Bool                  // checkpointStep's own portal cast is running: the guard must not cancel it
 	noTP           atomic.Bool                  // the running task step has Constraints.NoTownPortal: no safety portal, no trip
 	farmMu         sync.Mutex                   // guards farm
 	farm           farmProgress                 // runs goal progress across farmStep restarts (farm.go)
@@ -231,6 +246,10 @@ type Runner struct {
 	questTravel    atomic.Bool                  // a quest step is walking: a border-loop ban does not stop it (staletarget.go)
 	inTown         atomic.Bool                  // the hero stands in a town area (observe.go): the roam coverage is not read there
 	farmOff        string                       // why the farm loop is off for this session (mu)
+	playerHandIn   atomic.Bool                  // the player's own hand-in tap is being served (boardHandIn): the reward hold is lifted for it
+	engageHolds    atomic.Int64                 // guard cancels that engaged.go held back (log only)
+	engagedLogAt   atomic.Int64                 // clock nanos of the last "engaged: pre-emption held" line
+	engagedSince   atomic.Int64                 // clock nanos when the current engagement began (engaged.go), 0 = none
 	bossRun        atomic.Bool                  // a boss script is running (Deps.Task.Boss): routine town trips wait, the guard's re-plan cancels are off
 	chores         choreWatch                   // a town chore is running (townguard.go)
 	backField      choreWatch                   // the leg back to the field is running (townguard.go)
@@ -263,6 +282,7 @@ type Runner struct {
 type loopState struct {
 	gen              uint64 // generation the fields below belong to
 	failures         int    // consecutive failed actions
+	failFighting     bool   // failFight runs its sweep: a failure inside it waits as before (card monkgate)
 	stuckStage       int
 	legFail          legFault // the last travel leg that failed (L1: one cause is charged once)
 	legFailAt        time.Time
@@ -335,6 +355,7 @@ type loopState struct {
 	rogueClaimUntil time.Time      // no free Rogue claim before this (rogueClaimStep)
 	respec          respecState    // the free Akara respec chore (respec.go)
 	beltFillNext    time.Time      // no belt fill attempt before this
+	beltFillStuck   atomic.Bool    // the last belt fill moved nothing although the pack held beltable potions (packIsStock)
 	diffBan         map[string]time.Time
 	forceTrip       bool
 	refusal         refusalState      // the last typed refusal (outcome.go)
@@ -358,16 +379,28 @@ type loopState struct {
 	emptySince time.Time
 	levelSlice bool // the running sweep belongs to a leveling slice (taskActs.LevelTo): bot.clearIdleMin applies
 	// failed explores per area since the last kill (exploreGaveUp)
-	exploreFails map[int]exploreFail
-	pp           pingPong // area ping-pong guard (noteArea)
-	tpSeen       tpDebounce
-	stallStage   int       // campaign stall ladder (stallguard.go): 0 quiet, 1 warned and fresh game tried
-	stallAt      time.Time // when stage 1 was reached
-	emptyLast    time.Time // last call: a longer pause (town trip, new game) restarts the count
-	task         taskState
-	wp           wpState
-	prepared     bool
-	prepTries    int
+	exploreFails    map[int]exploreFail
+	pp              pingPong // area ping-pong guard (noteArea)
+	tpSeen          tpDebounce
+	stallStage      int             // campaign stall ladder (stallguard.go): 0 quiet, 1 warned and fresh game tried
+	stallAt         time.Time       // when stage 1 was reached
+	shrineSeen      map[uint32]bool // shrines and wells seen this game (shrinestep.go)
+	shrineTries     map[uint32]int  // walks to each, by unit id
+	shrineUsed      int             // shrines and wells used this game
+	fieldStallTaken int             // field stall rungs taken in this window (fieldstall.go)
+	fieldStallSeen  time.Time       // campaignAt at the window start: a different value is progress
+	townStallStage  int             // town stall rungs taken in this stay (townstall.go)
+	townStallAt     time.Time       // start of the current rung's window
+	townStallSeen   time.Time       // campaignAt at the window start: a different value is progress
+	townLoopWas     bool            // the last look was in town (townloop.go)
+	townLoopTrips   int             // town arrivals in a row with no kill, xp or quest step in between
+	townLoopSeenK   time.Time       // killXPAt at the previous arrival
+	townLoopSeenQ   time.Time       // questStepAt at the previous arrival
+	emptyLast       time.Time       // last call: a longer pause (town trip, new game) restarts the count
+	task            taskState
+	wp              wpState
+	prepared        bool
+	prepTries       int
 }
 
 // New builds a Runner. It installs e.Emit (if unset) so behaviors publishing through the Env feed the same event channel.
@@ -382,6 +415,11 @@ func New(e *env.Env, d Deps, cfg Config) (*Runner, error) {
 		p, err := LoadPlan(cfg.PlanDir)
 		if err != nil {
 			return nil, err
+		}
+		if e.Tune != nil && e.Tune.Leveler.FarmSchedule > 0 {
+			if err := p.ApplyFarmBand(); err != nil {
+				return nil, err
+			}
 		}
 		d.Plan = p
 	}

@@ -60,7 +60,7 @@ act = { reveal: gold(2), sell };
 await page.reload(false);
 ok(bar().length === 1 && !bar()[0].hidden, 'the bar shows when there is something to reveal');
 const go = find('reveal-bar-go');
-ok(!go.hidden && go.children.length === 2 && go.children[0].textContent === 'Reveal 2 items with gold' && go.children[1].textContent === 'cost 160, stash 5,000' && /vt-sub/.test(go.children[1].className), 'the cost is a muted subtitle of the Reveal button: ' + shownText(go));
+ok(!go.hidden && go.children.length === 2 && go.children[0].textContent === 'Identify 2 items with gold' && go.children[1].textContent === 'cost 160, stash 5,000' && /vt-sub/.test(go.children[1].className), 'the cost is a muted subtitle of the Reveal button: ' + shownText(go));
 const tiles = cls('vt-cell');
 const unid = (c) => all(c).filter((n) => n.dataset && n.dataset.tag === 'unid');
 ok(unid(tiles[0]).length === 0, 'the identified tile has no badge');
@@ -84,7 +84,7 @@ ok(!anc.some((a) => /vt-frame|vt-scroll|vt-box/.test(a.className || '')), 'no fr
 act = { reveal: gold(0, { id: 'g-9', state: 'revealed', total: 9, want: 9, done: 9, paid: 720, stashAfter: 564833, line: 'x' }), sell };
 await page.reload(false);
 const chip = cls('vt-ab-order')[0];
-ok(!chip.hidden && shownText(chip).includes('9 of 9 revealed') && shownText(chip).includes('720 gold paid'), 'the finished order shows as a chip first: ' + shownText(chip));
+ok(!chip.hidden && shownText(chip).includes('9 of 9 identified') && shownText(chip).includes('720 gold paid'), 'the finished order shows as a chip first: ' + shownText(chip));
 await advance(9000);
 ok(!chip.hidden, 'still there before 10 s');
 await advance(1500);

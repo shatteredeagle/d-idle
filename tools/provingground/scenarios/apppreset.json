@@ -1,0 +1,72 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "app.preset-fresh-andariel",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin and fresh Sorceress on the d.idle APP PRESET (dIdleTuning) and the default plan play the campaign to Andariel, zero setup writes, no board taps",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "cmd/d2bot/ladder.go",
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin",
+     "Sorceress"
+    ],
+    "seeds": [
+     5300,
+     5301,
+     5302,
+     5303
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "items.ladderRunewords": 1,
+     "loot.vaultRevealGold": 1,
+     "loot.vaultEquip": 1,
+     "loot.vaultSellPrompt": 1,
+     "items.advisor": 1,
+     "respec.planSwitch": 1,
+     "resource.gearDecisions": 1,
+     "resource.pointsDecisions": 1,
+     "leveler.gearScore": 1,
+     "quests.autoAll": 1,
+     "quests.autoGapMin": 10,
+     "quests.autoDayCap": 24,
+     "loot.vaultTidyAuto": 1
+    }
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 75,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 hero made by the lab d2d, town start, the app's own knob preset (trigger.knobs equals cmd/d2bot dIdleTuning, kept equal by TestAppPresetRowKnobsEqualDIdleTuning), the class default plan (no trigger.build), and NO board taps: quests.autoAll is the only thing that starts quests. Not CHEATED if no_writes holds.",
+   "notes": "Card soaktrip (recommendation 2 of docs/research/setup-failures-fable-review-2026-12-09.md). Purpose: prove in under an hour that the shipped app configuration progresses before any 8 h soak (docs/process/soak-gates.md). Review V: a fresh Paladin reaches Andariel in 19 to 41 wall minutes on the lab host, lockstep. Seeds 5300 to 5303 in data/seeds/heldout.d/soaktrip.json. Limits: items.ladderRunewords needs the engine flag --ladder-runewords (not passed by the lab runner), loot.vaultRevealGold and its siblings are forced off in measured runs (D2BOT_RUN) and --vault-pay is refused under --lockstep, so those knobs are inert here; the row proves progression (points, gear, quests, Andariel), not the vault. U: the quest board starts chunks by itself in a scenario run without --ladder/--watch (autoAll semantics in docs/knobs.md); if the first run shows no quest started by minute 30 the row needs the board harness first.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero on the app preset"
+    }
+   ]
+  }
+ ]
+}

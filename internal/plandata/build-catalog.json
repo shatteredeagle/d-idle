@@ -143,9 +143,200 @@
    }
   ]
  },
+ "skillWords": {
+  "Blessed Hammer": {
+   "role": "attack",
+   "words": "swinging hammers that spiral around it"
+  },
+  "Zeal": {
+   "role": "attack",
+   "words": "striking in quick flurries of blows"
+  },
+  "Charge": {
+   "role": "attack",
+   "words": "rushing at enemies with its weapon lowered"
+  },
+  "Smite": {
+   "role": "attack",
+   "words": "slamming its shield into enemies"
+  },
+  "Sacrifice": {
+   "role": "attack",
+   "words": "hitting hard with a blow that hurts it too"
+  },
+  "Holy Bolt": {
+   "role": "attack",
+   "words": "firing bolts of light at enemies"
+  },
+  "Holy Fire": {
+   "role": "aura",
+   "words": "a burning holy aura around it"
+  },
+  "Might": {
+   "role": "aura",
+   "words": "a red aura around it that adds weight to its blows"
+  },
+  "Concentration": {
+   "role": "aura",
+   "words": "a steady aura around it that keeps its blows from being interrupted"
+  },
+  "Blessed Aim": {
+   "role": "aura",
+   "words": "a blue aura around it that sharpens its aim"
+  },
+  "Vigor": {
+   "role": "aura",
+   "words": "a quickening aura around it that lets it move faster"
+  },
+  "Resist Fire": {
+   "role": "aura",
+   "words": "a protective aura around it that turns away flames"
+  },
+  "Fire Bolt": {
+   "role": "attack",
+   "words": "throwing small bolts of fire"
+  },
+  "Fire Ball": {
+   "role": "attack",
+   "words": "hurling balls of fire that burst on impact"
+  },
+  "Ice Bolt": {
+   "role": "attack",
+   "words": "firing bolts of ice"
+  },
+  "Ice Blast": {
+   "role": "attack",
+   "words": "freezing enemies with blasts of ice"
+  },
+  "Charged Bolt": {
+   "role": "attack",
+   "words": "loosing crackling bolts of lightning that wander"
+  },
+  "Blizzard": {
+   "role": "attack",
+   "words": "calling ice storms down on whole packs"
+  },
+  "Nova": {
+   "role": "attack",
+   "words": "sending rings of lightning out in every direction"
+  },
+  "Raise Skeleton": {
+   "role": "summon",
+   "words": "raising skeletons to fight beside it"
+  },
+  "Raise Skeletal Mage": {
+   "role": "summon",
+   "words": "raising skeletal mages to cast beside it"
+  },
+  "Bone Spear": {
+   "role": "attack",
+   "words": "throwing spears of bone"
+  },
+  "Teeth": {
+   "role": "attack",
+   "words": "firing volleys of sharp bone shards"
+  },
+  "Corpse Explosion": {
+   "role": "attack",
+   "words": "blowing up the corpses around it"
+  },
+  "Poison Dagger": {
+   "role": "attack",
+   "words": "stabbing with a poisoned blade"
+  },
+  "Magic Arrow": {
+   "role": "attack",
+   "words": "shooting glowing arrows"
+  },
+  "Fire Arrow": {
+   "role": "attack",
+   "words": "shooting arrows that burn"
+  },
+  "Cold Arrow": {
+   "role": "attack",
+   "words": "shooting arrows that chill"
+  },
+  "Exploding Arrow": {
+   "role": "attack",
+   "words": "shooting arrows that burst on impact"
+  },
+  "Multiple Shot": {
+   "role": "attack",
+   "words": "shooting several arrows at once"
+  },
+  "Strafe": {
+   "role": "attack",
+   "words": "shooting a rapid spray of arrows at many enemies"
+  },
+  "Poison Javelin": {
+   "role": "attack",
+   "words": "throwing javelins that leave a poison cloud"
+  },
+  "Lightning Bolt": {
+   "role": "attack",
+   "words": "throwing javelins that turn to lightning"
+  },
+  "Power Strike": {
+   "role": "attack",
+   "words": "striking with a blow that crackles"
+  },
+  "Charged Strike": {
+   "role": "attack",
+   "words": "striking with a blow that throws out bolts"
+  },
+  "Fire Trauma": {
+   "role": "attack",
+   "words": "striking with fiery blows"
+  },
+  "Charged Bolt Sentry": {
+   "role": "attack",
+   "words": "setting traps that shoot bolts of lightning"
+  },
+  "Lightning Sentry": {
+   "role": "attack",
+   "words": "setting traps that lash out with lightning"
+  },
+  "Wake of Fire Sentry": {
+   "role": "attack",
+   "words": "setting traps that spit fire"
+  },
+  "Bash": {
+   "role": "attack",
+   "words": "bashing enemies with heavy blows"
+  },
+  "Double Swing": {
+   "role": "attack",
+   "words": "swinging two weapons at once"
+  },
+  "Firestorm": {
+   "role": "attack",
+   "words": "setting the ground around it on fire"
+  },
+  "Eruption": {
+   "role": "attack",
+   "words": "splitting the ground open under enemies"
+  },
+  "Arctic Blast": {
+   "role": "attack",
+   "words": "breathing a cone of frost"
+  },
+  "Feral Rage": {
+   "role": "attack",
+   "words": "tearing into enemies in beast form"
+  },
+  "Oak Sage": {
+   "role": "summon",
+   "words": "calling up a tree spirit that heals its master"
+  },
+  "Plague Poppy": {
+   "role": "summon",
+   "words": "growing poisonous plants that attack enemies"
+  }
+ },
  "builds": [
   {
    "id": "paladin_hammerdin",
+   "classDefault": true,
    "name": "Paladin Hammerdin",
    "class": "paladin",
    "tables": [
@@ -155,6 +346,7 @@
     "paladin_hammerdin_endgame90"
    ],
    "identity": "The magic-hammer Paladin.",
+   "playStyle": "Fights up close with hammers that circle the hero.",
    "summary": "Blessed Hammer from level 18 with Holy Shield and cheap gear. Slow early, then the sturdiest unattended caster. Hammers miss in corridors and drink mana.",
    "pros": [
     "Almost nothing resists its damage",
@@ -242,6 +434,7 @@
     "paladin_hammerdin_zeal_endgame90"
    ],
    "identity": "Melee Paladin that holds Zeal with cheap auras.",
+   "playStyle": "Fights in melee and keeps swinging.",
    "summary": "Zeal with Might or Holy Fire levels steadily and needs little mana. A bridge to hammers, weak if kept past them.",
    "pros": [
     "Steady early levels",
@@ -308,6 +501,7 @@
   },
   {
    "id": "sorceress_blizzard",
+   "classDefault": true,
    "name": "Sorceress Blizzard",
    "class": "sorceress",
    "tables": [
@@ -316,6 +510,7 @@
     "sorceress_blizzard_endgame90"
    ],
    "identity": "Teleporting cold caster.",
+   "playStyle": "Builds toward ice storms from afar and teleporting between packs.",
    "summary": "Ground cold from range with Teleport. The classic Baal and Hell runner. Thin life, cold-immune packs must be skipped, and the bot cannot swap element.",
    "pros": [
     "Kills at range and slows",
@@ -397,6 +592,7 @@
     "sorceress_fire_normal30"
    ],
    "identity": "Fire caster, simple and strong early.",
+   "playStyle": "Hurls balls of fire from a safe distance.",
    "summary": "Fire Bolt then Fire Ball is the simplest strong early caster. Fire immunes in Nightmare and Hell cut farming. Experimental in the bot today.",
    "pros": [
     "Strong and simple early",
@@ -465,6 +661,7 @@
     "fallback-lightning-v3"
    ],
    "identity": "Chain Lightning caster.",
+   "playStyle": "Sends lightning through whole packs from range.",
    "summary": "The highest clear speed when it works, with uneven damage and the biggest mana bill. The fighter cannot use its attacks well yet.",
    "pros": [
     "Fastest clear",
@@ -535,6 +732,7 @@
   },
   {
    "id": "necromancer_summoner",
+   "classDefault": true,
    "name": "Necromancer Summoner",
    "class": "necromancer",
    "tables": [
@@ -544,6 +742,7 @@
     "necromancer_summoner_sme"
    ],
    "identity": "Army caster with skeletons and mages.",
+   "playStyle": "Lets raised skeletons and mages do the fighting.",
    "summary": "Minions take the hits, so the hero rarely dies in Normal. Slow on bosses at clvl 25 to 35 and the army needs upkeep in every area.",
    "pros": [
     "Minions take the hits",
@@ -630,6 +829,7 @@
     "necromancer_leveling_normal30"
    ],
    "identity": "Ranged bone caster.",
+   "playStyle": "Throws bone spears and blows up corpses.",
    "summary": "Teeth and Bone Spear from range, magic damage and a cheap start. Corpse Explosion needs a corpse and aim, and there is no tank.",
    "pros": [
     "Works early with Teeth and Bone Spear",
@@ -696,6 +896,7 @@
     "necromancer_poison_nova_sme"
    ],
    "identity": "Poison caster, no aim needed.",
+   "playStyle": "Builds toward a spreading poison cloud around the hero.",
    "summary": "Flat 20 mana and strong on packs from clvl 36 to 40. Poison immunes hurt and life is thin (about 320 at clvl 30). Experimental.",
    "pros": [
     "No aim needed",
@@ -760,6 +961,7 @@
   },
   {
    "id": "amazon_bow",
+   "classDefault": true,
    "name": "Amazon Bow",
    "class": "amazon",
    "tables": [
@@ -767,6 +969,7 @@
     "amazon_multishot_endgame90"
    ],
    "identity": "Exploding Arrow then Multishot archer.",
+   "playStyle": "Shoots arrows from a distance.",
    "summary": "Strong from range with a merc. Arrows and quiver need upkeep and the Multishot endgame needs real gear. Second-pass rating, lower confidence.",
    "pros": [
     "Range",
@@ -839,6 +1042,7 @@
     "amazon_javelin_normal30"
    ],
    "identity": "Poison Javelin and Lightning Fury thrower.",
+   "playStyle": "Throws javelins from a short distance.",
    "summary": "A great Normal leveler that needs good javelins. Lightning immunes cut it late. Second-pass rating, lower confidence.",
    "pros": [
     "Strong early",
@@ -899,6 +1103,7 @@
   },
   {
    "id": "assassin_traps",
+   "classDefault": true,
    "name": "Assassin Traps",
    "class": "assassin",
    "tables": [
@@ -906,6 +1111,7 @@
     "assassin_sentry_endgame90"
    ],
    "identity": "Trap layer with Wake of Fire and sentries.",
+   "playStyle": "Lays traps and lets them do the damage.",
    "summary": "Sentries do the damage but need placement and aim, so the bot must lay traps well. Second-pass rating, lower confidence.",
    "pros": [
     "Strong damage",
@@ -972,6 +1178,7 @@
   },
   {
    "id": "barbarian_frenzy",
+   "classDefault": true,
    "name": "Barbarian Frenzy",
    "class": "barbarian",
    "tables": [
@@ -979,6 +1186,7 @@
     "barbarian_frenzy_guide"
    ],
    "identity": "Tanky melee fighter with Frenzy.",
+   "playStyle": "Charges in and swings fast, taking hits.",
    "summary": "No mana problem and plenty of life, but it needs gear and a merc. Second-pass rating, lower confidence.",
    "pros": [
     "Tanky",
@@ -1050,6 +1258,7 @@
     "barbarian_warcry_endgame90"
    ],
    "identity": "Endgame stun and area damage.",
+   "playStyle": "Stuns nearby enemies and hits the whole area.",
    "summary": "War Cry stuns and hits an area, strong late and good on bosses. Mana hungry and an endgame table only. Second-pass rating, lower confidence.",
    "pros": [
     "Stuns and area damage",
@@ -1110,6 +1319,7 @@
   },
   {
    "id": "druid_fire",
+   "classDefault": true,
    "name": "Druid Fire",
    "class": "druid",
    "tables": [
@@ -1117,6 +1327,7 @@
     "druid_fire_guide"
    ],
    "identity": "Fissure, Firestorm and Molten Boulder.",
+   "playStyle": "Calls fire up from the ground and rolls boulders.",
    "summary": "Easy early with strong area damage and cheap points. Fire immunes and mana limit it. Second-pass rating, lower confidence.",
    "pros": [
     "Simple early",
@@ -1188,6 +1399,7 @@
     "druid_tornado_endgame90"
    ],
    "identity": "Endgame tornado caster.",
+   "playStyle": "Spins tornadoes through packs from range.",
    "summary": "Random hits at a distance with strong sustained damage. Random aim and heavy mana use, endgame table only. Second-pass rating, lower confidence.",
    "pros": [
     "Ranged random hits",
@@ -1245,6 +1457,632 @@
      "why": "The whole plan up to level 90."
     }
    ]
+  },
+  {
+   "id": "sololeveling_paladin",
+   "name": "Paladin, SoloLeveling orders (experimental)",
+   "class": "paladin",
+   "tables": [
+    "sololeveling_paladin_start",
+    "sololeveling_paladin_hammerdin",
+    "sololeveling_paladin_smiter"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_paladin_start",
+     "label": "Opening order, Holy Fire and Zeal",
+     "why": "Tested once: 8 of 8 boss kills at level 18 with set-up gear. Direction only."
+    },
+    {
+     "table": "sololeveling_paladin_hammerdin",
+     "label": "Hammer order from level 2",
+     "why": "Blessed Hammer with Concentration. Many points wait for level 12. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_paladin_smiter",
+     "label": "Smite order from level 2",
+     "why": "Smite first, Holy Bolt next, resistances later. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_paladin_start",
+   "identity": "Every Paladin skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
+   "summary": "Four Paladin skill and stat orders taken from a public leveling bot: its opening, the hammer build and the smite build. Each is a plan from level 2. Unproven: nothing here replaces the standard Paladin plans.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds",
+   "group": "community"
+  },
+  {
+   "id": "sololeveling_sorceress",
+   "name": "Sorceress, SoloLeveling orders (experimental)",
+   "class": "sorceress",
+   "tables": [
+    "sololeveling_sorceress_start",
+    "sololeveling_sorceress_leveling",
+    "sololeveling_sorceress_blizzballer",
+    "sololeveling_sorceress_blova",
+    "sololeveling_sorceress_cold",
+    "sololeveling_sorceress_meteorb"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_sorceress_start",
+     "label": "Opening order, Charged Bolt and Nova",
+     "why": "Tested once: 0 of 8 boss kills at level 18. Weak with our attack rotation."
+    },
+    {
+     "table": "sololeveling_sorceress_leveling",
+     "label": "Fire Ball leveling order",
+     "why": "Tested once: 6 of 8 boss kills at level 18 with set-up gear. Direction only."
+    },
+    {
+     "table": "sololeveling_sorceress_blizzballer",
+     "label": "Blizzard and Fire Ball order",
+     "why": "Fire line first, Blizzard much later. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_sorceress_blova",
+     "label": "Blizzard and Nova order",
+     "why": "Ice Bolt, Ice Blast and Nova, then Teleport. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_sorceress_cold",
+     "label": "Pure cold order",
+     "why": "Ice Bolt, Ice Blast, Teleport. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_sorceress_meteorb",
+     "label": "Meteor and Fire Ball order",
+     "why": "Fire line first, Meteor much later. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_sorceress_start",
+   "identity": "Every Sorceress skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a lightning opening, its fire leveling plan and four endgame builds, each applied from level 2. Unproven: the lightning-line Chain Lightning build is left out because the fighter blocks it.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds",
+   "group": "community"
+  },
+  {
+   "id": "sololeveling_necromancer",
+   "name": "Necromancer, SoloLeveling orders (experimental)",
+   "class": "necromancer",
+   "tables": [
+    "sololeveling_necromancer_start",
+    "sololeveling_necromancer_bone",
+    "sololeveling_necromancer_summon",
+    "sololeveling_necromancer_bonefinal",
+    "sololeveling_necromancer_poison"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_necromancer_start",
+     "label": "Opening order, Teeth then Bone Spear",
+     "why": "Tested once: 0 of 8 boss kills at level 18, like every necromancer plan tested."
+    },
+    {
+     "table": "sololeveling_necromancer_bone",
+     "label": "Bone and curses leveling order",
+     "why": "Curses and one-point skills first. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_necromancer_summon",
+     "label": "Skeleton summoner order",
+     "why": "Raise Skeleton line from level 2. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_necromancer_bonefinal",
+     "label": "Bone final order",
+     "why": "Bone Wall and Bone Spear late. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_necromancer_poison",
+     "label": "Poison final order",
+     "why": "Poison Dagger first, Poison Nova later. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_necromancer_start",
+   "identity": "Every Necromancer skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a Teeth opening, a bone and curse leveling plan, a summoner, a bone final and a poison final. Unproven: a level 18 boss test did not separate any necromancer plan.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds",
+   "group": "community"
+  },
+  {
+   "id": "sololeveling_amazon",
+   "name": "Amazon, SoloLeveling orders (experimental)",
+   "class": "amazon",
+   "tables": [
+    "sololeveling_amazon_start",
+    "sololeveling_amazon_leveling",
+    "sololeveling_amazon_javazon",
+    "sololeveling_amazon_witchyzon"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_amazon_start",
+     "label": "Opening order, Fire and Exploding Arrow",
+     "why": "Fire Arrow first, then Exploding Arrow. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_amazon_leveling",
+     "label": "Javelin leveling order",
+     "why": "Power Strike and Poison Javelin. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_amazon_javazon",
+     "label": "Lightning javelin order",
+     "why": "Only the late skills are listed; the plan buys the chain to them. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_amazon_witchyzon",
+     "label": "Multishot bow order",
+     "why": "Dodge and Avoid first, then bow skills. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_amazon_start",
+   "identity": "Every Amazon skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a fire arrow opening, a javelin leveling plan and two final builds, each applied from level 2. Unproven: most final-build skills are out of reach before level 30.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds",
+   "group": "community"
+  },
+  {
+   "id": "sololeveling_assassin",
+   "name": "Assassin, SoloLeveling orders (experimental)",
+   "class": "assassin",
+   "tables": [
+    "sololeveling_assassin_start",
+    "sololeveling_assassin_leveling",
+    "sololeveling_assassin_trapsin"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_assassin_start",
+     "label": "Opening order, Fire Blast and Burst of Speed",
+     "why": "Fire Blast, Burst of Speed, Wake of Fire. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_assassin_leveling",
+     "label": "Fire Blast leveling order",
+     "why": "Fire Blast with Shock Web and sentries. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_assassin_trapsin",
+     "label": "Trap final order",
+     "why": "Same early points as the leveling order. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_assassin_start",
+   "identity": "Every Assassin skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a fire blast opening, a leveling plan and the trap final build, each applied from level 2. Unproven: the sentry and shadow skills are out of reach before level 30.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds",
+   "group": "community"
+  },
+  {
+   "id": "sololeveling_barbarian",
+   "name": "Barbarian, SoloLeveling orders (experimental)",
+   "class": "barbarian",
+   "tables": [
+    "sololeveling_barbarian_start",
+    "sololeveling_barbarian_leveling",
+    "sololeveling_barbarian_frenzy",
+    "sololeveling_barbarian_singer",
+    "sololeveling_barbarian_whirlwind"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_barbarian_start",
+     "label": "Opening order, Double Swing and Bash",
+     "why": "Mace Mastery, Bash, Double Swing. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_leveling",
+     "label": "War cry leveling order",
+     "why": "Taunt and War Cry. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_frenzy",
+     "label": "Frenzy order",
+     "why": "Double Swing, then Frenzy later. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_singer",
+     "label": "Shout order",
+     "why": "A shout caster, not a melee plan. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_barbarian_whirlwind",
+     "label": "Whirlwind order",
+     "why": "Sword Mastery and Shout first. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_barbarian_start",
+   "identity": "Every Barbarian skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a melee opening, a war cry leveling plan and three final builds, each applied from level 2. Unproven: several of the final builds live on shouts, not melee.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds",
+   "group": "community"
+  },
+  {
+   "id": "sololeveling_druid",
+   "name": "Druid, SoloLeveling orders (experimental)",
+   "class": "druid",
+   "tables": [
+    "sololeveling_druid_start",
+    "sololeveling_druid_leveling",
+    "sololeveling_druid_wind",
+    "sololeveling_druid_elemental",
+    "sololeveling_druid_fury",
+    "sololeveling_druid_rabies"
+   ],
+   "variants": [
+    {
+     "table": "sololeveling_druid_start",
+     "label": "Opening order, Firestorm and Fissure",
+     "why": "Firestorm, Molten Boulder, Fissure. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_leveling",
+     "label": "Wind leveling order",
+     "why": "Oak Sage, Cyclone Armor, Arctic Blast. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_wind",
+     "label": "Wind final order",
+     "why": "Same early points as the leveling order. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_elemental",
+     "label": "Fire final order",
+     "why": "Fissure and Firestorm, Volcano later. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_fury",
+     "label": "Werewolf Fury order",
+     "why": "Points only: no shapeshift rotation yet. Unproven: not measured in a real run."
+    },
+    {
+     "table": "sololeveling_druid_rabies",
+     "label": "Werewolf Rabies order",
+     "why": "Points only: no shapeshift rotation yet. Unproven: not measured in a real run."
+    }
+   ],
+   "defaultVariant": "sololeveling_druid_start",
+   "identity": "Every Druid skill order of the SoloLeveling bot, kept as data.",
+   "playStyle": "A community skill order; how it plays depends on the order.",
+   "summary": "Skill and stat orders taken from a public leveling bot: a fire opening, a wind leveling plan and four final builds, each applied from level 2. Unproven: our fighter has no werewolf rotation, so the two shapeshift orders only buy the points.",
+   "pros": [
+    "Every skill order comes from a public bot",
+    "Plain data, no gear rules attached",
+    "Easy to compare with the standard plans"
+   ],
+   "cons": [
+    "Unproven: no real run measured these",
+    "Several orders spend their best points late",
+    "A table can ask for skills the fighter lacks"
+   ],
+   "ratings": {
+    "leveling": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingItems": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "farmingXP": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "bossing": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "defense": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "clearSpeed": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    },
+    "idle": {
+     "stars": 2,
+     "source": "estimate",
+     "note": "Unproven, not measured"
+    }
+   },
+   "thresholdsRef": "thresholds",
+   "group": "community"
   }
  ],
  "uncovered": [
@@ -1253,8 +2091,36 @@
    "reason": "experimental opt-in pair table for the Corpse Explosion points test (card necrocorpse); not a player build"
   },
   {
-   "table": "sorceress_normal30_energy",
-   "reason": "experimental opt-in variant of sorceress_normal30 with Energy at clvl 5 to 16 (card sorcenergy, trial of F1); not a player build"
+   "table": "sorceress_normal30_str",
+   "reason": "opt-in Strength variant of sorceress_normal30 (5 points Vitality to Strength at clvl 11 to 13 so Leather Armor is wearable; card sorcstr); not a player build"
+  },
+  {
+   "table": "sorceress_leveling_vitfirst",
+   "reason": "opt-in OUR variant of sololeveling_sorceress_leveling (vitality first through clvl 15 for the 100-life underground_passage floor; card sorcfaith); not a player build and not SoloLeveling's"
+  },
+  {
+   "table": "sorceress_normal30_vit",
+   "reason": "opt-in Vitality-first stats variant of sorceress_normal30 (the default until 2026-12-02; card sorcenergy2); not a player build"
+  },
+  {
+   "table": "sorceress_normal30_atk",
+   "reason": "the DEFAULT Sorceress table since 2026-12-04 (card sorcfireball; Fire Ball attack table for the Andariel window (Fire Bolt to clvl 11, then Fire Ball, no Static Field, all Vitality; card sorcatk, docs/research/sorceress-andariel-damage-plan-2026-12-04.md)); no catalog build page yet"
+  },
+  {
+   "table": "paladin_v2_sac",
+   "reason": "opt-in arm B of card palexp (Sacrifice ahead of Zeal, rows of paladin_normal30_v2); not a player build"
+  },
+  {
+   "table": "paladin_v2_pts",
+   "reason": "opt-in arm D of card palexp (skill points moved to Sacrifice and Might); not a player build"
+  },
+  {
+   "table": "paladin_v2_sacpts",
+   "reason": "opt-in arm E of card palexp (arms B and D together); not a player build"
+  },
+  {
+   "table": "paladin_holyfire_first",
+   "reason": "opt-in test variant: Holy Fire first, facts of a GPL-3.0 prior-art build re-written as data with one stat fix (card palholy, docs/probes/palholy-holyfire-ab-2026-12-05.md); off by default, not a player build"
   }
  ]
 }

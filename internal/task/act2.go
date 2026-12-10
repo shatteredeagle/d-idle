@@ -367,6 +367,8 @@ func summonerNodes() []Node {
 		req(Node{Step: StepKill(id(q, "kill"), BossSummoner, ArcaneSanctuary, killed, 12*time.Minute)}, id(q, "to-arcane")),
 		{Step: journal},
 		{Step: home2(id(q, "home"), ArcaneSanctuary, killed)},
+		// The word the game sets: the kill gives 0x2002 and the town's thanks line (any Act 2 town talk, Atma here) bit 0 (V fork source).
+		{Step: StepTalk(id(q, "reward"), "Talk to Atma", NPCAtma, "thanks", not(a2Is(q, StageCleared)), nil)},
 	}
 }
 
@@ -436,7 +438,7 @@ func mercNodes() []Node {
 			switch {
 			case !w.InTown:
 				return &Fault{Kind: KindPrereq, Why: "Greiz is in town", Insert: []Step{StepGoHome(id(q, "hire/home"))}}
-			case w.Gold < 1000:
+			case w.Gold < hireGold(w, 0, 1000):
 				return &Fault{Kind: KindResource, Why: "not enough gold to hire (U: about 360 at merc level 9, more with levels)"}
 			}
 			return nil

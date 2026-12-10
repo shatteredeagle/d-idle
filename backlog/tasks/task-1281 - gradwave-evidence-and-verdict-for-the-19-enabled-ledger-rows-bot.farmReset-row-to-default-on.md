@@ -3,7 +3,7 @@ id: TASK-1281
 title: >-
   gradwave: evidence and verdict for the 19 enabled ledger rows; bot.farmReset
   row to default-on
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:53:00Z'
@@ -27,6 +27,7 @@ owns:
   - "backlog/tasks/task-1257 - dark-bot.farmReset-ledger-mirror.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

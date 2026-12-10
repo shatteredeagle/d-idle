@@ -1,7 +1,7 @@
 ---
 id: TASK-1486
 title: 'bannerkind: status Kind and bundle ready-banner'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:25:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 result: "selfupdate.Status.Kind (omitted for container, bundle from the didleupdate adapter); update.js hides Install and restart for bundle, copy already Ready: close didle and start it again. Not verified live; unit tests only."
 evidence: "go test -p 1 internal/selfupdate internal/didleupdate internal/watch"
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1111
 title: 'cls1: Druid and Barbarian playable offline (decide rows, plans, scenarios)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:32:00Z'
@@ -33,6 +33,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, not verified live. Druid and Barbarian have decide rows (mana band, stance knobs, propose lead), judged act2plan and levelplan rows, merc aura rows, six scenarios (validate ok) and gap docs; cap ratchet 110 to 101 rows. Build-specific: warcry stance in profiles.json (barbarian/warcry melee block), table row order in the two endgame90 tables; class-keyed: decide rows, plan rows, merc aura (classtraits.json)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

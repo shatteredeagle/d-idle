@@ -1,0 +1,15 @@
+{
+ "name": "loot.rulesEngineLate",
+ "built_by": "dlapply (split of loot.rulesEngine stages 2 and 3, docs/research/darklaunch-review-2026-12-08.md row 11)",
+ "dark_since": "2026-12-08",
+ "why_off": "Stages 2 (tidy stash and drop) and 3 (sell) of the loot rules engine are not proven; stage 1 is the default of loot.rulesEngine.",
+ "enable_criteria": "Tidy stash/drop decisions replay differential equal to today's tidy table, then a 2 h flip window with value 1; sell stage (value 2) the same afterwards",
+ "owner": "coordinator",
+ "review_by": "2026-12-11",
+ "status": "dark",
+ "flip_plan": {
+  "instance": "both",
+  "bundle": "loot.rulesEngineLate",
+  "window": "2h"
+ }
+}

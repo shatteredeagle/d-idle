@@ -32,8 +32,9 @@ func DiffIndex(d string) (int, error) {
 var (
 	kinds     = set("story", "optional", "unlock")
 	risks     = set("routine", "boss", "hazard")
-	autoModes = set("allowed", "never")
+	autoModes = set("allowed", "never", "ready")
 	endsKinds = set("handin", "item", "auto")
+	choices   = set("imbue", "sockets", "personalize")
 )
 
 func set(v ...string) map[string]bool {
@@ -91,6 +92,9 @@ type Chunk struct {
 	// NoGold says the chunk buys nothing on its way (no shop, no gamble): the purse recovery that refills gold and kit
 	// does not hold its start (cainfix3 F3). Default false: the recovery waits, as before.
 	NoGold bool `json:"noGold,omitempty"`
+	// Choice says the chunk's hand-in is a one-time item service the PLAYER aims in the UI (imbue, sockets or personalize):
+	// the chunk waits in awaiting_choice and the bot never picks (docs/design/imbue-socket-ui-2026-12-07.md). Needs ends handin.
+	Choice string `json:"choice,omitempty"`
 }
 
 // ChunkByID returns the chunk of q with that id; an unknown id is an error naming it.
@@ -157,8 +161,18 @@ type Quest struct {
 	Minutes         [2]int            `json:"minutes"`
 	Risk            string            `json:"risk"`
 	AutoStart       string            `json:"autoStart"`
+	AutoRetry       *AutoRetry        `json:"autoRetry,omitempty"`   // required with autoStart ready
 	LegacyFlor      map[string]int    `json:"legacyFloor,omitempty"` // clvl by class family, transitional (design 1.1)
 	Tags            map[string]string `json:"tags,omitempty"`        // field -> V|S|U|SRC|EXP, with the source
+}
+
+// AutoRetry is the retry rule of a quest the board starts by itself (autoStart ready): after a failed attempt the next
+// one waits for a changed state, and the attempts are capped. Levels is the character levels gained since the last
+// attempt (a filled body slot or a revived merc also count); Max is the attempts in all before the board stops and the
+// quest stays for the player (boss_failed).
+type AutoRetry struct {
+	Levels int `json:"levels"`
+	Max    int `json:"max"`
 }
 
 // File is one act's definitions file.
@@ -354,9 +368,17 @@ func (b *Board) validateQuest(q Quest) error {
 	if !autoModes[q.AutoStart] {
 		return fmt.Errorf("questboard: %s: unknown autoStart %q", at, q.AutoStart)
 	}
-	// A hazard is never auto-started until the user opts in with eyes open (design 1.1).
-	if q.Risk == "hazard" && q.AutoStart != "never" {
-		return fmt.Errorf("questboard: %s: risk hazard needs autoStart never", at)
+	// A hazard is never auto-started on a player's opt-in. "ready" is the act boss quest (user decision 2026-12-02: no
+	// separate boss gate): the board starts it itself while quests.board is on and the readiness gate holds, with a retry rule.
+	if q.Risk == "hazard" && q.AutoStart != "never" && q.AutoStart != "ready" {
+		return fmt.Errorf("questboard: %s: risk hazard needs autoStart never or ready", at)
+	}
+	if q.AutoStart == "ready" {
+		if q.Boss == "" || q.AutoRetry == nil || q.AutoRetry.Levels < 1 || q.AutoRetry.Max < 1 {
+			return fmt.Errorf("questboard: %s: autoStart ready needs a boss and an autoRetry with levels and max of at least 1", at)
+		}
+	} else if q.AutoRetry != nil {
+		return fmt.Errorf("questboard: %s: autoRetry needs autoStart ready", at)
 	}
 	if len(q.Diffs) == 0 {
 		return fmt.Errorf("questboard: %s: no difficulties", at)
@@ -418,6 +440,9 @@ func (b *Board) validateQuest(q Quest) error {
 		}
 		if err := b.checkMeta(cat, c.Meta); err != nil {
 			return err
+		}
+		if c.Choice != "" && (!choices[c.Choice] || c.Ends != "handin") {
+			return fmt.Errorf("questboard: %s: choice %q must be imbue, sockets or personalize and needs ends handin", cat, c.Choice)
 		}
 		if c.HandInStep != "" && c.Ends != "handin" {
 			return fmt.Errorf("questboard: %s: handInStep needs ends handin", cat)

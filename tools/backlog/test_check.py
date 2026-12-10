@@ -1,3 +1,7 @@
+import contextlib
+import io
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -36,6 +40,31 @@ class T(unittest.TestCase):
             w = check.warnings(d)
         self.assertEqual(len(w), 1)
         self.assertIn("task-2", w[0])
+
+    def test_closing_fields_since_2026_12_04(self):
+        old = task(1, "a", "Done", extra="created_date: '2026-12-03 01:00'\nupdated_date: '2026-12-06 23:00'\n")
+        self.assertEqual(self.run_dir([old]), [])
+        new = task(1, "a", "Done", extra="created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-05 01:00'\n")
+        got = self.run_dir([new])
+        self.assertEqual(len(got), 3, got)
+        ok = task(1, "a", "Verify", extra="created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-06 01:00'\nresult: pytest ran\nevidence: drill x\nverified: offline\n")
+        self.assertEqual(self.run_dir([ok]), [])
+        bad = ok.replace("verified: offline", "verified: maybe")
+        self.assertTrue(any("needs verified" in x for x in self.run_dir([bad])))
+        self.assertEqual(self.run_dir([task(1, "a", "In Progress", extra="updated_date: '2026-12-05 01:00'\n")]), [])
+
+    def test_controls_for_measuring_cards(self):
+        dates = "created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-06 01:00'\nresult: ran\nevidence: row x\nverified: offline\n"
+        probe = ("bot", "probe")
+        bad = task(1, "a", "Verify", labels=probe, extra=dates + "controls: TODO\n")
+        self.assertTrue(any("empty controls" in x for x in self.run_dir([bad])))
+        self.assertTrue(any("empty controls" in x for x in self.run_dir([task(1, "a", "Done", labels=("bot", "feature", "gate"), extra=dates)])))
+        self.assertEqual(self.run_dir([task(1, "a", "Verify", labels=probe, extra=dates + "controls: free, docs-only probe\n")]), [])
+        # other kinds, open cards and grandfathered cards are not held to it
+        self.assertEqual(self.run_dir([task(1, "a", "Verify", extra=dates)]), [])
+        self.assertEqual(self.run_dir([task(1, "a", "In Progress", labels=probe, extra=dates)]), [])
+        old = dates.replace("created_date: '2026-12-05", "created_date: '2026-12-04")
+        self.assertEqual(self.run_dir([task(1, "a", "Verify", labels=probe, extra=old)]), [])
 
     def test_lane_due_epic(self):
         ok = task(1, "a", extra="lane: next\ndue: 2026-12-01\nepic: epic-act1\n")
@@ -102,7 +131,8 @@ class T(unittest.TestCase):
         self.assertTrue(any("more than one tier" in x for x in self.run_dir([task(1, "a", labels=("bot", "feature", "T0", "T1"))])))
 
     def test_d2d_area_scope(self):
-        self.assertTrue(any("d2d-*" in x for x in self.run_dir([task(1, "a", labels=("bot", "bug", "d2d-items"))])))
+        # no longer enforced (owner decision 2026-12-03): the label stays valid on any card
+        self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "bug", "d2d-items"))]), [])
         self.assertEqual(self.run_dir([task(1, "a", labels=("d2d", "probe", "d2d-items"))]), [])
         self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "probe", "fidelity", "d2d-items"))]), [])
 
@@ -110,8 +140,9 @@ class T(unittest.TestCase):
         self.assertTrue(any("priority" in x for x in self.run_dir([task(1, "a", prio="")])))
         self.assertTrue(any("no assignee" in x for x in self.run_dir([task(1, "a", asg="")])))
         self.assertTrue(any("unknown assignee" in x for x in self.run_dir([task(1, "a", asg="bob")])))
-        self.assertTrue(any("Size:" in x for x in self.run_dir([task(1, "a", size=False)])))
-        self.assertTrue(any("Size:" in x for x in self.run_dir([task(1, "a", "Proposed", size=False)])))
+        # the Size line is optional (owner decision 2026-12-03)
+        self.assertEqual(self.run_dir([task(1, "a", size=False)]), [])
+        self.assertEqual(self.run_dir([task(1, "a", "Proposed", size=False)]), [])
 
     def test_done_and_deferred_exempt_from_assignee_and_size(self):
         self.assertEqual(self.run_dir([task(1, "a", "Done", asg="", size=False), task(2, "b", "Deferred", asg="", size=False)]), [])
@@ -226,7 +257,7 @@ class T(unittest.TestCase):
         self.assertIn("status 'Bogus'", f[0])
         self.assertIn("Queued, Dark, Verify, Done", f[0])
         self.assertIn("verify 'yes'", f[1])
-        # a Queued card still needs an assignee and the Size line, like In Progress
+        # a Queued card still needs an assignee like In Progress
         self.assertEqual(len(self.run_dir([task(1, "a", "Queued", asg="")])), 1)
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "tasks").mkdir()
@@ -241,6 +272,55 @@ class T(unittest.TestCase):
         self.assertEqual(self.run_dir([task(1, "a", extra=dep(1))]), ["dependency cycle: TASK-1 -> TASK-1 (remove one dependency)"])
         self.assertEqual(self.run_dir([task(1, "a", extra=dep(2, 3)), task(2, "b", extra=dep(3)), task(3, "c")]), [])
         self.assertEqual(check.dep_cycles({"A": ["B"], "B": ["A"], "C": ["A"]}), [["A", "B"]])
+
+
+class BaseTest(unittest.TestCase):
+    """--base: a bad card on the base is a WARN for a branch that does not change it, a FAIL when the branch changes it."""
+
+    def git(self, d, *a):
+        subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@t", *a], check=True, capture_output=True)
+
+    def repo(self):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        (Path(d) / "backlog/tasks").mkdir(parents=True)
+        bad = task(1, "bad", "Done", extra="created_date: '2026-12-05 00:00'\nupdated_date: '2026-12-05 01:00'\n")
+        (Path(d) / "backlog/tasks/task-1 - bad.md").write_text(bad)
+        self.git(d, "init", "-q", "-b", "main")
+        self.git(d, "add", "-A")
+        self.git(d, "commit", "-qm", "base")
+        self.git(d, "checkout", "-qb", "agent/x")
+        return d
+
+    def run_main(self, d, *extra):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = check.main(["check.py", str(Path(d) / "backlog/tasks"), *extra])
+        return rc, out.getvalue()
+
+    def test_bad_card_on_base_only_warns(self):
+        d = self.repo()
+        (Path(d) / "backlog/tasks/task-2 - ok.md").write_text(task(2, "ok"))
+        self.git(d, "add", "-A")
+        self.git(d, "commit", "-qm", "branch")
+        self.assertEqual(self.run_main(d)[0], 1)  # main's own CI: no base, still fails
+        rc, out = self.run_main(d, "--base", "main")
+        self.assertEqual(rc, 0, out)
+        self.assertIn("WARN (card not changed", out)
+
+    def test_bad_card_changed_in_branch_fails(self):
+        d = self.repo()
+        p = Path(d) / "backlog/tasks/task-1 - bad.md"
+        p.write_text(p.read_text() + "\nmore\n")
+        self.git(d, "add", "-A")
+        self.git(d, "commit", "-qm", "touch")
+        rc, out = self.run_main(d, "--base", "main")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("FAIL task-1", out)
+
+    def test_no_git_base_keeps_everything_a_fail(self):
+        d = self.repo()
+        self.assertEqual(self.run_main(d, "--base", "nosuchref")[0], 1)
 
 
 if __name__ == "__main__":

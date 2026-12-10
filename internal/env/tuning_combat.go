@@ -7,6 +7,8 @@ type CombatTuning struct {
 	// Survival thresholds (docs/plan/data/potions-belt.json).
 	DrinkLifePct      int // drink a healing potion below this life %
 	DrinkRejuvPct     int // drink a rejuvenation potion below this life %
+	PackDrinkPct      int // belt holds no healing potion: drink one from the pack below this life % (0 = only below DrinkRejuvPct, the old rule; card potsupply)
+	FightRefillN      int // belt holds no healing potion and the pack holds two or more: one panel visit shift-clicks up to this many into the belt (0 = right-click drink of one, the old rule; card potgrade)
 	DrinkRejuvBossPct int // same against a champion/boss pack once the fight is on (0 = off)
 	ChampionEarlyPct  int // extra life percentage points on the drink lines against champions in Normal below clvl 15 (0 = off)
 	ChickenPct        int // leave the game at or below this life % (Normal, Nightmare)
@@ -20,6 +22,21 @@ type CombatTuning struct {
 	CrowdDrinkPct  int // in a crowd: drink a healing potion below this life % (when the portal cannot be cast)
 	CrowdAdjacent  int // subtiles: a hostile this close is in melee reach and counts as adjacent (crowd rule, melee cast guard)
 	CrowdAbandonN  int // hostiles within 8 subtiles on a walk: abandon the walk, retreat 20+ subtiles, then portal
+	CrowdStepSec   int // a crowd-retreat step walk ends after this many seconds and counts as failed when the hero did not move (card nestfight)
+	// Danger score (card dangerscore, internal/combat/danger.go): expected damage over the horizon against the life above the chicken line.
+	DangerScore       int // 0 = off (the crowd count rules and life lines decide alone)
+	DangerHorizonMs   int // damage window
+	DangerHitMs       int // one monster's time between two attacks (U)
+	DangerHitClass    int // 1 = a monster family listed in internal/combat/dangerhit.json uses its own cycle instead of DangerHitMs (card decomparms)
+	PackDangerNormal  int // 1 = the Normal affix rating of internal/combat/affix.go (card decomparms); 0 = today's rating
+	DangerHitChance   int // percent of attacks that land (U: the hero's defence is not read)
+	DangerEliteMult   int // percent: damage of a unique, champion or minion over its base row (U)
+	DangerMeleeReach  int // subtiles a melee monster hits from
+	DangerRangedReach int // subtiles a shooter hits from
+	DangerDrinkAt     int // score in percent from which a potion is drunk before the normal lines
+	DangerLeaveAt     int // score in percent from which the hero drinks, else leaves (portal, else a step away)
+	DangerDrinkMaxPct int // a pre-emptive drink only at or below this life percent (no potion wasted on a full hero)
+	CrowdFailSec      int // a failed retreat within this many seconds blocks another retreat: the potion and the fight come first (card pinfirst)
 	// CrowdAbandonQuestN replaces CrowdAbandonN while a player-started quest chunk runs and its readiness is not "too hard"
 	// (0 = no override). Proving Ground L3: 21 to 30 hostiles stand at the arrival of the Dark Wood and Underground Passage.
 	CrowdAbandonQuestN int
@@ -108,14 +125,14 @@ func (t CombatTuning) AbandonN(quest bool) int {
 
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
-		DrinkLifePct: 55, DrinkRejuvPct: 35, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
-		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
+		DrinkLifePct: 55, DrinkRejuvPct: 35, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
+		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
 		CastGapMs: 650, CastPerSkill: 1, CastMarginMs: 90, CastFCR: 0, LowManaWaitMs: 700, StaticCasts: 4, StaticCastsBR: 0, StaticFloorNorm: 25, StaticFloorNM: 33, StaticFloorHell: 50, NovaManaFloor: 25,
 		KiteEnabled: 1, KiteDistance: 10, KiteLifePct: 60, KiteMaxSteps: 6, KiteRetreat: 12, DodgeRadius: 4, MissileDodge: 0, DodgeReactMs: 400, ShooterKillMin: 0, RunnerGuard: 1, StandOK: 0, CurseRetreatPct: 60, MaxApproaches: 12, ReachSec: 15, IgnoreMemorySec: 90,
 		BuffRecastSec: 150, BuffMarginSec: 6, AuraCheckMs: 1500, LeftFailSec: 60,
-		Sacrifice: 1, SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 0,
+		Sacrifice: 1, SacrificeMinLifePct: 70, SacrificeMinPotions: 1, HolyFireMinMonsters: 3, DeliveryUpkeep: 2,
 	}
 }
 
@@ -127,9 +144,11 @@ func combatKnobs() []Knob {
 	return []Knob{
 		k("drinkLifePct", "Drink healing potion below", "%", "Life percent that triggers a healing potion.", float64(d.DrinkLifePct), 35, 80, true),
 		k("drinkRejuvPct", "Drink rejuvenation below", "%", "Life percent that triggers a rejuvenation potion.", float64(d.DrinkRejuvPct), 20, 60, true),
+		k("fightRefillN", "In-fight belt refill", "potions", "With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md.", float64(d.FightRefillN), 0, 16, true),
+		k("packDrinkPct", "Pack potion drink below", "%", "Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md.", float64(d.PackDrinkPct), 0, 80, true),
 		k("drinkRejuvBossPct", "Drink rejuvenation below (boss)", "%", "Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP.", float64(d.DrinkRejuvBossPct), 0, 70, true),
 		k("championEarlyPct", "Champion early extra", "pp", "Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP.", float64(d.ChampionEarlyPct), 0, 25, true),
-		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 15, 45, true),
+		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 10, 45, true),
 		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
 		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 60, true),
 		k("townPotionMin", "Town trip at potions left", "count", "Healing potions left in the belt at which the bot wants a town trip.", float64(d.TownPotionMin), 0, 4, true),
@@ -138,6 +157,20 @@ func combatKnobs() []Knob {
 		k("crowdDrinkPct", "Crowd drink below life", "%", "In a crowd, drink a healing potion below this life percent (the portal cannot be cast when surrounded); the normal rule drinks at 55.", float64(d.CrowdDrinkPct), 40, 85, true),
 		k("crowdAdjacent", "Melee reach for adjacent", "subtiles", "A hostile within this distance (centre to centre) is in melee reach and counts as adjacent: three or more make a town portal cast a non-escape (potion, else leave the game) and a crowd 'surrounded'. Default 8 from the live zombie reads (drills11), UNVERIFIED for other monsters.", float64(d.CrowdAdjacent), 3, 12, false),
 		k("crowdAbandonN", "Crowd abandon size", "count", "Hostiles within 8 subtiles on a travel or quest walk that make the bot abandon the walk at once, retreat 20+ subtiles and open a portal. 0 turns it off.", float64(d.CrowdAbandonN), 0, 30, false),
+		k("crowdStepSec", "Crowd retreat step limit", "s", "A crowd-retreat step walk is cut off after this many seconds and does not yield into a fight; a step that left the hero within 2 subtiles counts as a failed retreat at once (the old rule counted it when the 15 s safety context ended).", float64(d.CrowdStepSec), 1, 8, false),
+		k("dangerScore", "Danger score", "bool", "[dark-launch] 1 adds the expected damage score to the safety decision: damage the hostiles near the hero can deal in the next 2 s over the life above the chicken line; from 100 percent a potion is drunk, else the hero leaves (portal, else a step away), from 60 percent a potion is drunk early. 0 = the crowd count rules and life lines alone. Falls back to them whenever a monster has no damage term (card dangerscore).", float64(d.DangerScore), 0, 1, true),
+		k("dangerHorizonMs", "Danger horizon", "ms", "Damage window of the danger score.", float64(d.DangerHorizonMs), 1000, 4000, false),
+		k("dangerHitMs", "Danger attack interval", "ms", "Time between two attacks of one monster in the danger score (U: monstats has no attack frames; Andariel measured 1500 to 2000).", float64(d.DangerHitMs), 600, 3000, true),
+		k("dangerHitClass", "Danger attack interval per family", "bool", "[dark-launch] 1 = a monster family in the cycle table (Fallen 1000 ms, Shaman 1280, Zombie 1240, Brute 1080, Crow 1040, Rogue 1240, Skeleton 1360, Wraith 1320, Arach 1080; game.exe mode length plus think delay, decomp48, I) uses its own attack interval in the danger score instead of dangerHitMs; other rows keep dangerHitMs. Has no effect while dangerScore is 0. 0 = the flat interval (card decomparms).", float64(d.DangerHitClass), 0, 1, true),
+		k("packDangerNormal", "Normal affix danger rating", "bool", "[dark-launch] 1 = in Normal a Lightning Enchanted pack counts as danger 2 (elite), Cold Enchanted and Cursed as danger 1, Aura Enchanted as danger 1 instead of 2 (decomp50 B1, B2, B4, B5, S); the rating feeds the poverty pack skip and the unique-fight ladder. 0 = today's rating (card decomparms).", float64(d.PackDangerNormal), 0, 1, true),
+		k("dangerHitChance", "Danger hit chance", "%", "Share of attacks that land in the danger score (U: the hero's defence is not read).", float64(d.DangerHitChance), 30, 100, false),
+		k("dangerEliteMult", "Danger elite multiplier", "%", "Damage of a unique, champion or minion in the danger score over its base row (U).", float64(d.DangerEliteMult), 100, 300, false),
+		k("dangerMeleeReach", "Danger melee reach", "subtiles", "A melee monster at most this far hits at once; farther ones lose their walking time from the window.", float64(d.DangerMeleeReach), 1, 6, false),
+		k("dangerRangedReach", "Danger ranged reach", "subtiles", "A shooter at most this far hits at once.", float64(d.DangerRangedReach), 6, 20, false),
+		k("dangerDrinkAt", "Danger early drink at", "%", "Score in percent from which a healing potion is drunk before the normal drink line.", float64(d.DangerDrinkAt), 30, 100, false),
+		k("dangerLeaveAt", "Danger leave at", "%", "Score in percent from which the hero drinks if a potion is ready, else leaves.", float64(d.DangerLeaveAt), 60, 200, false),
+		k("dangerDrinkMaxPct", "Danger drink life ceiling", "%", "The early danger drink only happens at or below this life percent.", float64(d.DangerDrinkMaxPct), 50, 100, false),
+		k("crowdFailSec", "Failed retreat memory", "s", "After a failed crowd retreat the hero does not retreat again for this many seconds: it drinks when a potion is ready, else fights in place.", float64(d.CrowdFailSec), 1, 30, false),
 		k("crowdFarN", "Far crowd size", "count", "Hostiles within crowdFarRadius subtiles (archers and casters stand outside the 8 of crowdN) that make a far crowd: with life at or below crowdFarPct the hero opens a town portal, else drinks. 0 turns the far crowd rule off.", float64(d.CrowdFarN), 0, 20, false),
 		k("crowdFarPct", "Far crowd portal at life", "%", "In a far crowd, leave by portal (else drink a healing potion) at or below this life percent.", float64(d.CrowdFarPct), 30, 90, true),
 		k("crowdFarRadius", "Far crowd radius", "subtiles", "Radius that counts hostiles for the far crowd rule (crowdN counts within 8).", float64(d.CrowdFarRadius), 8, 30, false),
@@ -185,7 +218,7 @@ func combatKnobs() []Knob {
 		k("sacrifice", "Paladin Sacrifice attack", "bool", "1 lets a profile attack with Sacrifice (about x1.9 damage over Attack, costs 8 percent of the damage dealt in life, docs/palprofile.md); 0 keeps plain Attack.", float64(d.Sacrifice), 0, 1, true),
 		k("sacrificeMinLifePct", "Sacrifice life floor", "%", "Sacrifice only at or above this life percent; below it plain Attack until life is 10 points above the floor again.", float64(d.SacrificeMinLifePct), 40, 100, true),
 		k("sacrificeMinPotions", "Sacrifice potion floor", "count", "Sacrifice only with at least this many healing or rejuvenation potions in the belt (and no dead merc).", float64(d.SacrificeMinPotions), 0, 8, true),
-		k("deliveryUpkeep", "Upkeep driver (state observed)", "mode", "[dark-launch] 0 = old buff pass; 1 = shadow: the old pass acts and a line is logged wherever the driver would decide otherwise; 2 = the driver acts: buff state ids from the game tables (Skills.txt aurastate), curses never kept up as self buffs, inside a fight non-vital upkeep limited to one cast in the profile's share and above its mana reserve, and a pass after each clear (combat plan 3.2, Q7).", float64(d.DeliveryUpkeep), 0, 2, false),
+		k("deliveryUpkeep", "Upkeep driver (state observed)", "mode", "2 = the driver acts (default since 2026-12-04); 0 = old buff pass; 1 = shadow: the old pass acts and a line is logged wherever the driver would decide otherwise; the driver (mode 2, the default): buff state ids from the game tables (Skills.txt aurastate), curses never kept up as self buffs, inside a fight non-vital upkeep limited to one cast in the profile's share and above its mana reserve, and a pass after each clear (combat plan 3.2, Q7).", float64(d.DeliveryUpkeep), 0, 2, false),
 		k("holyFireMinMonsters", "Holy Fire crowd size", "count", "A needsCrowd aura (Holy Fire) is wanted only with at least this many hostiles within 8 subtiles; fewer and Might is used (Might wins below about 3 monsters, docs/palprofile.md).", float64(d.HolyFireMinMonsters), 1, 10, false),
 		k("buffRecastSec", "Buff recast", "s", "Upper bound and fallback: recast armors and shields this long after the last cast. An armor whose real duration is known (Frozen Armor 120 s at level 1) is recast earlier, see buffMarginSec.", float64(d.BuffRecastSec), 60, 300, false),
 		k("buffMarginSec", "Buff recast margin", "s", "Recast an armor or shield this many seconds before its real duration (Skills.txt auralencalc at the skill's level) runs out.", float64(d.BuffMarginSec), 0, 30, false),

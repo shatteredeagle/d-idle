@@ -9,7 +9,7 @@ import (
 )
 
 // Desktop notifications from the launcher (slice didlebg of docs/research/tray-monitoring-plan-2026-12-02.md). No
-// library: Linux runs notify-send when it is installed, Windows a hidden PowerShell that shows a balloon tip. The
+// library: Linux runs notify-send when it is installed, macOS the menu bar helper (osascript when there is none), Windows a hidden PowerShell that shows a balloon tip. The
 // launcher never waits for one (the process is started and reaped in the background), the same event is shown once
 // (dedupe) and a burst is cut off (rate limit).
 
@@ -24,11 +24,14 @@ type NoticeKind struct {
 var NoticeKinds = []NoticeKind{
 	{"crash", true, true, "d.idle crashed or stopped unexpectedly"},
 	{"update-ready", true, true, "an update is downloaded and waits to be applied"},
-	{"hero-died", false, true, "the hero died"},
-	{"needs-attention", false, true, "the hero has a question or a task for you"},
+	{"hero-died", true, true, "the hero died"},
+	{"needs-attention", true, true, "the hero has a question or a task for you"},
 	{"game-files", false, true, "the Diablo II folder is missing files or is not 1.14d"},
-	{"vault-full", false, false, "the vault (stash) is full; the dashboard API has no such event yet, nothing sends this"},
 }
+
+// retiredKinds are kinds an older didle.json may still name; they are ignored, not an error. vault-full was listed
+// but never sent (the dashboard API has no stash-full event); dropped 2026-12-03.
+var retiredKinds = map[string]bool{"vault-full": true}
 
 func noticeKind(id string) (NoticeKind, bool) {
 	for _, k := range NoticeKinds {
@@ -78,7 +81,7 @@ func (p *NotifyPrefs) Validate() error {
 	}
 	var bad []string
 	for id := range p.Events {
-		if _, ok := noticeKind(id); !ok {
+		if _, ok := noticeKind(id); !ok && !retiredKinds[id] {
 			bad = append(bad, id)
 		}
 	}
@@ -107,6 +110,11 @@ type Notifier struct {
 	Now   func() time.Time
 	Logf  func(string, ...any)
 
+	// macOS only: Helper says the d.idle menu bar helper can post the notice (so it comes from d.idle and a click opens the
+	// dashboard); Spool hands it over. Without them, or when Helper is false, the osascript command below is used.
+	Helper func() bool
+	Spool  func(title, body string) error
+
 	mu   sync.Mutex
 	seen map[string]time.Time
 	sent []time.Time
@@ -118,9 +126,14 @@ func (n *Notifier) Notify(kind, key, title, body string) bool {
 	if n == nil || !n.Prefs.Enabled(kind) {
 		return false
 	}
-	name, args, env, ok := notifyCommand(n.GOOS, n.Look, title, body)
-	if !ok {
-		return false
+	viaHelper := n.GOOS == "darwin" && n.Helper != nil && n.Spool != nil && n.Helper()
+	var name string
+	var args, env []string
+	if !viaHelper {
+		var ok bool
+		if name, args, env, ok = notifyCommand(n.GOOS, n.Look, title, body); !ok {
+			return false
+		}
 	}
 	now := n.Now()
 	n.mu.Lock()
@@ -146,14 +159,19 @@ func (n *Notifier) Notify(kind, key, title, body string) bool {
 	n.seen[id] = now
 	n.sent = append(n.sent, now)
 	n.mu.Unlock()
+	if viaHelper {
+		if err := n.Spool(clip(title, 80), clip(body, 300)); err != nil && n.Logf != nil {
+			n.Logf("notification not shown: %v", err)
+		}
+		return true
+	}
 	if err := n.Start(name, args, env); err != nil && n.Logf != nil {
 		n.Logf("notification not shown: %v", err)
 	}
 	return true
 }
 
-// notifyCommand is the command line that shows a notice. ok is false when this system has no way (no notify-send,
-// macOS): the notice is then skipped without a message. Text goes in as arguments or environment variables, never
+// notifyCommand is the command line that shows a notice. ok is false when this system has no way (no notify-send): the notice is then skipped without a message. Text goes in as arguments or environment variables, never
 // through a shell string.
 func notifyCommand(goos string, look func(string) (string, error), title, body string) (name string, args, env []string, ok bool) {
 	switch goos {
@@ -166,8 +184,33 @@ func notifyCommand(goos string, look func(string) (string, error), title, body s
 	case "windows":
 		return "powershell.exe", []string{"-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-WindowStyle", "Hidden", "-Command", balloonScript},
 			[]string{"DIDLE_NOTE_TITLE=" + clip(title, 60), "DIDLE_NOTE_BODY=" + clip(body, 250)}, true
+	case "darwin":
+		p, err := look("osascript")
+		if err != nil || p == "" {
+			return "", nil, nil, false
+		}
+		return p, osascriptArgs(title, body), nil, true
 	}
 	return "", nil, nil, false
+}
+
+// osascriptArgs shows a notification through AppleScript. The text is passed as the script's own arguments (argv),
+// never spliced into the script, so quotes and backslashes in it cannot break out. A word that starts with "-" could
+// be read as an option, so it gets a leading space. This is the fallback (no helper, tray off);
+// the helper path is preferred (notice_spool.go).
+func osascriptArgs(title, body string) []string {
+	safe := func(s string) string {
+		if strings.HasPrefix(s, "-") {
+			s = " " + s
+		}
+		return s
+	}
+	return []string{
+		"-e", "on run argv",
+		"-e", "display notification (item 2 of argv) with title (item 1 of argv)",
+		"-e", "end run",
+		safe(clip(title, 80)), safe(clip(body, 300)),
+	}
 }
 
 // balloonScript shows a balloon tip from a notification-area icon that lives for the balloon's time (U: not run on

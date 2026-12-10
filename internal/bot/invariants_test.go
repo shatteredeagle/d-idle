@@ -75,7 +75,7 @@ func TestInvariantMustFail(t *testing.T) {
 		want string
 	}{
 		{"low life, potions, none drunk", 20, func(h invHero) func(*invFacts, int) {
-			return func(f *invFacts, _ int) { f.life, f.lifePct = h.maxLife/5, 20 }
+			return func(f *invFacts, _ int) { f.life, f.lifePct, f.hostiles = h.maxLife/5, 20, 2 }
 		}, "potion-not-drunk"},
 		{"chicken line, scrolls, hostiles", 20, func(h invHero) func(*invFacts, int) {
 			return func(f *invFacts, _ int) { f.lifePct, f.hostiles, f.life = h.chicken-1, 3, 1 }
@@ -170,7 +170,7 @@ func TestInvariantRefusals(t *testing.T) {
 func TestInvariantRateLimitAndMinute(t *testing.T) {
 	m := &invMon{}
 	f := invHeroes[0].facts(t0)
-	got := runInv(m, f, 300, func(f *invFacts, _ int) { f.life, f.lifePct = 1, 1 })
+	got := runInv(m, f, 300, func(f *invFacts, _ int) { f.life, f.lifePct, f.hostiles = 1, 1, 2 })
 	if n := got["potion-not-drunk"]; n < 3 || n > 6 {
 		t.Fatalf("a 5 minute episode logged %d lines, want one per minute or so", n)
 	}
@@ -224,7 +224,7 @@ func TestInvariantCountersHardAndSince(t *testing.T) {
 	for _, h := range invHeroes {
 		var mm invMon
 		f := h.facts(t0)
-		f.life, f.lifePct, f.beltHP = 1, 1, 4
+		f.life, f.lifePct, f.beltHP, f.hostiles = 1, 1, 4, 2
 		runInv(&mm, f, 20, nil) // potion-not-drunk fires for every hero
 		hard := map[string]bool{}
 		var got *InvCounter
@@ -237,12 +237,12 @@ func TestInvariantCountersHardAndSince(t *testing.T) {
 				got = &cs[i]
 			}
 		}
-		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile"} {
+		for _, n := range []string{"potion-not-drunk", "life-zero-alive", "refusal-storm", "xp-frozen", "mode-no-exit", "corpse-unresolved", "no-combat-profile", "build-drift"} {
 			if !hard[n] {
 				t.Errorf("%s: %s is not hard", h.name, n)
 			}
 		}
-		if hard["town-thrash"] || len(hard) != 7 {
+		if hard["town-thrash"] || len(hard) != 8 {
 			t.Errorf("%s: hard set %v", h.name, hard)
 		}
 		if got == nil || got.Count == 0 || got.Since.IsZero() || got.First.IsZero() || got.Last.Before(got.First) {
@@ -419,5 +419,87 @@ func TestAuraWatchOnlyToggledAuras(t *testing.T) {
 		if got := learnedToggledAura(c.skills, byID); got != c.want {
 			t.Errorf("%s: watch=%v, want %v", c.name, got, c.want)
 		}
+	}
+}
+
+// The kit is judged at the departure edge: potions drunk after the hero left town must not fire field-entry-no-kit.
+func TestInvariantFieldEntryKitAtDeparture(t *testing.T) {
+	for _, h := range invHeroes {
+		m := &invMon{}
+		f := h.facts(t0)
+		f.inTown, f.kitKnown, f.kitMissing = true, true, nil // full kit while in town
+		runInv(m, f, 3, nil)
+		f.inTown, f.kitKnown, f.kitMissing = false, true, h.kitMissing // late first field tick sees a drained belt
+		f.now = f.now.Add(10 * time.Second)
+		for _, x := range m.tick(f) {
+			if x.Name == "field-entry-no-kit" {
+				t.Errorf("%s: fired on a kit read after departure", h.name)
+			}
+		}
+		// and a kit that was short in town still fires
+		m = &invMon{}
+		f.inTown, f.kitKnown, f.kitMissing = true, true, h.kitMissing
+		runInv(m, f, 3, nil)
+		f.inTown, f.kitKnown, f.kitMissing = false, true, nil
+		fired := false
+		for _, x := range m.tick(f) {
+			fired = fired || x.Name == "field-entry-no-kit"
+		}
+		if !fired {
+			t.Errorf("%s: short kit at departure did not fire", h.name)
+		}
+	}
+}
+
+func TestInvariantTownThrashGap(t *testing.T) {
+	m := &invMon{}
+	f := invHeroes[1].facts(t0)
+	got := runInv(m, f, 120*60, func(f *invFacts, i int) { f.inTown = i%120 < 60 })
+	if n := got["town-thrash"]; n < 1 || n > 13 { // 7200 s over a 600 s gap
+		t.Fatalf("town-thrash lines = %d, want 1..13", n)
+	}
+}
+
+// A hurt hero with nothing near (idle, walking, regenerating) is not a drink bug; a fight still is.
+func TestInvariantPotionNotDrunkNeedsHostiles(t *testing.T) {
+	for _, h := range invHeroes {
+		low := h.drinkPct - 1
+		idle := func(f *invFacts, _ int) { f.lifePct, f.life, f.hostiles = low, h.maxLife*low/100, 0 }
+		if got := runInv(&invMon{}, h.facts(t0), 90, idle); got["potion-not-drunk"] != 0 {
+			t.Errorf("%s: idle hurt hero with nothing near fired %v", h.name, got)
+		}
+		fight := func(f *invFacts, _ int) { f.lifePct, f.life, f.hostiles = low, h.maxLife*low/100, 3 }
+		if got := runInv(&invMon{}, h.facts(t0), 20, fight); got["potion-not-drunk"] == 0 {
+			t.Errorf("%s: fight with no drink did not fire", h.name)
+		}
+		gone := func(f *invFacts, i int) {
+			fight(f, i)
+			if i >= 3 {
+				f.hostiles = 0
+			}
+		}
+		if got := runInv(&invMon{}, h.facts(t0), 30, gone); got["potion-not-drunk"] != 0 {
+			t.Errorf("%s: hostiles gone at 3 s still fired %v", h.name, got)
+		}
+	}
+}
+
+// BUILDDRIFT: the drift check runs once per level-up or spend (the key) and a divergence is a hard build-drift hit;
+// a hero whose points match its table (held points included) gives none.
+func TestInvariantBuildDrift(t *testing.T) {
+	if r := invRowOf("build-drift"); !r.Hard || r.GapSec == 0 {
+		t.Fatalf("build-drift is a hard, rate limited row: %+v", r)
+	}
+	m := &invMon{lastLog: map[string]time.Time{}, total: map[string]int{}}
+	calls := 0
+	drift := func(out string) func() string { return func() string { calls++; return out } }
+	m.checkDrift("12/1/0", drift("")) // a held point: no drift
+	m.checkDrift("12/1/0", drift("x"))
+	if calls != 1 || len(m.pending) != 0 {
+		t.Fatalf("same key checked again or a clean hero flagged: calls %d pending %v", calls, m.pending)
+	}
+	m.checkDrift("12/0/0", drift("table t: skills off the first 12 table points: Telekinesis 1 (table 0)"))
+	if calls != 2 || len(m.pending) != 1 || m.pending[0].Name != "build-drift" {
+		t.Fatalf("drift not recorded: calls %d pending %v", calls, m.pending)
 	}
 }

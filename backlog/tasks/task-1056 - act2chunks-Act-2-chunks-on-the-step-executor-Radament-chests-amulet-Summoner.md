@@ -3,7 +3,7 @@ id: TASK-1056
 title: >-
   act2chunks: Act 2 chunks on the step executor (Radament, chests, amulet,
   Summoner)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T19:08:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 result: "Rows for Radament, Cube/Staff chests, Viper altar and Summoner in data/questspec/act2.json, adapter names and no-op pickup, 6 *.stepexec scenarios (validate ok). Unit tests only, NOT verified live; the Book pick-up, Cain scroll talk and Arcane movement are not ported. closecards3: status set to Done, merged on main and every acceptance box ticked."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -305,12 +305,6 @@
       "reveal": {"title": "Repair every half hour", "text": "The hero repairs its gear at a town visit every half hour. Policy sheet, row Repair gear.", "teaser": "Costs tally."}
     },
     {
-      "id": "repair_always", "group": "ui",
-      "trigger": {"kind": "tally_spend"},
-      "price": 90,
-      "reveal": {"title": "Always repair", "text": "The hero repairs damaged gear at every town visit. Policy sheet, row Repair gear.", "teaser": "Costs tally."}
-    },
-    {
       "id": "orderloop", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "manual_repair_cycle"}},
       "reveal": {"title": "Loop order", "text": "Send the hero to an area for a set time, home to repair, and out again, as many rounds as you say. One loop at a time; it stops when the hero dies or the repair cannot be paid.", "teaser": "Send the hero out, then repair its gear yourself once."}
@@ -361,6 +355,12 @@
       "id": "cuberecipesnow", "group": "ui",
       "trigger": {"kind": "seen", "args": {"what": "cube_recipes_5"}},
       "reveal": {"title": "Can make now", "text": "In the recipe book, show which recipes your vault and cube could make right now. A recipe you have not worked out yet only says you hold everything it needs. It unlocks once your hero has worked out five different cube recipes.", "teaser": "???"}
+    },
+    {
+      "id": "worthmaking", "group": "ui", "price": 120,
+      "trigger": {"kind": "level", "args": {"min": 30}},
+      "alt": [{"kind": "tally_spend"}],
+      "reveal": {"title": "Worth making", "text": "The return screen lists runewords and cube recipes your stock could make now. It only suggests; nothing is made for you.", "teaser": "Reach level 30, or buy it with tally."}
     },
     {
       "id": "loadout_apply", "group": "ui",

@@ -28,11 +28,37 @@ type tapper struct {
 	TapsAt                     []float64 // the bot's virtual second of each tap (RunVirtual); 0 for a wall-clock run
 	vnow                       float64
 	handing                    string            // "quest/chunk" of a hand-in tap whose button the board still shows: no Start tap meanwhile
+	try                        bool              // also press the board's "try" (anyway) button, confirmed
 	lastWhy                    map[string]string // per chunk, the last "not startable" line written: a long wait logs each change once
+	retryEvery                 float64           // virtual seconds after a park before the player taps "Try again"; 0: a park ends the tapper
+	retries                    int               // "Try again" taps made
+	parkedAt                   float64           // virtual second the current park was first seen (0: none)
+	// A campaign (a quest list or "*") does not end on a park: the player taps Stop on the parked chunk so the board frees
+	// up for the next quest, and leaves that chunk alone for a while (card parkedhead).
+	skipUntil map[string]float64 // "quest/chunk" -> tapper second until which its Start is not tapped
+	stops     map[string]int     // Stop taps per chunk; at tapRetryMax the chunk is skipped for the rest of the run
+	stopBase  map[string]int     // stops already spent when the budget was last re-armed (card tapperrearm)
+	spentAt   map[string]float64 // tapper second a chunk's stop budget was first seen spent
+	spentLvl  map[string]int     // hero level then (0: unknown)
+	t0        time.Time          // wall start, the clock of a run without a readable virtual clock
 }
 
+// tapRetryMax bounds the "Try again" taps of one run: a chunk the hero cannot do stays parked in the end.
+const tapRetryMax = 8
+
+// tapStopHardMax is the overall cap of Stop taps per chunk and run: re-arming never loops past it.
+const tapStopHardMax = 40
+
+// tapRearmEveryS is the virtual wait after which a spent stop budget is re-armed without any other trigger (60 minutes).
+const tapRearmEveryS = 3600
+
+// tapParkSkipS is how long (tapper seconds) a campaign leaves a chunk it stopped after a park when the scenario sets no
+// tap_retry_min: the other quests of the list get the board meanwhile.
+const tapParkSkipS = 600
+
 func newTapper(view, answer, token, quest string, chunks []string, log io.Writer) *tapper {
-	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log}
+	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log,
+		skipUntil: map[string]float64{}, stops: map[string]int{}, stopBase: map[string]int{}, spentAt: map[string]float64{}, spentLvl: map[string]int{}, t0: time.Now()}
 	for _, c := range chunks {
 		t.chunks[c] = true
 	}
@@ -49,10 +75,12 @@ type boardView struct {
 	Blocked *struct {
 		Quest, Chunk, Why string
 	} `json:"blocked"`
-	HandIn any `json:"handIn"`
+	// HandIn is the hand-in in flight OR the last one that finished (questboard.HandInView): only running means a
+	// dialogue is still on (inFlight); confirming is written after the dialogue ended.
+	HandIn *handInView `json:"handIn"`
 	Offers []struct {
-		Quest, Chunk string
-		Startable    bool
+		Quest, Chunk, Why string
+		Startable         bool
 	} `json:"offers"`
 	History []struct{ Quest, Chunk string } `json:"history"`
 	Quests  []struct {
@@ -67,6 +95,12 @@ type boardView struct {
 		}
 	} `json:"quests"`
 }
+
+type handInView struct{ Quest, Chunk, State string }
+
+// inFlight says whether the view is a dialogue still going on (scenario.HandInInFlight): the board keeps the last hand-in
+// after it ended, so a non-nil view alone is not a hand-in in flight.
+func (h *handInView) inFlight() bool { return h != nil && scenario.HandInInFlight(h.State) }
 
 // wants says whether the tapper plays this quest: quest is one id, a comma list in board order, or "*" for every quest of the
 // board (a campaign driver: Start on each startable chunk, in the board's own order, until the budget ends).
@@ -84,6 +118,101 @@ func (t *tapper) wants(id string) bool {
 
 func (t *tapper) allowed(chunk string) bool { return len(t.chunks) == 0 || t.chunks[chunk] }
 
+// campaign says whether the tapper plays several quests: a park then does not end it.
+func (t *tapper) campaign() bool { return t.quest == "*" || strings.Contains(t.quest, ",") }
+
+// now is the tapper's clock: the bot's virtual second when RunVirtual reads it, else wall seconds since the tapper began.
+func (t *tapper) now() float64 {
+	if t.vnow > 0 {
+		return t.vnow
+	}
+	return time.Since(t.t0).Seconds()
+}
+
+// skipped says whether a campaign leaves this chunk alone after it stopped its park.
+func (t *tapper) skipped(quest, chunk string) bool {
+	k := quest + "/" + chunk
+	return t.spent(k) || t.now() < t.skipUntil[k]
+}
+
+// spent says whether the chunk's current stop budget is used up (or the hard cap is reached).
+func (t *tapper) spent(k string) bool {
+	return t.stops[k]-t.stopBase[k] >= tapRetryMax || t.stops[k] >= tapStopHardMax
+}
+
+// heroLevel reads the hero's level from the watch view (0: unknown). It is the board's own wake signal (a level change).
+func (t *tapper) heroLevel(ctx context.Context) int {
+	req, _ := http.NewRequestWithContext(ctx, "GET", t.view+"/api/hero", nil)
+	req.Header.Set("Authorization", "Bearer "+t.token)
+	resp, err := t.client.Do(req)
+	if err != nil {
+		return 0
+	}
+	defer resp.Body.Close()
+	var h struct{ Level int }
+	if resp.StatusCode != 200 || json.NewDecoder(resp.Body).Decode(&h) != nil {
+		return 0
+	}
+	return h.Level
+}
+
+// rearm gives a chunk whose stop budget is spent a new budget when the hero levelled up since it was spent, or tapRearmEveryS
+// tapper seconds passed (job 20261207-025828-37a37b-47b8c1: Andariel was skipped for the rest of the run while the hero outlevelled
+// her). It never exceeds tapStopHardMax stops per chunk. Each re-arm is logged with its reason.
+func (t *tapper) rearm(ctx context.Context) {
+	lvl := -1
+	for k := range t.stops {
+		if !t.spent(k) || t.stops[k] >= tapStopHardMax {
+			continue
+		}
+		if lvl < 0 {
+			lvl = t.heroLevel(ctx)
+		}
+		if _, ok := t.spentAt[k]; !ok {
+			t.spentAt[k], t.spentLvl[k] = t.now(), lvl
+			continue
+		}
+		reason := ""
+		switch {
+		case lvl > t.spentLvl[k] && t.spentLvl[k] > 0:
+			reason = fmt.Sprintf("level up %d to %d", t.spentLvl[k], lvl)
+		case t.now()-t.spentAt[k] >= tapRearmEveryS:
+			reason = fmt.Sprintf("%.0f s waited", t.now()-t.spentAt[k])
+		}
+		if reason == "" {
+			continue
+		}
+		t.stopBase[k] = t.stops[k]
+		delete(t.spentAt, k)
+		delete(t.skipUntil, k)
+		fmt.Fprintf(t.log, "%s stop budget of %s re-armed (%s; %d of %d stops used overall)\n", time.Now().Format("15:04:05"), k, reason, t.stops[k], tapStopHardMax)
+	}
+}
+
+// stopParked is the player's answer to a parked chunk of a campaign (job 20261206-200220-173a4b-f1fcec: Tools of the Trade
+// gave up at 20:19 and held the board, so Andariel read ready and risky with the act gate met for 1.5 h and no Start was ever
+// offered). It taps Stop on the parked chunk, which frees the board, and skips that chunk for a while (tap_retry_min, else
+// tapParkSkipS); after tapRetryMax stops the chunk is left for the rest of the run.
+func (t *tapper) stopParked(ctx context.Context, quest, chunk, why string) string {
+	k := quest + "/" + chunk
+	if t.now() < t.skipUntil[k] && t.now()-(t.skipUntil[k]-t.skipFor()) < 60 {
+		return "" // just stopped: give the board a minute to show it
+	}
+	t.stops[k]++
+	t.skipUntil[k] = t.now() + t.skipFor()
+	tap := "stop " + chunk
+	fmt.Fprintf(t.log, "%s board parked %s/%s: the player taps Stop and plays the other quests (stop %d of %d, skipped for %.0f s): %s\n", time.Now().Format("15:04:05"), quest, chunk, t.stops[k]-t.stopBase[k], tapRetryMax, t.skipFor(), why)
+	fmt.Fprintf(t.log, "%s tap %s: %s\n", time.Now().Format("15:04:05"), tap, t.post(ctx, "/api/quests/"+quest+"/cancel", chunk))
+	return tap
+}
+
+func (t *tapper) skipFor() float64 {
+	if t.retryEvery > 0 {
+		return t.retryEvery
+	}
+	return tapParkSkipS
+}
+
 func (t *tapper) get(ctx context.Context) (boardView, error) {
 	var v boardView
 	req, _ := http.NewRequestWithContext(ctx, "GET", t.view+"/api/quests", nil)
@@ -100,7 +229,11 @@ func (t *tapper) get(ctx context.Context) (boardView, error) {
 }
 
 func (t *tapper) post(ctx context.Context, path, chunk string) string {
-	body, _ := json.Marshal(map[string]string{"chunk": chunk})
+	b := map[string]any{"chunk": chunk}
+	if strings.HasSuffix(path, "/try") {
+		b["confirm"] = true
+	}
+	body, _ := json.Marshal(b)
 	req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+path, bytes.NewReader(body))
 	req.Header.Set("Authorization", "Bearer "+t.token)
 	req.Header.Set("Content-Type", "application/json")
@@ -109,8 +242,8 @@ func (t *tapper) post(ctx context.Context, path, chunk string) string {
 		return "error " + err.Error()
 	}
 	defer resp.Body.Close()
-	b, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
-	return fmt.Sprintf("HTTP %d %s", resp.StatusCode, strings.TrimSpace(string(b)))
+	rb, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
+	return fmt.Sprintf("HTTP %d %s", resp.StatusCode, strings.TrimSpace(string(rb)))
 }
 
 // Step does one poll: it returns the tap it made ("" for none) and whether the board is blocked on the quest (a parked chunk
@@ -120,25 +253,55 @@ func (t *tapper) Step(ctx context.Context) (tap string, blocked bool, err error)
 	if err != nil {
 		return "", false, err
 	}
-	if v.Blocked != nil && t.quest != "*" && !strings.Contains(t.quest, ",") && v.Blocked.Quest == t.quest {
-		return "", true, nil
+	if t.campaign() {
+		t.rearm(ctx)
+	}
+	if v.Blocked != nil && t.campaign() && t.wants(v.Blocked.Quest) && t.allowed(v.Blocked.Chunk) {
+		if tap = t.stopParked(ctx, v.Blocked.Quest, v.Blocked.Chunk, v.Blocked.Why); tap != "" {
+			t.Taps = append(t.Taps, tap)
+			t.TapsAt = append(t.TapsAt, t.vnow)
+		}
+		return tap, false, nil
+	}
+	if v.Blocked != nil && !t.campaign() && v.Blocked.Quest == t.quest {
+		if t.retryEvery <= 0 || t.retries >= tapRetryMax || t.vnow <= 0 || !t.allowed(v.Blocked.Chunk) {
+			return "", true, nil
+		}
+		if t.parkedAt == 0 {
+			t.parkedAt = t.vnow
+			fmt.Fprintf(t.log, "%s board parked %s/%s (virtual %.0f s): the player taps Try again after %.0f s: %s\n", time.Now().Format("15:04:05"), v.Blocked.Quest, v.Blocked.Chunk, t.vnow, t.retryEvery, v.Blocked.Why)
+		}
+		if t.vnow-t.parkedAt < t.retryEvery {
+			return "", false, nil
+		}
+		t.parkedAt = 0
+		t.retries++
+		tap = "retry " + v.Blocked.Chunk
+		fmt.Fprintf(t.log, "%s tap %s: %s\n", time.Now().Format("15:04:05"), tap, t.post(ctx, "/api/quests/"+v.Blocked.Quest+"/retry", v.Blocked.Chunk))
+		t.Taps = append(t.Taps, tap)
+		t.TapsAt = append(t.TapsAt, t.vnow)
+		return tap, false, nil
 	}
 	// The tap is the button the row renders: the server's `action` of the part (internal/questboard/desk_action.go), the same
 	// one the web panel draws, so a part that shows no button is never tapped and a missing button fails the scenario.
 	if t.handing != "" && t.handInPending(v) {
 		return "", false, nil // a Start tap now would cancel the hand-in dialogue (necro.act1-stage1, 2026-11-23: 'waiting: context canceled')
 	}
-	if v.HandIn == nil || v.Running == nil && v.Awaiting == nil {
+	handInBusy := v.HandIn.inFlight()
+	if !handInBusy || v.Running == nil && v.Awaiting == nil {
 		for _, q := range v.Quests {
 			if !t.wants(q.ID) {
 				continue
 			}
 			for _, c := range q.Chunks {
 				a := c.Action
-				if a == nil || a.Disabled || !t.allowed(c.ID) || a.Verb != "start" && a.Verb != "handin" {
+				if a == nil || a.Disabled || !t.allowed(c.ID) || a.Verb != "start" && a.Verb != "handin" && !(t.try && a.Verb == "try") {
 					continue
 				}
-				if a.Verb == "handin" && v.HandIn != nil || a.Verb == "start" && v.Running != nil {
+				if a.Verb != "handin" && t.campaign() && t.skipped(q.ID, c.ID) {
+					continue
+				}
+				if a.Verb == "handin" && handInBusy || (a.Verb == "start" || a.Verb == "try") && v.Running != nil {
 					continue
 				}
 				tap = a.Verb + " " + c.ID
@@ -191,6 +354,14 @@ func (t *tapper) logWhyNot(v boardView) {
 				continue
 			}
 			line := fmt.Sprintf("not startable %s/%s: state %s readiness %q why %q", q.ID, c.ID, c.State, c.Readiness, c.Why)
+			for _, o := range v.Offers { // a ready chunk with no button: the offer says what holds it (a parked head, a pause)
+				if o.Quest == q.ID && o.Chunk == c.ID && !o.Startable && o.Why != "" {
+					line += fmt.Sprintf(" offer %q", o.Why)
+				}
+			}
+			if t.campaign() && t.skipped(q.ID, c.ID) {
+				line += " (stopped after a park: skipped for now)"
+			}
 			if key := q.ID + "/" + c.ID; line != t.lastWhy[key] {
 				if t.lastWhy == nil {
 					t.lastWhy = map[string]string{}
@@ -293,6 +464,9 @@ func newWatchToken(path string) (string, error) {
 	return tok, os.WriteFile(path, []byte(tok), 0o600)
 }
 
+// apiPollEvery is the pause between the repeats of a call with `until`.
+var apiPollEvery = time.Second
+
 // runAPICalls sends the scenario's trigger.api calls to the bot's answer listener, once each in order, writes the
 // reply to the taps log and returns the parsed replies for the api_reply assertion. The token is the scenario-local one
 // of newWatchToken. A {{...}} in a path or body is resolved just before the call (scenario.Resolver): a seeded vault
@@ -323,22 +497,42 @@ func runAPICalls(ctx context.Context, base, view, token string, calls []scenario
 		if c.Listener == "view" {
 			root = view
 		}
-		req, _ := http.NewRequestWithContext(ctx, method, root+path, bytes.NewReader(b))
-		req.Header.Set("Authorization", "Bearer "+token)
-		req.Header.Set("Content-Type", "application/json")
-		resp, err := client.Do(req)
+		status := 0
+		var rb []byte
+		until := time.Now().Add(time.Duration(c.WithinS) * time.Second)
+		for {
+			req, _ := http.NewRequestWithContext(ctx, method, root+path, bytes.NewReader(b))
+			req.Header.Set("Authorization", "Bearer "+token)
+			req.Header.Set("Content-Type", "application/json")
+			resp, derr := client.Do(req)
+			if derr != nil {
+				err = derr
+				break
+			}
+			err = nil
+			status = resp.StatusCode
+			rb, _ = io.ReadAll(io.LimitReader(resp.Body, 64<<10))
+			resp.Body.Close()
+			if c.Satisfied(rb) || !time.Now().Before(until) || ctx.Err() != nil {
+				break
+			}
+			select {
+			case <-ctx.Done():
+			case <-time.After(apiPollEvery):
+			}
+		}
 		if err != nil {
 			fmt.Fprintf(log, "%s api %s %s: error %v\n", time.Now().Format("15:04:05"), method, path, err)
-			continue
+			if status == 0 { // nothing answered at all; with `until`, the last answer the bot gave before it ended stands
+				continue
+			}
 		}
-		rb, _ := io.ReadAll(io.LimitReader(resp.Body, 64<<10))
-		resp.Body.Close()
 		short := strings.TrimSpace(string(rb))
 		if len(short) > 300 {
 			short = short[:300]
 		}
-		fmt.Fprintf(log, "%s api %s %s: HTTP %d %s\n", time.Now().Format("15:04:05"), method, path, resp.StatusCode, short)
-		rep := parseReply(i, path, resp.StatusCode, rb)
+		fmt.Fprintf(log, "%s api %s %s: HTTP %d %s\n", time.Now().Format("15:04:05"), method, path, status, short)
+		rep := parseReply(i, path, status, rb)
 		if json.Valid(rb) {
 			rep.Body = rb
 		}

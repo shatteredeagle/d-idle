@@ -72,11 +72,16 @@ type Fighter struct {
 	gridFn  func(*d2.Snapshot) (panel.Grid, error) // tests; nil = the data tables
 	sight   func(a, b input.Point) bool            // tests; nil = Sighter or the collision grid
 	ignores map[uint32]ignoreRec
+	commit  commitState // target commitment and requeues (commit.go)
 	rng     *rand.Rand
 
-	keys          map[int]string // skill id -> verified F-key
-	dmu           sync.Mutex     // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
-	sendMu        sync.Mutex     // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
+	keys          map[int]string                // skill id -> verified F-key
+	dmu           sync.Mutex                    // guards lastDrink and heal: the guard goroutine reads them and a reflex drink writes them (reflex.go)
+	board         atomic.Bool                   // a board boss run is running (SetBoard): a boss kill line says path=board
+	staged        atomic.Bool                   // a boss staging portal is open: the safety ladder never casts or takes a town portal of its own (SetStaged)
+	stagedYield   atomic.Pointer[StagedYieldFn] // the boss runner's retreat line while staged (SetStagedYield, stagedyield.go)
+	mercWatchOff  atomic.Bool                   // a boss run turned the merc-down leave rule off (SetMercWatch, boss.Script.MercWatchOff)
+	sendMu        sync.Mutex                    // one potion key at a time: a reflex drink and the fighter's own drink never race to the same potion
 	lastDrink     map[PotionKind]time.Time
 	heal          healEffect // the healing potion still working (potioneffect.go)
 	manaChickenAt time.Time  // last chicken caused by the mana-burn watch (hard.go)
@@ -105,6 +110,10 @@ type Fighter struct {
 	questCrowd    atomic.Bool  // a player-started quest chunk runs (SetQuestCrowd)
 	pinned        int          // consecutive evasive moves that went nowhere (evade)
 	noEvadeUntil  time.Time    // pinned: no kite or dodge before this
+	retreatFailAt atomic.Int64 // clock nanos of the last crowd retreat step that went nowhere (nest.go), 0: none
+	retreating    atomic.Bool  // a crowd retreat step walk is running (nest.go)
+	fightDepth    atomic.Int32 // fights running now (nest.go)
+	nestRefused   atomic.Int64 // Clear or Kill calls refused because a fight was already running
 	mouthEvades   int          // evasive moves started inside a cave mouth (evade, FIXMOUTH2)
 	mouthEvadeAt  time.Time
 	mouthHold     mouthHoldState // back-off after nav.ErrMouthGate (FIXMOUTHLOOP)
@@ -126,6 +135,7 @@ type Fighter struct {
 	auraPotions  int            // healing and rejuvenation potions in the belt, read by keepAura
 	auraPotKnown bool           // the snapshot had an inventory
 	auraFightAt  time.Time      // the last keepAura call with a target (auraHold)
+	auraCorpses  int            // corpses near the hero at the last resting aura check (AuraPref.MinCorpses)
 	auraCrowd    int            // hostiles close, set by the fight loop before KeepAura (AuraPref.NeedsCrowd)
 	lifePrice    lifePriceState // noteLifePrice, read by attackSkills
 	necro        necroState
@@ -254,6 +264,10 @@ func (f *Fighter) hostileCtx(p *d2.Player) HostileCtx {
 	t := f.tune()
 	hc.ThreatReactSec = float64(t.DodgeReactMs) / 1000
 	hc.ShooterKillMin = t.ShooterKillMin
+	hc.Data, hc.MonDmgPct = f.e.Data, f.e.Tune.Bot.MonDmgPct == 1
+	if ol, ok := f.mv.(interface{ OffLevel(input.Point) bool }); ok {
+		hc.OffLevel = func(x, y int) bool { return ol.OffLevel(input.Point{X: x, Y: y}) }
+	}
 	return hc
 }
 
@@ -291,7 +305,8 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		RejuvReady: ready(PotionRejuv, t.RejuvGapMs),
 		Tune:       t,
 	}
-	in.Tune.DrinkManaPct = 0 // the mana potion is the resource policy's call (below), not Decide's
+	in.Tune = f.profileFor(p).Safety.apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
+	in.Tune.DrinkManaPct = 0                        // the mana potion is the resource policy's call (below), not Decide's
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -300,6 +315,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		}
 	}
 	in.Walking = f.walking.Load()
+	in.Staged = f.staged.Load() && f.e.Tune.Boss.Behaviour != 0
 	in.Quest = f.questCrowd.Load()
 	in.Crowd, in.Adjacent = Crowd(p, hs, float64(t.CrowdAdjacent))
 	in.Arrival = f.arrivalCrowd(p, hs)
@@ -307,19 +323,34 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		in.CanRetreat = f.canRetreat(snap, hs)
 	}
 	in.CrowdFar = CrowdWithin(hs, float64(t.CrowdFarRadius))
-	in.CastGuard = castGuard(f.e.Tune.Bot, t, p, hs)
-	if t.CrowdN > 0 {
-		if in.Crowd >= t.CrowdN {
+	in.CastGuard = castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs)
+	if t.DangerScore != 0 && in.InFight {
+		in.Danger = DangerScore(p, hs, chickenLifeOf(p, t), dangerTables, DangerParamsOf(t))
+		if in.Danger.Known && in.Danger.Score >= float64(t.DangerLeaveAt)/100 {
 			in.CanRetreat = f.canRetreat(snap, hs)
 		}
 	}
-	if snap.Inventory != nil && !f.portalBackedOff() {
+	if in.Tune.CrowdN > 0 {
+		if in.Crowd >= in.Tune.CrowdN {
+			in.CanRetreat = f.canRetreat(snap, hs)
+		}
+	}
+	if snap.Inventory != nil && !f.portalBackedOff() && !f.staged.Load() {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
 	a := Decide(in)
+	if a != SafetyNone && in.Danger.Known && int(in.Danger.Score*100) >= t.DangerDrinkAt && t.DangerScore != 0 {
+		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
+	}
 	f.noteCastGuard(in, a)
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)
+	}
+	// Card potgrade (V, bot logs of the potsupply cells: the pack drink above never ran, 0 healing pack drinks in 8 runs):
+	// with no healing potion in the belt Decide answers TownPortal below the drink line, so the pack was never reached. A
+	// pack of two or more potions is refilled into the belt instead of a portal walk (combat.fightRefillN).
+	if (a == TownPortal || a == SafetyNone) && f.refillWanted(snap, in) {
+		a = DrinkLife
 	}
 	if why := drinkSkipReason(in, a); why != "" {
 		f.noteDrinkSkip(why, in)
@@ -401,6 +432,9 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	}
 	kind := map[SafetyAction]PotionKind{DrinkLife: PotionHealing, DrinkMana: PotionMana, DrinkRejuv: PotionRejuv}[a]
 	belt := BeltOf(snap.Inventory, f.cat)
+	if !beltOnly && kind == PotionHealing && f.refillOK(snap, belt) && f.refillVisit(ctx, snap, kind) > 0 {
+		return nil // the belt drinks by hotkey on the next tick
+	}
 	// an emergency takes the strongest potion, a scratch the weakest
 	best := a == DrinkRejuv || pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct
 	lp := pct(snap.Player.Life, snap.Player.MaxLife)
@@ -417,7 +451,7 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 			return errNoBeltColumn
 		}
 		if kind == PotionHealing || kind == PotionRejuv {
-			if pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct {
+			if pct(snap.Player.Life, snap.Player.MaxLife) < packDrinkLine(f.tune()) {
 				return f.drinkFromPack(ctx, snap, kind)
 			}
 		}
@@ -433,12 +467,49 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	return nil
 }
 
+// SetStaged says a boss staging portal is open: while set, Safety offers no town portal (or crowd abandon) of its own, so a
+// boss fight is not ended by the escape portal; the encounter row's retreat and its chicken line decide (review G1, G2).
+func (f *Fighter) SetStaged(on bool) { f.staged.Store(on) }
+
+// SetBoard says a board boss run owns the fight (set by the runner around the boss script, docs/journal.md "Path"): a boss
+// kill logged while it is set carries path=board, otherwise path=leveler (the leveler's plain clear met the boss).
+func (f *Fighter) SetBoard(on bool) { f.board.Store(on) }
+
+// killPath is the path field of a boss kill line.
+func (f *Fighter) killPath() string {
+	if f.board.Load() {
+		return "board"
+	}
+	return "leveler"
+}
+
+// SetMercWatch switches the merc-down leave rule (mercDownLeave) on or off; a boss script with MercWatchOff turns it off for
+// its run (card mercchores).
+func (f *Fighter) SetMercWatch(on bool) { f.mercWatchOff.Store(!on) }
+
+// Staged reports SetStaged.
+func (f *Fighter) Staged() bool { return f.staged.Load() }
+
 // Antidotes is the number of antidote potions in the belt.
 func (f *Fighter) Antidotes(snap *d2.Snapshot) int {
 	return BeltOf(snap.Inventory, f.cat).Count(PotionAntidote)
 }
 
-// Antidote drinks one antidote potion from the belt (ErrNoPotion when there is none). Poison is cured by the state
+// AntidotesHeld is Antidotes plus the pack: what Antidote can drink (the boss view reads it, review G3).
+func (f *Fighter) AntidotesHeld(snap *d2.Snapshot) int {
+	n := f.Antidotes(snap)
+	if snap.Inventory == nil {
+		return n
+	}
+	for i := range snap.Inventory.Items {
+		if u := &snap.Inventory.Items[i]; u.Item != nil && u.Item.Where == d2.ContInventory && f.cat.Item(u.Class).Potion == PotionAntidote {
+			n++
+		}
+	}
+	return n
+}
+
+// Antidote drinks one antidote potion from the belt, else from the pack (ErrNoPotion when there is none). Poison is cured by the state
 // ending, so the caller checks Player.Poisoned afterwards.
 func (f *Fighter) Antidote(ctx context.Context) error {
 	snap, err := f.read(ctx)
@@ -447,7 +518,13 @@ func (f *Fighter) Antidote(ctx context.Context) error {
 	}
 	col, ok := BeltOf(snap.Inventory, f.cat).ColumnFor(PotionAntidote, false)
 	if !ok {
-		return ErrNoPotion
+		// the belt planner has no antidote column, so a bought antidote lands in the pack (review G3)
+		if f.packPotion(snap, PotionAntidote) == nil {
+			return ErrNoPotion
+		}
+		f.sendMu.Lock()
+		defer f.sendMu.Unlock()
+		return f.drinkFromPack(ctx, snap, PotionAntidote)
 	}
 	if err := f.e.In.Key(strconv.Itoa(col + 1)); err != nil {
 		return err
@@ -765,7 +842,7 @@ func (f *Fighter) buffPass(ctx context.Context, snap *d2.Snapshot) (cast bool, e
 	for _, group := range f.rotationFor(p, prof, has).Groups() {
 		for _, name := range group {
 			sp, ok := known[name]
-			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) {
+			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) || !f.wornOK(snap, prof, name) {
 				continue
 			}
 			mark := curses[name]
@@ -997,6 +1074,17 @@ func (f *Fighter) MeleeClass(p *d2.Player) bool {
 	return f != nil && p != nil && f.profileFor(p).MeleeClass()
 }
 
+// ProfileClass is the class key of the combat profile p fights with ("" without one); boss encounter rows match on it.
+func (f *Fighter) ProfileClass(p *d2.Player) string {
+	if f == nil || p == nil {
+		return ""
+	}
+	if pr := f.profileFor(p); pr != noProfile {
+		return pr.Class
+	}
+	return ""
+}
+
 // attackSkills lists the usable attack skills in preference order. A right-hand skill must be bound to a key or
 // already selected; a left-hand skill needs the left popup (SetListRows) or to be selected already, and a left skill
 // that is not selected costs the profile's mana reserve on top, so the choice does not flip at the cost line.
@@ -1031,7 +1119,7 @@ func (f *Fighter) attackSkills(p *d2.Player) []SkillSpec {
 		} else if sp.Key == "" && p.RightSkill != sp.ID && !f.castsByID() {
 			continue
 		}
-		out = append(out, sp)
+		out = append(out, pr.withRecast(sp))
 	}
 	return f.gearFilter(p, out)
 }

@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"d2lod-bot/internal/attempt"
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/combat"
@@ -17,6 +18,7 @@ import (
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/input"
+	"d2lod-bot/internal/journal"
 	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/nav"
 	"d2lod-bot/internal/plandata"
@@ -39,7 +41,8 @@ type bossGame struct {
 	// toTown is the Townsman's ToTown (reuses an open portal); loot walks use the navigator.
 	toTown func(ctx context.Context) error
 
-	pinned     pinState // consecutive Attack slices that ended near one spot
+	stage      *stageKit // nil: no staging portal (bossActs has no Stager, the encounter rows stay inert)
+	pinned     pinState  // consecutive Attack slices that ended near one spot
 	cloudIDs   map[int]bool
 	logPresets map[int]int
 	seenLog    map[uint32]time.Time // unique units already logged (rate limit), docs/boss.md live checks 2, 3, 5, 6
@@ -113,6 +116,20 @@ func (g *bossGame) stats() combat.Stats {
 	return g.e.Read.UnitStats
 }
 
+// packAntidotes counts antidotes in the pack: Fighter.Antidote drinks them from there (review G3).
+func (g *bossGame) packAntidotes(s *d2.Snapshot) int {
+	n := 0
+	if s.Inventory == nil {
+		return 0
+	}
+	for i := range s.Inventory.Items {
+		if u := &s.Inventory.Items[i]; u.Item != nil && u.Item.Where == d2.ContInventory && g.cat.Item(u.Class).Potion == combat.PotionAntidote {
+			n++
+		}
+	}
+	return n
+}
+
 func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 	p := s.Player
 	belt := combat.BeltOf(s.Inventory, g.cat)
@@ -120,12 +137,18 @@ func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 		Area: p.Area, Difficulty: int(p.Difficulty), Level: p.Level, Pos: boss.Pt{X: p.X, Y: p.Y},
 		Life: p.Life, Max: p.MaxLife, Mana: p.Mana, MaxMana: p.MaxMana, Dead: combat.IsDead(p),
 		Poisoned: p.Poisoned(), PoisonRes: p.Resist.Poison,
-		Antidotes: belt.Count(combat.PotionAntidote), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
+		Antidotes: belt.Count(combat.PotionAntidote) + g.packAntidotes(s), Potions: belt.Count(combat.PotionHealing) + belt.Count(combat.PotionRejuv),
 	}
 	if g.e != nil {
 		v.BeltSlots = combat.BeltCapacity(s.Inventory, g.e.Data)
 	}
 	v.Melee = g.f.MeleeClass(p)
+	v.Class = g.f.ProfileClass(p)
+	if g.f != nil && g.f.MercState != nil {
+		if st, err := g.f.MercState(); err == nil && st.Known && st.Alive {
+			v.MercAlive = true
+		}
+	}
 	v.HasTP = combat.PortalSource(s, g.cat, g.stats()) != nil
 	hostile := map[uint32]bool{}
 	for _, t := range combat.Hostiles(s, combat.HostileCtx{Cat: g.cat, Diff: p.Difficulty, ClassLvl: p.Level}) {
@@ -191,6 +214,15 @@ func (g *bossGame) Presets(ctx context.Context) ([]boss.Preset, error) {
 	return out, nil
 }
 
+// clock is the env's clock for gclock.ClockTimeout (the lockstep lab clock steps game time; nil and wall clocks fall back
+// to the scaled wall deadline).
+func (g *bossGame) clock() any {
+	if g.e == nil {
+		return nil
+	}
+	return g.e.Clock
+}
+
 // ---- Actions ----
 
 type bossActs struct{ g *bossGame }
@@ -208,7 +240,7 @@ func (a bossActs) GoTo(ctx context.Context, p boss.Pt) error {
 // Explore reveals the level for at most budget and stops as soon as stop() is true. Nothing left to explore and the
 // budget running out are both a normal end.
 func (a bossActs) Explore(ctx context.Context, budget time.Duration, stop func() bool) error {
-	ectx, cancel := gclock.WithTimeout(ctx, budget)
+	ectx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), budget)
 	defer cancel()
 	err := a.g.nv.Explore(ectx, stop)
 	if errors.Is(err, nav.ErrExplored) || ctx.Err() == nil && errors.Is(err, context.DeadlineExceeded) {
@@ -217,14 +249,31 @@ func (a bossActs) Explore(ctx context.Context, budget time.Duration, stop func()
 	return err
 }
 
-// Attack is Fighter.Kill for one slice. Combat's escapes become the package's errors; the slice ending is not one.
+// Attack is Fighter.Kill for one slice. Combat's escapes become the package's errors; the slice ending is not one. The slice is
+// game time (gclock.ClockTimeout): the runner reads its retreat, drink and hazard lines between slices, so a wall slice under
+// the lockstep lab clock spaced those checks about ten game seconds apart (card gameclock).
 func (a bossActs) Attack(ctx context.Context, id uint32, slice time.Duration) error {
-	sctx, cancel := gclock.WithTimeout(ctx, slice)
+	sctx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), slice)
 	defer cancel()
 	// V live (i2, Combi, 2026-10-29): pinned in the escort crowd, combat's kite and missile dodge moved nowhere for 10 minutes
 	// and never cast (Countess stayed at 75%); with both off she died in 10 s. See unpinned.
 	err := unpinned(a.g.e, &a.g.pinned, func() error { return a.g.f.Kill(sctx, id) })
+	if errors.Is(err, combat.ErrTownPortal) || errors.Is(err, combat.ErrChicken) || errors.Is(err, combat.ErrDead) {
+		a.logFightEnd(err) // one line per ended attempt: why the safety ladder ended the fight (probe paladin-andariel-2026-12-02)
+	}
 	return mapKillErr(ctx, sctx, err)
+}
+
+// logFightEnd names the reason a boss fight ended by the safety ladder, with the life and whether a staging portal was open.
+func (a bossActs) logFightEnd(err error) {
+	if a.g.e == nil || a.g.e.Log == nil {
+		return
+	}
+	args := []any{"reason", err.Error(), "staged", a.g.f != nil && a.g.f.Staged()}
+	if s, e := a.g.e.Snapshot(); e == nil && s != nil && s.Player != nil {
+		args = append(args, "lifePct", s.Player.Life*100/max(s.Player.MaxLife, 1), "area", s.Player.Area)
+	}
+	a.g.e.Log.Info("boss fight ended by safety", args...)
 }
 
 func mapKillErr(parent, slice context.Context, err error) error {
@@ -237,12 +286,14 @@ func mapKillErr(parent, slice context.Context, err error) error {
 		return fmt.Errorf("%w: %v", boss.ErrChicken, err)
 	case errors.Is(err, combat.ErrDead):
 		return fmt.Errorf("%w: %v", boss.ErrDead, err)
+	case errors.Is(err, combat.ErrStagedYield):
+		return nil // the row's retreat line: the runner reads it now (boss.RetreatYielder)
 	case parent.Err() != nil:
 		return parent.Err()
 	case slice.Err() != nil && (errors.Is(err, context.DeadlineExceeded) || errors.Is(err, context.Canceled)):
 		return nil // the slice ran out: the script polls and attacks again
 	}
-	// A fight that failed for its own reason is an error even when the slice ended meanwhile: the slice is wall time, and a
+	// A fight that failed for its own reason is an error even when the slice ended meanwhile: the slice was wall time, and a
 	// lockstep run that fails each approach in almost no game time never counted a failed attack (V lab night 2026-11-28,
 	// drill.act2.summoner.stepexec: 251 failed approaches, fail counter 0, ended by the runner watchdog).
 	return err
@@ -250,7 +301,7 @@ func mapKillErr(parent, slice context.Context, err error) error {
 
 func (a bossActs) ClearAround(ctx context.Context, p boss.Pt, radius int, budget time.Duration) error {
 	origin := input.Point{X: p.X, Y: p.Y}
-	sctx, cancel := gclock.WithTimeout(ctx, budget)
+	sctx, cancel := gclock.ClockTimeout(ctx, a.g.clock(), budget)
 	defer cancel()
 	_, err := a.g.f.Clear(sctx, combat.ClearOpts{Radius: radius, Origin: &origin, Timeout: budget})
 	return mapKillErr(ctx, sctx, err)
@@ -305,6 +356,46 @@ func (a bossActs) logGround(spec boss.LootSpec) {
 }
 
 func (a bossActs) ToTown(ctx context.Context) error { return a.g.toTown(ctx) }
+
+// BossSurvival replaces the fighter's leave-game line for the fight of an encounter row that has its staging portal
+// open (boss.FightTuner, review G1): the shared line is a field line and one boss hit is 17 to 28 percent of the bar.
+func (a bossActs) BossSurvival(chickenPct int) func() {
+	tn := &a.g.e.Tune.Combat
+	save := tn.ChickenPct
+	tn.ChickenPct = chickenPct
+	if a.g.f != nil {
+		a.g.f.SetStaged(true)
+	}
+	return func() {
+		tn.ChickenPct = save
+		if a.g.f != nil {
+			a.g.f.SetStaged(false)
+		}
+	}
+}
+
+// YieldBelow implements boss.RetreatYielder: the fighter ends a staged slice as soon as the row's retreat line is crossed.
+func (a bossActs) YieldBelow(line func(lifePct int, crowd func(radius int) int) bool) func() {
+	if a.g.f == nil {
+		return func() {}
+	}
+	a.g.f.SetStagedYield(line)
+	return func() { a.g.f.SetStagedYield(nil) }
+}
+
+// MercWatch implements boss.MercWatcher: a script with MercWatchOff (Andariel) switches the fighter's merc-down leave rule off
+// for its run (card mercchores).
+func (a bossActs) MercWatch(on bool) func() {
+	if a.g.f == nil {
+		return func() {}
+	}
+	a.g.f.SetMercWatch(on)
+	if !on {
+		a.g.e.Log.Info("merc: watch off for the boss fight (a dead merc does not end it)")
+	}
+	return func() { a.g.f.SetMercWatch(true) }
+}
+
 func (a bossActs) Chicken(ctx context.Context) error {
 	return a.g.f.Act(ctx, combat.Chicken)
 }
@@ -328,8 +419,12 @@ func newBossRunner(g *bossGame) *actRunner {
 			}
 		}
 	}
+	var acts boss.Actions = bossActs{g}
+	if k := g.stageKitOf(); k != nil {
+		acts = stagedActs{bossActs{g}, k}
+	}
 	return &actRunner{FarmRunner: boss.FarmRunner{Act45Runner: boss.Act45Runner{
-		Runner: boss.Runner{W: g, A: bossActs{g}, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, MaxRetreats: brMaxRetreats(g.e), Hooks: boss.Hooks{
+		Runner: boss.Runner{W: g, A: acts, Scripts: sc, Opts: boss.Opts{CanTeleportFn: func() bool { return g.nv != nil && g.nv.HasTeleport() }, AndarielMinLevel: andarielFloor(g.e), FloorOff: task.TryActive, RetreatForce: g.e != nil && g.e.Tune.Boss.Retreat != 0, Behaviour: g.e != nil && g.e.Tune.Boss.Behaviour != 0, Rings: g.e != nil && g.e.Tune.Boss.Behaviour != 0 && g.e.Tune.Boss.HoldRings != 0, PullHold: g.e != nil && g.e.Tune.Boss.Behaviour != 0 && g.e.Tune.Boss.PullHold != 0, Restock: g.e != nil && g.e.Tune.Boss.RestockVisit != 0, MercShare: g.e != nil && g.e.Tune.Boss.MercShare != 0, MaxRetreats: brMaxRetreats(g.e), DrinkPct: bossDrinkPct(g.e), PreAntidotes: bossPreAntidotes(g.e), Hooks: boss.Hooks{
 			BeforeAttack: func(ctx context.Context, _ boss.View, _ boss.Mon) error { return g.f.Buff(ctx) },
 		}}},
 		Ops: objectAdapter{e: g.e, nv: g.nv},
@@ -367,8 +462,17 @@ func bossKill(r bossRunner, log func(msg string, args ...any)) func(ctx context.
 	return func(ctx context.Context, name string) error {
 		err := r.KillBoss(ctx, name)
 		res := r.LastResult()
+		errText := ""
+		if err != nil {
+			errText = err.Error()
+		}
+		// A boss run is the board path by definition; the leveler's plain clear logs path=leveler on its combat kill line.
+		c := attempt.Classify(attempt.Input{Killed: res.Killed, Err: errText, Phases: res.Phases, Cancelled: ctx.Err() != nil})
 		log("boss run", "boss", name, "killed", res.Killed, "loot", res.Loot, "phases", strings.Join(res.Phases, ","),
-			"notes", strings.Join(res.Notes, "; "), "elapsed", res.Elapsed.Round(time.Second).String(), "bossMaxLife", res.BossMaxLife, "err", err)
+			"notes", strings.Join(res.Notes, "; "), "elapsed", res.Elapsed.Round(time.Second).String(), "bossMaxLife", res.BossMaxLife, "err", err,
+			"path", attempt.PathBoard, "class", c.Class, "cause", c.Cause, "detail", c.Detail)
+		log(journal.Msg, journal.KV(journal.EvAttempt, "boss", name, "path", attempt.PathBoard, "class", c.Class, "cause", c.Cause, "detail", c.Detail,
+			"killed", res.Killed, "why", c.Why)...)
 		return mapBossErr(err)
 	}
 }
@@ -394,8 +498,9 @@ func mapBossErr(err error) error {
 }
 
 var (
-	_ boss.World   = (*bossGame)(nil)
-	_ boss.Actions = bossActs{}
+	_ boss.World      = (*bossGame)(nil)
+	_ boss.Actions    = bossActs{}
+	_ boss.FightTuner = bossActs{}
 )
 
 // pinState tracks where consecutive unpinned calls ended.
@@ -475,4 +580,20 @@ func brMaxRetreats(e *env.Env) int {
 		return 0
 	}
 	return e.Tune.Boss.BRMaxRetreats
+}
+
+// bossDrinkPct is the boss.drinkPct knob (0 = the encounter row or the script's own line).
+func bossDrinkPct(e *env.Env) int {
+	if e == nil || e.Tune == nil {
+		return 0
+	}
+	return e.Tune.Boss.DrinkPct
+}
+
+// bossPreAntidotes is the boss.preAntidotes knob (0 = the script's single pre-fight antidote).
+func bossPreAntidotes(e *env.Env) int {
+	if e == nil || e.Tune == nil {
+		return 0
+	}
+	return e.Tune.Boss.PreAntidotes
 }

@@ -12,18 +12,20 @@ import (
 	"time"
 )
 
-func realOrphanOps() *orphanOps {
+func realOrphanOps(root string) *orphanOps {
 	return &orphanOps{
-		List:   listBundleProcs,
+		List:   func(dataDir string) []procInfo { return listBundleProcs(dataDir, root) },
 		Signal: func(pid int, sig syscall.Signal) error { return syscall.Kill(pid, sig) },
 		After:  time.After,
 	}
 }
 
-// listBundleProcs walks /proc for the launcher's own programs whose environment names this data folder. The process
-// environment is readable only for the same user, which is exactly the set we may signal. V /proc/<pid>/environ,
-// exe and stat on Linux (proc(5)).
-func listBundleProcs(dataDir string) []procInfo {
+// listBundleProcs walks /proc for the launcher's own programs: named d2bot, d2dview or d2d, running a file inside
+// the bundle folder root, whose environment names this data folder. DIDLE_DATA alone is not enough: it is also the
+// user-facing setting, so a foreign program of that name in a shell that exports it must be left alone (security
+// review F7). The process environment is readable only for the same user, which is exactly the set we may signal.
+// V /proc/<pid>/environ, exe and stat on Linux (proc(5)).
+func listBundleProcs(dataDir, root string) []procInfo {
 	want := "DIDLE_DATA=" + filepath.Clean(dataDir)
 	self := os.Getpid()
 	ents, _ := os.ReadDir("/proc")
@@ -37,7 +39,11 @@ func listBundleProcs(dataDir string) []procInfo {
 		if err != nil {
 			continue
 		}
-		name := filepath.Base(strings.TrimSuffix(exe, " (deleted)")) // an update swaps the files under a running process
+		exe = strings.TrimSuffix(exe, " (deleted)") // an update swaps the files under a running process
+		name := filepath.Base(exe)
+		if !insideRoot(exe, root) {
+			continue
+		}
 		if name != "d2bot" && name != "d2dview" && name != "d2d" {
 			continue
 		}

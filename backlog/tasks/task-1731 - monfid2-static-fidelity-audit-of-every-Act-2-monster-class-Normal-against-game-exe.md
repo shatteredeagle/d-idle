@@ -1,0 +1,38 @@
+---
+id: TASK-1731
+title: 'monfid2: static fidelity audit of every Act 2 monster class (Normal) against game.exe'
+status: To Do
+assignee:
+  - pro-runner
+created_date: '2026-12-04T19:30:00Z'
+updated_date: '2026-12-04T19:30:00Z'
+labels:
+  - d2d
+  - research
+dependencies: []
+priority: medium
+ordinal: 737000
+card: "monfid2"
+no_milestone: "follows the fidelity line (bossfidelity, fidstatic, fiddyn)"
+lane: next
+verified: S
+evidence: "docs/research/act1-monster-fidelity-2026-12-04.md"
+controls: "static audit only: no emulator job, no game, V run counts are those of the cited earlier traces"
+owns:
+  - "docs/research/act2-monster-fidelity-2026-12-04.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: second pass of monfid1 for Act 2 (Rocky Waste to Arcane Sanctuary, Radament, Summoner, Duriel area). Done when: class list from data, one verdict row per family, ranked top 10, reuse the layer table of act1-monster-fidelity-2026-12-04.md section 5.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Class list of every Act 2 monster id derived from levels.txt and monstats
+- [ ] #2 One verdict row per class family with tags and the layer status against the fork head
+- [ ] #3 Top 10 ranked open items with closing steps
+<!-- AC:END -->

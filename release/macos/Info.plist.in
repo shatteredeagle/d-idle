@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Template of d.idle.app/Contents/Info.plist; tools/macapp.sh fills @VERSION@. Design: docs/research/mac-installer-2026-12-04.md.
+     LSUIElement: the launcher stub shows no window and exits within a second, so it gets no Dock icon (no bounce).
+     LSApplicationCategoryType is utilities, not games: the menu bar helper is registered under this bundle id, and a games
+     category makes macOS 26 and later treat it as a game (Game Mode and the Games app machinery); card trayquit, owner report of a
+     second, rocket-like menu bar icon next to the d. -->
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>d.idle</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.didle.app</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>d.idle</string>
+	<key>CFBundleDisplayName</key>
+	<string>d.idle</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>d.idle is free software under the GNU GPL v3. The game files are not included.</string>
+</dict>
+</plist>

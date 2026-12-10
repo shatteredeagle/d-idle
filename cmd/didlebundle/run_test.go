@@ -28,7 +28,7 @@ func TestBuildPlan(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p.Dashboard != "http://127.0.0.1:40001" || p.Ctl != "/run/user/1000/didle-abcd/d2d.sock.ctl" {
+	if p.Dashboard != "http://127.0.0.1:40001" || p.Ctl != pj("/run/user/1000/didle-abcd/d2d.sock.ctl") {
 		t.Fatalf("%+v", p)
 	}
 	args := strings.Join(p.Bot.Args, " ")
@@ -42,7 +42,7 @@ func TestBuildPlan(t *testing.T) {
 	}
 	env := strings.Join(p.Bot.Env, "\n")
 	for _, w := range []string{"D2D_BIN=/b/d2d/d2d", "D2D_DATA=/games/D2", "D2BOT_WATCH_ADDR=127.0.0.1:40001", "D2BOT_WATCH_ANSWER_ADDR=127.0.0.1:40002",
-		"D2DVIEW_ADDR=127.0.0.1:40003", "D2BOT_WATCH_TOKEN_FILE=/b/data/watch.token", "D2BOT_DATA=/b/data"} {
+		"D2DVIEW_ADDR=127.0.0.1:40003", "D2BOT_WATCH_TOKEN_FILE=" + pj("/b/data/watch.token"), "D2BOT_DATA=/b/data"} {
 		if !strings.Contains(env, w) {
 			t.Errorf("env lacks %q", w)
 		}
@@ -136,10 +136,10 @@ func TestRunDir(t *testing.T) {
 		return ""
 	}
 	a := RunDir(env, "/tmp", 7, "/data/a")
-	if !strings.HasPrefix(a, "/run/user/7/didle-") || a == RunDir(env, "/tmp", 7, "/data/b") {
+	if !strings.HasPrefix(a, pj("/run/user/7/didle-")) || a == RunDir(env, "/tmp", 7, "/data/b") {
 		t.Fatalf("%s", a)
 	}
-	if b := RunDir(func(string) string { return "" }, "/tmp", 7, "/data/a"); !strings.HasPrefix(b, "/tmp/didle-7/didle-") {
+	if b := RunDir(func(string) string { return "" }, "/tmp", 7, "/data/a"); !strings.HasPrefix(b, pj("/tmp/didle-7/didle-")) {
 		t.Fatalf("%s", b)
 	}
 }
@@ -251,9 +251,9 @@ func TestRunKillsAfterGrace(t *testing.T) {
 	if strings.Contains(r.events(), "kill") {
 		t.Fatal("killed before the grace ran out")
 	}
-	tick <- time.Now() // the fake clock: grace is over
-	if err := <-done; err != nil {
-		t.Fatal(err)
+	tick <- time.Now()                                 // the fake clock: grace is over
+	if err := <-done; !errors.Is(err, errNotStopped) { // a killed bot is not a clean stop
+		t.Fatalf("err %v", err)
 	}
 	if got := r.events(); got != "start d2dview,start d2bot,term d2bot,kill d2bot,term d2dview" {
 		t.Fatalf("events %s", got)
@@ -393,7 +393,7 @@ func setupMachine(t *testing.T) (deps, *fakeRunner, *bytes.Buffer, *bytes.Buffer
 	var out, errb bytes.Buffer
 	d := deps{Stdout: &out, Stderr: &errb, Getenv: func(k string) string {
 		if k == "XDG_RUNTIME_DIR" {
-			return t.TempDir()
+			return shortRunBase(t)
 		}
 		return ""
 	}, Environ: []string{"PATH=/bin"}, Exe: filepath.Join(root, "didle"), Tmp: t.TempDir(), UID: 1,
@@ -402,6 +402,7 @@ func setupMachine(t *testing.T) (deps, *fakeRunner, *bytes.Buffer, *bytes.Buffer
 		Tick:   func() <-chan time.Time { return nil },
 		Tables: func() (Tables, error) { return tinyTables("patch-114d"), nil }}
 	// nothing in a test may show a real notification or reach a real dashboard
+	d.Up = func(context.Context, string) bool { return true }
 	d.GOOS = "linux"
 	d.LookPath = func(string) (string, error) { return "/usr/bin/notify-send", nil }
 	d.NotifyStart = func(string, []string, []string) error { return nil }
@@ -495,5 +496,122 @@ func TestRunDryRun(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(filepath.Dir(d.Exe), "data", "didle.lock")); err == nil {
 		t.Error("a dry run took the lock")
+	}
+}
+
+func TestHoldConsoleOnFailedDoubleClick(t *testing.T) {
+	dbl := func() bool { return true }
+	for _, c := range []struct {
+		name string
+		d    func() bool
+		args []string
+		code int
+		hold bool
+	}{
+		{"failed double-click", dbl, nil, exitSetup, true},
+		{"success", dbl, nil, exitOK, false},
+		{"run from a terminal", func() bool { return false }, nil, exitSetup, false},
+		{"no double-click hook", nil, nil, exitSetup, false},
+		{"background has no window", dbl, []string{"--background"}, exitSetup, false},
+		{"check never holds", dbl, []string{"--check"}, exitSetup, false},
+	} {
+		var errb bytes.Buffer
+		in := strings.NewReader("\nleft over")
+		holdConsole(deps{Stderr: &errb, Stdin: in, DoubleClick: c.d}, c.args, c.code)
+		if got := strings.Contains(errb.String(), "Press Enter"); got != c.hold {
+			t.Errorf("%s: prompt shown %v, want %v", c.name, got, c.hold)
+		}
+		if c.hold && in.Len() == len("\nleft over") {
+			t.Errorf("%s: did not wait for Enter", c.name)
+		}
+	}
+}
+
+func TestBuildPlanEngineArgs(t *testing.T) {
+	c := 2
+	for _, rt := range []bool{true, false} {
+		in := testInput(false, &c)
+		in.Realtime = rt
+		p, err := BuildPlan(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		args := strings.Join(p.Bot.Args, " ")
+		for _, w := range []string{"--item-verbs", "--vault-verbs", "--vault-pay", "--read-combat"} {
+			if !strings.Contains(args, w) {
+				t.Errorf("realtime %v: bot args lack %s: %s", rt, w, args)
+			}
+		}
+		for _, w := range []string{"--lab-verbs", "--no-save", "--respec-verb"} {
+			if strings.Contains(args, w) {
+				t.Errorf("realtime %v: bot args carry %s", rt, w)
+			}
+		}
+		if rt && strings.Contains(args, "--lockstep") {
+			t.Errorf("realtime plan has --lockstep")
+		}
+	}
+}
+
+func TestBuildPlanStripsMeasuredEnv(t *testing.T) {
+	c := 2
+	in := testInput(false, &c)
+	in.BaseEnv = []string{"PATH=/bin", "D2BOT_RUN=old", "D2D_MEASURED_RUN=x", "D2BOT_RUNNER=keep"}
+	if got := StaleMeasured(in.BaseEnv); len(got) != 2 {
+		t.Errorf("StaleMeasured = %v", got)
+	}
+	p, err := BuildPlan(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range [][]string{p.Bot.Env, p.Tap.Env} {
+		all := strings.Join(e, "\n")
+		if strings.Contains(all, "D2BOT_RUN=") || strings.Contains(all, "D2D_MEASURED_RUN") || !strings.Contains(all, "D2BOT_RUNNER=keep") {
+			t.Errorf("env %v", e)
+		}
+	}
+}
+
+// d.idle mode (user decision 2026-12-08): a bundle that carries the overlay hands it to d2bot, which forwards it to d2d
+// and turns the ladder runewords on from it; a bundle without one plays vanilla as before. The ladder runewords have
+// no switch of their own here (one route: the knob, cmd/d2bot TestDIdleTuningLadderRunewords).
+func TestBuildPlanOverlay(t *testing.T) {
+	in := testInput(true, nil)
+	in.L.Overlay = pj("/b/d2d/overlay")
+	p, err := BuildPlan(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	args := strings.Join(p.Bot.Args, " ")
+	if !strings.Contains(args, "--overlay-dir "+absPath(in.L.Overlay)) {
+		t.Errorf("bot args lack the overlay: %s", args)
+	}
+	if strings.Contains(args, "--ladder-runewords") || strings.Contains(args, "items.ladderRunewords") {
+		t.Errorf("the ladder runewords must come from the knob, not a second switch: %s", args)
+	}
+	in.L.Overlay = ""
+	if p, err = BuildPlan(in); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(strings.Join(p.Bot.Args, " "), "overlay") {
+		t.Errorf("a bundle without the overlay passes one: %v", p.Bot.Args)
+	}
+}
+
+func TestFindLayoutOverlay(t *testing.T) {
+	defer func(old bool) { hostHasModeBits = old }(hostHasModeBits)
+	hostHasModeBits = true
+	fsys := goodBundle()
+	if l, err := FindLayoutOS(fsys, "/b", "linux"); err != nil || l.Overlay != "" {
+		t.Fatalf("no overlay folder: %+v, %v", l, err)
+	}
+	fsys["d2d/overlay/excel/Misc.txt"] = plain()
+	if l, err := FindLayoutOS(fsys, "/b", "linux"); err != nil || l.Overlay != pj("/b/d2d/overlay") {
+		t.Fatalf("with overlay: %+v, %v", l, err)
+	}
+	win := winBundle()
+	win["d2d/overlay/excel/Misc.txt"] = plain()
+	if l, err := FindLayoutOS(win, `C:\didle`, "windows"); err != nil || l.Overlay == "" {
+		t.Fatalf("windows: %+v, %v", l, err)
 	}
 }

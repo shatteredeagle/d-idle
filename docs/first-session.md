@@ -1,6 +1,6 @@
 # First play session guide (TASK-134)
 
-> status: written 2026-11-08 from docs on main only; sections D, H and I brought up to date 2026-11-27 (TASK-27) from the task cards and `git log`. Nothing here was run for this guide. Tags: V verified live (as the source doc says), S fixtures or code tests only, U unverified. Every claim points at its doc; when a doc and this page disagree, the doc wins.
+> status: Audience: agents and testers running a measured first session. Players: read [standalone-quickstart.md](standalone-quickstart.md), the one player guide. written 2026-11-08 from docs on main only; sections D, H and I brought up to date 2026-11-27 (TASK-27) from the task cards and `git log`. Nothing here was run for this guide. Tags: V verified live (as the source doc says), S fixtures or code tests only, U unverified. Every claim points at its doc; when a doc and this page disagree, the doc wins.
 
 ## Do this first
 

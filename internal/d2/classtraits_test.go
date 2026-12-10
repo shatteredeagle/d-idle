@@ -1,6 +1,9 @@
 package d2
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestClassTraitsTable(t *testing.T) {
 	casters := map[Class]bool{Sorceress: true, Necromancer: true, Druid: true}
@@ -85,5 +88,56 @@ func TestMercAuraHireableInItsDifficulty(t *testing.T) {
 				t.Errorf("%s nightmare aura = %s, want %s", c, a, w)
 			}
 		}
+	}
+}
+
+// TestPackBufferFor: the buffer is data per class and level; an unknown class is an error. The casters carry none: the
+// lab rows (docs/probes/pack-buffer-2026-12-05.md) showed more Monastery Gate deaths with it.
+func TestPackBufferFor(t *testing.T) {
+	cases := []struct {
+		name         string
+		c            Class
+		clvl, mana   int
+		wantHP, want int
+	}{
+		{"sorceress carries none", Sorceress, 16, 35, 0, 0},
+		{"necromancer carries none", Necromancer, 20, 80, 0, 0},
+		{"paladin clvl 4 has none yet", Paladin, 4, 60, 0, 0},
+		{"paladin clvl 10", Paladin, 10, 60, 2, 0},
+		{"paladin clvl 20 has more healing, no spare mana", Paladin, 20, 200, 4, 0},
+		{"barbarian clvl 20", Barbarian, 20, 0, 5, 0},
+	}
+	for _, tc := range cases {
+		hp, mp, err := PackBufferFor(tc.c, tc.clvl, tc.mana, 30)
+		if err != nil || hp != tc.wantHP || mp != tc.want {
+			t.Errorf("%s: got hp %d mp %d err %v, want %d and %d", tc.name, hp, mp, err, tc.wantHP, tc.want)
+		}
+	}
+	if _, _, err := PackBufferFor(Class(9), 10, 50, 30); err == nil {
+		t.Error("an unknown class must be an error")
+	}
+}
+
+// The mana part scales to the pool (a synthetic mana row: no class ships one now).
+func TestPackBufferManaScales(t *testing.T) {
+	rows := []PackBufferRow{{FromClvl: 1, HP: 1, MPBarPct: 200, MPMin: 2, MPMax: 8}}
+	for _, tc := range []struct{ mana, want int }{{35, 3}, {65, 5}, {400, 8}, {0, 2}} {
+		if _, mp := packBufferOf(rows, 16, tc.mana, 30); mp != tc.want {
+			t.Errorf("max mana %d: %d spare mana potions, want %d", tc.mana, mp, tc.want)
+		}
+	}
+}
+
+// Golden: the Strength floors before the data move (a Go map: only the Sorceress had one, Str 12).
+func TestStrFloorForGolden(t *testing.T) {
+	want := map[Class]int{Amazon: 0, Sorceress: 12, Necromancer: 0, Paladin: 0, Barbarian: 0, Druid: 0, Assassin: 0}
+	for c, w := range want {
+		got, err := StrFloorFor(c)
+		if err != nil || got != w {
+			t.Errorf("%v: floor %d err %v, want %d", c, got, err, w)
+		}
+	}
+	if _, err := StrFloorFor(Class(42)); err == nil || !strings.Contains(err.Error(), "Class(42)") {
+		t.Errorf("unknown class error %v", err)
 	}
 }

@@ -97,7 +97,7 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	k.SellPerVisit = func() int { return e.Tune.Loot.VaultSellPerVisit }
 	autoTrim := func() bool { return e.Tune.Loot.VaultAutoTrim != 0 }
 	home.setAutoTrim(autoTrim)
-	home.setTabs(func() bool { return e.Tune.Loot.VaultTabs != 0 && os.Getenv("D2BOT_RUN") == "" })
+	home.setTabs(tabsEnabled)
 	k.AutoSell = autoTrim
 	k.Prompt = func() bool { return e.Tune.Loot.VaultSellPrompt != 0 }
 	k.IdentifyPolicy = func() int { return bulkid.Effective(e.Tune.Identify, os.Getenv("D2BOT_RUN") != "").Policy }
@@ -159,6 +159,7 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	k.Direct = &d2dctl.DirectEquip{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:vault", Instance: os.Getenv("D2BOT_INSTANCE"),
 		Character: hero(), Measured: measuredRun}
 	k.DirectOn = func() bool { return e.Tune.Loot.VaultDirectEquip != 0 }
+	wireTidy(k, e)
 	k.Pinner = func(slot string, unit uint32, name string) {
 		if d := ref.inv; d != nil {
 			_ = d.PinSlot(slot, unit, name)
@@ -201,7 +202,7 @@ func (f keepFace) k() *vaultkeep.Keeper {
 func (f keepFace) Gate(ctx context.Context) (bool, string, string) {
 	k := f.k()
 	if k == nil {
-		return false, "off", "this bot has no Keep queue"
+		return false, "off", "Keeping items from the vault is not available on this hero yet"
 	}
 	ok, why := k.Gate(ctx)
 	if ok {
@@ -234,7 +235,7 @@ func (f keepFace) Enqueue(ctx context.Context, ids []string, target string, now 
 func (f keepFace) Progress() watch.VaultKeepView {
 	k := f.k()
 	if k == nil {
-		return watch.VaultKeepView{Why: "this bot has no Keep queue"}
+		return watch.VaultKeepView{Why: "Keeping items from the vault is not available on this hero yet"}
 	}
 	in := k.Info()
 	ok, why := k.Peek()
@@ -255,10 +256,14 @@ func init() {
 						Sub: "The items stay queued and arrive at the next town visit once there is room.", Actions: []watch.GlanceVerb{}})
 				}
 				if o := k.Offer(); o != nil {
-					body, _ := json.Marshal(map[string]any{"ids": o.IDs, "confirm": true})
+					body, _ := json.Marshal(map[string]any{"ids": o.IDs, "confirm": true, "ack": true}) // the row shows the gold: that is the ack above loot.vaultSellConfirm
+					sub := "Only unpinned items below rare are offered. Nothing is sold unless you say yes; the stash gets the gold now."
+					if !k.SaleFacts(context.Background()).On {
+						sub = "Only unpinned items below rare are offered. Nothing is sold unless you say yes; the hero sells them at the vendor on the next town visit."
+					}
 					out = append(out, watch.GlanceNeed{ID: "vault:sellprompt", Kind: "vault_sell", Sev: "info",
 						Text: fmt.Sprintf("Short by %d gold for repairs and supplies: sell %d vault item%s (about %d gold)?", o.Short, len(o.IDs), plural(len(o.IDs)), o.Gold),
-						Sub:  "Only unpinned items below rare are offered. Nothing is sold unless you say yes; the hero sells them at the vendor on the next town visit.",
+						Sub:  sub,
 						Actions: []watch.GlanceVerb{
 							{Label: "Sell them", Post: watch.VaultSellRoute, Body: body},
 							{Label: "Not now", Post: watch.VaultPromptRoute, Body: json.RawMessage(`{"dismiss":true}`)},
@@ -514,29 +519,29 @@ func (f actFace) SaleQuote(ctx context.Context, ids []string) watch.VaultSaleQuo
 }
 
 // SellAllQuote, SellAll and SellAllIDs are the whole-vault sale (watch.VaultSellAllActor).
-func (f actFace) SellAllQuote(ctx context.Context) watch.VaultSaleQuote {
+func (f actFace) SellAllQuote(ctx context.Context, tab string) watch.VaultSaleQuote {
 	k := f.k()
 	if k == nil {
 		return watch.VaultSaleQuote{Why: "this bot has no Sell"}
 	}
-	q := k.SellAllPlan(ctx).Quote
+	q := k.SellTabPlan(ctx, tab).Quote
 	out := watch.VaultSaleQuote{Asked: q.Asked, Total: q.Total, Stash: q.Stash, StashAfter: q.StashAfter, Room: q.Room, ConfirmAt: q.ConfirmAt, Why: q.Why, Count: len(q.Lines)}
 	out.Reasons = reasonsOf(q.Reasons)
 	return out
 }
 
-func (f actFace) SellAll(ctx context.Context, orderID string) (string, string, *watch.VaultSale) {
+func (f actFace) SellAll(ctx context.Context, orderID, tab string) (string, string, *watch.VaultSale) {
 	k := f.k()
 	if k == nil {
 		return "off", "this bot has no Sell", nil
 	}
-	o := k.SellAll(ctx, orderID)
+	o := k.SellTab(ctx, orderID, tab)
 	return o.Code, o.Why, saleOf(o.View)
 }
 
-func (f actFace) SellAllIDs() []string {
+func (f actFace) SellAllIDs(tab string) []string {
 	if k := f.k(); k != nil {
-		return k.SellAllIDs()
+		return k.SellTabIDs(tab)
 	}
 	return nil
 }
@@ -600,8 +605,12 @@ func (f actFace) Act(ctx context.Context) watch.VaultActView {
 		v.Sell.Enabled, v.Sell.Why, v.Sell.Code = true, "", ""
 	}
 	v.Sell.Sale = saleOf(k.SaleView())
-	n, left := k.SellAllCount()
-	v.Sell.All = &watch.VaultSellAll{N: n, Left: reasonsOf(left)}
+	n, left, byTab := k.SellAllCounts()
+	v.Sell.All = &watch.VaultSellAll{N: n, Left: reasonsOf(left), Tabs: byTab}
+	for _, r := range k.Orders() {
+		v.Orders = append(v.Orders, watch.VaultOrder(r))
+	}
+	v.Hero = k.Hero()
 	if o := k.Offer(); o != nil {
 		v.Prompt = &watch.VaultPrompt{Short: o.Short, IDs: o.IDs, Gold: o.Gold, Names: o.Names}
 	}
@@ -664,7 +673,7 @@ func (f actFace) GoldInfo(ctx context.Context) watch.VaultGoldInfo {
 		return watch.VaultGoldInfo{}
 	}
 	g := k.GoldFacts(ctx)
-	out := watch.VaultGoldInfo{On: g.On, ScrollGold: g.Price, Stash: g.Stash, ConfirmAt: g.Confirm, Why: g.Why, Decode: g.Decode}
+	out := watch.VaultGoldInfo{On: g.On, ScrollGold: g.Price, Stash: g.Stash, ConfirmAt: g.Confirm, Why: g.Why, WhyCode: g.WhyCode, Decode: g.Decode}
 	if v := k.GoldView(); v != nil {
 		o := viewOf(*v)
 		out.Order = &o
@@ -686,12 +695,12 @@ func (f actFace) EnqueueRevealGold(ctx context.Context, ids []string, maxGold in
 	return results(res), o
 }
 
-func (f actFace) EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool) ([]watch.VaultKeepResult, *watch.VaultGoldOrder) {
+func (f actFace) EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool, tab string) ([]watch.VaultKeepResult, *watch.VaultGoldOrder) {
 	k := f.k()
 	if k == nil {
 		return nil, nil
 	}
-	res, v := k.EnqueueRevealGoldAll(ctx, maxGold, confirm)
+	res, v := k.EnqueueRevealGoldTab(ctx, maxGold, confirm, tab)
 	var o *watch.VaultGoldOrder
 	if v != nil {
 		x := viewOf(*v)
@@ -723,3 +732,7 @@ func revealMethods(mask int) []string {
 	}
 	return out
 }
+
+// tabsEnabled is the tab model of the vault (graduated from the knob loot.vaultTabs, card vaultgrad): always on for a hero's
+// own play. A measured run (D2BOT_RUN set) keeps the item-count store as before, so its numbers never depend on the tabs.
+func tabsEnabled() bool { return os.Getenv("D2BOT_RUN") == "" }

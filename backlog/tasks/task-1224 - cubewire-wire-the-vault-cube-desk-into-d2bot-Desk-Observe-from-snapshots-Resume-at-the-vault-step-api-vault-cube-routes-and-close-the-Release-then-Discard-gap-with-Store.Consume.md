@@ -4,7 +4,7 @@ title: >-
   cubewire: wire the vault cube desk into d2bot (Desk, Observe from snapshots,
   Resume at the vault step, /api/vault/cube routes) and close the
   Release-then-Discard gap with Store.Consume
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T09:04:00Z'
@@ -38,6 +38,7 @@ contracts: []
 result: "Built, offline only (not verified live): cmd/d2bot builds the hero's vaultcube.Desk next to the Keep queue (Store = the hero's vault, Maker = the fork client's cube make, Placer = data/vault/tabs.json, Size, Chain and Namer from the game tables, Measured = D2BOT_RUN, Journal <vault dir>/cube.json, Log 'vault cube:'); Deps.OnSnapshot (d2d backend) feeds Observe(loot.HasCube) and stops after the flag is set; bot.Deps.VaultKeep counts and resumes an open cube order (Desk.Pending never waits on a running Combine); watch.Fun.VaultCube mounts GET (viewer) and POST (answer listener) /api/vault/cube. vault.Store.Consume(order, ids, reason) archives the held inputs and releases the rest of the order in ONE logged batch (discard events carry hold; a live input not held by the order refuses all), and the desk uses it, so an input is never free between its hold and its discard. Tests: go test ./internal/vault -run TestConsume, ./internal/vaultcube (TestCrashAfterEveryStep steps now journaled, reserved, made, consumed, recorded-0; TestInputsStayHeldUntilConsumed), ./cmd/d2bot -run 'TestCubeWire|TestBindVaultTabsMountsTheCube'. Build-specific: none (two heroes). Flip: with the loot.vaultTabs bundle (row data/darklaunch/loot.vaultTabs.json)."
 knob:
   - "loot.vaultTabs"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

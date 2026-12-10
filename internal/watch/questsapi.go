@@ -14,6 +14,9 @@ import (
 //	GET  /api/quests                  the board: offers with readiness words, the running chunk, hand-in, mode, history
 //	POST /api/quests/<id>/start       accept the CURRENT chunk of a quest (body {} or {"chunk":"<id>"})
 //	POST /api/quests/<id>/handin      the hand-in tap (202: the dialogue runs on the bot loop; read the result from GET)
+//	POST /api/quests/<id>/choose      the player's item pick for an imbue, sockets or personalize reward (202; needs confirm:true and the nonce of View.Choice)
+//	POST /api/quests/<id>/choose/cancel  clear a recorded pick that has not started
+//	POST /api/quests/<id>/choose/skip    "Decide later": defer the pick, the reward stays unspent (never consumes it)
 //	POST /api/quests/<id>/cancel      stop an accepted chunk
 //	POST /api/quests/<id>/retry       clear the park of a blocked chunk
 //	POST /api/quests/<id>/auto        {"on": true|false} the opt-in to start this quest by itself when it is safe (slice S8)
@@ -36,6 +39,9 @@ type QuestsDesk interface {
 	Start(quest, chunk string) questboard.Reply
 	StartAnyway(quest, chunk string) questboard.Reply
 	HandIn(quest, chunk string) questboard.Reply
+	Choose(quest, chunk string, item uint32, nonce string) questboard.Reply
+	ChooseCancel(quest, chunk string) questboard.Reply
+	ChooseSkip(quest, chunk string) questboard.Reply
 	Cancel(quest, chunk string) questboard.Reply
 	Retry(quest, chunk string) questboard.Reply
 	SetMode(mode string) questboard.Reply
@@ -79,6 +85,9 @@ type questBody struct {
 	On    *bool  `json:"on"`
 	// Confirm is the second tap of a Stop; only recorded, a missing flag does not refuse.
 	Confirm bool `json:"confirm"`
+	// Item and Nonce are the pick of choose: the unit id from View.Choice and its nonce (a changed list refuses list_changed).
+	Item  uint32 `json:"item"`
+	Nonce string `json:"nonce"`
 }
 
 // PostHandler serves the actions under /api/quests/.
@@ -110,6 +119,9 @@ func (a *QuestsAPI) PostHandler(o AnswerOptions) http.Handler {
 			ev.Action = "dismiss"
 		case len(parts) == 2:
 			ev.Action, ev.Quest = safeID(parts[1]), safeID(parts[0])
+		case len(parts) == 3 && parts[1] == "choose" && (parts[2] == "cancel" || parts[2] == "skip"):
+			ev.Action, ev.Quest = "choose_"+parts[2], safeID(parts[0])
+			parts = []string{parts[0], "choose_" + parts[2]}
 		}
 		if !isMode && !isAway && (len(parts) != 2 || parts[0] == "" || parts[1] == "") {
 			writeJSON(w, http.StatusNotFound, policyReply{Code: "route", Error: "no such quest route"})
@@ -117,7 +129,7 @@ func (a *QuestsAPI) PostHandler(o AnswerOptions) http.Handler {
 		}
 		if !isMode && !isAway {
 			switch parts[1] {
-			case "start", "try", "handin", "cancel", "retry", "auto":
+			case "start", "try", "handin", "cancel", "retry", "auto", "choose", "choose_cancel", "choose_skip":
 			default:
 				writeJSON(w, http.StatusNotFound, policyReply{Code: "route", Error: "no such quest action"})
 				return
@@ -172,6 +184,20 @@ func (a *QuestsAPI) PostHandler(o AnswerOptions) http.Handler {
 			}
 		case parts[1] == "handin":
 			rep = d.HandIn(parts[0], b.Chunk)
+		case parts[1] == "choose":
+			// permanent and one-time: the second tap (confirm) and the nonce of the list the player looked at are both required
+			switch {
+			case !b.Confirm:
+				rep = questboard.Reply{Code: questboard.CodeConfirmNeeded, Reason: "Choosing is permanent and happens once; send confirm: true after the player confirmed.", Status: http.StatusBadRequest}
+			case b.Item == 0 || b.Nonce == "":
+				rep = questboard.Reply{Code: "body", Reason: `send {"chunk": "...", "item": <unit id>, "nonce": "...", "confirm": true}`, Status: http.StatusBadRequest}
+			default:
+				rep = d.Choose(parts[0], b.Chunk, b.Item, b.Nonce)
+			}
+		case parts[1] == "choose_cancel":
+			rep = d.ChooseCancel(parts[0], b.Chunk)
+		case parts[1] == "choose_skip":
+			rep = d.ChooseSkip(parts[0], b.Chunk)
 		case parts[1] == "cancel":
 			rep = d.Cancel(parts[0], b.Chunk)
 		default:

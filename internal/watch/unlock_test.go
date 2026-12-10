@@ -1,7 +1,9 @@
 package watch
 
 import (
+	"encoding/json"
 	"net/http"
+	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
@@ -224,5 +226,32 @@ func TestShippedPactUnlockReveals(t *testing.T) {
 				t.Fatalf("%s: locked Pact leaks its text", class)
 			}
 		}
+	}
+}
+
+func TestUnlocksNextRoute(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		t.Run(class, func(t *testing.T) {
+			_, eng := unlockRig(t, class)
+			u := &Unlocks{Engine: eng}
+			get := func() UnlocksNext {
+				rec := httptest.NewRecorder()
+				u.NextHandler().ServeHTTP(rec, httptest.NewRequest("GET", UnlocksNextRoute, nil))
+				var v UnlocksNext
+				if err := json.Unmarshal(rec.Body.Bytes(), &v); err != nil || rec.Code != 200 {
+					t.Fatalf("%d %v %s", rec.Code, err, rec.Body)
+				}
+				return v
+			}
+			n := get().Next
+			if n == nil || n.ID != "map" || n.Teaser != "Meet a new place." || n.Text != "" {
+				t.Fatalf("next: %+v (the first locked entry, teaser only)", n)
+			}
+			rec := httptest.NewRecorder()
+			u.NextHandler().ServeHTTP(rec, httptest.NewRequest("POST", UnlocksNextRoute, nil))
+			if rec.Code != http.StatusMethodNotAllowed {
+				t.Fatalf("POST: %d", rec.Code)
+			}
+		})
 	}
 }

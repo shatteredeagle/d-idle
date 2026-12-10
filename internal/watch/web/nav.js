@@ -139,7 +139,7 @@
 
     // ---- placement: the bar sits in <body> on a phone (nothing between it and the viewport can capture it), in the band above ----
     function mount() {
-      host = doc.querySelector('[data-nav-host]') || doc.querySelector('.d-band-status .d-links');
+      host = env.header ? env.header.host : doc.querySelector('[data-nav-host]') || doc.querySelector('.d-band-status .d-links');
       if (!host) { // a page without a band gets one
         band = el('header', 'd-navband');
         const brand = el('div', 'd-navbrand'); brand.append(el('span', 'd-navmark'), el('b', '', 'd.idle'));
@@ -161,6 +161,72 @@
     return { nav, sheet, primary, body, group, open, close, isOpen, mount, current: cur, moreButton: () => moreBtn,
       hide(id, on) { for (const a of links) if (a.dataset.nav === id) a.hidden = !!on; },
       drop(id) { this.hide(id, true); } };
+  }
+
+
+  // ---- the shared header (card uihdr): ONE header on every page: the app mark, the page title, who is playing (name, class, level),
+  // the plan chip (name and one line of play style), a status dot with the state in plain words, and the nav on a wide window.
+  // The phone gets the bottom bar from createNav. Text goes through textContent only; nothing here is a control except the skip link
+  // and the nav items that createNav puts into .host. Hero, plan and state come from GET /api/hero (name, class, level, stateLabel,
+  // state, and the additive plan: {name, style}); a missing field leaves its slot out, it never shows a placeholder or a number.
+  const STATE_WORDS = { progress: 'Playing', death: 'Died, getting back up', recovery: 'Recovering', stall: 'Waiting in town', idle: 'Waiting for an order' };
+  const STATE_LEVEL = { progress: 'ok', idle: 'warn', death: 'bad', recovery: 'warn', stall: 'warn' };
+  const CLASS_WORDS = { ama: 'Amazon', sor: 'Sorceress', nec: 'Necromancer', pal: 'Paladin', bar: 'Barbarian', dru: 'Druid', ass: 'Assassin' };
+
+  // heroLine turns a /api/hero reply into the words of the "who" row: { who, plan, planStyle } ('' when unknown).
+  function heroLine(h) {
+    if (!h || !h.known || !h.name) return { who: '', plan: '', planStyle: '' };
+    const raw = String(h.className || h.class || ''), cls = CLASS_WORDS[raw.toLowerCase()] || (raw.charAt(0).toUpperCase() + raw.slice(1));
+    const bits = [cls, h.level ? 'level ' + h.level : ''].filter(Boolean).join(', ');
+    const p = h.plan && h.plan.name ? h.plan : null;
+    return { who: h.name, cls: bits, plan: p ? String(p.name) : '', planStyle: p && p.style ? String(p.style) : '' };
+  }
+
+  // stateWords: the status as { word, level }. A state the table does not know shows the server's own label.
+  function stateWords(h) {
+    if (!h) return { word: 'Cannot reach the game', level: 'bad' };
+    const w = STATE_WORDS[h.state] || h.stateLabel || 'Connecting';
+    return { word: w, level: STATE_LEVEL[h.state] || 'info' };
+  }
+
+  // createHeader builds the header into env.doc. env: { doc, adopt (an existing h1 to reuse, or null), title }
+  function createHeader(env) {
+    const doc = env.doc;
+    const el = (tag, cls, text) => { const e = doc.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    const root = el('header', 'd-hdr');
+    root.dataset.hdr = '';
+    const skip = el('a', 'd-hdr-skip', 'Skip to the page'); skip.href = '#main';
+    const app = el('span', 'd-hdr-app'); app.append(el('span', 'd-navmark'), el('b', '', 'd.idle'));
+    app.firstChild.setAttribute('aria-hidden', 'true');
+    // the page keeps one h1: the band pages' old brand h1 moves in here, every other page already owns its h1 and gets a plain title
+    const title = env.adopt || el('p', '');
+    title.className = 'd-hdr-title'; title.textContent = env.title || '';
+    const who = el('p', 'd-hdr-who'); who.hidden = true;
+    const hero = el('b', 'd-hdr-hero'), cls = el('span', 'd-hdr-class'), plan = el('span', 'd-hdr-plan');
+    who.append(hero, cls, plan);
+    const state = el('p', 'd-hdr-state'); state.setAttribute('role', 'status'); state.setAttribute('aria-live', 'polite');
+    const dot = el('span', 'd-hdr-dot'); dot.setAttribute('aria-hidden', 'true'); dot.dataset.level = 'info';
+    const word = el('span', 'd-hdr-word', 'Connecting');
+    state.append(dot, word);
+    const host = el('div', 'd-hdr-host'); host.dataset.navHost = '';
+    root.append(skip, app, title, who, state, host);
+    return {
+      el: root, host, title, skip,
+      setTitle(t) { if (t) title.textContent = t; },
+      setHero(h) {
+        const l = heroLine(h);
+        who.hidden = !l.who;
+        hero.textContent = l.who; cls.textContent = l.cls || '';
+        cls.hidden = !l.cls;
+        plan.hidden = !l.plan;
+        plan.textContent = l.plan ? l.plan + (l.planStyle ? ': ' + l.planStyle : '') : '';
+        plan.title = plan.textContent;
+        who.setAttribute('aria-label', l.who ? ['Hero', l.who, l.cls, l.plan ? 'plan ' + plan.textContent : ''].filter(Boolean).join(', ') : '');
+        const s = stateWords(h);
+        word.textContent = s.word; dot.dataset.level = s.level;
+        state.setAttribute('aria-label', 'State: ' + s.word);
+      },
+    };
   }
 
   // sub-tabs of an area (Skills: Tree, Points, Build): links, the current one marked; inserted after the page's band
@@ -196,7 +262,11 @@
   function startFeed(doc) {
     const load = (name, have) => have ? Promise.resolve() : new Promise((res, rej) => { const s = doc.createElement('script'); s.src = '/watch/' + name; s.onload = res; s.onerror = rej; doc.head.appendChild(s); });
     load('toast.js', g.dToast).then(() => load('alerts-feed.js', false)).catch(() => {});
+    // browser notifications for a death and a new question (notify-tab.js, card notiftray); its one-time ask uses the sheet
+    load('sheet.js', g.dSheet).then(() => load('notify-tab.js', false)).catch(() => {});
   }
+
+  const nav0 = (cfg, loc) => pickCurrent(cfg, loc.pathname, loc.search).dest || '';
 
   // ---- boot (a browser only) ----
   function boot() {
@@ -205,11 +275,30 @@
     const ready = new Promise((r) => { readyRes = r; });
     const api = g.dNav = { ready, nav: null };
     const store = { get(k) { try { return g.localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { g.localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } } };
+    // the header is built at once (before the nav list arrives), so the page does not jump when it appears
+    const brand = doc.querySelector('.d-band-status .d-brand'), old = brand && brand.querySelector('h1');
+    const hdr = createHeader({ doc, adopt: old || null, title: '' });
+    if (brand) brand.remove();
+    doc.body.insertBefore(hdr.el, doc.body.firstChild);
+    // the skip link finds <main> when it is pressed: Vault and Characters draw theirs after this script ran
+    hdr.skip.addEventListener('click', (e) => {
+      const main = doc.querySelector('main');
+      if (!main) return;
+      e.preventDefault();
+      main.tabIndex = -1;
+      main.focus({ preventScroll: false });
+    });
+    const pollHero = () => g.fetch('/api/hero', { cache: 'no-store', credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)).catch(() => null).then((h) => hdr.setHero(h));
+    pollHero();
+    const tick = g.setInterval(() => { if (!doc.hidden) pollHero(); }, 10000);
+    if (tick && tick.unref) tick.unref();
     const start = async () => {
       let cfg;
       try { cfg = await (await g.fetch('/watch/nav.json', { cache: 'no-store', credentials: 'same-origin' })).json(); } catch (e) { return; }
       const mq = g.matchMedia('(max-width: ' + (cfg.breakpoint - 0.02) + 'px)');
-      const env = { doc, cfg, loc: g.location, narrow: () => mq.matches, width: () => g.innerWidth, store, later: (fn) => g.requestAnimationFrame(fn),
+      const here = (cfg.titles || {})[g.location.pathname.replace(/(.)\/$/, '$1')];
+      if (here) { hdr.setTitle(here); doc.body.dataset.page = nav0(cfg, g.location); }
+      const env = { doc, cfg, header: hdr, loc: g.location, narrow: () => mq.matches, width: () => g.innerWidth, store, later: (fn) => g.requestAnimationFrame(fn),
         onNarrow(fn) { mq.addEventListener('change', fn); }, onResize(fn) { g.addEventListener('resize', fn); } };
       env.settings = (opener, section) => openSettings(doc, store, opener, section);
       const nav = createNav(env);
@@ -218,13 +307,13 @@
       if (want) openSettings(doc, store, null, want);
       startFeed(doc);
       const strip = subtabs(env, nav.current);
-      if (strip) { const h = doc.querySelector('.d-band-status, .d-navband'); const at = h || null; if (at && at.after) at.after(strip); else doc.body.insertBefore(strip, doc.body.firstChild); }
+      if (strip) { const h = doc.querySelector('.d-band-status, .d-hdr'); const at = h || null; if (at && at.after) at.after(strip); else doc.body.insertBefore(strip, doc.body.firstChild); }
       Object.assign(api, nav, { nav });
       readyRes(api);
     };
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start); else start();
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { pickCurrent, createNav, subtabs };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { pickCurrent, createNav, subtabs, createHeader, heroLine, stateWords };
   else if (g.document) boot();
 })(typeof window !== 'undefined' ? window : globalThis);

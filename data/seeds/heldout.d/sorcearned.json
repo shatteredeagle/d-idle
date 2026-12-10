@@ -1,0 +1,11 @@
+{
+ "sorcearned_sorceress_andariel": {
+  "key": "sorcearned",
+  "decided": "2026-12-07 (coordinator brief, card sorcearned)",
+  "registered_before_any_run": true,
+  "claim": "Fresh earned Sorceress to a killed Andariel: default Sorceress build and default equip (A); best-known SoloLeveling Sorceress table (B, only if cheap); zero setup writes",
+  "arms": "A first on 2710 to 2713; B on the same seeds, same host",
+  "seeds": {"A": [2710, 2711, 2712, 2713], "B": [2710, 2711, 2712, 2713], "spare": [2714, 2715, 2716, 2717]},
+  "judge": "runner boss_killed, chicken and death lines in the bot log, writes after start 0; no setup, so not CHEATED"
+ }
+}

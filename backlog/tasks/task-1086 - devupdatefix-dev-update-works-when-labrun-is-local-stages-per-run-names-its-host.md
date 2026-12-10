@@ -3,7 +3,7 @@ id: TASK-1086
 title: >-
   devupdatefix: dev-update works when labrun is local, stages per run, names its
   host
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T02:06:00Z'
@@ -26,6 +26,7 @@ owns:
 exclusive: []
 result: "Local-mode detection (hostname or D2_LABRUN_LOCAL), per-run stage dir with trap, host line printed, offline fake-labrun test; NOT verified live."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

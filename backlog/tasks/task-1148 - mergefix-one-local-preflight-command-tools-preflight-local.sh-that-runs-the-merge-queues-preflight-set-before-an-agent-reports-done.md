@@ -3,7 +3,7 @@ id: TASK-1148
 title: >-
   mergefix: one local preflight command (tools/preflight-local.sh) that runs the
   merge queue's preflight set before an agent reports done
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T14:22:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "tools/preflight-local.sh runs the merge queue preflight set in the agent worktree (clean on this branch in 1 min 47 s); tools/ci/tests/preflight_local_test.sh 5 passed. Ops-side fixes and the 80.7 percent first-try measurement are in the ops repo branch agent/mergefix. Not build-specific. No game involved; not verified live (nothing to verify live)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

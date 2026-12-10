@@ -2,6 +2,7 @@ package bot
 
 import (
 	"context"
+	"d2lod-bot/internal/splits"
 	"fmt"
 	"math"
 	"path/filepath"
@@ -44,18 +45,19 @@ type itemTrack struct {
 
 // observer turns the stream of snapshots into events and progress marks. All fields are guarded by Runner.obMu.
 type observer struct {
-	init      bool
-	worn      string // wornWord of the last look (logging only: a worn item that leaves the body is named in the log)
-	init2     bool
-	state     d2.State
-	menuSince time.Time
-	inGameAt  time.Time // when the current game was entered
-	area      int
-	level     int
-	exp       uint32
-	savedExp  uint32 // experience the character had when this game was entered = what its .d2s held (U: area changes may save too, then this overstates the risk)
-	savedNew  bool   // a game was entered and savedExp is not yet taken
-	xpDrop    struct {
+	init         bool
+	worn         string // wornWord of the last look (logging only: a worn item that leaves the body is named in the log)
+	init2        bool
+	state        d2.State
+	menuSince    time.Time
+	inGameAt     time.Time // when the current game was entered
+	area         int
+	level        int
+	exp          uint32
+	savedExp     uint32 // experience the character had when this game was entered = what its .d2s held (U: area changes may save too, then this overstates the risk)
+	savesInPlace int    // save points written through the d2d save verb (no restart)
+	savedNew     bool   // a game was entered and savedExp is not yet taken
+	xpDrop       struct {
 		set   bool
 		after uint32
 	} // a fall of the xp read, waiting for a second consistent read
@@ -82,14 +84,17 @@ type observer struct {
 	belt    map[uint32]itemTrack
 	invInit bool
 
-	questAt   time.Time
-	questSeen map[string]task.Stage // "diff/quest" -> last stage emitted
+	questAt     time.Time
+	questSeen   map[string]task.Stage // "diff/quest" -> last stage emitted
+	splits      *splits.Tracker       // quest-triggered run splits (splitlog.go)
+	splitPolled map[int]bool          // difficulty -> the quest reader was polled once already
 
 	lastProgress  time.Time
 	campaignAt    time.Time // last campaign progress (stall.go): kill or xp, non-town area entered, purchase, quest step
 	rearmAt       time.Time
 	real          uint64       // progress that resets the failsafe ladder
 	realWall      atomic.Int64 // wall-clock unix nanos of the last progress the acting goroutine made (beat; heartbeat for the d2bot watchdog, see LastStep)
+	questStepAt   time.Time    // last quest step (townloop.go)
 	killXPAt      time.Time    // last kill or xp gain (drought watchdog); fieldSince: entry into the current non-town area
 	fieldSince    time.Time
 	townLeftAt    time.Time   // last departure from a town area (the farm loop measures the walk back from it)
@@ -810,6 +815,7 @@ func (r *Runner) observeKills(s *d2.Snapshot, now time.Time) {
 	st := r.st
 	r.mu.Unlock()
 	for i := range kills {
+		r.noteBossKill(kills[i].Monster)
 		sp := o.kt.Kill(now)
 		r.e.Log.Info("killtime", "monster", kills[i].Monster, "area", p.Area, "total", secs(sp.Total), "walk", secs(sp.Walk),
 			"cast", secs(sp.Cast), "wait", secs(sp.Wait), "gap_since_last_kill", secs(sp.Gap), "state", st)
@@ -1084,6 +1090,7 @@ func (r *Runner) recordDeath(p *d2.Player, now time.Time) {
 		di.Distance = float64(max(abs(a.killer.X-p.X), abs(a.killer.Y-p.Y)))
 	}
 	r.noteDeathWeights(di, a.killer)
+	r.e.Log.Warn(r.deathSummaryLine(p, rec))
 	r.e.Log.Warn(di.Line() + " build=" + r.buildName(p)) // key=value, parsed by cmd/d2soak ParseDeathLines (docs/difficulty.md P2, W10)
 	r.emit(goals.Event{Type: goals.EvDeath, Message: msg, Monster: rec.Killer, Area: rec.AreaName, AreaID: rec.Area})
 }
@@ -1137,7 +1144,7 @@ func (r *Runner) pollQuests(p *d2.Player, now time.Time) {
 			continue
 		}
 		o.questSeen[key] = st
-		o.campaignAt = now
+		o.campaignAt, o.questStepAt = now, now
 		done := st >= task.StageDone
 		ev := goals.Event{Type: goals.EvQuest, Quest: id, Stage: int(st), Done: done, Diff: diff}
 		if done {
@@ -1145,6 +1152,7 @@ func (r *Runner) pollQuests(p *d2.Player, now time.Time) {
 		}
 		r.emit(ev)
 	}
+	r.logSplits(p, diff, v)
 }
 
 // minuteLine writes the once-a-minute structured summary that cmd/d2soak ParseMinuteLines reads (msg "minute"; keep the
@@ -1152,6 +1160,9 @@ func (r *Runner) pollQuests(p *d2.Player, now time.Time) {
 // ladder step reached since the last real progress.
 func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 	o := &r.ob
+	if o.splits != nil {
+		o.splits.Tick()
+	}
 	r.mu.Lock()
 	goal, step, rstate := "", r.activity, string(r.st)
 	if r.goal != nil {
@@ -1176,7 +1187,7 @@ func (r *Runner) minuteLine(s *d2.Snapshot, p *d2.Player, now time.Time) {
 	lifeLost, hitsTaken, hpPolls := o.takeIntake()
 	r.e.Log.Info("minute", append([]any{"area", p.Area, "explored", expPct, "clvl", p.Level, "xp", p.Exp, "kills", r.lifetimeKills(p.Name), "killsGame", o.kills, "deaths", o.deaths,
 		"potions", kit.BeltHP, "mana", kit.BeltMP, "packHP", packHP, "packMP", packMP, "beltBoxes", beltBoxes, "potionsUsed", int(r.drank.Load()), "tp", tp, "hastp", r.hasTPRaw(s),
-		"gold", p.Gold, "stashGold", p.StashGold, "restarts", restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts), "xpRisk", o.xpAtRiskLocked(r.d.SavedExp), "xpLost", o.xpLost, "rung", rung, "goal", goal, "step", step,
+		"gold", p.Gold, "stashGold", p.StashGold, "restarts", restartCount(o.newGames, o.plannedGames, o.recycles, o.lostRestarts), "xpRisk", o.xpAtRiskLocked(r.d.SavedExp), "age", gameAgeMin(now, o.inGameAt), "riskXP", o.xpAtRiskLocked(r.d.SavedExp), "savesInPlace", o.savesInPlace, "xpLost", o.xpLost, "rung", rung, "goal", goal, "step", step,
 		"state", group, "rstate", rstate, "life", p.Life, "maxLife", p.MaxLife, "mp", p.Mana, "maxMana", p.MaxMana, "table", r.buildName(p), "invPct", invPct, "dmgTaken", o.hp.dmg, "hpMinPct", o.takeHPMin(), "lifeLost", lifeLost, "hitsTaken", hitsTaken, "hpPolls", hpPolls, "armor", combat.ArmorState(p), "goldPickup", o.goldPickupMin,
 		"arrivals", o.arrivals, "bounces", o.bounces, "bouncesPer100", bouncesPer100(o.bounces, o.arrivals)}, append(r.failsafeKV(o), append(r.runKV(), append(r.inputKV(), append(r.planKV(), append(r.arb.minuteKV(), append(r.inv.minuteKV(), append(r.relaunchKV(), append(r.stallKV(), append(auraKV(p), append(petsKV(p), r.upkeepKV()...)...)...)...)...)...)...)...)...)...)...)...)
 	o.goldPickupMin = 0
@@ -1357,4 +1368,12 @@ func auraKV(p *d2.Player) []any {
 		return []any{"aura", p.Aura}
 	}
 	return nil
+}
+
+// gameAgeMin is the minutes since the last save baseline (game entry or in-place save); 0 before the first entry.
+func gameAgeMin(now, entered time.Time) int {
+	if entered.IsZero() {
+		return 0
+	}
+	return int(now.Sub(entered).Minutes())
 }

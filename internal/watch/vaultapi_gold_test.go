@@ -62,11 +62,11 @@ func (g *goldStub) EnqueueRevealGold(_ context.Context, ids []string, max int, c
 	}
 	return out, g.order
 }
-func (g *goldStub) EnqueueRevealGoldAll(ctx context.Context, max int, confirm bool) ([]VaultKeepResult, *VaultGoldOrder) {
+func (g *goldStub) EnqueueRevealGoldAll(ctx context.Context, max int, confirm bool, tab string) ([]VaultKeepResult, *VaultGoldOrder) {
 	g.allPosted++
 	g.allMax = max
 	no := false
-	recs, _ := g.st.Query(vault.Filter{Identified: &no})
+	recs, _ := g.st.Query(vault.Filter{Identified: &no, Tab: tab})
 	return g.EnqueueRevealGold(ctx, bulkid.UnrevealedIDs(recs, true), max, confirm)
 }
 func (g *goldStub) CancelGold() (VaultGoldOrder, bool) {

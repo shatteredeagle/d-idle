@@ -136,7 +136,7 @@ func (t *Town) approach(ctx context.Context, u d2.Unit, have bool, fallback inpu
 		return nil
 	}
 	if fallback == (input.Point{}) {
-		return ErrNoNPC
+		return ErrNoNPCPreset
 	}
 	return t.mv.GoTo(ctx, fallback)
 }
@@ -181,9 +181,6 @@ func fieldNPC(classes []int, area int) bool {
 // openNPC walks to the first NPC of classes found, clicks it with hover confirmation and waits for the
 // dialog. approx is the fallback point for a unit that is not loaded. On success the dialog is open.
 func (t *Town) openNPC(ctx context.Context, classes []int, approx input.Point) (d2.Unit, error) {
-	if err := t.heldOut(classes); err != nil {
-		return d2.Unit{}, err
-	}
 	var last error = ErrNoNPC
 	start := t.e.Clock.Now()
 	for try := 0; try < t.tune().NPCOpenTries; try++ {

@@ -4,9 +4,8 @@
 Rules, for every card in backlog/tasks (archived cards live elsewhere):
   - every label is in the closed set (config.yml mirrors it): component, kind, d2d area, track, tier T0..T5, gate letter G-A..G-G, modifier soak/parked
   - exactly one COMPONENT (bot d2d container watch ops docs) and exactly one KIND; at most one tier
-  - d2d-* area labels only on a d2d card or a fidelity card
   - a `priority` (high medium low)
-  - Proposed and In Progress cards: an assignee from the runner set, and `Size: S|M|L` as the first line of the description (Deferred and Done are exempt)
+  - Proposed and In Progress cards: an assignee from the runner set (Deferred and Done are exempt; the Size line is no longer required, owner decision 2026-12-03)
   - `milestone`, when set, names a file in backlog/milestones; every dependency is an existing task id
   - a card numbered MILESTONE_FROM or later needs a `milestone:` (or `no_milestone:` with a reason); older cards only WARN
     (docs/backlog-howto.md, "Milestones: one per initiative")
@@ -27,10 +26,15 @@ Rules, for every card in backlog/tasks (archived cards live elsewhere):
 Exit 0 when clean, 1 when there are findings. Standard library only.
 """
 import json
+import os
 import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import status  # noqa: E402
 
 OPEN = {"Proposed", "To Do", "Deferred", "Dark", "In Progress", "Queued"}
 ACTIVE = {"Proposed", "To Do", "In Progress", "Queued"}
@@ -50,39 +54,22 @@ LANES = {"now", "next", "later", "blocked", "waiting-owner", "parked"}  # planni
 ASSIGNEES = {"pro-runner", "credit-runner", "live-agent", "user"}
 SHIP = {"on", "dark"}  # docs/process/fast-lane.md
 MILESTONE_FROM = 1252  # first card number after the milestone backfill of 2026-11-29 (TASK-1251)
+VERIFIED = {"live", "offline", "U"}  # the `verified:` key of a closing card
+DONE_FIELDS_FROM = "2026-12-05"  # cards in Verify/Done need result/evidence/verified only when created and updated on or after this day
+CONTROLS_FROM = "2026-12-05"  # cards of a measuring kind need `controls:` only when created and updated on or after this day
+CONTROL_KINDS = {"probe", "drill", "model-check", "d2d-measure"}  # plus any card with the `gate` track label (docs/process/variable-control.md)
 EMPTY_EVIDENCE = {"", "u", "none", "tbd", "todo", "-", "n/a"}
 
 
 def parse(path):
+    """Card front matter as {key: scalar, "_lists": {key: [items]}, "_folded": [keys]}; the parsing is status.frontmatter (one parser)."""
     text = Path(path).read_text()
-    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
-    if not m:
+    if not re.match(r"---\n(.*?)\n---\n", text, re.S):
         return None
-    fm, lists, key, folded = {}, {}, None, []
-    fold_key = None
-    for line in m.group(1).splitlines():
-        if fold_key and line.startswith("  "):
-            # continuation of a folded block scalar (the Backlog.md CLI folds long titles)
-            fm[fold_key] = (fm.get(fold_key, "") + " " + line.strip()).strip()
-            continue
-        fold_key = None
-        li = re.match(r"^\s+- (.*)$", line)
-        if li and key:
-            lists.setdefault(key, []).append(li.group(1).strip().strip("\"'"))
-            continue
-        km = re.match(r"^([A-Za-z_]+):\s*(.*)$", line)
-        if km:
-            key, val = km.group(1), km.group(2).strip()
-            if val in (">-", ">", "|", "|-"):
-                folded.append(key)
-                fold_key = key
-                fm[key] = ""
-                continue
-            fm[key] = val.strip("\"'") if val not in ("[]", "") else val
-            if val == "[]":
-                lists[key] = []
-    fm["_lists"] = lists
-    fm["_folded"] = folded
+    d, _ = status.frontmatter(text)
+    fm = {"_folded": d.pop("_folded")}
+    fm["_lists"] = {k: v for k, v in d.items() if isinstance(v, list)}
+    fm.update({k: ("" if isinstance(v, list) else v) for k, v in d.items()})
     return fm
 
 
@@ -177,9 +164,32 @@ def front_matter(path):
     return m.group(1) if m else None
 
 
-def first_desc_line(path):
-    m = re.search(r"<!-- SECTION:DESCRIPTION:BEGIN -->\n(.*?)\n", Path(path).read_text(), re.S)
-    return m.group(1).strip() if m else ""
+def closing_findings(fname, card, fm):
+    """A card in Verify/Done needs `result:` (the commands run), `evidence:` and `verified: live|offline|U`. Grandfathered: only cards
+    whose `updated_date` AND `created_date` are DONE_FIELDS_FROM or later are held to it: a card made earlier is grandfathered even
+    though the merge step touches its updated_date (a card with a missing date counts as old)."""
+    if fm.get("status") not in CLOSED or min(str(fm.get(k, ""))[:10] or "0" for k in ("updated_date", "created_date")) < DONE_FIELDS_FROM:
+        return []
+    out = []
+    for k in ("result", "evidence"):
+        if str(fm.get(k, "")).strip().lower() in EMPTY_EVIDENCE:
+            out.append(f"{fname}: {card} ({fm.get('status')}) has an empty {k}: (the commands run / the log line, scenario or drill)")
+    v = fm.get("verified", "").strip()
+    if v not in VERIFIED:
+        out.append(f"{fname}: {card} ({fm.get('status')}) needs verified: live|offline|U, has {v!r}")
+    return out
+
+
+def controls_findings(fname, card, fm, labels):
+    """A probe, drill, model-check, d2d-measure or gate card in Verify/Done needs a filled `controls:` (the variable-control checklist,
+    docs/process/variable-control.md). Grandfathered exactly like the closing fields: both dates must be CONTROLS_FROM or later."""
+    if fm.get("status") not in CLOSED or not (labels & (CONTROL_KINDS | {"gate"})):
+        return []
+    if min(str(fm.get(k, ""))[:10] or "0" for k in ("updated_date", "created_date")) < CONTROLS_FROM:
+        return []
+    if str(fm.get("controls", "")).strip().lower() in EMPTY_EVIDENCE:
+        return [f"{fname}: {card} ({fm.get('status')}) has an empty controls: (the 10-line variable-control checklist, docs/process/variable-control.md)"]
+    return []
 
 
 def lane_findings(fname, card, fm):
@@ -313,8 +323,6 @@ def check(tasks_dir, ledger_dir=None):
             findings.append(f"{f.name}: {card} needs exactly one kind ({' '.join(sorted(KINDS))}), has {kind or 'none'}")
         if len(labels & TIERS) > 1:
             findings.append(f"{f.name}: {card} has more than one tier label")
-        if labels & D2D_AREAS and "d2d" not in labels and "fidelity" not in labels:
-            findings.append(f"{f.name}: {card} has a d2d-* area label but is neither a d2d card nor a fidelity card")
         if fm.get("priority") not in PRIORITIES:
             findings.append(f"{f.name}: {card} needs priority high|medium|low, has {fm.get('priority')!r}")
         asg = fm["_lists"].get("assignee", [])
@@ -324,10 +332,10 @@ def check(tasks_dir, ledger_dir=None):
         if fm.get("status") in ACTIVE:
             if not asg:
                 findings.append(f"{f.name}: {card} ({fm.get('status')}) has no assignee")
-            if not re.fullmatch(r"Size: [SML]\b.*", first_desc_line(f)):
-                findings.append(f"{f.name}: {card} ({fm.get('status')}) needs 'Size: S|M|L' as the first line of the description")
         if fm.get("status") not in statuses:
             findings.append(f"{f.name}: {card} has status {fm.get('status')!r}, allowed: {', '.join(statuses)}")
+        findings += closing_findings(f.name, card, fm)
+        findings += controls_findings(f.name, card, fm, labels)
         if "verify" in fm and fm["verify"] not in VERIFY:
             findings.append(f"{f.name}: {card} has verify {fm['verify']!r}, allowed: live")
         wf = fm.get("wireframe")  # optional; a UI card without one is only a cardstate WARN
@@ -391,14 +399,54 @@ def milestone_warnings(tasks_dir, ledger_dir=None):
     return out
 
 
+def changed_cards(base, repo):
+    """Basenames of the cards this branch changes against `base` (git diff from the merge base to HEAD, plus the working
+    tree); None when git cannot tell, which keeps every finding a FAIL."""
+    def git(*a):
+        r = subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True)
+        return r.stdout if r.returncode == 0 else None
+    mb = git("merge-base", base, "HEAD")
+    names = git("diff", "--name-only", mb.strip(), "--", "backlog/tasks") if mb else None
+    if names is None:
+        return None
+    dirty = git("diff", "--name-only", "HEAD", "--", "backlog/tasks") or ""
+    return {Path(n).name for n in (names + dirty).split("\n") if n}
+
+
+def split_findings(findings, touched):
+    """(fail, warn): a finding that names a card file this branch did not change is a WARN for this branch (main's own CI
+    runs without a base and still fails on it); anything else, such as a duplicate id or a cycle, stays a FAIL."""
+    if touched is None:
+        return list(findings), []
+    fail, warn = [], []
+    for x in findings:
+        m = re.match(r"(task-[^:]*?\.md):", x)
+        (warn if m and m.group(1) not in touched else fail).append(x)
+    return fail, warn
+
+
 def main(argv):
-    d = argv[1] if len(argv) > 1 else str(Path(__file__).resolve().parents[2] / "backlog/tasks")
+    """Usage: check.py [TASKS_DIR] [--base REF]; --base (or $CHECK_BASE) judges only the cards the branch changes since REF."""
+    args = list(argv[1:])
+    if "--ids-across-worktrees" in args:  # optional hygiene check, not run by CI (no sibling worktrees there)
+        import taskids
+        return taskids.main(["--ids-across-worktrees"])
+    base = os.environ.get("CHECK_BASE", "")
+    if "--base" in args:
+        i = args.index("--base")
+        base = args[i + 1] if i + 1 < len(args) else ""
+        del args[i:i + 2]
+    d = args[0] if args else str(Path(__file__).resolve().parents[2] / "backlog/tasks")
     findings = check(d)
+    touched = changed_cards(base, Path(d).resolve().parents[1]) if base else None
+    findings, unchanged = split_findings(findings, touched)
     for x in warnings(d) + milestone_warnings(d):
         print("WARN", x)
+    for x in unchanged:
+        print("WARN (card not changed by this branch; main's CI still fails on it)", x)
     for x in findings:
         print("FAIL", x)
-    print(f"backlog check: {len(findings)} finding(s)")
+    print(f"backlog check: {len(findings)} finding(s)" + (f", {len(unchanged)} on unchanged cards (warned)" if unchanged else ""))
     return 1 if findings else 0
 
 

@@ -10,6 +10,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/gear"
 	"d2lod-bot/internal/ladder"
 	"d2lod-bot/internal/loot"
@@ -76,12 +77,17 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 	add := func(gold bool, key, f string, a ...any) {
 		out = append(out, tripReason{fmt.Sprintf(f, a...), key, gold})
 	}
-	if band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) < tn.TripMinHPPotions {
+	bt := tn.BeltTrigger > 0 // treatment: the count trips below give way to the empty-belt trigger
+	if !bt && band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) < tn.TripMinHPPotions {
 		add(true, "hp", "low on healing potions")
 	}
 	// Gate 2 g2b: 3 mana columns plus one Rejuvenation counted as a kit while no healing potion was left (BELT gate).
 	if tn.TripEmptyHPBelt > 0 && band.Capacity(belt.HP, st.Slots) > 0 && st.Count[belt.HP]+belt.PackCount(t.e.Data, inv, belt.HP) == 0 {
-		if price := t.e.Tune.Resource.KitPotionGold; p.Gold >= price {
+		if bt {
+			if _, tome := t.scrollCount(s, "tsc", "tbk"); env.BeltTriggerReady(p.Level, p.Gold, tome) {
+				add(false, "emptyhp", "belt has no healing potion, gold %d", p.Gold)
+			}
+		} else if price := t.e.Tune.Resource.KitPotionGold; p.Gold >= price {
 			add(false, "emptyhp", "belt has no healing potion, gold %d", p.Gold)
 		} else if !t.emptyHPLogged {
 			t.emptyHPLogged = true
@@ -101,6 +107,9 @@ func (t *Town) tripReasons(s *d2.Snapshot) []tripReason {
 		add(true, "mp", "low on mana potions")
 	}
 	for _, k := range []belt.Kind{belt.HP, belt.MP} {
+		if bt && k == belt.HP {
+			continue
+		}
 		if (mpTrips || k != belt.MP) && band.Capacity(k, st.Slots) > 0 && band.FillPct(st, k) < tn.TripBeltColumnPct && belt.PackCount(t.e.Data, inv, k) == 0 {
 			add(true, "belt"+k.String(), "%s belt columns below %d%%", k, tn.TripBeltColumnPct)
 		}
@@ -489,6 +498,14 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 		{"bosspurse", plan.Gold && plan.BossPurse > 0, func(s *d2.Snapshot) bool { return t.needBossPurse(s, plan) }, func() error { return t.bossPurse(ctx, a, plan) }},
 		{"beltbuy", plan.Potions, t.needBelt, func() error { return t.buyBelt(ctx, a, &rep) }},
 		{"repair", plan.Repair, t.needRepair, func() error { return t.repair(ctx, a, &rep) }},
+		// right after the repair, before the shop spends the purse: the second merc revive of the visit (the first runs before
+		// the chores, cmd/d2bot mercTown); Kolbot's town order revives first and again after the repair (card mercchores)
+		{"mercrevive", plan.Revive != nil, func(s *d2.Snapshot) bool { return plan.Revive.ReviveDue(s) }, func() error {
+			if what := plan.Revive.ReviveNow(ctx); what != "" {
+				t.e.Log.Info("town chore mercrevive: " + what)
+			}
+			return nil
+		}},
 		// before shop: potions already in the pack go to the belt first, so the shop buys only the shortfall
 		{"belt", plan.Potions, t.NeedsBeltFill, func() error { _, err := t.FillBelt(ctx); return err }},
 		// before shop: the surplus is banked first, so the shop cannot spend it (BASICSFIX bankFirst)
@@ -498,7 +515,7 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 			return plan.Potions && t.needWithdraw(s) || t.needShopWithdraw(s, plan)
 		}, func() error { return t.withdraw(ctx, a, plan) }},
 		{"shop", plan.Potions || plan.Scrolls || plan.Antidotes > 0, func(s *d2.Snapshot) bool {
-			return plan.Potions && t.needPotions(s) || plan.Scrolls && t.needScrolls(s) || t.needAntidotes(plan, s)
+			return plan.Potions && (t.needPotions(s) || len(t.bufferWant(s, plan)) > 0) || plan.Scrolls && t.needScrolls(s) || t.needAntidotes(plan, s)
 		}, func() error { return t.shopVisit(ctx, a, plan, &rep) }},
 		// F3 (BELTFIX): d2d purchases land in the pack, so the potions just bought go to the belt before the visit ends
 		{"beltafter", plan.Potions, t.NeedsBeltFill, func() error { _, err := t.FillBelt(ctx); return err }},
@@ -569,6 +586,14 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 			return at(x.name) - at(y.name)
 		})
 	}
+	steps = afterRepair(steps, "mercrevive", func(x struct {
+		name    string
+		enabled bool
+		need    func(*d2.Snapshot) bool
+		run     func() error
+	}) string {
+		return x.name
+	})
 	for _, st := range steps {
 		if err := step(st.name, st.enabled, st.need, st.run); err != nil {
 			return rep, err
@@ -715,6 +740,11 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 	}
 	if plan.Antidotes > 0 {
 		if err := t.buyAntidotes(ctx, npc, plan.Antidotes, rep); err != nil && first == nil {
+			first = err
+		}
+	}
+	if plan.Potions {
+		if err := t.buyBuffer(ctx, npc, plan, rep); err != nil && first == nil {
 			first = err
 		}
 	}
@@ -1046,4 +1076,21 @@ func (t *Town) markUnrepairable(before, after *d2.Snapshot) {
 		t.unrepairable[u.ID] = [2]int{pct, n}
 		t.e.Log.Info("repair: the smith left an item as it was", "item", t.nameOf(u), "durability", pct, "times", n)
 	}
+}
+
+// afterRepair moves the step named name right behind the "repair" step, whatever order the earlier rules (a requested repair,
+// the town.plan route) left: the merc revive must see the purse after the repair and before the shop. Without a repair step
+// the list is unchanged.
+func afterRepair[T any](steps []T, name string, nameOf func(T) string) []T {
+	from := slices.IndexFunc(steps, func(x T) bool { return nameOf(x) == name })
+	if from < 0 {
+		return steps
+	}
+	st := steps[from]
+	rest := slices.Delete(slices.Clone(steps), from, from+1)
+	ri := slices.IndexFunc(rest, func(x T) bool { return nameOf(x) == "repair" })
+	if ri < 0 {
+		return steps
+	}
+	return slices.Insert(rest, ri+1, st)
 }

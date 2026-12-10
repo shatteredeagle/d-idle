@@ -94,6 +94,9 @@ func PickSocket(db *data.DB, p *d2.Player, inv *d2.Inventory, stats StatsFn, wan
 
 // socketedProof: the item (same id: sockets do not recreate it, U) carries the socketed flag or a socket count.
 func (t *Town) socketedProof(before d2.Unit, s *d2.Snapshot) bool {
+	if c := s.Inventory.Cursor; c != nil && c.Item != nil && c.ID == before.ID && (c.Item.Socketed() || t.statsOf(*c).Get(statSockets) > 0) {
+		return true // d2d keeps the served item in hand (V d2d source, commands.cpp)
+	}
 	for _, u := range s.Inventory.Container(d2.ContInventory) {
 		if u.ID == before.ID && (u.Item.Socketed() || t.statsOf(u).Get(statSockets) > 0) {
 			return true
@@ -104,7 +107,12 @@ func (t *Town) socketedProof(before d2.Unit, s *d2.Snapshot) bool {
 
 // Socket talks to Larzuk and picks the item.
 func (t *Town) Socket(ctx context.Context, w SocketWant) (ServiceReport, error) {
-	return t.itemService(ctx, SocketFlow, func(s *d2.Snapshot) (Pick, error) {
+	return t.itemService(ctx, SocketFlow, t.socketChoice(w), t.socketedProof)
+}
+
+// socketChoice is the item the sockets serve: the one asked for, else PickSocket's.
+func (t *Town) socketChoice(w SocketWant) func(*d2.Snapshot) (Pick, error) {
+	return func(s *d2.Snapshot) (Pick, error) {
 		if w.Item != 0 {
 			u, ok := findIn(s.Inventory, w.Item)
 			if !ok {
@@ -117,5 +125,5 @@ func (t *Town) Socket(ctx context.Context, w SocketWant) (ServiceReport, error) 
 			return Pick{}, ErrNoTarget
 		}
 		return pk, nil
-	}, t.socketedProof)
+	}
 }

@@ -5,6 +5,7 @@
  "why_off": "Unverified live.",
  "enable_criteria": "Live drill: dodge succeeds vs fire wall, lightning, hydra; no flail",
  "owner": "coordinator",
- "review_by": "2026-12-09",
- "status": "enabled"
+ "review_by": "2026-12-17",
+ "status": "enabled",
+ "graduate_by": "2026-12-17"
 }

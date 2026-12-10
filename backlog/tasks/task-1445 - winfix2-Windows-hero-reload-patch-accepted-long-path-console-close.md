@@ -1,7 +1,7 @@
 ---
 id: TASK-1445
 title: 'winfix2: Windows hero reload, patch accepted, long path, console close'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:03:00Z'

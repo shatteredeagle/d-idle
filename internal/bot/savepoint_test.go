@@ -9,6 +9,7 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/task"
+	"d2lod-bot/internal/telemetry"
 )
 
 // spRig is a character in town, in the game since the clock's start, ready for a save point.
@@ -204,6 +205,122 @@ func TestSavePointRefusedOnLowDisk(t *testing.T) {
 		low = false
 		if ok, why := g.r.savePointDue(spSnap(g), c, late(g)); !ok {
 			t.Fatalf("class %v: space is back, still refused: %s", class, why)
+		}
+	}
+}
+
+func addCorpse(g *rig, c control) {
+	g.r.obMu.Lock()
+	g.r.dlog.add(DeathRecord{Time: g.clock.Now(), Area: 2, CorpseValue: 5000})
+	g.r.obMu.Unlock()
+}
+
+// Defect X1: no planned relaunch while a worthwhile corpse is unretrieved, for two classes. On by default (no knob).
+func TestSavePointCorpseGuard(t *testing.T) {
+	for _, class := range []d2.Class{0, 1} {
+		g, c := spRig(t)
+		g.w.set(func(w *world) { w.class = class })
+		late := g.clock.Now().Add(time.Hour)
+		addCorpse(g, c)
+		if ok, why := g.r.savePointDue(spSnap(g), c, late); ok || why != "corpse not retrieved" {
+			t.Errorf("class %d unretrieved: %v %q", class, ok, why)
+		}
+		g.r.corpseTown.set(late, 3)
+		if ok, why := g.r.savePointDue(spSnap(g), c, late); ok || why != "corpse pending in town" {
+			t.Errorf("class %d pending in town: %v %q", class, ok, why)
+		}
+		g.r.corpseTown.clear()
+		g.r.obMu.Lock()
+		g.r.dlog.Records[0].Retrieved = true
+		g.r.obMu.Unlock()
+		if ok, why := g.r.savePointDue(spSnap(g), c, late); !ok {
+			t.Errorf("class %d retrieved corpse still blocks: %q", class, why)
+		}
+	}
+}
+
+func TestSavePointInPlaceSavesWithoutRelaunch(t *testing.T) {
+	for _, class := range []d2.Class{0, 1} {
+		g, c := spRig(t)
+		g.w.set(func(w *world) { w.class = class })
+		sv := &fakeSaver{}
+		g.r.d.Saver = sv
+		g.e.Tune.Bot.SavePointInPlace = 1
+		g.clock.Sleep(25 * time.Minute)
+		g.w.set(func(w *world) { w.exp = 5000 })
+		g.observeAt(g.clock.Now())
+		addCorpse(g, c) // a corpse does not matter without a restart
+		if !g.r.savePointStep(context.Background(), spSnap(g), c) {
+			t.Fatal("no save point")
+		}
+		if sv.calls != 1 || g.w.count("newgame") != 0 {
+			t.Fatalf("saves %d, log %s", sv.calls, g.w.log())
+		}
+		g.r.obMu.Lock()
+		risk, planned, in := g.r.ob.xpAtRiskLocked(nil), g.r.ob.plannedGames, g.r.ob.savesInPlace
+		g.r.obMu.Unlock()
+		if risk != 0 || planned != 0 || in != 1 {
+			t.Fatalf("risk %d planned %d inPlace %d", risk, planned, in)
+		}
+		if ok, _ := g.r.savePointDue(spSnap(g), c, g.clock.Now().Add(time.Minute)); ok {
+			t.Fatal("due again right after the save")
+		}
+	}
+}
+
+func TestSavePointInPlaceFailureAndFallback(t *testing.T) {
+	g, c := spRig(t)
+	g.e.Tune.Bot.SavePointInPlace = 1
+	g.r.d.Saver = &fakeSaver{err: context.DeadlineExceeded}
+	g.clock.Sleep(25 * time.Minute)
+	if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.w.count("newgame") != 0 {
+		t.Fatalf("failed save must back off, not relaunch: %s", g.w.log())
+	}
+	if ok, why := g.r.savePointDue(spSnap(g), c, g.clock.Now()); ok || why != "backoff" {
+		t.Fatalf("%v %q", ok, why)
+	}
+	// knob on but no saver (game.exe): the relaunch path runs
+	g, c = spRig(t)
+	g.e.Tune.Bot.SavePointInPlace = 1
+	g.r.d.Cycler = menuObserver{fakeCycler{g.w}, g}
+	g.clock.Sleep(25 * time.Minute)
+	g.w.set(func(w *world) { w.exp = 5000 })
+	if !g.r.savePointStep(context.Background(), spSnap(g), c) || g.w.count("newgame") != 1 {
+		t.Fatalf("no saver: %s", g.w.log())
+	}
+}
+
+// Adaptive spacing: defers below the risk share until the cap, for two levels (different xp spans).
+func TestSavePointAdaptiveSpacing(t *testing.T) {
+	for _, lvl := range []int{5, 40} {
+		g, c := spRig(t)
+		g.w.set(func(w *world) { w.level = lvl })
+		g.observeAt(g.clock.Now())
+		g.e.Tune.Bot.SavePointRiskPct, g.e.Tune.Bot.SavePointCapMin = 50, 60
+		at := func(m int) (bool, string) {
+			return g.r.savePointDue(spSnap(g), c, g.clock.Now().Add(time.Duration(m)*time.Minute))
+		}
+		if ok, why := at(30); ok || why != "low risk" {
+			t.Errorf("lvl %d 30 min, low risk: %v %q", lvl, ok, why)
+		}
+		if ok, why := at(61); !ok {
+			t.Errorf("lvl %d past the cap: %q", lvl, why)
+		}
+		lo, _ := telemetry.DefaultExpForLevel(lvl)
+		hi, _ := telemetry.DefaultExpForLevel(lvl + 1)
+		g.w.set(func(w *world) { w.exp = lo + (hi-lo)*6/10 })
+		g.observeAt(g.clock.Now())
+		if ok, why := at(30); !ok {
+			t.Errorf("lvl %d risk above the share: %q", lvl, why)
+		}
+		if ok, why := at(10); ok || why != "too soon" {
+			t.Errorf("lvl %d under the minimum: %v %q", lvl, ok, why)
+		}
+		g.e.Tune.Bot.SavePointRiskPct = 0 // off: today's behaviour
+		g.w.set(func(w *world) { w.exp = lo + 1 })
+		g.observeAt(g.clock.Now())
+		if ok, why := at(30); !ok {
+			t.Errorf("lvl %d knob off: %q", lvl, why)
 		}
 	}
 }

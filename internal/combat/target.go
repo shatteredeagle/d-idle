@@ -127,6 +127,12 @@ type HostileCtx struct {
 	ThreatReactSec float64
 	// ShooterKillMin > 0: ranged monsters whose peak hit (ShooterPeak) is at least this, unblockable, are fought first.
 	ShooterKillMin int
+	// Data and MonDmgPct (bot.monDmgPct 1) make the ShooterKillMin test read the damage columns as percentages.
+	Data      *data.DB
+	MonDmgPct bool
+	// OffLevel, when set, reports a subtile the current level does not contain: a unit standing there belongs to the
+	// neighbouring level (d2d lists it across a shared border) and is no target (card smithfix).
+	OffLevel func(x, y int) bool
 }
 
 func dist(ax, ay, bx, by int) float64 { return math.Hypot(float64(ax-bx), float64(ay-by)) }
@@ -177,12 +183,16 @@ func Hostiles(snap *d2.Snapshot, hc HostileCtx) []Target {
 		}
 	}
 	var out []Target
+	// A monster id is per unit type: the first monster of a d2d level can carry the id of the player (V arena smoke, Andariel id 1, player id 1), so only a non-monster unit with the player id is the player itself.
 	for _, u := range snap.Monsters {
-		if _, ok := friendly[u.ID]; ok || !u.Alive() || u.ID == p.ID {
+		if _, ok := friendly[u.ID]; ok || !u.Alive() || (u.ID == p.ID && u.Type != d2.TypeMonster) {
 			continue
 		}
 		mon := hc.Cat.Monster(u.Class)
 		if mon != nil && (mon.NPC || !mon.Killable) {
+			continue
+		}
+		if hc.OffLevel != nil && hc.OffLevel(u.X, u.Y) {
 			continue
 		}
 		t := Target{Unit: u, Mon: mon, Dist: dist(p.X, p.Y, u.X, u.Y), LifePct: 100}
@@ -220,7 +230,11 @@ func Hostiles(snap *d2.Snapshot, hc HostileCtx) []Target {
 			t.KillFast = true
 		}
 		if hc.ShooterKillMin > 0 {
-			if peak, unb := ShooterPeak(mon, p.Difficulty); unb && peak >= hc.ShooterKillMin {
+			peak, unb := ShooterPeak(mon, p.Difficulty)
+			if hc.MonDmgPct {
+				peak, unb = ShooterPeakPct(hc.Data, mon, p.Difficulty)
+			}
+			if unb && peak >= hc.ShooterKillMin {
 				t.KillFast = true
 			}
 		}

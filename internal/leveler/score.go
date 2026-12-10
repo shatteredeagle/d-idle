@@ -83,7 +83,8 @@ type Cand struct {
 	// OffClass: a weapon type the class's preference table gives no bonus (a Spear for a caster). It may still be
 	// equipped when found, but the shop never spends gold on it.
 	OffClass bool
-	Price    int // vendor items: estimatePrice times the vendor multiplier, 0 for owned items
+	Price    int      // vendor items: estimatePrice times the vendor multiplier, 0 for owned items
+	st       d2.Stats // the item's stat list when it was read (gearscore adapter, gearscore.go)
 }
 
 // slotsFor maps a base item to the body locations it can be worn at; nil for non-equipment.
@@ -179,6 +180,7 @@ func Candidate(db *data.DB, p *d2.Player, u d2.Unit, st d2.Stats) Cand {
 			}
 		}
 	}
+	c.st = st
 	c.Score = scoreOf(db, pref, b, it, st, ctxFor(p, it, st))
 	c.Price = estimatePrice(b, it, st)
 	return c

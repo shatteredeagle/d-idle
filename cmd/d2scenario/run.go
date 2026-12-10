@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"os/signal"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -20,10 +21,12 @@ import (
 
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/d2dinput"
+	"d2lod-bot/internal/effcfg"
 	"d2lod-bot/internal/faultproxy"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/scenario"
 	"d2lod-bot/internal/scenario/hero"
+	"d2lod-bot/internal/splits/snap"
 )
 
 // cmdRun plans, then runs every run in its own lab slot (tools/d2dslot.sh), at most -parallel at once, and aggregates the
@@ -43,6 +46,7 @@ func cmdRun(args []string, w io.Writer) error {
 	bot := fs.String("bot", os.Getenv("D2BOT_BIN"), "d2bot binary (env D2BOT_BIN)")
 	repeat := fs.Int("repeat", 1, "runs per scenario; GREEN needs two thirds of them (3 runs: 2 green), see repeat.go")
 	journal := fs.Bool("journal", false, "write the d2dctl command journal of each bot run next to its trace (determinism finder, cmd/d2ddet)")
+	override := fs.Bool("exploratory-override", false, "run official.* rows although a guard fails (scratch dir, dirty tree, commit not on origin/main, spent seed, load): the result is relabelled EXPLORATORY and never certifies")
 	if _, err := parseArgs(fs, args); err != nil {
 		return err
 	}
@@ -64,6 +68,18 @@ func cmdRun(args []string, w io.Writer) error {
 	runs, err := scenario.Expand(picked, sel)
 	if err != nil {
 		return err
+	}
+	if off := officialRuns(runs); len(off) > 0 { // certification rows: the guards, one slot, a quiet host (card officialrows)
+		if _, err := officialGate(*dir, runs, *override); err != nil {
+			return err
+		}
+		*parallel = 1
+		if lim := loadLimit(); !*override && !*dry && load1() > lim {
+			return fmt.Errorf("official run refused: host load %.1f is above the limit %.1f (%s overrides it; -exploratory-override relabels the run)", load1(), lim, envLoadLimit)
+		}
+		if *override {
+			os.Setenv(envOverride, "1")
+		}
 	}
 	by := map[string]scenario.Scenario{}
 	var results []scenario.Result
@@ -128,6 +144,8 @@ func cmdRun(args []string, w io.Writer) error {
 			fmt.Fprintf(os.Stderr, "d2scenario: slot log: %v\n", err)
 		}
 	}
+	runCtx, stopRun := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stopRun()
 	sem := make(chan struct{}, *parallel)
 	var wg sync.WaitGroup
 	for _, r := range todo {
@@ -145,7 +163,17 @@ func cmdRun(args []string, w io.Writer) error {
 					_ = os.MkdirAll(o, 0o755)
 				}
 				a := cmdFor(r, o)
-				c := exec.Command(a[0], a[1:]...)
+				if runCtx.Err() != nil { // the runner was stopped: the runs not yet started get a BLOCKED row, not a hole
+					res := scenario.Result{Version: scenario.ResultVersion, Run: r, Status: scenario.Blocked, Reason: "stopped by request before start (signal to the runner)", BudgetMin: by[r.ID].Budget.VirtualMin}
+					shipUnrun(res, by[r.ID], *bot, o, began)
+					mu.Lock()
+					expect++
+					mu.Unlock()
+					reps = append(reps, res)
+					continue
+				}
+				c := exec.CommandContext(runCtx, a[0], a[1:]...)
+				c.Cancel = func() error { return c.Process.Signal(syscall.SIGTERM) } // the child writes its own stop result
 				c.Stdout, c.Stderr = os.Stderr, os.Stderr
 				sid := filepath.Join(o, resultName(r))
 				c.Env = append(os.Environ(), slotLogEnv+"="+slotLog, slotIDEnv+"="+sid)
@@ -234,6 +262,7 @@ func cmdExecOne(args []string) error {
 	out := fs.String("out", "", "output directory")
 	bot := fs.String("bot", "", "d2bot binary")
 	journal := fs.Bool("journal", false, "write the d2dctl journal of the bot run")
+	override := fs.Bool("exploratory-override", false, "official.* rows only: run although a guard fails; the result is relabelled EXPLORATORY")
 	if _, err := parseArgs(fs, args); err != nil {
 		return err
 	}
@@ -246,6 +275,18 @@ func cmdExecOne(args []string) error {
 		return err
 	}
 	r := scenario.Run{ID: s.ID, Class: *class, Seed: *seed}
+	var ol officialLabel
+	if scenario.IsOfficial(s.ID) {
+		gates, err := officialGate(*dir, []scenario.Run{r}, *override || os.Getenv(envOverride) == "1")
+		if err != nil {
+			return err
+		}
+		ol = gates[r.Key()]
+	}
+	loadStart := load1()
+	var stopSig context.CancelFunc
+	stopCtx, stopSig = signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT)
+	defer stopSig()
 	start := time.Now()
 	logSlotStart(start)
 	if *journal {
@@ -277,18 +318,38 @@ func cmdExecOne(args []string) error {
 	res.BudgetMin = s.Budget.VirtualMin
 	res.WallSec = int(time.Since(start).Seconds())
 	res.Prov = collectProv(*bot)
+	res.Basis = runBasis(s, r, *dir)
 	res.Prov.Pace = scenario.PaceOf(res.VirtualMin, res.WallSec)
 	res.Prov.Parallel = slotParallel()
+	if s.Budget.StopOn != "" { // VOID against FAIL, then the official record (card officialrows)
+		lb, _ := os.ReadFile(res.Trace)
+		res = scenario.ClassifyMeasured(res, s, lb)
+	}
+	if res.Official != nil || scenario.IsOfficial(s.ID) {
+		finishOfficial(&res, s, ol, loadStart)
+	}
 	if res.State != nil {
 		res.Digest = scenario.DigestState(*res.State)
 	}
 	res.AssertDigest = scenario.AssertDigest(res)
+	res.ConfigHash, res.ConfigDump = writeEffectiveConfig(s, r, *dir, *out)
 	b, _ := json.MarshalIndent(res, "", " ")
 	if err := os.WriteFile(filepath.Join(*out, resultName(r)), b, 0o644); err != nil {
 		return err
 	}
 	shipLedger(res, s.Tier, *out, start) // a refusal is counted by `run` (results against ledger lines)
 	return nil
+}
+
+// blockedCause is blocked for a prep reason; a preflight refusal carries the cause that keeps it BLOCKED (never VOID, the
+// seed is not spent).
+func blockedCause(why string) scenario.Result {
+	if rest, ok := strings.CutPrefix(why, preflightPrefix); ok {
+		r := blocked("%s", rest)
+		r.Cause = scenario.CausePreflight
+		return r
+	}
+	return blocked("%s", why)
 }
 
 func blocked(why string, a ...any) scenario.Result {
@@ -334,6 +395,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		if !strings.EqualFold(st.Class, r.Class) {
 			return blocked("hero save set %q holds a %s hero, the run is %s", st.Key, st.Class, r.Class)
 		}
+		if su.Gear != nil && st.Setup != scenario.SetupEarned {
+			return blocked("a staged gear run starts from an EARNED save; set %q is %s (%s): re-kitting a hero that was already written would hide its writes", st.Key, st.Setup, st.Provenance)
+		}
 		*staged = st
 		hero = st.Hero
 		spec = d2dinput.Spec{Name: hero, Class: -1} // load the existing hero, like the observer
@@ -348,8 +412,8 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	// 1. SETUP on a lab d2d (lab verbs on), every verb ledgered with its reason before it is sent.
 	bin, gamedata := os.Getenv("D2D_BIN"), os.Getenv("D2D_DATA")
 	prep := &d2dinput.Process{Bin: bin, Data: gamedata, Sock: sock, ConfigDir: filepath.Join(home, "config"), DataDir: filepath.Join(home, "data"),
-		Nice: 10, ExtraArgs: withItemVerbs(withPay(withVault([]string{"--lockstep", "--lab-verbs", "--toggle", "autoloot=off,autoparty=off"}, su.VaultVerbs), s.Needs), s.Needs)}
-	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(s.Budget.WallMin+15)*time.Minute)
+		Nice: 10, ExtraArgs: scenario.SetupD2DArgs(s.Needs, su.VaultVerbs)}
+	ctx, cancel := context.WithTimeout(stopCtx, time.Duration(s.Budget.WallMin+15)*time.Minute)
 	defer cancel()
 	if err := prep.Start(ctx, spec); err != nil {
 		return blocked("prep d2d start: %v", err)
@@ -367,7 +431,13 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	seeded, why := prepHero(ctx, c, s, r, su, tabs, prepPaths{ledger: ledger, data: data, state: state, gamedata: gamedata, hero: hero})
 	if why != "" {
 		_ = prep.Stop()
-		return blocked("%s", why)
+		return blockedCause(why)
+	}
+	if scenario.IsOfficial(s.ID) || su.FromSave != "" { // target-reachable preflight, before the run start (finding 4)
+		if why := preflightTargets(ctx, c, s, su.FromSave); why != "" {
+			_ = prep.Stop()
+			return blockedCause(why)
+		}
 	}
 	if err := writeBoardAndTuning(state, hero, su); err != nil {
 		_ = prep.Stop()
@@ -378,6 +448,10 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		return blocked("bot config: %v", err)
 	}
 	res := scenario.Result{Tags: su.Tags, Trace: trace}
+	if su.Gear != nil {
+		yes := true
+		res.WornStart, res.WornStartOK = seeded.Worn, &yes
+	}
 
 	if su.Field {
 		return runField(ctx, s, r, res, prep, c, bot, data, sock, inst, trace, seeded, su.VaultVerbs)
@@ -400,20 +474,90 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	if lerr != nil {
 		return blocked("run ledger %s: %v", cpath, lerr)
 	}
-	refused, taps, tapsAt, berr := runBot(ctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
+	// The command journal says what the bot sent and the d2d accepted: a refusal text is not the only way to a write.
+	jnl := os.Getenv(journalEnv)
+	if jnl == "" {
+		jnl = strings.TrimSuffix(trace, ".bot.log") + ".jnl"
+		os.Setenv(journalEnv, jnl) // exec-one runs one scenario per process; runBot inherits it
+	}
+	_ = os.Remove(jnl) // one run, one journal (a -repeat run overwrites its trace too)
+	// Automatic split capture and the optional stop after a split (splitwatch.go); the bot runs under bctx so the watcher can stop it.
+	bctx, stopBot := context.WithCancel(ctx)
+	defer stopBot()
+	var sw *splitWatch
+	if staged.Key != "" {
+		if corpus, err := scenario.CorpusFromEnv(); err == nil {
+			res.ResumedFrom = strings.TrimSuffix(resumedFrom(corpus, staged.Key), "/")
+		}
+	}
+	if os.Getenv(envSplitCapture) != "0" {
+		label := runLabel(su.Tags, *staged)
+		root, why := snapRoot()
+		if label == "unlabelled" || label == "" {
+			fmt.Fprintf(os.Stderr, "d2scenario: split capture off: the run has no setup label\n")
+		} else {
+			fmt.Fprintf(os.Stderr, "d2scenario: split capture on, label %s, root %s (%s)\n", label, root, why)
+			m := snap.Meta{Run: runID, Class: r.Class, Hero: hero, Label: label, Seed: r.Seed, ForkPin: filepath.Base(bin),
+				BotCommit: os.Getenv("D2LOD_BOT_COMMIT"), ResumedFrom: res.ResumedFrom}
+			sw = newSplitWatch(trace, d2dSaveDir(home), root, m, os.Getenv(envStopSplit), stopBot, os.Stderr)
+			sw.Start()
+		}
+	}
+	var kw *killWatch
+	if s.Budget.StopOn == scenario.StopOnBossKilled {
+		boss, _ := s.BossAssert()
+		kw = newKillWatch(trace, newKillStop(boss.Code, s.Budget.StopGrace()), stopBot)
+		kw.Start()
+	}
+	var cs *clvlStop
+	if s.Budget.StopOn == scenario.StopOnLevel {
+		la, _ := s.LevelAssert()
+		cs = newClvlStop(la.Min)
+		kw = newKillWatch(trace, cs, stopBot)
+		kw.Start()
+	}
+	refused, taps, tapsAt, berr := runBot(bctx, s, r, botBin, d2dBot, gamedata, data, home, sock, inst, hero, trace, false, seeded, su.VaultVerbs)
+	stoppedAt := ""
+	if sw != nil {
+		sw.Finish()
+		stoppedAt = sw.Stopped
+	}
+	bossStopped := false
+	if kw != nil {
+		kw.Finish()
+		bossStopped = kw.Fired()
+	}
 	res.Taps, res.TapsAt = taps, tapsAt
 	nref := refused
-	if refused, lerr = endRunLedger(cl, runID, inst, hero, nref, time.Now()); lerr != nil {
+	accepted, jok := journalWriteVerbs(jnl)
+	if jok {
+		lerr = recordAccepted(cl, runID, inst, hero, accepted, time.Now())
+	}
+	if lerr != nil {
+		refused = -1
+	} else if refused, lerr = endRunLedger(cl, runID, inst, hero, nref, time.Now()); lerr != nil {
 		refused = -1 // a count the ledger cannot back is unknown, never 0
+	}
+	if !jok {
+		refused = -1 // no journal, no proof that nothing was accepted: unknown, never 0
 	}
 	if tf, err := os.OpenFile(trace, os.O_WRONLY|os.O_APPEND, 0o644); err == nil {
 		_, _ = fmt.Fprintln(tf, runLedgerLine(cpath, runID, refused, nref))
 		tf.Close()
 	}
+	if ctx.Err() != nil && stoppedAt == "" { // an external stop (SIGTERM, SIGINT or the wall cap): a result is still written (stop.go)
+		return stopResult(ctx, stopCtx, trace, refused, res)
+	}
 	if why := botFailure(trace); why != "" {
 		return withVerdict(res, blocked("the bot exited with an error, it did not play: %s", why))
 	}
-	if why := cutReason(trace); why != "" && !needsPay(s.Needs) { // a real-time run (no lockstep clock) is bounded by its wall minutes, not a virtual length
+	if stoppedAt != "" { // stopped on purpose after a captured split: a result is still written (results.json, splits compare)
+		lb, _ := os.ReadFile(trace)
+		res.VirtualMin = lastVirtualMin(lb)
+		res.Cause = scenario.CauseHarness
+		return withVerdict(res, blocked("stopped by request after split %s (%s): not judged", stoppedAt, envStopSplit))
+	}
+	if why := cutReason(trace); why != "" && !needsPay(s.Needs) && !bossStopped { // a real-time run (no lockstep clock) is bounded by its wall minutes, not a virtual length
 		return withVerdict(res, blocked("%s", why))
 	}
 	if !after(newestSave(home), before) {
@@ -421,6 +565,22 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 		return withVerdict(res, blocked("the bot run left no newer save (bot exit: %v): nothing to observe", berr))
 	}
 	res.VirtualMin = s.Budget.VirtualMin // the bot stops on the virtual clock (D2DSOAK_HOURS), so a normal exit is the full budget
+	if bossStopped {                     // the run ended itself on the boss kill (budget.stop_on): the minutes it played, from its pace lines
+		lb, _ := os.ReadFile(trace)
+		res.VirtualMin = lastVirtualMin(lb)
+	}
+	if cs != nil { // a level stop: the minutes come from the bot's own clock at the minute line that read the level, never the cap
+		res.Leveling = cs.record()
+		if cs.didFire() {
+			res.VirtualMin = res.Leveling.MinToTarget
+		}
+	}
+	if s.Budget.StopOn == scenario.StopOnBossKilled || seeded.Entry != nil {
+		res.Official = &scenario.OfficialRecord{Entry: seeded.Entry}
+		if bossStopped {
+			res.Official.StoppedOn = fmt.Sprintf("%s + %d s", s.Budget.StopOn, s.Budget.StopGrace())
+		}
+	}
 
 	// 3. Observe: a read-only d2d loads the saved hero; the facts are read from the game, not from logs.
 	obs := &d2dinput.Process{Bin: bin, Data: gamedata, Sock: sock, ConfigDir: filepath.Join(home, "config"), DataDir: filepath.Join(home, "data"),
@@ -434,12 +594,30 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	}
 	st := observe(ctx, obs.Controller().C, refused, false)
 	st.Source = "d2d-observer-reload"
+	checkWornEnd(&res, su, st)
 	addTrail(&st, trace)
 	addRunFacts(&st, s, r, trace)
 	addBoardFacts(&st, s, trace)
 	addVaultFacts(&st, s, data, hero, trace, seeded)
 	res.State = &st
 	return withVerdict(res, scenario.Result{})
+}
+
+// readWornAgainst reads the worn set of an `items` answer and says how it differs from the tier table.
+func readWornAgainst(g *scenario.GearPlan, items []d2dctl.Item) ([]scenario.WornRead, []string) {
+	w := wornRead(items)
+	return w, g.Tier.CompareWorn(w)
+}
+
+// checkWornEnd compares the worn set read at the end of a gear-tier run (the observer reload) with the table and records
+// whether it still matches, with the differences. Not read: nothing is claimed (WornEndOK stays nil).
+func checkWornEnd(res *scenario.Result, su scenario.Setup, st scenario.State) {
+	if su.Gear == nil || !slices.Contains(st.Has, "items") {
+		return
+	}
+	d := su.Gear.Tier.CompareWorn(st.Worn)
+	ok := len(d) == 0
+	res.WornEnd, res.WornEndOK, res.WornDiff = st.Worn, &ok, d
 }
 
 // prepPaths are the files and names the prep half writes to.
@@ -463,15 +641,55 @@ func prepHero(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, r scen
 	if err := summonMinions(ctx, c, s, r.Class, su, tabs, p.ledger); err != nil {
 		return seedOut{}, fmt.Sprintf("summon: %v", err)
 	}
+	var entry *scenario.EntryRecord
+	if su.Gear != nil { // the tier is only for a hero at or above its level: a staged hero's level is known only now
+		sv, _, err := c.State(ctx)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("gear tier %s: hero level unreadable: %v", su.Gear.Label, err)
+		}
+		if err := scenario.CheckGearLevel(su.Gear.Tier, su.Gear.Label, sv.Level); err != nil {
+			return seedOut{}, err.Error()
+		}
+		if scenario.IsOfficial(s.ID) { // a certification enters the boss segment at the gate's own level and purse (finding 2)
+			var why string
+			if entry, why = applyEntryState(ctx, c, su.Gear, sv, p.ledger); why != "" {
+				return seedOut{}, preflightPrefix + why
+			}
+		}
+	}
 	seeded, err := applySeeds(ctx, c, su, p.ledger, p.data, gameChain(p.data, p.gamedata), p.hero)
 	if err != nil {
 		return seedOut{}, fmt.Sprintf("seeding: %v", err)
 	}
+	seeded.Entry = entry
 	if err := seedEther(p.state, su.Ether); err != nil {
 		return seedOut{}, fmt.Sprintf("ether seed: %v", err)
 	}
+	if su.FullLife { // the points and the gear raise the maximum after the first fill: fill again, or the hero starts at 30 percent (card arenagates, V ledger order)
+		if err := fillAgain(ctx, c, p.ledger); err != nil {
+			return seedOut{}, fmt.Sprintf("life after the points and gear: %v", err)
+		}
+	}
+	if su.FullLife && s.Pre.HeroProfile == scenario.HeroPlayed && su.FromSave == "" { // after the last fill, the maxima a played level-up gives (card palexp)
+		if err := grantLevelMana(ctx, c, s, r.Class, tabs, p.ledger); err != nil {
+			return seedOut{}, fmt.Sprintf("mana and life of the level: %v", err)
+		}
+	}
+	if err := hurtLast(ctx, c, su, p.ledger); err != nil {
+		return seedOut{}, fmt.Sprintf("life percentage: %v", err)
+	}
 	if _, err := c.Step(ctx, 50); err != nil {
 		return seedOut{}, fmt.Sprintf("settle: %v", err)
+	}
+	if su.Gear != nil { // the worn set read back from the game must be the table, not only what the equip verb said
+		items, _, err := c.Items(ctx)
+		if err != nil {
+			return seedOut{}, fmt.Sprintf("gear tier %s: worn read: %v", su.Gear.Label, err)
+		}
+		var d []string
+		if seeded.Worn, d = readWornAgainst(su.Gear, items); len(d) > 0 {
+			return seeded, fmt.Sprintf("gear tier %s: the worn set differs from the table at the run start: %s", su.Gear.Label, strings.Join(d, "; "))
+		}
 	}
 	if su.FromSave != "" {
 		// The hero is whatever the staged save holds (its level, points and gear; the class was checked at staging):
@@ -563,31 +781,116 @@ func applySetup(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger
 			return fmt.Errorf("%s: %w", v.Line, err)
 		}
 	}
-	if su.LifePct > 0 {
-		return hurtTo(ctx, c, su.LifePct, enc)
+	if su.FullLife {
+		if err := fillLife(ctx, c, enc); err != nil {
+			return err
+		}
 	}
-	return nil
+	return nil // the requested life percentage is applied last, by hurtLast (it was applied here and the later fills undid it)
 }
 
-// hurtTo brings the hero to pct percent of maximum life with `debug hit` (the game's own hurt path, V docs/forkcheats.md),
-// a ledgered SETUP verb whose damage is computed from the live life.
-func hurtTo(ctx context.Context, c *d2dctl.Client, pct int, enc *json.Encoder) error {
-	sv, _, err := c.State(ctx)
-	if err != nil || sv.Life.Max <= 0 {
-		return fmt.Errorf("life setup: no life read (%v)", err)
+// fillAgain is the second full-life write, after the points and the gear (ledgered like the first).
+func fillAgain(ctx context.Context, c *d2dctl.Client, ledger string) error {
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
 	}
-	dmg := sv.Life.Cur - sv.Life.Max*pct/100
-	if dmg <= 0 {
+	defer lf.Close()
+	enc := json.NewEncoder(lf)
+	if err := fillLife(ctx, c, enc); err != nil {
+		return err
+	}
+	// mana too: the energy points and the gear raise the maximum after the level verbs (U until a live read of the reply)
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Mana.Max <= 0 || sv.Mana.Cur >= sv.Mana.Max {
 		return nil
 	}
-	line := fmt.Sprintf("debug hit %d", dmg)
-	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: life to %d%% (%d of %d)", pct, sv.Life.Max*pct/100, sv.Life.Max)}
+	line := fmt.Sprintf("debug stat 8 %d", sv.Mana.Max*256)
+	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: mana to full (%d of %d)", sv.Mana.Max, sv.Mana.Max)}
 	rep, err := c.Do(ctx, line)
 	if rep != nil {
 		l.Reply = rep.Rest
 	}
 	_ = enc.Encode(l)
 	return err
+}
+
+// fillLife writes the current life to the maximum (`debug stat 6`, 24.8 fixed point), a ledgered SETUP verb: the level
+// and gear verbs leave the life of the old level.
+func fillLife(ctx context.Context, c *d2dctl.Client, enc *json.Encoder) error {
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Life.Max <= 0 {
+		return fmt.Errorf("life setup: no life read (%v)", err)
+	}
+	line := fmt.Sprintf("debug stat 6 %d", sv.Life.Max*256)
+	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: life to full (%d of %d)", sv.Life.Max, sv.Life.Max)}
+	rep, err := c.Do(ctx, line)
+	if rep != nil {
+		l.Reply = rep.Rest
+	}
+	_ = enc.Encode(l)
+	return err
+}
+
+// lifePctSlack is how far the life read back after hurtLast may be from the requested percentage (maximum life moves by a
+// point or two while the state settles).
+const lifePctSlack = 4
+
+// hurtLast brings the hero to the requested life percentage as the LAST setup write and reads it back. Defect (card
+// dangerscore, V nest-fight rows 2026-12-05: 35 percent requested, 73 to 75 read at the start): the cut was made inside
+// applySetup, before the points, the gear and the second full-life fill (fillAgain, grantLevelMana), which set the
+// life to the maximum again. A read-back that is not within lifePctSlack is a setup failure, not a silent hero at the
+// wrong life.
+func hurtLast(ctx context.Context, c *d2dctl.Client, su scenario.Setup, ledger string) error {
+	if su.LifePct <= 0 {
+		return nil
+	}
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	said, err := hurtTo(ctx, c, su.LifePct, json.NewEncoder(lf))
+	if err != nil {
+		return err
+	}
+	var got int
+	var cur, max int
+	for try := 0; try < 3; try++ { // the game's hurt path may land on the next frame: step once before reading
+		if _, err := c.Step(ctx, 2); err != nil {
+			return err
+		}
+		sv, _, err := c.State(ctx)
+		if err != nil || sv.Life.Max <= 0 {
+			return fmt.Errorf("life read back: %v", err)
+		}
+		cur, max = sv.Life.Cur, sv.Life.Max
+		if got = cur * 100 / max; got >= su.LifePct-lifePctSlack && got <= su.LifePct+lifePctSlack {
+			return nil
+		}
+	}
+	return fmt.Errorf("asked for %d%% life, read %d%% (%d of %d) after %q", su.LifePct, got, cur, max, said)
+}
+
+// hurtTo brings the hero to pct percent of maximum life with `debug hit` (the game's own hurt path, V docs/forkcheats.md),
+// a ledgered SETUP verb whose damage is computed from the live life.
+func hurtTo(ctx context.Context, c *d2dctl.Client, pct int, enc *json.Encoder) (string, error) {
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Life.Max <= 0 {
+		return "", fmt.Errorf("life setup: no life read (%v)", err)
+	}
+	dmg := sv.Life.Cur - sv.Life.Max*pct/100
+	if dmg <= 0 {
+		return "", nil
+	}
+	line := fmt.Sprintf("debug hit %d", dmg)
+	l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: line, Reason: fmt.Sprintf("SETUP: life to %d%% (%d of %d)", pct, sv.Life.Max*pct/100, sv.Life.Max)}
+	rep, err := c.Do(ctx, line)
+	if rep != nil {
+		l.Reply = strings.Join(append([]string{rep.Rest}, rep.Lines...), " | ")
+	}
+	_ = enc.Encode(l)
+	return line + " -> " + l.Reply, err
 }
 
 // writeBoardAndTuning writes the player's accepted chunk with the real plan store and the knob overrides.
@@ -681,6 +984,8 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 				args = append(args, "--scripted-taps", scriptedTaps)
 			} else {
 				tap = newTapper("http://"+view, "http://"+ans, tok, s.TappedQuest(), s.Trigger.TapChunks, tlog)
+				tap.try = s.Trigger.TapTry
+				tap.retryEvery = float64(s.Trigger.TapRetryMin) * 60
 			}
 		}
 		sp, rp := boardFiles(trace)
@@ -750,6 +1055,9 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 		}
 		err = runLeg(leg, hours, rel1)
 		stopLeg()
+		if j := os.Getenv(journalEnv); j != "" {
+			_ = os.Rename(j, j+".leg1") // the second leg's journal starts empty: keep the first leg's for the write count
+		}
 		if ctx.Err() == nil {
 			b, _ := os.ReadFile(trace)
 			rest := restHours(s.Budget.VirtualMin, lastVirtualMin(b))
@@ -775,12 +1083,22 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 }
 
 // writeBotConfig writes the bot's config file (<data>/config.json, the default of d2bot --config, S cmd/d2bot/main.go) with
-// the leveler build the scenario selects (trigger.build). No build: no file, the bot keeps its defaults.
+// the leveler build (trigger.build), the acts (trigger.acts) and the mode (trigger.mode hardcore) the scenario selects. None: no file, the bot keeps its defaults.
 func writeBotConfig(data string, su scenario.Setup) error {
-	if su.Build == "" {
+	if su.Build == "" && len(su.Acts) == 0 && !su.Hardcore {
 		return nil
 	}
-	b, _ := json.Marshal(map[string]any{"levelerBuild": su.Build})
+	cfg := map[string]any{}
+	if su.Build != "" {
+		cfg["levelerBuild"] = su.Build
+	}
+	if len(su.Acts) > 0 {
+		cfg["acts"] = su.Acts
+	}
+	if su.Hardcore {
+		cfg["hardcore"] = true
+	}
+	b, _ := json.Marshal(cfg)
 	return os.WriteFile(filepath.Join(data, "config.json"), b, 0o644)
 }
 
@@ -870,6 +1188,35 @@ func runField(ctx context.Context, s scenario.Scenario, r scenario.Run, res scen
 
 // observe reads the facts of a loaded hero. Item places: loc 1 body, loc 2 belt, panel "stash" the stash, the rest the
 // pack (U: the "panel" attribute value for the stash was not seen live).
+// readQuestWords reads the hero's quest words from the game (`debug quest list`, records 0 to 15, and `debug quest words`,
+// records 16 to 47); nil when neither verb answered.
+func readQuestWords(ctx context.Context, c *d2dctl.Client) map[int]uint16 {
+	var q map[int]uint16
+	if rep, err := c.Do(ctx, "debug quest list"); err == nil {
+		q = map[int]uint16{}
+		for _, l := range rep.Lines {
+			f := strings.Fields(l)
+			if len(f) < 2 {
+				continue
+			}
+			rec, e1 := strconv.Atoi(f[0])
+			w, e2 := strconv.ParseUint(strings.TrimPrefix(f[1], "0x"), 16, 16)
+			if e1 == nil && e2 == nil {
+				q[rec] = uint16(w)
+			}
+		}
+	}
+	if rep, err := c.Do(ctx, "debug quest words"); err == nil { // records 16 to 47 (devp23 labverbs; see questWords)
+		if w := questWords(rep.Lines, rep.Rest); w != nil {
+			if q == nil {
+				q = map[int]uint16{}
+			}
+			mergeQuestWords(q, w)
+		}
+	}
+	return q
+}
+
 func observe(ctx context.Context, c *d2dctl.Client, writes int, live bool) scenario.State {
 	st := scenario.State{Version: scenario.StateVersion, WritesAfterStart: writes}
 	if sv, _, err := c.State(ctx); err == nil {
@@ -910,6 +1257,7 @@ func observe(ctx context.Context, c *d2dctl.Client, writes int, live bool) scena
 			}
 			st.Items = append(st.Items, scenario.StateItem{Code: it.Code, Where: where})
 		}
+		st.Worn = wornRead(items)
 	}
 	if ps, err := c.Portals(ctx); err == nil {
 		st.Has = append(st.Has, "portals")
@@ -929,27 +1277,8 @@ func observe(ctx context.Context, c *d2dctl.Client, writes int, live bool) scena
 		st.Stats = pointStats(rep.Lines, rep.Rest)
 		st.SkillLevels = skillLevels(rep.Lines, rep.Rest)
 	}
-	if rep, err := c.Do(ctx, "debug quest list"); err == nil {
-		st.Quests = map[int]uint16{}
-		for _, l := range rep.Lines {
-			f := strings.Fields(l)
-			if len(f) < 2 {
-				continue
-			}
-			rec, e1 := strconv.Atoi(f[0])
-			w, e2 := strconv.ParseUint(strings.TrimPrefix(f[1], "0x"), 16, 16)
-			if e1 == nil && e2 == nil {
-				st.Quests[rec] = uint16(w)
-			}
-		}
-	}
-	if rep, err := c.Do(ctx, "debug quest words"); err == nil { // records 16 to 47 (devp23 labverbs; see questWords)
-		if w := questWords(rep.Lines, rep.Rest); w != nil {
-			if st.Quests == nil {
-				st.Quests = map[int]uint16{}
-			}
-			mergeQuestWords(st.Quests, w)
-		}
+	if q := readQuestWords(ctx, c); q != nil {
+		st.Quests = q
 	}
 	if m, err := c.Minions(ctx); err == nil {
 		n := 0
@@ -1054,59 +1383,12 @@ func readPointDump(lines []string, rest string) (pointDump, bool) {
 	return d, json.Unmarshal([]byte(line), &d) == nil
 }
 
-// withVault adds --vault-verbs (the fork's item create, item full and item vault) to d2d's arguments when asked.
-func withVault(args []string, on bool) []string {
-	if on {
-		return append(args, "--vault-verbs")
-	}
-	return args
-}
+// needsPay: see scenario.NeedsPay (the argument builders moved to internal/scenario/d2dargs.go so the effective-config tool reads them).
+func needsPay(needs []string) bool { return scenario.NeedsPay(needs) }
 
-// needsPay is true for a scenario that needs a stash write of the fork: the gold reveal's paygold or the instant sale's creditgold
-// (both behind --vault-pay, both refused under --lockstep).
-// The direct equip verbs (item.equipdirect, ADR 0029 amended 2026-11-25) are the same kind of player-ordered write and are refused
-// under --lockstep too, so they run unmeasured with --vault-verbs (which gates them); --vault-pay is harmless there.
-func needsPay(needs []string) bool {
-	return slices.Contains(needs, "vault.paygold") || slices.Contains(needs, "vault.creditgold") || slices.Contains(needs, "item.equipdirect")
-}
-
-// withPay adds --vault-pay when the scenario needs the capability vault.paygold, so the SETUP d2d lists it in `caps` (it pays nothing: the
-// fork refuses the verb under --lockstep).
-func withPay(args, needs []string) []string {
-	if needsPay(needs) {
-		return append(args, "--vault-pay")
-	}
-	return args
-}
-
-// botD2dArgs are the d2d arguments of the bot phase. A scenario that needs `vault.paygold` is an UNMEASURED run (the stash payment is
-// a player-paid write, ADR 0029, which the fork refuses under --lockstep): d2d then runs in real time with --vault-pay, and the
-// scenario's provenance names the write. Every other scenario keeps --lockstep.
+// botD2dArgs are the d2d arguments of the bot phase (scenario.BotD2DArgs).
 func botD2dArgs(needs []string, vaultVerbs bool) []string {
-	if needsPay(needs) {
-		return append(withVault(nil, true), "--vault-pay")
-	}
-	return withItemVerbs(withRead(withVault([]string{"--lockstep"}, vaultVerbs), needs), needs)
-}
-
-// withItemVerbs adds --item-verbs (the fork's `item equip` and the other player item verbs) when the scenario lists the
-// marker need "flag.item-verbs" (not a capability name: missingCaps ignores it). The sandbox runs with the flag.
-func withItemVerbs(args, needs []string) []string {
-	if slices.Contains(needs, "flag.item-verbs") {
-		return append(args, "--item-verbs")
-	}
-	return args
-}
-
-// withRead adds the fork's combat read verbs (`debug minions`, skillstate, combatlog: reads, never writes, ADR 0022) when the
-// scenario needs a read.* capability. --lab-verbs implies it already, so a field start needs nothing.
-func withRead(args, needs []string) []string {
-	for _, n := range needs {
-		if strings.HasPrefix(n, "read.") {
-			return append(args, "--read-combat")
-		}
-	}
-	return args
+	return scenario.BotD2DArgs(needs, vaultVerbs)
 }
 
 // missingCaps lists the d2d capabilities in needs (the fork's names: item.*, ground.*, vault.*) that caps does not list.
@@ -1121,22 +1403,8 @@ func missingCaps(needs, caps []string) []string {
 	return out
 }
 
-// envKnobs layers "k=v,k=v" (env D2SCEN_KNOBS, numbers only) over the scenario's tuning, so one scenario runs with and
-// without a knob (A/B probes) without a second scenario file. Anything that is not a number is ignored.
-func envKnobs(base map[string]any, spec string) map[string]any {
-	for _, kv := range strings.Split(spec, ",") {
-		k, v, ok := strings.Cut(strings.TrimSpace(kv), "=")
-		f, err := strconv.ParseFloat(v, 64)
-		if !ok || err != nil || k == "" {
-			continue
-		}
-		if base == nil {
-			base = map[string]any{}
-		}
-		base[k] = f
-	}
-	return base
-}
+// envKnobs: see scenario.EnvKnobs.
+func envKnobs(base map[string]any, spec string) map[string]any { return scenario.EnvKnobs(base, spec) }
 
 // readScriptedTaps reads the taps the bot made itself (d2bot --scripted-taps writes <script>.taps.json); none when the file is missing.
 func readScriptedTaps(path string) (taps []string, at []float64) {
@@ -1152,4 +1420,115 @@ func readScriptedTaps(path string) (taps []string, at []float64) {
 		taps, at = append(taps, r.Tap), append(at, r.At)
 	}
 	return taps, at
+}
+
+// grantLevelMana gives the played hero the maximum mana and life its level implies. The level is a raw stat write, which
+// grants no per-level gain (card palexp; V clip frames: max mana 15 at clvl 14 to 20 where a played Paladin has about
+// 34; life lacks the same 2 per level): each verb adds (level-1) x charstats gain to the maximum read back and fills the
+// current value to it, all ledgered SETUP writes. Tables without gains (the smoke stand-in) leave the maxima alone.
+func grantLevelMana(ctx context.Context, c *d2dctl.Client, s scenario.Scenario, class string, tabs hero.Tables, ledger string) error {
+	g, ok := tabs.(hero.Gainer)
+	if !ok {
+		return nil
+	}
+	qm, ok := g.ManaPerLevel(class)
+	if !ok {
+		return fmt.Errorf("class %q is not in charstats", class)
+	}
+	ql, _ := g.LifePerLevel(class)
+	sv, _, err := c.State(ctx)
+	if err != nil || sv.Mana.Max <= 0 || sv.Life.Max <= 0 {
+		return fmt.Errorf("no mana or life read (%v)", err)
+	}
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	enc := json.NewEncoder(lf)
+	for _, st := range []struct {
+		what         string
+		maxID, curID int
+		have, q      int
+	}{{"mana", 9, 8, sv.Mana.Max, qm}, {"life", 7, 6, sv.Life.Max, ql}} {
+		add := hero.LevelGain(s.Pre.Level, st.q)
+		if add == 0 {
+			continue
+		}
+		want := st.have + add
+		for _, v := range []struct{ line, why string }{
+			{fmt.Sprintf("debug stat %d %d", st.maxID, want*256), fmt.Sprintf("SETUP: maximum %s of clvl %d: %d plus %d a played level-up gives (charstats %s per level %d quarter points)", st.what, s.Pre.Level, st.have, add, st.what, st.q)},
+			{fmt.Sprintf("debug stat %d %d", st.curID, want*256), fmt.Sprintf("SETUP: %s to full (%d of %d)", st.what, want, want)},
+		} {
+			l := ledgerLine{Time: time.Now().Format(time.RFC3339), Verb: v.line, Reason: v.why}
+			rep, err := c.Do(ctx, v.line)
+			if rep != nil {
+				l.Reply = rep.Rest
+			}
+			_ = enc.Encode(l)
+			if err != nil {
+				return fmt.Errorf("%s: %w", v.line, err)
+			}
+		}
+	}
+	return nil
+}
+
+// runBasis records what the display label needs beyond the result itself (internal/scenario/runlabel.go): the effective
+// equip policy (a measured run's bot decides gear unless the row sets resource.gearDecisions to 0), whether the seed is in
+// a register and the state of the tree the runner came from. Git failures leave the tree not clean, never clean by guess.
+func runBasis(s scenario.Scenario, r scenario.Run, dir string) *scenario.RunBasis {
+	knobs := map[string]any{}
+	for k, v := range s.Trigger.Knobs {
+		knobs[k] = v
+	}
+	knobs = envKnobs(knobs, os.Getenv("D2SCEN_KNOBS"))
+	st := gitRepoState(dir)
+	// The register is read from the checkout the runner runs in (git root of dir), so a lab host with a real checkout
+	// finds it. A mirror without .git (the Mac and Windows labs) carries MIRROR_FACTS.json from its dispatcher instead
+	// (docs/process/run-labels.md); with neither there are no register bytes and the run is Unverified.
+	var reg []byte
+	clean, onMain, source, note := st.Root != "" && len(st.Dirty) == 0, st.OnMain, "git", ""
+	switch {
+	case st.Root != "":
+		reg = scenario.ReadHeldOut(st.Root)
+	default:
+		if root := scenario.FindMirrorRoot(dir); root != "" {
+			mb := scenario.ReadMirrorBasis(root)
+			reg, clean, onMain, source, note = mb.Register, mb.TreeClean, mb.OnMain, "mirror", mb.Note
+		}
+	}
+	return &scenario.RunBasis{
+		GearDecisions:  scenario.KnobOn(knobs, scenario.KnobGearDecisions, true),
+		GearScore:      scenario.KnobOn(knobs, scenario.KnobGearScore, false),
+		SeedRegistered: scenario.SeedRegistered(reg, r.Seed),
+		TreeClean:      clean,
+		OnMain:         onMain,
+		Source:         source,
+		Note:           note,
+	}
+}
+
+// writeEffectiveConfig resolves the row's effective configuration (internal/effcfg), writes the dump beside the result and
+// returns its hash and path. It never fails the run: when it cannot resolve, the hash is empty and the path field says why.
+func writeEffectiveConfig(s scenario.Scenario, r scenario.Run, dir, out string) (hash, dump string) {
+	repo := dir
+	for i := 0; i < 6; i++ {
+		if _, err := os.Stat(filepath.Join(repo, "release", "fork-pins.json")); err == nil {
+			break
+		}
+		repo = filepath.Join(repo, "..")
+	}
+	scs, err := scenario.LoadDir(dir)
+	if err == nil {
+		var c effcfg.Config
+		if c, err = effcfg.Resolve(effcfg.Input{Mode: effcfg.ModeScenario, Row: s.ID, Class: r.Class, Repo: repo, Scenarios: scs}); err == nil {
+			b, _ := json.MarshalIndent(c, "", " ")
+			p := filepath.Join(out, strings.TrimSuffix(resultName(r), ".json")+".effcfg.json")
+			if err = os.WriteFile(p, b, 0o644); err == nil {
+				return c.Hash, p
+			}
+		}
+	}
+	return "", "unresolved: " + err.Error()
 }

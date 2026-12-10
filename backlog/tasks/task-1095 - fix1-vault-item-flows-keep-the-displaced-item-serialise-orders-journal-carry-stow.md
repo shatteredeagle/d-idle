@@ -3,7 +3,7 @@ id: TASK-1095
 title: >-
   fix1: vault item flows keep the displaced item, serialise orders, journal
   carry/stow
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T03:41:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive: []
 contracts: []
 result: "NOT verified live (offline fakes only). Direct Equip and Wear set journal the engine reply before the ledger line and file the displaced item on every failure after the swap; an unanswered call is judged by a pre-read of the slot or stays open (order_in_flight); the vault POST routes answer 409 order_in_flight per record; Carry and Stow have an intent journal and find the charm by its bytes; a credited sale completes with the sale off; twin keeps and twin displaced items are visible. Nothing build-specific (no class or skill data). Left: order id on the wire (docs/design/fork-order-id-spec.md), store-level sale reservation against Keep, Pin and Discard, a merc crash journal."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

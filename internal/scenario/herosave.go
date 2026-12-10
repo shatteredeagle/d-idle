@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -49,9 +50,82 @@ type HeroSet struct {
 	Class   string `json:"class"`
 	Hero    string `json:"hero"` // the character name inside the save
 	// Provenance is played-clone, lab-played or created (a created or edited save is CHEATED, mechanics only).
-	Provenance string        `json:"provenance"`
-	Source     string        `json:"source,omitempty"` // free text: which backup, run or recipe made it
-	Files      []HeroSetFile `json:"files"`
+	Provenance string `json:"provenance"`
+	Source     string `json:"source,omitempty"` // free text: which backup, run or recipe made it
+	// Run, RunSetup and RunSetupTags are the ledger line of the run that produced a lab-played set (its id, setup tag and setup
+	// tags). A typed word cannot make a save EARNED: lab-played needs the producing run's line, and a run that went through a
+	// gear verb (SETUP-EQUIPPED, any gear_tier tag) can never be the source (review 2026-12-03 F5).
+	Run          string        `json:"run,omitempty"`
+	RunSetup     string        `json:"run_setup,omitempty"`
+	RunSetupTags []string      `json:"run_setup_tags,omitempty"`
+	Files        []HeroSetFile `json:"files"`
+	// The recipe facts of the saved hero (card officialrows, review 2026-12-04 finding 4), recorded when the set is made so a
+	// run can be checked against them: QuestWords maps a quest record ("6") to its 16-bit word, Clvl, Gold (purse), Stats the base
+	// attributes (str, dex, vit, ene), Merc the hireling id (0: none, recorded explicitly), Waypoints the waypoint bits, SourceRun the run the
+	// save was taken from. ForBoss names the boss the clone was built for: that boss's quest must not be done in it.
+	ForBoss    string            `json:"for_boss,omitempty"`
+	QuestWords map[string]uint16 `json:"quest_words,omitempty"`
+	Clvl       int               `json:"clvl,omitempty"`
+	Gold       *int              `json:"gold,omitempty"`
+	Stats      map[string]int    `json:"stats,omitempty"`
+	Merc       *int              `json:"merc,omitempty"`
+	Waypoints  []int             `json:"waypoints,omitempty"`
+	SourceRun  string            `json:"source_run,omitempty"`
+}
+
+// QuestWordMap returns QuestWords keyed by record number.
+func (s HeroSet) QuestWordMap() (map[int]uint16, error) {
+	out := map[int]uint16{}
+	for k, w := range s.QuestWords {
+		n, err := strconv.Atoi(k)
+		if err != nil || n < 0 || n > 47 {
+			return nil, fmt.Errorf("quest_words key %q: a quest record 0 to 47", k)
+		}
+		out[n] = w
+	}
+	return out, nil
+}
+
+// checkRecipe refuses a clone built for a boss whose quest is already done in it: the held-out boss would never be alive as a
+// quest boss (review finding 4, the Sorceress clone that had already killed Andariel).
+func (s HeroSet) checkRecipe() error {
+	q, err := s.QuestWordMap()
+	if err != nil {
+		return err
+	}
+	if s.ForBoss == "" {
+		return nil
+	}
+	b, ok := BossQuests()[strings.ToLower(s.ForBoss)]
+	if !ok {
+		return fmt.Errorf("for_boss %q has no quest word in internal/scenario/bossquests.json", s.ForBoss)
+	}
+	w, known := q[b.Record]
+	if !known {
+		return fmt.Errorf("for_boss %s needs quest_words for record %d (a clone for a boss records the boss's quest word)", s.ForBoss, b.Record)
+	}
+	if w&b.DoneMask == b.DoneMask {
+		return fmt.Errorf("the clone was built for %s but its quest record %d is already done (0x%x): the boss is not alive as a quest boss", s.ForBoss, b.Record, w)
+	}
+	return nil
+}
+
+// CheckOfficialRecipe says what an official run still needs recorded in the set (empty: complete).
+func (s HeroSet) CheckOfficialRecipe() []string {
+	var miss []string
+	add := func(ok bool, what string) {
+		if !ok {
+			miss = append(miss, what)
+		}
+	}
+	add(s.ForBoss != "", "for_boss")
+	add(len(s.QuestWords) > 0, "quest_words")
+	add(s.Clvl > 0, "clvl")
+	add(s.Gold != nil, "gold")
+	add(len(s.Stats) > 0, "stats")
+	add(s.Merc != nil, "merc (the hireling id, 0 for none)")
+	add(s.SourceRun != "", "source_run")
+	return miss
 }
 
 // ProvenanceSetup maps a provenance class to the setup tag of the run: a played hero is not cheated, a created one is.
@@ -59,12 +133,15 @@ func ProvenanceSetup(prov string) (string, error) {
 	switch prov {
 	case ProvPlayedClone, ProvLabPlayed:
 		return SetupEarned, nil
+	case ProvSetupEquipped, SetupEquipped:
+		// a save that went through a gear verb: never EARNED, never in the earned chain (earned.go)
+		return SetupEquipped, nil
 	case ProvCreated, SetupCheated:
 		return SetupCheated, nil
 	case SetupImpossible:
 		return SetupImpossible, nil
 	}
-	return "", fmt.Errorf("unknown provenance class %q (played-clone, lab-played, created, CHEATED, IMPOSSIBLE)", prov)
+	return "", fmt.Errorf("unknown provenance class %q (played-clone, lab-played, created, setup-equipped, CHEATED, IMPOSSIBLE)", prov)
 }
 
 // HeroSetDir is where the key sits under the corpus.
@@ -104,12 +181,34 @@ func LoadHeroSet(corpus, key string) (HeroSet, error) {
 	if _, err := ProvenanceSetup(s.Provenance); err != nil {
 		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
 	}
+	if err := s.checkLabPlayed(); err != nil {
+		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
+	}
+	if err := s.checkRecipe(); err != nil {
+		return HeroSet{}, fmt.Errorf("hero save set %q: %w", key, err)
+	}
 	for _, f := range s.Files {
 		if f.Name == "" || filepath.IsAbs(f.Name) || strings.Contains(f.Name, "..") || len(f.SHA256) != 64 {
 			return HeroSet{}, fmt.Errorf("hero save set %q: file %+v: a relative name without .. and a sha256 are required", key, f)
 		}
 	}
 	return s, nil
+}
+
+// checkLabPlayed refuses a lab-played set that cannot show an EARNED producing run, or whose run or tags name a gear verb.
+func (s HeroSet) checkLabPlayed() error {
+	if s.Provenance == ProvLabPlayed && (s.Run == "" || !strings.EqualFold(s.RunSetup, SetupEarned)) {
+		return fmt.Errorf("lab-played needs run and run_setup EARNED (the ledger line of the producing run), got run %q setup %q", s.Run, s.RunSetup)
+	}
+	if s.Provenance != ProvLabPlayed && s.Provenance != ProvPlayedClone {
+		return nil
+	}
+	for _, t := range append([]string{s.RunSetup}, s.RunSetupTags...) {
+		if IsGearTag(t) {
+			return fmt.Errorf("provenance %s but the producing run carries %q: a save that went through a gear verb is setup-equipped, never EARNED", s.Provenance, t)
+		}
+	}
+	return nil
 }
 
 // SetSHA256 is one hash over the set (sorted names and file hashes), recorded in the result and the ledger.
@@ -203,8 +302,12 @@ func copyFile(src, dst string) error {
 // portability.
 func ApplyStaged(res *Result, st StagedSave) {
 	tags := []string{st.Setup}
+	if st.Setup == SetupEarned && SetupTag(res.Tags) == SetupEquipped {
+		// a staged gear run: an EARNED save that BuildSetup re-kitted with a whole tier keeps SETUP-EQUIPPED (never EARNED)
+		tags = []string{SetupEquipped}
+	}
 	for _, t := range res.Tags {
-		if t != SetupEarned && t != SetupCheated && t != SetupImpossible && t != "SETUP-only" {
+		if t != SetupEarned && t != SetupEquipped && t != SetupCheated && t != SetupImpossible && t != "SETUP-only" {
 			tags = append(tags, t)
 		}
 	}

@@ -1,0 +1,26 @@
+{
+ "necrorerun": {
+  "decided": "2026-12-07 (owner choice: Necromancer readiness plus the Verified arena rerun; agent necrorerun)",
+  "registered_before_any_run": true,
+  "state": "fresh (9760-9771 appear nowhere in data/seeds before this file)",
+  "claim": "official.necromancer-andariel-t18-town from a clean clone at a commit on origin/main: clvl 18 Necromancer, fixed T18 kit, Rogue merc, staging retreat on, started in town, summoner table B, kills Andariel; report kills of 12 with Wilson, deaths vs budget-outs",
+  "attempts": "one run per seed; a VOID run is rerun unchanged on the same seed",
+  "rule": "direction and release evidence per heldout.json release_rule; 12 seeds, no pass bar invented here",
+  "seeds": {
+   "Necromancer": [
+    9760,
+    9761,
+    9762,
+    9763,
+    9764,
+    9765,
+    9766,
+    9767,
+    9768,
+    9769,
+    9770,
+    9771
+   ]
+  }
+ }
+}

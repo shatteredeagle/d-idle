@@ -19,10 +19,6 @@ import (
 // Leveling pieces of the loop (docs/bot.md "Leveling"): spend points, wear better gear, farm gold when poor,
 // the Run abstraction the planner works with, and the difficulty switch rules.
 
-// minPotionPrice is the cheapest potion a vendor sells in Normal (Minor Healing Potion, VERIFIED LIVE: 30 gold).
-// With less gold a potion trip cannot buy anything.
-const minPotionPrice = 30
-
 // ---- points --------------------------------------------------------------------------------------
 
 func pointsPending(s *d2.Snapshot) bool {
@@ -170,7 +166,7 @@ func (r *Runner) scrollShort(snap *d2.Snapshot) bool {
 // after a 156 gold gear pass, used it, and had none 15 virtual minutes from the next town (docs/research/g2g-diagnosis.md).
 func (r *Runner) scrollFirst(ctx context.Context, snap *d2.Snapshot, budget int) int {
 	t := r.e.Tune.Bot
-	rep, err := r.d.Town.Chores(ctx, ChorePlan{Reason: "scroll before gear", GoldFloor: t.GoldFloor})
+	rep, err := r.townChores(ctx, ChorePlan{Reason: "scroll before gear", GoldFloor: t.GoldFloor})
 	gold := snap.Player.Gold
 	if s := r.poll(); s != nil && s.Player != nil {
 		gold = s.Player.Gold

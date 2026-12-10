@@ -172,6 +172,20 @@ func TestBotConfigAndSkillLevels(t *testing.T) {
 	if string(b) != `{"levelerBuild":"sorceress_normal30"}` {
 		t.Fatalf("config %s", b)
 	}
+	if err := writeBotConfig(dir, scenario.Setup{Build: "paladin_normal30_v2", Acts: []int{1, 2}}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ = os.ReadFile(filepath.Join(dir, "config.json"))
+	if string(b) != `{"acts":[1,2],"levelerBuild":"paladin_normal30_v2"}` {
+		t.Fatalf("config with acts %s", b)
+	}
+	if err := writeBotConfig(dir, scenario.Setup{Build: "sorceress_normal30", Hardcore: true}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ = os.ReadFile(filepath.Join(dir, "config.json"))
+	if string(b) != `{"hardcore":true,"levelerBuild":"sorceress_normal30"}` {
+		t.Fatalf("config with hardcore %s", b)
+	}
 	line := `{"player":{"skill_pts":2},"skills":{"base_levels":[0,3,0,1]}}`
 	if got := skillLevels(nil, line); len(got) != 4 || got[1] != 3 {
 		t.Fatalf("levels %v", got)

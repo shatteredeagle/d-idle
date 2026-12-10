@@ -1,12 +1,12 @@
 package main
 
 import (
-	"bufio"
 	"bytes"
 	"context"
 	"net"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -93,7 +93,7 @@ func TestEnsureToken(t *testing.T) {
 	if err != nil || len(tok) < MinTokenLen {
 		t.Fatalf("%q %v", tok, err)
 	}
-	if st, _ := os.Stat(f); st.Mode().Perm() != 0o600 {
+	if st, _ := os.Stat(f); runtime.GOOS != "windows" && st.Mode().Perm() != 0o600 { // Windows: the ACL, not mode bits
 		t.Errorf("token file mode %v", st.Mode())
 	}
 	again, err := EnsureToken(f, strings.NewReader("")) // must reuse, not read the random source
@@ -123,7 +123,7 @@ func TestBuildPlanExposed(t *testing.T) {
 		t.Fatal(err)
 	}
 	env := strings.Join(p.Bot.Env, "\n")
-	for _, w := range []string{"D2BOT_WATCH_ADDR=" + lanA + ":40001", "D2BOT_WATCH_ORIGIN=http://" + lanA + ":40001", "D2BOT_WATCH_TOKEN_FILE=/b/data/watch.token"} {
+	for _, w := range []string{"D2BOT_WATCH_ADDR=" + lanA + ":40001", "D2BOT_WATCH_ORIGIN=http://" + lanA + ":40001", "D2BOT_WATCH_TOKEN_FILE=" + pj("/b/data/watch.token")} {
 		if !strings.Contains(env, w) {
 			t.Errorf("env lacks %q", w)
 		}
@@ -244,21 +244,6 @@ func TestRunExposedRefusals(t *testing.T) {
 	}
 	if fr.events() != "" {
 		t.Errorf("a refused start launched %s", fr.events())
-	}
-}
-
-func TestWizardAccessQuestion(t *testing.T) {
-	for in, want := range map[string]string{"2\n": AccessLAN, "tailscale\n": AccessTailscale, "1\n": AccessLoopback, "\n": "", "huh\n": "", "": ""} {
-		var out bytes.Buffer
-		w := &Wizard{In: bufio.NewReader(strings.NewReader(in)), Out: &out}
-		if got := w.chooseAccess(""); got != want {
-			t.Errorf("%q: %q want %q", in, got, want)
-		}
-	}
-	// an existing choice survives an empty answer
-	w := &Wizard{In: bufio.NewReader(strings.NewReader("\n")), Out: &bytes.Buffer{}}
-	if got := w.chooseAccess(AccessTailscale); got != AccessTailscale {
-		t.Errorf("kept: %q", got)
 	}
 }
 

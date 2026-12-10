@@ -2,16 +2,20 @@
    style under style-src 'self'), prerequisite arrows in an SVG drawn by skills.js. Tokens only. */
 @layer shell {
   .sk-page { display: grid; gap: var(--d-gap); padding: 0 var(--d-gap) var(--d-gap); grid-template-columns: minmax(0, 1fr); align-items: start; }
-  /* each board is capped (a tree is read at a glance, not at poster size): beyond the cap the cards sit centred */
+  /* a phone shows one tree at a time (the tabs choose); from 56rem the three trees sit side by side and the tabs go away */
   .sk-trees { max-inline-size: 78rem; margin-inline: auto; inline-size: 100%; display: grid; gap: var(--d-gap); grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 56rem) { .sk-trees { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 36rem) and (max-width: 55.99rem) { .sk-trees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sk-tabs { display: flex; gap: var(--d-sp-2); max-inline-size: 78rem; margin-inline: auto; inline-size: 100%; }
+  .sk-tab { flex: 1 1 0; min-inline-size: 0; min-block-size: 56px; display: grid; gap: 2px; place-content: center; padding: var(--d-sp-1) var(--d-sp-2); border: var(--d-bw) solid var(--d-line); border-radius: var(--d-r-2); background: var(--d-surface-1); color: var(--d-text); font: inherit; text-align: center; cursor: pointer; }
+  .sk-tab[aria-selected="true"] { border-color: var(--d-accent); border-width: 3px; background: var(--d-surface-3); }
+  .sk-tab:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 2px; }
+  .sk-tab-name { font-weight: 650; }
+  .sk-tab-sub { font-size: var(--d-fs-1); color: var(--d-text-2); overflow-wrap: anywhere; }
+  .sk-band { max-inline-size: 78rem; margin-inline: auto; inline-size: 100%; min-inline-size: 0; }
+  @media (min-width: 56rem) {
+    .sk-trees { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sk-tabs { display: none; }
+  }
   .sk-trees > .d-card { min-inline-size: 0; }
-  .sk-lg[data-state="locked"] { border-style: dashed; --sk-edge: var(--d-line); }
-  .sk-lg[data-state="learned"] { --sk-edge: var(--d-accent); }
-  .sk-lg[data-state="learnable"] { --sk-edge: var(--d-line-strong); }
-  .sk-lg[data-state="bonus"] { --sk-edge: var(--d-good); }
-  .sk-lg { --sk-bg: var(--d-surface-3); display: inline-block; inline-size: .9rem; block-size: .9rem; border: 2px solid var(--sk-edge); border-radius: 2px; margin-inline-end: var(--d-sp-1); vertical-align: -.1em; background: var(--sk-bg); }
   /* The board is 300 by 504 grid units (internal/skilltree TreeW, TreeH) scaled to the card by width alone: tiles are placed
      in percent and the SVG has the same viewBox, so tiles and lines scale together from the first paint. */
   .sk-board { position: relative; inline-size: 100%; max-inline-size: 22rem; margin-inline: auto; aspect-ratio: 300 / 504; background: var(--d-surface-2); border-radius: var(--d-r-2); container-type: inline-size; }
@@ -33,6 +37,13 @@
   .sk-tile[data-state="locked"] img { opacity: .35; filter: grayscale(1); }
   /* The allocation affordance: only when the page was told allocation is on (never today). */
   .sk-tile[data-act="1"] { cursor: pointer; }
+  /* the plan on the tile: the next point is thick (border and a word, never colour alone), done and later keep their words, skills off the plan are quiet */
+  .sk-tile[data-plan="next"] { border-width: 4px; --sk-edge: var(--d-accent); box-shadow: 0 0 0 2px var(--d-surface-1), 0 0 0 4px var(--d-accent); }
+  .sk-tile[data-plan="off"], .sk-tile[data-quiet="1"] { opacity: .7; }
+  .sk-tile[data-plan="next"][data-quiet="1"] { opacity: 1; }
+  .sk-pm { position: absolute; inset: auto auto 0 0; z-index: 2; padding: 0 3px; background: var(--d-tip-bg); color: var(--d-tip-text); font: 700 .6rem/1.3 var(--d-font-body); border-radius: 0 3px 0 0; }
+  .sk-pm[data-k="next"] { background: var(--d-accent); color: var(--d-on-accent, var(--d-tip-text)); }
+  .sk-tip .tip-line[data-k="plan"] { color: var(--d-accent); font-weight: 600; }
   .sk-tile[data-act="1"]:hover::before, .sk-tile[data-act="1"]:focus-visible::before { content: "+"; position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: var(--d-tip-bg); color: var(--d-good); font: 700 1.6rem/1 var(--d-font-body); }
   .sk-tip { text-align: start; }
   .sk-tip .tip-name { text-align: center; }
@@ -53,6 +64,13 @@
   .sk-tile[hidden] { display: none; }
   .sk-board[data-filtered="1"] .sk-arrows { display: none; }
   /* chips wrap (no inner scroll box, the page is one scrolling document); 44 px tap targets */
+  .sk-more { margin-block: var(--d-sp-2); }
+  .sk-more > summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; }
   .sk-filter { display: flex; flex-wrap: wrap; gap: var(--d-sp-2); margin-block: var(--d-sp-2); }
   .sk-chip { min-block-size: 44px; min-inline-size: 44px; justify-content: center; font: inherit; color: var(--d-text); cursor: pointer; }
+}
+@layer panels {
+  /* after the components layer, which gives .d-card its display */
+  .sk-card[data-on="0"] { display: none; }
+  @media (min-width: 56rem) { .sk-card[data-on="0"] { display: grid; } }
 }

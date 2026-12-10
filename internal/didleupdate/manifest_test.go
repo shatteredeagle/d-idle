@@ -5,7 +5,9 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"errors"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -174,7 +176,10 @@ func TestEmbeddedSetShipsNoRealKey(t *testing.T) {
 // The stand-alone line reuses the updater key (user decision 2026-12-01):
 // the embedded file must stay a byte copy of the container's current key.
 func TestEmbeddedKeyIsContainerCurrent(t *testing.T) {
-	want, err := os.ReadFile("../../deploy/d2d-container/pubkeys/current.pub")
+	want, err := os.ReadFile(filepath.FromSlash("../../deploy/d2d-container/pubkeys/current.pub"))
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("not run from a source checkout (the repo file is absent)")
+	}
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -202,6 +207,7 @@ func TestReplaceKeysTooMany(t *testing.T) {
 
 func TestAdmit(t *testing.T) {
 	in := Install{Version: "0.1.0", DataSchema: 1}
+	rcIn := Install{Version: "0.2.0", DataSchema: 1, Channel: ChannelRC}
 	mut := func(f func(*Manifest)) Manifest {
 		m := sample()
 		m.Revoke = Revoke{Versions: []string{}}
@@ -224,6 +230,15 @@ func TestAdmit(t *testing.T) {
 		{"below revoke floor", mut(func(m *Manifest) { m.Revoke.MinVersion = "0.3.0" }), in, Floor{}, ErrRevoked},
 		{"rc hidden on stable", mut(func(m *Manifest) { m.Channel = ChannelRC }), in, Floor{}, ErrChannel},
 		{"rc shown on rc", mut(func(m *Manifest) { m.Channel = ChannelRC }), Install{Version: "0.1.0", DataSchema: 1, Channel: ChannelRC}, Floor{}, nil},
+		// Same x.y.z: the seq orders rc1 -> rc2 and rc -> stable, in both directions.
+		{"rc1 to rc2", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 6 }), rcIn, Floor{Seq: 5, Version: "0.2.0"}, nil},
+		{"rc to its stable", mut(func(m *Manifest) { m.Seq = 6 }), rcIn, Floor{Seq: 5, Version: "0.2.0"}, nil},
+		{"stable user takes the stable of the same version", mut(func(m *Manifest) { m.Seq = 6 }), Install{Version: "0.2.0", DataSchema: 1}, Floor{Seq: 5, Version: "0.2.0"}, nil},
+		{"rc2 back to rc1 (downgrade)", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 5 }), rcIn, Floor{Seq: 6, Version: "0.2.0"}, ErrDowngrade},
+		{"same release replayed", mut(func(m *Manifest) { m.Channel = ChannelRC }), rcIn, Floor{Seq: 5, Version: "0.2.0"}, ErrNotNewer},
+		{"same version, no floor recorded", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 6 }), rcIn, Floor{}, ErrNotNewer},
+		{"same version, floor of another version", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 6 }), rcIn, Floor{Seq: 3, Version: "0.1.9"}, ErrNotNewer},
+		{"same version rc hidden on stable", mut(func(m *Manifest) { m.Channel = ChannelRC; m.Seq = 6 }), Install{Version: "0.2.0", DataSchema: 1}, Floor{Seq: 5, Version: "0.2.0"}, ErrChannel},
 		{"too old", mut(func(m *Manifest) { m.MinUpdatableFrom = "0.1.5" }), in, Floor{}, ErrTooOld},
 		{"data newer", mut(func(*Manifest) {}), Install{Version: "0.1.0", DataSchema: 2}, Floor{}, ErrDataSchema},
 	}

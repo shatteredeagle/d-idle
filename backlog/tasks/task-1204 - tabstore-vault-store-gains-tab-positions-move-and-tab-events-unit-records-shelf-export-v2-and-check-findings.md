@@ -3,7 +3,7 @@ id: TASK-1204
 title: >-
   tabstore: vault store gains tab positions, move and tab events, unit records,
   shelf, export v2 and check findings
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T04:53:00Z'
@@ -37,6 +37,7 @@ knob:
   - "loot.vaultTabs"
 knob_net: "+1 owner-ok (user 2026-11-28, one dark knob loot.vaultTabs for the tab model, brief of card tabstore)"
 result: "Vault store gains tabs behind loot.vaultTabs (default 0, dark): optional record positions (grid cell plus footprint, or currency slot), move/tab/tabs log events, unit records instead of dedupe, an occupancy index, the Old vault shelf for unplaced records, snapshot v2, export v2 and new vault check findings; the store API the placer needs (Tabs, Occupancy, Place, Move, AddAt) is in and tested against the merged internal/vaultplace. NOT verified live (offline tests only: replay both ways, torn lines, bad positions, 40-seed occupancy property). Rollback: an older binary reads the log, sees one record per live content, skips the new events. Graduation: 2 h sandbox flip once the tabwire/tabapi scenarios are green, then default 1 and the knob deleted. Not build-specific (no class data)."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

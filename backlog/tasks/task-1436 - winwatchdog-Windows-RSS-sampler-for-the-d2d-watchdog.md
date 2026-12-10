@@ -1,7 +1,7 @@
 ---
 id: TASK-1436
 title: 'winwatchdog: Windows RSS sampler for the d2d watchdog'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T03:53:00Z'
@@ -23,6 +23,7 @@ exclusive: []
 result: "Windows sampler (Toolhelp32 snapshot + K32GetProcessMemoryInfo) in sampler_windows.go; shared SnapshotSampler + Watch policy (3 strikes, 3 GiB). Tests: go test -p 1 ./cmd/didlebundle (fake snapshot); GOOS=windows go build ./cmd/didlebundle ./cmd/didlepack and go vet. Not verified on Windows."
 evidence: "cmd/didlebundle/snapshot_test.go TestSnapshotSamplerPolicy"
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

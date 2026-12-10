@@ -1,7 +1,7 @@
 ---
 id: TASK-1396
 title: 'catalog-barbarian: offline Barbarian build catalog from written guides'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T18:22:00Z'
@@ -23,6 +23,7 @@ result: "16 Barbarian builds in barbarian.json from Maxroll, Icy Veins, PureDiab
 evidence: "docs/research/build-catalog/sources-barbarian.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

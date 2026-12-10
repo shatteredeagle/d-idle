@@ -17,4 +17,5 @@
   [data-panel="onboarding"] .step[data-done="1"] .tick { color: var(--d-good); }
   [data-panel="onboarding"] .step[data-done="1"] .name { color: var(--d-text-2); text-decoration: line-through; }
   [data-panel="onboarding"] .step .name { font-weight: 600; }
+  [data-panel="onboarding"] .d-btn, [data-panel="onboarding"] .d-note a { min-block-size: var(--d-hit); min-inline-size: var(--d-hit); align-items: center; }
 }

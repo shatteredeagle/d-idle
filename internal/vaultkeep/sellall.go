@@ -98,7 +98,10 @@ func heldByOrder(r vault.Rec, managed map[string]bool) bool {
 }
 
 // SellAllPlan works the plan out without changing anything.
-func (k *Keeper) SellAllPlan(ctx context.Context) SellAllPlan {
+func (k *Keeper) SellAllPlan(ctx context.Context) SellAllPlan { return k.SellTabPlan(ctx, "") }
+
+// SellTabPlan is SellAllPlan for the records of one tab (tab "": the whole vault); the same exclusions apply.
+func (k *Keeper) SellTabPlan(ctx context.Context, tab string) SellAllPlan {
 	var p SellAllPlan
 	st := k.store()
 	if st == nil {
@@ -108,7 +111,7 @@ func (k *Keeper) SellAllPlan(ctx context.Context) SellAllPlan {
 	man := k.managed()
 	var ids []string
 	for _, r := range st.Dump() {
-		if !r.State.Live() {
+		if !r.State.Live() || (tab != "" && !r.InTab(tab)) {
 			continue
 		}
 		p.Live++
@@ -135,10 +138,17 @@ func (k *Keeper) SellAllPlan(ctx context.Context) SellAllPlan {
 // SellAllCount is the number the button shows: records a sale would take, without the engine prices (the page polls it) and
 // without the stash room (the quote of the first tap says that). It uses the same exclusions as SellAllPlan.
 func (k *Keeper) SellAllCount() (n int, left []SaleReason) {
+	n, left, _ = k.SellAllCounts()
+	return n, left
+}
+
+// SellAllCounts is SellAllCount plus the number per tab id (ShelfTab for the unplaced records): the per-tab button's count.
+func (k *Keeper) SellAllCounts() (n int, left []SaleReason, byTab map[string]int) {
 	st := k.store()
 	if st == nil {
-		return 0, nil
+		return 0, nil, nil
 	}
+	byTab = map[string]int{}
 	man := k.managed()
 	var pinned, order int
 	st.Scan(func(r *vault.Rec) bool {
@@ -150,6 +160,11 @@ func (k *Keeper) SellAllCount() (n int, left []SaleReason) {
 			order++
 		default:
 			n++
+			if r.At == nil {
+				byTab[vault.ShelfTab]++
+			} else {
+				byTab[r.At.Tab]++
+			}
 		}
 		return true
 	})
@@ -159,11 +174,14 @@ func (k *Keeper) SellAllCount() (n int, left []SaleReason) {
 	if order > 0 {
 		left = append(left, SaleReason{Code: CodeOrder, N: order, Why: sellAllWords[CodeOrder]})
 	}
-	return n, left
+	return n, left, byTab
 }
 
 // SellAllIDs is the list the old town-visit queue takes when the instant sale is not available (the fork lacks the verbs).
-func (k *Keeper) SellAllIDs() []string {
+func (k *Keeper) SellAllIDs() []string { return k.SellTabIDs("") }
+
+// SellTabIDs is SellAllIDs for one tab (tab "": the whole vault).
+func (k *Keeper) SellTabIDs(tab string) []string {
 	st := k.store()
 	if st == nil {
 		return nil
@@ -171,7 +189,7 @@ func (k *Keeper) SellAllIDs() []string {
 	man := k.managed()
 	var ids []string
 	for _, r := range st.Dump() {
-		if r.State.Live() && !r.Pin && r.State != vault.SellQ && !heldByOrder(r, man) {
+		if r.State.Live() && (tab == "" || r.InTab(tab)) && !r.Pin && r.State != vault.SellQ && !heldByOrder(r, man) {
 			ids = append(ids, r.ID)
 		}
 	}
@@ -205,6 +223,11 @@ func cleanOrderID(id string) string {
 // SellAll sells everything that is not managed, as ONE order with the client's id: the same id again (a double tap, a resend
 // after a lost reply) settles that order and never makes a second one, so nothing is sold or credited twice.
 func (k *Keeper) SellAll(ctx context.Context, clientID string) SellAllOutcome {
+	return k.SellTab(ctx, clientID, "")
+}
+
+// SellTab is SellAll for the records of one tab (scope tab): the same order, reservation and refusals, only the list is the tab's.
+func (k *Keeper) SellTab(ctx context.Context, clientID, tab string) SellAllOutcome {
 	cid := cleanOrderID(clientID)
 	if cid == "" {
 		return SellAllOutcome{Code: "ids", Why: "send an order id"}
@@ -227,7 +250,7 @@ func (k *Keeper) SellAll(ctx context.Context, clientID string) SellAllOutcome {
 		return SellAllOutcome{Code: "active", Why: "a sale is still being settled: wait a moment"}
 	}
 	var p SellAllPlan
-	_, held, err := k.quoteReserved(oid, true, func() SaleQuote { p = k.SellAllPlan(ctx); return p.Quote })
+	_, held, err := k.quoteReserved(oid, true, func() SaleQuote { p = k.SellTabPlan(ctx, tab); return p.Quote })
 	if err != nil {
 		return SellAllOutcome{Code: "busy", Why: err.Error(), Plan: p}
 	}
@@ -244,7 +267,7 @@ func (k *Keeper) SellAll(ctx context.Context, clientID string) SellAllOutcome {
 	if !held {
 		return SellAllOutcome{Code: "busy", Why: "the vault could not reserve the items: nothing was sold", Plan: p}
 	}
-	o := SaleOrder{ID: oid, Lines: p.Quote.Lines, Total: p.Quote.Total, State: SaleQueued, All: true, Skipped: p.Quote.Reasons}
+	o := SaleOrder{ID: oid, Lines: p.Quote.Lines, Total: p.Quote.Total, State: SaleQueued, Started: k.now().Unix(), All: true, Skipped: p.Quote.Reasons}
 	if err := k.startSale(o); err != nil {
 		return SellAllOutcome{Code: "journal", Why: err.Error(), Plan: p}
 	}

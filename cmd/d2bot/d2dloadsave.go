@@ -15,7 +15,7 @@ func classForStart(class int, home, name string, log *slog.Logger) int {
 	if class < 0 || home == "" || name == "" {
 		return class
 	}
-	p := filepath.Join(home, "config", "d2d", "save", name+".d2s")
+	p := filepath.Join(d2dSaveFolder(home), name+".d2s") // <D2D_USER_DIR>/save in the packaged app
 	if st, err := os.Stat(p); err != nil || st.Size() == 0 {
 		return class
 	}

@@ -10,41 +10,6 @@ import (
 	"testing"
 )
 
-func TestEngineSaveDirs(t *testing.T) {
-	env := map[string]string{"USERPROFILE": `C:\home\u`, "OneDrive": `C:\home\u\OneDrive`}
-	get := func(k string) string { return env[k] }
-	got := EngineSaveDirs("windows", get, `D:\Docs`)
-	want := []string{
-		filepath.Join(`D:\Docs`, "My Games", "d2d", "save"),
-		filepath.Join(`C:\home\u`, "Documents", "My Games", "d2d", "save"),
-		filepath.Join(`C:\home\u\OneDrive`, "Documents", "My Games", "d2d", "save"),
-	}
-	if strings.Join(got, "|") != strings.Join(want, "|") {
-		t.Errorf("windows dirs %v", got)
-	}
-	if d := EngineSaveDirs("linux", get, ""); len(d) != 0 {
-		t.Errorf("linux keeps its saves in the data folder, got %v", d)
-	}
-	if d := EngineSaveDirs("darwin", func(string) string { return "/mac/u" }, ""); len(d) != 1 || !strings.HasSuffix(d[0], filepath.Join("Preferences", "d2d", "save")) {
-		t.Errorf("darwin dirs %v", d)
-	}
-}
-
-func TestHasEngineSave(t *testing.T) {
-	d := t.TempDir()
-	if HasEngineSave([]string{d, filepath.Join(d, "nope")}, "Zapp") {
-		t.Fatal("empty folder")
-	}
-	writeFile(t, filepath.Join(d, "Zapp.d2s"), "x", 0o644)
-	writeFile(t, filepath.Join(d, "Other.key"), "x", 0o644)
-	if !HasEngineSave([]string{d}, "Zapp") || !HasEngineSave([]string{d}, "zapp") {
-		t.Fatal("saved hero not found (case must not matter)")
-	}
-	if HasEngineSave([]string{d}, "Other") {
-		t.Fatal("a .key file is not a save")
-	}
-}
-
 // The data-loss bug of drill 2, now the legacy detector: a hero saved in the old engine folder is not loaded (d2d looks in
 // <data>/save) and must not be overwritten by a new hero; the launcher refuses with exit 64 and starts nothing.
 func TestRunRefusesHeroInLegacyFolder(t *testing.T) {

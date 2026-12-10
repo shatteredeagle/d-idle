@@ -1,7 +1,6 @@
-// web/buildcards.js in the stub DOM: the small card and the detail view as an indented text golden (testdata/buildcards_dom.txt,
-// UPDATE=1 rewrites it), and the confirm sheet's focus, Tab, Escape and press-outside behaviour. The DOM does not depend on the
-// window width (only the CSS does), so one golden stands for 390x844 and 1366x768; the layout at both sizes is the fit lane's
-// (tools/uishots.sh --fit --only 'builds-*'). Usage: node buildcards_test.cjs DIR (DIR holds buildcards.cjs, nav_dom.cjs, data.json).
+// web/buildcards.js in the stub DOM (card uiplanpage): the road, the attribute row, the plan list, the Auto-spend switch and the plan
+// confirm sheet. The sheet has a text golden (testdata/choosesheet_dom.txt, UPDATE=1 rewrites it); the rest is asserted. The DOM does not
+// depend on the window width (only the CSS does). Usage: node buildcards_test.cjs DIR (DIR holds buildcards.cjs, nav_dom.cjs, data.json).
 'use strict';
 const fs = require('fs'), path = require('path');
 const { Ev, makeDoc } = require('./nav_dom.cjs');
@@ -27,37 +26,86 @@ function dump(n, depth, out) {
   n.children.forEach((c) => dump(c, depth + 1, out));
   return out;
 }
+const textOf = (n) => n.all().map((x) => x.textContent).filter(Boolean).join(' | ');
+const JARGON = /backend|knob|tuning|locked to|not built|fixture|autopilot|variant|table id|normal30|endgame90|stars?\b|pros|cons|\?/i;
 
-// 1. the golden
-const doc = newDoc();
-const card = BC.cardNode(doc, data.card, { open: false });
-let out = ['== small card ==', ...dump(card, 0, [])];
-const cases = [['detail, auto-allocation on', { autoAlloc: true, locked: false }], ['detail, auto-allocation off', { autoAlloc: false, locked: false }],
-  ['detail, locked to another build', { autoAlloc: true, locked: true, chosen: 'x', label: 'Another build' }], ['detail, this build chosen', { autoAlloc: true, locked: true, chosen: data.detail.variants[0].name, label: 'This' }]];
-for (const [name, st] of cases) out.push('== ' + name + ' ==', ...dump(BC.detailNode(doc, data.detail, st, {}), 0, []));
-out = out.join('\n') + '\n';
-const golden = path.join(dir, 'buildcards_dom.txt');
-if (process.env.UPDATE) fs.writeFileSync(process.env.UPDATE, out);
-else if (fs.readFileSync(golden, 'utf8') !== out) { fs.writeFileSync(path.join(dir, 'buildcards_dom.got'), out); fails.push('the DOM differs from testdata/buildcards_dom.txt (UPDATE=<path> rewrites it)'); }
-
-// 2. accessibility facts, independent of the golden
-const rates = card.all().filter((n) => n.className === 'bc-r');
-ok(rates.length === 4, 'the small card shows four ratings, got ' + rates.length);
-ok(rates[0].children[0].textContent.trim() === 'Defense', 'the first one is Defense');
-for (const r of rates) {
-  const st = r.children[1];
-  ok(st.attrs.role === 'img' && /^[A-Za-z() ]+: [1-5] of 5 stars, (estimate|measured)/.test(st.attrs['aria-label']), 'text equivalent: ' + st.attrs['aria-label']);
-  ok(/^[★☆]{5}$/.test(st.textContent), 'visible stars: ' + st.textContent);
+// 1. the road: a locked Paladin at level 14
+{
+  const d = newDoc(), road = data.road.locked, facts = data.plans.plans[0].facts;
+  const box = BC.roadNode(d, road, facts, {});
+  const rows = box.all().filter((n) => n.className === 'pr-row');
+  ok(rows.length >= road.road.length, 'the road shows every step (and its milestones)');
+  const next = rows.filter((n) => n.dataset.next === '1');
+  ok(next.length === 1 && next[0].dataset.kind === 'row', 'exactly one step is marked as the next point, never a milestone');
+  ok(next[0] && next[0].dataset.state === 'current' && /You are here/.test(textOf(next[0])), 'the current step says "You are here"');
+  const past = box.all().find((n) => /pr-past/.test(n.className));
+  ok(past && past.tag === 'details' && /^Done: level 2 to 13/.test(past.children[0].textContent), 'past steps are folded under "Done: level 2 to 13"');
+  ok(box.all().some((n) => n.dataset.kind === 'milestone' && /^Level 12/.test(textOf(n))), 'a You will see milestone sits on the road');
+  ok(!box.all().some((n) => n.dataset.kind === 'milestone' && /^Around|^By level/.test(n.children[1].textContent)), 'milestone text drops its own "Around level" prefix');
+  ok(box.all().some((n) => n.className === 'd-hint pr-end' && /goes on to level 90 by itself/.test(n.textContent)), 'the end of the table says what follows');
+  ok(box.all().some((n) => n.className === 'd-hint pr-handoff' && /bot spends/.test(n.textContent)), 'the handoff line is on the road');
+  ok(!JARGON.test(textOf(box)), 'road: no developer words: ' + textOf(box).slice(0, 300));
+  const held = JSON.parse(JSON.stringify(data.road.locked)); held.road.find((r) => r.state === 'current').state = 'held';
+  const lo = BC.roadNode(d, held, null, {});
+  ok(lo.all().some((n) => n.className === 'pr-row' && n.dataset.state === 'held' && /Held/.test(textOf(n))), 'a held point shows as held on the road');
+  const none = BC.roadNode(d, data.road.unlocked, null, {});
+  ok(/No plan is chosen/.test(textOf(none)) && !none.all().some((n) => n.className === 'pr-row'), 'no plan: one sentence, no rows');
+  const many = BC.roadNode(d, { road: Array.from({ length: 20 }, (_, i) => ({ clvl: i + 1, state: i < 3 ? 'done' : i === 3 ? 'current' : 'ahead', skills: ['Skill ' + i + ' +1'] })), meter: { level: 4 }, handoff: {} }, null, {});
+  ok(many.all().some((n) => /pr-later/.test(n.className)) && many.children.filter((n) => n.className === 'pr-list').length === 1, 'a long table folds the steps after the next few');
 }
-ok(card.all().some((n) => n.className === 'bc-src' && n.textContent === 'Estimate'), 'the card says Estimate next to the stars');
-ok(card.all().filter((n) => n.tag === 'button').length === 1 && card.all().find((n) => n.tag === 'button').attrs['aria-expanded'] === 'false', 'one Details button, collapsed');
-let detailsCalled = 0; BC.cardNode(doc, data.card, { onDetails: () => { detailsCalled++; } }).all().find((n) => n.tag === 'button').click();
-ok(detailsCalled === 1, 'Details calls back');
-const offDet = BC.detailNode(doc, data.detail, { autoAlloc: false, locked: false }, {});
-const offBtn = offDet.all().find((n) => n.className.includes('bc-choose'));
-ok(offBtn.disabled && offDet.all().some((n) => n.className === 'bc-why' && n.textContent === 'Auto-allocation is off'), 'off: Choose is disabled and the reason line is visible');
-ok(offDet.all().filter((n) => n.className === 'bc-r').length === 7, 'the detail shows all seven ratings');
-
+// 2. the attribute row: plus buttons only when the player spends by hand and the bot can place them
+{
+  const d = newDoc(), sheet = Object.assign({}, data.sheet, { enabled: true });
+  sheet.stats = sheet.stats.map((s) => Object.assign({}, s, { canAdd: true }));
+  const auto = BC.attrsNode(d, sheet, { byHand: false });
+  ok(auto.all().filter((n) => n.tag === 'button').length === 0, 'Auto-spend on: no plus button anywhere');
+  const added = [];
+  const hand = BC.attrsNode(d, sheet, { byHand: true, onAdd: (k) => added.push(k) });
+  const plus = hand.all().filter((n) => n.tag === 'button');
+  ok(plus.length === 4 && plus.every((b) => /^Add one point to /.test(b.attrs['aria-label'])), 'by hand: one named plus per attribute');
+  plus[0].click(); ok(added.length === 1, 'a plus calls back');
+  ok(BC.attrsNode(d, Object.assign({}, sheet, { enabled: false }), { byHand: true }).all().filter((n) => n.tag === 'button').length === 0, 'the bot cannot place points: no plus');
+}
+// 3. the plan list
+{
+  const d = newDoc(), chosen = [];
+  const n = BC.planListNode(d, data.plans, { current: '', reason: '', onChoose: (p) => chosen.push(p.id) });
+  const items = n.all().filter((x) => x.className === 'pl-item');
+  ok(items.length === data.plans.plans.length + data.plans.community.length, 'every plan and every community order is listed');
+  const vetted = items.filter((x) => x.dataset.group === 'vetted');
+  ok(vetted.length === data.plans.plans.length && vetted.every((x) => x.all().some((y) => y.tag === 'button' && y.textContent === 'Choose this plan')), 'each vetted plan has Choose this plan');
+  const com = n.all().find((x) => /pl-community/.test(x.className));
+  ok(com && com.tag === 'details' && /^Community orders \(\d+\)$/.test(com.children[0].textContent), 'community orders sit in one folded group');
+  ok(!vetted.some((x) => com.contains(x)) && items.filter((x) => x.dataset.group === 'community').every((x) => com.contains(x)), 'only the orders are inside the group');
+  ok(!n.all().some((x) => x.dataset.current === '1') && !n.all().some((x) => x.tag === 'input' && x.checked), 'nothing is preselected');
+  ok(/Not tested by us/.test(textOf(com)), 'orders say they are not tested');
+  ok(n.all().some((x) => /pl-look/.test(x.className) && /Level 12: /.test(textOf(x))), 'a plan has its You will see lines');
+  ok(!JARGON.test(textOf(n)), 'plan list: no developer words: ' + (textOf(n).match(JARGON) || [''])[0]);
+  const b = items[0].all().find((x) => x.tag === 'button'); b.click();
+  ok(chosen[0] === data.plans.plans[0].id, 'Choose calls back with the plan');
+  const cur = BC.planListNode(d, data.plans, { current: data.plans.plans[0].name, reason: 'You would pay.' });
+  ok(cur.all().filter((x) => x.className === 'pl-item')[0].dataset.current === '1' && !cur.all().filter((x) => x.className === 'pl-item')[0].all().some((x) => x.tag === 'button'), 'the current plan is marked and has no Choose');
+  const off = cur.all().filter((x) => x.tag === 'button' && x.textContent === 'Choose this plan');
+  ok(off.length > 0 && off.every((x) => x.disabled && x.attrs['aria-describedby'] === 'pl-why') && cur.all().some((x) => x.id === 'pl-why'), 'a closed Choose is disabled and names its reason line');
+  ok(/Community orders/.test(textOf(BC.planListNode(d, { plans: [], community: data.plans.community }, {}))), 'orders alone still list');
+  ok(/No plans are listed/.test(textOf(BC.planListNode(d, { plans: [], community: [] }, {}))), 'nothing to list: one sentence');
+}
+// 4. the one Auto-spend switch
+{
+  const d = newDoc(); let want = null;
+  const n = BC.switchNode(d, data.road.locked.autoSpend, { handoff: data.road.locked.handoff.label, onToggle: (v) => { want = v; } });
+  const btn = n.all().find((x) => x.tag === 'button');
+  ok(btn.attrs.role === 'switch' && btn.attrs['aria-checked'] === 'true' && textOf(btn) === 'Auto-spend: on', 'a locked plan: the switch reads on');
+  ok(n.all().some((x) => x.id === btn.attrs['aria-describedby']), 'the switch is described by its hint');
+  btn.click(); ok(want === false, 'pressing on asks to turn off');
+  const p = BC.switchNode(d, data.road.paused.autoSpend, { onToggle: (v) => { want = v; } });
+  const pb = p.all().find((x) => x.tag === 'button');
+  ok(pb.attrs['aria-checked'] === 'false' && textOf(pb) === 'Auto-spend: off', 'off reads off');
+  pb.click(); ok(want === true, 'pressing off asks to turn on');
+  ok(data.road.paused.autoSpend.rev > data.road.locked.autoSpend.rev, 'turning it off moved the revision');
+  ok(!/autopilot|auto-allocation/i.test(textOf(n) + textOf(p)), 'one name: Auto-spend');
+  ok(BC.switchNode(d, null, {}).children.length === 0, 'no switch data: an empty box');
+}
 // 3. the confirm sheet
 {
   const d = newDoc(), opener = d.createElement('button'); d.body.appendChild(opener); opener.focus();
@@ -134,31 +182,7 @@ ok(offDet.all().filter((n) => n.className === 'bc-r').length === 7, 'the detail 
   const s4 = BC.chooseSheet(d, det, undefined, { opener, onConfirm: () => {} });
   ok(!/undefined|\?/.test(s4.sheet.all().filter((n) => n.className === 'd-sheet-line').map((n) => n.textContent).join(' ')), 'no price: no placeholder text');
   s4.cancel.click();
-  // detail view: variants read-only, same plain words
-  const dv = BC.detailNode(d, det, { autoAlloc: true, locked: false }, {});
-  const txt = []; walk(dv, (n) => { if (n.textContent && n.tag !== 'ul') txt.push(n.textContent); });
-  ok(!bad.test(txt.join(' | ')), 'detail view: no plan id in visible text');
-  ok(dv.all().filter((n) => n.tag === 'input').length === 0, 'detail view: no radios');
-}
-// the Auto-spend switch (card autoallocgrad) over the desk's real state JSON
-{
-  const d = newDoc(), as = data.autospend;
-  ok(BC.autoSpendNode(d, as.unlocked, {}) === null, 'autospend: no switch without a locked build');
-  const old = Object.assign({}, as.on); delete old.autoSpend;
-  ok(BC.autoSpendNode(d, old, {}) === null, 'autospend: an older bot without the field shows no switch');
-  let want = null;
-  const n = BC.autoSpendNode(d, as.on, { onToggle: (v) => { want = v; } });
-  const btn = n && n.all().find((x) => x.tag === 'button');
-  ok(btn && btn.attrs.role === 'switch' && btn.attrs['aria-checked'] === 'true' && /on$/.test(btn.textContent), 'autospend: a lock shows the switch on');
-  ok(btn && d.N.prototype.all.call(n).some((x) => x.id === btn.attrs['aria-describedby']), 'autospend: the switch is described by its hint');
-  if (btn) btn.click();
-  ok(want === false, 'autospend: pressing on asks to pause');
-  const p = BC.autoSpendNode(d, as.paused, { onToggle: (v) => { want = v; } });
-  const pb = p && p.all().find((x) => x.tag === 'button');
-  ok(pb && pb.attrs['aria-checked'] === 'false' && /paused/.test(pb.textContent), 'autospend: paused reads paused');
-  ok(p && /banked/.test(p.all().map((x) => x.textContent).join(' ')), 'autospend: paused says the points bank');
-  if (pb) pb.click();
-  ok(want === true, 'autospend: pressing paused asks to resume');
-  ok(as.paused.rev > as.on.rev, 'autospend: the pause moved the revision');
+  // the sheet says plan, not build
+  ok(/this plan/.test(visible()) && !/this build/.test(visible()), 'the sheet says plan');
 }
 console.log(JSON.stringify({ fails }));

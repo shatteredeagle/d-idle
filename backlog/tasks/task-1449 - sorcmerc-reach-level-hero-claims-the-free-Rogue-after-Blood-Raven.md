@@ -1,7 +1,7 @@
 ---
 id: TASK-1449
 title: 'sorcmerc: reach-level hero claims the free Rogue after Blood Raven'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:52:00Z'
@@ -25,6 +25,7 @@ exclusive: []
 contracts: []
 result: "Verdict BUG: reach_level never claims the free Rogue (the claim exists only in the campaign layer); rogueClaimStep added, two-class test; offline only, not verified live"
 evidence: "docs/research/sorceress-merc-2026-12-01.md (proof log: no merc claim line, quest word cleared)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

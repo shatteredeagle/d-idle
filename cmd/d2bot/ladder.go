@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"crypto/rand"
+	"d2lod-bot/internal/automation"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/paths"
 	"d2lod-bot/internal/points"
@@ -23,6 +24,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/access"
+	"d2lod-bot/internal/apppreset"
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/currency"
 	"d2lod-bot/internal/data"
@@ -48,6 +50,9 @@ import (
 // without -ladder nothing in this file runs, no directory is made and no port is opened.
 
 type ladderOptions struct {
+	// automation is the unlock gate of the app preset (automation.go); nil in lab and measured runs: no Automation section.
+	automation *automation.Gate
+
 	// idleSafe gates the in-app updater's Apply (bot.Runner.IdleSafe); nil: always safe (tests, no runner).
 	idleSafe func() bool
 
@@ -100,9 +105,11 @@ type ladderOptions struct {
 	loadout       *watch.LoadoutAPI    // the combat loadout routes (loadoutwire.go); nil: the page says it is off
 	art           watch.ArtSource      // the game art of the install (artwire.go); nil: /api/art says available:false
 	pause         watch.PauseDesk      // the player's Pause command (pausewire.go); nil: none
+	playcap       watch.PlayCapDesk    // the play-time cap (playcapwire.go); nil: none (a measured run)
 	recall        watch.RecallDesk     // the player's Recall now command (recallwire.go); nil: none
 	labels        watch.LabelsDesk     // the item labels toggle (labelswire.go); nil: none
 	reset         watch.ResetDesk      // the player's Reset command (resetwire.go); nil: none
+	gameDir       string               // the folder with the game's .mpq files, for GET /api/setup/gamecheck ("" = none set)
 	characters    watch.CharactersDesk // the Character Select backend (charwire.go, docs/charselect.md); nil: no routes (the Game.exe backend is not wired yet)
 	repair        *repair.Controller   // the repair policy (repairwire.go); nil: none
 	farm          *goldfarm.Controller // the Farm gold order (repairwire.go); nil: none
@@ -119,6 +126,7 @@ type ladderOptions struct {
 	farmReset                              func() int
 	supportKnobs                           func() any                            // the tuner's values for the support bundle (supportwire.go); nil: none
 	supportLayout                          paths.Layout                          // data directory layout of the support bundle's logs and saves
+	heroSaves                              func() string                         // the d2d backend's hero save folder (saveFolder over d2dSaveRoots); nil: the layout's instance SaveDir
 	knobValue                              func(string) (float64, string, error) // the tuner's Value: the zone clear settings read through it
 	db                                     *data.DB                              // the game tables, for the Vault page's tooltip facts; nil: none
 	vaultRoot                              string                                // <data>/vaults, where the recorder keeps the hero vaults; empty: no Vault page routes (docs/vault.md)
@@ -318,6 +326,12 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		hub.SetExplainSource(explainNow)
 		hub.SetExploredSource(l.explored)
 		hub.SetFarmResetSource(l.farmReset)
+		hub.SetPlanSource(func() string {
+			if l.points == nil {
+				return ""
+			}
+			return l.points.ActiveTable()
+		})
 		if l.knobs != nil && l.knobValue != nil {
 			rig.Fun.ZoneClear = &watch.ZoneClear{Value: l.knobValue, Set: l.knobs}
 		}
@@ -325,6 +339,10 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		if l.pause != nil {
 			rig.Fun.Pause = watch.NewPauseAPI()
 			rig.Fun.Pause.Bind(l.pause)
+		}
+		if l.playcap != nil {
+			rig.Fun.PlayCap = watch.NewPlayCapAPI()
+			rig.Fun.PlayCap.Bind(l.playcap)
 		}
 		if l.recall != nil {
 			rig.Fun.Recall = watch.NewRecallAPI()
@@ -339,6 +357,8 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 			rig.Fun.Reset.Bind(l.reset)
 		}
 		rig.Fun.Support = newSupportAPI(l, stateDir, watchTok, apiToken)
+		rig.Fun.Setup = watch.NewSetupAPI()
+		rig.Fun.Setup.BindGameDir(func() string { return l.gameDir })
 		if l.characters != nil {
 			rig.Fun.Characters = watch.NewCharactersAPI()
 			rig.Fun.Characters.Bind(l.characters)
@@ -421,6 +441,9 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		so.Senses = &watch.Senses{Src: rig.Senses, Lock: watch.NewSensesLock(eng, l.sensesTier)}
 	}
 	so.Update = startUpdater(ctx, l.idleSafe)
+	if l.automation != nil {
+		so.Automation = l.automation
+	}
 	if l.watchAccessFile != "" {
 		so.Access = &watch.Access{Store: access.NewStore(l.watchAccessFile), Limiter: access.NewLimiter()}
 	}
@@ -482,6 +505,17 @@ func newWallet(l ladderOptions) (*currency.Wallet, error) {
 // watchTokenOut receives the one-time viewer URL when a token file is created (the only place a token is ever printed).
 var watchTokenOut io.Writer = os.Stderr
 
+// hideTokenLink reports whether the login link must not be written to w: w is a real file that is not a terminal
+// (a log file or a pipe into one), where the token would be kept. Other writers (tests, buffers) get the link.
+func hideTokenLink(w io.Writer) bool {
+	f, ok := w.(*os.File)
+	if !ok {
+		return false
+	}
+	st, err := f.Stat()
+	return err != nil || st.Mode()&os.ModeCharDevice == 0
+}
+
 // minWatchToken is the shortest token accepted from a flag, env or file; generated ones are 32 characters.
 const minWatchToken = 16
 
@@ -513,7 +547,11 @@ func (l ladderOptions) resolveWatchToken(apiToken string) (string, error) {
 		if o, _, _ := strings.Cut(l.origins, ","); o != "" {
 			base = strings.TrimRight(o, "/") // the page origin is the viewer's public URL
 		}
-		fmt.Fprintf(watchTokenOut, "watch: token created in %s; open %s/watch?t=%s\n", l.watchTokenFile, base, tok)
+		if hideTokenLink(watchTokenOut) {
+			fmt.Fprintf(watchTokenOut, "watch: token created in %s; open %s/watch (the login link is not printed to a file or pipe: run didle open, or read the token file)\n", l.watchTokenFile, base)
+		} else {
+			fmt.Fprintf(watchTokenOut, "watch: token created in %s; open %s/watch?t=%s\n", l.watchTokenFile, base, tok)
+		}
 	}
 	return tok, nil
 }
@@ -596,6 +634,9 @@ func feedHub(ctx context.Context, hub *watch.Hub, o *watch.GoalsOrders, fun *wat
 func ladderEnv(l ladderOptions, t *env.Tuning) {
 	if l.on {
 		t.Ladder.Enabled = 1
+		if l.profile != "" {
+			t.Ladder.Cards = 1 // a scripted player exists to answer cards: the drills that use one need them open
+		}
 	}
 }
 
@@ -604,21 +645,30 @@ func ladderEnv(l ladderOptions, t *env.Tuning) {
 // soak runs do not set the ladder and keep the code defaults. A key the config file already sets wins, and a saved
 // tuning.json (a viewer edit, a drill arm) replaces the whole override map as before, so an arm can switch the preset off
 // by writing the old values.
-var playerTuning = map[string]float64{
-	"resource.recoveryEndOnKit":  1,  // recovery ends when the kit is affordable, not at the 900 gold gear target
-	"resource.recoveryStallMin":  10, // a recovery with under 50 gold gained after 10 minutes is a stall (default 20 / 100)
-	"resource.recoveryStallGold": 50,
-	"resource.povertySellMin":    8, // a poor hero walks to town to sell only with 8 junk items (default 4 on foot)
-}
+var playerTuning = apppreset.PlayerTuning
+
+// dIdleTuning is laid under the player preset when the d.idle overlay is on (user decision 2026-12-08, ADR 0024): the
+// ladder-only runewords are part of d.idle mode. The knob is the one switch: d2dConfig adds the engine's
+// --ladder-runewords from it, so the flag and the planner cannot disagree. Vanilla runs (no overlay) keep the knob at 0.
+// The same preset turns on the finished player-facing Vault and Return features (user rule 2026-12-08: no advertised
+// feature ships off in the app): the gold reveal (the bundle passes the engine's --vault-pay), the Equip order flow that
+// backs the instant equip, the sell prompt, and the advice lines (lines only, never moves an item). Measured runs stay
+// forced off by their own guards (D2BOT_RUN) and lab defaults are untouched.
+var dIdleTuning = apppreset.DIdleTuning
 
 // withPlayerTuning returns cfg with the player preset laid under its own tuning keys. A copy: cfg.Tuning is not changed.
 func withPlayerTuning(cfg bot.Config, l ladderOptions) bot.Config {
 	if !l.on {
 		return cfg
 	}
-	m := make(map[string]float64, len(playerTuning)+len(cfg.Tuning))
+	m := make(map[string]float64, len(playerTuning)+len(dIdleTuning)+len(cfg.Tuning))
 	for k, v := range playerTuning {
 		m[k] = v
+	}
+	if l.overlayDir != "" {
+		for k, v := range dIdleTuning {
+			m[k] = v
+		}
 	}
 	for k, v := range cfg.Tuning {
 		m[k] = v

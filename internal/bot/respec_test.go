@@ -84,6 +84,8 @@ type respecRig struct {
 	ak    *fakeAkara
 	store *points.Store
 	asks  []string
+	// src and target name the plan switch of respecswitch_test.go.
+	src, target string
 }
 
 // newRespecRig wires the chore for a hero of class cls on build src (a locked build, Auto-spend on).
@@ -231,7 +233,7 @@ func TestRespecGivesUpAfterThreeBackoffs(t *testing.T) {
 
 func TestRespecBigMismatchHoldsSpending(t *testing.T) {
 	g := newRespecRig(t, d2.Sorceress, sorcSrc, 26)
-	g.r.d.Respec.Expected = func(*d2.Snapshot) (int, int, bool) { return 25, 100, true } // game returns 125
+	g.r.d.Respec.Expected = func(*d2.Snapshot, string) (int, int, bool) { return 25, 100, true } // game returns 125
 	g.step(false)
 	if g.ak.count("spend") != 0 || !g.r.loop.respec.held {
 		t.Fatalf("calls %v held %v", g.ak.calls, g.r.loop.respec.held)

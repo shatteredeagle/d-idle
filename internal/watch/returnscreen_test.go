@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/questboard"
 )
 
 var updateReturn = os.Getenv("UPDATE_RETURN") != ""
@@ -77,7 +78,7 @@ func input(t *testing.T, class, events string) ReturnInput {
 	}
 	h := newSimHub(t, strings.ToLower(class))
 	return ReturnInput{Journal: fixtureJournal(), Events: evs, Since: 0, Now: 14400, Hero: HeroInfo{Class: class, Level: 9, Area: "Cold Plains"},
-		Cat: h.cfg.Cat, OpenAsk: map[string]int{}, OpenRule: map[string]int{}}
+		Cat: h.cfg.Cat}
 }
 
 func newSimHub(t *testing.T, build string) *Hub {
@@ -121,8 +122,8 @@ func TestReturnContent(t *testing.T) {
 	if len(d.Deaths) != 1 || !strings.Contains(d.Deaths[0], "Corpsefire") {
 		t.Errorf("deaths: %v", d.Deaths)
 	}
-	if len(d.Missed) != 2 || d.Missed[0].Count != 2 || d.Missed[0].Point != "t0.retreat.drink" || len(d.Missed[0].Choices) < 2 {
-		t.Errorf("missed (one group per point, outside the window dropped): %+v", d.Missed)
+	if len(d.Decided) != 2 || d.Decided[0].Count != 2 || d.Decided[0].Point != "t0.retreat.drink" || d.Decided[0].Did == "" || d.Decided[0].Reason == "" {
+		t.Errorf("decided (one group per point and answer, outside the window dropped): %+v", d.Decided)
 	}
 	if len(d.Sections) != 2 || d.Sections[0].ID != "proposals" || d.Sections[1].ID != "tally" {
 		t.Errorf("placeholders: %+v", d.Sections)
@@ -143,7 +144,7 @@ func TestReturnJournalOnlyFallsBack(t *testing.T) {
 func TestReturnSectionRegistryReplaces(t *testing.T) {
 	r := DefaultSections()
 	r.Register("tally", SectionFunc(func(d *ReturnData) *SectionView {
-		return &SectionView{Title: "Tally", After: true, Lines: []string{"plus 12 tally"}}
+		return &SectionView{Title: "Marks", After: true, Lines: []string{"plus 12 tally"}}
 	}))
 	r.Register("policy", SectionFunc(func(*ReturnData) *SectionView { return nil })) // hidden
 	in := input(t, "Sorceress", evSorc)
@@ -406,5 +407,148 @@ func TestAdviceSection(t *testing.T) {
 	v := sec.Build(&ReturnData{})
 	if v == nil || v.ID != AdviceSectionID || len(v.Lines) != 1 || len(v.Buttons) != 0 {
 		t.Errorf("%+v", v)
+	}
+}
+
+// The player page carries no workshop text: no raw quest ids, no "not reported" rows, no developer section, no switched-off sections.
+func TestReturnPageHasNoWorkshopText(t *testing.T) {
+	for _, c := range []struct{ id, want string }{{"den_of_evil", "Den of Evil"}, {"no_such_quest", "No such quest"}} {
+		if got := questTitle(c.id); got != c.want {
+			t.Errorf("questTitle(%q) = %q, want %q", c.id, got, c.want)
+		}
+	}
+	for _, cls := range []string{"Sorceress", "Paladin"} { // two builds: the wording is class-free
+		for _, ev := range []string{evSorc, ""} {
+			d := BuildReturn(input(t, cls, ev))
+			h := string(RenderReturn(d, false))
+			for _, bad := range []string{"AwayLog", "OnGoalEvent", "shown as not reported", ">not reported<", "cannot see yet", "not switched on", "No session record", "Waypoints lit", "den_of_evil", "Supplies cost"} {
+				if strings.Contains(h, bad) {
+					t.Errorf("%s: page shows %q", cls, bad)
+				}
+			}
+		}
+	}
+	d := BuildReturn(input(t, "Sorceress", ""))
+	if len(d.Gaps) == 0 {
+		t.Error("the JSON keeps the gaps for developers")
+	}
+}
+
+// The summary (card uiret2): the at-a-glance row, what the hero did about a death, the waiting list in words, no question text, and the same
+// for two builds.
+func TestReturnSummaryAndWaiting(t *testing.T) {
+	for _, c := range []struct{ class, events string }{{"Sorceress", evSorc}, {"Paladin", evPala}} {
+		in := input(t, c.class, c.events)
+		in.Waiting = []WaitingItem{{Kind: "choice", Text: "Charsi waits for you to pick the item she imbues for Imbue.", Link: "Open the choice card", Mount: ChoiceMount},
+			{Kind: "handin", Text: "The hand-in did not go through.", Buttons: []SectionButton{{Label: "Hand in", Row: "q", Option: "c", Act: "handin"}}}}
+		d := BuildReturn(in)
+		if len(d.Stats) != 7 || d.Stats[0].Label != "Time away" {
+			t.Fatalf("%s: stats %+v", c.class, d.Stats)
+		}
+		page := string(RenderReturn(d, false))
+		for _, want := range []string{`data-part="glance"`, `data-part="waiting"`, `data-mount="choice"`, `data-act="handin"`, "Time away", "Town trips", "Items kept"} {
+			if !strings.Contains(page, want) {
+				t.Errorf("%s: page lacks %q", c.class, want)
+			}
+		}
+		for _, s := range d.Decided {
+			if strings.Contains(page, s.Question) {
+				t.Errorf("%s: the page prints the question %q", c.class, s.Question)
+			}
+		}
+	}
+	d := BuildReturn(input(t, "Sorceress", evSorc))
+	if len(d.DeathNotes) != 1 || !strings.Contains(d.DeathNotes[0], "Then I got back up") {
+		t.Errorf("death notes %v", d.DeathNotes)
+	}
+	if st := d.Stats; st[4].Value != "1" && st[4].Value != "2" {
+		t.Errorf("town trips %v", st[4])
+	}
+}
+
+func TestWaitingFromBoard(t *testing.T) {
+	v := questboard.View{Choice: &questboard.ChoiceView{Quest: "q", QuestTitle: "Imbue", Service: "imbue", NPC: "Charsi"}}
+	w := WaitingFromBoard(v)
+	if len(w) != 1 || w[0].Mount != ChoiceMount || strings.Contains(w[0].Text, "?") {
+		t.Fatalf("%+v", w)
+	}
+	v.Choice.Deferred = true
+	if len(WaitingFromBoard(v)) != 0 {
+		t.Error("a deferred choice is the player's own later")
+	}
+	v.HandIn = &questboard.HandInView{Quest: "den_of_evil", Chunk: "c1", State: "failed"}
+	if w := WaitingFromBoard(v); len(w) != 1 || w[0].Buttons[0].Row != "den_of_evil" {
+		t.Fatalf("%+v", w)
+	}
+}
+
+func TestWaitingFromBoardAwaitingHandIn(t *testing.T) {
+	run := func(auto bool) *questboard.RunView {
+		return &questboard.RunView{Quest: "tools_of_the_trade", QuestTitle: "Tools of the Trade", Chunk: "c1", State: questboard.Awaiting, NPC: "Charsi", Auto: auto}
+	}
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		t.Run(class, func(t *testing.T) {
+			if w := WaitingFromBoard(questboard.View{}); len(w) != 0 {
+				t.Fatalf("empty board: %+v", w)
+			}
+			w := WaitingFromBoard(questboard.View{Awaiting: run(false)})
+			if len(w) != 1 || w[0].Text != "Tools of the Trade is ready to hand in to Charsi." || w[0].Buttons[0].Act != "handin" || w[0].Buttons[0].Row != "tools_of_the_trade" {
+				t.Fatalf("non-auto: %+v", w)
+			}
+			if w := WaitingFromBoard(questboard.View{Awaiting: run(true)}); len(w) != 0 {
+				t.Fatalf("auto chunk listed: %+v", w)
+			}
+			w = WaitingFromBoard(questboard.View{Choice: &questboard.ChoiceView{Quest: "q", QuestTitle: "Imbue", Service: "imbue", NPC: "Charsi"}})
+			if len(w) != 1 || w[0].Mount != ChoiceMount {
+				t.Fatalf("choice: %+v", w)
+			}
+			w = WaitingFromBoard(questboard.View{Awaiting: run(false), HandIn: &questboard.HandInView{Quest: "tools_of_the_trade", Chunk: "c1", State: "failed"}})
+			if len(w) != 1 || !strings.Contains(w[0].Text, "did not go through") {
+				t.Fatalf("failed: %+v", w)
+			}
+			in := input(t, class, evSorc)
+			in.Waiting = WaitingFromBoard(questboard.View{Awaiting: run(false)})
+			if p := string(RenderReturn(BuildReturn(in), false)); !strings.Contains(p, "ready to hand in to Charsi") {
+				t.Errorf("page lacks the line")
+			}
+		})
+	}
+}
+
+type viewDesk struct {
+	QuestsDesk
+	v questboard.View
+}
+
+func (d viewDesk) View() questboard.View { return d.v }
+
+func TestReturnWaitingWiredFromBoard(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		t.Run(class, func(t *testing.T) {
+			f := &Fun{QuestBoard: NewQuestsAPI()}
+			if w := f.returnWaiting(); w != nil {
+				t.Fatalf("no desk bound: %+v", w)
+			}
+			f.QuestBoard.Bind(viewDesk{v: questboard.View{}})
+			in := input(t, class, evSorc)
+			in.Waiting = f.returnWaiting()
+			if h := string(RenderReturn(BuildReturn(in), false)); !strings.Contains(h, "Nothing is waiting for you") {
+				t.Error("empty board must show the empty state")
+			}
+			f.QuestBoard.Bind(viewDesk{v: questboard.View{
+				Choice: &questboard.ChoiceView{Quest: "q", QuestTitle: "Imbue", Service: "imbue", NPC: "Charsi"},
+				HandIn: &questboard.HandInView{Quest: "den_of_evil", Chunk: "c1", State: "failed"}}})
+			cfg := ReturnConfig{Waiting: f.returnWaiting}
+			in.Waiting = cfg.Waiting()
+			h := string(RenderReturn(BuildReturn(in), false))
+			for _, want := range []string{"Charsi waits for you", "data-mount=\"choice\"", "data-act=\"handin\"", "den_of_evil"} {
+				if !strings.Contains(h, want) {
+					t.Errorf("missing %q", want)
+				}
+			}
+			if strings.Contains(h, "Nothing is waiting for you") {
+				t.Error("empty state shown")
+			}
+		})
 	}
 }

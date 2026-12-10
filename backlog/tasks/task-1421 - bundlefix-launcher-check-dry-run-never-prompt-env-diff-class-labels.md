@@ -1,7 +1,7 @@
 ---
 id: TASK-1421
 title: 'bundlefix: launcher check/dry-run never prompt, env diff, class labels'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T00:00:00Z'
@@ -26,6 +26,7 @@ owns:
   - "cmd/didlebundle/bundlefix_test.go"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

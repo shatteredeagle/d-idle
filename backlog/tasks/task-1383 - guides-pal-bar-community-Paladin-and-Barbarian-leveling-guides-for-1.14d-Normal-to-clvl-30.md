@@ -3,7 +3,7 @@ id: TASK-1383
 title: >-
   guides-pal-bar: community Paladin and Barbarian leveling guides for 1.14d
   Normal to clvl 30
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T17:46:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs-only research, not verified live; community Paladin and Barbarian leveling, compare table, ranked changes, nothing applied; Radament is +1 skill (matches quest-points.json)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -21,8 +21,9 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		build   combat.Build
 		lv      string
 	}{
-		{d2.Paladin, "", "paladin", "paladin", "paladin-normal30"},                       // the table names the class default profile (review 8 fix 4)
-		{d2.Sorceress, "", "sorceress/cold", combat.Build("cold"), "sorceress_normal30"}, // sorcstd: owning Static Field no longer keeps the legacy table
+		{d2.Paladin, "", "paladin", "paladin", "paladin-normal30"},                                         // the table names the class default profile (review 8 fix 4)
+		{d2.Sorceress, "", "sorceress/fire", combat.Build("fire"), "sorceress_normal30_atk"},               // 2026-12-04 (card sorcstatic): the Fire Ball table buys Static Field, so a hero owning it stays on the class default (Fire Ball)
+		{d2.Sorceress, "sorceress_normal30", "sorceress/cold", combat.Build("cold"), "sorceress_normal30"}, // the cold table, opt-in by name
 		{d2.Sorceress, "fallback", "sorceress/lightning", combat.BuildLightning, "fallback"},
 		{d2.Sorceress, "primary", "sorceress/blizzard", combat.BuildBlizzard, "primary"},
 	}
@@ -47,9 +48,9 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		owned map[string]int
 		lv    string
 	}{
-		{d2.Sorceress, 1, nil, "sorceress_normal30"},
-		{d2.Sorceress, 4, map[string]int{"Charged Bolt": 3}, "sorceress_normal30"},
-		{d2.Sorceress, 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}, "sorceress_normal30"}, // sorcstd: the new table buys Static Field
+		{d2.Sorceress, 1, nil, "sorceress_normal30_atk"},
+		{d2.Sorceress, 4, map[string]int{"Charged Bolt": 3}, "fallback"},
+		{d2.Sorceress, 12, map[string]int{"Charged Bolt": 9, "Static Field": 1}, "fallback"}, // the Fire Ball table drops both
 		{d2.Paladin, 1, nil, "paladin-normal30-v2"},
 		{d2.Paladin, 9, map[string]int{"Might": 3, "Holy Fire": 3, "Resist Fire": 2}, "paladin-normal30"},
 	} {
@@ -57,9 +58,9 @@ func TestPlanForClassJoinsCombatAndLeveler(t *testing.T) {
 		if p.LevelerBuild != c.lv {
 			t.Errorf("%s clvl %d: table %q, want %q", c.class, c.lvl, p.LevelerBuild, c.lv)
 		}
-		want := combat.BuildLightning // the legacy "fallback" table; sorceress_normal30 names the cold line
-		if c.lv == "sorceress_normal30" {
-			want = combat.Build("cold")
+		want := combat.BuildLightning // the legacy "fallback" table; the Fire Ball table names the fire line
+		if c.lv == "sorceress_normal30_atk" {
+			want = combat.Build("fire")
 		}
 		if c.class == d2.Sorceress && p.CombatBuild != want {
 			t.Errorf("sorceress %s: combat build %v", c.lv, p.CombatBuild)

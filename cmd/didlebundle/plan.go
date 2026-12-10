@@ -1,6 +1,7 @@
 package main
 
 import (
+	"d2lod-bot/internal/apppreset"
 	"errors"
 	"fmt"
 	"net"
@@ -119,7 +120,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		return Plan{}, err
 	}
 	if !in.Saved && s.Class == nil {
-		return Plan{}, errors.New("the hero has no save yet: pass --class with the d2d class index to create one")
+		return Plan{}, errors.New("the hero has no save yet: pass --class with a class name such as Sorceress to create one")
 	}
 	p := in.Ports
 	bind := "127.0.0.1"
@@ -160,7 +161,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		class = strconv.Itoa(*s.Class)
 	}
 
-	env := append([]string(nil), in.BaseEnv...)
+	env := stripMeasured(in.BaseEnv)
 	env = append(env,
 		"D2BOT_DATA="+in.L.Data,
 		// d2d honours this on every OS: saves in <data>/save, d2d.cfg and d2d.log beside it. Absolute, so the engine's
@@ -181,20 +182,34 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	if in.Patch != "" {
 		env = append(env, PatchEnv+"="+in.Patch)
 	}
-	tapArgs := []string{"-addr", tapAddr, "-upstream", sock, "-bot-sock", ctl, "-shots", filepath.Join(in.RunDir, "shots"), "-jpeg"}
+	botEnv := env
+	if botParentWatch != "" { // systems with no parent-death signal: the bot watches its parent (macOS)
+		botEnv = append(append([]string(nil), env...), "DIDLE_PARENT_WATCH="+botParentWatch)
+	}
+	tapArgs := []string{"-addr", tapAddr, "-upstream", sock, "-bot-sock", ctl, "-shots", filepath.Join(in.RunDir, "shots"), "-jpeg",
+		// Video: the tap's own default is -fps 6 on the screenshot verb, which stalls d2d's game thread per sample (docs/viewer-fps.md
+		// section 1) and cannot reach the 12.5 fps minimum. -feed auto uses the fork's framefeed ring (the bundled d2d has the verb,
+		// S: the line carries commit 80cc7adc); a d2d without it falls back to screenshots by itself. Both are idle while nobody watches.
+		"-fps", TapFPS, "-feed", "auto"}
 	botArgs := []string{"--backend", "d2d", "--managed", "--addr", api, "--char", s.Name,
-		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", "autoloot=off,autoparty=off",
+		"--d2d-dial", ctl, "--d2d-sock", sock, "--d2d-nice", "0", "--toggle", apppreset.Toggles,
 		"--d2d-class", class, "--goals", s.Goals}
+	// d.idle mode (user decision 2026-12-08): the bundle's table fragments go to d2bot, which hands them to d2d (--overlay-dir)
+	// and reads its own tables through them. With the overlay on, d2bot's player preset also switches the knob
+	// items.ladderRunewords on and adds d2d's --ladder-runewords from it: one route, no second switch here.
+	if in.L.Overlay != "" {
+		botArgs = append(botArgs, "--overlay-dir", absPath(in.L.Overlay))
+	}
 	// One argv word: d2bot splits it. User decision 2026-12-01: the item and vault verbs are on (without them the bot
-	// logs "vault is inert"); --vault-pay is the sandbox's and --lab-verbs the lab's, neither is shipped.
+	// logs "vault is inert"); 2026-12-08 adds --vault-pay and --read-combat (reads only); --lab-verbs is the lab's and is not shipped.
 	d2dArgs := D2DArgs
 	if !in.Realtime {
 		d2dArgs = "--lockstep " + d2dArgs
 	}
 	botArgs = append(botArgs, "--d2d-args", d2dArgs)
 	return Plan{
-		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: append(append([]string(nil), env...), "D2DVIEW_IGNORE_BREAK=1"), HardStop: true},
-		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: env},
+		Tap:       Cmd{Name: "d2dview", Path: in.L.Tap, Args: tapArgs, Env: append(append([]string(nil), env...), "D2DVIEW_IGNORE_BREAK=1", "D2DVIEW_PARENT_GRACE="+TapParentGrace), HardStop: true},
+		Bot:       Cmd{Name: "d2bot", Path: in.L.Bot, Args: botArgs, Env: botEnv},
 		Sock:      sock,
 		Ctl:       ctl,
 		Dashboard: "http://" + watch,
@@ -203,8 +218,47 @@ func BuildPlan(in PlanInput) (Plan, error) {
 	}, nil
 }
 
-// D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags).
-const D2DArgs = "--item-verbs --vault-verbs"
+// TapFPS is d2dview's frame target for the app (card viewerfps2): the game draws 25 fps in real time, the requirement is at
+// least half of that. d2dview picks the nearest even divisor of d2d's draw rate and backs off by its own encode cost.
+const TapFPS = "25"
+
+// D2DArgs are the flags the bundle starts d2d with (docs/standalone-bundle.md, Engine flags); the text lives in
+// internal/apppreset so the effective-config tool reads the same copy.
+const D2DArgs = apppreset.D2DArgs
+
+// MeasuredEnv are the variables that mark a measured run. d2d and the bot silently refuse paygold and direct equip when
+// one is set, so a stale value in the player's environment must not reach the children.
+var MeasuredEnv = []string{"D2BOT_RUN", "D2D_MEASURED_RUN"}
+
+// StaleMeasured returns the MeasuredEnv names set (non-empty) in env.
+func StaleMeasured(env []string) []string {
+	var out []string
+	for _, n := range MeasuredEnv {
+		for _, kv := range env {
+			if v, ok := strings.CutPrefix(kv, n+"="); ok && v != "" {
+				out = append(out, n)
+				break
+			}
+		}
+	}
+	return out
+}
+
+func stripMeasured(env []string) []string {
+	var out []string
+	for _, kv := range env {
+		drop := false
+		for _, n := range MeasuredEnv {
+			if strings.HasPrefix(kv, n+"=") {
+				drop = true
+			}
+		}
+		if !drop {
+			out = append(out, kv)
+		}
+	}
+	return out
+}
 
 // DashboardURL is the page the app opens: the loopback address plus the token d2bot created in the token file (the
 // owner is "logged in" by the URL, decision D6; the same /watch?t= form d2bot play prints). Without a token yet it
@@ -257,3 +311,7 @@ func absPath(p string) string {
 	}
 	return p
 }
+
+// TapParentGrace is how long a tap whose launcher died waits before it ends itself (Linux only, d2dview parentwatch.go):
+// above the bot's worst-case save-and-quit (the 110 s default grace), which goes through the tap.
+const TapParentGrace = "150s"

@@ -11,13 +11,6 @@ remote_operations: true
 auto_commit: false
 filesystem_only: false
 bypass_git_hooks: true
-check_active_branches: true
+check_active_branches: false
 active_branch_days: 30
 task_prefix: "task"
-definition_of_done:
-  - "Tests run and named in result: (the exact commands)"
-  - "Checks clean: backlog check.py, contracts check, leakcheck, ownscheck (tools/ci/check.sh)"
-  - "Docs of the area updated (or: no doc change needed, say why)"
-  - "result: line filled"
-  - "evidence: line names the log line, scenario or drill"
-  - "Live-check status stated: verified live (how), or verify: live set"

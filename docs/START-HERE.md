@@ -1,13 +1,13 @@
 # START HERE
 
-> status: current (cleanup batch B, 2026-11-05). One page; not a second index. The full map by area is [INDEX.md](INDEX.md).
+> status: current (cleanup batch B, 2026-11-05). One page. The full map by area is [INDEX.md](INDEX.md).
 
 ## What this project is (5 lines)
 - d.idle: an idle-game layer on a Go bot that plays one classic Diablo II: Lord of Destruction 1.14d character, offline single player, with your own game install.
 - The bot runs on d2d (a native reimplementation of the 1.14d engine, primary backend, ADR 0009); original Game.exe is the frozen acceptance reference.
 - Direction: the automation ladder (ADR 0016): the player starts by deciding, the bot takes over rung by rung, each rung gated by measured behaviour.
 - Standard library only, no game files in the repo, no Battle.net; facts are tagged V (verified, say how), S (secondary) or U (unverified).
-- Honest current state: [plan/STATUS.md](plan/STATUS.md) (generated block at the bottom) and [capabilities.md](capabilities.md).
+- Current state: [plan/STATUS.md](plan/STATUS.md) (generated block at the bottom) and [capabilities.md](capabilities.md).
 
 ## Where the direction lives
 - Decisions: [decisions.md](decisions.md) ("Current truth" block first), ADRs in [adr/](adr/README.md); the ladder is [adr/0016-automation-ladder.md](adr/0016-automation-ladder.md) with the working text in [research/automation-ladder.md](research/automation-ladder.md), the decision-point store in [research/decision-point-store-spec.md](research/decision-point-store-spec.md) and the SME review [research/decision-point-sme-review.md](research/decision-point-sme-review.md).
@@ -43,14 +43,10 @@ A measured run uses the real input channel only; a gameplay-affecting memory wri
 
 ## How to run the checks
 ```sh
-gofmt -l .                                        # must print nothing
-go vet ./pkg/... && go test -p 1 ./pkg/...        # per package on a small box; whole repo on the worker host
-python3 tools/contracts/check.py                  # contracts: enforced_by paths and links
-python3 tools/backlog/check.py                    # backlog tasks
-python3 tools/ci/doclinks.py                      # relative markdown links
-go run ./cmd/leakcheck -mode fail                 # no hosts, paths, secrets
-tools/ci/check.sh                                 # the CI set in one go
+tools/preflight-local.sh                          # the ONE command before you report (the merge queue's own preflight set)
+go vet ./pkg/... && go test -p 1 ./pkg/...        # per package of what you changed; whole repo only on the worker host
+python3 tools/ci/doclinks.py                      # relative markdown links (docs changes)
 ```
 
 ## For agents: the reading order
-`docs/START-HERE.md`, `docs/plan/STATUS.md`, your backlog task (named in the brief), `docs/contracts/README.md`, `GLOSSARY.md` when a term is unclear, then `docs/d2-1.14d-memory.md` and the doc of your area (find it in [INDEX.md](INDEX.md)). Contacts for people: the repo's Discord (see the [README](../README.md)); for agents, the brief names the coordinator.
+Same as `AGENTS.md` (binding): `docs/START-HERE.md`, your backlog task `backlog/tasks/<file>` (named in the brief), then the doc of your area (find it in [INDEX.md](INDEX.md)). On demand only: `docs/contracts/README.md` when your task names a contract, `GLOSSARY.md` when a term is unclear, `docs/d2-1.14d-memory.md` when you touch memory offsets or game structs, `docs/plan/STATUS.md` (the coordinator's page) only when a brief says so. Contacts for people: the repo's Discord (see the [README](../README.md)); for agents, the brief names the coordinator.

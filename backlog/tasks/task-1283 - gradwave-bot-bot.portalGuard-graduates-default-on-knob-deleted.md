@@ -1,7 +1,7 @@
 ---
 id: TASK-1283
 title: 'gradwave-bot: bot.portalGuard graduates default-on, knob deleted'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T17:56:00Z'
@@ -36,6 +36,7 @@ exclusive: []
 contracts: []
 knob:
   - "bot.portalGuard"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -34,25 +34,26 @@ const (
 
 // Status is the JSON of `didle status --json` (schema 1). Fields never carry the dashboard token.
 type Status struct {
-	Schema          int       `json:"schema"`
-	Level           string    `json:"level"`
-	Running         bool      `json:"running"`
-	Summary         string    `json:"summary"`
-	PID             int       `json:"pid,omitempty"`
-	Version         string    `json:"version,omitempty"`
-	Dashboard       string    `json:"dashboard,omitempty"`
-	Ports           *Ports    `json:"ports,omitempty"`
-	Started         string    `json:"started,omitempty"`
-	UptimeSec       int64     `json:"uptime_sec,omitempty"`
-	HeartbeatAgeSec *int64    `json:"heartbeat_age_sec,omitempty"` // nil: a schema 1 launcher has no heartbeat
-	Game            string    `json:"game,omitempty"`
-	Hero            string    `json:"hero,omitempty"`
-	Attention       int       `json:"attention,omitempty"`
-	Reason          string    `json:"reason,omitempty"`
-	LastExit        *lastExit `json:"last_exit,omitempty"`
-	LogDir          string    `json:"log_dir,omitempty"`
-	StateSchema     int       `json:"state_schema,omitempty"`
-	Orphans         []Orphan  `json:"orphans,omitempty"` // processes of this data folder that run without a launcher
+	Schema          int             `json:"schema"`
+	Level           string          `json:"level"`
+	Running         bool            `json:"running"`
+	Summary         string          `json:"summary"`
+	PID             int             `json:"pid,omitempty"`
+	Version         string          `json:"version,omitempty"`
+	Dashboard       string          `json:"dashboard,omitempty"`
+	Ports           *Ports          `json:"ports,omitempty"`
+	Started         string          `json:"started,omitempty"`
+	UptimeSec       int64           `json:"uptime_sec,omitempty"`
+	HeartbeatAgeSec *int64          `json:"heartbeat_age_sec,omitempty"` // nil: a schema 1 launcher has no heartbeat
+	Game            string          `json:"game,omitempty"`
+	Hero            string          `json:"hero,omitempty"`
+	Attention       int             `json:"attention,omitempty"`
+	AttentionItems  []AttentionItem `json:"attention_items,omitempty"` // what each one is, with a hint (state_schema 2, additive)
+	Reason          string          `json:"reason,omitempty"`
+	LastExit        *lastExit       `json:"last_exit,omitempty"`
+	LogDir          string          `json:"log_dir,omitempty"`
+	StateSchema     int             `json:"state_schema,omitempty"`
+	Orphans         []Orphan        `json:"orphans,omitempty"` // processes of this data folder that run without a launcher
 	code            int
 }
 
@@ -77,7 +78,7 @@ func classify(now time.Time, st *stateDoc, le *lastExit, alive func(int) bool) S
 		return s.finish(lvStopped, exitStopped, "not running")
 	}
 	s.PID, s.Version, s.Dashboard, s.Started, s.Game = st.PID, st.Version, st.Dashboard, st.Started, st.Game
-	s.Hero, s.Attention, s.StateSchema = st.Hero, st.Attention, st.Schema
+	s.Hero, s.Attention, s.AttentionItems, s.StateSchema = st.Hero, st.Attention, st.AttentionItems, st.Schema
 	p := st.Ports
 	s.Ports = &p
 	if !alive(st.PID) {
@@ -108,6 +109,15 @@ func classify(now time.Time, st *stateDoc, le *lastExit, alive func(int) bool) S
 	case st.State == stStarting:
 		return s.finish(lvStarting, exitStarting, "starting")
 	case st.Attention > 0 || st.Hero == "death":
+		switch {
+		case len(st.AttentionItems) > 0:
+			s.Reason = st.AttentionItems[0].Text
+			if len(st.AttentionItems) > 1 {
+				s.Reason += fmt.Sprintf(" (and %d more)", len(st.AttentionItems)-1)
+			}
+		case st.Hero == "death":
+			s.Reason = "the hero died; the bot is recovering it"
+		}
 		return s.finish(lvAttention, exitOK, "running, needs your attention")
 	case st.Update == "ready":
 		return s.finish(lvUpdateReady, exitOK, "running, an update is ready")
@@ -125,7 +135,11 @@ func (s Status) finish(level string, code int, summary string) Status {
 
 // load reads the files of one data folder. A missing folder or file is "never ran"; an unreadable state file counts as
 // stale (nil state with a reason is not enough to call it running).
-func loadStatus(dataDir string, now time.Time, alive func(int) bool, logDir string) Status {
+//
+// The single-instance lock decides whether a launcher exists at all (the kernel drops it with the process), the pid
+// check only then. A pid alone is not an identity: after a reboot the old pid belongs to some other program, and a
+// state.json pointing at it must not block a start (security review F4).
+func loadStatus(dataDir string, now time.Time, alive func(int) bool, held func(string) bool, logDir string) Status {
 	var stp *stateDoc
 	st, err := readState(filepath.Join(dataDir, "state.json"))
 	badState := err != nil && !missing(err)
@@ -140,6 +154,13 @@ func loadStatus(dataDir string, now time.Time, alive func(int) bool, logDir stri
 	if badState {
 		s = Status{Schema: 1, LastExit: lep}.finish(lvCrashed, exitCrashed, "crashed: state.json is unreadable ("+err.Error()+")")
 		s.Reason = "state.json is unreadable"
+	} else if stp != nil && !held(dataDir) {
+		reused := alive(stp.PID)
+		s = classify(now, stp, lep, func(int) bool { return false })
+		if reused {
+			s.Reason = fmt.Sprintf("no launcher holds the data lock (pid %d belongs to another program)", stp.PID)
+			s.Summary = "crashed: " + s.Reason
+		}
 	} else {
 		s = classify(now, stp, lep, alive)
 	}
@@ -167,6 +188,17 @@ func (s Status) Human() string {
 	if s.Dashboard != "" && s.Running {
 		fmt.Fprintf(&b, "dashboard: %s (run didle --open for the login link)\n", s.Dashboard)
 	}
+	if s.Level == lvAttention {
+		for _, it := range s.AttentionItems {
+			fmt.Fprintf(&b, "needs you: %s\n", it.Text)
+			if it.Hint != "" {
+				fmt.Fprintf(&b, "  hint: %s\n", it.Hint)
+			}
+		}
+		if len(s.AttentionItems) == 0 && s.Reason != "" {
+			fmt.Fprintf(&b, "needs you: %s\n", s.Reason)
+		}
+	}
 	if s.Level == lvCrashed && s.LastExit != nil && s.LastExit.Time != "" {
 		fmt.Fprintf(&b, "last exit: %s, code %d\n", s.LastExit.Time, s.LastExit.Code)
 	}
@@ -179,7 +211,7 @@ func (s Status) Human() string {
 // status is loadStatus plus the orphan scan: when no launcher runs but its programs do (a kill -9 leaves d2d and the
 // tap), the state is crashed, whatever the files say, and the pids are named.
 func (d deps) status(dataDir string) Status {
-	s := loadStatus(dataDir, d.clock(), d.alive(), filepath.Join(dataDir, "logs"))
+	s := loadStatus(dataDir, d.clock(), d.alive(), d.lockHeld(), filepath.Join(dataDir, "logs"))
 	if s.Running {
 		return s
 	}
@@ -203,6 +235,18 @@ func (d deps) clock() time.Time {
 		return d.Now()
 	}
 	return time.Now()
+}
+
+// lockHeld reports whether a launcher holds the data lock. A test that fakes the pid check without the lock means
+// "a launcher runs", so the lock is not asked then.
+func (d deps) lockHeld() func(string) bool {
+	switch {
+	case d.LockHeld != nil:
+		return d.LockHeld
+	case d.PidAlive != nil:
+		return func(string) bool { return true }
+	}
+	return lockHeld
 }
 
 func (d deps) alive() func(int) bool {
@@ -257,6 +301,11 @@ func cmdStop(ctx context.Context, d deps, dataDir string, grace time.Duration) i
 	deadline := d.clock().Add(grace + stopSlack)
 	for {
 		if !d.alive()(s.PID) {
+			// "stopped" means the programs are gone too, not only the launcher (F6).
+			if left := d.orphans().list(dataDir); len(left) > 0 {
+				fmt.Fprintf(d.Stderr, "didle: the launcher ended but its processes still run: %s; run didle stop again\n", orphanNote(left))
+				return exitFail
+			}
 			fmt.Fprintln(d.Stdout, "didle: stopped")
 			return exitOK
 		}

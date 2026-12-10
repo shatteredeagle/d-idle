@@ -128,7 +128,7 @@ func a5At(q string, s Stage) Pred { return func(w World) bool { return a5Stage(w
 func a5Is(q string, s Stage) Pred { return func(w World) bool { return a5Stage(w, q) == s } }
 
 // Siege on Harrogath: Shenk in the Bloody Foothills (no waypoint, V: the walk starts in town), then Larzuk adds sockets
-// to one item (the item pick is the adapter's, U). Shenk's area level is 24 (V); floor 25 (R).
+// to one item (the item is the player's pick, PickSocketsChoice). Shenk's area level is 24 (V); floor 25 (R).
 func siegeNodes() []Node {
 	q := QSiege
 	killed := a5At(q, StageCleared)
@@ -136,7 +136,7 @@ func siegeNodes() []Node {
 		{Step: withReady(StepTravelA2(id(q, "to"), "Go to the Bloody Foothills", BloodyFoothills, killed), gatePotions(floorShenk, "Shenk needs clvl 25", minPotions, q))},
 		req(Node{Step: StepKill(id(q, "kill"), BossShenk, BloodyFoothills, killed, 12*time.Minute)}, id(q, "to")),
 		{Step: home2(id(q, "home"), BloodyFoothills, a5Is(q, StageCleared))},
-		{Step: StepTalk(id(q, "reward"), "Larzuk adds sockets", NPCLarzuk, "sockets", not(a5Is(q, StageCleared)), nil)},
+		{Step: StepTalk(id(q, "reward"), "Larzuk adds sockets", NPCLarzuk, PickSocketsChoice, not(a5Is(q, StageCleared)), nil)},
 	}
 }
 
@@ -210,7 +210,7 @@ func prisonNodes() []Node {
 
 // Betrayal of Harrogath (optional): Anya's red portal in town leads to Nihlathak's Temple; the waypoint of the Halls of
 // Pain is activated on the way, then Vaught (Nihlathak, SU 60, class 526). Anya personalizes an item afterwards (the
-// item pick is the adapter's, U). The portal object name is U (docs/act5.md open question 1).
+// item is the player's pick, PickPersonalizeChoice). The portal object name is U (docs/act5.md open question 1).
 func betrayalNodes() []Node {
 	q := QBetrayal
 	killed := a5At(q, StageCleared)
@@ -223,7 +223,7 @@ func betrayalNodes() []Node {
 		{Step: StepTravelA2(id(q, "to"), "Go to the Halls of Vaught", HallsOfVaught, killed)},
 		req(Node{Step: StepKill(id(q, "kill"), BossNihlathak, HallsOfVaught, killed, 12*time.Minute)}, id(q, "to")),
 		{Step: home2(id(q, "home"), HallsOfVaught, a5Is(q, StageCleared))},
-		{Step: StepTalk(id(q, "reward"), "Anya personalizes an item", NPCAnya, "personalize", not(a5Is(q, StageCleared)), nil)},
+		{Step: StepTalk(id(q, "reward"), "Anya personalizes an item", NPCAnya, PickPersonalizeChoice, not(a5Is(q, StageCleared)), nil)},
 	}
 }
 
@@ -272,7 +272,7 @@ func merc5Nodes() []Node {
 			switch {
 			case !w.InTown:
 				return &Fault{Kind: KindPrereq, Why: "Qual-Kehk is in town", Insert: []Step{StepGoHome(id(q, "hire/home"))}}
-			case w.Gold < 20000:
+			case w.Gold < hireGold(w, 2, 20000):
 				return &Fault{Kind: KindResource, Why: "not enough gold to hire (U)"}
 			}
 			return nil

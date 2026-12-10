@@ -27,16 +27,25 @@ type Variant struct {
 	Preview     []PreviewRow `json:"preview,omitempty"`
 }
 
-// BuildCard is the small card: identity, the four ratings and the variants.
+// BuildCard is the small card: identity and the variants. Owner decision 2026-12-08: star ratings are no longer emitted
+// (Ratings stays as an always empty list so an old page that loops over it keeps working; DEPRECATED, removed with the old page).
 type BuildCard struct {
-	plandata.CardView
-	Variants []Variant `json:"variants"`
+	ID       string                `json:"id"`
+	Name     string                `json:"name"`
+	Class    string                `json:"class"`
+	Identity string                `json:"identity"`
+	Ratings  []plandata.RatingView `json:"ratings"` // DEPRECATED, always empty
+	Variants []Variant             `json:"variants"`
 }
 
-// BuildDetail is the detail view: all seven ratings, summary, pros and cons, and the variants with their previews.
+// BuildDetail is the detail view: summary, tables and the variants with their previews. Pros, cons, ratings and the
+// defense-by-difficulty note are no longer emitted (owner 2026-12-08); the two lists stay as empty arrays for the old page.
 type BuildDetail struct {
-	plandata.DetailView
-	Variants []Variant `json:"variants"`
+	BuildCard
+	Summary string   `json:"summary"`
+	Pros    []string `json:"pros"`   // DEPRECATED, always empty
+	Cons    []string `json:"cons"`   // DEPRECATED, always empty
+	Tables  []string `json:"tables"` // DEPRECATED: table ids, read Words
 }
 
 // variantsOf joins the catalogue's plain text with the tables the wiring can load. Default is the catalogue's pick for the
@@ -85,7 +94,7 @@ func (d *Desk) Cards(class string) ([]BuildCard, error) {
 	level := d.heroLevel()
 	out := []BuildCard{}
 	for _, b := range bs {
-		out = append(out, BuildCard{CardView: b.Card(), Variants: variantsOf(b, have, level, false)})
+		out = append(out, cardOf(b, variantsOf(b, have, level, false)))
 	}
 	return out, nil
 }
@@ -110,7 +119,8 @@ func (d *Desk) BuildDetail(id string) (BuildDetail, error) {
 	if !strings.EqualFold(b.Class, p.Class.String()) {
 		return BuildDetail{}, fmt.Errorf("build %q is for the %s, this hero is a %s", id, b.Class, p.Class.String())
 	}
-	return BuildDetail{DetailView: b.Detail(), Variants: variantsOf(b, d.buildsOf(p.Class.String()), int(p.Level), true)}, nil
+	dv := b.Detail()
+	return BuildDetail{BuildCard: cardOf(b, variantsOf(b, d.buildsOf(p.Class.String()), int(p.Level), true)), Summary: dv.Summary, Pros: []string{}, Cons: []string{}, Tables: dv.Tables}, nil
 }
 
 // heroLevel is the hero's level, 0 when not in a game.
@@ -122,4 +132,8 @@ func (d *Desk) heroLevel() int {
 		return int(p.Level)
 	}
 	return 0
+}
+
+func cardOf(b *plandata.Build, vs []Variant) BuildCard {
+	return BuildCard{ID: b.ID, Name: b.Name, Class: b.Class, Identity: b.Identity, Ratings: []plandata.RatingView{}, Variants: vs}
 }

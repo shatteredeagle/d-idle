@@ -178,10 +178,28 @@ export function when(iso, nowMs) {
 
 // toTipView gives the item tooltip (inventory-tip.js) the rows as an inventory view: each row gets a page-local number as its
 // id (the tooltip looks items up by a number), and the map says which vault id that is.
-export function toTipView(items) {
+export function toTipView(items, quotes) {
   const byN = new Map();
-  const backpack = items.map((it, i) => { byN.set(i + 1, it.id); return Object.assign({}, it, { id: i + 1, vid: it.id, sell: it.sellPrice || 0 }); }); // the row's own sell is the Sell errand's state; the tooltip's is the vendor price
+  const backpack = items.map((it, i) => {
+    byN.set(i + 1, it.id);
+    const q = quotes && quotes.get(it.id);
+    return Object.assign({}, it, { id: i + 1, vid: it.id, sell: it.sellPrice || 0, quote: typeof q === 'number' || q === 'checking' ? q : undefined }); // the row's own sell is the Sell errand's state; the tooltip's is the vendor price, quote the engine's exact one
+  });
   return { view: { backpack, stash: [], belt: [], cube: [], equipment: {} }, byN };
+}
+
+// needsQuote: an item whose base price is not the whole price (magic and better, superior armor's enhanced defence): the tooltip asks the
+// engine's quote for it. Plain and low-quality items are exact already.
+export function needsQuote(it) {
+  return !!it && (it.sellPrice || 0) > 0 && it.quality !== 'normal' && it.quality !== 'low';
+}
+
+// quoteGold reads the exact price of one record out of a /api/vault/sellquote answer: 0 when the engine did not quote it (the sale is
+// off, the record is skipped, the answer failed), so the tooltip keeps its base-price label.
+export function quoteGold(q, id) {
+  if (!q || q.error || q.why || !Array.isArray(q.lines)) return 0;
+  const l = q.lines.find((x) => x && x.id === id);
+  return l && l.gold > 0 ? l.gold : 0;
 }
 
 // artKey is the icon key of a row for /watch/art/<key>.png, the inventory page's rule (inventory.js artKey): item-<art>, plus
@@ -309,35 +327,61 @@ export function revealMethods(rev) {
 
 // identifyAllPlan is the always-visible "Identify all (N)" button and its confirm sheet. N is the server's count of unrevealed
 // records of the WHOLE vault (act.reveal.gold.unrevealed: no filter, search or selection applies). K is what the stash pays for.
-// show is false at N = 0, without gold, or while only other payments are offered; off says the press cannot go (a running order,
+// show is always true (the page hides it only for a read-only viewer); off says the press cannot go (a running order,
 // the server's reason, or a stash below one reveal).
-export function identifyAllPlan(rev, T) {
-  const g = rev && rev.gold, n = g ? g.unrevealed | 0 : 0, price = g ? g.scrollGold | 0 : 0, stash = g ? g.stash | 0 : 0;
+export const offWhy = (g, T) => (g && (g.why || T.identifyAllOffWhy[g.whyCode])) || T.identifyAllOff;
+export const shortWhy = (T, price, stash) => f2(T.goldShort, { price: grp(price), stash: grp(stash), gap: grp(price - stash) });
+
+// tab ({id, name}) scopes it to the open tab: N is that tab's count (gold.unrevealedTabs) and the order is {scope: 'tab', tab}.
+export function identifyAllPlan(rev, T, tab) {
+  const g = rev && rev.gold, n = g ? (tab ? ((g.unrevealedTabs && g.unrevealedTabs[tab.id]) | 0) : g.unrevealed | 0) : 0, price = g ? g.scrollGold | 0 : 0, stash = g ? g.stash | 0 : 0;
   const m = { show: false, n, k: 0, cost: 0, stash, after: stash, short: false, off: false, why: '', label: '', title: '', body: '', go: '' };
   const f = (str, o) => String(str || '').replace(/\{(\w+)\}/g, (x, key) => (o[key] !== undefined ? o[key] : ''));
   const via = revealMethods(rev);
-  if (!g || !g.on || n <= 0 || !via.has('gold') || via.has('free')) return m;
+  // Always drawn (owner 2026-12-05): a button that appears only when the knob, the stash and a count line up reads as lost. The
+  // reason it cannot go is its disabled line; the count N is the server's.
   m.show = true;
+  m.scope = tab ? { scope: 'tab', tab: tab.id } : { scope: 'all_unrevealed' };
+  m.label = tab ? f(T.identifyAllTab, { n, tab: tab.name }) : f(T.identifyAll, { n });
   m.k = price > 0 ? Math.min(n, Math.floor(stash / price)) : 0;
   m.cost = m.k * price; m.after = stash - m.cost; m.short = m.k < n;
-  m.label = f(T.identifyAll, { n });
-  const o = g.order;
-  if (o && (o.state === 'queued' || o.state === 'paid')) { m.off = true; m.why = T.identifyAllRunning; }
+  const o = g && g.order;
+  if (!g || !g.on) { m.off = true; m.why = offWhy(g, T); }
+  else if (via.has('free') || !via.has('gold')) { m.off = true; m.why = T.identifyAllBar; }
+  else if (o && (o.state === 'queued' || o.state === 'paid')) { m.off = true; m.why = T.identifyAllRunning; }
   else if (g.why) { m.off = true; m.why = g.why; }
-  else if (m.k < 1) { m.off = true; m.why = f(T.goldShort, { price: grp(price), stash: grp(stash) }); }
+  else if (n <= 0) { m.off = true; m.why = T.identifyAllNone; }
+  else if (m.k < 1) { m.off = true; m.why = shortWhy(T, price, stash); }
   const a = { n, k: m.k, cost: grp(m.cost), stash: grp(stash), after: grp(m.after) };
-  m.title = f(T.identifyAllTitle, a);
+  m.title = tab ? f(T.identifyAllTabTitle, { ...a, tab: tab.name }) : f(T.identifyAllTitle, a);
   m.body = m.short ? f(T.identifyAllShort, a) : f(T.identifyAllBody, a);
   m.go = f(T.identifyAllGo, { k: m.k });
   return m;
 }
 
+// tidyPlan words the preview of the Tidy order from the server's answer (POST /api/vault/tidy without confirm): what moves into which
+// tab, how many stay, and the records the plan leaves where they are with the reason. nameOf maps a tab id to its title.
+export function tidyPlan(r, T, nameOf) {
+  const f = (str, o) => String(str || '').replace(/\{(\w+)\}/g, (x, key) => (o[key] !== undefined ? o[key] : ''));
+  const n = r ? r.n | 0 : 0, same = r ? r.same | 0 : 0, left = (r && r.left) || [];
+  return {
+    n, none: n === 0, ver: r ? r.ver : 0, title: T.tidyTitle,
+    body: n ? f(T.tidyBody, { n, same }) : T.tidyNone,
+    lines: ((r && r.tabs) || []).map((t) => f(T.tidyTab, { n: t.n, tab: (nameOf && nameOf(t.tab)) || t.name || t.tab })),
+    leftNote: left.length ? f(T.tidyLeftNote, { n: left.length }) : '',
+    left: left.slice(0, 8).map((l) => (l.name ? f(T.tidyLeft, { name: l.name, why: l.why }) : l.why)),
+    go: f(T.tidyGo, { n }),
+  };
+}
+
 // sellAllPlan is the always-visible "Sell all (N)" button. N is the server's count of the records a whole-vault sale would take
 // now (act.sell.all.n: not pinned, not kept, in no active order; the filter, search and selection never matter). The button is
 // hidden at N = 0; off says the press cannot go (the bot's reason).
-export function sellAllPlan(sell, T) {
-  const a = sell && sell.all, n = a ? a.n | 0 : 0;
-  const m = { show: n > 0, n, off: false, why: '', label: String(T.sellAll || '').replace('{n}', String(n)), instant: !!(sell && sell.instant) };
+// tab ({id, name}) scopes it to the open tab: N is that tab's count (sell.all.tabs) and the order is {scope: 'tab', tab}.
+export function sellAllPlan(sell, T, tab) {
+  const a = sell && sell.all, n = a ? (tab ? ((a.tabs && a.tabs[tab.id]) | 0) : a.n | 0) : 0;
+  const label = tab ? String(T.sellAllTab || '').replace('{n}', String(n)).replace('{tab}', tab.name) : String(T.sellAll || '').replace('{n}', String(n));
+  const m = { show: n > 0, n, off: false, why: '', label, tab: !!tab, scope: tab ? { scope: 'tab', tab: tab.id } : { scope: 'all_sellable' }, instant: !!(sell && sell.instant) };
   if (sell && !sell.enabled) { m.off = true; m.why = sell.why || ''; }
   return m;
 }
@@ -421,14 +465,6 @@ export function equipPlan(sh) {
   else if (!sh.enabled) state = 'off';
   else if (!sh.wearable) state = sh.reveal ? 'reveal' : 'blocked';
   return { state, buttons, ring, order, why: sh.why || '', offWhy: sh.offWhy || '' };
-}
-
-// equipUpgradeWord is the sheet's one word on whether the candidate beats what is worn ('' when the page cannot tell).
-export function equipUpgradeWord(sv) {
-  if (!sv || !sv.worn) return 'empty';
-  if (sv.upgrade === true) return 'better';
-  if (sv.upgrade === false) return 'worse';
-  return '';
 }
 
 // equipOneTap says whether the Equip tap on an item may fire the order at once (no confirm sheet): the item is wearable,
@@ -610,4 +646,41 @@ export function reorder(ids, from, before) {
   const i = before ? out.indexOf(before) : -1;
   out.splice(i < 0 ? out.length : i, 0, from);
   return out;
+}
+
+// ---- the Your orders strip (card vaultorders) ----
+// Every order kind in one list. The server sends codes (act.orders: kind, state, wait, whyCode); the words are T.orders (vault.json).
+const TOWN_KINDS = ['keep', 'reveal', 'sell', 'equip', 'tidy']; // the orders that run in town, by the keeper, at a safe moment
+export function ordersAgo(sec, T) {
+  const s = Math.max(0, sec | 0);
+  if (s < 60) return T.ago.now;
+  if (s < 3600) return f2(T.ago.min, { n: Math.floor(s / 60) });
+  return f2(T.ago.hour, { n: Math.floor(s / 3600) });
+}
+function orderWhy(o, T) {
+  const key = o.kind + '.' + o.whyCode, e = T.fail[key] || T.fail[o.whyCode] || T.fail.other;
+  const cause = e.cause || o.why || '';
+  return (cause + ' ' + (e.fix || '')).trim();
+}
+// ordersModel: rows (every kind but the gold order, which its step chip draws), the parked/away banner and whether the clock
+// sentence shows. cap is GET /api/playcap (null: the cap is off or unreadable).
+export function ordersModel(act, cap, T) {
+  const O = T.orders, list = (act && act.orders) || [], hero = (act && act.hero) || '';
+  const parked = !!(cap && cap.enabled && cap.parked);
+  const waiting = list.filter((o) => o.state === 'queued' && TOWN_KINDS.includes(o.kind)).length;
+  const rows = list.map((o) => {
+    let wait = o.wait || '';
+    if (o.state === 'queued' && parked && TOWN_KINDS.includes(o.kind) && (wait === 'safe' || wait === 'town')) wait = 'parked';
+    const ended = o.state === 'done' || o.state === 'failed' || o.state === 'cancelled';
+    const ago = ordersAgo(o.ageSec, O);
+    return { id: o.id, key: o.id + ':' + o.state, kind: o.kind, state: o.state, ended, cancel: !!o.cancel && !ended, ids: o.ids || [],
+      title: f2(O.kind[o.kind] || o.kind, { n: o.items }),
+      stateText: O.state[o.state] || o.state,
+      reason: o.state === 'queued' ? (O.wait[wait] || O.wait.gate) : o.state === 'failed' ? orderWhy(o, O) : '',
+      age: f2(ended ? O.agoEnded : O.agoGiven, { ago }), wait };
+  });
+  let banner = null;
+  if (parked) banner = { id: 'parked', text: O.parked, then: waiting ? f2(waiting === 1 ? O.parkedOne : O.parkedMany, { n: waiting }) : O.parkedNone };
+  else if (hero) banner = { id: 'away', text: O.away[hero] || O.away.gate, then: waiting ? f2(waiting === 1 ? O.awayOne : O.awayMany, { n: waiting }) : O.awayNone };
+  return { rows, banner, clock: !!(cap && cap.enabled) && (rows.length > 0 || !!banner), count: list.length };
 }

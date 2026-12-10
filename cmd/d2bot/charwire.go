@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"io/fs"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -13,7 +12,9 @@ import (
 
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/charsel"
+	"d2lod-bot/internal/enginesave"
 	"d2lod-bot/internal/paths"
+	"d2lod-bot/internal/points"
 	"d2lod-bot/internal/watch"
 )
 
@@ -23,15 +24,21 @@ import (
 
 // exitSwitch is the exit code of a deliberate character switch: the supervisor restarts at once with the intent's
 // character and does not count it as a crash.
-const exitSwitch = 6
+//
+// Not 6: that is exitStartup (d2d died before it answered); a shared code made a switch count as a startup failure.
+const exitSwitch = 7
 
 // switchDelay lets the HTTP reply leave before the process exits (as hardResetDelay).
 const switchDelay = 750 * time.Millisecond
 
-// charactersDesk builds the d2d backend's desk. roots are the folders d2d may keep saves under; leave is the d2d's Save
+// charactersDesk builds the d2d backend's desk. saveDir is the folder of the hero saves (saveFolder over d2dSaveRoots); a nil
+// saveDir finds nothing. leave is the d2d's Save
 // and Exit WITHOUT re-entering (Cycler.LeaveGame would restart the old character). A nil leave switches off create and
 // switch (the list, delete and restore still work).
-func charactersDesk(ip paths.Instance, active func() string, roots []string, r *bot.Runner, leave func(context.Context) error) watch.CharactersDesk {
+func charactersDesk(ip paths.Instance, active func() string, saveDir func() string, r *bot.Runner, leave func(context.Context) error) watch.CharactersDesk {
+	if saveDir == nil {
+		saveDir = func() string { return "" }
+	}
 	m := &charsel.Manager{
 		Store:      &charsel.Store{ArchiveDir: filepath.Join(ip.Dir(), "characters-archive"), StateRoot: filepath.Join(ip.Dir(), "characters")},
 		Inst:       ip.Dir(),
@@ -39,10 +46,16 @@ func charactersDesk(ip paths.Instance, active func() string, roots []string, r *
 		Measured:   os.Getenv("D2BOT_RUN") != "",
 		Supervised: os.Getenv(superviseMarker) != "" && !underFleet(),
 		Leave:      leave,
+		Preflight:  func(from, to string) error { return charsel.CheckSwap(ip.Dir(), from, to) },
 		Exit:       os.Exit,
 		ExitCode:   exitSwitch,
 		ExitDelay:  switchDelay,
-		SaveDir:    saveFolder(roots, active),
+		SaveDir:    saveDir,
+		// a new hero chosen with a plan starts locked to it: the same state as POST /api/hero/build after the start
+		RecordPlan: func(hero, table string) error {
+			_, err := points.NewStore(questStoreDir(ip.State()), hero).LockBuild(table, 1, time.Now())
+			return err
+		},
 	}
 	if r != nil {
 		m.Begin = func() { r.BeginHardReset() } // the runner must not rejoin the old character while we leave
@@ -51,8 +64,9 @@ func charactersDesk(ip paths.Instance, active func() string, roots []string, r *
 }
 
 // saveFolder finds the folder that holds the .d2s files of the d2d under roots: the one with the active character's
-// file, else the one with the most. It looks at most five levels down and re-reads at most every 10 s. U: the exact
-// subfolder is d2d's (docs/charselect.md); the walk is the same one d2dSaveDir does for the saved exp.
+// file, else the one with the most. It looks at most five levels down (enginesave.Walk) and re-reads at most every
+// 10 s. roots come from d2dSaveRoots (every folder d2d keeps saves in, per system and layout); the saved exp reader
+// searches the same list.
 func saveFolder(roots []string, active func() string) func() string {
 	var (
 		mu   sync.Mutex
@@ -72,25 +86,13 @@ func saveFolder(roots []string, active func() string) func() string {
 		for _, root := range roots {
 			count := map[string]int{}
 			hasActive := map[string]bool{}
-			base := strings.Count(filepath.Clean(root), string(filepath.Separator))
-			_ = filepath.WalkDir(root, func(p string, d fs.DirEntry, err error) error {
-				if err != nil {
-					return nil
+			a := active()
+			enginesave.Walk(root, func(dd, file string) bool {
+				count[dd]++
+				if n := file[:len(file)-len(".d2s")]; a != "" && strings.EqualFold(n, a) {
+					hasActive[dd] = true
 				}
-				if d.IsDir() {
-					if strings.Count(p, string(filepath.Separator))-base > 5 {
-						return fs.SkipDir
-					}
-					return nil
-				}
-				if n, ok := strings.CutSuffix(d.Name(), ".d2s"); ok {
-					dd := filepath.Dir(p)
-					count[dd]++
-					if a := active(); a != "" && strings.EqualFold(n, a) {
-						hasActive[dd] = true
-					}
-				}
-				return nil
+				return true
 			})
 			for dd, n := range count {
 				if (hasActive[dd] && !bestActive) || (hasActive[dd] == bestActive && n > bestN) {
@@ -136,12 +138,9 @@ func (w *switcher) instDir() (string, bool) {
 	return ip.Dir(), err == nil
 }
 
+// roots are the save roots of the d2d the child runs (d2dSaveRoots): the same list as the Characters desk.
 func (w *switcher) roots(dir string) []string {
-	r := []string{filepath.Join(dir, "d2d")}
-	if x := os.Getenv("XDG_DATA_HOME"); x != "" {
-		r = append(r, x)
-	}
-	return r
+	return d2dSaveRootsHere(dir, dataRootOf(w.o))
 }
 
 func (w *switcher) saved(name string) bool {
@@ -171,20 +170,18 @@ func (w *switcher) apply() bool {
 	}
 	defer charsel.ClearIntent(dir)
 	_, noGoals := os.Stat(filepath.Join(dir, "characters", in.To, "goals.json"))
-	// the active-char file goes first and is put back when the swap fails, so a container restart never loads a hero
-	// whose state was not swapped in
-	prev := charsel.ReadActive(dir)
-	if err := charsel.WriteActive(dir, in.To); err != nil {
-		w.log.Error("supervise: cannot record the active character, staying on the old one", "to", in.To, "err", err)
+	// Transactional order: the per-character files move first, the active-char file is written LAST. A failure at any
+	// step puts the files back and leaves active-char on the old hero, so a half switch never names a hero whose state
+	// is not live (a container restart reads active-char, entrypoint.sh).
+	if err := charsel.SwapState(dir, in.From, in.To); err != nil {
+		w.log.Error("supervise: character switch failed, staying on the old character", "from", in.From, "to", in.To, "err", err)
 		return false
 	}
-	if err := charsel.SwapState(dir, in.From, in.To); err != nil {
-		if prev != "" {
-			_ = charsel.WriteActive(dir, prev)
-		} else {
-			_ = os.Remove(filepath.Join(dir, charsel.ActiveFile))
-		}
-		w.log.Error("supervise: character switch failed, staying on the old character", "from", in.From, "to", in.To, "err", err)
+	_ = charsel.WriteOwner(dir, in.To) // before active-char: a crash between the two is healed from the owner (charsel.Heal)
+	if err := charsel.WriteActive(dir, in.To); err != nil {
+		_ = charsel.SwapState(dir, in.To, in.From)
+		_ = charsel.WriteOwner(dir, in.From)
+		w.log.Error("supervise: cannot record the active character, staying on the old one", "to", in.To, "err", err)
 		return false
 	}
 	w.cur = setArg(setArg(w.cur, "--char", in.To), "--d2d-class", strconv.Itoa(in.ClassIndex))

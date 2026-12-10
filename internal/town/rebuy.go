@@ -220,6 +220,26 @@ func (t *Town) Rebuy(ctx context.Context, budget int) (RebuyReport, error) {
 	return out, t.h.CloseAll(ctx)
 }
 
+// PovertyRebuy is the rebuy of a character whose gear is gone: it tops the pack up from the stash to purse (the stash held
+// 21683 gold while the hero rebuilt on 190 and stayed weaponless, live seed 2601 2026-12-06) and then rebuys with the
+// whole purse. The old budget was the pack gold above Bot.GoldFloor, which no chore kept, so it was 0 for every hero
+// under that line. purse <= 0 only skips the withdrawal.
+func (t *Town) PovertyRebuy(ctx context.Context, purse int) (RebuyReport, error) {
+	s, err := t.current()
+	if err != nil {
+		return RebuyReport{}, err
+	}
+	if gap := purse - s.Player.Gold; gap > 0 && s.Player.StashGold > 0 && s.Player.InTown() {
+		if err := t.WithdrawGold(ctx, gap); err != nil {
+			t.e.Log.Warn("poverty rebuy: stash withdrawal failed", "want", gap, "err", err)
+		}
+		if s, err = t.current(); err != nil {
+			return RebuyReport{}, err
+		}
+	}
+	return t.Rebuy(ctx, s.Player.Gold)
+}
+
 // botOrWeapon is todo when the bot decides gear, else only its weapon-hand entry.
 func (t *Town) botOrWeapon(todo []gearSlot) []gearSlot {
 	if t.botGear() {

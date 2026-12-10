@@ -119,3 +119,23 @@ func TestManaBurnIgnoresOwnCasting(t *testing.T) {
 		mana = 70
 	}
 }
+
+// Card antidotestack: knob combat.antidoteNormal was retired 2026-12-07 (kept off): only Hell drinks on the poison state.
+func TestAntidoteNeededHellOnly(t *testing.T) {
+	h := HellCtx{Poisoned: true, Antidotes: 2, PoisonRes: 0}
+	for _, c := range []struct {
+		d    d2.Difficulty
+		ctx  HellCtx
+		want bool
+	}{
+		{d2.Normal, h, false},
+		{d2.Nightmare, h, false},
+		{d2.Hell, h, true},
+		{d2.Hell, HellCtx{Poisoned: true, Antidotes: 0}, false},
+		{d2.Hell, HellCtx{Poisoned: true, Antidotes: 2, PoisonRes: AntidoteResist}, false},
+	} {
+		if got := AntidoteNeeded(c.d, c.ctx); got != c.want {
+			t.Errorf("%v %+v: %v, want %v", c.d, c.ctx, got, c.want)
+		}
+	}
+}

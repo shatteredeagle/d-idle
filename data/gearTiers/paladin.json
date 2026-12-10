@@ -1,0 +1,235 @@
+{
+ "version": "didle.geartiers/1",
+ "class": "Paladin",
+ "source": "V: docs/research/fixed-loadouts-2026-12-02.md (read from the 1.14d tables there, not re-read in this card)",
+ "note": "Fixed Normal gear tiers. quality 0 is the code's normal quality. Only items whose code the research doc tags V; named finds, runewords and rings that no give verb can fix by base code are listed in gaps, not worn.",
+ "tiers": {
+  "T10": {
+   "clvl": 10,
+   "entry": {"clvl": 15, "clvl_margin": 1, "gold_max": 2400, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "scp",
+     "name": "Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "pa2",
+     "name": "Rondache"
+    },
+    {
+     "slot": "torso",
+     "code": "hla",
+     "name": "Hard Leather"
+    },
+    {
+     "slot": "head",
+     "code": "skp",
+     "name": "Skull Cap"
+    },
+    {
+     "slot": "gloves",
+     "code": "vgl",
+     "name": "Heavy Gloves"
+    },
+    {
+     "slot": "feet",
+     "code": "vbt",
+     "name": "Heavy Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl",
+     "name": "Light Belt"
+    }
+   ],
+   "gaps": ["merc kit: a basic weapon and body armour for the hired Rogue (one set per merc type and level, nothing amazing, owner direction 2026-12-04) is NOT set: the fork has no merc equip verb (docs/forkcheats.md lists hire, level, heal, kill, revive, hurt only); the merc fights with its hire gear"],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T18": {
+   "clvl": 18,
+   "entry": {"clvl": 18, "clvl_margin": 1, "gold_max": 2900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "gsc",
+     "name": "Grand Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "chn",
+     "name": "Chain Mail"
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Full Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl",
+     "name": "Bracers (M)"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl",
+     "name": "Belt (M)"
+    }
+   ],
+   "gaps": [],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T24": {
+   "clvl": 24,
+   "entry": {"clvl": 24, "clvl_margin": 1, "gold_max": 3900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "wsp",
+     "name": "War Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "chn",
+     "name": "Chain Mail"
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Full Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl",
+     "name": "Bracers (M)"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl",
+     "name": "Heavy Belt"
+    }
+   ],
+   "gaps": [
+    "Stealth runeword (Tal+Eth) in the chain mail: no verb makes a runeword (fork gap)",
+    "Manald Heal ring: ring unique not deterministic by base code, left out"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T30": {
+   "clvl": 30,
+   "entry": {"clvl": 30, "clvl_margin": 1, "gold_max": 4900, "merc": "on", "potions": 6, "source": "S: gate rows of internal/plandata/actgates.json (provisional until agent/arenagates re-derives them); purse about 160 gold per level from the earned Paladin's 3,231 gold at clvl 20 (docs/research/testing-methodology-review-2026-12-04.md finding 2), U until a played curve exists; merc on is the free Rogue of ADR 0006; potions are the gate's 6"},
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "wsp",
+     "name": "War Scepter"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit",
+     "name": "Steelclash",
+     "quality": 7
+    },
+    {
+     "slot": "torso",
+     "code": "chn",
+     "name": "Chain Mail"
+    },
+    {
+     "slot": "head",
+     "code": "fhl",
+     "name": "Full Helm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl",
+     "name": "Bracers (M)"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt",
+     "name": "Chain Boots"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl",
+     "name": "Heavy Belt"
+    }
+   ],
+   "gaps": [
+    "Stealth runeword in the chain mail (fork gap)",
+    "Duskdeep on the full helm: unique not shown deterministic by base code, white fhl worn instead",
+    "Manald Heal ring and Nokozan Relic amulet: left out (unique by base not deterministic)",
+    "Merc gear: no verb gives or equips merc gear (fork gap)"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  }
+ }
+}

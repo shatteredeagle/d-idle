@@ -1,0 +1,16 @@
+{
+ "name": "bot.savePointCapMin",
+ "built_by": "adaptsave (branch agent/adaptsave)",
+ "dark_since": "2026-12-03",
+ "why_off": "Adaptive spacing (design 2026-12-03): lengthens the save interval while little xp is at risk; changes crash-loss exposure, so it needs a measured arm first. Offline tests only.",
+ "enable_criteria": "Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0.",
+ "owner": "owner",
+ "review_by": "2026-12-06",
+ "status": "by_design",
+ "flip_plan": {
+  "instance": "questy",
+  "bundle": "savepoint-adaptive",
+  "window": "2h"
+ },
+ "note": "Brief asked review_by 2026-12-17; the dark-launch check allows at most 3 days after dark_since, so extend with a new date at the first review. Soak plan: docs/adaptive-save.md. Owner row (changes crash-loss exposure, a product choice), so it does not count against the coordinator cap. 2026-12-05: status by_design (owner-gated, no review date): owner decision pending (adaptive save design arm B)."
+}

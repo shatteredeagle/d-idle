@@ -252,7 +252,7 @@ func (t *exploreTally) reset(k exploreKey) {
 // ends or the level is walked out (nav.ErrExplored). A nil tally keeps the old behaviour: one walk, then not found.
 func exploreForObject(ctx context.Context, clk interface{ Now() time.Time }, tally *exploreTally, k exploreKey,
 	explore func(context.Context) error, look func() (*d2.Unit, error)) (*d2.Unit, error) {
-	ectx, cancel := gclock.WithTimeout(ctx, objectExploreBudget)
+	ectx, cancel := gclock.ClockTimeout(ctx, clk, objectExploreBudget) // game time (card gameclock)
 	defer cancel()
 	t0 := clk.Now()
 	xerr := explore(ectx)

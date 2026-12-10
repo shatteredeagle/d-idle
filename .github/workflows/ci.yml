@@ -18,7 +18,7 @@ on:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -56,6 +56,22 @@ jobs:
           go-version: "1.27.3"
       - name: Cross-build matrix (vet + build, CGO off; tools/ci/crossbuild.sh)
         run: tools/ci/crossbuild.sh
+
+  # The Windows launcher and updater are the shipped code of the Windows bundle; their unit tests run on Windows
+  # itself (card wintests). The native two-launcher update test (e2e_windows_test.go) needs built launchers and is run by hand.
+  test-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      # Some backlog card file names are longer than the Windows path limit: without this the checkout itself fails.
+      - name: Allow long paths
+        run: git config --system core.longpaths true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.3"
+      - name: Windows unit tests (didleupdate, didlebundle)
+        run: go test -count=1 -p 2 ./internal/didleupdate ./cmd/didlebundle
 
   test:
     runs-on: ubuntu-latest

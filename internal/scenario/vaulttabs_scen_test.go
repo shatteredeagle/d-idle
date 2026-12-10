@@ -19,11 +19,11 @@ import (
 	"d2lod-bot/internal/watch"
 )
 
-// The vault tabs scenarios (tools/provingground/scenarios/vaulttabs.json) are pending: they need a hidden lab slot. What
+// The vault tabs scenarios (tools/provingground/scenarios/vaulttabs.json) run on a hidden lab slot (a row stays pending until a run was GREEN). What
 // can be proven offline is proven here against the REAL code: every field path an assertion reads exists in the real
 // replies, and the api script of vault.tabs-move runs against the real handler and store and passes its own assertions.
 
-var tabsScenarioIDs = []string{"loot.copy-and-sell", "loot.filter-reveal", "loot.filter-reveal-andariel", "vault.tabs-place", "vault.tabs-move",
+var tabsScenarioIDs = []string{"loot.copy-and-sell", "loot.filter-reveal", "loot.filter-reveal-andariel", "vault.tabs-place", "vault.tabs-nowhere", "vault.tabs-move",
 	"vault.tabs-affinity", "vault.gemtab-cap", "vault.shop-buy", "vault.shop-reserve", "cube.gems-from-tab"}
 
 func loadTabsScenarios(t *testing.T) map[string]scenario.Scenario {
@@ -146,14 +146,17 @@ func version(t *testing.T, body []byte) uint64 {
 	return uint64(f)
 }
 
-// Every scenario loads, validates and is pending with a reason that says what is missing.
+// Every scenario loads and validates; one that is still pending says what is missing, one that ran has no pending leftovers.
 func TestVaultTabsScenariosShape(t *testing.T) {
 	for id, s := range loadTabsScenarios(t) {
 		if err := s.Validate(); err != nil {
 			t.Errorf("%s: %v", id, err)
 		}
-		if !s.Pending() || len(s.PendingReason) < 40 {
-			t.Errorf("%s: want pending with a reason (it needs a hidden lab slot), got %q", id, s.PendingReason)
+		if s.Pending() && len(s.PendingReason) < 40 {
+			t.Errorf("%s: pending needs a reason that says what is missing, got %q", id, s.PendingReason)
+		}
+		if !s.Pending() && s.PendingReason != "" {
+			t.Errorf("%s: not pending but carries the reason %q", id, s.PendingReason)
 		}
 		if len(s.Assert) == 0 {
 			t.Errorf("%s: no assertions", id)

@@ -23,6 +23,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -50,7 +51,7 @@ func main() {
 	half := flag.Bool("frame-half", false, "halve frame width and height before the JPEG encode (a quarter of the bytes and encode CPU; implies JPEG)")
 	backoff := flag.Float64("frame-backoff", 4, "the next frame waits at least this many times the last frame's cost (screenshot: the verb's wall time inside d2d; -feed: our read and encode); 0 off")
 	hideCursor := flag.Bool("hide-cursor", true, "ask the d2d fork (verb `cursor off`) to leave the game's pointer sprite out of the frames; a d2d without the verb is left as it is")
-	feedPath := flag.String("feed", "", "frame ring file for the d2d fork's framefeed verb (docs/viewer-fps.md), e.g. /dev/shm/d2dview/frames.ring (keep it on tmpfs); empty: screenshots only; a d2d without the verb falls back to screenshots")
+	feedPath := flag.String("feed", "", "frame ring file for the d2d fork's framefeed verb (docs/viewer-fps.md), e.g. /dev/shm/d2dview/frames.ring (keep it on tmpfs), or auto for the platform default (/dev/shm on Linux, the temp folder where there is no tmpfs, e.g. macOS); empty: screenshots only; a d2d without the verb falls back to screenshots")
 	palFeed := flag.Bool("palette-feed", env.PaletteFeedOn(), "also serve the lossless tile-delta picture feed (/stream.pfeed, docs/video-feed.md) from the -feed ring; on by default, env D2_PALETTE_FEED=0 turns it off; the page falls back to MJPEG on any trouble")
 	badgeFlag := flag.String("badge", envOr("D2DVIEW_BADGE", Backend), "header badge text of the stream page and the /api/pub backend field (env D2DVIEW_BADGE)")
 	var wo watchOpts
@@ -60,6 +61,7 @@ func main() {
 	flag.StringVar(&wo.class, "watch-class", "sorceress", "watch: simulated build, sorceress or paladin")
 	flag.Float64Var(&wo.speed, "watch-sim-speed", 1, "watch: simulated runner, virtual seconds per wall second")
 	flag.Parse()
+	startParentWatch()
 	badge = safeText(*badgeFlag, 40)
 	if badge == "" {
 		badge = Backend
@@ -100,6 +102,9 @@ func main() {
 		return
 	}
 	mux := NewMux(*upstream)
+	if *feedPath == feedAuto {
+		*feedPath = defaultFeedPath(runtime.GOOS, os.TempDir(), os.Getuid())
+	}
 	if *feedPath != "" {
 		if !filepath.IsAbs(*feedPath) || strings.Contains(*feedPath, "..") || strings.ContainsAny(*feedPath, " \t") {
 			log.Fatal("d2dview: -feed needs an absolute path without spaces or ..")

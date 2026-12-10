@@ -134,3 +134,14 @@ func TestPackSkips(t *testing.T) {
 		t.Fatalf("immune pack of 3 is skipped: %d", len(got))
 	}
 }
+
+// Unit ids are per unit type: a monster that carries the player's id is still a target (card arenarun: Andariel id 1
+// was dropped from the targets because the hero's id was 1 too, "combat: target not found").
+func TestHostilesKeepsMonsterWithThePlayersID(t *testing.T) {
+	s := baseSnap()
+	m := mon(s.Player.ID, clsFallen, 110, 100)
+	s.Monsters = []d2.Unit{m}
+	if hs := Hostiles(s, HostileCtx{Cat: testCatalog(), ClassLvl: 20}); len(hs) != 1 {
+		t.Fatalf("monster with the player's id dropped: %d targets", len(hs))
+	}
+}

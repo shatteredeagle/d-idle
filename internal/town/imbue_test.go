@@ -225,3 +225,118 @@ func TestImbueStopsWhenTheDialogHasNoImbueLine(t *testing.T) {
 		t.Fatalf("err %v", err)
 	}
 }
+
+// d2d keeps the served item on the cursor (V d2d source). Before the fix the proof looked at the pack cell only: "the item
+// did not change after the pick: Chain Boots" three times in the first earned run. Two builds: a Sorceress (default rig)
+// and a Paladin, because the pick reads each class's worn gear.
+func TestImbueProofAcceptsTheItemInHand(t *testing.T) {
+	geartest.Need(t)
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		r := charsiRig(t)
+		r.W.Player.Class = class
+		r.W.ServiceInHand = true
+		u := packItem(r, "lbt", d2.QualityNormal, 0, 0)
+		rep, err := r.T.Imbue(context.Background(), town.ImbueWant{})
+		if err != nil {
+			t.Fatalf("class %v: %v %+v", class, err, rep)
+		}
+		if r.W.Cursor != nil {
+			t.Fatalf("class %v: the imbued item is still held", class)
+		}
+		got := packBy(r, u.ID)
+		if got == nil || got.Item.Where != d2.ContInventory || got.Item.Quality != d2.QualityRare {
+			t.Fatalf("class %v: %+v", class, got)
+		}
+	}
+}
+
+// pickedCode runs Imbue for a class with the given worn weapon and pack items, and returns the base of the imbued one.
+func imbuePicks(t *testing.T, class d2.Class, wornWeapon string, pack ...string) string {
+	t.Helper()
+	r := charsiRig(t)
+	r.W.Player.Class = class
+	if wornWeapon != "" {
+		r.W.Add(wornWeapon, d2.ContEquipment, 0, 0).Item.Body = d2.BodyRHand
+	}
+	ids := map[uint32]string{}
+	for i, code := range pack {
+		ids[packItem(r, code, d2.QualityNormal, i*2, 0).ID] = code
+	}
+	rep, err := r.T.Imbue(context.Background(), town.ImbueWant{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("%s: %s", rep.Name, rep.Why)
+	for id, code := range ids {
+		if packBy(r, id).Item.Quality == d2.QualityRare {
+			return code
+		}
+	}
+	t.Fatal("nothing imbued")
+	return ""
+}
+
+// The weakest worn slot used to win (Chain Boots in the first earned Smith run): the slot weights of
+// plandata imbue-slots.json now put the weapon (attack classes) and body armor first.
+func TestImbueFavoursWeaponOrBodyArmorNotBoots(t *testing.T) {
+	geartest.Need(t)
+	if got := imbuePicks(t, d2.Paladin, "dgr", "lbt", "ssd"); got != "ssd" {
+		t.Errorf("paladin imbued %s, want the sword", got)
+	}
+	if got := imbuePicks(t, d2.Sorceress, "", "lbt", "wnd"); got != "wnd" {
+		t.Errorf("sorceress imbued %s, want the wand", got)
+	}
+}
+
+func TestImbueSlotWeightsTable(t *testing.T) {
+	for _, class := range []string{"sorceress", "paladin"} {
+		w, err := plandata.ImbueSlotWeights(class)
+		if err != nil || w["boots"] >= w["torso"] || w["boots"] >= w["weapon"] {
+			t.Errorf("%s: %v %v", class, w, err)
+		}
+	}
+	if w, err := plandata.ImbueSlotWeights("monk"); err != nil || w != nil {
+		t.Errorf("a class without a row weighs every slot 1: %v %v", w, err)
+	}
+}
+
+// The game swallowed the first item click (the Paladin run of seed 2605: "did not change after the pick: Scepter" with
+// no second look). The pick is repeated from a fresh read of the pack, for the imbue and, as the second item-service
+// quest, for Larzuk's sockets; two builds for the imbue.
+func TestServicePickIsRetriedWhenTheGameIgnoresIt(t *testing.T) {
+	geartest.Need(t)
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		r := charsiRig(t)
+		r.W.Player.Class = class
+		r.W.ServiceIgnore = 1
+		u := packItem(r, "lbt", d2.QualityNormal, 0, 0)
+		if _, err := r.T.Imbue(context.Background(), town.ImbueWant{}); err != nil {
+			t.Fatalf("class %v: %v", class, err)
+		}
+		if got := packBy(r, u.ID); got == nil || got.Item.Quality != d2.QualityRare || r.W.Cursor != nil {
+			t.Fatalf("class %v: %+v", class, got)
+		}
+	}
+	r := charsiRig(t)
+	r.W.ServiceIgnore = 5
+	packItem(r, "lbt", d2.QualityNormal, 0, 0)
+	if _, err := r.T.Imbue(context.Background(), town.ImbueWant{}); !errors.Is(err, town.ErrNotApplied) {
+		t.Fatalf("a pick that never lands must still fail: %v", err)
+	}
+	if r.W.Cursor != nil {
+		t.Fatal("the item stays held after the failure")
+	}
+}
+
+func TestSocketPickIsRetriedWhenTheGameIgnoresIt(t *testing.T) {
+	geartest.Need(t)
+	r := larzukRig(t)
+	r.W.ServiceIgnore = 1
+	u := packItem(r, "ssd", d2.QualityNormal, 0, 0)
+	if _, err := r.T.Socket(context.Background(), town.SocketWant{}); err != nil {
+		t.Fatal(err)
+	}
+	if got := packBy(r, u.ID); got == nil || !got.Item.Socketed() {
+		t.Fatalf("%+v", got)
+	}
+}

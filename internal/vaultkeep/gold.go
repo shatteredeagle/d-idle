@@ -59,6 +59,7 @@ type GoldOrder struct {
 	StashAfter int      `json:"stashAfter,omitempty"` // the stash gold the fork answered after the payment
 	Note       string   `json:"note,omitempty"`       // why the order ended early, in plain words
 	Ended      int64    `json:"ended,omitempty"`      // unix time the order ended; the page forgets it after goldShown
+	Started    int64    `json:"started,omitempty"`    // unix time the order was given (its age on the page); 0 on an order saved by an older build
 }
 
 // goldShown is how long the page keeps showing a finished order.
@@ -84,10 +85,10 @@ type GoldView struct {
 
 // Reasons of the gold order.
 const (
-	ReasonGoldOff      = "reveal paid in gold is off (loot.vaultRevealGold is 0)"
-	ReasonGoldNoPayer  = "this bot cannot pay a reveal in gold"
-	ReasonGoldMeasured = "a reveal paid in gold is never done in a measured run"
-	ReasonGoldNoFlag   = "this d2d build cannot take the gold (start it with --vault-pay)"
+	ReasonGoldOff      = "identifying for gold is switched off: turn on reveals paid in gold in the settings, or use a scroll"
+	ReasonGoldNoPayer  = "this setup cannot take gold from the stash to identify: run the d.idle app, or identify with a scroll"
+	ReasonGoldMeasured = "identifying for gold is not done in a measured run: use a normal run"
+	ReasonGoldNoFlag   = "this game build cannot take the gold: restart the game with the latest launcher"
 )
 
 func (k *Keeper) goldOn() bool { return k.Payer != nil && k.GoldOn != nil && k.GoldOn() }
@@ -165,7 +166,7 @@ func sameSet(a, b []string) bool {
 }
 
 func goldShort(price, stash int) string {
-	return fmt.Sprintf("short of gold: one reveal costs %s gold, the stash holds %s", bulkid.Thousands(price), bulkid.Thousands(stash))
+	return fmt.Sprintf("short of gold: one reveal costs %s gold and the stash holds %s: earn %s more, or select fewer items", bulkid.Thousands(price), bulkid.Thousands(stash), bulkid.Thousands(max(price-stash, 0)))
 }
 
 // EnqueueRevealGold gives the gold order for ids and settles it before it returns: the stash pays for as many of the items
@@ -173,17 +174,22 @@ func goldShort(price, stash int) string {
 // order may cost (0: no cap). A cost at or over the confirm threshold needs confirm. Refusals have a code: off, noshop,
 // measured, state, missing, nosealed, active, gold (the stash is short or the cap too low), confirm, payoff, pay.
 func (k *Keeper) EnqueueRevealGold(ctx context.Context, ids []string, maxGold int, confirm bool) (res []Result, view *GoldView) {
-	return k.enqueueGold(ctx, ids, maxGold, confirm, false)
+	return k.enqueueGold(ctx, ids, maxGold, confirm, false, "")
 }
 
 // EnqueueRevealGoldAll is the order of scope all_unrevealed ("Identify all"): the keeper itself lists every unrevealed
 // record of the whole vault at the moment of the call (best value first), so the page never has to hold or send them. The
 // same refusals, cap, confirm and partial reveal as EnqueueRevealGold; one more code, "state", says nothing is left.
 func (k *Keeper) EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool) ([]Result, *GoldView) {
-	return k.enqueueGold(ctx, nil, maxGold, confirm, true)
+	return k.enqueueGold(ctx, nil, maxGold, confirm, true, "")
 }
 
-func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, confirm, all bool) (res []Result, view *GoldView) {
+// EnqueueRevealGoldTab is the same order for the records of ONE tab (scope tab): the per-tab "Identify all in Gems".
+func (k *Keeper) EnqueueRevealGoldTab(ctx context.Context, maxGold int, confirm bool, tab string) ([]Result, *GoldView) {
+	return k.enqueueGold(ctx, nil, maxGold, confirm, true, tab)
+}
+
+func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, confirm, all bool, tab string) (res []Result, view *GoldView) {
 	fail := func(code, why string) ([]Result, *GoldView) {
 		out := make([]Result, len(ids))
 		for i, id := range ids {
@@ -227,7 +233,7 @@ func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, con
 	}
 	if all {
 		no := false
-		recs, _ := st.Query(vault.Filter{Identified: &no})
+		recs, _ := st.Query(vault.Filter{Identified: &no, Tab: tab})
 		ids = bulkid.UnrevealedIDs(recs, true) // recomputed here, under the lock, from the records as they are now
 		if len(ids) == 0 {
 			return []Result{{Code: "state", Why: "nothing is left to identify"}}, nil
@@ -301,7 +307,7 @@ func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, con
 		}
 		return res, nil
 	}
-	o := GoldOrder{ID: fmt.Sprintf("g-%d", k.now().UnixNano()), IDs: slices.Clone(ok[:n]), Want: len(ok), Price: price, State: OrderQueued}
+	o := GoldOrder{ID: fmt.Sprintf("g-%d", k.now().UnixNano()), IDs: slices.Clone(ok[:n]), Want: len(ok), Price: price, State: OrderQueued, Started: k.now().Unix()}
 	k.saveOrNote(o)
 	k.settleGold(ctx, o)
 	final := k.order()
@@ -517,12 +523,21 @@ type GoldFacts struct {
 	On                    bool
 	Price, Stash, Confirm int
 	Why                   string // why the bar offers no gold although it is on ("" when it can)
+	WhyCode               string // why gold is off: "lab" (measured run), "payer" (nothing can take the gold), "knob" (switched off), "flag" (old game build); "" when on
 	Decode                bool   // the fork answers `item decode`: records that hold no affixes are decoded from their own bytes at the order
 }
 
 // GoldFacts reads them; an unreadable stash counts as empty.
 func (k *Keeper) GoldFacts(ctx context.Context) GoldFacts {
 	f := GoldFacts{On: k.goldOn() && !k.measured(), Confirm: k.goldConfirm()}
+	switch {
+	case k.measured():
+		f.WhyCode = "lab"
+	case k.Payer == nil:
+		f.WhyCode = "payer"
+	case k.GoldOn == nil || !k.GoldOn():
+		f.WhyCode = "knob"
+	}
 	if k.Payer == nil {
 		return f
 	}
@@ -532,6 +547,9 @@ func (k *Keeper) GoldFacts(ctx context.Context) GoldFacts {
 			f.Decode = caps.Decode
 			if !caps.PayGold {
 				f.Why = ReasonGoldNoFlag
+				if f.WhyCode == "" {
+					f.WhyCode = "flag"
+				}
 			}
 		}
 	}

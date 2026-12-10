@@ -40,6 +40,7 @@ type DB struct {
 	Suffixes        []*Affix
 	States          []*State
 	Missiles        []*Missile
+	MonTypeNames    []string     // montype.txt StrPlur keys by row (property lines "versus <type>")
 	Warps           []*LevelWarp // lvlwarp.txt
 
 	strs map[string]string
@@ -108,6 +109,7 @@ func buildDB(s *sources) (*DB, error) {
 		return nil, err
 	}
 	db.Skills = loadSkills(t, s.table("skilldesc"))
+	linkMonsterShooters(db.Monsters, db.Skills)
 	if t, err = need("charstats"); err != nil {
 		return nil, err
 	}
@@ -180,6 +182,9 @@ func buildDB(s *sources) (*DB, error) {
 	}
 	if t = s.table("missiles"); t != nil {
 		db.Missiles = loadMissiles(t)
+	}
+	if t = s.table("montype"); t != nil {
+		db.MonTypeNames = loadMonTypeNames(t)
 	}
 	if t = s.table("lvlwarp"); t != nil {
 		db.Warps = loadWarps(t)

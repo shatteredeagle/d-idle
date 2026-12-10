@@ -3,7 +3,7 @@
 // writes SOURCE.txt and VERSION; it builds nothing and contains no engine source or patch.
 //
 //	didlepack --out DIR --version V --didle F --d2bot F --d2dview F --d2d F [--lib F]... --licenses DIR \
-//	    --d2d-repo URL --d2d-commit HASH [--d2d-tag T] --bot-repo URL --bot-commit HASH [--bot-tag T] [--os linux|windows] [--tar FILE.tar.gz] [--zip FILE.zip]
+//	    --d2d-repo URL --d2d-commit HASH [--d2d-tag T] --bot-repo URL --bot-commit HASH [--bot-tag T] [--os linux|windows|darwin] [--tar FILE.tar.gz] [--zip FILE.zip]
 package main
 
 import (
@@ -39,7 +39,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	var libs listFlag
 	tar := fl.String("tar", "", "also write a deterministic .tar.gz of the folder here")
 	zipOut := fl.String("zip", "", "also write a deterministic .zip of the folder here (the Windows download)")
-	fl.StringVar(&in.OS, "os", "", "target system: linux (default) or windows (.exe names, DLLs next to d2d.exe)")
+	fl.StringVar(&in.OS, "os", "", "target system: linux (default), windows (.exe names, DLLs next to d2d.exe) or darwin (linux layout; dylibs go to d2d/lib)")
 	fl.StringVar(&in.Out, "out", "", "folder to create (must not exist)")
 	fl.StringVar(&in.Version, "version", "", "bundle version, e.g. 0.1.0 (default: git describe of the current folder, else dev). Build didle with the same value: -ldflags \"-X main.bundleVersion=V\" so didle --version agrees with SOURCE.txt and VERSION")
 	fl.StringVar(&in.Didle, "didle", "", "the launcher binary")
@@ -48,6 +48,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	fl.StringVar(&in.D2D, "d2d", "", "the fork's d2d binary")
 	fl.Var(&libs, "lib", "a shared library d2d links (repeatable); goes to d2d/lib/")
 	fl.StringVar(&in.Licenses, "licenses", "", "folder with the licence texts (must hold GPL-3.0.txt)")
+	fl.StringVar(&in.Overlay, "overlay", "", "folder with excel/*.txt, the d.idle table fragments (data/overlay/didle-v1); goes to d2d/overlay/")
 	fl.StringVar(&in.D2DRepo, "d2d-repo", "", "public URL of the d2d source")
 	fl.StringVar(&in.D2DCommit, "d2d-commit", "", "full commit hash the d2d binary was built from")
 	fl.StringVar(&in.D2DTag, "d2d-tag", "", "tag of that commit (optional)")

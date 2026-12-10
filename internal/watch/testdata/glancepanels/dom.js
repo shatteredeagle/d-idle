@@ -60,15 +60,18 @@ function render(id, data, store) {
 const need = (id, sev, text, sub, actions) => ({ id, kind: 'k', sev, text, sub, actions: actions || [] });
 const verb = (label, post, body) => ({ label, post, body });
 const gear = need('gear', 'danger', 'Weapon broken', 'repair is about 180 gold', [verb('Repair now', '/api/repair', { why: 'gear' })]);
-const raven = need('raven', 'warn', 'Go for Blood Raven at level 9?', '', [verb('Go now', '/api/orders', { verb: 'go', zone: 'Cold Plains' }), verb('Not yet', '/api/journey/hold')]);
+const raven = Object.assign(need('raven', 'warn', 'Go for Blood Raven at level 9?', '', [verb('Go now', '/api/orders', { verb: 'go', zone: 'Cold Plains' }), verb('Not yet', '/api/journey/hold')]), { kind: 'proposal' });
 const belt = need('belt', 'info', 'Belt is empty', 'buy potions in town', [verb('Buy', '/api/buy')]);
 const merc = need('merc', 'warn', 'Mercenary is dead', '', [verb('Revive', '/api/merc/revive')]);
+const parked = need('playcap:parked', 'warn', 'Parked: waiting for you', 'tap Start on a quest, or any order, to send the hero on', [verb('Resume', '/api/playcap/resume', {})]);
+const soon = need('playcap:soon', 'info', 'The hero checks in at the cap in 8 min', 'any tap on the dashboard restarts the clock');
 const stash = need('stash', 'info', 'Stash is full', '', []);
 const glance = (o) => Object.assign({ schema: 'watch.glance/1', needs: [], health: {}, progress: {} }, o);
 
 // ---- needs-you
 const NY = {
   empty: [], 'one-red': [gear], 'red-amber': [raven, gear], 'five-rows': [gear, raven, belt, merc, stash],
+  parked: [parked], 'check-in-soon': [soon],
 };
 for (const [st, needs] of Object.entries(NY)) {
   const r = render('needs-you', glance({ needs }));
@@ -78,24 +81,21 @@ for (const [st, needs] of Object.entries(NY)) {
   const r = render('needs-you', glance({ needs: NY['five-rows'] }));
   const rows = r.root.children[0].children[1].children;
   assert.strictEqual(rows.length, 3, 'three rows');
-  assert.deepStrictEqual(rows.map((x) => x.dataset.id), ['gear', 'raven', 'merc'], 'worst first, then the order of the reply');
+  assert.deepStrictEqual(rows.map((x) => x.dataset.id), ['gear', 'merc', 'belt'], 'worst first, then the order of the reply; the proposal is not shown (ADR 0034)');
   const more = r.root.children[0].children[0].children[1]; // the header's button: "+2 more" in place of the "..."
-  assert.strictEqual(more.textContent, '+2 more');
+  assert.strictEqual(more.textContent, '+1 more');
   more.fire('click');
   assert.ok(r.root.children[0].children[2].popOpen, 'the header button opens the popover');
-  assert.strictEqual(r.root.children[0].children[2].children[0].children.length, 5, 'the popover lists all five');
+  assert.strictEqual(r.root.children[0].children[2].children[0].children.length, 4, 'the popover lists the four statements');
   assert.strictEqual(render('needs-you', glance({ needs: [gear] })).root.children[0].children[0].children[1].textContent, '...', 'the dots when nothing overflows');
 }
-{ // a button posts exactly the post and body the reply names, and nothing else
-  const r = render('needs-you', glance({ needs: [raven] }));
-  const acts = r.root.children[0].children[1].children[0].children[2].children;
-  assert.deepStrictEqual(acts.map((b) => b.textContent), ['Go now', 'Not yet']);
-  acts[0].fire('click');
-  acts[1].fire('click');
-  assert.deepStrictEqual(r.posts, [['/api/orders', { verb: 'go', zone: 'Cold Plains' }], ['/api/journey/hold', undefined]]);
-  const three = need('x', 'info', 'x', '', [verb('a', '/api/a'), verb('b', '/api/b'), verb('c', '/api/c')]);
-  const r2 = render('needs-you', glance({ needs: [three] }));
-  assert.strictEqual(r2.root.children[0].children[1].children[0].children[2].children.length, 2, 'at most two buttons per row');
+{ // no buttons and no questions (card uilive2, ADR 0034): a proposal is not shown, a statement has no actions
+  const only = render('needs-you', glance({ needs: [raven] }));
+  assert.strictEqual(only.c.hidden, true, 'a question alone hides the panel');
+  const r = render('needs-you', glance({ needs: [gear] }));
+  const row = r.root.children[0].children[1].children[0];
+  assert.deepStrictEqual(row.children.map((x) => x.className), ['n-shape', 'n-t'], 'a row is a shape and a text, no buttons');
+  assert.deepStrictEqual(r.posts, []);
 }
 { // the panel hides when the needs go away and when the reply fails; an identical reply is not redrawn
   const r = render('needs-you', glance({ needs: [gear] }));

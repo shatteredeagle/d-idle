@@ -9,8 +9,11 @@ the new file, then runs check.py. Stdlib only; run from the repo root.
       --component bot --kind bug \
       [--owns more] [--exclusive instance:i2] [--contracts docs/contracts/x.md] \
       [-l T0|tester|d2d-skills|..] [-s Proposed] [--priority medium] [--assignee credit-runner] \
-      [--size M] (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
+      (--milestone m-N|"title" | --no-milestone "reason") [--after <card>|TASK-5] [--verify live] [--lane next] [--due 2026-12-01] [--epic epic-act1] [--ac "step"]... [-d "why, then Done when"]
       [--branch agent/x]
+
+The id is the next free number across this checkout, origin/main and every other worktree, reserved under the git common dir
+(tools/backlog/taskids.py); a reserved id of an abandoned branch is skipped, never reused, so gaps are fine.
 
 `branch:` is written from the current git branch when it is agent/*, or from --branch. A harness worktree branch
 (worktree-agent-...) is not the branch that merges, so nothing is written and a note asks for --branch. Several cards
@@ -22,8 +25,8 @@ milestone_map.BRANCH_PREFIX, else the call stops with the list. --no-milestone R
 
 The closed label scheme (component, kind, d2d area, track, tier, modifier) is in
 docs/backlog-howto.md and enforced by check.py. --component and --kind are required;
---priority defaults to medium, --assignee to credit-runner, --size to M. The
-description always starts with the `Size:` line.
+--priority defaults to medium, --assignee to credit-runner. The
+description no longer carries a `Size:` line (owner decision 2026-12-03).
 """
 import argparse
 import re
@@ -34,6 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check as scheme  # noqa: E402
 import milestone_map  # noqa: E402
+import taskids  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -49,6 +53,14 @@ def yaml_value(v):
     v = str(v)
     plain = v == v.strip() and v and "\n" not in v and " #" not in v and scheme.scalar_error(v) is None and v[0] not in "\"'[{"
     return v if plain else dq(v)
+
+
+# `backlog task create` runs `git log -- backlog` for every local and remote branch (config.yml check_active_branches and
+# remote_operations) to find the next free id: with hundreds of branches that takes minutes, which looked like a hang.
+CREATE_TIMEOUT = 240
+CREATE_HANG = (f"new_task.py: `backlog task create` did not finish in {CREATE_TIMEOUT} s. Cause: the CLI scans every branch for task ids "
+               "(backlog/config.yml check_active_branches, remote_operations). Prune old branches (git branch -D merged agent/*), or hand-write "
+               "the card from backlog/tasks/task-1623*.md with a free id.\n")
 
 
 BRANCH = re.compile(r"agent/[A-Za-z0-9._-]+")
@@ -103,7 +115,7 @@ def resolve_after(tasks_dir, refs):
 
 
 def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None, ship=None, evidence=None, knob=None, branch=None,
-                no_milestone=None, verify=None, wireframe=None):
+                no_milestone=None, verify=None, wireframe=None, controls=False):
     out = [f"card: {dq(card)}"]
     if no_milestone:
         out.append(f"no_milestone: {dq(no_milestone)}")
@@ -112,6 +124,9 @@ def render_keys(card, owns, exclusive, contracts, lane=None, due=None, epic=None
     for k, v in (("lane", lane), ("due", due), ("epic", epic), ("ship", ship), ("evidence", evidence), ("verify", verify), ("wireframe", wireframe)):
         if v:
             out.append(f"{k}: {yaml_value(v)}")
+    out.append("verified: U")  # live|offline|U; set when the card closes (check.py needs it with result: and evidence: in Verify/Done)
+    if controls:
+        out.append("controls: TODO")  # skeleton: fill the 10 lines of docs/process/variable-control.md before the card closes
     for key, vals in (("owns", owns), ("exclusive", exclusive), ("contracts", contracts)):
         out.append(f"{key}: []" if not vals else f"{key}:\n" + "\n".join(f"  - {dq(v)}" for v in vals))
     if knob:
@@ -146,6 +161,21 @@ def created_path(output):
     return Path(m.group(1).strip())
 
 
+def renumber(path, n):
+    """Give the card the allocated id n (id line and file name); -> the new path."""
+    m = taskids.NAME.match(path.name)
+    text = path.read_text()
+    if not m or int(m.group(1)) == n:
+        return path
+    text = re.sub(r"^id: TASK-\d+", f"id: TASK-{n}", text, count=1, flags=re.M)
+    new = path.with_name(f"task-{n} - {m.group(2)}.md")
+    if new.exists():
+        raise ValueError(f"{new} exists")
+    path.write_text(text)
+    path.rename(new)
+    return new
+
+
 def resolve_milestone(want, branch, ms_dir):
     """-> (milestone id, "") or (None, error). want: an id or a title (any case); None: the branch map's default."""
     names = milestone_map.load_milestones(ms_dir)
@@ -162,7 +192,7 @@ def resolve_milestone(want, branch, ms_dir):
                   + ", ".join(f"{i} {t}" for i, t in names.items()))
 
 
-def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.parents[1] / "backlog" / "tasks", milestones_dir=None):
+def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.parents[1] / "backlog" / "tasks", milestones_dir=None, alloc=taskids.allocate):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("title")
     ap.add_argument("--card", required=True)
@@ -175,7 +205,7 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     ap.add_argument("-s", "--status", default="Proposed")
     ap.add_argument("--priority", default="medium", choices=sorted(scheme.PRIORITIES))
     ap.add_argument("--assignee", default="credit-runner", choices=sorted(scheme.ASSIGNEES))
-    ap.add_argument("--size", default="M", choices=["S", "M", "L"])
+    ap.add_argument("--size", default="M", choices=["S", "M", "L"], help=argparse.SUPPRESS)  # accepted and ignored: no Size line since 2026-12-03
     ms = ap.add_mutually_exclusive_group()
     ms.add_argument("--milestone", help="id (m-5) or title; default from the branch name (milestone_map.BRANCH_PREFIX)")
     ms.add_argument("--no-milestone", metavar="REASON", help="no milestone fits: say why (written as no_milestone:)")
@@ -222,6 +252,8 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     shared = siblings(tasks_dir, branch) if branch else []
     if shared:
         sys.stderr.write(f"note: {branch} already carries {', '.join(shared)}; this card joins that branch group (all are set Done at merge)\n")
+    # The CLI numbers from its own checkout; take a reserved id that is free in every worktree and origin/main instead.
+    new_id = alloc(Path(tasks_dir).resolve().parents[1])
     cmd = ["backlog", "task", "create", a.title, "-s", a.status, "--plain", "-a", a.assignee]
     for x in [a.component, a.kind] + a.label:
         cmd += ["-l", x]
@@ -232,14 +264,21 @@ def main(argv, run=subprocess.run, git_branch=current_branch, tasks_dir=HERE.par
     for x in a.ac:
         cmd += ["--ac", x]
     cmd += ["--priority", a.priority]
-    cmd += ["-d", f"Size: {a.size}\n\n" + (a.description or "Why: TODO. Done when: TODO.")]
-    r = run(cmd, capture_output=True, text=True)
+    cmd += ["-d", a.description or "Why: TODO. Done when: TODO."]
+    try:
+        r = run(cmd, capture_output=True, text=True, timeout=CREATE_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        sys.stderr.write(CREATE_HANG)
+        return 1
     if r.returncode != 0:
         sys.stderr.write(r.stdout + r.stderr)
         return 1
     path = created_path(r.stdout)
+    if new_id:
+        path = renumber(path, new_id)
     path.write_text(unfold_title(insert_keys(path.read_text(), render_keys(a.card, a.owns, a.exclusive, a.contracts, a.lane, a.due, a.epic, a.ship, a.evidence, a.knob, branch,
-                                                                       a.no_milestone, a.verify, a.wireframe))))
+                                                                       a.no_milestone, a.verify, a.wireframe,
+                                                                       controls=bool(({a.kind} | set(a.label)) & (scheme.CONTROL_KINDS | {"gate"}))))))
     bad = scheme.yaml_findings(scheme.front_matter(path) or "")
     if bad:
         sys.stderr.write(f"{path}: front matter is not valid YAML: {bad}\n")

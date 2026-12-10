@@ -24,7 +24,7 @@ func TestZealotLiteSelectableByName(t *testing.T) {
 
 func TestSelectionUnchangedForAllClasses(t *testing.T) {
 	cases := []struct{ class, def, endgame, fresh, existing string }{
-		{"sorceress", "fallback", "sorceress_blizzard_endgame90", SorceressNormal30, SorceressNormal30},
+		{"sorceress", "fallback", "sorceress_blizzard_endgame90", SorceressFireBall, "fallback"},
 		{"paladin", "paladin-normal30", "paladin_hammerdin_endgame90", PaladinV2, "paladin-normal30"},
 		{"necromancer", "necromancer_summoner_normal30", "necromancer_summoner_endgame90", "necromancer_summoner_normal30", "necromancer_summoner_normal30"},
 		{"amazon", "amazon_bow_normal30", "amazon_multishot_endgame90", "amazon_bow_normal30", "amazon_bow_normal30"},
@@ -45,7 +45,7 @@ func TestSelectionUnchangedForAllClasses(t *testing.T) {
 		if got := SelectBuild(c.class, 1, nil); got != c.fresh {
 			t.Errorf("%s fresh %q want %q", c.class, got, c.fresh)
 		}
-		if got := SelectBuild(c.class, 20, map[string]int{"Static Field": 1, "Holy Fire": 1, "Resist Fire": 1}); got != c.existing {
+		if got := SelectBuild(c.class, 20, map[string]int{"Charged Bolt": 1, "Holy Fire": 1, "Resist Fire": 1}); got != c.existing {
 			t.Errorf("%s existing %q want %q", c.class, got, c.existing)
 		}
 		if _, err := LoadBuild(c.def, ""); err != nil {

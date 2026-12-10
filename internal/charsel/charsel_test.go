@@ -225,7 +225,7 @@ func TestSwitchRefusals(t *testing.T) {
 	r.m.Measured = true
 	for name, f := range map[string]func() *Refusal{
 		"switch":  func() *Refusal { _, x := r.m.Switch("Zapp"); return x },
-		"create":  func() *Refusal { _, x := r.m.Create("Newb", "paladin", false); return x },
+		"create":  func() *Refusal { _, x := r.m.Create("Newb", "paladin", "", false); return x },
 		"delete":  func() *Refusal { _, x := r.m.Delete("Zapp", "Zapp"); return x },
 		"restore": func() *Refusal { _, x := r.m.Restore("Zapp@20261115T120000Z"); return x },
 	} {
@@ -266,14 +266,14 @@ func TestCreateValidation(t *testing.T) {
 		{"A", "paladin", "bad_name"}, {"Holy1", "paladin", "bad_name"}, {"Newb", "warlock", "bad_class"},
 		{"zapp", "sorceress", "exists"}, {"HOLY", "paladin", "exists"},
 	} {
-		if _, ref := r.m.Create(c.name, c.class, false); code(ref) != c.want {
+		if _, ref := r.m.Create(c.name, c.class, "", false); code(ref) != c.want {
 			t.Errorf("%+v: %v", c, ref)
 		}
 	}
-	if _, ref := r.m.Create("Newb", "paladin", true); code(ref) != "hardcore_unbuilt" {
+	if _, ref := r.m.Create("Newb", "paladin", "", true); code(ref) != "hardcore_unbuilt" {
 		t.Errorf("hardcore: %v", ref)
 	}
-	v, ref := r.m.Create("Newb", "Sorceress", false)
+	v, ref := r.m.Create("Newb", "Sorceress", "", false)
 	if ref != nil {
 		t.Fatal(ref)
 	}
@@ -282,7 +282,7 @@ func TestCreateValidation(t *testing.T) {
 		t.Errorf("sorceress create: %+v", in)
 	}
 	ClearIntent(r.m.Inst)
-	if _, ref := r.m.Create("Pally", "paladin", false); ref != nil {
+	if _, ref := r.m.Create("Pally", "paladin", "", false); ref != nil {
 		t.Fatal(ref)
 	}
 	if in, _ := ReadIntent(r.m.Inst); in.ClassIndex != 2 {
@@ -333,7 +333,8 @@ func TestSwapStateParksAndRestoresPerCharacter(t *testing.T) {
 	w("characters/Zapp/goals.json", "zapp-goals")
 	w("ledger.json", "live")
 	os.MkdirAll(filepath.Join(inst, "characters", "Holy"), 0o755)
-	w("characters/Holy/goals.json", "stale") // parking Holy would overwrite this
+	w("characters/Zapp/shared.txt", "z") // a parked file whose live path is not owned (not in perchar.json): bringing it back conflicts
+	w("shared.txt", "live-shared")
 	if err := SwapState(inst, "Holy", "Zapp"); err == nil {
 		t.Error("expected a conflict")
 	}
@@ -352,5 +353,72 @@ func TestStaleIntentIsDropped(t *testing.T) {
 	}
 	if _, ok := ReadIntent(r.m.Inst); ok {
 		t.Error("stale intent not removed")
+	}
+}
+
+func TestCreateWithPlan(t *testing.T) {
+	r := newRig(t)
+	var got [][2]string
+	r.m.RecordPlan = func(hero, table string) error { got = append(got, [2]string{hero, table}); return nil }
+	for _, c := range []struct{ name, class, plan, want string }{
+		{"Newb", "paladin", "sorceress_fire", "bad_plan"},               // another class's plan
+		{"Newb", "sorceress", "no_such_plan", "bad_plan"},               // unknown plan
+		{"Newb", "necromancer", "paladin_hammerdin", "bad_plan"},        // wrong class again
+		{"Newb", "paladin", "sololeveling_sorceress_start", "bad_plan"}, // an order of another class
+		{"Newb", "necromancer", "no_such_order", "bad_plan"},
+	} {
+		if _, ref := r.m.Create(c.name, c.class, c.plan, false); code(ref) != c.want {
+			t.Errorf("%+v: %v", c, ref)
+		}
+	}
+	if len(got) != 0 {
+		t.Fatalf("a refused plan was recorded: %v", got)
+	}
+	for _, c := range []struct{ name, class, plan, table string }{
+		{"Pally", "paladin", "paladin_hammerdin", "paladin-normal30-v2"},
+		{"Sorc", "Sorceress", "sorceress_fire", "sorceress_fire_normal30"},
+		{"Necro", "necromancer", "necromancer_bone", "necromancer_leveling_normal30"},
+		{"PalO", "paladin", "sololeveling_paladin_smiter", "sololeveling_paladin_smiter"}, // community orders lock their own table
+		{"SorO", "sorceress", "sololeveling_sorceress_blova", "sololeveling_sorceress_blova"},
+		{"NecO", "necromancer", "sololeveling_necromancer_bone", "sololeveling_necromancer_bone"},
+	} {
+		if _, ref := r.m.Create(c.name, c.class, c.plan, false); ref != nil {
+			t.Fatalf("%+v: %v", c, ref)
+		}
+		if g := got[len(got)-1]; g != [2]string{c.name, c.table} {
+			t.Errorf("%+v recorded %v", c, g)
+		}
+		ClearIntent(r.m.Inst)
+	}
+	if _, ref := r.m.Create("Warl", "warlock", "paladin_hammerdin", false); code(ref) != "bad_class" || !strings.Contains(ref.Error, "warlock") {
+		t.Errorf("unknown class must be named: %v", ref)
+	}
+	r.m.RecordPlan = nil
+	if _, ref := r.m.Create("Pall", "paladin", "paladin_hammerdin", false); code(ref) != "no_plan_store" {
+		t.Errorf("%v", ref)
+	}
+	r.m.RecordPlan = func(string, string) error { return errors.New("disk full") }
+	if _, ref := r.m.Create("Pall", "paladin", "paladin_hammerdin", false); code(ref) != "plan_failed" {
+		t.Errorf("%v", ref)
+	}
+	if _, ok := ReadIntent(r.m.Inst); ok {
+		t.Error("a failed plan record must not start the switch")
+	}
+}
+
+// A failing preflight leaves the game running: Leave is never called and no intent stays.
+func TestSwitchPreflightFailureLeavesTheGameRunning(t *testing.T) {
+	r := newRig(t)
+	r.m.Preflight = func(from, to string) error { return errors.New("state folder is not writable") }
+	for _, name := range []string{"Zapp"} {
+		if _, ref := r.m.Switch(name); code(ref) != "switch_unready" || r.left.Load() != 0 {
+			t.Fatalf("refusal %v left=%d", ref, r.left.Load())
+		}
+	}
+	if _, ref := r.m.Create("Newb", "sorceress", "", false); code(ref) != "switch_unready" || r.left.Load() != 0 {
+		t.Fatalf("create refusal %v", ref)
+	}
+	if _, ok := ReadIntent(r.m.Inst); ok {
+		t.Error("intent left behind")
 	}
 }

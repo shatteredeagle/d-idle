@@ -64,8 +64,8 @@ func TestAlertRulesShippedAndErrors(t *testing.T) {
 			free[r.ID] = true
 		}
 	}
-	if !free["death"] || !free["low_life"] || !free["gear_low"] || !free["gear_broken"] || len(free) != 4 {
-		t.Fatalf("free rules must be exactly death, low_life, gear_low and gear_broken: %v", free)
+	if !free["death"] || !free["low_life"] || !free["gear_low"] || !free["gear_broken"] || !free["gear_repaired"] || len(free) != 5 {
+		t.Fatalf("free rules must be exactly death, low_life, gear_low, gear_broken and gear_repaired: %v", free)
 	}
 	for _, r := range rt.Rules {
 		for c := range r.ClassText {
@@ -254,7 +254,7 @@ func TestAlertsTownNeedsAFieldFirst(t *testing.T) {
 	}
 }
 
-func TestAlertsTickProposalAndPactPause(t *testing.T) {
+func TestAlertsTickPactPauseNotProposal(t *testing.T) {
 	l, _ := unlock.Parse([]byte(alertsLadder))
 	eng, _ := unlock.Open("", "p", l, nil)
 	eng.Buy("alerts", okSpender{})
@@ -267,8 +267,7 @@ func TestAlertsTickProposalAndPactPause(t *testing.T) {
 	a.Tick()
 	a.Tick() // the same signals again raise nothing
 	v := a.View(0)
-	if len(v.Alerts) != 2 || v.Alerts[0].Text != "The hero would like to leave Blood Moor for Cold Plains and awaits your word." ||
-		v.Alerts[1].Text != "A Pact holds the hero in town and waits for you: Iron Oath: 3 deaths, the limit is 3" {
+	if len(v.Alerts) != 1 || v.Alerts[0].Text != "A Pact holds the hero in town and waits for you: Iron Oath: 3 deaths, the limit is 3" {
 		t.Fatalf("%+v", v.Alerts)
 	}
 }
@@ -498,8 +497,28 @@ func TestShippedLadderHasTheAlertsRow(t *testing.T) {
 	// every shipped rule is reachable from a free path or the row; the free ones never name the row
 	rt, _ := ShippedAlertRules()
 	for _, r := range rt.Rules {
-		if r.Free && r.Event != "death" && r.Event != "low_life" && r.Event != "gear_low" && r.Event != "gear_broken" {
+		if r.Free && r.Event != "death" && r.Event != "low_life" && r.Event != "gear_low" && r.Event != "gear_broken" && r.Event != "gear_repaired" {
 			t.Errorf("rule %s: only death, low life and the two gear alerts may be free", r.ID)
 		}
+	}
+}
+
+// A waiting item choice alerts once the alerts row is bought (it is no safety alert, so never free) and never names an item.
+func TestChoiceWaitingAlertIsGenericAndGated(t *testing.T) {
+	l, _ := unlock.Parse([]byte(alertsLadder))
+	eng, _ := unlock.Open("", "p", l, nil)
+	now := 1000.0
+	if got := newTestAlerts(t, "sorceress", &now, &Unlocks{Engine: eng}).Emit(AlertEvent{Kind: "choice_waiting"}); len(got) != 0 {
+		t.Fatalf("raised while the row is locked: %+v", got)
+	}
+	if _, err := eng.Buy("alerts", okSpender{}); err != nil {
+		t.Fatal(err)
+	}
+	got := newTestAlerts(t, "sorceress", &now, &Unlocks{Engine: eng}).Emit(AlertEvent{Kind: "choice_waiting"})
+	if len(got) != 1 || got[0].Rule != "choice_waiting" || got[0].Free || got[0].Severity != "info" {
+		t.Fatalf("%+v", got)
+	}
+	if strings.Contains(strings.ToLower(got[0].Text), "imbue") || strings.Contains(got[0].Text, "{") {
+		t.Fatalf("text %q", got[0].Text)
 	}
 }

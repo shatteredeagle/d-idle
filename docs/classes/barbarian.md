@@ -71,3 +71,15 @@ Tags: V = seen live this session, U = not reached.
 - V Barby went clvl 1 to 5 (exp 13674 at the end, clvl 6 not reached) in about 85 minutes over three runs of Blood Moor loops, 0 deaths, no chicken exit; about 17 minutes per level at clvl 3-5 on a loaded worker host (fresh-game cycle each area clear).
 - V bug fixed: with `manaReserve 0` the fighter flipped Bash <-> Attack every few seconds (Bash costs 2 of 10 mana, each switch is a popup round trip of about 1.5 s). `manaReserve` is now 4 in the barbarian profile (same hysteresis as the Paladin); the flips dropped from about 5 to 3 per two minutes, still visible because the pool is only 10-13 mana at clvl 1-5 (U whether Attack alone would be faster below clvl 6).
 - U not reached: Double Swing (clvl 6), Shout, Iron Skin, Frenzy, Battle Orders casts, `Buffs` for the barbarian profile (a buff cast needs a learned skill; first one in the build is Shout at 8), Increased Stamina, stamina handling when running, dual-wield Frenzy behavior.
+
+## Default table buys its shouts (barbshouts, 2026-12-04)
+
+The default table `barbarian_melee_normal30` now buys Howl 12, Shout 13 (its prerequisite), Double Throw 14 (Frenzy prerequisite), Battle Orders 24 and Frenzy 25 to 30, so the default profile's top band and both buff groups have skills to use; Battle Orders is `upkeep.vital`. No setup write of shouts is needed. Verified offline only (S for the order: Maxroll buys the shouts and Frenzy at the same levels); the buff-uptime row is still to run live. The older Singer-route note (no shouts before the clvl 30 respec) no longer holds for this table.
+
+## Full treatment (card barbarianfull, 2026-12-05)
+
+- Kit: `data/gearTiers/barbarian.json` (T10, T18, T24, T30; axe class because the default table buys Axe Mastery; every item code and its strength need is U, from memory of the base tables; test `TestBarbarianTiersLoad`). Wearing it is SETUP-EQUIPPED, never earned.
+- Andariel row: `class: barbarian` in `internal/boss/encounters.json`, the Paladin shape with retreat line 40 (U), OFF by default (`onByDefault` false); the arena arm forces it with `boss.retreat 1`.
+- Shouts: every Barbarian profile now has Battle Orders and Shout (and Battle Command where the profile lists it) as vital upkeep with a skill row `marginSec` 30 (recast 30 s before the real end, about a quarter of a 120 s buff, the Kolbot rule; the number is U); the margin is profile data (`skillRows`, card palskills mechanism), no row keeps the knob `combat.buffMarginSec`; skills are resolved by name and a character without them casts nothing. Tests `TestShoutRowsAreProfileData`. Battle Command is not in the default profile: the default table does not buy it before clvl 30 (`TestDefaultTableBuysWhatItsProfileNames`).
+- Lab note (V): hero names are at most 15 characters; the runner builds `Pg` + 8 letters + class letter + the last 5 seed digits, so Proving Ground seeds must have 4 digits or the prep save fails ("the written save didn't read back", BLOCKED).
+- Measurements: docs/probes/barbarian-andariel-2026-12-05.md.

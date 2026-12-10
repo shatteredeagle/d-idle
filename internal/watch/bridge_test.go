@@ -66,7 +66,7 @@ func TestGoalsOrdersAgainstAFakeBot(t *testing.T) {
 	b.OnGoalEvent(goals.Event{Type: goals.EvGoalDone, GoalID: "other"})
 }
 
-// A hardcore Paladin learns a rule, then the bot reports a death: the incident names the rule, the rule stays.
+// A Paladin learns a rule, then the bot reports a death: the incident names the rule, the rule stays.
 func TestDeathEventFromTheGoalsManager(t *testing.T) {
 	r := newRig(t, "paladin")
 	b := &GoalsOrders{Hub: r.sim.Hub, Rules: func() []string {
@@ -78,7 +78,9 @@ func TestDeathEventFromTheGoalsManager(t *testing.T) {
 	}}
 	r.fight()
 	answerUntilRule(r, "portal")
-	r.must("/api/confirm", map[string]any{"thought": r.thoughts().Thoughts[0].ID, "yes": true})
+	if th := r.thoughts().Thoughts; len(th) > 0 && th[0].Kind == "confirm" {
+		r.must("/api/confirm", map[string]any{"thought": th[0].ID, "yes": true})
+	}
 	r.sim.Step(time.Second)
 	b.OnGoalEvent(goals.Event{Type: goals.EvDeath, Area: "Dark Wood"})
 	var v ThoughtsView

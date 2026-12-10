@@ -1,4 +1,8 @@
 {
+  "feed": {
+    "reward_paid": {"params": ["npc", "quest"], "say": [
+      "{npc} paid your reward for {quest} while healing."]}
+  },
   "neutral": "Doing what the plan says.",
   "codes": {
     "journey_blocked": {"params": ["why"], "say": [

@@ -5,7 +5,6 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/plandata"
 )
 
 func cardDesk(t *testing.T, class d2.Class, tables ...string) *Desk {
@@ -33,9 +32,9 @@ func TestCardsThreeClasses(t *testing.T) {
 		ids    []string
 		first  int // variants of the first card
 	}{
-		{d2.Paladin, []string{"paladin-normal30", "paladin-normal30-v2", "paladin_hammerdin_guide", "paladin_hammerdin_endgame90", "paladin-zealot-lite"}, []string{"paladin_hammerdin", "paladin_zeal_start"}, 4},
-		{d2.Sorceress, []string{"sorceress_normal30", "primary-blizzard"}, []string{"sorceress_blizzard", "sorceress_fire", "sorceress_lightning"}, 2},
-		{d2.Necromancer, []string{"necromancer_summoner_normal30"}, []string{"necromancer_summoner", "necromancer_bone", "necromancer_poison_nova"}, 1},
+		{d2.Paladin, []string{"paladin-normal30", "paladin-normal30-v2", "paladin_hammerdin_guide", "paladin_hammerdin_endgame90", "paladin-zealot-lite"}, []string{"paladin_hammerdin", "paladin_zeal_start", "sololeveling_paladin"}, 4},
+		{d2.Sorceress, []string{"sorceress_normal30", "primary-blizzard"}, []string{"sorceress_blizzard", "sorceress_fire", "sorceress_lightning", "sololeveling_sorceress"}, 2},
+		{d2.Necromancer, []string{"necromancer_summoner_normal30"}, []string{"necromancer_summoner", "necromancer_bone", "necromancer_poison_nova", "sololeveling_necromancer"}, 1},
 	} {
 		cards, err := cardDesk(t, c.class, c.tables...).Cards(c.class.String())
 		if err != nil {
@@ -44,13 +43,8 @@ func TestCardsThreeClasses(t *testing.T) {
 		var got []string
 		for _, k := range cards {
 			got = append(got, k.ID)
-			if len(k.Ratings) != 4 || k.Ratings[0].Key != plandata.RatingDefense {
-				t.Errorf("%s %s: small card must be Defense plus three: %+v", c.class, k.ID, k.Ratings)
-			}
-			for _, r := range k.Ratings {
-				if !strings.HasPrefix(r.Text, r.Label+": ") || !strings.Contains(r.Text, " of 5 stars, estimate") {
-					t.Errorf("%s %s: rating text %q", c.class, k.ID, r.Text)
-				}
+			if len(k.Ratings) != 0 {
+				t.Errorf("%s %s: stars are no longer emitted: %+v", c.class, k.ID, k.Ratings)
 			}
 			if k.Variants == nil {
 				t.Errorf("%s %s: variants must be a list, not null", c.class, k.ID)
@@ -78,7 +72,7 @@ func TestBuildDetail(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(det.Ratings) != 7 || len(det.Pros) != 3 || len(det.Cons) != 3 || det.Summary == "" {
+	if len(det.Ratings) != 0 || len(det.Pros) != 0 || len(det.Cons) != 0 || det.Summary == "" {
 		t.Errorf("detail shape: %d ratings, %d pros, %d cons", len(det.Ratings), len(det.Pros), len(det.Cons))
 	}
 	if len(det.Variants) != 2 || len(det.Tables) != 4 {
@@ -94,7 +88,7 @@ func TestBuildDetail(t *testing.T) {
 
 func TestBuildViewCarriesCards(t *testing.T) {
 	v := cardDesk(t, d2.Sorceress, "sorceress_normal30").BuildView()
-	if len(v.Cards) != 3 || v.CardsErr != "" || v.Class != "Sorceress" {
+	if len(v.Cards) != 4 || v.CardsErr != "" || v.Class != "Sorceress" {
 		t.Errorf("cards %d err %q class %q", len(v.Cards), v.CardsErr, v.Class)
 	}
 }

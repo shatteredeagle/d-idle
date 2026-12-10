@@ -40,10 +40,12 @@ func (r *Runner) admitView(s *d2.Snapshot) admit.View {
 		Level:     p.Level, Life: p.Life, MaxLife: p.MaxLife,
 		Healing: healingOf(in), HasTP: in.HasTP, Gold: p.Gold,
 		InTown: p.InTown(), Area: p.Area, Fields: fields,
-		Try:        task.TryActive(),
-		IsTown:     r.d.Plan.IsTown,
-		MLvl:       func(a int) int { return r.areaMLvl(a, p.Difficulty) },
-		PotionGold: r.e.Tune.Resource.KitPotionGold, TPGold: r.e.Tune.Resource.KitTPGold,
+		Try:          task.TryActive(),
+		BeltTrigger:  r.e.Tune.Town.BeltTrigger > 0,
+		NoRoadFloors: r.e.Tune.Route.RoadFloorsOff != 0,
+		IsTown:       r.d.Plan.IsTown,
+		MLvl:         func(a int) int { return r.areaMLvl(a, p.Difficulty) },
+		PotionGold:   r.e.Tune.Resource.KitPotionGold, TPGold: r.e.Tune.Resource.KitTPGold,
 	}
 	if p.Class.Caster() {
 		v.Archetype = "caster"

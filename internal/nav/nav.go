@@ -102,30 +102,35 @@ type Navigator struct {
 	Escape func(ctx context.Context) error
 
 	// Hint biases informed exploration toward a point (zero value: none). Set with ExploreToward.
-	hint         *input.Point
-	caution      float64 // multiplier on monster avoidance (1, or 2 during CorpseApproach)
-	wpMu         sync.Mutex
-	wpNew        []int
-	mouthFails   map[mouthKey]mouthFail
-	doorIntent   doorIntent               // the door of the last cut-short door walk (gatedoor.go)
-	doorGoal     input.Point              // the goal of the GoTo in progress, for doorIntent
-	mouthSteps   map[mouthKey][]time.Time // recent step-aways per exit (mouthLoopMax)
-	doorFn       func(class int) bool     // test hook: is this object class a door (default: objects.txt IsDoor)
-	doorLogged   map[[2]int]bool
-	doorApproach map[[2]int]int
-	cm           cellMover           // the controller's fractional move, when it has one (exit.go pushThrough)
-	padsUsed     map[padKey]bool     // teleport pads taken in this game (pads.go)
-	seamsOnce    bool                // the plan in progress may cross diagonal seams (nav.plan)
-	padHops      int                 // pad hops of the walk in progress
-	doorTried    map[d2map.Point]int // gate doors the current ExitTo already opened, by map position (gatedoor.go)
-	mouthLast    mouthKey
-	mouthLastOK  bool
-	goal         input.Point // fixed goal of the GoTo in progress (goalSet): the mouth gate treats exits around it as pockets
-	goalSet      bool
-	wantExit     int // level whose exit tiles ExitTo is deliberately walking onto (0: none)
-	wpLevel      int // level of the last observation and when it was first seen: the waypoint cooldown (waypoint.go)
-	wpSince      time.Time
-	wpClicks     int // interactions and row clicks of the current TakeWaypoint
+	hint           *input.Point
+	caution        float64 // multiplier on monster avoidance (1, or 2 during CorpseApproach)
+	wpMu           sync.Mutex
+	wpNew          []int
+	mouthFails     map[mouthKey]mouthFail
+	doorIntent     doorIntent               // the door of the last cut-short door walk (gatedoor.go)
+	doorGoal       input.Point              // the goal of the GoTo in progress, for doorIntent
+	mouthSteps     map[mouthKey][]time.Time // recent step-aways per exit (mouthLoopMax)
+	borderSoftOnce bool                     // plan with the soft border cost only (planSearch retry)
+	doorFn         func(class int) bool     // test hook: is this object class a door (default: objects.txt IsDoor)
+	farSide        int                      // level whose far-side door lingerAtBorder found (ExitTo returns ErrFarSideDoor)
+	breakFn        func(class int) bool     // test hook: is this object class breakable (default: objects.txt name "Barrel")
+	doorLogged     map[[2]int]bool
+	doorMapLogged  bool // the grid around a gate door was logged once (smithfix diagnosis)
+	doorApproach   map[[2]int]int
+	cm             cellMover           // the controller's fractional move, when it has one (exit.go pushThrough)
+	padsUsed       map[padKey]bool     // teleport pads taken in this game (pads.go)
+	seamsOnce      bool                // the plan in progress may cross diagonal seams (nav.plan)
+	padHops        int                 // pad hops of the walk in progress
+	doorTried      map[d2map.Point]int // gate doors the current ExitTo already opened, by map position (gatedoor.go)
+	mouthLast      mouthKey
+	mouthLastOK    bool
+	goal           input.Point // fixed goal of the GoTo in progress (goalSet): the mouth gate treats exits around it as pockets
+	goalSet        bool
+	wantExit       int          // level whose exit tiles ExitTo is deliberately walking onto (0: none)
+	preferGate     *d2map.Point // act-absolute point the next crossing picks its gate nearest to (a detour's re-entry; nil: nearest to the hero)
+	wpLevel        int          // level of the last observation and when it was first seen: the waypoint cooldown (waypoint.go)
+	wpSince        time.Time
+	wpClicks       int // interactions and row clicks of the current TakeWaypoint
 
 	e          *env.Env
 	w          worldSource
@@ -398,6 +403,15 @@ func (n *Navigator) plan(lm *d2map.LevelMap, start, goal input.Point, tol float6
 
 func (n *Navigator) planSearch(lm *d2map.LevelMap, start, goal input.Point, tol float64, units []d2.Unit, ignore uint32) (planResult, error) {
 	res, err := n.planHard(lm, start, goal, tol, units, ignore, true)
+	if (err != nil || res.partial) && n.hasHardBorders(lm) {
+		// the hard border cells may have cut the only way: the soft cost alone is the old plan
+		n.borderSoftOnce = true
+		r2, e2 := n.planHard(lm, start, goal, tol, units, ignore, true)
+		n.borderSoftOnce = false
+		if e2 == nil && !r2.partial {
+			return r2, nil
+		}
+	}
 	// A whole grid says the goal is cut off: before giving up try the diagonal seams (narrow floors that meet at corners).
 	seams := gridWhole(lm)
 	withSeams := func(hard bool) (planResult, bool) {
@@ -465,6 +479,9 @@ func (n *Navigator) planHard(lm *d2map.LevelMap, start, goal input.Point, tol fl
 	}
 	n.penalizeExits(f, lm, goal)
 	n.penalizeBorders(f, lm, goal)
+	if !n.borderSoftOnce {
+		n.blockBorders(f, lm)
+	}
 
 	sx, sy, ok := f.nearestWalkable(start.X, start.Y, 8)
 	if !ok {
@@ -739,6 +756,35 @@ func (n *Navigator) penalizeBorders(f *Field, lm *d2map.LevelMap, goal input.Poi
 			f.AddDisc(c.X, c.Y, borderAvoidR, borderAvoidPeak)
 		}
 	}
+}
+
+// borderHardR is the radius, in subtiles, of the hard cells around every contact cell of a neighbour the walk does not
+// want (card navbot, review 2026-12-04 finding H3): the planner never puts a cell of the path on the seam. The soft cost
+// above only prices it, and a goal beside the strip, a smoothing shortcut or a replan could still end on it ("left level
+// 26 for 27 but ended in 7", the Monastery Gate walk that slid into the Tamoe Highland). planSearch tries once more with
+// the soft cost alone when the hard cells cut the only way.
+const borderHardR = 1.0
+
+// blockBorders makes the strips toward neighbours other than wantExit impassable for this plan.
+func (n *Navigator) blockBorders(f *Field, lm *d2map.LevelMap) {
+	for _, a := range lm.Adjacent {
+		if a.LevelNo == n.wantExit {
+			continue
+		}
+		for _, c := range lm.BorderCells(a.LevelNo) {
+			f.AddBlock(c.X, c.Y, borderHardR)
+		}
+	}
+}
+
+// hasHardBorders reports whether blockBorders would block anything on lm.
+func (n *Navigator) hasHardBorders(lm *d2map.LevelMap) bool {
+	for _, a := range lm.Adjacent {
+		if a.LevelNo != n.wantExit && len(lm.BorderCells(a.LevelNo)) > 0 {
+			return true
+		}
+	}
+	return false
 }
 
 // TakeGateRefusals returns how many clicks the mouth gate refused (ErrMouthGate) since the last call, and resets it.

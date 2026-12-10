@@ -15,7 +15,11 @@ FM = "---\nid: TASK-9\ntitle: x\nstatus: Proposed\nordinal: 9000\n---\n\nbody\n"
 class T(unittest.TestCase):
     def test_render(self):
         k = new_task.render_keys("c", ["a/b"], [], ["docs/contracts/x.md"])
-        self.assertEqual(k, 'card: "c"\nowns:\n  - "a/b"\nexclusive: []\ncontracts:\n  - "docs/contracts/x.md"')
+        self.assertEqual(k, 'card: "c"\nverified: U\nowns:\n  - "a/b"\nexclusive: []\ncontracts:\n  - "docs/contracts/x.md"')
+
+    def test_controls_skeleton(self):
+        self.assertIn("\ncontrols: TODO\n", new_task.render_keys("c", ["a"], [], [], controls=True) + "\n")
+        self.assertNotIn("controls", new_task.render_keys("c", ["a"], [], []))
 
     def test_values_with_colon_space_are_quoted(self):
         k = new_task.render_keys('c "x"', ["a: b"], [], [], epic="epic: one", due="2026-12-01")
@@ -88,7 +92,7 @@ class T(unittest.TestCase):
             self.assertIn("medium", calls[0])
             self.assertIn("credit-runner", calls[0])
             self.assertEqual([calls[0][i + 1] for i, x in enumerate(calls[0]) if x == "-l"], ["bot", "bug", "T0"])
-            self.assertTrue(calls[0][calls[0].index("-d") + 1].startswith("Size: M\n\n"))
+            self.assertNotIn("Size:", calls[0][calls[0].index("-d") + 1])
             self.assertIn('owns:\n  - "a"', f.read_text())
             self.assertIn('card: "c"\nbranch: agent/c\n', f.read_text())
 
@@ -157,6 +161,15 @@ class T(unittest.TestCase):
             with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
                 new_task.main(["t", "--card", "c", "--owns", "a", "--component", "bot", "--kind", "bug", "--after", "nope"],
                               run=lambda *a, **k: self.fail("CLI must not run"), tasks_dir=d)
+
+    def test_renumber_to_allocated_id(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "task-9 - x.md"
+            f.write_text(FM)
+            g = new_task.renumber(f, 25001)
+            self.assertEqual(g.name, "task-25001 - x.md")
+            self.assertIn("id: TASK-25001\n", g.read_text())
+            self.assertFalse(f.exists())
 
     def test_owns_required(self):
         with self.assertRaises(SystemExit):

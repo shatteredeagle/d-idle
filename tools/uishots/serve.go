@@ -108,6 +108,7 @@ func serve(addr, class string) error {
 	m.HandleFunc(watch.CommandsRoute, commandsFixture(class))
 	m.HandleFunc(watch.ResetRoute, resetFixture)
 	m.HandleFunc(watch.CharactersRoute, charsFixture)
+	registerSetupFixtures(m)
 	m.Handle(watch.CharactersRulesRoute, charsRules)
 	m.HandleFunc(watch.PauseRoute, pauseFixture)
 	m.HandleFunc(watch.LabelsRoute, labelsFixture)
@@ -119,6 +120,7 @@ func serve(addr, class string) error {
 	}
 	m.Handle(watch.ZoneClearRoute, zoneClearFixture())
 	m.HandleFunc("/api/update/status", updateStatusFixture)
+	registerUpdateSettingFixtures(m)
 	m.Handle("/watch/update.js", watch.UpdateHandler(fixtureUpdater{}))
 	m.HandleFunc(watch.GlanceRoute, glanceFixture(sim.Hub))
 	m.HandleFunc(watch.QuestsRoute, questsFixture)
@@ -160,7 +162,7 @@ func serve(addr, class string) error {
 	}
 	m.Handle(watch.DropsRoute, watch.DropsHandler(drops, func() float64 { return 400 }))
 	m.Handle(watch.LogRoute, sim.Hub.LogHandler(m))
-	mountSkills(m)
+	mountSkills(m, class)
 	mountVault(m)
 	mountVaultRecipes(m)
 	mountVaultCube(m)
@@ -383,7 +385,7 @@ var (
 		map[string]any{"slot": "head", "name": "Cap", "dur": 8, "max": 12, "pct": 67},
 		map[string]any{"slot": "boots", "name": "Boots", "dur": 10, "max": 12, "pct": 83},
 	}}
-	tallyFixture = map[string]any{"schema": "watch.tally/1", "enabled": true, "mode": "didle", "strip": "Tally 42 banked", "balance": 42,
+	tallyFixture = map[string]any{"schema": "watch.tally/1", "enabled": true, "mode": "didle", "strip": "Marks 42 banked", "balance": 42,
 		"recent": []any{}, "expedition": map[string]any{"open": true, "credited": 6, "spent": 0, "net": 6, "lines": []any{}},
 		"next": []any{map[string]any{"id": "loot_markers", "name": "Loot markers on the map", "cost": 40, "affordable": true, "wired": true}}}
 )

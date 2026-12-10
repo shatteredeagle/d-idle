@@ -132,7 +132,7 @@ func TestEveryPathOpensAndClicks(t *testing.T) {
 	sort.Slice(keys, func(i, j int) bool { return keys[i][0]+keys[i][1] < keys[j][0]+keys[j][1] })
 	for _, k := range keys {
 		npc, pk := k[0], k[1]
-		if (npc == task.NPCLarzuk && pk == "sockets") || (npc == task.NPCCharsi && pk == "imbue:best") || (npc == task.NPCAkara && pk == "reward") {
+		if isChoicePick(pk) || (npc == task.NPCLarzuk && pk == "sockets") || (npc == task.NPCCharsi && pk == "imbue:best") || (npc == task.NPCAkara && pk == "reward") {
 			continue // covered by their own tests
 		}
 		act := 0

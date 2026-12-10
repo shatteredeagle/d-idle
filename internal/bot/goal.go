@@ -13,6 +13,7 @@ import (
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/ladder"
+	"d2lod-bot/internal/nav"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/repair"
 	"d2lod-bot/internal/resource"
@@ -27,7 +28,6 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 	p := snap.Player
 	inTown := p.InTown()
 	r.syncGames()
-	r.syncRewardHold(snap)
 
 	if r.d.Prepare != nil && !l.prepared && l.prepTries < 3 && r.hostileNear(snap, r.e.Tune.Bot.ClearRadius) == 0 {
 		l.prepTries++
@@ -46,6 +46,9 @@ func (r *Runner) runGoal(ctx context.Context, snap *d2.Snapshot, c control) bool
 	}
 	if r.playerPauseStep(ctx, snap, c) {
 		return true
+	}
+	if ok, parked := r.playCapStep(ctx, snap, c); parked {
+		return ok
 	}
 	if r.recallStep(ctx, snap, c) || r.playerActionStep(ctx, snap, c) || r.errandTripStep(ctx, snap, c) || r.vaultKeepStep(ctx, snap, c) {
 		return true
@@ -231,6 +234,7 @@ func (r *Runner) forgetGame() {
 	l := &r.loop
 	l.cleared = map[int]bool{}
 	l.sweepKills = nil
+	l.shrineSeen, l.shrineTries, l.shrineUsed = nil, nil, 0
 	l.needBuff = true
 	l.stepArea = 0
 	l.waitNote = false
@@ -303,10 +307,7 @@ func (r *Runner) beltAndInv(s *d2.Snapshot) (healing int, fullPct int, known boo
 // denPotionEntry is the belt healing count the Den needs to be entered; denPotionStay is the count below which a hero
 // already inside leaves it (docs/denshuttle.md: drinking the second to last potion in the Den flipped the farm target to
 // Blood Moor mid fight, and every crossing of that mouth is a d2d arrival bounce).
-const (
-	denPotionEntry = 2
-	denPotionStay  = 1
-)
+// The counts are knobs campaign.denPotionEntry / denPotionStay (defaults 2 and 1).
 
 // denKitShort reports that the potion buffer rule keeps the hero out of the Den now. It has a gap between entering and
 // staying so one drink inside the Den does not turn the target around.
@@ -316,16 +317,10 @@ func (r *Runner) denKitShort(s *d2.Snapshot) bool {
 		return false
 	}
 	if s.Player.Area == areaDenOfEvil {
-		return healing < denPotionStay
+		return healing < r.e.Tune.Campaign.DenPotionStay
 	}
-	return healing < denPotionEntry
+	return healing < r.e.Tune.Campaign.DenPotionEntry
 }
-
-// denYieldGap is how many levels below its Den floor a character may be when the floor yields.
-const denYieldGap = 1
-
-// fullKitPotions is the healing potion count that counts as a full belt for the planner.
-const fullKitPotions = 4
 
 // fullKit reports whether the character has a full belt and a town portal, the condition for planner steps that carry
 // a KitLvl. Unknown belt contents (no catalog) count as a kit, so a bot without a reader keeps its old behaviour.
@@ -334,7 +329,7 @@ func (r *Runner) fullKit(s *d2.Snapshot) bool {
 	if !known {
 		return true
 	}
-	return healing >= fullKitPotions && r.resInput(s).HasTP
+	return healing >= r.e.Tune.Campaign.FullKitPotions && r.resInput(s).HasTP
 }
 
 // leftBehinder is the optional part of a Looter that reports valuables left for lack of room (loot.Looter).
@@ -379,9 +374,13 @@ func (r *Runner) holdForReward(s *d2.Snapshot, plan ChorePlan) bool {
 	if s != nil && s.Player != nil && s.Player.InTown() && !restockReason(plan.Reason) {
 		return false
 	}
+	pending := r.questRewardPending(s) && r.rewardWalkedHome()
+	now := r.e.Clock.Now()
+	r.obMu.Lock() // the guard goroutine and the loop both get here
 	began := r.loop.rewardSince.IsZero()
-	hold, since := holdTripForReward(r.questRewardPending(s) && r.rewardWalkedHome(), r.loop.rewardSince, r.e.Clock.Now())
+	hold, since := holdTripForReward(pending, r.loop.rewardSince, now)
 	r.loop.rewardSince = since
+	r.obMu.Unlock()
 	if hold && began { // once per hold: the line was written three times a second (live 2026-11-28, L4)
 		r.e.Log.Info("trip held: a quest reward is pending, the board walks home first", "reason", plan.Reason)
 	}
@@ -579,7 +578,7 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 		// Recovery suppresses potion trips from the field (an empty purse buys nothing), not the visit already under way:
 		// in town with no healing potion and gold for one the shop opens (potionFloor caps it, the kit gold stays).
 		// Gate 1 20261103: left Rogue Encampment with 185 gold and 0 potions, 3 virtual minutes outside town unhealed.
-		if healing < threshold && kitGold >= minPotionPrice && !trip.Futile && (!broke || (p.InTown() && healing == 0)) {
+		if healing < threshold && kitGold >= r.e.Tune.Resource.PotionTripMinGold && !trip.Futile && (!broke || (p.InTown() && healing == 0)) {
 			plan.Potions = true
 			why = append(why, fmt.Sprintf("%d healing potions", healing))
 			emergency = healing == 0
@@ -593,7 +592,11 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 	// valuables were left on the ground for lack of room: make room (sell, stash, identify) and come back for them.
 	// Pack >= 80 percent only, so a lone 2x3 item that does not fit a nearly empty pack cannot loop trips; the trip
 	// rides the same gates as every routine trip (boss run, no-portal step, cooldown) in tripDue.
-	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && full >= leftBehindPackPct && !r.packFullQuiet() {
+	// Need-driven (card stalls, owner 2026-12-05, the Kolbot/SoloLeveling rule: ideas only): below that line the trip is
+	// also raised when something in the pack can be sold, at most once per town.makeRoomMin minutes after any trip; with
+	// nothing to sell it stays quiet (a pack of keepers does not loop trips). The 80 percent line stays the fallback.
+	// V (Neo log 2026-12-05 10:14 to 10:21): five items left with the pack at 70 to 77 percent and no trip.
+	if lb, ok := r.d.Loot.(leftBehinder); ok && known && !p.InTown() && !r.packFullQuiet() && (full >= r.e.Tune.Town.LeftBehindPackPct || r.makeRoomDue(s)) {
 		if n := lb.LeftBehind(); n > 0 {
 			hard = true
 			plan.Sell, plan.Stash, plan.Identify = true, true, true
@@ -604,15 +607,15 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 	// V live: a trip every 6 virtual minutes, about 40 % of the farming time, for 1 to 2 items and 2 to 30 gold).
 	sellMin := r.e.Tune.Resource.PovertySellMin // XPGAP knob, 0 = the built-in minimums
 	if sell, left := r.sellable(s), r.povertySellLeft(); r.inPoverty() && sell > left &&
-		povertySellOK(sell, r.resInput(s).HasTP, sellMin) {
+		povertySellOK(sell, r.resInput(s).HasTP, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
 		// poor: junk is the quickest gold, sell it before anything else (one item is enough, the pack need not be full); also in town:
 		// Questy 2026-11-26 stood in the camp with 7 sellable items and 19 gold, and every visit skipped the sell chore
 		hard = true
-		plan.Sell, plan.Potions = true, p.Gold >= minPotionPrice
+		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
 		why = append(why, fmt.Sprintf("poverty: %d items to sell, %d gold", sell, p.Gold))
-	} else if !p.InTown() && p.Gold < t.GearMinGold && lowGoldSellOK(r.sellable(s), r.resInput(s).HasTP, t.SellMinItems, sellMin) {
+	} else if !p.InTown() && p.Gold < t.GearMinGold && lowGoldSellOK(r.sellable(s), r.resInput(s).HasTP, t.SellMinItems, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
 		hard = true
-		plan.Sell, plan.Potions = true, p.Gold >= minPotionPrice
+		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
 		why = append(why, fmt.Sprintf("%d items to sell, %d gold", r.sellable(s), p.Gold))
 	}
 	if p.InTown() && (p.LifePct() < 100 || p.ManaPct() < 100) {
@@ -698,7 +701,7 @@ func (r *Runner) advanceTrip(ctx context.Context, snap *d2.Snapshot, c control) 
 		ok := r.do(ctx, c, StateResupplying, "Chores in town ("+t.plan.Reason+")", town, "chores", func(ctx context.Context) error {
 			r.chores.begin()
 			defer r.chores.end()
-			rep, err := r.d.Town.Chores(ctx, r.withRouteKit(t.plan))
+			rep, err := r.townChores(ctx, r.withRouteKit(t.plan))
 			if err == nil {
 				r.e.Log.Info("chores done", "done", rep.Done, "skipped", rep.Skipped)
 				r.choreHolds(rep)
@@ -844,31 +847,31 @@ func (r *Runner) setSellLeft(n int) {
 	r.obMu.Unlock()
 }
 
-// povertyWalkMinItems is the pack junk a poor character wants before it walks to town without a portal scroll.
+// povertyWalkMinItems (default of town.povertyWalkMinItems) is the pack junk a poor character wants before it walks to town without a portal scroll.
 const povertyWalkMinItems = 4
 
-// povertyPortalMinItems is the same with a portal scroll: the trip burns the scroll (100 gold, KitTPGold) and junk sells for
+// povertyPortalMinItems (default of town.povertyPortalMinItems) is the same with a portal scroll: the trip burns the scroll (100 gold, KitTPGold) and junk sells for
 // about 25 gold an item, so fewer items lose money (D2DECON, V d2d g11: 8 of 14 trips sold one item with a scroll and the
 // next shop visit bought a new scroll, gold stayed under 100 all run; the kit was never complete).
 const povertyPortalMinItems = 6
 
 // povertySellWorth says whether a poor character's pack junk justifies a sell trip.
-func povertySellWorth(sell int, hasTP bool) bool {
+func povertySellWorth(sell int, hasTP bool, walkMin, portalMin int) bool {
 	if hasTP {
-		return sell >= povertyPortalMinItems
+		return sell >= portalMin
 	}
-	return sell >= povertyWalkMinItems
+	return sell >= walkMin
 }
 
 // povertySellOK is povertySellWorth with the povertySellMin knob (XPGAP) on top: min 0 keeps the built-in rule.
-func povertySellOK(sell int, hasTP bool, min int) bool {
-	return povertySellWorth(sell, hasTP) && sell >= min
+func povertySellOK(sell int, hasTP bool, min, walkMin, portalMin int) bool {
+	return povertySellWorth(sell, hasTP, walkMin, portalMin) && sell >= min
 }
 
 // lowGoldSellOK is the second sell-trip door (gold under GearMinGold): the item minimum, and with the povertySellMin
 // knob set the poor-character rule of povertySellOK too. Knob 0 keeps the old rule.
-func lowGoldSellOK(sell int, hasTP bool, minItems, min int) bool {
-	return sell >= max(minItems, min) && (min == 0 || povertySellOK(sell, hasTP, min))
+func lowGoldSellOK(sell int, hasTP bool, minItems, min, walkMin, portalMin int) bool {
+	return sell >= max(minItems, min) && (min == 0 || povertySellOK(sell, hasTP, min, walkMin, portalMin))
 }
 
 // ---- target selection ----------------------------------------------------------------------------
@@ -882,7 +885,7 @@ func (r *Runner) allowedActs(s *d2.Snapshot) map[int]bool {
 	for _, a := range r.cfg.Acts {
 		// The boat only goes east: a hero in Act 2 cannot walk to an Act 1 zone (V drill.act2.* runs: "no route from Lut
 		// Gholein (40) to Catacombs Level 3", then the failsafe ladder), so an earlier act is not reachable.
-		if a >= cur {
+		if a == cur || a > cur && r.actOpen(s, a) {
 			m[a] = true
 		}
 	}
@@ -890,6 +893,21 @@ func (r *Runner) allowedActs(s *d2.Snapshot) map[int]bool {
 		m[cur] = true
 	}
 	return m
+}
+
+// actOpen says whether the hero has opened act a: its town waypoint is active (a town waypoint turns on at the first
+// arrival, S; it is the only act state the runner reads cheaply). Not known counts as closed, so Acts [1,2] with the hero
+// in Act 1 never picks an area the boat has not reached (review fablerev3 finding 1).
+func (r *Runner) actOpen(s *d2.Snapshot, a int) bool {
+	if r.d.Plan == nil || s == nil || s.Player == nil {
+		return false
+	}
+	town, ok := r.d.Plan.Towns[a]
+	if !ok {
+		return false
+	}
+	wps, _ := r.activeWaypoints(s)
+	return wps[town]
 }
 
 // banned reports whether the death-spiral breaker currently keeps the bot out of area.
@@ -1183,7 +1201,7 @@ func (r *Runner) target0(s *d2.Snapshot, c control) (int, bool) {
 			ex[areaDenOfEvil] = true // a dungeon quest needs a potion buffer; farm the open field first
 		}
 		pick := func() (Step, bool) {
-			opts := PickOptions{Margin: t.LevelMargin, Slack: t.LeaveSlack, Acts: r.allowedActs(s), Exclude: ex, Cleared: cleared, Floor: worthFloor, FullKit: r.fullKit(s), Melee: MeleeTank(p.Class), XP: r.stepXP(p.Level, p.Difficulty), Class: planClass(p.Class), Merc: mercUp()}
+			opts := PickOptions{Margin: t.LevelMargin, Slack: t.LeaveSlack, Acts: r.allowedActs(s), Exclude: ex, Cleared: cleared, Floor: r.e.Tune.Campaign.WorthFloor, EarlyGap: r.e.Tune.Campaign.EarlyGap, FullKit: r.fullKit(s), Melee: MeleeTank(p.Class), XP: r.stepXP(p.Level, p.Difficulty), Class: planClass(p.Class), Merc: mercUp()}
 			st, ok := r.d.Plan.Pick(diff, p.Level, opts)
 			if !ok && len(farmed) > 0 {
 				// the farm is a preference: every farm area is banned or excluded, so pick among all areas again
@@ -1197,11 +1215,11 @@ func (r *Runner) target0(s *d2.Snapshot, c control) (int, bool) {
 			return st, ok
 		}
 		step, ok := pick()
-		if !ok && r.denGated(s) && p.Level >= r.denFloor(s)-denYieldGap && !cleared[areaDenOfEvil] && !r.banned(areaDenOfEvil) {
+		if !ok && r.denGated(s) && p.Level >= r.denFloor(s)-r.e.Tune.Campaign.DenYieldGap && !cleared[areaDenOfEvil] && !r.banned(areaDenOfEvil) {
 			// Blood Moor is cleared in this game and nothing else fits: waiting in town gains nothing, so the Den floor
 			// yields (the potion buffer rule above still holds). Only one level below the floor: a clvl 1 caster in the
 			// Den drinks 4 potions in 12 s (D2DPACE live); it waits for a fresh game instead.
-			if healing, _, known := r.beltAndInv(s); !known || healing >= 2 {
+			if healing, _, known := r.beltAndInv(s); !known || healing >= r.e.Tune.Campaign.DenWaiverPotions {
 				delete(ex, areaDenOfEvil)
 				r.e.Log.Info("den: floor waived, nothing else to level in", "level", p.Level)
 				step, ok = pick()
@@ -1406,6 +1424,7 @@ func (r *Runner) waitArea(ctx context.Context, area int, d time.Duration) error 
 type boardYieldKey struct{}
 
 func (r *Runner) travelTo(ctx context.Context, target int) error {
+	farSideTried := false
 	for hops := 0; hops < 40; hops++ {
 		if y, _ := ctx.Value(boardYieldKey{}).(func() bool); y != nil && hops > 0 && y() {
 			return nil // a started chunk is runnable: the goal loop decides next tick, between two hops
@@ -1465,6 +1484,12 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		r.touchWaypointHere(ctx)
 		next := path[1]
 		if err := r.d.Mover.ExitTo(ctx, next); err != nil {
+			if errors.Is(err, nav.ErrArrivedElsewhere) && ctx.Err() == nil {
+				continue // the crossing ended on another level (nav logged why): plan again from the level the hero is on
+			}
+			if r.farSideToTown(ctx, cur, next, err, &farSideTried) {
+				continue
+			}
 			return &legFault{from: cur, to: next, err: fmt.Errorf("exit to %s: %w", r.areaName(next), err)}
 		}
 		if err := r.waitArea(ctx, next, 30*time.Second); err != nil {
@@ -1472,6 +1497,25 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		}
 	}
 	return errors.New("travel: too many hops")
+}
+
+// farSideToTown leaves by town portal when the walk out of cur failed because the way is a shut door of the neighbour
+// (nav.ErrFarSideDoor: it cannot be opened from this side, so a retry from here fails the same way). The route then
+// starts from town and takes a waypoint. Without it the goal travel retried the walk until the failsafe ladder skipped
+// the target (Sorceress seed 2710, job 20261207-055605-186141-b691d8: Cathedral to the Inner Cloister, 35 failures,
+// each after a 12 s linger at the door). Once per travelTo; it reports whether the hero is in town now.
+func (r *Runner) farSideToTown(ctx context.Context, cur, next int, err error, tried *bool) bool {
+	if *tried || !errors.Is(err, nav.ErrFarSideDoor) || ctx.Err() != nil || r.d.Town == nil || r.d.Plan.IsTown(cur) || r.deadNow() {
+		return false
+	}
+	*tried = true
+	r.e.Log.Warn("travel: the way out is a shut door of the neighbour, leaving by town portal", "from", r.areaName(cur), "to", r.areaName(next))
+	if terr := r.d.Town.ToTown(ctx); terr != nil {
+		r.e.Log.Warn("travel: town portal failed", "err", terr)
+		return false
+	}
+	s := r.poll()
+	return s != nil && s.Player != nil && r.d.Plan.IsTown(s.Player.Area)
 }
 
 // legFault is a travel error that names the leg that failed: the exit from one area to the next. The fault belongs to
@@ -1612,7 +1656,9 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 	if !hostile() {
 		r.touchWaypointHere(ctx)
 	}
+	cleared := false // a Clear ran this pass
 	if hostile() {
+		cleared = true
 		res, err := r.d.Fighter.Clear(ctx, ClearOpts{Radius: radius, Interlude: r.goldGrab})
 		if err != nil {
 			return err
@@ -1637,12 +1683,21 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 			l.futile = false
 		}
 	}
-	if r.d.Loot != nil {
+	// Loot waits for the fight: a Clear that returned with hostiles still in reach (round cap, a pack that kept coming)
+	// is followed by another Clear on the next pass, not by a walk to the drops (engagefix, review P6/Y16).
+	deferLoot := cleared && r.e.Tune.Bot.HoldEngaged != 0 && hostile()
+	if deferLoot {
+		r.e.Log.Info("loot deferred: hostiles still in reach after the clear")
+	}
+	if r.d.Loot != nil && !deferLoot {
 		if _, err := r.d.Loot.PickUp(ctx, PickOpts{Radius: radius}); err != nil {
 			return fmt.Errorf("pick up: %w", err)
 		}
 	}
 	if !hostile() {
+		if r.shrineStep(ctx, radius) {
+			return nil // the next pass looks again
+		}
 		r.walkBackLoot(ctx, area, hostile)
 		if r.emptyAreaLeave(area) {
 			r.goldBeforeLeaving(ctx, area, radius, hostile)
@@ -1884,26 +1939,32 @@ func (r *Runner) packFullQuiet() bool {
 
 // tripDue reports whether a town trip is due now, cooldown included.
 func (r *Runner) tripDue(s *d2.Snapshot) bool {
+	due, _ := r.tripState(s)
+	return due
+}
+
+// tripState is tripDue that also says whether the trip is an emergency one (engaged.go holds routine trips only).
+func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	plan, emergency, ok := r.choresDue(s)
 	if !ok {
-		return false
+		return false, false
 	}
 	if !emergency && r.holdForReward(s, plan) { // the same hold as needChores: no cancel for a trip that will not start
-		return false
+		return false, emergency
 	}
 	// A routine trip (full pack, worn gear) waits until the boss run is over: it cancels the fight and the boss heals while
 	// the character shops (V live: Blood Raven went back to 100 percent three times). The boss script has its own escape.
 	if r.bossRun.Load() && !emergency {
-		return false
+		return false, emergency
 	}
 	if r.noTP.Load() { // Constraints.NoTownPortal (Ancients): the step must not be interrupted by a trip
-		return false
+		return false, emergency
 	}
 	gap := sec(r.cfg.ResupplyCooldownSec)
 	if emergency {
 		gap /= 4
 	}
-	return r.e.Clock.Now().Sub(r.getLastTrip()) >= gap
+	return r.e.Clock.Now().Sub(r.getLastTrip()) >= gap, emergency
 }
 
 // ---- low life gate -------------------------------------------------------------------------------
@@ -2018,7 +2079,7 @@ func (r *Runner) lowLifeWait(why string) bool {
 	}
 	r.setWhy(WhyWaitHeal, "why", why)
 	r.setState(StateResupplying, why+"; retrying in "+l.lowLifeUntil.Sub(now).Round(time.Second).String())
-	r.e.Clock.Sleep(time.Duration(r.e.Tune.Bot.WatchMs) * time.Millisecond)
+	r.pause(context.Background(), time.Duration(r.e.Tune.Bot.WatchMs)*time.Millisecond) // watched in the field: the chicken line still applies
 	return true
 }
 
@@ -2174,4 +2235,14 @@ func levelGapRefusal(diff string, level, mlvl int) string {
 		return ""
 	}
 	return fmt.Sprintf("clvl %d too far below monster level %d", level, mlvl)
+}
+
+// makeRoomDue is the need-driven part of the left-behind trip: the pack holds something the town will sell and the last
+// trip is at least town.makeRoomMin minutes ago (0 = the rule is off, only the 80 percent line raises the trip).
+func (r *Runner) makeRoomDue(s *d2.Snapshot) bool {
+	gap := time.Duration(r.e.Tune.Town.MakeRoomMin) * time.Minute
+	if gap <= 0 || r.e.Clock.Now().Sub(r.getLastTrip()) < gap {
+		return false
+	}
+	return r.sellable(s) > 0
 }

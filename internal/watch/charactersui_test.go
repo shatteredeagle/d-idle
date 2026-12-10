@@ -142,7 +142,23 @@ ok(refusalText({ code: 'exists', error: 'raw' }, T) === T.refusals.exists && ref
 
 // the page against a fake bot
 let view = JSON.parse(JSON.stringify(LIST)), posts = [], reply = null, getFail = null, rules = RULES, clock = Date.parse('2026-11-15T12:00:00Z');
-const get = async (p) => { if (p === '/api/characters/rules') return rules; return getFail || view; };
+const mkSee = (a, b, c) => [{ clvl: 12, text: a }, { clvl: 18, text: b }, { clvl: 30, text: c }];
+const PLANS = {
+  paladin: { schema: 'watch.setup.plans/1', class: 'paladin', default: 'paladin-normal30-v2', plans: [
+    { id: 'paladin-normal30-v2', name: 'Paladin Hammerdin', shortName: 'Hammerdin', class: 'paladin', group: 'vetted', default: true, identity: 'The magic-hammer Paladin.', playStyle: 'Fights up close with hammers that circle the hero.', proof: '',
+      facts: { shortName: 'Hammerdin', sentence: 'The magic-hammer Paladin.', playsLike: 'Fights up close with hammers that circle the hero.', youWillSee: mkSee('Around level 12 the hero is hitting hard with a blow.', 'By level 18 the hero strikes in quick flurries.', 'By level 30 the hero swings hammers that spiral around it.'), fromLevel: 1, toLevel: 30, continuesTo: 90, respecs: [19], proof: { state: 'untested', text: '' } } },
+    { id: 'paladin_zeal', name: 'Paladin Zealot', shortName: 'Zealot', class: 'paladin', group: 'vetted', default: false, identity: 'Fights up close.', playStyle: 'Fights in melee and keeps swinging.', proof: 'Measured on played heroes.',
+      facts: { shortName: 'Zealot', sentence: 'Melee Paladin that holds Zeal.', playsLike: 'Fights in melee and keeps swinging.', youWillSee: mkSee('Around level 12 the hero swings fast.', 'By level 18 the hero swings faster.', 'By level 30 the hero hits in flurries.'), fromLevel: 1, toLevel: 30, respecs: [], proof: { state: 'measured', text: 'Killed the act boss on a played hero.' } } }],
+    community: [
+    { id: 'sololeveling_paladin_start', buildId: 'sololeveling_paladin', name: 'Opening order, Holy Fire and Zeal', description: 'Tested once: 8 of 8 boss kills at level 18.', group: 'community', facts: null },
+    { id: 'sololeveling_paladin_smiter', buildId: 'sololeveling_paladin', name: 'Smite order from level 2', description: 'Smite first, Holy Bolt next.', group: 'community', facts: null }] },
+  sorceress: { schema: 'watch.setup.plans/1', class: 'sorceress', default: 'sorceress_normal30', plans: [
+    { id: 'sorceress_normal30', name: 'Sorceress Blizzard', shortName: 'Blizzard', class: 'sorceress', group: 'vetted', default: true, identity: 'Teleporting cold caster.', playStyle: 'Fights from range and teleports between packs.', proof: '',
+      facts: { shortName: 'Blizzard', sentence: 'Teleporting cold caster.', playsLike: 'Fights from range and teleports between packs.', youWillSee: mkSee('a', 'b', 'c'), fromLevel: 1, toLevel: 30, respecs: [], proof: { state: 'untested', text: '' } } }], community: [] } };
+let gc = { schema: 'watch.setup.gamecheck/1', installed: true, ready: true, found: true, version: '1.14d', verdict: 'ok', summary: 'The game files are in place.', fix: '', problems: [] };
+const gets = [];
+let updOn = false;
+const get = async (p) => { gets.push(p); if (p === '/api/characters/rules') return rules; if (p === '/api/setup/gamecheck') return gc; if (p === '/api/update/settings') return { available: true, check_on_start: updOn }; if (p.startsWith('/api/plans?class=')) return PLANS[p.split('=')[1]] || { code: 'bad_class', error: 'no class' }; return getFail || view; };
 const post = async (p, b) => { posts.push(p + ' ' + JSON.stringify(b)); return typeof reply === 'function' ? reply(p, b) : reply; };
 const later = (f) => { later.q.push(f); }; later.q = [];
 const page = mountCharacters({ doc, get, post, later, texts: T, now: () => clock });
@@ -231,26 +247,87 @@ reply = { schema: 'watch.characters.result/1', action: 'restore', name: 'Zapp' }
 await find('sheet-go').click();
 ok(posts[0] === '/api/characters/restore {"archive":"Zapp@20261115T120000Z"}' && has('Zapp is back in the list'), 'restore posted and read back');
 
-// create: the rules come from the API, the class chips from its table, hardcore is a note
+// setup (card uisetup): six steps in place of the list, one button per step, the rules from the API
 posts = [];
+view = JSON.parse(JSON.stringify(LIST)); await page.refresh();
 await find('new-top').click();
+const nxt = () => find('setup-next');
+const stepOf = () => page.setupEl.dataset.step;
+ok(stepOf() === 'game' && has('Step 1 of 6: the game') && has(T.gameOk) && !nxt().disabled && doc.activeElement.id === 'cs-setup-h', 'step 1: game ready, focus on the heading');
+ok(page.main.hidden && !page.setupEl.hidden, 'the list gives way to the setup page');
+await nxt().click();
 const nm = all(doc.body).find((n) => n.id === 'cs-name');
-const radios = all(doc.body).filter((n) => n.type === 'radio'), go = () => find('sheet-go');
-ok(radios.length === RULES.classes.length && radios.length === 7 && has('Hardcore is not available yet.') && doc.activeElement === nm, 'class chips from the table, hardcore note, focus');
-ok(go().disabled, 'create starts off');
-nm.value = 'Zapp'; await fire(nm, 'input'); ok(go().disabled && has('already exists'), 'duplicate named in words');
-nm.value = 'Newb'; await fire(nm, 'input'); ok(go().disabled && has('Pick a class.'), 'class needed');
-radios[3].checked = true; await fire(radios[3], 'change');
-ok(!go().disabled && go().textContent === 'Create Newb', 'valid name and class');
+ok(stepOf() === 'name' && doc.activeElement === nm && nxt().disabled, 'step 2: name field focused, Next off');
+nm.value = 'Zapp'; await fire(nm, 'input'); ok(nxt().disabled && has('already exists'), 'duplicate named in words');
+nm.value = 'Newb'; await fire(nm, 'input'); ok(!nxt().disabled, 'valid name');
+await fire(nm, 'keydown', { key: 'Enter', preventDefault() {} });
+const radios = () => all(doc.body).filter((n) => n.type === 'radio');
+ok(stepOf() === 'class' && radios().length === RULES.classes.length && nxt().disabled, 'step 3: classes from the table, Next off until one is picked');
+const paladin = radios().find((r) => r.value === 'paladin'); paladin.checked = true; await fire(paladin, 'change');
+ok(!nxt().disabled, 'class picked');
+await nxt().click();
+ok(gets.includes('/api/setup/gamecheck') && gets.includes('/api/plans?class=paladin') && !gets.includes('/api/hero/build'), 'step 1 reads the game check, step 4 reads the plans of the chosen class');
+ok(stepOf() === 'plan' && has('Hammerdin') && has('The magic-hammer Paladin.') && has('Fights up close with hammers that circle the hero.') && has('Zealot') && has(T.planOwn) && !has('Blizzard'), 'step 4: only this class plans, short names, sentence and how it plays');
+const planRadios = () => radios().filter((r) => r.name === 'cs-plan');
+const checkedPlan = () => planRadios().filter((r) => r.checked).map((r) => r.value);
+ok(checkedPlan().length === 1 && checkedPlan()[0] === 'paladin-normal30-v2' && !nxt().disabled, 'the first vetted plan is preselected on arrival, Next is on');
+ok(planRadios()[planRadios().length - 1].value === '' && !planRadios()[planRadios().length - 1].checked, 'No plan is the last radio and not preselected');
+ok(has(T.planSuggested) && has(T.planSee) && has('By level 30 the hero swings hammers that spiral around it.') && has('Covers levels 1 to 30, then goes on to level 90') && has('Re-spends its points once, at level 19'), 'you will see lines and plan chips');
+ok(has('Killed the act boss on a played hero.') && !has(T.planUnmeasured) && !has('Not measured'), 'a measured proof is shown, no unmeasured line on a card');
+const det = all(doc.body).find((n) => n.tag === 'details' || n.className === 'cs-comm');
+ok(!!det && !det.open && has('Community orders (2)') && has('Not tested by us') && has('Smite order from level 2') && !planRadios().some((r) => /^sololeveling/.test(r.value) && r.checked), 'community orders are folded, named and never preselected');
+ok(!all(doc.body).some((n) => /\bstars?\b|rating/i.test(n.textContent || '')), 'no ratings on a plan card');
+const hammerR = radios().find((r) => r.value === 'paladin_zeal'); hammerR.checked = true; await fire(hammerR, 'change');
+const hammer = radios().find((r) => r.value === 'paladin-normal30-v2'); hammer.checked = true; await fire(hammer, 'change');
+await nxt().click();
+const sw = () => all(doc.body).find((n) => n.dataset && n.dataset.key === 'setup-update-auto');
+ok(stepOf() === 'updates' && has('Step 5 of 6: updates') && has('shows GitHub your internet address') && has('If you skip this step it stays off') && !!sw() && !sw().checked && !!find('setup-update-check') && !nxt().disabled, 'step 5: updates explained in words, the switch starts off, Check now offered, Next on (skipping keeps it off)');
+ok(gets.includes('/api/update/settings') && !posts.some((p) => p.startsWith('/api/update/')), 'the switch is read from the server and nothing is posted by arriving or skipping');
+reply = { ok: true }; sw().checked = true; await fire(sw(), 'change'); await tick();
+ok(posts[posts.length - 1] === '/api/update/setting {"check_on_start":true}' && sw().checked && has('Update check on start is on.'), 'the switch posts the same setting Settings uses and shows it on');
+reply = { ok: false, error: 'refused' }; sw().checked = false; await fire(sw(), 'change'); await tick();
+ok(sw().checked && has('refused'), 'a refused change puts the switch back and says why');
+reply = { ok: true, status: { state: 'idle' } }; await find('setup-update-check').click(); await tick();
+ok(posts[posts.length - 1] === '/api/update/check {}' && has('You are up to date.'), 'Check now posts the check and says the result');
+reply = { ok: true }; sw().checked = false; await fire(sw(), 'change'); await tick();
+await nxt().click();
+const hard = radios().find((r) => r.value === 'hard');
+ok(stepOf() === 'mode' && hard.disabled && has('Hardcore is not available yet.') && has(T.modeSame) && has('Start Newb') && has('Hammerdin'), 'step 5: mode stated plainly, hardcore off, summary');
+posts = [];
 reply = { schema: 'watch.characters.result/1', action: 'create', name: 'Newb' };
 view = Object.assign(JSON.parse(JSON.stringify(LIST)), { switch: { from: 'Holy', to: 'Newb', creating: true, since: 'x' } });
-await go().click();
-ok(posts[0] === '/api/characters {"name":"Newb","class":"paladin"}' && find('strip').textContent.startsWith('Creating Newb'), 'create body from the table id and the creating strip');
-// Escape closes the top sheet
+await nxt().click();
+ok(posts.length === 1 && posts[0] === '/api/characters {"name":"Newb","class":"paladin","plan":"paladin-normal30-v2","hardcore":false}' && find('strip').textContent.startsWith('Creating Newb') && !page.main.hidden && page.setupEl.hidden, 'create body carries the plan, hardcore stays off, creating strip, list back');
+// a class other than the one playing shows its own plans
+posts = []; view = JSON.parse(JSON.stringify(LIST)); page.state.pend = null; await page.refresh();
+await find('new-top').click(); await nxt().click();
+const nmS = all(doc.body).find((n) => n.id === 'cs-name'); nmS.value = 'Sorcy'; await fire(nmS, 'input'); await nxt().click();
+const sorc = radios().find((r) => r.value === 'sorceress'); sorc.checked = true; await fire(sorc, 'change'); await nxt().click();
+ok(stepOf() === 'plan' && has('Blizzard') && has('Fights from range and teleports between packs.') && !has('Hammerdin') && checkedPlan()[0] === 'sorceress_normal30' && !all(doc.body).some((n) => n.className === 'cs-comm'), 'a class that is not playing shows its own plans, the default preselected, no community group when there is none');
+await find('setup-back').click(); await find('setup-back').click(); await find('setup-back').click(); await find('setup-back').click();
+page.closeSetup();
+// a refusal keeps the setup page and says why; Back and Escape work
 view = JSON.parse(JSON.stringify(LIST)); page.state.pend = null; await page.refresh();
-await find('new-top').click(); const sh2 = all(doc.body).find((n) => n.id === 'cs-sheet');
-await fire(sh2, 'keydown', { key: 'Escape', preventDefault() {} });
-ok(sh2.hidden && doc.activeElement === find('new-top'), 'Escape closes and returns focus');
+await find('new-top').click(); await nxt().click();
+const nm2 = all(doc.body).find((n) => n.id === 'cs-name'); nm2.value = 'Newc'; await fire(nm2, 'input'); await nxt().click();
+await find('setup-back').click(); ok(stepOf() === 'name', 'Back goes one step');
+await fire(page.setupEl, 'keydown', { key: 'Escape', preventDefault() {} });
+ok(page.setupEl.hidden && !page.main.hidden && doc.activeElement === find('new-top'), 'Escape leaves the setup page and returns focus');
+// a game that is not ready says so in plain words and blocks Next
+view = Object.assign(JSON.parse(JSON.stringify(LIST)), { caps: { create: false, switch: false, delete: true, restore: true, why: 'a measured run is in progress (D2BOT_RUN)' } });
+await page.refresh(); page.openSetup(find('new-top')); await tick();
+ok(nxt().disabled && has('Creating a hero is off: a measured run') && !!find('setup-recheck'), 'problem in words, check again offered, no Next');
+page.closeSetup();
+// the game files: a missing file is said in words, no path, Next stays off
+view = JSON.parse(JSON.stringify(LIST)); await page.refresh();
+gc = { schema: 'watch.setup.gamecheck/1', installed: true, ready: false, found: true, version: 'unverified', verdict: 'incomplete', summary: 'Some game files are missing.', fix: 'Reinstall the game.', problems: [{ name: 'd2data.mpq', state: 'missing', why: 'the game data' }] };
+page.openSetup(find('new-top')); await tick(); await tick();
+ok(nxt().disabled && has('Some game files are missing.') && has('d2data.mpq is missing: the game data') && !!find('setup-recheck'), 'game files problem in plain words, no Next');
+gc = Object.assign({}, gc, { ready: true, problems: [] }); await find('setup-recheck').click(); await tick();
+ok(!nxt().disabled && has(T.gameOk), 'check again reads the game check again');
+page.closeSetup();
+// no create when the backend cannot
+await page.refresh();
 // no create when the backend cannot
 view = Object.assign(JSON.parse(JSON.stringify(LIST)), { caps: { create: false, switch: false, delete: true, restore: true, why: 'a measured run is in progress (D2BOT_RUN)' } });
 await page.refresh();
@@ -262,5 +339,79 @@ getFail = { code: 'no_save_dir', error: 'x' }; await page.refresh(); ok(has('No 
 getFail = null; view = { schema: 'watch.characters/1', active: '', caps: { create: true, switch: true, delete: true, restore: true }, characters: [], deleted: [] };
 await page.refresh(); ok(has('No saved heroes') && !!find('new-tile-btn'), 'empty list');
 getFail = { }; page.state.view = null; view = null; getFail = null; const g2 = get; 
+// the Setup page opens by itself only after a list call that answered with no hero (release bug 0.1.5: a hero existed but
+// its save folder was not found, the list said no_save_dir, and Setup must not offer to make a new hero over it)
+const fresh = async (listReply, openNew) => {
+  const d2 = { activeElement: null, body: mk('body'), createElement: mk, addEventListener() {}, listeners: {} };
+  const g = async (p) => { if (p === '/api/characters/rules') return RULES; if (p === '/api/setup/gamecheck') return gc; if (p.startsWith('/api/plans?class=')) return PLANS[p.split('=')[1]]; return listReply; };
+  const pg = mountCharacters({ doc: d2, get: g, post, later: () => {}, texts: T, now: () => clock, openNew });
+  await pg.start(); await tick();
+  const vis = all(d2.body).filter((n) => !n.hidden).map((n) => n.textContent).filter(Boolean);
+  return { pg, retry: !!all(d2.body).find((n) => n.dataset && n.dataset.key === 'retry'), has: (x) => vis.some((t) => t.includes(x)) };
+};
+const EMPTY = { schema: 'watch.characters/1', active: '', caps: { create: true, switch: true, delete: true, restore: true }, characters: [], deleted: [] };
+for (const openNew of [false, true]) {
+  let r = await fresh({ code: 'no_save_dir', error: 'the save folder is not known yet' }, openNew);
+  ok(r.pg.setupEl.hidden && !r.pg.main.hidden && r.retry && r.has('No saves yet'), 'no_save_dir shows the retry, not Setup (new=' + openNew + ')');
+  r = await fresh(null, openNew);
+  ok(r.pg.setupEl.hidden && r.retry, 'no answer shows the retry, not Setup (new=' + openNew + ')');
+  r = await fresh({ code: 'list_failed', error: 'x' }, openNew);
+  ok(r.pg.setupEl.hidden, 'a failed list does not open Setup (new=' + openNew + ')');
+}
+let r1 = await fresh(EMPTY, false);
+ok(!r1.pg.setupEl.hidden && r1.pg.main.hidden, 'an answered empty list opens Setup by itself');
+r1 = await fresh(LIST, false);
+ok(r1.pg.setupEl.hidden, 'a list with heroes does not open Setup');
+r1 = await fresh(LIST, true);
+ok(!r1.pg.setupEl.hidden, '?new=1 opens Setup over an answered list');
 console.log(JSON.stringify({ fails }));
 `
+
+// The plan step speaks to a player (card uisetupplan): the plan texts carry no question, no developer word, no rating, and
+// the two lines that must not come back on every card ("Not measured on a played hero yet." and a preselected "My own points").
+func TestCharactersPlanStepWords(t *testing.T) {
+	b, err := webFS.ReadFile("web/characters.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var tx map[string]json.RawMessage
+	if json.Unmarshal(b, &tx) != nil {
+		t.Fatal("characters.json unreadable")
+	}
+	bad := regexp.MustCompile(`(?i)\?|_|\btables?\b|\bbuild\b|\bvariants?\b|auto-?spend|\bapi\b|\bjson\b|\bclvl\b|\bstars?\b|rating|pros|cons|\bbackend\b`)
+	keys := []string{"planSuggested", "planSee", "planRuns", "planRunsOn", "planRespecOne", "planRespecMany", "planUnmeasured", "planLoading", "planCommunity", "planCommunityNote", "planOwn", "planOwnSub", "planNone", "planNoAnswer"}
+	for _, k := range keys {
+		var s string
+		if json.Unmarshal(tx[k], &s) != nil || s == "" {
+			t.Errorf("text %q is missing", k)
+			continue
+		}
+		if bad.MatchString(s) {
+			t.Errorf("text %q is not for a player: %q", k, s)
+		}
+	}
+	var st map[string]json.RawMessage
+	json.Unmarshal(tx["steps"], &st)
+	var plan struct {
+		Intro string `json:"intro"`
+	}
+	json.Unmarshal(st["plan"], &plan)
+	if plan.Intro == "" || bad.MatchString(plan.Intro) || !strings.Contains(plan.Intro, "plan is") {
+		t.Errorf("the what-is-a-plan line is missing or not plain: %q", plan.Intro)
+	}
+	if _, ok := tx["planNotMeasured"]; ok {
+		t.Error("planNotMeasured came back: an identical proof line on every card is noise")
+	}
+	var own string
+	json.Unmarshal(tx["planOwn"], &own)
+	if own != "No plan" {
+		t.Errorf("the last option is called %q, want No plan", own)
+	}
+	js, _ := webFS.ReadFile("web/characters.js")
+	if strings.Contains(string(js), "plan: ''") && !strings.Contains(string(js), "chosen: false") {
+		t.Error("the plan step preselects no plan")
+	}
+	if !strings.Contains(string(js), "post: o.id,") {
+		t.Error("a community order must be created with its own order id, not its build id")
+	}
+}

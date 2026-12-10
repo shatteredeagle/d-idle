@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -49,7 +50,7 @@ const (
 // VaultRoutes are the viewer paths (the page and its files, the two GET routes); VaultPostRoutes the answer ones.
 var (
 	VaultRoutes     = []string{VaultRoute, VaultItemRoute, VaultEquipGet, "/watch/vault", "/watch/vault.js", "/watch/vault-logic.js", "/watch/vault.css", "/watch/vault.json"}
-	VaultPostRoutes = []string{VaultPinRoute, VaultUnpinRoute, VaultDiscardRoute, VaultKeepRoute, VaultRevealRoute, VaultSellRoute, VaultCancelRoute, VaultPromptRoute, VaultMissedRoute, VaultEquipRoute, VaultEquipCancel, VaultCarryRoute, VaultStowRoute, VaultRevealGoldRoute, VaultRevealGoldCancelRoute, VaultSellQuote, VaultMoveRoute, VaultTabsRoute}
+	VaultPostRoutes = []string{VaultPinRoute, VaultUnpinRoute, VaultDiscardRoute, VaultKeepRoute, VaultRevealRoute, VaultSellRoute, VaultCancelRoute, VaultPromptRoute, VaultMissedRoute, VaultEquipRoute, VaultEquipCancel, VaultCarryRoute, VaultStowRoute, VaultRevealGoldRoute, VaultRevealGoldCancelRoute, VaultSellQuote, VaultMoveRoute, VaultTabsRoute, VaultTidyRoute}
 )
 
 // VaultDesk is what the routes need from the bot side (cmd/d2bot/vaultwire.go). Every field is a func read per request, so a
@@ -124,6 +125,10 @@ type VaultActView struct {
 	Reveal VaultRevealView `json:"reveal"`
 	Sell   VaultSellView   `json:"sell"`
 	Prompt *VaultPrompt    `json:"prompt,omitempty"`
+	// Orders is the strip of the page: every order kind in one list (card vaultorders). Hero is "" when the hero is home and
+	// ready, else why the orders that need town wait (town, dead, panel, cursor, nogame).
+	Orders []VaultOrder `json:"orders,omitempty"`
+	Hero   string       `json:"hero,omitempty"`
 }
 
 type VaultRevealView struct {
@@ -206,15 +211,34 @@ type VaultSaleActor interface {
 type VaultSellAll struct {
 	N    int               `json:"n"`
 	Left []VaultSaleReason `json:"left,omitempty"`
+	// Tabs is the same count per tab id (the shelf under vault.ShelfTab): the per-tab "Sell all in Gems (N)" button.
+	Tabs map[string]int `json:"tabs,omitempty"`
 }
 
 // VaultSellAllActor is the optional whole-vault sale of a VaultSaleActor (scope all_sellable). The bot lists the records
 // itself when it runs; ids are never sent. Quote works the plan out without changing anything; IDs is the list the old
 // town-visit queue takes when the instant sale is not available.
 type VaultSellAllActor interface {
-	SellAllQuote(ctx context.Context) VaultSaleQuote
-	SellAll(ctx context.Context, orderID string) (code, why string, sale *VaultSale)
-	SellAllIDs() []string
+	SellAllQuote(ctx context.Context, tab string) VaultSaleQuote
+	SellAll(ctx context.Context, orderID, tab string) (code, why string, sale *VaultSale)
+	SellAllIDs(tab string) []string
+}
+
+// scopeTab reads the scope of a whole-vault or per-tab Order: tab "" for the whole scope word named by all, the tab id for
+// scope "tab" (a real tab or the shelf). ok false answers code and msg; ids are never sent with a scope.
+func scopeTab(st *vault.Store, b *vaultBody, all string) (tab, code, msg string, ok bool) {
+	bad := "scope is " + all + " (the whole vault) or tab with a tab id, without ids"
+	switch {
+	case len(b.IDs) > 0:
+		return "", "scope", bad, false
+	case b.Scope == all && b.Tab == "":
+		return "", "", "", true
+	case b.Scope != bulkid.ScopeTab:
+		return "", "scope", bad, false
+	case b.Tab != vault.ShelfTab && !slices.ContainsFunc(st.Tabs(), func(t vault.Tab) bool { return t.ID == b.Tab }):
+		return "", "tab", "there is no tab " + b.Tab, false
+	}
+	return b.Tab, "", "", true
 }
 
 type VaultSellView struct {
@@ -760,9 +784,9 @@ func intersect(a, b []int) []int {
 func (d *VaultDesk) keepAction(ctx context.Context, r *vault.Rec) VaultAction {
 	switch {
 	case d.Keep == nil:
-		return VaultAction{Reason: "this bot has no Keep queue"}
+		return VaultAction{Reason: "Keeping items from the vault is not available on this hero yet"}
 	case !d.on():
-		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+		return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 	case r.State == vault.KeepQ:
 		return VaultAction{Reason: "already queued: arrives at your next town visit"}
 	case r.State == vault.Kept:
@@ -780,9 +804,9 @@ func (d *VaultDesk) keepAction(ctx context.Context, r *vault.Rec) VaultAction {
 func (d *VaultDesk) revealAction(ctx context.Context, r *vault.Rec) VaultAction {
 	switch {
 	case d.Act == nil:
-		return VaultAction{Reason: "this bot has no Reveal"}
+		return VaultAction{Reason: "this bot has no Identify"}
 	case !d.on():
-		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+		return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 	case r.Identified:
 		return VaultAction{Reason: "it is identified already"}
 	case r.RevQ:
@@ -805,7 +829,7 @@ func (d *VaultDesk) sellAction(ctx context.Context, r *vault.Rec) VaultAction {
 	case d.Act == nil:
 		return VaultAction{Reason: "this bot has no Sell"}
 	case !d.on():
-		return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+		return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 	}
 	inst := false
 	if sa, ok := saleActor(d); ok {
@@ -839,7 +863,7 @@ func (d *VaultDesk) store() *vault.Store {
 // upgradeOf is the placeholder of the capacity meter: the next tier's gain and price from the table, never available until the
 // Ether wallet exists (V7).
 func (d *VaultDesk) upgradeOf() VaultUpgrade {
-	u := VaultUpgrade{Currency: "Ether", Reason: "needs the vault switched on (loot.vault) for the Ether wallet"}
+	u := VaultUpgrade{Currency: "Ether", Reason: "needs the vault switched on for the Ether wallet"}
 	if d.Tiers == nil {
 		return u
 	}
@@ -867,14 +891,14 @@ func (d *VaultDesk) view(ctx context.Context, q vaultQuery, kinds vaultTexts) Va
 	if d.Keep != nil {
 		kv := d.Keep.Progress()
 		if !d.on() {
-			kv.Enabled, kv.Why = false, "the vault is read only while loot.vault is 0"
+			kv.Enabled, kv.Why = false, "the vault is read only because it is switched off in this setup"
 		}
 		v.Keep = &kv
 	}
 	if d.Equip != nil {
 		ok, _, why := d.Equip.Gate(ctx)
 		if !d.on() {
-			ok, why = false, "the vault is read only while loot.vault is 0"
+			ok, why = false, "the vault is read only because it is switched off in this setup"
 		}
 		v.Equip = &VaultEquipFlag{Enabled: ok, Why: why}
 		if de, is := d.Equip.(VaultDirectEquipper); is {
@@ -890,8 +914,8 @@ func (d *VaultDesk) view(ctx context.Context, q vaultQuery, kinds vaultTexts) Va
 	if d.Act != nil {
 		av := d.Act.Act(ctx)
 		if !d.on() {
-			av.Reveal.Enabled, av.Reveal.Why = false, "the vault is read only while loot.vault is 0"
-			av.Sell.Enabled, av.Sell.Why = false, "the vault is read only while loot.vault is 0"
+			av.Reveal.Enabled, av.Reveal.Why = false, "the vault is read only because it is switched off in this setup"
+			av.Sell.Enabled, av.Sell.Why = false, "the vault is read only because it is switched off in this setup"
 			av.Prompt = nil
 		}
 		v.Act = &av
@@ -965,7 +989,7 @@ func sortFacets(l []vaultFacet) {
 }
 
 // VaultDetail is the reply of GET /api/vault/item/<id>: the row plus where it was found, the card's lines and what the
-// buttons may do. Keep and Reveal are listed as unavailable with their slice, so the page words them from here.
+// buttons may do. Keep and Identify are listed as unavailable with their slice, so the page words them from here.
 type VaultDetail struct {
 	Schema  string                 `json:"schema"`
 	Item    VaultItem              `json:"item"`
@@ -983,15 +1007,9 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 	it := vaultRow(r, tip)
 	var lines []string
 	if !it.Identified {
-		lines = append(lines, "Unidentified: the properties are hidden until it is revealed")
+		lines = append(lines, "Unidentified: the properties are hidden until it is identified")
 	}
 	lines = append(lines, "Item level "+strconv.Itoa(r.Ilvl))
-	if r.Sockets > 0 {
-		lines = append(lines, "Sockets: "+strconv.Itoa(r.Sockets))
-	}
-	if r.Eth {
-		lines = append(lines, "Ethereal")
-	}
 	w := map[string]string{}
 	if !r.Found.Time.IsZero() {
 		w["time"] = r.Found.Time.UTC().Format(time.RFC3339)
@@ -1009,7 +1027,7 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 	off := func(ok bool, why string) VaultAction {
 		switch {
 		case readOnly:
-			return VaultAction{Reason: "the vault is read only while loot.vault is 0"}
+			return VaultAction{Reason: "the vault is read only because it is switched off in this setup"}
 		case !live:
 			return VaultAction{Reason: "the item is " + string(r.State)}
 		case !ok:
@@ -1099,6 +1117,7 @@ func (a *VaultAPI) Handler() http.Handler {
 
 type vaultBody struct {
 	IDs     []string `json:"ids"`
+	Tab     string   `json:"tab,omitempty"`     // with scope "tab": the tab the order covers (revealgold, sell, sellquote); a tab id or the shelf
 	Scope   string   `json:"scope,omitempty"`   // revealgold: all_unrevealed names every unrevealed record of the whole vault instead of ids; sell and sellquote: all_sellable
 	OrderID string   `json:"orderId,omitempty"` // sell, all_sellable: the page's idempotent id of the order (a resend never sells twice)
 	Confirm bool     `json:"confirm"`
@@ -1160,6 +1179,9 @@ func (a *VaultAPI) PostHandler(o AnswerOptions, route string) http.Handler {
 	if route == VaultMoveRoute || route == VaultTabsRoute {
 		return a.tabsPost(o, route)
 	}
+	if route == VaultTidyRoute {
+		return a.tidyPost(o)
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var b vaultBody
 		if !policyGate(o, w, r, &b) {
@@ -1171,7 +1193,7 @@ func (a *VaultAPI) PostHandler(o AnswerOptions, route string) http.Handler {
 			st = d.store()
 		}
 		if st == nil {
-			writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "the vault is read only (loot.vault is 0 or there is no vault yet)"})
+			writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "the vault is read only (it is switched off in this setup or there is no vault yet)"})
 			return
 		}
 		if route == VaultRevealGoldCancelRoute {
@@ -1212,8 +1234,8 @@ func (a *VaultAPI) PostHandler(o AnswerOptions, route string) http.Handler {
 			return
 		}
 		if route == VaultRevealGoldRoute && b.Scope != "" {
-			if b.Scope != bulkid.ScopeAllUnrevealed || len(b.IDs) > 0 {
-				writeJSON(w, http.StatusBadRequest, policyReply{Code: "scope", Error: "scope is all_unrevealed, without ids"})
+			if _, code, msg, ok := scopeTab(st, &b, bulkid.ScopeAllUnrevealed); !ok {
+				writeJSON(w, http.StatusBadRequest, policyReply{Code: code, Error: msg})
 				return
 			}
 			a.goldRoute(w, r, d, route, &b)
@@ -1302,13 +1324,17 @@ func (a *VaultAPI) sellAll(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 	if ok {
 		all, ok = sa.(VaultSellAllActor)
 	}
-	if b.Scope != "all_sellable" || len(b.IDs) > 0 || !ok {
-		writeJSON(w, http.StatusBadRequest, policyReply{Code: "scope", Error: "scope is all_sellable, without ids (and this bot must have Sell all)"})
+	tab, code, msg, scoped := scopeTab(d.store(), b, "all_sellable")
+	if !scoped || !ok {
+		if scoped {
+			code, msg = "scope", "this bot must have Sell all"
+		}
+		writeJSON(w, http.StatusBadRequest, policyReply{Code: code, Error: msg})
 		return
 	}
 	on, why := sa.SaleOn(r.Context())
 	if route == VaultSellQuote {
-		q := all.SellAllQuote(r.Context())
+		q := all.SellAllQuote(r.Context(), tab)
 		if !on && q.Why == "" {
 			q.Why = why
 		}
@@ -1320,7 +1346,7 @@ func (a *VaultAPI) sellAll(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 		return
 	}
 	if on {
-		code, msg, sale := all.SellAll(r.Context(), b.OrderID)
+		code, msg, sale := all.SellAll(r.Context(), b.OrderID, tab)
 		rep := vaultReply{Done: []string{}, Sale: sale}
 		if code != "" {
 			writeJSON(w, http.StatusConflict, policyReply{Code: code, Error: msg})
@@ -1346,7 +1372,7 @@ func (a *VaultAPI) sellAll(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 		writeJSON(w, http.StatusConflict, policyReply{Code: code, Error: why})
 		return
 	}
-	ids := all.SellAllIDs()
+	ids := all.SellAllIDs(tab)
 	if len(ids) == 0 {
 		writeJSON(w, http.StatusConflict, policyReply{Code: "state", Error: "nothing in the vault can be queued for sale now"})
 		return
@@ -1403,7 +1429,7 @@ func (a *VaultAPI) sellNow(w http.ResponseWriter, r *http.Request, d *VaultDesk,
 // of every refusal; the page reads the state back from GET. Sell needs confirm (it turns an item into gold).
 func (a *VaultAPI) act(w http.ResponseWriter, r *http.Request, d *VaultDesk, route string, b *vaultBody) {
 	if d.Act == nil {
-		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot has no Reveal or Sell"})
+		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot has no Identify or Sell"})
 		return
 	}
 	var res []VaultKeepResult
@@ -1456,7 +1482,7 @@ func (a *VaultAPI) act(w http.ResponseWriter, r *http.Request, d *VaultDesk, rou
 // failure; the page reads the state back from GET, so a toast never says more than what the store holds.
 func (a *VaultAPI) keep(w http.ResponseWriter, r *http.Request, d *VaultDesk, b *vaultBody) {
 	if d.Keep == nil {
-		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "this bot has no Keep queue"})
+		writeJSON(w, http.StatusConflict, policyReply{Code: "off", Error: "Keeping items from the vault is not available on this hero yet"})
 		return
 	}
 	if b.Target != "" && b.Target != vault.WhereStash && b.Target != vault.WhereInv {

@@ -448,7 +448,7 @@ async function loadLayout1() {
 function postJSON(answerBase, path, body) {
   return fetch(answerBase + path, {
     method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}),
-  }).then((r) => r.json()).catch(() => { toast('bad', 'the answer route is not reachable'); return null; });
+  }).then((r) => r.json()).catch(() => { toast('bad', 'd.idle did not answer. Reload the page and try again.'); return null; });
 }
 
 function setupLayout(conf, sel, answerBase, ckRoots, ckList) {
@@ -776,11 +776,11 @@ async function setupMenu(sel) {
   const host = document.querySelector('.d-band-status .d-links');
   if (!nv || !host) return;
   try { await Promise.race([nv.ready, new Promise((_, no) => setTimeout(() => no(new Error('no nav')), 3000))]); } catch (e) { return; }
-  if (document.getElementById('btn-reset')) return;
+  if (document.querySelector('[data-key="reset-open"]')) return;
   const more = nv.moreButton();
   const tools = [], hero = [], presets = []; // the sheet's groups: Hero, Tools and the layout presets
-  for (const id of ['btn-layout', 'btn-help']) { const b = document.getElementById(id); if (b) tools.push(b); }
-  nv.drop('help'); // this screen has the Help drawer and the Layout group itself
+  for (const id of ['btn-layout']) { const b = document.getElementById(id); if (b) tools.push(b); }
+  nv.drop('help'); // this screen has the Help drawer (its own Help button stays in the band) and the Layout group itself
   const labelsItem = ui.btn('Item labels', { size: 'sm', variant: 'ghost' }); // the video tile's Labels button, so a tile in a drawer or a phone tab is still one tap away
   labelsItem.dataset.key = 'labels-menu';
   labelsItem.setAttribute('aria-label', 'Item labels: show or hide the names of items on the ground');
@@ -804,10 +804,10 @@ async function setupMenu(sel) {
   document.addEventListener('d2:nav', (e) => { // Help opens its drawer in place
     if (e.detail && e.detail.id === 'help') { e.preventDefault(); openDrawer('onboarding', more); window.dispatchEvent(new Event('d2help')); }
   });
-  const rb = ui.btn('Reset', { size: 'sm', variant: 'ghost' });
+  const rb = ui.btn('Restart the bot', { size: 'sm', variant: 'ghost' });
   rb.dataset.key = 'reset-open';
-  rb.setAttribute('aria-label', 'Reset bot (leaves the game and rejoins)');
-  rb.addEventListener('click', () => document.dispatchEvent(new CustomEvent('d2:reset-ask', { detail: { from: more } })));
+  rb.setAttribute('aria-label', 'Restart the bot (leaves the game and rejoins)');
+  rb.addEventListener('click', () => document.dispatchEvent(new CustomEvent('d2:reset-ask', { detail: { from: more, confirm: true } }))); // from this menu it asks first
   const sb = ui.btn('Send support bundle...', { size: 'sm', variant: 'ghost' });
   sb.dataset.key = 'support-open';
   sb.setAttribute('aria-label', 'Help: send a support bundle to the owner');
@@ -839,12 +839,7 @@ async function setupMenu(sel) {
     labelsItem.hidden = !b || b.hidden;
     if (b) labelsItem.setAttribute('aria-pressed', b.getAttribute('aria-pressed') || 'false');
   });
-  // the break-glass Reset: always visible in the band, one tap, no confirm (resetui.js wires it)
-  const rbtn = ui.btn('Reset', { size: 'sm', variant: 'ghost' });
-  rbtn.id = 'btn-reset';
-  rbtn.classList.add('d-reset-btn');
-  rbtn.dataset.key = 'reset-header';
-  host.append(rbtn);
+  // Help sits in the band where the Reset button was (the review's D5); the restart is in this menu, with a confirm
 }
 
 function choosePreset(name) {
@@ -1018,7 +1013,7 @@ async function start() {
     syncBand(parts.root.parentElement);
   }
   Object.values(bands).forEach(syncBand);
-  mountReset({ ui, toast, doc: document, button: document.getElementById('btn-reset'), later: (fn, ms) => setTimeout(fn, ms),
+  mountReset({ ui, toast, doc: document, button: null, later: (fn, ms) => setTimeout(fn, ms),
     post: (path, body) => postJSON(answerBase, path, body),
     get: (path) => fetch(path, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null) });
   mountPause({ ui, toast, doc: document, later: (fn, ms) => setTimeout(fn, ms),
@@ -1029,9 +1024,9 @@ async function start() {
   mountLootRules({ ui, toast, doc: document, overlays,
     get: (path) => fetch(path, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     put: (path, body) => fetch(answerBase + path, { method: 'PUT', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
-      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'the answer route is not reachable'); return null; }),
+      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'd.idle did not answer. Reload the page and try again.'); return null; }),
     post: (path, body) => fetch(answerBase + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
-      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'the answer route is not reachable'); return null; }) });
+      .then((r) => r.json().then((j) => ({ status: r.status, j }))).catch(() => { toast('bad', 'd.idle did not answer. Reload the page and try again.'); return null; }) });
   mountSupport({ ui, toast, doc: document, post: (path, body) => postJSON(answerBase, path, body),
     get: (path) => fetch(path, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null) });
   if (qs.get('lootrules') === '1') document.dispatchEvent(new CustomEvent('d2:lootrules-ask', { detail: {} })); // Settings > Rules links here from every page

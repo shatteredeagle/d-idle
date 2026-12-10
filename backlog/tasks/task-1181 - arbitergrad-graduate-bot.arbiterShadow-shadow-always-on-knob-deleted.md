@@ -1,7 +1,7 @@
 ---
 id: TASK-1181
 title: 'arbitergrad: graduate bot.arbiterShadow (shadow always on, knob deleted)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T01:15:00Z'
@@ -35,6 +35,7 @@ owns:
 exclusive: []
 result: "GRADUATED bot.arbiterShadow: shadow always on, knob and off branch deleted, key in env.RetiredKnobs, ledger default-on, docs/knobs.md regenerated. Offline only, not verified live."
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

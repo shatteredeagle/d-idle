@@ -377,7 +377,7 @@ func TestAct5CampaignWithReader(t *testing.T) {
 	g := newAct45(true, 5, 10)
 	driveAct45(t, g, task.NormalAct5(task.Act5Options{Merc: true}), false)
 	checkAct5(t, g)
-	if pos(g.Log, "kill:"+task.BossShenk) < 0 || pos(g.Log, "talk:Larzuk:sockets") < 0 {
+	if pos(g.Log, "kill:"+task.BossShenk) < 0 || pos(g.Log, "talk:Larzuk:"+task.PickSocketsChoice) < 0 {
 		t.Fatalf("siege missing: %v", g.Log)
 	}
 	if pos(g.Log, "hire:5:Bash") < 0 {

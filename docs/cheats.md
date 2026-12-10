@@ -21,7 +21,7 @@ Reading is always allowed. Writing is allowed for SETUP, INSTRUMENTATION, DIAGNO
   without one is refused and still written to the ledger (reason `(none)`).
 - Actor = `Request.Actor`, else `$D2BOT_AGENT`, else `unknown`. `tools/live.sh` does not forward env to the remote run, so pass
   `--actor NAME` to d2cheat.
-- Character allowlist (Testy, Botty, Navi, Combi, Towni, Booti, Multi; case-insensitive). Memory cheats read the name from the
+- Character allowlist (`internal/cheat/policy.go` `Allowed`, the source of truth; case-insensitive; V: read from the file 2026-12-03: Testy, Botty, Navi, Combi, Towni, Booti, Multi, Palli, Palli2, Amazi, Necki, Druki, Assi, Barby, Ladlive). Memory cheats read the name from the
   running game, save cheats from the file header (and the file name must match it). Anything else is refused.
 - Offline only: memory cheats read `GameInfo` (RVA 0x3A0438: server ip +0x37, account +0x8D, realm +0xD5) and refuse if any is
   non-empty. VERIFIED LIVE that all three are empty in single player; what Battle.net fills in is UNVERIFIED (we never go online).
@@ -31,14 +31,23 @@ Reading is always allowed. Writing is allowed for SETUP, INSTRUMENTATION, DIAGNO
 - The ledger must be writable before anything is applied. Memory edits are made per instance: `tools/live.sh multi d2cheat ...`
   (i5 only for this agent; other agents use their own agent name).
 
+## SETUP-EQUIPPED: the fixed gear tier (ADR 0033, user decision 2026-12-02)
+> Display label since 2026-12-06: a clean SETUP-EQUIPPED run prints as Verified (kit); see [process/run-labels.md](process/run-labels.md). The tag below is the internal one.
+
+Gear written before `d2cheat runstart`, zero gameplay writes after the start; levels, skills, quests and boss kills are earned. A scenario says `pre.gear_tier: "<class>/T<n>"`; `BuildSetup` wears exactly the items of `data/gearTiers/<class>.json` (worn seeds: give, find the unit, wear) and refuses a `pre.worn` item that is not in the table. If gear is ALL the pre writes the ledger tag is `SETUP-EQUIPPED` with the tag `gear_tier=<class>/T<n>`; any other pre write (level, gold, items, position, merc, ...) keeps the run CHEATED (the tier is still recorded); a write after the start makes the ledger line CHEATED too, and `Validate` refuses SETUP-EQUIPPED without `writes_after_start` 0. A result is worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)" only when the worn set read at the end still matches the table, else "having started in the fixed kit"; never "uncheated" or "earned gear". It never speaks for a release (`ReleaseView`). A save that went through a gear verb has the hero save provenance `setup-equipped` (`herosave.go`): its runs are SETUP-EQUIPPED and `SaveManifest.Validate` refuses it in the earned chain; a corpus set cannot be `lab-played` without the producing run's EARNED ledger line, and never when that run carries a gear tag (any case). "Writes after start" counts the accepted mutating commands of the bot's d2d (command journal) next to the refusals; a row with write needs (`item.create`, `item.equipdirect`, `vault.paygold`, `vault.creditgold`, `flag.item-verbs`) is CHEATED or SETUP-only, never SETUP-EQUIPPED or EARNED. The tier needs the hero's level: `GearTier.Clvl` is enforced, so a fresh clvl 1 hero gets no tier.
+
+Staged runs (tier-up): `pre.gear_tier` with `pre.from_save: <key>` of an EARNED save (played-clone or lab-played) at or above the tier's clvl (the runner reads the level before the first give and blocks below it). The whole tier is applied again, every table slot, before the runstart marker; the ledger line is SETUP-EQUIPPED with `gear_tier=` and `from_save` set, and the save it exports is `setup-equipped`, never EARNED. Chaining a second tier from that save is not allowed: start the next stage from an EARNED save again (V offline unit tests; U live: the give, the equip requirement check and the worn read have not run on the fork).
+
+Fork gaps (U, nothing patched here): no verb makes a runeword (Stealth), a unique chosen by name or a magic ring, or gears the mercenary; `debug equip` wears normal quality only, so the unique Steelclash (give q7, then wear) is unproven live and the tier rows stay "setup-equipped" only once the worn read at runstart matches the table (U).
+
 ## Policy for fresh test characters (M1, 2026-10-30)
 Applies to characters made by `tools/soak/fresh.sh` (names in `tools/soak/fresh-names.txt`, see [fresh-character.md](fresh-character.md)).
 - Those names are NOT on the built-in allow-list (`internal/cheat.Allowed`), deliberately unchanged: no cheat can touch them unless someone
   names them with `D2CHEAT_ALLOW=Freshb` (or the allow file) for one task. Adding a name there is a decision to note in the report.
-- Baseline for any gate soak (G1, G2, 24 h): NO cheats at all, ever, on that character. Not before the run, not during.
+- Baseline for any gate soak (Gate 1 to 3; G1 and G2 are retired names, decisions.md "Gate names"): NO cheats at all, ever, on that character. Not before the run, not during.
 - The only planned exception is the merc probe (plan-v2 M4): gold only (`d2cheat gold`), with a reason, on a character that is then
   retired from gates. Level, XP, stats, god and save edits on a fresh character make it a debugging character, not a gate character.
-- Rule: a character that appears in the ledger (any kind, also refused or failed lines) never counts toward a gate. `soak24.sh preflight <iN> NAME`
+- Rule: a fresh character that appears in the ledger (any kind, also refused or failed lines) never counts toward a gate as an EARNED run. The one exception is the SETUP-EQUIPPED held-out check (section "SETUP-EQUIPPED" above): its gear writes are ledgered before the start and it is labelled SETUP-EQUIPPED, never EARNED. `soak24.sh preflight <iN> NAME`
   and `soak24.sh start ... --char NAME` WARN when the ledger on the worker host has an entry for NAME (`tools/soak/ledgercheck.sh`); the warning is
   advisory, the verdict is made by whoever reads the soak report: write "cheated, not a gate run" into it.
 

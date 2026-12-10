@@ -1,4 +1,4 @@
-// Loadout tab (card loadouteditor; design docs/design/combat-loadout-2026-11-28.md section 5): the hero's skill bar from
+// Fighting tab (cards loadouteditor and uifighting; the file keeps its name; design docs/design/combat-loadout-2026-11-28.md section 5): the hero's skill bar from
 // GET /api/loadout. Following a preset the bar is read-only and the editable parts are greyed with a dotted underline;
 // "Make it mine" copies it into a draft the player orders (the lane layout of loadoutlanes.js: grip, Alt+arrow keys, the arrow buttons), Save sends
 // PUT /api/loadout with the revision it was loaded at, Undo steps the draft back or, with no draft, restores the save
@@ -100,11 +100,12 @@
     var v = view;
     $('lometa').textContent = [v.hero, v.class, v.level ? 'level ' + v.level : ''].filter(Boolean).join(' - ');
     var cur = (v.presets || []).filter(function (p) { return p.follow === v.follow; })[0];
+    var sum = $('losummary'); clear(sum);
+    (v.summary || []).forEach(function (l) { sum.appendChild(el('p', 'lo-line', l)); });
     $('lofollow').textContent = dirty() ? 'Your own list (draft)' : v.follow === '' ? 'Your own list' : 'Following: ' + (cur ? cur.label : v.follow);
     $('loceiling').hidden = !v.ceiling; $('loceiling').textContent = v.ceiling || '';
     $('loproblem').hidden = !v.problem; $('loproblem').textContent = v.problem || '';
     tools(); bar(); notes(); tray(); saveLine(); wordsCard();
-    $('losurv').textContent = v.survival || '';
     listeners.forEach(function (f) { try { f(); } catch (e) {} });
   }
 
@@ -152,7 +153,7 @@
     sel.addEventListener('change', function () { if (sel.value !== '') follow(sel.value); });
     t.appendChild(sel);
     if (editable && view.presets && view.presets.some(function (p) { return p.follow === 'auto'; })) {
-      var a = btn('Auto', function () { follow('auto'); }); a.id = 'loauto'; a.setAttribute('aria-pressed', String(!dirty() && view.follow === 'auto')); a.disabled = busy; t.appendChild(a);
+      var a = btn('Pick for me', function () { follow('auto'); }); a.id = 'loauto'; a.setAttribute('aria-pressed', String(!dirty() && view.follow === 'auto')); a.disabled = busy; t.appendChild(a);
     }
     if (editable && following() && !dirty()) { var m = btn('Make it mine', makeMine, 'primary'); m.id = 'lomine'; m.disabled = busy; t.appendChild(m); }
     if (editable && (view.follow === '' || dirty())) { var b = btn('Back to the example', function () { follow('example'); }, 'ghost'); b.id = 'loback'; b.disabled = busy; t.appendChild(b); }
@@ -192,7 +193,7 @@
   function wordsCard() {
     var list = (words && words.words) || [], u = $('lowords'); clear(u);
     $('lowordsc').hidden = !list.some(function (w) { return w.state !== 'hidden'; });
-    $('lowordsmeta').textContent = words && words.stash ? 'stash ' + gold(words.stash) : '';
+    $('lowordsmeta').textContent = words && words.stash ? 'You have ' + gold(words.stash) : '';
     list.forEach(function (w) {
       var li = el('li', 'lo-wordrow'); li.setAttribute('data-word', w.id); li.setAttribute('data-state', w.state);
       li.appendChild(el('span', 'lo-word-name', w.label));
@@ -205,7 +206,7 @@
         li.appendChild(el('span', 'lo-tag', T.notEarned));
         if (w.how) li.appendChild(el('span', 'lo-cap', w.how));
       } else {
-        li.appendChild(el('span', 'lo-price', gold(w.price)));
+        li.appendChild(el('span', 'lo-price', 'Costs ' + gold(w.price)));
         var b = btn('Learn', function () { buy(w); }, 'primary'); b.setAttribute('aria-label', 'Learn ' + w.label + ' for ' + gold(w.price)); b.disabled = busy || !w.ok;
         li.appendChild(b);
         if (!w.ok && w.why) li.appendChild(el('span', 'lo-tag', w.why)).setAttribute('data-sev', 'warn');
@@ -278,7 +279,7 @@
       }
       if (j.code === 'conflict') { say(T.conflict); draft = null; past = []; load(); return; }
       say(j.error || ('error ' + j.status)); render();
-    }).catch(function () { busy = false; say('The answer route is not reachable.'); render(); });
+    }).catch(function () { busy = false; say('d.idle did not answer. Reload the page and try again.'); render(); });
   }
 
   // a Buy press: one order key per press, the price the page showed (the server pays its own price or refuses)
@@ -290,27 +291,32 @@
       busy = false;
       if (j.ok) say(T.bought + w.label + '.'); else say(j.error || ('error ' + j.status));
       loadWords();
-    }).catch(function () { busy = false; say('The answer route is not reachable.'); render(); });
+    }).catch(function () { busy = false; say('d.idle did not answer. Reload the page and try again.'); render(); });
   }
 
   function loadWords() {
     return fetch('/api/loadout/words', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
       words = j && j.schema === 'watch.loadoutwords/1' ? j : null;
       if (view) render();
-      if (toWords && words && words.words && words.words.length) { toWords = false; $('lowordsc').scrollIntoView(); }
+      if (toWords && words && words.words && words.words.length) { toWords = false; openAdvanced(); $('lowordsc').scrollIntoView(); }
     }).catch(function () { words = null; });
   }
 
   function load() {
     fetch('/api/loadout', { cache: 'no-store' }).then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); }).then(function (j) {
       if (j.schema === 'watch.loadout/1') { view = j; if (!dirty()) render(); return; }
-      $('lobar').hidden = true; $('lotools').hidden = true; $('lorule').hidden = true;
-      $('lofollow').textContent = j.code === 'not-ready' ? T.notReady : j.code === 'off' ? T.off : (j.error || T.off);
+      $('lobar').hidden = true; $('lotools').hidden = true; $('lorule').hidden = true; $('loadvanced').hidden = true;
+      var sm = $('losummary'); clear(sm);
+      sm.appendChild(el('p', 'lo-line', j.code === 'not-ready' ? T.notReady : j.code === 'off' ? T.off : (j.error || T.off)));
       if (j.code === 'not-ready') setTimeout(load, 5000);
     }).then(function () { if (view) { $('lobar').hidden = false; $('lotools').hidden = false; $('lorule').hidden = false; loadWords(); } })
-      .catch(function () { $('lofollow').textContent = T.off; });
+      .catch(function () { var sm = $('losummary'); clear(sm); sm.appendChild(el('p', 'lo-line', T.off)); });
   }
 
+  // Advanced stays folded unless the address asks for it (?advanced=1, ?words=1) or the click flow frames the page
+  function openAdvanced() { var d = $('loadvanced'); if (d) d.open = true; }
+  if (/[?&](advanced=1|frame=1)/.test(location.search)) openAdvanced();
+  if (window.dPlanBand && $('band')) window.dPlanBand.mount($('band'), { href: '/watch/points' });
   document.addEventListener('click', function () { if (tipFor) hideTip(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
   load();

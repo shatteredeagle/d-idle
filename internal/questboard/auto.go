@@ -28,11 +28,16 @@ type AutoOptions struct {
 	HoldMin  int // no auto-start this long after the player paused or reset (quests.autoHoldMin)
 	GapMin   int // at least this long between two auto-started chunks (quests.autoGapMin)
 	DayCap   int // at most this many auto-started chunks per 24 hours; 0 means none (quests.autoDayCap)
+	// The park release (release.go): a parked chunk stops holding the board after ReleaseMin minutes (0: never) and is
+	// retried by the board at most ReleaseRetries times on a doubling wait, then only after the hero changed.
+	ReleaseMin     int  // quests.parkReleaseMin
+	ReleaseRetries int  // quests.parkReleaseRetries
+	All            bool // quests.autoAll: every autoStart allowed quest counts as opted in; the board hands in its own chunks at any time
 }
 
 // DefaultAutoOptions are the values of the knobs.
 func DefaultAutoOptions() AutoOptions {
-	return AutoOptions{DelaySec: 20, AwayMin: 10, HoldMin: 15, GapMin: 30, DayCap: 6}
+	return AutoOptions{DelaySec: 20, AwayMin: 10, HoldMin: 15, GapMin: 30, DayCap: 6, ReleaseMin: 10, ReleaseRetries: 3}
 }
 
 func mins(n int) time.Duration {
@@ -46,6 +51,14 @@ func mins(n int) time.Duration {
 type AutoInput struct {
 	Paused bool // the player's pause (or a freeze) is on
 	Calm   bool // not in a fight: a start now disturbs nothing
+	// The hero's state for the retry rule of autoStart ready quests (see Try).
+	Level int
+	Torso bool
+	Merc  bool
+	// The wake of a released chunk whose timed retries are spent (release.go): the gold carried and stashed, and a
+	// fingerprint of the worn gear ("" unknown: never a change).
+	Gold int
+	Kit  string
 }
 
 // AutoKind is what a tick did.
@@ -80,6 +93,7 @@ type autoState struct {
 	muted   map[string]bool // chunks whose countdown the player cancelled, until they leave the offer
 	tried   map[string]bool // chunks the board handed in (or tried to) this process
 	why     string          // why an opted-in offer does not start now, in words
+	lastIn  AutoInput       // the input of the last tick (ReleaseHolds words the rows with it)
 	logged  string          // the last why that was logged, so a lasting reason logs once
 }
 
@@ -117,6 +131,13 @@ func (e *Exec) awayAt(now time.Time, o AutoOptions) bool {
 	return now.Sub(ref) >= mins(o.AwayMin)
 }
 
+// autoAll reports the knob quests.autoAll (every allowed quest counts as opted in).
+func (e *Exec) autoAll() bool {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.o.Auto.All
+}
+
 // Away reports whether no watch client has asked for the board for AwayMin minutes.
 func (e *Exec) Away() bool { return e.AutoState().Away }
 
@@ -146,6 +167,7 @@ func (e *Exec) setWhyLocked(why string) {
 	e.ax.why = why
 	if why != e.ax.logged {
 		e.ax.logged = why
+		e.journalHold(why)
 		if why != "" {
 			e.o.Log("quest auto-start held back", "why", why)
 		}
@@ -206,15 +228,10 @@ func (e *Exec) AwayEvents() ([]AutoEvent, error) {
 // plan's event log, so a restart cannot reset them.
 func (e *Exec) autoGate(plan Plan, in AutoInput, now time.Time) string {
 	o := e.o.Auto
+	if why := e.stateGate(in, now); why != "" {
+		return why
+	}
 	switch {
-	case in.Paused:
-		return "the bot is paused"
-	case !e.ax.hold.IsZero() && now.Sub(e.ax.hold) < mins(o.HoldMin):
-		return "you paused or reset a moment ago"
-	case !in.Calm:
-		return "a fight is on"
-	case e.o.Mode == "idle":
-		return "the mode is idle, which waits for you"
 	case o.DayCap <= 0:
 		return "auto-start is limited to zero starts a day"
 	}
@@ -240,16 +257,36 @@ func (e *Exec) autoGate(plan Plan, in AutoInput, now time.Time) string {
 	return ""
 }
 
+// stateGate is the part of autoGate that every start by the board obeys, the release retry too (it has no rate limit of
+// its own beyond its back-off). Callers hold ax.am.
+func (e *Exec) stateGate(in AutoInput, now time.Time) string {
+	switch {
+	case in.Paused:
+		return "the bot is paused"
+	case !e.ax.hold.IsZero() && now.Sub(e.ax.hold) < mins(e.o.Auto.HoldMin):
+		return "you paused or reset a moment ago"
+	case !in.Calm:
+		return "a fight is on"
+	case e.o.Mode == "idle":
+		return "the mode is idle, which waits for you"
+	}
+	return ""
+}
+
 // autoCandidate is the first opted-in chunk whose offer is safe, and a held-back reason for the first opted-in chunk
 // that is not. Only the word `safe` qualifies: risky, too hard and unknown never start by themselves.
-func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int) (Ref, string, string) {
+func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) (Ref, string, string) {
 	var held string
 	for _, v := range vs {
-		if !plan.AutoStart(diff, v.ID) {
+		q, err := e.b.Quest(v.ID)
+		selfStart := err == nil && q.AutoStart == "ready" // the act boss quest: no opt-in, the knob quests.board is the consent
+		if !selfStart && !plan.AutoStart(diff, v.ID) && !e.o.Auto.All {
 			continue
 		}
-		q, err := e.b.Quest(v.ID)
-		if err != nil || q.AutoStart != "allowed" {
+		if err != nil || (q.AutoStart != "allowed" && !selfStart) {
+			if err == nil && e.o.Auto.All && !plan.AutoStart(diff, v.ID) {
+				continue // opted in by the knob, not by the player: a never quest is silently not auto
+			}
 			if held == "" {
 				held = v.Title + " is marked auto but the quest is never auto-started"
 			}
@@ -267,6 +304,20 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int) (Ref, string, 
 				}
 				continue
 			}
+			if why := releaseHold(e.o.Auto, plan.releaseOf(Difficulties[diff], v.ID, cv.ID), in, e.o.Now()); why != "" {
+				if held == "" {
+					held = v.Title + ": " + why
+				}
+				continue
+			}
+			if selfStart {
+				if why := retryWhy(plan, q, cv.ID, Difficulties[diff], in); why != "" {
+					if held == "" {
+						held = v.Title + ": " + why
+					}
+					continue
+				}
+			}
 			return Ref{v.ID, cv.ID}, v.Title, ""
 		}
 		if !ready && held == "" {
@@ -274,6 +325,21 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int) (Ref, string, 
 		}
 	}
 	return Ref{}, "", held
+}
+
+// openWhy is the held-back reason while a chunk is open: which one, and its stored status or park code.
+func openWhy(plan Plan, diff int, o []Ref) string {
+	r := o[0]
+	d := Difficulties[diff]
+	for _, run := range plan.Runs {
+		if run.Quest == r.Quest && run.Chunk == r.Chunk && run.Diff == d && run.Status.Live() {
+			if run.Code != "" {
+				return fmt.Sprintf("%s is open (%s: %s)", ChunkKey(r.Quest, r.Chunk), run.Status, run.Code)
+			}
+			return fmt.Sprintf("%s is open (%s)", ChunkKey(r.Quest, r.Chunk), run.Status)
+		}
+	}
+	return ChunkKey(r.Quest, r.Chunk) + " is open"
 }
 
 // AutoTick is one tick of the controller: it counts a start down, starts the chunk, or hands in a chunk the board
@@ -295,20 +361,33 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 		e.ax.hold = now
 		e.dropPendingLocked("the bot is paused")
 	}
-	away := e.awayAt(now, e.o.Auto)
+	e.ax.lastIn = in
+	away := e.awayAt(now, e.o.Auto) || e.o.Auto.All
 	e.ax.am.Unlock()
 
+	e.autoRetryTick(plan, diff, in, now) // a parked boss counts as open below: lift it first when the retry rule allows
+	if _, ok := e.releaseTick(in, now); ok {
+		// a park older than quests.parkReleaseMin no longer holds the board: derive again, the other quests are free
+		if vs2, _, _, err := e.derive(); err == nil {
+			vs = vs2
+		}
+	}
+	if p2, _, err := e.st.Load(); err == nil {
+		plan = p2
+	}
 	o := e.open(vs, plan, diff)
 	if len(o) > 0 {
 		e.ax.am.Lock()
 		e.dropPendingLocked("a quest dialogue or hand-in is open")
-		if e.ax.pending == nil && e.ax.why == "" {
-			e.ax.logged = ""
+		if e.ax.pending == nil {
+			// say what the controller waits for, and log it again whenever it changes (an open or parked chunk used to leave the
+			// first held-back reason on the page for the whole run)
+			e.setWhyLocked(openWhy(plan, diff, o))
 		}
 		e.ax.am.Unlock()
 		return e.autoHandInLocked(vs, plan, diff, o, in, away), nil
 	}
-	cand, title, held := e.autoCandidate(vs, plan, diff)
+	cand, title, held := e.autoCandidate(vs, plan, diff, in)
 	e.ax.am.Lock()
 	// a muted countdown stays muted while its chunk is still on offer
 	for k := range e.ax.muted {
@@ -332,6 +411,12 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 			e.setWhyLocked(reason)
 		}
 		e.ax.am.Unlock()
+		if cand.Quest == "" {
+			// no quest wants the board by itself: a chunk the board released may go again once its back-off is over
+			if act, ok := e.parkRetryLocked(vs, plan, diff, in, now); ok {
+				return act, nil
+			}
+		}
 		return AutoAct{}, nil
 	}
 	if why := e.autoGate(plan, in, now); why != "" {
@@ -359,6 +444,9 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 	ev := AutoEvent{At: now.UTC(), Quest: cand.Quest, Chunk: cand.Chunk, Kind: EvAutoStart, Away: away}
 	if err := e.acceptLocked(vs, plan, diff, cand.Quest, cand.Chunk, &ev); err != nil {
 		return AutoAct{}, err
+	}
+	if q, err := e.b.Quest(cand.Quest); err == nil && q.AutoStart == "ready" {
+		e.noteTry(cand.Quest, cand.Chunk, Difficulties[diff], in, now)
 	}
 	e.o.Log("quest auto-started", "quest", cand.Quest, "chunk", cand.Chunk, "away", away)
 	return AutoAct{Kind: AutoStarted, Quest: cand.Quest, Chunk: cand.Chunk}, nil
@@ -424,4 +512,106 @@ func (p Plan) autoRecord(diff int, quest, chunk string) bool {
 		}
 	}
 	return false
+}
+
+func (e *Exec) noteTry(quest, chunk, diff string, in AutoInput, now time.Time) {
+	t := Try{Quest: quest, Chunk: chunk, Diff: diff, At: now.UTC(), Level: in.Level, Torso: in.Torso, Merc: in.Merc}
+	if err := e.st.AddTry(t); err != nil {
+		e.o.Log("quest auto: attempt not saved", "chunk", ChunkKey(quest, chunk), "err", err)
+	}
+}
+
+// retryWhy is the retry rule of a quest the board starts by itself: the first attempt needs nothing; the next waits for a
+// changed state (levels gained, a filled body slot, a revived merc) and the attempts are capped (quest data autoRetry). ""
+// means the attempt may go; otherwise the words say what it waits for.
+func retryWhy(plan Plan, q Quest, chunk, diff string, in AutoInput) string {
+	if q.AutoRetry == nil {
+		return ""
+	}
+	tries := plan.triesOf(diff, q.ID, chunk)
+	if len(tries) == 0 {
+		return ""
+	}
+	if len(tries) >= q.AutoRetry.Max {
+		return fmt.Sprintf("boss_failed: %d attempts by itself are spent; it waits for you", len(tries))
+	}
+	last := tries[len(tries)-1]
+	if in.Level >= last.Level+q.AutoRetry.Levels || (in.Torso && !last.Torso) || (in.Merc && !last.Merc) {
+		return ""
+	}
+	return fmt.Sprintf("the last attempt was at level %d; the next waits for %d more levels, body armour or a living merc", last.Level, q.AutoRetry.Levels)
+}
+
+// autoRetryTick lifts the park of a boss quest the board started itself when the retry rule allows (a changed state,
+// attempts left), and stops for good when the cap is spent: the chunk stays parked and a bossFailed event says so once.
+// A park of a quest the player started is the player's to clear. Callers hold e.mu.
+func (e *Exec) autoRetryTick(plan Plan, diff int, in AutoInput, now time.Time) {
+	if !e.o.SM || in.Paused || !in.Calm {
+		return
+	}
+	d := Difficulties[diff]
+	m, err := e.st.LoadSM(e.smDone())
+	if err != nil {
+		return
+	}
+	for _, r := range m.Live(e.b, d) {
+		if r.Status != RunParked || closureExempt(r) || r.Code == "game_failed" || worldPark(r.Code) { // no_exit, no_path: the pause policy's timer (ResumeTick)
+			continue
+		}
+		q, err := e.b.Quest(r.Quest)
+		if err != nil || q.AutoStart != "ready" {
+			continue
+		}
+		tries := plan.triesOf(d, r.Quest, r.Chunk)
+		if len(tries) == 0 {
+			continue
+		}
+		why := retryWhy(plan, q, r.Chunk, d, in)
+		if why == "" {
+			e.autoRetry(r, d, in, now)
+			return
+		}
+		if len(tries) >= q.AutoRetry.Max {
+			e.bossFailedOnce(plan, r, tries[len(tries)-1], why)
+		}
+	}
+}
+
+func (e *Exec) autoRetry(r Run, diff string, in AutoInput, now time.Time) {
+	err := e.st.UpdateSM(e.smDone(), func(m *SM) error {
+		_, _, err := m.Retry(e.b, diff, r.Quest, r.Chunk, false, now)
+		return err
+	})
+	if err != nil {
+		e.o.Log("quest board: boss retry not saved", "chunk", ChunkKey(r.Quest, r.Chunk), "err", err)
+		return
+	}
+	key := ChunkKey(r.Quest, r.Chunk)
+	delete(e.rs, key)
+	e.noteTry(r.Quest, r.Chunk, diff, in, now)
+	if err := e.st.AddAutoEvent(AutoEvent{At: now.UTC(), Quest: r.Quest, Chunk: r.Chunk, Kind: EvAutoRetry, Away: e.awayAtLocked(now),
+		Note: fmt.Sprintf("after %d deaths, now level %d", r.Deaths, in.Level)}); err != nil {
+		e.o.Log("quest board: boss retry event not saved", "err", err)
+	}
+	e.o.Log("quest board: boss park lifted by the retry rule", "chunk", key, "level", in.Level)
+	if u, ok := e.act.(unparker); ok {
+		if q, err := e.b.Quest(r.Quest); err == nil {
+			if c, err := q.ChunkByID(r.Chunk); err == nil {
+				u.Unpark(q, c)
+			}
+		}
+	}
+}
+
+func (e *Exec) bossFailedOnce(plan Plan, r Run, last Try, why string) {
+	for _, ev := range plan.AutoLog {
+		if ev.Kind == EvBossFailed && ev.Quest == r.Quest && ev.Chunk == r.Chunk && !ev.At.Before(last.At) {
+			return
+		}
+	}
+	if err := e.st.AddAutoEvent(AutoEvent{At: e.o.Now().UTC(), Quest: r.Quest, Chunk: r.Chunk, Kind: EvBossFailed, Note: why}); err != nil {
+		e.o.Log("quest board: boss_failed event not saved", "err", err)
+		return
+	}
+	e.o.Log("quest board: boss_failed", "chunk", ChunkKey(r.Quest, r.Chunk), "why", why)
 }

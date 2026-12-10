@@ -1,0 +1,176 @@
+{
+ "version": "didle.geartiers/1",
+ "class": "Amazon",
+ "source": "U: item codes and requirements from memory of the 1.14d base tables (reqs listed in the test geartier_amazon_test.go; docs/gear.md V gives Hunter's Bow dex 28 and the quiver in the left hand), bow path of the default table amazon_bow_normal30 (stats from its rows: str 27 and dex 28 from clvl 14, the rest vitality), so bow and armour stay inside 27 str / 28 dex. Card amazonfull (2471). Fixed, never earned: SETUP-EQUIPPED",
+ "note": "Fixed Normal gear tiers for the Amazon arena (card amazonfull). quality 0 is the code's normal quality. T18 and T22 carry the same items on purpose: the default table spends every stat point on vitality after clvl 13, so no Normal base item beyond them is wearable (str 27, dex 28). The bow is listed first and the quiver second: the start Javelin and Buckler hold both hands, so the seeding takes the Buckler off before the bow (V arena smoke 2026-12-06: BLOCKED 'twohand a second item would have to come off').",
+ "tiers": {
+  "T14": {
+   "clvl": 14,
+   "entry": {
+    "clvl": 14,
+    "clvl_margin": 1,
+    "gold_max": 2240,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the tested Amazon level, purse as the Paladin and Barbarian rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "hbw"
+    },
+    {
+     "slot": "lhand",
+     "code": "aqv"
+    },
+    {
+     "slot": "torso",
+     "code": "hla"
+    },
+    {
+     "slot": "head",
+     "code": "skp"
+    },
+    {
+     "slot": "gloves",
+     "code": "vgl"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, charms, +skills gear and the javelin are not worn; the quiver arrives with whatever quantity the give verb makes (U), the ammo chore refills it"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T18": {
+   "clvl": 18,
+   "entry": {
+    "clvl": 18,
+    "clvl_margin": 1,
+    "gold_max": 2880,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the tested Amazon level, purse as the Paladin and Barbarian rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "hbw"
+    },
+    {
+     "slot": "lhand",
+     "code": "aqv"
+    },
+    {
+     "slot": "torso",
+     "code": "stu"
+    },
+    {
+     "slot": "head",
+     "code": "hlm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, charms, +skills gear and the javelin are not worn; the quiver arrives with whatever quantity the give verb makes (U), the ammo chore refills it"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T22": {
+   "clvl": 22,
+   "entry": {
+    "clvl": 22,
+    "clvl_margin": 1,
+    "gold_max": 3520,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the tested Amazon level, purse as the Paladin and Barbarian rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "hbw"
+    },
+    {
+     "slot": "lhand",
+     "code": "aqv"
+    },
+    {
+     "slot": "torso",
+     "code": "stu"
+    },
+    {
+     "slot": "head",
+     "code": "hlm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, charms, +skills gear and the javelin are not worn; the quiver arrives with whatever quantity the give verb makes (U), the ammo chore refills it"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  }
+ }
+}

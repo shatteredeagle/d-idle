@@ -1,0 +1,37 @@
+# Labels and claims: what a run may be called
+
+> status: current (task govlabels, owner decisions 2026-12-03 from the governance review). Sources: [docs/cheats.md](../cheats.md), [ADR 0033](../adr/0033-setup-equipped.md), [ADR 0014](../adr/0014-memory-writes-allowed-no-crutch.md), GLOSSARY "SOLID".
+
+## 1. The three run labels
+> Display words since 2026-12-06: Unverified, Verified (kit), Earned (play), derived from the tags below. Definitions, mapping and rules: [run-labels.md](run-labels.md). The internal tags in this section are unchanged.
+
+Every measured run carries exactly one label, set by the ledger (`d2cheat ledger --since-run <run>`), not by the author.
+
+| label | meaning |
+|---|---|
+| **EARNED** | Zero gameplay writes before the start that give power (no gear, level, gold, item, skill) and zero after. Hero is fresh or a played / lab-played save. |
+| **SETUP-EQUIPPED** | The fixed gear tier of `data/gearTiers/<class>.json` written BEFORE `runstart` through the ledger (tag `gear_tier=<class>/T<n>`), zero writes after the start. Levels, skills, quests and the boss kill are earned (the hero starts from a played clone). Any other pre write breaks the label. |
+| **CHEATED** | Any gameplay-affecting write after the start, a pre write outside the tier kit, a missing `runstart` marker, or a bot path that needs a write. |
+
+A CHEATED run counts toward nothing (gate, baseline, verdict). It may still test that a mechanic loads.
+
+## 2. Claim wording
+- SETUP-EQUIPPED pass: "kills <boss> wearing the fixed <class>/T<n> kit (setup-equipped)". Only when the worn set read at the end matches the table; otherwise "having started in the fixed kit".
+- EARNED pass: "kills <boss> uncheated". Never use it for a setup-equipped run.
+- Never: "uncheated", "earned gear" or "solid" for a SETUP-EQUIPPED run without the qualifier. Use the glossary forms: "solid (earned)" and "kit-solid <class>/T<n> (setup-equipped)".
+- kit-solid certifies a hero at the gate's own level with the tier for that level, a capped purse, the gate's potions and the merc as the gate says (owner decision 2026-12-04). A kit-solid result MAY speak for the first release, only through the certification rule: a runner verdict on a committed `official.*` row at a commit on main, stop condition in the row, launched by a mechanical agent that fixes nothing. A hand-judged result is exploratory by definition.
+- First-release pass rule: 8 kills of 10 fresh held-out seeds per class, one attempt per code version, runner-judged. 2 of 3 is a smoke bar and never supports the word "solid" (`release_rule` in `data/seeds/heldout.json`).
+- Clock: budgets are in virtual minutes; wall time is only a VOID cap. The release claim also needs one real-time twin run per class on the shipping engine.
+- Arena results are direction only (which of two arms is better) unless the arena hero is faithful (kit, stats, skills as in the staged runs) and n is at least 8 per cell, runner-judged; only then may one set a readiness level. The gate rows Paladin 15/14 (+retreat) and Sorceress 18 are PROVISIONAL until re-derived (evidence and rules: [boss-arena](boss-arena.md), card arenagates).
+- "Boss kill" means the quest boss run ending `killed=true` with the quest word changing; a `combat kill` log line is not a boss kill.
+- The checklist of what else a run must hold equal is [variable-control](variable-control.md).
+- Every record carries `writes after start: N`; N above 0 means CHEATED.
+
+## 3. Evidence tags
+V = verified (say how: log lines, ledger, test), S = secondary (derived or read from another source), U = unverified. A claim without a tag is read as U. A pass is stated only from V lines.
+
+## 4. When a run counts toward a gate
+- Label is EARNED, or SETUP-EQUIPPED where the gate names kit-solid.
+- Seeds are the held-out seeds of `data/seeds/heldout.json`; the release rule is `release_rule` there (8 of 10 fresh seeds per class). The 2-of-3 sets (101 to 103, 104 to 106) are smoke results. Seed 13 and every earlier seed are exploratory: tune on them, never count them.
+- Nothing was tuned on a held-out seed. A rerun after a fix, even on 101 to 103, is exploratory only.
+- The character is not in the cheat ledger as a CHEATED or IMPOSSIBLE hero (`docs/probes/test-characters.md`).

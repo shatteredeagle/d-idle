@@ -1,7 +1,7 @@
 ---
 id: TASK-1329
 title: 'guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T23:55:00Z'
@@ -24,6 +24,7 @@ owns:
   - "tools/ci/"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

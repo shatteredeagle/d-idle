@@ -55,15 +55,15 @@ func (d *VaultDesk) massPreview(ctx context.Context, st *vault.Store, act *Vault
 	var key string
 	if c != nil {
 		// Version first, then read the records: a write in between only makes the next poll recompute.
-		key = fmt.Sprintf("%d|%v|%d|%d|%d|%v|%d|%v|%d|%d|%d|%v|%s|%s", st.Version(), r.Free, r.Charges, r.EtherPer, r.Balance, r.Methods, d.ScrollGold,
-			gi.On, gi.ScrollGold, gi.Stash, gi.ConfirmAt, gi.Decode, gi.Why, order)
+		key = fmt.Sprintf("%d|%v|%d|%d|%d|%v|%d|%v|%d|%d|%d|%v|%s|%s|%s", st.Version(), r.Free, r.Charges, r.EtherPer, r.Balance, r.Methods, d.ScrollGold,
+			gi.On, gi.ScrollGold, gi.Stash, gi.ConfirmAt, gi.Decode, gi.Why, gi.WhyCode, order)
 		c.mu.Lock()
 		if c.hasMass && c.store == st && c.massKey == key {
 			m, b := c.mass, c.bar
 			var g *VaultGoldInfo
 			if c.gold != nil {
 				cp := gi
-				cp.Unrevealed = c.gold.Unrevealed
+				cp.Unrevealed, cp.UnrevealedTabs = c.gold.Unrevealed, c.gold.UnrevealedTabs
 				g = &cp
 			}
 			c.mu.Unlock()
@@ -79,6 +79,7 @@ func (d *VaultDesk) massPreview(ctx context.Context, st *vault.Store, act *Vault
 	var g *VaultGoldInfo
 	if hasGold {
 		gi.Unrevealed = len(bulkid.UnrevealedIDs(recs, gi.Decode))
+		gi.UnrevealedTabs = bulkid.UnrevealedByTab(recs, gi.Decode)
 		g = &gi
 	}
 	act.Reveal.Mass, act.Reveal.Bar, act.Reveal.Gold = &m, b, g

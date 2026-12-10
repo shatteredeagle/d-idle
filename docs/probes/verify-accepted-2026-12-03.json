@@ -1,0 +1,1792 @@
+{
+ "date": "2026-12-03",
+ "basis": "ADR 0031",
+ "count": 255,
+ "items": [
+  {
+   "id": "TASK-1113",
+   "title": "vault2: store reservation for the instant sale, merc crash journal, fix1 path",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 20,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1049",
+   "title": "mercvault: Equip from the Vault onto the mercenary (instant)",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 19,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1181",
+   "title": "arbitergrad: graduate bot.arbiterShadow (shadow always on, knob deleted)",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 19,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1095",
+   "title": "fix1: vault item flows keep the displaced item, serialise orders, journal",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 17,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1096",
+   "title": "fix7: arbiter A1-A4 fixes, admission differ lines, target and migration doc",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 16,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1283",
+   "title": "gradwave-bot: bot.portalGuard graduates default-on, knob deleted",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 13,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1284",
+   "title": "gradwave-combat: combat.threatDodge graduates default-on, knob deleted",
+   "reason_class": "tooling-offline",
+   "risk_score": 12,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1285",
+   "title": "gradwave-quests: quests.boardSM, quests.refusalPark and",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 12,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1436",
+   "title": "winwatchdog: Windows RSS sampler for the d2d watchdog",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 12,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1082",
+   "title": "auraflap: Holy Fire and Might no longer swap with the crowd count",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 11,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1437",
+   "title": "respec4: free respec town chore against fakes (slice 4, offline)",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 11,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1439",
+   "title": "respec5: wire respec chore into cmd/d2bot (slice 5, offline)",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 11,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1473",
+   "title": "upd6-dashboard: Adapter implementing watch.Updater for the portable updater, DIDLE_BUNDLE_DIR wiring in d2bot, banner copy",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 11,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-787",
+   "title": "autoalloc: Automatic Allocate Skills slice, respec knobs, currency design",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 11,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1486",
+   "title": "bannerkind: status Kind and bundle ready-banner",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 10,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1071",
+   "title": "questresume: pause policy for death parks, campaign counter under the board,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 9,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1445",
+   "title": "winfix2: Windows hero reload, patch accepted, long path, console close",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 9,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1052",
+   "title": "charmvault: charms flow into the Vault, player Carry and Stow",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1061",
+   "title": "diffgo: player-facing go for the difficulty hop (ops verb, persisted go,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1068",
+   "title": "flakearb: fix TestArbiterControlGoldFarmAndRecovery load flake",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1079",
+   "title": "relaunches: reason line per relaunch, refusal-storm top reasons",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1080",
+   "title": "recoverydeath: no-potion recovery farm takes the safest area",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1089",
+   "title": "xplostfalse: no false xp lost after a relaunch, planned leaves log INFO,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1211",
+   "title": "tabwire: the recorder runs the vault tab chain (dry run before walking, AddAt,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1410",
+   "title": "bundle2: stand-alone app slice 2, bundle assembly, first-run wizard, patch",
+   "reason_class": "plan-data",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1421",
+   "title": "bundlefix: launcher check/dry-run never prompt, env diff, class labels",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1514",
+   "title": "electronretire: retire the Electron tray app (archive code, docs, workflow)",
+   "reason_class": "tooling-offline",
+   "risk_score": 8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1204",
+   "title": "tabstore: vault store gains tab positions, move and tab events, unit records,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1219",
+   "title": "shopwire: vault tab shop wired in d2bot (Shop hooks, Resume at the bot step,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1223",
+   "title": "cubeback: player-driven vault cube backend, POST /api/vault/cube consumes",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1224",
+   "title": "cubewire: wire the vault cube desk into d2bot (Desk, Observe from snapshots,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-985",
+   "title": "agencyp3: Agency P3 and importer: share and import build files, kolbot list",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1164",
+   "title": "adfix: signalShim reads boot.pid with a start-time column",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1208",
+   "title": "forkcube: read-only fork verb cube make and the d2dctl client",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1423",
+   "title": "ctrlauncher: container calls didle plan, drift test",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1425",
+   "title": "respecdesign: design the free Akara respec at build transitions",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1451",
+   "title": "didleversion: didle --version, settings schema, data/VERSION",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1465",
+   "title": "upd7-ci: didle-release workflow, fork pins, user setup doc",
+   "reason_class": "tooling-offline",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1483",
+   "title": "linuxlibs: Linux bundle runtime libraries and glibc floor",
+   "reason_class": "tooling-offline",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1485",
+   "title": "rc1c: re-cut the d.idle release candidate as 0.1.2",
+   "reason_class": "tooling-offline",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1491",
+   "title": "vfix: VERSION contract and Linux library gate",
+   "reason_class": "tooling-offline",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1497",
+   "title": "hireactor: dark merc rehire hire actor and wiring",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1498",
+   "title": "rc1d: re-cut the d.idle release candidate as 0.1.3",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-726",
+   "title": "dlv-cast-verbs: input caps cast-unit, cast-point, cast-hold",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-991",
+   "title": "advisor1: runeword and cube advisor, shrines, status reflexes (R14)",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1074",
+   "title": "mercaura: class merc aura from classtraits mercAura (HirePolicy takes the",
+   "reason_class": "plan-data",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1086",
+   "title": "devupdatefix: dev-update works when labrun is local, stages per run, names its",
+   "reason_class": "tooling-offline",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1112",
+   "title": "grad1: graduate dark-launch knobs that ran clean on the sandboxes",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1115",
+   "title": "fix7b: review-11 defects of fix3/fix7 (arbiter back-off, watchdog heartbeat,",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1153",
+   "title": "bootpid: boot.pid guard survives container restart; flip waits for container",
+   "reason_class": "tooling-offline",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1178",
+   "title": "admissiongrad: graduate bot.admission, admit decides, knob retired",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1216",
+   "title": "tabshop: vault tab shop orders paid with stash gold (plain tabs, affinity",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1225",
+   "title": "cubeui: the cube panel in the vault page (pick vault items and stacks,",
+   "reason_class": "plan-data",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1227",
+   "title": "loadoutexec: one seam where a loadout writes the Fighter's rotation,",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1229",
+   "title": "loadoutwire: the hero's loadout plays in d2bot, GET/PUT /api/loadout with",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1287",
+   "title": "autoallocgrad: graduate agency.autoAlloc with a per-hero Auto-spend toggle",
+   "reason_class": "tooling-offline",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1407",
+   "title": "bundle1: stand-alone app slice 1, portable folder launcher",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1417",
+   "title": "bundlestack: merge patchwire and bundleaccess, fix TestRunEndToEnd race",
+   "reason_class": "tooling-offline",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1431",
+   "title": "respecgold: gold respec as an earned meta unlock (addendum)",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1432",
+   "title": "respecgate2: gold respec has no unlock gate (section 8 update)",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1441",
+   "title": "bundleargs: bundle d2d default args and didle --check without a hero",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1470",
+   "title": "relkey: release public key and GPL-3.0 text",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-970",
+   "title": "admit1: P4 admission function MayEnter(area, purpose) and",
+   "reason_class": "plan-data",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-982",
+   "title": "bsmchk: boardsm checker: questspec rules 12 to 14 in the merge gate (card 8 of",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1055",
+   "title": "skillcapretire: retire resource.skillCapPerLevel",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1090",
+   "title": "farmresetretire: farm loop always on (flip bot.farmReset to default, remove",
+   "reason_class": "tooling-offline",
+   "risk_score": 4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1166",
+   "title": "zoneretire: retire bot.zoneModel and its zone-model code path",
+   "reason_class": "tooling-offline",
+   "risk_score": 4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1195",
+   "title": "warpgrad: graduate nav.warpRead (always on, knob retired)",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-770",
+   "title": "levelobjects: object presets of all rooms feed the waypoint, tree, stones and",
+   "reason_class": "tooling-offline",
+   "risk_score": 4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1124",
+   "title": "ops4: check.py fails a card whose front matter is not valid YAML; new_task.py",
+   "reason_class": "tooling-offline",
+   "risk_score": 3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1170",
+   "title": "loadoutspec: design spec for the player-built combat loadout",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1171",
+   "title": "lootspec: design spec, loot vault player agency (filter, wealth band, UI cube)",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1348",
+   "title": "skb-sorc-lightning-plans: rework or retire the Lightning plan tables",
+   "reason_class": "plan-data",
+   "risk_score": 3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1495",
+   "title": "rehire: bare dead merc rehire rule, knob merc.rehireRatio (dark)",
+   "reason_class": "tooling-offline",
+   "risk_score": 3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1051",
+   "title": "akarafix: hand-in tap is observable and cannot go stale",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1054",
+   "title": "vaultpoll: cheap vault poll (cached preview, windowed query)",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1057",
+   "title": "townguard: short-gold hand-over in the guard refusal, route knob text, nav",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1060",
+   "title": "advisorwire: bot-side stock and Return screen advice (text only)",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1070",
+   "title": "fieldstate: hand the return leg to the fighter when hostiles are near",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1076",
+   "title": "racefix: board hand-in reads a stale world cache (confirming instead of done",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1078",
+   "title": "zonepace: zone picker forgets old hardness, drops zones far below the hero",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1081",
+   "title": "refusalpark: park identical coded refusals as refused_repeatedly, skip rung 4",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1088",
+   "title": "holereach: zone picker drops unreachable areas, hole fallback needs the kit",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1094",
+   "title": "fix3: review 3 fixes (pack stance, recovery area, band, aura, corpses)",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1111",
+   "title": "cls1: Druid and Barbarian playable offline (decide rows, plans, scenarios)",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1117",
+   "title": "fix8b: missing combat profile parks loudly, one mana need for kit, shop and",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1146",
+   "title": "ledexec: retire three dark knobs, graduate paletteFeed and loot.vault, two",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1152",
+   "title": "herogen: plan and spec for a legit-constrained test-hero generator",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1186",
+   "title": "lootspec2: loot/vault design spec v2 (stash tabs with grid space, gold tab",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1187",
+   "title": "loadoutspec2: amend the combat loadout spec with the 2026-11-28 user decisions",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1226",
+   "title": "loadoutmodel: the didle.loadout/1 data model, validation, store and presets",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1233",
+   "title": "nav-tele-info: first Teleport hop per level logs at info",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1288",
+   "title": "diffreadygrad: graduate bot.diffReadyV2 (per-class readiness, opt-in hop)",
+   "reason_class": "graduated-knob-or-behaviour-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1289",
+   "title": "breakerdrop: drop automatic skill skipping; keep cast expectation recording as",
+   "reason_class": "tooling-offline",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1352",
+   "title": "tomeid: UnitStats answers carried items before the player on a shared unit id",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1365",
+   "title": "manakit: shop buys the mana the road guard demands",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1367",
+   "title": "sorcfloor: Sorceress cloister/jail entry 18 and one more Frost Nova",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1371",
+   "title": "pointsbusy: a busy leveler result no longer freezes the level",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1372",
+   "title": "linkwait: the d2dworld arrival link wait ends on danger or no progress",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1379",
+   "title": "sorcstd: Sorceress cold table follows the community-standard order",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1424",
+   "title": "bundledocs: end-user quickstart for the portable bundle",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1457",
+   "title": "selfupdate-design: stand-alone user-clicked self-update design",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1458",
+   "title": "windrill3: Windows drill 3 of the bundle (D2D_USER_DIR) on the test PC",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1508",
+   "title": "msdllnote: licence note for the Microsoft runtime DLLs",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1509",
+   "title": "belt4: Paladin belt holds 4 healing potions until the mana columns",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-604",
+   "title": "boardmoderace: fix the data race on the task waypoint map in the quest board tests",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1033",
+   "title": "necroteeth: the Necromancer casts its main skill, not plain Attack",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1058",
+   "title": "diffready: per-class ready-for-next-difficulty predicate (opt-in hop)",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1097",
+   "title": "fix8: builds-as-data fixes from fable review 8",
+   "reason_class": "tooling-offline",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1101",
+   "title": "labtriage: classify the lab night 2026-11-28 results, fix scenario-side",
+   "reason_class": "tooling-offline",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1109",
+   "title": "cls2: Amazon and Assassin playable offline as data",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1167",
+   "title": "cuberetire: retire bot.cubeJobs and the bot''s cube chore",
+   "reason_class": "tooling-offline",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1168",
+   "title": "plannerclose: shadow planner always on, planner mode 2 drive superseded and",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1290",
+   "title": "blockedtier: a blocked skill status in the capability table; loadouts refuse",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1319",
+   "title": "vaultrecipes: recipe book over the vault cube (hidden ingredients until",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1337",
+   "title": "revealanim: reveal animation layer, per-row cards with group_reveals, miss",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1357",
+   "title": "onboardroute: serve the tour files (onboarding.js|css|json) and fix",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1364",
+   "title": "routeban: ban check follows the waypoint hop",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1408",
+   "title": "licchk: GPL and licence checklist for the standalone bundle",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1447",
+   "title": "sorcmana: mana kit floor fits the hero''s pool (F3)",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1479",
+   "title": "rc1prep: licence files for the first release candidate bundle",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1482",
+   "title": "licfix: verified licence texts for the didle-v0.1.0 bundles",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-314",
+   "title": "uifix: watch panels stuck in the loading state (hero polls starved the",
+   "reason_class": "ui-cosmetic",
+   "risk_score": 1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1125",
+   "title": "sec2: security follow-up to the Fable reviews: report scrubber leaks, watch",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1207",
+   "title": "appetite: the bot''s pickup appetite band on wealth, shown as a status light",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1212",
+   "title": "tabui: vault page becomes stash tabs (tab bar, footprint grid, drag to move,",
+   "reason_class": "plan-data",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1220",
+   "title": "shopui: vault shop sheet, affinity editor, currency tab view and the main-tab",
+   "reason_class": "plan-data",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1230",
+   "title": "loadouteditor: the Loadout tab, a skill bar of slots the player orders, Auto",
+   "reason_class": "plan-data",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1362",
+   "title": "vaultfilterreset: vault forgets the slot filter at boot and shows a Filter",
+   "reason_class": "plan-data",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1370",
+   "title": "pal12deaths: why Paladin clone seed 12 died 8 times in the Barracks",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1374",
+   "title": "hammerorder: Hammer from clvl 18 in the v2 Paladin table",
+   "reason_class": "plan-data",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1403",
+   "title": "pickitfix: runeword base rows name only usable words",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1430",
+   "title": "respec1: free respec schema, validation and planner (slice 1, offline)",
+   "reason_class": "design-or-research",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1435",
+   "title": "respec3: free respec effective rows, ratchet, export note, Needs-you text",
+   "reason_class": "design-or-research",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1494",
+   "title": "mercecon: merc revive cost, gold budget and merc choice",
+   "reason_class": "docs-or-research-only",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-716",
+   "title": "wpstep: waypoint step layout waypoints and step timeout policy",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-762",
+   "title": "town9: viewer, GET /api/townplan and the Town plan card",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": 0,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1022",
+   "title": "necroaudit: Necromancer audit and default table fix",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1064",
+   "title": "townwire: bind /api/townplan in d2bot, upkeep sources behind the chores bit",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1069",
+   "title": "logsink: bot operational log to stdout and a rotating file, d2bot ops log",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1085",
+   "title": "questauto-visible: show which ready quest chunks wait for the Start tap",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1099",
+   "title": "fix2: fable review 2 HIGH fixes (stored counters, coded refusals, resume for",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1122",
+   "title": "sweep1: sweep of the 13 fable reviews of 2026-11-28, untracked findings",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1128",
+   "title": "sweep2: second review sweep, OPEN findings re-verified against main,",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1129",
+   "title": "zone5: zone model supply cap rows, caster opens in a field not a graveyard",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1148",
+   "title": "mergefix: one local preflight command (tools/preflight-local.sh) that runs the",
+   "reason_class": "tooling-offline",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1205",
+   "title": "tabplace: pure vault tab placer and data/vault/tabs.json",
+   "reason_class": "plan-data",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1210",
+   "title": "tabapi: vault API serves tabs, positions, footprints and stacks; batch move",
+   "reason_class": "plan-data",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1325",
+   "title": "sorcstall: a Sorceress in the field keeps walking the guarded road on a",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1341",
+   "title": "plateau2: a cleared late field means a fresh game, not a field below the floor",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1433",
+   "title": "respec2: free respec token reader, hero state and table resolution (slice 2,",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1449",
+   "title": "sorcmerc: reach-level hero claims the free Rogue after Blood Raven",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1468",
+   "title": "necrosummons: why Raise Skeleton and Corpse Explosion do not show in the",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1504",
+   "title": "palboard: Paladin quest-flow Proving Ground row (tap driver, free Rogue)",
+   "reason_class": "tooling-offline",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1506",
+   "title": "sorcboard: Sorceress quest-flow Proving Ground rows (tap driver, free Rogue)",
+   "reason_class": "tooling-offline",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-759",
+   "title": "town7: short-gold priority table as data and handover",
+   "reason_class": "offline-code-unit-proof",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-766",
+   "title": "countess3b: boss presets on d2d from the navigator's world; Countess found,",
+   "reason_class": "design-or-research",
+   "risk_score": -1,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1056",
+   "title": "act2chunks: Act 2 chunks on the step executor (Radament, chests, amulet,",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1063",
+   "title": "classkeys: main-attack keys for every class, profile skills by name, merc aura",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1281",
+   "title": "gradwave: evidence and verdict for the 19 enabled ledger rows; bot.farmReset",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1294",
+   "title": "skb-sorc-lightning: block Lightning and Chain Lightning (broken on the lab",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1320",
+   "title": "vaultcubedrawer: vault page top bar and the Horadric Cube as a drawer beside",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1322",
+   "title": "levelplateau: Paladin clvl 15-24 plan keeps the Catacombs to clvl 24",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1323",
+   "title": "vaultglue: the cube frees vault cells (a place the vault knows), Filter on/off",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1347",
+   "title": "revealonce: the reveal intro animation plays at most once per reveal (client",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1500",
+   "title": "palroute: Paladin route diff 1 and belt split to clvl 23",
+   "reason_class": "design-or-research",
+   "risk_score": -2,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1067",
+   "title": "gearcopy: gear builds read internal/plandata, no second copy",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1087",
+   "title": "townapply: SME town profile rows as data, beltSlots condition and tierFloor",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1118",
+   "title": "evid1: evidence log lines and Proving Ground scenarios for the NOT YET",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1121",
+   "title": "road4: d2shadow, offline digest of the shadow log lines (admission, planner,",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1162",
+   "title": "legitbit: Den of Evil quest bit 0 is U in the legit audit",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1169",
+   "title": "userlook: dismiss user-look conditions, synthetic proof is enough",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1174",
+   "title": "mgmtfix: instant lane keeps its capabilities after a town visit",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1206",
+   "title": "filterscope: player loot filter as rules scope vault (main-tab door), toggle,",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1235",
+   "title": "fromsave: pre.from_save stages a hero save set from a lab corpus",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1317",
+   "title": "wireframekey: wireframe key and UI card warn",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1321",
+   "title": "vaultfilterbase: vault filter base item list replaces the Always and Never",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1335",
+   "title": "flipprobe: vault-clear verb probe survives a long transport banner",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1387",
+   "title": "guidefix-dru-nec: apply community-consensus Druid and Necromancer skill-point",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1390",
+   "title": "guidefix-pal-bar: guide-consensus Paladin Concentration and Barbarian Singer",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-856",
+   "title": "qdmatrix: quest drill matrix for the chunks after Tools of the Trade",
+   "reason_class": "design-or-research",
+   "risk_score": -3,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1016",
+   "title": "necrocorpse: Necromancer table: Corpse Explosion points 5 to 1, scenario pair",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1062",
+   "title": "fliptool: harden flip.py (transport probe, --reflip, watcher unit, ledger",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1075",
+   "title": "nightcheck: preflight and corrected commands for the 2026-11-27 night run",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1093",
+   "title": "pgfix: legacy scenarios banked by default, ledger tag for blocked runs",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1098",
+   "title": "fix6: Proving Ground net from review 6: smoke tier, mandatory hero profile,",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1116",
+   "title": "ops2: watch token cookie lifetime and 401 hint, Proving Ground smoke in the",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1130",
+   "title": "flipfix2: flip tool sandbox aliases, status in EST with ledger state,",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1133",
+   "title": "road5: offline halves of the three open roadmap rows (R13 chain coverage, PG11",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1145",
+   "title": "fastlane: ship on by default; dark launch only for risky changes",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1150",
+   "title": "herotpl: test hero spec, kit templates and hero-kit tool",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1156",
+   "title": "legitfacts: verify quest-reward and gold constants for the legit engine",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1172",
+   "title": "townplanwaive: town.plan owner look waived (ADR 0028 amended)",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1201",
+   "title": "lootstage1: loot.rulesEngine stage 1 (ground, Starter preset) is the default,",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1251",
+   "title": "milestones: one Backlog.md milestone per initiative, backfill, check and status page",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1278",
+   "title": "backlogstates: Queued and Verify statuses, merge rule, drift F, board columns,",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1286",
+   "title": "darkstatus: Dark status for dark-launch ledger mirror cards",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1315",
+   "title": "skillmatrix: skill proof matrix, generator, Skill proof milestone and cards",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1329",
+   "title": "guardallow: allow generated docs/INDEX.md past the 256 KB game-code guard",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1330",
+   "title": "backlogutil: docs sync, parents, prio sync, archive tools",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1377",
+   "title": "hammerunlock: Blessed Hammer not gated behind Andariel (Gate A)",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1380",
+   "title": "nolocks: skills are never locked; unlock rows gate automation words",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1385",
+   "title": "guidefix-ama-ass: apply consensus Amazon and Assassin guide changes",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1404",
+   "title": "questpoints: spend Den, Radament and Izual quest points in every Normal table",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1467",
+   "title": "skpround2: CHEATED mechanics rows round 2 (Teleport rerun, Amazon bow,",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1472",
+   "title": "skpround3: Necromancer summoner CHEATED row with the minion census and spare",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1476",
+   "title": "skpdruid: Druid CHEATED rows (tornado and fire), skill proof",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-43",
+   "title": "playsession: one command for a LAN play session",
+   "reason_class": "design-or-research",
+   "risk_score": -4,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1029",
+   "title": "cardsync: card statuses synced with git, stale cards closed",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1053",
+   "title": "tyrael: open Tyrael in Duriel''s Lair, drill record 14 assertion",
+   "reason_class": "design-or-research",
+   "risk_score": -5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1193",
+   "title": "itemgen-fix3: crafted roll, forced affixes and creation flags in the fork,",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1354",
+   "title": "cardsweep: stale card sweep 2026-11-30",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1477",
+   "title": "skpassa: Assassin and Paladin CHEATED skill-proof rows (seed 11)",
+   "reason_class": "design-or-research",
+   "risk_score": -5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-754",
+   "title": "pgnightly: one nightly scheduler job: T2, T3, pairs, one T4; smoke stage after",
+   "reason_class": "design-or-research",
+   "risk_score": -5,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1381",
+   "title": "druidnecroguides: community Druid and Necromancer leveling guides for 1.14d",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1382",
+   "title": "guides-ama-ass: community Amazon and Assassin leveling guides for 1.14d Normal",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1383",
+   "title": "guides-pal-bar: community Paladin and Barbarian leveling guides for 1.14d",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1384",
+   "title": "guides-general: community-standard Normal leveling answers, class independent",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1524",
+   "title": "loadouts: fixed gear tiers per class for build tests",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1527",
+   "title": "loadouts2: fixed gear tiers rebuilt per build from unique and set items only",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -6,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1179",
+   "title": "itemgen-gaps: d2d fork item generator vs game.exe 1.14d for random cube",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1209",
+   "title": "forkintegrate: one fork integration branch didle/integrate-20261129 (rebase",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1241",
+   "title": "upstreamsync2: d2d upstream sync status and item generator PR drafts",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1242",
+   "title": "forkrebase3: fork line rebase-20261130 on upstream 10cc53438",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1243",
+   "title": "upstreamindex: maintainer index of fidelity PRs and fork-only features, with",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1316",
+   "title": "upstreamprs: prepare upstream PRs I1-I6, F14, F1 (prep branches, proof, text)",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1318",
+   "title": "ladderdraft: two upstream PRs L1 (fidelity: ladder cube recipes and uniques on",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1324",
+   "title": "modapiissue: draft upstream issue proposing a modding API for d2d",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1336",
+   "title": "prfinal: final PR texts for the upstream feature and fidelity PRs",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1358",
+   "title": "boltline: what the Sorceress Lightning-line catalog entries become without",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1361",
+   "title": "sorcplateau: why a clvl 16 Sorceress skips the Catacombs walk (diagnosis)",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1366",
+   "title": "dpneed: does TASK-19 (decision-point store) need un-parking? research for the",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1369",
+   "title": "hammernocast: why the Paladin clone never cast Blessed Hammer",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1373",
+   "title": "linkfork: private questions for the fork owner on the Barracks link wait",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1393",
+   "title": "catalog-necromancer: offline build catalog for the Necromancer",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1394",
+   "title": "catalog-amazon: offline build catalog for the Amazon",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1395",
+   "title": "catalog-assassin: offline Assassin build catalog",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1396",
+   "title": "catalog-barbarian: offline Barbarian build catalog from written guides",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1397",
+   "title": "catalogpal: Paladin offline build catalog",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1398",
+   "title": "catalog-druid: offline Druid build catalog",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1399",
+   "title": "catalog-sorceress: offline build catalog for the Sorceress",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1402",
+   "title": "oq-mechanics: classic 1.14d open mechanics questions answered from sources",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1406",
+   "title": "standalone: research one self-contained d.idle app without a container",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1413",
+   "title": "forkaudit: publication audit of the fork rebase-20261130 line",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1426",
+   "title": "forkciwin: fork CI Windows MSVC failure diagnosis",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1446",
+   "title": "sorcstall2: why the fresh Sorceress stalls at clvl 16 to 17 (diagnosis)",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1452",
+   "title": "sorcnew3: Sorceress proof rerun on origin/main (merc claim, manaKitFit on,",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1488",
+   "title": "palproof1: Paladin default uncheated Normal30 proof seed",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1489",
+   "title": "palreview: Paladin default plan veteran review",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1499",
+   "title": "palpace2: why the default Paladin reaches only clvl 17-19 in 1200 minutes,",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1503",
+   "title": "palact: Paladin Act 1 quest and Act 2 progress diagnosis",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1507",
+   "title": "sorcproof4: Sorceress quest-board proof runs vs energy",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -7,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1244",
+   "title": "forksyncdoc: fork-sync-cadence names the deployed-line drift check and the",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1363",
+   "title": "groom: backlog ranking audit and stage-field proposal",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  },
+  {
+   "id": "TASK-1490",
+   "title": "sorcstall3: why the default Sorceress stalls at clvl 15-16, with 3 table",
+   "reason_class": "docs-or-research-only",
+   "risk_score": -8,
+   "decision": "synthetic proof accepted (ADR 0031)"
+  }
+ ]
+}

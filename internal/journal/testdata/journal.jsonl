@@ -1,0 +1,79 @@
+{"time":"2026-12-03T03:50:01.000Z","level":"INFO","msg":"tick","vtMs":1001000,"area":"Blood Moor","kills":1,"xp":100,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:02.000Z","level":"INFO","msg":"tick","vtMs":1002000,"area":"Blood Moor","kills":2,"xp":200,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:03.000Z","level":"INFO","msg":"tick","vtMs":1003000,"area":"Blood Moor","kills":3,"xp":300,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:04.000Z","level":"INFO","msg":"tick","vtMs":1004000,"area":"Blood Moor","kills":4,"xp":400,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:05.000Z","level":"INFO","msg":"tick","vtMs":1005000,"area":"Blood Moor","kills":5,"xp":500,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:06.000Z","level":"INFO","msg":"tick","vtMs":1006000,"area":"Blood Moor","kills":6,"xp":600,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:07.000Z","level":"INFO","msg":"tick","vtMs":1007000,"area":"Blood Moor","kills":7,"xp":700,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:08.000Z","level":"INFO","msg":"tick","vtMs":1008000,"area":"Blood Moor","kills":8,"xp":800,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:09.000Z","level":"INFO","msg":"tick","vtMs":1009000,"area":"Blood Moor","kills":9,"xp":900,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:10.000Z","level":"INFO","msg":"tick","vtMs":1010000,"area":"Blood Moor","kills":10,"xp":1000,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:10.000Z","level":"INFO","msg":"journal","vtMs":1010000,"ev":"decision","code":"fight","family":"level","area":"Blood Moor","held":0,"p.area":"Blood Moor","p.life":"90"}
+{"time":"2026-12-03T03:50:10.000Z","level":"INFO","msg":"journal","vtMs":1010000,"ev":"hold","code":"no_ready_chunk","why":"Sisters to the Slaughter has no ready chunk (needs the gate)"}
+{"time":"2026-12-03T03:50:10.000Z","level":"INFO","msg":"act gate unmet: the board holds the boss back","quest":"sisters_to_the_slaughter","short":"gate_torso: have no body armour on"}
+{"time":"2026-12-03T03:50:11.000Z","level":"INFO","msg":"tick","vtMs":1011000,"area":"Blood Moor","kills":11,"xp":1100,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:12.000Z","level":"INFO","msg":"tick","vtMs":1012000,"area":"Blood Moor","kills":12,"xp":1200,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:13.000Z","level":"INFO","msg":"tick","vtMs":1013000,"area":"Blood Moor","kills":13,"xp":1300,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:14.000Z","level":"INFO","msg":"tick","vtMs":1014000,"area":"Blood Moor","kills":14,"xp":1400,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:15.000Z","level":"INFO","msg":"tick","vtMs":1015000,"area":"Blood Moor","kills":15,"xp":1500,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:16.000Z","level":"INFO","msg":"tick","vtMs":1016000,"area":"Blood Moor","kills":16,"xp":1600,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:17.000Z","level":"INFO","msg":"tick","vtMs":1017000,"area":"Blood Moor","kills":17,"xp":1700,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:18.000Z","level":"INFO","msg":"tick","vtMs":1018000,"area":"Blood Moor","kills":18,"xp":1800,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:19.000Z","level":"INFO","msg":"tick","vtMs":1019000,"area":"Blood Moor","kills":19,"xp":1900,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:20.000Z","level":"INFO","msg":"tick","vtMs":1020000,"area":"Blood Moor","kills":20,"xp":2000,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:21.000Z","level":"INFO","msg":"tick","vtMs":1021000,"area":"Blood Moor","kills":21,"xp":2100,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:22.000Z","level":"INFO","msg":"tick","vtMs":1022000,"area":"Blood Moor","kills":22,"xp":2200,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:23.000Z","level":"INFO","msg":"tick","vtMs":1023000,"area":"Blood Moor","kills":23,"xp":2300,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:24.000Z","level":"INFO","msg":"tick","vtMs":1024000,"area":"Blood Moor","kills":24,"xp":2400,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:25.000Z","level":"INFO","msg":"tick","vtMs":1025000,"area":"Blood Moor","kills":25,"xp":2500,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:26.000Z","level":"INFO","msg":"tick","vtMs":1026000,"area":"Blood Moor","kills":26,"xp":2600,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:27.000Z","level":"INFO","msg":"tick","vtMs":1027000,"area":"Blood Moor","kills":27,"xp":2700,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:28.000Z","level":"INFO","msg":"tick","vtMs":1028000,"area":"Blood Moor","kills":28,"xp":2800,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:29.000Z","level":"INFO","msg":"tick","vtMs":1029000,"area":"Blood Moor","kills":29,"xp":2900,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:30.000Z","level":"INFO","msg":"tick","vtMs":1030000,"area":"Blood Moor","kills":30,"xp":3000,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:31.000Z","level":"INFO","msg":"tick","vtMs":1031000,"area":"Blood Moor","kills":31,"xp":3100,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:32.000Z","level":"INFO","msg":"tick","vtMs":1032000,"area":"Blood Moor","kills":32,"xp":3200,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:33.000Z","level":"INFO","msg":"tick","vtMs":1033000,"area":"Blood Moor","kills":33,"xp":3300,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:34.000Z","level":"INFO","msg":"tick","vtMs":1034000,"area":"Blood Moor","kills":34,"xp":3400,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:35.000Z","level":"INFO","msg":"tick","vtMs":1035000,"area":"Blood Moor","kills":35,"xp":3500,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:36.000Z","level":"INFO","msg":"tick","vtMs":1036000,"area":"Blood Moor","kills":36,"xp":3600,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:37.000Z","level":"INFO","msg":"tick","vtMs":1037000,"area":"Blood Moor","kills":37,"xp":3700,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:38.000Z","level":"INFO","msg":"tick","vtMs":1038000,"area":"Blood Moor","kills":38,"xp":3800,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:39.000Z","level":"INFO","msg":"tick","vtMs":1039000,"area":"Blood Moor","kills":39,"xp":3900,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:40.000Z","level":"INFO","msg":"tick","vtMs":1040000,"area":"Blood Moor","kills":40,"xp":4000,"chain":"level","objectiveArea":"Blood Moor","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:40.000Z","level":"INFO","msg":"journal","vtMs":1040000,"ev":"refusal","act":"set","what":"farm","need":"healing potions 3 of 6","code":"need_potions","wake":"potions>=6","count":1}
+{"time":"2026-12-03T03:50:40.000Z","level":"INFO","msg":"journal","vtMs":1040000,"ev":"run","quest":"sisters_to_the_slaughter","chunk":"andariel","from":"queued","to":"running","code":""}
+{"time":"2026-12-03T03:50:41.000Z","level":"INFO","msg":"tick","vtMs":1041000,"area":"Catacombs Level 4","kills":41,"xp":4100,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:42.000Z","level":"INFO","msg":"tick","vtMs":1042000,"area":"Catacombs Level 4","kills":42,"xp":4200,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:43.000Z","level":"INFO","msg":"tick","vtMs":1043000,"area":"Catacombs Level 4","kills":43,"xp":4300,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:44.000Z","level":"INFO","msg":"tick","vtMs":1044000,"area":"Catacombs Level 4","kills":44,"xp":4400,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:45.000Z","level":"INFO","msg":"tick","vtMs":1045000,"area":"Catacombs Level 4","kills":45,"xp":4500,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:46.000Z","level":"INFO","msg":"tick","vtMs":1046000,"area":"Catacombs Level 4","kills":46,"xp":4600,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:47.000Z","level":"INFO","msg":"tick","vtMs":1047000,"area":"Catacombs Level 4","kills":47,"xp":4700,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:48.000Z","level":"INFO","msg":"tick","vtMs":1048000,"area":"Catacombs Level 4","kills":48,"xp":4800,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:49.000Z","level":"INFO","msg":"tick","vtMs":1049000,"area":"Catacombs Level 4","kills":49,"xp":4900,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:50.000Z","level":"INFO","msg":"tick","vtMs":1050000,"area":"Catacombs Level 4","kills":50,"xp":5000,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:51.000Z","level":"INFO","msg":"tick","vtMs":1051000,"area":"Catacombs Level 4","kills":51,"xp":5100,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:52.000Z","level":"INFO","msg":"tick","vtMs":1052000,"area":"Catacombs Level 4","kills":52,"xp":5200,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:53.000Z","level":"INFO","msg":"tick","vtMs":1053000,"area":"Catacombs Level 4","kills":53,"xp":5300,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:54.000Z","level":"INFO","msg":"tick","vtMs":1054000,"area":"Catacombs Level 4","kills":54,"xp":5400,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:55.000Z","level":"INFO","msg":"tick","vtMs":1055000,"area":"Catacombs Level 4","kills":55,"xp":5500,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:56.000Z","level":"INFO","msg":"tick","vtMs":1056000,"area":"Catacombs Level 4","kills":56,"xp":5600,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:57.000Z","level":"INFO","msg":"tick","vtMs":1057000,"area":"Catacombs Level 4","kills":57,"xp":5700,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:58.000Z","level":"INFO","msg":"tick","vtMs":1058000,"area":"Catacombs Level 4","kills":58,"xp":5800,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:50:59.000Z","level":"INFO","msg":"tick","vtMs":1059000,"area":"Catacombs Level 4","kills":59,"xp":5900,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:00.000Z","level":"INFO","msg":"tick","vtMs":1060000,"area":"Catacombs Level 4","kills":60,"xp":6000,"chain":"quest","objectiveArea":"Catacombs Level 4","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:00.000Z","level":"INFO","msg":"journal","vtMs":1060000,"ev":"run","quest":"sisters_to_the_slaughter","chunk":"andariel","from":"running","to":"parked","code":"kit_antidotes"}
+{"time":"2026-12-03T03:51:00.000Z","level":"INFO","msg":"journal","vtMs":1060000,"ev":"decision","code":"town_trip","family":"town","area":"Catacombs Level 4","held":20,"p.why":"0 antidotes < 2"}
+{"time":"2026-12-03T03:51:00.000Z","level":"INFO","msg":"journal","vtMs":1060000,"ev":"refusal","act":"clear","what":"farm","need":"healing potions 3 of 6","code":"need_potions","wake":"potions>=6","count":4}
+{"time":"2026-12-03T03:51:00.000Z","level":"INFO","msg":"journal","vtMs":1060000,"ev":"hold","code":"","why":""}
+{"time":"2026-12-03T03:51:01.000Z","level":"INFO","msg":"tick","vtMs":1061000,"area":"Rogue Encampment","kills":61,"xp":6100,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:02.000Z","level":"INFO","msg":"tick","vtMs":1062000,"area":"Rogue Encampment","kills":62,"xp":6200,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:03.000Z","level":"INFO","msg":"tick","vtMs":1063000,"area":"Rogue Encampment","kills":63,"xp":6300,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:04.000Z","level":"INFO","msg":"tick","vtMs":1064000,"area":"Rogue Encampment","kills":64,"xp":6400,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:05.000Z","level":"INFO","msg":"tick","vtMs":1065000,"area":"Rogue Encampment","kills":65,"xp":6500,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:06.000Z","level":"INFO","msg":"tick","vtMs":1066000,"area":"Rogue Encampment","kills":66,"xp":6600,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:07.000Z","level":"INFO","msg":"tick","vtMs":1067000,"area":"Rogue Encampment","kills":67,"xp":6700,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:08.000Z","level":"INFO","msg":"tick","vtMs":1068000,"area":"Rogue Encampment","kills":68,"xp":6800,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:09.000Z","level":"INFO","msg":"tick","vtMs":1069000,"area":"Rogue Encampment","kills":69,"xp":6900,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}
+{"time":"2026-12-03T03:51:10.000Z","level":"INFO","msg":"tick","vtMs":1070000,"area":"Rogue Encampment","kills":70,"xp":7000,"chain":"town","objectiveArea":"Rogue Encampment","facts":{"potions":4}}

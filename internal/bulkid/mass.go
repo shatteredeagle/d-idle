@@ -99,6 +99,21 @@ func UnrevealedIDs(recs []vault.Rec, decode bool) []string {
 	return ids
 }
 
+// UnrevealedByTab counts, per tab id (vault.ShelfTab for the unplaced records), the records UnrevealedIDs would list.
+func UnrevealedByTab(recs []vault.Rec, decode bool) map[string]int {
+	m := map[string]int{}
+	for _, r := range recs {
+		if !r.Identified && !r.Unlocked && (r.State == vault.Recorded || r.State == vault.KeepQ) && (decode || r.Sealed != "") {
+			if r.At == nil {
+				m[vault.ShelfTab]++
+			} else {
+				m[r.At.Tab]++
+			}
+		}
+	}
+	return m
+}
+
 // MassReveal picks the filtered, unidentified vault records the hero can pay for now: all of them at Cain, else as many
 // as it holds charges, best first (priority, value, id). Nothing is bought and nothing is queued here.
 func MassReveal(f *Filter, recs []vault.Rec, qname func(int) string, p Price) Mass {

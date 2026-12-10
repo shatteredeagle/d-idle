@@ -1,0 +1,16 @@
+{
+ "name": "merc.earlyHireLevel",
+ "built_by": "stage2 (card mercwhen)",
+ "dark_since": "2026-12-05",
+ "why_off": "Off: a paid Rogue before Blood Raven forfeits the free one; the pace table clvl 8 to 15 has not run.",
+ "enable_criteria": "Pace table clvl 8 to 15 with the early hire: game minutes, deaths and gold per hour no worse than today; proposed on value 8 (Koolo)",
+ "owner": "owner",
+ "review_by": "2026-12-08",
+ "status": "retired",
+ "flip_plan": {
+  "instance": "doofer",
+  "bundle": "merc.earlyHireLevel",
+  "window": "2h"
+ },
+ "note": "Retired 2026-12-07 by owner decision (card dlretire1207). The pace table clvl 8 to 15 never ran; knob removed with the free-Rogue-after-Blood-Raven rule (or the mercEarlyRogue class trait) unchanged."
+}

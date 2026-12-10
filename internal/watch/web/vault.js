@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, equipUpgradeWord, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, tidyPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -30,7 +30,8 @@ export function edgeStep(y, h) {
   return 0;
 }
 
-const fmt = (s, o) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : ''));
+const plain = (s) => String(s == null ? '' : s).replace(/\bEther\b(?!eal)/g, 'Vault points'); // the account wallet is called Ether by the server; the page says Vault points
+const fmt = (s, o) => plain(String(s || '').replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : '')));
 
 export function mountVault(d) {
   const doc = d.doc || document, T = d.texts, now = d.now || Date.now, win = d.win || (typeof window !== 'undefined' ? window : null);
@@ -51,20 +52,20 @@ export function mountVault(d) {
     if (!p) { p = el('p', 'd-why'); p.id = 'vt-why-' + (b.dataset.key || whys.size); p.hidden = true; host.appendChild(p); whys.set(b, p); }
     const off = b.disabled || b.getAttribute('aria-disabled') === 'true';
     const t = off ? (text || T.whyNone) : '';
-    p.textContent = t && name ? name + ': ' + t : t; p.hidden = !t;
+    p.textContent = plain(t && name ? name + ': ' + t : t); p.hidden = !t;
     if (t) b.setAttribute('aria-describedby', p.id); else b.removeAttribute('aria-describedby');
     b.removeAttribute('title');
   }
   const S = { sv: {}, eth: null, f: d.filters || defaultFilters(), items: [], total: 0, view: null, facets: { kinds: T.kinds || [], types: [] }, err: false, loading: true, sel: createSelection(),
     detail: null, detailId: '', mode: 'grid', fopen: false, sheet: null, msg: '', msgLevel: '', sig: '', lastLoaded: 0, tip: null, cmp: 'off', cmpData: null, cmpBusy: false, follow: 0,
-    tab: '' }; // the open tab with loot.vaultTabs on: a tab id, 'all' (the list over every tab) or 'shelf' (the Old vault); '' while the reply has no tabs block
+    quotes: new Map(), quoteAt: new Map(), quoteOpen: '', cap: null, rowAt: {}, rowGone: {}, tab: '' }; // cap: GET /api/playcap, rowAt/rowGone: orders strip (card vaultorders); tab: the open tab with loot.vaultTabs on: a tab id, 'all' (the list over every tab) or 'shelf' (the Old vault); '' while the reply has no tabs block
   const TT = T.tabs || {};
   try { S.cmp = validCompare(win && win.localStorage && win.localStorage.getItem('vt-compare')); } catch (e) { /* storage blocked: compare starts off */ }
   const root = d.root || doc.body;
 
   // ---- header: title, capacity meter, the placeholder Upgrade ----
   const head = el('header', 'vt-head');
-  const h1 = el('h1', '', T.title);
+  const h1 = el('h1', '', T.headTitle || T.title);
   const heroName = el('span', 'vt-hero');
   const meterBox = el('div', 'vt-capacity');
   const meterLabel = el('span', 'd-sr-only', T.capacity); meterLabel.id = 'vt-meter-label';
@@ -80,6 +81,9 @@ export function mountVault(d) {
   downgrade.setAttribute('aria-describedby', 'vt-down-why');
   const downWhy = el('span', 'vt-down-why'); downWhy.id = 'vt-down-why';
   meterBox.append(meterLabel, meter, meterText, pinsText, wallet, upgrade, downgrade, upgradeWhy, downWhy);
+  pinsText.title = T.pinsHelp || ''; wallet.title = T.etherHelp || ''; // what Pins and Ether mean (review V3)
+  const legend = el('p', 'vt-legend'); legend.dataset.key = 'legend'; // the badge letters on the grid (review V5)
+  (T.legend || []).forEach(([k, label]) => { const w = el('span', 'vt-legend-i'); w.append(el('b', 'vt-tag', k), el('span', '', ' ' + label)); legend.appendChild(w); });
   head.append(h1, heroName, meterBox); // the way to other pages is the shared navigation (web/nav.js)
 
   const banner = el('p', 'vt-banner'); banner.hidden = true; banner.setAttribute('role', 'status');
@@ -148,11 +152,11 @@ export function mountVault(d) {
   const gReveal = el('div', 'vt-ab-reveal'); gReveal.hidden = true; gReveal.setAttribute('aria-label', RT.label || '');
   gReveal.append(rbGo, rbAsk, rbYes, rbNo, rbOpts, rbWhy, rbSkip);
   // the order chain is a status chip: it shows while an order runs and for TOAST_MS after it ends, then goes (never a permanent band)
-  const rbSteps = el('ol', 'vt-rb-steps'), rbProg = el('span', 'vt-rb-prog'), rbNote = el('span', 'vt-rb-note');
+  const rbAge = el('span', 'vt-rb-prog'), rbSteps = el('ol', 'vt-rb-steps'), rbProg = el('span', 'vt-rb-prog'), rbNote = el('span', 'vt-rb-note');
   const rbCancel = btn(RT.cancel, { key: 'reveal-bar-cancel', variant: 'ghost' });
   const rbDismiss = btn('×', { key: 'status-dismiss', variant: 'ghost' }); rbDismiss.setAttribute('aria-label', T.dismiss || 'Dismiss');
   const gOrder = el('div', 'vt-ab-order'); gOrder.hidden = true; gOrder.setAttribute('role', 'status');
-  gOrder.append(rbSteps, rbProg, rbNote, rbCancel, rbDismiss);
+  gOrder.append(rbSteps, rbProg, rbNote, rbAge, rbCancel, rbDismiss);
   const keepLine = el('span', 'vt-keepline'); keepLine.setAttribute('role', 'status');
   const keepNowB = btn(T.keepNow, { key: 'keep-now', variant: 'ghost' }); keepNowB.title = T.keepNowWhy;
   const actLine = el('span', 'vt-keepline'); actLine.setAttribute('role', 'status');
@@ -165,7 +169,14 @@ export function mountVault(d) {
   const carriedBox = el('div', 'vt-carried'); carriedBox.dataset.key = 'carried'; carriedBox.hidden = true;
   gNotes.append(costLine, sellWhyLine, keepLine, carriedBox, keepNowB, actLine, buyB, promptLine, promptYes, promptNo);
   const bar = el('section', 'vt-actionbar'); bar.hidden = true; bar.setAttribute('aria-label', T.select);
-  bar.append(gSel, gReveal, gOrder, gNotes);
+  bar.append(gSel, gReveal, gNotes);
+  // ---- Your orders (card vaultorders): one strip for every order kind, the parked / away banner and the play-time clock sentence ----
+  const OT = T.orders || {};
+  const ordBanner = el('p', 'vt-ord-banner'); ordBanner.dataset.key = 'orders-banner'; ordBanner.setAttribute('role', 'status'); ordBanner.hidden = true;
+  const ordList = el('ul', 'vt-ord-list'); ordList.dataset.key = 'orders-list';
+  const ordClock = el('p', 'vt-ord-clock'); ordClock.dataset.key = 'orders-clock'; ordClock.hidden = true;
+  const ordersBox = el('section', 'vt-orders'); ordersBox.dataset.key = 'orders'; ordersBox.hidden = true; ordersBox.setAttribute('aria-label', OT.title || '');
+  ordersBox.append(el('h2', 'vt-ord-title', OT.title || ''), ordBanner, gOrder, ordList, ordClock);
   // the transient message (what a press did): the shared toast (web/toast.js), one at a time; it goes by itself or on dismiss
   const toasts = (d.toast || (win && win.dToast) || globalThis.dToast).create(doc, { host: d.toastHost, later: d.toastLater || d.later, clear: d.clear, dismissText: T.dismiss });
   let msgNode = null;
@@ -178,8 +189,12 @@ export function mountVault(d) {
   // Sell all (N): always in the toolbar, whatever the filter, search or selection. One tap arms it IN PLACE (the button says what the
   // second tap will do), the second tap sends ONE order of scope all_sellable; the bot lists the records itself when it runs.
   const sellAllB = btn('', { key: 'sell-all', variant: 'ghost' }); sellAllB.classList.add('vt-chip', 'vt-sellall'); sellAllB.hidden = true;
+  // Tidy: a previewed Order that sends every item to the tab it belongs in and sorts each tab; shown with tabs on (POST /api/vault/tidy).
+  const tidyB = btn(T.tidy, { key: 'tidy', variant: 'ghost' }); tidyB.classList.add('vt-chip', 'vt-tidy'); tidyB.hidden = true; tidyB.title = T.tidyHint;
   const saChip = el('p', 'vt-sachip'); saChip.dataset.key = 'sell-all-chip'; saChip.hidden = true; saChip.setAttribute('role', 'status');
-  const SA = { phase: 'idle', id: '', text: '', timer: null, gen: 0 };
+  const SA = { phase: 'idle', id: '', text: '', scope: null, timer: null, gen: 0 };
+  // scopeTab is the open real tab as {id, name} (the per-tab Identify all and Sell all), null on All tabs, the shelf or without tabs.
+  function scopeTab() { const t = curTab(); return t ? { id: t.id, name: titleOf(t) } : null; }
 
   // ---- the list and the card ----
   const body = el('div', 'vt-body');
@@ -201,7 +216,7 @@ export function mountVault(d) {
   sheetWrap.appendChild(sheetCard);
 
   // quick filter chips: one tap for a slot (card mobilequests). A chip is the Type filter with a name and a count; the slot list is data (vault.json "slots").
-  const slotRow = el('div', 'vt-slots'); slotRow.setAttribute('role', 'group'); slotRow.dataset.hscroll = ''; // a row that scrolls sideways on purpose (the slot chips)
+  const slotRow = el('div', 'vt-slots'); slotRow.setAttribute('role', 'group'); // the slot chips wrap (card uivault2)
    slotRow.setAttribute('aria-label', T.slotsLabel || ''); slotRow.hidden = !(T.slots && T.slots.length);
   // The slot is NOT remembered between loads (user decision 2026-11-30): a stored slot silently dimmed the whole vault on a phone.
   function pickSlot(id) { S.f.type = id; changed(); }
@@ -228,7 +243,7 @@ export function mountVault(d) {
     return p.join(', ');
   }
   const page = el('div', 'vt-page');
-  tools.append(slotRow, search, ftoggle, sortSel, viewBtn, selBtn, markChip, identB, sellAllB);
+  tools.append(slotRow, search, ftoggle, sortSel, viewBtn, selBtn, markChip, identB, sellAllB, tidyB);
   const identWhys = el('div', 'vt-whys'); // the reasons of Identify all and Sell all, under the toolbar
   // the tab bar (loot.vaultTabs on only): the tabs in the player's order, then All tabs (the list) and the Old vault while it holds anything
   // The bar is one row: the tab strip (scrolls sideways) and, right-aligned, the page controls the modules put into tabCtl with a
@@ -238,8 +253,11 @@ export function mountVault(d) {
   const tabCtl = el('div', 'vt-tabctl'); tabCtl.dataset.key = 'tab-ctl';
   tabBar.append(tabStrip, tabCtl);
   const floatG = el('div', 'vt-float'); floatG.hidden = true; floatG.setAttribute('aria-hidden', 'true'); // follows the pointer during a drag
-  page.append(head, banner, tabBar, tools, fbar, identWhys, saChip, filters, bar, body, floatG);
+  page.append(head, legend, banner, tabBar, tools, fbar, identWhys, saChip, filters, ordersBox, bar, body, floatG);
   root.replaceChildren ? root.replaceChildren(page, sheetWrap) : (root.appendChild(page), root.appendChild(sheetWrap));
+  // Server lines still say Ether: one sweep keeps every word on the page plain.
+  const sweep = (n) => { const w = doc.createTreeWalker(n, 4); let t, x; while ((t = w.nextNode())) if ((x = plain(t.nodeValue)) !== t.nodeValue) t.nodeValue = x; };
+  if (win && win.MutationObserver && doc.createTreeWalker) new win.MutationObserver(() => { sweep(page); sweep(sheetWrap); }).observe(root, { childList: true, subtree: true, characterData: true });
 
   // ---- loading ----
   const tabParam = () => (S.tab && S.tab !== TAB_ALL ? S.tab : '');
@@ -256,7 +274,7 @@ export function mountVault(d) {
     S.loading = !S.view; S.err = false;
     if (!keep && win && win.scrollTo && main.getBoundingClientRect && main.getBoundingClientRect().top < 0) win.scrollTo(0, win.scrollY + main.getBoundingClientRect().top); // a new query starts at the top of the list
     const limit = gridTab() ? TAB_ROWS : keep ? Math.min(Math.max(S.items.length, PAGE), MAX_LOADED) : PAGE; // a grid tab is drawn whole
-    const [j] = await Promise.all([fetchPage(0, Math.min(limit, 200), true), refreshEther()]);
+    const [j] = await Promise.all([fetchPage(0, Math.min(limit, 200), true), refreshEther(), refreshCap()]);
     if (!j) { S.err = true; S.loading = false; draw(); return; }
     let items = j.items;
     if (limit > 200) { // a reload that keeps a long list fetches it in pages of 200
@@ -298,12 +316,15 @@ export function mountVault(d) {
     } finally { S.busy = false; }
     if (added && S.items.length < S.total && rendered.last >= S.items.length - OVER_ROWS * geo.cols) loadMore(); // still near the end (a tall window): the next page
   }
-  const sig = (j) => (j.tabs ? 't' + j.tabs.version + '|' : '') + (j.missed ? j.missed.count : 0) + '/' + (j.marked ? j.marked.n : 0) + '/' + (j.autoTrim ? 1 : 0) + '|' + j.total + '|' + (j.capacity && j.capacity.count) + '|' + (j.items[0] && j.items[0].id) + '|' + j.mode + '|' + (j.capacity && j.capacity.pins) + '|' + (j.keep ? j.keep.queued + ',' + j.keep.creating + ',' + j.keep.done + ',' + j.keep.line : '') + '|' + (j.act ? [j.act.reveal.queued, j.act.reveal.working, j.act.reveal.done, j.act.reveal.charges, j.act.reveal.free, j.act.sell.queued, j.act.sell.working, j.act.sell.sold, (j.act.sell.all ? j.act.sell.all.n : ''), (j.act.sell.sale ? j.act.sell.sale.id + j.act.sell.sale.state + j.act.sell.sale.done : ''), j.act.reveal.line, j.act.sell.line, j.act.prompt ? j.act.prompt.ids.length : 0].join(',') : '');
+  const sig = (j) => (j.tabs ? 't' + j.tabs.version + '|' : '') + (j.missed ? j.missed.count : 0) + '/' + (j.marked ? j.marked.n : 0) + '/' + (j.autoTrim ? 1 : 0) + '|' + j.total + '|' + (j.capacity && j.capacity.count) + '|' + (j.items[0] && j.items[0].id) + '|' + j.mode + '|' + (j.capacity && j.capacity.pins) + '|' + (j.keep ? j.keep.queued + ',' + j.keep.creating + ',' + j.keep.done + ',' + j.keep.line : '') + '|' + (j.act ? [j.act.reveal.queued, j.act.reveal.working, j.act.reveal.done, j.act.reveal.charges, j.act.reveal.free, j.act.sell.queued, j.act.sell.working, j.act.sell.sold, (j.act.sell.all ? j.act.sell.all.n : ''), (j.act.sell.sale ? j.act.sell.sale.id + j.act.sell.sale.state + j.act.sell.sale.done : ''), j.act.reveal.line, j.act.sell.line, j.act.prompt ? j.act.prompt.ids.length : 0, j.act.hero || '', (j.act.orders || []).map((o) => [o.id, o.state, o.wait || '', o.done, Math.floor((o.ageSec || 0) / 60)].join(':')).join(';')].join(',') : '');
   async function poll() {
     if (!S.sheet) {
       const j = await d.get(ROUTE + toQuery(S.f, { limit: 1, tab: tabParam() }));
       if (j && j.schema === 'watch.vault/1' && sig(j) !== S.sig) await reload(true);
-      else if (await refreshEther()) drawHead(); // the balance moves with earning, not with the list
+      else {
+        if (await refreshEther()) drawHead(); // the balance moves with earning, not with the list
+        if (await refreshCap()) drawOrders(); // parked or not: the banner and the wait reasons
+      }
     }
     if (d.later) d.later(poll, POLL_MS);
   }
@@ -351,7 +372,8 @@ export function mountVault(d) {
 
   function drawHead() {
     const v = S.view, c = v && v.capacity;
-    heroName.textContent = v && v.hero ? v.hero : '';
+    const kept = v && v.capacity ? v.capacity.count : 0, tv0 = v && v.tabs ? tabsView() : null, tabsN = tv0 ? tv0.tabs.length : 0;
+    heroName.textContent = v ? [fmt(tabsN ? T.keptCount : T.keptCountNoTabs, { n: kept, t: tabsN })].filter(Boolean).join(', ') : '';
     const cv = capacityView(c, T, v);
     meter.dataset.level = cv.level;
     meter.setAttribute('aria-valuemax', String(cv.max)); meter.setAttribute('aria-valuenow', String(cv.now)); meter.setAttribute('aria-valuetext', cv.text);
@@ -370,16 +392,18 @@ export function mountVault(d) {
   // without the wallet (loot.vault 0) the old placeholder stands, with the server's reason.
   function drawEther(v) {
     const e = S.eth && S.eth.enabled ? S.eth : null, u = v && v.upgrade;
-    wallet.hidden = !e; wallet.textContent = e ? e.chip : '';
-    wallet.setAttribute('aria-label', e ? fmt(T.walletLabel, { chip: e.chip }) : '');
+    wallet.hidden = !e; wallet.textContent = e ? plain(e.chip) : '';
+    wallet.setAttribute('aria-label', e ? fmt(T.walletLabel, { chip: plain(e.chip) }) : '');
     if (!e) {
+      upgrade.hidden = true; upgradeWhy.hidden = true; // no wallet: nothing the player can do here
       if (u && u.next) upgrade.textContent = fmt(T.upgradeFor, { add: u.next.add, price: u.next.price, cur: u.currency });
       else upgrade.textContent = u && !u.next && v.capacity.capacity ? T.upgradeMax : T.upgrade;
       upgrade.setAttribute('aria-disabled', 'true');
-      upgradeWhy.textContent = u && u.reason ? u.reason : T.upgradeWhy;
+      upgradeWhy.textContent = plain(u && u.reason ? u.reason : T.upgradeWhy);
       downgrade.hidden = true; downWhy.textContent = '';
       return;
     }
+    upgrade.hidden = false; upgradeWhy.hidden = false;
     const n = e.next;
     if (n) {
       upgrade.textContent = fmt(T.upgradeFor, { add: n.add, price: n.price, cur: e.currency });
@@ -395,6 +419,14 @@ export function mountVault(d) {
       downgrade.setAttribute('aria-disabled', String(!dn.available));
       downWhy.textContent = dn.available ? '' : (dn.reason || '');
     } else downWhy.textContent = '';
+  }
+  // GET /api/playcap: the clock and whether the hero is parked. Not there (a measured run, an older bot): no cap, no banner.
+  async function refreshCap() {
+    const j = await d.get('/api/playcap');
+    const next = j && j.schema === 'watch.playcap/1' ? { enabled: !!j.enabled, parked: !!j.parked } : null;
+    const changed = JSON.stringify(next) !== JSON.stringify(S.cap);
+    S.cap = next;
+    return changed;
   }
   async function refreshEther() {
     const j = await d.get('/api/ether');
@@ -427,7 +459,7 @@ export function mountVault(d) {
     drawAct(n, ro);
     drawCarried(ro);
     gNotes.hidden = [costLine, sellWhyLine, keepLine, carriedBox, keepNowB, actLine, buyB, promptLine, promptYes, promptNo].every((x) => x.hidden);
-    bar.hidden = gSel.hidden && gReveal.hidden && gOrder.hidden && gNotes.hidden; // nothing to do and nothing to say: no bar at all
+    bar.hidden = gSel.hidden && gReveal.hidden && gNotes.hidden; // nothing to do and nothing to say: no bar at all
   }
   // The order chip: an order that runs shows until it ends; one that ended shows for TOAST_MS the first time this browser sees it (or until dismissed).
   const seenOrder = (key, put) => { try { const v = localStorage.getItem('vt-order-seen') === key; if (put) localStorage.setItem('vt-order-seen', key); return v; } catch (e) { const v = S.orderSeen === key; if (put) S.orderSeen = key; return v; } };
@@ -443,6 +475,46 @@ export function mountVault(d) {
     }
     return now() - S.orderAt.at < TOAST_MS;
   }
+  // A row of the strip lives while its order runs or waits; an ended order shows for ORD_ENDED_MS after this browser first saw it
+  // (a failed one stays until dismissed: its cause and fix are the point). Dismissed rows are remembered for the visit.
+  const ORD_ENDED_MS = 60000;
+  function rowLive(r) {
+    if (!r.ended) return true;
+    if (S.rowGone[r.key]) return false;
+    if (r.state === 'failed') return true;
+    if (S.rowAt[r.key] === undefined) S.rowAt[r.key] = now();
+    return now() - S.rowAt[r.key] < ORD_ENDED_MS;
+  }
+  function drawOrders() {
+    const ro = !S.view || S.view.mode === 'off', act = S.view && S.view.act;
+    const m = ordersModel(act, S.cap, T);
+    const rows = m.rows.filter((r) => r.kind !== 'revealgold' && rowLive(r)); // the gold order is the step chip (gOrder), also inside the strip
+    ordBanner.hidden = !m.banner;
+    ordBanner.textContent = m.banner ? m.banner.text + ' ' + m.banner.then : '';
+    ordBanner.dataset.kind = m.banner ? m.banner.id : '';
+    ordList.hidden = !rows.length;
+    ordList.replaceChildren(...rows.map((r) => {
+      const li = el('li', 'vt-ord-row vt-ord-' + r.state); li.dataset.key = 'order-' + r.id; li.dataset.state = r.state;
+      const head = el('span', 'vt-ord-head'); head.append(el('strong', 'vt-ord-name', r.title), el('span', 'vt-ord-state', r.stateText), el('span', 'vt-ord-age', r.age));
+      li.appendChild(head);
+      if (r.reason) { const w = el('span', 'vt-ord-why', r.reason); w.dataset.key = 'order-why-' + r.id; li.appendChild(w); }
+      if (r.cancel) {
+        const c = btn(OT.cancel, { key: 'order-cancel-' + r.id, variant: 'ghost' }); c.disabled = ro;
+        c.addEventListener('click', async () => { const res = await d.post(r.kind === 'equip' ? '/api/vault/equipcancel' : '/api/vault/cancel', { ids: r.ids }); setMsg(res && res.ok ? 'good' : 'bad', res && res.ok ? fmt(T.okCancel, { n: r.ids.length }) : res ? (res.error || T.noAnswer) : T.noAnswer); await reload(true); });
+        li.appendChild(c);
+      }
+      if (r.ended) {
+        const x = btn('×', { key: 'order-dismiss-' + r.id, variant: 'ghost' }); x.setAttribute('aria-label', OT.dismiss || 'Dismiss');
+        x.addEventListener('click', () => { S.rowGone[r.key] = true; drawOrders(); });
+        li.appendChild(x);
+      }
+      return li;
+    }));
+    const live = !gOrder.hidden;
+    ordClock.hidden = !(m.clock || live && S.cap && S.cap.enabled);
+    ordClock.textContent = ordClock.hidden ? '' : OT.clock || '';
+    ordersBox.hidden = !(m.banner || rows.length || live);
+  }
   function drawRevealBar(ro) {
     const a = S.view && S.view.act, m = revealBarModel(a && a.reveal, RB.pay, RT);
     const idle = !(S.sel.mode || S.sel.size);
@@ -451,6 +523,9 @@ export function mountVault(d) {
     if (live) {
       rbSteps.replaceChildren(...o.steps.map((x) => { const li = el('li', x.current ? 'cur' : x.past ? 'past' : '', x.label); if (x.current) li.setAttribute('aria-current', 'step'); return li; }));
       rbProg.textContent = [o.progress, o.paidText, o.stashText].filter(Boolean).join(' · '); rbNote.textContent = o.note;
+      const row = ((S.view && S.view.act && S.view.act.orders) || []).find((x) => x.kind === 'revealgold' && x.id === o.id);
+      const mr = row && ordersModel({ orders: [row] }, S.cap, T).rows[0];
+      rbAge.textContent = mr ? [mr.reason, mr.age].filter(Boolean).join(' · ') : '';
       rbCancel.hidden = !o.active; rbCancel.disabled = ro;
       rbDismiss.hidden = o.active;
     }
@@ -490,7 +565,7 @@ export function mountVault(d) {
     if (gOn) {
       setBtn(goldB, fmt(T.revealGoldSel, { n: rp.n }), n && rp.n ? fmt(T.goldSelSub, { cost: grp(Math.min(rp.n, gcap) * price), stash: grp(gi.stash || 0) }) + (gcap < rp.n ? fmt(T.goldPartial, { k: gcap }) : '') : '');
       goldB.disabled = ro || !rp.n || gcap < 1 || !!gi.why;
-      why(goldB, ro ? T.offWhy : !rp.n ? T.revealNone : (gi.why || (gcap < 1 ? fmt(T.goldShort, { price: grp(price), stash: grp(gi.stash || 0) }) : '')), actWhys, T.revealGoldName);
+      why(goldB, ro ? T.offWhy : !rp.n ? T.revealNone : (gi.why || (gcap < 1 ? shortWhy(T, price, gi.stash) : '')), actWhys, T.revealGoldName);
     }
     revealB.textContent = fmt(T.revealSel, { n: rp.n || n });
     revealB.disabled = ro || !a || !a.reveal.enabled;
@@ -526,9 +601,10 @@ export function mountVault(d) {
     promptLine.hidden = promptYes.hidden = promptNo.hidden = !p || ro;
     promptLine.textContent = p ? fmt(T.promptText, { short: p.short, n: p.ids.length, gold: p.gold }) : '';
     const mk = S.view && S.view.marked;
-    const ia = identifyAllPlan(a && a.reveal, T);
+    const ia = identifyAllPlan(a && a.reveal, T, scopeTab());
     identB.hidden = !ia.show || ro;
-    if (ia.show) { identB.textContent = ia.label; identB.disabled = ia.off; why(identB, ia.why, identWhys, T.identAllName); }
+    if (ia.show) { identB.textContent = ia.label; identB.disabled = ia.off; why(identB, ia.why, identWhys); }
+    tidyB.hidden = !tabsView() || ro;
     S.ro = ro; drawSellAll();
     markChip.hidden = !mk || ro;
     if (mk) markChip.textContent = fmt(T.markedChip, { n: mk.n });
@@ -536,15 +612,16 @@ export function mountVault(d) {
 
   // Sell all: the button in its three states (idle, armed, busy) and the progress/result chip of the last order.
   function drawSellAll() {
-    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T);
+    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T, scopeTab());
     if (!p.show && SA.phase === 'armed') saReset();
     sellAllB.hidden = !p.show || !!S.ro;
     sellAllB.dataset.state = SA.phase === 'armed' ? 'confirm' : SA.phase;
     sellAllB.textContent = SA.phase === 'armed' ? SA.text : SA.phase === 'checking' ? T.sellAllChecking : SA.phase === 'busy' ? T.sellAllBusy : p.label;
     sellAllB.disabled = SA.phase === 'idle' ? p.off : SA.phase !== 'armed';
-    sellAllB.title = T.sellAllTitle; // a hint on an enabled button; the reason of a disabled one is the line below
+    const hint = p.tab ? T.sellAllTabTitle : T.sellAllTitle;
+    sellAllB.title = hint; // a hint on an enabled button; the reason of a disabled one is the line below
     why(sellAllB, SA.phase === 'idle' && p.off ? p.why : '', identWhys, T.sellAllName);
-    if (!sellAllB.disabled) sellAllB.title = T.sellAllTitle;
+    if (!sellAllB.disabled) sellAllB.title = hint;
     const chip = sellAllChip(a && a.sell && a.sell.sale, T);
     let live = !!chip;
     if (chip && (chip.step === 'done' || chip.step === 'failed')) {
@@ -558,13 +635,13 @@ export function mountVault(d) {
   function saReset() { if (SA.timer && d.clear) d.clear(SA.timer); SA.timer = null; SA.phase = 'idle'; SA.id = ''; SA.text = ''; SA.gen++; }
   function saDisarm() { if (SA.phase === 'busy') return; if (SA.phase !== 'idle') { saReset(); drawSellAll(); } }
   async function saArm() {
-    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T);
+    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T, scopeTab());
     if (!p.show || p.off) return;
-    saReset(); const gen = SA.gen;
+    saReset(); const gen = SA.gen; SA.scope = p.scope;
     SA.id = 'sa' + now().toString(36) + Math.floor(Math.random() * 1e9).toString(36); // the order's id: a resend of the same press never sells twice
     if (!p.instant) { SA.text = sellAllConfirm(null, p.n, T).text; saStart(); return; }
     SA.phase = 'checking'; drawSellAll();
-    const q = await d.post('/api/vault/sellquote', { scope: 'all_sellable' });
+    const q = await d.post('/api/vault/sellquote', { ...SA.scope });
     if (gen !== SA.gen) return; // reverted while the prices were read
     if (!q || q.error || q.why || !q.count) {
       saReset(); drawSellAll();
@@ -579,10 +656,10 @@ export function mountVault(d) {
     drawSellAll();
   }
   async function saSell() {
-    const id = SA.id, gen = SA.gen;
+    const id = SA.id, gen = SA.gen, scope = SA.scope || { scope: 'all_sellable' };
     if (SA.timer && d.clear) d.clear(SA.timer);
     SA.timer = null; SA.phase = 'busy'; drawSellAll();
-    const r = await d.post('/api/vault/sell', { scope: 'all_sellable', confirm: true, orderId: id });
+    const r = await d.post('/api/vault/sell', { ...scope, confirm: true, orderId: id });
     if (SA.gen === gen) { SA.phase = 'idle'; SA.id = ''; SA.text = ''; SA.gen++; }
     const sale = r && r.sale;
     if (!r) setMsg('bad', T.noAnswer);
@@ -628,11 +705,11 @@ export function mountVault(d) {
     }
     b.appendChild(el('span', 'vt-name', it.name || TT.noName));
     const tags = el('span', 'vt-tags');
-    if (it.pin) { const t = el('b', 'vt-tag', 'P'); t.dataset.tag = 'pin'; tags.appendChild(t); }
-    if (it.ethereal) { const t = el('b', 'vt-tag', 'E'); t.dataset.tag = 'eth'; tags.appendChild(t); }
+    if (it.pin) { const t = el('b', 'vt-tag', 'P'); t.title = T.pinTag; t.dataset.tag = 'pin'; tags.appendChild(t); }
+    if (it.ethereal) { const t = el('b', 'vt-tag', 'E'); t.title = T.ethTag; t.dataset.tag = 'eth'; tags.appendChild(t); }
     if (it.keep) { const t = el('b', 'vt-tag', { queued: 'Q', creating: '...', kept: 'K', failed: '!' }[it.keep] || 'K'); t.dataset.tag = 'keep-' + it.keep; tags.appendChild(t); }
     else if (it.state !== 'recorded' && !it.sell) { const t = el('b', 'vt-tag', it.state.slice(0, 1).toUpperCase()); t.dataset.tag = 'state'; tags.appendChild(t); }
-    if (it.reveal) { const t = el('b', 'vt-tag', { queued: 'R', working: '...', failed: '!' }[it.reveal] || 'R'); t.dataset.tag = 'reveal-' + it.reveal; tags.appendChild(t); }
+    if (it.reveal) { const t = el('b', 'vt-tag', { queued: 'I', working: '...', failed: '!' }[it.reveal] || 'I'); t.title = T.revealStates[it.reveal]; t.dataset.tag = 'reveal-' + it.reveal; tags.appendChild(t); }
     if (it.sell) { const t = el('b', 'vt-tag', { queued: '$', selling: '...', sold: '$', failed: '!' }[it.sell] || '$'); t.dataset.tag = 'sell-' + it.sell; tags.appendChild(t); }
     b.appendChild(tags);
     if (!it.identified) { b.classList.add('unid'); const u = el('b', 'vt-unid', '?'); u.dataset.tag = 'unid'; u.setAttribute('aria-hidden', 'true'); b.appendChild(u); } // the only identified/unidentified mark: a revealed item carries none
@@ -688,7 +765,7 @@ export function mountVault(d) {
   }
   function drawList(mustIdx) {
     if (gridTab()) { drawTabGrid(); return; }
-    const tv = toTipView(S.items);
+    const tv = toTipView(S.items, S.quotes);
     S.tip = tv;
     grid.dataset.mode = S.mode; grid.setAttribute('aria-label', T.title);
     const had = doc.activeElement && cellOf(doc.activeElement) ? doc.activeElement.dataset.vid : '';
@@ -747,9 +824,10 @@ export function mountVault(d) {
 
   function lines(it, det) {
     const out = [];
-    if (!it.identified) out.push(T.unidTag);
+    // The detail's own lines carry the long Unidentified hint; the short tag would repeat it (review V4).
+    if (!it.identified && !(det && det.lines && det.lines.some((l) => l.startsWith(T.unidTag)))) out.push(T.unidTag);
     out.push(fmt(T.ilvl, { n: it.ilvl }));
-    if (it.sockets) out.push(fmt(T.socketsN, { n: it.sockets }));
+    if (it.sockets) out.push(it.sockets === 1 ? T.socketsOne : fmt(T.socketsN, { n: it.sockets }));
     if (it.ethereal) out.push(T.ethTag);
     if (det && det.lines) det.lines.forEach((l) => { if (!out.includes(l)) out.push(l); });
     return out;
@@ -787,38 +865,13 @@ export function mountVault(d) {
     if (w && w.time) card.appendChild(el('p', 'vt-dfound', fmt(w.area ? T.foundIn : T.found, { when: when(w.time, now()), area: w.area || '' })));
     else if (it.found) card.appendChild(el('p', 'vt-dfound', fmt(it.area ? T.foundIn : T.found, { when: when(it.found, now()), area: it.area || '' })));
     const row = el('div', 'vt-drow');
-    const act = det && det.actions || {};
     const dWhys = el('div', 'vt-whys');
-    const mk = (label, key, a, fn, variant) => { const b = btn(label, { key: 'd-' + key, variant }); if (!a || !a.ok) { b.setAttribute('aria-disabled', 'true'); why(b, a && a.reason, dWhys, label); } b.addEventListener('click', () => { if (a && a.ok) fn(); }); return b; };
-    row.append(it.pin ? mk(T.unpin, 'unpin', act.unpin, () => act1('/api/vault/unpin', [it.id])) : mk(T.pin, 'pin', act.pin, () => act1('/api/vault/pin', [it.id])),
-      mk(T.discard, 'discard', act.discard, () => openDiscard([it.id], row.lastChild), 'danger'));
-    row.appendChild(mk(T.keep, 'keep', act.keep, () => keepAct([it.id], false)));
-    const eqv = S.view && S.view.equip; // one-tap Equip: offered when the bot has it; when it is off the button stays and says why
-    if (eqv && it.state === 'recorded') {
-      const eb = btn(T.equip, { key: 'd-equip' });
-      if (eqv.enabled) eb.addEventListener('click', () => { it._eqAuto = false; openEquip(it, eb); });
-      else { eb.setAttribute('aria-disabled', 'true'); why(eb, eqv.why || T.equipNone, dWhys, T.equip); eb.addEventListener('click', () => setMsg('bad', eqv.why || T.equipNone)); }
-      row.appendChild(eb);
-      if (eqv.merc) { // Equip on merc: the same instant path, the mercenary's slot; refused with a reason when his kind cannot wear it
-        const mb = btn(T.equipMerc, { key: 'd-equip-merc' });
-        const mc = S.cmpData && S.cmpData.id === it.id && S.cmpData.sh && S.cmpData.sh.merc;
-        if (mc && !mc.can) { mb.setAttribute('aria-disabled', 'true'); why(mb, mc.why || T.equipNone, dWhys, T.equipMerc); }
-        mb.addEventListener('click', () => { if (!(mc && !mc.can)) equipMercPress(it, mb); });
-        row.appendChild(mb);
-      }
-    }
-    const cv = S.view && S.view.carry; // a charm is carried by the player's choice: it works only in the backpack
-    if (cv && it.charm && it.state === 'recorded') {
-      const cb = mk(T.carry, 'carry', { ok: cv.enabled && it.identified, reason: !cv.enabled ? cv.why : T.carryReveal }, () => carryAct('/api/vault/carry', it.id));
-      row.appendChild(cb);
-    }
-    const ra = S.view && S.view.act && S.view.act.reveal, via = revealMethods(ra);
-    const gd = ra && ra.gold || {};
-    if (via.has('gold') && !via.has('free') && gd.on && !it.identified) row.appendChild(mk(fmt(T.revealGoldOne, { cost: grp(gd.scrollGold || 0) }), 'reveal-gold', { ok: gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why, reason: gd.why || fmt(T.goldShort, { price: grp(gd.scrollGold || 0), stash: grp(gd.stash || 0) }) }, () => goldOrder([it.id], gd.scrollGold, (gd.confirmAt || 0) > 0 && gd.scrollGold >= gd.confirmAt)));
-    if (via.has('free')) row.appendChild(mk(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false)));
-    if (ra && ra.etherPer > 0 && !ra.free && !it.identified && via.has('ether')) row.appendChild(mk(fmt(T.revealEtherOne, { cost: ra.etherPer }), 'reveal-ether', { ok: ra.balance >= ra.etherPer, reason: fmt(T.etherShort, { need: ra.etherPer, have: ra.balance }) }, () => etherAct([it.id])));
-    row.appendChild(mk(T.sell, 'sell', act.sell, () => sellFlow([it.id], row.lastChild)));
-    if (it.reveal === 'queued' || it.sell === 'queued' || it.keep === 'queued') row.appendChild(mk(T.cancelQueued, 'cancel', { ok: true }, () => act1('/api/vault/cancel', [it.id]), 'ghost'));
+    entriesFor(it, det).forEach((e) => {
+      const b = btn(e.label, { key: 'd-' + e.key, variant: e.variant });
+      if (!e.ok) { b.setAttribute('aria-disabled', 'true'); why(b, e.reason, dWhys, e.name || e.label); }
+      b.addEventListener('click', () => { if (e.ok) e.run(b); else if (e.say) setMsg('bad', e.reason); });
+      row.appendChild(b);
+    });
     card.appendChild(row);
     card.appendChild(dWhys);
     if (S.view && S.view.tabs && it.state === 'recorded') card.appendChild(moveBlock(it));
@@ -826,6 +879,41 @@ export function mountVault(d) {
     if (S.cmp !== 'off' && !S.cmpBusy && (!S.cmpData || S.cmpData.id !== it.id || now() - S.cmpData.at > 20000)) loadCompare(it);
     keepInView(it.id);
     if (fk) { const again = aside.querySelector ? aside.querySelector('[data-key="' + fk + '"]') : null; if (again && again.focus) again.focus({ preventScroll: true }); }
+  }
+
+  // entriesFor is the one list of what the player can do with a vault item: the detail card draws it as buttons and the item menu
+  // (right-click, long press, the menu key) as rows, so the two never disagree. ok false keeps the entry and says why (e.reason).
+  function entriesFor(it, det) {
+    const act = det && det.actions || {};
+    const out = [];
+    const add = (label, key, a, run, o) => out.push(Object.assign({ label, key, ok: !!(a && a.ok), reason: a && a.reason, run }, o));
+    if (it.pin) add(T.unpin, 'unpin', act.unpin, () => act1('/api/vault/unpin', [it.id]));
+    else add(T.pin, 'pin', act.pin, () => act1('/api/vault/pin', [it.id]));
+    add(T.discard, 'discard', act.discard, (op) => openDiscard([it.id], op), { variant: 'danger' });
+    add(T.keep, 'keep', act.keep, () => keepAct([it.id], false));
+    const eqv = S.view && S.view.equip; // one-tap Equip: offered when the bot has it; when it is off the entry stays and says why
+    if (eqv && it.state === 'recorded') {
+      add(T.equip, 'equip', { ok: eqv.enabled, reason: eqv.why || T.equipNone }, (op) => { it._eqAuto = false; openEquip(it, op); }, { say: true });
+      if (eqv.merc) { // Equip on merc: the same instant path, the mercenary's slot; refused with a reason when his kind cannot wear it
+        const mc = S.cmpData && S.cmpData.id === it.id && S.cmpData.sh && S.cmpData.sh.merc;
+        add(T.equipMerc, 'equip-merc', { ok: !(mc && !mc.can), reason: mc && mc.why || T.equipNone }, (op) => equipMercPress(it, op));
+      }
+    }
+    const cv = S.view && S.view.carry; // a charm is carried by the player's choice: it works only in the backpack
+    if (cv && it.charm && it.state === 'recorded') add(T.carry, 'carry', { ok: cv.enabled && it.identified, reason: !cv.enabled ? cv.why : T.carryReveal }, () => carryAct('/api/vault/carry', it.id));
+    const ra = S.view && S.view.act && S.view.act.reveal, via = revealMethods(ra);
+    const gd = ra && ra.gold || {};
+    if (!it.identified && it.state === 'recorded') {
+      // Identify of one record: the same order the Reveal bar and Identify all use, never offered as a guess that it will work.
+      if (via.has('free')) add(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false));
+      else if (via.has('gold')) add(fmt(T.revealGoldOne, { cost: grp(gd.scrollGold || 0) }), 'reveal-gold',
+        { ok: !!gd.on && gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why, reason: !gd.on ? offWhy(gd, T) : (gd.why || shortWhy(T, gd.scrollGold, gd.stash)) },
+        () => goldOrder([it.id], gd.scrollGold, (gd.confirmAt || 0) > 0 && gd.scrollGold >= gd.confirmAt));
+      else if (via.has('ether') && ra && ra.etherPer > 0 && !ra.free) add(fmt(T.revealEtherOne, { cost: ra.etherPer }), 'reveal-ether', { ok: ra.balance >= ra.etherPer, reason: fmt(T.etherShort, { need: ra.etherPer, have: ra.balance }) }, () => etherAct([it.id]));
+    } else if (via.has('free')) add(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false));
+    add(T.sell, 'sell', act.sell, (op) => sellFlow([it.id], op));
+    if (it.reveal === 'queued' || it.sell === 'queued' || it.keep === 'queued') add(T.cancelQueued, 'cancel', { ok: true }, () => act1('/api/vault/cancel', [it.id]), { variant: 'ghost' });
+    return out;
   }
 
   // drawPeek is the preview beside the grid of a grid tab: the item under the pointer (or being dragged), else a hint. The full
@@ -922,7 +1010,7 @@ export function mountVault(d) {
     if (dy && win.scrollBy) win.scrollBy(0, dy);
   }
   function draw() {
-    syncFilters(); drawHead(); drawTabs(); drawBar(); drawState(); drawList(); drawMore(); drawDetail();
+    syncFilters(); drawHead(); drawTabs(); drawBar(); drawOrders(); drawState(); drawList(); drawMore(); drawDetail();
     const empty = !S.items.length;
     grid.hidden = empty && !gridTab();
   }
@@ -972,7 +1060,7 @@ export function mountVault(d) {
   grid.addEventListener('pointerdown', (e) => {
     const c = cellOf(e.target); lpFired = false;
     if (!c || isDim(c) || (e.pointerType === 'mouse' && e.button !== 0) || !d.later) return;
-    lpTimer = d.later(() => { lpTimer = null; lpFired = true; S.sel.toggle(c.dataset.vid); drawBar(); drawList(); }, LONG_PRESS_MS);
+    lpTimer = d.later(() => { lpTimer = null; lpFired = true; openMenu(c.dataset.vid, null, c); }, LONG_PRESS_MS); // a long press is the item menu (it holds Select)
   });
   const endPress = () => { if (lpTimer && d.clear) d.clear(lpTimer); lpTimer = null; };
   grid.addEventListener('pointerup', endPress); grid.addEventListener('pointercancel', endPress); grid.addEventListener('pointermove', (e) => { if (lpTimer && (e.movementX || e.movementY) && Math.abs(e.movementX) + Math.abs(e.movementY) > 6) endPress(); });
@@ -982,7 +1070,71 @@ export function mountVault(d) {
     setPeek(c ? rowOf(c.dataset.vid) : null, false);
   });
   grid.addEventListener('pointerleave', () => { if (!DR.on) setPeek(null, false); });
-  grid.addEventListener('contextmenu', (e) => { if (e.pointerType === 'touch' || lpFired) e.preventDefault(); });
+  grid.addEventListener('contextmenu', (e) => { // the item menu: right-click, the menu key and Shift+F10 (the browser sends contextmenu for both), a long press
+    const c = cellOf(e.target);
+    if (!c) return;
+    e.preventDefault();
+    if (!lpFired) openMenu(c.dataset.vid, e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : null, c);
+  });
+  grid.addEventListener('keydown', (e) => {
+    if (e.key !== 'ContextMenu' && !(e.key === 'F10' && e.shiftKey)) return;
+    const c = cellOf(e.target);
+    if (c) { e.preventDefault(); openMenu(c.dataset.vid, null, c); }
+  });
+  // ---- the item menu (right-click, long press, the menu key): the entries of the detail card, plus Details, Compare and Select ----
+  const menuEl = el('div', 'vt-menu'); menuEl.setAttribute('role', 'menu'); menuEl.dataset.key = 'item-menu'; menuEl.hidden = true;
+  page.appendChild(menuEl);
+  let menuFor = null;
+  function closeMenu(focus) {
+    if (!menuFor) return;
+    const o = menuFor.opener; menuFor = null; menuEl.hidden = true; menuEl.replaceChildren();
+    if (focus && o && o.focus) o.focus();
+  }
+  async function openMenu(id, at, opener) {
+    const it = rowOf(id);
+    if (!it) return;
+    closeMenu(false);
+    menuFor = { id, opener };
+    let det = S.detail && S.detail.item && S.detail.item.id === id ? S.detail : null;
+    if (!det) { try { det = await d.get('/api/vault/item/' + encodeURIComponent(id)); } catch (e) { det = null; } }
+    if (!menuFor || menuFor.id !== id) return; // another menu opened or this one was closed while the item loaded
+    menuEl.replaceChildren();
+    menuEl.setAttribute('aria-label', fmt(T.menuLabel, { name: it.name }));
+    const list = el('div', 'vt-menu-list');
+    const whyHost = el('div', 'vt-whys');
+    const row = (label, key, e, run) => {
+      const b = btn(label, { key: 'm-' + key, variant: e && e.variant === 'danger' ? 'danger' : 'ghost' });
+      b.setAttribute('role', 'menuitem'); b.setAttribute('tabindex', '-1'); b.classList.add('vt-menu-item');
+      if (e && !e.ok) { b.setAttribute('aria-disabled', 'true'); why(b, e.reason, whyHost, label); }
+      b.addEventListener('click', () => { if (e && !e.ok) { setMsg('bad', e.reason || T.whyNone); return; } closeMenu(false); run(opener || b); });
+      list.appendChild(b);
+    };
+    row(T.menuDetails, 'details', null, () => openDetail(id));
+    entriesFor(it, det && det.item && det.item.id === id ? det : null).forEach((e) => row(e.label, e.key, e, (op) => e.run(op)));
+    row(T.menuCompare, 'compare', null, () => { if (S.cmp === 'off') { S.cmp = nextCompare(S.cmp); saveCmp(); } openDetail(id); });
+    row(S.sel.has && S.sel.has(id) ? T.menuDeselect : T.menuSelect, 'select', null, () => { S.sel.toggle(id); drawBar(); drawList(); });
+    menuEl.append(list, whyHost);
+    menuEl.hidden = false;
+    const W = (win && win.innerWidth) || 1200, H = (win && win.innerHeight) || 800;
+    let x = at ? at.x : 0, y = at ? at.y : 0;
+    if (!at && opener && opener.getBoundingClientRect) { const r = opener.getBoundingClientRect(); x = r.left; y = r.bottom; } // the keys and a long press: under the cell
+    x = Math.max(8, Math.min(x, W - 272)); y = Math.max(8, Math.min(y, H - 160));
+    menuEl.style.setProperty('--vt-menu-x', x + 'px'); menuEl.style.setProperty('--vt-menu-y', y + 'px');
+    const first = list.children[0];
+    if (first && first.focus) first.focus({ preventScroll: true });
+  }
+  menuEl.addEventListener('keydown', (e) => {
+    const items = [...menuEl.querySelectorAll('.vt-menu-item')], i = items.indexOf(doc.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    else if (e.key === 'Tab') closeMenu(false);
+    else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) && items.length) {
+      e.preventDefault();
+      const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : e.key === 'ArrowUp' ? (i <= 0 ? items.length - 1 : i - 1) : (i + 1) % items.length;
+      items[n].focus({ preventScroll: true });
+    }
+  });
+  doc.addEventListener('pointerdown', (e) => { if (menuFor && !(menuEl.contains && menuEl.contains(e.target))) closeMenu(false); });
+
   grid.addEventListener('click', (e) => {
     const c = cellOf(e.target);
     if (!c) return;
@@ -1155,7 +1307,7 @@ export function mountVault(d) {
   }
   // Identify all: one confirm sheet, then ONE order of scope all_unrevealed; the bot lists the records itself when it runs.
   function openIdentifyAll(opener) {
-    const p = identifyAllPlan(S.view && S.view.act && S.view.act.reveal, T);
+    const p = identifyAllPlan(S.view && S.view.act && S.view.act.reveal, T, scopeTab());
     if (!p.show || p.off) return;
     sheetCard.replaceChildren();
     sheetCard.setAttribute('aria-label', p.title);
@@ -1167,11 +1319,11 @@ export function mountVault(d) {
     S.sheet = { opener, first: cancel };
     sheetWrap.hidden = false;
     cancel.addEventListener('click', closeSheet);
-    go.addEventListener('click', async () => { go.disabled = true; closeSheet(true); await identifyAll(p.cost); });
+    go.addEventListener('click', async () => { go.disabled = true; closeSheet(true); await identifyAll(p.cost, p.scope); });
     cancel.focus();
   }
-  async function identifyAll(maxGold) {
-    const r = await d.post('/api/vault/revealgold', { scope: 'all_unrevealed', maxGold, confirm: true });
+  async function identifyAll(maxGold, scope) {
+    const r = await d.post('/api/vault/revealgold', { ...(scope || { scope: 'all_unrevealed' }), maxGold, confirm: true });
     const line = r && r.order && r.order.line;
     if (!r) setMsg('bad', T.noAnswer);
     else if (r.ok || (r.done && r.done.length)) setMsg(r.ok ? 'good' : 'info', (line || RT.sent) + (!r.ok && r.failed && r.failed.length ? ' ' + fmt(T.identifyAllSkipped, { n: r.failed.length }) : ''));
@@ -1179,6 +1331,41 @@ export function mountVault(d) {
     await reload(true);
   }
   identB.addEventListener('click', () => { if (!identB.disabled) openIdentifyAll(identB); });
+  // Tidy: ask for the preview (nothing is written), show what moves where, and on Go send the version of that preview back with confirm.
+  async function openTidy(opener) {
+    const r = await d.post('/api/vault/tidy', {});
+    if (!r || !r.ok) { setMsg('bad', (r && r.error) || T.noAnswer); return; }
+    const tv = tabsView(), nameOf = (id) => { const t = tv && tv.tabs.find((x) => x.id === id); return t ? titleOf(t) : ''; };
+    const p = tidyPlan(r, T, nameOf);
+    sheetCard.replaceChildren();
+    sheetCard.setAttribute('aria-label', p.title);
+    sheetCard.appendChild(el('h2', '', p.title));
+    sheetCard.appendChild(el('p', '', p.body)).dataset.key = 'tidy-body';
+    if (p.lines.length) { const ul = el('ul', 'vt-tidylist'); p.lines.forEach((x) => { ul.appendChild(el('li', '', x)).dataset.key = 'tidy-line'; }); sheetCard.appendChild(ul); }
+    if (p.left.length) {
+      sheetCard.appendChild(el('p', '', p.leftNote)).dataset.key = 'tidy-left-note';
+      const ul = el('ul', 'vt-tidylist'); p.left.forEach((x) => { ul.appendChild(el('li', '', x)).dataset.key = 'tidy-left'; }); sheetCard.appendChild(ul);
+    }
+    const cancel = btn(p.none ? T.tidyClose : T.cancel, { key: 'sheet-cancel', variant: 'ghost' });
+    const row = el('div', 'vt-row'); row.appendChild(cancel);
+    let go = null;
+    if (!p.none) { go = btn(p.go, { key: 'sheet-go' }); row.appendChild(go); }
+    sheetCard.appendChild(row);
+    S.sheet = { opener, first: cancel };
+    sheetWrap.hidden = false;
+    cancel.addEventListener('click', closeSheet);
+    if (go) go.addEventListener('click', async () => { go.disabled = true; closeSheet(true); await tidyGo(p.ver); });
+    cancel.focus();
+  }
+  async function tidyGo(ver) {
+    const r = await d.post('/api/vault/tidy', { ver, confirm: true });
+    if (!r) setMsg('bad', T.noAnswer);
+    else if (r.code === 'stale') setMsg('info', T.tidyStale);
+    else if (!r.ok) setMsg('bad', r.error || T.noAnswer);
+    else setMsg('good', fmt((r.left && r.left.length) ? T.tidyPartial : T.tidyDone, { n: r.n, left: (r.left || []).length }));
+    await reload(true);
+  }
+  tidyB.addEventListener('click', () => { if (!tidyB.disabled) openTidy(tidyB); });
   goldB.addEventListener('click', () => {
     const rp = revealPlan(S.items, S.sel.ids(), S.view && S.view.act), gi = (S.view && S.view.act && S.view.act.reveal.gold) || {};
     if (!rp.n || goldB.disabled) return;
@@ -1369,8 +1556,6 @@ export function mountVault(d) {
       const w = el('p', 'vt-eq-worn', x.worn ? T.equipWorn + ': ' + x.worn.name : T.equipWorn + ': ' + T.equipEmpty); box.appendChild(w);
       if (x.worn && x.worn.lines && x.worn.lines.length) { const ul = el('ul', 'vt-eq-lines'); x.worn.lines.forEach((l) => ul.appendChild(el('li', '', l))); box.appendChild(ul); }
       box.appendChild(el('p', 'vt-eq-can', x.can ? T.equipCan : fmt(T.equipCant, { why: x.why || '' })));
-      const up = equipUpgradeWord(x);
-      if (x.can && x.worn) box.appendChild(el('p', 'vt-eq-up', up === 'better' ? T.equipBetter : up === 'worse' ? T.equipWorse : T.equipUnknown));
       if (x.note) box.appendChild(el('p', 'vt-eq-note', x.note));
       sheetCard.appendChild(box);
     });
@@ -1414,7 +1599,7 @@ export function mountVault(d) {
       const ra = S.view && S.view.act && S.view.act.reveal, gd = ra && ra.gold || {};
       if (revealMethods(ra).has('gold') && gd.on && pl.state === 'ready') {
         const ib = btn(fmt(T.equipIdFirst, { cost: grp(gd.scrollGold || 0) }), { key: 'equip-idfirst', variant: 'ghost' });
-        if (!(gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why)) { ib.setAttribute('aria-disabled', 'true'); why(ib, gd.why || fmt(T.goldShort, { price: grp(gd.scrollGold || 0), stash: grp(gd.stash || 0) }), eqWhys, T.equipIdFirst); }
+        if (!(gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why)) { ib.setAttribute('aria-disabled', 'true'); why(ib, gd.why || shortWhy(T, gd.scrollGold, gd.stash), eqWhys, T.equipIdFirst); }
         ib.addEventListener('click', () => { if (!ib.hasAttribute('aria-disabled')) { closeSheet(true); goldOrder([it.id], gd.scrollGold, (gd.confirmAt || 0) > 0 && gd.scrollGold >= gd.confirmAt); } });
         row.appendChild(ib);
       }
@@ -1513,6 +1698,7 @@ export function mountVault(d) {
   function selectTab(id) {
     if (id === S.tab) return;
     S.tab = id; tabStore(id); S.detailId = ''; S.detail = null;
+    saDisarm(); // an armed Sell all belongs to the tab it was armed in
     if (id === TAB_ALL) S.mode = 'list';
     changed();
   }
@@ -1526,6 +1712,35 @@ export function mountVault(d) {
       doc.dispatchEvent(new CustomEvent('d2:vault-tabs', { detail }));
     }
   }
+  // The tooltip's exact sell price: opening the tip of an item whose base price is only a floor asks the engine's quote (the Sell
+  // route's own, read only), once per item for the session. Debounced so a sweep of the mouse over the grid asks for none but the one
+  // it rests on; the tip shows "Checking" meanwhile and the base-price label if no exact number comes (retried after QUOTE_RETRY_MS).
+  const QUOTE_WAIT_MS = 250, QUOTE_RETRY_MS = 30000;
+  function pushTip() {
+    if (S.tip && typeof CustomEvent !== 'undefined' && typeof doc.dispatchEvent === 'function') {
+      S.tip = toTipView(S.items, S.quotes);
+      doc.dispatchEvent(new CustomEvent('d2:inventory', { detail: S.tip.view }));
+    }
+  }
+  async function fetchQuote(id) {
+    S.quotes.set(id, 'checking'); pushTip();
+    let g = 0;
+    try { g = quoteGold(await d.post('/api/vault/sellquote', { ids: [id] }), id); } catch (e) { g = 0; }
+    if (g > 0) S.quotes.set(id, g); else { S.quotes.delete(id); S.quoteAt.set(id, now()); }
+    pushTip();
+  }
+  function onTipOpen(e) {
+    const id = e && e.detail && e.detail.id;
+    if (!id || S.quotes.has(id)) return;
+    const it = S.items.find((x) => x.id === id);
+    if (!needsQuote(it)) return;
+    const at = S.quoteAt.get(id);
+    if (at && now() - at < QUOTE_RETRY_MS) return;
+    S.quoteOpen = id;
+    const go = () => { if (S.quoteOpen === id && !S.quotes.has(id)) fetchQuote(id); };
+    if (d.later) d.later(go, QUOTE_WAIT_MS); else go();
+  }
+  if (doc.addEventListener) doc.addEventListener('d2:tip-open', onTipOpen);
   if (doc.addEventListener) doc.addEventListener('d2:vault-reload', () => { reload(true); });
   function drawTabBar() {
     const tv = tabsView(), gt = gridTab();
@@ -1556,7 +1771,7 @@ export function mountVault(d) {
     if (S.tab === TAB_SHELF) { shelfNote.hidden = false; shelfNote.textContent = fmt(TT.shelfNote, { n: tv.shelf }); }
   }
   function drawTabGrid() {
-    const t = gridTab(), tv = toTipView(S.items);
+    const t = gridTab(), tv = toTipView(S.items, S.quotes);
     S.tip = tv;
     const had = doc.activeElement && cellOf(doc.activeElement) ? doc.activeElement.dataset.place : undefined;
     grid.dataset.mode = 'tab';
@@ -1836,7 +2051,7 @@ export function mountVault(d) {
     doc.body.appendChild(sc);
   }
   if (d.overlays) d.overlays.register('vault-sheet', sheetWrap, closeSheet); // the page's one modal: Escape and the one-at-a-time rule are the manager's (docs/ui-overlays.md)
-  return { start, reload, draw, state: S, changed, openIdentifyAll, openDiscard, openSell, openConfirm, pressEther, refreshEther, closeSheet, act, main, grid, loadTip };
+  return { start, reload, draw, state: S, changed, openDetail, openMenu, openIdentifyAll, openDiscard, openSell, openConfirm, pressEther, refreshEther, closeSheet, act, main, grid, loadTip };
 }
 
 // ---- the page in a browser ----
@@ -1860,7 +2075,7 @@ async function boot() {
   const base = cfg.answerBase || (cfg.answerPort ? location.protocol + '//' + location.hostname + ':' + cfg.answerPort : '');
   const post = (p, b) => fetch(base + p, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b || {}) }).then(json).catch(() => null);
   const root = doc.getElementById('vt-root');
-  if (!texts || !root) { if (root) root.textContent = 'The Ethereal Vault page could not load its texts.'; return; }
+  if (!texts || !root) { if (root) root.textContent = 'The Vault page could not load its texts.'; return; }
   const overlays = ov;
   const vt = mountVault({ doc, root, overlays, win: window, get, post, texts, now: Date.now, filters: f, IntersectionObserver: window.IntersectionObserver, ResizeObserver: window.ResizeObserver,
     later: (fn, ms) => setTimeout(fn, ms), clear: (t) => clearTimeout(t) });

@@ -2,6 +2,7 @@ package bot
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"sync"
 	"time"
@@ -51,6 +52,7 @@ func (r *Runner) resInputOpt(s *d2.Snapshot, judge bool) resource.Input {
 	in.Belt.HP, in.Belt.MP, in.Belt.RV = c.Belt[supply.HP], c.Belt[supply.MP], c.Belt[supply.RV]
 	in.Belt.HPTier = c.BeltTier[supply.HP]
 	in.Belt.PackHP, in.Belt.PackRV = c.Pack[supply.HP], c.Pack[supply.RV]
+	r.fillLowWater(&in, s, c.Healing(), c.Mana())
 	// BELTFIX5: with no healing potion anywhere the town visit withdraws the stash gold for the kit (Town.withdraw), so
 	// every purse test of the policy (poor, futile, trip floor, recovery) sees purse plus bank. Gate 1 20261103-0338:
 	// 6 gold in the pack, 1418 in the stash, 7 virtual minutes without a potion.
@@ -195,7 +197,7 @@ func (r *Runner) starveStep(s *d2.Snapshot, diff string) (int, bool) {
 func (r *Runner) starveStepEx(s *d2.Snapshot, diff string, ban map[int]bool) (int, bool) {
 	act := s.Player.Act + 1
 	var first, lowest int
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.d.Plan.stepsFor(diff, planClass(s.Player.Class)) {
 		if r.d.Plan.IsTown(st.Area) {
 			continue
 		}
@@ -243,7 +245,7 @@ func (r *Runner) homeBandArea(s *d2.Snapshot, diff string, first int, ban map[in
 	}
 	reach := r.homeReach(s, first)
 	ex := map[int]bool{}
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.allPlanSteps(diff) {
 		if !reach[st.Area] || ban[st.Area] || r.loop.cleared[st.Area] || r.banned(st.Area) {
 			ex[st.Area] = true
 		}
@@ -285,33 +287,64 @@ type BeltFiller interface {
 	FillBelt(ctx context.Context) (moved int, err error)
 }
 
-// beltFillBackoff spaces the attempts, so a belt fill that does nothing is not clicked again every tick.
-const beltFillBackoff = 90 * time.Second
+// beltRefillGap says which potion kinds the belt is short of while the pack holds them: healing (belt healing and
+// rejuvenation under the kit minimum, pack healing present) and mana (belt mana under the kit minimum, pack mana
+// present). Pure, from the counts only, so every class and build runs it (the minimums come from the kit read).
+func (r *Runner) beltRefillGap(s *d2.Snapshot) (hp, mp bool) {
+	c, known := r.supplyCount(s)
+	if !known {
+		return false, false
+	}
+	k, ok := r.kitRead(s)
+	if !ok {
+		return false, false
+	}
+	hp = c.Belt[supply.HP]+c.Belt[supply.RV] < max(k.minHP, 1) && c.Pack[supply.HP]+c.Pack[supply.RV] > 0
+	mp = k.minMP > 0 && c.Belt[supply.MP] < k.minMP && c.Pack[supply.MP] > 0
+	return hp, mp
+}
 
-// beltFillUrgentRadius is the calm radius (subtiles) of a belt fill when the belt holds no healing potion at all.
-const beltFillUrgentRadius = 12
-
-// beltFillStep fills the belt from the pack when no hostile is near and the pack holds potions the belt has room for.
-// It reports whether it acted (the caller then takes a fresh snapshot).
-func (r *Runner) beltFillStep(ctx context.Context, s *d2.Snapshot) bool {
+// packIsStock says whether pack potions count as stock for the road guard and the kit gate. They do not while the belt
+// could still take them: a potion in the pack cannot be drunk in a fight (only the belt hotkeys can), so a hero with a
+// full pack and a thin belt first refills (beltFillStep, or the belt chore of the next town visit) and then passes. They
+// count when the belt has no room for them or when the last fill attempt moved nothing (a stuck fill must not hold the
+// road shut forever). Safe to call from the guard goroutine.
+func (r *Runner) packIsStock(s *d2.Snapshot) bool {
 	bf, ok := r.d.Town.(BeltFiller)
-	if !ok || s.Inventory == nil || r.e.Clock.Now().Before(r.loop.beltFillNext) || !bf.NeedsBeltFill(s) {
+	if !ok || s == nil || s.Inventory == nil || r.loop.beltFillStuck.Load() {
+		return true
+	}
+	return !bf.NeedsBeltFill(s)
+}
+
+// beltFillStep fills the belt from the pack when no hostile is near and the pack holds potions the belt has room for
+// (the field belt refill, card beltrefill). It reports whether it acted (the caller then takes a fresh snapshot).
+func (r *Runner) beltFillStep(ctx context.Context, s *d2.Snapshot) bool {
+	rt := r.e.Tune.Resource
+	bf, ok := r.d.Town.(BeltFiller)
+	if !ok || rt.BeltRefillSec <= 0 || s.Inventory == nil || r.e.Clock.Now().Before(r.loop.beltFillNext) || !bf.NeedsBeltFill(s) {
 		return false
 	}
 	// The calm radius is the sweep radius (30 subtiles), which a crowded level such as the Barracks never clears: a belt
 	// with no healing potion and a pack full of them then stayed empty until the hero chickened (V live, scenario
-	// act1.tools.malus: belt hp=0, six potions in the pack). With the belt out of healing the gate shrinks to
-	// beltFillUrgentRadius: nothing within easy reach of the hero.
+	// act1.tools.malus: belt hp=0, six potions in the pack). With the belt short of a kind the pack has, the gate shrinks to
+	// resource.beltRefillRadius: nothing within easy reach of the hero.
 	radius := r.e.Tune.Bot.ClearRadius
-	if in := r.resInput(s); in.Belt.HP+in.Belt.RV == 0 && in.Belt.PackHP+in.Belt.PackRV > 0 {
-		radius = min(radius, beltFillUrgentRadius)
+	hpGap, mpGap := r.beltRefillGap(s)
+	if hpGap || mpGap {
+		radius = min(radius, rt.BeltRefillRadius)
 	}
 	if r.hostileNear(s, radius) > 0 {
 		return false
 	}
-	r.loop.beltFillNext = r.e.Clock.Now().Add(beltFillBackoff)
+	r.loop.beltFillNext = r.e.Clock.Now().Add(time.Duration(rt.BeltRefillSec) * time.Second)
+	before, _ := r.supplyCount(s)
 	n, err := bf.FillBelt(ctx)
+	r.loop.beltFillStuck.Store(n == 0 && err == nil)
 	r.e.Log.Info("belt fill", "moved", n, "inTown", s.Player.InTown(), "err", err)
+	if n > 0 {
+		r.e.Log.Info(fmt.Sprintf("belt refill: moved %d potions from the pack, healing gap %v, mana gap %v, belt hp %d mp %d before", n, hpGap, mpGap, before.Belt[supply.HP], before.Belt[supply.MP]))
+	}
 	return n > 0
 }
 

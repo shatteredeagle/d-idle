@@ -71,7 +71,7 @@
    "assert": [
     {
      "kind": "log_line",
-     "pattern": "^combat evidence .*\\brule=missileDodge outcome=(sidestep|held|no-room)\\b",
+     "pattern": "^combat evidence .*(\\boutcome=(sidestep|held|no-room)\\b.*\\brule=missileDodge\\b|\\brule=missileDodge\\b.*\\boutcome=(sidestep|held|no-room)\\b)",
      "min": 1,
      "why": "the rule met a dangerous missile (V marker: dodge.go sidestepMissiles, `combat evidence rule=missileDodge outcome=...`)"
     },

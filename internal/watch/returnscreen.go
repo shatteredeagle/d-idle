@@ -21,6 +21,8 @@ import (
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/decide"
 	"d2lod-bot/internal/goals"
+	"d2lod-bot/internal/quest"
+	"d2lod-bot/internal/questboard"
 )
 
 const returnSchema = "watch.return/1"
@@ -68,6 +70,7 @@ const (
 	AwayQuest  = "quest"
 	AwayClose  = "close"
 	AwayGold   = "gold"
+	AwayReward = "reward_paid" // a quest reward was paid in passing at a town service (Quest, Monster = NPC name)
 )
 
 // AwayLog keeps the last events for the return screen. Safe for concurrent use. Feed it from the loop that already
@@ -108,6 +111,9 @@ func (l *AwayLog) Add(e AwayEvent) {
 func (l *AwayLog) OnGoalEvent(ev goals.Event) {
 	switch ev.Type {
 	case goals.EvKill, goals.EvDrop, goals.EvDeath, goals.EvLevelUp, goals.EvAreaChange, goals.EvPotion, goals.EvQuest:
+	case goals.EvRewardPaid:
+		l.Add(AwayEvent{Kind: AwayReward, Quest: safeText(ev.Quest, 40), Monster: safeText(ev.Message, 60)})
+		return
 	default:
 		return
 	}
@@ -253,18 +259,37 @@ type Choice struct {
 	Label string `json:"label"`
 }
 
-// MissedGroup is the questions that faded unanswered in the window, one group per decision point.
-type MissedGroup struct {
+// DecidedGroup is what the hero decided on its own while the viewer was away, one group per decision point and
+// answer. The reason comes from the situation the decision log recorded; nothing here asks the player anything.
+type DecidedGroup struct {
 	Point    string   `json:"point"`
 	Question string   `json:"question"`
+	Did      string   `json:"did"`    // the answer taken, in words
+	Reason   string   `json:"reason"` // plain language: why that answer
 	Count    int      `json:"count"`
 	Contexts []string `json:"contexts"` // up to three distinct situations, plain language
-	Choices  []Choice `json:"choices"`
-	// OpenAsk and OpenRule are the still open questions and "make this a rule?" confirms of the same point: what the two
-	// buttons can act on (a faded question cannot be answered afterwards; the store refuses it).
-	OpenAsk  int `json:"openAsk"`
-	OpenRule int `json:"openRule"`
 }
+
+// Stat is one figure of the "at a glance" row.
+type Stat struct {
+	Label string `json:"label"`
+	Value string `json:"value"`
+}
+
+// WaitingItem is one thing that waits for the player: an item choice (imbue, sockets, personalize) or a quest hand-in.
+// Text is a statement in words, never a question. Mount is where the choice card lives (a drawer of the live page);
+// the page links there instead of copying the card. Buttons with Act "handin" post the hand-in tap
+// (Row = quest id, Option = chunk id).
+type WaitingItem struct {
+	Kind    string          `json:"kind"` // choice, handin
+	Text    string          `json:"text"`
+	Link    string          `json:"link,omitempty"`  // label of the link to the mounting point
+	Mount   string          `json:"mount,omitempty"` // href of the mounting point
+	Buttons []SectionButton `json:"buttons,omitempty"`
+}
+
+// ChoiceMount is where the item choice card (imbue, sockets, personalize) is mounted: the Quests drawer of the live page.
+const ChoiceMount = "/watch?live=1&drawer=quest-board"
 
 // SectionView is what a registered ReturnSection contributes.
 type SectionView struct {
@@ -272,7 +297,8 @@ type SectionView struct {
 	Title       string   `json:"title"`
 	Lines       []string `json:"lines,omitempty"`
 	Placeholder string   `json:"placeholder,omitempty"` // shown when Lines is empty
-	After       bool     `json:"after,omitempty"`       // after the missed questions instead of before
+	Off         bool     `json:"off,omitempty"`         // the feature is switched off: the page leaves the section out
+	After       bool     `json:"after,omitempty"`       // after the decided list instead of before
 	// Buttons post a policy change to /api/policy (the sheet's 'change it back'); none for the other sections.
 	Buttons []SectionButton `json:"buttons,omitempty"`
 }
@@ -322,27 +348,33 @@ func DefaultSections() *SectionRegistry {
 		return &SectionView{ID: "proposals", Title: "Waiting for your yes", Placeholder: "Nothing is waiting. The hero keeps farming where it is."}
 	}))
 	r.Register("tally", SectionFunc(func(*ReturnData) *SectionView {
-		return &SectionView{ID: "tally", Title: "Tally", After: true, Placeholder: "Tally is not switched on yet."}
+		return &SectionView{ID: "tally", Title: "Marks", After: true, Off: true}
 	}))
 	return r
 }
 
 // ReturnData is GET /api/return and the input of the HTML.
 type ReturnData struct {
-	Schema   string        `json:"schema"`
-	Since    float64       `json:"since"`
-	Now      float64       `json:"now"`
-	Class    string        `json:"class,omitempty"`
-	Headline string        `json:"headline"`
-	Levels   int           `json:"levelsGained"`
-	Deaths   []string      `json:"deaths"`
-	Drops    []string      `json:"drops"` // worth noting, best first
-	Areas    []string      `json:"areas"` // entered in the window, in order, towns left out
-	Quests   []string      `json:"quests"`
-	Moments  []Moment      `json:"moments"`
-	Trips    []Trip        `json:"trips"` // newest first
-	Missed   []MissedGroup `json:"missed"`
-	Sections []SectionView `json:"sections"`
+	Schema   string   `json:"schema"`
+	Since    float64  `json:"since"`
+	Now      float64  `json:"now"`
+	Class    string   `json:"class,omitempty"`
+	Headline string   `json:"headline"`
+	Levels   int      `json:"levelsGained"`
+	Deaths   []string `json:"deaths"`
+	// Stats is the at-a-glance row; DeathNotes say what the hero did after each death; Waiting is what needs the player.
+	Stats      []Stat         `json:"stats"`
+	DeathNotes []string       `json:"deathNotes"`
+	Waiting    []WaitingItem  `json:"waiting"`
+	QuestNames []string       `json:"questNames"`
+	Drops      []string       `json:"drops"` // worth noting, best first
+	Areas      []string       `json:"areas"` // entered in the window, in order, towns left out
+	Quests     []string       `json:"quests"`
+	Rewards    []string       `json:"rewards,omitempty"` // feed sentences of quest rewards paid in passing at a town service
+	Moments    []Moment       `json:"moments"`
+	Trips      []Trip         `json:"trips"` // newest first
+	Decided    []DecidedGroup `json:"decided"`
+	Sections   []SectionView  `json:"sections"`
 	// Gaps names what the page could not show because no event carries it (honest list, U items of docs/return-screen.md).
 	Gaps []string `json:"gaps"`
 	// Rules are the mode rules in force ("ladder runewords: on"), shown under the headline.
@@ -351,15 +383,14 @@ type ReturnData struct {
 
 // ReturnInput is everything BuildReturn reads.
 type ReturnInput struct {
-	Journal []JournalLine
-	Events  []AwayEvent
-	Since   float64
-	Now     float64
-	Hero    HeroInfo
-	Cat     *decide.Catalogue // names the missed points and their answers; nil: points are shown by id only
-	// OpenAsk and OpenRule count the open questions and confirms per point.
-	OpenAsk, OpenRule map[string]int
-	Sections          *SectionRegistry // nil: DefaultSections
+	Journal  []JournalLine
+	Events   []AwayEvent
+	Since    float64
+	Now      float64
+	Hero     HeroInfo
+	Cat      *decide.Catalogue // names the decided points and their answers; nil: points are shown by id only
+	Sections *SectionRegistry  // nil: DefaultSections
+	Waiting  []WaitingItem
 }
 
 // dropRank orders what is worth noting. Data: a new quality is one row. Runes rank by item type, not by quality.
@@ -393,6 +424,21 @@ func lifeRE(s string) int {
 		}
 	}
 	return -1
+}
+
+// decidedReason says why the hero took its usual answer: the danger it saw, else the situation it stood in.
+func decidedReason(key string) string {
+	if w := whyNow(key); w != "" {
+		return strings.Replace(strings.TrimSuffix(w, "."), ", so the answer matters", ", so I acted", 1) + "."
+	}
+	for _, want := range []string{"urgency", "life", "drinklife", "lifeengage", "belt", "packused", "kit", "durability"} {
+		for _, f := range Fields(key) {
+			if f.Name == want && f.Text != "" {
+				return "Going by " + f.Text + ", this is my usual choice."
+			}
+		}
+	}
+	return "It is my usual choice for this situation."
 }
 
 func pointOf(key string) string {
@@ -434,8 +480,8 @@ func deathCause(e AwayEvent) string {
 // part empty and the part is named in Gaps.
 func BuildReturn(in ReturnInput) ReturnData {
 	d := ReturnData{Schema: returnSchema, Since: in.Since, Now: in.Now, Class: in.Hero.Class,
-		Deaths: []string{}, Drops: []string{}, Areas: []string{}, Quests: []string{}, Moments: []Moment{}, Trips: []Trip{},
-		Missed: []MissedGroup{}, Sections: []SectionView{}, Gaps: []string{}}
+		Deaths: []string{}, Stats: []Stat{}, DeathNotes: []string{}, Waiting: in.Waiting, Drops: []string{}, Areas: []string{}, Quests: []string{}, Moments: []Moment{}, Trips: []Trip{},
+		Decided: []DecidedGroup{}, Sections: []SectionView{}, Gaps: []string{}}
 	var evs []AwayEvent
 	for _, e := range in.Events {
 		if e.T >= in.Since && e.T <= in.Now {
@@ -460,29 +506,53 @@ func BuildReturn(in ReturnInput) ReturnData {
 			closeAt, closeWhere = p, firstClause(l.Text)
 		}
 	}
-	missed := map[string]*MissedGroup{}
+	decided := map[string]*DecidedGroup{}
 	var order []string
+	answered := map[int]bool{} // a thought the player answered is the player's decision, not the hero's
+	for _, l := range in.Journal {
+		if l.Kind == "answer" && l.Thought != 0 {
+			answered[l.Thought] = true
+		}
+	}
+	counted := map[int]bool{}
 	for _, l := range in.Journal {
 		if l.T < in.Since || l.T > in.Now {
 			continue
 		}
 		switch {
-		case l.Kind == "missed" && l.Key != "":
+		case (l.Kind == "missed" || l.Kind == "question") && l.Key != "":
+			if l.Thought == 0 && l.Kind == "question" {
+				continue // a question line without its thought cannot be matched to an answer; the missed line counts it
+			}
+			if l.Thought != 0 && (answered[l.Thought] || counted[l.Thought]) {
+				continue
+			}
+			counted[l.Thought] = true
 			p := pointOf(l.Key)
-			g := missed[p]
-			if g == nil {
-				g = &MissedGroup{Point: p, Question: p, Choices: []Choice{}, Contexts: []string{}}
-				if in.Cat != nil {
-					if pt, err := in.Cat.Point(p); err == nil {
-						g.Question = pt.Question
-						for _, a := range pt.Answers {
-							g.Choices = append(g.Choices, Choice{ID: a.ID, Label: a.Label})
+			did, q := "", p
+			if in.Cat != nil {
+				if pt, err := in.Cat.Point(p); err == nil {
+					q = pt.Question
+					if ctx, err := decide.ParseKey(l.Key); err == nil {
+						if def, err := in.Cat.Default(ctx); err == nil {
+							for _, a := range pt.Answers {
+								if a.ID == def {
+									did = a.Label
+								}
+							}
 						}
 					}
 				}
-				g.OpenAsk, g.OpenRule = in.OpenAsk[p], in.OpenRule[p]
-				missed[p] = g
-				order = append(order, p)
+			}
+			if did == "" {
+				continue // no answer to name: nothing honest to list
+			}
+			gk := p + "|" + did
+			g := decided[gk]
+			if g == nil {
+				g = &DecidedGroup{Point: p, Question: q, Did: did, Reason: decidedReason(l.Key), Contexts: []string{}}
+				decided[gk] = g
+				order = append(order, gk)
 			}
 			g.Count++
 			if c := PlainContext(l.Key); c != "" && len(g.Contexts) < 3 && !contains(g.Contexts, c) {
@@ -494,9 +564,9 @@ func BuildReturn(in ReturnInput) ReturnData {
 			}
 		}
 	}
-	sort.SliceStable(order, func(i, j int) bool { return missed[order[i]].Count > missed[order[j]].Count })
-	for _, p := range order {
-		d.Missed = append(d.Missed, *missed[p])
+	sort.SliceStable(order, func(i, j int) bool { return decided[order[i]].Count > decided[order[j]].Count })
+	for _, k := range order {
+		d.Decided = append(d.Decided, *decided[k])
 	}
 
 	// Levels, drops, headline.
@@ -530,6 +600,8 @@ func BuildReturn(in ReturnInput) ReturnData {
 			if e.Done {
 				d.Quests = append(d.Quests, e.Quest)
 			}
+		case AwayReward:
+			d.Rewards = append(d.Rewards, RewardPaidLine(e.Monster, e.Quest))
 		case AwayDrop:
 			if _, r := rankOf(e); r >= dropRank["rare"] {
 				d.Drops = append(d.Drops, fmt.Sprintf("%s (%s)", e.Item, dropLabel(e)))
@@ -578,18 +650,33 @@ func BuildReturn(in ReturnInput) ReturnData {
 	if d.Levels > 0 {
 		txt := fmt.Sprintf("Level %d to %d.", startLvl, endLvl)
 		if len(d.Quests) > 0 {
-			txt += " Quests done: " + strings.Join(d.Quests, ", ") + "."
+			names := make([]string, len(d.Quests))
+			for i, q := range d.Quests {
+				names[i] = questTitle(q)
+			}
+			txt += " Quests done: " + strings.Join(names, ", ") + "."
 		}
 		d.Moments = append(d.Moments, Moment{"level", "Level up", txt})
+	}
+	if len(d.Rewards) > 0 {
+		d.Moments = append(d.Moments, Moment{"reward", "Reward paid", strings.Join(d.Rewards, " ")})
 	}
 	if kills+nd > 0 || totalXP > 0 {
 		d.Moments = append(d.Moments, Moment{"stats", "What moved", fmt.Sprintf("%s killed, %d XP, %s, %s drunk, %s entered.",
 			plural(kills, "monster", "monsters"), totalXP, plural(nd, "death", "deaths"), plural(potions, "potion", "potions"), plural(len(d.Areas), "area", "areas"))})
 	}
 
+	if d.Waiting == nil {
+		d.Waiting = []WaitingItem{}
+	}
+	for _, q := range d.Quests {
+		d.QuestNames = append(d.QuestNames, questTitle(q))
+	}
+	d.Stats, d.DeathNotes = glance(&d, evs, away, kills, nd)
+
 	// Gaps: what no event provides today. U items are listed in docs/return-screen.md.
 	if len(in.Events) == 0 {
-		d.Gaps = append(d.Gaps, "No event stream was recorded: expeditions, drops, levels and kills are empty. Feed AwayLog.OnGoalEvent.")
+		d.Gaps = append(d.Gaps, "No event stream was recorded: expeditions, drops, levels and kills are empty.")
 	}
 	d.Gaps = append(d.Gaps, "Gold, waypoints lit and supply cost per trip have no event yet (shown as not reported).")
 
@@ -611,6 +698,49 @@ func BuildReturn(in ReturnInput) ReturnData {
 const journalDeathsMax = 20
 
 func hasDeathEvent(evs []AwayEvent) bool { return countKind(evs, AwayDeath) > 0 }
+
+// glance builds the at-a-glance row and the per-death notes. Counts come from the events; a figure with no source says 0.
+func glance(d *ReturnData, evs []AwayEvent, away float64, kills, deaths int) ([]Stat, []string) {
+	town := 0
+	for _, e := range evs {
+		if e.Kind == AwayArea && data.IsTown(e.AreaID) {
+			town++
+		}
+	}
+	kept := 0
+	for _, t := range d.Trips {
+		kept += len(t.Drops)
+	}
+	st := []Stat{
+		{"Time away", fmtDur(away)},
+		{"Monsters killed", fmt.Sprint(kills)},
+		{"Deaths", fmt.Sprint(deaths)},
+		{"Close calls", fmt.Sprint(countKind(evs, AwayClose))},
+		{"Town trips", fmt.Sprint(town)},
+		{"Quests done", fmt.Sprint(len(d.Quests))},
+		{"Items kept", fmt.Sprint(kept)},
+	}
+	var notes []string
+	for i, e := range evs {
+		if e.Kind != AwayDeath {
+			continue
+		}
+		n := deathCause(e)
+		n = strings.ToUpper(n[:1]) + n[1:]
+		if i+1 < len(evs) {
+			n += ". Then I got back up and carried on."
+		} else {
+			n += ". I had not moved on yet when this window ended."
+		}
+		notes = append(notes, n)
+	}
+	if len(notes) == 0 {
+		for _, c := range d.Deaths {
+			notes = append(notes, strings.ToUpper(c[:1])+c[1:]+".")
+		}
+	}
+	return st, notes
+}
 
 func countKind(evs []AwayEvent, k string) int {
 	n := 0
@@ -765,6 +895,38 @@ func tripHeadline(t *Trip) string {
 
 // ---- Hub glue --------------------------------------------------------------------------------------------------
 
+// WaitingFromBoard turns the quest board view into the page's waiting list: the item choice that waits (imbue, sockets,
+// personalize; a deferred one is the player's own "later" and is not listed), a hand-in that failed and needs a tap, and a
+// chunk awaiting its hand-in that the player started (a chunk the board started by itself, Record.Auto, hands in by itself).
+// Everything is a statement.
+func WaitingFromBoard(v questboard.View) []WaitingItem {
+	var out []WaitingItem
+	if c := v.Choice; c != nil && !c.Deferred {
+		who := firstNonEmpty(c.NPC, "The quest giver")
+		verb := map[string]string{"imbue": "imbues", "sockets": "adds sockets to", "personalize": "personalizes"}[c.Service]
+		if verb == "" {
+			verb = "uses"
+		}
+		out = append(out, WaitingItem{Kind: "choice", Text: fmt.Sprintf("%s waits for you to pick the item %s for %s. This is permanent and happens once.", who, verb, c.QuestTitle),
+			Link: "Open the choice card", Mount: ChoiceMount})
+	}
+	if h := v.HandIn; h != nil && (h.State == "failed" || h.State == "blocked") {
+		t := questTitle(h.Quest)
+		out = append(out, WaitingItem{Kind: "handin", Text: "The hand-in for " + t + " did not go through. Tap to let the hero try again.",
+			Buttons: []SectionButton{{Label: "Hand in " + t, Row: h.Quest, Option: h.Chunk, Act: "handin"}}})
+	}
+	if a := v.Awaiting; a != nil && a.State == questboard.Awaiting && !a.Auto && (v.HandIn == nil || v.HandIn.Quest != a.Quest || v.HandIn.Chunk != a.Chunk || v.HandIn.State != "failed" && v.HandIn.State != "blocked") {
+		t := firstNonEmpty(a.QuestTitle, questTitle(a.Quest))
+		text := t + " is ready to hand in."
+		if a.NPC != "" {
+			text = t + " is ready to hand in to " + a.NPC + "."
+		}
+		out = append(out, WaitingItem{Kind: "handin", Text: text,
+			Buttons: []SectionButton{{Label: "Hand in " + t, Row: a.Quest, Option: a.Chunk, Act: "handin"}}})
+	}
+	return out
+}
+
 // ReturnConfig connects the page to the running bot. Hub is required; the rest is optional.
 type ReturnConfig struct {
 	Hub    *Hub
@@ -777,6 +939,8 @@ type ReturnConfig struct {
 	Notes NotesSink
 	// Rules are the visible mode rules (ADR 0024) put on the page and in its data; nil: none.
 	Rules []string
+	// Waiting lists what waits for the player now (item choices and hand-ins from the quest board); nil: nothing.
+	Waiting func() []WaitingItem
 	// OnRead is called with the data of every served HTML return page (a card the viewer is shown); nil: none.
 	OnRead func(ReturnData)
 }
@@ -799,17 +963,13 @@ func (c ReturnConfig) Return(sinceOverride float64) ReturnData {
 		since = max(0, now-d.Seconds()*sp)
 	}
 	in := ReturnInput{Journal: h.Journal(0, "").Lines, Events: c.Events.Events(), Since: since, Now: now,
-		Cat: h.cfg.Cat, Sections: c.Sections, OpenAsk: map[string]int{}, OpenRule: map[string]int{}}
+		Cat: h.cfg.Cat, Sections: c.Sections}
+	if c.Waiting != nil {
+		in.Waiting = c.Waiting()
+	}
 	h.mu.Lock()
 	in.Hero = h.hero
 	h.mu.Unlock()
-	for _, t := range h.cfg.Store.OpenThoughts() {
-		if t.Confirm {
-			in.OpenRule[t.Point]++
-		} else {
-			in.OpenAsk[t.Point]++
-		}
-	}
 	d := BuildReturn(in)
 	d.Rules = c.Rules
 	return d
@@ -1043,52 +1203,53 @@ var returnTmpl = template.Must(template.New("return").Funcs(template.FuncMap{"du
 </head><body>
 <main class="ret" id="return">
 <section class="d-card" aria-labelledby="r-head"><h1 id="r-head">While you were away</h1><p class="headline">{{.Headline}}</p><p><a class="d-btn" data-variant="primary" href="/watch?live=1">Go to the live screen</a></p>{{if .Rules}}<p class="d-hint">{{range $i, $r := .Rules}}{{if $i}}; {{end}}{{$r}}{{end}}</p>{{end}}</section>
+<section class="d-card" aria-labelledby="r-glance" data-part="glance"><h2 id="r-glance">At a glance</h2><dl class="stats">{{range .Stats}}<div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>{{end}}</dl></section>
+<section class="d-card" aria-labelledby="r-waiting" data-part="waiting"><h2 id="r-waiting">Waiting for you</h2>
+{{if .Waiting}}<ul class="wait">{{range .Waiting}}<li data-kind="{{.Kind}}"><p>{{.Text}}</p><div class="row">{{if .Mount}}<a class="d-btn" data-variant="primary" href="{{.Mount}}" data-mount="choice">{{.Link}}</a>{{end}}{{range .Buttons}}<button type="button" class="d-btn" data-variant="primary" data-act="{{.Act}}" data-row="{{.Row}}" data-option="{{.Option}}">{{.Label}}</button>{{end}}</div></li>{{end}}</ul>{{else}}<p class="d-empty">Nothing is waiting for you. The hero keeps going on its own.</p>{{end}}</section>
+{{if .QuestNames}}<section class="d-card" aria-labelledby="r-quests" data-part="quests"><h2 id="r-quests">Quests done</h2><ul>{{range .QuestNames}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+{{if .DeathNotes}}<section class="d-card" aria-labelledby="r-deaths" data-part="deaths"><h2 id="r-deaths">Deaths and what I did</h2><ul>{{range .DeathNotes}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
 {{if .Moments}}<section class="d-card" aria-labelledby="r-moments"><h2 id="r-moments">The moments</h2><ul class="moments">
 {{range .Moments}}<li class="moment {{.Kind}}"><b>{{.Title}}</b> <span>{{.Text}}</span></li>{{end}}</ul></section>{{end}}
-{{if .Deaths}}<section class="d-card" aria-labelledby="r-deaths"><h2 id="r-deaths">Deaths</h2><ul>{{range .Deaths}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
-{{if .Drops}}<section class="d-card" aria-labelledby="r-drops"><h2 id="r-drops">Drops worth noting</h2><ul>{{range .Drops}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
-{{if .Areas}}<section class="d-card" aria-labelledby="r-areas"><h2 id="r-areas">Areas entered</h2><p>{{range $i, $a := .Areas}}{{if $i}}, {{end}}{{$a}}{{end}}</p>
-<p class="d-hint">Waypoints lit: not reported yet (no event).</p></section>{{end}}
+{{if .Drops}}<section class="d-card" aria-labelledby="r-drops" data-part="kept"><h2 id="r-drops">Items kept</h2><ul>{{range .Drops}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+{{if .Areas}}<section class="d-card" aria-labelledby="r-areas"><h2 id="r-areas">Areas entered</h2><p>{{range $i, $a := .Areas}}{{if $i}}, {{end}}{{$a}}{{end}}</p></section>{{end}}
 <section class="d-card" aria-labelledby="r-trips"><h2 id="r-trips">Expeditions</h2>
 {{if .Trips}}<div class="trips">{{range .Trips}}<article class="trip" aria-label="Expedition {{.N}}">
 <h3>#{{.N}} {{.Headline}}{{if .Open}} <span class="d-badge">still out</span>{{end}}{{if .Unsure}} <span class="d-badge">start not seen</span>{{end}}</h3>
-<p class="d-hint">{{clock .Start}} to {{clock .End}}</p>
-<dl><dt>Kills</dt><dd>{{.Kills}}</dd><dt>XP</dt><dd>{{.XP}}</dd><dt>Gold</dt><dd>{{if .Gold}}{{.Gold}}{{else}}not reported{{end}}</dd>
-<dt>Potions drunk</dt><dd>{{.Potions}}</dd><dt>Supplies cost</dt><dd>not reported</dd></dl>
+{{if .End}}<p class="d-hint">{{clock .Start}} to {{clock .End}}</p>{{end}}
+<dl><dt>Kills</dt><dd>{{.Kills}}</dd><dt>XP</dt><dd>{{.XP}}</dd>{{if .Gold}}<dt>Gold</dt><dd>{{.Gold}}</dd>{{end}}
+<dt>Potions drunk</dt><dd>{{.Potions}}</dd></dl>
 {{if .Bosses}}<p>Bosses: {{range $i, $b := .Bosses}}{{if $i}}, {{end}}{{$b}}{{end}}</p>{{end}}
 {{if .Drops}}<p>Kept: {{range $i, $b := .Drops}}{{if $i}}, {{end}}{{$b}}{{end}}</p>{{end}}
 {{range .Deaths}}<p class="bad">Died: {{.}}</p>{{end}}
 </article>{{end}}</div>{{else}}<p class="d-empty">No expedition in this window.</p>{{end}}</section>
 {{range .Sections}}{{if not .After}}{{template "sec" .}}{{end}}{{end}}
-<section class="d-card" aria-labelledby="r-missed"><h2 id="r-missed">Questions I missed</h2>
-{{if .Missed}}{{range .Missed}}<article class="missed" data-point="{{.Point}}"><h3>{{.Question}} <span class="d-badge">{{.Count}}x</span></h3>
+<section class="d-card" aria-labelledby="r-decided"><h2 id="r-decided">What I decided</h2>
+{{if .Decided}}{{range .Decided}}<article class="missed" data-point="{{.Point}}"><h3>I chose: {{.Did}} <span class="d-badge">{{.Count}}x</span></h3><p class="d-hint">{{.Reason}}</p>
 {{range .Contexts}}<p class="d-hint">{{.}}</p>{{end}}
-{{if .OpenAsk}}<p>Answer once for all {{.OpenAsk}} still open:</p><div class="row">{{$p := .Point}}{{range .Choices}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="answer" data-point="{{$p}}" data-answer="{{.ID}}">{{.Label}}</button>{{end}}</div>
-{{else}}<p class="d-hint">Faded questions cannot be answered afterwards. I will ask again and carry on with my default until then.</p>{{end}}
-{{if .OpenRule}}<p>Make this a rule ({{.OpenRule}} waiting):</p><div class="row"><button type="button" class="d-btn" data-size="sm" data-variant="primary" data-act="rule" data-point="{{.Point}}" data-yes="1">Yes, make it a rule</button><button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="rule" data-point="{{.Point}}" data-yes="0">No</button></div>{{end}}
-</article>{{end}}{{else}}<p class="d-empty">Nothing was missed.</p>{{end}}</section>
+</article>{{end}}{{else}}<p class="d-empty">Nothing needed deciding.</p>{{end}}</section>
 {{range .Sections}}{{if .After}}{{template "sec" .}}{{end}}{{end}}
-<section class="d-card" aria-labelledby="r-notes"><h2 id="r-notes">Three sentences about this session</h2>
+{{if .Notes}}<section class="d-card" aria-labelledby="r-notes"><h2 id="r-notes">Three sentences about this session</h2>
 <textarea id="notes" rows="4" maxlength="900" aria-label="Three sentences about this session"></textarea>
-<div class="row"><button type="button" class="d-btn" data-size="sm" data-variant="ghost" id="notes-save" data-act="notes" {{if not .Notes}}disabled{{end}}>Save</button><span class="d-hint" id="notes-state">{{if not .Notes}}No session record is connected yet.{{end}}</span></div></section>
-{{if .Gaps}}<section class="d-card" aria-labelledby="r-gaps"><h2 id="r-gaps">What this page cannot see yet</h2><ul class="d-hint">{{range .Gaps}}<li>{{.}}</li>{{end}}</ul></section>{{end}}
+<div class="row"><button type="button" class="d-btn" data-size="sm" data-variant="ghost" id="notes-save" data-act="notes">Save</button><span class="d-hint" id="notes-state"></span></div></section>{{end}}
+{{if .Debug}}{{if .Gaps}}<section class="d-card" aria-labelledby="r-gaps"><h2 id="r-gaps">What this page cannot see yet</h2><ul class="d-hint">{{range .Gaps}}<li>{{.}}</li>{{end}}</ul></section>{{end}}{{end}}
 </main>
 <p id="msg" class="d-hint" role="status"></p>
 <script src="/watch/return.js"></script>
 <script src="/watch/nav.js"></script>
 </body></html>
-{{define "sec"}}<section class="d-card" data-section="{{.ID}}" aria-label="{{.Title}}"><h2>{{.Title}}</h2>
-{{if .Lines}}<ul>{{range .Lines}}<li>{{.}}</li>{{end}}</ul>{{else}}<p class="d-empty">{{.Placeholder}}</p>{{end}}{{if .Buttons}}<div class="row">{{range .Buttons}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="{{if .Act}}{{.Act}}{{else}}policy{{end}}" data-row="{{.Row}}" data-option="{{.Option}}">{{.Label}}</button>{{end}}</div>{{end}}</section>{{end}}`))
+{{define "sec"}}{{if not .Off}}<section class="d-card" data-section="{{.ID}}" aria-label="{{.Title}}"><h2>{{.Title}}</h2>
+{{if .Lines}}<ul>{{range .Lines}}<li>{{.}}</li>{{end}}</ul>{{else}}<p class="d-empty">{{.Placeholder}}</p>{{end}}{{if .Buttons}}<div class="row">{{range .Buttons}}<button type="button" class="d-btn" data-size="sm" data-variant="ghost" data-act="{{if .Act}}{{.Act}}{{else}}policy{{end}}" data-row="{{.Row}}" data-option="{{.Option}}">{{.Label}}</button>{{end}}</div>{{end}}</section>{{end}}{{end}}`))
 
 type returnPage struct {
 	ReturnData
 	Notes bool
+	Debug bool // the developer sections (what no event provides yet); the player page leaves them out
 }
 
 // RenderReturn is the page as server-rendered HTML; notes says whether the three-sentence box can save.
 func RenderReturn(d ReturnData, notes bool) []byte {
 	var b strings.Builder
-	if err := returnTmpl.Execute(&b, returnPage{d, notes}); err != nil {
+	if err := returnTmpl.Execute(&b, returnPage{ReturnData: d, Notes: notes}); err != nil {
 		return []byte("render error")
 	}
 	return []byte(b.String())
@@ -1100,6 +1261,8 @@ main.ret{display:block;max-width:46rem;margin:0 auto;padding:12px}.ret .d-card{m
 .headline{font-size:1.1rem;margin:0}.moments{list-style:none;margin:0;padding:0}.moment{padding:6px 0;border-bottom:1px solid var(--d-line)}
 .trip,.missed{border:1px solid var(--d-line);border-radius:8px;padding:8px 12px;margin-bottom:8px}.trip h3,.missed h3{margin:0;font-size:.95rem}
 .trip dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0}.trip dt{color:var(--d-text-2)}.trip dd{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:8px;margin:0}.stats div{border:1px solid var(--d-line);border-radius:8px;padding:8px 10px}.stats dt{color:var(--d-text-2);font-size:.85rem}.stats dd{margin:0;font-size:1.15rem;font-weight:600}
+.wait{list-style:none;margin:0;padding:0}.wait li{padding:6px 0}.ret .d-btn,.ret button,.ret a.d-btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}textarea{min-height:44px}
 .bad{color:var(--d-bad)}.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}textarea{width:100%;background:var(--d-surface-1);color:inherit;border:1px solid var(--d-line);border-radius:7px;padding:8px}`
 
 // returnJS posts the three kinds of write to the answer route (another port, like app.js). All text via textContent.
@@ -1111,14 +1274,26 @@ function base(){return fetch('/api/config',{cache:'no-store'}).then(function(r){
 function post(path,body){return base().then(function(b){return fetch(b+path,{method:'POST',credentials:'include',
  headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}).then(function(r){return r.json();})
  .then(function(j){say(j.ok?'Done'+(j.answered?' ('+j.answered+' answered)':''):(j.error||'failed'));if(j.ok&&(j.answered||j.changed))setTimeout(function(){location.reload();},600);})
- .catch(function(){say('the answer route is not reachable');});}
+ .catch(function(){say('d.idle did not answer. Reload the page and try again.');});}
 document.addEventListener('click',function(e){var b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
  var a=b.dataset.act;
- if(a==='answer')post('/api/return/answer-kind',{point:b.dataset.point,answer:b.dataset.answer});
- else if(a==='rule')post('/api/return/answer-kind',{point:b.dataset.point,yes:b.dataset.yes==='1'});
- else if(a==='policy')post('/api/policy',{row:b.dataset.row,option:b.dataset.option});
+ if(a==='policy')post('/api/policy',{row:b.dataset.row,option:b.dataset.option});
  else if(a==='difficulty')post('/api/difficulty/go',{target:b.dataset.row});
  else if(a==='hall')post('/api/hall/answer',{answer:b.dataset.option});
  else if(a==='proposal')post('/api/proposals/answer',{id:parseInt(b.dataset.row,10),answer:b.dataset.option});
+ else if(a==='handin')post('/api/quests/'+encodeURIComponent(b.dataset.row)+'/handin',{chunk:b.dataset.option});
  else if(a==='notes')post('/api/return/notes',{text:document.getElementById('notes').value});});
 })();`
+
+// questTitle is the player's name of a quest id from the quest handler table; an id it does not know is spelled out
+// ("den_of_evil" becomes "Den of evil") so a raw id never reaches the page.
+func questTitle(id string) string {
+	if h, ok := quest.Handler1(id); ok && h.Name != "" {
+		return h.Name
+	}
+	w := strings.ReplaceAll(strings.TrimSpace(id), "_", " ")
+	if w == "" {
+		return id
+	}
+	return strings.ToUpper(w[:1]) + w[1:]
+}

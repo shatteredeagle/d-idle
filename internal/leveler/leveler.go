@@ -192,40 +192,33 @@ func (l *Leveler) Spend(ctx context.Context, snap *d2.Snapshot) error {
 
 // have builds the planner input from a snapshot and memory (base attributes, so item bonuses do not count as spent points).
 func (l *Leveler) have(p *d2.Player) Have {
-	h := Have{Level: p.Level, StatPts: p.StatPoints, SkillPts: p.SkillPoints, Skills: map[string]int{}}
-	h.Attr = [numAttr]int{p.Strength, p.Dexterity, p.Vitality, p.Energy}
+	var base *[4]int
 	if a, ok := l.BaseAttrs(p); ok {
-		h.Attr = a
+		base = &a
 	}
+	h := HaveFor(l.e.Data, p, base)
 	h.Floor = l.floor(p)
-	h.Start = [numAttr]int{p.Strength, p.Dexterity, p.Vitality, p.Energy}
-	if db := l.e.Data; db != nil {
-		if c := db.ClassByName(p.Class.String()); c != nil {
-			h.Start = [numAttr]int{c.Str, c.Dex, c.Vit, c.Int}
-		}
-		for _, s := range p.Skills {
-			if sk := db.SkillByID(s.ID); sk != nil {
-				h.Skills[sk.Key] = s.Level
-			}
-		}
-		h.QuestPts = QuestPoints(db, p)
-		h.Req = DBReq(db)
-	}
 	return h
-}
-
-// classFloor is the base attribute minimum per class that lets the starter gear be worn (Str 12 = Quilted Armor,
-// the cheapest body armor; V: charstats.txt Sorceress Str 10, G1 attempt 7 rejected every body armor 'needs Str').
-// Every other class starts above what its starter kit needs (U: not checked per class).
-var classFloor = map[string][numAttr]int{
-	"sorceress": {Str: 12},
 }
 
 // maxNeed caps a reported requirement so a mistaken report cannot drain the table.
 var maxNeed = [numAttr]int{Str: 40, Dex: 40}
 
+// ClassFloor is the class's gear floor without gear-reported needs, for planners that run without a Leveler (the
+// Points desk allocator).
+// An unknown class is an error naming it. The Strength comes from the class traits (d2.StrFloorFor).
+func ClassFloor(p *d2.Player) ([numAttr]int, error) {
+	var f [numAttr]int
+	str, err := d2.StrFloorFor(p.Class)
+	f[Str] = str
+	return f, err
+}
+
 func (l *Leveler) floor(p *d2.Player) [numAttr]int {
-	f := classFloor[strings.ToLower(p.Class.String())]
+	f, err := ClassFloor(p)
+	if err != nil && l.e != nil && l.e.Log != nil {
+		l.logf("no class floor", "err", err)
+	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	for a := range f {

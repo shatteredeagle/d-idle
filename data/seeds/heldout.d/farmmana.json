@@ -1,0 +1,13 @@
+{
+  "farmmana": {
+    "decided": "2026-12-06 (coordinator brief, regression found by regress1)",
+    "registered_before_any_run": true,
+    "state": "fresh (4600-4611 never used before; the register has no seed in 4600 to 4699)",
+    "claim": "a Sorceress at clvl 18 from town starts the Andariel run (mana potions restocked by the gate chores step) and kills her at the rate of the knob leveler.farmSchedule=0 arm",
+    "cell": "bossarena -class Sorceress -axis level -values 18 -gear auto -belt hp1,hp1,mp1,mp1 -merc on -retreat on -from-town -budget 20, runner judged (boss_killed, no_writes), writes after start 0",
+    "arms": "fixed = this branch tip with the default knobs; ctl = the same tree with -knob leveler.farmSchedule=0; same host, same flags, same 12 seeds in both arms",
+    "attempts": "one run per seed per arm; a VOID run is rerun unchanged on the same seed",
+    "rule": "fixed must not be lower than ctl by 3 or more kills of 12 and must have 0 or 1 never-started; else the fix is not accepted",
+    "seeds": {"Sorceress": {"fixed": [4600,4601,4602,4603,4604,4605,4606,4607,4608,4609,4610,4611], "ctl": [4600,4601,4602,4603,4604,4605,4606,4607,4608,4609,4610,4611]}}
+  }
+}

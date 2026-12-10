@@ -1,0 +1,232 @@
+{
+ "version": "didle.geartiers/1",
+ "class": "Barbarian",
+ "source": "U: item codes from memory of the 1.14d base tables (reqstr listed in the test geartier_barbarian_test.go), axe class because the default table buys Axe Mastery; strength budget from the default table at its clvl (30 base, 45 from clvl 14, 60 from clvl 24). Card barbarianfull (2410). Fixed, never earned: SETUP-EQUIPPED",
+ "note": "Fixed Normal gear tiers for the Barbarian arena (card barbarianfull). quality 0 is the code's normal quality.",
+ "tiers": {
+  "T10": {
+   "clvl": 10,
+   "entry": {
+    "clvl": 14,
+    "clvl_margin": 1,
+    "gold_max": 2400,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "hax"
+    },
+    {
+     "slot": "lhand",
+     "code": "buc"
+    },
+    {
+     "slot": "torso",
+     "code": "hla"
+    },
+    {
+     "slot": "head",
+     "code": "skp"
+    },
+    {
+     "slot": "gloves",
+     "code": "vgl"
+    },
+    {
+     "slot": "feet",
+     "code": "lbt"
+    },
+    {
+     "slot": "belt",
+     "code": "vbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T18": {
+   "clvl": 18,
+   "entry": {
+    "clvl": 18,
+    "clvl_margin": 1,
+    "gold_max": 2900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "2ax"
+    },
+    {
+     "slot": "lhand",
+     "code": "lrg"
+    },
+    {
+     "slot": "torso",
+     "code": "brs"
+    },
+    {
+     "slot": "head",
+     "code": "hlm"
+    },
+    {
+     "slot": "gloves",
+     "code": "mgl"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt"
+    },
+    {
+     "slot": "belt",
+     "code": "mbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T24": {
+   "clvl": 24,
+   "entry": {
+    "clvl": 24,
+    "clvl_margin": 1,
+    "gold_max": 3900,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "mpi"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit"
+    },
+    {
+     "slot": "torso",
+     "code": "brs"
+    },
+    {
+     "slot": "head",
+     "code": "fhl"
+    },
+    {
+     "slot": "gloves",
+     "code": "tgl"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  },
+  "T30": {
+   "clvl": 30,
+   "entry": {
+    "clvl": 30,
+    "clvl_margin": 1,
+    "gold_max": 4800,
+    "merc": "on",
+    "potions": 6,
+    "source": "U: placeholder at the proposed Barbarian gate level, purse as the Paladin rows (about 160 gold per level, U); merc on is the free Rogue of ADR 0006"
+   },
+   "items": [
+    {
+     "slot": "rhand",
+     "code": "mpi"
+    },
+    {
+     "slot": "lhand",
+     "code": "kit"
+    },
+    {
+     "slot": "torso",
+     "code": "brs"
+    },
+    {
+     "slot": "head",
+     "code": "fhl"
+    },
+    {
+     "slot": "gloves",
+     "code": "tgl"
+    },
+    {
+     "slot": "feet",
+     "code": "mbt"
+    },
+    {
+     "slot": "belt",
+     "code": "tbl"
+    }
+   ],
+   "gaps": [
+    "merc kit: not set (the fork has no merc equip verb); runewords, rings, amulets, Find Item and charms are not worn"
+   ],
+   "kit": [
+    {
+     "code": "yps",
+     "name": "Antidote",
+     "count": 3
+    },
+    {
+     "code": "tsc",
+     "name": "Scroll of Town Portal",
+     "count": 1
+    }
+   ]
+  }
+ }
+}

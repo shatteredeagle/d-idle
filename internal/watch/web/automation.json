@@ -1,0 +1,15 @@
+{
+  "heading": "Automation",
+  "hint": "Choices the hero makes for you only after you earn them. Each stays your choice until then.",
+  "locked": "Locked",
+  "unlocked": "Unlocked",
+  "progress": "{have} of {need} (hardcore counts double). Reaching {need} unlocks it for every hero of the account.",
+  "scopeHero": "Unlocked for this hero.",
+  "scopeAccount": "Unlocked for every hero of the account.",
+  "scopeDev": "Unlocked for testing (DIDLE_DEV). Nothing was written to the account.",
+  "switchLabel": "{title} for this hero",
+  "switchOn": "{title} is on.",
+  "switchOff": "{title} is off. The choice is yours again.",
+  "switchFail": "That switch could not be changed.",
+  "loadFail": "The automations could not be loaded."
+}

@@ -146,7 +146,7 @@ func hostileMissileUnits(snap *d2.Snapshot) []d2.Unit {
 // (attack 1, attack 2, special 1 and the elemental slots). unblockable is I: a ranged monster whose attack columns
 // carry no physical damage but an elemental one (Skeleton Mage, Bighead rows in the trace's list). Zero for a melee row.
 func ShooterPeak(m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) {
-	if m == nil || !m.Ranged || d < 0 || int(d) > 2 {
+	if m == nil || !m.Shooter() || d < 0 || int(d) > 2 {
 		return 0, false
 	}
 	phys := max(m.A1Max[d], m.A2Max[d])
@@ -156,6 +156,19 @@ func ShooterPeak(m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) 
 	}
 	peak = max(phys, m.S1Max[d], elem)
 	return peak, phys == 0 && elem > 0
+}
+
+// ShooterPeakPct is ShooterPeak in points: the columns read as percentages of the monlvl DM row (data.MonsterHit).
+// An unknown row or table gives (0, false): the monster is not kill-first, never a flat guess.
+func ShooterPeakPct(db *data.DB, m *data.Monster, d d2.Difficulty) (peak int, unblockable bool) {
+	if m == nil || !m.Shooter() || d < 0 || int(d) > 2 {
+		return 0, false
+	}
+	h, err := db.MonsterHit(m, data.Difficulty(d), m.Level[d])
+	if err != nil {
+		return 0, false
+	}
+	return h.Peak(), h.Phys == 0 && h.Elem > 0
 }
 
 // runnerAIs are the AI column values whose think sets a pace and runs at the player (V run, docs/research/

@@ -42,6 +42,8 @@ type PreviewSkill struct {
 	Skill  string `json:"skill"`
 	Points int    `json:"points"`
 	Tier   string `json:"tier,omitempty"`
+	// Quest names the quest whose bonus point pays for this entry ("" for a level point); copied from the table row.
+	Quest string `json:"quest,omitempty"`
 }
 
 // Need is a skill of the build the hero cannot use well yet (the capability table says so).
@@ -95,6 +97,8 @@ type BuildState struct {
 	Locked        bool   `json:"locked"`
 	LockedAtLevel int    `json:"lockedAtLevel,omitempty"`
 	Respecs       int    `json:"respecs"`
+	// Source is "default" while the app chose the class default plan for a hero with none (the page says so).
+	Source string `json:"source,omitempty"`
 	// AutoSpend is the player's per-hero switch (on unless paused; meaningful only while locked). Rev is the revision
 	// a toggle must name (POST /api/hero/build/autospend).
 	AutoSpend bool `json:"autoSpend"`
@@ -106,6 +110,8 @@ type RespecView struct {
 	Price     int    `json:"price"`
 	Available bool   `json:"available"`
 	Note      string `json:"note"`
+	// Switch is the player's plan switch (switch.go); nil while the knob respec.planSwitch is 0.
+	Switch *SwitchView `json:"switch,omitempty"`
 }
 
 // BuildView is GET /api/hero/build.
@@ -129,6 +135,12 @@ type BuildView struct {
 	Plan   string     `json:"plan,omitempty"`
 	NoPlan string     `json:"noPlan,omitempty"`
 	Respec RespecView `json:"respec"`
+	// Road (card planroad) is the plan band: status, level meter, next point, the whole road, who spends, the respec
+	// price against the gold, and the one Auto-spend switch. Words maps table ids and codes to player words. The fields
+	// above stay for the old pages until card uiplanpage lands: State.AutoSpend, Plan, NoPlan, Waiting, Held, OffBuild,
+	// Respec.Note, Builds[].Label (a table id), Cards ratings (now empty) are DEPRECATED, read Road and Words instead.
+	Road  *Road     `json:"road,omitempty"`
+	Words RoadWords `json:"words,omitempty"`
 }
 
 // UnspentView is the hero's unspent points as the game shows them.
@@ -138,14 +150,15 @@ type UnspentView struct {
 }
 
 type autoState struct {
-	mu      sync.Mutex
-	held    []Held
-	logged  map[string]bool // held skill and reason already logged (logHeld)
-	spent   int
-	waiting string
+	mu            sync.Mutex
+	held          []Held
+	logged        map[string]bool // held skill and reason already logged (logHeld)
+	spent         int
+	waiting       string
+	defaultWarned bool // the "no class default" line was logged
 }
 
-// PausedWaiting is the Waiting line while the player has paused Auto-spend.
+// PausedWaiting is the Waiting line while the player has Auto-spend off.
 const PausedWaiting = "Paused by the player: points are banked until Auto-spend is turned back on."
 
 // Locked says whether a build is locked and the allocator owns the hero's points (the leveler's own spending then stays
@@ -155,13 +168,10 @@ func (d *Desk) Locked() bool {
 	return s.Locked && s.Build != ""
 }
 
-// SetAutoSpend is the player's Auto-spend switch of a locked build. rev is the revision the page read (BuildState.Rev);
+// SetAutoSpend is the player's ONE Auto-spend switch (the Points page's Autopilot route writes the same value). rev is the revision the page read (BuildState.Rev);
 // a stale one is a 409 "conflict" carrying the current revision. Without a locked build there is nothing to switch.
 func (d *Desk) SetAutoSpend(on bool, rev int) Reply {
 	s := d.store.Get()
-	if !s.Locked || s.Build == "" {
-		return refuse(http.StatusConflict, "no_build", "no build is locked: choose a build first, then Auto-spend can be paused")
-	}
 	out, changed, err := d.store.SetAutoSpend(on, rev, d.c.Now())
 	if errors.Is(err, ErrStale) {
 		r := refuse(http.StatusConflict, "conflict", fmt.Sprintf("the settings changed since the page read them (revision %d, now %d); reload and try again", rev, out.Rev))
@@ -200,7 +210,7 @@ func (d *Desk) buildsOf(class string) []BuildInfo {
 func (d *Desk) BuildView() BuildView {
 	v := BuildView{Builds: []BuildInfo{}, Cards: []BuildCard{}, AutoAlloc: true}
 	s := d.store.Get()
-	v.State = BuildState{Build: s.Build, Locked: s.Locked, LockedAtLevel: s.LockedAtLevel, Respecs: s.Respecs, AutoSpend: s.Locked && !s.Paused, Rev: s.Rev}
+	v.State = BuildState{Build: s.Build, Locked: s.Locked, LockedAtLevel: s.LockedAtLevel, Respecs: s.Respecs, Source: s.Source, AutoSpend: s.AutoOn(), Rev: s.Rev}
 	var p *d2.Player
 	if d.c.Player != nil {
 		p = d.c.Player()
@@ -223,12 +233,17 @@ func (d *Desk) BuildView() BuildView {
 	if d.c.Respec != nil {
 		rp = d.c.Respec()
 	}
-	v.Respec = RespecView{Price: RespecPrice(rp, level, s.Respecs), Note: "Respec: coming soon. The price is shown from the tuning knobs; paying it needs the respec command of the game, which is not built yet."}
+	v.Respec = RespecView{Price: RespecPrice(rp, level, s.Respecs), Note: "Respec is not available yet. The price shown is what it will cost."}
+	if d.sw != nil {
+		sv := d.switchState(p, s)
+		v.Respec.Switch, v.Respec.Available = &sv, sv.Legal
+		v.Respec.Note = strings.TrimSpace(sv.Sentence + " " + sv.Why)
+	}
 	d.auto.mu.Lock()
 	v.Held = append(v.Held, d.auto.held...)
 	v.Spent, v.Waiting = d.auto.spent, d.auto.waiting
 	d.auto.mu.Unlock()
-	if s.Locked && s.Paused {
+	if s.Locked && !s.AutoOn() {
 		v.Waiting = PausedWaiting
 	}
 	if p != nil {
@@ -246,7 +261,44 @@ func (d *Desk) BuildView() BuildView {
 			}
 		}
 	}
+	if r, ok := d.Road(&v); ok {
+		v.Road = &r
+		v.Words = d.Words(v.Class)
+	}
 	return v
+}
+
+// adoptDefault locks the class default plan for a hero with no plan (user decision 2026-12-08), so an unattended hero
+// never stalls on unspent points, and returns the settings after. It spends nothing itself: the allocator then follows
+// the plan like any chosen one. A class with no default is logged once and left alone.
+func (d *Desk) adoptDefault(s Settings) Settings {
+	if d.c.DefaultPlan == nil || d.c.Player == nil {
+		return s
+	}
+	p := d.c.Player()
+	if p == nil {
+		return s
+	}
+	table, err := d.c.DefaultPlan(p.Class.String(), p.Level)
+	if err != nil {
+		d.auto.mu.Lock()
+		warned := d.auto.defaultWarned
+		d.auto.defaultWarned = true
+		d.auto.mu.Unlock()
+		if !warned {
+			d.logf("plan: no plan chosen and no class default: "+err.Error(), "class", p.Class.String())
+		}
+		return s
+	}
+	changed, err := d.store.LockDefault(table, p.Level, d.c.Now())
+	if err != nil {
+		d.logf("plan: could not store the class default: "+err.Error(), "table", table)
+		return s
+	}
+	if changed {
+		d.logf("plan: no plan chosen, using the class default "+planWord(table), "table", table, "clvl", p.Level)
+	}
+	return d.store.Get()
 }
 
 // SetBuild chooses a build and locks it. The same build again is ok (already). Another build while locked is refused:
@@ -273,7 +325,7 @@ func (d *Desk) SetBuild(name string, confirm bool) Reply {
 	if !strings.EqualFold(pick.Class, p.Class.String()) {
 		return refuse(http.StatusConflict, "other_class", fmt.Sprintf("build %q is for the %s, this hero is a %s", name, pick.Class, p.Class.String()))
 	}
-	if s.Locked {
+	if s.Locked && s.Source != "default" { // a default lock is the app's, not the player's: choosing replaces it
 		if s.Build == name {
 			return Reply{OK: true, Already: true}
 		}
@@ -281,7 +333,10 @@ func (d *Desk) SetBuild(name string, confirm bool) Reply {
 		if d.c.Respec != nil {
 			rp = d.c.Respec()
 		}
-		return refuse(http.StatusConflict, "locked", fmt.Sprintf("locked to %s since level %d; a respec (%d gold) is the only way to change it, and respec is coming soon", s.Build, s.LockedAtLevel, RespecPrice(rp, p.Level, s.Respecs)))
+		if d.sw != nil {
+			return refuse(http.StatusConflict, "locked", fmt.Sprintf("this hero follows %s since level %d; changing plan is a respec, order it with POST /api/respec", planWord(s.Build), s.LockedAtLevel))
+		}
+		return refuse(http.StatusConflict, "locked", fmt.Sprintf("this hero follows %s since level %d; a respec (%d gold) is the only way to change it, and respec is not available yet", planWord(s.Build), s.LockedAtLevel, RespecPrice(rp, p.Level, s.Respecs)))
 	}
 	if pick.Tier == BuildExperimental && !confirm {
 		r := refuse(http.StatusConflict, "confirm", fmt.Sprintf("%s is experimental: some of its skills are not proven in the fighter yet. Confirm to lock it anyway", pick.Label))
@@ -313,10 +368,13 @@ func (d *Desk) logf(msg string, kv ...any) {
 // spent silently.
 func (d *Desk) AutoAllocOnce(ctx context.Context) (did string) {
 	s := d.store.Get()
+	if !s.Locked && d.c.Next != nil {
+		s = d.adoptDefault(s)
+	}
 	if !s.Locked || s.Build == "" || d.c.Next == nil {
 		return ""
 	}
-	if s.Paused {
+	if !s.AutoOn() {
 		d.setWaiting(PausedWaiting)
 		return ""
 	}
@@ -436,4 +494,18 @@ func (d *Desk) handoff(s *Settings, p *d2.Player) string {
 	s.Plan = next
 	d.logf("auto-alloc: handoff "+shortTable(cb, cur)+" -> "+shortTable(cb, next)+" at clvl "+fmt.Sprint(p.Level), "build", s.Build)
 	return next
+}
+
+// planWord names a plan table for a player: the catalogue's label of the table, else its build's name, else "your plan".
+func planWord(table string) string {
+	cb := catalogBuild(table)
+	if cb == nil {
+		return "your plan"
+	}
+	for _, v := range cb.Variants {
+		if v.Table == table && v.Label != "" {
+			return cb.Name + ", " + v.Label
+		}
+	}
+	return cb.Name
 }

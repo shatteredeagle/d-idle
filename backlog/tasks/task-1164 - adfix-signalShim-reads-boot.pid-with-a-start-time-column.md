@@ -1,7 +1,7 @@
 ---
 id: TASK-1164
 title: 'adfix: signalShim reads boot.pid with a start-time column'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T22:26:00Z'
@@ -19,6 +19,7 @@ owns:
   - "cmd/didleboot/"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -70,7 +70,7 @@ func (n *Navigator) openDoorToward(ctx context.Context, o *obs, cands []gate, le
 			doors = append(doors, input.Point{X: u.X, Y: u.Y})
 		}
 	}
-	at, found := n.doorBetween(o, cands, doors)
+	at, found := n.pickDoor(o, cands, doors)
 	if !found { // a goal behind several doors: the first closed door on the way is the next step (gates too: Claw Viper Temple 1)
 		if at, found = n.doorOnPath(o, cands[0].at, doors); !found {
 			at, found = n.doorOnTheWay(o, cands[0].at, doors)
@@ -86,6 +86,17 @@ func (n *Navigator) openDoorToward(ctx context.Context, o *obs, cands []gate, le
 	return n.useDoorAt(ctx, o, at, levelNo)
 }
 
+// doorUseReach is how near (subtiles) the character must end beside a door to use it.
+const doorUseReach = 8.0
+
+// doorApproach: useDoorAt walks to the cell on the character's side nearest to the door, not to the door cell. The planner
+// snaps a blocked goal to the nearest walkable cell, and on a tie it took the cell BEHIND the door: V lab 2026-12-06/07,
+// Monastery Gate door (140,78), the goal snapped to (140,76) beyond the door, the plan was partial, and with the hard
+// border cells toward the Tamoe Highland cutting the only way from the south nook (the two rows under the pillar at x 151)
+// the closest reachable point was (154,85) in the nook: "could not reach the gate door ... reached the closest reachable
+// point {154 85} to {140 78}" 24 times (Sorceress seed 2711) and 128 times (Paladin seed 2601), then "no exit to that level:
+// level 27 from 26". A reachable goal makes the plan complete, so the soft-border retry of planSearch finds the way.
+
 // useDoorAt walks next to the door at at, uses it once and lets the planner re-read the grid (the second half of openDoorToward).
 // It always reports true: the attempt is booked in doorTried, which bounds the retries.
 func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, levelNo int) bool {
@@ -94,12 +105,31 @@ func (n *Navigator) useDoorAt(ctx context.Context, o *obs, at input.Point, level
 	}
 	n.doorTried[d2map.Point{X: at.X, Y: at.Y}]++
 	n.doorIntent = doorIntent{at: at, goal: n.doorGoal, until: n.clk.Now().Add(doorIntentFor), level: o.level, uses: n.doorIntent.uses + 1}
-	n.log.Info("nav: the gate is cut off by a door, opening it", "to", levelNo, "door", at, "from", o.pos)
-	err := n.walk(ctx, func(*obs) (input.Point, float64, error) { return at, 4, nil }, goalOpts(at, false))
+	dest, tol := at, 4.0
+	if c, ok := n.nearestReachableTo(o, at, levelNo); ok && dist(c, at) <= doorUseReach {
+		dest, tol = c, 2 // the character's own side of the door (doorApproach)
+	}
+	n.log.Info("nav: the gate is cut off by a door, opening it", "to", levelNo, "door", at, "from", o.pos, "approach", dest)
+	err := n.walk(ctx, func(*obs) (input.Point, float64, error) { return dest, tol, nil }, goalOpts(dest, false))
 	cur, oerr := n.observeWait(ctx)
-	if err != nil && !errors.Is(err, ErrAlreadyThere) && (oerr != nil || dist(cur.pos, at) > 8) {
+	if err != nil && !errors.Is(err, ErrAlreadyThere) && (oerr != nil || dist(cur.pos, at) > doorUseReach) {
 		// a walk onto the door's own blocked cell ends stuck beside it, which is close enough to use it
+		if ctx.Err() != nil || oerr != nil || cur.level != o.level {
+			// a fight or a retreat stopped the walk, or the character left the level: no reach failure, and the
+			// once-per-game grid stays for a real one (card gatedoorlog: Sorceress seed 2710 logged 21 "could not
+			// reach" lines, 19 "context canceled" and 2 "left the game to survive", and its one grid was the town's)
+			n.log.Info("nav: gate door walk interrupted", "err", err, "door", at)
+			return true
+		}
 		n.log.Info("nav: could not reach the gate door", "err", err)
+		if cur != nil && cur.lm != nil && cur.lm.Grid != nil && !n.doorMapLogged {
+			// diagnosis (card smithfix): the grid around the door, the walk's start and its end, once per game; the Gate
+			// crossing bounce had no map to read the corridor from
+			n.doorMapLogged = true
+			r := d2map.Rect{X: max(at.X-30, cur.lm.Rect.X), Y: max(at.Y-15, cur.lm.Rect.Y), W: 70, H: 30}
+			n.log.Info("nav: grid around the gate door", "level", cur.level, "rect", r, "door", at, "end", cur.pos, "start", o.pos, "rectOfLevel", cur.lm.Rect,
+				"ascii", "\n"+cur.lm.Grid.ASCII(r, map[d2map.Point]rune{{X: at.X, Y: at.Y}: 'D', {X: cur.pos.X, Y: cur.pos.Y}: 'E', {X: o.pos.X, Y: o.pos.Y}: 'S'}))
+		}
 		return true // tried: the counter above bounds the retries, the caller observes again
 	}
 	n.doorIntent = doorIntent{} // arrived: the door is used now
@@ -197,6 +227,30 @@ func (n *Navigator) approachGate(ctx context.Context, o *obs, levelNo int, g gat
 // nearest cell on each side is closest (both within gateDoorReach). False when the gate is reachable after all or no
 // door fits.
 func (n *Navigator) doorBetween(o *obs, cands []gate, doors []input.Point) (input.Point, bool) {
+	return n.doorBetweenWithin(o, cands, doors, gateDoorReach)
+}
+
+// gateDoorTouch is how near a door must stand to the character's own side to be the next one to open when it also
+// touches the gate's side: a door 12 subtiles from where the character can walk belongs to another pocket behind a
+// door of its own (V lab, seed 104 Jail Level 2: the door at (115,160) scored 12.6 on the character's side, the walk to
+// it failed twice and the step parked, while the door at (85,150) in the wall between the pockets was never tried).
+const gateDoorTouch = 6.0
+
+// pickDoor is the next door toward the cands: a door that touches both sides tightly; else the first closed door on a path
+// through every unused door (a chain of doors); only then the loose rule of gateDoorReach.
+func (n *Navigator) pickDoor(o *obs, cands []gate, doors []input.Point) (input.Point, bool) {
+	if at, ok := n.doorBetweenWithin(o, cands, doors, gateDoorTouch); ok {
+		return at, true
+	}
+	if len(cands) > 0 {
+		if at, ok := n.doorOnPath(o, cands[0].at, doors); ok {
+			return at, true
+		}
+	}
+	return n.doorBetweenWithin(o, cands, doors, gateDoorReach)
+}
+
+func (n *Navigator) doorBetweenWithin(o *obs, cands []gate, doors []input.Point, reach float64) (input.Point, bool) {
 	if len(doors) == 0 {
 		return input.Point{}, false
 	}
@@ -235,7 +289,7 @@ func (n *Navigator) doorBetween(o *obs, cands []gate, doors []input.Point) (inpu
 		return best
 	}
 	var best input.Point
-	bestScore, found := gateDoorReach, false
+	bestScore, found := reach, false
 	for _, d := range doors {
 		dh := near(here, d)
 		for _, t := range there {
@@ -494,4 +548,67 @@ func (n *Navigator) pendingDoor(p input.Point, level int) (input.Point, bool) {
 		return input.Point{}, false
 	}
 	return d.at, true
+}
+
+// contactDoor is the closed door that shuts a proven border contact: d2d knows the neighbour touches here (the contact
+// rectangle), the grid cells of the contact read blocked, and a door object stands beside them. V live (card navsweep2,
+// seed 207, Outer Cloister to Barracks): the opening in the west wall is a "Door" object at the edge (objects.txt class 23,
+// `debug levelmonsters` objpresets: x 0.1 y 28.1, room not built until the hero is near); while its room is not built the
+// grid reads the gap open, once the hero stands by it the door's collision closes the two edge columns, no gate is left
+// and the old rules opened a door in another wall. Using that door opens the gap. False when the contact is open or no
+// untried door stands within gateDoorNear of it.
+func (n *Navigator) contactDoor(o *obs, levelNo int) (input.Point, bool) {
+	var best input.Point
+	bestD, found := gateDoorNear+1, false
+	for _, a := range o.lm.Adjacent {
+		c := a.Contact
+		if a.LevelNo != levelNo || c.W <= 0 || c.H <= 0 {
+			continue
+		}
+		closed := true
+		for y := c.Y; y < c.Y+c.H && closed; y++ {
+			for x := c.X; x < c.X+c.W; x++ {
+				if f, ok := o.lm.Grid.Flags(x, y); !ok || f&d2map.BlockWalk == 0 {
+					closed = false
+					break
+				}
+			}
+		}
+		if !closed {
+			continue
+		}
+		mid := input.Point{X: c.X + c.W/2, Y: c.Y + c.H/2}
+		consider := func(x, y, class int) {
+			p := d2map.Point{X: x, Y: y}
+			if !n.isDoorClass(class) || n.doorTried[p] >= maxDoorTries || doorAlreadyOpen(o.lm, x, y) {
+				return
+			}
+			if d := dist(input.Point{X: x, Y: y}, mid); d < bestD {
+				best, bestD, found = input.Point{X: x, Y: y}, d, true
+			}
+		}
+		for _, p := range o.lm.Presets {
+			if p.Kind == d2map.PresetObject {
+				consider(p.Pos.X, p.Pos.Y, p.ID)
+			}
+		}
+		for i := range o.snap.Objects {
+			consider(o.snap.Objects[i].X, o.snap.Objects[i].Y, o.snap.Objects[i].Class)
+		}
+	}
+	return best, found
+}
+
+// openContactDoor uses the door contactDoor names and reports whether it acted (the caller observes again).
+func (n *Navigator) openContactDoor(ctx context.Context, o *obs, levelNo int) bool {
+	at, ok := n.contactDoor(o, levelNo)
+	if !ok {
+		return false
+	}
+	if n.doorTried == nil {
+		n.doorTried = map[d2map.Point]int{}
+	}
+	n.doorTried[d2map.Point{X: at.X, Y: at.Y}]++
+	n.log.Info("nav: a door shuts the border contact, opening it", "to", levelNo, "door", at, "from", o.pos)
+	return n.useDoorAt(ctx, o, at, levelNo)
 }

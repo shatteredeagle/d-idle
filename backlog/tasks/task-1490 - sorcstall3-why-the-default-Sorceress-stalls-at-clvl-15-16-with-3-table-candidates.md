@@ -3,7 +3,7 @@ id: TASK-1490
 title: >-
   sorcstall3: why the default Sorceress stalls at clvl 15-16, with 3 table
   candidates
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:33:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Docs only. Stall is xp per kill (flat 8-9 kills/min, xp/kill 34 to 11), mana/gold/merc/route not damage; 3 data candidates (energy default first). Read from seed-12 logs; not verified live, no run."
 evidence: "docs/research/sorceress-stall-diagnosis-2026-12-02.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

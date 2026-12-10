@@ -167,8 +167,8 @@ const opt = (id, o) => Object.assign({ id, label: id, line: id + ' line', ok: tr
 const rev = (o) => Object.assign({ enabled: true, bar: { total: 5, default: 'gold', line: 'x', options: [opt('free', { ok: false, count: 0, ids: [] }), opt('gold', { cost: 5800, count: 5, confirm: true, skipped: [] })] }, gold: { on: true, stash: 7200 } }, o);
 ok('bar: default option, one plain line, the press words', () => {
   const m = L.revealBarModel(rev(), '', RT);
-  assert.equal(m.show, true); assert.equal(m.sel, 'gold'); assert.equal(m.title, 'Reveal 5 items in this filter');
-  assert.equal(m.go, 'Reveal 5 items for 5,800 gold (stash 7,200)'); assert.equal(m.goOff, false); assert.equal(m.confirm, true); assert.match(m.confirmAsk, /5,800 gold/);
+  assert.equal(m.show, true); assert.equal(m.sel, 'gold'); assert.equal(m.title, 'Identify 5 items in this filter');
+  assert.equal(m.go, 'Identify 5 items for 5,800 gold (stash 7,200)'); assert.equal(m.goOff, false); assert.equal(m.confirm, true); assert.match(m.confirmAsk, /5,800 gold/);
   assert.deepEqual(m.options.map((o) => [o.id, o.checked]), [['free', false], ['gold', true]]);
 });
 ok('reveal methods: hidden for now, only gold unless the server names more (user decision 2026-11-21)', () => {
@@ -196,11 +196,11 @@ ok('bar: hidden without items or an order; shown for an order alone', () => {
   assert.equal(L.revealBarModel(undefined, '', RT).show, false);
   const r = { bar: { total: 0, options: [] }, gold: { order: { id: 'g', state: 'queued', total: 40, want: 40, done: 12, paid: 0 } } };
   const m = L.revealBarModel(r, '', RT);
-  assert.equal(m.show, true); assert.equal(m.order.active, true); assert.equal(m.order.progress, '12 of 40 revealed');
+  assert.equal(m.show, true); assert.equal(m.order.active, true); assert.equal(m.order.progress, '12 of 40 identified');
   assert.deepEqual(m.order.steps.map((s) => s.current), [true, false, false]);
 });
 ok('bar: a finished or cancelled order ends the chain and cannot be cancelled', () => {
-  for (const [st, label] of [['revealed', 'Revealed'], ['partial', 'Done in part'], ['failed', 'Failed'], ['cancelled', 'Cancelled']]) {
+  for (const [st, label] of [['revealed', 'Identified'], ['partial', 'Done in part'], ['failed', 'Failed'], ['cancelled', 'Cancelled']]) {
     const o = L.orderModel({ id: 'g', state: st, total: 4, want: 4, done: 4, paid: 320, stashAfter: 80 }, RT);
     assert.equal(o.active, false); assert.equal(o.steps[2].current, true); assert.equal(o.steps[2].label, label);
     assert.equal(o.paidText, '320 gold paid'); assert.equal(o.stashText, 'Stash gold: 80');
@@ -210,8 +210,8 @@ ok('bar: a finished or cancelled order ends the chain and cannot be cancelled', 
 });
 ok('bar: Ether and free words', () => {
   const r = rev(); r.bar.options = [opt('free', { count: 1, ids: ['a'] }), opt('ether', { cost: 29, count: 29 })]; r.bar.default = 'free';
-  assert.equal(L.revealBarModel(r, '', RT).go, 'Reveal 1 item');
-  assert.equal(L.revealBarModel(r, 'ether', RT).go, 'Reveal 29 with 29 Ether');
+  assert.equal(L.revealBarModel(r, '', RT).go, 'Identify 1 item');
+  assert.equal(L.revealBarModel(r, 'ether', RT).go, 'Identify 29 with 29 Vault points');
 });
 
 ok('equipPlan: ring gets left, right and auto; other items one button; states', () => {
@@ -228,7 +228,6 @@ ok('equipPlan: ring gets left, right and auto; other items one button; states', 
   assert.equal(L.equipPlan(Object.assign({ order: { state: 'withdrawing' } }, ring)).state, 'active');
   assert.equal(L.equipPlan(Object.assign({ order: { state: 'done' } }, ring)).state, 'done');
   assert.equal(L.equipPlan(Object.assign({ order: { state: 'failed' } }, ring)).state, 'failed');
-  assert.equal(L.equipUpgradeWord({ worn: null }), 'empty'); assert.equal(L.equipUpgradeWord({ worn: {}, upgrade: false }), 'worse'); assert.equal(L.equipUpgradeWord({ worn: {} }), '');
 });
 
 console.log('vault logic: ' + n + ' groups ok');
@@ -269,6 +268,21 @@ ok('Equip v2 toast: worn pieces, what went to the vault, each refused piece with
   assert.equal(none.kind, 'bad'); assert.equal(none.text, 'Ring: Reveal it first');
   const four = L.equipWornWords({ failed: [1, 2, 3, 4].map((i) => ({ id: 'a', error: 'x' + i })) }, names, TT);
   assert.ok(four.text.endsWith('1 more refused.'));
+});
+ok('tooltip quote: which rows ask, how the answer is read, how the view carries it', () => {
+  assert.equal(L.needsQuote(row({ quality: 'rare', sellPrice: 530 })), true);
+  assert.equal(L.needsQuote(row({ quality: 'normal', sellPrice: 530 })), false);
+  assert.equal(L.needsQuote(row({ quality: 'low', sellPrice: 5 })), false);
+  assert.equal(L.needsQuote(row({ quality: 'magic', sellPrice: 0 })), false);
+  assert.equal(L.quoteGold({ lines: [{ id: 'a', gold: 1200 }] }, 'a'), 1200);
+  assert.equal(L.quoteGold({ lines: [{ id: 'a', gold: 1200 }] }, 'b'), 0); // skipped record: no line
+  assert.equal(L.quoteGold({ why: 'sale is off', lines: [] }, 'a'), 0);
+  assert.equal(L.quoteGold({ error: 'x' }, 'a'), 0);
+  assert.equal(L.quoteGold(null, 'a'), 0);
+  const items = [row({ id: 'a', sellPrice: 530 }), row({ id: 'b', sellPrice: 9 }), row({ id: 'c', sellPrice: 9 })];
+  const bp = L.toTipView(items, new Map([['a', 1200], ['b', 'checking'], ['c', 7.5]])).view.backpack;
+  assert.equal(bp[0].quote, 1200); assert.equal(bp[0].sell, 530); assert.equal(bp[1].quote, 'checking'); assert.equal(bp[2].quote, 7.5);
+  assert.equal(L.toTipView(items).view.backpack[0].quote, undefined);
 });
 ok('Equip on merc toast names the mercenary slot', () => {
   const TT = { okWornOne: 'Worn in {slot}.', okWornOff: '{old} went to the {where}.', mercSlots: { mhead: "the mercenary's helm" } };

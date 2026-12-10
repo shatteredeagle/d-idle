@@ -21,6 +21,10 @@ function rig(rules, over) {
   const st = { rules, posts: [], answer: { ok: true }, kv: {}, getFails: false };
   const fetch = (url, o) => {
     if (o && o.method === 'POST') { st.posts.push({ url, body: JSON.parse(o.body), creds: o.credentials }); return Promise.resolve({ status: 200, json: () => Promise.resolve(st.answer) }); }
+    if (/\/api\/update\/status/.test(url) && st.update) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(st.update) });
+    if (/\/api\/update\/settings/.test(url) && st.update) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(st.updSet) });
+    if (/\/watch\/automation\.json/.test(url) && st.autoStrings) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(st.autoStrings) });
+    if (/\/api\/automation$/.test(url) && st.auto) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ automations: st.auto }) });
     if (st.getFails) return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve({}) });
     return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ rules: st.rules, live: st.rules.filter((r) => !r.revoked).length }) });
   };
@@ -40,7 +44,7 @@ const byKey = (d, k) => nodes(d).filter((n) => n.dataset && n.dataset.key === k)
     ok(h.sheet.attrs.role === 'dialog' && h.sheet.attrs['aria-modal'] === 'true', 'Settings is a modal dialog');
     ok(r.doc.getElementById(h.sheet.attrs['aria-labelledby']).textContent === 'Settings', 'titled Settings');
     ok(h.sheet.contains(r.doc.activeElement), 'focus is inside the sheet');
-    ok(nodes(r.doc).filter((n) => n.tag === 'h3').map((n) => n.textContent).join() === 'Rules,Alerts', 'two sections: Rules, Alerts');
+    ok(nodes(r.doc).filter((n) => n.tag === 'h3').map((n) => n.textContent).join() === 'Rules,Alerts,Updates,Automation', 'four sections: Rules, Alerts, Updates, Automation (the last two hidden without an updater or a gate)');
     ok(h.confirm.textContent === 'Close' && !h.cancel.parent, 'one Close button');
     key(h.node, 'Escape');
     ok(!r.doc.body.children.includes(h.node) && r.doc.activeElement === r.opener, 'Escape closes it and the focus goes back to the opener');
@@ -117,6 +121,70 @@ const byKey = (d, k) => nodes(d).filter((n) => n.dataset && n.dataset.key === k)
   {
     const r = rig([rule('a', 'x')]); const h = Set.open(r.env); await h.ready;
     for (const n of nodes(r.doc).filter((n) => n.tag === 'button')) ok(String(n.textContent).trim() !== '', 'a button without a visible label: ' + (n.dataset.key || n.className));
+  }
+  // 7. Updates: hidden without an updater; with one, the version, Check now (a click posts the check) and the opt-in row (off by default)
+  {
+    const r = rig([]); const h = Set.open(r.env); await h.ready;
+    const sec = nodes(r.doc).find((n) => n.dataset && n.dataset.section === 'updates');
+    ok(sec && sec.hidden === true, 'no updater: the Updates section stays hidden');
+  }
+  {
+    const r = rig([]);
+    r.st.update = { state: 'idle', running: '0.1.6', last_check: '0001-01-01T00:00:00Z', check_enabled: true };
+    r.st.updSet = { available: true, check_on_start: false };
+    const h = Set.open(r.env); await h.ready;
+    const sec = nodes(r.doc).find((n) => n.dataset && n.dataset.section === 'updates');
+    ok(sec && sec.hidden === false && /d\.idle 0\.1\.6/.test(text(r.doc)), 'the version is shown');
+    const auto = byKey(r.doc, 'update-auto')[0];
+    ok(auto && auto.checked === false, 'check on start is off by default');
+    const lab = nodes(r.doc).find((n) => n.tag === 'label' && n.attrs.for === auto.id);
+    ok(lab && /Check for updates when d\.idle starts/.test(lab.children.map((c) => c.textContent).join('')), 'with a visible label');
+    ok(/at most once a day/i.test(text(r.doc)) && /Nothing is downloaded without your click/.test(text(r.doc)), 'the line says once a day and no download');
+    byKey(r.doc, 'update-check')[0].click(); await tick(); await tick(); await tick();
+    ok(r.st.posts.length === 1 && r.st.posts[0].url === 'http://answer.test/api/update/check', 'Check now posts the check to the answer route');
+    r.st.update.available = { version: '0.1.7' }; byKey(r.doc, 'update-check')[0].click(); await tick(); await tick(); await tick();
+    ok(/Update 0\.1\.7 is available/.test(text(r.doc)), 'a found update is named');
+    auto.checked = true; auto.dispatchEvent(new Ev('change')); await tick(); await tick();
+    const last = r.st.posts[r.st.posts.length - 1];
+    ok(last.url === 'http://answer.test/api/update/setting' && last.body.check_on_start === true, 'ticking the row posts the setting');
+    r.st.answer = { ok: false, error: 'cannot save' };
+    auto.checked = false; auto.dispatchEvent(new Ev('change')); await tick(); await tick();
+    ok(auto.checked === true && /cannot save/.test(text(r.doc)), 'a refused save puts the box back and says why');
+    ok(Why.unexplained(nodes(r.doc)).length === 0, 'every off control has a reason: ' + Why.unexplained(nodes(r.doc)).join('; '));
+  }
+  // 8. Automation (ADR 0036): hidden without a gate; locked rows say what to do and how far the account is; unlocked rows have a per-hero
+  // switch (default On) that posts; a refused switch goes back; strings come from automation.json
+  {
+    const r = rig([]); const h = Set.open(r.env); await h.ready;
+    const sec = nodes(r.doc).find((n) => n.dataset && n.dataset.section === 'automation');
+    ok(sec && sec.hidden === true, 'no gate: the Automation section stays hidden');
+  }
+  for (const [label, scope] of [['hero', 'hero'], ['account', 'account']]) {
+    const r = rig([]);
+    r.st.autoStrings = JSON.parse(require('fs').readFileSync(path.join(dir, 'automation.json'), 'utf8'));
+    r.st.auto = [
+      { id: 'auto_equip', title: 'Auto-equip', text: 'The hero wears the better item.', unlockText: 'Kill Baal on Nightmare to unlock auto-equip', unlocked: false, on: true, have: 2, need: 3, active: false },
+      { id: 'auto_quests', title: 'Quest auto-start', text: 'The board starts quests.', unlockText: 'Kill Baal on Normal to unlock quest auto-start', unlocked: true, scope, on: true, have: 1, need: 3, active: true },
+    ];
+    const h = Set.open(r.env); await h.ready;
+    const sec = nodes(r.doc).find((n) => n.dataset && n.dataset.section === 'automation');
+    ok(sec && sec.hidden === false, label + ': the Automation section shows');
+    const t = text(r.doc);
+    ok(/Auto-equip \(Locked\)/.test(t) && /Kill Baal on Nightmare to unlock auto-equip\./.test(t) && /2 of 3 \(hardcore counts double\)/.test(t), label + ': a locked row names the feat and the progress');
+    ok(/Quest auto-start \(Unlocked\)/.test(t) && (scope === 'hero' ? /Unlocked for this hero/ : /every hero of the account/).test(t), label + ': an unlocked row says its scope');
+    ok(byKey(r.doc, 'automation-switch').length === 1, label + ': only the unlocked row has a switch');
+    const sw = byKey(r.doc, 'automation-switch')[0];
+    ok(sw.checked === true, label + ': the switch is On by default');
+    const lab = nodes(r.doc).find((n) => n.tag === 'label' && n.attrs.for === sw.id);
+    ok(lab && /Quest auto-start for this hero/.test(lab.children.map((c) => c.textContent).join('')), label + ': the switch has a visible label');
+    sw.checked = false; sw.dispatchEvent(new Ev('change')); await tick(); await tick();
+    const last = r.st.posts[r.st.posts.length - 1];
+    ok(last.url === 'http://answer.test/api/automation/switch' && last.body.id === 'auto_quests' && last.body.on === false, label + ': switching off posts the id');
+    ok(/choice is yours again/.test(text(r.doc)), label + ': the toast says so');
+    r.st.answer = { ok: false };
+    sw.checked = true; sw.dispatchEvent(new Ev('change')); await tick(); await tick();
+    ok(sw.checked === false && /could not be changed/.test(text(r.doc)), label + ': a refused switch goes back and says so');
+    ok(Why.unexplained(nodes(r.doc)).length === 0, label + ': every off control has a reason: ' + Why.unexplained(nodes(r.doc)).join('; '));
   }
   console.log(JSON.stringify({ fails }));
   process.exit(0);

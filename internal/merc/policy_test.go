@@ -307,3 +307,17 @@ func TestShouldHireRehire(t *testing.T) {
 		}
 	}
 }
+
+// Card mercwhen: knob merc.earlyHireLevel was retired 2026-12-07 (kept off): without the mercEarlyRogue trait a paid Rogue waits
+// for Blood Raven at every clvl, for two classes (Paladin, Sorceress).
+func TestNoEarlyHireWithoutTrait(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		o := HireOffer{Class: ClassRogue, Aura: "Cold Arrow", Price: 100, Level: 5}
+		for _, lvl := range []int{0, 8, 9, 15} {
+			c := Ctx{Gold: 5000, Kit: 100, Difficulty: Normal, Act: 1, PlayerClass: class, Knobs: DefaultKnobs(), Level: lvl}
+			if got := ShouldHire(o, MercState{Known: true}, c).Do; got {
+				t.Errorf("%s clvl %d: hired before Blood Raven", class, lvl)
+			}
+		}
+	}
+}

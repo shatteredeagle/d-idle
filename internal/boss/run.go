@@ -23,8 +23,28 @@ type Opts struct {
 	AndarielMinLevel int
 	// MaxRetreats overrides Script.MaxRetreats when above 0 (Tuning.Boss.BRMaxRetreats).
 	MaxRetreats int
+	// DrinkPct overrides the healing drink line of every boss fight when above 0 (Tuning.Boss.DrinkPct, knob boss.drinkPct).
+	DrinkPct int
+	// PreAntidotes is how many antidotes are drunk in a row before the first attack (Tuning.Boss.PreAntidotes, knob boss.preAntidotes):
+	// 0 = the script's own single drink under PreAntidoteBelow, -1 = none. The game adds each drink's 30 s to the running state (V read, docs/probes/drink-thresholds-2026-12-05.md).
+	PreAntidotes int
 	// FloorOff, if set and true, skips the clvl floor of the script: the owner's one-shot try anyway (ADR 0030 amended 2026-11-24).
 	FloorOff func() bool
+	// RetreatForce (knob boss.retreat 1) turns every enabled encounter row on; without it only rows with onByDefault run.
+	RetreatForce bool
+	// Behaviour (knob boss.behaviour, default on) turns on the player-like order of card bossbehaviour for rows that ask for it:
+	// the staging portal before the door crowd (Encounter.StageAt), the top-up trip before the pull (PullMinPct) and the
+	// retreat line during the outer clear. Off is the order of before that card (outer clear, then the portal).
+	Behaviour bool
+	// Rings (knob boss.holdRings) clears the outer crowd in the rings of Encounter.HoldRings with a fall back to the stage point
+	// between rings; off keeps the single sweep of Script.OuterClear.
+	Rings bool
+	// PullHold (knob boss.pullHold, default on) runs the row's short hold at the stage point before the boss is looked for
+	// (Encounter.PullHoldMs); it needs the staging portal open and Behaviour on.
+	PullHold bool
+	// Restock (knob boss.restockVisit, default on) runs the row's one restock visit at the arrival portal (Encounter.RestockVisit, card
+	// stageonce); MercShare (knob boss.mercShare, default on) adds the merc's antidote share to the stock and feeds it (card mercantidote).
+	Restock, MercShare bool
 }
 
 func (o Opts) canTeleport() bool {
@@ -83,6 +103,12 @@ type runner struct {
 	res Result
 	t0  time.Time
 	cur string
+
+	encPicked bool       // enc was read before the staging order was decided
+	enc       *Encounter // the boss's encounter row, nil = none (encounter.go)
+	portal    bool       // the staging portal is open
+	trips     int        // portal trips of this run
+	yielded   bool       // the fighter ended a slice on the row's retreat line (yieldLine); the next stageRetreat acts on it
 }
 
 // Run executes the script from wherever the character is: in town, on the route, or already in the arena.
@@ -126,7 +152,40 @@ func (r *runner) run(ctx context.Context) error {
 		return err
 	}
 	r.st.Arrival = v.Pos
-	if err := r.clearOuter(ctx); err != nil {
+	if mw, ok := r.a.(MercWatcher); ok && r.s.MercWatchOff {
+		defer mw.MercWatch(false)()
+	}
+	if r.o.Behaviour {
+		if err := r.pickEncounter(ctx); err != nil {
+			return err
+		}
+	}
+	if r.stageFirst() {
+		// the portal before the door crowd, a top-up trip when the walk down hurt, the crowd fought with the retreat line live
+		if err := r.stageUp(ctx); err != nil {
+			return err
+		}
+		if err := r.restockVisit(ctx); err != nil {
+			return err
+		}
+		if err := r.topUp(ctx); err != nil {
+			return err
+		}
+		if err := r.clearOuter(ctx); err != nil {
+			return err
+		}
+	} else {
+		if err := r.clearOuter(ctx); err != nil {
+			return err
+		}
+		if err := r.stageUp(ctx); err != nil {
+			return err
+		}
+		if err := r.restockVisit(ctx); err != nil {
+			return err
+		}
+	}
+	if err := r.pullHold(ctx); err != nil {
 		return err
 	}
 	boss, err := r.locate(ctx)
@@ -154,7 +213,10 @@ func (r *runner) clearOuter(ctx context.Context) error {
 	if budget <= 0 {
 		budget = 40 * time.Second
 	}
-	if oc.MinHostiles > 0 || oc.MinLifePct > 0 {
+	ringsOn := r.o.Rings && r.o.Behaviour && r.enc != nil && r.portal && len(r.enc.HoldRings) > 0
+	if (oc.MinHostiles > 0 || oc.MinLifePct > 0) && !ringsOn {
+		// with the ring clear the gate is off: the crowd of the next room is not in the unit list from the arrival room (V clips of
+		// card bossbehaviour round 2: "stage,stage-heal,locate" with no outer clear at all), and the top-up already holds the life line
 		v, err := r.w.View(ctx)
 		if err != nil {
 			return err
@@ -175,10 +237,168 @@ func (r *runner) clearOuter(ctx context.Context) error {
 		r.note("outer clear: %d hostiles within %d of the arrival", n, oc.Radius)
 	}
 	r.phase("outer-clear")
+	if r.enc != nil && r.portal && r.o.Behaviour {
+		return r.clearOuterStaged(ctx, oc, budget)
+	}
 	if err := r.a.ClearAround(ctx, r.st.Arrival, oc.Radius, budget); err != nil {
 		if ctx.Err() != nil {
 			return ctx.Err()
 		}
+		return passFatal(err)
+	}
+	return nil
+}
+
+// clearOuterStaged is the outer clear with the staging portal open: the fighter runs in staged mode (no escape of its own, the
+// row's leave line) and the clear is cut into slices so the retreat line of the row is read between them (a trip through the
+// portal heals and returns, then the sweep goes on). A slice that ends early means nothing is left to clear.
+func (r *runner) clearOuterStaged(ctx context.Context, oc OuterClear, budget time.Duration) error {
+	defer r.tune()()
+	end := r.w.Now().Add(budget)
+	step := 4 * r.slice()
+	if r.enc.ClearSliceMs > 0 {
+		step = time.Duration(r.enc.ClearSliceMs) * time.Millisecond
+	}
+	if r.o.Rings && len(r.enc.HoldRings) > 0 {
+		return r.clearRings(ctx, oc, step)
+	}
+	topUps := 0
+	for r.w.Now().Before(end) {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		v, err := r.w.View(ctx)
+		if err != nil {
+			return err
+		}
+		if v.Dead {
+			return ErrDead
+		}
+		if acted, err := r.stageRetreat(ctx, v); err != nil {
+			return err
+		} else if acted {
+			continue
+		}
+		if done, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+			return err
+		} else if done {
+			continue
+		}
+		t0 := r.w.Now()
+		if err := r.a.ClearAround(ctx, r.st.Arrival, oc.Radius, step); err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			return passFatal(err)
+		}
+		if r.w.Now().Sub(t0) < step*3/4 {
+			// nothing left to clear: one last look at the life line, the crowd may have taken the hero under it
+			v, err := r.w.View(ctx)
+			if err != nil {
+				return err
+			}
+			if v.Dead {
+				return ErrDead
+			}
+			if acted, err := r.stageRetreat(ctx, v); err != nil {
+				return err
+			} else if acted {
+				continue
+			}
+			if done, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+				return err
+			} else if done {
+				return nil // the wave is cleared and the hero is healed: on to the boss
+			}
+			return nil
+		}
+	}
+	return nil
+}
+
+// pullHold is the short hold at the stage point before the pull (Encounter.PullHoldMs): the retreat line is read first, then the
+// hero clears around the stage point for the row's time, so followers die at the portal and not at the boss. It does nothing
+// without the open portal, the behaviour switch, the knob or a row that asks for it.
+func (r *runner) pullHold(ctx context.Context) error {
+	e := r.enc
+	if e == nil || !r.o.PullHold || !r.o.Behaviour || !r.portal || e.PullHoldMs <= 0 {
+		return nil
+	}
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	if v.Dead {
+		return ErrDead
+	}
+	if acted, err := r.stageRetreat(ctx, v); err != nil || acted {
+		return err
+	}
+	r.phase("pull-hold")
+	defer r.tune()()
+	if err := r.a.ClearAround(ctx, r.stagePoint(), e.PullHoldRadius, time.Duration(e.PullHoldMs)*time.Millisecond); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		return passFatal(err)
+	}
+	return nil
+}
+
+// waveTopUp: between waves (nobody close), life under the row's PullMinPct and heal trips left (MaxTopUps): one trip through the
+// portal. It reports whether it went.
+func (r *runner) waveTopUp(ctx context.Context, v View, used *int) (bool, error) {
+	e := r.enc
+	if e == nil || e.MaxTopUps <= 0 || *used >= e.MaxTopUps || e.PullMinPct <= 0 || v.LifePct() >= e.PullMinPct || e.crowdAround(v) != 0 {
+		return false, nil
+	}
+	sg, ok := r.a.(Stager)
+	if !ok {
+		return false, nil
+	}
+	*used++
+	r.phase("stage-heal")
+	r.note("top-up between waves at %d%% life (%d of %d)", v.LifePct(), *used, e.MaxTopUps)
+	if err := sg.PortalTrip(ctx); err != nil {
+		if ctx.Err() != nil {
+			return false, ctx.Err()
+		}
+		r.note("top-up trip: %v", err)
+		return false, passFatal(err)
+	}
+	return true, nil
+}
+
+// stageFirst: the row asks for the portal before the door crowd and the behaviour switch is on.
+func (r *runner) stageFirst() bool {
+	return r.o.Behaviour && r.enc != nil && r.enc.StageAt == "arrival"
+}
+
+// topUp is the pre-pull heal: with the portal open and the life under the row's PullMinPct, one trip through the portal
+// (town heal, potion refill, return) before the door crowd or the boss is touched. It does not use up a retreat trip.
+func (r *runner) topUp(ctx context.Context) error {
+	e := r.enc
+	if e == nil || !r.portal || e.PullMinPct <= 0 {
+		return nil
+	}
+	sg, ok := r.a.(Stager)
+	if !ok {
+		return nil
+	}
+	v, err := r.w.View(ctx)
+	if err != nil {
+		return err
+	}
+	if v.LifePct() >= e.PullMinPct {
+		return nil
+	}
+	r.phase("stage-heal")
+	r.note("top-up before the pull at %d%% life (row line %d%%)", v.LifePct(), e.PullMinPct)
+	if err := sg.PortalTrip(ctx); err != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
+		r.note("top-up trip: %v", err)
 		return passFatal(err)
 	}
 	return nil
@@ -548,6 +768,7 @@ func (r *runner) fight(ctx context.Context) error {
 		lureEnd = r.w.Now().Add(s.Lure.Wait)
 	}
 	missed, fails, buffed, chases := 0, 0, false, 0
+	defer r.tune()()
 	lured := s.Lure == nil
 	for {
 		if err := ctx.Err(); err != nil {
@@ -596,6 +817,12 @@ func (r *runner) fight(ctx context.Context) error {
 			return nil
 		}
 		life := v.LifePct()
+		if acted, err := r.stageRetreat(ctx, v); acted {
+			if err != nil {
+				return err
+			}
+			continue
+		}
 		if s.ChickenPct > 0 && life < s.ChickenPct {
 			r.phase("chicken")
 			if err := r.a.Chicken(ctx); err != nil {
@@ -615,7 +842,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 			continue
 		}
-		if s.DrinkPct > 0 && life < s.DrinkPct && v.Potions > 0 && r.cool("drink", 1500*time.Millisecond) {
+		if dl := r.drinkLine(); dl > 0 && life < dl && v.Potions > 0 && r.cool("drink", 1500*time.Millisecond) {
 			if err := r.drink(ctx, v); err != nil {
 				return err
 			}
@@ -651,7 +878,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 			continue
 		}
-		if k := s.Kite; k != nil && !v.Melee && boss.Pos.Dist(v.Pos) < k.Range && r.w.Now().Sub(r.st.lastKite) >= k.Every {
+		if k := s.Kite; k != nil && !v.Melee && !r.noKite() && boss.Pos.Dist(v.Pos) < k.Range && r.w.Now().Sub(r.st.lastKite) >= k.Every {
 			r.phase("kite")
 			r.st.lastKite = r.w.Now()
 			if err := r.kite(ctx, v, boss); err != nil {
@@ -662,9 +889,16 @@ func (r *runner) fight(ctx context.Context) error {
 		r.phase("attack")
 		if !buffed {
 			buffed = true
-			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 {
-				if err := r.a.Antidote(ctx); err != nil {
-					r.note("pre antidote: %v", err)
+			if s.PreAntidoteBelow > 0 && v.PoisonRes < s.PreAntidoteBelow && v.Antidotes > 0 && r.o.PreAntidotes >= 0 {
+				n := r.o.PreAntidotes // the knob wins; 0 asks the encounter row (bosscure), then the script's one drink
+				if n == 0 {
+					n, _, _ = CureFor(r.s.Name, Hero{Class: v.Class, Melee: v.Melee})
+				}
+				for i := 0; i < max(n, 1) && i < v.Antidotes; i++ {
+					if err := r.a.Antidote(ctx); err != nil {
+						r.note("pre antidote: %v", err)
+						break
+					}
 				}
 			}
 			if f := r.o.Hooks.BeforeAttack; f != nil {
@@ -674,7 +908,7 @@ func (r *runner) fight(ctx context.Context) error {
 			}
 		}
 		t := r.w.Now()
-		err = r.a.Attack(ctx, boss.ID, r.o.Slice)
+		err = r.a.Attack(ctx, boss.ID, r.slice())
 		switch {
 		case err == nil:
 			fails = 0
@@ -856,4 +1090,72 @@ func (r *runner) floor(d int) int {
 		return r.o.AndarielMinLevel
 	}
 	return r.s.MinLevel[clampDiff(d)]
+}
+
+// clearRings clears the outer crowd ring by ring around the stage point (Encounter.HoldRings). Inside a ring the sweep is sliced
+// like clearOuterStaged (the retreat line and the between-wave top-up are read between slices); after a ring the hero walks back
+// to the stage point and heals when it is under the row's pull line, so the next room is met fresh and the fight stays at the
+// stairs side of the doorway.
+func (r *runner) clearRings(ctx context.Context, oc OuterClear, step time.Duration) error {
+	e := r.enc
+	topUps := 0
+	for _, ring := range e.HoldRings {
+		end := r.w.Now().Add(2 * oc.Budget)
+		for r.w.Now().Before(end) {
+			if err := ctx.Err(); err != nil {
+				return err
+			}
+			v, err := r.w.View(ctx)
+			if err != nil {
+				return err
+			}
+			if v.Dead {
+				return ErrDead
+			}
+			if acted, err := r.stageRetreat(ctx, v); err != nil {
+				return err
+			} else if acted {
+				continue
+			}
+			if done, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+				return err
+			} else if done {
+				continue
+			}
+			t0 := r.w.Now()
+			if err := r.a.ClearAround(ctx, r.stagePoint(), ring, step); err != nil {
+				if ctx.Err() != nil {
+					return ctx.Err()
+				}
+				return passFatal(err)
+			}
+			if r.w.Now().Sub(t0) < step*3/4 {
+				break // the ring is clear
+			}
+		}
+		r.phase("hold-ring")
+		r.note("ring %d clear, back to the stage point", ring)
+		if err := r.a.GoTo(ctx, r.stagePoint()); err != nil {
+			r.note("stage goto: %v", err)
+		}
+		v, err := r.w.View(ctx)
+		if err != nil {
+			return err
+		}
+		if _, err := r.waveTopUp(ctx, v, &topUps); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// drinkLine is the life percent below which the fight drinks a healing potion: the knob, else the encounter row, else the script.
+func (r *runner) drinkLine() int {
+	switch {
+	case r.o.DrinkPct > 0:
+		return r.o.DrinkPct
+	case r.enc != nil && r.enc.DrinkPct > 0:
+		return r.enc.DrinkPct
+	}
+	return r.s.DrinkPct
 }

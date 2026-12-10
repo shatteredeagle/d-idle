@@ -61,6 +61,16 @@ type AuraPref struct {
 	// NeedsCrowd marks an area aura that only pays against a pack (Holy Fire, 1.75 dps per monster at level 4 against
 	// Might's +40 percent on every swing): wanted only with combat.holyFireMinMonsters hostiles close.
 	NeedsCrowd bool `json:"needsCrowd"`
+	// RestManaPct > 0 also wants a resting aura while resting with mana below this percent (Redemption: Kolbot checks
+	// life or mana under 50 percent after a clear). MinCorpses > 0 wants at least that many corpses near the hero
+	// (Redemption needs bodies to feed on). Both only apply to a resting aura.
+	RestManaPct int `json:"restManaPct,omitempty"`
+	MinCorpses  int `json:"minCorpses,omitempty"`
+	// Travel marks the aura worn while walking between fights (Vigor: faster run, Kolbot Config.Vigor): wanted only with
+	// no target, not resting and no fight in the last auraHold. The next fight tick puts the fighting aura back.
+	Travel bool `json:"travel,omitempty"`
+	// WhenPoisoned wants the aura (Cleansing) while the hero is poisoned and no target is near.
+	WhenPoisoned bool `json:"whenPoisoned,omitempty"`
 }
 
 // Band is a level band of a profile: the first band that is reached and whose Requires skill is known wins.
@@ -78,7 +88,11 @@ type MeleeParams struct {
 	RetreatLifePct  int `json:"retreatLifePct"`  // step back at or below this life percent
 	Surround        int `json:"surround"`        // this many monsters within 3 subtiles count as surrounded
 	SurroundLifePct int `json:"surroundLifePct"` // back out of a surround only below this life percent
-	ManaReserve     int `json:"manaReserve"`     // extra mana needed to switch TO a mana-costing left skill (hysteresis)
+	// BackOff selects when the low-life retreat step is issued: "" = whenever a hostile is within 8 (the old rule),
+	// "contact" = not while a hostile is within ContactDist (the step cannot break contact with followers).
+	BackOff     string  `json:"backOff,omitempty"`
+	ContactDist float64 `json:"contactDist,omitempty"` // subtiles; 0 = 3.5
+	ManaReserve int     `json:"manaReserve"`           // extra mana needed to switch TO a mana-costing left skill (hysteresis)
 }
 
 // Profile is the combat profile of a class (and Sorceress build).
@@ -96,6 +110,8 @@ type Profile struct {
 	Buffs     [][]string        `json:"buffs"`
 	Layout    map[string]string `json:"layout"`
 	Melee     *MeleeParams      `json:"melee"`
+	// Commit is the target commitment block (commit.go); nil keeps the old ranking.
+	Commit *CommitParams `json:"commit,omitempty"`
 	// Necro is the summon, curse and golem data of a Necromancer profile (card necro4): required on every
 	// necromancer profile, rejected on any other class (validateNecro).
 	Necro *NecroParams `json:"necro"`
@@ -109,6 +125,10 @@ type Profile struct {
 	Stance *ArmyStance `json:"stance,omitempty"`
 	// Moves are the move rows (move.go): Teleport hops, Charge and Leap Attack gap closers.
 	Moves []MoveRule `json:"moves,omitempty"`
+	// HammerSpots are the standing spots of an area skill around its target (hammerspot.go); empty = none.
+	HammerSpots []SpotRule `json:"hammerSpots,omitempty"`
+	// EscapeCC are the crowd control rows cast once before a crowd-pinned town portal (escapecc.go); empty = none.
+	EscapeCC []EscapeCCRule `json:"escapeCC,omitempty"`
 	// Presses are the press rows of held skills (press.go); a held skill without a row uses Melee.HoldMs.
 	Presses []PressRule `json:"presses,omitempty"`
 	// Aims are the point aim rows (aim.go); a point skill without a row is cast at its target's cell.
@@ -118,6 +138,13 @@ type Profile struct {
 	Traps []string `json:"traps,omitempty"`
 	// CorpseAims are the corpse aim rows (aimcorpse.go); a corpse skill without a row takes the corpse its caller always did.
 	CorpseAims []CorpseAim `json:"corpseAims,omitempty"`
+	// Recasts are the recast rows (recast.go): the shortest time between two casts of an attack skill; no row = the
+	// cooldown of skills.txt only.
+	Recasts []RecastRule `json:"recasts,omitempty"`
+	// SkillRows are the per-skill rows (skillrows.go): target filter, no-walk, hold-off from exploders, worn-item check, buff margin.
+	SkillRows []SkillRow `json:"skillRows,omitempty"`
+	// Safety overrides the crowd numbers of the survival ladder for this profile (safetyrule.go); nil = the knobs alone.
+	Safety *SafetyRule `json:"safety,omitempty"`
 }
 
 // NecroParams is the upkeep data of a Necromancer profile; combat/necro.go holds no skill name.
@@ -171,6 +198,10 @@ type SummonRule struct {
 	Name string `json:"name"`
 	Kind string `json:"kind"` // skeleton, mage or revive
 	Max  int    `json:"max"`
+	// Curve is how the wanted count follows the skill level: "" = one per level up to Max; "step3" = one per level
+	// below level 4, then level/3 + 2 (S: Kolbot's count of Raise Skeleton and Raise Skeletal Mage, SkillData.js:402
+	// and 480). Max stays the upper bound.
+	Curve string `json:"curve,omitempty"`
 	// Source says where Max comes from: V (read live), S (read in data or code) or U (a guess). Required.
 	Source string `json:"source"`
 }
@@ -200,7 +231,7 @@ func validateNecro(ps []Profile) error {
 			return fmt.Errorf("profile %q: necro golems, summons and curses must not be empty", p.ProfileID())
 		}
 		for _, s := range n.Summons {
-			if s.Name == "" || s.Max < 1 || (s.Kind != "skeleton" && s.Kind != "mage" && s.Kind != "revive") {
+			if s.Name == "" || s.Max < 1 || !validCurve(s.Curve) || (s.Kind != "skeleton" && s.Kind != "mage" && s.Kind != "revive") {
 				return fmt.Errorf("profile %q: bad summon rule %+v", p.ProfileID(), s)
 			}
 			if !validSource(s.Source) {
@@ -306,6 +337,9 @@ func loadClassData() *classData {
 			}
 			classDB.skills[s.Name] = skillMeta{Kind: kindOf(s.Kind), Range: s.Range, Hand: handOf(s.Hand), Hold: s.Hold}
 		}
+		if err := validateSafety(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
 		if err := validateMarks(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
@@ -321,6 +355,12 @@ func loadClassData() *classData {
 		if err := validateMoves(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
+		if err := validateSpots(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateEscapeCC(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
 		if err := validatePresses(pr.Profiles, classDB.skills); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
@@ -328,6 +368,12 @@ func loadClassData() *classData {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateCorpseAims(pr.Profiles, classDB.skills); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateSkillRows(pr.Profiles, classDB.skills); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateRecasts(pr.Profiles, classDB.skills); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		classDB.profiles = pr.Profiles

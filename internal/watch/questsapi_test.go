@@ -51,6 +51,12 @@ func newQuestRig(t *testing.T, class string, clvl int) *questRig {
 
 func newQuestRigWith(t *testing.T, class string, clvl int, led questboard.Ledger) *questRig {
 	t.Helper()
+	return newQuestRigLevel(t, class, clvl, led, nil)
+}
+
+// newQuestRigLevel is the rig with the desk's hero level source wired (nil: left out, as the older goldens have it).
+func newQuestRigLevel(t *testing.T, class string, clvl int, led questboard.Ledger, level func() int) *questRig {
+	t.Helper()
 	b, err := questboard.Load()
 	if err != nil {
 		t.Fatal(err)
@@ -65,6 +71,7 @@ func newQuestRigWith(t *testing.T, class string, clvl int, led questboard.Ledger
 	r.desk = questboard.NewDesk(b, questboard.DeskConfig{
 		Exec:  func() (*questboard.Exec, *questboard.Store) { return x, st },
 		Class: func() string { return class },
+		Level: level,
 		Now:   func() time.Time { r.mu.Lock(); defer r.mu.Unlock(); return r.now },
 	})
 	r.api.Bind(r.desk)
@@ -269,7 +276,8 @@ func TestQuestsAutoRoute(t *testing.T) {
 		if w.Code != 409 || !strings.Contains(w.Body.String(), `"code":"auto_never"`) || !strings.Contains(w.Body.String(), "always needs you") {
 			t.Fatalf("%s never: %d %s", class, w.Code, w.Body)
 		}
-		if w = r.do("/api/quests/den_of_evil/auto", `{"on":false}`); w.Code != 200 || strings.Contains(r.get(), `"auto":true`) {
+		// the act boss row (autoStart ready, card bossquest) shows auto on by itself; only the Den row must turn off
+		if w = r.do("/api/quests/den_of_evil/auto", `{"on":false}`); w.Code != 200 || strings.Contains(r.get(), `"id":"den_of_evil","title":"Den of Evil","act":1,"state":"ready","auto":true`) {
 			t.Fatalf("%s off: %d %s", class, w.Code, w.Body)
 		}
 		if w = r.do("/api/quests/away/dismiss", `{}`); w.Code != 200 || !strings.Contains(w.Body.String(), `"ok":true`) {

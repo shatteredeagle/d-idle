@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"d2lod-bot/internal/logx"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -218,7 +219,7 @@ func TestDataFlagAfterTheWord(t *testing.T) {
 
 func TestRedactWriter(t *testing.T) {
 	var b bytes.Buffer
-	w := &redactWriter{w: &b}
+	w := logx.NewRedactWriter(&b)
 	// the link arrives in two writes, as a pipe may deliver it
 	w.Write([]byte("watch: token created; open http://127.0.0.1:1/watch?t=SECRET-"))
 	w.Write([]byte("abc_123\nsecond line ?t=X&a=1\ntail ?t=Y"))
@@ -239,6 +240,7 @@ func TestAnnounceHidesLinkInLog(t *testing.T) {
 	p := Plan{Dashboard: "http://127.0.0.1:9", TokenFile: tf}
 	opened := ""
 	d.Open = func(u string) { opened = u }
+	d.Up = func(context.Context, string) bool { return true }
 	d.Tick = fast
 	d.HideLink = true
 	announce(context.Background(), d, p, Settings{}, true)
@@ -253,7 +255,7 @@ func TestAnnounceHidesLinkInLog(t *testing.T) {
 // A clean stop removes the per-run socket folder; no file the launcher writes holds the token.
 func TestCleanStopRemovesRunDirAndLeaksNoToken(t *testing.T) {
 	d, _, _, _, game := setupMachine(t)
-	xdg := t.TempDir()
+	xdg := shortRunBase(t)
 	d.Getenv = func(k string) string {
 		if k == "XDG_RUNTIME_DIR" {
 			return xdg

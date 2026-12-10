@@ -1,0 +1,92 @@
+zombie1 0 1 1 0
+zombie1 20 1 1 0
+zombie1 34 1 1 0
+zombie1 60 1 -1 0
+fallen1 0 1 1 0
+fallen1 20 1 1 0
+fallen1 34 1 1 0
+fallen1 60 1 -1 0
+fallenshaman1 0 1 1 0
+fallenshaman1 20 1 1 0
+fallenshaman1 34 1 1 0
+fallenshaman1 60 1 -1 0
+quillrat1 0 1 1 0
+quillrat1 20 1 1 0
+quillrat1 34 1 1 0
+quillrat1 60 1 -1 0
+skeleton1 0 1 1 0
+skeleton1 20 1 1 0
+skeleton1 34 1 1 0
+skeleton1 60 1 -1 0
+skeleton2 0 1 1 0
+skeleton2 20 1 1 0
+skeleton2 34 1 1 0
+skeleton2 60 1 -1 0
+skeletonarcher1 0 unknown
+skeletonarcher1 20 unknown
+skeletonarcher1 34 unknown
+skeletonarcher1 60 unknown
+corruptrogue1 0 1 1 0
+corruptrogue1 20 1 1 0
+corruptrogue1 34 1 1 0
+corruptrogue1 60 1 -1 0
+bighead1 0 1 1 0
+bighead1 20 1 1 0
+bighead1 34 1 1 0
+bighead1 60 1 -1 0
+bloodraven 0 1 21 0
+bloodraven 20 1 1 0
+bloodraven 34 1 1 0
+bloodraven 60 1 -1 0
+wraith1 0 1 1 0
+wraith1 20 1 13 0
+wraith1 34 1 13 0
+wraith1 60 1 -1 0
+gargoyletrap1 0 unknown
+gargoyletrap1 20 unknown
+gargoyletrap1 34 unknown
+gargoyletrap1 60 unknown
+fetish1 0 1 1 0
+fetish1 20 1 1 0
+fetish1 34 1 1 0
+fetish1 60 1 -1 0
+goatman1 0 1 1 0
+goatman1 20 1 1 0
+goatman1 34 1 1 0
+goatman1 60 1 -1 0
+cow1 0 unknown
+cow1 20 unknown
+cow1 34 unknown
+cow1 60 unknown
+rat1 0 unknown
+rat1 20 unknown
+rat1 34 unknown
+rat1 60 unknown
+foulcrow1 0 1 1 0
+foulcrow1 20 1 1 0
+foulcrow1 34 1 1 0
+foulcrow1 60 1 -1 0
+bat1 0 unknown
+bat1 20 unknown
+bat1 34 unknown
+bat1 60 unknown
+vulture1 0 1 1 0
+vulture1 20 1 1 0
+vulture1 34 1 1 0
+vulture1 60 1 -1 0
+maggot1 0 unknown
+maggot1 20 unknown
+maggot1 34 unknown
+maggot1 60 unknown
+brute1 0 1 1 0
+brute1 20 1 1 0
+brute1 34 1 1 0
+brute1 60 1 -1 0
+carver1 0 unknown
+carver1 20 unknown
+carver1 34 unknown
+carver1 60 unknown
+darkhunter1 0 unknown
+darkhunter1 20 unknown
+darkhunter1 34 unknown
+darkhunter1 60 unknown

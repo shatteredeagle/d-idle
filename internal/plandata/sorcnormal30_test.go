@@ -10,7 +10,11 @@ import (
 	"d2lod-bot/internal/leveler"
 )
 
-const sorcNormal30 = "sorceress_normal30"
+const (
+	sorcNormal30    = "sorceress_normal30"
+	sorcNormal30Vit = "sorceress_normal30_vit"
+	sorcNormal30Str = "sorceress_normal30_str"
+)
 
 func TestSorceressNormal30Loads(t *testing.T) {
 	b, err := leveler.LoadBuild(sorcNormal30, "")
@@ -28,10 +32,10 @@ func TestSorceressNormal30Loads(t *testing.T) {
 	}
 }
 
-// Option A (user decision 2026-11-30): the table follows the community-standard order. Stats stay v3's (Vitality first,
-// no Energy); one skill point per row from clvl 2, and Warmth, Energy Shield and every blocked skill are never bought.
+// Option A (user decision 2026-11-30): the table follows the community-standard order. The opt-in _vit table keeps v3's
+// stats (Vitality first, no Energy); the default has had the Energy stats since 2026-12-02; one skill point per row from clvl 2, and Warmth, Energy Shield and every blocked skill are never bought.
 func TestSorcNormal30RowsVsV3(t *testing.T) {
-	n, err := leveler.LoadBuild(sorcNormal30, "")
+	n, err := leveler.LoadBuild(sorcNormal30Vit, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,10 +120,10 @@ func TestPaladinV2TableUnchanged(t *testing.T) {
 	}
 }
 
-// The default and the pinned tables are untouched: a fresh Sorceress still gets the v2 table, never normal30.
+// A fresh Sorceress gets the Fire Ball table since 2026-12-04 (card sorcfireball); sorceress_normal30 is opt-in.
 func TestDefaultSorceressTableUnchanged(t *testing.T) {
-	if got := leveler.SelectBuild("sorceress", 1, nil); got != sorcNormal30 {
-		t.Errorf("fresh sorceress table %q, want %q", got, sorcNormal30)
+	if got := leveler.SelectBuild("sorceress", 1, nil); got != leveler.SorceressFireBall {
+		t.Errorf("fresh sorceress table %q, want %q", got, leveler.SorceressFireBall)
 	}
 	if got := leveler.DefaultBuildName("sorceress"); got != "fallback" {
 		t.Errorf("sorceress default %q", got)
@@ -159,35 +163,39 @@ func TestSorceressNormal30AgainstRealTables(t *testing.T) {
 	}
 }
 
-// The energy variant (trial of F1, 2026-12-01) differs from the default only in stats: same skills, 24 Energy points
-// at clvl 5 to 16, and the stat total per level unchanged. The default stays Energy-free.
-func TestSorcNormal30EnergyVariant(t *testing.T) {
+// User decision 2026-12-02: the default table is the Energy one. Against the opt-in _vit table (the old default) it differs
+// only in stats: same skills, 24 Energy points at clvl 5 to 16, the stat total per level unchanged, the 3/2 split of
+// docs/research/sorceress-stall-diagnosis-2026-12-02.md. _vit has no Energy.
+func TestSorcNormal30DefaultIsEnergy(t *testing.T) {
 	d, err := leveler.LoadBuild(sorcNormal30, "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	e, err := leveler.LoadBuild("sorceress_normal30_energy", "")
+	v, err := leveler.LoadBuild(sorcNormal30Vit, "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if e.Class != d.Class || e.Combat != d.Combat || len(e.Rows) != len(d.Rows) {
-		t.Fatalf("variant shape differs: %q %q %d rows", e.Class, e.Combat, len(e.Rows))
+	if v.Class != d.Class || v.Combat != d.Combat || len(v.Rows) != len(d.Rows) {
+		t.Fatalf("shape differs: %q %q %d rows", v.Class, v.Combat, len(v.Rows))
 	}
 	energy := 0
-	for i, r := range e.Rows {
-		if !reflect.DeepEqual(r.Skills, d.Rows[i].Skills) {
-			t.Errorf("clvl %d skills differ from the default", r.Clvl)
+	for i, r := range d.Rows {
+		if !reflect.DeepEqual(r.Skills, v.Rows[i].Skills) {
+			t.Errorf("clvl %d skills differ from _vit", r.Clvl)
 		}
-		if sum(r.Attr) != sum(d.Rows[i].Attr) {
-			t.Errorf("clvl %d stat total %d, default %d", r.Clvl, sum(r.Attr), sum(d.Rows[i].Attr))
+		if sum(r.Attr) != sum(v.Rows[i].Attr) {
+			t.Errorf("clvl %d stat total %d, _vit %d", r.Clvl, sum(r.Attr), sum(v.Rows[i].Attr))
 		}
 		energy += r.Attr[leveler.Ene]
-		if d.Rows[i].Attr[leveler.Ene] != 0 {
-			t.Errorf("default gained Energy at clvl %d", r.Clvl)
+		if v.Rows[i].Attr[leveler.Ene] != 0 {
+			t.Errorf("_vit gained Energy at clvl %d", r.Clvl)
+		}
+		if r.Clvl >= 5 && r.Clvl <= 16 && (r.Attr[leveler.Ene] != 2 || r.Attr[leveler.Vit] != 3) {
+			t.Errorf("clvl %d default stats %v, want vitality 3 energy 2", r.Clvl, r.Attr)
 		}
 	}
 	if energy != 24 {
-		t.Errorf("variant spends %d Energy, want 24", energy)
+		t.Errorf("default spends %d Energy, want 24", energy)
 	}
 }
 
@@ -196,4 +204,55 @@ func sum(a [4]int) (n int) {
 		n += v
 	}
 	return n
+}
+
+// Card sorcstr (user decision 2026-12-02): the opt-in _str table is the default plus 5 Strength points at clvl 11 to 13
+// taken from Vitality: same skills, Energy and per-level stat total, Strength 15 (Leather Armor) by clvl 13, and the
+// Paladin plan untouched by it.
+func TestSorcNormal30StrOptIn(t *testing.T) {
+	d, err := leveler.LoadBuild(sorcNormal30, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := leveler.LoadBuild(sorcNormal30Str, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Class != d.Class || s.Combat != d.Combat || len(s.Rows) != len(d.Rows) {
+		t.Fatalf("shape differs: %q %q %d rows", s.Class, s.Combat, len(s.Rows))
+	}
+	str, vit := 0, 0
+	for i, r := range s.Rows {
+		o := d.Rows[i]
+		if !reflect.DeepEqual(r.Skills, o.Skills) || sum(r.Attr) != sum(o.Attr) || r.Attr[leveler.Ene] != o.Attr[leveler.Ene] {
+			t.Errorf("clvl %d differs from the default beyond Strength/Vitality", r.Clvl)
+		}
+		if (r.Clvl < 11 || r.Clvl > 13) && r.Attr != o.Attr {
+			t.Errorf("clvl %d stats %v differ from default %v outside 11-13", r.Clvl, r.Attr, o.Attr)
+		}
+		str += r.Attr[leveler.Str] - o.Attr[leveler.Str]
+		vit += o.Attr[leveler.Vit] - r.Attr[leveler.Vit]
+		if r.Clvl <= 13 && 10+str > 15 {
+			t.Errorf("clvl %d strength %d, want at most 15", r.Clvl, 10+str)
+		}
+	}
+	if str != 5 || vit != 5 {
+		t.Errorf("moved %d Strength from %d Vitality, want 5 from 5", str, vit)
+	}
+}
+
+// Second build for the rule: the default and the _vit table keep Strength 10 until clvl 25, so the Strength rows are
+// specific to the _str table.
+func TestSorcStrRowsOnlyInStrTable(t *testing.T) {
+	for _, name := range []string{sorcNormal30, sorcNormal30Vit} {
+		b, err := leveler.LoadBuild(name, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, r := range b.Rows {
+			if r.Clvl < 25 && r.Attr[leveler.Str] != 0 {
+				t.Errorf("%s clvl %d spends Strength %d", name, r.Clvl, r.Attr[leveler.Str])
+			}
+		}
+	}
 }

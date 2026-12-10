@@ -5,6 +5,8 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"time"
+
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/input"
 )
@@ -258,6 +260,7 @@ func TestCurseTargetAndChoice(t *testing.T) {
 
 func TestCurseOncePerPackByState(t *testing.T) {
 	h, w := newNecro(t)
+	h.f.e.Tune.Combat.DeliveryUpkeep = 0 // the old pass; mode 2 is the default since 2026-12-04
 	w.cost, w.curseSt = 4, stateAmplify
 	w.snap.Monsters = []d2.Unit{mon(2, 1, 112, 100), mon(3, 1, 113, 101)}
 	ctx := context.Background()
@@ -288,6 +291,7 @@ func TestCurseOncePerPackByState(t *testing.T) {
 
 func TestCurseGivesUpWhenNothingRegisters(t *testing.T) {
 	h, w := newNecro(t)
+	h.f.e.Tune.Combat.DeliveryUpkeep = 0 // the old pass; mode 2 is the default since 2026-12-04
 	w.snap.Monsters = []d2.Unit{mon(2, 1, 112, 100), mon(3, 1, 113, 101)}
 	for i := 0; i < 10; i++ {
 		h.s.Sleep(40e9)
@@ -364,5 +368,60 @@ func TestCurseCoversNeighbours(t *testing.T) {
 	}
 	if f.curseUp(nd, far, sp) {
 		t.Fatal("distant unit should not")
+	}
+}
+
+// The curse memory follows the table duration at the skill's level, capped by the profile number (card necrorerun).
+// Decrepify is ln34 = Param3 + Param4 x (level-1) frames: 100 + 15 x (L-1) from the 1.14d skills.txt (V), 4 s at level 1.
+func TestCurseLifeFollowsTheTable(t *testing.T) {
+	h, _ := newNecro(t)
+	f := h.f
+	const idDecrepify = 87
+	sk := &data.Skill{ID: idDecrepify, Key: "Decrepify", Name: "Decrepify", AuraLenCalc: "ln34"}
+	sk.Param[2], sk.Param[3] = 100, 15
+	mc, ok := f.cat.(MapCatalog)
+	if !ok {
+		t.Fatalf("test catalog is %T", f.cat)
+	}
+	mc.Skills[idDecrepify] = sk
+	const idLongCurse = 91 // Lower Resist: ln34 = 500 + 50 x (L-1)
+	lr := &data.Skill{ID: idLongCurse, Key: "Lower Resist", Name: "Lower Resist", AuraLenCalc: "ln34"}
+	lr.Param[2], lr.Param[3] = 500, 50
+	mc.Skills[idLongCurse] = lr
+	for _, tc := range []struct {
+		name string
+		nd   *NecroParams
+	}{
+		{"Necromancer profile", ProfileFor(d2.Necromancer, "").Necro},
+		{"profile without necro rules (Paladin has no block)", &NecroParams{}},
+	} {
+		if tc.nd == nil {
+			t.Fatalf("%s: nil", tc.name)
+		}
+		cap := tc.nd.curseLife()
+		if got := f.curseLifeFor(tc.nd, SkillSpec{ID: idDecrepify, Level: 1}); got != 4*time.Second {
+			t.Errorf("%s: level 1 = %v, want 4s", tc.name, got)
+		}
+		if got := f.curseLifeFor(tc.nd, SkillSpec{ID: idDecrepify, Level: 20}); got != 385*time.Second/25 {
+			t.Errorf("%s: level 20 = %v, want 15.4s (385 frames)", tc.name, got)
+		}
+		if got := f.curseLifeFor(tc.nd, SkillSpec{ID: idLongCurse, Level: 20}); got != cap {
+			t.Errorf("%s: a 58 s curse = %v, want the profile cap %v", tc.name, got, cap)
+		}
+		if got := f.curseLifeFor(tc.nd, SkillSpec{ID: 999, Level: 5}); got != cap {
+			t.Errorf("%s: skill not in the catalog = %v, want %v", tc.name, got, cap)
+		}
+	}
+	if ProfileFor(d2.Paladin, "").Necro != nil {
+		t.Error("the Paladin profile must carry no necro block")
+	}
+	// a lapsed curse is no longer counted as up
+	nd := ProfileFor(d2.Necromancer, "").Necro
+	sp := SkillSpec{ID: idDecrepify, Name: "Decrepify", Level: 1}
+	u := d2.Unit{ID: 7, X: 50, Y: 50, Monster: &d2.MonsterInfo{}}
+	f.necro.init()
+	f.necro.curseAt[curseKey{7, idDecrepify}] = curseRec{at: f.now().Add(-10 * time.Second), tries: 1, x: 50, y: 50}
+	if f.curseUp(nd, u, sp) {
+		t.Error("a 4 s curse cast 10 s ago still counted as up")
 	}
 }

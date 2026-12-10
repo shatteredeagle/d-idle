@@ -398,6 +398,9 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 	w.HasMerc = d2.FindMerc(s).Alive
 	r.fillRoute(&w, p.Class, p)
 	w.DenMinLevel = r.denFloor(s)
+	w.DenNoKitMinLevel = r.e.Tune.Campaign.DenNoKitMinLevel
+	w.KitMinPotions = r.e.Tune.Campaign.KitMinPotions
+	w.MercHireGold = [3]int{r.e.Tune.Campaign.HireGoldAct2, r.e.Tune.Campaign.HireGoldAct3, r.e.Tune.Campaign.HireGoldAct5}
 	w.NoTownPortal = r.noTP.Load()
 	if c, ok := r.d.Mover.(interface{ CanTeleport() bool }); ok {
 		w.CanTeleport = c.CanTeleport()
@@ -614,6 +617,7 @@ func (a taskActs) ToTown(ctx context.Context) error {
 		}
 		return task.Wrap(task.KindResource, err)
 	}
+	a.r.poll() // the executor confirms the step on the latest snapshot: it must see the town (V lockstep run 2026-12-03: "home ran but is still needed" three times in 0.3 s parked Andariel)
 	return nil
 }
 
@@ -745,9 +749,9 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 		}
 		r.bossStart[name] = r.e.Clock.Now()
 		r.setTargetArea(0) // the leveling target of an earlier slice must not look like a border crossing
-		r.bossRun.Store(true)
+		r.setBossRun(true)
 		err := td.Boss(ctx, name)
-		r.bossRun.Store(false)
+		r.setBossRun(false)
 		if err != nil {
 			if errors.Is(err, boss.ErrBossNotFound) && a.bossDead(name) {
 				// the general fight killed him while the boss run looked for him (V drill act2drill5: Duriel)
@@ -1109,7 +1113,11 @@ func (a taskActs) Chores(ctx context.Context) error {
 		plan.KitHealing = k.Healing + kitHealingBuffer
 	}
 	plan.KitMana = kitManaFor(s, k)
-	_, err := a.r.d.Town.Chores(ctx, plan)
+	if n := task.AntidotesFor(ctx); n > 0 && plan.Antidotes < n {
+		// a boss gate's chores (Andariel's antidotes) below the level antidotesWanted starts buying at: buy what the gate checks
+		plan.Antidotes = max(n, a.r.antidoteStock())
+	}
+	_, err := a.r.townChores(ctx, plan)
 	a.r.poll() // the executor confirms the step on the latest snapshot: it must see what was just bought
 	if err != nil {
 		return task.Wrap(task.KindResource, err)

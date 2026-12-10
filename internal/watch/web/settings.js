@@ -7,6 +7,7 @@
 (function (g) {
   'use strict';
   const SOUND_KEY = 'd2lod.alerts.sound'; // the key alerts-feed.js reads
+  const DIED_KEY = 'd2lod.notify.died', NEEDS_KEY = 'd2lod.notify.needs'; // the keys notify-tab.js reads
 
   function mk(doc, tag, cls, text) {
     const e = doc.createElement(tag);
@@ -67,7 +68,7 @@
     const origin = () => Promise.resolve(env.base()).then((b) => b || '');
     const post = (path, body) => origin().then((b) => env.fetch(b + path, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }))
       .then((r) => r.json().then((j) => ({ ok: !!j.ok, error: j.error || ('error ' + r.status) })))
-      .catch(() => ({ ok: false, error: 'The answer route is not reachable.' }));
+      .catch(() => ({ ok: false, error: 'd.idle did not answer. Reload the page and try again.' }));
     function paint(rs, failed) {
       list.replaceChildren();
       live = failed ? 0 : rs.live || 0;
@@ -134,12 +135,113 @@
       Promise.resolve(p).then(paintNote, paintNote);
     });
     paintNote();
-    alerts.append(at, mk(doc, 'p', 'd-set-hint', 'Kept on this device. They apply to the alert feed while this tab is open.'), soundLab, noteRow.row);
+    // the two notices of notify-tab.js: on unless stored '0' (the keys are shared with it)
+    const mkSwitch = (key, dataKey, label) => {
+      const c = mk(doc, 'input'); c.type = 'checkbox'; c.id = id + '-' + dataKey; c.dataset.key = dataKey;
+      c.checked = env.store.get(key) !== '0';
+      c.addEventListener('change', () => env.store.set(key, c.checked ? '1' : '0'));
+      const l = mk(doc, 'label', 'd-set-check'); l.setAttribute('for', c.id);
+      l.append(c, mk(doc, 'span', '', label));
+      return l;
+    };
+    const diedSw = mkSwitch(DIED_KEY, 'notify-died', 'Tell me when the hero dies');
+    const needsSw = mkSwitch(NEEDS_KEY, 'notify-needs', 'Tell me when something is waiting for me');
+    alerts.append(at, mk(doc, 'p', 'd-set-hint', 'Kept on this device. They apply while this tab is open. The desktop launcher has its own switches (didle notify).'), soundLab, diedSw, needsSw, noteRow.row);
 
-    const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts], confirmText: 'Close', opener: env.opener, parent: env.parent });
+    // ---- Updates (design docs/design/update-path-2026-12-08.md, D3): the version, a Check now button (a click is the consent),
+    // and the opt-in "check when d.idle starts" (off by default). Nothing is downloaded here: a found update shows in the banner.
+    const upd = mk(doc, 'section', 'd-set-sec'); upd.dataset.section = 'updates'; upd.setAttribute('aria-labelledby', id + '-ut');
+    const ut = mk(doc, 'h3', 'd-set-h', 'Updates'); ut.id = id + '-ut';
+    const ver = mk(doc, 'p', 'd-set-hint', '');
+    const chk = btn(doc, 'Check now', 'primary', 'update-check');
+    const chkRow = row(doc, chk, id + '-chkwhy');
+    const auto = mk(doc, 'input'); auto.type = 'checkbox'; auto.id = id + '-update-auto'; auto.dataset.key = 'update-auto';
+    const autoLab = mk(doc, 'label', 'd-set-check'); autoLab.setAttribute('for', auto.id);
+    autoLab.append(auto, mk(doc, 'span', '', 'Check for updates when d.idle starts'));
+    const autoWhy = mk(doc, 'p', 'd-set-hint', 'Off unless you turn it on. At most once a day it asks github.com whether a newer d.idle exists (your address and version are visible to GitHub). Nothing is downloaded without your click.');
+    upd.append(ut, ver, chkRow.row, autoLab, autoWhy);
+    upd.hidden = true; // shown only when the updater answers (a build without one has nothing to show)
+    const getJ = (path) => env.fetch(path, { cache: 'no-store', credentials: 'same-origin' }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+    function paintVer(st) {
+      const bits = ['d.idle ' + (st.running || 'unknown version')];
+      const lc = st.last_check && Date.parse(st.last_check) > 0 ? new Date(st.last_check) : null;
+      bits.push(lc ? 'Last check: ' + lc.toLocaleString() : 'Not checked since this start');
+      ver.textContent = bits.join('. ') + '.';
+      if (st.available && st.available.version) chkRow.line.textContent = 'Update ' + st.available.version + ' is available. The bar at the bottom of the page has the Download button.';
+      else if (st.last_error) chkRow.line.textContent = 'The last check failed: ' + st.last_error;
+      else if (lc) chkRow.line.textContent = 'You are up to date.';
+      chkRow.line.hidden = !chkRow.line.textContent;
+    }
+    let updBusy = false;
+    chk.addEventListener('click', () => {
+      if (updBusy) return;
+      updBusy = true; chk.disabled = true; chkRow.line.textContent = 'Checking...'; chkRow.line.hidden = false;
+      post('/api/update/check', {}).then((r) => getJ('/api/update/status').then((st) => { paintVer(st); if (!r.ok) { chkRow.line.textContent = r.error; toast('bad', r.error); } }, () => { chkRow.line.textContent = r.ok ? '' : r.error; }))
+        .then(() => { updBusy = false; chk.disabled = false; });
+    });
+    auto.addEventListener('change', () => {
+      const want = auto.checked;
+      auto.disabled = true;
+      post('/api/update/setting', { check_on_start: want }).then((r) => {
+        auto.disabled = false;
+        if (r.ok) toast('good', want ? 'Update check on start is on.' : 'Update check on start is off.');
+        else { auto.checked = !want; toast('bad', r.error); }
+      });
+    });
+    function loadUpd() {
+      return getJ('/api/update/status').then((st) => {
+        if (typeof st.state !== 'string') return;
+        paintVer(st);
+        upd.hidden = false;
+        return getJ('/api/update/settings').then((v) => { autoLab.hidden = autoWhy.hidden = !v.available; auto.checked = !!v.check_on_start; }, () => { autoLab.hidden = autoWhy.hidden = true; });
+      }, () => {}); // no updater on this server: the section stays hidden
+    }
+
+
+    // ---- Automation (ADR 0036 item 5): each earned automation is Locked (what to do, how far the account is) or Unlocked with a
+    // per-hero switch, default On. The section stays hidden when the server has none (a lab run). Strings: automation.json.
+    const aut = mk(doc, 'section', 'd-set-sec'); aut.dataset.section = 'automation'; aut.setAttribute('aria-labelledby', id + '-aut');
+    const aut_h = mk(doc, 'h3', 'd-set-h', 'Automation'); aut_h.id = id + '-aut';
+    const autHint = mk(doc, 'p', 'd-set-hint', '');
+    const autList = mk(doc, 'ul', 'd-set-list');
+    aut.append(aut_h, autHint, autList);
+    aut.hidden = true;
+    let S = null; // the string table
+    const fmt = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] !== undefined ? o[k] : m));
+    function paintAuto(v) {
+      autList.replaceChildren();
+      for (const a of v.automations || []) {
+        const li = mk(doc, 'li', 'd-set-auto'); li.dataset.key = 'automation-' + a.id; li.dataset.state = a.unlocked ? 'unlocked' : 'locked';
+        li.append(mk(doc, 'strong', '', a.title + ' (' + (a.unlocked ? S.unlocked : S.locked) + ')'), mk(doc, 'p', 'd-set-hint', a.text));
+        if (!a.unlocked) {
+          li.append(mk(doc, 'p', 'd-set-why', a.unlockText + '.'), mk(doc, 'p', 'd-set-hint', fmt(S.progress, { have: a.have, need: a.need })));
+        } else {
+          const c = mk(doc, 'input'); c.type = 'checkbox'; c.id = id + '-auto-' + a.id; c.dataset.key = 'automation-switch'; c.dataset.id = a.id; c.checked = !!a.on;
+          const l = mk(doc, 'label', 'd-set-check'); l.setAttribute('for', c.id);
+          l.append(c, mk(doc, 'span', '', fmt(S.switchLabel, { title: a.title })));
+          c.addEventListener('change', () => {
+            const want = c.checked;
+            c.disabled = true;
+            post('/api/automation/switch', { id: a.id, on: want }).then((r) => {
+              c.disabled = false;
+              if (r.ok) toast('good', fmt(want ? S.switchOn : S.switchOff, { title: a.title }));
+              else { c.checked = !want; toast('bad', S.switchFail); }
+            });
+          });
+          li.append(l, mk(doc, 'p', 'd-set-hint', a.scope === 'dev' ? S.scopeDev : a.scope === 'account' ? S.scopeAccount : S.scopeHero));
+        }
+        autList.append(li);
+      }
+    }
+    function loadAuto() {
+      return getJ('/watch/automation.json').then((tbl) => { if (!tbl || !tbl.heading) throw new Error('no strings'); S = tbl; aut_h.textContent = S.heading; autHint.textContent = S.hint; return getJ('/api/automation'); })
+        .then((v) => { if (!v || !(v.automations || []).length) return; paintAuto(v); aut.hidden = false; }, () => {}); // no gate on this server: the section stays hidden
+    }
+
+    const h = env.sheet.open(doc, { title: 'Settings', panel: true, nodes: [stack, rules, alerts, upd, aut], confirmText: 'Close', opener: env.opener, parent: env.parent });
     h.sheet.className += ' d-set';
-    const ready = load().then(() => {
-      const want = env.section === 'alerts' ? alerts : env.section === 'rules' ? rules : null;
+    const ready = Promise.all([load(), loadUpd(), loadAuto()]).then(() => {
+      const want = env.section === 'alerts' ? alerts : env.section === 'rules' ? rules : env.section === 'updates' ? upd : env.section === 'automation' ? aut : null;
       if (want && want.scrollIntoView) want.scrollIntoView({ block: 'start' });
     });
     return Object.assign(h, { ready, reload: load });

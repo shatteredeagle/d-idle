@@ -3,7 +3,7 @@ id: TASK-1101
 title: >-
   labtriage: classify the lab night 2026-11-28 results, fix scenario-side
   faults, ledger verdicts
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:18:00Z'
@@ -31,6 +31,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Not verified live (no game run by this card; evidence is the three lab jobs of the night on bot 2f2e092c3). 37 non-GREEN rows classified in docs/probes/lab-night-results-2026-11-28.md: 12 product bugs, 12 wrong scenario expectations, 11 harness or setup, 2 expected RED. Scenario fixes: combat drill log markers (sorted attributes), town.plan.sell-keeps-need and short-gold-handover assertions; d2scenario validate ok. Cards TASK-1102 to TASK-1108. No dark-ledger row has its criteria met. Nothing build-specific changed."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

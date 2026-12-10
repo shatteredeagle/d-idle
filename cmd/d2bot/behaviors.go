@@ -22,6 +22,7 @@ import (
 	"d2lod-bot/internal/leveler/townvendor"
 	"d2lod-bot/internal/loot"
 	"d2lod-bot/internal/nav"
+	"d2lod-bot/internal/playcap"
 	"d2lod-bot/internal/points"
 	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/repair"
@@ -42,6 +43,7 @@ type runnerRef struct {
 	qd   *questboard.Desk            // the quest board desk (questwire.go); nil until wireQuestBoard
 	pd   *points.Desk                // the points desk (pointswire.go); nil until wirePoints
 	hold atomic.Pointer[d2.Snapshot] // a fresh snapshot the desk reads while a vault Equip runs (deskSnap)
+	pc   *playcap.Cap                // the play-time cap (playcapwire.go); nil in a measured run
 	aw   *agencyWire                 // the shadow skill planner (agencywire.go); nil without game tables
 }
 
@@ -150,6 +152,7 @@ func buildBehaviors(ctx context.Context, e *env.Env, o options, gameDir string, 
 	bh.Task = newTaskDeps(ctx, o, tw, nv, e, charName)
 	ta := townAdapter{t: tw, e: e, mv: nv}
 	bg := newBossGame(e, db, cb, nv, lt, ta.ToTown)
+	bg.stage = &stageKit{cast: tw.OpenPortal, town: ta}
 	br := newBossRunner(bg)
 	bh.Task.Boss = bossKill(br, e.Log.Info)
 	bh.Task.Farm = farmLoop(bg, br, e.Log.Info)
@@ -242,10 +245,13 @@ var (
 func packYield(e *env.Env, cb *combat.Fighter) func(context.Context, []d2.Unit) error {
 	cat := combat.NewCatalog(e.Data)
 	var pin pinState // belt and braces next to combat's own pinned-evade guard (unpinned, boss.go)
+	bt := e.Tune.Bot
 	return bot.PackYield(bot.YieldDeps{
-		Timeout:  4 * time.Second, // short calls so unpinned can see a stuck character
-		Snapshot: e.Snapshot,
-		Friendly: func(s *d2.Snapshot, u d2.Unit) bool { return combat.IsFriendly(s, u, cat) },
+		Timeout:     time.Duration(bt.YieldRoundSec) * time.Second, // short calls so unpinned can see a stuck character
+		StaleRounds: bt.YieldStaleRounds,
+		MaxRounds:   bt.YieldMaxRounds,
+		Snapshot:    e.Snapshot,
+		Friendly:    func(s *d2.Snapshot, u d2.Unit) bool { return combat.IsFriendly(s, u, cat) },
 		Clear: func(ctx context.Context, radius int, timeout time.Duration) error {
 			return unpinned(e, &pin, func() error {
 				_, err := cb.Clear(ctx, combat.ClearOpts{Radius: radius, Timeout: timeout, Yield: true})

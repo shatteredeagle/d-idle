@@ -115,7 +115,7 @@ func (f *Fighter) upkeepDue(p *d2.Player, sp SkillSpec) bool {
 		f.upk.learned = map[int]bool{}
 	}
 	at, seen := f.buffAt[sp.ID]
-	limit, timed := f.buffLimit(sp)
+	limit, timed := f.buffLimitFor(p, sp)
 	if st := f.upkeepStateID(sp); st > 0 {
 		if p.States.Has(st) {
 			f.upk.learned[st] = true

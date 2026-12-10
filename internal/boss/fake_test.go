@@ -17,6 +17,7 @@ type fake struct {
 	antidotes int
 	poisoned  bool
 	hasTP     bool
+	mercAlive bool
 	level     int
 	diff      int
 	mons      []*fmon
@@ -38,6 +39,7 @@ type fake struct {
 	townErr   error
 	presetErr error
 	melee     bool
+	class     string
 }
 
 type fmon struct {
@@ -78,8 +80,8 @@ func (f *fake) View(ctx context.Context) (View, error) {
 	if err := ctx.Err(); err != nil {
 		return View{}, err
 	}
-	v := View{Area: f.area, Difficulty: f.diff, Level: f.level, Pos: f.pos, Life: f.life, Max: f.max, Poisoned: f.poisoned, Melee: f.melee,
-		Antidotes: f.antidotes, Potions: f.potions, HasTP: f.hasTP, Dead: f.life <= 0, Dangers: f.dangers}
+	v := View{Area: f.area, Difficulty: f.diff, Level: f.level, Pos: f.pos, Life: f.life, Max: f.max, Poisoned: f.poisoned, Melee: f.melee, Class: f.class,
+		Antidotes: f.antidotes, Potions: f.potions, HasTP: f.hasTP, MercAlive: f.mercAlive, Dead: f.life <= 0, Dangers: f.dangers}
 	for _, m := range f.mons {
 		if m.area != f.area {
 			continue

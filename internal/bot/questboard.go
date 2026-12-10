@@ -48,6 +48,7 @@ type boardRT struct {
 	// reportAt is the last campaign progress report (boardprogress.go); the loop thread only.
 	reportAt time.Time
 	reqs     chan boardHandInReq
+	jobs     chan boardJob // item reward spends the loop runs (questchoice.go)
 	// handWhy is what holds a queued hand-in tap, in words ("" when none is queued or the loop serves it); guarded by mu.
 	handWhy string
 
@@ -60,6 +61,9 @@ type boardRT struct {
 	class    string
 	ready    map[string]questboard.Word
 	explain  map[string]questboard.Readiness // the full answers behind ready, when the margin query ran
+	gateSeen map[string]string               // quest id -> the gate items found short at the last log line (act gate stall made visible)
+	gateErr  string                          // the last act gate error logged
+	assessN  int                             // recomputes of the readiness words, so the act gate pass knows a fresh set
 	bossArea map[string]int                  // chunk key: the area of the chunk's own boss, from the margin query
 	// parkedBoss is the cached answer of parkedBossAreas, read at parkedAt.
 	parkedBoss []int
@@ -71,6 +75,7 @@ type boardRT struct {
 	reached    map[string]bool      // an auto or item chunk read done once this process (its evidence can vanish: key used, Tristram left)
 	near       map[string]bool      // walked to the giver once this process
 	lastFail   map[string]time.Time // chunk key: last failure that was counted
+	doneSince  map[string]time.Time // chunk key: when "all steps done, quest not read as finished" was first seen
 	noted      map[string]string    // visible-reason log lines already written
 	unpark     map[string]bool      // task groups the executor must lift the block of (Retry, knob quests.boardSM): the loop goroutine applies it
 	applied    string               // the between-chunks mode the hero acts on (boardmode.go); "" before the first tick
@@ -93,8 +98,8 @@ func (r *Runner) NewQuestBoard(b *questboard.Board, st *questboard.Store) *quest
 }
 
 func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero string) *questboard.Exec {
-	rt := &boardRT{r: r, board: b, st: st, hero: hero, reqs: make(chan boardHandInReq, 1), handed: map[string]bool{}, reached: map[string]bool{}, near: map[string]bool{},
-		lastFail: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
+	rt := &boardRT{r: r, board: b, st: st, hero: hero, reqs: make(chan boardHandInReq, 1), jobs: make(chan boardJob, 4), handed: map[string]bool{}, reached: map[string]bool{}, near: map[string]bool{},
+		lastFail: map[string]time.Time{}, doneSince: map[string]time.Time{}, noted: map[string]string{}, unpark: map[string]bool{}}
 	rt.exec = questboard.NewExec(b, st, boardEnv{rt}, boardActions{rt}, questboard.Options{
 		Enabled:          r.questBoardOn(),
 		SM:               true, // the run machine (quests.boardSM graduated 2026-11-29)
@@ -104,6 +109,8 @@ func (r *Runner) newQuestBoard(b *questboard.Board, st *questboard.Store, hero s
 		Auto:             r.questAutoOptions(),
 		Resume:           r.questResumeOptions(),
 		RefusalParkAfter: r.questRefusalParkAfter(),
+		DropRequires:     r.questDropRequires(),
+		OnChoiceWaiting:  r.choiceWaiting,
 		Ledger: func() questboard.Ledger {
 			r.qbMu.Lock()
 			f := r.qbLedger
@@ -326,6 +333,14 @@ const assessEvery = 30 * time.Second
 // model, read only) each chunk is judged by questboard.Assess against its boss; without it, or where Assess has no data (the
 // word is Unknown), the transitional legacy word stands, as before S4 (a quest without a floor is safe).
 func (rt *boardRT) assess(s *d2.Snapshot) {
+	n := rt.assessN
+	rt.assessBase(s)
+	if rt.assessN != n {
+		rt.applyActGates(s) // on every recompute, so a cached word is never one that skipped the gate
+	}
+}
+
+func (rt *boardRT) assessBase(s *d2.Snapshot) {
 	diff := difficultyName(s.Player.Difficulty)
 	on := fmt.Sprintf("%d/%s/%d", s.Player.Level, diff, int(s.Player.Difficulty))
 	now := rt.r.e.Clock.Now()
@@ -339,6 +354,7 @@ func (rt *boardRT) assess(s *d2.Snapshot) {
 		return
 	}
 	rt.ready, rt.explain, rt.assessOn, rt.assessed = legacy, nil, on, now
+	rt.assessN++
 	hook := rt.r.d.QuestMargin
 	if hook == nil {
 		return
@@ -865,6 +881,21 @@ func (r *Runner) boardResumeTick(snap *d2.Snapshot) {
 	if ref, ok := rt.exec.ResumeTick(r.questResumeInput(snap)); ok {
 		r.boardNote("resume "+questboard.ChunkKey(ref.Quest, ref.Chunk), "quest board: "+questboard.ChunkKey(ref.Quest, ref.Chunk)+" resumed by the pause policy")
 	}
+	if ref, ok := rt.exec.ReleaseTick(r.autoInput(snap)); ok {
+		r.boardNote("release "+questboard.ChunkKey(ref.Quest, ref.Chunk), "quest board: "+questboard.ChunkKey(ref.Quest, ref.Chunk)+" parked too long: released, the board moves on")
+	}
+}
+
+// boardAutoTick is the opt-in auto-start (slice S8, questauto.go): it counts a safe offer down and starts it, or hands in
+// what it started. It runs from the campaign tick and from the level goals' start gate (boardPreemptsWhy), so a hero that only
+// levels (reach:N) still starts the act boss quest once the act gate holds (andyfix: AutoTick had one caller, the campaign
+// tick, and a Paladin at clvl 20 with the gate met never started Andariel).
+func (r *Runner) boardAutoTick(rt *boardRT, snap *d2.Snapshot) {
+	if act, err := rt.exec.AutoTick(r.autoInput(snap)); err != nil {
+		r.boardNote("auto", "quest board: auto-start: "+err.Error())
+	} else if act.Kind == questboard.AutoStarted {
+		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
+	}
 }
 
 // boardStep is one loop tick of a campaign goal with the board on.
@@ -878,15 +909,10 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	rt.exec.SetEnabled(true)
 	rt.exec.SetAutoOptions(r.questAutoOptions())
 	r.parkedBoard.Store(false)
-	if r.boardServeHandIn(ctx, snap, c) {
+	if r.boardServeHandIn(ctx, snap, c) || r.boardServeJob(ctx, snap, c) {
 		return true
 	}
-	// Opt-in auto-start (slice S8, questauto.go): counts a safe offer down and starts it, or hands in what it started.
-	if act, err := rt.exec.AutoTick(questboard.AutoInput{Paused: r.PlayerPauseView().State != PauseRunning, Calm: r.safeToPause(snap)}); err != nil {
-		r.boardNote("auto", "quest board: auto-start: "+err.Error())
-	} else if act.Kind == questboard.AutoStarted {
-		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
-	}
+	r.boardAutoTick(rt, snap)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {
@@ -940,6 +966,23 @@ func (r *Runner) boardTrain(ctx context.Context, snap *d2.Snapshot, c control) b
 }
 
 // boardRun runs one slice of the accepted chunk and reports it.
+// boardDoneSettle is how long "all steps done, quest not finished" may last before it counts as a failure (U: judgment,
+// several save writes; the lockstep clock advances it through the idle sleeps below).
+const boardDoneSettle = 90 * time.Second
+
+// doneSettled records the first sighting of the done-but-unfinished state of chunk k and reports whether it has outlasted
+// boardDoneSettle at now.
+func (rt *boardRT) doneSettled(k string, now time.Time) bool {
+	rt.mu.Lock()
+	defer rt.mu.Unlock()
+	first, seen := rt.doneSince[k]
+	if !seen {
+		rt.doneSince[k] = now
+		return false
+	}
+	return now.Sub(first) >= boardDoneSettle
+}
+
 func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d questboard.Decision) bool {
 	rt := r.qbRT()
 	q, err := rt.board.Quest(d.Quest)
@@ -967,8 +1010,9 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 	r.setQuestCrowd(word != questboard.ReadyTooHard)
 	res, ok := r.boardSlice(ctx, snap, c, boardPlan{q: q, c: ch}, "Quest: "+q.Title)
 	out := questboard.StepResult{Outcome: questboard.StepRan}
-	idle := false // nothing ran this tick: the loop must still spend time (below)
-	held := false // a hold: the hero trains instead (below)
+	idle := false    // nothing ran this tick: the loop must still spend time (below)
+	held := false    // a hold: the hero trains instead (below)
+	restock := false // the hold is a potion shortage: a town trip fixes it
 	switch {
 	case r.deadNow() || res.Outcome == task.OutDeath:
 		out = questboard.StepResult{Outcome: questboard.StepDied, Why: nonEmptyStr(whyOf(res), "died on the way")}
@@ -983,6 +1027,13 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: res.Code, Why: nonEmptyStr(whyOf(res), "the step was refused")}
 		held = true
 		r.boardNote("hold "+questboard.ChunkKey(d.Quest, d.Chunk)+" "+res.Code, "quest board: hold "+res.Code+": "+out.Why)
+	case (res.Outcome == task.OutRetry || res.Outcome == task.OutBlocked) && res.Code == "" && boardTransient(res):
+		// The guard of a walk hop refused for a kit, gold, level or ban reason: a hold, not one of the three tries.
+		code, words, _ := transientRefusal(whyOf(res))
+		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: code, Why: words}
+		held = true
+		restock = code == "needs_potions"
+		r.boardNote("hold "+questboard.ChunkKey(d.Quest, d.Chunk)+" "+code, "quest board: hold "+code+": "+words)
 	case res.Outcome == task.OutRetry && res.Kind == task.KindExploring:
 		// still walking toward an object that is not built yet: progress, so the failure counter stays at zero
 		r.boardNote("explore "+questboard.ChunkKey(d.Quest, d.Chunk), "quest board: "+whyOf(res))
@@ -995,7 +1046,13 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		idle = res.Kind == task.KindDanger
 	case res.Outcome == task.OutRan && res.StepID == "":
 		// Nothing left to run, yet the quest does not read as finished: never spin on it silently.
-		out = questboard.StepResult{Outcome: questboard.StepFailed, Why: "all steps done but the quest does not read as finished (waiting for the save or memory)"}
+		// The quest word lags the kill by the save write (V andyfix lockstep run 2026-12-03: Andariel died, the board read the
+		// quest finished one second later, but three passes inside 0.3 s wall had already parked the chunk). Only a state that
+		// outlasts boardDoneSettle counts as a failure.
+		out = questboard.StepResult{Outcome: questboard.StepWaiting}
+		if rt.doneSettled(questboard.ChunkKey(d.Quest, d.Chunk), r.e.Clock.Now()) {
+			out = questboard.StepResult{Outcome: questboard.StepFailed, Why: "all steps done but the quest does not read as finished (waiting for the save or memory)"}
+		}
 		idle = true
 	case !ok:
 		out.Outcome = questboard.StepWaiting
@@ -1005,6 +1062,11 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		// the hold for the trip; nothing is counted, and the next slice clears it when the guard lets the step through.
 		out = questboard.StepResult{Outcome: questboard.StepHeld, Code: res.Via, Why: nonEmptyStr(res.ViaWhy, "a town trip fixes it")}
 		r.boardNote("hold "+questboard.ChunkKey(d.Quest, d.Chunk)+" "+res.Via, "quest board: hold "+res.Via+": "+out.Why)
+	}
+	if !(res.Outcome == task.OutRan && res.StepID == "") {
+		rt.mu.Lock()
+		delete(rt.doneSince, questboard.ChunkKey(d.Quest, d.Chunk))
+		rt.mu.Unlock()
 	}
 	failed := out.Outcome == questboard.StepFailed
 	if out.Outcome == questboard.StepFailed {
@@ -1020,13 +1082,11 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		r.boardNote("fail "+k, fmt.Sprintf("quest board: %s: %s", k, out.Why))
 	}
 	rt.exec.Report(d, out)
-	if d := failSpend(failed, idle); d > 0 {
-		// A refused step that ran nothing (a path or exit error, Proving Ground necro.act1-stage1 2026-11-23: the hero stood in
-		// the Barracks and the tick loop spun 49 minutes wall with the lockstep clock stopped) spends no game time, so the
-		// failure gap never elapses and the three counted failures that park the chunk never come. Spend a third of the gap.
-		r.e.Clock.Sleep(d)
-	}
+	r.boardFailSpend(ctx, failed, idle)
 	if held {
+		if restock && r.boardRestock(ctx, snap, c, out.Why) {
+			return true
+		}
 		return r.boardTrain(ctx, snap, c)
 	}
 	if idle {
@@ -1041,6 +1101,19 @@ func (r *Runner) boardRun(ctx context.Context, snap *d2.Snapshot, c control, d q
 		return r.rest(ctx, snap, c)
 	}
 	return ok
+}
+
+// boardFailSpend spends the game time of a failed board step. A refused step that ran nothing (a path or exit error,
+// Proving Ground necro.act1-stage1 2026-11-23: the hero stood in the Barracks and the tick loop spun 49 minutes wall with
+// the lockstep clock stopped) spends no game time, so the failure gap never elapses and the three counted failures that
+// park the chunk never come: spend a third of the gap. It is a loop pause, watched in the field (fieldpause.go): no
+// action runs, so no guard reads life. V earned Paladin seed 2603, 2026-12-07 (job 76af5b): the Tools of the Trade step
+// failed at once every tick in Catacombs Level 3 (nav: no exit), each blind 5 s sleep stepped the lockstep game with 7
+// hostiles near; life fell to 43 % (drink line 50 %) with 5 healing potions in the belt and none drunk for 70 s.
+func (r *Runner) boardFailSpend(ctx context.Context, failed, idle bool) {
+	if d := failSpend(failed, idle); d > 0 {
+		r.pause(ctx, d)
+	}
 }
 
 // failSpend is the game time one board tick spends after a failed step that did not already wait (idle ticks spend theirs below).
@@ -1098,6 +1171,16 @@ func (r *Runner) boardSlice(ctx context.Context, snap *d2.Snapshot, c control, p
 		if l.task.err != nil {
 			return l.task.err
 		}
+		if bp, ok := pl.(boardPlan); ok {
+			key := questboard.ChunkKey(bp.q.ID, bp.c.ID)
+			if typed, ok := r.stallAnswer(ctx, res, key, snap); ok {
+				res = typed // counted by the board; the closure still returns nil so the stuck ladder of do() stays off
+				return nil
+			}
+			if res.Outcome == task.OutRan {
+				r.navStall.forget(key)
+			}
+		}
 		if res.Outcome == task.OutInterrupted {
 			var si safetyInterrupt
 			if cause := context.Cause(ctx); errors.As(cause, &si) {
@@ -1126,6 +1209,15 @@ func (r *Runner) boardAwait(ctx context.Context, snap *d2.Snapshot, c control, d
 	rt.mu.Lock()
 	seen := rt.near[k]
 	rt.mu.Unlock()
+	if !seen && snap.Player.InTown() && r.rewardOfQuestHeld(snap, d.Quest) {
+		// The walk to the giver is the bot's own claim of the reward the player claims with his own tap (the failed
+		// action stalled the tap, V: Proving Ground resume 2026-12-03). Stand and wait.
+		rt.mu.Lock()
+		rt.near[k] = true
+		rt.mu.Unlock()
+		r.boardNote("await "+k, "quest board: "+k+" waits for your hand-in tap (its reward is yours; the hero does not walk to the giver)")
+		return r.rest(ctx, snap, c)
+	}
 	if !seen && snap.Player.InTown() {
 		if ch, err := rt.board.Chunk(d.Quest, d.Chunk); err == nil && ch.Giver != nil && r.d.Task != nil && r.d.Task.Dialog != nil {
 			rt.mu.Lock()
@@ -1180,6 +1272,10 @@ func (r *Runner) boardHandIn(ctx context.Context, snap *d2.Snapshot, c control, 
 	if !snap.Player.InTown() {
 		return errors.New("not in town")
 	}
+	// The player's tap IS the claim the hold keeps for him (the hold only stops the bot's own claim steps): lift it for
+	// this dialogue so the step executor does not refuse the talk.
+	r.playerHandIn.Store(true)
+	defer func() { r.playerHandIn.Store(false) }()
 	var derr error
 	okDo := r.do(ctx, c, StateResupplying, "Quest: handing in "+req.q.Title, 3*time.Minute, "quest hand-in", func(ctx context.Context) error {
 		derr = n.Step.Do(ctx, taskActs{r, c})
@@ -1330,6 +1426,7 @@ func (r *Runner) boardPreemptsWhy(snap *d2.Snapshot, c control) (bool, string) {
 	rt.mu.Lock()
 	rt.holdFight = false
 	rt.mu.Unlock()
+	r.boardAutoTick(rt, snap)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {
@@ -1405,4 +1502,32 @@ func botReleaseID() string {
 		return v
 	}
 	return buildinfo.Current()
+}
+
+// boardTransient is true when the failed step's error is a refusal the board should hold on.
+func boardTransient(res task.Result) bool {
+	if res.Err == nil {
+		return false
+	}
+	_, _, ok := transientRefusal(res.Err.Error())
+	return ok
+}
+
+// boardRestock sends the hero to town for the potions a held guard asks for. The plan carries the route kit
+// (withRouteKit), so the shop buys to the guard's floor whatever combat.townPotionMin says (that knob only starts a trip when hurt).
+// It honours the quarter cooldown of an emergency trip, so a shop that cannot sell does not repeat every tick; false: no trip started.
+func (r *Runner) boardRestock(ctx context.Context, snap *d2.Snapshot, c control, why string) bool {
+	l := &r.loop
+	if l.trip != nil || snap.Player == nil {
+		return false
+	}
+	now := r.e.Clock.Now()
+	if now.Sub(r.getLastTrip()) < sec(r.cfg.ResupplyCooldownSec)/4 {
+		return false
+	}
+	plan := r.withRouteKit(ChorePlan{Reason: "quest guard: " + why, Heal: true, Potions: true, GoldFloor: r.e.Tune.Bot.GoldFloor})
+	l.trip = &trip{plan: plan, returnTo: fieldArea(snap.Player), emergency: true}
+	r.setLastTrip(now)
+	r.e.Log.Info("town trip", "reason", plan.Reason, "emergency", true)
+	return r.advanceTrip(ctx, snap, c)
 }

@@ -1,0 +1,18 @@
+{
+ "necroctl": {
+  "key": "necroctl",
+  "boss": "Andariel",
+  "difficulty": "normal",
+  "decided": "2026-12-06 (coordinator brief, card necroctl)",
+  "registered": "2026-12-06, before any run of this block",
+  "state": "fresh (6600-6631 appear in no heldout file or other worktree)",
+  "claim": "Control for the shared changes of agent/necrosolid (#2315): boss_killed accepts the observer's killtime line, approachPointClear turns the approach point around a cave mouth. Does the Paladin or Sorceress cell at clvl 18 / T18 regress?",
+  "judge": "runner result file per run (boss_killed, no_writes, worn_start_ok); each run's bot log is also re-judged by hand with and without the killtime line (old judge, new judge)",
+  "attempts": "one run per seed per arm; BLOCKED or lab-refused runs are rerun unchanged",
+  "arms": "base = origin/main d3982f275 (before #2315); tip = base plus the code of agent/necrosolid (68f5e3bef). Same seeds in both arms, same host per class. Setup is clvl 18, declared T18 kit (-gear auto), merc on, retreat on, belt hp1,hp1,mp1,mp1, from town, budget 45: CHEATED/IMPOSSIBLE setup, mechanics and direction only.",
+  "cells": {
+   "paladin": [6600, 6601, 6602, 6603, 6604, 6605, 6606, 6607, 6608, 6609, 6610, 6611],
+   "sorceress": [6620, 6621, 6622, 6623, 6624, 6625, 6626, 6627, 6628, 6629, 6630, 6631]
+  }
+ }
+}

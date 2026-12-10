@@ -42,8 +42,8 @@ func (a Assert) validateLogLine() error {
 func CollectLog(as []Assert, log []byte, virtualMin float64) (lines []LogLine, ok bool) {
 	var res []*regexp.Regexp
 	for _, a := range as {
-		if a.Kind == ALogLine {
-			if re, err := regexp.Compile(a.Pattern); err == nil {
+		if a.Kind == ALogLine || a.Kind == ABossKilled {
+			if re, err := regexp.Compile(a.logPattern()); err == nil {
 				res = append(res, re)
 			}
 		}
@@ -142,4 +142,26 @@ func evalLogLine(a Assert, st State) AssertResult {
 		got += ", first: " + first
 	}
 	return AssertResult{OK: n >= lo && (a.Max == nil || n <= *a.Max), Want: want, Got: got}
+}
+
+// logPattern is the regexp a log assertion matches: the pattern itself, or for boss_killed the kill line of that monster.
+// V: the combat module logs `combat kill` with monster=<name> (internal/combat/fight.go); the boss flag is not used because
+// whether d2d marks Andariel as a boss is U. The observer's `killtime` line (internal/bot/observe.go) counts too: it
+// follows the monster table, so it also sees a boss that dies to the minions after the hero's fight loop has ended
+// (V necrosolid seed 6500: boss run killed:true, quest done, loot picked, no `combat kill` line).
+func (a Assert) logPattern() string {
+	if a.Kind == ABossKilled {
+		return `(?i)^(?:combat kill|killtime) .*\bmonster=` + regexp.QuoteMeta(a.Code) + `\b`
+	}
+	return a.Pattern
+}
+
+func evalBossKilled(a Assert, st State) AssertResult {
+	la := Assert{Kind: ALogLine, Pattern: a.logPattern(), FromMin: a.FromMin, ToMin: a.ToMin, Min: 1}
+	r := evalLogLine(la, st)
+	r.Want = "boss killed: " + a.Code
+	if a.FromMin > 0 || a.ToMin > 0 {
+		r.Want += fmt.Sprintf(" in virtual min %g..%g", a.FromMin, a.ToMin)
+	}
+	return r
 }

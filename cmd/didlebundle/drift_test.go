@@ -1,7 +1,7 @@
 package main
 
 import (
-	"os"
+	"path/filepath"
 	"regexp"
 	"sort"
 	"strings"
@@ -49,10 +49,7 @@ var entryOnlyBot = map[string]string{
 
 func readEntrypoint(t *testing.T) string {
 	t.Helper()
-	b, err := os.ReadFile(entrypointPath)
-	if err != nil {
-		t.Fatal(err)
-	}
+	b := readRepoFile(t, entrypointPath)
 	var keep []string
 	for _, l := range strings.Split(string(b), "\n") {
 		if s := strings.TrimSpace(l); s != "" && !strings.HasPrefix(s, "#") {
@@ -168,7 +165,7 @@ func TestEntrypointDriftEnv(t *testing.T) {
 				t.Errorf("DRIFT: the entrypoint exports %s, the launcher plan does not (add it to the plan or to entryOnlyEnv with a reason)", k)
 			}
 		case v != "" && pv != v:
-			if _, known := differentValue[k]; !known && !strings.Contains(pv, "/") {
+			if _, known := differentValue[k]; !known && !strings.Contains(filepath.ToSlash(pv), "/") {
 				t.Errorf("DRIFT: %s is %q in the entrypoint and %q in the plan", k, v, pv)
 			}
 		}
@@ -231,15 +228,17 @@ func TestEntrypointDriftFlags(t *testing.T) {
 		}
 	}
 
-	// The engine flags differ from the sandbox by decision (2026-12-01): the bundle ships the verbs and never
-	// --vault-pay (the sandbox profile keeps it) or --lab-verbs.
-	if D2DArgs != "--item-verbs --vault-verbs" {
-		t.Errorf("bundle d2d args %q, want the item and vault verbs", D2DArgs)
+	// The bundle ships the item and vault verbs and --vault-pay (user decision 2026-12-08), never the lab flags.
+	if D2DArgs != "--item-verbs --vault-verbs --vault-pay --read-combat" {
+		t.Errorf("bundle d2d args %q, want the item verbs, vault verbs and vault pay", D2DArgs)
 	}
-	for _, f := range []string{"--vault-pay", "--lab-verbs"} {
+	for _, f := range []string{"--lab-verbs", "--no-save", "--respec-verb"} {
 		if strings.Contains(strings.Join(live.Bot.Args, " "), f) {
 			t.Errorf("the bundle passes %s", f)
 		}
+	}
+	if strings.Contains(strings.Join(live.Bot.Args, " "), "--lockstep") {
+		t.Errorf("the realtime bundle passes --lockstep")
 	}
 
 	// the tap: the entrypoint line plus the tester's -jpeg
@@ -247,6 +246,9 @@ func TestEntrypointDriftFlags(t *testing.T) {
 	delete(tap, "-fps") // examples inside the D2DVIEW_FLAGS note, not flags the entrypoint passes
 	delete(tap, "-feed")
 	ptap := planFlags(live.Tap.Args)
+	// The app turns the video knobs on (card viewerfps2); the container sets them through D2DVIEW_FLAGS instead.
+	delete(ptap, "-fps")
+	delete(ptap, "-feed")
 	for f := range tap {
 		if _, ok := ptap[f]; !ok {
 			t.Errorf("DRIFT: the entrypoint passes d2dview %s, the launcher does not", f)

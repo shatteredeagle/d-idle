@@ -1,0 +1,38 @@
+{
+ "sliceab2": {
+  "decided": "2026-12-07 (owner follow-up of the slice A/B: larger Paladin comparison, same arms)",
+  "registered_before_any_run": true,
+  "state": "fresh (9730-9753 appear nowhere in data/seeds before this file; 10200-10223 were first picked and fail the prep save, hero names allow 4-digit seeds only, never run)",
+  "claim": "Andariel kills of 24 more seeds for a clvl 18 Paladin with the fixed T18 kit, from town, on the tree before #2376 (wall-clock boss slices, arm A aea09fcd3) and on the #2376 merge commit (game-time boss slices, arm B dc731ef37), same host, same seeds, runner-judged, writes after start 0",
+  "attempts": "one run per seed and arm; a VOID run is rerun unchanged on the same seed; no A/A (noise known from sliceab)",
+  "rule": "direction only: pooled with sliceab 9900-9911 (36 seeds per arm), Wilson 95 percent intervals, no release claim",
+  "seeds": {
+   "Paladin": [
+    9730,
+    9731,
+    9732,
+    9733,
+    9734,
+    9735,
+    9736,
+    9737,
+    9738,
+    9739,
+    9740,
+    9741,
+    9742,
+    9743,
+    9744,
+    9745,
+    9746,
+    9747,
+    9748,
+    9749,
+    9750,
+    9751,
+    9752,
+    9753
+   ]
+  }
+ }
+}

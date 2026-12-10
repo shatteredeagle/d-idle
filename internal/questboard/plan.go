@@ -32,6 +32,21 @@ type SkipRecord struct {
 	At    time.Time `json:"at"`
 }
 
+// Try is one attempt the board started by itself at a quest it may start unprompted (autoStart ready), with the state of the
+// hero at the start. The retry rule compares the next attempt with the last one: never the same state twice.
+type Try struct {
+	Quest string    `json:"quest"`
+	Chunk string    `json:"chunk"`
+	Diff  string    `json:"difficulty"`
+	At    time.Time `json:"at"`
+	Level int       `json:"level"`
+	Torso bool      `json:"torso,omitempty"`
+	Merc  bool      `json:"merc,omitempty"`
+}
+
+// triesMax bounds the ledger: far more than any cap lets one chunk use.
+const triesMax = 60
+
 // AutoRecord is the opt-in to auto-start, per quest and difficulty (default off).
 type AutoRecord struct {
 	Quest string    `json:"quest"`
@@ -58,6 +73,8 @@ const (
 	EvAutoHandIn       = "autoHandIn"
 	EvAutoHandInFailed = "autoHandInFailed"
 	EvAutoResume       = "autoResume" // the pause policy lifted a park (resume.go)
+	EvAutoRetry        = "autoRetry"  // the retry rule lifted a boss park after a changed state (auto.go)
+	EvBossFailed       = "bossFailed" // the retry cap is spent: the boss quest stays parked for the player
 )
 
 // autoLogMax bounds the log: enough for the per-day cap and one away stretch.
@@ -65,13 +82,15 @@ const autoLogMax = 100
 
 // Plan is the whole per-hero store: only the player's decisions, never derived progress.
 type Plan struct {
-	Accepted []Record     `json:"accepted,omitempty"`
-	Skipped  []SkipRecord `json:"skipped,omitempty"`
-	Auto     []AutoRecord `json:"autoStart,omitempty"`
-	Seen     []string     `json:"seen,omitempty"` // payoff toasts already shown
-	Mode     string       `json:"mode,omitempty"` // the between-chunks mode the player picked (S4 stores it, S6 acts on it)
-	AutoLog  []AutoEvent  `json:"autoLog,omitempty"`
-	AwaySeen time.Time    `json:"awaySeen,omitempty"` // the player dismissed the "while you were away" card at this time
+	Accepted []Record      `json:"accepted,omitempty"`
+	Skipped  []SkipRecord  `json:"skipped,omitempty"`
+	Auto     []AutoRecord  `json:"autoStart,omitempty"`
+	Seen     []string      `json:"seen,omitempty"` // payoff toasts already shown
+	Mode     string        `json:"mode,omitempty"` // the between-chunks mode the player picked (S4 stores it, S6 acts on it)
+	AutoLog  []AutoEvent   `json:"autoLog,omitempty"`
+	Tries    []Try         `json:"tries,omitempty"`    // the attempt ledger of autoStart ready quests (additive in plan file v1)
+	Released []ParkRelease `json:"released,omitempty"` // parked chunks the board let go of, and player stops (release.go; additive in v1)
+	AwaySeen time.Time     `json:"awaySeen,omitempty"` // the player dismissed the "while you were away" card at this time
 	// Based lists the difficulties whose done quests were recorded when the board first saw the hero; Baseline holds
 	// those award keys. A key in Baseline never pays (user decision 2026-11-16: no backfill for old saves).
 	Based    []string `json:"based,omitempty"`
@@ -81,6 +100,10 @@ type Plan struct {
 	// live and finished runs for one release (store_sm.go).
 	Runs    []Run   `json:"runs,omitempty"`
 	Latches []Latch `json:"latches,omitempty"`
+	// Choices holds, per chunk whose hand-in is an item choice, whether the one first-appearance notification went out and
+	// whether the player deferred it (Skip, "Decide later"). Additive inside file version 1; the game's own reward state
+	// stays the truth about the reward, nothing here counts uses (choice.go).
+	Choices []ChoiceRec `json:"choices,omitempty"`
 	// Legacy is LegacySchema once the retired Journey's decisions were imported (ImportLegacy).
 	Legacy string `json:"legacy,omitempty"`
 }
@@ -420,6 +443,28 @@ func (p *Plan) addEvent(e AutoEvent) {
 	}
 }
 
+// AddTry appends one attempt to the ledger.
+func (s *Store) AddTry(t Try) error {
+	return s.update(func(p *Plan) error {
+		p.Tries = append(p.Tries, t)
+		if n := len(p.Tries) - triesMax; n > 0 {
+			p.Tries = append([]Try(nil), p.Tries[n:]...)
+		}
+		return nil
+	})
+}
+
+// triesOf lists the attempts of one chunk in one difficulty, oldest first.
+func (p Plan) triesOf(diff, quest, chunk string) []Try {
+	var out []Try
+	for _, t := range p.Tries {
+		if t.Quest == quest && t.Chunk == chunk && t.Diff == diff {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
 // AddAutoEvent appends one controller event to the log.
 func (s *Store) AddAutoEvent(e AutoEvent) error {
 	return s.update(func(p *Plan) error { p.addEvent(e); return nil })
@@ -541,4 +586,39 @@ func (s *Store) legacyQuest(name string) string {
 		}
 	}
 	return ""
+}
+
+// ChoiceRec is the stored side of one item choice: the notification that went out once and the player's Skip.
+type ChoiceRec struct {
+	Quest    string    `json:"quest"`
+	Chunk    string    `json:"chunk"`
+	Diff     string    `json:"difficulty"`
+	Notified time.Time `json:"notified,omitempty"`
+	Deferred bool      `json:"deferred,omitempty"`
+}
+
+func (p Plan) choice(diff, quest, chunk string) (ChoiceRec, bool) {
+	for _, c := range p.Choices {
+		if c.Quest == quest && c.Chunk == chunk && c.Diff == diff {
+			return c, true
+		}
+	}
+	return ChoiceRec{}, false
+}
+
+// updateChoice edits (creating when absent) the record of one chunk in one save.
+func (s *Store) updateChoice(diff, quest, chunk string, f func(*ChoiceRec)) error {
+	return s.update(func(p *Plan) error {
+		for i := range p.Choices {
+			c := &p.Choices[i]
+			if c.Quest == quest && c.Chunk == chunk && c.Diff == diff {
+				f(c)
+				return nil
+			}
+		}
+		c := ChoiceRec{Quest: quest, Chunk: chunk, Diff: diff}
+		f(&c)
+		p.Choices = append(p.Choices, c)
+		return nil
+	})
 }

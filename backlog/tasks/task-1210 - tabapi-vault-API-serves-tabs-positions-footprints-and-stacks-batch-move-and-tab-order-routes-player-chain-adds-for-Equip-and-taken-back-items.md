@@ -3,7 +3,7 @@ id: TASK-1210
 title: >-
   tabapi: vault API serves tabs, positions, footprints and stacks; batch move
   and tab order routes; player-chain adds for Equip and taken-back items
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-29T05:34:00Z'
@@ -36,6 +36,7 @@ contracts: []
 result: "GET /api/vault gains a tabs block (version, tabs in claim order with grid, used cells, places with ids so stacks show, shelf count) and per-row at, w, h, plus ?tab=<id>|shelf, all only when the store reads loot.vaultTabs 1 (knob off: byte-identical to a golden written before the change, also for a log written with tabs on). POST /api/vault/move (batch of up to 40, all or none through Store.Move, ver required, first fit when x and y are absent, currency slot) and POST /api/vault/tabs (order, rename), typed codes stale, overlap, outside, unknown_tab, tab_full, slot, shelf, footprint, tabs_off. New internal/vaulttabs: the player chain (PlanPlayer, then the shelf) used by vaultkeep for the Equip displaced piece, items sent back and Stow; vaultRoom is unlimited with tabs on (the shelf is the net). NOT verified live (offline tests, two heroes, armor and gem kinds). Wiring still needed in cmd/d2bot (card 7 owns it): VaultDesk.Footprint and Keeper.Footprint = vault.DataFootprint(db), VaultDesk.Placer and Keeper.Placer = vaultplace.New(data/vault/tabs.json); without it sizes come from positions, first fit is refused and player items go to the shelf. Graduation with loot.vaultTabs (2 h sandbox window, then default 1). Not build-specific."
 knob:
   - "loot.vaultTabs"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

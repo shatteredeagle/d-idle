@@ -209,3 +209,76 @@ func TestPortalActionIsInFlightAndDrinksFirst(t *testing.T) {
 		}
 	}
 }
+
+// A staged boss fight (SetStaged): the safety ladder offers no town portal of its own, for the Amazon harness and a
+// Sorceress; the line returns when the fight is over.
+func TestStagedFightHasNoSafetyPortal(t *testing.T) {
+	for _, class := range []d2.Class{d2.Amazon, d2.Sorceress} {
+		h := newHarness(t)
+		h.s.class = class
+		h.f.e.Tune.Combat.CrowdAdjacent = 3
+		h.s.stock(itHP1, 0, 3)
+		for i := 0; i < 9; i++ {
+			h.s.addMon(uint32(10+i), clsFallen, 105+float64(i%3), 98+float64(i%5), 30, 5, 5)
+		}
+		snap, _ := h.s.snapshot()
+		snap.Player.Life = 60
+		if a := h.f.Safety(snap); a != TownPortal {
+			t.Fatalf("class %v: unstaged %v", class, a)
+		}
+		h.f.SetStaged(true)
+		if a := h.f.Safety(snap); a == TownPortal || a == CrowdAbandon {
+			t.Fatalf("class %v: staged still %v", class, a)
+		}
+		h.f.SetStaged(false)
+		if a := h.f.Safety(snap); a != TownPortal {
+			t.Fatalf("class %v: after %v", class, a)
+		}
+	}
+}
+
+// A boss fight with the staging portal open drinks a ready potion before it leaves the game (card bossbehaviour); without
+// the staging portal the old rule stands (a healing potion does not save a character that low: leave).
+func TestStagedDrinksBeforeChicken(t *testing.T) {
+	for _, hell := range []bool{false, true} {
+		for _, staged := range []bool{false, true} {
+			in := crowdIn(8, 1, 1, func(i *SafetyInput) {
+				i.InFight, i.Staged, i.HasPortal = true, staged, false
+				i.Tune.ChickenPct, i.Tune.ChickenHellPct = 10, 10
+				if hell {
+					i.Diff = d2.Hell
+				}
+			})
+			want := Chicken
+			if staged {
+				want = DrinkLife
+			}
+			if got := Decide(in); got != want {
+				t.Errorf("hell %v staged %v: %v, want %v", hell, staged, got, want)
+			}
+			in.HealReady = false
+			if got := Decide(in); got != Chicken {
+				t.Errorf("hell %v staged %v, no potion ready: %v, want chicken", hell, staged, got)
+			}
+		}
+	}
+}
+
+// In a staged boss fight a crowd does not step away or leave by portal (the row's retreat line is the escape): it drinks under
+// the crowd drink line and otherwise leaves the decision to the normal rules. Without the stage the old crowd rules stand.
+func TestStagedCrowdDrinksInsteadOfRetreating(t *testing.T) {
+	for _, staged := range []bool{false, true} {
+		low := crowdIn(30, 12, 1, func(i *SafetyInput) { i.Staged, i.HasPortal, i.CanRetreat = staged, false, true })
+		if got := Decide(low); got != DrinkLife {
+			t.Errorf("staged %v crowd at 30 percent: %v, want a drink", staged, got)
+		}
+		walking := crowdIn(100, 16, 0, func(i *SafetyInput) { i.Staged, i.HasPortal, i.CanRetreat, i.Walking = staged, false, true, true })
+		want := CrowdRetreat
+		if staged {
+			want = SafetyNone
+		}
+		if got := Decide(walking); got != want {
+			t.Errorf("staged %v walking crowd of 16: %v, want %v", staged, got, want)
+		}
+	}
+}

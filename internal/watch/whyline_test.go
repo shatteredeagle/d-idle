@@ -244,3 +244,15 @@ func TestChronicleCarriesReasons(t *testing.T) {
 		t.Errorf("history: %+v", h)
 	}
 }
+
+func TestRewardPaidLine(t *testing.T) {
+	got := RewardPaidLine("Akara", "den_of_evil")
+	if !strings.Contains(got, "Akara paid your reward") || !strings.Contains(got, "Den of Evil") && !strings.Contains(got, "Den of evil") {
+		t.Fatalf("line %q", got)
+	}
+	l := NewAwayLog(func() float64 { return 1 })
+	l.OnGoalEvent(goals.Event{Type: goals.EvRewardPaid, Quest: "den_of_evil", Message: "Akara"})
+	if ev := l.Events(); len(ev) != 1 || ev[0].Kind != AwayReward {
+		t.Fatalf("away events %+v", ev)
+	}
+}

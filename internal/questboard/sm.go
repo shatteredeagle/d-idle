@@ -19,6 +19,7 @@ const (
 	RunRunning   RunStatus = "running"    // the head run, the hero works on it
 	RunHeld      RunStatus = "held"       // the head cannot proceed now for a reason the bot resolves or waits out
 	RunAwaiting  RunStatus = "awaiting"   // field work done, waits for the player's tap
+	RunChoosing  RunStatus = "choosing"   // field work done, the item is the player's to pick (an item service); never auto-resolves and never holds the board
 	RunHandingIn RunStatus = "handing_in" // the dialogue runs
 	RunParked    RunStatus = "parked"     // the bot gave up; the player acts
 	RunFinished  RunStatus = "finished"   // closed with a latch
@@ -26,12 +27,13 @@ const (
 )
 
 // RunStatuses lists the eight, in table order.
-var RunStatuses = []RunStatus{RunQueued, RunRunning, RunHeld, RunAwaiting, RunHandingIn, RunParked, RunFinished, RunStopped}
+var RunStatuses = []RunStatus{RunQueued, RunRunning, RunHeld, RunAwaiting, RunChoosing, RunHandingIn, RunParked, RunFinished, RunStopped}
 
 // Live reports a run that has not been closed.
 func (s RunStatus) Live() bool { return s != RunFinished && s != RunStopped && s != "" }
 
-// Head reports the statuses of the one head run per hero and difficulty (D3).
+// Head reports the statuses of the one head run per hero and difficulty (D3). A choosing run is parked for the player's
+// pick and is no head: other quests start while it waits (the reward is one-time and is not lost).
 func (s RunStatus) Head() bool {
 	return s == RunRunning || s == RunHeld || s == RunAwaiting || s == RunHandingIn
 }
@@ -43,7 +45,11 @@ func (s RunStatus) Wire() State {
 		return Accepted
 	case RunRunning, RunHeld:
 		return InProgress
-	case RunAwaiting, RunHandingIn:
+	case RunAwaiting:
+		return Awaiting
+	case RunChoosing:
+		return AwaitingChoice
+	case RunHandingIn:
 		return Awaiting
 	case RunParked:
 		return Blocked
@@ -69,6 +75,8 @@ type Run struct {
 	// row; a player's Try again clears the count. Additive in plan file v1: old files read both as zero.
 	ParkedAt    time.Time `json:"parked_at,omitempty"`
 	AutoResumes int       `json:"auto_resumes,omitempty"`
+	// ParkLevel is the hero's character level when the park was first seen (resume.go stamps it; additive, old files read 0).
+	ParkLevel int `json:"park_level,omitempty"`
 	// Release is the bot release that stored a gave_up park; RetriesAfterRelease counts the one automatic retry a new
 	// release gets (additive in plan file v1: old files read both as zero).
 	Release             string `json:"release,omitempty"`
@@ -120,10 +128,13 @@ const (
 	EvExactDone   Event = "exact_done"  // exact evidence says done
 	EvGameFailed  Event = "game_failed" // the game failed the quest
 	EvRestart     Event = "restart"
+	// EvChoiceWanted: the objective of a chunk with Choice is met; the item is the player's to pick (docs/design/imbue-socket-ui-2026-12-07.md
+	// section 1). The run stays choosing while a spend is in flight and until the evidence says done: it holds nothing.
+	EvChoiceWanted Event = "choice_wanted"
 )
 
 // Events lists every event, in table order.
-var Events = []Event{EvPromote, EvRefuse, EvClear, EvHoldTimeout, EvFail, EvCap, EvObjective, EvChunkDone, EvHandInTap, EvHandInDone, EvHandInFail, EvRetry, EvStop, EvExactDone, EvGameFailed, EvRestart}
+var Events = []Event{EvPromote, EvRefuse, EvClear, EvHoldTimeout, EvFail, EvCap, EvObjective, EvChunkDone, EvHandInTap, EvHandInDone, EvHandInFail, EvRetry, EvStop, EvExactDone, EvGameFailed, EvRestart, EvChoiceWanted}
 
 // RunTransition is the answer of Step. Noop means the cell is not in the table and the caller answers "already".
 type RunTransition struct {
@@ -184,6 +195,10 @@ func Step(from RunStatus, ev Event, code string) (RunTransition, error) {
 		if from == RunRunning || from == RunHeld {
 			return to(RunFinished, "")
 		}
+	case EvChoiceWanted:
+		if from == RunRunning || from == RunHeld || from == RunAwaiting {
+			return to(RunChoosing, "choice_wanted")
+		}
 	case EvHandInTap:
 		if from == RunAwaiting {
 			return to(RunHandingIn, "confirming")
@@ -224,6 +239,8 @@ func codeOf(s RunStatus) string {
 		return "waits_for"
 	case RunAwaiting:
 		return "handin_wanted"
+	case RunChoosing:
+		return "choice_wanted"
 	case RunHandingIn:
 		return "confirming"
 	}
@@ -297,6 +314,18 @@ func (m *SM) Live(b *Board, diff string) []Run {
 	return out
 }
 
+// liveActive is Live without the choosing runs: those wait for the player's item pick, hold nothing and let the next
+// quest start (the one-time reward is not lost; it stays in the game's own reward state).
+func (m *SM) liveActive(b *Board, diff string) []Run {
+	var out []Run
+	for _, r := range m.Live(b, diff) {
+		if r.Status != RunChoosing {
+			out = append(out, r)
+		}
+	}
+	return out
+}
+
 // Latched reports a latch for the chunk.
 func (m *SM) Latched(quest, chunk, diff string) bool { return m.latch(quest, chunk, diff) != nil }
 
@@ -366,7 +395,7 @@ func (m *SM) Start(b *Board, diff, quest, chunk, by string, at time.Time, starta
 	if m.latch(quest, chunk, diff) != nil {
 		return nil, false, ErrDone
 	}
-	for _, r := range m.Live(b, diff) {
+	for _, r := range m.liveActive(b, diff) {
 		if r.Quest != quest {
 			return nil, false, ErrBusy{r.Quest}
 		}
@@ -435,7 +464,7 @@ func (m *SM) Retry(b *Board, diff, quest, chunk string, again bool, at time.Time
 	}
 	tr, _ := Step(r.Status, EvRetry, "")
 	r.Status, r.Code, r.Failures, r.Deaths = tr.To, tr.Code, 0, 0
-	r.ParkedAt, r.AutoResumes = time.Time{}, 0
+	r.ParkedAt, r.AutoResumes, r.ParkLevel = time.Time{}, 0, 0
 	changed = append(changed, Ref{quest, chunk})
 	m.Promote(b, diff)
 	return changed, false, nil
@@ -446,7 +475,7 @@ func (m *SM) Retry(b *Board, diff, quest, chunk string, again bool, at time.Time
 // swapped out. When the first run is queued and nothing ahead of it is parked, it becomes running; a parked head stops
 // everything behind it. It reports the runs whose status it changed.
 func (m *SM) Promote(b *Board, diff string) (changed []Ref) {
-	live := m.Live(b, diff)
+	live := m.liveActive(b, diff)
 	for _, r := range live {
 		if r.Status == RunHandingIn {
 			return nil
@@ -530,7 +559,10 @@ func (m *SM) Regress(b *Board, diff, quest, chunk string, tier Tier) (parked *Re
 	if len(deps) == 0 {
 		return nil, true
 	}
-	live := m.Live(b, diff)
+	live := m.liveActive(b, diff)
+	if len(live) == 0 {
+		live = m.Live(b, diff)
+	}
 	h := m.find(live[0].Quest, live[0].Chunk, diff)
 	h.Status, h.Code = RunParked, "prereq_regressed"
 	return &Ref{h.Quest, h.Chunk}, true
@@ -550,13 +582,14 @@ func (m *SM) Check(b *Board, diff string) []Violation {
 	var out []Violation
 	add := func(inv, f string, a ...any) { out = append(out, Violation{inv, fmt.Sprintf(f, a...)}) }
 	live := m.Live(b, diff)
+	active := m.liveActive(b, diff)
 	heads, quest := 0, ""
 	parkedAhead := false
-	for i, r := range live {
+	for _, r := range live {
 		if r.Status.Head() {
 			heads++
-			if i > 0 {
-				add("I3", "%s/%s is a head but %s/%s comes first in data order", r.Quest, r.Chunk, live[0].Quest, live[0].Chunk)
+			if r.Quest != active[0].Quest || r.Chunk != active[0].Chunk {
+				add("I3", "%s/%s is a head but %s/%s comes first in data order", r.Quest, r.Chunk, active[0].Quest, active[0].Chunk)
 			}
 			if parkedAhead {
 				add("I3", "%s/%s runs behind a parked run", r.Quest, r.Chunk)
@@ -565,10 +598,12 @@ func (m *SM) Check(b *Board, diff string) []Violation {
 		if r.Status == RunParked {
 			parkedAhead = true
 		}
-		if quest != "" && r.Quest != quest {
-			add("D5", "live runs of two quests: %s and %s", quest, r.Quest)
+		if r.Status != RunChoosing {
+			if quest != "" && r.Quest != quest {
+				add("D5", "live runs of two quests: %s and %s", quest, r.Quest)
+			}
+			quest = r.Quest
 		}
-		quest = r.Quest
 		if m.latch(r.Quest, r.Chunk, diff) != nil {
 			add("I4", "%s/%s is live and latched", r.Quest, r.Chunk)
 		}

@@ -8,6 +8,41 @@
  "deaths": [
   "died in Den of Evil (cause not reported)"
  ],
+ "stats": [
+  {
+   "label": "Time away",
+   "value": "4 h 00 min"
+  },
+  {
+   "label": "Monsters killed",
+   "value": "1"
+  },
+  {
+   "label": "Deaths",
+   "value": "1"
+  },
+  {
+   "label": "Close calls",
+   "value": "0"
+  },
+  {
+   "label": "Town trips",
+   "value": "0"
+  },
+  {
+   "label": "Quests done",
+   "value": "0"
+  },
+  {
+   "label": "Items kept",
+   "value": "1"
+  }
+ ],
+ "deathNotes": [
+  "Died in Den of Evil (cause not reported)."
+ ],
+ "waiting": [],
+ "questNames": null,
  "drops": [
   "Sigon's Gage (set)"
  ],
@@ -59,59 +94,27 @@
    "headline": "Stony Field for 1 min"
   }
  ],
- "missed": [
+ "decided": [
   {
    "point": "t0.retreat.drink",
    "question": "Life is low: keep fighting, drink, run, portal or leave the game?",
+   "did": "drink a potion (rejuvenation first when life is critical)",
+   "reason": "Going by life 26 to 49%, this is my usual choice.",
    "count": 2,
    "contexts": [
     "in act 1, no champion bonus, on Normal, life 26 to 49%, softcore hero, a healing potion at hand, with potions and a portal",
     "in act 2, no champion bonus, on Normal, life 26 to 49%, softcore hero, a healing potion at hand, with potions and a portal"
-   ],
-   "choices": [
-    {
-     "id": "drink",
-     "label": "drink a potion (rejuvenation first when life is critical)"
-    },
-    {
-     "id": "run",
-     "label": "run away"
-    },
-    {
-     "id": "portal",
-     "label": "take a town portal"
-    },
-    {
-     "id": "leave",
-     "label": "leave the game"
-    },
-    {
-     "id": "fight",
-     "label": "keep fighting"
-    }
-   ],
-   "openAsk": 0,
-   "openRule": 0
+   ]
   },
   {
    "point": "t0.retreat.repeat",
    "question": "Two retreats in a row in this area: stay or leave?",
+   "did": "stay",
+   "reason": "It is my usual choice for this situation.",
    "count": 1,
    "contexts": [
     "in act 1, on Normal, softcore hero"
-   ],
-   "choices": [
-    {
-     "id": "stay",
-     "label": "stay"
-    },
-    {
-     "id": "leave",
-     "label": "leave the area"
-    }
-   ],
-   "openAsk": 0,
-   "openRule": 0
+   ]
   }
  ],
  "sections": [
@@ -122,8 +125,8 @@
   },
   {
    "id": "tally",
-   "title": "Tally",
-   "placeholder": "Tally is not switched on yet.",
+   "title": "Marks",
+   "off": true,
    "after": true
   }
  ],

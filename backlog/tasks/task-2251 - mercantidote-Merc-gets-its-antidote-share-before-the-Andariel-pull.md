@@ -1,0 +1,41 @@
+---
+id: TASK-2251
+title: 'mercantidote: Merc gets its antidote share before the Andariel pull'
+status: To Do
+assignee:
+  - credit-runner
+created_date: '2026-12-05T20:30:00Z'
+updated_date: '2026-12-05T20:30:00Z'
+labels:
+  - docs
+  - research
+dependencies: []
+priority: medium
+ordinal: 2251000
+card: "mercantidote"
+no_milestone: "proposed by priorartround2, coordinator picks the milestone"
+lane: later
+verified: U
+owns:
+  - "docs/research/mercantidote-2026-12.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: Koolo 2023 and 2026 clones (reading-round2 section 2.1): with a living merc buy 8 antidotes, give 4 to the merc, drink 4. Done when: the measurement below is run and written up.
+
+Rule: when the merc is alive, restock at the arrival portal to 4 antidotes for the hero and 4 for the merc, and hand the merc its share before the pull.
+
+No-regression check: Arena at a fixed clvl with the merc: poison life lost per fight, merc deaths, antidotes used, with and without the merc share; the hero kit and gate pass rate must not fall.
+
+Source: docs/research/priorart/reading-round2-2026-12-05.md. Consumer: the plan data and combat profile owner (coordinator picks the card when the result is in).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The rule is tried in the lab or arena with the no-regression check, writes after start 0, kit recorded
+- [ ] #2 Result and a proposal for the plan data or profile, not made in this card
+<!-- AC:END -->

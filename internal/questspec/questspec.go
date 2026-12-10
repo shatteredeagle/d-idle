@@ -98,8 +98,8 @@ type Step struct {
 	// Exec is how the generic step executor runs the step (exec.go); absent: not run by it.
 	Exec *Exec `json:"exec,omitempty"`
 	// Claim says who takes the quest reward this talk step pays: "bot" (the default, the step is run by the bot) or
-	// "player" (a player-owned quest: the game pays on first contact with the NPC, so the bot never talks to, or passes
-	// by, that NPC while the reward waits; the player claims it; owner decision 2026-11-28).
+	// "player" (a player-owned quest: the bot never runs this talk step while the reward waits; the player claims it,
+	// owner decision 2026-11-28; town service chores at that NPC still run, owner decision 2026-12-07).
 	Claim string `json:"claim,omitempty"`
 }
 

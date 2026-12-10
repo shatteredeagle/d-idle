@@ -65,6 +65,9 @@ func cmdValidate(args []string, w io.Writer) error {
 				return fmt.Errorf("scenario %s: quest chunk %s/%s is not in %s", s.ID, s.Quest.Quest, s.Quest.Chunk, *board)
 			}
 		}
+		if err := scenario.CheckExpectLabel(s); err != nil {
+			return err
+		}
 		for _, c := range s.Matrix.Classes {
 			su, err := scenario.BuildSetup(s, c, s.Matrix.Seeds[0])
 			if err != nil {
@@ -72,6 +75,20 @@ func cmdValidate(args []string, w io.Writer) error {
 			}
 			if err := staticCheck(s, c, su, tabs); err != nil {
 				return err
+			}
+		}
+	}
+	for _, s := range scs {
+		if s.ExpectLabel == "" {
+			continue
+		}
+		for _, c := range s.Matrix.Classes {
+			if p, err := scenario.PredictLabel(s, c, s.Matrix.Seeds[0]); err == nil {
+				fmt.Fprintf(w, "label %-34s %-10s best %-18s expect %s", s.ID, c, p.Best, s.ExpectLabel)
+				if p.Why != "" {
+					fmt.Fprintf(w, "; blocked by: %s", p.Why)
+				}
+				fmt.Fprintf(w, "; needs runtime: %s\n", strings.Join(scenario.NeedsRuntime, ", "))
 			}
 		}
 	}

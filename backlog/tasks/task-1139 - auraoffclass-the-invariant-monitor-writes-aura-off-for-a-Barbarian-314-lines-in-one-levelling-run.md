@@ -1,10 +1,13 @@
 ---
 id: TASK-1139
-title: 'auraoffclass: the invariant monitor writes aura-off for a Barbarian (314 lines in one levelling run)'
-status: Proposed
+title: >-
+  auraoffclass: the invariant monitor writes aura-off for a Barbarian (314 lines
+  in one levelling run)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T11:45:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - bug

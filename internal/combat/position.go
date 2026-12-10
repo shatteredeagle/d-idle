@@ -24,6 +24,33 @@ func approachPoint(from, target input.Point, want float64) input.Point {
 	}
 }
 
+// approachAngles are the turns tried, in degrees around the target, when the straight approach point is unusable.
+var approachAngles = []float64{0, 25, -25, 50, -50, 80, -80}
+
+// approachPointClear is approachPoint, turned around the target by approachAngles until bad (a point in a cave mouth's
+// trigger area) is false. When every turn is bad it returns the straight point and false: the caller keeps its old
+// behaviour. Needed because a ranged or caster hero approaching a far boss stepped 9 subtiles at a time along the straight
+// line and gave up after 12 skipped steps when the line crossed a mouth (V necrosolid, Andariel's level, 4 of 24 runs).
+func approachPointClear(from, target input.Point, want float64, bad func(input.Point) bool) (input.Point, bool) {
+	straight := approachPoint(from, target, want)
+	if bad == nil || !bad(straight) {
+		return straight, true
+	}
+	d := pdist(from, target)
+	if d < 0.5 {
+		return straight, false
+	}
+	base := math.Atan2(float64(from.Y-target.Y), float64(from.X-target.X))
+	for _, deg := range approachAngles[1:] {
+		a := base + deg*math.Pi/180
+		q := input.Point{X: target.X + int(math.Round(want*math.Cos(a))), Y: target.Y + int(math.Round(want*math.Sin(a)))}
+		if !bad(q) {
+			return q, true
+		}
+	}
+	return straight, false
+}
+
 var retreatAngles = []float64{0, 30, -30, 60, -60, 90, -90, 120, -120, 180}
 
 // awayPoint finds a point about step subtiles from the player that keeps farther from every threat than the player
@@ -63,7 +90,7 @@ func awayPoint(player input.Point, threats, hazards []input.Point, step int, val
 			if md <= cur+1 {
 				continue
 			}
-			score := md - math.Abs(deg)/45
+			score := md - math.Abs(deg)/45 - crowdDensity(c, threats)*awayDensityWeight
 			for _, h := range hazards {
 				if pdist(c, h) < 5 {
 					score -= 20
@@ -78,6 +105,25 @@ func awayPoint(player input.Point, threats, hazards []input.Point, step int, val
 		}
 	}
 	return player, false
+}
+
+// awayDensityRadius and awayDensityWeight rank the retreat cells (idea from Kolbot SoloPlay's deploy, rule and numbers ours):
+// a cell with fewer threats within awayDensityRadius subtiles wins over a cell that is only a little farther from the
+// nearest one, so the step does not run into the middle of a pack (S: numbers are first guesses; UNVERIFIED live).
+const (
+	awayDensityRadius = 8.0
+	awayDensityWeight = 0.75
+)
+
+// crowdDensity counts the threats within awayDensityRadius of p.
+func crowdDensity(p input.Point, threats []input.Point) float64 {
+	n := 0.0
+	for _, t := range threats {
+		if pdist(p, t) <= awayDensityRadius {
+			n++
+		}
+	}
+	return n
 }
 
 func minDist(p input.Point, ps []input.Point) float64 {

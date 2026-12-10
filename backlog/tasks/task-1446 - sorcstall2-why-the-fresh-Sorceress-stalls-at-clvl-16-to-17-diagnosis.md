@@ -1,7 +1,7 @@
 ---
 id: TASK-1446
 title: 'sorcstall2: why the fresh Sorceress stalls at clvl 16 to 17 (diagnosis)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T07:47:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/research/sorceress-stall-clvl16-2026-12-01.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

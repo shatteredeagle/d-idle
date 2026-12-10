@@ -5,6 +5,7 @@
       <span class="txt">
         <b class="place"> "Cold Plains"
         <span class="reason"> " · the quest path is blocked, so I farm my level plan meanwhile and try again later when something has changed xxxxxxxxxx"
+  <span class="next-unlock" data-key="next-unlock" hidden>
   <div class="pop d-bandpop" aria-label="Why the hero does this" role="dialog" hidden>
     <dl class="rows">
       <dt> "Now"
@@ -13,8 +14,6 @@
       <dd> "Life under my retreat line sends me to town."
       <dt> "Next"
       <dd> "Farm Blood Moor."
-      <dt> "Risk here"
-      <dd> "safe"
       <dt> "Uptime"
       <dd> "94% of the time making progress"
       <dt> "Voice"

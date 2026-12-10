@@ -35,6 +35,11 @@ type Skill struct {
 	Delay     int // cooldown in frames (25 fps), 0 none
 	LeftSkill bool
 	Missile   string // srvmissile
+	// StFunc is srvstfunc, the server start function id (S: skills.txt notes; 40 is the leap start).
+	StFunc int
+	// FiresMissile: any of srvmissile, srvmissilea..c is set (the server spawns a projectile; cltmissile is only the
+	// visual and is set on skills that do not shoot).
+	FiresMissile bool
 
 	// Mana per D2: cost = max(MinMana, (Mana + LvlMana*(lvl-1)) << ManaShift / 256).
 	Mana, LvlMana, ManaShift, MinMana int
@@ -66,9 +71,13 @@ type Skill struct {
 	Param                      [8]int // Param1..8 values (par1..par8 in formulas)
 }
 
+// leapStartFunc is the srvstfunc of Leap (Sand Leaper): its srvmissilea is the landing knockback, not a shot (V offline:
+// the only non-shooting monster skill with a server missile among the enabled rows of stock 1.14d monstats).
+const leapStartFunc = 40
+
 var skillCols = []string{
 	"skill", "Id", "charclass", "skilldesc", "reqlevel", "maxlvl", "reqstr", "reqdex", "reqint", "reqvit",
-	"reqskill1", "reqskill2", "reqskill3", "range", "passive", "aura", "periodic", "InTown", "summon", "delay", "leftskill", "srvmissile",
+	"reqskill1", "reqskill2", "reqskill3", "range", "passive", "aura", "periodic", "InTown", "summon", "delay", "leftskill", "srvmissile", "srvmissilea", "srvmissileb", "srvmissilec", "srvstfunc",
 	"mana", "lvlmana", "manashift", "minmana",
 	"SrcDam", "HitShift", "MinDam", "MinLevDam1", "MinLevDam2", "MinLevDam3", "MinLevDam4", "MinLevDam5",
 	"MaxDam", "MaxLevDam1", "MaxLevDam2", "MaxLevDam3", "MaxLevDam4", "MaxLevDam5", "DmgSymPerCalc",
@@ -106,7 +115,10 @@ func loadSkills(t, desc *Table) []*Skill {
 			Range:     r.Str("range"), Passive: r.Bool("passive"), Aura: r.Bool("aura"), Periodic: r.Bool("periodic"),
 			InTown: r.Bool("InTown"), Summon: r.Str("summon"), Delay: r.Int("delay"), LeftSkill: r.Bool("leftskill"),
 			Missile: r.Str("srvmissile"),
-			Mana:    r.Int("mana"), LvlMana: r.Int("lvlmana"), ManaShift: r.Int("manashift"), MinMana: r.Int("minmana"),
+			StFunc:  r.Int("srvstfunc"),
+			FiresMissile: r.Int("srvstfunc") != leapStartFunc && (r.Str("srvmissile") != "" || r.Str("srvmissilea") != "" || r.Str("srvmissileb") != "" ||
+				r.Str("srvmissilec") != ""),
+			Mana: r.Int("mana"), LvlMana: r.Int("lvlmana"), ManaShift: r.Int("manashift"), MinMana: r.Int("minmana"),
 			SrcDam: r.Int("SrcDam"), HitShift: r.Int("HitShift"), MinDam: r.Int("MinDam"), MaxDam: r.Int("MaxDam"),
 			DmgSymPerCalc: r.Str("DmgSymPerCalc"),
 			EType:         r.Str("EType"), EMin: r.Int("EMin"), EMax: r.Int("EMax"), EDmgSymPerCalc: r.Str("EDmgSymPerCalc"),
@@ -184,6 +196,10 @@ type CharClass struct {
 	StartSkill                                  string
 	Skills                                      []string // Skill 1..10: class skills with level-1 bonus/onboarding
 	Items                                       []StartItem
+	// String-table keys for the item property lines: "+N to <Class> Skill Levels", the three skill tabs in tab order and
+	// "(<Class> Only)" (charstats StrAllSkills, StrSkillTab1..3, StrClassOnly).
+	StrAllSkills, StrClassOnly string
+	StrSkillTab                [3]string
 }
 
 // StartItem is a charstats starting-inventory entry.
@@ -202,6 +218,7 @@ var charCols = []string{
 	"item4", "item4loc", "item4count", "item5", "item5loc", "item5count", "item6", "item6loc", "item6count",
 	"item7", "item7loc", "item7count", "item8", "item8loc", "item8count", "item9", "item9loc", "item9count",
 	"item10", "item10loc", "item10count",
+	"StrAllSkills", "StrSkillTab1", "StrSkillTab2", "StrSkillTab3", "StrClassOnly",
 }
 
 func loadCharClasses(t *Table) []*CharClass {
@@ -220,6 +237,8 @@ func loadCharClasses(t *Table) []*CharClass {
 			StatPerLevel: r.Int("StatPerLevel"), ToHitFactor: r.Int("ToHitFactor"),
 			WalkVelocity: r.Int("WalkVelocity"), RunVelocity: r.Int("RunVelocity"), RunDrain: r.Int("RunDrain"),
 			BlockFactor: r.Int("BlockFactor"), StartSkill: r.Str("StartSkill"),
+			StrAllSkills: r.Str("StrAllSkills"), StrClassOnly: r.Str("StrClassOnly"),
+			StrSkillTab: [3]string{r.Str("StrSkillTab1"), r.Str("StrSkillTab2"), r.Str("StrSkillTab3")},
 		}
 		// skills.txt charclass codes are the first three letters of the class name.
 		if len(name) >= 3 {

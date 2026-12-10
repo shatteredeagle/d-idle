@@ -1,0 +1,153 @@
+# Unsigned (ad hoc) macOS arm64 bundle as an ordinary run artifact. Card macdeploy.
+# Same steps as the `mac` job of didle-release.yml, but: no tag, no release, no draft, no manifest, no signing key, no
+# repository variable. Run it by hand: gh workflow run didle-mac-bundle.yml -R <owner>/<repo> [--ref BRANCH] [-f version=X.Y.Z]
+# The artifact (didle-mac, 14 days) holds the tarball, SOURCE-mac.txt and unpacked.txt. Deploy: tools/macdeploy.sh.
+name: didle-mac-bundle
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Bundle version string baked into the binaries (default: release/release.json version)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: didle-mac-bundle-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GO_VERSION: "1.27.3"
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Resolve the version
+        id: tag
+        env:
+          IN_VERSION: ${{ inputs.version }}
+        run: |
+          set -eu
+          v="$IN_VERSION"
+          [ -n "$v" ] || v=$(jq -r .version release/release.json)
+          printf '%s' "$v" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$' || { echo "bad version: $v" >&2; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "tag=untagged-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5  # v5.5.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+
+      # release/fork-pins.json "mac": the macOS engine comes from its own fork run (branch line, not the Linux/Windows tag
+      # run), so it is checked against ITS commit prefix and must be green. run_id null means "not pinned yet": fail here.
+      - name: Fetch the fork's macOS arm64 d2d folder and check it against the pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          repo=$(jq -r .repo release/fork-pins.json)
+          run_id=$(jq -r '.mac.run_id // empty' release/fork-pins.json)
+          [ -n "$run_id" ] || { echo "release/fork-pins.json mac.run_id is not set: pin the fork macOS run first (docs/research/macos-release-2026-12-03.md)" >&2; exit 1; }
+          prefix=$(jq -r .mac.commit_prefix release/fork-pins.json)
+          name=$(jq -r .mac.artifact release/fork-pins.json)
+          run=$(gh api "repos/$repo/actions/runs/$run_id")
+          sha=$(jq -r .head_sha <<<"$run")
+          case "$sha" in "$prefix"*) ;; *) echo "fork macOS run is at $sha, pin says $prefix" >&2; exit 1 ;; esac
+          [ "$(jq -r .conclusion <<<"$run")" = "success" ] || { echo "fork macOS run did not succeed" >&2; exit 1; }
+          echo "fork_sha=$sha" >> "$GITHUB_ENV"
+          mkdir -p fork/macos
+          gh run download "$run_id" -R "$repo" -n "$name" -D fork/macos
+          ( cd fork/macos && for a in *.tar.gz; do [ -e "$a" ] && tar xzf "$a" && rm "$a"; done; true )
+          # the folder is either the extraction root or its single subfolder
+          root=fork/macos
+          if [ ! -f "$root/d2d" ]; then
+            [ "$(find "$root" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" = 1 ] || { echo "unexpected layout of $name" >&2; exit 1; }
+            root=$(find "$root" -mindepth 1 -maxdepth 1 -type d)
+          fi
+          [ -f "$root/d2d" ] && ls "$root"/lib/*.dylib >/dev/null || { echo "$name holds no d2d and lib/*.dylib" >&2; exit 1; }
+          echo "fork_root=$root" >> "$GITHUB_ENV"
+
+      - name: Build the Go programs for macOS arm64
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+          CGO_ENABLED: "0"
+          GOOS: darwin
+          GOARCH: arm64
+        run: |
+          set -eu
+          ldflags="-X main.bundleVersion=$VERSION -X main.botCommit=$(git rev-parse HEAD) -X main.version=$VERSION"
+          mkdir -p out/mac
+          for p in didlebundle:didle d2bot:d2bot d2dview:d2dview; do
+            go build -trimpath -ldflags "$ldflags" -o "out/mac/${p#*:}" "./cmd/${p%%:*}"
+          done
+          # Go's linker signs arm64 output ad hoc already; do it explicitly so the folder never depends on that (U), and the
+          # fork's d2d and dylibs, whose signatures the bundler wrote, get the same treatment.
+          for f in out/mac/didle out/mac/d2bot out/mac/d2dview "$fork_root/d2d" "$fork_root"/lib/*.dylib; do
+            codesign --force --sign - "$f"
+          done
+
+      - name: Assemble, check and pack the macOS bundle
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+          BOT_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -eu
+          lic=$(jq -r .licenses_dir release/fork-pins.json)
+          rm -rf stage-lic && cp -r "$lic" stage-lic && rm -f stage-lic/README.txt
+          [ -f stage-lic/GPL-3.0.txt ] || { echo "$lic/GPL-3.0.txt is missing" >&2; exit 1; }
+          # the macOS libraries need their licence texts in the bundle (SDL3 zlib, OpenAL Soft LGPL, StormLib MIT)
+          for f in SDL3.txt OpenAL-Soft-LGPL-2.0.txt StormLib-MIT.txt; do
+            [ -f "stage-lic/$f" ] || { echo "$lic/$f is missing: the macOS bundle ships that library" >&2; exit 1; }
+          done
+          cat > stage-lic/MACOS-LIBRARIES.txt <<'NOTE'
+          The macOS bundle ships three third-party libraries as dylibs in d2d/lib, built from the Homebrew bottles named in the
+          fork's build log and linked by d2d at run time (not changed by us):
+            libSDL3.0.dylib          SDL3, zlib licence      (licenses/SDL3.txt)
+            libopenal.*.dylib        OpenAL Soft, LGPL 2.0   (licenses/OpenAL-Soft-LGPL-2.0.txt; replace the dylib with your own build of OpenAL Soft to relink)
+            libstorm.*.dylib         StormLib, MIT           (licenses/StormLib-MIT.txt)
+          d2d itself is GPL-3.0 (licenses/GPL-3.0.txt); its source is named in SOURCE.txt. zlib, bzip2 and libc++ are macOS system libraries.
+          NOTE
+          args=""
+          for l in "$fork_root"/lib/*.dylib; do [ -f "$l" ] && args="$args --lib $l"; done
+          mkdir -p mac-out
+          # shellcheck disable=SC2086
+          go run ./cmd/didlepack --os darwin --out "bundle-mac/didle-$VERSION" --version "$VERSION" \
+            --didle out/mac/didle --d2bot out/mac/d2bot --d2dview out/mac/d2dview \
+            --d2d "$fork_root/d2d" $args \
+            --licenses stage-lic --overlay data/overlay/didle-v1 \
+            --d2d-repo "https://github.com/$(jq -r .repo release/fork-pins.json)" --d2d-commit "$fork_sha" \
+            --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$(git rev-parse HEAD)" --bot-tag "$BOT_TAG" \
+            --tar "mac-out/didle-$VERSION-darwin-arm64.tar.gz"
+          cp "bundle-mac/didle-$VERSION/SOURCE.txt" mac-out/SOURCE-mac.txt
+          # unpacked size for the manifest (the Linux job uses du -sb, which macOS lacks)
+          find "bundle-mac/didle-$VERSION" -type f -exec stat -f %z {} + | awk '{s+=$1} END {print s}' > mac-out/unpacked.txt
+          # arm64 only, minimum macOS 15.0 (the fork's macos-15 build), every link a system library or inside the folder
+          go run ./release/machocheck -max-minos "$(jq -r .mac.max_minos release/fork-pins.json)" "bundle-mac/didle-$VERSION"
+          for f in "bundle-mac/didle-$VERSION/didle" "bundle-mac/didle-$VERSION/bin/d2bot" "bundle-mac/didle-$VERSION/bin/d2dview" "bundle-mac/didle-$VERSION/d2d/d2d" "bundle-mac/didle-$VERSION"/d2d/lib/*.dylib; do
+            codesign --verify --strict "$f"
+          done
+          got=$("bundle-mac/didle-$VERSION/didle" --version | head -n 1)
+          case "$got" in *"$VERSION"*) ;; *) echo "didle --version says: $got" >&2; exit 1 ;; esac
+          # the packed archive unpacks to the same folder and keeps the executable bits
+          tar xzf "mac-out/didle-$VERSION-darwin-arm64.tar.gz" -C "$RUNNER_TEMP"
+          [ -x "$RUNNER_TEMP/didle-$VERSION/d2d/d2d" ] || { echo "d2d lost its executable bit in the archive" >&2; exit 1; }
+          "$RUNNER_TEMP/didle-$VERSION/d2d/d2d" --help >/dev/null
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-mac
+          path: mac-out/
+          if-no-files-found: error
+          retention-days: 14

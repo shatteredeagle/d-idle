@@ -24,6 +24,7 @@ type invRow struct {
 	Count  int // count threshold, meaning per row
 	Pct    int // percent threshold, meaning per row
 	GapSec int // minimum seconds between two lines of this name
+	Recent int // potion-not-drunk: a hostile counts as near this many seconds after it was last seen near
 	Why    string
 	Hard   bool // a hard breach: the flip watcher (tools/flip) reverts a knob on any hit since the flip
 }
@@ -31,7 +32,7 @@ type invRow struct {
 const invDefaultGapSec = 60
 
 var invRows = []invRow{
-	{Name: "potion-not-drunk", Hard: true, Secs: 8, Why: "in the field under the drink line with a healing potion in the belt and none drunk for Secs"},
+	{Name: "potion-not-drunk", Hard: true, Secs: 8, Recent: 5, Why: "in the field under the drink line with a healing potion in the belt and none drunk for Secs, with a hostile near now or seen near within Recent seconds (a hurt hero alone, with nothing near, regenerates and is not a drink bug)"},
 	{Name: "portal-not-cast", Secs: 6, Why: "in the field at or under the chicken line with hostiles near and a town portal scroll, still in the same area after Secs"},
 	{Name: "guard-stall", Secs: 60, Count: 2, GapSec: 300, Why: "no log line for Secs while Count or more hostiles are near (stall.go logs the goroutine stack once per five minutes)"},
 	{Name: "no-earn", Secs: 300, Why: "in a clearing, traveling or resupplying state for Secs with no change of xp, kills or gold (area changes do not count: Questy 2026-11-26 walked camp and Blood Moor for 28 minutes with nothing to kill), not paused or parked"},
@@ -46,12 +47,17 @@ var invRows = []invRow{
 	{Name: "xp-frozen", Hard: true, Secs: 1800, Why: "in the field, not paused, no xp change for Secs"},
 	{Name: "mode-no-exit", Hard: true, Secs: 1200, Why: "the same state and step for Secs with none of the mode's progress signals moving (invModes), not paused or parked"},
 	{Name: "corpse-unresolved", Hard: true, Secs: 900, Why: "a corpse waits in town for Secs, neither retrieved nor abandoned"},
-	{Name: "town-thrash", Count: 17, Secs: 3600, Why: "Count or more field entries within Secs"},
+	{Name: "town-thrash", Count: 17, Secs: 3600, GapSec: 600, Why: "Count or more field entries within Secs"},
 	{Name: "arbiter-starved", GapSec: 600, Why: "an arbiter intent was outranked for 600 s or more (docs/arbiter.md); only with the arbiter knobs on"},
 	{Name: "aura-off", Secs: 10, Why: "in the field with an aura skill learned and the state line reading no active aura (aura=0) for Secs; only where the backend reports the aura (d2d)"},
 	{Name: "summon-missing", Secs: 10, Why: "in the field with hostiles near, a summon skill learned and its mana in hand, and the state line reading no own minion (pets=0) for Secs; only where the backend reports the count (d2d); soft: the count rule is unverified live"},
 	{Name: "no-combat-profile", Hard: true, GapSec: 300, Why: "the fighter has no combat profile for the hero's class and build (Fighter.ProfileErr): it refuses to fight instead of using another class's profile and the runner parks the hero in town; hard, so a deploy or flip that loses a profile does not pass its watch"},
+	{Name: "build-drift", Hard: true, GapSec: 600, Why: "the hero's base skill or stat points are not the first points of its build table (BUILDDRIFT, owner direction 2026-12-07: only a skill's required level and prerequisites decide when a point goes in, item +skills never; a point the next row cannot take yet is held, and held points are not drift). Checked after every level-up and spend; the detail names the table and the first divergence (leveler.Build.Drift)"},
 	{Name: "economy-stall", Secs: 7200, Count: 100, Why: "gold in purse and stash under Count for Secs while kills continue"},
+	// The absence watchdog (card whymvp1, docs/research/bot-troubleshooting-tools-2026-12-04.md): a defect that leaves no line.
+	{Name: "boss-gate-unevaluated", Secs: 1800, GapSec: 1800, Why: "a boss quest the board starts by itself reads ready (a safe word, an act at or under the hero's, not done) and no act gate evaluation of it ran for Secs (the board is not being asked)"},
+	{Name: "boss-killed-outside-chunk", GapSec: 120, Why: "a boss monster of a board quest died while no live run of its quest was working a chunk (the general fight killed it: the quest then reads done or the chunk never gets its run)"},
+	{Name: "gate-flapping", Count: 6, Secs: 600, GapSec: 600, Why: "the act gate of one quest toggled between met and unmet Count or more times within Secs"},
 }
 
 // invMode is the progress rule of one state for mode-no-exit: the facts whose change counts as progress, and how long the mode may
@@ -122,10 +128,18 @@ type invFacts struct {
 	kitMissing             []string
 	corpsePending          bool
 	corpseSince            time.Time
-	auraWatch              bool // an aura skill is learned and the backend reports the active aura
-	aura                   int  // the active aura id (0 none), meaningful with auraWatch
-	summonWatch            bool // a summon skill is learned and affordable and the backend reports the minion count
-	minions                int  // the own minion count, meaningful with summonWatch
+	auraWatch              bool          // an aura skill is learned and the backend reports the active aura
+	aura                   int           // the active aura id (0 none), meaningful with auraWatch
+	summonWatch            bool          // a summon skill is learned and affordable and the backend reports the minion count
+	minions                int           // the own minion count, meaningful with summonWatch
+	bossReady              []string      // quest ids of self-starting boss quests that read ready this tick (board on only)
+	bossKills              []invBossKill // boss monsters of board quests that died since the last tick
+}
+
+// invBossKill is a board quest's boss that just died, and whether a live run of the quest was working a chunk then.
+type invBossKill struct {
+	Quest, Boss string
+	InChunk     bool
 }
 
 type invHit struct{ Name, Detail string }
@@ -141,8 +155,11 @@ type invMon struct {
 	incidents   incidentGate         // rate limit of the pre-state files a hit writes (incident.go)
 
 	seen, prevTown        bool
+	townKitKnown          bool     // the kit as read on the latest in-town tick: what the hero carried out of town
+	townKitMissing        []string // (the first field tick comes late, after potions were drunk: 2026-12-03 analysis)
 	lowSince              time.Time
 	lowDrank              int64
+	lowHostileAt          time.Time // last tick with a hostile near in the field
 	tpSince               time.Time
 	tpArea                int
 	packSince             time.Time
@@ -151,6 +168,7 @@ type invMon struct {
 	summonSince           time.Time
 	xpAt                  time.Time
 	lastXP                uint32
+	driftKey              string // clvl and unspent points of the last build-drift check
 	modeKey               string
 	modeSince             time.Time
 	modeProg              string
@@ -164,6 +182,26 @@ type invMon struct {
 	refFault              bool           // a real failure (no refusal) happened in the same stretch: the stall is not refusals only
 	refWhy                map[string]int // refusal reason -> count since the last progress (refusal-storm top list)
 	progKey               string
+
+	gateEval   map[string]time.Time   // quest -> last act gate evaluation (noteGateEval)
+	gateMet    map[string]bool        // quest -> the gate read met at that evaluation
+	gateTog    map[string][]time.Time // quest -> met/unmet toggles inside the gate-flapping window
+	readySince map[string]time.Time   // quest -> since when it reads ready (boss-gate-unevaluated)
+}
+
+// noteGateEval records one act gate evaluation of a quest (boardRT.logGate runs it every time the board assesses). A change
+// between met and unmet counts as a toggle for gate-flapping; the evaluation time feeds boss-gate-unevaluated.
+func (m *invMon) noteGateEval(quest string, met bool, now time.Time) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.gateEval == nil {
+		m.gateEval, m.gateMet, m.gateTog = map[string]time.Time{}, map[string]bool{}, map[string][]time.Time{}
+	}
+	m.gateEval[quest] = now
+	if was, seen := m.gateMet[quest]; seen && was != met {
+		m.gateTog[quest] = append(m.gateTog[quest], now)
+	}
+	m.gateMet[quest] = met
 }
 
 // invSince starts or keeps a stopwatch while cond holds and returns how long it has run (0 when cond is false).
@@ -260,6 +298,23 @@ func (m *invMon) noteNoProfile(what string) {
 	m.mu.Unlock()
 }
 
+// checkDrift runs drift once per new key (clvl and unspent points: a level-up or a spend) and records a non-empty
+// result as a build-drift hit.
+func (m *invMon) checkDrift(key string, drift func() string) {
+	m.mu.Lock()
+	if key == m.driftKey {
+		m.mu.Unlock()
+		return
+	}
+	m.driftKey = key
+	m.mu.Unlock()
+	if d := drift(); d != "" {
+		m.mu.Lock()
+		m.pending = append(m.pending, invHit{"build-drift", d})
+		m.mu.Unlock()
+	}
+}
+
 // noteStarved records that the arbiter left one source's proposal unserved for too long (soft row arbiter-starved).
 func (m *invMon) noteStarved(what string) {
 	m.mu.Lock()
@@ -288,10 +343,15 @@ func (m *invMon) tick(f invFacts) []invHit {
 
 	r := invRowOf("potion-not-drunk")
 	low := field && f.maxLife > 0 && f.lifePct < f.drinkPct && f.beltHP >= 1
+	if field && f.hostiles > 0 {
+		m.lowHostileAt = f.now
+	}
 	if !low || f.drank != m.lowDrank {
 		m.lowSince, m.lowDrank = time.Time{}, f.drank
 	}
-	if d := invSince(&m.lowSince, low, f.now); d >= r.dur() {
+	d := invSince(&m.lowSince, low, f.now)
+	fighting := f.hostiles > 0 || (!m.lowHostileAt.IsZero() && f.now.Sub(m.lowHostileAt) <= time.Duration(r.Recent)*time.Second)
+	if d >= r.dur() && fighting {
 		hit(r.Name, "life=%d%% line=%d%% beltHP=%d drank=%d for=%ds hostiles=%d step=%q", f.lifePct, f.drinkPct, f.beltHP, f.drank, int(d.Seconds()), f.hostiles, f.step)
 	}
 
@@ -315,7 +375,14 @@ func (m *invMon) tick(f invFacts) []invHit {
 		f.leaving = true
 	}
 	m.seen, m.prevTown = true, f.inTown
+	if f.inTown {
+		m.townKitKnown, m.townKitMissing = f.kitKnown, f.kitMissing
+	}
 	if f.leaving {
+		if m.townKitKnown { // the departure edge's kit wins over a field-tick read
+			f.kitKnown, f.kitMissing = true, m.townKitMissing
+		}
+		m.townKitKnown, m.townKitMissing = false, nil
 		m.trips = append(m.trips, f.now)
 		if r = invRowOf("field-entry-hurt"); f.maxLife > 0 && f.lifePct < r.Pct {
 			hit(r.Name, "life=%d%% min=%d%% area=%d", f.lifePct, r.Pct, f.area)
@@ -409,6 +476,7 @@ func (m *invMon) tick(f invFacts) []invHit {
 		hit(r.Name, "refusals=%d since the last kill, xp or area change top=[%s]", n, m.topRefusals())
 		m.refusalBase = m.refusals
 	}
+	m.watchdog(f, hit)
 	return m.limit(raw, f.now)
 }
 
@@ -486,6 +554,7 @@ func (r *Runner) InvariantHits() map[string]int { return r.inv.Totals() }
 
 // invTick builds the facts for this tick and logs the hits. snap is a valid in-game snapshot.
 func (r *Runner) invTick(snap *d2.Snapshot, c control) {
+	r.boardJournal() // the decision journal's board lines do not depend on the invariant knob
 	if r.e.Tune.Bot.Invariants == 0 || snap == nil || snap.Player == nil {
 		return
 	}
@@ -504,15 +573,22 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	r.corpseTown.mu.Lock()
 	f.corpsePending, f.corpseSince = r.corpseTown.pending, r.corpseTown.since
 	r.corpseTown.mu.Unlock()
+	r.boardInvFacts(&f)
 	f.auraWatch, f.aura = r.auraFacts(p)
 	f.summonWatch, f.minions = r.summonFacts(p)
+	if f.inTown && !f.dead {
+		// read on every town tick so the departure edge uses the kit the hero left with
+		if k, known := r.kitRead(snap); known {
+			f.kitKnown, f.kitMissing = true, k.missing()
+		}
+	}
 	if !f.inTown && !f.dead {
 		f.hostiles = r.hostileNear(snap, t.Combat.FightRadius)
 		if f.lifePct < f.drinkPct || f.lifePct <= f.chickenPct {
 			k := r.kitOf(snap)
 			f.beltHP, f.tp = k.BeltHP, k.TownPortals
 		}
-		if r.inv.wasInTown() { // the kit is read once per departure, kitRead can log
+		if r.inv.wasInTown() { // no town tick saw the kit (first tick after a restart): read it now
 			if k, known := r.kitRead(snap); known {
 				f.kitKnown, f.kitMissing = true, k.missing()
 			}
@@ -521,6 +597,9 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 	if err := r.profileErr(p); err != nil {
 		r.inv.noteNoProfile(err.Error())
 	}
+	if dl, ok := r.d.Leveler.(driftReader); ok {
+		r.inv.checkDrift(fmt.Sprintf("%d/%d/%d", p.Level, p.SkillPoints, p.StatPoints), func() string { return dl.Drift(p) })
+	}
 	for _, h := range r.inv.tick(f) {
 		r.e.Log.Warn("invariant "+h.Name, "detail", h.Detail)
 		if r.d.OnInvariant != nil {
@@ -528,6 +607,12 @@ func (r *Runner) invTick(snap *d2.Snapshot, c control) {
 		}
 		r.noteMonitorIncident(snap, h)
 	}
+}
+
+// driftReader is the leveler's build-drift check (leveler.Leveler.Drift): "" when the hero's base points are the
+// first points of its table.
+type driftReader interface {
+	Drift(p *d2.Player) string
 }
 
 func (m *invMon) wasInTown() bool {

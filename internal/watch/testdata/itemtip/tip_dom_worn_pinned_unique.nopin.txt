@@ -9,4 +9,4 @@ div.inv-tip [role=tooltip]
   div.tip-line [data-k=prop] "+15% Increased Attack Speed"
   div.tip-line [data-k=prop] "Adds 3 to 9 Fire Damage"
   div.tip-line [data-k=meta] "Item level: 42"
-  div.tip-line [data-k=meta] "Sells for at least 2400 gold"
+  div.tip-line [data-k=meta] "Base price 2400 gold (affixes add to it)"

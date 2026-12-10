@@ -11,9 +11,13 @@ import (
 // to 29). Caster: every attack costs mana and life is thin (gear gate, den floor, merc auras). ManaNeed ranks the mana
 // dependence: 0 none, 1 occasional, 2 every attack (docs/classes/*.md section 7, S). The numbers live in classtraits.json.
 type ClassTraits struct {
-	Caster   bool `json:"caster"`
-	ManaNeed int  `json:"manaNeed"`
-	// ManaKitBarPct: with knob route.manaKitFit on, the road guard asks a caster for mana potions worth at least this
+	// BaseStr: the class's level 1 Strength (V: charstats.txt). StarterArmorStr (default row only): the Strength of the
+	// cheapest body armor, Quilted Armor (V: armor.txt). See StrFloorFor.
+	BaseStr         int  `json:"baseStr"`
+	StarterArmorStr int  `json:"starterArmorStr"`
+	Caster          bool `json:"caster"`
+	ManaNeed        int  `json:"manaNeed"`
+	// ManaKitBarPct: the road guard asks a caster for mana potions worth at least this
 	// percent of its max mana (rounded up, at least one, never above the flat count). 0 = the flat count (U: judgment; a
 	// 65 mana Sorceress with 30 mana potions is asked 1, one with 100 mana is asked 2 as before).
 	ManaKitBarPct int `json:"manaKitBarPct"`
@@ -23,6 +27,20 @@ type ClassTraits struct {
 	// MercAura: the Act 2 hireling aura the class wants, by difficulty ("normal", "nightmare", "hell") to a skills.txt aura
 	// name. An absent difficulty means "no class preference" (the caller's default). Design: docs/design/merc-aura-by-archetype.md.
 	MercAura map[string]string `json:"mercAura"`
+	// PackBuffer: spare potions carried in the pack on top of the kit minimum, by character level (rows ascending by
+	// FromClvl; the last row not above the level applies; no row = no buffer). See PackBufferFor.
+	PackBuffer []PackBufferRow `json:"packBuffer"`
+}
+
+// PackBufferRow is one level band of a class's pack buffer. HP is a count; mana scales to the hero's pool: MPBarPct is the
+// percent of max mana the spare mana potions restore together (rounded up to whole potions, at least MPMin, at most MPMax).
+// MPBarPct 0 = no spare mana. The numbers are judgment (U), ideas only from the SoloLeveling read (docs/research/pack-buffer-2026-12-05.md).
+type PackBufferRow struct {
+	FromClvl int `json:"fromClvl"`
+	HP       int `json:"hp"`
+	MPBarPct int `json:"mpBarPct"`
+	MPMin    int `json:"mpMin"`
+	MPMax    int `json:"mpMax"`
 }
 
 // MercAuraFor returns the class's wanted merc aura for a difficulty ("normal", "nightmare", "hell", case-insensitive).
@@ -67,6 +85,23 @@ var classTraits = func() map[string]ClassTraits {
 			}
 		}
 	}
+	for _, n := range classNames {
+		prev := 0
+		for _, r := range m[n].PackBuffer {
+			if r.FromClvl <= prev || r.HP < 0 || r.MPBarPct < 0 || r.MPMin < 0 || r.MPMax < r.MPMin {
+				panic("d2: classtraits.json: bad packBuffer row for " + n)
+			}
+			prev = r.FromClvl
+		}
+	}
+	for _, n := range classNames {
+		if m[n].BaseStr <= 0 {
+			panic("d2: classtraits.json: no baseStr for " + n)
+		}
+	}
+	if m[defaultTraitsRow].StarterArmorStr <= 0 {
+		panic("d2: classtraits.json: the default row has no starterArmorStr")
+	}
 	for _, k := range []string{"normal", "nightmare", "hell", "rogue"} {
 		if m[defaultTraitsRow].MercAura[k] == "" {
 			panic("d2: classtraits.json: the default row has no mercAura " + k)
@@ -93,6 +128,19 @@ func TraitsByName(name string) (ClassTraits, error) {
 	return t, nil
 }
 
+// StrFloorFor is the base Strength a class needs before it can wear the cheapest body armor: Quilted Armor's requirement
+// when the class starts below it (Sorceress, Str 10), else 0 (no floor). An unknown class is an error naming it.
+func StrFloorFor(c Class) (int, error) {
+	t, err := TraitsOf(c)
+	if err != nil {
+		return 0, err
+	}
+	if need := classTraits[defaultTraitsRow].StarterArmorStr; t.BaseStr < need {
+		return need, nil
+	}
+	return 0, nil
+}
+
 // Caster reports the caster trait; false for an unknown class (a corrupt class byte is not a caster, and TraitsOf names it).
 func (c Class) Caster() bool { t, _ := TraitsOf(c); return t.Caster }
 
@@ -102,4 +150,39 @@ func (c Class) ManaNeed() int {
 		return t.ManaNeed
 	}
 	return 1
+}
+
+// PackBufferFor is the spare potions a hero of class c at character level clvl carries in the pack beyond the kit minimum:
+// healing as a count, mana scaled to maxMana with potions of manaRestore each (the early shop's Minor Mana Potion). A level
+// below the class's first row, or a class with no rows, gets none; an unknown class is an error naming it. Unknown max mana
+// (0) with a mana row asks the row's minimum.
+func PackBufferFor(c Class, clvl, maxMana, manaRestore int) (hp, mp int, err error) {
+	t, err := TraitsOf(c)
+	if err != nil {
+		return 0, 0, err
+	}
+	hp, mp = packBufferOf(t.PackBuffer, clvl, maxMana, manaRestore)
+	return hp, mp, nil
+}
+
+// packBufferOf is PackBufferFor over a row list (the class table, or a synthetic one in a test).
+func packBufferOf(rows []PackBufferRow, clvl, maxMana, manaRestore int) (hp, mp int) {
+	var row *PackBufferRow
+	for i := range rows {
+		if rows[i].FromClvl <= clvl {
+			row = &rows[i]
+		}
+	}
+	if row == nil {
+		return 0, 0
+	}
+	hp = row.HP
+	if row.MPBarPct > 0 {
+		mp = row.MPMin
+		if maxMana > 0 && manaRestore > 0 {
+			mp = (maxMana*row.MPBarPct + 100*manaRestore - 1) / (100 * manaRestore)
+		}
+		mp = min(max(mp, row.MPMin), row.MPMax)
+	}
+	return hp, mp
 }

@@ -26,6 +26,7 @@ func (r *Runner) fillRoute(w *task.World, class d2.Class, p *d2.Player) {
 	w.ImbueUseful = class == d2.Barbarian || class == d2.Paladin || class == d2.Assassin
 	w.TowerMinLevel, w.TowerMinLevelMerc, w.TowerNeedsMerc = t.Route.TowerMinLevel, t.Route.TowerMinLevelMerc, t.Route.TowerNeedsMerc != 0
 	r.fillTower(w, t.Route, class, p)
+	r.fillManaKit(w, p)
 	w.RouteBlocked = task.RouteWhy(*w)
 	w.TowerBlocked = r.towerWhy(*w, p)
 	line := task.RouteLine(*w)
@@ -115,17 +116,27 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	}
 	in := r.resInputOpt(s, false) // the watch API calls this too: no sell judgement (sellsnap)
 	w.Potions, _, _ = r.beltAndInv(s)
-	w.Potions += in.Belt.PackHP + in.Belt.PackRV
+	if r.packIsStock(s) { // a pack potion is not drinkable in a fight: it counts once the belt cannot take it (packIsStock)
+		w.Potions += in.Belt.PackHP + in.Belt.PackRV
+	}
 	w.HasTP, w.ManaPotions = in.HasTP, in.Belt.MP
 	r.fillKit(&w, s)
 	w.Caster = s.Player.Class.Caster()
-	if r.e.Tune.Route.ManaKitFit != 0 {
-		// An unknown class has no row: the flat count stays (TraitsOf names the class elsewhere).
-		if t, err := d2.TraitsOf(s.Player.Class); err == nil {
-			w.ManaKitBarPct, w.MaxMana, w.ManaPotRestore = t.ManaKitBarPct, s.Player.MaxMana, minorManaRestore
-		}
-	}
+	r.fillManaKit(&w, s.Player)
 	return &w
+}
+
+// fillManaKit sets the three fields that let the road and tower kit scale the mana floor to the hero's pool (graduated
+// 2026-12-04, knob route.manaKitFit deleted; a class with no percent keeps the flat count). Both World builders call it: the task World (fillRoute) decides the gate
+// and writes the log line, guardWorld serves the orders guard and the facts (probe docs/probes/mana-kit-fit-2026-12-04.md).
+func (r *Runner) fillManaKit(w *task.World, p *d2.Player) {
+	if p == nil {
+		return
+	}
+	// An unknown class has no row: the flat count stays (TraitsOf names the class elsewhere).
+	if t, err := d2.TraitsOf(p.Class); err == nil {
+		w.ManaKitBarPct, w.MaxMana, w.ManaPotRestore = t.ManaKitBarPct, p.MaxMana, minorManaRestore
+	}
 }
 
 // minorManaRestore is the mana a Minor Mana Potion restores, the only mana potion the early shop sells (U: not read from
@@ -200,7 +211,8 @@ func (r *Runner) areaGuardWhy(s *d2.Snapshot, a int) string {
 	return r.admitEnter(s, a)
 }
 
-// areaLeaveWhy is areaGuardWhy for a hero that already stands in area a: the road guard uses its mid-route verdict.
+// areaLeaveWhy is areaGuardWhy for a hero that already stands in area a: the road and the tower guards use their
+// mid-route verdicts.
 func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 	if task.RouteGuarded(task.Area(a)) {
 		if w := r.guardWorld(s); w != nil {
@@ -209,6 +221,19 @@ func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 			}
 		}
 		return r.barracksGuardWhy(s, a)
+	}
+	if task.TowerGuarded(task.Area(a)) {
+		// the tower's mid-route verdict, like the road's: a hero that drank on the way down is not sent home at the floor
+		// it entered with (V lab 2026-12-06, "leaving guarded area 23 first (2 healing potions < 5)", every visit)
+		w := r.guardWorld(s)
+		if w == nil {
+			return ""
+		}
+		why := r.towerWhy(*w, s.Player)
+		if why != "" && why == task.TowerKitWhy(*w) {
+			return task.TowerKitLeaveWhy(*w)
+		}
+		return why
 	}
 	if len(earlyRoutesAt(a)) > 0 {
 		return "" // a hero already in the Underground Passage or the Dark Wood walks on or home: the guard is about entering
@@ -223,7 +248,7 @@ func (r *Runner) areaLeaveWhy(s *d2.Snapshot, a int) string {
 // 2026-11-29, Sorceress sorceress/cold: 11 refusals "1 mana potions < 2" at Black Marsh, the Catacombs never entered, clvl 15 to 16 for
 // 700 virtual minutes).
 func (r *Runner) hopGuardWhy(s *d2.Snapshot, h, cur int) string {
-	if cur != 0 && !r.d.Plan.IsTown(cur) && task.RouteGuarded(task.Area(h)) {
+	if cur != 0 && !r.d.Plan.IsTown(cur) && task.AreaGuarded(task.Area(h)) {
 		return r.areaLeaveWhy(s, h)
 	}
 	return r.areaGuardWhy(s, h)
@@ -280,6 +305,9 @@ func (r *Runner) guardedAreas(s *d2.Snapshot, ex map[int]bool) {
 func (r *Runner) guardedAreasNoFarm(s *d2.Snapshot, ex map[int]bool) string {
 	var why []string
 	r.parkedBossAreas(ex)
+	if w := r.bossGuardExclude(ex, s); w != "" {
+		why = append(why, "bossgate="+w)
+	}
 	if a := r.stalePackArea(s); a != 0 {
 		ex[a] = true // the pack we fled from is still there: level elsewhere until the kit is rebuilt
 		why = append(why, fmt.Sprintf("stalepack=%d", a))
@@ -500,7 +528,11 @@ func (r *Runner) kitPlanOf(s *d2.Snapshot) *task.KitPlan {
 		return nil
 	}
 	hand := pl.Handover(supply.Gold{Sellable: r.sellableCached() > 0, VaultPrompt: r.e.Tune.Loot.VaultSellPrompt != 0})
-	return &task.KitPlan{Healing: pl.MinOf(supply.Healing), Mana: pl.MinOf(supply.Mana), Portals: pl.MinOf(supply.Portal), GoldCarry: pl.MinOf(supply.GoldCarry), Short: pl.Why(), Hand: hand.Reason}
+	slack := 0
+	if pl.ClampedLine(supply.Healing) {
+		slack = 1
+	}
+	return &task.KitPlan{HealingSlack: slack, Healing: pl.MinOf(supply.Healing), Mana: pl.MinOf(supply.Mana), Portals: pl.MinOf(supply.Portal), GoldCarry: pl.MinOf(supply.GoldCarry), Short: pl.Why(), Hand: hand.Reason}
 }
 
 // fillKit counts the kit by the one counter and, at stage 2, attaches the plan.
@@ -509,12 +541,17 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 	// conflict I8): with the belt only a caster with its potions in the pack was refused "0 mana potions" by the quest
 	// gate while the shop saw nothing to buy (run 20261122-190434, 29 minutes stuck).
 	if c, ok := r.supplyCount(s); ok {
-		w.ManaPotions = c.Mana()
+		w.ManaPotions = c.Belt[supply.MP]
+		if r.packIsStock(s) {
+			w.ManaPotions += c.Pack[supply.MP]
+		}
 	}
+	w.BeltTrigger = r.e.Tune.Town.BeltTrigger > 0
 	if !r.kitPlanOn() {
 		return
 	}
 	w.KitPlan = r.kitPlanOf(s)
+	r.relaxKit(w)
 }
 
 // andarielKitOn: the hero is close enough to Andariel's floor in Normal and has not killed her, so the town visits buy the boss
@@ -522,8 +559,10 @@ func (r *Runner) fillKit(w *task.World, s *d2.Snapshot) {
 func (r *Runner) andarielKitOn(s *d2.Snapshot) bool {
 	// While the campaign holds Andariel back (boss.andarielHold, no owner try) the hero levels: the boss floor of 8 closed the Forgotten Tower
 	// Cellars and the road and shuttled it between town and the field (V live 2026-11-25).
-	held := r.e.Tune.Boss.AndarielHold != 0 && !task.TryActive()
-	return s != nil && s.Player != nil && !held && s.Player.Difficulty == d2.Normal && s.Player.Level >= r.andarielLow(s.Player.Class)-2 && !r.killedBoss(task.BossAndy)
+	// With the quest board on the hold does not apply (the board starts her above the act gate level, user decision 2026-12-02),
+	// so the kit is shopped from two levels below that level instead (andarielKitFrom).
+	held := r.e.Tune.Boss.AndarielHold != 0 && !r.questBoardOn() && !task.TryActive()
+	return s != nil && s.Player != nil && !held && s.Player.Difficulty == d2.Normal && s.Player.Level >= r.andarielKitFrom(s.Player.Class)-2 && !r.killedBoss(task.BossAndy)
 }
 
 // bossPurse is the gold a town visit leaves with when the stash has it: the boss profile's gold_carry, 0 outside the boss kit.

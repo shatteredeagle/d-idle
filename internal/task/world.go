@@ -85,9 +85,17 @@ type QuestState struct {
 // guards compare against, already clamped to what the hero can carry, and the line the plan cannot close.
 type KitPlan struct {
 	Healing, Mana, Portals int
-	GoldCarry              int    // the purse the excursion wants when the stash has it (profile gold_carry; the boss profiles)
-	Short                  string // "" = the plan closes every min with the gold owned; else "short of gold: needs N more for healing"
-	Hand                   string // the hand-over of a short-gold plan ("needs N more gold for X: sell, then recovery"); "" when the plan is not short of gold
+	// HealingSlack is the healing potions the road guards forgive below Healing: 1 when the plan's floor was clamped to
+	// the carry limit (a hero that leaves town with exactly the floor drank one in the first fight and the road closed
+	// again, a restock loop: V lab 2026-12-06, Paladin clvl 19-20, 509 potions, 6 < 6). The boss gate stays strict.
+	HealingSlack int
+	// Relax is the healing potions the road guards forgive on top of HealingSlack after the road stayed closed on healing
+	// alone for route.kitRelaxMin game minutes (the self-heal, card potionloop2): a floor the shop and the farm cannot hold
+	// must not loop the hero between town and the field. Set by the bot; the boss gate stays strict.
+	Relax     int
+	GoldCarry int    // the purse the excursion wants when the stash has it (profile gold_carry; the boss profiles)
+	Short     string // "" = the plan closes every min with the gold owned; else "short of gold: needs N more for healing"
+	Hand      string // the hand-over of a short-gold plan ("needs N more gold for X: sell, then recovery"); "" when the plan is not short of gold
 }
 
 // EarlyBlock is why an area of the early road is closed now.
@@ -97,19 +105,22 @@ type EarlyBlock struct {
 }
 
 type World struct {
-	Act            int
-	Difficulty     string
-	Area           Area
-	InTown         bool
-	Dead           bool
-	Level          int
-	Gold           int
-	Potions        int // usable healing potions in belt and pack
-	HasTP          bool
+	Act        int
+	Difficulty string
+	Area       Area
+	InTown     bool
+	Dead       bool
+	Level      int
+	Gold       int
+	Potions    int // usable healing potions in belt and pack
+	HasTP      bool
+	// BeltTrigger (knob town.beltTrigger, treatment): the road and tower kit is the prior art's trigger, not counts: it
+	// lacks only a healing potion once the hero could buy one (env.BeltTriggerReady), and the portal source itself.
+	BeltTrigger    bool
 	KitPlan        *KitPlan              // the town planner's view of the guard kit (knob town.plan >= 2); nil = the constants below
 	ManaPotions    int                   // mana potions in belt and pack
 	MaxMana        int                   // the hero's max mana, for ManaKitBarPct
-	ManaKitBarPct  int                   // percent of max mana the road kit must restore (class trait, knob route.manaKitFit); 0 = the flat count
+	ManaKitBarPct  int                   // percent of max mana the road kit must restore (class trait); 0 = the flat count
 	ManaPotRestore int                   // mana one potion of the kind the shop sells restores
 	Caster         bool                  // the class lives on mana (Sorceress, Necromancer, Druid); the boss gate checks mana for it
 	WPs            map[Area]bool         // waypoints activated
@@ -201,6 +212,13 @@ type World struct {
 	BarracksLifeWaiver                int // levels above BarracksMinLevel after which the life floor is waived (0 = never)
 	// DenMinLevel is the Normal clvl floor of Den of Evil for this class (caster or melee knob, bot fills it); 0 = no class floor.
 	DenMinLevel int
+	// DenNoKitMinLevel overrides the Den entry's kit-less floor (campaign.denNoKitMinLevel, the bot fills it); 0 = the entry's own constant.
+	DenNoKitMinLevel int
+	// KitMinPotions overrides the potion count that counts as a kit (campaign.kitMinPotions, the bot fills it); 0 = kitMinPotions.
+	KitMinPotions int
+
+	// MercHireGold is the purse the merc hire step waits for in Act 2, 3 and 5 (campaign.hireGoldAct2/3/5, the bot fills it); 0 = the step's own constant.
+	MercHireGold [3]int
 
 	NoTownPortal bool // the running step carries Constraints.NoTownPortal (Ancients): no step may plan a town portal
 }
@@ -234,4 +252,12 @@ type Actions interface {
 	Chores(ctx context.Context) error
 	// LevelTo runs one bounded slice of the bot's existing reach_level loop toward the level.
 	LevelTo(ctx context.Context, level int) error
+}
+
+// hireGold is the purse the merc hire step of act 2 (i 0), 3 (1) or 5 (2) waits for: the knob value when set, else def.
+func hireGold(w World, i, def int) int {
+	if g := w.MercHireGold[i]; g > 0 {
+		return g
+	}
+	return def
 }

@@ -1,0 +1,137 @@
+{
+ "version": "didle.scenario/1",
+ "scenarios": [
+  {
+   "id": "arena.andariel.sorceress.from-earned-save",
+   "expect_label": "Earned",
+   "title": "Sorceress starts from her own earned before_andariel save (clvl 18, town of Act 1) and kills Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     3600,
+     3601,
+     3602,
+     3603,
+     3604,
+     3605,
+     3606,
+     3607
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "sorc-earned-before-andariel-2730"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "build": "sorceress_leveling_vitfirst"
+   },
+   "budget": {
+    "virtual_min": 600,
+    "wall_min": 360,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "EARNED start, no setup write: the hero is a byte-identical copy of the corpus set sorc-earned-before-andariel-2730 (lab-played; the before_andariel split snapshot of the earned run 2730 of level.fresh-andariel-sorc-c, clvl 18, game minute 1242, writes after start 0), staged by pre.from_save. Same build and knobs as the row that played it (sorceress_leveling_vitfirst, leveler.gearScore 1), so the label basis can read Earned. One saved hero is one character: the seeds vary only the dungeon and fight RNG after the load, not the hero.",
+   "notes": "Card earnedsave (E3/E4 of docs/probes/earned-snapshots-2026-12-08.md). Seeds 3600 to 3607 registered in data/seeds/heldout.d/earned16.json before any run. U: whether this save loads on the lab d2d build that runs the row (cheap test in docs/probes/earned-save-row-2026-12-08.md). Replaces no official row yet: the official rows keep their setup-equipped kit until a gate run of this one is judged. Paladin has no before_andariel snapshot (the runs 2620 to 2627 ran before the split merged): no Paladin twin.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed from the earned save; the run ends itself on this line"
+    }
+   ]
+  },
+  {
+   "id": "arena.andariel.paladin.from-earned-save",
+   "expect_label": "Earned",
+   "title": "Paladin starts from her own earned before_andariel save (clvl 18, town of Act 1) and kills Andariel, zero setup writes",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/boss/",
+    "internal/combat/",
+    "internal/leveler/",
+    "internal/plandata/"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     3610,
+     3611,
+     3612,
+     3613,
+     3614,
+     3615,
+     3616,
+     3617
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked",
+    "from_save": "pal-earned-before-andariel-2628"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 600,
+    "wall_min": 360,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "EARNED start, no setup write: the hero is a byte-identical copy of the corpus set pal-earned-before-andariel-2628 (lab-played; the before_andariel split snapshot of the earned run 2628 of level.fresh-andariel-b, clvl 18, writes after start 0), staged by pre.from_save. Same build and knobs as the row that played it (sololeveling_paladin_start, leveler.gearScore 1), so the label basis can read Earned. One saved hero is one character: the seeds vary only the dungeon and fight RNG after the load, not the hero.",
+   "notes": "Card palearned, the Paladin twin of arena.andariel.sorceress.from-earned-save (card earnedsave). Seeds 3610 to 3617 registered in data/seeds/heldout.d/earned18.json before any run. U: whether this save loads on the lab d2d build that runs the row (cheap test in docs/probes/earned-save-row-2026-12-08.md, Paladin section). Not an official row: the official rows keep their setup-equipped kit until a gate run of this one is judged.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed from the earned save; the run ends itself on this line"
+    }
+   ]
+  }
+ ]
+}

@@ -293,6 +293,9 @@ The rule of ADR 0011. Power is a character's survival (life, resists, potions, p
 **keeper merc / throwaway merc**:
 ADR 0011: a keeper is a merc that is a build's target merc or wears its target gear (always revived, never replaced to save gold); any other merc is a throwaway (re-hired when the hire price is below the revive price).
 
+**SOLID**:
+A build is solid for an act when the bot kills that act's boss on the held-out seeds: for the first release 8 of 10 fresh seeds per class, one attempt per code version, runner-judged (`release_rule` in `data/seeds/heldout.json`; the older 2 of 3 is a smoke bar, never "solid"). Two named forms, never mixed: **solid (earned)** = the run is EARNED (no setup writes beyond a played clone's save); **kit-solid <class>/T<n> (setup-equipped)** = the run is SETUP-EQUIPPED in the fixed gear tier at the gate's own level, and it may speak for the first release through a runner-judged `official.*` row. Labels and claim wording: `docs/process/labels-and-claims.md`.
+
 ### Agents and process
 
 **SME**:
@@ -399,8 +402,15 @@ One Chain Lightning missile after the first: aimed at the next unit within radiu
 **justhit**:
 Game.exe unit state 0x56, put on a unit struck by a NextHit missile until the missile pass of frame + NextDelay has run. While it is on, every NextHit missile passes the unit by. d2d has no such state, only a per-missile timer. `docs/research/pr-nexthit-v2-addendum.md`.
 
+**mode end tick**:
+The tick at which a monster's attack or hit-recovery mode ends and the next think can run. game.exe ends an attack mode at `max(2, ceil(frames x 256 / rate))` ticks after it starts; d2d truncates the frame length and ends it one tick short for some monsters (Skeleton at Normal: 18 against 19). `docs/research/decomp48-attack-cadence-trace.md`.
+_Related_: **strike tick**.
+
 **pierce**:
 A resistance-reduction stat, for example Cold Mastery's stat 335. It is subtracted from a monster's resistance only when that resistance is under 100, with a floor of -100; it never breaks an immunity (100 or more). It is not a damage bonus. `docs/research/sk-passives-trace.md`.
+
+**strike tick**:
+The tick within an attack animation at which damage is applied (the action marker of the animation). game.exe and d2d agree on it in all 3,072 traced cases, so only the **mode end tick** differs. `docs/research/decomp48-attack-cadence-trace.md`.
 
 **synergy**:
 A bonus to one skill's damage (or duration, for Frozen Armor) per base point spent in other named skills; the feeding skills are listed in Skills.txt columns such as EDmgSymPerCalc. Synergies read base points (**blvl**) only, never gear bonuses. `docs/research/sk-passives-trace.md`.
@@ -498,3 +508,72 @@ A Proving Ground scenario gates only when `stable`; a verdict flip on unchanged 
 
 **Results ledger**:
 The append-only JSONL, one record per Proving Ground run, on the board host; a doc cites a run id. ADR 0027.
+
+### Loop, watch and run terms
+
+Added 2026-12-03 (card trueup) from the cited ADRs and docs; the loop terms were glossary candidates in ADR 0018.
+
+**Expedition**:
+one town-to-town trip of the hero, reported as a Report card. ADR 0018.
+
+**Report card**:
+the summary of one Expedition: zone, length, cost, return, closest call, firsts and tally; shown first on the return screen. ADR 0018.
+
+**Charter**:
+a tally price for an order above the zone's range; a price, never a wall. Without `approve` the order is refused with `charter-needed` and the hero's warning (docs/tally-strip.md).
+
+**Policy sheet**:
+the player's standing chore and stance choices, one sheet per hero, set at hero creation and changeable any time; suboptimal choices are allowed, chores are not questions. ADR 0018, ADR 0019.
+
+**Codex**:
+the Act 1 firsts (areas, monsters, champions, uniques) and their discovery questions; a first can unlock a Senses tier. ADR 0018.
+
+**Pact**:
+an opt-in challenge or difficulty rule paid in the meta layer (tally multiplier, Hall titles, cosmetics); never grants vanilla XP or loot, off in measured runs. ADR 0019.
+
+**Senses**:
+the view-only information tiers of the side-panel minimap (map, enemy dots, bars and names, elite markers), unlocked through a data-driven ladder (docs/senses-unlock.md). ADR 0019.
+
+**Proving Ground**:
+scripted lockstep quest scenarios on d2d used as a merge gate; a scenario gates only when stable. ADR 0020, ADR 0027.
+
+**SETUP-EQUIPPED**:
+the fifth ledger setup tag, between EARNED and SETUP: the gear is written from a fixed table (`data/gearTiers/<class>.json`) before `runstart`, everything else is earned, writes after start are 0. Worded "kills X wearing the fixed <class>/T<n> kit (setup-equipped)", never "uncheated". ADR 0033.
+
+**Unverified**:
+the run label for any run that lacks a runner judgment or has any write after the start; also CHEATED or IMPOSSIBLE runs, an unregistered seed, a dirty tree, a commit not on origin/main, or a result that predates the labels. It carries no weight: the claim is the reporter's word. `docs/process/run-labels.md`.
+
+**Verified**:
+the run label (kit) for a clean run with a declared item set: a fixed gear tier (`pre.gear_tier`) with the worn set confirmed at the run start, which removes drop randomness. Proves bot behaviour and is the comparison when tuning it; roughly the old SETUP-EQUIPPED. "Solid against d2d" rests on it. `docs/process/run-labels.md`.
+
+**Earned**:
+the run label (play) for a clean run on a fresh hero or an EARNED-chain save, no premade item set, items only from play, and the bot equips by a scored comparison (`resource.gearDecisions` and `leveler.gearScore`). Measures overall balance and human-like timings; reported with intervals; the standalone-app claim also needs it. `docs/process/run-labels.md`.
+
+**OFFICIAL / EXPLORATORY**:
+a separate axis printed after the run label ("Verified, OFFICIAL"): official rows have a registered seed, a clean commit on main and a real engine commit and data version; DRYRUN and EXPLORATORY rows do not count for a release claim. It never changes the label. `docs/process/run-labels.md`.
+
+**Vault**:
+the per-hero store of items the bot keeps, sells or equips by player order; tabs with physical grid space, a gold shop and affinity (docs/vault.md, docs/contracts/vault-tabs.md); gold payments follow ADR 0029.
+_Avoid_: "Ethereal Vault" (retired name, UX decision 2026-12-03; "ethereal" is an item property); the page and nav say "Vault".
+
+**Identify**:
+the one word for making an unidentified item show its properties (a scroll, gold or Ether pays; the bot does it in town). Replaces Reveal, revealed and recorded in player text (UX decision 2026-12-03). Code names (`/api/vault/reveal`, `reveal*` keys, the unlock engine's "reveal" of ladder entries) are unchanged and are a different thing: the unlock reveal opens a ladder entry, it never identifies an item.
+
+**Ether**:
+the account-level meta currency (survives heroes and runs; not hero gold), earned from quest hand-ins, firsts, boss kills and milestones and spent in the Vault (docs/ether.md). The Vault page shows the balance as a chip with a tooltip. UNVERIFIED how much of the spending side is live: with vault tabs on the capacity steps are retired (docs/ether.md status).
+
+**Pin**:
+a flag on a Vault item that protects it from the automatic trim when the count-capacity Vault is full, and marks a gear slot as the player's choice; the page shows "Pins N of M" (docs/vault.md). With tabs on there is no pin cap (UNVERIFIED in the UI: the page still draws the counter when the server sends a limit).
+
+**Offer**:
+a request the bot makes to the player that waits for a yes, for example `DifficultyOffer` (go to the next difficulty when ready, internal/watch/difficultydesk.go). UNVERIFIED as a project-wide term: other screens use "proposal" or "question" for the same shape.
+
+**Loadout**:
+the hero's combat skill rotation and the lanes that choose it: a per-hero file `loadout-<hero>.json`, no file means the class example (docs/loadout.md, internal/loadout/README.md). Not the Vault or inventory "sets", which are worn gear.
+
+**Earned automation**:
+an automation of a player choice (auto-equip, quest auto-start, route picker, auto-cube and the like) that is off in player runs until earned: a **hero unlock** (a feat turns it on for that hero) or an **account unlock** (the same feat on N heroes turns it on for every hero of the account, existing and new); once earned it is a per-hero switch in the options, default On. Lab runs lay it on as the **player stand-in** (a median, competent player). ADR 0036.
+_Not to be confused with_: **Earned**, the run label of a clean played run.
+
+**Act segment**:
+the part of a long Proving Ground run spent in one act, reported with its own metrics and judged against the act boss kill inside the time cap (`budget.virtual_min`); `d2scenario acts` prints the rows (docs/probes/actmetrics.md).

@@ -13,7 +13,7 @@ func TestTowerQuestionDoesNotReopenEveryMinute(t *testing.T) {
 	ladder.Install(nil)
 	defer ladder.Install(nil)
 	g := campaignRig(t, &fakeQuests{}, 14)
-	g.e.Tune.Ladder.Enabled = 1
+	g.e.Tune.Ladder.Enabled, g.e.Tune.Ladder.Cards = 1, 1
 	l, err := g.r.EnableLadder("", "askrepeat", nil)
 	if err != nil || l == nil {
 		t.Fatalf("EnableLadder: %v %v", l, err)

@@ -33,6 +33,8 @@ type glanceDoc struct {
 		ID   string `json:"id"`
 		Kind string `json:"kind"`
 		Text string `json:"text"`
+		Sev  string `json:"sev"`
+		Sub  string `json:"sub"`
 	} `json:"needs"`
 }
 
@@ -69,6 +71,24 @@ func httpGet(ctx context.Context, url, token string) ([]byte, error) {
 	return io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 }
 
+// dashboardUp is the real probe: any HTTP answer from the dashboard address counts (a 401 or a redirect also
+// proves the server listens). No token is sent.
+func dashboardUp(ctx context.Context, url string) bool {
+	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return false
+	}
+	c := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	resp, err := c.Do(req)
+	if err != nil {
+		return false
+	}
+	resp.Body.Close()
+	return true
+}
+
 func readyUpdate(root string) (string, bool) {
 	r, err := didleupdate.ReadReady(root)
 	return r.Version, err == nil
@@ -91,24 +111,24 @@ func (p *probe) once(ctx context.Context) {
 		update = "ready"
 		p.N.Notify("update-ready", v, "d.idle: update ready", "Version "+v+" is downloaded. It is installed the next time you start d.idle.")
 	}
-	hero, attention := p.glance(ctx)
-	p.Keeper.setProbe(hero, attention, update)
+	hero, items := p.glance(ctx)
+	p.Keeper.setProbe(hero, items, update)
 }
 
 // glance reads the dashboard once; on any failure it reports nothing new and keeps the earlier edge state.
-func (p *probe) glance(ctx context.Context) (hero string, attention int) {
+func (p *probe) glance(ctx context.Context) (hero string, items []AttentionItem) {
 	tokb, _ := os.ReadFile(p.TokenFile)
 	tok := strings.TrimSpace(string(tokb))
 	if tok == "" {
-		return "", 0 // d2bot has not made the token: the dashboard is not up
+		return "", nil // d2bot has not made the token: the dashboard is not up
 	}
 	b, err := p.Get(ctx, p.Dash+"/api/glance", tok)
 	if err != nil {
-		return "", 0
+		return "", nil
 	}
 	var g glanceDoc
 	if json.Unmarshal(b, &g) != nil {
-		return "", 0
+		return "", nil
 	}
 	switch g.Sentence.Word {
 	case "Dead":
@@ -124,6 +144,10 @@ func (p *probe) glance(ctx context.Context) (hero string, attention int) {
 	now := map[string]bool{}
 	var fresh []string
 	for _, n := range g.Needs {
+		if n.Sev == "info" || n.Sev == "" {
+			continue // a note on the dashboard (points to spend, a farm option), not something the player must act on
+		}
+		items = append(items, AttentionItem{ID: n.ID, Text: n.Text, Hint: n.Sub})
 		now[n.ID] = true
 		if !p.needs[n.ID] {
 			fresh = append(fresh, n.Text)
@@ -137,7 +161,7 @@ func (p *probe) glance(ctx context.Context) (hero string, attention int) {
 		}
 		p.N.Notify("needs-attention", strings.Join(fresh, "|"), "d.idle needs you", body)
 	}
-	return hero, len(g.Needs)
+	return hero, items
 }
 
 func where(place string) string {

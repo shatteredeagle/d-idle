@@ -120,13 +120,13 @@ func (r *Runner) leanEntryWhy(s *d2.Snapshot, a int) string {
 	return ""
 }
 
-// fieldsOfAct lists the non-town areas of the hero's own act in plan order (Blood Moor, Cold Plains, ... in act 1).
+// fieldsOfAct lists the non-town areas of the hero's own act in the hero's own plan order (class steps when it has an active plan) (Blood Moor, Cold Plains, ... in act 1).
 func (r *Runner) fieldsOfAct(s *d2.Snapshot) []int {
 	diff := difficultyName(s.Player.Difficulty)
 	act := s.Player.Act + 1
 	var out, other []int
 	seen := map[int]bool{}
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.d.Plan.stepsFor(diff, planClass(s.Player.Class)) {
 		if r.d.Plan.IsTown(st.Area) || seen[st.Area] {
 			continue
 		}
@@ -157,7 +157,7 @@ func (r *Runner) firstFieldArea(s *d2.Snapshot) int {
 // rules decide when it leaves.
 func (r *Runner) kitFloorWhy(s *d2.Snapshot, a int) string {
 	d := loadPovertyFarm()
-	if d.KitFloor.PotionsBelow <= 0 || s == nil || s.Player == nil || r.e.Tune.Route.EarlyRoute == 0 || s.Player.Difficulty != d2.Normal ||
+	if d.KitFloor.PotionsBelow <= 0 || r.e.Tune.Town.BeltTrigger > 0 || s == nil || s.Player == nil || r.e.Tune.Route.EarlyRoute == 0 || s.Player.Difficulty != d2.Normal ||
 		s.Player.Level < d.KitFloor.FromLevel || a == 0 || a == s.Player.Area || r.d.Plan.IsTown(a) || task.TryActive() || r.corpseRun.Load() {
 		return ""
 	}
@@ -199,10 +199,20 @@ func (r *Runner) recoveryPoorExclude(s *d2.Snapshot, diff string, ex map[int]boo
 	if d.NoPotionGap <= 0 || d.RecoveryFromLevel <= 0 || diff != "normal" || s.Player.Level < d.RecoveryFromLevel || !r.noPotions(s) {
 		return false
 	}
-	for _, st := range r.d.Plan.Steps[diff] {
+	for _, st := range r.allPlanSteps(diff) {
 		if ml := r.recoveryMLvl(st.Area, s.Player.Difficulty); ml > s.Player.Level-d.NoPotionGap {
 			ex[st.Area] = true
 		}
 	}
 	return true
+}
+
+// allPlanSteps are the progression rows and every class plan's steps of diff: a class plan (the Paladin's Act 2 slices)
+// has areas the progression rows lack, and the poverty and home-reach rules must see them too.
+func (r *Runner) allPlanSteps(diff string) []Step {
+	steps := append([]Step(nil), r.d.Plan.Steps[diff]...)
+	for _, cs := range r.d.Plan.ClassSteps[diff] {
+		steps = append(steps, cs...)
+	}
+	return steps
 }

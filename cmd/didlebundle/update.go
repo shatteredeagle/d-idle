@@ -82,7 +82,13 @@ func (u *updater) client() *didleupdate.Client {
 	if u.d.Upd.Client != nil {
 		return u.d.Upd.Client
 	}
-	return &didleupdate.Client{Offline: u.offline(), UserAgent: "didle-updater/" + u.installed()}
+	c := &didleupdate.Client{Offline: u.offline(), UserAgent: "didle-updater/" + u.installed()}
+	// Dev-only drill override (DIDLE_DEV=1 and DIDLE_UPDATE_BASE); a bad value must not fall back to GitHub.
+	if _, err := didleupdate.ApplyBase(c, u.d.Getenv); err != nil {
+		u.warn("%v", err)
+		c.Offline = true
+	}
+	return c
 }
 
 // installed is the first line of the bundle's VERSION file (what the swap compares), else the build's own version.
@@ -279,6 +285,7 @@ func (u *updater) applyLocked() (applyResult, int) {
 	if err := u.recordApplied(res.From, res.To, ready.Seq); err != nil {
 		u.warn("updated, but cannot write %s: %v", filepath.Join(u.data, filepath.FromSlash(stateRel)), err)
 	}
+	u.clearSwapResult()
 	u.say("updated %s -> %s", res.From, res.To)
 	return applyDone, exitOK
 }
@@ -399,7 +406,7 @@ func (u *updater) selfTest(to string) int {
 // startupCheck is the opt-in check (update_check): one request, one message, no download. Failures are a log line.
 func (u *updater) startupCheck(ctx context.Context) {
 	in, code := u.preflightQuiet()
-	if code != exitOK {
+	if code != exitOK || !didleupdate.AutoCheckTake(u.data, time.Now()) { // at most one automatic check a day
 		return
 	}
 	ctx, cancel := context.WithTimeout(ctx, startupCheckMax)
@@ -470,8 +477,15 @@ func helperMain(d deps, bundle, goos string, rollback bool) int {
 		}
 		time.Sleep(500 * time.Millisecond)
 	}
+	op := "update"
+	if rollback {
+		op = "rollback"
+	}
+	// The helper has no console: its result goes into .upd/last-swap.json, which the next start prints.
+	defer helperCleanup(d, u)
 	if err != nil {
 		u.warn("the update helper could not get the data lock: %v", err)
+		_ = u.writeSwapResult(swapResult{Op: op, Step: "lock", Error: "could not get the data lock: " + err.Error(), Kept: keptNote(nil)})
 		return exitFail
 	}
 	defer release()
@@ -489,11 +503,13 @@ func helperMain(d deps, bundle, goos string, rollback bool) int {
 	}
 	if err != nil {
 		u.warn("update helper: %v", err)
+		_ = u.writeSwapResult(swapResult{Op: op, Step: "swap", Error: err.Error(), From: res.From, To: res.To, Kept: keptNote(err)})
 		return exitFail
 	}
 	if err := u.recordApplied(res.From, res.To, seq); err != nil {
 		u.warn("cannot write the update state: %v", err)
 	}
+	u.clearSwapResult()
 	u.say("updated %s -> %s; start didle again", res.From, res.To)
 	return exitOK
 }
@@ -567,4 +583,15 @@ func (s *syncWriter) Write(p []byte) (int, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.w.Write(p)
+}
+
+// helperCleanup runs when the helper ends: it asks the OS to delete the helper's own temp copy after it has
+// exited (a running exe cannot delete itself on Windows) and sweeps older copies of earlier runs.
+func helperCleanup(d deps, u *updater) {
+	if isHelperCopy(d.Exe, d.Tmp) {
+		scheduleSelfDelete(d.Exe)
+	}
+	if d.Tmp != "" {
+		cleanSwapHelpers(d.Tmp, u.now(), d.alive())
+	}
 }

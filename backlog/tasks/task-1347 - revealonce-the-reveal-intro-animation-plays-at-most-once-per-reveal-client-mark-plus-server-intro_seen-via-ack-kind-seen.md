@@ -3,7 +3,7 @@ id: TASK-1347
 title: >-
   revealonce: the reveal intro animation plays at most once per reveal (client
   mark plus server intro_seen via ack kind seen)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T05:58:00Z'
@@ -32,6 +32,7 @@ exclusive: []
 result: "Reveal intro now plays at most once per reveal, not verified live (stub-DOM fake-clock tests only). Client mark in localStorage and a page-level played set (survives the SPA remount), server intro_seen via POST /api/reveals/ack kind seen (additive, never acknowledges, idempotent), card-only for a pending reveal whose intro was seen; Replay from the [?] records nothing; one overlay at a time. Contract vault-tabs updated. U: a bot older than this change reads kind seen as an ack (same binary serves the page, so no skew in practice). Build-specific: none."
 contracts:
   - "vault-tabs"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

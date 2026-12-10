@@ -3,7 +3,7 @@ id: TASK-1499
 title: >-
   palpace2: why the default Paladin reaches only clvl 17-19 in 1200 minutes,
   with 3 data candidates
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T11:45:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Docs only. Paladin stall is route: no merc ever, Act 1 and Minor potions only, 36-63 percent of clvl 15+ minutes in 60-165 xp/min fields vs Catacombs 800-1,100; seed 12 stuck 263 min in the Cloister walk. 3 data candidates; the 3 paldiffs diffs do not touch pace. Read from palproof1 logs; not verified live."
 evidence: "docs/research/paladin-pace-diagnosis-2026-12-02.md"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

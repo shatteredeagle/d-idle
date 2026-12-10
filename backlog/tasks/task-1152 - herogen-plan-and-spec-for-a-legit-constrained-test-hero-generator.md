@@ -1,7 +1,7 @@
 ---
 id: TASK-1152
 title: 'herogen: plan and spec for a legit-constrained test-hero generator'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T16:43:00Z'
@@ -20,6 +20,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Design doc written (docs/design/legit-hero-generator-2026-11-28.md): rule catalogue with V/S/U status, internal/legit API, modes, item scope, tests, risks, six cards, reproducibility spec, ten corrections. Docs only, nothing built, not verified live. No build-specific code; rules read class data from the tables."
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

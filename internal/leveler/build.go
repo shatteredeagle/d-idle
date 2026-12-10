@@ -68,6 +68,9 @@ type Build struct {
 	// LadderOnly names runewords the table's gear and stat targets assume that cannot be made offline (ladder-only in
 	// 1.14d, docs/points.md). They are tagged, not removed: the table is data the player may follow with other gear.
 	LadderOnly []string
+	// Unproven marks a table nobody has measured in a real run (data key "unproven"): the build picker lists it as
+	// experimental and asks for the extra confirmation, whatever its skills' capability tiers say.
+	Unproven bool
 }
 
 // Hotkey is one entry of a build's hotkey plan: bind Skill to Key on Hand ("left" or "right") from clvl FromClvl
@@ -87,6 +90,7 @@ type rawBuild struct {
 	Ammo       string   `json:"ammo"`
 	Hotkeys    []Hotkey `json:"hotkeys"`
 	LadderOnly []string `json:"ladder_only"`
+	Unproven   bool     `json:"unproven"`
 	Rows       []struct {
 		Clvl      int `json:"clvl"`
 		Strength  int `json:"strength"`
@@ -121,6 +125,10 @@ type rawRespec struct {
 		Energy    int `json:"energy"`
 	} `json:"stats"`
 	Why string `json:"why"`
+	// Refund is what the reset gives back: "both" (default, the game's Akara reset), "skills" or "stats" (the d.idle fork's split, NOT game behaviour, only through the `debug respec` verb).
+	Refund string `json:"refund"`
+	// WhenOwned: items that must be owned (>= min) as well as at_clvl (respecwhen.go).
+	WhenOwned []rawGearNeed `json:"when_owned"`
 }
 
 // ParseBuild decodes a build-*.json file.
@@ -129,7 +137,7 @@ func ParseBuild(b []byte) (*Build, error) {
 	if err := json.Unmarshal(b, &rb); err != nil {
 		return nil, err
 	}
-	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly}
+	out := &Build{Name: rb.Build, Class: strings.ToLower(rb.Class), Hotkeys: rb.Hotkeys, Combat: rb.Combat, Ammo: rb.Ammo, LadderOnly: rb.LadderOnly, Unproven: rb.Unproven}
 	if !ammoPaths[rb.Ammo] {
 		return nil, fmt.Errorf("build %s: unknown ammo path %q", rb.Build, rb.Ammo)
 	}
@@ -283,15 +291,19 @@ const (
 	FallbackV2 = "fallback-lightning-v2"
 	FallbackV3 = "fallback-lightning-v3"
 	PaladinV2  = "paladin-normal30-v2"
-	// SorceressNormal30 is the fresh Sorceress table since sorcready2 (user decision 2026-11-10; it replaced FallbackV2).
+	// SorceressNormal30 is the cold Charged Bolt table, the fresh Sorceress table from sorcready2 (2026-11-10) to
+	// 2026-12-04; now an opt-in selected by name (owner decision 2026-12-04, card sorcfireball).
 	SorceressNormal30 = "sorceress_normal30"
+	// SorceressFireBall is the fresh Sorceress table since 2026-12-04 (owner decision, card sorcfireball; evidence
+	// docs/probes/sorceress-atk-arena-2026-12-03.md): Fire Bolt then Fire Ball, profile sorceress/fire.
+	SorceressFireBall = "sorceress_normal30_atk"
 )
 
 // v2Rows is the last clvl whose rows the BUILDV2 tables changed.
 const v2Rows = 15
 
 // freshBuild is the BUILDV2 table of a class that has one; a fresh character gets it, an existing one keeps its table.
-var freshBuild = map[string]string{"sorceress": SorceressNormal30, "paladin": PaladinV2}
+var freshBuild = map[string]string{"sorceress": SorceressFireBall, "paladin": PaladinV2}
 
 // OwnedSkills maps the skills the player owns to their levels by skills.txt name (nil without tables).
 func OwnedSkills(db *data.DB, p *d2.Player) map[string]int {
@@ -309,7 +321,7 @@ func OwnedSkills(db *data.DB, p *d2.Player) map[string]int {
 
 // SelectBuild is the table of a class when the config names none: the BUILDV2 table for a fresh character (level 1, or
 // every owned skill also in the new table), else the class default (DefaultBuildName). A character that already owns a
-// skill the new table dropped (Soaky: Static Field, Paladin: Holy Fire or Resist Fire) keeps its old table, so a table
+// skill the new table dropped (Sorceress: Charged Bolt, since the Fire Ball table buys Static Field; Paladin: Holy Fire or Resist Fire) keeps its old table, so a table
 // switch never spends points differently from what the character has already bought. The check uses the embedded tables.
 func SelectBuild(class string, level int, owned map[string]int) string {
 	class = strings.ToLower(class)
@@ -326,12 +338,12 @@ func SelectBuild(class string, level int, owned map[string]int) string {
 	if err1 != nil || err2 != nil {
 		return legacy
 	}
-	// Only the rows up to clvl v2Rows differ (rows after that are copies of the old table).
+	// A skill the new table buys at any level keeps the hero on it: the old check looked at the new table's rows up to
+	// clvl v2Rows only, so a Fire Ball Sorceress who bought the table's own clvl 23 Telekinesis moved to the legacy
+	// Charged Bolt table at clvl 23 (BUILDDRIFT, TestEveryTableStaysOnItsRows). Only a skill the new table never buys
+	// and the legacy rows up to v2Rows do (Charged Bolt, Holy Fire) marks a hero that began on the legacy table.
 	inNew := map[string]bool{}
 	for _, r := range nb.Rows {
-		if r.Clvl > v2Rows {
-			break
-		}
 		for _, s := range r.Skills {
 			inNew[s.Skill] = true
 		}

@@ -139,7 +139,7 @@ func TestAutoNeverOnUnknownReadiness(t *testing.T) {
 }
 
 func TestAutoNeverWithoutTheFlagOrForANeverQuest(t *testing.T) {
-	a := newAutoRig(t, "Paladin", 20, opts(0))
+	a := newAutoRig(t, "Paladin", 6, opts(0))
 	if act := a.tickAuto(calm); act.Kind != AutoNone {
 		t.Fatalf("no flag: %+v", act)
 	}
@@ -477,6 +477,31 @@ func TestAutoCancelledCountdownRecordsReason(t *testing.T) {
 			a.tickAuto(calm)
 			if w := a.x.AutoState().Why; !strings.Contains(w, "cancelled: the offer is gone") {
 				t.Fatalf("why %q", w)
+			}
+		})
+	}
+}
+
+// quests.autoAll (card appprog): with no player opt-in the allowed quest starts by itself, the never quest does not, and
+// the desk shows the quest as auto. Without the knob nothing changes (TestAutoNeverWithoutTheFlagOrForANeverQuest).
+func TestAutoAllStartsWithoutTheOptIn(t *testing.T) {
+	for _, bd := range builds {
+		t.Run(bd.class, func(t *testing.T) {
+			o := opts(0)
+			o.All = true
+			a := newAutoRig(t, bd.class, 6, o)
+			act := a.tickAuto(calm)
+			if act.Kind != AutoStarted || act.Quest != den {
+				t.Fatalf("act %+v", act)
+			}
+			if p := a.plan(); len(p.Auto) != 0 {
+				t.Fatalf("the knob wrote an opt-in record: %+v", p.Auto)
+			}
+			for _, a2 := range []AutoOptions{opts(0)} {
+				b := newAutoRig(t, bd.class, 6, a2)
+				if act := b.tickAuto(calm); act.Kind != AutoNone {
+					t.Fatalf("knob off started %+v", act)
+				}
 			}
 		})
 	}

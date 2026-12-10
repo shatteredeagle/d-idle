@@ -55,15 +55,23 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 		cfg.DisableObserve = []string{"kill", "drop", "potion"}
 	}
 	cfg = withGearPolicy(withPlayerTuning(cfg, o.ladder))
-	tune, warns, err := cfg.BuildTuning()
+	mi, overlay, err := bot.StartOverlay(cfg)
 	if err != nil {
 		return err
 	}
+	tune, warns, err := cfg.BuildTuningWith(mi.Mode, overlay, "")
+	if err != nil {
+		return err
+	}
+	log.Info(bot.ModeLine(mi, overlay, ""))
 	for _, w := range warns {
 		log.Warn("tuning knob skipped", "detail", w)
 	}
 	tuner, err := bot.NewTuner(&tune, cfg, filepath.Join(ip.State(), "tuning.json"), ladderPost(o.ladder))
 	if err != nil {
+		return err
+	}
+	if err := tuner.SetMode(mi.Mode, overlay.Values("")); err != nil {
 		return err
 	}
 	g, err := openGame(ctx, o, log)
@@ -153,6 +161,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 		log.Warn("difficulty go state unreadable, starting without it", "err", err)
 	}
 	ref.p.Store(runner)
+	runner.SetModeApply(bot.NewModeApply(tuner, log))
 	wireGoldFarm(ref, runner)
 	wireQuestBoard(ip.State(), ref, runner, log.Info)
 	wirePoints(ip.State(), charName(), ref, runner, e, nil, db, nil)
@@ -176,7 +185,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	o.ladder.supportKnobs, o.ladder.supportLayout = func() any { return tuner.Snapshot().Values }, o.layout
 	o.ladder.inv = invAPI(ref.inv)
 	o.ladder.skills = skillsAPI(db, ref)
-	o.ladder.loadout = wireLoadout(ip.State(), charName, bh.combat, ref, log).api()
+	o.ladder.loadout = wireLoadout(ip.State(), charName, bh.combat, ref, db, log).api()
 	o.ladder.art = artSource(gameDir, o.data, db)
 	o.ladder.repair, o.ladder.farm = ref.rep, ref.gf
 	o.ladder.quests = ref.qd

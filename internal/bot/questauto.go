@@ -10,7 +10,8 @@ import (
 
 func (r *Runner) questAutoOptions() questboard.AutoOptions {
 	q := r.e.Tune.Quests
-	return questboard.AutoOptions{DelaySec: q.AutoDelaySec, AwayMin: q.AwayMin, HoldMin: q.AutoHoldMin, GapMin: q.AutoGapMin, DayCap: q.AutoDayCap}
+	return questboard.AutoOptions{DelaySec: q.AutoDelaySec, AwayMin: q.AwayMin, HoldMin: q.AutoHoldMin, GapMin: q.AutoGapMin, DayCap: q.AutoDayCap,
+		ReleaseMin: q.ParkReleaseMin, ReleaseRetries: q.ParkReleaseRetries, All: q.AutoAll == 1}
 }
 
 // noteQuestHold tells the board the player paused, resumed or reset: no auto-start for quests.autoHoldMin minutes.
@@ -61,5 +62,15 @@ func (r *Runner) questResumeInput(snap *d2.Snapshot) questboard.ResumeInput {
 		Recovery:  r.recoveryActive(),
 		LifePct:   snap.Player.Life * 100 / max(snap.Player.MaxLife, 1),
 		LastDeath: died,
+		Level:     r.QuestLevel(),
 	}
+}
+
+// questDropRequires is the one data cross term the knob quests.staffNeedsRadament 0 removes: the Horadric Staff quest's
+// lock on Radament. Nil with the default, so the board is unchanged.
+func (r *Runner) questDropRequires() map[string][]string {
+	if r.e.Tune.Quests.StaffNeedsRadament != 0 {
+		return nil
+	}
+	return map[string][]string{"horadric_staff": {"radament"}}
 }

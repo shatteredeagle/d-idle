@@ -1,8 +1,8 @@
 {
   "repo": "shatteredeagle/d2d-didle",
-  "tag": "didle-line-20261203",
-  "commit": "cbd04ef7bb9bc14400d8d9b84071ace69a046f6b",
-  "run_id": 46873038160,
+  "tag": "didle-line-20261209",
+  "commit": "e882f88bd1ee578dd1b92091306db8591ea0c9a7",
+  "run_id": 48359079011,
   "artifacts": {
     "linux": "d2d-Linux",
     "windows": "d2d-Windows"
@@ -26,5 +26,12 @@
       "libc.so.6", "libm.so.6", "libgcc_s.so.1", "libstdc++.so.6", "ld-linux-x86-64.so.2", "libcurl.so.4"
     ]
   },
-  "licenses_dir": "release/licenses"
+  "licenses_dir": "release/licenses",
+  "mac": {
+    "branch": "didle/mac-artifact",
+    "commit_prefix": "a2b3c04428",
+    "run_id": 48359102245,
+    "artifact": "d2d-macOS-arm64-macos-15",
+    "max_minos": "15.0"
+  }
 }

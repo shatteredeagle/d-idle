@@ -1,0 +1,18 @@
+{
+ "mercchores": {
+  "key": "mercchores",
+  "boss": "Andariel",
+  "difficulty": "normal",
+  "decided": "2026-12-06 (coordinator brief, card mercchores)",
+  "registered": "2026-12-06, before any run of this block",
+  "state": "fresh (7840-7851 and 7860-7871 appear in no heldout file, no other worktree and no lab job)",
+  "claim": "Regression control for agent/mercchores (act gate met lifts the margin wall, merc revive after the repair, merc watch off for the Andariel run, merc-down leave gap 5 s). Does the Paladin or Sorceress dressed-kit arena cell at clvl 18 regress, and does any verdict flip between base and tip?",
+  "judge": "runner result file per run (boss_killed, no_writes, worn_start_ok); the arena gate semantics are unchanged by the card",
+  "attempts": "one run per seed per arm; BLOCKED or lab-refused runs are rerun unchanged",
+  "arms": "base = origin/main ac8fb84a7; tip = agent/mercchores. Same seeds in both arms, same host (the M1 Mac) for all arms. Setup is clvl 18, declared T18 kit (-gear auto), merc on, retreat on, belt hp1,hp1,mp1,mp1 for the Sorceress, from town, budget 45: CHEATED/IMPOSSIBLE setup, mechanics and direction only.",
+  "cells": {
+   "paladin": [7840, 7841, 7842, 7843, 7844, 7845, 7846, 7847, 7848, 7849, 7850, 7851],
+   "sorceress": [7860, 7861, 7862, 7863, 7864, 7865, 7866, 7867, 7868, 7869, 7870, 7871]
+  }
+ }
+}

@@ -20,6 +20,7 @@ type Tuning struct {
 	LowManaWaitMs   int // wait this long when nothing can be done but wait
 	WaitMaxSec      int // longest single stretch of waiting for mana inside a fight
 	BackoffMaxSteps int // consecutive back-off steps after which the melee fallback ignores pack size and danger 2; 0 = never
+	IdleBasicClvl   int // below this clvl a caster with no mana potion swings the free basic attack instead of waiting (card manaidle); 0 = off
 
 	// PotionPolicy
 	DrinkLifePct      int
@@ -57,6 +58,7 @@ type Tuning struct {
 	ManaPaysCasts    int
 	MinFieldBeltPct  int
 
+	GearGateLevel, PotionTripMinGold                                                        int
 	GearGateMode, GearRiskMedium, GearRiskHigh, GearDeathsHigh, EarlyGearMax, GearDecisions int
 	PointsApi, PointsDecisions                                                              int
 	TripBudget                                                                              int
@@ -67,6 +69,7 @@ type Tuning struct {
 	RecoveryXPEarly, RecoveryKitGate, PovertySellMin, RecoveryEndOnKit                                                                                                                                                            int
 	KitGateLevel, KitMinHP, KitMinMP, KitTripCap                                                                                                                                                                                  int
 	BeltPlan, BeltCol1, BeltCol2, BeltCol3, BeltCol4                                                                                                                                                                              int // the belt plan knob (beltspec.go)
+	BeltRefillSec, BeltRefillRadius, PackBufferPct, PackBufferGold, PackBufferKeepCells, PackBufferLowPct                                                                                                                         int
 	BRAttempts, BRLevelGap                                                                                                                                                                                                        int
 }
 
@@ -93,6 +96,7 @@ func Knobs() []env.Knob {
 		k("lowManaWaitMs", "Low-mana wait", "ms", "Wait when out of mana and nothing else is possible.", d.LowManaWaitMs, 300, 2000, false),
 		k("waitMaxSec", "Longest wait in a fight", "s", "Longest stretch of waiting for mana inside a fight before retreating.", d.WaitMaxSec, 2, 30, false),
 		k("backoffMaxSteps", "Back-off cap", "steps", "Consecutive out-of-mana back-off steps before a weak caster swings its weapon instead of running on (any pack size, danger below 3, life above the melee line). 0 = never.", d.BackoffMaxSteps, 0, 30, false),
+		k("idleBasicClvl", "Free basic attack instead of waiting", "clvl", "Below this character level a caster that is out of mana, holds no mana potion and has a weapon swings it instead of waiting for mana (any pack size, danger below 2, life above the melee line; Kolbot-SoloPlay issue 31). 0 = off.", d.IdleBasicClvl, 0, 30, false),
 		k("recoveryManaFloor", "Recovery mana potions", "count", "While recovering, a caster may also buy mana potions up to this many (belt plus pack), after the healing floor. 0 = none.", d.RecoveryManaFloor, 0, 4, true),
 		k("poorGold", "Poor below", "gold", "Below this gold life potions come before mana potions.", d.PoorGold, 50, 500, true),
 		k("reserveGold", "Gold reserve", "gold", "Never spend below this on potions.", d.ReserveGold, 0, 200, true),
@@ -114,6 +118,8 @@ func Knobs() []env.Knob {
 		k("manaPaysCasts", "Casts that skip a mana potion", "casts", "Below the mana drink line a caster skips the potion while its mana still pays this many casts of the cheapest spell. 0 = drink at the line regardless (veteran play: drink at 30 percent before the skill swap).", d.ManaPaysCasts, 0, 6, false),
 		k("minFieldBeltPct", "Min belt to leave town", "%", "Leave town for the field only with at least this percent of the planned healing potions (unless poor, then Blood Moor only). 0 = off.", d.MinFieldBeltPct, 0, 100, true),
 		k("gearGateMode", "Gear gate mode", "0/1", "0 = hard gate (no weapon, no body armor or no potions and no gold closes the field), 1 = graded risk model (docs/gear-gate.md).", d.GearGateMode, 0, 1, true),
+		k("gearGateLevel", "Gear gate: potions count from clvl", "clvl", "From this character level missing potions and gold count against the character in the gear gate (graded risk points, or the hard gate's destitute rule); below it a fresh hero is never gated on them (a fresh hero has no armor and few potions). Blocks: a clvl 5+ hero with no potion and no gold is gated to the safe field (and a death there is judged unfavorable). Prior art: Kolbot-SoloPlay C19 (potion check needs clvl above 2) and SoloLeveling D4 (trip from clvl 3), priorart-soloplay-gates-2026-12-08.md and priorart-sololeveling-gates-2026-12-08.md, both S. H08/gear gate in docs/research/gates-hardcoded-2026-12-08.md; the old constant 5.", d.GearGateLevel, 1, 30, true),
+		k("potionTripMinGold", "Potion buy / trip minimum gold", "gold", "Below this gold no potion is bought and no potion trip is raised (poverty and low-gold sell chores do not stock potions either). Blocks: a hero with less than a Minor Healing Potion's price never queues the potion step. The shop price is arithmetic (30, VERIFIED LIVE), but SoloPlay C18 buys nothing under 450 gold and C19 checks potions only above 1000 gold (priorart-soloplay-gates-2026-12-08.md, S); SoloLeveling D4 restocks above 500 gold. H08 in docs/research/gates-hardcoded-2026-12-08.md; the old constant 30.", d.PotionTripMinGold, 1, 1500, true),
 		k("gearRiskMedium", "Gear risk medium at", "points", "Risk points at which gear risk is medium (logged, rebuy priority).", d.GearRiskMedium, 1, 10, false),
 		k("gearRiskHigh", "Gear risk high at", "points", "Risk points at which gear risk is high and only the first field is open.", d.GearRiskHigh, 2, 20, false),
 		k("gearDeathsHigh", "Deaths that add gear risk", "deaths", "Deaths in the hour or in one area from which deaths add gear risk. Dying is normal: a few change nothing.", d.GearDeathsHigh, 2, 10, true),
@@ -143,6 +149,12 @@ func Knobs() []env.Knob {
 		k("kitMinMP", "Minimum kit mana potions", "count", "Minimum kit from kitGateLevel: mana potions in the belt. Advisor range 3-4. Casters only (a build that needs no mana is not asked).", d.KitMinMP, 0, 4, true),
 		k("kitTripCap", "Kit trips before proceeding", "trips", "Kit town trips with the kit still incomplete before the bot proceeds anyway and logs kitgate-skip.", d.KitTripCap, 1, 5, false),
 		k("povertySellMin", "Poverty sell trip items", "items", "A poor character walks to town to sell junk only with this many sellable items (XPGAP: 4-item trips netted +23 gold for 3.5 minutes). 0 = built-in 4 on foot, 6 with a portal scroll.", d.PovertySellMin, 0, 16, true),
+		k("beltRefillSec", "Field belt refill spacing", "s", "Seconds between field belt refills: potions in the pack move to free belt slots (the only potions a fight can drink) when no hostile is near. 0 = no field refill (town chores still fill the belt).", d.BeltRefillSec, 0, 600, true),
+		k("beltRefillRadius", "Field belt refill calm radius", "subtiles", "Hostile-free radius a field refill needs when the belt holds none of a potion kind the pack has (a thin belt cannot wait for the wide sweep radius to clear).", d.BeltRefillRadius, 4, 40, true),
+		k("packBufferPct", "Pack buffer size", "%", "Spare potions carried in the pack on top of the kit minimum, as a percent of the class table (d2.PackBufferFor: healing by level, mana scaled to max mana). A town visit buys them after the kit when the gold allows; 0 = no pack buffer.", d.PackBufferPct, 0, 200, true),
+		k("packBufferGold", "Pack buffer gold floor", "gold", "A spare potion is bought only while this much gold stays in the purse afterwards, so the buffer never takes the money of the kit, a portal scroll or a repair.", d.PackBufferGold, 0, 1000, true),
+		k("packBufferKeepCells", "Pack buffer keeps cells free", "cells", "Free inventory cells the spare potions leave (they take one cell each and do not stack), so loot and scrolls still fit.", d.PackBufferKeepCells, 0, 20, true),
+		k("packBufferLowPct", "Pack buffer trip below", "%", "A hero in the field goes to town to top the buffer up when the spare potions fall below this percent of the target and the gold covers the refill. 0 = no buffer trip.", d.PackBufferLowPct, 0, 100, true),
 		k("brAttempts", "Blood Raven attempts", "count", "Blood Raven attempts before the bot waits for more levels (or skips her). 0 = unlimited. SME: 2-3.", d.BRAttempts, 0, 6, false),
 		k("brLevelGap", "Blood Raven retry levels", "levels", "Levels to gain after the last attempt before the Blood Raven budget renews. SME: clvl+2.", d.BRLevelGap, 1, 6, true),
 		k("beltPlan", "Belt plan", "template", "What the four belt columns hold. 0 = the build's own plan, 1 balanced (healing, healing, mana, rejuvenation), 2 all healing, 3 all mana (risky: no healing potion is bought), 4 three healing to one mana, 5 one to one, 6 rejuvenation only. Tier follows the level and the potion tier option. docs/belt-plan.md.", d.BeltPlan, 0, 6, false),
@@ -162,24 +174,26 @@ func FromEnv(t env.Tuning) Tuning {
 		RestStartManaPct: r.RestStartManaPct, CastsPerMonster: r.CastsPerMonster, RestMaxSec: r.RestMaxSec,
 		EngageLifePct: r.EngageLifePct, MinEngageLifePct: r.MinEngageLifePct, RetreatDanger: r.RetreatDanger, HPReserve: r.HPReserve,
 		EconomyManaPct: r.EconomyManaPct, MeleeMinLifePct: r.MeleeMinLifePct, MeleeMaxPack: r.MeleeMaxPack,
-		LowManaWaitMs: r.LowManaWaitMs, WaitMaxSec: r.WaitMaxSec, BackoffMaxSteps: r.BackoffMaxSteps,
+		LowManaWaitMs: r.LowManaWaitMs, WaitMaxSec: r.WaitMaxSec, BackoffMaxSteps: r.BackoffMaxSteps, IdleBasicClvl: r.IdleBasicClvl,
 		DrinkLifePct: c.DrinkLifePct, DrinkRejuvPct: c.DrinkRejuvPct, DrinkRejuvBossPct: c.DrinkRejuvBossPct, ChampionEarlyPct: c.ChampionEarlyPct, ChickenPct: c.ChickenPct, ChickenHell: c.ChickenHellPct, DrinkManaPct: c.DrinkManaPct,
 		PoorGold: r.PoorGold, ReserveGold: r.ReserveGold, PotionGoldPct: r.PotionGoldPct, HPFirst: r.HPFirst, MPFirst: r.MPFirst,
 		TripHPMin: r.TripHPMin, TripMPMin: r.TripMPMin, TripMinGold: r.TripMinGold, FutileStep: r.FutileStep, TripHealPct: r.TripHealPct,
 		MercDeadPack: r.MercDeadPack,
 		FleeLifePct:  r.FleeLifePct, KitTPGold: r.KitTPGold, KitPotionGold: r.KitPotionGold, PovertyMargin: r.PovertyMargin, PovertyLevels: r.PovertyLevels,
 		RetreatBelt: r.RetreatBelt, RetreatCountPack: r.RetreatCountPack, ManaPaysCasts: r.ManaPaysCasts, MinFieldBeltPct: r.MinFieldBeltPct,
+		GearGateLevel: r.GearGateLevel, PotionTripMinGold: r.PotionTripMinGold,
 		GearGateMode: r.GearGateMode, GearRiskMedium: r.GearRiskMedium, GearRiskHigh: r.GearRiskHigh, GearDeathsHigh: r.GearDeathsHigh, EarlyGearMax: r.EarlyGearMax, GearDecisions: r.GearDecisions, PointsApi: r.PointsApi, PointsDecisions: r.PointsDecisions,
 		TripBudget: r.TripBudget, TripWindowMin: r.TripWindowMin, TripGoldFloor: r.TripGoldFloor,
 		RecoveryOn: r.RecoveryOn, RecoveryKitGold: r.RecoveryKitGold, RecoveryTargetGold: r.RecoveryTargetGold,
 		RecoveryMaxMin: r.RecoveryMaxMin, RecoveryCooldownMin: r.RecoveryCooldownMin, RecoveryStallMin: r.RecoveryStallMin, RecoveryStallGold: r.RecoveryStallGold, RecoveryStallHoldMin: r.RecoveryStallHoldMin, RecoveryPotionFloor: r.RecoveryPotionFloor, RecoveryManaFloor: r.RecoveryManaFloor, RecoveryXPPick: r.RecoveryXPPick, RecoveryMaxAreaAbove: r.RecoveryMaxAreaAbove, RecoveryXPEarly: r.RecoveryXPEarly, RecoveryKitGate: r.RecoveryKitGate, KitGateLevel: r.KitGateLevel, KitMinHP: r.KitMinHP, KitMinMP: r.KitMinMP, KitTripCap: r.KitTripCap, PovertySellMin: r.PovertySellMin, RecoveryEndOnKit: r.RecoveryEndOnKit, BRAttempts: r.BRAttempts, BRLevelGap: r.BRLevelGap,
+		BeltRefillSec: r.BeltRefillSec, BeltRefillRadius: r.BeltRefillRadius, PackBufferPct: r.PackBufferPct, PackBufferGold: r.PackBufferGold, PackBufferKeepCells: r.PackBufferKeepCells, PackBufferLowPct: r.PackBufferLowPct,
 		BeltPlan: r.BeltPlan, BeltCol1: r.BeltCol1, BeltCol2: r.BeltCol2, BeltCol3: r.BeltCol3, BeltCol4: r.BeltCol4,
 	}
 }
 
 // Gear is the graded gear-gate tuning.
 func (t Tuning) Gear() GearTune {
-	return GearTune{Mode: t.GearGateMode, MediumAt: t.GearRiskMedium, HighAt: t.GearRiskHigh, DeathsHigh: t.GearDeathsHigh, EarlyMax: t.EarlyGearMax, Player: t.GearDecisions == 0}
+	return GearTune{Mode: t.GearGateMode, GateLevel: t.GearGateLevel, MediumAt: t.GearRiskMedium, HighAt: t.GearRiskHigh, DeathsHigh: t.GearDeathsHigh, EarlyMax: t.EarlyGearMax, Player: t.GearDecisions == 0}
 }
 
 // BotDecidesGear says whether the bot may make equipment decisions (gear.decisions = bot). The default is the player.

@@ -51,7 +51,15 @@ func (m moverAdapter) TeleportToArea(ctx context.Context, levelNo int) error {
 
 type fighterAdapter struct{ f *combat.Fighter }
 
+// SetBoard tells the fighter a board boss script runs (the path field of a boss kill line, docs/journal.md).
+func (a fighterAdapter) SetBoard(on bool) { a.f.SetBoard(on) }
+
 func (a fighterAdapter) IsIgnored(id uint32, dist float64) bool { return a.f.IsIgnored(id, dist) }
+
+// HostilesNear feeds the engage journal (journal.go engagePreempt asserts it; without it the pre-emption log is silently off).
+func (a fighterAdapter) HostilesNear(snap *d2.Snapshot, dist int) int {
+	return a.f.HostilesNear(snap, dist)
+}
 
 // ProfileErr feeds the invariant monitor (no-combat-profile).
 func (a fighterAdapter) ProfileErr() error { return a.f.ProfileErr() }
@@ -107,6 +115,9 @@ func (a fighterAdapter) SetDeathWeights(w combat.DeathWeights) { a.f.SetDeathWei
 
 // SetWalking tells the fighter the bot is on a travel or quest walk (the crowd-abandon rule applies to walks).
 func (a fighterAdapter) SetWalking(on bool) { a.f.SetWalking(on) }
+
+// Staged reports a boss staging portal open (combat.Fighter.SetStaged): the potion burst rule stays a drink then (internal/bot/earlyexit.go bossStaged).
+func (a fighterAdapter) Staged() bool { return a.f.Staged() }
 
 // ArmyFacts passes the army facts to the arbiter view (card dlv-stance-army).
 func (a fighterAdapter) ArmyFacts(s *d2.Snapshot) map[string]int { return a.f.ArmyFacts(s) }
@@ -199,7 +210,10 @@ func (a townAdapter) Chores(ctx context.Context, p bot.ChorePlan) (bot.ChoreRepo
 	// Every visit may restock: the shop chore checks its own need, so a trip that came for a quest, a heal or a full
 	// pack still buys the town portal and the potion kit when gold allows (G1 attempt 6).
 	tp := town.ChorePlan{Heal: p.Heal, Identify: p.Identify, Sell: p.Sell, Potions: true, Scrolls: true, Repair: p.Repair,
-		Stash: p.Stash, Gold: true, Insure: p.Insure, Ammo: true, Force: p.Poverty, PotionFloor: p.PotionFloor, ReserveGold: p.ReserveGold, Antidotes: p.Antidotes, KitHealing: p.KitHealing, KitMana: p.KitMana, BossPurse: p.BossPurse}
+		Stash: p.Stash, Gold: true, Insure: p.Insure, Ammo: true, Force: p.Poverty, PotionFloor: p.PotionFloor, ReserveGold: p.ReserveGold, Antidotes: p.Antidotes, KitHealing: p.KitHealing, KitMana: p.KitMana, BufHealing: p.BufHealing, BufMana: p.BufMana, BossPurse: p.BossPurse}
+	if p.Revive != nil {
+		tp.Revive = p.Revive
+	}
 	rep, err := a.t.Chores(ctx, tp)
 	out := bot.ChoreReport{}
 	for _, s := range rep.Steps {
@@ -218,9 +232,9 @@ func (a townAdapter) Chores(ctx context.Context, p bot.ChorePlan) (bot.ChoreRepo
 		}
 	}
 	if err == nil && p.Poverty {
-		budget := max(rep.GoldAfter-p.GoldFloor, 0)
-		rb, rerr := a.t.Rebuy(ctx, budget)
-		a.e.Log.Info("poverty rebuy", "budget", budget, "equipped", rb.Equipped, "missing", rb.Missing, "spent", rb.Spent, "errors", rb.Errors)
+		budget := rep.GoldAfter
+		rb, rerr := a.t.PovertyRebuy(ctx, p.GoldFloor)
+		a.e.Log.Info("poverty rebuy", "budget", budget, "purse", p.GoldFloor, "equipped", rb.Equipped, "missing", rb.Missing, "spent", rb.Spent, "errors", rb.Errors)
 		out.Blocked = rb.Blocked
 		out.NeedStr, out.NeedDex = rb.NeedStr, rb.NeedDex
 		if rerr != nil {
@@ -415,7 +429,6 @@ func (a townAdapter) SupplyPlan(s *d2.Snapshot, profile string, reserve int) (su
 	return a.t.SupplyPlan(s, profile, reserve)
 }
 
-// SetRewardHold forwards the quest-reward hold to the town (bot/rewardhold.go).
-func (a townAdapter) SetRewardHold(held map[int]string, note func(what, need string)) {
-	a.t.SetRewardHold(held, note)
-}
+// FightDepth and NestRefusals feed the bot's stall watch (bot.nestProbe, card stallwatch).
+func (a fighterAdapter) FightDepth() int     { return a.f.FightDepth() }
+func (a fighterAdapter) NestRefusals() int64 { return a.f.NestRefusals() }

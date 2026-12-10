@@ -2,10 +2,19 @@ package data
 
 import (
 	"fmt"
+	"log/slog"
 	"sort"
 	"strconv"
 	"strings"
+	"sync/atomic"
 )
+
+// statFallbacks counts the property lines worded by the generic fallback ("Unknown property ...") since the process started.
+var statFallbacks atomic.Int64
+
+// StatFallbacks is how many property lines had no wording and were shown by the generic fallback line instead (each one is also
+// logged at debug level), so a gap in the descfunc table is visible instead of a silently shorter tooltip.
+func StatFallbacks() int64 { return statFallbacks.Load() }
 
 // StatLines words an item's property list, d2d's "stat:param:value;..." (value as the game keeps it), with the game's own
 // itemstatcost columns (descpriority, descfunc, descval, descstrpos/neg, descstr2) and string table, the way the item
@@ -15,8 +24,8 @@ import (
 // a per-level value; 13 class skills, 14 skill tabs, 15 chance to cast, 16 aura, 19 a printf string, 20 and 21 negated, 24
 // charges, 27 and 28 one skill), plus the grouped lines the game builds out of several stats (All Resistances, the damage
 // ranges, poison over time). U: the string KEYS of the grouped lines and of 13 and 14 were not read from a real install here.
-// A stat or a descfunc this file does not know is left out, never worded by guess: a missing key, a format that does not fit
-// its arguments or an unknown skill drops that one line only.
+// A stat or a descfunc this file does not know is never worded by guess: it gets the plain line "Unknown property <name>: <value>"
+// (counted by StatFallbacks, logged at debug), so the tooltip never looks complete when it is not. A zero value is not shown.
 func (db *DB) StatLines(props string) []string {
 	type ent struct {
 		s          *StatCost
@@ -24,6 +33,7 @@ func (db *DB) StatLines(props string) []string {
 		used       bool
 	}
 	var ents []*ent
+	var unknown []string
 	byName := map[string]*ent{}
 	for _, p := range strings.Split(props, ";") {
 		f := strings.Split(p, ":")
@@ -33,11 +43,21 @@ func (db *DB) StatLines(props string) []string {
 		id, e1 := strconv.Atoi(f[0])
 		par, e2 := strconv.Atoi(f[1])
 		val, e3 := strconv.Atoi(f[2])
-		s := db.StatByID(id)
-		if e1 != nil || e2 != nil || e3 != nil || s == nil {
+		if e1 != nil || e2 != nil || e3 != nil {
 			continue
 		}
-		e := &ent{s: s, param: par, val: s.FromMemory(val)}
+		// A zero value is never rolled; dropped so no line reads "+0 to Life".
+		if val == 0 {
+			continue
+		}
+		s := db.StatByID(id)
+		if s == nil {
+			unknown = append(unknown, fmt.Sprintf("Unknown property %d: %d", id, val))
+			continue
+		}
+		// No ValShift undo: the list comes from the save reader (item.decode), whose life and mana are already in whole
+		// points (S: fixtures "7:0:20" = +20 Life); shifting by 8 turned every value below 256 into 0.
+		e := &ent{s: s, param: par, val: val}
 		ents = append(ents, e)
 		if _, dup := byName[lc(s.Name)]; !dup {
 			byName[lc(s.Name)] = e
@@ -65,7 +85,12 @@ func (db *DB) StatLines(props string) []string {
 	if r := [4]*ent{byName["fireresist"], byName["lightresist"], byName["coldresist"], byName["poisonresist"]}; r[0] != nil && r[1] != nil && r[2] != nil && r[3] != nil &&
 		r[0].val == r[1].val && r[1].val == r[2].val && r[2].val == r[3].val {
 		if s := str("strModAllResistances"); s != "" {
-			add(r[0].s.DescPriority, s+" "+signedInt(r[0].val))
+			// the install's string already holds the value ("All Resistances +%d"); a string without a verb gets it appended
+			t, ok := gfmt(s, r[0].val)
+			if !ok {
+				t = s + " " + signedInt(r[0].val)
+			}
+			add(r[0].s.DescPriority, t)
 			for _, e := range r {
 				e.used = true
 			}
@@ -108,12 +133,24 @@ func (db *DB) StatLines(props string) []string {
 		}
 		if t := db.statLine(e.s, e.param, e.val, str); t != "" {
 			add(e.s.DescPriority, t)
+		} else {
+			unknown = append(unknown, fmt.Sprintf("Unknown property %s: %d", e.s.Name, e.val))
 		}
 	}
+	for _, u := range unknown {
+		statFallbacks.Add(1)
+		slog.Debug("statdesc: no wording for a property line", "line", u)
+		add(-1, u)
+	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].prio > out[j].prio })
-	lines := make([]string, len(out))
-	for i, l := range out {
-		lines[i] = l.text
+	lines := make([]string, 0, len(out))
+	seen := map[string]bool{}
+	for _, l := range out {
+		// the same stat listed twice (an item property and an affix) words to one identical line; show it once
+		if !seen[l.text] {
+			seen[l.text] = true
+			lines = append(lines, l.text)
+		}
 	}
 	return lines
 }
@@ -125,8 +162,24 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		key = s.DescStrNeg
 	}
 	text := str(key)
-	if text == "" {
+	if text == "" && s.DescFunc != 27 && s.DescFunc != 28 { // those two build the line in code, the table has no string
 		return ""
+	}
+	// Some installs' strings are printf formats that already hold the value ("+%d magic damage"): the format is filled once and
+	// the number is not added a second time.
+	if hasVerb(text) {
+		switch s.DescFunc {
+		case 1, 2, 3, 4, 12:
+			if t, ok := gfmt(text, val); ok {
+				return t
+			}
+			return ""
+		case 20, 21:
+			if t, ok := gfmt(text, -val); ok {
+				return t
+			}
+			return ""
+		}
 	}
 	with := func(v string) string { // descval: 0 no value, 1 value first, 2 value after the text
 		switch s.DescVal {
@@ -154,7 +207,8 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		return with(signedInt(val) + "%")
 	case 5:
 		return with(strconv.Itoa(val*100/128) + "%")
-	case 6, 7, 8, 9, 10: // per character level: the value is in eighths per level; shown per level (U: the game multiplies by the character level)
+	case 6, 7, 8, 9, 10: // per character level: the value is in eighths per level (S); the game shows the value for the hero's level and
+		// tags it with descstr2 ("(Based on Character Level)"); a vaulted item has no hero level, so the rate is shown with the same tag
 		per := strconv.FormatFloat(float64(val)/8, 'f', -1, 64)
 		if s.DescFunc == 10 {
 			per = strconv.FormatFloat(float64(val*100/128)/8, 'f', -1, 64)
@@ -165,14 +219,22 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		if s.DescFunc >= 7 && s.DescFunc != 9 {
 			per += "%"
 		}
-		return with(per) + " per level"
-	case 13: // class skill levels: the param is the class, one string per class (U: key)
-		if c := str("ModStr3" + string(rune('a'+param))); c != "" && param >= 0 && param < 7 {
-			return signedInt(val) + " " + c
+		out := with(per) + " per level"
+		if tag := str(s.DescStr2); tag != "" {
+			out += " " + tag
 		}
-	case 14: // skill tab: param is tab + 8 * class, one string per tab holding the %d (U: key)
-		if p, ok := gfmt(str("StrSklTabItem"+strconv.Itoa((param>>3)*3+param&7+1)), val); ok && param>>3 < 7 && param&7 < 3 {
-			return p
+		return out
+	case 13: // class skill levels: the param is the class id, the string is charstats StrAllSkills of that class
+		if c := db.classByID(param); c != nil {
+			if cs := str(c.StrAllSkills); cs != "" {
+				return signedInt(val) + " " + cs
+			}
+		}
+	case 14: // skill tab: param is tab + 8 * class (U), the string is charstats StrSkillTab1..3 of that class and holds the %d
+		if c := db.classByID(param >> 3); c != nil && param&7 < 3 {
+			if t, ok := gfmt(str(c.StrSkillTab[param&7]), val); ok {
+				return t
+			}
 		}
 	case 15: // chance to cast: param is skill*64 + level
 		if n := skill(param >> 6); n != "" {
@@ -190,32 +252,81 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		if t, ok := gfmt(text, val); ok {
 			return t
 		}
+	case 17, 18: // by time of day: the plain (17) or percent (18) line plus the period tag, param = the period
+		tag := str(timeOfDayKey(param))
+		if tag == "" {
+			return ""
+		}
+		v := signedInt(val)
+		if s.DescFunc == 18 {
+			v += "%"
+		}
+		return with(v) + " " + tag
 	case 20:
 		return with(strconv.Itoa(-val) + "%")
 	case 21:
 		return with(strconv.Itoa(-val))
-	case 24: // charges: param is skill*64 + level, value is current + 256 * maximum
-		if n := skill(param >> 6); n != "" {
-			if t, ok := gfmt(text, param&63, n, val&255, val>>8); ok {
+	case 11: // repair: the value is a percent of one durability point per second
+		if val > 0 {
+			if t, ok := gfmt(str("ModStre9u"), 1, (100+val-1)/val); ok {
 				return t
 			}
 		}
-	case 27, 28: // +N to one skill; 27 adds the class that owns it
+	case 22: // damage or attack rating versus a monster type: param is the montype.txt row (U: sign and percent)
+		if param >= 0 && param < len(db.MonTypeNames) {
+			n := db.MonTypeNames[param]
+			if strings.HasPrefix(n, "=") { // a literal type name, not a string key
+				n = n[1:]
+			} else {
+				n = str(n)
+			}
+			if n != "" {
+				return signedInt(val) + "% " + text + " " + n
+			}
+		}
+	case 23: // reanimate: param is the monster class id (U: percent form)
+		if m := db.MonsterByClassID(param); m != nil && m.Name != "" {
+			return strconv.Itoa(val) + "% " + text + " " + m.Name
+		}
+	case 24: // charges: param is skill*64 + level, value is current + 256 * maximum; text is the "(%d/%d Charges)" tail
+		if n := skill(param >> 6); n != "" {
+			if t, ok := gfmt(text, val&255, val>>8); ok {
+				return fmt.Sprintf("Level %d %s %s", param&63, n, t)
+			}
+		}
+	case 27, 28: // +N to one skill; 27 adds the owner class as "(<Class> Only)"
 		sk := db.SkillByID(param)
 		if sk == nil || sk.Name == "" {
 			return ""
 		}
-		args := []any{sk.Name}
+		out := signedInt(val) + " to " + sk.Name
 		if s.DescFunc == 27 {
-			c := db.ClassByCode(sk.Class)
-			if c == nil {
-				return ""
+			// a skill no class owns has no "(<Class> Only)" tail
+			if c := db.ClassByCode(sk.Class); c != nil {
+				if co := str(c.StrClassOnly); co != "" {
+					out += " " + co
+				}
 			}
-			args = append(args, c.Name)
 		}
-		if t, ok := gfmt(text, args...); ok {
-			return signedInt(val) + " " + t
-		}
+		return out
+	}
+	return ""
+}
+
+// timeOfDayKey is the string-table key of the tag the game puts after a by-time-of-day line. S: the four tags are the strings
+// ModStre9d..g ("(Increases During Nighttime)", "...Daytime", "Near Dawn", "Near Dusk"); the only rows that use the stats
+// in the real tables are of Sunlight (param 0) and of Dawn (param 3), so 0 = day and 3 = dawn are read from data (V); U: 1 = dusk
+// and 2 = night follow the day cycle, no row carries them. Any other param has no tag and falls to the generic line.
+func timeOfDayKey(param int) string {
+	switch param {
+	case 0:
+		return "ModStre9e"
+	case 1:
+		return "ModStre9g"
+	case 2:
+		return "ModStre9d"
+	case 3:
+		return "ModStre9f"
 	}
 	return ""
 }
@@ -228,6 +339,30 @@ func (db *DB) ClassByCode(code string) *CharClass {
 		}
 	}
 	return nil
+}
+
+// classByID finds a class by its charstats row index, nil when unknown.
+func (db *DB) classByID(id int) *CharClass {
+	for _, c := range db.Classes {
+		if c.ID == id {
+			return c
+		}
+	}
+	return nil
+}
+
+// hasVerb reports whether a string-table entry holds a printf verb (a % that is not %%).
+func hasVerb(f string) bool {
+	for i := 0; i+1 < len(f); i++ {
+		if f[i] == '%' {
+			if f[i+1] == '%' {
+				i++
+				continue
+			}
+			return true
+		}
+	}
+	return false
 }
 
 func signedInt(v int) string {

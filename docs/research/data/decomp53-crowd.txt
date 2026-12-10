@@ -1,0 +1,53 @@
+# decomp53 crowd differential: game.exe FUN_0064ea90 stamps + FUN_0064eda0 / FUN_0064ff90 vs d2d Level::unit_blocked + Crowd::at (upstream/main 0142971cb scratch build)
+# run: dp53_crowd_oracle.py game N SEED CASES [--one-probe] [--clear] > game.tsv ; test_dp53_crowd < CASES > d2d.tsv ; dp53_cmp.py crowd CASES game.tsv d2d.tsv
+
+## run A: 20000 scenes, seed 7, up to 3 probes each, no filter
+crowd probes 58730: differ 61
+   ('eda0', 'd2d_blocks_game_free', 'crowd') 27
+   ('eda0', 'n') 29580
+   ('ff90', 'd2d_blocks_game_free', 'crowd') 34
+   ('ff90', 'n') 29150
+   ('others', 1, 'd2d_blocks_game_free') 8
+   ('others', 2, 'd2d_blocks_game_free') 8
+   ('others', 3, 'd2d_blocks_game_free') 45
+  e.g. ('421', 'ff90', 'pattern', '4', 'mask', '0x3c01', 'others', 3, 'game', 0, 'd2d', 1, '421 4 3 15361 46 34 46 33 3 3 1 44 39 3 1 46 38 3 2 45 34 0')
+  e.g. ('422', 'ff90', 'pattern', '4', 'mask', '0x3c01', 'others', 3, 'game', 0, 'd2d', 1, '422 4 3 15361 46 33 46 34 3 3 1 44 39 3 1 46 38 3 2 45 34 0')
+  e.g. ('743', 'eda0', 'pattern', '2', 'mask', '0x3c01', 'others', 3, 'game', 0, 'd2d', 1, '743 2 3 15361 35 42 33 45 3 2 3 29 41 1 2 33 45 5 1 28 49 10 31 46 2052 30 51 2054 34 47 2048 27 43 39 36 40 39 26 45 2052 35 45 32768 33 40 39 27 39 2054 30 42')
+  e.g. ('1510', 'eda0', 'pattern', '2', 'mask', '0x3c01', 'others', 8, 'game', 0, 'd2d', 1, '1510 2 3 15361 36 30 35 32 8 2 3 38 34 4 3 32 36 3 2 32 32 4 3 40 33 5 1 41 37 2 3 32 35 2 3 33 35 1 2 35 32 0')
+  e.g. ('1669', 'eda0', 'pattern', '4', 'mask', '0x3401', 'others', 1, 'game', 0, 'd2d', 1, '1669 4 3 13313 43 43 44 44 1 3 2 44 43 0')
+  e.g. ('1670', 'eda0', 'pattern', '4', 'mask', '0x3401', 'others', 1, 'game', 0, 'd2d', 1, '1670 4 3 13313 44 44 45 43 1 3 2 44 43 0')
+  e.g. ('1771', 'eda0', 'pattern', '2', 'mask', '0x1804', 'others', 5, 'game', 0, 'd2d', 1, '1771 2 3 6148 32 50 31 51 5 2 3 31 49 4 3 29 46 4 3 28 53 2 3 36 48 2 3 37 53 3 28 51 2054 26 49 1 36 46 32768')
+  e.g. ('2674', 'ff90', 'pattern', '2', 'mask', '0x3c01', 'others', 5, 'game', 0, 'd2d', 1, '2674 2 3 15361 38 49 37 48 5 1 2 37 53 1 1 38 47 2 3 38 52 1 2 35 44 1 1 40 53 0')
+  e.g. ('4003', 'ff90', 'pattern', '4', 'mask', '0x3c01', 'others', 8, 'game', 0, 'd2d', 1, '4003 4 3 15361 43 50 42 48 8 3 2 43 49 1 2 47 50 0 0 47 45 2 3 39 46 2 3 44 54 3 2 48 46 1 1 46 53 3 1 47 53 0')
+  e.g. ('4004', 'ff90', 'pattern', '4', 'mask', '0x3c01', 'others', 8, 'game', 0, 'd2d', 1, '4004 4 3 15361 42 48 43 50 8 3 2 43 49 1 2 47 50 0 0 47 45 2 3 39 46 2 3 44 54 3 2 48 46 1 1 46 53 3 1 47 53 0')
+
+## run B: 40000 scenes, seed 11, ONE probe each (--one-probe)
+crowd probes 39146: differ 36
+   ('eda0', 'd2d_blocks_game_free', 'crowd') 23
+   ('eda0', 'n') 19538
+   ('ff90', 'd2d_blocks_game_free', 'crowd') 13
+   ('ff90', 'n') 19608
+   ('others', 1, 'd2d_blocks_game_free') 6
+   ('others', 2, 'd2d_blocks_game_free') 5
+   ('others', 3, 'd2d_blocks_game_free') 25
+  e.g. ('945', 'ff90', 'pattern', '2', 'mask', '0x3c01', 'others', 3, 'game', 0, 'd2d', 1, '945 2 3 15361 48 40 46 39 3 3 1 53 41 1 1 47 40 3 1 44 45 3 44 43 8 42 34 2048 53 41 39')
+  e.g. ('1036', 'ff90', 'pattern', '4', 'mask', '0x3c01', 'others', 8, 'game', 0, 'd2d', 1, '1036 4 3 15361 33 42 33 41 8 0 0 32 37 3 1 36 41 1 2 30 37 1 2 38 44 3 2 32 44 2 3 29 39 4 3 37 42 4 3 31 42 0')
+  e.g. ('2651', 'eda0', 'pattern', '2', 'mask', '0x1c09', 'others', 3, 'game', 0, 'd2d', 1, '2651 2 3 7177 45 34 47 35 3 1 1 48 37 1 2 46 34 3 1 48 39 0')
+  e.g. ('4535', 'eda0', 'pattern', '2', 'mask', '0x3401', 'others', 8, 'game', 0, 'd2d', 1, '4535 2 3 13313 30 42 30 44 8 3 1 33 38 0 0 29 41 1 2 31 47 1 2 30 43 2 3 25 38 1 1 32 43 2 3 30 40 3 1 34 45 9 31 40 1 35 38 32768 25 44 512 29 46 32768 24 37 3')
+  e.g. ('4764', 'eda0', 'pattern', '4', 'mask', '0x3c01', 'others', 8, 'game', 0, 'd2d', 1, '4764 4 3 15361 46 44 45 42 8 3 1 46 43 5 1 44 46 0 0 47 39 1 1 43 40 3 2 46 47 2 3 47 49 4 3 43 40 3 1 48 48 0')
+  e.g. ('5651', 'eda0', 'pattern', '4', 'mask', '0x3401', 'others', 3, 'game', 0, 'd2d', 1, '5651 4 3 13313 41 43 41 44 3 1 2 46 38 1 2 36 41 4 3 42 42 0')
+  e.g. ('7635', 'ff90', 'pattern', '2', 'mask', '0x3401', 'others', 5, 'game', 0, 'd2d', 1, '7635 2 3 15361 49 34 48 33 5 3 2 45 34 4 3 48 30 5 1 49 33 1 2 49 33 4 3 52 37 3 45 40 1 55 31 32768 47 39 8')
+  e.g. ('8260', 'eda0', 'pattern', '2', 'mask', '0x3c01', 'others', 1, 'game', 0, 'd2d', 1, '8260 2 3 15361 33 30 34 29 1 2 3 32 30 9 39 31 512 27 35 2052 29 32 1024 37 32 2054 32 29 8 32 31 512 29 33 39 36 32 1024 36 27 2054')
+  e.g. ('9453', 'eda0', 'pattern', '4', 'mask', '0x3c01', 'others', 3, 'game', 0, 'd2d', 1, '9453 4 3 15361 37 43 37 44 3 2 3 40 44 3 2 39 41 4 3 35 43 0')
+  e.g. ('10880', 'eda0', 'pattern', '2', 'mask', '0x1c09', 'others', 2, 'game', 0, 'd2d', 1, '10880 2 3 7177 43 32 44 33 2 2 3 44 31 3 2 43 28 10 40 38 1024 38 30 1024 44 26 2054 49 36 4 45 38 1 48 31 2054 41 32 512 43 28 39 41 34 8 48 37 2052')
+
+## run C: same as B with --clear (no other unit's footprint touches a cell the mover's own lift clears)
+crowd probes 39146: differ 0
+   ('eda0', 'n') 19538
+   ('ff90', 'n') 19608
+
+## repro of one probe (id 1669 of run A)
+mover pattern 4 at (43, 43) asks (44, 44) mask 0x3401 others [(3, 2, 44, 43)]
+words round the asked subtile before the lift: (43, 43):0x2100 (44, 43):0x2100 (45, 43):0x100 (43, 44):0x2100 (44, 44):0x100 (45, 44):0x0 (43, 45):0x0 (44, 45):0x0 (45, 45):0x0
+after the mover's own lift (FUN_0064ec10) alone, before it asks: (43, 43):0x0 (44, 43):0x0 (45, 43):0x100 (43, 44):0x0 (44, 44):0x0 (45, 44):0x0 (43, 45):0x0 (44, 45):0x0 (45, 45):0x0
+FUN_0064eda0 returned 0x0 (0 free); after: (43, 43):0x100 (44, 43):0x2100 (45, 43):0x100 (43, 44):0x2100 (44, 44):0x2100 (45, 44):0x2100 (43, 45):0x100 (44, 45):0x2100 (45, 45):0x100

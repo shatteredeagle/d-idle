@@ -118,7 +118,10 @@ type Settings struct {
 	Locked        bool      `json:"locked,omitempty"`
 	LockedAtLevel int       `json:"lockedAtLevel,omitempty"`
 	LockedAt      time.Time `json:"lockedAt,omitzero"`
-	Respecs       int       `json:"respecs,omitempty"`
+	// Source is "default" while the lock was set by the app for a hero that had no plan (LockDefault), "" when the
+	// player chose it. A later player choice replaces a default lock without a respec.
+	Source  string `json:"source,omitempty"`
+	Respecs int    `json:"respecs,omitempty"`
 	// Plan is the later table of the build the allocator follows after a horizon handoff ("" before); PlanAtLevel is
 	// the hero level when it took over.
 	Plan        string `json:"plan,omitempty"`
@@ -126,8 +129,12 @@ type Settings struct {
 	// Paused is the player's per-hero Auto-spend switch, stored inverted so that a file without it (and every new lock)
 	// means on: while paused the locked build spends nothing and the points bank. Rev counts saved changes; a toggle
 	// names the Rev it was made against and a stale one is refused.
+	// DEPRECATED (kept so older readers and files work): Paused and Autopilot are the two halves of what is now ONE
+	// switch, Auto, which every setter writes together with both of them (card planroad, owner 2026-12-08).
 	Paused bool `json:"autoSpendPaused,omitempty"`
 	Rev    int  `json:"rev,omitempty"`
+	// Auto is the one Auto-spend switch (nil in a file written before the merge: AutoOn then reads the old pair).
+	Auto *bool `json:"autoSpend,omitempty"`
 	// Free Akara respec (docs/design/respec-2026-11-30.md section 3; the game's quest flag is read, never written).
 	// ActiveTable is the respec target table the hero follows after the reset ("" = the locked or configured source);
 	// FreeRespecs maps a difficulty to "done" or "missed" (absent = unused); RespecIntent is written before the first
@@ -196,13 +203,31 @@ func (s *Store) update(f func(*Settings) bool) (bool, error) {
 	return true, os.Rename(tmp, s.path)
 }
 
-// SetAutopilot stores the switch and reports whether it changed.
+// AutoOn is the one Auto-spend switch. A file written after the merge carries it (Auto); an older file is migrated on
+// read: a locked build was on unless paused (the Build tab's switch), an unlocked hero followed Autopilot (the Points
+// page's switch), so neither old reading changes.
+func (c Settings) AutoOn() bool {
+	if c.Auto != nil {
+		return *c.Auto
+	}
+	if c.Locked && c.Build != "" {
+		return !c.Paused
+	}
+	return c.Autopilot
+}
+
+// setAuto writes the one switch and both legacy fields so an older reader sees the same answer.
+func (c *Settings) setAuto(on bool, now time.Time) {
+	c.Auto, c.Autopilot, c.Paused, c.Changed = &on, on, !on, now
+}
+
+// SetAutopilot stores the one Auto-spend switch (the Points page's old route) and reports whether it changed.
 func (s *Store) SetAutopilot(on bool, now time.Time) (changed bool, err error) {
 	return s.update(func(c *Settings) bool {
-		if c.Autopilot == on {
+		if c.AutoOn() == on {
 			return false
 		}
-		c.Autopilot, c.Changed = on, now
+		c.setAuto(on, now)
 		return true
 	})
 }
@@ -210,11 +235,26 @@ func (s *Store) SetAutopilot(on bool, now time.Time) (changed bool, err error) {
 // LockBuild stores the chosen build and locks it. Locking the same build again changes nothing.
 func (s *Store) LockBuild(name string, level int, now time.Time) (changed bool, err error) {
 	return s.update(func(c *Settings) bool {
-		if c.Locked && c.Build == name {
+		if c.Locked && c.Build == name && c.Source == "" {
 			return false
 		}
-		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed = name, true, level, now, now
-		c.Paused = false
+		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed, c.Source = name, true, level, now, now, ""
+		c.Plan, c.PlanAtLevel = "", 0
+		c.Paused, c.Auto = false, nil // a new lock starts with Auto-spend on
+		return true
+	})
+}
+
+// LockDefault locks the class default plan for a hero that has none. It writes nothing unless the hero is still
+// untouched (no lock, no switch ever set, no respec), so a plan the player chose or a respec in progress is never
+// overwritten; changed says whether it locked.
+func (s *Store) LockDefault(name string, level int, now time.Time) (changed bool, err error) {
+	return s.update(func(c *Settings) bool {
+		if c.Locked || c.Build != "" || c.Auto != nil || c.Autopilot || c.Paused || c.Respecs > 0 ||
+			c.RespecIntent != nil || len(c.FreeRespecs) > 0 || c.ActiveTable != "" {
+			return false
+		}
+		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed, c.Source = name, true, level, now, now, "default"
 		return true
 	})
 }
@@ -240,8 +280,8 @@ func (s *Store) SetAutoSpend(on bool, rev int, now time.Time) (out Settings, cha
 	changed, err = s.update(func(c *Settings) bool {
 		if c.Rev != rev {
 			stale = true
-		} else if c.Paused == on {
-			c.Paused, c.Changed = !on, now
+		} else if c.AutoOn() != on {
+			c.setAuto(on, now)
 			out = *c
 			out.Rev++
 			return true
@@ -259,7 +299,7 @@ func (s *Store) SetAutoSpend(on bool, rev int, now time.Time) (out Settings, cha
 // lock go, the hero's respec count goes up by one.
 func (s *Store) ClearBuild(now time.Time) error {
 	_, err := s.update(func(c *Settings) bool {
-		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed = "", false, 0, time.Time{}, now
+		c.Build, c.Locked, c.LockedAtLevel, c.LockedAt, c.Changed, c.Source = "", false, 0, time.Time{}, now, ""
 		c.Plan, c.PlanAtLevel = "", 0
 		c.ActiveTable, c.RespecIntent = "", nil // FreeRespecs stays: the game's token of that difficulty is spent
 		c.Respecs++

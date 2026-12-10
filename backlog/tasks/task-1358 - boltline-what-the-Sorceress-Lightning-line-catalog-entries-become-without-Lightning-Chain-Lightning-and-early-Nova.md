@@ -3,7 +3,7 @@ id: TASK-1358
 title: >-
   boltline: what the Sorceress Lightning-line catalog entries become without
   Lightning, Chain Lightning and early Nova
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:36:00Z'
@@ -24,6 +24,7 @@ exclusive: []
 contracts: []
 result: "Recommends a Charged Bolt line (Charged Bolt 20 by clvl 25, Static Field at 12, Warmth, Lightning Mastery from 30, gated Nova late); unapplied table in docs/research/sorc-lightning-line-fate.md. Offline replay only, not verified live."
 evidence: "docs/research/sorc-lightning-line-fate.md section 3 (replay of leveler.LoadBuild tables, temp test deleted)"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

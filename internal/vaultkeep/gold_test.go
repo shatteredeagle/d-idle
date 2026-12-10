@@ -284,7 +284,7 @@ func TestGoldRevealFlagOffAtTheFork(t *testing.T) {
 	r.pay.PayFake.FlagOff = true
 	ids := r.sealeds(1)
 	res, v := r.gold(ids, 0, false)
-	if v == nil || v.State != OrderFailed || res[0].Code != "payoff" || !strings.Contains(v.Note, "--vault-pay") || r.revealed(ids) != 0 {
+	if v == nil || v.State != OrderFailed || res[0].Code != "payoff" || !strings.Contains(v.Note, "launcher") || r.revealed(ids) != 0 {
 		t.Fatalf("%+v %+v", res[0], v)
 	}
 }

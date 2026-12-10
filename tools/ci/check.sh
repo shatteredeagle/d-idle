@@ -51,16 +51,24 @@ python3 -I tools/shims/test_check.py >/dev/null 2>&1 || bad "tools/shims/test_ch
 python3 -I tools/darklaunch/check.py || fail=1
 python3 -I tools/darklaunch/test_check.py >/dev/null 2>&1 || bad "tools/darklaunch/test_check.py"
 
+# --- docs hygiene (docs/process/docs-hygiene.md): dead links and anchors, banner targets, stale generated blocks FAIL; overdue dark-launch rows and orphan docs WARN ---
+python3 -I tools/ci/docs_hygiene.py || fail=1
+python3 -I tools/ci/test_docs_hygiene.py >/dev/null 2>&1 || bad "tools/ci/test_docs_hygiene.py"
+
 # --- contracts: headers, requirements, knob citations (docs/process/contracts-after-openspec.md 3.8) ---
 python3 -I tools/contracts/check.py || fail=1
 python3 -I tools/contracts/test_check.py >/dev/null 2>&1 || bad "tools/contracts/test_check.py"
 
+# --- held-out seed register (data/seeds/heldout.json + heldout.d/*.json): a malformed register fails ---
+python3 -I data/seeds/check.py || fail=1
+python3 -I data/seeds/test_check.py >/dev/null 2>&1 || bad "data/seeds/test_check.py"
+
 # --- branch ownership: changed files inside the card's owns:, ADR/decisions/GLOSSARY only with allow-adr (tools/ci/ownscheck.py) ---
-# Owns findings are warnings until 2026-12-01 (rollout); the ADR guard fails now. main and non-agent branches are skipped.
+# Owns findings and the ADR guard both fail (the 2026-12-01 rollout window has ended; the flag below is a no-op). main and non-agent branches are skipped.
 python3 -I tools/ci/ownscheck.py --warn-owns-until 2026-12-01 || fail=1
 python3 -I tools/ci/test_ownscheck.py >/dev/null 2>&1 || bad "tools/ci/test_ownscheck.py"
 
-# --- threshold governance (P10, docs/process/threshold-governance.md): knob net count and evidence rows; report-only until one session has passed ---
+# --- threshold governance (P10, docs/process/threshold-governance.md): knob net count and evidence rows; the evidence-row half fails; the knob count is reported only (--report) ---
 python3 -I tools/ci/knobbudget.py --report || fail=1
 python3 -I tools/ci/test_knobbudget.py >/dev/null 2>&1 || bad "tools/ci/test_knobbudget.py"
 
@@ -106,7 +114,13 @@ if [ -n "$pg_changed" ] || [ "${PG_SMOKE:-}" = 1 ]; then
 fi
 
 # --- build tables, combat profiles and the capability table agree (fable review 8; ratchet data/build-cap-ratchet.json) ---
-go test -count=1 ./internal/plandata -run TestBuildTablesConsistent >/dev/null 2>&1 || { go test -count=1 ./internal/plandata -run TestBuildTablesConsistent; bad "build data consistency (internal/plandata TestBuildTablesConsistent)"; }
+# The first failure's output is kept and printed: a rerun that passes (one flaky run seen 2026-12-07) must not hide which table failed.
+if ! out=$(go test -count=1 ./internal/plandata -run TestBuildTablesConsistent 2>&1); then bad "build data consistency (internal/plandata TestBuildTablesConsistent):"$'\n'"$out"; fi
+
+# --- effective config (docs/process/effective-config.md): the app preset and the engine argv deliver every feature of
+# release/features.json, and the lab default is the golden one. Offline, a few seconds; the failure names the feature and the knob. ---
+if ! out=$(go run ./cmd/effcfg --app --check 2>&1 >/dev/null); then bad "effective config (release/features.json):"$'\n'"$out"; fi
+if ! out=$(go test -count=1 ./internal/effcfg 2>&1); then bad "effective config tests (internal/effcfg):"$'\n'"$out"; fi
 
 [ "${1:-}" = "--hygiene-only" ] && { [ $fail = 0 ] && echo "hygiene ok"; exit $fail; }
 

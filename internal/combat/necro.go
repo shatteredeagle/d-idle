@@ -165,7 +165,19 @@ func (f *Fighter) armyStands(snap *d2.Snapshot) bool {
 
 // wantMinions is how many of a kind we try to hold: the skill level up to the rule's Max (U: skills.txt params were
 // not read); the real cap is found by evidence (capSeen), so a high wish only costs one probe cast.
-func wantMinions(r SummonRule, level int) int { return min(level, r.Max) }
+func wantMinions(r SummonRule, level int) int { return wishFor(r.Curve, level, r.Max) }
+
+// wishFor is the wanted minion count at a skill level: the curve, bounded by max. "" is one per level; "step3" is one
+// per level below 4, then level/3 + 2 (S: Kolbot SkillData.js:402 and 480, the game's own Raise Skeleton count).
+func wishFor(curve string, level, max int) int {
+	n := level
+	if curve == "step3" && level >= 4 {
+		n = level/3 + 2
+	}
+	return min(n, max)
+}
+
+func validCurve(c string) bool { return c == "" || c == "step3" }
 
 // Of is the census count of a summon rule kind.
 func (m Minions) Of(kind string) int {
@@ -398,7 +410,7 @@ func (f *Fighter) curseUp(nd *NecroParams, u d2.Unit, sp SkillSpec) bool {
 	rec, seen := f.necro.curseAt[curseKey{u.ID, sp.ID}]
 	if !seen {
 		for k, r := range f.necro.curseAt {
-			if k.skill == sp.ID && r.tries < 3 && f.now().Sub(r.at) < nd.curseLife() && dist(u.X, u.Y, r.x, r.y) <= nd.curseCover() {
+			if k.skill == sp.ID && r.tries < 3 && f.now().Sub(r.at) < f.curseLifeFor(nd, sp) && dist(u.X, u.Y, r.x, r.y) <= nd.curseCover() {
 				return true
 			}
 		}
@@ -410,7 +422,26 @@ func (f *Fighter) curseUp(nd *NecroParams, u d2.Unit, sp SkillSpec) bool {
 	if st := nd.curseState(sp.Name); st != 0 && f.necro.learned[st] {
 		return f.now().Sub(rec.at) < 2*time.Second // cast just now: give the state time to show
 	}
-	return f.now().Sub(rec.at) < nd.curseLife()
+	return f.now().Sub(rec.at) < f.curseLifeFor(nd, sp)
+}
+
+// curseLifeFor is how long a cast of this curse is remembered when its state is not readable: the table duration at the
+// skill's level (auralencalc, V skills.txt 1.14d: every Necromancer curse is ln34, Decrepify 4 s and Amplify Damage 8 s at
+// level 1) when the catalog has it, never longer than the profile's curseLifeSec. The profile number alone said 30 s for
+// a curse that lasts 4 s, so a lapsed curse still counted as up.
+func (f *Fighter) curseLifeFor(nd *NecroParams, sp SkillSpec) time.Duration {
+	life := nd.curseLife()
+	if f.cat == nil {
+		return life
+	}
+	if sk := f.cat.Skill(sp.ID); sk != nil {
+		if fr, ok := sk.AuraFrames(max(sp.Level, 1)); ok {
+			if d := time.Duration(fr) * time.Second / 25; d < life {
+				return d
+			}
+		}
+	}
+	return life
 }
 
 // Curse casts the best curse at the best target of the pack, once, and re-reads the state to learn whether the state
@@ -497,7 +528,7 @@ func (f *Fighter) necroTick(ctx context.Context, snap *d2.Snapshot) (bool, error
 func (f *Fighter) buffDue(p *d2.Player, sp SkillSpec) bool {
 	f.necro.init()
 	at, seen := f.buffAt[sp.ID]
-	limit, timed := f.buffLimit(sp)
+	limit, timed := f.buffLimitFor(p, sp)
 	if st, ok := buffStates[sp.Name]; ok {
 		if p.States.Has(st) {
 			f.necro.learned[st] = true
@@ -514,6 +545,11 @@ func (f *Fighter) buffDue(p *d2.Player, sp SkillSpec) bool {
 // duration at its current level (Skills.txt auralencalc, 25 frames per second) minus BuffMarginSec is shorter. timed
 // says that a real duration is known.
 func (f *Fighter) buffLimit(sp SkillSpec) (limit time.Duration, timed bool) {
+	return f.buffLimitM(sp, f.tune().BuffMarginSec)
+}
+
+// buffLimitM is buffLimit with an explicit margin in seconds.
+func (f *Fighter) buffLimitM(sp SkillSpec, marginSec int) (limit time.Duration, timed bool) {
 	limit = time.Duration(f.tune().BuffRecastSec) * time.Second
 	if f.cat == nil {
 		return limit, false
@@ -526,6 +562,6 @@ func (f *Fighter) buffLimit(sp SkillSpec) (limit time.Duration, timed bool) {
 	if !ok {
 		return limit, false
 	}
-	real := time.Duration(frames)*40*time.Millisecond - time.Duration(f.tune().BuffMarginSec)*time.Second
+	real := time.Duration(frames)*40*time.Millisecond - time.Duration(marginSec)*time.Second
 	return min(limit, max(real, 4*time.Second)), true
 }

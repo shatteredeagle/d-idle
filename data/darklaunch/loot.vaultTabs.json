@@ -6,11 +6,11 @@
  "enable_criteria": "go test ./internal/vault green (replay both directions, torn lines, occupancy property test), then scenarios vault.tabs-place and vault.tabs-nowhere green once cards tabwire and tabapi land; no hard invariant breach in the 2 h window and `d2bot ops vault check` clean on the sandbox vault after it",
  "owner": "coordinator",
  "review_by": "2026-12-01",
- "status": "enabled",
+ "status": "default-on",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "loot.vaultTabs",
   "window": "2h"
  },
- "note": "Owner (user, 2026-11-28) agreed to the one dark knob for the whole tab model and wants to SEE the tabs as soon as possible: flip on the sandbox with a 2 h window as soon as the tab scenarios are green, then graduate (code default 1) and delete the knob. An old binary reads the log (positions ignored, move/tab/tabs skipped as anomalies)."
+ "note": "Owner (user, 2026-11-28) agreed to the one dark knob for the whole tab model and wants to SEE the tabs as soon as possible: flip on the sandbox with a 2 h window as soon as the tab scenarios are green, then graduate (code default 1) and delete the knob. An old binary reads the log (positions ignored, move/tab/tabs skipped as anomalies). GRADUATED 2026-12-05 (card vaultgrad): the knob is deleted and the tab model is the vault; a tuning file that still names loot.vaultTabs loads (retired key). Scenarios vault.tabs-place, vault.tabs-nowhere and loot.filter-reveal GREEN on the Mac lab (docs/probes/vault-tabs-graduation-runs-2026-12-05.md)."
 }

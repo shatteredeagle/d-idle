@@ -2,6 +2,7 @@ package combat
 
 import (
 	"context"
+	"d2lod-bot/internal/journal"
 	"errors"
 	"fmt"
 	"math"
@@ -23,6 +24,7 @@ type fightSpec struct {
 	radius    int
 	deadline  time.Time
 	perUnit   time.Duration
+	noRetreat bool // started while a crowd retreat step walks: never choose the crowd retreat again, fight (nest.go)
 	yield     bool // called by a stalled walk: fight what blocks it, whatever was ignored earlier
 	interlude func(ctx context.Context, snap *d2.Snapshot, nearest float64, danger int) bool
 }
@@ -42,6 +44,8 @@ type track struct {
 	plan            reachPlan
 	firePos         input.Point
 	statics         int
+	swings          int // attacks since its life last fell (commit.blockedSwings)
+	spotMoves       int // walks to a standing spot (hammerspot.go)
 }
 
 type seenUnit struct {
@@ -105,6 +109,8 @@ type fightState struct {
 	mb   resource.ManaBurnTracker
 	book resource.ManaBook // our own casts, booked when the mana leaves the pool (resource/manamodel.go)
 	t0   time.Time
+
+	eg *engageRT // engagement journal (engagelog.go)
 }
 
 func newFightState() *fightState {
@@ -118,13 +124,16 @@ func (f *Fighter) Clear(ctx context.Context, o ClearOpts) (ClearResult, error) {
 	if err := f.refuseNoProfile(); err != nil {
 		return ClearResult{}, err
 	}
+	if f.refuseNested("clear") {
+		return ClearResult{}, nil
+	}
 	t := f.tune()
 	f.syncMap()
 	snap, err := f.read(ctx)
 	if err != nil {
 		return ClearResult{}, err
 	}
-	spec := fightSpec{radius: o.Radius, perUnit: time.Duration(t.MaxTargetSec) * time.Second, yield: o.Yield, interlude: o.Interlude}
+	spec := fightSpec{radius: o.Radius, perUnit: time.Duration(t.MaxTargetSec) * time.Second, yield: o.Yield, interlude: o.Interlude, noRetreat: f.nestedFight()}
 	if spec.radius <= 0 {
 		spec.radius = t.ClearRadius
 	}
@@ -159,13 +168,16 @@ func (f *Fighter) Kill(ctx context.Context, unitID uint32) error {
 	if err := f.refuseNoProfile(); err != nil {
 		return err
 	}
+	if f.refuseNested("kill") {
+		return ErrTargetGaveUp
+	}
 	t := f.tune()
 	f.syncMap()
 	snap, err := f.read(ctx)
 	if err != nil {
 		return err
 	}
-	spec := fightSpec{only: unitID, radius: 1 << 20, perUnit: time.Duration(t.ClearMaxSec) * time.Second}
+	spec := fightSpec{only: unitID, radius: 1 << 20, perUnit: time.Duration(t.ClearMaxSec) * time.Second, noRetreat: f.nestedFight()}
 	spec.origin = input.Point{X: snap.Player.X, Y: snap.Player.Y}
 	spec.deadline = f.now().Add(spec.perUnit)
 	res, err := f.fight(ctx, spec, snap)
@@ -193,6 +205,7 @@ const noProgressMax = 40
 func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (res ClearResult, err error) {
 	start := f.now()
 	defer f.attacking.Store(0)
+	defer f.enterFight(sp)()
 	f.upk.fightStart()
 	defer f.upk.fightEnd()
 	var ft FightTelemetry
@@ -201,6 +214,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 	defer func() {           // runs after the Elapsed defer below
 		if ft.Area != 0 && st != nil {
 			f.noteEnd(&ft, st, sp, endSnap, err)
+			f.egEnd(st, res, ft.End)
 			ft.Dodges = st.dodges + st.mdodges
 			ft.Casts, ft.Kites, ft.Approaches = st.casts, st.kitesAll, st.approach
 			ft.Novas, ft.Forced = st.novas, st.forced
@@ -215,6 +229,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 	}()
 	defer func() { res.Elapsed = f.now().Sub(start) }()
 	st = newFightState()
+	f.egStart(st, snap)
 	st.tel.begin(f)
 	st.t0, st.lastCastAt = start, start
 	st.book.Model = f.manaBooking()
@@ -268,9 +283,11 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		f.castLogTick(p)
 		f.expectTick(p)
 		f.noteKills(snap, hs, st, &res)
+		f.egTick(st, snap, hs)
 
 		// 1. survival
-		if a := f.Safety(snap); a != SafetyNone {
+		if a := f.safetyFor(sp, snap); a != SafetyNone {
+			f.eng(st, journal.CodePreemptedBy, safetyFamily(a), nil, "act", a.String())
 			// Reaction time is a handicap for routine potions; a character about to die reacts at once.
 			if a != Chicken && pct(p.Life, p.MaxLife) > t.ChickenPct+10 {
 				if err = f.sleep(ctx, ms(t.ReactionMs)); err != nil {
@@ -301,8 +318,17 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			continue
 		}
 
+		// 1.4 staged boss fight: the runner's retreat line is crossed, hand the decision back now, not at the end of the slice.
+		// Only the runner's own Kill or Clear yields; a fight a walk yielded into (the retreat walk itself) fights on.
+		if !sp.yield && !sp.noRetreat && f.stagedYieldNow(pct(p.Life, p.MaxLife), hs) {
+			st.endWhy = "stagedYield"
+			f.info("staged: retreat line crossed, back to the boss runner", "life", pct(p.Life, p.MaxLife), "hostiles", len(hs))
+			return res, ErrStagedYield
+		}
+
 		// 1.5 a healing potion for a hurt merc (after survival: the player's own potions come first)
 		if f.mercPotion(snap, hs) {
+			f.eng(st, journal.CodePreemptedBy, journal.FamPotion, nil, "act", "merc_potion")
 			snap = nil
 			continue
 		}
@@ -310,6 +336,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		// 1a. Nightmare/Hell rules (antidote, mana burn); after survival so a flee never skips a potion
 		if herr := f.hardTick(ctx, snap, hs, st); herr != nil {
 			if herr == errHardActed {
+				f.eng(st, journal.CodePreemptedBy, journal.FamSurvive, nil, "act", "hard_rule")
 				snap = nil
 				continue
 			}
@@ -318,6 +345,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 
 		// 1b. a lost fight (no potion, no mana, no way to attack, dead merc): portal or leave
 		if handled, aerr := f.abortFight(ctx, snap, hs, st); handled {
+			f.eng(st, journal.CodePreemptedBy, journal.FamTown, nil, "act", "abort_fight")
 			if aerr != nil {
 				return res, aerr
 			}
@@ -329,6 +357,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 		if cast, berr := f.fightBuff(ctx, snap, hs); berr != nil {
 			f.info("fight buff failed", "err", berr)
 		} else if cast {
+			f.eng(st, journal.CodePreemptedBy, journal.FamUpkeep, nil, "act", "fight_buff")
 			snap = nil
 			continue
 		}
@@ -340,6 +369,7 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 				nearest = min(nearest, h.Dist)
 			}
 			if sp.interlude(ctx, snap, nearest, ft.Danger) {
+				f.eng(st, journal.CodePreemptedBy, journal.FamLoot, nil, "act", "interlude")
 				snap = nil
 				continue
 			}
@@ -395,14 +425,18 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			continue
 		}
 		if handled, perr := f.preEngage(ctx, snap, hs, cand, st, sp.only != 0); handled || perr != nil {
+			f.eng(st, journal.CodePreemptedBy, journal.FamRest, nil, "act", "pre_engage")
 			if perr != nil {
 				return res, perr
 			}
 			snap = nil
 			continue
 		}
-		melee := f.profileFor(p).MeleeClass()
-		ranked := RankFor(cand, t.TargetQuality, f.rng.Float64(), melee)
+		prof := f.profileFor(p)
+		melee := prof.MeleeClass()
+		cm := f.commitFor(prof)
+		ranked := RankWith(cand, t.TargetQuality, f.rng.Float64(), RankOpts{Melee: melee, Commit: cm, Current: f.commit.cur,
+			Held: f.now().Sub(f.commit.curSince), Demoted: f.commit.demoted, Now: f.now()})
 		if melee && !st.fallbackSaid && len(ranked) > 0 {
 			for _, c := range cand {
 				if c.KillFast && c.Dist > meleeKillFastReach && !ranked[0].KillFast {
@@ -426,9 +460,11 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 			continue
 		}
 		tg := ranked[0]
+		f.noteTarget(tg.Unit.ID)
 		f.refineResists(&tg, p.Difficulty)
 		st.aimPool = cand
 		f.attacking.Store(tg.Unit.ID)
+		f.egTarget(st, tg)
 		if err = f.engage(ctx, snap, tg, sp, st); err != nil {
 			return
 		}
@@ -528,7 +564,11 @@ func (f *Fighter) noteKills(snap *d2.Snapshot, alive []Target, st *fightState, r
 		res.XP += share
 		f.emit(goals.Event{Type: goals.EvKill, Monster: d.name, Boss: d.boss, XP: share})
 		f.castLogKill()
-		f.info("kill", append([]any{"monster", d.name, "class", d.class, "boss", d.boss, "xp", share}, f.lastSkillKV()...)...)
+		kv := []any{"monster", d.name, "class", d.class, "boss", d.boss, "xp", share}
+		if d.boss {
+			kv = append(kv, "path", f.killPath())
+		}
+		f.info("kill", append(kv, f.lastSkillKV()...)...)
 	}
 }
 
@@ -540,7 +580,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	me := input.Point{X: p.X, Y: p.Y}
 	tr := st.tracks[tg.Unit.ID]
 	if tr == nil {
-		tr = &track{last: now, bestLife: tg.LifePct}
+		tr = &track{last: now, bestLife: tg.LifePct, swings: f.commit.swingsAt(tg.Unit.ID, tg.LifePct)}
 		st.tracks[tg.Unit.ID] = tr
 	}
 	if dt := now.Sub(tr.last); dt > 0 {
@@ -552,7 +592,21 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	tr.last = now
 	if tg.LifePct < tr.bestLife {
-		tr.bestLife, tr.noDrop = tg.LifePct, 0
+		tr.bestLife, tr.noDrop, tr.swings = tg.LifePct, 0, 0
+	}
+	// blocked swings: attacks that did not move its life are a blocked or missed target; requeue it for a few seconds
+	// instead of clicking it for 45 s and ignoring it for 90 (docs/research/combat-flow-review-2026-12-04.md E3)
+	if cm := f.commitFor(f.profileFor(p)); cm != nil && cm.BlockedSwings > 0 && tr.swings >= cm.BlockedSwings && sp.only == 0 {
+		tr.swings = 0
+		delete(f.commit.swings, tg.Unit.ID)
+		if f.demote(cm, tg, fmt.Sprintf("%d swings, life %d%% unchanged", cm.BlockedSwings, tg.LifePct)) {
+			return nil
+		}
+		// the requeues are used up: a normal monster that ten swings per round never scratched is behind something
+		if !tg.Boss {
+			f.ignore(st, tg, IgnoreNoProgress, fmt.Sprintf("%d swings, life %d%% unchanged, requeues used up", cm.BlockedSwings, tg.LifePct))
+			return nil
+		}
 	}
 	if tr.engaged > sp.perUnit || (tr.casts > 0 && tr.noDrop+tr.dt > time.Duration(t.NoProgressSec)*time.Second && sp.only == 0) {
 		why := IgnoreNoProgress
@@ -564,6 +618,10 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	if !tr.inShot && sp.only == 0 && tr.engaged > time.Duration(t.ReachSec)*time.Second {
 		if !standKept(t.StandOK, tg.Mon) {
+			if f.demote(f.commitFor(f.profileFor(p)), tg, "no shot") {
+				tr.engaged = 0
+				return nil
+			}
 			f.ignore(st, tg, IgnoreNoShot, fmt.Sprintf("never in range with a clear line in %v, %d approaches", tr.engaged.Round(time.Second), tr.approaches))
 			return nil
 		}
@@ -619,9 +677,11 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		return err
 	}
 	if acted, err := f.stanceTick(ctx, snap, st); acted || err != nil {
+		f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "stance")
 		return err
 	}
 	if acted, err := f.moveTick(snap, st); acted || err != nil {
+		f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "move_driver")
 		return err
 	}
 	if acted, err := f.whirlTick(snap, st); acted || err != nil {
@@ -629,7 +689,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	f.noteGear(snap)
 	f.noteLifePrice(snap)
-	order := f.attackSkills(p)
+	order := filterRows(pr, &tg, f.attackSkills(p))
 	pick := PickAttack
 	if hard {
 		pick = PickByResist
@@ -668,6 +728,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	if why == PickNeedMana || (!pr.MeleeClass() && pct(p.Mana, p.MaxMana) < f.rtune().EconomyManaPct) {
 		use, ok, lerr := f.lowMana(ctx, snap, tg, order, Hostiles(snap, f.hostileCtx(p)), tr, st)
 		if !ok {
+			f.eng(st, journal.CodeCastFailed, "no_mana", &tg, "reason", "no_mana", "mana", pct(p.Mana, p.MaxMana))
 			return lerr
 		}
 		spec = use
@@ -681,18 +742,21 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		f.ignore(st, tg, IgnoreAvoid, "plan: no melee ("+plan.Notes+")")
 		return nil
 	}
-	if hard && f.mv != nil && f.mayEvade() && f.evadeOK(st) && plan.KeepRange > 0 && tg.Dist < float64(plan.KeepRange) && spec.Kind != KindMelee && spec.Kind != KindSelf && st.kites < 2*t.KiteMaxSteps {
+	keepRange, rowKeep := plan.KeepRange, rowKeepRange(pr, spec.Name, &tg)
+	keepRange = max(keepRange, rowKeep)
+	if (hard || rowKeep > 0) && f.mv != nil && f.mayEvade() && f.evadeOK(st) && keepRange > 0 && tg.Dist < float64(keepRange) && spec.Kind != KindMelee && spec.Kind != KindSelf && st.kites < 2*t.KiteMaxSteps {
 		if pt, ok := awayPoint(me, []input.Point{target}, hostileMissiles(snap), t.KiteRetreat, f.valid); ok {
 			st.kites++
 			st.lastKite = now
 			f.decision(st, "keep-range", "plan keep range", "from", tg.Name)
-			f.info("keeping range", "from", tg.Name, "range", plan.KeepRange, "to", pt)
+			f.info("keeping range", "from", tg.Name, "range", keepRange, "to", pt)
 			return f.evade(ctx, me, pt)
 		}
 	}
 
 	if pr.MeleeClass() && spec.Kind == KindMelee && f.mv != nil {
 		if handled, err := f.meleeGuard(ctx, snap, pr.Melee, st); handled || err != nil {
+			f.eng(st, journal.CodePreemptedBy, journal.FamReposition, &tg, "act", "melee_guard")
 			return err
 		}
 	}
@@ -751,6 +815,9 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	// melee profile only walks when the target is beyond its sight range or off screen (live: zombies 4 subtiles away
 	// behind a failing line-of-sight test were dropped after 12 approach steps).
 	meleeGo := pr.MeleeClass() && spec.Kind == KindMelee && tg.Dist <= float64(spec.Range) && onScreen(snap, target)
+	if !meleeGo && rowNoWalk(pr, spec.Name) && tg.Dist <= float64(spec.Range) && onScreen(snap, target) {
+		meleeGo = true // a no-walk row (Smite): the click walks the hero by itself, the fight does not
+	}
 	inReach := tg.Dist <= float64(reach)
 	if spec.Kind != KindMelee && spec.Kind != KindSelf {
 		inReach = tg.Dist <= float64(spec.Range) // the margin is for walking, a target inside the range is shot at
@@ -770,17 +837,24 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 			// and no firing position (dist 32)" with the doors still shut): the navigator's walk plans through doors and opens
 			// them, the fight's own assessment does not. Walk toward the target once or twice before writing it off.
 			tr.doorGoTos++
-			f.info("door-augmented approach", "to", input.Point{X: target.X, Y: target.Y}, "dist", int(tg.Dist), "try", tr.doorGoTos)
+			f.info("door-augmented approach", "to", input.Point{X: target.X, Y: target.Y}, "dist", int(tg.Dist), "try", tr.doorGoTos, "geom", f.targetGeom(target))
 			if err := f.mv.GoTo(ctx, input.Point{X: target.X, Y: target.Y}); err == nil || ctx.Err() != nil {
 				return err
 			}
 			plan, fp = f.assess(tr, me, tg, reach)
 		}
 		if plan == planNone {
+			if f.demote(f.commitFor(pr), tg, "unreachable: no path and no firing position") {
+				return nil
+			}
 			f.ignore(st, tg, IgnoreUnreachable, "no path and no firing position with a clear line of sight")
 			return nil
 		}
 		if tr.approaches >= t.MaxApproaches {
+			if f.demote(f.commitFor(pr), tg, "approaches") {
+				tr.approaches = 0
+				return nil
+			}
 			f.ignore(st, tg, IgnoreApproaches, fmt.Sprintf("%d approaches, %.0f subtiles away, player (%d,%d) target (%d,%d) inReach=%t onScreen=%t los=%t", // geometry for the next probe (fixstall3 F12)
 				tr.approaches, tg.Dist, me.X, me.Y, target.X, target.Y, inReach, onScreen(snap, target), f.los(me, target)))
 			return nil
@@ -795,7 +869,8 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		if want > tg.Dist*0.75 {
 			want = tg.Dist * 0.75
 		}
-		return f.move(ctx, approachPoint(me, target, want))
+		pt, _ := approachPointClear(me, target, want, f.nearMouth)
+		return f.move(ctx, pt)
 	}
 
 	tr.inShot = true
@@ -827,8 +902,17 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		tr.statics++
 		tr.casts++
 		st.noteCast(now)
+		f.egAttack(st, sf.Name)
 		tr.noDrop += tr.dt
 		return f.cast(snap, sf, target)
+	}
+
+	if tr.spotMoves < spotMovesMax && f.mv != nil && f.mayEvade() {
+		if pt, ok := f.standSpot(pr, spec.Name, me, tg); ok {
+			tr.spotMoves++
+			f.decision(st, "stand-spot", "hammer spot", "to", pt)
+			return f.move(ctx, pt)
+		}
 	}
 
 	if f.swingIntoMouth(spec, me, target) {
@@ -845,11 +929,17 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		return f.sleep(ctx, ms(t.PollMs))
 	}
 	tr.casts++
+	tr.swings = f.commit.noteSwing(tg.Unit.ID, tg.LifePct)
 	st.noteCast(now)
+	f.egAttack(st, spec.Name)
 	tr.noDrop += tr.dt
 	st.book.Add(f.now().Sub(st.t0).Seconds(), spec.Cost)
 	f.log().Debug("combat decision", "act", "cast", "skill", spec.Name, "target", tg.Name, "dist", int(tg.Dist), "hostiles", len(snap.Monsters))
-	return f.cast(snap, spec, at)
+	cerr := f.cast(snap, spec, at)
+	if cerr != nil {
+		f.eng(st, journal.CodeCastFailed, "error", &tg, "reason", "error", "err", shortDetail(cerr.Error()))
+	}
+	return cerr
 }
 
 // castReady keeps the minimum gap between two casts without blocking: the fight loop ticks in between, so
@@ -860,7 +950,24 @@ func (f *Fighter) castReady() bool {
 
 func (f *Fighter) staticOpener(p *d2.Player, tg *Target, tr *track) (SkillSpec, bool) {
 	t := f.tune()
-	if !(tg.Elite || tg.Boss) || tr.statics >= t.StaticCasts {
+	if !(tg.Elite || tg.Boss) {
+		return SkillSpec{}, false
+	}
+	casts, floor, reach := t.StaticCasts, staticFloor(t, p.Difficulty), -1
+	if r := f.openerRowFor(p, tg); r != nil { // card staticboss: the data row replaces the knob and the skill range
+		if r.Casts != nil {
+			casts = *r.Casts
+		}
+		for name, d := range openerDifficulty {
+			if v, ok := r.StopLifePct[name]; ok && d == p.Difficulty {
+				floor = v
+			}
+		}
+		if r.Range != nil {
+			reach = *r.Range
+		}
+	}
+	if tr.statics >= casts {
 		return SkillSpec{}, false
 	}
 	if tg.Mon != nil && strings.Contains(strings.ToLower(tg.Mon.Key), "bloodraven") && tr.statics >= t.StaticCastsBR {
@@ -870,10 +977,22 @@ func (f *Fighter) staticOpener(p *d2.Player, tg *Target, tr *track) (SkillSpec, 
 	if !ok || (sf.Key == "" && p.RightSkill != sf.ID) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
 		return SkillSpec{}, false
 	}
-	if tg.LifePct <= staticFloor(t, p.Difficulty) || tg.Dist > float64(sf.Range) {
+	if reach < 0 {
+		reach = sf.Range
+	}
+	if tg.LifePct <= floor || tg.Dist > float64(reach) {
 		return SkillSpec{}, false
 	}
 	return sf, true
+}
+
+// openerRowFor is the staticboss row of the hero's profile and this target (nil: today's knobs).
+func (f *Fighter) openerRowFor(p *d2.Player, tg *Target) *OpenerRow {
+	boss := ""
+	if tg.Mon != nil {
+		boss = strings.ToLower(tg.Mon.Key)
+	}
+	return openerRow(f.profileFor(p), boss)
 }
 
 // fallbackSkill: when every attack is blocked, Static Field still works on cold immunes (plan section 2).
@@ -898,7 +1017,7 @@ func (f *Fighter) kiteThreats(snap *d2.Snapshot, p *d2.Player, d int) []Target {
 		if h.Dist >= float64(d) {
 			break
 		}
-		if h.Mon != nil && h.Mon.Ranged {
+		if h.Mon != nil && h.Mon.Shooter() {
 			continue
 		}
 		out = append(out, h)
@@ -1027,6 +1146,12 @@ func (f *Fighter) mayEvade() bool { return !f.now().Before(f.noEvadeUntil) }
 // crowd; moving again only stalls the fight (live: Countess, 10 min without a cast), so evading is off for pinHold and
 // the fighter fights in place. The state lives on the Fighter because Kill and Clear are called in short slices.
 func (f *Fighter) evade(ctx context.Context, from input.Point, to input.Point) error {
+	return f.evadeN(ctx, from, to, false)
+}
+
+// evadeN is evade; bounded (the crowd retreat step, nest.go) walks under a deadline without yielding and pins at the first
+// no-op move.
+func (f *Fighter) evadeN(ctx context.Context, from input.Point, to input.Point, bounded bool) error {
 	if f.nearMouth(from) {
 		// FIXMOUTH2: every walk that starts inside a mouth first steps away from it, so evading from there ping-pongs
 		// between the step-away and the evade target (V DRILLS16: 25,565 step-aways in 200 s at 3.2 from the exit).
@@ -1044,7 +1169,13 @@ func (f *Fighter) evade(ctx context.Context, from input.Point, to input.Point) e
 	} else {
 		f.mouthEvades = 0
 	}
-	err := f.move(ctx, to)
+	var err error
+	ctx = evasiveCtx(ctx) // card evademask: no town trip or refill inside the step
+	if bounded {
+		err = f.boundedMove(ctx, to)
+	} else {
+		err = f.move(ctx, to)
+	}
 	if f.snapFn == nil {
 		return err
 	}
@@ -1056,7 +1187,12 @@ func (f *Fighter) evade(ctx context.Context, from input.Point, to input.Point) e
 		f.pinned = 0
 		return err
 	}
-	if f.pinned++; f.pinned >= pinMoves {
+	moves := pinMoves
+	if bounded {
+		moves = 1
+		f.retreatFailAt.Store(f.now().UnixNano())
+	}
+	if f.pinned++; f.pinned >= moves {
 		f.pinned = 0
 		f.noEvadeUntil = f.now().Add(pinHold)
 		f.info("pinned: evasive moves go nowhere, fighting in place", "at", from, "for", pinHold)
@@ -1078,8 +1214,15 @@ func (f *Fighter) meleeGuard(ctx context.Context, snap *d2.Snapshot, m *MeleePar
 	}
 	life := pct(p.Life, p.MaxLife)
 	var near, pts []input.Point
+	contactDist, contact := 3.5, 0
+	if m.ContactDist > 0 {
+		contactDist = m.ContactDist
+	}
 	for _, h := range Hostiles(snap, f.hostileCtx(p)) {
 		hp := input.Point{X: h.Unit.X, Y: h.Unit.Y}
+		if h.Dist <= contactDist {
+			contact++
+		}
 		if h.Dist <= 3.5 {
 			near = append(near, hp)
 		}
@@ -1089,6 +1232,12 @@ func (f *Fighter) meleeGuard(ctx context.Context, snap *d2.Snapshot, m *MeleePar
 	}
 	surrounded := m.Surround > 0 && len(near) >= m.Surround && life < m.SurroundLifePct
 	low := m.RetreatLifePct > 0 && life <= m.RetreatLifePct && len(pts) > 0
+	if low && m.BackOff == "contact" && contact > 0 {
+		// followers are already on us: a step away only gives them free hits (96 back-offs in the lab chains, one clvl 20
+		// Andariel kill 12, the walk click did not move the hero); potions and swings come first
+		f.decision(st, "backoff", "held: in contact", "near", contact)
+		low = false
+	}
 	if !surrounded && !low {
 		return false, nil
 	}

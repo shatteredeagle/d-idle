@@ -991,7 +991,7 @@
    "energy": 0,
    "skills": [
     {
-     "skill": "Fire Bolt",
+     "skill": "Frost Nova",
      "points": 1
     }
    ]
@@ -1283,7 +1283,7 @@
    ]
   }
  ],
- "note": "BUILDV3 (SME rows, user-approved 2026-11-01; opt-in by name fallback-lightning-v3, the default stays v2 until a live soak). Rows are a priority list: the leveler spends a point on the next row it may legally take, so a row is placed where it is legal when the point arrives. With the modelled quest points (Den 7, Radament 20, Izual 33) row N is spent at clvl N: Telekinesis 11, Lightning 12 (Charged Bolt prerequisite), Charged Bolt to 13 by 17, Teleport 18, Chain Lightning one point per level 19-30 (reqlvl 18), Lightning Mastery 1-5 at 31-35 (spent at clvl 30-33, reqlvl 30), Chain Lightning to 20, Lightning Mastery to 20, Lightning to 20, Charged Bolt to 20. Without quest points each point comes about 2 levels later, same order. Dropped vs v2: the second Frozen Armor point (nothing it feeds is cast); no Warmth, Energy Shield or Static Field. Rows 2-10 and the stat columns are the v2 rows. Rows 85-99 are filler (Teleport, Frost Nova), U. docs/buildv3.md.",
+ "note": "BUILDV3 (SME rows, user-approved 2026-11-01; opt-in by name fallback-lightning-v3, the default stays v2 until a live soak). Rows are a priority list: the leveler spends a point on the next row it may legally take, so a row is placed where it is legal when the point arrives. With the modelled quest points (Den 7, Radament 20, Izual 33) row N is spent at clvl N: Telekinesis 11, Lightning 12 (Charged Bolt prerequisite), Charged Bolt to 13 by 17, Teleport 18, Chain Lightning one point per level 19-30 (reqlvl 18), Lightning Mastery 1-5 at 31-35 (spent at clvl 30-33, reqlvl 30), Chain Lightning to 20, Lightning Mastery to 20, Lightning to 20, Charged Bolt to 20. Without quest points each point comes about 2 levels later, same order. Dropped vs v2: the second Frozen Armor point (nothing it feeds is cast); no Warmth, Energy Shield or Static Field. Rows 2-10 and the stat columns are the v2 rows. Rows 85-99 are filler (Teleport, Frost Nova), U. docs/buildv3.md. BUILDDRIFT (2026-12-07): the clvl 77 Fire Bolt point goes to Frost Nova: the class's free start level (charstats StartSkill) counts toward the maximum 20, so the 20th table point is refused by the game.",
  "class": "sorceress",
  "combat": "lightning"
 }

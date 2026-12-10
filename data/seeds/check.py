@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Validate the seed register: python3 -I data/seeds/check.py [heldout.json] (exit 1 on a finding).
+
+The register is data/seeds/heldout.json (the base, old keys) plus one file per branch or experiment in data/seeds/heldout.d/
+(`<branch>.json`, an object of top-level register keys such as `foo_recert` or `results`), so two branches never edit the same
+file. load() returns the merged register (base wins on a key both define; `results` lists concatenate); the checks below
+run on the merge, and a key defined twice, a `seeds` key in heldout.d, or a file that is not an object is a finding.
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load(p):
+    """-> (merged register, findings) for the base file p and the files in heldout.d next to it."""
+    d = json.load(open(p))
+    bad, owner = [], {k: os.path.basename(p) for k in d}
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(p), "heldout.d", "*.json"))):
+        name = os.path.basename(f)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*\.json", name):
+            bad.append(f"heldout.d/{name}: file name must be <branch>.json of letters, digits, . _ -")
+        try:
+            part = json.load(open(f))
+        except ValueError as e:
+            bad.append(f"heldout.d/{name}: not valid JSON ({e})")
+            continue
+        if not isinstance(part, dict):
+            bad.append(f"heldout.d/{name}: must be a JSON object of register keys")
+            continue
+        for k, v in part.items():
+            if k == "seeds":
+                bad.append(f"heldout.d/{name}: `seeds` belongs to heldout.json; register new held-out seeds in a `<name>_recert` block")
+            elif k == "results" and isinstance(v, list) and isinstance(d.get("results", []), list):
+                d["results"] = d.get("results", []) + v
+            elif k in owner:
+                bad.append(f"heldout.d/{name}: key `{k}` is already defined in {owner[k]}")
+            else:
+                d[k] = v
+                owner[k] = name
+    return d, bad
+
+
+if __name__ == "__main__":
+    p = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "heldout.json")
+    d, bad = load(p)
+    seeds = d.get("seeds")
+    if not (isinstance(seeds, list) and seeds and all(isinstance(s, int) for s in seeds) and len(set(seeds)) == len(seeds)):
+        bad.append("seeds must be a non-empty list of distinct integers")
+    elif 13 in seeds:
+        bad.append("seed 13 is exploratory and must not be held out")
+    rr = d.get("release_rule")
+    if not (isinstance(rr, dict) and rr.get("seeds_per_class") == 10 and rr.get("min_kills") == 8 and rr.get("attempts") and rr.get("judge")):
+        bad.append("release_rule must carry seeds_per_class 10, min_kills 8, attempts and judge")
+        rr = {}
+    for r in d.get("results", []):
+        if r.get("status") == "pending":
+            continue
+        tier, who = r.get("tier"), r.get("build")
+        # tier: a 3-seed result is a smoke bar and a measured-nothing result is void; only a 10-seed result is a release result
+        if tier not in ("smoke", "void", "release"):
+            bad.append(f"{who}: tier must be smoke, void or release")
+            continue
+        if tier == "void":
+            if r.get("outcome") != "void":
+                bad.append(f"{who}: a void result must have outcome void, not a pass count")
+            continue
+        ps = r.get("per_seed", {})
+        want = len(seeds or []) if tier == "smoke" else rr.get("seeds_per_class", 10)
+        if tier == "smoke" and sorted(int(k) for k in ps) != sorted(seeds or []):
+            bad.append(f"{who}: per_seed keys differ from seeds")
+        if len(ps) != want:
+            bad.append(f"{who}: a {tier} result needs {want} seeds, has {len(ps)}")
+        won = sum(1 for v in ps.values() if v == "killed")
+        if r.get("outcome") != f"{won} of {len(ps)}":
+            bad.append(f"{who}: outcome does not match per_seed")
+        if tier == "release" and r.get("attempts") != 1:
+            bad.append(f"{who}: a release result is one attempt per code version (attempts: 1)")
+    for b in bad:
+        print("heldout:", b)
+    sys.exit(1 if bad else 0)

@@ -1,0 +1,106 @@
+level 104: 193.5 units per seed (6 seeds); unit levels {24: 564, 26: 288, 30: 309}
+    sandleaper5       48.00
+    doomknight1       34.50
+    vilemother1       22.67
+    megademon3        20.50
+    regurgitator1     18.50
+    fingermage1       18.33
+    trappedsoul1      17.00
+    trappedsoul2      14.00
+    flagged (class, flags): sandleaper5 16: 1.00, doomknight1 16: 0.67, fingermage1 16: 0.50, vilemother1 16: 0.50, vilemother1 13: 0.33, sandleaper5 9: 0.17, doomknight1 9: 0.17, vilemother1 45: 0.17
+level 105: 194.3 units per seed (6 seeds); unit levels {24: 735, 26: 92, 29: 6, 30: 333}
+    doomknight1       65.17
+    vilemother1       31.17
+    megademon3        30.17
+    regurgitator1     20.83
+    willowisp3        15.33
+    trappedsoul1      13.50
+    trappedsoul2      11.83
+    fingermage1        5.33
+    izual              1.00
+    flagged (class, flags): izual 8: 1.00, doomknight1 16: 0.50, vilemother1 13: 0.50, doomknight1 13: 0.33, doomknight1 9: 0.17, doomknight1 45: 0.17
+level 106: 226.8 units per seed (6 seeds); unit levels {27: 1194, 30: 167}
+    bighead5          55.50
+    batdemon5         44.33
+    fingermage2       26.00
+    vilemother2       25.00
+    doomknight2       23.17
+    regurgitator2     15.83
+    trappedsoul2      13.00
+    trappedsoul1      10.83
+    megademon2         9.17
+    regurgitator3      4.00
+    flagged (class, flags): regurgitator2 16: 1.67, fingermage2 16: 1.17, batdemon5 16: 1.00, doomknight2 16: 0.83, regurgitator2 9: 0.33, fingermage2 9: 0.33, batdemon5 9: 0.17, doomknight2 9: 0.17
+level 107: 234.2 units per seed (6 seeds); unit levels {0: 44, 25: 6, 27: 709, 30: 478, 32: 168}
+    regurgitator3     51.17
+    sandmaggot5       48.17
+    megademon2        36.50
+    blunderbore4      28.00
+    vilemother3       27.83
+    doomknight2       22.67
+    fingermage2       10.83
+    hellmeteor         6.33
+    hephasto           1.00
+    malachai           1.00
+    megademon3         0.67
+    flagged (class, flags): hephasto 11: 1.00, doomknight2 16: 0.67, megademon3 16: 0.50, megademon3 9: 0.17, doomknight2 9: 0.17
+level 108: 198.8 units per seed (6 seeds); unit levels {24: 496, 30: 697}
+    doomknight1       82.67
+    megademon3        46.67
+    fingermage3       41.33
+    doomknight3       28.17
+    flagged (class, flags): megademon3 16: 1.83, doomknight1 16: 1.50, fingermage3 13: 0.50, doomknight3 9: 0.33, megademon3 9: 0.33, fingermage3 45: 0.17
+pooled over the five levels (equal level weight not applied: unit counts summed):
+    doomknight1       17.4 %
+    megademon3         9.4 %
+    bighead5           5.3 %
+    regurgitator3      5.3 %
+    vilemother1        5.1 %
+    sandmaggot5        4.6 %
+    sandleaper5        4.6 %
+    doomknight2        4.4 %
+    megademon2         4.4 %
+    batdemon5          4.2 %
+    trappedsoul1       3.9 %
+    fingermage3        3.9 %
+    regurgitator1      3.8 %
+    trappedsoul2       3.7 %
+    fingermage2        3.5 %
+    doomknight3        2.7 %
+    blunderbore4       2.7 %
+    vilemother3        2.7 %
+    vilemother2        2.4 %
+    fingermage1        2.3 %
+    regurgitator2      1.5 %
+    willowisp3         1.5 %
+    hellmeteor         0.6 %
+    izual              0.1 %
+    hephasto           0.1 %
+    malachai           0.1 %
+units over all seeds and levels:
+    doomknight1      1094
+    megademon3       588
+    bighead5         333
+    regurgitator3    331
+    vilemother1      323
+    sandmaggot5      289
+    sandleaper5      288
+    doomknight2      275
+    megademon2       274
+    batdemon5        266
+    trappedsoul1     248
+    fingermage3      248
+    regurgitator1    236
+    trappedsoul2     233
+    fingermage2      221
+    doomknight3      169
+    blunderbore4     168
+    vilemother3      167
+    vilemother2      150
+    fingermage1      142
+    regurgitator2    95
+    willowisp3       92
+    hellmeteor       38
+    izual            6
+    hephasto         6
+    malachai         6

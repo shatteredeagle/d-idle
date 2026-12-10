@@ -3,7 +3,7 @@ id: TASK-1117
 title: >-
   fix8b: missing combat profile parks loudly, one mana need for kit, shop and
   belt
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:55:00Z'
@@ -28,6 +28,7 @@ owns:
   - "docs/invariants.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

@@ -117,7 +117,7 @@ var cardTexts = map[string]cardText{
 	},
 	"t1.journey.floor": {
 		Headline: "{chapter:chapter} is ready at its floor but under the recommended level.",
-		Generic:  "The next chapter of the journey is ready at its floor.",
+		Generic:  "The next part of the quest line is open at its minimum level.",
 		Does:     map[string]string{"go": "go now, at the floor", "level": "level first, to the recommended level"},
 	},
 	"t1.gamble": {

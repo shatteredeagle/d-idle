@@ -24,6 +24,8 @@ const (
 	UnlocksSectionID = "unlocks"
 	// UnlocksBuyRoute is POST (answer listener).
 	UnlocksBuyRoute = "/api/unlocks/buy"
+	// UnlocksNextRoute is GET (viewer): the next locked ladder entry, for the live screen's next-unlock chip.
+	UnlocksNextRoute = "/api/unlocks/next"
 
 	unlocksSchema = "watch.unlocks/1"
 )
@@ -316,4 +318,30 @@ func unlockPostGate(o AnswerOptions, w http.ResponseWriter, r *http.Request) boo
 		return fail(http.StatusUnsupportedMediaType, "content-type", "send application/json")
 	}
 	return true
+}
+
+// UnlocksNext is the reply of GET /api/unlocks/next: the first locked entry in table order, with what earns it (its teaser)
+// and its tally price when it can be bought; Next is null when every entry is open or the table is empty.
+type UnlocksNext struct {
+	Schema string        `json:"schema"`
+	Next   *unlock.State `json:"next"`
+}
+
+// NextHandler serves GET /api/unlocks/next. The text of a locked entry is never sent, only its teaser.
+func (u *Unlocks) NextHandler() http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			http.Error(w, "GET only", http.StatusMethodNotAllowed)
+			return
+		}
+		out := UnlocksNext{Schema: "watch.unlocks.next/1"}
+		for _, s := range u.Engine.States("") {
+			if !s.Open {
+				c := s
+				out.Next = &c
+				break
+			}
+		}
+		writeJSON(w, 200, out)
+	})
 }

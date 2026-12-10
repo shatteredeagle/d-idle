@@ -1,7 +1,7 @@
 ---
 id: TASK-1491
 title: 'vfix: VERSION contract and Linux library gate'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T05:35:00Z'
@@ -27,6 +27,7 @@ exclusive: []
 contracts: []
 result: "B1: VERSION line 1 is the bare semver, one writer (didleupdate.VersionFileText) and one tolerant reader (ParseVersionFile) with round-trip tests; B2: release gate checks NEEDED of d2d and every shipped .so against shipped or system allow-list (libsndio.so.7 now fails until the fork drops sndio); launcher hints, docs and licences README refreshed. Offline only, not verified live."
 evidence: "docs/probes/bundle-drill-0.1.2.md; readelf of fork run 46804173999"
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

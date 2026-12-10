@@ -3,9 +3,12 @@ package bot
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/nav"
 )
 
 // A failed or refused step ran no action, so no guard watched the hero (lab night 2026-11-28, drill.act2.cube.stepexec:
@@ -35,6 +38,32 @@ func TestFailedStepAsksTheSafetyCheck(t *testing.T) {
 		g.r.fail(context.Background(), control{}, "quest board step", errors.New("x"))
 		if g.w.count("act ") != 0 {
 			t.Fatalf("class %v: the safety check drank in town", cl)
+		}
+	}
+}
+
+// Card navfix: ~450 of 523 "action failed" lines of the soaks were travel steps with "no exit to that level" retried five
+// times at once (docs/research/town-thrash-analysis-2026-12-03.md). A no-exit failure waits bot.noExitCoolSec before the next try;
+// any other failure keeps the short pause. Two classes.
+func TestNoExitFailureCoolsDown(t *testing.T) {
+	for _, cl := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := newRig(t)
+		g.w.class = cl
+		g.r.poll()
+		cool := time.Duration(g.r.e.Tune.Bot.NoExitCoolSec) * time.Second
+		if cool < 10*time.Second {
+			t.Fatalf("default cool-down %v", cool)
+		}
+		t0 := g.r.e.Clock.Now()
+		g.r.fail(context.Background(), control{}, "travel to Cathedral", fmt.Errorf("exit to Barracks: %w: level 28 from 27", nav.ErrNoExit))
+		if d := g.r.e.Clock.Now().Sub(t0); d < cool {
+			t.Fatalf("class %v: waited %v, want at least %v", cl, d, cool)
+		}
+		g.r.loop.failures = 0
+		t0 = g.r.e.Clock.Now()
+		g.r.fail(context.Background(), control{}, "travel to Cathedral", errors.New("something else"))
+		if d := g.r.e.Clock.Now().Sub(t0); d >= cool {
+			t.Fatalf("class %v: an ordinary failure waited %v", cl, d)
 		}
 	}
 }

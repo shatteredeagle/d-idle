@@ -91,6 +91,8 @@ func cockpitPanelFiles(t *testing.T) []string {
 			}
 		}
 	}
+	// the Journey page is imported by quest-board and quest-list (a ../ import the scan above does not follow): count it
+	out = append(out, "panels/journey/panel.js", "panels/journey/panel.css")
 	sort.Strings(out)
 	return out
 }
@@ -119,4 +121,8 @@ func TestAssetBudget(t *testing.T) {
 }
 
 // budgetCeiling is today's measured gzip total plus about 8 percent (docs/ui-design-system.md "Asset budget").
-var budgetCeiling = map[string]int{"watch.html": 175000, "vault.html": 110000}
+// One entry per line, alphabetical by page, the reason in the trailing comment: cards that touch different pages then merge additively.
+var budgetCeiling = map[string]int{
+	"vault.html": 115000, // was 114000 (card vaulttab: Tidy sheet and per-tab buttons, 114,653 bytes measured); was 111000, card vaultorders: the Your orders strip and banner (~2.2 KB gzip); was 110000, card uivault2: plain-words page (points word sweep, kept-items line); docs/ui-design-system.md "Asset budget"
+	"watch.html": 184000, // cockpit; was 182000 (card uilive2: counters panel, ~3 KB), card uijourney 184000: measured 182,730 with uilive2 merged, the Journey page adds ~0.7 KB
+}

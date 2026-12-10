@@ -36,8 +36,8 @@ cp THIRD_PARTY.md CHANGELOG.md "$stage/"
 
 # Release notes: the "Unreleased / known issues" section plus the newest dated section of CHANGELOG.md.
 awk '
-  /^## / { n++ }
-  n >= 1 && n <= 2 { print }
+  /^## / { keep = /^## Unreleased/ ? 1 : (++dated == 1) }
+  keep { print }
 ' CHANGELOG.md > "$stage/RELEASE_NOTES.md"
 [ -s "$stage/RELEASE_NOTES.md" ] || { echo "release.sh: no CHANGELOG sections found" >&2; exit 1; }
 sed -i "1i # d2lod-bot $ver (linux-amd64)\n" "$stage/RELEASE_NOTES.md"

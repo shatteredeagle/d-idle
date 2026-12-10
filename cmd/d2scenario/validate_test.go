@@ -121,3 +121,54 @@ func TestStaticCheckPackRoom(t *testing.T) {
 		}
 	}
 }
+
+// expect_label: a row declared Earned fails when leveler.gearScore is off and passes with the knob, for two classes.
+func TestExpectLabelFailsWithoutGearScore(t *testing.T) {
+	all, err := scenario.LoadDir("../../tools/provingground/scenarios")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := map[string]scenario.Scenario{}
+	for _, s := range all {
+		rows[s.ID] = s
+	}
+	for _, id := range []string{"level.fresh-andariel-sorc-b", "level.fresh-andariel-b"} {
+		s := rows[id]
+		if err := scenario.CheckExpectLabel(s); err != nil {
+			t.Errorf("%s: %v", id, err)
+		}
+		off := s
+		off.Trigger.Knobs = map[string]any{}
+		for k, v := range s.Trigger.Knobs {
+			off.Trigger.Knobs[k] = v
+		}
+		off.Trigger.Knobs[scenario.KnobGearScore] = 0
+		err := scenario.CheckExpectLabel(off)
+		if err == nil || !strings.Contains(err.Error(), scenario.KnobGearScore) {
+			t.Errorf("%s: gear score off declared Earned must fail naming the knob: %v", id, err)
+		}
+		off.ExpectLabel = scenario.RunUnverified
+		if err := scenario.CheckExpectLabel(off); err != nil {
+			t.Errorf("%s: control declared Unverified: %v", id, err)
+		}
+	}
+}
+
+func TestAllDeclaredExpectLabelsHold(t *testing.T) {
+	all, err := scenario.LoadDir("../../tools/provingground/scenarios")
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for _, s := range all {
+		if s.ExpectLabel != "" {
+			n++
+		}
+		if err := scenario.CheckExpectLabel(s); err != nil {
+			t.Error(err)
+		}
+	}
+	if n < 9 {
+		t.Errorf("only %d rows declare expect_label", n)
+	}
+}

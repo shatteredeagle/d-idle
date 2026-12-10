@@ -3,7 +3,11 @@
 # Never run yet (U). It is inert on purpose:
 #   - every job needs the repository variable DIDLE_RELEASE_ENABLED=true;
 #   - the signing key is the secret D2SIGN_PRIVATE_KEY of the environment `app-release` (the existing updater key) (required reviewer);
-#   - the last job creates a DRAFT release only; a person reads the asset list and presses Publish.
+#   - the last job creates a DRAFT release only; a person reads the asset list and presses Publish;
+#   - the macOS arm64 bundle (job `mac`, docs/research/macos-release-2026-12-03.md) is OFF: it needs the repository variable
+#     DIDLE_MAC_ENABLED=true or, on a manual run, the input `mac`. With neither the draft is exactly the six files it was;
+#     with it seven (the darwin tar.gz); with the job `mac-sign` too (DIDLE_MAC_SIGN) eight (the notarized d.idle-<version>.dmg,
+#     a download only: in SHA256SUMS, never in MANIFEST.json). The set is checked by tools/didle-release-files.sh.
 # Warning: GitHub creates a missing environment on first use WITHOUT reviewers. Set the variable last.
 name: didle-release
 on:
@@ -18,6 +22,10 @@ on:
         description: "Build and verify only: no signing with the real key, no release"
         type: boolean
         default: true
+      mac:
+        description: "Also build, sign into the manifest and draft the macOS arm64 bundle (default: only when the variable DIDLE_MAC_ENABLED is true)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,8 +38,243 @@ env:
   GO_VERSION: "1.27.3"
 
 jobs:
+  # The macOS arm64 bundle. Runs on a macOS runner because codesign, the Mach-O check and the `didle --version` smoke need
+  # one; the Go programs are built here natively (CGO off, same flags as `build`; a cross build on Linux would work too,
+  # but the runner is up anyway and the binaries are then signed where they are built). Nothing here is signed with a
+  # real key and nothing is published: the archive goes to the `build` job, which adds it to the manifest.
+  mac:
+    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' && (vars.DIDLE_MAC_ENABLED == 'true' || inputs.mac) }}
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Resolve the tag
+        id: tag
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -eu
+          printf '%s' "$RAW_TAG" | grep -Eq '^didle-v[0-9]+\.[0-9]+\.[0-9]+$' || { echo "tag must look like didle-vX.Y.Z" >&2; exit 1; }
+          echo "tag=$RAW_TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${RAW_TAG#didle-v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          persist-credentials: false
+
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5  # v5.5.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+
+      # release/fork-pins.json "mac": the macOS engine comes from its own fork run (branch line, not the Linux/Windows tag
+      # run), so it is checked against ITS commit prefix and must be green. run_id null means "not pinned yet": fail here.
+      - name: Fetch the fork's macOS arm64 d2d folder and check it against the pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          repo=$(jq -r .repo release/fork-pins.json)
+          run_id=$(jq -r '.mac.run_id // empty' release/fork-pins.json)
+          [ -n "$run_id" ] || { echo "release/fork-pins.json mac.run_id is not set: pin the fork macOS run first (docs/research/macos-release-2026-12-03.md)" >&2; exit 1; }
+          prefix=$(jq -r .mac.commit_prefix release/fork-pins.json)
+          name=$(jq -r .mac.artifact release/fork-pins.json)
+          run=$(gh api "repos/$repo/actions/runs/$run_id")
+          sha=$(jq -r .head_sha <<<"$run")
+          case "$sha" in "$prefix"*) ;; *) echo "fork macOS run is at $sha, pin says $prefix" >&2; exit 1 ;; esac
+          [ "$(jq -r .conclusion <<<"$run")" = "success" ] || { echo "fork macOS run did not succeed" >&2; exit 1; }
+          echo "fork_sha=$sha" >> "$GITHUB_ENV"
+          mkdir -p fork/macos
+          gh run download "$run_id" -R "$repo" -n "$name" -D fork/macos
+          ( cd fork/macos && for a in *.tar.gz; do [ -e "$a" ] && tar xzf "$a" && rm "$a"; done; true )
+          # the folder is either the extraction root or its single subfolder
+          root=fork/macos
+          if [ ! -f "$root/d2d" ]; then
+            [ "$(find "$root" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" = 1 ] || { echo "unexpected layout of $name" >&2; exit 1; }
+            root=$(find "$root" -mindepth 1 -maxdepth 1 -type d)
+          fi
+          [ -f "$root/d2d" ] && ls "$root"/lib/*.dylib >/dev/null || { echo "$name holds no d2d and lib/*.dylib" >&2; exit 1; }
+          echo "fork_root=$root" >> "$GITHUB_ENV"
+
+      - name: Build the Go programs for macOS arm64
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+          CGO_ENABLED: "0"
+          GOOS: darwin
+          GOARCH: arm64
+        run: |
+          set -eu
+          ldflags="-X main.bundleVersion=$VERSION -X main.botCommit=$(git rev-parse HEAD) -X main.version=$VERSION"
+          mkdir -p out/mac
+          for p in didlebundle:didle d2bot:d2bot d2dview:d2dview; do
+            go build -trimpath -ldflags "$ldflags" -o "out/mac/${p#*:}" "./cmd/${p%%:*}"
+          done
+          # Go's linker signs arm64 output ad hoc already; do it explicitly so the folder never depends on that (U), and the
+          # fork's d2d and dylibs, whose signatures the bundler wrote, get the same treatment.
+          for f in out/mac/didle out/mac/d2bot out/mac/d2dview "$fork_root/d2d" "$fork_root"/lib/*.dylib; do
+            codesign --force --sign - "$f"
+          done
+
+      - name: Assemble, check and pack the macOS bundle
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+          BOT_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -eu
+          lic=$(jq -r .licenses_dir release/fork-pins.json)
+          rm -rf stage-lic && cp -r "$lic" stage-lic && rm -f stage-lic/README.txt
+          [ -f stage-lic/GPL-3.0.txt ] || { echo "$lic/GPL-3.0.txt is missing" >&2; exit 1; }
+          # the macOS libraries need their licence texts in the bundle (SDL3 zlib, OpenAL Soft LGPL, StormLib MIT)
+          for f in SDL3.txt OpenAL-Soft-LGPL-2.0.txt StormLib-MIT.txt; do
+            [ -f "stage-lic/$f" ] || { echo "$lic/$f is missing: the macOS bundle ships that library" >&2; exit 1; }
+          done
+          cat > stage-lic/MACOS-LIBRARIES.txt <<'NOTE'
+          The macOS bundle ships three third-party libraries as dylibs in d2d/lib, built from the Homebrew bottles named in the
+          fork's build log and linked by d2d at run time (not changed by us):
+            libSDL3.0.dylib          SDL3, zlib licence      (licenses/SDL3.txt)
+            libopenal.*.dylib        OpenAL Soft, LGPL 2.0   (licenses/OpenAL-Soft-LGPL-2.0.txt; replace the dylib with your own build of OpenAL Soft to relink)
+            libstorm.*.dylib         StormLib, MIT           (licenses/StormLib-MIT.txt)
+          d2d itself is GPL-3.0 (licenses/GPL-3.0.txt); its source is named in SOURCE.txt. zlib, bzip2 and libc++ are macOS system libraries.
+          NOTE
+          args=""
+          for l in "$fork_root"/lib/*.dylib; do [ -f "$l" ] && args="$args --lib $l"; done
+          mkdir -p mac-out
+          # shellcheck disable=SC2086
+          go run ./cmd/didlepack --os darwin --out "bundle-mac/didle-$VERSION" --version "$VERSION" \
+            --didle out/mac/didle --d2bot out/mac/d2bot --d2dview out/mac/d2dview \
+            --d2d "$fork_root/d2d" $args \
+            --licenses stage-lic --overlay data/overlay/didle-v1 \
+            --d2d-repo "https://github.com/$(jq -r .repo release/fork-pins.json)" --d2d-commit "$fork_sha" \
+            --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$(git rev-parse HEAD)" --bot-tag "$BOT_TAG" \
+            --tar "mac-out/didle-$VERSION-darwin-arm64.tar.gz"
+          cp "bundle-mac/didle-$VERSION/SOURCE.txt" mac-out/SOURCE-mac.txt
+          # unpacked size for the manifest (the Linux job uses du -sb, which macOS lacks)
+          find "bundle-mac/didle-$VERSION" -type f -exec stat -f %z {} + | awk '{s+=$1} END {print s}' > mac-out/unpacked.txt
+          # arm64 only, minimum macOS 15.0 (the fork's macos-15 build), every link a system library or inside the folder
+          go run ./release/machocheck -max-minos "$(jq -r .mac.max_minos release/fork-pins.json)" "bundle-mac/didle-$VERSION"
+          for f in "bundle-mac/didle-$VERSION/didle" "bundle-mac/didle-$VERSION/bin/d2bot" "bundle-mac/didle-$VERSION/bin/d2dview" "bundle-mac/didle-$VERSION/d2d/d2d" "bundle-mac/didle-$VERSION"/d2d/lib/*.dylib; do
+            codesign --verify --strict "$f"
+          done
+          got=$("bundle-mac/didle-$VERSION/didle" --version | head -n 1)
+          case "$got" in *"$VERSION"*) ;; *) echo "didle --version says: $got" >&2; exit 1 ;; esac
+          # the packed archive unpacks to the same folder and keeps the executable bits
+          tar xzf "mac-out/didle-$VERSION-darwin-arm64.tar.gz" -C "$RUNNER_TEMP"
+          [ -x "$RUNNER_TEMP/didle-$VERSION/d2d/d2d" ] || { echo "d2d lost its executable bit in the archive" >&2; exit 1; }
+          "$RUNNER_TEMP/didle-$VERSION/d2d/d2d" --help >/dev/null
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-mac
+          path: mac-out/
+          if-no-files-found: error
+          retention-days: 14
+
+  # Signs and notarizes the macOS bundle (docs/research/macos-signing-2026-12-04.md). OFF: needs the repository variable
+  # DIDLE_MAC_SIGN=true (not set) on top of the mac job, and the environment `app-release` (required reviewer). The secrets
+  # are named here only; their values are the owner's one-time setup. The keychain lives in RUNNER_TEMP and is deleted after.
+  mac-sign:
+    needs: mac
+    if: ${{ needs.mac.result == 'success' && vars.DIDLE_MAC_SIGN == 'true' }}
+    runs-on: macos-15
+    environment: app-release
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-go@d35c59abb061a4a6fb18e82ac0862c26744d6ab5  # v5.5.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: didle-mac
+          path: mac-in
+      - name: Import the Developer ID certificate into a temporary keychain
+        env:
+          MACSIGN_CERT_P12_BASE64: ${{ secrets.MACSIGN_CERT_P12_BASE64 }}
+          MACSIGN_CERT_PASSWORD: ${{ secrets.MACSIGN_CERT_PASSWORD }}
+          MACSIGN_KEYCHAIN_PASSWORD: ${{ secrets.MACSIGN_KEYCHAIN_PASSWORD }}
+        run: |
+          set -eu
+          kc="$RUNNER_TEMP/macsign.keychain-db"
+          printf '%s' "$MACSIGN_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$MACSIGN_KEYCHAIN_PASSWORD" "$kc"
+          security set-keychain-settings -lut 3600 "$kc"
+          security unlock-keychain -p "$MACSIGN_KEYCHAIN_PASSWORD" "$kc"
+          security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$MACSIGN_CERT_PASSWORD" -T /usr/bin/codesign
+          rm -f "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$MACSIGN_KEYCHAIN_PASSWORD" "$kc" >/dev/null
+          security list-keychains -d user -s "$kc" login.keychain-db
+          echo "MACSIGN_IDENTITY=$(security find-identity -v -p codesigning "$kc" | sed -n 's/^ *1) \([0-9A-F]*\) .*/\1/p')" >> "$GITHUB_ENV"
+      - name: Store the notary credentials (App Store Connect API key)
+        env:
+          APPSTORE_API_KEY_ID: ${{ secrets.APPSTORE_API_KEY_ID }}
+          APPSTORE_API_ISSUER_ID: ${{ secrets.APPSTORE_API_ISSUER_ID }}
+          APPSTORE_API_KEY_P8: ${{ secrets.APPSTORE_API_KEY_P8 }}
+        run: |
+          set -eu
+          printf '%s' "$APPSTORE_API_KEY_P8" > "$RUNNER_TEMP/key.p8"
+          xcrun notarytool store-credentials didle-ci --key "$RUNNER_TEMP/key.p8" --key-id "$APPSTORE_API_KEY_ID" --issuer "$APPSTORE_API_ISSUER_ID"
+          rm -f "$RUNNER_TEMP/key.p8"
+          echo "MACSIGN_NOTARY_PROFILE=didle-ci" >> "$GITHUB_ENV"
+      - name: Sign, notarize and repack
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -eu
+          version=${RAW_TAG#didle-v}
+          mkdir -p mac-work mac-out
+          tar xzf "mac-in/didle-$version-darwin-arm64.tar.gz" -C mac-work
+          tools/macsign.sh --notarize --tar "mac-out/didle-$version-darwin-arm64.tar.gz" --out mac-zip "mac-work/didle-$version"
+          cp mac-in/SOURCE-mac.txt mac-out/
+          # the signature adds bytes: the manifest wants the unpacked size of the SIGNED folder
+          find "mac-work/didle-$version" -type f -exec stat -f %z {} + | awk '{s+=$1} END {print s}' > mac-out/unpacked.txt
+      # The installer: d.idle.app (the signed bundle above plus the launcher cmd/didleapp and the menu bar helper) in a dmg, notarized and stapled
+      # (docs/research/mac-installer-2026-12-04.md). Uploaded as its own artifact; the build job adds it to SHA256SUMS and the
+      # draft job attaches it (owner decision 2026-12-07). It is not a manifest asset: the updater ships the tar.gz.
+      - name: Build, sign and notarize d.idle.app and the dmg
+        env:
+          RAW_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -eu
+          version=${RAW_TAG#didle-v}
+          # the menu bar helper (release/macos/menubar, Swift, no packages) is compiled here and signed with the app
+          swiftc --version
+          mkdir -p mac-app
+          swiftc -O -swift-version 5 -o mac-app/d.idle-menubar release/macos/menubar/main.swift
+          tools/macapp.sh --notarize --dmg --menubar mac-app/d.idle-menubar --out mac-app "mac-work/didle-$version"
+          rm -rf mac-app/d.idle.app mac-app/dmg-stage mac-app/d.idle-menubar
+          rm -f mac-app/*-app.zip
+          spctl -a -vvv -t open --context context:primary-signature "mac-app/d.idle-$version.dmg"
+          xcrun stapler validate "mac-app/d.idle-$version.dmg"
+      - name: Remove the temporary keychain and credentials
+        if: ${{ always() }}
+        run: |
+          security delete-keychain "$RUNNER_TEMP/macsign.keychain-db" || true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-mac-signed
+          path: mac-out/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: didle-mac-app
+          path: mac-app/*.dmg
+          if-no-files-found: error
+          retention-days: 14
+
   build:
-    if: ${{ vars.DIDLE_RELEASE_ENABLED == 'true' }}
+    needs: [mac, mac-sign]
+    # `mac` is skipped when macOS is off: that must not skip the build. A failed mac job (when it ran) stops the release.
+    if: ${{ !cancelled() && vars.DIDLE_RELEASE_ENABLED == 'true' && needs.mac.result != 'failure' && needs['mac-sign'].result != 'failure' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -40,6 +283,10 @@ jobs:
     outputs:
       version: ${{ steps.meta.outputs.version }}
       channel: ${{ steps.meta.outputs.channel }}
+      prerelease: ${{ steps.meta.outputs.prerelease }}
+      bot_commit: ${{ steps.meta.outputs.bot_commit }}
+      mac: ${{ steps.macin.outputs.present }}
+      dmg: ${{ steps.dmgin.outputs.present }}
     steps:
       - name: Resolve the tag
         id: tag
@@ -71,11 +318,12 @@ jobs:
           VERSION: ${{ steps.tag.outputs.version }}
         run: |
           set -eu
-          [ "$(jq -r .version release/release.json)" = "$VERSION" ] || { echo "release/release.json version differs from the tag" >&2; exit 1; }
+          # version vs tag, channel (stable|rc) and the prerelease flag are checked and derived in one place
+          # (no pipe: the default run shell has no pipefail)
+          meta=$(bash tools/didle-release-meta.sh "didle-v$VERSION" release/release.json --dry-run)
+          echo "$meta"
           {
-            echo "version=$VERSION"
-            echo "seq=$(jq -r .seq release/release.json)"
-            echo "channel=$(jq -r .channel release/release.json)"
+            echo "$meta" | grep -E '^(version|seq|channel|prerelease)='
             echo "min_from=$(jq -r .min_updatable_from release/release.json)"
             echo "data_schema=$(jq -r .data_schema release/release.json)"
             echo "fork_repo=$(jq -r .repo release/fork-pins.json)"
@@ -151,7 +399,7 @@ jobs:
             go run ./cmd/didlepack --os "$os" --out "bundle-$os/didle-$VERSION" --version "$VERSION" \
               --didle "out/$os/didle$ext" --d2bot "out/$os/d2bot$ext" --d2dview "out/$os/d2dview$ext" \
               --d2d "fork/$os-root/$(jq -r ".binary.$os" release/fork-pins.json)" $args \
-              --licenses stage-lic \
+              --licenses stage-lic --overlay data/overlay/didle-v1 \
               --d2d-repo "https://github.com/$FORK_REPO" --d2d-commit "$FORK_COMMIT" --d2d-tag "$FORK_TAG" \
               --bot-repo "https://github.com/$GITHUB_REPOSITORY" --bot-commit "$BOT_COMMIT" --bot-tag "$BOT_TAG" \
               $pk
@@ -193,6 +441,47 @@ jobs:
           done
           exit $fail
 
+      - name: Add the macOS archive (only when the mac job ran)
+        if: ${{ needs.mac.result == 'success' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          # the signed set when the mac-sign job ran (DIDLE_MAC_SIGN), else the ad hoc signed one
+          name: ${{ needs['mac-sign'].result == 'success' && 'didle-mac-signed' || 'didle-mac' }}
+          path: mac-in
+
+      - name: Place the macOS archive next to the other assets
+        id: macin
+        if: ${{ needs.mac.result == 'success' }}
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -eu
+          cp "mac-in/didle-$VERSION-darwin-arm64.tar.gz" didle-out/
+          # the source offer names every engine commit shipped in this release
+          { echo; echo "=== macOS arm64 bundle ==="; cat mac-in/SOURCE-mac.txt; } >> didle-out/SOURCE.txt
+          echo "present=true" >> "$GITHUB_OUTPUT"
+
+      - name: Add the notarized dmg (only when the mac-sign job ran)
+        if: ${{ needs.mac.result == 'success' && needs['mac-sign'].result == 'success' }}
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
+        with:
+          name: didle-mac-app
+          path: mac-app-in
+
+      # A download for people, not an updater asset: it goes into SHA256SUMS and the draft, never into MANIFEST.json.
+      - name: Place the dmg next to the other assets
+        id: dmgin
+        if: ${{ needs.mac.result == 'success' && needs['mac-sign'].result == 'success' }}
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -eu
+          ls -la mac-app-in
+          [ "$(find mac-app-in -mindepth 1 -maxdepth 1 | wc -l)" = 1 ] || { echo "didle-mac-app must hold exactly one file" >&2; exit 1; }
+          [ -f "mac-app-in/d.idle-$VERSION.dmg" ] || { echo "didle-mac-app does not hold d.idle-$VERSION.dmg" >&2; exit 1; }
+          cp "mac-app-in/d.idle-$VERSION.dmg" didle-out/
+          echo "present=true" >> "$GITHUB_OUTPUT"
+
       - name: Build the manifest and the checksums (unsigned)
         env:
           VERSION: ${{ steps.meta.outputs.version }}
@@ -206,13 +495,18 @@ jobs:
           set -eu
           lin=$(du -sb "bundle-linux/didle-$VERSION" | cut -f1)
           win=$(du -sb "bundle-windows/didle-$VERSION" | cut -f1)
+          set --
+          if [ -f mac-in/unpacked.txt ]; then
+            set -- -asset "darwin/arm64=didle-out/didle-$VERSION-darwin-arm64.tar.gz,$(cat mac-in/unpacked.txt)"
+          fi
           out/tools/didlemanifest build -version "$VERSION" -seq "$SEQ" -channel "$CHANNEL" \
             -min-from "$MIN_FROM" -data-schema "$DATA_SCHEMA" -notes "$(cat notes.txt)" \
             -bot "$BOT_TAG" -d2d "$FORK_TAG" -issued "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             -asset "linux/x86_64=didle-out/didle-$VERSION-linux-x86_64.tar.gz,$lin" \
             -asset "windows/x86_64=didle-out/didle-$VERSION-windows-x86_64.zip,$win" \
-            -out didle-out/MANIFEST.json
-          ( cd didle-out && sha256sum "didle-$VERSION-linux-x86_64.tar.gz" "didle-$VERSION-windows-x86_64.zip" SOURCE.txt MANIFEST.json > SHA256SUMS )
+            "$@" -out didle-out/MANIFEST.json
+          # the archives present (linux, windows, darwin tar.gz, the dmg) plus SOURCE.txt and MANIFEST.json
+          bash tools/didle-release-files.sh sums didle-out "$VERSION"
 
       - name: Verify what was built (nothing is published here)
         env:
@@ -225,6 +519,14 @@ jobs:
           got=$("$RUNNER_TEMP/didle-$VERSION/didle" --version | head -n 1)
           case "$got" in *"$VERSION"*) ;; *) echo "didle --version says: $got" >&2; exit 1 ;; esac
           unzip -l "didle-out/didle-$VERSION-windows-x86_64.zip" | grep -q "didle-$VERSION/didle.exe"
+          if [ -f "didle-out/didle-$VERSION-darwin-arm64.tar.gz" ]; then
+            tar tzf "didle-out/didle-$VERSION-darwin-arm64.tar.gz" | grep -q "^didle-$VERSION/d2d/d2d$"
+            out/tools/didlemanifest summary -in didle-out/MANIFEST.json | grep -q "darwin/arm64"
+          fi
+          if [ -f "didle-out/d.idle-$VERSION.dmg" ]; then
+            grep -q "  d.idle-$VERSION.dmg\$" didle-out/SHA256SUMS
+            ! grep -q "d.idle-$VERSION.dmg" didle-out/MANIFEST.json || { echo "the dmg must not be a manifest asset" >&2; exit 1; }
+          fi
           # sign and verify with a THROWAWAY key made here, only to prove the tool chain; the real key is never used in this job
           out/tools/d2sign keygen -dir "$RUNNER_TEMP/throwaway" -name t
           out/tools/didlesign sign -key "$RUNNER_TEMP/throwaway/t.key" -in didle-out/MANIFEST.json -sig "$RUNNER_TEMP/throwaway/m.sig"
@@ -235,6 +537,39 @@ jobs:
             cat didle-out/SHA256SUMS
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # The `sign` job waits for the `app-release` reviewer BEFORE any of its steps run, so nothing it prints can inform the
+      # approval. This job's summary is what the reviewer reads on the run page: identity, bundle hashes and sizes, and the
+      # manifest compared with the previous published release (card releasepath, tools/ci/release-review.sh).
+      - name: Review summary for the signing approver (shown before the gate)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          SEQ: ${{ steps.meta.outputs.seq }}
+          CHANNEL: ${{ steps.meta.outputs.channel }}
+          BOT_COMMIT: ${{ steps.meta.outputs.bot_commit }}
+          FORK_REPO: ${{ steps.meta.outputs.fork_repo }}
+          FORK_TAG: ${{ steps.meta.outputs.fork_tag }}
+          FORK_COMMIT: ${{ steps.meta.outputs.fork_commit }}
+          FORK_RUN: ${{ steps.meta.outputs.fork_run }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          set -u
+          # Informational only: a failed lookup of the previous release must never fail the build.
+          mkdir -p prev
+          prevtag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft --jq '[.[] | select(.isDraft | not) | .tagName | select(startswith("didle-v"))] | .[]' 2>/dev/null | grep -vx "$TAG" | sort -V | tail -n 1) || prevtag=""
+          PREV_SIG=unchecked
+          if [ -n "$prevtag" ] && gh release download "$prevtag" --repo "$GITHUB_REPOSITORY" -p MANIFEST.json -p MANIFEST.json.sig -D prev 2>/dev/null; then
+            pubs=$(ls internal/didleupdate/pubkeys/*.pub | paste -sd, -)
+            if out/tools/didlesign verify -pub "$pubs" -in prev/MANIFEST.json -sig prev/MANIFEST.json.sig >/dev/null 2>&1; then PREV_SIG="ok ($prevtag)"; else PREV_SIG="FAILED ($prevtag): do not trust this comparison"; fi
+          else
+            rm -rf prev; mkdir -p prev
+          fi
+          export PREV_SIG
+          tools/ci/release-review.sh didle-out prev >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
@@ -261,11 +596,18 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           cache: false
+      # A tag can be deleted and re-pushed between the build and the approval: sign only what was built from this commit.
+      - name: The tag still points at the built commit
+        env:
+          BUILT: ${{ needs.build.outputs.bot_commit }}
+        run: |
+          set -eu
+          [ "$(git rev-parse HEAD)" = "$BUILT" ] || { echo "the tag now points at $(git rev-parse HEAD), the build was made from $BUILT: refusing to sign" >&2; exit 1; }
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: didle-assets
           path: didle-out
-      - name: Review summary (what the approver signed off on)
+      - name: Record what was signed (the approver's view is the build job summary, this job only runs after approval)
         run: |
           go run ./cmd/didlemanifest summary -in didle-out/MANIFEST.json | tee -a "$GITHUB_STEP_SUMMARY"
           echo '--- SHA256SUMS' | tee -a "$GITHUB_STEP_SUMMARY"
@@ -298,6 +640,12 @@ jobs:
     permissions:
       contents: write
     steps:
+      # only for tools/didle-release-files.sh (the release file set); nothing is built here
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          ref: ${{ needs.build.outputs.bot_commit }}
+          persist-credentials: false
+          path: src
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093  # v4.3.0
         with:
           name: didle-signed
@@ -307,19 +655,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
           VERSION: ${{ needs.build.outputs.version }}
-          CHANNEL: ${{ needs.build.outputs.channel }}
+          PRERELEASE: ${{ needs.build.outputs.prerelease }}
+          MAC: ${{ needs.build.outputs.mac }}
+          DMG: ${{ needs.build.outputs.dmg }}
         run: |
           set -eu
           # Only the files the build and sign jobs made, at the top level; nothing else is a release asset.
-          files=""
-          for f in "didle-$VERSION-linux-x86_64.tar.gz" "didle-$VERSION-windows-x86_64.zip" SOURCE.txt MANIFEST.json MANIFEST.json.sig SHA256SUMS; do
-            [ -f "didle-out/$f" ] || { echo "missing release file didle-out/$f" >&2; exit 1; }
-            files="$files didle-out/$f"
-          done
-          n=$(find didle-out -maxdepth 1 -type f | wc -l)
-          [ "$n" = 6 ] || { echo "didle-out holds $n top-level files, expected 6" >&2; find didle-out -maxdepth 1 >&2; exit 1; }
+          # Six files; seven with the macOS archive (DIDLE_MAC_ENABLED or the `mac` input); eight with the notarized dmg
+          # (mac-sign ran). The check also requires SHA256SUMS to name exactly the summed files and every line to match.
+          # no pipe here: the default run shell has no pipefail, a pipe would hide a failed check
+          files=$(bash src/tools/didle-release-files.sh check didle-out "$VERSION" "$MAC" "$DMG")
           pre=""
-          [ "$CHANNEL" = rc ] && pre="--prerelease"
+          [ "$PRERELEASE" = true ] && pre="--prerelease"
           # A release for this tag may exist (drafts are not found by tag lookup, so list): refill a draft, never touch a published one.
           state=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName,isDraft --jq "map(select(.tagName==\"$TAG\"))[0].isDraft // \"none\"")
           case "$state" in

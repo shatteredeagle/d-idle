@@ -52,7 +52,7 @@ func CouncilNames() []string { return []string{NameCouncil, NameCouncil2, NameCo
 // (Kolbot fights at waypoint + (101,-56), S), so PostClear after each kill sweeps the other two and their packs. The
 // quest item Khalim's Flail drops from one member (U which), so every member's loot spec asks for it by name.
 func council(name string, class int) *Script {
-	return &Script{
+	return withLines(&Script{
 		Name: name, Act: 3, WP: AreaTravincal, Arena: AreaTravincal,
 		Match:  Match{Class: class, UniqueNo: -1},
 		Anchor: Anchor{Boss: true},
@@ -60,13 +60,13 @@ func council(name string, class int) *Script {
 			{Name: "west", Pos: Pt{-12, 12}, Rel: true},
 			{Name: "east", Pos: Pt{12, 12}, Rel: true},
 		},
-		Kite:     &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
-		Hazards:  []Hazard{NoPotionLowLife(35), RaisedAdds(7, 12, 12*time.Second)},
-		MinLevel: [3]int{24, 48, 70}, // runs.json floors (V that they are in the repo; sourcing U)
-		Timeout:  15 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50, MinPotions: 3,
+		Kite:         &Kite{Range: 8, Every: 2 * time.Second, Away: 12},
+		Hazards:      []Hazard{NoPotionLowLife(35), RaisedAdds(7, 12, 12*time.Second)},
+		MinLevel:     [3]int{24, 48, 70}, // runs.json floors (V that they are in the repo; sourcing U)
+		Timeout:      15 * time.Minute,
 		PostKillWait: 2 * time.Second, PostClear: 40,
 		Loot: LootSpec{Radius: 35, Quest: []string{"Khalim's Flail"}, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // RunCouncil kills the three members one after another and returns the merged result. The first member is required
@@ -108,7 +108,7 @@ func RunCouncil(ctx context.Context, w World, a Actions, o Opts) (Result, error)
 // Floor 28 (runs.json).
 func mephisto() *Script {
 	hint := Pt{17566, 8069}
-	return &Script{
+	return withLines(&Script{
 		Name: NameMephisto, Act: 3, WP: AreaDurance2, Route: []int{AreaDurance3}, Arena: AreaDurance3,
 		Match:  Match{Class: ClassMephisto, UniqueNo: -1, Name: NameMephisto},
 		Anchor: Anchor{Boss: true, Hint: &hint},
@@ -117,13 +117,13 @@ func mephisto() *Script {
 			{Name: "west", Pos: Pt{-14, 14}, Rel: true},
 			{Name: "east", Pos: Pt{14, 14}, Rel: true},
 		},
-		Kite:     &Kite{Range: 7, Every: 2 * time.Second, Away: 14},
-		Hazards:  []Hazard{NoPotionLowLife(35), SidestepOnMode(modeAttacking2, 18), RaisedAdds(6, 12, 10*time.Second)},
-		MinLevel: [3]int{28, 55, 75}, MinPotions: 4, RouteMinLifePct: 50,
-		Timeout: 20 * time.Minute, EscapePct: 30, ChickenPct: 12, DrinkPct: 50,
+		Kite:         &Kite{Range: 7, Every: 2 * time.Second, Away: 14},
+		Hazards:      []Hazard{NoPotionLowLife(35), SidestepOnMode(modeAttacking2, 18), RaisedAdds(6, 12, 10*time.Second)},
+		MinLevel:     [3]int{28, 55, 75},
+		Timeout:      20 * time.Minute,
 		PostKillWait: 3 * time.Second, PostClear: 25,
 		Loot: LootSpec{Radius: 30, Quest: []string{"Mephisto's Soulstone"}, Kinds: []string{"rune", "key", "gem", "unique", "set", "rare", "any"}},
-	}
+	})
 }
 
 // SidestepOnMode steps away from the boss when its animation mode equals mode and the player is closer than away.

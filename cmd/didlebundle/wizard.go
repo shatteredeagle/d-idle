@@ -98,6 +98,30 @@ func planClassIDs(plan fs.FS) (map[string]bool, error) {
 	return have, nil
 }
 
+// macOS has no standard install of 1.14d: the user brings a copied folder or a Wine wrapper's prefix (S, U: no Mac
+// checked). Desktop, Documents and Downloads are not probed on purpose: reading them raises a privacy prompt before the
+// user chose anything (docs/standalone-macos.md).
+var (
+	darwinInstallDirs = []string{"/Applications/Diablo II", "/Applications/Games/Diablo II"}
+	darwinHomeDirs    = [][]string{{"Applications", "Diablo II"}, {"Games", "Diablo II"}, {"Diablo II"}}
+)
+
+// darwinGlobDirs are patterns (a bottle or a mounted drive has a variable name); matches that exist are candidates.
+func darwinGlobDirs(home string) []string {
+	g := []string{"/Volumes/*/Diablo II"}
+	if home != "" {
+		for _, bottles := range []string{
+			"Library/Containers/com.isaacmarovitz.Whisky/Bottles", // Whisky
+			"Library/Application Support/CrossOver/Bottles",       // CrossOver
+		} {
+			for _, pf := range []string{"Program Files (x86)", "Program Files"} {
+				g = append(g, filepath.Join(home, bottles, "*", "drive_c", pf, "Diablo II"))
+			}
+		}
+	}
+	return g
+}
+
 // CandidateDirs are the places a classic Diablo II install usually is (S: the installer's default folders and the
 // usual Wine and Lutris prefixes; U: not checked on a clean machine of each kind). Only existing folders are used.
 func CandidateDirs(goos, home string) []string {
@@ -109,9 +133,15 @@ func CandidateDirs(goos, home string) []string {
 			c = append(c, b+`\Diablo II`)
 		}
 	case "darwin":
-		c = append(c, "/Applications/Diablo II")
+		c = append(c, darwinInstallDirs...)
 		if home != "" {
-			add(home, "Applications", "Diablo II")
+			for _, p := range darwinHomeDirs {
+				add(append([]string{home}, p...)...)
+			}
+		}
+		for _, g := range darwinGlobDirs(home) {
+			m, _ := filepath.Glob(g)
+			c = append(c, m...)
 		}
 	default:
 		if home != "" {
@@ -201,7 +231,7 @@ type Wizard struct {
 	Tables     Tables                 // game file rules
 	Classes    []Class                // from LoadClasses
 	DefaultCls string                 // class id
-	SaveDirs   []string               // engine save folders outside Data (EngineSaveDirs)
+	SaveDirs   []string               // engine save folders outside Data (enginesave.EngineDirs)
 	OfferPatch bool                   // --offer-patch: a wrong_version folder may be offered the vendor patch
 	Patch      PatchSource            // where the patch is
 	Download   func(context.Context, PatchSource, string) (string, error)
@@ -224,35 +254,44 @@ func (w *Wizard) ask(q string) (string, error) {
 // Run walks the questions and returns the settings to remember. Choices already in set are offered as the default,
 // so "change game folder later" is just running the wizard again (--setup).
 func (w *Wizard) Run(ctx context.Context, set Settings) (Settings, error) {
+	w.preamble()
 	set, err := w.hero(ctx, set)
 	if err != nil {
 		return set, err
 	}
-	set.Access = w.chooseAccess(set.Access)
 	return set, nil
 }
 
-// chooseAccess asks who may open the dashboard. The default is the current choice, else this computer only; a
-// closed input or an unknown answer keeps it, so the question can never widen access by accident.
-func (w *Wizard) chooseAccess(current string) string {
-	shown := current
-	if shown == "" {
-		shown = AccessLoopback
+// preamble says what the setup is before the first question (the review's I3: the first words were an error-like line).
+func (w *Wizard) preamble() {
+	w.say("d.idle plays classic Diablo II (1.14d) for you while you watch from a browser, and you can step in when you like.")
+	w.say("Setup asks three short questions: where your game files are, a name for your hero, and its class. The dashboard opens on this computer only (change that later with --access).")
+	w.say("Your game folder is only read, never changed. Your hero's saves and d.idle's own files stay in this program's data folder: %s", w.Data)
+	w.say("Nothing is uploaded; this program makes no internet call unless you turn on update checks or ask for the patch download.")
+	w.say("You need your own copy of classic Diablo II: Lord of Destruction (not Diablo II: Resurrected).")
+	w.say("")
+}
+
+// ParseClass reads the --class flag: a class name (any case) or a d2d class number. The number stays accepted for scripts.
+func ParseClass(v string) (int, error) {
+	if n, err := strconv.Atoi(v); err == nil {
+		if n < 0 {
+			return 0, fmt.Errorf("--class %q: a class number is 0 or more; use a class name such as Sorceress", v)
+		}
+		return n, nil
 	}
-	w.say("Who may open the dashboard? 1) this computer only  2) other devices on my home network (lan, plain http)  3) my Tailscale devices.")
-	a, err := w.ask(fmt.Sprintf("Type 1, 2 or 3 [%s]:", shown))
+	cls, _, err := LoadClasses(plandata.FS)
 	if err != nil {
-		return current
+		return 0, err
 	}
-	switch strings.ToLower(a) {
-	case "1", "loopback":
-		return AccessLoopback
-	case "2", "lan":
-		return AccessLAN
-	case "3", "tailscale":
-		return AccessTailscale
+	names := make([]string, len(cls))
+	for i, c := range cls {
+		names[i] = c.Name
+		if strings.EqualFold(v, c.Name) || strings.EqualFold(v, c.ID) {
+			return c.D2DIndex, nil
+		}
 	}
-	return current
+	return 0, fmt.Errorf("--class %q is not a class this build can play; use one of: %s", v, strings.Join(names, ", "))
 }
 
 func (w *Wizard) hero(ctx context.Context, set Settings) (Settings, error) {
@@ -456,13 +495,13 @@ func (w *Wizard) chooseClass(current *int) (int, error) {
 			def = i
 		}
 	}
-	w.say("Classes (the number is only this list's; the d2d class index is what is remembered):")
+	w.say("Classes (type the name, or the number in this list):")
 	for i, c := range w.Classes {
 		mark := ""
 		if i == def {
 			mark = " (default)"
 		}
-		w.say("  %d) %s (d2d class index %d)%s", i+1, c.Name, c.D2DIndex, mark)
+		w.say("  %d) %s%s", i+1, c.Name, mark)
 	}
 	for try := 0; try < maxTries; try++ {
 		a, err := w.ask("Class name or list number:")
@@ -470,7 +509,7 @@ func (w *Wizard) chooseClass(current *int) (int, error) {
 			return 0, err
 		}
 		pick := func(c Class) (int, error) {
-			w.say("Class: %s (d2d class index %d)", c.Name, c.D2DIndex)
+			w.say("Class: %s", c.Name)
 			return c.D2DIndex, nil
 		}
 		if a == "" && def >= 0 {

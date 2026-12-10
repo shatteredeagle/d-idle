@@ -19,7 +19,7 @@ var errHardActed = errors.New("combat: hard tick acted")
 // packDanger is the pack danger with the curse bump; from Nightmare on also raised one step when an elemental affix meets
 // a negative effective resist of ours (ResistDanger; U: whether Player.Resist already holds the difficulty penalty).
 func (f *Fighter) packDanger(p *d2.Player, hs []Target) int {
-	d := CurseDanger(p, PackDanger(hs, p.Difficulty, p.Level))
+	d := CurseDanger(p, packDanger(hs, p.Difficulty, p.Level, f.tune().PackDangerNormal != 0))
 	if p.Difficulty != d2.Normal {
 		d = ResistDanger(d, hs, ResistsOf(p), p.Difficulty)
 	}
@@ -83,11 +83,11 @@ func (f *Fighter) antidoteReady() bool {
 // watch (flee when the pool drains, leave the game when it stays empty). It returns errHardActed after acting.
 func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, st *fightState) error {
 	p := snap.Player
+	t := f.tune()
 	if p.Difficulty == d2.Normal {
 		return nil
 	}
 	hc := f.hellCtx(snap, hs)
-	t := f.tune()
 	if resource.AntidoteNeeded(p.Difficulty, hc) && pct(p.Life, p.MaxLife) > t.ChickenHellPct+10 {
 		if f.antidoteReady() {
 			if err := f.Antidote(ctx); err == nil {
@@ -97,7 +97,7 @@ func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, 
 			}
 		}
 	}
-	if !f.manaBurnClose(p, hs) {
+	if p.Difficulty == d2.Normal || !f.manaBurnClose(p, hs) {
 		st.mb.Reset()
 		st.book.Reset()
 		return nil

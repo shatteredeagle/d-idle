@@ -6,8 +6,8 @@ import (
 	"log/slog"
 	"strings"
 	"testing"
+	"time"
 
-	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/task"
 )
 
@@ -48,15 +48,28 @@ func TestClassify(t *testing.T) {
 	}
 }
 
+// frozenClock is the fake clock whose Sleep neither advances time nor naps. The refusal pause is 100 slices: real naps
+// stretch to milliseconds on a loaded host, and advancing 500 s of fake time per run trips the time-driven checkpoint
+// and minute work of the step guard, which then cancels the step under test.
+type frozenClock struct{ *vclock }
+
+func (frozenClock) Sleep(time.Duration) {}
+
 // 226 refusals in two hours became one line and no failure count: the same refusal 50 times, then a change of the facts.
 func TestRefusedHandledOnceNoStrike(t *testing.T) {
 	for _, level := range []int{5, 40} { // two heroes: a clvl 5 starter and a clvl 40 hero with other kit numbers
 		g := newRig(t)
+		g.r.e.Clock = frozenClock{g.clock}
 		buf := &lockedBuf{}
 		g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
-		g.r.obMu.Lock()
-		g.r.ob.lastSnap = &d2.Snapshot{State: d2.StateInGame, Player: &d2.Player{Area: 2, Level: level, MaxLife: 100, Life: 100, Mode: 1, Gold: 10}}
-		g.r.obMu.Unlock()
+		// The action guard polls the fake world while an action runs and replaces the observed snapshot; whether it polls
+		// before the action returns is a scheduling race. So the world IS the hero and the test polls it itself, in town (no town-trip or checkpoint cancel): the
+		// guard then sees no change (no arrival, no level-up) however the goroutines interleave.
+		heroAt := func(lv int) {
+			g.w.set(func(w *world) { w.area, w.level = 1, lv })
+			g.r.poll() // the arrival and level-up events fire here, not in the guard of the step under test
+		}
+		heroAt(level)
 		ref := classify(refusedRes("", "not ready: early road (belt 0)")).asError()
 		c := control{}
 		for i := 0; i < 50; i++ {
@@ -76,12 +89,10 @@ func TestRefusedHandledOnceNoStrike(t *testing.T) {
 			t.Fatalf("line lacks need or wake: %s", out)
 		}
 		// a change of the facts (the hero levels up) logs again
-		g.r.obMu.Lock()
-		g.r.ob.lastSnap.Player.Level++
-		g.r.obMu.Unlock()
+		heroAt(level + 1)
 		g.r.do(context.Background(), c, StateTraveling, "x", 0, "quest board step", func(context.Context) error { return ref })
 		if n := strings.Count(buf.String(), "step refused"); n != 2 {
-			t.Fatalf("level %d: want a second line after the wake fact changed, got %d", level, n)
+			t.Fatalf("level %d: want a second line after the wake fact changed, got %d, log:\n%s", level, n, buf.String())
 		}
 	}
 }

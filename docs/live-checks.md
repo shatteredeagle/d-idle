@@ -173,3 +173,15 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-1127 drilldrivers | #2 | combat.whirlwind-clears shows at least one 'combat move ... use=whirl' leg, or the card names the gate that holds it | lab drill on the worker host, per the card result | open |
 | TASK-1127 drilldrivers | #3 | combat.corpse-explodes shows a 'combat corpse-explosion' line and necro.corpse-ce1/ce5 end with at least 2 minions | lab drill on the worker host, per the card result | open |
 | TASK-1127 drilldrivers | #4 | combat.hold-interruptible and combat.teleport-reposition get an encounter that lowers the hero's life | lab drill on the worker host, per the card result | open |
+| TASK-1541 bossquest | #4 | Live check: the row run in the lab (not done offline) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1546 bossadapter | #3 | Lab verifies staging portal and retreat trip on Andariel (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1547 bossarena | #5 | One small sweep run on the worker host, or the exact command (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1575 stagefix | #3 | live staged seed proves give succeeds after clearinv (live) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1611 smithfix | #3 | Resume from the Cain snapshot reaches the Smith split, EARNED, writes after start 0 (verified live) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1622 whymvp1 | #5 | One short accelerated lab run shown through d2why (live check, may stay open) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-1797 mactray | #5 | Owner notarizes with notarize-app2.sh and checks the icon by eye | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-3210 potionloop2 | #3 | Live fresh-Paladin earned run on the Mac lab: route guard open, then the Andariel fight starts (writes after start 0) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-9301 itemsvc | #3 | live check on the lab engine with didle/item-verbs (checklist in the result) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-10100 navact25 | #4 | Live smoke (coordinator) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-10500 navbridge | #3 | Live smoke (coordinator) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-19200 fightdesk | #3 | live check: a real hero shows its merc and worn gear | live drill on the sandbox, fresh hero, per the card result | open |

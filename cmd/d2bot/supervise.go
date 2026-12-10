@@ -13,6 +13,8 @@ import (
 	"sync"
 	"syscall"
 	"time"
+
+	"d2lod-bot/internal/charsel"
 )
 
 // superviseProcess is --supervise: it runs this same binary as a child (without --supervise, with --clean-start on every
@@ -32,6 +34,11 @@ func superviseProcess(ctx context.Context, o options, log *slog.Logger, args []s
 func newSupervisor(o options, log *slog.Logger, args []string, self string) *supervisor {
 	start := time.Now()
 	sw := &switcher{o: o, log: log, cur: args}
+	if dir, ok := sw.instDir(); ok {
+		if n := charsel.Heal(dir); n != "" {
+			log.Warn("supervise: a character switch died half way; active-char set back to the hero whose files are live", "hero", n)
+		}
+	}
 	return &supervisor{
 		log: log, max: o.superviseMax, window: time.Hour, minRun: 10 * time.Minute,
 		base: 5 * time.Second, ceil: 2 * time.Minute, now: time.Now,

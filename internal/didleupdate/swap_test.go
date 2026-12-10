@@ -106,8 +106,11 @@ func passTest(calls *[]string) func(string, string) error {
 	}
 }
 
+// opts: the fixture's launcher is a plain file nobody runs, so it can be renamed on every OS. On Windows the real
+// file system reports that a running launcher cannot be renamed, which would send every swap to the helper path;
+// AsHelper (the helper's own mode, no delegation) is what a swap of a free file means there.
 func opts(st func(string, string) error) Options {
-	return Options{SelfTest: st, Launcher: "didle"}
+	return Options{SelfTest: st, Launcher: "didle", AsHelper: runtime.GOOS == "windows"}
 }
 
 // faultFS wraps the real disk and fails or "kills" at the n-th mutating call.
@@ -452,11 +455,12 @@ func (noRunRename) Caps() Caps { return Caps{RenameRunning: false} }
 
 func TestRunningLauncherFallback(t *testing.T) {
 	fx := newFixture(t)
-	if _, err := Apply(noRunRename{}, fx.bundle, opts(passTest(nil))); !errors.Is(err, ErrNoHelper) {
+	o := opts(passTest(nil))
+	o.AsHelper = false // this test is about the delegation itself
+	if _, err := Apply(noRunRename{}, fx.bundle, o); !errors.Is(err, ErrNoHelper) {
 		t.Fatalf("%v", err)
 	}
 	var helped string
-	o := opts(passTest(nil))
 	o.Helper = func(b string) error { helped = b; return nil }
 	if _, err := Apply(noRunRename{}, fx.bundle, o); !errors.Is(err, ErrDelegated) || helped != fx.bundle {
 		t.Fatalf("%v %q", err, helped)

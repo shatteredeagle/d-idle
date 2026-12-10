@@ -3,7 +3,7 @@ id: TASK-1362
 title: >-
   vaultfilterreset: vault forgets the slot filter at boot and shows a Filter
   active bar
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T13:56:00Z'
@@ -29,6 +29,7 @@ owns:
   - "internal/watch/testdata/vault_reveal.mjs"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

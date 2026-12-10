@@ -1,6 +1,6 @@
 @layer panels {
   [data-panel="statusline"] { flex: 1 1 var(--c-sentence, 0%); overflow: hidden; align-self: stretch; display: flex; }
-  [data-panel="statusline"] .say { all: unset; box-sizing: border-box; flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; cursor: pointer; border-radius: var(--d-r-1); }
+  [data-panel="statusline"] .say { all: unset; box-sizing: border-box; min-block-size: 44px; flex: 1 1 auto; min-inline-size: 0; display: flex; align-items: center; cursor: pointer; border-radius: var(--d-r-1); }
   [data-panel="statusline"] .say:focus-visible { outline: 2px solid var(--d-focus); outline-offset: 1px; }
   [data-panel="statusline"] .line { display: flex; align-items: center; gap: var(--d-sp-2); min-inline-size: 0; max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; }
   [data-panel="statusline"] .txt { flex: 1 1 0; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* a short window cuts the sentence with an ellipsis, the full text is in the popover */
@@ -19,4 +19,5 @@
   /* the phone's band gives the sentence two lines, so the reason is not cut after eight characters */
   [data-panel="statusline"]:is([data-cmode="phone"] *) .line { align-items: flex-start; }
   [data-panel="statusline"]:is([data-cmode="phone"] *) .txt { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+  [data-panel="statusline"] .next-unlock { display: block; color: var(--d-text-2); font-size: var(--d-fs-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }

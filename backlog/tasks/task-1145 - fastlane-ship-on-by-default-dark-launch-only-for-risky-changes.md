@@ -1,7 +1,7 @@
 ---
 id: TASK-1145
 title: 'fastlane: ship on by default; dark launch only for risky changes'
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-11-28T14:18:00Z'
@@ -29,6 +29,7 @@ owns:
   - "AGENTS.md"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

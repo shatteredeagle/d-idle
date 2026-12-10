@@ -24,6 +24,10 @@ import (
 type seedOut struct {
 	VaultIDs []string
 	Seq      int64
+	// Worn is the worn set read back after the seeding of a gear-tier run (nil: no tier).
+	Worn []scenario.WornRead
+	// Entry is the entry state of an official gear-tier run (nil otherwise): the level, purse before and after the write.
+	Entry *scenario.EntryRecord
 }
 
 // seedGame is the part of the d2d control client the seeding uses (a test double stands in for it).
@@ -32,6 +36,7 @@ type seedGame interface {
 	Step(ctx context.Context, n int) (d2dctl.ClockInfo, error)
 	Items(ctx context.Context) ([]d2dctl.Item, *d2dctl.Reply, error)
 	ItemFull(ctx context.Context, id int) ([]d2dctl.VaultRecord, error)
+	BaseAttrs(ctx context.Context) ([4]int, bool, error)
 }
 
 // chainFunc gives the item type chain and display name of a base code (the vault record fields the bot's recorder fills).
@@ -129,7 +134,26 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 				return out, fmt.Errorf("worn %s: the give left no new %s in the pack", sd.Code, sd.Code)
 			}
 			if err := do(fmt.Sprintf("item equip %d %d", id, sd.Slot), sd.Reason+" (equip)"); err != nil {
-				return out, err
+				// A two-hander (a bow) is refused while both hands hold an item (V arena smoke, card amazonfull: the start
+				// Javelin and Buckler). Take the other hand's item off into the emptied pack and wear it again; the
+				// start item stays in the pack, ledgered as a setup verb like every other seeding write.
+				if !strings.Contains(err.Error(), "twohand") || (sd.Slot != 4 && sd.Slot != 5) {
+					return out, err
+				}
+				cur, perr := packIDs(ctx, c)
+				if perr != nil {
+					return out, perr
+				}
+				for oid, it := range cur {
+					if s, _ := strconv.Atoi(it.Attrs["slot"]); it.Loc() == 1 && s == 9-sd.Slot {
+						if uerr := do(fmt.Sprintf("item unequip %d", oid), sd.Reason+" (the other hand comes off for a two-hander)"); uerr != nil {
+							return out, uerr
+						}
+					}
+				}
+				if err := do(fmt.Sprintf("item equip %d %d", id, sd.Slot), sd.Reason+" (equip, second try)"); err != nil {
+					return out, err
+				}
 			}
 			worn, err := packIDs(ctx, c)
 			if err != nil {
@@ -138,9 +162,32 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 			if it, ok := worn[id]; !ok || it.Loc() != 1 {
 				return out, fmt.Errorf("worn %s in %s: the item is not worn after the equip verb", sd.Code, sd.SlotName)
 			}
+		case scenario.SeedKit:
+			before, err := packIDs(ctx, c)
+			if err != nil {
+				return out, err
+			}
+			if err := do(sd.Give, sd.Reason); err != nil {
+				return out, err
+			}
+			after, err := packIDs(ctx, c)
+			if err != nil {
+				return out, err
+			}
+			if _, ok := newOf(before, after, sd.Code); !ok {
+				return out, fmt.Errorf("kit %s: the give left no new %s in the pack", sd.Code, sd.Code)
+			}
+		case scenario.SeedStat:
+			if err := moveStat(ctx, c, do, sd); err != nil {
+				return out, err
+			}
+		case scenario.SeedClear:
+			if err := do(sd.Give, sd.Reason); err != nil {
+				return out, err
+			}
 		case scenario.SeedVault:
 			if st == nil {
-				if st, err = vault.OpenHero(filepath.Join(dataDir, "vaults"), hero, vault.Options{}); err != nil {
+				if st, err = vault.OpenHero(filepath.Join(dataDir, "vaults"), hero, vault.Options{Tabs: func() bool { return tabFill(su.Seeds) }}); err != nil {
 					return out, err
 				}
 				defer st.Close() // a second Close after the explicit one is harmless
@@ -153,6 +200,11 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 				return out, err
 			}
 			out.VaultIDs = append(out.VaultIDs, id)
+			if sd.TabCopies > 0 {
+				if err := fillTabs(st, id, sd.TabCopies); err != nil {
+					return out, fmt.Errorf("vault tab fill %s: %w", sd.Code, err)
+				}
+			}
 		default:
 			return out, fmt.Errorf("seed kind %q", sd.Kind)
 		}
@@ -171,6 +223,51 @@ func applySeeds(ctx context.Context, c seedGame, su scenario.Setup, ledger, data
 		out.Seq = lastSeq(filepath.Join(vault.HeroDir(filepath.Join(dataDir, "vaults"), hero), vault.LogFile))
 	}
 	return out, nil
+}
+
+// tabFill reports whether a seed asks for the tab model (pre.vault_records.tab_fill): the store is then opened with tabs on, as
+// the bot's own page does under loot.vaultTabs, and the seeded copies are unit records with positions.
+func tabFill(seeds []scenario.Seed) bool {
+	for _, sd := range seeds {
+		if sd.TabCopies > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// fillTabs places the record id (already added, on the shelf) in the first cell of the first tab and adds n-1 copies of its
+// item (unit records), each 1 by 1, into the following cells: tab order, then row by row.
+func fillTabs(st *vault.Store, id string, n int) error {
+	rec, ok := st.Get(id)
+	if !ok {
+		return fmt.Errorf("record %s is gone", id)
+	}
+	var cells []vault.At
+	for _, t := range st.Tabs() {
+		if !t.Grid() {
+			continue
+		}
+		cols, rows := max(t.Cols, vault.DefaultCols), max(t.Rows, vault.DefaultRows)
+		for y := 0; y < rows; y++ {
+			for x := 0; x < cols; x++ {
+				cells = append(cells, vault.At{Tab: t.ID, X: x, Y: y, W: 1, H: 1})
+			}
+		}
+	}
+	if n > len(cells) {
+		return fmt.Errorf("%d copies, the tabs have %d cells", n, len(cells))
+	}
+	if err := st.Place(id, cells[0], 0); err != nil {
+		return err
+	}
+	for i := 1; i < n; i++ {
+		at := cells[i]
+		if _, err := st.AddAt(rec.Item, &at, 0); err != nil {
+			return fmt.Errorf("copy %d at %s: %w", i, at, err)
+		}
+	}
+	return nil
 }
 
 // vaultIndex is the position of seed i among the vault seeds.
@@ -283,4 +380,55 @@ func lastSeq(path string) int64 {
 		}
 	}
 	return n
+}
+
+// wornRead is the body set of an `items` read: every item at loc=1 with its slot, code and quality (`slot=` and `q=` of the
+// item line; V the shape in internal/d2dctl/fake, U on the live fork).
+func wornRead(items []d2dctl.Item) []scenario.WornRead {
+	var out []scenario.WornRead
+	for _, it := range items {
+		if it.Loc() != 1 {
+			continue
+		}
+		slot, _ := strconv.Atoi(it.Attrs["slot"])
+		q, _ := strconv.Atoi(it.Attrs["q"])
+		out = append(out, scenario.WornRead{Slot: slot, Code: it.Code, Quality: q})
+	}
+	return out
+}
+
+// moveStat raises the base attribute sd.StatTo to at least sd.Points (the tier's Min) by moving the shortfall from sd.StatFrom,
+// with two ledgered `debug stat` writes (none when the hero already has it), reading the base attributes (`dump stats`)
+// before and after: the pair keeps the stat total, so it stays inside the per-level budget (5 points per level). The values
+// are as the game stores them (V gate probe 2026-12-03: `debug stat 0 14` made the base strength read 14); the check below
+// fails the seeding when a verb did not give the expected base attribute.
+func moveStat(ctx context.Context, c seedGame, do func(line, reason string) error, sd scenario.Seed) error {
+	// BaseAttrs order is str, dex, vit, ene; the stat ids are str 0, ene 1, dex 2, vit 3.
+	idx := map[int]int{0: 0, 2: 1, 3: 2, 1: 3}
+	a, ok, err := c.BaseAttrs(ctx)
+	if err != nil || !ok {
+		return fmt.Errorf("stat move: no base attributes read (%v, fork dump verb %v)", err, ok)
+	}
+	from, to := a[idx[sd.StatFrom]], a[idx[sd.StatTo]]
+	short := sd.Points - to
+	if short <= 0 {
+		return nil // the hero has it already: no write
+	}
+	if from-short < 1 {
+		return fmt.Errorf("stat move: stat %d is %d, cannot give %d points", sd.StatFrom, from, short)
+	}
+	if err := do(fmt.Sprintf("debug stat %d %d", sd.StatTo, sd.Points), sd.Reason+" (to)"); err != nil {
+		return err
+	}
+	if err := do(fmt.Sprintf("debug stat %d %d", sd.StatFrom, from-short), sd.Reason+" (from)"); err != nil {
+		return err
+	}
+	b, ok, err := c.BaseAttrs(ctx)
+	if err != nil || !ok {
+		return fmt.Errorf("stat move: no base attributes read after (%v)", err)
+	}
+	if b[idx[sd.StatTo]] != sd.Points || b[idx[sd.StatFrom]] != from-short {
+		return fmt.Errorf("stat move: base attributes %v after, wanted stat %d %d and stat %d %d (before %v)", b, sd.StatTo, sd.Points, sd.StatFrom, from-short, a)
+	}
+	return nil
 }

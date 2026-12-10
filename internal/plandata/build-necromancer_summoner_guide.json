@@ -660,7 +660,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Raise Skeleton",
+     "skill": "Skeleton Mastery",
      "points": 1
     }
    ]
@@ -704,7 +704,7 @@
      "points": 1
     },
     {
-     "skill": "Skeleton Mastery",
+     "skill": "Raise Skeletal Mage",
      "points": 1,
      "quest": "den_of_evil"
     }
@@ -745,11 +745,11 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Raise Skeletal Mage",
+     "skill": "BloodGolem",
      "points": 1
     },
     {
-     "skill": "BloodGolem",
+     "skill": "IronGolem",
      "points": 1,
      "quest": "radament"
     }
@@ -760,7 +760,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "IronGolem",
+     "skill": "FireGolem",
      "points": 1
     }
    ]
@@ -770,7 +770,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "FireGolem",
+     "skill": "Revive",
      "points": 1
     }
    ]
@@ -820,7 +820,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Revive",
+     "skill": "Iron Maiden",
      "points": 1
     }
    ]
@@ -830,7 +830,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Iron Maiden",
+     "skill": "Life Tap",
      "points": 1
     }
    ]
@@ -840,7 +840,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Life Tap",
+     "skill": "Lower Resist",
      "points": 1
     }
    ]
@@ -850,17 +850,12 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Lower Resist",
+     "skill": "Summon Resist",
      "points": 1
     },
     {
-     "skill": "Summon Resist",
-     "points": 1,
-     "quest": "izual"
-    },
-    {
      "skill": "Revive",
-     "points": 1,
+     "points": 2,
      "quest": "izual"
     }
    ]
@@ -900,7 +895,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Revive",
+     "skill": "Amplify Damage",
      "points": 1
     }
    ]
@@ -950,7 +945,7 @@
    "vitality": 5,
    "skills": [
     {
-     "skill": "Amplify Damage",
+     "skill": "Corpse Explosion",
      "points": 1
     }
    ]
@@ -1027,13 +1022,7 @@
   },
   {
    "clvl": 99,
-   "vitality": 5,
-   "skills": [
-    {
-     "skill": "Corpse Explosion",
-     "points": 1
-    }
-   ]
+   "vitality": 5
   }
  ],
  "schema": "per-clvl allocation, same shape as build-paladin-normal30.json (leveler.ParseBuild); rows are generated from internal/buildfile/testdata/necromancer-summoner-guide.json (didle.build/1) by TestNecromancerSummonerGoalFileMatchesTable (UPDATE=1), never edited by hand.",

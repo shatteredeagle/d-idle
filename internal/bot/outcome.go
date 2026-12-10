@@ -192,7 +192,12 @@ func (r *Runner) handleRefused(ctx context.Context, ref *Refused) {
 	if st.n == 1 { // the first look after a change is cheap: the planner may already have another step
 		pause = time.Second
 	}
-	r.pause(ctx, pause)
+	// A refused step ran no action, so no guard watched the hero: ask the safety check now and keep asking through the
+	// pause, which ends when a hostile comes near (fieldpause.go; the earned Paladin death in Stony Field, 2026-12-06).
+	if r.fieldWatch() {
+		r.hazard(ctx, r.latest())
+	}
+	r.waitIn(ctx, pause, true)
 }
 
 // holdRefused records a refusal that is a decision and not a step error (the kit gate holding a trip back, a town chore

@@ -46,6 +46,10 @@ func main() {
 		err = cmdIncident(args, os.Stdout)
 	case "arbiter-replay":
 		err = cmdArbiterReplay(args, os.Stdout)
+	case "bossarena":
+		err = cmdBossArena(args, os.Stdout)
+	case "acts":
+		err = cmdActs(args, os.Stdout)
 	case "report":
 		err = cmdReport(args, os.Stdout)
 	case "determinism":
@@ -60,10 +64,14 @@ func main() {
 		err = cmdGateCheck(args, os.Stdout)
 	case "run":
 		err = cmdRun(args, os.Stdout)
+	case "witness":
+		err = cmdWitness(args, os.Stdout)
 	case "soak":
 		err = cmdSoak(args, os.Stdout)
 	case "exec-one":
 		err = cmdExecOne(args)
+	case "sweep":
+		err = cmdSweep(args, os.Stdout)
 	case "-h", "--help", "help":
 		usage(os.Stdout)
 		return
@@ -101,6 +109,8 @@ func usage(w io.Writer) {
   eval        ID -state state.json              evaluate a scenario's assertions on a state file (offline)
   coverage    [-dir D] [-board B] [-json]       behaviour to scenario map, UNCOVERED list
   provenance  [-dir D]                          rows for docs/probes/test-characters.md (every scenario's CHEATED/SETUP tags)
+  bossarena   plan|report ...       boss Testing Ground: one-parameter sweep cells and the per-attempt table (docs/process/boss-arena.md)
+  acts        [-json] results.json [bot.log]   per-act segment rows of a finished run (entry/exit minute, clvl, deaths, potions, gold, kills, boss, end reason)
   report      results.json                      one-screen report
   arbiter-replay [-strict] [-follow] [-session LOG] FILE.json..  score the arbiter against the chain by outcome: the recorded cases, or every tick of a session log (tools/provingground/arbiter-outcomes, report-only)
   incident    [-class C] [-seed N] [-out DIR] FILE.json..   build replay rows from incident files the bot wrote at a death (report-only tier)
@@ -109,8 +119,10 @@ func usage(w io.Writer) {
   nightly     check|plan [-day D] [-format text|json|cmds]   the night's run set from tools/provingground/nightly.json (starts nothing)
   determinism a.json b.json                     same seed twice: same verdict (and state digest)
   gate-check  results.json                      exit 3 unless GREEN (no RED, no BLOCKED)
+  witness     [-dir D] [-list]                  rows without a witness (a known-bad commit or arm they were seen RED on); report-only
   soak        -faults SET -duration D [-id ID,..] [-class C] [-seed N] [-dry-run] [-strict]   run rows under injected faults, report invariant hits and survival (lab only)
   run         [plan flags] [-out DIR] [-parallel N] [-dry-run]   run on the builder (long lane), see docs/process/proving-ground.md
+  sweep       check|coverage-md|gen|run|classify|report|trend   standing route sweeps over every Act 1 and 2 quest and area (docs/process/route-sweeps.md)
 `)
 }
 

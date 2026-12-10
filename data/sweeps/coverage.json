@@ -1,0 +1,1419 @@
+{
+ "schema": "didle.sweeps.coverage/1",
+ "difficulty": "normal",
+ "tags": {
+  "evidence": "V = seen working in a lab run's bot log (quest split pre=false or boss run line, or an Entered line for an area; an area V is a walk OR a lab warp, never proof of the route); S = a drill or offline test exists, no walked run saw it done; U = none",
+  "source": "hand-written 2026-12-04 from data/questboard/act1.json act2.json, data/questspec/act1.json act2.json pending.json, data/campaign/normal.json, internal/plandata/act2plan.json, internal/saves/progress.go (waypoint and quest word tables), and a scan of `Entered`, `split` and `boss run` lines of the 536 bot logs under the lab output dirs (2026-12-04)",
+  "word": "the 16-bit quest word index of internal/saves questTable; V anchors in that file's comment (1 Den, 2 Sisters, 3 Tools, 4 Cain, 10 Staff)"
+ },
+ "quests": [
+  {
+   "id": "den_of_evil",
+   "act": 1,
+   "task": "den_of_evil",
+   "word": 1,
+   "giver": "Akara",
+   "areas": [
+    1,
+    2,
+    8
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "talk_akara",
+    "walk_blood_moor",
+    "clear_den",
+    "return_town",
+    "return_akara"
+   ],
+   "waypoint": 0,
+   "hold": "none: skill point is granted at the Akara hand-in (no item to keep)",
+   "evidence": "V",
+   "evidence_note": "in-run `split den pre=false` in 25 lab logs (earned and clone runs)"
+  },
+  {
+   "id": "sisters_burial_grounds",
+   "act": 1,
+   "task": "sisters_burial",
+   "word": 2,
+   "giver": "Kashya",
+   "areas": [
+    1,
+    3,
+    17
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "accept_kashya",
+    "travel_cold_plains",
+    "enter_burial_grounds",
+    "kill_blood_raven",
+    "return_town",
+    "return_kashya"
+   ],
+   "waypoint": 3,
+   "hold": "reward: free Rogue mercenary, claimed at the Kashya hand-in (pick `reward`); merc claim verified by the `merc: claim verified` line",
+   "evidence": "V",
+   "evidence_note": "in-run `split blood_raven pre=false` in 15 lab logs; `boss run Blood Raven killed=true` in 20"
+  },
+  {
+   "id": "search_for_cain",
+   "act": 1,
+   "task": "search_for_cain",
+   "word": 4,
+   "giver": "Akara",
+   "areas": [
+    1,
+    5,
+    4,
+    38
+   ],
+   "start": "player_tap",
+   "steps": [
+    "to_dark_wood",
+    "find_tree",
+    "take_scroll",
+    "to_camp",
+    "read_scroll",
+    "to_stony_field",
+    "touch_stones",
+    "enter_tristram",
+    "free_cain",
+    "return_camp",
+    "report_return",
+    "report_akara"
+   ],
+   "waypoint": 0,
+   "hold": "keep Scroll of Inifuss (bks) and the deciphered scroll (bkd) until read; never sell, stash-dump or gamble them (data/questitems)",
+   "evidence": "V",
+   "evidence_note": "in-run `split cain pre=false` in ONE lab log only (thin): treat as V once, repeat on the sweep"
+  },
+  {
+   "id": "forgotten_tower",
+   "act": 1,
+   "task": "forgotten_tower",
+   "word": 5,
+   "giver": "(none: Normal has no quest NPC)",
+   "areas": [
+    1,
+    6,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "travel_black_marsh",
+    "descend_to_cellar",
+    "kill_countess",
+    "return_town"
+   ],
+   "waypoint": 6,
+   "hold": "none (the Countess drops runes; no quest reward in Normal)",
+   "evidence": "U",
+   "evidence_note": "no in-run Countess split in any lab log; Tower Cellar 5 never entered in the logs read"
+  },
+  {
+   "id": "tools_of_the_trade",
+   "act": 1,
+   "task": "tools_of_the_trade",
+   "word": 3,
+   "giver": "Charsi",
+   "areas": [
+    1,
+    26,
+    27,
+    28
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "accept_charsi",
+    "travel_barracks",
+    "kill_smith",
+    "pick_malus",
+    "return_charsi",
+    "pick_imbue"
+   ],
+   "waypoint": 0,
+   "hold": "keep the Horadric Malus (hdm) until the Charsi hand-in; imbue pick `imbue:best` is U (hand-in failed 3 times on a worn Chain Boots, andysetup 2026-12-03)",
+   "evidence": "S",
+   "evidence_note": "`boss run The Smith killed=true` in 2 lab logs, `killed=false` in 10; the Charsi hand-in was never seen complete (RED in docs/probes/andariel-setup-equipped-2026-12-03.md)"
+  },
+  {
+   "id": "sisters_to_the_slaughter",
+   "act": 1,
+   "task": "sisters_to_slaughter",
+   "word": 6,
+   "giver": "(none: the board starts it)",
+   "areas": [
+    1,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "start": "board_auto",
+   "steps": [
+    "travel_catacombs",
+    "kill_andariel"
+   ],
+   "waypoint": 0,
+   "hold": "kit gate: 2 antidotes, potions, town portal before entry; no item to keep",
+   "evidence": "V",
+   "evidence_note": "`boss run Andariel killed=true` in 116 lab logs; nav sweeps 34/36 reached her at 6 min budgets (docs/probes/nav-sweep-2-2026-12-04.md)"
+  },
+  {
+   "id": "act1_done",
+   "act": 1,
+   "task": "act1_complete",
+   "word": 7,
+   "giver": "Warriv",
+   "areas": [
+    1,
+    40
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "travel_town",
+    "talk_warriv"
+   ],
+   "waypoint": 0,
+   "hold": "none; talk to Warriv, pick `Go East` (hand-in pick)",
+   "evidence": "V",
+   "evidence_note": "`Entered Lut Gholein` in 118 lab logs, but the in-run hop is U in most: 0x201a quest word needs the talk (docs/probes/andariel-setup-equipped-2026-12-03.md section 9)"
+  },
+  {
+   "id": "radament",
+   "act": 2,
+   "task": "radament",
+   "word": 9,
+   "giver": "Atma",
+   "areas": [
+    40,
+    47,
+    48,
+    49
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "talk_atma",
+    "travel_sewers",
+    "kill_radament",
+    "use_book",
+    "take_scroll",
+    "return_atma"
+   ],
+   "waypoint": 48,
+   "hold": "the Book of Skill (ass) is USED, not kept; the skill point is granted at once; the Atma hand-in follows",
+   "evidence": "S",
+   "evidence_note": "drill rows drill.act2.radament* (field start, every setup CHEATED); `Quest done: radament` seen only as a pre-set word; Sewers never entered in the logs read"
+  },
+  {
+   "id": "tainted_sun",
+   "act": 2,
+   "task": "viper_amulet",
+   "word": 11,
+   "giver": "(none: the Lost City altar)",
+   "areas": [
+    40,
+    42,
+    43,
+    44,
+    45,
+    58,
+    61
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "travel_lost_city",
+    "travel_claw_viper",
+    "kill_fangskin",
+    "take_amulet"
+   ],
+   "waypoint": 44,
+   "hold": "keep the Amulet of the Viper (vip) for the Staff; never sell or gamble",
+   "evidence": "S",
+   "evidence_note": "drill.act2.amulet*; Claw Viper Temple 1 and 2 entered once each in lab logs (a drill), never walked from town"
+  },
+  {
+   "id": "horadric_staff",
+   "act": 2,
+   "task": "horadric_staff",
+   "word": 10,
+   "giver": "Deckard Cain",
+   "areas": [
+    40,
+    43,
+    56,
+    57,
+    60,
+    62,
+    63,
+    64
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "travel_halls_of_the_dead",
+    "take_cube",
+    "travel_far_oasis",
+    "travel_maggot_lair",
+    "take_shaft",
+    "open_cube",
+    "transmute",
+    "talk_cain"
+   ],
+   "waypoint": 57,
+   "hold": "keep the Horadric Cube (box), the Staff of Kings (msf), the Amulet (vip) and the assembled Staff (hst) until the Tombs; the Cube is never dropped, stashed away from reach or gambled",
+   "evidence": "S",
+   "evidence_note": "drill.act2.cube, shaft, assemble (+ stepexec rows); chunks cube and shaft are `item` chunks (no hand-in); Halls of the Dead and the Maggot Lair never entered in the logs read"
+  },
+  {
+   "id": "arcane_sanctuary",
+   "act": 2,
+   "task": "",
+   "word": 12,
+   "giver": "Jerhyn (Palace)",
+   "areas": [
+    40,
+    50,
+    51,
+    52,
+    53,
+    54,
+    74
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "talk_jerhyn",
+    "travel_palace_cellar",
+    "enter_arcane"
+   ],
+   "waypoint": 52,
+   "hold": "none known (U)",
+   "evidence": "U",
+   "evidence_note": "questspec lists it as pending (no chain written, data/questspec/pending.json); no drill ran live"
+  },
+  {
+   "id": "summoner",
+   "act": 2,
+   "task": "summoner",
+   "word": 13,
+   "giver": "(none: the Summoner)",
+   "areas": [
+    74
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "travel_arcane",
+    "find_summoner",
+    "kill_summoner",
+    "touch_journal"
+   ],
+   "waypoint": 74,
+   "hold": "none; the Journal (touch) opens the red portal to the Canyon (no item)",
+   "evidence": "S",
+   "evidence_note": "drill.act2.summoner (field start, CHEATED); lab row BLOCKED per questspec pending note"
+  },
+  {
+   "id": "seven_tombs",
+   "act": 2,
+   "task": "duriel",
+   "word": 14,
+   "giver": "Tyrael / Cain",
+   "areas": [
+    40,
+    46,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73
+   ],
+   "start": "player_tap",
+   "steps": [
+    "travel_canyon",
+    "find_tomb",
+    "place_staff",
+    "kill_duriel",
+    "talk_tyrael",
+    "talk_jerhyn"
+   ],
+   "waypoint": 46,
+   "hold": "the assembled Horadric Staff (hst) is placed in the true tomb's altar; keep it until then",
+   "evidence": "S",
+   "evidence_note": "drill.act2.duriel RED: place_staff needs a hover-scan verb the backend lacks (docs/epics/epic-act2.md); `boss run Duriel killed=false` in 3 logs"
+  },
+  {
+   "id": "act2_done",
+   "act": 2,
+   "task": "act2_complete",
+   "word": 15,
+   "giver": "Meshif",
+   "areas": [
+    40
+   ],
+   "start": "board_or_tap",
+   "steps": [
+    "travel_harbor",
+    "talk_meshif"
+   ],
+   "waypoint": 0,
+   "hold": "none; talk to Meshif, pick `Sail East`",
+   "evidence": "U",
+   "evidence_note": "no lab run reached it"
+  }
+ ],
+ "areas": [
+  {
+   "id": 1,
+   "name": "Rogue Encampment",
+   "act": 1,
+   "town": true,
+   "log_name": "Rogue Encampment",
+   "waypoint": true,
+   "roles": [
+    "town",
+    "wp",
+    "den_of_evil",
+    "sisters_burial_grounds",
+    "search_for_cain",
+    "tools_of_the_trade",
+    "act1_done"
+   ],
+   "evidence": "V",
+   "entered_logs": 512
+  },
+  {
+   "id": 2,
+   "name": "Blood Moor",
+   "act": 1,
+   "town": false,
+   "log_name": "Blood Moor",
+   "waypoint": false,
+   "roles": [
+    "den_of_evil",
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 246
+  },
+  {
+   "id": 3,
+   "name": "Cold Plains",
+   "act": 1,
+   "town": false,
+   "log_name": "Cold Plains",
+   "waypoint": true,
+   "roles": [
+    "sisters_burial_grounds",
+    "wp",
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 189
+  },
+  {
+   "id": 4,
+   "name": "Stony Field",
+   "act": 1,
+   "town": false,
+   "log_name": "Stony Field",
+   "waypoint": true,
+   "roles": [
+    "search_for_cain",
+    "wp",
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 160
+  },
+  {
+   "id": 5,
+   "name": "Dark Wood",
+   "act": 1,
+   "town": false,
+   "log_name": "Dark Wood",
+   "waypoint": true,
+   "roles": [
+    "search_for_cain",
+    "wp",
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 128
+  },
+  {
+   "id": 6,
+   "name": "Black Marsh",
+   "act": 1,
+   "town": false,
+   "log_name": "Black Marsh",
+   "waypoint": true,
+   "roles": [
+    "forgotten_tower",
+    "wp",
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 230
+  },
+  {
+   "id": 7,
+   "name": "Tamoe Highland",
+   "act": 1,
+   "town": false,
+   "log_name": "Tamoe Highland",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 79
+  },
+  {
+   "id": 8,
+   "name": "Den of Evil",
+   "act": 1,
+   "town": false,
+   "log_name": "Den of Evil",
+   "waypoint": false,
+   "roles": [
+    "den_of_evil"
+   ],
+   "evidence": "V",
+   "entered_logs": 119
+  },
+  {
+   "id": 9,
+   "name": "Cave Level 1",
+   "act": 1,
+   "town": false,
+   "log_name": "Cave Level 1",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 112
+  },
+  {
+   "id": 10,
+   "name": "Underground Passage 1",
+   "act": 1,
+   "town": false,
+   "log_name": "Underground Passage Level 1",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 86
+  },
+  {
+   "id": 11,
+   "name": "Hole 1",
+   "act": 1,
+   "town": false,
+   "log_name": "Hole Level 1",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 7,
+   "note": "entered 7 logs; its Pit/Hole siblings never"
+  },
+  {
+   "id": 12,
+   "name": "Pit 1",
+   "act": 1,
+   "town": false,
+   "log_name": "Pit Level 1",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 13,
+   "name": "Cave 2",
+   "act": 1,
+   "town": false,
+   "log_name": "Cave Level 2",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 85
+  },
+  {
+   "id": 14,
+   "name": "Underground Passage 2",
+   "act": 1,
+   "town": false,
+   "log_name": "Underground Passage Level 2",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 15,
+   "name": "Hole 2",
+   "act": 1,
+   "town": false,
+   "log_name": "Hole Level 2",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 16,
+   "name": "Pit 2",
+   "act": 1,
+   "town": false,
+   "log_name": "Pit Level 2",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 17,
+   "name": "Burial Grounds",
+   "act": 1,
+   "town": false,
+   "log_name": "Burial Grounds",
+   "waypoint": false,
+   "roles": [
+    "sisters_burial_grounds"
+   ],
+   "evidence": "V",
+   "entered_logs": 68
+  },
+  {
+   "id": 18,
+   "name": "Crypt",
+   "act": 1,
+   "town": false,
+   "log_name": "Crypt",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 1,
+   "note": "Crypt of the Burial Grounds: optional sub-area, entered once (a lab warp is possible)"
+  },
+  {
+   "id": 19,
+   "name": "Mausoleum",
+   "act": 1,
+   "town": false,
+   "log_name": "Mausoleum",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 27
+  },
+  {
+   "id": 20,
+   "name": "Forgotten Tower",
+   "act": 1,
+   "town": false,
+   "log_name": "Forgotten Tower",
+   "waypoint": false,
+   "roles": [
+    "forgotten_tower"
+   ],
+   "evidence": "V",
+   "entered_logs": 138
+  },
+  {
+   "id": 21,
+   "name": "Tower Cellar 1",
+   "act": 1,
+   "town": false,
+   "log_name": "Tower Cellar Level 1",
+   "waypoint": false,
+   "roles": [
+    "forgotten_tower"
+   ],
+   "evidence": "V",
+   "entered_logs": 133
+  },
+  {
+   "id": 22,
+   "name": "Tower Cellar 2",
+   "act": 1,
+   "town": false,
+   "log_name": "Tower Cellar Level 2",
+   "waypoint": false,
+   "roles": [
+    "forgotten_tower"
+   ],
+   "evidence": "V",
+   "entered_logs": 119
+  },
+  {
+   "id": 23,
+   "name": "Tower Cellar 3",
+   "act": 1,
+   "town": false,
+   "log_name": "Tower Cellar Level 3",
+   "waypoint": false,
+   "roles": [
+    "forgotten_tower"
+   ],
+   "evidence": "V",
+   "entered_logs": 117
+  },
+  {
+   "id": 24,
+   "name": "Tower Cellar 4",
+   "act": 1,
+   "town": false,
+   "log_name": "Tower Cellar Level 4",
+   "waypoint": false,
+   "roles": [
+    "forgotten_tower"
+   ],
+   "evidence": "V",
+   "entered_logs": 80
+  },
+  {
+   "id": 25,
+   "name": "Tower Cellar 5",
+   "act": 1,
+   "town": false,
+   "log_name": "Tower Cellar Level 5",
+   "waypoint": false,
+   "roles": [
+    "forgotten_tower"
+   ],
+   "evidence": "U",
+   "entered_logs": 0,
+   "note": "Countess's level: NEVER entered in the 536 logs read; the Countess split was only ever pre-set (pre=true), so the quest is U"
+  },
+  {
+   "id": 26,
+   "name": "Monastery Gate",
+   "act": 1,
+   "town": false,
+   "log_name": "Monastery Gate",
+   "waypoint": false,
+   "roles": [
+    "tools_of_the_trade",
+    "sisters_to_the_slaughter",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 69
+  },
+  {
+   "id": 27,
+   "name": "Outer Cloister",
+   "act": 1,
+   "town": false,
+   "log_name": "Outer Cloister",
+   "waypoint": true,
+   "roles": [
+    "tools_of_the_trade",
+    "sisters_to_the_slaughter",
+    "wp",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 232
+  },
+  {
+   "id": 28,
+   "name": "Barracks",
+   "act": 1,
+   "town": false,
+   "log_name": "Barracks",
+   "waypoint": false,
+   "roles": [
+    "tools_of_the_trade",
+    "sisters_to_the_slaughter",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 209
+  },
+  {
+   "id": 29,
+   "name": "Jail 1",
+   "act": 1,
+   "town": false,
+   "log_name": "Jail Level 1",
+   "waypoint": true,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "wp",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 209
+  },
+  {
+   "id": 30,
+   "name": "Jail 2",
+   "act": 1,
+   "town": false,
+   "log_name": "Jail Level 2",
+   "waypoint": false,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 171
+  },
+  {
+   "id": 31,
+   "name": "Jail 3",
+   "act": 1,
+   "town": false,
+   "log_name": "Jail Level 3",
+   "waypoint": false,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 164
+  },
+  {
+   "id": 32,
+   "name": "Inner Cloister",
+   "act": 1,
+   "town": false,
+   "log_name": "Inner Cloister",
+   "waypoint": true,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "wp",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 175
+  },
+  {
+   "id": 33,
+   "name": "Cathedral",
+   "act": 1,
+   "town": false,
+   "log_name": "Cathedral",
+   "waypoint": false,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 175
+  },
+  {
+   "id": 34,
+   "name": "Catacombs 1",
+   "act": 1,
+   "town": false,
+   "log_name": "Catacombs Level 1",
+   "waypoint": false,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 153
+  },
+  {
+   "id": 35,
+   "name": "Catacombs 2",
+   "act": 1,
+   "town": false,
+   "log_name": "Catacombs Level 2",
+   "waypoint": true,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "wp",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 208
+  },
+  {
+   "id": 36,
+   "name": "Catacombs 3",
+   "act": 1,
+   "town": false,
+   "log_name": "Catacombs Level 3",
+   "waypoint": false,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 201
+  },
+  {
+   "id": 37,
+   "name": "Catacombs 4",
+   "act": 1,
+   "town": false,
+   "log_name": "Catacombs Level 4",
+   "waypoint": false,
+   "roles": [
+    "sisters_to_the_slaughter",
+    "boss"
+   ],
+   "evidence": "V",
+   "entered_logs": 179
+  },
+  {
+   "id": 38,
+   "name": "Tristram",
+   "act": 1,
+   "town": false,
+   "log_name": "Tristram",
+   "waypoint": false,
+   "roles": [
+    "search_for_cain",
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 16,
+   "note": "entered by a Cain rescue run; 16 logs"
+  },
+  {
+   "id": 39,
+   "name": "Moo Moo Farm",
+   "act": 1,
+   "town": false,
+   "log_name": "Moo Moo Farm",
+   "waypoint": false,
+   "roles": [
+    "secret"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 40,
+   "name": "Lut Gholein",
+   "act": 2,
+   "town": true,
+   "log_name": "Lut Gholein",
+   "waypoint": true,
+   "roles": [
+    "town",
+    "wp",
+    "radament",
+    "tainted_sun",
+    "horadric_staff",
+    "arcane_sanctuary",
+    "seven_tombs",
+    "act2_done",
+    "act1_done"
+   ],
+   "evidence": "V",
+   "entered_logs": 118
+  },
+  {
+   "id": 41,
+   "name": "Rocky Waste",
+   "act": 2,
+   "town": false,
+   "log_name": "Rocky Waste",
+   "waypoint": false,
+   "roles": [
+    "farm",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 14
+  },
+  {
+   "id": 42,
+   "name": "Dry Hills",
+   "act": 2,
+   "town": false,
+   "log_name": "Dry Hills",
+   "waypoint": true,
+   "roles": [
+    "farm",
+    "wp"
+   ],
+   "evidence": "V",
+   "entered_logs": 14
+  },
+  {
+   "id": 43,
+   "name": "Far Oasis",
+   "act": 2,
+   "town": false,
+   "log_name": "Far Oasis",
+   "waypoint": true,
+   "roles": [
+    "horadric_staff",
+    "farm",
+    "wp"
+   ],
+   "evidence": "V",
+   "entered_logs": 10
+  },
+  {
+   "id": 44,
+   "name": "Lost City",
+   "act": 2,
+   "town": false,
+   "log_name": "Lost City",
+   "waypoint": true,
+   "roles": [
+    "tainted_sun",
+    "farm",
+    "wp"
+   ],
+   "evidence": "V",
+   "entered_logs": 9
+  },
+  {
+   "id": 45,
+   "name": "Valley of Snakes",
+   "act": 2,
+   "town": false,
+   "log_name": "Valley of Snakes",
+   "waypoint": false,
+   "roles": [
+    "tainted_sun",
+    "transit"
+   ],
+   "evidence": "V",
+   "entered_logs": 1
+  },
+  {
+   "id": 46,
+   "name": "Canyon of the Magi",
+   "act": 2,
+   "town": false,
+   "log_name": "Canyon of the Magi",
+   "waypoint": true,
+   "roles": [
+    "seven_tombs",
+    "farm",
+    "wp"
+   ],
+   "evidence": "V",
+   "entered_logs": 12
+  },
+  {
+   "id": 47,
+   "name": "Sewers 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Sewers Level 1",
+   "waypoint": false,
+   "roles": [
+    "radament",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 48,
+   "name": "Sewers 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Sewers Level 2",
+   "waypoint": true,
+   "roles": [
+    "radament",
+    "wp",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 49,
+   "name": "Sewers 3",
+   "act": 2,
+   "town": false,
+   "log_name": "Sewers Level 3",
+   "waypoint": false,
+   "roles": [
+    "radament"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 50,
+   "name": "Harem 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Harem Level 1",
+   "waypoint": false,
+   "roles": [
+    "arcane_sanctuary",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 51,
+   "name": "Harem 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Harem Level 2",
+   "waypoint": false,
+   "roles": [
+    "arcane_sanctuary",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 52,
+   "name": "Palace Cellar 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Palace Cellar Level 1",
+   "waypoint": true,
+   "roles": [
+    "arcane_sanctuary",
+    "wp",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 53,
+   "name": "Palace Cellar 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Palace Cellar Level 2",
+   "waypoint": false,
+   "roles": [
+    "arcane_sanctuary",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 54,
+   "name": "Palace Cellar 3",
+   "act": 2,
+   "town": false,
+   "log_name": "Palace Cellar Level 3",
+   "waypoint": false,
+   "roles": [
+    "arcane_sanctuary",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 55,
+   "name": "Stony Tomb 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Stony Tomb Level 1",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 56,
+   "name": "Halls of the Dead 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Halls of the Dead Level 1",
+   "waypoint": false,
+   "roles": [
+    "horadric_staff",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 57,
+   "name": "Halls of the Dead 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Halls of the Dead Level 2",
+   "waypoint": true,
+   "roles": [
+    "horadric_staff",
+    "wp",
+    "transit"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 58,
+   "name": "Claw Viper Temple 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Claw Viper Temple Level 1",
+   "waypoint": false,
+   "roles": [
+    "tainted_sun"
+   ],
+   "evidence": "V",
+   "entered_logs": 1
+  },
+  {
+   "id": 59,
+   "name": "Stony Tomb 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Stony Tomb Level 2",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 60,
+   "name": "Halls of the Dead 3",
+   "act": 2,
+   "town": false,
+   "log_name": "Halls of the Dead Level 3",
+   "waypoint": false,
+   "roles": [
+    "horadric_staff"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 61,
+   "name": "Claw Viper Temple 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Claw Viper Temple Level 2",
+   "waypoint": false,
+   "roles": [
+    "tainted_sun"
+   ],
+   "evidence": "V",
+   "entered_logs": 1
+  },
+  {
+   "id": 62,
+   "name": "Maggot Lair 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Maggot Lair Level 1",
+   "waypoint": false,
+   "roles": [
+    "horadric_staff"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 63,
+   "name": "Maggot Lair 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Maggot Lair Level 2",
+   "waypoint": false,
+   "roles": [
+    "horadric_staff"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 64,
+   "name": "Maggot Lair 3",
+   "act": 2,
+   "town": false,
+   "log_name": "Maggot Lair Level 3",
+   "waypoint": false,
+   "roles": [
+    "horadric_staff"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 65,
+   "name": "Ancient Tunnels",
+   "act": 2,
+   "town": false,
+   "log_name": "Ancient Tunnels",
+   "waypoint": false,
+   "roles": [
+    "farm"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 66,
+   "name": "Tal Rasha Tomb 1",
+   "act": 2,
+   "town": false,
+   "log_name": "Tal Rasha's Tomb",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs",
+    "farm"
+   ],
+   "evidence": "V",
+   "entered_logs": 12,
+   "note": "the log says `Tal Rasha's Tomb` for all seven tombs: which of 66..72 was entered is U (Duriel's tomb is the one named by the Staff)"
+  },
+  {
+   "id": 67,
+   "name": "Tal Rasha Tomb 2",
+   "act": 2,
+   "town": false,
+   "log_name": "Tal Rasha's Tomb",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 68,
+   "name": "Tal Rasha Tomb 3",
+   "act": 2,
+   "town": false,
+   "log_name": "Tal Rasha's Tomb",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 69,
+   "name": "Tal Rasha Tomb 4",
+   "act": 2,
+   "town": false,
+   "log_name": "Tal Rasha's Tomb",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 70,
+   "name": "Tal Rasha Tomb 5",
+   "act": 2,
+   "town": false,
+   "log_name": "Tal Rasha's Tomb",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 71,
+   "name": "Tal Rasha Tomb 6",
+   "act": 2,
+   "town": false,
+   "log_name": "Tal Rasha's Tomb",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 72,
+   "name": "Tal Rasha Tomb 7",
+   "act": 2,
+   "town": false,
+   "log_name": "Tal Rasha's Tomb",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  },
+  {
+   "id": 73,
+   "name": "Duriel's Lair",
+   "act": 2,
+   "town": false,
+   "log_name": "Duriel's Lair",
+   "waypoint": false,
+   "roles": [
+    "seven_tombs",
+    "boss"
+   ],
+   "evidence": "V",
+   "entered_logs": 3,
+   "note": "entered by 3 logs (the act2 duriel drills, a field start); never walked in"
+  },
+  {
+   "id": 74,
+   "name": "Arcane Sanctuary",
+   "act": 2,
+   "town": false,
+   "log_name": "Arcane Sanctuary",
+   "waypoint": true,
+   "roles": [
+    "arcane_sanctuary",
+    "summoner",
+    "wp",
+    "boss"
+   ],
+   "evidence": "U",
+   "entered_logs": 0
+  }
+ ]
+}

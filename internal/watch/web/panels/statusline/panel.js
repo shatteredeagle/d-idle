@@ -1,7 +1,6 @@
 // The status sentence of the cockpit band (J-second-attempt.md section 2): a state chip, the place and the reason on one
 // line, cut with an ellipsis; a click opens a popover with what is happening now, what would change it, what is next, the
-// uptime and the hero's voice line. From GET /api/glance (sentence). Only the sentence is aria-live. The margin of
-// survival shows as words (safe, risky, too hard), never as a number.
+// uptime and the hero's voice line. From GET /api/glance (sentence). Only the sentence is aria-live. No verdict on the hero (no "too hard", no "not ready"): only what it does and why.
 const TONES = ['ok', 'warn', 'danger', 'info'];
 
 export function tone(t) { return TONES.includes(t) ? t : 'info'; }
@@ -16,10 +15,15 @@ export function rows(s) {
     ['Now', w.now || s.reason],
     ['Would change it', w.change],
     ['Next', (w.next || '').replace(/^Next:\s*/i, '')],
-    ['Risk here', s.margin],
     ['Uptime', s.uptime],
     ['Voice', s.voice],
   ].filter((r) => r[1]);
+}
+
+// nextText is the chip's words: "Next unlock: Title. How it is earned (price)".
+export function nextText(n) {
+  const how = n.teaser ? ': ' + n.teaser : '';
+  return 'Next unlock: ' + (n.title || n.id) + how + (n.price ? ' (' + n.price + ')' : '');
 }
 
 export function mount(root, ctx) {
@@ -39,7 +43,18 @@ export function mount(root, ctx) {
   pop.tabIndex = -1;
   pop.setAttribute('role', 'dialog');
   pop.setAttribute('aria-label', 'Why the hero does this');
-  root.append(say, pop);
+  // The next-unlock chip (review D8, decision Q2): the next locked ladder entry and what earns it, from GET /api/unlocks/next.
+  // Shown only when that route answers with an entry; without unlock data the chip stays hidden.
+  const chip = ctx.el('span', 'next-unlock');
+  chip.dataset.key = 'next-unlock';
+  chip.hidden = true;
+  root.append(say, chip, pop);
+  let nextAt = -Infinity;
+  const readNext = () => {
+    if (typeof ctx.get !== 'function' || Date.now() - nextAt < 30000) return;
+    nextAt = Date.now();
+    Promise.resolve(ctx.get('/api/unlocks/next')).then((r) => { const n = r && r.next; chip.hidden = !n; if (n) { chip.textContent = nextText(n); chip.title = chip.textContent; } }).catch(() => {});
+  };
 
   const open = (on) => { pop.hidden = !on; say.setAttribute('aria-expanded', String(on)); };
   say.addEventListener('click', () => open(pop.hidden));
@@ -80,6 +95,7 @@ export function mount(root, ctx) {
       if (s) good = true;
       if (!s) { show('warn', 'No signal', '', 'the page cannot reach the bot', []); ctx.state('error'); return; }
       show(tone(s.tone), s.word || '', s.place || '', s.reason || '', rows(s));
+      readNext();
       ctx.state('ready');
     },
   };

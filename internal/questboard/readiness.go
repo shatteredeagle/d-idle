@@ -6,6 +6,8 @@ import (
 	"strings"
 
 	questboarddata "d2lod-bot/data/questboard"
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/leveler"
 )
 
 // Reason codes: a closed list, like the survival why codes. The board shows the sentence, never a number
@@ -21,6 +23,7 @@ const (
 	ReasonOffenceUnread = "offence_unread" // the hero's kill speed is not read, the margin is discounted
 	ReasonLegacyOnly    = "legacy_only"    // no margin data for this boss or zone: the old floor stands, warn never wall
 	ReasonNoData        = "no_data"        // neither a margin nor a floor: unknown
+	ReasonGateMet       = "gate_met"       // the act gate row is met (merc-less level without a living merc): a margin wall reads risky
 )
 
 // Thresholds is data/questboard/readiness.json.
@@ -41,8 +44,7 @@ type DialLine struct {
 
 // KitMin is the kit floor that adds a reason (it never changes the word: items are inside the margin).
 type KitMin struct {
-	MinPotions int            `json:"minPotions"`
-	MinResist  map[string]int `json:"minResist"`
+	MinPotions int `json:"minPotions"`
 }
 
 // LoadThresholds parses and validates the embedded readiness data.
@@ -68,11 +70,6 @@ func ParseThresholds(raw []byte) (*Thresholds, error) {
 	}
 	if _, ok := t.Dials[t.DefaultDial]; !ok {
 		return nil, fmt.Errorf("questboard: readiness: defaultDial %q is not a dial", t.DefaultDial)
-	}
-	for _, d := range Difficulties {
-		if _, ok := t.Kit.MinResist[d]; !ok {
-			return nil, fmt.Errorf("questboard: readiness: kit.minResist lacks difficulty %q", d)
-		}
 	}
 	return &t, nil
 }
@@ -249,8 +246,14 @@ func (t *Thresholds) reasons(in AssessInput, r Readiness, worst *Encounter, unre
 	if h.Potions < t.Kit.MinPotions {
 		out = append(out, Reason{ReasonKitPotions, "are short of potions"})
 	}
-	if h.ResistKnown && h.LowestResist < t.Kit.MinResist[Difficulties[in.Diff]] {
-		out = append(out, Reason{ReasonKitResist, "have a weak resist"})
+	if h.ResistKnown {
+		// The resist floor has one owner, the code gate the bot enters Nightmare and Hell by (data/gates/owners.json
+		// row 1); the board asks it with the lowest read resist standing in for all four.
+		low := h.LowestResist
+		raw := leveler.RawResists(&d2.Player{Difficulty: d2.Difficulty(in.Diff), Resist: d2.Resists{Fire: low, Cold: low, Lightning: low, Poison: low}})
+		if g := leveler.ResistGate(d2.Difficulty(in.Diff), raw); !g.OK {
+			out = append(out, Reason{ReasonKitResist, "have a weak resist (" + g.Why + ")"})
+		}
 	}
 	if in.HasFloor && h.Level < in.Floor {
 		out = append(out, Reason{ReasonLevelUnder, fmt.Sprintf("are %s under the recommended %d", levels(in.Floor-h.Level), in.Floor)})
@@ -268,6 +271,49 @@ func (t *Thresholds) reasons(in AssessInput, r Readiness, worst *Encounter, unre
 		out = append(out, Reason{ReasonLegacyOnly, "are judged by the old level guide only"})
 	}
 	return out
+}
+
+// WithShort returns r read under extra reasons that cap the word at risky (a gate outside the margin model, such as the act
+// gate data): the reasons are appended and the sentence is written again. A word already worse than risky stays.
+func (r Readiness) WithShort(add []Reason) Readiness {
+	if len(add) == 0 {
+		return r
+	}
+	if r.Word == ReadySafe {
+		r.Word = ReadyRisky
+	}
+	r.Unknown = false
+	r.Reasons = append(append([]Reason(nil), r.Reasons...), add...)
+	r.Sentence = sentence(r, AssessInput{}, nil)
+	return r
+}
+
+// OverWall reads a too-hard word as risky because a gate calibrated for this fight is met (the act gate rows of
+// internal/plandata/actgates.json, owner direction 2026-12-06: Kolbot and SoloLeveling never hold Andariel back on the merc
+// or the margin). The margin wall stays as a warning ("face a hard fight against X"), the other reasons stay, add is
+// appended. Any other word, or an unknown one, is returned unchanged.
+func (r Readiness) OverWall(add Reason) Readiness {
+	if r.Word != ReadyTooHard || r.Unknown {
+		return r
+	}
+	r.Word = ReadyRisky
+	out := make([]Reason, 0, len(r.Reasons)+1)
+	for _, rs := range r.Reasons {
+		if rs.Code == ReasonMarginWall {
+			name := "the boss"
+			if r.Debug != nil && r.Debug.Encounter != "" {
+				name = r.Debug.Encounter
+			}
+			rs = Reason{ReasonMarginLow, "face a hard fight against " + name}
+		}
+		out = append(out, rs)
+	}
+	if add.Code != "" {
+		out = append(out, add)
+	}
+	r.Reasons = out
+	r.Sentence = sentence(r, AssessInput{}, nil)
+	return r
 }
 
 func levels(n int) string {

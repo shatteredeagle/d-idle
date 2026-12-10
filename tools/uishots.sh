@@ -19,6 +19,7 @@
 #     a picture map-VARIANT-WxH.png and a MAPPHONE PASS|FAIL line per case; exit 1 when one fails
 # Exit: 0 ok, 1 a check failed, 2 a tool is missing. Every process has a hard limit; one run per port at a time (flock).
 # UISHOTS_PORT and UISHOTS_DISPLAY pick another port and private display; UISHOTS_GOLDEN another golden directory.
+# tools/uishots/pagechecks.sh runs every headless page check (tools/uishots/*check.py) against the fixture viewer, once per build.
 set -u
 update=0 out=${TMPDIR:-/tmp}/uishots-$(id -u)/run only= fit=0 cockpit=0 char=0 map=0 skills=0 charu= extra= sizes_only= theme=dark fx= tag= pics=0 pq= cs=0 vt=0 nav=0 builds=0
 while [ $# -gt 0 ]; do
@@ -71,7 +72,7 @@ navpages="nav-live watch?first=0&theme=dark&needs=0
 nav-gear watch/inventory?theme=dark
 nav-skills watch/skills?theme=dark
 nav-points watch/points?theme=dark
-nav-build watch/points?theme=dark&tab=build
+nav-fighting watch/loadout?theme=dark
 nav-vault watch/vault?theme=dark&vault=pop
 nav-characters watch/characters?theme=dark&chars=3
 nav-return watch/return?theme=dark
@@ -89,18 +90,29 @@ navdefect-covers watch/skills?theme=dark&defect=nav-covers
 navdefect-small watch/skills?theme=dark&defect=nav-small
 navdefect-sheet watch/skills?theme=dark&defect=nav-sheet #btn-more #menu-more,#btn-more
 navdefect-wide watch/skills?theme=dark&defect=nav-wide"
-# The Build tab (card buildcards; web/buildcards.js): name, query, click, hit. --fit judges them (builds-NAME: one column on a phone, a grid
-# above, no scroll box, 44 px buttons, a text equivalent on every star row) and --builds draws them.
-buildspages="builds-list watch/points?theme=dark&tab=build
+# The Plan page (card uiplanpage; web/points.js, buildcards.js, planband.js): name, query, click, hit. --builds draws them; the page itself is
+# judged by tools/uishots/plancheck.py (band, road, one switch, 44 px controls, no developer words). The Build tab and its cards are gone.
+buildspages="builds-list watch/points?theme=dark
 ts200-vault watch/vault?theme=dark&vault=pop
 ts200-quests watch?first=0&theme=dark&needs=0&quests=offer&tab=Quests
-ts200-build watch/points?theme=dark&tab=build
+ts200-build watch/points?theme=dark
 ts200-settings watch/skills?theme=dark&settings=rules
 tsdefect-vcut watch/vault?theme=dark&vault=pop&defect=ts-vcut
-builds-plan watch/points?theme=dark&tab=build&plan=1
-builds-detail watch/points?theme=dark&tab=build .bc-details .bc-choose
-builds-choose watch/points?theme=dark&tab=build .bc-details|.bc-choose .d-sheet-ok,.d-sheet-adv-btn
-builds-choose-adv watch/points?theme=dark&tab=build .bc-details|.bc-choose|.d-sheet-adv-btn .d-sheet-ok,.d-sheet-opt"
+builds-plan watch/points?theme=dark&plan=1
+builds-choose watch/points?theme=dark .pl-choose .d-sheet-ok,.d-sheet-adv-btn"
+# The Journey page (card uijourney; panels/journey): name, query, click. --fit judges them (journey-NAME: the shared header, Now and Finished
+# and Still ahead sections, every control 44 px, no question, nothing past the window): the phone's Quests tab at 390 px, the board drawer at 1280 px.
+journeypages="journey-tab watch?first=0&theme=dark&needs=0&quests=journey&tab=Quests
+journey-tab-running watch?first=0&theme=dark&needs=0&quests=running&tab=Quests
+journey-tab-parked watch?first=0&theme=dark&needs=0&quests=journeyparked&tab=Quests
+journey-tab-choice watch?first=0&theme=dark&needs=0&quests=journeychoice&tab=Quests
+journey-tab-light watch?first=0&theme=light&needs=0&quests=journey&tab=Quests
+journey-tab-sorceress watch?first=0&theme=dark&needs=0&quests=journey&tab=Quests&class=sorceress
+journey-drawer watch?first=0&theme=dark&needs=0&quests=journey ?#btn-more|[data-drawer-open=quest-board]
+journey-drawer-running watch?first=0&theme=dark&needs=0&quests=running ?#btn-more|[data-drawer-open=quest-board]
+journey-drawer-parked watch?first=0&theme=dark&needs=0&quests=journeyparked ?#btn-more|[data-drawer-open=quest-board]
+journey-drawer-choice watch?first=0&theme=dark&needs=0&quests=journeychoice ?#btn-more|[data-drawer-open=quest-board]
+journeydefect-small watch?first=0&theme=dark&needs=0&quests=journey&defect=j-small ?#btn-more|[data-drawer-open=quest-board]"
 if [ "$cockpit" = 1 ]; then
 	mkdir -p "$out" && rm -f "$out"/ck-*
 	sizes="1920x1080 1440x900 1366x768 1914x930 1904x1000 1536x730 1280x620 390x844"
@@ -762,7 +774,8 @@ vaultdefect-noname watch/vault?theme=dark&vault=pop&defect=vault-noname
 vaultdefect-enabled watch/vault?theme=dark&vault=pop&defect=vault-enabled
 vaultdefect-ethenabled watch/vault?theme=dark&vault=eth-short&defect=vault-ethenabled
 $navpages
-$buildspages"
+$buildspages
+$journeypages"
 	# in a click or hit selector "_" stands for a space and a leading "?" makes a step optional (no switch on a wide rail);
 	# a third column hover=SEL or ctx=SEL hovers or right-clicks that cell before the measurement (the tooltip, the menu)
 	echo "$pages" | while read -r pname pq pclick phit; do
@@ -785,6 +798,8 @@ $buildspages"
 		nav-* | settings-*) szs="390x844 1366x768" ;;
 		ts200-* | tsdefect-*) szs="320x640" ;; # the reader's text size at 200 percent on the narrowest phone (card uia11y)
 		builds-*) szs="390x844 1366x768" ;;
+		journey-tab*) szs="390x844" ;;
+		journey-drawer* | journeydefect-*) szs="1280x800" ;;
 		vault-*) szs="$sizes 412x780 360x640" ;;
 		questdefect-words) szs="1366x768" ;;
 		questdefect-clip | questdefect-two) szs="1366x768 412x780" ;;
@@ -810,7 +825,7 @@ $buildspages"
 			hover=* | ctx=* | expect=* | scroll=*) ck="&$(printf %s "$pclick" | sed 's/#/%23/g; s/\[/%5B/g; s/\]/%5D/g; s/|/%7C/g')" ;;
 			?*) ck="&click=$(enc "$pclick")" ;;
 			esac
-			case $pname in nav-* | navdefect-* | builds-* | settings-*) ck="$ck&flow=1" ;; esac
+			case $pname in nav-* | navdefect-* | builds-* | settings-* | journey-* | journeydefect-*) ck="$ck&flow=1" ;; esac
 			case $pname in ts200-* | tsdefect-*) ck="$ck&ts=1&flow=1" ;; esac
 			[ -n "$phit" ] && ck="$ck&hit=$(enc "$phit" | sed 's/%7C/|/g')"
 			if [ -n "$only" ]; then case $pname in $only) ;; *) continue ;; esac; fi

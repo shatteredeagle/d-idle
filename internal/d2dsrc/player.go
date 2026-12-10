@@ -39,10 +39,25 @@ func (b *builder) head(ctx context.Context, d obj) {
 	pl := &d2.Player{}
 	b.snap.Player = pl
 	b.playerCore(pl, p)
+	b.hardcore(pl, d, p)
 	b.playerStats(pl, d.sub("stats"), p)
 	b.playerSkills(pl, d.sub("skills"), p)
 	b.ui(d.sub("ui"))
 	b.merc(d.sub("merc"))
+}
+
+// hardcore reads the character's hardcore bit: the player section (fixtures) or the dump top level (docs/d2d-backend.md 4.3).
+func (b *builder) hardcore(pl *d2.Player, d, p obj) {
+	v, ok := p.bool("hardcore")
+	if !ok {
+		v, ok = d.bool("hardcore")
+	}
+	if !ok {
+		b.rp.unknown("player.hardcore", "not in the dump (stock d2d or old fork)")
+		return
+	}
+	pl.Hardcore, pl.HardcoreKnown = v, true
+	b.rp.have("player.hardcore")
 }
 
 func (b *builder) levelOrigin(ctx context.Context, force bool) {

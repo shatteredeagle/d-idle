@@ -1,7 +1,7 @@
 ---
 id: TASK-1068
 title: 'flakearb: fix TestArbiterControlGoldFarmAndRecovery load flake'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-27T21:33:00Z'
@@ -20,6 +20,7 @@ owns:
   - "internal/bot/arbiter_control_test.go"
 exclusive: []
 contracts: []
+verified: 2026-12-03 synthetic proof accepted (ADR 0031), docs/probes/verify-sweep-2026-12-03.md
 ---
 
 ## Description

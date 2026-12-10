@@ -27,6 +27,9 @@ type Reply struct {
 	Left int `json:"left,omitempty"`
 	// Rev is the settings revision after an Auto-spend toggle (and the current one on a "conflict").
 	Rev int `json:"rev,omitempty"`
+	// Spend and Price say what a plan switch spends ("free" or "gold", with the gold price): see switch.go.
+	Spend string `json:"spend,omitempty"`
+	Price int    `json:"price,omitempty"`
 }
 
 // Config wires a Desk to the bot. Every function may be nil: the desk then refuses with a reason instead of guessing.
@@ -62,7 +65,10 @@ type Config struct {
 	Next     func(build, active string, p *d2.Player) ([]Step, error)
 	OffBuild func(build, active string, p *d2.Player) []string
 	Respec   func() RespecParams
-	Logf     func(msg string, kv ...any)
+	// DefaultPlan is the plan table a hero of the class follows when none was chosen (the catalogue's classDefault);
+	// an unknown class is an error naming it. Nil switches the default plan off.
+	DefaultPlan func(class string, level int) (table string, err error)
+	Logf        func(msg string, kv ...any)
 }
 
 // Desk is the points service of one hero.
@@ -71,6 +77,7 @@ type Desk struct {
 	store *Store
 	audit *Audit
 	auto  autoState
+	sw    *SwitchHooks // plan switch by respec (switch.go); nil = closed
 }
 
 // NewDesk builds the desk. It reads no game state until asked.
@@ -93,8 +100,9 @@ func (d *Desk) verbs() Verbs {
 // CanSpendSkills says whether a skill point can be spent by verb on this backend now.
 func (d *Desk) CanSpendSkills() bool { v := d.verbs(); return v.Skill && d.c.SpendSkill != nil }
 
-// Autopilot is the per-hero switch (default off).
-func (d *Desk) Autopilot() bool { return d.store.Get().Autopilot }
+// Autopilot is the per-hero Auto-spend switch (default off for a hero without a build; on with a fresh lock). One switch
+// for the Points and Build pages (card planroad); the name stays for the callers of the old one.
+func (d *Desk) Autopilot() bool { return d.store.Get().AutoOn() }
 
 // Waiting returns the banked counts and the sentence for the Needs-you row; ok is false with nothing banked.
 func (d *Desk) Waiting() (text string, stat, skill int, ok bool) {
@@ -106,6 +114,9 @@ func (d *Desk) Waiting() (text string, stat, skill int, ok bool) {
 		return "", 0, 0, false
 	}
 	stat, skill = max(p.StatPoints, 0), max(p.SkillPoints, 0)
+	if d.store.Get().AutoOn() { // ADR 0034: "waiting for you" never shows while the bot spends the points
+		return "", stat, skill, false
+	}
 	text = Waiting(stat, skill)
 	return text, stat, skill, text != ""
 }
@@ -127,7 +138,11 @@ func (d *Desk) View(ctx context.Context) Sheet {
 	if d.c.Gear != nil {
 		in.Gear = d.c.Gear()
 	}
-	return BuildSheet(in)
+	sh := BuildSheet(in)
+	if in.Player != nil && d.Locked() {
+		sh.Road = d.BuildView().Road
+	}
+	return sh
 }
 
 // Recent is the trail for the page's "who did this" line.

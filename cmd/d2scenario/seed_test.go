@@ -26,9 +26,10 @@ type fakeGame struct {
 	next    int
 	items   []*fakeItem
 	lines   []string
-	dupes   bool // every give of a code rolls the same bytes
-	noEquip bool // the equip verb answers ok and does nothing
-	noGive  bool // the give verb answers ok and creates nothing
+	dupes   bool   // every give of a code rolls the same bytes
+	noEquip bool   // the equip verb answers ok and does nothing
+	noGive  bool   // the give verb answers ok and creates nothing
+	attrs   [4]int // base str, dex, vit, ene (`dump stats`); debug stat 0..3 writes them
 }
 
 type fakeItem struct {
@@ -66,6 +67,9 @@ func (g *fakeGame) Do(_ context.Context, line string) (*d2dctl.Reply, error) {
 			}
 		}
 		g.items = append(g.items, it)
+	case len(f) == 4 && f[0] == "debug" && f[1] == "stat" && f[2] >= "0" && f[2] <= "3":
+		v, _ := strconv.Atoi(f[3])
+		g.attrs[map[string]int{"0": 0, "2": 1, "3": 2, "1": 3}[f[2]]] = v
 	case len(f) == 3 && f[0] == "item" && f[1] == "vault":
 		id, _ := strconv.Atoi(f[2])
 		for i, it := range g.items {
@@ -84,6 +88,8 @@ func (g *fakeGame) Do(_ context.Context, line string) (*d2dctl.Reply, error) {
 	}
 	return &d2dctl.Reply{Rest: "ok"}, nil
 }
+
+func (g *fakeGame) BaseAttrs(context.Context) ([4]int, bool, error) { return g.attrs, true, nil }
 
 func (g *fakeGame) Step(context.Context, int) (d2dctl.ClockInfo, error) {
 	return d2dctl.ClockInfo{}, nil
@@ -309,5 +315,210 @@ func TestBotD2dArgsReadCombat(t *testing.T) {
 	}
 	if got := strings.Join(botD2dArgs([]string{"item.full"}, false), " "); strings.Contains(got, "read-combat") {
 		t.Errorf("no read need, no flag: %q", got)
+	}
+}
+
+// A staged gear-tier run empties the pack first, ledgered, so the tier's gives find room (V: the first clone run was BLOCKED
+// on `debug give ... pack: no room`).
+func TestApplySeedsGearTierClearsThePackFirst(t *testing.T) {
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		t.Run(class, func(t *testing.T) {
+			dir := t.TempDir()
+			g := &fakeGame{}
+			s := seedScenario(class, scenario.Pre{GearTier: class + "/T24", FromSave: "clvl-24"}) // T24: no stat move (T10 and T18 of the Sorceress move Energy to Strength)
+			su, err := scenario.BuildSetup(s, class, 11)
+			if err != nil {
+				t.Fatal(err)
+			}
+			ledger := filepath.Join(dir, "ledger.jsonl")
+			if _, err := applySeeds(context.Background(), g, su, ledger, dir, chainStub, "h"); err != nil {
+				t.Fatal(err)
+			}
+			if len(g.lines) == 0 || g.lines[0] != "debug clearinv" {
+				t.Fatalf("first verb %v, want debug clearinv", g.lines)
+			}
+			lf, _ := os.ReadFile(ledger)
+			if !strings.Contains(string(lf), "empty the pack") {
+				t.Errorf("ledger lacks the clear reason:\n%s", lf)
+			}
+		})
+	}
+}
+
+// A tier stat move writes the two attributes (ledgered verbs) and keeps the stat total, for two classes.
+func TestMoveStatKeepsTotal(t *testing.T) {
+	for _, tc := range []struct {
+		class string
+		attrs [4]int
+	}{{"Sorceress", [4]int{10, 25, 71, 59}}, {"Paladin", [4]int{30, 20, 60, 15}}, {"Sorceress", [4]int{12, 25, 71, 59}}} {
+		t.Run(fmt.Sprint(tc.class, tc.attrs[0]), func(t *testing.T) {
+			g := &fakeGame{attrs: tc.attrs}
+			sd := scenario.Seed{Kind: scenario.SeedStat, StatFrom: 1, StatTo: 0, Points: 12, Reason: "r"}
+			do := func(line, _ string) error { _, err := g.Do(context.Background(), line); return err }
+			if err := moveStat(context.Background(), g, do, sd); err != nil {
+				t.Fatal(err)
+			}
+			want := tc.attrs
+			if want[0] < 12 {
+				want[3] -= 12 - want[0]
+				want[0] = 12
+			}
+			if g.attrs != want {
+				t.Fatalf("attrs %v want %v", g.attrs, want)
+			}
+			before := len(g.lines)
+			if err := moveStat(context.Background(), g, do, sd); err != nil || len(g.lines) != before {
+				t.Fatalf("a hero that has the minimum gets no write: %v, %d new lines", err, len(g.lines)-before)
+			}
+			sd.Points = 99
+			if err := moveStat(context.Background(), g, do, sd); err == nil {
+				t.Fatal("moving more points than the stat holds must fail")
+			}
+		})
+	}
+}
+
+// Card vaultnowhere: tab_fill reads one real 1 by 1 item and stores copies of it, one per cell of Main and the plain tabs.
+func TestApplySeedsTabFill(t *testing.T) {
+	dir := t.TempDir()
+	g := &fakeGame{}
+	pre := scenario.Pre{Vault: &scenario.VaultSeed{TabFill: &scenario.TabFill{Code: "rin", Quality: 4, Count: scenario.TabFillMax}}}
+	su, err := scenario.BuildSetup(seedScenario("Sorceress", pre), "Sorceress", 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := applySeeds(context.Background(), g, su, filepath.Join(dir, "l"), dir, chainStub, "PgTabs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(out.VaultIDs) != 1 || len(g.items) != 0 {
+		t.Fatalf("%d seed ids, hero carries %d; want 1, 0", len(out.VaultIDs), len(g.items))
+	}
+	if ok, fnd := vaultCheck(vault.HeroDir(filepath.Join(dir, "vaults"), "PgTabs")); !ok || len(fnd) != 0 {
+		t.Fatalf("vault check of the filled tabs: checked %v, findings %v", ok, fnd)
+	}
+	st, err := vault.Open(vault.HeroDir(filepath.Join(dir, "vaults"), "PgTabs"), "PgTabs", vault.Options{NoSync: true, Tabs: func() bool { return true }})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	for _, tab := range []string{"main", "t1", "t2", "t3"} {
+		o, err := st.Occupancy(tab)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if o.Used() != 96 {
+			t.Errorf("tab %s used %d cells, want 96", tab, o.Used())
+		}
+	}
+	if n := len(st.Dump()); n != scenario.TabFillMax {
+		t.Errorf("%d live records, want %d", n, scenario.TabFillMax)
+	}
+}
+
+func TestTabFillValidate(t *testing.T) {
+	bad := []scenario.VaultSeed{
+		{TabFill: &scenario.TabFill{Code: "cap", Count: 5}},
+		{TabFill: &scenario.TabFill{Code: "rin", Count: 0}},
+		{TabFill: &scenario.TabFill{Code: "rin", Count: scenario.TabFillMax + 1}},
+	}
+	for i, v := range bad {
+		if v.Validate() == nil {
+			t.Errorf("case %d validated", i)
+		}
+	}
+	if err := (scenario.VaultSeed{TabFill: &scenario.TabFill{Code: "jew", Quality: 4, Count: 383}}).Validate(); err != nil {
+		t.Error(err)
+	}
+}
+
+// twoHandGame refuses a bow while both hands hold an item, like the fork's item verbs, and reports body slots.
+type twoHandGame struct {
+	fakeGame
+	slot map[int]int // item id -> body slot while worn
+}
+
+func (g *twoHandGame) Do(ctx context.Context, line string) (*d2dctl.Reply, error) {
+	f := strings.Fields(line)
+	if len(f) == 4 && f[0] == "item" && f[1] == "equip" {
+		id, _ := strconv.Atoi(f[2])
+		sl, _ := strconv.Atoi(f[3])
+		for _, it := range g.items {
+			if it.id == id && it.code == "hbw" {
+				held := 0
+				for _, s := range g.slot {
+					if s == 4 || s == 5 {
+						held++
+					}
+				}
+				if held == 2 {
+					g.lines = append(g.lines, line)
+					return nil, fmt.Errorf("d2d: twohand a second item would have to come off")
+				}
+			}
+		}
+		if _, err := g.fakeGame.Do(ctx, line); err != nil {
+			return nil, err
+		}
+		for oid, s := range g.slot { // a worn item of the slot goes back to the pack
+			if s == sl {
+				delete(g.slot, oid)
+			}
+		}
+		g.slot[id] = sl
+		return &d2dctl.Reply{Rest: "ok"}, nil
+	}
+	if len(f) == 3 && f[0] == "item" && f[1] == "unequip" {
+		id, _ := strconv.Atoi(f[2])
+		delete(g.slot, id)
+		for _, it := range g.items {
+			if it.id == id {
+				it.loc = 0
+			}
+		}
+		g.lines = append(g.lines, line)
+		return &d2dctl.Reply{Rest: "ok"}, nil
+	}
+	return g.fakeGame.Do(ctx, line)
+}
+
+func (g *twoHandGame) Items(ctx context.Context) ([]d2dctl.Item, *d2dctl.Reply, error) {
+	out, r, err := g.fakeGame.Items(ctx)
+	for i := range out {
+		id, _ := strconv.Atoi(out[i].Attrs["id"])
+		if s, ok := g.slot[id]; ok {
+			out[i].Attrs["slot"] = strconv.Itoa(s)
+			out[i].Attrs["loc"] = "1"
+		}
+	}
+	return out, r, err
+}
+
+// An Amazon bow tier: the bow is refused while the start items hold both hands, the seeding takes the other hand off and
+// wears the bow again; a Barbarian one-hander tier never needs it (card amazonfull).
+func TestApplySeedsBowTakesTheOtherHandOff(t *testing.T) {
+	for _, class := range []string{"Amazon", "Barbarian"} {
+		t.Run(class, func(t *testing.T) {
+			dir := t.TempDir()
+			g := &twoHandGame{slot: map[int]int{1: 4, 2: 5}} // start Javelin (rhand) and Buckler (lhand)
+			g.items = []*fakeItem{{id: 1, code: "jav", loc: 1}, {id: 2, code: "buc", loc: 1}}
+			s := seedScenario(class, scenario.Pre{GearTier: class + "/T18", FromSave: "clvl-18"})
+			su, err := scenario.BuildSetup(s, class, 11)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := applySeeds(context.Background(), g, su, filepath.Join(dir, "ledger.jsonl"), dir, chainStub, "h"); err != nil {
+				t.Fatal(err)
+			}
+			unequips := 0
+			for _, l := range g.lines {
+				if strings.HasPrefix(l, "item unequip") {
+					unequips++
+				}
+			}
+			if class == "Amazon" && unequips != 1 || class == "Barbarian" && unequips != 0 {
+				t.Errorf("%s: %d unequips, lines %v", class, unequips, g.lines)
+			}
+		})
 	}
 }

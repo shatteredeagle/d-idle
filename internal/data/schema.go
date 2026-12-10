@@ -2,7 +2,7 @@ package data
 
 // schemaVersion is stamped into the cache. Bump it whenever the column lists
 // or the cache layout change, so old caches are re-extracted.
-const schemaVersion = 7
+const schemaVersion = 9
 
 type tableSpec struct {
 	name     string // file name under data\global\excel\, without .txt
@@ -40,6 +40,7 @@ var specs = []tableSpec{
 	{"states", stateCols, true},
 	{"missiles", missileCols, true},
 	{"lvlwarp", warpCols, true},
+	{"montype", monTypeCols, true},
 }
 
 // String tables in priority order, highest first (the game's own lookup order).

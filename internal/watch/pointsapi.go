@@ -17,7 +17,7 @@ import (
 //	GET  /api/hero/points                the sheet: banked points, per-stat rows with the preview line, worn-gear needs, autopilot, the recent trail
 //	POST /api/hero/points/stat           {"stat":"str|dex|vit|ene"} one stat point, by verb, read back
 //	POST /api/hero/points/skill          {"skill":<id>,"confirm":false} one skill point after the legality check; an unsupported attack asks for confirm
-//	POST /api/hero/points/autopilot      {"on":true|false} the per-hero switch (default off: points are banked and you are asked)
+//	POST /api/hero/points/autopilot      {"on":true|false} DEPRECATED alias of the ONE Auto-spend switch below (card planroad); writes the same value
 //
 // The POSTs sit on the answer listener behind policyGate like every control route. Spending is always an explicit action
 // of the player: nothing here runs on its own. Each POST is audited (client class and user-agent family, never an address).
@@ -28,16 +28,27 @@ const (
 )
 
 // PointsRoutes are the viewer routes the handler serves: the sheet, the page and its two assets.
-var PointsRoutes = []string{PointsRoute, BuildRoute, "/watch/points", "/watch/points.js", "/watch/buildcards.js", "/watch/points.css"}
+var PointsRoutes = []string{PointsRoute, BuildRoute, "/watch/points", "/watch/points.js", "/watch/planband.js", "/watch/buildcards.js", "/watch/points.css"}
 
 // BuildRoute is the automatic allocator's build choice: GET on the viewer listener (the picker and the lock state), POST
 // {"build": name, "confirm": bool} on the answer listener (docs/autoalloc.md). Idempotent; refused while locked.
 const BuildRoute = "/api/hero/build"
 
-// AutoSpendRoute is the player's per-hero Auto-spend switch of a locked build: POST {"on": bool, "rev": N} on the
+// AutoSpendRoute is the player's ONE per-hero Auto-spend switch (with or without a locked build; GET /api/hero/build road.autoSpend carries it): POST {"on": bool, "rev": N} on the
 // answer listener, where rev is state.rev of GET /api/hero/build. A stale rev is a 409 "conflict" carrying the current
 // rev; no locked build is a 409 "no_build". The state is hero data (<hero>.points.json), not a knob.
 const AutoSpendRoute = "/api/hero/build/autospend"
+
+// RespecRoute is the player's plan switch by respec (card planrespecgo): POST {"build": name, "confirm": bool, "spend": "free"|"gold"}
+// on the answer listener. The free Akara respec is spent when it is still open, else a paid one; "spend" is what the page showed
+// (GET /api/hero/build respec.switch.spend) and a different answer is a 409 "changed" with the new sentence. Every refusal is a
+// 409 "not_now" with one plain reason; the knob respec.planSwitch (default 0) answers 409 "off".
+const RespecRoute = "/api/respec"
+
+// SwitchDesk is the optional part of the points desk the respec route needs; a desk without it answers 501.
+type SwitchDesk interface {
+	SwitchPlan(name string, confirm bool, expect string) points.Reply
+}
 
 // BuildDesk is the part of the points desk the build routes need; a desk without it answers 501.
 type BuildDesk interface {
@@ -101,7 +112,7 @@ func (a *PointsAPI) Handler() http.Handler {
 			pactHdr(w, "text/html; charset=utf-8")
 			io.WriteString(w, pointsPage)
 			return
-		case "/watch/points.js", "/watch/buildcards.js", "/watch/points.css":
+		case "/watch/points.js", "/watch/planband.js", "/watch/buildcards.js", "/watch/points.css":
 			b, err := webFS.ReadFile("web/" + strings.TrimPrefix(r.URL.Path, "/watch/"))
 			if err != nil {
 				http.NotFound(w, r)
@@ -288,6 +299,41 @@ func (a *PointsAPI) AutoSpendPostHandler(o AnswerOptions) http.Handler {
 		}
 		d.Record(points.Event{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent()), Action: "autospend",
 			Target: map[bool]string{true: "on", false: "off"}[*b.On], OK: rep.OK, Status: code, Code: rep.Code, Reason: rep.Reason})
+		writeJSON(w, code, rep)
+	})
+}
+
+type respecBody struct {
+	Build   string `json:"build"`
+	Confirm bool   `json:"confirm"`
+	Spend   string `json:"spend"`
+}
+
+// RespecPostHandler serves POST /api/respec behind the same gate as the build POST. Audited like it.
+func (a *PointsAPI) RespecPostHandler(o AnswerOptions) http.Handler {
+	return http.HandlerFunc(func(w0 http.ResponseWriter, r *http.Request) {
+		w := &statusWriter{ResponseWriter: w0, code: http.StatusOK}
+		var b respecBody
+		if !policyGate(o, w, r, &b) {
+			return
+		}
+		d := a.desk()
+		sd, _ := d.(SwitchDesk)
+		if sd == nil {
+			writeJSON(w, http.StatusNotImplemented, policyReply{Code: "off", Error: "changing plan by a respec is not available"})
+			return
+		}
+		if strings.TrimSpace(b.Build) == "" || (b.Spend != "" && b.Spend != points.SpendFree && b.Spend != points.SpendGold) {
+			writeJSON(w, http.StatusBadRequest, policyReply{Code: "body", Error: `send {"build": "<name>", "confirm": true, "spend": "free" or "gold"}`})
+			return
+		}
+		rep := sd.SwitchPlan(b.Build, b.Confirm, b.Spend)
+		code := rep.Status
+		if code == 0 {
+			code = http.StatusOK
+		}
+		d.Record(points.Event{Path: safePath(r.URL.Path), Remote: remoteClass(r.RemoteAddr), Agent: agentFamily(r.UserAgent()), Action: "respec",
+			Target: safeID(b.Build), Confirm: b.Confirm, OK: rep.OK, Status: code, Code: rep.Code, Reason: rep.Reason})
 		writeJSON(w, code, rep)
 	})
 }

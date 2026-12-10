@@ -401,8 +401,8 @@ func TestTransitionTableEvidence(t *testing.T) {
 			t.Errorf("state %s is never entered in the table", s)
 		}
 	}
-	if len(AllStates) != 9 {
-		t.Fatalf("%d states, want 9", len(AllStates))
+	if len(AllStates) != 10 { // the nine of design 1.3 and awaiting_choice
+		t.Fatalf("%d states, want 10", len(AllStates))
 	}
 	// Done needs T1 to be QUIET-confirmed and T3 shows only "confirming": the table's Need for "" -> Done is T1.
 	for _, tr := range Transitions {
@@ -481,5 +481,21 @@ func TestBarracksFloorMatchesTheGateKnobs(t *testing.T) {
 		if err != nil || !ok || floor != want {
 			t.Errorf("%s: board floor %d ok %v err %v, gate knob %d", class, floor, ok, err, want)
 		}
+	}
+}
+
+// andyfix2: a boss chunk that ends "auto" is Done once the boss is dead (quest word Pending at an exact tier), so the board
+// closes it instead of parking it and the Sail east hop (kind unlock) opens.
+func TestBossChunkDoneWhenObjectiveMet(t *testing.T) {
+	b := mustBoard(t)
+	in := Input{Facts: facts{0: {"sisters_burial_grounds": done(TierSave), "sisters_to_the_slaughter": {Known: true, Pending: true, Tier: TierSave}}}}
+	v := view(t, b, in)
+	if c := chunk(v["sisters_to_the_slaughter"], "andariel"); c.State != Done {
+		t.Fatalf("Andariel chunk with the objective met = %s, want done", c.State)
+	}
+	// not exact (a proxy read) or not pending: unchanged
+	in.Facts = facts{0: {"sisters_to_the_slaughter": {Known: true, Pending: true, Tier: TierProxy}}}
+	if c := chunk(view(t, b, in)["sisters_to_the_slaughter"], "andariel"); c.State == Done {
+		t.Fatalf("a proxy read must not close the boss chunk: %s", c.State)
 	}
 }

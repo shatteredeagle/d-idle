@@ -5,6 +5,7 @@ import (
 
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 )
 
 func TestLevelGapRefusalOnlyAfterNormal(t *testing.T) {
@@ -75,5 +76,30 @@ func TestDeathWeightsNightmareHellOnly(t *testing.T) {
 	r.noteDeathWeights(di, nil)
 	if ws.got.Affix["cursed"] != 2 {
 		t.Fatalf("weights must accumulate: %+v", ws.got)
+	}
+}
+
+// The potion trips the resource policy starts (withRouteKit) also top up antidotes once the Andariel window is open.
+func TestWithRouteKitAddsAntidotes(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := newRig(t, func(_ *Config, _ *Deps, tn *env.Tuning) { tn.Quests.Board = 1 })
+		setSnap(g.r, &d2.Snapshot{Player: &d2.Player{Class: class, Level: 25, Difficulty: d2.Normal}})
+		if p := g.r.withRouteKit(ChorePlan{Potions: true}); p.Antidotes != 4 {
+			t.Fatalf("%v: potion trip plan has %d antidotes, want 4 (encounter row carry count)", class, p.Antidotes)
+		}
+		if p := g.r.withRouteKit(ChorePlan{Heal: true}); p.Antidotes != 0 {
+			t.Fatalf("%v: heal-only trip must not shop antidotes", class)
+		}
+	}
+}
+
+// Card bosscure: in Normal before Andariel the shop buys the encounter row's carry count (4), for two classes.
+func TestAntidotesWantedNormalFromRow(t *testing.T) {
+	g := newRig(t)
+	for _, c := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		setSnap(g.r, &d2.Snapshot{Player: &d2.Player{Class: c, Level: 18, Difficulty: d2.Normal}})
+		if n := g.r.antidotesWanted(); n != 4 {
+			t.Errorf("%v: %d antidotes wanted, want 4", c, n)
+		}
 	}
 }
