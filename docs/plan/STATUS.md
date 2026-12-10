@@ -186,6 +186,7 @@
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
 | decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
+| integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
@@ -267,7 +268,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1ae3713d7 12-10 12:20 `Merge agent/integcheck: Merge branch 'main' into integcheck` (integcheck)
 - bbf2aa947 12-10 12:20 `Merge agent/decomp61b: Merge branch 'main' into decomp61b` (decomp61b)
+- 8349e04cb 12-10 12:17 `Merge branch 'main' into integcheck` (-)
 - 235859ad6 12-10 12:17 `Merge branch 'main' into decomp61b` (-)
 - d02c018b6 12-10 12:13 `Merge agent/decomp60: Merge branch 'main' into decomp60` (decomp60)
 - 419a36ad8 12-10 12:11 `Merge branch 'main' into decomp60` (-)
@@ -275,6 +278,4 @@
 - cfb9335c0 12-10 11:56 `Merge branch 'main' into 31010` (-)
 - 6f410135b 12-10 11:56 `Merge agent/gateglobs: Merge branch 'main' into gateglobs` (gateglobs)
 - ae3a62dd6 12-10 11:54 `Merge branch 'main' into gateglobs` (-)
-- 25bfdb1d0 12-10 11:54 `Merge agent/storagesurvey4: Merge branch 'main' into storagesurvey4` (storagesurvey4)
-- 3793a3ab1 12-10 11:52 `Merge branch 'main' into storagesurvey4` (-)
 <!-- statusgen:end -->
