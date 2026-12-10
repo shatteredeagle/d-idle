@@ -376,6 +376,7 @@ docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/upstream/  credit-runner  pr921
 internal/boss  credit-runner  stage2
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage

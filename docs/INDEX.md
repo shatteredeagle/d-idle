@@ -993,6 +993,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [offline-decomp21-2026-11-14.md](upstream/offline-decomp21-2026-11-14.md): Offline upstream work, 2026-11-14 (card decomp21, TASK-440, Sonnet) (status: current. Two pipeline items taken to "ready for the verifier" while the worker host was off limits (no...)
 - [pipeline-2026-11-14.md](upstream/pipeline-2026-11-14.md): Upstream PR pipeline: from finding to merged PR (2026-11-14) (status: current, 2026-11-14 (card TASK-422, agent prpipeline, Sonnet). User instruction 2026-11-14: run every...)
 - [pr-queue.md](upstream/pr-queue.md): Upstream PR queue (d2d fidelity fixes against game.exe 1.14d) (status: current, 2026-11-11 (card TASK-332, agent prprep). Audit of every local candidate against upstream main...)
+- [pr921-modding-review-DRAFT.md](upstream/pr921-modding-review-DRAFT.md): DRAFT review of psi29a/d2decomped#921 (modding and automation design), NOT POSTED (status: draft for the user's go (card pr921, TASK-1519). Nothing is posted, commented or reviewed on GitHub. Tags:...)
 - [prfix7-p04-r3-2026-11-15.md](upstream/prfix7-p04-r3-2026-11-15.md): P04 r3: the first verifier's required changes applied (2026-11-15, card prfix7, TASK-509) (status: current. Private fork branch `fid/hitrec-interrupt-r3` (private remote only, never force-pushed): oracle...)
 
 `upstream/prs/`
