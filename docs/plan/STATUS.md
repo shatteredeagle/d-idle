@@ -225,6 +225,7 @@
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
+| act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
@@ -299,14 +300,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 738841553 12-10 16:14 `Merge agent/capcheck: Merge branch 'main' into capcheck` (capcheck)
+- 8a8e8ca85 12-10 16:13 `Merge branch 'main' into capcheck` (-)
+- ce4703ea9 12-10 16:12 `Merge agent/decbatch2: decbatch2: record owner decisions of 2026-12-10 (batch 2)` (decbatch2)
+- ba2790aab 12-10 16:03 `Merge agent/decomp72: Merge branch 'main' into decomp72` (decomp72)
+- 6b86c0d15 12-10 16:02 `Merge branch 'main' into decomp72` (-)
+- d0adfa82f 12-10 15:51 `Merge agent/g1ready: Merge branch 'main' into g1ready` (g1ready)
+- aa87e4b4a 12-10 15:49 `Merge branch 'main' into g1ready` (-)
+- 39005ab26 12-10 15:46 `Merge agent/act4plan: Merge branch 'main' into act4plan` (act4plan)
+- 16f773f6b 12-10 15:45 `Merge branch 'main' into act4plan` (-)
 - d9ef8aff1 12-10 15:45 `Merge agent/andypoison: Merge branch 'main' into andypoison` (andypoison)
-- 92041f46a 12-10 15:43 `Merge branch 'main' into andypoison` (-)
-- 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
-- 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
-- e539e3ad2 12-10 15:37 `Merge agent/audit-necro: Merge branch 'main' into necroaudit2` (audit-necro)
-- ee80fd587 12-10 15:36 `Merge branch 'main' into necroaudit2` (-)
-- 05ea23d3a 12-10 15:34 `Merge agent/riskreg: riskreg: earned-run risk register Acts 1 to 5` (riskreg)
-- 73f1585c4 12-10 14:50 `Merge agent/decomp69: Merge branch 'main' into decomp69` (decomp69)
-- 65d3eb3ce 12-10 14:50 `Merge agent/decomp71: Merge branch 'main' into TASK-40710` (decomp71)
-- 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
 <!-- statusgen:end -->
