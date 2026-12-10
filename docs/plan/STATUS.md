@@ -177,7 +177,6 @@
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
 | decomp59 | in-progress | - | `docs/research/decomp59-duriel-smite-stun-2026-12-10.md`<br>`tools/emu/d59_*`<br>`docs/research/data/decomp59-*` | - |
 | decomp58b | in-progress | - | `docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md`<br>`tools/emu/d58b_*` | `fork-branch:didle/duriel-hf-level` |
-| g1ready | in-progress | - | `docs/probes/andariel-gate-readiness-2026-12-10.md` | - |
 | decomp61d | in-progress | - | `docs/research/decomp61d-fire-hit-verify2-2026-12-10.md`<br>`docs/research/data/decomp61d-*`<br>`docs/research/data/d61d_*` | - |
 | storagesurvey3 | in-progress | - | `docs/research/lab-storage-cleanup-pass2-2026-12-10.md` | - |
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |

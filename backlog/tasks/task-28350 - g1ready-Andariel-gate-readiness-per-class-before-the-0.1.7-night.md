@@ -1,12 +1,11 @@
 ---
 id: TASK-28350
-title: >-
-  g1ready: where Paladin and Sorceress stand against the G1 Andariel gate
-status: In Progress
+title: 'g1ready: where Paladin and Sorceress stand against the G1 Andariel gate'
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T18:00:00Z'
-updated_date: '2026-12-10T18:00:00Z'
+updated_date: '2026-12-10T20:56:00Z'
 labels:
   - ops
   - research
