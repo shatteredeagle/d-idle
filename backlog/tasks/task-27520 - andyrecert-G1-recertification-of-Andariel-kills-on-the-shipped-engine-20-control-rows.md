@@ -1,11 +1,13 @@
 ---
 id: TASK-27520
-title: 'andyrecert: G1 recertification of Andariel kills on the shipped engine, 20 control runs'
-status: In Progress
+title: >-
+  andyrecert: G1 recertification of Andariel kills on the shipped engine, 20
+  control runs
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:30:00Z'
-updated_date: '2026-12-10T14:30:00Z'
+updated_date: '2026-12-10T15:48:00Z'
 labels:
   - ops
   - feature

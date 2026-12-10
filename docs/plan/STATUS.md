@@ -154,20 +154,24 @@
 | nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
 | soakh4 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/probes/standin-soak-tonight-2026-12-10.md` | - |
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
-| andyrecert | in-progress | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert.py`<br>`tools/provingground/andyrecert_test.py`<br>`data/seeds/heldout.d/andyrecert.json`<br>`docs/probes/andyrecert-runbook.md` | - |
 | decomp57 | in-progress | - | `docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md`<br>`tools/emu/d57_*`<br>`docs/research/data/decomp57-*`<br>`docs/research/boss-fidelity-static-2026-12-04.md`<br>`docs/research/boss-fidelity-2026-12-04.md`<br>`docs/research/boss1-trace.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md`<br>`docs/research/priorart/engine-knowledge-2026-12-05.md` | - |
 | labdriver2 | proposed | - | `tools/labdriver`<br>`docs/process/labdriver-migration.md` | - |
-| parkhint | in-progress | - | `internal/questboard/parkhint.go`<br>`internal/questboard/parkhint_test.go`<br>`cmd/d2bot/playcapwire.go`<br>`cmd/d2bot/playcapwire_test.go`<br>`backlog/tasks/task-27540*` | - |
+| bossnotes57 | proposed | - | `internal/boss/act1.go`<br>`internal/boss/encounters.json` | - |
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
+| decomp58c | in-progress | - | `docs/research/decomp58c-duriel-hf-verify-2026-12-10.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
+| winsoft | in-progress | - | `release/gates.json`<br>`docs/process/didle-promote-rc-to-stable.md`<br>`docs/process/soak-gates.md`<br>`docs/contracts/soak-gates.md`<br>`tools/didle-gate-check_test.sh` | - |
 | decisions1210 | in-progress | - | `docs/decisions.md`<br>`docs/adr/0037-release-gates-and-night-window.md` | - |
 | cut017 | in-progress | - | `docs/process/didle-cut-0.1.7-from-rc.md`<br>`backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md` | - |
 | gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
 | storagesurvey | in-progress | - | `docs/research/lab-storage-survey-2026-12-10.md`<br>`docs/research/lab-storage-cleanup-log-2026-12-10.md` | - |
+| storagesurvey2 | in-progress | - | `docs/research/lab-storage-cleanup-log-2026-12-10.md` | - |
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
+| decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
+| g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
@@ -250,14 +254,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- fde9398e3 12-10 10:28 `Merge agent/labdriver2: Merge branch 'main' into labdriver2` (labdriver2)
-- ae4afade5 12-10 10:28 `Merge agent/decomp57: Merge branch 'main' into decomp57` (decomp57)
-- d966d4d51 12-10 10:28 `Merge agent/parkhint: Merge branch 'main' into parkhint` (parkhint)
-- 3aa84dde4 12-10 10:28 `Merge agent/andyrecert: Merge branch 'main' into andyrecert` (andyrecert)
-- dcb64a318 12-10 10:22 `Merge branch 'main' into labdriver2` (-)
-- 8b9f229b8 12-10 10:22 `Merge branch 'main' into decomp57` (-)
-- 0087ad514 12-10 10:22 `Merge branch 'main' into parkhint` (-)
-- 48c2f65dc 12-10 10:22 `Merge branch 'main' into andyrecert` (-)
-- cec080391 12-10 10:22 `Merge agent/storagesurvey: Merge branch 'main' into storagesurvey` (storagesurvey)
-- 0af1d5e68 12-10 10:20 `Merge branch 'main' into storagesurvey` (-)
+- 2c7b27887 12-10 10:51 `Merge agent/decomp58c: Merge branch 'main' into decomp58c` (decomp58c)
+- dd294e599 12-10 10:49 `Merge branch 'main' into decomp58c` (-)
+- 015ea2ea4 12-10 10:48 `Merge agent/storagesurvey2: Merge branch 'main' into storagesurvey2` (storagesurvey2)
+- 0a12da8dc 12-10 10:45 `Merge branch 'main' into storagesurvey2` (-)
+- f5ac56793 12-10 10:40 `Merge agent/g7synth: Merge branch 'main' into g7synth` (g7synth)
+- a9f7078cf 12-10 10:39 `Merge agent/decomp58: Merge branch 'main' into decomp58` (decomp58)
+- d72e6dbd8 12-10 10:39 `Merge agent/winsoft: Merge branch 'main' into winsoft` (winsoft)
+- 1851e837b 12-10 10:39 `Merge agent/andyfix: Merge branch 'main' into bossnotes57` (andyfix)
+- 8721fdd9f 12-10 10:35 `Merge branch 'main' into g7synth` (-)
+- eba4e760e 12-10 10:35 `Merge branch 'main' into decomp58` (-)
 <!-- statusgen:end -->
