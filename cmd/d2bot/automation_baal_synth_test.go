@@ -18,8 +18,13 @@ import (
 	"d2lod-bot/internal/saves"
 )
 
+// baalKillWord is what FUN_0058dd30 sets on quest word 0x28 at the kill: bits 13 and 0 (V run decomp76).
+const baalKillWord = 0x2001
+
 // synthD2S builds a minimal valid v96 save (same layout as internal/saves build()). class: 1 Sorceress, 3 Paladin.
-// done lists the difficulties whose Eve of Destruction word (quest table word 40) is set to Done (0x8001).
+// done lists the difficulties whose Eve of Destruction word (quest table word 40) is set the way game.exe writes it at
+// the Baal kill (decomp76, V run): 0x2001 (bits 13 and 0), the progression byte (header 0x25) = 5 x (highest done + 1),
+// and the played difficulty's byte 0xa8+d carries bit 7. Expansion character, so factor 5.
 func synthD2S(name string, class byte, hardcore bool, done ...int) []byte {
 	h := make([]byte, 0x2FD)
 	binary.LittleEndian.PutUint32(h[0:], d2s.Signature)
@@ -32,11 +37,20 @@ func synthD2S(name string, class byte, hardcore bool, done ...int) []byte {
 	h[0x28] = class
 	h[0x2B] = 1
 	h[0xA8] = 0x80
+	if len(done) > 0 {
+		top := done[0]
+		for _, d := range done {
+			top = max(top, d)
+		}
+		h[0x25] = byte(5 * (top + 1))
+		h[0xA8] = 0
+		h[0xA8+top] = 0x80
+	}
 	copy(h[0x14F:], "Woo!")
 	copy(h[0x279:], "WS")
 	copy(h[0x2CA:], "w4")
 	for _, d := range done {
-		binary.LittleEndian.PutUint16(h[0x14F+10+d*96+40*2:], 0x8001)
+		binary.LittleEndian.PutUint16(h[0x14F+10+d*96+40*2:], baalKillWord)
 	}
 	b := append(h, 'g', 'f', 0xFF, 0x01)
 	b = append(b, 'i', 'f')
@@ -164,5 +178,38 @@ func TestSyntheticBaalUnlock(t *testing.T) {
 	}
 	if k := gateAt(t, dir, "SynPalNM", nil).Knobs(); k["resource.gearDecisions"] != 1 || k["leveler.gearScore"] != 1 {
 		t.Errorf("SynPalNM knobs %v", k)
+	}
+}
+
+// TestSyntheticBaalBytesMatchGame fails if the fixture drifts from what game.exe writes (decomp76 Q2..Q4, V run):
+// word 0x28 = 0x2001, progression byte 5 x (d + 1) for an expansion character, never the old 0x8001 / 0.
+func TestSyntheticBaalBytesMatchGame(t *testing.T) {
+	for _, class := range []byte{1, 3} { // Sorceress, Paladin
+		for d := 0; d < 3; d++ {
+			b := synthD2S("Faith", class, false, d)
+			if b[0x28] != class {
+				t.Fatalf("class byte %d", b[0x28])
+			}
+			if w := binary.LittleEndian.Uint16(b[0x14F+10+d*96+80:]); w != 0x2001 {
+				t.Errorf("class %d d=%d: Eve word %#x, game writes 0x2001", class, d, w)
+			}
+			if got, want := b[0x25]&0x1f, byte(5*(d+1)); got != want {
+				t.Errorf("class %d d=%d: progression %d, game writes %d", class, d, got, want)
+			}
+			p, err := saves.Decode(b)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !p.Difficulty[d].Quest("eve_of_destruction").Done || p.Difficulty[d].Quest("eve_of_destruction").Word != 0x2001 {
+				t.Errorf("d=%d: not Done via 0x2001: %+v", d, p.Difficulty[d].Quest("eve_of_destruction"))
+			}
+			if d < 2 && !p.Difficulty[d+1].Unlocked {
+				t.Errorf("d=%d: next difficulty not unlocked from the progression byte", d)
+			}
+		}
+	}
+	// Control (no kill): progression 0, word 0.
+	if b := synthD2S("Ctrl", 1, false); b[0x25] != 0 {
+		t.Errorf("control progression %d", b[0x25])
 	}
 }
