@@ -169,3 +169,16 @@ mkdir "$tmp/bindnone"; printf 'x sample 1 of 1\n' > "$tmp/bindnone/samples.log"
 # the thresholds are one table at the top of the script
 grep -q 'TRIP_H1_CLVL=\${TRIP' "$here/macsoak.sh" || fail "threshold table missing"
 echo "macsoak_test: ok"
+
+# criterion 5 (card g2rejudge): the by-design tray helper after stop is ignored, a leftover d2d or bot is not
+v5() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 5-clean-stop=\([A-Z]*\) .*/\1/p'; }
+mk5() { mk "$1"; printf '2026-12-09 12:00:00 stopping\n%b2026-12-09 12:00:03 stop exit 0\n%s\n' "$2" "$3" >> "$tmp/$1/samples.log"; }
+mk5 c5old  'didle: stopped\n' '1151401 /b/bundle/didle-0.1.6/didle'
+[ "$(v5 c5old)" = PASS ] || fail "c5old: old-style tray-only leftover must PASS"
+mk5 c5tray 'didle: stopped\n' '1151401 /b/bundle/didle --data /d tray run'
+[ "$(v5 c5tray)" = PASS ] || fail "c5tray: tray run line must PASS"
+mk5 c5d2d  'didle: stopped\n' '1151402 /b/bundle/d2d'
+[ "$(v5 c5d2d)" = FAIL ] || fail "c5d2d: leftover d2d must FAIL"
+mk5 c5bot  '' '1151401 /b/bundle/didle-0.1.6/didle'
+[ "$(v5 c5bot)" = FAIL ] || fail "c5bot: leftover didle without 'didle: stopped' must FAIL"
+echo "macsoak criterion 5 tests ok"
