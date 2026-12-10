@@ -191,6 +191,7 @@
 | decomp61 | in-progress | - | `docs/research/decomp61-fire-hit-tohit-2026-12-10.md`<br>`tools/emu/d61_*`<br>`docs/research/data/decomp61-*` | - |
 | decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
+| decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
 | shipdigest | proposed | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md` | - |
 | cfgorder | proposed | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
@@ -275,14 +276,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5b200690d 12-10 13:08 `Merge agent/decomp62: Merge branch 'main' into decomp62` (decomp62)
 - f307326e5 12-10 13:07 `Merge agent/decomp61: Merge branch 'main' into decomp61` (decomp61)
 - 6483444c3 12-10 13:07 `Merge agent/towerguard: Merge branch 'main' into towerguard` (towerguard)
 - ca2be4946 12-10 13:07 `Merge agent/winfix: Merge branch 'main' into winpsfix` (winfix)
+- 4fada7ed7 12-10 12:59 `Merge branch 'main' into decomp62` (-)
 - d4b6ed126 12-10 12:59 `Merge branch 'main' into decomp61` (-)
 - c049a026a 12-10 12:59 `Merge branch 'main' into towerguard` (-)
 - a71e636a5 12-10 12:59 `Merge branch 'main' into winpsfix` (-)
 - f16bb2898 12-10 12:40 `Merge agent/summfix: Merge branch 'main' into summfix` (summfix)
 - 53b558b42 12-10 12:39 `Merge branch 'main' into summfix` (-)
-- 66321184e 12-10 12:38 `Merge agent/cfgscope: Merge branch 'main' into cfgscope` (cfgscope)
-- 3628d20d2 12-10 12:36 `Merge branch 'main' into cfgscope` (-)
 <!-- statusgen:end -->
