@@ -1592,6 +1592,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [questions-evidence-2026-12-05.md](probes/questions-evidence-2026-12-05.md): Question answer rates from the records at hand, 2026-12-05 (status: read-only evidence for the owner decision to drop the live questions (card qevidence, TASK-2342; review...)
 - [questy-chunk-start-2026-11-27.md](probes/questy-chunk-start-2026-11-27.md): Why Questy's quest chunks never start (2026-11-27) (status: probe result, read-only on the Questy sandbox (2026-11-28 00:22 UTC). Answers the open question of...)
 - [questy-fresh-2026-11-28.md](probes/questy-fresh-2026-11-28.md): Questy fresh hero, 2026-11-28
+- [rc-vs-main-engine-diff-2026-12-10.md](probes/rc-vs-main-engine-diff-2026-12-10.md): Engine under test (main) versus the 0.1.6 rc, 2026-12-10
 - [reachtest-triage-2026-12-08.md](probes/reachtest-triage-2026-12-08.md): Reach flags triage (card reachtriage, 2026-12-08) (status: current. Follow-up to card `reachtest` (`internal/reach`, `internal/reach/known_flags.txt`). Offline;...)
 - [readiness-floors-2026-11-24.md](probes/readiness-floors-2026-11-24.md): Readiness floors from game data, not from the SME ballpark (2026-11-24)
 - [regress1-2026-12-05.md](probes/regress1-2026-12-05.md): regress1: combined no-regression check of the second wave of 2026-12-05 (card TASK-2450) (status: current (card regress1). Tags: V = read from the runner report or a log named here, S = derived from V...)
