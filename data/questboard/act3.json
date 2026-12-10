@@ -129,7 +129,7 @@
     30
    ],
    "risk": "routine",
-   "autoStart": "allowed",
+   "autoStart": "never",
    "tags": {
     "requires": "S docs/goals/execution.md s3",
     "steps": "V internal/task/act3.go bladeNodes; the flow is U there",
