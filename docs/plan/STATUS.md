@@ -242,7 +242,6 @@
 | macswitch | proposed | - | `internal/watch/web/characters.json`<br>`internal/charsel`<br>`cmd/d2bot/charwire.go`<br>`cmd/d2bot/charwire_test.go`<br>`cmd/d2bot/charswitch_state_test.go`<br>`cmd/d2bot/supervise.go`<br>`docs/probes/mac-character-switch-2026-12-09.md` | - |
 | statdesc2 | proposed | - | `internal/data` | - |
 | rel016notes | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
-| weeklyreview2 | proposed | - | `docs/reviews/weekly/` | - |
 | rc016 | proposed | - | `release/release.json`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md`<br>`docs/self-update-didle.md`<br>`tools/didle-release-meta_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
