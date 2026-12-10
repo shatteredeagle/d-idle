@@ -26,7 +26,8 @@ import (
 
 // Fighter kills things and keeps the character alive. It is used by one goroutine at a time.
 type Fighter struct {
-	Build Build
+	hardcore atomic.Bool // SetHardcore
+	Build    Build
 	// GearBuild is the leveler build name (gear.Builds); with an Amazon its main_attack picks the first skill.
 	GearBuild string
 	// D2D is set by the d2d backend's constructors: the cast lengths of castgap.go then follow d2d, not game.exe.
@@ -305,8 +306,8 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		RejuvReady: ready(PotionRejuv, t.RejuvGapMs),
 		Tune:       t,
 	}
-	in.Tune = f.profileFor(p).Safety.apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
-	in.Tune.DrinkManaPct = 0                        // the mana potion is the resource policy's call (below), not Decide's
+	in.Tune = f.safetyRule(f.profileFor(p)).apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
+	in.Tune.DrinkManaPct = 0                               // the mana potion is the resource policy's call (below), not Decide's
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -470,6 +471,25 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 // SetStaged says a boss staging portal is open: while set, Safety offers no town portal (or crowd abandon) of its own, so a
 // boss fight is not ended by the escape portal; the encounter row's retreat and its chicken line decide (review G1, G2).
 func (f *Fighter) SetStaged(on bool) { f.staged.Store(on) }
+
+// SetHardcore tells the fighter the hero's resolved mode (the bot calls it where the mode is resolved); the profile's
+// safety rule is then read through SafetyRule.ForMode. Rows without a modes.hardcore block are unchanged.
+func (f *Fighter) SetHardcore(on bool) { f.hardcore.Store(on) }
+
+// Hardcore reports the mode last given to SetHardcore (false until then).
+func (f *Fighter) Hardcore() bool { return f != nil && f.hardcore.Load() }
+
+// safetyRule is the profile's safety rule for the hero's mode. A broken hardcore block cannot happen after load
+// (validateSafety runs ForMode at load); if it does the plain rule stays.
+func (f *Fighter) safetyRule(p *Profile) *SafetyRule {
+	if !f.hardcore.Load() {
+		return p.Safety
+	}
+	if r, err := p.Safety.ForMode("hardcore"); err == nil {
+		return r
+	}
+	return p.Safety
+}
 
 // SetBoard says a board boss run owns the fight (set by the runner around the boss script, docs/journal.md "Path"): a boss
 // kill logged while it is set carries path=board, otherwise path=leveler (the leveler's plain clear met the boss).

@@ -643,8 +643,8 @@ func ladderEnv(l ladderOptions, t *env.Tuning) {
 // playerTuning is the early-game pace preset of the player and tester profile (TASK-183, docs/soaks/recoverypace.md): the
 // knobs that end the gold loop sooner. It applies only with the ladder on (`d2bot play`, the tester container); gate and
 // soak runs do not set the ladder and keep the code defaults. A key the config file already sets wins, and a saved
-// tuning.json (a viewer edit, a drill arm) replaces the whole override map as before, so an arm can switch the preset off
-// by writing the old values.
+// tuning.json layers its edited keys over the preset (a saved 0 still wins), so an arm can switch a preset knob off by
+// writing the old value. Full order: docs/knobs.md section 1.
 var playerTuning = apppreset.PlayerTuning
 
 // dIdleTuning is laid under the player preset when the d.idle overlay is on (user decision 2026-12-08, ADR 0024): the

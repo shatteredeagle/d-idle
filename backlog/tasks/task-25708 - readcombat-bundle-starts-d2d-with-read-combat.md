@@ -1,10 +1,11 @@
 ---
 id: TASK-25708
 title: 'readcombat: bundle starts d2d with --read-combat'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T01:59:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - bot
   - feature
@@ -17,6 +18,7 @@ branch: agent/readcombat
 lane: next
 verified: U
 result: "bundle d2d args now end with --read-combat (reads only; V fork source: no state writes, allowed in measured runs, one atomic load per event, bounded 1024 ring); go test ./cmd/didlebundle ok; not run live."
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "cmd/didlebundle"
   - "docs/standalone-bundle.md"

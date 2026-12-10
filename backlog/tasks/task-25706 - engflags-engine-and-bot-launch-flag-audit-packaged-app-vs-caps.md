@@ -1,10 +1,11 @@
 ---
 id: TASK-25706
 title: 'engflags: engine and bot launch-flag audit, packaged app vs caps'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T01:46:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - docs
   - research
@@ -17,6 +18,7 @@ no_milestone: "one-off audit asked by the user 2026-12-08"
 branch: agent/engflags
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/research/engine-flags-audit-2026-12-08.md"
 exclusive: []

@@ -1,0 +1,11 @@
+{
+ "andyrecert_g1": {
+  "key": "andyrecert",
+  "decided": "2026-12-10 (coordinator brief, card andyrecert; weekly review 2026-12-09 actions A-2 and A-4)",
+  "registered_before_any_run": true,
+  "claim": "Release gate G1 recertification on the SHIPPING engine (release/fork-pins.json, line didle-line-20261209, commit e882f88bd): 10 fresh unattended-earned runs per class to a killed Andariel with the default shipping config (control rows level.fresh-andariel-b-recert and level.fresh-andariel-sorc-b-recert, same setup, build and knobs as the -b controls, no treatment knob). Pass: 8 or more kills of 10 per class, each Earned with writes after start 0. A VOID run (cut by the window or the wall cap before its budget, no measured event) is not a miss and is replaced by the next spare seed of its class, in order.",
+  "seeds": {"paladin-b-recert": [6100, 6101, 6102, 6103, 6104, 6105, 6106, 6107, 6108, 6109], "sorc-b-recert": [6110, 6111, 6112, 6113, 6114, 6115, 6116, 6117, 6118, 6119]},
+  "spare_seeds": {"paladin-b-recert": [6120, 6121, 6122, 6123], "sorc-b-recert": [6130, 6131, 6132, 6133]},
+  "judge": "runner boss_killed assert of results.json, ledger run_label Earned, writes after start 0; no setup, so not CHEATED; tools/provingground/andyrecert.py report"
+ }
+}

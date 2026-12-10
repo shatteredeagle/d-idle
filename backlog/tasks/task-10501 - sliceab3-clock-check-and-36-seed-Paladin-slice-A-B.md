@@ -1,10 +1,11 @@
 ---
 id: TASK-10501
 title: 'sliceab3: clock check and 36-seed Paladin slice A/B'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T19:42:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - probe
@@ -17,7 +18,8 @@ branch: agent/sliceab3
 lane: next
 verified: U
 result: "docs/probes/slice-ab2-2026-12-07.md: clock check (arena 20 min and Andariel 12 min script timeout are game time, the 16 min wall net is never reached, B misses are not a budget artifact; a portal-return failure after a chicken hits both arms) and 24 more Paladin seeds per arm (9730-9753, pooled 32 of 36 vs 32 of 36, no difference). Run on the M4, label Unverified, not verified on the game host."
-controls: TODO
+controls: "free: status-only close of a card whose work merged earlier; nothing measured here"
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/probes/slice-ab2-2026-12-07.md"
   - "data/seeds/heldout.d/sliceab2.json"
