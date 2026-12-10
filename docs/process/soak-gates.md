@@ -28,5 +28,6 @@ Thresholds are one table at the top of `tools/macsoak.sh` (`TRIP_*`, environment
 
 ## Not done here
 - Tests: `bash tools/macsoak_test.sh` (synthetic samples, one pass and the fail cases per checkpoint, plus a live-loop abort against a fake bundle).
+- The Windows 8 h soak is not a hard gate for the stable release; only the Windows smoke (`tools/winsoak.sh smoke`, release gate G4) is required (owner 2026-12-10).
 - The Windows and ops-repo soak scripts are not changed (not in this repo); copy the `TRIP_*` table and `tripeval` from `tools/macsoak.sh`.
 - Not run: the app-preset row (needs the lab host) and the tripwires against a real bundle (the field names `auto-alloc: clvl`, `"msg":"zone entry"` with `merc` and `def`, and the engine argv are V on the 12-09 soak's bot.log; the argv grep is U on macOS).
