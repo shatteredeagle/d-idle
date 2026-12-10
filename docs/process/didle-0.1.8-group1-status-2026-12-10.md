@@ -1,6 +1,7 @@
 # d.idle 0.1.8 Group 1: status after decomp72, 75, 76, sealcheck and the held integration check (2026-12-10)
 
 > status: current, docs only (card g1status). Updates `docs/process/didle-0.1.8-group1-cards-2026-12-10.md` (GCARDS), which was written before the held branches existed. Nothing built, run or merged. Classic 1.14d only.
+> scope update 2026-12-10 (notes018c): Group 1 is the whole of 0.1.8; Group 2 (hash-changing) is 0.1.9. Player wording per card: ../releases/0.1.8-draft.md.
 
 Tags: **V** = read by me today from the cited file or `git log` of the held worktree under `~/code/d2lod-wt/<name>`; **S** = taken from another doc or card result; **U** = not recorded or not checked. "Red-before" quotes the card's own `result:` line (S); I did not rerun it. Short names: HELD `docs/probes/held-integration-2026-12-10.md`; D70..D76 `docs/research/decomp7N-*-2026-12-10.md`; RQ = `~/.cache/tick/ready-queue.md` (2026-12-10 entries); GCARDS as above.
 
