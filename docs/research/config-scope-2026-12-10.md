@@ -100,7 +100,7 @@ Four of six are identity or ordering problems, one is a copy, one is hard-coded 
 Why not widen `tables_hash`:
 - It still misses code. hcwire, placerwire and stat35 are Go only (V). The claim "the hash covers all behaviour-changing data" would be true and the release would still be unbound.
 - It changes `config_hash`, so every record bound to `bfaf8094fdc6` is orphaned, for a partial fix.
-- It makes the config hash noisy: 151 more files, 44 of them watch-page wording, would bump the "which knobs" identity on a typo.
+- It makes the config hash noisy: 151 more files, 44 of them under `internal/watch` (page wording and assets), would bump the "which knobs" identity on a typo.
 
 What to build instead: `effcfg --app --digest` prints a digest that is NOT a field of `Config`: `code` (non-test Go files of the module packages in `go list -deps` of the shipped programs), `data` (their embedded files, `data/overlay/didle-v1`, `release/features.json`, `release/fork-pins.json`), each with a per-package breakdown so a diff is readable, and `--digest-diff A B` lists the shipped paths that differ between two commits. That automates what the 0.1.7 cut doc did by hand in its section 3. `release/gates.json` gains `shipped_digest`; evidence writers record it next to the config hash; the gate check compares and, on a mismatch, accepts only a generated bind-by-diff file. Report-only for one release, then blocking.
 
@@ -131,8 +131,8 @@ What could go wrong: refactoring three merge sites into one is where a new prese
 
 | order | card | title | owns | ship | when |
 |---|---|---|---|---|---|
-| 1 | shipdigest (created, Proposed) | shipped-closure digest beside the config hash, report-only | `internal/effcfg/`, `cmd/effcfg/`, `release/gates.json`, `tools/didle-gate-check.sh`, `tools/didle-gate-check_test.sh`, `docs/process/effective-config.md` | dark (report-only) | any time; blocking flip in 0.1.8 |
-| 2 | cfgorder (created, Proposed) | one knob precedence table, tested across all layers | `internal/bot/tuner_order_test.go`, `internal/effcfg/`, `docs/knobs.md` section 1, `docs/process/effective-config.md`, `cmd/d2bot/ladder.go` (comment only) | on (tests and text) | any time |
+| 1 | shipdigest (TASK-32632, Proposed) | shipped-closure digest beside the config hash, report-only | `internal/effcfg/`, `cmd/effcfg/`, `release/gates.json`, `tools/didle-gate-check.sh`, `tools/didle-gate-check_test.sh`, `docs/process/effective-config.md` | on, report-only (`ship: dark` needs a bot knob and there is none; the gate check only warns) | any time; blocking flip in 0.1.8 |
+| 2 | cfgorder (TASK-32633, Proposed) | one knob precedence table, tested across all layers | `internal/bot/tuner_order_test.go`, `internal/effcfg/`, `docs/knobs.md` section 1, `docs/process/effective-config.md`, `cmd/d2bot/ladder.go` (comment only) | on (tests and text) | any time |
 | 3 | gateown2 (not created) | display copies asserted against their owner for rows 3, 5, 6; row 5 text corrected | `internal/plandata/gateowners_test.go`, `data/gates/owners.json` | on | after 2 |
 | 4 | knobprune (not created) | delete knobs proven unread, one batch | `internal/env/`, `docs/knobs.md` | on | only inside the 0.1.8 release commit window, else drop |
 
@@ -142,7 +142,7 @@ Acceptance criteria and zero-behaviour-change proof:
 1. `go run ./cmd/effcfg --app --digest` prints `code`, `data` and a per-package list; the digest is not a field of `Config`.
 2. `go run ./cmd/effcfg --app --check` prints the same config hash before and after the branch (today `bfaf8094fdc6`); `internal/effcfg/testdata/lab-default.golden.json` is byte-identical.
 3. Test on a copied tree: one changed byte in `internal/boss/encounters.json`, in `data/questboard/act3.json` and in one non-test Go file each change the digest and name the package; a changed `_test.go`, doc or backlog file does not.
-4. `--digest-diff A B` lists the shipped paths that differ between two commits; on `1767faa24` against main it reproduces the 7 files of the 0.1.7 cut doc.
+4. `--digest-diff A B` lists the shipped paths that differ between two commits; on `1767faa24` against `cf7282d0d` it reproduces the 7 files of the 0.1.7 cut doc.
 5. Warnings are not hashed: `D2BOT_RUN=x go run ./cmd/effcfg --app` prints the clean-shell hash; test added.
 6. `tools/didle-gate-check.sh` prints a WARN line on a digest mismatch and exits as before (report-only); its test covers both.
 Proof of zero behaviour change: no file under the bot's packages other than `internal/effcfg` changes (ownscheck), criterion 2, and the shipped-closure diff of the branch itself lists only `internal/effcfg`.
