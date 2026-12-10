@@ -409,11 +409,13 @@ docs/research/boss1-trace.md  credit-runner  decomp57
 docs/research/config-scope-2026-12-10.md  credit-runner  cfgscope
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
+docs/research/data/d61d_*  credit-runner  decomp61d
 docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
 docs/research/data/decomp59-*  credit-runner  decomp59
 docs/research/data/decomp60-*  credit-runner  decomp60
 docs/research/data/decomp61-*  credit-runner  decomp61
+docs/research/data/decomp61d-*  credit-runner  decomp61d
 docs/research/data/decomp62-guardian-join.txt  credit-runner  decomp62
 docs/research/data/decomp62-mephisto-run.txt  credit-runner  decomp62
 docs/research/data/decomp63-death-run.txt  credit-runner  decomp63
@@ -432,6 +434,7 @@ docs/research/decomp59-duriel-smite-stun-2026-12-10.md  credit-runner  decomp59
 docs/research/decomp60-summoner-skills-2026-12-10.md  credit-runner  decomp60
 docs/research/decomp61-fire-hit-tohit-2026-12-10.md  credit-runner  decomp61
 docs/research/decomp61b-fire-hit-verify-2026-12-10.md  credit-runner  decomp61b
+docs/research/decomp61d-fire-hit-verify2-2026-12-10.md  credit-runner  decomp61d
 docs/research/decomp62-mephisto-portal-2026-12-10.md  credit-runner  decomp62
 docs/research/decomp63-radament-2026-12-10.md  credit-runner  decomp63
 docs/research/decomp64-duriel-gate-2026-12-10.md  credit-runner  decomp64
