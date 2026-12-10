@@ -13,3 +13,14 @@ print("OperateFn table 0x732d18:", {i: hex(e.r32(0x732d18 + 4 * i)) for i in (49
 for oid in (566, 392, 74):
     r = e.call(0x640e90, oid)
     print(oid, "row+0x128 =", e.read(r + 0x128, 1).hex(), " row+0xc4..: ", e.read(r + 0xc0, 12).hex())
+for i in (31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46):
+    pass
+r = e.call(0x640e90, 131)
+print("131 InitFn", e.read(r + 0x1b1, 1)[0], "OperateFn", e.read(r + 0x1b3, 1)[0], "+0x1b2", e.read(r + 0x1b2, 1)[0])
+print("InitFn 59 ->", hex(e.r32(0x731bc0 + 4 * 59)))
+print("== FUN_005a49b0 switch (super unique index - 6) -> case target; the 0x17 bind arm is 0x5a4c77")
+by = {}
+for idx in range(6, 6 + 0x39):
+    t = e.read(0x5a4ea4 + idx - 6, 1)[0]
+    by.setdefault(hex(e.r32(0x5a4e7c + 4 * t)), []).append(idx)
+for k, v in sorted(by.items()): print(k, v)
