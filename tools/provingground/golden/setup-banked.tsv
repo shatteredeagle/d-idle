@@ -438,6 +438,8 @@ vault.full-notice	Paladin	20	95	19	-	-	0	ceb54c20b16d
 vault.full-notice	Sorceress	20	95	19	-	-	0	364ea8abb180
 vault.gemtab-cap	Paladin	20	95	19	-	-	0	3e3900344eb1
 vault.gemtab-cap	Sorceress	20	95	19	-	-	0	d8ba03023be6
+vault.placer-player-chain	Paladin	20	95	19	-	-	0	b548ea298824
+vault.placer-player-chain	Sorceress	20	95	19	-	-	0	e36b03279825
 vault.reveal-all	Paladin	20	95	19	-	-	0	d488884b5941
 vault.reveal-all	Sorceress	20	95	19	-	-	0	6cf9e4f4f07c
 vault.reveal-gold	Paladin	20	95	19	-	-	0	8be881162189

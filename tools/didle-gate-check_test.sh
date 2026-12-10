@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Offline test of tools/didle-gate-check.sh with fake evidence trees, and that the workflow calls the gates.
+set -u
+root=$(cd "$(dirname "$0")/.." && pwd); s=$root/tools/didle-gate-check.sh
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+fail=0
+cd "$tmp"; mkdir -p docs/probes docs/releases release
+mkrel() { printf '{"version":"0.1.7","seq":8,"channel":"%s"}\n' "$1" > release/release.json; }
+cat > release/gates.json <<'J'
+{"schema":1,"soaked_version":"0.1.6","gates":[
+ {"id":"G1","title":"a","files":["docs/probes/a-*.md"],"marker":"^GATE G1: MET"},
+ {"id":"G2","title":"b","files":["docs/probes/b-{soaked}-*.md"],"marker":"^GATE G2: MET"},
+ {"id":"G8","title":"notes","files":["docs/releases/{version}.md"],"marker":null}]}
+J
+run() { bash "$s" didle-v0.1.7 >out 2>err; echo $? > rc; }
+want() { [ "$(cat rc)" = "$1" ] || { echo "FAIL: exit $(cat rc), want $1 ($2)"; cat out err; fail=1; }; }
+line() { grep -Eq "$1" out || { echo "FAIL: output lacks /$1/"; cat out; fail=1; }; }
+
+mkrel stable; run; want 1 "all missing, stable"; line '^G1 +MISSING'; line '^G8 +MISSING'
+mkrel rc; run; want 0 "all missing, rc only warns"; grep -q warning err || { echo "FAIL: no warning"; fail=1; }
+echo "GATE G1: MET" > docs/probes/a-1.md; : > docs/releases/0.1.7.md; : > docs/probes/b-0.1.6-x.md
+mkrel stable; run; want 0 "partial passes"; line '^G1 +MET'; line '^G2 +PARTIAL'; line '^G8 +MET'
+echo "GATE G2: MET" > docs/probes/b-0.1.6-x.md; run; want 0 "all met"; line '^G2 +MET'; line 'missing=0 partial=0'
+echo "no marker" > docs/probes/a-2.md; run; line '^G1 +PARTIAL'
+rm docs/releases/0.1.7.md; run; want 1 "notes missing, stable"
+bash "$s" didle-v0.1.8 >out 2>err; [ $? = 2 ] || { echo "FAIL: tag/version mismatch not refused"; fail=1; }
+bash "$s" nonsense >out 2>err; [ $? = 2 ] || { echo "FAIL: bad tag accepted"; fail=1; }
+
+# the real data parses and the workflow runs both checks
+cd "$root"
+jq -e '.config_hash and (.gates | length == 8)' release/gates.json >/dev/null || { echo "FAIL: release/gates.json shape"; fail=1; }
+grep -q 'effcfg --app --check' .github/workflows/didle-release.yml || { echo "FAIL: workflow lacks effcfg check"; fail=1; }
+grep -q 'didle-gate-check.sh' .github/workflows/didle-release.yml || { echo "FAIL: workflow lacks gate check"; fail=1; }
+[ $fail = 0 ] && echo "didle-gate-check_test: ok"; exit $fail

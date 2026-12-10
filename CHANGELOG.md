@@ -7,6 +7,13 @@ Marks: **live** = a live result is named in the merge subject or in `docs/` (see
 section 1); **offline** = unit tests, simulation or fake memory only; **research** = documents only. When a line says nothing
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
+## didle 0.1.7 (draft, stable, not yet tagged)
+Full notes: [docs/releases/0.1.7-draft.md](docs/releases/0.1.7-draft.md). Channel stable, seq 8. The 0.1.6 release candidate contents unchanged; only version, seq, channel and notes differ (docs/process/didle-promote-rc-to-stable.md).
+- Stable build of 0.1.6: all 0.1.6 entries below apply. Stable installs see it as a normal release; check with Settings, Updates, Check now (automatic checks stay off by default).
+- 0.1.4 on Linux and Windows still needs one manual reinstall; 0.1.5 reaches it only by running `didle --update` yourself (0.1.5 has no automatic update check; that arrives in 0.1.6 and 0.1.7); 0.1.6 rc installs see it too.
+- Notes explain the unlock framework (earned automation, account unlock at 3 heroes, hardcore counts double) and the 60 minute play-time cap.
+- Known limits: Windows has had a smoke only; the Andariel class table is TBD until docs/probes/andariel-table-*.md exists.
+
 ## didle 0.1.6 (release candidate, prepared 2026-12-08, not yet tagged)
 Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel rc (pre-release), seq 7.
 - 0.1.4 on Linux and Windows cannot update itself to 0.1.6: one manual reinstall (the shared MANIFEST.json lists macOS too); 0.1.5 can use `didle --update`.
@@ -38,6 +45,26 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into storagesurvey <!--sg:agent/storagesurvey-->
+- Merge branch 'main' into reviewstatus <!--sg:agent/reviewstatus-->
+- Merge branch 'main' into gateplan <!--sg:agent/gateplan-->
+- Merge branch 'main' into notes017 <!--sg:agent/notes017-->
+- Merge branch 'main' into gatelines <!--sg:agent/gatelines-->
+- Merge branch 'main' into cut017 <!--sg:agent/cut017-->
+- Merge branch 'main' into decisions1210 <!--sg:agent/decisions1210-->
+- Merge branch 'main' into TASK-1519 <!--sg:agent/pr921-->
+- hcscope: hardcore variables scope doc <!--sg:agent/hcscope-->
+- Merge branch 'main' into sandboxroll <!--sg:agent/sandboxroll-->
+- Merge branch 'main' into cloudrecheck <!--sg:agent/cloudrecheck-->
+- Merge branch 'main' into neocheck <!--sg:agent/neocheck-->
+- Merge branch 'main' into soakh4 <!--sg:agent/soakh4-->
+- Merge branch 'main' into gatelaunch <!--sg:agent/gatelaunch-->
+- Merge branch 'main' into decomp56 <!--sg:agent/decomp56-->
+- Merge branch 'main' into placerlive <!--sg:agent/placerlive-->
+- Merge branch 'main' into soakwrite <!--sg:agent/soakwrite-->
+- Merge branch 'main' into failq <!--sg:agent/failq-->
+- Merge branch 'main' into soakgates <!--sg:agent/soakgates-->
+- Merge origin/main into placerscope <!--sg:agent/placerscope-->
 - cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded) <!--sg:agent/cardretire-->
 - Merge branch 'main' into cardclose <!--sg:agent/cardclose-->
 - Merge branch 'main' into placerwire <!--sg:agent/placerwire-->
