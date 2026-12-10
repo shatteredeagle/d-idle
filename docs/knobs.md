@@ -7,7 +7,19 @@ Written 2026-10-29 from master `6b920b0`. Regenerate the tables between the `kno
 ## 1. How knobs are set (V)
 
 - Every knob has a dotted key `group.name` (groups: `nav combat town loot bot boss merc resource ladder senses watch`) and a range. All writes are clamped to `[min, max]` and rounded for int fields (`bot.SetKnob`).
-- Order of precedence at start: defaults (optimal) -> handicap profile -> `"tuning"` overrides in config.json. At run time: `PUT /api/v1/instances/{id}/knobs` with `{profile?, overrides?: {key: number|null}}` (null resets to the profile value; the edit is all-or-nothing). `GET` returns every knob with its current value. Doc: docs/api.md.
+- Order of precedence (V: `go test ./internal/bot -run TunerOrder`; later wins, tested through the real `NewTuner` path; the list below is checked against the test):
+
+<!-- knob-order:begin -->
+1. code default
+2. handicap profile
+3. mode overlay
+4. app preset and config file (Config.Tuning; player preset, then d.idle preset, then the config file's own keys)
+5. saved tuning.json (instance file or the per-character file swapped in; only keys the player edited)
+6. post hooks (the ladder flag)
+7. earned automations, only for a key the player has not set
+<!-- knob-order:end -->
+
+  A saved edit reset (`null`) falls back to the config or preset value, not the code default. A key the config file names also beats an automation. Dashboard edit beats an earned automation (owner decision 2026-12-10); reset gives the key back to the automation. At run time: `PUT /api/v1/instances/{id}/knobs` with `{profile?, overrides?: {key: number|null}}` (the edit is all-or-nothing). `GET` returns every knob with its current value and source. Doc: docs/api.md.
 - config.json (`D2BOT_CONFIG`, default `<data>/config.json`, the `"bot"` object or the whole file; unknown keys are errors): `profile`, `custom` {Name, Desc, Level, Per}, `tuning` {"bot.clearRadius": 20}. Doc: docs/bot.md "Tuning and handicap profiles".
 - The "worst" column is the end of the range a profile moves toward (the end the bot is least efficient at). Knobs where the default already sits on that end do not change under any profile (list in section 7).
 - Verified live: the key -> field -> clamp plumbing is tested offline (`go test ./internal/env ./internal/bot -run EveryKnob`). The EFFECT of an individual knob on a live game is mostly NOT verified: only the behaviours the domain docs mark VERIFIED LIVE are (combat death/rest/potions: docs/combat.md; town/nav walking: docs/town.md, docs/nav.md; leveler points: docs/leveler.md; resting before packs: docs/resource.md). No knob has a recorded live A/B test of its range. Ranges are offline-simulation windows (Sorceress, Normal Act 1), tagged U for anything else.

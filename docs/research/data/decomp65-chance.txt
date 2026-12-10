@@ -1,0 +1,6 @@
+class 180 diff 0 units 300 poison_written 0 values(min,max,len)->count {}
+class 180 diff 1 units 300 poison_written 16 values(min,max,len)->count {(40, 40, 100): 16}
+class 180 diff 2 units 300 poison_written 16 values(min,max,len)->count {(110, 110, 100): 16}
+class 182 diff 0 units 300 poison_written 0 values(min,max,len)->count {}
+class 182 diff 1 units 300 poison_written 16 values(min,max,len)->count {(40, 40, 100): 16}
+class 182 diff 2 units 300 poison_written 16 values(min,max,len)->count {(110, 110, 100): 16}

@@ -1,0 +1,13 @@
+diff 0 spawn: level=22 hp=3995 def=112 phys=0 magic=0 fire=20 ltng=20 cold=50 pois=20 tohit=444 mindmg=19 maxdmg=25 exp=6007
+diff 1 spawn: level=55 hp=55799 def=907 phys=0 magic=0 fire=50 ltng=50 cold=75 pois=50 tohit=1188 mindmg=63 maxdmg=85 exp=147990
+diff 2 spawn: level=88 hp=84524 def=2044 phys=50 magic=33 fire=75 ltng=75 cold=95 pois=75 tohit=3874 mindmg=140 maxdmg=190 exp=914751
+diff 0 A1: game tohit/min/max 444/19/25 stun 0; d2d 444/19/25
+diff 0 A2: game tohit/min/max 556/19/22 stun 15; d2d 556/19/22
+diff 0 S1: game tohit/min/max 442/0/0 stun 0; d2d 442/0/0
+diff 1 A1: game tohit/min/max 1188/63/85 stun 0; d2d 1188/63/85
+diff 1 A2: game tohit/min/max 1620/51/74 stun 20; d2d 1620/51/74
+diff 1 S1: game tohit/min/max 1458/18/22 stun 0; d2d 1458/18/22
+diff 2 A1: game tohit/min/max 3874/140/190 stun 0; d2d 3874/140/190
+diff 2 A2: game tohit/min/max 5283/115/165 stun 30; d2d 5283/115/165
+diff 2 S1: game tohit/min/max 4754/40/50 stun 0; d2d 4754/40/50
+66 of 66 fields equal
