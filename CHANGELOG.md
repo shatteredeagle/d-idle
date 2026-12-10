@@ -7,6 +7,11 @@ Marks: **live** = a live result is named in the merge subject or in `docs/` (see
 section 1); **offline** = unit tests, simulation or fake memory only; **research** = documents only. When a line says nothing
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
+## didle 0.1.7 (stable, prepared 2026-12-10, not yet tagged)
+Full notes: [docs/releases/0.1.7.md](docs/releases/0.1.7.md). Channel stable, seq 8. Same program, engine and data as the 0.1.6 release candidate (bot commit 1767faa24, config hash bfaf8094fdc6); only version, seq, channel and notes changed, plus the release gate tooling.
+- Gates: G2, G4, G7 have evidence files with the marker; G1 (Andariel table), G3 (Mac soak) and G5 (real update drill) are PENDING, see the notes.
+- Baal kill detection is verified on game-faithful synthetic saves only; the bot's restart into Nightmare after Baal does not work yet.
+
 ## didle 0.1.6 (release candidate, prepared 2026-12-08, not yet tagged)
 Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel rc (pre-release), seq 7.
 - 0.1.4 on Linux and Windows cannot update itself to 0.1.6: one manual reinstall (the shared MANIFEST.json lists macOS too); 0.1.5 can use `didle --update`.
