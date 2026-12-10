@@ -1191,6 +1191,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sandbox-devp30.md](process/sandbox-devp30.md): Sandbox image devp30 (loaded, not switched) (status: current (2026-11-25, round didle/rebase-20261125 of docs/process/fork-rebase.md). The image is loaded on...)
 - [sandbox-devp9.md](process/sandbox-devp9.md): Sandbox d2d build devp9 (2026-11-15) (status: archived 2026-12-03 (governance docs pass, card govdocs): a per-image fork build note; the current image...)
 - [sandbox-input-items.md](process/sandbox-input-items.md): Item, gold and identify verbs promoted to input (Q13, ADR 0021; 2026-11-20) (status: candidate. Fork branch `didle/input-items-20261120` (private remote only, never upstream without the...)
+- [sandbox-roll-2026-12-10.md](process/sandbox-roll-2026-12-10.md): Sandbox roll to the line didle-line-20261209 (plan, 2026-12-10) (status: PLAN, nothing rolled (card sandboxroll, 2026-12-10). Docs only: no container, image, compose file or...)
 - [second-worker.md](process/second-worker.md): The second worker host for survival waves and Proving Ground (status: partly superseded 2026-11-24 (ADR 0027 amended: per-package Go tests and builds at nice 19 are allowed on...)
 - [spdx.md](process/spdx.md): SPDX header policy (ADR 0010)
 - [spec-apply-a-20261104.md](process/spec-apply-a-20261104.md): Spec apply A, 2026-11-04 (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
