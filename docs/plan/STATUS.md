@@ -144,6 +144,7 @@
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | parkstuck | in-progress | - | `cmd/d2bot/glancewire_reset.go`<br>`cmd/d2bot/resetwire_test.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md` | - |
+| andypoison | in-progress | - | `docs/sme/class-necromancer.md` | - |
 | resistown | proposed | - | `internal/questboard`<br>`data/questboard`<br>`data/gates`<br>`docs/questboard.md` | - |
 | stat35 | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go`<br>`internal/data/statdesc_real_test.go` | - |
 | act2off | proposed | - | `docs/probes/act2-offline-results-2026-12-10.md`<br>`internal/questboard/act2order_test.go` | - |
@@ -223,6 +224,7 @@
 | classaudit-assassin | proposed | - | `docs/research/class-audit-assassin-2026-12-10.md` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
+| buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
@@ -297,14 +299,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d9ef8aff1 12-10 15:45 `Merge agent/andypoison: Merge branch 'main' into andypoison` (andypoison)
+- 92041f46a 12-10 15:43 `Merge branch 'main' into andypoison` (-)
+- 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
+- 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
+- e539e3ad2 12-10 15:37 `Merge agent/audit-necro: Merge branch 'main' into necroaudit2` (audit-necro)
+- ee80fd587 12-10 15:36 `Merge branch 'main' into necroaudit2` (-)
+- 05ea23d3a 12-10 15:34 `Merge agent/riskreg: riskreg: earned-run risk register Acts 1 to 5` (riskreg)
 - 73f1585c4 12-10 14:50 `Merge agent/decomp69: Merge branch 'main' into decomp69` (decomp69)
 - 65d3eb3ce 12-10 14:50 `Merge agent/decomp71: Merge branch 'main' into TASK-40710` (decomp71)
 - 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
-- c35f8ec71 12-10 14:50 `Merge agent/decomp61c: Merge branch 'main' into decomp61c` (decomp61c)
-- a617bb621 12-10 14:48 `Merge branch 'main' into decomp69` (-)
-- 5c0caee2b 12-10 14:48 `Merge branch 'main' into TASK-40710` (-)
-- 85f92d09c 12-10 14:48 `Merge branch 'main' into decomp68` (-)
-- b7d69c459 12-10 14:48 `Merge branch 'main' into decomp61c` (-)
-- 4248362c7 12-10 14:34 `Merge agent/hopwords: Merge branch 'main' into hopwords` (hopwords)
-- e8c5a0427 12-10 14:34 `Merge agent/decomp67: Merge branch 'main' into decomp67` (decomp67)
 <!-- statusgen:end -->
