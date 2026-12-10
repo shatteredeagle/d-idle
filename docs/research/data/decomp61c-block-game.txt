@@ -1,0 +1,60 @@
+0	sandraider1	13	0	dex 0	0:0:213:20:0:0 1:6:213:20:0:0	block_branch 2	loss 
+0	sandraider1	13	0	dex 0	0:0:213:20:0:0 1:6:213:20:0:0	block_branch 1	loss 
+0	sandraider2	17	0	dex 0	0:0:290:30:0:0 1:6:290:30:0:0	block_branch 2	loss 
+0	sandraider2	17	0	dex 0	0:0:290:30:0:0 1:6:290:30:0:0	block_branch 2	loss 
+0	sandraider3	18	0	dex 0	0:0:311:40:0:0 1:6:311:40:0:0	block_branch 2	loss 
+0	sandraider3	18	0	dex 0	0:0:311:40:0:0 1:6:311:40:0:0	block_branch 2	loss 
+0	sandraider4	24	0	dex 0	0:0:427:50:0:0 1:6:427:50:0:0	block_branch 2	loss 
+0	sandraider4	24	0	dex 0	0:0:427:50:0:0 1:6:427:50:0:0	block_branch 2	loss 
+0	sandraider5	26	0	dex 0	0:0:466:60:0:0 1:6:466:60:0:0	block_branch 2	loss 
+0	sandraider5	26	0	dex 0	0:0:466:60:0:0 1:6:466:60:0:0	block_branch 2	loss 
+0	sandraider6	33	0	dex 0	0:0:513:70:0:0 1:6:513:70:0:0 2:14:513:70:0:0 3:25:513:70:0:0	block_branch 4	loss 
+0	sandraider6	33	0	dex 0	0:0:513:70:0:0 1:6:513:70:0:0 2:14:513:70:0:0 3:25:513:70:0:0	block_branch 3	loss 
+0	sandraider7	36	0	dex 0	0:0:562:80:0:0 1:6:562:80:0:0 2:14:562:80:0:0 3:25:562:80:0:0	block_branch 4	loss 
+0	sandraider7	36	0	dex 0	0:0:562:80:0:0 1:6:562:80:0:0 2:14:562:80:0:0 3:25:562:80:0:0	block_branch 4	loss 
+0	sandraider8	39	0	dex 0	0:0:612:90:0:0 1:6:612:90:0:0 2:14:612:90:0:0 3:25:612:90:0:0	block_branch 3	loss 
+0	sandraider8	39	0	dex 0	0:0:612:90:0:0 1:6:612:90:0:0 2:14:612:90:0:0 3:25:612:90:0:0	block_branch 4	loss 
+0	sandraider9	40	0	dex 0	0:0:628:100:0:0 1:6:628:100:0:0 2:14:628:100:0:0 3:25:628:100:0:0	block_branch 4	loss 
+0	sandraider9	40	0	dex 0	0:0:628:100:0:0 1:6:628:100:0:0 2:14:628:100:0:0 3:25:628:100:0:0	block_branch 4	loss 
+0	sandraider10	41	0	dex 0	0:0:645:110:0:0 1:6:645:110:0:0 2:14:645:110:0:0 3:25:645:110:0:0	block_branch 3	loss 
+0	sandraider10	41	0	dex 0	0:0:645:110:0:0 1:6:645:110:0:0 2:14:645:110:0:0 3:25:645:110:0:0	block_branch 3	loss 
+1	sandraider1	36	0	dex 0	0:0:1291:50:0:0 1:6:1291:50:0:0	block_branch 2	loss 
+1	sandraider1	36	0	dex 0	0:0:1291:50:0:0 1:6:1291:50:0:0	block_branch 1	loss 
+1	sandraider2	36	0	dex 0	0:0:1291:60:0:0 1:6:1291:60:0:0	block_branch 2	loss 
+1	sandraider2	36	0	dex 0	0:0:1291:60:0:0 1:6:1291:60:0:0	block_branch 2	loss 
+1	sandraider3	36	0	dex 0	0:0:1291:70:0:0 1:6:1291:70:0:0	block_branch 0	loss 
+1	sandraider3	36	0	dex 0	0:0:1291:70:0:0 1:6:1291:70:0:0	block_branch 2	loss 
+1	sandraider4	36	0	dex 0	0:0:1291:80:0:0 1:6:1291:80:0:0	block_branch 2	loss 
+1	sandraider4	36	0	dex 0	0:0:1291:80:0:0 1:6:1291:80:0:0	block_branch 2	loss 
+1	sandraider5	36	0	dex 0	0:0:1291:90:0:0 1:6:1291:90:0:0	block_branch 2	loss 
+1	sandraider5	36	0	dex 0	0:0:1291:90:0:0 1:6:1291:90:0:0	block_branch 2	loss 
+1	sandraider6	36	0	dex 0	0:0:1107:100:0:0 1:6:1107:100:0:0 2:14:1107:100:0:0 3:25:1107:100:0:0	block_branch 3	loss 
+1	sandraider6	36	0	dex 0	0:0:1107:100:0:0 1:6:1107:100:0:0 2:14:1107:100:0:0 3:25:1107:100:0:0	block_branch 1	loss 
+1	sandraider7	36	0	dex 0	0:0:1107:110:0:0 1:6:1107:110:0:0 2:14:1107:110:0:0 3:25:1107:110:0:0	block_branch 3	loss 
+1	sandraider7	36	0	dex 0	0:0:1107:110:0:0 1:6:1107:110:0:0 2:14:1107:110:0:0 3:25:1107:110:0:0	block_branch 4	loss 
+1	sandraider8	36	0	dex 0	0:0:1107:120:0:0 1:6:1107:120:0:0 2:14:1107:120:0:0 3:25:1107:120:0:0	block_branch 2	loss 
+1	sandraider8	36	0	dex 0	0:0:1107:120:0:0 1:6:1107:120:0:0 2:14:1107:120:0:0 3:25:1107:120:0:0	block_branch 4	loss 
+1	sandraider9	36	0	dex 0	0:0:1107:130:0:0 1:6:1107:130:0:0 2:14:1107:130:0:0 3:25:1107:130:0:0	block_branch 4	loss 
+1	sandraider9	36	0	dex 0	0:0:1107:130:0:0 1:6:1107:130:0:0 2:14:1107:130:0:0 3:25:1107:130:0:0	block_branch 2	loss 
+1	sandraider10	36	0	dex 0	0:0:1107:140:0:0 1:6:1107:140:0:0 2:14:1107:140:0:0 3:25:1107:140:0:0	block_branch 3	loss 
+1	sandraider10	36	0	dex 0	0:0:1107:140:0:0 1:6:1107:140:0:0 2:14:1107:140:0:0 3:25:1107:140:0:0	block_branch 3	loss 
+2	sandraider1	67	0	dex 0	0:0:4767:90:0:0 1:6:4767:90:0:0	block_branch 2	loss 
+2	sandraider1	67	0	dex 0	0:0:4767:90:0:0 1:6:4767:90:0:0	block_branch 1	loss 
+2	sandraider2	67	0	dex 0	0:0:4767:100:0:0 1:6:4767:100:0:0	block_branch 2	loss 
+2	sandraider2	67	0	dex 0	0:0:4767:100:0:0 1:6:4767:100:0:0	block_branch 2	loss 
+2	sandraider3	67	0	dex 0	0:0:4767:110:0:0 1:6:4767:110:0:0	block_branch 1	loss 
+2	sandraider3	67	0	dex 0	0:0:4767:110:0:0 1:6:4767:110:0:0	block_branch 2	loss 
+2	sandraider4	67	0	dex 0	0:0:4767:120:0:0 1:6:4767:120:0:0	block_branch 2	loss 
+2	sandraider4	67	0	dex 0	0:0:4767:120:0:0 1:6:4767:120:0:0	block_branch 2	loss 
+2	sandraider5	67	0	dex 0	0:0:4767:130:0:0 1:6:4767:130:0:0	block_branch 2	loss 
+2	sandraider5	67	0	dex 0	0:0:4767:130:0:0 1:6:4767:130:0:0	block_branch 2	loss 
+2	sandraider6	67	0	dex 0	0:0:4086:140:0:0 1:6:4086:140:0:0 2:14:4086:140:0:0 3:25:4086:140:0:0	block_branch 3	loss 
+2	sandraider6	67	0	dex 0	0:0:4086:140:0:0 1:6:4086:140:0:0 2:14:4086:140:0:0 3:25:4086:140:0:0	block_branch 2	loss 
+2	sandraider7	67	0	dex 0	0:0:4086:150:0:0 1:6:4086:150:0:0 2:14:4086:150:0:0 3:25:4086:150:0:0	block_branch 4	loss 
+2	sandraider7	67	0	dex 0	0:0:4086:150:0:0 1:6:4086:150:0:0 2:14:4086:150:0:0 3:25:4086:150:0:0	block_branch 4	loss 
+2	sandraider8	67	0	dex 0	0:0:4086:160:0:0 1:6:4086:160:0:0 2:14:4086:160:0:0 3:25:4086:160:0:0	block_branch 2	loss 
+2	sandraider8	67	0	dex 0	0:0:4086:160:0:0 1:6:4086:160:0:0 2:14:4086:160:0:0 3:25:4086:160:0:0	block_branch 4	loss 
+2	sandraider9	67	0	dex 0	0:0:4086:170:0:0 1:6:4086:170:0:0 2:14:4086:170:0:0 3:25:4086:170:0:0	block_branch 4	loss 
+2	sandraider9	67	0	dex 0	0:0:4086:170:0:0 1:6:4086:170:0:0 2:14:4086:170:0:0 3:25:4086:170:0:0	block_branch 2	loss 
+2	sandraider10	67	0	dex 0	0:0:4086:180:0:0 1:6:4086:180:0:0 2:14:4086:180:0:0 3:25:4086:180:0:0	block_branch 3	loss 
+2	sandraider10	67	0	dex 0	0:0:4086:180:0:0 1:6:4086:180:0:0 2:14:4086:180:0:0 3:25:4086:180:0:0	block_branch 3	loss 
