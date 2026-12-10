@@ -367,7 +367,6 @@ docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
-docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
@@ -721,14 +720,12 @@ internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
-release/gates.json  credit-runner  gateglobs
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 tools/agentreap.sh  live-agent  maclab
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
 tools/didle-gate-check.sh  pro-runner  gatelaunch
-tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/emu/d57_*  credit-runner  decomp57
