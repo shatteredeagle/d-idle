@@ -212,6 +212,7 @@
 | decomp70 | in-progress | - | `docs/research/decomp70-act5-2026-12-10.md` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
+| classaudit-assassin | proposed | - | `docs/research/class-audit-assassin-2026-12-10.md` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
@@ -288,14 +289,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2522737f1 12-10 14:17 `Merge agent/audit-assassin: Merge branch 'main' into classaudit-assassin` (audit-assassin)
 - 319ec581b 12-10 14:17 `Merge agent/audit-amazon: Merge branch 'main' into amazonaudit` (audit-amazon)
 - b3b1c1c33 12-10 14:17 `Merge agent/decomp70: Merge branch 'main' into decomp70` (decomp70)
+- 176c87147 12-10 14:14 `Merge branch 'main' into classaudit-assassin` (-)
 - fad83cbcd 12-10 14:14 `Merge branch 'main' into amazonaudit` (-)
 - 5ed4486bc 12-10 14:14 `Merge branch 'main' into decomp70` (-)
 - 4ff227367 12-10 14:03 `Merge agent/decomp61d: Merge branch 'main' into decomp61d` (decomp61d)
 - 5285e5bbc 12-10 14:03 `Merge agent/decomp65: Merge branch 'main' into decomp65` (decomp65)
 - dea700d01 12-10 14:03 `Merge agent/cfgorder: Merge branch 'main' into cfgorder` (cfgorder)
 - e37954beb 12-10 14:03 `Merge agent/durfix: Merge branch 'main' into durfix` (durfix)
-- 29c087df5 12-10 14:00 `Merge branch 'main' into decomp61d` (-)
-- ba061c10e 12-10 14:00 `Merge branch 'main' into decomp65` (-)
 <!-- statusgen:end -->
