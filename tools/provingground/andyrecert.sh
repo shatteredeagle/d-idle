@@ -8,7 +8,7 @@
 #                                       Claims are mkdir files, so a second `drain` (ANDY_SLOTS=2) adds slots to a running one.
 #                                       A run still going at the window end is killed (timeout): RUN.txt gets `ttl`, no `rc` line,
 #                                       i.e. NOT a try (delete its folder to rerun the same seed, the spare seeds stay unused).
-# Env: PG_D2D_BIN (REQUIRED, a lab build whose file name holds the first 8 characters of the commit in release/fork-pins.json),
+# Env: PG_D2D_BIN (default: the pin's build under $LABFORK/bin (LABFORK from the environment or local.env); else a lab build whose file name holds the first 8 characters of the commit in release/fork-pins.json),
 #      PG_DATA, PG_HERO_CORPUS as run.sh; ANDY_OUT (default ~/.cache/andyrecert/sum).
 #      Window (EST, same calendar day, start before end): ANDY_WIN_START (default 00:00), ANDY_WIN_END (default 08:30).
 #      ANDY_END_EPOCH overrides the end and skips the wait (tests).
@@ -17,6 +17,9 @@ set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
 out=${ANDY_OUT:-$HOME/.cache/andyrecert/sum}
 pin=$(sed -n 's/.*"commit": *"\([0-9a-f]\{8\}\).*/\1/p' release/fork-pins.json | head -1)
+# default engine: the lab build of the pin under $LABFORK/bin (a repo path cannot be hard-coded; set LABFORK in local.env)
+[ -n "${PG_D2D_BIN:-}" ] || [ -z "${LABFORK:-}" ] || PG_D2D_BIN=$(ls "$LABFORK"/bin/d2d.*-"$pin"-linuxbuild 2>/dev/null | head -1)
+export PG_D2D_BIN
 queue() {
 	python3 -I - <<'P'
 import json
@@ -74,6 +77,7 @@ drain)
 			rmdir "$out/${got%% *}-${got##* }.claim"
 		done
 	}
+	[ "$dry" = 0 ] || echo "engine: ${PG_D2D_BIN:-NONE (set PG_D2D_BIN)} (pin $pin)"
 	if [ "$dry" = 0 ]; then case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must name a build of $pin" >&2; exit 2 ;; esac; fi
 	for i in $(seq 1 "${ANDY_SLOTS:-6}"); do slot $i & done
 	wait ;;
