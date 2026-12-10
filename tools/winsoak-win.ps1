@@ -106,8 +106,10 @@ Note 'stopping'
 & $didle stop 2>&1 | ForEach-Object { Add-Content -LiteralPath $log -Value ([string]$_) -Encoding ASCII }  # not *>>: that writes UTF-16 into an ASCII file
 Note "stop exit $LASTEXITCODE"
 Start-Sleep -Seconds $Settle
-$left = @(InBundle)
-if ($left.Count -gt 0) { $left | ForEach-Object { Add-Content -LiteralPath $log -Value ("{0} {1}" -f $_.ProcessId, $_.ExecutablePath) -Encoding ASCII } } else { Note 'after stop: no bundle process left' }
+# the tray helper (`didle.exe --data D tray run`) stays by design on every platform (cmd/didlebundle/tray_model.go Persistent=true; V on
+# Windows, docs/probes/windows-smoke-0.1.6-2026-12-10.md); macsoak's verdict ignores a ' tray run' line the same way
+$left = @(InBundle | Where-Object { $_.CommandLine -notmatch ' tray run\s*$' })
+if ($left.Count -gt 0) { $left | ForEach-Object { Add-Content -LiteralPath $log -Value ("{0} {1}" -f $_.ProcessId, $_.CommandLine) -Encoding ASCII } } else { Note 'after stop: no bundle process left' }
 $ld = BotLogDir
 if ($ld) { Get-ChildItem -Path $ld -Filter 'bot.log*' | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $Out ('d2bot.' + ($_.Name -replace '^bot\.', ''))) -ErrorAction SilentlyContinue } }
 Set-Content -LiteralPath (Join-Path $Out 'done') -Value (Epoch) -Encoding ASCII

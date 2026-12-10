@@ -157,9 +157,10 @@ done
 for _ in $(seq 1 12); do [ "$(winps "if (Test-Path '$drill/out/done') { 'done' } else { 'running' }" | tail -n 1 | tr -d '\r ')" = done ] && break; sleep 10; done
 fetch || die 5 "no samples.log on the PC"
 scp -q "${SSHO[@]}" "$V:$drill/out/d2bot.*" "$out/" 2>/dev/null; chmod 600 "$out"/* 2>/dev/null
-left=$(winps "@(Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) }).Count" | tail -n 1 | tr -d '\r ')
-[ "$left" = 0 ] && note "no process of the drill folder left (V)" || note "WARNING: $left processes of the drill folder still run"
-if [ "$left" != 0 ]; then winps "Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" >/dev/null; fi
+left=$(winps "@(Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) -and \$_.CommandLine -notmatch ' tray run\s*\$' }).Count" | tail -n 1 | tr -d '\r ')
+[ "$left" = 0 ] && note "no process of the drill folder left except the by-design tray helper (V)" || note "WARNING: $left processes of the drill folder still run"
+# always sweep the folder (the tray helper stays by design and would block its deletion)
+if true; then winps "Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" >/dev/null; fi
 
 # 6. verdict (+ smoke checks)
 v=$("$here/macsoak.sh" --verdict-only "$out" 2>&1 | tail -n 1); note "$v"; printf '%s\n' "$v" > "$out/verdict.txt"
