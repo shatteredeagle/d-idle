@@ -59,6 +59,7 @@ type GoldOrder struct {
 	StashAfter int      `json:"stashAfter,omitempty"` // the stash gold the fork answered after the payment
 	Note       string   `json:"note,omitempty"`       // why the order ended early, in plain words
 	Ended      int64    `json:"ended,omitempty"`      // unix time the order ended; the page forgets it after goldShown
+	Started    int64    `json:"started,omitempty"`    // unix time the order was given (its age on the page); 0 on an order saved by an older build
 }
 
 // goldShown is how long the page keeps showing a finished order.
@@ -301,7 +302,7 @@ func (k *Keeper) enqueueGold(ctx context.Context, ids []string, maxGold int, con
 		}
 		return res, nil
 	}
-	o := GoldOrder{ID: fmt.Sprintf("g-%d", k.now().UnixNano()), IDs: slices.Clone(ok[:n]), Want: len(ok), Price: price, State: OrderQueued}
+	o := GoldOrder{ID: fmt.Sprintf("g-%d", k.now().UnixNano()), IDs: slices.Clone(ok[:n]), Want: len(ok), Price: price, State: OrderQueued, Started: k.now().Unix()}
 	k.saveOrNote(o)
 	k.settleGold(ctx, o)
 	final := k.order()

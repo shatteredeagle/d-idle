@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -58,7 +58,7 @@ export function mountVault(d) {
   }
   const S = { sv: {}, eth: null, f: d.filters || defaultFilters(), items: [], total: 0, view: null, facets: { kinds: T.kinds || [], types: [] }, err: false, loading: true, sel: createSelection(),
     detail: null, detailId: '', mode: 'grid', fopen: false, sheet: null, msg: '', msgLevel: '', sig: '', lastLoaded: 0, tip: null, cmp: 'off', cmpData: null, cmpBusy: false, follow: 0,
-    quotes: new Map(), quoteAt: new Map(), quoteOpen: '', tab: '' }; // the open tab with loot.vaultTabs on: a tab id, 'all' (the list over every tab) or 'shelf' (the Old vault); '' while the reply has no tabs block
+    quotes: new Map(), quoteAt: new Map(), quoteOpen: '', cap: null, rowAt: {}, rowGone: {}, tab: '' }; // cap: GET /api/playcap, rowAt/rowGone: orders strip (card vaultorders); tab: the open tab with loot.vaultTabs on: a tab id, 'all' (the list over every tab) or 'shelf' (the Old vault); '' while the reply has no tabs block
   const TT = T.tabs || {};
   try { S.cmp = validCompare(win && win.localStorage && win.localStorage.getItem('vt-compare')); } catch (e) { /* storage blocked: compare starts off */ }
   const root = d.root || doc.body;
@@ -152,11 +152,11 @@ export function mountVault(d) {
   const gReveal = el('div', 'vt-ab-reveal'); gReveal.hidden = true; gReveal.setAttribute('aria-label', RT.label || '');
   gReveal.append(rbGo, rbAsk, rbYes, rbNo, rbOpts, rbWhy, rbSkip);
   // the order chain is a status chip: it shows while an order runs and for TOAST_MS after it ends, then goes (never a permanent band)
-  const rbSteps = el('ol', 'vt-rb-steps'), rbProg = el('span', 'vt-rb-prog'), rbNote = el('span', 'vt-rb-note');
+  const rbAge = el('span', 'vt-rb-prog'), rbSteps = el('ol', 'vt-rb-steps'), rbProg = el('span', 'vt-rb-prog'), rbNote = el('span', 'vt-rb-note');
   const rbCancel = btn(RT.cancel, { key: 'reveal-bar-cancel', variant: 'ghost' });
   const rbDismiss = btn('×', { key: 'status-dismiss', variant: 'ghost' }); rbDismiss.setAttribute('aria-label', T.dismiss || 'Dismiss');
   const gOrder = el('div', 'vt-ab-order'); gOrder.hidden = true; gOrder.setAttribute('role', 'status');
-  gOrder.append(rbSteps, rbProg, rbNote, rbCancel, rbDismiss);
+  gOrder.append(rbSteps, rbProg, rbNote, rbAge, rbCancel, rbDismiss);
   const keepLine = el('span', 'vt-keepline'); keepLine.setAttribute('role', 'status');
   const keepNowB = btn(T.keepNow, { key: 'keep-now', variant: 'ghost' }); keepNowB.title = T.keepNowWhy;
   const actLine = el('span', 'vt-keepline'); actLine.setAttribute('role', 'status');
@@ -169,7 +169,14 @@ export function mountVault(d) {
   const carriedBox = el('div', 'vt-carried'); carriedBox.dataset.key = 'carried'; carriedBox.hidden = true;
   gNotes.append(costLine, sellWhyLine, keepLine, carriedBox, keepNowB, actLine, buyB, promptLine, promptYes, promptNo);
   const bar = el('section', 'vt-actionbar'); bar.hidden = true; bar.setAttribute('aria-label', T.select);
-  bar.append(gSel, gReveal, gOrder, gNotes);
+  bar.append(gSel, gReveal, gNotes);
+  // ---- Your orders (card vaultorders): one strip for every order kind, the parked / away banner and the play-time clock sentence ----
+  const OT = T.orders || {};
+  const ordBanner = el('p', 'vt-ord-banner'); ordBanner.dataset.key = 'orders-banner'; ordBanner.setAttribute('role', 'status'); ordBanner.hidden = true;
+  const ordList = el('ul', 'vt-ord-list'); ordList.dataset.key = 'orders-list';
+  const ordClock = el('p', 'vt-ord-clock'); ordClock.dataset.key = 'orders-clock'; ordClock.hidden = true;
+  const ordersBox = el('section', 'vt-orders'); ordersBox.dataset.key = 'orders'; ordersBox.hidden = true; ordersBox.setAttribute('aria-label', OT.title || '');
+  ordersBox.append(el('h2', 'vt-ord-title', OT.title || ''), ordBanner, gOrder, ordList, ordClock);
   // the transient message (what a press did): the shared toast (web/toast.js), one at a time; it goes by itself or on dismiss
   const toasts = (d.toast || (win && win.dToast) || globalThis.dToast).create(doc, { host: d.toastHost, later: d.toastLater || d.later, clear: d.clear, dismissText: T.dismiss });
   let msgNode = null;
@@ -242,7 +249,7 @@ export function mountVault(d) {
   const tabCtl = el('div', 'vt-tabctl'); tabCtl.dataset.key = 'tab-ctl';
   tabBar.append(tabStrip, tabCtl);
   const floatG = el('div', 'vt-float'); floatG.hidden = true; floatG.setAttribute('aria-hidden', 'true'); // follows the pointer during a drag
-  page.append(head, legend, banner, tabBar, tools, fbar, identWhys, saChip, filters, bar, body, floatG);
+  page.append(head, legend, banner, tabBar, tools, fbar, identWhys, saChip, filters, ordersBox, bar, body, floatG);
   root.replaceChildren ? root.replaceChildren(page, sheetWrap) : (root.appendChild(page), root.appendChild(sheetWrap));
   // Server lines still say Ether: one sweep keeps every word on the page plain.
   const sweep = (n) => { const w = doc.createTreeWalker(n, 4); let t, x; while ((t = w.nextNode())) if ((x = plain(t.nodeValue)) !== t.nodeValue) t.nodeValue = x; };
@@ -263,7 +270,7 @@ export function mountVault(d) {
     S.loading = !S.view; S.err = false;
     if (!keep && win && win.scrollTo && main.getBoundingClientRect && main.getBoundingClientRect().top < 0) win.scrollTo(0, win.scrollY + main.getBoundingClientRect().top); // a new query starts at the top of the list
     const limit = gridTab() ? TAB_ROWS : keep ? Math.min(Math.max(S.items.length, PAGE), MAX_LOADED) : PAGE; // a grid tab is drawn whole
-    const [j] = await Promise.all([fetchPage(0, Math.min(limit, 200), true), refreshEther()]);
+    const [j] = await Promise.all([fetchPage(0, Math.min(limit, 200), true), refreshEther(), refreshCap()]);
     if (!j) { S.err = true; S.loading = false; draw(); return; }
     let items = j.items;
     if (limit > 200) { // a reload that keeps a long list fetches it in pages of 200
@@ -305,12 +312,15 @@ export function mountVault(d) {
     } finally { S.busy = false; }
     if (added && S.items.length < S.total && rendered.last >= S.items.length - OVER_ROWS * geo.cols) loadMore(); // still near the end (a tall window): the next page
   }
-  const sig = (j) => (j.tabs ? 't' + j.tabs.version + '|' : '') + (j.missed ? j.missed.count : 0) + '/' + (j.marked ? j.marked.n : 0) + '/' + (j.autoTrim ? 1 : 0) + '|' + j.total + '|' + (j.capacity && j.capacity.count) + '|' + (j.items[0] && j.items[0].id) + '|' + j.mode + '|' + (j.capacity && j.capacity.pins) + '|' + (j.keep ? j.keep.queued + ',' + j.keep.creating + ',' + j.keep.done + ',' + j.keep.line : '') + '|' + (j.act ? [j.act.reveal.queued, j.act.reveal.working, j.act.reveal.done, j.act.reveal.charges, j.act.reveal.free, j.act.sell.queued, j.act.sell.working, j.act.sell.sold, (j.act.sell.all ? j.act.sell.all.n : ''), (j.act.sell.sale ? j.act.sell.sale.id + j.act.sell.sale.state + j.act.sell.sale.done : ''), j.act.reveal.line, j.act.sell.line, j.act.prompt ? j.act.prompt.ids.length : 0].join(',') : '');
+  const sig = (j) => (j.tabs ? 't' + j.tabs.version + '|' : '') + (j.missed ? j.missed.count : 0) + '/' + (j.marked ? j.marked.n : 0) + '/' + (j.autoTrim ? 1 : 0) + '|' + j.total + '|' + (j.capacity && j.capacity.count) + '|' + (j.items[0] && j.items[0].id) + '|' + j.mode + '|' + (j.capacity && j.capacity.pins) + '|' + (j.keep ? j.keep.queued + ',' + j.keep.creating + ',' + j.keep.done + ',' + j.keep.line : '') + '|' + (j.act ? [j.act.reveal.queued, j.act.reveal.working, j.act.reveal.done, j.act.reveal.charges, j.act.reveal.free, j.act.sell.queued, j.act.sell.working, j.act.sell.sold, (j.act.sell.all ? j.act.sell.all.n : ''), (j.act.sell.sale ? j.act.sell.sale.id + j.act.sell.sale.state + j.act.sell.sale.done : ''), j.act.reveal.line, j.act.sell.line, j.act.prompt ? j.act.prompt.ids.length : 0, j.act.hero || '', (j.act.orders || []).map((o) => [o.id, o.state, o.wait || '', o.done, Math.floor((o.ageSec || 0) / 60)].join(':')).join(';')].join(',') : '');
   async function poll() {
     if (!S.sheet) {
       const j = await d.get(ROUTE + toQuery(S.f, { limit: 1, tab: tabParam() }));
       if (j && j.schema === 'watch.vault/1' && sig(j) !== S.sig) await reload(true);
-      else if (await refreshEther()) drawHead(); // the balance moves with earning, not with the list
+      else {
+        if (await refreshEther()) drawHead(); // the balance moves with earning, not with the list
+        if (await refreshCap()) drawOrders(); // parked or not: the banner and the wait reasons
+      }
     }
     if (d.later) d.later(poll, POLL_MS);
   }
@@ -406,6 +416,14 @@ export function mountVault(d) {
       downWhy.textContent = dn.available ? '' : (dn.reason || '');
     } else downWhy.textContent = '';
   }
+  // GET /api/playcap: the clock and whether the hero is parked. Not there (a measured run, an older bot): no cap, no banner.
+  async function refreshCap() {
+    const j = await d.get('/api/playcap');
+    const next = j && j.schema === 'watch.playcap/1' ? { enabled: !!j.enabled, parked: !!j.parked } : null;
+    const changed = JSON.stringify(next) !== JSON.stringify(S.cap);
+    S.cap = next;
+    return changed;
+  }
   async function refreshEther() {
     const j = await d.get('/api/ether');
     const next = j && j.schema === 'watch.ether/1' ? j : null;
@@ -437,7 +455,7 @@ export function mountVault(d) {
     drawAct(n, ro);
     drawCarried(ro);
     gNotes.hidden = [costLine, sellWhyLine, keepLine, carriedBox, keepNowB, actLine, buyB, promptLine, promptYes, promptNo].every((x) => x.hidden);
-    bar.hidden = gSel.hidden && gReveal.hidden && gOrder.hidden && gNotes.hidden; // nothing to do and nothing to say: no bar at all
+    bar.hidden = gSel.hidden && gReveal.hidden && gNotes.hidden; // nothing to do and nothing to say: no bar at all
   }
   // The order chip: an order that runs shows until it ends; one that ended shows for TOAST_MS the first time this browser sees it (or until dismissed).
   const seenOrder = (key, put) => { try { const v = localStorage.getItem('vt-order-seen') === key; if (put) localStorage.setItem('vt-order-seen', key); return v; } catch (e) { const v = S.orderSeen === key; if (put) S.orderSeen = key; return v; } };
@@ -453,6 +471,46 @@ export function mountVault(d) {
     }
     return now() - S.orderAt.at < TOAST_MS;
   }
+  // A row of the strip lives while its order runs or waits; an ended order shows for ORD_ENDED_MS after this browser first saw it
+  // (a failed one stays until dismissed: its cause and fix are the point). Dismissed rows are remembered for the visit.
+  const ORD_ENDED_MS = 60000;
+  function rowLive(r) {
+    if (!r.ended) return true;
+    if (S.rowGone[r.key]) return false;
+    if (r.state === 'failed') return true;
+    if (S.rowAt[r.key] === undefined) S.rowAt[r.key] = now();
+    return now() - S.rowAt[r.key] < ORD_ENDED_MS;
+  }
+  function drawOrders() {
+    const ro = !S.view || S.view.mode === 'off', act = S.view && S.view.act;
+    const m = ordersModel(act, S.cap, T);
+    const rows = m.rows.filter((r) => r.kind !== 'revealgold' && rowLive(r)); // the gold order is the step chip (gOrder), also inside the strip
+    ordBanner.hidden = !m.banner;
+    ordBanner.textContent = m.banner ? m.banner.text + ' ' + m.banner.then : '';
+    ordBanner.dataset.kind = m.banner ? m.banner.id : '';
+    ordList.hidden = !rows.length;
+    ordList.replaceChildren(...rows.map((r) => {
+      const li = el('li', 'vt-ord-row vt-ord-' + r.state); li.dataset.key = 'order-' + r.id; li.dataset.state = r.state;
+      const head = el('span', 'vt-ord-head'); head.append(el('strong', 'vt-ord-name', r.title), el('span', 'vt-ord-state', r.stateText), el('span', 'vt-ord-age', r.age));
+      li.appendChild(head);
+      if (r.reason) { const w = el('span', 'vt-ord-why', r.reason); w.dataset.key = 'order-why-' + r.id; li.appendChild(w); }
+      if (r.cancel) {
+        const c = btn(OT.cancel, { key: 'order-cancel-' + r.id, variant: 'ghost' }); c.disabled = ro;
+        c.addEventListener('click', async () => { const res = await d.post(r.kind === 'equip' ? '/api/vault/equipcancel' : '/api/vault/cancel', { ids: r.ids }); setMsg(res && res.ok ? 'good' : 'bad', res && res.ok ? fmt(T.okCancel, { n: r.ids.length }) : res ? (res.error || T.noAnswer) : T.noAnswer); await reload(true); });
+        li.appendChild(c);
+      }
+      if (r.ended) {
+        const x = btn('×', { key: 'order-dismiss-' + r.id, variant: 'ghost' }); x.setAttribute('aria-label', OT.dismiss || 'Dismiss');
+        x.addEventListener('click', () => { S.rowGone[r.key] = true; drawOrders(); });
+        li.appendChild(x);
+      }
+      return li;
+    }));
+    const live = !gOrder.hidden;
+    ordClock.hidden = !(m.clock || live && S.cap && S.cap.enabled);
+    ordClock.textContent = ordClock.hidden ? '' : OT.clock || '';
+    ordersBox.hidden = !(m.banner || rows.length || live);
+  }
   function drawRevealBar(ro) {
     const a = S.view && S.view.act, m = revealBarModel(a && a.reveal, RB.pay, RT);
     const idle = !(S.sel.mode || S.sel.size);
@@ -461,6 +519,9 @@ export function mountVault(d) {
     if (live) {
       rbSteps.replaceChildren(...o.steps.map((x) => { const li = el('li', x.current ? 'cur' : x.past ? 'past' : '', x.label); if (x.current) li.setAttribute('aria-current', 'step'); return li; }));
       rbProg.textContent = [o.progress, o.paidText, o.stashText].filter(Boolean).join(' · '); rbNote.textContent = o.note;
+      const row = ((S.view && S.view.act && S.view.act.orders) || []).find((x) => x.kind === 'revealgold' && x.id === o.id);
+      const mr = row && ordersModel({ orders: [row] }, S.cap, T).rows[0];
+      rbAge.textContent = mr ? [mr.reason, mr.age].filter(Boolean).join(' · ') : '';
       rbCancel.hidden = !o.active; rbCancel.disabled = ro;
       rbDismiss.hidden = o.active;
     }
@@ -943,7 +1004,7 @@ export function mountVault(d) {
     if (dy && win.scrollBy) win.scrollBy(0, dy);
   }
   function draw() {
-    syncFilters(); drawHead(); drawTabs(); drawBar(); drawState(); drawList(); drawMore(); drawDetail();
+    syncFilters(); drawHead(); drawTabs(); drawBar(); drawOrders(); drawState(); drawList(); drawMore(); drawDetail();
     const empty = !S.items.length;
     grid.hidden = empty && !gridTab();
   }

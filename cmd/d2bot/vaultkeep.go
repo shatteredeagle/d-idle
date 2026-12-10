@@ -606,6 +606,10 @@ func (f actFace) Act(ctx context.Context) watch.VaultActView {
 	v.Sell.Sale = saleOf(k.SaleView())
 	n, left := k.SellAllCount()
 	v.Sell.All = &watch.VaultSellAll{N: n, Left: reasonsOf(left)}
+	for _, r := range k.Orders() {
+		v.Orders = append(v.Orders, watch.VaultOrder(r))
+	}
+	v.Hero = k.Hero()
 	if o := k.Offer(); o != nil {
 		v.Prompt = &watch.VaultPrompt{Short: o.Short, IDs: o.IDs, Gold: o.Gold, Names: o.Names}
 	}
