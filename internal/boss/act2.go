@@ -75,7 +75,11 @@ func radament() *Script {
 
 // The Summoner: the Arcane Sanctuary is a maze of arms over a void; the waypoint is the arrival point and the
 // Summoner stands at the end of one arm next to his journal. He casts and teleports and has few hit points in Normal
-// (V: 129..172), so the run is mostly about reaching him: Teleport makes it short, walking needs the Explore budget.
+// (game.exe bare spawn V: life 82 / 1417 / 5405 at level 18 / 55 / 80, decomp60 Q7; the earlier "129..172" was the
+// MonStats column, not the spawned life), so the run is mostly about reaching him: Teleport makes it short, walking
+// needs the Explore budget. Resists V (bare spawn, decomp60 Q7): fire, lightning and cold 50 / 50 / 75 (stat 0x27,
+// 0x29, 0x2b), poison and magic 0; no code reads them. He carries Glacial Spike, Frost Nova, Fire Ball, a
+// VampireFirewall and Weaken (decomp60 Q1) and raises nothing.
 // The red portal to the Canyon appears when the journal is touched, which the quest handler does.
 func summoner() *Script {
 	return withLines(&Script{
@@ -85,8 +89,12 @@ func summoner() *Script {
 			Preset:   &PresetRef{Kind: PresetObject, ID: presetJournal, Off: Pt{-3, -3}},
 			Teleport: true, // islands over a void: nav.TeleportTo plans the hops (Teleporter), GoTo is the fallback
 		},
-		Hazards:  []Hazard{NoPotionLowLife(30), RaisedAdds(6, 12, 10*time.Second)},
-		MinLevel: [3]int{24, 50, 70}, // catalog.md boss.summoner
+		// UNVERIFIED/WRONG BASIS: see decomp60 B2. RaisedAdds is inapplicable (he raises nothing, no minions); the
+		// hazard can only fire on the Sanctuary crowd, and no model of his spells exists. Left as is (zero behaviour change).
+		Hazards: []Hazard{NoPotionLowLife(30), RaisedAdds(6, 12, 10*time.Second)},
+		// UNVERIFIED/WRONG BASIS: see decomp60 B3. Hero floors from catalog boss.summoner (U); his own level is
+		// 18 / 55 / 80 (V), so the Nightmare and Hell floors 50 / 70 sit below it. Not measured; left as is.
+		MinLevel: [3]int{24, 50, 70},
 		Timeout:  12 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Kinds: []string{"any"}},
 	})
