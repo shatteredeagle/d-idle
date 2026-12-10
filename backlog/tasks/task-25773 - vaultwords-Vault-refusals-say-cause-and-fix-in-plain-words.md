@@ -18,6 +18,7 @@ lane: next
 ship: on
 evidence: DOM goldens vault_identall and vault_cube; page text only, no behaviour change except the twin Keep
 verified: U
+wireframe: n/a
 result: "Plain-language vault reasons (no knob or flag names), Identify all off sentence per cause via whyCode, sell prompt ack and text, numbers on stash short and shop broke, cube, shelf, room, cancel-late sentences, Keep accepts a twin. Offline tests only; not verified live. Residual: item-sheet gold confirm still arm-twice (wording matched to the bar), bar keeps Yes/Back."
 owns:
   - "internal/watch/web/vault.json"
