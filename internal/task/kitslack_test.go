@@ -73,3 +73,33 @@ func TestTowerLeaveHalvesTheKitAndRelaxLowersTheFloor(t *testing.T) {
 		}
 	}
 }
+
+// A hero already in the Forgotten Tower with a thinned mana kit (the guard's 3 potions halved to 1) is not closed out;
+// entering is still blocked and an empty belt turns round. The mana floor is asked only of a caster (World.Caster is
+// filled from the class table), so the Paladin never sees it.
+func TestTowerLeaveHalvesTheManaKit(t *testing.T) {
+	for name, caster := range map[string]bool{"paladin": false, "sorceress": true} {
+		w := routeWorld(19, func(w *task.World) {
+			w.Caster = caster
+			if caster { // fillTower sets the floor only for a mana class
+				w.TowerKitMana = 3
+			}
+			w.HasMerc = true
+			w.MaxLife = 300
+			w.TowerMinLevel = 15
+			w.Potions = 9
+		})
+		w.ManaPotions = 1
+		enter, leave := task.TowerWhy(w), task.TowerLeaveWhy(w)
+		if caster && (enter == "" || leave != "") {
+			t.Errorf("%s: 1 of 3 mana potions: enter %q (want blocked), leave %q (want open)", name, enter, leave)
+		}
+		w.ManaPotions = 0
+		if caster && task.TowerLeaveWhy(w) == "" {
+			t.Errorf("%s: no mana potion left must turn round", name)
+		}
+		if !caster && (task.TowerWhy(w) != "" || task.TowerLeaveWhy(w) != "") {
+			t.Errorf("%s: a non-caster is never asked for mana potions: %q", name, task.TowerWhy(w))
+		}
+	}
+}
