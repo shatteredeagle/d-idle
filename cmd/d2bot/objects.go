@@ -54,6 +54,9 @@ const (
 
 var errOutOfReach = errors.New("not within reach of the object")
 
+// errObjectWrongLevel: the object class lives only in other levels (quest.ObjLevels), so searching this one is pointless.
+var errObjectWrongLevel = errors.New("object is not in this level")
+
 // walk goes to p (the navigator's GoTo unless a test replaced it).
 func (o objectAdapter) walk(ctx context.Context, p input.Point) error {
 	if o.goTo != nil {
@@ -396,6 +399,9 @@ func (o objectAdapter) findNearSkip(ctx context.Context, class int, at *input.Po
 		s, err := o.e.Snapshot()
 		if err != nil {
 			return nil, err
+		}
+		if lv, ok := quest.ObjLevels[class]; ok && s.Player != nil && !containsInt(lv, s.Player.Area) {
+			return nil, fmt.Errorf("object class %d: %w (level %d, it stands in %v)", class, errObjectWrongLevel, s.Player.Area, lv)
 		}
 		ref := input.Point{X: s.Player.X, Y: s.Player.Y}
 		if at != nil {
@@ -780,4 +786,13 @@ func orificePreset(lm *d2map.LevelMap) (input.Point, bool) {
 		}
 	}
 	return input.Point{}, false
+}
+
+func containsInt(xs []int, v int) bool {
+	for _, x := range xs {
+		if x == v {
+			return true
+		}
+	}
+	return false
 }
