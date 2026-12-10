@@ -38,6 +38,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into soakbind <!--sg:agent/soakbind-->
 - parkstuck: shipped soak passes a cleanly parked hero <!--sg:agent/parkstuck-->
 - rc016: publish 0.1.6 as a release candidate <!--sg:agent/rc016-->
 - weeklyreview2: weekly project review 2 (2026-12-09) <!--sg:agent/weeklyreview-2026-12-09-->

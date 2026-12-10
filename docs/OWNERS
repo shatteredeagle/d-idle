@@ -545,6 +545,7 @@ docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-bundle.md  credit-runner  readcombat
 docs/standalone-macos.md  credit-runner  macdeploy
+docs/standalone-macos.md  credit-runner  soakbind
 docs/standalone-quickstart.md  credit-runner  agencydocs
 docs/standalone-update.md  credit-runner  updbase
 docs/standalone-windows.md  credit-runner  bundleuserdir
@@ -1074,6 +1075,7 @@ tools/macsoak.sh  credit-runner  linuxsoak3
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
 tools/macsoak.sh  credit-runner  parkstuck
+tools/macsoak.sh  credit-runner  soakbind
 tools/macsoak.sh  credit-runner  soakplan
 tools/macsoak.sh  credit-runner  soaktoken
 tools/macsoak.sh  credit-runner  soaktrip
@@ -1081,6 +1083,7 @@ tools/macsoak.sh  credit-runner  soaktrip2
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  linuxsoak3
 tools/macsoak_test.sh  credit-runner  parkstuck
+tools/macsoak_test.sh  credit-runner  soakbind
 tools/macsoak_test.sh  credit-runner  soaktrip
 tools/macsoak_test.sh  credit-runner  soaktrip2
 tools/macsoak_test.sh  credit-runner  strfloor

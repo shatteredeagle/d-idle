@@ -245,6 +245,7 @@
 | rc016 | proposed | - | `release/release.json`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md`<br>`docs/self-update-didle.md`<br>`tools/didle-release-meta_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | parkstuck | in-progress | - | `cmd/d2bot/glancewire_reset.go`<br>`cmd/d2bot/resetwire_test.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md` | - |
+| soakbind | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/standalone-macos.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
@@ -331,6 +332,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 83f707009 12-10 08:09 `Merge agent/soakbind: Merge branch 'main' into soakbind` (soakbind)
+- cb2232e00 12-10 08:07 `Merge branch 'main' into soakbind` (-)
 - f586d5834 12-10 08:04 `Merge agent/parkstuck: parkstuck: shipped soak passes a cleanly parked hero` (parkstuck)
 - 0c060590e 12-09 23:28 `Merge agent/rc016: rc016: publish 0.1.6 as a release candidate` (rc016)
 - 096070cdb 12-09 23:21 `Merge agent/weeklyreview-2026-12-09: weeklyreview2: weekly project review 2 (2026-12-09)` (weeklyreview-2026-12-09)
@@ -339,6 +342,4 @@
 - 952bf8046 12-09 21:29 `Merge agent/statdesc2: Merge branch 'main' into statdesc2` (statdesc2)
 - 36c43e99f 12-09 21:27 `Merge branch 'main' into statdesc2` (-)
 - 801b298b2 12-09 21:21 `Merge agent/macswitch: macswitch: text for the switch_unready refusal` (macswitch)
-- aceac1913 12-09 20:20 `Merge agent/relnotes-vault: relvault: 0.1.6 release notes for the Vault work` (relnotes-vault)
-- 9b722f5e2 12-09 20:05 `Merge agent/vaulttab: Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
 <!-- statusgen:end -->
