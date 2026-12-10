@@ -20,7 +20,7 @@ verified: U
 owns:
   - "docs/research/lab-storage-cleanup-pass2-2026-12-10.md"
 exclusive: []
-result: "PENDING"
+result: "Moved about 80 GB of cold lab data to the cold disk (d2d-lab scratch, phase2, pr outputs, slots run dirs, earned-run summaries, tick runs) with verified copies and stubs; compare.py output unchanged. Fork worktree and build-tree removals listed for the owner, not executed. Not verified live."
 contracts: []
 ---
 
@@ -32,5 +32,5 @@ Why: the owner ordered everything that needs no SSD speed moved to the cold disk
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the pass 2 log lists each area moved with files and GB, plus the owner lists
+- [x] #1 the pass 2 log lists each area moved with files and GB, plus the owner lists
 <!-- AC:END -->
