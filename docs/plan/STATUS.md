@@ -180,6 +180,7 @@
 | storagesurvey3 | in-progress | - | `docs/research/lab-storage-cleanup-pass2-2026-12-10.md` | - |
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |
 | g2prep | in-progress | - | `tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
+| winpsfix | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`docs/probes/windows-smoke-0.1.6-2026-12-10.md`<br>`docs/probes/windows-soak-0.1.6-2026-12-10.md` | - |
 | refuted58 | proposed | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md` | - |
 | decomp60 | in-progress | - | `docs/research/decomp60-summoner-skills-2026-12-10.md`<br>`tools/emu/d60_*`<br>`docs/research/data/decomp60-*` | - |
 | hcwire | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/types.go`<br>`internal/boss/hcwire_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/hcwire_test.go`<br>`internal/bot/mode.go`<br>`internal/bot/death.go`<br>`internal/bot/loop.go`<br>`internal/bot/actgate.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/hcadapter_test.go`<br>`docs/modevars.md` | - |
@@ -273,6 +274,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ca2be4946 12-10 13:07 `Merge agent/winfix: Merge branch 'main' into winpsfix` (winfix)
+- a71e636a5 12-10 12:59 `Merge branch 'main' into winpsfix` (-)
 - f16bb2898 12-10 12:40 `Merge agent/summfix: Merge branch 'main' into summfix` (summfix)
 - 53b558b42 12-10 12:39 `Merge branch 'main' into summfix` (-)
 - 66321184e 12-10 12:38 `Merge agent/cfgscope: Merge branch 'main' into cfgscope` (cfgscope)
@@ -281,6 +284,4 @@
 - a2b6b280a 12-10 12:24 `Merge branch 'main' into hcwire` (-)
 - 1ae3713d7 12-10 12:20 `Merge agent/integcheck: Merge branch 'main' into integcheck` (integcheck)
 - bbf2aa947 12-10 12:20 `Merge agent/decomp61b: Merge branch 'main' into decomp61b` (decomp61b)
-- 8349e04cb 12-10 12:17 `Merge branch 'main' into integcheck` (-)
-- 235859ad6 12-10 12:17 `Merge branch 'main' into decomp61b` (-)
 <!-- statusgen:end -->
