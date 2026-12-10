@@ -301,6 +301,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3c33306e1 12-10 16:36 `Merge agent/decbatch3: Merge branch 'main' into decbatch3` (decbatch3)
+- 044b1196d 12-10 16:35 `Merge branch 'main' into decbatch3` (-)
 - e306b26d9 12-10 16:34 `Merge agent/decomp74: Merge branch 'main' into decomp74` (decomp74)
 - 61afe3625 12-10 16:33 `Merge branch 'main' into decomp74` (-)
 - 885efa239 12-10 16:33 `Merge agent/g1cards: Merge branch 'main' into g1cards` (g1cards)
@@ -309,6 +311,4 @@
 - fffcf03e0 12-10 16:29 `Merge branch 'main' into cfgrisk` (-)
 - 4f6399b98 12-10 16:26 `Merge agent/hopgate: Merge branch 'main' into hopgate` (hopgate)
 - 4837aa760 12-10 16:25 `Merge branch 'main' into hopgate` (-)
-- ae2c94455 12-10 16:25 `Merge agent/rcdiff: Merge branch 'main' into rcdiff` (rcdiff)
-- 68ac390d4 12-10 16:23 `Merge branch 'main' into rcdiff` (-)
 <!-- statusgen:end -->
