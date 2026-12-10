@@ -38,6 +38,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into failq <!--sg:agent/failq-->
 - Merge branch 'main' into soakgates <!--sg:agent/soakgates-->
 - Merge origin/main into placerscope <!--sg:agent/placerscope-->
 - cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded) <!--sg:agent/cardretire-->
