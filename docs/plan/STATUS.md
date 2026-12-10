@@ -242,6 +242,7 @@
 | g5tool | in-progress | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md`<br>`backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md` | - |
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
+| phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
@@ -314,6 +315,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 33cd9ca0d 12-10 18:36 `Merge agent/phonehome: Merge branch 'main' into phonehome` (phonehome)
+- ae71aeb17 12-10 18:35 `Merge branch 'main' into phonehome` (-)
 - 822b28248 12-10 18:28 `Merge agent/navstuck: Merge branch 'main' into TASK-46301` (navstuck)
 - b58eaf09d 12-10 18:27 `Merge branch 'main' into TASK-46301` (-)
 - b836ce3a4 12-10 18:27 `Merge agent/notes018c: Merge branch 'main' into notes018c` (notes018c)
@@ -322,6 +325,4 @@
 - 48415c03a 12-10 18:23 `Merge branch 'main' into standaloneplan` (-)
 - 67e116f50 12-10 18:23 `Merge agent/nightsh: Merge branch 'main' into nightsh` (nightsh)
 - 8bc186a77 12-10 18:22 `Merge branch 'main' into nightsh` (-)
-- 6571b63e9 12-10 18:14 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
-- 53f1d1f36 12-10 18:14 `Merge agent/decomp78: Merge branch 'main' into decomp78` (decomp78)
 <!-- statusgen:end -->
