@@ -167,6 +167,7 @@
 | cut017 | in-progress | - | `docs/process/didle-cut-0.1.7-from-rc.md`<br>`backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md` | - |
 | gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
 | storagesurvey | in-progress | - | `docs/research/lab-storage-survey-2026-12-10.md`<br>`docs/research/lab-storage-cleanup-log-2026-12-10.md` | - |
+| storagesurvey2 | in-progress | - | `docs/research/lab-storage-cleanup-log-2026-12-10.md` | - |
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
@@ -254,6 +255,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 015ea2ea4 12-10 10:48 `Merge agent/storagesurvey2: Merge branch 'main' into storagesurvey2` (storagesurvey2)
+- 0a12da8dc 12-10 10:45 `Merge branch 'main' into storagesurvey2` (-)
 - f5ac56793 12-10 10:40 `Merge agent/g7synth: Merge branch 'main' into g7synth` (g7synth)
 - a9f7078cf 12-10 10:39 `Merge agent/decomp58: Merge branch 'main' into decomp58` (decomp58)
 - d72e6dbd8 12-10 10:39 `Merge agent/winsoft: Merge branch 'main' into winsoft` (winsoft)
@@ -262,6 +265,4 @@
 - eba4e760e 12-10 10:35 `Merge branch 'main' into decomp58` (-)
 - 8b68bbfee 12-10 10:34 `Merge branch 'main' into winsoft` (-)
 - 500a670ee 12-10 10:34 `Merge branch 'main' into bossnotes57` (-)
-- fde9398e3 12-10 10:28 `Merge agent/labdriver2: Merge branch 'main' into labdriver2` (labdriver2)
-- ae4afade5 12-10 10:28 `Merge agent/decomp57: Merge branch 'main' into decomp57` (decomp57)
 <!-- statusgen:end -->
