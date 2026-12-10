@@ -1,0 +1,17 @@
+{
+  "worker_runs_dir": "~/d2d-lab/phase2/runs",
+  "worker_run_cmd": "~/.cache/earnedrun/phase2/run_one.sh {row} {cls} {seed}",
+  "agent": "phase2b",
+  "agentrun": "tools/agentrun.sh",
+  "cwd": "~/code/wt-phase2",
+  "env": {"D2D_AGENT": "phase2b", "LABMAC_STATE": "~/.cache/labmac-phase2"},
+  "load_max": 14,
+  "m4_pre": "tools/mirrorfacts.sh",
+  "labmac": "tools/labmac.sh",
+  "driver": {
+    "cap_s": {"worker": 43200, "m4": 28800},
+    "slots": {"worker": 4, "m4": 1},
+    "stall_s": 2700,
+    "ledger": "~/.cache/earnedrun/jobs15.txt"
+  }
+}

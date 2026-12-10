@@ -1,10 +1,13 @@
 ---
 id: TASK-2461
-title: 'levelfresh: fresh to clvl 18 leveling row (stop_on level_at_least) and farmsched off against on'
-status: Proposed
+title: >-
+  levelfresh: fresh to clvl 18 leveling row (stop_on level_at_least) and
+  farmsched off against on
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T04:06:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - drill
@@ -16,7 +19,8 @@ no_milestone: "measurement row for card farmsched; the coordinator picks the mil
 branch: agent/levelfresh3
 lane: next
 verified: U
-controls: TODO
+controls: "free: status-only close of a card whose work merged earlier; nothing measured here"
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "cmd/d2scenario/clvlstop.go"
   - "cmd/d2scenario/clvlstop_test.go"

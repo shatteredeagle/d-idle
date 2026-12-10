@@ -1,10 +1,13 @@
 ---
 id: TASK-114
-title: 'designbrief: design brief v1 (the loop that won, three metrics with targets, what is cut)'
-status: Proposed
+title: >-
+  designbrief: design brief v1 (the loop that won, three metrics with targets,
+  what is cut)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-07T21:56:00Z'
+updated_date: '2026-12-10T13:54:00Z'
 labels:
   - docs
   - research
@@ -31,6 +34,9 @@ Why: direction review section 7 step 8. Done when: the draft is in the repo for 
 
 Amended 2026-11-07 (ADR 0018): the loop is chosen (Expedition Ledger); the brief records the measured result of playsession2 (TASK-134) and replaces the ranking bullet in Current truth.
 <!-- SECTION:DESCRIPTION:END -->
+
+Retired 2026-12-10 by owner decision: superseded (superseded by ADR 0036).
+
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

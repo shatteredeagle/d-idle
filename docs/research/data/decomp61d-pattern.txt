@@ -1,0 +1,150 @@
+0	sandraider1	pat0	AR_before 213	0:f0:AR213:b20:th0:avNone:bit0 1:f6:AR213:b20:th0:avNone:bit0	loss 	trace f1:m14:AR213 f11:m1:AR213
+0	sandraider1	pat1	AR_before 213	0:f0:AR213:b20:th1:av0:bit1 1:f6:AR305:b20:th0:avNone:bit0	loss 6	trace f1:m14:AR305 f11:m1:AR213
+0	sandraider2	pat0	AR_before 290	0:f0:AR290:b30:th0:avNone:bit0 1:f6:AR290:b30:th0:avNone:bit0	loss 	trace f1:m14:AR290 f11:m1:AR290
+0	sandraider2	pat1	AR_before 290	0:f0:AR290:b30:th1:av0:bit1 1:f6:AR415:b30:th0:avNone:bit0	loss 6	trace f1:m14:AR415 f11:m1:AR290
+0	sandraider3	pat0	AR_before 311	0:f0:AR311:b40:th0:avNone:bit0 1:f6:AR311:b40:th0:avNone:bit0	loss 	trace f1:m14:AR311 f11:m1:AR311
+0	sandraider3	pat1	AR_before 311	0:f0:AR311:b40:th1:av0:bit1 1:f6:AR442:b40:th0:avNone:bit0	loss 6	trace f1:m14:AR442 f11:m1:AR311
+0	sandraider4	pat0	AR_before 427	0:f0:AR427:b50:th0:avNone:bit0 1:f6:AR427:b50:th0:avNone:bit0	loss 	trace f1:m14:AR427 f11:m1:AR427
+0	sandraider4	pat1	AR_before 427	0:f0:AR427:b50:th1:av0:bit1 1:f6:AR607:b50:th0:avNone:bit0	loss 6	trace f1:m14:AR607 f11:m1:AR427
+0	sandraider5	pat0	AR_before 466	0:f0:AR466:b60:th0:avNone:bit0 1:f6:AR466:b60:th0:avNone:bit0	loss 	trace f1:m14:AR466 f11:m1:AR466
+0	sandraider5	pat1	AR_before 466	0:f0:AR466:b60:th1:av0:bit1 1:f6:AR662:b60:th0:avNone:bit0	loss 6	trace f1:m14:AR662 f11:m1:AR466
+0	sandraider6	pat0	AR_before 513	0:f0:AR513:b70:th0:avNone:bit0 1:f6:AR513:b70:th0:avNone:bit0 2:f14:AR513:b70:th0:avNone:bit0 3:f25:AR513:b70:th0:avNone:bit0	loss 	trace f1:m14:AR513 f33:m1:AR513
+0	sandraider6	pat1	AR_before 513	0:f0:AR513:b70:th1:av0:bit1 1:f6:AR855:b70:th0:avNone:bit0 2:f14:AR855:b70:th0:avNone:bit0 3:f25:AR855:b70:th0:avNone:bit0	loss 6	trace f1:m14:AR855 f33:m1:AR513
+0	sandraider6	pat2	AR_before 513	0:f0:AR513:b70:th0:avNone:bit0 1:f6:AR513:b70:th1:av0:bit1 2:f14:AR855:b70:th0:avNone:bit0 3:f25:AR855:b70:th0:avNone:bit0	loss 14	trace f1:m14:AR513 f6:m14:AR855 f33:m1:AR513
+0	sandraider6	pat3	AR_before 513	0:f0:AR513:b70:th1:av0:bit1 1:f6:AR855:b70:th1:av0:bit1 2:f14:AR855:b70:th0:avNone:bit0 3:f25:AR855:b70:th0:avNone:bit0	loss 6,14	trace f1:m14:AR855 f33:m1:AR513
+0	sandraider6	pat4	AR_before 513	0:f0:AR513:b70:th0:avNone:bit0 1:f6:AR513:b70:th0:avNone:bit0 2:f14:AR513:b70:th1:av0:bit1 3:f25:AR855:b70:th0:avNone:bit0	loss 25	trace f1:m14:AR513 f14:m14:AR855 f33:m1:AR513
+0	sandraider6	pat5	AR_before 513	0:f0:AR513:b70:th1:av0:bit1 1:f6:AR855:b70:th0:avNone:bit0 2:f14:AR855:b70:th1:av0:bit1 3:f25:AR855:b70:th0:avNone:bit0	loss 6,25	trace f1:m14:AR855 f33:m1:AR513
+0	sandraider6	pat6	AR_before 513	0:f0:AR513:b70:th0:avNone:bit0 1:f6:AR513:b70:th1:av0:bit1 2:f14:AR855:b70:th1:av0:bit1 3:f25:AR855:b70:th0:avNone:bit0	loss 14,25	trace f1:m14:AR513 f6:m14:AR855 f33:m1:AR513
+0	sandraider6	pat7	AR_before 513	0:f0:AR513:b70:th1:av0:bit1 1:f6:AR855:b70:th1:av0:bit1 2:f14:AR855:b70:th1:av0:bit1 3:f25:AR855:b70:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR855 f33:m1:AR513
+0	sandraider7	pat0	AR_before 562	0:f0:AR562:b80:th0:avNone:bit0 1:f6:AR562:b80:th0:avNone:bit0 2:f14:AR562:b80:th0:avNone:bit0 3:f25:AR562:b80:th0:avNone:bit0	loss 	trace f1:m14:AR562 f33:m1:AR562
+0	sandraider7	pat1	AR_before 562	0:f0:AR562:b80:th1:av0:bit1 1:f6:AR937:b80:th0:avNone:bit0 2:f14:AR937:b80:th0:avNone:bit0 3:f25:AR937:b80:th0:avNone:bit0	loss 6	trace f1:m14:AR937 f33:m1:AR562
+0	sandraider7	pat2	AR_before 562	0:f0:AR562:b80:th0:avNone:bit0 1:f6:AR562:b80:th1:av0:bit1 2:f14:AR937:b80:th0:avNone:bit0 3:f25:AR937:b80:th0:avNone:bit0	loss 14	trace f1:m14:AR562 f6:m14:AR937 f33:m1:AR562
+0	sandraider7	pat3	AR_before 562	0:f0:AR562:b80:th1:av0:bit1 1:f6:AR937:b80:th1:av0:bit1 2:f14:AR937:b80:th0:avNone:bit0 3:f25:AR937:b80:th0:avNone:bit0	loss 6,14	trace f1:m14:AR937 f33:m1:AR562
+0	sandraider7	pat4	AR_before 562	0:f0:AR562:b80:th0:avNone:bit0 1:f6:AR562:b80:th0:avNone:bit0 2:f14:AR562:b80:th1:av0:bit1 3:f25:AR937:b80:th0:avNone:bit0	loss 25	trace f1:m14:AR562 f14:m14:AR937 f33:m1:AR562
+0	sandraider7	pat5	AR_before 562	0:f0:AR562:b80:th1:av0:bit1 1:f6:AR937:b80:th0:avNone:bit0 2:f14:AR937:b80:th1:av0:bit1 3:f25:AR937:b80:th0:avNone:bit0	loss 6,25	trace f1:m14:AR937 f33:m1:AR562
+0	sandraider7	pat6	AR_before 562	0:f0:AR562:b80:th0:avNone:bit0 1:f6:AR562:b80:th1:av0:bit1 2:f14:AR937:b80:th1:av0:bit1 3:f25:AR937:b80:th0:avNone:bit0	loss 14,25	trace f1:m14:AR562 f6:m14:AR937 f33:m1:AR562
+0	sandraider7	pat7	AR_before 562	0:f0:AR562:b80:th1:av0:bit1 1:f6:AR937:b80:th1:av0:bit1 2:f14:AR937:b80:th1:av0:bit1 3:f25:AR937:b80:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR937 f33:m1:AR562
+0	sandraider8	pat0	AR_before 612	0:f0:AR612:b90:th0:avNone:bit0 1:f6:AR612:b90:th0:avNone:bit0 2:f14:AR612:b90:th0:avNone:bit0 3:f25:AR612:b90:th0:avNone:bit0	loss 	trace f1:m14:AR612 f33:m1:AR612
+0	sandraider8	pat1	AR_before 612	0:f0:AR612:b90:th1:av0:bit1 1:f6:AR1020:b90:th0:avNone:bit0 2:f14:AR1020:b90:th0:avNone:bit0 3:f25:AR1020:b90:th0:avNone:bit0	loss 6	trace f1:m14:AR1020 f33:m1:AR612
+0	sandraider8	pat2	AR_before 612	0:f0:AR612:b90:th0:avNone:bit0 1:f6:AR612:b90:th1:av0:bit1 2:f14:AR1020:b90:th0:avNone:bit0 3:f25:AR1020:b90:th0:avNone:bit0	loss 14	trace f1:m14:AR612 f6:m14:AR1020 f33:m1:AR612
+0	sandraider8	pat3	AR_before 612	0:f0:AR612:b90:th1:av0:bit1 1:f6:AR1020:b90:th1:av0:bit1 2:f14:AR1020:b90:th0:avNone:bit0 3:f25:AR1020:b90:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1020 f33:m1:AR612
+0	sandraider8	pat4	AR_before 612	0:f0:AR612:b90:th0:avNone:bit0 1:f6:AR612:b90:th0:avNone:bit0 2:f14:AR612:b90:th1:av0:bit1 3:f25:AR1020:b90:th0:avNone:bit0	loss 25	trace f1:m14:AR612 f14:m14:AR1020 f33:m1:AR612
+0	sandraider8	pat5	AR_before 612	0:f0:AR612:b90:th1:av0:bit1 1:f6:AR1020:b90:th0:avNone:bit0 2:f14:AR1020:b90:th1:av0:bit1 3:f25:AR1020:b90:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1020 f33:m1:AR612
+0	sandraider8	pat6	AR_before 612	0:f0:AR612:b90:th0:avNone:bit0 1:f6:AR612:b90:th1:av0:bit1 2:f14:AR1020:b90:th1:av0:bit1 3:f25:AR1020:b90:th0:avNone:bit0	loss 14,25	trace f1:m14:AR612 f6:m14:AR1020 f33:m1:AR612
+0	sandraider8	pat7	AR_before 612	0:f0:AR612:b90:th1:av0:bit1 1:f6:AR1020:b90:th1:av0:bit1 2:f14:AR1020:b90:th1:av0:bit1 3:f25:AR1020:b90:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1020 f33:m1:AR612
+0	sandraider9	pat0	AR_before 628	0:f0:AR628:b100:th0:avNone:bit0 1:f6:AR628:b100:th0:avNone:bit0 2:f14:AR628:b100:th0:avNone:bit0 3:f25:AR628:b100:th0:avNone:bit0	loss 	trace f1:m14:AR628 f33:m1:AR628
+0	sandraider9	pat1	AR_before 628	0:f0:AR628:b100:th1:av0:bit1 1:f6:AR1047:b100:th0:avNone:bit0 2:f14:AR1047:b100:th0:avNone:bit0 3:f25:AR1047:b100:th0:avNone:bit0	loss 6	trace f1:m14:AR1047 f33:m1:AR628
+0	sandraider9	pat2	AR_before 628	0:f0:AR628:b100:th0:avNone:bit0 1:f6:AR628:b100:th1:av0:bit1 2:f14:AR1047:b100:th0:avNone:bit0 3:f25:AR1047:b100:th0:avNone:bit0	loss 14	trace f1:m14:AR628 f6:m14:AR1047 f33:m1:AR628
+0	sandraider9	pat3	AR_before 628	0:f0:AR628:b100:th1:av0:bit1 1:f6:AR1047:b100:th1:av0:bit1 2:f14:AR1047:b100:th0:avNone:bit0 3:f25:AR1047:b100:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1047 f33:m1:AR628
+0	sandraider9	pat4	AR_before 628	0:f0:AR628:b100:th0:avNone:bit0 1:f6:AR628:b100:th0:avNone:bit0 2:f14:AR628:b100:th1:av0:bit1 3:f25:AR1047:b100:th0:avNone:bit0	loss 25	trace f1:m14:AR628 f14:m14:AR1047 f33:m1:AR628
+0	sandraider9	pat5	AR_before 628	0:f0:AR628:b100:th1:av0:bit1 1:f6:AR1047:b100:th0:avNone:bit0 2:f14:AR1047:b100:th1:av0:bit1 3:f25:AR1047:b100:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1047 f33:m1:AR628
+0	sandraider9	pat6	AR_before 628	0:f0:AR628:b100:th0:avNone:bit0 1:f6:AR628:b100:th1:av0:bit1 2:f14:AR1047:b100:th1:av0:bit1 3:f25:AR1047:b100:th0:avNone:bit0	loss 14,25	trace f1:m14:AR628 f6:m14:AR1047 f33:m1:AR628
+0	sandraider9	pat7	AR_before 628	0:f0:AR628:b100:th1:av0:bit1 1:f6:AR1047:b100:th1:av0:bit1 2:f14:AR1047:b100:th1:av0:bit1 3:f25:AR1047:b100:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1047 f33:m1:AR628
+0	sandraider10	pat0	AR_before 645	0:f0:AR645:b110:th0:avNone:bit0 1:f6:AR645:b110:th0:avNone:bit0 2:f14:AR645:b110:th0:avNone:bit0 3:f25:AR645:b110:th0:avNone:bit0	loss 	trace f1:m14:AR645 f33:m1:AR645
+0	sandraider10	pat1	AR_before 645	0:f0:AR645:b110:th1:av0:bit1 1:f6:AR1075:b110:th0:avNone:bit0 2:f14:AR1075:b110:th0:avNone:bit0 3:f25:AR1075:b110:th0:avNone:bit0	loss 6	trace f1:m14:AR1075 f33:m1:AR645
+0	sandraider10	pat2	AR_before 645	0:f0:AR645:b110:th0:avNone:bit0 1:f6:AR645:b110:th1:av0:bit1 2:f14:AR1075:b110:th0:avNone:bit0 3:f25:AR1075:b110:th0:avNone:bit0	loss 14	trace f1:m14:AR645 f6:m14:AR1075 f33:m1:AR645
+0	sandraider10	pat3	AR_before 645	0:f0:AR645:b110:th1:av0:bit1 1:f6:AR1075:b110:th1:av0:bit1 2:f14:AR1075:b110:th0:avNone:bit0 3:f25:AR1075:b110:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1075 f33:m1:AR645
+0	sandraider10	pat4	AR_before 645	0:f0:AR645:b110:th0:avNone:bit0 1:f6:AR645:b110:th0:avNone:bit0 2:f14:AR645:b110:th1:av0:bit1 3:f25:AR1075:b110:th0:avNone:bit0	loss 25	trace f1:m14:AR645 f14:m14:AR1075 f33:m1:AR645
+0	sandraider10	pat5	AR_before 645	0:f0:AR645:b110:th1:av0:bit1 1:f6:AR1075:b110:th0:avNone:bit0 2:f14:AR1075:b110:th1:av0:bit1 3:f25:AR1075:b110:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1075 f33:m1:AR645
+0	sandraider10	pat6	AR_before 645	0:f0:AR645:b110:th0:avNone:bit0 1:f6:AR645:b110:th1:av0:bit1 2:f14:AR1075:b110:th1:av0:bit1 3:f25:AR1075:b110:th0:avNone:bit0	loss 14,25	trace f1:m14:AR645 f6:m14:AR1075 f33:m1:AR645
+0	sandraider10	pat7	AR_before 645	0:f0:AR645:b110:th1:av0:bit1 1:f6:AR1075:b110:th1:av0:bit1 2:f14:AR1075:b110:th1:av0:bit1 3:f25:AR1075:b110:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1075 f33:m1:AR645
+1	sandraider1	pat0	AR_before 1291	0:f0:AR1291:b50:th0:avNone:bit0 1:f6:AR1291:b50:th0:avNone:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+1	sandraider1	pat1	AR_before 1291	0:f0:AR1291:b50:th1:av0:bit1 1:f6:AR1845:b50:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+1	sandraider2	pat0	AR_before 1291	0:f0:AR1291:b60:th0:avNone:bit0 1:f6:AR1291:b60:th0:avNone:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+1	sandraider2	pat1	AR_before 1291	0:f0:AR1291:b60:th1:av0:bit1 1:f6:AR1845:b60:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+1	sandraider3	pat0	AR_before 1291	0:f0:AR1291:b70:th0:avNone:bit0 1:f6:AR1291:b70:th0:avNone:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+1	sandraider3	pat1	AR_before 1291	0:f0:AR1291:b70:th1:av0:bit1 1:f6:AR1845:b70:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+1	sandraider4	pat0	AR_before 1291	0:f0:AR1291:b80:th0:avNone:bit0 1:f6:AR1291:b80:th0:avNone:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+1	sandraider4	pat1	AR_before 1291	0:f0:AR1291:b80:th1:av0:bit1 1:f6:AR1845:b80:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+1	sandraider5	pat0	AR_before 1291	0:f0:AR1291:b90:th0:avNone:bit0 1:f6:AR1291:b90:th0:avNone:bit0	loss 	trace f1:m14:AR1291 f11:m1:AR1291
+1	sandraider5	pat1	AR_before 1291	0:f0:AR1291:b90:th1:av0:bit1 1:f6:AR1845:b90:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f11:m1:AR1291
+1	sandraider6	pat0	AR_before 1107	0:f0:AR1107:b100:th0:avNone:bit0 1:f6:AR1107:b100:th0:avNone:bit0 2:f14:AR1107:b100:th0:avNone:bit0 3:f25:AR1107:b100:th0:avNone:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+1	sandraider6	pat1	AR_before 1107	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th0:avNone:bit0 2:f14:AR1845:b100:th0:avNone:bit0 3:f25:AR1845:b100:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider6	pat2	AR_before 1107	0:f0:AR1107:b100:th0:avNone:bit0 1:f6:AR1107:b100:th1:av0:bit1 2:f14:AR1845:b100:th0:avNone:bit0 3:f25:AR1845:b100:th0:avNone:bit0	loss 14	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider6	pat3	AR_before 1107	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th1:av0:bit1 2:f14:AR1845:b100:th0:avNone:bit0 3:f25:AR1845:b100:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider6	pat4	AR_before 1107	0:f0:AR1107:b100:th0:avNone:bit0 1:f6:AR1107:b100:th0:avNone:bit0 2:f14:AR1107:b100:th1:av0:bit1 3:f25:AR1845:b100:th0:avNone:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+1	sandraider6	pat5	AR_before 1107	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th0:avNone:bit0 2:f14:AR1845:b100:th1:av0:bit1 3:f25:AR1845:b100:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider6	pat6	AR_before 1107	0:f0:AR1107:b100:th0:avNone:bit0 1:f6:AR1107:b100:th1:av0:bit1 2:f14:AR1845:b100:th1:av0:bit1 3:f25:AR1845:b100:th0:avNone:bit0	loss 14,25	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider6	pat7	AR_before 1107	0:f0:AR1107:b100:th1:av0:bit1 1:f6:AR1845:b100:th1:av0:bit1 2:f14:AR1845:b100:th1:av0:bit1 3:f25:AR1845:b100:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider7	pat0	AR_before 1107	0:f0:AR1107:b110:th0:avNone:bit0 1:f6:AR1107:b110:th0:avNone:bit0 2:f14:AR1107:b110:th0:avNone:bit0 3:f25:AR1107:b110:th0:avNone:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+1	sandraider7	pat1	AR_before 1107	0:f0:AR1107:b110:th1:av0:bit1 1:f6:AR1845:b110:th0:avNone:bit0 2:f14:AR1845:b110:th0:avNone:bit0 3:f25:AR1845:b110:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider7	pat2	AR_before 1107	0:f0:AR1107:b110:th0:avNone:bit0 1:f6:AR1107:b110:th1:av0:bit1 2:f14:AR1845:b110:th0:avNone:bit0 3:f25:AR1845:b110:th0:avNone:bit0	loss 14	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider7	pat3	AR_before 1107	0:f0:AR1107:b110:th1:av0:bit1 1:f6:AR1845:b110:th1:av0:bit1 2:f14:AR1845:b110:th0:avNone:bit0 3:f25:AR1845:b110:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider7	pat4	AR_before 1107	0:f0:AR1107:b110:th0:avNone:bit0 1:f6:AR1107:b110:th0:avNone:bit0 2:f14:AR1107:b110:th1:av0:bit1 3:f25:AR1845:b110:th0:avNone:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+1	sandraider7	pat5	AR_before 1107	0:f0:AR1107:b110:th1:av0:bit1 1:f6:AR1845:b110:th0:avNone:bit0 2:f14:AR1845:b110:th1:av0:bit1 3:f25:AR1845:b110:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider7	pat6	AR_before 1107	0:f0:AR1107:b110:th0:avNone:bit0 1:f6:AR1107:b110:th1:av0:bit1 2:f14:AR1845:b110:th1:av0:bit1 3:f25:AR1845:b110:th0:avNone:bit0	loss 14,25	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider7	pat7	AR_before 1107	0:f0:AR1107:b110:th1:av0:bit1 1:f6:AR1845:b110:th1:av0:bit1 2:f14:AR1845:b110:th1:av0:bit1 3:f25:AR1845:b110:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider8	pat0	AR_before 1107	0:f0:AR1107:b120:th0:avNone:bit0 1:f6:AR1107:b120:th0:avNone:bit0 2:f14:AR1107:b120:th0:avNone:bit0 3:f25:AR1107:b120:th0:avNone:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+1	sandraider8	pat1	AR_before 1107	0:f0:AR1107:b120:th1:av0:bit1 1:f6:AR1845:b120:th0:avNone:bit0 2:f14:AR1845:b120:th0:avNone:bit0 3:f25:AR1845:b120:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider8	pat2	AR_before 1107	0:f0:AR1107:b120:th0:avNone:bit0 1:f6:AR1107:b120:th1:av0:bit1 2:f14:AR1845:b120:th0:avNone:bit0 3:f25:AR1845:b120:th0:avNone:bit0	loss 14	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider8	pat3	AR_before 1107	0:f0:AR1107:b120:th1:av0:bit1 1:f6:AR1845:b120:th1:av0:bit1 2:f14:AR1845:b120:th0:avNone:bit0 3:f25:AR1845:b120:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider8	pat4	AR_before 1107	0:f0:AR1107:b120:th0:avNone:bit0 1:f6:AR1107:b120:th0:avNone:bit0 2:f14:AR1107:b120:th1:av0:bit1 3:f25:AR1845:b120:th0:avNone:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+1	sandraider8	pat5	AR_before 1107	0:f0:AR1107:b120:th1:av0:bit1 1:f6:AR1845:b120:th0:avNone:bit0 2:f14:AR1845:b120:th1:av0:bit1 3:f25:AR1845:b120:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider8	pat6	AR_before 1107	0:f0:AR1107:b120:th0:avNone:bit0 1:f6:AR1107:b120:th1:av0:bit1 2:f14:AR1845:b120:th1:av0:bit1 3:f25:AR1845:b120:th0:avNone:bit0	loss 14,25	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider8	pat7	AR_before 1107	0:f0:AR1107:b120:th1:av0:bit1 1:f6:AR1845:b120:th1:av0:bit1 2:f14:AR1845:b120:th1:av0:bit1 3:f25:AR1845:b120:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider9	pat0	AR_before 1107	0:f0:AR1107:b130:th0:avNone:bit0 1:f6:AR1107:b130:th0:avNone:bit0 2:f14:AR1107:b130:th0:avNone:bit0 3:f25:AR1107:b130:th0:avNone:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+1	sandraider9	pat1	AR_before 1107	0:f0:AR1107:b130:th1:av0:bit1 1:f6:AR1845:b130:th0:avNone:bit0 2:f14:AR1845:b130:th0:avNone:bit0 3:f25:AR1845:b130:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider9	pat2	AR_before 1107	0:f0:AR1107:b130:th0:avNone:bit0 1:f6:AR1107:b130:th1:av0:bit1 2:f14:AR1845:b130:th0:avNone:bit0 3:f25:AR1845:b130:th0:avNone:bit0	loss 14	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider9	pat3	AR_before 1107	0:f0:AR1107:b130:th1:av0:bit1 1:f6:AR1845:b130:th1:av0:bit1 2:f14:AR1845:b130:th0:avNone:bit0 3:f25:AR1845:b130:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider9	pat4	AR_before 1107	0:f0:AR1107:b130:th0:avNone:bit0 1:f6:AR1107:b130:th0:avNone:bit0 2:f14:AR1107:b130:th1:av0:bit1 3:f25:AR1845:b130:th0:avNone:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+1	sandraider9	pat5	AR_before 1107	0:f0:AR1107:b130:th1:av0:bit1 1:f6:AR1845:b130:th0:avNone:bit0 2:f14:AR1845:b130:th1:av0:bit1 3:f25:AR1845:b130:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider9	pat6	AR_before 1107	0:f0:AR1107:b130:th0:avNone:bit0 1:f6:AR1107:b130:th1:av0:bit1 2:f14:AR1845:b130:th1:av0:bit1 3:f25:AR1845:b130:th0:avNone:bit0	loss 14,25	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider9	pat7	AR_before 1107	0:f0:AR1107:b130:th1:av0:bit1 1:f6:AR1845:b130:th1:av0:bit1 2:f14:AR1845:b130:th1:av0:bit1 3:f25:AR1845:b130:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider10	pat0	AR_before 1107	0:f0:AR1107:b140:th0:avNone:bit0 1:f6:AR1107:b140:th0:avNone:bit0 2:f14:AR1107:b140:th0:avNone:bit0 3:f25:AR1107:b140:th0:avNone:bit0	loss 	trace f1:m14:AR1107 f33:m1:AR1107
+1	sandraider10	pat1	AR_before 1107	0:f0:AR1107:b140:th1:av0:bit1 1:f6:AR1845:b140:th0:avNone:bit0 2:f14:AR1845:b140:th0:avNone:bit0 3:f25:AR1845:b140:th0:avNone:bit0	loss 6	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider10	pat2	AR_before 1107	0:f0:AR1107:b140:th0:avNone:bit0 1:f6:AR1107:b140:th1:av0:bit1 2:f14:AR1845:b140:th0:avNone:bit0 3:f25:AR1845:b140:th0:avNone:bit0	loss 14	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider10	pat3	AR_before 1107	0:f0:AR1107:b140:th1:av0:bit1 1:f6:AR1845:b140:th1:av0:bit1 2:f14:AR1845:b140:th0:avNone:bit0 3:f25:AR1845:b140:th0:avNone:bit0	loss 6,14	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider10	pat4	AR_before 1107	0:f0:AR1107:b140:th0:avNone:bit0 1:f6:AR1107:b140:th0:avNone:bit0 2:f14:AR1107:b140:th1:av0:bit1 3:f25:AR1845:b140:th0:avNone:bit0	loss 25	trace f1:m14:AR1107 f14:m14:AR1845 f33:m1:AR1107
+1	sandraider10	pat5	AR_before 1107	0:f0:AR1107:b140:th1:av0:bit1 1:f6:AR1845:b140:th0:avNone:bit0 2:f14:AR1845:b140:th1:av0:bit1 3:f25:AR1845:b140:th0:avNone:bit0	loss 6,25	trace f1:m14:AR1845 f33:m1:AR1107
+1	sandraider10	pat6	AR_before 1107	0:f0:AR1107:b140:th0:avNone:bit0 1:f6:AR1107:b140:th1:av0:bit1 2:f14:AR1845:b140:th1:av0:bit1 3:f25:AR1845:b140:th0:avNone:bit0	loss 14,25	trace f1:m14:AR1107 f6:m14:AR1845 f33:m1:AR1107
+1	sandraider10	pat7	AR_before 1107	0:f0:AR1107:b140:th1:av0:bit1 1:f6:AR1845:b140:th1:av0:bit1 2:f14:AR1845:b140:th1:av0:bit1 3:f25:AR1845:b140:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR1845 f33:m1:AR1107
+2	sandraider1	pat0	AR_before 4767	0:f0:AR4767:b90:th0:avNone:bit0 1:f6:AR4767:b90:th0:avNone:bit0	loss 	trace f1:m14:AR4767 f11:m1:AR4767
+2	sandraider1	pat1	AR_before 4767	0:f0:AR4767:b90:th1:av0:bit1 1:f6:AR6810:b90:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f11:m1:AR4767
+2	sandraider2	pat0	AR_before 4767	0:f0:AR4767:b100:th0:avNone:bit0 1:f6:AR4767:b100:th0:avNone:bit0	loss 	trace f1:m14:AR4767 f11:m1:AR4767
+2	sandraider2	pat1	AR_before 4767	0:f0:AR4767:b100:th1:av0:bit1 1:f6:AR6810:b100:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f11:m1:AR4767
+2	sandraider3	pat0	AR_before 4767	0:f0:AR4767:b110:th0:avNone:bit0 1:f6:AR4767:b110:th0:avNone:bit0	loss 	trace f1:m14:AR4767 f11:m1:AR4767
+2	sandraider3	pat1	AR_before 4767	0:f0:AR4767:b110:th1:av0:bit1 1:f6:AR6810:b110:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f11:m1:AR4767
+2	sandraider4	pat0	AR_before 4767	0:f0:AR4767:b120:th0:avNone:bit0 1:f6:AR4767:b120:th0:avNone:bit0	loss 	trace f1:m14:AR4767 f11:m1:AR4767
+2	sandraider4	pat1	AR_before 4767	0:f0:AR4767:b120:th1:av0:bit1 1:f6:AR6810:b120:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f11:m1:AR4767
+2	sandraider5	pat0	AR_before 4767	0:f0:AR4767:b130:th0:avNone:bit0 1:f6:AR4767:b130:th0:avNone:bit0	loss 	trace f1:m14:AR4767 f11:m1:AR4767
+2	sandraider5	pat1	AR_before 4767	0:f0:AR4767:b130:th1:av0:bit1 1:f6:AR6810:b130:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f11:m1:AR4767
+2	sandraider6	pat0	AR_before 4086	0:f0:AR4086:b140:th0:avNone:bit0 1:f6:AR4086:b140:th0:avNone:bit0 2:f14:AR4086:b140:th0:avNone:bit0 3:f25:AR4086:b140:th0:avNone:bit0	loss 	trace f1:m14:AR4086 f33:m1:AR4086
+2	sandraider6	pat1	AR_before 4086	0:f0:AR4086:b140:th1:av0:bit1 1:f6:AR6810:b140:th0:avNone:bit0 2:f14:AR6810:b140:th0:avNone:bit0 3:f25:AR6810:b140:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider6	pat2	AR_before 4086	0:f0:AR4086:b140:th0:avNone:bit0 1:f6:AR4086:b140:th1:av0:bit1 2:f14:AR6810:b140:th0:avNone:bit0 3:f25:AR6810:b140:th0:avNone:bit0	loss 14	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider6	pat3	AR_before 4086	0:f0:AR4086:b140:th1:av0:bit1 1:f6:AR6810:b140:th1:av0:bit1 2:f14:AR6810:b140:th0:avNone:bit0 3:f25:AR6810:b140:th0:avNone:bit0	loss 6,14	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider6	pat4	AR_before 4086	0:f0:AR4086:b140:th0:avNone:bit0 1:f6:AR4086:b140:th0:avNone:bit0 2:f14:AR4086:b140:th1:av0:bit1 3:f25:AR6810:b140:th0:avNone:bit0	loss 25	trace f1:m14:AR4086 f14:m14:AR6810 f33:m1:AR4086
+2	sandraider6	pat5	AR_before 4086	0:f0:AR4086:b140:th1:av0:bit1 1:f6:AR6810:b140:th0:avNone:bit0 2:f14:AR6810:b140:th1:av0:bit1 3:f25:AR6810:b140:th0:avNone:bit0	loss 6,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider6	pat6	AR_before 4086	0:f0:AR4086:b140:th0:avNone:bit0 1:f6:AR4086:b140:th1:av0:bit1 2:f14:AR6810:b140:th1:av0:bit1 3:f25:AR6810:b140:th0:avNone:bit0	loss 14,25	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider6	pat7	AR_before 4086	0:f0:AR4086:b140:th1:av0:bit1 1:f6:AR6810:b140:th1:av0:bit1 2:f14:AR6810:b140:th1:av0:bit1 3:f25:AR6810:b140:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider7	pat0	AR_before 4086	0:f0:AR4086:b150:th0:avNone:bit0 1:f6:AR4086:b150:th0:avNone:bit0 2:f14:AR4086:b150:th0:avNone:bit0 3:f25:AR4086:b150:th0:avNone:bit0	loss 	trace f1:m14:AR4086 f33:m1:AR4086
+2	sandraider7	pat1	AR_before 4086	0:f0:AR4086:b150:th1:av0:bit1 1:f6:AR6810:b150:th0:avNone:bit0 2:f14:AR6810:b150:th0:avNone:bit0 3:f25:AR6810:b150:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider7	pat2	AR_before 4086	0:f0:AR4086:b150:th0:avNone:bit0 1:f6:AR4086:b150:th1:av0:bit1 2:f14:AR6810:b150:th0:avNone:bit0 3:f25:AR6810:b150:th0:avNone:bit0	loss 14	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider7	pat3	AR_before 4086	0:f0:AR4086:b150:th1:av0:bit1 1:f6:AR6810:b150:th1:av0:bit1 2:f14:AR6810:b150:th0:avNone:bit0 3:f25:AR6810:b150:th0:avNone:bit0	loss 6,14	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider7	pat4	AR_before 4086	0:f0:AR4086:b150:th0:avNone:bit0 1:f6:AR4086:b150:th0:avNone:bit0 2:f14:AR4086:b150:th1:av0:bit1 3:f25:AR6810:b150:th0:avNone:bit0	loss 25	trace f1:m14:AR4086 f14:m14:AR6810 f33:m1:AR4086
+2	sandraider7	pat5	AR_before 4086	0:f0:AR4086:b150:th1:av0:bit1 1:f6:AR6810:b150:th0:avNone:bit0 2:f14:AR6810:b150:th1:av0:bit1 3:f25:AR6810:b150:th0:avNone:bit0	loss 6,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider7	pat6	AR_before 4086	0:f0:AR4086:b150:th0:avNone:bit0 1:f6:AR4086:b150:th1:av0:bit1 2:f14:AR6810:b150:th1:av0:bit1 3:f25:AR6810:b150:th0:avNone:bit0	loss 14,25	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider7	pat7	AR_before 4086	0:f0:AR4086:b150:th1:av0:bit1 1:f6:AR6810:b150:th1:av0:bit1 2:f14:AR6810:b150:th1:av0:bit1 3:f25:AR6810:b150:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider8	pat0	AR_before 4086	0:f0:AR4086:b160:th0:avNone:bit0 1:f6:AR4086:b160:th0:avNone:bit0 2:f14:AR4086:b160:th0:avNone:bit0 3:f25:AR4086:b160:th0:avNone:bit0	loss 	trace f1:m14:AR4086 f33:m1:AR4086
+2	sandraider8	pat1	AR_before 4086	0:f0:AR4086:b160:th1:av0:bit1 1:f6:AR6810:b160:th0:avNone:bit0 2:f14:AR6810:b160:th0:avNone:bit0 3:f25:AR6810:b160:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider8	pat2	AR_before 4086	0:f0:AR4086:b160:th0:avNone:bit0 1:f6:AR4086:b160:th1:av0:bit1 2:f14:AR6810:b160:th0:avNone:bit0 3:f25:AR6810:b160:th0:avNone:bit0	loss 14	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider8	pat3	AR_before 4086	0:f0:AR4086:b160:th1:av0:bit1 1:f6:AR6810:b160:th1:av0:bit1 2:f14:AR6810:b160:th0:avNone:bit0 3:f25:AR6810:b160:th0:avNone:bit0	loss 6,14	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider8	pat4	AR_before 4086	0:f0:AR4086:b160:th0:avNone:bit0 1:f6:AR4086:b160:th0:avNone:bit0 2:f14:AR4086:b160:th1:av0:bit1 3:f25:AR6810:b160:th0:avNone:bit0	loss 25	trace f1:m14:AR4086 f14:m14:AR6810 f33:m1:AR4086
+2	sandraider8	pat5	AR_before 4086	0:f0:AR4086:b160:th1:av0:bit1 1:f6:AR6810:b160:th0:avNone:bit0 2:f14:AR6810:b160:th1:av0:bit1 3:f25:AR6810:b160:th0:avNone:bit0	loss 6,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider8	pat6	AR_before 4086	0:f0:AR4086:b160:th0:avNone:bit0 1:f6:AR4086:b160:th1:av0:bit1 2:f14:AR6810:b160:th1:av0:bit1 3:f25:AR6810:b160:th0:avNone:bit0	loss 14,25	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider8	pat7	AR_before 4086	0:f0:AR4086:b160:th1:av0:bit1 1:f6:AR6810:b160:th1:av0:bit1 2:f14:AR6810:b160:th1:av0:bit1 3:f25:AR6810:b160:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider9	pat0	AR_before 4086	0:f0:AR4086:b170:th0:avNone:bit0 1:f6:AR4086:b170:th0:avNone:bit0 2:f14:AR4086:b170:th0:avNone:bit0 3:f25:AR4086:b170:th0:avNone:bit0	loss 	trace f1:m14:AR4086 f33:m1:AR4086
+2	sandraider9	pat1	AR_before 4086	0:f0:AR4086:b170:th1:av0:bit1 1:f6:AR6810:b170:th0:avNone:bit0 2:f14:AR6810:b170:th0:avNone:bit0 3:f25:AR6810:b170:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider9	pat2	AR_before 4086	0:f0:AR4086:b170:th0:avNone:bit0 1:f6:AR4086:b170:th1:av0:bit1 2:f14:AR6810:b170:th0:avNone:bit0 3:f25:AR6810:b170:th0:avNone:bit0	loss 14	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider9	pat3	AR_before 4086	0:f0:AR4086:b170:th1:av0:bit1 1:f6:AR6810:b170:th1:av0:bit1 2:f14:AR6810:b170:th0:avNone:bit0 3:f25:AR6810:b170:th0:avNone:bit0	loss 6,14	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider9	pat4	AR_before 4086	0:f0:AR4086:b170:th0:avNone:bit0 1:f6:AR4086:b170:th0:avNone:bit0 2:f14:AR4086:b170:th1:av0:bit1 3:f25:AR6810:b170:th0:avNone:bit0	loss 25	trace f1:m14:AR4086 f14:m14:AR6810 f33:m1:AR4086
+2	sandraider9	pat5	AR_before 4086	0:f0:AR4086:b170:th1:av0:bit1 1:f6:AR6810:b170:th0:avNone:bit0 2:f14:AR6810:b170:th1:av0:bit1 3:f25:AR6810:b170:th0:avNone:bit0	loss 6,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider9	pat6	AR_before 4086	0:f0:AR4086:b170:th0:avNone:bit0 1:f6:AR4086:b170:th1:av0:bit1 2:f14:AR6810:b170:th1:av0:bit1 3:f25:AR6810:b170:th0:avNone:bit0	loss 14,25	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider9	pat7	AR_before 4086	0:f0:AR4086:b170:th1:av0:bit1 1:f6:AR6810:b170:th1:av0:bit1 2:f14:AR6810:b170:th1:av0:bit1 3:f25:AR6810:b170:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider10	pat0	AR_before 4086	0:f0:AR4086:b180:th0:avNone:bit0 1:f6:AR4086:b180:th0:avNone:bit0 2:f14:AR4086:b180:th0:avNone:bit0 3:f25:AR4086:b180:th0:avNone:bit0	loss 	trace f1:m14:AR4086 f33:m1:AR4086
+2	sandraider10	pat1	AR_before 4086	0:f0:AR4086:b180:th1:av0:bit1 1:f6:AR6810:b180:th0:avNone:bit0 2:f14:AR6810:b180:th0:avNone:bit0 3:f25:AR6810:b180:th0:avNone:bit0	loss 6	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider10	pat2	AR_before 4086	0:f0:AR4086:b180:th0:avNone:bit0 1:f6:AR4086:b180:th1:av0:bit1 2:f14:AR6810:b180:th0:avNone:bit0 3:f25:AR6810:b180:th0:avNone:bit0	loss 14	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider10	pat3	AR_before 4086	0:f0:AR4086:b180:th1:av0:bit1 1:f6:AR6810:b180:th1:av0:bit1 2:f14:AR6810:b180:th0:avNone:bit0 3:f25:AR6810:b180:th0:avNone:bit0	loss 6,14	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider10	pat4	AR_before 4086	0:f0:AR4086:b180:th0:avNone:bit0 1:f6:AR4086:b180:th0:avNone:bit0 2:f14:AR4086:b180:th1:av0:bit1 3:f25:AR6810:b180:th0:avNone:bit0	loss 25	trace f1:m14:AR4086 f14:m14:AR6810 f33:m1:AR4086
+2	sandraider10	pat5	AR_before 4086	0:f0:AR4086:b180:th1:av0:bit1 1:f6:AR6810:b180:th0:avNone:bit0 2:f14:AR6810:b180:th1:av0:bit1 3:f25:AR6810:b180:th0:avNone:bit0	loss 6,25	trace f1:m14:AR6810 f33:m1:AR4086
+2	sandraider10	pat6	AR_before 4086	0:f0:AR4086:b180:th0:avNone:bit0 1:f6:AR4086:b180:th1:av0:bit1 2:f14:AR6810:b180:th1:av0:bit1 3:f25:AR6810:b180:th0:avNone:bit0	loss 14,25	trace f1:m14:AR4086 f6:m14:AR6810 f33:m1:AR4086
+2	sandraider10	pat7	AR_before 4086	0:f0:AR4086:b180:th1:av0:bit1 1:f6:AR6810:b180:th1:av0:bit1 2:f14:AR6810:b180:th1:av0:bit1 3:f25:AR6810:b180:th0:avNone:bit0	loss 6,14,25	trace f1:m14:AR6810 f33:m1:AR4086
