@@ -1,6 +1,6 @@
 # decomp73: the Act 4 fix plan checked against game.exe's own code (quest words 26/27, the Tyrael portal, the Diablo summon rule) (2026-12-10)
 
-> status: current, 2026-12-10 (card decomp73, Sonnet; docs and `tools/emu/d73_*` only: no game, no Go change, no fork change, nothing pushed or posted). Checks [act4-fix-plan-2026-12-10.md](act4-fix-plan-2026-12-10.md) (branch agent/act4plan) item by item; extends [decomp69-act4-2026-12-10.md](decomp69-act4-2026-12-10.md). Method as decomp71 and decomp68: the oracle is game.exe's own function run from its real entry in the emulator, with the calls before it.
+> status: current, 2026-12-10 (card decomp73, Sonnet; docs and `tools/emu/d73_*` only: no game, no Go change, no fork change, nothing pushed or posted). Checks `act4-fix-plan-2026-12-10.md` (branch agent/act4plan, queued, not on main yet) (branch agent/act4plan) item by item; extends [decomp69-act4-2026-12-10.md](decomp69-act4-2026-12-10.md). Method as decomp71 and decomp68: the oracle is game.exe's own function run from its real entry in the emulator, with the calls before it.
 
 Tags: **V run** game.exe code run under the emulator (the lab's upstream `tools/emu` checkout, game.exe 1.14d, `d73_*` scripts here); **V read** disassembly (capstone over the emulator image, address given); **D** MPQ table; **S** shown by d2d source or an earlier doc; **I** inferred; **U** unverified. Callees that are hooked are named per rig; the hooked part is never the claim.
 
