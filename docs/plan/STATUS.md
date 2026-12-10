@@ -151,7 +151,6 @@
 | cardtriage | proposed | - | `docs/research/proposed-cards-triage-2026-12-10.md` | - |
 | promote | proposed | - | `docs/process/didle-promote-rc-to-stable.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
-| cardclose | in-progress | - | `backlog/tasks/` | - |
 | cardretire | in-progress | - | `backlog/tasks/` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |

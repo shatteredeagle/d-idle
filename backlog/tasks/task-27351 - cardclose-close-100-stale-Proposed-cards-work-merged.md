@@ -1,10 +1,11 @@
 ---
 id: TASK-27351
 title: 'cardclose: close 100 stale Proposed cards (work merged)'
-status: In Progress
+status: Done
 assignee:
   - user
 created_date: '2026-12-10T13:36:00Z'
+updated_date: '2026-12-10T14:02:00Z'
 labels:
   - docs
   - chore
