@@ -226,6 +226,7 @@
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
 | act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
+| nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
@@ -300,14 +301,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ba2790aab 12-10 16:03 `Merge agent/decomp72: Merge branch 'main' into decomp72` (decomp72)
-- 6b86c0d15 12-10 16:02 `Merge branch 'main' into decomp72` (-)
-- d0adfa82f 12-10 15:51 `Merge agent/g1ready: Merge branch 'main' into g1ready` (g1ready)
-- aa87e4b4a 12-10 15:49 `Merge branch 'main' into g1ready` (-)
-- 39005ab26 12-10 15:46 `Merge agent/act4plan: Merge branch 'main' into act4plan` (act4plan)
-- 16f773f6b 12-10 15:45 `Merge branch 'main' into act4plan` (-)
-- d9ef8aff1 12-10 15:45 `Merge agent/andypoison: Merge branch 'main' into andypoison` (andypoison)
-- 92041f46a 12-10 15:43 `Merge branch 'main' into andypoison` (-)
-- 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
-- 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
+- 885efa239 12-10 16:33 `Merge agent/g1cards: Merge branch 'main' into g1cards` (g1cards)
+- ff7612891 12-10 16:30 `Merge branch 'main' into g1cards` (-)
+- 9b9c04d05 12-10 16:30 `Merge agent/cfgrisk: Merge branch 'main' into cfgrisk` (cfgrisk)
+- fffcf03e0 12-10 16:29 `Merge branch 'main' into cfgrisk` (-)
+- 4f6399b98 12-10 16:26 `Merge agent/hopgate: Merge branch 'main' into hopgate` (hopgate)
+- 4837aa760 12-10 16:25 `Merge branch 'main' into hopgate` (-)
+- ae2c94455 12-10 16:25 `Merge agent/rcdiff: Merge branch 'main' into rcdiff` (rcdiff)
+- 68ac390d4 12-10 16:23 `Merge branch 'main' into rcdiff` (-)
+- 5d650772e 12-10 16:21 `Merge origin/main into hopgate` (-)
+- 8bf62ea4b 12-10 16:20 `Merge agent/board018: Merge branch 'main' into board018` (board018)
 <!-- statusgen:end -->
