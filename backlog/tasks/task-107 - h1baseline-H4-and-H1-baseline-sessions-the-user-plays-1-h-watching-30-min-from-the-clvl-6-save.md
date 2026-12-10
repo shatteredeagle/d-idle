@@ -1,11 +1,13 @@
 ---
 id: TASK-107
-title: 'h1baseline: H4 and H1 baseline sessions (the user plays 1 h watching, 30 min from the clvl 6 save)'
-status: Proposed
+title: >-
+  h1baseline: H4 and H1 baseline sessions (the user plays 1 h watching, 30 min
+  from the clvl 6 save)
+status: Done
 assignee:
   - user
 created_date: '2026-11-07T21:56:00Z'
-updated_date: '2026-11-08T03:49:00Z'
+updated_date: '2026-12-10T13:54:00Z'
 labels:
   - docs
   - research
@@ -33,6 +35,9 @@ Why: direction review section 7 step 2 (H4 and H1 baseline). Done when: the numb
 
 Amended 2026-11-07 (ADR 0018): the H1/H4 numbers are also logged by playsession2 (TASK-134) with the fun-loop cards; the qdensity remark in the criteria is moot (TASK-108 is Deferred).
 <!-- SECTION:DESCRIPTION:END -->
+
+Retired 2026-12-10 by owner decision: superseded (H1/H3/H4 sessions retired).
+
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
