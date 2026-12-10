@@ -146,6 +146,7 @@ backlog/tasks/task-30510 - summfix-summoner-script-comments.md  credit-runner  s
 backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md  credit-runner  integcheck
 backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md  credit-runner  cfgscope
 backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md  credit-runner  cfgscope
+backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
@@ -468,6 +469,7 @@ docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
+internal/boss/act2.go  credit-runner  durfix
 internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
 internal/boss/cure_test.go  credit-runner  townbuycure
