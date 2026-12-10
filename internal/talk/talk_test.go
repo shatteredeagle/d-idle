@@ -386,7 +386,7 @@ func TestHopRowAppearsAfterTheRefresh(t *testing.T) {
 		ad.Status = func(q string) quest.Status {
 			if q == "sisters_to_the_slaughter" {
 				reads++
-				if reads < 4 {
+				if reads < 12 { // outlasts the first greeting's wait window, so a second greeting is needed
 					return quest.Started
 				}
 				return quest.Done
@@ -395,6 +395,9 @@ func TestHopRowAppearsAfterTheRefresh(t *testing.T) {
 		}
 		if err := ad.Talk(context.Background(), task.NPCWarriv, "go east"); err != nil {
 			t.Fatalf("%v: %v", cls, err)
+		}
+		if len(svc.opened) != 2 {
+			t.Errorf("%v: greeted %d times, want 2 (the bit shows only after the second greeting)", cls, len(svc.opened))
 		}
 		idx, n, _, err := quest.RowIndex(quest.Warriv, quest.LevelMain, "Go East", testStatus)
 		if err != nil {
