@@ -5,6 +5,6 @@ div.inv-tip [role=tooltip]
   div.tip-line [data-k=prop] "+10% Faster Cast Rate"
   div.tip-line [data-k=prop] "Fire Resist +22%"
   div.tip-line [data-k=meta] "Item level: 30"
-  div.tip-line [data-k=meta] "Sells for at least 150 gold"
+  div.tip-line [data-k=meta] "Base price 150 gold (affixes add to it)"
   div.tip-badges []
     span.tip-badge [data-badge=sell] "SELL"
