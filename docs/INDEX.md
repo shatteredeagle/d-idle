@@ -1648,6 +1648,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [tray-quit-2026-12-05.md](probes/tray-quit-2026-12-05.md): Probe: Quit d.idle, state in the icon, fast refresh, and the rocket icon (2026-12-05) (status: current. Card `trayquit`. Host: the M4 mini (macOS 27.0.1), GUI session through `open -a Terminal...)
 - [treefix3-2026-11-19.md](probes/treefix3-2026-11-19.md): treefix3: why the Inifuss tree was not found for 17 hours (2026-11-19)
 - [update-drill-0.1.5-to-0.1.6-2026-12-10.md](probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md): Update drill 0.1.5 to 0.1.6, Linux, real bundles (2026-12-10) (status: current. Tags: V = observed in this run, S = read from code, U = not run.)
+- [update-drill-standin-2026-12-10.md](probes/update-drill-standin-2026-12-10.md): Update drill with a STAND-IN client, Linux x86_64, 2026-12-10 (status: RECORD. The client in this drill is a STAND-IN: built from the source at tag `didle-v0.1.6` with a...)
 - [upstream-sync-2026-11-29.md](probes/upstream-sync-2026-11-29.md): d2d upstream sync and the item generator PR drafts (2026-11-29) (status: current (card upstreamsync2, TASK-1241, 2026-11-29). Read-only on upstream: `git fetch` and `git...)
 - [userlook-sweep-2026-11-28.md](probes/userlook-sweep-2026-11-28.md): User-look sweep, 2026-11-28
 - [vault-equip-2026-11-23.md](probes/vault-equip-2026-11-23.md): Vault equip: why it took many taps and left gear in the backpack (2026-11-23, card vaultequip)
