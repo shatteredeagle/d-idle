@@ -144,6 +144,7 @@
 | strfloor | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`internal/leveler/leveler.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | parkstuck | in-progress | - | `cmd/d2bot/glancewire_reset.go`<br>`cmd/d2bot/resetwire_test.go`<br>`tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md` | - |
+| andypoison | in-progress | - | `docs/sme/class-necromancer.md` | - |
 | resistown | proposed | - | `internal/questboard`<br>`data/questboard`<br>`data/gates`<br>`docs/questboard.md` | - |
 | stat35 | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go`<br>`internal/data/statdesc_real_test.go` | - |
 | act2off | proposed | - | `docs/probes/act2-offline-results-2026-12-10.md`<br>`internal/questboard/act2order_test.go` | - |
@@ -298,6 +299,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d9ef8aff1 12-10 15:45 `Merge agent/andypoison: Merge branch 'main' into andypoison` (andypoison)
+- 92041f46a 12-10 15:43 `Merge branch 'main' into andypoison` (-)
 - 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
 - 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
 - e539e3ad2 12-10 15:37 `Merge agent/audit-necro: Merge branch 'main' into necroaudit2` (audit-necro)
@@ -306,6 +309,4 @@
 - 73f1585c4 12-10 14:50 `Merge agent/decomp69: Merge branch 'main' into decomp69` (decomp69)
 - 65d3eb3ce 12-10 14:50 `Merge agent/decomp71: Merge branch 'main' into TASK-40710` (decomp71)
 - 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
-- c35f8ec71 12-10 14:50 `Merge agent/decomp61c: Merge branch 'main' into decomp61c` (decomp61c)
-- a617bb621 12-10 14:48 `Merge branch 'main' into decomp69` (-)
 <!-- statusgen:end -->
