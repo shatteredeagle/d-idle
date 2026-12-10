@@ -1268,6 +1268,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)
@@ -1530,6 +1531,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [night-log-2026-11-28.md](probes/night-log-2026-11-28.md): Night log 2026-11-28 (coordinator, unattended) (status: living. One line per coordinator tick. Rules: memory 'OVERNIGHT RULES' of 2026-11-28 00:30 (model:...)
 - [night-plan-2026-12-10.md](probes/night-plan-2026-12-10.md): Night plan, worker-host window 2026-12-10 23:00 to 07:00 EST (docs only, nothing started) (status: window and slot count superseded by `docs/probes/night-plan-v2-2026-12-10.md` (00:00 to 08:30 EST, up to 8...)
 - [night-plan-v2-2026-12-10.md](probes/night-plan-v2-2026-12-10.md): Night plan v2, worker-host window 2026-12-11 00:00 to 08:30 EST (docs only, nothing started) (status: current; replaces the schedule of `docs/probes/night-plan-2026-12-10.md` (its 23:00 to 07:00, 3-slot...)
+- [night-preflight-2026-12-10.md](probes/night-preflight-2026-12-10.md): Night pre-flight, worker window 2026-12-11 00:00 to 08:30 EST (checks only, nothing started) (status: current. Author: agent nightpre. Tags: V = run or read today on the worker host (2026-12-10 about 12:50...)
 - [official-cert-2026-12-06.md](probes/official-cert-2026-12-06.md): Certifying run of the two official Andariel rows from town (2026-12-06) (status: current (card officialcert, TASK-2838). Follows officialtown (TASK-2655,...)
 - [official-rows-label-2026-12-08.md](probes/official-rows-label-2026-12-08.md): Official Andariel rows: why every cell prints `Unverified, OFFICIAL [CHEATED setup]` (status: current (card labelrows, diagnosis only; no label rule, gate or classifier changed, nothing relabelled)....)
 - [official-town-2026-12-06.md](probes/official-town-2026-12-06.md): Official Andariel rows from town, Paladin and Sorceress, n = 10 each (2026-12-06) (status: current (card officialtown, TASK-2655). Tags: V = read from the runner results named below, U = not shown.)

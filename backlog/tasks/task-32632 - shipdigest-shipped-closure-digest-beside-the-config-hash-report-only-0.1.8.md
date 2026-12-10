@@ -1,7 +1,7 @@
 ---
 id: TASK-32632
 title: 'shipdigest: shipped-closure digest beside the config hash, report-only (0.1.8)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:26:00Z'
@@ -30,6 +30,7 @@ owns:
   - "docs/process/effective-config.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-10 18:31'
 ---
 
 ## Description
