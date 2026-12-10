@@ -33,6 +33,6 @@ Earned runs park at the 60 min play-time cap (lockstep clock, no player); the ru
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 scenario tapper POSTs /api/playcap/resume every D2SCEN_PLAYCAP_RESUME_S virtual seconds (default 600)
-- [ ] #2 unit test fails without the tap
+- [x] #1 scenario tapper POSTs /api/playcap/resume every D2SCEN_PLAYCAP_RESUME_S virtual seconds (default 600)
+- [x] #2 unit test fails without the tap
 <!-- AC:END -->
