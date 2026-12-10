@@ -165,6 +165,9 @@ cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
+cmd/d2bot/charswitch_state_test.go  credit-runner  macswitch
+cmd/d2bot/charwire.go  credit-runner  macswitch
+cmd/d2bot/charwire_test.go  credit-runner  macswitch
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  modeclass
 cmd/d2bot/d2dbackend.go  credit-runner  modewire
@@ -193,6 +196,7 @@ cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  planrespecgo
 cmd/d2bot/respecwire.go  credit-runner  planrespecgold
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2bot/supervise.go  credit-runner  macswitch
 cmd/d2bot/switchwire.go  credit-runner  planrespecgo
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgo
@@ -415,6 +419,7 @@ docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/levelfresh-2026-12-05.md  credit-runner  levelfresh
 docs/probes/linux-soak-0.1.6-2026-12-09.md  credit-runner  soak016
+docs/probes/mac-character-switch-2026-12-09.md  credit-runner  macswitch
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-soak-0.1.5-final-2026-12-08.md  credit-runner  soakamend
 docs/probes/manifest-014-compat-2026-12-08.md  credit-runner  upd014compat
@@ -663,6 +668,7 @@ internal/bot/tuner_test.go  credit-runner  tunefix
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
+internal/charsel  credit-runner  macswitch
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/affix.go  credit-runner  decomparms
@@ -991,6 +997,7 @@ internal/watch/update_test.go  credit-runner  updui
 internal/watch/web/automation.json  credit-runner  hcdouble
 internal/watch/web/buildcards.js  credit-runner  planrespecgo
 internal/watch/web/characters.js  live-agent  setupupd
+internal/watch/web/characters.json  credit-runner  macswitch
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/panels/tally/panel.js  credit-runner  marks
 internal/watch/web/panels/tally/panel.json  credit-runner  marks
