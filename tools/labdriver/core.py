@@ -6,6 +6,7 @@ Real hosts are in hosts.py. Design: docs/process/lab-driver.md.
 import hashlib
 import json
 import re
+import time
 from dataclasses import dataclass, field
 
 # Defaults. Measured durations (docs/research/setup-failures-fable-review-2026-12-09.md, results.json wall_sec of the 12-08/12-09 runs):
@@ -20,6 +21,10 @@ DEFAULTS = {
     "max_infra_tries": 3,       # first attempt plus two retries
     "max_ttl_kills": 3,
     "config_wait_s": 10 * 60,   # post-start: the run must report its config hash within this long
+    "ttl_slack_s": 300,         # a run that ended without results this close to its cap was ended by the cap (phase2b: ttl - 300)
+    "busy_backoff_s": 600,      # a host that refuses a start with rc 75 (busy) is not asked again for this long (phase2b: M4 probe every 10 min)
+    "start_fail_s": 300,        # any other refused start: wait this long (wave13c: sleep 300); never a try
+    "ledger": "",               # optional path of the jobs ledger (one line per start / TTL / infra fail / done, like jobs15.txt)
 }
 
 ROW_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
@@ -221,6 +226,36 @@ class Driver:
         self.arms = arms or {}
         self.cfg = {**DEFAULTS, **(cfg or {})}
         self.probe = probe or (lambda row: None)   # effective-config hook; None = card effcfg not built yet
+        self.backoff = {}   # host name -> time before which no start is attempted
+
+    def note(self, msg):
+        """Driver log line, and the same line in the ledger (jobs15.txt style) when a path is configured."""
+        self.log(msg)
+        p = self.cfg.get("ledger")
+        if p:
+            with open(p, "a") as f:
+                f.write(f"{time.strftime('%F %T', time.localtime(self.now()))} {msg}\n")
+
+    def set_rows(self, rows):
+        """Replace the queue while running (phase2b re-read queue.txt every loop, so a trim or an added row took effect at once).
+
+        Job state is kept by key. A running job whose row vanished from the file keeps its Row until it ends, then is ignored.
+        """
+        new = {r.key: r for r in rows}
+        for k, j in self.s["jobs"].items():
+            if j["state"] == "running" and k not in new:
+                new[k] = self.rows[k]
+        if [r.key for r in rows] != self.order:
+            self.log(f"queue reloaded: {len(rows)} rows")
+        self.rows, self.order = new, [r.key for r in rows]
+
+    def last_info(self, j):
+        p = j.get("progress")
+        return f"last clvl {p[0]} age {p[2]:.0f}min" if p else "last clvl ?"
+
+    def _ended_by_cap(self, j, host):
+        run = self.now() - j["start"] - j.get("paused_s", 0)
+        return run >= self.cfg["cap_s"][host.name] - self.cfg["ttl_slack_s"]
 
     def job(self, key):
         return self.s["jobs"].setdefault(key, {"state": "queued", "tries": 0, "ttl_kills": 0})
@@ -281,16 +316,21 @@ class Driver:
                 rec["job"] = j["handle"]
                 self.s["results"].append(rec)
                 j["state"] = "done"
-                self.log(f"done {key} on {host.name} rc={rc} killed={rec['boss_killed']} status={rec['status']}")
+                self.note(f"done {key} on {host.name} rc={rc} killed={rec['boss_killed']} status={rec['status']}")
                 return
             self.log(f"REJECTED {key}: {problem}")
         return self._fail(key, host, f"rc {rc} without usable results.json")
 
     def _fail(self, key, host, why):
         j = self.job(key)
+        if self._ended_by_cap(j, host):   # the host's own ttl (labmac --ttl, agentrun --ttl) ended it: a TTL, not an infra failure
+            j["ttl_kills"] += 1
+            j["state"] = "giveup" if j["ttl_kills"] >= self.cfg["max_ttl_kills"] else "queued"
+            self.note(f"TTL {key} on {host.name} ended by the cap ({why}), ttl-kill #{j['ttl_kills']}, not a try, {self.last_info(j)} -> {j['state']}")
+            return
         j["tries"] += 1
         j["state"] = "queued" if j["tries"] < self.cfg["max_infra_tries"] else "giveup"
-        self.log(f"INFRA FAIL {key} on {host.name} try {j['tries']}/{self.cfg['max_infra_tries']}: {why}" + ("" if j["state"] == "queued" else " -> giveup"))
+        self.note(f"INFRA FAIL {key} on {host.name} try {j['tries']}/{self.cfg['max_infra_tries']}: {why}, {self.last_info(j)}" + ("" if j["state"] == "queued" else " -> giveup"))
 
     def _kill(self, key, host, kind, why, counted, final=False):
         j = self.job(key)
@@ -305,7 +345,7 @@ class Driver:
             j["state"] = "giveup"
         else:
             j["state"] = "queued"
-        self.log(f"{kind} {key} on {host.name}: {why}; {'counted as a try' if counted else 'not a try'} -> {j['state']}")
+        self.note(f"{kind} {key} on {host.name}: {why}; {'counted as a try' if counted else 'not a try'}; {self.last_info(j)} -> {j['state']}")
 
     # -- starting ------------------------------------------------------------------------------------------------------
     def _start(self):
@@ -318,7 +358,7 @@ class Driver:
             names = [row.host] if row.host != "any" else list(self.hosts)
             for n in names:
                 host = self.hosts.get(n)
-                if host is None or running[n] >= self.cfg["slots"][n] or host.capacity() <= 0:
+                if host is None or running[n] >= self.cfg["slots"][n] or self.now() < self.backoff.get(n, 0) or host.capacity() <= 0:
                     continue
                 if host.orphans():
                     self.log(f"start of {key} on {n} blocked by leftover lab processes {host.orphans()}")
@@ -330,10 +370,17 @@ class Driver:
                     break
                 if not chk.available:
                     self.log(f"WARN {key}: {chk.reason}")
-                j.update(handle=host.start(row, self.cfg["cap_s"][n]), host=n, start=self.now(), progress_ts=self.now(), paused_s=0,
+                try:
+                    handle = host.start(row, self.cfg["cap_s"][n])
+                except RuntimeError as e:   # a refused start (the M4 exits 75 when busy) starts nothing and is never a try
+                    wait = self.cfg["busy_backoff_s"] if "rc 75" in str(e) else self.cfg["start_fail_s"]
+                    self.backoff[n] = self.now() + wait
+                    self.log(f"start of {key} on {n} refused, retry in {wait}s: {e}")
+                    continue
+                j.update(handle=handle, host=n, start=self.now(), progress_ts=self.now(), paused_s=0,
                          config_hash=chk.hash, config_pending=bool(chk.hash), state="running")
                 running[n] += 1
-                self.log(f"start {key} on {n} handle={j['handle']} cap={self.cfg['cap_s'][n]}s")
+                self.note(f"start {key} on {n} handle={handle} cap={self.cfg['cap_s'][n]}s")
                 break
 
     # -- pause / resume ------------------------------------------------------------------------------------------------
