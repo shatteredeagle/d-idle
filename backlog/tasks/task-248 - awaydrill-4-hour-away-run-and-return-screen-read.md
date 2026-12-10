@@ -1,10 +1,11 @@
 ---
 id: TASK-248
 title: 'awaydrill: 4-hour away run and return-screen read'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-10T16:55:00Z'
+updated_date: '2026-12-10T13:54:00Z'
 labels:
   - ops
   - drill
@@ -27,6 +28,9 @@ Size: M
 
 Why: TODO. Done when: TODO.
 <!-- SECTION:DESCRIPTION:END -->
+
+Retired 2026-12-10 by owner decision: superseded (4 h away run retired).
+
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

@@ -9,6 +9,7 @@ import (
 	"math"
 	"net/http"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 
@@ -586,6 +587,53 @@ func resolveCall(ctx context.Context, client *http.Client, view, token string, c
 		select {
 		case <-ctx.Done():
 		case <-time.After(2 * time.Second):
+		}
+	}
+}
+
+// playCapResumeEvery is the stand-in player's Resume cadence in virtual seconds: env D2SCEN_PLAYCAP_RESUME_S, default 600
+// (10 game minutes against the shipped 60 minute play-time cap, which counts the lockstep clock; the cap value lives in
+// data/playcap/playcap.json). 0 turns the stand-in off. Card m4relaunch, ADR 0036 item 7.
+func playCapResumeEvery() float64 {
+	if v := os.Getenv("D2SCEN_PLAYCAP_RESUME_S"); v != "" {
+		if f, err := strconv.ParseFloat(v, 64); err == nil && f >= 0 {
+			return f
+		}
+	}
+	return 600
+}
+
+// Resume taps the dashboard's Resume button (POST /api/playcap/resume), a player action that restarts the play-time cap
+// clock. A scenario run has no player, so the board tapper stands in (the same stand-in as macsoak.sh SOAK_TAP_S). It is a
+// legal player input, not a write to game state.
+func (t *tapper) Resume(ctx context.Context) string {
+	body := strings.NewReader("{}")
+	req, _ := http.NewRequestWithContext(ctx, "POST", t.answer+"/api/playcap/resume", body)
+	req.Header.Set("Authorization", "Bearer "+t.token)
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := t.client.Do(req)
+	if err != nil {
+		return "error " + err.Error()
+	}
+	defer resp.Body.Close()
+	io.Copy(io.Discard, io.LimitReader(resp.Body, 300))
+	return fmt.Sprintf("HTTP %d", resp.StatusCode)
+}
+
+// RunResume taps Resume each time the bot's virtual clock has advanced by every seconds since the last tap (every <= 0: never).
+func (t *tapper) RunResume(ctx context.Context, every float64, pollWall time.Duration) {
+	if every <= 0 {
+		return
+	}
+	next := every
+	for ctx.Err() == nil {
+		if v, err := t.VirtualNow(ctx); err == nil && v >= next {
+			fmt.Fprintf(t.log, "%s playcap resume (virtual %.0f s): %s\n", time.Now().Format("15:04:05"), v, t.Resume(ctx))
+			next = v + every
+		}
+		select {
+		case <-ctx.Done():
+		case <-time.After(pollWall):
 		}
 	}
 }

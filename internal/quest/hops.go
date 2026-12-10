@@ -57,7 +57,7 @@ var Hops = []Hop{
 	{Name: "A3->A4 red portal", FromAct: 3, ToAct: 4, FromArea: 102, To: AreaFortress,
 		Pre: []Cond{{"guardian", Done}},
 		Steps: []Step{
-			{Kind: KUseObject, Obj: ObjRedPortalA3, Area: 102, Tag: "S object 342 (Kolbot RedPortalToAct4)", Note: "portal appears inside Durance of Hate 3 after Mephisto; gone if the game is left"},
+			{Kind: KUseObject, Obj: ObjRedPortalA3, Area: 102, Tag: "S object 342 (Kolbot RedPortalToAct4)", Note: "portal appears inside Durance of Hate 3 after Mephisto; open from level creation once the first kill set quest word 0x16 bit 0 (V decomp62), also in later games"},
 			{Kind: KWaitArea, Area: AreaFortress, Tag: "U"},
 			{Kind: KTouchWP},
 		}, Tag: "U"},

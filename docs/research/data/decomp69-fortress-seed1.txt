@@ -1,0 +1,4 @@
+seed 1 level 103 unit 1:405 mode 1 abs 5083,5058 rel 3,18 flags 0 room 16,8
+seed 1 level 103 unit 1:257 mode 1 abs 5083,5023 rel 3,23 flags 0 room 16,0
+seed 1 level 103 unit 1:367 mode 1 abs 5020,5020 rel 20,20 flags 0 room 0,0
+seed 1 level 103 unit 1:246 mode 1 abs 5021,5028 rel 21,28 flags 0 room 0,0

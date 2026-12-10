@@ -1,10 +1,13 @@
 ---
 id: TASK-1474
-title: 'updwire: launcher sets DIDLE_BUNDLE_DIR and DIDLE_DATA for the bot, design doc key decision'
-status: Proposed
+title: >-
+  updwire: launcher sets DIDLE_BUNDLE_DIR and DIDLE_DATA for the bot, design doc
+  key decision
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:53:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - feature

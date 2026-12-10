@@ -3,11 +3,11 @@ id: TASK-25737
 title: >-
   dp51rev: independent review of the Fallen Shaman raise-reach claim and draft
   patch (decomp49/decomp51)
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T16:21:00Z'
-updated_date: '2026-12-09T16:23:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - docs
   - readonly
@@ -20,6 +20,7 @@ branch: agent/dp51rev
 lane: next
 verified: U
 result: "Review done (docs only, not live): claim and one-line near_distance patch correct; game.exe and d2d boundary V run 140/140 and 62/62; fit for a local fork branch and an upstream draft; decomp49 walks wording and any-distance wording need correcting."
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/research/decomp51-review-2026-12-09.md"
 exclusive: []

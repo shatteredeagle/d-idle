@@ -1,10 +1,11 @@
 ---
 id: TASK-25765
 title: 'agencydocs: docs follow ADR 0036 agency contract'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T21:57:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - docs
   - chore
@@ -16,6 +17,7 @@ no_milestone: "docs follow-up of ADR 0036"
 branch: agent/agencydocs
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/releases/0.1.6.md"
   - "CHANGELOG.md"

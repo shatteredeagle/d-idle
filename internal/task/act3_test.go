@@ -145,7 +145,7 @@ func (g *act3Game) Interact(_ context.Context, object string) error {
 		return nil
 	}
 	if object == "red portal" {
-		if !g.W.Killed[task.BossMephisto] || g.W.Area != task.Durance3 {
+		if !(g.W.Killed[task.BossMephisto] || g.stage[task.QGuardian] >= task.StageCleared) || g.W.Area != task.Durance3 { // open from level creation once the word says the first kill is done
 			return task.Errorf(task.KindNotFound, "no portal")
 		}
 		g.W.Act = 4
@@ -294,14 +294,14 @@ func TestAct3OptionalQuests(t *testing.T) {
 	}
 }
 
-func TestAct3MephistoAgainAfterRestartInAct3(t *testing.T) {
-	// Orb smashed in an earlier game, quest word says Mephisto is done, but the portal is gone: the hop group fights again.
+func TestAct3NoSecondMephistoAfterRestartInAct3(t *testing.T) {
+	// Orb smashed in an earlier game, quest word says Mephisto is done: the portal is open on arrival (V decomp62), no second fight.
 	g := newAct3(true, 30)
 	g.stage[task.QGuardian] = task.StageDone
 	g.stage[task.QKhalim] = task.StageDone
 	g.W.Items[task.ItemOrbSmashed] = 1
 	driveAct3(t, g, task.NormalAct3(task.Act3Options{}), false)
-	if g.W.Act != 4 || pos(g.Log, "kill:"+task.BossMephisto) < 0 {
+	if g.W.Act != 4 || pos(g.Log, "kill:"+task.BossMephisto) >= 0 {
 		t.Fatalf("act %d log %v", g.W.Act, g.Log)
 	}
 }
