@@ -248,6 +248,7 @@ data/sweeps/trend.jsonl  credit-runner  sweepnight
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
+docs/contracts/soak-gates.md  user  soakgates
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -342,6 +343,7 @@ docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/route-sweeps.md  credit-runner  sweepnight
+docs/process/soak-gates.md  user  soakgates
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  resistown

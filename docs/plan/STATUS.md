@@ -151,6 +151,7 @@
 | cardtriage | proposed | - | `docs/research/proposed-cards-triage-2026-12-10.md` | - |
 | promote | proposed | - | `docs/process/didle-promote-rc-to-stable.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
+| soakgates | in-progress | - | `docs/process/soak-gates.md`<br>`docs/contracts/soak-gates.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -228,12 +229,14 @@
 - contract [process-hygiene](../contracts/process-hygiene.md): 9 requirements
 - contract [public-split](../contracts/public-split.md): 10 requirements
 - contract [replay](../contracts/replay.md): 7 requirements
-- contract [soak-gates](../contracts/soak-gates.md): 26 requirements
+- contract [soak-gates](../contracts/soak-gates.md): 28 requirements
 - contract [town-basics](../contracts/town-basics.md): 23 requirements
 - contract [upstream-pr](../contracts/upstream-pr.md): 14 requirements
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7d8924f90 12-10 09:20 `Merge agent/soakgates: Merge branch 'main' into soakgates` (soakgates)
+- 1cf76d314 12-10 09:16 `Merge branch 'main' into soakgates` (-)
 - 453c606b2 12-10 09:15 `Merge agent/placerscope: Merge origin/main into placerscope` (placerscope)
 - 1ec9a5a1d 12-10 09:10 `Merge origin/main into placerscope` (-)
 - 166762af1 12-10 09:04 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
@@ -242,6 +245,4 @@
 - ec2a384b6 12-10 08:53 `Merge agent/cardclose: Merge branch 'main' into cardclose` (cardclose)
 - cec1e6275 12-10 08:51 `Merge branch 'main' into cardclose` (-)
 - 8264d1787 12-10 08:46 `Merge agent/placerwire: Merge branch 'main' into placerwire` (placerwire)
-- 58be970f4 12-10 08:45 `Merge branch 'main' into placerwire` (-)
-- ebec5980c 12-10 08:42 `Merge agent/promote: Merge branch 'main' into promote` (promote)
 <!-- statusgen:end -->
