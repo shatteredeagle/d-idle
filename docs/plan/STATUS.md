@@ -297,6 +297,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e539e3ad2 12-10 15:37 `Merge agent/audit-necro: Merge branch 'main' into necroaudit2` (audit-necro)
+- ee80fd587 12-10 15:36 `Merge branch 'main' into necroaudit2` (-)
 - 05ea23d3a 12-10 15:34 `Merge agent/riskreg: riskreg: earned-run risk register Acts 1 to 5` (riskreg)
 - 73f1585c4 12-10 14:50 `Merge agent/decomp69: Merge branch 'main' into decomp69` (decomp69)
 - 65d3eb3ce 12-10 14:50 `Merge agent/decomp71: Merge branch 'main' into TASK-40710` (decomp71)
@@ -305,6 +307,4 @@
 - a617bb621 12-10 14:48 `Merge branch 'main' into decomp69` (-)
 - 5c0caee2b 12-10 14:48 `Merge branch 'main' into TASK-40710` (-)
 - 85f92d09c 12-10 14:48 `Merge branch 'main' into decomp68` (-)
-- b7d69c459 12-10 14:48 `Merge branch 'main' into decomp61c` (-)
-- 4248362c7 12-10 14:34 `Merge agent/hopwords: Merge branch 'main' into hopwords` (hopwords)
 <!-- statusgen:end -->
