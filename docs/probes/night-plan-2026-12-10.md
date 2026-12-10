@@ -1,5 +1,7 @@
 # Night plan, worker-host window 2026-12-10 23:00 to 07:00 EST (docs only, nothing started)
 
+> status: window and slot count superseded by `docs/probes/night-plan-v2-2026-12-10.md` (00:00 to 08:30 EST, up to 8 concurrent, owner decision 2026-12-10); the row catalogue and commands below still apply.
+
 Author: agent nightplan. Tags: V = read today in the cited file or ledger, S = secondary, U = unverified or estimate. Rules applied: at most 3 concurrent runs, hidden instances only, `tools/capacity.sh --add 1` before each start (a verdict of NO means wait, never override), gates only from clean Earned (or declared-kit Verified) runs (docs/process/run-labels.md), one run = one `tools/provingground/run.sh` invocation with `-parallel 1`, everything under `tools/agentrun.sh nightplan --ttl 28000` so `tools/agentreap.sh nightplan` empties the list at 07:00.
 
 ## 0. Facts the plan rests on
