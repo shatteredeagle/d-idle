@@ -176,3 +176,12 @@ Source: `docs/design/fable-review-2026-11-28/06-proving-ground.md` (fix list 1, 
 - Pack room: `town.plan.belt-refill-from-pack` gave 10 caps after 12 potions (52 cells of 40); it now gives 5 caps first. `validate` refuses a scenario whose declared pack items need more than 40 cells (a lower bound: unknown codes count one cell).
 
 Not done from the review: the recorded-reply fake and the real learn-rule table (A3), tier vocabulary (A5), the eval must-fail arm on recorded states, cut-with-stalled-clock as RED (E5), and everything in fix 6 to 10. Ops items: `docs/probes/pg-ops-handoff-2026-11-28.md`.
+
+## 15. pre.save_edit: an offline save edit between two games (card saveedit, 2026-12-10)
+
+A scenario may declare `pre.save_edit` to edit the hero's `.d2s` FILE after the prep game has saved and quit and before the bot's game starts. No game memory is written (no `debug` verb); it is a SETUP-class write (ADR 0014, docs/cheats.md): ledgered with a reason in `setup-ledger.jsonl` (one line per write, `save-edit ...`, the reason names the scenario), the setup is tagged `CHEATED` and `save-edit`, and the run is mechanics only, never a gate or baseline. Test tooling, no bot behaviour. Code: `internal/scenario/saveedit.go` (pure `ApplySaveEdit`), `cmd/d2scenario/run.go` (`applySaveEditFile`).
+
+Fields (V offsets: internal/cheat/d2s, read back with raw offsets in the unit tests): `progression` (header byte 0x25), `difficulty` + `act` (byte 0xa8+d = 0x80|act, bit 7 cleared on the others), `quests` (`difficulty`, `record` 0 to 47, `word`: the 16-bit quest word of that difficulty, decimal in JSON; Eve of Destruction record 40 = 8193 = 0x2001 as game.exe writes it, progression 5 x (d+1), decomp76). Refused at load: an empty edit, a difficulty outside normal/nightmare/hell, act outside 0 to 4, a record outside 0 to 47, a repeated record, a field start (its game stays open), and `from_save` (a changed hero is CHEATED). Not done (U): whether the game rewrites byte 0x25 on its own exit; a live load of an edited save.
+
+Row snippet for `drill.act5.baal-restart` (replaces its `pre`, dropping the `debug quest set 40` verb):
+`"pre": {"hero_profile":"banked","start":"town","level":60,"gold":20000,"save_edit":{"progression":5,"difficulty":"normal","act":4,"quests":[{"difficulty":"normal","record":40,"word":8193}]}}`
