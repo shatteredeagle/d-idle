@@ -110,7 +110,11 @@ func summoner() *Script {
 // never teleports in the lair (Anchor.Teleport is false, kiting walks): a deliberate choice, see docs/fixlair.md. A town
 // portal out is fine. Duriel is melee only, slow-ish (V velocity 10) and carries Holy Freeze
 // (S): cold damage and slow while close, so the script steps away when hurt and kites between two relative points.
-// Normal stats V: 4757 life, cold resist 50, level 22; floor 24 from runs.json.
+// Normal stats: the "4757 life" once quoted here is the table percent, not life; as spawned in the lair (area 73,
+// LoD) life is 3,995 / 55,799 / 84,524, defence 112 / 907 / 2,044, cold resist 50 / 75 / 95 (Hell physical 50)
+// (decomp64, S). Floor 24 from runs.json. His melee think picks Smite, Jab and A1 about a third each, never A2 or
+// Charge. UNVERIFIED/WRONG BASIS: see decomp64 B2 (no resists modelled) and B6 (stun plus swing burst in Hell is
+// 255 to 355 damage). Tyrael stands in the lair (area 73), not the tomb chamber (B4).
 func duriel() *Script {
 	return withLines(&Script{
 		Name: NameDuriel, Act: 2, Arena: AreaDurielsLair,
@@ -131,7 +135,8 @@ func duriel() *Script {
 // ColdAura steps away from the boss while it stands within near subtiles and life is under pct: Duriel's Holy Freeze
 // chills and slows in melee range, so a hurt, chilled character leaves the aura instead of trading blows. Cooldown
 // stops the script from dancing instead of attacking. U: the aura radius (near) and whether the chill state can be
-// read (it cannot yet, so life stands in for it).
+// read (it cannot yet, so life stands in for it). UNVERIFIED/WRONG BASIS: see decomp64 B3: the duriel() radius 7 is
+// short of the aura reach of 10 to 11 subtiles (level 5/5/6, decomp58c); left unchanged here.
 func ColdAura(near, away, pct int) Hazard {
 	return Hazard{Name: "cold-aura", Cooldown: 4 * time.Second, Do: Response{Kind: RespStepAway, Radius: away},
 		Detect: func(c Ctx) bool {
