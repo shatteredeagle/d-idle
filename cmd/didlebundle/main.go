@@ -477,7 +477,7 @@ func run(ctx context.Context, args []string, d deps) int {
 		Started: d.clock().UTC().Format(time.RFC3339), Version: bundleVersion, Data: l.Data, Game: rep.Verdict}, d.clock)
 	keeper.write()
 	if d.StartTray != nil && trayWanted(d, goos) && trayEnabled(set, d.Getenv) {
-		d.StartTray(d.Exe, l.Data) // the hidden tray helper (Windows: ends with this launcher; Linux: stays, one per data folder)
+		d.StartTray(d.Exe, l.Data) // the hidden tray helper (every platform: it outlives the launcher and `didle stop`, one per data folder, until Quit d.idle, `didle tray off` or logoff)
 	}
 	runCtx, cancelRun := context.WithCancel(ctx)
 	defer cancelRun()

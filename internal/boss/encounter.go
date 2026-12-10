@@ -145,6 +145,9 @@ func (e *Encounter) crowdAround(v View) int {
 type Hero struct {
 	Class string
 	Melee bool
+	// Hardcore reads the winning row through Encounter.ForMode("hardcore") (ADR 0035). A row without a modes.hardcore block is
+	// returned unchanged, so a false or true value alike changes nothing until a row carries values.
+	Hardcore bool
 }
 
 func (h Hero) style() string {
@@ -311,6 +314,13 @@ func pickEncounter(boss string, h Hero) (Encounter, bool, error) {
 			best, bestN = e, n
 		}
 	}
+	if bestN >= 0 && h.Hardcore {
+		m, err := best.ForMode("hardcore")
+		if err != nil {
+			return Encounter{}, false, err
+		}
+		best = m
+	}
 	return best, bestN >= 0, nil
 }
 
@@ -402,7 +412,7 @@ func (r *runner) pickEncounter(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	r.enc = r.encounter(Hero{Class: v.Class, Melee: v.Melee})
+	r.enc = r.encounter(Hero{Class: v.Class, Melee: v.Melee, Hardcore: v.Hardcore})
 	r.encPicked = true
 	return nil
 }
