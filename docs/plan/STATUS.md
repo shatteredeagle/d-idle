@@ -336,6 +336,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7d5dbac33 12-10 08:23 `Merge agent/drills: Merge branch 'main' into drills` (drills)
+- 0db9af646 12-10 08:21 `Merge branch 'main' into drills` (-)
 - d9c08f7a0 12-10 08:17 `Merge agent/denarm: Merge branch 'main' into denarm` (denarm)
 - de5d6691b 12-10 08:17 `Merge agent/gateown: Merge branch 'main' into gateown` (gateown)
 - 32de3f750 12-10 08:14 `Merge branch 'main' into denarm` (-)
@@ -344,6 +346,4 @@
 - d1d9b7703 12-10 08:13 `Merge branch 'main' into dangerdoc` (-)
 - bb2794450 12-10 08:09 `Merge agent/pgnight: Merge branch 'main' into pgnight` (pgnight)
 - 83f707009 12-10 08:09 `Merge agent/soakbind: Merge branch 'main' into soakbind` (soakbind)
-- f0d3bedfc 12-10 08:07 `Merge branch 'main' into pgnight` (-)
-- cb2232e00 12-10 08:07 `Merge branch 'main' into soakbind` (-)
 <!-- statusgen:end -->

@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 600 | 145 | 10 | 2 | 289 | 0 | 154 | 24% | 2026-12-10 | 245 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 601 | 145 | 10 | 2 | 290 | 0 | 154 | 24% | 2026-12-10 | 245 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-5 Vault tabs | 40 | 31 | 0 | 0 | 5 | 0 | 4 | 78% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs, TASK-25714 vaultgold, TASK-25770 vaultaudit |
 | m-14 Proving Ground and lab | 130 | 111 | 2 | 0 | 5 | 0 | 10 | 85% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
 | m-25 Fidelity gates | 30 | 16 | 0 | 0 | 1 | 0 | 6 | 53% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |

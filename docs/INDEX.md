@@ -307,6 +307,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [builds-catalog.md](builds-catalog.md): Build catalogue (build text and stars) (status: current (card buildcatalog). One file, `internal/plandata/build-catalog.json`, loaded by...)
 - [builds-endgame.md](builds-endgame.md): Endgame builds (clvl 2-90, Normal -> Nightmare -> Hell), one per class (agent BUILDS80)
 - [buildv3.md](buildv3.md): BUILDV3: the fresh Sorceress skill table, rewritten to the order the leveler follows (status: table shipped OPT-IN by name (`fallback-lightning-v3`); the default of a fresh Sorceress stays...)
+- [bundle-drills.md](bundle-drills.md): Bundle drills: update path and first hour (status: current (card drills, weekly review 2026-12-09 action A-5). Tags: V = the self-tests pass offline with...)
 - [campaign.md](campaign.md): Campaign: the guided journey (status: SUPERSEDED 2026-11-17 (quest board slice S9, docs/questboard.md "Journey retired"): the Journey chapters,...)
 - [capabilities.md](capabilities.md): What the current build can and cannot do (status: refreshed 2026-11-01 (card capdocs, docs only; first written by card readmedocs; nothing here was run...)
 - [champions.md](champions.md): Champions are elite, not bosses (status: the "G1/G2 check" obligation for shared code is retired (ADR 0013, amended by ADR 0015); verify on d2d...)
