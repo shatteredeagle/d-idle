@@ -305,6 +305,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d09173a57 12-10 17:25 `Merge agent/decomp76: Merge branch 'main' into decomp76` (decomp76)
+- 8645d824c 12-10 17:23 `Merge branch 'main' into decomp76` (-)
 - 1c335a8ba 12-10 17:23 `Merge agent/clvl30: Merge branch 'main' into clvl30` (clvl30)
 - eb3c53e6e 12-10 17:22 `Merge branch 'main' into clvl30` (-)
 - 4de14fb9d 12-10 17:22 `Merge agent/heldint: heldint: held Group 1 integration check` (heldint)
@@ -313,6 +315,4 @@
 - ce1ec9d82 12-10 17:09 `Merge agent/sealcheck: Merge branch 'main' into sealcheck` (sealcheck)
 - 7172994ec 12-10 17:08 `Merge branch 'main' into sealcheck` (-)
 - 2d10324ef 12-10 16:58 `Merge agent/whopcheck: Merge branch 'main' into whopcheck` (whopcheck)
-- 7fd350309 12-10 16:57 `Merge branch 'main' into whopcheck` (-)
-- 84a6b9b99 12-10 16:55 `Merge agent/night018: Merge branch 'main' into night018` (night018)
 <!-- statusgen:end -->
