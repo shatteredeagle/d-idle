@@ -305,6 +305,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c849a9d27 12-10 17:30 `Merge agent/decomp77: Merge branch 'main' into decomp77` (decomp77)
+- da0f1a265 12-10 17:29 `Merge branch 'main' into decomp77` (-)
 - d09173a57 12-10 17:25 `Merge agent/decomp76: Merge branch 'main' into decomp76` (decomp76)
 - 8645d824c 12-10 17:23 `Merge branch 'main' into decomp76` (-)
 - 1c335a8ba 12-10 17:23 `Merge agent/clvl30: Merge branch 'main' into clvl30` (clvl30)
@@ -313,6 +315,4 @@
 - 0a76cf30a 12-10 17:16 `Merge agent/campready: Merge branch 'main' into campready` (campready)
 - 8ab971e55 12-10 17:15 `Merge branch 'main' into campready` (-)
 - ce1ec9d82 12-10 17:09 `Merge agent/sealcheck: Merge branch 'main' into sealcheck` (sealcheck)
-- 7172994ec 12-10 17:08 `Merge branch 'main' into sealcheck` (-)
-- 2d10324ef 12-10 16:58 `Merge agent/whopcheck: Merge branch 'main' into whopcheck` (whopcheck)
 <!-- statusgen:end -->
