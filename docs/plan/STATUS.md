@@ -200,6 +200,7 @@
 | cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go`<br>`cmd/d2bot/automation.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_dash_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/bot/tuner.go`<br>`internal/automation/order_test.go` | - |
 | radfix | proposed | - | `internal/boss/act2.go`<br>`internal/quest/act2.go`<br>`internal/quest/state.go` | - |
 | durfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md` | - |
+| decomp65 | in-progress | - | `docs/research/decomp65-act2-staff-chain-2026-12-10.md`<br>`tools/emu/d65_*`<br>`docs/research/data/decomp65-*` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | decomp61e | in-progress | - | `docs/upstream/drafts/sandraider-fire-hit.md` | `fork-branch:didle/sandraider-firehit-pr` |
@@ -285,14 +286,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5285e5bbc 12-10 14:03 `Merge agent/decomp65: Merge branch 'main' into decomp65` (decomp65)
 - dea700d01 12-10 14:03 `Merge agent/cfgorder: Merge branch 'main' into cfgorder` (cfgorder)
 - e37954beb 12-10 14:03 `Merge agent/durfix: Merge branch 'main' into durfix` (durfix)
+- ba061c10e 12-10 14:00 `Merge branch 'main' into decomp65` (-)
 - 8f94d145b 12-10 14:00 `Merge branch 'main' into cfgorder` (-)
 - e00650e12 12-10 14:00 `Merge branch 'main' into durfix` (-)
 - b1603ca52 12-10 13:54 `Merge agent/shipdigest: Merge branch 'main' into shipdigest` (shipdigest)
 - 555b8fc84 12-10 13:54 `Merge agent/radfix: Merge branch 'main' into radfix` (radfix)
 - 6cb592f69 12-10 13:54 `Merge agent/decomp64: Merge branch 'main' into decomp64` (decomp64)
 - be0c09124 12-10 13:52 `Merge branch 'main' into shipdigest` (-)
-- cedcbd3a4 12-10 13:52 `Merge branch 'main' into radfix` (-)
-- 677ff333e 12-10 13:52 `Merge branch 'main' into decomp64` (-)
 <!-- statusgen:end -->
