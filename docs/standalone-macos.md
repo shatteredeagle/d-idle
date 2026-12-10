@@ -65,7 +65,7 @@ DEPLOY_HOST=user@host tools/macdeploy.sh --dry-run didle-X.Y.Z-darwin-arm64.tar.
 DEPLOY_HOST=user@host tools/macdeploy.sh didle-X.Y.Z-darwin-arm64.tar.gz             # scp, unpack to ~/didle-X.Y.Z, xattr -dr com.apple.quarantine
 ```
 
-**On the Mac, by hand.** Put the Diablo II 1.14d game folder on the Mac (it is never in the bundle), then `~/didle-X.Y.Z/didle --terminal` for the first run (or `--setup`), `~/didle-X.Y.Z/didle --background`, `~/didle-X.Y.Z/didle status`, `didle stop`. For an overnight soak run `tools/macsoak.sh --bundle ~/didle-X.Y.Z --game <folder> --name <hero> --class <class> --hours 8` (samples `status --json` every 10 minutes; `--dry-run` shows the plan).
+**On the Mac, by hand.** Put the Diablo II 1.14d game folder on the Mac (it is never in the bundle), then `~/didle-X.Y.Z/didle --terminal` for the first run (or `--setup`), `~/didle-X.Y.Z/didle --background`, `~/didle-X.Y.Z/didle status`, `didle stop`. For an overnight soak run `tools/macsoak.sh --bundle ~/didle-X.Y.Z --game <folder> --name <hero> --class <class> --hours 8` (add `--effcfg-bin <effcfg built from the tag commit> --bundle-sha256 <tarball sha>` to bind the effective config hash, criterion 9; samples `status --json` every 10 minutes; `--dry-run` shows the plan).
 
 **Check by hand:**
 1. Gatekeeper: a release archive or the dmg is notarized and opens normally. Only an ad hoc test build makes Finder say the developer cannot be verified; the `xattr -dr com.apple.quarantine` the script runs avoids it, otherwise right-click, Open, or System Settings, Privacy and Security, Open Anyway.
