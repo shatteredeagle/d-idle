@@ -7,7 +7,7 @@ param(
   [Parameter(Mandatory)][string]$Game,     # game folder (copy of the owner's 1.14d files)
   [Parameter(Mandatory)][string]$Out,      # folder for samples.log
   [string]$Name = 'Winsoak', [string]$Class = 'Sorceress',
-  [int]$Samples = 30, [int]$Interval = 60, [int]$Settle = 20
+  [int]$Samples = 30, [int]$Interval = 60, [int]$Settle = 45
 )
 $ErrorActionPreference = 'Continue'
 $didle = Join-Path $Bundle 'didle.exe'
@@ -103,7 +103,7 @@ for ($i = 1; $i -le $Samples; $i++) {
   if (Test-Path (Join-Path $Out 'stop.now')) { Note 'stop requested by the head box'; break }
 }
 Note 'stopping'
-& $didle stop *>> $log
+& $didle stop 2>&1 | ForEach-Object { Add-Content -LiteralPath $log -Value ([string]$_) -Encoding ASCII }  # not *>>: that writes UTF-16 into an ASCII file
 Note "stop exit $LASTEXITCODE"
 Start-Sleep -Seconds $Settle
 $left = @(InBundle)

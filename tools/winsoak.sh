@@ -139,7 +139,8 @@ winps "\$a = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headles
 note "started task $task: $samples samples every ${interval}s (mode $mode)"
 
 # 5. watch: fetch samples.log, judge with macsoak's tripwires
-fetch() { scp -q "${SSHO[@]}" "$V:$drill/out/samples.log" "$out/samples.log" 2>/dev/null; }
+# Windows writes CRLF; the verdict compares exact field values, so strip CR and any stray NUL
+fetch() { scp -q "${SSHO[@]}" "$V:$drill/out/samples.log" "$out/samples.log" 2>/dev/null && tr -d '\r\000' < "$out/samples.log" > "$out/samples.tmp" && mv "$out/samples.tmp" "$out/samples.log"; }
 stopped=""; deadline=$(( $(date +%s) + samples * interval + 900 )); next=0
 while [ "$(date +%s)" -lt "$deadline" ]; do
   sleep 30
@@ -156,7 +157,7 @@ done
 for _ in $(seq 1 12); do [ "$(winps "if (Test-Path '$drill/out/done') { 'done' } else { 'running' }" | tail -n 1 | tr -d '\r ')" = done ] && break; sleep 10; done
 fetch || die 5 "no samples.log on the PC"
 scp -q "${SSHO[@]}" "$V:$drill/out/d2bot.*" "$out/" 2>/dev/null; chmod 600 "$out"/* 2>/dev/null
-left=$(winps "(Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) }).Count" | tail -n 1 | tr -d '\r ')
+left=$(winps "@(Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) }).Count" | tail -n 1 | tr -d '\r ')
 [ "$left" = 0 ] && note "no process of the drill folder left (V)" || note "WARNING: $left processes of the drill folder still run"
 if [ "$left" != 0 ]; then winps "Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" >/dev/null; fi
 
