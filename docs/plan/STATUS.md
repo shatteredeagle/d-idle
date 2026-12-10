@@ -238,6 +238,7 @@
 | tunefix | proposed | - | `internal/bot/tuner.go`<br>`internal/bot/tuner_test.go`<br>`internal/bot/tuner_charsel_test.go`<br>`internal/effcfg`<br>`cmd/effcfg`<br>`docs/tuning-saved-file.md` | - |
 | zeromod | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go` | - |
 | vaultaudit | proposed | - | `docs/research/vault-actions-audit-2026-12-09.md` | - |
+| vaulttab | proposed | - | `internal/vault/tabs.go`<br>`internal/vaulttabs`<br>`internal/automation`<br>`internal/effcfg`<br>`internal/vaultkeep`<br>`internal/bulkid`<br>`internal/watch`<br>`cmd/d2bot/vaultkeep.go`<br>`cmd/d2bot/vaultpage.go`<br>`cmd/d2bot/vaulttidy.go`<br>`internal/env/tuning_loot.go`<br>`data/unlocks/automations.json`<br>`data/darklaunch/loot.vaultTidyAuto.json`<br>`release/features.json`<br>`docs/automation-unlocks.md`<br>`docs/knobs.md`<br>`tools/uishots`<br>`tools/provingground/scenarios/apppreset.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`docs/ui-design-system.md`<br>`docs/vault.md`<br>`data/vault/tabs.json` | - |
 | vaultorders | in-progress | - | `internal/vaultkeep`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/vaultorders.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultorders_ui_test.go`<br>`internal/watch/testdata`<br>`cmd/d2bot/vaultkeep.go`<br>`docs/vault.md`<br>`internal/watch/assetbudget_test.go` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
@@ -326,14 +327,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b722f5e2 12-09 20:05 `Merge agent/vaulttab: Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
+- 382fb9f38 12-09 20:00 `Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
 - 73d65d6d3 12-09 19:52 `Merge agent/vaultorders: Merge origin/main into vaultorders` (vaultorders)
 - ef0fd7eb8 12-09 19:47 `Merge origin/main into vaultorders` (-)
 - 38bb412b1 12-09 19:40 `Merge agent/vaultwords: vaultwords: fit the vault asset budget after merge` (vaultwords)
+- 48b28e931 12-09 19:36 `Merge remote-tracking branch 'origin/main' into agent/vaulttab` (-)
 - 58b572cba 12-09 19:30 `Merge remote-tracking branch 'origin/main' into agent/vaultorders` (-)
 - bdf8bc2a0 12-09 19:29 `vaultwords: merge origin/main (keep vaulttip and word fixes)` (vaultwords)
+- b860143d7 12-09 19:21 `Merge origin/main into vaulttab` (vaulttab)
 - 25df4bd86 12-09 19:14 `Merge agent/vaulttip: vaulttip3: Vault tooltip shows the engine's sell price; unknown properties get a fallback line` (vaulttip)
-- c2b8ad25c 12-09 19:02 `Merge agent/vaultaudit: vaultaudit: fill card result` (vaultaudit)
-- d6967091a 12-09 18:07 `Merge agent/qwait: Merge branch 'main' into qwait` (qwait)
-- f2523bd27 12-09 18:07 `Merge agent/zeromod: Merge branch 'main' into zeromod` (zeromod)
-- 810d2423f 12-09 18:04 `Merge branch 'main' into qwait` (-)
 <!-- statusgen:end -->

@@ -35,6 +35,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | respec.driver | by_design | 2026-12-04 | 2026-12-22 | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
 | route.roadFloorsOff | by_design | 2026-12-08 | 2026-12-22 | Phase-2 Earned rows level.fresh-andariel-b-nofloor (both classes) against the control level.fresh-andariel-b (8 of 8 kills, 0 deaths): no more deaths, and time to Andariel not longer |
 | town.plan | enabled | 2026-11-20 | 2026-12-22 | Stage 2 scenario set green; scenario/drill green, then flip on the sandboxes with a 24 h invariant-monitor watch and automatic revert on a hard breach; stages 3, 4, 5 the same, one at a time (no owner look; synthetic proof per stage, ADR 0028 amended 2026-11-28) |
+| loot.vaultTidyAuto | by_design | 2026-12-09 | 2026-12-23 | Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit. |
 | items.advisor | enabled | 2026-11-27 | 2026-12-28 | d2-sme reviews the advice lines for each class on a real stock; the bot-side stock gatherer is wired; advice stays lines only (no item moves) without an owner go. |
 | boss.retreat | by_design | 2026-12-03 | 2026-12-31 | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 
@@ -44,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-5 Vault tabs | 38 | 31 | 1 | 0 | 3 | 0 | 3 | 82% | 2026-12-10 | 1 | TASK-25774 vaultorders, TASK-1333 fam-vaulttabs, TASK-25714 vaultgold |
+| m-5 Vault tabs | 39 | 31 | 1 | 0 | 3 | 0 | 4 | 79% | 2026-12-10 | 1 | TASK-25774 vaultorders, TASK-1333 fam-vaulttabs, TASK-25714 vaultgold |
 | (none) no milestone | 593 | 145 | 9 | 2 | 288 | 0 | 149 | 24% | 2026-12-09 | 245 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-10 Backlog and merge tooling | 32 | 26 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-09 | 0 | TASK-25713 clfix |
 | m-14 Proving Ground and lab | 127 | 111 | 2 | 0 | 5 | 0 | 7 | 87% | 2026-12-09 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
