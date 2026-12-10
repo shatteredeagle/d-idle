@@ -1,0 +1,112 @@
+seed 1 level 66 walk 15180 tiles [(45, 142, 110)] objs []
+  from 5:45@142,110 
+seed 1 level 67 walk 46944 tiles [(45, 202, 290)] objs [('orifice', 278, 43)]
+  from 5:45@202,290 orifice=299
+seed 1 level 68 walk 16210 tiles [(45, 197, 85)] objs []
+  from 5:45@197,85 
+seed 1 level 69 walk 12059 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 1 level 70 walk 27184 tiles [(45, 282, 210)] objs []
+  from 5:45@282,210 
+seed 1 level 71 walk 12547 tiles [(45, 117, 85)] objs []
+  from 5:45@117,85 
+seed 1 level 72 walk 11613 tiles [(45, 282, 140)] objs []
+  from 5:45@282,140 
+seed 2 level 66 walk 38002 tiles [(45, 362, 220)] objs [('orifice', 43, 203)]
+  from 5:45@362,220 orifice=321
+seed 2 level 67 walk 28337 tiles [(45, 122, 210)] objs []
+  from 5:45@122,210 
+seed 2 level 68 walk 14598 tiles [(45, 117, 85)] objs []
+  from 5:45@117,85 
+seed 2 level 69 walk 12917 tiles [(45, 117, 130)] objs []
+  from 5:45@117,130 
+seed 2 level 70 walk 11665 tiles [(45, 42, 210)] objs []
+  from 5:45@42,210 
+seed 2 level 71 walk 13179 tiles [(45, 142, 110)] objs []
+  from 5:45@142,110 
+seed 2 level 72 walk 16150 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 3 level 66 walk 43245 tiles [(45, 302, 415)] objs [('orifice', 338, 458)]
+  from 5:45@302,415 orifice=311
+seed 3 level 67 walk 13567 tiles [(45, 197, 130)] objs []
+  from 5:45@197,130 
+seed 3 level 68 walk 16060 tiles [(45, 107, 85)] objs []
+  from 5:45@107,85 
+seed 3 level 69 walk 12893 tiles [(45, 142, 110)] objs []
+  from 5:45@142,110 
+seed 3 level 70 walk 14627 tiles [(45, 202, 210)] objs []
+  from 5:45@202,210 
+seed 3 level 71 walk 31166 tiles [(45, 347, 165)] objs []
+  from 5:45@347,165 
+seed 3 level 72 walk 16504 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 4 level 66 walk 11883 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 4 level 67 walk 11363 tiles [(45, 42, 210)] objs []
+  from 5:45@42,210 
+seed 4 level 68 walk 42266 tiles [(45, 267, 165)] objs [('orifice', 613, 258)]
+  from 5:45@267,165 orifice=417
+seed 4 level 69 walk 29469 tiles [(45, 202, 300)] objs []
+  from 5:45@202,300 
+seed 4 level 70 walk 12384 tiles [(45, 22, 270)] objs []
+  from 5:45@22,270 
+seed 4 level 71 walk 13751 tiles [(45, 142, 95)] objs []
+  from 5:45@142,95 
+seed 4 level 72 walk 12284 tiles [(45, 117, 130)] objs []
+  from 5:45@117,130 
+seed 5 level 66 walk 13826 tiles [(45, 142, 95)] objs []
+  from 5:45@142,95 
+seed 5 level 67 walk 16982 tiles [(45, 197, 130)] objs []
+  from 5:45@197,130 
+seed 5 level 68 walk 45136 tiles [(45, 277, 85)] objs [('orifice', 453, 18)]
+  from 5:45@277,85 orifice=252
+seed 5 level 69 walk 27930 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 5 level 70 walk 12997 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 5 level 71 walk 12958 tiles [(45, 197, 5)] objs []
+  from 5:45@197,5 
+seed 5 level 72 walk 10732 tiles [(45, 222, 95)] objs []
+  from 5:45@222,95 
+seed 6 level 66 walk 14602 tiles [(45, 142, 95)] objs []
+  from 5:45@142,95 
+seed 6 level 67 walk 24600 tiles [(45, 202, 290)] objs []
+  from 5:45@202,290 
+seed 6 level 68 walk 13431 tiles [(45, 187, 5)] objs []
+  from 5:45@187,5 
+seed 6 level 69 walk 13593 tiles [(45, 142, 175)] objs []
+  from 5:45@142,175 
+seed 6 level 70 walk 38929 tiles [(45, 282, 210)] objs [('orifice', 438, 123)]
+  from 5:45@282,210 orifice=226
+seed 6 level 71 walk 12958 tiles [(45, 117, 85)] objs []
+  from 5:45@117,85 
+seed 6 level 72 walk 15311 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 7 level 66 walk 11721 tiles [(45, 117, 210)] objs []
+  from 5:45@117,210 
+seed 7 level 67 walk 11198 tiles [(45, 22, 110)] objs []
+  from 5:45@22,110 
+seed 7 level 68 walk 12844 tiles [(45, 107, 85)] objs []
+  from 5:45@107,85 
+seed 7 level 69 walk 39029 tiles [(45, 202, 380)] objs [('orifice', 43, 123)]
+  from 5:45@202,380 orifice=407
+seed 7 level 70 walk 15715 tiles [(45, 42, 210)] objs []
+  from 5:45@42,210 
+seed 7 level 71 walk 25350 tiles [(45, 222, 110)] objs []
+  from 5:45@222,110 
+seed 7 level 72 walk 13977 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 8 level 66 walk 13463 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 8 level 67 walk 11131 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 8 level 68 walk 27954 tiles [(45, 267, 85)] objs []
+  from 5:45@267,85 
+seed 8 level 69 walk 45805 tiles [(45, 222, 255)] objs [('orifice', 178, 538)]
+  from 5:45@222,255 orifice=309
+seed 8 level 70 walk 11941 tiles [(45, 42, 130)] objs []
+  from 5:45@42,130 
+seed 8 level 71 walk 16004 tiles [(45, 187, 5)] objs []
+  from 5:45@187,5 
+seed 8 level 72 walk 17354 tiles [(45, 277, 130)] objs []
+  from 5:45@277,130 
