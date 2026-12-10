@@ -562,7 +562,7 @@
    "id": "act3_done",
    "taskId": "act3_complete",
    "title": "Take the red portal to Act 4",
-   "blurb": "The portal exists only in the game of the kill.",
+   "blurb": "Hop to Act 4: the hero takes the red portal by itself after the first Mephisto kill; not while farming him. The portal exists only in the game of the kill.",
    "act": 3,
    "difficulties": [
     "normal",
@@ -593,8 +593,9 @@
     5
    ],
    "risk": "hazard",
-   "autoStart": "never",
+   "autoStart": "firstKill",
    "tags": {
+    "autoStart": "I owner exception 2026-12-10 (chat) to ADR 0036 start taps: only this hop; V data, U live (portal in the kill's game)",
     "requires": "S internal/task/act3.go act3HopNodes (the portal exists only in the game of the kill; a restarted bot fights Mephisto again, U)",
     "minutes": "I"
    },

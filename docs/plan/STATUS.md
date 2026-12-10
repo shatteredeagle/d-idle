@@ -70,7 +70,6 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
-| towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
 | fam-dlv | proposed | - | `backlog/` | - |
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
@@ -171,7 +170,7 @@
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
-| gateglobs | proposed | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
+| gateglobs | queued | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
@@ -180,11 +179,25 @@
 | storagesurvey3 | in-progress | - | `docs/research/lab-storage-cleanup-pass2-2026-12-10.md` | - |
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |
 | g2prep | in-progress | - | `tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
+| winpsfix | proposed | - | `tools/winsoak.sh`<br>`tools/winsoak-win.ps1`<br>`docs/probes/windows-smoke-0.1.6-2026-12-10.md`<br>`docs/probes/windows-soak-0.1.6-2026-12-10.md` | - |
 | refuted58 | proposed | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md` | - |
+| decomp60 | in-progress | - | `docs/research/decomp60-summoner-skills-2026-12-10.md`<br>`tools/emu/d60_*`<br>`docs/research/data/decomp60-*` | - |
+| hcwire | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/types.go`<br>`internal/boss/hcwire_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/hcwire_test.go`<br>`internal/bot/mode.go`<br>`internal/bot/death.go`<br>`internal/bot/loop.go`<br>`internal/bot/actgate.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/hcadapter_test.go`<br>`docs/modevars.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
+| summfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-30510 - summfix-summoner-script-comments.md` | - |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
+| act34auto | proposed | - | `data/questboard/act3.json`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_hop_test.go`<br>`internal/questboard/def.go`<br>`internal/questboard/desk.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`docs/questboard.md`<br>`internal/watch/testdata/quests/` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
+| decomp61 | in-progress | - | `docs/research/decomp61-fire-hit-tohit-2026-12-10.md`<br>`tools/emu/d61_*`<br>`docs/research/data/decomp61-*` | - |
+| decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
+| integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
+| decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
+| cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
+| shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md` | - |
+| cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
+| nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
+| glossprop | in-progress | - | `docs/research/glossary-proposals-2026-12-10.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
@@ -265,14 +278,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 6f410135b 12-10 11:56 `Merge agent/gateglobs: Merge branch 'main' into gateglobs` (gateglobs)
-- ae3a62dd6 12-10 11:54 `Merge branch 'main' into gateglobs` (-)
-- 25bfdb1d0 12-10 11:54 `Merge agent/storagesurvey4: Merge branch 'main' into storagesurvey4` (storagesurvey4)
-- 3793a3ab1 12-10 11:52 `Merge branch 'main' into storagesurvey4` (-)
-- 1752b123f 12-10 11:52 `Merge agent/decisions1210b: decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm` (decisions1210b)
-- d1ac90832 12-10 11:35 `Merge branch 'main' into gateglobs` (-)
-- 0c5a08eec 12-10 11:33 `Merge agent/storagesurvey3: Merge branch 'main' into storagesurvey3` (storagesurvey3)
-- 68f66424f 12-10 11:32 `Merge agent/act2m4: act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback` (act2m4)
-- 4e148a9c4 12-10 11:31 `Merge branch 'main' into storagesurvey3` (-)
-- 5c3e1a037 12-10 11:15 `Merge branch 'main' into gateglobs` (-)
+- 72217e79c 12-10 13:33 `Merge agent/glossprop: Merge branch 'main' into glossprop` (glossprop)
+- d93512d3d 12-10 13:32 `Merge branch 'main' into glossprop` (-)
+- 329ccf133 12-10 13:20 `Merge agent/act34auto: Merge branch 'main' into act34auto` (act34auto)
+- 71792a8f0 12-10 13:17 `Merge branch 'main' into act34auto` (-)
+- 3a3f0f1ce 12-10 13:17 `Merge agent/nightpre: Merge branch 'main' into nightpre` (nightpre)
+- d3b4f18ca 12-10 13:13 `Merge branch 'main' into nightpre` (-)
+- 5b200690d 12-10 13:08 `Merge agent/decomp62: Merge branch 'main' into decomp62` (decomp62)
+- f307326e5 12-10 13:07 `Merge agent/decomp61: Merge branch 'main' into decomp61` (decomp61)
+- 6483444c3 12-10 13:07 `Merge agent/towerguard: Merge branch 'main' into towerguard` (towerguard)
+- ca2be4946 12-10 13:07 `Merge agent/winfix: Merge branch 'main' into winpsfix` (winfix)
 <!-- statusgen:end -->

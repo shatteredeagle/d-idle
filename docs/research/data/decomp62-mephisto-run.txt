@@ -1,0 +1,29 @@
+first kill, Normal {'killer_bits': [0, 11, 13], 'others': [], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 1, 'game_bit13': True, 'drops': [('drop', 536881072, 544437101)], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 1, 'timer': [(6014752, 12)], 'log': [], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+repeat kill, Normal (bit 0 already set) {'killer_bits': [0], 'others': [], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 0, 'game_bit13': True, 'drops': [], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 0, 'timer': [(6014752, 12)], 'log': [], 'cues': 0, 'partycb': 0, 'gate_id': 1365}
+first kill in Nightmare, bit 0 set in Normal only {'killer_bits': [0, 11, 13], 'others': [], 'bit0_by_diff': [True, True, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 1, 'game_bit13': True, 'drops': [('drop', 536881072, 544437101)], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 1, 'timer': [(6014752, 12)], 'log': [], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+first kill in Hell, bit 0 set in Normal and Nightmare {'killer_bits': [0, 11, 13], 'others': [], 'bit0_by_diff': [True, True, True], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 1, 'game_bit13': True, 'drops': [('drop', 536881072, 544437101)], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 1, 'timer': [(6014752, 12)], 'log': [], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+repeat kill with report pending (bits 0, 0xb) {'killer_bits': [0, 11], 'others': [], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 0, 'game_bit13': True, 'drops': [], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 0, 'timer': [(6014752, 12)], 'log': [], 'cues': 0, 'partycb': 0, 'gate_id': 1365}
+first kill, bit 0xb already set {'killer_bits': [0, 11, 13], 'others': [], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 0, 'game_bit13': True, 'drops': [], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 1, 'timer': [(6014752, 12)], 'log': [], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+record closed (+9 = 0) {'killer_bits': [], 'others': [], 'bit0_by_diff': [False, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 0, 'owed': 0, 'game_bit13': True, 'drops': [], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 0, 'timer': [], 'log': [], 'cues': 0, 'partycb': 0, 'gate_id': 1365}
+hellgate never made (data+1 = 0) {'killer_bits': [0, 11, 13], 'others': [], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 1, 'game_bit13': True, 'drops': [('drop', 536881072, 544437101)], 'drop_code': 544437101, 'modes': [], 'events': [], 'progress': 1, 'timer': [(6014752, 12)], 'log': [], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+merc kills {'killer_bits': [0, 11, 13], 'others': [], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 1, 'game_bit13': True, 'drops': [('drop', 536881072, 544437101)], 'drop_code': 544437101, 'modes': [(536880240, 1)], 'events': [(1, 5030)], 'progress': 1, 'timer': [(6014752, 12)], 'log': [], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+party: one in Durance 3, one in the town {'killer_bits': [0, 11, 13], 'others': [[0, 11, 13], [14]], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 2, 'game_bit13': True, 'drops': [('drop', 536882224, 544437101), ('drop', 536882224, 544437101)], 'drop_code': 544437101, 'modes': [(536881392, 1)], 'events': [(1, 5030)], 'progress': 2, 'timer': [(6014752, 12)], 'log': [(20, 0)], 'cues': 2, 'partycb': 2, 'gate_id': 1365}
+party: one in Durance 3 with bit 0 set {'killer_bits': [0, 11, 13], 'others': [[0]], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 1, 'game_bit13': True, 'drops': [('drop', 536881648, 544437101)], 'drop_code': 544437101, 'modes': [(536880816, 1)], 'events': [(1, 5030)], 'progress': 1, 'timer': [(6014752, 12)], 'log': [], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+party: one in Durance 2 {'killer_bits': [0, 11, 13], 'others': [[14]], 'bit0_by_diff': [True, False, False], 'rec_state': 6, 'data_c': 2, 'data0': 1, 'owed': 1, 'game_bit13': True, 'drops': [('drop', 536881648, 544437101)], 'drop_code': 544437101, 'modes': [(536880816, 1)], 'events': [(1, 5030)], 'progress': 1, 'timer': [(6014752, 12)], 'log': [(20, 0)], 'cues': 1, 'partycb': 1, 'gate_id': 1365}
+hellgate InitFn: level 102 record data+0xc 0 -> mode [0] data+1 1 data+4 0x600
+hellgate InitFn: level 102 record data+0xc 5 -> mode [5] data+1 1 data+4 0x600
+hellgate InitFn: level 102 record data+0xc 2 -> mode [2] data+1 1 data+4 0x600
+hellgate InitFn: level 102 record data+0xc 2 -> mode [2] data+1 1 data+4 0x600
+hellgate InitFn: level 104 record data+0xc 0 -> mode [2] data+1 0 data+4 0x0
+bridge InitFn: record data+0x10 0 -> mode [0] event7 [(7, 5020)]
+bridge InitFn: record data+0x10 2 -> mode [2] event7 []
+hellgate OperateFn: no bits -> [((), ())]
+hellgate OperateFn: bit 0 -> [(('transfer', 'moveto'), (103,))]
+hellgate OperateFn: bit 13 -> [(('transfer', 'moveto'), (103,))]
+hellgate OperateFn: bit 14 only -> [((), ())]
+hellgate OperateFn: bit 11 only -> [((), ())]
+hellgate OperateFn: bit 0 and word 0x17 bit 0 -> [(('transfer', 'moveto'), (103,))]
+hellgate OperateFn: bit 0 but the object has no data (+0x10 = 0): []
+bind: class 242 (BaseId 242 ) -> [('record', 20), ('mod', 22, 1)]
+bind: class 704 (BaseId 242 ) -> [('mod', 22, 1), ('mod', 30, 1), ('mod', 17, 1), ('mod', 8, 1), ('mod', 6, 1)]
+done
