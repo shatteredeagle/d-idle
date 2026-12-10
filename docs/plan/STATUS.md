@@ -249,6 +249,8 @@
 | pgnight | proposed | - | `tools/provingground/nightly.sh`<br>`internal/scenario/pgpage.go`<br>`docs/process/proving-ground-status.md`<br>`docs/probes/pg-nightly-red-2026-12-10.md` | - |
 | gateown | proposed | - | `data/gates`<br>`internal/plandata/gateowners_test.go`<br>`docs/research/gates-conflicts-2026-12-08.md` | - |
 | denarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/seeds/heldout.d/denarm.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| resistown | proposed | - | `internal/questboard`<br>`data/questboard`<br>`data/gates`<br>`docs/questboard.md` | - |
+| stat35 | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go`<br>`internal/data/statdesc_real_test.go` | - |
 | act2off | proposed | - | `docs/probes/act2-offline-results-2026-12-10.md`<br>`internal/questboard/act2order_test.go` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -336,14 +338,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8a94f37a8 12-10 08:33 `Merge agent/updrun: updrun: real 0.1.5 to 0.1.6 drill record, updatedrill --channel rc` (updrun)
+- 09ae84c73 12-10 08:33 `Merge agent/resistown: Merge branch 'main' into resistown` (resistown)
+- eaaecd30e 12-10 08:33 `Merge agent/stat35: Merge branch 'main' into stat35` (stat35)
+- e8c76daf0 12-10 08:29 `Merge branch 'main' into updrun` (-)
+- d616dfe43 12-10 08:29 `Merge branch 'main' into resistown` (-)
+- 41aaf1b61 12-10 08:29 `Merge branch 'main' into stat35` (-)
 - 4f57a3413 12-10 08:25 `Merge agent/act2off: Merge branch 'main' into act2off` (act2off)
 - 688542ad8 12-10 08:23 `Merge branch 'main' into act2off` (-)
 - 7d5dbac33 12-10 08:23 `Merge agent/drills: Merge branch 'main' into drills` (drills)
 - 0db9af646 12-10 08:21 `Merge branch 'main' into drills` (-)
-- d9c08f7a0 12-10 08:17 `Merge agent/denarm: Merge branch 'main' into denarm` (denarm)
-- de5d6691b 12-10 08:17 `Merge agent/gateown: Merge branch 'main' into gateown` (gateown)
-- 32de3f750 12-10 08:14 `Merge branch 'main' into denarm` (-)
-- 0512e861d 12-10 08:14 `Merge branch 'main' into gateown` (-)
-- 333e633df 12-10 08:14 `Merge agent/dangerdoc: Merge branch 'main' into dangerdoc` (dangerdoc)
-- d1d9b7703 12-10 08:13 `Merge branch 'main' into dangerdoc` (-)
 <!-- statusgen:end -->

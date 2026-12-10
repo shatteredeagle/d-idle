@@ -6,6 +6,8 @@ import (
 	"strings"
 
 	questboarddata "d2lod-bot/data/questboard"
+	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/leveler"
 )
 
 // Reason codes: a closed list, like the survival why codes. The board shows the sentence, never a number
@@ -42,8 +44,7 @@ type DialLine struct {
 
 // KitMin is the kit floor that adds a reason (it never changes the word: items are inside the margin).
 type KitMin struct {
-	MinPotions int            `json:"minPotions"`
-	MinResist  map[string]int `json:"minResist"`
+	MinPotions int `json:"minPotions"`
 }
 
 // LoadThresholds parses and validates the embedded readiness data.
@@ -69,11 +70,6 @@ func ParseThresholds(raw []byte) (*Thresholds, error) {
 	}
 	if _, ok := t.Dials[t.DefaultDial]; !ok {
 		return nil, fmt.Errorf("questboard: readiness: defaultDial %q is not a dial", t.DefaultDial)
-	}
-	for _, d := range Difficulties {
-		if _, ok := t.Kit.MinResist[d]; !ok {
-			return nil, fmt.Errorf("questboard: readiness: kit.minResist lacks difficulty %q", d)
-		}
 	}
 	return &t, nil
 }
@@ -250,8 +246,14 @@ func (t *Thresholds) reasons(in AssessInput, r Readiness, worst *Encounter, unre
 	if h.Potions < t.Kit.MinPotions {
 		out = append(out, Reason{ReasonKitPotions, "are short of potions"})
 	}
-	if h.ResistKnown && h.LowestResist < t.Kit.MinResist[Difficulties[in.Diff]] {
-		out = append(out, Reason{ReasonKitResist, "have a weak resist"})
+	if h.ResistKnown {
+		// The resist floor has one owner, the code gate the bot enters Nightmare and Hell by (data/gates/owners.json
+		// row 1); the board asks it with the lowest read resist standing in for all four.
+		low := h.LowestResist
+		raw := leveler.RawResists(&d2.Player{Difficulty: d2.Difficulty(in.Diff), Resist: d2.Resists{Fire: low, Cold: low, Lightning: low, Poison: low}})
+		if g := leveler.ResistGate(d2.Difficulty(in.Diff), raw); !g.OK {
+			out = append(out, Reason{ReasonKitResist, "have a weak resist (" + g.Why + ")"})
+		}
 	}
 	if in.HasFloor && h.Level < in.Floor {
 		out = append(out, Reason{ReasonLevelUnder, fmt.Sprintf("are %s under the recommended %d", levels(in.Floor-h.Level), in.Floor)})

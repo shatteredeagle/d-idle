@@ -124,7 +124,7 @@ Throwaway character (test-characters rule: create it normally, no setup writes i
 
 | piece | where |
 |---|---|
-| thresholds (data) | `data/questboard/readiness.json` (`quests.readiness/1`): dial lines `enter`/`stay` per cautious/balanced/bold, kit minimums (`minPotions`, `minResist` per difficulty, U), default dial |
+| thresholds (data) | `data/questboard/readiness.json` (`quests.readiness/1`): dial lines `enter`/`stay` per cautious/balanced/bold, kit minimum (`minPotions`; the resist floor is not data here: reason `kit_resist` asks `leveler.ResistGate`, the code gate, owner decision 2026-12-10), default dial |
 | core | `internal/questboard/readiness.go`: `Thresholds.Assess(AssessInput) Readiness`, reason codes, the sentence |
 | power adapter | `internal/questboard/readiness_power.go`: `HeroFrom(power.Hero)`, `EncounterFrom(name, kind, power.Result, k)` (k = survival ledger `KZoneFor * KHeroFor`, the same division the controller does) |
 
