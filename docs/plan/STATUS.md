@@ -213,6 +213,7 @@
 | cutrehearse | in-progress | - | `docs/process/cut-0.1.7-rehearsal-2026-12-10.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
 | padfix | proposed | - | `internal/nav/pads.go`<br>`internal/nav/pads_test.go` | - |
+| decomp68 | in-progress | - | `docs/research/decomp68-act3-2026-12-10.md`<br>`tools/emu/d68_*`<br>`docs/research/data/decomp68-*` | - |
 | decomp67 | in-progress | - | `docs/research/decomp67-act-hop-2026-12-10.md`<br>`tools/emu/hp_*` | - |
 | decomp70 | in-progress | - | `docs/research/decomp70-act5-2026-12-10.md` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
@@ -295,7 +296,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
 - c35f8ec71 12-10 14:50 `Merge agent/decomp61c: Merge branch 'main' into decomp61c` (decomp61c)
+- 85f92d09c 12-10 14:48 `Merge branch 'main' into decomp68` (-)
 - b7d69c459 12-10 14:48 `Merge branch 'main' into decomp61c` (-)
 - 4248362c7 12-10 14:34 `Merge agent/hopwords: Merge branch 'main' into hopwords` (hopwords)
 - e8c5a0427 12-10 14:34 `Merge agent/decomp67: Merge branch 'main' into decomp67` (decomp67)
@@ -303,6 +306,4 @@
 - 9da7e948f 12-10 14:34 `Merge agent/padfix: Merge branch 'main' into padfix` (padfix)
 - 43cb460cf 12-10 14:32 `Merge branch 'main' into hopwords` (-)
 - f8fc371a2 12-10 14:32 `Merge branch 'main' into decomp67` (-)
-- d1fe0b8bb 12-10 14:32 `Merge branch 'main' into buildlint` (-)
-- b19709c42 12-10 14:32 `Merge branch 'main' into padfix` (-)
 <!-- statusgen:end -->
