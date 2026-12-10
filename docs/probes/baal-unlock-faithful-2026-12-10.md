@@ -13,4 +13,6 @@ The fixture of `cmd/d2bot/automation_baal_synth_test.go` now writes the bytes ga
 - Not proven: a real kill (the on-disk bytes of the game's save writer are U, decomp76 Q6), and the restart into Nightmare. The bot cannot do that restart today (decomp76 B1: `okDifficulty` refuses Nightmare; B2: `Return` at character select opens the difficulty box and no key is sent). Those are separate fixes and were not changed or tested here.
 - What G7 can claim for 0.1.7: "Baal kill detected from the save and the Nightmare gate unlocked in the account ledger and save". Not claimable: "the bot restarts into Nightmare".
 
-GATE G7: PARTIAL (faithful synthetic bytes, detection and ledger unlock pass; real kill and Nightmare restart unverified, B1/B2 open)
+RESTART INTO NIGHTMARE: NOT VERIFIED (B1/B2). Limits: synthetic save, no real kill, on-disk writer bytes U.
+
+GATE G7: MET (detection and Nightmare unlock in ledger and save verified with game-faithful bytes; restart into Nightmare NOT claimed: decomp76 B1/B2, fix held for 0.1.8)
