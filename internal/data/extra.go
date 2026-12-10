@@ -519,3 +519,27 @@ func linkSkillStates(skills []*Skill, byName map[string]*State) {
 		}
 	}
 }
+
+var monTypeCols = []string{"type", "StrPlur"}
+
+// loadMonTypeNames returns, for every montype.txt row in row order (the param of "versus <type>" lines), the StrPlur string
+// key, or the capitalised type name when the row has none (U: the game's own fallback was not read; most rows have no StrPlur).
+func loadMonTypeNames(t *Table) []string {
+	var out []string
+	for i := 0; i < t.Len(); i++ {
+		r := t.Row(i)
+		n := r.Str("StrPlur")
+		if n == "" {
+			n = "=" + titleCase(r.Str("type"))
+		}
+		out = append(out, n)
+	}
+	return out
+}
+
+func titleCase(s string) string {
+	if s == "" {
+		return s
+	}
+	return strings.ToUpper(s[:1]) + s[1:]
+}

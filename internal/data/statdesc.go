@@ -85,7 +85,12 @@ func (db *DB) StatLines(props string) []string {
 	if r := [4]*ent{byName["fireresist"], byName["lightresist"], byName["coldresist"], byName["poisonresist"]}; r[0] != nil && r[1] != nil && r[2] != nil && r[3] != nil &&
 		r[0].val == r[1].val && r[1].val == r[2].val && r[2].val == r[3].val {
 		if s := str("strModAllResistances"); s != "" {
-			add(r[0].s.DescPriority, s+" "+signedInt(r[0].val))
+			// the install's string already holds the value ("All Resistances +%d"); a string without a verb gets it appended
+			t, ok := gfmt(s, r[0].val)
+			if !ok {
+				t = s + " " + signedInt(r[0].val)
+			}
+			add(r[0].s.DescPriority, t)
 			for _, e := range r {
 				e.used = true
 			}
@@ -138,9 +143,14 @@ func (db *DB) StatLines(props string) []string {
 		add(-1, u)
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].prio > out[j].prio })
-	lines := make([]string, len(out))
-	for i, l := range out {
-		lines[i] = l.text
+	lines := make([]string, 0, len(out))
+	seen := map[string]bool{}
+	for _, l := range out {
+		// the same stat listed twice (an item property and an affix) words to one identical line; show it once
+		if !seen[l.text] {
+			seen[l.text] = true
+			lines = append(lines, l.text)
+		}
 	}
 	return lines
 }
@@ -152,8 +162,24 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		key = s.DescStrNeg
 	}
 	text := str(key)
-	if text == "" {
+	if text == "" && s.DescFunc != 27 && s.DescFunc != 28 { // those two build the line in code, the table has no string
 		return ""
+	}
+	// Some installs' strings are printf formats that already hold the value ("+%d magic damage"): the format is filled once and
+	// the number is not added a second time.
+	if hasVerb(text) {
+		switch s.DescFunc {
+		case 1, 2, 3, 4, 12:
+			if t, ok := gfmt(text, val); ok {
+				return t
+			}
+			return ""
+		case 20, 21:
+			if t, ok := gfmt(text, -val); ok {
+				return t
+			}
+			return ""
+		}
 	}
 	with := func(v string) string { // descval: 0 no value, 1 value first, 2 value after the text
 		switch s.DescVal {
@@ -198,13 +224,17 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 			out += " " + tag
 		}
 		return out
-	case 13: // class skill levels: the param is the class, one string per class (U: key)
-		if c := str("ModStr3" + string(rune('a'+param))); c != "" && param >= 0 && param < 7 {
-			return signedInt(val) + " " + c
+	case 13: // class skill levels: the param is the class id, the string is charstats StrAllSkills of that class
+		if c := db.classByID(param); c != nil {
+			if cs := str(c.StrAllSkills); cs != "" {
+				return signedInt(val) + " " + cs
+			}
 		}
-	case 14: // skill tab: param is tab + 8 * class, one string per tab holding the %d (U: key)
-		if p, ok := gfmt(str("StrSklTabItem"+strconv.Itoa((param>>3)*3+param&7+1)), val); ok && param>>3 < 7 && param&7 < 3 {
-			return p
+	case 14: // skill tab: param is tab + 8 * class (U), the string is charstats StrSkillTab1..3 of that class and holds the %d
+		if c := db.classByID(param >> 3); c != nil && param&7 < 3 {
+			if t, ok := gfmt(str(c.StrSkillTab[param&7]), val); ok {
+				return t
+			}
 		}
 	case 15: // chance to cast: param is skill*64 + level
 		if n := skill(param >> 6); n != "" {
@@ -226,28 +256,49 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		return with(strconv.Itoa(-val) + "%")
 	case 21:
 		return with(strconv.Itoa(-val))
-	case 24: // charges: param is skill*64 + level, value is current + 256 * maximum
-		if n := skill(param >> 6); n != "" {
-			if t, ok := gfmt(text, param&63, n, val&255, val>>8); ok {
+	case 11: // repair: the value is a percent of one durability point per second
+		if val > 0 {
+			if t, ok := gfmt(str("ModStre9u"), 1, (100+val-1)/val); ok {
 				return t
 			}
 		}
-	case 27, 28: // +N to one skill; 27 adds the class that owns it
+	case 22: // damage or attack rating versus a monster type: param is the montype.txt row (U: sign and percent)
+		if param >= 0 && param < len(db.MonTypeNames) {
+			n := db.MonTypeNames[param]
+			if strings.HasPrefix(n, "=") { // a literal type name, not a string key
+				n = n[1:]
+			} else {
+				n = str(n)
+			}
+			if n != "" {
+				return signedInt(val) + "% " + text + " " + n
+			}
+		}
+	case 23: // reanimate: param is the monster class id (U: percent form)
+		if m := db.MonsterByClassID(param); m != nil && m.Name != "" {
+			return strconv.Itoa(val) + "% " + text + " " + m.Name
+		}
+	case 24: // charges: param is skill*64 + level, value is current + 256 * maximum; text is the "(%d/%d Charges)" tail
+		if n := skill(param >> 6); n != "" {
+			if t, ok := gfmt(text, val&255, val>>8); ok {
+				return fmt.Sprintf("Level %d %s %s", param&63, n, t)
+			}
+		}
+	case 27, 28: // +N to one skill; 27 adds the owner class as "(<Class> Only)"
 		sk := db.SkillByID(param)
 		if sk == nil || sk.Name == "" {
 			return ""
 		}
-		args := []any{sk.Name}
+		out := signedInt(val) + " to " + sk.Name
 		if s.DescFunc == 27 {
-			c := db.ClassByCode(sk.Class)
-			if c == nil {
-				return ""
+			// a skill no class owns has no "(<Class> Only)" tail
+			if c := db.ClassByCode(sk.Class); c != nil {
+				if co := str(c.StrClassOnly); co != "" {
+					out += " " + co
+				}
 			}
-			args = append(args, c.Name)
 		}
-		if t, ok := gfmt(text, args...); ok {
-			return signedInt(val) + " " + t
-		}
+		return out
 	}
 	return ""
 }
@@ -260,6 +311,30 @@ func (db *DB) ClassByCode(code string) *CharClass {
 		}
 	}
 	return nil
+}
+
+// classByID finds a class by its charstats row index, nil when unknown.
+func (db *DB) classByID(id int) *CharClass {
+	for _, c := range db.Classes {
+		if c.ID == id {
+			return c
+		}
+	}
+	return nil
+}
+
+// hasVerb reports whether a string-table entry holds a printf verb (a % that is not %%).
+func hasVerb(f string) bool {
+	for i := 0; i+1 < len(f); i++ {
+		if f[i] == '%' {
+			if f[i+1] == '%' {
+				i++
+				continue
+			}
+			return true
+		}
+	}
+	return false
 }
 
 func signedInt(v int) string {
