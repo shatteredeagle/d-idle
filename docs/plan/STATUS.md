@@ -228,6 +228,7 @@
 | act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
+| decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -301,6 +302,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 13a029e97 12-10 16:49 `Merge agent/decomp75: Merge branch 'main' into decomp75` (decomp75)
+- 1dd7a0a8d 12-10 16:48 `Merge branch 'main' into decomp75` (-)
 - 3c33306e1 12-10 16:36 `Merge agent/decbatch3: Merge branch 'main' into decbatch3` (decbatch3)
 - 044b1196d 12-10 16:35 `Merge branch 'main' into decbatch3` (-)
 - e306b26d9 12-10 16:34 `Merge agent/decomp74: Merge branch 'main' into decomp74` (decomp74)
@@ -309,6 +312,4 @@
 - ff7612891 12-10 16:30 `Merge branch 'main' into g1cards` (-)
 - 9b9c04d05 12-10 16:30 `Merge agent/cfgrisk: Merge branch 'main' into cfgrisk` (cfgrisk)
 - fffcf03e0 12-10 16:29 `Merge branch 'main' into cfgrisk` (-)
-- 4f6399b98 12-10 16:26 `Merge agent/hopgate: Merge branch 'main' into hopgate` (hopgate)
-- 4837aa760 12-10 16:25 `Merge branch 'main' into hopgate` (-)
 <!-- statusgen:end -->
