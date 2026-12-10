@@ -108,7 +108,7 @@ Dangers per class (U unless a V column above): Sorceress - Mephisto lightning/co
 | Cube Khalim's Will | `town.Transmute` (2 inputs live) | 4-input run, layout test, result `qf2` must stay in the pack, unequip guard |
 | Orb smash | none | equip `qf2` from the pack (only `hand.Unequip` exists), left-click object 404 until its mode changes, re-equip the old weapon (`town.EquipForTest` is a test hook) |
 | Mephisto script | framework only | `boss/act3.go` with Match class 242, WP 101, Route {102}, stands, `Attacking2` hazard (needs monster mode in `boss.Mon`, U), optional moat phase for teleporters |
-| Red portal hop | `Hops[2]` with `ObjRedPortal = 60` | verify object (342?), appears only in the same game as the kill (S Kolbot, the portal is gone after leaving) |
+| Red portal hop | `Hops[2]` with `ObjRedPortal = 60` | verify object (342?), V decomp62: open from level creation in every game once the first kill set quest word 0x16 bit 0 (the Kolbot note 'gone after leaving' is wrong) |
 | Merc (Asheara) | `town.MercWant`, hire window live-probed for Act 2 | rows for Act 3 (V rows by seller 252), `Act3Merc` data |
 
 ## 8 Work list (small packages for d2-worker unless noted; "live" = d2-live after the offline part)

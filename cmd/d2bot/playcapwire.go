@@ -9,6 +9,7 @@ import (
 
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/playcap"
+	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/watch"
 )
 
@@ -73,7 +74,7 @@ func init() {
 			if prev != nil {
 				out = prev()
 			}
-			if n, ok := playCapNeed(d.PlayCap()); ok {
+			if n, ok := playCapNeed(d.PlayCap(), parkHintFn(d.Quests)); ok {
 				out = append(out, n)
 			}
 			return out
@@ -81,19 +82,31 @@ func init() {
 	})
 }
 
+// parkHintFn is the hint source: the quest board's next quest, the generic text without a board.
+func parkHintFn(quests func() *questboard.Desk) func() string {
+	return func() string {
+		if quests != nil {
+			if qd := quests(); qd != nil {
+				return qd.ParkHint()
+			}
+		}
+		return questboard.ParkHintGeneric
+	}
+}
+
 // playCapSoonSec is how long before the cap the dashboard starts to say so (an info row: no notification).
 const playCapSoonSec = 10 * 60
 
 // playCapNeed is the Needs you row of the cap. Parked: a warn row (the launcher notifies once for a new id) that says what
 // resumes the hero; the last minutes before the cap: an info row with the time left. ok is false otherwise.
-func playCapNeed(c *playcap.Cap) (watch.GlanceNeed, bool) {
+func playCapNeed(c *playcap.Cap, hint func() string) (watch.GlanceNeed, bool) {
 	v := c.View()
 	switch {
 	case !v.Enabled:
 		return watch.GlanceNeed{}, false
 	case v.Parked:
 		return watch.GlanceNeed{ID: "playcap:parked", Kind: "playcap", Sev: "warn", Text: "Parked: waiting for you",
-			Sub:     "tap Start on a quest, or any order, to send the hero on",
+			Sub:     hint(),
 			Actions: []watch.GlanceVerb{{Label: "Resume", Post: watch.PlayCapResumeRoute, Body: []byte(`{}`)}}}, true
 	case v.RemainingSec <= playCapSoonSec:
 		return watch.GlanceNeed{ID: "playcap:soon", Kind: "playcap", Sev: "info", Text: fmt.Sprintf("The hero checks in at the cap in %d min", (v.RemainingSec+59)/60),

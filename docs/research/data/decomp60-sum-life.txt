@@ -1,0 +1,3 @@
+diff 0 level=18 maxhp=82 hp=82 def=165 fire=50 ltng=50 cold=50 pois=0 magic=0 tohit=0 velpct=75 mindmg=0 maxdmg=0
+diff 1 level=55 maxhp=1417 hp=1417 def=546 fire=50 ltng=50 cold=50 pois=0 magic=0 tohit=0 velpct=75 mindmg=0 maxdmg=0
+diff 2 level=80 maxhp=5405 hp=5405 def=1129 fire=75 ltng=75 cold=75 pois=0 magic=0 tohit=0 velpct=75 mindmg=0 maxdmg=0

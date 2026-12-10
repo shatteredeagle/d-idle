@@ -1,0 +1,2 @@
+# decomp60: d60_el_chain.py cmp of the overlay run direct (decomp56's way) and through the real entry (FUN_005dead0 -> FUN_005a7c20): 996 cases
+cases 996 chain 996 same 996 differ 0

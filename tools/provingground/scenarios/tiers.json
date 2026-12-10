@@ -243,6 +243,11 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "drill.act1.kill-to-sail": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier full mapped"
+  },
   "drill.act1.sail": {
    "tier": "T3",
    "source": "map",
@@ -1116,6 +1121,11 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "vault.placer-player-chain": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier fast mapped"
+  },
   "vault.tabs-move": {
    "tier": "T3",
    "source": "map",
@@ -1806,6 +1816,16 @@
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
   },
+  "level.fresh-andariel-b-recert": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-sorc-b-recert": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
   "level.fresh-andariel-b-andy11": {
    "tier": "T4",
    "source": "map",
@@ -1917,6 +1937,36 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "level.fresh-andariel-sorc-b-hitclass": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-b-denarm-ours": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-b-denarm-sl": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-b-denarm-sp": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-sorc-b-denarm-ours": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-sorc-b-denarm-sl": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-sorc-b-denarm-sp": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"

@@ -91,17 +91,17 @@ func TestResetAdapterRefusals(t *testing.T) {
 }
 
 func TestStuckNeedAndBand(t *testing.T) {
-	if _, ok := stuckNeed(bot.ResetIdle, time.Minute, time.Second); ok {
+	if _, ok := stuckNeed(bot.ResetIdle, time.Minute, time.Second, false); ok {
 		t.Error("a moving bot gets no row")
 	}
-	n, ok := stuckNeed(bot.ResetIdle, 6*time.Minute, time.Second)
+	n, ok := stuckNeed(bot.ResetIdle, 6*time.Minute, time.Second, false)
 	if !ok || n.Kind != "stuck" || len(n.Actions) != 1 || n.Actions[0].Label != "Reset" || n.Actions[0].Post != watch.ResetRoute {
 		t.Fatalf("stalled: %+v", n)
 	}
-	if n, ok := stuckNeed(bot.ResetIdle, 0, 3*time.Minute); !ok || n.Text != "The bot has not moved for 3 min" {
+	if n, ok := stuckNeed(bot.ResetIdle, 0, 3*time.Minute, false); !ok || n.Text != "The bot has not moved for 3 min" {
 		t.Fatalf("hung loop: %+v", n)
 	}
-	if _, ok := stuckNeed(bot.ResetResetting, 9*time.Minute, 0); ok {
+	if _, ok := stuckNeed(bot.ResetResetting, 9*time.Minute, 0, false); ok {
 		t.Error("no chip while a reset runs")
 	}
 	var src watch.GlanceSources
@@ -149,5 +149,20 @@ func TestResetEscalatesWhenTheLoopIsHung(t *testing.T) {
 	a.escalate()
 	if f.escN != 0 {
 		t.Fatal("escalated with D2BOT_HARD_RESET=0")
+	}
+}
+
+// A hero parked by the play-time cap waits for the player: neither the stall clock nor the beat clock raises the stuck row.
+func TestStuckNeedSuppressedWhileParked(t *testing.T) {
+	for _, tc := range []struct {
+		name        string
+		stuck, beat time.Duration
+	}{{"no-progress", 7 * time.Hour, time.Second}, {"no-beat", 0, 3 * time.Minute}} {
+		if _, ok := stuckNeed(bot.ResetIdle, tc.stuck, tc.beat, true); ok {
+			t.Errorf("%s: a parked hero raised the stuck row", tc.name)
+		}
+		if _, ok := stuckNeed(bot.ResetIdle, tc.stuck, tc.beat, false); !ok {
+			t.Errorf("%s: the same clocks unparked must raise it", tc.name)
+		}
 	}
 }
