@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 606 | 145 | 10 | 2 | 291 | 0 | 158 | 24% | 2026-12-10 | 245 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-5 Vault tabs | 40 | 31 | 0 | 0 | 5 | 0 | 4 | 78% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs, TASK-25714 vaultgold, TASK-25770 vaultaudit |
 | m-14 Proving Ground and lab | 131 | 111 | 2 | 0 | 7 | 0 | 9 | 85% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
-| m-16 Quests and navigation | 119 | 107 | 1 | 0 | 4 | 0 | 6 | 90% | 2026-12-10 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
+| m-16 Quests and navigation | 120 | 107 | 1 | 0 | 4 | 0 | 7 | 89% | 2026-12-10 | 11 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-27312 placerwire |
 | m-25 Fidelity gates | 30 | 16 | 0 | 0 | 1 | 0 | 6 | 53% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
 | m-10 Backlog and merge tooling | 32 | 26 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-09 | 0 | TASK-25713 clfix |
 | m-15 Town and economy | 65 | 49 | 0 | 0 | 3 | 0 | 9 | 75% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

@@ -340,6 +340,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8264d1787 12-10 08:46 `Merge agent/placerwire: Merge branch 'main' into placerwire` (placerwire)
+- 58be970f4 12-10 08:45 `Merge branch 'main' into placerwire` (-)
 - ebec5980c 12-10 08:42 `Merge agent/promote: Merge branch 'main' into promote` (promote)
 - 51a2f0282 12-10 08:42 `Merge agent/upd3: Merge branch 'main' into upd3` (upd3)
 - b5ed164d8 12-10 08:42 `Merge agent/cardtriage: Merge branch 'main' into cardtriage` (cardtriage)
@@ -348,6 +350,4 @@
 - 44fe3d659 12-10 08:39 `Merge branch 'main' into cardtriage` (-)
 - 8a94f37a8 12-10 08:33 `Merge agent/updrun: updrun: real 0.1.5 to 0.1.6 drill record, updatedrill --channel rc` (updrun)
 - 09ae84c73 12-10 08:33 `Merge agent/resistown: Merge branch 'main' into resistown` (resistown)
-- eaaecd30e 12-10 08:33 `Merge agent/stat35: Merge branch 'main' into stat35` (stat35)
-- e8c76daf0 12-10 08:29 `Merge branch 'main' into updrun` (-)
 <!-- statusgen:end -->
