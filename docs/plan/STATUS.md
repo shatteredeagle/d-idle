@@ -184,6 +184,7 @@
 | decomp60 | in-progress | - | `docs/research/decomp60-summoner-skills-2026-12-10.md`<br>`tools/emu/d60_*`<br>`docs/research/data/decomp60-*` | - |
 | hcwire | proposed | - | `internal/boss/encounter.go`<br>`internal/boss/types.go`<br>`internal/boss/hcwire_test.go`<br>`internal/combat/fighter.go`<br>`internal/combat/hcwire_test.go`<br>`internal/bot/mode.go`<br>`internal/bot/death.go`<br>`internal/bot/loop.go`<br>`internal/bot/actgate.go`<br>`cmd/d2bot/boss.go`<br>`cmd/d2bot/bossstage.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/hcadapter_test.go`<br>`docs/modevars.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
+| summfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-30510 - summfix-summoner-script-comments.md` | - |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
 | decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
@@ -272,6 +273,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f16bb2898 12-10 12:40 `Merge agent/summfix: Merge branch 'main' into summfix` (summfix)
+- 53b558b42 12-10 12:39 `Merge branch 'main' into summfix` (-)
 - 66321184e 12-10 12:38 `Merge agent/cfgscope: Merge branch 'main' into cfgscope` (cfgscope)
 - 3628d20d2 12-10 12:36 `Merge branch 'main' into cfgscope` (-)
 - aa0b5e4ec 12-10 12:26 `Merge agent/hcwire: Merge branch 'main' into hcwire` (hcwire)
@@ -280,6 +283,4 @@
 - bbf2aa947 12-10 12:20 `Merge agent/decomp61b: Merge branch 'main' into decomp61b` (decomp61b)
 - 8349e04cb 12-10 12:17 `Merge branch 'main' into integcheck` (-)
 - 235859ad6 12-10 12:17 `Merge branch 'main' into decomp61b` (-)
-- d02c018b6 12-10 12:13 `Merge agent/decomp60: Merge branch 'main' into decomp60` (decomp60)
-- 8f8a49389 12-10 12:13 `Merge remote-tracking branch 'origin/main' into agent/hcwire` (-)
 <!-- statusgen:end -->

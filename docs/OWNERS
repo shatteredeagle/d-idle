@@ -142,6 +142,7 @@ backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-igno
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
 backlog/tasks/task-27520 - andyrecert-G1-recertification-of-Andariel-kills-on-the-shipped-engine-20-control-rows.md  credit-runner  nightv2
 backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md  pro-runner  cut017
+backlog/tasks/task-30510 - summfix-summoner-script-comments.md  credit-runner  summfix
 backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md  credit-runner  integcheck
 backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md  credit-runner  cfgscope
 backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md  credit-runner  cfgscope
@@ -450,6 +451,7 @@ docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
+internal/boss/act2.go  credit-runner  summfix
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
