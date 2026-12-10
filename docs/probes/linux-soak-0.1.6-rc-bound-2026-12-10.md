@@ -1,5 +1,7 @@
 # Linux soaks of the exact 0.1.6 rc bundle, runs C and D (card soakwrite, 2026-12-10)
 
+GATE G2: PARTIAL, shipped-config run C passes the owner parks-cleanly rule (8 h, 0 deaths, RSS 826 MB), but the stand-in run D stopped at 4 h (tripwire, clvl 9) and the 8 h stand-in requirement is unmet; clean-stop FAIL awaits a harness re-run.
+
 > status: record, docs only (nothing started by this card). Tags: V = read from the named run file, U = not shown by the files or an inference. Target: classic 1.14d, no D2R facts. Run folders: `~/.cache/linuxsoak4/` (private cache, not in the repo).
 
 ## Binding (V `linuxsoak4/BINDING.md`)
