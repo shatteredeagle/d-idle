@@ -7,13 +7,6 @@ It is early days. Right now the work is on the part underneath: a bot that plays
 
 _Streams when the bot is running._
 
-## Between runs
-
-No bot is running right now. The last run of each:
-
-- **Freshc**, Sorceress, d2lod (original game): level 8, 36,372 XP, 3,910 kills, 0 deaths, 89 potions drunk, run time 3h 04m. Now: recovering after trouble in Cold Plains, ended. Last update 2026-11-03 00:16 UTC.
-- **Soaky**, Sorceress, d2lod (original game): level 15, 195,140 XP, 7,100 kills, 4 deaths, 203 potions drunk, run time 8h 05m. Now: levelling up toward level 22 in Stony Field, ended. Last update 2026-10-30 20:26 UTC.
-
 ## Now building on d2d
 
 - d2d is an open-source reimplementation of the Diablo II engine. It lets the bot run headless (no screen) and far faster than real time. Measured with the bot attached: 22 to 33 times faster.
@@ -87,7 +80,7 @@ Each stage is a gate made of milestones. Open a stage to see its milestones.
 
 ## Right now
 
-Between runs.
+No live numbers right now.
 
 **Being worked on:**
 
@@ -97,8 +90,8 @@ Between runs.
 - Building this public status page (working)
 - Finding its way around the map (working)
 - Improving the dashboard (working)
-- Fighting and staying alive (working)
 - Running the bot on the d2d engine (working)
+- Fighting and staying alive (working)
 - Town chores: shopping, stashing and loot (working)
 - Making the bot easy to set up (blocked)
 - Working on the bot (blocked)
@@ -111,7 +104,7 @@ Nothing merged in this window.
 
 [Chat and help: the d.idle Discord](https://discord.gg/U2v9q4h5UH)
 
-Last updated: 2026-12-04 20:05 UTC
+Last updated: 2026-12-10 15:25 UTC
 
 _Numbers are conservative._  
 _A check only counts as done once it has been verified for real: a live run in the game, or automated tests when that is what the check asks for._  
