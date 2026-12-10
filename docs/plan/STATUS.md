@@ -180,6 +180,7 @@
 | g2prep | in-progress | - | `tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
 | refuted58 | proposed | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
+| act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
@@ -261,6 +262,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 68f66424f 12-10 11:32 `Merge agent/act2m4: act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback` (act2m4)
 - 5857ebd54 12-10 11:11 `Merge agent/g2rejudge: Merge branch 'main' into g2rejudge` (g2rejudge)
 - 65d73aee5 12-10 11:09 `Merge branch 'main' into g2rejudge` (-)
 - 2cb4cc629 12-10 11:09 `Merge agent/refuted58: Merge branch 'main' into refuted58` (refuted58)
@@ -270,5 +272,4 @@
 - f7a219e5b 12-10 11:03 `Merge remote-tracking branch 'origin/main' into agent/refuted58` (-)
 - 6dc1c02ce 12-10 11:02 `Merge branch 'main' into decomp59` (-)
 - 702cce597 12-10 11:02 `Merge branch 'main' into nightv2` (-)
-- 7f1694046 12-10 10:57 `Merge agent/g2prep: Merge branch 'main' into g2prep` (g2prep)
 <!-- statusgen:end -->
