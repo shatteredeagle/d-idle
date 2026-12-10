@@ -18,6 +18,8 @@ lane: now
 ship: on
 evidence: DOM goldens vault_orders; page and order list only, no change to what orders do
 verified: U
+result: "One Your orders strip on the Vault page for gold reveal, sale, keep, scroll identify, old sell and equip orders with state, wait reason, age and Cancel only while it can cancel; parked / away banner from GET /api/playcap and the hero state; clock sentence (every vault POST, the Sell quote included, still resets the play-time clock: owner decision 2026-12-09). Keeper.Run is skipped while parked (code read: playCapStep returns before vaultKeepStep), banner says so. Offline tests only (keeper lifecycle on two classes, DOM harness vault_orders); not verified live."
+wireframe: n/a
 owns:
   - "internal/vaultkeep"
   - "internal/watch/web/vault.js"
@@ -42,8 +44,8 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One Your orders strip lists every order kind with state, wait reason, age and Cancel only while it can cancel
-- [ ] #2 Parked / away banner and the clock sentence on the page
-- [ ] #3 Keeper.Run while parked traced and the banner says it truthfully
-- [ ] #4 DOM goldens: parked, away, running, failed, done, cancelled; lifecycle unit tests on two classes
+- [x] #1 One Your orders strip lists every order kind with state, wait reason, age and Cancel only while it can cancel
+- [x] #2 Parked / away banner and the clock sentence on the page
+- [x] #3 Keeper.Run while parked traced and the banner says it truthfully
+- [x] #4 DOM goldens: parked, away, running, failed, done, cancelled; lifecycle unit tests on two classes
 <!-- AC:END -->
