@@ -146,6 +146,7 @@ backlog/tasks/task-30510 - summfix-summoner-script-comments.md  credit-runner  s
 backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md  credit-runner  integcheck
 backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md  credit-runner  cfgscope
 backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md  credit-runner  cfgscope
+backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
@@ -237,6 +238,7 @@ data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard  credit-runner  resistown
 data/questboard/act3.json  credit-runner  act34auto
+data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
@@ -263,6 +265,7 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
 docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
 docs/automation-unlocks.md  user  decisions1210b
@@ -343,6 +346,7 @@ docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
+docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
@@ -395,6 +399,7 @@ docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  act34auto
+docs/questboard.md  credit-runner  act3portal
 docs/questboard.md  credit-runner  resistown
 docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
 docs/releases/0.1.7-draft.md  credit-runner  trayfix
@@ -405,14 +410,17 @@ docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
+docs/research/class-audit-assassin-2026-12-10.md  credit-runner  classaudit-assassin
 docs/research/config-scope-2026-12-10.md  credit-runner  cfgscope
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
+docs/research/data/d61d_*  credit-runner  decomp61d
 docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
 docs/research/data/decomp59-*  credit-runner  decomp59
 docs/research/data/decomp60-*  credit-runner  decomp60
 docs/research/data/decomp61-*  credit-runner  decomp61
+docs/research/data/decomp61d-*  credit-runner  decomp61d
 docs/research/data/decomp62-guardian-join.txt  credit-runner  decomp62
 docs/research/data/decomp62-mephisto-run.txt  credit-runner  decomp62
 docs/research/data/decomp63-death-run.txt  credit-runner  decomp63
@@ -420,6 +428,8 @@ docs/research/data/decomp63-quest-hook-run.txt  credit-runner  decomp63
 docs/research/data/decomp63-search-run.txt  credit-runner  decomp63
 docs/research/data/decomp63-spawn-run.txt  credit-runner  decomp63
 docs/research/data/decomp64-*  credit-runner  decomp64
+docs/research/data/decomp65-*  credit-runner  decomp65
+docs/research/data/decomp66-*  credit-runner  decomp66
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  refuted58
@@ -430,9 +440,13 @@ docs/research/decomp59-duriel-smite-stun-2026-12-10.md  credit-runner  decomp59
 docs/research/decomp60-summoner-skills-2026-12-10.md  credit-runner  decomp60
 docs/research/decomp61-fire-hit-tohit-2026-12-10.md  credit-runner  decomp61
 docs/research/decomp61b-fire-hit-verify-2026-12-10.md  credit-runner  decomp61b
+docs/research/decomp61d-fire-hit-verify2-2026-12-10.md  credit-runner  decomp61d
 docs/research/decomp62-mephisto-portal-2026-12-10.md  credit-runner  decomp62
 docs/research/decomp63-radament-2026-12-10.md  credit-runner  decomp63
 docs/research/decomp64-duriel-gate-2026-12-10.md  credit-runner  decomp64
+docs/research/decomp65-act2-staff-chain-2026-12-10.md  credit-runner  decomp65
+docs/research/decomp66-arcane-summoner-2026-12-10.md  credit-runner  decomp66
+docs/research/decomp70-act5-2026-12-10.md  credit-runner  decomp70
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -468,6 +482,7 @@ docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
+internal/boss/act2.go  credit-runner  durfix
 internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
 internal/boss/cure_test.go  credit-runner  townbuycure
@@ -716,6 +731,8 @@ internal/points/switch.go  credit-runner  planrespecgold
 internal/points/switch_test.go  credit-runner  planrespecgold
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/act2.go  credit-runner  radfix
+internal/quest/act3.go  credit-runner  act3portal
+internal/quest/hops.go  credit-runner  act3portal
 internal/quest/state.go  credit-runner  radfix
 internal/questboard  credit-runner  resistown
 internal/questboard/act2order_test.go  credit-runner  act2off
@@ -751,6 +768,9 @@ internal/sweep/data.go  credit-runner  sweepnight
 internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
+internal/task/act3.go  credit-runner  act3portal
+internal/task/act3_test.go  credit-runner  act3portal
+internal/task/act3town_test.go  credit-runner  act3portal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
@@ -797,6 +817,8 @@ tools/emu/d63_run.sh  credit-runner  decomp63
 tools/emu/d63_search.py  credit-runner  decomp63
 tools/emu/d63_spawn.py  credit-runner  decomp63
 tools/emu/d64_*  credit-runner  decomp64
+tools/emu/d65_*  credit-runner  decomp65
+tools/emu/d66_*  credit-runner  decomp66
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
@@ -805,6 +827,7 @@ tools/mac  live-agent  maclab
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
+tools/macsoak-gate-evidence.sh  live-agent  macE
 tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  macdeploy
