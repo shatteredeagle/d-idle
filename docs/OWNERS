@@ -131,6 +131,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 CHANGELOG.md  credit-runner  agencydocs
 CHANGELOG.md  credit-runner  appprog
 CHANGELOG.md  credit-runner  planswitchon
+CHANGELOG.md  credit-runner  rc016
 CHANGELOG.md  credit-runner  rel016
 CHANGELOG.md  credit-runner  rel016docs
 CHANGELOG.md  credit-runner  rel016fix
@@ -474,6 +475,7 @@ docs/releases/0.1.6-draft.md  credit-runner  rel016draft
 docs/releases/0.1.6.md  credit-runner  agencydocs
 docs/releases/0.1.6.md  credit-runner  appprog
 docs/releases/0.1.6.md  credit-runner  planswitchon
+docs/releases/0.1.6.md  credit-runner  rc016
 docs/releases/0.1.6.md  credit-runner  rel016
 docs/releases/0.1.6.md  credit-runner  rel016docs
 docs/releases/0.1.6.md  credit-runner  rel016fix
@@ -532,6 +534,7 @@ docs/respec-driver.md  credit-runner  planrespecgo
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
 docs/reviews/weekly/  credit-runner  weeklyreview2
+docs/self-update-didle.md  credit-runner  rc016
 docs/session-record.md  live-agent  sessions
 docs/sorcnormal30.md  credit-runner  sorcenergy2
 docs/standalone-bundle.md  credit-runner  bundlepay
@@ -1017,6 +1020,7 @@ packaging/release.sh  credit-runner  clfix
 release/features.json  credit-runner  effcfg
 release/features.json  credit-runner  hcdouble
 release/fork-pins.json  credit-runner  engline1209
+release/release.json  credit-runner  rc016
 release/release.json  credit-runner  rel016
 tools/agentreap.sh  live-agent  maclab
 tools/backlog/check.py  credit-runner  taskids
@@ -1027,6 +1031,7 @@ tools/backlog/test_taskids.py  credit-runner  taskids
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/  credit-runner  effcfg
 tools/d2dslot.sh  live-agent  maclab
+tools/didle-release-meta_test.sh  credit-runner  rc016
 tools/didle-release-meta_test.sh  credit-runner  rel016
 tools/emu/d47_flinch.py  credit-runner  decomp47
 tools/emu/d47_life.py  credit-runner  decomp47

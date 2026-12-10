@@ -243,6 +243,7 @@
 | statdesc2 | proposed | - | `internal/data` | - |
 | rel016notes | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
 | weeklyreview2 | proposed | - | `docs/reviews/weekly/` | - |
+| rc016 | proposed | - | `release/release.json`<br>`docs/releases/0.1.6.md`<br>`CHANGELOG.md`<br>`docs/self-update-didle.md`<br>`tools/didle-release-meta_test.sh` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -330,6 +331,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0c060590e 12-09 23:28 `Merge agent/rc016: rc016: publish 0.1.6 as a release candidate` (rc016)
 - 096070cdb 12-09 23:21 `Merge agent/weeklyreview-2026-12-09: weeklyreview2: weekly project review 2 (2026-12-09)` (weeklyreview-2026-12-09)
 - d306270e8 12-09 21:36 `Merge agent/rel016-notes: Merge branch 'main' into rel016notes` (rel016-notes)
 - f96a5ec70 12-09 21:34 `Merge branch 'main' into rel016notes` (-)
@@ -339,5 +341,4 @@
 - aceac1913 12-09 20:20 `Merge agent/relnotes-vault: relvault: 0.1.6 release notes for the Vault work` (relnotes-vault)
 - 9b722f5e2 12-09 20:05 `Merge agent/vaulttab: Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
 - 382fb9f38 12-09 20:00 `Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
-- 73d65d6d3 12-09 19:52 `Merge agent/vaultorders: Merge origin/main into vaultorders` (vaultorders)
 <!-- statusgen:end -->
