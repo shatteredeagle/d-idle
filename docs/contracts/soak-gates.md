@@ -196,6 +196,20 @@ A band row SHALL be marked "thin baseline" when fewer than 3 baseline runs have 
 - **WHEN** the baseline holds one run in clvl 5-7
 - **THEN** the clvl 5-7 row is marked thin baseline
 
+### Requirement: Shipped-config soak passes on a clean park
+A soak of the app's shipped configuration (`TRIP_SHIPPED=1`, no player) SHALL pass when the hero parks cleanly at the first player-owned wall (`Parked: waiting for you`) and criteria crash, stall, memory, deaths, clean stop and disk hold; progression SHALL be judged only on the stand-in soak (`DIDLE_DEV=1` with taps). Source: user decision 2026-12-10 ("Parks cleanly").
+
+#### Scenario: Parked at the play-time cap
+- **WHEN** a shipped-config soak shows `playcap ... parked=true` and no crash, memory, disk or death failure
+- **THEN** it passes, and samples while parked do not count as a stall
+
+### Requirement: The stand-in h4 level floor is record-only
+On the stand-in soak the h4 floor (clvl 10 at 4 h) SHALL be a warning and a verdict NOTE, not a FAIL; crash, stall, memory, death, disk, the h4 area check and the h8 floor (clvl 14 at 8 h) SHALL still fail the run. Source: coordinator choice 2026-12-10 (not a user decision; `tools/macsoak.sh`, branch agent/soakh4).
+
+#### Scenario: Clvl 9 at 4 h
+- **WHEN** a stand-in soak is clvl 9 at 4 h and otherwise healthy
+- **THEN** the verdict carries `NOTE record-only: h4: ...` and criterion 8 is not failed
+
 ### Requirement: Band tolerance (advisory)
 With 3 or more baseline runs in the band, a row SHALL be flagged "below band" only when XP/h is below the band mean by more than 1.96 x sqrt(CV^2 / k + CV^2 / n) of the mean (k d2d runs pooled, 1 for Gate 1; n baseline runs; CV the larger of the band's CV and 0.14); a flag fails nothing. Source: docs/research/baseline-audit.md s3. Reconciled 2026-11-04 (source: 2026-11-01-baselinefree, user decision 2).
 
