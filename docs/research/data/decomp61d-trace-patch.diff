@@ -1,0 +1,6 @@
+1363a1364
+>     if (std::getenv("D61D_TRACE")) std::fprintf(stderr, "USE id %d t %u mode %s skill %d landed_was %d\n", monster.id, now_ms, std::string(mode).c_str(), skill, int(monster.fire_hit_landed));
+3258a3260
+>                 const int d61d_a1 = stats.to_hit, d61d_s1 = stats.to_hit_s1; const bool d61d_landed = monster.fire_hit_landed;
+3292a3295
+>                 if (fire_hit && std::getenv("D61D_TRACE")) std::fprintf(stderr, "FH id %d t %u seq_done %d landed %d a1 %d s1 %d used %d hit %d blocked %d dodged %d\n", monster.id, now_ms, monster.seq_done, int(d61d_landed), d61d_a1, d61d_s1, stats.to_hit, int(taken.hit), int(taken.blocked), int(taken.dodged));

@@ -1,0 +1,1 @@
+swings 150 rolls 390 (no d2d line 0); differing: ROLL 150 APPLIED 0

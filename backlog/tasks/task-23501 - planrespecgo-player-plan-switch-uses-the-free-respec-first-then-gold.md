@@ -1,10 +1,11 @@
 ---
 id: TASK-23501
 title: 'planrespecgo: player plan switch uses the free respec first, then gold'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T20:20:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - watch
   - feature
@@ -20,6 +21,7 @@ wireframe: n/a
 ship: dark
 knob: respec.planSwitch
 result: "Plan switch built behind dark knob respec.planSwitch (default 0): POST /api/respec spends the open free Akara token first, else a paid gold respec; the free path reuses the respec.driver chore and is unverified live; the paid path is NOT executable yet (the fork verb debug respec needs and consumes the free token). Tests and page checks offline, no live run."
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "internal/points/switch.go"
   - "internal/watch/funwire.go"

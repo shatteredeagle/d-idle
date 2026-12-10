@@ -1,10 +1,11 @@
 ---
 id: TASK-25742
 title: 'labdriver: tested lab driver, watchdog and compare in the repo'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T17:11:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - ops
   - feature
@@ -16,6 +17,7 @@ no_milestone: "tooling from the setupfail review recommendation 3"
 branch: agent/labdriver
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "tools/labdriver"
   - "docs/process/lab-driver.md"

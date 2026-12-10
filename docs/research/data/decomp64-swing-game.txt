@@ -1,0 +1,9 @@
+diff 0 A1 tohit=444 min=19 max=25 stun=0 level=22
+diff 0 A2 tohit=556 min=19 max=22 stun=15 level=22
+diff 0 S1 tohit=442 min=0 max=0 stun=0 level=22
+diff 1 A1 tohit=1188 min=63 max=85 stun=0 level=55
+diff 1 A2 tohit=1620 min=51 max=74 stun=20 level=55
+diff 1 S1 tohit=1458 min=18 max=22 stun=0 level=55
+diff 2 A1 tohit=3874 min=140 max=190 stun=0 level=88
+diff 2 A2 tohit=5283 min=115 max=165 stun=30 level=88
+diff 2 S1 tohit=4754 min=40 max=50 stun=0 level=88

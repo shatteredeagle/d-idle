@@ -1,10 +1,13 @@
 ---
 id: TASK-25714
-title: 'vaultgold: app preset turns the Vault gold reveal and finished player features on'
-status: Proposed
+title: >-
+  vaultgold: app preset turns the Vault gold reveal and finished player features
+  on
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T04:41:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - bot
   - bug
@@ -16,6 +19,7 @@ card: "vaultgold"
 branch: agent/vaultgold-on
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "cmd/d2bot/ladder.go"
   - "cmd/d2bot/playertuning_test.go"

@@ -1,10 +1,11 @@
 ---
 id: TASK-25731
 title: 'fidelity-apply: apply decomp45-50 synthesis edits to the Act 1 fidelity doc'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T14:03:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - docs
   - research
@@ -16,6 +17,7 @@ card: "fidelity-apply"
 branch: agent/fidelity-edits
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/research/act1-monster-fidelity-2026-12-04.md"
 exclusive: []

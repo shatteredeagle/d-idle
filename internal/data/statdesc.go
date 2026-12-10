@@ -252,6 +252,16 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		if t, ok := gfmt(text, val); ok {
 			return t
 		}
+	case 17, 18: // by time of day: the plain (17) or percent (18) line plus the period tag, param = the period
+		tag := str(timeOfDayKey(param))
+		if tag == "" {
+			return ""
+		}
+		v := signedInt(val)
+		if s.DescFunc == 18 {
+			v += "%"
+		}
+		return with(v) + " " + tag
 	case 20:
 		return with(strconv.Itoa(-val) + "%")
 	case 21:
@@ -299,6 +309,24 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 			}
 		}
 		return out
+	}
+	return ""
+}
+
+// timeOfDayKey is the string-table key of the tag the game puts after a by-time-of-day line. S: the four tags are the strings
+// ModStre9d..g ("(Increases During Nighttime)", "...Daytime", "Near Dawn", "Near Dusk"); the only rows that use the stats
+// in the real tables are of Sunlight (param 0) and of Dawn (param 3), so 0 = day and 3 = dawn are read from data (V); U: 1 = dusk
+// and 2 = night follow the day cycle, no row carries them. Any other param has no tag and falls to the generic line.
+func timeOfDayKey(param int) string {
+	switch param {
+	case 0:
+		return "ModStre9e"
+	case 1:
+		return "ModStre9g"
+	case 2:
+		return "ModStre9d"
+	case 3:
+		return "ModStre9f"
 	}
 	return ""
 }

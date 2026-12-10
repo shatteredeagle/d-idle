@@ -1,0 +1,18 @@
+# diff 0 skill glacial_spike id 55 unit_level_before 6 start_ret 1 mode 7 events [8, 12, 15]
+0	glacial_spike	8	96	6	0	0	0	0	0x36=13056 0x37=15744
+# diff 0 skill frost_nova id 44 unit_level_before 5 start_ret 1 mode 7 events [8, 12, 15]
+0	frost_nova	8	119	5	0	0	0	0	0x36=2560 0x37=3584 0x38=300
+# diff 0 skill fire_ball id 47 unit_level_before 5 start_ret 1 mode 7 events [8, 12, 15]
+0	fire_ball	8	62	5	0	0	0	0	0x30=8192 0x31=11264
+# diff 1 skill glacial_spike id 55 unit_level_before 9 start_ret 1 mode 7 events [8, 12, 15]
+1	glacial_spike	8	96	9	0	0	0	0	0x36=19968 0x37=23040
+# diff 1 skill frost_nova id 44 unit_level_before 8 start_ret 1 mode 7 events [8, 12, 15]
+1	frost_nova	8	119	8	0	0	0	0	0x36=4096 0x37=5504 0x38=375
+# diff 1 skill fire_ball id 47 unit_level_before 8 start_ret 1 mode 7 events [8, 12, 15]
+1	fire_ball	8	62	8	0	0	0	0	0x30=13184 0x31=17024
+# diff 2 skill glacial_spike id 55 unit_level_before 13 start_ret 1 mode 7 events [8, 12, 15]
+2	glacial_spike	8	96	13	0	0	0	0	0x36=33280 0x37=36864
+# diff 2 skill frost_nova id 44 unit_level_before 12 start_ret 1 mode 7 events [8, 12, 15]
+2	frost_nova	8	119	12	0	0	0	0	0x36=7168 0x37=9088 0x38=475
+# diff 2 skill fire_ball id 47 unit_level_before 12 start_ret 1 mode 7 events [8, 12, 15]
+2	fire_ball	8	62	12	0	0	0	0	0x30=24960 0x31=29824
