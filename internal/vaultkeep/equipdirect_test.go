@@ -176,7 +176,7 @@ func TestDirectEquipRefusals(t *testing.T) {
 			rec := d2dctl.FakeRecord(3, "cap", 6, 30, "sealed")
 			un, _ := d.st.Add(vault.Item{Raw: rec.Norm, Code: "cap", Name: "Sealed Cap", Quality: 6, Ilvl: 30})
 			res := d.k.EquipEnqueue(context.Background(), un.ID, "", false)
-			if res.OK || res.Code != "reveal" || !strings.Contains(res.Why, "Reveal it first") || len(d.df.Calls) != 0 {
+			if res.OK || res.Code != "reveal" || !strings.Contains(res.Why, "Identify it first") || len(d.df.Calls) != 0 {
 				t.Fatalf("unrevealed: %+v calls %v", res, d.df.Calls)
 			}
 			// requirements: the engine's own refusal comes back as the reason

@@ -31,7 +31,7 @@ var mercSlotKey = map[int]string{1: "mhead", 3: "mtorso", 4: "mrhand", 5: "mlhan
 
 const mercKey = keyPrefix + "eqm-"
 
-const ReasonMercOff = "equipping the mercenary from the Vault needs the fork build with item merc-equip (and the instant equip switched on)"
+const ReasonMercOff = "equipping the mercenary from the Vault needs the latest game build and one-tap Equip switched on: update the game and turn it on in the settings"
 
 func (k *Keeper) mercDirect() (d2dctl.DirectMercer, bool) {
 	dm, ok := k.Direct.(d2dctl.DirectMercer)

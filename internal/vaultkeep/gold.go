@@ -84,10 +84,10 @@ type GoldView struct {
 
 // Reasons of the gold order.
 const (
-	ReasonGoldOff      = "reveal paid in gold is off (loot.vaultRevealGold is 0)"
-	ReasonGoldNoPayer  = "this bot cannot pay a reveal in gold"
-	ReasonGoldMeasured = "a reveal paid in gold is never done in a measured run"
-	ReasonGoldNoFlag   = "this d2d build cannot take the gold (start it with --vault-pay)"
+	ReasonGoldOff      = "identifying for gold is switched off: turn on reveals paid in gold in the settings, or use a scroll"
+	ReasonGoldNoPayer  = "this setup cannot take gold from the stash to identify: run the d.idle app, or identify with a scroll"
+	ReasonGoldMeasured = "identifying for gold is not done in a measured run: use a normal run"
+	ReasonGoldNoFlag   = "this game build cannot take the gold: restart the game with the latest launcher"
 )
 
 func (k *Keeper) goldOn() bool { return k.Payer != nil && k.GoldOn != nil && k.GoldOn() }
@@ -165,7 +165,7 @@ func sameSet(a, b []string) bool {
 }
 
 func goldShort(price, stash int) string {
-	return fmt.Sprintf("short of gold: one reveal costs %s gold, the stash holds %s", bulkid.Thousands(price), bulkid.Thousands(stash))
+	return fmt.Sprintf("short of gold: one reveal costs %s gold and the stash holds %s: earn %s more, or select fewer items", bulkid.Thousands(price), bulkid.Thousands(stash), bulkid.Thousands(max(price-stash, 0)))
 }
 
 // EnqueueRevealGold gives the gold order for ids and settles it before it returns: the stash pays for as many of the items
@@ -517,12 +517,21 @@ type GoldFacts struct {
 	On                    bool
 	Price, Stash, Confirm int
 	Why                   string // why the bar offers no gold although it is on ("" when it can)
+	WhyCode               string // why gold is off: "lab" (measured run), "payer" (nothing can take the gold), "knob" (switched off), "flag" (old game build); "" when on
 	Decode                bool   // the fork answers `item decode`: records that hold no affixes are decoded from their own bytes at the order
 }
 
 // GoldFacts reads them; an unreadable stash counts as empty.
 func (k *Keeper) GoldFacts(ctx context.Context) GoldFacts {
 	f := GoldFacts{On: k.goldOn() && !k.measured(), Confirm: k.goldConfirm()}
+	switch {
+	case k.measured():
+		f.WhyCode = "lab"
+	case k.Payer == nil:
+		f.WhyCode = "payer"
+	case k.GoldOn == nil || !k.GoldOn():
+		f.WhyCode = "knob"
+	}
 	if k.Payer == nil {
 		return f
 	}
@@ -532,6 +541,9 @@ func (k *Keeper) GoldFacts(ctx context.Context) GoldFacts {
 			f.Decode = caps.Decode
 			if !caps.PayGold {
 				f.Why = ReasonGoldNoFlag
+				if f.WhyCode == "" {
+					f.WhyCode = "flag"
+				}
 			}
 		}
 	}

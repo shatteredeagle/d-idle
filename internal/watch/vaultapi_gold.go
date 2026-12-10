@@ -35,9 +35,10 @@ type VaultGoldInfo struct {
 	ScrollGold int             `json:"scrollGold"` // the price of one reveal
 	Stash      int             `json:"stash"`      // the stash gold a gold reveal pays from
 	ConfirmAt  int             `json:"confirmAt"`
-	Decode     bool            `json:"decode,omitempty"` // the fork decodes the affixes of an unidentified item from its bytes (item decode): any unidentified record can be gold-revealed
-	Why        string          `json:"why,omitempty"`    // why gold cannot be offered now
-	Unrevealed int             `json:"unrevealed"`       // records of the WHOLE vault a gold reveal can still pay for (the "Identify all" count; no filter applies)
+	Decode     bool            `json:"decode,omitempty"`  // the fork decodes the affixes of an unidentified item from its bytes (item decode): any unidentified record can be gold-revealed
+	Why        string          `json:"why,omitempty"`     // why gold cannot be offered now
+	WhyCode    string          `json:"whyCode,omitempty"` // lab, payer, knob or flag: the page words the Identify all "off" sentence by cause
+	Unrevealed int             `json:"unrevealed"`        // records of the WHOLE vault a gold reveal can still pay for (the "Identify all" count; no filter applies)
 	Order      *VaultGoldOrder `json:"order,omitempty"`
 }
 

@@ -33,10 +33,10 @@ const (
 	EqDone       = "done"
 	EqFailed     = "failed"
 	EqCancelled  = "cancelled"
-	ReasonEqOff  = "one-tap Equip is switched off (loot.vaultEquip 0, loot.vault 0 or a measured run)"
-	ReasonEqNone = "this bot cannot equip from the vault"
+	ReasonEqOff  = "one-tap Equip is not available: it is switched off in the settings, the Vault is off, or this is a measured run"
+	ReasonEqNone = "this setup cannot equip from the vault: run the d.idle app"
 	// ReasonEqNeedsID: the game will not wear an unidentified item; the player decides what may be spent.
-	ReasonEqNeedsID = "reveal it first: the game will not wear an unidentified item (Reveal it in the Vault; Cain is not here and identify.policy does not allow scrolls)"
+	ReasonEqNeedsID = "identify it first: the game will not wear an unidentified item, and no scroll or Cain is available to do it here (identify it for gold in the Vault)"
 )
 
 // Slot words of an order. Left and right are the game's left and right ring (the Inventory page's words); auto lets the bot
