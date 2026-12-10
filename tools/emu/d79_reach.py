@@ -83,7 +83,7 @@ def main():
                     units.append((int(t), int(i), rx + int(ux), ry + int(uy)))
             tiles = [u for u in units if u[0] == 5]
             objs = [u for u in units if u[0] == 2 and u[1] in targets] + [(u[0], u[1] + 100000, u[2], u[3]) for u in units if u[0] == 1 and u[1] in mtargets]
-            f.write(f"seed {seed} level {lid} tiles {[(u[1], u[2], u[3]) for u in tiles]} objs {[((targets if u[1] < 100000 else mtargets)[u[1] % 100000], u[2], u[3]) for u in objs]}\n")
+            f.write(f"seed {seed} level {lid} walk {sum(g)} tiles {[(u[1], u[2], u[3]) for u in tiles]} objs {[((targets if u[1] < 100000 else mtargets)[u[1] % 100000], u[2], u[3]) for u in objs]}\n")
             srcs = tiles + [u for u in objs if u[1] == 156]
             for s in srcs:
                 cs = nearest(g, s[2], s[3])
