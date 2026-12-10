@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-10 Backlog and merge tooling | 34 | 27 | 2 | 0 | 5 | 0 | 0 | 79% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c |
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
 | m-16 Quests and navigation | 127 | 109 | 6 | 0 | 4 | 0 | 7 | 86% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
-| m-18 Upstream PRs (decomp) | 119 | 108 | 9 | 0 | 1 | 0 | 1 | 91% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
+| m-18 Upstream PRs (decomp) | 120 | 108 | 10 | 0 | 1 | 0 | 1 | 90% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-21 Bot core and arbiter | 160 | 132 | 3 | 1 | 15 | 0 | 6 | 82% | 2026-12-10 | 25 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 34 | 24 | 0 | 1 | 1 | 0 | 8 | 71% | 2026-12-10 | 11 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 72 | 63 | 3 | 0 | 4 | 0 | 1 | 88% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-34150 glossprop |
