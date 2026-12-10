@@ -198,7 +198,7 @@
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
 | shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
-| cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go`<br>`cmd/d2bot/automation.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_dash_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/bot/tuner.go`<br>`internal/automation/order_test.go` | - |
+| cfgorder | queued | - | `cmd/d2bot/mergesites_test.go`<br>`internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go`<br>`cmd/d2bot/automation.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_dash_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/bot/tuner.go`<br>`internal/automation/order_test.go` | - |
 | radfix | proposed | - | `internal/boss/act2.go`<br>`internal/quest/act2.go`<br>`internal/quest/state.go` | - |
 | durfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md` | - |
 | decomp65 | in-progress | - | `docs/research/decomp65-act2-staff-chain-2026-12-10.md`<br>`tools/emu/d65_*`<br>`docs/research/data/decomp65-*` | - |
@@ -290,7 +290,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aaadcea3e 12-10 14:23 `Merge agent/cfgorder2: Merge branch 'main' into cfgorder` (cfgorder2)
 - 5478030b4 12-10 14:23 `Merge agent/macE: Merge branch 'main' into macE` (macE)
+- c71f34f82 12-10 14:20 `Merge branch 'main' into cfgorder` (-)
 - 433ad9e39 12-10 14:20 `Merge branch 'main' into macE` (-)
 - c86e2ab9b 12-10 14:20 `Merge agent/audit-barb: Merge branch 'main' into barbaudit` (audit-barb)
 - 970a68769 12-10 14:18 `Merge branch 'main' into barbaudit` (-)
@@ -298,6 +300,4 @@
 - 319ec581b 12-10 14:17 `Merge agent/audit-amazon: Merge branch 'main' into amazonaudit` (audit-amazon)
 - b3b1c1c33 12-10 14:17 `Merge agent/decomp70: Merge branch 'main' into decomp70` (decomp70)
 - 176c87147 12-10 14:14 `Merge branch 'main' into classaudit-assassin` (-)
-- fad83cbcd 12-10 14:14 `Merge branch 'main' into amazonaudit` (-)
-- 5ed4486bc 12-10 14:14 `Merge branch 'main' into decomp70` (-)
 <!-- statusgen:end -->
