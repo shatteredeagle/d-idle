@@ -197,7 +197,7 @@
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
 | shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
-| cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
+| cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go`<br>`cmd/d2bot/automation.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_dash_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/bot/tuner.go`<br>`internal/automation/order_test.go` | - |
 | radfix | proposed | - | `internal/boss/act2.go`<br>`internal/quest/act2.go`<br>`internal/quest/state.go` | - |
 | durfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
@@ -285,7 +285,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dea700d01 12-10 14:03 `Merge agent/cfgorder: Merge branch 'main' into cfgorder` (cfgorder)
 - e37954beb 12-10 14:03 `Merge agent/durfix: Merge branch 'main' into durfix` (durfix)
+- 8f94d145b 12-10 14:00 `Merge branch 'main' into cfgorder` (-)
 - e00650e12 12-10 14:00 `Merge branch 'main' into durfix` (-)
 - b1603ca52 12-10 13:54 `Merge agent/shipdigest: Merge branch 'main' into shipdigest` (shipdigest)
 - 555b8fc84 12-10 13:54 `Merge agent/radfix: Merge branch 'main' into radfix` (radfix)
@@ -293,6 +295,4 @@
 - be0c09124 12-10 13:52 `Merge branch 'main' into shipdigest` (-)
 - cedcbd3a4 12-10 13:52 `Merge branch 'main' into radfix` (-)
 - 677ff333e 12-10 13:52 `Merge branch 'main' into decomp64` (-)
-- ec005452a 12-10 13:51 `Merge agent/necroscope: Merge branch 'main' into necroscope` (necroscope)
-- cc1b11a1e 12-10 13:48 `Merge branch 'main' into necroscope` (-)
 <!-- statusgen:end -->
