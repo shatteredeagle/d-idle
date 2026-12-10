@@ -36,11 +36,11 @@ var ErrNoTool = errors.New("no identify scroll or tome charge")
 
 // Reasons of the Reveal and Sell errands.
 const (
-	ReasonNoScroll   = "no scroll; buy on request"
+	ReasonNoScroll   = "no scroll to read: buy one, or identify it for gold"
 	ReasonRevDiffers = "the game identified a different item"
 	ReasonRevStill   = "the item is still unidentified"
 	ReasonRevDup     = "an identical identified item is already in the vault"
-	ReasonNoSealed   = "the vault holds no affixes for this item and the game could not decode them just now: try again in game"
+	ReasonNoSealed   = "the vault holds no properties for this unidentified item and the game could not read them just now: try again while the hero is in a game"
 	revPrefix        = "reveal: "
 	revKey           = "vr-"
 )

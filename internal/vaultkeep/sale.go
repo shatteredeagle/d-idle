@@ -39,10 +39,10 @@ const (
 
 // Reasons of the sale.
 const (
-	ReasonSaleOff      = "the instant sale is off (loot.vaultSellInstant is 0)"
-	ReasonSaleNoCredit = "this bot cannot credit the stash gold"
-	ReasonSaleNoFlag   = "this d2d build cannot credit gold or read prices (start it with --vault-pay and --vault-verbs, devp20 or later)"
-	ReasonSaleMeasured = "a sale is never done in a measured run"
+	ReasonSaleOff      = "selling at once is switched off: turn on instant sale in the settings"
+	ReasonSaleNoCredit = "this setup cannot add gold to the stash, so nothing can be sold: run the d.idle app"
+	ReasonSaleNoFlag   = "this game build cannot add gold or read prices: restart the game with the latest launcher"
+	ReasonSaleMeasured = "selling is not done in a measured run: use a normal run"
 	saleMax            = 150
 	saleShown          = 10 * time.Minute
 )
