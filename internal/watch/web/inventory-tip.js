@@ -59,8 +59,12 @@
     if (it.ethereal && tip.length && !has(/ethereal/i)) add('eth', 'Ethereal (cannot be repaired)');
     if (it.level) add('meta', 'Item level: ' + it.level);
     if (it.sell) {
-      var exact = !it.identified || it.quality === 'normal' || it.quality === 'low' || it.quality === 'superior';
-      add('meta', (exact ? 'Sells for ' : 'Sells for at least ') + it.sell + ' gold');
+      // The exact price is the engine's quote the Vault page fetches on open (it.quote: gold, or 'checking'). Without one, only
+      // a plain or unidentified item has an exact base price; for the rest the base price is a floor the affixes add to.
+      var exact = !it.identified || it.quality === 'normal' || it.quality === 'low';
+      if (typeof it.quote === 'number' && it.quote > 0) add('meta', 'Sells for ' + it.quote + ' gold');
+      else if (it.quote === 'checking') add('meta', 'Checking the sell price...');
+      else add('meta', exact ? 'Sells for ' + it.sell + ' gold' : 'Base price ' + it.sell + ' gold (affixes add to it)');
     }
     var badges = [];
     if (it.mark === 'sell') badges.push('SELL');
@@ -271,6 +275,7 @@
     var f = find(key);
     if (!f || !f.it) { hide(); return; }
     var t = build(f.it, f.slot);
+    if (f.it.vid && typeof document.dispatchEvent === 'function' && typeof CustomEvent !== 'undefined') document.dispatchEvent(new CustomEvent('d2:tip-open', { detail: { id: f.it.vid } })); // the Vault page may fetch the real sell price
     if (isRich()) t.rich = richOf(f.it, f);
     var sig = JSON.stringify(t);
     var n = ensure(), a = anchorOf(key);

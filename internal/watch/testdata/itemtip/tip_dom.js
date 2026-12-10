@@ -135,5 +135,16 @@ for (const [name, key] of Object.entries(states)) {
   // scroll and resize reposition only while open
   fire(p.winL, 'scroll', {}); fire(p.winL, 'resize', {});
 }
+// ---- the sell price line: the engine's quote when the Vault page has it, else the honest base-price wording
+{
+  const p = page(src);
+  const mk2 = (o) => Object.assign({ id: 1, name: 'Sash', code: 'zlb', quality: 'rare', identified: true, sell: 530 }, o);
+  const line = (it) => { const t = p.h.build(it, ''); const l = t.lines.filter((x) => x.k === 'meta' && /gold|price/i.test(x.t)); return l.length ? l[0].t : ''; };
+  assert.strictEqual(line(mk2({})), 'Base price 530 gold (affixes add to it)');
+  assert.strictEqual(line(mk2({ quote: 'checking' })), 'Checking the sell price...');
+  assert.strictEqual(line(mk2({ quote: 4210 })), 'Sells for 4210 gold');
+  assert.strictEqual(line(mk2({ quality: 'normal' })), 'Sells for 530 gold');
+  assert.strictEqual(line(mk2({ identified: false })), 'Sells for 530 gold');
+}
 if (bad) process.exit(1);
 console.log('ok');
