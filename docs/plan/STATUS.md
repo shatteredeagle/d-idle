@@ -307,6 +307,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d88221f27 12-10 17:44 `Merge agent/baaldrill: Merge branch 'main' into baaldrill` (baaldrill)
+- d3bccfd4a 12-10 17:43 `Merge branch 'main' into baaldrill` (-)
 - a968b59ed 12-10 17:39 `Merge agent/macsoakfix: Merge branch 'main' into macsoakfix2` (macsoakfix)
 - 66f055adc 12-10 17:38 `Merge branch 'main' into macsoakfix2` (-)
 - 7de30e895 12-10 17:37 `Merge agent/g1status: Merge branch 'main' into g1status` (g1status)
@@ -315,6 +317,4 @@
 - 02c265ce1 12-10 17:35 `Merge branch 'main' into runegap` (-)
 - 7c030d9ed 12-10 17:32 `Merge agent/g7faithful: Merge branch 'main' into g7faithful` (g7faithful)
 - 6ca210bc2 12-10 17:31 `Merge branch 'main' into g7faithful` (-)
-- c849a9d27 12-10 17:30 `Merge agent/decomp77: Merge branch 'main' into decomp77` (decomp77)
-- da0f1a265 12-10 17:29 `Merge branch 'main' into decomp77` (-)
 <!-- statusgen:end -->
