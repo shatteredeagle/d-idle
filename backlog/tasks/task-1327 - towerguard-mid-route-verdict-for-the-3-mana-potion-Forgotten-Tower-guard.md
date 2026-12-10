@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 623000
 card: "towerguard"
-branch: agent/sorccards
+branch: agent/towerguard
 lane: next
 ship: on
 evidence: go test ./internal/bot -run TowerGuard on Sorceress and Necromancer fixtures
