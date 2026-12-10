@@ -212,6 +212,7 @@
 | cutrehearse | in-progress | - | `docs/process/cut-0.1.7-rehearsal-2026-12-10.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
 | padfix | proposed | - | `internal/nav/pads.go`<br>`internal/nav/pads_test.go` | - |
+| decomp67 | in-progress | - | `docs/research/decomp67-act-hop-2026-12-10.md`<br>`tools/emu/hp_*` | - |
 | decomp70 | in-progress | - | `docs/research/decomp70-act5-2026-12-10.md` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
 | buildlint | in-progress | - | `internal/buildlint/`<br>`cmd/buildlint/`<br>`backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md` | - |
@@ -293,14 +294,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e8c5a0427 12-10 14:34 `Merge agent/decomp67: Merge branch 'main' into decomp67` (decomp67)
 - edb42e897 12-10 14:34 `Merge agent/buildlint: Merge branch 'main' into buildlint` (buildlint)
 - 9da7e948f 12-10 14:34 `Merge agent/padfix: Merge branch 'main' into padfix` (padfix)
+- f8fc371a2 12-10 14:32 `Merge branch 'main' into decomp67` (-)
 - d1fe0b8bb 12-10 14:32 `Merge branch 'main' into buildlint` (-)
 - b19709c42 12-10 14:32 `Merge branch 'main' into padfix` (-)
 - ce1e37b25 12-10 14:31 `Merge agent/audit-druid: Merge branch 'main' into druidaudit` (audit-druid)
 - 7d7f32a90 12-10 14:30 `Merge branch 'main' into druidaudit` (-)
 - 47f86e5ef 12-10 14:23 `Merge agent/act3portal: Merge branch 'main' into act3portal` (act3portal)
 - a6c00bb00 12-10 14:23 `Merge agent/decomp66: Merge branch 'main' into decomp66` (decomp66)
-- aaadcea3e 12-10 14:23 `Merge agent/cfgorder2: Merge branch 'main' into cfgorder` (cfgorder2)
-- 5478030b4 12-10 14:23 `Merge agent/macE: Merge branch 'main' into macE` (macE)
 <!-- statusgen:end -->

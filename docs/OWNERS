@@ -448,6 +448,7 @@ docs/research/decomp63-radament-2026-12-10.md  credit-runner  decomp63
 docs/research/decomp64-duriel-gate-2026-12-10.md  credit-runner  decomp64
 docs/research/decomp65-act2-staff-chain-2026-12-10.md  credit-runner  decomp65
 docs/research/decomp66-arcane-summoner-2026-12-10.md  credit-runner  decomp66
+docs/research/decomp67-act-hop-2026-12-10.md  credit-runner  decomp67
 docs/research/decomp70-act5-2026-12-10.md  credit-runner  decomp70
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
@@ -824,6 +825,7 @@ tools/emu/d63_spawn.py  credit-runner  decomp63
 tools/emu/d64_*  credit-runner  decomp64
 tools/emu/d65_*  credit-runner  decomp65
 tools/emu/d66_*  credit-runner  decomp66
+tools/emu/hp_*  credit-runner  decomp67
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
