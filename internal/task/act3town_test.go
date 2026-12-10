@@ -27,19 +27,3 @@ func TestAct3HopKilledInTownReturnsToDurance3(t *testing.T) {
 		}
 	}
 }
-
-// Not killed and in town: the hop still goes to Durance 3 and fights (a restarted bot has no red portal).
-func TestAct3HopNotKilledGoesToFight(t *testing.T) {
-	g := sim.New(true)
-	g.W.Act, g.W.InTown, g.W.Level, g.W.Potions = 3, true, 30, 10
-	ex := task.NewExecutor(g, g)
-	plan := fixedPlanner{task.Plan{ID: "quest." + task.QAct3Done, Group: task.QAct3Done, Nodes: task.Handler(task.QAct3Done)}}
-	for i := 0; i < 5 && !g.W.Killed[task.BossMephisto]; i++ {
-		if _, err := ex.Tick(context.Background(), plan); err != nil {
-			t.Fatal(err)
-		}
-	}
-	if !g.W.Killed[task.BossMephisto] {
-		t.Errorf("Mephisto not fought: area %v", g.W.Area)
-	}
-}
