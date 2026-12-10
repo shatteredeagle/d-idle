@@ -357,6 +357,7 @@ docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/m4-act2-arming-fix.md  credit-runner  m4relaunch
+docs/probes/m4-navstuck-2800-2026-12-10.md  credit-runner  navstuck
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
@@ -407,6 +408,7 @@ docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/mac-lab.md  live-agent  maclab
+docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
 docs/process/route-sweeps.md  credit-runner  sweepnight
@@ -487,6 +489,7 @@ docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/park-findings-2026-12-10.md  live-agent  parkfind
 docs/research/past-clvl30-continuation-2026-12-10.md  credit-runner  clvl30
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
+docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -890,6 +893,8 @@ tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
+tools/night.sh  credit-runner  nightsh
+tools/night_test.sh  credit-runner  nightsh
 tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
