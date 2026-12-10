@@ -235,6 +235,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7af71979b 12-10 09:31 `Merge agent/placerlive: Merge branch 'main' into placerlive` (placerlive)
+- c0c20ea71 12-10 09:27 `Merge branch 'main' into placerlive` (-)
 - b3fb01b4d 12-10 09:25 `Merge agent/soakwrite: Merge branch 'main' into soakwrite` (soakwrite)
 - 29517fe35 12-10 09:23 `Merge branch 'main' into soakwrite` (-)
 - cac20bed3 12-10 09:20 `Merge agent/failq: Merge branch 'main' into failq` (failq)
@@ -243,6 +245,4 @@
 - ce4b821cc 12-10 09:16 `Merge branch 'main' into failq` (-)
 - a0190080d 12-10 09:16 `Merge branch 'main' into nightplan` (-)
 - 1cf76d314 12-10 09:16 `Merge branch 'main' into soakgates` (-)
-- 453c606b2 12-10 09:15 `Merge agent/placerscope: Merge origin/main into placerscope` (placerscope)
-- b8ff31340 12-10 09:10 `Merge origin/main into soakwrite` (-)
 <!-- statusgen:end -->
