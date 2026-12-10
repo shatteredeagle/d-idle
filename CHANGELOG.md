@@ -38,6 +38,19 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded) <!--sg:agent/cardretire-->
+- Merge branch 'main' into cardclose <!--sg:agent/cardclose-->
+- Merge branch 'main' into placerwire <!--sg:agent/placerwire-->
+- Merge branch 'main' into promote <!--sg:agent/promote-->
+- Merge branch 'main' into upd3 <!--sg:agent/upd3-->
+- Merge branch 'main' into cardtriage <!--sg:agent/cardtriage-->
+- updrun: real 0.1.5 to 0.1.6 drill record, updatedrill --channel rc <!--sg:agent/updrun-->
+- Merge branch 'main' into resistown <!--sg:agent/resistown-->
+- Merge branch 'main' into stat35 <!--sg:agent/stat35-->
+- Merge branch 'main' into act2off <!--sg:agent/act2off-->
+- Merge branch 'main' into drills <!--sg:agent/drills-->
+- Merge branch 'main' into denarm <!--sg:agent/denarm-->
+- Merge branch 'main' into gateown <!--sg:agent/gateown-->
 - Merge branch 'main' into dangerdoc <!--sg:agent/dangerdoc-->
 - Merge branch 'main' into pgnight <!--sg:agent/pgnight-->
 - Merge branch 'main' into soakbind <!--sg:agent/soakbind-->

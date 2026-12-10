@@ -7,12 +7,11 @@
  },
  "defaultDial": "balanced",
  "kit": {
-  "minPotions": 4,
-  "minResist": {"normal": 0, "nm": 10, "hell": 30}
+  "minPotions": 4
  },
  "tags": {
   "dials": "V mirrors internal/power/profiles.json dials (a test compares them); words follow survival word(): safe = low >= enter, risky = best >= stay, else too hard",
   "kit.minPotions": "I, U",
-  "kit.minResist": "I, U (lowest of the four resists; not calibrated)"
+  "kit.minResist": "removed 2026-12-10: the resist floor is read from internal/leveler/resistgate.go (the code gate), see data/gates/owners.json row 1"
  }
 }

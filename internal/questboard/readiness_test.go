@@ -6,7 +6,9 @@ import (
 	"testing"
 	"time"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/danger"
+	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/power"
 	"d2lod-bot/internal/survival"
 )
@@ -325,6 +327,33 @@ func TestCainScrollFloorHoldsAClvl8Hero(t *testing.T) {
 		r, err := th.Assess(AssessInput{Hero: Hero{Class: class, Level: 8}, Floor: floor, HasFloor: ok, LegacyWall: 2})
 		if err != nil || r.Word != ReadyTooHard {
 			t.Errorf("%s clvl 8 floor %d: %v, want too hard (%v)", class, floor, r.Word, err)
+		}
+	}
+}
+
+// The board's kit_resist follows the code gate (leveler.ResistGate) for two classes: the board holds only the lowest
+// read resist, so class must not change the verdict, and the threshold is the gate's 20 (Nightmare) and 25 (Hell) after
+// the difficulty penalty, not the old 10/30 board copy.
+func TestKitResistFollowsGate(t *testing.T) {
+	th := thresholds(t)
+	enc := []Encounter{{Name: "Countess", Kind: "boss", Best: 9, Low: 9, Known: true}}
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		for _, c := range []struct {
+			diff, low int
+			want      bool // the board names kit_resist
+		}{
+			{0, -50, false},               // Normal: the gate always passes
+			{1, 59, true}, {1, 60, false}, // Nightmare: 60 - 40 = 20
+			{2, 124, true}, {2, 125, false}, // Hell: 125 - 100 = 25
+		} {
+			r, err := th.Assess(AssessInput{Diff: c.diff, Hero: Hero{Class: class, MercHired: true, MercAlive: true, Potions: 9, LowestResist: c.low, ResistKnown: true}, Encounters: enc})
+			if err != nil {
+				t.Fatal(err)
+			}
+			g := leveler.ResistGate(d2.Difficulty(c.diff), d2.Resists{Fire: c.low, Cold: c.low, Lightning: c.low, Poison: c.low})
+			if got := hasReason(r, ReasonKitResist); got != !g.OK || got != c.want {
+				t.Errorf("%s diff %d low %d: board short %v, gate ok %v, want short %v", class, c.diff, c.low, got, g.OK, c.want)
+			}
 		}
 	}
 }
