@@ -20,8 +20,8 @@ owns:
   - "docs/upstream/"
 exclusive: []
 contracts: []
-result: "Draft review of upstream PR 921 (modding design) written to docs/upstream/pr921-modding-design-review-DRAFT.md with evidence appendix; docs only, not posted, not verified live."
-evidence: "docs/upstream/pr921-modding-design-review-DRAFT.md evidence appendix (static reading of the PR text and repo docs; no live drill)"
+result: "Draft review of upstream PR 921 (modding design) written to docs/upstream/pr921-modding-review-DRAFT.md with evidence appendix; docs only, not posted, not verified live."
+evidence: "docs/upstream/pr921-modding-review-DRAFT.md evidence appendix (static reading of the PR text and repo docs; no live drill)"
 ---
 
 ## Description
@@ -34,7 +34,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 Draft review comment written to docs/upstream/pr921-modding-design-review-DRAFT.md with evidence appendix; not posted
+- [x] #1 Draft review comment written to docs/upstream/pr921-modding-review-DRAFT.md with evidence appendix; not posted
 <!-- AC:END -->
 
 ## Definition of Done
