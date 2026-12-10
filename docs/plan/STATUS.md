@@ -238,7 +238,6 @@
 | tunefix | proposed | - | `internal/bot/tuner.go`<br>`internal/bot/tuner_test.go`<br>`internal/bot/tuner_charsel_test.go`<br>`internal/effcfg`<br>`cmd/effcfg`<br>`docs/tuning-saved-file.md` | - |
 | zeromod | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go` | - |
 | vaultaudit | proposed | - | `docs/research/vault-actions-audit-2026-12-09.md` | - |
-| vaultorders | in-progress | - | `internal/vaultkeep`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/vaultorders.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultorders_ui_test.go`<br>`internal/watch/testdata`<br>`cmd/d2bot/vaultkeep.go`<br>`docs/vault.md`<br>`internal/watch/assetbudget_test.go` | - |
 | relvault | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md`<br>`docs/vault.md`<br>`docs/automation-unlocks.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |

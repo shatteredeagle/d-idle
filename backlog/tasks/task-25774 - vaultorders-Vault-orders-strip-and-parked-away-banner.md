@@ -1,10 +1,11 @@
 ---
 id: TASK-25774
 title: 'vaultorders: Vault orders strip and parked/away banner'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T00:22:00Z'
+updated_date: '2026-12-10T01:29:00Z'
 labels:
   - watch
   - feature
