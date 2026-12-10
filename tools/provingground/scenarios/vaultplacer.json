@@ -1,0 +1,166 @@
+{
+  "version": "didle.scenario/1",
+  "scenarios": [
+    {
+      "id": "vault.placer-player-chain",
+      "title": "Vault: the displaced piece of an Equip and a stowed charm land in a tab, not on the shelf, and a Tidy then has nothing to move",
+      "kind": "behaviour",
+      "tier": "full",
+      "status": "pending",
+      "pending_reason": "needs a hidden lab slot (night window, docs/probes/placer-live-2026-12-10.md): the player chain is wired in production by card placerwire; this row is the live proof and has never run",
+      "covers": [
+        "town.vault"
+      ],
+      "touches": [
+        "internal/vaultkeep/",
+        "internal/vaulttabs/",
+        "internal/vaultplace/",
+        "cmd/d2bot/vaulttidy.go",
+        "internal/watch/vaultapi_tidy.go"
+      ],
+      "pre": {
+        "hero_profile": "banked",
+        "level": 20,
+        "gold": 5000,
+        "stash": 0,
+        "worn": [
+          {
+            "code": "cap",
+            "slot": "head"
+          }
+        ],
+        "vault_records": {
+          "items": [
+            {
+              "code": "cap",
+              "quality": 4
+            },
+            {
+              "code": "cm1",
+              "quality": 4
+            }
+          ]
+        }
+      },
+      "trigger": {
+        "goals": "reach:25",
+        "knobs": {
+          "loot.vaultKeep": 1
+        },
+        "api": [
+          {
+            "after_s": 20,
+            "path": "/api/vault/carry",
+            "body": {
+              "ids": [
+                "{{vault.1.id}}"
+              ]
+            }
+          },
+          {
+            "after_s": 90,
+            "path": "/api/vault/equip",
+            "body": {
+              "ids": [
+                "{{vault.0.id}}"
+              ],
+              "slot": "auto",
+              "now": true
+            }
+          },
+          {
+            "after_s": 240,
+            "path": "/api/vault/stow",
+            "body": {
+              "ids": [
+                "{{vault.1.id}}"
+              ]
+            }
+          },
+          {
+            "after_s": 420,
+            "path": "/api/vault/tidy",
+            "body": {}
+          }
+        ]
+      },
+      "budget": {
+        "virtual_min": 20
+      },
+      "matrix": {
+        "classes": [
+          "Paladin",
+          "Sorceress"
+        ],
+        "seeds": [
+          11,
+          3
+        ]
+      },
+      "provenance": "SETUP (CHEATED, mechanics only): level, gold and stash gold by stat verbs; the worn cap by the worn-item verbs; the vault records by the declared item verbs; all before the start. After the start only the bot's real orders (Carry, Equip, Stow) and a read-only Tidy preview run: no memory write. Not evidence about balance or parity.",
+      "assert": [
+        {
+          "kind": "api_reply",
+          "index": 0,
+          "status": 200,
+          "ok": true,
+          "why": "Carry took the charm into the pack (the setup of the Stow below)"
+        },
+        {
+          "kind": "api_reply",
+          "index": 1,
+          "status": 200,
+          "ok": true,
+          "why": "the Equip wore the magic cap; the normal cap came off and went to the vault by the player chain"
+        },
+        {
+          "kind": "api_reply",
+          "index": 2,
+          "status": 200,
+          "ok": true,
+          "why": "the Stow put the carried charm back into the vault by the player chain"
+        },
+        {
+          "kind": "vault_api",
+          "path": "tabs.shelf",
+          "equals": 0,
+          "why": "both seeded records left the shelf (one worn, one carried) and neither newcomer landed on it: that is the wiring (Keeper.Placer set)"
+        },
+        {
+          "kind": "vault_count",
+          "min": 2,
+          "max": 2,
+          "why": "exactly the displaced cap and the stowed charm are in the vault"
+        },
+        {
+          "kind": "vault_api",
+          "path": "tabs.tabs.0.used",
+          "min": 5,
+          "why": "the displaced cap covers 2 by 2 and the charm 1 by 1 in Main (footprints S: the game's item table); both are positioned, so Main holds at least 5 cells"
+        },
+        {
+          "kind": "api_reply",
+          "index": 3,
+          "status": 200,
+          "path": "n",
+          "equals": 0,
+          "why": "a Tidy preview after the chain has 0 moves: a correctly placed record is Same"
+        },
+        {
+          "kind": "vault_check",
+          "why": "`d2bot ops vault check` on the vault after the run: 0 findings"
+        },
+        {
+          "kind": "no_writes"
+        }
+      ],
+      "notes": "Card placerlive, scope note docs/research/vault-placer-scope-2026-12-10.md section 5. Seeded: a magic cap (vault record 0) and a magic small charm (record 1), both on the shelf; the hero wears a normal cap. Carry (20 s) moves the charm into the pack under the keep mark, Equip (90 s, direct path) swaps the caps, Stow (240 s) returns the charm, the Tidy preview (420 s; body {} means no confirm, so it changes nothing) reads n. Cap and small charm are class-free (no strength or level need beyond the setup), so the same row serves both matrix classes. U: the delays are guesses for a Mac-lab or lab-d2d pace (a failed call is retried by nobody); the Equip reply may say `ok` before the swap finishes, in which case the later vault_api read still decides. Tabs are on only when D2BOT_RUN is unset (cmd/d2bot tabsEnabled): the existing vault.tabs-* rows rely on the same runner behaviour, so if the runner sets D2BOT_RUN for the bot this row reads shelf records instead of positions (RED, not wrong).",
+      "needs": [
+        "item.create",
+        "item.full",
+        "item.vault",
+        "item.equip"
+      ]
+    }
+  ]
+}
