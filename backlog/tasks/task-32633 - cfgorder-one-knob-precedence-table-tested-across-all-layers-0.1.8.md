@@ -1,7 +1,7 @@
 ---
 id: TASK-32633
 title: 'cfgorder: one knob precedence table, tested across all layers (0.1.8)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:26:00Z'
@@ -28,6 +28,7 @@ owns:
   - "cmd/d2bot/effcfg_bind_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-10 18:31'
 ---
 
 ## Description

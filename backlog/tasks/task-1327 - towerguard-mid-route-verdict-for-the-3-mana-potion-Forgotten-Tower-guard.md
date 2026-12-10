@@ -1,10 +1,11 @@
 ---
 id: TASK-1327
 title: 'towerguard: mid-route verdict for the 3-mana-potion Forgotten Tower guard'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-29T22:29:00Z'
+updated_date: '2026-12-10T18:31:00Z'
 labels:
   - bot
   - bot-fix
