@@ -86,6 +86,22 @@ swf h1lvl "clvl 3 < 4"; swf m10noplan "plan source none"; swf m10kills "kills 5 
 # and without it the same folders still fail
 want_fail h1gear "no gear equipped"; want_fail h6no "Blood Raven not dead"; want_fail tor0 "no body armor"
 
+# shipped run parked by the cap (ADR 0036): criterion 2 and the h1+ checkpoints pass; the same samples unparked still fail
+pk() { echo "2026-12-09 11:00:00 playcap enabled=true remainingSec=0 parked=$2" >> "$tmp/$1/samples.log"; }
+v2() { TRIP_SHIPPED=$2 "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 2-no-stall=\([A-Z]*\) .*/\1/p'; }
+parkrun() {  # NAME PARKED(true|false): playing to 1 h, then the same kills and xp for 7 h at clvl 3
+  mk "$1"; rec "$1" 650 3 2 80 default 3 none 6 0 $FL; pk "$1" false
+  rec "$1" 3650 3 2 120 default 3 none 6 0 $FL; pk "$1" "$2"
+  for t in 4250 8000 14450 28850; do rec "$1" $t 3 2 120 default 3 none 6 0 $FL; pk "$1" "$2"; done
+}
+parkrun parked true;  parkrun notparked false
+[ "$(v2 parked 1)" = PASS ] || fail "parked shipped: want 2-no-stall PASS, got $(v2 parked 1)"
+r=$(TRIP_SHIPPED=1 v parked); [ "$r" = PASS ] || fail "parked shipped tripwires: want PASS, got $r"
+[ "$(v2 notparked 1)" = FAIL ] || fail "stalled not parked, shipped: want FAIL"
+swf notparked "clvl 3 < 4"
+[ "$(v2 parked 0)" = FAIL ] || fail "parked but stand-in run: want FAIL (unchanged)"
+r=$(v parked); case $r in FAIL*) ;; *) fail "parked stand-in tripwires: want FAIL, got $r" ;; esac
+
 # the verdict never prints UNKNOWN for a tripwire on an empty log, and a missing folder is an error
 mkdir "$tmp/empty"; : > "$tmp/empty/samples.log"
 r=$(v empty); case $r in FAIL*) ;; *) fail "empty samples.log: want FAIL, got $r" ;; esac
