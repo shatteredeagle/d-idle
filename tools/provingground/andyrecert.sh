@@ -2,10 +2,16 @@
 # G1 recertification drain (card andyrecert, docs/probes/andyrecert-runbook.md): the 20 control runs of the shipped line.
 #   andyrecert.sh queue                 the 20 primary runs, one `ROW CLASS SEED` per line (Sorceress first: the long ones)
 #   andyrecert.sh run ROW CLASS SEED    one run, foreground, result in $ANDY_OUT/ROW-SEED (never starts if the engine is not the pin)
-#   andyrecert.sh drain [--dry]         tonight's share: up to 3 slots, each takes the next undone queue entry that still fits
-#                                       before 07:00 EST (Sorceress needs 490 min left, Paladin 96); exits when nothing fits
+#   andyrecert.sh drain [--dry]         tonight's share: ANDY_SLOTS slots (default 6), each takes the next undone queue entry that still
+#                                       fits before the window end (start-by rule: Sorceress needs ANDY_NEED_SORC=490 min left, Paladin
+#                                       ANDY_NEED_PAL=96); exits when nothing fits. Waits for the window start (not with --dry).
+#                                       Claims are mkdir files, so a second `drain` (ANDY_SLOTS=2) adds slots to a running one.
+#                                       A run still going at the window end is killed (timeout): RUN.txt gets `ttl`, no `rc` line,
+#                                       i.e. NOT a try (delete its folder to rerun the same seed, the spare seeds stay unused).
 # Env: PG_D2D_BIN (REQUIRED, a lab build whose file name holds the first 8 characters of the commit in release/fork-pins.json),
-#      PG_DATA, PG_HERO_CORPUS as run.sh; ANDY_OUT (default ~/.cache/andyrecert/sum); ANDY_END_EPOCH (test override of 07:00 EST).
+#      PG_DATA, PG_HERO_CORPUS as run.sh; ANDY_OUT (default ~/.cache/andyrecert/sum).
+#      Window (EST, same calendar day, start before end): ANDY_WIN_START (default 00:00), ANDY_WIN_END (default 08:30).
+#      ANDY_END_EPOCH overrides the end and skips the wait (tests).
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
@@ -28,24 +34,36 @@ run_one() {
 	W=$out/$row-$seed; mkdir -p "$W/out"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "start $(date -u +%FT%TZ)"; } > "$W/RUN.txt"
-	nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1
+	lim=; [ -n "${WINDOW_END:-}" ] && lim="timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
+	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1
 	rc=$?
-	echo "rc $rc" >> "$W/RUN.txt"; rm -rf "$W/snaps" "$W/pg"
+	if [ -n "$lim" ] && [ "$rc" -eq 124 ]; then echo "ttl window end, not a try" >> "$W/RUN.txt"; else echo "rc $rc" >> "$W/RUN.txt"; fi
+	rm -rf "$W/snaps" "$W/pg"
 	return $rc
 }
-end_epoch() { [ -n "${ANDY_END_EPOCH:-}" ] && { echo "$ANDY_END_EPOCH"; return; }; TZ=EST5 date -d "$( [ "$(TZ=EST5 date +%H)" -lt 7 ] && echo today || echo tomorrow) 07:00" +%s; }
+# "START END" epoch seconds of the window we are in or the next one (owner decision 2026-12-10: unlimited runs 00:00 to 08:30 EST)
+window_epochs() {
+	ws=${ANDY_WIN_START:-00:00}; we=${ANDY_WIN_END:-08:30}
+	s=$(TZ=EST5 date -d "today $ws" +%s); e=$(TZ=EST5 date -d "today $we" +%s)
+	if [ "$(date +%s)" -ge "$e" ]; then s=$(TZ=EST5 date -d "tomorrow $ws" +%s); e=$(TZ=EST5 date -d "tomorrow $we" +%s); fi
+	echo "$s $e"
+}
 case ${1:-} in
 queue) queue ;;
 run) shift; [ $# -eq 3 ] || { echo "usage: andyrecert.sh run ROW CLASS SEED" >&2; exit 2; }; run_one "$@" ;;
 drain)
 	dry=0; [ "${2:-}" = --dry ] && dry=1
-	end=$(end_epoch); mkdir -p "$out"
+	if [ -n "${ANDY_END_EPOCH:-}" ]; then end=$ANDY_END_EPOCH; else
+		read -r wstart end < <(window_epochs)
+		[ "$dry" = 1 ] || while [ "$(date +%s)" -lt "$wstart" ]; do sleep 30; done
+	fi
+	export WINDOW_END=$end; mkdir -p "$out"
 	slot() { # one worker: claim by mkdir (atomic), stop when nothing fits the time left
 		while :; do
 			left=$(( (end - $(date +%s)) / 60 )); got=
 			while read -r row cls seed; do
 				done_p "$row" "$seed" && continue
-				case $cls in Sorceress) need=490 ;; *) need=96 ;; esac
+				case $cls in Sorceress) need=${ANDY_NEED_SORC:-490} ;; *) need=${ANDY_NEED_PAL:-96} ;; esac
 				[ "$left" -ge "$need" ] || continue
 				mkdir "$out/$row-$seed.claim" 2>/dev/null || continue
 				got="$row $cls $seed"; break
@@ -57,7 +75,7 @@ drain)
 		done
 	}
 	if [ "$dry" = 0 ]; then case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must name a build of $pin" >&2; exit 2 ;; esac; fi
-	for i in 1 2 3; do slot $i & done
+	for i in $(seq 1 "${ANDY_SLOTS:-6}"); do slot $i & done
 	wait ;;
 *) sed -n 2,9p "$0"; exit 2 ;;
 esac
