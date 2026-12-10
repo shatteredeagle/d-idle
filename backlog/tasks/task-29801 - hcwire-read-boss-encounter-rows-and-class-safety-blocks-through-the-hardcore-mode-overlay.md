@@ -28,6 +28,8 @@ owns:
   - "internal/bot/actgate.go"
   - "cmd/d2bot/boss.go"
   - "cmd/d2bot/bossstage.go"
+  - "cmd/d2bot/adapters.go"
+  - "cmd/d2bot/hcadapter_test.go"
   - "docs/modevars.md"
 exclusive: []
 contracts: []
