@@ -201,6 +201,7 @@
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | glossprop | in-progress | - | `docs/research/glossary-proposals-2026-12-10.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
+| cutrehearse | in-progress | - | `docs/process/cut-0.1.7-rehearsal-2026-12-10.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
@@ -280,6 +281,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e2cc7cad5 12-10 13:46 `Merge agent/cutrehearse: Merge branch 'main' into cutrehearse` (cutrehearse)
+- f49026a3e 12-10 13:42 `Merge branch 'main' into cutrehearse` (-)
 - 39fd06351 12-10 13:37 `Merge agent/decomp63: Merge branch 'main' into decomp63` (decomp63)
 - 34909ab68 12-10 13:37 `Merge agent/act3town: Merge branch 'main' into act3town` (act3town)
 - 6001332d2 12-10 13:37 `Merge agent/hopreview: Merge branch 'main' into hopreview` (hopreview)
@@ -288,6 +291,4 @@
 - ea0788d38 12-10 13:33 `Merge branch 'main' into act3town` (-)
 - d9ff3829b 12-10 13:33 `Merge branch 'main' into hopreview` (-)
 - b75aa1193 12-10 13:33 `Merge branch 'main' into trayfix` (-)
-- 72217e79c 12-10 13:33 `Merge agent/glossprop: Merge branch 'main' into glossprop` (glossprop)
-- d93512d3d 12-10 13:32 `Merge branch 'main' into glossprop` (-)
 <!-- statusgen:end -->

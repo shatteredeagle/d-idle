@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 637 | 201 | 22 | 2 | 297 | 0 | 115 | 32% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-1 Friends build | 57 | 50 | 0 | 1 | 1 | 0 | 1 | 88% | 2026-12-10 | 14 | TASK-28317 gateglobs, TASK-120 ghcrpublish |
 | m-5 Vault tabs | 40 | 34 | 0 | 0 | 5 | 0 | 1 | 85% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs |
-| m-10 Backlog and merge tooling | 34 | 27 | 2 | 0 | 5 | 0 | 0 | 79% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c |
+| m-10 Backlog and merge tooling | 35 | 27 | 3 | 0 | 5 | 0 | 0 | 77% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
 | m-16 Quests and navigation | 127 | 109 | 6 | 0 | 4 | 0 | 7 | 86% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-18 Upstream PRs (decomp) | 120 | 108 | 10 | 0 | 1 | 0 | 1 | 90% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
