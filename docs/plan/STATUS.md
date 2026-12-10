@@ -199,6 +199,7 @@
 | cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
+| decomp61e | in-progress | - | `docs/upstream/drafts/sandraider-fire-hit.md` | `fork-branch:didle/sandraider-firehit-pr` |
 | glossprop | in-progress | - | `docs/research/glossary-proposals-2026-12-10.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | cutrehearse | in-progress | - | `docs/process/cut-0.1.7-rehearsal-2026-12-10.md` | - |
@@ -281,7 +282,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 75ae26f9d 12-10 13:46 `Merge agent/decomp61e: Merge branch 'main' into decomp61e` (decomp61e)
 - e2cc7cad5 12-10 13:46 `Merge agent/cutrehearse: Merge branch 'main' into cutrehearse` (cutrehearse)
+- 7a34716e6 12-10 13:42 `Merge branch 'main' into decomp61e` (-)
 - f49026a3e 12-10 13:42 `Merge branch 'main' into cutrehearse` (-)
 - 39fd06351 12-10 13:37 `Merge agent/decomp63: Merge branch 'main' into decomp63` (decomp63)
 - 34909ab68 12-10 13:37 `Merge agent/act3town: Merge branch 'main' into act3town` (act3town)
@@ -289,6 +292,4 @@
 - db0fc68a6 12-10 13:36 `Merge agent/trayfix: Merge branch 'main' into trayfix` (trayfix)
 - cd6a1c1b2 12-10 13:33 `Merge branch 'main' into decomp63` (-)
 - ea0788d38 12-10 13:33 `Merge branch 'main' into act3town` (-)
-- d9ff3829b 12-10 13:33 `Merge branch 'main' into hopreview` (-)
-- b75aa1193 12-10 13:33 `Merge branch 'main' into trayfix` (-)
 <!-- statusgen:end -->
