@@ -296,14 +296,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 65d3eb3ce 12-10 14:50 `Merge agent/decomp71: Merge branch 'main' into TASK-40710` (decomp71)
 - 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
 - c35f8ec71 12-10 14:50 `Merge agent/decomp61c: Merge branch 'main' into decomp61c` (decomp61c)
+- 5c0caee2b 12-10 14:48 `Merge branch 'main' into TASK-40710` (-)
 - 85f92d09c 12-10 14:48 `Merge branch 'main' into decomp68` (-)
 - b7d69c459 12-10 14:48 `Merge branch 'main' into decomp61c` (-)
 - 4248362c7 12-10 14:34 `Merge agent/hopwords: Merge branch 'main' into hopwords` (hopwords)
 - e8c5a0427 12-10 14:34 `Merge agent/decomp67: Merge branch 'main' into decomp67` (decomp67)
 - edb42e897 12-10 14:34 `Merge agent/buildlint: Merge branch 'main' into buildlint` (buildlint)
 - 9da7e948f 12-10 14:34 `Merge agent/padfix: Merge branch 'main' into padfix` (padfix)
-- 43cb460cf 12-10 14:32 `Merge branch 'main' into hopwords` (-)
-- f8fc371a2 12-10 14:32 `Merge branch 'main' into decomp67` (-)
 <!-- statusgen:end -->
