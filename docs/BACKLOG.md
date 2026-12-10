@@ -2573,6 +2573,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - storagesurvey3: pass 2 of the cold-disk moves (TASK-29010, merged 2026-12-10, acceptance 1 of 1): Moved about 80 GB of cold lab data to the cold disk (d2d-lab scratch, phase2, pr outputs, slots run dirs, earned-run summaries, tick runs) with verified copies and stubs; compare.py output unchanged. ... <!--sg:agent/storagesurvey3-->
 - decisions1210b: record more owner decisions of 2026-12-10 (TASK-30800, merged 2026-12-10, acceptance 1 of 1): Four more owner decisions of 2026-12-10 recorded (Act 3 to 4 auto hop exception to ADR 0036 item 2, park hint, Duriel HF refuted, Den arm); automation-unlocks note. Docs only. <!--sg:agent/decisions1210b-->
 - agent/storagesurvey4: Merge branch 'main' into storagesurvey4 (merged 2026-12-10) <!--sg:agent/storagesurvey4-->
+- gateglobs: narrow G2 and G5 evidence globs (TASK-28317, merged 2026-12-10, acceptance 1 of 1): G2 matches only linux-soak-{soaked}-rc-bound-* and -standin-* write-ups, G5 only update-drill-real-*; gate table for didle-v0.1.6 now G5 MISSING (was PARTIAL), G2 PARTIAL; effective config unchanged. Offline only, not live. <!--sg:agent/gateglobs-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

@@ -171,6 +171,7 @@
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
+| gateglobs | proposed | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
@@ -264,14 +265,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6f410135b 12-10 11:56 `Merge agent/gateglobs: Merge branch 'main' into gateglobs` (gateglobs)
+- ae3a62dd6 12-10 11:54 `Merge branch 'main' into gateglobs` (-)
 - 25bfdb1d0 12-10 11:54 `Merge agent/storagesurvey4: Merge branch 'main' into storagesurvey4` (storagesurvey4)
 - 3793a3ab1 12-10 11:52 `Merge branch 'main' into storagesurvey4` (-)
 - 1752b123f 12-10 11:52 `Merge agent/decisions1210b: decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm` (decisions1210b)
+- d1ac90832 12-10 11:35 `Merge branch 'main' into gateglobs` (-)
 - 0c5a08eec 12-10 11:33 `Merge agent/storagesurvey3: Merge branch 'main' into storagesurvey3` (storagesurvey3)
 - 68f66424f 12-10 11:32 `Merge agent/act2m4: act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback` (act2m4)
 - 4e148a9c4 12-10 11:31 `Merge branch 'main' into storagesurvey3` (-)
-- 5857ebd54 12-10 11:11 `Merge agent/g2rejudge: Merge branch 'main' into g2rejudge` (g2rejudge)
-- 65d73aee5 12-10 11:09 `Merge branch 'main' into g2rejudge` (-)
-- 2cb4cc629 12-10 11:09 `Merge agent/refuted58: Merge branch 'main' into refuted58` (refuted58)
-- 1df4e2d52 12-10 11:07 `Merge branch 'main' into refuted58` (-)
+- 5c3e1a037 12-10 11:15 `Merge branch 'main' into gateglobs` (-)
 <!-- statusgen:end -->
