@@ -151,6 +151,7 @@
 | cardtriage | proposed | - | `docs/research/proposed-cards-triage-2026-12-10.md` | - |
 | promote | proposed | - | `docs/process/didle-promote-rc-to-stable.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
+| nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
 | soakgates | in-progress | - | `docs/process/soak-gates.md`<br>`docs/contracts/soak-gates.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
@@ -235,14 +236,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e4f565d60 12-10 09:20 `Merge agent/nightplan: Merge branch 'main' into nightplan` (nightplan)
 - 7d8924f90 12-10 09:20 `Merge agent/soakgates: Merge branch 'main' into soakgates` (soakgates)
+- a0190080d 12-10 09:16 `Merge branch 'main' into nightplan` (-)
 - 1cf76d314 12-10 09:16 `Merge branch 'main' into soakgates` (-)
 - 453c606b2 12-10 09:15 `Merge agent/placerscope: Merge origin/main into placerscope` (placerscope)
+- a5e58d4db 12-10 09:10 `Merge origin/main into nightplan` (-)
 - 1ec9a5a1d 12-10 09:10 `Merge origin/main into placerscope` (-)
 - 166762af1 12-10 09:04 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
 - 494d7a7b2 12-10 09:02 `Merge branch 'main' into updfix` (-)
 - de310f5e0 12-10 08:59 `Merge agent/cardretire: cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded)` (cardretire)
-- ec2a384b6 12-10 08:53 `Merge agent/cardclose: Merge branch 'main' into cardclose` (cardclose)
-- cec1e6275 12-10 08:51 `Merge branch 'main' into cardclose` (-)
-- 8264d1787 12-10 08:46 `Merge agent/placerwire: Merge branch 'main' into placerwire` (placerwire)
 <!-- statusgen:end -->
