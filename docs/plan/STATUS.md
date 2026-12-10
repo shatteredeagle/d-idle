@@ -238,7 +238,6 @@
 | tunefix | proposed | - | `internal/bot/tuner.go`<br>`internal/bot/tuner_test.go`<br>`internal/bot/tuner_charsel_test.go`<br>`internal/effcfg`<br>`cmd/effcfg`<br>`docs/tuning-saved-file.md` | - |
 | zeromod | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go` | - |
 | vaultaudit | proposed | - | `docs/research/vault-actions-audit-2026-12-09.md` | - |
-| vaulttip3 | proposed | - | `cmd/d2bot/vaulttip.go`<br>`internal/data/statdesc.go`<br>`internal/data/statdesc_test.go`<br>`internal/watch/web/inventory-tip.js`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/testdata`<br>`docs/vault.md` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |

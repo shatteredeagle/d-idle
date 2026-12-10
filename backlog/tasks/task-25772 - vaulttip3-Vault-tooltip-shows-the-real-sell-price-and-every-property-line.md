@@ -1,10 +1,11 @@
 ---
 id: TASK-25772
 title: 'vaulttip3: Vault tooltip shows the real sell price and every property line'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-10T00:07:00Z'
+updated_date: '2026-12-10T00:29:00Z'
 labels:
   - watch
   - bug
