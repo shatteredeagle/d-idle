@@ -171,7 +171,7 @@
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
-| gateglobs | proposed | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
+| gateglobs | queued | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |

@@ -1,7 +1,7 @@
 ---
 id: TASK-28317
 title: 'gateglobs: narrow G2 and G5 evidence globs'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-10T15:09:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "G2 matches only linux-soak-{soaked}-rc-bound-* and -standin-* write-ups, G5 only update-drill-real-*; gate table for didle-v0.1.6 now G5 MISSING (was PARTIAL), G2 PARTIAL; effective config unchanged. Offline only, not live."
+updated_date: '2026-12-10 17:11'
 ---
 
 ## Description
