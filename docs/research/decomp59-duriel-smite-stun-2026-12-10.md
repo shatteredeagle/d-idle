@@ -59,7 +59,7 @@ Lab binary `d2d.lab-debug-skills` (docs/forkdbg.md, docs/d2d-fork.md, docs/forkc
 - Not run: `FUN_0057aae0` on a player unit (the rig makes monsters only; the player path is short and read at `57aafb`: type != 1 jumps to the cap and the list). A fake player struct as in `life_apply.py` would run it.
 - Not run: what a stunned hero can do (inputs, potions, the get-hit): the player's mode change on state 0x15 is U.
 - Duriel's non-Smite attacks: A1 (no El stun) and Jab are not in this card; Charge's hit has its own record (flags 9, calc1 percent more) and no stun field (I).
-- The to-hit and knockback of Smite are hooked / untouched (the result flags 0xb on Normal, 0x9 on the others are an artifact of the hit stub's low bit and the HitFlags OR, not compared).
+- The to-hit and knockback of Smite are hooked / untouched (the result flags 0xb on Normal, 0x9 on the others differ by difficulty, cause not traced (U), not compared).
 
 ## Shared-file lines for the merger
 
