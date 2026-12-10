@@ -188,6 +188,9 @@
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
 | decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
+| cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
+| shipdigest | proposed | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md` | - |
+| cfgorder | proposed | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
@@ -269,6 +272,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 66321184e 12-10 12:38 `Merge agent/cfgscope: Merge branch 'main' into cfgscope` (cfgscope)
+- 3628d20d2 12-10 12:36 `Merge branch 'main' into cfgscope` (-)
 - aa0b5e4ec 12-10 12:26 `Merge agent/hcwire: Merge branch 'main' into hcwire` (hcwire)
 - a2b6b280a 12-10 12:24 `Merge branch 'main' into hcwire` (-)
 - 1ae3713d7 12-10 12:20 `Merge agent/integcheck: Merge branch 'main' into integcheck` (integcheck)
@@ -277,6 +282,4 @@
 - 235859ad6 12-10 12:17 `Merge branch 'main' into decomp61b` (-)
 - d02c018b6 12-10 12:13 `Merge agent/decomp60: Merge branch 'main' into decomp60` (decomp60)
 - 8f8a49389 12-10 12:13 `Merge remote-tracking branch 'origin/main' into agent/hcwire` (-)
-- 419a36ad8 12-10 12:11 `Merge branch 'main' into decomp60` (-)
-- ffdb9dcd6 12-10 11:59 `Merge branch 'main' into hcwire` (-)
 <!-- statusgen:end -->
