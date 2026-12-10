@@ -344,6 +344,7 @@ docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedan
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
 docs/probes/flipwave2.md  live-agent  flipwave2
+docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
@@ -471,6 +472,7 @@ docs/research/lab-storage-cleanup-pass2-2026-12-10.md  credit-runner  storagesur
 docs/research/lab-storage-survey-2026-12-10.md  credit-runner  storagesurvey
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
+docs/research/past-clvl30-continuation-2026-12-10.md  credit-runner  clvl30
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
