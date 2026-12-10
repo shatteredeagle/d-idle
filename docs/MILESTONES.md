@@ -45,12 +45,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 624 | 201 | 18 | 2 | 293 | 0 | 110 | 32% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 626 | 201 | 18 | 2 | 293 | 0 | 112 | 32% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-5 Vault tabs | 40 | 34 | 0 | 0 | 5 | 0 | 1 | 85% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs |
-| m-10 Backlog and merge tooling | 33 | 27 | 1 | 0 | 5 | 0 | 0 | 82% | 2026-12-10 | 0 | TASK-28117 notes017 |
+| m-10 Backlog and merge tooling | 34 | 27 | 2 | 0 | 5 | 0 | 0 | 79% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c |
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
-| m-16 Quests and navigation | 125 | 109 | 4 | 0 | 4 | 0 | 7 | 87% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
-| m-18 Upstream PRs (decomp) | 112 | 108 | 2 | 0 | 1 | 0 | 1 | 96% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-28170 decomp58, TASK-45 upstream-next |
+| m-16 Quests and navigation | 127 | 109 | 6 | 0 | 4 | 0 | 7 | 86% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
+| m-18 Upstream PRs (decomp) | 115 | 108 | 5 | 0 | 1 | 0 | 1 | 94% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-21 Bot core and arbiter | 159 | 132 | 3 | 0 | 14 | 0 | 7 | 83% | 2026-12-10 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 30 | 24 | 0 | 0 | 1 | 0 | 5 | 80% | 2026-12-10 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-25748 winsmoke |
 | m-25 Fidelity gates | 31 | 21 | 0 | 0 | 1 | 0 | 2 | 68% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57 |
