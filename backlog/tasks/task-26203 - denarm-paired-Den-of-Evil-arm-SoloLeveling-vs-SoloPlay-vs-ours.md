@@ -1,0 +1,37 @@
+---
+id: TASK-26203
+title: 'denarm: paired Den of Evil arm (SoloLeveling vs SoloPlay vs ours)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-10T13:05:00Z'
+labels:
+  - bot
+  - feature
+milestone: m-14
+dependencies: []
+priority: medium
+ordinal: 25640000
+card: "denarm"
+branch: agent/denarm
+lane: next
+verified: U
+owns:
+  - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/scenarios/tiers.json"
+  - "data/seeds/heldout.d/denarm.json"
+  - "tools/provingground/golden/setup-banked.tsv"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 six rows level.fresh-andariel-{b,sorc-b}-denarm-{sl,sp,ours} on shared seeds, registered
+<!-- AC:END -->
