@@ -194,23 +194,27 @@
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
 | trayfix | proposed | - | `cmd/didlebundle/main.go`<br>`docs/standalone-quickstart.md`<br>`docs/releases/0.1.7-draft.md` | - |
+| act3portal | in-progress | - | `internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/task/act3town_test.go`<br>`internal/quest/hops.go`<br>`internal/quest/act3.go`<br>`data/questboard/act3.json`<br>`docs/questboard.md`<br>`docs/act3.md` | - |
 | decomp64 | in-progress | - | `docs/research/decomp64-duriel-gate-2026-12-10.md`<br>`tools/emu/d64_*`<br>`docs/research/data/decomp64-*` | - |
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
 | shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
-| cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go`<br>`cmd/d2bot/automation.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_dash_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/bot/tuner.go`<br>`internal/automation/order_test.go` | - |
 | radfix | proposed | - | `internal/boss/act2.go`<br>`internal/quest/act2.go`<br>`internal/quest/state.go` | - |
 | durfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md` | - |
 | decomp65 | in-progress | - | `docs/research/decomp65-act2-staff-chain-2026-12-10.md`<br>`tools/emu/d65_*`<br>`docs/research/data/decomp65-*` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
+| macE | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`docs/probes/macsoak-run-E-note-2026-12-10.md` | - |
 | decomp61e | in-progress | - | `docs/upstream/drafts/sandraider-fire-hit.md` | `fork-branch:didle/sandraider-firehit-pr` |
+| decomp66 | in-progress | - | `docs/research/decomp66-arcane-summoner-2026-12-10.md`<br>`tools/emu/d66_*`<br>`docs/research/data/decomp66-*` | - |
 | glossprop | in-progress | - | `docs/research/glossary-proposals-2026-12-10.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | cutrehearse | in-progress | - | `docs/process/cut-0.1.7-rehearsal-2026-12-10.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
+| decomp70 | in-progress | - | `docs/research/decomp70-act5-2026-12-10.md` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
+| classaudit-assassin | proposed | - | `docs/research/class-audit-assassin-2026-12-10.md` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
@@ -287,14 +291,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4ff227367 12-10 14:03 `Merge agent/decomp61d: Merge branch 'main' into decomp61d` (decomp61d)
-- 5285e5bbc 12-10 14:03 `Merge agent/decomp65: Merge branch 'main' into decomp65` (decomp65)
-- dea700d01 12-10 14:03 `Merge agent/cfgorder: Merge branch 'main' into cfgorder` (cfgorder)
-- e37954beb 12-10 14:03 `Merge agent/durfix: Merge branch 'main' into durfix` (durfix)
-- 29c087df5 12-10 14:00 `Merge branch 'main' into decomp61d` (-)
-- ba061c10e 12-10 14:00 `Merge branch 'main' into decomp65` (-)
-- 8f94d145b 12-10 14:00 `Merge branch 'main' into cfgorder` (-)
-- e00650e12 12-10 14:00 `Merge branch 'main' into durfix` (-)
-- b1603ca52 12-10 13:54 `Merge agent/shipdigest: Merge branch 'main' into shipdigest` (shipdigest)
-- 555b8fc84 12-10 13:54 `Merge agent/radfix: Merge branch 'main' into radfix` (radfix)
+- 47f86e5ef 12-10 14:23 `Merge agent/act3portal: Merge branch 'main' into act3portal` (act3portal)
+- a6c00bb00 12-10 14:23 `Merge agent/decomp66: Merge branch 'main' into decomp66` (decomp66)
+- aaadcea3e 12-10 14:23 `Merge agent/cfgorder2: Merge branch 'main' into cfgorder` (cfgorder2)
+- 5478030b4 12-10 14:23 `Merge agent/macE: Merge branch 'main' into macE` (macE)
+- 5bc3e807e 12-10 14:21 `Merge branch 'main' into act3portal` (-)
+- 075351973 12-10 14:21 `Merge branch 'main' into decomp66` (-)
+- c71f34f82 12-10 14:20 `Merge branch 'main' into cfgorder` (-)
+- 433ad9e39 12-10 14:20 `Merge branch 'main' into macE` (-)
+- c86e2ab9b 12-10 14:20 `Merge agent/audit-barb: Merge branch 'main' into barbaudit` (audit-barb)
+- 970a68769 12-10 14:18 `Merge branch 'main' into barbaudit` (-)
 <!-- statusgen:end -->

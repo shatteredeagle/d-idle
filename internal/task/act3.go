@@ -244,18 +244,21 @@ func guardianNodes() []Node {
 	}
 }
 
-// The red portal. It exists only in the game of the kill (S Kolbot), so this group owns a kill of its own that ignores
-// the reader: a restarted bot that finds the quest Done but the world still in act 3 fights Mephisto again (U: he
-// respawns in a new game). Killed but standing elsewhere (a chores trip to town after the kill) the first step goes back
-// to Durance 3 (x.Travel: town portal or route) and only then takes the portal; no workaround for a new game.
+// The red portal. V decomp62 (docs/research/decomp62-mephisto-portal-2026-12-10.md): it exists from level creation, the
+// first kill per difficulty sets quest word 0x16 bits 0/11/13 (hero level, persists across games) and a hero with bit 0
+// finds it open on arrival in every later game; a repeat kill changes nothing. So "first kill done" is the quest word
+// (a3At QGuardian Cleared, also raised by a kill in this game), not the kill of this game: a restarted hero in Durance 3
+// takes the portal with no second fight. Standing elsewhere in Act 3 (a chores trip to town) the first step goes back to
+// Durance 3 (x.Travel: town portal or route). The kill node stays for a hero whose word does not read killed yet.
 func act3HopNodes() []Node {
 	q := QAct3Done
 	done := func(w World) bool { return w.Act >= 4 }
-	kill := StepKill(id(q, "kill"), BossMephisto, Durance3, func(w World) bool { return done(w) || w.Killed[BossMephisto] }, 20*time.Minute)
-	portal := StepInteract(id(q, "portal"), "Take the red portal", "red portal", done, func(w World) bool { return w.Killed[BossMephisto] && w.Area == Durance3 })
+	first := a3At(QGuardian, StageCleared)
+	kill := StepKill(id(q, "kill"), BossMephisto, Durance3, func(w World) bool { return done(w) || first(w) }, 20*time.Minute)
+	portal := StepInteract(id(q, "portal"), "Take the red portal", "red portal", done, func(w World) bool { return first(w) && w.Area == Durance3 })
 	portal.Evidence = done // not needed before Mephisto is dead is no evidence of a trip (see hopNodes)
 	return []Node{
-		{Step: withReady(StepTravelA2(id(q, "to"), "Go to Durance of Hate 3", Durance3, func(w World) bool { return done(w) || (w.Killed[BossMephisto] && w.Area == Durance3) }), gatePotions(28, "Mephisto needs clvl 28", minPotions, q))},
+		{Step: withReady(StepTravelA2(id(q, "to"), "Go to Durance of Hate 3", Durance3, func(w World) bool { return done(w) || (first(w) && w.Area == Durance3) }), gatePotions(28, "Mephisto needs clvl 28", minPotions, q))},
 		req(Node{Step: kill}, id(q, "to")),
 		{Step: portal},
 	}
