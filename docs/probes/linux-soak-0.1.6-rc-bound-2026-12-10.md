@@ -1,6 +1,6 @@
 # Linux soaks of the exact 0.1.6 rc bundle, runs C and D (card soakwrite, 2026-12-10)
 
-GATE G2: PARTIAL, shipped-config run C passes the owner parks-cleanly rule (8 h, 0 deaths, RSS 826 MB), but the stand-in run D stopped at 4 h (tripwire, clvl 9) and the 8 h stand-in requirement is unmet; clean-stop FAIL awaits a harness re-run.
+GATE G2: PARTIAL, shipped-config run C passes the owner parks-cleanly rule (8 h, 0 deaths, RSS 826 MB), but the stand-in run D stopped at 4 h (tripwire, clvl 9) and the 8 h stand-in requirement is unmet; clean-stop FAIL is real (tray helper survives `didle stop`, re-judge in the section below).
 
 > status: record, docs only (nothing started by this card). Tags: V = read from the named run file, U = not shown by the files or an inference. Target: classic 1.14d, no D2R facts. Run folders: `~/.cache/linuxsoak4/` (private cache, not in the repo).
 
@@ -35,6 +35,19 @@ Why the two FAILs do not count against C:
 - 5 clean-stop: the stop printed `didle: stopped` and `stop exit 0` (V). The FAIL came from the tray helper still listed by the post-stop `ps` (V last lines: pid `1151401 .../didle` at 07:54:27). That is a false FAIL, fixed in #2625/#2624 (V brief, U not re-read). Same "second didle pid" artifact as `linux-soak-0.1.6-2026-12-09.md` check 5.
 
 Under the owner rule C is a PASS: parked cleanly at the first wall, no crash, no death, RSS and disk fine. U: which wall it is. The wall is the playcap (a player-owned limit, `remainingSec=0`), reached at clvl 5 after roughly 1 h of play. The cap length itself is not stated in the files.
+
+## Re-judge with the current harness (card g2rejudge, 2026-12-10)
+
+Command (copy of the evidence dir, `tools/macsoak.sh` at origin/main with the park rule): `TRIP_SHIPPED=1 tools/macsoak.sh --verdict-only <copy of linuxsoak4/run-C/out>`.
+
+```
+verdict 1-no-crash=PASS 2-no-stall=PASS 3-memory=PASS 4-deaths=PASS 5-clean-stop=FAIL 6-disk=PASS 7-points-spent=PASS 8-tripwires=PASS 9-config=UNKNOWN (deaths max 0, d2d max rss 826544kB, log 13792kB, ran 48 of 48 samples)
+```
+
+- 2 no-stall is now PASS (park rule). 9-config is UNKNOWN: run C predates the binding lines (no `binding` line in samples.log); the hashes are recorded only in `~/.cache/linuxsoak4/BINDING.md` (sha256 `997cf512...`, commit `1767faa24`, cfg `bfaf8094fdc6`) (V).
+- 5 clean-stop is still FAIL, and it is real, not a log artifact: the log has `stop exit 0` but no `after stop: no bundle process left`, and the bundle's `didle ... tray run` helper (pid 1151401) was still alive 10 h 50 min after the soak stop (V `ps`, this card). `didle stop` leaves the tray helper behind on this bundle. The earlier "false fail" reading above was wrong.
+
+The gate line stays PARTIAL: a leftover process after stop is a documented clean-stop failure of the shipped bundle, not an unknown.
 
 ## Run D: stand-in, hero Soakf Sorceress (V `run-D/out/samples.log`, `verdict.txt`)
 
