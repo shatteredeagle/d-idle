@@ -563,3 +563,32 @@ func TestAct4HopPortalClickWithoutTalkIsRefused(t *testing.T) {
 		}
 	}
 }
+
+type talkFails struct{ *act45Game }
+
+func (talkFails) Talk(context.Context, string, string) error {
+	return task.Errorf(task.KindPrereq, "menu did not open")
+}
+
+// One tick of the hop is exactly the talk then the click; a failed talk never reaches the click.
+func TestAct4HopTalkThenClickInOneTickAndNoClickAfterFailedTalk(t *testing.T) {
+	mk := func() *act45Game {
+		g := newAct45(true, 4, 30)
+		g.stage[task.QIzual] = task.StageDone
+		g.W.Killed[task.BossDiablo] = true
+		return g
+	}
+	plan := task.Plan{ID: "quest." + task.QAct4Done, Group: task.QAct4Done, Nodes: task.Handler(task.QAct4Done)}
+	g := mk()
+	if _, err := task.NewExecutor(g, g).Tick(context.Background(), fixed{plan}); err != nil {
+		t.Fatal(err)
+	}
+	if len(g.Log) != 2 || g.Log[0] != "talk:Tyrael:diablo" || g.Log[1] != "interact:Harrogath portal" {
+		t.Fatalf("one tick log %v, want talk then click", g.Log)
+	}
+	g = mk()
+	_, _ = task.NewExecutor(g, talkFails{g}).Tick(context.Background(), fixed{plan})
+	if pos(g.Log, "interact:Harrogath portal") >= 0 {
+		t.Fatalf("clicked after a failed talk: %v", g.Log)
+	}
+}
