@@ -117,7 +117,7 @@ type Keeper struct {
 	EquipOn   func() bool                // loot.vaultEquip; nil counts as on
 	Chain     func(code string) []string // base type chain of an item code, for the record of a displaced item
 	// Placer and Footprint place what the player's own action brings in (the displaced piece of an Equip, a stowed charm,
-	// an item sent back) by the player chain when loot.vaultTabs is on (place.go, card tabapi). Footprint is the game's item
+	// an item sent back) by the player chain when loot.vaultTabs is on (place.go, card tabapi; set in production by cmd/d2bot wireTidy, card placerwire). Footprint is the game's item
 	// table at runtime (vault.DataFootprint). Either nil: such items go to the shelf (recorded without a position).
 	Placer    *vaultplace.Placer
 	Footprint func(code string) (w, h int, ok bool)

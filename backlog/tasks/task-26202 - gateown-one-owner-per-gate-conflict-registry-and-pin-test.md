@@ -1,10 +1,11 @@
 ---
 id: TASK-26202
 title: 'gateown: one owner per gate conflict (registry and pin test)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T13:05:00Z'
+updated_date: '2026-12-10T13:38:00Z'
 labels:
   - bot
   - chore
@@ -16,6 +17,7 @@ card: "gateown"
 branch: agent/gateown
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "data/gates"
   - "internal/plandata/gateowners_test.go"

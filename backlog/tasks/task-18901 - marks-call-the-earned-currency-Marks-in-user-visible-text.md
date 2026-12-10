@@ -1,10 +1,11 @@
 ---
 id: TASK-18901
 title: 'marks: call the earned currency Marks in user-visible text'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T13:05:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - watch
   - chore
@@ -17,6 +18,7 @@ branch: agent/marks
 wireframe: "n/a"
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/tally-strip.md"
   - "internal/currency/registry.json"
