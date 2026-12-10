@@ -313,6 +313,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7347925dd 12-10 18:24 `Merge agent/standalone-plan: Merge branch 'main' into standaloneplan` (standalone-plan)
+- 48415c03a 12-10 18:23 `Merge branch 'main' into standaloneplan` (-)
 - 67e116f50 12-10 18:23 `Merge agent/nightsh: Merge branch 'main' into nightsh` (nightsh)
 - 8bc186a77 12-10 18:22 `Merge branch 'main' into nightsh` (-)
 - 6571b63e9 12-10 18:14 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
@@ -321,6 +323,4 @@
 - 242c5eace 12-10 18:12 `Merge branch 'main' into g5tool` (-)
 - dc830f6ec 12-10 18:12 `Merge branch 'main' into decomp78` (-)
 - 581586ae5 12-10 18:12 `Merge branch 'main' into m4relaunch` (-)
-- 7d8cf1a1d 12-10 18:09 `Merge agent/evidencecol: Merge branch 'main' into evidencecol` (evidencecol)
-- d55029f6d 12-10 18:09 `Merge agent/parkfind: Merge branch 'main' into parkfind` (parkfind)
 <!-- statusgen:end -->
