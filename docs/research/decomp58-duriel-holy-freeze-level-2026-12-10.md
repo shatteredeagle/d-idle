@@ -1,5 +1,7 @@
 # decomp58: Duriel's Holy Freeze, the level d2d gives it against game.exe (2026-12-10)
 
+> status: REFUTED 2026-12-10 by decomp58c, see docs/research/decomp58c-duriel-hf-verify-2026-12-10.md: game.exe sets Duriel's Holy Freeze level to aip1 (5 / 5 / 6) in his think before the skill start, so d2d's `max(aip1, 1)` is correct. The 1 / 4 / 8 claim, the -30 / -40 / -46 slow and the reach 6 / 9 / 13 below are WRONG (kept for history).
+
 > status: current, 2026-12-10 (card decomp58, Sonnet; docs and `tools/emu/d58_*` only: no game, no Go change, no fork change, nothing pushed or posted). Continues decomp57 (`decomp57-andariel-poison-and-modes-2026-12-10.md`) (Andariel, branch `agent/decomp57`) and decomp56 (branch `agent/decomp56`), both pending merge, cited by name. Picks item D6 of [act2-monster-fidelity-d-bosses](act2-monster-fidelity-d-bosses-2026-12-05.md) (ranking row 4, the one Duriel item that moves every swing of the hero) because Andariel's think, modes, poison and missiles are already V run equal. Data: [decomp58-hf-game.txt](data/decomp58-hf-game.txt), [decomp58-hf-d2d.txt](data/decomp58-hf-d2d.txt), [decomp58-hf-compare.txt](data/decomp58-hf-compare.txt).
 
 Tags: **V read** disassembly read; **V run** game.exe's own code run under the emulator (checkout of upstream `tools/emu` at `32caac44`, the shared act1refresh scratch build for the d2d side); **D** tables; **I** inferred; **U** unverified.
@@ -36,8 +38,8 @@ Fix shape, for a later PR once verified: in `ai.cpp:1740` use `skill_level(game_
 
 ## 4. Bot findings B1.. (described, not changed)
 
-- B1. `internal/boss/act2.go:112` `ColdAura(7, 12, 55)`: steps away when Duriel is within 7 subtiles and life is under 55 percent, to 12. In game.exe the aura reaches 6 subtiles on Normal, 9 on Nightmare and 13 on Hell (V run, unit I), so 7 is one over the Normal edge, short of the Nightmare edge, and 12 stays inside the Hell aura. The constants are one set for all difficulties (build flexibility: they belong in the boss row by difficulty). On d2d today the aura reaches 10 / 10 / 11, which the bot would have seen as "inside the aura at 7" most of the time; fixing D1 changes what the bot meets on Normal (a smaller aura, a milder slow). I (the bot's use of `near` was not drilled).
-- B2. `internal/boss/act2.go:99-100` calls the aura "cold damage and slow while close" (S): confirmed as slow -30 / -40 / -46 percent on velocity, attack rate and cast rate together on game.exe (V run values), cold 2 to 3 plus level steps (D); the level steps are why Hell hurts more than Normal on both sides.
+[REFUTED by decomp58c; correct values: level 5 / 5 / 6 = d2d, slow -42 / -42 / -44 percent, reach 10 / 10 / 11] - B1. `internal/boss/act2.go:112` `ColdAura(7, 12, 55)`: steps away when Duriel is within 7 subtiles and life is under 55 percent, to 12. In game.exe the aura reaches 6 subtiles on Normal, 9 on Nightmare and 13 on Hell (V run, unit I), so 7 is one over the Normal edge, short of the Nightmare edge, and 12 stays inside the Hell aura. The constants are one set for all difficulties (build flexibility: they belong in the boss row by difficulty). On d2d today the aura reaches 10 / 10 / 11, which the bot would have seen as "inside the aura at 7" most of the time; fixing D1 changes what the bot meets on Normal (a smaller aura, a milder slow). I (the bot's use of `near` was not drilled).
+[REFUTED by decomp58c; correct values: level 5 / 5 / 6 = d2d, slow -42 / -42 / -44 percent, reach 10 / 10 / 11] - B2. `internal/boss/act2.go:99-100` calls the aura "cold damage and slow while close" (S): confirmed as slow -30 / -40 / -46 percent on velocity, attack rate and cast rate together on game.exe (V run values), cold 2 to 3 plus level steps (D); the level steps are why Hell hurts more than Normal on both sides.
 - B3. `internal/boss/act4.go:52`: "Holy Freeze-like chill is old lore (U)" for Mephisto's Act 4 relative is outside this card.
 
 ## 5. Drill recipe for the fork verbs (NOT run)
@@ -49,8 +51,8 @@ Lab binary `d2d.lab-debug-skills` (docs/forkdbg.md, docs/d2d-fork.md, docs/forkc
 
 ## 6. Matrix cell updates (proposed text, not applied)
 
-- act2-monster-fidelity-d-bosses D6: "V run: the aura's calc values equal on 75 of 75 (decomp58); D6 split: the level source is a real d2d deviation (D1 of decomp58: aip1 5 / 5 / 6 against the unit's skill level 1 / 4 / 8); the stat clamp and the area walk stay as read."
-- fidelity-matrix, Duriel row (Holy Freeze): "level 1 / 4 / 8 in game.exe (V run); d2d 5 / 5 / 6 (DEVIATION, upstream main 32caac44)".
+[REFUTED by decomp58c; correct values: level 5 / 5 / 6 = d2d, slow -42 / -42 / -44 percent, reach 10 / 10 / 11] - act2-monster-fidelity-d-bosses D6: "V run: the aura's calc values equal on 75 of 75 (decomp58); D6 split: the level source is a real d2d deviation (D1 of decomp58: aip1 5 / 5 / 6 against the unit's skill level 1 / 4 / 8); the stat clamp and the area walk stay as read."
+[REFUTED by decomp58c; correct values: level 5 / 5 / 6 = d2d, slow -42 / -42 / -44 percent, reach 10 / 10 / 11] - fidelity-matrix, Duriel row (Holy Freeze): "level 1 / 4 / 8 in game.exe (V run); d2d 5 / 5 / 6 (DEVIATION, upstream main 32caac44)".
 - ranking row 4 (the Duriel layer): D6 narrowed to the level source and the pulse's cold part; D7 (stun on a player) and D4 (sequence frames) still open.
 
 ## 7. Dead ends and open

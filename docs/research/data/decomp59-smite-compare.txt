@@ -1,0 +1,9 @@
+1326 cases, 8 differ; cases where max() and replace differ (0 < calc2 < El stun): 8
+DIFF (1, 'duriel', 1, 'S') game 15 d2d 20 (calc2 15 el_stun 20)
+DIFF (1, 'uberduriel', 1, 'S') game 15 d2d 20 (calc2 15 el_stun 20)
+DIFF (2, 'duriel', 1, 'S') game 15 d2d 30 (calc2 15 el_stun 30)
+DIFF (2, 'duriel', 2, 'S') game 20 d2d 30 (calc2 20 el_stun 30)
+DIFF (2, 'duriel', 3, 'S') game 25 d2d 30 (calc2 25 el_stun 30)
+DIFF (2, 'uberduriel', 1, 'S') game 15 d2d 30 (calc2 15 el_stun 30)
+DIFF (2, 'uberduriel', 2, 'S') game 20 d2d 30 (calc2 20 el_stun 30)
+DIFF (2, 'uberduriel', 3, 'S') game 25 d2d 30 (calc2 25 el_stun 30)

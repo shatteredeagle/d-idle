@@ -1,5 +1,9 @@
 # decomp58b: Duriel's Holy Freeze level, the behavioural differential and the local fix (2026-12-10)
 
+> status: REFUTED 2026-12-10 by decomp58c: the private fork branch `didle/duriel-hf-level` (97f17f906) moves d2d away from game.exe and must NOT be proposed upstream (branch left in place).
+
+> status: REFUTED 2026-12-10 by decomp58c, see docs/research/decomp58c-duriel-hf-verify-2026-12-10.md: game.exe sets Duriel's Holy Freeze level to aip1 (5 / 5 / 6) in his think before the skill start, so d2d's `max(aip1, 1)` is correct. The 1 / 4 / 8 claim, the -30 / -40 / -46 slow and the reach 6 / 9 / 13 below are WRONG (kept for history).
+
 > status: current, 2026-12-10 (card decomp58b, Sonnet; docs, `tools/emu/d58b_*` and a private fork branch; nothing posted). Follows decomp58 (branch `agent/decomp58`, doc `decomp58-duriel-holy-freeze-level-2026-12-10.md`, pending merge, cited by name), which found D1 and could not call it a PR candidate for lack of a differential. This card builds it.
 
 Tags: **V run** observed running; **V read** read in source; **I** inferred; **U** unverified.
