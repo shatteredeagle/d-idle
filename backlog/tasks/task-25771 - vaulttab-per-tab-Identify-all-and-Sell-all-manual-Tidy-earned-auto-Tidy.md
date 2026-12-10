@@ -37,6 +37,7 @@ owns:
   - "docs/knobs.md"
   - "tools/uishots"
   - "tools/provingground/scenarios/apppreset.json"
+  - "tools/provingground/golden/setup-banked.tsv"
   - "docs/ui-design-system.md"
   - "docs/vault.md"
   - "data/vault/tabs.json"
