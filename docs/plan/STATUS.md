@@ -188,6 +188,7 @@
 | summfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-30510 - summfix-summoner-script-comments.md` | - |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
+| decomp61 | in-progress | - | `docs/research/decomp61-fire-hit-tohit-2026-12-10.md`<br>`tools/emu/d61_*`<br>`docs/research/data/decomp61-*` | - |
 | decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
@@ -274,14 +275,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f307326e5 12-10 13:07 `Merge agent/decomp61: Merge branch 'main' into decomp61` (decomp61)
 - 6483444c3 12-10 13:07 `Merge agent/towerguard: Merge branch 'main' into towerguard` (towerguard)
 - ca2be4946 12-10 13:07 `Merge agent/winfix: Merge branch 'main' into winpsfix` (winfix)
+- d4b6ed126 12-10 12:59 `Merge branch 'main' into decomp61` (-)
 - c049a026a 12-10 12:59 `Merge branch 'main' into towerguard` (-)
 - a71e636a5 12-10 12:59 `Merge branch 'main' into winpsfix` (-)
 - f16bb2898 12-10 12:40 `Merge agent/summfix: Merge branch 'main' into summfix` (summfix)
 - 53b558b42 12-10 12:39 `Merge branch 'main' into summfix` (-)
 - 66321184e 12-10 12:38 `Merge agent/cfgscope: Merge branch 'main' into cfgscope` (cfgscope)
 - 3628d20d2 12-10 12:36 `Merge branch 'main' into cfgscope` (-)
-- aa0b5e4ec 12-10 12:26 `Merge agent/hcwire: Merge branch 'main' into hcwire` (hcwire)
-- a2b6b280a 12-10 12:24 `Merge branch 'main' into hcwire` (-)
 <!-- statusgen:end -->
