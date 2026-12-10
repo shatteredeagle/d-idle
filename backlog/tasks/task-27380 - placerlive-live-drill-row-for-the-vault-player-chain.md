@@ -17,6 +17,7 @@ branch: agent/placerlive
 owns:
   - "tools/provingground/scenarios/vaultplacer.json"
   - "tools/provingground/golden/setup-banked.tsv"
+  - "tools/provingground/scenarios/tiers.json"
   - "docs/probes/placer-live-2026-12-10.md"
   - "docs/probes/test-characters.md"
 exclusive: []
