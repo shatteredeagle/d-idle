@@ -20,12 +20,13 @@ owns:
   - "docs/probes/act2-earned-m4-2026-12-10.md"
 exclusive: []
 contracts: []
+result: "Launcher ~/.cache/act2m4/launch.sh armed 2026-12-10 (waits for both 0.1.6 macOS soaks, not before 17:06 EST); runs not started yet, so no Act 2 result. Dry run only, not verified live. Old M4 engine d7e6d776: label old-engine."
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: the owner wants the first earned Paladin Act 2 readings on the M4 after the soaks. Done when: the launcher is armed and the read commands are written.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
