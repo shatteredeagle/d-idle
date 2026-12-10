@@ -1,5 +1,5 @@
 ---
-id: TASK-28118
+id: TASK-28317
 title: 'gateglobs: narrow G2 and G5 evidence globs'
 status: Proposed
 assignee:

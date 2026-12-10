@@ -724,6 +724,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.6-draft.md](releases/0.1.6-draft.md): d.idle 0.1.6 (draft) (status: superseded by 0.1.6.md (the release notes and cut steps).)
 - [0.1.6-neo-checklist.md](releases/0.1.6-neo-checklist.md): 0.1.6 rc: check on the MacBook Neo before Publish (status: current for the 0.1.6 release candidate. Source: docs/releases/0.1.6.md, CHANGELOG 0.1.6,...)
 - [0.1.6.md](releases/0.1.6.md): d.idle 0.1.6 (release candidate) (status: release notes prepared for the cut; nothing is tagged or published yet. Decisions:...)
+- [0.1.7-draft.md](releases/0.1.7-draft.md): d.idle 0.1.7 (draft) (status: draft notes for the stable build; nothing is tagged or published. Replaces nothing yet: 0.1.6.md stays the...)
 - [next-draft.md](releases/next-draft.md): Friends release notes: draft for the next cut (status: DRAFT. The version number is not chosen (the owner picks it at cut time). Covers what merged on main after...)
 - [repair.md](repair.md): Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip) (status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The...)
 - [reset.md](reset.md): Reset: leave the game and rejoin (status: current (botreset + resetinstant, 2026-11-15). Offline tested only; not verified live (checklist at the end).)
@@ -747,6 +748,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `reviews/weekly/`
 
 - [2026-12-03.md](reviews/weekly/2026-12-03.md): Weekly project review 1: 2026-12-03 (status: current (card weeklyreview, TASK-1531). First of a weekly series. Read-only review: no product code...)
+- [2026-12-09-actions-status.md](reviews/weekly/2026-12-09-actions-status.md): Weekly review 2026-12-09: actions A-1..A-5 and decisions U-2, U-3, status on 2026-12-10 (status: record, docs only. Source of the actions: 2026-12-09.md sections "Actions" and "Owner decisions"....)
 - [2026-12-09.md](reviews/weekly/2026-12-09.md): Weekly project review 2: 2026-12-09 (status: current (card weeklyreview2, TASK-25779). Second of the weekly series. Read-only review: no product code...)
 - [roadmap-fable.md](roadmap-fable.md): Fable roadmap: every recommendation, its state, and what flips it (status: current (card fableroadmap, 2026-11-26; refreshed by card roadmap2 the same day and by card roadmap3 on...)
 - [roamleg.md](roamleg.md): ROAMLEG: a mouth-gate hold is not a failed roam target (status: offline fix, tests pass, verified live in DRILLS23 (docs/probes/drills/README.md): 0 failed legs (was 50),...)
@@ -968,6 +970,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `upstream/drafts/`
 
 - [cold-enchanted-length.md](upstream/drafts/cold-enchanted-length.md): Draft (local, NOT posted): "Cold Enchanted chills for its level x 5 + 100 frames (FUN_005a1c70)" (status: r4, ready for the verifier's second pass (prprep2, 2026-11-11). Branch `fid/cold-enchanted-length-r4` on...)
+- [duriel-hf-level.md](upstream/drafts/duriel-hf-level.md): DRAFT (not posted; needs the owner's go): Duriel's own aura takes his skill level, not aip1
 - [hitrec-interrupt.md](upstream/drafts/hitrec-interrupt.md): Draft (local, NOT posted): "A hit interrupts a swing or cast whose skill allows it" (P04) (status: 2026-11-15 (card prfix7, TASK-509). Fork branch `fid/hitrec-interrupt-r3` (private fork remote only), two...)
 - [hitrec-knock-in-hit.md](upstream/drafts/hitrec-knock-in-hit.md): Draft (local, NOT posted): "A knocking hit does not start a knockback in a get-hit" (P03c) (status: 2026-11-15 (card decomp27, supersedes the decomp26 candidate note). Fork branch `fid/knock-in-gethit-r1`...)
 - [hitrec-modes.md](upstream/drafts/hitrec-modes.md): Draft (local, NOT posted): "A player's block holds game.exe's length" (status: r2, **all required changes of the verifier done** (card prfix2, 2026-11-14; verifier report...)
@@ -1155,6 +1158,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [input-verbs2.md](process/input-verbs2.md): Input verbs, second set: buy, sell, waypoint, portal, pickup (Q13, ADR 0021; 2026-11-21) (status: candidate. Fork branch `didle/input-verbs2-20261121` (private remote only, never upstream without the...)
 - [lab-driver.md](process/lab-driver.md): Lab driver (card labdriver) (status: current (card labdriver, 2026-12-09). Source: recommendation 3 of...)
 - [lab-routing-2026-12-05.md](process/lab-routing-2026-12-05.md): Lab routing: which job goes where (card venuslab, 2026-12-05) (status: current. Owner request 2026-12-05: the desktop worker ran at load 49 on 16 cores with 15 agents, so lab...)
+- [labdriver-migration.md](process/labdriver-migration.md): Migrating the earned-run driver to tools/labdriver (status: current (card labdriver2, 2026-12-10). Follows `docs/process/lab-driver.md` (the design; section 7 there...)
 - [labels-and-claims.md](process/labels-and-claims.md): Labels and claims: what a run may be called (status: current (task govlabels, owner decisions 2026-12-03 from the governance review). Sources: docs/cheats.md,...)
 - [layout-read.md](process/layout-read.md): Level layout read (K1, ADR 0022) (status: current (2026-11-20). Tags: V = verified (say how), U = unverified.)
 - [mac-lab.md](process/mac-lab.md): Mac lab: run Proving Ground jobs on the Mac minis (card maclab, 2026-12-04) (status: current. Owner decision 2026-12-04: the testing lab (Proving Ground, boss arena, staged-tier chains,...)
@@ -1276,6 +1280,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [andariel-heldout-sorceress-2026-12-03.md](probes/andariel-heldout-sorceress-2026-12-03.md): Official held-out Andariel check, Sorceress, seeds 101 / 102 / 103 (card sorcheld, 2026-12-03) (status: IN PROGRESS, no verdict yet. Tags: V = read this run from lab logs on the worker host, S = derived, U =...)
 - [andariel-recert-paladin-2026-12-03.md](probes/andariel-recert-paladin-2026-12-03.md): Andariel re-certification, Paladin, fresh held-out seeds 104 / 105 / 106 (card recert, 2026-12-03) (status: current. Tags: V = read this run from the bot logs, cheats files and taps logs (`<lab dir>/recert/out` on...)
 - [andariel-setup-equipped-2026-12-03.md](probes/andariel-setup-equipped-2026-12-03.md): SETUP-EQUIPPED Paladin at Andariel, accelerated lockstep, 2026-12-03 (branch andysetup) (status: current (section 8 is the andyfix re-run after the fixes), ONE seed (13), no result file: every run was...)
+- [andyrecert-runbook.md](probes/andyrecert-runbook.md): Andariel G1 recertification runbook (card andyrecert) (status: current. Defines the runs; nothing has been run (U). Why: weekly review 2026-12-09 actions A-2 and A-4,...)
 - [andystage-2026-12-05.md](probes/andystage-2026-12-05.md): andystage no-regression check, 2026-12-05 (card TASK-2200) (status: PARTIAL. Paladin new and old arms ran; the Paladin A/A and all Sorceress arms are queued behind a full Mac...)
 - [arbiter-families-note-2026-11-27.md](probes/arbiter-families-note-2026-11-27.md): Arbiter families and admission: data note (2026-11-27) (status: data note for the coordinator (TASK-1096, card fix7). No knob was changed on any sandbox by this card;...)
 - [arena-gates-2026-12-04.md](probes/arena-gates-2026-12-04.md): Faithful boss arena, Andariel readiness levels, 8 seeds per cell (card arenagates, 2026-12-04) (status: PARTIAL. Sections 1 and 2 are final; the sweeps (section 3) were still running unattended when this branch...)
@@ -1284,6 +1289,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [autoalloc-lab-2026-11-28.md](probes/autoalloc-lab-2026-11-28.md): agency.autoAlloc: the five points.autoalloc-* scenarios on the lab, 2026-11-28 (status: current (lab operator autoalloc, no task card; docs and one scenario-fix card only, hidden lab slots, no...)
 - [autoalloc-necro-summoner-default-2026-11-23.md](probes/autoalloc-necro-summoner-default-2026-11-23.md): Necromancer Summoner auto-alloc: what the table says, which default (2026-11-23) (status: recommendation, no data defaults changed here (the build-choice card owns `defaultVariant`).)
 - [awaydensity-2026-12.md](probes/awaydensity-2026-12.md): awaydensity (TASK-2026), 2026-12-05
+- [baal-unlock-synthetic-2026-12-10.md](probes/baal-unlock-synthetic-2026-12-10.md): Baal unlock detection, synthetic save (gate G7) (status: evidence for gate G7. SYNTHETIC SAVE, mechanics only, not a real Baal kill (owner decision 2026-12-10).)
 - [backlog-drift-2026-11-29.md](probes/backlog-drift-2026-11-29.md): Backlog drift, category B (Done with unticked boxes), 2026-11-29
 - [backlog-inprogress-2026-11-29.md](probes/backlog-inprogress-2026-11-29.md): In Progress triage, 2026-11-29 (status: one-off record of card `boardfix`. The permanent rule and tools are in docs/backlog-howto.md, "The board...)
 - [backlog-verify-2026-11-29.md](probes/backlog-verify-2026-11-29.md): Backlog Verify backfill (card backlogstates, 2026-11-29) (status: current (one-off record of the Verify backfill; reader: the coordinator, who sets each card Done after its...)
@@ -1518,7 +1524,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [neo-incident-2026-12-05.md](probes/neo-incident-2026-12-05.md): Neo incident 2026-12-05 12:30: a surrounded Paladin that did not swing (status: current analysis of one owner report (card neoincident, TASK-1890). Evidence: the Neo's bot, viewer and...)
 - [nest-fight-2026-12-05.md](probes/nest-fight-2026-12-05.md): Nested fight inside a crowd retreat (cards nestfight 1891, pinfirst 1892, stallwatch 1893) (status: current. Fix and measurement for the Neo incident of 2026-12-05 (docs/probes/neo-incident-2026-12-05.md,...)
 - [night-log-2026-11-28.md](probes/night-log-2026-11-28.md): Night log 2026-11-28 (coordinator, unattended) (status: living. One line per coordinator tick. Rules: memory 'OVERNIGHT RULES' of 2026-11-28 00:30 (model:...)
-- [night-plan-2026-12-10.md](probes/night-plan-2026-12-10.md): Night plan, worker-host window 2026-12-10 23:00 to 07:00 EST (docs only, nothing started)
+- [night-plan-2026-12-10.md](probes/night-plan-2026-12-10.md): Night plan, worker-host window 2026-12-10 23:00 to 07:00 EST (docs only, nothing started) (status: window and slot count superseded by `docs/probes/night-plan-v2-2026-12-10.md` (00:00 to 08:30 EST, up to 8...)
+- [night-plan-v2-2026-12-10.md](probes/night-plan-v2-2026-12-10.md): Night plan v2, worker-host window 2026-12-11 00:00 to 08:30 EST (docs only, nothing started) (status: current; replaces the schedule of `docs/probes/night-plan-2026-12-10.md` (its 23:00 to 07:00, 3-slot...)
 - [official-cert-2026-12-06.md](probes/official-cert-2026-12-06.md): Certifying run of the two official Andariel rows from town (2026-12-06) (status: current (card officialcert, TASK-2838). Follows officialtown (TASK-2655,...)
 - [official-rows-label-2026-12-08.md](probes/official-rows-label-2026-12-08.md): Official Andariel rows: why every cell prints `Unverified, OFFICIAL [CHEATED setup]` (status: current (card labelrows, diagnosis only; no label rule, gate or classifier changed, nothing relabelled)....)
 - [official-town-2026-12-06.md](probes/official-town-2026-12-06.md): Official Andariel rows from town, Paladin and Sorceress, n = 10 each (2026-12-06) (status: current (card officialtown, TASK-2655). Tags: V = read from the runner results named below, U = not shown.)
@@ -1687,6 +1694,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `process/`
 
+- [gate-evidence-plan-2026-12-10.md](process/gate-evidence-plan-2026-12-10.md): Gate evidence plan for 0.1.6 rc to 0.1.7 stable (2026-12-10) (status: plan, docs only, nothing run. Tags: V = read in the named file or script this session (or the gate table...)
 - [soak-gates.md](process/soak-gates.md): Soak gates: what must be green before an 8 h soak starts (status: current (card soaktrip, 2026-12-09). Source: `docs/research/setup-failures-fable-review-2026-12-09.md`...)
 - [soak-mac-2026-12-08.md](process/soak-mac-2026-12-08.md): Mac 8 hour soak, didle 0.1.5 bundle on the M4 (card soakmac1208, TASK-16600) (status: running. Started 2026-12-08 00:14 EST, ends about 08:15 EST. Tags: V = seen this run, U = unverified.)
 - [sentinel.md](sentinel.md): Sentinel: layer 2 failsafes (agent SENTINEL)

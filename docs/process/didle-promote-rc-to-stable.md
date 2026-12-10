@@ -21,13 +21,13 @@ Sources of the rule: `docs/contracts/soak-gates.md` (line 149: Gate 0 drills, Ga
 | G1 | Andariel kill, 8 of 10 seeds per class on the shipping engine | PARTIAL: Paladin 7 of 10 at clvl 18 T18 (does NOT meet 8 of 10; clvl 20 proposed); Sorceress, Amazon, Barbarian cells exist but none documented at 8 of 10 on the current engine; not rerun for 0.1.6 | `docs/probes/paladin-gate-confirm-2026-12-05.md` (V line 6), `barbarian-andariel-2026-12-05.md` (0 to 2 of 8 from town), `amazon-andariel-2026-12-06.md`, `andariel-heldout-sorceress-2026-12-03.md`. Needs one fresh per-class run on the shipping engine commit (U for a final table) |
 | G2 | 8 h soak, Linux, shipped config | PARTIAL: 0.1.6-soak 8 h 04 min PASS on stability (no crash, 0 deaths, RSS 915 MB max, clvl 13) | `docs/probes/linux-soak-0.1.6-2026-12-09.md` (V). Final draft bundle (sha 997cf512, commit 1767faa24): `~/.cache/linuxsoak4/` run-C (shipped config, 8 h, verdict line: no-stall FAIL, clean-stop FAIL, others PASS; deaths 0, RSS 826 MB) and run-D (stand-in, stopped after 4 h at 03:54: tripwire h4 FAIL clvl 9 < 10, clean-stop FAIL). Owner rule: the shipped config only has to park cleanly, the stand-in judges progression, so run-C no-stall FAIL is read as "parked" only if its logs show a clean park (U: not yet written up in docs; the write-up is a step below). Clean-stop FAIL is the known script artifact (`linux-soak-0.1.6` row 5), settle it with the 30 s `ps` poll |
 | G3 | 8 h soak, Mac, final bundle | PARTIAL: 8 h soak of signed 0.1.5, not 0.1.6. Plateau at clvl 10, 49 life | `docs/probes/mac-soak-0.1.5-final-2026-12-08.md` (V). A 0.1.6 Mac bundle soak is MISSING (`tools/macsoak.sh`, the M4) |
-| G4 | Windows run of the exact bundle | MISSING: the 0.1.6 smoke was not run, PC unreachable. Last Windows evidence is 0.1.4 | `docs/probes/windows-smoke-2026-12-09.md` (V), `bundle-windows-soak-0.1.4-2026-12-03.md`. Command: `tools/agentrun.sh winsmoke --ttl 5400 -- tools/winsoak.sh smoke`, then an 8 h `tools/winsoak.sh` |
+| G4 | Windows smoke run (30 min) of the exact bundle; the 8 h Windows soak is NOT a gate (owner 2026-12-10) | MISSING: the 0.1.6 smoke was not run, PC unreachable. Last Windows evidence is 0.1.4 | `docs/probes/windows-smoke-2026-12-09.md` (V), `bundle-windows-soak-0.1.4-2026-12-03.md`. Evidence file pattern `docs/probes/windows-smoke-{soaked}-*.md` with a `GATE G4: MET` line. Command: `tools/agentrun.sh winsmoke --ttl 5400 -- tools/winsoak.sh smoke` |
 | G5 | Update path from the previous release, on a real client | MISSING live: offline tests only (httptest fake GitHub, `ParseLegacy014`). The throwaway-release drill and the real 0.1.4 path were never run | `docs/design/update-path-2026-12-08.md` section 9. Linux and Windows 0.1.5 to 0.1.6 and 0.1.6 (rc channel) to 0.1.7 need `didle --update` run once each (U) |
 | G6 | Release files and manifest sanity | MET offline for the flow (tests of `tools/didle-release-meta_test.sh`, `tools/didle-release-files_test.sh`); the 0.1.6 draft assets exist (V `gh release view`, windows-smoke doc) | `tools/didle-release-meta.sh`, `tools/didle-release-files.sh` |
 | G7 | Baal-kill unlock detection | MISSING (stated unverified in the 0.1.6 notes) | `docs/releases/0.1.6.md`; decide: verify live, or leave out of the notes' claims |
 | G8 | Release notes | PARTIAL: 0.1.6 notes exist; 0.1.7 notes to write; they must keep the "0.1.4 needs one manual reinstall" line (D2) | `docs/releases/0.1.6.md`, `docs/releases/next-draft.md` |
 
-Reading: no gate is fully MET with evidence on the final bytes today except G6. The cheapest path to stable: G1 rerun, finish the write-up of linuxsoak4 (G2), one 0.1.7 Mac soak (G3), one Windows smoke plus soak (G4), and the update drill (G5).
+Reading: no gate is fully MET with evidence on the final bytes today except G6. The cheapest path to stable: G1 rerun, finish the write-up of linuxsoak4 (G2), one 0.1.7 Mac soak (G3), one Windows smoke (G4, 30 min; no 8 h Windows soak), and the update drill (G5).
 
 ## 2. Who does what
 
@@ -76,6 +76,6 @@ Agents never push, never tag, never sign, never publish (AGENTS.md; `docs/self-u
 
 ## 6. Open questions
 
-- Windows is untested for 0.1.x since 0.1.4; is a Windows soak a hard gate or a smoke only? (owner)
+- Decided by the owner 2026-12-10: the Windows 8 h soak is not a hard gate for stable; the Windows smoke (G4) stays required.
 - Does the owner want the shipped-config no-stall FAIL of linuxsoak4 run-C accepted under the parking rule? A written verdict is needed before G2 is MET.
 - Andariel 8 of 10: per class, on which classes ship in the stable notes (Sorceress and Paladin only, or all)?
