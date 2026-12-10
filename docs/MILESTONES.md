@@ -49,10 +49,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-5 Vault tabs | 40 | 34 | 0 | 0 | 5 | 0 | 1 | 85% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs |
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
 | m-16 Quests and navigation | 122 | 109 | 1 | 0 | 4 | 0 | 7 | 89% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-27311 placerscope |
+| m-18 Upstream PRs (decomp) | 109 | 108 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-12-10 | 2 | TASK-45 upstream-next |
 | m-25 Fidelity gates | 30 | 21 | 0 | 0 | 1 | 0 | 1 | 70% | 2026-12-10 | 7 | TASK-216 ready-audit |
 | m-10 Backlog and merge tooling | 32 | 27 | 0 | 0 | 5 | 0 | 0 | 84% | 2026-12-09 | 0 | - |
 | m-15 Town and economy | 65 | 51 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
-| m-18 Upstream PRs (decomp) | 108 | 107 | 0 | 0 | 0 | 0 | 1 | 99% | 2026-12-09 | 2 | TASK-45 upstream-next |
 | m-19 Watch screen and UI | 124 | 122 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-09 | 1 | TASK-23901 planrespecgold |
 | m-20 Loot and vault (legacy) | 60 | 58 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-12-09 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-21 Bot core and arbiter | 158 | 132 | 3 | 0 | 13 | 0 | 7 | 84% | 2026-12-09 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
