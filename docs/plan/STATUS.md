@@ -253,6 +253,7 @@
 | stat35 | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go`<br>`internal/data/statdesc_real_test.go` | - |
 | act2off | proposed | - | `docs/probes/act2-offline-results-2026-12-10.md`<br>`internal/questboard/act2order_test.go` | - |
 | cardtriage | proposed | - | `docs/research/proposed-cards-triage-2026-12-10.md` | - |
+| promote | proposed | - | `docs/process/didle-promote-rc-to-stable.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
@@ -339,14 +340,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ebec5980c 12-10 08:42 `Merge agent/promote: Merge branch 'main' into promote` (promote)
 - 51a2f0282 12-10 08:42 `Merge agent/upd3: Merge branch 'main' into upd3` (upd3)
 - b5ed164d8 12-10 08:42 `Merge agent/cardtriage: Merge branch 'main' into cardtriage` (cardtriage)
+- 5c65e36cd 12-10 08:39 `Merge branch 'main' into promote` (-)
 - 18946fecd 12-10 08:39 `Merge branch 'main' into upd3` (-)
 - 44fe3d659 12-10 08:39 `Merge branch 'main' into cardtriage` (-)
 - 8a94f37a8 12-10 08:33 `Merge agent/updrun: updrun: real 0.1.5 to 0.1.6 drill record, updatedrill --channel rc` (updrun)
 - 09ae84c73 12-10 08:33 `Merge agent/resistown: Merge branch 'main' into resistown` (resistown)
 - eaaecd30e 12-10 08:33 `Merge agent/stat35: Merge branch 'main' into stat35` (stat35)
 - e8c76daf0 12-10 08:29 `Merge branch 'main' into updrun` (-)
-- d616dfe43 12-10 08:29 `Merge branch 'main' into resistown` (-)
-- 41aaf1b61 12-10 08:29 `Merge branch 'main' into stat35` (-)
 <!-- statusgen:end -->

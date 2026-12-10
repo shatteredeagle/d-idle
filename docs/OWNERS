@@ -466,6 +466,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
+docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/effective-config.md  credit-runner  effcfg
 docs/process/lab-driver.md  credit-runner  labdriver
 docs/process/mac-lab.md  live-agent  maclab
