@@ -47,6 +47,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0034-no-live-questions.md](adr/0034-no-live-questions.md): 0034: d.idle drops the live player questions (status: accepted; hardcore parity amended 2026-12-07 by ADR 0035 (owner): the item 1 sentence "Softcore and...)
 - [0035-one-system-mode-keyed-variables.md](adr/0035-one-system-mode-keyed-variables.md): 0035: One difficulty-agnostic system, mode-keyed variables (hardcore)
 - [0036-idle-vs-play-balance.md](adr/0036-idle-vs-play-balance.md): 0036: The agency contract: the hero survives on its own, the choices are the player's until earned
+- [0037-release-gates-and-night-window.md](adr/0037-release-gates-and-night-window.md): 0037: Release gates for the soaks and the night window
 - [adr/README.md](adr/README.md): Architecture decision records
 - [decisions.md](decisions.md): Decisions (user, with date)
 

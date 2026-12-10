@@ -158,6 +158,7 @@
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
+| decisions1210 | in-progress | - | `docs/decisions.md`<br>`docs/adr/0037-release-gates-and-night-window.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -241,6 +242,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c283dca96 12-10 10:01 `Merge agent/decisions1210: Merge branch 'main' into decisions1210` (decisions1210)
+- 586d21a62 12-10 09:59 `Merge branch 'main' into decisions1210` (-)
 - 59ebc64e1 12-10 09:57 `Merge agent/pr921: Merge branch 'main' into TASK-1519` (pr921)
 - 511922160 12-10 09:55 `Merge branch 'main' into TASK-1519` (-)
 - 24baf0ae2 12-10 09:51 `Merge agent/hcscope: hcscope: hardcore variables scope doc` (hcscope)
@@ -249,6 +252,4 @@
 - a1662ca5b 12-10 09:47 `Merge branch 'main' into sandboxroll` (-)
 - 859d874b0 12-10 09:47 `Merge branch 'main' into cloudrecheck` (-)
 - 8d89afa81 12-10 09:37 `Merge agent/neocheck: Merge branch 'main' into neocheck` (neocheck)
-- b507af02a 12-10 09:35 `Merge branch 'main' into neocheck` (-)
-- c2a03d725 12-10 09:35 `Merge branch 'main' into TASK-1519` (-)
 <!-- statusgen:end -->
