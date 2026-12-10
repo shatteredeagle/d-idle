@@ -311,15 +311,17 @@ export function revealMethods(rev) {
 // records of the WHOLE vault (act.reveal.gold.unrevealed: no filter, search or selection applies). K is what the stash pays for.
 // show is always true (the page hides it only for a read-only viewer); off says the press cannot go (a running order,
 // the server's reason, or a stash below one reveal).
-export function identifyAllPlan(rev, T) {
-  const g = rev && rev.gold, n = g ? g.unrevealed | 0 : 0, price = g ? g.scrollGold | 0 : 0, stash = g ? g.stash | 0 : 0;
+// tab ({id, name}) scopes it to the open tab: N is that tab's count (gold.unrevealedTabs) and the order is {scope: 'tab', tab}.
+export function identifyAllPlan(rev, T, tab) {
+  const g = rev && rev.gold, n = g ? (tab ? ((g.unrevealedTabs && g.unrevealedTabs[tab.id]) | 0) : g.unrevealed | 0) : 0, price = g ? g.scrollGold | 0 : 0, stash = g ? g.stash | 0 : 0;
   const m = { show: false, n, k: 0, cost: 0, stash, after: stash, short: false, off: false, why: '', label: '', title: '', body: '', go: '' };
   const f = (str, o) => String(str || '').replace(/\{(\w+)\}/g, (x, key) => (o[key] !== undefined ? o[key] : ''));
   const via = revealMethods(rev);
   // Always drawn (owner 2026-12-05): a button that appears only when the knob, the stash and a count line up reads as lost. The
   // reason it cannot go is its disabled line; the count N is the server's.
   m.show = true;
-  m.label = f(T.identifyAll, { n });
+  m.scope = tab ? { scope: 'tab', tab: tab.id } : { scope: 'all_unrevealed' };
+  m.label = tab ? f(T.identifyAllTab, { n, tab: tab.name }) : f(T.identifyAll, { n });
   m.k = price > 0 ? Math.min(n, Math.floor(stash / price)) : 0;
   m.cost = m.k * price; m.after = stash - m.cost; m.short = m.k < n;
   const o = g && g.order;
@@ -330,18 +332,35 @@ export function identifyAllPlan(rev, T) {
   else if (n <= 0) { m.off = true; m.why = T.identifyAllNone; }
   else if (m.k < 1) { m.off = true; m.why = f(T.goldShort, { price: grp(price), stash: grp(stash) }); }
   const a = { n, k: m.k, cost: grp(m.cost), stash: grp(stash), after: grp(m.after) };
-  m.title = f(T.identifyAllTitle, a);
+  m.title = tab ? f(T.identifyAllTabTitle, { ...a, tab: tab.name }) : f(T.identifyAllTitle, a);
   m.body = m.short ? f(T.identifyAllShort, a) : f(T.identifyAllBody, a);
   m.go = f(T.identifyAllGo, { k: m.k });
   return m;
 }
 
+// tidyPlan words the preview of the Tidy order from the server's answer (POST /api/vault/tidy without confirm): what moves into which
+// tab, how many stay, and the records the plan leaves where they are with the reason. nameOf maps a tab id to its title.
+export function tidyPlan(r, T, nameOf) {
+  const f = (str, o) => String(str || '').replace(/\{(\w+)\}/g, (x, key) => (o[key] !== undefined ? o[key] : ''));
+  const n = r ? r.n | 0 : 0, same = r ? r.same | 0 : 0, left = (r && r.left) || [];
+  return {
+    n, none: n === 0, ver: r ? r.ver : 0, title: T.tidyTitle,
+    body: n ? f(T.tidyBody, { n, same }) : T.tidyNone,
+    lines: ((r && r.tabs) || []).map((t) => f(T.tidyTab, { n: t.n, tab: (nameOf && nameOf(t.tab)) || t.name || t.tab })),
+    leftNote: left.length ? f(T.tidyLeftNote, { n: left.length }) : '',
+    left: left.slice(0, 8).map((l) => (l.name ? f(T.tidyLeft, { name: l.name, why: l.why }) : l.why)),
+    go: f(T.tidyGo, { n }),
+  };
+}
+
 // sellAllPlan is the always-visible "Sell all (N)" button. N is the server's count of the records a whole-vault sale would take
 // now (act.sell.all.n: not pinned, not kept, in no active order; the filter, search and selection never matter). The button is
 // hidden at N = 0; off says the press cannot go (the bot's reason).
-export function sellAllPlan(sell, T) {
-  const a = sell && sell.all, n = a ? a.n | 0 : 0;
-  const m = { show: n > 0, n, off: false, why: '', label: String(T.sellAll || '').replace('{n}', String(n)), instant: !!(sell && sell.instant) };
+// tab ({id, name}) scopes it to the open tab: N is that tab's count (sell.all.tabs) and the order is {scope: 'tab', tab}.
+export function sellAllPlan(sell, T, tab) {
+  const a = sell && sell.all, n = a ? (tab ? ((a.tabs && a.tabs[tab.id]) | 0) : a.n | 0) : 0;
+  const label = tab ? String(T.sellAllTab || '').replace('{n}', String(n)).replace('{tab}', tab.name) : String(T.sellAll || '').replace('{n}', String(n));
+  const m = { show: n > 0, n, off: false, why: '', label, tab: !!tab, scope: tab ? { scope: 'tab', tab: tab.id } : { scope: 'all_sellable' }, instant: !!(sell && sell.instant) };
   if (sell && !sell.enabled) { m.off = true; m.why = sell.why || ''; }
   return m;
 }

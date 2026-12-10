@@ -33,6 +33,9 @@ owns:
   - "docs/automation-unlocks.md"
   - "docs/knobs.md"
   - "tools/uishots"
+  - "docs/ui-design-system.md"
+  - "docs/vault.md"
+  - "data/vault/tabs.json"
 exclusive: []
 contracts: []
 ---

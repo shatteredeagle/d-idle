@@ -123,6 +123,6 @@ func TestAssetBudget(t *testing.T) {
 // budgetCeiling is today's measured gzip total plus about 8 percent (docs/ui-design-system.md "Asset budget").
 // One entry per line, alphabetical by page, the reason in the trailing comment: cards that touch different pages then merge additively.
 var budgetCeiling = map[string]int{
-	"vault.html": 111000, // was 110000, card uivault2: plain-words page (points word sweep, kept-items line); docs/ui-design-system.md "Asset budget"
+	"vault.html": 113000, // was 111000 (card vaulttab: Tidy sheet, per-tab Identify all and Sell all, 111,384 bytes measured), was 110000, card uivault2: plain-words page (points word sweep, kept-items line); docs/ui-design-system.md "Asset budget"
 	"watch.html": 184000, // cockpit; was 182000 (card uilive2: counters panel, ~3 KB), card uijourney 184000: measured 182,730 with uilive2 merged, the Journey page adds ~0.7 KB
 }
