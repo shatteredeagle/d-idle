@@ -18,6 +18,7 @@ lane: next
 ship: on
 evidence: vault ledger move lines (manual Tidy); town-visit tidy log line
 verified: U
+result: "Per-tab Identify all and Sell all (scope tab), manual Tidy (preview, one all-or-none move batch, idempotent) and the earned auto_vault_tidy row with its town-visit runner are in. Verified offline (planner, route, keeper and DOM tests); NOT verified live."
 owns:
   - "internal/vault/tabs.go"
   - "internal/vaulttabs"
@@ -35,6 +36,7 @@ owns:
   - "docs/automation-unlocks.md"
   - "docs/knobs.md"
   - "tools/uishots"
+  - "tools/provingground/scenarios/apppreset.json"
   - "docs/ui-design-system.md"
   - "docs/vault.md"
   - "data/vault/tabs.json"
@@ -50,8 +52,8 @@ Card C of docs/research/vault-actions-audit-2026-12-09.md; owner decisions 2026-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Identify all and Sell all take scope tab (per-tab Orders)
-- [ ] #2 Manual Tidy: previewed Order, one planner shared with the record-time chain, idempotent, never sells or deletes
-- [ ] #3 auto_vault_tidy unlock row (locked by default) and its town-visit runner
-- [ ] #4 Tests and DOM goldens pass
+- [x] #1 Identify all and Sell all take scope tab (per-tab Orders)
+- [x] #2 Manual Tidy: previewed Order, one planner shared with the record-time chain, idempotent, never sells or deletes
+- [x] #3 auto_vault_tidy unlock row (locked by default) and its town-visit runner
+- [x] #4 Tests and DOM goldens pass
 <!-- AC:END -->

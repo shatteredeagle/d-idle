@@ -45,7 +45,8 @@
      "leveler.gearScore": 1,
      "quests.autoAll": 1,
      "quests.autoGapMin": 10,
-     "quests.autoDayCap": 24
+     "quests.autoDayCap": 24,
+     "loot.vaultTidyAuto": 1
     }
    },
    "budget": {
