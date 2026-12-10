@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2dctl"
@@ -107,6 +108,14 @@ func needIDs(t *testing.T) map[string]bool {
 			if n.ID == "vault:sellprompt" {
 				if len(n.Actions) != 2 || n.Actions[0].Post != watch.VaultSellRoute || !json.Valid(n.Actions[0].Body) || n.Actions[1].Post != watch.VaultPromptRoute {
 					t.Errorf("prompt actions %+v", n.Actions)
+				}
+				// card vaultwords: the row shows the gold, so its body carries the ack the server wants above loot.vaultSellConfirm,
+				// and its text never promises a town visit when the stash gets the gold now
+				if !strings.Contains(string(n.Actions[0].Body), `"ack":true`) {
+					t.Errorf("sell prompt body without ack: %s", n.Actions[0].Body)
+				}
+				if strings.Contains(n.Sub, "next town visit") == strings.Contains(n.Sub, "the stash gets the gold now") {
+					t.Errorf("sell prompt sub is unclear about when the gold arrives: %q", n.Sub)
 				}
 			}
 		}
