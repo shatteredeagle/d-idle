@@ -22,6 +22,7 @@ owns:
   - "internal/data/statdesc_real_test.go"
 exclusive: []
 contracts: []
+result: "descfunc 17 and 18 (35 item_*_bytime stats) now worded with the ModStre9d..g tag; a real-install sweep finds no other Unknown property for any stat reachable from uniques, sets, runewords or spawnable affixes. Offline only, not verified live."
 ---
 
 ## Description
