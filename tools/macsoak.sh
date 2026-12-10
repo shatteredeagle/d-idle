@@ -341,7 +341,7 @@ done
 note "stopping"
 "$bundle/didle" stop >> "$log" 2>&1; note "stop exit $?"
 sleep "$settle"
-left=$(ps -axo pid=,args= | awk -v b="$bundle/" 'index($2, b) == 1 { print $1, $2 }') || true
+left=$(ps -axo pid=,args= | awk -v b="$bundle/" 'index($2, b) == 1 && !/ tray run/ { print $1, $2 }') || true
 if [ -n "$left" ]; then printf '%s\n' "$left" >> "$log"; else note "after stop: no bundle process left"; fi
 lg=$logdir
 [ -n "$lg" ] || lg=$(printf '%s' "${st:-}" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
