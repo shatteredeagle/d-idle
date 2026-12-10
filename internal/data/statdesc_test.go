@@ -48,6 +48,8 @@ func statDB() *DB {
 			st(32, "fmtpct", 20, 2, 1, "ModFmtPct", ""),
 			st(33, "vsmon", 20, 22, 1, "ModVs", ""),
 			st(34, "reanim", 20, 23, 1, "ModRean", ""),
+			st(40, "daybonus", 20, 17, 1, "ModDay", ""),
+			st(41, "dayresist", 20, 18, 2, "ModDayRes", ""),
 			{ID: 29, Name: "hplvl", DescPriority: 5, DescFunc: 6, DescVal: 1, DescStrPos: "ModLife", DescStr2: "lvltag"},
 		},
 		MonTypeNames: []string{"=", "=Undead", "UndeadKey"},
@@ -62,6 +64,8 @@ func statDB() *DB {
 			"ModStre8a":      "%d%% Chance to cast level %d %s on striking", "ModStre9": "Level %d %s Aura When Equipped",
 			"ModFmt": "Replenish Life +%d", "negpct": "Target Defense", "ModCharges": "(%d/%d Charges)",
 			"lvltag": "(Based on Character Level)", "x": "never", "ModFmtDmg": "+%d magic damage", "ModFmtPct": "%d%% Chance of Something", "ModVs": "to Damage versus", "ModRean": "Reanimate as:", "ModStre9t": "Repairs %d durability per second", "ModStre9u": "Repairs %d durability in %d seconds",
+			"ModDay": "Defense", "ModDayRes": "Fire Resist", "ModStre9d": "(Increases During Nighttime)", "ModStre9e": "(Increases During Daytime)",
+			"ModStre9f": "(Increases Near Dawn)", "ModStre9g": "(Increases Near Dusk)",
 			"ModFire": "Fire Resist", "ModLight": "Lightning Resist", "ModCold": "Cold Resist", "ModPois": "Poison Resist",
 			"strModAllResistances": "All Resistances +%d",
 			"UndeadKey":            "Undead", "strModFireDamageRange": "Adds %d-%d fire damage", "strModFireDamage": "+%d fire damage",
@@ -225,5 +229,23 @@ func TestStatFallbackCounted(t *testing.T) {
 	db.StatLines("17:0:5;999:0:1;0:0:20")
 	if got := StatFallbacks() - before; got != 2 {
 		t.Fatalf("fallbacks counted = %d, want 2", got)
+	}
+}
+
+func TestStatLinesTimeOfDay(t *testing.T) {
+	db := statDB()
+	for _, c := range []struct{ props, want string }{
+		{"40:0:20", "+20 Defense (Increases During Daytime)"},
+		{"40:1:5", "+5 Defense (Increases Near Dusk)"},
+		{"40:2:5", "+5 Defense (Increases During Nighttime)"},
+		{"40:3:10", "+10 Defense (Increases Near Dawn)"},
+		{"41:0:7", "Fire Resist +7% (Increases During Daytime)"},
+		{"41:3:7", "Fire Resist +7% (Increases Near Dawn)"},
+		{"40:9:5", "Unknown property daybonus: 5"}, // a period the game never writes keeps the fallback
+	} {
+		got := db.StatLines(c.props)
+		if len(got) != 1 || got[0] != c.want {
+			t.Errorf("%s: got %q want [%q]", c.props, got, c.want)
+		}
 	}
 }
