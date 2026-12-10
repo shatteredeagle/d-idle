@@ -333,7 +333,7 @@ if [ -n "$plan" ]; then
 fi
 sleep "$settle"
 note "$(bindline start)"
-aborted=""
+aborted=""; lastnote=""
 lasttap=$(date +%s); i=0
 while [ "$i" -lt "$samples" ]; do
   sleep "$interval"
