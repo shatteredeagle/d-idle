@@ -62,6 +62,10 @@ type Setup struct {
 	// the played profile's points (cmd/d2scenario), each ledgered as SETUP.
 	Bind   []HandBind `json:"bind,omitempty"`
 	Summon []Summon   `json:"summon,omitempty"`
+	// SaveEdit is pre.save_edit: the runner applies it to the hero's .d2s after the prep game has saved and quit, ledgers each
+	// line with SaveEditReason, and starts the bot's game from the edited file.
+	SaveEdit       *SaveEdit `json:"save_edit,omitempty"`
+	SaveEditReason string    `json:"save_edit_reason,omitempty"`
 }
 
 // BuildSetup turns a scenario's Pre into the setup for one class and seed. The seed is only used to name the hero so
@@ -350,14 +354,21 @@ func BuildSetup(s Scenario, class string, seed int64) (Setup, error) {
 	if su.Bind = p.Bind; len(p.Bind) > 0 {
 		tags["hand-skill"] = true
 	}
+	if p.SaveEdit != nil {
+		if err := p.SaveEdit.Validate(); err != nil {
+			return Setup{}, fmt.Errorf("scenario %s: pre.save_edit: %w", s.ID, err)
+		}
+		su.SaveEdit, su.SaveEditReason = p.SaveEdit, reason("offline save edit before the game starts (no memory write)")
+		tags["save-edit"] = true
+	}
 	if su.Summon = p.Summon; len(p.Summon) > 0 {
 		tags["summon"] = true
 	}
-	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"]
+	cheated := tags["hand-skill"] || tags["summon"] || tags["worn"] || tags["vault-records"] || tags["ether"] || tags["position"] || tags["waypoint"] || tags["given-item"] || tags["quest-word"] || tags["stat-write"] || tags["merc"] || tags["difficulty"] || tags["save-edit"]
 	// the gear tier is the one setup write that keeps the hero short of CHEATED: when it is ALL the run writes before the start
 	// the label is SETUP-EQUIPPED, any other pre write (level, gold, items, position ...) is CHEATED as before.
 	writeNeeds := needsWrites(s.Needs)
-	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 ||
+	otherWrites := writeNeeds || len(su.Verbs) > 0 || len(su.Seeds) > gearN || su.Ether > 0 || p.Vault != nil || len(p.Bind) > 0 || len(p.Summon) > 0 || su.SaveEdit != nil ||
 		su.LifePct > 0 || su.Field || len(su.Unsupported) > 0
 	// a declared gate profile (Pre.GateProfile, validated to hold only the gate-state fields) allows the level, purse, merc, quest,
 	// waypoint and belt writes on top of the tier; the seeds still have to be the tier's own and nothing may need a write after

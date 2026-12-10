@@ -97,6 +97,8 @@ var Menus = []Menu{
 	{Charsi, LevelTalk, []Row{{"Introduction", "U", "", nil, 0}, {"Gossip", "U", "", nil, 0}, {"Cancel", "U", "", nil, 0}}},
 
 	// Warriv: the travel row sits above Cancel (S, acts.md: "Go East"); text is not readable from memory.
+	// The game shows Go East iff quest 6 bit 0 is set (reward taken, word 0x2009), not on act1_done (word 7, set when the
+	// caravan lands): decomp67 (docs/research/decomp67-act-hop-2026-12-10.md, V run). The Cond below is therefore wrong (U fix: sisters_to_the_slaughter bit 0); talk.go forces it Done.
 	{Warriv, LevelMain, []Row{{"Talk", "U", LevelTalk, nil, 0}, {"Go East", "U", "", &Cond{"act1_done", Done}, 0}, {"Cancel", "U", "", nil, 0}}},
 	{Warriv, LevelTalk, []Row{{"Introduction", "U", "", nil, 0}, {"Gossip", "U", "", nil, 0}, {"Cancel", "U", "", nil, 0}}},
 

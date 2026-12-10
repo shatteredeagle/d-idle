@@ -54,6 +54,9 @@ type fighterAdapter struct{ f *combat.Fighter }
 // SetBoard tells the fighter a board boss script runs (the path field of a boss kill line, docs/journal.md).
 func (a fighterAdapter) SetBoard(on bool) { a.f.SetBoard(on) }
 
+// SetHardcore feeds the fighter the resolved mode (bot/mode.go asserts it; without it the hardcore overlay is silently off).
+func (a fighterAdapter) SetHardcore(on bool) { a.f.SetHardcore(on) }
+
 func (a fighterAdapter) IsIgnored(id uint32, dist float64) bool { return a.f.IsIgnored(id, dist) }
 
 // HostilesNear feeds the engage journal (journal.go engagePreempt asserts it; without it the pre-emption log is silently off).

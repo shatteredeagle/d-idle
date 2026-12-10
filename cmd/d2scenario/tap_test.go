@@ -680,3 +680,46 @@ func TestTapperRearmsASpentStopBudget(t *testing.T) {
 		srv.Close()
 	}
 }
+
+// The play-time cap parks a hero that nobody taps; the runner's stand-in player must POST Resume on the virtual cadence.
+// Without RunResume (or with every 0) the fake board sees no resume POST and this test fails.
+func TestRunResumeTapsOnTheVirtualCadence(t *testing.T) {
+	var mu sync.Mutex
+	var now float64
+	var posts int
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		if r.Method == http.MethodPost && r.URL.Path == "/api/playcap/resume" {
+			posts++
+			io.WriteString(w, `{"ok":true}`)
+			return
+		}
+		fmt.Fprintf(w, `{"now":%v}`, now)
+	}))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "x", nil, &log)
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { tp.RunResume(ctx, 600, 5*time.Millisecond); close(done) }()
+	for _, v := range []float64{100, 650, 900, 1300} {
+		mu.Lock()
+		now = v
+		mu.Unlock()
+		time.Sleep(60 * time.Millisecond)
+	}
+	cancel()
+	<-done
+	mu.Lock()
+	defer mu.Unlock()
+	if posts != 2 {
+		t.Fatalf("resume posts = %d, want 2 (virtual 650 and 1300)", posts)
+	}
+	posts = 0
+	ctx2 := context.Background()
+	tp.RunResume(ctx2, 0, time.Millisecond) // every 0: returns at once, no tap
+	if posts != 0 {
+		t.Fatal("every 0 must not tap")
+	}
+}
