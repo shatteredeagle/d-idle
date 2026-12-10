@@ -300,6 +300,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ba2790aab 12-10 16:03 `Merge agent/decomp72: Merge branch 'main' into decomp72` (decomp72)
+- 6b86c0d15 12-10 16:02 `Merge branch 'main' into decomp72` (-)
 - d0adfa82f 12-10 15:51 `Merge agent/g1ready: Merge branch 'main' into g1ready` (g1ready)
 - aa87e4b4a 12-10 15:49 `Merge branch 'main' into g1ready` (-)
 - 39005ab26 12-10 15:46 `Merge agent/act4plan: Merge branch 'main' into act4plan` (act4plan)
@@ -308,6 +310,4 @@
 - 92041f46a 12-10 15:43 `Merge branch 'main' into andypoison` (-)
 - 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
 - 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
-- e539e3ad2 12-10 15:37 `Merge agent/audit-necro: Merge branch 'main' into necroaudit2` (audit-necro)
-- ee80fd587 12-10 15:36 `Merge branch 'main' into necroaudit2` (-)
 <!-- statusgen:end -->
