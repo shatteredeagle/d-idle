@@ -390,7 +390,9 @@ docs/research/data/decomp58-*  credit-runner  decomp58
 docs/research/data/decomp59-*  credit-runner  decomp59
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
+docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  refuted58
 docs/research/decomp58b-duriel-hf-differential-2026-12-10.md  credit-runner  decomp58b
+docs/research/decomp58b-duriel-hf-differential-2026-12-10.md  credit-runner  refuted58
 docs/research/decomp58c-duriel-hf-verify-2026-12-10.md  credit-runner  decomp58c
 docs/research/decomp59-duriel-smite-stun-2026-12-10.md  credit-runner  decomp59
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -421,6 +423,7 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
+docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/cure_test.go  credit-runner  townbuycure

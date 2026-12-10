@@ -1,5 +1,7 @@
 # DRAFT (not posted; needs the owner's go): Duriel's own aura takes his skill level, not aip1
 
+> status: REFUTED 2026-12-10 by decomp58c, see docs/research/decomp58c-duriel-hf-verify-2026-12-10.md: game.exe sets Duriel's Holy Freeze level to aip1 (5 / 5 / 6) in his think before the skill start, so d2d's `max(aip1, 1)` is correct. The 1 / 4 / 8 claim, the -30 / -40 / -46 slow and the reach 6 / 9 / 13 below are WRONG (kept for history). Do NOT post this draft. The private fork branch `didle/duriel-hf-level` (commit 97f17f906) must NOT be proposed upstream; the branch is left in place, owner's call to delete.
+
 Status: local draft. Fork branch `didle/duriel-hf-level` (one commit on the shipped line `didle/line-20261209`); rebase onto upstream main before any post and rerun the proof there (the line number differs between heads).
 
 ## Title
