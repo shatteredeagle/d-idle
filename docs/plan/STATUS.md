@@ -206,6 +206,7 @@
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | macE | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`docs/probes/macsoak-run-E-note-2026-12-10.md` | - |
 | decomp61e | in-progress | - | `docs/upstream/drafts/sandraider-fire-hit.md` | `fork-branch:didle/sandraider-firehit-pr` |
+| decomp66 | in-progress | - | `docs/research/decomp66-arcane-summoner-2026-12-10.md`<br>`tools/emu/d66_*`<br>`docs/research/data/decomp66-*` | - |
 | glossprop | in-progress | - | `docs/research/glossary-proposals-2026-12-10.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | cutrehearse | in-progress | - | `docs/process/cut-0.1.7-rehearsal-2026-12-10.md` | - |
@@ -290,14 +291,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a6c00bb00 12-10 14:23 `Merge agent/decomp66: Merge branch 'main' into decomp66` (decomp66)
 - aaadcea3e 12-10 14:23 `Merge agent/cfgorder2: Merge branch 'main' into cfgorder` (cfgorder2)
 - 5478030b4 12-10 14:23 `Merge agent/macE: Merge branch 'main' into macE` (macE)
+- 075351973 12-10 14:21 `Merge branch 'main' into decomp66` (-)
 - c71f34f82 12-10 14:20 `Merge branch 'main' into cfgorder` (-)
 - 433ad9e39 12-10 14:20 `Merge branch 'main' into macE` (-)
 - c86e2ab9b 12-10 14:20 `Merge agent/audit-barb: Merge branch 'main' into barbaudit` (audit-barb)
 - 970a68769 12-10 14:18 `Merge branch 'main' into barbaudit` (-)
 - 2522737f1 12-10 14:17 `Merge agent/audit-assassin: Merge branch 'main' into classaudit-assassin` (audit-assassin)
 - 319ec581b 12-10 14:17 `Merge agent/audit-amazon: Merge branch 'main' into amazonaudit` (audit-amazon)
-- b3b1c1c33 12-10 14:17 `Merge agent/decomp70: Merge branch 'main' into decomp70` (decomp70)
-- 176c87147 12-10 14:14 `Merge branch 'main' into classaudit-assassin` (-)
 <!-- statusgen:end -->
