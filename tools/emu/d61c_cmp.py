@@ -20,7 +20,7 @@ def main():
         p = ln.rstrip("\n").split("\t")
         diff, mid, lvl, pat = int(p[0]), p[1], int(p[2]), int(p[3])
         dex = int(p[4].split()[1])
-        rolls = [tuple(int(v) for v in r.split(":")) for r in p[5].split()]
+        rolls = [tuple(int(v) for v in r.split(":")[:6]) for r in p[5].split()]
         loss = [int(v) for v in p[7].split()[1].split(",")] if len(p[7].split()) > 1 else []
         applied = 3 if len(rolls) == 4 else 1
         key = (diff, mid, lvl, pat)

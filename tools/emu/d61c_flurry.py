@@ -34,6 +34,8 @@ def run(tables, out, block):
     cur = {"unit": 0, "frame": 0, "pattern": 0, "rolls": [], "n": 0, "blocks": 0}
     e = None
     def at_block(mu, a, s, _): cur["blocks"] += 1
+    def at_pass(mu, a, s, _):   # 0x57ecd2: FUN_0057d9b0's result (the to-hit roll passed), before the block test
+        if cur["rolls"] and len(cur["rolls"][-1]) == 6: cur["rolls"][-1].append(mu.reg_read(UC_X86_REG_EAX) & 1)
     def at_rating(mu, a, s, _):
         if mu.reg_read(UC_X86_REG_EBX) != cur["unit"]: return
         ebp = mu.reg_read(UC_X86_REG_EBP)
@@ -55,6 +57,7 @@ def run(tables, out, block):
         if diff == 0:
             e.mu.hook_add(UC_HOOK_CODE, at_rating, begin=0x57dba2, end=0x57dba2)
             e.mu.hook_add(UC_HOOK_CODE, at_ret, begin=0x5caed8, end=0x5caed8)
+            e.mu.hook_add(UC_HOOK_CODE, at_pass, begin=0x57ecd2, end=0x57ecd2)
             e.mu.hook_add(UC_HOOK_CODE, at_block, begin=0x57e080, end=0x57e080)   # FUN_0057dfb0's block branch (mov eax, 1)
 
         for n, mid in enumerate(ids):
@@ -79,7 +82,7 @@ def run(tables, out, block):
                     b = e.call(0x625480, t, 6, 0)
                     e.w32(g.g + 0xa8, fr0 + fr); e.call(0x5414d0, ecx=g.g)
                     if e.call(0x625480, t, 6, 0) < b: losses.append(fr)
-                f.write(f"{diff}\t{mid}\t{lvl}\t{pat}\tdex {dex}\t" + " ".join(f"{r[0]}:{r[1]}:{r[2]}:{r[3]}:{r[4]}:{r[5]}" for r in cur["rolls"]) + f"\tblock_branch {cur['blocks']}\tloss " + ",".join(map(str, losses)) + "\n")
+                f.write(f"{diff}\t{mid}\t{lvl}\t{pat}\tdex {dex}\t" + " ".join(f"{r[0]}:{r[1]}:{r[2]}:{r[3]}:{r[4]}:{r[5]}:{r[6] if len(r) > 6 else '-'}" for r in cur["rolls"]) + f"\tblock_branch {cur['blocks']}\tloss " + ",".join(map(str, losses)) + "\n")
         print("difficulty", diff, "done", flush=True)
     f.close()
 
