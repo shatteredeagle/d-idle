@@ -155,6 +155,7 @@ backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaults-unchanged.md  credit-runner  knobh2
 backlog/tasks/task-25757 - unlock-auto-equip-and-quest-auto-start-are-earned-unlocks-hero-and-account-scope.md  credit-runner  hcdouble
+backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
 cmd/d2bot  credit-runner  hcdouble
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
@@ -176,6 +177,7 @@ cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/effcfg_test.go  credit-runner  effcfg
 cmd/d2bot/gearpolicy.go  credit-runner  effcfg
+cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/ladder.go  credit-runner  appprog
 cmd/d2bot/ladder.go  credit-runner  effcfg
 cmd/d2bot/ladder.go  credit-runner  planswitchon
@@ -186,6 +188,7 @@ cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/playertuning_test.go  credit-runner  appprog
 cmd/d2bot/playertuning_test.go  credit-runner  vaultgold
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
+cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
 cmd/d2bot/resource_test.go  credit-runner  packbuffer
@@ -1070,12 +1073,14 @@ tools/macshims  live-agent  maclab
 tools/macsoak.sh  credit-runner  linuxsoak3
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
+tools/macsoak.sh  credit-runner  parkstuck
 tools/macsoak.sh  credit-runner  soakplan
 tools/macsoak.sh  credit-runner  soaktoken
 tools/macsoak.sh  credit-runner  soaktrip
 tools/macsoak.sh  credit-runner  soaktrip2
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  linuxsoak3
+tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soaktrip
 tools/macsoak_test.sh  credit-runner  soaktrip2
 tools/macsoak_test.sh  credit-runner  strfloor
