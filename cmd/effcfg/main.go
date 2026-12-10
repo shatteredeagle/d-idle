@@ -7,6 +7,8 @@
 //	go run ./cmd/effcfg --scenario ROW [--class C] one scenario row
 //	go run ./cmd/effcfg --app --check              also assert release/features.json (exit 1 on a miss)
 //	go run ./cmd/effcfg --app --check --caps a,b   also compare the engine's `caps` with what the features need
+//	go run ./cmd/effcfg --digest [--short]         digest of the shipped closure (code and data), report-only; not part of the config hash
+//	go run ./cmd/effcfg --digest-diff A B          shipped paths that differ between two commits
 //
 // No game, no network. Exit 0 = ok, 1 = a check failed, 2 = bad usage or unreadable input.
 package main
@@ -16,6 +18,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -37,9 +40,30 @@ func run(args []string, stdout, stderr *os.File) int {
 	cfgFile := fs.String("config", "", "bot config JSON whose tuning is layered last")
 	check := fs.Bool("check", false, "assert release/features.json against the app config (needs --app)")
 	caps := fs.String("caps", "", "with --check: the engine's capability names, comma separated (from its `caps` reply)")
+	digest := fs.Bool("digest", false, "print the shipped-closure digest and manifest (docs/process/ship-digest.md)")
+	short := fs.Bool("short", false, "with --digest: print only the combined digest")
+	diff := fs.Bool("digest-diff", false, "list shipped paths that differ between the two commits given as arguments")
 	out := fs.String("out", "", "also write the JSON to this file")
 	if err := fs.Parse(args); err != nil {
 		return 2
+	}
+	if *diff {
+		return runDigestDiff(fs.Args(), *repo, stdout, stderr)
+	}
+	if *digest {
+		files, err := effcfg.ShipManifest(*repo)
+		if err != nil {
+			fmt.Fprintln(stderr, "effcfg:", err)
+			return 2
+		}
+		d := effcfg.DigestOf(files)
+		if *short {
+			fmt.Fprintln(stdout, d.Ship)
+			return 0
+		}
+		b, _ := json.MarshalIndent(d, "", "  ")
+		fmt.Fprintln(stdout, string(b))
+		return 0
 	}
 	in := effcfg.Input{Repo: *repo, Class: *class, ConfigFile: *cfgFile, StateDir: *state}
 	switch {
@@ -91,5 +115,35 @@ func run(args []string, stdout, stderr *os.File) int {
 		return 1
 	}
 	fmt.Fprintf(stderr, "effcfg: %d features and %d off items hold (config %s)\n", len(f.Features), len(f.Off), c.Hash)
+	return 0
+}
+
+// runDigestDiff exports both commits with git archive into temp dirs and compares their shipped manifests.
+func runDigestDiff(args []string, repo string, stdout, stderr *os.File) int {
+	if len(args) != 2 {
+		fmt.Fprintln(stderr, "effcfg: --digest-diff needs two commits")
+		return 2
+	}
+	var ms [2][]effcfg.ShipFile
+	for i, rev := range args {
+		dir, err := os.MkdirTemp("", "shipdigest-")
+		if err != nil {
+			fmt.Fprintln(stderr, "effcfg:", err)
+			return 2
+		}
+		defer os.RemoveAll(dir)
+		cmd := exec.Command("sh", "-c", `git -C "$1" archive "$2" | tar -x -C "$3"`, "sh", repo, rev, dir)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			fmt.Fprintf(stderr, "effcfg: export %s: %v\n%s", rev, err, out)
+			return 2
+		}
+		if ms[i], err = effcfg.ShipManifest(dir); err != nil {
+			fmt.Fprintf(stderr, "effcfg: %s: %v\n", rev, err)
+			return 2
+		}
+	}
+	for _, l := range effcfg.ShipDiff(ms[0], ms[1]) {
+		fmt.Fprintln(stdout, l)
+	}
 	return 0
 }

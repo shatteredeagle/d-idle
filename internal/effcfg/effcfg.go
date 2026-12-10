@@ -139,6 +139,7 @@ func Resolve(in Input) (Config, error) {
 	c.Plan.TablesHash = th
 
 	var layers []layer
+	var runLayers []layer // lab and scenario: the row and env knobs, applied after the config file (see below)
 	switch in.Mode {
 	case ModeApp:
 		c.Overlay = true
@@ -186,7 +187,7 @@ func Resolve(in Input) (Config, error) {
 		}
 		c.Engine.Argv = scenario.BotD2DArgs(needs, vault)
 		// The runner sets D2BOT_RUN on every measured run; gearpolicy.go then lays gear and points decisions under the row
-		// (D2BOT_GEAR=bot does the same). A row's own knob wins per key, so this layer goes first.
+		// (D2BOT_GEAR=bot does the same). The row and env knobs come later (after the config file), see below.
 		layers = append(layers, layer{SrcMeasured, map[string]float64{apppreset.GearDecisionsKey: 1, apppreset.PointsDecisionsKey: 1}})
 		m := map[string]float64{}
 		for k, v := range rowKnobs {
@@ -197,14 +198,14 @@ func Resolve(in Input) (Config, error) {
 			m[k] = f
 		}
 		if len(m) > 0 {
-			layers = append(layers, layer{SrcRow, m})
+			runLayers = append(runLayers, layer{SrcRow, m})
 		}
 		e := map[string]float64{}
 		for k, v := range scenario.EnvKnobs(nil, getenv("D2SCEN_KNOBS")) {
 			e[k] = v.(float64)
 		}
 		if len(e) > 0 {
-			layers = append(layers, layer{SrcEnvKnobs, e})
+			runLayers = append(runLayers, layer{SrcEnvKnobs, e})
 		}
 		for _, n := range BehaviourEnv {
 			c.Env[n] = getenv(n)
@@ -228,6 +229,9 @@ func Resolve(in Input) (Config, error) {
 		}
 		layers = append(layers, layer{SrcConfig, cfg.Tuning})
 	}
+	// The runner hands the row's knobs (and D2SCEN_KNOBS) to the bot as the saved tuning.json, which layers over the config
+	// file; the measured-run policy is laid under the config file (cmd/d2bot withGearPolicy). TestMergeSitesAgree binds this.
+	layers = append(layers, runLayers...)
 
 	if in.StateDir != "" {
 		saved, err := readSavedTuning(filepath.Join(in.StateDir, "tuning.json"))
@@ -401,6 +405,7 @@ func tablesHash() (string, error) {
 
 func (c Config) hash() string {
 	c.Hash = ""
+	c.Warnings = nil        // environment-dependent notes (D2BOT_RUN, ...) are not part of the config identity
 	b, _ := json.Marshal(c) // maps marshal sorted: deterministic
 	s := sha256.Sum256(b)
 	return hex.EncodeToString(s[:])[:12]

@@ -1,0 +1,24 @@
+# sandmaggot1 diff 0 entry mode 5 ret 1 unit mode 5 own 0/0
+sandmaggot1	diff 0	frame 2	missile 70	level 1	0x15=2 0x16=6 0x39=8 0x3a=8 0x3b=200
+sandmaggot1	diff 0	final mode 1 missiles 1
+# sandmaggot1 diff 1 entry mode 5 ret 1 unit mode 5 own 0/0
+sandmaggot1	diff 1	frame 2	missile 70	level 4	0x15=20 0x16=24 0x39=26 0x3a=26 0x3b=200
+sandmaggot1	diff 1	final mode 1 missiles 1
+# sandmaggot1 diff 2 entry mode 5 ret 1 unit mode 5 own 0/0
+sandmaggot1	diff 2	frame 2	missile 70	level 8	0x15=44 0x16=48 0x39=50 0x3a=50 0x3b=200
+sandmaggot1	diff 2	final mode 1 missiles 1
+# sandmaggot3 diff 0 entry mode 5 ret 1 unit mode 5 own 0/0
+sandmaggot3	diff 0	frame 2	missile 72	level 1	0x15=4 0x16=8 0x39=12 0x3a=12 0x3b=400
+sandmaggot3	diff 0	final mode 1 missiles 1
+# sandmaggot3 diff 1 entry mode 5 ret 1 unit mode 5 own 0/0
+sandmaggot3	diff 1	frame 2	missile 72	level 4	0x15=22 0x16=26 0x39=30 0x3a=30 0x3b=400
+sandmaggot3	diff 1	final mode 1 missiles 1
+# sandmaggot3 diff 2 entry mode 5 ret 1 unit mode 5 own 0/0
+sandmaggot3	diff 2	frame 2	missile 72	level 8	0x15=46 0x16=50 0x39=54 0x3a=54 0x3b=400
+sandmaggot3	diff 2	final mode 1 missiles 1
+# maggotqueen1 diff 0 entry mode 5 ret 1 unit mode 5 own 0/0
+maggotqueen1	diff 0	final mode 1 missiles 0
+# maggotqueen1 diff 1 entry mode 5 ret 1 unit mode 5 own 0/0
+maggotqueen1	diff 1	final mode 1 missiles 0
+# maggotqueen1 diff 2 entry mode 5 ret 1 unit mode 5 own 0/0
+maggotqueen1	diff 2	final mode 1 missiles 0
