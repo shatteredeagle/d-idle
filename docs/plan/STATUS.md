@@ -229,6 +229,7 @@
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
+| sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -302,6 +303,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ce1ec9d82 12-10 17:09 `Merge agent/sealcheck: Merge branch 'main' into sealcheck` (sealcheck)
+- 7172994ec 12-10 17:08 `Merge branch 'main' into sealcheck` (-)
 - 2d10324ef 12-10 16:58 `Merge agent/whopcheck: Merge branch 'main' into whopcheck` (whopcheck)
 - 7fd350309 12-10 16:57 `Merge branch 'main' into whopcheck` (-)
 - 84a6b9b99 12-10 16:55 `Merge agent/night018: Merge branch 'main' into night018` (night018)
@@ -310,6 +313,4 @@
 - 1dd7a0a8d 12-10 16:48 `Merge branch 'main' into decomp75` (-)
 - 3c33306e1 12-10 16:36 `Merge agent/decbatch3: Merge branch 'main' into decbatch3` (decbatch3)
 - 044b1196d 12-10 16:35 `Merge branch 'main' into decbatch3` (-)
-- e306b26d9 12-10 16:34 `Merge agent/decomp74: Merge branch 'main' into decomp74` (decomp74)
-- 61afe3625 12-10 16:33 `Merge branch 'main' into decomp74` (-)
 <!-- statusgen:end -->
