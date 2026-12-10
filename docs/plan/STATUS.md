@@ -289,6 +289,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c86e2ab9b 12-10 14:20 `Merge agent/audit-barb: Merge branch 'main' into barbaudit` (audit-barb)
+- 970a68769 12-10 14:18 `Merge branch 'main' into barbaudit` (-)
 - 2522737f1 12-10 14:17 `Merge agent/audit-assassin: Merge branch 'main' into classaudit-assassin` (audit-assassin)
 - 319ec581b 12-10 14:17 `Merge agent/audit-amazon: Merge branch 'main' into amazonaudit` (audit-amazon)
 - b3b1c1c33 12-10 14:17 `Merge agent/decomp70: Merge branch 'main' into decomp70` (decomp70)
@@ -297,6 +299,4 @@
 - 5ed4486bc 12-10 14:14 `Merge branch 'main' into decomp70` (-)
 - 4ff227367 12-10 14:03 `Merge agent/decomp61d: Merge branch 'main' into decomp61d` (decomp61d)
 - 5285e5bbc 12-10 14:03 `Merge agent/decomp65: Merge branch 'main' into decomp65` (decomp65)
-- dea700d01 12-10 14:03 `Merge agent/cfgorder: Merge branch 'main' into cfgorder` (cfgorder)
-- e37954beb 12-10 14:03 `Merge agent/durfix: Merge branch 'main' into durfix` (durfix)
 <!-- statusgen:end -->
