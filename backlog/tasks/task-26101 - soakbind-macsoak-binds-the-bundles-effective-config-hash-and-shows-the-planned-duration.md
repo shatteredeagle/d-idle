@@ -20,6 +20,7 @@ result: "macsoak.sh: --effcfg-bin/--effcfg-repo/--bundle-sha256 write a binding 
 owns:
   - "tools/macsoak.sh"
   - "tools/macsoak_test.sh"
+  - "docs/standalone-macos.md"
 exclusive: []
 contracts: []
 ---
