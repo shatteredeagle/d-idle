@@ -230,6 +230,7 @@
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
+| heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -303,6 +304,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4de14fb9d 12-10 17:22 `Merge agent/heldint: heldint: held Group 1 integration check` (heldint)
 - 0a76cf30a 12-10 17:16 `Merge agent/campready: Merge branch 'main' into campready` (campready)
 - 8ab971e55 12-10 17:15 `Merge branch 'main' into campready` (-)
 - ce1ec9d82 12-10 17:09 `Merge agent/sealcheck: Merge branch 'main' into sealcheck` (sealcheck)
@@ -312,5 +314,4 @@
 - 84a6b9b99 12-10 16:55 `Merge agent/night018: Merge branch 'main' into night018` (night018)
 - 0f35d3bfa 12-10 16:54 `Merge branch 'main' into night018` (-)
 - 13a029e97 12-10 16:49 `Merge agent/decomp75: Merge branch 'main' into decomp75` (decomp75)
-- 1dd7a0a8d 12-10 16:48 `Merge branch 'main' into decomp75` (-)
 <!-- statusgen:end -->
