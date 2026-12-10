@@ -46,6 +46,8 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into standaloneplan <!--sg:agent/standalone-plan-->
+- Merge branch 'main' into nightsh <!--sg:agent/nightsh-->
 - Merge branch 'main' into g5tool <!--sg:agent/g5tool-->
 - Merge branch 'main' into decomp78 <!--sg:agent/decomp78-->
 - Merge branch 'main' into m4relaunch <!--sg:agent/m4relaunch-->

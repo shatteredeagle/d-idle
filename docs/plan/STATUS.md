@@ -240,6 +240,7 @@
 | parkfind | in-progress | - | `docs/research/park-findings-2026-12-10.md` | - |
 | m4relaunch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`docs/probes/m4-act2-arming-fix.md` | - |
 | g5tool | in-progress | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md`<br>`backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md` | - |
+| nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
@@ -312,14 +313,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7347925dd 12-10 18:24 `Merge agent/standalone-plan: Merge branch 'main' into standaloneplan` (standalone-plan)
+- 48415c03a 12-10 18:23 `Merge branch 'main' into standaloneplan` (-)
+- 67e116f50 12-10 18:23 `Merge agent/nightsh: Merge branch 'main' into nightsh` (nightsh)
+- 8bc186a77 12-10 18:22 `Merge branch 'main' into nightsh` (-)
 - 6571b63e9 12-10 18:14 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
 - 53f1d1f36 12-10 18:14 `Merge agent/decomp78: Merge branch 'main' into decomp78` (decomp78)
 - 2faef301e 12-10 18:14 `Merge agent/m4relaunch: Merge branch 'main' into m4relaunch` (m4relaunch)
 - 242c5eace 12-10 18:12 `Merge branch 'main' into g5tool` (-)
 - dc830f6ec 12-10 18:12 `Merge branch 'main' into decomp78` (-)
 - 581586ae5 12-10 18:12 `Merge branch 'main' into m4relaunch` (-)
-- 7d8cf1a1d 12-10 18:09 `Merge agent/evidencecol: Merge branch 'main' into evidencecol` (evidencecol)
-- d55029f6d 12-10 18:09 `Merge agent/parkfind: Merge branch 'main' into parkfind` (parkfind)
-- 426bda281 12-10 18:07 `Merge branch 'main' into evidencecol` (-)
-- 49d775d2f 12-10 18:07 `Merge branch 'main' into parkfind` (-)
 <!-- statusgen:end -->
