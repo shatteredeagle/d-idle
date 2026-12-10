@@ -725,6 +725,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.6-neo-checklist.md](releases/0.1.6-neo-checklist.md): 0.1.6 rc: check on the MacBook Neo before Publish (status: current for the 0.1.6 release candidate. Source: docs/releases/0.1.6.md, CHANGELOG 0.1.6,...)
 - [0.1.6.md](releases/0.1.6.md): d.idle 0.1.6 (release candidate) (status: release notes prepared for the cut; nothing is tagged or published yet. Decisions:...)
 - [0.1.7-draft.md](releases/0.1.7-draft.md): d.idle 0.1.7 (draft) (status: draft notes for the stable build; nothing is tagged or published. Replaces nothing yet: 0.1.6.md stays the...)
+- [0.1.8-draft.md](releases/0.1.8-draft.md): d.idle 0.1.8 (draft) (status: draft notes; nothing is tagged or published. Plan and hash options: docs/process/didle-0.1.8-plan.md....)
 - [next-draft.md](releases/next-draft.md): Friends release notes: draft for the next cut (status: DRAFT. The version number is not chosen (the owner picks it at cut time). Covers what merged on main after...)
 - [repair.md](repair.md): Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip) (status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The...)
 - [reset.md](reset.md): Reset: leave the game and rejoin (status: current (botreset + resetinstant, 2026-11-15). Offline tested only; not verified live (checklist at the end).)
@@ -1132,6 +1133,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [d2dfarm.md](process/d2dfarm.md): d2dfarm: distributed d2d test nodes (status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden...)
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default (fast-lane.md, card...)
 - [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
+- [didle-0.1.8-plan.md](process/didle-0.1.8-plan.md): d.idle 0.1.8 release plan (status: plan, written 2026-12-10 from card results (S: read from the cards and `git log`, not re-run). Nothing is...)
 - [didle-cut-0.1.7-from-rc.md](process/didle-cut-0.1.7-from-rc.md): Cutting d.idle 0.1.7 from the 0.1.6 rc code (2026-12-10) (status: analysis, docs only, nothing tagged, pushed or run. Tags: V = read or run this session (file, script or...)
 - [didle-promote-rc-to-stable.md](process/didle-promote-rc-to-stable.md): Promoting d.idle from rc to stable (checklist, 2026-12-10) (status: plan, docs only, nothing run. Tags: V = read in the named file or script this session, S = derived from V...)
 - [dispatcher-brief-proposed.md](process/dispatcher-brief-proposed.md): Dispatcher brief, proposed replacement (agent ROADMAP, 2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
@@ -1267,6 +1269,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
+- [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)
 - [act2-offline-results-2026-12-10.md](probes/act2-offline-results-2026-12-10.md): Act 2 offline validation, results (2026-12-10) (status: probe result (card act2off). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2; earlier...)
 - [act2-stepexec-drill-2026-11-27.md](probes/act2-stepexec-drill-2026-11-27.md): Act 2 step executor drill (card stepexec1, 2026-11-27) (status: current (lab drill of TASK-976 AC #4; docs/design/stepexec-p9.md is the design).)
@@ -1445,6 +1448,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [image-rollout3-2026-11-29.md](probes/image-rollout3-2026-11-29.md): Sandbox image rollout 3: the integrate-20261129 fork line, 2026-11-29 (status: DONE 2026-11-29 07:25 EST (agent/imgroll3-cont2, card imgroll3, TASK-1213): round 2 below rebuilt the...)
 - [image-rollout4-2026-11-29.md](probes/image-rollout4-2026-11-29.md): Sandbox image rollout 4: the rebase-20261130 fork line, 2026-11-29 (status: DONE 2026-11-29 16:33 EST (agent/imgroll4c, card imgroll4, TASK-1245): all six sandboxes run...)
 - [incident-scenarios.md](probes/incident-scenarios.md): Incident to scenario (report-only tier) (status: current (card incident1, Fable logic review 2026-11-25 T2 and P8; ADR 0020 amended 2026-11-25). TOOLS...)
+- [integration-check-2026-12-10.md](probes/integration-check-2026-12-10.md): Integration check, 2026-12-10
 - [itemgen-live-check-2026-11-28.md](probes/itemgen-live-check-2026-11-28.md): G6: live cube transmutes in a d2d of itemgen-fix3 against game.exe's cube (status: current (card itemgen-g6, TASK-1197, 2026-11-28). Gap list and proof plan:...)
 - [itemverbs-live-2026-11-12.md](probes/itemverbs-live-2026-11-12.md): Item verbs: live click-vs-verb comparison (TASK-383, 2026-11-12) (status: result record. Tags: V = run and seen on the worker host. Driver: `tools/itemverbs/live_compare.py`;...)
 - [killdrop-2026-11-13.md](probes/killdrop-2026-11-13.md): Kill drop on the rebased fork: `debug players` gained a column (TASK-396, 2026-11-13) (status: result record. Tags: V = run and seen on the worker host; S = read in source. Follows...)
