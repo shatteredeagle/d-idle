@@ -315,6 +315,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3b0885248 12-10 18:40 `Merge agent/decomp79: Merge branch 'main' into decomp79` (decomp79)
+- 97c14e3ff 12-10 18:39 `Merge branch 'main' into decomp79` (-)
 - 33cd9ca0d 12-10 18:36 `Merge agent/phonehome: Merge branch 'main' into phonehome` (phonehome)
 - ae71aeb17 12-10 18:35 `Merge branch 'main' into phonehome` (-)
 - 822b28248 12-10 18:28 `Merge agent/navstuck: Merge branch 'main' into TASK-46301` (navstuck)
@@ -323,6 +325,4 @@
 - 6bd18bd62 12-10 18:26 `Merge branch 'main' into notes018c` (-)
 - 7347925dd 12-10 18:24 `Merge agent/standalone-plan: Merge branch 'main' into standaloneplan` (standalone-plan)
 - 48415c03a 12-10 18:23 `Merge branch 'main' into standaloneplan` (-)
-- 67e116f50 12-10 18:23 `Merge agent/nightsh: Merge branch 'main' into nightsh` (nightsh)
-- 8bc186a77 12-10 18:22 `Merge branch 'main' into nightsh` (-)
 <!-- statusgen:end -->
