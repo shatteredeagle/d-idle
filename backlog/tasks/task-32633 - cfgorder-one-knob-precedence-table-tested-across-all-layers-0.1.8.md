@@ -14,7 +14,7 @@ dependencies:
 priority: medium
 ordinal: 31013000
 card: "cfgorder"
-branch: agent/cfgorder
+branch: agent/cfgorder2
 lane: next
 ship: on
 evidence: go test ./internal/bot -run TunerOrder passes; effcfg hash of --app, --lab and every scenario row equal before and after
