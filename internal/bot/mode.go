@@ -125,6 +125,9 @@ func (r *Runner) noteMode(snap *d2.Snapshot) {
 	r.mode.Store(&mi)
 	r.modeFor = p.Name
 	r.e.Log.Info("mode", "mode", string(mi.Mode), "source", mi.Source, "mismatch", mi.Mismatch)
+	if hc, ok := r.d.Fighter.(interface{ SetHardcore(bool) }); ok {
+		hc.SetHardcore(mi.Mode == Hardcore)
+	}
 	if f := r.modeApply.Load(); f != nil {
 		if err := (*f)(mi, p.Class); err != nil {
 			r.e.Log.Error("mode rows not applied", "err", err)
