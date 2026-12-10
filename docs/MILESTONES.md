@@ -48,6 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 600 | 145 | 10 | 2 | 289 | 0 | 154 | 24% | 2026-12-10 | 245 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-5 Vault tabs | 40 | 31 | 0 | 0 | 5 | 0 | 4 | 78% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs, TASK-25714 vaultgold, TASK-25770 vaultaudit |
 | m-14 Proving Ground and lab | 129 | 111 | 2 | 0 | 5 | 0 | 9 | 86% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-18302 labelrows2 |
+| m-25 Fidelity gates | 30 | 16 | 0 | 0 | 1 | 0 | 6 | 53% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
 | m-10 Backlog and merge tooling | 32 | 26 | 0 | 0 | 5 | 0 | 1 | 81% | 2026-12-09 | 0 | TASK-25713 clfix |
 | m-15 Town and economy | 65 | 49 | 0 | 0 | 3 | 0 | 9 | 75% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 118 | 107 | 1 | 0 | 4 | 0 | 5 | 91% | 2026-12-09 | 10 | TASK-2028 shrinewell, TASK-983 bsmdef, TASK-2440 wiredeliv |
@@ -58,7 +59,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-22 Agency, ladder and epics | 47 | 26 | 0 | 0 | 0 | 0 | 16 | 55% | 2026-12-09 | 109 | TASK-25763 hcdouble, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 28 | 18 | 0 | 0 | 1 | 0 | 9 | 64% | 2026-12-09 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-19901 macsoakprog |
 | m-24 Research and reviews | 70 | 62 | 1 | 0 | 4 | 0 | 2 | 89% | 2026-12-09 | 5 | TASK-25738 setupfail, TASK-1512 didlestatus, TASK-25750 ghclean |
-| m-25 Fidelity gates | 29 | 16 | 0 | 0 | 1 | 0 | 5 | 55% | 2026-12-09 | 7 | TASK-216 ready-audit, TASK-25719 decomp47, TASK-25722 decomp48 |
 | m-26 Skill proof | 53 | 26 | 0 | 1 | 2 | 0 | 24 | 49% | 2026-12-08 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-6 Combat loadout | 58 | 33 | 2 | 0 | 5 | 0 | 18 | 57% | 2026-12-07 | 70 | TASK-1714 necroarena, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-8 Fork and upstream sync | 17 | 16 | 0 | 0 | 1 | 0 | 0 | 94% | 2026-12-06 | 0 | - |
