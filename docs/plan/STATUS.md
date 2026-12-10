@@ -226,6 +226,7 @@
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
 | act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
+| nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
@@ -300,14 +301,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a39d4ecb9 12-10 16:19 `Merge agent/nightready: Merge branch 'main' into nightready` (nightready)
+- 8f088851e 12-10 16:18 `Merge branch 'main' into nightready` (-)
+- 62a4c6975 12-10 16:16 `Merge agent/decomp73: Merge branch 'main' into decomp73` (decomp73)
+- 1272bdbe5 12-10 16:15 `Merge branch 'main' into decomp73` (-)
+- 738841553 12-10 16:14 `Merge agent/capcheck: Merge branch 'main' into capcheck` (capcheck)
+- 8a8e8ca85 12-10 16:13 `Merge branch 'main' into capcheck` (-)
+- ce4703ea9 12-10 16:12 `Merge agent/decbatch2: decbatch2: record owner decisions of 2026-12-10 (batch 2)` (decbatch2)
 - ba2790aab 12-10 16:03 `Merge agent/decomp72: Merge branch 'main' into decomp72` (decomp72)
 - 6b86c0d15 12-10 16:02 `Merge branch 'main' into decomp72` (-)
 - d0adfa82f 12-10 15:51 `Merge agent/g1ready: Merge branch 'main' into g1ready` (g1ready)
-- aa87e4b4a 12-10 15:49 `Merge branch 'main' into g1ready` (-)
-- 39005ab26 12-10 15:46 `Merge agent/act4plan: Merge branch 'main' into act4plan` (act4plan)
-- 16f773f6b 12-10 15:45 `Merge branch 'main' into act4plan` (-)
-- d9ef8aff1 12-10 15:45 `Merge agent/andypoison: Merge branch 'main' into andypoison` (andypoison)
-- 92041f46a 12-10 15:43 `Merge branch 'main' into andypoison` (-)
-- 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
-- 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
 <!-- statusgen:end -->
