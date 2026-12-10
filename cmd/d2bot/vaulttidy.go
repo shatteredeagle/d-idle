@@ -13,12 +13,14 @@ import (
 // The Vault Tidy (card vaulttab): one planner (internal/vaulttabs.PlanTidy) for the page's previewed Tidy order and the
 // automatic town-visit tidy. tabs.json is the only source of the tab chain, the game's item table of the sizes.
 
-// wireTidy gives the keeper the automatic tidy: the knob loot.vaultTidyAuto is laid only by the earned automation
+// wireTidy gives the keeper the automatic tidy and the player chain's placer: the knob loot.vaultTidyAuto is laid only by the earned automation
 // auto_vault_tidy (data/unlocks/automations.json), so a locked hero never reaches it.
 func wireTidy(k *vaultkeep.Keeper, e *env.Env) {
 	k.TidyAuto = func() bool { return e.Tune.Loot.VaultTidyAuto != 0 }
 	if c, err := loot.VaultTabsConfig(); err == nil && e.Data != nil {
 		k.TidyPlacer, k.TidySize = vaultplace.New(c), vault.DataFootprint(e.Data)
+		// The player chain (card placerwire): the displaced piece of an Equip and a stowed charm land on a tab, not the shelf.
+		k.Placer, k.Footprint = k.TidyPlacer, k.TidySize
 	}
 }
 

@@ -1,10 +1,11 @@
 ---
 id: TASK-18101
 title: 'modevars: mode overlay file, loader and validation'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T12:58:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - feature
@@ -17,6 +18,7 @@ branch: agent/modevars
 lane: next
 verified: U
 result: "Offline only, not verified live: overlay package, data/modevars/hardcore.json (S, UNVERIFIED rows), BuildTuningWith, tests on sorceress and barbarian. Not wired into cmd/d2bot (card modeflag)."
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "internal/modevars/"
   - "data/modevars/"

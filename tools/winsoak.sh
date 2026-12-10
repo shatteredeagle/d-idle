@@ -54,7 +54,7 @@ GAMEFILES=(d2data.mpq d2exp.mpq d2char.mpq Patch_D2.mpq d2sfx.mpq D2.LNG)
 say() { echo "winsoak: $*"; }
 die() { say "$2" >&2; exit "$1"; }
 # winps CMD: run a PowerShell command on the PC (stdin is not used). The command text is built here from checked values only.
-winps() { local enc; enc=$(printf '%s' "$1" | iconv -f utf-8 -t utf-16le | base64 -w0); ssh "${SSHO[@]}" "$V" "powershell -NoProfile -NonInteractive -EncodedCommand $enc" 2>&1 | grep -v -E 'post-quantum|store now, decrypt|server may need|^$'; return "${PIPESTATUS[0]}"; }
+winps() { local enc; enc=$(printf '%s' "\$ProgressPreference='SilentlyContinue'; $1" | iconv -f utf-8 -t utf-16le | base64 -w0); ssh "${SSHO[@]}" "$V" "powershell -NoProfile -NonInteractive -EncodedCommand $enc" 2>&1 | tr -d '\r' | grep -v -E 'post-quantum|store now, decrypt|server may need|^#< CLIXML|^<Objs |^$'; return "${PIPESTATUS[0]}"; }
 up() { ssh "${SSHO[@]}" "$V" hostname >/dev/null 2>&1; }
 
 if [ "$dry" = 1 ]; then
@@ -135,11 +135,12 @@ winps "& '$bundle/didle.exe' --check --game '$drill/game' --name $name --class $
 
 # 4. run it as a scheduled task of the owner (hidden console)
 win_drill=$(printf '%s' "$drill" | tr '/' '\\'); win_bundle=$(printf '%s' "$bundle" | tr '/' '\\')
-winps "\$a = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headless powershell -NoProfile -ExecutionPolicy Bypass -File $win_drill\\winsoak-win.ps1 -Bundle $win_bundle -Game $win_drill\\game -Out $win_drill\\out -Name $name -Class $class -Samples $samples -Interval $interval'; Register-ScheduledTask -TaskName $task -Action \$a -User \$env:USERNAME -RunLevel Limited -Force | Out-Null; Start-ScheduledTask -TaskName $task; 'started'" | grep -qx started || die 5 "cannot register or start the scheduled task (is the owner logged on?)"
+winps "\$a = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headless powershell -NoProfile -ExecutionPolicy Bypass -File $win_drill\\winsoak-win.ps1 -Bundle $win_bundle -Game $win_drill\\game -Out $win_drill\\out -Name $name -Class $class -Samples $samples -Interval $interval'; Register-ScheduledTask -TaskName $task -Action \$a -Principal (New-ScheduledTaskPrincipal -UserId \$env:USERNAME -LogonType S4U -RunLevel Limited) -Force | Out-Null; Start-ScheduledTask -TaskName $task; 'started'" | grep -qx started || die 5 "cannot register or start the scheduled task (S4U task of the owner, no logon session needed)"
 note "started task $task: $samples samples every ${interval}s (mode $mode)"
 
 # 5. watch: fetch samples.log, judge with macsoak's tripwires
-fetch() { scp -q "${SSHO[@]}" "$V:$drill/out/samples.log" "$out/samples.log" 2>/dev/null; }
+# Windows writes CRLF; the verdict compares exact field values, so strip CR and any stray NUL
+fetch() { scp -q "${SSHO[@]}" "$V:$drill/out/samples.log" "$out/samples.log" 2>/dev/null && tr -d '\r\000' < "$out/samples.log" > "$out/samples.tmp" && mv "$out/samples.tmp" "$out/samples.log"; }
 stopped=""; deadline=$(( $(date +%s) + samples * interval + 900 )); next=0
 while [ "$(date +%s)" -lt "$deadline" ]; do
   sleep 30
@@ -147,6 +148,8 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
   [ "$(date +%s)" -ge "$next" ] || continue
   next=$(( $(date +%s) + 300 ))
   fetch || continue
+  # the first fetch can come before any sample exists; 'no sample' is a FAIL tripwire, so judge only from 3 samples on
+  [ "$(grep -c ' status level=' "$out/samples.log" 2>/dev/null)" -ge 3 ] || continue
   vline=$("$here/macsoak.sh" --verdict-only "$out" 2>/dev/null | tail -n 1)
   case $vline in *8-tripwires=FAIL*) note "TRIPWIRE: $vline"; winps "New-Item -ItemType File '$drill/out/stop.now' | Out-Null" >/dev/null; stopped=1 ;; esac
 done
@@ -154,9 +157,10 @@ done
 for _ in $(seq 1 12); do [ "$(winps "if (Test-Path '$drill/out/done') { 'done' } else { 'running' }" | tail -n 1 | tr -d '\r ')" = done ] && break; sleep 10; done
 fetch || die 5 "no samples.log on the PC"
 scp -q "${SSHO[@]}" "$V:$drill/out/d2bot.*" "$out/" 2>/dev/null; chmod 600 "$out"/* 2>/dev/null
-left=$(winps "(Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) }).Count" | tail -n 1 | tr -d '\r ')
-[ "$left" = 0 ] && note "no process of the drill folder left (V)" || note "WARNING: $left processes of the drill folder still run"
-if [ "$left" != 0 ]; then winps "Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" >/dev/null; fi
+left=$(winps "@(Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) -and \$_.CommandLine -notmatch ' tray run\s*\$' }).Count" | tail -n 1 | tr -d '\r ')
+[ "$left" = 0 ] && note "no process of the drill folder left except the by-design tray helper (V)" || note "WARNING: $left processes of the drill folder still run"
+# always sweep the folder (the tray helper stays by design and would block its deletion)
+if true; then winps "Get-CimInstance Win32_Process | Where-Object { \$_.ExecutablePath -and \$_.ExecutablePath.StartsWith('$win_drill', [StringComparison]::OrdinalIgnoreCase) } | ForEach-Object { Stop-Process -Id \$_.ProcessId -Force }" >/dev/null; fi
 
 # 6. verdict (+ smoke checks)
 v=$("$here/macsoak.sh" --verdict-only "$out" 2>&1 | tail -n 1); note "$v"; printf '%s\n' "$v" > "$out/verdict.txt"

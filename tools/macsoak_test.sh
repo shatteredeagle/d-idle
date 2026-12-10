@@ -18,7 +18,7 @@ rec() {
     if [ -n "$6" ]; then echo "2026-12-09 11:00:00 plan name=x source=$6 stat=0 skill=0 ts=$ts"; else echo "2026-12-09 11:00:00 plan unavailable ts=$ts"; fi
     echo "2026-12-09 11:00:00 trip ts=$ts autoalloc=$7 merc=$8 def=$9 br=${12:+$((1000 + ${12}))} measured=${10} flags=${11} torso=${13-1}"; } >> "$d/samples.log"
 }
-v() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 8-tripwires=\(.*\) (deaths.*/\1/p'; }
+v() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 8-tripwires=\(.*\) 9-config=.*/\1/p'; }
 want_pass() { r=$(v "$1"); [ "$r" = PASS ] || fail "$1: want PASS, got $r"; }
 want_fail() { r=$(v "$1"); case $r in "FAIL("*"$2"*) ;; *) fail "$1: want FAIL containing '$2', got $r" ;; esac; }
 want_na() { r=$(v "$1"); [ "$r" = NA ] || fail "$1: want NA, got $r"; }
@@ -68,7 +68,10 @@ mk torlow; rec torlow 650 3 2 80 default 3 none 6 0 $FL; rec torlow 3650 5 2 900
 # hour 4: clvl and the areas reached so far
 h4() { h2 "$1" rogue; rec "$1" 14450 "$2" "$3" 3000 default 40 rogue 30 0 $FL 8000; }
 h4 h4ok 11 4;    want_pass h4ok
-h4 h4lvl 9 4;    want_fail h4lvl "clvl 9 < 10"
+h4 h4lvl 9 4;    want_pass h4lvl   # record-only: clvl 9 at 4 h only adds a NOTE to the verdict line
+[ "$("$here/macsoak.sh" --verdict-only "$tmp/h4lvl" | grep -c 'NOTE record-only: h4: clvl 9 < 10')" = 1 ] || fail "h4lvl: no record-only note"
+mk h4lvl8; rec h4lvl8 650 3 2 80 default 3 none 6 0 $FL; rec h4lvl8 14450 9 4 3000 default 40 rogue 30 0 $FL 8000
+rec h4lvl8 28850 12 4 5000 default 70 rogue 30 0 $FL 8000; want_fail h4lvl8 "clvl 12 < 14"   # the final floor still fails
 mk h4never; rec h4never 650 3 2 80 default 3 none 6 0 $FL; rec h4never 3650 5 1 900 default 9 none 20 0 $FL
 rec h4never 7250 7 1 1500 default 20 rogue 30 0 $FL; rec h4never 14450 11 1 3000 default 40 rogue 30 0 $FL
 want_fail h4never "never left the Rogue Encampment"
@@ -85,6 +88,22 @@ sw h1gear PASS; sw h1nogear PASS; sw h6no PASS; sw h4lvl PASS; sw h4never PASS; 
 swf h1lvl "clvl 3 < 4"; swf m10noplan "plan source none"; swf m10kills "kills 5 < 30"; swf m10flag "engine flag"; swf m10noalloc "no point spent"
 # and without it the same folders still fail
 want_fail h1gear "no gear equipped"; want_fail h6no "Blood Raven not dead"; want_fail tor0 "no body armor"
+
+# shipped run parked by the cap (ADR 0036): criterion 2 and the h1+ checkpoints pass; the same samples unparked still fail
+pk() { echo "2026-12-09 11:00:00 playcap enabled=true remainingSec=0 parked=$2" >> "$tmp/$1/samples.log"; }
+v2() { TRIP_SHIPPED=$2 "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 2-no-stall=\([A-Z]*\) .*/\1/p'; }
+parkrun() {  # NAME PARKED(true|false): playing to 1 h, then the same kills and xp for 7 h at clvl 3
+  mk "$1"; rec "$1" 650 3 2 80 default 3 none 6 0 $FL; pk "$1" false
+  rec "$1" 3650 3 2 120 default 3 none 6 0 $FL; pk "$1" "$2"
+  for t in 4250 8000 14450 28850; do rec "$1" $t 3 2 120 default 3 none 6 0 $FL; pk "$1" "$2"; done
+}
+parkrun parked true;  parkrun notparked false
+[ "$(v2 parked 1)" = PASS ] || fail "parked shipped: want 2-no-stall PASS, got $(v2 parked 1)"
+r=$(TRIP_SHIPPED=1 v parked); [ "$r" = PASS ] || fail "parked shipped tripwires: want PASS, got $r"
+[ "$(v2 notparked 1)" = FAIL ] || fail "stalled not parked, shipped: want FAIL"
+swf notparked "clvl 3 < 4"
+[ "$(v2 parked 0)" = FAIL ] || fail "parked but stand-in run: want FAIL (unchanged)"
+r=$(v parked); case $r in FAIL*) ;; *) fail "parked stand-in tripwires: want FAIL, got $r" ;; esac
 
 # the verdict never prints UNKNOWN for a tripwire on an empty log, and a missing folder is an error
 mkdir "$tmp/empty"; : > "$tmp/empty/samples.log"
@@ -108,6 +127,58 @@ rc=0; TRIP_M10_S=1 "$here/macsoak.sh" --bundle "$tmp/fb" --game /g --name H --cl
 grep -q 'TRIPWIRE: m10' "$tmp/live/samples.log" || fail "no TRIPWIRE line"
 grep -q 'ABORTED by tripwire' "$tmp/live/verdict.txt" || fail "verdict has no ABORTED line"
 
+# binding (card soakbind): a fake effcfg prints a hash that depends on --state, so the effective and expected hashes differ
+# exactly when the state dir changes the config; the verdict's 9-config is judged from the `binding` lines.
+cat > "$tmp/effcfg" <<'F'
+#!/bin/sh
+h=aaaaaaaaaaaa; chk=0
+for a in "$@"; do case $a in --state) st=1 ;; --check) chk=1 ;; esac; done
+[ -z "${st:-}" ] || [ ! -f "$EFF_TUNED" ] || h=bbbbbbbbbbbb
+printf '{\n  "app": true,\n  "hash": "%s"\n}\n' "$h"
+exit "$EFF_CHK"
+F
+chmod +x "$tmp/effcfg"
+mkdir -p "$tmp/fb/data/instances/1/state"
+cat > "$tmp/fb/didle" <<'F'
+#!/bin/sh
+case $1 in
+  --version) echo "didle 0.1.6 (bot commit 1767faa24f671d28bb8d724fca3ad3db8e7fd1b8)" ;;
+  --background) echo started ;;
+  status) echo '{"level":"running","running":true,"dashboard":"http://127.0.0.1:1","log_dir":""}' ;;
+  stop) echo stopped ;;
+esac
+F
+git -C "$tmp" init -q repo; git -C "$tmp/repo" -c user.name=t -c user.email=t@t commit -q --allow-empty -m x
+bc=$(git -C "$tmp/repo" rev-parse HEAD)
+sed -i "s/1767faa24f671d28bb8d724fca3ad3db8e7fd1b8/$bc/" "$tmp/fb/didle"
+runb() { # NAME TUNED(0|1) CHK(0|1)
+  rm -f "$tmp/tuned"; [ "$2" = 0 ] || : > "$tmp/tuned"
+  EFF_TUNED="$tmp/tuned" EFF_CHK=$3 "$here/macsoak.sh" --bundle "$tmp/fb" --game /g --name H --class Sorceress --hours 1 --samples 1 --interval 1 --settle 0 \
+    --effcfg-bin "$tmp/effcfg" --effcfg-repo "$tmp/repo" --bundle-sha256 abc123 --out "$tmp/$1" >/dev/null 2>&1 || true
+}
+c9() { sed -n 's/.* 9-config=\(.*\) (deaths.*/\1/p' "$tmp/$1/verdict.txt" | head -n 1; }
+runb bindok 0 0;  [ "$(c9 bindok)" = PASS ] || fail "binding ok: got $(c9 bindok)"
+grep -q 'bundle_sha256=abc123' "$tmp/bindok/BINDING.md" || fail "BINDING.md lacks the bundle sha"
+grep -q 'planned 1 samples x 1s' "$tmp/bindok/BINDING.md" || fail "BINDING.md lacks the planned duration"
+grep -q 'ran 1 of 1 samples' "$tmp/bindok/verdict.txt" || fail "verdict lacks ran K of N"
+runb bindmis 1 0; case $(c9 bindmis) in "FAIL(cfg bbbbbbbbbbbb != expected aaaaaaaaaaaa"*) ;; *) fail "binding mismatch: got $(c9 bindmis)" ;; esac
+runb bindchk 0 1; case $(c9 bindchk) in "FAIL(features check fail"*) ;; *) fail "binding features: got $(c9 bindchk)" ;; esac
+mkdir "$tmp/bindnone"; printf 'x sample 1 of 1\n' > "$tmp/bindnone/samples.log"
+[ "$("$here/macsoak.sh" --verdict-only "$tmp/bindnone" | sed -n 's/.* 9-config=\([A-Z]*\).*/\1/p')" = UNKNOWN ] || fail "no binding line must be UNKNOWN"
+
 # the thresholds are one table at the top of the script
 grep -q 'TRIP_H1_CLVL=\${TRIP' "$here/macsoak.sh" || fail "threshold table missing"
 echo "macsoak_test: ok"
+
+# criterion 5 (card g2rejudge): the by-design tray helper after stop is ignored, a leftover d2d or bot is not
+v5() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 5-clean-stop=\([A-Z]*\) .*/\1/p'; }
+mk5() { mk "$1"; printf '2026-12-09 12:00:00 stopping\n%b2026-12-09 12:00:03 stop exit 0\n%s\n' "$2" "$3" >> "$tmp/$1/samples.log"; }
+mk5 c5old  'didle: stopped\n' '1151401 /b/bundle/didle-0.1.6/didle'
+[ "$(v5 c5old)" = PASS ] || fail "c5old: old-style tray-only leftover must PASS"
+mk5 c5tray 'didle: stopped\n' '1151401 /b/bundle/didle --data /d tray run'
+[ "$(v5 c5tray)" = PASS ] || fail "c5tray: tray run line must PASS"
+mk5 c5d2d  'didle: stopped\n' '1151402 /b/bundle/d2d'
+[ "$(v5 c5d2d)" = FAIL ] || fail "c5d2d: leftover d2d must FAIL"
+mk5 c5bot  '' '1151401 /b/bundle/didle-0.1.6/didle'
+[ "$(v5 c5bot)" = FAIL ] || fail "c5bot: leftover didle without 'didle: stopped' must FAIL"
+echo "macsoak criterion 5 tests ok"

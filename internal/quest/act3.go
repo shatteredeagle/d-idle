@@ -152,7 +152,7 @@ var Act3 = []Handler{
 		}},
 	{Quest: "act3_done", Name: "Red portal to the Fortress", Req: true, Tag: "U",
 		Steps: []Step{
-			{Kind: KUseObject, Obj: ObjRedPortalA3, Area: AreaDurance3, Tag: "S object 342, only in the game of the kill"},
+			{Kind: KUseObject, Obj: ObjRedPortalA3, Area: AreaDurance3, Tag: "S object 342, V decomp62: open from level creation in every game after the first kill (quest word bit 0)"},
 			{Kind: KWaitArea, Area: AreaFortress, Tag: "V area id"},
 		}},
 }

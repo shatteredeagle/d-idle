@@ -169,9 +169,11 @@ func andariel() *Script {
 		},
 		// the lair door: 16 Dark Ones stood at the portal landing in attempts 7 to 9 (V live); the crowd is cleared first, at 70 percent life or better
 		OuterClear: OuterClear{Radius: 30, Budget: 90 * time.Second, MinHostiles: 5, MinLifePct: 70},
-		Kite:       &Kite{Range: 10, Every: 1500 * time.Millisecond, Away: 12},
-		Hazards:    []Hazard{NoPotionLowLife(35), PoisonStatus(), PoisonCloud(6, 10), RaisedAdds(5, 12, 10*time.Second)},
-		MinLevel:   [3]int{env.DefaultAndarielMinLevel, 45, 65}, PreAntidoteBelow: 75,
+		// UNVERIFIED/WRONG BASIS: see decomp57 B4 (docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md): her think cadence is +31 ticks (1.24 s) after a bolt or melee, +33 after a spray; the kite Every below has no rule behind it. Unchanged until measured.
+		Kite: &Kite{Range: 10, Every: 1500 * time.Millisecond, Away: 12},
+		// UNVERIFIED/WRONG BASIS: see decomp57 B2/B3. RaisedAdds: Andariel has no minions and raises nothing, it can only fire on the Catacombs crowd at the lair door. PreAntidoteBelow 75: no number behind it, the bolt rate (3.1 to 6.3 life/s for 32 s) and the time at range set the potion need, not melee. Both unchanged until measured.
+		Hazards:  []Hazard{NoPotionLowLife(35), PoisonStatus(), PoisonCloud(6, 10), RaisedAdds(5, 12, 10*time.Second)},
+		MinLevel: [3]int{env.DefaultAndarielMinLevel, 45, 65}, PreAntidoteBelow: 75,
 		Timeout:      12 * time.Minute,
 		MercWatchOff: true, // the merc is not a gate for her: a dead merc does not end the fight (owner direction 2026-12-06, card mercchores)
 		PostKillWait: 2 * time.Second,
