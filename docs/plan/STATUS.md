@@ -204,6 +204,7 @@
 | decomp65 | in-progress | - | `docs/research/decomp65-act2-staff-chain-2026-12-10.md`<br>`tools/emu/d65_*`<br>`docs/research/data/decomp65-*` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
+| macE | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`docs/probes/macsoak-run-E-note-2026-12-10.md` | - |
 | decomp61e | in-progress | - | `docs/upstream/drafts/sandraider-fire-hit.md` | `fork-branch:didle/sandraider-firehit-pr` |
 | glossprop | in-progress | - | `docs/research/glossary-proposals-2026-12-10.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
@@ -289,6 +290,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5478030b4 12-10 14:23 `Merge agent/macE: Merge branch 'main' into macE` (macE)
+- 433ad9e39 12-10 14:20 `Merge branch 'main' into macE` (-)
 - c86e2ab9b 12-10 14:20 `Merge agent/audit-barb: Merge branch 'main' into barbaudit` (audit-barb)
 - 970a68769 12-10 14:18 `Merge branch 'main' into barbaudit` (-)
 - 2522737f1 12-10 14:17 `Merge agent/audit-assassin: Merge branch 'main' into classaudit-assassin` (audit-assassin)
@@ -297,6 +300,4 @@
 - 176c87147 12-10 14:14 `Merge branch 'main' into classaudit-assassin` (-)
 - fad83cbcd 12-10 14:14 `Merge branch 'main' into amazonaudit` (-)
 - 5ed4486bc 12-10 14:14 `Merge branch 'main' into decomp70` (-)
-- 4ff227367 12-10 14:03 `Merge agent/decomp61d: Merge branch 'main' into decomp61d` (decomp61d)
-- 5285e5bbc 12-10 14:03 `Merge agent/decomp65: Merge branch 'main' into decomp65` (decomp65)
 <!-- statusgen:end -->
