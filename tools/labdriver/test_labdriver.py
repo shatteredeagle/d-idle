@@ -325,5 +325,109 @@ class Compare(unittest.TestCase):
         self.assertEqual(out.count("[Paladin /"), 2)
 
 
+class Phase2bParity(unittest.TestCase):
+    """The behaviours of phase2b.sh and the wave scripts that the first labdriver lacked (docs/process/labdriver-migration.md)."""
+
+    def test_host_ttl_end_without_results_is_a_ttl_not_a_try(self):
+        o = Fake("worker")
+        d, c, log = make(Q, [o], cfg={"cap_s": {"worker": 1000, "m4": 1000}, "stall_s": 10**9})
+        d.tick()
+        c.t += 800; o.prog["worker1"] = Progress(12, 5, 300); d.tick()
+        c.t += 150; o.rc_["worker1"] = 143; d.tick()   # ended at 950 s, past cap - 300 s
+        j = d.job("level.a@1")
+        self.assertEqual((j["tries"], j["ttl_kills"]), (0, 1))
+        self.assertTrue(any(l.startswith("TTL") and "last clvl 12" in l for l in log))
+
+    def test_early_end_without_results_is_still_an_infra_try(self):
+        o = Fake("worker")
+        d, c, log = make(Q, [o], cfg={"cap_s": {"worker": 1000, "m4": 1000}, "stall_s": 10**9})
+        d.tick()
+        c.t += 100; o.rc_["worker1"] = 1; d.tick()
+        self.assertEqual((d.job("level.a@1")["tries"], d.job("level.a@1")["ttl_kills"]), (1, 0))
+
+    def test_third_host_ttl_gives_up(self):
+        o = Fake("worker")
+        d, c, log = make(Q, [o], cfg={"cap_s": {"worker": 1000, "m4": 1000}, "stall_s": 10**9})
+        for i in range(1, 4):
+            d.tick(); c.t += 1000; o.rc_[f"worker{i}"] = 143; d.tick()
+        self.assertEqual((d.job("level.a@1")["state"], d.job("level.a@1")["tries"]), ("giveup", 0))
+
+    def test_busy_m4_start_is_backed_off_and_never_a_try(self):
+        class Busy(Fake):
+            def start(self, row, cap_s):
+                raise RuntimeError("start refused (rc 75, a busy M4 exits 75): busy")
+        m = Busy("m4", trust_alive=False)
+        d, c, log = make("a Paladin 1\n", [m])
+        d.tick()
+        self.assertEqual((d.job("a@1")["state"], d.job("a@1")["tries"]), ("queued", 0))
+        ref = lambda: sum(1 for l in log if "refused" in l)
+        self.assertEqual(ref(), 1)
+        c.t += 599; d.tick()
+        self.assertEqual(ref(), 1)   # inside the 10 min backoff: not asked again
+        c.t += 2; d.tick()
+        self.assertEqual(ref(), 2)
+
+    def test_other_start_failure_backs_off_300s(self):
+        class Bad(Fake):
+            def start(self, row, cap_s):
+                raise RuntimeError("no job id")
+        d, c, log = make("a Paladin 1\n", [Bad("worker")])
+        ref = lambda: sum(1 for l in log if "refused" in l)
+        d.tick()
+        c.t += 299; d.tick()
+        self.assertEqual(ref(), 1)
+        c.t += 2; d.tick()
+        self.assertEqual(ref(), 2)
+
+    def test_queue_reload_adds_and_trims_rows_and_keeps_state(self):
+        o = Fake("worker")
+        d, c, log = make("a Paladin 1\n", [o], cfg={"slots": {"worker": 1, "m4": 1}})
+        d.tick()
+        d.set_rows(core.parse_queue("a Paladin 1\nb Paladin 2\n"))
+        self.assertEqual(d.order, ["a@1", "b@2"])
+        self.assertEqual(d.job("a@1")["state"], "running")
+        d.set_rows(core.parse_queue("b Paladin 2\n"))   # a vanished while running: kept until it ends
+        o.rc_["worker1"] = 0; o.res["worker1"] = results_json("a", seed=1); d.tick()
+        self.assertEqual(d.job("a@1")["state"], "done")
+        self.assertEqual(d.order, ["b@2"])
+
+    def test_ledger_line_per_event(self):
+        import os, tempfile
+        p = os.path.join(tempfile.mkdtemp(), "jobs.txt")
+        o = Fake("worker")
+        d, c, log = make(Q, [o], cfg={"ledger": p})
+        d.tick(); o.rc_["worker1"] = 0; o.res["worker1"] = results_json("level.a"); d.tick()
+        lines = open(p).read().splitlines()
+        self.assertTrue(lines[0].endswith("handle=worker1 cap=86400s") and "start level.a@1" in lines[0])
+        self.assertIn("done level.a@1", lines[1])
+
+    def test_adapters_run_in_cwd_with_env_and_m4_pre(self):
+        calls = []
+        def run(cmd, timeout=60):
+            calls.append(cmd)
+            return 0, "20261210-120000-abc-def started\n"
+        m = hosts.M4Host({"m4_pre": "tools/mirrorfacts.sh", "labmac": "tools/labmac.sh"}, run)
+        m.start(Row("a", "Paladin", 1), 28800)
+        self.assertEqual(calls[0], ["tools/mirrorfacts.sh"])
+        self.assertEqual(calls[1][:6], ["tools/labmac.sh", "run", "--host", "m4", "--ttl", "28800"])
+        rc, out = hosts._runner({"cwd": "/", "env": {"LABMAC_STATE": "x"}}, None)(["sh", "-c", "pwd; echo $LABMAC_STATE"], 10)
+        self.assertEqual(out.split(), ["/", "x"])
+
+    def test_migrate_keeps_ttl_kills_and_giveups(self):
+        import argparse, os, tempfile, migrate
+        t = tempfile.mkdtemp()
+        old, sumd, new = (os.path.join(t, n) for n in ("old", "sum", "new"))
+        os.makedirs(os.path.join(old, "state")); os.makedirs(sumd)
+        open(os.path.join(old, "queue.txt"), "w").write("a Paladin 1\nb Paladin 2\nc Paladin 3\n")
+        st = os.path.join(old, "state")
+        open(os.path.join(st, "a" + "@1.ttlkills"), "w").write("2")
+        open(os.path.join(st, "b" + "@2.state"), "w").write("ttlgiveup")
+        open(os.path.join(st, "c" + "@3.tries"), "w").write("3")
+        migrate.main(argparse.Namespace(old_state=old, old_sum=sumd, state=new, arms=None))
+        j = json.load(open(os.path.join(new, "state.json")))["jobs"]
+        self.assertEqual((j["a@1"]["ttl_kills"], j["a@1"]["state"]), (2, "queued"))
+        self.assertEqual((j["b@2"]["state"], j["c@3"]["state"]), ("giveup", "giveup"))
+
+
 if __name__ == "__main__":
     unittest.main()

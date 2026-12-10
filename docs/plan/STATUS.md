@@ -81,7 +81,6 @@
 | paldiffs | queued | - | `internal/plandata/`<br>`internal/combat/classdata/`<br>`internal/resource/`<br>`internal/leveler/`<br>`internal/power/`<br>`internal/agency/`<br>`cmd/d2bot/`<br>`docs/plan/data/`<br>`tools/provingground/golden/` | - |
 | sensesvideo | deferred | - | `docs/research/senses-video.md` | - |
 | didlestatus | proposed | - | `cmd/didlebundle/`<br>`docs/standalone-bundle.md` | - |
-| pr921 | queued | - | `docs/upstream/` | - |
 | earnedandy | proposed | - | `docs/probes/earned-paladin-andariel-accel-2026-12-03.md`<br>`docs/probes/test-characters.md` | `d2d-lab-binary` |
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | navsweep | proposed | - | `internal/nav/gatedoor.go`<br>`internal/nav/navdump.go`<br>`internal/nav/exit.go`<br>`internal/nav/seed104_test.go`<br>`internal/nav/seed208_test.go`<br>`internal/d2dworld/border.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/placelinked_test.go`<br>`internal/d2dworld/testdata/seed207/`<br>`internal/d2dworld/testdata/seed208/`<br>`internal/d2dworld/testdata/seed219/`<br>`internal/d2dworld/testdata/seed224/`<br>`internal/d2dworld/testdata/seed104/`<br>`internal/questboard/resume.go`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_ready_test.go`<br>`data/questboard/resume.json`<br>`docs/probes/nav-sweep-2026-12-03.md` | - |
@@ -155,10 +154,20 @@
 | nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
 | soakh4 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/probes/standin-soak-tonight-2026-12-10.md` | - |
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
+| andyrecert | in-progress | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert.py`<br>`tools/provingground/andyrecert_test.py`<br>`data/seeds/heldout.d/andyrecert.json`<br>`docs/probes/andyrecert-runbook.md` | - |
+| decomp57 | in-progress | - | `docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md`<br>`tools/emu/d57_*`<br>`docs/research/data/decomp57-*`<br>`docs/research/boss-fidelity-static-2026-12-04.md`<br>`docs/research/boss-fidelity-2026-12-04.md`<br>`docs/research/boss1-trace.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md`<br>`docs/research/priorart/engine-knowledge-2026-12-05.md` | - |
+| labdriver2 | proposed | - | `tools/labdriver`<br>`docs/process/labdriver-migration.md` | - |
+| parkhint | in-progress | - | `internal/questboard/parkhint.go`<br>`internal/questboard/parkhint_test.go`<br>`cmd/d2bot/playcapwire.go`<br>`cmd/d2bot/playcapwire_test.go`<br>`backlog/tasks/task-27540*` | - |
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
+| decisions1210 | in-progress | - | `docs/decisions.md`<br>`docs/adr/0037-release-gates-and-night-window.md` | - |
+| cut017 | in-progress | - | `docs/process/didle-cut-0.1.7-from-rc.md`<br>`backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md` | - |
+| gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
+| storagesurvey | in-progress | - | `docs/research/lab-storage-survey-2026-12-10.md`<br>`docs/research/lab-storage-cleanup-log-2026-12-10.md` | - |
+| gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
+| notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
@@ -241,14 +250,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 59ebc64e1 12-10 09:57 `Merge agent/pr921: Merge branch 'main' into TASK-1519` (pr921)
-- 511922160 12-10 09:55 `Merge branch 'main' into TASK-1519` (-)
-- 24baf0ae2 12-10 09:51 `Merge agent/hcscope: hcscope: hardcore variables scope doc` (hcscope)
-- 6335aa094 12-10 09:51 `Merge agent/sandboxroll: Merge branch 'main' into sandboxroll` (sandboxroll)
-- 0390a871b 12-10 09:51 `Merge agent/cloudrecheck: Merge branch 'main' into cloudrecheck` (cloudrecheck)
-- a1662ca5b 12-10 09:47 `Merge branch 'main' into sandboxroll` (-)
-- 859d874b0 12-10 09:47 `Merge branch 'main' into cloudrecheck` (-)
-- 8d89afa81 12-10 09:37 `Merge agent/neocheck: Merge branch 'main' into neocheck` (neocheck)
-- b507af02a 12-10 09:35 `Merge branch 'main' into neocheck` (-)
-- c2a03d725 12-10 09:35 `Merge branch 'main' into TASK-1519` (-)
+- fde9398e3 12-10 10:28 `Merge agent/labdriver2: Merge branch 'main' into labdriver2` (labdriver2)
+- ae4afade5 12-10 10:28 `Merge agent/decomp57: Merge branch 'main' into decomp57` (decomp57)
+- d966d4d51 12-10 10:28 `Merge agent/parkhint: Merge branch 'main' into parkhint` (parkhint)
+- 3aa84dde4 12-10 10:28 `Merge agent/andyrecert: Merge branch 'main' into andyrecert` (andyrecert)
+- dcb64a318 12-10 10:22 `Merge branch 'main' into labdriver2` (-)
+- 8b9f229b8 12-10 10:22 `Merge branch 'main' into decomp57` (-)
+- 0087ad514 12-10 10:22 `Merge branch 'main' into parkhint` (-)
+- 48c2f65dc 12-10 10:22 `Merge branch 'main' into andyrecert` (-)
+- cec080391 12-10 10:22 `Merge agent/storagesurvey: Merge branch 'main' into storagesurvey` (storagesurvey)
+- 0af1d5e68 12-10 10:20 `Merge branch 'main' into storagesurvey` (-)
 <!-- statusgen:end -->
