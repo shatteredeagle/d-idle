@@ -625,3 +625,40 @@ export function reorder(ids, from, before) {
   out.splice(i < 0 ? out.length : i, 0, from);
   return out;
 }
+
+// ---- the Your orders strip (card vaultorders) ----
+// Every order kind in one list. The server sends codes (act.orders: kind, state, wait, whyCode); the words are T.orders (vault.json).
+const TOWN_KINDS = ['keep', 'reveal', 'sell', 'equip']; // the orders that run in town, by the keeper, at a safe moment
+export function ordersAgo(sec, T) {
+  const s = Math.max(0, sec | 0);
+  if (s < 60) return T.ago.now;
+  if (s < 3600) return f2(T.ago.min, { n: Math.floor(s / 60) });
+  return f2(T.ago.hour, { n: Math.floor(s / 3600) });
+}
+function orderWhy(o, T) {
+  const key = o.kind + '.' + o.whyCode, e = T.fail[key] || T.fail[o.whyCode] || T.fail.other;
+  const cause = e.cause || o.why || '';
+  return (cause + ' ' + (e.fix || '')).trim();
+}
+// ordersModel: rows (every kind but the gold order, which its step chip draws), the parked/away banner and whether the clock
+// sentence shows. cap is GET /api/playcap (null: the cap is off or unreadable).
+export function ordersModel(act, cap, T) {
+  const O = T.orders, list = (act && act.orders) || [], hero = (act && act.hero) || '';
+  const parked = !!(cap && cap.enabled && cap.parked);
+  const waiting = list.filter((o) => o.state === 'queued' && TOWN_KINDS.includes(o.kind)).length;
+  const rows = list.map((o) => {
+    let wait = o.wait || '';
+    if (o.state === 'queued' && parked && TOWN_KINDS.includes(o.kind) && (wait === 'safe' || wait === 'town')) wait = 'parked';
+    const ended = o.state === 'done' || o.state === 'failed' || o.state === 'cancelled';
+    const ago = ordersAgo(o.ageSec, O);
+    return { id: o.id, key: o.id + ':' + o.state, kind: o.kind, state: o.state, ended, cancel: !!o.cancel && !ended, ids: o.ids || [],
+      title: f2(O.kind[o.kind] || o.kind, { n: o.items }),
+      stateText: O.state[o.state] || o.state,
+      reason: o.state === 'queued' ? (O.wait[wait] || O.wait.gate) : o.state === 'failed' ? orderWhy(o, O) : '',
+      age: f2(ended ? O.agoEnded : O.agoGiven, { ago }), wait };
+  });
+  let banner = null;
+  if (parked) banner = { id: 'parked', text: O.parked, then: waiting ? f2(waiting === 1 ? O.parkedOne : O.parkedMany, { n: waiting }) : O.parkedNone };
+  else if (hero) banner = { id: 'away', text: O.away[hero] || O.away.gate, then: waiting ? f2(waiting === 1 ? O.awayOne : O.awayMany, { n: waiting }) : O.awayNone };
+  return { rows, banner, clock: !!(cap && cap.enabled) && (rows.length > 0 || !!banner), count: list.length };
+}

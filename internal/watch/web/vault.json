@@ -793,5 +793,88 @@
     "dragging": "dragging",
     "size": "{w} by {h} cells",
     "ilvl": "item level {n}"
+  },
+  "orders": {
+    "title": "Your orders",
+    "kind": {
+      "revealgold": "Identify for gold ({n})",
+      "reveal": "Identify with scrolls ({n})",
+      "sale": "Sell ({n})",
+      "sell": "Sell at the next town visit ({n})",
+      "keep": "Take out of the vault ({n})",
+      "equip": "Wear ({n})"
+    },
+    "state": {
+      "queued": "Queued",
+      "running": "Running",
+      "done": "Done",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "wait": {
+      "safe": "Waiting for the next safe moment in town.",
+      "town": "Waiting for the hero to reach town.",
+      "parked": "Waiting: the hero is parked. Tap anything to let it carry on.",
+      "dead": "Waiting: the hero is dead. It runs once the hero is alive and in town.",
+      "panel": "Waiting for a panel in the game to close.",
+      "cursor": "Waiting for the hero to put down the item it is holding.",
+      "nogame": "Waiting for the game to start.",
+      "payment": "Waiting for the stash to confirm the gold.",
+      "full": "Waiting: the stash is full. Free some space or buy more.",
+      "verbs": "Waiting: this game build cannot do it. Restart the game with the latest launcher.",
+      "off": "Waiting: this is switched off in the settings.",
+      "gate": "Waiting: the game is not ready for it yet."
+    },
+    "fail": {
+      "measured": {
+        "cause": "This is not done in a measured run.",
+        "fix": "Use a normal run."
+      },
+      "payoff": {
+        "cause": "This game build cannot add or take gold in the stash.",
+        "fix": "Restart the game with the latest launcher."
+      },
+      "short": {
+        "cause": "The stash did not hold enough gold.",
+        "fix": "Earn more gold or pick fewer items. Nothing was paid."
+      },
+      "room": {
+        "cause": "The stash has no room for that much gold.",
+        "fix": "Spend some stash gold first, or sell fewer items. Nothing was sold."
+      },
+      "pay": {
+        "cause": "The stash did not confirm the gold.",
+        "fix": "Press it again. Nothing was sold and nothing was lost."
+      },
+      "other": {
+        "cause": "",
+        "fix": "Nothing was lost: press it again, or open the item to see what is wrong."
+      }
+    },
+    "ago": {
+      "now": "just now",
+      "min": "{n} min ago",
+      "hour": "{n} h ago"
+    },
+    "agoGiven": "given {ago}",
+    "agoEnded": "ended {ago}",
+    "parked": "The hero is parked: the play-time cap was reached, so it idles in town.",
+    "parkedOne": "{n} order waits while the hero is parked. It runs when the hero is home; tap anything to unpark.",
+    "parkedMany": "{n} orders wait while the hero is parked. They run when the hero is home; tap anything to unpark.",
+    "parkedNone": "Nothing is waiting. Tap anything to unpark the hero.",
+    "away": {
+      "town": "The hero is away from town.",
+      "dead": "The hero is dead.",
+      "panel": "A panel is open in the game.",
+      "cursor": "The hero is holding an item.",
+      "nogame": "No game is running.",
+      "gate": "The game is not ready for vault orders."
+    },
+    "awayOne": "{n} queued order waits for the hero to be home; it runs then.",
+    "awayMany": "{n} queued orders wait for the hero to be home; they run then.",
+    "awayNone": "Identify for gold, Sell and Wear still run when you press them; taking items out and scroll identify wait for the hero to be home.",
+    "clock": "Any tap here, even a Sell quote, resets the play-time clock.",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss"
   }
 }

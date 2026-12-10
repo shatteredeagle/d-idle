@@ -244,7 +244,7 @@ func (k *Keeper) SellAll(ctx context.Context, clientID string) SellAllOutcome {
 	if !held {
 		return SellAllOutcome{Code: "busy", Why: "the vault could not reserve the items: nothing was sold", Plan: p}
 	}
-	o := SaleOrder{ID: oid, Lines: p.Quote.Lines, Total: p.Quote.Total, State: SaleQueued, All: true, Skipped: p.Quote.Reasons}
+	o := SaleOrder{ID: oid, Lines: p.Quote.Lines, Total: p.Quote.Total, State: SaleQueued, Started: k.now().Unix(), All: true, Skipped: p.Quote.Reasons}
 	if err := k.startSale(o); err != nil {
 		return SellAllOutcome{Code: "journal", Why: err.Error(), Plan: p}
 	}
