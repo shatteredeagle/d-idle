@@ -32,6 +32,7 @@ owns:
   - "internal/watch/testdata"
   - "cmd/d2bot/vaultkeep.go"
   - "docs/vault.md"
+  - "internal/watch/assetbudget_test.go"
 exclusive: []
 contracts: []
 ---
