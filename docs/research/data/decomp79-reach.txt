@@ -1,0 +1,368 @@
+seed 1 level 47 tiles [(22, 20, 8), (23, 325, 135), (21, 345, 278)] objs []
+  from 5:22@20,8 tile23=485 tile21=489
+  from 5:23@325,135 tile22=485 tile21=160
+  from 5:21@345,278 tile22=489 tile23=160
+seed 1 level 48 tiles [(23, 145, 75), (22, 150, 338)] objs []
+  from 5:23@145,75 tile22=277
+  from 5:22@150,338 tile23=277
+seed 1 level 49 tiles [(22, 20, 18)] objs [('scroll_chest', 272, 147)]
+  from 5:22@20,18 scroll_chest=311
+seed 1 level 56 tiles [(46, 20, 27), (45, 22, 110)] objs []
+  from 5:46@20,27 tile45=104
+  from 5:45@22,110 tile46=104
+seed 1 level 57 tiles [(46, 130, 67), (45, 107, 85)] objs [('wp', 199, 299)]
+  from 5:46@130,67 wp=444 tile45=276
+  from 5:45@107,85 wp=245 tile46=276
+  from 2:156@199,299 tile46=444 tile45=245
+seed 1 level 58 tiles [(46, 5, 137), (45, 277, 130)] objs []
+  from 5:46@5,137 tile45=314
+  from 5:45@277,130 tile46=314
+seed 1 level 60 tiles [(45, 222, 95)] objs [('cube_chest', 203, 198)]
+  from 5:45@222,95 cube_chest=104
+seed 1 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 1 level 62 tiles [(48, 21, 155), (49, 72, 275)] objs []
+  from 5:48@21,155 tile49=161
+  from 5:49@72,275 tile48=161
+seed 1 level 63 tiles [(49, 167, 20), (48, 226, 55)] objs []
+  from 5:49@167,20 tile48=149
+  from 5:48@226,55 tile49=149
+seed 1 level 64 tiles [(48, 16, 225)] objs [('shaft_chest', 60, 80)]
+  from 5:48@16,225 shaft_chest=217
+seed 1 level 66 tiles [(45, 142, 110)] objs []
+  from 5:45@142,110 
+seed 1 level 67 tiles [(45, 202, 290)] objs [('orifice', 278, 43)]
+  from 5:45@202,290 orifice=299
+seed 1 level 68 tiles [(45, 197, 85)] objs []
+  from 5:45@197,85 
+seed 1 level 69 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 1 level 70 tiles [(45, 282, 210)] objs []
+  from 5:45@282,210 
+seed 1 level 71 tiles [(45, 117, 85)] objs []
+  from 5:45@117,85 
+seed 1 level 72 tiles [(45, 282, 140)] objs []
+  from 5:45@282,140 
+seed 1 level 73 tiles [] objs [('tyrael', 78, 88)]
+seed 2 level 47 tiles [(22, 20, 8), (21, 285, 98), (23, 255, 210)] objs []
+  from 5:22@20,8 tile21=449 tile23=447
+  from 5:21@285,98 tile22=449 tile23=116
+  from 5:23@255,210 tile22=447 tile21=116
+seed 2 level 48 tiles [(23, 85, 15), (22, 150, 338)] objs []
+  from 5:23@85,15 tile22=387
+  from 5:22@150,338 tile23=387
+seed 2 level 49 tiles [(22, 260, 8)] objs [('scroll_chest', 207, 272)]
+  from 5:22@260,8 scroll_chest=286
+seed 2 level 56 tiles [(46, 20, 27), (45, 42, 130)] objs []
+  from 5:46@20,27 tile45=119
+  from 5:45@42,130 tile46=119
+seed 2 level 57 tiles [(45, 222, 95), (46, 190, 227)] objs [('wp', 34, 39)]
+  from 5:45@222,95 wp=264 tile46=136
+  from 5:46@190,227 wp=295 tile45=136
+  from 2:156@34,39 tile45=264 tile46=295
+seed 2 level 58 tiles [(46, 20, 197), (45, 197, 210)] objs []
+  from 5:46@20,197 tile45=219
+  from 5:45@197,210 tile46=219
+seed 2 level 60 tiles [(45, 142, 110)] objs [('cube_chest', 43, 278)]
+  from 5:45@142,110 cube_chest=200
+seed 2 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 2 level 62 tiles [(48, 116, 70), (49, 27, 175)] objs []
+  from 5:48@116,70 tile49=217
+  from 5:49@27,175 tile48=217
+seed 2 level 63 tiles [(48, 126, 5), (49, 217, 70)] objs []
+  from 5:48@126,5 tile49=351
+  from 5:49@217,70 tile48=351
+seed 2 level 64 tiles [(48, 66, 175)] objs [('shaft_chest', 60, 30)]
+  from 5:48@66,175 shaft_chest=176
+seed 2 level 66 tiles [(45, 362, 220)] objs [('orifice', 43, 203)]
+  from 5:45@362,220 orifice=321
+seed 2 level 67 tiles [(45, 122, 210)] objs []
+  from 5:45@122,210 
+seed 2 level 68 tiles [(45, 117, 85)] objs []
+  from 5:45@117,85 
+seed 2 level 69 tiles [(45, 117, 130)] objs []
+  from 5:45@117,130 
+seed 2 level 70 tiles [(45, 42, 210)] objs []
+  from 5:45@42,210 
+seed 2 level 71 tiles [(45, 142, 110)] objs []
+  from 5:45@142,110 
+seed 2 level 72 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 2 level 73 tiles [] objs [('tyrael', 78, 88)]
+seed 3 level 47 tiles [(22, 20, 8), (21, 345, 278), (23, 315, 330)] objs []
+  from 5:22@20,8 tile21=529 tile23=569
+  from 5:21@345,278 tile22=529 tile23=56
+  from 5:23@315,330 tile22=569 tile21=56
+seed 3 level 48 tiles [(23, 205, 195), (22, 20, 248)] objs []
+  from 5:23@205,195 tile22=206
+  from 5:22@20,248 tile23=206
+seed 3 level 49 tiles [(22, 330, 218)] objs [('scroll_chest', 10, 32)]
+  from 5:22@330,218 scroll_chest=400
+seed 3 level 56 tiles [(46, 100, 27), (45, 42, 210)] objs []
+  from 5:46@100,27 tile45=236
+  from 5:45@42,210 tile46=236
+seed 3 level 57 tiles [(45, 197, 5), (46, 290, 67)] objs [('wp', 39, 219)]
+  from 5:45@197,5 wp=345 tile46=109
+  from 5:46@290,67 wp=385 tile45=109
+  from 2:156@39,219 tile45=345 tile46=385
+seed 3 level 58 tiles [(46, 5, 137), (45, 122, 300)] objs []
+  from 5:46@5,137 tile45=284
+  from 5:45@122,300 tile46=284
+seed 3 level 60 tiles [(45, 142, 110)] objs [('cube_chest', 203, 278)]
+  from 5:45@142,110 cube_chest=201
+seed 3 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 3 level 62 tiles [(48, 21, 105), (49, 72, 175)] objs []
+  from 5:48@21,105 tile49=99
+  from 5:49@72,175 tile48=99
+seed 3 level 63 tiles [(48, 21, 155), (49, 172, 275)] objs []
+  from 5:48@21,155 tile49=249
+  from 5:49@172,275 tile48=249
+seed 3 level 64 tiles [(48, 266, 175)] objs [('shaft_chest', 260, 80)]
+  from 5:48@266,175 shaft_chest=113
+seed 3 level 66 tiles [(45, 302, 415)] objs [('orifice', 338, 458)]
+  from 5:45@302,415 orifice=311
+seed 3 level 67 tiles [(45, 197, 130)] objs []
+  from 5:45@197,130 
+seed 3 level 68 tiles [(45, 107, 85)] objs []
+  from 5:45@107,85 
+seed 3 level 69 tiles [(45, 142, 110)] objs []
+  from 5:45@142,110 
+seed 3 level 70 tiles [(45, 202, 210)] objs []
+  from 5:45@202,210 
+seed 3 level 71 tiles [(45, 347, 165)] objs []
+  from 5:45@347,165 
+seed 3 level 72 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 3 level 73 tiles [] objs [('tyrael', 78, 88)]
+seed 4 level 47 tiles [(22, 20, 8), (23, 15, 265), (21, 285, 278)] objs []
+  from 5:22@20,8 tile23=351 tile21=469
+  from 5:23@15,265 tile22=351 tile21=376
+  from 5:21@285,278 tile22=469 tile23=376
+seed 4 level 48 tiles [(22, 20, 128), (23, 265, 135)] objs []
+  from 5:22@20,128 tile23=254
+  from 5:23@265,135 tile22=254
+seed 4 level 49 tiles [(22, 210, 278)] objs [('scroll_chest', 10, 152)]
+  from 5:22@210,278 scroll_chest=302
+seed 4 level 56 tiles [(46, 105, 22), (45, 122, 130)] objs []
+  from 5:46@105,22 tile45=117
+  from 5:45@122,130 tile46=117
+seed 4 level 57 tiles [(45, 222, 95), (46, 270, 307)] objs [('wp', 34, 39)]
+  from 5:45@222,95 wp=254 tile46=258
+  from 5:46@270,307 wp=407 tile45=258
+  from 2:156@34,39 tile45=254 tile46=407
+seed 4 level 58 tiles [(45, 277, 290), (46, 20, 357)] objs []
+  from 5:45@277,290 tile46=351
+  from 5:46@20,357 tile45=351
+seed 4 level 60 tiles [(45, 142, 95)] objs [('cube_chest', 43, 278)]
+  from 5:45@142,95 cube_chest=217
+seed 4 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 4 level 62 tiles [(48, 21, 105), (49, 122, 275)] objs []
+  from 5:48@21,105 tile49=295
+  from 5:49@122,275 tile48=295
+seed 4 level 63 tiles [(49, 27, 25), (48, 16, 120)] objs []
+  from 5:49@27,25 tile48=284
+  from 5:48@16,120 tile49=284
+seed 4 level 64 tiles [(48, 16, 175)] objs [('shaft_chest', 160, 30)]
+  from 5:48@16,175 shaft_chest=286
+seed 4 level 66 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 4 level 67 tiles [(45, 42, 210)] objs []
+  from 5:45@42,210 
+seed 4 level 68 tiles [(45, 267, 165)] objs [('orifice', 613, 258)]
+  from 5:45@267,165 orifice=417
+seed 4 level 69 tiles [(45, 202, 300)] objs []
+  from 5:45@202,300 
+seed 4 level 70 tiles [(45, 22, 270)] objs []
+  from 5:45@22,270 
+seed 4 level 71 tiles [(45, 142, 95)] objs []
+  from 5:45@142,95 
+seed 4 level 72 tiles [(45, 117, 130)] objs []
+  from 5:45@117,130 
+seed 4 level 73 tiles [] objs [('tyrael', 78, 88)]
+seed 5 level 47 tiles [(23, 325, 15), (21, 285, 98), (22, 80, 128)] objs []
+  from 5:23@325,15 tile21=155 tile22=386
+  from 5:21@285,98 tile23=155 tile22=247
+  from 5:22@80,128 tile23=386 tile21=247
+seed 5 level 48 tiles [(23, 25, 135), (22, 210, 218)] objs []
+  from 5:23@25,135 tile22=349
+  from 5:22@210,218 tile23=349
+seed 5 level 49 tiles [(22, 200, 68)] objs [('scroll_chest', 147, 332)]
+  from 5:22@200,68 scroll_chest=370
+seed 5 level 56 tiles [(46, 25, 22), (45, 42, 130)] objs []
+  from 5:46@25,22 tile45=117
+  from 5:45@42,130 tile46=117
+seed 5 level 57 tiles [(45, 117, 5), (46, 290, 147)] objs [('wp', 39, 139)]
+  from 5:45@117,5 wp=201 tile46=212
+  from 5:46@290,147 wp=396 tile45=212
+  from 2:156@39,139 tile45=201 tile46=396
+seed 5 level 58 tiles [(45, 302, 190), (46, 35, 202)] objs []
+  from 5:45@302,190 tile46=364
+  from 5:46@35,202 tile45=364
+seed 5 level 60 tiles [(45, 117, 85)] objs [('cube_chest', 283, 43)]
+  from 5:45@117,85 cube_chest=197
+seed 5 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 5 level 62 tiles [(48, 21, 55), (49, 22, 225)] objs []
+  from 5:48@21,55 tile49=241
+  from 5:49@22,225 tile48=241
+seed 5 level 63 tiles [(48, 266, 70), (49, 27, 175)] objs []
+  from 5:48@266,70 tile49=452
+  from 5:49@27,175 tile48=452
+seed 5 level 64 tiles [(48, 16, 175)] objs [('shaft_chest', 10, 30)]
+  from 5:48@16,175 shaft_chest=187
+seed 5 level 66 tiles [(45, 142, 95)] objs []
+  from 5:45@142,95 
+seed 5 level 67 tiles [(45, 197, 130)] objs []
+  from 5:45@197,130 
+seed 5 level 68 tiles [(45, 277, 85)] objs [('orifice', 453, 18)]
+  from 5:45@277,85 orifice=252
+seed 5 level 69 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 5 level 70 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 5 level 71 tiles [(45, 197, 5)] objs []
+  from 5:45@197,5 
+seed 5 level 72 tiles [(45, 222, 95)] objs []
+  from 5:45@222,95 
+seed 5 level 73 tiles [] objs [('tyrael', 78, 88)]
+seed 6 level 47 tiles [(22, 20, 8), (23, 325, 135), (21, 345, 218)] objs []
+  from 5:22@20,8 tile23=605 tile21=521
+  from 5:23@325,135 tile22=605 tile21=100
+  from 5:21@345,218 tile22=521 tile23=100
+seed 6 level 48 tiles [(23, 15, 85), (22, 260, 128)] objs []
+  from 5:23@15,85 tile22=258
+  from 5:22@260,128 tile23=258
+seed 6 level 49 tiles [(22, 260, 188)] objs [('scroll_chest', 207, 272)]
+  from 5:22@260,188 scroll_chest=106
+seed 6 level 56 tiles [(46, 25, 22), (45, 22, 110)] objs []
+  from 5:46@25,22 tile45=102
+  from 5:45@22,110 tile46=102
+seed 6 level 57 tiles [(45, 197, 5), (46, 365, 47)] objs [('wp', 199, 139)]
+  from 5:45@197,5 wp=133 tile46=180
+  from 5:46@365,47 wp=244 tile45=180
+  from 2:156@199,139 tile45=133 tile46=244
+seed 6 level 58 tiles [(46, 5, 137), (45, 202, 220)] objs []
+  from 5:46@5,137 tile45=269
+  from 5:45@202,220 tile46=269
+seed 6 level 60 tiles [(45, 142, 190)] objs [('cube_chest', 43, 358)]
+  from 5:45@142,190 cube_chest=209
+seed 6 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 6 level 62 tiles [(49, 177, 20), (48, 166, 175)] objs []
+  from 5:49@177,20 tile48=278
+  from 5:48@166,175 tile49=278
+seed 6 level 63 tiles [(49, 177, 20), (48, 66, 175)] objs []
+  from 5:49@177,20 tile48=245
+  from 5:48@66,175 tile49=245
+seed 6 level 64 tiles [(48, 16, 225)] objs [('shaft_chest', 60, 30)]
+  from 5:48@16,225 shaft_chest=323
+seed 6 level 66 tiles [(45, 142, 95)] objs []
+  from 5:45@142,95 
+seed 6 level 67 tiles [(45, 202, 290)] objs []
+  from 5:45@202,290 
+seed 6 level 68 tiles [(45, 187, 5)] objs []
+  from 5:45@187,5 
+seed 6 level 69 tiles [(45, 142, 175)] objs []
+  from 5:45@142,175 
+seed 6 level 70 tiles [(45, 282, 210)] objs [('orifice', 438, 123)]
+  from 5:45@282,210 orifice=226
+seed 6 level 71 tiles [(45, 117, 85)] objs []
+  from 5:45@117,85 
+seed 6 level 72 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 6 level 73 tiles [] objs [('tyrael', 78, 88)]
+seed 7 level 47 tiles [(22, 20, 8), (23, 325, 15), (21, 285, 98)] objs []
+  from 5:22@20,8 tile23=488 tile21=379
+  from 5:23@325,15 tile22=488 tile21=125
+  from 5:21@285,98 tile22=379 tile23=125
+seed 7 level 48 tiles [(23, 85, 135), (22, 90, 278)] objs []
+  from 5:23@85,135 tile22=155
+  from 5:22@90,278 tile23=155
+seed 7 level 49 tiles [(22, 260, 248)] objs [('scroll_chest', 207, 332)]
+  from 5:22@260,248 scroll_chest=96
+seed 7 level 56 tiles [(46, 25, 22), (45, 42, 130)] objs []
+  from 5:46@25,22 tile45=117
+  from 5:45@42,130 tile46=117
+seed 7 level 57 tiles [(45, 142, 270), (46, 115, 362)] objs [('wp', 34, 279)]
+  from 5:45@142,270 wp=108 tile46=91
+  from 5:46@115,362 wp=144 tile45=91
+  from 2:156@34,279 tile45=108 tile46=144
+seed 7 level 58 tiles [(46, 5, 57), (45, 197, 130)] objs []
+  from 5:46@5,57 tile45=268
+  from 5:45@197,130 tile46=268
+seed 7 level 60 tiles [(45, 142, 110)] objs [('cube_chest', 283, 278)]
+  from 5:45@142,110 cube_chest=290
+seed 7 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 7 level 62 tiles [(48, 71, 5), (49, 222, 225)] objs []
+  from 5:48@71,5 tile49=405
+  from 5:49@222,225 tile48=405
+seed 7 level 63 tiles [(49, 227, 70), (48, 16, 175)] objs []
+  from 5:49@227,70 tile48=283
+  from 5:48@16,175 tile49=283
+seed 7 level 64 tiles [(48, 16, 175)] objs [('shaft_chest', 60, 30)]
+  from 5:48@16,175 shaft_chest=268
+seed 7 level 66 tiles [(45, 117, 210)] objs []
+  from 5:45@117,210 
+seed 7 level 67 tiles [(45, 22, 110)] objs []
+  from 5:45@22,110 
+seed 7 level 68 tiles [(45, 107, 85)] objs []
+  from 5:45@107,85 
+seed 7 level 69 tiles [(45, 202, 380)] objs [('orifice', 43, 123)]
+  from 5:45@202,380 orifice=407
+seed 7 level 70 tiles [(45, 42, 210)] objs []
+  from 5:45@42,210 
+seed 7 level 71 tiles [(45, 222, 110)] objs []
+  from 5:45@222,110 
+seed 7 level 72 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 7 level 73 tiles [] objs [('tyrael', 78, 88)]
+seed 8 level 47 tiles [(22, 20, 8), (21, 345, 158), (23, 315, 270)] objs []
+  from 5:22@20,8 tile21=451 tile23=491
+  from 5:21@345,158 tile22=451 tile23=116
+  from 5:23@315,270 tile22=491 tile21=116
+seed 8 level 48 tiles [(22, 200, 18), (23, 135, 270)] objs []
+  from 5:22@200,18 tile23=264
+  from 5:23@135,270 tile22=264
+seed 8 level 49 tiles [(22, 210, 218)] objs [('scroll_chest', 10, 32)]
+  from 5:22@210,218 scroll_chest=300
+seed 8 level 56 tiles [(46, 180, 27), (45, 102, 190)] objs []
+  from 5:46@180,27 tile45=217
+  from 5:45@102,190 tile46=217
+seed 8 level 57 tiles [(45, 117, 85), (46, 290, 147)] objs [('wp', 119, 219)]
+  from 5:45@117,85 wp=133 tile46=189
+  from 5:46@290,147 wp=253 tile45=189
+  from 2:156@119,219 tile45=133 tile46=253
+seed 8 level 58 tiles [(45, 197, 130), (46, 5, 217)] objs []
+  from 5:45@197,130 tile46=262
+  from 5:46@5,217 tile45=262
+seed 8 level 60 tiles [(45, 142, 190)] objs [('cube_chest', 123, 278)]
+  from 5:45@142,190 cube_chest=87
+seed 8 level 61 tiles [(45, 42, 5)] objs [('sun_altar', 43, 50)]
+  from 5:45@42,5 sun_altar=65
+seed 8 level 62 tiles [(48, 21, 55), (49, 122, 275)] objs []
+  from 5:48@21,55 tile49=390
+  from 5:49@122,275 tile48=390
+seed 8 level 63 tiles [(48, 21, 55), (49, 122, 175)] objs []
+  from 5:48@21,55 tile49=277
+  from 5:49@122,175 tile48=277
+seed 8 level 64 tiles [(48, 166, 325)] objs [('shaft_chest', 60, 30)]
+  from 5:48@166,325 shaft_chest=427
+seed 8 level 66 tiles [(45, 142, 190)] objs []
+  from 5:45@142,190 
+seed 8 level 67 tiles [(45, 202, 140)] objs []
+  from 5:45@202,140 
+seed 8 level 68 tiles [(45, 267, 85)] objs []
+  from 5:45@267,85 
+seed 8 level 69 tiles [(45, 222, 255)] objs [('orifice', 178, 538)]
+  from 5:45@222,255 orifice=309
+seed 8 level 70 tiles [(45, 42, 130)] objs []
+  from 5:45@42,130 
+seed 8 level 71 tiles [(45, 187, 5)] objs []
+  from 5:45@187,5 
+seed 8 level 72 tiles [(45, 277, 130)] objs []
+  from 5:45@277,130 
+seed 8 level 73 tiles [] objs [('tyrael', 78, 88)]
