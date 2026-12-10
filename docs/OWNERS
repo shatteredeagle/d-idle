@@ -193,6 +193,7 @@ cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
 cmd/didlebundle/background_test.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  openwait
+cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/monitor.go  credit-runner  openwait
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
@@ -395,6 +396,7 @@ docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  act34auto
 docs/questboard.md  credit-runner  resistown
 docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
+docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
@@ -449,6 +451,7 @@ docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
+docs/standalone-quickstart.md  credit-runner  trayfix
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
