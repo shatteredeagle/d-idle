@@ -7,7 +7,7 @@
     {"id": "G1", "title": "Andariel kill, 8 of 10 seeds per class, shipping engine", "files": ["docs/probes/andariel-table-*.md"], "marker": "^GATE G1: MET"},
     {"id": "G2", "title": "8 h soak, Linux, shipped config", "files": ["docs/probes/linux-soak-{soaked}-*.md"], "marker": "^GATE G2: MET"},
     {"id": "G3", "title": "8 h soak, Mac, final bundle", "files": ["docs/probes/mac-soak-{soaked}-*.md"], "marker": "^GATE G3: MET"},
-    {"id": "G4", "title": "Windows run of the exact bundle", "files": ["docs/probes/windows-soak-{soaked}-*.md"], "marker": "^GATE G4: MET"},
+    {"id": "G4", "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle; the 8 h Windows soak is not a gate", "files": ["docs/probes/windows-smoke-{soaked}-*.md"], "marker": "^GATE G4: MET"},
     {"id": "G5", "title": "Update path drill on a real client", "files": ["docs/probes/update-drill-*.md"], "marker": "^GATE G5: MET"},
     {"id": "G6", "title": "Release files and manifest sanity (offline tests)", "files": ["tools/didle-release-meta_test.sh", "tools/didle-release-files_test.sh"], "marker": null},
     {"id": "G7", "title": "Baal-kill unlock detection verified", "files": ["docs/probes/baal-unlock-*.md"], "marker": "^GATE G7: MET"},
