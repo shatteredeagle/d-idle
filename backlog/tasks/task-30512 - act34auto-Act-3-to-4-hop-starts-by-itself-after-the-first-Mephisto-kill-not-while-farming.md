@@ -26,6 +26,7 @@ owns:
   - "internal/bot/actgate.go"
   - "internal/bot/questboard.go"
   - "docs/questboard.md"
+  - "internal/watch/testdata/quests/"
 exclusive: []
 contracts: []
 ---
