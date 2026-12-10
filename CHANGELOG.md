@@ -45,6 +45,13 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into labdriver2 <!--sg:agent/labdriver2-->
+- Merge branch 'main' into decomp57 <!--sg:agent/decomp57-->
+- Merge branch 'main' into parkhint <!--sg:agent/parkhint-->
+- Merge branch 'main' into andyrecert <!--sg:agent/andyrecert-->
+- Merge branch 'main' into storagesurvey <!--sg:agent/storagesurvey-->
+- Merge branch 'main' into reviewstatus <!--sg:agent/reviewstatus-->
+- Merge branch 'main' into gateplan <!--sg:agent/gateplan-->
 - Merge branch 'main' into notes017 <!--sg:agent/notes017-->
 - Merge branch 'main' into gatelines <!--sg:agent/gatelines-->
 - Merge branch 'main' into cut017 <!--sg:agent/cut017-->

@@ -44,7 +44,10 @@ def build(a):
     rows = core.parse_queue(open(a.queue).read()) if getattr(a, "queue", None) else []
     hs = [hosts.WorkerHost(cfg), hosts.M4Host(cfg)]
     arms = load_json(a.arms, {}) if getattr(a, "arms", None) else {}
-    return core.Driver(hs, rows, state, time.time, log, arms, cfg.get("driver")), state
+    dcfg = dict(cfg.get("driver", {}))
+    if dcfg.get("ledger"):
+        dcfg["ledger"] = os.path.expanduser(dcfg["ledger"])
+    return core.Driver(hs, rows, state, time.time, log, arms, dcfg), state
 
 
 def main(argv=None):
@@ -77,7 +80,14 @@ def main(argv=None):
         (d.pause if a.verb == "pause" else d.resume)()
         save_state(a.state, state)
         return 0
+    mtime = os.path.getmtime(a.queue) if a.queue else 0
     while True:
+        if a.queue and os.path.getmtime(a.queue) != mtime:   # queue edited while running: pick it up, keep the old on a parse error
+            mtime = os.path.getmtime(a.queue)
+            try:
+                d.set_rows(core.parse_queue(open(a.queue).read()))
+            except core.QueueError as e:
+                d.log(f"queue.txt reload rejected, keeping the old queue: {e}")
         finished = d.tick()
         save_state(a.state, state)
         json.dump(state["results"], open(os.path.join(a.state, "results.json"), "w"), indent=1)
