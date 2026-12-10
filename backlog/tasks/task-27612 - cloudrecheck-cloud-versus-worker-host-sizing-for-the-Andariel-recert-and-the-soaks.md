@@ -20,7 +20,7 @@ verified: U
 owns:
   - "docs/research/cloud-lab-recheck-2026-12-10.md"
 evidence: "docs only; prices fetched 2026-12-10 from the Azure retail API and the AWS price feeds, tagged V/S/U in the doc"
-result: "docs/research/cloud-lab-recheck-2026-12-10.md: decision table (the worker host at 3, 6 and 8 concurrent versus Azure spot, Windows VM about 3.4 USD, EC2 Mac 15.6 to 29.5 USD for the 24 h minimum), recommendation: stay on the worker host. Nothing purchased; cloud run speed not measured."
+result: "docs/research/cloud-lab-recheck-2026-12-10.md: decision table (the worker host at 3, 6 and 8 concurrent versus Azure spot, Windows VM about 3.4 USD, EC2 Mac 15.6 to 29.5 USD for the 24 h minimum), recommendation: baseline is the worker host at 6 concurrent in the 00:00-08:30 window, cloud comparison only, Windows soak dropped (owner decision). Nothing purchased; cloud run speed not measured."
 exclusive: []
 contracts: []
 ---

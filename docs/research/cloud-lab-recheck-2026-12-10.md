@@ -31,13 +31,13 @@ AWS Windows spot was not priced (spot history needs an account, U). Spot is risk
 
 ## 3. (a) Andariel recert: nights to finish
 
-The worker-host window 23:00-07:00 EST is 480 min (V `AGENTS.private.md`). The runbook's `drain` starts a Sorceress only with 490 min left, so at the stated window it would never start one (inconsistency, see section 7). The user's 2026-12-05 "any hour until told otherwise" (S, memory note, not a repo doc) removes the window; the table gives both.
+Owner decision (coordinator message 2026-12-10, U for the exact wording): the worker host allows unlimited runs 00:00-08:30 EST, so the window is 510 min. That fits a 490 min Sorceress (the runbook's `drain` start rule, whose 23:00-07:00 window of 480 min never started one) with 20 min to spare, but a slowed run (K=8 gives 79 percent speed, so 400 min becomes about 506) sits at the edge. `drain` and its window constants must be updated to 00:00-08:30 (not changed here). Rows below are the baseline; cloud is the comparison.
 
 | Option | Concurrent | Wall to finish | Nights | Dollars | Owner setup | Main risks |
 |---|---|---|---|---|---|---|
-| Worker host as runbook | 3 | 80-98 slot-h / 3 = 27-33 h, in 8 h windows | 4 (runbook; 5 with a VOID spare) | 0 (electricity) | 0; one launch line per night | other agents' load (load1 44 seen on 2026-12-08, V old doc); a Sorceress at the 480 min edge goes VOID if the window cuts it |
-| Worker host raised | 6 | about 14-16 h any hour; in 8 h windows 2 nights only if speed stays at 100 percent | 2 (windows) to 3 (a 20 percent slowdown pushes 400-490 min to 500-610 min, past the window) | 0 | 0, plus one night with a K=6 speed reading (no clean K=6 exists) | speed cliff nearby; also kills other agents' headroom; any speed change is a confound for deaths (phase 2 already saw host load confounded with deaths) |
-| Worker host at the knee | 8 | about 10-12 h any hour | 2 (impractical in windows: 79 percent speed puts a 400 min Sorceress at about 506 min) | 0 | 0 | K=8 is the measured edge; the default pool is 7 |
+| Worker host, 3 concurrent (old runbook plan) | 3 | 80-98 slot-h / 3 = 27-33 h, in 8.5 h windows | 4 (5 with a VOID spare) | 0 (electricity) | 0; one launch line per night | other agents' load (load1 44 seen on 2026-12-08, V old doc); a Sorceress at the 480 min edge goes VOID if the window cuts it |
+| BASELINE: worker host, 6 concurrent | 6 | about 14-16 h | 2 nights (6 Sorceress, then 4 Sorceress plus 10 Paladin); 3 if a 20 percent slowdown pushes 400-490 min to 500-610 min, past the 510 min window | 0 | 0, plus one night with a K=6 speed reading (no clean K=6 exists) | speed cliff nearby; also kills other agents' headroom; any speed change is a confound for deaths (phase 2 already saw host load confounded with deaths) |
+| Worker host at the knee | 8 | about 10-12 h | 2 (tight: 79 percent speed puts a 400 min Sorceress at about 506 min, inside 510 only barely) | 0 | 0 | K=8 is the measured edge; the default pool is 7 |
 | Azure Spot `D32as_v5`, 12 slots (0.4 run per vCPU) | 12 | wave 1: 12 Sorceress (10 plus 2 spares) about 8.2 h; wave 2: 10 Paladin about 1.6 h; total about 10 h | 1 | spot about $2.6 (0.2547 x 10 h); on-demand about $13.8 (1.376 x 10 h); a 1.5x slower core: about $3.8 / $20.6 | 30-60 min (account, payment, 32-vCPU spot quota) plus 1-2 h agent work (image, libs, rsync 1.4 GB data, binary, calibration seed) | eviction kills an 8 h run with no checkpoint; speed per cloud vCPU unmeasured; game data and the private engine binary on a vendor disk |
 
 Cloud arithmetic: 100 slot-h x 2.5 vCPU = 250 vCPU-h, so the spot bill is about $2 plus tails regardless of size (U); the on-demand fallback is 5.4x that. AWS `c6a.12xlarge` spot is the old doc's number (about $3.9 for 76 short runs, V derived), so at 250 vCPU-h expect about $3 to $4.
@@ -72,9 +72,9 @@ macOS: the user owns an M4 that already ran the 0.1.5 8 h soak (V, probe doc). A
 
 ## 7. Recommendation
 
-1. (a) Stay on the worker host. Start the recert at 3 concurrent per the runbook (4 nights, no cost); if the owner wants it faster, raise to 5 or 6 on night 1 with a speed reading, using the any-hour allowance, for 2 to 3 nights. K=8 is a cliff edge; do not plan on it.
-2. Cloud only when the recert gate is the release blocker and a night matters: Azure Spot `D32as_v5` 12 slots, about $3 and one night, but 1 to 2 h of owner and agent setup and an unmeasured speed. The money is trivial; the setup hour and the licence question are the real price. If the user already has an Azure or AWS account with quota, it wins; a fresh account does not.
-3. (b) Windows soak: rent Azure `D4as_v5` Windows on-demand (about $3.4) only if no Windows PC is on hand; I did not check for one (U). Use on-demand, not spot.
-4. (c) macOS: skip the cloud. $15.60 to $29.52 for 24 h to repeat what the owned M4 already does.
+1. (a) Baseline: the worker host at 6 concurrent in the 00:00-08:30 window, 2 to 3 nights, no cost, no setup. Take a speed reading on night 1 (no clean K=6 exists); if Sorceress runs finish under about 450 min, try 7. Do not plan on K=8, the cliff edge.
+2. Cloud is the comparison only: Azure Spot `D32as_v5`, 12 slots, about $3 and one night, but 1 to 2 h of owner and agent setup, unmeasured speed and the licence question. It saves one to two nights; the dollars are trivial. Use it only if an Azure or AWS account with quota already exists and the G1 gate is blocking a release.
+3. (b) Windows 8 h soak: dropped. Owner decision: smoke is enough, not a hard gate, so no rented VM (it would have been about $3.4, section 4, kept for reference).
+4. (c) macOS: skip the cloud ($15.60 to $29.52 for 24 h to repeat what the owned M4 already does).
 
-Open: fix the `drain` window (480 min versus 490 needed); confirm whether the label depends on host; confirm the EULA position; confirm Sorceress wall times from the ledger (only the runbook's figures, S, were used).
+Open: update the `drain` window to 00:00-08:30; confirm whether the label depends on host; confirm the EULA position; confirm Sorceress wall times from the ledger (only the runbook's figures, S, were used).
