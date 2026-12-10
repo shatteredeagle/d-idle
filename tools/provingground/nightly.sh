@@ -21,6 +21,9 @@ if [ "${PG_NIGHTLY_FORCE:-}" != 1 ] && [ "$hm" -lt 2300 ] && [ "$hm" -ge 0700 ];
   echo "nightly: $hm EST is outside 23:00-07:00 EST; the second worker is not allowed now (ADR 0027 item 4)" >&2; exit 75
 fi
 export PG_EVENT=nightly
+# The nightly runs origin/main of the worker host's mirror (a worktree under a scratch name, so pgenv.sh cannot derive it);
+# a ledger line with no branch is dropped by the status doc's main filter (all 894 nightly lines, 2026-12-03..10, were).
+export PG_BRANCH=${PG_BRANCH:-main}
 rc=0
 while IFS= read -r line; do
   [ -n "$line" ] || continue

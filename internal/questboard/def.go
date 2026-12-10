@@ -32,7 +32,7 @@ func DiffIndex(d string) (int, error) {
 var (
 	kinds     = set("story", "optional", "unlock")
 	risks     = set("routine", "boss", "hazard")
-	autoModes = set("allowed", "never", "ready")
+	autoModes = set("allowed", "never", "ready", "firstKill")
 	endsKinds = set("handin", "item", "auto")
 	choices   = set("imbue", "sockets", "personalize")
 )
@@ -370,8 +370,13 @@ func (b *Board) validateQuest(q Quest) error {
 	}
 	// A hazard is never auto-started on a player's opt-in. "ready" is the act boss quest (user decision 2026-12-02: no
 	// separate boss gate): the board starts it itself while quests.board is on and the readiness gate holds, with a retry rule.
-	if q.Risk == "hazard" && q.AutoStart != "never" && q.AutoStart != "ready" {
-		return fmt.Errorf("questboard: %s: risk hazard needs autoStart never or ready", at)
+	if q.Risk == "hazard" && q.AutoStart != "never" && q.AutoStart != "ready" && q.AutoStart != "firstKill" {
+		return fmt.Errorf("questboard: %s: risk hazard needs autoStart never, ready or firstKill", at)
+	}
+	// "firstKill" is the act hop after the act boss's first kill (owner exception 2026-12-10, ADR 0036): the board takes
+	// the portal by itself unless the hero is farming the boss.
+	if q.AutoStart == "firstKill" && q.Kind != "unlock" {
+		return fmt.Errorf("questboard: %s: autoStart firstKill is only for an unlock (act hop) quest", at)
 	}
 	if q.AutoStart == "ready" {
 		if q.Boss == "" || q.AutoRetry == nil || q.AutoRetry.Levels < 1 || q.AutoRetry.Max < 1 {

@@ -1,10 +1,11 @@
 ---
 id: TASK-19600
 title: 'gateprof: add gate_profile to the three official Andariel town rows'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T13:14:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - chore
@@ -16,6 +17,7 @@ card: "gateprof"
 branch: agent/gateprof
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "tools/provingground/scenarios/official.json"
   - "tools/provingground/golden/setup-played.tsv"

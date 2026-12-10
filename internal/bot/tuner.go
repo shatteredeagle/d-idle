@@ -26,6 +26,7 @@ type Tuner struct {
 	base      map[string]float64 // cfg.Tuning (app preset + config file): the layer a saved edit sits on and a reset falls back to
 	dash      map[string]bool    // overrides set by an edit (the dashboard) or loaded from the saved file; the rest came from the config
 	post      []func(*env.Tuning)
+	auto      AutoPost           // earned automations: applied after post, never over a key in dash
 	mode      Mode               // the mode the overlay belongs to ("" until SetMode)
 	overlay   map[string]float64 // the mode overlay rows of the character's class; applied between profile and overrides
 }
@@ -44,9 +45,22 @@ func NewTuner(tune *env.Tuning, cfg Config, path string, post ...func(*env.Tunin
 	return newTuner(slog.Default(), tune, cfg, path, post...)
 }
 
+// AutoPost lays earned-automation knobs on a tuning. playerSet reports whether the player (a dashboard edit or the saved
+// tuning.json) set a key: the automation must leave that key alone (owner decision 2026-12-10, a dashboard edit wins).
+type AutoPost func(t *env.Tuning, playerSet func(key string) bool)
+
+// NewTunerAuto is NewTuner with an automation layer. It runs after every post hook, on every tuning the Tuner builds.
+func NewTunerAuto(tune *env.Tuning, cfg Config, path string, auto AutoPost, post ...func(*env.Tuning)) (*Tuner, error) {
+	return newTunerAuto(slog.Default(), tune, cfg, path, auto, post...)
+}
+
 func newTuner(log *slog.Logger, tune *env.Tuning, cfg Config, path string, post ...func(*env.Tuning)) (*Tuner, error) {
-	t := &Tuner{tune: tune, custom: cfg.Custom, profile: cfg.Profile, overrides: map[string]float64{}, dash: map[string]bool{}, post: post}
-	t.apply(tune)
+	return newTunerAuto(log, tune, cfg, path, nil, post...)
+}
+
+func newTunerAuto(log *slog.Logger, tune *env.Tuning, cfg Config, path string, auto AutoPost, post ...func(*env.Tuning)) (*Tuner, error) {
+	t := &Tuner{tune: tune, custom: cfg.Custom, profile: cfg.Profile, overrides: map[string]float64{}, dash: map[string]bool{}, post: post, auto: auto}
+	t.apply(tune, nil)
 	if cfg.Custom != nil {
 		t.profile = t.customName()
 	}
@@ -111,7 +125,7 @@ func (t *Tuner) resolve(name string) (Profile, error) {
 	return ProfileByName(name)
 }
 
-func (t *Tuner) build(profile string, over map[string]float64) (env.Tuning, error) {
+func (t *Tuner) build(profile string, over map[string]float64, dash map[string]bool) (env.Tuning, error) {
 	nt := env.DefaultTuning()
 	p, err := t.resolve(profile)
 	if err != nil {
@@ -124,21 +138,24 @@ func (t *Tuner) build(profile string, over map[string]float64) (env.Tuning, erro
 	if err := ApplyOverrides(&nt, over); err != nil {
 		return nt, err
 	}
-	t.apply(&nt)
+	t.apply(&nt, dash)
 	return nt, nil
 }
 
-func (t *Tuner) apply(nt *env.Tuning) {
+func (t *Tuner) apply(nt *env.Tuning, dash map[string]bool) {
 	for _, f := range t.post {
 		if f != nil {
 			f(nt)
 		}
 	}
+	if t.auto != nil {
+		t.auto(nt, func(k string) bool { return dash[k] })
+	}
 }
 
 // rebuild applies profile and overrides to the live tuning. Callers hold mu (or are the constructor).
 func (t *Tuner) rebuild() error {
-	nt, err := t.build(t.profile, t.overrides)
+	nt, err := t.build(t.profile, t.overrides, t.dash)
 	if err != nil {
 		return err
 	}
@@ -235,7 +252,7 @@ func (t *Tuner) Edit(e api.TuneEdit) error {
 			dash[k] = true
 		}
 	}
-	nt, err := t.build(profile, over)
+	nt, err := t.build(profile, over, dash)
 	if err != nil {
 		return fmt.Errorf("%w: %v", api.ErrInvalidTune, err)
 	}

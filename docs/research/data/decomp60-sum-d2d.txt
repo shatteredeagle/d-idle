@@ -1,0 +1,9 @@
+0 Glacial Spike 6 glacialspike 0 0 | E 2 51 61 0
+0 Frost Nova 5 frostnova 0 0 | E 2 10 14 300
+0 Fire Ball 5 fireball 0 0 | E 0 32 44 0
+1 Glacial Spike 9 glacialspike 0 0 | E 2 78 90 0
+1 Frost Nova 8 frostnova 0 0 | E 2 16 21 375
+1 Fire Ball 8 fireball 0 0 | E 0 51 66 0
+2 Glacial Spike 13 glacialspike 0 0 | E 2 130 144 0
+2 Frost Nova 12 frostnova 0 0 | E 2 28 35 475
+2 Fire Ball 12 fireball 0 0 | E 0 97 116 0

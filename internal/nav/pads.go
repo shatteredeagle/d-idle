@@ -2,6 +2,7 @@ package nav
 
 import (
 	"context"
+	"math"
 	"sort"
 	"time"
 
@@ -9,19 +10,53 @@ import (
 	"d2lod-bot/internal/input"
 )
 
-// teleportPadClass is the objects.txt row "Teleport Pad" of the Arcane Sanctuary (V lab, tools/probes/objectlist.py level 74
-// seed 11: class 192, mode NU, two pads on the arrival platform). The sanctuary is platforms over a void; a pad carries the
-// hero to a platform the walk planner cannot reach (docs/act2.md Y4). Where each pad leads is not in any table the bot reads
-// (U), so the hop is a search: use the nearest pad not used yet, look again, walk when the goal became reachable.
-const teleportPadClass = 192
+// teleportPadClasses are the objects.txt rows "Teleport Pad" of the Arcane Sanctuary: all OperateFn 27, click-operated, no
+// skill needed (V read FUN_00581bf0, decomp66). Class 192 was seen live (V lab, tools/probes/objectlist.py level 74 seed 11);
+// 304, 305 and 306 are the same pad in other platform sets (V run over 40 seeds: 16 of 40 pads are not class 192). The
+// sanctuary is platforms over a void; a pad carries the hero to the twin, the other pad of the same class in the same 60 x 60
+// subtile room (V run: 800 of 800 groups hold exactly two), which lets the hop pick the pad whose twin lies toward the goal.
+var teleportPadClasses = []int{192, 304, 305, 306}
+
+func isPadClass(c int) bool {
+	for _, k := range teleportPadClasses {
+		if k == c {
+			return true
+		}
+	}
+	return false
+}
 
 const (
-	padJump     = 12.0 // subtiles: a move of the hero this far in one poll is the pad's jump
-	padWait     = 4 * time.Second
-	padMaxHops  = 12
-	padReach    = 8.0 // subtiles: the walk ends this near a pad and the clicks do the rest
-	padFreeZone = 4.0 // pads this close to where the hero landed are the pair of the pad it took
+	padJump    = 12.0 // subtiles: a move of the hero this far in one poll is a jump when the twin is not known
+	padLand    = 3.0  // the hero lands on the twin or within 2 subtiles of it (V run, decomp66-padspot)
+	padRoom    = 60.0 // subtiles: both pads of a pair lie in one room; the ends are 6 to 54 apart (V run)
+	padWait    = 4 * time.Second
+	padMaxHops = 12
+	padReach   = 8.0 // subtiles: the walk ends this near a pad and the clicks do the rest
 )
+
+type padRef struct {
+	pos   input.Point
+	class int
+}
+
+// padTwin is the other pad of the same class nearest to p within one room's reach (U: room borders are not read, the 60
+// subtile reach stands for them; pairs are unambiguous in 800 of 800 groups).
+func padTwin(all []padRef, p padRef) (input.Point, bool) {
+	best, bd := input.Point{}, padRoom+1
+	for _, q := range all {
+		if q.class == p.class && q.pos != p.pos {
+			if d := chebyshev(p.pos, q.pos); d < bd {
+				best, bd = q.pos, d
+			}
+		}
+	}
+	return best, bd <= padRoom
+}
+
+func chebyshev(a, b input.Point) float64 {
+	return math.Max(math.Abs(float64(a.X-b.X)), math.Abs(float64(a.Y-b.Y)))
+}
 
 type padKey struct{ level, x, y int }
 
@@ -57,26 +92,37 @@ func (n *Navigator) hopPad(ctx context.Context, o *obs, goal input.Point) bool {
 	// The snapshot lists only objects near the hero; the level map's presets list the whole level (V: d2dworld levelmap
 	// level 74 carries the pads), so the search reaches pads on platforms far from here.
 	seen := map[input.Point]bool{}
-	var pads []input.Point
-	near := map[input.Point]input.Point{} // pad to the point the walk goes to
-	add := func(p input.Point) {
-		if !seen[p] && !n.padsUsed[padKey{o.level, p.X, p.Y}] {
-			if at, ok := n.padApproach(o, p); ok {
-				pads = append(pads, p)
-				near[p] = at
-			}
+	var all []padRef
+	collect := func(p input.Point, class int) {
+		if !seen[p] {
+			seen[p] = true
+			all = append(all, padRef{p, class})
 		}
-		seen[p] = true
 	}
 	for i := range o.snap.Objects {
-		if u := &o.snap.Objects[i]; u.Class == teleportPadClass {
-			add(input.Point{X: u.X, Y: u.Y})
+		if u := &o.snap.Objects[i]; isPadClass(u.Class) {
+			collect(input.Point{X: u.X, Y: u.Y}, u.Class)
 		}
 	}
 	if o.lm != nil {
 		for _, pr := range o.lm.Presets {
-			if pr.Kind == d2map.PresetObject && pr.ID == teleportPadClass {
-				add(input.Point{X: pr.Pos.X, Y: pr.Pos.Y})
+			if pr.Kind == d2map.PresetObject && isPadClass(pr.ID) {
+				collect(input.Point{X: pr.Pos.X, Y: pr.Pos.Y}, pr.ID)
+			}
+		}
+	}
+	var pads []input.Point
+	near := map[input.Point]input.Point{} // pad to the point the walk goes to
+	twin := map[input.Point]input.Point{}
+	for _, r := range all {
+		if n.padsUsed[padKey{o.level, r.pos.X, r.pos.Y}] {
+			continue
+		}
+		if at, ok := n.padApproach(o, r.pos); ok {
+			pads = append(pads, r.pos)
+			near[r.pos] = at
+			if t, ok := padTwin(all, r); ok {
+				twin[r.pos] = t
 			}
 		}
 	}
@@ -86,13 +132,35 @@ func (n *Navigator) hopPad(ctx context.Context, o *obs, goal input.Point) bool {
 		}
 		return false
 	}
-	sort.Slice(pads, func(i, j int) bool { return dist(o.pos, pads[i]) < dist(o.pos, pads[j]) })
+	// A pad whose twin is known goes first, nearest twin to the goal first; the rest by distance from the hero.
+	sort.SliceStable(pads, func(i, j int) bool {
+		ti, oki := twin[pads[i]]
+		tj, okj := twin[pads[j]]
+		if oki != okj {
+			return oki
+		}
+		if oki {
+			if di, dj := dist(ti, goal), dist(tj, goal); di != dj {
+				return di < dj
+			}
+		}
+		return dist(o.pos, pads[i]) < dist(o.pos, pads[j])
+	})
 	pad := pads[0]
 	n.usePad(o.level, pad)
 	n.padHops++
 	at := near[pad]
 	n.log.Info("nav teleport pad", "level", o.level, "pad", pad, "goal", goal, "hop", n.padHops, "others", len(pads)-1)
-	if err := n.walk(ctx, func(*obs) (input.Point, float64, error) { return at, 1.5, nil }, walkOpts{goal: &at}); err != nil && dist(n.posNow(), pad) > padReach {
+	werr := n.walk(ctx, func(*obs) (input.Point, float64, error) { return at, 1.5, nil }, walkOpts{goal: &at})
+	pre := n.posNow() // the jump is measured from here, beside the pad, not from where the hop began
+	tw, hasTwin := twin[pad]
+	if dist(pre, pad) > padReach {
+		if werr == nil { // the walk reached its end and the hero is not at the pad: its last step stood on the pad and jumped
+			if cur, err := n.observeWait(ctx); err == nil {
+				n.markLanded(cur, all, tw, hasTwin)
+			}
+			return true
+		}
 		return false
 	}
 	end := n.clk.Now().Add(padWait)
@@ -103,13 +171,9 @@ func (n *Navigator) hopPad(ctx context.Context, o *obs, goal input.Point) bool {
 		if err != nil {
 			return false
 		}
-		if dist(cur.pos, o.pos) > padJump || cur.level != o.level {
-			for i := range cur.snap.Objects {
-				u := &cur.snap.Objects[i]
-				if p := (input.Point{X: u.X, Y: u.Y}); u.Class == teleportPadClass && dist(cur.pos, p) <= padFreeZone {
-					n.usePad(cur.level, p) // the pair of the pad just taken
-				}
-			}
+		landed := hasTwin && dist(cur.pos, tw) <= padLand && dist(pre, tw) > padLand
+		if landed || dist(cur.pos, pre) > padJump || cur.level != o.level {
+			n.markLanded(cur, all, tw, hasTwin)
 			return true
 		}
 	}
@@ -122,4 +186,22 @@ func (n *Navigator) posNow() input.Point {
 		return o.pos
 	}
 	return input.Point{}
+}
+
+// markLanded marks the pair of the pad just taken so a hop search never goes back and forth.
+func (n *Navigator) markLanded(cur *obs, all []padRef, tw input.Point, hasTwin bool) {
+	if hasTwin {
+		n.usePad(cur.level, tw)
+	}
+	// Without a known twin the pad the hero landed beside is its pair: the nearest one within reach (the walk may have
+	// carried the hero a few subtiles on after the jump).
+	best, bd := input.Point{}, padReach+1
+	for _, r := range all {
+		if d := dist(cur.pos, r.pos); d < bd {
+			best, bd = r.pos, d
+		}
+	}
+	if bd <= padReach {
+		n.usePad(cur.level, best)
+	}
 }

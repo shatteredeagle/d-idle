@@ -55,6 +55,9 @@ type AutoInput struct {
 	Level int
 	Torso bool
 	Merc  bool
+	// Farming is true while a boss farm goal (runs), the loot farm or the gold farm order is active: the act hop
+	// (autoStart firstKill) never starts then, so a Mephisto farm does not walk into the red portal.
+	Farming bool
 	// The wake of a released chunk whose timed retries are spent (release.go): the gold carried and stashed, and a
 	// fingerprint of the worn gear ("" unknown: never a change).
 	Gold int
@@ -226,7 +229,7 @@ func (e *Exec) AwayEvents() ([]AutoEvent, error) {
 
 // autoGate is why nothing may start by itself now ("" when the state allows it). The rate limits are counted from the
 // plan's event log, so a restart cannot reset them.
-func (e *Exec) autoGate(plan Plan, in AutoInput, now time.Time) string {
+func (e *Exec) autoGate(plan Plan, in AutoInput, now time.Time, hop bool) string {
 	o := e.o.Auto
 	if why := e.stateGate(in, now); why != "" {
 		return why
@@ -248,7 +251,7 @@ func (e *Exec) autoGate(plan Plan, in AutoInput, now time.Time) string {
 			last = ev.At
 		}
 	}
-	if !last.IsZero() && now.Sub(last) < mins(o.GapMin) {
+	if !hop && !last.IsZero() && now.Sub(last) < mins(o.GapMin) { // the hop follows its boss kill at once, so the gap does not hold it
 		return fmt.Sprintf("the last auto-start was less than %d minutes ago", o.GapMin)
 	}
 	if day >= o.DayCap {
@@ -280,6 +283,18 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) 
 	for _, v := range vs {
 		q, err := e.b.Quest(v.ID)
 		selfStart := err == nil && q.AutoStart == "ready" // the act boss quest: no opt-in, the knob quests.board is the consent
+		if err == nil && q.AutoStart == "firstKill" {
+			// The act hop: no opt-in, no readiness word (the boss is dead), no retry rule; only a farm holds it back.
+			if in.Farming {
+				continue
+			}
+			for _, cv := range v.Chunks {
+				if cv.State == Ready {
+					return Ref{v.ID, cv.ID}, v.Title, ""
+				}
+			}
+			continue
+		}
 		if !selfStart && !plan.AutoStart(diff, v.ID) && !e.o.Auto.All {
 			continue
 		}
@@ -419,7 +434,7 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 		}
 		return AutoAct{}, nil
 	}
-	if why := e.autoGate(plan, in, now); why != "" {
+	if why := e.autoGate(plan, in, now, e.isHop(cand)); why != "" {
 		if e.ax.pending != nil {
 			e.dropPendingLocked(why)
 		} else {
@@ -450,6 +465,11 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 	}
 	e.o.Log("quest auto-started", "quest", cand.Quest, "chunk", cand.Chunk, "away", away)
 	return AutoAct{Kind: AutoStarted, Quest: cand.Quest, Chunk: cand.Chunk}, nil
+}
+
+func (e *Exec) isHop(r Ref) bool {
+	q, err := e.b.Quest(r.Quest)
+	return err == nil && q.AutoStart == "firstKill"
 }
 
 func maxInt(a, b int) int {
