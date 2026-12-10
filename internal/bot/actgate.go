@@ -134,7 +134,7 @@ func (rt *boardRT) actHero(s *d2.Snapshot, bossName string) plandata.ActHero {
 	return plandata.ActHero{
 		Level: p.Level, MercAlive: rt.w.HasMerc, Potions: rt.w.Potions, Torso: s.Inventory.Equipped(d2.BodyTorso) != nil,
 		LowestResist: min(p.Resist.Fire, p.Resist.Cold, p.Resist.Lightning, p.Resist.Poison), ResistKnown: true,
-		RetreatOn: boss.RetreatOn(bossName, boss.Hero{Class: strings.ToLower(p.Class.String()), Melee: MeleeTank(p.Class)}, rt.r.e.Tune.Boss.Retreat != 0),
+		RetreatOn: boss.RetreatOn(bossName, boss.Hero{Class: strings.ToLower(p.Class.String()), Melee: MeleeTank(p.Class), Hardcore: rt.r.Mode().Mode == Hardcore}, rt.r.e.Tune.Boss.Retreat != 0),
 	}
 }
 
