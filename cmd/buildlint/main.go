@@ -10,6 +10,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"sort"
 	"strings"
 	"text/tabwriter"
 
@@ -64,11 +65,46 @@ func main() {
 		fmt.Fprintf(w, "%s\t%s\t%s\t%d\t%s\t%s\n", st, v.Class, v.Build, v.Level, v.Rule, v.Detail)
 	}
 	w.Flush()
+	capSummary(vs, *class)
 	fmt.Printf("%d violations (%d new, %d allowlisted), per class: %v\n", n, len(fresh), len(vs)-len(fresh), perClass)
 	for _, a := range stale {
 		fmt.Printf("STALE allowlist entry (fixed, remove it): %s %s %s\n", a.Build, a.Rule, a.Key)
 	}
 	if len(fresh) > 0 || len(stale) > 0 {
 		os.Exit(1)
+	}
+}
+
+// capSummary prints the B8 (per-skill cap) breaks per class and per table: how many skills, how many levels late at worst.
+func capSummary(vs []buildlint.Violation, class string) {
+	type agg struct {
+		class       string
+		skills, max int
+	}
+	byTable := map[string]*agg{}
+	for _, v := range vs {
+		if v.Rule != buildlint.RuleCap || (class != "" && !strings.EqualFold(v.Class, class)) {
+			continue
+		}
+		a := byTable[v.Build]
+		if a == nil {
+			a = &agg{class: v.Class}
+			byTable[v.Build] = a
+		}
+		a.skills++
+		if v.Late > a.max {
+			a.max = v.Late
+		}
+	}
+	var names []string
+	perClass := map[string]int{}
+	for n, a := range byTable {
+		names = append(names, n)
+		perClass[a.class]++
+	}
+	sort.Strings(names)
+	fmt.Printf("B8 per-skill cap: %d tables break it, per class %v\n", len(names), perClass)
+	for _, n := range names {
+		fmt.Printf("  B8 %-40s %-12s skills %d, worst %d levels late\n", n, byTable[n].class, byTable[n].skills, byTable[n].max)
 	}
 }

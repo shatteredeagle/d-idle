@@ -92,12 +92,12 @@ func TestEachRuleFires(t *testing.T) {
 
 func TestStatQuestAllowance(t *testing.T) {
 	ts := fixtureTables()
-	// Clvl 2 has 5 points; Lam Esen adds 5 once: 10 is fine, 11 is not.
-	if vs := LintBuild(ts, Build{Name: "a", Class: "sorceress", Rows: []Row{{Clvl: 2, Str: 10}}}); len(vs) != 0 {
-		t.Errorf("10 stat points at clvl 2 with Lam Esen: %v", vs)
+	// Lam Esen adds 5 once the table reaches clvl 20: 5 per level (95) plus 5 is fine at clvl 20, one more is not.
+	if vs := LintBuild(ts, Build{Name: "a", Class: "sorceress", Rows: []Row{{Clvl: 20, Str: 100}}}); len(vs) != 0 {
+		t.Errorf("100 stat points at clvl 20 with Lam Esen: %v", vs)
 	}
-	if vs := LintBuild(ts, Build{Name: "a", Class: "sorceress", Rows: []Row{{Clvl: 2, Str: 11}}}); !has(vs, RuleStats, "stat-points") {
-		t.Errorf("11 stat points at clvl 2 pass: %v", vs)
+	if vs := LintBuild(ts, Build{Name: "a", Class: "sorceress", Rows: []Row{{Clvl: 20, Str: 101}}}); !has(vs, RuleStats, "stat-points") {
+		t.Errorf("101 stat points at clvl 20 pass: %v", vs)
 	}
 }
 
@@ -189,5 +189,59 @@ func TestRealTablesLoadAndMutate(t *testing.T) {
 	}
 	if len(seen) != 2 {
 		t.Errorf("classes sampled: %v", seen)
+	}
+}
+
+func TestCapRuleB8(t *testing.T) {
+	ts := fixtureTables()
+	// Might (req 1): the nth point needs clvl n, so one point per level from clvl 2 is legal.
+	early := Build{Name: "a", Class: "paladin", Rows: rows(2, "Might", "Might", "Might", "Might", "Might")}
+	if vs := LintBuild(ts, early); has(vs, RuleCap, "Might") {
+		t.Fatalf("5th point at clvl 6 is legal (cap 6), got %v", vs)
+	}
+	// a block of 3 at clvl 2 needs clvl 3.
+	block := Build{Name: "b", Class: "paladin", Rows: []Row{{Clvl: 2, Skills: []Spend{{Skill: "Might", Points: 3}}}}}
+	vs := LintBuild(ts, block)
+	if !has(vs, RuleCap, "Might") {
+		t.Fatalf("3 points at clvl 2 must break the cap: %v", vs)
+	}
+	for _, v := range vs {
+		if v.Rule == RuleCap && v.Late != 1 {
+			t.Errorf("late = %d, want 1", v.Late)
+		}
+	}
+	// Second build, other class: Static Field (req 6) second point at clvl 6 breaks, at clvl 7 holds.
+	sorc := func(l int) Build {
+		return Build{Name: "s", Class: "sorceress", Rows: []Row{{Clvl: 2, Skills: []Spend{{Skill: "Charged Bolt", Points: 1}}}, {Clvl: 6, Skills: []Spend{{Skill: "Static Field", Points: 1}}}, {Clvl: l, Skills: []Spend{{Skill: "Static Field", Points: 1}}}}}
+	}
+	if !has(LintBuild(ts, sorc(6)), RuleCap, "Static Field") || has(LintBuild(ts, sorc(7)), RuleCap, "Static Field") {
+		t.Error("Static Field 2nd point: clvl 6 must break, clvl 7 must pass")
+	}
+}
+
+func TestStatQuestNotCreditedEarly(t *testing.T) {
+	ts := fixtureTables()
+	// 6 stat points at clvl 2 exceed 5; the Lam Esen 5 must not be credited there.
+	b := Build{Name: "a", Class: "paladin", Rows: []Row{{Clvl: 2, Str: 6}}}
+	if vs := LintBuild(ts, b); !has(vs, RuleStats, "stat-points") {
+		t.Error("6 stat points at clvl 2 pass")
+	}
+	b = Build{Name: "a", Class: "paladin", Rows: []Row{{Clvl: 20, Str: 5*19 + 5}}}
+	if vs := LintBuild(ts, b); has(vs, RuleStats, "stat-points") {
+		t.Errorf("Lam Esen is credited at clvl 20: %v", vs)
+	}
+}
+
+func TestHotkeyRulesB9B10(t *testing.T) {
+	ts := fixtureTables()
+	b := Build{Name: "a", Class: "sorceress", Rows: rows(2, "Charged Bolt", "Charged Bolt"),
+		Uses: []Use{{"Static Field", 6, "hotkey"}, {"Charged Bolt", 1, "main attack"}, {"Attack", 1, "main attack"}}}
+	vs := LintBuild(ts, b)
+	if !has(vs, RuleUnbought, "Static Field") || !has(vs, RuleEarly, "Charged Bolt") || len(vs) != 2 {
+		t.Errorf("want B9 Static Field and B10 Charged Bolt only, got %v", vs)
+	}
+	b.Uses = []Use{{"Charged Bolt", 2, "hotkey"}}
+	if vs := LintBuild(ts, b); len(vs) != 0 {
+		t.Errorf("hotkey from its first point: %v", vs)
 	}
 }
