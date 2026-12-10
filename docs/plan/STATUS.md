@@ -181,6 +181,7 @@
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |
 | g2prep | in-progress | - | `tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
 | refuted58 | proposed | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md` | - |
+| decomp60 | in-progress | - | `docs/research/decomp60-summoner-skills-2026-12-10.md`<br>`tools/emu/d60_*`<br>`docs/research/data/decomp60-*` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
@@ -265,6 +266,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d02c018b6 12-10 12:13 `Merge agent/decomp60: Merge branch 'main' into decomp60` (decomp60)
+- 419a36ad8 12-10 12:11 `Merge branch 'main' into decomp60` (-)
 - 9026d45e1 12-10 11:59 `Merge agent/notes018: Merge branch 'main' into 31010` (notes018)
 - cfb9335c0 12-10 11:56 `Merge branch 'main' into 31010` (-)
 - 6f410135b 12-10 11:56 `Merge agent/gateglobs: Merge branch 'main' into gateglobs` (gateglobs)
@@ -272,7 +275,5 @@
 - 25bfdb1d0 12-10 11:54 `Merge agent/storagesurvey4: Merge branch 'main' into storagesurvey4` (storagesurvey4)
 - 3793a3ab1 12-10 11:52 `Merge branch 'main' into storagesurvey4` (-)
 - 1752b123f 12-10 11:52 `Merge agent/decisions1210b: decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm` (decisions1210b)
-- d1ac90832 12-10 11:35 `Merge branch 'main' into gateglobs` (-)
-- 0c5a08eec 12-10 11:33 `Merge agent/storagesurvey3: Merge branch 'main' into storagesurvey3` (storagesurvey3)
-- 68f66424f 12-10 11:32 `Merge agent/act2m4: act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback` (act2m4)
+- d2144d0ae 12-10 11:35 `Merge branch 'main' into decomp60` (-)
 <!-- statusgen:end -->
