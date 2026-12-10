@@ -8,7 +8,8 @@
 #     verdict criteria 1-6, 8, 9 PASS and 7 not FAIL. D = the stand-in soak: counts only as a full 8 h run (planned samples x interval
 #     >= 8 h, all samples taken, clean stop) with no hard tripwire (no TRIPWIRE line, criterion 8 not FAIL).
 # The GATE G3: MET line is printed ONLY when both hold and both binding checks pass; otherwise `GATE G3: PARTIAL (reason)`.
-# Env: BIND_SHA, BIND_BOT, BIND_CFG override the expected binding (defaults: the 0.1.6 draft); RUN_DATE names the file hint.
+# Env: STANDIN_RUN=E fetches run-E in place of run-D (run-D was aborted by the old h4 floor; for the judge pass the dirs, any letter works).
+#      BIND_SHA, BIND_BOT, BIND_CFG override the expected binding (defaults: the 0.1.6 draft); RUN_DATE names the file hint.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 BIND_SHA=${BIND_SHA:-9860ced38cffd8a9781777bede1fcdaad470b29ae0765015be9a67ffaa5b89fc}
@@ -20,7 +21,8 @@ if [ "${1:-}" = --fetch ]; then
   dest=${2:-$HOME/.cache/g3prep/final}
   case $dest in "$HOME"/*) ;; *) echo "fetch: DEST must be under \$HOME (labrun mirrors paths under it)" >&2; exit 2 ;; esac
   [ -n "${MAC_LABRUN_HOST:-}" ] || { echo "fetch: set MAC_LABRUN_HOST to the labrun name of the Mac worker" >&2; exit 2; }
-  for r in C D; do
+  stand=${STANDIN_RUN:-D}; case $stand in [A-Z]) ;; *) echo "fetch: STANDIN_RUN must be one letter" >&2; exit 2 ;; esac
+  for r in C "$stand"; do
     mkdir -p "$dest/run-$r"; cd "$dest/run-$r"
     # the out/ folder only (samples.log, d2bot.log copies, verdict.txt, BINDING.md); base64 keeps labrun's header lines out of the data
     labrun "$MAC_LABRUN_HOST" -- sh -c "cd ~/macsoak-0.1.6/run-$r/out && tar cf - . | base64" 2>/dev/null | grep -v '^labrun:' | base64 -d | tar xf - 
