@@ -10,7 +10,7 @@ else, it is offline-tested. This file was written from merge subjects and `docs/
 ## didle 0.1.7 (draft, stable, not yet tagged)
 Full notes: [docs/releases/0.1.7-draft.md](docs/releases/0.1.7-draft.md). Channel stable, seq 8. The 0.1.6 release candidate contents unchanged; only version, seq, channel and notes differ (docs/process/didle-promote-rc-to-stable.md).
 - Stable build of 0.1.6: all 0.1.6 entries below apply. Stable installs see it as a normal release; check with Settings, Updates, Check now (automatic checks stay off by default).
-- 0.1.4 on Linux and Windows still needs one manual reinstall; 0.1.5 can use `didle --update`; 0.1.6 rc installs see it too.
+- 0.1.4 on Linux and Windows still needs one manual reinstall; 0.1.5 reaches it only by running `didle --update` yourself (0.1.5 has no automatic update check; that arrives in 0.1.6 and 0.1.7); 0.1.6 rc installs see it too.
 - Notes explain the unlock framework (earned automation, account unlock at 3 heroes, hardcore counts double) and the 60 minute play-time cap.
 - Known limits: Windows has had a smoke only; the Andariel class table is TBD until docs/probes/andariel-table-*.md exists.
 
