@@ -2574,6 +2574,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - decisions1210b: record more owner decisions of 2026-12-10 (TASK-30800, merged 2026-12-10, acceptance 1 of 1): Four more owner decisions of 2026-12-10 recorded (Act 3 to 4 auto hop exception to ADR 0036 item 2, park hint, Duriel HF refuted, Den arm); automation-unlocks note. Docs only. <!--sg:agent/decisions1210b-->
 - agent/storagesurvey4: Merge branch 'main' into storagesurvey4 (merged 2026-12-10) <!--sg:agent/storagesurvey4-->
 - gateglobs: narrow G2 and G5 evidence globs (TASK-28317, merged 2026-12-10, acceptance 1 of 1): G2 matches only linux-soak-{soaked}-rc-bound-* and -standin-* write-ups, G5 only update-drill-real-*; gate table for didle-v0.1.6 now G5 MISSING (was PARTIAL), G2 PARTIAL; effective config unchanged. Offline only, not live. <!--sg:agent/gateglobs-->
+- notes018: 0.1.8 release plan and draft notes (TASK-31010, merged 2026-12-10, acceptance 2 of 2): docs/process/didle-0.1.8-plan.md (what ships, what is held, config-hash and evidence implications, re-evidence list) and docs/releases/0.1.8-draft.md written from the merged and queued cards of 2026-12-10 and the prep018 held-branch note. ... <!--sg:agent/notes018-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
