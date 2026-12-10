@@ -46,6 +46,26 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into shipdigest <!--sg:agent/shipdigest-->
+- Merge branch 'main' into radfix <!--sg:agent/radfix-->
+- Merge branch 'main' into decomp64 <!--sg:agent/decomp64-->
+- Merge branch 'main' into necroscope <!--sg:agent/necroscope-->
+- Merge branch 'main' into notes018b <!--sg:agent/notes018b-->
+- Merge branch 'main' into decomp61e <!--sg:agent/decomp61e-->
+- Merge branch 'main' into cutrehearse <!--sg:agent/cutrehearse-->
+- Merge branch 'main' into decomp63 <!--sg:agent/decomp63-->
+- Merge branch 'main' into act3town <!--sg:agent/act3town-->
+- Merge branch 'main' into hopreview <!--sg:agent/hopreview-->
+- Merge branch 'main' into trayfix <!--sg:agent/trayfix-->
+- Merge branch 'main' into glossprop <!--sg:agent/glossprop-->
+- Merge branch 'main' into act34auto <!--sg:agent/act34auto-->
+- Merge branch 'main' into nightpre <!--sg:agent/nightpre-->
+- Merge branch 'main' into decomp62 <!--sg:agent/decomp62-->
+- Merge branch 'main' into decomp61 <!--sg:agent/decomp61-->
+- Merge branch 'main' into towerguard <!--sg:agent/towerguard-->
+- Merge branch 'main' into summfix <!--sg:agent/summfix-->
+- Merge branch 'main' into cfgscope <!--sg:agent/cfgscope-->
+- Merge branch 'main' into hcwire <!--sg:agent/hcwire-->
 - Merge branch 'main' into integcheck <!--sg:agent/integcheck-->
 - Merge branch 'main' into decomp61b <!--sg:agent/decomp61b-->
 - Merge branch 'main' into decomp60 <!--sg:agent/decomp60-->

@@ -59,15 +59,19 @@ func All() map[string]*Script {
 }
 
 // Radament: Sewers 2 has a waypoint (found by walking from Sewers 1 the first time, nav handles the fallback); he
-// stands in Sewers 3 and raises undead. The Book of Skill is a quest item and always taken. The Horadric Scroll chest
+// stands in Sewers 3. His think is the GreaterMummy one (Resurrect2, Bestow, UnHolyBolt): he stands up corpses of
+// undead in reach, including the minions the hero just killed (V decomp63 B3); he has no Raise Skeleton, Poison Nova
+// or Enraged state, and the raise has no count cap. The Book of Skill is a quest item and always taken. The Horadric Scroll chest
 // in the same room is opened by the quest handler, not here.
 func radament() *Script {
 	return withLines(&Script{
 		Name: NameRadament, Act: 2, WP: AreaSewers2, Route: []int{AreaSewers3}, Arena: AreaSewers3,
-		Match:    Match{Class: ClassRadament, UniqueNo: uniqueNoRadament, Name: NameRadament},
-		Anchor:   Anchor{Boss: true},
-		Hazards:  []Hazard{NoPotionLowLife(30), RaisedAdds(5, 12, 10*time.Second)},
-		MinLevel: [3]int{16, 45, 70}, // Normal 16 is his monster level (V monstats), the rest follows the Summoner's spacing (U)
+		Match:   Match{Class: ClassRadament, UniqueNo: uniqueNoRadament, Name: NameRadament},
+		Anchor:  Anchor{Boss: true},
+		Hazards: []Hazard{NoPotionLowLife(30), RaisedAdds(5, 12, 10*time.Second)}, // UNVERIFIED/WRONG BASIS: see decomp63 B3 (numbers are U; he raises corpses, no cap)
+		// UNVERIFIED/WRONG BASIS: see decomp63 B1. His spawn level is 19/52/86 (V decomp63 run: MonStats 16/49/83 plus 3);
+		// 16 is his MonStats level, the Nightmare/Hell floors follow the Summoner's spacing (U). A policy floor, left as is.
+		MinLevel: [3]int{16, 45, 70},
 		Timeout:  8 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Quest: []string{"Book of Skill"}, Kinds: []string{"any"}},
 	})
@@ -75,7 +79,11 @@ func radament() *Script {
 
 // The Summoner: the Arcane Sanctuary is a maze of arms over a void; the waypoint is the arrival point and the
 // Summoner stands at the end of one arm next to his journal. He casts and teleports and has few hit points in Normal
-// (V: 129..172), so the run is mostly about reaching him: Teleport makes it short, walking needs the Explore budget.
+// (game.exe bare spawn V: life 82 / 1417 / 5405 at level 18 / 55 / 80, decomp60 Q7; the earlier "129..172" was the
+// MonStats column, not the spawned life), so the run is mostly about reaching him: Teleport makes it short, walking
+// needs the Explore budget. Resists V (bare spawn, decomp60 Q7): fire, lightning and cold 50 / 50 / 75 (stat 0x27,
+// 0x29, 0x2b), poison and magic 0; no code reads them. He carries Glacial Spike, Frost Nova, Fire Ball, a
+// VampireFirewall and Weaken (decomp60 Q1) and raises nothing.
 // The red portal to the Canyon appears when the journal is touched, which the quest handler does.
 func summoner() *Script {
 	return withLines(&Script{
@@ -85,8 +93,12 @@ func summoner() *Script {
 			Preset:   &PresetRef{Kind: PresetObject, ID: presetJournal, Off: Pt{-3, -3}},
 			Teleport: true, // islands over a void: nav.TeleportTo plans the hops (Teleporter), GoTo is the fallback
 		},
-		Hazards:  []Hazard{NoPotionLowLife(30), RaisedAdds(6, 12, 10*time.Second)},
-		MinLevel: [3]int{24, 50, 70}, // catalog.md boss.summoner
+		// UNVERIFIED/WRONG BASIS: see decomp60 B2. RaisedAdds is inapplicable (he raises nothing, no minions); the
+		// hazard can only fire on the Sanctuary crowd, and no model of his spells exists. Left as is (zero behaviour change).
+		Hazards: []Hazard{NoPotionLowLife(30), RaisedAdds(6, 12, 10*time.Second)},
+		// UNVERIFIED/WRONG BASIS: see decomp60 B3. Hero floors from catalog boss.summoner (U); his own level is
+		// 18 / 55 / 80 (V), so the Nightmare and Hell floors 50 / 70 sit below it. Not measured; left as is.
+		MinLevel: [3]int{24, 50, 70},
 		Timeout:  12 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Kinds: []string{"any"}},
 	})

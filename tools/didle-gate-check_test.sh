@@ -29,9 +29,20 @@ rm docs/releases/0.1.7.md; run; want 1 "notes missing, stable"
 bash "$s" didle-v0.1.8 >out 2>err; [ $? = 2 ] || { echo "FAIL: tag/version mismatch not refused"; fail=1; }
 bash "$s" nonsense >out 2>err; [ $? = 2 ] || { echo "FAIL: bad tag accepted"; fail=1; }
 
+# ship digest: report-only unless gates.json says blocking
+export SHIP_DIGEST=aaaaaaaaaaaa
+mkrel stable; echo "GATE G2: MET" > docs/probes/b-0.1.6-standin-y.md; echo "GATE G2: MET" > docs/probes/b-0.1.6-rc-bound-x.md; : > docs/releases/0.1.7.md
+run; want 0 "no ship_digest recorded"; line 'ship digest: aaaaaaaaaaaa \(no ship_digest'
+jq '.ship_digest="aaaaaaaaaaaa"' release/gates.json > g && mv g release/gates.json; run; want 0 "digest match"; line 'ship digest: aaaaaaaaaaaa matches'
+jq '.ship_digest="bbbbbbbbbbbb"' release/gates.json > g && mv g release/gates.json; run; want 0 "mismatch is report-only"; line '^WARN ship digest aaaaaaaaaaaa differs'
+jq '.ship_digest_blocking=true' release/gates.json > g && mv g release/gates.json; run; want 1 "blocking flag set"
+mkrel rc; run; want 0 "blocking applies to stable only"
+unset SHIP_DIGEST
+
 # the real data parses and the workflow runs both checks
 cd "$root"
 jq -e '(.gates[]|select(.id=="G5").files)==["docs/probes/update-drill-real-*.md"] and (.gates[]|select(.id=="G2").files|all(test("rc-bound|standin")))' release/gates.json >/dev/null || { echo "FAIL: G2/G5 globs not narrowed"; fail=1; }
+jq -e '.ship_digest_blocking == false' release/gates.json >/dev/null || { echo "FAIL: ship_digest_blocking must be false in 0.1.8"; fail=1; }
 jq -e '.config_hash and (.gates | length == 8)' release/gates.json >/dev/null || { echo "FAIL: release/gates.json shape"; fail=1; }
 jq -e '.gates[] | select(.id=="G4") | (.files[0] | test("windows-smoke")) and (.files | length == 1)' release/gates.json >/dev/null || { echo "FAIL: G4 must need the Windows smoke only"; fail=1; }
 grep -q 'effcfg --app --check' .github/workflows/didle-release.yml || { echo "FAIL: workflow lacks effcfg check"; fail=1; }
