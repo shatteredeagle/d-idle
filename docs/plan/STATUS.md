@@ -185,6 +185,7 @@
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
+| decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
@@ -266,6 +267,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bbf2aa947 12-10 12:20 `Merge agent/decomp61b: Merge branch 'main' into decomp61b` (decomp61b)
+- 235859ad6 12-10 12:17 `Merge branch 'main' into decomp61b` (-)
 - d02c018b6 12-10 12:13 `Merge agent/decomp60: Merge branch 'main' into decomp60` (decomp60)
 - 419a36ad8 12-10 12:11 `Merge branch 'main' into decomp60` (-)
 - 9026d45e1 12-10 11:59 `Merge agent/notes018: Merge branch 'main' into 31010` (notes018)
@@ -274,6 +277,4 @@
 - ae3a62dd6 12-10 11:54 `Merge branch 'main' into gateglobs` (-)
 - 25bfdb1d0 12-10 11:54 `Merge agent/storagesurvey4: Merge branch 'main' into storagesurvey4` (storagesurvey4)
 - 3793a3ab1 12-10 11:52 `Merge branch 'main' into storagesurvey4` (-)
-- 1752b123f 12-10 11:52 `Merge agent/decisions1210b: decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm` (decisions1210b)
-- d2144d0ae 12-10 11:35 `Merge branch 'main' into decomp60` (-)
 <!-- statusgen:end -->
