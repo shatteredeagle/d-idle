@@ -1,0 +1,10 @@
+0 clawviper3 18 0 0 100 6 10 0 A1
+1 clawviper3 36 0 0 100 18 21 0 A1
+2 clawviper3 67 0 0 100 45 53 0 A1
+0 clawviper2 15 0 1 100 0 12 0 A1
+1 clawviper2 36 0 1 100 1 37 0 A1
+2 clawviper2 67 0 1 100 3 91 0 A1
+1 maggotbaby1 36 0 3 5 4 4 50 A1
+2 maggotbaby1 67 0 3 5 11 11 50 A1
+1 maggotbaby3 36 0 3 5 4 4 50 A1
+2 maggotbaby3 67 0 3 5 11 11 50 A1
