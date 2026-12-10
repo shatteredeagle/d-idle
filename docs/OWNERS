@@ -149,6 +149,7 @@ backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-
 backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint
+cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
@@ -581,6 +582,7 @@ internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
+internal/buildlint/  credit-runner  buildlint8
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  live-agent  palskills

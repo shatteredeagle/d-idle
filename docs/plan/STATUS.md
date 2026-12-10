@@ -223,6 +223,7 @@
 | classaudit-assassin | proposed | - | `docs/research/class-audit-assassin-2026-12-10.md` | - |
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
+| buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
@@ -297,6 +298,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
+- 6cb8b2d5d 12-10 15:37 `Merge branch 'main' into buildlint8` (-)
 - e539e3ad2 12-10 15:37 `Merge agent/audit-necro: Merge branch 'main' into necroaudit2` (audit-necro)
 - ee80fd587 12-10 15:36 `Merge branch 'main' into necroaudit2` (-)
 - 05ea23d3a 12-10 15:34 `Merge agent/riskreg: riskreg: earned-run risk register Acts 1 to 5` (riskreg)
@@ -305,6 +308,4 @@
 - 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
 - c35f8ec71 12-10 14:50 `Merge agent/decomp61c: Merge branch 'main' into decomp61c` (decomp61c)
 - a617bb621 12-10 14:48 `Merge branch 'main' into decomp69` (-)
-- 5c0caee2b 12-10 14:48 `Merge branch 'main' into TASK-40710` (-)
-- 85f92d09c 12-10 14:48 `Merge branch 'main' into decomp68` (-)
 <!-- statusgen:end -->
