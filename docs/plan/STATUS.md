@@ -306,6 +306,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7de30e895 12-10 17:37 `Merge agent/g1status: Merge branch 'main' into g1status` (g1status)
+- d7dd427f9 12-10 17:36 `Merge branch 'main' into g1status` (-)
 - 71eefa8d3 12-10 17:36 `Merge agent/runegap: Merge branch 'main' into runegap` (runegap)
 - 02c265ce1 12-10 17:35 `Merge branch 'main' into runegap` (-)
 - 7c030d9ed 12-10 17:32 `Merge agent/g7faithful: Merge branch 'main' into g7faithful` (g7faithful)
@@ -314,6 +316,4 @@
 - da0f1a265 12-10 17:29 `Merge branch 'main' into decomp77` (-)
 - d09173a57 12-10 17:25 `Merge agent/decomp76: Merge branch 'main' into decomp76` (decomp76)
 - 8645d824c 12-10 17:23 `Merge branch 'main' into decomp76` (-)
-- 1c335a8ba 12-10 17:23 `Merge agent/clvl30: Merge branch 'main' into clvl30` (clvl30)
-- eb3c53e6e 12-10 17:22 `Merge branch 'main' into clvl30` (-)
 <!-- statusgen:end -->
