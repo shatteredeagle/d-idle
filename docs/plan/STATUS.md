@@ -244,6 +244,7 @@
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
+| nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -315,6 +316,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2185a1f10 12-10 18:51 `Merge agent/nextprs: Merge branch 'main' into nextprs` (nextprs)
+- e1b005291 12-10 18:49 `Merge branch 'main' into nextprs` (-)
 - a2b3eef17 12-10 18:48 `Merge agent/native-ui-plan: Merge branch 'main' into nativeuiplan` (native-ui-plan)
 - e4c676503 12-10 18:46 `Merge branch 'main' into nativeuiplan` (-)
 - a863e73b9 12-10 18:43 `Merge agent/handoff: Merge branch 'main' into handoff` (handoff)
@@ -323,6 +326,4 @@
 - 97c14e3ff 12-10 18:39 `Merge branch 'main' into decomp79` (-)
 - 33cd9ca0d 12-10 18:36 `Merge agent/phonehome: Merge branch 'main' into phonehome` (phonehome)
 - ae71aeb17 12-10 18:35 `Merge branch 'main' into phonehome` (-)
-- 822b28248 12-10 18:28 `Merge agent/navstuck: Merge branch 'main' into TASK-46301` (navstuck)
-- b58eaf09d 12-10 18:27 `Merge branch 'main' into TASK-46301` (-)
 <!-- statusgen:end -->
