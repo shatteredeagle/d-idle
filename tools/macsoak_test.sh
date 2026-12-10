@@ -18,7 +18,7 @@ rec() {
     if [ -n "$6" ]; then echo "2026-12-09 11:00:00 plan name=x source=$6 stat=0 skill=0 ts=$ts"; else echo "2026-12-09 11:00:00 plan unavailable ts=$ts"; fi
     echo "2026-12-09 11:00:00 trip ts=$ts autoalloc=$7 merc=$8 def=$9 br=${12:+$((1000 + ${12}))} measured=${10} flags=${11} torso=${13-1}"; } >> "$d/samples.log"
 }
-v() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 8-tripwires=\(.*\) (deaths.*/\1/p'; }
+v() { "$here/macsoak.sh" --verdict-only "$tmp/$1" | sed -n 's/.* 8-tripwires=\(.*\) 9-config=.*/\1/p'; }
 want_pass() { r=$(v "$1"); [ "$r" = PASS ] || fail "$1: want PASS, got $r"; }
 want_fail() { r=$(v "$1"); case $r in "FAIL("*"$2"*) ;; *) fail "$1: want FAIL containing '$2', got $r" ;; esac; }
 want_na() { r=$(v "$1"); [ "$r" = NA ] || fail "$1: want NA, got $r"; }
@@ -123,6 +123,45 @@ rc=0; TRIP_M10_S=1 "$here/macsoak.sh" --bundle "$tmp/fb" --game /g --name H --cl
 [ -f "$tmp/fb/didle.stopped" ] || fail "live abort did not run didle stop"
 grep -q 'TRIPWIRE: m10' "$tmp/live/samples.log" || fail "no TRIPWIRE line"
 grep -q 'ABORTED by tripwire' "$tmp/live/verdict.txt" || fail "verdict has no ABORTED line"
+
+# binding (card soakbind): a fake effcfg prints a hash that depends on --state, so the effective and expected hashes differ
+# exactly when the state dir changes the config; the verdict's 9-config is judged from the `binding` lines.
+cat > "$tmp/effcfg" <<'F'
+#!/bin/sh
+h=aaaaaaaaaaaa; chk=0
+for a in "$@"; do case $a in --state) st=1 ;; --check) chk=1 ;; esac; done
+[ -z "${st:-}" ] || [ ! -f "$EFF_TUNED" ] || h=bbbbbbbbbbbb
+printf '{\n  "app": true,\n  "hash": "%s"\n}\n' "$h"
+exit "$EFF_CHK"
+F
+chmod +x "$tmp/effcfg"
+mkdir -p "$tmp/fb/data/instances/1/state"
+cat > "$tmp/fb/didle" <<'F'
+#!/bin/sh
+case $1 in
+  --version) echo "didle 0.1.6 (bot commit 1767faa24f671d28bb8d724fca3ad3db8e7fd1b8)" ;;
+  --background) echo started ;;
+  status) echo '{"level":"running","running":true,"dashboard":"http://127.0.0.1:1","log_dir":""}' ;;
+  stop) echo stopped ;;
+esac
+F
+git -C "$tmp" init -q repo; git -C "$tmp/repo" -c user.name=t -c user.email=t@t commit -q --allow-empty -m x
+bc=$(git -C "$tmp/repo" rev-parse HEAD)
+sed -i "s/1767faa24f671d28bb8d724fca3ad3db8e7fd1b8/$bc/" "$tmp/fb/didle"
+runb() { # NAME TUNED(0|1) CHK(0|1)
+  rm -f "$tmp/tuned"; [ "$2" = 0 ] || : > "$tmp/tuned"
+  EFF_TUNED="$tmp/tuned" EFF_CHK=$3 "$here/macsoak.sh" --bundle "$tmp/fb" --game /g --name H --class Sorceress --hours 1 --samples 1 --interval 1 --settle 0 \
+    --effcfg-bin "$tmp/effcfg" --effcfg-repo "$tmp/repo" --bundle-sha256 abc123 --out "$tmp/$1" >/dev/null 2>&1 || true
+}
+c9() { sed -n 's/.* 9-config=\(.*\) (deaths.*/\1/p' "$tmp/$1/verdict.txt" | head -n 1; }
+runb bindok 0 0;  [ "$(c9 bindok)" = PASS ] || fail "binding ok: got $(c9 bindok)"
+grep -q 'bundle_sha256=abc123' "$tmp/bindok/BINDING.md" || fail "BINDING.md lacks the bundle sha"
+grep -q 'planned 1 samples x 1s' "$tmp/bindok/BINDING.md" || fail "BINDING.md lacks the planned duration"
+grep -q 'ran 1 of 1 samples' "$tmp/bindok/verdict.txt" || fail "verdict lacks ran K of N"
+runb bindmis 1 0; case $(c9 bindmis) in "FAIL(cfg bbbbbbbbbbbb != expected aaaaaaaaaaaa"*) ;; *) fail "binding mismatch: got $(c9 bindmis)" ;; esac
+runb bindchk 0 1; case $(c9 bindchk) in "FAIL(features check fail"*) ;; *) fail "binding features: got $(c9 bindchk)" ;; esac
+mkdir "$tmp/bindnone"; printf 'x sample 1 of 1\n' > "$tmp/bindnone/samples.log"
+[ "$("$here/macsoak.sh" --verdict-only "$tmp/bindnone" | sed -n 's/.* 9-config=\([A-Z]*\).*/\1/p')" = UNKNOWN ] || fail "no binding line must be UNKNOWN"
 
 # the thresholds are one table at the top of the script
 grep -q 'TRIP_H1_CLVL=\${TRIP' "$here/macsoak.sh" || fail "threshold table missing"

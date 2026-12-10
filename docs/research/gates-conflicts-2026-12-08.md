@@ -32,3 +32,7 @@ Ten more same-value-different-names pairs are listed in the synthesis (section 4
 3. Andariel start level: `actgates.json` rows; rewrite `tags.level`.
 4. Den and the Forgotten quest: the campaign knobs/entries; legacyFloor is display text.
 5. Death counters: keep step and goal units, document in `docs/knobs.md`.
+
+## 4. Resolution (card gateown, 2026-12-10)
+
+One owner per gate number is now recorded in `data/gates/owners.json` and checked by `TestGateOwnersRegistry` (every named file and key exists). Data and a test only; `go run ./cmd/effcfg --app --check` still holds config bfaf8094fdc6 (V, run before and after). Status per row: 2 pinned (act2 golden test), 3, 5, 6 display copies, 7, 8 different units, 4 closed (tag text already fixed). Row 1 stays OPEN: making readiness.json `kit.minResist` (10/30) follow `leveler/resistgate.go` (20/25 post-penalty) changes board words and needs a decision, so it was not touched.
