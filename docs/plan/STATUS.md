@@ -158,6 +158,7 @@
 | labdriver2 | proposed | - | `tools/labdriver`<br>`docs/process/labdriver-migration.md` | - |
 | bossnotes57 | proposed | - | `internal/boss/act1.go`<br>`internal/boss/encounters.json` | - |
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
+| decomp58c | in-progress | - | `docs/research/decomp58c-duriel-hf-verify-2026-12-10.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
 | winsoft | in-progress | - | `release/gates.json`<br>`docs/process/didle-promote-rc-to-stable.md`<br>`docs/process/soak-gates.md`<br>`docs/contracts/soak-gates.md`<br>`tools/didle-gate-check_test.sh` | - |
@@ -253,6 +254,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c7b27887 12-10 10:51 `Merge agent/decomp58c: Merge branch 'main' into decomp58c` (decomp58c)
+- dd294e599 12-10 10:49 `Merge branch 'main' into decomp58c` (-)
 - 015ea2ea4 12-10 10:48 `Merge agent/storagesurvey2: Merge branch 'main' into storagesurvey2` (storagesurvey2)
 - 0a12da8dc 12-10 10:45 `Merge branch 'main' into storagesurvey2` (-)
 - f5ac56793 12-10 10:40 `Merge agent/g7synth: Merge branch 'main' into g7synth` (g7synth)
@@ -261,6 +264,4 @@
 - 1851e837b 12-10 10:39 `Merge agent/andyfix: Merge branch 'main' into bossnotes57` (andyfix)
 - 8721fdd9f 12-10 10:35 `Merge branch 'main' into g7synth` (-)
 - eba4e760e 12-10 10:35 `Merge branch 'main' into decomp58` (-)
-- 8b68bbfee 12-10 10:34 `Merge branch 'main' into winsoft` (-)
-- 500a670ee 12-10 10:34 `Merge branch 'main' into bossnotes57` (-)
 <!-- statusgen:end -->
