@@ -1,10 +1,11 @@
 ---
 id: TASK-27371
 title: 'cardretire: retire six superseded cards by owner decision'
-status: In Progress
+status: Done
 assignee:
   - user
 created_date: '2026-12-10T15:00:00Z'
+updated_date: '2026-12-10T14:06:00Z'
 labels:
   - docs
   - chore
