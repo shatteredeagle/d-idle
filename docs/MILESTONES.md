@@ -45,16 +45,16 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 632 | 201 | 21 | 2 | 295 | 0 | 113 | 32% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 640 | 201 | 22 | 2 | 299 | 0 | 116 | 31% | 2026-12-10 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-1 Friends build | 57 | 50 | 0 | 1 | 1 | 0 | 1 | 88% | 2026-12-10 | 14 | TASK-28317 gateglobs, TASK-120 ghcrpublish |
 | m-5 Vault tabs | 40 | 34 | 0 | 0 | 5 | 0 | 1 | 85% | 2026-12-10 | 1 | TASK-1333 fam-vaulttabs |
-| m-10 Backlog and merge tooling | 34 | 27 | 2 | 0 | 5 | 0 | 0 | 79% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c |
+| m-10 Backlog and merge tooling | 35 | 27 | 3 | 0 | 5 | 0 | 0 | 77% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
 | m-16 Quests and navigation | 127 | 109 | 6 | 0 | 4 | 0 | 7 | 86% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
-| m-18 Upstream PRs (decomp) | 117 | 108 | 7 | 0 | 1 | 0 | 1 | 92% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
-| m-21 Bot core and arbiter | 160 | 132 | 3 | 0 | 14 | 0 | 8 | 82% | 2026-12-10 | 28 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
-| m-23 Lab ops and tooling | 32 | 24 | 0 | 0 | 1 | 0 | 7 | 75% | 2026-12-10 | 11 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
-| m-24 Research and reviews | 71 | 63 | 2 | 0 | 4 | 0 | 1 | 89% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-1512 didlestatus |
+| m-18 Upstream PRs (decomp) | 122 | 108 | 12 | 0 | 1 | 0 | 1 | 89% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
+| m-21 Bot core and arbiter | 160 | 132 | 3 | 1 | 15 | 0 | 6 | 82% | 2026-12-10 | 25 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
+| m-23 Lab ops and tooling | 34 | 24 | 0 | 1 | 1 | 0 | 8 | 71% | 2026-12-10 | 5 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-24 Research and reviews | 72 | 63 | 3 | 0 | 4 | 0 | 1 | 88% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-34150 glossprop |
 | m-25 Fidelity gates | 31 | 21 | 0 | 0 | 1 | 0 | 2 | 68% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57 |
 | m-15 Town and economy | 65 | 51 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 124 | 122 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-09 | 1 | TASK-23901 planrespecgold |
