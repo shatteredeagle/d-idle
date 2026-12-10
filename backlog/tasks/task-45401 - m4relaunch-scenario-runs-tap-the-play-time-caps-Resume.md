@@ -13,6 +13,7 @@ priority: medium
 ordinal: 25638000
 card: "m4relaunch"
 no_milestone: "tooling fix for the M4 earned runs"
+result: "Tapper POSTs /api/playcap/resume every D2SCEN_PLAYCAP_RESUME_S virtual s (default 600); TestRunResumeTapsOnTheVirtualCadence fails without RunResume. go vet and go test cmd/d2scenario pass. Not verified live until the M4 relaunch logs show resumes."
 branch: agent/m4relaunch
 lane: next
 verified: U
