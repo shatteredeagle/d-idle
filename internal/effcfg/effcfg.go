@@ -405,6 +405,7 @@ func tablesHash() (string, error) {
 
 func (c Config) hash() string {
 	c.Hash = ""
+	c.Warnings = nil        // environment-dependent notes (D2BOT_RUN, ...) are not part of the config identity
 	b, _ := json.Marshal(c) // maps marshal sorted: deterministic
 	s := sha256.Sum256(b)
 	return hex.EncodeToString(s[:])[:12]
