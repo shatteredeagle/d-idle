@@ -750,7 +750,7 @@ func (o objectAdapter) toTrueTomb(ctx context.Context) error {
 		}
 		return err
 	}
-	if err := findTrueTomb(ctx, area, o.nv.ExitTo, has, explore); err != nil {
+	if err := findTrueTomb(ctx, area, o.nv.ExitTo, has, explore, o.tombHint); err != nil {
 		return err
 	}
 	// The orifice is a unit only once its room is up (V devp28 doc: `debug rooms up`; V run 20261125-192625: "object class 152
@@ -770,6 +770,28 @@ func (o objectAdapter) toTrueTomb(ctx context.Context) error {
 		}
 	}
 	return nil
+}
+
+// tombHint reads the true tomb from the act record (d2.StaffTombLevel); 0 when the reader or the pointer chain fails.
+func (o objectAdapter) tombHint() int {
+	if o.e == nil {
+		return 0
+	}
+	r, ok := o.e.Read.(interface {
+		StaffTombLevel(player uint32) (int, error)
+	})
+	if !ok {
+		return 0 // the d2d backend may not offer it (U): the old scan runs
+	}
+	s, err := o.e.Snapshot()
+	if err != nil || s.Player == nil {
+		return 0
+	}
+	lv, err := r.StaffTombLevel(s.Player.Addr)
+	if err != nil {
+		return 0
+	}
+	return lv
 }
 
 // orificePreset is where the level map puts the orifice of the true tomb.
