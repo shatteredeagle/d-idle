@@ -988,6 +988,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [merc-aura-issue.md](upstream/drafts/merc-aura-issue.md): Issue draft (local, NOT posted): the merc's own life regeneration (stat 0x4a); friendly auras on the merc... (status: draft 2026-11-15 (card decomp26, P10). Nothing posted. Source: `docs/research/merc2-trace.md` D1 to D3,...)
 - [missile-block.md](upstream/drafts/missile-block.md): Draft (local, NOT posted): "A monster missile with no physical damage cannot be blocked" (P06) (status: 2026-11-15 (card prfix6, supersedes the r3 text of decomp26). Fork branch `fid/missile-block-r4` (private...)
 - [revive-mode-issue.md](upstream/drafts/revive-mode-issue.md): Issue draft (local, NOT posted): a raised monster plays its ResurrectMode, d2d puts it in NU (status: draft 2026-11-15 (card decomp26, P09). Nothing posted, no fork branch. Source:...)
+- [sandraider-fire-hit.md](upstream/drafts/sandraider-fire-hit.md): Draft (local, NOT posted): "Fire Hit rolls with A1's rating until a roll of the swing has hit" (status: r2 2026-12-10 (card decomp61c). Replaces the one-line r1 of decomp61 (A1 on every roll), which decomp61b...)
 - [swing-start.md](upstream/drafts/swing-start.md): Draft (local, NOT posted): "A player's swing starts at its weapon's start frame and strikes on game.exe's... (status: r3, **verified PASS after wording fixes (second pass, TASK-418:...)
 - [warp-arrival.md](upstream/drafts/warp-arrival.md): Draft (local, NOT posted): "A warp lands on the free subtile nearest its unit, as FUN_005550b0" (status: r2, ready for the second verifier pass (prwarp, TASK-372, 2026-11-12). Branch `fid/warp-arrival-r2` on the...)
 - [warp-walk-plan.md](upstream/drafts/warp-walk-plan.md): Draft (local, NOT posted): "A clicked warp's walk is planned to its tile unit" (status: r3b, **recheck of two items by the verifier** (the second pass, verifier2-p02-2026-11-15.md, asked: an...)
@@ -1129,11 +1130,12 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [contracts-after-openspec.md](process/contracts-after-openspec.md): Contracts after OpenSpec: design (status: PROPOSAL, 2026-11-04 (job contractsdesign, docs only). Nothing here is applied. It refines stages 3 to 5...)
 - [coordinator-efficiency.md](process/coordinator-efficiency.md): Coordinator efficiency checklist (status: current (TASK-310; source: docs/research/project-review-2026-11-10.md section 6 and...)
 - [credit.md](process/credit.md): Credit for work carried upstream (status: current (card creditkit, approved by the maintainer 2026-11-02).)
+- [cut-0.1.7-rehearsal-2026-12-10.md](process/cut-0.1.7-rehearsal-2026-12-10.md): 0.1.7 stable cut: rehearsal (2026-12-10) (status: record of a dry run; nothing was tagged, pushed or dispatched. Plan: didle-cut-0.1.7-from-rc.md. Tags: V =...)
 - [d2d-worker-host.md](process/d2d-worker-host.md): d2d worker host (status: moved to the private ops repo (d2lod-ops, `docs/process/d2d-worker-host.md`). Not part of the public tree.)
 - [d2dfarm.md](process/d2dfarm.md): d2dfarm: distributed d2d test nodes (status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden...)
 - [dark-launch.md](process/dark-launch.md): Dark-launch rule: sandbox first, graduate fast, the ledger never grows (status: current, but the EXCEPTION path since 2026-11-28: new work ships on by default (fast-lane.md, card...)
 - [darklaunch-review-2026-12-07.md](process/darklaunch-review-2026-12-07.md): Dark-launch review, 2026-12-07 (proposal, owner approves once) (status: proposal. Card dlreview1207. Nothing changed: no knob, default, date or ledger row. Tags: V = read from a...)
-- [didle-0.1.8-plan.md](process/didle-0.1.8-plan.md): d.idle 0.1.8 release plan (status: plan, written 2026-12-10 from card results (S: read from the cards and `git log`, not re-run). Nothing is...)
+- [didle-0.1.8-plan.md](process/didle-0.1.8-plan.md): d.idle 0.1.8 release plan (status: plan, written 2026-12-10, refreshed 2026-12-10 (notes018b) from card results (S: read from the cards and...)
 - [didle-cut-0.1.7-from-rc.md](process/didle-cut-0.1.7-from-rc.md): Cutting d.idle 0.1.7 from the 0.1.6 rc code (2026-12-10) (status: analysis, docs only, nothing tagged, pushed or run. Tags: V = read or run this session (file, script or...)
 - [didle-promote-rc-to-stable.md](process/didle-promote-rc-to-stable.md): Promoting d.idle from rc to stable (checklist, 2026-12-10) (status: plan, docs only, nothing run. Tags: V = read in the named file or script this session, S = derived from V...)
 - [dispatcher-brief-proposed.md](process/dispatcher-brief-proposed.md): Dispatcher brief, proposed replacement (agent ROADMAP, 2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
@@ -1268,6 +1270,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `probes/`
 
+- [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)

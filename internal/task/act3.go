@@ -246,7 +246,8 @@ func guardianNodes() []Node {
 
 // The red portal. It exists only in the game of the kill (S Kolbot), so this group owns a kill of its own that ignores
 // the reader: a restarted bot that finds the quest Done but the world still in act 3 fights Mephisto again (U: he
-// respawns in a new game).
+// respawns in a new game). Killed but standing elsewhere (a chores trip to town after the kill) the first step goes back
+// to Durance 3 (x.Travel: town portal or route) and only then takes the portal; no workaround for a new game.
 func act3HopNodes() []Node {
 	q := QAct3Done
 	done := func(w World) bool { return w.Act >= 4 }
@@ -254,7 +255,7 @@ func act3HopNodes() []Node {
 	portal := StepInteract(id(q, "portal"), "Take the red portal", "red portal", done, func(w World) bool { return w.Killed[BossMephisto] && w.Area == Durance3 })
 	portal.Evidence = done // not needed before Mephisto is dead is no evidence of a trip (see hopNodes)
 	return []Node{
-		{Step: withReady(StepTravelA2(id(q, "to"), "Go to Durance of Hate 3", Durance3, func(w World) bool { return done(w) || w.Killed[BossMephisto] }), gatePotions(28, "Mephisto needs clvl 28", minPotions, q))},
+		{Step: withReady(StepTravelA2(id(q, "to"), "Go to Durance of Hate 3", Durance3, func(w World) bool { return done(w) || (w.Killed[BossMephisto] && w.Area == Durance3) }), gatePotions(28, "Mephisto needs clvl 28", minPotions, q))},
 		req(Node{Step: kill}, id(q, "to")),
 		{Step: portal},
 	}
