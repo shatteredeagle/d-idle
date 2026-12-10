@@ -17,6 +17,7 @@ ADR 0036 made the hero wait for the player at the first player-owned wall, so a 
 2. **Hard gates for the stable release (D).** The Windows 8 h soak is not a hard gate; a Windows smoke is enough. The Linux and macOS 8 h soaks and the Andariel table (8 of 10 per class on the shipped engine) stay hard gates.
 3. **Night window (D).** the worker host allows unlimited concurrent heavy lab runs from 00:00 to 08:30 EST. This replaces 23:00 to 07:00 and the 3-run cap of ADR 0027 for heavy lab runs. Per-package nice 19 work stays allowed at any hour.
 4. **Stand-in h4 floor (C).** The stand-in h4 floor is record-only: it is written to the run record and gates nothing. A coordinator choice; the owner may overrule it.
+5. **Stable plan (D).** Stable 0.1.7 is the 0.1.6 rc contents with only version, seq 8, channel stable and notes changed, so evidence bound to commit 1767faa24 and config hash bfaf8094fdc6 carries over. Config-hash-changing branches (opener1 Sorceress default build, andyarms dark Andariel knobs) are held until after the cut and ship in 0.1.8.
 
 ## Consequences
 
