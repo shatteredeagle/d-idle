@@ -18,8 +18,11 @@ lane: next
 verified: U
 owns:
   - "tools/winsoak.sh"
+  - "tools/winsoak-win.ps1"
+  - "docs/probes/windows-soak-0.1.6-2026-12-10.md"
 exclusive: []
 contracts: []
+result: "Verified live on the owner Windows PC: the 0.1.6 smoke ran 30 of 30 samples and passed all checks but clean-stop (a didle.exe lingered 45 s after stop); G4 PARTIAL, probe doc windows-soak-0.1.6-2026-12-10.md. Four script bugs fixed."
 ---
 
 ## Description
@@ -30,5 +33,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 winsoak smoke gets past the drill-folder step on a real Windows PC
+- [x] #1 winsoak smoke gets past the drill-folder step on a real Windows PC
 <!-- AC:END -->
