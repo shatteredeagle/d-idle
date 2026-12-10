@@ -187,6 +187,7 @@
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | summfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-30510 - summfix-summoner-script-comments.md` | - |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
+| act34auto | proposed | - | `data/questboard/act3.json`<br>`internal/questboard/auto.go`<br>`internal/questboard/auto_hop_test.go`<br>`internal/questboard/def.go`<br>`internal/questboard/desk.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`docs/questboard.md`<br>`internal/watch/testdata/quests/` | - |
 | decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
 | decomp61 | in-progress | - | `docs/research/decomp61-fire-hit-tohit-2026-12-10.md`<br>`tools/emu/d61_*`<br>`docs/research/data/decomp61-*` | - |
 | decomp61b | in-progress | - | `docs/research/decomp61b-fire-hit-verify-2026-12-10.md` | - |
@@ -277,6 +278,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 329ccf133 12-10 13:20 `Merge agent/act34auto: Merge branch 'main' into act34auto` (act34auto)
+- 71792a8f0 12-10 13:17 `Merge branch 'main' into act34auto` (-)
 - 3a3f0f1ce 12-10 13:17 `Merge agent/nightpre: Merge branch 'main' into nightpre` (nightpre)
 - d3b4f18ca 12-10 13:13 `Merge branch 'main' into nightpre` (-)
 - 5b200690d 12-10 13:08 `Merge agent/decomp62: Merge branch 'main' into decomp62` (decomp62)
@@ -285,6 +288,4 @@
 - ca2be4946 12-10 13:07 `Merge agent/winfix: Merge branch 'main' into winpsfix` (winfix)
 - 4fada7ed7 12-10 12:59 `Merge branch 'main' into decomp62` (-)
 - d4b6ed126 12-10 12:59 `Merge branch 'main' into decomp61` (-)
-- c049a026a 12-10 12:59 `Merge branch 'main' into towerguard` (-)
-- a71e636a5 12-10 12:59 `Merge branch 'main' into winpsfix` (-)
 <!-- statusgen:end -->
