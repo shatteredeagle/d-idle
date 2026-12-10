@@ -2,6 +2,8 @@
 
 > status: r2 2026-12-10 (card decomp61c). Replaces the one-line r1 of decomp61 (A1 on every roll), which decomp61b showed wrong for Sand Raiders 6 to 10. r3 2026-12-10 (card decomp61e): after the second verification (decomp61d, VERIFIED WITH CHANGES) the clang-tidy names, comments, world-tick test and open items are fixed. Fork branch `didle/sandraider-firehit-pr` `0bedda797` (private remote), one commit on upstream main `c4a656da1`. Nothing is posted or pushed upstream; waits for the owner.
 
+Posted 2026-12-10: https://github.com/psi29a/d2decomped/pull/1034 (head shatteredeagle/d2decomped sandraider-firehit-pr, re-authored with the owner noreply identity).
+
 PR title (when cleared): `Fire Hit's to-hit: A1's rating first, S1's after a hit in the swing`
 
 ## What changes
