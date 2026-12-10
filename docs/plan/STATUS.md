@@ -338,14 +338,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8a94f37a8 12-10 08:33 `Merge agent/updrun: updrun: real 0.1.5 to 0.1.6 drill record, updatedrill --channel rc` (updrun)
 - 09ae84c73 12-10 08:33 `Merge agent/resistown: Merge branch 'main' into resistown` (resistown)
 - eaaecd30e 12-10 08:33 `Merge agent/stat35: Merge branch 'main' into stat35` (stat35)
+- e8c76daf0 12-10 08:29 `Merge branch 'main' into updrun` (-)
 - d616dfe43 12-10 08:29 `Merge branch 'main' into resistown` (-)
 - 41aaf1b61 12-10 08:29 `Merge branch 'main' into stat35` (-)
 - 4f57a3413 12-10 08:25 `Merge agent/act2off: Merge branch 'main' into act2off` (act2off)
 - 688542ad8 12-10 08:23 `Merge branch 'main' into act2off` (-)
 - 7d5dbac33 12-10 08:23 `Merge agent/drills: Merge branch 'main' into drills` (drills)
 - 0db9af646 12-10 08:21 `Merge branch 'main' into drills` (-)
-- d9c08f7a0 12-10 08:17 `Merge agent/denarm: Merge branch 'main' into denarm` (denarm)
-- de5d6691b 12-10 08:17 `Merge agent/gateown: Merge branch 'main' into gateown` (gateown)
 <!-- statusgen:end -->
