@@ -1484,6 +1484,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
 - [m4-act2-arming-fix.md](probes/m4-act2-arming-fix.md): M4 earned Act 2 runs: the play-time cap park and its fix (2026-12-10)
 - [m4-act2-status-2026-12-10.md](probes/m4-act2-status-2026-12-10.md): M4 Act 2 earned runs: status at 17:41 EST, 2026-12-10
+- [m4-navstuck-2800-2026-12-10.md](probes/m4-navstuck-2800-2026-12-10.md): M4 nav-stuck lines, Act 2 earned run seed 2800 (2026-12-10) (status: read-only analysis of the M4 job logs; no run was touched.)
 - [mac-app-2026-12-04.md](probes/mac-app-2026-12-04.md): Probe: d.idle.app and the dmg on the Mac (2026-12-04) (status: current. Card `macapp`; design ../research/mac-installer-2026-12-04.md. Everything below ran on the Mac...)
 - [mac-app-build3-2026-12-05.md](probes/mac-app-build3-2026-12-05.md): Probe: kit3 for the next notarized d.idle.app (2026-12-05) (status: current. Card `macbuild3`. Follows mac-menubar-2026-12-05.md. The Mac is the M4 mini (macOS 27). Tags V...)
 - [mac-app-build5-2026-12-05.md](probes/mac-app-build5-2026-12-05.md): Probe: kit5 for the next notarized d.idle.app, with the GUI drill (2026-12-05) (status: current. Card `macbuild5`. Follows mac-app-build3-2026-12-05.md and tray-quit-2026-12-05.md. The Mac is...)
