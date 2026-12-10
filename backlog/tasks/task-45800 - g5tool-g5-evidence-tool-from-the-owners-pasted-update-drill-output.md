@@ -15,6 +15,7 @@ dependencies: []
 priority: medium
 ordinal: 458000
 card: "g5tool"
+branch: agent/g5tool
 owns:
   - "tools/updatedrill-evidence.sh"
   - "tools/updatedrill-evidence_test.sh"
