@@ -156,7 +156,6 @@
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
 | decomp57 | in-progress | - | `docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md`<br>`tools/emu/d57_*`<br>`docs/research/data/decomp57-*`<br>`docs/research/boss-fidelity-static-2026-12-04.md`<br>`docs/research/boss-fidelity-2026-12-04.md`<br>`docs/research/boss1-trace.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md`<br>`docs/research/priorart/engine-knowledge-2026-12-05.md` | - |
 | labdriver2 | proposed | - | `tools/labdriver`<br>`docs/process/labdriver-migration.md` | - |
-| parkhint | in-progress | - | `internal/questboard/parkhint.go`<br>`internal/questboard/parkhint_test.go`<br>`cmd/d2bot/playcapwire.go`<br>`cmd/d2bot/playcapwire_test.go`<br>`backlog/tasks/task-27540*` | - |
 | bossnotes57 | proposed | - | `internal/boss/act1.go`<br>`internal/boss/encounters.json` | - |
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
