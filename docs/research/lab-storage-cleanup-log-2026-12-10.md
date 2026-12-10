@@ -558,3 +558,182 @@ Cold disk after: 66 percent used, 1.6 TB free. Root disk after the moves: 173 GB
 | ~/code/d2lod-wt/etdata | $D2_COLD_DIR/etdata/code/d2lod-wt/etdata | 703 | 0.656 |
 
 To restore one: `rsync -rt $D2_COLD_DIR/<area>/<path>/ <old path>/` and remove the stub. Not moved though large (needs owner): the earned-run summaries (30.9 GB, read by compare scripts), the tick run dirs (9.0 GB, 2 days old), the act*refresh dirs (2.3 GB), the fork build trees and fork worktrees (hot dir), the slots pg-pg dirs (hot dir), the d2d-lab pv, pv3 and featuresoak dirs (registered worktrees or referenced).
+
+## 7. Pass 3 (owner approved removing the old fork leftovers and the labrun mirror, 2026-12-10)
+
+### 7a. Fork worktrees: 111 removed with plain `git worktree remove` (no --force). Each was clean, its HEAD was contained in a ref of the fork private remote after a fresh fetch (recoverable from there), unchanged for 24 h, no process cwd, not named in fork-pins.json, tools/ or docs/process. 5.4 GB. The 53 prunable entries (missing dirs) were pruned. Skipped: 19 dirty, 17 unpushed, 7 recent, wt-durielhf (protected), 7 referenced or in use. Branch and short commit before removal (V):
+
+| path | branch | commit |
+|---|---|---|
+| ~/d2d-lab/fork/wt-atomicsave | didle/atomic-save-20261128 | 69e8e62a7b |
+| ~/d2d-lab/fork/wt-b2r3-A | local/batch2-mana-teleport | dc6618aeb2 |
+| ~/d2d-lab/fork/wt-b2r3-B | local/batch2-monsterdmg-pr | bbd339addc |
+| ~/d2d-lab/fork/wt-batch2-minmana | local/batch2-minmana | 82f8d3e463 |
+| ~/d2d-lab/fork/wt-batch2-monsterdmg | local/batch2-monsterdmg | 6f9ded7cf4 |
+| ~/d2d-lab/fork/wt-batch2-teleport | local/batch2-teleport | d2572d6c2f |
+| ~/d2d-lab/fork/wt-batchc-r6 | local/batch2-C-r6 | 1f4773f3c5 |
+| ~/d2d-lab/fork/wt-bundlefinal | local/bundle-final | 48faf360c0 |
+| ~/d2d-lab/fork/wt-bundlefinal-base | (detached) | bdc1eb02b5 |
+| ~/d2d-lab/fork/wt-cheats | lab-cheats | 6320d674f8 |
+| ~/d2d-lab/fork/wt-cheats2 | lab-cheats2 | f35516bf28 |
+| ~/d2d-lab/fork/wt-cheats3 | lab-cheats3 | 2266a5efeb |
+| ~/d2d-lab/fork/wt-click | lab-click-modifier | dc1bcf48b3 |
+| ~/d2d-lab/fork/wt-crfix3 | local/bundle-3 | f68c3e0d06 |
+| ~/d2d-lab/fork/wt-crfix3-stage | stage/bundle-3 | 053a050783 |
+| ~/d2d-lab/fork/wt-crfix4 | local/bundle-4 | 9ea8af57ea |
+| ~/d2d-lab/fork/wt-crfix4-stage | stage/bundle-4 | d5eda66d93 |
+| ~/d2d-lab/fork/wt-debugskills | lab-debug-skills | d9b96c2ba6 |
+| ~/d2d-lab/fork/wt-devp17 | didle/devp17-20261121 | eba3306cde |
+| ~/d2d-lab/fork/wt-devp8 | sandbox-devp8 | dbaf61fa7a |
+| ~/d2d-lab/fork/wt-devp9 | didle/rebase-20261115 | fabae9359a |
+| ~/d2d-lab/fork/wt-f14msvc | fix/F14-msvc | 77efffe609 |
+| ~/d2d-lab/fork/wt-fiddocs | didle/fidelity-docs-fetishfix | f0c5adb982 |
+| ~/d2d-lab/fork/wt-forkcube | forkcube | 5619dac3bc |
+| ~/d2d-lab/fork/wt-framefeed | d2d.lab3-framefeed | 80cc7adc12 |
+| ~/d2d-lab/fork/wt-gb | local/ground-burst-v1 | 73ca62cf53 |
+| ~/d2d-lab/fork/wt-gb-base | (detached) | b04d6d0f81 |
+| ~/d2d-lab/fork/wt-gb-up | (detached) | cb716f1021 |
+| ~/d2d-lab/fork/wt-heroless | didle/drlg-heroless | 53b1e1447a |
+| ~/d2d-lab/fork/wt-iconorig | fork-only/icon-original | a392bcbd67 |
+| ~/d2d-lab/fork/wt-integrate-20261129 | didle/integrate-20261129 | 1475e48286 |
+| ~/d2d-lab/fork/wt-itemgen-cubemods | itemgen-cubemods | 03f0839c44 |
+| ~/d2d-lab/fork/wt-itemgen-fix3 | itemgen-fix3 | 3f26aaede0 |
+| ~/d2d-lab/fork/wt-itemgen-rare | itemgen-rare | 63f7e76a95 |
+| ~/d2d-lab/fork/wt-itemgen-trace | itemgen-trace | 6c09f378fc |
+| ~/d2d-lab/fork/wt-itemgen-upgrade | itemgen-upgrade | 583ce99098 |
+| ~/d2d-lab/fork/wt-itemverbs | didle/item-verbs | 1f136abb4a |
+| ~/d2d-lab/fork/wt-lab | lab | 07453d1502 |
+| ~/d2d-lab/fork/wt-lab2 | lab2 | 3cbf2743a2 |
+| ~/d2d-lab/fork/wt-lab2stats | lab2-stats | d68ff0389d |
+| ~/d2d-lab/fork/wt-lab3 | lab3 | 8b649b5e6b |
+| ~/d2d-lab/fork/wt-lab4 | lab4 | 4a90173ac4 |
+| ~/d2d-lab/fork/wt-lab5 | lab5 | 217dd20f56 |
+| ~/d2d-lab/fork/wt-lab6 | lab6 | e417d2b855 |
+| ~/d2d-lab/fork/wt-labverbs23 | didle/labverbs-20261123 | b3c6b775bd |
+| ~/d2d-lab/fork/wt-ladderflag | didle/ladderflag | d3faa3bb27 |
+| ~/d2d-lab/fork/wt-line-ci | didle/line-ci | aa6aeed0cb |
+| ~/d2d-lab/fork/wt-line-ci2 | didle/line-ci2 | 46e28cb26e |
+| ~/d2d-lab/fork/wt-line-ci3 | didle/line-ci3 | 96456a4273 |
+| ~/d2d-lab/fork/wt-line-ci4 | didle/line-ci4 | 1b705b28d5 |
+| ~/d2d-lab/fork/wt-line-ci5 | didle/line-ci5 | e05999a973 |
+| ~/d2d-lab/fork/wt-line-prep | didle/line-prep | e7c0970e84 |
+| ~/d2d-lab/fork/wt-mac-artifact | didle/mac-artifact | 85da5254ec |
+| ~/d2d-lab/fork/wt-mac-lab | didle/mac-lab | b7efbc3aef |
+| ~/d2d-lab/fork/wt-missilediff-up | pr/missile-record | 28400999ec |
+| ~/d2d-lab/fork/wt-missilepoison | pr/missile-combined | 11bc2c4d9b |
+| ~/d2d-lab/fork/wt-monfid1 | didle/monfid1-arach | 9871b4fefc |
+| ~/d2d-lab/fork/wt-monsterpace-base | (detached) | 6935cf649e |
+| ~/d2d-lab/fork/wt-mp-clean | local/monsterpace-clean | eeebb4b6a5 |
+| ~/d2d-lab/fork/wt-mpa | local/monsterpace-a | 260eb34f49 |
+| ~/d2d-lab/fork/wt-mpb | local/monsterpace-b-velocity | 8a77a4abab |
+| ~/d2d-lab/fork/wt-mpb2 | local/monsterpace-b-v2 | 25ed5cf15e |
+| ~/d2d-lab/fork/wt-mpb2-base | (detached) | 5df5437226 |
+| ~/d2d-lab/fork/wt-mpb2-final | fix/monster-base-velocity | f8447aff28 |
+| ~/d2d-lab/fork/wt-mpbase | (detached) | 3be426d384 |
+| ~/d2d-lab/fork/wt-mpla | local/monsterpace-lab-a | b7d9feb3de |
+| ~/d2d-lab/fork/wt-mplb | local/monsterpace-lab-base | 0e613753eb |
+| ~/d2d-lab/fork/wt-mplv | local/monsterpace-lab-b | 4e64f2270e |
+| ~/d2d-lab/fork/wt-nexthit | lab-nexthit | 2c6c4a1a65 |
+| ~/d2d-lab/fork/wt-nmlevel | local/nmlevel | 9672fc6c0e |
+| ~/d2d-lab/fork/wt-nmlv2 | local/nmlevel-v2 | 461afdcfe6 |
+| ~/d2d-lab/fork/wt-nmlv3 | local/nmlevel-v5 | 945628694c |
+| ~/d2d-lab/fork/wt-nmlv3-lab | local/nmlevel-v3-labhead | 68d80ddacb |
+| ~/d2d-lab/fork/wt-nocursor | d2d.lab3-nocursor | c418e235d7 |
+| ~/d2d-lab/fork/wt-oracleport-A | local/batch2-A-r4 | ac3193f2c2 |
+| ~/d2d-lab/fork/wt-oracleport-B | local/batch2-B-r1 | b6d1be244e |
+| ~/d2d-lab/fork/wt-playerroll-lab | local/playerroll-lab | 51e4eb1e1f |
+| ~/d2d-lab/fork/wt-port | lab-port-148 | 3a62937103 |
+| ~/d2d-lab/fork/wt-prep | prep/I5 | f0ee0a8c41 |
+| ~/d2d-lab/fork/wt-prep-f1 | prep/F1 | 8e4aed8a69 |
+| ~/d2d-lab/fork/wt-prep-f14 | prep/F14 | 5b4d24c3b7 |
+| ~/d2d-lab/fork/wt-proenplayerroll | fix/player-missile-damage-roll | 7d4f6f0e81 |
+| ~/d2d-lab/fork/wt-questverbs | didle/quest-verbs | b5e2e924c5 |
+| ~/d2d-lab/fork/wt-rebase-20261128 | didle/rebase-20261128 | df517276aa |
+| ~/d2d-lab/fork/wt-rebase-20261205 | didle/rebase-20261205 | 4a766efabb |
+| ~/d2d-lab/fork/wt-rebase-20261205-fix | didle/rebase-20261205-fix | 1eacba09ab |
+| ~/d2d-lab/fork/wt-rebase1113 | didle/rebase-20261114b | 7589165045 |
+| ~/d2d-lab/fork/wt-recallsorc | didle/recallsorc-20261122 | 09cfe8eb61 |
+| ~/d2d-lab/fork/wt-repairgate | local/vendor-repair-gate-v3 | f036048786 |
+| ~/d2d-lab/fork/wt-respec-gold | didle/respec-gold-20261208 | bd4dcbf6f9 |
+| ~/d2d-lab/fork/wt-skmelee3 | local/skmelee3-v1 | 81b7a0a0d5 |
+| ~/d2d-lab/fork/wt-sm3b-d1 | local/skmelee3-d1-final | 46ced89a96 |
+| ~/d2d-lab/fork/wt-sorc-lseq | local/sorc-lightning-seq | e4cf2253a5 |
+| ~/d2d-lab/fork/wt-stepverbs | didle/stepverbs-20261123 | bd448c4d01 |
+| ~/d2d-lab/fork/wt-up1113 | (detached) | 73bf565b0e |
+| ~/d2d-lab/fork/wt-upstream-10cc534 | (detached) | 10cc53438f |
+| ~/d2d-lab/fork/wt-vnl-base | (detached) | 3be426d384 |
+| ~/d2d-lab/fork/wt-vnl-head | (detached) | 945628694c |
+| ~/d2d-lab/fork/wt-vnl-labbase | (detached) | abbc4efff6 |
+| ~/d2d-lab/fork/wt-vnl-labhead | (detached) | 68d80ddacb |
+| ~/d2d-lab/pv2/w/F1 | (detached) | 8e4aed8a69 |
+| ~/d2d-lab/pv2/w/F14fix | prep/F14-fix | 5a66df37f6 |
+| ~/d2d-lab/pv4/wt-nr | final/itemgen-nr | e677b98f6d |
+| ~/d2d-lab/pv4/wt-o-F1 | (detached) | df10c527e1 |
+| ~/d2d-lab/pv4/wt-o-F14 | (detached) | daf01dbed1 |
+| ~/d2d-lab/pv4/wt-o-L2 | (detached) | 7ceca4ac30 |
+| ~/d2d-lab/pv4/wt-o-itemgen | (detached) | c14ee4a5e0 |
+| ~/d2d-lab/pv4/wt-o-nr | (detached) | e677b98f6d |
+| ~/d2d-lab/pv4/wt-seed | fix/itemgen-seed | 18dbc874fb |
+| ~/d2d-lab/respecdriver/wt-fork | didle/respec-verb | 07a5adcc54 |
+| ~/d2d-lab/wt-line-ci6 | didle/line-ci6 | ecee7dc3bf |
+
+### 7b. fork build-* trees: 51 directories removed (rm -rf on the realpath, each checked to be under ~/d2d-lab/fork/build-*). Older than 14 d, no file changed in 24 h, not named in tools/, docs/process, fork-pins.json or the labrun and d2* caches. Kept: build-didle-rebase-20261208 (running process), build-rebase-20261130, build-line*. 8.43 GB, rebuildable (U).
+
+- build-nocursor
+- build-lab2
+- build-rg-head
+- build-propenmonsterpacea
+- build-sm3b-md12
+- build-sm3b-d2
+- build-bundlefinal-probe
+- build-rg-base
+- build-click
+- build-up1113
+- build-playerroll-head
+- build-sm3b-base
+- build-mpb2-labbase
+- build-sm3b-d12
+- build-mpb2-labhead
+- build-sm3b-md2
+- build-vnl-base
+- build-vnl-labbase
+- build-gb-head
+- build-freezeresume
+- build-lab6
+- build-sm3b-md1
+- build-debugskills
+- build-nmlevel-labhead
+- build-nmlevel-labbase
+- build-vnl-labhead
+- build-nexthit
+- build-nm5-base
+- build-cheats2
+- build-nexthit-before
+- build-port
+- build-sm3b-d1
+- build-propenplayerroll
+- build-framefeed
+- build-nmlevel-base
+- build-vnl-head
+- build-batch2-monsterdmg
+- build-forkarmor-phead
+- build-gb-base
+- build-nm6-tests
+- build-nexthit2
+- build-mpb2-base
+- build-cheats3
+- build-forkarmor-pbase
+- build-playerroll-lab
+- build-bundlefinal
+- build-nmlevel
+- build-nm5-head
+- build-nm5-tests
+- build-labverbs
+- build-mpb2
+
+### 7c. ~/labrun
+
+- the repo mirror under ~/labrun (the code dir, regenerated by rsync --delete on the next labrun run): 6.4 GB removed. No job was running on this host. Kept the d2d-lab and gate mirrors (tonight's recert may use them).
+- scratch-fidoracle, scratch-fidpr2, scratch-fidrevive, scratch-fidverify (Nov 7 fidelity scratch, 1.3 GB, not regenerable): copied to $D2_COLD_DIR/labrun/ with rsync -a, verified with an rsync -c dry run (0 differences each), then removed; stubs <name>.MOVED.txt in the old place.
+
+After pass 3: df / 306 GB free (82 percent); du ~/d2d-lab 75 GB (was 88), du ~/labrun 1.4 GB (was 8.9).
