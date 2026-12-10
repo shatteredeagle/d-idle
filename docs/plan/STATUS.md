@@ -173,6 +173,7 @@
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
+| decomp58b | in-progress | - | `docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md`<br>`tools/emu/d58b_*` | `fork-branch:didle/duriel-hf-level` |
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -256,7 +257,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 95cea1d87 12-10 10:57 `Merge agent/decomp58b: Merge branch 'main' into 28277` (decomp58b)
 - 7657764b5 12-10 10:57 `Merge agent/g3prep: Merge branch 'main' into g3prep` (g3prep)
+- b056bfb09 12-10 10:53 `Merge branch 'main' into 28277` (-)
 - 22a48c11d 12-10 10:53 `Merge branch 'main' into g3prep` (-)
 - 214d429de 12-10 10:53 `Merge agent/notes017c: Merge branch 'main' into notes017c` (notes017c)
 - 1f27d6680 12-10 10:51 `Merge branch 'main' into notes017c` (-)
@@ -264,6 +267,4 @@
 - dd294e599 12-10 10:49 `Merge branch 'main' into decomp58c` (-)
 - 015ea2ea4 12-10 10:48 `Merge agent/storagesurvey2: Merge branch 'main' into storagesurvey2` (storagesurvey2)
 - 0a12da8dc 12-10 10:45 `Merge branch 'main' into storagesurvey2` (-)
-- f5ac56793 12-10 10:40 `Merge agent/g7synth: Merge branch 'main' into g7synth` (g7synth)
-- a9f7078cf 12-10 10:39 `Merge agent/decomp58: Merge branch 'main' into decomp58` (decomp58)
 <!-- statusgen:end -->
