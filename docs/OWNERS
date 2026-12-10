@@ -404,10 +404,12 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/boss  credit-runner  stage2
+internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  townbuycure
 internal/boss/encounters.json  credit-runner  andystage
+internal/boss/encounters.json  credit-runner  bossnotes57
 internal/boss/encounters.json  credit-runner  townbuycure
 internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage

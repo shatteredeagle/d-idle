@@ -158,6 +158,7 @@
 | decomp57 | in-progress | - | `docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md`<br>`tools/emu/d57_*`<br>`docs/research/data/decomp57-*`<br>`docs/research/boss-fidelity-static-2026-12-04.md`<br>`docs/research/boss-fidelity-2026-12-04.md`<br>`docs/research/boss1-trace.md`<br>`docs/research/fidelity-matrix.md`<br>`docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md`<br>`docs/research/priorart/engine-knowledge-2026-12-05.md` | - |
 | labdriver2 | proposed | - | `tools/labdriver`<br>`docs/process/labdriver-migration.md` | - |
 | parkhint | in-progress | - | `internal/questboard/parkhint.go`<br>`internal/questboard/parkhint_test.go`<br>`cmd/d2bot/playcapwire.go`<br>`cmd/d2bot/playcapwire_test.go`<br>`backlog/tasks/task-27540*` | - |
+| bossnotes57 | proposed | - | `internal/boss/act1.go`<br>`internal/boss/encounters.json` | - |
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
@@ -250,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1851e837b 12-10 10:39 `Merge agent/andyfix: Merge branch 'main' into bossnotes57` (andyfix)
+- 500a670ee 12-10 10:34 `Merge branch 'main' into bossnotes57` (-)
 - fde9398e3 12-10 10:28 `Merge agent/labdriver2: Merge branch 'main' into labdriver2` (labdriver2)
 - ae4afade5 12-10 10:28 `Merge agent/decomp57: Merge branch 'main' into decomp57` (decomp57)
 - d966d4d51 12-10 10:28 `Merge agent/parkhint: Merge branch 'main' into parkhint` (parkhint)
@@ -258,6 +261,4 @@
 - 8b9f229b8 12-10 10:22 `Merge branch 'main' into decomp57` (-)
 - 0087ad514 12-10 10:22 `Merge branch 'main' into parkhint` (-)
 - 48c2f65dc 12-10 10:22 `Merge branch 'main' into andyrecert` (-)
-- cec080391 12-10 10:22 `Merge agent/storagesurvey: Merge branch 'main' into storagesurvey` (storagesurvey)
-- 0af1d5e68 12-10 10:20 `Merge branch 'main' into storagesurvey` (-)
 <!-- statusgen:end -->
