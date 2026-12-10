@@ -715,6 +715,8 @@ tools/emu/d58_*  credit-runner  decomp58
 tools/emu/d58b_*  credit-runner  decomp58b
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
+tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
+tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
