@@ -128,6 +128,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
+.github/workflows/didle-release.yml  pro-runner  gatelaunch
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -136,6 +137,7 @@ backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-poti
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
+backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/autoallocwire.go  credit-runner  strfloor
@@ -659,9 +661,12 @@ internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
+release/gates.json  pro-runner  gatelaunch
 tools/agentreap.sh  live-agent  maclab
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
+tools/didle-gate-check.sh  pro-runner  gatelaunch
+tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/labmac.sh  live-agent  maclab
 tools/mac  live-agent  maclab
 tools/macdeploy.sh  credit-runner  macdeploy
