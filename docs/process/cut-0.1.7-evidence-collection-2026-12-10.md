@@ -1,6 +1,6 @@
 # 0.1.7 cut: evidence collection checklist (2026-12-10)
 
-> status: checklist for the coordinator, 2026-12-11 morning; nothing in it was run by the author. Tags: V = read in the named file on origin/main this session, U = not shown or estimate. Target classic 1.14d (no D2R facts). Companions: [cut-0.1.7-commands-2026-12-10.md](cut-0.1.7-commands-2026-12-10.md) (branch `agent/cutcmds`, owner commands), [gate-evidence-plan-2026-12-10.md](gate-evidence-plan-2026-12-10.md), [didle-promote-rc-to-stable.md](didle-promote-rc-to-stable.md), [ADR 0037](../adr/0037-release-gates-and-night-window.md).
+> status: checklist for the coordinator, 2026-12-11 morning; nothing in it was run by the author. Tags: V = read in the named file on origin/main this session, U = not shown or estimate. Target classic 1.14d (no D2R facts). Companions: `cut-0.1.7-commands-2026-12-10.md` (branch `agent/cutcmds`, not yet merged; owner commands), [gate-evidence-plan-2026-12-10.md](gate-evidence-plan-2026-12-10.md), [didle-promote-rc-to-stable.md](didle-promote-rc-to-stable.md), [ADR 0037](../adr/0037-release-gates-and-night-window.md).
 
 ## 0. Rules that shape everything
 
