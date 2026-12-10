@@ -51,7 +51,9 @@ TRIP_FLAGS=${TRIP_FLAGS:---vault-pay,--read-combat,--item-verbs}
 # cap parks the hero in town when nobody taps the dashboard): skips what only a player or an unlocked automation can do, that is
 # the gear (h1 def, torso), merc, Blood Raven (h6) and the post-cap progress floors (h4, h8). Kept: m10 (plan, auto-alloc, kills,
 # level, flags, measured env) and the h1 level floor. The verdict criteria (crash, stall, memory, deaths, clean stop, disk) are
-# unchanged: after the park the kills stop, so criterion 2 (no stall) reads FAIL by design in such a run; read it with GET /api/playcap.
+# unchanged except that in such a run a hero PARKED by the cap (the `playcap ... parked=true` sample lines) passes: samples while parked do not
+# count for criterion 2 (no stall), and the h1..h8 checkpoints after the park are skipped. A stall before the park, or a
+# hero neither progressing nor parked, still FAILs. Stand-in runs (TRIP_SHIPPED=0) are unchanged.
 TRIP_SHIPPED=${TRIP_SHIPPED:-0}
 
 dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir="" plan=""
@@ -122,13 +124,14 @@ tripeval() {
   tout=$(awk -v m10s="$TRIP_M10_S" -v m10k="$TRIP_M10_KILLS" -v h1s="$TRIP_H1_S" -v h1c="$h1" -v h1d="$TRIP_H1_DEF" -v mgs="$TRIP_MERC_GRACE_S" -v brs="$TRIP_BR_S" \
       -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" -v tqc="$TRIP_TORSO_CLVL" -v shp="$TRIP_SHIPPED" '
     function kv(line, key,   i, n, a, f) { n = split(line, f, " "); for (i = 1; i <= n; i++) { split(f[i], a, "="); if (a[1] == key && index(f[i], "=")) return substr(f[i], length(key) + 2) } return "" }
-    function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; to[n]=cto; open=0 }
+    function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; to[n]=cto; pkd[n]=pkany; open=0 }
     function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl=""; cbr=""; cto="" }
     function num(x) { return x ~ /^[0-9]+$/ }
     / start ts=/ { t0 = kv($0, "ts") + 0 }
     / sample [0-9]+ of / { commit(); reset() }
     / progress ts=/ && open { cts = kv($0, "ts"); ccl = kv($0, "clvl"); car = kv($0, "area"); cki = kv($0, "kills") }
     / plan name=/ && open { cps = kv($0, "source") }
+    / playcap enabled=/ { if ($0 ~ / parked=true/) pkany = 1 }
     / trip ts=/ && open { caa = kv($0, "autoalloc"); cmc = kv($0, "merc"); cdf = kv($0, "def"); cms = kv($0, "measured"); cfl = kv($0, "flags"); cbr = kv($0, "br"); cto = kv($0, "torso") }
     END {
       commit()
@@ -154,6 +157,8 @@ tripeval() {
         if (el < cps_[c]) continue
         reached = 1; r = 0
         for (i = 1; i <= n; i++) if (num(ts[i]) && ts[i] - t0 >= cps_[c]) { r = i; break }
+        # shipped run that parked cleanly (ADR 0036): the post-m10 floors need a hero that plays on
+        if (shp == "1" && c >= 2 && r && pkd[r]) continue
         if (!r) { printf "%s: no sample after %ds\n", name[c], cps_[c]; continue }
         bad = ""
         if (c == 1) {
@@ -194,13 +199,15 @@ verdict() {
   elif [ "$run" -lt "$tot" ] || [ "$badlog" -gt 0 ]; then c1=FAIL
   elif ls "$d"/d2bot.log* >/dev/null 2>&1; then c1=PASS; else c1=UNKNOWN; fi
   # 2 stall (kills+xp unchanged for over 1 h) and 4 deaths (max seen, U: counter resets with the bot process)
-  eval "$(grep ' progress ' "$L" | awk '
+  eval "$(grep -E ' (progress|playcap) ' "$L" | awk -v shp="$TRIP_SHIPPED" '
+    / playcap / { if (shp == "1") pk = ($0 ~ / parked=true/) ? 1 : 0; next }
     { ts=0;k="";x="";dd=""; for(i=1;i<=NF;i++){ split($i,a,"="); if(a[1]=="ts")ts=a[2]; if(a[1]=="kills")k=a[2]; if(a[1]=="xp")x=a[2]; if(a[1]=="deaths")dd=a[2] }
+      if(dd!=""){ if(dd+0>dm)dm=dd+0; hd=1 }
+      if(pk) next
       if(k==""||x==""||ts==0) next
       n++; key=k "/" x
       if(n==1||key!=last){last=key;since=ts}
-      if(ts-since>3600)stall=1
-      if(dd!=""){ if(dd+0>dm)dm=dd+0; hd=1 } }
+      if(ts-since>3600)stall=1 }
     END { printf "np=%d stall=%d hd=%d dm=%d\n", n, stall, hd, dm }')"
   if [ "${np:-0}" -lt 2 ]; then c2=UNKNOWN; elif [ "$stall" = 1 ]; then c2=FAIL; else c2=PASS; fi
   if [ "${hd:-0}" = 0 ]; then c4=UNKNOWN; elif [ "$dm" -ge 10 ]; then c4=FAIL; else c4=PASS; fi
@@ -341,7 +348,7 @@ done
 note "stopping"
 "$bundle/didle" stop >> "$log" 2>&1; note "stop exit $?"
 sleep "$settle"
-left=$(ps -axo pid=,args= | awk -v b="$bundle/" 'index($2, b) == 1 { print $1, $2 }') || true
+left=$(ps -axo pid=,args= | awk -v b="$bundle/" 'index($2, b) == 1 && !/ tray run/ { print $1, $2 }') || true
 if [ -n "$left" ]; then printf '%s\n' "$left" >> "$log"; else note "after stop: no bundle process left"; fi
 lg=$logdir
 [ -n "$lg" ] || lg=$(printf '%s' "${st:-}" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
