@@ -12,7 +12,8 @@ Full notes: [docs/releases/0.1.7-draft.md](docs/releases/0.1.7-draft.md). Channe
 - Stable build of 0.1.6: all 0.1.6 entries below apply. Stable installs see it as a normal release; check with Settings, Updates, Check now (automatic checks stay off by default).
 - 0.1.4 on Linux and Windows still needs one manual reinstall; 0.1.5 reaches it only by running `didle --update` yourself (0.1.5 has no automatic update check; that arrives in 0.1.6 and 0.1.7); 0.1.6 rc installs see it too.
 - Notes explain the unlock framework (earned automation, account unlock at 3 heroes, hardcore counts double) and the 60 minute play-time cap.
-- Known limits: Windows has had a smoke only; the Andariel class table is TBD until docs/probes/andariel-table-*.md exists.
+- Supported classes: Paladin and Sorceress (the Andariel table covers only those two); other classes are not tested for this release and may not clear Act 1.
+- Known limits: Windows has had a smoke only; the Andariel kill numbers are TBD until docs/probes/andariel-table-*.md exists.
 
 ## didle 0.1.6 (release candidate, prepared 2026-12-08, not yet tagged)
 Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel rc (pre-release), seq 7.
