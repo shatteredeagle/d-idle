@@ -135,7 +135,7 @@ winps "& '$bundle/didle.exe' --check --game '$drill/game' --name $name --class $
 
 # 4. run it as a scheduled task of the owner (hidden console)
 win_drill=$(printf '%s' "$drill" | tr '/' '\\'); win_bundle=$(printf '%s' "$bundle" | tr '/' '\\')
-winps "\$a = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headless powershell -NoProfile -ExecutionPolicy Bypass -File $win_drill\\winsoak-win.ps1 -Bundle $win_bundle -Game $win_drill\\game -Out $win_drill\\out -Name $name -Class $class -Samples $samples -Interval $interval'; Register-ScheduledTask -TaskName $task -Action \$a -User \$env:USERNAME -RunLevel Limited -Force | Out-Null; Start-ScheduledTask -TaskName $task; 'started'" | grep -qx started || die 5 "cannot register or start the scheduled task (is the owner logged on?)"
+winps "\$a = New-ScheduledTaskAction -Execute 'conhost.exe' -Argument '--headless powershell -NoProfile -ExecutionPolicy Bypass -File $win_drill\\winsoak-win.ps1 -Bundle $win_bundle -Game $win_drill\\game -Out $win_drill\\out -Name $name -Class $class -Samples $samples -Interval $interval'; Register-ScheduledTask -TaskName $task -Action \$a -Principal (New-ScheduledTaskPrincipal -UserId \$env:USERNAME -LogonType S4U -RunLevel Limited) -Force | Out-Null; Start-ScheduledTask -TaskName $task; 'started'" | grep -qx started || die 5 "cannot register or start the scheduled task (S4U task of the owner, no logon session needed)"
 note "started task $task: $samples samples every ${interval}s (mode $mode)"
 
 # 5. watch: fetch samples.log, judge with macsoak's tripwires
@@ -147,6 +147,8 @@ while [ "$(date +%s)" -lt "$deadline" ]; do
   [ "$(date +%s)" -ge "$next" ] || continue
   next=$(( $(date +%s) + 300 ))
   fetch || continue
+  # the first fetch can come before any sample exists; 'no sample' is a FAIL tripwire, so judge only from 3 samples on
+  [ "$(grep -c ' status level=' "$out/samples.log" 2>/dev/null)" -ge 3 ] || continue
   vline=$("$here/macsoak.sh" --verdict-only "$out" 2>/dev/null | tail -n 1)
   case $vline in *8-tripwires=FAIL*) note "TRIPWIRE: $vline"; winps "New-Item -ItemType File '$drill/out/stop.now' | Out-Null" >/dev/null; stopped=1 ;; esac
 done
