@@ -162,6 +162,7 @@
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
+| winsoft | in-progress | - | `release/gates.json`<br>`docs/process/didle-promote-rc-to-stable.md`<br>`docs/process/soak-gates.md`<br>`docs/contracts/soak-gates.md`<br>`tools/didle-gate-check_test.sh` | - |
 | decisions1210 | in-progress | - | `docs/decisions.md`<br>`docs/adr/0037-release-gates-and-night-window.md` | - |
 | cut017 | in-progress | - | `docs/process/didle-cut-0.1.7-from-rc.md`<br>`backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md` | - |
 | gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
@@ -251,7 +252,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d72e6dbd8 12-10 10:39 `Merge agent/winsoft: Merge branch 'main' into winsoft` (winsoft)
 - 1851e837b 12-10 10:39 `Merge agent/andyfix: Merge branch 'main' into bossnotes57` (andyfix)
+- 8b68bbfee 12-10 10:34 `Merge branch 'main' into winsoft` (-)
 - 500a670ee 12-10 10:34 `Merge branch 'main' into bossnotes57` (-)
 - fde9398e3 12-10 10:28 `Merge agent/labdriver2: Merge branch 'main' into labdriver2` (labdriver2)
 - ae4afade5 12-10 10:28 `Merge agent/decomp57: Merge branch 'main' into decomp57` (decomp57)
@@ -259,6 +262,4 @@
 - 3aa84dde4 12-10 10:28 `Merge agent/andyrecert: Merge branch 'main' into andyrecert` (andyrecert)
 - dcb64a318 12-10 10:22 `Merge branch 'main' into labdriver2` (-)
 - 8b9f229b8 12-10 10:22 `Merge branch 'main' into decomp57` (-)
-- 0087ad514 12-10 10:22 `Merge branch 'main' into parkhint` (-)
-- 48c2f65dc 12-10 10:22 `Merge branch 'main' into andyrecert` (-)
 <!-- statusgen:end -->
