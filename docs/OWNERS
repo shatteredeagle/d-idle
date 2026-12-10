@@ -167,6 +167,7 @@ cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
@@ -367,6 +368,7 @@ docs/probes/night-readiness-2026-12-10.md  user  nightready
 docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/palskills-2026-12.md  live-agent  palskills
+docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
 docs/probes/ready-audit.md  live-agent  ready-audit
@@ -560,6 +562,7 @@ internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
 internal/bot/plan.go  live-agent  sorcfields
+internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/questboard.go  credit-runner  act34auto
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
@@ -820,6 +823,7 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/funwire.go  credit-runner  planrespecgold
+internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/testdata/quests/  credit-runner  act34auto

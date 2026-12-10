@@ -1576,6 +1576,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [palskills-2026-12.md](probes/palskills-2026-12.md): palskills: Paladin skill rows, aura conditions, hammer stand spots (TASK-2420), 2026-12-05
 - [panels-live.md](probes/panels-live.md): Live check of the watch panels against real lockstep runs (panelslive) (status: measured 2026-11-08 (EST). Tags: V verified live (how stated), S code reading, U unverified. Evidence is a...)
 - [park-retry-after-release-2026-11-21.md](probes/park-retry-after-release-2026-11-21.md): Park retry after a new release (2026-11-21)
+- [park-synthetic-2026-12-10.md](probes/park-synthetic-2026-12-10.md): Synthetic check of the 60-minute park (Neo checklist item 10), 2026-12-10
 - [pg-gate-group1-2026-11-21.md](probes/pg-gate-group1-2026-11-21.md): Proving Ground gate, first group (2026-11-21) (status: record of the first rollout group of docs/design/fable-review-2026-11-21/proving-ground-gate.md (owner...)
 - [pg-gate-group2-2026-11-21.md](probes/pg-gate-group2-2026-11-21.md): Proving Ground gate, cost-cut group (2026-11-21) (status: record of the second rollout group of docs/design/fable-review-2026-11-21/proving-ground-gate.md (owner...)
 - [pg-nightly-earned-handoff-2026-11-27.md](probes/pg-nightly-earned-handoff-2026-11-27.md): Handoff: pgnightly and pgearned, what the ops side and the live check still need (2026-11-27) (status: open list. Repo side is done (cards TASK-754 and TASK-756, branch agent/pgcards2); nothing here was run...)
