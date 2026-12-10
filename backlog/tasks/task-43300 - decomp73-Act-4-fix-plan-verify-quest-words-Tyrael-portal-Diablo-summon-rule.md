@@ -20,6 +20,7 @@ verified: U
 owns:
   - "docs/research/decomp73-act4-verify-2026-12-10.md"
   - "tools/emu/d73_*"
+  - "docs/research/data/decomp73-*"
 exclusive: []
 contracts: []
 evidence: ""
