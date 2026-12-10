@@ -1029,6 +1029,7 @@ func runBot(ctx context.Context, s scenario.Scenario, r scenario.Run, bot, d2dBi
 			apiRun(tctx)
 		}
 		if tap != nil {
+			go tap.RunResume(tctx, playCapResumeEvery(), 250*time.Millisecond)
 			// The watch server comes up with the bot; the board is evaluated on a grid of the bot's virtual clock.
 			tap.RunVirtual(tctx, tapEveryVirtual, 250*time.Millisecond, 90*time.Second)
 		}
