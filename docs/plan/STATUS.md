@@ -311,7 +311,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 53f1d1f36 12-10 18:14 `Merge agent/decomp78: Merge branch 'main' into decomp78` (decomp78)
 - 2faef301e 12-10 18:14 `Merge agent/m4relaunch: Merge branch 'main' into m4relaunch` (m4relaunch)
+- dc830f6ec 12-10 18:12 `Merge branch 'main' into decomp78` (-)
 - 581586ae5 12-10 18:12 `Merge branch 'main' into m4relaunch` (-)
 - 7d8cf1a1d 12-10 18:09 `Merge agent/evidencecol: Merge branch 'main' into evidencecol` (evidencecol)
 - d55029f6d 12-10 18:09 `Merge agent/parkfind: Merge branch 'main' into parkfind` (parkfind)
@@ -319,6 +321,4 @@
 - 49d775d2f 12-10 18:07 `Merge branch 'main' into parkfind` (-)
 - 4a22bc60d 12-10 17:56 `Merge agent/parksynth: Merge branch 'main' into parksynth` (parksynth)
 - cff1ee332 12-10 17:55 `Merge branch 'main' into parksynth` (-)
-- c83ec72ec 12-10 17:54 `Merge agent/m4status: Merge branch 'main' into m4status` (m4status)
-- 829b1e300 12-10 17:54 `Merge agent/cutcmds: Merge branch 'main' into 44600` (cutcmds)
 <!-- statusgen:end -->
