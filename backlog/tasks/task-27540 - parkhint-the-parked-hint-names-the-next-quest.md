@@ -1,11 +1,11 @@
 ---
 id: TASK-27540
 title: 'parkhint: the Parked hint names the next quest from the quest board'
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-10T18:00:00Z'
-updated_date: '2026-12-10T18:00:00Z'
+updated_date: '2026-12-10T15:48:00Z'
 labels:
   - bot
   - feature

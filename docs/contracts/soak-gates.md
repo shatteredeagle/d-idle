@@ -146,7 +146,7 @@ Seeds 16 to 23 SHALL be holdout seeds, never used for tuning, fitting or diagnos
 - **THEN** the report says `group holdout: none ran` and the COVERAGE line shows holdout none
 
 ### Requirement: Gate ladder on d2d
-Release gates SHALL be a ladder on a hidden d2d slot, each rung started only after the one below passed on the same build: Gate 0 the live drill suite (every S and A primitive of docs/primitives.md passes in `cmd/d2drill`), Gate 1 a 2 h unattended soak with one injected fault, Gate 2 an 8 h soak (profile m24), Gate 3 the 24 h soak (profile m24). Cheated gold or levels never count. Source: ADR 0013; docs/review-strategy.md section 3 (d2d gate ladder); docs/probes/drills/README.md.
+Release gates SHALL be a ladder on a hidden d2d slot, each rung started only after the one below passed on the same build: Gate 0 the live drill suite (every S and A primitive of docs/primitives.md passes in `cmd/d2drill`), Gate 1 a 2 h unattended soak with one injected fault, Gate 2 an 8 h soak (profile m24), Gate 3 the 24 h soak (profile m24). Cheated gold or levels never count. The 8 h and 24 h rungs run on Linux and Mac; on Windows the stable release needs only a smoke run (30 min), not an 8 h soak. Source: ADR 0013; user decision 2026-12-10 (Windows soak, not a hard gate); docs/review-strategy.md section 3 (d2d gate ladder); docs/probes/drills/README.md.
 
 #### Scenario: Skipping a rung
 - **WHEN** Gate 1 has not passed on a build

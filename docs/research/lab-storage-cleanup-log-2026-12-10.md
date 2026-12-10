@@ -433,3 +433,128 @@ Rule: owned by the user, not hidden, not claude-1000, nothing in the tree modifi
 | /tmp/scoped_diraGvM8Z | 1036 |
 
 Everything under 1 MB: 62 996 entries (cap*, kotlin-daemon files, uishots-recipes and points, hist and cat json, Chrome temp dirs, journal json), about 0.9 GB.
+
+## 7. Moves to the cold disk (second approval, 2026-12-10)
+
+The cold disk (mounted ntfs3, no exec bit) takes data that needs no SSD speed. Method: rsync -rt --no-perms --no-owner --no-group of every file except executables over 100 KB (those stay on the SSD) and kept files, then the size of every copied file was compared to the source, only then the source copy was deleted and a MOVED stub file (name starts MOVED_TO_) written at the old path. Run directories under the proving-ground mirror keep their ledger.jsonl in place (pg-ledger-pull reads it). Skipped: git worktrees, dirs referenced by tools or the earned-run files (pv, pv3, featuresoak), anything with a running process. Nothing was deleted without a verified copy. Destination root: $D2_COLD_DIR/<area>/<path relative to the home dir>.
+
+| area | GB moved | files |
+|---|---|---|
+| d2d-lab scratch | 10.95 | 86434 |
+| pg-nightly provingground-out | 9.45 | 2711 |
+| linuxsoak2/3 | 6.74 | 1861 |
+| worktree provingground-out | 1.62 | 2466 |
+| etdata | 0.66 | 703 |
+| total | 29.41 | 94175 |
+
+Cold disk after: 66 percent used, 1.6 TB free. Root disk after the moves: 173 GB free (90 percent).
+
+| source | destination | files | GB |
+|---|---|---|---|
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261203-234025 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261203-234025 | 218 | 0.727 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-013225 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-013225 | 102 | 0.274 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-020857 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-020857 | 182 | 1.112 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-025809 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-025809 | 10 | 0.012 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-025855 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-025855 | 10 | 0.011 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-025943 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-025943 | 9 | 0.054 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-030127 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-030127 | 9 | 0.007 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-030228 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-030228 | 9 | 0.006 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-030311 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-030311 | 6 | 0.006 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-030400 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-030400 | 6 | 0.006 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-030432 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-030432 | 6 | 0.864 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261204-234015 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261204-234015 | 218 | 0.464 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-000838 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-000838 | 95 | 0.378 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-002354 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-002354 | 10 | 0.014 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-002447 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-002447 | 10 | 0.012 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-002540 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-002540 | 15 | 0.060 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-002733 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-002733 | 9 | 0.007 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-002810 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-002810 | 9 | 0.007 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-002852 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-002852 | 6 | 0.006 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-002944 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-002944 | 6 | 0.007 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-003025 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-003025 | 74 | 0.157 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-004158 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-004158 | 8 | 0.012 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-004255 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-004255 | 26 | 0.025 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-004445 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-004445 | 29 | 0.033 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-004644 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-004644 | 8 | 1.222 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-033109 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-033109 | 15 | 0.013 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-033237 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-033237 | 15 | 0.012 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-033407 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-033407 | 15 | 0.010 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261205-234016 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261205-234016 | 377 | 0.744 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-010037 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-010037 | 15 | 0.063 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-010830 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-010830 | 11 | 0.041 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-011126 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-011126 | 264 | 0.490 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-021732 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-021732 | 5 | 0.565 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-061737 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-061737 | 15 | 0.011 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-061907 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-061907 | 15 | 0.018 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-062112 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-062112 | 15 | 0.026 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261206-234015 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261206-234015 | 228 | 0.409 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261207-003543 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261207-003543 | 204 | 0.366 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261207-020539 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261207-020539 | 189 | 0.267 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261207-032401 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261207-032401 | 185 | 0.268 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261207-043425 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261207-043425 | 8 | 0.600 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261207-060246 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261207-060246 | 15 | 0.018 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261207-060500 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261207-060500 | 15 | 0.025 |
+| ~/.cache/d2-pg-nightly/tree/provingground-out/20261207-060751 | $D2_COLD_DIR/pg-nightly/.cache/d2-pg-nightly/tree/provingground-out/20261207-060751 | 15 | 0.020 |
+| ~/.cache/linuxsoak3 | $D2_COLD_DIR/soak/.cache/linuxsoak3 | 1224 | 4.405 |
+| ~/.cache/linuxsoak2 | $D2_COLD_DIR/soak/.cache/linuxsoak2 | 637 | 2.332 |
+| ~/d2d-lab/sorcstr | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcstr | 32 | 2.752 |
+| ~/d2d-lab/andy2 | $D2_COLD_DIR/d2d-lab/d2d-lab/andy2 | 410 | 1.442 |
+| ~/d2d-lab/arenarun | $D2_COLD_DIR/d2d-lab/d2d-lab/arenarun | 1073 | 0.962 |
+| ~/d2d-lab/sorcproof2 | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcproof2 | 26 | 0.480 |
+| ~/d2d-lab/palproof5 | $D2_COLD_DIR/d2d-lab/d2d-lab/palproof5 | 21 | 0.428 |
+| ~/d2d-lab/sorcproof3 | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcproof3 | 13 | 0.404 |
+| ~/d2d-lab/sorcproof4 | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcproof4 | 17 | 0.392 |
+| ~/d2d-lab/imgroll3 | $D2_COLD_DIR/d2d-lab/d2d-lab/imgroll3 | 25129 | 0.230 |
+| ~/d2d-lab/sq4 | $D2_COLD_DIR/d2d-lab/d2d-lab/sq4 | 19 | 0.285 |
+| ~/d2d-lab/sorcseed13 | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcseed13 | 17 | 0.250 |
+| ~/d2d-lab/imgroll4 | $D2_COLD_DIR/d2d-lab/d2d-lab/imgroll4 | 25448 | 0.241 |
+| ~/d2d-lab/paladinproof | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinproof | 18 | 0.295 |
+| ~/d2d-lab/palproof3 | $D2_COLD_DIR/d2d-lab/d2d-lab/palproof3 | 30 | 0.268 |
+| ~/d2d-lab/palproof2 | $D2_COLD_DIR/d2d-lab/d2d-lab/palproof2 | 24 | 0.260 |
+| ~/d2d-lab/palproof1 | $D2_COLD_DIR/d2d-lab/d2d-lab/palproof1 | 22 | 0.259 |
+| ~/d2d-lab/paladinlate | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinlate | 42 | 0.246 |
+| ~/d2d-lab/palandy | $D2_COLD_DIR/d2d-lab/d2d-lab/palandy | 11 | 0.217 |
+| ~/d2d-lab/labops3-zm | $D2_COLD_DIR/d2d-lab/d2d-lab/labops3-zm | 8383 | 0.119 |
+| ~/d2d-lab/paladintomefix | $D2_COLD_DIR/d2d-lab/d2d-lab/paladintomefix | 8 | 0.149 |
+| ~/d2d-lab/fightrowdiag | $D2_COLD_DIR/d2d-lab/d2d-lab/fightrowdiag | 12703 | 0.113 |
+| ~/d2d-lab/sorcnew2 | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcnew2 | 10 | 0.128 |
+| ~/d2d-lab/sorcnew | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcnew | 10 | 0.122 |
+| ~/d2d-lab/imgroll3c | $D2_COLD_DIR/d2d-lab/d2d-lab/imgroll3c | 12576 | 0.112 |
+| ~/d2d-lab/sorcenergy | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcenergy | 10 | 0.117 |
+| ~/d2d-lab/paladinhammer2 | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinhammer2 | 9 | 0.109 |
+| ~/d2d-lab/sorcproof | $D2_COLD_DIR/d2d-lab/d2d-lab/sorcproof | 20 | 0.104 |
+| ~/d2d-lab/paladinhammer3 | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinhammer3 | 17 | 0.092 |
+| ~/d2d-lab/palact2rows | $D2_COLD_DIR/d2d-lab/d2d-lab/palact2rows | 11 | 0.089 |
+| ~/d2d-lab/paladinhammer | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinhammer | 6 | 0.081 |
+| ~/d2d-lab/paladinrerun | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinrerun | 8 | 0.057 |
+| ~/d2d-lab/skpround2 | $D2_COLD_DIR/d2d-lab/d2d-lab/skpround2 | 24 | 0.033 |
+| ~/d2d-lab/skp1292 | $D2_COLD_DIR/d2d-lab/d2d-lab/skp1292 | 17 | 0.028 |
+| ~/d2d-lab/labops2-fs | $D2_COLD_DIR/d2d-lab/d2d-lab/labops2-fs | 12 | 0.002 |
+| ~/d2d-lab/skpround3 | $D2_COLD_DIR/d2d-lab/d2d-lab/skpround3 | 7 | 0.010 |
+| ~/d2d-lab/teleportproof | $D2_COLD_DIR/d2d-lab/d2d-lab/teleportproof | 8 | 0.009 |
+| ~/d2d-lab/paladinhammer4 | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinhammer4 | 9 | 0.009 |
+| ~/d2d-lab/skpassa | $D2_COLD_DIR/d2d-lab/d2d-lab/skpassa | 10 | 0.007 |
+| ~/d2d-lab/paladinproof-p0 | $D2_COLD_DIR/d2d-lab/d2d-lab/paladinproof-p0 | 7 | 0.001 |
+| ~/d2d-lab/teleportnav | $D2_COLD_DIR/d2d-lab/d2d-lab/teleportnav | 8 | 0.005 |
+| ~/d2d-lab/skprerun1 | $D2_COLD_DIR/d2d-lab/d2d-lab/skprerun1 | 1 | 0.000 |
+| ~/d2d-lab/skpdruid | $D2_COLD_DIR/d2d-lab/d2d-lab/skpdruid | 2 | 0.000 |
+| ~/d2d-lab/skpbarb | $D2_COLD_DIR/d2d-lab/d2d-lab/skpbarb | 1 | 0.000 |
+| ~/d2d-lab/setupequip | $D2_COLD_DIR/d2d-lab/d2d-lab/setupequip | 1 | 0.000 |
+| ~/d2d-lab/necrosummons | $D2_COLD_DIR/d2d-lab/d2d-lab/necrosummons | 2 | 0.000 |
+| ~/d2d-lab/labops3b-out | $D2_COLD_DIR/d2d-lab/d2d-lab/labops3b-out | 3 | 0.000 |
+| ~/d2d-lab/labops3a-out | $D2_COLD_DIR/d2d-lab/d2d-lab/labops3a-out | 3 | 0.000 |
+| ~/d2d-lab/labops3c-out | $D2_COLD_DIR/d2d-lab/d2d-lab/labops3c-out | 2 | 0.000 |
+| ~/d2d-lab/labops2c-out | $D2_COLD_DIR/d2d-lab/d2d-lab/labops2c-out | 10 | 0.000 |
+| ~/d2d-lab/labops2b-out | $D2_COLD_DIR/d2d-lab/d2d-lab/labops2b-out | 11 | 0.000 |
+| ~/d2d-lab/labops2a-out | $D2_COLD_DIR/d2d-lab/d2d-lab/labops2a-out | 10 | 0.000 |
+| ~/d2d-lab/bundles | $D2_COLD_DIR/d2d-lab/d2d-lab/bundles | 1 | 0.032 |
+| ~/d2d-lab/g6 | $D2_COLD_DIR/d2d-lab/d2d-lab/g6 | 144 | 0.007 |
+| ~/d2d-lab/gemini-home | $D2_COLD_DIR/d2d-lab/d2d-lab/gemini-home | 15 | 0.000 |
+| ~/d2d-lab/night-logs-20261128 | $D2_COLD_DIR/d2d-lab/d2d-lab/night-logs-20261128 | 3 | 0.000 |
+| ~/code/d2lod-wt/labops2/provingground-out | $D2_COLD_DIR/worktree-pgout/code/d2lod-wt/labops2/provingground-out | 1516 | 0.658 |
+| ~/code/d2lod-wt/labops3/provingground-out | $D2_COLD_DIR/worktree-pgout/code/d2lod-wt/labops3/provingground-out | 414 | 0.645 |
+| ~/code/d2lod-wt/navproof/provingground-out | $D2_COLD_DIR/worktree-pgout/code/d2lod-wt/navproof/provingground-out | 524 | 0.300 |
+| ~/code/d2lod-wt/skpdruid/provingground-out | $D2_COLD_DIR/worktree-pgout/code/d2lod-wt/skpdruid/provingground-out | 12 | 0.017 |
+| ~/code/d2lod-wt/etdata | $D2_COLD_DIR/etdata/code/d2lod-wt/etdata | 703 | 0.656 |
+
+To restore one: `rsync -rt $D2_COLD_DIR/<area>/<path>/ <old path>/` and remove the stub. Not moved though large (needs owner): the earned-run summaries (30.9 GB, read by compare scripts), the tick run dirs (9.0 GB, 2 days old), the act*refresh dirs (2.3 GB), the fork build trees and fork worktrees (hot dir), the slots pg-pg dirs (hot dir), the d2d-lab pv, pv3 and featuresoak dirs (registered worktrees or referenced).
