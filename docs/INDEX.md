@@ -748,6 +748,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `reviews/weekly/`
 
 - [2026-12-03.md](reviews/weekly/2026-12-03.md): Weekly project review 1: 2026-12-03 (status: current (card weeklyreview, TASK-1531). First of a weekly series. Read-only review: no product code...)
+- [2026-12-09-actions-status.md](reviews/weekly/2026-12-09-actions-status.md): Weekly review 2026-12-09: actions A-1..A-5 and decisions U-2, U-3, status on 2026-12-10 (status: record, docs only. Source of the actions: 2026-12-09.md sections "Actions" and "Owner decisions"....)
 - [2026-12-09.md](reviews/weekly/2026-12-09.md): Weekly project review 2: 2026-12-09 (status: current (card weeklyreview2, TASK-25779). Second of the weekly series. Read-only review: no product code...)
 - [roadmap-fable.md](roadmap-fable.md): Fable roadmap: every recommendation, its state, and what flips it (status: current (card fableroadmap, 2026-11-26; refreshed by card roadmap2 the same day and by card roadmap3 on...)
 - [roamleg.md](roamleg.md): ROAMLEG: a mouth-gate hold is not a failed roam target (status: offline fix, tests pass, verified live in DRILLS23 (docs/probes/drills/README.md): 0 failed legs (was 50),...)

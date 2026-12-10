@@ -245,7 +245,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 44ba733b5 12-10 10:18 `Merge agent/reviewstatus: Merge branch 'main' into reviewstatus` (reviewstatus)
 - 7fc3f7d7a 12-10 10:18 `Merge agent/gateplan: Merge branch 'main' into gateplan` (gateplan)
+- d93e8b1b6 12-10 10:15 `Merge branch 'main' into reviewstatus` (-)
 - d816c302c 12-10 10:15 `Merge branch 'main' into gateplan` (-)
 - 9557fd59d 12-10 10:07 `Merge agent/notes017: Merge branch 'main' into notes017` (notes017)
 - 1df292798 12-10 10:07 `Merge agent/gatelines: Merge branch 'main' into gatelines` (gatelines)
@@ -253,6 +255,4 @@
 - 2258debaf 12-10 10:05 `Merge branch 'main' into gatelines` (-)
 - 3f72679fa 12-10 10:02 `Merge agent/cut017: Merge branch 'main' into cut017` (cut017)
 - c283dca96 12-10 10:01 `Merge agent/decisions1210: Merge branch 'main' into decisions1210` (decisions1210)
-- cae17a61e 12-10 09:59 `Merge branch 'main' into cut017` (-)
-- 586d21a62 12-10 09:59 `Merge branch 'main' into decisions1210` (-)
 <!-- statusgen:end -->
