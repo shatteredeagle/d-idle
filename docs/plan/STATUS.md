@@ -239,6 +239,7 @@
 | zeromod | proposed | - | `internal/data/statdesc.go`<br>`internal/data/statdesc_test.go` | - |
 | vaultaudit | proposed | - | `docs/research/vault-actions-audit-2026-12-09.md` | - |
 | vaultwords | proposed | - | `internal/watch/web/vault.json`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.js`<br>`internal/vaultkeep`<br>`internal/watch/vaultapi_gold.go`<br>`internal/watch/vaultcache.go`<br>`cmd/d2bot/vaultkeep.go`<br>`cmd/d2bot/vaultact_test.go`<br>`internal/watch/testdata` | - |
+| vaultorders | in-progress | - | `internal/vaultkeep`<br>`internal/watch/web/vault.js`<br>`internal/watch/web/vault-logic.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/web/vault.css`<br>`internal/watch/vaultorders.go`<br>`internal/watch/vaultapi.go`<br>`internal/watch/vaultorders_ui_test.go`<br>`internal/watch/testdata`<br>`cmd/d2bot/vaultkeep.go`<br>`docs/vault.md`<br>`internal/watch/assetbudget_test.go` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -326,14 +327,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 73d65d6d3 12-09 19:52 `Merge agent/vaultorders: Merge origin/main into vaultorders` (vaultorders)
+- ef0fd7eb8 12-09 19:47 `Merge origin/main into vaultorders` (-)
 - 38bb412b1 12-09 19:40 `Merge agent/vaultwords: vaultwords: fit the vault asset budget after merge` (vaultwords)
+- 58b572cba 12-09 19:30 `Merge remote-tracking branch 'origin/main' into agent/vaultorders` (-)
 - bdf8bc2a0 12-09 19:29 `vaultwords: merge origin/main (keep vaulttip and word fixes)` (vaultwords)
 - 25df4bd86 12-09 19:14 `Merge agent/vaulttip: vaulttip3: Vault tooltip shows the engine's sell price; unknown properties get a fallback line` (vaulttip)
 - c2b8ad25c 12-09 19:02 `Merge agent/vaultaudit: vaultaudit: fill card result` (vaultaudit)
 - d6967091a 12-09 18:07 `Merge agent/qwait: Merge branch 'main' into qwait` (qwait)
 - f2523bd27 12-09 18:07 `Merge agent/zeromod: Merge branch 'main' into zeromod` (zeromod)
 - 810d2423f 12-09 18:04 `Merge branch 'main' into qwait` (-)
-- 6998e97e3 12-09 18:04 `Merge branch 'main' into zeromod` (-)
-- 72f9850c6 12-09 17:54 `Merge agent/tunefix: Merge branch 'main' into tunefix` (tunefix)
-- 74edd6c00 12-09 17:51 `Merge branch 'main' into tunefix` (-)
 <!-- statusgen:end -->
