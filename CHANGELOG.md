@@ -7,6 +7,14 @@ Marks: **live** = a live result is named in the merge subject or in `docs/` (see
 section 1); **offline** = unit tests, simulation or fake memory only; **research** = documents only. When a line says nothing
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
+## didle 0.1.7 (draft, stable, not yet tagged)
+Full notes: [docs/releases/0.1.7-draft.md](docs/releases/0.1.7-draft.md). Channel stable, seq 8. The 0.1.6 release candidate contents unchanged; only version, seq, channel and notes differ (docs/process/didle-promote-rc-to-stable.md).
+- Stable build of 0.1.6: all 0.1.6 entries below apply. Stable installs see it as a normal release; check with Settings, Updates, Check now (automatic checks stay off by default).
+- 0.1.4 on Linux and Windows still needs one manual reinstall; 0.1.5 reaches it only by running `didle --update` yourself (0.1.5 has no automatic update check; that arrives in 0.1.6 and 0.1.7); 0.1.6 rc installs see it too.
+- Notes explain the unlock framework (earned automation, account unlock at 3 heroes, hardcore counts double) and the 60 minute play-time cap.
+- Supported classes: Paladin and Sorceress (the Andariel table covers only those two); other classes are not tested for this release and may not clear Act 1.
+- Known limits: Windows has had a smoke only; the Andariel kill numbers are TBD until docs/probes/andariel-table-*.md exists.
+
 ## didle 0.1.6 (release candidate, prepared 2026-12-08, not yet tagged)
 Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel rc (pre-release), seq 7.
 - 0.1.4 on Linux and Windows cannot update itself to 0.1.6: one manual reinstall (the shared MANIFEST.json lists macOS too); 0.1.5 can use `didle --update`.
@@ -38,6 +46,122 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into board018 <!--sg:agent/board018-->
+- Merge branch 'main' into nightready <!--sg:agent/nightready-->
+- Merge branch 'main' into decomp73 <!--sg:agent/decomp73-->
+- Merge branch 'main' into capcheck <!--sg:agent/capcheck-->
+- decbatch2: record owner decisions of 2026-12-10 (batch 2) <!--sg:agent/decbatch2-->
+- Merge branch 'main' into decomp72 <!--sg:agent/decomp72-->
+- Merge branch 'main' into g1ready <!--sg:agent/g1ready-->
+- Merge branch 'main' into act4plan <!--sg:agent/act4plan-->
+- Merge branch 'main' into andypoison <!--sg:agent/andypoison-->
+- Merge branch 'main' into buildlint8 <!--sg:agent/buildlint8-->
+- Merge branch 'main' into necroaudit2 <!--sg:agent/audit-necro-->
+- riskreg: earned-run risk register Acts 1 to 5 <!--sg:agent/riskreg-->
+- Merge branch 'main' into decomp69 <!--sg:agent/decomp69-->
+- Merge branch 'main' into TASK-40710 <!--sg:agent/decomp71-->
+- Merge branch 'main' into decomp68 <!--sg:agent/decomp68-->
+- Merge branch 'main' into decomp61c <!--sg:agent/decomp61c-->
+- Merge branch 'main' into hopwords <!--sg:agent/hopwords-->
+- Merge branch 'main' into decomp67 <!--sg:agent/decomp67-->
+- Merge branch 'main' into buildlint <!--sg:agent/buildlint-->
+- Merge branch 'main' into padfix <!--sg:agent/padfix-->
+- Merge branch 'main' into druidaudit <!--sg:agent/audit-druid-->
+- Merge branch 'main' into act3portal <!--sg:agent/act3portal-->
+- Merge branch 'main' into decomp66 <!--sg:agent/decomp66-->
+- Merge branch 'main' into cfgorder <!--sg:agent/cfgorder2-->
+- Merge branch 'main' into macE <!--sg:agent/macE-->
+- Merge branch 'main' into barbaudit <!--sg:agent/audit-barb-->
+- Merge branch 'main' into classaudit-assassin <!--sg:agent/audit-assassin-->
+- Merge branch 'main' into amazonaudit <!--sg:agent/audit-amazon-->
+- Merge branch 'main' into decomp70 <!--sg:agent/decomp70-->
+- Merge branch 'main' into decomp61d <!--sg:agent/decomp61d-->
+- Merge branch 'main' into decomp65 <!--sg:agent/decomp65-->
+- Merge branch 'main' into cfgorder <!--sg:agent/cfgorder-->
+- Merge branch 'main' into durfix <!--sg:agent/durfix-->
+- Merge branch 'main' into shipdigest <!--sg:agent/shipdigest-->
+- Merge branch 'main' into radfix <!--sg:agent/radfix-->
+- Merge branch 'main' into decomp64 <!--sg:agent/decomp64-->
+- Merge branch 'main' into necroscope <!--sg:agent/necroscope-->
+- Merge branch 'main' into notes018b <!--sg:agent/notes018b-->
+- Merge branch 'main' into decomp61e <!--sg:agent/decomp61e-->
+- Merge branch 'main' into cutrehearse <!--sg:agent/cutrehearse-->
+- Merge branch 'main' into decomp63 <!--sg:agent/decomp63-->
+- Merge branch 'main' into act3town <!--sg:agent/act3town-->
+- Merge branch 'main' into hopreview <!--sg:agent/hopreview-->
+- Merge branch 'main' into trayfix <!--sg:agent/trayfix-->
+- Merge branch 'main' into glossprop <!--sg:agent/glossprop-->
+- Merge branch 'main' into act34auto <!--sg:agent/act34auto-->
+- Merge branch 'main' into nightpre <!--sg:agent/nightpre-->
+- Merge branch 'main' into decomp62 <!--sg:agent/decomp62-->
+- Merge branch 'main' into decomp61 <!--sg:agent/decomp61-->
+- Merge branch 'main' into towerguard <!--sg:agent/towerguard-->
+- Merge branch 'main' into summfix <!--sg:agent/summfix-->
+- Merge branch 'main' into cfgscope <!--sg:agent/cfgscope-->
+- Merge branch 'main' into hcwire <!--sg:agent/hcwire-->
+- Merge branch 'main' into integcheck <!--sg:agent/integcheck-->
+- Merge branch 'main' into decomp61b <!--sg:agent/decomp61b-->
+- Merge branch 'main' into decomp60 <!--sg:agent/decomp60-->
+- Merge branch 'main' into 31010 <!--sg:agent/notes018-->
+- Merge branch 'main' into gateglobs <!--sg:agent/gateglobs-->
+- Merge branch 'main' into storagesurvey4 <!--sg:agent/storagesurvey4-->
+- decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm <!--sg:agent/decisions1210b-->
+- Merge branch 'main' into storagesurvey3 <!--sg:agent/storagesurvey3-->
+- act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback <!--sg:agent/act2m4-->
+- Merge branch 'main' into g2rejudge <!--sg:agent/g2rejudge-->
+- Merge branch 'main' into refuted58 <!--sg:agent/refuted58-->
+- Merge branch 'main' into decomp59 <!--sg:agent/decomp59-->
+- Merge branch 'main' into nightv2 <!--sg:agent/nightv2-->
+- Merge branch 'main' into g2prep <!--sg:agent/g2prep-->
+- Merge branch 'main' into 28277 <!--sg:agent/decomp58b-->
+- Merge branch 'main' into g3prep <!--sg:agent/g3prep-->
+- Merge branch 'main' into notes017c <!--sg:agent/notes017c-->
+- Merge branch 'main' into decomp58c <!--sg:agent/decomp58c-->
+- Merge branch 'main' into storagesurvey2 <!--sg:agent/storagesurvey2-->
+- Merge branch 'main' into g7synth <!--sg:agent/g7synth-->
+- Merge branch 'main' into decomp58 <!--sg:agent/decomp58-->
+- Merge branch 'main' into winsoft <!--sg:agent/winsoft-->
+- Merge branch 'main' into labdriver2 <!--sg:agent/labdriver2-->
+- Merge branch 'main' into decomp57 <!--sg:agent/decomp57-->
+- Merge branch 'main' into parkhint <!--sg:agent/parkhint-->
+- Merge branch 'main' into andyrecert <!--sg:agent/andyrecert-->
+- Merge branch 'main' into storagesurvey <!--sg:agent/storagesurvey-->
+- Merge branch 'main' into reviewstatus <!--sg:agent/reviewstatus-->
+- Merge branch 'main' into gateplan <!--sg:agent/gateplan-->
+- Merge branch 'main' into notes017 <!--sg:agent/notes017-->
+- Merge branch 'main' into gatelines <!--sg:agent/gatelines-->
+- Merge branch 'main' into cut017 <!--sg:agent/cut017-->
+- Merge branch 'main' into decisions1210 <!--sg:agent/decisions1210-->
+- Merge branch 'main' into TASK-1519 <!--sg:agent/pr921-->
+- hcscope: hardcore variables scope doc <!--sg:agent/hcscope-->
+- Merge branch 'main' into sandboxroll <!--sg:agent/sandboxroll-->
+- Merge branch 'main' into cloudrecheck <!--sg:agent/cloudrecheck-->
+- Merge branch 'main' into neocheck <!--sg:agent/neocheck-->
+- Merge branch 'main' into soakh4 <!--sg:agent/soakh4-->
+- Merge branch 'main' into gatelaunch <!--sg:agent/gatelaunch-->
+- Merge branch 'main' into decomp56 <!--sg:agent/decomp56-->
+- Merge branch 'main' into placerlive <!--sg:agent/placerlive-->
+- Merge branch 'main' into soakwrite <!--sg:agent/soakwrite-->
+- Merge branch 'main' into failq <!--sg:agent/failq-->
+- Merge branch 'main' into soakgates <!--sg:agent/soakgates-->
+- Merge origin/main into placerscope <!--sg:agent/placerscope-->
+- cardretire: retire TASK-29, 107, 112, 114, 246, 248 (owner decision, superseded) <!--sg:agent/cardretire-->
+- Merge branch 'main' into cardclose <!--sg:agent/cardclose-->
+- Merge branch 'main' into placerwire <!--sg:agent/placerwire-->
+- Merge branch 'main' into promote <!--sg:agent/promote-->
+- Merge branch 'main' into upd3 <!--sg:agent/upd3-->
+- Merge branch 'main' into cardtriage <!--sg:agent/cardtriage-->
+- updrun: real 0.1.5 to 0.1.6 drill record, updatedrill --channel rc <!--sg:agent/updrun-->
+- Merge branch 'main' into resistown <!--sg:agent/resistown-->
+- Merge branch 'main' into stat35 <!--sg:agent/stat35-->
+- Merge branch 'main' into act2off <!--sg:agent/act2off-->
+- Merge branch 'main' into drills <!--sg:agent/drills-->
+- Merge branch 'main' into denarm <!--sg:agent/denarm-->
+- Merge branch 'main' into gateown <!--sg:agent/gateown-->
+- Merge branch 'main' into dangerdoc <!--sg:agent/dangerdoc-->
+- Merge branch 'main' into pgnight <!--sg:agent/pgnight-->
+- Merge branch 'main' into soakbind <!--sg:agent/soakbind-->
+- parkstuck: shipped soak passes a cleanly parked hero <!--sg:agent/parkstuck-->
 - rc016: publish 0.1.6 as a release candidate <!--sg:agent/rc016-->
 - weeklyreview2: weekly project review 2 (2026-12-09) <!--sg:agent/weeklyreview-2026-12-09-->
 - Merge branch 'main' into rel016notes <!--sg:agent/rel016-notes-->

@@ -1,0 +1,4 @@
+75 (difficulty, level) cases of range + three aurastat values: 0 differ
+diff 0: game.exe aura level 1 -> range/slow (6, -30, -30, -30); d2d aura level 5 -> (10, -42, -42, -42)
+diff 1: game.exe aura level 4 -> range/slow (9, -40, -40, -40); d2d aura level 5 -> (10, -42, -42, -42)
+diff 2: game.exe aura level 8 -> range/slow (13, -46, -46, -46); d2d aura level 6 -> (11, -44, -44, -44)
