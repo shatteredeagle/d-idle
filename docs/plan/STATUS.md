@@ -291,6 +291,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ce1e37b25 12-10 14:31 `Merge agent/audit-druid: Merge branch 'main' into druidaudit` (audit-druid)
+- 7d7f32a90 12-10 14:30 `Merge branch 'main' into druidaudit` (-)
 - 47f86e5ef 12-10 14:23 `Merge agent/act3portal: Merge branch 'main' into act3portal` (act3portal)
 - a6c00bb00 12-10 14:23 `Merge agent/decomp66: Merge branch 'main' into decomp66` (decomp66)
 - aaadcea3e 12-10 14:23 `Merge agent/cfgorder2: Merge branch 'main' into cfgorder` (cfgorder2)
@@ -299,6 +301,4 @@
 - 075351973 12-10 14:21 `Merge branch 'main' into decomp66` (-)
 - c71f34f82 12-10 14:20 `Merge branch 'main' into cfgorder` (-)
 - 433ad9e39 12-10 14:20 `Merge branch 'main' into macE` (-)
-- c86e2ab9b 12-10 14:20 `Merge agent/audit-barb: Merge branch 'main' into barbaudit` (audit-barb)
-- 970a68769 12-10 14:18 `Merge branch 'main' into barbaudit` (-)
 <!-- statusgen:end -->
