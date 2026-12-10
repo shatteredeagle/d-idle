@@ -132,7 +132,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/tasks/  user  cardclose
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
@@ -246,7 +245,6 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
-docs/away-drill.md  live-agent  awaydrill
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
@@ -312,8 +310,6 @@ docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedan
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
 docs/probes/flipwave2.md  live-agent  flipwave2
-docs/probes/h1-baseline.md  user  h1baseline
-docs/probes/h3-verdict.md  user  h3verdict
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
@@ -352,7 +348,6 @@ docs/questboard.md  credit-runner  resistown
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
-docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
@@ -367,14 +362,12 @@ docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
-docs/session-record.md  live-agent  sessions
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
-docs/tester-guide.md  credit-runner  testerpack
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/boss  credit-runner  stage2
 internal/boss/cure_test.go  credit-runner  townbuycure
@@ -724,7 +717,6 @@ tools/provingground/scenarios/tiers.json  live-agent  slgear
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
-tools/tester-pack.sh  credit-runner  testerpack
 tools/uishots/fixtures_builds.go  credit-runner  planrespecgold
 tools/uishots/fixtures_update.go  live-agent  setupupd
 tools/uishots/plancheck.py  credit-runner  planrespecgold

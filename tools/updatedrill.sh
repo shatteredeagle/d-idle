@@ -2,7 +2,7 @@
 # Update-path drill (card drills, weekly review A-5): install the PREVIOUS release bundle in a throwaway HOME, run the
 # NEW release through the real `didle --update` path against a loopback mirror, and assert that the hero survives.
 #   tools/updatedrill.sh --old didle-0.1.5-linux-x86_64.tar.gz --assets DIR --new-version 0.1.6 [--tag didle-v0.1.6]
-#                        [--prerelease] [--channel rc] [--hero Drillhero] [--out DIR] [--keep] [--timeout 180]
+#                        [--prerelease] [--channel rc] [--hero Drillhero] [--out DIR] [--keep] [--timeout 180] [--start-timeout 20]
 # --assets DIR  the SIGNED release assets of the new release (what the release job uploads: the archives, MANIFEST.json,
 #               its .sig, MANIFEST-darwin.json ...), for example `gh release download <tag> -D DIR` of a draft. The drill
 #               signs nothing: the client verifies them against the key embedded in the OLD bundle, as for a real user.
@@ -12,12 +12,13 @@
 # Asserts (each prints PASS or FAIL, exit 0 only when all pass, 1 on a FAIL, 2 on usage/setup):
 # --channel rc  seed update_channel=rc (needed when the new release's manifest has channel rc, e.g. 0.1.6)
 #   1 old bundle reports the old version      2 `--update --check` names the new version and downloads nothing
-#   3 `--update` (answering y) leaves the new version      4 data/ (minus logs, update, patch, caches) hashes the same
+#   3 `--update` (answering y) then one bounded `didle --console </dev/null` start leaves the new version
+#   4 data/ (minus logs, update, patch, caches) hashes the same
 #   5 every instance's active-char is byte-identical        6 `--rollback` returns the old version, data still the same
 # Mac and Windows: docs/bundle-drills.md (same assertions, run by hand).
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
-old="" assets="" newv="" tag="" pre=0 hero=Drillhero channel="" out="" keep=0 tmo=180
+old="" assets="" newv="" tag="" pre=0 hero=Drillhero channel="" out="" keep=0 tmo=180 start_tmo=20
 while [ $# -gt 0 ]; do
   case $1 in
     --old) old=${2:-}; shift ;;
@@ -30,13 +31,14 @@ while [ $# -gt 0 ]; do
     --out) out=${2:-}; shift ;;
     --keep) keep=1 ;;
     --timeout) tmo=${2:-}; shift ;;
+    --start-timeout) start_tmo=${2:-}; shift ;;
     -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
     *) echo "updatedrill: unknown argument $1" >&2; exit 2 ;;
   esac
   shift
 done
 [ -f "$old" ] && [ -d "$assets" ] && [ -n "$newv" ] || { echo "updatedrill: --old FILE, --assets DIR and --new-version are required" >&2; exit 2; }
-case $tmo in ''|*[!0-9]*) echo "updatedrill: --timeout is a number of seconds" >&2; exit 2 ;; esac
+case $tmo$start_tmo in ''|*[!0-9]*) echo "updatedrill: --timeout and --start-timeout are numbers of seconds" >&2; exit 2 ;; esac
 command -v python3 >/dev/null && command -v curl >/dev/null || { echo "updatedrill: needs python3 and curl" >&2; exit 2; }
 [ -n "$tag" ] || tag=didle-v$newv
 
@@ -115,7 +117,10 @@ case $co in *"$newv"*) chk "2 --update --check names $newv" 0 "" ;; *) chk "2 --
 
 uo=$(printf 'y\n' | timeout "$tmo" "$bundle/didle" --update 2>&1); urc=$?
 say "update output (rc=$urc): $(printf '%s' "$uo" | tail -n 4 | tr '\n' ' ')"
-# the swap may be finished by the next start (staged); run the cheap self-test start that installs a staged update, no game
+# a non-interactive --update only STAGES (offerApply needs a TTY); the swap happens at the next real start (startupApply,
+# docs/probes/update-drill-standin-2026-12-10.md). One bounded start applies it; it may stop at the setup wizard, which is fine.
+so=$(timeout "${start_tmo:-20}" "$bundle/didle" --console 2>&1 < /dev/null); src=$?
+say "start to apply the staged update (rc=$src): $(printf '%s' "$so" | head -n 2 | tr '\n' ' ')"
 newline=$(ver)
 case $newline in *"$newv"*) chk "3 --update leaves version $newv" 0 "" ;; *) chk "3 --update leaves version $newv" 1 "version line: $newline" ;; esac
 
