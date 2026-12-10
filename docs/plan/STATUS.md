@@ -249,6 +249,7 @@
 | pgnight | proposed | - | `tools/provingground/nightly.sh`<br>`internal/scenario/pgpage.go`<br>`docs/process/proving-ground-status.md`<br>`docs/probes/pg-nightly-red-2026-12-10.md` | - |
 | gateown | proposed | - | `data/gates`<br>`internal/plandata/gateowners_test.go`<br>`docs/research/gates-conflicts-2026-12-08.md` | - |
 | denarm | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`data/seeds/heldout.d/denarm.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| act2off | proposed | - | `docs/probes/act2-offline-results-2026-12-10.md`<br>`internal/questboard/act2order_test.go` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | testerpack | proposed | - | `tools/tester-pack.sh`<br>`docs/tester-guide.md` | - |
@@ -335,6 +336,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4f57a3413 12-10 08:25 `Merge agent/act2off: Merge branch 'main' into act2off` (act2off)
+- 688542ad8 12-10 08:23 `Merge branch 'main' into act2off` (-)
 - 7d5dbac33 12-10 08:23 `Merge agent/drills: Merge branch 'main' into drills` (drills)
 - 0db9af646 12-10 08:21 `Merge branch 'main' into drills` (-)
 - d9c08f7a0 12-10 08:17 `Merge agent/denarm: Merge branch 'main' into denarm` (denarm)
@@ -343,6 +346,4 @@
 - 0512e861d 12-10 08:14 `Merge branch 'main' into gateown` (-)
 - 333e633df 12-10 08:14 `Merge agent/dangerdoc: Merge branch 'main' into dangerdoc` (dangerdoc)
 - d1d9b7703 12-10 08:13 `Merge branch 'main' into dangerdoc` (-)
-- bb2794450 12-10 08:09 `Merge agent/pgnight: Merge branch 'main' into pgnight` (pgnight)
-- 83f707009 12-10 08:09 `Merge agent/soakbind: Merge branch 'main' into soakbind` (soakbind)
 <!-- statusgen:end -->
