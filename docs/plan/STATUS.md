@@ -315,14 +315,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a2b3eef17 12-10 18:48 `Merge agent/native-ui-plan: Merge branch 'main' into nativeuiplan` (native-ui-plan)
+- e4c676503 12-10 18:46 `Merge branch 'main' into nativeuiplan` (-)
+- a863e73b9 12-10 18:43 `Merge agent/handoff: Merge branch 'main' into handoff` (handoff)
+- de8a29a8f 12-10 18:42 `Merge branch 'main' into handoff` (-)
 - 3b0885248 12-10 18:40 `Merge agent/decomp79: Merge branch 'main' into decomp79` (decomp79)
 - 97c14e3ff 12-10 18:39 `Merge branch 'main' into decomp79` (-)
 - 33cd9ca0d 12-10 18:36 `Merge agent/phonehome: Merge branch 'main' into phonehome` (phonehome)
 - ae71aeb17 12-10 18:35 `Merge branch 'main' into phonehome` (-)
 - 822b28248 12-10 18:28 `Merge agent/navstuck: Merge branch 'main' into TASK-46301` (navstuck)
 - b58eaf09d 12-10 18:27 `Merge branch 'main' into TASK-46301` (-)
-- b836ce3a4 12-10 18:27 `Merge agent/notes018c: Merge branch 'main' into notes018c` (notes018c)
-- 6bd18bd62 12-10 18:26 `Merge branch 'main' into notes018c` (-)
-- 7347925dd 12-10 18:24 `Merge agent/standalone-plan: Merge branch 'main' into standaloneplan` (standalone-plan)
-- 48415c03a 12-10 18:23 `Merge branch 'main' into standaloneplan` (-)
 <!-- statusgen:end -->
