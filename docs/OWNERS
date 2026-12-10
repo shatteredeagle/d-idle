@@ -787,7 +787,10 @@ internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
 internal/danger  credit-runner  bfdata
 internal/data  credit-runner  statdesc2
+internal/data/statdesc.go  credit-runner  stat35
 internal/data/statdesc.go  credit-runner  zeromod
+internal/data/statdesc_real_test.go  credit-runner  stat35
+internal/data/statdesc_test.go  credit-runner  stat35
 internal/data/statdesc_test.go  credit-runner  zeromod
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
