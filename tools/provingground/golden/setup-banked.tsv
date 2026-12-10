@@ -227,6 +227,7 @@ level.fresh-andariel-b-mercrev	Paladin	1	0	0	-	-	0	898f82494c58
 level.fresh-andariel-b-nofloor	Paladin	1	0	0	-	-	0	b262e85b488c
 level.fresh-andariel-b-packdanger	Paladin	1	0	0	-	-	0	15d9fd5adf41
 level.fresh-andariel-b-potion	Paladin	1	0	0	-	-	0	102c40a85af8
+level.fresh-andariel-b-recert	Paladin	1	0	0	-	-	0	96abe6cbc079
 level.fresh-andariel-necro-b	Necromancer	1	0	0	-	-	0	0a2edc2d136b
 level.fresh-andariel-necro-c	Necromancer	1	0	0	-	-	0	c644088cc2b1
 level.fresh-andariel-sorc-a	Sorceress	1	0	0	-	-	0	826ceb4a4d51
@@ -246,6 +247,7 @@ level.fresh-andariel-sorc-b-mercrev	Sorceress	1	0	0	-	-	0	c6beefccb002
 level.fresh-andariel-sorc-b-nofloor	Sorceress	1	0	0	-	-	0	2da0bd261873
 level.fresh-andariel-sorc-b-packdanger	Sorceress	1	0	0	-	-	0	4e74344bdf96
 level.fresh-andariel-sorc-b-potion	Sorceress	1	0	0	-	-	0	fd215b87a6ed
+level.fresh-andariel-sorc-b-recert	Sorceress	1	0	0	-	-	0	f1ab831f37d7
 level.fresh-andariel-sorc-c	Sorceress	1	0	0	-	-	0	8d7bddb991d3
 level.fresh-clvl18	Paladin	1	0	0	-	-	0	44a777a512d7
 level.fresh-clvl18	Sorceress	1	0	0	-	-	0	44a777a512d7
@@ -436,6 +438,8 @@ vault.full-notice	Paladin	20	95	19	-	-	0	ceb54c20b16d
 vault.full-notice	Sorceress	20	95	19	-	-	0	364ea8abb180
 vault.gemtab-cap	Paladin	20	95	19	-	-	0	3e3900344eb1
 vault.gemtab-cap	Sorceress	20	95	19	-	-	0	d8ba03023be6
+vault.placer-player-chain	Paladin	20	95	19	-	-	0	b548ea298824
+vault.placer-player-chain	Sorceress	20	95	19	-	-	0	e36b03279825
 vault.reveal-all	Paladin	20	95	19	-	-	0	d488884b5941
 vault.reveal-all	Sorceress	20	95	19	-	-	0	6cf9e4f4f07c
 vault.reveal-gold	Paladin	20	95	19	-	-	0	8be881162189

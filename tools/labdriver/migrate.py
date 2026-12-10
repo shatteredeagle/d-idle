@@ -35,10 +35,17 @@ def main(a):
     for r in rows:
         k = r.key
         j = {"state": "queued", "tries": 0, "ttl_kills": 0}
-        try:
-            j["tries"] = int(open(os.path.join(st, k + ".tries")).read())
-        except (OSError, ValueError):
-            pass
+        for suffix, field in ((".tries", "tries"), (".ttlkills", "ttl_kills")):
+            try:
+                j[field] = int(open(os.path.join(st, k + suffix)).read())
+            except (OSError, ValueError):
+                pass
+        try:   # the old driver skipped a row at 3 tries and marked a third TTL kill 'ttlgiveup'; keep both decisions
+            old_state = open(os.path.join(st, k + ".state")).read().strip()
+        except OSError:
+            old_state = ""
+        if old_state == "ttlgiveup" or j["tries"] >= core.DEFAULTS["max_infra_tries"]:
+            j["state"] = "giveup"
         jobdir = m4jobs.get(k) or f"p2-{r.row}-{r.seed}"
         res = os.path.join(sumd, jobdir, "results.json")
         if os.path.exists(res):

@@ -1,5 +1,7 @@
 # Update drill with a STAND-IN client, Linux x86_64, 2026-12-10
 
+GATE G5: PARTIAL, stand-in client with a throwaway key passed all assertions, but it is not the shipped binary or real feed; the real 0.1.5 to 0.1.6 update is unrun.
+
 > status: RECORD. The client in this drill is a STAND-IN: built from the source at tag `didle-v0.1.6` with a THROWAWAY ed25519 public key embedded in place of the release key, and a stub `d2d`. It is NOT the shipped 0.1.6 binary. The shipped path (release key, real signing, real `d2d`, real GitHub feed) stays untested until after publish. Nothing was published or uploaded; the throwaway key was deleted at the end.
 > Tags: V = observed in this run, U = not verified.
 

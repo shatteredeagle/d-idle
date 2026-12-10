@@ -1116,6 +1116,11 @@
    "source": "map",
    "note": "not in the catalogue; tier full mapped"
   },
+  "vault.placer-player-chain": {
+   "tier": "T3",
+   "source": "map",
+   "note": "not in the catalogue; tier fast mapped"
+  },
   "vault.tabs-move": {
    "tier": "T3",
    "source": "map",
@@ -1802,6 +1807,16 @@
    "note": "not in the catalogue; tier nightly mapped"
   },
   "level.fresh-andariel-sorc-b-nofloor": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-b-recert": {
+   "tier": "T4",
+   "source": "map",
+   "note": "not in the catalogue; tier nightly mapped"
+  },
+  "level.fresh-andariel-sorc-b-recert": {
    "tier": "T4",
    "source": "map",
    "note": "not in the catalogue; tier nightly mapped"
