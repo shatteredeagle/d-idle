@@ -160,6 +160,7 @@
 | decisions1210 | in-progress | - | `docs/decisions.md`<br>`docs/adr/0037-release-gates-and-night-window.md` | - |
 | cut017 | in-progress | - | `docs/process/didle-cut-0.1.7-from-rc.md`<br>`backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md` | - |
 | gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
+| storagesurvey | in-progress | - | `docs/research/lab-storage-survey-2026-12-10.md`<br>`docs/research/lab-storage-cleanup-log-2026-12-10.md` | - |
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
@@ -245,6 +246,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cec080391 12-10 10:22 `Merge agent/storagesurvey: Merge branch 'main' into storagesurvey` (storagesurvey)
+- 0af1d5e68 12-10 10:20 `Merge branch 'main' into storagesurvey` (-)
 - 44ba733b5 12-10 10:18 `Merge agent/reviewstatus: Merge branch 'main' into reviewstatus` (reviewstatus)
 - 7fc3f7d7a 12-10 10:18 `Merge agent/gateplan: Merge branch 'main' into gateplan` (gateplan)
 - d93e8b1b6 12-10 10:15 `Merge branch 'main' into reviewstatus` (-)
@@ -253,6 +256,4 @@
 - 1df292798 12-10 10:07 `Merge agent/gatelines: Merge branch 'main' into gatelines` (gatelines)
 - 93c6f3c53 12-10 10:05 `Merge branch 'main' into notes017` (-)
 - 2258debaf 12-10 10:05 `Merge branch 'main' into gatelines` (-)
-- 3f72679fa 12-10 10:02 `Merge agent/cut017: Merge branch 'main' into cut017` (cut017)
-- c283dca96 12-10 10:01 `Merge agent/decisions1210: Merge branch 'main' into decisions1210` (decisions1210)
 <!-- statusgen:end -->
