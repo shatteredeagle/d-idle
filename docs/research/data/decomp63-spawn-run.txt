@@ -1,6 +1,18 @@
-diff 0 plain  class 229 level 16 maxhp 278 def 60 res fire 0 cold 40 ltng 0 poison 50 flags16 0x0 mods [] superidx 0
-diff 0 super  class 229 level 19 maxhp 1112 def 60 res fire 0 cold 40 ltng 0 poison 50 flags16 0xb mods [6, 22] superidx 10
-diff 1 plain  class 229 level 49 maxhp 4840 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0x0 mods [] superidx 0
-diff 1 super  class 229 level 52 maxhp 14519 def 697 res fire 0 cold 135 ltng 0 poison 60 flags16 0xb mods [6, 18, 22] superidx 10
-diff 2 plain  class 229 level 83 maxhp 22320 def 1648 res fire 0 cold 60 ltng 0 poison 80 flags16 0x0 mods [] superidx 0
-diff 2 super  class 229 level 86 maxhp 44639 def 1648 res fire 40 cold 135 ltng 40 poison 80 flags16 0xb mods [6, 18, 8, 22] superidx 10
+diff 0 seed 3 plain  class 229 level 16 maxhp 278 def 60 res fire 0 cold 40 ltng 0 poison 50 flags16 0x0 mods [] superidx 0
+diff 0 seed 3 super  class 229 level 19 maxhp 1112 def 60 res fire 0 cold 40 ltng 0 poison 50 flags16 0xb mods [6, 22] superidx 10
+diff 1 seed 3 plain  class 229 level 49 maxhp 4840 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0x0 mods [] superidx 0
+diff 1 seed 3 super  class 229 level 52 maxhp 14519 def 697 res fire 0 cold 135 ltng 0 poison 60 flags16 0xb mods [6, 18, 22] superidx 10
+diff 1 seed 4 plain  class 229 level 49 maxhp 4840 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0x0 mods [] superidx 0
+diff 1 seed 4 super  class 229 level 52 maxhp 14519 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0xb mods [6, 7, 22] superidx 10
+diff 1 seed 5 plain  class 229 level 49 maxhp 4840 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0x0 mods [] superidx 0
+diff 1 seed 5 super  class 229 level 52 maxhp 14519 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0xb mods [6, 29, 22] superidx 10
+diff 1 seed 6 plain  class 229 level 49 maxhp 4840 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0x0 mods [] superidx 0
+diff 1 seed 6 super  class 229 level 52 maxhp 14519 def 697 res fire 0 cold 60 ltng 0 poison 60 flags16 0xb mods [6, 25, 22] superidx 10
+diff 2 seed 3 plain  class 229 level 83 maxhp 22320 def 1648 res fire 0 cold 60 ltng 0 poison 80 flags16 0x0 mods [] superidx 0
+diff 2 seed 3 super  class 229 level 86 maxhp 44639 def 1648 res fire 40 cold 135 ltng 40 poison 80 flags16 0xb mods [6, 18, 8, 22] superidx 10
+diff 2 seed 4 plain  class 229 level 83 maxhp 22320 def 1648 res fire 0 cold 60 ltng 0 poison 80 flags16 0x0 mods [] superidx 0
+diff 2 seed 4 super  class 229 level 86 maxhp 44639 def 1648 res fire 0 cold 60 ltng 0 poison 80 flags16 0xb mods [6, 7, 29, 22] superidx 10
+diff 2 seed 5 plain  class 229 level 83 maxhp 22320 def 1648 res fire 0 cold 60 ltng 0 poison 80 flags16 0x0 mods [] superidx 0
+diff 2 seed 5 super  class 229 level 86 maxhp 44639 def 1648 res fire 0 cold 135 ltng 0 poison 80 flags16 0xb mods [6, 29, 18, 22] superidx 10
+diff 2 seed 6 plain  class 229 level 83 maxhp 22320 def 1648 res fire 0 cold 60 ltng 0 poison 80 flags16 0x0 mods [] superidx 0
+diff 2 seed 6 super  class 229 level 86 maxhp 44639 def 1648 res fire 40 cold 100 ltng 40 poison 80 flags16 0xb mods [6, 25, 8, 22] superidx 10
