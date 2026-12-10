@@ -53,7 +53,7 @@ func (g *bossGame) stageKitOf() *stageKit {
 				return 0
 			}
 			v := g.viewOf(s)
-			stock, _, ok := boss.StockFor(boss.NameAndariel, boss.Hero{Class: v.Class, Melee: v.Melee}, v.MercAlive)
+			stock, _, ok := boss.StockFor(boss.NameAndariel, boss.Hero{Class: v.Class, Melee: v.Melee, Hardcore: v.Hardcore}, v.MercAlive)
 			if !ok {
 				return 0
 			}
