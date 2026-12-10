@@ -19,6 +19,8 @@ lane: now
 verified: U
 owns:
   - "docs/research/config-scope-2026-12-10.md"
+  - "backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md"
+  - "backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md"
 exclusive: []
 contracts: []
 ---
