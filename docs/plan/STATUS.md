@@ -216,6 +216,7 @@
 | decomp68 | in-progress | - | `docs/research/decomp68-act3-2026-12-10.md`<br>`tools/emu/d68_*`<br>`docs/research/data/decomp68-*` | - |
 | decomp67 | in-progress | - | `docs/research/decomp67-act-hop-2026-12-10.md`<br>`tools/emu/hp_*` | - |
 | decomp70 | in-progress | - | `docs/research/decomp70-act5-2026-12-10.md` | - |
+| decomp69 | in-progress | - | `docs/research/decomp69-act4-2026-12-10.md`<br>`tools/emu/d69_*`<br>`docs/research/data/decomp69-*` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
 | buildlint | in-progress | - | `internal/buildlint/`<br>`cmd/buildlint/`<br>`backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md` | - |
 | ladder-t2 | deferred | - | `docs/ladder-t2.md` | - |
@@ -296,14 +297,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 73f1585c4 12-10 14:50 `Merge agent/decomp69: Merge branch 'main' into decomp69` (decomp69)
 - 65d3eb3ce 12-10 14:50 `Merge agent/decomp71: Merge branch 'main' into TASK-40710` (decomp71)
 - 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
 - c35f8ec71 12-10 14:50 `Merge agent/decomp61c: Merge branch 'main' into decomp61c` (decomp61c)
+- a617bb621 12-10 14:48 `Merge branch 'main' into decomp69` (-)
 - 5c0caee2b 12-10 14:48 `Merge branch 'main' into TASK-40710` (-)
 - 85f92d09c 12-10 14:48 `Merge branch 'main' into decomp68` (-)
 - b7d69c459 12-10 14:48 `Merge branch 'main' into decomp61c` (-)
 - 4248362c7 12-10 14:34 `Merge agent/hopwords: Merge branch 'main' into hopwords` (hopwords)
 - e8c5a0427 12-10 14:34 `Merge agent/decomp67: Merge branch 'main' into decomp67` (decomp67)
-- edb42e897 12-10 14:34 `Merge agent/buildlint: Merge branch 'main' into buildlint` (buildlint)
-- 9da7e948f 12-10 14:34 `Merge agent/padfix: Merge branch 'main' into padfix` (padfix)
 <!-- statusgen:end -->
