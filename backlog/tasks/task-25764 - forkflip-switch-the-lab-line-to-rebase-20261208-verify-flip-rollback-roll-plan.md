@@ -1,10 +1,13 @@
 ---
 id: TASK-25764
-title: 'forkflip: switch the lab line to rebase-20261208 (verify, flip, rollback, roll plan)'
-status: Proposed
+title: >-
+  forkflip: switch the lab line to rebase-20261208 (verify, flip, rollback, roll
+  plan)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T21:13:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - ops
   - chore
@@ -16,6 +19,7 @@ no_milestone: "ops chore"
 branch: agent/forkflip
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/probes/fork-flip-2026-12-09.md"
   - "data/seeds/heldout.d/forkflip.json"

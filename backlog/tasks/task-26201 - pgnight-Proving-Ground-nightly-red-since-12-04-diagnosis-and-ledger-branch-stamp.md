@@ -1,10 +1,13 @@
 ---
 id: TASK-26201
-title: 'pgnight: Proving Ground nightly red since 12-04, diagnosis and ledger branch stamp'
-status: Proposed
+title: >-
+  pgnight: Proving Ground nightly red since 12-04, diagnosis and ledger branch
+  stamp
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T13:02:00Z'
+updated_date: '2026-12-10T13:38:00Z'
 labels:
   - ops
   - bug
@@ -16,6 +19,7 @@ card: "pgnight"
 branch: agent/pgnight
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "tools/provingground/nightly.sh"
   - "internal/scenario/pgpage.go"
