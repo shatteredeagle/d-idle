@@ -52,7 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
 | m-16 Quests and navigation | 127 | 109 | 6 | 0 | 4 | 0 | 7 | 86% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-18 Upstream PRs (decomp) | 117 | 108 | 7 | 0 | 1 | 0 | 1 | 92% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
-| m-21 Bot core and arbiter | 160 | 132 | 3 | 0 | 14 | 0 | 8 | 82% | 2026-12-10 | 28 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
+| m-21 Bot core and arbiter | 160 | 132 | 4 | 0 | 14 | 0 | 7 | 82% | 2026-12-10 | 25 | TASK-1327 towerguard, TASK-2023 dangerscore, TASK-2024 antidotestack |
 | m-23 Lab ops and tooling | 33 | 24 | 0 | 0 | 1 | 0 | 8 | 73% | 2026-12-10 | 11 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 71 | 63 | 2 | 0 | 4 | 0 | 1 | 89% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-1512 didlestatus |
 | m-25 Fidelity gates | 31 | 21 | 0 | 0 | 1 | 0 | 2 | 68% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57 |

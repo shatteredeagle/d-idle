@@ -732,6 +732,7 @@ internal/sweep/data.go  credit-runner  sweepnight
 internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
+internal/task/kitslack_test.go  credit-runner  towerguard
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4

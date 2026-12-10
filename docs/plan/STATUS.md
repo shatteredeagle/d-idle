@@ -70,7 +70,7 @@
 | skp-sorceress-fire | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skp-sorceress-lightning | proposed | - | `tools/provingground/scenarios/loadout.json`<br>`data/capabilities/proven.json`<br>`docs/probes/` | `d2d-lab-binary` |
 | skb-unsupported | proposed | - | `internal/combat/classdata/profiles.json`<br>`data/capabilities/capabilities.json`<br>`docs/probes/` | - |
-| towerguard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
+| towerguard | in-progress | - | `internal/task/kitslack_test.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go` | - |
 | fam-dlv | proposed | - | `backlog/` | - |
 | fam-town | proposed | - | `backlog/` | - |
 | fam-vaulttabs | proposed | - | `backlog/` | - |
@@ -274,7 +274,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6483444c3 12-10 13:07 `Merge agent/towerguard: Merge branch 'main' into towerguard` (towerguard)
 - ca2be4946 12-10 13:07 `Merge agent/winfix: Merge branch 'main' into winpsfix` (winfix)
+- c049a026a 12-10 12:59 `Merge branch 'main' into towerguard` (-)
 - a71e636a5 12-10 12:59 `Merge branch 'main' into winpsfix` (-)
 - f16bb2898 12-10 12:40 `Merge agent/summfix: Merge branch 'main' into summfix` (summfix)
 - 53b558b42 12-10 12:39 `Merge branch 'main' into summfix` (-)
@@ -282,6 +284,4 @@
 - 3628d20d2 12-10 12:36 `Merge branch 'main' into cfgscope` (-)
 - aa0b5e4ec 12-10 12:26 `Merge agent/hcwire: Merge branch 'main' into hcwire` (hcwire)
 - a2b6b280a 12-10 12:24 `Merge branch 'main' into hcwire` (-)
-- 1ae3713d7 12-10 12:20 `Merge agent/integcheck: Merge branch 'main' into integcheck` (integcheck)
-- bbf2aa947 12-10 12:20 `Merge agent/decomp61b: Merge branch 'main' into decomp61b` (decomp61b)
 <!-- statusgen:end -->
