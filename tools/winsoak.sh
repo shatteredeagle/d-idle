@@ -54,7 +54,7 @@ GAMEFILES=(d2data.mpq d2exp.mpq d2char.mpq Patch_D2.mpq d2sfx.mpq D2.LNG)
 say() { echo "winsoak: $*"; }
 die() { say "$2" >&2; exit "$1"; }
 # winps CMD: run a PowerShell command on the PC (stdin is not used). The command text is built here from checked values only.
-winps() { local enc; enc=$(printf '%s' "$1" | iconv -f utf-8 -t utf-16le | base64 -w0); ssh "${SSHO[@]}" "$V" "powershell -NoProfile -NonInteractive -EncodedCommand $enc" 2>&1 | grep -v -E 'post-quantum|store now, decrypt|server may need|^$'; return "${PIPESTATUS[0]}"; }
+winps() { local enc; enc=$(printf '%s' "\$ProgressPreference='SilentlyContinue'; $1" | iconv -f utf-8 -t utf-16le | base64 -w0); ssh "${SSHO[@]}" "$V" "powershell -NoProfile -NonInteractive -EncodedCommand $enc" 2>&1 | tr -d '\r' | grep -v -E 'post-quantum|store now, decrypt|server may need|^#< CLIXML|^<Objs |^$'; return "${PIPESTATUS[0]}"; }
 up() { ssh "${SSHO[@]}" "$V" hostname >/dev/null 2>&1; }
 
 if [ "$dry" = 1 ]; then
