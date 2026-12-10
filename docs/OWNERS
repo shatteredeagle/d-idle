@@ -139,6 +139,7 @@ backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
 backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md  pro-runner  gatelaunch
+backlog/tasks/task-27540*  pro-runner  parkhint
 backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md  pro-runner  cut017
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
@@ -152,6 +153,8 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/playcapwire.go  pro-runner  parkhint
+cmd/d2bot/playcapwire_test.go  pro-runner  parkhint
 cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
@@ -633,6 +636,8 @@ internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
 internal/questboard/exec.go  credit-runner  navstall
 internal/questboard/exec_sm.go  credit-runner  navstall
+internal/questboard/parkhint.go  pro-runner  parkhint
+internal/questboard/parkhint_test.go  pro-runner  parkhint
 internal/questboard/resume.go  credit-runner  navstall
 internal/questboard/resume.go  credit-runner  navsweep
 internal/questboard/sm_reason.go  credit-runner  navstall
