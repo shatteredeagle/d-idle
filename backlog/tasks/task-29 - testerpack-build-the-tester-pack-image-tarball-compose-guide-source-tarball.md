@@ -1,11 +1,11 @@
 ---
 id: TASK-29
 title: 'testerpack: install path, tester pack with guide and first-stranger checklist'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T14:27:00Z'
-updated_date: '2026-11-10T17:11:00Z'
+updated_date: '2026-12-10T13:54:00Z'
 labels:
   - container
   - feature
@@ -33,6 +33,9 @@ Size: M
 Why: beta exit criterion 3 (docs/research/project-review-2026-11-10.md section 5.1) needs one install a Docker-literate friend can follow. This card absorbs TASK-26 (testerdocs): the tester guide and the first-stranger checklist ship inside the pack. Building the pack locally is not publishing it; no copy leaves the machine without the user's go.
 Done when: tools/tester-pack.sh builds the pack (image save, compose.tester.yml, guide, source tarballs, licence files, sha256sums; no game file, save or token), and docs/tester-guide.md carries the install route, troubleshooting, known weaknesses, what to send back and the first-stranger checklist. Depends on TASK-31 and TASK-28. The version line in the watch header is TASK-47's (not owned here).
 <!-- SECTION:DESCRIPTION:END -->
+
+Retired 2026-12-10 by owner decision: superseded (standalone bundle is the install path).
+
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
