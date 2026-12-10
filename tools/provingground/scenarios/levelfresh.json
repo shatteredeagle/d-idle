@@ -2285,6 +2285,392 @@
      "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
     }
    ]
+  },
+  {
+   "id": "level.fresh-andariel-b-denarm-ours",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes (Den arm: ours)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     13000,
+     13001,
+     13002,
+     13003
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denarm (owner request 2026-12-10): one of three arms of the same Den of Evil comparison on ONE shared seed set (13000, 13001, 13002, 13003), so the arms are paired by seed: -denarm-sl = SoloLeveling rule, -denarm-sp = SoloPlay level, -denarm-ours = our defaults. This arm: ours (Den floor melee 3 / caster 5, no-kit floor 5; the control, repeated so all three arms share seeds). Setup, build, class and every other knob are identical across the three arms and equal to level.fresh-andariel-b; the only differences are the campaign.den* knobs of the trigger. SoloPlay also needs 1000 gold and skips clvl 9-11 (Sorceress 9-17); neither is expressible with a knob today (U: no gold knob in campaign.den*), so -sp is the clvl 8 half only. Seeds registered in data/seeds/heldout.d/denarm.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel, paired by seed. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-denarm-sl",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table plays the campaign to Andariel, zero setup writes (Den arm: sl)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     13000,
+     13001,
+     13002,
+     13003
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 1,
+     "campaign.denMinLevelCaster": 1,
+     "campaign.denNoKitMinLevel": 1,
+     "campaign.kitMinPotions": 1,
+     "campaign.denPotionEntry": 0,
+     "campaign.denPotionStay": 0,
+     "campaign.denWaiverPotions": 0,
+     "campaign.denYieldGap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denarm (owner request 2026-12-10): one of three arms of the same Den of Evil comparison on ONE shared seed set (13000, 13001, 13002, 13003), so the arms are paired by seed: -denarm-sl = SoloLeveling rule, -denarm-sp = SoloPlay level, -denarm-ours = our defaults. This arm: SoloLeveling rule (Den at clvl 1, no kit floor). Setup, build, class and every other knob are identical across the three arms and equal to level.fresh-andariel-b; the only differences are the campaign.den* knobs of the trigger. SoloPlay also needs 1000 gold and skips clvl 9-11 (Sorceress 9-17); neither is expressible with a knob today (U: no gold knob in campaign.den*), so -sp is the clvl 8 half only. Seeds registered in data/seeds/heldout.d/denarm.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel, paired by seed. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-b-denarm-sp",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table plays the campaign to Andariel, zero setup writes (Den arm: sp)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     13000,
+     13001,
+     13002,
+     13003
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 8,
+     "campaign.denMinLevelCaster": 8
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denarm (owner request 2026-12-10): one of three arms of the same Den of Evil comparison on ONE shared seed set (13000, 13001, 13002, 13003), so the arms are paired by seed: -denarm-sl = SoloLeveling rule, -denarm-sp = SoloPlay level, -denarm-ours = our defaults. This arm: SoloPlay level (Den at clvl 8; the 1000 gold test is not expressible). Setup, build, class and every other knob are identical across the three arms and equal to level.fresh-andariel-b; the only differences are the campaign.den* knobs of the trigger. SoloPlay also needs 1000 gold and skips clvl 9-11 (Sorceress 9-17); neither is expressible with a knob today (U: no gold knob in campaign.den*), so -sp is the clvl 8 half only. Seeds registered in data/seeds/heldout.d/denarm.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel, paired by seed. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-denarm-ours",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (Den arm: ours)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     13004,
+     13005,
+     13006,
+     13007
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denarm (owner request 2026-12-10): one of three arms of the same Den of Evil comparison on ONE shared seed set (13004, 13005, 13006, 13007), so the arms are paired by seed: -denarm-sl = SoloLeveling rule, -denarm-sp = SoloPlay level, -denarm-ours = our defaults. This arm: ours (Den floor melee 3 / caster 5, no-kit floor 5; the control, repeated so all three arms share seeds). Setup, build, class and every other knob are identical across the three arms and equal to level.fresh-andariel-sorc-b; the only differences are the campaign.den* knobs of the trigger. SoloPlay also needs 1000 gold and skips clvl 9-11 (Sorceress 9-17); neither is expressible with a knob today (U: no gold knob in campaign.den*), so -sp is the clvl 8 half only. Seeds registered in data/seeds/heldout.d/denarm.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel, paired by seed. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-denarm-sl",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel, zero setup writes (Den arm: sl)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     13004,
+     13005,
+     13006,
+     13007
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 1,
+     "campaign.denMinLevelCaster": 1,
+     "campaign.denNoKitMinLevel": 1,
+     "campaign.kitMinPotions": 1,
+     "campaign.denPotionEntry": 0,
+     "campaign.denPotionStay": 0,
+     "campaign.denWaiverPotions": 0,
+     "campaign.denYieldGap": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denarm (owner request 2026-12-10): one of three arms of the same Den of Evil comparison on ONE shared seed set (13004, 13005, 13006, 13007), so the arms are paired by seed: -denarm-sl = SoloLeveling rule, -denarm-sp = SoloPlay level, -denarm-ours = our defaults. This arm: SoloLeveling rule (Den at clvl 1, no kit floor). Setup, build, class and every other knob are identical across the three arms and equal to level.fresh-andariel-sorc-b; the only differences are the campaign.den* knobs of the trigger. SoloPlay also needs 1000 gold and skips clvl 9-11 (Sorceress 9-17); neither is expressible with a knob today (U: no gold knob in campaign.den*), so -sp is the clvl 8 half only. Seeds registered in data/seeds/heldout.d/denarm.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel, paired by seed. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-denarm-sp",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel, zero setup writes (Den arm: sp)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     13004,
+     13005,
+     13006,
+     13007
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1,
+     "campaign.denMinLevelMelee": 8,
+     "campaign.denMinLevelCaster": 8
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card denarm (owner request 2026-12-10): one of three arms of the same Den of Evil comparison on ONE shared seed set (13004, 13005, 13006, 13007), so the arms are paired by seed: -denarm-sl = SoloLeveling rule, -denarm-sp = SoloPlay level, -denarm-ours = our defaults. This arm: SoloPlay level (Den at clvl 8; the 1000 gold test is not expressible). Setup, build, class and every other knob are identical across the three arms and equal to level.fresh-andariel-sorc-b; the only differences are the campaign.den* knobs of the trigger. SoloPlay also needs 1000 gold and skips clvl 9-11 (Sorceress 9-17); neither is expressible with a knob today (U: no gold knob in campaign.den*), so -sp is the clvl 8 half only. Seeds registered in data/seeds/heldout.d/denarm.json before any run. Proof metric: deaths (Den and Blood Moor) and game minutes to Andariel, paired by seed. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
   }
  ]
 }

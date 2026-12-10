@@ -287,6 +287,7 @@ data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
 data/darklaunch/respec.planSwitch.json  credit-runner  planswitchon
+data/gates  credit-runner  gateown
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/modevars/  credit-runner  modevars
@@ -300,6 +301,7 @@ data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
 data/seeds/heldout.d/dangerscore.json  credit-runner  dangerscore
 data/seeds/heldout.d/decomparms.json  credit-runner  decomparms
+data/seeds/heldout.d/denarm.json  credit-runner  denarm
 data/seeds/heldout.d/earned17.json  credit-runner  phase2arms
 data/seeds/heldout.d/earned18.json  credit-runner  palearned
 data/seeds/heldout.d/earnedpal2.json  credit-runner  earnedpal2
@@ -400,6 +402,7 @@ docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act2-offline-2026-12-09.md  credit-runner  act2offline
+docs/probes/act2-offline-results-2026-12-10.md  credit-runner  act2off
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
@@ -518,6 +521,7 @@ docs/research/design-brief-v1.md  credit-runner  designbrief
 docs/research/engine-flags-audit-2026-12-08.md  credit-runner  engflags
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/gates-conflicts-2026-12-08.md  credit-runner  gateown
 docs/research/ignore-list-draft-2026-12-08.library.tsv  credit-runner  ignorelist
 docs/research/ignore-list-draft-2026-12-08.md  credit-runner  ignorelist
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
@@ -869,6 +873,7 @@ internal/plandata  credit-runner  act2floors
 internal/plandata/  credit-runner  amazonbow
 internal/plandata/  credit-runner  sorcenergy2
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
+internal/plandata/gateowners_test.go  credit-runner  gateown
 internal/plandata/levelplan-normal.json  live-agent  sorcfields
 internal/points/autoalloc.go  credit-runner  planrespecgo
 internal/points/autoalloc.go  credit-runner  planrespecgold
@@ -885,6 +890,7 @@ internal/points/switch_test.go  credit-runner  planrespecgo
 internal/points/switch_test.go  credit-runner  planrespecgold
 internal/points/switch_test.go  credit-runner  planswitchon
 internal/power/  credit-runner  dlv-cleanup
+internal/questboard/act2order_test.go  credit-runner  act2off
 internal/questboard/auto.go  credit-runner  appprog
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
@@ -1099,6 +1105,7 @@ tools/provingground/golden  credit-runner  soaktrip
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  credit-runner  sorcenergy2
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/golden/setup-banked.tsv  credit-runner  denarm
 tools/provingground/golden/setup-banked.tsv  credit-runner  levelfresh
 tools/provingground/golden/setup-banked.tsv  credit-runner  palearned
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
@@ -1117,6 +1124,7 @@ tools/provingground/scenarios/apppreset.json  credit-runner  soaktrip
 tools/provingground/scenarios/earnedsave.json  credit-runner  palearned
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  denarm
 tools/provingground/scenarios/levelfresh.json  credit-runner  labelpredict
 tools/provingground/scenarios/levelfresh.json  credit-runner  levelfresh
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
@@ -1149,6 +1157,7 @@ tools/provingground/scenarios/official.json  credit-runner  gateprof
 tools/provingground/scenarios/official.json  credit-runner  labelpredict
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/stepexec-act2chunks.json  credit-runner  summjournal
+tools/provingground/scenarios/tiers.json  credit-runner  denarm
 tools/provingground/scenarios/tiers.json  credit-runner  levelfresh
 tools/provingground/scenarios/tiers.json  credit-runner  palearned
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
