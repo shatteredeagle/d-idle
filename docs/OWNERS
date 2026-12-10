@@ -466,6 +466,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
+docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/effective-config.md  credit-runner  effcfg
 docs/process/lab-driver.md  credit-runner  labdriver
 docs/process/mac-lab.md  live-agent  maclab
@@ -535,6 +536,7 @@ docs/research/phase2-interim-results-2026-12-09.md  credit-runner  phase2int
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/plan-page-respec-2026-12-08.md  credit-runner  planrespec
 docs/research/plan-page-respec-2026-12-08.md  credit-runner  planrespecgo
+docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
