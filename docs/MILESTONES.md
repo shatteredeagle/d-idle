@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-10 Backlog and merge tooling | 33 | 27 | 1 | 0 | 5 | 0 | 0 | 82% | 2026-12-10 | 0 | TASK-28117 notes017 |
 | m-14 Proving Ground and lab | 132 | 119 | 2 | 0 | 8 | 0 | 1 | 90% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-25200 phase2arms |
 | m-16 Quests and navigation | 125 | 109 | 4 | 0 | 4 | 0 | 7 | 87% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
-| m-18 Upstream PRs (decomp) | 110 | 108 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-10 | 2 | TASK-45 upstream-next |
+| m-18 Upstream PRs (decomp) | 111 | 108 | 1 | 0 | 1 | 0 | 1 | 97% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-45 upstream-next |
 | m-21 Bot core and arbiter | 159 | 132 | 3 | 0 | 14 | 0 | 7 | 83% | 2026-12-10 | 23 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 29 | 24 | 0 | 0 | 1 | 0 | 4 | 83% | 2026-12-10 | 5 | TASK-745 mgonejob, TASK-1811 ciwinfix, TASK-25748 winsmoke |
 | m-25 Fidelity gates | 30 | 21 | 0 | 0 | 1 | 0 | 1 | 70% | 2026-12-10 | 7 | TASK-216 ready-audit |
