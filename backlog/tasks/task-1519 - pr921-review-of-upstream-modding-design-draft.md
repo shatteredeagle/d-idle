@@ -1,11 +1,11 @@
 ---
 id: TASK-1519
 title: 'pr921: review of upstream modding design draft'
-status: In Progress
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-02T19:58:00Z'
-updated_date: '2026-12-02T20:00:00Z'
+updated_date: '2026-12-10 14:58'
 labels:
   - docs
   - research
