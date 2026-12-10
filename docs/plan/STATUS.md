@@ -225,6 +225,7 @@
 | gameexe-retire-soak | deferred | gameexe-retire-soak | `docs/gameexe-retire.md` | - |
 | tpreserve-live | proposed | - | `docs/probes/tpreserve.md` | - |
 | buildlint8 | proposed | - | `internal/buildlint/`<br>`cmd/buildlint/` | - |
+| act4plan | in-progress | - | `docs/research/act4-fix-plan-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
@@ -299,6 +300,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 39005ab26 12-10 15:46 `Merge agent/act4plan: Merge branch 'main' into act4plan` (act4plan)
+- 16f773f6b 12-10 15:45 `Merge branch 'main' into act4plan` (-)
 - d9ef8aff1 12-10 15:45 `Merge agent/andypoison: Merge branch 'main' into andypoison` (andypoison)
 - 92041f46a 12-10 15:43 `Merge branch 'main' into andypoison` (-)
 - 976785b79 12-10 15:38 `Merge agent/buildlint8: Merge branch 'main' into buildlint8` (buildlint8)
@@ -307,6 +310,4 @@
 - ee80fd587 12-10 15:36 `Merge branch 'main' into necroaudit2` (-)
 - 05ea23d3a 12-10 15:34 `Merge agent/riskreg: riskreg: earned-run risk register Acts 1 to 5` (riskreg)
 - 73f1585c4 12-10 14:50 `Merge agent/decomp69: Merge branch 'main' into decomp69` (decomp69)
-- 65d3eb3ce 12-10 14:50 `Merge agent/decomp71: Merge branch 'main' into TASK-40710` (decomp71)
-- 4aadb0d03 12-10 14:50 `Merge agent/decomp68: Merge branch 'main' into decomp68` (decomp68)
 <!-- statusgen:end -->
