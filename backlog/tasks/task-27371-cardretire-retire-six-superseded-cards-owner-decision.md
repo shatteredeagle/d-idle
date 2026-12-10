@@ -1,5 +1,5 @@
 ---
-id: TASK-27360
+id: TASK-27371
 title: 'cardretire: retire six superseded cards by owner decision'
 status: In Progress
 assignee:
