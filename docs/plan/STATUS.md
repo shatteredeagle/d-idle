@@ -193,6 +193,7 @@
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
 | trayfix | proposed | - | `cmd/didlebundle/main.go`<br>`docs/standalone-quickstart.md`<br>`docs/releases/0.1.7-draft.md` | - |
+| decomp64 | in-progress | - | `docs/research/decomp64-duriel-gate-2026-12-10.md`<br>`tools/emu/d64_*`<br>`docs/research/data/decomp64-*` | - |
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
 | shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md` | - |
@@ -282,6 +283,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6cb592f69 12-10 13:54 `Merge agent/decomp64: Merge branch 'main' into decomp64` (decomp64)
+- 677ff333e 12-10 13:52 `Merge branch 'main' into decomp64` (-)
 - ec005452a 12-10 13:51 `Merge agent/necroscope: Merge branch 'main' into necroscope` (necroscope)
 - cc1b11a1e 12-10 13:48 `Merge branch 'main' into necroscope` (-)
 - 45d6fad1a 12-10 13:46 `Merge agent/notes018b: Merge branch 'main' into notes018b` (notes018b)
@@ -290,6 +293,4 @@
 - 1438a4b0e 12-10 13:42 `Merge branch 'main' into notes018b` (-)
 - 7a34716e6 12-10 13:42 `Merge branch 'main' into decomp61e` (-)
 - f49026a3e 12-10 13:42 `Merge branch 'main' into cutrehearse` (-)
-- 39fd06351 12-10 13:37 `Merge agent/decomp63: Merge branch 'main' into decomp63` (decomp63)
-- 34909ab68 12-10 13:37 `Merge agent/act3town: Merge branch 'main' into act3town` (act3town)
 <!-- statusgen:end -->
