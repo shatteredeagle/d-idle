@@ -86,6 +86,10 @@ func (a *VaultAPI) goldRoute(w http.ResponseWriter, r *http.Request, d *VaultDes
 		if !did {
 			code = http.StatusConflict
 		}
+		if !did {
+			writeJSON(w, code, map[string]any{"ok": false, "done": []string{}, "order": rep.Order, "error": "Too late to cancel: the gold is already paid."})
+			return
+		}
 		writeJSON(w, code, rep)
 		return
 	}

@@ -329,15 +329,8 @@ export function revealMethods(rev) {
 // records of the WHOLE vault (act.reveal.gold.unrevealed: no filter, search or selection applies). K is what the stash pays for.
 // show is always true (the page hides it only for a read-only viewer); off says the press cannot go (a running order,
 // the server's reason, or a stash below one reveal).
-// goldOffWhy words "gold identify is off" by cause: the server's own sentence (an old game build), else the sentence of its why code.
-export function goldOffWhy(g, T) {
-  return (g && g.why) || (T.identifyAllOffWhy && g && T.identifyAllOffWhy[g.whyCode]) || T.identifyAllOff;
-}
-
-// goldShortWhy is the "stash short" sentence with the numbers and the gap to the price of one reveal.
-export function goldShortWhy(T, price, stash) {
-  return String(T.goldShort || '').replace('{price}', grp(price)).replace('{stash}', grp(stash)).replace('{gap}', grp(Math.max(price - stash, 0)));
-}
+export const offWhy = (g, T) => (g && (g.why || T.identifyAllOffWhy[g.whyCode])) || T.identifyAllOff;
+export const shortWhy = (T, price, stash) => f2(T.goldShort, { price: grp(price), stash: grp(stash), gap: grp(price - stash) });
 
 export function identifyAllPlan(rev, T) {
   const g = rev && rev.gold, n = g ? g.unrevealed | 0 : 0, price = g ? g.scrollGold | 0 : 0, stash = g ? g.stash | 0 : 0;
@@ -351,12 +344,12 @@ export function identifyAllPlan(rev, T) {
   m.k = price > 0 ? Math.min(n, Math.floor(stash / price)) : 0;
   m.cost = m.k * price; m.after = stash - m.cost; m.short = m.k < n;
   const o = g && g.order;
-  if (!g || !g.on) { m.off = true; m.why = goldOffWhy(g, T); }
+  if (!g || !g.on) { m.off = true; m.why = offWhy(g, T); }
   else if (via.has('free') || !via.has('gold')) { m.off = true; m.why = T.identifyAllBar; }
   else if (o && (o.state === 'queued' || o.state === 'paid')) { m.off = true; m.why = T.identifyAllRunning; }
   else if (g.why) { m.off = true; m.why = g.why; }
   else if (n <= 0) { m.off = true; m.why = T.identifyAllNone; }
-  else if (m.k < 1) { m.off = true; m.why = goldShortWhy(T, price, stash); }
+  else if (m.k < 1) { m.off = true; m.why = shortWhy(T, price, stash); }
   const a = { n, k: m.k, cost: grp(m.cost), stash: grp(stash), after: grp(m.after) };
   m.title = f(T.identifyAllTitle, a);
   m.body = m.short ? f(T.identifyAllShort, a) : f(T.identifyAllBody, a);

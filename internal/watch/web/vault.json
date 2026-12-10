@@ -531,7 +531,6 @@
     "nothingPayable": "Nothing can be paid right now.",
     "progress": "{done} of {total} identified",
     "cancel": "Cancel the gold identify (before it is paid)",
-    "cancelLate": "Too late to cancel: the gold is already paid.",
     "steps": {
       "queued": "Queued",
       "paid": "Paid",
@@ -580,7 +579,7 @@
   "goldCost": "Identify {n} items for {cost} gold (stash {stash})",
   "goldPartial": "; the stash pays for {k}",
   "goldShort": "Not enough gold in the stash: one identify costs {price} and you have {stash}. Earn {gap} more, or identify fewer.",
-  "goldArm": "Pay {cost} gold from your stash to identify {n}? Press again",
+  "goldArm": "Pay {cost} gold from your stash to identify? Press again",
   "cmpBtn": "Compare: {mode}",
   "cmpModes": {
     "off": "off",
