@@ -178,10 +178,28 @@ export function when(iso, nowMs) {
 
 // toTipView gives the item tooltip (inventory-tip.js) the rows as an inventory view: each row gets a page-local number as its
 // id (the tooltip looks items up by a number), and the map says which vault id that is.
-export function toTipView(items) {
+export function toTipView(items, quotes) {
   const byN = new Map();
-  const backpack = items.map((it, i) => { byN.set(i + 1, it.id); return Object.assign({}, it, { id: i + 1, vid: it.id, sell: it.sellPrice || 0 }); }); // the row's own sell is the Sell errand's state; the tooltip's is the vendor price
+  const backpack = items.map((it, i) => {
+    byN.set(i + 1, it.id);
+    const q = quotes && quotes.get(it.id);
+    return Object.assign({}, it, { id: i + 1, vid: it.id, sell: it.sellPrice || 0, quote: typeof q === 'number' || q === 'checking' ? q : undefined }); // the row's own sell is the Sell errand's state; the tooltip's is the vendor price, quote the engine's exact one
+  });
   return { view: { backpack, stash: [], belt: [], cube: [], equipment: {} }, byN };
+}
+
+// needsQuote: an item whose base price is not the whole price (magic and better, superior armor's enhanced defence): the tooltip asks the
+// engine's quote for it. Plain and low-quality items are exact already.
+export function needsQuote(it) {
+  return !!it && (it.sellPrice || 0) > 0 && it.quality !== 'normal' && it.quality !== 'low';
+}
+
+// quoteGold reads the exact price of one record out of a /api/vault/sellquote answer: 0 when the engine did not quote it (the sale is
+// off, the record is skipped, the answer failed), so the tooltip keeps its base-price label.
+export function quoteGold(q, id) {
+  if (!q || q.error || q.why || !Array.isArray(q.lines)) return 0;
+  const l = q.lines.find((x) => x && x.id === id);
+  return l && l.gold > 0 ? l.gold : 0;
 }
 
 // artKey is the icon key of a row for /watch/art/<key>.png, the inventory page's rule (inventory.js artKey): item-<art>, plus

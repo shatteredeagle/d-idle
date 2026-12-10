@@ -2,10 +2,19 @@ package data
 
 import (
 	"fmt"
+	"log/slog"
 	"sort"
 	"strconv"
 	"strings"
+	"sync/atomic"
 )
+
+// statFallbacks counts the property lines worded by the generic fallback ("Unknown property ...") since the process started.
+var statFallbacks atomic.Int64
+
+// StatFallbacks is how many property lines had no wording and were shown by the generic fallback line instead (each one is also
+// logged at debug level), so a gap in the descfunc table is visible instead of a silently shorter tooltip.
+func StatFallbacks() int64 { return statFallbacks.Load() }
 
 // StatLines words an item's property list, d2d's "stat:param:value;..." (value as the game keeps it), with the game's own
 // itemstatcost columns (descpriority, descfunc, descval, descstrpos/neg, descstr2) and string table, the way the item
@@ -15,8 +24,8 @@ import (
 // a per-level value; 13 class skills, 14 skill tabs, 15 chance to cast, 16 aura, 19 a printf string, 20 and 21 negated, 24
 // charges, 27 and 28 one skill), plus the grouped lines the game builds out of several stats (All Resistances, the damage
 // ranges, poison over time). U: the string KEYS of the grouped lines and of 13 and 14 were not read from a real install here.
-// A stat or a descfunc this file does not know is left out, never worded by guess: a missing key, a format that does not fit
-// its arguments or an unknown skill drops that one line only.
+// A stat or a descfunc this file does not know is never worded by guess: it gets the plain line "Unknown property <name>: <value>"
+// (counted by StatFallbacks, logged at debug), so the tooltip never looks complete when it is not. A zero value is not shown.
 func (db *DB) StatLines(props string) []string {
 	type ent struct {
 		s          *StatCost
@@ -24,6 +33,7 @@ func (db *DB) StatLines(props string) []string {
 		used       bool
 	}
 	var ents []*ent
+	var unknown []string
 	byName := map[string]*ent{}
 	for _, p := range strings.Split(props, ";") {
 		f := strings.Split(p, ":")
@@ -33,12 +43,16 @@ func (db *DB) StatLines(props string) []string {
 		id, e1 := strconv.Atoi(f[0])
 		par, e2 := strconv.Atoi(f[1])
 		val, e3 := strconv.Atoi(f[2])
-		s := db.StatByID(id)
-		if e1 != nil || e2 != nil || e3 != nil || s == nil {
+		if e1 != nil || e2 != nil || e3 != nil {
 			continue
 		}
 		// A zero value is never rolled; dropped so no line reads "+0 to Life".
 		if val == 0 {
+			continue
+		}
+		s := db.StatByID(id)
+		if s == nil {
+			unknown = append(unknown, fmt.Sprintf("Unknown property %d: %d", id, val))
 			continue
 		}
 		// No ValShift undo: the list comes from the save reader (item.decode), whose life and mana are already in whole
@@ -114,7 +128,14 @@ func (db *DB) StatLines(props string) []string {
 		}
 		if t := db.statLine(e.s, e.param, e.val, str); t != "" {
 			add(e.s.DescPriority, t)
+		} else {
+			unknown = append(unknown, fmt.Sprintf("Unknown property %s: %d", e.s.Name, e.val))
 		}
+	}
+	for _, u := range unknown {
+		statFallbacks.Add(1)
+		slog.Debug("statdesc: no wording for a property line", "line", u)
+		add(-1, u)
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].prio > out[j].prio })
 	lines := make([]string, len(out))
@@ -160,7 +181,8 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		return with(signedInt(val) + "%")
 	case 5:
 		return with(strconv.Itoa(val*100/128) + "%")
-	case 6, 7, 8, 9, 10: // per character level: the value is in eighths per level; shown per level (U: the game multiplies by the character level)
+	case 6, 7, 8, 9, 10: // per character level: the value is in eighths per level (S); the game shows the value for the hero's level and
+		// tags it with descstr2 ("(Based on Character Level)"); a vaulted item has no hero level, so the rate is shown with the same tag
 		per := strconv.FormatFloat(float64(val)/8, 'f', -1, 64)
 		if s.DescFunc == 10 {
 			per = strconv.FormatFloat(float64(val*100/128)/8, 'f', -1, 64)
@@ -171,7 +193,11 @@ func (db *DB) statLine(s *StatCost, param, val int, str func(string) string) str
 		if s.DescFunc >= 7 && s.DescFunc != 9 {
 			per += "%"
 		}
-		return with(per) + " per level"
+		out := with(per) + " per level"
+		if tag := str(s.DescStr2); tag != "" {
+			out += " " + tag
+		}
+		return out
 	case 13: // class skill levels: the param is the class, one string per class (U: key)
 		if c := str("ModStr3" + string(rune('a'+param))); c != "" && param >= 0 && param < 7 {
 			return signedInt(val) + " " + c

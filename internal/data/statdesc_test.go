@@ -43,6 +43,7 @@ func statDB() *DB {
 			st(26, "poisonlength", 20, 1, 1, "ModPlen", ""),
 			st(27, "hitpoints", 85, 1, 1, "ModLife", ""),
 			st(28, "nostr", 10, 1, 1, "missingkey", ""),
+			{ID: 29, Name: "hplvl", DescPriority: 5, DescFunc: 6, DescVal: 1, DescStrPos: "ModLife", DescStr2: "lvltag"},
 		},
 		Skills:  []*Skill{{ID: 36, Name: "Fire Bolt", Class: "sor"}, {ID: 54, Name: "Teleport", Class: "sor"}},
 		Classes: []*CharClass{{ID: 0, Name: "Amazon", Code: "ama"}, {ID: 1, Name: "Sorceress", Code: "sor"}},
@@ -53,7 +54,7 @@ func statDB() *DB {
 			"StrSklTabItem4": "+%d to Fire Skills (Sorceress Only)",
 			"ModStre8a":      "%d%% Chance to cast level %d %s on striking", "ModStre9": "Level %d %s Aura When Equipped",
 			"ModFmt": "Replenish Life +%d", "negpct": "Target Defense", "ModCharges": "Level %d %s (%d/%d Charges)",
-			"ModStr3": "to %s", "ModClassOnly": "to %s (%s Only)", "x": "never",
+			"lvltag": "(Based on Character Level)", "ModStr3": "to %s", "ModClassOnly": "to %s (%s Only)", "x": "never",
 			"ModFire": "Fire Resist", "ModLight": "Lightning Resist", "ModCold": "Cold Resist", "ModPois": "Poison Resist",
 			"strModAllResistances":  "All Resistances",
 			"strModFireDamageRange": "Adds %d-%d fire damage", "strModFireDamage": "+%d fire damage",
@@ -91,12 +92,15 @@ func TestStatLinesPerDescfunc(t *testing.T) {
 		{"24 charges", "14:" + itoa(36<<6|4) + ":" + itoa(10|20<<8), "Level 4 Fire Bolt (10/20 Charges)"},
 		{"28 one skill", "15:36:3", "+3 to Fire Bolt"},
 		{"27 one skill with class", "16:36:2", "+2 to Fire Bolt (Sorceress Only)"},
-		{"unknown function is left out", "17:0:5", ""},
-		{"stat without a string is left out", "28:0:5", ""},
-		{"unknown stat id is left out", "999:0:5", ""},
-		{"unknown skill is left out", "15:7777:3", ""},
-		{"class out of range is left out", "8:9:2", ""},
-		{"skill tab out of range is left out", "9:200:3", ""},
+		{"unknown function gets the fallback", "17:0:5", "Unknown property unknownfn: 5"},
+		{"stat without a string gets the fallback", "28:0:5", "Unknown property nostr: 5"},
+		{"unknown stat id gets the fallback", "999:0:5", "Unknown property 999: 5"},
+		{"unknown skill gets the fallback", "15:7777:3", "Unknown property oskill: 3"},
+		{"class out of range gets the fallback", "8:9:2", "Unknown property classskills: 2"},
+		{"skill tab out of range gets the fallback", "9:200:3", "Unknown property tab: 3"},
+		{"zero is never shown, whatever the kind", "0:0:0;1:0:0;5:0:0;8:1:0;28:0:0;999:0:0", ""},
+		{"per level with the game's tag", "29:0:8", "+1 to Life per level (Based on Character Level)"},
+		{"negative percent keeps one sign", "13:0:-25", "25% Target Defense"},
 	} {
 		got := db.StatLines(c.props)
 		if c.want == "" {
@@ -194,5 +198,14 @@ func TestGfmt(t *testing.T) {
 	}
 	if strings.Contains(statDB().StatLines("0:0:1")[0], "%") {
 		t.Error("raw format left in a line")
+	}
+}
+
+func TestStatFallbackCounted(t *testing.T) {
+	db := statDB()
+	before := StatFallbacks()
+	db.StatLines("17:0:5;999:0:1;0:0:20")
+	if got := StatFallbacks() - before; got != 2 {
+		t.Fatalf("fallbacks counted = %d, want 2", got)
 	}
 }

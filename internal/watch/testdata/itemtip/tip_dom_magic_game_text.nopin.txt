@@ -6,6 +6,6 @@ div.inv-tip [role=tooltip]
   div.tip-line [data-k=prop] "+15 to Life"
   div.tip-line [data-k=prop] "+8 to Strength"
   div.tip-line [data-k=meta] "Item level: 12"
-  div.tip-line [data-k=meta] "Sells for at least 30 gold"
+  div.tip-line [data-k=meta] "Base price 30 gold (affixes add to it)"
   div.tip-badges []
     span.tip-badge [data-badge=keep] "KEEP"

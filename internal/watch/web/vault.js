@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, goldOffWhy, goldShortWhy, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, goldOffWhy, goldShortWhy, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -58,7 +58,7 @@ export function mountVault(d) {
   }
   const S = { sv: {}, eth: null, f: d.filters || defaultFilters(), items: [], total: 0, view: null, facets: { kinds: T.kinds || [], types: [] }, err: false, loading: true, sel: createSelection(),
     detail: null, detailId: '', mode: 'grid', fopen: false, sheet: null, msg: '', msgLevel: '', sig: '', lastLoaded: 0, tip: null, cmp: 'off', cmpData: null, cmpBusy: false, follow: 0,
-    tab: '' }; // the open tab with loot.vaultTabs on: a tab id, 'all' (the list over every tab) or 'shelf' (the Old vault); '' while the reply has no tabs block
+    quotes: new Map(), quoteAt: new Map(), quoteOpen: '', tab: '' }; // the open tab with loot.vaultTabs on: a tab id, 'all' (the list over every tab) or 'shelf' (the Old vault); '' while the reply has no tabs block
   const TT = T.tabs || {};
   try { S.cmp = validCompare(win && win.localStorage && win.localStorage.getItem('vt-compare')); } catch (e) { /* storage blocked: compare starts off */ }
   const root = d.root || doc.body;
@@ -698,7 +698,7 @@ export function mountVault(d) {
   }
   function drawList(mustIdx) {
     if (gridTab()) { drawTabGrid(); return; }
-    const tv = toTipView(S.items);
+    const tv = toTipView(S.items, S.quotes);
     S.tip = tv;
     grid.dataset.mode = S.mode; grid.setAttribute('aria-label', T.title);
     const had = doc.activeElement && cellOf(doc.activeElement) ? doc.activeElement.dataset.vid : '';
@@ -1609,6 +1609,35 @@ export function mountVault(d) {
       doc.dispatchEvent(new CustomEvent('d2:vault-tabs', { detail }));
     }
   }
+  // The tooltip's exact sell price: opening the tip of an item whose base price is only a floor asks the engine's quote (the Sell
+  // route's own, read only), once per item for the session. Debounced so a sweep of the mouse over the grid asks for none but the one
+  // it rests on; the tip shows "Checking" meanwhile and the base-price label if no exact number comes (retried after QUOTE_RETRY_MS).
+  const QUOTE_WAIT_MS = 250, QUOTE_RETRY_MS = 30000;
+  function pushTip() {
+    if (S.tip && typeof CustomEvent !== 'undefined' && typeof doc.dispatchEvent === 'function') {
+      S.tip = toTipView(S.items, S.quotes);
+      doc.dispatchEvent(new CustomEvent('d2:inventory', { detail: S.tip.view }));
+    }
+  }
+  async function fetchQuote(id) {
+    S.quotes.set(id, 'checking'); pushTip();
+    let g = 0;
+    try { g = quoteGold(await d.post('/api/vault/sellquote', { ids: [id] }), id); } catch (e) { g = 0; }
+    if (g > 0) S.quotes.set(id, g); else { S.quotes.delete(id); S.quoteAt.set(id, now()); }
+    pushTip();
+  }
+  function onTipOpen(e) {
+    const id = e && e.detail && e.detail.id;
+    if (!id || S.quotes.has(id)) return;
+    const it = S.items.find((x) => x.id === id);
+    if (!needsQuote(it)) return;
+    const at = S.quoteAt.get(id);
+    if (at && now() - at < QUOTE_RETRY_MS) return;
+    S.quoteOpen = id;
+    const go = () => { if (S.quoteOpen === id && !S.quotes.has(id)) fetchQuote(id); };
+    if (d.later) d.later(go, QUOTE_WAIT_MS); else go();
+  }
+  if (doc.addEventListener) doc.addEventListener('d2:tip-open', onTipOpen);
   if (doc.addEventListener) doc.addEventListener('d2:vault-reload', () => { reload(true); });
   function drawTabBar() {
     const tv = tabsView(), gt = gridTab();
@@ -1639,7 +1668,7 @@ export function mountVault(d) {
     if (S.tab === TAB_SHELF) { shelfNote.hidden = false; shelfNote.textContent = fmt(TT.shelfNote, { n: tv.shelf }); }
   }
   function drawTabGrid() {
-    const t = gridTab(), tv = toTipView(S.items);
+    const t = gridTab(), tv = toTipView(S.items, S.quotes);
     S.tip = tv;
     const had = doc.activeElement && cellOf(doc.activeElement) ? doc.activeElement.dataset.place : undefined;
     grid.dataset.mode = 'tab';
