@@ -330,6 +330,7 @@ docs/probes/shrinewell-2026-12.md  credit-runner  shrinewell
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slgear-earned-2026-12-07.md  live-agent  slgearres
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
+docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  soakh4
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  earnedsorc
 docs/probes/test-characters.md  credit-runner  respecdriver
@@ -674,8 +675,10 @@ tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  parkstuck
+tools/macsoak.sh  credit-runner  soakh4
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  parkstuck
+tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
