@@ -236,6 +236,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b3fb01b4d 12-10 09:25 `Merge agent/soakwrite: Merge branch 'main' into soakwrite` (soakwrite)
+- 29517fe35 12-10 09:23 `Merge branch 'main' into soakwrite` (-)
 - cac20bed3 12-10 09:20 `Merge agent/failq: Merge branch 'main' into failq` (failq)
 - e4f565d60 12-10 09:20 `Merge agent/nightplan: Merge branch 'main' into nightplan` (nightplan)
 - 7d8924f90 12-10 09:20 `Merge agent/soakgates: Merge branch 'main' into soakgates` (soakgates)
@@ -243,7 +245,5 @@
 - a0190080d 12-10 09:16 `Merge branch 'main' into nightplan` (-)
 - 1cf76d314 12-10 09:16 `Merge branch 'main' into soakgates` (-)
 - 453c606b2 12-10 09:15 `Merge agent/placerscope: Merge origin/main into placerscope` (placerscope)
-- a5e58d4db 12-10 09:10 `Merge origin/main into nightplan` (-)
-- 1ec9a5a1d 12-10 09:10 `Merge origin/main into placerscope` (-)
-- 166762af1 12-10 09:04 `Merge agent/updfix: Merge branch 'main' into updfix` (updfix)
+- b8ff31340 12-10 09:10 `Merge origin/main into soakwrite` (-)
 <!-- statusgen:end -->

@@ -1448,6 +1448,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [levelfresh-2026-12-05.md](probes/levelfresh-2026-12-05.md): Fresh to clvl 18 leveling, farmSchedule off against on (card levelfresh) (status: PARTIAL (2026-12-06). Row `level.fresh-clvl18`, runner `tools/provingground/levelfresh.sh`. Tags: V = run...)
 - [linux-bundle-smoke-2026-12-08.md](probes/linux-bundle-smoke-2026-12-08.md): Packaged Linux bundle smoke (2026-12-08)
 - [linux-soak-0.1.6-2026-12-09.md](probes/linux-soak-0.1.6-2026-12-09.md): Linux 8 h soak of the 0.1.6-soak bundle, and the clvl 13 plateau (card soak016, 2026-12-09) (status: record, docs only (nothing run, nothing started). Tags: V = read from the run's own files (named), S =...)
+- [linux-soak-0.1.6-rc-bound-2026-12-10.md](probes/linux-soak-0.1.6-rc-bound-2026-12-10.md): Linux soaks of the exact 0.1.6 rc bundle, runs C and D (card soakwrite, 2026-12-10) (status: record, docs only (nothing started by this card). Tags: V = read from the named run file, U = not shown by...)
 - [live-feed-resume-2-2026-12-05.md](probes/live-feed-resume-2-2026-12-05.md): Live video resume, second look (2026-12-05)
 - [live-feed-resume-2026-12-05.md](probes/live-feed-resume-2026-12-05.md): Live video resume after a page switch (2026-12-05)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
