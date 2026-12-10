@@ -333,7 +333,8 @@ func TestSwapStateParksAndRestoresPerCharacter(t *testing.T) {
 	w("characters/Zapp/goals.json", "zapp-goals")
 	w("ledger.json", "live")
 	os.MkdirAll(filepath.Join(inst, "characters", "Holy"), 0o755)
-	w("characters/Holy/goals.json", "stale") // parking Holy would overwrite this
+	w("characters/Zapp/shared.txt", "z") // a parked file whose live path is not owned (not in perchar.json): bringing it back conflicts
+	w("shared.txt", "live-shared")
 	if err := SwapState(inst, "Holy", "Zapp"); err == nil {
 		t.Error("expected a conflict")
 	}
@@ -402,5 +403,22 @@ func TestCreateWithPlan(t *testing.T) {
 	}
 	if _, ok := ReadIntent(r.m.Inst); ok {
 		t.Error("a failed plan record must not start the switch")
+	}
+}
+
+// A failing preflight leaves the game running: Leave is never called and no intent stays.
+func TestSwitchPreflightFailureLeavesTheGameRunning(t *testing.T) {
+	r := newRig(t)
+	r.m.Preflight = func(from, to string) error { return errors.New("state folder is not writable") }
+	for _, name := range []string{"Zapp"} {
+		if _, ref := r.m.Switch(name); code(ref) != "switch_unready" || r.left.Load() != 0 {
+			t.Fatalf("refusal %v left=%d", ref, r.left.Load())
+		}
+	}
+	if _, ref := r.m.Create("Newb", "sorceress", "", false); code(ref) != "switch_unready" || r.left.Load() != 0 {
+		t.Fatalf("create refusal %v", ref)
+	}
+	if _, ok := ReadIntent(r.m.Inst); ok {
+		t.Error("intent left behind")
 	}
 }
