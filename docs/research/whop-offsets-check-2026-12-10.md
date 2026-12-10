@@ -1,6 +1,6 @@
 # whopcheck: are the quest-word offsets per difficulty right in the bot, and does w-hop's test catch a wrong stride? (2026-12-10)
 
-> status: current, 2026-12-10 (card whopcheck, TASK-42900; docs only, code read on branch `agent/w-hop` tip 277c1422d, nothing run, nothing changed there). Governs: the formula of [decomp75](decomp75-hop-words-2026-12-10.md) section 3 (on branch `agent/decomp75`).
+> status: current, 2026-12-10 (card whopcheck, TASK-42900; docs only, code read on branch `agent/w-hop` tip 277c1422d, nothing run, nothing changed there). Governs: the formula of decomp75 (`docs/research/decomp75-hop-words-2026-12-10.md`) section 3 (on branch `agent/decomp75`).
 
 Tags: **V read** = the code was read this session (file:line on w-hop); **I** inferred; **U** unverified. Offsets are decomp75's (V run there, not re-proved here): save word `w` of difficulty `d` at `0x159 + 96 d + 2 w`; memory block `d` = `*(*(pdata + 0x10 + 4 d))`, 48 words, word `w` at byte `2 w`.
 
