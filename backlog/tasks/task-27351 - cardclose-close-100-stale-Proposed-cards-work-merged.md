@@ -16,6 +16,8 @@ no_milestone: "housekeeping"
 branch: agent/cardclose
 lane: next
 verified: U
+result: "closed 100 stale Proposed cards, each verified by all boxes ticked or a cited merge hash on origin/main. Left Proposed: TASK-108 and 115 (deferred, not done), 1627 (one box open), 9504 (never run). Offline, no live check."
+evidence: "git merge-base --is-ancestor on each cited hash, box counts per card"
 owns:
   - "backlog/tasks/"
 exclusive: []
