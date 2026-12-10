@@ -7,6 +7,13 @@ Marks: **live** = a live result is named in the merge subject or in `docs/` (see
 section 1); **offline** = unit tests, simulation or fake memory only; **research** = documents only. When a line says nothing
 else, it is offline-tested. This file was written from merge subjects and `docs/INDEX.md`; it does not claim more than they do.
 
+## didle 0.1.7 (draft, stable, not yet tagged)
+Full notes: [docs/releases/0.1.7-draft.md](docs/releases/0.1.7-draft.md). Channel stable, seq 8. The 0.1.6 release candidate contents unchanged; only version, seq, channel and notes differ (docs/process/didle-promote-rc-to-stable.md).
+- Stable build of 0.1.6: all 0.1.6 entries below apply. Stable installs see it as a normal release; check with Settings, Updates, Check now (automatic checks stay off by default).
+- 0.1.4 on Linux and Windows still needs one manual reinstall; 0.1.5 can use `didle --update`; 0.1.6 rc installs see it too.
+- Notes explain the unlock framework (earned automation, account unlock at 3 heroes, hardcore counts double) and the 60 minute play-time cap.
+- Known limits: Windows has had a smoke only; the Andariel class table is TBD until docs/probes/andariel-table-*.md exists.
+
 ## didle 0.1.6 (release candidate, prepared 2026-12-08, not yet tagged)
 Full notes: [docs/releases/0.1.6.md](docs/releases/0.1.6.md). Channel rc (pre-release), seq 7.
 - 0.1.4 on Linux and Windows cannot update itself to 0.1.6: one manual reinstall (the shared MANIFEST.json lists macOS too); 0.1.5 can use `didle --update`.
