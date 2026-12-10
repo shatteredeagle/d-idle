@@ -149,6 +149,7 @@ backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-
 backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint
+cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
@@ -408,6 +409,7 @@ docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
+docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
@@ -478,6 +480,7 @@ docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
+docs/sme/class-necromancer.md  credit-runner  andypoison
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
@@ -581,6 +584,7 @@ internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
+internal/buildlint/  credit-runner  buildlint8
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  live-agent  palskills

@@ -217,6 +217,38 @@ How humans handle it: physical (skeleton) immunes are rare (T above: 2-4 per Hel
 | Enter Nightmare | clvl >= 38-40, raw res >= 60, life >= 330 (T path value 40), Skeleton Mastery >= 14 | merc alive, 6 health potions |
 | Enter Hell | clvl >= 64 (project gate V), raw res >= 125, life >= 900, a boss-damage plan (own damage skill) | summons cut to 25% on bosses (V AS) |
 
+## Andariel poison numbers (Normal)
+
+Added 2026-12-10. Tags: V = read from the repo's own docs of MPQ tables or game.exe runs (file named); U = unverified or my arithmetic. Classic 1.14d, offline Normal.
+
+| Quantity | Value | Tag and source |
+|---|---|---|
+| Monster / level / life | `andariel`, level 12, life 1,024, defence 60, no regeneration | V `docs/research/boss1-trace.md` item 5; no regen V `docs/research/boss-fidelity-static-2026-12-04.md` Q28 |
+| Her resists | fire -50, cold 50, lightning 50, poison 80 (not immune), physical and magic 0 | V `boss1-trace.md` item 5 |
+| Skills | Skill1 AndrialSpray (skill 164, missile 32), Skill2 AndyPoisonBolt (skill 201, missile 203); spray Vel 15 Range 40, bolt Vel 20 Range 50 | V `boss-fidelity-static` Q2, Q21, `decomp57` Q1 |
+| Choice, Normal | in melee: 30% spray else A1; away: 10% stand, then spray or bolt (aip 30 / 10 / 30 / 50) | V `boss-fidelity-static` Q1 |
+| Cadence | next think about 1.24 s after a bolt or melee, 1.32 s after a spray (+31 / +33 ticks at 25 ticks/s) | V run `decomp57` B4 |
+| Melee hit | 6 to 19 physical plus poison 20 a frame (256ths) for 60 frames = 4.7 life, 1.9 life/s for 2.4 s | V `boss1-trace.md` Q6, run in decomp56 |
+| Poison spray | 7 to 10 physical plus 50 to 100 poison over 16 s (400 frames), same 3.1 to 6.3 life/s rate as the bolt | V `boss1-trace.md` item 5, `boss-fidelity-static` item 4 |
+| Poison bolt | 5 to 7 physical plus 100 to 200 poison over 32 s (800 frames), rate 32 to 64 per frame in 256ths = 3.1 to 6.3 life/s | V same; ranges are level 1 rows (U whether the lab Andariel uses the level 1 row, `boss1-trace.md` D2) |
+| Stacking | poison does not stack: a new poison replaces the running one only if its rate is equal or higher; melee (20) never replaces a bolt or spray (32 to 64) | V read rule `57ac50`, melee-vs-bolt comparison is I (`decomp57` item 2) |
+| Hero poison resist | Normal 0 (Nightmare -40, Hell -100); Antidote +50 for 30 s (750 ticks) | V shared facts above, `docs/probes/fid/fid-potions.md` Q6 |
+| Poison resist of raised skeletons, golem, mage, merc | not in the repo tables I read | U: ordinary monster skeletons carry poison 50 (V `docs/research/act1-monster-fidelity-2026-12-04.md` F4), but the raised `necroskeleton`, Clay Golem and Rogue rows were not read. Treat as 0 to 50 until `monstats` rows are read |
+
+What the numbers say about her poison: a hero at 0 resist takes at most 100 to 200 from one bolt over 32 s, about 1.5 to 2 fresh bolts per 10 s of fight if she stays at range, but replacement means the damage rate is capped at 6.3 life/s (bolt or spray) plus melee hits, not the sum (I). The bot's note "poison nova kills the whole army" is the part to check: a single poison missile has no area, so it hits one target (U; the spray is a fan of nine rows, V `boss-fidelity-static` Q24, so it can hit several adjacent minions).
+
+### Estimate: 3 / 5 / 8 skeletons plus a Clay Golem and a merc (estimate, not run)
+
+Assumptions (U): Skeleton Mastery equals Raise Skeleton level; each skeleton swings once a second and hits every swing (upper bound, her defence 60); summons do 50% to act bosses in Normal (V, table above); the Clay Golem and an Act 1 Rogue add about 10 to 15 dps together (U, no table read); the hero stays out of her reach.
+
+| Army | Damage per skeleton (table row) | Army dps against her | Time to 1,024 life | Skeleton life vs one full bolt (100 to 200, resist 0 to 50%) |
+|---|---|---|---|---|
+| 3 (SA level 4) | 9.5 | 14 | about 70 s | 80 life: dies to a 100 bolt at 0 resist, survives at 50% (50 to 100) only if the roll is low |
+| 5 (level 10) | 23.5 | 59 | about 17 s (about 14 s with golem and merc) | 455 life: survives one bolt, a full 32 s poison is under half |
+| 8 (level 18) | 49.5 | 198 | about 5 s (about 5 s with golem and merc) | 1,400 life: poison is negligible |
+
+Reading (estimate, I): with 3 skeletons the fight is a slow drag during which the army is poisoned down and her melee 6 to 19 hits kill 80-life units in 5 to 10 hits, so the hero ends up fighting alone; with 5 skeletons at level 10 or more it is a 15 to 20 s fight the army survives; with 8 skeletons her whole life is a few swings and poison hardly matters. The first fight she wins is the 3-skeleton one (Summoner clvl 12 to 13); the plan row asks for Raise Skeleton 5 and Skeleton Mastery 5 at clvl 16 to 18 (section 10 table), which is 3 skeletons by this table, so it sits in the weak row (the 5-skeleton row needs Raise Skeleton 10). Skeleton attack speed, to-hit against defence 60 and the golem and merc damage are U; the figures should be re-run with real rows before they move a gate.
+
 ## 11. Open questions
 
 1. Skeletal Mage damage/life and element probabilities (U): not in the extract columns read; read from `skills.tsv`/`monstats.tsv` rows `nmage*` (not yet).
