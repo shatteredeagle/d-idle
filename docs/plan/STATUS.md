@@ -235,6 +235,7 @@
 | runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
 | macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
+| saveedit | in-progress | - | `internal/scenario/saveedit.go`<br>`internal/scenario/saveedit_test.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/earned.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/saveedit_test.go`<br>`docs/process/proving-ground.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
@@ -307,6 +308,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fda70dc9c 12-10 17:51 `Merge agent/saveedit: Merge branch 'main' into saveedit` (saveedit)
+- ff30f8ac4 12-10 17:50 `Merge branch 'main' into saveedit` (-)
 - d88221f27 12-10 17:44 `Merge agent/baaldrill: Merge branch 'main' into baaldrill` (baaldrill)
 - d3bccfd4a 12-10 17:43 `Merge branch 'main' into baaldrill` (-)
 - a968b59ed 12-10 17:39 `Merge agent/macsoakfix: Merge branch 'main' into macsoakfix2` (macsoakfix)
@@ -315,6 +318,4 @@
 - d7dd427f9 12-10 17:36 `Merge branch 'main' into g1status` (-)
 - 71eefa8d3 12-10 17:36 `Merge agent/runegap: Merge branch 'main' into runegap` (runegap)
 - 02c265ce1 12-10 17:35 `Merge branch 'main' into runegap` (-)
-- 7c030d9ed 12-10 17:32 `Merge agent/g7faithful: Merge branch 'main' into g7faithful` (g7faithful)
-- 6ca210bc2 12-10 17:31 `Merge branch 'main' into g7faithful` (-)
 <!-- statusgen:end -->
