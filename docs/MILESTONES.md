@@ -54,7 +54,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-18 Upstream PRs (decomp) | 119 | 108 | 9 | 0 | 1 | 0 | 1 | 91% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-21 Bot core and arbiter | 160 | 132 | 3 | 1 | 15 | 0 | 6 | 82% | 2026-12-10 | 25 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 34 | 24 | 0 | 1 | 1 | 0 | 8 | 71% | 2026-12-10 | 11 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
-| m-24 Research and reviews | 71 | 63 | 2 | 0 | 4 | 0 | 1 | 89% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-1512 didlestatus |
+| m-24 Research and reviews | 72 | 63 | 3 | 0 | 4 | 0 | 1 | 88% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-34150 glossprop |
 | m-25 Fidelity gates | 31 | 21 | 0 | 0 | 1 | 0 | 2 | 68% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57 |
 | m-15 Town and economy | 65 | 51 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 124 | 122 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-09 | 1 | TASK-23901 planrespecgold |

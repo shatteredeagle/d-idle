@@ -197,6 +197,7 @@
 | cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
+| glossprop | in-progress | - | `docs/research/glossary-proposals-2026-12-10.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
 | ladder-t1 | deferred | - | `docs/ladder-t1.md` | - |
@@ -277,6 +278,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 72217e79c 12-10 13:33 `Merge agent/glossprop: Merge branch 'main' into glossprop` (glossprop)
+- d93512d3d 12-10 13:32 `Merge branch 'main' into glossprop` (-)
 - 329ccf133 12-10 13:20 `Merge agent/act34auto: Merge branch 'main' into act34auto` (act34auto)
 - 71792a8f0 12-10 13:17 `Merge branch 'main' into act34auto` (-)
 - 3a3f0f1ce 12-10 13:17 `Merge agent/nightpre: Merge branch 'main' into nightpre` (nightpre)
@@ -285,6 +288,4 @@
 - f307326e5 12-10 13:07 `Merge agent/decomp61: Merge branch 'main' into decomp61` (decomp61)
 - 6483444c3 12-10 13:07 `Merge agent/towerguard: Merge branch 'main' into towerguard` (towerguard)
 - ca2be4946 12-10 13:07 `Merge agent/winfix: Merge branch 'main' into winpsfix` (winfix)
-- 4fada7ed7 12-10 12:59 `Merge branch 'main' into decomp62` (-)
-- d4b6ed126 12-10 12:59 `Merge branch 'main' into decomp61` (-)
 <!-- statusgen:end -->
