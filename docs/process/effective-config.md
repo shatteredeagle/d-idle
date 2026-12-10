@@ -44,4 +44,16 @@ Every player-facing feature a release note advertises gets a row, in the same PR
 
 ## Limits
 
-Not modelled: handicap-profile rows and the mode overlay (softcore has none), the hero's own plan choice and saved `tuning.json` edits (a viewer edit replaces the override map at run time), and whether the engine binary really has a flag (`--check --caps` on the live engine). Not a config system: it observes the layers, it does not merge them.
+Order of the layers the bot applies (V: `go test ./internal/bot -run TunerOrder` builds through the real `NewTuner` path; this block is checked against that test):
+
+<!-- knob-order:begin -->
+1. code default
+2. handicap profile
+3. mode overlay
+4. app preset and config file (Config.Tuning; player preset, then d.idle preset, then the config file's own keys)
+5. saved tuning.json (instance file or the per-character file swapped in; only keys the player edited)
+6. post hooks (the ladder flag)
+7. earned automations, only for a key the player has not set
+<!-- knob-order:end -->
+
+Not modelled by effcfg: handicap-profile rows and the mode overlay (softcore has none), the hero's own plan choice, and saved `tuning.json` edits unless `--state` names them (saved edits layer over the preset, only the edited keys; a reset falls back to the preset or config value). Earned automations are listed in `unlocks` and apply only to a key the player did not set. Whether the engine binary really has a flag is `--check --caps` on the live engine. Not a config system: it observes the layers, it does not merge them.
