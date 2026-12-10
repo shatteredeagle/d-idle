@@ -8,7 +8,7 @@ import (
 )
 
 // act1Milestones are the Act 1 quest words whose rising edge to Done is logged (docs/act1check.md). Order is the
-// campaign order; act2 is the "able to go to Act 2" word (act1_done), the one the Go East dialog row gates on.
+// campaign order; act2 is the "Act I complete" word (act1_done, word 7). It is written when the caravan lands, so it reads 0 at the kill and 0x2001 after the hop; it is not the Go East gate (that is quest 6 bit 0, reward taken, 0x2009; decomp67 (docs/research/decomp67-act-hop-2026-12-10.md, V run)).
 var act1Milestones = []struct{ Name, Quest string }{
 	{"den", "den_of_evil"}, {"bloodraven", "sisters_burial_grounds"}, {"cain", "search_for_cain"},
 	{"tower", "forgotten_tower"}, {"tools", "tools_of_the_trade"}, {"andariel", "sisters_to_the_slaughter"}, {"act2", "act1_done"},
