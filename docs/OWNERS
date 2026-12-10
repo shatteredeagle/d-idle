@@ -716,6 +716,8 @@ tools/mac  live-agent  maclab
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
+tools/macsoak-gate-evidence.sh  pro-runner  g3prep
+tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  parkstuck
 tools/macsoak.sh  credit-runner  soakh4
