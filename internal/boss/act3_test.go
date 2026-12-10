@@ -3,6 +3,7 @@ package boss
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 )
 
@@ -26,7 +27,7 @@ func TestRunCouncilKillsAllThreeAndLootsFlail(t *testing.T) {
 	f.lootN = 1
 	f.addBoss(Mon{Class: ClassCouncil1, UniqueNo: 26, Name: "Ismail Vilehand", Pos: Pt{300, 300}}, AreaTravincal, 60)
 	f.addBoss(Mon{Class: ClassCouncil2, UniqueNo: 28, Name: "Bremm Sparkfist", Pos: Pt{306, 300}}, AreaTravincal, 60)
-	f.addBoss(Mon{Class: ClassCouncil3, UniqueNo: 30, Name: "Wyand Voidbringer", Pos: Pt{300, 306}}, AreaTravincal, 60)
+	f.addBoss(Mon{Class: ClassCouncil1, UniqueNo: 30, Name: "Wyand Voidbringer", Pos: Pt{300, 306}}, AreaTravincal, 60)
 	res, err := RunCouncil(context.Background(), f, f, Opts{})
 	if err != nil || !res.Killed {
 		t.Fatalf("res %+v err %v log %v", res, err, f.log)
@@ -129,5 +130,51 @@ func TestMephistoMoatOnlyWithTeleport(t *testing.T) {
 	}
 	if n != 1 {
 		t.Fatalf("moat points %d", n)
+	}
+}
+
+// V run (decomp68, decomp74): Travincal spawns classes 345, 345, 346. A script for a class that never spawns idles to
+// its timeout, so the roster must be exactly those three and a run must end with no "not counted" note.
+func TestCouncilRosterMatchesSpawnedClasses(t *testing.T) {
+	want := [3]int{345, 345, 346}
+	if councilRoster != want {
+		t.Fatalf("roster %v want %v", councilRoster, want)
+	}
+	for _, n := range CouncilNames() {
+		c := Act3()[n].Match.Class
+		if c != 345 && c != 346 {
+			t.Errorf("%s matches class %d, which does not spawn", n, c)
+		}
+	}
+}
+
+func TestRunCouncilKillsSpawnedRosterWithoutIdling(t *testing.T) {
+	for _, tc := range []struct {
+		name     string
+		level    int
+		teleport bool
+	}{{"paladin", 26, false}, {"sorceress", 30, true}} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := newFake()
+			f.level = tc.level
+			f.lootN = 1
+			f.addBoss(Mon{Class: 345, UniqueNo: 26, Name: "a", Pos: Pt{300, 300}}, AreaTravincal, 60)
+			f.addBoss(Mon{Class: 345, UniqueNo: 27, Name: "b", Pos: Pt{306, 300}}, AreaTravincal, 60)
+			f.addBoss(Mon{Class: 346, UniqueNo: 28, Name: "c", Pos: Pt{300, 306}}, AreaTravincal, 60)
+			res, err := RunCouncil(context.Background(), f, f, Opts{CanTeleport: tc.teleport})
+			if err != nil || !res.Killed {
+				t.Fatalf("res %+v err %v", res, err)
+			}
+			for _, m := range f.mons {
+				if m.Alive() {
+					t.Errorf("class %d still alive", m.Class)
+				}
+			}
+			for _, n := range res.Notes {
+				if strings.Contains(n, "not counted") {
+					t.Errorf("a script found nothing to kill: %v", n)
+				}
+			}
+		})
 	}
 }
