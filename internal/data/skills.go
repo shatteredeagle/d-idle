@@ -196,6 +196,10 @@ type CharClass struct {
 	StartSkill                                  string
 	Skills                                      []string // Skill 1..10: class skills with level-1 bonus/onboarding
 	Items                                       []StartItem
+	// String-table keys for the item property lines: "+N to <Class> Skill Levels", the three skill tabs in tab order and
+	// "(<Class> Only)" (charstats StrAllSkills, StrSkillTab1..3, StrClassOnly).
+	StrAllSkills, StrClassOnly string
+	StrSkillTab                [3]string
 }
 
 // StartItem is a charstats starting-inventory entry.
@@ -214,6 +218,7 @@ var charCols = []string{
 	"item4", "item4loc", "item4count", "item5", "item5loc", "item5count", "item6", "item6loc", "item6count",
 	"item7", "item7loc", "item7count", "item8", "item8loc", "item8count", "item9", "item9loc", "item9count",
 	"item10", "item10loc", "item10count",
+	"StrAllSkills", "StrSkillTab1", "StrSkillTab2", "StrSkillTab3", "StrClassOnly",
 }
 
 func loadCharClasses(t *Table) []*CharClass {
@@ -232,6 +237,8 @@ func loadCharClasses(t *Table) []*CharClass {
 			StatPerLevel: r.Int("StatPerLevel"), ToHitFactor: r.Int("ToHitFactor"),
 			WalkVelocity: r.Int("WalkVelocity"), RunVelocity: r.Int("RunVelocity"), RunDrain: r.Int("RunDrain"),
 			BlockFactor: r.Int("BlockFactor"), StartSkill: r.Str("StartSkill"),
+			StrAllSkills: r.Str("StrAllSkills"), StrClassOnly: r.Str("StrClassOnly"),
+			StrSkillTab: [3]string{r.Str("StrSkillTab1"), r.Str("StrSkillTab2"), r.Str("StrSkillTab3")},
 		}
 		// skills.txt charclass codes are the first three letters of the class name.
 		if len(name) >= 3 {
