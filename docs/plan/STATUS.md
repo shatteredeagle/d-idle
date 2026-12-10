@@ -182,6 +182,7 @@
 | refuted58 | proposed | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | act2m4 | proposed | - | `docs/probes/act2-earned-m4-2026-12-10.md` | - |
+| decisions1210b | in-progress | - | `docs/decisions.md`<br>`docs/adr/0036-idle-vs-play-balance.md`<br>`docs/automation-unlocks.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
 | t0fight | deferred | - | `docs/probes/t0fight.md`<br>`internal/drill/t0fight.go`<br>`internal/drill/t0fight_test.go`<br>`cmd/d2drill/t0fight_lab.go` | - |
@@ -263,6 +264,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1752b123f 12-10 11:52 `Merge agent/decisions1210b: decisions1210b: record Act 3 to 4 auto hop, park hint, Duriel HF refuted, Den arm` (decisions1210b)
 - 0c5a08eec 12-10 11:33 `Merge agent/storagesurvey3: Merge branch 'main' into storagesurvey3` (storagesurvey3)
 - 68f66424f 12-10 11:32 `Merge agent/act2m4: act2m4: run on the shipped engine via PG_D2D_BIN, old-engine fallback` (act2m4)
 - 4e148a9c4 12-10 11:31 `Merge branch 'main' into storagesurvey3` (-)
@@ -272,5 +274,4 @@
 - 1df4e2d52 12-10 11:07 `Merge branch 'main' into refuted58` (-)
 - 4abc11090 12-10 11:04 `Merge agent/decomp59: Merge branch 'main' into decomp59` (decomp59)
 - c99cbbe37 12-10 11:04 `Merge agent/nightv2: Merge branch 'main' into nightv2` (nightv2)
-- f7a219e5b 12-10 11:03 `Merge remote-tracking branch 'origin/main' into agent/refuted58` (-)
 <!-- statusgen:end -->
