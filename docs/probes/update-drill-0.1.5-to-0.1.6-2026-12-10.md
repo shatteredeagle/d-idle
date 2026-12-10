@@ -1,5 +1,7 @@
 # Update drill 0.1.5 to 0.1.6, Linux, real bundles (2026-12-10)
 
+GATE G5: PARTIAL, the real 0.1.5 client could not reach the drill (no update-base override), only offline checks of the 0.1.6 manifest against 0.1.5 code; no real swap run.
+
 > status: current. Tags: V = observed in this run, S = read from code, U = not run.
 
 Inputs: the 0.1.5 draft's `didle-0.1.5-linux-x86_64.tar.gz` and the signed assets of the 0.1.6 draft (manifest, signature, SHA256SUMS, tarball), downloaded with `gh release download` into new empty cache dirs. Everything local, nothing published, no key read, no game, temp HOME. Command: `tools/updatedrill.sh --old <0.1.5 tarball> --assets <0.1.6 dir> --new-version 0.1.6 [--channel rc]`.

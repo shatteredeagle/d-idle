@@ -334,6 +334,25 @@ jobs:
           jq -r .notes release/release.json > notes.txt
           echo "bot_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      - name: Release gates (effective config hash and evidence table)
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          set -eu
+          # The shipped app config must hold release/features.json and hash to the value recorded in release/gates.json.
+          go run ./cmd/effcfg --app --check --out effcfg.json > /dev/null
+          want=$(jq -r .config_hash release/gates.json)
+          got=$(jq -r .hash effcfg.json)
+          if [ "$got" != "$want" ]; then
+            echo "effective config hash $got differs from release/gates.json config_hash $want" >&2
+            exit 1
+          fi
+          # Gate table G1..G8: a stable release stops on a MISSING gate, an rc only warns.
+          # (no pipe into tee: the default run shell has no pipefail and would hide the exit code)
+          rc=0; bash tools/didle-gate-check.sh "didle-v$VERSION" > gates.txt || rc=$?
+          cat gates.txt; cat gates.txt >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
       - name: Fetch the fork's per-OS d2d artifacts and check them against the pin
         env:
           GH_TOKEN: ${{ github.token }}
