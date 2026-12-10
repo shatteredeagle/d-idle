@@ -155,6 +155,7 @@ backlog/tasks/task-23101 - planrespec-scope-the-Plan-page-change-plan-respec-not
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
 backlog/tasks/task-24311 - knobwf-expose-worthFloor-and-earlyGap-as-knobs-defaults-unchanged.md  credit-runner  knobh2
 backlog/tasks/task-25757 - unlock-auto-equip-and-quest-auto-start-are-earned-unlocks-hero-and-account-scope.md  credit-runner  hcdouble
+backlog/tasks/task-26100 - parkstuck-a-parked-hero-is-not-stuck-and-macsoak-ignores-the-tray.md  credit-runner  parkstuck
 cmd/d2bot  credit-runner  hcdouble
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
@@ -176,6 +177,7 @@ cmd/d2bot/d2dbackend.go  credit-runner  modewire
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/effcfg_test.go  credit-runner  effcfg
 cmd/d2bot/gearpolicy.go  credit-runner  effcfg
+cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/ladder.go  credit-runner  appprog
 cmd/d2bot/ladder.go  credit-runner  effcfg
 cmd/d2bot/ladder.go  credit-runner  planswitchon
@@ -186,6 +188,7 @@ cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/playertuning_test.go  credit-runner  appprog
 cmd/d2bot/playertuning_test.go  credit-runner  vaultgold
 cmd/d2bot/pointswire.go  credit-runner  planrespecgo
+cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
 cmd/d2bot/resource_test.go  credit-runner  packbuffer
@@ -434,6 +437,7 @@ docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  packbuffer
 docs/probes/palskills-2026-12.md  live-agent  palskills
+docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  pgnight
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
@@ -461,6 +465,7 @@ docs/process/effective-config.md  credit-runner  effcfg
 docs/process/lab-driver.md  credit-runner  labdriver
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
+docs/process/proving-ground-status.md  credit-runner  pgnight
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
@@ -542,6 +547,7 @@ docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
 docs/standalone-bundle.md  credit-runner  readcombat
 docs/standalone-macos.md  credit-runner  macdeploy
+docs/standalone-macos.md  credit-runner  soakbind
 docs/standalone-quickstart.md  credit-runner  agencydocs
 docs/standalone-update.md  credit-runner  updbase
 docs/standalone-windows.md  credit-runner  bundleuserdir
@@ -919,6 +925,7 @@ internal/scenario/labelrows_test.go  credit-runner  vfromgate
 internal/scenario/ledger.go  credit-runner  gateprof
 internal/scenario/ledger.go  credit-runner  vfromgate
 internal/scenario/official.go  credit-runner  levelfresh
+internal/scenario/pgpage.go  credit-runner  pgnight
 internal/scenario/predict.go  credit-runner  labelpredict
 internal/scenario/result.go  credit-runner  effcfg
 internal/scenario/result.go  credit-runner  levelfresh
@@ -1070,12 +1077,16 @@ tools/macshims  live-agent  maclab
 tools/macsoak.sh  credit-runner  linuxsoak3
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  macsoakprog
+tools/macsoak.sh  credit-runner  parkstuck
+tools/macsoak.sh  credit-runner  soakbind
 tools/macsoak.sh  credit-runner  soakplan
 tools/macsoak.sh  credit-runner  soaktoken
 tools/macsoak.sh  credit-runner  soaktrip
 tools/macsoak.sh  credit-runner  soaktrip2
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  linuxsoak3
+tools/macsoak_test.sh  credit-runner  parkstuck
+tools/macsoak_test.sh  credit-runner  soakbind
 tools/macsoak_test.sh  credit-runner  soaktrip
 tools/macsoak_test.sh  credit-runner  soaktrip2
 tools/macsoak_test.sh  credit-runner  strfloor
@@ -1098,6 +1109,7 @@ tools/provingground/golden/setup-played.tsv  credit-runner  gateprof
 tools/provingground/golden/setup-played.tsv  live-agent  engagefix
 tools/provingground/levelfresh.sh  credit-runner  levelfresh
 tools/provingground/levelfresh.sh  live-agent  slgear
+tools/provingground/nightly.sh  credit-runner  pgnight
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios  credit-runner  decomparms
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
