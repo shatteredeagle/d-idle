@@ -159,6 +159,7 @@
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
 | decisions1210 | in-progress | - | `docs/decisions.md`<br>`docs/adr/0037-release-gates-and-night-window.md` | - |
 | cut017 | in-progress | - | `docs/process/didle-cut-0.1.7-from-rc.md`<br>`backlog/tasks/task-27910 - cut017-how-to-cut-0.1.7-from-the-rc-code.md` | - |
+| gatelines | in-progress | - | `docs/probes/linux-soak-0.1.6-2026-12-09.md`<br>`docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md`<br>`docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md`<br>`docs/probes/update-drill-standin-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
@@ -242,6 +243,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1df292798 12-10 10:07 `Merge agent/gatelines: Merge branch 'main' into gatelines` (gatelines)
+- 2258debaf 12-10 10:05 `Merge branch 'main' into gatelines` (-)
 - 3f72679fa 12-10 10:02 `Merge agent/cut017: Merge branch 'main' into cut017` (cut017)
 - c283dca96 12-10 10:01 `Merge agent/decisions1210: Merge branch 'main' into decisions1210` (decisions1210)
 - cae17a61e 12-10 09:59 `Merge branch 'main' into cut017` (-)
@@ -250,6 +253,4 @@
 - 511922160 12-10 09:55 `Merge branch 'main' into TASK-1519` (-)
 - 24baf0ae2 12-10 09:51 `Merge agent/hcscope: hcscope: hardcore variables scope doc` (hcscope)
 - 6335aa094 12-10 09:51 `Merge agent/sandboxroll: Merge branch 'main' into sandboxroll` (sandboxroll)
-- 0390a871b 12-10 09:51 `Merge agent/cloudrecheck: Merge branch 'main' into cloudrecheck` (cloudrecheck)
-- a1662ca5b 12-10 09:47 `Merge branch 'main' into sandboxroll` (-)
 <!-- statusgen:end -->
