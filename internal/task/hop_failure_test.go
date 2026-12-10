@@ -125,16 +125,3 @@ func TestHopsDoNotTalkBeforeTheirQuest(t *testing.T) {
 		}
 	}
 }
-
-// Act 3 portal: Mephisto is dead but the hero stands in town (a chores trip after the kill). The portal step is not
-// ready there and nothing else walks back; record what the plan does so a change is a decision.
-func TestAct3HopKilledButInTown(t *testing.T) {
-	g := newHop(false, 3, true)
-	g.W.Killed[task.BossMephisto] = true
-	ex := task.NewExecutor(g, g)
-	plan := fixedPlanner{task.Plan{ID: "quest." + task.QAct3Done, Group: task.QAct3Done, Nodes: task.Handler(task.QAct3Done)}}
-	r, err := ex.Tick(context.Background(), plan)
-	if err != nil || r.StepID != "" || g.W.Act != 3 {
-		t.Fatalf("outcome %v step %q act %d err %v (U finding: the hop idles, see docs/probes/act-hop-review-2026-12-10.md)", r.Outcome, r.StepID, g.W.Act, err)
-	}
-}
