@@ -301,6 +301,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8bf62ea4b 12-10 16:20 `Merge agent/board018: Merge branch 'main' into board018` (board018)
+- 6075989a6 12-10 16:19 `Merge branch 'main' into board018` (-)
 - a39d4ecb9 12-10 16:19 `Merge agent/nightready: Merge branch 'main' into nightready` (nightready)
 - 8f088851e 12-10 16:18 `Merge branch 'main' into nightready` (-)
 - 62a4c6975 12-10 16:16 `Merge agent/decomp73: Merge branch 'main' into decomp73` (decomp73)
@@ -309,6 +311,4 @@
 - 8a8e8ca85 12-10 16:13 `Merge branch 'main' into capcheck` (-)
 - ce4703ea9 12-10 16:12 `Merge agent/decbatch2: decbatch2: record owner decisions of 2026-12-10 (batch 2)` (decbatch2)
 - ba2790aab 12-10 16:03 `Merge agent/decomp72: Merge branch 'main' into decomp72` (decomp72)
-- 6b86c0d15 12-10 16:02 `Merge branch 'main' into decomp72` (-)
-- d0adfa82f 12-10 15:51 `Merge agent/g1ready: Merge branch 'main' into g1ready` (g1ready)
 <!-- statusgen:end -->
