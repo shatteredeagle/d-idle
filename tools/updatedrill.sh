@@ -2,7 +2,7 @@
 # Update-path drill (card drills, weekly review A-5): install the PREVIOUS release bundle in a throwaway HOME, run the
 # NEW release through the real `didle --update` path against a loopback mirror, and assert that the hero survives.
 #   tools/updatedrill.sh --old didle-0.1.5-linux-x86_64.tar.gz --assets DIR --new-version 0.1.6 [--tag didle-v0.1.6]
-#                        [--prerelease] [--hero Drillhero] [--out DIR] [--keep] [--timeout 180]
+#                        [--prerelease] [--channel rc] [--hero Drillhero] [--out DIR] [--keep] [--timeout 180]
 # --assets DIR  the SIGNED release assets of the new release (what the release job uploads: the archives, MANIFEST.json,
 #               its .sig, MANIFEST-darwin.json ...), for example `gh release download <tag> -D DIR` of a draft. The drill
 #               signs nothing: the client verifies them against the key embedded in the OLD bundle, as for a real user.
@@ -10,13 +10,14 @@
 # the client is pointed at it with DIDLE_DEV=1 DIDLE_UPDATE_BASE=http://127.0.0.1:PORT (docs/standalone-update.md), so
 # nothing is published and no outside host is contacted. No game, no hero is started: the hero is a set of seeded files.
 # Asserts (each prints PASS or FAIL, exit 0 only when all pass, 1 on a FAIL, 2 on usage/setup):
+# --channel rc  seed update_channel=rc (needed when the new release's manifest has channel rc, e.g. 0.1.6)
 #   1 old bundle reports the old version      2 `--update --check` names the new version and downloads nothing
 #   3 `--update` (answering y) leaves the new version      4 data/ (minus logs, update, patch, caches) hashes the same
 #   5 every instance's active-char is byte-identical        6 `--rollback` returns the old version, data still the same
 # Mac and Windows: docs/bundle-drills.md (same assertions, run by hand).
 set -u
 here=$(cd "$(dirname "$0")" && pwd)
-old="" assets="" newv="" tag="" pre=0 hero=Drillhero out="" keep=0 tmo=180
+old="" assets="" newv="" tag="" pre=0 hero=Drillhero channel="" out="" keep=0 tmo=180
 while [ $# -gt 0 ]; do
   case $1 in
     --old) old=${2:-}; shift ;;
@@ -24,11 +25,12 @@ while [ $# -gt 0 ]; do
     --new-version) newv=${2:-}; shift ;;
     --tag) tag=${2:-}; shift ;;
     --prerelease) pre=1 ;;
+    --channel) channel=${2:-}; shift ;;
     --hero) hero=${2:-}; shift ;;
     --out) out=${2:-}; shift ;;
     --keep) keep=1 ;;
     --timeout) tmo=${2:-}; shift ;;
-    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
     *) echo "updatedrill: unknown argument $1" >&2; exit 2 ;;
   esac
   shift
@@ -62,6 +64,8 @@ mkdir -p "$data/instances" "$data/save"
 inst=$(ls "$data/instances" 2>/dev/null | head -n 1); [ -n "$inst" ] || inst=i0
 mkdir -p "$data/instances/$inst"
 printf '%s' "$hero" > "$data/instances/$inst/active-char"
+# a release candidate is only offered to an install that opted in (data/didle.json update_channel, docs/standalone-update.md)
+[ -z "$channel" ] || printf '{"update_channel":"%s"}\n' "$channel" > "$data/didle.json"
 head -c 4096 /dev/urandom > "$data/save/$hero.d2s"
 # hashes of what must survive: everything under data except logs, the updater's own state and backups, patches, caches
 snap() { (cd "$data" && find . -type f ! -path './logs/*' ! -path '*/logs/*' ! -path './update/*' ! -path './patch/*' ! -path './cache/*' ! -name '*.lock' -print0 | sort -z | xargs -0 sha256sum 2>/dev/null); }
@@ -98,6 +102,8 @@ k=0; while [ ! -s "$work/port" ] && [ "$k" -lt 50 ]; do sleep 0.1; k=$((k + 1));
 base=http://127.0.0.1:$(cat "$work/port")
 export DIDLE_DEV=1 DIDLE_UPDATE_BASE=$base
 
+# a bundle built before the DIDLE_UPDATE_BASE override (0.1.5 and older) would talk to the real GitHub, so refuse (exit 2)
+grep -qa DIDLE_UPDATE_BASE "$bundle/didle" || { echo "updatedrill: $old has no DIDLE_UPDATE_BASE support (it would call the real release feed); use a bundle from 0.1.6 on as --old" >&2; exit 2; }
 ver() { "$bundle/didle" --version 2>&1 | head -n 1; }
 oldline=$(ver)
 say "updatedrill: old=$oldline new=$newv mirror=$base hero=$hero instance=$inst"
