@@ -238,6 +238,7 @@ data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard  credit-runner  resistown
 data/questboard/act3.json  credit-runner  act34auto
+data/questboard/act3.json  credit-runner  act3portal
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/seeds/heldout.d/andyrecert.json  credit-runner  nightv2
@@ -264,6 +265,7 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
 docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
 docs/automation-unlocks.md  user  decisions1210b
@@ -397,6 +399,7 @@ docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  act34auto
+docs/questboard.md  credit-runner  act3portal
 docs/questboard.md  credit-runner  resistown
 docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
 docs/releases/0.1.7-draft.md  credit-runner  trayfix
@@ -728,6 +731,8 @@ internal/points/switch.go  credit-runner  planrespecgold
 internal/points/switch_test.go  credit-runner  planrespecgold
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/act2.go  credit-runner  radfix
+internal/quest/act3.go  credit-runner  act3portal
+internal/quest/hops.go  credit-runner  act3portal
 internal/quest/state.go  credit-runner  radfix
 internal/questboard  credit-runner  resistown
 internal/questboard/act2order_test.go  credit-runner  act2off
@@ -763,6 +768,9 @@ internal/sweep/data.go  credit-runner  sweepnight
 internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
+internal/task/act3.go  credit-runner  act3portal
+internal/task/act3_test.go  credit-runner  act3portal
+internal/task/act3town_test.go  credit-runner  act3portal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4

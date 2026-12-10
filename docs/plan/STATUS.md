@@ -194,6 +194,7 @@
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
 | trayfix | proposed | - | `cmd/didlebundle/main.go`<br>`docs/standalone-quickstart.md`<br>`docs/releases/0.1.7-draft.md` | - |
+| act3portal | in-progress | - | `internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/task/act3town_test.go`<br>`internal/quest/hops.go`<br>`internal/quest/act3.go`<br>`data/questboard/act3.json`<br>`docs/questboard.md`<br>`docs/act3.md` | - |
 | decomp64 | in-progress | - | `docs/research/decomp64-duriel-gate-2026-12-10.md`<br>`tools/emu/d64_*`<br>`docs/research/data/decomp64-*` | - |
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
@@ -291,14 +292,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 47f86e5ef 12-10 14:23 `Merge agent/act3portal: Merge branch 'main' into act3portal` (act3portal)
 - a6c00bb00 12-10 14:23 `Merge agent/decomp66: Merge branch 'main' into decomp66` (decomp66)
 - aaadcea3e 12-10 14:23 `Merge agent/cfgorder2: Merge branch 'main' into cfgorder` (cfgorder2)
 - 5478030b4 12-10 14:23 `Merge agent/macE: Merge branch 'main' into macE` (macE)
+- 5bc3e807e 12-10 14:21 `Merge branch 'main' into act3portal` (-)
 - 075351973 12-10 14:21 `Merge branch 'main' into decomp66` (-)
 - c71f34f82 12-10 14:20 `Merge branch 'main' into cfgorder` (-)
 - 433ad9e39 12-10 14:20 `Merge branch 'main' into macE` (-)
 - c86e2ab9b 12-10 14:20 `Merge agent/audit-barb: Merge branch 'main' into barbaudit` (audit-barb)
 - 970a68769 12-10 14:18 `Merge branch 'main' into barbaudit` (-)
-- 2522737f1 12-10 14:17 `Merge agent/audit-assassin: Merge branch 'main' into classaudit-assassin` (audit-assassin)
-- 319ec581b 12-10 14:17 `Merge agent/audit-amazon: Merge branch 'main' into amazonaudit` (audit-amazon)
 <!-- statusgen:end -->
