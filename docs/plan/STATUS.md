@@ -176,6 +176,7 @@
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
 | decomp59 | in-progress | - | `docs/research/decomp59-duriel-smite-stun-2026-12-10.md`<br>`tools/emu/d59_*`<br>`docs/research/data/decomp59-*` | - |
 | decomp58b | in-progress | - | `docs/research/decomp58b-duriel-hf-differential-2026-12-10.md`<br>`docs/upstream/drafts/duriel-hf-level.md`<br>`tools/emu/d58b_*` | `fork-branch:didle/duriel-hf-level` |
+| decomp61d | in-progress | - | `docs/research/decomp61d-fire-hit-verify2-2026-12-10.md`<br>`docs/research/data/decomp61d-*`<br>`docs/research/data/d61d_*` | - |
 | storagesurvey3 | in-progress | - | `docs/research/lab-storage-cleanup-pass2-2026-12-10.md` | - |
 | g3prep | in-progress | - | `tools/macsoak-gate-evidence.sh`<br>`tools/macsoak-gate-evidence_test.sh` | - |
 | g2prep | in-progress | - | `tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
@@ -193,10 +194,14 @@
 | integcheck | in-progress | - | `docs/probes/integration-check-2026-12-10.md`<br>`backlog/tasks/task-31500 - integcheck-union-of-queued-branches-2026-12-10.md` | - |
 | decomp62 | in-progress | - | `docs/research/decomp62-mephisto-portal-2026-12-10.md`<br>`docs/research/data/decomp62-mephisto-run.txt`<br>`docs/research/data/decomp62-guardian-join.txt`<br>`tools/emu/d62_mephisto_death.py`<br>`tools/emu/d62_run.sh` | - |
 | trayfix | proposed | - | `cmd/didlebundle/main.go`<br>`docs/standalone-quickstart.md`<br>`docs/releases/0.1.7-draft.md` | - |
+| decomp64 | in-progress | - | `docs/research/decomp64-duriel-gate-2026-12-10.md`<br>`tools/emu/d64_*`<br>`docs/research/data/decomp64-*` | - |
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
-| shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md` | - |
-| cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go` | - |
+| shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
+| cfgorder | queued | - | `internal/bot/tuner_order_test.go`<br>`internal/effcfg/`<br>`docs/knobs.md`<br>`docs/process/effective-config.md`<br>`cmd/d2bot/ladder.go`<br>`cmd/d2bot/effcfg_bind_test.go`<br>`cmd/d2bot/automation.go`<br>`cmd/d2bot/automation_test.go`<br>`cmd/d2bot/automation_dash_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/bot/tuner.go`<br>`internal/automation/order_test.go` | - |
+| radfix | proposed | - | `internal/boss/act2.go`<br>`internal/quest/act2.go`<br>`internal/quest/state.go` | - |
+| durfix | in-progress | - | `internal/boss/act2.go`<br>`backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md` | - |
+| decomp65 | in-progress | - | `docs/research/decomp65-act2-staff-chain-2026-12-10.md`<br>`tools/emu/d65_*`<br>`docs/research/data/decomp65-*` | - |
 | nightpre | proposed | - | `docs/probes/night-preflight-2026-12-10.md` | - |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | decomp61e | in-progress | - | `docs/upstream/drafts/sandraider-fire-hit.md` | `fork-branch:didle/sandraider-firehit-pr` |
@@ -282,14 +287,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 45d6fad1a 12-10 13:46 `Merge agent/notes018b: Merge branch 'main' into notes018b` (notes018b)
-- 75ae26f9d 12-10 13:46 `Merge agent/decomp61e: Merge branch 'main' into decomp61e` (decomp61e)
-- e2cc7cad5 12-10 13:46 `Merge agent/cutrehearse: Merge branch 'main' into cutrehearse` (cutrehearse)
-- 1438a4b0e 12-10 13:42 `Merge branch 'main' into notes018b` (-)
-- 7a34716e6 12-10 13:42 `Merge branch 'main' into decomp61e` (-)
-- f49026a3e 12-10 13:42 `Merge branch 'main' into cutrehearse` (-)
-- 39fd06351 12-10 13:37 `Merge agent/decomp63: Merge branch 'main' into decomp63` (decomp63)
-- 34909ab68 12-10 13:37 `Merge agent/act3town: Merge branch 'main' into act3town` (act3town)
-- 6001332d2 12-10 13:37 `Merge agent/hopreview: Merge branch 'main' into hopreview` (hopreview)
-- db0fc68a6 12-10 13:36 `Merge agent/trayfix: Merge branch 'main' into trayfix` (trayfix)
+- 4ff227367 12-10 14:03 `Merge agent/decomp61d: Merge branch 'main' into decomp61d` (decomp61d)
+- 5285e5bbc 12-10 14:03 `Merge agent/decomp65: Merge branch 'main' into decomp65` (decomp65)
+- dea700d01 12-10 14:03 `Merge agent/cfgorder: Merge branch 'main' into cfgorder` (cfgorder)
+- e37954beb 12-10 14:03 `Merge agent/durfix: Merge branch 'main' into durfix` (durfix)
+- 29c087df5 12-10 14:00 `Merge branch 'main' into decomp61d` (-)
+- ba061c10e 12-10 14:00 `Merge branch 'main' into decomp65` (-)
+- 8f94d145b 12-10 14:00 `Merge branch 'main' into cfgorder` (-)
+- e00650e12 12-10 14:00 `Merge branch 'main' into durfix` (-)
+- b1603ca52 12-10 13:54 `Merge agent/shipdigest: Merge branch 'main' into shipdigest` (shipdigest)
+- 555b8fc84 12-10 13:54 `Merge agent/radfix: Merge branch 'main' into radfix` (radfix)
 <!-- statusgen:end -->
