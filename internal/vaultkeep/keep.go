@@ -121,6 +121,12 @@ type Keeper struct {
 	// table at runtime (vault.DataFootprint). Either nil: such items go to the shelf (recorded without a position).
 	Placer    *vaultplace.Placer
 	Footprint func(code string) (w, h int, ok bool)
+	// TidyAuto is loot.vaultTidyAuto (laid by the earned automation auto_vault_tidy): tidy.go. nil: off.
+	TidyAuto func() bool
+	// TidyPlacer and TidySize are the tab table and the game's item sizes for that plan. They are separate from Placer and
+	// Footprint (the player chain for the pieces an Equip displaces) so wiring the tidy changes nothing else.
+	TidyPlacer *vaultplace.Placer
+	TidySize   func(code string) (w, h int, ok bool)
 
 	// Direct equip (equipdirect.go; ADR 0029 amended 2026-11-25): the player's Equip writes the item into its body slot and
 	// the displaced items come back as vault records. nil Direct or DirectOn false: the order flow stays.
@@ -144,6 +150,8 @@ type Keeper struct {
 	tripped    string // a read-back mismatch switches creating off for the process
 	info       Info
 	tripWant   bool
+	tidyVer    uint64 // the vault version the automatic tidy last planned or ran on (tidy.go)
+	tidyKnown  bool
 	noticed    map[string]bool
 	caps       d2dctl.VaultCaps // cached for capsTTL: the page polls, the socket is shared
 	capsAt     time.Time
@@ -352,6 +360,9 @@ func (k *Keeper) Pending() int {
 	if k.GoldPending() {
 		n++
 	}
+	if k.tidyDue() {
+		n++
+	}
 	for _, r := range st.RevealQueued() {
 		if r.State == vault.Recorded { // a keep-combined reveal is counted with its keep
 			n++
@@ -425,7 +436,8 @@ func (k *Keeper) Run(ctx context.Context) []string {
 		lines = append(lines, eq...)
 	}
 	lines = append(lines, k.runReveal(ctx)...)
-	return append(lines, k.runSell(ctx)...)
+	lines = append(lines, k.runSell(ctx)...)
+	return append(lines, k.runTidy(ctx)...)
 }
 
 // runGate is the shared start of every errand: enabled, hero ready, fork verbs present. It sets Waiting when it says no.

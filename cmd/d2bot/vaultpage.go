@@ -136,6 +136,7 @@ func vaultAPIWith(root string, on func() bool, hero func() string, eh *etherHome
 	if eh != nil {
 		desk.Owned = eh.owned
 	}
+	wireDeskTidy(&desk, db)
 	api.Bind(desk)
 	return api, nil
 }

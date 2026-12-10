@@ -44,4 +44,3 @@ func TestVaultTidyJS(t *testing.T) {
 		t.Fatalf("checks failed: %v", fails)
 	}
 }
-

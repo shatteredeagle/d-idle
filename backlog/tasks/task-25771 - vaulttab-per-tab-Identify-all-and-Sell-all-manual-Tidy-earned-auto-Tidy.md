@@ -21,6 +21,7 @@ verified: U
 owns:
   - "internal/vault/tabs.go"
   - "internal/vaulttabs"
+  - "internal/automation"
   - "internal/vaultkeep"
   - "internal/bulkid"
   - "internal/watch"

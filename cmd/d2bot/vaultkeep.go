@@ -159,6 +159,7 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	k.Direct = &d2dctl.DirectEquip{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:vault", Instance: os.Getenv("D2BOT_INSTANCE"),
 		Character: hero(), Measured: measuredRun}
 	k.DirectOn = func() bool { return e.Tune.Loot.VaultDirectEquip != 0 }
+	wireTidy(k, e)
 	k.Pinner = func(slot string, unit uint32, name string) {
 		if d := ref.inv; d != nil {
 			_ = d.PinSlot(slot, unit, name)
