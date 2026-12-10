@@ -308,7 +308,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c83ec72ec 12-10 17:54 `Merge agent/m4status: Merge branch 'main' into m4status` (m4status)
 - 829b1e300 12-10 17:54 `Merge agent/cutcmds: Merge branch 'main' into 44600` (cutcmds)
+- d078712f7 12-10 17:53 `Merge branch 'main' into m4status` (-)
 - af78a9721 12-10 17:53 `Merge branch 'main' into 44600` (-)
 - fda70dc9c 12-10 17:51 `Merge agent/saveedit: Merge branch 'main' into saveedit` (saveedit)
 - ff30f8ac4 12-10 17:50 `Merge branch 'main' into saveedit` (-)
@@ -316,6 +318,4 @@
 - d3bccfd4a 12-10 17:43 `Merge branch 'main' into baaldrill` (-)
 - a968b59ed 12-10 17:39 `Merge agent/macsoakfix: Merge branch 'main' into macsoakfix2` (macsoakfix)
 - 66f055adc 12-10 17:38 `Merge branch 'main' into macsoakfix2` (-)
-- 7de30e895 12-10 17:37 `Merge agent/g1status: Merge branch 'main' into g1status` (g1status)
-- d7dd427f9 12-10 17:36 `Merge branch 'main' into g1status` (-)
 <!-- statusgen:end -->
