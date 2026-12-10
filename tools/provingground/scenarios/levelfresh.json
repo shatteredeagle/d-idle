@@ -2671,6 +2671,140 @@
      "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
     }
    ]
+  },
+  {
+   "id": "level.fresh-andariel-b-recert",
+   "expect_label": "Earned",
+   "title": "Fresh Paladin on the SoloLeveling start table with gear score equip plays the campaign to Andariel, zero setup writes (G1 recertification on the shipped line, default config)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Paladin"
+    ],
+    "seeds": [
+     6100,
+     6101,
+     6102,
+     6103,
+     6104,
+     6105,
+     6106,
+     6107,
+     6108,
+     6109
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_paladin_start"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Paladin made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card andyrecert (weekly review 2026-12-09 actions A-2/A-4). CONTROL arm only: the same setup, build, taps and knobs as level.fresh-andariel-b (default shipping config, no treatment knob), 10 fresh seeds, to recertify the release gate G1 (Andariel kills, 8 of 10 per class) on the SHIPPING engine (release/fork-pins.json, line didle-line-20261209); the phase 2 evidence is all on engine d7e6d7769. Seeds registered in data/seeds/heldout.d/andyrecert.json before any run. Pass rule: 8 or more kills of 10 per class, each run Earned with writes after start 0; a run that hits the cap or is cut before its budget is VOID, not a miss, and is rerun on a spare seed (6120 to 6123 Paladin, 6130 to 6133 Sorceress, same register). Drain and judge: docs/probes/andyrecert-runbook.md, tools/provingground/andyrecert.py. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
+  },
+  {
+   "id": "level.fresh-andariel-sorc-b-recert",
+   "expect_label": "Earned",
+   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (G1 recertification on the shipped line, default config)",
+   "kind": "e2e",
+   "tier": "nightly",
+   "covers": [
+    "combat.fight"
+   ],
+   "touches": [
+    "internal/leveler/",
+    "internal/plandata/",
+    "internal/bot/plan_farmband.go",
+    "internal/env/tuning_leveler.go"
+   ],
+   "matrix": {
+    "classes": [
+     "Sorceress"
+    ],
+    "seeds": [
+     6110,
+     6111,
+     6112,
+     6113,
+     6114,
+     6115,
+     6116,
+     6117,
+     6118,
+     6119
+    ]
+   },
+   "pre": {
+    "hero_profile": "banked"
+   },
+   "trigger": {
+    "goals": "reach:30",
+    "knobs": {
+     "quests.board": 1,
+     "resource.pointsDecisions": 1,
+     "resource.gearDecisions": 1,
+     "boss.retreat": 1,
+     "leveler.gearScore": 1
+    },
+    "driver": "board-taps",
+    "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
+    "build": "sololeveling_sorceress_leveling"
+   },
+   "budget": {
+    "virtual_min": 4000,
+    "wall_min": 600,
+    "stop_on": "boss_killed",
+    "stop_grace_s": 90
+   },
+   "provenance": "No setup write: a fresh level 1 Sorceress made by the lab d2d, town start, kit earned by play. Not CHEATED if no_writes holds.",
+   "notes": "Card andyrecert (weekly review 2026-12-09 actions A-2/A-4). CONTROL arm only: the same setup, build, taps and knobs as level.fresh-andariel-sorc-b (default shipping config, no treatment knob), 10 fresh seeds, to recertify the release gate G1 (Andariel kills, 8 of 10 per class) on the SHIPPING engine (release/fork-pins.json, line didle-line-20261209); the phase 2 evidence is all on engine d7e6d7769. Seeds registered in data/seeds/heldout.d/andyrecert.json before any run. Pass rule: 8 or more kills of 10 per class, each run Earned with writes after start 0; a run that hits the cap or is cut before its budget is VOID, not a miss, and is rerun on a spare seed (6120 to 6123 Paladin, 6130 to 6133 Sorceress, same register). Drain and judge: docs/probes/andyrecert-runbook.md, tools/provingground/andyrecert.py. Not an official row.",
+   "assert": [
+    {
+     "kind": "no_writes"
+    },
+    {
+     "kind": "boss_killed",
+     "code": "Andariel",
+     "why": "the measured event: Andariel killed by a fresh earned hero (the run ends itself on this line); a run that hits the cap is RED and censored"
+    }
+   ]
   }
  ]
 }
