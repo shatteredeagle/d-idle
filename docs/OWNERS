@@ -437,6 +437,7 @@ docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  packbuffer
 docs/probes/palskills-2026-12.md  live-agent  palskills
+docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  pgnight
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
@@ -464,6 +465,7 @@ docs/process/effective-config.md  credit-runner  effcfg
 docs/process/lab-driver.md  credit-runner  labdriver
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
+docs/process/proving-ground-status.md  credit-runner  pgnight
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/run-labels.md  credit-runner  gateprof
 docs/process/run-labels.md  credit-runner  labelrows2
@@ -923,6 +925,7 @@ internal/scenario/labelrows_test.go  credit-runner  vfromgate
 internal/scenario/ledger.go  credit-runner  gateprof
 internal/scenario/ledger.go  credit-runner  vfromgate
 internal/scenario/official.go  credit-runner  levelfresh
+internal/scenario/pgpage.go  credit-runner  pgnight
 internal/scenario/predict.go  credit-runner  labelpredict
 internal/scenario/result.go  credit-runner  effcfg
 internal/scenario/result.go  credit-runner  levelfresh
@@ -1106,6 +1109,7 @@ tools/provingground/golden/setup-played.tsv  credit-runner  gateprof
 tools/provingground/golden/setup-played.tsv  live-agent  engagefix
 tools/provingground/levelfresh.sh  credit-runner  levelfresh
 tools/provingground/levelfresh.sh  live-agent  slgear
+tools/provingground/nightly.sh  credit-runner  pgnight
 tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios  credit-runner  decomparms
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
