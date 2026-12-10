@@ -154,6 +154,7 @@
 | nightplan | proposed | - | `docs/probes/night-plan-2026-12-10.md` | - |
 | soakh4 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh`<br>`docs/probes/standin-soak-tonight-2026-12-10.md` | - |
 | gatelaunch | in-progress | - | `release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`.github/workflows/didle-release.yml`<br>`backlog/tasks/task-27450 - gatelaunch-release-gates-in-the-launch-path.md` | - |
+| andyrecert | in-progress | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/scenarios/tiers.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert.py`<br>`tools/provingground/andyrecert_test.py`<br>`data/seeds/heldout.d/andyrecert.json`<br>`docs/probes/andyrecert-runbook.md` | - |
 | neocheck | in-progress | - | `docs/releases/0.1.6-neo-checklist.md` | - |
 | sandboxroll | in-progress | - | `docs/process/sandbox-roll-2026-12-10.md` | - |
 | hcscope | in-progress | - | `docs/research/hardcore-variables-scope-2026-12-10.md` | - |
@@ -246,6 +247,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3aa84dde4 12-10 10:28 `Merge agent/andyrecert: Merge branch 'main' into andyrecert` (andyrecert)
+- 48c2f65dc 12-10 10:22 `Merge branch 'main' into andyrecert` (-)
 - cec080391 12-10 10:22 `Merge agent/storagesurvey: Merge branch 'main' into storagesurvey` (storagesurvey)
 - 0af1d5e68 12-10 10:20 `Merge branch 'main' into storagesurvey` (-)
 - 44ba733b5 12-10 10:18 `Merge agent/reviewstatus: Merge branch 'main' into reviewstatus` (reviewstatus)
@@ -254,6 +257,4 @@
 - d816c302c 12-10 10:15 `Merge branch 'main' into gateplan` (-)
 - 9557fd59d 12-10 10:07 `Merge agent/notes017: Merge branch 'main' into notes017` (notes017)
 - 1df292798 12-10 10:07 `Merge agent/gatelines: Merge branch 'main' into gatelines` (gatelines)
-- 93c6f3c53 12-10 10:05 `Merge branch 'main' into notes017` (-)
-- 2258debaf 12-10 10:05 `Merge branch 'main' into gatelines` (-)
 <!-- statusgen:end -->
