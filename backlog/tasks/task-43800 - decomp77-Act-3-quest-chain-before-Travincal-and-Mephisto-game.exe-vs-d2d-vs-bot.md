@@ -20,6 +20,7 @@ verified: U
 owns:
   - "docs/research/decomp77-act3-chain-2026-12-10.md"
   - "tools/emu/d77_*"
+  - "docs/research/data/decomp77-*"
 exclusive: []
 contracts: []
 evidence: "tools/emu/d77_chest.py (the three relic chests from the real object dispatcher, 27 cases + a 40-seed gold sweep, 0 mismatches), d77_units.py and d77_reach.py (levels 76 78 85 88 89 91 92 93 94, 8 seeds), d77_diff.sh (d2d vs game.exe, 6 seeds)"
