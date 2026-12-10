@@ -88,11 +88,11 @@ No live numbers right now.
 - Making the bot easy to set up (working)
 - Goals, quests and levelling (working)
 - Building this public status page (working)
+- Town chores: shopping, stashing and loot (working)
 - Finding its way around the map (working)
 - Improving the dashboard (working)
 - Running the bot on the d2d engine (working)
 - Fighting and staying alive (working)
-- Town chores: shopping, stashing and loot (working)
 - Making the bot easy to set up (blocked)
 - Working on the bot (blocked)
 - Long unattended test runs (working)
@@ -104,7 +104,7 @@ Nothing merged in this window.
 
 [Chat and help: the d.idle Discord](https://discord.gg/U2v9q4h5UH)
 
-Last updated: 2026-12-10 15:25 UTC
+Last updated: 2026-12-10 16:25 UTC
 
 _Numbers are conservative._  
 _A check only counts as done once it has been verified for real: a live run in the game, or automated tests when that is what the check asks for._  
