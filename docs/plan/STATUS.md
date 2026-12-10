@@ -233,6 +233,7 @@
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
 | runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
+| macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -306,6 +307,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a968b59ed 12-10 17:39 `Merge agent/macsoakfix: Merge branch 'main' into macsoakfix2` (macsoakfix)
+- 66f055adc 12-10 17:38 `Merge branch 'main' into macsoakfix2` (-)
 - 7de30e895 12-10 17:37 `Merge agent/g1status: Merge branch 'main' into g1status` (g1status)
 - d7dd427f9 12-10 17:36 `Merge branch 'main' into g1status` (-)
 - 71eefa8d3 12-10 17:36 `Merge agent/runegap: Merge branch 'main' into runegap` (runegap)
@@ -314,6 +317,4 @@
 - 6ca210bc2 12-10 17:31 `Merge branch 'main' into g7faithful` (-)
 - c849a9d27 12-10 17:30 `Merge agent/decomp77: Merge branch 'main' into decomp77` (decomp77)
 - da0f1a265 12-10 17:29 `Merge branch 'main' into decomp77` (-)
-- d09173a57 12-10 17:25 `Merge agent/decomp76: Merge branch 'main' into decomp76` (decomp76)
-- 8645d824c 12-10 17:23 `Merge branch 'main' into decomp76` (-)
 <!-- statusgen:end -->

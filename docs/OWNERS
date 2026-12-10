@@ -866,9 +866,11 @@ tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  parkstuck
 tools/macsoak.sh  credit-runner  soakh4
 tools/macsoak.sh  credit-runner  strfloor
+tools/macsoak.sh  live-agent  macsoakfix2
 tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
+tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
