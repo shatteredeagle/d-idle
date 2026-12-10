@@ -15,7 +15,7 @@
 ## Findings
 
 1. No bug fixed; effective config unchanged (`go run ./cmd/effcfg --app --check`: bfaf8094fdc6).
-2. Act 3 hop gap (U, offline only): if Mephisto is dead (`Killed`) and the hero is in town (chores trip after the kill), the portal step is not ready and the kill step is done, so the group idles with no step (V `TestAct3HopKilledButInTown` pins today's behaviour). A new game respawns him (U), so it recovers by re-killing; whether it stalls live depends on the town-portal return, not tested here. Left unchanged: a fix needs a decision on walking back to Durance 3.
+2. Act 3 hop gap (U, offline only): if Mephisto is dead (`Killed`) and the hero is in town (chores trip after the kill), the portal step is not ready and the kill step is done, so the group idles with no step (fixed on agent/act3town, test `TestAct3HopKilledInTownReturnsToDurance3`). A new game respawns him (U), so it recovers by re-killing; whether it stalls live depends on the town-portal return, not tested here. Left unchanged: a fix needs a decision on walking back to Durance 3.
 3. The Warriv drill is GREEN for both classes (V `docs/probes/quest-drill-matrix-2026-11-23.md` row `drill.act1.sail`), but it starts from a written kill word, not a real kill.
 
 ## Night-window live checks
