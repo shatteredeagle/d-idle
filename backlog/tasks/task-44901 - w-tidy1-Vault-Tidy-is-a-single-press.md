@@ -22,6 +22,7 @@ owns:
   - "internal/watch/testdata/vault_tidy.mjs"
   - "internal/watch/vaultapi_tidy.go"
   - "docs/automation-unlocks.md"
+result: "Owner decision 2026-12-10 (single press). vault.js openTidy asks POST /api/vault/tidy {} only for the vault version, then confirms at once (server all-or-none batch, stale check, idempotence and never-sell rules unchanged; no server or contract change; no cancel, it is an instant batch). Empty plan toasts Everything is already in place with no confirm. Toast: Tidied N items. User note: Tidy now runs on one press, nothing to confirm; nothing is sold or discarded. Test TestVaultTidyJS (testdata/vault_tidy.mjs): red on old code with message one press: plan then confirm with its version: [[/api/vault/tidy,{}]] (also no preview sheet, result, partial, stale, empty plan); green now. Fakes only (stub DOM, class-agnostic UI). Not verified live."
 exclusive: []
 contracts: []
 ---
