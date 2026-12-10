@@ -196,6 +196,7 @@
 | trayfix | proposed | - | `cmd/didlebundle/main.go`<br>`docs/standalone-quickstart.md`<br>`docs/releases/0.1.7-draft.md` | - |
 | act3portal | in-progress | - | `internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/task/act3town_test.go`<br>`internal/quest/hops.go`<br>`internal/quest/act3.go`<br>`data/questboard/act3.json`<br>`docs/questboard.md`<br>`docs/act3.md` | - |
 | decomp64 | in-progress | - | `docs/research/decomp64-duriel-gate-2026-12-10.md`<br>`tools/emu/d64_*`<br>`docs/research/data/decomp64-*` | - |
+| decomp61c | in-progress | - | `docs/research/decomp61c-fire-hit-fix-2026-12-10.md`<br>`docs/upstream/drafts/sandraider-fire-hit.md`<br>`tools/emu/d61c_*`<br>`docs/research/data/decomp61c-*` | `fork-branch:didle/sandraider-firehit` |
 | decomp63 | in-progress | - | `docs/research/decomp63-radament-2026-12-10.md`<br>`docs/research/data/decomp63-search-run.txt`<br>`docs/research/data/decomp63-quest-hook-run.txt`<br>`docs/research/data/decomp63-death-run.txt`<br>`docs/research/data/decomp63-spawn-run.txt`<br>`tools/emu/d63_search.py`<br>`tools/emu/d63_quest_hook.py`<br>`tools/emu/d63_death.py`<br>`tools/emu/d63_spawn.py`<br>`tools/emu/d63_run.sh` | - |
 | cfgscope | in-progress | - | `docs/research/config-scope-2026-12-10.md`<br>`backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-hash-report-only-0.1.8.md`<br>`backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md` | - |
 | shipdigest | queued | - | `internal/effcfg/`<br>`cmd/effcfg/`<br>`release/gates.json`<br>`tools/didle-gate-check.sh`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/effective-config.md`<br>`docs/process/ship-digest.md` | - |
@@ -294,6 +295,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c35f8ec71 12-10 14:50 `Merge agent/decomp61c: Merge branch 'main' into decomp61c` (decomp61c)
+- b7d69c459 12-10 14:48 `Merge branch 'main' into decomp61c` (-)
 - 4248362c7 12-10 14:34 `Merge agent/hopwords: Merge branch 'main' into hopwords` (hopwords)
 - e8c5a0427 12-10 14:34 `Merge agent/decomp67: Merge branch 'main' into decomp67` (decomp67)
 - edb42e897 12-10 14:34 `Merge agent/buildlint: Merge branch 'main' into buildlint` (buildlint)
@@ -302,6 +305,4 @@
 - f8fc371a2 12-10 14:32 `Merge branch 'main' into decomp67` (-)
 - d1fe0b8bb 12-10 14:32 `Merge branch 'main' into buildlint` (-)
 - b19709c42 12-10 14:32 `Merge branch 'main' into padfix` (-)
-- ce1e37b25 12-10 14:31 `Merge agent/audit-druid: Merge branch 'main' into druidaudit` (audit-druid)
-- 7d7f32a90 12-10 14:30 `Merge branch 'main' into druidaudit` (-)
 <!-- statusgen:end -->
