@@ -44,7 +44,10 @@ def runs(outs):
                 r = load(p)
             except ValueError:
                 continue
-            if not isinstance(r, dict) or "id" not in r:
+            # the runner's results.json wraps the row in {"results": [row]}; the synthetic test files are flat
+            rows = r.get("results") if isinstance(r, dict) and "id" not in r else [r]
+            rows = [x for x in rows or [] if isinstance(x, dict) and "id" in x]
+            if not rows:
                 continue
             eng = ""
             runtxt = os.path.join(os.path.dirname(p), "RUN.txt")
@@ -55,7 +58,8 @@ def runs(outs):
                         if line.startswith("engine "):
                             eng = line.split()[1]
                     break
-            yield r, eng
+            for x in rows:
+                yield x, eng
 
 
 def judge_run(r, eng, pin, labels):
@@ -99,11 +103,11 @@ def main():
         seeds = reg["seeds"][key] + reg["spare_seeds"][key]
         valid = kills = pending = void = 0
         detail = []
-        for s in seeds:
+        for n, s in enumerate(seeds):
             if valid >= NEED:
                 break
             if (row, cls, s) not in found:
-                pending += 1
+                pending += n < NEED
                 continue
             r, eng = found[(row, cls, s)]
             st, note = judge_run(r, eng, pin, labels)
