@@ -1131,6 +1131,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [coordinator-efficiency.md](process/coordinator-efficiency.md): Coordinator efficiency checklist (status: current (TASK-310; source: docs/research/project-review-2026-11-10.md section 6 and...)
 - [credit.md](process/credit.md): Credit for work carried upstream (status: current (card creditkit, approved by the maintainer 2026-11-02).)
 - [cut-0.1.7-commands-2026-12-10.md](process/cut-0.1.7-commands-2026-12-10.md): 0.1.7 stable cut: owner command list (2026-12-10) (status: command list, nothing in it was run by the agent beyond the checks marked V. Plan:...)
+- [cut-0.1.7-evidence-collection-2026-12-10.md](process/cut-0.1.7-evidence-collection-2026-12-10.md): 0.1.7 cut: evidence collection checklist (2026-12-10) (status: checklist for the coordinator, 2026-12-11 morning; nothing in it was run by the author. Tags: V = read in...)
 - [cut-0.1.7-rehearsal-2026-12-10.md](process/cut-0.1.7-rehearsal-2026-12-10.md): 0.1.7 stable cut: rehearsal (2026-12-10) (status: record of a dry run; nothing was tagged, pushed or dispatched. Plan: didle-cut-0.1.7-from-rc.md. Tags: V =...)
 - [d2d-worker-host.md](process/d2d-worker-host.md): d2d worker host (status: moved to the private ops repo (d2lod-ops, `docs/process/d2d-worker-host.md`). Not part of the public tree.)
 - [d2dfarm.md](process/d2dfarm.md): d2dfarm: distributed d2d test nodes (status: v1 (ssh push). Spec: `openspec/changes/d2dfarm/specs/d2d-farm/spec.md`. Tags: V = run, U = not run. Hidden...)
@@ -1219,6 +1220,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [threshold-governance.md](process/threshold-governance.md): Threshold governance: a floor moves on a number, never on one death (status: current (card thrgov, TASK-977, 2026-11-26). Why: on 2026-11-25 the road to the Dark Wood got six rules in...)
 - [timing-tests.md](process/timing-tests.md): Timing tests: no wall-clock assertions in unit tests under `-race` (status: current (card pipefix2, 2026-11-24, user-approved audit fix 3). Source: pipeline audit row 3...)
 - [trial-notes.md](process/trial-notes.md): Trial notes: change cards, specs and the checker (SPECBUILD, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
+- [update-drill-neo.md](process/update-drill-neo.md): Update drill on the Neo: paste block and evidence tool (status: PROCESS. Gate G5 (`release/gates.json`) needs `docs/probes/update-drill-real-*.md` with a line `GATE G5:...)
 - [upstream-pr-standard.md](process/upstream-pr-standard.md): Upstream PR standard: what a d2decomped PR of ours must prove first (status: current (agent PRPROOF, 2026-10-30; bundling allowed 2026-10-31, card upstream-bundle). User rule...)
 - [variable-control.md](process/variable-control.md): Variable control: the checklist for tests, probes and gates (status: current (card testrules, owner decisions 2026-12-04 on the testing methodology review, sections C, E and...)
 - [windows-soak.md](process/windows-soak.md): Windows bundle smoke and soak (card winsmoke) (status: current. One command from the head box runs a release's Windows zip on the owner's Windows PC. Tags: V =...)
@@ -1479,6 +1481,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [live-feed-resume-2-2026-12-05.md](probes/live-feed-resume-2-2026-12-05.md): Live video resume, second look (2026-12-05)
 - [live-feed-resume-2026-12-05.md](probes/live-feed-resume-2026-12-05.md): Live video resume after a page switch (2026-12-05)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
+- [m4-act2-arming-fix.md](probes/m4-act2-arming-fix.md): M4 earned Act 2 runs: the play-time cap park and its fix (2026-12-10)
 - [m4-act2-status-2026-12-10.md](probes/m4-act2-status-2026-12-10.md): M4 Act 2 earned runs: status at 17:41 EST, 2026-12-10
 - [mac-app-2026-12-04.md](probes/mac-app-2026-12-04.md): Probe: d.idle.app and the dmg on the Mac (2026-12-04) (status: current. Card `macapp`; design ../research/mac-installer-2026-12-04.md. Everything below ran on the Mac...)
 - [mac-app-build3-2026-12-05.md](probes/mac-app-build3-2026-12-05.md): Probe: kit3 for the next notarized d.idle.app (2026-12-05) (status: current. Card `macbuild3`. Follows mac-menubar-2026-12-05.md. The Mac is the M4 mini (macOS 27). Tags V...)

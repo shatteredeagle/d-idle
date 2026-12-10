@@ -237,6 +237,9 @@
 | parksynth | in-progress | - | `docs/probes/park-synthetic-2026-12-10.md`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`cmd/d2bot/playcapsynth_test.go` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | saveedit | in-progress | - | `internal/scenario/saveedit.go`<br>`internal/scenario/saveedit_test.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/earned.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/saveedit_test.go`<br>`docs/process/proving-ground.md` | - |
+| parkfind | in-progress | - | `docs/research/park-findings-2026-12-10.md` | - |
+| m4relaunch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`docs/probes/m4-act2-arming-fix.md` | - |
+| g5tool | in-progress | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md`<br>`backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
@@ -309,14 +312,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4a22bc60d 12-10 17:56 `Merge agent/parksynth: Merge branch 'main' into parksynth` (parksynth)
-- cff1ee332 12-10 17:55 `Merge branch 'main' into parksynth` (-)
-- c83ec72ec 12-10 17:54 `Merge agent/m4status: Merge branch 'main' into m4status` (m4status)
-- 829b1e300 12-10 17:54 `Merge agent/cutcmds: Merge branch 'main' into 44600` (cutcmds)
-- d078712f7 12-10 17:53 `Merge branch 'main' into m4status` (-)
-- af78a9721 12-10 17:53 `Merge branch 'main' into 44600` (-)
-- fda70dc9c 12-10 17:51 `Merge agent/saveedit: Merge branch 'main' into saveedit` (saveedit)
-- ff30f8ac4 12-10 17:50 `Merge branch 'main' into saveedit` (-)
-- d88221f27 12-10 17:44 `Merge agent/baaldrill: Merge branch 'main' into baaldrill` (baaldrill)
-- d3bccfd4a 12-10 17:43 `Merge branch 'main' into baaldrill` (-)
+- 6571b63e9 12-10 18:14 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
+- 53f1d1f36 12-10 18:14 `Merge agent/decomp78: Merge branch 'main' into decomp78` (decomp78)
+- 2faef301e 12-10 18:14 `Merge agent/m4relaunch: Merge branch 'main' into m4relaunch` (m4relaunch)
+- 242c5eace 12-10 18:12 `Merge branch 'main' into g5tool` (-)
+- dc830f6ec 12-10 18:12 `Merge branch 'main' into decomp78` (-)
+- 581586ae5 12-10 18:12 `Merge branch 'main' into m4relaunch` (-)
+- 7d8cf1a1d 12-10 18:09 `Merge agent/evidencecol: Merge branch 'main' into evidencecol` (evidencecol)
+- d55029f6d 12-10 18:09 `Merge agent/parkfind: Merge branch 'main' into parkfind` (parkfind)
+- 426bda281 12-10 18:07 `Merge branch 'main' into evidencecol` (-)
+- 49d775d2f 12-10 18:07 `Merge branch 'main' into parkfind` (-)
 <!-- statusgen:end -->

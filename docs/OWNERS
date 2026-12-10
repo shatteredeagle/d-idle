@@ -148,6 +148,7 @@ backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-h
 backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md  credit-runner  cfgscope
 backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md  credit-runner  buildlint
+backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/adapters.go  credit-runner  beltrefill
@@ -189,12 +190,15 @@ cmd/d2scenario/herostage_test.go  credit-runner  dangerscore
 cmd/d2scenario/main.go  credit-runner  sweepnight
 cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  dangerscore
+cmd/d2scenario/run.go  credit-runner  m4relaunch
 cmd/d2scenario/run.go  credit-runner  saveedit
 cmd/d2scenario/saveedit_test.go  credit-runner  saveedit
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/smokegame.go  credit-runner  dangerscore
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
+cmd/d2scenario/tap.go  credit-runner  m4relaunch
+cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
@@ -352,6 +356,7 @@ docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
+docs/probes/m4-act2-arming-fix.md  credit-runner  m4relaunch
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
@@ -408,6 +413,7 @@ docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
+docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  act34auto
 docs/questboard.md  credit-runner  act3portal
@@ -478,6 +484,7 @@ docs/research/lab-storage-cleanup-pass2-2026-12-10.md  credit-runner  storagesur
 docs/research/lab-storage-survey-2026-12-10.md  credit-runner  storagesurvey
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
+docs/research/park-findings-2026-12-10.md  live-agent  parkfind
 docs/research/past-clvl30-continuation-2026-12-10.md  credit-runner  clvl30
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
@@ -941,6 +948,8 @@ tools/uishots/fixtures_update.go  live-agent  setupupd
 tools/uishots/plancheck.py  credit-runner  planrespecgold
 tools/uishots/serve.go  live-agent  setupupd
 tools/uishots/setupcheck.py  live-agent  setupupd
+tools/updatedrill-evidence.sh  live-agent  g5tool
+tools/updatedrill-evidence_test.sh  live-agent  g5tool
 tools/winsoak-win.ps1  credit-runner  winpsfix
 tools/winsoak-win.ps1  credit-runner  winsmoke
 tools/winsoak.sh  credit-runner  winpsfix
