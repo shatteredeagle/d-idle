@@ -1,10 +1,11 @@
 ---
 id: TASK-25703
 title: 'soakplan: macsoak plan line, points-spent verdict, --plan'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T23:10:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - ops
   - feature
@@ -17,6 +18,7 @@ branch: agent/soakplan
 lane: next
 verified: U
 result: "plan line, verdict 7-points-spent and --plan added; V tools/macdeploy_test.sh (verdict fixtures). U: the API paths (watch port GET, answer port POST, Origin header, Bearer) are not run live, no soak started."
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "tools/macsoak.sh"
   - "tools/macdeploy_test.sh"

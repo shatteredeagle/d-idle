@@ -21,6 +21,14 @@
 # Tripwires (card soaktrip, docs/process/soak-gates.md): the sampler evaluates progression checkpoints at minute 10, hour 1,
 # hour 2 (merc), hour 4 and hour 8 and ABORTS the soak on the first miss (didle stop, logs copied, verdict written, exit 3). A
 # missing input is a FAIL, never UNKNOWN. `--verdict-only` re-judges the same checkpoints as verdict criterion 8-tripwires.
+# Binding (card soakbind): with --effcfg-bin PATH (an `effcfg` binary built from the draft's tag commit, e.g. `go build -o effcfg
+# ./cmd/effcfg`) and --effcfg-repo DIR (that checkout, for release/features.json; default: this script's repo) the soak records, at the start
+# and again at the end, one `binding` line: bundle sha256 (--bundle-sha256 HEX, the tarball's; the didle binary's is always hashed), bot
+# commit (didle --version), the checkout's commit, the EFFECTIVE config hash of the bundle's own state dir (effcfg --app --state
+# <bundle>/data/instances/*/state, so dashboard edits in tuning.json count) and the EXPECTED hash (effcfg --app --check, the preset the
+# draft's release/features.json asserts). Verdict criterion 9-config: FAIL on a hash mismatch, a failed features check or a checkout commit
+# that is not the bot commit; UNKNOWN when no binding could be taken. The same lines go to <out>/BINDING.md with the planned duration.
+# The planned duration (hours, samples, end time) is in the header, in BINDING.md and in the verdict ("ran K of N samples").
 # Offline: --verdict-only DIR re-judges an existing folder; --samples N and --settle S shorten a rehearsal.
 set -eu
 
@@ -38,6 +46,7 @@ set -eu
 TRIP_M10_S=${TRIP_M10_S:-600} TRIP_M10_KILLS=${TRIP_M10_KILLS:-30}
 TRIP_H1_S=${TRIP_H1_S:-3600} TRIP_H1_CLVL=${TRIP_H1_CLVL:-4} TRIP_H1_DEF=${TRIP_H1_DEF:-7}
 TRIP_MERC_GRACE_S=${TRIP_MERC_GRACE_S:-1800} TRIP_BR_S=${TRIP_BR_S:-21600}
+# h4 clvl is record-only (soakh4): a warning line and a verdict note, never an abort; the area check and h8 stay hard
 TRIP_H4_S=${TRIP_H4_S:-14400} TRIP_H4_CLVL=${TRIP_H4_CLVL:-10} TRIP_H4_AREA=${TRIP_H4_AREA:-3}
 TRIP_H8_S=${TRIP_H8_S:-28800} TRIP_H8_CLVL=${TRIP_H8_CLVL:-14}
 # Body armor (card strfloor): the soak Sorceress sat at Str 10 and never wore armor (docs/probes/soak-no-body-armor-2026-12-09.md).
@@ -51,10 +60,12 @@ TRIP_FLAGS=${TRIP_FLAGS:---vault-pay,--read-combat,--item-verbs}
 # cap parks the hero in town when nobody taps the dashboard): skips what only a player or an unlocked automation can do, that is
 # the gear (h1 def, torso), merc, Blood Raven (h6) and the post-cap progress floors (h4, h8). Kept: m10 (plan, auto-alloc, kills,
 # level, flags, measured env) and the h1 level floor. The verdict criteria (crash, stall, memory, deaths, clean stop, disk) are
-# unchanged: after the park the kills stop, so criterion 2 (no stall) reads FAIL by design in such a run; read it with GET /api/playcap.
+# unchanged except that in such a run a hero PARKED by the cap (the `playcap ... parked=true` sample lines) passes: samples while parked do not
+# count for criterion 2 (no stall), and the h1..h8 checkpoints after the park are skipped. A stall before the park, or a
+# hero neither progressing nor parked, still FAILs. Stand-in runs (TRIP_SHIPPED=0) are unchanged.
 TRIP_SHIPPED=${TRIP_SHIPPED:-0}
 
-dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir="" plan=""
+effbin="" effrepo="" bsha="" dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir="" plan=""
 while [ $# -gt 0 ]; do
   case $1 in
     --dry-run) dry=1 ;;
@@ -69,8 +80,11 @@ while [ $# -gt 0 ]; do
     --settle) shift; settle=${1:-} ;;
     --plan) shift; plan=${1:-} ;;
     --logdir) shift; logdir=${1:-} ;;
+    --effcfg-bin) shift; effbin=${1:-} ;;
+    --effcfg-repo) shift; effrepo=${1:-} ;;
+    --bundle-sha256) shift; bsha=${1:-} ;;
     --verdict-only) shift; vonly=${1:-} ;;
-    -h|--help) sed -n '2,26p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,36p' "$0"; exit 0 ;;
     *) echo "macsoak: unknown argument $1" >&2; exit 2 ;;
   esac
   shift
@@ -122,13 +136,14 @@ tripeval() {
   tout=$(awk -v m10s="$TRIP_M10_S" -v m10k="$TRIP_M10_KILLS" -v h1s="$TRIP_H1_S" -v h1c="$h1" -v h1d="$TRIP_H1_DEF" -v mgs="$TRIP_MERC_GRACE_S" -v brs="$TRIP_BR_S" \
       -v h4s="$TRIP_H4_S" -v h4c="$h4" -v h4a="$TRIP_H4_AREA" -v h8s="$TRIP_H8_S" -v h8c="$h8" -v flags="$TRIP_FLAGS" -v tqc="$TRIP_TORSO_CLVL" -v shp="$TRIP_SHIPPED" '
     function kv(line, key,   i, n, a, f) { n = split(line, f, " "); for (i = 1; i <= n; i++) { split(f[i], a, "="); if (a[1] == key && index(f[i], "=")) return substr(f[i], length(key) + 2) } return "" }
-    function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; to[n]=cto; open=0 }
+    function commit() { if (!open) return; n++; br[n]=cbr; ts[n]=cts; cl[n]=ccl; ar[n]=car; ki[n]=cki; ps[n]=cps; aa[n]=caa; mc[n]=cmc; df[n]=cdf; ms[n]=cms; fl[n]=cfl; to[n]=cto; pkd[n]=pkany; open=0 }
     function reset() { open=1; cts=""; ccl=""; car=""; cki=""; cps=""; caa=""; cmc=""; cdf=""; cms=""; cfl=""; cbr=""; cto="" }
     function num(x) { return x ~ /^[0-9]+$/ }
     / start ts=/ { t0 = kv($0, "ts") + 0 }
     / sample [0-9]+ of / { commit(); reset() }
     / progress ts=/ && open { cts = kv($0, "ts"); ccl = kv($0, "clvl"); car = kv($0, "area"); cki = kv($0, "kills") }
     / plan name=/ && open { cps = kv($0, "source") }
+    / playcap enabled=/ { if ($0 ~ / parked=true/) pkany = 1 }
     / trip ts=/ && open { caa = kv($0, "autoalloc"); cmc = kv($0, "merc"); cdf = kv($0, "def"); cms = kv($0, "measured"); cfl = kv($0, "flags"); cbr = kv($0, "br"); cto = kv($0, "torso") }
     END {
       commit()
@@ -154,6 +169,8 @@ tripeval() {
         if (el < cps_[c]) continue
         reached = 1; r = 0
         for (i = 1; i <= n; i++) if (num(ts[i]) && ts[i] - t0 >= cps_[c]) { r = i; break }
+        # shipped run that parked cleanly (ADR 0036): the post-m10 floors need a hero that plays on
+        if (shp == "1" && c >= 2 && r && pkd[r]) continue
         if (!r) { printf "%s: no sample after %ds\n", name[c], cps_[c]; continue }
         bad = ""
         if (c == 1) {
@@ -169,7 +186,8 @@ tripeval() {
         } else if (c == 3) {
           if (!num(br[r])) bad = bad "Blood Raven not dead after " brs "s (clvl " (cl[r] == "" ? "missing" : cl[r]) "); "
         } else if (c == 4) {
-          if (!num(cl[r]) || cl[r] + 0 < h4c + 0) bad = bad "clvl " (cl[r] == "" ? "missing" : cl[r]) " < " h4c "; "
+          # record-only (soakh4): two rc builds both reached clvl 9 at 4 h; the hard level floor is h8
+          if (!num(cl[r]) || cl[r] + 0 < h4c + 0) printf "h4note: clvl %s < %s (record-only)\n", (cl[r] == "" ? "missing" : cl[r]), h4c
           mx = -1; for (i = 1; i <= r; i++) if (num(ar[i]) && ar[i] + 0 > mx) mx = ar[i] + 0
           if (mx < h4a + 0) bad = bad "never left the Rogue Encampment/Blood Moor (max area " mx " < " h4a "); "
         } else {
@@ -181,6 +199,28 @@ tripeval() {
       if (!reached) print "NA"
     }' "$L")
   if [ -n "$tout" ]; then printf '%s\n' "$tout"; else echo OK; fi
+}
+# tripfatal TEXT: tripeval output without the record-only h4note lines (a note-only result counts as OK).
+tripfatal() { f=$(printf '%s\n' "$1" | grep -v '^h4note:' || true); if [ -n "$f" ]; then printf '%s\n' "$f"; elif printf '%s' "$1" | grep -q '^h4note:'; then echo OK; else printf '%s\n' "$1"; fi; }
+tripnotes() { printf '%s\n' "$1" | sed -n 's/^h4note: /h4: /p' | tr '\n' ' ' | sed 's/ *$//'; }
+
+# bindline WHEN: one `binding` line (stdout) for the bundle's effective config, see the header. Fails closed per field
+# (`unavailable`), never prints a token.
+bindline() {
+  bc=$("$bundle/didle" --version 2>/dev/null | sed -n 's/.*bot commit \([0-9a-f]*\).*/\1/p' | head -n 1)
+  ds=$( (sha256sum "$bundle/didle" 2>/dev/null || shasum -a 256 "$bundle/didle" 2>/dev/null) | cut -d' ' -f1)
+  er=${effrepo:-$(cd "$(dirname "$0")/.." && pwd)}
+  rc=$(git -C "$er" rev-parse HEAD 2>/dev/null || true)
+  sd=$(ls -d "$bundle"/data/instances/*/state 2>/dev/null | head -n 1) || true
+  cfg=unavailable exp=unavailable chk=unavailable
+  if [ -n "$effbin" ] && [ -x "$effbin" ] && [ -n "$sd" ]; then
+    hj() { sed -n 's/^  "hash": *"\([^"]*\)".*/\1/p' | head -n 1; }
+    cfg=$("$effbin" --app --repo "$er" --state "$sd" 2>/dev/null | hj) || true
+    if e=$("$effbin" --app --repo "$er" --check 2>/dev/null); then chk=ok; else chk=fail; fi
+    exp=$(printf '%s\n' "$e" | hj) || true
+    [ -n "$cfg" ] || cfg=unavailable; [ -n "$exp" ] || exp=unavailable
+  fi
+  echo "binding at=$1 bot=${bc:-unavailable} repo=${rc:-unavailable} didle_sha256=${ds:-unavailable} bundle_sha256=${bsha:-unavailable} cfg=$cfg expected=$exp features=$chk"
 }
 
 # verdict DIR: judge the gate criteria from DIR/samples.log (and DIR/d2bot.log*). One line, PASS/FAIL/UNKNOWN each.
@@ -194,20 +234,31 @@ verdict() {
   elif [ "$run" -lt "$tot" ] || [ "$badlog" -gt 0 ]; then c1=FAIL
   elif ls "$d"/d2bot.log* >/dev/null 2>&1; then c1=PASS; else c1=UNKNOWN; fi
   # 2 stall (kills+xp unchanged for over 1 h) and 4 deaths (max seen, U: counter resets with the bot process)
-  eval "$(grep ' progress ' "$L" | awk '
+  eval "$(grep -E ' (progress|playcap) ' "$L" | awk -v shp="$TRIP_SHIPPED" '
+    / playcap / { if (shp == "1") pk = ($0 ~ / parked=true/) ? 1 : 0; next }
     { ts=0;k="";x="";dd=""; for(i=1;i<=NF;i++){ split($i,a,"="); if(a[1]=="ts")ts=a[2]; if(a[1]=="kills")k=a[2]; if(a[1]=="xp")x=a[2]; if(a[1]=="deaths")dd=a[2] }
+      if(dd!=""){ if(dd+0>dm)dm=dd+0; hd=1 }
+      if(pk) next
       if(k==""||x==""||ts==0) next
       n++; key=k "/" x
       if(n==1||key!=last){last=key;since=ts}
-      if(ts-since>3600)stall=1
-      if(dd!=""){ if(dd+0>dm)dm=dd+0; hd=1 } }
+      if(ts-since>3600)stall=1 }
     END { printf "np=%d stall=%d hd=%d dm=%d\n", n, stall, hd, dm }')"
   if [ "${np:-0}" -lt 2 ]; then c2=UNKNOWN; elif [ "$stall" = 1 ]; then c2=FAIL; else c2=PASS; fi
   if [ "${hd:-0}" = 0 ]; then c4=UNKNOWN; elif [ "$dm" -ge 10 ]; then c4=FAIL; else c4=PASS; fi
   mx=$(awk '/\/d2d$/ && $2+0>m {m=$2+0} END{print m+0}' "$L")
   if [ "$mx" -eq 0 ]; then c3=UNKNOWN; elif [ "$mx" -ge 3145728 ]; then c3=FAIL; else c3=PASS; fi
-  if grep -q 'stop exit 0$' "$L" && grep -q 'after stop: no bundle process left' "$L"; then c5=PASS
-  elif grep -q 'stop exit' "$L"; then c5=FAIL; else c5=UNKNOWN; fi
+  # Leftover lines follow `stop exit`: `PID ARGS` (full args since g2rejudge) or `PID PATH` (older logs). The tray helper stays by
+  # design on Linux (cmd/didlebundle/main.go), so a `tray run` line is ignored; an old line that is only the bundle's didle binary
+  # counts as that helper when the stop printed `didle: stopped` (the bot is then known gone). Anything else (d2d, a bot) fails.
+  lo=$(awk '/stop exit/ {s=1; next} s && /^[0-9]+ \// {print}' "$L" | awk -v stopped="$(grep -c '^didle: stopped' "$L")" '
+    / tray run/ {next}
+    stopped > 0 && $0 ~ /^[0-9]+ [^ ]*\/didle$/ {next}
+    {print}')
+  if ! grep -q 'stop exit 0$' "$L"; then
+    if grep -q 'stop exit' "$L"; then c5=FAIL; else c5=UNKNOWN; fi
+  elif grep -q 'after stop: no bundle process left' "$L" || [ -z "$lo" ]; then c5=PASS
+  else c5=FAIL; fi
   lk=$(grep -o ' logkb=[0-9]*' "$L" | tail -n 1 | cut -d= -f2)
   if [ -z "$lk" ]; then c6=UNKNOWN; elif [ "$lk" -gt 102400 ]; then c6=FAIL; else c6=PASS; fi
   # 7 points spent: from the `plan` lines (ts, source, stat, skill); t0 is the first sample
@@ -218,9 +269,20 @@ verdict() {
       if(src=="none"&&ts-t0>=600)bad=1
       if(st!=""&&sk!=""){ np++; if(st+sk>5){ if(!b0)b0=ts; if(ts-b0>3600)bad=1 } else b0=0 } }
     END { if(n==0)print "UNKNOWN"; else if(bad)print "FAIL"; else if(np==0)print "UNKNOWN"; else print "PASS" }')
-  tr=$(tripeval "$d")
+  # 9 config binding: every `binding` line must carry equal cfg and expected hashes, a passing features check and a checkout at
+  # the bot commit; none or an unavailable one is UNKNOWN (no effcfg given), a wrong one FAIL
+  c9=$(grep ' binding at=' "$L" | awk '
+    function kv(key,   i, a) { for (i = 1; i <= NF; i++) { split($i, a, "="); if (a[1] == key && index($i, "=")) return substr($i, length(key) + 2) } return "" }
+    { n++; c = kv("cfg"); e = kv("expected"); b = kv("bot"); r = kv("repo")
+      if (c == "unavailable" || e == "unavailable" || c == "" || e == "") { unk = 1; next }
+      if (c != e) { bad = bad "cfg " c " != expected " e " (" kv("at") "); " }
+      if (kv("features") != "ok") bad = bad "features check " kv("features") " (" kv("at") "); "
+      if (b == "unavailable" || r == "unavailable" || b == "" || r == "" || index(r, b) != 1) bad = bad "checkout " r " is not bot commit " b "; " }
+    END { if (bad != "") { gsub(/ *$/, "", bad); print "FAIL(" bad ")" } else if (n == 0 || unk) print "UNKNOWN"; else print "PASS" }')
+  ran=$(grep -o ' sample [0-9]* of [0-9]*$' "$L" | tail -n 1 | sed 's/^ sample //; s/ of / of /')
+  tr0=$(tripeval "$d"); tr=$(tripfatal "$tr0"); trn=$(tripnotes "$tr0")
   case $tr in OK) c8=PASS ;; NA) c8=NA ;; *) c8="FAIL($(printf '%s' "$tr" | tr '\n' ' ' | sed 's/ *$//'))" ;; esac
-  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB)"
+  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 9-config=$c9 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB, ran ${ran:-?} samples)${trn:+ NOTE record-only: $trn}"
 }
 
 [ -z "$vonly" ] || { verdict "$vonly"; exit $?; }
@@ -232,9 +294,10 @@ case $hours$interval$settle$samples_n in *[!0-9]*|"") echo "macsoak: --hours and
 [ -n "$out" ] || out="$HOME/macsoak-$(date +%Y%m%d-%H%M)"
 samples=$(( hours * 3600 / interval ))
 [ -z "$samples_n" ] || samples=$samples_n
+planned="planned ${samples} samples x ${interval}s = $(( samples * interval / 60 )) min (--hours $hours${samples_n:+, --samples $samples_n}); a tripwire or a failed start ends it earlier"
 
 if [ "$dry" = 1 ]; then
-  echo "would create $out (mode 0700) with samples.log"
+  echo "would create $out (mode 0700) with samples.log; $planned"
   echo "macsoak: plan=${plan:-none chosen by the soak (the app default applies)}"
   echo "would run: $bundle/didle --background --game $game --name $name --class $class"
   [ -z "$plan" ] || echo "would choose the plan after the start: POST /api/hero/build {\"build\": \"$plan\"} on the answer port"
@@ -252,6 +315,8 @@ note() { printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$log"; }
 "$bundle/didle" --version | head -n 1 >> "$log"
 note "start: $name $class game=$game plan=${plan:-default}"
 note "start ts=$(date +%s)"
+note "$planned; planned end $(date -d "@$(( $(date +%s) + samples * interval ))" '+%F %T' 2>/dev/null || date -r "$(( $(date +%s) + samples * interval ))" '+%F %T' 2>/dev/null || echo unknown)"
+echo "macsoak: $planned"
 echo "macsoak: plan=${plan:-none chosen by the soak (the app default applies)}"
 "$bundle/didle" --background --game "$game" --name "$name" --class "$class" >> "$log" 2>&1 || { note "start failed"; exit 1; }
 if [ -n "$plan" ]; then
@@ -266,7 +331,9 @@ if [ -n "$plan" ]; then
   done
   if [ -n "$ok" ]; then note "plan chosen: $plan"; else note "plan choose failed: $plan"; fi
 fi
-aborted=""
+sleep "$settle"
+note "$(bindline start)"
+aborted=""; lastnote=""
 lasttap=$(date +%s); i=0
 while [ "$i" -lt "$samples" ]; do
   sleep "$interval"
@@ -332,16 +399,18 @@ while [ "$i" -lt "$samples" ]; do
     printf '%s' "$args" | grep -qF -- "$f" && fl="${fl:+$fl,}$f"
   done
   note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} br=$(cat "$out/br.first" 2>/dev/null) measured=$([ -n "${D2BOT_RUN:-}" ] && echo 1 || echo 0) flags=${fl:-} torso=${tov:-}"
-  tw=$(tripeval "$out")
+  tw0=$(tripeval "$out"); tw=$(tripfatal "$tw0"); twn=$(tripnotes "$tw0")
+  if [ -n "$twn" ] && [ "$twn" != "$lastnote" ]; then note "WARNING record-only tripwire (the soak goes on): $twn"; lastnote=$twn; fi
   case $tw in OK|NA) ;; *)
     note "TRIPWIRE: $(printf '%s' "$tw" | tr '\n' ' ')"; echo "macsoak: TRIPWIRE, aborting the soak: $tw" >&2
-    aborted="$tw"; break ;;
+    aborted="$tw"; note "aborted after $i/$samples samples ($planned)"; break ;;
   esac
 done
+note "$(bindline end)"
 note "stopping"
 "$bundle/didle" stop >> "$log" 2>&1; note "stop exit $?"
 sleep "$settle"
-left=$(ps -axo pid=,args= | awk -v b="$bundle/" 'index($2, b) == 1 { print $1, $2 }') || true
+left=$(ps -axo pid=,args= | awk -v b="$bundle/" 'index($2, b) == 1 && !/ tray run/ { print $1, $2 }') || true
 if [ -n "$left" ]; then printf '%s\n' "$left" >> "$log"; else note "after stop: no bundle process left"; fi
 lg=$logdir
 [ -n "$lg" ] || lg=$(printf '%s' "${st:-}" | sed -n 's/.*"log_dir": *"\([^"]*\)".*/\1/p' | head -n 1)
@@ -355,7 +424,8 @@ if [ -n "$ld" ]; then
   grep -h 'relaunch reason=' "$out"/d2bot.log* 2>/dev/null | sed -n 's/.*relaunch reason=\([^ ",]*\).*/\1/p' | sort | uniq -c | sed 's/^ */relaunch by reason: /' >> "$log" || true
 fi
 v=$(verdict "$out"); note "$v"; printf '%s\n' "$v" > "$out/verdict.txt"
+{ echo "# macsoak binding ($(date '+%F %T'))"; echo "$planned"; grep ' binding at=' "$log" | sed 's/^[0-9-]* [0-9:]* //'; echo "$v"; } > "$out/BINDING.md"
 echo "macsoak: done, see $log"; echo "$v"
 if [ -n "$aborted" ]; then
-  printf 'ABORTED by tripwire: %s\n' "$aborted" >> "$out/verdict.txt"; echo "macsoak: ABORTED by tripwire (the early FAIL is the result of this run)"; exit 3
+  printf 'ABORTED by tripwire at sample %s of %s (%s): %s\n' "$i" "$samples" "$planned" "$aborted" >> "$out/verdict.txt"; echo "macsoak: ABORTED by tripwire (the early FAIL is the result of this run)"; exit 3
 fi

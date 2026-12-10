@@ -459,6 +459,9 @@ func execOne(s scenario.Scenario, r scenario.Run, out, bot string, staged *scena
 	if err := prep.SaveExit(ctx); err != nil {
 		return blocked("prep save: %v", err)
 	}
+	if err := applySaveEditFile(d2dSaveDir(home), hero, su, ledger); err != nil { // between the two games, before the mtime baseline below
+		return blocked("save edit: %v", err)
+	}
 	before := newestSave(home)
 
 	// 2. The real bot plays on a d2d WITHOUT lab verbs: gated debug verbs are refused, so no gameplay write after the start.
@@ -1531,4 +1534,39 @@ func writeEffectiveConfig(s scenario.Scenario, r scenario.Run, dir, out string) 
 		}
 	}
 	return "", "unresolved: " + err.Error()
+}
+
+// applySaveEditFile applies pre.save_edit to <hero>.d2s in the save folder: the file is read, edited by
+// scenario.ApplySaveEdit and replaced atomically, then one ledger line per write is appended. The ledger line comes
+// first when the edit fails, so an attempt is visible too. No game is running: SaveExit has returned.
+func applySaveEditFile(dir, hero string, su scenario.Setup, ledger string) error {
+	if su.SaveEdit == nil {
+		return nil
+	}
+	lf, err := os.OpenFile(ledger, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
+	if err != nil {
+		return err
+	}
+	defer lf.Close()
+	enc := json.NewEncoder(lf)
+	path := filepath.Join(dir, hero+".d2s")
+	b, err := os.ReadFile(path)
+	if err == nil {
+		var out []byte
+		if out, err = scenario.ApplySaveEdit(b, *su.SaveEdit); err == nil {
+			tmp := path + ".saveedit.tmp"
+			if err = os.WriteFile(tmp, out, 0o644); err == nil {
+				err = os.Rename(tmp, path)
+			}
+		}
+	}
+	now := time.Now().Format(time.RFC3339)
+	for _, l := range su.SaveEdit.Lines() {
+		line := ledgerLine{Time: now, Verb: l, Reason: su.SaveEditReason}
+		if err != nil {
+			line.Reply = "FAILED: " + err.Error()
+		}
+		_ = enc.Encode(line)
+	}
+	return err
 }

@@ -1,10 +1,11 @@
 ---
 id: TASK-25746
 title: 'glossaryticks: add mode end tick and strike tick to the glossary'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T18:27:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - docs
   - chore
@@ -18,6 +19,7 @@ lane: next
 allow-adr: true
 result: "Added mode end tick and strike tick to GLOSSARY.md (Skills and missiles), defined from docs/research/decomp48-attack-cadence-trace.md. Docs only, not run live."
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "GLOSSARY.md"
 exclusive: []

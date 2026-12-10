@@ -1,0 +1,6 @@
+diff 0 seed 1 unit 0x22b42ba0 mode 1 flags 0x308200e mods [11, 22] level=22 hp=3995 maxhp=3995 def=112 phys=0 magic=0 fire=20 ltng=20 cold=50 pois=20 tohit=444 velpct=75 mindmg=19 maxdmg=25 exp=6007
+# popline diff 0 seed 1: mon 24,40: 211@135,218/0
+diff 1 seed 1 unit 0x22b523e0 mode 1 flags 0x308200e mods [11, 22] level=55 hp=55799 maxhp=55799 def=771 phys=0 magic=0 fire=50 ltng=50 cold=75 pois=50 tohit=1188 velpct=75 mindmg=63 maxdmg=85 exp=147990
+# popline diff 1 seed 1: mon 24,40: 211@135,218/0
+diff 2 seed 1 unit 0x22be1c50 mode 1 flags 0x308200e mods [11, 22] level=88 hp=63390 maxhp=63390 def=1737 phys=50 magic=33 fire=75 ltng=75 cold=95 pois=75 tohit=3874 velpct=75 mindmg=140 maxdmg=190 exp=914751
+# popline diff 2 seed 1: mon 24,40: 211@135,218/0

@@ -1,0 +1,266 @@
+# kill: Baal (class 544) dies through FUN_00543a30 -> record 0x24 slot +0xc0 = FUN_0058df20 (set by the record init FUN_0058e500)
+d0 status 0x20 prog  0 open 1 killer in Chamber: killer bits [0, 13] others [] progression [5] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog  0 open 0 killer in Chamber: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x20 prog  0 open 1 killer on throne level: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  0 open 0 killer on throne level: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x20 prog  0 open 1 killer in Harrogath: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  0 open 0 killer in Harrogath: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x20 prog  0 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  0 open 0 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x20 prog  0 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  0 open 0 killer in Chamber, bit 1 already: killer bits [1] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x20 prog  0 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [5, 5, 0, 0] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog  0 open 0 killer chamber, other chamber / throne / town: killer bits [] others [[], [], []] progression [0, 0, 0, 0] piles 0 range [] saves 0 state 0
+d0 status 0x20 prog  4 open 1 killer in Chamber: killer bits [0, 13] others [] progression [5] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog  4 open 1 killer on throne level: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  4 open 1 killer in Harrogath: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  4 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  4 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  4 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [5, 5, 4, 4] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog  5 open 1 killer in Chamber: killer bits [0, 13] others [] progression [5] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog  5 open 1 killer on throne level: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  5 open 1 killer in Harrogath: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  5 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  5 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog  5 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [5, 5, 5, 5] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog 10 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog 10 open 1 killer on throne level: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 10 open 1 killer in Harrogath: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 10 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 10 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 10 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 10, 10] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog 15 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog 15 open 1 killer on throne level: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 15 open 1 killer in Harrogath: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 15 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 15 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 15 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 15, 15] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog 20 open 1 killer in Chamber: killer bits [0, 13] others [] progression [20] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x20 prog 20 open 1 killer on throne level: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 20 open 1 killer in Harrogath: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 20 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 20 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x20 prog 20 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [20, 20, 20, 20] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog  0 open 1 killer in Chamber: killer bits [0, 13] others [] progression [5] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog  0 open 0 killer in Chamber: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x00 prog  0 open 1 killer on throne level: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  0 open 0 killer on throne level: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x00 prog  0 open 1 killer in Harrogath: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  0 open 0 killer in Harrogath: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x00 prog  0 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  0 open 0 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x00 prog  0 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [0] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  0 open 0 killer in Chamber, bit 1 already: killer bits [1] others [] progression [0] piles 0 range [] saves 0 state 0
+d0 status 0x00 prog  0 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [5, 5, 0, 0] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog  0 open 0 killer chamber, other chamber / throne / town: killer bits [] others [[], [], []] progression [0, 0, 0, 0] piles 0 range [] saves 0 state 0
+d0 status 0x00 prog  4 open 1 killer in Chamber: killer bits [0, 13] others [] progression [5] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog  4 open 1 killer on throne level: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  4 open 1 killer in Harrogath: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  4 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  4 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [4] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  4 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [5, 5, 4, 4] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog  5 open 1 killer in Chamber: killer bits [0, 13] others [] progression [5] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog  5 open 1 killer on throne level: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  5 open 1 killer in Harrogath: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  5 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  5 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [5] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog  5 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [5, 5, 5, 5] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog 10 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog 10 open 1 killer on throne level: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 10 open 1 killer in Harrogath: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 10 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 10 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [10] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 10 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 10, 10] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog 15 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog 15 open 1 killer on throne level: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 15 open 1 killer in Harrogath: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 15 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 15 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [15] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 15 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 15, 15] piles 2 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog 20 open 1 killer in Chamber: killer bits [0, 13] others [] progression [20] piles 1 range [(1500, 3000)] saves 1 state 5
+d0 status 0x00 prog 20 open 1 killer on throne level: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 20 open 1 killer in Harrogath: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 20 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 20 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [20] piles 0 range [] saves 1 state 5
+d0 status 0x00 prog 20 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [20, 20, 20, 20] piles 2 range [(1500, 3000)] saves 1 state 5
+d1 status 0x20 prog  0 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog  0 open 0 killer in Chamber: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x20 prog  0 open 1 killer on throne level: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  0 open 0 killer on throne level: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x20 prog  0 open 1 killer in Harrogath: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  0 open 0 killer in Harrogath: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x20 prog  0 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  0 open 0 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x20 prog  0 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  0 open 0 killer in Chamber, bit 1 already: killer bits [1] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x20 prog  0 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 0, 0] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog  0 open 0 killer chamber, other chamber / throne / town: killer bits [] others [[], [], []] progression [0, 0, 0, 0] piles 0 range [] saves 0 state 0
+d1 status 0x20 prog  4 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog  4 open 1 killer on throne level: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  4 open 1 killer in Harrogath: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  4 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  4 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  4 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 4, 4] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog  5 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog  5 open 1 killer on throne level: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  5 open 1 killer in Harrogath: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  5 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  5 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  5 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 5, 5] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog  9 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog  9 open 1 killer on throne level: killer bits [14] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  9 open 1 killer in Harrogath: killer bits [14] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  9 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  9 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog  9 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 9, 9] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog 10 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog 10 open 1 killer on throne level: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 10 open 1 killer in Harrogath: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 10 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 10 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 10 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 10, 10] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog 15 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog 15 open 1 killer on throne level: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 15 open 1 killer in Harrogath: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 15 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 15 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 15 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 15, 15] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog 20 open 1 killer in Chamber: killer bits [0, 13] others [] progression [20] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x20 prog 20 open 1 killer on throne level: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 20 open 1 killer in Harrogath: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 20 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 20 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x20 prog 20 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [20, 20, 20, 20] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  0 open 1 killer in Chamber: killer bits [0, 13] others [] progression [9] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  0 open 0 killer in Chamber: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x00 prog  0 open 1 killer on throne level: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  0 open 0 killer on throne level: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x00 prog  0 open 1 killer in Harrogath: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  0 open 0 killer in Harrogath: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x00 prog  0 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  0 open 0 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x00 prog  0 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [0] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  0 open 0 killer in Chamber, bit 1 already: killer bits [1] others [] progression [0] piles 0 range [] saves 0 state 0
+d1 status 0x00 prog  0 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [9, 9, 0, 0] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  0 open 0 killer chamber, other chamber / throne / town: killer bits [] others [[], [], []] progression [0, 0, 0, 0] piles 0 range [] saves 0 state 0
+d1 status 0x00 prog  4 open 1 killer in Chamber: killer bits [0, 13] others [] progression [9] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  4 open 1 killer on throne level: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  4 open 1 killer in Harrogath: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  4 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  4 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [4] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  4 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [9, 9, 4, 4] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  5 open 1 killer in Chamber: killer bits [0, 13] others [] progression [9] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  5 open 1 killer on throne level: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  5 open 1 killer in Harrogath: killer bits [14] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  5 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  5 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [5] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  5 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [9, 9, 5, 5] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  9 open 1 killer in Chamber: killer bits [0, 13] others [] progression [9] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog  9 open 1 killer on throne level: killer bits [14] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  9 open 1 killer in Harrogath: killer bits [14] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  9 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  9 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [9] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog  9 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [9, 9, 9, 9] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog 10 open 1 killer in Chamber: killer bits [0, 13] others [] progression [10] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog 10 open 1 killer on throne level: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 10 open 1 killer in Harrogath: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 10 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 10 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [10] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 10 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [10, 10, 10, 10] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog 15 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog 15 open 1 killer on throne level: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 15 open 1 killer in Harrogath: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 15 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 15 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [15] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 15 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 15, 15] piles 2 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog 20 open 1 killer in Chamber: killer bits [0, 13] others [] progression [20] piles 1 range [(7500, 9000)] saves 1 state 5
+d1 status 0x00 prog 20 open 1 killer on throne level: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 20 open 1 killer in Harrogath: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 20 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 20 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [20] piles 0 range [] saves 1 state 5
+d1 status 0x00 prog 20 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [20, 20, 20, 20] piles 2 range [(7500, 9000)] saves 1 state 5
+d2 status 0x20 prog  0 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog  0 open 0 killer in Chamber: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x20 prog  0 open 1 killer on throne level: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  0 open 0 killer on throne level: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x20 prog  0 open 1 killer in Harrogath: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  0 open 0 killer in Harrogath: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x20 prog  0 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  0 open 0 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x20 prog  0 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  0 open 0 killer in Chamber, bit 1 already: killer bits [1] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x20 prog  0 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 0, 0] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog  0 open 0 killer chamber, other chamber / throne / town: killer bits [] others [[], [], []] progression [0, 0, 0, 0] piles 0 range [] saves 0 state 0
+d2 status 0x20 prog  4 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog  4 open 1 killer on throne level: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  4 open 1 killer in Harrogath: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  4 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  4 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog  4 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 4, 4] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 10 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 10 open 1 killer on throne level: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 10 open 1 killer in Harrogath: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 10 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 10 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 10 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 10, 10] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 14 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 14 open 1 killer on throne level: killer bits [14] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 14 open 1 killer in Harrogath: killer bits [14] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 14 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 14 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 14 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 14, 14] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 15 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 15 open 1 killer on throne level: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 15 open 1 killer in Harrogath: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 15 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 15 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 15 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 15, 15] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 20 open 1 killer in Chamber: killer bits [0, 13] others [] progression [20] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x20 prog 20 open 1 killer on throne level: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 20 open 1 killer in Harrogath: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 20 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 20 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x20 prog 20 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [20, 20, 20, 20] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog  0 open 1 killer in Chamber: killer bits [0, 13] others [] progression [13] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog  0 open 0 killer in Chamber: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x00 prog  0 open 1 killer on throne level: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  0 open 0 killer on throne level: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x00 prog  0 open 1 killer in Harrogath: killer bits [14] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  0 open 0 killer in Harrogath: killer bits [] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x00 prog  0 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  0 open 0 killer in Chamber, bit 0 already: killer bits [0] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x00 prog  0 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [0] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  0 open 0 killer in Chamber, bit 1 already: killer bits [1] others [] progression [0] piles 0 range [] saves 0 state 0
+d2 status 0x00 prog  0 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [13, 13, 0, 0] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog  0 open 0 killer chamber, other chamber / throne / town: killer bits [] others [[], [], []] progression [0, 0, 0, 0] piles 0 range [] saves 0 state 0
+d2 status 0x00 prog  4 open 1 killer in Chamber: killer bits [0, 13] others [] progression [13] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog  4 open 1 killer on throne level: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  4 open 1 killer in Harrogath: killer bits [14] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  4 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  4 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [4] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog  4 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [13, 13, 4, 4] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 10 open 1 killer in Chamber: killer bits [0, 13] others [] progression [13] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 10 open 1 killer on throne level: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 10 open 1 killer in Harrogath: killer bits [14] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 10 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 10 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [10] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 10 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [13, 13, 10, 10] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 14 open 1 killer in Chamber: killer bits [0, 13] others [] progression [14] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 14 open 1 killer on throne level: killer bits [14] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 14 open 1 killer in Harrogath: killer bits [14] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 14 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 14 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [14] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 14 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [14, 14, 14, 14] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 15 open 1 killer in Chamber: killer bits [0, 13] others [] progression [15] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 15 open 1 killer on throne level: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 15 open 1 killer in Harrogath: killer bits [14] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 15 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 15 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [15] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 15 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [15, 15, 15, 15] piles 2 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 20 open 1 killer in Chamber: killer bits [0, 13] others [] progression [20] piles 1 range [(13500, 15000)] saves 1 state 5
+d2 status 0x00 prog 20 open 1 killer on throne level: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 20 open 1 killer in Harrogath: killer bits [14] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 20 open 1 killer in Chamber, bit 0 already: killer bits [0] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 20 open 1 killer in Chamber, bit 1 already: killer bits [1, 14] others [] progression [20] piles 0 range [] saves 1 state 5
+d2 status 0x00 prog 20 open 1 killer chamber, other chamber / throne / town: killer bits [0, 13] others [[0, 13], [14], [14]] progression [20, 20, 20, 20] piles 2 range [(13500, 15000)] saves 1 state 5
+# rule (from the disassembly): expansion factor (status bit 0x20 ? 5 : 4); a player IN level 132 without bit 0/1 of word 0x28 gets bits 13 and 0 and progression = max(progression, factor x difficulty + 5); others (any level) without bit 0/1 get bit 14; a first killer (bit 0 clear) triggers one gold pile per credited player and the save; cases 264, mismatches 0

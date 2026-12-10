@@ -10,6 +10,8 @@ The packaged app starts every hero with the player's choices manual. Three autom
 | Quest auto-start (`auto_quests`) | `quests.autoAll` (1), `quests.autoGapMin` (10), `quests.autoDayCap` (24) | Baal killed on Normal | the same feat counting 3 (softcore hero 1, hardcore hero 2) |
 | Vault tidy (`auto_vault_tidy`) | `loot.vaultTidyAuto` (1) | Baal killed on Normal (PLACEHOLDER rung, TBD: the unlock ladder is parked for a later grill; the row's `note` says so) | the same feat counting 3 |
 
+One exception to "quest Start is the player's" (owner 2026-12-10, ADR 0036 item 2): the Act 3 to 4 hop (`act3_done`, "Take the red portal to Act 4") is automatic after the character's first Mephisto kill (policy `firstKill`), shown on the board, never taken while farming Mephisto. It needs no unlock; all other hops and Start taps stay the player's unless `auto_quests` is earned.
+
 Points from the plan or the class default plan (`resource.pointsDecisions`), vault gold and the other "always automatic" items of ADR 0036 item 1 stay in the app preset. Once unlocked, each automation is a per-hero switch in Settings, Automation, default On.
 
 ## Where things live

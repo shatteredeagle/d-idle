@@ -1,10 +1,11 @@
 ---
 id: TASK-25758
 title: 'decomp55: active rooms, first think, rally, Resurrect step'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T20:48:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - d2d
   - d2d-measure
@@ -18,6 +19,7 @@ lane: next
 verified: U
 controls: "free: docs-only decomposition (emulator and scratch d2d tests, no game run)"
 result: "docs/research/decomp55-active-rooms-first-think-2026-12-09.md: active rooms V read+V run (store/remake 2,338 of 2,338; d2d thinks a superset, 0 of 896,000 spots inside 7 tiles differ); first think game +15/14/13 (14,464 units) vs d2d frame 1 (D2); Resurrect do lands in 269 of 269 real rooms up to 557 subtiles, S1 +32 and command kept vs d2d NU/command reset (D4); shaman reach already fixed at upstream main (0 of 3,848); no PR candidate; offline, not verified live"
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/research/decomp55-active-rooms-first-think-2026-12-09.md"
   - "tools/emu/dp55_*"
