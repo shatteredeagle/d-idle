@@ -337,3 +337,28 @@ func TestExpOf(t *testing.T) {
 		t.Fatalf("ExpFile = %d %v", exp, err)
 	}
 }
+
+// Act IV words follow game.exe (V run decomp73): word 26 = Terror's End, word 27 = Hell's Forge. Paladin (class 3) and
+// Sorceress (class 1) differ only in the class byte; the table is not build-specific.
+func TestAct4QuestWordsFollowGameExe(t *testing.T) {
+	for _, class := range []byte{3, 1} {
+		read := func(w26, w27 uint16) Difficulty {
+			p, err := Decode(build("Fix", 1, func(h []byte) { h[0x28] = class; setQ(h, 0, 26, w26); setQ(h, 0, 27, w27) }))
+			if err != nil {
+				t.Fatal(err)
+			}
+			return p.Difficulty[0]
+		}
+		n := read(0x2001, 0)
+		if !n.Quest("terrors_end").Done || n.Quest("hellforge").Done {
+			t.Errorf("class %d word 26 = 0x2001: terrors_end %v hellforge %v", class, n.Quest("terrors_end").Done, n.Quest("hellforge").Done)
+		}
+		n = read(0, 0x2002)
+		if n.Quest("hellforge").Done || n.Quest("terrors_end").Done {
+			t.Errorf("class %d word 27 = 0x2002 must not read Done", class)
+		}
+		if n = read(0, 0x2001); !n.Quest("hellforge").Done || n.Quest("terrors_end").Done {
+			t.Errorf("class %d word 27 = 0x2001: hellforge %v terrors_end %v", class, n.Quest("hellforge").Done, n.Quest("terrors_end").Done)
+		}
+	}
+}
