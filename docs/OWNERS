@@ -367,7 +367,6 @@ docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
-docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
@@ -393,6 +392,7 @@ docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangers
 docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
 docs/research/data/decomp59-*  credit-runner  decomp59
+docs/research/data/decomp60-*  credit-runner  decomp60
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  refuted58
@@ -400,6 +400,7 @@ docs/research/decomp58b-duriel-hf-differential-2026-12-10.md  credit-runner  dec
 docs/research/decomp58b-duriel-hf-differential-2026-12-10.md  credit-runner  refuted58
 docs/research/decomp58c-duriel-hf-verify-2026-12-10.md  credit-runner  decomp58c
 docs/research/decomp59-duriel-smite-stun-2026-12-10.md  credit-runner  decomp59
+docs/research/decomp60-summoner-skills-2026-12-10.md  credit-runner  decomp60
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -721,20 +722,19 @@ internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
-release/gates.json  credit-runner  gateglobs
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 tools/agentreap.sh  live-agent  maclab
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
 tools/didle-gate-check.sh  pro-runner  gatelaunch
-tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/emu/d57_*  credit-runner  decomp57
 tools/emu/d58_*  credit-runner  decomp58
 tools/emu/d58b_*  credit-runner  decomp58b
 tools/emu/d59_*  credit-runner  decomp59
+tools/emu/d60_*  credit-runner  decomp60
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
