@@ -14,7 +14,7 @@ Pre-filled test-characters entry: runner-named Paladin and Sorceress (seeds 11 a
 `go run ./cmd/d2scenario validate` ok (396 scenarios); `setup-golden -write` regenerated two rows (Paladin, Sorceress).
 
 ## Night-window command (U, not run)
-23:00 to 07:00 EST, hidden lab slot, from the worktree on the worker host:
+00:00 to 08:30 EST (flex slot of docs/probes/night-plan-v2-2026-12-10.md), hidden lab slot, from the worktree on the worker host:
 `tools/live.sh placerlive d2scenario run vault.placer-player-chain` (or the usual Proving Ground runner call for one row, matrix classes Paladin and Sorceress, seeds 11 and 3: 4 runs).
 Capacity: one hidden instance (the lab d2d slot, about one core), about 5 minutes wall per run (20 virtual minutes budget on a fast lab), 20 minutes for the four sequentially; run the worker-host top check from the lab rules first (idle plus nice at least 25 percent) and `tools/capacity.sh --add 1` per the lab rules. Keep under the 60 min background limit; use `--bg`.
 
