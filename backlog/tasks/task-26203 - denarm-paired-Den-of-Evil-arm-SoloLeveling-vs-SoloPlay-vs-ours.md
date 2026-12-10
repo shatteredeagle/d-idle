@@ -22,6 +22,7 @@ owns:
   - "data/seeds/heldout.d/denarm.json"
   - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
+result: "six paired Den arms (SoloLeveling clvl 1, SoloPlay clvl 8, ours 3/5) on shared seeds 13000-13007; the SoloPlay 1000 gold test is not expressible (no knob); offline only, not verified live."
 contracts: []
 ---
 
