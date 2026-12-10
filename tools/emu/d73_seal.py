@@ -13,7 +13,7 @@ EMU = os.environ.get("D2_UP_EMU", os.path.expanduser("~/d2d-lab/emu/upstream/too
 sys.path.insert(0, EMU); os.chdir(EMU)
 import drlg, monsters
 from unicorn import UC_HOOK_CODE
-from unicorn.x86_const import UC_X86_REG_ESP, UC_X86_REG_EDX
+from unicorn.x86_const import UC_X86_REG_ESP, UC_X86_REG_EDX, UC_X86_REG_EAX, UC_X86_REG_EIP
 
 def units(e, rooms):
     for r in rooms:
@@ -21,6 +21,8 @@ def units(e, rooms):
         while u:
             yield r, u
             u = e.r32(u + 0xc)
+
+crowd = {"on": False}
 
 def scenario(e, seed, name, plan):
     """plan: list of ('seal', class) | ('kill', superunique index) | ('killpack', n) | ('tick', n)"""
@@ -49,6 +51,16 @@ def scenario(e, seed, name, plan):
     OPER = {392: 0x5B6B70, 394: 0x5B6BC0, 396: 0x5B6C10, 393: 0x5B5630, 395: 0x5B5630}
     lvlstate = e.call(0x546FA0, ecx=g)
     boss, pack = {}, []
+    crowd["on"] = False; crowd["hits"] = 0
+    def free_spot(mu, addr, size, _):    # code hook at FUN_00545340's entry (ECX room, EDX pos, 5 stack args, ret 0x14, arg 2 = &room out)
+        if not crowd["on"]: return
+        crowd["hits"] = crowd.get("hits", 0) + 1
+        sp = mu.reg_read(UC_X86_REG_ESP)
+        e.w32(e.r32(sp + 4 + 8), 0)      # out room = 0: "no free spot"
+        mu.reg_write(UC_X86_REG_EAX, 0)
+        mu.reg_write(UC_X86_REG_EIP, e.r32(sp)); mu.reg_write(UC_X86_REG_ESP, sp + 4 + 0x14)
+    if not getattr(e, "_d73_hooked", False):
+        e.mu.hook_add(UC_HOOK_CODE, free_spot, begin=0x545340, end=0x545340); e._d73_hooked = True
     mons0 = set(scan(1, 3000))
     def st(tag):
         mons = scan(1, 3000)
@@ -57,7 +69,8 @@ def scenario(e, seed, name, plan):
     print(f"== {name}")
     st("start")
     for step in plan:
-        if step[0] == "seal":
+        if step[0] == "seal" or step[0] == "seal-crowded":
+            crowd["on"] = step[0] == "seal-crowded"
             cls = step[1]; ctx = e.alloc(0x20)
             e.w32(ctx, g); e.w32(ctx + 4, seal[cls]); e.w32(ctx + 0xc, lvlstate); e.w32(ctx + 0x10, cls)
             before2, before1 = set(scan(2)), set(scan(1, 3000))
@@ -70,7 +83,8 @@ def scenario(e, seed, name, plan):
                     si = e.r16(e.r32(m + 0x14) + 0x26)
                     if si in (36, 37, 38): boss[si] = m
                     else: pack.append(m)
-            st(f"open seal {cls}")
+            crowd["on"] = False
+            st(f"open seal {cls} ({step[0]}); free-spot searches answered none: {crowd.get('hits', 0)}, seal mode {e.r32(seal[cls] + 0x10)}, new flash objects {[i for i in scan(2) if i not in before2]}")
         elif step[0] == "kill":
             e.call(0x543A30, 0, ecx=g, edx=boss[step[1]]); st(f"boss {step[1]} died")
         elif step[0] == "killpack":
@@ -87,5 +101,6 @@ def main():
     scenario(e, seed, "A: all five seals, then the three bosses die one by one, then 12 timer runs", S + [("kill", 38), ("kill", 37), ("kill", 36), ("tick", 12)])
     scenario(e, seed, "B: the three boss seals, the three bosses die, then the two plain seals", [("seal", 396), ("seal", 394), ("seal", 392), ("kill", 38), ("kill", 37), ("kill", 36), ("seal", 393), ("seal", 395), ("tick", 12)])
     scenario(e, seed, "C: all five seals, only two bosses die and every pack monster dies", S + [("kill", 38), ("kill", 36), ("killpack", 0), ("tick", 12)])
+    scenario(e, seed, "E: seal 396 clicked with no free flash spot (FUN_00545340 answers none), then clicked again with room", [("seal-crowded", 396), ("seal-crowded", 396), ("seal", 396)])
     scenario(e, seed, "D: all five seals, bosses die in the order Infector, De Seis, Vizier", S + [("kill", 36), ("kill", 37), ("kill", 38), ("tick", 12)])
 main()
