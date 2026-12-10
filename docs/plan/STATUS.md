@@ -238,6 +238,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0390a871b 12-10 09:51 `Merge agent/cloudrecheck: Merge branch 'main' into cloudrecheck` (cloudrecheck)
+- 859d874b0 12-10 09:47 `Merge branch 'main' into cloudrecheck` (-)
 - 8d89afa81 12-10 09:37 `Merge agent/neocheck: Merge branch 'main' into neocheck` (neocheck)
 - b507af02a 12-10 09:35 `Merge branch 'main' into neocheck` (-)
 - 536aa55c8 12-10 09:32 `Merge agent/soakh4: Merge branch 'main' into soakh4` (soakh4)
@@ -246,6 +248,4 @@
 - 7af71979b 12-10 09:31 `Merge agent/placerlive: Merge branch 'main' into placerlive` (placerlive)
 - 7390e4be4 12-10 09:27 `Merge branch 'main' into soakh4` (-)
 - a8430808e 12-10 09:27 `Merge branch 'main' into gatelaunch` (-)
-- 107b20e73 12-10 09:27 `Merge branch 'main' into decomp56` (-)
-- c0c20ea71 12-10 09:27 `Merge branch 'main' into placerlive` (-)
 <!-- statusgen:end -->
