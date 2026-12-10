@@ -36,6 +36,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- macswitch: text for the switch_unready refusal <!--sg:agent/macswitch-->
 - relvault: 0.1.6 release notes for the Vault work <!--sg:agent/relnotes-vault-->
 - Merge origin/main into vaulttab; Tidy as a row of the orders strip <!--sg:agent/vaulttab-->
 - Merge origin/main into vaultorders <!--sg:agent/vaultorders-->

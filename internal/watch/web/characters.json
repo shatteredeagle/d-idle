@@ -104,6 +104,7 @@
     "no_plan_store": "This version cannot start a hero on a chosen plan.",
     "plan_failed": "The plan could not be saved. Nothing was changed.",
     "save_failed": "The game did not save, so nothing was changed. The hero keeps playing.",
+    "switch_unready": "The switch could not start, so nothing was changed. The hero keeps playing. Check that the data folder is writable and try again.",
     "delete_failed": "The delete did not finish. Look at the list and the archive before trying again.",
     "restore_failed": "The restore did not finish. Look at the list before trying again.",
     "intent_failed": "The bot could not start the switch. Nothing was changed.",

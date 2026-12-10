@@ -133,6 +133,7 @@ type Manager struct {
 	Now        func() time.Time
 	SaveDir    func() string                  // resolves the save folder each call (a d2d finds it after its first save); nil keeps Store.SaveDir
 	RecordPlan func(hero, table string) error // locks the new hero to a plan table before the switch; nil refuses a plan
+	Preflight  func(from, to string) error    // optional: runs before the game is left; an error leaves everything as it was
 	Verify     func(path string) error        // the save check at switch time; nil = saves.VerifyFile (checksum, sections)
 
 	mu sync.Mutex
@@ -297,6 +298,11 @@ func (m *Manager) Switch(name string) (any, *Refusal) {
 
 func (m *Manager) leave(in Intent, action string) (any, *Refusal) {
 	in.Schema, in.At = IntentSchema, m.now().Format(time.RFC3339)
+	if m.Preflight != nil {
+		if err := m.Preflight(in.From, in.To); err != nil {
+			return nil, no(409, "switch_unready", "nothing changed, the current hero keeps playing: "+err.Error())
+		}
+	}
 	if err := writeIntent(m.Inst, in); err != nil {
 		return nil, no(500, "intent_failed", err.Error())
 	}
