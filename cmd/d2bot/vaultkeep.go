@@ -159,6 +159,7 @@ func wireVaultKeep(ref *runnerRef, e *env.Env, c *d2dctl.Client, dataDir, curren
 	k.Direct = &d2dctl.DirectEquip{C: c, Ledger: cheat.NewLedger(cheat.DefaultLedgerPath()), Actor: "bot:vault", Instance: os.Getenv("D2BOT_INSTANCE"),
 		Character: hero(), Measured: measuredRun}
 	k.DirectOn = func() bool { return e.Tune.Loot.VaultDirectEquip != 0 }
+	wireTidy(k, e)
 	k.Pinner = func(slot string, unit uint32, name string) {
 		if d := ref.inv; d != nil {
 			_ = d.PinSlot(slot, unit, name)
@@ -518,29 +519,29 @@ func (f actFace) SaleQuote(ctx context.Context, ids []string) watch.VaultSaleQuo
 }
 
 // SellAllQuote, SellAll and SellAllIDs are the whole-vault sale (watch.VaultSellAllActor).
-func (f actFace) SellAllQuote(ctx context.Context) watch.VaultSaleQuote {
+func (f actFace) SellAllQuote(ctx context.Context, tab string) watch.VaultSaleQuote {
 	k := f.k()
 	if k == nil {
 		return watch.VaultSaleQuote{Why: "this bot has no Sell"}
 	}
-	q := k.SellAllPlan(ctx).Quote
+	q := k.SellTabPlan(ctx, tab).Quote
 	out := watch.VaultSaleQuote{Asked: q.Asked, Total: q.Total, Stash: q.Stash, StashAfter: q.StashAfter, Room: q.Room, ConfirmAt: q.ConfirmAt, Why: q.Why, Count: len(q.Lines)}
 	out.Reasons = reasonsOf(q.Reasons)
 	return out
 }
 
-func (f actFace) SellAll(ctx context.Context, orderID string) (string, string, *watch.VaultSale) {
+func (f actFace) SellAll(ctx context.Context, orderID, tab string) (string, string, *watch.VaultSale) {
 	k := f.k()
 	if k == nil {
 		return "off", "this bot has no Sell", nil
 	}
-	o := k.SellAll(ctx, orderID)
+	o := k.SellTab(ctx, orderID, tab)
 	return o.Code, o.Why, saleOf(o.View)
 }
 
-func (f actFace) SellAllIDs() []string {
+func (f actFace) SellAllIDs(tab string) []string {
 	if k := f.k(); k != nil {
-		return k.SellAllIDs()
+		return k.SellTabIDs(tab)
 	}
 	return nil
 }
@@ -604,8 +605,8 @@ func (f actFace) Act(ctx context.Context) watch.VaultActView {
 		v.Sell.Enabled, v.Sell.Why, v.Sell.Code = true, "", ""
 	}
 	v.Sell.Sale = saleOf(k.SaleView())
-	n, left := k.SellAllCount()
-	v.Sell.All = &watch.VaultSellAll{N: n, Left: reasonsOf(left)}
+	n, left, byTab := k.SellAllCounts()
+	v.Sell.All = &watch.VaultSellAll{N: n, Left: reasonsOf(left), Tabs: byTab}
 	for _, r := range k.Orders() {
 		v.Orders = append(v.Orders, watch.VaultOrder(r))
 	}
@@ -694,12 +695,12 @@ func (f actFace) EnqueueRevealGold(ctx context.Context, ids []string, maxGold in
 	return results(res), o
 }
 
-func (f actFace) EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool) ([]watch.VaultKeepResult, *watch.VaultGoldOrder) {
+func (f actFace) EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool, tab string) ([]watch.VaultKeepResult, *watch.VaultGoldOrder) {
 	k := f.k()
 	if k == nil {
 		return nil, nil
 	}
-	res, v := k.EnqueueRevealGoldAll(ctx, maxGold, confirm)
+	res, v := k.EnqueueRevealGoldTab(ctx, maxGold, confirm, tab)
 	var o *watch.VaultGoldOrder
 	if v != nil {
 		x := viewOf(*v)

@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, tidyPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -189,8 +189,12 @@ export function mountVault(d) {
   // Sell all (N): always in the toolbar, whatever the filter, search or selection. One tap arms it IN PLACE (the button says what the
   // second tap will do), the second tap sends ONE order of scope all_sellable; the bot lists the records itself when it runs.
   const sellAllB = btn('', { key: 'sell-all', variant: 'ghost' }); sellAllB.classList.add('vt-chip', 'vt-sellall'); sellAllB.hidden = true;
+  // Tidy: a previewed Order that sends every item to the tab it belongs in and sorts each tab; shown with tabs on (POST /api/vault/tidy).
+  const tidyB = btn(T.tidy, { key: 'tidy', variant: 'ghost' }); tidyB.classList.add('vt-chip', 'vt-tidy'); tidyB.hidden = true; tidyB.title = T.tidyHint;
   const saChip = el('p', 'vt-sachip'); saChip.dataset.key = 'sell-all-chip'; saChip.hidden = true; saChip.setAttribute('role', 'status');
-  const SA = { phase: 'idle', id: '', text: '', timer: null, gen: 0 };
+  const SA = { phase: 'idle', id: '', text: '', scope: null, timer: null, gen: 0 };
+  // scopeTab is the open real tab as {id, name} (the per-tab Identify all and Sell all), null on All tabs, the shelf or without tabs.
+  function scopeTab() { const t = curTab(); return t ? { id: t.id, name: titleOf(t) } : null; }
 
   // ---- the list and the card ----
   const body = el('div', 'vt-body');
@@ -239,7 +243,7 @@ export function mountVault(d) {
     return p.join(', ');
   }
   const page = el('div', 'vt-page');
-  tools.append(slotRow, search, ftoggle, sortSel, viewBtn, selBtn, markChip, identB, sellAllB);
+  tools.append(slotRow, search, ftoggle, sortSel, viewBtn, selBtn, markChip, identB, sellAllB, tidyB);
   const identWhys = el('div', 'vt-whys'); // the reasons of Identify all and Sell all, under the toolbar
   // the tab bar (loot.vaultTabs on only): the tabs in the player's order, then All tabs (the list) and the Old vault while it holds anything
   // The bar is one row: the tab strip (scrolls sideways) and, right-aligned, the page controls the modules put into tabCtl with a
@@ -597,9 +601,10 @@ export function mountVault(d) {
     promptLine.hidden = promptYes.hidden = promptNo.hidden = !p || ro;
     promptLine.textContent = p ? fmt(T.promptText, { short: p.short, n: p.ids.length, gold: p.gold }) : '';
     const mk = S.view && S.view.marked;
-    const ia = identifyAllPlan(a && a.reveal, T);
+    const ia = identifyAllPlan(a && a.reveal, T, scopeTab());
     identB.hidden = !ia.show || ro;
     if (ia.show) { identB.textContent = ia.label; identB.disabled = ia.off; why(identB, ia.why, identWhys); }
+    tidyB.hidden = !tabsView() || ro;
     S.ro = ro; drawSellAll();
     markChip.hidden = !mk || ro;
     if (mk) markChip.textContent = fmt(T.markedChip, { n: mk.n });
@@ -607,15 +612,16 @@ export function mountVault(d) {
 
   // Sell all: the button in its three states (idle, armed, busy) and the progress/result chip of the last order.
   function drawSellAll() {
-    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T);
+    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T, scopeTab());
     if (!p.show && SA.phase === 'armed') saReset();
     sellAllB.hidden = !p.show || !!S.ro;
     sellAllB.dataset.state = SA.phase === 'armed' ? 'confirm' : SA.phase;
     sellAllB.textContent = SA.phase === 'armed' ? SA.text : SA.phase === 'checking' ? T.sellAllChecking : SA.phase === 'busy' ? T.sellAllBusy : p.label;
     sellAllB.disabled = SA.phase === 'idle' ? p.off : SA.phase !== 'armed';
-    sellAllB.title = T.sellAllTitle; // a hint on an enabled button; the reason of a disabled one is the line below
+    const hint = p.tab ? T.sellAllTabTitle : T.sellAllTitle;
+    sellAllB.title = hint; // a hint on an enabled button; the reason of a disabled one is the line below
     why(sellAllB, SA.phase === 'idle' && p.off ? p.why : '', identWhys, T.sellAllName);
-    if (!sellAllB.disabled) sellAllB.title = T.sellAllTitle;
+    if (!sellAllB.disabled) sellAllB.title = hint;
     const chip = sellAllChip(a && a.sell && a.sell.sale, T);
     let live = !!chip;
     if (chip && (chip.step === 'done' || chip.step === 'failed')) {
@@ -629,13 +635,13 @@ export function mountVault(d) {
   function saReset() { if (SA.timer && d.clear) d.clear(SA.timer); SA.timer = null; SA.phase = 'idle'; SA.id = ''; SA.text = ''; SA.gen++; }
   function saDisarm() { if (SA.phase === 'busy') return; if (SA.phase !== 'idle') { saReset(); drawSellAll(); } }
   async function saArm() {
-    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T);
+    const a = S.view && S.view.act, p = sellAllPlan(a && a.sell, T, scopeTab());
     if (!p.show || p.off) return;
-    saReset(); const gen = SA.gen;
+    saReset(); const gen = SA.gen; SA.scope = p.scope;
     SA.id = 'sa' + now().toString(36) + Math.floor(Math.random() * 1e9).toString(36); // the order's id: a resend of the same press never sells twice
     if (!p.instant) { SA.text = sellAllConfirm(null, p.n, T).text; saStart(); return; }
     SA.phase = 'checking'; drawSellAll();
-    const q = await d.post('/api/vault/sellquote', { scope: 'all_sellable' });
+    const q = await d.post('/api/vault/sellquote', { ...SA.scope });
     if (gen !== SA.gen) return; // reverted while the prices were read
     if (!q || q.error || q.why || !q.count) {
       saReset(); drawSellAll();
@@ -650,10 +656,10 @@ export function mountVault(d) {
     drawSellAll();
   }
   async function saSell() {
-    const id = SA.id, gen = SA.gen;
+    const id = SA.id, gen = SA.gen, scope = SA.scope || { scope: 'all_sellable' };
     if (SA.timer && d.clear) d.clear(SA.timer);
     SA.timer = null; SA.phase = 'busy'; drawSellAll();
-    const r = await d.post('/api/vault/sell', { scope: 'all_sellable', confirm: true, orderId: id });
+    const r = await d.post('/api/vault/sell', { ...scope, confirm: true, orderId: id });
     if (SA.gen === gen) { SA.phase = 'idle'; SA.id = ''; SA.text = ''; SA.gen++; }
     const sale = r && r.sale;
     if (!r) setMsg('bad', T.noAnswer);
@@ -1301,7 +1307,7 @@ export function mountVault(d) {
   }
   // Identify all: one confirm sheet, then ONE order of scope all_unrevealed; the bot lists the records itself when it runs.
   function openIdentifyAll(opener) {
-    const p = identifyAllPlan(S.view && S.view.act && S.view.act.reveal, T);
+    const p = identifyAllPlan(S.view && S.view.act && S.view.act.reveal, T, scopeTab());
     if (!p.show || p.off) return;
     sheetCard.replaceChildren();
     sheetCard.setAttribute('aria-label', p.title);
@@ -1313,11 +1319,11 @@ export function mountVault(d) {
     S.sheet = { opener, first: cancel };
     sheetWrap.hidden = false;
     cancel.addEventListener('click', closeSheet);
-    go.addEventListener('click', async () => { go.disabled = true; closeSheet(true); await identifyAll(p.cost); });
+    go.addEventListener('click', async () => { go.disabled = true; closeSheet(true); await identifyAll(p.cost, p.scope); });
     cancel.focus();
   }
-  async function identifyAll(maxGold) {
-    const r = await d.post('/api/vault/revealgold', { scope: 'all_unrevealed', maxGold, confirm: true });
+  async function identifyAll(maxGold, scope) {
+    const r = await d.post('/api/vault/revealgold', { ...(scope || { scope: 'all_unrevealed' }), maxGold, confirm: true });
     const line = r && r.order && r.order.line;
     if (!r) setMsg('bad', T.noAnswer);
     else if (r.ok || (r.done && r.done.length)) setMsg(r.ok ? 'good' : 'info', (line || RT.sent) + (!r.ok && r.failed && r.failed.length ? ' ' + fmt(T.identifyAllSkipped, { n: r.failed.length }) : ''));
@@ -1325,6 +1331,41 @@ export function mountVault(d) {
     await reload(true);
   }
   identB.addEventListener('click', () => { if (!identB.disabled) openIdentifyAll(identB); });
+  // Tidy: ask for the preview (nothing is written), show what moves where, and on Go send the version of that preview back with confirm.
+  async function openTidy(opener) {
+    const r = await d.post('/api/vault/tidy', {});
+    if (!r || !r.ok) { setMsg('bad', (r && r.error) || T.noAnswer); return; }
+    const tv = tabsView(), nameOf = (id) => { const t = tv && tv.tabs.find((x) => x.id === id); return t ? titleOf(t) : ''; };
+    const p = tidyPlan(r, T, nameOf);
+    sheetCard.replaceChildren();
+    sheetCard.setAttribute('aria-label', p.title);
+    sheetCard.appendChild(el('h2', '', p.title));
+    sheetCard.appendChild(el('p', '', p.body)).dataset.key = 'tidy-body';
+    if (p.lines.length) { const ul = el('ul', 'vt-tidylist'); p.lines.forEach((x) => { ul.appendChild(el('li', '', x)).dataset.key = 'tidy-line'; }); sheetCard.appendChild(ul); }
+    if (p.left.length) {
+      sheetCard.appendChild(el('p', '', p.leftNote)).dataset.key = 'tidy-left-note';
+      const ul = el('ul', 'vt-tidylist'); p.left.forEach((x) => { ul.appendChild(el('li', '', x)).dataset.key = 'tidy-left'; }); sheetCard.appendChild(ul);
+    }
+    const cancel = btn(p.none ? T.tidyClose : T.cancel, { key: 'sheet-cancel', variant: 'ghost' });
+    const row = el('div', 'vt-row'); row.appendChild(cancel);
+    let go = null;
+    if (!p.none) { go = btn(p.go, { key: 'sheet-go' }); row.appendChild(go); }
+    sheetCard.appendChild(row);
+    S.sheet = { opener, first: cancel };
+    sheetWrap.hidden = false;
+    cancel.addEventListener('click', closeSheet);
+    if (go) go.addEventListener('click', async () => { go.disabled = true; closeSheet(true); await tidyGo(p.ver); });
+    cancel.focus();
+  }
+  async function tidyGo(ver) {
+    const r = await d.post('/api/vault/tidy', { ver, confirm: true });
+    if (!r) setMsg('bad', T.noAnswer);
+    else if (r.code === 'stale') setMsg('info', T.tidyStale);
+    else if (!r.ok) setMsg('bad', r.error || T.noAnswer);
+    else setMsg('good', fmt((r.left && r.left.length) ? T.tidyPartial : T.tidyDone, { n: r.n, left: (r.left || []).length }));
+    await reload(true);
+  }
+  tidyB.addEventListener('click', () => { if (!tidyB.disabled) openTidy(tidyB); });
   goldB.addEventListener('click', () => {
     const rp = revealPlan(S.items, S.sel.ids(), S.view && S.view.act), gi = (S.view && S.view.act && S.view.act.reveal.gold) || {};
     if (!rp.n || goldB.disabled) return;
@@ -1657,6 +1698,7 @@ export function mountVault(d) {
   function selectTab(id) {
     if (id === S.tab) return;
     S.tab = id; tabStore(id); S.detailId = ''; S.detail = null;
+    saDisarm(); // an armed Sell all belongs to the tab it was armed in
     if (id === TAB_ALL) S.mode = 'list';
     changed();
   }

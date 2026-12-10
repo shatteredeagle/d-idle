@@ -30,7 +30,8 @@ type Automation struct {
 	Text       string             `json:"text"`
 	UnlockText string             `json:"unlock_text"`
 	Feat       Feat               `json:"feat"`
-	Knobs      map[string]float64 `json:"knobs"` // laid into the hero's tuning while the automation is unlocked and switched on
+	Note       string             `json:"note,omitempty"` // for maintainers: the data comment (a rung flagged TBD)
+	Knobs      map[string]float64 `json:"knobs"`          // laid into the hero's tuning while the automation is unlocked and switched on
 }
 
 // Catalog is automations.json.

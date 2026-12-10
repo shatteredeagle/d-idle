@@ -31,23 +31,26 @@ type VaultGoldOrder struct {
 
 // VaultGoldInfo is what the bar needs of the stash gold and the order, read per request.
 type VaultGoldInfo struct {
-	On         bool            `json:"on"`         // loot.vaultRevealGold with a payer wired, not a measured run
-	ScrollGold int             `json:"scrollGold"` // the price of one reveal
-	Stash      int             `json:"stash"`      // the stash gold a gold reveal pays from
-	ConfirmAt  int             `json:"confirmAt"`
-	Decode     bool            `json:"decode,omitempty"`  // the fork decodes the affixes of an unidentified item from its bytes (item decode): any unidentified record can be gold-revealed
-	Why        string          `json:"why,omitempty"`     // why gold cannot be offered now
-	WhyCode    string          `json:"whyCode,omitempty"` // lab, payer, knob or flag: the page words the Identify all "off" sentence by cause
-	Unrevealed int             `json:"unrevealed"`        // records of the WHOLE vault a gold reveal can still pay for (the "Identify all" count; no filter applies)
-	Order      *VaultGoldOrder `json:"order,omitempty"`
+	On         bool   `json:"on"`         // loot.vaultRevealGold with a payer wired, not a measured run
+	ScrollGold int    `json:"scrollGold"` // the price of one reveal
+	Stash      int    `json:"stash"`      // the stash gold a gold reveal pays from
+	ConfirmAt  int    `json:"confirmAt"`
+	Decode     bool   `json:"decode,omitempty"`  // the fork decodes the affixes of an unidentified item from its bytes (item decode): any unidentified record can be gold-revealed
+	Why        string `json:"why,omitempty"`     // why gold cannot be offered now
+	WhyCode    string `json:"whyCode,omitempty"` // lab, payer, knob or flag: the page words the Identify all "off" sentence by cause
+	Unrevealed int    `json:"unrevealed"`        // records of the WHOLE vault a gold reveal can still pay for (the "Identify all" count; no filter applies)
+	// UnrevealedTabs is the same count per tab id (the shelf under vault.ShelfTab): the per-tab "Identify all in Gems (N)" button.
+	UnrevealedTabs map[string]int  `json:"unrevealedTabs,omitempty"`
+	Order          *VaultGoldOrder `json:"order,omitempty"`
 }
 
 // VaultGoldActor is the optional part of a VaultActor that runs gold orders.
 type VaultGoldActor interface {
 	GoldInfo(ctx context.Context) VaultGoldInfo
 	EnqueueRevealGold(ctx context.Context, ids []string, maxGold int, confirm bool) ([]VaultKeepResult, *VaultGoldOrder)
-	// EnqueueRevealGoldAll is the order of scope all_unrevealed: the bot lists the records itself when it runs.
-	EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool) ([]VaultKeepResult, *VaultGoldOrder)
+	// EnqueueRevealGoldAll is the order of scope all_unrevealed (tab "") or scope tab (one tab id): the bot lists the records
+	// itself when it runs.
+	EnqueueRevealGoldAll(ctx context.Context, maxGold int, confirm bool, tab string) ([]VaultKeepResult, *VaultGoldOrder)
 	CancelGold() (VaultGoldOrder, bool)
 }
 
@@ -95,8 +98,8 @@ func (a *VaultAPI) goldRoute(w http.ResponseWriter, r *http.Request, d *VaultDes
 	}
 	var res []VaultKeepResult
 	var order *VaultGoldOrder
-	if b.Scope == bulkid.ScopeAllUnrevealed {
-		res, order = ga.EnqueueRevealGoldAll(r.Context(), b.MaxGold, b.Confirm)
+	if b.Scope != "" {
+		res, order = ga.EnqueueRevealGoldAll(r.Context(), b.MaxGold, b.Confirm, b.Tab)
 	} else {
 		res, order = ga.EnqueueRevealGold(r.Context(), b.IDs, b.MaxGold, b.Confirm)
 	}

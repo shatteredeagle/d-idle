@@ -19,6 +19,15 @@
       "unlock_text": "Kill Baal on Normal to unlock quest auto-start",
       "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
       "knobs": {"quests.autoAll": 1, "quests.autoGapMin": 10, "quests.autoDayCap": 24}
+    },
+    {
+      "id": "auto_vault_tidy",
+      "title": "Vault tidy",
+      "text": "At a town visit the vault sorts itself: items move to the tab they belong in and each tab is put in order. Nothing is sold or thrown away.",
+      "unlock_text": "Kill Baal on Normal to unlock vault tidy",
+      "feat": {"kind": "boss_killed", "boss": "baal", "difficulty": 0},
+      "knobs": {"loot.vaultTidyAuto": 1},
+      "note": "TBD: PLACEHOLDER rung (owner decision 2026-12-09: the unlock ladder is parked for a later grill); the feat above is a stand-in, not the final one."
     }
   ]
 }

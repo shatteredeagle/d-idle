@@ -47,6 +47,7 @@ type LootTuning struct {
 	VaultSellConfirm       int // gold from which the Sell sheet asks for a confirming press
 	VaultRevealGoldConfirm int // gold from which the page asks for a confirm step before a gold reveal
 	VaultRevealMethods     int // which payments the Vault page offers for a reveal, a bit mask: 1 Free (Cain, scrolls, tome charge), 2 Ether, 4 Gold; default 4 (hidden for now: user decision 2026-11-21)
+	VaultTidyAuto          int // [dark-launch] 1: at a town visit the Vault tidies itself (the manual Tidy plan; an earned automation, ADR 0036); 0 (default): only the player's Tidy order
 	RulesEngine            int // loot rules engine stage: 0 off, 1 ground (default), 2 ground and tidy, 3 plus sell
 	RulesEngineLate        int // [dark-launch] stages 2 and 3 as their own knob: 0 off (default), 1 tidy, 2 tidy and sell; needs RulesEngine >= 1
 }
@@ -82,6 +83,7 @@ func lootKnobs() []Knob {
 		lootK("vaultSellConfirm", "Vault sale confirm from", "gold", "A sale worth this much gold or more asks for a second confirming press on the page (Sell N items for G gold? Stash after: S).", d.VaultSellConfirm, 0, 2500000, false),
 		lootK("vaultRevealGoldConfirm", "Gold reveal confirm from", "gold", "A gold reveal that costs this much or more (paid from the stash gold) asks for a second confirming press on the page.", d.VaultRevealGoldConfirm, 0, 99999, false),
 		lootK("vaultRevealMethods", "Vault reveal payments offered", "mask", "Which ways to reveal an unidentified vault item the Vault page offers, a bit mask: 1 Free (Cain, scrolls, tome charge), 2 Ether, 4 Gold. Default 4: only Gold (hidden for now: user decision 2026-11-21). The other routes and the keeper still work; this only decides what the page draws and which payments the Reveal bar quotes.", d.VaultRevealMethods, 1, 7, false),
+		lootK("vaultTidyAuto", "Vault tidies itself", "0/1", "[dark-launch] 1: at a safe town visit the Vault runs the same Tidy plan the Vault page's Tidy button shows (every item to the tab it belongs in, each tab sorted; nothing is sold, discarded or revealed; every move is one ledger line; an unchanged vault is never touched twice). Laid only by the earned automation auto_vault_tidy (data/unlocks/automations.json, ADR 0036): locked by default in the app, a per-hero switch once unlocked, DIDLE_DEV=1 unlocks it. Never in a measured run (D2BOT_RUN). 0 (default): only the player's Tidy order. Card vaulttab.", d.VaultTidyAuto, 0, 1, false),
 		lootK("vaultAll", "Record everything non-gold", "0/1", "1: every ground item that is not gold, a gem or a stack and that no other rule takes is recorded too, plain and low items included. 0 (default): the Vault preset only.", d.VaultAll, 0, 1, false),
 		lootK("pickRadius", "Pickup radius", "subtiles", "Ground items within this distance are considered.", d.PickRadius, 5, 60, true),
 		lootK("pickStrictness", "Filter strictness", "level", "0 loose (also items worth selling), 1 normal, 2 keepers only, 3 gold/runes/gems/uniques only.", d.PickStrictness, 0, 3, false),

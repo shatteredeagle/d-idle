@@ -24,7 +24,10 @@ const GoldMax = 150
 // itself when the order runs. GoldAllMax is the most records one such order takes (the order is stored, not posted).
 const (
 	ScopeAllUnrevealed = "all_unrevealed"
-	GoldAllMax         = 1000
+	// ScopeTab names the records of ONE tab (body field tab) instead of the whole vault: the per-tab Identify all and Sell
+	// all. The server lists them itself when the order runs, like the whole-vault scopes.
+	ScopeTab   = "tab"
+	GoldAllMax = 1000
 )
 
 // BarIn is what the quote reads.

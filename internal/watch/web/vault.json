@@ -547,6 +547,21 @@
     "skipNote": "Why only these"
   },
   "identifyAll": "Identify all ({n})",
+  "tidy": "Tidy",
+  "tidyHint": "Moves every item to the tab it belongs in and sorts each tab. Nothing is sold or discarded.",
+  "tidyTitle": "Tidy the vault",
+  "tidyBody": "Moves {n} items to the tab they belong in and sorts each tab. {same} stay where they are. Nothing is sold or discarded.",
+  "tidyNone": "Everything is already in place.",
+  "tidyClose": "Close",
+  "tidyTab": "{tab}: {n} items",
+  "tidyLeftNote": "{n} stay where they are:",
+  "tidyLeft": "{name}: {why}",
+  "tidyGo": "Tidy {n} items",
+  "tidyDone": "Tidied: {n} items moved.",
+  "tidyPartial": "Tidied: {n} items moved; {left} stay where they are.",
+  "tidyStale": "The vault changed while you looked: open Tidy again.",
+  "identifyAllTab": "Identify all in {tab} ({n})",
+  "identifyAllTabTitle": "Identify {n} items in {tab}",
   "identifyAllOff": "Identify all is not available right now.",
   "identifyAllOffWhy": {
     "knob": "Identify all is switched off in this setup: turn on reveals paid in gold in the settings (the d.idle app has it on).",
@@ -562,6 +577,8 @@
   "identifyAllSkipped": "{n} could not be read from the game just now and stay unidentified.",
   "identifyAllRunning": "A gold identify is still running",
   "sellAll": "Sell all ({n})",
+  "sellAllTab": "Sell all in {tab} ({n})",
+  "sellAllTabTitle": "Sells everything in this tab that is not pinned, kept or already in an order. Two taps.",
   "sellAllChecking": "Working out the price ...",
   "sellAllArm": "Tap again to sell {n} items for {gold} gold (stash {stash} -> {after})",
   "sellAllArmFull": "Sell {n} of {all} for {gold} gold: stash full (stash {stash} -> {after}). Tap again",
@@ -807,7 +824,8 @@
       "sale": "Sell ({n})",
       "sell": "Sell at the next town visit ({n})",
       "keep": "Take out of the vault ({n})",
-      "equip": "Wear ({n})"
+      "equip": "Wear ({n})",
+      "tidy": "Tidy the vault ({n})"
     },
     "state": {
       "queued": "Queued",

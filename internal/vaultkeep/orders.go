@@ -19,6 +19,7 @@ const (
 	KindScrl  = "reveal"     // identify with a scroll: waits for town
 	KindSell  = "sell"       // the old queued sale: waits for town
 	KindEquip = "equip"      // wear an item: waits for town
+	KindTidy  = "tidy"       // the vault sorts itself: the page's Tidy (instant, done at once) or the automatic one (waits for town)
 )
 
 // Order row states.
@@ -166,7 +167,7 @@ func (k *Keeper) Orders() []OrderRow {
 		out = append(out, k.queuedRows(st, now, hero)...)
 	}
 	out = append(out, k.equipRows(now, hero)...)
-	return out
+	return append(out, k.tidyRows(now, hero)...)
 }
 
 // queuedRows groups the records waiting for the town errands into one order per kind (a press queues each record on its

@@ -642,7 +642,7 @@ func (g *fixtureGoldActor) EnqueueRevealGold(_ context.Context, ids []string, _ 
 	return out, nil
 }
 
-func (g *fixtureGoldActor) EnqueueRevealGoldAll(ctx context.Context, max int, confirm bool) ([]watch.VaultKeepResult, *watch.VaultGoldOrder) {
+func (g *fixtureGoldActor) EnqueueRevealGoldAll(ctx context.Context, max int, confirm bool, _ string) ([]watch.VaultKeepResult, *watch.VaultGoldOrder) {
 	return g.EnqueueRevealGold(ctx, []string{""}, max, confirm)
 }
 
@@ -660,23 +660,26 @@ type fixtureSellAllActor struct {
 func (f *fixtureSellAllActor) Act(ctx context.Context) watch.VaultActView {
 	v := f.fixtureActor.Act(ctx)
 	v.Sell.Instant, v.Sell.ConfirmAt = true, 2000
-	ids, _ := f.sellable()
+	ids, _ := f.sellable("")
 	pinned := 0
+	byTab := map[string]int{}
 	for _, r := range f.st.Dump() {
 		if r.State == vault.Recorded && r.Pin {
 			pinned++
+		} else if r.State == vault.Recorded && r.At != nil {
+			byTab[r.At.Tab]++
 		}
 	}
-	v.Sell.All = &watch.VaultSellAll{N: len(ids)}
+	v.Sell.All = &watch.VaultSellAll{N: len(ids), Tabs: byTab}
 	if pinned > 0 {
 		v.Sell.All.Left = []watch.VaultSaleReason{{Code: "pinned", N: pinned, Why: "pinned"}}
 	}
 	return v
 }
 
-func (f *fixtureSellAllActor) sellable() (ids []string, gold int) {
+func (f *fixtureSellAllActor) sellable(tab string) (ids []string, gold int) {
 	for _, r := range f.st.Dump() {
-		if r.State == vault.Recorded && !r.Pin {
+		if r.State == vault.Recorded && !r.Pin && (tab == "" || r.InTab(tab)) {
 			ids, gold = append(ids, r.ID), gold+r.Value
 		}
 	}
@@ -693,8 +696,8 @@ func (f *fixtureSellAllActor) SellNow(_ context.Context, ids []string, _ bool) (
 	return nil, nil
 }
 
-func (f *fixtureSellAllActor) SellAllQuote(context.Context) watch.VaultSaleQuote {
-	ids, gold := f.sellable()
+func (f *fixtureSellAllActor) SellAllQuote(_ context.Context, tab string) watch.VaultSaleQuote {
+	ids, gold := f.sellable(tab)
 	q := watch.VaultSaleQuote{Asked: len(ids), Count: len(ids), Total: gold, Stash: f.stash, StashAfter: f.stash + gold, ConfirmAt: 2000}
 	room := max(2500000-f.stash, 0)
 	if gold > room { // the stash takes the first records that fit, the rest is "no room"
@@ -712,9 +715,9 @@ func (f *fixtureSellAllActor) SellAllQuote(context.Context) watch.VaultSaleQuote
 	return q
 }
 
-func (f *fixtureSellAllActor) SellAll(_ context.Context, orderID string) (string, string, *watch.VaultSale) {
-	q := f.SellAllQuote(context.Background())
-	ids, _ := f.sellable()
+func (f *fixtureSellAllActor) SellAll(_ context.Context, orderID, tab string) (string, string, *watch.VaultSale) {
+	q := f.SellAllQuote(context.Background(), tab)
+	ids, _ := f.sellable(tab)
 	done := 0
 	for _, id := range ids[:q.Count] {
 		r, _ := f.st.Get(id)
@@ -727,4 +730,4 @@ func (f *fixtureSellAllActor) SellAll(_ context.Context, orderID string) (string
 		Line: fmt.Sprintf("Sold %d for %d gold", done, q.Total)}
 }
 
-func (f *fixtureSellAllActor) SellAllIDs() []string { ids, _ := f.sellable(); return ids }
+func (f *fixtureSellAllActor) SellAllIDs(tab string) []string { ids, _ := f.sellable(tab); return ids }

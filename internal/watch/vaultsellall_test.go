@@ -18,17 +18,17 @@ type fakeAllActor struct {
 	sellErr string
 }
 
-func (a *fakeAllActor) SellAllQuote(context.Context) VaultSaleQuote {
+func (a *fakeAllActor) SellAllQuote(context.Context, string) VaultSaleQuote {
 	return VaultSaleQuote{Asked: 30, Count: 20, Total: 400, Stash: 100, StashAfter: 500, Reasons: []VaultSaleReason{{Code: "pinned", N: 6}, {Code: "order", N: 4}}}
 }
-func (a *fakeAllActor) SellAll(_ context.Context, id string) (string, string, *VaultSale) {
+func (a *fakeAllActor) SellAll(_ context.Context, id, tab string) (string, string, *VaultSale) {
 	a.orders = append(a.orders, id)
 	if a.code != "" {
 		return a.code, "refused: " + a.code, nil
 	}
 	return "", "", &VaultSale{ID: "sa-" + id, State: "done", Items: 20, Done: 20, Gold: 400, StashAfter: 500, All: true, Line: "Sold 20 for 400 gold; 10 skipped: 6 pinned, 4 in an order"}
 }
-func (a *fakeAllActor) SellAllIDs() []string { return a.ids }
+func (a *fakeAllActor) SellAllIDs(string) []string { return a.ids }
 
 func TestVaultSellAllRoute(t *testing.T) {
 	s := testVault(t, 6, 100)

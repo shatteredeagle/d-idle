@@ -63,7 +63,7 @@ func (d *VaultDesk) massPreview(ctx context.Context, st *vault.Store, act *Vault
 			var g *VaultGoldInfo
 			if c.gold != nil {
 				cp := gi
-				cp.Unrevealed = c.gold.Unrevealed
+				cp.Unrevealed, cp.UnrevealedTabs = c.gold.Unrevealed, c.gold.UnrevealedTabs
 				g = &cp
 			}
 			c.mu.Unlock()
@@ -79,6 +79,7 @@ func (d *VaultDesk) massPreview(ctx context.Context, st *vault.Store, act *Vault
 	var g *VaultGoldInfo
 	if hasGold {
 		gi.Unrevealed = len(bulkid.UnrevealedIDs(recs, gi.Decode))
+		gi.UnrevealedTabs = bulkid.UnrevealedByTab(recs, gi.Decode)
 		g = &gi
 	}
 	act.Reveal.Mass, act.Reveal.Bar, act.Reveal.Gold = &m, b, g

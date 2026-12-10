@@ -134,13 +134,39 @@ func TestAccountUnlockAndDeletedHeroes(t *testing.T) {
 	}
 }
 
+// The vault tidy row (card vaulttab): locked by default, a per-hero switch once unlocked, laid knob loot.vaultTidyAuto, dev unlocks it.
+func TestVaultTidyRow(t *testing.T) {
+	g, _ := gateFor(t, "Anna", false)
+	a, ok := g.Cat.Find("auto_vault_tidy")
+	if !ok || a.Knobs["loot.vaultTidyAuto"] != 1 || a.Note == "" || a.UnlockText == "" {
+		t.Fatalf("row %+v %v", a, ok)
+	}
+	if active(g)["auto_vault_tidy"] || g.Knobs()["loot.vaultTidyAuto"] != 0 {
+		t.Fatal("locked by default")
+	}
+	if ok, _ := g.SetSwitch("auto_vault_tidy", false); ok {
+		t.Fatal("a locked automation has no switch")
+	}
+	g.Observe(baalWords(true, false), false, time.Now()) // the placeholder rung: Baal on Normal
+	if !active(g)["auto_vault_tidy"] || g.Knobs()["loot.vaultTidyAuto"] != 1 {
+		t.Fatalf("unlocked: %v %v", active(g), g.Knobs())
+	}
+	if ok, err := g.SetSwitch("auto_vault_tidy", false); !ok || err != nil || active(g)["auto_vault_tidy"] || g.Knobs()["loot.vaultTidyAuto"] != 0 {
+		t.Fatalf("per-hero switch: %v %v %v", ok, err, g.Knobs())
+	}
+	d, _ := gateFor(t, "Bea", true)
+	if !active(d)["auto_vault_tidy"] {
+		t.Fatal("DIDLE_DEV unlocks it")
+	}
+}
+
 func TestSwitchOffAndOn(t *testing.T) {
 	g, _ := gateFor(t, "Anna", false)
 	if ok, _ := g.SetSwitch("auto_equip", false); ok {
 		t.Fatal("a locked automation has no switch")
 	}
 	g.Observe(baalWords(true, true), false, time.Now())
-	if s := g.Signature(); s != "auto_equip,auto_quests," {
+	if s := g.Signature(); s != "auto_equip,auto_quests,auto_vault_tidy," {
 		t.Fatalf("signature %q", s)
 	}
 	if ok, err := g.SetSwitch("auto_equip", false); !ok || err != nil {
