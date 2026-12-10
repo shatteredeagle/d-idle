@@ -5,7 +5,7 @@
 // Reveal and Sell (slice V6) also only queue: the price is shown before the click (revealPlan) and the states come from the GET. The grid and the tooltip are the inventory page's (components.css cells, inventory-tip.js,
 // fed the rows as an inventory view); every text comes from /watch/vault.json or the API and goes in through textContent.
 // Every press is read back: the list is fetched again and what it says is what the page shows.
-import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
+import { ordersModel, needsQuote, quoteGold, PAGE, clearDelta, comparePlan, nextCompare, validCompare, equipPlan, equipOneTap, equipWornWords, artKey, placeFace, windowRange, QUALITY, SORTS, activeCount, capacityView, createSelection, defaultFilters, fromQuery, offWhy, shortWhy, identifyAllPlan, revealBarModel, revealMethods, revealPlan, sellAllChip, sellAllConfirm, sellAllPlan, sellLabel, sellPlan, sellWhy, mergeQuotes, toQuery, toTipView, when, TAB_ALL, TAB_SHELF, cellAt, fitAt, moveBody, moveWhy, neighbour, pickTab, reorder, tabTitle, tabUsage } from '/watch/vault-logic.js';
 
 export const ROUTE = '/api/vault';
 const POLL_MS = 6000;
@@ -561,7 +561,7 @@ export function mountVault(d) {
     if (gOn) {
       setBtn(goldB, fmt(T.revealGoldSel, { n: rp.n }), n && rp.n ? fmt(T.goldSelSub, { cost: grp(Math.min(rp.n, gcap) * price), stash: grp(gi.stash || 0) }) + (gcap < rp.n ? fmt(T.goldPartial, { k: gcap }) : '') : '');
       goldB.disabled = ro || !rp.n || gcap < 1 || !!gi.why;
-      why(goldB, ro ? T.offWhy : !rp.n ? T.revealNone : (gi.why || (gcap < 1 ? fmt(T.goldShort, { price: grp(price), stash: grp(gi.stash || 0) }) : '')), actWhys, T.revealGoldName);
+      why(goldB, ro ? T.offWhy : !rp.n ? T.revealNone : (gi.why || (gcap < 1 ? shortWhy(T, price, gi.stash) : '')), actWhys, T.revealGoldName);
     }
     revealB.textContent = fmt(T.revealSel, { n: rp.n || n });
     revealB.disabled = ro || !a || !a.reveal.enabled;
@@ -901,7 +901,7 @@ export function mountVault(d) {
       // Identify of one record: the same order the Reveal bar and Identify all use, never offered as a guess that it will work.
       if (via.has('free')) add(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false));
       else if (via.has('gold')) add(fmt(T.revealGoldOne, { cost: grp(gd.scrollGold || 0) }), 'reveal-gold',
-        { ok: !!gd.on && gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why, reason: !gd.on ? (gd.why || T.identifyAllOff) : (gd.why || fmt(T.goldShort, { price: grp(gd.scrollGold || 0), stash: grp(gd.stash || 0) })) },
+        { ok: !!gd.on && gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why, reason: !gd.on ? offWhy(gd, T) : (gd.why || shortWhy(T, gd.scrollGold, gd.stash)) },
         () => goldOrder([it.id], gd.scrollGold, (gd.confirmAt || 0) > 0 && gd.scrollGold >= gd.confirmAt));
       else if (via.has('ether') && ra && ra.etherPer > 0 && !ra.free) add(fmt(T.revealEtherOne, { cost: ra.etherPer }), 'reveal-ether', { ok: ra.balance >= ra.etherPer, reason: fmt(T.etherShort, { need: ra.etherPer, have: ra.balance }) }, () => etherAct([it.id]));
     } else if (via.has('free')) add(T.reveal, 'reveal', act.reveal, () => revealAct([it.id], false));
@@ -1558,7 +1558,7 @@ export function mountVault(d) {
       const ra = S.view && S.view.act && S.view.act.reveal, gd = ra && ra.gold || {};
       if (revealMethods(ra).has('gold') && gd.on && pl.state === 'ready') {
         const ib = btn(fmt(T.equipIdFirst, { cost: grp(gd.scrollGold || 0) }), { key: 'equip-idfirst', variant: 'ghost' });
-        if (!(gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why)) { ib.setAttribute('aria-disabled', 'true'); why(ib, gd.why || fmt(T.goldShort, { price: grp(gd.scrollGold || 0), stash: grp(gd.stash || 0) }), eqWhys, T.equipIdFirst); }
+        if (!(gd.scrollGold > 0 && gd.stash >= gd.scrollGold && !gd.why)) { ib.setAttribute('aria-disabled', 'true'); why(ib, gd.why || shortWhy(T, gd.scrollGold, gd.stash), eqWhys, T.equipIdFirst); }
         ib.addEventListener('click', () => { if (!ib.hasAttribute('aria-disabled')) { closeSheet(true); goldOrder([it.id], gd.scrollGold, (gd.confirmAt || 0) > 0 && gd.scrollGold >= gd.confirmAt); } });
         row.appendChild(ib);
       }

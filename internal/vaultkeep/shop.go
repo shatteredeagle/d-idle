@@ -426,7 +426,7 @@ func (s *Shop) gate() (*vault.Store, error) {
 	st := s.store()
 	switch {
 	case st == nil || !st.TabsOn():
-		return nil, shopErr(ErrShopOff, "vault tabs are off (loot.vaultTabs 0)")
+		return nil, shopErr(ErrShopOff, "vault tabs are switched off: turn them on in the settings")
 	case s.Revealed == nil || !s.Revealed():
 		return nil, shopErr(ErrShopLocked, "the vault shop is not unlocked yet")
 	case s.Measured != nil && s.Measured():
@@ -445,7 +445,7 @@ func (s *Shop) afford(ctx context.Context, price int) (int, error) {
 		return 0, shopErr(ErrShopPay, "the stash gold could not be read: %v", err)
 	}
 	if price > stash {
-		return stash, shopErr(ErrShopBroke, "costs %s gold, the stash holds %s", bulkid.Thousands(price), bulkid.Thousands(stash))
+		return stash, shopErr(ErrShopBroke, "costs %s gold and the stash holds %s: %s more gold needed", bulkid.Thousands(price), bulkid.Thousands(stash), bulkid.Thousands(price-stash))
 	}
 	if s.Upkeep == nil {
 		return stash, shopErr(ErrShopReserve, "the bot's own upkeep cost is not known, so nothing is bought")
@@ -455,7 +455,7 @@ func (s *Shop) afford(ctx context.Context, price int) (int, error) {
 		return stash, shopErr(ErrShopReserve, "the bot's own upkeep cost could not be read (%v), so nothing is bought", err)
 	}
 	if spare := appetite.Wealth(stash, round, reserve); price > spare {
-		return stash, shopErr(ErrShopReserve, "costs %s gold; the stash holds %s but keeps %s for the bot's potions, repairs and merc revive",
+		return stash, shopErr(ErrShopReserve, "costs %s gold; the stash holds %s but keeps %s back for potions, repairs and the mercenary",
 			bulkid.Thousands(price), bulkid.Thousands(stash), bulkid.Thousands(stash-max(spare, 0)))
 	}
 	return stash, nil
@@ -622,7 +622,8 @@ func (s *Shop) settle(ctx context.Context, st *vault.Store, o ShopOrder) *ShopOr
 			case errors.Is(err, d2dctl.ErrPayMeasured):
 				return end(ShopFailed, ErrShopMeasured, "the vault shop never pays in a measured run")
 			case errors.Is(err, d2dctl.ErrPayOff):
-				return end(ShopFailed, ErrShopPayOff, "this d2d build cannot take the gold (start it with --vault-pay)")
+				s.log("order %s: the game build was started without --vault-pay", o.PayID)
+				return end(ShopFailed, ErrShopPayOff, "this game build cannot take the gold: restart the game with the latest launcher")
 			case errors.Is(err, d2dctl.ErrPayAmount):
 				return end(ShopFailed, ErrShopPay, "the gold was refused: "+err.Error())
 			default: // unanswered: the fork may have paid; the same order id settles it without paying twice

@@ -148,10 +148,10 @@ func TestVault2WearSetFailuresAfterTheSwap(t *testing.T) {
 	}
 }
 
-// Twin Keep (review finding F6): a kept ring was displaced and filed again as a second record with the same bytes; its
-// Keep is in flight when the bot restarts. The item is never created a second time, and a Keep the bot cannot judge by
-// counting ends visibly.
-func TestVault2TwinKeepNeverCreatesTwice(t *testing.T) {
+// Twin Keep (review finding F6, changed by card vaultwords): a kept ring was displaced and filed again as a second record with
+// the same bytes; its Keep is in flight when the bot restarts. ADR 0036 item 8: the hero may hold its own copy, so the twin no
+// longer refuses the player's Keep; two copies are accepted and the bot says so. Never more than two, never a failed record.
+func TestVault2TwinKeepAcceptsTwoCopies(t *testing.T) {
 	for _, class := range classes {
 		for _, created := range []bool{false, true} {
 			name := class + "/not created"
@@ -191,16 +191,20 @@ func TestVault2TwinKeepNeverCreatesTwice(t *testing.T) {
 					}
 				}
 				got := r.state(twin.ID)
-				if copies != 1 || got.InFlight {
-					t.Fatalf("the ring exists %d times on the hero, twin %+v", copies, got)
+				if got.InFlight || got.State != vault.Kept {
+					t.Fatalf("the twin keep did not finish: %+v", got)
 				}
-				if created && got.State != vault.Kept && !strings.Contains(strings.Join(r.notes, "|"), "identical") && Reason(got.Reason) != ReasonTwin {
-					t.Fatalf("an unjudged twin keep ended silently: %+v notes %v", got, r.notes)
-				}
-				if !created && got.State != vault.Kept {
-					t.Fatalf("a twin that was never created was not kept: %+v", got)
+				if want := 1 + btoi(created); copies > want {
+					t.Fatalf("the ring exists %d times on the hero (at most %d), twin %+v", copies, want, got)
 				}
 			})
 		}
 	}
+}
+
+func btoi(b bool) int {
+	if b {
+		return 1
+	}
+	return 0
 }

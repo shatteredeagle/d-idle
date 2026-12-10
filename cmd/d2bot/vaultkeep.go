@@ -255,10 +255,14 @@ func init() {
 						Sub: "The items stay queued and arrive at the next town visit once there is room.", Actions: []watch.GlanceVerb{}})
 				}
 				if o := k.Offer(); o != nil {
-					body, _ := json.Marshal(map[string]any{"ids": o.IDs, "confirm": true})
+					body, _ := json.Marshal(map[string]any{"ids": o.IDs, "confirm": true, "ack": true}) // the row shows the gold: that is the ack above loot.vaultSellConfirm
+					sub := "Only unpinned items below rare are offered. Nothing is sold unless you say yes; the stash gets the gold now."
+					if !k.SaleFacts(context.Background()).On {
+						sub = "Only unpinned items below rare are offered. Nothing is sold unless you say yes; the hero sells them at the vendor on the next town visit."
+					}
 					out = append(out, watch.GlanceNeed{ID: "vault:sellprompt", Kind: "vault_sell", Sev: "info",
 						Text: fmt.Sprintf("Short by %d gold for repairs and supplies: sell %d vault item%s (about %d gold)?", o.Short, len(o.IDs), plural(len(o.IDs)), o.Gold),
-						Sub:  "Only unpinned items below rare are offered. Nothing is sold unless you say yes; the hero sells them at the vendor on the next town visit.",
+						Sub:  sub,
 						Actions: []watch.GlanceVerb{
 							{Label: "Sell them", Post: watch.VaultSellRoute, Body: body},
 							{Label: "Not now", Post: watch.VaultPromptRoute, Body: json.RawMessage(`{"dismiss":true}`)},
@@ -668,7 +672,7 @@ func (f actFace) GoldInfo(ctx context.Context) watch.VaultGoldInfo {
 		return watch.VaultGoldInfo{}
 	}
 	g := k.GoldFacts(ctx)
-	out := watch.VaultGoldInfo{On: g.On, ScrollGold: g.Price, Stash: g.Stash, ConfirmAt: g.Confirm, Why: g.Why, Decode: g.Decode}
+	out := watch.VaultGoldInfo{On: g.On, ScrollGold: g.Price, Stash: g.Stash, ConfirmAt: g.Confirm, Why: g.Why, WhyCode: g.WhyCode, Decode: g.Decode}
 	if v := k.GoldView(); v != nil {
 		o := viewOf(*v)
 		out.Order = &o

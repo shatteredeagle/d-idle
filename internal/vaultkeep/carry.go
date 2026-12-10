@@ -25,9 +25,9 @@ import (
 
 const (
 	ReasonCarryNotCharm = "only charms are carried from the vault"
-	ReasonCarryReveal   = "Reveal it first (Gold): an unidentified charm gives nothing"
+	ReasonCarryReveal   = "Identify it first (Identify for gold): an unidentified charm gives nothing"
 	ReasonCarryRoom     = "no free cell in the backpack for it"
-	ReasonCarryOff      = "carrying is off: the vault is off, this is a measured run, or the bot has no hand"
+	ReasonCarryOff      = "carrying is not available: the Vault is off, this is a measured run, or the game is not connected: switch the Vault on in the settings or use a normal run"
 	carryKey            = keyPrefix + "carry-"
 )
 
