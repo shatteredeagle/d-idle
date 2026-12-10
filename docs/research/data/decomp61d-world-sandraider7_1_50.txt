@@ -1,0 +1,1459 @@
+USE id 2 t 40000 mode A2 skill -1 landed_was 0
+USE id 1 t 40600 mode A2 skill -1 landed_was 0
+USE id 2 t 41080 mode A2 skill -1 landed_was 0
+USE id 1 t 41680 mode A2 skill -1 landed_was 0
+USE id 2 t 42160 mode A1 skill -1 landed_was 0
+USE id 1 t 42760 mode A2 skill -1 landed_was 0
+USE id 2 t 43320 mode A2 skill -1 landed_was 0
+USE id 1 t 44240 mode A1 skill 156 landed_was 0
+FH id 1 t 44440 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 44760 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 44800 mode A1 skill 156 landed_was 0
+FH id 2 t 45000 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 45200 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 45320 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 45760 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 45880 mode A2 skill -1 landed_was 1
+USE id 2 t 46440 mode A1 skill -1 landed_was 1
+USE id 1 t 47560 mode A1 skill -1 landed_was 0
+USE id 2 t 47600 mode A2 skill -1 landed_was 0
+USE id 2 t 48680 mode A1 skill -1 landed_was 0
+USE id 1 t 48720 mode A2 skill -1 landed_was 0
+USE id 2 t 49840 mode A2 skill -1 landed_was 0
+USE id 1 t 50200 mode A1 skill 156 landed_was 0
+FH id 1 t 50400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 50720 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+FH id 1 t 51160 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 51320 mode A1 skill 156 landed_was 0
+FH id 2 t 51520 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 51840 mode A2 skill -1 landed_was 1
+FH id 2 t 51840 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 52280 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 52920 mode A1 skill -1 landed_was 0
+USE id 2 t 52960 mode A2 skill -1 landed_was 0
+USE id 2 t 54040 mode A2 skill -1 landed_was 0
+USE id 1 t 54680 mode A2 skill -1 landed_was 0
+USE id 2 t 55120 mode A1 skill -1 landed_was 0
+USE id 1 t 56160 mode A1 skill 156 landed_was 0
+USE id 2 t 56280 mode A2 skill -1 landed_was 0
+FH id 1 t 56360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 56680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 57120 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 57760 mode A1 skill 156 landed_was 0
+USE id 1 t 57800 mode A2 skill -1 landed_was 0
+FH id 2 t 57960 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 58280 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 58720 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 58880 mode A2 skill -1 landed_was 0
+USE id 2 t 59400 mode A2 skill -1 landed_was 1
+USE id 1 t 59960 mode A2 skill -1 landed_was 0
+USE id 2 t 60480 mode A1 skill -1 landed_was 0
+USE id 1 t 61040 mode A2 skill -1 landed_was 0
+USE id 2 t 61640 mode A2 skill -1 landed_was 0
+USE id 1 t 62520 mode A1 skill 156 landed_was 0
+FH id 1 t 62720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 62720 mode A2 skill -1 landed_was 0
+FH id 1 t 63040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 63480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 64160 mode A2 skill -1 landed_was 1
+USE id 2 t 64200 mode A1 skill 156 landed_was 0
+FH id 2 t 64400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 64720 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 65160 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 65240 mode A1 skill -1 landed_was 0
+USE id 2 t 65840 mode A1 skill -1 landed_was 0
+USE id 1 t 66400 mode A2 skill -1 landed_was 0
+USE id 2 t 67000 mode A1 skill -1 landed_was 0
+USE id 1 t 67480 mode A1 skill -1 landed_was 0
+USE id 2 t 68160 mode A1 skill -1 landed_was 0
+USE id 1 t 69040 mode A1 skill 156 landed_was 0
+FH id 1 t 69240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 69320 mode A1 skill -1 landed_was 0
+FH id 1 t 69560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 70000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 70680 mode A2 skill -1 landed_was 0
+USE id 2 t 70880 mode A1 skill 156 landed_was 0
+FH id 2 t 71080 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 71400 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 71760 mode A1 skill -1 landed_was 0
+FH id 2 t 71840 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 72520 mode A2 skill -1 landed_was 0
+USE id 1 t 72920 mode A1 skill -1 landed_was 0
+USE id 2 t 73600 mode A2 skill -1 landed_was 0
+USE id 1 t 74080 mode A2 skill -1 landed_was 0
+USE id 2 t 74680 mode A2 skill -1 landed_was 0
+USE id 1 t 75560 mode A1 skill 156 landed_was 0
+FH id 1 t 75760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 75760 mode A2 skill -1 landed_was 0
+FH id 1 t 76080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 76520 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 77200 mode A2 skill -1 landed_was 1
+USE id 2 t 77240 mode A1 skill 156 landed_was 0
+FH id 2 t 77440 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 77760 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 2 t 78200 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 78280 mode A2 skill -1 landed_was 0
+USE id 2 t 78880 mode A2 skill -1 landed_was 1
+USE id 1 t 79360 mode A2 skill -1 landed_was 0
+USE id 2 t 79960 mode A1 skill -1 landed_was 0
+USE id 1 t 80440 mode A1 skill -1 landed_was 0
+USE id 2 t 81120 mode A2 skill -1 landed_was 0
+USE id 1 t 82000 mode A1 skill 156 landed_was 0
+FH id 1 t 82200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 82200 mode A1 skill -1 landed_was 0
+FH id 1 t 82520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 82960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 83640 mode A1 skill -1 landed_was 0
+USE id 2 t 83760 mode A1 skill 156 landed_was 0
+FH id 2 t 83960 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 84280 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 84720 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 84800 mode A1 skill -1 landed_was 0
+USE id 2 t 85400 mode A2 skill -1 landed_was 1
+USE id 1 t 85960 mode A1 skill -1 landed_was 0
+USE id 2 t 86480 mode A1 skill -1 landed_was 0
+USE id 1 t 87120 mode A1 skill -1 landed_was 0
+USE id 2 t 87640 mode A2 skill -1 landed_was 0
+USE id 1 t 88680 mode A1 skill 156 landed_was 0
+USE id 2 t 88720 mode A1 skill -1 landed_was 0
+FH id 1 t 88880 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 89200 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 1 t 89640 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 90280 mode A1 skill 156 landed_was 0
+USE id 1 t 90320 mode A1 skill -1 landed_was 1
+FH id 2 t 90480 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 90800 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 91240 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 91480 mode A2 skill -1 landed_was 0
+USE id 2 t 91920 mode A1 skill -1 landed_was 1
+USE id 1 t 92560 mode A1 skill -1 landed_was 0
+USE id 2 t 93080 mode A1 skill -1 landed_was 0
+USE id 1 t 93720 mode A1 skill -1 landed_was 0
+USE id 2 t 94240 mode A1 skill -1 landed_was 0
+USE id 1 t 95280 mode A1 skill 156 landed_was 0
+USE id 2 t 95400 mode A2 skill -1 landed_was 0
+FH id 1 t 95480 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 95800 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 96240 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 96880 mode A1 skill 156 landed_was 0
+USE id 1 t 96920 mode A1 skill -1 landed_was 1
+FH id 2 t 97080 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 97400 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 97840 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 98080 mode A2 skill -1 landed_was 0
+USE id 2 t 98520 mode A1 skill -1 landed_was 1
+USE id 1 t 99160 mode A2 skill -1 landed_was 0
+USE id 2 t 99680 mode A1 skill -1 landed_was 0
+USE id 1 t 100240 mode A2 skill -1 landed_was 0
+USE id 2 t 100840 mode A1 skill -1 landed_was 0
+USE id 1 t 101720 mode A1 skill 156 landed_was 0
+FH id 1 t 101920 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 102000 mode A1 skill -1 landed_was 0
+FH id 1 t 102240 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 102680 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 103360 mode A1 skill -1 landed_was 1
+USE id 2 t 103560 mode A1 skill 156 landed_was 0
+FH id 2 t 103760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 104080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 104520 mode A1 skill -1 landed_was 0
+FH id 2 t 104520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 105200 mode A2 skill -1 landed_was 0
+USE id 1 t 105680 mode A2 skill -1 landed_was 0
+USE id 2 t 106280 mode A2 skill -1 landed_was 0
+USE id 1 t 106760 mode A1 skill -1 landed_was 0
+USE id 2 t 107360 mode A1 skill -1 landed_was 0
+USE id 1 t 108320 mode A1 skill 156 landed_was 0
+FH id 1 t 108520 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 108520 mode A1 skill -1 landed_was 0
+FH id 1 t 108840 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 109280 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 109960 mode A2 skill -1 landed_was 0
+USE id 2 t 110080 mode A1 skill 156 landed_was 0
+FH id 2 t 110280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 110600 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 111040 mode A1 skill -1 landed_was 0
+FH id 2 t 111040 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 112320 mode A1 skill -1 landed_was 1
+USE id 1 t 112800 mode A1 skill -1 landed_was 0
+USE id 2 t 113480 mode A1 skill -1 landed_was 0
+USE id 1 t 114360 mode A1 skill 156 landed_was 0
+FH id 1 t 114560 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 114640 mode A1 skill -1 landed_was 0
+FH id 1 t 114880 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 115320 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 116200 mode A1 skill 156 landed_was 0
+FH id 2 t 116400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 116600 mode A1 skill -1 landed_was 0
+FH id 2 t 116720 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 117160 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 117760 mode A1 skill -1 landed_was 0
+USE id 2 t 117840 mode A2 skill -1 landed_was 0
+USE id 1 t 118920 mode A2 skill -1 landed_was 0
+USE id 2 t 118920 mode A2 skill -1 landed_was 0
+USE id 2 t 120000 mode A2 skill -1 landed_was 0
+USE id 1 t 120400 mode A1 skill 156 landed_was 0
+FH id 1 t 120600 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 120920 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 121080 mode A2 skill -1 landed_was 0
+FH id 1 t 121360 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 122040 mode A2 skill -1 landed_was 1
+USE id 2 t 122560 mode A1 skill 156 landed_was 0
+FH id 2 t 122760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 123080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 123120 mode A1 skill -1 landed_was 0
+FH id 2 t 123520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 124200 mode A2 skill -1 landed_was 0
+USE id 1 t 124280 mode A1 skill -1 landed_was 0
+USE id 1 t 125440 mode A1 skill -1 landed_was 0
+USE id 2 t 125880 mode A1 skill -1 landed_was 0
+USE id 1 t 127000 mode A1 skill 156 landed_was 0
+USE id 2 t 127040 mode A1 skill -1 landed_was 0
+FH id 1 t 127200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 127520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 127960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 128600 mode A1 skill 156 landed_was 0
+USE id 1 t 128640 mode A1 skill -1 landed_was 1
+FH id 2 t 128800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 129120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 129560 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 129800 mode A2 skill -1 landed_was 0
+USE id 2 t 130240 mode A2 skill -1 landed_was 1
+USE id 1 t 130880 mode A1 skill -1 landed_was 0
+USE id 2 t 131320 mode A2 skill -1 landed_was 0
+USE id 1 t 132040 mode A2 skill -1 landed_was 0
+USE id 2 t 132400 mode A2 skill -1 landed_was 0
+USE id 2 t 133480 mode A2 skill -1 landed_was 0
+USE id 1 t 133520 mode A1 skill 156 landed_was 0
+FH id 1 t 133720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 134040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 134480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 134960 mode A1 skill 156 landed_was 0
+USE id 1 t 135160 mode A2 skill -1 landed_was 0
+FH id 2 t 135160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 135480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 135920 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 136240 mode A1 skill -1 landed_was 0
+USE id 2 t 136600 mode A1 skill -1 landed_was 1
+USE id 1 t 137400 mode A1 skill -1 landed_was 0
+USE id 2 t 137760 mode A2 skill -1 landed_was 0
+USE id 2 t 138840 mode A1 skill -1 landed_was 0
+USE id 1 t 139560 mode A1 skill 156 landed_was 0
+FH id 1 t 139760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 140000 mode A2 skill -1 landed_was 0
+FH id 1 t 140080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 140520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 141200 mode A2 skill -1 landed_was 0
+USE id 2 t 141480 mode A1 skill 156 landed_was 0
+FH id 2 t 141680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 142000 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 142280 mode A2 skill -1 landed_was 0
+FH id 2 t 142440 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 143120 mode A2 skill -1 landed_was 1
+USE id 1 t 143360 mode A2 skill -1 landed_was 0
+USE id 2 t 144200 mode A1 skill -1 landed_was 0
+USE id 1 t 144440 mode A1 skill -1 landed_was 0
+USE id 2 t 145360 mode A2 skill -1 landed_was 0
+USE id 1 t 146000 mode A1 skill 156 landed_was 0
+FH id 1 t 146200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 146440 mode A2 skill -1 landed_was 0
+FH id 1 t 146520 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 146960 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 147640 mode A2 skill -1 landed_was 1
+USE id 2 t 147920 mode A1 skill 156 landed_was 0
+FH id 2 t 148120 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 148440 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 148720 mode A2 skill -1 landed_was 0
+FH id 2 t 148880 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 149560 mode A1 skill -1 landed_was 1
+USE id 1 t 149800 mode A1 skill -1 landed_was 0
+USE id 2 t 150720 mode A1 skill -1 landed_was 0
+USE id 1 t 150960 mode A2 skill -1 landed_was 0
+USE id 2 t 151880 mode A1 skill -1 landed_was 0
+USE id 1 t 152440 mode A1 skill 156 landed_was 0
+FH id 1 t 152640 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 152960 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 153040 mode A1 skill -1 landed_was 0
+FH id 1 t 153400 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 154080 mode A1 skill -1 landed_was 1
+USE id 2 t 154600 mode A1 skill 156 landed_was 0
+FH id 2 t 154800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 155120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 155560 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 155840 mode A2 skill -1 landed_was 0
+USE id 2 t 156240 mode A1 skill -1 landed_was 0
+USE id 1 t 156920 mode A1 skill -1 landed_was 0
+USE id 2 t 157400 mode A1 skill -1 landed_was 0
+USE id 1 t 158480 mode A1 skill 156 landed_was 0
+USE id 2 t 158560 mode A2 skill -1 landed_was 0
+FH id 1 t 158680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 159000 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 159440 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 159640 mode A2 skill -1 landed_was 0
+USE id 1 t 160120 mode A1 skill -1 landed_was 0
+USE id 2 t 161120 mode A1 skill 156 landed_was 0
+USE id 1 t 161280 mode A2 skill -1 landed_was 0
+FH id 2 t 161320 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 161640 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 162080 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 162760 mode A1 skill -1 landed_was 1
+USE id 2 t 163920 mode A1 skill -1 landed_was 0
+USE id 1 t 163960 mode A1 skill 156 landed_was 0
+FH id 1 t 164160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 164480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 164920 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 165080 mode A2 skill -1 landed_was 0
+USE id 1 t 165600 mode A1 skill -1 landed_was 0
+USE id 2 t 166160 mode A1 skill -1 landed_was 0
+USE id 1 t 166760 mode A2 skill -1 landed_was 0
+USE id 2 t 167720 mode A1 skill 156 landed_was 0
+USE id 1 t 167840 mode A1 skill -1 landed_was 0
+FH id 2 t 167920 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 168240 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 2 t 168680 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 169000 mode A1 skill -1 landed_was 0
+USE id 2 t 169360 mode A2 skill -1 landed_was 1
+USE id 2 t 170440 mode A2 skill -1 landed_was 0
+USE id 1 t 170560 mode A1 skill 156 landed_was 0
+FH id 1 t 170760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 171080 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 1 t 171520 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 171520 mode A2 skill -1 landed_was 0
+USE id 1 t 172200 mode A1 skill -1 landed_was 1
+USE id 2 t 172600 mode A2 skill -1 landed_was 0
+USE id 1 t 173360 mode A2 skill -1 landed_was 0
+USE id 2 t 174080 mode A1 skill 156 landed_was 0
+FH id 2 t 174280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 174440 mode A1 skill -1 landed_was 0
+FH id 2 t 174600 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 175040 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 175600 mode A2 skill -1 landed_was 0
+USE id 2 t 175720 mode A2 skill -1 landed_was 1
+USE id 2 t 176800 mode A2 skill -1 landed_was 0
+USE id 1 t 177080 mode A1 skill 156 landed_was 0
+FH id 1 t 177280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 177600 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 177880 mode A1 skill -1 landed_was 0
+FH id 1 t 178040 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 178720 mode A2 skill -1 landed_was 1
+USE id 2 t 179040 mode A2 skill -1 landed_was 0
+USE id 1 t 179800 mode A1 skill -1 landed_was 0
+USE id 2 t 180520 mode A1 skill 156 landed_was 0
+FH id 2 t 180720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 180960 mode A1 skill -1 landed_was 0
+FH id 2 t 181040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 181480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 182120 mode A2 skill -1 landed_was 0
+USE id 2 t 182760 mode A1 skill -1 landed_was 0
+USE id 1 t 183600 mode A1 skill 156 landed_was 0
+FH id 1 t 183800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 183920 mode A1 skill -1 landed_was 0
+FH id 1 t 184120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 184560 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 2 t 185080 mode A2 skill -1 landed_was 0
+USE id 1 t 185240 mode A1 skill -1 landed_was 1
+USE id 1 t 186400 mode A2 skill -1 landed_was 0
+USE id 2 t 186560 mode A1 skill 156 landed_was 0
+FH id 2 t 186760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 187080 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 187480 mode A2 skill -1 landed_was 0
+FH id 2 t 187520 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 188200 mode A1 skill -1 landed_was 1
+USE id 1 t 188560 mode A1 skill -1 landed_was 0
+USE id 2 t 189960 mode A2 skill -1 landed_was 0
+USE id 1 t 190120 mode A1 skill 156 landed_was 0
+FH id 1 t 190320 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 190640 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 191040 mode A2 skill -1 landed_was 0
+FH id 1 t 191080 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 191760 mode A1 skill -1 landed_was 1
+USE id 2 t 192520 mode A1 skill 156 landed_was 0
+FH id 2 t 192720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 192920 mode A1 skill -1 landed_was 0
+FH id 2 t 193040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 193480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 194080 mode A1 skill -1 landed_was 0
+USE id 2 t 194160 mode A1 skill -1 landed_was 1
+USE id 1 t 195240 mode A2 skill -1 landed_was 0
+USE id 2 t 195320 mode A1 skill -1 landed_was 0
+USE id 2 t 196480 mode A2 skill -1 landed_was 0
+USE id 1 t 196720 mode A1 skill 156 landed_was 0
+FH id 1 t 196920 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 197240 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 197560 mode A2 skill -1 landed_was 0
+FH id 1 t 197680 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 198360 mode A2 skill -1 landed_was 1
+USE id 2 t 199040 mode A1 skill 156 landed_was 0
+FH id 2 t 199240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 199440 mode A1 skill -1 landed_was 0
+FH id 2 t 199560 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 200000 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 200600 mode A1 skill -1 landed_was 0
+USE id 2 t 200680 mode A2 skill -1 landed_was 1
+USE id 1 t 201760 mode A2 skill -1 landed_was 0
+USE id 2 t 201760 mode A1 skill -1 landed_was 0
+USE id 2 t 202920 mode A2 skill -1 landed_was 0
+USE id 1 t 203240 mode A1 skill 156 landed_was 0
+FH id 1 t 203440 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 203760 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 204000 mode A1 skill -1 landed_was 0
+FH id 1 t 204200 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 204880 mode A2 skill -1 landed_was 0
+USE id 2 t 205560 mode A1 skill 156 landed_was 0
+FH id 2 t 205760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 205960 mode A2 skill -1 landed_was 0
+FH id 2 t 206080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 206520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 207040 mode A2 skill -1 landed_was 0
+USE id 2 t 207200 mode A2 skill -1 landed_was 1
+USE id 1 t 208120 mode A2 skill -1 landed_was 0
+USE id 2 t 208880 mode A1 skill -1 landed_was 0
+USE id 1 t 209600 mode A1 skill 156 landed_was 0
+FH id 1 t 209800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 210040 mode A1 skill -1 landed_was 0
+FH id 1 t 210120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 210560 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 211240 mode A1 skill -1 landed_was 0
+USE id 2 t 211600 mode A1 skill 156 landed_was 0
+FH id 2 t 211800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 212120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 212400 mode A1 skill -1 landed_was 0
+FH id 2 t 212560 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 213240 mode A2 skill -1 landed_was 1
+USE id 1 t 213560 mode A2 skill -1 landed_was 0
+USE id 2 t 214320 mode A2 skill -1 landed_was 0
+USE id 2 t 215400 mode A1 skill -1 landed_was 0
+USE id 1 t 215640 mode A1 skill 156 landed_was 0
+FH id 1 t 215840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 216160 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 216560 mode A2 skill -1 landed_was 0
+FH id 1 t 216600 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 217280 mode A2 skill -1 landed_was 0
+USE id 2 t 218040 mode A1 skill 156 landed_was 0
+FH id 2 t 218240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 218360 mode A2 skill -1 landed_was 0
+FH id 2 t 218560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 219000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 219440 mode A1 skill -1 landed_was 0
+USE id 2 t 219680 mode A2 skill -1 landed_was 0
+USE id 1 t 220600 mode A1 skill -1 landed_was 0
+USE id 2 t 220760 mode A1 skill -1 landed_was 0
+USE id 2 t 221920 mode A2 skill -1 landed_was 0
+USE id 1 t 222160 mode A1 skill 156 landed_was 0
+FH id 1 t 222360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 222680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 223000 mode A1 skill -1 landed_was 0
+FH id 1 t 223120 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 223800 mode A2 skill -1 landed_was 0
+USE id 2 t 224560 mode A1 skill 156 landed_was 0
+FH id 2 t 224760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 224880 mode A2 skill -1 landed_was 0
+FH id 2 t 225080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 225520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 225960 mode A1 skill -1 landed_was 0
+USE id 2 t 226200 mode A1 skill -1 landed_was 0
+USE id 1 t 227120 mode A2 skill -1 landed_was 0
+USE id 2 t 227360 mode A1 skill -1 landed_was 0
+USE id 2 t 228520 mode A1 skill -1 landed_was 0
+USE id 1 t 228600 mode A1 skill 156 landed_was 0
+FH id 1 t 228800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 229120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 229560 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 229680 mode A1 skill -1 landed_was 0
+USE id 1 t 230240 mode A2 skill -1 landed_was 1
+USE id 2 t 231240 mode A1 skill 156 landed_was 0
+USE id 1 t 231320 mode A1 skill -1 landed_was 0
+FH id 2 t 231440 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 231760 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 232200 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 232880 mode A1 skill -1 landed_was 0
+USE id 1 t 233080 mode A1 skill -1 landed_was 0
+USE id 2 t 234040 mode A1 skill -1 landed_was 0
+USE id 1 t 234640 mode A1 skill 156 landed_was 0
+FH id 1 t 234840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 235160 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 235200 mode A2 skill -1 landed_was 0
+FH id 1 t 235600 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 236280 mode A2 skill -1 landed_was 0
+USE id 2 t 236280 mode A2 skill -1 landed_was 0
+USE id 1 t 237360 mode A1 skill -1 landed_was 0
+USE id 2 t 237760 mode A1 skill 156 landed_was 0
+FH id 2 t 237960 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 238280 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 238520 mode A1 skill -1 landed_was 0
+FH id 2 t 238720 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 239400 mode A2 skill -1 landed_was 1
+USE id 1 t 239680 mode A2 skill -1 landed_was 0
+USE id 2 t 240480 mode A1 skill -1 landed_was 0
+USE id 1 t 241160 mode A1 skill 156 landed_was 0
+FH id 1 t 241360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 241640 mode A2 skill -1 landed_was 0
+FH id 1 t 241680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 242120 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 242720 mode A2 skill -1 landed_was 0
+USE id 1 t 242800 mode A2 skill -1 landed_was 0
+USE id 1 t 243880 mode A2 skill -1 landed_was 0
+USE id 2 t 244200 mode A1 skill 156 landed_was 0
+FH id 2 t 244400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 244720 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 244960 mode A2 skill -1 landed_was 0
+FH id 2 t 245160 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 245840 mode A2 skill -1 landed_was 0
+USE id 1 t 246040 mode A2 skill -1 landed_was 0
+USE id 2 t 246920 mode A2 skill -1 landed_was 0
+USE id 1 t 247520 mode A1 skill 156 landed_was 0
+FH id 1 t 247720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 248000 mode A2 skill -1 landed_was 0
+FH id 1 t 248040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 248480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 249080 mode A1 skill -1 landed_was 0
+USE id 1 t 249160 mode A2 skill -1 landed_was 1
+USE id 1 t 250240 mode A1 skill -1 landed_was 0
+USE id 2 t 250640 mode A1 skill 156 landed_was 0
+FH id 2 t 250840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 251160 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 251400 mode A1 skill -1 landed_was 0
+FH id 2 t 251600 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 2 t 252280 mode A2 skill -1 landed_was 1
+USE id 1 t 252560 mode A1 skill -1 landed_was 0
+USE id 2 t 253360 mode A2 skill -1 landed_was 0
+USE id 1 t 254120 mode A1 skill 156 landed_was 0
+FH id 1 t 254320 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 254440 mode A2 skill -1 landed_was 0
+FH id 1 t 254640 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 1 t 255080 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 2 t 255520 mode A2 skill -1 landed_was 0
+USE id 1 t 255760 mode A1 skill -1 landed_was 1
+USE id 2 t 257000 mode A1 skill 156 landed_was 0
+FH id 2 t 257200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 257520 mode A2 skill -1 landed_was 0
+FH id 2 t 257520 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+FH id 2 t 257960 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 258600 mode A1 skill -1 landed_was 0
+USE id 2 t 258640 mode A2 skill -1 landed_was 1
+USE id 2 t 259720 mode A1 skill -1 landed_was 0
+USE id 1 t 260160 mode A1 skill 156 landed_was 0
+FH id 1 t 260360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 260680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 260880 mode A2 skill -1 landed_was 0
+FH id 1 t 261120 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 261800 mode A2 skill -1 landed_was 0
+USE id 2 t 261960 mode A1 skill -1 landed_was 0
+USE id 1 t 263480 mode A2 skill -1 landed_was 0
+USE id 2 t 263520 mode A1 skill 156 landed_was 0
+FH id 2 t 263720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 264040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 264480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 264560 mode A2 skill -1 landed_was 0
+USE id 2 t 265160 mode A1 skill -1 landed_was 0
+USE id 1 t 266040 mode A1 skill 156 landed_was 0
+FH id 1 t 266240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 266320 mode A2 skill -1 landed_was 0
+FH id 1 t 266560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 267000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 267400 mode A1 skill -1 landed_was 0
+USE id 1 t 267680 mode A1 skill -1 landed_was 0
+USE id 2 t 268560 mode A2 skill -1 landed_was 0
+USE id 1 t 268840 mode A1 skill -1 landed_was 0
+USE id 1 t 270000 mode A2 skill -1 landed_was 0
+USE id 2 t 270040 mode A1 skill 156 landed_was 0
+FH id 2 t 270240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 270560 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 2 t 271000 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 271080 mode A1 skill -1 landed_was 0
+USE id 2 t 271680 mode A2 skill -1 landed_was 1
+USE id 1 t 272640 mode A1 skill 156 landed_was 0
+USE id 2 t 272760 mode A1 skill -1 landed_was 0
+FH id 1 t 272840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 273160 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 273600 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 273920 mode A1 skill -1 landed_was 0
+USE id 1 t 274280 mode A1 skill -1 landed_was 1
+USE id 2 t 275080 mode A1 skill -1 landed_was 0
+USE id 1 t 275440 mode A1 skill -1 landed_was 0
+USE id 1 t 276600 mode A2 skill -1 landed_was 0
+USE id 2 t 276640 mode A1 skill 156 landed_was 0
+FH id 2 t 276840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 277160 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 277600 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 277680 mode A2 skill -1 landed_was 0
+USE id 2 t 278280 mode A1 skill -1 landed_was 1
+USE id 1 t 279160 mode A1 skill 156 landed_was 0
+FH id 1 t 279360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 279440 mode A1 skill -1 landed_was 0
+FH id 1 t 279680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 280120 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 280600 mode A2 skill -1 landed_was 0
+USE id 1 t 280800 mode A1 skill -1 landed_was 0
+USE id 2 t 281680 mode A1 skill -1 landed_was 0
+USE id 1 t 281960 mode A2 skill -1 landed_was 0
+USE id 1 t 283040 mode A2 skill -1 landed_was 0
+USE id 2 t 283240 mode A1 skill 156 landed_was 0
+FH id 2 t 283440 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 283760 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 284120 mode A2 skill -1 landed_was 0
+FH id 2 t 284200 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 284880 mode A2 skill -1 landed_was 1
+USE id 1 t 285600 mode A1 skill 156 landed_was 0
+FH id 1 t 285800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 285960 mode A2 skill -1 landed_was 0
+FH id 1 t 286120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 286560 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 287040 mode A2 skill -1 landed_was 0
+USE id 1 t 287240 mode A1 skill -1 landed_was 0
+USE id 2 t 288120 mode A1 skill -1 landed_was 0
+USE id 1 t 288400 mode A1 skill -1 landed_was 0
+USE id 1 t 289560 mode A2 skill -1 landed_was 0
+USE id 2 t 289680 mode A1 skill 156 landed_was 0
+FH id 2 t 289880 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 290200 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 290640 mode A1 skill -1 landed_was 0
+FH id 2 t 290640 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 291320 mode A2 skill -1 landed_was 1
+USE id 1 t 292200 mode A1 skill 156 landed_was 0
+FH id 1 t 292400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 292400 mode A2 skill -1 landed_was 0
+FH id 1 t 292720 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 293160 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 293480 mode A1 skill -1 landed_was 0
+USE id 1 t 293840 mode A2 skill -1 landed_was 1
+USE id 2 t 294640 mode A1 skill -1 landed_was 0
+USE id 1 t 294920 mode A2 skill -1 landed_was 0
+USE id 2 t 296200 mode A1 skill 156 landed_was 0
+FH id 2 t 296400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 296600 mode A2 skill -1 landed_was 0
+FH id 2 t 296720 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 297160 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 297840 mode A1 skill -1 landed_was 1
+USE id 1 t 298080 mode A1 skill 156 landed_was 0
+FH id 1 t 298280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 298600 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 299000 mode A2 skill -1 landed_was 0
+FH id 1 t 299040 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 299720 mode A1 skill -1 landed_was 0
+USE id 2 t 300080 mode A2 skill -1 landed_was 0
+USE id 1 t 300880 mode A1 skill -1 landed_was 0
+USE id 2 t 301160 mode A2 skill -1 landed_was 0
+USE id 1 t 302040 mode A1 skill -1 landed_was 0
+USE id 2 t 302640 mode A1 skill 156 landed_was 0
+FH id 2 t 302840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 303160 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 303200 mode A2 skill -1 landed_was 0
+FH id 2 t 303600 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 304280 mode A1 skill -1 landed_was 1
+USE id 1 t 304680 mode A1 skill 156 landed_was 0
+FH id 1 t 304880 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 305200 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 2 t 305440 mode A1 skill -1 landed_was 0
+FH id 1 t 305640 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 306320 mode A1 skill -1 landed_was 1
+USE id 2 t 306600 mode A2 skill -1 landed_was 0
+USE id 1 t 307480 mode A2 skill -1 landed_was 0
+USE id 2 t 307680 mode A1 skill -1 landed_was 0
+USE id 1 t 308560 mode A2 skill -1 landed_was 0
+USE id 2 t 309240 mode A1 skill 156 landed_was 0
+FH id 2 t 309440 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 309640 mode A1 skill -1 landed_was 0
+FH id 2 t 309760 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 310200 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 310880 mode A1 skill -1 landed_was 0
+USE id 1 t 311200 mode A1 skill 156 landed_was 0
+FH id 1 t 311400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 311720 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 312040 mode A2 skill -1 landed_was 0
+FH id 1 t 312160 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 312840 mode A2 skill -1 landed_was 0
+USE id 2 t 313120 mode A1 skill -1 landed_was 0
+USE id 1 t 313920 mode A2 skill -1 landed_was 0
+USE id 2 t 314280 mode A1 skill -1 landed_was 0
+USE id 2 t 315840 mode A1 skill 156 landed_was 0
+FH id 2 t 316040 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 316360 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 316600 mode A1 skill 156 landed_was 0
+FH id 1 t 316800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 316800 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 317120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 317480 mode A1 skill -1 landed_was 0
+FH id 1 t 317560 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 318240 mode A1 skill -1 landed_was 0
+USE id 2 t 318640 mode A2 skill -1 landed_was 0
+USE id 1 t 319400 mode A1 skill -1 landed_was 0
+USE id 2 t 320320 mode A2 skill -1 landed_was 0
+USE id 1 t 320560 mode A1 skill -1 landed_was 0
+USE id 1 t 321720 mode A1 skill -1 landed_was 0
+USE id 2 t 321800 mode A1 skill 156 landed_was 0
+FH id 2 t 322000 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 322320 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 2 t 322760 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 323280 mode A1 skill 156 landed_was 0
+USE id 2 t 323440 mode A1 skill -1 landed_was 1
+FH id 1 t 323480 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 323800 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+FH id 1 t 324240 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 324600 mode A1 skill -1 landed_was 0
+USE id 1 t 324920 mode A2 skill -1 landed_was 1
+USE id 2 t 325760 mode A2 skill -1 landed_was 0
+USE id 1 t 326000 mode A1 skill -1 landed_was 0
+USE id 2 t 326840 mode A2 skill -1 landed_was 0
+USE id 1 t 327160 mode A2 skill -1 landed_was 0
+USE id 1 t 328240 mode A1 skill -1 landed_was 0
+USE id 2 t 328320 mode A1 skill 156 landed_was 0
+FH id 2 t 328520 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 328840 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 329280 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 329800 mode A1 skill 156 landed_was 0
+USE id 2 t 329960 mode A1 skill -1 landed_was 0
+FH id 1 t 330000 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 330320 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 330760 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 331120 mode A1 skill -1 landed_was 0
+USE id 1 t 331440 mode A2 skill -1 landed_was 1
+USE id 2 t 332280 mode A2 skill -1 landed_was 0
+USE id 1 t 332520 mode A1 skill -1 landed_was 0
+USE id 2 t 333360 mode A1 skill -1 landed_was 0
+USE id 1 t 333680 mode A1 skill -1 landed_was 0
+USE id 1 t 334840 mode A2 skill -1 landed_was 0
+USE id 2 t 334920 mode A1 skill 156 landed_was 0
+FH id 2 t 335120 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 335440 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 2 t 335880 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 336320 mode A1 skill 156 landed_was 0
+FH id 1 t 336520 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 336560 mode A1 skill -1 landed_was 1
+FH id 1 t 336840 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 337280 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 337720 mode A2 skill -1 landed_was 0
+USE id 1 t 337960 mode A2 skill -1 landed_was 1
+USE id 2 t 338800 mode A1 skill -1 landed_was 0
+USE id 1 t 339040 mode A2 skill -1 landed_was 0
+USE id 2 t 339960 mode A1 skill -1 landed_was 0
+USE id 1 t 340120 mode A2 skill -1 landed_was 0
+USE id 1 t 341200 mode A2 skill -1 landed_was 0
+USE id 2 t 341520 mode A1 skill 156 landed_was 0
+FH id 2 t 341720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 342040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 342480 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 342680 mode A1 skill 156 landed_was 0
+FH id 1 t 342880 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 343160 mode A2 skill -1 landed_was 1
+FH id 1 t 343200 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 343640 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 344240 mode A1 skill -1 landed_was 0
+USE id 1 t 344320 mode A2 skill -1 landed_was 0
+USE id 2 t 345400 mode A1 skill -1 landed_was 0
+USE id 1 t 346000 mode A2 skill -1 landed_was 0
+USE id 2 t 346560 mode A2 skill -1 landed_was 0
+USE id 1 t 347080 mode A1 skill -1 landed_was 0
+USE id 2 t 348040 mode A1 skill 156 landed_was 0
+FH id 2 t 348240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 348560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 348640 mode A1 skill 156 landed_was 0
+FH id 1 t 348840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 349000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 349160 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 1 t 349600 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 349680 mode A2 skill -1 landed_was 0
+USE id 1 t 350280 mode A1 skill -1 landed_was 1
+USE id 2 t 350760 mode A1 skill -1 landed_was 0
+USE id 1 t 351440 mode A1 skill -1 landed_was 0
+USE id 2 t 351920 mode A1 skill -1 landed_was 0
+USE id 1 t 352600 mode A1 skill -1 landed_was 0
+USE id 2 t 353080 mode A2 skill -1 landed_was 0
+USE id 1 t 353760 mode A1 skill -1 landed_was 0
+USE id 2 t 354560 mode A1 skill 156 landed_was 0
+FH id 2 t 354760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 355080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 355320 mode A1 skill 156 landed_was 0
+FH id 1 t 355520 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 355520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 355840 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 356200 mode A2 skill -1 landed_was 0
+FH id 1 t 356280 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 356960 mode A1 skill -1 landed_was 0
+USE id 2 t 357280 mode A1 skill -1 landed_was 0
+USE id 1 t 358120 mode A2 skill -1 landed_was 0
+USE id 2 t 358440 mode A1 skill -1 landed_was 0
+USE id 1 t 359200 mode A2 skill -1 landed_was 0
+USE id 2 t 359600 mode A2 skill -1 landed_was 0
+USE id 1 t 360280 mode A2 skill -1 landed_was 0
+USE id 2 t 361080 mode A1 skill 156 landed_was 0
+FH id 2 t 361280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 361600 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 361760 mode A1 skill 156 landed_was 0
+FH id 1 t 361960 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 362040 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 362280 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 362720 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 362720 mode A2 skill -1 landed_was 1
+USE id 1 t 363400 mode A1 skill -1 landed_was 0
+USE id 2 t 363800 mode A1 skill -1 landed_was 0
+USE id 1 t 364560 mode A1 skill -1 landed_was 0
+USE id 2 t 364960 mode A1 skill -1 landed_was 0
+USE id 1 t 365720 mode A1 skill -1 landed_was 0
+USE id 2 t 366120 mode A1 skill -1 landed_was 0
+USE id 1 t 366880 mode A1 skill -1 landed_was 0
+USE id 2 t 367680 mode A1 skill 156 landed_was 0
+FH id 2 t 367880 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 368200 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 368440 mode A1 skill 156 landed_was 0
+FH id 1 t 368640 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 368640 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 368960 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 369320 mode A1 skill -1 landed_was 0
+FH id 1 t 369400 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 370080 mode A2 skill -1 landed_was 0
+USE id 2 t 370480 mode A1 skill -1 landed_was 0
+USE id 1 t 371160 mode A2 skill -1 landed_was 0
+USE id 2 t 371640 mode A2 skill -1 landed_was 0
+USE id 1 t 372240 mode A2 skill -1 landed_was 0
+USE id 2 t 372720 mode A2 skill -1 landed_was 0
+USE id 1 t 373320 mode A2 skill -1 landed_was 0
+USE id 2 t 374200 mode A1 skill 156 landed_was 0
+FH id 2 t 374400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 374720 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 374800 mode A1 skill 156 landed_was 0
+FH id 1 t 375000 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 375160 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 375320 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 375760 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 375840 mode A1 skill -1 landed_was 1
+USE id 1 t 376440 mode A2 skill -1 landed_was 0
+USE id 2 t 377000 mode A2 skill -1 landed_was 0
+USE id 1 t 377520 mode A1 skill -1 landed_was 0
+USE id 2 t 378080 mode A2 skill -1 landed_was 0
+USE id 1 t 378680 mode A1 skill -1 landed_was 0
+USE id 2 t 379160 mode A2 skill -1 landed_was 0
+USE id 1 t 379840 mode A1 skill -1 landed_was 0
+USE id 2 t 380640 mode A1 skill 156 landed_was 0
+FH id 2 t 380840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 381160 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 381400 mode A1 skill 156 landed_was 0
+FH id 1 t 381600 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 381600 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 381920 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 382280 mode A2 skill -1 landed_was 0
+FH id 1 t 382360 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 383040 mode A1 skill -1 landed_was 1
+USE id 2 t 383360 mode A2 skill -1 landed_was 0
+USE id 1 t 384200 mode A1 skill -1 landed_was 0
+USE id 2 t 384440 mode A2 skill -1 landed_was 0
+USE id 1 t 385360 mode A2 skill -1 landed_was 0
+USE id 2 t 385520 mode A2 skill -1 landed_was 0
+USE id 1 t 386440 mode A2 skill -1 landed_was 0
+USE id 2 t 387000 mode A1 skill 156 landed_was 0
+FH id 2 t 387200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 387520 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 387920 mode A1 skill 156 landed_was 0
+FH id 2 t 387960 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 1 t 388120 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 388440 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 388880 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 389240 mode A2 skill -1 landed_was 1
+USE id 1 t 389560 mode A1 skill -1 landed_was 1
+USE id 2 t 390320 mode A1 skill -1 landed_was 0
+USE id 1 t 390720 mode A1 skill -1 landed_was 0
+USE id 2 t 391480 mode A2 skill -1 landed_was 0
+USE id 1 t 391880 mode A2 skill -1 landed_was 0
+USE id 1 t 392960 mode A1 skill -1 landed_was 0
+USE id 2 t 392960 mode A1 skill 156 landed_was 0
+FH id 2 t 393160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 393480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 393920 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 394520 mode A1 skill 156 landed_was 0
+USE id 2 t 394600 mode A1 skill -1 landed_was 1
+FH id 1 t 394720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 395040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 395480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 395760 mode A2 skill -1 landed_was 0
+USE id 1 t 396160 mode A2 skill -1 landed_was 0
+USE id 2 t 396840 mode A1 skill -1 landed_was 0
+USE id 1 t 397240 mode A1 skill -1 landed_was 0
+USE id 2 t 398000 mode A1 skill -1 landed_was 0
+USE id 1 t 398400 mode A2 skill -1 landed_was 0
+USE id 1 t 399480 mode A1 skill -1 landed_was 0
+USE id 2 t 399560 mode A1 skill 156 landed_was 0
+FH id 2 t 399760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 400080 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 400520 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 401040 mode A1 skill 156 landed_was 0
+USE id 2 t 401200 mode A2 skill -1 landed_was 1
+FH id 1 t 401240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 401560 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 1 t 402000 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 402280 mode A2 skill -1 landed_was 0
+USE id 1 t 402680 mode A1 skill -1 landed_was 1
+USE id 2 t 403360 mode A2 skill -1 landed_was 0
+USE id 1 t 403840 mode A2 skill -1 landed_was 0
+USE id 1 t 404920 mode A2 skill -1 landed_was 0
+USE id 2 t 405440 mode A1 skill 156 landed_was 0
+FH id 2 t 405640 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 405960 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 406000 mode A2 skill -1 landed_was 0
+FH id 2 t 406400 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 407080 mode A2 skill -1 landed_was 0
+USE id 1 t 407480 mode A1 skill 156 landed_was 0
+FH id 1 t 407680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 408000 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 408160 mode A2 skill -1 landed_was 0
+FH id 1 t 408440 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 409120 mode A2 skill -1 landed_was 1
+USE id 2 t 409240 mode A1 skill -1 landed_was 0
+USE id 1 t 410200 mode A2 skill -1 landed_was 0
+USE id 2 t 410400 mode A2 skill -1 landed_was 0
+USE id 1 t 411280 mode A1 skill -1 landed_was 0
+USE id 2 t 411880 mode A1 skill 156 landed_was 0
+FH id 2 t 412080 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 412400 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 412440 mode A1 skill -1 landed_was 0
+FH id 2 t 412840 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 413520 mode A2 skill -1 landed_was 1
+USE id 1 t 414000 mode A1 skill 156 landed_was 0
+FH id 1 t 414200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 414520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 414960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 415200 mode A2 skill -1 landed_was 0
+USE id 1 t 415640 mode A1 skill -1 landed_was 1
+USE id 2 t 416280 mode A1 skill -1 landed_was 0
+USE id 1 t 416800 mode A2 skill -1 landed_was 0
+USE id 2 t 417840 mode A1 skill 156 landed_was 0
+USE id 1 t 417880 mode A1 skill -1 landed_was 0
+FH id 2 t 418040 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 418360 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 418800 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 419040 mode A2 skill -1 landed_was 0
+USE id 2 t 419480 mode A2 skill -1 landed_was 1
+USE id 1 t 420520 mode A1 skill 156 landed_was 0
+USE id 2 t 420560 mode A2 skill -1 landed_was 0
+FH id 1 t 420720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 421040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 421480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 421640 mode A2 skill -1 landed_was 0
+USE id 1 t 422160 mode A1 skill -1 landed_was 0
+USE id 2 t 422720 mode A1 skill -1 landed_was 0
+USE id 1 t 423320 mode A1 skill -1 landed_was 0
+USE id 2 t 424280 mode A1 skill 156 landed_was 0
+USE id 1 t 424480 mode A2 skill -1 landed_was 0
+FH id 2 t 424480 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 424800 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 425240 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 425560 mode A2 skill -1 landed_was 0
+USE id 2 t 425920 mode A2 skill -1 landed_was 1
+USE id 2 t 427000 mode A2 skill -1 landed_was 0
+USE id 1 t 427040 mode A1 skill 156 landed_was 0
+FH id 1 t 427240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 427560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 428000 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 428080 mode A1 skill -1 landed_was 0
+USE id 1 t 428680 mode A2 skill -1 landed_was 1
+USE id 2 t 429240 mode A2 skill -1 landed_was 0
+USE id 1 t 429760 mode A2 skill -1 landed_was 0
+USE id 2 t 430720 mode A1 skill 156 landed_was 0
+USE id 1 t 430840 mode A2 skill -1 landed_was 0
+FH id 2 t 430920 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 431240 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 431680 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 431920 mode A1 skill -1 landed_was 0
+USE id 2 t 432360 mode A1 skill -1 landed_was 1
+USE id 1 t 433480 mode A1 skill 156 landed_was 0
+USE id 2 t 433520 mode A2 skill -1 landed_was 0
+FH id 1 t 433680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 434000 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 434440 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 2 t 434600 mode A2 skill -1 landed_was 0
+USE id 1 t 435120 mode A1 skill -1 landed_was 1
+USE id 2 t 435680 mode A2 skill -1 landed_was 0
+USE id 2 t 437160 mode A1 skill 156 landed_was 0
+FH id 2 t 437360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 437480 mode A2 skill -1 landed_was 0
+FH id 2 t 437680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 438120 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 438800 mode A2 skill -1 landed_was 1
+USE id 1 t 438960 mode A1 skill 156 landed_was 0
+FH id 1 t 439160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 439480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 439880 mode A1 skill -1 landed_was 0
+FH id 1 t 439920 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 440600 mode A1 skill -1 landed_was 0
+USE id 2 t 441040 mode A1 skill -1 landed_was 0
+USE id 1 t 441760 mode A1 skill -1 landed_was 0
+USE id 2 t 442200 mode A2 skill -1 landed_was 0
+USE id 1 t 442920 mode A2 skill -1 landed_was 0
+USE id 2 t 443680 mode A1 skill 156 landed_was 0
+FH id 2 t 443880 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 444000 mode A2 skill -1 landed_was 0
+FH id 2 t 444200 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 444640 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 445320 mode A2 skill -1 landed_was 1
+USE id 1 t 445480 mode A1 skill 156 landed_was 0
+FH id 1 t 445680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 446000 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 446400 mode A2 skill -1 landed_was 0
+FH id 1 t 446440 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 447120 mode A1 skill -1 landed_was 1
+USE id 2 t 447480 mode A1 skill -1 landed_was 0
+USE id 1 t 448280 mode A2 skill -1 landed_was 0
+USE id 2 t 448640 mode A1 skill -1 landed_was 0
+USE id 1 t 449360 mode A2 skill -1 landed_was 0
+USE id 2 t 450200 mode A1 skill 156 landed_was 0
+FH id 2 t 450400 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 450440 mode A1 skill -1 landed_was 0
+FH id 2 t 450720 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 451160 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 452000 mode A1 skill 156 landed_was 0
+FH id 1 t 452200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 452440 mode A2 skill -1 landed_was 0
+FH id 1 t 452520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 452960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 453520 mode A2 skill -1 landed_was 0
+USE id 1 t 453640 mode A2 skill -1 landed_was 0
+USE id 2 t 454600 mode A1 skill -1 landed_was 0
+USE id 1 t 454720 mode A1 skill -1 landed_was 0
+USE id 1 t 455880 mode A1 skill -1 landed_was 0
+USE id 2 t 456160 mode A1 skill 156 landed_was 0
+FH id 2 t 456360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 456680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 457040 mode A2 skill -1 landed_was 0
+FH id 2 t 457120 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 457800 mode A1 skill -1 landed_was 0
+USE id 1 t 458520 mode A1 skill 156 landed_was 0
+FH id 1 t 458720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 458960 mode A1 skill -1 landed_was 0
+FH id 1 t 459040 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 459480 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 2 t 460720 mode A1 skill -1 landed_was 0
+USE id 1 t 460760 mode A2 skill -1 landed_was 1
+USE id 1 t 461840 mode A2 skill -1 landed_was 0
+USE id 2 t 462280 mode A1 skill 156 landed_was 0
+FH id 2 t 462480 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 462800 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 463240 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 463920 mode A1 skill 156 landed_was 0
+USE id 2 t 463920 mode A2 skill -1 landed_was 0
+FH id 1 t 464120 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 464440 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 1 t 464880 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 465000 mode A2 skill -1 landed_was 0
+USE id 1 t 465560 mode A2 skill -1 landed_was 1
+USE id 2 t 466080 mode A1 skill -1 landed_was 0
+USE id 1 t 466640 mode A2 skill -1 landed_was 0
+USE id 2 t 467240 mode A1 skill -1 landed_was 0
+USE id 1 t 467720 mode A1 skill -1 landed_was 0
+USE id 2 t 468800 mode A1 skill 156 landed_was 0
+USE id 1 t 468880 mode A2 skill -1 landed_was 0
+FH id 2 t 469000 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 469320 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+FH id 2 t 469760 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 470360 mode A1 skill 156 landed_was 0
+USE id 2 t 470440 mode A2 skill -1 landed_was 1
+FH id 1 t 470560 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 470880 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 471320 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 471520 mode A1 skill -1 landed_was 0
+USE id 1 t 472000 mode A1 skill -1 landed_was 1
+USE id 2 t 472680 mode A1 skill -1 landed_was 0
+USE id 1 t 473160 mode A1 skill -1 landed_was 0
+USE id 2 t 473840 mode A1 skill -1 landed_was 0
+USE id 1 t 474320 mode A2 skill -1 landed_was 0
+USE id 1 t 475400 mode A1 skill -1 landed_was 0
+USE id 2 t 475400 mode A1 skill 156 landed_was 0
+FH id 2 t 475600 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 475920 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 476360 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 476960 mode A1 skill 156 landed_was 0
+USE id 2 t 477040 mode A1 skill -1 landed_was 0
+FH id 1 t 477160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 477480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 477920 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 478200 mode A1 skill -1 landed_was 0
+USE id 1 t 478600 mode A1 skill -1 landed_was 1
+USE id 2 t 479360 mode A1 skill -1 landed_was 0
+USE id 1 t 479760 mode A1 skill -1 landed_was 0
+USE id 2 t 480520 mode A2 skill -1 landed_was 0
+USE id 1 t 480920 mode A1 skill -1 landed_was 0
+USE id 2 t 482000 mode A1 skill 156 landed_was 0
+USE id 1 t 482080 mode A2 skill -1 landed_was 0
+FH id 2 t 482200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 482520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 482960 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 483560 mode A1 skill 156 landed_was 0
+FH id 1 t 483760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 484080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 484240 mode A1 skill -1 landed_was 1
+FH id 1 t 484520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 485200 mode A2 skill -1 landed_was 1
+USE id 2 t 485400 mode A1 skill -1 landed_was 0
+USE id 1 t 486280 mode A1 skill -1 landed_was 0
+USE id 2 t 486560 mode A1 skill -1 landed_was 0
+USE id 1 t 487440 mode A2 skill -1 landed_was 0
+USE id 2 t 488120 mode A1 skill 156 landed_was 0
+FH id 2 t 488320 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 488520 mode A1 skill -1 landed_was 0
+FH id 2 t 488640 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 489080 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 489760 mode A1 skill -1 landed_was 0
+USE id 1 t 490080 mode A1 skill 156 landed_was 0
+FH id 1 t 490280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 490600 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 490920 mode A1 skill -1 landed_was 0
+FH id 1 t 491040 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 491720 mode A2 skill -1 landed_was 0
+USE id 2 t 492080 mode A2 skill -1 landed_was 0
+USE id 1 t 492800 mode A2 skill -1 landed_was 0
+USE id 2 t 493160 mode A1 skill -1 landed_was 0
+USE id 1 t 493880 mode A1 skill -1 landed_was 0
+USE id 2 t 494720 mode A1 skill 156 landed_was 0
+FH id 2 t 494920 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 495040 mode A1 skill -1 landed_was 0
+FH id 2 t 495240 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 495680 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 496360 mode A1 skill -1 landed_was 0
+USE id 1 t 496600 mode A1 skill 156 landed_was 0
+FH id 1 t 496800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 497120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 497520 mode A1 skill -1 landed_was 0
+FH id 1 t 497560 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 1 t 498240 mode A1 skill -1 landed_was 1
+USE id 2 t 498680 mode A1 skill -1 landed_was 0
+USE id 1 t 499400 mode A2 skill -1 landed_was 0
+USE id 2 t 499840 mode A2 skill -1 landed_was 0
+USE id 1 t 500480 mode A1 skill -1 landed_was 0
+USE id 2 t 501320 mode A1 skill 156 landed_was 0
+FH id 2 t 501520 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 501640 mode A2 skill -1 landed_was 0
+FH id 2 t 501840 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 502280 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 502960 mode A1 skill -1 landed_was 1
+USE id 1 t 503120 mode A1 skill 156 landed_was 0
+FH id 1 t 503320 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 503640 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 504080 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 504120 mode A2 skill -1 landed_was 0
+USE id 1 t 504760 mode A1 skill -1 landed_was 0
+USE id 2 t 505200 mode A1 skill -1 landed_was 0
+USE id 1 t 505920 mode A2 skill -1 landed_was 0
+USE id 2 t 506360 mode A1 skill -1 landed_was 0
+USE id 1 t 507000 mode A1 skill -1 landed_was 0
+USE id 2 t 507920 mode A1 skill 156 landed_was 0
+FH id 2 t 508120 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 508440 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 508880 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 509160 mode A1 skill 156 landed_was 0
+FH id 1 t 509360 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 509560 mode A1 skill -1 landed_was 0
+FH id 1 t 509680 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 510120 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 510720 mode A2 skill -1 landed_was 0
+USE id 1 t 510800 mode A2 skill -1 landed_was 1
+USE id 2 t 511800 mode A2 skill -1 landed_was 0
+USE id 1 t 511880 mode A1 skill -1 landed_was 0
+USE id 2 t 512880 mode A2 skill -1 landed_was 0
+USE id 1 t 513040 mode A2 skill -1 landed_was 0
+USE id 1 t 514120 mode A2 skill -1 landed_was 0
+USE id 2 t 514360 mode A1 skill 156 landed_was 0
+FH id 2 t 514560 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 514880 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 515320 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 515600 mode A1 skill 156 landed_was 0
+FH id 1 t 515800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 516000 mode A1 skill -1 landed_was 1
+FH id 1 t 516120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 516560 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 517160 mode A1 skill -1 landed_was 0
+USE id 1 t 517240 mode A2 skill -1 landed_was 0
+USE id 1 t 518320 mode A2 skill -1 landed_was 0
+USE id 2 t 518320 mode A2 skill -1 landed_was 0
+USE id 1 t 519400 mode A2 skill -1 landed_was 0
+USE id 2 t 519400 mode A1 skill -1 landed_was 0
+USE id 1 t 520480 mode A2 skill -1 landed_was 0
+USE id 2 t 520960 mode A1 skill 156 landed_was 0
+FH id 2 t 521160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 521480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 521920 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 521960 mode A1 skill 156 landed_was 0
+FH id 1 t 522160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 522480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 522600 mode A1 skill -1 landed_was 0
+FH id 1 t 522920 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 523600 mode A2 skill -1 landed_was 0
+USE id 2 t 523760 mode A1 skill -1 landed_was 0
+USE id 1 t 524680 mode A1 skill -1 landed_was 0
+USE id 2 t 524920 mode A2 skill -1 landed_was 0
+USE id 1 t 525840 mode A2 skill -1 landed_was 0
+USE id 2 t 526000 mode A1 skill -1 landed_was 0
+USE id 1 t 526920 mode A2 skill -1 landed_was 0
+USE id 2 t 527560 mode A1 skill 156 landed_was 0
+FH id 2 t 527760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 528080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 528400 mode A1 skill 156 landed_was 0
+FH id 2 t 528520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 528600 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 528920 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 529200 mode A1 skill -1 landed_was 0
+FH id 1 t 529360 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 530040 mode A1 skill -1 landed_was 1
+USE id 2 t 530360 mode A2 skill -1 landed_was 0
+USE id 1 t 531200 mode A1 skill -1 landed_was 0
+USE id 2 t 531440 mode A2 skill -1 landed_was 0
+USE id 1 t 532360 mode A1 skill -1 landed_was 0
+USE id 2 t 532520 mode A2 skill -1 landed_was 0
+USE id 1 t 533520 mode A1 skill -1 landed_was 0
+USE id 2 t 534000 mode A1 skill 156 landed_was 0
+FH id 2 t 534200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 534520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 534960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 535080 mode A1 skill 156 landed_was 0
+FH id 1 t 535280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 535600 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 535640 mode A2 skill -1 landed_was 0
+FH id 1 t 536040 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 536720 mode A1 skill -1 landed_was 1
+USE id 2 t 536720 mode A2 skill -1 landed_was 0
+USE id 2 t 537800 mode A1 skill -1 landed_was 0
+USE id 1 t 537880 mode A2 skill -1 landed_was 0
+USE id 1 t 538960 mode A2 skill -1 landed_was 0
+USE id 2 t 538960 mode A2 skill -1 landed_was 0
+USE id 1 t 540040 mode A2 skill -1 landed_was 0
+USE id 2 t 540440 mode A1 skill 156 landed_was 0
+FH id 2 t 540640 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 540960 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 541400 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 541520 mode A1 skill 156 landed_was 0
+FH id 1 t 541720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 542040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 542080 mode A1 skill -1 landed_was 0
+FH id 1 t 542480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 543160 mode A2 skill -1 landed_was 0
+USE id 2 t 543240 mode A1 skill -1 landed_was 0
+USE id 1 t 544240 mode A1 skill -1 landed_was 0
+USE id 2 t 544400 mode A1 skill -1 landed_was 0
+USE id 1 t 545400 mode A2 skill -1 landed_was 0
+USE id 2 t 545560 mode A2 skill -1 landed_was 0
+USE id 1 t 546480 mode A2 skill -1 landed_was 0
+USE id 2 t 547040 mode A1 skill 156 landed_was 0
+FH id 2 t 547240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 547560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 547960 mode A1 skill 156 landed_was 0
+FH id 2 t 548000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 548160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 548480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 548680 mode A1 skill -1 landed_was 0
+FH id 1 t 548920 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 549840 mode A2 skill -1 landed_was 0
+USE id 1 t 550200 mode A1 skill -1 landed_was 0
+USE id 2 t 550920 mode A1 skill -1 landed_was 0
+USE id 1 t 551360 mode A2 skill -1 landed_was 0
+USE id 2 t 552080 mode A1 skill -1 landed_was 0
+USE id 1 t 553440 mode A1 skill 156 landed_was 0
+FH id 1 t 553640 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 553640 mode A1 skill 156 landed_was 0
+FH id 2 t 553840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 553960 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 554160 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 554400 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 554600 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 555080 mode A1 skill -1 landed_was 0
+USE id 2 t 555280 mode A2 skill -1 landed_was 1
+USE id 1 t 556240 mode A1 skill -1 landed_was 0
+USE id 2 t 556360 mode A2 skill -1 landed_was 0
+USE id 1 t 557400 mode A2 skill -1 landed_was 0
+USE id 2 t 557440 mode A2 skill -1 landed_was 0
+USE id 1 t 558480 mode A1 skill -1 landed_was 0
+USE id 2 t 558520 mode A2 skill -1 landed_was 0
+USE id 2 t 560000 mode A1 skill 156 landed_was 0
+USE id 1 t 560040 mode A1 skill 156 landed_was 0
+FH id 2 t 560200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 560240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 560520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 560560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 560960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 561000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 561640 mode A1 skill -1 landed_was 0
+USE id 1 t 561680 mode A2 skill -1 landed_was 0
+USE id 1 t 562760 mode A1 skill -1 landed_was 0
+USE id 2 t 563400 mode A1 skill -1 landed_was 0
+USE id 1 t 563920 mode A2 skill -1 landed_was 0
+USE id 2 t 564560 mode A1 skill -1 landed_was 0
+USE id 1 t 566000 mode A1 skill 156 landed_was 0
+USE id 2 t 566120 mode A1 skill 156 landed_was 0
+FH id 1 t 566200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 566320 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 566520 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+FH id 2 t 566640 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 1 t 566960 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 567080 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 567640 mode A2 skill -1 landed_was 1
+USE id 2 t 567760 mode A2 skill -1 landed_was 1
+USE id 1 t 568720 mode A1 skill -1 landed_was 0
+USE id 2 t 568840 mode A2 skill -1 landed_was 0
+USE id 1 t 569880 mode A1 skill -1 landed_was 0
+USE id 2 t 569920 mode A1 skill -1 landed_was 0
+USE id 1 t 571040 mode A2 skill -1 landed_was 0
+USE id 2 t 571080 mode A1 skill -1 landed_was 0
+USE id 1 t 572520 mode A1 skill 156 landed_was 0
+USE id 2 t 572640 mode A1 skill 156 landed_was 0
+FH id 1 t 572720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 572840 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 573040 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 573160 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 573480 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 573600 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 1 t 574160 mode A2 skill -1 landed_was 1
+USE id 2 t 574280 mode A2 skill -1 landed_was 1
+USE id 1 t 575240 mode A1 skill -1 landed_was 0
+USE id 2 t 575360 mode A2 skill -1 landed_was 0
+USE id 1 t 576400 mode A2 skill -1 landed_was 0
+USE id 2 t 576440 mode A1 skill -1 landed_was 0
+USE id 1 t 578480 mode A1 skill 156 landed_was 0
+USE id 2 t 578600 mode A1 skill 156 landed_was 0
+FH id 1 t 578680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 578800 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 579000 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+FH id 2 t 579120 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 579440 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 579560 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 580240 mode A1 skill -1 landed_was 0
+USE id 1 t 580720 mode A1 skill -1 landed_was 1
+USE id 2 t 581400 mode A2 skill -1 landed_was 0
+USE id 1 t 581880 mode A1 skill -1 landed_was 0
+USE id 2 t 582480 mode A2 skill -1 landed_was 0
+USE id 1 t 583040 mode A2 skill -1 landed_was 0
+USE id 2 t 583560 mode A2 skill -1 landed_was 0
+USE id 1 t 584520 mode A1 skill 156 landed_was 0
+FH id 1 t 584720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 585040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 585040 mode A1 skill 156 landed_was 0
+FH id 2 t 585240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 585480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 585560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 586000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 586160 mode A2 skill -1 landed_was 0
+USE id 2 t 586680 mode A2 skill -1 landed_was 0
+USE id 2 t 587760 mode A1 skill -1 landed_was 0
+USE id 1 t 587840 mode A1 skill -1 landed_was 0
+USE id 2 t 588920 mode A2 skill -1 landed_was 0
+USE id 1 t 589000 mode A1 skill -1 landed_was 0
+USE id 2 t 590000 mode A2 skill -1 landed_was 0
+USE id 1 t 590560 mode A1 skill 156 landed_was 0
+FH id 1 t 590760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 591080 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 591480 mode A1 skill 156 landed_was 0
+FH id 1 t 591520 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 591680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 592000 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+USE id 1 t 592200 mode A1 skill -1 landed_was 0
+FH id 2 t 592440 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+USE id 2 t 593120 mode A1 skill -1 landed_was 1
+USE id 1 t 593360 mode A2 skill -1 landed_was 0
+USE id 2 t 594280 mode A1 skill -1 landed_was 0
+USE id 1 t 594440 mode A2 skill -1 landed_was 0
+USE id 2 t 595440 mode A2 skill -1 landed_was 0
+USE id 1 t 595520 mode A2 skill -1 landed_was 0
+USE id 2 t 596520 mode A2 skill -1 landed_was 0
+USE id 1 t 597000 mode A1 skill 156 landed_was 0
+FH id 1 t 597200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 597520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 597960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 598000 mode A1 skill 156 landed_was 0
+FH id 2 t 598200 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 598520 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 598640 mode A2 skill -1 landed_was 0
+FH id 2 t 598960 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 599640 mode A1 skill -1 landed_was 0
+USE id 1 t 599720 mode A2 skill -1 landed_was 0
+USE id 1 t 600800 mode A2 skill -1 landed_was 0
+USE id 2 t 600800 mode A2 skill -1 landed_was 0
+USE id 1 t 601880 mode A1 skill -1 landed_was 0
+USE id 2 t 602480 mode A1 skill -1 landed_was 0
+USE id 1 t 603440 mode A1 skill 156 landed_was 0
+FH id 1 t 603640 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 603960 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 2 t 604040 mode A1 skill 156 landed_was 0
+FH id 2 t 604240 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 604400 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 604560 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 605000 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 605080 mode A2 skill -1 landed_was 1
+USE id 2 t 605680 mode A2 skill -1 landed_was 0
+USE id 1 t 606160 mode A1 skill -1 landed_was 0
+USE id 2 t 606760 mode A2 skill -1 landed_was 0
+USE id 1 t 607320 mode A1 skill -1 landed_was 0
+USE id 2 t 607840 mode A2 skill -1 landed_was 0
+USE id 1 t 608480 mode A2 skill -1 landed_was 0
+USE id 2 t 608920 mode A1 skill -1 landed_was 0
+USE id 1 t 609960 mode A1 skill 156 landed_was 0
+FH id 1 t 610160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 610480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 610480 mode A1 skill 156 landed_was 0
+FH id 2 t 610680 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 610920 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 611000 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 611440 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+USE id 1 t 611600 mode A2 skill -1 landed_was 1
+USE id 2 t 612120 mode A1 skill -1 landed_was 0
+USE id 1 t 612680 mode A2 skill -1 landed_was 0
+USE id 2 t 613280 mode A2 skill -1 landed_was 0
+USE id 1 t 613760 mode A2 skill -1 landed_was 0
+USE id 2 t 614360 mode A1 skill -1 landed_was 0
+USE id 1 t 614840 mode A2 skill -1 landed_was 0
+USE id 2 t 615520 mode A1 skill -1 landed_was 0
+USE id 1 t 616320 mode A1 skill 156 landed_was 0
+FH id 1 t 616520 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 616840 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 617080 mode A1 skill 156 landed_was 0
+FH id 1 t 617280 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 2 t 617280 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 2 t 617600 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 617960 mode A1 skill -1 landed_was 1
+FH id 2 t 618040 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 2 t 618720 mode A1 skill -1 landed_was 1
+USE id 1 t 619120 mode A2 skill -1 landed_was 0
+USE id 2 t 619880 mode A1 skill -1 landed_was 0
+USE id 1 t 620200 mode A2 skill -1 landed_was 0
+USE id 2 t 621040 mode A1 skill -1 landed_was 0
+USE id 1 t 621280 mode A1 skill -1 landed_was 0
+USE id 2 t 622200 mode A1 skill -1 landed_was 0
+USE id 1 t 622840 mode A1 skill 156 landed_was 0
+FH id 1 t 623040 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 623360 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 623760 mode A1 skill 156 landed_was 0
+FH id 1 t 623800 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 0 dodged 0
+FH id 2 t 623960 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 624280 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 624480 mode A1 skill -1 landed_was 1
+FH id 2 t 624720 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 625400 mode A2 skill -1 landed_was 1
+USE id 1 t 625640 mode A1 skill -1 landed_was 0
+USE id 2 t 626480 mode A2 skill -1 landed_was 0
+USE id 1 t 626800 mode A1 skill -1 landed_was 0
+USE id 2 t 627560 mode A2 skill -1 landed_was 0
+USE id 1 t 627960 mode A1 skill -1 landed_was 0
+USE id 2 t 628640 mode A2 skill -1 landed_was 0
+USE id 1 t 629520 mode A1 skill 156 landed_was 0
+FH id 1 t 629720 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 630040 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 2 t 630120 mode A1 skill 156 landed_was 0
+FH id 2 t 630320 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 1 t 630480 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+FH id 2 t 630640 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 2 t 631080 seq_done 25 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 0 dodged 0
+USE id 1 t 631160 mode A2 skill -1 landed_was 0
+USE id 2 t 631760 mode A1 skill -1 landed_was 0
+USE id 1 t 632240 mode A2 skill -1 landed_was 0
+USE id 2 t 632920 mode A2 skill -1 landed_was 0
+USE id 1 t 633320 mode A1 skill -1 landed_was 0
+USE id 2 t 634000 mode A2 skill -1 landed_was 0
+USE id 1 t 634480 mode A2 skill -1 landed_was 0
+USE id 2 t 635080 mode A2 skill -1 landed_was 0
+USE id 1 t 635960 mode A1 skill 156 landed_was 0
+FH id 1 t 636160 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 0 blocked 1 dodged 0
+FH id 1 t 636480 seq_done 14 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+USE id 2 t 636560 mode A1 skill 156 landed_was 0
+FH id 2 t 636760 seq_done 6 landed 0 a1 1107 s1 1845 used 1217 hit 1 blocked 0 dodged 0
+FH id 1 t 636920 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 0 blocked 1 dodged 0
+FH id 2 t 637080 seq_done 14 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+FH id 2 t 637520 seq_done 25 landed 1 a1 1107 s1 1845 used 1955 hit 1 blocked 0 dodged 0
+USE id 1 t 637600 mode A2 skill -1 landed_was 1
+USE id 2 t 638200 mode A1 skill -1 landed_was 1
+USE id 1 t 638680 mode A1 skill -1 landed_was 0
+USE id 2 t 639360 mode A2 skill -1 landed_was 0
+USE id 1 t 639840 mode A2 skill -1 landed_was 0
+row sandraider7 diff 1 level 36 a1 1107 s1 1845
