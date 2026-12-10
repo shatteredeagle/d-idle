@@ -26,7 +26,7 @@ owns:
   - "internal/task/act3_test.go"
 exclusive: []
 contracts: []
-result: "Council scripts match the spawned classes 345/345/346 (the dead class 347 script cost about 95 s per run); a new objLeave row 'Durance stairs' (class 386) waits for mode 2 (12 s) then clicks, and a node after the orb smash takes it. Offline tests (Paladin and Sorceress rows) green; not verified live (drill.act3.council and drill.act3.orb-stairs are the night checks)."
+result: "Council scripts match the spawned classes 345/345/346 (the dead class 347 script cost about 95 s per run); a new objLeave row 'Durance stairs' (class 386) waits for mode 2 (12 s) then clicks, and a node after the orb smash takes it. Offline tests (Paladin and Sorceress rows) green; not verified live (drill.act3.council and drill.act3.orb-stairs are the night checks). Red-before evidence (scratch worktree on origin/main, new test files only plus no-behaviour shims for names that did not exist: councilRoster={345,346,347}, task.Durance1, empty objOperableMode; scratch deleted): old code FAILS at runtime: boss TestCouncilRosterMatchesSpawnedClasses ('roster [345 346 347] want [345 345 346]'), TestRunCouncilKillsSpawnedRosterWithoutIdling paladin and sorceress ('High Council 3: boss not found in the arena'); task TestAct3CampaignWithReader, ProxiesOnly, RestartAtEveryNode, OptionalQuests ('travelled to Durance without clicking the stairs'); d2bot TestObjSpecsDuranceStairsIsALeave, TestDuranceStairsWaitForModeTwo (Paladin, Sorceress), TestDuranceStairsNeverOpenIsRetryable ('not implemented' without the row; with the row but no wait: 'the click did not change the area', click at mode 0). New code: all pass."
 ---
 
 ## Description
