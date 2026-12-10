@@ -1,0 +1,6 @@
+w_sandraider1_0_0.txt row sandraider1 diff 0 level 13 a1 213 s1 305 fire-hit casts 55 strikes 55 by roll {0: 55} hits 23 blocked 0 violations 0
+w_sandraider10_2_0.txt row sandraider10 diff 2 level 67 a1 4086 s1 6810 fire-hit casts 201 strikes 602 by roll {0: 201, 1: 201, 2: 200} hits 397 blocked 0 violations 0
+w_sandraider2_0_50.txt row sandraider2 diff 0 level 17 a1 290 s1 415 fire-hit casts 64 strikes 64 by roll {0: 64} hits 17 blocked 21 violations 0
+w_sandraider3_2_0.txt row sandraider3 diff 2 level 67 a1 4767 s1 6810 fire-hit casts 156 strikes 156 by roll {0: 156} hits 150 blocked 0 violations 0
+w_sandraider7_1_0.txt row sandraider7 diff 1 level 36 a1 1107 s1 1845 fire-hit casts 186 strikes 558 by roll {0: 186, 1: 186, 2: 186} hits 286 blocked 0 violations 0
+w_sandraider7_1_50.txt row sandraider7 diff 1 level 36 a1 1107 s1 1845 fire-hit casts 187 strikes 561 by roll {0: 187, 1: 187, 2: 187} hits 134 blocked 164 violations 0
