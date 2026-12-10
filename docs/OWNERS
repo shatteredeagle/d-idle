@@ -230,7 +230,6 @@ data/gearTiers/sorceress.json  credit-runner  arenagates
 data/questboard  credit-runner  resistown
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
-data/seeds/heldout.d/andyrecert.json  credit-runner  andyrecert
 data/seeds/heldout.d/andystage.json  credit-runner  andystage
 data/seeds/heldout.d/barbarian.json  live-agent  barbsmelevers
 data/seeds/heldout.d/beltrefill.json  credit-runner  beltrefill
@@ -308,7 +307,6 @@ docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act2-offline-results-2026-12-10.md  credit-runner  act2off
-docs/probes/andyrecert-runbook.md  credit-runner  andyrecert
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
@@ -727,14 +725,10 @@ tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
-tools/provingground/andyrecert.py  credit-runner  andyrecert
-tools/provingground/andyrecert.sh  credit-runner  andyrecert
-tools/provingground/andyrecert_test.py  credit-runner  andyrecert
 tools/provingground/bossarena.sh  credit-runner  arenagates
 tools/provingground/engagement_stats.py  live-agent  engagefix
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
-tools/provingground/golden/setup-banked.tsv  credit-runner  andyrecert
 tools/provingground/golden/setup-banked.tsv  credit-runner  phase2arms
 tools/provingground/golden/setup-banked.tsv  live-agent  slgear
 tools/provingground/golden/setup-played.tsv  credit-runner  arenagates
@@ -744,7 +738,6 @@ tools/provingground/run.sh  live-agent  maclab
 tools/provingground/scenarios/amazon-assassin.json  credit-runner  amazonbow
 tools/provingground/scenarios/engagement.json  live-agent  engagefix
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
-tools/provingground/scenarios/levelfresh.json  credit-runner  andyrecert
 tools/provingground/scenarios/levelfresh.json  credit-runner  phase2arms
 tools/provingground/scenarios/levelfresh.json  live-agent  slgear
 tools/provingground/scenarios/loadout-atk.json  credit-runner  arenagates
@@ -770,7 +763,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-fire
 tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
-tools/provingground/scenarios/tiers.json  credit-runner  andyrecert
 tools/provingground/scenarios/tiers.json  credit-runner  phase2arms
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  engagefix
