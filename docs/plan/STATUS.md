@@ -261,6 +261,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5857ebd54 12-10 11:11 `Merge agent/g2rejudge: Merge branch 'main' into g2rejudge` (g2rejudge)
+- 65d73aee5 12-10 11:09 `Merge branch 'main' into g2rejudge` (-)
 - 2cb4cc629 12-10 11:09 `Merge agent/refuted58: Merge branch 'main' into refuted58` (refuted58)
 - 1df4e2d52 12-10 11:07 `Merge branch 'main' into refuted58` (-)
 - 4abc11090 12-10 11:04 `Merge agent/decomp59: Merge branch 'main' into decomp59` (decomp59)
@@ -269,6 +271,4 @@
 - 6dc1c02ce 12-10 11:02 `Merge branch 'main' into decomp59` (-)
 - 702cce597 12-10 11:02 `Merge branch 'main' into nightv2` (-)
 - 7f1694046 12-10 10:57 `Merge agent/g2prep: Merge branch 'main' into g2prep` (g2prep)
-- 95cea1d87 12-10 10:57 `Merge agent/decomp58b: Merge branch 'main' into 28277` (decomp58b)
-- 7657764b5 12-10 10:57 `Merge agent/g3prep: Merge branch 'main' into g3prep` (g3prep)
 <!-- statusgen:end -->
