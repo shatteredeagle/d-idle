@@ -279,14 +279,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 34909ab68 12-10 13:37 `Merge agent/act3town: Merge branch 'main' into act3town` (act3town)
 - 6001332d2 12-10 13:37 `Merge agent/hopreview: Merge branch 'main' into hopreview` (hopreview)
 - db0fc68a6 12-10 13:36 `Merge agent/trayfix: Merge branch 'main' into trayfix` (trayfix)
+- ea0788d38 12-10 13:33 `Merge branch 'main' into act3town` (-)
 - d9ff3829b 12-10 13:33 `Merge branch 'main' into hopreview` (-)
 - b75aa1193 12-10 13:33 `Merge branch 'main' into trayfix` (-)
 - 72217e79c 12-10 13:33 `Merge agent/glossprop: Merge branch 'main' into glossprop` (glossprop)
 - d93512d3d 12-10 13:32 `Merge branch 'main' into glossprop` (-)
 - 329ccf133 12-10 13:20 `Merge agent/act34auto: Merge branch 'main' into act34auto` (act34auto)
 - 71792a8f0 12-10 13:17 `Merge branch 'main' into act34auto` (-)
-- 3a3f0f1ce 12-10 13:17 `Merge agent/nightpre: Merge branch 'main' into nightpre` (nightpre)
-- d3b4f18ca 12-10 13:13 `Merge branch 'main' into nightpre` (-)
 <!-- statusgen:end -->
