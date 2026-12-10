@@ -38,6 +38,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- weeklyreview2: weekly project review 2 (2026-12-09) <!--sg:agent/weeklyreview-2026-12-09-->
 - Merge branch 'main' into rel016notes <!--sg:agent/rel016-notes-->
 - Merge branch 'main' into statdesc2 <!--sg:agent/statdesc2-->
 - macswitch: text for the switch_unready refusal <!--sg:agent/macswitch-->

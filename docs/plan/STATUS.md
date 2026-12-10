@@ -242,6 +242,7 @@
 | macswitch | proposed | - | `internal/watch/web/characters.json`<br>`internal/charsel`<br>`cmd/d2bot/charwire.go`<br>`cmd/d2bot/charwire_test.go`<br>`cmd/d2bot/charswitch_state_test.go`<br>`cmd/d2bot/supervise.go`<br>`docs/probes/mac-character-switch-2026-12-09.md` | - |
 | statdesc2 | proposed | - | `internal/data` | - |
 | rel016notes | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md` | - |
+| weeklyreview2 | proposed | - | `docs/reviews/weekly/` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -329,6 +330,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 096070cdb 12-09 23:21 `Merge agent/weeklyreview-2026-12-09: weeklyreview2: weekly project review 2 (2026-12-09)` (weeklyreview-2026-12-09)
 - d306270e8 12-09 21:36 `Merge agent/rel016-notes: Merge branch 'main' into rel016notes` (rel016-notes)
 - f96a5ec70 12-09 21:34 `Merge branch 'main' into rel016notes` (-)
 - 952bf8046 12-09 21:29 `Merge agent/statdesc2: Merge branch 'main' into statdesc2` (statdesc2)
@@ -338,5 +340,4 @@
 - 9b722f5e2 12-09 20:05 `Merge agent/vaulttab: Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
 - 382fb9f38 12-09 20:00 `Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
 - 73d65d6d3 12-09 19:52 `Merge agent/vaultorders: Merge origin/main into vaultorders` (vaultorders)
-- ef0fd7eb8 12-09 19:47 `Merge origin/main into vaultorders` (-)
 <!-- statusgen:end -->
