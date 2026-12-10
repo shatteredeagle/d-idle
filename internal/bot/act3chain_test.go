@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/task"
 )
 
@@ -78,4 +79,29 @@ func TestPickUpFlailUsesAWiderRadius(t *testing.T) {
 			t.Errorf("%s: radii %v, want flail > 30 and the heart 30", hero, l.radius)
 		}
 	}
+}
+
+// The board's Gidbinn hand-in must name the same NPC as the handler's turn-in step and the talk table (V read decomp77 Q7:
+// the game takes the item from Ormus, not Hratli).
+func TestGidbinnBoardHandInIsTheHandlersNPC(t *testing.T) {
+	b, err := questboard.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range b.Quests() {
+		if q.ID != task.QBlade {
+			continue
+		}
+		for _, c := range q.Chunks {
+			if c.Giver == nil || c.Giver.NPC != task.NPCOrmus {
+				t.Fatalf("chunk %s hand-in giver %+v, want %s", c.ID, c.Giver, task.NPCOrmus)
+			}
+			_, ok := handInNode(q, c)
+			if !ok {
+				t.Fatalf("chunk %s: handInStep %q names no turn-in step of the handler", c.ID, c.HandInStep)
+			}
+		}
+		return
+	}
+	t.Fatal("blade_old_religion not on the board")
 }

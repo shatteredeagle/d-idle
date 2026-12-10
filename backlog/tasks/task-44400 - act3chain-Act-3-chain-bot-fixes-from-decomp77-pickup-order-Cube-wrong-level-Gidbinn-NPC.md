@@ -26,12 +26,13 @@ owns:
   - "internal/bot/act3chain_test.go"
   - "internal/quest/dialog.go"
   - "internal/talk/tables.go"
+  - "data/questboard/act3.json"
   - "cmd/d2bot/objects.go"
   - "cmd/d2bot/objects_wronglevel_test.go"
 exclusive: []
 contracts: []
 evidence: "docs/research/decomp77-act3-chain-2026-12-10.md B1, B3, B4, B6, B8; offline fakes only"
-result: "B4: openAndTake picks up first, clicks only when nothing lies there. B3: the Flail pick-up radius is 60 (table questPickupRadius, U). B6: the Cube counts in pack, stash and cube slot. B8: findNear fails at once with a named wrong-level error from quest.ObjLevels (V run decomp77). B1 partly: the Gidbinn is g33 (not d33) and bladeNodes talks to Ormus; NOT done: the board data data/questboard/act3.json still hands in to Hratli, and the guardian-pack kill has no step. Red-before: see commit message. Not verified live."
+result: "B4: openAndTake picks up first, clicks only when nothing lies there. B3: the Flail pick-up radius is 60 (table questPickupRadius, U). B6: the Cube counts in pack, stash and cube slot. B8: findNear fails at once with a named wrong-level error from quest.ObjLevels (V run decomp77). B1 partly: the Gidbinn is g33 (not d33) and bladeNodes talks to Ormus; the board data data/questboard/act3.json now hands in to Ormus too (giver, handInStep ormus, steps; not hashed: effcfg stays bfaf8094fdc6; test TestGidbinnBoardHandInIsTheHandlersNPC). NOT done: the guardian-pack kill step (the game needs it for the drop, decomp77 Q8, but the pack's monster name is U, no data row). Red-before: see commit message. Not verified live."
 ---
 
 ## Acceptance Criteria
