@@ -99,12 +99,12 @@ Total about **3 to 4 nights** (U) before an earned hero reaches Mephisto at all.
 
 For the stated scope (Act 2 clear to the Act 5 hop), C16 to C18 sit after the hop and are not needed to reach Harrogath; they matter for "Act 5 to Baal" (row 5.4).
 
-## 6. Nights of the worker host time (NP18)
+## 6. Nights of lab time (NP18)
 
 - NP18 section 0: two proof nights, a third only if a row is red; night 1 = every CHEATED mechanics drill (about 3 slots, 2.5 to 3 h each slot group, U), night 2 = the earned hop run and repeats. "No fix can be proved gate-grade in Acts 3 to 5": no earned snapshot there.
 - First possible night: after the four held branches merge, **2026-12-12 at the earliest** (NP18 section 0 item 2, I); the 2026-12-11 night is taken by the Andariel recert drain and soak E.
 - G1C section 5 skeleton: runs A and B (two classes, i2 and i3, 23:00 to 01:30), run C (01:30 to 05:30, Acts 4 and 5 drills), tail 05:30 to 07:00; about 4 to 5 nights if serialised, fewer in parallel (G1C section 3).
-- Add for the earned path: 1 to 2 nights for earned Act 2 (step 3), 1 for the Act 3 run, and C15's "1 long night" for an earned Act 4 hero (BOARD). the worker host heavy runs stay in the 23:00 to 07:00 EST window (AGENTS.private.md); worker-host runs follow NP18's own window note.
+- Add for the earned path: 1 to 2 nights for earned Act 2 (step 3), 1 for the Act 3 run, and C15's "1 long night" for an earned Act 4 hero (BOARD). 
 
 ## 7. What I could not confirm (U)
 
