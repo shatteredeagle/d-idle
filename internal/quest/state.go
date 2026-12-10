@@ -32,6 +32,7 @@ const (
 // Interpret is the ONE place that turns a quest word into a status. Done = bit 0 or bit 15 (V: 0x0001 and
 // 0x8001 both read "completed in a previous game"); Started = bits 2, 3 or 4 (V: 0x000c started, 0x0010
 // alone active; bit 4 alone as started is U). Pending = bit 1 (reward waiting, U).
+// Radament (word 9, V decomp63 B4): his kill sets bits 1, 5, 13 (0x2022), not bit 0; only Atma's thanks sets bit 0.
 func Interpret(w uint16) (st Status, pending bool) {
 	pending = w&saves.QRewardPending != 0
 	switch {

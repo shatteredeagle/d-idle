@@ -59,15 +59,19 @@ func All() map[string]*Script {
 }
 
 // Radament: Sewers 2 has a waypoint (found by walking from Sewers 1 the first time, nav handles the fallback); he
-// stands in Sewers 3 and raises undead. The Book of Skill is a quest item and always taken. The Horadric Scroll chest
+// stands in Sewers 3. His think is the GreaterMummy one (Resurrect2, Bestow, UnHolyBolt): he stands up corpses of
+// undead in reach, including the minions the hero just killed (V decomp63 B3); he has no Raise Skeleton, Poison Nova
+// or Enraged state, and the raise has no count cap. The Book of Skill is a quest item and always taken. The Horadric Scroll chest
 // in the same room is opened by the quest handler, not here.
 func radament() *Script {
 	return withLines(&Script{
 		Name: NameRadament, Act: 2, WP: AreaSewers2, Route: []int{AreaSewers3}, Arena: AreaSewers3,
-		Match:    Match{Class: ClassRadament, UniqueNo: uniqueNoRadament, Name: NameRadament},
-		Anchor:   Anchor{Boss: true},
-		Hazards:  []Hazard{NoPotionLowLife(30), RaisedAdds(5, 12, 10*time.Second)},
-		MinLevel: [3]int{16, 45, 70}, // Normal 16 is his monster level (V monstats), the rest follows the Summoner's spacing (U)
+		Match:   Match{Class: ClassRadament, UniqueNo: uniqueNoRadament, Name: NameRadament},
+		Anchor:  Anchor{Boss: true},
+		Hazards: []Hazard{NoPotionLowLife(30), RaisedAdds(5, 12, 10*time.Second)}, // UNVERIFIED/WRONG BASIS: see decomp63 B3 (numbers are U; he raises corpses, no cap)
+		// UNVERIFIED/WRONG BASIS: see decomp63 B1. His spawn level is 19/52/86 (V decomp63 run: MonStats 16/49/83 plus 3);
+		// 16 is his MonStats level, the Nightmare/Hell floors follow the Summoner's spacing (U). A policy floor, left as is.
+		MinLevel: [3]int{16, 45, 70},
 		Timeout:  8 * time.Minute, PostKillWait: 2 * time.Second,
 		Loot: LootSpec{Radius: 25, Quest: []string{"Book of Skill"}, Kinds: []string{"any"}},
 	})
