@@ -55,8 +55,8 @@ func (d *VaultDesk) massPreview(ctx context.Context, st *vault.Store, act *Vault
 	var key string
 	if c != nil {
 		// Version first, then read the records: a write in between only makes the next poll recompute.
-		key = fmt.Sprintf("%d|%v|%d|%d|%d|%v|%d|%v|%d|%d|%d|%v|%s|%s", st.Version(), r.Free, r.Charges, r.EtherPer, r.Balance, r.Methods, d.ScrollGold,
-			gi.On, gi.ScrollGold, gi.Stash, gi.ConfirmAt, gi.Decode, gi.Why, order)
+		key = fmt.Sprintf("%d|%v|%d|%d|%d|%v|%d|%v|%d|%d|%d|%v|%s|%s|%s", st.Version(), r.Free, r.Charges, r.EtherPer, r.Balance, r.Methods, d.ScrollGold,
+			gi.On, gi.ScrollGold, gi.Stash, gi.ConfirmAt, gi.Decode, gi.Why, gi.WhyCode, order)
 		c.mu.Lock()
 		if c.hasMass && c.store == st && c.massKey == key {
 			m, b := c.mass, c.bar

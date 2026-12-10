@@ -81,6 +81,19 @@
   .vt-rb-steps li + li::before { content: "\2192\00a0"; }
   .vt-rb-steps li.past { opacity: .6; }
   .vt-rb-steps li.cur { font-weight: 700; }
+  /* Your orders (card vaultorders): the strip under the filters, above the action bar */
+  .vt-orders { flex: none; display: flex; flex-direction: column; gap: var(--d-sp-1); padding: var(--d-sp-2) var(--d-sp-4); background: var(--d-surface-1); border-block-end: var(--d-bw) solid var(--d-line); font-size: var(--d-fs-1); }
+  .vt-orders [hidden] { display: none; }
+  .vt-ord-title { margin: 0; font-size: var(--d-fs-1); color: var(--d-text-2); font-weight: 600; }
+  .vt-ord-banner { margin: 0; padding: var(--d-sp-1) var(--d-sp-3); background: var(--d-state-bg-warn); border-radius: var(--d-r-2, 6px); overflow-wrap: anywhere; }
+  .vt-ord-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--d-sp-1); }
+  .vt-ord-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--d-sp-1) var(--d-sp-3); }
+  .vt-ord-head { display: flex; flex-wrap: wrap; gap: var(--d-sp-1) var(--d-sp-2); align-items: baseline; }
+  .vt-ord-state { padding: 0 var(--d-sp-2); border-radius: var(--d-r-round); background: var(--d-state-bg-info); }
+  .vt-ord-failed .vt-ord-state { background: var(--d-state-bg-danger); }
+  .vt-ord-age, .vt-ord-why, .vt-ord-clock { color: var(--d-text-2); overflow-wrap: anywhere; }
+  .vt-ord-why { flex: 1 1 100%; }
+  .vt-ord-clock { margin: 0; }
   .vt-ab-notes { flex: 1 1 100%; color: var(--d-text-2); }
   .vt-costline { font-size: var(--d-fs-1); overflow-wrap: anywhere; }
   .vt-keepline { flex: 0 1 auto; min-inline-size: 0; font-size: var(--d-fs-1); overflow-wrap: anywhere; }

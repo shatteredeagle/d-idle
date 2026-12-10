@@ -329,6 +329,9 @@ export function revealMethods(rev) {
 // records of the WHOLE vault (act.reveal.gold.unrevealed: no filter, search or selection applies). K is what the stash pays for.
 // show is always true (the page hides it only for a read-only viewer); off says the press cannot go (a running order,
 // the server's reason, or a stash below one reveal).
+export const offWhy = (g, T) => (g && (g.why || T.identifyAllOffWhy[g.whyCode])) || T.identifyAllOff;
+export const shortWhy = (T, price, stash) => f2(T.goldShort, { price: grp(price), stash: grp(stash), gap: grp(price - stash) });
+
 // tab ({id, name}) scopes it to the open tab: N is that tab's count (gold.unrevealedTabs) and the order is {scope: 'tab', tab}.
 export function identifyAllPlan(rev, T, tab) {
   const g = rev && rev.gold, n = g ? (tab ? ((g.unrevealedTabs && g.unrevealedTabs[tab.id]) | 0) : g.unrevealed | 0) : 0, price = g ? g.scrollGold | 0 : 0, stash = g ? g.stash | 0 : 0;
@@ -343,12 +346,12 @@ export function identifyAllPlan(rev, T, tab) {
   m.k = price > 0 ? Math.min(n, Math.floor(stash / price)) : 0;
   m.cost = m.k * price; m.after = stash - m.cost; m.short = m.k < n;
   const o = g && g.order;
-  if (!g || !g.on) { m.off = true; m.why = (g && g.why) || T.identifyAllOff; }
+  if (!g || !g.on) { m.off = true; m.why = offWhy(g, T); }
   else if (via.has('free') || !via.has('gold')) { m.off = true; m.why = T.identifyAllBar; }
   else if (o && (o.state === 'queued' || o.state === 'paid')) { m.off = true; m.why = T.identifyAllRunning; }
   else if (g.why) { m.off = true; m.why = g.why; }
   else if (n <= 0) { m.off = true; m.why = T.identifyAllNone; }
-  else if (m.k < 1) { m.off = true; m.why = f(T.goldShort, { price: grp(price), stash: grp(stash) }); }
+  else if (m.k < 1) { m.off = true; m.why = shortWhy(T, price, stash); }
   const a = { n, k: m.k, cost: grp(m.cost), stash: grp(stash), after: grp(m.after) };
   m.title = tab ? f(T.identifyAllTabTitle, { ...a, tab: tab.name }) : f(T.identifyAllTitle, a);
   m.body = m.short ? f(T.identifyAllShort, a) : f(T.identifyAllBody, a);
@@ -643,4 +646,41 @@ export function reorder(ids, from, before) {
   const i = before ? out.indexOf(before) : -1;
   out.splice(i < 0 ? out.length : i, 0, from);
   return out;
+}
+
+// ---- the Your orders strip (card vaultorders) ----
+// Every order kind in one list. The server sends codes (act.orders: kind, state, wait, whyCode); the words are T.orders (vault.json).
+const TOWN_KINDS = ['keep', 'reveal', 'sell', 'equip', 'tidy']; // the orders that run in town, by the keeper, at a safe moment
+export function ordersAgo(sec, T) {
+  const s = Math.max(0, sec | 0);
+  if (s < 60) return T.ago.now;
+  if (s < 3600) return f2(T.ago.min, { n: Math.floor(s / 60) });
+  return f2(T.ago.hour, { n: Math.floor(s / 3600) });
+}
+function orderWhy(o, T) {
+  const key = o.kind + '.' + o.whyCode, e = T.fail[key] || T.fail[o.whyCode] || T.fail.other;
+  const cause = e.cause || o.why || '';
+  return (cause + ' ' + (e.fix || '')).trim();
+}
+// ordersModel: rows (every kind but the gold order, which its step chip draws), the parked/away banner and whether the clock
+// sentence shows. cap is GET /api/playcap (null: the cap is off or unreadable).
+export function ordersModel(act, cap, T) {
+  const O = T.orders, list = (act && act.orders) || [], hero = (act && act.hero) || '';
+  const parked = !!(cap && cap.enabled && cap.parked);
+  const waiting = list.filter((o) => o.state === 'queued' && TOWN_KINDS.includes(o.kind)).length;
+  const rows = list.map((o) => {
+    let wait = o.wait || '';
+    if (o.state === 'queued' && parked && TOWN_KINDS.includes(o.kind) && (wait === 'safe' || wait === 'town')) wait = 'parked';
+    const ended = o.state === 'done' || o.state === 'failed' || o.state === 'cancelled';
+    const ago = ordersAgo(o.ageSec, O);
+    return { id: o.id, key: o.id + ':' + o.state, kind: o.kind, state: o.state, ended, cancel: !!o.cancel && !ended, ids: o.ids || [],
+      title: f2(O.kind[o.kind] || o.kind, { n: o.items }),
+      stateText: O.state[o.state] || o.state,
+      reason: o.state === 'queued' ? (O.wait[wait] || O.wait.gate) : o.state === 'failed' ? orderWhy(o, O) : '',
+      age: f2(ended ? O.agoEnded : O.agoGiven, { ago }), wait };
+  });
+  let banner = null;
+  if (parked) banner = { id: 'parked', text: O.parked, then: waiting ? f2(waiting === 1 ? O.parkedOne : O.parkedMany, { n: waiting }) : O.parkedNone };
+  else if (hero) banner = { id: 'away', text: O.away[hero] || O.away.gate, then: waiting ? f2(waiting === 1 ? O.awayOne : O.awayMany, { n: waiting }) : O.awayNone };
+  return { rows, banner, clock: !!(cap && cap.enabled) && (rows.length > 0 || !!banner), count: list.length };
 }

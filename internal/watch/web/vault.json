@@ -241,7 +241,7 @@
     "unknown_tab": "That tab does not exist any more.",
     "tab_full": "That tab has no room for a {w} by {h} item.",
     "slot": "That tab only takes its own kind of item.",
-    "shelf": "Items on the Old vault shelf can only be moved to a tab",
+    "shelf": "Items on the Old vault shelf can only be moved to a tab.",
     "footprint": "The size of this item is not known here, so it cannot be placed by hand.",
     "moves": "Move between 1 and 40 items at a time.",
     "at": "The page sent a place without both coordinates.",
@@ -415,7 +415,7 @@
   "reveal": "Identify",
   "revealSel": "Identify ({n})",
   "revealFiltered": "Identify filtered ({n})",
-  "revealNote": "Identify is not available: this bot has no identify step",
+  "revealNote": "Identify is not available here: turn on reveals paid in gold in the settings, or run the d.idle app.",
   "revealEther": "Identify with Vault points",
   "revealEtherSel": "Identify with Vault points ({n})",
   "revealEtherOne": "Identify for {cost} Vault points",
@@ -445,7 +445,7 @@
     "missing": "{n} not in the vault",
     "busy": "{n} busy with another step",
     "price": "{n} with an unreadable price",
-    "room": "{n} do not fit in the stash"
+    "room": "{n} do not fit: the stash holds at most 2,500,000 gold"
   },
   "sellInstantTitle": "Sell {n} items for {gold} gold",
   "sellInstantOne": "Sell this item for {gold} gold",
@@ -562,7 +562,12 @@
   "tidyStale": "The vault changed while you looked: open Tidy again.",
   "identifyAllTab": "Identify all in {tab} ({n})",
   "identifyAllTabTitle": "Identify {n} items in {tab}",
-  "identifyAllOff": "Identify all is not available: paying for reveals in gold is switched off.",
+  "identifyAllOff": "Identify all is not available right now.",
+  "identifyAllOffWhy": {
+    "knob": "Identify all is switched off in this setup: turn on reveals paid in gold in the settings (the d.idle app has it on).",
+    "lab": "Identify all does not run in a measured run: use a normal run to identify for gold.",
+    "payer": "Identify all cannot pay from the stash here because nothing is connected to take the gold: run the d.idle app, or identify with a scroll."
+  },
   "identifyAllBar": "Identify from the Reveal bar: this vault reveals with scrolls, not gold.",
   "identifyAllNone": "Nothing here is waiting to be identified.",
   "identifyAllTitle": "Identify {n} items",
@@ -590,8 +595,8 @@
   "revealGoldOne": "Identify for {cost} gold",
   "goldCost": "Identify {n} items for {cost} gold (stash {stash})",
   "goldPartial": "; the stash pays for {k}",
-  "goldShort": "Not enough gold in the stash ({price} each, you have {stash})",
-  "goldArm": "Pay {cost} gold? Press again",
+  "goldShort": "Not enough gold in the stash: one identify costs {price} and you have {stash}. Earn {gap} more, or identify fewer.",
+  "goldArm": "Pay {cost} gold from your stash to identify? Press again",
   "cmpBtn": "Compare: {mode}",
   "cmpModes": {
     "off": "off",
@@ -633,7 +638,7 @@
     "helpLabel": "About the {what}",
     "close": "Close",
     "save": "Save",
-    "locked": "The vault shop is not open yet.",
+    "locked": "The vault shop is not open yet: it opens as the hero progresses.",
     "stash": "Stash gold: {gold}",
     "orderOpen": "Order {id} is still being paid; it finishes by itself at the bot's next vault step.",
     "groupTabs": "More room",
@@ -655,12 +660,12 @@
     "capKeys": { "gema": "Amethyst", "gemd": "Diamond", "geme": "Emerald", "gemr": "Ruby", "gems": "Sapphire", "gemt": "Topaz", "gemz": "Skull" },
     "refusals": {
       "tabs_off": "Vault tabs are off.",
-      "locked": "The vault shop is not open yet.",
+      "locked": "The vault shop is not open yet: it opens as the hero progresses.",
       "measured": "Nothing is bought during a measured run.",
-      "noshop": "This bot cannot pay from the stash.",
-      "payoff": "This game build cannot take the gold.",
-      "broke": "The stash does not hold enough gold.",
-      "reserve": "The stash must keep the bot's gold for potions, repairs and the merc.",
+      "noshop": "Nothing here can take gold from the stash: run the d.idle app.",
+      "payoff": "This game build cannot take the gold: restart the game with the latest launcher.",
+      "broke": "The stash does not hold enough gold: earn the difference first.",
+      "reserve": "The stash keeps some gold back for potions, repairs and the mercenary: wait until it holds more.",
       "unknown_tab": "That tab is gone: look again.",
       "unknown": "The shop does not sell that.",
       "kind": "That tab cannot take this upgrade.",
@@ -792,8 +797,8 @@
       "busy": "Another Combine is still running; wait a moment.",
       "input": "An item cannot go into the cube right now.",
       "stale": "The vault changed: look again and press Combine.",
-      "norecipe": "Nothing happens.",
-      "cannot_yet": "The cube cannot do this one yet",
+      "norecipe": "These items make nothing together: check the recipe book.",
+      "cannot_yet": "This recipe gives a random result and the vault cannot roll it yet: use the cube in the game.",
       "engine": "The cube could not be asked; nothing was used.",
       "pending": "The cube is still working on it; press Combine again to see the result.",
       "journal": "The order could not be saved; nothing was used.",
@@ -810,5 +815,89 @@
     "dragging": "dragging",
     "size": "{w} by {h} cells",
     "ilvl": "item level {n}"
+  },
+  "orders": {
+    "title": "Your orders",
+    "kind": {
+      "revealgold": "Identify for gold ({n})",
+      "reveal": "Identify with scrolls ({n})",
+      "sale": "Sell ({n})",
+      "sell": "Sell at the next town visit ({n})",
+      "keep": "Take out of the vault ({n})",
+      "equip": "Wear ({n})",
+      "tidy": "Tidy the vault ({n})"
+    },
+    "state": {
+      "queued": "Queued",
+      "running": "Running",
+      "done": "Done",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "wait": {
+      "safe": "Waiting for the next safe moment in town.",
+      "town": "Waiting for the hero to reach town.",
+      "parked": "Waiting: the hero is parked. Tap anything to let it carry on.",
+      "dead": "Waiting: the hero is dead. It runs once the hero is alive and in town.",
+      "panel": "Waiting for a panel in the game to close.",
+      "cursor": "Waiting for the hero to put down the item it is holding.",
+      "nogame": "Waiting for the game to start.",
+      "payment": "Waiting for the stash to confirm the gold.",
+      "full": "Waiting: the stash is full. Free some space or buy more.",
+      "verbs": "Waiting: this game build cannot do it. Restart the game with the latest launcher.",
+      "off": "Waiting: this is switched off in the settings.",
+      "gate": "Waiting: the game is not ready for it yet."
+    },
+    "fail": {
+      "measured": {
+        "cause": "This is not done in a measured run.",
+        "fix": "Use a normal run."
+      },
+      "payoff": {
+        "cause": "This game build cannot add or take gold in the stash.",
+        "fix": "Restart the game with the latest launcher."
+      },
+      "short": {
+        "cause": "The stash did not hold enough gold.",
+        "fix": "Earn more gold or pick fewer items. Nothing was paid."
+      },
+      "room": {
+        "cause": "The stash has no room for that much gold.",
+        "fix": "Spend some stash gold first, or sell fewer items. Nothing was sold."
+      },
+      "pay": {
+        "cause": "The stash did not confirm the gold.",
+        "fix": "Press it again. Nothing was sold and nothing was lost."
+      },
+      "other": {
+        "cause": "",
+        "fix": "Nothing was lost: press it again, or open the item to see what is wrong."
+      }
+    },
+    "ago": {
+      "now": "just now",
+      "min": "{n} min ago",
+      "hour": "{n} h ago"
+    },
+    "agoGiven": "given {ago}",
+    "agoEnded": "ended {ago}",
+    "parked": "The hero is parked: the play-time cap was reached, so it idles in town.",
+    "parkedOne": "{n} order waits while the hero is parked. It runs when the hero is home; tap anything to unpark.",
+    "parkedMany": "{n} orders wait while the hero is parked. They run when the hero is home; tap anything to unpark.",
+    "parkedNone": "Nothing is waiting. Tap anything to unpark the hero.",
+    "away": {
+      "town": "The hero is away from town.",
+      "dead": "The hero is dead.",
+      "panel": "A panel is open in the game.",
+      "cursor": "The hero is holding an item.",
+      "nogame": "No game is running.",
+      "gate": "The game is not ready for vault orders."
+    },
+    "awayOne": "{n} queued order waits for the hero to be home; it runs then.",
+    "awayMany": "{n} queued orders wait for the hero to be home; they run then.",
+    "awayNone": "Identify for gold, Sell and Wear still run when you press them; taking items out and scroll identify wait for the hero to be home.",
+    "clock": "Any tap here, even a Sell quote, resets the play-time clock.",
+    "cancel": "Cancel",
+    "dismiss": "Dismiss"
   }
 }

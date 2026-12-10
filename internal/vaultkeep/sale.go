@@ -39,10 +39,10 @@ const (
 
 // Reasons of the sale.
 const (
-	ReasonSaleOff      = "the instant sale is off (loot.vaultSellInstant is 0)"
-	ReasonSaleNoCredit = "this bot cannot credit the stash gold"
-	ReasonSaleNoFlag   = "this d2d build cannot credit gold or read prices (start it with --vault-pay and --vault-verbs, devp20 or later)"
-	ReasonSaleMeasured = "a sale is never done in a measured run"
+	ReasonSaleOff      = "selling at once is switched off: turn on instant sale in the settings"
+	ReasonSaleNoCredit = "this setup cannot add gold to the stash, so nothing can be sold: run the d.idle app"
+	ReasonSaleNoFlag   = "this game build cannot add gold or read prices: restart the game with the latest launcher"
+	ReasonSaleMeasured = "selling is not done in a measured run: use a normal run"
 	saleMax            = 150
 	saleShown          = 10 * time.Minute
 )
@@ -65,6 +65,7 @@ type SaleOrder struct {
 	StashAfter  int          `json:"stashAfter,omitempty"`
 	Note        string       `json:"note,omitempty"`
 	Ended       int64        `json:"ended,omitempty"`
+	Started     int64        `json:"started,omitempty"` // unix time the sale was given; 0 on a sale saved by an older build
 	All         bool         `json:"all,omitempty"`     // a "Sell all" order (sellall.go): the bot listed the records itself
 	Skipped     []SaleReason `json:"skipped,omitempty"` // All: the vault records left out and why
 }
@@ -468,7 +469,7 @@ func (k *Keeper) SellNow(ctx context.Context, ids []string, confirm bool) ([]Res
 	if !held {
 		return res, nil
 	}
-	o := SaleOrder{ID: oid, Lines: q.Lines, Total: q.Total, State: SaleQueued}
+	o := SaleOrder{ID: oid, Lines: q.Lines, Total: q.Total, State: SaleQueued, Started: k.now().Unix()}
 	if err := k.startSale(o); err != nil {
 		for _, l := range q.Lines {
 			res[at[l.ID]].Code, res[at[l.ID]].Why = "journal", err.Error()

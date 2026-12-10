@@ -99,10 +99,16 @@ ok(/Nothing here is waiting/.test(shownText(cls('vt-whys')[0])), 'at N = 0 the r
 
 // ---- gold reveals off (the default knob): visible with N from the server, greyed with the reason ----
 items = [item('v1', false), item('v2', false), item('v3', false)];
-act = { reveal: Object.assign(gold(3, null, 3), { gold: { on: false, why: '', order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 3 } }), sell };
+act = { reveal: Object.assign(gold(3, null, 3), { gold: { on: false, why: '', whyCode: 'knob', order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 3 } }), sell };
 await page.reload(false);
 ok(!ident().hidden && ident().textContent === 'Identify all (3)' && ident().disabled, 'gold off: Identify all (3) shown and disabled: ' + ident().textContent);
-ok(/switched off/.test(shownText(cls('vt-whys')[0])), 'gold off: the reason is visible: ' + shownText(cls('vt-whys')[0]));
+ok(/switched off in this setup: turn on reveals paid in gold in the settings/.test(shownText(cls('vt-whys')[0])), 'gold off (setup): cause and fix: ' + shownText(cls('vt-whys')[0]));
+for (const [code, re] of [['lab', /does not run in a measured run: use a normal run/], ['payer', /nothing is connected to take the gold: run the d\.idle app/], ['', /not available right now/]]) {
+  act = { reveal: Object.assign(gold(3, null, 3), { gold: { on: false, why: '', whyCode: code, order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 3 } }), sell };
+  await page.reload(false);
+  ok(re.test(shownText(cls('vt-whys')[0])), 'gold off (' + (code || 'unknown') + '): ' + shownText(cls('vt-whys')[0]));
+}
+ok(!/loot\.|--vault|knob/.test(Object.values(T.identifyAllOffWhy).join(' ')), 'no knob or flag names in the player text');
 act = { reveal: gold(3, null, 3), sell };
 await page.reload(false);
 ok(!ident().hidden && ident().textContent === 'Identify all (3)' && !ident().disabled, 'gold on, N = 3: enabled');
@@ -145,7 +151,7 @@ await fire(grid, 'keydown', { key: 'F10', shiftKey: true, target, preventDefault
 ok(!find('item-menu').hidden, 'Shift+F10 opens it');
 await fire(find('item-menu'), 'keydown', { key: 'Escape', preventDefault() {}, stopPropagation() {} });
 // a locked entry shows its reason in the menu
-act = { reveal: Object.assign(gold(1, null, 1), { gold: { on: false, why: '', order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 1 } }), sell };
+act = { reveal: Object.assign(gold(1, null, 1), { gold: { on: false, why: '', whyCode: 'knob', order: null, stash: 0, scrollGold: 80, confirmAt: 0, unrevealed: 1 } }), sell };
 await page.reload(false);
 await page.openMenu('v2', { x: 10, y: 10 }, cell); await tick();
 ok(find('m-reveal-gold') && find('m-reveal-gold').attrs['aria-disabled'] === 'true' && /switched off/.test(shownText(find('item-menu'))), 'a locked menu entry stays and says why: ' + shownText(find('item-menu')));

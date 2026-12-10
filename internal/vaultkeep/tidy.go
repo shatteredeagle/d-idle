@@ -3,6 +3,7 @@ package vaultkeep
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"d2lod-bot/internal/vault"
 	"d2lod-bot/internal/vaulttabs"
@@ -60,6 +61,7 @@ func (k *Keeper) runTidy(ctx context.Context) []string {
 	st := k.store()
 	plan := k.tidyPlan(st)
 	err := plan.Apply(st)
+	k.NoteTidy(len(plan.Moves), len(plan.Left), err)
 	k.markTidy(st.Version()) // a refusal waits for the next change of the vault: no retry loop
 	if err != nil {
 		return []string{fmt.Sprintf("vault tidy: not done, nothing moved (%v)", err)}
@@ -69,4 +71,45 @@ func (k *Keeper) runTidy(ctx context.Context) []string {
 		line += fmt.Sprintf("; %d stay where they are", n)
 	}
 	return []string{line}
+}
+
+// tidyNote is the last tidy as the orders strip shows it.
+type tidyNote struct {
+	at          time.Time
+	moved, left int
+	err         string
+}
+
+// NoteTidy records a finished tidy (the page's order through the actor, or the automatic one) for the strip.
+func (k *Keeper) NoteTidy(moved, left int, err error) {
+	n := tidyNote{at: k.now(), moved: moved, left: left}
+	if err != nil {
+		n.err = err.Error()
+	}
+	k.mu.Lock()
+	k.tidyLast = n
+	k.mu.Unlock()
+}
+
+// tidyShown is how long an ended tidy stays on the strip.
+const tidyShown = time.Hour
+
+// tidyRows: the automatic tidy waiting for a town visit (it cannot be cancelled by a record; switch it off in the settings),
+// and the last tidy that ran. A tidy is instant and never cancellable, so Cancel is never offered.
+func (k *Keeper) tidyRows(now time.Time, hero string) []OrderRow {
+	var out []OrderRow
+	k.mu.Lock()
+	last := k.tidyLast
+	k.mu.Unlock()
+	if k.tidyDue() {
+		out = append(out, OrderRow{ID: "tidy-queue", Kind: KindTidy, State: RowQueued, Wait: k.queueWait(KindTidy, hero)})
+	}
+	if !last.at.IsZero() && now.Sub(last.at) < tidyShown {
+		row := OrderRow{ID: "tidy-" + last.at.Format("150405.000"), Kind: KindTidy, State: RowDone, Items: last.moved, Done: last.moved, AgeSec: age(now, last.at)}
+		if last.err != "" {
+			row.State, row.Why, row.WhyCode = RowFailed, last.err, "other"
+		}
+		out = append(out, row)
+	}
+	return out
 }

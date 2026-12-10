@@ -23,8 +23,8 @@ import (
 // snapshot (it may lag by a game step); the engine's answer is the result (U live).
 
 const (
-	ReasonEqReveal  = "Reveal it first (Gold): the game will not wear an unidentified item"
-	ReasonDirectOff = "direct equip is switched off or this bot cannot do it"
+	ReasonEqReveal  = "Identify it first (Identify for gold): the game will not wear an unidentified item"
+	ReasonDirectOff = "one-tap Equip is switched off in the settings, or this setup cannot do it"
 )
 
 const directCapsTTL = capsTTL

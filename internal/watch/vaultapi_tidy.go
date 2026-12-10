@@ -52,6 +52,11 @@ type VaultTidyReply struct {
 	Error   string          `json:"error,omitempty"`
 }
 
+// VaultTidyNoter is the optional part of a VaultActor that shows a finished page Tidy as a row of the orders strip.
+type VaultTidyNoter interface {
+	NoteTidy(moved, left int, err error)
+}
+
 type vaultTidyBody struct {
 	Ver     *uint64 `json:"ver"`
 	Confirm bool    `json:"confirm"`
@@ -95,6 +100,9 @@ func (a *VaultAPI) tidyPost(o AnswerOptions) http.Handler {
 				rep = VaultTidyReply{Code: tr.code, Error: tr.text, Ver: st.Version()}
 				writeJSON(w, tr.status, rep)
 				return
+			}
+			if tn, ok := d.Act.(VaultTidyNoter); ok {
+				tn.NoteTidy(len(plan.Moves), len(plan.Left), nil)
 			}
 			rep.Applied = true
 			rep.Ver = st.Version()

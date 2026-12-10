@@ -31,8 +31,8 @@ eq([edgeStep(10, 800), edgeStep(400, 800), edgeStep(790, 800), edgeStep(10, 0)],
 const tn = (id) => ({ gems: 'Gems', shelf: 'the shelf' })[id] || id;
 const made = replyText({ ok: true, order: { out: [{ code: 'gfv', name: 'New Gem' }], where: ['gems'] } }, T, tn);
 eq([made.level, made.text], ['good', 'The cube made New Gem (in Gems).'], 'a recorded result');
-eq(replyText({ ok: false, code: 'cannot_yet', error: 'The cube cannot do this one yet' }, T, tn).text, 'The cube cannot do this one yet', 'the honest random-recipe answer');
-eq(replyText({ ok: false, code: 'norecipe', error: 'Nothing happens' }, T, tn).text, 'Nothing happens.', 'no recipe, as in the game');
+eq(replyText({ ok: false, code: 'cannot_yet', error: 'The cube cannot do this one yet' }, T, tn).text, 'This recipe gives a random result and the vault cannot roll it yet: use the cube in the game.', 'the honest random-recipe answer');
+eq(replyText({ ok: false, code: 'norecipe', error: 'Nothing happens' }, T, tn).text, 'These items make nothing together: check the recipe book.', 'no recipe: says what to do');
 eq(replyText({ ok: false, code: 'nocube', error: 'x' }, T, tn).text, T.cube.refusals.nocube, 'a typed refusal in the page words');
 eq(replyText(null, T, tn).text, T.noAnswer, 'no answer');
 for (const c of ['overlap', 'outside', 'full', 'footprint', 'stale', 'input']) ok(T.cube.refusals[c], 'no text for the cube refusal ' + c);
@@ -230,7 +230,7 @@ async function run(width) {
   await find('vc-combine').click(); await tick();
   const cmb = sends.filter((b) => !b.op).pop();
   ok(cmb && cmb.ids.join() === order(cubeView()).join() && cmb.key, W + 'Combine sends what is inside in reading order');
-  ok(/The cube cannot do this one yet/.test(text(c.panel)), W + 'random row: the honest refusal');
+  ok(/cannot roll it yet/.test(text(c.panel)), W + 'random row: the honest refusal');
   ok(cube.slots.length === 2, W + 'items left in the cube stay');
 
   // the book: nothing without its module, the context with it

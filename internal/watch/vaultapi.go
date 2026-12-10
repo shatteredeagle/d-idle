@@ -125,6 +125,10 @@ type VaultActView struct {
 	Reveal VaultRevealView `json:"reveal"`
 	Sell   VaultSellView   `json:"sell"`
 	Prompt *VaultPrompt    `json:"prompt,omitempty"`
+	// Orders is the strip of the page: every order kind in one list (card vaultorders). Hero is "" when the hero is home and
+	// ready, else why the orders that need town wait (town, dead, panel, cursor, nogame).
+	Orders []VaultOrder `json:"orders,omitempty"`
+	Hero   string       `json:"hero,omitempty"`
 }
 
 type VaultRevealView struct {

@@ -28,17 +28,17 @@ import (
 
 // Reasons shown on cards and rows; each is a specific cause, never a generic failure.
 const (
-	ReasonStashFull = "the stash is full: free space or upgrade"
-	ReasonPackFull  = "the backpack is full"
-	ReasonDead      = "the hero is dead"
-	ReasonNoGame    = "not in a game"
-	ReasonVerbs     = "this d2d build has no vault verbs (start it with --vault-verbs)"
-	ReasonBusy      = "the game is busy"
+	ReasonStashFull = "the stash is full: sell or discard something, or buy more stash space"
+	ReasonPackFull  = "the backpack is full: make room, or take the item to the stash instead"
+	ReasonDead      = "the hero is dead: it can take items out again once it is alive and in town"
+	ReasonNoGame    = "no game is running: start the game and the items arrive"
+	ReasonVerbs     = "this game build cannot take items out of the vault: restart the game with the latest launcher"
+	ReasonBusy      = "the game is busy: it tries again in a moment"
 	ReasonBadData   = "the game does not accept this item's data"
 	ReasonVersion   = "the item was recorded by another game version"
 	ReasonReadback  = "the created item differs from the recorded one"
 	ReasonDup       = "the game already holds an item created with this key but it is not in the hero"
-	ReasonOff       = "Keep is switched off (loot.vaultKeep 0, loot.vault 0 or a measured run)"
+	ReasonOff       = "taking items out of the vault is switched off: turn it on in the settings (it never runs in a measured run)"
 	ReasonBackup    = "the save backup failed"
 	ReasonSave      = "the hero could not be saved"
 	reasonPrefix    = "keep: "
@@ -152,6 +152,7 @@ type Keeper struct {
 	tripWant   bool
 	tidyVer    uint64 // the vault version the automatic tidy last planned or ran on (tidy.go)
 	tidyKnown  bool
+	tidyLast   tidyNote // the last tidy, manual or automatic: one row of the orders strip
 	noticed    map[string]bool
 	caps       d2dctl.VaultCaps // cached for capsTTL: the page polls, the socket is shared
 	capsAt     time.Time
@@ -524,12 +525,13 @@ func (k *Keeper) runKeep(ctx context.Context) []string {
 			confirm = append(confirm, created{r, placeOf(r)})
 			pack = consume(pack, createHex(r)) // a second in-flight record of the same content needs a unit of its own
 		} else if k.twinDoubt(st, r, have) {
-			if err := st.FailKeep(r.ID, stored(ReasonTwin)); err != nil {
-				lines = append(lines, "keep: "+r.ID+" fail: "+err.Error())
+			// ADR 0036 item 8: the hero may hold its own copy, so a twin does not stop the player's Keep; two copies are accepted.
+			if err := st.RetryKeep(r.ID, ""); err != nil {
+				lines = append(lines, "keep: "+r.ID+" requeue: "+err.Error())
 				continue
 			}
-			k.note("twin-"+r.ID, "Keep of "+r.Name+" stopped: "+ReasonTwin+".")
-			lines = append(lines, "keep: "+r.ID+" not judged (identical twin on the hero), back in the vault, not created again")
+			k.note("twin-"+r.ID, "Keep of "+r.Name+": your hero already holds an identical item, so you may end up with two copies.")
+			lines = append(lines, "keep: "+r.ID+" identical twin on the hero, queued again (two copies accepted)")
 		} else if err := st.RetryKeep(r.ID, ""); err != nil {
 			lines = append(lines, "keep: "+r.ID+" requeue: "+err.Error())
 		} else {
@@ -622,7 +624,7 @@ func placeOf(r vault.Rec) string {
 
 // twinDoubt reports an in-flight Keep that presentIn calls "not created" only because of kept twins, while a record of the
 // same bytes came back off the hero ("previously worn"): a kept record is never reduced when its item is displaced, so the
-// count cannot tell whether this item was created. Such a Keep is failed visibly, never created a second time.
+// count cannot tell whether this item was created. Such a Keep is queued again with a note; two copies are accepted.
 func (k *Keeper) twinDoubt(st *vault.Store, r vault.Rec, have []d2dctl.VaultRecord) bool {
 	n, kept, back := 0, 0, 0
 	for _, h := range have {
@@ -643,9 +645,6 @@ func (k *Keeper) twinDoubt(st *vault.Store, r vault.Rec, have []d2dctl.VaultReco
 	}
 	return n > 0 && n <= kept && n > kept-back
 }
-
-// ReasonTwin is the visible end of a Keep the bot cannot judge by counting.
-const ReasonTwin = "an identical item is already on your hero and the bot cannot tell whether this one was taken out too: check your stash and backpack before keeping it again"
 
 // presentIn reports whether the hero carries the record: more items with its bytes than kept records of the same bytes
 // the vault already counts (two identical items are legitimate; one already kept must not stand in for this one).

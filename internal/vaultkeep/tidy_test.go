@@ -80,3 +80,25 @@ func TestAutoTidyLeavesOrderedRecords(t *testing.T) {
 		t.Fatalf("the record under an Equip order stays, the other moves: a %v b %v", d.at(a), d.at(b))
 	}
 }
+
+// The strip shows the tidy: queued while the automatic one waits (never cancellable), then done with the count.
+func TestTidyRowsOnTheOrdersStrip(t *testing.T) {
+	d, _ := tidyRig(t, "sorceress")
+	d.add(1, "cap", "a")
+	d.add(2, "cap", "b")
+	find := func() *OrderRow {
+		for _, r := range d.k.Orders() {
+			if r.Kind == KindTidy {
+				return &r
+			}
+		}
+		return nil
+	}
+	if r := find(); r == nil || r.State != RowQueued || r.Cancel || r.Wait == "" {
+		t.Fatalf("queued row %+v", r)
+	}
+	d.k.Run(context.Background())
+	if r := find(); r == nil || r.State != RowDone || r.Items != 2 || r.Cancel {
+		t.Fatalf("done row %+v", r)
+	}
+}

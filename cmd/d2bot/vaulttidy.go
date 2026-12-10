@@ -22,6 +22,13 @@ func wireTidy(k *vaultkeep.Keeper, e *env.Env) {
 	}
 }
 
+// NoteTidy puts the page's finished Tidy on the orders strip.
+func (f actFace) NoteTidy(moved, left int, err error) {
+	if k := f.k(); k != nil {
+		k.NoteTidy(moved, left, err)
+	}
+}
+
 // wireDeskTidy gives the page desk the placer and sizes: the Tidy order and the first-fit move onto a tab.
 func wireDeskTidy(d *watch.VaultDesk, db *data.DB) {
 	if c, err := loot.VaultTabsConfig(); err == nil && db != nil {
