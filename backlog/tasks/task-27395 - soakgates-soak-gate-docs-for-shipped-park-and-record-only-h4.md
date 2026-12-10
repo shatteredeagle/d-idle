@@ -1,10 +1,13 @@
 ---
 id: TASK-27395
-title: 'soakgates: soak gate docs for the shipped-config park pass and the record-only h4 floor'
-status: In Progress
+title: >-
+  soakgates: soak gate docs for the shipped-config park pass and the record-only
+  h4 floor
+status: Done
 assignee:
   - user
 created_date: '2026-12-10T15:30:00Z'
+updated_date: '2026-12-10T14:27:00Z'
 labels:
   - docs
   - chore

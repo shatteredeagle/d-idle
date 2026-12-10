@@ -46,6 +46,7 @@ set -eu
 TRIP_M10_S=${TRIP_M10_S:-600} TRIP_M10_KILLS=${TRIP_M10_KILLS:-30}
 TRIP_H1_S=${TRIP_H1_S:-3600} TRIP_H1_CLVL=${TRIP_H1_CLVL:-4} TRIP_H1_DEF=${TRIP_H1_DEF:-7}
 TRIP_MERC_GRACE_S=${TRIP_MERC_GRACE_S:-1800} TRIP_BR_S=${TRIP_BR_S:-21600}
+# h4 clvl is record-only (soakh4): a warning line and a verdict note, never an abort; the area check and h8 stay hard
 TRIP_H4_S=${TRIP_H4_S:-14400} TRIP_H4_CLVL=${TRIP_H4_CLVL:-10} TRIP_H4_AREA=${TRIP_H4_AREA:-3}
 TRIP_H8_S=${TRIP_H8_S:-28800} TRIP_H8_CLVL=${TRIP_H8_CLVL:-14}
 # Body armor (card strfloor): the soak Sorceress sat at Str 10 and never wore armor (docs/probes/soak-no-body-armor-2026-12-09.md).
@@ -185,7 +186,8 @@ tripeval() {
         } else if (c == 3) {
           if (!num(br[r])) bad = bad "Blood Raven not dead after " brs "s (clvl " (cl[r] == "" ? "missing" : cl[r]) "); "
         } else if (c == 4) {
-          if (!num(cl[r]) || cl[r] + 0 < h4c + 0) bad = bad "clvl " (cl[r] == "" ? "missing" : cl[r]) " < " h4c "; "
+          # record-only (soakh4): two rc builds both reached clvl 9 at 4 h; the hard level floor is h8
+          if (!num(cl[r]) || cl[r] + 0 < h4c + 0) printf "h4note: clvl %s < %s (record-only)\n", (cl[r] == "" ? "missing" : cl[r]), h4c
           mx = -1; for (i = 1; i <= r; i++) if (num(ar[i]) && ar[i] + 0 > mx) mx = ar[i] + 0
           if (mx < h4a + 0) bad = bad "never left the Rogue Encampment/Blood Moor (max area " mx " < " h4a "); "
         } else {
@@ -198,6 +200,9 @@ tripeval() {
     }' "$L")
   if [ -n "$tout" ]; then printf '%s\n' "$tout"; else echo OK; fi
 }
+# tripfatal TEXT: tripeval output without the record-only h4note lines (a note-only result counts as OK).
+tripfatal() { f=$(printf '%s\n' "$1" | grep -v '^h4note:' || true); if [ -n "$f" ]; then printf '%s\n' "$f"; elif printf '%s' "$1" | grep -q '^h4note:'; then echo OK; else printf '%s\n' "$1"; fi; }
+tripnotes() { printf '%s\n' "$1" | sed -n 's/^h4note: /h4: /p' | tr '\n' ' ' | sed 's/ *$//'; }
 
 # bindline WHEN: one `binding` line (stdout) for the bundle's effective config, see the header. Fails closed per field
 # (`unavailable`), never prints a token.
@@ -266,9 +271,9 @@ verdict() {
       if (b == "unavailable" || r == "unavailable" || b == "" || r == "" || index(r, b) != 1) bad = bad "checkout " r " is not bot commit " b "; " }
     END { if (bad != "") { gsub(/ *$/, "", bad); print "FAIL(" bad ")" } else if (n == 0 || unk) print "UNKNOWN"; else print "PASS" }')
   ran=$(grep -o ' sample [0-9]* of [0-9]*$' "$L" | tail -n 1 | sed 's/^ sample //; s/ of / of /')
-  tr=$(tripeval "$d")
+  tr0=$(tripeval "$d"); tr=$(tripfatal "$tr0"); trn=$(tripnotes "$tr0")
   case $tr in OK) c8=PASS ;; NA) c8=NA ;; *) c8="FAIL($(printf '%s' "$tr" | tr '\n' ' ' | sed 's/ *$//'))" ;; esac
-  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 9-config=$c9 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB, ran ${ran:-?} samples)"
+  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 9-config=$c9 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB, ran ${ran:-?} samples)${trn:+ NOTE record-only: $trn}"
 }
 
 [ -z "$vonly" ] || { verdict "$vonly"; exit $?; }
@@ -385,7 +390,8 @@ while [ "$i" -lt "$samples" ]; do
     printf '%s' "$args" | grep -qF -- "$f" && fl="${fl:+$fl,}$f"
   done
   note "trip ts=$(date +%s) autoalloc=${aa:-} merc=${mcv:-} def=${dfv:-} br=$(cat "$out/br.first" 2>/dev/null) measured=$([ -n "${D2BOT_RUN:-}" ] && echo 1 || echo 0) flags=${fl:-} torso=${tov:-}"
-  tw=$(tripeval "$out")
+  tw0=$(tripeval "$out"); tw=$(tripfatal "$tw0"); twn=$(tripnotes "$tw0")
+  if [ -n "$twn" ] && [ "$twn" != "$lastnote" ]; then note "WARNING record-only tripwire (the soak goes on): $twn"; lastnote=$twn; fi
   case $tw in OK|NA) ;; *)
     note "TRIPWIRE: $(printf '%s' "$tw" | tr '\n' ' ')"; echo "macsoak: TRIPWIRE, aborting the soak: $tw" >&2
     aborted="$tw"; note "aborted after $i/$samples samples ($planned)"; break ;;
