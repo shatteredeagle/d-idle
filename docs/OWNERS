@@ -288,11 +288,13 @@ data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgo
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
 data/darklaunch/respec.planSwitch.json  credit-runner  planswitchon
 data/gates  credit-runner  gateown
+data/gates  credit-runner  resistown
 data/gearTiers/paladin.json  credit-runner  arenagates
 data/gearTiers/sorceress.json  credit-runner  arenagates
 data/modevars/  credit-runner  modevars
 data/modevars/embed.go  credit-runner  modewire
 data/modevars/hardcore.json  credit-runner  modewire
+data/questboard  credit-runner  resistown
 data/questboard/resume.json  credit-runner  navstall
 data/questboard/resume.json  credit-runner  navsweep
 data/questspec/act2.json  credit-runner  summjournal
@@ -402,6 +404,7 @@ docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/act2-offline-2026-12-09.md  credit-runner  act2offline
+docs/probes/act2-offline-results-2026-12-10.md  credit-runner  act2off
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
@@ -477,6 +480,7 @@ docs/process/soak-gates.md  credit-runner  soaktrip2
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  agencydocs
+docs/questboard.md  credit-runner  resistown
 docs/releases/0.1.6-draft.md  credit-runner  rel016
 docs/releases/0.1.6-draft.md  credit-runner  rel016draft
 docs/releases/0.1.6.md  credit-runner  agencydocs
@@ -786,7 +790,10 @@ internal/d2map/static.go  credit-runner  navbot
 internal/d2map/tracker.go  credit-runner  navbot
 internal/danger  credit-runner  bfdata
 internal/data  credit-runner  statdesc2
+internal/data/statdesc.go  credit-runner  stat35
 internal/data/statdesc.go  credit-runner  zeromod
+internal/data/statdesc_real_test.go  credit-runner  stat35
+internal/data/statdesc_test.go  credit-runner  stat35
 internal/data/statdesc_test.go  credit-runner  zeromod
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
@@ -889,6 +896,8 @@ internal/points/switch_test.go  credit-runner  planrespecgo
 internal/points/switch_test.go  credit-runner  planrespecgold
 internal/points/switch_test.go  credit-runner  planswitchon
 internal/power/  credit-runner  dlv-cleanup
+internal/questboard  credit-runner  resistown
+internal/questboard/act2order_test.go  credit-runner  act2off
 internal/questboard/auto.go  credit-runner  appprog
 internal/questboard/auto.go  credit-runner  navsweep
 internal/questboard/auto_ready_test.go  credit-runner  navsweep
