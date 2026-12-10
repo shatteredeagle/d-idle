@@ -65,7 +65,7 @@ Exports with `git archive` into `~/.cache/decomp61d/{line,fix,upfix}` (not the l
 | fix with `a1_rating = false` (the old rule) | **134** (abort, line 55) | | | |
 | fix with A1 on every Fire Hit roll (the one-liner) | **134** | | | |
 
-(`test_think_looks` and `test_game_missiles` exit 77, skip, without `D2_MPQ_DIR` / `D2_PATCH_INSTALLER`; run with them.) UPFIX_CTEST
+(`test_think_looks` and `test_game_missiles` exit 77, skip, without `D2_MPQ_DIR` / `D2_PATCH_INSTALLER`; run with them.) On `upfix` (what the PR would be), 16 tests by `ctest -R` with the data env: `test_s1_strike`, `test_monster_ai`, `test_think_looks`, `test_game_missiles`, `test_seq_rate`, `test_sequence_cut`, `test_skill_strike`, `test_elemental_beast_strike`, `test_monster_thinks`, `test_monsters`, `test_combat`, `test_game_rules`, `test_rules`, `test_charge_steps`, `test_leap_landing_wait`, `test_death_maul_timing`: **16 of 16 passed**. The full `ctest` the fork CI runs (2357 build steps) was started and stopped at step 548: the worker host was at load 45 on 16 cores (U for the rest; the change only touches `s1_strike`, its one caller and a new field, and `s1_strike` has no other caller in the tree).
 
 clang-tidy as the PR `tidy` job runs it (`clang-tidy -p build --quiet --extra-arg=-Wno-unknown-warning-option`, the repo's `.clang-tidy`): `tests/game/test_s1_strike.cpp` fails, `readability-identifier-length` on `a1` and `s1` at line 50 (finding 1). `components/game/ai.cpp` (which includes the changed `ai.hpp` and `ai/units.hpp`): clean, rc 0.
 
