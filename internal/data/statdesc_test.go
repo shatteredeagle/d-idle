@@ -29,8 +29,8 @@ func statDB() *DB {
 			st(12, "fmt", 40, 19, 1, "ModFmt", ""),
 			st(13, "negpct", 40, 20, 1, "negpct", ""),
 			st(14, "charges", 30, 24, 1, "ModCharges", ""),
-			st(15, "oskill", 110, 28, 1, "ModStr3", ""),
-			st(16, "classonly", 109, 27, 1, "ModClassOnly", ""),
+			st(15, "oskill", 110, 28, 1, "", ""),
+			st(16, "classonly", 109, 27, 1, "", ""),
 			st(17, "unknownfn", 10, 99, 1, "x", ""),
 			st(18, "fireresist", 30, 2, 1, "ModFire", ""),
 			st(19, "lightresist", 30, 2, 1, "ModLight", ""),
@@ -43,25 +43,33 @@ func statDB() *DB {
 			st(26, "poisonlength", 20, 1, 1, "ModPlen", ""),
 			st(27, "hitpoints", 85, 1, 1, "ModLife", ""),
 			st(28, "nostr", 10, 1, 1, "missingkey", ""),
+			st(30, "repair", 1, 11, 0, "ModStre9t", ""),
+			st(31, "fmtmin", 20, 1, 1, "ModFmtDmg", ""),
+			st(32, "fmtpct", 20, 2, 1, "ModFmtPct", ""),
+			st(33, "vsmon", 20, 22, 1, "ModVs", ""),
+			st(34, "reanim", 20, 23, 1, "ModRean", ""),
 			{ID: 29, Name: "hplvl", DescPriority: 5, DescFunc: 6, DescVal: 1, DescStrPos: "ModLife", DescStr2: "lvltag"},
 		},
-		Skills:  []*Skill{{ID: 36, Name: "Fire Bolt", Class: "sor"}, {ID: 54, Name: "Teleport", Class: "sor"}},
-		Classes: []*CharClass{{ID: 0, Name: "Amazon", Code: "ama"}, {ID: 1, Name: "Sorceress", Code: "sor"}},
+		MonTypeNames: []string{"=", "=Undead", "UndeadKey"},
+		Monsters:     []*Monster{{ID: 7, Name: "Zombie"}},
+		Skills:       []*Skill{{ID: 36, Name: "Fire Bolt", Class: "sor"}, {ID: 54, Name: "Teleport", Class: "sor"}},
+		Classes:      []*CharClass{{ID: 0, Name: "Amazon", Code: "ama"}, {ID: 1, Name: "Sorceress", Code: "sor", StrAllSkills: "ModStr3b", StrClassOnly: "SorOnly", StrSkillTab: [3]string{"StrSklTabItem4", "t2", "t3"}}},
 		strs: map[string]string{
 			"ModStr1a": "to Strength", "ModStr1b": "Strength", "pct": "Enhanced Damage", "plain": "Defense", "spct": "Increased Attack Speed",
 			"x128": "Magic Find", "perlvl": "to Strength", "perlvlp": "Damage", "indest": "Indestructible", "cls": "to Amazon Skill Levels",
-			"ModStr3b": "to Sorceress Skill Levels", "tab": "x",
+			"ModStr3b": "to Sorceress Skill Levels", "SorOnly": "(Sorceress Only)", "tab": "x",
 			"StrSklTabItem4": "+%d to Fire Skills (Sorceress Only)",
 			"ModStre8a":      "%d%% Chance to cast level %d %s on striking", "ModStre9": "Level %d %s Aura When Equipped",
-			"ModFmt": "Replenish Life +%d", "negpct": "Target Defense", "ModCharges": "Level %d %s (%d/%d Charges)",
-			"lvltag": "(Based on Character Level)", "ModStr3": "to %s", "ModClassOnly": "to %s (%s Only)", "x": "never",
+			"ModFmt": "Replenish Life +%d", "negpct": "Target Defense", "ModCharges": "(%d/%d Charges)",
+			"lvltag": "(Based on Character Level)", "x": "never", "ModFmtDmg": "+%d magic damage", "ModFmtPct": "%d%% Chance of Something", "ModVs": "to Damage versus", "ModRean": "Reanimate as:", "ModStre9t": "Repairs %d durability per second", "ModStre9u": "Repairs %d durability in %d seconds",
 			"ModFire": "Fire Resist", "ModLight": "Lightning Resist", "ModCold": "Cold Resist", "ModPois": "Poison Resist",
-			"strModAllResistances":  "All Resistances",
-			"strModFireDamageRange": "Adds %d-%d fire damage", "strModFireDamage": "+%d fire damage",
+			"strModAllResistances": "All Resistances +%d",
+			"UndeadKey":            "Undead", "strModFireDamageRange": "Adds %d-%d fire damage", "strModFireDamage": "+%d fire damage",
 			"strModPoisonDamage": "+%d poison damage over %d seconds", "ModLife": "to Life",
 		},
 	}
 	db.indexExtra()
+	db.monByClass = map[int]*Monster{7: db.Monsters[0]}
 	db.skillByID = map[int]*Skill{}
 	for _, s := range db.Skills {
 		db.skillByID[s.ID] = s
@@ -92,6 +100,12 @@ func TestStatLinesPerDescfunc(t *testing.T) {
 		{"24 charges", "14:" + itoa(36<<6|4) + ":" + itoa(10|20<<8), "Level 4 Fire Bolt (10/20 Charges)"},
 		{"28 one skill", "15:36:3", "+3 to Fire Bolt"},
 		{"27 one skill with class", "16:36:2", "+2 to Fire Bolt (Sorceress Only)"},
+		{"11 repair: one point in 100/value seconds", "30:0:3", "Repairs 1 durability in 34 seconds"},
+		{"a printf string holds the value once", "31:0:5", "+5 magic damage"},
+		{"a printf percent string holds the value once", "32:0:5", "5% Chance of Something"},
+		{"22 versus a type name literal", "33:1:50", "+50% to Damage versus Undead"},
+		{"22 versus a type with a string key", "33:2:50", "+50% to Damage versus Undead"},
+		{"23 reanimate", "34:7:3", "3% Reanimate as: Zombie"},
 		{"unknown function gets the fallback", "17:0:5", "Unknown property unknownfn: 5"},
 		{"stat without a string gets the fallback", "28:0:5", "Unknown property nostr: 5"},
 		{"unknown stat id gets the fallback", "999:0:5", "Unknown property 999: 5"},
@@ -117,6 +131,10 @@ func TestStatLinesPerDescfunc(t *testing.T) {
 
 func TestStatLinesGroupedAndOrdered(t *testing.T) {
 	db := statDB()
+	// the same stat listed twice words to one line
+	if got := db.StatLines("2:0:40;2:0:40"); !reflect.DeepEqual(got, []string{"40 Defense"}) {
+		t.Errorf("duplicate: %v", got)
+	}
 	// all four resists equal: one line; unequal: four lines
 	if got := db.StatLines("18:0:20;19:0:20;20:0:20;21:0:20"); !reflect.DeepEqual(got, []string{"All Resistances +20"}) {
 		t.Errorf("all resist: %v", got)

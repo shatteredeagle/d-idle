@@ -240,6 +240,7 @@
 | vaultaudit | proposed | - | `docs/research/vault-actions-audit-2026-12-09.md` | - |
 | relvault | proposed | - | `docs/releases/0.1.6.md`<br>`CHANGELOG.md`<br>`docs/vault.md`<br>`docs/automation-unlocks.md` | - |
 | macswitch | proposed | - | `internal/watch/web/characters.json`<br>`internal/charsel`<br>`cmd/d2bot/charwire.go`<br>`cmd/d2bot/charwire_test.go`<br>`cmd/d2bot/charswitch_state_test.go`<br>`cmd/d2bot/supervise.go`<br>`docs/probes/mac-character-switch-2026-12-09.md` | - |
+| statdesc2 | proposed | - | `internal/data` | - |
 | testerdocs | deferred | - | `docs/tester-guide.md` | - |
 | barbsmefin | queued | - | `docs/probes/barbarian-levers-2026-12-06.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
@@ -327,6 +328,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 952bf8046 12-09 21:29 `Merge agent/statdesc2: Merge branch 'main' into statdesc2` (statdesc2)
+- 36c43e99f 12-09 21:27 `Merge branch 'main' into statdesc2` (-)
 - 801b298b2 12-09 21:21 `Merge agent/macswitch: macswitch: text for the switch_unready refusal` (macswitch)
 - aceac1913 12-09 20:20 `Merge agent/relnotes-vault: relvault: 0.1.6 release notes for the Vault work` (relnotes-vault)
 - 9b722f5e2 12-09 20:05 `Merge agent/vaulttab: Merge origin/main into vaulttab; Tidy as a row of the orders strip` (vaulttab)
@@ -335,6 +338,4 @@
 - ef0fd7eb8 12-09 19:47 `Merge origin/main into vaultorders` (-)
 - 38bb412b1 12-09 19:40 `Merge agent/vaultwords: vaultwords: fit the vault asset budget after merge` (vaultwords)
 - 48b28e931 12-09 19:36 `Merge remote-tracking branch 'origin/main' into agent/vaulttab` (-)
-- 58b572cba 12-09 19:30 `Merge remote-tracking branch 'origin/main' into agent/vaultorders` (-)
-- bdf8bc2a0 12-09 19:29 `vaultwords: merge origin/main (keep vaulttip and word fixes)` (vaultwords)
 <!-- statusgen:end -->
