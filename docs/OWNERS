@@ -129,6 +129,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
+CHANGELOG.md  live-agent  notes017
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -359,6 +360,7 @@ docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  resistown
 docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
+docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
