@@ -29,7 +29,7 @@ result: "wireTidy now sets Keeper.Placer/Footprint (same placer and sizes as the
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: S
 
-Card 1 of docs/research/vault-placer-scope-2026-12-10.md. Tests: wiring test in cmd/d2bot; order Equip, direct Equip and Stow with the wired placer, then PlanTidy has zero moves.
+Card 1 of the placerscope note (docs/research/vault-placer-scope-2026-12-10.md, branch agent/placerscope). Tests: wiring test in cmd/d2bot; order Equip, direct Equip and Stow with the wired placer, then PlanTidy has zero moves.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
