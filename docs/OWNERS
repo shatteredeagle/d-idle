@@ -134,6 +134,7 @@ CHANGELOG.md  credit-runner  planswitchon
 CHANGELOG.md  credit-runner  rel016
 CHANGELOG.md  credit-runner  rel016docs
 CHANGELOG.md  credit-runner  rel016fix
+CHANGELOG.md  credit-runner  relvault
 GLOSSARY.md  credit-runner  adr0036
 GLOSSARY.md  credit-runner  glossaryticks
 backlog/  credit-runner  fam-dlv
@@ -326,6 +327,7 @@ data/vault/tabs.json  credit-runner  vaulttab
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036
 docs/adr/0036-idle-vs-play-balance.md  credit-runner  adr0036acc
 docs/automation-unlocks.md  credit-runner  hcdouble
+docs/automation-unlocks.md  credit-runner  relvault
 docs/automation-unlocks.md  credit-runner  vaulttab
 docs/away-drill.md  live-agent  awaydrill
 docs/backlog-howto.md  credit-runner  taskids
@@ -478,6 +480,7 @@ docs/releases/0.1.6.md  credit-runner  planswitchon
 docs/releases/0.1.6.md  credit-runner  rel016
 docs/releases/0.1.6.md  credit-runner  rel016docs
 docs/releases/0.1.6.md  credit-runner  rel016fix
+docs/releases/0.1.6.md  credit-runner  relvault
 docs/research/act1-monster-fidelity-2026-12-04.md  credit-runner  fidelity-apply
 docs/research/act2-validation-plan-2026-12-09.md  credit-runner  act2val
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -548,6 +551,7 @@ docs/tuning-saved-file.md  credit-runner  tunefix
 docs/ui-design-system.md  credit-runner  vaulttab
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/vault.md  credit-runner  agencydocs
+docs/vault.md  credit-runner  relvault
 docs/vault.md  credit-runner  vaultorders
 docs/vault.md  credit-runner  vaulttab
 internal/api/tuning.go  credit-runner  modewire
