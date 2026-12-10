@@ -170,6 +170,7 @@
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
+| decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | m3-merc | deferred | m3-merc | `internal/merc/**`<br>`internal/bot/merc_test.go`<br>`docs/merc-d2d.md`<br>`docs/probes/merc/**` | `soak-slot:3` |
 | ordersux2 | deferred | - | `internal/watch/orders.go`<br>`internal/watch/mapview.go`<br>`internal/watch/ordersmap_test.go`<br>`docs/orders-slice2.md` | - |
 | dpwire | deferred | - | `docs/dp-wiring.md` | - |
@@ -252,14 +253,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a9f7078cf 12-10 10:39 `Merge agent/decomp58: Merge branch 'main' into decomp58` (decomp58)
 - d72e6dbd8 12-10 10:39 `Merge agent/winsoft: Merge branch 'main' into winsoft` (winsoft)
 - 1851e837b 12-10 10:39 `Merge agent/andyfix: Merge branch 'main' into bossnotes57` (andyfix)
+- eba4e760e 12-10 10:35 `Merge branch 'main' into decomp58` (-)
 - 8b68bbfee 12-10 10:34 `Merge branch 'main' into winsoft` (-)
 - 500a670ee 12-10 10:34 `Merge branch 'main' into bossnotes57` (-)
 - fde9398e3 12-10 10:28 `Merge agent/labdriver2: Merge branch 'main' into labdriver2` (labdriver2)
 - ae4afade5 12-10 10:28 `Merge agent/decomp57: Merge branch 'main' into decomp57` (decomp57)
 - d966d4d51 12-10 10:28 `Merge agent/parkhint: Merge branch 'main' into parkhint` (parkhint)
 - 3aa84dde4 12-10 10:28 `Merge agent/andyrecert: Merge branch 'main' into andyrecert` (andyrecert)
-- dcb64a318 12-10 10:22 `Merge branch 'main' into labdriver2` (-)
-- 8b9f229b8 12-10 10:22 `Merge branch 'main' into decomp57` (-)
 <!-- statusgen:end -->

@@ -379,7 +379,9 @@ docs/research/boss1-trace.md  credit-runner  decomp57
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
 docs/research/data/decomp57-*  credit-runner  decomp57
+docs/research/data/decomp58-*  credit-runner  decomp58
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
+docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
@@ -708,6 +710,7 @@ tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/emu/d57_*  credit-runner  decomp57
+tools/emu/d58_*  credit-runner  decomp58
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/mac  live-agent  maclab
