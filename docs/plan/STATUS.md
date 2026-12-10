@@ -234,8 +234,10 @@
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
 | runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
 | macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| parksynth | in-progress | - | `docs/probes/park-synthetic-2026-12-10.md`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`cmd/d2bot/playcapsynth_test.go` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | saveedit | in-progress | - | `internal/scenario/saveedit.go`<br>`internal/scenario/saveedit_test.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/earned.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/saveedit_test.go`<br>`docs/process/proving-ground.md` | - |
+| parkfind | in-progress | - | `docs/research/park-findings-2026-12-10.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
@@ -308,14 +310,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7d8cf1a1d 12-10 18:09 `Merge agent/evidencecol: Merge branch 'main' into evidencecol` (evidencecol)
+- d55029f6d 12-10 18:09 `Merge agent/parkfind: Merge branch 'main' into parkfind` (parkfind)
+- 426bda281 12-10 18:07 `Merge branch 'main' into evidencecol` (-)
+- 49d775d2f 12-10 18:07 `Merge branch 'main' into parkfind` (-)
+- 4a22bc60d 12-10 17:56 `Merge agent/parksynth: Merge branch 'main' into parksynth` (parksynth)
+- cff1ee332 12-10 17:55 `Merge branch 'main' into parksynth` (-)
 - c83ec72ec 12-10 17:54 `Merge agent/m4status: Merge branch 'main' into m4status` (m4status)
 - 829b1e300 12-10 17:54 `Merge agent/cutcmds: Merge branch 'main' into 44600` (cutcmds)
 - d078712f7 12-10 17:53 `Merge branch 'main' into m4status` (-)
 - af78a9721 12-10 17:53 `Merge branch 'main' into 44600` (-)
-- fda70dc9c 12-10 17:51 `Merge agent/saveedit: Merge branch 'main' into saveedit` (saveedit)
-- ff30f8ac4 12-10 17:50 `Merge branch 'main' into saveedit` (-)
-- d88221f27 12-10 17:44 `Merge agent/baaldrill: Merge branch 'main' into baaldrill` (baaldrill)
-- d3bccfd4a 12-10 17:43 `Merge branch 'main' into baaldrill` (-)
-- a968b59ed 12-10 17:39 `Merge agent/macsoakfix: Merge branch 'main' into macsoakfix2` (macsoakfix)
-- 66f055adc 12-10 17:38 `Merge branch 'main' into macsoakfix2` (-)
 <!-- statusgen:end -->
