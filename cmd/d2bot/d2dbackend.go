@@ -257,7 +257,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		}
 		o.ladder.automation = gate
 	}
-	tuner, err := bot.NewTuner(&tune, cfg, filepath.Join(ip.State(), "tuning.json"), ladderPost(o.ladder), automationPost(gate, cfg))
+	tuner, err := bot.NewTunerAuto(&tune, cfg, filepath.Join(ip.State(), "tuning.json"), automationPost(gate, cfg), ladderPost(o.ladder))
 	if err != nil {
 		return err
 	}
