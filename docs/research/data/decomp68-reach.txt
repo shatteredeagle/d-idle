@@ -1,0 +1,48 @@
+seed 1 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 1 level 100 up [(66, 210, 126)] down [(67, 6, 210)] steps_up_to_down 216
+seed 1 level 101 up [(65, 71, 335)] down [(68, 90, 71)] steps_up_to_down 264
+seed 1 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 2 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 2 level 100 up [(65, 11, 90)] down [(68, 270, 11)] steps_up_to_down 304
+seed 2 level 101 up [(66, 270, 131)] down [(67, 246, 270)] steps_up_to_down 154
+seed 2 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 3 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 3 level 100 up [(65, 11, 150)] down [(68, 210, 11)] steps_up_to_down 249
+seed 3 level 101 up [(66, 30, 11)] down [(67, 186, 210)] steps_up_to_down 356
+seed 3 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 4 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 4 level 100 up [(66, 150, 11)] down [(68, 140, 191)] steps_up_to_down 245
+seed 4 level 101 up [(66, 90, 11)] down [(67, 66, 390)] steps_up_to_down 436
+seed 4 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 5 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 5 level 100 up [(65, 11, 270)] down [(68, 150, 11)] steps_up_to_down 339
+seed 5 level 101 up [(66, 270, 126)] down [(67, 11, 210)] steps_up_to_down 259
+seed 5 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 6 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 6 level 100 up [(66, 150, 11)] down [(68, 140, 251)] steps_up_to_down 285
+seed 6 level 101 up [(66, 90, 11)] down [(67, 126, 270)] steps_up_to_down 301
+seed 6 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 7 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 7 level 100 up [(66, 270, 6)] down [(67, 6, 270)] steps_up_to_down 341
+seed 7 level 101 up [(66, 210, 11)] down [(67, 6, 390)] steps_up_to_down 394
+seed 7 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 8 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 8 level 100 up [(66, 90, 11)] down [(68, 260, 191)] steps_up_to_down 272
+seed 8 level 101 up [(66, 210, 6)] down [(67, 11, 210)] steps_up_to_down 264
+seed 8 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 9 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 9 level 100 up [(65, 11, 90)] down [(68, 90, 11)] steps_up_to_down 119
+seed 9 level 101 up [(66, 210, 6)] down [(67, 11, 210)] steps_up_to_down 274
+seed 9 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 10 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 10 level 100 up [(65, 11, 270)] down [(68, 210, 11)] steps_up_to_down 364
+seed 10 level 101 up [(66, 150, 11)] down [(67, 6, 330)] steps_up_to_down 334
+seed 10 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 11 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 11 level 100 up [(66, 90, 11)] down [(68, 200, 71)] steps_up_to_down 150
+seed 11 level 101 up [(66, 210, 11)] down [(67, 6, 210)] steps_up_to_down 273
+seed 11 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62
+seed 12 level 83 wp [(2, 237, 59, 184)] orb [(2, 404, 136, 91)] tile64 [(5, 64, 155, 85)] stairs386 [(2, 386, 154, 83)] wp_to_orb 141 wp_to_tile64 136 wp_to_stairs386 138
+seed 12 level 100 up [(65, 191, 150)] down [(68, 150, 11)] steps_up_to_down 281
+seed 12 level 101 up [(66, 30, 11)] down [(67, 66, 150)] steps_up_to_down 158
+seed 12 level 102 arrival [(5, 66, 185, 21)] arr_to_mephisto(40, 65) 183 arr_to_hellgate342(102, 69) 203 arr_to_bridge341(99, 70) 200 spirit401(53, 48)->170 spirit401(63, 63)->177 spirit401(63, 78)->177 spirit401(83, 53)->167 spirit401(53, 83)->172 spirit401(83, 83)->172 mephisto_to_hellgate 62

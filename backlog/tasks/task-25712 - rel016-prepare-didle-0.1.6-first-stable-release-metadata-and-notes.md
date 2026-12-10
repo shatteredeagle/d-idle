@@ -1,10 +1,11 @@
 ---
 id: TASK-25712
 title: 'rel016: prepare didle 0.1.6 (first stable) release metadata and notes'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T02:32:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - docs
   - chore
@@ -17,6 +18,7 @@ branch: agent/rel016
 lane: next
 verified: U
 result: "0.1.6 prepared (release.json seq 7 stable, CHANGELOG, docs/releases/0.1.6.md with cut steps); didle-release-meta dry-run gives prerelease=false; workflow reads overlay for all three OS. Nothing tagged or published; not verified live."
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "release/release.json"
   - "CHANGELOG.md"
