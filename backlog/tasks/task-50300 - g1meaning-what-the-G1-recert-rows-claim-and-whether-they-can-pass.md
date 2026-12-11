@@ -3,10 +3,11 @@ id: TASK-50300
 title: >-
   g1meaning: what the G1 recertification rows claim and whether tonight's runs
   can pass
-status: To Do
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-10T20:30:00Z'
+updated_date: '2026-12-11T01:37:00Z'
 labels:
   - docs
   - research
