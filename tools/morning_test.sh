@@ -20,9 +20,10 @@ echo '{"results":[{"id":"r","asserts":[{"kind":"boss_killed","ok":true}]}]}' > "
 S=$T/samples.log; printf '2026-12-11 02:00:00 sample 1 of 48\n2026-12-11 02:10:00 sample 2 of 48\n' > "$S"
 printf '#1 failed   agent/x p5 12-11 01:00 EST  boom\n#2 running  agent/y p5 12-11 01:00 EST\n' > "$T/mq.txt"
 mkdir -p "$T/cut/tools" "$T/cut/docs/probes"; printf '#!/bin/sh\necho "G1 MISSING t"\necho "missing=1 partial=0"\n' > "$T/cut/tools/didle-gate-check.sh"; chmod +x "$T/cut/tools/didle-gate-check.sh"
+printf "NIGHT_ID=2026-12-12\nNIGHT_ANDY_OUT=%s\nNIGHT_SOAK_OUT=%s\n" "$A" "$T" > "$T/state"
 run() {
-	MORNING_DATE=$T/date MORNING_NPROC=$T/nproc MORNING_LOADAVG=$T/load MORNING_AGENTS="sh $T/agents.cmd" MORNING_ANDY_OUT=$A \
-	MORNING_SOAK_LOG=$S MORNING_MERGEQ="cat $T/mq.txt" MORNING_CUT=$T/cut MORNING_GATE=tools/didle-gate-check.sh \
+	MORNING_DATE=$T/date MORNING_NPROC=$T/nproc MORNING_LOADAVG=$T/load MORNING_AGENTS="sh $T/agents.cmd" MORNING_STATE=${FAKE_STATE:-$T/state} \
+	MORNING_MERGEQ="cat $T/mq.txt" MORNING_GATE_CUT=$T/cut MORNING_GATE=tools/didle-gate-check.sh \
 	MORNING_SYSTEMCTL=$T/systemctl MORNING_G3_DIR=$T/g3 MORNING_MAC_CMD="${FAKE_MAC:-printf 'N=30\nLAST=l\nSTOP=\nVERDICT=\n'}" "$M" 2>&1
 }
 out=$(run); rc=$?
@@ -31,22 +32,22 @@ echo "$out" | grep -q 'slots alive: 2' && ok "counts alive slots" || bad "slots:
 echo "$out" | grep -q '6110  finished rc 0; boss_killed: KILL' && ok "finished seed with kill result" || bad "kill: $out"
 echo "$out" | grep -q '6111  running; kill result: not yet' && ok "running seed" || bad "running: $out"
 echo "$out" | grep -q 'running: 2/48 samples' && ok "soak sample count" || bad "soak: $out"
-echo "$out" | grep -q 'samples 30/48' && ok "Mac G sample count" || bad "mac: $out"
+echo "$out" | grep -q 'samples 30/48' && ok "Mac sample count" || bad "mac: $out"
 echo "$out" | grep -q '#1 failed' && ok "mergeq failed list" || bad "mergeq: $out"
 echo "$out" | grep -q 'G1 MISSING' && ok "gate table shown" || bad "gate: $out"
-echo "$out" | grep -q 'wait for Mac run G' && ok "next: wait for Mac G" || bad "next: $out"
+echo "$out" | grep -q 'wait: the drain ends' && ok "next: drain alive first" || bad "next: $out"
 printf 'AGENT PID PGID AGE TTL ALIVE\n' > "$T/agents.txt"
 out=$(FAKE_MAC="printf 'N=48\nLAST=l\nSTOP=stop exit 0\nVERDICT=1-no-crash=PASS\n'" run)
 echo "$out" | grep -q 'finished: stop exit 0' && echo "$out" | grep -q 'verdict: 1-no-crash=PASS' && ok "Mac G finished shows verdict" || bad "mac done: $out"
-echo "$out" | grep -q 'fetch$' && ok "next: Mac fetch" || bad "next fetch: $out"
+echo "$out" | grep -q 'wait for the Linux soak' && ok "next: wait for the soak" || bad "next fetch: $out"
 printf '2026-12-11 08:00:00 stop exit 0\n' >> "$S"
 mkdir -p "$T/g3/run-G"; echo x > "$T/g3/run-G/samples.log"
 out=$(FAKE_MAC="printf 'N=48\nLAST=l\nSTOP=s\nVERDICT=v\n'" run)
-echo "$out" | grep -q 'linuxsoak-gate-evidence.sh' && ok "next: linux evidence" || bad "next linux: $out"
-touch "$T/cut/docs/probes/linux-soak-0.1.6-standin-2026-12-11.md"
 out=$(FAKE_MAC="printf 'N=48\nLAST=l\nSTOP=s\nVERDICT=v\n'" run)
 echo "$out" | grep -q 'start d2-pg-nightly.timer d2-nightly-race.timer' && ok "next: restart timers" || bad "next timers: $out"
 printf 'AGENT PID PGID AGE TTL ALIVE\nandyrecert 1 1 10s 100 alive\n' > "$T/agents.txt"
 out=$(FAKE_MAC="printf 'N=48\nLAST=l\nSTOP=s\nVERDICT=v\n'" run)
 echo "$out" | grep -q 'wait: the drain ends at 08:30' && ok "next: wait while drain alive" || bad "next drain: $out"
+out=$(FAKE_STATE=$T/none run)
+echo "$out" | grep -q 'night UNKNOWN' && echo "$out" | grep -q 'no run folders yet' && echo "$out" | grep -q 'no night state' && ok "no state: nothing guessed" || bad "no state: $out"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
