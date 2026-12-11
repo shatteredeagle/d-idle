@@ -344,6 +344,7 @@
 | aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
 | leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
+| imbueverify | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
 | imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -479,7 +480,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2d31cfd31 12-11 18:39 `Merge agent/imbueverify: Merge branch 'main' into 59910` (imbueverify)
 - af21369dc 12-11 18:38 `Merge agent/imbueoracle: Merge branch 'main' into imbueoracle` (imbueoracle)
+- bfb8402b7 12-11 18:37 `Merge branch 'main' into 59910` (-)
 - 272a928bd 12-11 18:37 `Merge branch 'main' into imbueoracle` (-)
 - 528488b34 12-11 18:02 `Merge agent/cleanupaudit: Merge branch 'main' into cleanupaudit` (cleanupaudit)
 - 5a39e6dfd 12-11 18:02 `Merge agent/wroughtdoc: Merge branch 'main' into wroughtdoc` (wroughtdoc)
@@ -487,6 +490,4 @@
 - 5678debd3 12-11 18:01 `Merge branch 'main' into wroughtdoc` (-)
 - 0386a49d8 12-11 17:58 `Merge agent/sheetone: Merge branch 'main' into sheetone` (sheetone)
 - 2696c3a35 12-11 17:57 `Merge branch 'main' into sheetone` (-)
-- e529cccde 12-11 17:49 `Merge agent/fluttertrip: Merge branch 'main' into 61800` (fluttertrip)
-- a27e48b25 12-11 17:47 `Merge branch 'main' into 61800` (-)
 <!-- statusgen:end -->

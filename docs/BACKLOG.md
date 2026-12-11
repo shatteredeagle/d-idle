@@ -2868,6 +2868,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - wroughtdoc: where the oracle and decomp work can run off the worker host (TASK-67606, merged 2026-12-11, acceptance 2 of 2): Docs-only survey, nothing run live: wrought is the Warcraft III container (stopped 2 weeks ago, SIGTERM); the D2 oracle toolchain and 1.14d data are in the running d2-decomp container; recommend using that, not wrought. <!--sg:agent/wroughtdoc-->
 - cleanupaudit: test cleanup-order audit, background writers vs TempDir removal (TASK-68500, merged 2026-12-11, acceptance 1 of 1): Docs only: ranked table of tests and rigs whose background writers can outlive their TempDir (same shape as the orderflake bug). Static read plus a grep-level scan; no tests run, nothing reproduced. <!--sg:agent/cleanupaudit-->
 - imbueoracle: imbue oracle rerun on d2-decomp (TASK-68501, merged 2026-12-11, acceptance 1 of 1): Game side rerun on d2-decomp: 300 lines byte-identical to pn5_imbue.expect, 48 s wall at nice 19. Emulator run, no live game; d2d diff side not rerun. <!--sg:agent/imbueoracle-->
+- imbueverify: independent check of the prnext5 imbue staff-mod fix (TASK-59910, merged 2026-12-11, acceptance 0 of 1) <!--sg:agent/imbueverify-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
