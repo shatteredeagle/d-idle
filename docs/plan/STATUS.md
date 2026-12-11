@@ -258,6 +258,10 @@
 | andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
 | brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
 | standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
+| baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
+| gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
+| mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
+| baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -328,14 +332,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 60745479b 12-10 20:35 `Merge agent/brokehero: Merge branch 'main' into brokehero` (brokehero)
-- 630ed33df 12-10 20:35 `Merge agent/mercsell: Merge branch 'main' into mercsell` (mercsell)
-- 1fe2507c6 12-10 20:33 `Merge branch 'main' into brokehero` (-)
-- 198f65019 12-10 20:33 `Merge branch 'main' into mercsell` (-)
-- e79b8a3f7 12-10 20:30 `Merge agent/g1meaning: Merge branch 'main' into g1meaning` (g1meaning)
-- 6017a1835 12-10 20:28 `Merge branch 'main' into g1meaning` (-)
-- 157ea6a72 12-10 20:26 `Merge agent/standin: Merge branch 'main' into standin` (standin)
-- 3f8ae00b3 12-10 20:25 `Merge branch 'main' into standin` (-)
-- 6c0d4b07d 12-10 20:22 `Merge agent/m4evid: Merge branch 'main' into m4evid` (m4evid)
-- 339fbed82 12-10 20:21 `Merge branch 'main' into m4evid` (-)
+- 281ca4127 12-10 21:07 `Merge agent/baalfix: Merge branch 'main' into 51600` (baalfix)
+- 1de7bb14a 12-10 21:05 `Merge branch 'main' into 51600` (-)
+- 804f1c466 12-10 21:02 `Merge agent/mercspec: Merge branch 'main' into mercspec` (mercspec)
+- 3ca6041d3 12-10 21:01 `Merge branch 'main' into mercspec` (-)
+- bf904ec0f 12-10 20:57 `Merge agent/uinext: Merge branch 'main' into uinext` (uinext)
+- e9cd836c6 12-10 20:55 `Merge branch 'main' into uinext` (-)
+- 1eb73511b 12-10 20:54 `Merge agent/gidpr: Merge branch 'main' into gidpr` (gidpr)
+- 7749dbdbe 12-10 20:54 `Merge agent/baalverify: Merge branch 'main' into baalverify` (baalverify)
+- bf1324f14 12-10 20:53 `Merge branch 'main' into gidpr` (-)
+- 726411708 12-10 20:53 `Merge branch 'main' into baalverify` (-)
 <!-- statusgen:end -->
