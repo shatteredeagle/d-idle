@@ -278,6 +278,7 @@
 | meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
+| gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -348,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- efd07b1df 12-10 22:48 `Merge agent/gearplan: gearplan: gear cache schema 2 plan (docs only)` (gearplan)
+- 20237656e 12-10 22:47 `Merge branch 'main' into gearplan` (-)
 - 8dc36e942 12-10 22:35 `Merge agent/w-act4: Merge branch 'main' into w-act4` (w-act4)
 - f0599446d 12-10 22:34 `Merge branch 'main' into w-act4` (-)
 - 66de185f6 12-10 22:34 `Merge agent/slintpack: Merge branch 'main' into slintpack` (slintpack)
@@ -356,6 +359,4 @@
 - fe7a91686 12-10 22:28 `Merge agent/macrerun: macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only)` (macrerun)
 - a4bd9e484 12-10 22:28 `w-act4: merge origin/main (saves_test.go: keep both tests)` (-)
 - 3e8400248 12-10 22:27 `Merge branch 'main' into meshfix` (-)
-- eb334896a 12-10 22:27 `Merge branch 'main' into macrerun` (-)
-- 0f80baa90 12-10 22:27 `Merge agent/rung: Merge branch 'main' into rung` (rung)
 <!-- statusgen:end -->
