@@ -1,10 +1,11 @@
 ---
 id: TASK-25732
 title: 'appprog: the d.idle app runs gear, merc and Act 1 quests on its own'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T14:03:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - bot
   - feature
@@ -17,6 +18,7 @@ branch: agent/appprog
 lane: next
 verified: U
 result: "App preset now sets resource.gearDecisions, resource.pointsDecisions, leveler.gearScore, quests.autoAll (new, lab default 0), quests.autoGapMin 10, quests.autoDayCap 24; offline tested for two classes, lab defaults golden-tested; NOT verified live (8 h Linux soak needed)."
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "cmd/d2bot/ladder.go"
   - "cmd/d2bot/playertuning_test.go"

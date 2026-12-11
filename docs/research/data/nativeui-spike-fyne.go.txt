@@ -1,0 +1,111 @@
+// Scratch spike: Fyne item grid (20000 cells) + tooltip with coloured lines. Software PNG or a window.
+package main
+
+import (
+	"flag"
+	"fmt"
+	"image/color"
+	"image/png"
+	"os"
+	"strings"
+	"time"
+
+	"fyne.io/fyne/v2"
+	"fyne.io/fyne/v2/app"
+	"fyne.io/fyne/v2/canvas"
+	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/driver/software"
+	"fyne.io/fyne/v2/test"
+	"fyne.io/fyne/v2/theme"
+	"fyne.io/fyne/v2/widget"
+)
+
+var start = time.Now()
+
+const rows, cols = 2000, 10
+
+var quality = []color.NRGBA{{255, 255, 255, 255}, {105, 105, 255, 255}, {255, 255, 100, 255}, {0, 255, 0, 255}, {199, 179, 119, 255}, {255, 168, 0, 255}}
+
+func build() (fyne.CanvasObject, *widget.GridWrap) {
+	grid := widget.NewGridWrap(func() int { return rows * cols },
+		func() fyne.CanvasObject {
+			bg := canvas.NewRectangle(color.NRGBA{28, 24, 20, 255})
+			bg.SetMinSize(fyne.NewSize(120, 44))
+			t := canvas.NewText("Item 0000-0", color.White)
+			t.TextSize = 12
+			return container.NewStack(bg, container.NewPadded(t))
+		},
+		func(id widget.GridWrapItemID, o fyne.CanvasObject) {
+			t := o.(*fyne.Container).Objects[1].(*fyne.Container).Objects[0].(*canvas.Text)
+			i, c := id/cols, id%cols
+			t.Text = fmt.Sprintf("Item %d-%d", i, c)
+			t.Color = quality[(i*7+c*3)%len(quality)]
+			t.Refresh()
+		})
+	lines := []struct {
+		t string
+		c color.NRGBA
+	}{
+		{"Stone of Jordan", quality[4]}, {"Ring", quality[4]}, {"Required Level: 29", quality[0]},
+		{"+1 to All Skills", quality[1]}, {"Adds 1-12 lightning damage", quality[1]}, {"Increase Maximum Mana 25%", quality[1]},
+		{"+20 to Mana", quality[1]}, {"Ethereal (Cannot be Repaired), Socketed (2)", color.NRGBA{120, 120, 120, 255}}, {"Unidentified", color.NRGBA{255, 60, 60, 255}},
+	}
+	box := container.NewVBox()
+	for _, l := range lines {
+		t := canvas.NewText(l.t, l.c)
+		t.TextSize = 14
+		t.Alignment = fyne.TextAlignCenter
+		box.Add(t)
+	}
+	tip := container.NewStack(canvas.NewRectangle(color.NRGBA{0, 0, 0, 235}), container.NewPadded(box))
+	tip.Resize(tip.MinSize())
+	tip.Move(fyne.NewPos(420, 180))
+	return container.NewStack(grid, container.NewWithoutLayout(tip)), grid
+}
+
+func main() {
+	out := flag.String("png", "", "software render: write PNG and exit")
+	first := flag.Int("first", 700, "first visible row")
+	flag.Parse()
+	if *out != "" {
+		a := test.NewApp()
+		a.Settings().SetTheme(theme.DarkTheme())
+		obj, grid := build()
+		c := software.NewCanvas()
+		c.SetContent(obj)
+		c.Resize(fyne.NewSize(1280, 800))
+		grid.ScrollTo(*first * cols)
+		img := c.Capture()
+		f, _ := os.Create(*out)
+		png.Encode(f, img)
+		f.Close()
+		fmt.Printf("fyne software ok ms=%d\n", time.Since(start).Milliseconds())
+		return
+	}
+	a := app.New()
+	a.Settings().SetTheme(theme.DarkTheme())
+	w := a.NewWindow("fyne spike")
+	obj, grid := build()
+	w.SetContent(obj)
+	w.Resize(fyne.NewSize(1280, 800))
+	a.Lifecycle().SetOnStarted(func() { fmt.Printf("fyne started ms=%d\n", time.Since(start).Milliseconds()) })
+	go func() {
+		t0 := time.Now()
+		n := 0
+		for time.Since(t0) < 4*time.Second {
+			n++
+			k := n
+			fyne.DoAndWait(func() { grid.ScrollTo(((*first + k*5) % (rows - 40)) * cols) })
+			time.Sleep(8 * time.Millisecond)
+		}
+		b, _ := os.ReadFile("/proc/self/status")
+		fmt.Printf("fyne %d scroll updates in %dms\n", n, time.Since(t0).Milliseconds())
+		for _, l := range strings.Split(string(b), "\n") {
+			if strings.HasPrefix(l, "VmRSS") || strings.HasPrefix(l, "VmHWM") {
+				fmt.Println(l)
+			}
+		}
+		os.Exit(0)
+	}()
+	w.ShowAndRun()
+}

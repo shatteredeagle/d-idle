@@ -38,7 +38,7 @@ func init() {
 					beat = time.Since(t)
 				}
 			}
-			if n, ok := stuckNeed(d.Reset().State, stuck, beat); ok {
+			if n, ok := stuckNeed(d.Reset().State, stuck, beat, parkedByCap(d)); ok {
 				out = append(out, n)
 			}
 			return out
@@ -57,9 +57,18 @@ func resetBandText(v bot.ResetView) (bool, string) {
 	return false, ""
 }
 
-// stuckNeed is the Needs you row for a stuck bot; ok is false while the bot moves or a reset already runs.
-func stuckNeed(state string, stuck, beat time.Duration) (watch.GlanceNeed, bool) {
-	if state == bot.ResetResetting || state == bot.ResetRejoining {
+// parkedByCap: the hero waits for the player by design (ADR 0036), so no progress is not a fault.
+func parkedByCap(d glanceDeps) bool {
+	if d.PlayCap == nil {
+		return false
+	}
+	c := d.PlayCap()
+	return c != nil && c.View().Parked
+}
+
+// stuckNeed is the Needs you row for a stuck bot; ok is false while the bot moves, parks by design or a reset already runs.
+func stuckNeed(state string, stuck, beat time.Duration, parked bool) (watch.GlanceNeed, bool) {
+	if parked || state == bot.ResetResetting || state == bot.ResetRejoining {
 		return watch.GlanceNeed{}, false
 	}
 	var text string

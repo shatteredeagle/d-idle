@@ -1,0 +1,13 @@
+# Duriel skills ['Charge', 'Jab', 'Smite', 'Holy Freeze'] ids [107, 10, 97, 114]; aip Normal ['5', '33', '50', '', '', '', '', ''] N 5 H 6
+diff 0 melee 1 aura_on 1 n 3000 a1=958 skill:slot1=1042 skill:slot2=1000
+diff 0 melee 1 aura_on 0 n 3000 a1+aura=958 skill:slot1+aura=1042 skill:slot2+aura=1000
+diff 0 melee 0 aura_on 1 n 3000 walk=3000
+diff 0 melee 0 aura_on 0 n 3000 walk+aura=3000
+diff 1 melee 1 aura_on 1 n 3000 a1=1015 skill:slot1=1005 skill:slot2=980
+diff 1 melee 1 aura_on 0 n 3000 a1+aura=1015 skill:slot1+aura=1005 skill:slot2+aura=980
+diff 1 melee 0 aura_on 1 n 3000 walk=3000
+diff 1 melee 0 aura_on 0 n 3000 walk+aura=3000
+diff 2 melee 1 aura_on 1 n 3000 a1=1008 skill:slot1=979 skill:slot2=1013
+diff 2 melee 1 aura_on 0 n 3000 a1+aura=1008 skill:slot1+aura=979 skill:slot2+aura=1013
+diff 2 melee 0 aura_on 1 n 3000 walk=3000
+diff 2 melee 0 aura_on 0 n 3000 walk+aura=3000

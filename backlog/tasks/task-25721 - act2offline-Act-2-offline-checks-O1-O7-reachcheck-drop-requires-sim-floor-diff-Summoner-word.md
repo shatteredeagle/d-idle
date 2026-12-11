@@ -1,10 +1,13 @@
 ---
 id: TASK-25721
-title: 'act2offline: Act 2 offline checks O1-O7 (reachcheck, drop-requires sim, floor diff, Summoner word)'
-status: Proposed
+title: >-
+  act2offline: Act 2 offline checks O1-O7 (reachcheck, drop-requires sim, floor
+  diff, Summoner word)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T05:16:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - docs
   - probe
@@ -16,7 +19,8 @@ no_milestone: "probe card of act2val"
 branch: agent/act2offline
 lane: next
 verified: U
-controls: TODO
+controls: "free: status-only close of a card whose work merged earlier; nothing measured here"
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/probes/act2-offline-2026-12-09.md"
 exclusive: []

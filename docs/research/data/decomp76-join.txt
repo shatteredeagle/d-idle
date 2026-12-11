@@ -1,0 +1,83 @@
+# join / leave slots of the Eve record: FUN_0058e430 (+0xd4) and FUN_0058e3f0 (+0xd8), native
+d0 word 0x0000 prog  0: after join bits [] progression 0; after leave bits []; record state 0 flag +0xb 0
+d0 word 0x0000 prog  0: after join bits [] progression 0; after leave bits []; record state 0 flag +0xb 0
+d0 word 0x0000 prog  5: after join bits [] progression 5; after leave bits []; record state 0 flag +0xb 0
+d0 word 0x0001 prog  0: after join bits [0, 10] progression 5; after leave bits [0, 10]; record state 0 flag +0xb 0
+d0 word 0x0001 prog  0: after join bits [0, 10] progression 5; after leave bits [0, 10]; record state 0 flag +0xb 0
+d0 word 0x0001 prog  5: after join bits [0, 10] progression 5; after leave bits [0, 10]; record state 0 flag +0xb 0
+d0 word 0x8000 prog  0: after join bits [10, 15] progression 5; after leave bits [10, 15]; record state 0 flag +0xb 0
+d0 word 0x8000 prog  0: after join bits [10, 15] progression 5; after leave bits [10, 15]; record state 0 flag +0xb 0
+d0 word 0x8000 prog  5: after join bits [10, 15] progression 5; after leave bits [10, 15]; record state 0 flag +0xb 0
+d0 word 0x8001 prog  0: after join bits [0, 10, 15] progression 5; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d0 word 0x8001 prog  0: after join bits [0, 10, 15] progression 5; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d0 word 0x8001 prog  5: after join bits [0, 10, 15] progression 5; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d0 word 0x2001 prog  0: after join bits [0, 10, 13] progression 5; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d0 word 0x2001 prog  0: after join bits [0, 10, 13] progression 5; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d0 word 0x2001 prog  5: after join bits [0, 10, 13] progression 5; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d0 word 0x0002 prog  0: after join bits [1] progression 0; after leave bits [1]; record state 0 flag +0xb 0
+d0 word 0x0002 prog  0: after join bits [1] progression 0; after leave bits [1]; record state 0 flag +0xb 0
+d0 word 0x0002 prog  5: after join bits [1] progression 5; after leave bits [1]; record state 0 flag +0xb 0
+d0 word 0x0008 prog  0: after join bits [3] progression 0; after leave bits [3]; record state 3 flag +0xb 1
+d0 word 0x0008 prog  0: after join bits [3] progression 0; after leave bits [3]; record state 3 flag +0xb 1
+d0 word 0x0008 prog  5: after join bits [3] progression 5; after leave bits [3]; record state 3 flag +0xb 1
+d0 word 0x2000 prog  0: after join bits [13] progression 0; after leave bits [13]; record state 0 flag +0xb 0
+d0 word 0x2000 prog  0: after join bits [13] progression 0; after leave bits [13]; record state 0 flag +0xb 0
+d0 word 0x2000 prog  5: after join bits [13] progression 5; after leave bits [13]; record state 0 flag +0xb 0
+d0 word 0x4000 prog  0: after join bits [14] progression 0; after leave bits [14]; record state 0 flag +0xb 0
+d0 word 0x4000 prog  0: after join bits [14] progression 0; after leave bits [14]; record state 0 flag +0xb 0
+d0 word 0x4000 prog  5: after join bits [14] progression 5; after leave bits [14]; record state 0 flag +0xb 0
+d1 word 0x0000 prog  0: after join bits [] progression 0; after leave bits []; record state 0 flag +0xb 0
+d1 word 0x0000 prog  5: after join bits [] progression 5; after leave bits []; record state 0 flag +0xb 0
+d1 word 0x0000 prog 10: after join bits [] progression 10; after leave bits []; record state 0 flag +0xb 0
+d1 word 0x0001 prog  0: after join bits [0, 10] progression 10; after leave bits [0, 10]; record state 0 flag +0xb 0
+d1 word 0x0001 prog  5: after join bits [0, 10] progression 10; after leave bits [0, 10]; record state 0 flag +0xb 0
+d1 word 0x0001 prog 10: after join bits [0, 10] progression 10; after leave bits [0, 10]; record state 0 flag +0xb 0
+d1 word 0x8000 prog  0: after join bits [10, 15] progression 10; after leave bits [10, 15]; record state 0 flag +0xb 0
+d1 word 0x8000 prog  5: after join bits [10, 15] progression 10; after leave bits [10, 15]; record state 0 flag +0xb 0
+d1 word 0x8000 prog 10: after join bits [10, 15] progression 10; after leave bits [10, 15]; record state 0 flag +0xb 0
+d1 word 0x8001 prog  0: after join bits [0, 10, 15] progression 10; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d1 word 0x8001 prog  5: after join bits [0, 10, 15] progression 10; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d1 word 0x8001 prog 10: after join bits [0, 10, 15] progression 10; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d1 word 0x2001 prog  0: after join bits [0, 10, 13] progression 10; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d1 word 0x2001 prog  5: after join bits [0, 10, 13] progression 10; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d1 word 0x2001 prog 10: after join bits [0, 10, 13] progression 10; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d1 word 0x0002 prog  0: after join bits [1] progression 0; after leave bits [1]; record state 0 flag +0xb 0
+d1 word 0x0002 prog  5: after join bits [1] progression 5; after leave bits [1]; record state 0 flag +0xb 0
+d1 word 0x0002 prog 10: after join bits [1] progression 10; after leave bits [1]; record state 0 flag +0xb 0
+d1 word 0x0008 prog  0: after join bits [3] progression 0; after leave bits [3]; record state 3 flag +0xb 1
+d1 word 0x0008 prog  5: after join bits [3] progression 5; after leave bits [3]; record state 3 flag +0xb 1
+d1 word 0x0008 prog 10: after join bits [3] progression 10; after leave bits [3]; record state 3 flag +0xb 1
+d1 word 0x2000 prog  0: after join bits [13] progression 0; after leave bits [13]; record state 0 flag +0xb 0
+d1 word 0x2000 prog  5: after join bits [13] progression 5; after leave bits [13]; record state 0 flag +0xb 0
+d1 word 0x2000 prog 10: after join bits [13] progression 10; after leave bits [13]; record state 0 flag +0xb 0
+d1 word 0x4000 prog  0: after join bits [14] progression 0; after leave bits [14]; record state 0 flag +0xb 0
+d1 word 0x4000 prog  5: after join bits [14] progression 5; after leave bits [14]; record state 0 flag +0xb 0
+d1 word 0x4000 prog 10: after join bits [14] progression 10; after leave bits [14]; record state 0 flag +0xb 0
+d2 word 0x0000 prog  0: after join bits [] progression 0; after leave bits []; record state 0 flag +0xb 0
+d2 word 0x0000 prog 10: after join bits [] progression 10; after leave bits []; record state 0 flag +0xb 0
+d2 word 0x0000 prog 15: after join bits [] progression 15; after leave bits []; record state 0 flag +0xb 0
+d2 word 0x0001 prog  0: after join bits [0, 10] progression 15; after leave bits [0, 10]; record state 0 flag +0xb 0
+d2 word 0x0001 prog 10: after join bits [0, 10] progression 15; after leave bits [0, 10]; record state 0 flag +0xb 0
+d2 word 0x0001 prog 15: after join bits [0, 10] progression 15; after leave bits [0, 10]; record state 0 flag +0xb 0
+d2 word 0x8000 prog  0: after join bits [10, 15] progression 15; after leave bits [10, 15]; record state 0 flag +0xb 0
+d2 word 0x8000 prog 10: after join bits [10, 15] progression 15; after leave bits [10, 15]; record state 0 flag +0xb 0
+d2 word 0x8000 prog 15: after join bits [10, 15] progression 15; after leave bits [10, 15]; record state 0 flag +0xb 0
+d2 word 0x8001 prog  0: after join bits [0, 10, 15] progression 15; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d2 word 0x8001 prog 10: after join bits [0, 10, 15] progression 15; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d2 word 0x8001 prog 15: after join bits [0, 10, 15] progression 15; after leave bits [0, 10, 15]; record state 0 flag +0xb 0
+d2 word 0x2001 prog  0: after join bits [0, 10, 13] progression 15; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d2 word 0x2001 prog 10: after join bits [0, 10, 13] progression 15; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d2 word 0x2001 prog 15: after join bits [0, 10, 13] progression 15; after leave bits [0, 10, 13]; record state 0 flag +0xb 0
+d2 word 0x0002 prog  0: after join bits [1] progression 0; after leave bits [1]; record state 0 flag +0xb 0
+d2 word 0x0002 prog 10: after join bits [1] progression 10; after leave bits [1]; record state 0 flag +0xb 0
+d2 word 0x0002 prog 15: after join bits [1] progression 15; after leave bits [1]; record state 0 flag +0xb 0
+d2 word 0x0008 prog  0: after join bits [3] progression 0; after leave bits [3]; record state 3 flag +0xb 1
+d2 word 0x0008 prog 10: after join bits [3] progression 10; after leave bits [3]; record state 3 flag +0xb 1
+d2 word 0x0008 prog 15: after join bits [3] progression 15; after leave bits [3]; record state 3 flag +0xb 1
+d2 word 0x2000 prog  0: after join bits [13] progression 0; after leave bits [13]; record state 0 flag +0xb 0
+d2 word 0x2000 prog 10: after join bits [13] progression 10; after leave bits [13]; record state 0 flag +0xb 0
+d2 word 0x2000 prog 15: after join bits [13] progression 15; after leave bits [13]; record state 0 flag +0xb 0
+d2 word 0x4000 prog  0: after join bits [14] progression 0; after leave bits [14]; record state 0 flag +0xb 0
+d2 word 0x4000 prog 10: after join bits [14] progression 10; after leave bits [14]; record state 0 flag +0xb 0
+d2 word 0x4000 prog 15: after join bits [14] progression 15; after leave bits [14]; record state 0 flag +0xb 0
+# (no rule asserted: this section reports what the game's own join slots do)

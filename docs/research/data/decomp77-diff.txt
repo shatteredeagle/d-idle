@@ -1,0 +1,48 @@
+== level 78 seeds 1-6
+units level 78: 6/6 seeds match game.exe
+monsters level 78: 354/354 populated rooms match game.exe
+monsters level 78: 6/6 seeds match game.exe
+collision level 78: 6/6 seeds match game.exe
+objgroups level 78: 6/6 seeds match game.exe
+layout level 78: 6/6 seeds match game.exe
+exit 0
+== level 85 seeds 1-6
+units level 85: 6/6 seeds match game.exe
+monsters level 85: 58/58 populated rooms match game.exe
+monsters level 85: 6/6 seeds match game.exe
+collision level 85: 6/6 seeds match game.exe
+objgroups level 85: 6/6 seeds match game.exe
+layout level 85: 6/6 seeds match game.exe
+exit 0
+== level 91 seeds 1-6
+units level 91: 6/6 seeds match game.exe
+monsters level 91: 106/106 populated rooms match game.exe
+monsters level 91: 6/6 seeds match game.exe
+collision level 91: 6/6 seeds match game.exe
+objgroups level 91: 6/6 seeds match game.exe
+layout level 91: 6/6 seeds match game.exe
+exit 0
+== level 92 seeds 1-6
+units level 92: 6/6 seeds match game.exe
+monsters level 92: 116/116 populated rooms match game.exe
+monsters level 92: 6/6 seeds match game.exe
+collision level 92: 6/6 seeds match game.exe
+objgroups level 92: 6/6 seeds match game.exe
+layout level 92: 6/6 seeds match game.exe
+exit 0
+== level 93 seeds 1-6
+units level 93: 6/6 seeds match game.exe
+monsters level 93: 14/14 populated rooms match game.exe
+monsters level 93: 6/6 seeds match game.exe
+collision level 93: 6/6 seeds match game.exe
+objgroups level 93: 6/6 seeds match game.exe
+layout level 93: 6/6 seeds match game.exe
+exit 0
+== level 94 seeds 1-6
+units level 94: 6/6 seeds match game.exe
+monsters level 94: 18/18 populated rooms match game.exe
+monsters level 94: 6/6 seeds match game.exe
+collision level 94: 6/6 seeds match game.exe
+objgroups level 94: 6/6 seeds match game.exe
+layout level 94: 6/6 seeds match game.exe
+exit 0
