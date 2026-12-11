@@ -357,6 +357,7 @@
 | stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
 | roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
 | prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
+| rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -423,7 +424,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a29024c20 12-11 12:42 `Merge agent/rehearse: Merge branch 'main' into rehearse` (rehearse)
 - 97a4ce348 12-11 12:41 `Merge agent/prnext6b: Merge branch 'main' into prnext6b` (prnext6b)
+- 553160d97 12-11 12:40 `Merge branch 'main' into rehearse` (-)
 - 328457973 12-11 12:40 `Merge branch 'main' into prnext6b` (-)
 - 9fa36a523 12-11 12:16 `Merge agent/roamloop: Merge branch 'main' into 62605` (roamloop)
 - 9a1dfa159 12-11 12:14 `Merge branch 'main' into 62605` (-)
@@ -431,6 +434,4 @@
 - 44bcf6dad 12-11 11:55 `Merge agent/notes018g: notes018g: 0.1.8 draft notes refresh (docs only)` (notes018g)
 - 47799fae8 12-11 11:54 `Merge agent/councilfix6: Merge branch 'main' into councilfix6` (councilfix6)
 - f4c813778 12-11 11:54 `Merge agent/ready018: Merge branch 'main' into ready018` (ready018)
-- 0e044ab44 12-11 11:51 `Merge branch 'main' into notes018g` (-)
-- ccef15bc6 12-11 11:51 `Merge branch 'main' into councilfix6` (-)
 <!-- statusgen:end -->
