@@ -1111,6 +1111,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [autoflip.md](process/autoflip.md): Autoflip
 - [backlog-board-nas.md](process/backlog-board-nas.md): Backlog.md web board on the NAS (read-only mirror) (status: DEPLOYED 2026-11-05 as a NAS Docker-tab template (variant B: own br0 address behind Nginx Proxy Manager...)
 - [backlog-drift-2026-12-07.md](process/backlog-drift-2026-12-07.md): Backlog drift, 2026-12-07
+- [barbarian-0.1.9-card-spec-2026-12-10.md](process/barbarian-0.1.9-card-spec-2026-12-10.md): Barbarian 0.1.9 card spec (Group 2, config-hash-changing data card), 2026-12-10 (status: spec, docs only, nothing run live, no data edited. One executable spec that merges five research notes:...)
 - [barbarian-support.md](process/barbarian-support.md): Barbarian Frenzy: what the engine plays, and what a later card must build (status: current (card barb1, 2026-11-20; Fable roadmap Q8, class 4 after the Sorceress fire build, the Necromancer...)
 - [baseline-runs.md](process/baseline-runs.md): Baseline runs: the extra original-game runs (card baselineruns) (status: current, PREPARED ONLY (2026-11-01). Nothing here was run live; no game was started. The launcher is...)
 - [board-cards.md](process/board-cards.md): Board cards (status: moved to the private ops repo (d2lod-ops, `docs/process/board-cards.md`). Not part of the public tree.)
