@@ -45,7 +45,8 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 694 | 202 | 27 | 2 | 333 | 0 | 130 | 29% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 695 | 202 | 27 | 2 | 333 | 0 | 131 | 29% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| m-23 Lab ops and tooling | 37 | 24 | 0 | 1 | 1 | 0 | 11 | 65% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-1 Friends build | 57 | 50 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-10 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 41 | 34 | 0 | 0 | 5 | 0 | 2 | 83% | 2026-12-10 | 1 | TASK-44200 runegap, TASK-1333 fam-vaulttabs |
@@ -55,8 +56,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-17 Combat (legacy) | 89 | 76 | 1 | 0 | 0 | 0 | 11 | 85% | 2026-12-10 | 24 | TASK-26210 andypoison, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
 | m-18 Upstream PRs (decomp) | 137 | 108 | 24 | 0 | 3 | 0 | 2 | 79% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-21 Bot core and arbiter | 160 | 132 | 3 | 0 | 16 | 0 | 6 | 82% | 2026-12-10 | 20 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
-| m-23 Lab ops and tooling | 36 | 24 | 0 | 1 | 1 | 0 | 10 | 67% | 2026-12-10 | 5 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
-| m-24 Research and reviews | 73 | 63 | 4 | 0 | 4 | 0 | 1 | 86% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-45800 g5tool |
+| m-24 Research and reviews | 74 | 63 | 5 | 0 | 4 | 0 | 1 | 85% | 2026-12-10 | 5 | TASK-25738 setupfail, TASK-32631 cfgscope, TASK-45800 g5tool |
 | m-25 Fidelity gates | 31 | 21 | 0 | 0 | 1 | 0 | 2 | 68% | 2026-12-10 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57 |
 | m-15 Town and economy | 65 | 51 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-19 Watch screen and UI | 124 | 122 | 0 | 0 | 1 | 0 | 1 | 98% | 2026-12-09 | 1 | TASK-23901 planrespecgold |
