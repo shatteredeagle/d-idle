@@ -29,8 +29,8 @@ echo "@@ shasum-after-update"; sums
 echo "@@ rollback"; "$B/didle" --rollback
 echo "@@ version-after-rollback"; "$B/didle" --version
 echo "@@ shasum-after-rollback"; sums
+echo "done: now send $O" >&2
 } 2>&1 | tee "$O"
-echo "done: now send $O"
 ```
 
 Then (optional, after you are done looking) `"$B/didle" --clean-update` deletes the kept 0.1.5 copy.
