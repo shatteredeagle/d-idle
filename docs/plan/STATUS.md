@@ -290,6 +290,7 @@
 | meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
+| w-rogue | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`cmd/d2bot/burialword_test.go` | - |
 | gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
@@ -381,6 +382,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 20d72154d 12-11 04:09 `Merge agent/w-rogue: Merge origin/main` (w-rogue)
+- 39e2ec2ed 12-11 04:03 `Merge origin/main` (-)
 - 381ceb621 12-11 03:52 `Merge agent/w-nofallback: Merge origin/main` (w-nofallback)
 - 521418334 12-11 03:47 `Merge origin/main` (-)
 - 7986b53a4 12-11 03:42 `Merge agent/drillrows: Merge origin/main` (drillrows)
@@ -389,6 +392,4 @@
 - 213895f99 12-11 03:31 `Merge branch 'main' into baalrestart` (-)
 - 06574443e 12-11 03:31 `Merge agent/councilverify: councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only)` (councilverify)
 - 37f5c5067 12-11 03:29 `Merge branch 'main' into councilverify` (-)
-- 8c1122870 12-11 03:27 `Merge origin/main` (-)
-- e7bc3db25 12-11 03:22 `Merge agent/w-routetable: Merge origin/main` (w-routetable)
 <!-- statusgen:end -->

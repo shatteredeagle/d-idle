@@ -166,6 +166,7 @@ cmd/d2bot/boss.go  credit-runner  hcwire
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  hcwire
 cmd/d2bot/bossstage.go  credit-runner  stage2
+cmd/d2bot/burialword_test.go  credit-runner  w-rogue
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
@@ -689,6 +690,7 @@ internal/bot/goal.go  live-agent  wpark
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leveling.go  credit-runner  gatekn2
+internal/bot/leveling.go  credit-runner  w-rogue
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  hcwire
 internal/bot/loop.go  credit-runner  navbot
@@ -721,11 +723,13 @@ internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/respecswitch_test.go  credit-runner  planrespecgold
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
+internal/bot/roguclaim_test.go  credit-runner  w-rogue
 internal/bot/routeguard.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  navstall
 internal/bot/runner.go  credit-runner  stage2
+internal/bot/runner.go  credit-runner  w-rogue
 internal/bot/runner.go  credit-runner  wiredeliv
 internal/bot/runner.go  live-agent  engagefix
 internal/bot/shrine.go  credit-runner  shrinewell
