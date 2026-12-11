@@ -353,6 +353,8 @@ type loopState struct {
 	hold            areaHold       // hysteresis of the planner's area choice
 	claimSkipUntil  time.Time      // no claim trip before this (the last one failed)
 	rogueClaimUntil time.Time      // no free Rogue claim before this (rogueClaimStep)
+	rogueGateLast   string         // last gate rogueGate logged
+	rogueGateAt     time.Time      // no repeat of that line before this
 	respec          respecState    // the free Akara respec chore (respec.go)
 	beltFillNext    time.Time      // no belt fill attempt before this
 	beltFillStuck   atomic.Bool    // the last belt fill moved nothing although the pack held beltable potions (packIsStock)
