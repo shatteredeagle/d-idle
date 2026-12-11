@@ -1180,6 +1180,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [fork-rebase.md](process/fork-rebase.md): Fork rebase routine (status: current (task forkrebase, user decision 2026-11-19: rebase the private d2d fork onto upstream main...)
 - [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23; amended by card forksyncdoc 2026-11-29: rule 2 and the mechanics;...)
 - [friends-gamedata-2026-11-15.md](process/friends-gamedata-2026-11-15.md): Friends game-data bundle (2026-11-15)
+- [g1-evidence-options-2026-12-11.md](process/g1-evidence-options-2026-12-11.md): G1 evidence options for 0.1.8 (2026-12-11) (status: current, docs only, nothing run (card 65207, task asked as 65900; the id allocator gave 65207). Classic...)
 - [gamecode-guard.md](process/gamecode-guard.md): Game-code guard, labpath class, path scrubber
 - [generated-files.md](process/generated-files.md): Generated and single-source files (dedupdata, 2026-11-27) (status: current. Reason: most merge conflicts of the speed review (docs/research/speed-review-2026-11-27.md) were...)
 - [grill-agent.md](process/grill-agent.md): The grill agent: one command to be interviewed
@@ -1229,6 +1230,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [public-split.md](process/public-split.md): Public split: rules going forward (change `pubsplit`) (status: cut done 2026-10-31: GitHub `main` is primary; the the private forge steps below are the historical plan.)
 - [queue-failed-triage-2026-12-10.md](process/queue-failed-triage-2026-12-10.md): Failed merge queue entries: triage 2026-12-10 (status: point-in-time triage; the queue itself (`tools/mergeq.sh list`) is the live source.)
 - [queuespeed.md](process/queuespeed.md): Queue speed changes (TASK-312) (status: current. Source: docs/research/merge-queue-profile-2026-11-11.md. Code lives in the ops repo...)
+- [quiet-worker-options-2026-12-11.md](process/quiet-worker-options-2026-12-11.md): Keeping the worker host quiet while the owner plays (options, 2026-12-11) (status: analysis only, nothing was changed. Tags: V = read in the ops repo or on the host during this run, S =...)
 - [retired-terms-20261104.md](process/retired-terms-20261104.md): Retired-terms banner pass (2026-11-04) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [route-sweeps.md](process/route-sweeps.md): Standing route sweeps: prove every Act 1 and Act 2 quest and area (status: current (card sweepnight, owner decision 2026-12-04). Tags: V = seen working in this run or a log, S =...)
 - [run-labels.md](process/run-labels.md): Run labels: Unverified, Verified from gate, Verified, Earned (status: current (owner decision 2026-12-06, card runlabels). Code: `internal/scenario/runlabel.go`. The internal...)
@@ -1255,6 +1257,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [stack-0.1.9-conflict-map-2026-12-11b.md](process/stack-0.1.9-conflict-map-2026-12-11b.md): 0.1.9 stack: conflict map, second measurement (2026-12-11b) (status: plan, docs only. Supersedes the numbers (not the resolutions) of...)
 - [test-heroes.md](process/test-heroes.md): Test heroes: when, how and what they may prove (status: current (card herotpl, TASK-1150, owner request 2026-11-28). Tool: `tools/hero-kit/herokit.py`; templates:...)
 - [threshold-governance.md](process/threshold-governance.md): Threshold governance: a floor moves on a number, never on one death (status: current (card thrgov, TASK-977, 2026-11-26). Why: on 2026-11-25 the road to the Dark Wood got six rules in...)
+- [timing-audit-2026-12-11.md](process/timing-audit-2026-12-11.md): Timing audit: wall-clock assertions in unit tests (2026-12-11) (status: current (card timingaudit, docs only, no test edited). Trigger: three load flakes fixed on 2026-12-11...)
 - [timing-tests.md](process/timing-tests.md): Timing tests: no wall-clock assertions in unit tests under `-race` (status: current (card pipefix2, 2026-11-24, user-approved audit fix 3). Source: pipeline audit row 3...)
 - [trial-notes.md](process/trial-notes.md): Trial notes: change cards, specs and the checker (SPECBUILD, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [update-drill-neo-install-steps-2026-12-10.md](process/update-drill-neo-install-steps-2026-12-10.md): Putting 0.1.5 on the Neo for the update drill (owner steps) (status: PROCESS, companion to update-drill-neo.md (its "Before you start" step 1). Docs only; nothing here was run...)
@@ -1317,6 +1320,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
+- [act1-waypoints-reachability-2026-12-11.md](probes/act1-waypoints-reachability-2026-12-11.md): Why the Act 1 waypoints are missing at clvl 14-18, and what the Catacombs reachability check needs... (status: current, docs only (card waypoints, task 65210; the brief asked for 66200, `new_task.py` reserved the next...)
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)
@@ -1675,6 +1679,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [respec-verb-2026-12-04.md](probes/respec-verb-2026-12-04.md): Probe: the respec verb and the Akara dialog respec on the lab d2d (card respecdriver, 2026-12-04) (status: done. Tags: **V live** (ran on the lab d2d, how said), **S** source or offline test, **U** not run. Both...)
 - [review-sweep-2026-11-28.md](probes/review-sweep-2026-11-28.md): Review sweep 2026-11-28: what is still open from the 13 Fable reviews (status: current on 2026-11-28 (card sweep1, TASK-1122). A snapshot: statuses were read from the cards and branches...)
 - [review-sweep2-2026-11-28.md](probes/review-sweep2-2026-11-28.md): Review sweep 2, 2026-11-28: the OPEN rows of sweep 1 after the fixers merged (status: current on 2026-11-28 (card sweep2, TASK-1128). A snapshot against main at `f58d585f2` (fix1b, vault2,...)
+- [road-guard-catacombs-2026-12-11.md](probes/road-guard-catacombs-2026-12-11.md): Why the Catacombs stay closed at clvl 14-18: the road guard, the recert logs, a counterfactual (2026-12-11) (status: current, docs only (card roadguard, task 65205; the brief asked for id 65700, `new_task.py` gave the next...)
 - [roadmap-refresh-2026-11-28.md](probes/roadmap-refresh-2026-11-28.md): Roadmap refresh 2026-11-28: every row of roadmap-fable.md against main (status: current (card roadfresh, TASK-1123; docs and one read-only script, no game run). Consumer: the...)
 - [route-sweep-first-2026-12-04.md](probes/route-sweep-first-2026-12-04.md): Route sweeps: first run (2026-12-04), built, queued, not yet measured (status: current. Tags: V = seen this run, S = derived/offline, U = not shown. Card sweepnight (TASK-1632)....)
 - [sandbox-deploy-plan-2026-11-27.md](probes/sandbox-deploy-plan-2026-11-27.md): Sandbox deploy plan, 2026-11-27 (runbook, nothing run) (status: PLAN, docs only. Nothing was deployed, restarted or pruned in writing this. Tags: V = read in code or...)
