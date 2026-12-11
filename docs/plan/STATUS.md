@@ -368,6 +368,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a8ec1cd12 12-11 01:54 `Merge agent/gidgfix: gidgfix: record upstream PR 1043 (docs only)` (gidgfix)
+- 6129f3fac 12-11 01:52 `Merge branch 'main' into gidgfix` (-)
 - ff56c7855 12-11 01:52 `Merge agent/mercprice: mercprice: 360 hire price impossible, real ranges (docs only)` (mercprice)
 - 71e68dd7d 12-11 01:49 `Merge branch 'main' into mercprice` (-)
 - 699323b22 12-11 01:43 `Merge agent/w-stairs: Merge branch 'main' into wstairs` (w-stairs)
@@ -376,6 +378,4 @@
 - 4112411ce 12-11 01:40 `Merge branch 'main' into hirereader` (-)
 - ae3ee504c 12-11 01:34 `Merge agent/gidgfix: Merge branch 'main' into gidgfix` (gidgfix)
 - 04080706d 12-11 01:33 `Merge agent/gatepre: Merge branch 'main' into gatepre` (gatepre)
-- e20258b77 12-11 01:30 `Merge origin/main` (-)
-- 444f52eaf 12-11 01:29 `Merge branch 'main' into gidgfix` (-)
 <!-- statusgen:end -->
