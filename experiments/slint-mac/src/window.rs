@@ -106,6 +106,16 @@ pub fn run(o: Opts) {
             }
         });
     }
+    // winit RedrawRequested only fires for the first frame on macOS (frames come from the display link); the rendering notifier
+    // sees every painted frame where the renderer supports it.
+    match ui.window().set_rendering_notifier(|state, _| {
+        if matches!(state, slint::RenderingState::AfterRendering) {
+            REDRAWS.lock().unwrap().push(Instant::now());
+        }
+    }) {
+        Ok(()) => eprintln!("NOTIFIER ok"),
+        Err(e) => eprintln!("NOTIFIER unsupported: {e:?}"),
+    }
     ui.show().unwrap();
     let t_show = t0.elapsed();
     eprintln!(
@@ -169,7 +179,7 @@ fn bench(ui: &AppWindow, o: &Opts) {
                     let ui = w4.upgrade().unwrap();
                     snapshot(&ui, &format!("{}/quests.png", dir_of(&ui)));
                     ui.set_view(1);
-                    scroll(ui.as_weak(), start_row);
+                    resize_steps(ui.as_weak(), vec![(1000, 640), (1600, 900), (1280, 800)], move |w| scroll(w, start_row));
                 });
             });
         });
@@ -179,6 +189,26 @@ fn bench(ui: &AppWindow, o: &Opts) {
 // The snapshot directory rides on the window title-free path: kept in an env var so closures stay small.
 fn dir_of(_ui: &AppWindow) -> String {
     std::env::var("SNAP_DIR").unwrap_or_else(|_| ".".into())
+}
+
+// Resizes the real window through the toolkit (Window::set_size), waits for the new size and a repaint, snapshots each step.
+// What the window server did with the size is read back from ui.window().size() (the winit Resized path), not assumed.
+fn resize_steps(w: slint::Weak<AppWindow>, mut steps: Vec<(u32, u32)>, done: impl FnOnce(slint::Weak<AppWindow>) + 'static) {
+    if steps.is_empty() {
+        done(w);
+        return;
+    }
+    let (sw, sh) = steps.remove(0);
+    let ui = w.upgrade().unwrap();
+    let t = Instant::now();
+    ui.window().set_size(slint::PhysicalSize::new(sw, sh));
+    after(600, move || {
+        let ui = w.upgrade().unwrap();
+        let sz = ui.window().size();
+        eprintln!("RESIZE asked={sw}x{sh} got={}x{} after_ms={:.0}", sz.width, sz.height, t.elapsed().as_secs_f64() * 1e3);
+        snapshot(&ui, &format!("{}/resize-{sw}x{sh}.png", dir_of(&ui)));
+        resize_steps(w, steps, done);
+    });
 }
 
 // 5 s scripted scroll of the 2000-item grid at 600 logical px/s, a new offset on every event-loop turn (1 ms timer).
