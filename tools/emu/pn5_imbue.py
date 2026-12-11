@@ -16,7 +16,9 @@ unit maker FUN_00555230 (a fresh item whose unit and own seeds come off the game
 the same hook the cube oracle uses). The player's level is stat 0xc through the item stat store (FUN_006253b0).
 
 Run through tools/emu/pn5_run.sh (the emulator image and a fork checkout's tools/emu on the path)."""
-import struct
+import os
+import re
+import subprocess
 import sys
 
 from unicorn.x86_const import UC_X86_REG_EDX
@@ -143,6 +145,19 @@ class Imbue:
         return out
 
 
+def run_ours(stdin, mode="imbue"):
+    """drop-dump's lines: PN5_DROPDUMP names the binary (before / after a fix), else the fork checkout's build."""
+    exe = os.environ.get("PN5_DROPDUMP") or str(drops.emu.ROOT / "build/tools/drop-dump/drop-dump")
+    env = dict(os.environ)
+    out = subprocess.run([exe, drops.emu.data_path(), mode], input=stdin, env=env, capture_output=True, text=True, check=True).stdout
+    return out.splitlines()[-stdin.count("\n"):]
+
+
+def strip_staff(line):
+    """A line without its item_singleskill (107) mods: what is left must be equal when only the staff mods differ."""
+    return re.sub(r",?107:\d+=-?\d+", "", line)
+
+
 def jobs(codes, first, last):
     for s in range(first, last + 1):
         yield ((s * 0x9E3779B1) & 0xFFFFFFFF, codes[s % len(codes)], 1 + (s * 7) % 99 if s % 3 else 1 + s % 8, (s // len(codes)) % 2)
@@ -154,7 +169,7 @@ def main():
     if a[0] == "elig":                                 # every base x quality 1..9 x classic / expansion: game vs drop-dump imbuable
         im = Imbue()
         todo = [(c, q, x) for c in im.o.codes if c for q in range(1, 10) for x in (1, 0)]
-        ours = drops.run_ours(["imbuable"], "".join(f"{c}\t{q}\t{x}\n" for c, q, x in todo))
+        ours = run_ours("".join(f"{c}\t{q}\t{x}\n" for c, q, x in todo), "imbuable")
         bad = [(t, g, o) for t, o in zip(todo, ours) for g in [f"{t[0]} q{t[1]} x{t[2]}: {im.eligible(*t)}"] if g != o]
         for t, g, o in bad[:40]: print("game:", g, " ours:", o)
         by = {}
@@ -175,17 +190,18 @@ def main():
     im = Imbue()
     ours = None
     if a[0] == "diff":
-        ours = drops.run_ours(["imbue"], "".join(f"{s}\t{c}\t{l}\t{x}\n" for s, c, l, x in todo))
-    bad, by_code = 0, {}
+        ours = run_ours("".join(f"{s}\t{c}\t{l}\t{x}\n" for s, c, l, x in todo))
+    bad, by_code, staff_only = 0, {}, 0
     for i, (seed, code, clvl, eth) in enumerate(todo):
         line = im.run(seed, code, clvl, eth)
         if ours is None:
             print(line)
         elif line != ours[i]:
             bad += 1
+            staff_only += strip_staff(line) == strip_staff(ours[i])
             by_code[code] = by_code.get(code, 0) + 1
             if bad <= 6: print("game:", line, "\nours:", ours[i], sep="\n")
-    if ours is not None: print(f"{len(todo)} jobs, {bad} mismatches, by code {by_code}")
+    if ours is not None: print(f"{len(todo)} jobs, {bad} mismatches ({staff_only} differ only in item_singleskill mods), by code {by_code}")
 
 
 if __name__ == "__main__":
