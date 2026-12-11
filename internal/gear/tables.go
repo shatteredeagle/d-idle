@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -434,7 +435,33 @@ func loadTables(dataDir, cacheDir string) error {
 		return fmt.Errorf("gear: armor.json: %w", err)
 	}
 	armorTab = f.Armor
+	if cacheSchema(cacheDir) < 2 {
+		applyLegacyPairs(&tab)
+		log.Printf("gear tables schema 1: using the built-in dual-wield fallback; run d2tables --force")
+	}
 	return nil
+}
+
+// legacyPairIDs are the skills.txt ids whose itypeb equals itypea (V run decomp80: Double Swing 133, Double Throw 140,
+// Frenzy 147), for a schema-1 cache that has no itypeb column, so the gate is never weaker than before schema 2.
+var legacyPairIDs = map[int]bool{133: true, 140: true, 147: true}
+
+func applyLegacyPairs(t *table) {
+	for n, r := range t.Skills {
+		if legacyPairIDs[r.ID] && len(r.ItypeB) == 0 {
+			r.ItypeB, r.EtypeB = append([]string(nil), r.ItypeA...), append([]string(nil), r.EtypeA...)
+			t.Skills[n] = r
+		}
+	}
+}
+
+// cacheSchema is the schema of the extracted cache; a missing or unreadable stamp counts as 1.
+func cacheSchema(cacheDir string) int {
+	var st TablesStamp
+	if b, err := os.ReadFile(filepath.Join(cacheDir, "stamp.json")); err != nil || json.Unmarshal(b, &st) != nil || st.Schema < 1 {
+		return 1
+	}
+	return st.Schema
 }
 
 func load() *table {
