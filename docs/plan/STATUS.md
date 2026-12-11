@@ -256,6 +256,7 @@
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
+| brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
 | standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -327,7 +328,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60745479b 12-10 20:35 `Merge agent/brokehero: Merge branch 'main' into brokehero` (brokehero)
 - 630ed33df 12-10 20:35 `Merge agent/mercsell: Merge branch 'main' into mercsell` (mercsell)
+- 1fe2507c6 12-10 20:33 `Merge branch 'main' into brokehero` (-)
 - 198f65019 12-10 20:33 `Merge branch 'main' into mercsell` (-)
 - e79b8a3f7 12-10 20:30 `Merge agent/g1meaning: Merge branch 'main' into g1meaning` (g1meaning)
 - 6017a1835 12-10 20:28 `Merge branch 'main' into g1meaning` (-)
@@ -335,6 +338,4 @@
 - 3f8ae00b3 12-10 20:25 `Merge branch 'main' into standin` (-)
 - 6c0d4b07d 12-10 20:22 `Merge agent/m4evid: Merge branch 'main' into m4evid` (m4evid)
 - 339fbed82 12-10 20:21 `Merge branch 'main' into m4evid` (-)
-- 37ef1711a 12-10 20:20 `Merge agent/andystall: Merge branch 'main' into andystall` (andystall)
-- 991d95d1e 12-10 20:19 `Merge branch 'main' into andystall` (-)
 <!-- statusgen:end -->
