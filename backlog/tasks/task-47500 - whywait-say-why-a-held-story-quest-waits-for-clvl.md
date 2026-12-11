@@ -16,7 +16,7 @@ ship: on
 evidence: "GET /api/glance needs row id training:<quest>, kind info"
 no_milestone: "0.1.8 follow-up of the Neo barb stall finding"
 verified: U
-result: "Needs-you info row 'Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)' while the board holds a quest with no ready chunk and the road guard is closed on level grounds; numbers from task.RouteLevelClosed (route.monasteryMinLevel), no literals; clears with the hold. Park banner unchanged. Red before: TestTrainingNeedWordsTheGuardNumbers (cmd/d2bot), TestNoReadyHold (questboard) and the needs-you training golden do not compile or exist on old code (undefined trainingNeed/noReadyHold, no row). Not verified live."
+result: "Needs-you info row 'Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)' while the board holds a quest with no ready chunk and the road guard is closed on level grounds; numbers from task.RouteLevelClosed (route.monasteryMinLevel), no literals; clears with the hold. Park banner unchanged. Runtime red before (scratch worktree off origin/main, no-behaviour shims so it compiles): TestTrainingNeedWordsTheGuardNumbers 'traininghold_test.go:27: barbarian clvl 4 no merc: closed false'; TestTrainingRowThroughTheGlanceWire (Barbarian and Sorceress at clvl 4, real Exec+Desk, glanceExtra run) 'traininghold_test.go:104: Barbarian clvl 4: no training row in []'; TestNoReadyHold 'parkhint_test.go:56: \"\" \"\" false'. The wire test also fails when the init extension is removed. The needs-you training golden renders a row the dom.js builds itself: render check only, no red claim. Not verified live."
 owns:
   - "cmd/d2bot/traininghold.go"
   - "cmd/d2bot/traininghold_test.go"
