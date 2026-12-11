@@ -251,6 +251,7 @@
 | barbplan | proposed | - | `docs/research/barb-level-plan-proposal-2026-12-10.md` | - |
 | lpprogram | proposed | - | `docs/process/levelplan-all-classes-program-2026-12-10.md` | - |
 | bake-flutter | proposed | - | `docs/research/bake-off-flutter-2026-12-10.md`<br>`docs/research/data/bake-flutter/` | - |
+| bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -322,6 +323,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f5fa78941 12-10 19:52 `Merge agent/bake-gio: Merge branch 'main' into bakegio` (bake-gio)
+- 759eb3da1 12-10 19:51 `Merge branch 'main' into bakegio` (-)
 - b1dc013d3 12-10 19:51 `Merge agent/bake-flutter: Merge branch 'main' into bake-flutter` (bake-flutter)
 - 0012f044a 12-10 19:49 `Merge branch 'main' into bake-flutter` (-)
 - 6c53cd331 12-10 19:44 `Merge agent/decomp80: Merge branch 'main' into decomp80` (decomp80)
@@ -330,6 +333,4 @@
 - c54c65ce0 12-10 19:31 `Merge branch 'main' into barbspec` (-)
 - 12312d695 12-10 19:30 `Merge agent/qtriage: Merge branch 'main' into qtriage` (qtriage)
 - 2c2f0b4b5 12-10 19:29 `Merge branch 'main' into qtriage` (-)
-- 60dc3e760 12-10 19:27 `Merge agent/lpprogram: Merge branch 'main' into lpprogram` (lpprogram)
-- 4525dd011 12-10 19:26 `Merge branch 'main' into lpprogram` (-)
 <!-- statusgen:end -->
