@@ -367,6 +367,7 @@
 | portable2 | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/night.sh`<br>`tools/morning.sh`<br>`tools/linuxsoak-launch.sh` | - |
 | imbuefix2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
 | stack19map2 | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` | - |
+| ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -433,7 +434,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f4d2d4e25 12-11 13:22 `Merge agent/ownercheck2: ownercheck2: owner checklist quotes the current drill paste block (docs only)` (ownercheck2)
 - 6820e205b 12-11 13:22 `Merge agent/imbuefix: Merge branch 'main' into 62615` (imbuefix)
+- 2f2ae5212 12-11 13:20 `Merge branch 'main' into ownercheck2` (-)
 - d64d179a0 12-11 13:20 `Merge branch 'main' into 62615` (-)
 - 60e35a110 12-11 13:20 `Merge agent/stack19map2: Merge branch 'main' into stack19map2` (stack19map2)
 - 02fcabfcf 12-11 13:18 `Merge branch 'main' into stack19map2` (-)
@@ -441,6 +444,4 @@
 - 1c4dfcf16 12-11 13:10 `Merge branch 'main' into 62613` (-)
 - 20eb3d3d4 12-11 13:09 `Merge agent/portable2: Merge branch 'main' into portable2` (portable2)
 - ffeb33da0 12-11 13:08 `Merge branch 'main' into portable2` (-)
-- aeeb5cfa4 12-11 13:04 `Merge agent/ownercheck: 0.1.7 owner checklist: prep3` (ownercheck)
-- c2510c2e1 12-11 13:03 `Merge branch 'main' into ownercheck` (-)
 <!-- statusgen:end -->

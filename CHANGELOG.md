@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- ownercheck2: owner checklist quotes the current drill paste block (docs only) <!--sg:agent/ownercheck2-->
 - Merge branch 'main' into stack19map2 <!--sg:agent/stack19map2-->
 - Merge branch 'main' into 62613 <!--sg:agent/drillfix-->
 - Merge branch 'main' into portable2 <!--sg:agent/portable2-->
