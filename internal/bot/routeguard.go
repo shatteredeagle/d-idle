@@ -151,6 +151,15 @@ func (r *Runner) routeGuardWhy(s *d2.Snapshot) string {
 	return ""
 }
 
+// RouteLevelHold is the level side of the road guard for the latest snapshot (ok: closed on level grounds now). The
+// dashboard words it when the quest board holds a quest back (cmd/d2bot/traininghold.go).
+func (r *Runner) RouteLevelHold() (task.RouteLevel, bool) {
+	if w := r.guardWorld(r.LastSnapshot()); w != nil {
+		return task.RouteLevelClosed(*w)
+	}
+	return task.RouteLevel{}, false
+}
+
 // towerGuardWhy says why the Forgotten Tower (areas 20-25) is closed now ("" = open).
 func (r *Runner) towerGuardWhy(s *d2.Snapshot) string {
 	if w := r.guardWorld(s); w != nil {
