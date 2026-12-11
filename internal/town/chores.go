@@ -506,6 +506,8 @@ func (t *Town) Chores(ctx context.Context, plan ChorePlan) (rep ChoreReport, _ e
 			}
 			return nil
 		}},
+		// the free heal refills mana too (POTQ, 12 of 12 visits), so it runs before the shop and the shop buys less mana
+		{"healfirst", plan.Heal && plan.Potions, t.needHeal, func() error { return t.heal(ctx, a, &rep) }},
 		// before shop: potions already in the pack go to the belt first, so the shop buys only the shortfall
 		{"belt", plan.Potions, t.NeedsBeltFill, func() error { _, err := t.FillBelt(ctx); return err }},
 		// before shop: the surplus is banked first, so the shop cannot spend it (BASICSFIX bankFirst)

@@ -21,7 +21,7 @@ var choreRole = map[string]string{
 	"idtome": "shop", "identify": "cain", "bulkid": "", "equip": "", "beltfirst": "",
 	"sell": "repair", "ammo": "repair", "beltbuy": "repair", "repair": "repair",
 	"belt": "", "bosspurse": "stash", "bank": "stash", "withdraw": "stash",
-	"shop": "shop", "beltafter": "", "heal": "shop", "cube": "stash", "stash": "stash", "tidy": "stash",
+	"shop": "shop", "healfirst": "shop", "beltafter": "", "heal": "shop", "cube": "stash", "stash": "stash", "tidy": "stash",
 }
 
 // fixedEdges are the precedence rules that hold in every visit ("a before b"), each with its reason.
@@ -30,8 +30,8 @@ var fixedEdges = [][2]string{
 	{"equip", "sell"}, {"beltfirst", "sell"}, // the belt and the body take their potions and gear before the sale sees them
 	{"sell", "ammo"}, {"sell", "beltbuy"}, {"sell", "repair"}, {"sell", "shop"}, // sell before buy
 	{"sell", "cube"}, {"sell", "stash"}, {"sell", "tidy"}, // stash what is left after the sale
-	{"bosspurse", "beltbuy"},                                  // the boss purse is withdrawn before the belt buy keeps its reserve
-	{"belt", "shop"}, {"shop", "beltafter"}, {"shop", "heal"}, // the shop buys only the shortfall; heal rides the potion stop
+	{"bosspurse", "beltbuy"},                                                         // the boss purse is withdrawn before the belt buy keeps its reserve
+	{"healfirst", "shop"}, {"belt", "shop"}, {"shop", "beltafter"}, {"shop", "heal"}, // the shop buys only the shortfall; heal rides the potion stop
 }
 
 var (
