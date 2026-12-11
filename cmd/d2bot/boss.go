@@ -144,6 +144,7 @@ func (g *bossGame) viewOf(s *d2.Snapshot) boss.View {
 	}
 	v.Melee = g.f.MeleeClass(p)
 	v.Class = g.f.ProfileClass(p)
+	v.Hardcore = g.f.Hardcore()
 	if g.f != nil && g.f.MercState != nil {
 		if st, err := g.f.MercState(); err == nil && st.Known && st.Alive {
 			v.MercAlive = true

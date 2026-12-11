@@ -1,0 +1,10 @@
+{
+ "denarm_andariel": {
+  "key": "denarm",
+  "decided": "2026-12-10 (coordinator brief, card denarm)",
+  "registered_before_any_run": true,
+  "claim": "Paired Den of Evil arms on ONE shared seed set per class: -denarm-sl (SoloLeveling, Den at clvl 1 with the hardknobs potion overrides), -denarm-sp (SoloPlay level, Den at clvl 8; the 1000 gold test is not expressible), -denarm-ours (our defaults 3/5) against each other, fresh earned Paladin and Sorceress to a killed Andariel, zero setup writes",
+  "seeds": {"paladin_denarm": [13000, 13001, 13002, 13003], "sorceress_denarm": [13004, 13005, 13006, 13007]},
+  "judge": "runner boss_killed, deaths in the bot log, game minutes to the kill, writes after start 0; paired by seed across the three arms; no setup, so not CHEATED"
+ }
+}
