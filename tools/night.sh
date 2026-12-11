@@ -131,10 +131,13 @@ cmd_drain() {
 	[ "$(readlink "$LABFORK/bin/d2d.current" || true)" = "$NIGHT_ENGINE" ] || say "WARN d2d.current is not the shipped build (flip not done)"
 	say "tools/provingground/andyrecert.sh drain --dry"
 	"$repo/tools/provingground/andyrecert.sh" drain --dry || die "drain --dry failed"
-	say "command: ANDY_OUT=$andy ANDY_SLOTS=$ANDY_SLOTS tools/agentrun.sh andyrecert --ttl 31000 -- tools/provingground/andyrecert.sh drain"
+	# the drain waits for 00:00 itself, so the ttl runs from arming to 08:35 EST (a fixed 31000 s would cut a 00:00 start at 08:06)
+	local ttl; ttl=$(( $(est -d "$id 08:35" +%s) - $(est +%s) ))
+	[ "$ttl" -gt 3600 ] || die "ttl to 08:35 EST on $id is only $ttl s: wrong night id? (NIGHT_ID=$id)"
+	say "command: ANDY_OUT=$andy ANDY_SLOTS=$ANDY_SLOTS tools/agentrun.sh andyrecert --ttl $ttl -- tools/provingground/andyrecert.sh drain"
 	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not started (pass --go)"; return; }
 	record NIGHT_ID "$id"; record NIGHT_ANDY_OUT "$andy"
-	cd "$repo" && tools/agentrun.sh andyrecert --ttl 31000 -- tools/provingground/andyrecert.sh drain
+	cd "$repo" && tools/agentrun.sh andyrecert --ttl "$ttl" -- tools/provingground/andyrecert.sh drain
 }
 
 cmd_status() {
