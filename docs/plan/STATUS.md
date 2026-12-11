@@ -248,6 +248,7 @@
 | uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
 | baalpr | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | barbstall | proposed | - | `docs/research/neo-barb-stall-2026-12-10.md` | - |
+| barbplan | proposed | - | `docs/research/barb-level-plan-proposal-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -319,6 +320,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dc0879c0e 12-10 19:13 `Merge agent/barbplan: Merge branch 'main' into barbplan` (barbplan)
+- e9fa538c6 12-10 19:12 `Merge branch 'main' into barbplan` (-)
 - f5fdd1ba9 12-10 19:09 `Merge agent/uipics: Merge branch 'main' into uipics` (uipics)
 - add93be2e 12-10 19:08 `Merge branch 'main' into uipics` (-)
 - 0d7822d81 12-10 19:07 `Merge agent/barbstall: Merge branch 'main' into barbstall` (barbstall)
@@ -327,6 +330,4 @@
 - fd8fc810d 12-10 19:04 `Merge branch 'main' into baalpr` (-)
 - 2185a1f10 12-10 18:51 `Merge agent/nextprs: Merge branch 'main' into nextprs` (nextprs)
 - e1b005291 12-10 18:49 `Merge branch 'main' into nextprs` (-)
-- a2b3eef17 12-10 18:48 `Merge agent/native-ui-plan: Merge branch 'main' into nativeuiplan` (native-ui-plan)
-- e4c676503 12-10 18:46 `Merge branch 'main' into nativeuiplan` (-)
 <!-- statusgen:end -->
