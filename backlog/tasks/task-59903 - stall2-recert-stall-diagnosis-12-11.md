@@ -12,6 +12,7 @@ dependencies: []
 priority: medium
 ordinal: 59502000
 card: "stall2"
+result: "Docs only: docs/probes/recert-stall-diagnosis-2026-12-11.md. Top blocker gate_level 18 unreachable at 40-80 XP per virtual min, plus potion and gold poverty loop and Monastery-road chickens. Not run live."
 no_milestone: "diagnosis doc"
 branch: agent/stall2
 lane: next
