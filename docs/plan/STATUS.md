@@ -308,6 +308,7 @@
 | gatepre | proposed | - | `docs/probes/gate-precheck-group1-2026-12-11.md` | - |
 | gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
 | mercprice | proposed | - | `docs/research/merc-hire-price-correction-2026-12-11.md`<br>`docs/town.md`<br>`docs/items.md`<br>`docs/research/merc-player-managed-spec-2026-12-10.md`<br>`docs/research/merc-and-sellprompt-2026-12-10.md` | - |
+| w-hirereader | in-progress | - | `internal/d2dmerc/**` | - |
 | notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
 | morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
 | lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
@@ -391,14 +392,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4b49bcbe6 12-11 09:00 `Merge agent/w-hirereader: Merge origin/main` (w-hirereader)
+- d29e4a761 12-11 08:56 `Merge origin/main` (-)
 - 864a5166d 12-11 08:55 `Merge agent/prnext4: prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate)` (prnext4)
 - 94f7820e5 12-11 08:53 `Merge branch 'main' into prnext4` (-)
 - 63edcb006 12-11 08:42 `Merge agent/h6stall: h6stall: stand-in soaks h6 stall addendum (docs only)` (h6stall)
+- 6e0a08720 12-11 08:33 `Merge origin/main` (-)
 - 1c74513f6 12-11 07:46 `Merge agent/councilverify2: docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only)` (councilverify2)
 - f89b02a8b 12-11 07:44 `Merge branch 'main' into councilverify2` (-)
 - 1429af878 12-11 07:16 `Merge agent/h6diag: docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G)` (h6diag)
 - 5ed639835 12-11 07:14 `Merge branch 'main' into h6diag` (-)
-- da868e41c 12-11 07:13 `Merge agent/lp4fix2: lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts)` (lp4fix2)
-- dcf57d285 12-11 05:27 `Merge agent/g1val: g1val: Group 1 main validation record` (g1val)
-- 45b022520 12-11 04:42 `Merge agent/w-apiadd: Merge branch 'main' into apiadd` (w-apiadd)
 <!-- statusgen:end -->
