@@ -56,7 +56,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 43 | 34 | 2 | 0 | 5 | 0 | 2 | 79% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-52600 w-act3b, TASK-44200 runegap |
 | m-10 Backlog and merge tooling | 35 | 27 | 3 | 0 | 5 | 0 | 0 | 77% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
-| m-16 Quests and navigation | 134 | 109 | 7 | 0 | 7 | 0 | 10 | 81% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
+| m-16 Quests and navigation | 135 | 109 | 7 | 0 | 7 | 0 | 11 | 81% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-17 Combat (legacy) | 89 | 76 | 1 | 0 | 0 | 0 | 11 | 85% | 2026-12-10 | 24 | TASK-26210 andypoison, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
 | m-21 Bot core and arbiter | 160 | 132 | 3 | 0 | 16 | 0 | 6 | 82% | 2026-12-10 | 20 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-15 Town and economy | 65 | 51 | 0 | 0 | 3 | 0 | 7 | 78% | 2026-12-09 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
