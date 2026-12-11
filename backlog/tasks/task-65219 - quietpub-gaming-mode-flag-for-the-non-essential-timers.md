@@ -24,6 +24,7 @@ owns:
   - "docs/process/quiet-worker-gaming-mode.md"
 exclusive: []
 contracts: []
+result: "tools/gaming-mode (on/off/status/dropins) with shell test and a night-precheck WARN row; drop-ins pass systemd-analyze verify but are not applied; not live-checked"
 ---
 
 ## Description
