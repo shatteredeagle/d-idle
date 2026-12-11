@@ -17,9 +17,10 @@ branch: agent/quietworker
 lane: next
 verified: U
 owns:
-  - "docs/process/worker-quiet-options-2026-12-11.md"
+  - "docs/process/quiet-worker-options-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "analysis doc written from reads only (nothing run live, nothing changed)"
 ---
 
 ## Description
