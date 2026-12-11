@@ -233,6 +233,7 @@
 | w-act5 | proposed | - | `internal/boss/waves.go`<br>`internal/boss/act5.go`<br>`internal/boss/waves_test.go`<br>`internal/boss/sim_test.go` | - |
 | wseals | proposed | - | `internal/boss/seals.go`<br>`internal/boss/seals_alive_test.go`<br>`internal/boss/sim_test.go`<br>`internal/boss/act4_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
+| wstairs | proposed | - | `internal/boss/summit.go`<br>`internal/boss/summit_test.go`<br>`internal/boss/act45.go` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
 | runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
@@ -366,14 +367,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 699323b22 12-11 01:43 `Merge agent/w-stairs: Merge branch 'main' into wstairs` (w-stairs)
 - 9749a6dad 12-11 01:43 `Merge agent/hirereader: hirereader: merc hire window reader trace and spec (docs only)` (hirereader)
+- 408537766 12-11 01:40 `Merge branch 'main' into wstairs` (-)
 - 4112411ce 12-11 01:40 `Merge branch 'main' into hirereader` (-)
 - ae3ee504c 12-11 01:34 `Merge agent/gidgfix: Merge branch 'main' into gidgfix` (gidgfix)
 - 04080706d 12-11 01:33 `Merge agent/gatepre: Merge branch 'main' into gatepre` (gatepre)
+- e20258b77 12-11 01:30 `Merge origin/main` (-)
 - 444f52eaf 12-11 01:29 `Merge branch 'main' into gidgfix` (-)
 - 55109be41 12-11 01:29 `Merge branch 'main' into gatepre` (-)
 - d90eae0b7 12-11 01:25 `Merge agent/w-seals: Merge origin/main` (w-seals)
-- 60946fd4b 12-11 01:20 `Merge origin/main` (-)
-- daf1400c5 12-11 01:15 `Merge agent/w-act5: Merge origin/main` (w-act5)
-- 7ad4d1e0d 12-11 01:15 `Merge agent/ideas4: Merge branch 'main' into ideas4` (ideas4)
 <!-- statusgen:end -->
