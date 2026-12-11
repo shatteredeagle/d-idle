@@ -18,9 +18,10 @@ lane: later
 verified: U
 owns:
   - "deploy/d2d-container/**"
+  - "cmd/didlebundle/**"
 exclusive: []
 contracts: []
-result: "entrypoint.sh now finds the active-char hero's save in D2D_USER_DIR/save and <data>/save (the packaged app layout), so a restart resumes the last switched hero instead of the env (first) hero. Not verified live; test TestEntrypointActiveCharUserDirSave."
+result: "entrypoint.sh now finds the active-char hero's save in D2D_USER_DIR/save and <data>/save (the packaged app layout), so a restart resumes the last switched hero instead of the env (first) hero. Mac app: the launcher (cmd/didlebundle ActiveHero) now reopens on active-char instead of didle.json name (the first hero). Tests TestEntrypointActiveCharUserDirSave, TestRunResumesLastPlayedHero. Not verified on a Mac."
 ---
 
 ## Description
