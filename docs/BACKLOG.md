@@ -2840,6 +2840,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - quietworker: options to keep the worker host quiet while the owner plays (TASK-65209, merged 2026-12-11, acceptance 1 of 1): analysis doc written from reads only (nothing run live, nothing changed) <!--sg:agent/quietworker-->
 - paladinplan: Paladin G1 recert plan for the 0.1.8 rc (TASK-65211, merged 2026-12-11, acceptance 1 of 1): Docs-only plan: Paladin row exists and is registered; 510 min window vs 600-900 min per hero is the blocker; schedule by case, night-1 commands, risks, 4 owner decisions. Nothing run, not verified live. <!--sg:agent/paladinplan-->
 - levers: ranked progression levers for the clvl 15-17 stall (TASK-65212, merged 2026-12-11, acceptance 1 of 1): Docs-only synthesis ranking 13 progression levers with an order for 0.1.9 and a tonight measurement plan; ESTIMATE ranges, nothing run, not verified live. <!--sg:agent/levers-->
+- prnext7: vendor stock refresh flags scope (TASK-62609, merged 2026-12-11, acceptance 1 of 1): Scope written: setter 0x5bbce7 is in the Act 3 Council drop handler (record 0x10), likely not the NPC record (I); trace plan A-D. Read-only, not verified live, nothing run. <!--sg:agent/prnext7-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
