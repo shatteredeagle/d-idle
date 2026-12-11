@@ -16,6 +16,7 @@ no_milestone: "docs-only research note"
 branch: agent/gearschema
 lane: next
 verified: U
+result: "Docs only, not verified live. Scratch re-extraction: schema 2 adds itypeb/etypeb to 210 skill rows (5 non-empty), +5 KB, no value change, hash-neutral; merging the branch with a schema-1 cache would drop main Frenzy gate."
 owns:
   - "docs/research/gear-schema2-reextract-2026-12-10.md"
 exclusive: []
