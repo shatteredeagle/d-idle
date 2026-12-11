@@ -475,6 +475,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e529cccde 12-11 17:49 `Merge agent/fluttertrip: Merge branch 'main' into 61800` (fluttertrip)
+- a27e48b25 12-11 17:47 `Merge branch 'main' into 61800` (-)
 - b032017f7 12-11 17:42 `Merge agent/tapseeds: Merge branch 'main' into tapseeds` (tapseeds)
 - 90079fccf 12-11 17:42 `Merge agent/orderflake: Merge branch 'main' into orderflake` (orderflake)
 - d08242556 12-11 17:40 `Merge branch 'main' into tapseeds` (-)
@@ -483,6 +485,4 @@
 - bb32baf62 12-11 17:28 `Merge branch 'main' into decisionbrief` (-)
 - c5d336b5f 12-11 17:25 `Merge agent/longrows: Merge branch 'main' into 67302` (longrows)
 - 9c80f407b 12-11 17:24 `Merge branch 'main' into 67302` (-)
-- 05e21c51d 12-11 17:20 `Merge agent/drynote: Merge branch 'main' into drynote` (drynote)
-- 8e0ac4596 12-11 17:19 `Merge branch 'main' into drynote` (-)
 <!-- statusgen:end -->
