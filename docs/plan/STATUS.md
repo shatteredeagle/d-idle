@@ -264,6 +264,7 @@
 | apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
+| routetable | proposed | - | `internal/watch/routetable_test.go`<br>`internal/watch/testdata/routes.tsv` | - |
 | andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
 | buildstamp | proposed | - | `tools/buildstamp.sh`<br>`tools/buildstamp_test.sh`<br>`tools/macapp.sh`<br>`tools/macapp_test.sh`<br>`cmd/didleapp/install.go` | - |
 | brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
@@ -378,6 +379,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e7bc3db25 12-11 03:22 `Merge agent/w-routetable: Merge origin/main` (w-routetable)
+- ad50a8525 12-11 03:16 `Merge origin/main` (-)
 - 401e4a7cf 12-11 03:10 `Merge agent/w-dualwield: Merge branch 'main' into w-dualwield` (w-dualwield)
 - 063c02de6 12-11 03:10 `Merge agent/prnext3: Merge branch 'main' into prnext3` (prnext3)
 - ff81bdb29 12-11 03:07 `Merge branch 'main' into w-dualwield` (-)
@@ -386,6 +389,4 @@
 - 2f3cbbe4f 12-11 03:04 `Merge branch 'main' into lp4fix` (-)
 - e019f6c9d 12-11 02:58 `Merge agent/lp4sme: Merge branch 'main' into TASK-57600` (lp4sme)
 - 4cec3f276 12-11 02:58 `Merge agent/resistq: Merge branch 'main' into resistq` (resistq)
-- e023d4749 12-11 02:52 `Merge branch 'main' into TASK-57600` (-)
-- 1f818ad5a 12-11 02:52 `Merge branch 'main' into resistq` (-)
 <!-- statusgen:end -->

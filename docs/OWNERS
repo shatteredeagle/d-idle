@@ -984,7 +984,9 @@ internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
+internal/watch/routetable_test.go  credit-runner  routetable
 internal/watch/testdata/quests/  credit-runner  act34auto
+internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/web/characters.js  live-agent  setupupd
