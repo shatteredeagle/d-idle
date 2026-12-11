@@ -355,6 +355,7 @@
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| potionq | proposed | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
 | stall6111 | proposed | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
 | stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
 | roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
@@ -396,6 +397,10 @@
 | videofpsfix | proposed | - | `internal/watch/videofps_test.go` | - |
 | ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
+| quietpub | proposed | - | `tools/gaming-mode`<br>`tools/gaming-mode_test.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/process/quiet-worker-gaming-mode.md` | - |
+| tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
+| probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |
+| barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -460,14 +465,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 95f8572f5 12-11 16:20 `Merge agent/videofpsfix: Merge branch 'main' into videofpsfix` (videofpsfix)
-- 39cbd1e3f 12-11 16:17 `Merge branch 'main' into videofpsfix` (-)
-- 784ed306d 12-11 16:13 `Merge agent/rowmetrics: rowmetrics: per-hero recert row metrics script` (rowmetrics)
-- b3ed772d6 12-11 16:13 `Merge agent/paladintools: Merge branch 'main' into paladintools` (paladintools)
-- cdf12c243 12-11 16:10 `Merge branch 'main' into rowmetrics` (-)
-- 070d3fbd9 12-11 16:10 `Merge branch 'main' into paladintools` (-)
-- 1a6c7fc70 12-11 16:10 `Merge agent/barracksdesign: barracksdesign: L4/L5 design doc (docs-only)` (barracksdesign)
-- badf815f6 12-11 16:09 `Merge branch 'main' into barracksdesign` (-)
-- c0ac88918 12-11 16:08 `Merge agent/stall6111: Merge branch 'main' into 62603` (stall6111)
-- 2ede1a6e5 12-11 16:07 `Merge agent/ready018b: ready018b: 0.1.8 rc cut docs` (ready018b)
+- af6ba0a2f 12-11 16:36 `Merge agent/quiet-pub: quietpub: gaming-mode flag for the non-essential timers` (quiet-pub)
+- 0c38be288 12-11 16:35 `Merge agent/probes: Merge branch 'main' into probes` (probes)
+- 56da7a920 12-11 16:34 `Merge branch 'main' into quiet-pub` (-)
+- 5ba368b32 12-11 16:34 `Merge branch 'main' into probes` (-)
+- 396fc7310 12-11 16:32 `Merge agent/potionq: Merge branch 'main' into 62602` (potionq)
+- 501ba21c3 12-11 16:32 `Merge agent/barracksdata: barracksdata: Monastery road monsters Normal (docs-only)` (barracksdata)
+- 1452f0fa3 12-11 16:32 `Merge agent/tapsign: tapsign: tapskip XP sign (docs only)` (tapsign)
+- 50e3d35c6 12-11 16:29 `Merge branch 'main' into 62602` (-)
+- 78e9eab2c 12-11 16:29 `Merge branch 'main' into barracksdata` (-)
+- 65eb3a80d 12-11 16:29 `Merge branch 'main' into tapsign` (-)
 <!-- statusgen:end -->

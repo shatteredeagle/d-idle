@@ -361,6 +361,7 @@ func (r *Runner) carryOut(ctx context.Context, a SafetyAction) error {
 		if s := r.latest(); s != nil && s.Player != nil {
 			r.zoneObserve(ZoneEvent{Kind: ZoneEvChicken, Area: s.Player.Area, Diff: difficultyName(s.Player.Difficulty), At: r.e.Clock.Now()})
 			r.noteChicken(fmt.Sprintf("life=%d/%d area=%d", s.Player.Life, s.Player.MaxLife, s.Player.Area))
+			r.probeRoadExit("chicken", s)
 		}
 	}
 	if a != SafetyDrinkLife && a != SafetyDrinkMana && a != SafetyDrinkRejuv {

@@ -427,6 +427,7 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/potion-open-questions-2026-12-11.md  credit-runner  potionq
 docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
 docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
@@ -444,6 +445,7 @@ docs/probes/soak-h6-blood-raven-2026-12-11.md  credit-runner  h6diag
 docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  nightv2
 docs/probes/standin-soak-tonight-2026-12-10.md  credit-runner  soakh4
 docs/probes/standin-soaks-h6-stall-2026-12-11.md  credit-runner  h6stall
+docs/probes/tapskip-xp-sign-2026-12-11.md  credit-runner  tapsign
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  earnedsorc
 docs/probes/test-characters.md  credit-runner  respecdriver
@@ -500,6 +502,7 @@ docs/process/paladin-recert-plan-2026-12-11.md  credit-runner  ready018b
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/progression-levers-2026-12-11.md  credit-runner  levers
 docs/process/proving-ground.md  credit-runner  saveedit
+docs/process/quiet-worker-gaming-mode.md  credit-runner  quietpub
 docs/process/quiet-worker-options-2026-12-11.md  credit-runner  quietworker
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
@@ -665,6 +668,7 @@ docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
 docs/sme/class-necromancer.md  credit-runner  andypoison
+docs/sme/monastery-road-monsters-normal-2026-12-11.md  credit-runner  barracksdata
 docs/sme/pit-tamoe-monsters-normal-2026-12-11.md  credit-runner  pitdata
 docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md  credit-runner  xphour
 docs/sme/xp-reconcile-2026-12-11.md  credit-runner  xpreconcile
@@ -784,6 +788,7 @@ internal/bot/leveling.go  credit-runner  w-rogue
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  hcwire
 internal/bot/loop.go  credit-runner  navbot
+internal/bot/loop.go  credit-runner  probes
 internal/bot/loop.go  credit-runner  roamloop
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop.go  credit-runner  townbuycure
@@ -792,6 +797,7 @@ internal/bot/loop.go  live-agent  engagefix
 internal/bot/mode.go  credit-runner  hcwire
 internal/bot/navstall.go  credit-runner  navstall
 internal/bot/navstall_test.go  credit-runner  navstall
+internal/bot/observe.go  credit-runner  probes
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
@@ -816,11 +822,15 @@ internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/respecswitch_test.go  credit-runner  planrespecgold
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
+internal/bot/roadprobe.go  credit-runner  probes
+internal/bot/roadprobe_test.go  credit-runner  probes
 internal/bot/roguclaim_test.go  credit-runner  w-rogue
 internal/bot/routeguard.go  credit-runner  beltrefill
+internal/bot/routeguard.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  navstall
+internal/bot/runner.go  credit-runner  probes
 internal/bot/runner.go  credit-runner  roamloop
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  w-rogue
@@ -837,6 +847,7 @@ internal/bot/task.go  live-agent  w-brcount
 internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
+internal/bot/waypoints.go  credit-runner  probes
 internal/bot/yield.go  live-agent  engagefix
 internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
@@ -1161,6 +1172,8 @@ tools/emu/pn5_*  credit-runner  prnext5
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
+tools/gaming-mode  credit-runner  quietpub
+tools/gaming-mode_test.sh  credit-runner  quietpub
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/lib/portable.sh  credit-runner  portable
@@ -1206,7 +1219,9 @@ tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
 tools/night-precheck.sh  credit-runner  precheck
+tools/night-precheck.sh  credit-runner  quietpub
 tools/night-precheck_test.sh  credit-runner  precheck
+tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
