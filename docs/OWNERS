@@ -131,6 +131,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
+README.md  credit-runner  readme016
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -148,6 +149,7 @@ backlog/tasks/task-32632 - shipdigest-shipped-closure-digest-beside-the-config-h
 backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-layers-0.1.8.md  credit-runner  cfgscope
 backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md  credit-runner  buildlint
+backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md  credit-runner  w-act3b
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
@@ -168,6 +170,10 @@ cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/objects.go  credit-runner  w-act3
+cmd/d2bot/objects.go  credit-runner  w-act3b
+cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
+cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3b
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
@@ -413,6 +419,7 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
+docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
@@ -430,6 +437,7 @@ docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
+docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  act34auto
@@ -444,6 +452,7 @@ docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/bake-off-flutter-2026-12-10.md  credit-runner  bake-flutter
 docs/research/bake-off-gio-2026-12-10.md  credit-runner  bakegio
+docs/research/barb-data-sme-review-2026-12-10.md  live-agent  barbsme2
 docs/research/barb-level-plan-proposal-2026-12-10.md  credit-runner  barbplan
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
@@ -479,6 +488,7 @@ docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
 docs/research/data/ui-engines-vault-header.png  credit-runner  uipics
 docs/research/data/ui-fair  credit-runner  uifair
 docs/research/data/ui-gio-mockup.go.txt  credit-runner  uipics
+docs/research/data/ui-mac-raylib/**  credit-runner  raylibmac
 docs/research/data/ui-mac-rerun/**  live-agent  macrerun
 docs/research/data/ui-mac-slint/**  live-agent  slintmac
 docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
@@ -514,6 +524,7 @@ docs/research/farmband-past30-gap-2026-12-10.md  credit-runner  past30gap
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/gear-schema2-reextract-2026-12-10.md  credit-runner  gearschema
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidfix
@@ -545,6 +556,7 @@ docs/research/setup-failures-fable-review-2026-12-09.md  credit-runner  setupfai
 docs/research/slint-decision-pack-2026-12-10.md  credit-runner  slintpack
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-fair-pixel-compare-2026-12-10.md  credit-runner  uifair
+docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
 docs/research/ui-mac-window-rerun-2026-12-10.md  live-agent  macrerun
 docs/research/ui-mac-window-slint-2026-12-10.md  live-agent  slintmac
 docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
@@ -573,7 +585,9 @@ docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 experiments/flutter-mac/**  live-agent  macrerun
+experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
+experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
@@ -582,6 +596,10 @@ internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/act2.go  credit-runner  durfix
 internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
+internal/boss/act3.go  credit-runner  w-act3
+internal/boss/act3.go  credit-runner  w-act3b
+internal/boss/act3_test.go  credit-runner  w-act3
+internal/boss/act3_test.go  credit-runner  w-act3b
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
@@ -594,12 +612,16 @@ internal/boss/preantidote_test.go  credit-runner  antidotestack
 internal/boss/pullhold_test.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  townbuycure
+internal/boss/run.go  credit-runner  w-act3b
+internal/boss/script.go  credit-runner  w-act3b
 internal/boss/types.go  credit-runner  hcwire
 internal/bot/  credit-runner  amazonbow
 internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  hcwire
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
+internal/bot/campsim_objects_test.go  credit-runner  w-act3
+internal/bot/campsim_objects_test.go  credit-runner  w-act3b
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
 internal/bot/death.go  credit-runner  hcwire
@@ -876,7 +898,11 @@ internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/task/act3.go  credit-runner  act3portal
+internal/task/act3.go  credit-runner  w-act3
+internal/task/act3.go  credit-runner  w-act3b
 internal/task/act3_test.go  credit-runner  act3portal
+internal/task/act3_test.go  credit-runner  w-act3
+internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act3town_test.go  credit-runner  act3portal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
