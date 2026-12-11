@@ -253,6 +253,7 @@
 | bake-flutter | proposed | - | `docs/research/bake-off-flutter-2026-12-10.md`<br>`docs/research/data/bake-flutter/` | - |
 | bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
 | apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
+| gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -324,6 +325,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a3273a4b4 12-10 20:00 `Merge agent/gearschema: Merge branch 'main' into gearschema` (gearschema)
+- 7c57b57d7 12-10 19:59 `Merge branch 'main' into gearschema` (-)
 - 28d61e98a 12-10 19:58 `Merge agent/apiinv: Merge branch 'main' into apiinv` (apiinv)
 - 14db1d6ae 12-10 19:57 `Merge branch 'main' into apiinv` (-)
 - 7a0d563b5 12-10 19:54 `Merge agent/bake-slint: Merge branch 'main' into bake-slint` (bake-slint)
@@ -332,6 +335,4 @@
 - 759eb3da1 12-10 19:51 `Merge branch 'main' into bakegio` (-)
 - b1dc013d3 12-10 19:51 `Merge agent/bake-flutter: Merge branch 'main' into bake-flutter` (bake-flutter)
 - 0012f044a 12-10 19:49 `Merge branch 'main' into bake-flutter` (-)
-- 6c53cd331 12-10 19:44 `Merge agent/decomp80: Merge branch 'main' into decomp80` (decomp80)
-- 007f7bab5 12-10 19:43 `Merge branch 'main' into decomp80` (-)
 <!-- statusgen:end -->
