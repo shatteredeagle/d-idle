@@ -2832,6 +2832,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - morningafter: ordered plan for the morning after the 2026-12-11 night (TASK-65201, merged 2026-12-11, acceptance 1 of 1): docs only; plan written, nothing run <!--sg:agent/morningafter-->
 - mercalive: audit task.MercAlive wiring (TASK-65202, merged 2026-12-11, acceptance 1 of 1): Audit doc written; docs only, nothing live. MercAlive is set on d2d on main (d2dwire.go:100, mercwire.go:158). <!--sg:agent/mercalive-->
 - campaignflake: harden TestCampaignDoesNotRedoDenAfterRestart against load (TASK-65204, merged 2026-12-11, acceptance 1 of 1): Load flake, not order dependence: a fixed 150 ms sleep raced the first campaign tick (failed about 97 of 100 runs on a loaded Tower, 0 of 100 after the fix). Not verified live. <!--sg:agent/campaignflake-->
+- 66000: gatesdesign2: correct merc wiring facts in farm gates design note (TASK-65208, merged 2026-12-11, acceptance 2 of 2): docs-only correction, not run live (V: cited lines read on the probe branch and main). Records the mercUp() unknown-as-dead gap. <!--sg:agent/gatesdesign2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

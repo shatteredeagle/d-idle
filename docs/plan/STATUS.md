@@ -445,6 +445,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fb72a0dc3 12-11 14:29 `Merge agent/gatesdesign2: 66000 docs: correct merc wiring facts in farm gates design note` (gatesdesign2)
+- ac0498cc7 12-11 14:25 `Merge branch 'main' into gatesdesign2` (-)
 - 7b3d2ce72 12-11 14:14 `Merge agent/campaignflake: Merge branch 'main' into campaignflake` (campaignflake)
 - 9853ee800 12-11 14:12 `Merge branch 'main' into campaignflake` (-)
 - 62b501d8a 12-11 14:09 `Merge agent/mercalive: Merge branch 'main' into mercalive` (mercalive)
@@ -453,6 +455,4 @@
 - e724bcbf9 12-11 14:04 `Merge branch 'main' into morningafter` (-)
 - b0e7716ad 12-11 14:01 `Merge agent/xpreconcile: docs-only: XP/h reconcile, Tamoe/Pit 2 band verdict` (xpreconcile)
 - 25f3885d6 12-11 14:01 `Merge agent/oraclenight2: docs: oracle rerun plan open-PR limit and imbue claim wording` (oraclenight2)
-- 53aa8eb2d 12-11 14:00 `Merge branch 'main' into xpreconcile` (-)
-- fba7bce4c 12-11 14:00 `Merge branch 'main' into 65200` (-)
 <!-- statusgen:end -->
