@@ -42,6 +42,7 @@ STATES = {
     "khalim": dict(held=(), khalim=True),
     "box": dict(held=("box",)),
     "flail+box": dict(held=("qf1", "box")),
+    "needs>box": dict(held=(), later=("box",)),      # picks up a Cube between the first and the second death
 }
 
 
@@ -52,6 +53,11 @@ def build_player(rig, pid, level, state):
     for code in spec["held"]:
         rig.has[(p, rig.code(code))] = 1
     return p
+
+
+def take_later(rig, player, state):
+    for code in STATES[state].get("later", ()):
+        rig.has[(player, rig.code(code))] = 1
 
 
 def record(rig, open_):
@@ -72,8 +78,10 @@ def run_case(rig, k_state, s_state, s_level, open_):
     e = rig.e
     k = build_player(rig, 1, TRAV, k_state)
     people = [k]
+    second = None
     if s_state:
-        people.append(build_player(rig, 2, s_level, s_state))
+        second = build_player(rig, 2, s_level, s_state)
+        people.append(second)
     rig.link_players(people)
     rec, d = record(rig, open_)
     leaders = [rig.monster_unit(c) for c in (345, 346, 345)]
@@ -82,7 +90,11 @@ def run_case(rig, k_state, s_state, s_level, open_):
         e.call(MADE, ecx=rig.game, edx=m, limit=600000)
     fourth = rig.monster_unit(345)
     rows = []
-    for m in leaders + [fourth]:
+    for i, m in enumerate(leaders + [fourth]):
+        if i == 1:
+            take_later(rig, k, k_state)
+            if second:
+                take_later(rig, second, s_state)
         n0 = len(rig.log)
         e.call(d62.DEATH, k, ecx=rig.game, edx=m, limit=600000)
         drops = [x for x in rig.log[n0:] if x[0] == "drop"]
