@@ -361,6 +361,7 @@
 | rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
 | portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
 | notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -427,6 +428,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6b5a6a1e7 12-11 13:02 `Merge agent/prep3docs: cut 0.1.7 owner docs: prep3` (prep3docs)
+- 235b656dd 12-11 13:01 `Merge branch 'main' into prep3docs` (-)
 - b7608843f 12-11 12:56 `Merge agent/portable: portable: shell tools run on macOS` (portable)
 - 0146be93c 12-11 12:55 `Merge branch 'main' into portable` (-)
 - 4fd6bce3c 12-11 12:52 `Merge agent/notes018h: 0.1.8 draft notes: plain-wording copy edit, docs only` (notes018h)
@@ -435,6 +438,4 @@
 - a29024c20 12-11 12:42 `Merge agent/rehearse: Merge branch 'main' into rehearse` (rehearse)
 - 97a4ce348 12-11 12:41 `Merge agent/prnext6b: Merge branch 'main' into prnext6b` (prnext6b)
 - 553160d97 12-11 12:40 `Merge branch 'main' into rehearse` (-)
-- 328457973 12-11 12:40 `Merge branch 'main' into prnext6b` (-)
-- 9fa36a523 12-11 12:16 `Merge agent/roamloop: Merge branch 'main' into 62605` (roamloop)
 <!-- statusgen:end -->
