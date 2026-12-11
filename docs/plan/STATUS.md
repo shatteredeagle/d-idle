@@ -358,6 +358,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 27dc483fe 12-11 00:17 `Merge agent/idlemode: Merge branch 'main' into idlemode` (idlemode)
+- 69d4cc092 12-11 00:15 `Merge branch 'main' into idlemode` (-)
 - a1161848d 12-11 00:14 `Merge agent/apigaps: docs only: Flutter client API gaps` (apigaps)
 - fed91f136 12-11 00:10 `Merge branch 'main' into apigaps` (-)
 - 2e82a7c6b 12-11 00:10 `Merge agent/barbsme2: Merge branch 'main' into barbsme2` (barbsme2)
@@ -366,6 +368,4 @@
 - c62a9dc4a 12-10 23:49 `Merge branch 'main' into cut018plan` (-)
 - 92a1d85d0 12-10 23:41 `Merge agent/drillsteps: docs-only: owner steps to install 0.1.5 on the Neo for the update drill` (drillsteps)
 - 7f9a59ddb 12-10 23:41 `Merge agent/readme016: README download section: 0.1.6 rc (docs only)` (readme016)
-- e12a303b8 12-10 23:39 `Merge branch 'main' into drillsteps` (-)
-- 417b13cb7 12-10 23:39 `Merge branch 'main' into readme016` (-)
 <!-- statusgen:end -->
