@@ -2844,6 +2844,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - akaraheal: free Akara heal before shopping, smaller mana top-up (L1) (TASK-65215, merged 2026-12-11, acceptance 2 of 2): OWNER-VISIBLE bot behaviour change (L1): fewer mana potions bought on a visit whose free Akara heal refilled the mana pool (top-up cut to MPFirst, the belt keeps its floor), heal order unchanged (no extra NPC open). ... <!--sg:agent/akaraheal-->
 - ready018b: 0.1.8 cut docs for the release candidate decision (TASK-65217, merged 2026-12-11, acceptance 1 of 1): docs only; 0.1.8 cut as rc, rc command list, pre-cut merge list; nothing run live <!--sg:agent/ready018b-->
 - stall6111: seed 6111 roam done stall diagnosis (TASK-62603, merged 2026-12-11, acceptance 1 of 1): Diagnosis doc: bot no-sleep loop (stale farm.pending under recovery, UNVERIFIED in detail), not harness; offline repro and fix proposed; not verified live. <!--sg:agent/stall6111-->
+- barracksdesign: Barracks and waypoint design for L4 and L5 (TASK-65218, merged 2026-12-11, acceptance 1 of 1): Docs-only design for levers L4 and L5 (current flow, options, order); ESTIMATE tags, not verified live, no run. <!--sg:agent/barracksdesign-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

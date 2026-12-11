@@ -392,6 +392,7 @@
 | levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
 | akaraheal | proposed | - | `internal/town` | - |
 | ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -456,6 +457,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a6c7fc70 12-11 16:10 `Merge agent/barracksdesign: barracksdesign: L4/L5 design doc (docs-only)` (barracksdesign)
+- badf815f6 12-11 16:09 `Merge branch 'main' into barracksdesign` (-)
 - c0ac88918 12-11 16:08 `Merge agent/stall6111: Merge branch 'main' into 62603` (stall6111)
 - 2ede1a6e5 12-11 16:07 `Merge agent/ready018b: ready018b: 0.1.8 rc cut docs` (ready018b)
 - c34546a6d 12-11 16:06 `Merge branch 'main' into 62603` (-)
@@ -464,6 +467,4 @@
 - cab96088d 12-11 15:50 `Merge branch 'main' into akaraheal` (-)
 - 26d7d0934 12-11 15:42 `Merge agent/prnext7: Merge branch 'main' into 62609` (prnext7)
 - 834af3967 12-11 15:41 `Merge branch 'main' into 62609` (-)
-- 95a60aa58 12-11 14:48 `Merge agent/levers: Merge branch 'main' into levers` (levers)
-- 9bd90d823 12-11 14:46 `Merge branch 'main' into levers` (-)
 <!-- statusgen:end -->
