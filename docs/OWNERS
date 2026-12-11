@@ -367,6 +367,7 @@ docs/probes/m4-navstuck-2800-2026-12-10.md  credit-runner  navstuck
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
+docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot

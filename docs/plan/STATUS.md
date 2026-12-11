@@ -274,6 +274,7 @@
 | cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
 | meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
 | runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
+| rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -344,6 +345,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0f80baa90 12-10 22:27 `Merge agent/rung: Merge branch 'main' into rung` (rung)
+- cb54e6146 12-10 22:26 `Merge branch 'main' into rung` (-)
 - d67115fe6 12-10 22:20 `Merge agent/w-hop: Merge origin/main` (w-hop)
 - 8af1d2dea 12-10 22:17 `Merge origin/main` (-)
 - 45745e8b0 12-10 22:15 `Merge agent/w-buildstamp: Merge origin/main` (w-buildstamp)
@@ -352,6 +355,4 @@
 - d0a7ddc8c 12-10 22:11 `Merge branch 'main' into meshverify` (-)
 - bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
 - 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
-- 3967fbd34 12-10 22:07 `Merge agent/runfabort: Merge branch 'main' into runfabort` (runfabort)
-- 0752b4e67 12-10 22:06 `Merge branch 'main' into runfabort` (-)
 <!-- statusgen:end -->
