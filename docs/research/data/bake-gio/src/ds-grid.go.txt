@@ -1,0 +1,128 @@
+package ds
+
+import (
+	"image"
+	"image/color"
+
+	"gioui.org/f32"
+	"gioui.org/io/event"
+	"gioui.org/io/pointer"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/op/clip"
+	"gioui.org/unit"
+)
+
+// Grid is a virtualised grid of N equal cells: a layout.List of rows, so only visible rows are laid out.
+// Hover is tracked once for the whole grid (one pointer area) and mapped to a cell index.
+type Grid struct {
+	List  layout.List
+	Cols  int
+	N     int
+	CellH unit.Dp
+	Gap   unit.Dp
+	Fade  color.NRGBA // when set, rows fade into this colour at the top and bottom edges
+
+	cellW, cellH, gap, stride int
+	pos                       f32.Point
+	inside                    bool
+	Hovered                   int             // index under the pointer, -1 if none (valid after Layout)
+	HoverAt                   image.Rectangle // that cell's rectangle in the grid's coordinates
+}
+
+// CellFunc draws cell i into exact constraints.
+type CellFunc func(gtx layout.Context, i int, hovered bool) layout.Dimensions
+
+func (g *Grid) Layout(gtx layout.Context, th *Theme, cell CellFunc) layout.Dimensions {
+	g.List.Axis = layout.Vertical
+	for {
+		ev, ok := gtx.Event(pointer.Filter{Target: g, Kinds: pointer.Move | pointer.Enter | pointer.Leave})
+		if !ok {
+			break
+		}
+		if e, ok := ev.(pointer.Event); ok {
+			g.pos = e.Position
+			g.inside = e.Kind != pointer.Leave
+		}
+	}
+	sz := gtx.Constraints.Max
+	barW := gtx.Dp(10)
+	gap := gtx.Dp(g.Gap)
+	cellH := gtx.Dp(g.CellH)
+	stride := cellH + gap
+	areaW := sz.X - barW - gtx.Dp(6)
+	cellW := (areaW - gap*(g.Cols-1)) / g.Cols
+	rows := (g.N + g.Cols - 1) / g.Cols
+	g.cellW, g.cellH, g.gap, g.stride = cellW, cellH, gap, stride
+
+	g.Hovered = -1
+	if g.inside && g.pos.X >= 0 && int(g.pos.X) < areaW {
+		y := int(g.pos.Y) + g.List.Position.Offset
+		row := g.List.Position.First + y/stride
+		col := int(g.pos.X) / (cellW + gap)
+		inCell := y%stride < cellH && int(g.pos.X)%(cellW+gap) < cellW
+		if i := row*g.Cols + col; inCell && col < g.Cols && i < g.N {
+			g.Hovered = i
+			top := (row-g.List.Position.First)*stride - g.List.Position.Offset
+			g.HoverAt = image.Rect(col*(cellW+gap), top, col*(cellW+gap)+cellW, top+cellH)
+		}
+	}
+
+	defer clip.Rect{Max: sz}.Push(gtx.Ops).Pop()
+	event.Op(gtx.Ops, g)
+	lg := gtx
+	lg.Constraints = layout.Exact(image.Pt(areaW, sz.Y))
+	g.List.Layout(lg, rows, func(gtx layout.Context, r int) layout.Dimensions {
+		for c := 0; c < g.Cols; c++ {
+			i := r*g.Cols + c
+			if i >= g.N {
+				break
+			}
+			st := op.Offset(image.Pt(c*(cellW+gap), 0)).Push(gtx.Ops)
+			cg := gtx
+			cg.Constraints = layout.Exact(image.Pt(cellW, cellH))
+			cell(cg, i, i == g.Hovered)
+			st.Pop()
+		}
+		return layout.Dimensions{Size: image.Pt(areaW, stride)}
+	})
+	if g.Fade.A > 0 {
+		f := gtx.Dp(14)
+		VGradient(gtx.Ops, image.Rect(0, 0, areaW, f), 0, g.Fade, A(g.Fade, 0))
+		VGradient(gtx.Ops, image.Rect(0, sz.Y-f, areaW, sz.Y), 0, A(g.Fade, 0), g.Fade)
+	}
+	g.scrollbar(gtx, th, image.Rect(sz.X-barW, 0, sz.X, sz.Y), rows*stride)
+	return layout.Dimensions{Size: sz}
+}
+
+func (g *Grid) scrollbar(gtx layout.Context, th *Theme, r image.Rectangle, total int) {
+	if total <= r.Dy() {
+		return
+	}
+	rad := r.Dx() / 2
+	Fill(gtx.Ops, r, rad, A(th.P.Surface0, .9))
+	Stroke(gtx.Ops, r, rad, 1, th.P.Line)
+	gap := gtx.Dp(g.Gap)
+	stride := gtx.Dp(g.CellH) + gap
+	scrolled := g.List.Position.First*stride + g.List.Position.Offset
+	h := max(gtx.Dp(28), r.Dy()*r.Dy()/total)
+	y := r.Min.Y + (r.Dy()-h)*scrolled/max(1, total-r.Dy())
+	t := image.Rect(r.Min.X+2, y+2, r.Max.X-2, y+h-2)
+	VGradient(gtx.Ops, t, t.Dx()/2, th.P.LineControl, th.P.LineStrong)
+}
+
+// Rows returns the first visible row and the number of rows; for status lines.
+func (g *Grid) Rows() (first, total int) {
+	return g.List.Position.First, (g.N + g.Cols - 1) / max(1, g.Cols)
+}
+
+// CellRect returns cell i's rectangle in grid coordinates as of the last layout (false if not visible).
+func (g *Grid) CellRect(i int) (image.Rectangle, bool) {
+	if g.stride == 0 {
+		return image.Rectangle{}, false
+	}
+	row, col := i/g.Cols, i%g.Cols
+	top := (row-g.List.Position.First)*g.stride - g.List.Position.Offset
+	x := col * (g.cellW + g.gap)
+	return image.Rect(x, top, x+g.cellW, top+g.cellH), row >= g.List.Position.First
+}

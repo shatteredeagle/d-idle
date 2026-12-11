@@ -46,6 +46,91 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into rung <!--sg:agent/rung-->
+- Merge origin/main <!--sg:agent/w-hop-->
+- Merge origin/main <!--sg:agent/w-buildstamp-->
+- meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES <!--sg:agent/meshverify-->
+- Merge branch 'main' into cut019plan <!--sg:agent/cut019plan-->
+- Merge branch 'main' into runfabort <!--sg:agent/runfabort-->
+- Merge branch 'main' into tapskip <!--sg:agent/w-tapskip-->
+- Merge branch 'main' into briefv2 <!--sg:agent/briefv2-->
+- prnext: Meshif boat landing trace, PR draft, differential (docs and tools/emu only) <!--sg:agent/prnext-->
+- decomp74 recheck: record 0x13 binds the three Council leaders and the orb monster (V run) <!--sg:agent/councilre-->
+- Merge branch 'main' into TASK-51201 <!--sg:agent/slintmac-->
+- Merge branch 'main' into fluttermac <!--sg:agent/fluttermac-->
+- Merge branch 'main' into uifair <!--sg:agent/uifair-->
+- Merge branch 'main' into gidfix <!--sg:agent/gidfix-->
+- docs: CodeRabbit round 1 note for upstream PR 1041 <!--sg:agent/prwatch-->
+- Merge branch 'main' into gidverify <!--sg:agent/gidverify-->
+- Merge branch 'main' into 51600 <!--sg:agent/baalfix-->
+- Merge branch 'main' into mercspec <!--sg:agent/mercspec-->
+- Merge branch 'main' into uinext <!--sg:agent/uinext-->
+- Merge branch 'main' into gidpr <!--sg:agent/gidpr-->
+- Merge branch 'main' into baalverify <!--sg:agent/baalverify-->
+- mergereh: leakcheck wording <!--sg:agent/mergereh-->
+- Merge branch 'main' into brokehero <!--sg:agent/brokehero-->
+- Merge branch 'main' into mercsell <!--sg:agent/mercsell-->
+- Merge branch 'main' into g1meaning <!--sg:agent/g1meaning-->
+- Merge branch 'main' into standin <!--sg:agent/standin-->
+- Merge branch 'main' into m4evid <!--sg:agent/m4evid-->
+- Merge branch 'main' into andystall <!--sg:agent/andystall-->
+- Merge branch 'main' into slintrisk <!--sg:agent/slintrisk-->
+- Merge branch 'main' into flutmac <!--sg:agent/flutmac-->
+- Merge branch 'main' into notes018d <!--sg:agent/notes018d-->
+- Merge branch 'main' into macbundle <!--sg:agent/macbundle-->
+- Merge branch 'main' into bakecmp <!--sg:agent/bakecmp-->
+- Merge branch 'main' into guirun <!--sg:agent/guirun-->
+- Merge branch 'main' into gearschema <!--sg:agent/gearschema-->
+- Merge branch 'main' into apiinv <!--sg:agent/apiinv-->
+- Merge branch 'main' into bake-slint <!--sg:agent/bake-slint-->
+- Merge branch 'main' into bakegio <!--sg:agent/bake-gio-->
+- Merge branch 'main' into bake-flutter <!--sg:agent/bake-flutter-->
+- Merge branch 'main' into decomp80 <!--sg:agent/decomp80-->
+- Merge branch 'main' into barbspec <!--sg:agent/barbspec-->
+- Merge branch 'main' into qtriage <!--sg:agent/qtriage-->
+- Merge branch 'main' into lpprogram <!--sg:agent/lpprogram-->
+- Merge branch 'main' into ownerbrief <!--sg:agent/ownerbrief-->
+- Merge branch 'main' into lpsources <!--sg:agent/lpsources-->
+- Merge branch 'main' into barbsl <!--sg:agent/barbsl-->
+- Merge branch 'main' into uitk <!--sg:agent/uitk-->
+- Merge branch 'main' into barbplan <!--sg:agent/barbplan-->
+- Merge branch 'main' into uipics <!--sg:agent/uipics-->
+- Merge branch 'main' into barbstall <!--sg:agent/barbstall-->
+- Merge branch 'main' into baalpr <!--sg:agent/baalpr-->
+- Merge branch 'main' into nextprs <!--sg:agent/nextprs-->
+- Merge branch 'main' into nativeuiplan <!--sg:agent/native-ui-plan-->
+- Merge branch 'main' into handoff <!--sg:agent/handoff-->
+- Merge branch 'main' into decomp79 <!--sg:agent/decomp79-->
+- Merge branch 'main' into phonehome <!--sg:agent/phonehome-->
+- Merge branch 'main' into TASK-46301 <!--sg:agent/navstuck-->
+- Merge branch 'main' into notes018c <!--sg:agent/notes018c-->
+- Merge branch 'main' into standaloneplan <!--sg:agent/standalone-plan-->
+- Merge branch 'main' into nightsh <!--sg:agent/nightsh-->
+- Merge branch 'main' into g5tool <!--sg:agent/g5tool-->
+- Merge branch 'main' into decomp78 <!--sg:agent/decomp78-->
+- Merge branch 'main' into m4relaunch <!--sg:agent/m4relaunch-->
+- Merge branch 'main' into evidencecol <!--sg:agent/evidencecol-->
+- Merge branch 'main' into parkfind <!--sg:agent/parkfind-->
+- Merge branch 'main' into parksynth <!--sg:agent/parksynth-->
+- Merge branch 'main' into m4status <!--sg:agent/m4status-->
+- Merge branch 'main' into 44600 <!--sg:agent/cutcmds-->
+- Merge branch 'main' into saveedit <!--sg:agent/saveedit-->
+- Merge branch 'main' into baaldrill <!--sg:agent/baaldrill-->
+- Merge branch 'main' into g1status <!--sg:agent/g1status-->
+- Merge branch 'main' into runegap <!--sg:agent/runegap-->
+- Merge branch 'main' into g7faithful <!--sg:agent/g7faithful-->
+- Merge branch 'main' into decomp77 <!--sg:agent/decomp77-->
+- Merge branch 'main' into decomp76 <!--sg:agent/decomp76-->
+- Merge branch 'main' into clvl30 <!--sg:agent/clvl30-->
+- heldint: held Group 1 integration check <!--sg:agent/heldint-->
+- Merge branch 'main' into campready <!--sg:agent/campready-->
+- Merge branch 'main' into sealcheck <!--sg:agent/sealcheck-->
+- Merge branch 'main' into whopcheck <!--sg:agent/whopcheck-->
+- Merge branch 'main' into night018 <!--sg:agent/night018-->
+- Merge branch 'main' into decomp75 <!--sg:agent/decomp75-->
+- Merge branch 'main' into decbatch3 <!--sg:agent/decbatch3-->
+- Merge branch 'main' into decomp74 <!--sg:agent/decomp74-->
+- Merge branch 'main' into g1cards <!--sg:agent/g1cards-->
 - Merge branch 'main' into cfgrisk <!--sg:agent/cfgrisk-->
 - Merge branch 'main' into hopgate <!--sg:agent/hopgate-->
 - Merge branch 'main' into rcdiff <!--sg:agent/rcdiff-->

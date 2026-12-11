@@ -1,0 +1,35 @@
+import json
+v = json.load(open('fixture/vault.json'))
+cat = {'jew':'jewel','vbt':'boots','hax':'axe','rin':'ring','lgl':'gloves','lrg':'shield','wsp':'sword','cap':'helm','bow':'bow','amu':'amulet','r16':'rune','r05':'rune'}
+items = []
+for i in v['items']:
+    items.append({'name': i['name'], 'quality': i['quality'], 'kind': cat[i['code']], 'identified': i['identified'],
+                  'ethereal': bool(i.get('ethereal')), 'pinned': i.get('status') == 'pinned', 'ilvl': i['ilvl'], 'sellPrice': i['sellPrice']})
+fx = {
+ 'note': 'Bake-off fixture: vault items from the uishots fixture viewer (/api/vault, 140 items, cycled to 2000); hero, quests, orders, log and the tooltip are the bake-off brief text. No real hero or save.',
+ 'hero': {'name':'Simmy','class':'Sorceress','clvl':4,'life':38,'maxLife':52,'mana':61,'maxMana':74,'xp':6120,'xpLevel':3750,'xpNext':7875,
+          'area':'Stony Field','kills':212,'gold':1240,'stashGold':5300,'deaths':0,'state':'Questing','activity':'The Search for Cain: touching the Cairn Stones'},
+ 'questStrip': {'info':'Training: Sisters to the Slaughter opens at clvl 10 (you are clvl 4)','ready':'Den of Evil','readyText':'Den of Evil is ready'},
+ 'orders': {'queue':['Farm Cold Plains for 30 min','Farm Stony Field for 20 min'],'verbs':['Go to','Town','Pause','More']},
+ 'log': [
+   ['19:42:08','kill','Killed Rakanishu, the lightning-enchanted champion'],
+   ['19:41:51','loot','Picked up Rune Spiral (Amulet), a rare amulet'],
+   ['19:41:20','quest','The Search for Cain: Cairn Stones found, step 3 of 4'],
+   ['19:40:02','town','Back from town: 4 potions bought, 180 gold'],
+   ['19:38:44','warn','Life under 40%: drank a healing potion'],
+   ['19:37:10','info','Order done: farm Cold Plains for 20 min']],
+ 'quests': [
+   {'title':'Den of Evil','act':1,'state':'ready','giver':'Akara','note':'Ready when you are · about 8 to 15 min','steps':['Enter the Den of Evil','Clear every monster in the cave','Report to Akara'],'at':0},
+   {'title':'The Search for Cain','act':1,'state':'running','giver':'Akara','note':'Running · started 6 min ago','steps':['Get the Scroll of Inifuss','Read the scroll to Akara','Touch the Cairn Stones','Free Deckard Cain in Tristram'],'at':2},
+   {'title':"Sisters' Burial Grounds",'act':1,'state':'done','giver':'Kashya','note':'Done · Blood Raven slain, mercenary earned','steps':['Find the Burial Grounds','Kill Blood Raven','Report to Kashya'],'at':3},
+   {'title':'The Forgotten Tower','act':1,'state':'held','giver':'Moldy Tome','note':'Held · too hard for now (area level 7 to 11)','steps':['Find the Tower Cellar','Descend five levels','Defeat the Countess'],'at':0},
+   {'title':'Tools of the Trade','act':1,'state':'held','giver':'Charsi','note':'Held · needs The Search for Cain first','steps':['Find the Horadric Malus','Return it to Charsi'],'at':0},
+   {'title':'Sisters to the Slaughter','act':1,'state':'held','giver':'Deckard Cain','note':'Training · opens at clvl 10 (you are clvl 4)','steps':['Descend into the Catacombs','Defeat Andariel','Speak to Warriv'],'at':0}],
+ 'tooltipIndex': 17,
+ 'tooltip': {'name':'Rune Spiral','quality':'rare','base':'Amulet','lines':[
+   ['Required Level: 24','plain'],['+2 to Fire Ball (Sorceress Only)','magic'],['+1 to Warmth (Sorceress Only)','magic'],
+   ['All Resistances +12','magic'],['+38 to Mana','magic'],['Regenerate Mana 15%','magic'],['Sells for 4,210 gold','muted']]},
+ 'vault': {'count':140,'capacity':400,'cells':2000,'items':items},
+}
+json.dump(fx, open('app/assets/data/fixture.json','w'), indent=1)
+print(len(items))

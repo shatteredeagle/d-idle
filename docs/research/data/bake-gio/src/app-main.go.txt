@@ -1,0 +1,152 @@
+// didle-ui is the Gio entry of the d.idle UI toolkit bake-off: three views drawn from fixture JSON with a
+// small design system (package ds). -png renders headless; -window opens a real window.
+package main
+
+import (
+	"flag"
+	"fmt"
+	"image"
+	"image/png"
+	"os"
+	"sort"
+	"time"
+
+	"gioui.org/app"
+	"gioui.org/f32"
+	"gioui.org/gpu/headless"
+	"gioui.org/io/input"
+	"gioui.org/io/key"
+	"gioui.org/io/pointer"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/unit"
+
+	"bakegio/ds"
+)
+
+func focusCmd(tag any) key.FocusCmd { return key.FocusCmd{Tag: tag} }
+
+func main() {
+	view := flag.String("view", "live", "live|vault|quest")
+	out := flag.String("png", "", "render headless to this PNG and exit")
+	scale := flag.Float64("scale", 1, "pixels per dp")
+	window := flag.Bool("window", false, "open a window")
+	bench := flag.Int("bench", 0, "vault: time N frames while scrolling the 2000-item grid")
+	flag.Parse()
+	t0 := time.Now()
+	fx, err := loadFixture()
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	th := ds.NewTheme()
+	a := newApp(th, fx)
+	a.nav.Selected = map[string]int{"live": viewLive, "vault": viewVault, "quest": viewQuest}[*view]
+	if *window {
+		go func() {
+			w := new(app.Window)
+			w.Option(app.Title("d.idle"), app.Size(1280, 800), app.MinSize(1100, 700))
+			var ops op.Ops
+			for {
+				switch e := w.Event().(type) {
+				case app.DestroyEvent:
+					os.Exit(0)
+				case app.FrameEvent:
+					gtx := app.NewContext(&ops, e)
+					a.Layout(gtx)
+					e.Frame(gtx.Ops)
+				}
+			}
+		}()
+		app.Main()
+		return
+	}
+	if err := renderPNG(a, *out, float32(*scale), *bench, t0); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+func renderPNG(a *App, out string, scale float32, bench int, t0 time.Time) error {
+	size := image.Pt(int(1280*scale+.5), int(800*scale+.5))
+	w, err := headless.NewWindow(size.X, size.Y)
+	if err != nil {
+		return fmt.Errorf("headless: %w", err)
+	}
+	defer w.Release()
+	var ops op.Ops
+	var r input.Router
+	now := time.Date(2026, 12, 10, 19, 41, 30, 0, time.UTC)
+	frame := func() time.Duration {
+		s := time.Now()
+		ops.Reset()
+		gtx := layout.Context{Ops: &ops, Now: now, Metric: unit.Metric{PxPerDp: scale, PxPerSp: scale},
+			Constraints: layout.Exact(size), Source: r.Source()}
+		a.Layout(gtx)
+		r.Frame(&ops)
+		return time.Since(s)
+	}
+	switch a.nav.Selected {
+	case viewVault:
+		// scroll to the rows around a rare amulet and hover it through the real input router
+		target := -1
+		for i, it := range a.fx.Items {
+			if i > 300 && it.Code == "amu" && it.Quality == "rare" && it.Identified && i%a.grid.Cols >= 2 && i%a.grid.Cols <= 4 {
+				target = i
+				break
+			}
+		}
+		a.grid.List.Position.First = target/a.grid.Cols - 2
+		a.grid.List.Position.Offset = int(18 * scale)
+		frame()
+		cr, _ := a.grid.CellRect(target)
+		p := cr.Add(a.gridOrigin).Min.Add(image.Pt(cr.Dx()/2, cr.Dy()/2))
+		r.Queue(pointer.Event{Kind: pointer.Move, Source: pointer.Mouse, Position: f32.Pt(float32(p.X), float32(p.Y))})
+	case viewQuest:
+		frame() // the button must be known to the router before it can take focus
+		a.focusOnce = &a.questStart
+	}
+	frame()
+	frame()
+	if bench > 0 && a.nav.Selected == viewVault {
+		var lay, gpu []time.Duration
+		for i := 0; i < bench; i++ {
+			a.grid.List.Position.First = (i * 3) % 240
+			a.grid.List.Position.Offset = 0
+			lay = append(lay, frame())
+			s := time.Now()
+			if err := w.Frame(&ops); err != nil {
+				return err
+			}
+			img := image.NewRGBA(image.Rectangle{Max: size})
+			w.Screenshot(img) // forces the GPU work to finish
+			gpu = append(gpu, time.Since(s))
+		}
+		fmt.Printf("bench frames=%d layout p50=%v p95=%v  draw+readback p50=%v p95=%v\n", bench, pct(lay, 50), pct(lay, 95), pct(gpu, 50), pct(gpu, 95))
+		a.grid.List.Position.First, a.grid.List.Position.Offset = 0, 0
+		frame()
+	}
+	if err := w.Frame(&ops); err != nil {
+		return err
+	}
+	img := image.NewRGBA(image.Rectangle{Max: size})
+	if err := w.Screenshot(img); err != nil {
+		return err
+	}
+	f, err := os.Create(out)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	if err := png.Encode(f, img); err != nil {
+		return err
+	}
+	fmt.Printf("%s ok total_ms=%d\n", out, time.Since(t0).Milliseconds())
+	return nil
+}
+
+func pct(d []time.Duration, p int) time.Duration {
+	s := append([]time.Duration(nil), d...)
+	sort.Slice(s, func(i, j int) bool { return s[i] < s[j] })
+	return s[min(len(s)-1, len(s)*p/100)]
+}
