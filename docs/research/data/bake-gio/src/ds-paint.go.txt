@@ -1,0 +1,95 @@
+package ds
+
+import (
+	"image"
+	"image/color"
+	"math"
+
+	"gioui.org/f32"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/op/clip"
+	"gioui.org/op/paint"
+)
+
+// Fill paints a rounded rectangle (radius in px).
+func Fill(ops *op.Ops, r image.Rectangle, rad int, c color.NRGBA) {
+	paint.FillShape(ops, c, clip.UniformRRect(r, rad).Op(ops))
+}
+
+// Stroke outlines a rounded rectangle with a line of width w px, drawn inside r.
+func Stroke(ops *op.Ops, r image.Rectangle, rad int, w float32, c color.NRGBA) {
+	rr := clip.UniformRRect(r, rad)
+	paint.FillShape(ops, c, clip.Stroke{Path: rr.Path(ops), Width: w}.Op())
+}
+
+// VGradient fills a rounded rectangle with a vertical two-stop gradient.
+func VGradient(ops *op.Ops, r image.Rectangle, rad int, top, bot color.NRGBA) {
+	defer clip.UniformRRect(r, rad).Push(ops).Pop()
+	paint.LinearGradientOp{
+		Stop1: f32.Pt(0, float32(r.Min.Y)), Color1: top,
+		Stop2: f32.Pt(0, float32(r.Max.Y)), Color2: bot,
+	}.Add(ops)
+	paint.PaintOp{}.Add(ops)
+}
+
+// HGradient fills a rounded rectangle with a horizontal two-stop gradient.
+func HGradient(ops *op.Ops, r image.Rectangle, rad int, left, right color.NRGBA) {
+	defer clip.UniformRRect(r, rad).Push(ops).Pop()
+	paint.LinearGradientOp{
+		Stop1: f32.Pt(float32(r.Min.X), 0), Color1: left,
+		Stop2: f32.Pt(float32(r.Max.X), 0), Color2: right,
+	}.Add(ops)
+	paint.PaintOp{}.Add(ops)
+}
+
+// Shadow fakes a blurred drop shadow: Gio has no blur, so it stacks rounded rectangles that grow by one
+// step each and are faint, which sums to a soft falloff. blur and dy are px; strength is the peak alpha.
+func Shadow(ops *op.Ops, r image.Rectangle, rad, blur, dy int, strength float32) {
+	if blur < 1 {
+		return
+	}
+	steps := blur
+	if steps > 16 {
+		steps = 16
+	}
+	per := 1 - pow(1-strength, 1/float32(steps))
+	for i := steps; i >= 1; i-- {
+		g := i * blur / steps
+		rr := r.Inset(-g).Add(image.Pt(0, dy))
+		Fill(ops, rr, rad+g, color.NRGBA{A: uint8(per*255 + .5)})
+	}
+}
+
+// Glow is a coloured shadow without offset (focus, hover, selected).
+func Glow(ops *op.Ops, r image.Rectangle, rad, spread int, c color.NRGBA) {
+	steps := spread
+	base := float32(c.A) / 255
+	per := 1 - pow(1-base, 1/float32(steps))
+	for i := steps; i >= 1; i-- {
+		Fill(ops, r.Inset(-i), rad+i, A(c, per))
+	}
+}
+
+func pow(x, y float32) float32 { return float32(math.Pow(float64(x), float64(y))) }
+
+// Divider draws a 1 px horizontal hairline that fades out at both ends.
+func Divider(ops *op.Ops, x0, x1, y int, c color.NRGBA) {
+	mid := (x0 + x1) / 2
+	HGradient(ops, image.Rect(x0, y, mid, y+1), 0, A(c, 0), c)
+	HGradient(ops, image.Rect(mid, y, x1, y+1), 0, c, A(c, 0))
+}
+
+// Offset runs w with its origin moved by (x, y) px.
+func Offset(gtx layout.Context, x, y int, w layout.Widget) layout.Dimensions {
+	defer op.Offset(image.Pt(x, y)).Push(gtx.Ops).Pop()
+	return w(gtx)
+}
+
+// Box runs w with exact constraints of size (w, h) px at (x, y).
+func Box(gtx layout.Context, x, y, w, h int, wd layout.Widget) layout.Dimensions {
+	defer op.Offset(image.Pt(x, y)).Push(gtx.Ops).Pop()
+	g := gtx
+	g.Constraints = layout.Exact(image.Pt(w, h))
+	return wd(g)
+}

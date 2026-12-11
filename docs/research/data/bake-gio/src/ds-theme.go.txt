@@ -1,0 +1,138 @@
+// Package ds is a small design system for d.idle on Gio: tokens, paint helpers, icons and components.
+// Everything is drawn by us; the package does not use gioui.org/widget/material.
+package ds
+
+import (
+	"embed"
+	"fmt"
+	"image/color"
+
+	"gioui.org/font"
+	"gioui.org/font/opentype"
+	"gioui.org/text"
+	"gioui.org/unit"
+)
+
+//go:embed fonts/*.ttf
+var fontFS embed.FS
+
+// Typefaces bundled with the app (all SIL OFL 1.1, see fonts/OFL-*.txt).
+const (
+	Display font.Typeface = "Cinzel"        // titles, hero name, section heads
+	Body    font.Typeface = "IBM Plex Sans" // text; its default figures are tabular
+	Mono    font.Typeface = "IBM Plex Mono" // timestamps
+)
+
+// Palette holds the colour tokens. Values follow internal/watch/web/tokens.css where a token exists.
+type Palette struct {
+	Bg, Surface0, Surface1, Surface2, Surface3  color.NRGBA
+	Line, LineStrong, LineControl               color.NRGBA
+	Text, Text2, Text3                          color.NRGBA
+	Accent, AccentText, OnAccent, Ornament      color.NRGBA
+	Focus                                       color.NRGBA
+	Good, Warn, Bad, Info                       color.NRGBA
+	Life, LifeHi, Mana, ManaHi, XP, XPHi        color.NRGBA
+	QNormal, QLow, QMagic, QRare, QSet, QUnique color.NRGBA
+	QCrafted                                    color.NRGBA
+	TipBg, TipLine, TipText, TipDim             color.NRGBA
+}
+
+// Scale is the type scale in sp.
+type Scale struct{ Micro, Small, Body, Lead, H3, H2, H1 unit.Sp }
+
+// Space is the 4-point spacing scale in dp.
+type Space struct{ S1, S2, S3, S4, S5, S6 unit.Dp }
+
+// Radius tokens in dp.
+type Radius struct{ Sm, Md, Lg unit.Dp }
+
+type Theme struct {
+	Shaper *text.Shaper
+	P      Palette
+	T      Scale
+	S      Space
+	R      Radius
+}
+
+func Hex(s string) color.NRGBA {
+	var r, g, b uint8
+	if _, err := fmt.Sscanf(s, "%02x%02x%02x", &r, &g, &b); err != nil {
+		panic("ds.Hex " + s)
+	}
+	return color.NRGBA{r, g, b, 255}
+}
+
+// A returns c with alpha a (0..1).
+func A(c color.NRGBA, a float32) color.NRGBA { c.A = uint8(a*255 + .5); return c }
+
+// Mix blends a toward b by t.
+func Mix(a, b color.NRGBA, t float32) color.NRGBA {
+	l := func(x, y uint8) uint8 { return uint8(float32(x)*(1-t) + float32(y)*t + .5) }
+	return color.NRGBA{l(a.R, b.R), l(a.G, b.G), l(a.B, b.B), l(a.A, b.A)}
+}
+
+func NewTheme() *Theme {
+	return &Theme{
+		Shaper: text.NewShaper(text.NoSystemFonts(), text.WithCollection(loadFonts())),
+		P: Palette{
+			Bg: Hex("0b0a08"), Surface0: Hex("12100d"), Surface1: Hex("1a1612"), Surface2: Hex("221d18"), Surface3: Hex("2b251f"),
+			Line: Hex("332c24"), LineStrong: Hex("4a4036"), LineControl: Hex("8c7b67"),
+			Text: Hex("ece2cf"), Text2: Hex("b9aa94"), Text3: Hex("948470"),
+			Accent: Hex("c7a44a"), AccentText: Hex("e6c76f"), OnAccent: Hex("1a1408"), Ornament: Hex("8a6d22"),
+			Focus: Hex("8db8ff"),
+			Good:  Hex("7cc47e"), Warn: Hex("e3a93a"), Bad: Hex("ec7d6c"), Info: Hex("7ab0e8"),
+			Life: Hex("9e2a22"), LifeHi: Hex("e0574a"), Mana: Hex("2c4fa8"), ManaHi: Hex("5b8cf0"),
+			XP: Hex("8a6d22"), XPHi: Hex("e6c76f"),
+			QNormal: Hex("e6ddc8"), QLow: Hex("9d968a"), QMagic: Hex("8aa6ff"), QRare: Hex("f0dc5a"),
+			QSet: Hex("62c070"), QUnique: Hex("d6ad5a"), QCrafted: Hex("f0a040"),
+			TipBg: color.NRGBA{6, 5, 4, 240}, TipLine: Hex("5a5242"), TipText: Hex("e6ddc8"), TipDim: Hex("9d968a"),
+		},
+		T: Scale{Micro: 11, Small: 12, Body: 14, Lead: 16, H3: 18, H2: 24, H1: 32},
+		S: Space{S1: 4, S2: 8, S3: 12, S4: 16, S5: 24, S6: 32},
+		R: Radius{Sm: 4, Md: 8, Lg: 12},
+	}
+}
+
+func loadFonts() []font.FontFace {
+	type f struct {
+		file string
+		tf   font.Typeface
+		w    font.Weight
+	}
+	var out []font.FontFace
+	for _, e := range []f{
+		{"cinzel-600.ttf", Display, font.SemiBold}, {"cinzel-700.ttf", Display, font.Bold},
+		{"ibm-plex-sans-400.ttf", Body, font.Normal}, {"ibm-plex-sans-500.ttf", Body, font.Medium},
+		{"ibm-plex-sans-600.ttf", Body, font.SemiBold}, {"ibm-plex-mono-500.ttf", Mono, font.Medium},
+	} {
+		b, err := fontFS.ReadFile("fonts/" + e.file)
+		if err != nil {
+			panic(err)
+		}
+		fc, err := opentype.Parse(b)
+		if err != nil {
+			panic(err)
+		}
+		out = append(out, font.FontFace{Font: font.Font{Typeface: e.tf, Weight: e.w}, Face: fc})
+	}
+	return out
+}
+
+// Quality maps the item quality word to its token colour.
+func (th *Theme) Quality(q string) color.NRGBA {
+	switch q {
+	case "low":
+		return th.P.QLow
+	case "magic":
+		return th.P.QMagic
+	case "rare":
+		return th.P.QRare
+	case "set":
+		return th.P.QSet
+	case "unique":
+		return th.P.QUnique
+	case "crafted":
+		return th.P.QCrafted
+	}
+	return th.P.QNormal
+}

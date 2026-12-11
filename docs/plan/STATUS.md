@@ -171,7 +171,7 @@
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
-| gateglobs | queued | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
+| gateglobs | proposed | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
@@ -245,8 +245,22 @@
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
+| uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
 | baalpr | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
+| barbstall | proposed | - | `docs/research/neo-barb-stall-2026-12-10.md` | - |
+| barbplan | proposed | - | `docs/research/barb-level-plan-proposal-2026-12-10.md` | - |
+| lpprogram | proposed | - | `docs/process/levelplan-all-classes-program-2026-12-10.md` | - |
+| bake-flutter | proposed | - | `docs/research/bake-off-flutter-2026-12-10.md`<br>`docs/research/data/bake-flutter/` | - |
+| bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
+| apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
+| gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
+| andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
+| brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
+| standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
+| baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
+| gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
+| mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -317,14 +331,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 54104909c 12-10 19:05 `Merge agent/baalpr: Merge branch 'main' into baalpr` (baalpr)
-- fd8fc810d 12-10 19:04 `Merge branch 'main' into baalpr` (-)
-- 2185a1f10 12-10 18:51 `Merge agent/nextprs: Merge branch 'main' into nextprs` (nextprs)
-- e1b005291 12-10 18:49 `Merge branch 'main' into nextprs` (-)
-- a2b3eef17 12-10 18:48 `Merge agent/native-ui-plan: Merge branch 'main' into nativeuiplan` (native-ui-plan)
-- e4c676503 12-10 18:46 `Merge branch 'main' into nativeuiplan` (-)
-- a863e73b9 12-10 18:43 `Merge agent/handoff: Merge branch 'main' into handoff` (handoff)
-- de8a29a8f 12-10 18:42 `Merge branch 'main' into handoff` (-)
-- 3b0885248 12-10 18:40 `Merge agent/decomp79: Merge branch 'main' into decomp79` (decomp79)
-- 97c14e3ff 12-10 18:39 `Merge branch 'main' into decomp79` (-)
+- 804f1c466 12-10 21:02 `Merge agent/mercspec: Merge branch 'main' into mercspec` (mercspec)
+- 3ca6041d3 12-10 21:01 `Merge branch 'main' into mercspec` (-)
+- bf904ec0f 12-10 20:57 `Merge agent/uinext: Merge branch 'main' into uinext` (uinext)
+- e9cd836c6 12-10 20:55 `Merge branch 'main' into uinext` (-)
+- 1eb73511b 12-10 20:54 `Merge agent/gidpr: Merge branch 'main' into gidpr` (gidpr)
+- 7749dbdbe 12-10 20:54 `Merge agent/baalverify: Merge branch 'main' into baalverify` (baalverify)
+- bf1324f14 12-10 20:53 `Merge branch 'main' into gidpr` (-)
+- 726411708 12-10 20:53 `Merge branch 'main' into baalverify` (-)
+- 838a28145 12-10 20:52 `Merge agent/mergereh: mergereh: leakcheck wording` (mergereh)
+- 60745479b 12-10 20:35 `Merge agent/brokehero: Merge branch 'main' into brokehero` (brokehero)
 <!-- statusgen:end -->

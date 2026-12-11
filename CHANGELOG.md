@@ -46,6 +46,39 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into mercspec <!--sg:agent/mercspec-->
+- Merge branch 'main' into uinext <!--sg:agent/uinext-->
+- Merge branch 'main' into gidpr <!--sg:agent/gidpr-->
+- Merge branch 'main' into baalverify <!--sg:agent/baalverify-->
+- mergereh: leakcheck wording <!--sg:agent/mergereh-->
+- Merge branch 'main' into brokehero <!--sg:agent/brokehero-->
+- Merge branch 'main' into mercsell <!--sg:agent/mercsell-->
+- Merge branch 'main' into g1meaning <!--sg:agent/g1meaning-->
+- Merge branch 'main' into standin <!--sg:agent/standin-->
+- Merge branch 'main' into m4evid <!--sg:agent/m4evid-->
+- Merge branch 'main' into andystall <!--sg:agent/andystall-->
+- Merge branch 'main' into slintrisk <!--sg:agent/slintrisk-->
+- Merge branch 'main' into flutmac <!--sg:agent/flutmac-->
+- Merge branch 'main' into notes018d <!--sg:agent/notes018d-->
+- Merge branch 'main' into macbundle <!--sg:agent/macbundle-->
+- Merge branch 'main' into bakecmp <!--sg:agent/bakecmp-->
+- Merge branch 'main' into guirun <!--sg:agent/guirun-->
+- Merge branch 'main' into gearschema <!--sg:agent/gearschema-->
+- Merge branch 'main' into apiinv <!--sg:agent/apiinv-->
+- Merge branch 'main' into bake-slint <!--sg:agent/bake-slint-->
+- Merge branch 'main' into bakegio <!--sg:agent/bake-gio-->
+- Merge branch 'main' into bake-flutter <!--sg:agent/bake-flutter-->
+- Merge branch 'main' into decomp80 <!--sg:agent/decomp80-->
+- Merge branch 'main' into barbspec <!--sg:agent/barbspec-->
+- Merge branch 'main' into qtriage <!--sg:agent/qtriage-->
+- Merge branch 'main' into lpprogram <!--sg:agent/lpprogram-->
+- Merge branch 'main' into ownerbrief <!--sg:agent/ownerbrief-->
+- Merge branch 'main' into lpsources <!--sg:agent/lpsources-->
+- Merge branch 'main' into barbsl <!--sg:agent/barbsl-->
+- Merge branch 'main' into uitk <!--sg:agent/uitk-->
+- Merge branch 'main' into barbplan <!--sg:agent/barbplan-->
+- Merge branch 'main' into uipics <!--sg:agent/uipics-->
+- Merge branch 'main' into barbstall <!--sg:agent/barbstall-->
 - Merge branch 'main' into baalpr <!--sg:agent/baalpr-->
 - Merge branch 'main' into nextprs <!--sg:agent/nextprs-->
 - Merge branch 'main' into nativeuiplan <!--sg:agent/native-ui-plan-->
