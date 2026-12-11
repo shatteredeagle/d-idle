@@ -2834,6 +2834,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - campaignflake: harden TestCampaignDoesNotRedoDenAfterRestart against load (TASK-65204, merged 2026-12-11, acceptance 1 of 1): Load flake, not order dependence: a fixed 150 ms sleep raced the first campaign tick (failed about 97 of 100 runs on a loaded Tower, 0 of 100 after the fix). Not verified live. <!--sg:agent/campaignflake-->
 - 66000: gatesdesign2: correct merc wiring facts in farm gates design note (TASK-65208, merged 2026-12-11, acceptance 2 of 2): docs-only correction, not run live (V: cited lines read on the probe branch and main). Records the mercUp() unknown-as-dead gap. <!--sg:agent/gatesdesign2-->
 - roadguard: why the Monastery road guard keeps Catacombs closed at clvl 14-18 (TASK-65205, merged 2026-12-11, acceptance 1 of 1): Docs-only analysis of the Monastery road guard vs the Catacombs from the six recert logs; not verified live, no run. <!--sg:agent/roadguard-->
+- timingaudit: wall-clock test audit 2026-12-11 (TASK-65206, merged 2026-12-11, acceptance 1 of 1): docs only; read-only grep audit of 2000 test files, top 20 ranked, not run live <!--sg:agent/timingaudit-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
