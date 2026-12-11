@@ -45,11 +45,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 716 | 202 | 27 | 2 | 344 | 0 | 141 | 28% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 717 | 202 | 27 | 2 | 345 | 0 | 141 | 28% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-14 Proving Ground and lab | 135 | 119 | 3 | 0 | 8 | 0 | 3 | 88% | 2026-12-11 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-18 Upstream PRs (decomp) | 140 | 108 | 25 | 0 | 3 | 0 | 4 | 77% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 125 | 122 | 0 | 0 | 2 | 0 | 1 | 98% | 2026-12-11 | 1 | TASK-23901 planrespecgold |
-| m-23 Lab ops and tooling | 37 | 24 | 0 | 1 | 2 | 0 | 10 | 65% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-23 Lab ops and tooling | 38 | 24 | 0 | 1 | 2 | 0 | 11 | 63% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 78 | 63 | 7 | 0 | 4 | 0 | 3 | 81% | 2026-12-11 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
 | m-1 Friends build | 57 | 50 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-10 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
