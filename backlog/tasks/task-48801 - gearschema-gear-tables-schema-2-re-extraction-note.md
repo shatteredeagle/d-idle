@@ -30,6 +30,6 @@ Research for held card TASK-48601
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Measured schema 1 vs 2 diff in a scratch copy
-- [ ] #2 Documented effect of rule off vs on and the plan
+- [x] #1 Measured schema 1 vs 2 diff in a scratch copy
+- [x] #2 Documented effect of rule off vs on and the plan
 <!-- AC:END -->
