@@ -139,7 +139,15 @@ void main() {
         final b = EffectsBudget();
         addTearDown(b.dispose);
         await tester.pumpWidget(
-          _stage(RepaintBoundary(child: _card(r, mode)), b),
+          _stage(
+            RepaintBoundary(
+              child: ColoredBox(
+                color: const Color(0xFF0B0908),
+                child: _card(r, mode),
+              ),
+            ),
+            b,
+          ),
         );
         await tester.pump(const Duration(milliseconds: 50));
         await expectLater(
@@ -183,32 +191,27 @@ void main() {
       await tester.pumpWidget(
         _stage(_card(Rarity.rare, GlowMode.blur, frozen: null), b),
       );
-      await tester.pump(const Duration(milliseconds: 100));
+      // The pulse is timer-driven (30 fps): after a tick the glow has asked for a frame, between ticks and when stopped it has not.
+      Future<bool> ticks() async {
+        await tester.pump(); // flush any pending frame
+        await tester.binding.delayed(const Duration(milliseconds: 100));
+        return SchedulerBinding.instance.hasScheduledFrame;
+      }
+
       expect(
-        SchedulerBinding.instance.hasScheduledFrame,
+        await ticks(),
         isTrue,
         reason: 'the pulse runs while focused and active',
       );
       b.didChangeAppLifecycleState(AppLifecycleState.inactive);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(
-        SchedulerBinding.instance.hasScheduledFrame,
-        isFalse,
-        reason: 'unfocused: no frame requested',
-      );
+      expect(await ticks(), isFalse, reason: 'unfocused: no frame requested');
       b.didChangeAppLifecycleState(AppLifecycleState.resumed);
       await tester.pump();
-      expect(SchedulerBinding.instance.hasScheduledFrame, isTrue);
-      await tester.pump(const Duration(seconds: 5));
-      await tester.pump();
+      expect(await ticks(), isTrue);
+      await tester.binding.delayed(const Duration(seconds: 5));
       expect(b.why, 'idle');
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(
-        SchedulerBinding.instance.hasScheduledFrame,
-        isFalse,
-        reason: 'idle for 5 s: static frame',
-      );
+      expect(await ticks(), isFalse, reason: 'idle for 5 s: static frame');
     });
   });
 

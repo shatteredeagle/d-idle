@@ -60,6 +60,19 @@ Future<void> main() async {
     runInteract(fx.tooltipIndex);
     return;
   }
+  if (_bench == 'flashy-frames') {
+    // frames of the real window for the contact sheet and the GIFs (the app's own screenshot facility)
+    runApp(
+      RepaintBoundary(
+        key: shotKey,
+        child: DidleApp(fixture: fx, page: AppPage.live, api: api),
+      ),
+    );
+    runFrames(fx.tooltipIndex).catchError(
+      (Object e, StackTrace st) => stdout.writeln('FRAMES error $e\n$st'),
+    );
+    return;
+  }
   runApp(
     DidleApp(
       fixture: fx,
@@ -67,6 +80,18 @@ Future<void> main() async {
       api: api,
     ),
   );
+  if (_bench == 'flashy') {
+    runFlashy(fx.tooltipIndex).catchError(
+      (Object e, StackTrace st) => stdout.writeln('FLASHY error $e\n$st'),
+    );
+    return;
+  }
+  if (_bench == 'flashy-hold') {
+    runFlashyHold(fx.tooltipIndex).catchError(
+      (Object e, StackTrace st) => stdout.writeln('HOLD error $e\n$st'),
+    );
+    return;
+  }
   if (_bench.isNotEmpty) runBench(sinceMain);
 }
 
@@ -229,9 +254,10 @@ class ShellState extends State<Shell> with SingleTickerProviderStateMixin {
   Future<void> levelUp() async {
     final b = BudgetScope.read(context);
     b.poke();
+    stdout.writeln('LEVELUP burst=${b.animating} why=${b.why}');
     setState(() => _xp = 1.0);
     await Future<void>.delayed(
-      b.reduced ? Duration.zero : const Duration(milliseconds: 700),
+      b.animating ? const Duration(milliseconds: 700) : Duration.zero,
     );
     if (!mounted) return;
     burst.play();
@@ -303,7 +329,7 @@ class ShellState extends State<Shell> with SingleTickerProviderStateMixin {
               expand: _expand,
               hero: _view(),
               burst: burst,
-              fill: _snapXp || budget.reduced
+              fill: _snapXp || !budget.animating
                   ? Duration.zero
                   : const Duration(milliseconds: 900),
             ),

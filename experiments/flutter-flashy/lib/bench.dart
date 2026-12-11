@@ -209,7 +209,9 @@ BuildContext get _ctx => shellKey.currentContext!;
 Future<void> runFlashyHold(int tooltipIndex) async {
   var frames = 0;
   SchedulerBinding.instance.addTimingsCallback((t) => frames += t.length);
-  await Future<void>.delayed(const Duration(seconds: 2));
+  await Future<void>.delayed(
+    const Duration(seconds: 2),
+  ); // the first frame builds the shell
   shellKey.currentState!.goto(AppPage.vault);
   await Future<void>.delayed(const Duration(seconds: 1));
   final at = _cellCentre(tooltipIndex)!;
@@ -258,9 +260,12 @@ Future<void> runFlashyHold(int tooltipIndex) async {
 Future<void> runFlashy(int tooltipIndex) async {
   final timings = <FrameTiming>[];
   SchedulerBinding.instance.addTimingsCallback(timings.addAll);
+  await Future<void>.delayed(
+    const Duration(seconds: 2),
+  ); // the first frame builds the shell
   final budget = BudgetScope.read(_ctx);
   final shell = shellKey.currentState!;
-  final at0 = () => _cellCentre(tooltipIndex)!;
+  Offset at0() => _cellCentre(tooltipIndex)!;
 
   Future<void> phase(
     String name,
@@ -361,3 +366,52 @@ Future<void> runFlashy(int tooltipIndex) async {
 }
 
 void unawaited(Future<void> f) {}
+
+/// BENCH=flashy-frames: PNG frames of the real window into SHOT_DIR: glow-NN (rare tooltip, one pulse), slide-NN (Vault to Live),
+/// slide2-NN (Live to Quests), level-NN (burst). Capture is back to back, so the spacing is the capture time, written to frames.txt.
+Future<void> runFrames(int tooltipIndex) async {
+  final dir = Platform.environment['SHOT_DIR'] ?? '.';
+  final log = StringBuffer();
+  Future<void> shot(String name) async {
+    final b =
+        shotKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    final img = await b.toImage(pixelRatio: 1);
+    final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+    File('$dir/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+    log.writeln('$name ${DateTime.now().millisecondsSinceEpoch}');
+  }
+
+  await Future<void>.delayed(const Duration(seconds: 2));
+  final shell = shellKey.currentState!;
+  shell.goto(AppPage.vault);
+  await Future<void>.delayed(const Duration(seconds: 1));
+  final at = _cellCentre(tooltipIndex)!;
+  _hover(at);
+  await Future<void>.delayed(const Duration(milliseconds: 500));
+  for (var i = 0; i < 20; i++) {
+    await shot('glow-${i.toString().padLeft(2, '0')}');
+    await Future<void>.delayed(const Duration(milliseconds: 190));
+    if (i % 5 == 4) _hover(at + Offset(i % 10 == 4 ? 1 : 0, 0));
+  }
+  _hover(at);
+  shell.goto(AppPage.live);
+  for (var i = 0; i < 14; i++) {
+    await shot('slide-${i.toString().padLeft(2, '0')}');
+  }
+  await Future<void>.delayed(const Duration(milliseconds: 600));
+  shell.goto(AppPage.quests);
+  for (var i = 0; i < 14; i++) {
+    await shot('slide2-${i.toString().padLeft(2, '0')}');
+  }
+  await Future<void>.delayed(const Duration(milliseconds: 600));
+  shell.goto(AppPage.live);
+  await Future<void>.delayed(const Duration(milliseconds: 800));
+  unawaited(shell.levelUp());
+  for (var i = 0; i < 30; i++) {
+    await shot('level-${i.toString().padLeft(2, '0')}');
+    await Future<void>.delayed(const Duration(milliseconds: 40));
+  }
+  File('$dir/frames.txt').writeAsStringSync(log.toString());
+  stdout.writeln('FRAMES-DONE');
+  exit(0);
+}

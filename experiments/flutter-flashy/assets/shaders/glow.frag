@@ -20,7 +20,8 @@ float sdRoundBox(vec2 p, vec2 b, float r) {
 void main() {
   vec2 p = FlutterFragCoord().xy - uSize * 0.5;
   float d = sdRoundBox(p, uSize * 0.5 - uPad, 8.0);
-  float halo = exp(-max(d, 0.0) / (uPad * 0.45)) * (0.65 + 0.35 * uPulse);
+  float halo = exp(-max(d, 0.0) / (uPad * 0.36)) * (0.65 + 0.35 * uPulse);
+  halo *= 1.0 - smoothstep(uPad * 0.45, uPad, d); // the rect's edge must not show
   float rim = exp(-abs(d) / 1.6) * 0.9;
   float ang = atan(p.y, p.x);
   float shimmer = 0.5 + 0.5 * sin(ang * 2.0 - uTime * 1.6);

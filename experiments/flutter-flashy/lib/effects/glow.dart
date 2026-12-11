@@ -1,6 +1,8 @@
 // Rarity glow around the item tooltip: a fragment shader (halo, rim, travelling shimmer, breathing pulse) with a layered
 // blur fallback when the shader cannot load. The pulse is one AnimationController that the effects budget starts and stops;
 // a stopped controller schedules no frames, so a hovered tooltip on an idle window is a static picture.
+import 'dart:async';
+import 'dart:io' show Platform;
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -10,6 +12,10 @@ import '../theme/tokens.dart';
 import 'budget.dart';
 
 enum GlowMode { shader, blur }
+
+/// Frame rate of the glow pulse. 0 = every vsync (100 Hz on the lab Mac); the default is the 30 fps ambient cap of the effects budget.
+final int glowFps =
+    int.tryParse(Platform.environment['FLASHY_GLOW_FPS'] ?? '') ?? 30;
 
 /// Per-rarity look: strength of the halo and rim (data, not a switch in a painter).
 const _strength = {
@@ -75,12 +81,30 @@ class _RarityGlowState extends State<RarityGlow>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final run = widget.frozenAt == null && BudgetScope.of(context).animating;
-    if (run && !_c.isAnimating) _c.repeat();
-    if (!run && _c.isAnimating) _c.stop();
+    if (glowFps <= 0) {
+      if (run && !_c.isAnimating) _c.repeat();
+      if (!run && _c.isAnimating) _c.stop();
+      return;
+    }
+    // A timer instead of a ticker: between ticks no frame is requested, so the pulse costs glowFps frames a second.
+    if (run && _timer == null) {
+      final step = 1000 ~/ glowFps;
+      _timer = Timer.periodic(
+        Duration(milliseconds: step),
+        (_) => _c.value = (_c.value + step / 3927) % 1,
+      );
+    }
+    if (!run) {
+      _timer?.cancel();
+      _timer = null;
+    }
   }
+
+  Timer? _timer;
 
   @override
   void dispose() {
+    _timer?.cancel();
     _c.dispose();
     super.dispose();
   }
