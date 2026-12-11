@@ -360,6 +360,7 @@
 | soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
 | prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
 | rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
+| prnext7 | proposed | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
 | portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
 | notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
 | 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
@@ -452,6 +453,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 26d7d0934 12-11 15:42 `Merge agent/prnext7: Merge branch 'main' into 62609` (prnext7)
+- 834af3967 12-11 15:41 `Merge branch 'main' into 62609` (-)
 - 95a60aa58 12-11 14:48 `Merge agent/levers: Merge branch 'main' into levers` (levers)
 - 9bd90d823 12-11 14:46 `Merge branch 'main' into levers` (-)
 - 60207b284 12-11 14:46 `Merge agent/paladinplan: Merge branch 'main' into paladinplan` (paladinplan)
@@ -460,6 +463,4 @@
 - 223a8c941 12-11 14:38 `Merge agent/waypoints: Merge branch 'main' into waypoints` (waypoints)
 - eae8716f6 12-11 14:36 `Merge branch 'main' into quietworker` (-)
 - 65a880010 12-11 14:36 `Merge branch 'main' into waypoints` (-)
-- 4f64cadae 12-11 14:30 `Merge agent/g1options: Merge branch 'main' into g1options` (g1options)
-- 44dc66603 12-11 14:30 `Merge agent/timingaudit: Merge branch 'main' into timingaudit` (timingaudit)
 <!-- statusgen:end -->
