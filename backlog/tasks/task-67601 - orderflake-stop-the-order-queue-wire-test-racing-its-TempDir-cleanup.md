@@ -19,6 +19,7 @@ verified: U
 owns:
   - "cmd/d2bot/unlockwire_test.go"
   - "cmd/d2bot/ladder.go"
+result: "Cause: newWireRig registered the cancel cleanup before goalManager created its TempDir, so LIFO removed the dir first while the feed loop could still place orders through the manager (goals.json). Fix: manager first, cancel plus a new ladderRig.Wait join after. Not reproduced in 30 loaded runs; unproven, not verified live."
 exclusive: []
 contracts: []
 ---
@@ -31,5 +32,5 @@ CI e53059aa: TestOrderQueueWiredThroughTheOrdersPath/Paladin failed with directo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 TempDir cleanup runs after the rig loops are joined
+- [x] #1 TempDir cleanup runs after the rig loops are joined
 <!-- AC:END -->
