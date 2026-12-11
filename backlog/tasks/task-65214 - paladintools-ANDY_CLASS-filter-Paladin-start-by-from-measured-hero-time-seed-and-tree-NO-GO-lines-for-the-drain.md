@@ -23,6 +23,7 @@ owns:
   - "tools/night_test.sh"
 exclusive: []
 contracts: []
+result: "ANDY_CLASS=paladin or sorceress filter, ANDY_HERO_PAL_MIN start-by (need = measured + 10) with a REFUSED line, NO-GO for unregistered seeds (andyrecert.sh), tree-for-the-label line and no 00:20 rule for Paladin in night.sh drain. Default dry output byte-identical with ample time. Offline shell tests only, not verified live."
 ---
 
 ## Description
