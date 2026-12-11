@@ -1138,6 +1138,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [ci-failures-2026-12-05.md](process/ci-failures-2026-12-05.md): Why the merge queue and CI keep failing (2026-12-05) (status: current. Card ciflow (TASK-2150). Counts come from the queue file of the merge queue (`queue.jsonl`, items...)
 - [ci-runners-plan.md](process/ci-runners-plan.md): CI runners plan (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-plan.md`). Not part of the public tree.)
 - [ci-runners-worker.md](process/ci-runners-worker.md): CI runners on the worker (status: moved to the private ops repo (d2lod-ops, `docs/process/ci-runners-worker.md`). Not part of the public tree.)
+- [cleanup-order-audit-2026-12-11.md](process/cleanup-order-audit-2026-12-11.md): Cleanup-order audit, 2026-12-11 (status: current. Static read only (grep plus a small scan script, no test runs). Nothing here was reproduced;...)
 - [cleanup-plan-20261105.md](process/cleanup-plan-20261105.md): Whole-project cleanup plan (read-only inventory, 2026-11-05) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
 - [coderabbit-prescan.md](process/coderabbit-prescan.md): CodeRabbit pre-scan runbook (d-idle repo and the d2decomped fork) (status: current, card crsetup, 2026-11-02. Owner go given 2026-11-02. Nothing here runs until the owner installs...)
 - [combat-reads.md](process/combat-reads.md): Combat read verbs (dlv-reads, TASK-721) (status: current 2026-11-21. Fork side (private forge, branch didle/combat-reads-20261121, tip 81b191a94) built and...)
@@ -1280,6 +1281,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [worker-iowait.md](process/worker-iowait.md): Worker iowait (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-iowait.md`). Not part of the public tree.)
 - [worker-ops-2026-10-30.md](process/worker-ops-2026-10-30.md): Worker ops 2026-10-30 (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-ops-2026-10-30.md`). Not part of the public...)
 - [worker-restart-plan-2026-12-11.md](process/worker-restart-plan-2026-12-11.md): Worker host restart plan after the owner stop (2026-12-11) (status: PLAN, nothing here starts by itself and nothing was run for it. Owner order at 11:05 EST: all worker host...)
+- [wrought-host-2026-12-11.md](process/wrought-host-2026-12-11.md): The "wrought" host, the decomp containers, and moving oracle work off the worker host (2026-12-11) (status: current research (card wroughtdoc). Read-only survey; nothing was started, stopped or changed.)
 - [publish.md](publish.md): Public status page (tools/publish)
 - [quickstart.md](quickstart.md): Quickstart: run d.idle on your own machine (agent USERDOC, 2026-10-29) (status: Audience: developers running from source. Players: read standalone-quickstart.md, the one player guide....)
 - [release.md](release.md): Release packaging
@@ -1523,6 +1525,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [image-rollout2-2026-11-28.md](probes/image-rollout2-2026-11-28.md): Sandbox image rollout 2: fixed boot shim, 2026-11-28 (status: DONE 2026-11-28 23:09 EST (agent/imgroll2, card imgroll2): all six sandboxes run `d2dbot:devp30t`, each...)
 - [image-rollout3-2026-11-29.md](probes/image-rollout3-2026-11-29.md): Sandbox image rollout 3: the integrate-20261129 fork line, 2026-11-29 (status: DONE 2026-11-29 07:25 EST (agent/imgroll3-cont2, card imgroll3, TASK-1213): round 2 below rebuilt the...)
 - [image-rollout4-2026-11-29.md](probes/image-rollout4-2026-11-29.md): Sandbox image rollout 4: the rebase-20261130 fork line, 2026-11-29 (status: DONE 2026-11-29 16:33 EST (agent/imgroll4c, card imgroll4, TASK-1245): all six sandboxes run...)
+- [imbue-oracle-rerun-2026-12-11.md](probes/imbue-oracle-rerun-2026-12-11.md): Imbue oracle rerun on the d2-decomp container (2026-12-11) (status: result, card imbueoracle. Tags: V run (run today, output compared), U not run. Closes residual risk R1 of...)
 - [imbue-verification-2026-12-11.md](probes/imbue-verification-2026-12-11.md): Charsi imbue staff-mod PR: independent verification (2026-12-11) (status: current, 2026-12-11 (card imbueverify2, Opus reviewer; docs only, no game, nothing pushed or posted)....)
 - [incident-scenarios.md](probes/incident-scenarios.md): Incident to scenario (report-only tier) (status: current (card incident1, Fable logic review 2026-11-25 T2 and P8; ADR 0020 amended 2026-11-25). TOOLS...)
 - [integration-check-2026-12-10.md](probes/integration-check-2026-12-10.md): Integration check, 2026-12-10
