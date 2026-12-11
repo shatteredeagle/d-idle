@@ -46,6 +46,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into waivers2 <!--sg:agent/waivers2-->
+- Merge branch 'main' into waivers <!--sg:agent/waivers-->
+- aftg1: whole-main verification after 0.1.8 group 1 (docs only) <!--sg:agent/aftg1-->
+- Merge branch 'main' into nightplan3 <!--sg:agent/nightplan3-->
+- docs-only: owner final-steps checklist for the 0.1.7 cut <!--sg:agent/finalsteps-->
+- docs-only: Radament search PR verification, PASS WITH CHANGES (text only) <!--sg:agent/radverify-->
 - Merge origin/main <!--sg:agent/w-apiadd2-->
 - Merge origin/main <!--sg:agent/w-hirereader-->
 - prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate) <!--sg:agent/prnext4-->

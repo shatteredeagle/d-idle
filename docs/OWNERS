@@ -152,6 +152,7 @@ backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-bui
 backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md  credit-runner  w-act3b
 backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md  live-agent  wpark
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
+backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md  credit-runner  waivers2
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/adapters.go  credit-runner  beltrefill
@@ -394,6 +395,7 @@ docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
+docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
 docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
@@ -412,6 +414,8 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
+docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
@@ -439,9 +443,12 @@ docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
+docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
+docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers
+docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers2
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
@@ -629,6 +636,7 @@ docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
+docs/upstream/drafts/radament-search.md  credit-runner  radfix2
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  apiadd2

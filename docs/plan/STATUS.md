@@ -322,9 +322,15 @@
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
 | h6stall | proposed | - | `docs/probes/standin-soaks-h6-stall-2026-12-11.md` | - |
+| aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
 | apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
+| waivers | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
+| finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
+| waivers2 | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md`<br>`backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md` | - |
+| radfix2 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-verification-addendum-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -393,14 +399,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4c485bbf5 12-11 09:30 `Merge agent/w-apiadd2: Merge origin/main` (w-apiadd2)
-- 0cb42acfd 12-11 09:02 `Merge origin/main` (-)
-- 4b49bcbe6 12-11 09:00 `Merge agent/w-hirereader: Merge origin/main` (w-hirereader)
-- d29e4a761 12-11 08:56 `Merge origin/main` (-)
-- 864a5166d 12-11 08:55 `Merge agent/prnext4: prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate)` (prnext4)
-- 94f7820e5 12-11 08:53 `Merge branch 'main' into prnext4` (-)
-- 63edcb006 12-11 08:42 `Merge agent/h6stall: h6stall: stand-in soaks h6 stall addendum (docs only)` (h6stall)
-- 6e0a08720 12-11 08:33 `Merge origin/main` (-)
-- 1c74513f6 12-11 07:46 `Merge agent/councilverify2: docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only)` (councilverify2)
-- f89b02a8b 12-11 07:44 `Merge branch 'main' into councilverify2` (-)
+- 15334a06a 12-11 09:51 `Merge agent/radfix: Merge branch 'main' into radfix2` (radfix)
+- 4cd27d3a8 12-11 09:50 `Merge agent/waivers2: Merge branch 'main' into waivers2` (waivers2)
+- 24b9f9241 12-11 09:50 `Merge agent/waivers: Merge branch 'main' into waivers` (waivers)
+- 26c6d068e 12-11 09:46 `Merge branch 'main' into radfix2` (-)
+- a7e937e00 12-11 09:46 `Merge branch 'main' into waivers2` (-)
+- 38c6358e1 12-11 09:46 `Merge branch 'main' into waivers` (-)
+- ec66c3e61 12-11 09:44 `Merge agent/aftg1: aftg1: whole-main verification after 0.1.8 group 1 (docs only)` (aftg1)
+- 9d9c690dd 12-11 09:44 `Merge agent/nightplan3: Merge branch 'main' into nightplan3` (nightplan3)
+- 283616d59 12-11 09:44 `Merge agent/finalsteps: docs-only: owner final-steps checklist for the 0.1.7 cut` (finalsteps)
+- 6d2d21dba 12-11 09:43 `Merge agent/radverify: docs-only: Radament search PR verification, PASS WITH CHANGES (text only)` (radverify)
 <!-- statusgen:end -->
