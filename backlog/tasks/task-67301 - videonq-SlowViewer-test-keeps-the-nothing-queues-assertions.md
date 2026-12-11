@@ -30,5 +30,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 SlowViewer test asserts viewer channel cap 1 / len<=1 and missed >= in-sent-2
+- [x] #1 SlowViewer test asserts viewer channel cap 1 / len<=1 and missed >= in-sent-2
 <!-- AC:END -->
