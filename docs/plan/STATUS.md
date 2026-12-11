@@ -414,6 +414,7 @@
 | wroughtdoc | proposed | - | `docs/process/wrought-host-2026-12-11.md` | - |
 | sheetone | proposed | - | `docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | cleanupaudit | proposed | - | `docs/process/cleanup-order-audit-2026-12-11.md` | - |
+| imbueoracle | proposed | - | `docs/probes/imbue-oracle-rerun-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -478,6 +479,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- af21369dc 12-11 18:38 `Merge agent/imbueoracle: Merge branch 'main' into imbueoracle` (imbueoracle)
+- 272a928bd 12-11 18:37 `Merge branch 'main' into imbueoracle` (-)
 - 528488b34 12-11 18:02 `Merge agent/cleanupaudit: Merge branch 'main' into cleanupaudit` (cleanupaudit)
 - 5a39e6dfd 12-11 18:02 `Merge agent/wroughtdoc: Merge branch 'main' into wroughtdoc` (wroughtdoc)
 - 60b43a37d 12-11 18:01 `Merge branch 'main' into cleanupaudit` (-)
@@ -486,6 +489,4 @@
 - 2696c3a35 12-11 17:57 `Merge branch 'main' into sheetone` (-)
 - e529cccde 12-11 17:49 `Merge agent/fluttertrip: Merge branch 'main' into 61800` (fluttertrip)
 - a27e48b25 12-11 17:47 `Merge branch 'main' into 61800` (-)
-- b032017f7 12-11 17:42 `Merge agent/tapseeds: Merge branch 'main' into tapseeds` (tapseeds)
-- 90079fccf 12-11 17:42 `Merge agent/orderflake: Merge branch 'main' into orderflake` (orderflake)
 <!-- statusgen:end -->
