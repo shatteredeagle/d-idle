@@ -42,6 +42,12 @@ Owner decision 2026-12-10 (popup, S: memory `d2-018-release-split-decisions`, G1
 
 Queue at the time of writing (V `tools/mergeq.sh list`, in the ops checkout): #2857 w-act3chain, #2856 raylibmac, #2858 drillsteps, #2855 readme016 queued; w-act4, w-act3 (#2851), w-act3b (#2854) merged. G1S said "all eight unmerged": that is stale for w-hop, w-act4, w-act3.
 
+### 1b2. Added 2026-12-11 (notes018f; verify at the cut)
+
+- Merged since 1b: w-lastchar (app reopens on the active hero), w-hirereader (reader only), w-apiadd2 (API additions, goldens additive). All hash-neutral `bfaf8094fdc6` per their cards.
+- PENDING MERGE, check `git log origin/main` for them before the cut: agent/w-brcount `eaecc7f01` (Blood Raven own-exit counting; bot behaviour change, owner decided to ship in 0.1.8) and agent/sockpath `552fa4d37` (control socket falls back to a short path; whole didlebundle and d2d-container packages verified on a long temp dir). Both are in the draft inside PENDING MERGE comments: remove the comments once merged.
+- Waived 0.1.7 gates to re-test: G1 Andariel evidence and stand-in soak progression (G2/G3); the soaks need the Blood Raven fix in the pinned bytes.
+
 ### 1c. Held out of 0.1.8 (V `rev-list`; reasons S)
 
 - Hash-changing, 0.1.9: opener1, andyarms, skill-cap reorders, w-bosscap/w-bosscap2 (spend cap 6/2 defaults commit pending at the 0.1.9 stack), w-barb019*, w-capdata2/3, w-past30, w-farmgates*, w-gear2, w-mercplayer*.
