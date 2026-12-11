@@ -36,7 +36,7 @@ Both renders are taken inside the app with `RepaintBoundary.toImage` at ratio 1,
 
 This is far more than the survey's 5.8% (Linux versus Mac goldens), and it is not text: the diff images (`diff-*.png`, x8 gain) show soft large-area differences (gradient banding: the Linux software GL path shows a trapezoid under the top bar and stepped glows that the Mac render does not have) plus glyph edge differences. Text, layout and colours match to the eye. A real Linux GPU would be nearer; not tried (U). Do not read 74% as "looks different".
 
-A true window screenshot was NOT taken: `screencapture -l` from an ssh session fails ("could not create image from window", no Screen Recording permission for the ssh chain), and I did not grant one or capture the screen. The pictures are the app's own render (`mac-live.png`, `mac-vault.png`, `mac-quests.png`; Mac Live shows the live-API hero). The Vault tooltip state is not in the Mac picture (no pointer; the bake-off hover test ran in `flutter test`, which was not repeated here) (U).
+A true window screenshot was NOT taken: `screencapture -l` from an ssh session fails ("could not create image from window", no Screen Recording permission for the ssh chain), and I did not grant one or capture the screen. The pictures are the app's own render (`mac-live.png`, `mac-vault.png`, `mac-quests.png`, palette-reduced without dither to stay under the 256 KB repo guard where needed, so the committed files band slightly; the pixel numbers above were computed on the lossless originals; Mac Live shows the live-API hero). The Vault tooltip state is not in the Mac picture (no pointer; the bake-off hover test ran in `flutter test`, which was not repeated here) (U).
 
 ## Bundle facts (V)
 
