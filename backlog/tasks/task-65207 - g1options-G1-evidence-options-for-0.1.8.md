@@ -30,5 +30,5 @@ Why: 0.1.8 needs valid G1 evidence. Done when: the doc compares options A to E.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 options doc written with labels, validity, time and recommendation
+- [x] #1 options doc written with labels, validity, time and recommendation
 <!-- AC:END -->
