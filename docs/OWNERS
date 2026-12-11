@@ -356,6 +356,7 @@ docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
+docs/probes/m4-act2-andariel-stall-2026-12-10.md  credit-runner  andystall
 docs/probes/m4-act2-arming-fix.md  credit-runner  m4relaunch
 docs/probes/m4-navstuck-2800-2026-12-10.md  credit-runner  navstuck
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
@@ -487,6 +488,7 @@ docs/research/decomp68-act3-2026-12-10.md  credit-runner  decomp68
 docs/research/decomp69-act4-2026-12-10.md  credit-runner  decomp69
 docs/research/decomp70-act5-2026-12-10.md  credit-runner  decomp70
 docs/research/decomp75-hop-words-2026-12-10.md  credit-runner  decomp75
+docs/research/earned-run-player-standin-2026-12-10.md  credit-runner  standin
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
