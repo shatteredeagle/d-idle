@@ -1,0 +1,34 @@
+# Scratch spike S-A/S-B, 2026-12-10. Worker host: Linux x86-64, Mesa 26.3, Go 1.27.3, load about 10, all runs at nice 19. Lab Mac: Apple silicon, macOS 27. Scene: 2000x10 item grid scrolled to row 700 + 9-line coloured tooltip, 1280x800, embedded Go font, no system fonts.
+toolkit	version	measure	value	how
+gio	v0.10.3	linux binary (cgo, -s -w)	9.95 MB	go build
+gio	v0.10.3	windows/amd64 CGO_ENABLED=0 cross build from linux	ok, 8.63 MB	go build
+gio	v0.10.3	darwin/arm64 CGO_ENABLED=0 cross build from linux	FAILS (undefined: Functions in internal/gl)	go build
+gio	v0.10.3	linux CGO_ENABLED=0	FAILS (internal/vk excluded)	go build
+gio	v0.10.3	darwin/arm64 native build on the lab Mac (cgo)	ok, 8.15 MB, 11 s	go build
+gio	v0.10.3	module graph	8 modules besides itself, go.sum 25 lines	go.mod
+gio	v0.10.3	headless PNG, no display, GPU (radeonsi)	ok, 100-183 ms	gpu/headless
+gio	v0.10.3	headless PNG, no display, llvmpipe	ok, 108-120 ms	LIBGL_ALWAYS_SOFTWARE=1
+gio	v0.10.3	linux GPU vs llvmpipe PNG	byte-identical (4 runs, one sha256)	sha256sum
+gio	v0.10.3	headless PNG on the lab Mac over ssh (Metal)	ok, 89-248 ms, 2 runs identical	gpu/headless
+gio	v0.10.3	linux GL vs mac Metal PNG	3.41% of pixels differ, max channel delta 13, 31 px above 8	pngdiff
+gio	v0.10.3	linux GL vs windows build under Wine (D3D11 on wined3d)	3.17% of pixels differ, max channel delta 13, 48 px above 8	pngdiff
+gio	v0.10.3	window on Xvfb + llvmpipe: first frame	437 ms	app.Window
+gio	v0.10.3	window on Xvfb + llvmpipe: 119 scrolling frames	4236 ms (28 fps, software GL, loaded host)	app.Window
+gio	v0.10.3	window on Xvfb + llvmpipe: RSS	204 MB (includes Mesa llvmpipe)	/proc/self/status
+gio	v0.10.3	window on the lab Mac over ssh	FAILS (no GUI session from ssh)	app.Main panic
+fyne	v2.8.4	linux binary (cgo, -s -w)	24.98 MB, first build 2 min	go build
+fyne	v2.8.4	CGO_ENABLED=0 any OS	FAILS (go-gl needs cgo)	go build
+fyne	v2.8.4	module graph	about 35 modules, go.sum 78 lines	go.mod
+fyne	v2.8.4	software canvas PNG, no display	ok, 143-1119 ms, 2 runs identical	driver/software
+fyne	v2.8.4	window on Xvfb + llvmpipe: started	1123 ms	Lifecycle.OnStarted
+fyne	v2.8.4	window on Xvfb + llvmpipe: RSS	266 MB	/proc/self/status
+ebitengine	v2.10.7	linux binary (-s -w)	12.33 MB, build 4 s	go build
+ebitengine	v2.10.7	CGO_ENABLED=0 cross builds from linux	ok: windows 12.98 MB, darwin/arm64 12.04 MB, linux 12.29 MB	go build
+ebitengine	v2.10.7	module graph	9 modules besides itself, go.sum 26 lines	go.mod
+ebitengine	v2.10.7	PNG with no display at all	FAILS (eglInitialize)	needs a display
+ebitengine	v2.10.7	PNG on Xvfb + llvmpipe	ok, about 1.1 s, 3 runs + the cgo-free build identical	ReadPixels of an offscreen image
+ebitengine	v2.10.7	linux GL vs windows build under Wine	0.12% of pixels differ, max channel delta 1	pngdiff
+ebitengine	v2.10.7	window on Xvfb + llvmpipe: first frame	816-835 ms	RunGame
+ebitengine	v2.10.7	window on Xvfb + llvmpipe: 120 frames	2074 ms (58 fps)	RunGame
+ebitengine	v2.10.7	window on Xvfb + llvmpipe: RSS	175 MB	/proc/self/status
+ebitengine	v2.10.7	cross-built darwin binary on the lab Mac over ssh	FAILS ("no monitor was found")	RunGame

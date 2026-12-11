@@ -1,0 +1,224 @@
+seed 1 level 76 tiles [(51, 270, 566), (51, 235, 711)] objs [('wp', 229, 684)]
+  from 5:51@270,566 wp=448 tile51=457
+  from 5:51@235,711 wp=33 tile51=457
+  from 2:237@229,684 tile51=448 tile51=33
+seed 1 level 78 tiles [(54, 56, 249), (53, 60, 700)] objs [('gidbinn_altar', 102, 207), ('wp', 99, 734)]
+  from 5:54@56,249 gidbinn_altar=60 wp=699 tile53=767
+  from 5:53@60,700 gidbinn_altar=721 wp=68 tile54=767
+  from 2:237@99,734 gidbinn_altar=653 tile54=699 tile53=68
+seed 1 level 85 tiles [(52, 99, 46)] objs [('chest407_eye', 103, 138)]
+  from 5:52@99,46 chest407_eye=310
+seed 1 level 88 tiles [(55, 183, 41), (56, 21, 189)] objs []
+  from 5:55@183,41 tile56=271
+  from 5:56@21,189 tile55=271
+seed 1 level 89 tiles [(55, 33, 11), (56, 186, 89)] objs []
+  from 5:55@33,11 tile56=229
+  from 5:56@186,89 tile55=229
+seed 1 level 91 tiles [(55, 148, 126)] objs [('chest406_brain', 97, 97)]
+  from 5:55@148,126 chest406_brain=564
+seed 1 level 92 tiles [(60, 330, 30), (58, 81, 81), (59, 351, 81), (58, 81, 351), (59, 351, 321)] objs [('sewer_stairs', 330, 30), ('sewer_lever', 338, 30)]
+  from 5:60@330,30 sewer_stairs=0 sewer_lever=8 tile58=273 tile59=164 tile58=433 tile59=368
+  from 5:58@81,81 sewer_stairs=273 sewer_lever=273 tile60=273 tile59=270 tile58=270 tile59=380
+  from 5:59@351,81 sewer_stairs=164 sewer_lever=164 tile60=164 tile58=270 tile58=338 tile59=244
+  from 5:58@81,351 sewer_stairs=433 sewer_lever=433 tile60=433 tile58=270 tile59=338 tile59=303
+  from 5:59@351,321 sewer_stairs=368 sewer_lever=368 tile60=368 tile58=380 tile59=244 tile58=303
+seed 1 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 1 level 94 tiles [(62, 1, 57)] objs [('lamtome', 65, 60)]
+  from 5:62@1,57 lamtome=64
+seed 2 level 76 tiles [(51, 235, 71), (51, 270, 566)] objs [('wp', 269, 64)]
+  from 5:51@235,71 wp=34 tile51=668
+  from 5:51@270,566 wp=675 tile51=668
+  from 2:237@269,64 tile51=34 tile51=675
+seed 2 level 78 tiles [(53, 260, 210), (54, 201, 909)] objs [('wp', 189, 204), ('gidbinn_altar', 267, 892)]
+  from 5:53@260,210 wp=155 gidbinn_altar=686 tile54=734
+  from 5:54@201,909 wp=741 gidbinn_altar=66 tile53=734
+  from 2:237@189,204 gidbinn_altar=693 tile53=155 tile54=741
+seed 2 level 85 tiles [(52, 129, 11)] objs [('chest407_eye', 103, 138)]
+  from 5:52@129,11 chest407_eye=165
+seed 2 level 88 tiles [(56, 116, 24), (55, 23, 151)] objs []
+  from 5:56@116,24 tile55=260
+  from 5:55@23,151 tile56=260
+seed 2 level 89 tiles [(56, 21, 89), (55, 93, 181)] objs []
+  from 5:56@21,89 tile55=142
+  from 5:55@93,181 tile56=142
+seed 2 level 91 tiles [(55, 18, 6)] objs [('chest406_brain', 184, 179)]
+  from 5:55@18,6 chest406_brain=258
+seed 2 level 92 tiles [(58, 81, 81), (59, 351, 81), (60, 35, 270), (58, 81, 351), (59, 351, 321)] objs [('sewer_lever', 28, 270), ('sewer_stairs', 35, 270)]
+  from 5:58@81,81 sewer_lever=232 sewer_stairs=232 tile59=289 tile60=232 tile58=270 tile59=403
+  from 5:59@351,81 sewer_lever=417 sewer_stairs=417 tile58=289 tile60=417 tile58=393 tile59=244
+  from 5:60@35,270 sewer_lever=7 sewer_stairs=0 tile58=232 tile59=417 tile58=97 tile59=331
+  from 5:58@81,351 sewer_lever=97 sewer_stairs=97 tile58=270 tile59=393 tile60=97 tile59=275
+  from 5:59@351,321 sewer_lever=331 sewer_stairs=331 tile58=403 tile59=244 tile60=331 tile58=275
+seed 2 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 2 level 94 tiles [(63, 22, 11)] objs [('lamtome', 86, 105)]
+  from 5:63@22,11 lamtome=111
+seed 3 level 76 tiles [(51, 270, 406), (51, 75, 711)] objs [('wp', 104, 694)]
+  from 5:51@270,406 wp=376 tile51=396
+  from 5:51@75,711 wp=29 tile51=396
+  from 2:237@104,694 tile51=376 tile51=29
+seed 3 level 78 tiles [(54, 56, 214), (53, 50, 700)] objs [('gidbinn_altar', 107, 262), ('wp', 109, 739)]
+  from 5:54@56,214 gidbinn_altar=52 wp=526 tile53=569
+  from 5:53@50,700 gidbinn_altar=524 wp=88 tile54=569
+  from 2:237@109,739 gidbinn_altar=481 tile54=526 tile53=88
+seed 3 level 85 tiles [(52, 129, 11)] objs [('chest407_eye', 106, 132)]
+  from 5:52@129,11 chest407_eye=139
+seed 3 level 88 tiles [(56, 96, 19), (55, 33, 181)] objs []
+  from 5:56@96,19 tile55=219
+  from 5:55@33,181 tile56=219
+seed 3 level 89 tiles [(56, 21, 89), (55, 93, 181)] objs []
+  from 5:56@21,89 tile55=142
+  from 5:55@93,181 tile56=142
+seed 3 level 91 tiles [(55, 28, 166)] objs [('chest406_brain', 14, 14)]
+  from 5:55@28,166 chest406_brain=627
+seed 3 level 92 tiles [(58, 141, 81), (59, 411, 81), (60, 270, 155), (58, 141, 351), (59, 411, 321)] objs [('sewer_stairs', 270, 155), ('sewer_lever', 270, 148)]
+  from 5:58@141,81 sewer_stairs=236 sewer_lever=236 tile59=270 tile60=236 tile58=270 tile59=440
+  from 5:59@411,81 sewer_stairs=451 sewer_lever=451 tile58=270 tile60=451 tile58=454 tile59=244
+  from 5:60@270,155 sewer_stairs=0 sewer_lever=7 tile58=236 tile59=451 tile58=257 tile59=450
+  from 5:58@141,351 sewer_stairs=257 sewer_lever=257 tile58=270 tile59=454 tile60=257 tile59=275
+  from 5:59@411,321 sewer_stairs=450 sewer_lever=450 tile58=440 tile59=244 tile60=450 tile58=275
+seed 3 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 3 level 94 tiles [(62, 1, 57)] objs [('lamtome', 65, 60)]
+  from 5:62@1,57 lamtome=64
+seed 4 level 76 tiles [(51, 75, 231), (51, 50, 371)] objs [('wp', 69, 249)]
+  from 5:51@75,231 wp=18 tile51=444
+  from 5:51@50,371 wp=450 tile51=444
+  from 2:237@69,249 tile51=18 tile51=450
+seed 4 level 78 tiles [(53, 65, 220), (54, 266, 524)] objs [('wp', 104, 254), ('gidbinn_altar', 192, 522)]
+  from 5:53@65,220 wp=68 gidbinn_altar=388 tile54=454
+  from 5:54@266,524 wp=433 gidbinn_altar=74 tile53=454
+  from 2:237@104,254 gidbinn_altar=367 tile53=68 tile54=433
+seed 4 level 85 tiles [(52, 134, 61)] objs [('chest407_eye', 106, 132)]
+  from 5:52@134,61 chest407_eye=77
+seed 4 level 88 tiles [(55, 183, 11), (56, 31, 189)] objs []
+  from 5:55@183,11 tile56=277
+  from 5:56@31,189 tile55=277
+seed 4 level 89 tiles [(55, 23, 11), (56, 186, 119)] objs []
+  from 5:55@23,11 tile56=229
+  from 5:56@186,119 tile55=229
+seed 4 level 91 tiles [(55, 18, 6)] objs [('chest406_brain', 184, 179)]
+  from 5:55@18,6 chest406_brain=258
+seed 4 level 92 tiles [(58, 141, 81), (59, 411, 81), (60, 35, 270), (58, 141, 351), (59, 411, 321)] objs [('sewer_lever', 28, 270), ('sewer_stairs', 35, 270)]
+  from 5:58@141,81 sewer_lever=259 sewer_stairs=259 tile59=296 tile60=259 tile58=270 tile59=361
+  from 5:59@411,81 sewer_lever=442 sewer_stairs=442 tile58=296 tile60=442 tile58=342 tile59=252
+  from 5:60@35,270 sewer_lever=7 sewer_stairs=0 tile58=259 tile59=442 tile58=157 tile59=391
+  from 5:58@141,351 sewer_lever=157 sewer_stairs=157 tile58=270 tile59=342 tile60=157 tile59=275
+  from 5:59@411,321 sewer_lever=391 sewer_stairs=391 tile58=361 tile59=252 tile60=391 tile58=275
+seed 4 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 4 level 94 tiles [(63, 22, 11)] objs [('lamtome', 86, 105)]
+  from 5:63@22,11 lamtome=111
+seed 5 level 76 tiles [(51, 110, 566), (51, 75, 711)] objs [('wp', 69, 729)]
+  from 5:51@110,566 wp=661 tile51=655
+  from 5:51@75,711 wp=18 tile51=655
+  from 2:237@69,729 tile51=661 tile51=18
+seed 5 level 78 tiles [(54, 266, 204), (53, 220, 380)] objs [('gidbinn_altar', 192, 202), ('wp', 259, 414)]
+  from 5:54@266,204 gidbinn_altar=74 wp=471 tile53=466
+  from 5:53@220,380 gidbinn_altar=400 wp=68 tile54=466
+  from 2:237@259,414 gidbinn_altar=405 tile54=471 tile53=68
+seed 5 level 85 tiles [(52, 134, 61)] objs [('chest407_eye', 106, 132)]
+  from 5:52@134,61 chest407_eye=77
+seed 5 level 88 tiles [(55, 183, 11), (56, 31, 189)] objs []
+  from 5:55@183,11 tile56=248
+  from 5:56@31,189 tile55=248
+seed 5 level 89 tiles [(55, 23, 11), (56, 186, 119)] objs []
+  from 5:55@23,11 tile56=239
+  from 5:56@186,119 tile55=239
+seed 5 level 91 tiles [(55, 28, 166)] objs [('chest406_brain', 14, 14)]
+  from 5:55@28,166 chest406_brain=627
+seed 5 level 92 tiles [(58, 81, 81), (59, 351, 81), (58, 81, 351), (59, 351, 321), (60, 95, 390)] objs [('sewer_lever', 88, 390), ('sewer_stairs', 95, 390)]
+  from 5:58@81,81 sewer_lever=385 sewer_stairs=385 tile59=270 tile58=270 tile59=330 tile60=385
+  from 5:59@351,81 sewer_lever=471 sewer_stairs=471 tile58=270 tile58=412 tile59=260 tile60=471
+  from 5:58@81,351 sewer_lever=156 sewer_stairs=156 tile58=270 tile59=412 tile59=275 tile60=156
+  from 5:59@351,321 sewer_lever=294 sewer_stairs=294 tile58=330 tile59=260 tile58=275 tile60=294
+  from 5:60@95,390 sewer_lever=7 sewer_stairs=0 tile58=385 tile59=471 tile58=156 tile59=294
+seed 5 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 5 level 94 tiles [(63, 57, 1)] objs [('lamtome', 56, 70)]
+  from 5:63@57,1 lamtome=69
+seed 6 level 76 tiles [(51, 235, 231), (51, 270, 406)] objs [('wp', 229, 204)]
+  from 5:51@235,231 wp=33 tile51=457
+  from 5:51@270,406 wp=448 tile51=457
+  from 2:237@229,204 tile51=33 tile51=448
+seed 6 level 78 tiles [(53, 60, 380), (54, 56, 729)] objs [('wp', 99, 414), ('gidbinn_altar', 102, 687)]
+  from 5:53@60,380 wp=68 gidbinn_altar=560 tile54=606
+  from 5:54@56,729 wp=538 gidbinn_altar=60 tile53=606
+  from 2:237@99,414 gidbinn_altar=492 tile53=68 tile54=538
+seed 6 level 85 tiles [(52, 99, 46)] objs [('chest407_eye', 106, 132)]
+  from 5:52@99,46 chest407_eye=110
+seed 6 level 88 tiles [(55, 33, 11), (56, 186, 119)] objs []
+  from 5:55@33,11 tile56=275
+  from 5:56@186,119 tile55=275
+seed 6 level 89 tiles [(56, 21, 89), (55, 93, 181)] objs []
+  from 5:56@21,89 tile55=142
+  from 5:55@93,181 tile56=142
+seed 6 level 91 tiles [(55, 18, 6)] objs [('chest406_brain', 184, 179)]
+  from 5:55@18,6 chest406_brain=258
+seed 6 level 92 tiles [(58, 81, 21), (59, 351, 21), (58, 81, 291), (59, 351, 261), (60, 270, 450)] objs [('sewer_lever', 270, 458), ('sewer_stairs', 270, 450)]
+  from 5:58@81,21 sewer_lever=486 sewer_stairs=486 tile59=270 tile58=286 tile59=389 tile60=486
+  from 5:59@351,21 sewer_lever=462 sewer_stairs=462 tile58=270 tile58=407 tile59=247 tile60=462
+  from 5:58@81,291 sewer_lever=301 sewer_stairs=301 tile58=286 tile59=407 tile59=276 tile60=301
+  from 5:59@351,261 sewer_lever=220 sewer_stairs=220 tile58=389 tile59=247 tile58=276 tile60=220
+  from 5:60@270,450 sewer_lever=8 sewer_stairs=0 tile58=486 tile59=462 tile58=301 tile59=220
+seed 6 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 6 level 94 tiles [(63, 22, 11)] objs [('lamtome', 86, 105)]
+  from 5:63@22,11 lamtome=111
+seed 7 level 76 tiles [(51, 55, 191), (51, 235, 711)] objs [('wp', 229, 684)]
+  from 5:51@55,191 wp=608 tile51=617
+  from 5:51@235,711 wp=33 tile51=617
+  from 2:237@229,684 tile51=608 tile51=33
+seed 7 level 78 tiles [(54, 186, 524), (53, 220, 700)] objs [('gidbinn_altar', 267, 572), ('wp', 259, 734)]
+  from 5:54@186,524 gidbinn_altar=116 wp=708 tile53=703
+  from 5:53@220,700 gidbinn_altar=605 wp=68 tile54=703
+  from 2:237@259,734 gidbinn_altar=610 tile54=708 tile53=68
+seed 7 level 85 tiles [(52, 134, 61)] objs [('chest407_eye', 106, 132)]
+  from 5:52@134,61 chest407_eye=77
+seed 7 level 88 tiles [(56, 21, 99), (55, 93, 181)] objs []
+  from 5:56@21,99 tile55=142
+  from 5:55@93,181 tile56=142
+seed 7 level 89 tiles [(55, 173, 11), (56, 21, 189)] objs []
+  from 5:55@173,11 tile56=266
+  from 5:56@21,189 tile55=266
+seed 7 level 91 tiles [(55, 28, 166)] objs [('chest406_brain', 14, 14)]
+  from 5:55@28,166 chest406_brain=627
+seed 7 level 92 tiles [(58, 81, 21), (59, 351, 21), (58, 81, 291), (59, 351, 261), (60, 215, 450)] objs [('sewer_lever', 208, 450), ('sewer_stairs', 215, 450)]
+  from 5:58@81,21 sewer_lever=570 sewer_stairs=570 tile59=270 tile58=270 tile59=364 tile60=570
+  from 5:59@351,21 sewer_lever=541 sewer_stairs=541 tile58=270 tile58=393 tile59=254 tile60=541
+  from 5:58@81,291 sewer_lever=396 sewer_stairs=396 tile58=270 tile59=393 tile59=292 tile60=396
+  from 5:59@351,261 sewer_lever=291 sewer_stairs=291 tile58=364 tile59=254 tile58=292 tile60=291
+  from 5:60@215,450 sewer_lever=7 sewer_stairs=0 tile58=570 tile59=541 tile58=396 tile59=291
+seed 7 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 7 level 94 tiles [(63, 57, 1)] objs [('lamtome', 56, 70)]
+  from 5:63@57,1 lamtome=69
+seed 8 level 76 tiles [(51, 235, 371), (51, 80, 731)] objs [('wp', 259, 404)]
+  from 5:51@235,371 wp=33 tile51=437
+  from 5:51@80,731 wp=404 tile51=437
+  from 2:237@259,404 tile51=33 tile51=404
+seed 8 level 78 tiles [(53, 220, 220), (54, 266, 524)] objs [('wp', 259, 254), ('gidbinn_altar', 192, 522)]
+  from 5:53@220,220 wp=68 gidbinn_altar=554 tile54=620
+  from 5:54@266,524 wp=625 gidbinn_altar=74 tile53=620
+  from 2:237@259,254 gidbinn_altar=559 tile53=68 tile54=625
+seed 8 level 85 tiles [(52, 99, 46)] objs [('chest407_eye', 106, 132)]
+  from 5:52@99,46 chest407_eye=110
+seed 8 level 88 tiles [(56, 21, 99), (55, 93, 181)] objs []
+  from 5:56@21,99 tile55=142
+  from 5:55@93,181 tile56=142
+seed 8 level 89 tiles [(55, 173, 11), (56, 21, 189)] objs []
+  from 5:55@173,11 tile56=247
+  from 5:56@21,189 tile55=247
+seed 8 level 91 tiles [(55, 168, 156)] objs [('chest406_brain', 14, 179)]
+  from 5:55@168,156 chest406_brain=333
+seed 8 level 92 tiles [(58, 141, 21), (59, 411, 21), (60, 35, 210), (58, 141, 291), (59, 411, 261)] objs [('sewer_lever', 28, 210), ('sewer_stairs', 35, 210)]
+  from 5:58@141,21 sewer_lever=258 sewer_stairs=258 tile59=270 tile60=258 tile58=270 tile59=419
+  from 5:59@411,21 sewer_lever=446 sewer_stairs=446 tile58=270 tile60=446 tile58=421 tile59=256
+  from 5:60@35,210 sewer_lever=7 sewer_stairs=0 tile58=258 tile59=446 tile58=157 tile59=409
+  from 5:58@141,291 sewer_lever=157 sewer_stairs=157 tile58=270 tile59=421 tile60=157 tile59=279
+  from 5:59@411,261 sewer_lever=409 sewer_stairs=409 tile58=419 tile59=256 tile60=409 tile58=279
+seed 8 level 93 tiles [(58, 6, 56)] objs [('chest405_heart', 42, 12)]
+  from 5:58@6,56 chest405_heart=53
+seed 8 level 94 tiles [(63, 22, 11)] objs [('lamtome', 86, 105)]
+  from 5:63@22,11 lamtome=111

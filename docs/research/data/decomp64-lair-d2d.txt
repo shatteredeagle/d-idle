@@ -1,0 +1,12 @@
+diff 0 mods [] level=22 hp=3995 def=112 phys=0 magic=0 fire=20 ltng=20 cold=50 pois=20 tohit=444 mindmg=19 maxdmg=25 exp=6007 boss=0
+swing 0 A1 tohit=444 min=19 max=25
+swing 0 A2 tohit=556 min=19 max=22 el: [type 8 pct 100 min 0 max 0 dur 15 mode A2] [type -1 pct 0 min 0 max 0 dur 0 mode ] [type -1 pct 0 min 0 max 0 dur 0 mode ]
+swing 0 S1 tohit=442 min=0 max=0
+diff 1 mods [] level=55 hp=55799 def=907 phys=0 magic=0 fire=50 ltng=50 cold=75 pois=50 tohit=1188 mindmg=63 maxdmg=85 exp=147990 boss=0
+swing 1 A1 tohit=1188 min=63 max=85
+swing 1 A2 tohit=1620 min=51 max=74 el: [type 8 pct 100 min 0 max 0 dur 20 mode A2] [type -1 pct 0 min 0 max 0 dur 0 mode ] [type -1 pct 0 min 0 max 0 dur 0 mode ]
+swing 1 S1 tohit=1458 min=18 max=22
+diff 2 mods [] level=88 hp=84524 def=2044 phys=50 magic=33 fire=75 ltng=75 cold=95 pois=75 tohit=3874 mindmg=140 maxdmg=190 exp=914751 boss=0
+swing 2 A1 tohit=3874 min=140 max=190
+swing 2 A2 tohit=5283 min=115 max=165 el: [type 8 pct 100 min 0 max 0 dur 30 mode A2] [type -1 pct 0 min 0 max 0 dur 0 mode ] [type -1 pct 0 min 0 max 0 dur 0 mode ]
+swing 2 S1 tohit=4754 min=40 max=50

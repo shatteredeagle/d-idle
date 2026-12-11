@@ -116,7 +116,7 @@ var Act2 = []Handler{
 			{Kind: KGoArea, Area: AreaSewers3, Note: "Sewers 2 waypoint is only active after walking Sewers 1 -> 2 once; nav falls back to stairs"},
 			{Kind: KKill, Target: "Radament", Area: AreaSewers3, Tag: "V class 229, super unique 10"},
 			{Kind: KPickup, Item: ItemBookOfSkill, Tag: "V code"},
-			{Kind: KUseItem, Item: ItemBookOfSkill, Note: "right-click: +1 skill point (stat 5). The book picks a skill, the leveler spends the point"},
+			{Kind: KUseItem, Item: ItemBookOfSkill, Note: "right-click: +1 skill point (stat 5). The book itself picks no skill (clears word-9 bit 5, V decomp63 B2); the leveler spends the point"},
 			{Kind: KOpenChest, Obj: ObjScrollChest, Area: AreaSewers3, Tag: "S", Note: "the Horadric Scroll chest next to the boss"},
 			{Kind: KPickup, Item: ItemHoradricScroll, Tag: "V code"},
 			{Kind: KToTown},

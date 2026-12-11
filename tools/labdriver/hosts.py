@@ -13,9 +13,10 @@ import subprocess
 from core import Host, parse_progress, parse_rc
 
 
-def sh(cmd, timeout=60):
+def sh(cmd, timeout=60, cwd=None, env=None):
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL, cwd=cwd,
+                           env={**os.environ, **env} if env else None)
         return p.returncode, p.stdout
     except (OSError, subprocess.TimeoutExpired) as e:
         return 255, str(e)
@@ -32,11 +33,23 @@ def _hash_from_log(text):
     return h
 
 
+def _env(cfg):
+    return {k: os.path.expanduser(v) for k, v in cfg.get("env", {}).items()} or None
+
+
+def _runner(cfg, run):
+    """The injectable command runner, bound to the config's `cwd` (the worktree the old drivers cd'd into) and `env` (LABMAC_STATE, D2D_AGENT)."""
+    if run is not None:
+        return run
+    cwd, env = os.path.expanduser(cfg["cwd"]) if cfg.get("cwd") else None, _env(cfg)
+    return lambda cmd, timeout=60: sh(cmd, timeout, cwd, env)
+
+
 class WorkerHost(Host):
     name = "worker"
 
-    def __init__(self, cfg, run=sh):
-        self.cfg, self.run = cfg, run
+    def __init__(self, cfg, run=None):
+        self.cfg, self.run = cfg, _runner(cfg, run)
         self.dir = os.path.expanduser(cfg.get("worker_runs_dir", "~/d2d-lab/labdriver/runs"))
         self.procs = {}
 
@@ -57,7 +70,8 @@ class WorkerHost(Host):
         cmd = [self.cfg.get("agentrun", "tools/agentrun.sh"), self.cfg.get("agent", "labdriver"), "--ttl", str(cap_s + 6 * 3600), "--"]
         cmd += [a.format(row=row.row, cls=row.cls, seed=row.seed, dir=w) for a in shlex.split(self.cfg["worker_run_cmd"])]
         p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=open(os.path.join(w, "run.log"), "ab"), stderr=subprocess.STDOUT,
-                                              start_new_session=True)
+                             start_new_session=True, cwd=os.path.expanduser(self.cfg["cwd"]) if self.cfg.get("cwd") else None,
+                             env={**os.environ, **(_env(self.cfg) or {})})
         self.procs[p.pid] = p
         return f"{handle}:{p.pid}"
 
@@ -110,8 +124,8 @@ class M4Host(Host):
     name = "m4"
     trust_alive = False   # the 12-08 bug: `labrun jobs | grep running` flaked and a live job was treated as finished
 
-    def __init__(self, cfg, run=sh):
-        self.cfg, self.run = cfg, run
+    def __init__(self, cfg, run=None):
+        self.cfg, self.run = cfg, _runner(cfg, run)
         self.ssh = cfg.get("m4_ssh") or os.environ.get("MACLAB_M4_SSH", "")
         self.labmac = cfg.get("labmac", "tools/labmac.sh")
 
@@ -123,6 +137,8 @@ class M4Host(Host):
         return 1 if rc == 0 else 0
 
     def start(self, row, cap_s):
+        if self.cfg.get("m4_pre"):   # wave13c / phase2b ran tools/mirrorfacts.sh before every M4 start
+            self.run(shlex.split(self.cfg["m4_pre"]), 300)
         rc, out = self.run([self.labmac, "run", "--host", "m4", "--ttl", str(cap_s), "run", "-id", row.row, "-class", row.cls,
                             "-seed", str(row.seed), "-parallel", "1"], 600)
         m = re.search(r"^(20\d{6}-[0-9a-f-]+)", out, re.M)

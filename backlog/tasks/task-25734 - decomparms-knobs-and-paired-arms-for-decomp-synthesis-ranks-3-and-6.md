@@ -1,10 +1,11 @@
 ---
 id: TASK-25734
 title: 'decomparms: knobs and paired arms for decomp synthesis ranks 3 and 6'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T15:59:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - bot
   - feature
@@ -17,6 +18,7 @@ branch: agent/decomparms
 lane: next
 ship: dark
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "internal/combat/affix.go"
   - "internal/combat/danger.go"

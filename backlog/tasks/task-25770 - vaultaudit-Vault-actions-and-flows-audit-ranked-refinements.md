@@ -1,10 +1,11 @@
 ---
 id: TASK-25770
 title: 'vaultaudit: Vault actions and flows audit, ranked refinements'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T23:53:00Z'
+updated_date: '2026-12-10T13:38:00Z'
 labels:
   - watch
   - research
@@ -16,6 +17,7 @@ card: "vaultaudit"
 branch: agent/vaultaudit
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/research/vault-actions-audit-2026-12-09.md"
 exclusive: []

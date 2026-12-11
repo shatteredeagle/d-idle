@@ -1,10 +1,13 @@
 ---
 id: TASK-25719
-title: 'decomp47: monster missile flight (L6) and hit recovery (L10), game.exe vs d2d vs bot'
-status: Proposed
+title: >-
+  decomp47: monster missile flight (L6) and hit recovery (L10), game.exe vs d2d
+  vs bot
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T05:05:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - d2d
   - research
@@ -17,6 +20,7 @@ card: "decomp47"
 branch: agent/decomp47
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "docs/research/decomp47-missile-flight-hitrecovery-trace.md"
   - "tools/emu/d47_life.py"

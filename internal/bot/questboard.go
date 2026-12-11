@@ -890,8 +890,10 @@ func (r *Runner) boardResumeTick(snap *d2.Snapshot) {
 // what it started. It runs from the campaign tick and from the level goals' start gate (boardPreemptsWhy), so a hero that only
 // levels (reach:N) still starts the act boss quest once the act gate holds (andyfix: AutoTick had one caller, the campaign
 // tick, and a Paladin at clvl 20 with the gate met never started Andariel).
-func (r *Runner) boardAutoTick(rt *boardRT, snap *d2.Snapshot) {
-	if act, err := rt.exec.AutoTick(r.autoInput(snap)); err != nil {
+func (r *Runner) boardAutoTick(rt *boardRT, snap *d2.Snapshot, c control) {
+	in := r.autoInput(snap)
+	in.Farming = in.Farming || c.spec.kind == goals.Runs // a boss farm goal never takes the act hop
+	if act, err := rt.exec.AutoTick(in); err != nil {
 		r.boardNote("auto", "quest board: auto-start: "+err.Error())
 	} else if act.Kind == questboard.AutoStarted {
 		r.boardNote("auto start "+act.Quest+"/"+act.Chunk, fmt.Sprintf("quest board: %s/%s started by itself", act.Quest, act.Chunk))
@@ -912,7 +914,7 @@ func (r *Runner) boardStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 	if r.boardServeHandIn(ctx, snap, c) || r.boardServeJob(ctx, snap, c) {
 		return true
 	}
-	r.boardAutoTick(rt, snap)
+	r.boardAutoTick(rt, snap, c)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {
@@ -1426,7 +1428,7 @@ func (r *Runner) boardPreemptsWhy(snap *d2.Snapshot, c control) (bool, string) {
 	rt.mu.Lock()
 	rt.holdFight = false
 	rt.mu.Unlock()
-	r.boardAutoTick(rt, snap)
+	r.boardAutoTick(rt, snap, c)
 	d, err := rt.exec.Next()
 	r.syncTry(rt)
 	if err != nil {

@@ -39,14 +39,15 @@ func newAutomationGate(o options, stateDir string) (*automation.Gate, error) {
 	return automation.NewGate(cat, led, func() string { return name }, filepath.Join(stateDir, "automation.json"), nil), nil
 }
 
-// automationPost lays the active automations' knobs on every tuning the Tuner builds. A knob the config file names wins, per key.
-func automationPost(g *automation.Gate, cfg bot.Config) func(*env.Tuning) {
+// automationPost lays the active automations' knobs on every tuning the Tuner builds. A knob the config file names wins,
+// and so does a knob the player set on the dashboard (playerSet): an automation fills only what nobody chose.
+func automationPost(g *automation.Gate, cfg bot.Config) bot.AutoPost {
 	if g == nil {
 		return nil
 	}
-	return func(t *env.Tuning) {
+	return func(t *env.Tuning, playerSet func(string) bool) {
 		for k, v := range g.Knobs() {
-			if _, set := cfg.Tuning[k]; set {
+			if _, set := cfg.Tuning[k]; set || playerSet(k) {
 				continue
 			}
 			_ = bot.ApplyOverrides(t, map[string]float64{k: v})
