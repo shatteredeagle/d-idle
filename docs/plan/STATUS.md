@@ -387,6 +387,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- da868e41c 12-11 07:13 `Merge agent/lp4fix2: lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts)` (lp4fix2)
 - dcf57d285 12-11 05:27 `Merge agent/g1val: g1val: Group 1 main validation record` (g1val)
 - 45b022520 12-11 04:42 `Merge agent/w-apiadd: Merge branch 'main' into apiadd` (w-apiadd)
 - 6b7f0b580 12-11 04:40 `Merge branch 'main' into apiadd` (-)
@@ -396,5 +397,4 @@
 - bd70a0f85 12-11 04:22 `Merge branch 'main' into w-lastchar` (-)
 - c896edcff 12-11 04:22 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
 - 605fb5e32 12-11 04:19 `Merge branch 'main' into handoff2` (-)
-- 9cf7f5f16 12-11 04:19 `Merge origin/main` (-)
 <!-- statusgen:end -->
