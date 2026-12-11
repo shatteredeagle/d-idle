@@ -502,6 +502,7 @@ docs/process/paladin-recert-plan-2026-12-11.md  credit-runner  ready018b
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/progression-levers-2026-12-11.md  credit-runner  levers
 docs/process/proving-ground.md  credit-runner  saveedit
+docs/process/quiet-worker-gaming-mode.md  credit-runner  quietpub
 docs/process/quiet-worker-options-2026-12-11.md  credit-runner  quietworker
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
@@ -1171,6 +1172,8 @@ tools/emu/pn5_*  credit-runner  prnext5
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
+tools/gaming-mode  credit-runner  quietpub
+tools/gaming-mode_test.sh  credit-runner  quietpub
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/lib/portable.sh  credit-runner  portable
@@ -1216,7 +1219,9 @@ tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
 tools/night-precheck.sh  credit-runner  precheck
+tools/night-precheck.sh  credit-runner  quietpub
 tools/night-precheck_test.sh  credit-runner  precheck
+tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
