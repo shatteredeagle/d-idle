@@ -432,6 +432,7 @@ docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
+docs/probes/road-guard-catacombs-2026-12-11.md  credit-runner  roadguard
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
 docs/probes/shrinewell-2026-12.md  credit-runner  shrinewell
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
@@ -477,6 +478,7 @@ docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
+docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
@@ -497,6 +499,7 @@ docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/stack-0.1.9-conflict-map-2026-12-11.md  credit-runner  stack19map
 docs/process/stack-0.1.9-conflict-map-2026-12-11b.md  credit-runner  stack19map2
+docs/process/timing-audit-2026-12-11.md  credit-runner  timingaudit
 docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
 docs/process/update-drill-neo.md  credit-runner  drillfix
 docs/process/update-drill-neo.md  live-agent  g5tool
@@ -820,6 +823,7 @@ internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
 internal/bot/task.go  live-agent  w-brcount
+internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/yield.go  live-agent  engagefix

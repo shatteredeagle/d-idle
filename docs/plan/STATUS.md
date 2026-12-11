@@ -380,6 +380,10 @@
 | morningafter | proposed | - | `docs/process/morning-after-2026-12-12.md` | - |
 | mercalive | proposed | - | `docs/probes/merc-alive-wiring-2026-12-11.md` | - |
 | xpreconcile | proposed | - | `docs/sme/xp-reconcile-2026-12-11.md` | - |
+| campaignflake | in-progress | - | `internal/bot/task_test.go` | - |
+| roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
+| timingaudit | proposed | - | `docs/process/timing-audit-2026-12-11.md` | - |
+| 65900 | proposed | - | `docs/process/g1-evidence-options-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -444,14 +448,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 62b501d8a 12-11 14:09 `Merge agent/mercalive: Merge branch 'main' into mercalive` (mercalive)
-- 785e25c60 12-11 14:07 `Merge branch 'main' into mercalive` (-)
-- 53855884a 12-11 14:05 `Merge agent/morningafter: Merge branch 'main' into morningafter` (morningafter)
-- e724bcbf9 12-11 14:04 `Merge branch 'main' into morningafter` (-)
-- b0e7716ad 12-11 14:01 `Merge agent/xpreconcile: docs-only: XP/h reconcile, Tamoe/Pit 2 band verdict` (xpreconcile)
-- 25f3885d6 12-11 14:01 `Merge agent/oraclenight2: docs: oracle rerun plan open-PR limit and imbue claim wording` (oraclenight2)
-- 53aa8eb2d 12-11 14:00 `Merge branch 'main' into xpreconcile` (-)
-- fba7bce4c 12-11 14:00 `Merge branch 'main' into 65200` (-)
-- ea719db6e 12-11 13:51 `Merge agent/pitdata: Merge branch 'main' into pitdata` (pitdata)
-- f4ff566ae 12-11 13:51 `Merge agent/gatesdesign: gatesdesign: farm gates extension design note (docs only)` (gatesdesign)
+- 4f64cadae 12-11 14:30 `Merge agent/g1options: Merge branch 'main' into g1options` (g1options)
+- 44dc66603 12-11 14:30 `Merge agent/timingaudit: Merge branch 'main' into timingaudit` (timingaudit)
+- dabd727af 12-11 14:30 `Merge agent/roadguard: roadguard: road guard vs Catacombs analysis (docs only)` (roadguard)
+- fb72a0dc3 12-11 14:29 `Merge agent/gatesdesign2: 66000 docs: correct merc wiring facts in farm gates design note` (gatesdesign2)
+- 6d961136d 12-11 14:25 `Merge branch 'main' into g1options` (-)
+- 74774b95c 12-11 14:25 `Merge branch 'main' into timingaudit` (-)
+- ae4e07ca3 12-11 14:25 `Merge branch 'main' into roadguard` (-)
+- ac0498cc7 12-11 14:25 `Merge branch 'main' into gatesdesign2` (-)
+- 7b3d2ce72 12-11 14:14 `Merge agent/campaignflake: Merge branch 'main' into campaignflake` (campaignflake)
+- 9853ee800 12-11 14:12 `Merge branch 'main' into campaignflake` (-)
 <!-- statusgen:end -->
