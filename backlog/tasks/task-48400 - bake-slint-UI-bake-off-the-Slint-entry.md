@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 evidence: "scratch Rust crate outside the repo (Slint 1.19.1, software renderer, headless PNG at 1280x800); the three views rendered twice each with equal sha256; the same crate built and rendered on the lab Mac; the winit window build started on a private Xvfb display; sources copied under docs/research/data/bake-slint/src; no repo code changed"
-result: "PENDING"
+result: "Slint entry of the UI bake-off: Live, Vault (2000-item virtualised grid, real hover tooltip) and Quest board drawn in a dark gothic design of its own (Cinzel, Fira Sans, baked tabular figures, 33 vector icons) in about 14 agent-minutes, 1208 lines of .slint plus 383 of Rust; headless software-renderer PNGs deterministic; Linux and the lab Mac byte-identical for Live and Quest board, Vault differs in 20 icon-edge pixels by 1 level; the real software-rendered window on Xvfb matches the headless PNG exactly; grid first frame 11 to 17 ms, binary 15 MB (26 MB with window). Verified by scratch runs on Linux and the lab Mac; Windows and screen readers not verified."
 ---
 
 ## Description
@@ -35,8 +35,8 @@ The owner wants a natively drawn app window and compares Flutter, Slint and Gio 
 ## Acceptance Criteria
 
 <!-- AC:BEGIN -->
-- [ ] #1 Three 1280x800 PNGs (Live, Vault with a real hover tooltip, Quest board) under docs/research/data/bake-slint/, each under 250 KB
-- [ ] #2 Determinism: each view rendered twice with equal sha256; Linux against the lab Mac compared and reported
-- [ ] #3 Measurements recorded: agent time, lines and files, grid render time, binary size, cold start, preview, hard parts, free parts, accessibility, Go core client sketch, licence, agent-friendliness
-- [ ] #4 Small source copy and bundled font licences in the repo; leakcheck and preflight clean
+- [x] #1 Three 1280x800 PNGs (Live, Vault with a real hover tooltip, Quest board) under docs/research/data/bake-slint/, each under 250 KB
+- [x] #2 Determinism: each view rendered twice with equal sha256; Linux against the lab Mac compared and reported
+- [x] #3 Measurements recorded: agent time, lines and files, grid render time, binary size, cold start, preview, hard parts, free parts, accessibility, Go core client sketch, licence, agent-friendliness
+- [x] #4 Small source copy and bundled font licences in the repo; leakcheck and preflight clean
 <!-- AC:END -->
