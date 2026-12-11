@@ -360,14 +360,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0bb3d761e 12-11 00:40 `Merge agent/w-act3chain: Merge origin/main` (w-act3chain)
+- 8f159338d 12-11 00:35 `Merge origin/main` (-)
 - 1b612fcbd 12-11 00:30 `Merge agent/prnext2: Merge branch 'main' into prnext2` (prnext2)
 - 7fe6c5f05 12-11 00:29 `Merge agent/flashy: flashy: Flutter flashy slice spike (docs + experiments)` (flashy)
 - 309754b7f 12-11 00:27 `Merge branch 'main' into prnext2` (-)
 - 837485a94 12-11 00:27 `Merge branch 'main' into flashy` (-)
+- a2973a927 12-11 00:24 `Merge branch 'main' into act3chain` (-)
 - d38a2db45 12-11 00:20 `Merge agent/raylibmac: raylibmac: Raylib Mac window spike (docs + experiments)` (raylibmac)
 - 392abf923 12-11 00:18 `Merge branch 'main' into raylibmac` (-)
 - 27dc483fe 12-11 00:17 `Merge agent/idlemode: Merge branch 'main' into idlemode` (idlemode)
-- 69d4cc092 12-11 00:15 `Merge branch 'main' into idlemode` (-)
-- a1161848d 12-11 00:14 `Merge agent/apigaps: docs only: Flutter client API gaps` (apigaps)
-- fed91f136 12-11 00:10 `Merge branch 'main' into apigaps` (-)
 <!-- statusgen:end -->
