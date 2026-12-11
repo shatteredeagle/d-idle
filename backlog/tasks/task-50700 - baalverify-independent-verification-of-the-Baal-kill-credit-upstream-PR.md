@@ -20,7 +20,7 @@ owns:
   - "docs/probes/baal-credit-pr-verification-2026-12-10.md"
 exclusive: []
 contracts: []
-result: "TODO"
+result: "PASS WITH CHANGES: oracle re-run 264 cases 0 mismatches (identical to committed), d2d before 6 FAIL / after 12 ok (V run, fresh builds); fix H1 party-stub wording, H2 town level 1 vs 109, H3 autoparty impact; rebase on fresh upstream. Verified live: no."
 ---
 
 ## Description
@@ -31,6 +31,6 @@ Why: the proof standard needs an independent adversarial check before the Baal k
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Oracle and d2d test re-run independently (before and after the fork commit)
-- [ ] #2 Verdict doc docs/probes/baal-credit-pr-verification-2026-12-10.md with ranked findings
+- [x] #1 Oracle and d2d test re-run independently (before and after the fork commit)
+- [x] #2 Verdict doc docs/probes/baal-credit-pr-verification-2026-12-10.md with ranked findings
 <!-- AC:END -->
