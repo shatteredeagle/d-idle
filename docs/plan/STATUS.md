@@ -320,6 +320,7 @@
 | councilverify2 | in-progress | - | `docs/probes/council-rounds-reverification-2026-12-11.md`<br>`docs/probes/data/councilverify2/` | - |
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
+| h6stall | proposed | - | `docs/probes/standin-soaks-h6-stall-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -389,6 +390,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 63edcb006 12-11 08:42 `Merge agent/h6stall: h6stall: stand-in soaks h6 stall addendum (docs only)` (h6stall)
 - 1c74513f6 12-11 07:46 `Merge agent/councilverify2: docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only)` (councilverify2)
 - f89b02a8b 12-11 07:44 `Merge branch 'main' into councilverify2` (-)
 - 1429af878 12-11 07:16 `Merge agent/h6diag: docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G)` (h6diag)
@@ -398,5 +400,4 @@
 - 45b022520 12-11 04:42 `Merge agent/w-apiadd: Merge branch 'main' into apiadd` (w-apiadd)
 - 6b7f0b580 12-11 04:40 `Merge branch 'main' into apiadd` (-)
 - c48a918bb 12-11 04:31 `Merge agent/councilfix: Merge branch 'main' into councilfix` (councilfix)
-- 713267543 12-11 04:29 `Merge branch 'main' into councilfix` (-)
 <!-- statusgen:end -->
