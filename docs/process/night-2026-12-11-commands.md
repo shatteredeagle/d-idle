@@ -55,6 +55,10 @@ Stale folders from earlier nights (`run-E`, `andyrecert/sum/level.*`) are no lon
 
 Each slot is `nice 19` and killed at the window end by `andyrecert.sh`. The ttl is computed from the clock (a fixed 31000 s armed at 23:30 would end at 08:06 and cut a seed). A 4th slot only if load1 stays under 24 after an hour, and not after 00:20.
 
+## Tapper arms (ANDY_TAPSKIP)
+
+The stand-in tapper of the Andariel rows (harness, `cmd/d2scenario/tap.go`; the shipped bot is unchanged) gives up the optional quests Malus and Countess after 2 parks, which costs the hero an estimated 15 to 40 percent XP (docs/probes/tapskip-xp-sign-2026-12-11.md). `ANDY_TAPSKIP` picks the arm per run: unset = default (skip after 2), `0` = never skip optional quests (the arm before w-tapskip), `N` = skip after N parks; an invalid value stops the run (exit 2). It is exported as `D2SCEN_TAPSKIP`, logged once in the taps log and written as a `tapskip` line in each row's RUN.txt. Slots can be split, e.g. seeds 6110 and 6111 on the default arm and 6112 with `ANDY_TAPSKIP=0 tools/provingground/andyrecert.sh run ROW CLASS 6112` (or a second `drain` with the variable set). Label caveat: docs/process/run-labels.md derives the label from the runner judgment, writes after the start, seed registration, tree cleanliness and commit on main; harness config such as the tapper arm is not an input, so the label is unchanged (S: no line says so explicitly; flagged for the coordinator). Report the arm next to every row, since it changes the hero's XP.
+
 ## 23:55 Mac soak (one run)
 
 On the Mac through its labrun host (name in `MAC_LABRUN_HOST`, not in the repo): start the 8 h bundle soak with `tools/macsoak.sh` at 00:00 (U: exact bundle and run name belong to the macdeploy owner). Note its out folder and export it for the morning: `export MAC_LABRUN_HOST=<mac> MAC_SOAK_OUT=<path to its out folder>`. Check its h1 sample at about 01:10.

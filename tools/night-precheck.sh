@@ -13,7 +13,7 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/.." && pwd)
 : "${PC_ROAMLOOP:=4173c0238}" "${PC_SOAKFREEZE:=244196ce3}" "${PC_TIMERS:=d2-nightly-race.timer d2-pg-nightly.timer}"
 : "${PC_DATE:=pt_date}" "${PC_AGENTS:=$repo/tools/agentreap.sh --list}" "${PC_HOST:=${D2_LABRUN_HOST:-}}" "${PC_MIN_FREE_GB:=20}" "${PC_TMP:=/tmp}"
 : "${PC_CACHE:=$HOME/.cache/tick}" "${PC_SOAK_DIR:=$HOME/.cache/linuxsoak5}" "${PC_ANDY_BASE:=$HOME/.cache/andyrecert}" "${PC_TMP_MAX:=80}"
-: "${PC_OWNER_RE:=steamapps|Pixels|Wow|PathOfExile|Diablo}" "${PC_PLAY_RE:=^d2play}" "${PC_AGENT_IGNORE:=mergeq}"
+: "${PC_GAMING_FLAG:=${D2_GAMING_FLAG:-${XDG_RUNTIME_DIR:-$HOME/.cache}/d2-gaming-mode}}" "${PC_OWNER_RE:=steamapps|Pixels|Wow|PathOfExile|Diablo}" "${PC_PLAY_RE:=^d2play}" "${PC_AGENT_IGNORE:=mergeq}"
 for _e in "$repo/local.env" "$PC_REPO/local.env"; do [ -n "$PC_HOST" ] || { [ -f "$_e" ] && PC_HOST=$(sed -n "s/^D2_LABRUN_HOST=//p" "$_e" | head -1); }; done
 [ -n "$PC_HOST" ] || { echo "night-precheck: set D2_LABRUN_HOST (the labrun name of the worker host) or PC_HOST" >&2; exit 2; }
 quiet=0 json=0
@@ -59,6 +59,9 @@ for t in $PC_TIMERS; do
 	s=$(systemctl --user is-active "$t" 2>&1 | head -1)
 	[ "$s" != active ] && row GO "timer $t stopped" "is-active: ${s:-none}" || row NO-GO "timer $t stopped" "is-active: active (systemctl --user stop $t)"
 done
+
+# 3b gaming mode (tools/gaming-mode) quiets the housekeeping timers; at night they should run again
+[ -e "$PC_GAMING_FLAG" ] && row WARN "gaming mode off" "flag $PC_GAMING_FLAG exists: tools/gaming-mode off (housekeeping timers are quiet; the nightly runs are not affected)" || row GO "gaming mode off" "no flag $PC_GAMING_FLAG"
 
 # 4 worker host state
 up=$(remote uptime); l1=$(printf '%s' "$up" | sed -n 's/.*load averages*: *\([0-9.]*\)[, ].*/\1/p' | head -1)

@@ -11,6 +11,8 @@
 #                                       A row whose virtual clock is frozen for ANDY_STALL_MIN (10) minutes is stopped by
 #                                       stallwatch.sh: RUN.txt gets `STALLED: ...` and `INVALID-STALLED`, run_one returns 75
 #                                       (not a try, not a pass; seed stays spent, morning.sh prints it).
+# ANDY_TAPSKIP=N (unset = default: the harness tapper gives up optional quests after 2 parks; 0 = never) is exported as
+#      D2SCEN_TAPSKIP and recorded as a `tapskip` line in RUN.txt, so the evidence shows the arm.
 # Class filter: ANDY_CLASS=paladin (or sorceress) queues and drains one class only; unset keeps both, Sorceress first.
 # Paladin start-by: ANDY_NEED_PAL minutes left needed (default ANDY_HERO_PAL_MIN + 10, ANDY_HERO_PAL_MIN default 86 = the old 96);
 #      set ANDY_HERO_PAL_MIN to the measured wall minutes of one finished hero. A slot that cannot start any row prints REFUSED and why.
@@ -63,10 +65,13 @@ run_one() {
 	echo "$cls $seed" | unregistered >&2 || return 2
 	case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must be a build of the shipped engine $pin (release/fork-pins.json), got '${PG_D2D_BIN:-}'" >&2; return 2 ;; esac
 	[ -x "$PG_D2D_BIN" ] || { echo "andyrecert: $PG_D2D_BIN is not executable" >&2; return 2; }
+	# ANDY_TAPSKIP (unset = the tapper default, 2 parks) is exported as D2SCEN_TAPSKIP; 0 never skips optional quests
+	case ${ANDY_TAPSKIP:-} in ""|[0-9]|[0-9][0-9]*) ;; *) echo "andyrecert: ANDY_TAPSKIP must be a whole number >= 0, got '$ANDY_TAPSKIP'" >&2; return 2 ;; esac
+	if [ -n "${ANDY_TAPSKIP:-}" ]; then export D2SCEN_TAPSKIP=$ANDY_TAPSKIP; else unset D2SCEN_TAPSKIP; fi
 	W=$out/$row-$seed; mkdir -p "$W/out"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	long_check || return 2
-	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
+	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "tapskip ${ANDY_TAPSKIP:-default(2)}"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
 	lim=; [ -n "${WINDOW_END:-}" ] && lim="pt_timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
 	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1 &
 	rp=$!

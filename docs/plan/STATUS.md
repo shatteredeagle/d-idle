@@ -397,8 +397,13 @@
 | videofpsfix | proposed | - | `internal/watch/videofps_test.go` | - |
 | ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
+| quietpub | proposed | - | `tools/gaming-mode`<br>`tools/gaming-mode_test.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/process/quiet-worker-gaming-mode.md` | - |
 | tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
+| probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |
 | barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
+| tapswitch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`tools/provingground/andyrecert.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
+| dayreport | proposed | - | `docs/process/day-report-2026-12-11.md` | - |
+| videonq | proposed | - | `internal/watch/videofps_test.go` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -463,14 +468,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 396fc7310 12-11 16:32 `Merge agent/potionq: Merge branch 'main' into 62602` (potionq)
-- 501ba21c3 12-11 16:32 `Merge agent/barracksdata: barracksdata: Monastery road monsters Normal (docs-only)` (barracksdata)
-- 1452f0fa3 12-11 16:32 `Merge agent/tapsign: tapsign: tapskip XP sign (docs only)` (tapsign)
-- 50e3d35c6 12-11 16:29 `Merge branch 'main' into 62602` (-)
-- 78e9eab2c 12-11 16:29 `Merge branch 'main' into barracksdata` (-)
-- 65eb3a80d 12-11 16:29 `Merge branch 'main' into tapsign` (-)
-- 95f8572f5 12-11 16:20 `Merge agent/videofpsfix: Merge branch 'main' into videofpsfix` (videofpsfix)
-- 39cbd1e3f 12-11 16:17 `Merge branch 'main' into videofpsfix` (-)
-- 784ed306d 12-11 16:13 `Merge agent/rowmetrics: rowmetrics: per-hero recert row metrics script` (rowmetrics)
-- b3ed772d6 12-11 16:13 `Merge agent/paladintools: Merge branch 'main' into paladintools` (paladintools)
+- 40b1f529d 12-11 16:57 `Merge agent/videonq: Merge branch 'main' into videonq` (videonq)
+- 1d0502f63 12-11 16:55 `Merge branch 'main' into videonq` (-)
+- c8d7589b4 12-11 16:52 `Merge agent/tapswitch: Merge branch 'main' into tapswitch` (tapswitch)
+- de73d6b6b 12-11 16:51 `Merge branch 'main' into tapswitch` (-)
+- 318a2af25 12-11 16:50 `Merge agent/dayreport: Merge branch 'main' into dayreport` (dayreport)
+- 0d5d9dcc6 12-11 16:49 `Merge branch 'main' into dayreport` (-)
+- af6ba0a2f 12-11 16:36 `Merge agent/quiet-pub: quietpub: gaming-mode flag for the non-essential timers` (quiet-pub)
+- 0c38be288 12-11 16:35 `Merge agent/probes: Merge branch 'main' into probes` (probes)
+- 56da7a920 12-11 16:34 `Merge branch 'main' into quiet-pub` (-)
+- 5ba368b32 12-11 16:34 `Merge branch 'main' into probes` (-)
 <!-- statusgen:end -->

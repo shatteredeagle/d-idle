@@ -45,6 +45,8 @@ type tapper struct {
 	board     *questboard.Board  // quest definitions: the kind (story, optional, unlock) says which quests a player may give up
 	dropped   map[string]bool    // "quest/chunk" of an optional quest given up after tapOptionalParks parks: never tapped again
 	t0        time.Time          // wall start, the clock of a run without a readable virtual clock
+	// optionalParks: parks after which an optional quest is given up; 0 never (D2SCEN_TAPSKIP, tapSkipFromEnv).
+	optionalParks int
 }
 
 // tapRetryMax bounds the "Try again" taps of one run: a chunk the hero cannot do stays parked in the end.
@@ -55,6 +57,20 @@ const tapRetryMax = 8
 // (docs/research/earned-hero-broke-2026-12-10.md: 51 and 35 Smith attempts spent 24k gold and the hero never reached
 // Andariel solvent). A required (story) quest keeps the tapRetryMax Stops.
 const tapOptionalParks = 2
+
+// tapSkipFromEnv reads D2SCEN_TAPSKIP: unset or empty keeps tapOptionalParks, 0 never gives up an optional quest (the
+// behaviour before card w-tapskip), N gives up after N parks. Anything else is an error, never a silent default.
+func tapSkipFromEnv() (int, error) {
+	v := strings.TrimSpace(os.Getenv("D2SCEN_TAPSKIP"))
+	if v == "" {
+		return tapOptionalParks, nil
+	}
+	n, err := strconv.Atoi(v)
+	if err != nil || n < 0 {
+		return 0, fmt.Errorf("D2SCEN_TAPSKIP=%q: want a whole number >= 0 (0 = never skip optional quests, unset = %d)", v, tapOptionalParks)
+	}
+	return n, nil
+}
 
 // tapStopHardMax is the overall cap of Stop taps per chunk and run: re-arming never loops past it.
 const tapStopHardMax = 40
@@ -68,7 +84,7 @@ const tapParkSkipS = 600
 
 func newTapper(view, answer, token, quest string, chunks []string, log io.Writer) *tapper {
 	t := &tapper{view: view, answer: answer, token: token, quest: quest, chunks: map[string]bool{}, client: &http.Client{Timeout: 10 * time.Second}, log: log,
-		skipUntil: map[string]float64{}, stops: map[string]int{}, stopBase: map[string]int{}, spentAt: map[string]float64{}, spentLvl: map[string]int{}, t0: time.Now()}
+		skipUntil: map[string]float64{}, stops: map[string]int{}, stopBase: map[string]int{}, spentAt: map[string]float64{}, spentLvl: map[string]int{}, t0: time.Now(), optionalParks: tapOptionalParks}
 	for _, c := range chunks {
 		t.chunks[c] = true
 	}
@@ -225,7 +241,7 @@ func (t *tapper) stopParked(ctx context.Context, quest, chunk, why string) strin
 	t.stops[k]++
 	t.skipUntil[k] = t.now() + t.skipFor()
 	tap := "stop " + chunk
-	if title, ok := t.optional(quest); ok && t.stops[k] >= tapOptionalParks {
+	if title, ok := t.optional(quest); ok && t.optionalParks > 0 && t.stops[k] >= t.optionalParks {
 		t.dropped[k] = true
 		fmt.Fprintf(t.log, "%s tap: skipped optional quest %s after %d parks\n", time.Now().Format("15:04:05"), title, t.stops[k])
 	}

@@ -43,8 +43,22 @@ func TestVideoSlowViewerMissesFramesAndNothingQueues(t *testing.T) {
 	if in := v.st.in.Load(); in < frames-1 { // the last offer may not be counted yet
 		t.Fatalf("pump counted %d of %d frames", in, frames)
 	}
-	if st := v.Stats(); st.Missed == 0 {
+	in := v.st.in.Load()
+	// Nothing queues: every viewer channel holds at most one frame.
+	v.mu.Lock()
+	for ch := range v.subs {
+		if cap(ch) != 1 || len(ch) > 1 {
+			t.Errorf("viewer channel len %d cap %d: a backlog", len(ch), cap(ch))
+		}
+	}
+	v.mu.Unlock()
+	st := v.Stats()
+	if st.Missed == 0 {
 		t.Fatalf("stats %+v: a stalled viewer must count missed frames", st)
+	}
+	// Every frame the viewer did not get was counted (slack: the sent counter may race the last frame).
+	if sent := v.st.sent.Load(); st.Missed < in-sent-2 {
+		t.Fatalf("in %d sent %d missed %d: frames vanished or queued", in, sent, st.Missed)
 	}
 }
 
