@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 792 | 203 | 41 | 2 | 359 | 0 | 187 | 26% | 2026-12-11 | 246 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 137 | 119 | 5 | 0 | 8 | 0 | 3 | 87% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
-| m-15 Town and economy | 66 | 51 | 0 | 0 | 3 | 0 | 8 | 77% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-15 Town and economy | 67 | 51 | 0 | 0 | 3 | 0 | 9 | 76% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 136 | 109 | 7 | 0 | 7 | 0 | 12 | 80% | 2026-12-11 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-18 Upstream PRs (decomp) | 151 | 109 | 27 | 0 | 3 | 0 | 12 | 72% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 126 | 122 | 0 | 0 | 2 | 0 | 2 | 97% | 2026-12-11 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac |
