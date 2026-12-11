@@ -1180,6 +1180,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [fork-rebase.md](process/fork-rebase.md): Fork rebase routine (status: current (task forkrebase, user decision 2026-11-19: rebase the private d2d fork onto upstream main...)
 - [fork-sync-cadence.md](process/fork-sync-cadence.md): Fork sync cadence (status: current (card forksync, 2026-11-23; amended by card forksyncdoc 2026-11-29: rule 2 and the mechanics;...)
 - [friends-gamedata-2026-11-15.md](process/friends-gamedata-2026-11-15.md): Friends game-data bundle (2026-11-15)
+- [g1-evidence-options-2026-12-11.md](process/g1-evidence-options-2026-12-11.md): G1 evidence options for 0.1.8 (2026-12-11) (status: current, docs only, nothing run (card 65207, task asked as 65900; the id allocator gave 65207). Classic...)
 - [gamecode-guard.md](process/gamecode-guard.md): Game-code guard, labpath class, path scrubber
 - [generated-files.md](process/generated-files.md): Generated and single-source files (dedupdata, 2026-11-27) (status: current. Reason: most merge conflicts of the speed review (docs/research/speed-review-2026-11-27.md) were...)
 - [grill-agent.md](process/grill-agent.md): The grill agent: one command to be interviewed
