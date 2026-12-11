@@ -270,6 +270,7 @@
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
 | briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
+| cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
 | runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -341,6 +342,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
+- 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
 - 3967fbd34 12-10 22:07 `Merge agent/runfabort: Merge branch 'main' into runfabort` (runfabort)
 - 0752b4e67 12-10 22:06 `Merge branch 'main' into runfabort` (-)
 - 93408ca9e 12-10 22:00 `Merge agent/w-tapskip: Merge branch 'main' into tapskip` (w-tapskip)
@@ -349,6 +352,4 @@
 - 0f33cc2ba 12-10 21:57 `Merge origin/main` (-)
 - c9f8b915a 12-10 21:56 `Merge branch 'main' into briefv2` (-)
 - 62fce5ef0 12-10 21:53 `Merge agent/prnext: prnext: Meshif boat landing trace, PR draft, differential (docs and tools/emu only)` (prnext)
-- 3d69b5d5c 12-10 21:52 `Merge branch 'main' into prnext` (-)
-- bc6a318be 12-10 21:37 `Merge agent/councilre: decomp74 recheck: record 0x13 binds the three Council leaders and the orb monster (V run)` (councilre)
 <!-- statusgen:end -->
