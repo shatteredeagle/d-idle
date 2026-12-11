@@ -486,6 +486,7 @@ docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
 docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
+docs/process/oracle-rerun-night-2026-12-11.md  credit-runner  oraclenight
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
 docs/process/route-sweeps.md  credit-runner  sweepnight
@@ -515,6 +516,7 @@ docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
 docs/research/bake-off-flutter-2026-12-10.md  credit-runner  bake-flutter
 docs/research/bake-off-gio-2026-12-10.md  credit-runner  bakegio
+docs/research/band-life-gate-prior-art-2026-12-11.md  credit-runner  lifegate
 docs/research/barb-data-sme-review-2026-12-10.md  live-agent  barbsme2
 docs/research/barb-level-plan-proposal-2026-12-10.md  credit-runner  barbplan
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
@@ -1178,6 +1180,8 @@ tools/morning_test.sh  credit-runner  morning0117
 tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
+tools/night-precheck.sh  credit-runner  precheck
+tools/night-precheck_test.sh  credit-runner  precheck
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  portable
