@@ -411,6 +411,7 @@
 | drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | decisionbrief | proposed | - | `docs/process/owner-decision-brief-2026-12-12.md` | - |
 | tapseeds | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| sheetone | proposed | - | `docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -475,14 +476,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0386a49d8 12-11 17:58 `Merge agent/sheetone: Merge branch 'main' into sheetone` (sheetone)
+- 2696c3a35 12-11 17:57 `Merge branch 'main' into sheetone` (-)
+- e529cccde 12-11 17:49 `Merge agent/fluttertrip: Merge branch 'main' into 61800` (fluttertrip)
+- a27e48b25 12-11 17:47 `Merge branch 'main' into 61800` (-)
 - b032017f7 12-11 17:42 `Merge agent/tapseeds: Merge branch 'main' into tapseeds` (tapseeds)
 - 90079fccf 12-11 17:42 `Merge agent/orderflake: Merge branch 'main' into orderflake` (orderflake)
 - d08242556 12-11 17:40 `Merge branch 'main' into tapseeds` (-)
 - 7ff0e215f 12-11 17:40 `Merge branch 'main' into orderflake` (-)
 - 85aeb4e26 12-11 17:30 `Merge agent/decisionbrief: Merge branch 'main' into decisionbrief` (decisionbrief)
 - bb32baf62 12-11 17:28 `Merge branch 'main' into decisionbrief` (-)
-- c5d336b5f 12-11 17:25 `Merge agent/longrows: Merge branch 'main' into 67302` (longrows)
-- 9c80f407b 12-11 17:24 `Merge branch 'main' into 67302` (-)
-- 05e21c51d 12-11 17:20 `Merge agent/drynote: Merge branch 'main' into drynote` (drynote)
-- 8e0ac4596 12-11 17:19 `Merge branch 'main' into drynote` (-)
 <!-- statusgen:end -->
