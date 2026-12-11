@@ -6,9 +6,9 @@ Tags: **V read** disassembly read, **V run** game.exe's own code run in the emul
 
 ## 0. Answer
 
-1. The survey's best remaining candidate was 78-D2 (d2d draws `2 + rng % 6` fetishes, game 3 to 6). Run from the real entry it is not alone: the guardian goes through the same maker as every boss of a room fill, so game.exe makes it a **champion with one champion mod and no pack** about a quarter of the time (120 of 450 seeds), else a **unique with 1 + difficulty unique mods and 3 to 6 fetishes**. d2d makes it a unique with NO mods and 2 to 7 fetishes, always (V run both sides).
+1. The survey's best remaining candidate was 78-D2 (d2d draws `2 + rng % 6` fetishes, game 3 to 6). Run from the real entry it is not alone: the guardian goes through the same maker as every boss of a room fill, so game.exe makes it a **champion with one champion mod and no pack** about a quarter of the time (117 of 450 seeds), else a **unique with 1 + difficulty unique mods and 3 to 6 fetishes**. d2d makes it a unique with NO mods and 2 to 7 fetishes, always (V run both sides).
 2. PR candidate: yes. One mechanism (the maker), one file (`act3.cpp`, about 14 lines), one test with an oracle. Differential: before 315 mismatches of 300 d2d runs plus 15 outcome rows, after 0 (section 5; the before run used the test at `6d6b26c93`, the after run the tip, the two differ only in include order). Verifier (Opus, own harness) not yet run; the draft lists what it must attack first.
-3. Not claimed: seed-by-seed identity (section 6, D4), the altar click and the player-in-room gate (an earlier oracle's work, decomp78 `timer`), placement of the pack (decomp78 D3).
+3. Update 2026-12-11 (card gidgfix, after the independent verification): the claim is now seed by seed, 450 of 450 rows identical on the tip (parent: all rows differ); see [the draft](../upstream/drafts/gidbinn-guardian-roll.md). Not claimed: (r1 listed seed-by-seed identity here, section 6 D4; it is now proven), the altar click and the player-in-room gate (an earlier oracle's work, decomp78 `timer`), placement of the pack (decomp78 D3).
 
 ## 1. Questions
 
@@ -17,8 +17,8 @@ Tags: **V read** disassembly read, **V run** game.exe's own code run in the emul
 | Q1 | What makes the pack? | The altar's timer `FUN_005b9a30` calls `FUN_005b9930(ecx = game, edx = the room at the altar's spot)`, which pushes `0x197` (class 407) and the flags `1, 0, 0, 1` and calls `FUN_005a43e0` | `5b9a30` (call at `5b9ac2`), `5b9930` (`5b9938 push 0x197`, `5b9943 call 5a43e0`) | V read |
 | Q2 | What does `FUN_005a43e0` do with them? | `FUN_005a09e0` makes the unit (free spot by `FUN_0054dc40` when the position is 0, 0; unit by `FUN_005b2f20`), then `FUN_005a0760(unit, game, [ebp+0x10] = 1)`, then `FUN_005a2120(unit, game, 1)` with `ecx = 3`, `eax = 6` (`lea ecx, [eax-3]`) | `5a43e0` `5a4400`, `5a4419`, `5a4421..5a442c` | V read |
 | Q3 | What is the 1 given to `FUN_005a0760`? | The champion flag. With it nonzero the function rolls `rand(100)` against MonUMod constants row 0 (`[tables+0xc50]+0x1c`, 20 in the tables booted) and on a hit sets unit data flag 4 (champion), picks one champion mod (`FUN_005a0500`, `FUN_005a02e0`) and returns; else it falls to the unique roll (1 + difficulty mods, 8 at most). The entry hook read the argument: 1 on every one of the 450 runs | `5a07e7` (`cmp [ebp+0xc], 0`), `5a07f0..5a0830`, `5a083e or word [eax+0x16], 4` | V read, V run (argument) |
-| Q4 | What does a champion get for a pack? | None: `FUN_005a0c00` returns at once when data flag 4 is set (`5a0c14 test byte [eax+0x16], 4 / jne 5a0cd6`). 0 fetishes on all 120 champion runs | `5a0c00` | V read, V run |
-| Q5 | How many fetishes does a unique get? | `rand(max - min + 1) + min` on the leader's own seed (`FUN_0045c3e0` through `ecx = unit+0x20`), min 3, max 6, class `FUN_005a0bb0` (MonStats minion1, class 143). 3, 4, 5, 6 only, 330 runs | `5a0c44..5a0c55` | V read, V run |
+| Q4 | What does a champion get for a pack? | None: `FUN_005a0c00` returns at once when data flag 4 is set (`5a0c14 test byte [eax+0x16], 4 / jne 5a0cd6`). 0 fetishes on all 117 champion runs | `5a0c00` | V read, V run |
+| Q5 | How many fetishes does a unique get? | `rand(max - min + 1) + min` on the leader's own seed (`FUN_0045c3e0` through `ecx = unit+0x20`), min 3, max 6, class `FUN_005a0bb0` (MonStats minion1, class 143). 3, 4, 5, 6 only, 333 runs | `5a0c44..5a0c55` | V read, V run |
 | Q6 | How many mods? | Champion 1 (kind mod 36 or 37 in the runs); unique 1 on Normal, 2 on Nightmare, 3 on Hell (`1 + difficulty`) | `5a0760` unique arm | V run (450 rows) |
 | Q7 | What does d2d do today? | `act3.cpp:299-310` at base `953ef361b`: `make_boss(..., Boss::unique, {}, ...)` (no roll, no mods), `party = 2 + int(fight.rng.next() % 6)`, minions made with stats and tagged `Boss::minion` without the leader's mods | `components/game/world/quests/act3.cpp` | V read, V run |
 | Q8 | Does d2d have the rule already? | Yes, for room fills: `rules::roll_boss` (the port of `FUN_005a0760`, `uniques.cpp:36`) and `objgroups.cpp:795..812` (`own(4) + 3`, champion returns without a pack, name seed after the minions). The quest path never calls it | `uniques.cpp:36`, `objgroups.cpp` | V read |
@@ -45,7 +45,7 @@ Output: [data/pn2-gidpack-game.txt](data/pn2-gidpack-game.txt) (450 lines). Summ
 | Nightmare | 40 | 2 | 28 / 24 / 28 / 30 |
 | Hell | 41 | 3 | 22 / 32 / 25 / 30 |
 
-117 champions of 450 = 26 percent against a table chance of 20: seeds 1..150 are consecutive game seeds and the low bits of the unit seeds are correlated; I take the SET of outcomes, not the rate, as the claim (W3).
+117 champions of 450 = 26 percent against a table chance of 20: the rate is the sampling of the emulator's unit seeds, not the rule (W3); the claim is the rule and the per-seed identity.
 
 ## 3. d2d side (V run)
 
@@ -60,7 +60,7 @@ Output: [data/pn2-gidpack-d2d-before.txt](data/pn2-gidpack-d2d-before.txt), [dat
 | D1 | guardian goes through the champion roll (about 20 percent by the table) | never a champion | V run both | yes, the test above |
 | D2 | unique mods rolled: 1 + difficulty | none (`{}`) | V run both | yes |
 | D3 | pack 3 to 6 (`rand(4) + 3`), none for a champion | 2 to 7, always | V run both | yes |
-| D4 | the pack and mods draw from the leader's own seed after its look and life roll | the quest's `fight.rng` | V read | no per-seed differential (needs the game seed state and `FUN_005b2f20`'s draws mirrored); the set differential is what is claimed |
+| D4 | the pack and mods draw from the leader's own seed after its look and life roll | the quest's `fight.rng` | V read | per-seed differential 450 of 450 rows (gidgfix, V run) |
 | D5 | fetishes take the leader's mods' inits (`FUN_0058f380`) | stats without them | V read (`5a2160`), not run on d2d | covered by the same code path in objgroups; a fetish's stats are not compared |
 
 ## 5. PR candidate (local only)
@@ -78,8 +78,8 @@ Draft: [../upstream/drafts/gidbinn-guardian-roll.md](../upstream/drafts/gidbinn-
 
 - W1 The d2d side stops at the guardian's data: kind, mod ids count, minions. Stats of the minions (D5) are not compared.
 - W2 Hand-set on the d2d side: the hero is put on the altar's cell by assigning player.x/y (not walked); `operate` is called directly, not through the 0x44 packet; both rngs are seeded by the test; the level's altar is learnt in a prep world and re-made per world by `rooms_up`.
-- W3 Seeds 1..150 are consecutive; the champion rate is 26 percent, not 20. The claim is the outcome set, a weaker statement than the distribution.
-- W4 The oracle's level is one real level 78 per game seed with all rooms up before the call; a real game has only the rooms near the player up when the altar is clicked. Placement can fail more often with fewer neighbours (U); the pack count is 3 to 6 in all 330 unique runs.
+- W3 Seeds 1..150 are consecutive; the champion rate is 26 percent, not 20. The rate is the sampling of the emulator's unit seeds, not the rule: the rule (first draw % 100 < 20, pack (draw & 3) + 3) applied to the recorded unit seeds gives exactly the 117 champions; the claim is the rule and the per-seed identity.
+- W4 The oracle's level is one real level 78 per game seed with all rooms up before the call; a real game has only the rooms near the player up when the altar is clicked. Placement can fail more often with fewer neighbours (U); the pack count is 3 to 6 in all 333 unique runs.
 - W5 Arrays: `own.next()` models the life roll before the boss roll and skips the gear walk (`monster_gear` on `own`, as `objgroups.cpp made()` does for types with MonEquip rows); whether fetish11 has such rows is U.
 - W6 d2d's champion arm gives `kind == champion` with `roll_boss`'s name seed; game flag 4 gives the same mod kinds in the oracle (36, 37 seen) but the d2d champion's mod ids are not compared id by id.
 - W7 The earlier oracle for the same function (decomp78 `kill`) failed verification for hand-attached state; here nothing is attached by hand on the game side, but the reviewer should still run `FUN_005b9930` from `FUN_005b9a30`'s call site with a real altar object and a player to see the same set.
