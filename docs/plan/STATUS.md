@@ -245,6 +245,7 @@
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
+| baalpr | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -316,6 +317,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 54104909c 12-10 19:05 `Merge agent/baalpr: Merge branch 'main' into baalpr` (baalpr)
+- fd8fc810d 12-10 19:04 `Merge branch 'main' into baalpr` (-)
 - 2185a1f10 12-10 18:51 `Merge agent/nextprs: Merge branch 'main' into nextprs` (nextprs)
 - e1b005291 12-10 18:49 `Merge branch 'main' into nextprs` (-)
 - a2b3eef17 12-10 18:48 `Merge agent/native-ui-plan: Merge branch 'main' into nativeuiplan` (native-ui-plan)
@@ -324,6 +327,4 @@
 - de8a29a8f 12-10 18:42 `Merge branch 'main' into handoff` (-)
 - 3b0885248 12-10 18:40 `Merge agent/decomp79: Merge branch 'main' into decomp79` (decomp79)
 - 97c14e3ff 12-10 18:39 `Merge branch 'main' into decomp79` (-)
-- 33cd9ca0d 12-10 18:36 `Merge agent/phonehome: Merge branch 'main' into phonehome` (phonehome)
-- ae71aeb17 12-10 18:35 `Merge branch 'main' into phonehome` (-)
 <!-- statusgen:end -->
