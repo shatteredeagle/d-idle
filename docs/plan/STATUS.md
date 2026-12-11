@@ -326,6 +326,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c82b36032 12-10 20:03 `Merge agent/bakecmp: Merge branch 'main' into bakecmp` (bakecmp)
+- 791e9b663 12-10 20:02 `Merge branch 'main' into bakecmp` (-)
 - a9b9b9ef7 12-10 20:02 `Merge agent/guirun: Merge branch 'main' into guirun` (guirun)
 - 58227d86b 12-10 20:01 `Merge branch 'main' into guirun` (-)
 - a3273a4b4 12-10 20:00 `Merge agent/gearschema: Merge branch 'main' into gearschema` (gearschema)
@@ -334,6 +336,4 @@
 - 14db1d6ae 12-10 19:57 `Merge branch 'main' into apiinv` (-)
 - 7a0d563b5 12-10 19:54 `Merge agent/bake-slint: Merge branch 'main' into bake-slint` (bake-slint)
 - c024c9db5 12-10 19:53 `Merge branch 'main' into bake-slint` (-)
-- f5fa78941 12-10 19:52 `Merge agent/bake-gio: Merge branch 'main' into bakegio` (bake-gio)
-- 759eb3da1 12-10 19:51 `Merge branch 'main' into bakegio` (-)
 <!-- statusgen:end -->
