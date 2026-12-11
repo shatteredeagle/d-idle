@@ -46,6 +46,48 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge origin/main <!--sg:agent/w-rogue-->
+- Merge origin/main <!--sg:agent/w-nofallback-->
+- Merge origin/main <!--sg:agent/drillrows-->
+- Merge branch 'main' into baalrestart <!--sg:agent/w-baalrestart-->
+- councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only) <!--sg:agent/councilverify-->
+- Merge origin/main <!--sg:agent/w-routetable-->
+- Merge branch 'main' into w-dualwield <!--sg:agent/w-dualwield-->
+- Merge branch 'main' into prnext3 <!--sg:agent/prnext3-->
+- 57900: lp4 cap-count correction (docs only) <!--sg:agent/lp4fix-->
+- Merge branch 'main' into TASK-57600 <!--sg:agent/lp4sme-->
+- Merge branch 'main' into resistq <!--sg:agent/resistq-->
+- Merge branch 'main' into whywait <!--sg:agent/w-whywait-->
+- Merge branch 'main' into lp4 <!--sg:agent/lp4-->
+- Merge branch 'main' into nophone <!--sg:agent/w-nophone-->
+- notes018e: reconcile 0.1.8 release draft (docs only) <!--sg:agent/notes018e-->
+- Merge origin/main <!--sg:agent/w-tidy1-->
+- Merge branch 'main' into wpark <!--sg:agent/w-park-->
+- mercprice: 360 hire price impossible, real ranges (docs only) <!--sg:agent/mercprice-->
+- Merge branch 'main' into wstairs <!--sg:agent/w-stairs-->
+- hirereader: merc hire window reader trace and spec (docs only) <!--sg:agent/hirereader-->
+- Merge branch 'main' into gidgfix <!--sg:agent/gidgfix-->
+- Merge branch 'main' into gatepre <!--sg:agent/gatepre-->
+- Merge origin/main <!--sg:agent/w-seals-->
+- Merge origin/main <!--sg:agent/w-act5-->
+- Merge branch 'main' into ideas4 <!--sg:agent/ideas4-->
+- Merge branch 'main' into gidskip <!--sg:agent/w-gidskip-->
+- docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES <!--sg:agent/gidgverify-->
+- Merge origin/main <!--sg:agent/w-act2chain-->
+- Merge origin/main <!--sg:agent/w-act3chain-->
+- Merge branch 'main' into prnext2 <!--sg:agent/prnext2-->
+- flashy: Flutter flashy slice spike (docs + experiments) <!--sg:agent/flashy-->
+- raylibmac: Raylib Mac window spike (docs + experiments) <!--sg:agent/raylibmac-->
+- Merge branch 'main' into idlemode <!--sg:agent/idlemode-->
+- docs only: Flutter client API gaps <!--sg:agent/apigaps-->
+- Merge branch 'main' into barbsme2 <!--sg:agent/barbsme2-->
+- Merge branch 'main' into cut018plan <!--sg:agent/cut018plan-->
+- docs-only: owner steps to install 0.1.5 on the Neo for the update drill <!--sg:agent/drillsteps-->
+- README download section: 0.1.6 rc (docs only) <!--sg:agent/readme016-->
+- Merge branch 'main' into w-act3b <!--sg:agent/w-act3b-->
+- Merge branch 'main' into fcodesign <!--sg:agent/fcodesign-->
+- Merge branch 'main' into w-act3 <!--sg:agent/w-act3-->
+- Merge branch 'main' into flutterpack <!--sg:agent/flutterpack-->
 - past30gap: farm band gap doc and farmgates card <!--sg:agent/past30gap-->
 - Merge branch 'main' into sme3145 <!--sg:agent/sme3145-->
 - gearplan: gear cache schema 2 plan (docs only) <!--sg:agent/gearplan-->
