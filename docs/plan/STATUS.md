@@ -331,6 +331,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bf904ec0f 12-10 20:57 `Merge agent/uinext: Merge branch 'main' into uinext` (uinext)
+- e9cd836c6 12-10 20:55 `Merge branch 'main' into uinext` (-)
 - 1eb73511b 12-10 20:54 `Merge agent/gidpr: Merge branch 'main' into gidpr` (gidpr)
 - 7749dbdbe 12-10 20:54 `Merge agent/baalverify: Merge branch 'main' into baalverify` (baalverify)
 - bf1324f14 12-10 20:53 `Merge branch 'main' into gidpr` (-)
@@ -339,6 +341,4 @@
 - 60745479b 12-10 20:35 `Merge agent/brokehero: Merge branch 'main' into brokehero` (brokehero)
 - 630ed33df 12-10 20:35 `Merge agent/mercsell: Merge branch 'main' into mercsell` (mercsell)
 - 1fe2507c6 12-10 20:33 `Merge branch 'main' into brokehero` (-)
-- 198f65019 12-10 20:33 `Merge branch 'main' into mercsell` (-)
-- e79b8a3f7 12-10 20:30 `Merge agent/g1meaning: Merge branch 'main' into g1meaning` (g1meaning)
 <!-- statusgen:end -->
