@@ -20,6 +20,7 @@ owns:
   - "docs/sme/monastery-road-monsters-normal-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "Docs-only dump of levels, monstats, monlvl for Monastery Gate to Catacombs 4 (Normal), XP gap clvl 13-18, Barracks chicken facts; V/ESTIMATE tagged, not verified live."
 ---
 
 ## Description
