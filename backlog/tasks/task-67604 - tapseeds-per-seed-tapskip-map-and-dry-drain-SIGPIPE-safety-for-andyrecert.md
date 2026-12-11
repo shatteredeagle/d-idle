@@ -21,6 +21,7 @@ owns:
   - "tools/provingground/andyrecert_drain_test.sh"
 exclusive: []
 contracts: []
+result: "ANDY_TAPSKIP_SEEDS per-seed map and dry-drain SIGPIPE trap; offline tests pass (andyrecert_drain_test.sh, night_test.sh, stallwatch_test.sh); not run live."
 ---
 
 ## Description
