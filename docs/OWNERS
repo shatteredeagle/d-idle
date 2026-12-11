@@ -407,6 +407,7 @@ docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
+docs/process/gui-drill-isolation.md  credit-runner  guirun
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
 docs/process/mac-lab.md  live-agent  maclab
@@ -893,6 +894,8 @@ tools/emu/d75_row.py  credit-runner  decomp75
 tools/emu/d75_run.sh  credit-runner  decomp75
 tools/emu/d75_sel14.py  credit-runner  decomp75
 tools/emu/hp_*  credit-runner  decomp67
+tools/guirun.sh  credit-runner  guirun
+tools/guirun_test.sh  credit-runner  guirun
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
