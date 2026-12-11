@@ -21,6 +21,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"d2lod-bot/internal/access"
@@ -245,6 +246,15 @@ type ladderRig struct {
 	Pacts  *pactHolder       // the Pacts return section (pactwire.go); nil when Pacts are off
 	Senses *senses.Publisher // side-panel minimap source (sensesfeed.go); nil when senses.tier is 0
 	Ether  *etherHome        // the account's ETHER wallet (etherwire.go); nil without a vault root or an account ledger
+
+	loops sync.WaitGroup // the hub ticker and the goal-event feed: both can still write (place an order) until ctx ends
+}
+
+// Wait returns when the rig's background loops have stopped; call it after cancelling the context given to startLadder.
+func (r *ladderRig) Wait() {
+	if r != nil {
+		r.loops.Wait()
+	}
 }
 
 // StopRec ends the session record (summary written); safe on a nil rig and to call twice.
@@ -453,12 +463,14 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 		return nil, err
 	}
 	rig.Served = served
-	go rig.Hub.RunTicker(ctx, time.Second)
+	rig.loops.Add(1)
+	go func() { defer rig.loops.Done(); rig.Hub.RunTicker(ctx, time.Second) }()
 	if rig.Rec != nil {
 		go runSession(ctx, rig.Rec)
 	}
 	ch, unsub := m.Subscribe() // subscribed before startLadder returns: the first events of the run are not lost
-	go feedHub(ctx, rig.Hub, orders, rig.Fun, rig.Rec, ch, unsub, status)
+	rig.loops.Add(1)
+	go func() { defer rig.loops.Done(); feedHub(ctx, rig.Hub, orders, rig.Fun, rig.Rec, ch, unsub, status) }()
 	startPacts(ctx, l, rig, m, status, stateDir, os.Getenv)
 	startEther(ctx, rig.Ether, m, func() ether.Hero {
 		h := rig.Hub.Hero()
