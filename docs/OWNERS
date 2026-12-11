@@ -195,6 +195,7 @@ cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
+cmd/d2dview/pacing_test.go  credit-runner  flakes
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -897,6 +898,7 @@ internal/d2map/tracker.go  credit-runner  navbot
 internal/data/statdesc.go  credit-runner  stat35
 internal/data/statdesc_real_test.go  credit-runner  stat35
 internal/data/statdesc_test.go  credit-runner  stat35
+internal/dbusmini/sni/sni_test.go  credit-runner  flakes
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
