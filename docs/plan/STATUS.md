@@ -345,6 +345,7 @@
 | leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
 | workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
+| imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
@@ -414,6 +415,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e91375f65 12-11 11:34 `Merge agent/imbueverify2: docs-only: imbue staff-mod PR verification, PASS WITH CHANGES` (imbueverify2)
+- a6ebee0f0 12-11 11:33 `Merge branch 'main' into imbueverify2` (-)
 - 1a6efb758 12-11 11:24 `Merge agent/macdrain: macdrain: drain-on-Mac feasibility note (docs only)` (macdrain)
 - 8555cb18a 12-11 11:23 `Merge branch 'main' into macdrain` (-)
 - fafaceb6f 12-11 11:20 `Merge agent/workerplan: workerplan: restart plan for worker host work (docs only)` (workerplan)
@@ -422,6 +425,4 @@
 - b6d83b324 12-11 11:06 `Merge branch 'main' into 59908` (-)
 - 6bd9ca038 12-11 11:05 `Merge agent/xphour: Merge branch 'main' into xphour` (xphour)
 - b4d35700b 12-11 11:05 `Merge agent/aftg1b: Merge branch 'main' into aftg1b` (aftg1b)
-- e3546ab1d 12-11 11:03 `Merge branch 'main' into xphour` (-)
-- c269ecb8e 12-11 11:03 `Merge branch 'main' into aftg1b` (-)
 <!-- statusgen:end -->
