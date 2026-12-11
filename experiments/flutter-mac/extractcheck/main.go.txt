@@ -1,10 +1,8 @@
-//go:build ignore
-
 // extractcheck feeds a tar.gz of a built Flutter .app (wrapped as didle-spike/bin/<app>) to the real update extractor and
 // reports whether it refuses it, then checks every symlink in the archive against the safe-link rule that card flutmac proposes
 // (docs/research/flutter-mac-bundle-options-2026-12-10.md, option a). Throwaway spike; the extractor is NOT changed.
 //
-//	go run experiments/flutter-mac/extractcheck/main.go bundle.tar.gz
+//	copy to a temp dir under the repo as main.go (the .txt keeps it out of ./...), then: go run <dir>/main.go bundle.tar.gz
 package main
 
 import (
