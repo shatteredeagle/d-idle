@@ -230,6 +230,7 @@
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
 | w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
+| w-act5 | proposed | - | `internal/boss/waves.go`<br>`internal/boss/act5.go`<br>`internal/boss/waves_test.go`<br>`internal/boss/sim_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
@@ -244,6 +245,7 @@
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
+| act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
 | uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
@@ -284,11 +286,14 @@
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
+| raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
 | readme016 | proposed | - | `README.md` | - |
 | drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
+| prnext2 | in-progress | - | `docs/research/pn2-gidbinn-guardian-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/data/pn2-gidpack-game.txt`<br>`tools/emu/pn2_gidpack.py`<br>`tools/emu/pn2_expect.py`<br>`docs/research/data/pn2-gidpack-d2d-before.txt`<br>`docs/research/data/pn2-gidpack-d2d-after.txt` | - |
 | cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
+| gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -358,14 +363,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2e82a7c6b 12-11 00:10 `Merge agent/barbsme2: Merge branch 'main' into barbsme2` (barbsme2)
-- 11df2ebb2 12-11 00:07 `Merge branch 'main' into barbsme2` (-)
-- fc41ef2ad 12-10 23:50 `Merge agent/cut018plan: Merge branch 'main' into cut018plan` (cut018plan)
-- c62a9dc4a 12-10 23:49 `Merge branch 'main' into cut018plan` (-)
-- 92a1d85d0 12-10 23:41 `Merge agent/drillsteps: docs-only: owner steps to install 0.1.5 on the Neo for the update drill` (drillsteps)
-- 7f9a59ddb 12-10 23:41 `Merge agent/readme016: README download section: 0.1.6 rc (docs only)` (readme016)
-- e12a303b8 12-10 23:39 `Merge branch 'main' into drillsteps` (-)
-- 417b13cb7 12-10 23:39 `Merge branch 'main' into readme016` (-)
-- bf02c1480 12-10 23:31 `Merge agent/w-act3b: Merge branch 'main' into w-act3b` (w-act3b)
-- 1a6574feb 12-10 23:30 `Merge branch 'main' into w-act3b` (-)
+- daf1400c5 12-11 01:15 `Merge agent/w-act5: Merge origin/main` (w-act5)
+- 7ad4d1e0d 12-11 01:15 `Merge agent/ideas4: Merge branch 'main' into ideas4` (ideas4)
+- 69198f17a 12-11 01:10 `Merge origin/main` (-)
+- 5aafee603 12-11 01:09 `Merge branch 'main' into ideas4` (-)
+- fb3e30b1e 12-11 01:04 `Merge agent/w-gidskip: Merge branch 'main' into gidskip` (w-gidskip)
+- e1bc4aac5 12-11 01:02 `Merge branch 'main' into gidskip` (-)
+- 9649d51e7 12-11 01:01 `Merge agent/gidgverify: docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES` (gidgverify)
+- 6244bc443 12-11 00:58 `Merge origin/main` (-)
+- 7534149b8 12-11 00:58 `Merge branch 'main' into gidgverify` (-)
+- 7a993a0f0 12-11 00:55 `Merge agent/w-act2chain: Merge origin/main` (w-act2chain)
 <!-- statusgen:end -->

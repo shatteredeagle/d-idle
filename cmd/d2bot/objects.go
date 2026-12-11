@@ -54,6 +54,9 @@ const (
 
 var errOutOfReach = errors.New("not within reach of the object")
 
+// errObjectWrongLevel: the object class lives only in other levels (quest.ObjLevels), so searching this one is pointless.
+var errObjectWrongLevel = errors.New("object is not in this level")
+
 // walk goes to p (the navigator's GoTo unless a test replaced it).
 func (o objectAdapter) walk(ctx context.Context, p input.Point) error {
 	if o.goTo != nil {
@@ -412,6 +415,9 @@ func (o objectAdapter) findNearSkip(ctx context.Context, class int, at *input.Po
 		s, err := o.e.Snapshot()
 		if err != nil {
 			return nil, err
+		}
+		if lv, ok := quest.ObjLevels[class]; ok && s.Player != nil && !containsInt(lv, s.Player.Area) {
+			return nil, fmt.Errorf("object class %d: %w (level %d, it stands in %v)", class, errObjectWrongLevel, s.Player.Area, lv)
 		}
 		ref := input.Point{X: s.Player.X, Y: s.Player.Y}
 		if at != nil {
@@ -786,7 +792,7 @@ func (o objectAdapter) toTrueTomb(ctx context.Context) error {
 		}
 		return err
 	}
-	if err := findTrueTomb(ctx, area, o.nv.ExitTo, has, explore); err != nil {
+	if err := findTrueTomb(ctx, area, o.nv.ExitTo, has, explore, o.tombHint); err != nil {
 		return err
 	}
 	// The orifice is a unit only once its room is up (V devp28 doc: `debug rooms up`; V run 20261125-192625: "object class 152
@@ -808,6 +814,28 @@ func (o objectAdapter) toTrueTomb(ctx context.Context) error {
 	return nil
 }
 
+// tombHint reads the true tomb from the act record (d2.StaffTombLevel); 0 when the reader or the pointer chain fails.
+func (o objectAdapter) tombHint() int {
+	if o.e == nil {
+		return 0
+	}
+	r, ok := o.e.Read.(interface {
+		StaffTombLevel(player uint32) (int, error)
+	})
+	if !ok {
+		return 0 // the d2d backend may not offer it (U): the old scan runs
+	}
+	s, err := o.e.Snapshot()
+	if err != nil || s.Player == nil {
+		return 0
+	}
+	lv, err := r.StaffTombLevel(s.Player.Addr)
+	if err != nil {
+		return 0
+	}
+	return lv
+}
+
 // orificePreset is where the level map puts the orifice of the true tomb.
 func orificePreset(lm *d2map.LevelMap) (input.Point, bool) {
 	for _, p := range lm.Presets {
@@ -816,4 +844,13 @@ func orificePreset(lm *d2map.LevelMap) (input.Point, bool) {
 		}
 	}
 	return input.Point{}, false
+}
+
+func containsInt(xs []int, v int) bool {
+	for _, x := range xs {
+		if x == v {
+			return true
+		}
+	}
+	return false
 }
