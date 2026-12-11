@@ -216,6 +216,7 @@ cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/didleapp/install.go  credit-runner  buildstamp
+cmd/didlebundle  credit-runner  sockpath
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/**  credit-runner  w-lastchar
@@ -295,6 +296,7 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+deploy/d2d-container  credit-runner  sockpath
 deploy/d2d-container/**  credit-runner  w-lastchar
 docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
