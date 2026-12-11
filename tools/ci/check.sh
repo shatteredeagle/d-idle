@@ -111,6 +111,7 @@ if [ -n "$pg_changed" ] || [ "${PG_SMOKE:-}" = 1 ]; then
   fi
   bash tools/provingground/nightcheck_test.sh >/dev/null 2>&1 || bad "tools/provingground/nightcheck_test.sh"
   bash tools/provingground/pgenv_test.sh >/dev/null 2>&1 || bad "tools/provingground/pgenv_test.sh"
+  bash tools/provingground/rowmetrics_test.sh >/dev/null 2>&1 || bad "tools/provingground/rowmetrics_test.sh"
 fi
 
 # --- build tables, combat profiles and the capability table agree (fable review 8; ratchet data/build-cap-ratchet.json) ---
