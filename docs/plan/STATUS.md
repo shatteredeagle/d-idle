@@ -316,6 +316,7 @@
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
 | councilfix | in-progress | - | `docs/upstream/drafts/council-rounds.md`<br>`docs/research/prnext3-council-rounds-2026-12-11.md`<br>`tools/emu/cf_council.py`<br>`tools/emu/cf_run.sh` | - |
+| g1val | in-progress | - | `docs/probes/group1-main-validation-2026-12-11.md` | - |
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -386,6 +387,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dcf57d285 12-11 05:27 `Merge agent/g1val: g1val: Group 1 main validation record` (g1val)
 - 45b022520 12-11 04:42 `Merge agent/w-apiadd: Merge branch 'main' into apiadd` (w-apiadd)
 - 6b7f0b580 12-11 04:40 `Merge branch 'main' into apiadd` (-)
 - c48a918bb 12-11 04:31 `Merge agent/councilfix: Merge branch 'main' into councilfix` (councilfix)
@@ -395,5 +397,4 @@
 - c896edcff 12-11 04:22 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
 - 605fb5e32 12-11 04:19 `Merge branch 'main' into handoff2` (-)
 - 9cf7f5f16 12-11 04:19 `Merge origin/main` (-)
-- 20d72154d 12-11 04:09 `Merge agent/w-rogue: Merge origin/main` (w-rogue)
 <!-- statusgen:end -->
