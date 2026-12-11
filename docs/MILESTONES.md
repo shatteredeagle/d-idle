@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-18 Upstream PRs (decomp) | 140 | 108 | 25 | 0 | 3 | 0 | 4 | 77% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 125 | 122 | 0 | 0 | 2 | 0 | 1 | 98% | 2026-12-11 | 1 | TASK-23901 planrespecgold |
 | m-23 Lab ops and tooling | 37 | 24 | 0 | 1 | 2 | 0 | 10 | 65% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |
-| m-24 Research and reviews | 77 | 63 | 7 | 0 | 4 | 0 | 2 | 82% | 2026-12-11 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
+| m-24 Research and reviews | 78 | 63 | 7 | 0 | 4 | 0 | 3 | 81% | 2026-12-11 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
 | m-1 Friends build | 57 | 50 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-10 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 41 | 34 | 0 | 0 | 5 | 0 | 2 | 83% | 2026-12-10 | 1 | TASK-44200 runegap, TASK-1333 fam-vaulttabs |
