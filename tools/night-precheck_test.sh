@@ -47,7 +47,7 @@ printf '#!/bin/sh\necho "{ \\"hash\\": \\"${F_CFG:-bfaf8094fdc6}\\" }"\n' > "$T/
 chmod +x "$T/night.sh" "$T/morning.sh" "$T/agents" "$T/date" "$T/effcfg"
 run() { # env assignments in the caller
 	env PC_HOST=w PATH=$T/bin:$PATH PC_REPO=$T/r PC_WT=$T/wt PC_NIGHT=$T/night.sh PC_MORNING=$T/morning.sh PC_EFFCFG=$T/effcfg PC_DATE=$T/date PC_AGENTS=$T/agents \
-	PC_CACHE=$T/cache PC_SOAK_DIR=$T/soak PC_ANDY_BASE=$T/andy PC_ROAMLOOP=$fix PC_SOAKFREEZE=$fix PC_TMP=$T "${@:-X=1}" "$P" $PCARGS 2>&1
+	PC_GAMING_FLAG=$T/gflag PC_CACHE=$T/cache PC_SOAK_DIR=$T/soak PC_ANDY_BASE=$T/andy PC_ROAMLOOP=$fix PC_SOAKFREEZE=$fix PC_TMP=$T "${@:-X=1}" "$P" $PCARGS 2>&1
 }
 exp() { # NAME EXPECT-NOGO-TEXT env...
 	local name=$1 want=$2; shift 2
@@ -56,6 +56,8 @@ exp() { # NAME EXPECT-NOGO-TEXT env...
 	else [ $rc = 1 ] && echo "$out" | grep -q "^NO-GO.*$want" && ok "$name" || bad "$name: rc $rc: $out"; fi
 }
 exp "all GO" "" F_ACTIVE= 
+touch "$T/gflag"; out=$(run F_ACTIVE=); echo "$out" | grep -q "^WARN.*gaming mode off" && echo "$out" | grep -q "VERDICT: GO" && ok "gaming mode flag is a WARN, not NO-GO" || bad "gaming flag: $out"
+rm -f "$T/gflag"
 exp "timer active" "timer d2-pg-nightly" F_ACTIVE=d2-pg-nightly.timer
 exp "high load" "load1 9.5" F_LOAD=9.5
 exp "load 7 passes at 23:05 but not at 23:55" "" F_LOAD=7
