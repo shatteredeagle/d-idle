@@ -12,7 +12,8 @@
 # plus MORNING_GATE (gate check command) enable the gate table; both unset skips it.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/.." && pwd)
-: "${MORNING_DATE:=date}" "${MORNING_LOADAVG:=/proc/loadavg}" "${MORNING_NPROC:=nproc}"
+. "$(cd "$(dirname "$0")" && pwd)/lib/portable.sh"
+: "${MORNING_DATE:=pt_date}" "${MORNING_LOADAVG:=/proc/loadavg}" "${MORNING_NPROC:=pt_nproc}"
 : "${MORNING_STATE:=$HOME/.cache/tick/night-state.env}"
 [ ! -f "$MORNING_STATE" ] || { set -a; . "$MORNING_STATE"; set +a; }
 : "${MORNING_AGENTS:=$repo/tools/agentreap.sh --list}" "${MORNING_ANDY_OUT:=${NIGHT_ANDY_OUT:-}}"
@@ -25,11 +26,11 @@ mac_ok=; [ -z "${MORNING_MAC_CMD:-}" ] || mac_ok=1; [ -z "${MAC_LABRUN_HOST:-}" 
 est() { TZ=America/New_York $MORNING_DATE "$@"; }
 hm=$(est +%H%M); now=$((10#${hm:0:2} * 60 + 10#${hm:2:2}))
 
-echo "== morning, night ${NIGHT_ID:-UNKNOWN (no state file)} ==  $(est '+%F %H:%M') EST   load $(cut -d' ' -f1-3 "$MORNING_LOADAVG") on $($MORNING_NPROC) cores"
+echo "== morning, night ${NIGHT_ID:-UNKNOWN (no state file)} ==  $(est '+%F %H:%M') EST   load $(pt_loadavg "$MORNING_LOADAVG" | cut -d' ' -f1-3) on $($MORNING_NPROC) cores"
 
 echo "-- Andariel drain (recert, ${MORNING_ANDY_OUT:-no night state})"
 agents=$($MORNING_AGENTS 2>&1 || true)
-alive=$(printf '%s\n' "$agents" | awk '$1=="andyrecert" && $NF=="alive"' | wc -l)
+alive=$(printf '%s\n' "$agents" | awk '$1=="andyrecert" && $NF=="alive"' | wc -l | tr -d " ")
 echo "slots alive: $alive"
 drain_done=0; ndirs=0
 for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do

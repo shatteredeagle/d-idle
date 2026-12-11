@@ -18,6 +18,7 @@
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
+. "$here/../lib/portable.sh"
 out=${ANDY_OUT:-$HOME/.cache/andyrecert/sum}
 pin=$(sed -n 's/.*"commit": *"\([0-9a-f]\{8\}\).*/\1/p' release/fork-pins.json | head -1)
 # default engine: the lab build of the pin under $LABFORK/bin (a repo path cannot be hard-coded; set LABFORK in local.env)
@@ -40,7 +41,7 @@ run_one() {
 	W=$out/$row-$seed; mkdir -p "$W/out"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "start $(date -u +%FT%TZ)"; } > "$W/RUN.txt"
-	lim=; [ -n "${WINDOW_END:-}" ] && lim="timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
+	lim=; [ -n "${WINDOW_END:-}" ] && lim="pt_timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
 	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1 &
 	rp=$!
 	# frozen virtual clock for ANDY_STALL_MIN minutes (default 10) = INVALID-STALLED, exit 75, the slot is released (stallwatch.sh)
@@ -56,8 +57,8 @@ run_one() {
 # "START END" epoch seconds of the window we are in or the next one (owner decision 2026-12-10: unlimited runs 00:00 to 08:30 EST)
 window_epochs() {
 	ws=${ANDY_WIN_START:-00:00}; we=${ANDY_WIN_END:-08:30}
-	s=$(TZ=EST5 date -d "today $ws" +%s); e=$(TZ=EST5 date -d "today $we" +%s)
-	if [ "$(date +%s)" -ge "$e" ]; then s=$(TZ=EST5 date -d "tomorrow $ws" +%s); e=$(TZ=EST5 date -d "tomorrow $we" +%s); fi
+	s=$(TZ=EST5 pt_date -d "today $ws" +%s); e=$(TZ=EST5 pt_date -d "today $we" +%s)
+	if [ "$(date +%s)" -ge "$e" ]; then s=$(TZ=EST5 pt_date -d "tomorrow $ws" +%s); e=$(TZ=EST5 pt_date -d "tomorrow $we" +%s); fi
 	echo "$s $e"
 }
 case ${1:-} in
