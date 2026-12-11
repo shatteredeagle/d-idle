@@ -388,6 +388,7 @@ docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgveri
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
 docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
+docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify2
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
@@ -402,6 +403,7 @@ docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
 docs/probes/main-after-group1-final-2026-12-11.md  credit-runner  aftg1b
+docs/probes/main-race-mini-2026-12-11.md  credit-runner  racemini
 docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
@@ -464,6 +466,7 @@ docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
+docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
@@ -483,6 +486,7 @@ docs/process/stack-0.1.9-conflict-map-2026-12-11.md  credit-runner  stack19map
 docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
+docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
 docs/questboard.md  credit-runner  act34auto
 docs/questboard.md  credit-runner  act3portal
 docs/questboard.md  credit-runner  resistown
@@ -733,6 +737,7 @@ internal/bot/goal.go  live-agent  engagefix
 internal/bot/goal.go  live-agent  wpark
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
+internal/bot/leanfar_test.go  credit-runner  leanloop
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/leveling.go  credit-runner  w-rogue
 internal/bot/loop.go  credit-runner  beltrefill
@@ -754,10 +759,12 @@ internal/bot/plan_farmband.go  credit-runner  nofallback
 internal/bot/plan_farmband_test.go  credit-runner  nofallback
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
+internal/bot/povertyfarm.go  credit-runner  leanloop
 internal/bot/questboard.go  credit-runner  act34auto
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
 internal/bot/resource.go  credit-runner  beltrefill
+internal/bot/resource.go  credit-runner  leanloop
 internal/bot/respec.go  credit-runner  planrespecgold
 internal/bot/respec.go  credit-runner  respecdriver
 internal/bot/respec_test.go  credit-runner  planrespecgold
