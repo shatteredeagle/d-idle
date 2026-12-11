@@ -20,6 +20,7 @@ owns:
   - "docs/process/worker-restart-plan-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "Docs only plan: phases with load budget, placement on builder host, Mac host or worker host (drain on Mac unverified), owner decisions, core-hour estimates, Neo drill. Nothing run, not verified live."
 ---
 
 ## Description
