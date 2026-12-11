@@ -1,0 +1,412 @@
+package main
+
+import (
+	"fmt"
+	"image"
+	"image/color"
+
+	"gioui.org/font"
+	"gioui.org/layout"
+	"gioui.org/text"
+	"gioui.org/unit"
+
+	"bakegio/ds"
+)
+
+func (a *App) live(gtx layout.Context) layout.Dimensions {
+	gap := unit.Dp(20)
+	return layout.Flex{}.Layout(gtx,
+		layout.Flexed(0.5, func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+				layout.Rigid(a.heroCard),
+				layout.Rigid(ds.Sp(0, gap)),
+				layout.Flexed(1, a.activityCard),
+			)
+		}),
+		layout.Rigid(ds.Sp(gap, 0)),
+		layout.Flexed(0.5, func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+				layout.Rigid(a.questStrip),
+				layout.Rigid(ds.Sp(0, gap)),
+				layout.Rigid(a.ordersCard),
+				layout.Rigid(ds.Sp(0, gap)),
+				layout.Flexed(1, a.resistCard),
+			)
+		}),
+	)
+}
+
+func (a *App) heroCard(gtx layout.Context) layout.Dimensions {
+	th, h := a.th, a.fx.Hero
+	return ds.Card{Pad: 20}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+			// identity row
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+					layout.Rigid(a.emblem),
+					layout.Rigid(ds.Sp(16, 0)),
+					layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+						return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+							layout.Rigid(th.L(th.TitleXL(), h.Name)),
+							layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+								return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+									layout.Rigid(th.L(th.Strong().With(th.P.AccentText), h.Class)),
+									layout.Rigid(th.L(th.BodyText().With(th.P.Text3), "  ·  ")),
+									layout.Rigid(th.L(th.Strong().With(th.P.Text2), fmt.Sprintf("Level %d", h.Level))),
+								)
+							}),
+						)
+					}),
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						return layout.Flex{Axis: layout.Vertical, Alignment: layout.End}.Layout(gtx,
+							layout.Rigid(th.L(th.Overline(), "AREA")),
+							layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+								return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+									layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+										return layout.Inset{Right: 6}.Layout(gtx, ds.IconPin.Widget(16, th.P.Accent))
+									}),
+									layout.Rigid(th.L(th.Strong(), h.Area)),
+								)
+							}),
+							layout.Rigid(ds.Sp(0, 6)),
+							layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+								return ds.Chip{Label: "WALKING TO COLD PLAINS", Color: th.P.Info, Icon: ds.IconArrow}.Layout(gtx, th)
+							}),
+						)
+					}),
+				)
+			}),
+			layout.Rigid(ds.HRule(th, 14)),
+			layout.Rigid(a.meter(ds.IconHeart, th.P.LifeHi, "Life", fmt.Sprintf("%d / %d", h.Life, h.MaxLife),
+				ds.ProgressBar{Value: float32(h.Life) / float32(h.MaxLife), Lo: th.P.Life, Hi: th.P.LifeHi, Height: 12})),
+			layout.Rigid(ds.Sp(0, 10)),
+			layout.Rigid(a.meter(ds.IconDrop, th.P.ManaHi, "Mana", fmt.Sprintf("%d / %d", h.Mana, h.MaxMana),
+				ds.ProgressBar{Value: float32(h.Mana) / float32(h.MaxMana), Lo: th.P.Mana, Hi: th.P.ManaHi, Height: 12})),
+			layout.Rigid(ds.Sp(0, 10)),
+			// XP for clvl 4: 3,750 at level 4, 7,875 at level 5 (1.14d experience table)
+			layout.Rigid(a.meter(ds.IconStar, th.P.AccentText, "Experience", "6,330 / 7,875",
+				ds.ProgressBar{Value: (6330 - 3750) / float32(7875-3750), Lo: th.P.XP, Hi: th.P.XPHi, Height: 8, Segments: 10})),
+			layout.Rigid(ds.HRule(th, 14)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				stat := func(s ds.Stat) layout.FlexChild {
+					return layout.Flexed(1, func(gtx layout.Context) layout.Dimensions { return s.Layout(gtx, th) })
+				}
+				return layout.Flex{}.Layout(gtx,
+					stat(ds.Stat{Icon: ds.IconSkull, Tint: th.P.Bad, Label: "KILLS", Value: "142", Sub: "38 per hour"}),
+					stat(ds.Stat{Icon: ds.IconCoin, Tint: th.P.AccentText, Label: "GOLD", Value: comma(h.Gold), Sub: comma(h.StashGold) + " in stash"}),
+					stat(ds.Stat{Icon: ds.IconShield, Tint: th.P.Text2, Label: "DEFENSE", Value: fmt.Sprint(h.Stats.Defense), Sub: "block 0%"}),
+					stat(ds.Stat{Icon: ds.IconSword, Tint: th.P.Text2, Label: "DAMAGE", Value: fmt.Sprintf("%d–%d", h.Stats.Damage.Min, h.Stats.Damage.Max), Sub: "Fire Bolt rank 3"}),
+				)
+			}),
+		)
+	})
+}
+
+// emblem is the class medallion: a gold ring with a dark inner disc and the class mark.
+func (a *App) emblem(gtx layout.Context) layout.Dimensions {
+	th := a.th
+	s := gtx.Dp(68)
+	r := image.Rect(0, 0, s, s)
+	ds.Glow(gtx.Ops, r, s/2, gtx.Dp(10), ds.A(th.P.Accent, .22))
+	ds.VGradient(gtx.Ops, r, s/2, ds.Hex("f0d47e"), ds.Hex("6e5418"))
+	in := r.Inset(gtx.Dp(3))
+	ds.VGradient(gtx.Ops, in, in.Dx()/2, ds.Hex("2a2219"), ds.Hex("0e0b08"))
+	ds.Stroke(gtx.Ops, in.Inset(gtx.Dp(4)), in.Dx()/2-gtx.Dp(4), 1, ds.A(th.P.Accent, .35))
+	ds.Offset(gtx, (s-gtx.Dp(34))/2, (s-gtx.Dp(34))/2, ds.IconSparkle.Widget(34, th.P.ManaHi))
+	return layout.Dimensions{Size: r.Max}
+}
+
+func (a *App) meter(ic ds.Icon, tint color.NRGBA, label, value string, bar ds.ProgressBar) layout.Widget {
+	th := a.th
+	return func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Inset{Right: 8}.Layout(gtx, ic.Widget(16, tint))
+			}),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				gtx.Constraints.Min.X = gtx.Dp(84)
+				return th.Label(gtx, th.Muted().With(th.P.Text2).Sized(13), label)
+			}),
+			layout.Flexed(1, func(gtx layout.Context) layout.Dimensions { return bar.Layout(gtx, th) }),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				gtx.Constraints.Min.X = gtx.Dp(104)
+				return th.Label(gtx, th.Num().Aligned(text.End), value)
+			}),
+		)
+	}
+}
+
+type logLine struct {
+	at    string
+	icon  ds.Icon
+	tint  color.NRGBA
+	spans []span
+}
+
+type span struct {
+	s string
+	c color.NRGBA
+	w font.Weight
+}
+
+func (a *App) activityCard(gtx layout.Context) layout.Dimensions {
+	th := a.th
+	t, t2 := th.P.Text, th.P.Text2
+	lines := []logLine{
+		{"19:41:07", ds.IconArrow, th.P.Info, []span{{"Walking to ", t2, font.Normal}, {"Cold Plains", t, font.SemiBold}, {" for the next order", t2, font.Normal}}},
+		{"19:40:52", ds.IconCoin, th.P.AccentText, []span{{"Sold 3 items to Akara for ", t2, font.Normal}, {"412 gold", th.P.AccentText, font.SemiBold}}},
+		{"19:39:30", ds.IconSparkle, th.P.QMagic, []span{{"Found ", t2, font.Normal}, {"Fortified Ring of Life", th.P.QMagic, font.SemiBold}, {" in Blood Moor", t2, font.Normal}}},
+		{"19:38:12", ds.IconSkull, th.P.Bad, []span{{"Cleared ", t2, font.Normal}, {"Blood Moor", t, font.SemiBold}, {": 23 kills, no deaths", t2, font.Normal}}},
+		{"19:36:45", ds.IconHeart, th.P.LifeHi, []span{{"Drank a healing potion at ", t2, font.Normal}, {"41% life", th.P.Warn, font.SemiBold}}},
+		{"19:31:02", ds.IconFlag, th.P.Good, []span{{"Order started: ", t2, font.Normal}, {"Farm Blood Moor for 10 min", t, font.SemiBold}}},
+	}
+	return ds.Card{Title: "Activity", Icon: ds.IconClock, Trailing: th.L(th.Muted(), "last 10 minutes")}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		kids := make([]layout.FlexChild, 0, len(lines))
+		for i, l := range lines {
+			i, l := i, l
+			kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				h := gtx.Dp(40)
+				w := gtx.Constraints.Max.X
+				if i%2 == 0 {
+					ds.Fill(gtx.Ops, image.Rect(0, 0, w, h), gtx.Dp(6), ds.A(th.P.Text, .025))
+				}
+				g := gtx
+				g.Constraints = layout.Exact(image.Pt(w, h))
+				layout.Inset{Left: 10, Right: 10}.Layout(g, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							gtx.Constraints.Min.X = gtx.Dp(74)
+							return th.Label(gtx, th.Stamp(), l.at)
+						}),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return layout.Inset{Right: 10}.Layout(gtx, l.icon.Widget(15, l.tint))
+						}),
+						layout.Rigid(a.spans(l.spans)),
+					)
+				})
+				return layout.Dimensions{Size: image.Pt(w, h)}
+			}))
+		}
+		kids = append(kids, layout.Flexed(1, ds.Grow), layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{}.Layout(gtx,
+				layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+					return layout.Inset{Top: 8}.Layout(gtx, th.L(th.Muted(), "6 of 214 events · newest first"))
+				}),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					return ds.Button{Kind: ds.Ghost, Small: true, Label: "Full log", Icon: ds.IconArrow, Click: &a.fullLog}.Layout(gtx, th)
+				}),
+			)
+		}))
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+	})
+}
+
+// spans lays out a single line of differently styled runs (Gio has no rich-text label: one Label per run).
+func (a *App) spans(ss []span) layout.Widget {
+	th := a.th
+	return func(gtx layout.Context) layout.Dimensions {
+		gtx.Constraints.Min.Y = 0 // a Middle-aligned parent passes its height down; keep the line's own
+		kids := make([]layout.FlexChild, len(ss))
+		for i, s := range ss {
+			s := s
+			st := th.BodyText().With(s.c).Weighted(s.w).Lines(1)
+			st.LineH = 0
+			kids[i] = layout.Rigid(th.L(st, s.s))
+		}
+		return layout.Flex{Alignment: layout.Baseline}.Layout(gtx, kids...)
+	}
+}
+
+func (a *App) questStrip(gtx layout.Context) layout.Dimensions {
+	th := a.th
+	return ds.Card{Title: "Quests", Icon: ds.IconQuest, Trailing: func(gtx layout.Context) layout.Dimensions {
+		return ds.Button{Kind: ds.Ghost, Small: true, Label: "Open board", Icon: ds.IconArrow, Click: &a.viewBoard}.Layout(gtx, th)
+	}}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+			// info row: training
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return a.tintRow(gtx, th.P.Info, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return layout.Inset{Right: 10}.Layout(gtx, ds.IconInfo.Widget(18, th.P.Info))
+						}),
+						layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+							return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+								layout.Rigid(a.spans([]span{{"Training: ", th.P.Info, font.SemiBold}, {"Sisters to the Slaughter opens at clvl 10", th.P.Text, font.Normal}})),
+								layout.Rigid(th.L(th.Muted(), "you are clvl 4 · about 6 levels to go")),
+							)
+						}),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(96), gtx.Dp(36)))
+							return layout.Flex{Axis: layout.Vertical, Alignment: layout.End}.Layout(gtx,
+								layout.Rigid(th.L(th.Num().Sized(13).With(th.P.Text2), "4 / 10")),
+								layout.Rigid(ds.Sp(0, 5)),
+								layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+									return ds.ProgressBar{Value: .4, Lo: ds.Hex("2f5f93"), Hi: th.P.Info, Height: 6}.Layout(gtx, th)
+								}),
+							)
+						}),
+					)
+				})
+			}),
+			layout.Rigid(ds.Sp(0, 10)),
+			// action row: Den of Evil ready
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return a.tintRow(gtx, th.P.Accent, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return layout.Inset{Right: 10}.Layout(gtx, ds.IconFlag.Widget(18, th.P.AccentText))
+						}),
+						layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+							return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+								layout.Rigid(a.spans([]span{{"Den of Evil", th.P.AccentText, font.SemiBold}, {" is ready", th.P.Text, font.Normal}})),
+								layout.Rigid(th.L(th.Muted(), "Clear the Den and report to Akara · 8–15 min · routine")),
+							)
+						}),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return ds.Button{Kind: ds.Primary, Label: "Start", Icon: ds.IconPlay, Click: &a.start}.Layout(gtx, th)
+						}),
+					)
+				})
+			}),
+		)
+	})
+}
+
+// tintRow is an inset row tinted with c and a 3 px accent bar on the left.
+func (a *App) tintRow(gtx layout.Context, c color.NRGBA, w layout.Widget) layout.Dimensions {
+	th := a.th
+	return ds.Card{Flat: true, Pad: 12, Accent: c}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		return layout.Inset{Left: 6}.Layout(gtx, w)
+	})
+}
+
+func (a *App) ordersCard(gtx layout.Context) layout.Dimensions {
+	th, h := a.th, a.fx.Hero
+	return ds.Card{Title: "Orders", Icon: ds.IconFlag, Trailing: func(gtx layout.Context) layout.Dimensions {
+		return ds.Button{Kind: ds.Secondary, Small: true, Label: "Add order", Icon: ds.IconPlus, Click: &a.addOrder}.Layout(gtx, th)
+	}}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		row := func(n int, text string, now bool) layout.FlexChild {
+			return layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Inset{Bottom: 8}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							s := gtx.Dp(26)
+							r := image.Rect(0, 0, s, s)
+							c := th.P.Text3
+							if now {
+								c = th.P.AccentText
+								ds.Fill(gtx.Ops, r, s/2, ds.Mix(th.P.Surface1, th.P.Accent, .2))
+							}
+							ds.Stroke(gtx.Ops, r, s/2, 1, ds.A(c, .5))
+							gg := gtx
+							gg.Constraints = layout.Exact(r.Max)
+							layout.Center.Layout(gg, th.L(th.Num().Sized(12).With(c), fmt.Sprint(n)))
+							return layout.Dimensions{Size: r.Max}
+						}),
+						layout.Rigid(ds.Sp(12, 0)),
+						layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+							if !now {
+								return th.Label(gtx, th.BodyText().With(th.P.Text2), text)
+							}
+							return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+								layout.Rigid(th.L(th.Strong(), text)),
+								layout.Rigid(ds.Sp(0, 6)),
+								layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+									return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+										layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+											return ds.ProgressBar{Value: .4, Lo: th.P.XP, Hi: th.P.XPHi, Height: 6}.Layout(gtx, th)
+										}),
+										layout.Rigid(ds.Sp(10, 0)),
+										layout.Rigid(th.L(th.Num().Sized(12).With(th.P.Text2), "12 of 30 min")),
+									)
+								}),
+							)
+						}),
+						layout.Rigid(ds.Sp(12, 0)),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							if now {
+								return ds.Chip{Label: "NOW", Color: th.P.Good}.Layout(gtx, th)
+							}
+							return ds.Chip{Label: "QUEUED", Color: th.P.Text3}.Layout(gtx, th)
+						}),
+					)
+				})
+			})
+		}
+		kids := []layout.FlexChild{row(1, h.Goal.Text, true)}
+		for i, q := range h.Queue {
+			kids = append(kids, row(i+2, q, false))
+		}
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+	})
+}
+
+func (a *App) resistCard(gtx layout.Context) layout.Dimensions {
+	th, rs := a.th, a.fx.Hero.Stats.Resists
+	return ds.Card{Title: "Resistances", Icon: ds.IconShield, Trailing: th.L(th.Muted(), "for Blood Moor")}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		res := func(name string, v int, c color.NRGBA) layout.FlexChild {
+			return layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+				return layout.Inset{Right: 10}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+								layout.Flexed(1, th.L(th.Overline(), name)),
+								layout.Rigid(th.L(th.Num().With(resColor(th, v)), fmt.Sprintf("%+d%%", v))),
+							)
+						}),
+						layout.Rigid(ds.Sp(0, 6)),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return ds.ProgressBar{Value: float32(max(v, 0)) / 75, Lo: ds.Mix(c, ds.Hex("000000"), .45), Hi: c, Height: 6}.Layout(gtx, th)
+						}),
+					)
+				})
+			})
+		}
+		at := a.fx.Hero.Stats.Attrs
+		attr := func(k string, v int) layout.FlexChild {
+			return layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Baseline}.Layout(gtx,
+					layout.Rigid(th.L(th.Overline(), k)),
+					layout.Rigid(ds.Sp(8, 0)),
+					layout.Rigid(th.L(th.Num().Sized(15), fmt.Sprint(v))),
+				)
+			})
+		}
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{}.Layout(gtx,
+					res("FIRE", rs.Fire, ds.Hex("e0703a")),
+					res("COLD", rs.Cold, ds.Hex("6fb6e8")),
+					res("LIGHTNING", rs.Light, ds.Hex("e8d25a")),
+					res("POISON", rs.Poison, ds.Hex("7cc45e")),
+				)
+			}),
+			layout.Rigid(ds.Sp(0, 14)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return a.tintRow(gtx, th.P.Warn, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return layout.Inset{Right: 10}.Layout(gtx, ds.IconInfo.Widget(16, th.P.Warn))
+						}),
+						layout.Flexed(1, th.L(th.BodyText().With(th.P.Text2), a.fx.Hero.Stats.Readiness.Reason)),
+					)
+				})
+			}),
+			layout.Rigid(ds.HRule(th, 12)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{}.Layout(gtx, attr("STRENGTH", at.Str), attr("DEXTERITY", at.Dex), attr("VITALITY", at.Vit), attr("ENERGY", at.Energy))
+			}),
+		)
+	})
+}
+
+func resColor(th *ds.Theme, v int) color.NRGBA {
+	switch {
+	case v < 0:
+		return th.P.Bad
+	case v < 20:
+		return th.P.Warn
+	}
+	return th.P.Text
+}
