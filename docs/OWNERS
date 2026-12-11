@@ -609,6 +609,7 @@ internal/boss/act3.go  credit-runner  w-act3
 internal/boss/act3.go  credit-runner  w-act3b
 internal/boss/act3_test.go  credit-runner  w-act3
 internal/boss/act3_test.go  credit-runner  w-act3b
+internal/boss/act4_test.go  credit-runner  wseals
 internal/boss/act5.go  credit-runner  w-act5
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
@@ -624,7 +625,10 @@ internal/boss/run.go  credit-runner  andystage
 internal/boss/run.go  credit-runner  townbuycure
 internal/boss/run.go  credit-runner  w-act3b
 internal/boss/script.go  credit-runner  w-act3b
+internal/boss/seals.go  credit-runner  wseals
+internal/boss/seals_alive_test.go  credit-runner  wseals
 internal/boss/sim_test.go  credit-runner  w-act5
+internal/boss/sim_test.go  credit-runner  wseals
 internal/boss/types.go  credit-runner  hcwire
 internal/boss/waves.go  credit-runner  w-act5
 internal/boss/waves_test.go  credit-runner  w-act5
