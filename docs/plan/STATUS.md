@@ -372,6 +372,8 @@
 | flakes2 | proposed | - | `cmd/d2dview/pacing_test.go`<br>`backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
+| lifegate | proposed | - | `docs/research/band-life-gate-prior-art-2026-12-11.md` | - |
+| precheck | proposed | - | `tools/night-precheck.sh`<br>`tools/night-precheck_test.sh` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -436,14 +438,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4314611a1 12-11 13:45 `Merge agent/precheck: Merge branch 'main' into precheck` (precheck)
+- 5d5b5ca9c 12-11 13:44 `Merge branch 'main' into precheck` (-)
+- dadaf9e3f 12-11 13:42 `Merge agent/lifegate: lifegate: prior art for the Tamoe/Pit 2 band life gate (docs only)` (lifegate)
+- 1755daa26 12-11 13:41 `Merge branch 'main' into lifegate` (-)
 - 95bb14d18 12-11 13:31 `Merge agent/oraclenight: Merge branch 'main' into oraclenight` (oraclenight)
 - d4bc4b9fc 12-11 13:30 `Merge branch 'main' into oraclenight` (-)
 - 5a891078c 12-11 13:26 `Merge agent/flakes2: Merge branch 'main' into flakes2` (flakes2)
 - 768ec3f12 12-11 13:25 `Merge branch 'main' into flakes2` (-)
 - f4d2d4e25 12-11 13:22 `Merge agent/ownercheck2: ownercheck2: owner checklist quotes the current drill paste block (docs only)` (ownercheck2)
 - 6820e205b 12-11 13:22 `Merge agent/imbuefix: Merge branch 'main' into 62615` (imbuefix)
-- 2f2ae5212 12-11 13:20 `Merge branch 'main' into ownercheck2` (-)
-- d64d179a0 12-11 13:20 `Merge branch 'main' into 62615` (-)
-- 60e35a110 12-11 13:20 `Merge agent/stack19map2: Merge branch 'main' into stack19map2` (stack19map2)
-- 02fcabfcf 12-11 13:18 `Merge branch 'main' into stack19map2` (-)
 <!-- statusgen:end -->

@@ -46,6 +46,8 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into precheck <!--sg:agent/precheck-->
+- lifegate: prior art for the Tamoe/Pit 2 band life gate (docs only) <!--sg:agent/lifegate-->
 - Merge branch 'main' into oraclenight <!--sg:agent/oraclenight-->
 - Merge branch 'main' into flakes2 <!--sg:agent/flakes2-->
 - ownercheck2: owner checklist quotes the current drill paste block (docs only) <!--sg:agent/ownercheck2-->
