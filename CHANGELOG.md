@@ -46,6 +46,8 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate) <!--sg:agent/prnext4-->
+- h6stall: stand-in soaks h6 stall addendum (docs only) <!--sg:agent/h6stall-->
 - docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only) <!--sg:agent/councilverify2-->
 - docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G) <!--sg:agent/h6diag-->
 - lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts) <!--sg:agent/lp4fix2-->
