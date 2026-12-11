@@ -386,6 +386,7 @@
 | 65900 | proposed | - | `docs/process/g1-evidence-options-2026-12-11.md` | - |
 | quietworker | proposed | - | `docs/process/quiet-worker-options-2026-12-11.md` | - |
 | waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
+| paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -450,6 +451,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60207b284 12-11 14:46 `Merge agent/paladinplan: Merge branch 'main' into paladinplan` (paladinplan)
+- 57d6f374c 12-11 14:45 `Merge branch 'main' into paladinplan` (-)
 - 14e38686c 12-11 14:38 `Merge agent/quietworker: Merge branch 'main' into quietworker` (quietworker)
 - 223a8c941 12-11 14:38 `Merge agent/waypoints: Merge branch 'main' into waypoints` (waypoints)
 - eae8716f6 12-11 14:36 `Merge branch 'main' into quietworker` (-)
@@ -458,6 +461,4 @@
 - 44dc66603 12-11 14:30 `Merge agent/timingaudit: Merge branch 'main' into timingaudit` (timingaudit)
 - dabd727af 12-11 14:30 `Merge agent/roadguard: roadguard: road guard vs Catacombs analysis (docs only)` (roadguard)
 - fb72a0dc3 12-11 14:29 `Merge agent/gatesdesign2: 66000 docs: correct merc wiring facts in farm gates design note` (gatesdesign2)
-- 6d961136d 12-11 14:25 `Merge branch 'main' into g1options` (-)
-- 74774b95c 12-11 14:25 `Merge branch 'main' into timingaudit` (-)
 <!-- statusgen:end -->
