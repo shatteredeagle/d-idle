@@ -258,6 +258,14 @@
 | andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
 | brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
 | standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
+| baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
+| gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
+| mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
+| baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
+| gidverify | proposed | - | `docs/probes/gidbinn-pr-verification-2026-12-10.md` | - |
+| prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
+| uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
+| gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -328,14 +336,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 60745479b 12-10 20:35 `Merge agent/brokehero: Merge branch 'main' into brokehero` (brokehero)
-- 630ed33df 12-10 20:35 `Merge agent/mercsell: Merge branch 'main' into mercsell` (mercsell)
-- 1fe2507c6 12-10 20:33 `Merge branch 'main' into brokehero` (-)
-- 198f65019 12-10 20:33 `Merge branch 'main' into mercsell` (-)
-- e79b8a3f7 12-10 20:30 `Merge agent/g1meaning: Merge branch 'main' into g1meaning` (g1meaning)
-- 6017a1835 12-10 20:28 `Merge branch 'main' into g1meaning` (-)
-- 157ea6a72 12-10 20:26 `Merge agent/standin: Merge branch 'main' into standin` (standin)
-- 3f8ae00b3 12-10 20:25 `Merge branch 'main' into standin` (-)
-- 6c0d4b07d 12-10 20:22 `Merge agent/m4evid: Merge branch 'main' into m4evid` (m4evid)
-- 339fbed82 12-10 20:21 `Merge branch 'main' into m4evid` (-)
+- 4855a1cc6 12-10 21:32 `Merge agent/fluttermac: Merge branch 'main' into fluttermac` (fluttermac)
+- 30a70654f 12-10 21:31 `Merge branch 'main' into fluttermac` (-)
+- 2dfa732bb 12-10 21:25 `Merge agent/uifair: Merge branch 'main' into uifair` (uifair)
+- f75394f43 12-10 21:24 `Merge branch 'main' into uifair` (-)
+- 068206c4d 12-10 21:22 `Merge agent/gidfix: Merge branch 'main' into gidfix` (gidfix)
+- 74d33caed 12-10 21:21 `Merge branch 'main' into gidfix` (-)
+- 0da6f37ae 12-10 21:19 `Merge agent/prwatch: docs: CodeRabbit round 1 note for upstream PR 1041` (prwatch)
+- f8cac5d01 12-10 21:19 `Merge agent/gidverify: Merge branch 'main' into gidverify` (gidverify)
+- 8c462e583 12-10 21:17 `Merge branch 'main' into prwatch` (-)
+- 6bc776f5b 12-10 21:17 `Merge branch 'main' into gidverify` (-)
 <!-- statusgen:end -->
