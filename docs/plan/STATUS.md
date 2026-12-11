@@ -362,6 +362,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7ad4d1e0d 12-11 01:15 `Merge agent/ideas4: Merge branch 'main' into ideas4` (ideas4)
+- 5aafee603 12-11 01:09 `Merge branch 'main' into ideas4` (-)
 - fb3e30b1e 12-11 01:04 `Merge agent/w-gidskip: Merge branch 'main' into gidskip` (w-gidskip)
 - e1bc4aac5 12-11 01:02 `Merge branch 'main' into gidskip` (-)
 - 9649d51e7 12-11 01:01 `Merge agent/gidgverify: docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES` (gidgverify)
@@ -370,6 +372,4 @@
 - 7a993a0f0 12-11 00:55 `Merge agent/w-act2chain: Merge origin/main` (w-act2chain)
 - e9c17aac2 12-11 00:50 `Merge origin/main` (-)
 - 0bb3d761e 12-11 00:40 `Merge agent/w-act3chain: Merge origin/main` (w-act3chain)
-- 8f159338d 12-11 00:35 `Merge origin/main` (-)
-- 9dee5e16d 12-11 00:35 `Merge agent/w-act3chain into agent/w-gidskip; quest goldens regenerated (Ormus hand-in plus autoStart never)` (w-act3chain)
 <!-- statusgen:end -->
