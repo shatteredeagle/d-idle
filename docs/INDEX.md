@@ -1752,6 +1752,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [survival-holdout4-2026-11-19.md](probes/survival-holdout4-2026-11-19.md): Survival A/B holdout 4: Sorceress screen, Paladin seeds 8 (2026-11-19/20) (status: current (card survhold4). Tags: V verified (builder logs, `abreport -death-slack 1 -chicken-slack 1...)
 - [survival-holdout5-2026-11-21.md](probes/survival-holdout5-2026-11-21.md): Survival A/B holdout 5: Sorceress 8 fresh seeds, Paladin 2 (2026-11-21) (status: current (card survhold8). Tags: V verified (abreport and bot logs of this run), I inferred....)
 - [t0drill.md](probes/t0drill.md): T0 drill: phase B commands (NOT run in phase A)
+- [tapskip-xp-sign-2026-12-11.md](probes/tapskip-xp-sign-2026-12-11.md): w-tapskip: does it cost XP? Sign, size and the morning read (2026-12-11) (status: current, docs only (card tapsign, task 65220; the brief said 66800, `new_task.py` allocated the next free...)
 - [teleport-nav-2026-12-01.md](probes/teleport-nav-2026-12-01.md): Teleport hop does not move the hero: cause and fix, 2026-12-01
 - [teleport-proof-2026-12-01.md](probes/teleport-proof-2026-12-01.md): Teleport proof diagnosis, 2026-12-01
 - [test-characters.md](probes/test-characters.md): Test characters created by agents (provenance log) (status: current. One line per character an agent created on a lab slot or in a container (PROVENANCE RULE of the...)
