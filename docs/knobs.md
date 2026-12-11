@@ -526,7 +526,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.reserveGold | 30 | 0..200 | gold | 0 | 2 | Never spend below this on potions. |
 | resource.potionGoldPct | 80 | 30..100 | % | 30 | 1 | Share of spendable gold potions may take when not poor. |
 | resource.hpFirst | 3 | 1..6 | count | 1 | 12 | Healing potions bought before any mana potion. |
-| resource.mpFirst | 2 | 0..6 | count | 0 | 3 | Mana potions bought for casters after the first healing potions. |
+| resource.mpFirst | 2 | 0..6 | count | 0 | 4 | Mana potions bought for casters after the first healing potions. |
 | resource.tripHPMin | 1 | 0..4 | count | 0 | 2 | Town trip when healing potions are at or below this. |
 | resource.tripMPMin | 0 | 0..4 | count | 0 | 1 | Town trip (casters) when mana potions are at or below this. |
 | resource.tripMinGold | 60 | 30..300 | gold | 30 | 2 | Below this gold a potion trip is futile. |

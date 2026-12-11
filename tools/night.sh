@@ -3,7 +3,7 @@
 #   tools/night.sh pin    [--dry] [--force]   22:00: advance the night worktree to origin/main, check, record the engine commit
 #   tools/night.sh soak   [--dry] [--go]      arm the Linux stand-in soak (tools/linuxsoak-launch.sh; START_AT=HH:MM, default 00:00)
 #   tools/night.sh flip   [--dry] [--go] [--force]  23:30: point d2d.current at the shipped build (rollback printed)
-#   tools/night.sh drain  [--dry] [--go]      recert drain (NIGHT_SLOTS, default 3), waits for 00:00 itself; refuses after 00:20 EST (Sorceress needs 490 min)
+#   tools/night.sh drain  [--dry] [--go]      recert drain (NIGHT_SLOTS, default 3), waits for 00:00 itself; refuses after 00:20 EST (Sorceress needs 490 min; not with ANDY_CLASS=paladin)
 #   tools/night.sh status                     load, disk, registered agents, soak dirs, Mac run-F tail, next step
 # --dry only prints and checks. Nothing starts or changes without its explicit flag (--go, or pin which edits only the night
 # worktree). Nothing is ever killed. The night id (the date the window ends, EST) names tonight's folders: the soak run
@@ -115,11 +115,24 @@ cmd_flip() {
 	say "now -> $(readlink "$link"); the first night run is the live smoke; roll back if it does not start"
 }
 
+# The label needs a clean tree and a cut commit on main (run-labels.md): print one line, never refuse (the owner reads the dry run)
+tree_check() {
+	local wt=$NIGHT_WT head dirty pinned
+	[ -e "$wt/.git" ] || { say "tree: $wt is not a worktree (cannot check the label)"; return; }
+	head=$(git -C "$wt" rev-parse HEAD); dirty=$(git -C "$wt" status --porcelain | wc -l | tr -d ' ')
+	pinned=$(cat "$NIGHT_CACHE/night-engine-commit.txt" 2>/dev/null || true)
+	if [ "$dirty" != 0 ]; then say "NO-GO tree: $dirty uncommitted or untracked paths in $wt: runs read Unverified"
+	elif ! git -C "$wt" merge-base --is-ancestor "$head" origin/main 2>/dev/null; then say "NO-GO tree: HEAD ${head:0:9} is not an ancestor of origin/main (as of the last fetch): runs read Unverified"
+	elif [ -n "$pinned" ] && [ "$pinned" != "$head" ]; then say "NO-GO tree: HEAD ${head:0:9} differs from night-engine-commit.txt ${pinned:0:9}"
+	else say "tree: clean, HEAD ${head:0:9} is an ancestor of origin/main (as of the last fetch): Earned is possible"; fi
+}
+
 cmd_drain() {
 	local m; m=$(now_min)
 	say "drain: recert drain on the shipped engine (EST $(est +%H:%M))"
 	# 00:20 to 08:30: a Sorceress run (490 min) can no longer finish before the window end
-	if [ "$m" -ge 20 ] && [ "$m" -lt 510 ]; then die "after 00:20 EST: a Sorceress slot needs 490 min and the window ends 08:30, so it cannot start now"; fi
+	# ANDY_CLASS=paladin has no 490 min rule: andyrecert.sh refuses a start that cannot finish (ANDY_HERO_PAL_MIN)
+	if [ "$m" -ge 20 ] && [ "$m" -lt 510 ] && [ "$(echo "${ANDY_CLASS:-}" | tr 'A-Z' 'a-z')" != paladin ]; then die "after 00:20 EST: a Sorceress slot needs 490 min and the window ends 08:30, so it cannot start now"; fi
 	local id andy; id=${NIGHT_ID:-$(night_id)}; andy=$NIGHT_ANDY_BASE/night-$id
 	if [ -d "$andy" ] && [ -n "$(ls -A "$andy" 2>/dev/null)" ]; then
 		die "$andy already holds runs (done seeds would be skipped silently). Move it: mv $andy $andy-$(est +%m%d)-old"
@@ -130,6 +143,7 @@ cmd_drain() {
 	export PG_D2D_BIN=$LABFORK/bin/$NIGHT_ENGINE PG_DATA=$HOME/d2d-lab/data PG_HERO_CORPUS=$HOME/d2d-lab/hero-corpus
 	say "LABFORK=$LABFORK PG_D2D_BIN=$PG_D2D_BIN PG_DATA=$PG_DATA PG_HERO_CORPUS=$PG_HERO_CORPUS"
 	[ "$(readlink "$LABFORK/bin/d2d.current" || true)" = "$NIGHT_ENGINE" ] || say "WARN d2d.current is not the shipped build (flip not done)"
+	tree_check
 	say "tools/provingground/andyrecert.sh drain --dry"
 	"$repo/tools/provingground/andyrecert.sh" drain --dry || die "drain --dry failed"
 	# the drain waits for 00:00 itself, so the ttl runs from arming to 08:35 EST (a fixed 31000 s would cut a 00:00 start at 08:06)

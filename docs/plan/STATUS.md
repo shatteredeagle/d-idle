@@ -355,6 +355,7 @@
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| stall6111 | proposed | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
 | stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
 | roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
 | soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
@@ -389,6 +390,11 @@
 | waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
 | paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
+| rowmetrics | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/testdata/rowmetrics`<br>`tools/morning.sh`<br>`tools/ci/check.sh` | - |
+| paladintools | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
+| akaraheal | proposed | - | `internal/town` | - |
+| ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -453,14 +459,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 26d7d0934 12-11 15:42 `Merge agent/prnext7: Merge branch 'main' into 62609` (prnext7)
-- 834af3967 12-11 15:41 `Merge branch 'main' into 62609` (-)
-- 95a60aa58 12-11 14:48 `Merge agent/levers: Merge branch 'main' into levers` (levers)
-- 9bd90d823 12-11 14:46 `Merge branch 'main' into levers` (-)
-- 60207b284 12-11 14:46 `Merge agent/paladinplan: Merge branch 'main' into paladinplan` (paladinplan)
-- 57d6f374c 12-11 14:45 `Merge branch 'main' into paladinplan` (-)
-- 14e38686c 12-11 14:38 `Merge agent/quietworker: Merge branch 'main' into quietworker` (quietworker)
-- 223a8c941 12-11 14:38 `Merge agent/waypoints: Merge branch 'main' into waypoints` (waypoints)
-- eae8716f6 12-11 14:36 `Merge branch 'main' into quietworker` (-)
-- 65a880010 12-11 14:36 `Merge branch 'main' into waypoints` (-)
+- 784ed306d 12-11 16:13 `Merge agent/rowmetrics: rowmetrics: per-hero recert row metrics script` (rowmetrics)
+- b3ed772d6 12-11 16:13 `Merge agent/paladintools: Merge branch 'main' into paladintools` (paladintools)
+- cdf12c243 12-11 16:10 `Merge branch 'main' into rowmetrics` (-)
+- 070d3fbd9 12-11 16:10 `Merge branch 'main' into paladintools` (-)
+- 1a6c7fc70 12-11 16:10 `Merge agent/barracksdesign: barracksdesign: L4/L5 design doc (docs-only)` (barracksdesign)
+- badf815f6 12-11 16:09 `Merge branch 'main' into barracksdesign` (-)
+- c0ac88918 12-11 16:08 `Merge agent/stall6111: Merge branch 'main' into 62603` (stall6111)
+- 2ede1a6e5 12-11 16:07 `Merge agent/ready018b: ready018b: 0.1.8 rc cut docs` (ready018b)
+- c34546a6d 12-11 16:06 `Merge branch 'main' into 62603` (-)
+- f0dd4e78b 12-11 16:06 `Merge branch 'main' into ready018b` (-)
 <!-- statusgen:end -->
