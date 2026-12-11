@@ -1,5 +1,8 @@
 # Mercenary is player-managed until the Andariel kill: spec and card set (2026-12-10)
 
+
+> status: CORRECTION 2026-12-11 (card mercprice): the "360" Desert price quoted below is impossible (the live hire paid 350; prices step 350, 402, 455, 507 ...), and the bot's "1000 gold" for the Act 2 hire is a purse gate, not a price (real Desert price 350 to 875 at clvl <= 20). Real ranges per act and difficulty: docs/research/merc-hire-price-correction-2026-12-11.md (V run of the hire reader's table model, docs/research/merc-hire-reader-2026-12-11.md). The rest of this doc stands.
+
 > status: spec, docs only (card mercspec, TASK-51500). Nothing built, nothing run live. Decision: owner 2026-12-10 "Mercenary, player manages at first, unlock auto revive at Andariel" (memory `d2-merc-player-managed-until-andariel`, S: outside the repo). Tags: V = read at the cited file:line in this tree or fetched, S = secondary doc or source, U = unverified. Classic 1.14d, not D2R; D2R-only facts are flagged. Companions: `docs/research/merc-and-sellprompt-2026-12-10.md` (#2819), `docs/research/earned-hero-broke-2026-12-10.md` (#2820), `docs/research/earned-run-player-standin-2026-12-10.md` (#2817).
 
 ## 0. Summary and what the decision does not say

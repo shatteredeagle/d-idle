@@ -298,6 +298,7 @@
 | gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
 | gatepre | proposed | - | `docs/probes/gate-precheck-group1-2026-12-11.md` | - |
 | gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
+| mercprice | proposed | - | `docs/research/merc-hire-price-correction-2026-12-11.md`<br>`docs/town.md`<br>`docs/items.md`<br>`docs/research/merc-player-managed-spec-2026-12-10.md`<br>`docs/research/merc-and-sellprompt-2026-12-10.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -367,14 +368,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a8ec1cd12 12-11 01:54 `Merge agent/gidgfix: gidgfix: record upstream PR 1043 (docs only)` (gidgfix)
+- 6129f3fac 12-11 01:52 `Merge branch 'main' into gidgfix` (-)
+- ff56c7855 12-11 01:52 `Merge agent/mercprice: mercprice: 360 hire price impossible, real ranges (docs only)` (mercprice)
+- 71e68dd7d 12-11 01:49 `Merge branch 'main' into mercprice` (-)
 - 699323b22 12-11 01:43 `Merge agent/w-stairs: Merge branch 'main' into wstairs` (w-stairs)
 - 9749a6dad 12-11 01:43 `Merge agent/hirereader: hirereader: merc hire window reader trace and spec (docs only)` (hirereader)
 - 408537766 12-11 01:40 `Merge branch 'main' into wstairs` (-)
 - 4112411ce 12-11 01:40 `Merge branch 'main' into hirereader` (-)
 - ae3ee504c 12-11 01:34 `Merge agent/gidgfix: Merge branch 'main' into gidgfix` (gidgfix)
 - 04080706d 12-11 01:33 `Merge agent/gatepre: Merge branch 'main' into gatepre` (gatepre)
-- e20258b77 12-11 01:30 `Merge origin/main` (-)
-- 444f52eaf 12-11 01:29 `Merge branch 'main' into gidgfix` (-)
-- 55109be41 12-11 01:29 `Merge branch 'main' into gatepre` (-)
-- d90eae0b7 12-11 01:25 `Merge agent/w-seals: Merge origin/main` (w-seals)
 <!-- statusgen:end -->

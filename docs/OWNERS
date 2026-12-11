@@ -314,6 +314,7 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
+docs/items.md  credit-runner  mercprice
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  dangerscore
 docs/knobs.md  credit-runner  gatekn2
@@ -544,6 +545,9 @@ docs/research/lab-storage-cleanup-log-2026-12-10.md  credit-runner  storagesurve
 docs/research/lab-storage-cleanup-pass2-2026-12-10.md  credit-runner  storagesurvey3
 docs/research/lab-storage-survey-2026-12-10.md  credit-runner  storagesurvey
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
+docs/research/merc-and-sellprompt-2026-12-10.md  credit-runner  mercprice
+docs/research/merc-hire-price-correction-2026-12-11.md  credit-runner  mercprice
+docs/research/merc-player-managed-spec-2026-12-10.md  credit-runner  mercprice
 docs/research/native-client-api-inventory-2026-12-10.md  credit-runner  apiinv
 docs/research/neo-barb-stall-2026-12-10.md  credit-runner  barbstall
 docs/research/next-upstream-prs-2026-12-10.md  credit-runner  gidfix
@@ -582,6 +586,7 @@ docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-quickstart.md  credit-runner  trayfix
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
+docs/town.md  credit-runner  mercprice
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalfix
