@@ -384,6 +384,7 @@
 | roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
 | timingaudit | proposed | - | `docs/process/timing-audit-2026-12-11.md` | - |
 | 65900 | proposed | - | `docs/process/g1-evidence-options-2026-12-11.md` | - |
+| waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -448,6 +449,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 223a8c941 12-11 14:38 `Merge agent/waypoints: Merge branch 'main' into waypoints` (waypoints)
+- 65a880010 12-11 14:36 `Merge branch 'main' into waypoints` (-)
 - 4f64cadae 12-11 14:30 `Merge agent/g1options: Merge branch 'main' into g1options` (g1options)
 - 44dc66603 12-11 14:30 `Merge agent/timingaudit: Merge branch 'main' into timingaudit` (timingaudit)
 - dabd727af 12-11 14:30 `Merge agent/roadguard: roadguard: road guard vs Catacombs analysis (docs only)` (roadguard)
@@ -456,6 +459,4 @@
 - 74774b95c 12-11 14:25 `Merge branch 'main' into timingaudit` (-)
 - ae4e07ca3 12-11 14:25 `Merge branch 'main' into roadguard` (-)
 - ac0498cc7 12-11 14:25 `Merge branch 'main' into gatesdesign2` (-)
-- 7b3d2ce72 12-11 14:14 `Merge agent/campaignflake: Merge branch 'main' into campaignflake` (campaignflake)
-- 9853ee800 12-11 14:12 `Merge branch 'main' into campaignflake` (-)
 <!-- statusgen:end -->
