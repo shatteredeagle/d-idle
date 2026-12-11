@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 67 | 51 | 0 | 0 | 3 | 0 | 9 | 76% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 136 | 109 | 7 | 0 | 7 | 0 | 12 | 80% | 2026-12-11 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-18 Upstream PRs (decomp) | 151 | 109 | 27 | 0 | 3 | 0 | 12 | 72% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
-| m-19 Watch screen and UI | 127 | 122 | 0 | 0 | 2 | 0 | 3 | 96% | 2026-12-11 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac, TASK-65216 videofpsfix |
+| m-19 Watch screen and UI | 128 | 122 | 0 | 0 | 2 | 0 | 4 | 95% | 2026-12-11 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac, TASK-65216 videofpsfix |
 | m-21 Bot core and arbiter | 164 | 133 | 3 | 0 | 16 | 0 | 9 | 81% | 2026-12-11 | 20 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 56 | 24 | 3 | 1 | 2 | 0 | 26 | 43% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
 | m-24 Research and reviews | 90 | 63 | 7 | 0 | 4 | 0 | 15 | 70% | 2026-12-11 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
