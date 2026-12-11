@@ -163,6 +163,8 @@ type Runner struct {
 	lootWalk atomic.Bool // true while walkBackLoot runs (LootWalking, for the watch minimap)
 
 	lastStep atomic.Int64 // wall-clock unix nanos of the last finished loop iteration (heartbeat for the d2bot watchdog)
+	noTimeAt time.Time    // noTimeLoop: game time of the last acting step
+	noTimeN  int
 
 	lastLogAt   atomic.Int64  // clock nanos of the last log record (stallguard.go)
 	lastStallAt atomic.Int64  // clock nanos of the last stall line
