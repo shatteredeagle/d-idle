@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"d2lod-bot/internal/questboard"
 	"d2lod-bot/internal/scenario"
 )
 
@@ -41,11 +42,19 @@ type tapper struct {
 	stopBase  map[string]int     // stops already spent when the budget was last re-armed (card tapperrearm)
 	spentAt   map[string]float64 // tapper second a chunk's stop budget was first seen spent
 	spentLvl  map[string]int     // hero level then (0: unknown)
+	board     *questboard.Board  // quest definitions: the kind (story, optional, unlock) says which quests a player may give up
+	dropped   map[string]bool    // "quest/chunk" of an optional quest given up after tapOptionalParks parks: never tapped again
 	t0        time.Time          // wall start, the clock of a run without a readable virtual clock
 }
 
 // tapRetryMax bounds the "Try again" taps of one run: a chunk the hero cannot do stays parked in the end.
 const tapRetryMax = 8
+
+// tapOptionalParks is the number of parks after which the player gives up an optional quest (kind "optional" in
+// data/questboard): a human who failed the Smith twice goes on with the story instead of paying for a third kit
+// (docs/research/earned-hero-broke-2026-12-10.md: 51 and 35 Smith attempts spent 24k gold and the hero never reached
+// Andariel solvent). A required (story) quest keeps the tapRetryMax Stops.
+const tapOptionalParks = 2
 
 // tapStopHardMax is the overall cap of Stop taps per chunk and run: re-arming never loops past it.
 const tapStopHardMax = 40
@@ -63,6 +72,8 @@ func newTapper(view, answer, token, quest string, chunks []string, log io.Writer
 	for _, c := range chunks {
 		t.chunks[c] = true
 	}
+	t.dropped = map[string]bool{}
+	t.board, _ = questboard.Load() // a failed load leaves every quest required: the old behaviour
 	return t
 }
 
@@ -133,7 +144,19 @@ func (t *tapper) now() float64 {
 // skipped says whether a campaign leaves this chunk alone after it stopped its park.
 func (t *tapper) skipped(quest, chunk string) bool {
 	k := quest + "/" + chunk
-	return t.spent(k) || t.now() < t.skipUntil[k]
+	return t.dropped[k] || t.spent(k) || t.now() < t.skipUntil[k]
+}
+
+// optional says whether the board's definitions mark the quest as optional; title is its name for the log.
+func (t *tapper) optional(quest string) (title string, ok bool) {
+	if t.board == nil {
+		return "", false
+	}
+	q, err := t.board.Quest(quest)
+	if err != nil || q.Kind != "optional" {
+		return "", false
+	}
+	return q.Title, true
 }
 
 // spent says whether the chunk's current stop budget is used up (or the hard cap is reached).
@@ -202,6 +225,10 @@ func (t *tapper) stopParked(ctx context.Context, quest, chunk, why string) strin
 	t.stops[k]++
 	t.skipUntil[k] = t.now() + t.skipFor()
 	tap := "stop " + chunk
+	if title, ok := t.optional(quest); ok && t.stops[k] >= tapOptionalParks {
+		t.dropped[k] = true
+		fmt.Fprintf(t.log, "%s tap: skipped optional quest %s after %d parks\n", time.Now().Format("15:04:05"), title, t.stops[k])
+	}
 	fmt.Fprintf(t.log, "%s board parked %s/%s: the player taps Stop and plays the other quests (stop %d of %d, skipped for %.0f s): %s\n", time.Now().Format("15:04:05"), quest, chunk, t.stops[k]-t.stopBase[k], tapRetryMax, t.skipFor(), why)
 	fmt.Fprintf(t.log, "%s tap %s: %s\n", time.Now().Format("15:04:05"), tap, t.post(ctx, "/api/quests/"+quest+"/cancel", chunk))
 	return tap

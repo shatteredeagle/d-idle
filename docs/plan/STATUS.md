@@ -255,6 +255,24 @@
 | apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
+| andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
+| brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
+| standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
+| baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
+| gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
+| tapskip | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
+| slintmac | proposed | - | `experiments/slint-mac/**`<br>`docs/research/ui-mac-window-slint-2026-12-10.md`<br>`docs/research/data/ui-mac-slint/**` | - |
+| baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
+| gidverify | proposed | - | `docs/probes/gidbinn-pr-verification-2026-12-10.md` | - |
+| prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
+| uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
+| gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
+| prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
+| briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
+| cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
+| meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
+| runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -325,14 +343,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- adcb144fe 12-10 20:08 `Merge agent/macbundle: Merge branch 'main' into macbundle` (macbundle)
-- 722f9bd9e 12-10 20:06 `Merge branch 'main' into macbundle` (-)
-- c82b36032 12-10 20:03 `Merge agent/bakecmp: Merge branch 'main' into bakecmp` (bakecmp)
-- 791e9b663 12-10 20:02 `Merge branch 'main' into bakecmp` (-)
-- a9b9b9ef7 12-10 20:02 `Merge agent/guirun: Merge branch 'main' into guirun` (guirun)
-- 58227d86b 12-10 20:01 `Merge branch 'main' into guirun` (-)
-- a3273a4b4 12-10 20:00 `Merge agent/gearschema: Merge branch 'main' into gearschema` (gearschema)
-- 7c57b57d7 12-10 19:59 `Merge branch 'main' into gearschema` (-)
-- 28d61e98a 12-10 19:58 `Merge agent/apiinv: Merge branch 'main' into apiinv` (apiinv)
-- 14db1d6ae 12-10 19:57 `Merge branch 'main' into apiinv` (-)
+- 103fbf3bb 12-10 22:12 `Merge agent/meshverify: meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES` (meshverify)
+- d0a7ddc8c 12-10 22:11 `Merge branch 'main' into meshverify` (-)
+- bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
+- 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
+- 3967fbd34 12-10 22:07 `Merge agent/runfabort: Merge branch 'main' into runfabort` (runfabort)
+- 0752b4e67 12-10 22:06 `Merge branch 'main' into runfabort` (-)
+- 93408ca9e 12-10 22:00 `Merge agent/w-tapskip: Merge branch 'main' into tapskip` (w-tapskip)
+- c079f6773 12-10 21:58 `Merge branch 'main' into tapskip` (-)
+- 6c9a5c87f 12-10 21:57 `Merge agent/briefv2: Merge branch 'main' into briefv2` (briefv2)
+- 0f33cc2ba 12-10 21:57 `Merge origin/main` (-)
 <!-- statusgen:end -->
