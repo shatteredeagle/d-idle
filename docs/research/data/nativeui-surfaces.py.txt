@@ -1,0 +1,23 @@
+import os,re,sys,collections
+root='internal/watch/web'
+groups=collections.OrderedDict()
+def grp(p):
+    rel=os.path.relpath(p,root)
+    if rel.startswith('panels/'): return 'panel:'+rel.split('/')[1]
+    b=os.path.basename(rel)
+    for k,g in [('vault','page:vault'),('inventory','page:gear'),('gear','page:gear'),('loadout','page:fighting'),('skills','page:skills-tree'),('points','page:plan-points'),('characters','page:characters'),('layoutedit','shell:layout-editor'),('layout','shell:layout'),('shell','shell:shell'),('nav','shell:nav'),('onboarding','shell:onboarding'),('settings','shell:settings'),('update','shell:update'),('supportui','shell:support'),('mjpeg','video:stream'),('overlay','video:overlay'),('streamstats','video:overlay'),('lootrules','page:loot-rules'),('buildcards','page:plan-points'),('pause','shell:pause-reset'),('reset','shell:pause-reset'),('toast','shell:toast-alerts'),('alerts','shell:toast-alerts'),('notify','shell:toast-alerts'),('palfeed','shell:feeds'),('why','shell:feeds'),('sheet','shell:shell'),('planband','shell:feeds'),('senses','shell:feeds'),('tokens','css:tokens-components'),('components','css:tokens-components'),('utilities','css:tokens-components'),('app.css','css:tokens-components'),('reveal','video:overlay'),('watch.html','shell:shell'),('automation','shell:settings')]:
+        if b.startswith(k) or b==k: return g
+    return 'other:'+b
+rx=re.compile(r"""['"`]/?(api/[a-zA-Z0-9_/.-]*)""")
+for d,_,fs in os.walk(root):
+    for f in fs:
+        p=os.path.join(d,f); ext=f.rsplit('.',1)[-1]
+        if ext not in('js','css','html','json'): continue
+        g=groups.setdefault(grp(p),{'js':0,'css':0,'html':0,'json':0,'api':set(),'files':0})
+        t=open(p,encoding='utf-8',errors='replace').read()
+        g[ext]+=t.count('\n')+1; g['files']+=1
+        if ext in('js','html'):
+            for m in rx.findall(t): g['api'].add(m.rstrip('/'))
+print('surface\tfiles\tjs_lines\tcss_lines\tapi_endpoints\tendpoints')
+for k in sorted(groups):
+    g=groups[k]; print(f"{k}\t{g['files']}\t{g['js']}\t{g['css']}\t{len(g['api'])}\t{' '.join(sorted(g['api']))}")

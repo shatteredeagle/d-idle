@@ -1,0 +1,49 @@
+== A: all five seals, then the three bosses die one by one, then 12 timer runs
+  [start] seals [0, 0, 0, 0, 0] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 396 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [137]] seals [0, 0, 0, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 394 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [138]] seals [0, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 392 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [139]] seals [1, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 393 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 395 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 1, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 38 died] seals [1, 1, 1, 1, 1] kills 1 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 37 died] seals [1, 1, 1, 1, 1] kills 2 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 36 died] seals [1, 1, 1, 1, 1] kills 3 released 1 timer-on 1 diablo-units [] star(+6,+8) 1,0x41
+  [12 release timer runs] seals [1, 1, 1, 1, 1] kills 3 released 1 timer-on 0 diablo-units [234] star(+6,+8) 1,0x41
+== B: the three boss seals, the three bosses die, then the two plain seals
+  [start] seals [0, 0, 0, 0, 0] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 396 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [137]] seals [0, 0, 0, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 394 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [138]] seals [0, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 392 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [139]] seals [1, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 38 died] seals [1, 0, 1, 0, 1] kills 1 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 37 died] seals [1, 0, 1, 0, 1] kills 2 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 36 died] seals [1, 0, 1, 0, 1] kills 3 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 393 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 0, 1] kills 3 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 395 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 1, 1] kills 3 released 1 timer-on 1 diablo-units [] star(+6,+8) 1,0x41
+  [12 release timer runs] seals [1, 1, 1, 1, 1] kills 3 released 1 timer-on 0 diablo-units [234] star(+6,+8) 1,0x41
+== C: all five seals, only two bosses die and every pack monster dies
+  [start] seals [0, 0, 0, 0, 0] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 396 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [137]] seals [0, 0, 0, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 394 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [138]] seals [0, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 392 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [139]] seals [1, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 393 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 395 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 1, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 38 died] seals [1, 1, 1, 1, 1] kills 1 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 36 died] seals [1, 1, 1, 1, 1] kills 2 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [23 pack monsters died] seals [1, 1, 1, 1, 1] kills 2 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [12 release timer runs] seals [1, 1, 1, 1, 1] kills 2 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+== E: seal 396 clicked with no free flash spot (FUN_00545340 answers none), then clicked again with room
+  [start] seals [0, 0, 0, 0, 0] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 396 (seal-crowded); free-spot searches answered none: 1, seal mode 0, new flash objects []] seals [0, 0, 0, 0, 0] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 396 (seal-crowded); free-spot searches answered none: 2, seal mode 0, new flash objects []] seals [0, 0, 0, 0, 0] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 396 (seal); free-spot searches answered none: 2, seal mode 1, new flash objects [137]] seals [0, 0, 0, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+== D: all five seals, bosses die in the order Infector, De Seis, Vizier
+  [start] seals [0, 0, 0, 0, 0] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 396 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [137]] seals [0, 0, 0, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 394 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [138]] seals [0, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 392 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects [139]] seals [1, 0, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 393 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 0, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [open seal 395 (seal); free-spot searches answered none: 0, seal mode 1, new flash objects []] seals [1, 1, 1, 1, 1] kills 0 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 36 died] seals [1, 1, 1, 1, 1] kills 1 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 37 died] seals [1, 1, 1, 1, 1] kills 2 released 0 timer-on 0 diablo-units [] star(+6,+8) 1,0x41
+  [boss 38 died] seals [1, 1, 1, 1, 1] kills 3 released 1 timer-on 1 diablo-units [] star(+6,+8) 1,0x41
+  [12 release timer runs] seals [1, 1, 1, 1, 1] kills 3 released 1 timer-on 0 diablo-units [234] star(+6,+8) 1,0x41

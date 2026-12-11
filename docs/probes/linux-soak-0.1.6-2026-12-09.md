@@ -1,5 +1,7 @@
 # Linux 8 h soak of the 0.1.6-soak bundle, and the clvl 13 plateau (card soak016, 2026-12-09)
 
+GATE G2: PARTIAL, 8 h stable but on the pre-rc 0.1.6-soak bundle (commit 02ab38568), not the final rc bundle; see linux-soak-0.1.6-rc-bound-2026-12-10.md.
+
 > status: record, docs only (nothing run, nothing started). Tags: V = read from the run's own files (named), S = derived from V lines, U = not shown. Target: classic 1.14d, no D2R facts used.
 
 ## Run and evidence

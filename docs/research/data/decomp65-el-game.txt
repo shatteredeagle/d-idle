@@ -1,0 +1,84 @@
+clawviper2	diff 0	fresh level 15	0x15=6 0x16=10
+clawviper2	diff 0	A1 ret 1 mode 4	0x15=6 0x16=10 0x33=12
+clawviper2	diff 0	A1 twice mode 4	0x15=6 0x16=10 0x33=12
+clawviper2	diff 0	after 40 frames mode 1	0x15=6 0x16=10
+clawviper2	diff 1	fresh level 36	0x15=18 0x16=24
+clawviper2	diff 1	A1 ret 1 mode 4	0x15=18 0x16=24 0x32=1 0x33=37
+clawviper2	diff 1	A1 twice mode 4	0x15=18 0x16=24 0x32=1 0x33=37
+clawviper2	diff 1	after 40 frames mode 1	0x15=18 0x16=24
+clawviper2	diff 2	fresh level 67	0x15=45 0x16=60
+clawviper2	diff 2	A1 ret 1 mode 4	0x15=45 0x16=60 0x32=3 0x33=91
+clawviper2	diff 2	A1 twice mode 4	0x15=45 0x16=60 0x32=3 0x33=91
+clawviper2	diff 2	after 40 frames mode 1	0x15=45 0x16=60
+clawviper3	diff 0	fresh level 18	0x15=6 0x16=11
+clawviper3	diff 0	A1 ret 1 mode 4	0x15=6 0x16=11 0x30=6 0x31=10
+clawviper3	diff 0	A1 twice mode 4	0x15=6 0x16=11 0x30=6 0x31=10
+clawviper3	diff 0	after 40 frames mode 1	0x15=6 0x16=11
+clawviper3	diff 1	fresh level 36	0x15=18 0x16=24
+clawviper3	diff 1	A1 ret 1 mode 4	0x15=18 0x16=24 0x30=18 0x31=21
+clawviper3	diff 1	A1 twice mode 4	0x15=18 0x16=24 0x30=18 0x31=21
+clawviper3	diff 1	after 40 frames mode 1	0x15=18 0x16=24
+clawviper3	diff 2	fresh level 67	0x15=45 0x16=60
+clawviper3	diff 2	A1 ret 1 mode 4	0x15=45 0x16=60 0x30=45 0x31=53
+clawviper3	diff 2	A1 twice mode 4	0x15=45 0x16=60 0x30=45 0x31=53
+clawviper3	diff 2	after 40 frames mode 1	0x15=45 0x16=60
+maggotbaby1	diff 0	fresh level 16	0x15=3 0x16=5
+maggotbaby1	diff 0	A1 ret 1 mode 4	0x15=3 0x16=5
+maggotbaby1	diff 0	A1 twice mode 4	0x15=3 0x16=5
+maggotbaby1	diff 0	after 40 frames mode 1	0x15=3 0x16=5
+maggotbaby1	diff 1	fresh level 36	0x15=7 0x16=13
+maggotbaby1	diff 1	A1 ret 1 mode 4	0x15=7 0x16=13
+maggotbaby1	diff 1	A1 twice mode 4	0x15=7 0x16=13
+maggotbaby1	diff 1	after 40 frames mode 1	0x15=7 0x16=13
+maggotbaby1	diff 2	fresh level 67	0x15=19 0x16=34
+maggotbaby1	diff 2	A1 ret 1 mode 4	0x15=19 0x16=34
+maggotbaby1	diff 2	A1 twice mode 4	0x15=19 0x16=34
+maggotbaby1	diff 2	after 40 frames mode 1	0x15=19 0x16=34
+maggotbaby3	diff 0	fresh level 19	0x15=3 0x16=6
+maggotbaby3	diff 0	A1 ret 1 mode 4	0x15=3 0x16=6
+maggotbaby3	diff 0	A1 twice mode 4	0x15=3 0x16=6
+maggotbaby3	diff 0	after 40 frames mode 1	0x15=3 0x16=6
+maggotbaby3	diff 1	fresh level 36	0x15=7 0x16=13
+maggotbaby3	diff 1	A1 ret 1 mode 4	0x15=7 0x16=13
+maggotbaby3	diff 1	A1 twice mode 4	0x15=7 0x16=13
+maggotbaby3	diff 1	after 40 frames mode 1	0x15=7 0x16=13
+maggotbaby3	diff 2	fresh level 67	0x15=19 0x16=34
+maggotbaby3	diff 2	A1 ret 1 mode 4	0x15=19 0x16=34
+maggotbaby3	diff 2	A1 twice mode 4	0x15=19 0x16=34
+maggotbaby3	diff 2	after 40 frames mode 1	0x15=19 0x16=34
+sandmaggot1	diff 0	fresh level 16	0x15=9 0x16=20
+sandmaggot1	diff 0	A1 ret 1 mode 4	0x15=9 0x16=20
+sandmaggot1	diff 0	A1 twice mode 4	0x15=9 0x16=20
+sandmaggot1	diff 0	after 40 frames mode 1	0x15=9 0x16=20
+sandmaggot1	diff 1	fresh level 36	0x15=21 0x16=34
+sandmaggot1	diff 1	A1 ret 1 mode 4	0x15=21 0x16=34
+sandmaggot1	diff 1	A1 twice mode 4	0x15=21 0x16=34
+sandmaggot1	diff 1	after 40 frames mode 1	0x15=21 0x16=34
+sandmaggot1	diff 2	fresh level 67	0x15=53 0x16=83
+sandmaggot1	diff 2	A1 ret 1 mode 4	0x15=53 0x16=83
+sandmaggot1	diff 2	A1 twice mode 4	0x15=53 0x16=83
+sandmaggot1	diff 2	after 40 frames mode 1	0x15=53 0x16=83
+sandmaggot3	diff 0	fresh level 19	0x15=11 0x16=23
+sandmaggot3	diff 0	A1 ret 1 mode 4	0x15=11 0x16=23
+sandmaggot3	diff 0	A1 twice mode 4	0x15=11 0x16=23
+sandmaggot3	diff 0	after 40 frames mode 1	0x15=11 0x16=23
+sandmaggot3	diff 1	fresh level 36	0x15=21 0x16=34
+sandmaggot3	diff 1	A1 ret 1 mode 4	0x15=21 0x16=34
+sandmaggot3	diff 1	A1 twice mode 4	0x15=21 0x16=34
+sandmaggot3	diff 1	after 40 frames mode 1	0x15=21 0x16=34
+sandmaggot3	diff 2	fresh level 67	0x15=53 0x16=83
+sandmaggot3	diff 2	A1 ret 1 mode 4	0x15=53 0x16=83
+sandmaggot3	diff 2	A1 twice mode 4	0x15=53 0x16=83
+sandmaggot3	diff 2	after 40 frames mode 1	0x15=53 0x16=83
+maggotqueen1	diff 0	fresh level 11	
+maggotqueen1	diff 0	A1 ret 1 mode 4	
+maggotqueen1	diff 0	A1 twice mode 4	
+maggotqueen1	diff 0	after 40 frames mode 1	
+maggotqueen1	diff 1	fresh level 36	
+maggotqueen1	diff 1	A1 ret 1 mode 4	
+maggotqueen1	diff 1	A1 twice mode 4	
+maggotqueen1	diff 1	after 40 frames mode 1	
+maggotqueen1	diff 2	fresh level 67	
+maggotqueen1	diff 2	A1 ret 1 mode 4	
+maggotqueen1	diff 2	A1 twice mode 4	
+maggotqueen1	diff 2	after 40 frames mode 1	

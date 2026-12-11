@@ -1,0 +1,96 @@
+package ds
+
+import (
+	"image/color"
+
+	"gioui.org/font"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/op/paint"
+	"gioui.org/text"
+	"gioui.org/unit"
+	"gioui.org/widget"
+)
+
+// TextStyle is one run of text: face, size, colour and layout options.
+type TextStyle struct {
+	Face     font.Typeface
+	Weight   font.Weight
+	Size     unit.Sp
+	Color    color.NRGBA
+	Align    text.Alignment
+	MaxLines int
+	LineH    float32 // line height as a multiple of size; 0 = font default
+}
+
+// Text styles named by role, so views never pick sizes by hand.
+func (th *Theme) TitleXL() TextStyle {
+	return TextStyle{Face: Display, Weight: font.Bold, Size: th.T.H1, Color: th.P.Text}
+}
+func (th *Theme) Title() TextStyle {
+	return TextStyle{Face: Display, Weight: font.SemiBold, Size: th.T.H2, Color: th.P.Text}
+}
+func (th *Theme) Heading() TextStyle {
+	return TextStyle{Face: Display, Weight: font.SemiBold, Size: th.T.H3, Color: th.P.AccentText}
+}
+func (th *Theme) Overline() TextStyle {
+	return TextStyle{Face: Body, Weight: font.SemiBold, Size: th.T.Micro, Color: th.P.Text3}
+}
+func (th *Theme) BodyText() TextStyle {
+	return TextStyle{Face: Body, Weight: font.Normal, Size: th.T.Body, Color: th.P.Text, LineH: 1.4}
+}
+func (th *Theme) Strong() TextStyle {
+	return TextStyle{Face: Body, Weight: font.SemiBold, Size: th.T.Body, Color: th.P.Text}
+}
+func (th *Theme) Muted() TextStyle {
+	return TextStyle{Face: Body, Weight: font.Normal, Size: th.T.Small, Color: th.P.Text2}
+}
+func (th *Theme) Num() TextStyle {
+	return TextStyle{Face: Body, Weight: font.Medium, Size: th.T.Body, Color: th.P.Text}
+}
+func (th *Theme) Stamp() TextStyle {
+	return TextStyle{Face: Mono, Weight: font.Medium, Size: th.T.Small, Color: th.P.Text3}
+}
+
+// With returns a copy with another colour.
+func (s TextStyle) With(c color.NRGBA) TextStyle { s.Color = c; return s }
+
+// Sized returns a copy with another size.
+func (s TextStyle) Sized(sp unit.Sp) TextStyle { s.Size = sp; return s }
+
+// Aligned returns a copy with another alignment.
+func (s TextStyle) Aligned(a text.Alignment) TextStyle { s.Align = a; return s }
+
+// Lines returns a copy limited to n lines (ellipsis after).
+func (s TextStyle) Lines(n int) TextStyle { s.MaxLines = n; return s }
+
+// Weighted returns a copy with another weight.
+func (s TextStyle) Weighted(w font.Weight) TextStyle { s.Weight = w; return s }
+
+// Label lays out s in style st.
+func (th *Theme) Label(gtx layout.Context, st TextStyle, s string) layout.Dimensions {
+	m := op.Record(gtx.Ops)
+	paint.ColorOp{Color: st.Color}.Add(gtx.Ops)
+	mat := m.Stop()
+	gtx.Constraints.Min.Y = 0
+	l := widget.Label{Alignment: st.Align, MaxLines: st.MaxLines, LineHeightScale: st.LineH}
+	if st.MaxLines > 0 {
+		l.Truncator = "…"
+	}
+	return l.Layout(gtx, th.Shaper, font.Font{Typeface: st.Face, Weight: st.Weight}, st.Size, s, mat)
+}
+
+// L is Label as a layout.Widget.
+func (th *Theme) L(st TextStyle, s string) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions { return th.Label(gtx, st, s) }
+}
+
+// Measure returns the size s takes in style st without drawing it.
+func (th *Theme) Measure(gtx layout.Context, st TextStyle, s string) layout.Dimensions {
+	m := op.Record(gtx.Ops)
+	g := gtx
+	g.Constraints.Min.X = 0
+	d := th.Label(g, st, s)
+	m.Stop()
+	return d
+}

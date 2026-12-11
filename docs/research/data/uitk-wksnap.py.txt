@@ -1,0 +1,15 @@
+import sys, time, gi
+gi.require_version('Gtk', '3.0'); gi.require_version('WebKit2', '4.1')
+from gi.repository import Gtk, WebKit2, GLib
+url, out = sys.argv[1], sys.argv[2]
+t0 = time.time()
+w = Gtk.OffscreenWindow(); W, H = int(sys.argv[3]), int(sys.argv[4]); w.set_default_size(W, H)
+v = WebKit2.WebView(); v.set_size_request(W, H); w.add(v); w.show_all()
+def done(view, res):
+    s = view.get_snapshot_finish(res); s.write_to_png(out)
+    print('webkitgtk ms', int((time.time() - t0) * 1000), s.get_width(), s.get_height()); Gtk.main_quit()
+def loaded(view, ev):
+    if ev == WebKit2.LoadEvent.FINISHED:
+        GLib.timeout_add(800, lambda: (view.get_snapshot(WebKit2.SnapshotRegion.VISIBLE, WebKit2.SnapshotOptions.NONE, None, done), False)[1])
+v.connect('load-changed', loaded); v.load_uri(url)
+GLib.timeout_add(60000, Gtk.main_quit); Gtk.main()

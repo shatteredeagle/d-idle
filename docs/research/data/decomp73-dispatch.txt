@@ -1,0 +1,10 @@
+objects row 566 bytes: InitFn 78 OperateFn 73
+object mode=0 word26=0x2001: dispatch ret=0 out=1 calls=['quest-log-resend', 'send-act-end', 'send-act', 'move-to-level', '5455b0', '5b4ff0'] moved=[('move-to-level', 109, 5)]
+object mode=0 word26=0x0000: dispatch ret=0 out=1 calls=['voice'] moved=[]
+object mode=1 word26=0x2001: dispatch ret=0 out=1 calls=['quest-log-resend', 'send-act-end', 'send-act', 'move-to-level', '5455b0', '5b4ff0'] moved=[('move-to-level', 109, 5)]
+object mode=1 word26=0x0000: dispatch ret=0 out=1 calls=['voice'] moved=[]
+object mode=2 word26=0x2001: dispatch ret=0 out=1 calls=['quest-log-resend', 'send-act-end', 'send-act', 'move-to-level', '5455b0', '5b4ff0'] moved=[('move-to-level', 109, 5)]
+object mode=2 word26=0x0000: dispatch ret=0 out=1 calls=['voice'] moved=[]
+object mode=7 word26=0x2001: dispatch ret=0 out=1 calls=['quest-log-resend', 'send-act-end', 'send-act', 'move-to-level', '5455b0', '5b4ff0'] moved=[('move-to-level', 109, 5)]
+object mode=7 word26=0x0000: dispatch ret=0 out=1 calls=['voice'] moved=[]
+player byte +0x6c=1: ret=0 calls=[]
