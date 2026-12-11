@@ -15,6 +15,7 @@ card: "65900"
 no_milestone: "docs-only release analysis"
 branch: agent/g1options
 lane: next
+result: "docs only, not live: options A to E for G1 with labels, validity, time, cost, recommendation"
 verified: U
 owns:
   - "docs/process/g1-evidence-options-2026-12-11.md"
