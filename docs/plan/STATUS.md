@@ -171,7 +171,7 @@
 | gateplan | in-progress | - | `docs/process/gate-evidence-plan-2026-12-10.md` | - |
 | testerlicence | deferred | - | `docs/tester-licence.md` | - |
 | notes017 | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
-| gateglobs | queued | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
+| gateglobs | proposed | - | `release/gates.json`<br>`tools/didle-gate-check_test.sh`<br>`docs/process/didle-promote-rc-to-stable.md` | - |
 | notes017c | in-progress | - | `docs/releases/0.1.7-draft.md`<br>`CHANGELOG.md` | - |
 | decomp58 | in-progress | - | `docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md`<br>`tools/emu/d58_*`<br>`docs/research/data/decomp58-*` | - |
 | g7synth | proposed | - | `cmd/d2bot/automation_baal_synth_test.go`<br>`docs/probes/baal-unlock-synthetic-2026-12-10.md` | - |
@@ -321,14 +321,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c53cd331 12-10 19:44 `Merge agent/decomp80: Merge branch 'main' into decomp80` (decomp80)
+- 007f7bab5 12-10 19:43 `Merge branch 'main' into decomp80` (-)
+- b7a837077 12-10 19:32 `Merge agent/barbspec: Merge branch 'main' into barbspec` (barbspec)
+- c54c65ce0 12-10 19:31 `Merge branch 'main' into barbspec` (-)
+- 12312d695 12-10 19:30 `Merge agent/qtriage: Merge branch 'main' into qtriage` (qtriage)
+- 2c2f0b4b5 12-10 19:29 `Merge branch 'main' into qtriage` (-)
 - 60dc3e760 12-10 19:27 `Merge agent/lpprogram: Merge branch 'main' into lpprogram` (lpprogram)
 - 4525dd011 12-10 19:26 `Merge branch 'main' into lpprogram` (-)
 - bf523def5 12-10 19:23 `Merge agent/ownerbrief: Merge branch 'main' into ownerbrief` (ownerbrief)
 - eb7b25543 12-10 19:22 `Merge branch 'main' into ownerbrief` (-)
-- 94af68169 12-10 19:19 `Merge agent/lpsources: Merge branch 'main' into lpsources` (lpsources)
-- da42d2888 12-10 19:18 `Merge branch 'main' into lpsources` (-)
-- 9ba3e4095 12-10 19:17 `Merge agent/barbsl: Merge branch 'main' into barbsl` (barbsl)
-- 2ff127121 12-10 19:16 `Merge branch 'main' into barbsl` (-)
-- 983a2b52f 12-10 19:14 `Merge agent/uitk: Merge branch 'main' into uitk` (uitk)
-- d3da8f166 12-10 19:13 `Merge branch 'main' into uitk` (-)
 <!-- statusgen:end -->
