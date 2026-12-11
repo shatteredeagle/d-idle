@@ -318,6 +318,7 @@
 | councilfix | in-progress | - | `docs/upstream/drafts/council-rounds.md`<br>`docs/research/prnext3-council-rounds-2026-12-11.md`<br>`tools/emu/cf_council.py`<br>`tools/emu/cf_run.sh` | - |
 | g1val | in-progress | - | `docs/probes/group1-main-validation-2026-12-11.md` | - |
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
+| h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -387,6 +388,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1429af878 12-11 07:16 `Merge agent/h6diag: docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G)` (h6diag)
+- 5ed639835 12-11 07:14 `Merge branch 'main' into h6diag` (-)
 - da868e41c 12-11 07:13 `Merge agent/lp4fix2: lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts)` (lp4fix2)
 - dcf57d285 12-11 05:27 `Merge agent/g1val: g1val: Group 1 main validation record` (g1val)
 - 45b022520 12-11 04:42 `Merge agent/w-apiadd: Merge branch 'main' into apiadd` (w-apiadd)
@@ -395,6 +398,4 @@
 - 713267543 12-11 04:29 `Merge branch 'main' into councilfix` (-)
 - 94c33c0c7 12-11 04:26 `Merge agent/w-lastchar: Merge branch 'main' into w-lastchar` (w-lastchar)
 - bd70a0f85 12-11 04:22 `Merge branch 'main' into w-lastchar` (-)
-- c896edcff 12-11 04:22 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
-- 605fb5e32 12-11 04:19 `Merge branch 'main' into handoff2` (-)
 <!-- statusgen:end -->
