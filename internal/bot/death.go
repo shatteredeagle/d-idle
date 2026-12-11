@@ -414,7 +414,7 @@ func (r *Runner) bossCorpseWanted(killer string, area int, snap *d2.Snapshot) bo
 	if r.e.Tune.Boss.Behaviour == 0 || snap == nil || snap.Player == nil {
 		return false
 	}
-	h := boss.Hero{Class: strings.ToLower(snap.Player.Class.String()), Melee: MeleeTank(snap.Player.Class)}
+	h := boss.Hero{Class: strings.ToLower(snap.Player.Class.String()), Melee: MeleeTank(snap.Player.Class), Hardcore: r.Mode().Mode == Hardcore}
 	return boss.CorpseRetrieveOn(killer, h) || boss.CorpseRetrieveAt(area, h)
 }
 

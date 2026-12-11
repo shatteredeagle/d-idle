@@ -1,0 +1,1 @@
+cases 68 (no d2d line 1); differing: A1 0 S1 0 bonus 0 ROLL 0 DMG_S1 0 DMG_after 0

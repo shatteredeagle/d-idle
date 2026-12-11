@@ -73,6 +73,8 @@ You can widen it with `--access lan` or `--access tailscale` (or the last setup 
 
 Press Ctrl+C in the terminal. The launcher stops the bot, which saves the hero and quits the engine, then stops the viewer helper. It waits up to 45 seconds (`--grace` changes this) and then ends them. Do not close the terminal window or kill the launcher with SIGKILL: you may lose progress since the last save. Start again with `./didle`; a saved hero is loaded, not recreated. Only one launcher can use a data folder at a time.
 
+**The tray icon.** On Windows (and on Linux with a desktop session) d.idle puts a small icon in the notification area; it is a helper of the same program, shown as `didle.exe --data <folder> tray run`. Its menu shows the status and offers Start d.idle, Stop d.idle (saves the hero first), Open the dashboard, Open the logs folder, Start at login and Quit d.idle. Stop d.idle (or `didle stop`) stops the bot only: the icon and its helper keep running, so you can Start again from the menu. To end the helper too, choose Quit d.idle (it saves the hero, stops d.idle, then the icon leaves). `didle tray off` hides the icon without stopping anything. Windows may keep a new icon under the `^` arrow.
+
 If the engine grows past 3 GB it is stopped and the bot restarts it (`--d2d-rss-mb`, 0 turns this off).
 
 ## Common messages
