@@ -354,6 +354,7 @@
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -420,6 +421,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a1294fb92 12-11 12:09 `Merge agent/stallwatch: stallfreeze: INVALID-STALLED watchdog for frozen virtual clock in drain rows` (stallwatch)
 - 44bcf6dad 12-11 11:55 `Merge agent/notes018g: notes018g: 0.1.8 draft notes refresh (docs only)` (notes018g)
 - 47799fae8 12-11 11:54 `Merge agent/councilfix6: Merge branch 'main' into councilfix6` (councilfix6)
 - f4c813778 12-11 11:54 `Merge agent/ready018: Merge branch 'main' into ready018` (ready018)
@@ -429,5 +431,4 @@
 - 7d32d316b 12-11 11:42 `Merge agent/flakes: Merge branch 'main' into flakes` (flakes)
 - fdf7f1d31 12-11 11:41 `Merge branch 'main' into flakes` (-)
 - 54593674e 12-11 11:39 `Merge agent/racemini: Merge branch 'main' into racemini` (racemini)
-- 0b879fdfa 12-11 11:38 `Merge branch 'main' into racemini` (-)
 <!-- statusgen:end -->
