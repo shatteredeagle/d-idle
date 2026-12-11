@@ -398,6 +398,7 @@
 | ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
 | tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
+| probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |
 | barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
@@ -463,6 +464,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0c38be288 12-11 16:35 `Merge agent/probes: Merge branch 'main' into probes` (probes)
+- 5ba368b32 12-11 16:34 `Merge branch 'main' into probes` (-)
 - 396fc7310 12-11 16:32 `Merge agent/potionq: Merge branch 'main' into 62602` (potionq)
 - 501ba21c3 12-11 16:32 `Merge agent/barracksdata: barracksdata: Monastery road monsters Normal (docs-only)` (barracksdata)
 - 1452f0fa3 12-11 16:32 `Merge agent/tapsign: tapsign: tapskip XP sign (docs only)` (tapsign)
@@ -471,6 +474,4 @@
 - 65eb3a80d 12-11 16:29 `Merge branch 'main' into tapsign` (-)
 - 95f8572f5 12-11 16:20 `Merge agent/videofpsfix: Merge branch 'main' into videofpsfix` (videofpsfix)
 - 39cbd1e3f 12-11 16:17 `Merge branch 'main' into videofpsfix` (-)
-- 784ed306d 12-11 16:13 `Merge agent/rowmetrics: rowmetrics: per-hero recert row metrics script` (rowmetrics)
-- b3ed772d6 12-11 16:13 `Merge agent/paladintools: Merge branch 'main' into paladintools` (paladintools)
 <!-- statusgen:end -->
