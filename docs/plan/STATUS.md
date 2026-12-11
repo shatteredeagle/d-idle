@@ -279,6 +279,7 @@
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
 | uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
+| nofallback | proposed | - | `internal/bot/plan.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_farmband_test.go`<br>`docs/research/class-fallback-audit-2026-12-10.md` | - |
 | w-act3b | in-progress | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
 | briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
@@ -380,6 +381,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 381ceb621 12-11 03:52 `Merge agent/w-nofallback: Merge origin/main` (w-nofallback)
+- 521418334 12-11 03:47 `Merge origin/main` (-)
 - 7986b53a4 12-11 03:42 `Merge agent/drillrows: Merge origin/main` (drillrows)
 - 3a8bbd6c0 12-11 03:37 `Merge origin/main` (-)
 - aab0df9e7 12-11 03:34 `Merge agent/w-baalrestart: Merge branch 'main' into baalrestart` (w-baalrestart)
@@ -388,6 +391,4 @@
 - 37f5c5067 12-11 03:29 `Merge branch 'main' into councilverify` (-)
 - 8c1122870 12-11 03:27 `Merge origin/main` (-)
 - e7bc3db25 12-11 03:22 `Merge agent/w-routetable: Merge origin/main` (w-routetable)
-- ad50a8525 12-11 03:16 `Merge origin/main` (-)
-- 401e4a7cf 12-11 03:10 `Merge agent/w-dualwield: Merge branch 'main' into w-dualwield` (w-dualwield)
 <!-- statusgen:end -->

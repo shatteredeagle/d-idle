@@ -474,6 +474,7 @@ docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
 docs/research/class-audit-assassin-2026-12-10.md  credit-runner  classaudit-assassin
+docs/research/class-fallback-audit-2026-12-10.md  credit-runner  nofallback
 docs/research/clvl31-45-sme-answers-2026-12-10.md  credit-runner  sme3145
 docs/research/config-scope-2026-12-10.md  credit-runner  cfgscope
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
@@ -701,7 +702,10 @@ internal/bot/navstall_test.go  credit-runner  navstall
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
+internal/bot/plan.go  credit-runner  nofallback
 internal/bot/plan.go  live-agent  sorcfields
+internal/bot/plan_farmband.go  credit-runner  nofallback
+internal/bot/plan_farmband_test.go  credit-runner  nofallback
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
 internal/bot/playcapsynth_test.go  live-agent  wpark
 internal/bot/questboard.go  credit-runner  act34auto
