@@ -332,6 +332,7 @@
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | waivers2 | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md`<br>`backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md` | - |
 | radfix2 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-verification-addendum-2026-12-11.md` | - |
+| notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -400,6 +401,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7700c4487 12-11 10:09 `Merge agent/notes018f: Merge branch 'main' into notes018f` (notes018f)
+- 04d946235 12-11 10:08 `Merge branch 'main' into notes018f` (-)
 - cd64bd6bd 12-11 09:57 `Merge agent/w-brcount: Merge branch 'main' into w-brcount` (w-brcount)
 - 2c598063c 12-11 09:54 `Merge branch 'main' into w-brcount` (-)
 - 15334a06a 12-11 09:51 `Merge agent/radfix: Merge branch 'main' into radfix2` (radfix)
@@ -408,6 +411,4 @@
 - 26c6d068e 12-11 09:46 `Merge branch 'main' into radfix2` (-)
 - a7e937e00 12-11 09:46 `Merge branch 'main' into waivers2` (-)
 - 38c6358e1 12-11 09:46 `Merge branch 'main' into waivers` (-)
-- ec66c3e61 12-11 09:44 `Merge agent/aftg1: aftg1: whole-main verification after 0.1.8 group 1 (docs only)` (aftg1)
-- 9d9c690dd 12-11 09:44 `Merge agent/nightplan3: Merge branch 'main' into nightplan3` (nightplan3)
 <!-- statusgen:end -->
