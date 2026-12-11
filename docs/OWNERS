@@ -417,6 +417,7 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
 docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
@@ -648,6 +649,7 @@ docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/radament-search.md  credit-runner  radfix2
+docs/upstream/drafts/radament-search.md  credit-runner  radfix3
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  apiadd2
