@@ -13,7 +13,7 @@ arm's second free-spot search, mask 0x1c89) on game.exe's own DRLG level with ev
 Stubs (recorded): FUN_00620bb0 / FUN_0061a1b0 (player's room and level = SRCLEVEL), FUN_00537340 (leave the old act; it gets
 no index), FUN_00650be0 (room link/unlink of the unit: its 4th/5th args on the second call ARE the landing), FUN_00554670,
 FUN_005381f0, FUN_0053b320, FUN_005382e0, FUN_0053abe0, FUN_0064c040, FUN_00575bc0, FUN_005754b0, FUN_0045ae20/0045adf0, and
-the same waypoint/quest-object stubs as pn_meshif.py. Quest words: 0xff, or random with WORDS=rand:<n>.
+the same waypoint/quest-object stubs as pn_meshif.py. Quest words: 0xff, or N random sets with the argument words=rand:N.
 
     tools/emu/run-on-worker.sh mv_actarm.py CLASS SRCLEVEL DESTLEVEL SEED [SEED ...]
 """
@@ -28,8 +28,9 @@ PKT = 0x38
 
 
 def main():
-    cls, src, dest = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
-    words = os.environ.get("WORDS", "ff")
+    argv = [a for a in sys.argv[1:] if not a.startswith("words=")]
+    words = next((a[6:] for a in sys.argv[1:] if a.startswith("words=")), os.environ.get("WORDS", "ff"))
+    cls, src, dest = int(argv[0]), int(argv[1]), int(argv[2])
     e = drlg.boot()
     game = e.alloc(0x2000)
     player, ppath = e.alloc(0x200), e.alloc(0x40)
@@ -81,7 +82,7 @@ def main():
     entry("64e7e0(room,&pos,size,mask,n)", 0x64e7e0, 5)
     srcact = e.call(0x6427f0, src) & 0xff
     rng = random.Random(1234)
-    for arg in sys.argv[4:]:
+    for arg in argv[3:]:
         seed = int(arg, 0)
         act = drlg.alloc_act(e, drlg.act_of(dest), seed, dest)
         lvl = drlg.find_level(e, act, dest)
