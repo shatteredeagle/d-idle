@@ -23,4 +23,12 @@ out=$(lr env ANDY_WIN_END=20:00); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'R
 out=$(lr env ANDY_WIN_END=20:00 ANDY_LONG_RUN=yes); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'without ANDY_I_HAVE_OWNER_GO=yes' && ok "long run without the owner confirm: refused" || bad "no confirm: $rc $out"
 out=$(lr env ANDY_WIN_END=23:59 ANDY_LONG_RUN=yes ANDY_I_HAVE_OWNER_GO=yes); rc=$?; echo "$out" | grep -q 'LONG-RUN (owner go required)' && echo "$out" | grep -qE 'would run .*Paladin 6100|REFUSED to start level.fresh-andariel-b-recert seed 6100' && ok "long run with the confirm: banner, passes the 08:30 check (dry; late evening may still refuse on time left)" || bad "confirm: $rc $out"
 out=$(lr env ANDY_WIN_END=08:30); echo "$out" | grep -q 'LONG-RUN' && bad "08:30 must not be long: $out" || ok "ANDY_WIN_END=08:30 is the default, no banner"
+# per-seed tapskip map: default unchanged, entry applies to its seed only, entry beats ANDY_TAPSKIP, invalid refused, dry drain survives SIGPIPE
+ts() { ANDY_OUT=$T/out$RANDOM ANDY_SLOTS=3 PG_D2D_BIN=/x/d2d.e882f88b ANDY_CLASS=sorceress ANDY_END_EPOCH=$(( $(date +%s) + 5000 * 60 )) "$@" "$A" drain --dry 2>&1; }
+out=$(ts env); [ "$(echo "$out" | grep -c 'tapskip default(2)')" = 3 ] && ok "no map: all three slots default(2)" || bad "default tapskip: $out"
+out=$(ts env ANDY_TAPSKIP_SEEDS=6112:0); echo "$out" | grep 'Sorceress 6112' | grep -q 'tapskip 0$' && [ "$(echo "$out" | grep -c 'tapskip default(2)')" = 2 ] && ok "6112:0 applies to 6112 only" || bad "map: $out"
+out=$(ts env ANDY_TAPSKIP=1 ANDY_TAPSKIP_SEEDS=6112:0,6110:3); echo "$out" | grep 'Sorceress 6112' | grep -q 'tapskip 0$' && echo "$out" | grep 'Sorceress 6110' | grep -q 'tapskip 3$' && echo "$out" | grep -v '6112\|6110' | grep -q 'tapskip 1$' && ok "entry beats ANDY_TAPSKIP, which beats the default" || bad "precedence: $out"
+for v in 6112 6112:x :0 6112:0:1 a:1; do out=$(ts env ANDY_TAPSKIP_SEEDS=$v); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'ANDY_TAPSKIP_SEEDS must be' && ! echo "$out" | grep -q 'would run' && ok "invalid '$v' refused" || bad "invalid $v: $rc $out"; done
+d=$T/pipe; mkdir -p "$d"; ANDY_OUT=$d ANDY_SLOTS=3 PG_D2D_BIN=/x/d2d.e882f88b ANDY_END_EPOCH=$(( $(date +%s) + 5000 * 60 )) "$A" drain --dry 2>&1 | head -1 >/dev/null; sleep 1
+[ -z "$(ls -A "$d")" ] && ok "drain --dry | head -1 leaves no .claim dirs" || bad "stale claims: $(ls "$d")"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
