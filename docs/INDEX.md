@@ -1280,6 +1280,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [worker-iowait.md](process/worker-iowait.md): Worker iowait (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-iowait.md`). Not part of the public tree.)
 - [worker-ops-2026-10-30.md](process/worker-ops-2026-10-30.md): Worker ops 2026-10-30 (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-ops-2026-10-30.md`). Not part of the public...)
 - [worker-restart-plan-2026-12-11.md](process/worker-restart-plan-2026-12-11.md): Worker host restart plan after the owner stop (2026-12-11) (status: PLAN, nothing here starts by itself and nothing was run for it. Owner order at 11:05 EST: all worker host...)
+- [wrought-host-2026-12-11.md](process/wrought-host-2026-12-11.md): The "wrought" host, the decomp containers, and moving oracle work off the worker host (2026-12-11) (status: current research (card wroughtdoc). Read-only survey; nothing was started, stopped or changed.)
 - [publish.md](publish.md): Public status page (tools/publish)
 - [quickstart.md](quickstart.md): Quickstart: run d.idle on your own machine (agent USERDOC, 2026-10-29) (status: Audience: developers running from source. Players: read standalone-quickstart.md, the one player guide....)
 - [release.md](release.md): Release packaging
