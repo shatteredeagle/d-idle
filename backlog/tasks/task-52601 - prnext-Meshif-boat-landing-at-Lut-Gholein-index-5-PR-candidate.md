@@ -1,7 +1,7 @@
 ---
 id: TASK-52601
 title: 'prnext: Meshif boat landing at Lut Gholein index 5 (PR candidate)'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:47:00Z'
