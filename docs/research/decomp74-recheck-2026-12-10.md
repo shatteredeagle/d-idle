@@ -1,6 +1,6 @@
 # decomp74 recheck: which units get quest record 0x13, from game.exe's own attach path (2026-12-10)
 
-> status: current, 2026-12-10 (card councilre, Sonnet; docs and tools/emu only: no game, no Go change, nothing pushed). Follows the audit row of [decomp78-correction](decomp78-correction-2026-12-10.md) ("an oracle must derive attachment from the game's own attach path"): [decomp74](decomp74-act3-orb-2026-12-10.md) ran the Council slot `FUN_005bbc00` on hand-bound units and said the bind was S/U. This doc runs the real attach.
+> status: current, 2026-12-10 (card councilre, Sonnet; docs and tools/emu only: no game, no Go change, nothing pushed). Follows the audit row of the decomp78 correction (branch agent/gidfix, not yet on main) ("an oracle must derive attachment from the game's own attach path"): [decomp74](decomp74-act3-orb-2026-12-10.md) ran the Council slot `FUN_005bbc00` on hand-bound units and said the bind was S/U. This doc runs the real attach.
 
 Tags: **V run** game.exe 1.14d code run under the emulator on the real room population (`tools/emu/cr_attach.py`, data in `docs/research/data/councilre/`); **V read** disassembly (`tools/emu/dc22_dis.py`); **D** MPQ table; **I** inferred; **U** unverified.
 
@@ -51,7 +51,7 @@ No PR candidate: no d2d-side harness ran; D1 would need one.
 
 - `docs/act3.md` row High Council: "three bosses, superuniques 26, 27, 29 (class 345, 346, 345); the quest record is attached by the superunique makers (`0x5a4641`, `0x5a4c47`) to these three only and by the act-boss prelude to the orb monster (class 366); their company and class 347 carry none; the Flail drops at the first death of a leader, a Cube at the second (V run, decomp74 recheck)".
 - decomp74 Q6 tag: "which units carry record 0x13": S/U becomes V run (this doc).
-- decomp78-correction audit row for decomp74: closed by this doc.
+- decomp78 correction audit row for decomp74: closed by this doc.
 
 ## 5. Drill recipe (lab fork verbs; nothing run here)
 
