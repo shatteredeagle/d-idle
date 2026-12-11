@@ -306,12 +306,15 @@ func goldenBoardNodes() []Node {
 	}
 }
 
-// Blade of the Old Religion (optional): the Gidbinn altar in the Flayer Jungle, Hratli takes it. Flow U.
+// Blade of the Old Religion (optional): the Gidbinn altar in the Flayer Jungle, Ormus takes it (V read decomp77 Q7: the
+// hand-in handler wants NPC class 255; Hratli only opens the quest). The altar itself drops nothing: a guardian pack
+// appears after a timer and its death drops the Gidbinn. That kill is not a step here (no data row names the pack, U), so
+// the leg can still stall on the pick-up; data/questboard/act3.json carries the same Hratli hand-in.
 func bladeNodes() []Node {
 	q := QBlade
 	n := a2fetch(q, FlayerJungle, FlayerJungle, "", "gidbinn altar", ItemGidbinnRaw, a3At(q, StageCleared), 0, 22)
-	hratli := StepTalk(id(q, "hratli"), "Give the Gidbinn to Hratli", NPCHratli, "blade", func(w World) bool { return w.Items[ItemGidbinnRaw] == 0 }, nil)
-	return append(n, Node{Step: optional(hratli)})
+	ormus := StepTalk(id(q, "ormus"), "Give the Gidbinn to Ormus", NPCOrmus, "blade", func(w World) bool { return w.Items[ItemGidbinnRaw] == 0 }, nil)
+	return append(n, Node{Step: optional(ormus)})
 }
 
 // Lam Esen's Tome (optional, +5 stat points): the Ruined Temple altar off the Bazaar, then Alkor. Needs a quest reader
