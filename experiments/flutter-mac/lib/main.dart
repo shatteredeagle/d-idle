@@ -1,5 +1,5 @@
 // d.idle native client, bake-off slice: Live, Vault and Quests drawn from fixture JSON.
-import 'dart:io' show Platform;
+import 'dart:io' show Platform, stdout;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
