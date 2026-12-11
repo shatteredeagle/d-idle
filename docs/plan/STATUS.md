@@ -351,6 +351,7 @@
 | macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
 | flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
+| ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -417,6 +418,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f4c813778 12-11 11:54 `Merge agent/ready018: Merge branch 'main' into ready018` (ready018)
+- d57e330d8 12-11 11:51 `Merge branch 'main' into ready018` (-)
 - 7d32d316b 12-11 11:42 `Merge agent/flakes: Merge branch 'main' into flakes` (flakes)
 - fdf7f1d31 12-11 11:41 `Merge branch 'main' into flakes` (-)
 - 54593674e 12-11 11:39 `Merge agent/racemini: Merge branch 'main' into racemini` (racemini)
@@ -425,6 +428,4 @@
 - a6ebee0f0 12-11 11:33 `Merge branch 'main' into imbueverify2` (-)
 - 1a6efb758 12-11 11:24 `Merge agent/macdrain: macdrain: drain-on-Mac feasibility note (docs only)` (macdrain)
 - 8555cb18a 12-11 11:23 `Merge branch 'main' into macdrain` (-)
-- fafaceb6f 12-11 11:20 `Merge agent/workerplan: workerplan: restart plan for worker host work (docs only)` (workerplan)
-- c038b41dd 12-11 11:19 `Merge branch 'main' into workerplan` (-)
 <!-- statusgen:end -->
