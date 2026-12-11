@@ -20,6 +20,7 @@ lane: next
 verified: U
 owns:
   - "docs/probes/council-rounds-verification-2026-12-11.md"
+  - "docs/probes/data/councilverify/"
 exclusive: []
 contracts: []
 ---
