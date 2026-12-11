@@ -339,6 +339,7 @@
 | notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
+| councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -408,6 +409,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 35bd62ad2 12-11 10:47 `Merge agent/councilverify3: councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES` (councilverify3)
+- c9c5b0e9a 12-11 10:46 `Merge branch 'main' into councilverify3` (-)
 - 0294782ef 12-11 10:39 `Merge agent/radfix3: radfix3: Radament search draft r3 and rebuild addendum (docs only)` (radfix3)
 - a15d270f8 12-11 10:35 `Merge branch 'main' into radfix3` (-)
 - f3de00401 12-11 10:31 `Merge agent/nighttools: Merge branch 'main' into nighttools` (nighttools)
@@ -416,6 +419,4 @@
 - c7f9b2cd0 12-11 10:23 `Merge branch 'main' into stack19map` (-)
 - f1b596dbb 12-11 10:19 `Merge agent/prnext5: Merge branch 'main' into prnext5` (prnext5)
 - da2c86ed9 12-11 10:16 `Merge branch 'main' into prnext5` (-)
-- 0c310f5e4 12-11 10:16 `Merge agent/radverify2: Radament search PR candidate r2 re-verification: PASS WITH CHANGES (docs only)` (radverify2)
-- cd5b6d77f 12-11 10:14 `Merge branch 'main' into radverify2` (-)
 <!-- statusgen:end -->
