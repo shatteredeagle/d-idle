@@ -1102,6 +1102,7 @@ internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
+internal/watch/videofps_test.go  credit-runner  videofpsfix
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
