@@ -231,6 +231,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [potion-policy.md](sme/potion-policy.md): Potion and belt policy (d2-sme review, 2026-10-29)
 - [resist-floors.md](sme/resist-floors.md): Resist floors per difficulty (classic LoD 1.14d)
 - [xp-per-hour-normal-act1-2-2026-12-11.md](sme/xp-per-hour-normal-act1-2-2026-12-11.md): XP per hour by area, Normal Act 1 and early Act 2, caster clvl 10-20 (2026-12-11) (status: research, docs only (card 60900, agent xphour). No game, no code, no live run. Classic 1.14d, nothing here...)
+- [xp-reconcile-2026-12-11.md](sme/xp-reconcile-2026-12-11.md): XP per hour: reconciling the xphour and pitdata documents, Tamoe/Pit 2 band for clvl 14-17 (2026-12-11) (status: current research (card 65500, agent xpreconcile). Docs only: no game, no Go change. Classic 1.14d Normal,...)
 - [snaplib.md](snaplib.md): Snapshot library (d2restore)
 - [spec-skip-audit.md](spec-skip-audit.md): Audit of earlier behavioural skip_specs cards (status: audit of card spec-skip-audit (2026-10-31). Nothing here is a spec; the needs-spec rows are a backlog for...)
 
@@ -1201,6 +1202,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [matt-pocock-skills-fit.md](process/matt-pocock-skills-fit.md): Matt Pocock skills plugin: fit for d2lod-bot (PLUGINFIT, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [mini-grill.md](process/mini-grill.md): Mini-grill: small and medium decisions asked inline
 - [morning-0.1.7-checklist-2026-12-11.md](process/morning-0.1.7-checklist-2026-12-11.md): Morning checklist, 0.1.7 stable cut (2026-12-11) (status: current, docs only; nothing here was run by the author. Companion script: `tools/morning.sh` (read-only...)
+- [morning-after-2026-12-12.md](process/morning-after-2026-12-12.md): Morning after the 2026-12-11 night: ordered plan (Sat 2026-12-12) (status: PLAN, docs only; nothing here was run. Covers 08:30 EST onward after the 00:00 to 08:30 run (3 drain...)
 - [mpq-data-reading.md](process/mpq-data-reading.md): Reading 1.14d tables with mpq-cat (trap and recipe)
 - [necromancer-support.md](process/necromancer-support.md): Necromancer summoner: what the engine plays, and what a later card must build (status: current (card necro1, 2026-11-20; Fable roadmap Q8, class 2 after the Sorceress fire build). Design note,...)
 - [next-night-plan-2026-12-11.md](process/next-night-plan-2026-12-11.md): Next night plan 2026-12-11 (night of 12-11 to 12-12) (status: plan only, nothing started. Window: 00:00 to 08:30 EST, owner-approved heavy runs. Runbook:...)
@@ -1553,6 +1555,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [mana-kit-fit-2026-12-04.md](probes/mana-kit-fit-2026-12-04.md): route.manaKitFit criteria run, Mac lab, 2026-12-04 (card dlmana2) (status: RESULT IN after the wiring fix (section 4): the flat floor is gone with the knob on, but the criteria are...)
 - [managementfast-synthetic-2026-11-28.md](probes/managementfast-synthetic-2026-11-28.md): ui.managementFast synthetic proof (2026-11-28) (status: current. Ledger row `ui.managementFast`; user policy 2026-11-28: synthetic proof replaces a human click....)
 - [manifest-014-compat-2026-12-08.md](probes/manifest-014-compat-2026-12-08.md): 0.1.4 client vs a one-manifest release with a darwin asset (2026-12-08)
+- [merc-alive-wiring-2026-12-11.md](probes/merc-alive-wiring-2026-12-11.md): task.MercAlive wiring audit (2026-12-11) (status: research note, docs only. Tags: V = read in the cited file on origin/main (bc1eab84d) or the cited branch,...)
 - [merc-revive-live-checklist.md](probes/merc-revive-live-checklist.md): Merc revive and hire: what is wired, what is not, live checklist (card mercgold) (status: knob `bot.mercReviveUnverified` retired 2026-11-28 (card ledexec): the legacy chore no longer revives and...)
 - [mercbr-2026-11-21.md](probes/mercbr-2026-11-21.md): mercbr: Blood Raven hand-in at Kashya and the free Act 1 merc (2026-11-21) (status: current. Tags: V verified (run named), S secondary, U unverified. Setups are CHEATED (quest word, level,...)
 - [meshif-pr-verification-2026-12-10.md](probes/meshif-pr-verification-2026-12-10.md): Meshif boat landing PR candidate: independent verification (2026-12-10) (status: current (card meshverify, task-52900, Opus verifier, docs plus one emulator script). Subject: card prnext...)
