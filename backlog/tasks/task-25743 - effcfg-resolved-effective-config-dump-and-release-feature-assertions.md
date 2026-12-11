@@ -1,10 +1,11 @@
 ---
 id: TASK-25743
 title: 'effcfg: resolved effective config dump and release feature assertions'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-09T17:12:00Z'
+updated_date: '2026-12-10T13:37:00Z'
 labels:
   - bot
   - feature
@@ -16,6 +17,7 @@ no_milestone: "process tooling from the setup-failures review"
 branch: agent/effcfg
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "cmd/effcfg/"
   - "internal/effcfg/"

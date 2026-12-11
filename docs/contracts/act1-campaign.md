@@ -43,7 +43,7 @@ A quest is done only when its raw word reads Done from dump quests (T2) or the .
 - **WHEN** the source returns no progress data (ErrNoProgress)
 - **THEN** the quest state is unknown, not not-done
 
-> OPEN QUESTION: word 6 or word 7. quest/hops.go gates the Warriv hop on quest word 6 while quest/dialog.go gates "Go East" on word 7 (act1_done); which word the real game sets at the Andariel kill is UNVERIFIED. The first uncheated run must log both words at the first real kill. Until then record 6 = 0x0001 alone counts as enough on d2d. (S, SME 2026-11-04.)
+> Answered (V run, decomp67): the Go East row and the caravan gate on quest word 6 bit 0 (reward taken, 0x2009); the kill writes 0x200a; word 7 is written when the caravan lands. Source: docs/research/decomp67-act-hop-2026-12-10.md. (The old open question, word 6 or 7, S SME 2026-11-04, is closed.)
 
 ### Requirement: Act 1 cleared record
 An Act 1 run is cleared only when its record holds all 14 rows of the four tables below (the 14-row checklist, split by topic); every row SHALL name its tier. Class R is required, I informational. R-B/I-A reads: required for goal G-B, informational for G-A (U: this reading of the SME shorthand is not confirmed). Decided, not verified live. Source: user decision 2026-11-04 (d2-sme checklist). Reconciled 2026-11-04 (source: decision 8).

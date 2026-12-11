@@ -1,0 +1,557 @@
+// Scratch S3 mockup: the d.idle web views redrawn in Gio from the same fixture JSON. Headless PNG only.
+package main
+
+import (
+	"encoding/json"
+	"flag"
+	"fmt"
+	"image"
+	"image/color"
+	"image/png"
+	"os"
+	"strings"
+	"time"
+
+	"gioui.org/font"
+	"gioui.org/font/opentype"
+	"gioui.org/gpu/headless"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/op/clip"
+	"gioui.org/op/paint"
+	"gioui.org/text"
+	"gioui.org/unit"
+	"gioui.org/widget"
+)
+
+type C = color.NRGBA
+
+func hx(s string) C {
+	var r, g, b uint8
+	fmt.Sscanf(s, "%02x%02x%02x", &r, &g, &b)
+	return C{r, g, b, 255}
+}
+
+var (
+	bg      = hx("0d0b09")
+	bar     = hx("14110e")
+	surf    = hx("1c1813")
+	surf2   = hx("241f19")
+	cell    = hx("2d2720")
+	line    = hx("3a322a")
+	line7   = hx("4a4036")
+	text1   = hx("ece2cf")
+	text2   = hx("b9aa94")
+	text3   = hx("8c7b67")
+	gold    = hx("c7a44a")
+	goldTxt = hx("e6c76f")
+	good    = hx("7cc47e")
+	warn    = hx("e3a93a")
+	bad     = hx("ec7d6c")
+	black   = hx("000000")
+)
+
+type st struct {
+	bold, serif, mono bool
+	w, lines          int
+	mid, end          bool
+}
+
+type ui struct {
+	sh   *text.Shaper
+	gtx  layout.Context
+	hero map[string]any
+	vlt  struct{ Items []item }
+}
+
+type item struct {
+	Name       string
+	Q          int
+	Identified bool
+	Ethereal   bool
+	Props      []string
+	Ilvl       int
+	Level      int
+	SellPrice  int
+	Base       struct {
+		Name           string
+		MinAC, MaxAC   int
+		ReqStr, Dur    int
+		MinDam, MaxDam int
+	}
+}
+
+func face(path string) font.FontFace { return font.FontFace{} }
+
+func loadFonts() []font.FontFace {
+	type f struct {
+		file, tf string
+		w        font.Weight
+	}
+	var out []font.FontFace
+	for _, e := range []f{
+		{"NotoSans-Regular.ttf", "Sans", font.Normal}, {"NotoSans-Bold.ttf", "Sans", font.Bold},
+		{"NotoSerif-Regular.ttf", "Serif", font.Normal}, {"NotoSerif-Bold.ttf", "Serif", font.Bold},
+		{"NotoSansMono-Regular.ttf", "Mono", font.Normal}, {"NotoSansMono-Bold.ttf", "Mono", font.Bold},
+	} {
+		b, err := os.ReadFile("/usr/share/fonts/noto/" + e.file)
+		if err != nil {
+			continue
+		}
+		fc, err := opentype.Parse(b)
+		if err != nil {
+			panic(err)
+		}
+		out = append(out, font.FontFace{Font: font.Font{Typeface: font.Typeface(e.tf), Weight: e.w}, Face: fc})
+	}
+	return out
+}
+
+func (u *ui) rect(r image.Rectangle, c C) { paint.FillShape(u.gtx.Ops, c, clip.Rect(r).Op()) }
+func (u *ui) rr(r image.Rectangle, rad int, c C) {
+	paint.FillShape(u.gtx.Ops, c, clip.UniformRRect(r, rad).Op(u.gtx.Ops))
+}
+func (u *ui) stroke(r image.Rectangle, rad int, c C) {
+	paint.FillShape(u.gtx.Ops, c, clip.Stroke{Path: clip.UniformRRect(r, rad).Path(u.gtx.Ops), Width: 1}.Op())
+}
+func R(x, y, w, h int) image.Rectangle { return image.Rect(x, y, x+w, y+h) }
+
+// T draws text with its top-left at (x,y); returns the width and height used.
+func (u *ui) T(x, y int, size float32, c C, s string, o st) image.Point {
+	g := u.gtx
+	w := o.w
+	if w == 0 {
+		w = 4000
+	}
+	g.Constraints = layout.Constraints{Max: image.Pt(w, 4000)}
+	f := font.Font{Typeface: "Sans"}
+	if o.serif {
+		f.Typeface = "Serif"
+	}
+	if o.mono {
+		f.Typeface = "Mono"
+	}
+	if o.bold {
+		f.Weight = font.Bold
+	}
+	if o.mid || o.end {
+		g.Constraints.Min.X = w
+	}
+	m := op.Record(g.Ops)
+	paint.ColorOp{Color: c}.Add(g.Ops)
+	col := m.Stop()
+	l := widget.Label{MaxLines: o.lines}
+	if o.mid {
+		l.Alignment = text.Middle
+	}
+	if o.end {
+		l.Alignment = text.End
+	}
+	defer op.Offset(image.Pt(x, y)).Push(g.Ops).Pop()
+	d := l.Layout(g, u.sh, f, unit.Sp(size), s, col)
+	return d.Size
+}
+
+// TC centres text horizontally in r and vertically.
+func (u *ui) TC(r image.Rectangle, size float32, c C, s string, o st) {
+	o.w = r.Dx()
+	o.mid = true
+	// one line height approx 1.36*size
+	u.T(r.Min.X, r.Min.Y+(r.Dy()-int(size*1.36))/2, size, c, s, o)
+}
+
+func (u *ui) button(r image.Rectangle, label string, size float32, filled bool) {
+	if filled {
+		u.rr(r, 8, gold)
+		u.TC(r, size, hx("1a1204"), label, st{bold: true})
+		return
+	}
+	u.rr(r, 8, surf2)
+	u.stroke(r, 8, line7)
+	u.TC(r, size, text1, label, st{})
+}
+
+func (u *ui) chip(x, y int, label string, fg, bgc C, size float32) int {
+	sz := u.measure(label, size, st{bold: true})
+	r := R(x, y, sz.X+16, int(size*1.36)+6)
+	u.rr(r, 4, bgc)
+	u.TC(r, size, fg, label, st{bold: true})
+	return r.Dx()
+}
+
+func (u *ui) measure(s string, size float32, o st) image.Point {
+	save := u.gtx.Ops
+	var tmp op.Ops
+	u.gtx.Ops = &tmp
+	p := u.T(0, 0, size, black, s, o)
+	u.gtx.Ops = save
+	return p
+}
+
+func (u *ui) header(page string) {
+	u.rect(R(0, 0, 1280, 56), bar)
+	u.rect(R(0, 55, 1280, 1), line)
+	u.rr(R(16, 23, 10, 10), 5, gold)
+	u.T(34, 16, 17, hx("c7a44a"), "d.idle", st{bold: true, serif: true})
+	s := u.T(92, 11, 22, text1, page, st{bold: true, serif: true})
+	x := 92 + s.X + 12
+	n := u.T(x, 19, 14.5, text1, "Simmy", st{bold: true})
+	u.T(x+n.X+8, 19, 14.5, text3, "Sorceress, level 6", st{})
+	u.rr(R(900, 22, 10, 10), 5, good)
+	u.T(918, 17, 15, text1, "Playing", st{})
+	for _, it := range []struct {
+		n string
+		x int
+	}{{"Live", 990}, {"Gear", 1042}, {"Skills", 1097}, {"Vault", 1158}, {"More", 1216}} {
+		c := text2
+		if it.n == page {
+			c = goldTxt
+			u.rect(R(it.x-4, 48, 46, 2), gold)
+		}
+		u.T(it.x, 17, 15, c, it.n, st{})
+	}
+}
+
+func (u *ui) live() {
+	u.rect(R(0, 0, 1280, 800), bg)
+	u.header("Live")
+	u.rect(R(0, 56, 1280, 74), bar)
+	u.rect(R(0, 99, 1280, 1), line)
+	u.rect(R(0, 129, 1280, 1), line)
+	u.rr(R(29, 66, 82, 22), 4, hx("1c2a1c"))
+	u.TC(R(29, 66, 82, 22), 12.5, good, "WALKING", st{bold: true})
+	u.T(119, 65, 17, text1, "Rogue Encampment", st{bold: true})
+	u.T(298, 66, 15, text2, "· you ordered it, 30 min l...", st{w: 210, lines: 1})
+	u.T(518, 61, 12, text3, "life", st{})
+	u.T(518, 80, 12, text3, "mana", st{})
+	u.rr(R(570, 67, 85, 5), 3, line)
+	u.rr(R(570, 67, 28, 5), 3, gold)
+	u.rr(R(570, 86, 85, 5), 3, line)
+	u.rr(R(570, 86, 63, 5), 3, hx("4a78d8"))
+	u.T(668, 61, 13, text2, "36", st{mono: true})
+	u.T(666, 80, 13, text2, "105", st{mono: true})
+	u.rr(R(718, 57, 64, 44), 22, hx("3a2018"))
+	u.TC(R(718, 57, 64, 44), 13, bad, "1 note", st{bold: true})
+	u.button(R(842, 57, 48, 44), "Tour", 15, false)
+	u.button(R(899, 57, 48, 44), "Help", 15, false)
+	u.T(12, 105, 14.5, text2, "Simmy · Sorceress, level 6 · Rogue Encampment · 1,240 gold · 0 deaths", st{bold: true})
+
+	// video panel
+	u.rr(R(8, 138, 536, 534), 8, black)
+	u.TC(R(8, 138, 536, 486), 15, text3, "Waiting for the game picture...", st{})
+	u.rr(R(322, 522, 134, 28), 6, hx("1a1713"))
+	u.TC(R(322, 522, 134, 28), 14, text3, "reconnecting...", st{mono: true, bold: true})
+	x := 8
+	for _, b := range []struct {
+		l string
+		w int
+	}{{"Full screen", 90}, {"Low rate", 72}, {"Brightness: Default", 148}, {"Stats", 55}} {
+		u.button(R(x, 563, b.w, 44), b.l, 15, false)
+		x += b.w + 10
+	}
+	// progress + health
+	u.rr(R(8, 680, 252, 112), 8, surf)
+	u.T(16, 689, 12, text2, "PROGRESS", st{bold: true})
+	u.T(212, 689, 13, text3, "level 7", st{})
+	u.T(16, 725, 13, text3, "to 8", st{})
+	u.rr(R(46, 731, 88, 6), 3, line)
+	u.rr(R(46, 731, 55, 6), 3, gold)
+	u.T(144, 723, 13, text2, "62%, about 25 min", st{})
+	u.T(16, 757, 20, text1, "12.4k", st{mono: true, bold: true})
+	u.T(16+u.measure("12.4k", 20, st{mono: true, bold: true}).X+5, 764, 12, text3, "xp/h", st{})
+	u.T(164, 757, 20, text1, "2.1k", st{mono: true, bold: true})
+	u.T(164+u.measure("2.1k", 20, st{mono: true, bold: true}).X+5, 764, 12, text3, "gold/h", st{})
+	u.rr(R(268, 680, 276, 112), 8, surf)
+	u.T(276, 689, 12, text2, "HEALTH", st{bold: true})
+	for i, h := range []struct {
+		n, v string
+		c    C
+	}{{"Life", "36/120", warn}, {"Gear", "sound", good}, {"Ready", "risky", warn}, {"Merc", "Iron Wolf", good}, {"Supply", "stocked", good}} {
+		cx := 300 + i*52
+		u.rr(R(cx-4, 723, 9, 9), 5, h.c)
+		u.TC(R(cx-26, 738, 52, 16), 11.5, text1, h.n, st{bold: true})
+		u.TC(R(cx-26, 755, 52, 16), 11, text3, h.v, st{})
+	}
+	// right column
+	u.rr(R(552, 138, 400, 137), 8, surf)
+	u.T(560, 150, 12.5, goldTxt, "NOW", st{bold: true})
+	u.T(601, 147, 17, text1, "Rogue Encampment: Fighting in Blood Moor, my life is 72%.", st{w: 345})
+	for i, t := range [][2]string{{"0 min", "Session time"}, {"2", "Town trips"}, {"0", "Close calls"}, {"0", "Deaths"}} {
+		r := R(560+i*98, 203, 92, 56)
+		u.rr(r, 6, surf2)
+		u.T(r.Min.X+8, 209, 20, text1, t[0], st{bold: true})
+		u.T(r.Min.X+8, 235, 13, text2, t[1], st{})
+	}
+	u.rr(R(552, 283, 400, 96), 8, surf)
+	u.T(560, 306, 12.5, text2, "WHAT THE HERO SEES", st{bold: true})
+	u.rr(R(560, 340, 384, 30), 5, hx("3a1c18"))
+	u.rr(R(568, 349, 11, 11), 6, bad)
+	u.T(588, 345, 14.5, text1, "Weapon broken", st{bold: true})
+	u.T(588+u.measure("Weapon broken", 14.5, st{bold: true}).X+6, 345, 14.5, text2, "repair is about 180 gold. The he...", st{w: 250, lines: 1})
+	u.rr(R(552, 387, 400, 144), 8, surf)
+	u.T(560, 399, 12.5, text2, "ORDERS", st{bold: true})
+	u.T(900, 398, 14, text3, "2 open", st{})
+	for i, b := range []struct {
+		l string
+		w int
+	}{{"Go to", 74}, {"Town", 72}, {"Repair n...", 74}, {"Pause", 72}, {"More", 74}} {
+		x := 560 + i*(77)
+		u.button(R(x, 420, 72, 44), b.l, 14, i == 0)
+	}
+	u.T(565, 483, 13, text3, "1", st{})
+	u.T(584, 482, 14.5, text1, "Identify Frost Rune Staff", st{bold: true})
+	u.T(584+u.measure("Identify Frost Rune Staff", 14.5, st{bold: true}).X+8, 485, 12.5, text3, "safe moment", st{})
+	u.T(565, 504, 14, text3, "~  Then the plan", st{})
+	u.T(685, 505, 13, text3, "Farming Cold Plains for level 10 to u...", st{w: 250, lines: 1})
+	// map card
+	u.rr(R(552, 542, 400, 250), 8, surf)
+	u.rr(R(563, 566, 3, 11), 1, good)
+	u.rr(R(563, 579, 3, 11), 1, warn)
+	u.rr(R(563, 592, 3, 11), 1, bad)
+	u.T(571, 564, 10.5, text2, "in your range", st{})
+	u.T(571, 577, 10.5, text2, "above it", st{})
+	u.T(571, 590, 10.5, text2, "too hard now", st{})
+	for _, z := range []struct {
+		n, l string
+		x, y int
+		c    C
+	}{{"Pit 1 to 2", "16-24", 561, 622, warn}, {"Hole 1 to 2", "12+", 561, 646, warn}, {"Den of Evil", "1-8", 561, 716, good}, {"Blood Moor", "1-8", 561, 740, good}, {"Rogue Enc...", "here", 561, 764, warn},
+		{"Monastery line", "", 690, 551, text3}, {"Outer Cloister", "", 690, 575, good}, {"Monastery Gate", "", 690, 599, good}, {"Tamoe Hi...", "14-20", 690, 622, warn}, {"Black Mar...", "12-18", 690, 646, warn}, {"Dark Wood", "#2", 690, 669, warn}, {"Undergro...", "10-16", 690, 693, warn}, {"Stony Field", "#1", 690, 716, warn}, {"Cold Plains", "6-12", 690, 740, good}, {"Cave 1 to 2", "6-10", 690, 764, good},
+		{"Tamoe Pa...", "15-22", 819, 622, text3}, {"Forgotten...", "15-22", 819, 646, bad}, {"Crypt", "8-14", 819, 716, warn}, {"Burial Grounds", "!", 819, 740, warn}} {
+		x, y := z.x, z.y
+		u.rr(R(x, y, 125, 21), 3, surf2)
+		u.rect(R(x, y+2, 3, 17), z.c)
+		u.T(x+9, y+2, 12.5, text1, z.n, st{bold: true, w: 80, lines: 1})
+		u.T(x+118-u.measure(z.l, 11.5, st{mono: true}).X, y+3, 11.5, text3, z.l, st{mono: true})
+	}
+	u.rr(R(853, 547, 94, 28), 14, gold)
+	u.TC(R(853, 547, 47, 28), 14, hx("1a1204"), "Act", st{bold: true})
+	u.TC(R(900, 547, 47, 28), 14, text1, "Area", st{})
+	// tour panel
+	u.rect(R(960, 56, 320, 744), surf2)
+	u.rect(R(960, 56, 1, 744), hx("3a6ea8"))
+	u.T(977, 70, 13, text3, "Step 1 of 3", st{})
+	u.T(977, 95, 16, text1, "Your hero plays by itself", st{bold: true, serif: true})
+	u.T(977, 123, 15, text1, "d.idle runs the hero for you. Watch the picture, read what it is doing in the line under the header, and step in only when you want to. The hero decides and repairs by itself; a quiet screen does not mean something is broken.", st{w: 285})
+	u.button(R(977, 257, 55, 44), "Got it", 15, false)
+	u.button(R(1040, 257, 80, 44), "Skip tour", 15, false)
+}
+
+func qcolor(q int) C {
+	switch q {
+	case 1:
+		return hx("8c8478")
+	case 2:
+		return hx("ece2cf")
+	case 3:
+		return hx("ece2cf")
+	case 4:
+		return hx("6f8cf0")
+	case 5:
+		return hx("7cc47e")
+	case 6:
+		return hx("f2dd6c")
+	case 7:
+		return hx("c7a46a")
+	case 8:
+		return hx("f0a030")
+	}
+	return text1
+}
+
+func (u *ui) vault(first int) {
+	u.rect(R(0, 0, 1280, 800), bg)
+	u.header("Vault")
+	u.T(16, 64, 24, goldTxt, "What your hero kept", st{bold: true, serif: true})
+	u.T(16+u.measure("What your hero kept", 24, st{bold: true, serif: true}).X+14, 72, 15, text2, "140 items kept", st{})
+	u.rr(R(366, 74, 726, 10), 5, line)
+	u.rr(R(366, 74, 254, 10), 5, good)
+	u.T(1104, 68, 17, text1, "140 / 400", st{bold: true})
+	u.T(1189, 71, 13, text2, "Pins 5 of 100", st{})
+	u.rect(R(0, 102, 1280, 1), line)
+	u.T(0, 105, 12.5, text2, "P Pinned   E Ethereal   K Kept   I Identify queued   S Selling   ? Not identified yet", st{})
+	u.rect(R(0, 121, 1280, 112), hx("100e0b"))
+	x := 16
+	for i, c := range []struct {
+		l string
+		w int
+	}{{"All", 48}, {"Weapons 41", 124}, {"Helmets 14", 114}, {"Gloves 14", 110}, {"Boots 14", 100}, {"Shields 14", 116}, {"Rings 14", 100}, {"Amulets 13", 116}, {"Jewels 14", 104}} {
+		r := R(x, 129, c.w, 44)
+		if i == 0 {
+			u.rr(r, 22, gold)
+			u.TC(r, 18, hx("1a1204"), c.l, st{bold: true})
+		} else {
+			u.rr(r, 22, surf)
+			u.stroke(r, 22, line7)
+			u.TC(r, 16, text1, c.l, st{})
+		}
+		x += c.w + 14
+	}
+	u.rr(R(1002, 129, 180, 44), 8, surf)
+	u.stroke(R(1002, 129, 180, 44), 8, line)
+	u.T(1014, 141, 17, text3, "Search by name", st{})
+	u.button(R(1190, 129, 74, 44), "Filters", 17, false)
+	u.rr(R(16, 181, 124, 44), 8, surf2)
+	u.stroke(R(16, 181, 124, 44), 8, line7)
+	u.T(32, 192, 17, text1, "Newest", st{})
+	u.button(R(148, 181, 53, 44), "List", 17, false)
+	u.button(R(209, 181, 74, 44), "Select", 17, false)
+	u.rr(R(290, 181, 138, 44), 8, surf)
+	u.rect(R(292, 222, 134, 3), hx("5a4718"))
+	u.TC(R(290, 181, 138, 44), 17, text3, "Identify all (0)", st{bold: true})
+	u.T(0, 235, 14.5, goldTxt, "Identify all is not available right now.", st{})
+
+	items := u.vlt.Items
+	const cols, rowH, cw = 10, 90, 122.5
+	rows := 200 // 2000 cells
+	rowsVisible := 7
+	for r := first; r < first+rowsVisible && r < rows; r++ {
+		for c := 0; c < cols; c++ {
+			it := items[(r*cols+c)%len(items)]
+			cx := 18 + int(float64(c)*124.2)
+			cy := 270 + (r-first)*rowH
+			rc := R(cx, cy, 122, 88)
+			u.rect(rc, cell)
+			u.rect(R(cx, cy, 122, 3), qcolor(it.Q))
+			tx := cx + 5
+			if !it.Identified {
+				u.rr(R(cx+4, cy+8, 16, 16), 8, warn)
+				u.TC(R(cx+4, cy+8, 16, 16), 10, hx("1a1204"), "?", st{bold: true})
+				tx = cx + 22
+			}
+			u.T(tx, cy+4, 10.5, qcolor(it.Q), it.Name, st{w: 122 - (tx - cx) - 4, lines: 2})
+			if it.Ethereal || (r*cols+c)%11 == 4 {
+				u.rect(R(cx+3, cy+21, 116, 11), hx("0e0c0a"))
+				u.T(cx+5, cy+20, 8, hx("6f8cf0"), "E", st{bold: true})
+			}
+		}
+	}
+	// tooltip over item 17
+	tip := items[17]
+	lines := []struct {
+		t string
+		c C
+	}{{tip.Name, hx("7f98f5")}, {tip.Base.Name, text1}}
+	if tip.Base.MaxAC > 0 {
+		lines = append(lines, struct {
+			t string
+			c C
+		}{fmt.Sprintf("Base defense: %d to %d", tip.Base.MinAC, tip.Base.MaxAC), text1})
+	}
+	lines = append(lines, struct {
+		t string
+		c C
+	}{fmt.Sprintf("Durability: %d", tip.Base.Dur), text1}, struct {
+		t string
+		c C
+	}{fmt.Sprintf("Required strength: %d", tip.Base.ReqStr), text1})
+	for _, p := range tip.Props {
+		lines = append(lines, struct {
+			t string
+			c C
+		}{p, hx("6f8cf0")})
+	}
+	lines = append(lines, struct {
+		t string
+		c C
+	}{fmt.Sprintf("Item level: %d", tip.Ilvl), text3}, struct {
+		t string
+		c C
+	}{fmt.Sprintf("Base price %d gold (affixes add to it)", tip.SellPrice), text3})
+	tr := R(1021, 359, 228, 230)
+	u.rr(tr, 4, C{0, 0, 0, 235})
+	u.stroke(tr, 4, line7)
+	y := tr.Min.Y + 10
+	for i, l := range lines {
+		sz := float32(13)
+		o := st{serif: true, mid: true, w: tr.Dx() - 8}
+		if i == 0 {
+			sz = 14.5
+			o.bold = true
+		}
+		if i >= len(lines)-2 {
+			sz = 12
+		}
+		d := u.T(tr.Min.X+4, y, sz, l.c, l.t, o)
+		y += d.Y + 1
+		if i == 0 {
+			y += 2
+		}
+	}
+}
+
+func (u *ui) quest() {
+	u.live()
+	u.rect(R(0, 56, 840, 744), C{0, 0, 0, 170})
+	u.rect(R(840, 0, 440, 800), surf2)
+	u.T(853, 18, 20, text1, "Journey", st{bold: true, serif: true})
+	u.rr(R(1209, 7, 59, 44), 8, surf)
+	u.stroke(R(1209, 7, 59, 44), 8, hx("8fb4ff"))
+	u.TC(R(1209, 7, 59, 44), 15, text1, "Close", st{})
+	u.T(853, 62, 12.5, text2, "ACT I, NORMAL", st{bold: true})
+	u.T(1100, 62, 13, text3, "0 quests finished", st{w: 168, end: true})
+	u.T(853, 88, 12.5, text2, "NOW", st{bold: true})
+	u.rr(R(853, 112, 415, 150), 6, hx("252a36"))
+	u.rect(R(853, 112, 3, 150), gold)
+	u.T(861, 121, 15, text1, "Den of Evil", st{bold: true})
+	u.rr(R(1197, 120, 62, 20), 10, hx("14110e"))
+	u.TC(R(1197, 120, 62, 20), 12, text1, "Next up", st{bold: true})
+	u.T(861, 144, 13, text2, "Ready when you are", st{})
+	u.rr(R(861, 163, 399, 44), 5, gold)
+	u.TC(R(861, 163, 399, 44), 15, hx("1a1204"), "Start", st{bold: true})
+	u.rr(R(861, 209, 399, 44), 5, hx("1c1813"))
+	u.stroke(R(861, 209, 399, 44), 5, line7)
+	u.TC(R(861, 209, 399, 44), 15, text1, "Start by itself: off", st{})
+	u.T(853, 270, 12.5, text2, "FINISHED", st{bold: true})
+	u.T(853, 295, 13, text2, "Nothing finished yet", st{})
+	u.T(853, 322, 12.5, text2, "STILL AHEAD", st{bold: true})
+	for i := 0; i < 12; i++ {
+		r := R(853+i*22, 346, 19, 19)
+		u.rr(r, 4, hx("1a1612"))
+		u.stroke(r, 4, line7)
+	}
+	u.T(853, 369, 13, text2, "30 quests not reached yet", st{})
+	u.T(853, 397, 12.5, text2, "BETWEEN QUESTS", st{bold: true})
+	u.rr(R(853, 421, 415, 46), 5, hx("1c1813"))
+	u.stroke(R(853, 421, 415, 46), 5, line7)
+	u.rr(R(854, 422, 138, 44), 4, hx("2b2520"))
+	u.TC(R(854, 422, 138, 44), 16, text1, "Train", st{bold: true})
+	u.TC(R(992, 422, 138, 44), 16, text1, "Idle", st{})
+	u.TC(R(1130, 422, 138, 44), 16, text1, "Farm", st{})
+}
+
+func main() {
+	view := flag.String("view", "live", "live|vault|quest")
+	out := flag.String("png", "", "output PNG")
+	first := flag.Int("first", 0, "vault first row")
+	flag.Parse()
+	t0 := time.Now()
+	u := &ui{sh: text.NewShaper(text.NoSystemFonts(), text.WithCollection(loadFonts()))}
+	b, _ := os.ReadFile("vault.json")
+	json.Unmarshal(b, &u.vlt)
+	var ops op.Ops
+	u.gtx = layout.Context{Ops: &ops, Metric: unit.Metric{PxPerDp: 1, PxPerSp: 1}, Constraints: layout.Exact(image.Pt(1280, 800))}
+	switch strings.ToLower(*view) {
+	case "vault":
+		u.vault(*first)
+	case "quest":
+		u.quest()
+	default:
+		u.live()
+	}
+	w, err := headless.NewWindow(1280, 800)
+	if err != nil {
+		fmt.Println("headless:", err)
+		os.Exit(1)
+	}
+	if err := w.Frame(&ops); err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
+	img := image.NewRGBA(image.Rect(0, 0, 1280, 800))
+	w.Screenshot(img)
+	f, _ := os.Create(*out)
+	png.Encode(f, img)
+	f.Close()
+	fmt.Printf("%s ok ms=%d\n", *view, time.Since(t0).Milliseconds())
+}

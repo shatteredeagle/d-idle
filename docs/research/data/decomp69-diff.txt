@@ -1,0 +1,57 @@
+# decomp69: diff_drlg.py summary lines (game.exe vs fork build-heroless), one kind per process unless stated
+units level 103: 8/8 seeds match game.exe
+monsters level 103: 8/8 seeds match game.exe
+layout level 103: 8/8 seeds match game.exe
+npcs level 103: 8/8 seeds match game.exe
+units level 104: 8/8 seeds match game.exe
+monsters level 104: 8/8 seeds match game.exe
+layout level 104: 8/8 seeds match game.exe
+npcs level 104: 8/8 seeds match game.exe
+units level 105: 8/8 seeds match game.exe
+monsters level 105: 8/8 seeds match game.exe
+layout level 105: 8/8 seeds match game.exe
+npcs level 105: 8/8 seeds match game.exe
+units level 106: 8/8 seeds match game.exe
+monsters level 106: 8/8 seeds match game.exe
+layout level 106: 8/8 seeds match game.exe
+npcs level 106: 8/8 seeds match game.exe
+units level 107: 8/8 seeds match game.exe
+monsters level 107: 8/8 seeds match game.exe
+layout level 107: 8/8 seeds match game.exe
+npcs level 107: 8/8 seeds match game.exe
+units level 108: 8/8 seeds match game.exe
+monsters level 108: 8/8 seeds match game.exe
+layout level 108: 8/8 seeds match game.exe
+npcs level 108: 8/8 seeds match game.exe
+collision level 104: 4/4 seeds match game.exe
+collision level 105: 4/4 seeds match game.exe
+collision level 106: 4/4 seeds match game.exe
+collision level 107: 4/4 seeds match game.exe
+objgroups level 108: 2/2 seeds match game.exe
+standalone objgroups, objgroups level 104: 6/6 seeds match game.exe
+standalone objgroups, objgroups level 105: 6/6 seeds match game.exe
+standalone objgroups, objgroups level 106: 6/6 seeds match game.exe
+standalone objgroups, objgroups level 107: 6/6 seeds match game.exe
+standalone objgroups, objgroups level 103: 6/6 seeds match game.exe
+standalone objgroups, units level 103: 4/4 seeds match game.exe
+standalone objgroups, npcs level 103: 4/4 seeds match game.exe
+standalone objgroups, monsters level 103: 4/4 seeds match game.exe
+standalone objgroups, npcs level 103: 0/4 seeds match game.exe; mismatches [1, 2, 3, 4]
+# five kinds in ONE process (units monsters layout npcs objgroups), seeds 1-16:
+== level 108
+objgroups level 108: 0/16 seeds match game.exe; mismatches [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+== level 105
+objgroups level 105: 0/16 seeds match game.exe; mismatches [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+== level 107
+objgroups level 107: 2/16 seeds match game.exe; mismatches [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+== level 103
+units level 103: 16/16 seeds match game.exe
+monsters level 103: 16/16 seeds match game.exe
+layout level 103: 16/16 seeds match game.exe
+npcs level 103: 0/16 seeds match game.exe; mismatches [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+objgroups level 103: 16/16 seeds match game.exe
+== level 104
+objgroups level 104: 0/16 seeds match game.exe; mismatches [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+== level 106
+objgroups level 106: 0/16 seeds match game.exe; mismatches [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+collision level 108: 6/6 seeds match game.exe

@@ -4,7 +4,7 @@
 #   labrun BUILDER --lane long --detach --notify --pull provingground-out -- \
 #     tools/provingground/bossarena.sh -class Paladin -axis level -values 15,17,19 -gear T10 -merc on -attempts 3
 # Every flag of `d2scenario bossarena plan` is accepted; -seeds 501,502,.. runs one fresh game per seed (independent samples; -attempts with one seed is a lockstep replay). Needs the host-side env of tools/provingground/run.sh.
-# The runs are CHEATED/IMPOSSIBLE-setup: mechanics only. Heavy runs belong to the 23:00 to 07:00 window, hidden instance.
+# The runs are CHEATED/IMPOSSIBLE-setup: mechanics only. Heavy runs belong to the 00:00 to 08:30 EST window, hidden instance.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
 out=provingground-out/bossarena-$(date +%Y%m%d-%H%M%S)

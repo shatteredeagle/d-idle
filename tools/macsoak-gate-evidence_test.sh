@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Self-test of tools/macsoak-gate-evidence.sh with synthetic out folders (no bundle, no game, no M4).
+set -eu
+here=$(cd "$(dirname "$0")" && pwd); ev=$here/macsoak-gate-evidence.sh
+fail() { echo "FAIL: $*" >&2; exit 1; }
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+SHA=9860ced38cffd8a9781777bede1fcdaad470b29ae0765015be9a67ffaa5b89fc
+BIND="binding at=%s bot=1767faa24f671d28bb8d724fca3ad3db8e7fd1b8 repo=1767faa24f671d28bb8d724fca3ad3db8e7fd1b8 didle_sha256=aa bundle_sha256=$SHA cfg=bfaf8094fdc6 expected=bfaf8094fdc6 features=ok"
+# mk NAME SAMPLES PLANNED PARKED(0|1) FINISHED(0|1) [extra line]
+mk() {
+  d=$tmp/$1; mkdir "$d"; L=$d/samples.log
+  printf '2026-12-10 09:00:00 start ts=1000\n2026-12-10 09:00:00 planned %s samples x 600s = 480 min\n' "$3" > "$L"
+  printf "2026-12-10 09:00:20 $BIND\n" start >> "$L"
+  i=1; while [ "$i" -le "$2" ]; do
+    ts=$((1000 + i * 600))
+    { echo "2026-12-10 10:00:00 sample $i of $3"; echo '"running": true'
+      echo "2026-12-10 10:00:00 progress ts=$ts clvl=$((3 + i / 4)) area=3 kills=$((i * 40)) deaths=0 xp=$((i * 500))"
+      echo "2026-12-10 10:00:00 disk datafreeMB=9000 homefreeMB=9000 logkb=3000"
+      echo "2026-12-10 10:00:00 plan name=x source=default stat=0 skill=0 ts=$ts"
+      echo "2026-12-10 10:00:00 playcap enabled=true remainingSec=0 parked=$4"
+      echo "2026-12-10 10:00:00 trip ts=$ts autoalloc=3 merc=rogue def=8 br=1100 measured=0 flags=--vault-pay,--read-combat,--item-verbs torso=1"
+      echo "5 800000 01:00 /b/d2d/d2d"; } >> "$L"
+    i=$((i + 1))
+  done
+  [ -z "${6:-}" ] || echo "$6" >> "$L"
+  if [ "$5" = 1 ]; then printf '2026-12-10 17:00:00 stop exit 0\n2026-12-10 17:00:20 after stop: no bundle process left\n' >> "$L"; printf "2026-12-10 17:00:30 $BIND\n" end >> "$L"; echo 'ok' > "$d/d2bot.log"; fi
+}
+mk cok 48 48 true 1; mk dok 48 48 false 1
+out=$("$ev" "$tmp/cok" "$tmp/dok"); printf '%s\n' "$out" | grep -q '^GATE G3: MET' || fail "full pair should be MET: $out"
+mk cip 8 48 true 0; mk dip 8 48 false 0
+out=$("$ev" "$tmp/cip" "$tmp/dip"); printf '%s\n' "$out" | grep -q '^GATE G3: PARTIAL.*not finished' || fail "in progress should be PARTIAL"
+printf '%s\n' "$out" | grep -q '^GATE G3: MET' && fail "in progress must not be MET"
+mk cnop 48 48 false 1; out=$("$ev" "$tmp/cnop" "$tmp/dok"); printf '%s\n' "$out" | grep -q '^GATE G3: PARTIAL.*never parked' || fail "unparked C"
+mk dshort 12 12 false 1; out=$("$ev" "$tmp/cok" "$tmp/dshort"); printf '%s\n' "$out" | grep -q '^GATE G3: PARTIAL.*not 8 h' || fail "short D"
+mk dtrip 20 48 false 1 '2026-12-10 12:00:00 TRIPWIRE: h4: x'; out=$("$ev" "$tmp/cok" "$tmp/dtrip"); printf '%s\n' "$out" | grep -q '^GATE G3: PARTIAL.*tripwire' || fail "tripped D"
+mk dbad 48 48 false 1; sed -i 's/bot=1767faa24f/bot=deadbeef0/' "$tmp/dbad/samples.log"; out=$("$ev" "$tmp/cok" "$tmp/dbad"); printf '%s\n' "$out" | grep -q '^GATE G3: PARTIAL.*binding' || fail "bad binding"
+echo "macsoak-gate-evidence_test: ok"
