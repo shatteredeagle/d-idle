@@ -347,6 +347,7 @@
 | workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
+| macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -413,6 +414,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1a6efb758 12-11 11:24 `Merge agent/macdrain: macdrain: drain-on-Mac feasibility note (docs only)` (macdrain)
+- 8555cb18a 12-11 11:23 `Merge branch 'main' into macdrain` (-)
 - fafaceb6f 12-11 11:20 `Merge agent/workerplan: workerplan: restart plan for worker host work (docs only)` (workerplan)
 - c038b41dd 12-11 11:19 `Merge branch 'main' into workerplan` (-)
 - a0bce2c6b 12-11 11:07 `Merge agent/leanloop: Merge branch 'main' into 59908` (leanloop)
@@ -421,6 +424,4 @@
 - b4d35700b 12-11 11:05 `Merge agent/aftg1b: Merge branch 'main' into aftg1b` (aftg1b)
 - e3546ab1d 12-11 11:03 `Merge branch 'main' into xphour` (-)
 - c269ecb8e 12-11 11:03 `Merge branch 'main' into aftg1b` (-)
-- b7b294182 12-11 10:47 `Merge branch 'main' into leanloop` (-)
-- 35bd62ad2 12-11 10:47 `Merge agent/councilverify3: councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES` (councilverify3)
 <!-- statusgen:end -->
