@@ -219,6 +219,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [mechanics-progression.md](sme/mechanics-progression.md): D2 SME KB: progression (XP, levels, areas, difficulty, resists), classic LoD 1.14d
 - [merc-auras.md](sme/merc-auras.md): Mercenary skills and aura levels per act and difficulty (classic LoD 1.14d)
 - [mercenary.md](sme/mercenary.md): Mercenaries in classic LoD 1.14d: SME reference for the hire/keep-alive bot (MERCRESEARCH, 2026-10-30)
+- [monastery-road-monsters-normal-2026-12-11.md](sme/monastery-road-monsters-normal-2026-12-11.md): Monastery road (Monastery Gate to Catacombs 4): monsters, levels, XP gap, why the Barracks chickens... (status: current research (card barracksdata, docs only, no game, no code, no machine beyond reading local files)....)
 - [pace-and-formulas.md](sme/pace-and-formulas.md): D2 LoD 1.14d pace and formula lookup (Normal Act 1 to Act 2 gate; Paladin and Sorceress)
 - [pace-tables.md](sme/pace-tables.md): Pace tables: human and speedrun reference for soak milestones (classic LoD 1.14d, offline single player)
 - [paladin-auras-2026-11-26.md](sme/paladin-auras-2026-11-26.md): Paladin auras: how they work and what the bot does (2026-11-26) (status: current SME answer to the owner question of 2026-11-26. Tags: V verified (repo doc or code, path given), S...)

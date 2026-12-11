@@ -397,6 +397,7 @@
 | ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
 | tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
+| barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -461,7 +462,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 501ba21c3 12-11 16:32 `Merge agent/barracksdata: barracksdata: Monastery road monsters Normal (docs-only)` (barracksdata)
 - 1452f0fa3 12-11 16:32 `Merge agent/tapsign: tapsign: tapskip XP sign (docs only)` (tapsign)
+- 78e9eab2c 12-11 16:29 `Merge branch 'main' into barracksdata` (-)
 - 65eb3a80d 12-11 16:29 `Merge branch 'main' into tapsign` (-)
 - 95f8572f5 12-11 16:20 `Merge agent/videofpsfix: Merge branch 'main' into videofpsfix` (videofpsfix)
 - 39cbd1e3f 12-11 16:17 `Merge branch 'main' into videofpsfix` (-)
@@ -469,6 +472,4 @@
 - b3ed772d6 12-11 16:13 `Merge agent/paladintools: Merge branch 'main' into paladintools` (paladintools)
 - cdf12c243 12-11 16:10 `Merge branch 'main' into rowmetrics` (-)
 - 070d3fbd9 12-11 16:10 `Merge branch 'main' into paladintools` (-)
-- 1a6c7fc70 12-11 16:10 `Merge agent/barracksdesign: barracksdesign: L4/L5 design doc (docs-only)` (barracksdesign)
-- badf815f6 12-11 16:09 `Merge branch 'main' into barracksdesign` (-)
 <!-- statusgen:end -->
