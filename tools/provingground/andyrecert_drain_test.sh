@@ -17,4 +17,10 @@ out=$(ANDY_CLASS=paladin ANDY_NEED_PAL=510 run 505); echo "$out" | grep -q 'need
 sed 's/"registered_before_any_run": true/"registered_before_any_run": false/' "$here/../../data/seeds/heldout.d/andyrecert.json" > "$T/unreg.json"
 out=$(ANDY_SEEDS=$T/unreg.json run 500); rc=$?; echo "$out" | grep -q 'NO-GO: seed 6110 (Sorceress) is not registered' && ! echo "$out" | grep -q 'would run' && ok "unregistered register: NO-GO, nothing queued" || bad "unreg: $rc $out"
 out=$("$A" run level.fresh-andariel-b-recert Paladin 7777 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'NO-GO: seed 7777 (Paladin)' && ok "run with an unregistered seed: NO-GO, exit 2" || bad "run 7777: $rc $out"
+# 08:30 rule (long-rows switch): default and override-without-confirm refuse, override with the confirm starts (dry)
+lr() { ANDY_OUT=$T/out$RANDOM ANDY_SLOTS=1 PG_D2D_BIN=/x/d2d.e882f88b ANDY_CLASS=paladin "$@" "$A" drain --dry 2>&1; }
+out=$(lr env ANDY_WIN_END=20:00); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'REFUSED: ANDY_WIN_END=20:00 is after 08:30' && ! echo "$out" | grep -q 'would run' && ok "ANDY_WIN_END=20:00 alone: refused" || bad "long default: $rc $out"
+out=$(lr env ANDY_WIN_END=20:00 ANDY_LONG_RUN=yes); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'without ANDY_I_HAVE_OWNER_GO=yes' && ok "long run without the owner confirm: refused" || bad "no confirm: $rc $out"
+out=$(lr env ANDY_WIN_END=23:59 ANDY_LONG_RUN=yes ANDY_I_HAVE_OWNER_GO=yes); rc=$?; echo "$out" | grep -q 'LONG-RUN (owner go required)' && echo "$out" | grep -qE 'would run .*Paladin 6100|REFUSED to start level.fresh-andariel-b-recert seed 6100' && ok "long run with the confirm: banner, passes the 08:30 check (dry; late evening may still refuse on time left)" || bad "confirm: $rc $out"
+out=$(lr env ANDY_WIN_END=08:30); echo "$out" | grep -q 'LONG-RUN' && bad "08:30 must not be long: $out" || ok "ANDY_WIN_END=08:30 is the default, no banner"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
