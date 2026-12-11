@@ -18,6 +18,7 @@ lane: next
 verified: U
 owns:
   - "docs/probes/gate-precheck-group1-2026-12-11.md"
+result: "17 of 18 stack branches pass the 5 drift-prone packages; w-apiadd conflicts on 12 quests goldens (not verified live, offline run)"
 exclusive: []
 contracts: []
 ---
@@ -30,5 +31,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Report per-branch pass/fail
+- [x] #1 Report per-branch pass/fail
 <!-- AC:END -->
