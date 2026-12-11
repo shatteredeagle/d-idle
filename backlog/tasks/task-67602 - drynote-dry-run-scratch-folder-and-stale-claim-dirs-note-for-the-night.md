@@ -16,6 +16,7 @@ card: "drynote"
 branch: agent/drynote
 lane: next
 verified: U
+result: "Note written; claim leak reproduced (SIGPIPE on a piped dry run) and the one-line trap fix tested on a scratch copy, not applied. Not verified live."
 owns:
   - "docs/process/night-dry-runs-note-2026-12-11.md"
 exclusive: []
@@ -30,5 +31,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Note names the scratch command and the stale-claim check
+- [x] #1 Note names the scratch command and the stale-claim check
 <!-- AC:END -->
