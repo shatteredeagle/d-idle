@@ -408,6 +408,7 @@
 | longrows | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`docs/process/long-rows-switch-2026-12-11.md` | - |
 | nightfinal | proposed | - | `docs/process/night-final-sheet-2026-12-11.md` | - |
 | drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
+| decisionbrief | proposed | - | `docs/process/owner-decision-brief-2026-12-12.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -472,6 +473,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 85aeb4e26 12-11 17:30 `Merge agent/decisionbrief: Merge branch 'main' into decisionbrief` (decisionbrief)
+- bb32baf62 12-11 17:28 `Merge branch 'main' into decisionbrief` (-)
 - c5d336b5f 12-11 17:25 `Merge agent/longrows: Merge branch 'main' into 67302` (longrows)
 - 9c80f407b 12-11 17:24 `Merge branch 'main' into 67302` (-)
 - 05e21c51d 12-11 17:20 `Merge agent/drynote: Merge branch 'main' into drynote` (drynote)
@@ -480,6 +483,4 @@
 - b5618c240 12-11 17:10 `Merge agent/potionpol: Merge branch 'main' into 61806` (potionpol)
 - 227641b35 12-11 17:08 `Merge branch 'main' into nightfinal` (-)
 - 09bce1c90 12-11 17:08 `Merge branch 'main' into 61806` (-)
-- 0c6936b5a 12-11 17:03 `longrows: merge origin/main (keep ANDY_TAPSKIP tapskip line and long-run guard)` (-)
-- 40b1f529d 12-11 16:57 `Merge agent/videonq: Merge branch 'main' into videonq` (videonq)
 <!-- statusgen:end -->

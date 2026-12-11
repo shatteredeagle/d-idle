@@ -2860,6 +2860,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - nightfinal: one-page final command sheet for the 2026-12-12 night (TASK-67600, merged 2026-12-11, acceptance 2 of 2): Docs only, not verified live. Final night sheet: commands in time order, go/no-go, tapskip arms, pause answer (no tool), morning read order, stale list of the older sheet. <!--sg:agent/nightfinal-->
 - drynote: dry-run scratch folder and stale claim dirs note for the night (TASK-67602, merged 2026-12-11, acceptance 1 of 1): Note written; claim leak reproduced (SIGPIPE on a piped dry run) and the one-line trap fix tested on a scratch copy, not applied. Not verified live. <!--sg:agent/drynote-->
 - longrows: default-off LONG-RUN switch for recert rows past 08:30 (TASK-67302, merged 2026-12-11, acceptance 2 of 2): Switch built, default OFF, offline tests pass (andyrecert_drain_test.sh, night_test.sh); not run live. <!--sg:agent/longrows-->
+- decisionbrief: owner decision brief for the morning of 2026-12-12 (TASK-67603, merged 2026-12-11, acceptance 1 of 1): One-page owner decision brief for 2026-12-12 (10 items in blocking order, uncertain parts marked); docs only, nothing run, not verified live. <!--sg:agent/decisionbrief-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
