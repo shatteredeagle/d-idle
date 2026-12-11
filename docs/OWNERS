@@ -491,6 +491,7 @@ docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/stack-0.1.9-conflict-map-2026-12-11.md  credit-runner  stack19map
 docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
+docs/process/update-drill-neo.md  credit-runner  drillfix
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
@@ -1131,13 +1132,16 @@ tools/emu/rs4_*  credit-runner  prnext4
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/lib/portable.sh  credit-runner  portable
+tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
+tools/lib/portable_test.sh  credit-runner  portable2
 tools/linuxsoak-gate-evidence.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/linuxsoak-launch.sh  credit-runner  nighttools
 tools/linuxsoak-launch.sh  credit-runner  portable
+tools/linuxsoak-launch.sh  credit-runner  portable2
 tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  portable
 tools/mac  live-agent  maclab
@@ -1162,6 +1166,7 @@ tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
 tools/morning.sh  credit-runner  nighttools
 tools/morning.sh  credit-runner  portable
+tools/morning.sh  credit-runner  portable2
 tools/morning.sh  credit-runner  stallfreeze
 tools/morning_test.sh  credit-runner  morning0117
 tools/morning_test.sh  credit-runner  nighttools
@@ -1170,6 +1175,7 @@ tools/morning_test.sh  credit-runner  stallfreeze
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  portable
+tools/night.sh  credit-runner  portable2
 tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  portable

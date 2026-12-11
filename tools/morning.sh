@@ -26,7 +26,7 @@ mac_ok=; [ -z "${MORNING_MAC_CMD:-}" ] || mac_ok=1; [ -z "${MAC_LABRUN_HOST:-}" 
 est() { TZ=America/New_York $MORNING_DATE "$@"; }
 hm=$(est +%H%M); now=$((10#${hm:0:2} * 60 + 10#${hm:2:2}))
 
-echo "== morning, night ${NIGHT_ID:-UNKNOWN (no state file)} ==  $(est '+%F %H:%M') EST   load $(cut -d' ' -f1-3 "$MORNING_LOADAVG") on $($MORNING_NPROC) cores"
+echo "== morning, night ${NIGHT_ID:-UNKNOWN (no state file)} ==  $(est '+%F %H:%M') EST   load $(pt_loadavg "$MORNING_LOADAVG" | cut -d' ' -f1-3) on $($MORNING_NPROC) cores"
 
 echo "-- Andariel drain (recert, ${MORNING_ANDY_OUT:-no night state})"
 agents=$($MORNING_AGENTS 2>&1 || true)

@@ -36,7 +36,7 @@ record() { mkdir -p "$(dirname "$NIGHT_STATE")"; { grep -v "^$1=" "$NIGHT_STATE"
 
 load_check() {
 	local l n
-	l=$(cut -d' ' -f1 "$NIGHT_LOADAVG"); n=$($NIGHT_NPROC)
+	l=$(pt_loadavg "$NIGHT_LOADAVG" | cut -d' ' -f1); n=$($NIGHT_NPROC)
 	say "load1 $l on $n cores (limit $NIGHT_MAX_LOAD per core)"
 	if awk -v l="$l" -v n="$n" -v m="$NIGHT_MAX_LOAD" 'BEGIN{exit !(l/n > m)}'; then
 		[ "$force" = 1 ] || die "load1/core above $NIGHT_MAX_LOAD (use --force to override)"
@@ -143,7 +143,7 @@ cmd_drain() {
 
 cmd_status() {
 	say "EST $(est '+%F %H:%M')"
-	say "load: $(cat "$NIGHT_LOADAVG")  cores: $($NIGHT_NPROC)"
+	say "load: $(pt_loadavg "$NIGHT_LOADAVG")  cores: $($NIGHT_NPROC)"
 	df -h "$HOME" | tail -1
 	say "registered agents:"; "$repo/tools/agentreap.sh" --list 2>&1 || true
 	say "soak run dirs:"; ls -d "$NIGHT_SOAK_DIR"/run-* 2>/dev/null || echo "  none"
