@@ -17,6 +17,7 @@ func TestLeanHeroFarmsFarBelowAreasFromLevel13(t *testing.T) {
 			more  bool
 		}{{12, false}, {13, true}, {16, true}} {
 			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
+			g.r.mlvlFn = func(area int, _ d2.Difficulty) int { return normalMLvl[area] }
 			g.w.set(func(w *world) {
 				w.class, w.level, w.area, w.life, w.maxL = class, tc.level, 1, 176, 176
 				var keep []d2.Unit
@@ -42,6 +43,9 @@ func TestLeanHeroFarmsFarBelowAreasFromLevel13(t *testing.T) {
 			}
 			if !tc.more && ok {
 				t.Errorf("%v clvl %d: homeBandArea %d, want the first field only", class, tc.level, a)
+			}
+			if tc.more && !g.r.homeReach(s, first)[6] {
+				t.Errorf("%v clvl %d: area 6 (monster level 6, at most clvl-6) is not in reach", class, tc.level)
 			}
 			if n := len(g.r.homeReach(s, first)); tc.more != (n > 1) {
 				t.Errorf("%v clvl %d: homeReach has %d areas, more=%v", class, tc.level, n, tc.more)
