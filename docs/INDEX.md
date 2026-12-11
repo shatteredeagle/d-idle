@@ -219,6 +219,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [mechanics-progression.md](sme/mechanics-progression.md): D2 SME KB: progression (XP, levels, areas, difficulty, resists), classic LoD 1.14d
 - [merc-auras.md](sme/merc-auras.md): Mercenary skills and aura levels per act and difficulty (classic LoD 1.14d)
 - [mercenary.md](sme/mercenary.md): Mercenaries in classic LoD 1.14d: SME reference for the hire/keep-alive bot (MERCRESEARCH, 2026-10-30)
+- [monastery-road-monsters-normal-2026-12-11.md](sme/monastery-road-monsters-normal-2026-12-11.md): Monastery road (Monastery Gate to Catacombs 4): monsters, levels, XP gap, why the Barracks chickens... (status: current research (card barracksdata, docs only, no game, no code, no machine beyond reading local files)....)
 - [pace-and-formulas.md](sme/pace-and-formulas.md): D2 LoD 1.14d pace and formula lookup (Normal Act 1 to Act 2 gate; Paladin and Sorceress)
 - [pace-tables.md](sme/pace-tables.md): Pace tables: human and speedrun reference for soak milestones (classic LoD 1.14d, offline single player)
 - [paladin-auras-2026-11-26.md](sme/paladin-auras-2026-11-26.md): Paladin auras: how they work and what the bot does (2026-11-26) (status: current SME answer to the owner question of 2026-11-26. Tags: V verified (repo doc or code, path given), S...)
@@ -1655,6 +1656,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [postfix-soak2-analysis.md](probes/postfix-soak2-analysis.md): postfix-soak2 analysis: root causes of F1 to F6, the walking share and a ranked fix-card list (card... (status: current. Offline study of the finished Gate 1 soak 2 (postfix-soak2.md, origin/main 0b0bdb2, one seed, 2 h...)
 - [postfix-soak2.md](probes/postfix-soak2.md): postfix-soak2: Gate 1 of the d2d gate ladder on current main (2026-10-31) (status: current. One finished hidden d2d soak (exit 0, 120 wall min, one injected d2d kill), n=1 seed, not a...)
 - [potgrade-2026-12-06.md](probes/potgrade-2026-12-06.md): potgrade: in-fight belt refill and potion grade (card potgrade, 2026-12-06)
+- [potion-open-questions-2026-12-11.md](probes/potion-open-questions-2026-12-11.md): Potion study: two open questions (2026-12-11) (status: research note, docs only, nothing run live. Follows...)
 - [potsupply-2026-12-06.md](probes/potsupply-2026-12-06.md): potsupply: pack potion drink window (card potsupply, 2026-12-06)
 - [provingground-act1more-2026-11-20.md](probes/provingground-act1more-2026-11-20.md): Act 1 boss scenarios: Blood Raven, Tools of the Trade, Andariel (card act1more, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every setup is CHEATED (level,...)
 - [provingground-act1next-2026-11-20.md](probes/provingground-act1next-2026-11-20.md): Act 1 inventory and the next two scenario parts (card act1next, 2026-11-20) (status: current. Tags: V verified (named run or test), S secondary, U unverified. Every scenario setup is CHEATED...)
@@ -1752,6 +1754,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [survival-holdout4-2026-11-19.md](probes/survival-holdout4-2026-11-19.md): Survival A/B holdout 4: Sorceress screen, Paladin seeds 8 (2026-11-19/20) (status: current (card survhold4). Tags: V verified (builder logs, `abreport -death-slack 1 -chicken-slack 1...)
 - [survival-holdout5-2026-11-21.md](probes/survival-holdout5-2026-11-21.md): Survival A/B holdout 5: Sorceress 8 fresh seeds, Paladin 2 (2026-11-21) (status: current (card survhold8). Tags: V verified (abreport and bot logs of this run), I inferred....)
 - [t0drill.md](probes/t0drill.md): T0 drill: phase B commands (NOT run in phase A)
+- [tapskip-xp-sign-2026-12-11.md](probes/tapskip-xp-sign-2026-12-11.md): w-tapskip: does it cost XP? Sign, size and the morning read (2026-12-11) (status: current, docs only (card tapsign, task 65220; the brief said 66800, `new_task.py` allocated the next free...)
 - [teleport-nav-2026-12-01.md](probes/teleport-nav-2026-12-01.md): Teleport hop does not move the hero: cause and fix, 2026-12-01
 - [teleport-proof-2026-12-01.md](probes/teleport-proof-2026-12-01.md): Teleport proof diagnosis, 2026-12-01
 - [test-characters.md](probes/test-characters.md): Test characters created by agents (provenance log) (status: current. One line per character an agent created on a lab slot or in a container (PROVENANCE RULE of the...)

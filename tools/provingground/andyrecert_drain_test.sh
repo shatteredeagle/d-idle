@@ -1,0 +1,20 @@
+#!/bin/bash
+# Offline test of andyrecert.sh drain/queue: class filter, start-by refusal, unregistered-seed NO-GO. No game, nothing started.
+set -u
+here=$(cd "$(dirname "$0")" && pwd); A=$here/andyrecert.sh
+T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; fails=0
+ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fails=$((fails+1)); }
+run() { ANDY_OUT=$T/out$RANDOM ANDY_SLOTS=1 PG_D2D_BIN=/x/d2d.e882f88b ANDY_END_EPOCH=$(( $(date +%s) + $1 * 60 )) "$A" drain --dry 2>&1; }
+out=$("$A" queue); [ "$(echo "$out" | head -1 | awk '{print $2}')" = Sorceress ] && [ "$(echo "$out" | wc -l)" = 20 ] && ok "default queue: Sorceress first, 20 rows" || bad "default queue"
+out=$(ANDY_CLASS=Paladin "$A" queue); [ "$(echo "$out" | wc -l)" = 10 ] && ! echo "$out" | grep -q Sorceress && echo "$out" | head -1 | grep -q 'Paladin 6100' && ok "ANDY_CLASS=Paladin: ten Paladin rows" || bad "paladin queue: $out"
+out=$(ANDY_CLASS=rogue "$A" queue 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'must be paladin or sorceress' && ok "unknown class refused" || bad "rogue: $rc $out"
+out=$(run 500); echo "$out" | grep -q 'would run .*Sorceress 6110 (500 min left)' && ok "default drain takes Sorceress first" || bad "default drain: $out"
+out=$(ANDY_CLASS=paladin run 500); echo "$out" | grep -q 'would run .*Paladin 6100' && ! echo "$out" | grep -q Sorceress && ok "paladin drain takes Paladin only" || bad "paladin drain: $out"
+out=$(ANDY_CLASS=paladin run 95); echo "$out" | grep -q "REFUSED to start level.fresh-andariel-b-recert seed 6100 needs 96 min, 9[45] min left" && ! echo "$out" | grep -q "would run" && ok "default Paladin start-by 96: refused at 95 min" || bad "95 min: $out"
+out=$(ANDY_CLASS=paladin ANDY_HERO_PAL_MIN=400 run 405); echo "$out" | grep -q "REFUSED .*needs 410 min, 40[45] min left" && ok "measured hero 400 min: needs 410, refused at 405 min left" || bad "hero 400: $out"
+out=$(ANDY_CLASS=paladin ANDY_HERO_PAL_MIN=400 run 505); echo "$out" | grep -q 'would run .*Paladin 6100' && ok "measured hero 400 min: starts at 505 min left" || bad "hero 400 ok: $out"
+out=$(ANDY_CLASS=paladin ANDY_NEED_PAL=510 run 505); echo "$out" | grep -q 'needs 510 min' && ok "ANDY_NEED_PAL=510 still wins" || bad "need 510: $out"
+sed 's/"registered_before_any_run": true/"registered_before_any_run": false/' "$here/../../data/seeds/heldout.d/andyrecert.json" > "$T/unreg.json"
+out=$(ANDY_SEEDS=$T/unreg.json run 500); rc=$?; echo "$out" | grep -q 'NO-GO: seed 6110 (Sorceress) is not registered' && ! echo "$out" | grep -q 'would run' && ok "unregistered register: NO-GO, nothing queued" || bad "unreg: $rc $out"
+out=$("$A" run level.fresh-andariel-b-recert Paladin 7777 2>&1); rc=$?; [ $rc = 2 ] && echo "$out" | grep -q 'NO-GO: seed 7777 (Paladin)' && ok "run with an unregistered seed: NO-GO, exit 2" || bad "run 7777: $rc $out"
+[ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

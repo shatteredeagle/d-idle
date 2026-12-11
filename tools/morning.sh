@@ -46,6 +46,7 @@ for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do
 		l=$(find "$d" -name ledger.jsonl 2>/dev/null | head -1); [ -z "$l" ] || kill="$kill, ledger $(jq -rs '[.[] | .run_label // empty] | last // "no label"' "$l" 2>/dev/null)"
 	fi
 	printf '  %-9s %s  %s; %s\n' "${cls:-?}" "$seed" "$st" "$kill"
+	printf '            metrics: python3 -I tools/provingground/rowmetrics.py %s\n' "$d"
 done
 [ "$ndirs" -gt 0 ] || echo "  no run folders yet"
 # INVALID-STALLED rows (tools/provingground/stallwatch.sh): shown prominently, they are neither a try nor a pass
