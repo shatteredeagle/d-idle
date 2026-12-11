@@ -390,6 +390,7 @@
 | paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
 | akaraheal | proposed | - | `internal/town` | - |
+| ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -454,6 +455,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ede1a6e5 12-11 16:07 `Merge agent/ready018b: ready018b: 0.1.8 rc cut docs` (ready018b)
+- f0dd4e78b 12-11 16:06 `Merge branch 'main' into ready018b` (-)
 - 9ef296469 12-11 15:52 `Merge agent/akaraheal: Merge branch 'main' into akaraheal` (akaraheal)
 - cab96088d 12-11 15:50 `Merge branch 'main' into akaraheal` (-)
 - 26d7d0934 12-11 15:42 `Merge agent/prnext7: Merge branch 'main' into 62609` (prnext7)
@@ -462,6 +465,4 @@
 - 9bd90d823 12-11 14:46 `Merge branch 'main' into levers` (-)
 - 60207b284 12-11 14:46 `Merge agent/paladinplan: Merge branch 'main' into paladinplan` (paladinplan)
 - 57d6f374c 12-11 14:45 `Merge branch 'main' into paladinplan` (-)
-- 14e38686c 12-11 14:38 `Merge agent/quietworker: Merge branch 'main' into quietworker` (quietworker)
-- 223a8c941 12-11 14:38 `Merge agent/waypoints: Merge branch 'main' into waypoints` (waypoints)
 <!-- statusgen:end -->
