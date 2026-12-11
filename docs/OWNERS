@@ -371,12 +371,14 @@ docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
+docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2
 docs/probes/council-rounds-verification-2026-12-11.md  credit-runner  councilverify
 docs/probes/dangerscore-2026-12.md  credit-runner  dangerscore
 docs/probes/dangerscore-2026-12.rows.json  credit-runner  dangerscore
 docs/probes/data/councilverify/  credit-runner  councilverify
 docs/probes/data/councilverify2/  credit-runner  councilverify2
+docs/probes/data/councilverify3/  credit-runner  councilverify3
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
@@ -417,6 +419,7 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
 docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
@@ -467,6 +470,7 @@ docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogr
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
+docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -647,6 +651,7 @@ docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/radament-search.md  credit-runner  radfix2
+docs/upstream/drafts/radament-search.md  credit-runner  radfix3
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  apiadd2
@@ -1100,6 +1105,8 @@ tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
+tools/linuxsoak-launch.sh  credit-runner  nighttools
+tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/mac  live-agent  maclab
 tools/macapp.sh  credit-runner  buildstamp
 tools/macapp_test.sh  credit-runner  buildstamp
@@ -1119,9 +1126,13 @@ tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
+tools/morning.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  morning0117
+tools/morning_test.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  nightsh
+tools/night.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  nightsh
+tools/night_test.sh  credit-runner  nighttools
 tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
