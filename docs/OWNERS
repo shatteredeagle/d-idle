@@ -198,7 +198,9 @@ cmd/d2scenario/smokegame.go  credit-runner  dangerscore
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  m4relaunch
+cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
+cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
