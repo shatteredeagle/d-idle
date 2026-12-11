@@ -1,0 +1,220 @@
+package main
+
+import (
+	"fmt"
+	"image"
+
+	"gioui.org/font"
+	"gioui.org/layout"
+	"gioui.org/op"
+
+	"bakegio/ds"
+)
+
+// itemIcon picks the drawn icon for an item code.
+func itemIcon(code string) ds.Icon {
+	switch code {
+	case "jew":
+		return ds.IconGem
+	case "vbt":
+		return ds.IconBoot
+	case "hax":
+		return ds.IconAxe
+	case "rin":
+		return ds.IconRing
+	case "lgl":
+		return ds.IconGlove
+	case "lrg":
+		return ds.IconShield
+	case "wsp":
+		return ds.IconSword
+	case "cap":
+		return ds.IconHelm
+	case "bow":
+		return ds.IconBow
+	case "amu":
+		return ds.IconAmulet
+	}
+	return ds.IconRune
+}
+
+// tipFor builds the tooltip lines. The fixture's property lines are placeholders, so the rare amulet the
+// pictures hover gets the slice's required lines (class skill, all resistances, sell price).
+func (a *App) tipFor(it Item) ds.Tooltip {
+	th := a.th
+	qc := th.Quality(it.Quality)
+	name, base := it.Name, it.Base.Name
+	props := it.Props
+	if it.Code == "amu" && it.Quality == "rare" {
+		name, base = "Rune Spiral", "Amulet"
+		props = []string{"+2 to Static Field (Sorceress Only)", "All Resistances +11", "+18 to Mana", "Regenerate Mana 10%"}
+	}
+	lines := []ds.TipLine{{Text: name, Color: qc, Title: true}}
+	if it.Quality == "rare" || it.Quality == "unique" || it.Quality == "set" {
+		lines = append(lines, ds.TipLine{Text: base, Color: qc})
+	}
+	lines = append(lines, ds.TipLine{Text: fmt.Sprintf("Required Level: %d", max(1, it.Level-4)), Color: th.P.TipText, Space: true})
+	if !it.Identified {
+		lines = append(lines, ds.TipLine{Text: "Unidentified", Color: th.P.Bad})
+	} else {
+		for i, p := range props {
+			lines = append(lines, ds.TipLine{Text: p, Color: th.P.QMagic, Space: i == 0})
+		}
+	}
+	lines = append(lines, ds.TipLine{Text: fmt.Sprintf("Sells for %s gold", comma(it.SellPrice)), Color: th.P.TipDim, Space: true})
+	return ds.Tooltip{Lines: lines, MaxW: 320}
+}
+
+func (a *App) vault(gtx layout.Context, origin image.Point) layout.Dimensions {
+	th := a.th
+	sz := gtx.Constraints.Max
+	// header
+	hdr := gtx
+	hdr.Constraints = layout.Exact(image.Pt(sz.X, gtx.Dp(44)))
+	layout.Flex{Alignment: layout.Middle}.Layout(hdr,
+		layout.Rigid(th.L(th.TitleXL(), "Vault")),
+		layout.Rigid(ds.Sp(16, 0)),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Inset{Top: 8}.Layout(gtx, th.L(th.Muted().Sized(13), "2,000 items · Simmy's stash and the shared vault"))
+		}),
+		layout.Flexed(1, ds.Grow),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(220), gtx.Dp(40)))
+			return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{}.Layout(gtx,
+						layout.Flexed(1, th.L(th.Overline(), "CAPACITY")),
+						layout.Rigid(th.L(th.Num().Sized(12).With(th.P.Text2), "2,000 / 2,400")),
+					)
+				}),
+				layout.Rigid(ds.Sp(0, 6)),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					return ds.ProgressBar{Value: 2000.0 / 2400, Lo: th.P.XP, Hi: th.P.XPHi, Height: 8}.Layout(gtx, th)
+				}),
+			)
+		}),
+	)
+	// toolbar: tabs + actions
+	ty := gtx.Dp(56)
+	ds.Box(gtx, 0, ty, sz.X, gtx.Dp(40), func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.vaultTabs.Layout(gtx, th) }),
+			layout.Flexed(1, ds.Grow),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return ds.Button{Kind: ds.Ghost, Label: "Search", Icon: ds.IconSearch, Click: &a.search}.Layout(gtx, th)
+			}),
+			layout.Rigid(ds.Sp(8, 0)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return ds.Button{Kind: ds.Secondary, Label: "Tidy", Icon: ds.IconBroom, Click: &a.tidy}.Layout(gtx, th)
+			}),
+			layout.Rigid(ds.Sp(8, 0)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return ds.Button{Kind: ds.Secondary, Label: "Sell junk · 31", Icon: ds.IconCoin, Click: &a.sell}.Layout(gtx, th)
+			}),
+			layout.Rigid(ds.Sp(8, 0)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return ds.Button{Kind: ds.Primary, Label: "Identify · 12", Icon: ds.IconSparkle, Click: &a.identify}.Layout(gtx, th)
+			}),
+		)
+	})
+	ds.Divider(gtx.Ops, 0, sz.X, ty+gtx.Dp(40), th.P.LineStrong)
+	// grid card
+	gy := ty + gtx.Dp(54)
+	ds.Box(gtx, 0, gy, sz.X, sz.Y-gy, func(gtx layout.Context) layout.Dimensions {
+		return ds.Card{Pad: 14}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+				layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+					a.gridOrigin = origin.Add(image.Pt(gtx.Dp(14), gy+gtx.Dp(14)))
+					return a.grid.Layout(gtx, th, a.cell)
+				}),
+				layout.Rigid(ds.Sp(0, 10)),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					first, rows := a.grid.Rows()
+					return layout.Flex{}.Layout(gtx,
+						layout.Flexed(1, th.L(th.Muted(), fmt.Sprintf("Rows %d–%d of %d · only visible rows are laid out", first+1, first+7, rows))),
+						layout.Rigid(a.legend),
+					)
+				}),
+			)
+		})
+	})
+	// tooltip for the hovered cell, on top of everything, in window coordinates
+	if i := a.grid.Hovered; i >= 0 {
+		anchor := a.grid.HoverAt.Add(a.gridOrigin).Sub(origin)
+		bounds := image.Rectangle{Max: sz}
+		it := a.fx.Items[i]
+		ds.PlaceTip(gtx, anchor, bounds, func(gtx layout.Context) layout.Dimensions { return a.tipFor(it).Layout(gtx, th) })
+	}
+	return layout.Dimensions{Size: sz}
+}
+
+func (a *App) legend(gtx layout.Context) layout.Dimensions {
+	th := a.th
+	var kids []layout.FlexChild
+	for _, q := range []string{"magic", "rare", "set", "unique"} {
+		q := q
+		kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Inset{Left: 14}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						s := gtx.Dp(8)
+						ds.Fill(gtx.Ops, image.Rect(0, 0, s, s), 2, th.Quality(q))
+						return layout.Dimensions{Size: image.Pt(s+gtx.Dp(6), s)}
+					}),
+					layout.Rigid(th.L(th.Muted().With(th.Quality(q)), q)),
+				)
+			})
+		}))
+	}
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx, kids...)
+}
+
+func (a *App) cell(gtx layout.Context, i int, hovered bool) layout.Dimensions {
+	th := a.th
+	it := a.fx.Items[i]
+	sz := gtx.Constraints.Max
+	r := image.Rectangle{Max: sz}
+	rad := gtx.Dp(8)
+	qc := th.Quality(it.Quality)
+	if hovered {
+		ds.Glow(gtx.Ops, r, rad, gtx.Dp(8), ds.A(th.P.Accent, .3))
+		ds.VGradient(gtx.Ops, r, rad, ds.Mix(th.P.Surface3, th.P.Accent, .1), th.P.Surface2)
+		ds.Stroke(gtx.Ops, r, rad, 1.5, th.P.Accent)
+	} else {
+		ds.VGradient(gtx.Ops, r, rad, th.P.Surface1, th.P.Surface0)
+		ds.Stroke(gtx.Ops, r, rad, 1, th.P.Line)
+	}
+	// icon tile: dark socket lit from below by the quality colour
+	ts := gtx.Dp(44)
+	tr := image.Rect(gtx.Dp(10), (sz.Y-ts)/2, gtx.Dp(10)+ts, (sz.Y+ts)/2)
+	ds.VGradient(gtx.Ops, tr, gtx.Dp(6), ds.Hex("0a0907"), ds.Mix(ds.Hex("0a0907"), qc, .22))
+	ds.Stroke(gtx.Ops, tr, gtx.Dp(6), 1, ds.A(qc, .35))
+	isz := gtx.Dp(26)
+	st := op.Offset(tr.Min.Add(image.Pt((ts-isz)/2, (ts-isz)/2))).Push(gtx.Ops)
+	itemIcon(it.Code).Draw(gtx.Ops, isz, qc)
+	st.Pop()
+	// text
+	tx := tr.Max.X + gtx.Dp(10)
+	g := gtx
+	g.Constraints = layout.Exact(image.Pt(sz.X-tx-gtx.Dp(8), sz.Y))
+	ds.Offset(g, tx, 0, func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Axis: layout.Vertical, Spacing: layout.SpaceAround}.Layout(gtx,
+			layout.Rigid(th.L(ds.TextStyle{Face: ds.Body, Weight: font.SemiBold, Size: 12.5, Color: qc, MaxLines: 1}, it.Name)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				sub := it.Base.Name
+				c := th.P.Text3
+				if !it.Identified {
+					sub, c = "Unidentified", ds.Mix(th.P.Bad, th.P.Text3, .25)
+				}
+				return layout.Flex{}.Layout(gtx,
+					layout.Flexed(1, th.L(th.Muted().Sized(11).With(c).Lines(1), sub)),
+					layout.Rigid(th.L(th.Num().Sized(11).With(th.P.Text3), fmt.Sprintf("i%d", it.Ilvl))),
+				)
+			}),
+		)
+	})
+	if it.Ethereal {
+		ds.Fill(gtx.Ops, image.Rect(sz.X-gtx.Dp(12), gtx.Dp(6), sz.X-gtx.Dp(6), gtx.Dp(12)), gtx.Dp(3), ds.A(th.P.Info, .8))
+	}
+	return layout.Dimensions{Size: sz}
+}

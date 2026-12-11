@@ -1,0 +1,298 @@
+package main
+
+import (
+	"fmt"
+	"image"
+	"image/color"
+
+	"gioui.org/font"
+	"gioui.org/layout"
+	"gioui.org/unit"
+	"gioui.org/widget"
+
+	"bakegio/ds"
+)
+
+type questRow struct {
+	q         Quest
+	state     string // ready, running, held, done, locked
+	step      string
+	done, tot int
+	note      string
+	btn       *widget.Clickable
+}
+
+// rows maps the Act I fixture quests onto the four board states the slice asks for. The fixture has them
+// all "ready" or "available"; the states below are chosen for the picture, not read from it.
+func (a *App) questRows() []questRow {
+	byID := map[string]Quest{}
+	for _, q := range a.fx.Quests {
+		byID[q.ID] = q
+	}
+	return []questRow{
+		{q: byID["den_of_evil"], state: "ready", step: "Clear the Den and report to Akara", tot: 1, note: "Routine · 8–15 min", btn: &a.questStart},
+		{q: byID["search_for_cain"], state: "running", step: "Light the cairn stones and enter Tristram", done: 2, tot: 5, note: "Step 3 of 5 · 6 min in", btn: &a.questStop},
+		{q: byID["sisters_burial_grounds"], state: "held", step: "Kill Blood Raven and report to Kashya", tot: 1, note: "Held: risky until clvl 8 (Blood Raven)"},
+		{q: byID["forgotten_tower"], state: "held", step: "Kill the Countess", tot: 1, note: "Held: you paused it"},
+		{q: byID["tools_of_the_trade"], state: "done", step: "Kill the Smith, bring the Malus to Charsi and pick the imbue", done: 1, tot: 1, note: "Done · imbued Leather Gloves"},
+		{q: byID["sisters_to_the_slaughter"], state: "locked", step: "Kill Andariel", tot: 1, note: "Opens at clvl 10 (you are clvl 4)"},
+	}
+}
+
+func (a *App) stateChip(s string) ds.Chip {
+	th := a.th
+	switch s {
+	case "ready":
+		return ds.Chip{Label: "READY", Color: th.P.Good}
+	case "running":
+		return ds.Chip{Label: "RUNNING", Color: th.P.Info, Icon: ds.IconPlay}
+	case "held":
+		return ds.Chip{Label: "HELD", Color: th.P.Warn, Icon: ds.IconPause}
+	case "done":
+		return ds.Chip{Label: "DONE", Color: th.P.AccentText, Icon: ds.IconCheck}
+	}
+	return ds.Chip{Label: "LOCKED", Color: ds.Mix(th.P.Text3, th.P.Text2, .5), Icon: ds.IconLock}
+}
+
+func (a *App) stateColor(s string) color.NRGBA {
+	return a.stateChip(s).Color
+}
+
+func (a *App) questBoard(gtx layout.Context) layout.Dimensions {
+	th := a.th
+	rows := a.questRows()
+	return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+				layout.Rigid(th.L(th.TitleXL(), "Quest Board")),
+				layout.Rigid(ds.Sp(16, 0)),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					return layout.Inset{Top: 8}.Layout(gtx, th.L(th.Muted().Sized(13), "Normal · training mode · auto-start off"))
+				}),
+				layout.Flexed(1, ds.Grow),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.stateChip("ready").Layout(gtx, th) }),
+						layout.Rigid(ds.Sp(6, 0)), layout.Rigid(th.L(th.Num().Sized(13), "1")), layout.Rigid(ds.Sp(14, 0)),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.stateChip("running").Layout(gtx, th) }),
+						layout.Rigid(ds.Sp(6, 0)), layout.Rigid(th.L(th.Num().Sized(13), "1")), layout.Rigid(ds.Sp(14, 0)),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.stateChip("held").Layout(gtx, th) }),
+						layout.Rigid(ds.Sp(6, 0)), layout.Rigid(th.L(th.Num().Sized(13), "2")), layout.Rigid(ds.Sp(14, 0)),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.stateChip("done").Layout(gtx, th) }),
+						layout.Rigid(ds.Sp(6, 0)), layout.Rigid(th.L(th.Num().Sized(13), "1")),
+					)
+				}),
+			)
+		}),
+		layout.Rigid(ds.Sp(0, 8)),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.actTabs.Layout(gtx, th) }),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			w := gtx.Constraints.Max.X
+			ds.Divider(gtx.Ops, 0, w, 0, th.P.LineStrong)
+			return layout.Dimensions{Size: image.Pt(w, gtx.Dp(16))}
+		}),
+		layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{}.Layout(gtx,
+				layout.Flexed(0.62, func(gtx layout.Context) layout.Dimensions {
+					kids := make([]layout.FlexChild, 0, 2*len(rows))
+					for i, r := range rows {
+						r := r
+						if i > 0 {
+							kids = append(kids, layout.Rigid(ds.Sp(0, 8)))
+						}
+						kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.questCard(gtx, r) }))
+					}
+					kids = append(kids, layout.Flexed(1, ds.Grow), layout.Rigid(a.actProgress))
+					return layout.Flex{Axis: layout.Vertical}.Layout(gtx, kids...)
+				}),
+				layout.Rigid(ds.Sp(20, 0)),
+				layout.Flexed(0.38, func(gtx layout.Context) layout.Dimensions { return a.questDetail(gtx, rows[0]) }),
+			)
+		}),
+	)
+}
+
+func (a *App) questCard(gtx layout.Context, r questRow) layout.Dimensions {
+	th := a.th
+	sc := a.stateColor(r.state)
+	dim := r.state == "locked" || r.state == "done"
+	title := th.Strong().Sized(15)
+	if dim {
+		title = title.With(th.P.Text2)
+	}
+	return ds.Card{Pad: 12, Accent: sc}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		return layout.Inset{Left: 6}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+				layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+					return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+								layout.Rigid(th.L(title, r.q.Title)),
+								layout.Rigid(ds.Sp(10, 0)),
+								layout.Rigid(func(gtx layout.Context) layout.Dimensions { return a.stateChip(r.state).Layout(gtx, th) }),
+							)
+						}),
+						layout.Rigid(ds.Sp(0, 4)),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							if r.tot > 1 {
+								return th.Label(gtx, th.Muted().Sized(13).Lines(1), r.step)
+							}
+							return layout.Flex{}.Layout(gtx,
+								layout.Rigid(th.L(th.Muted().Sized(13).Lines(1), r.step+"  ·  ")),
+								layout.Rigid(th.L(th.Muted().Sized(13).With(ds.Mix(sc, th.P.Text2, .35)), r.note)),
+							)
+						}),
+						layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+							if r.tot <= 1 {
+								return layout.Dimensions{}
+							}
+							gtx.Constraints.Min.Y = 0
+							return layout.Inset{Top: 8}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+								return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+									layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+										gtx.Constraints = layout.Exact(image.Pt(gtx.Dp(unit.Dp(max(36*r.tot+4*(r.tot-1), 72))), gtx.Dp(6)))
+										s := ds.Steps{Done: r.done, Total: r.tot, Running: r.state == "running"}
+										return s.Layout(gtx, th)
+									}),
+									layout.Rigid(ds.Sp(12, 0)),
+									layout.Rigid(th.L(th.Muted().Sized(12).With(ds.Mix(sc, th.P.Text2, .35)), r.note)),
+								)
+							})
+						}),
+					)
+				}),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					switch r.state {
+					case "ready":
+						return ds.Button{Kind: ds.Primary, Label: "Start", Icon: ds.IconPlay, Click: r.btn}.Layout(gtx, th)
+					case "running":
+						return ds.Button{Kind: ds.Secondary, Label: "Stop", Icon: ds.IconPause, Click: r.btn}.Layout(gtx, th)
+					}
+					return layout.Dimensions{}
+				}),
+			)
+		})
+	})
+}
+
+func (a *App) questDetail(gtx layout.Context, r questRow) layout.Dimensions {
+	th := a.th
+	gtx.Constraints.Min.Y = gtx.Constraints.Max.Y
+	return ds.Card{Title: "Next up", Icon: ds.IconFlag}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+			layout.Rigid(th.L(th.Title(), r.q.Title)),
+			layout.Rigid(ds.Sp(0, 4)),
+			layout.Rigid(th.L(th.Muted().Sized(13), fmt.Sprintf("Act I · %s", r.note))),
+			layout.Rigid(ds.HRule(th, 12)),
+			layout.Rigid(th.L(th.BodyText().With(th.P.Text2), "Akara asks you to clear the cave in the Blood Moor. The bot walks there, clears every room, and reports back for the skill point.")),
+			layout.Rigid(ds.Sp(0, 14)),
+			layout.Rigid(th.L(th.Overline(), "STEPS")),
+			layout.Rigid(ds.Sp(0, 8)),
+			layout.Rigid(a.stepLine(ds.IconCheck, th.P.Good, "Reach the Den of Evil", true)),
+			layout.Rigid(a.stepLine(ds.IconSkull, th.P.Text3, "Clear every room of the Den", false)),
+			layout.Rigid(a.stepLine(ds.IconFlag, th.P.Text3, "Report to Akara", false)),
+			layout.Rigid(ds.Sp(0, 10)),
+			layout.Rigid(th.L(th.Overline(), "ROUTE")),
+			layout.Rigid(ds.Sp(0, 10)),
+			layout.Rigid(a.route([]string{"Rogue Encampment", "Blood Moor", "Den of Evil"})),
+			layout.Rigid(ds.Sp(0, 16)),
+			layout.Rigid(th.L(th.Overline(), "READINESS")),
+			layout.Rigid(ds.Sp(0, 8)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{}.Layout(gtx,
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						return ds.Chip{Label: "SAFE", Color: th.P.Good}.Layout(gtx, th)
+					}),
+					layout.Rigid(ds.Sp(8, 0)),
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						return ds.Chip{Label: "2 POTIONS LOW", Color: th.P.Warn}.Layout(gtx, th)
+					}),
+				)
+			}),
+			layout.Flexed(1, ds.Grow),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Flex{}.Layout(gtx,
+					layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+						gtx.Constraints.Min.X = gtx.Constraints.Max.X
+						return ds.Button{Kind: ds.Primary, Label: "Start Den of Evil", Icon: ds.IconPlay, Click: &a.qStart2}.Layout(gtx, th)
+					}),
+					layout.Rigid(ds.Sp(10, 0)),
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						return ds.Button{Kind: ds.Secondary, Label: "Hold", Icon: ds.IconPause, Click: &a.questHold}.Layout(gtx, th)
+					}),
+				)
+			}),
+		)
+	})
+}
+
+func (a *App) stepLine(ic ds.Icon, c color.NRGBA, s string, done bool) layout.Widget {
+	th := a.th
+	return func(gtx layout.Context) layout.Dimensions {
+		return layout.Inset{Bottom: 8}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+			st := th.BodyText()
+			if !done {
+				st = st.With(th.P.Text2)
+			} else {
+				st = st.Weighted(font.Medium)
+			}
+			return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					return layout.Inset{Right: 10}.Layout(gtx, ic.Widget(16, c))
+				}),
+				layout.Rigid(th.L(st, s)),
+			)
+		})
+	}
+}
+
+// route draws stops joined by a gold line: filled dot for where the hero is, ringed dots for the rest.
+func (a *App) route(stops []string) layout.Widget {
+	th := a.th
+	return func(gtx layout.Context) layout.Dimensions {
+		w := gtx.Constraints.Max.X
+		h := gtx.Dp(44)
+		d := gtx.Dp(12)
+		step := (w - d) / (len(stops) - 1)
+		y := d / 2
+		ds.HGradient(gtx.Ops, image.Rect(d/2, y-1, w-d/2, y+1), 0, th.P.Accent, ds.A(th.P.Ornament, .5))
+		for i, s := range stops {
+			x := i * step
+			r := image.Rect(x, 0, x+d, d)
+			if i == 0 {
+				ds.Glow(gtx.Ops, r, d/2, gtx.Dp(5), ds.A(th.P.Accent, .45))
+				ds.Fill(gtx.Ops, r, d/2, th.P.AccentText)
+			} else {
+				ds.Fill(gtx.Ops, r, d/2, th.P.Surface1)
+				ds.Stroke(gtx.Ops, r, d/2, 2, th.P.Ornament)
+			}
+			st := th.Muted().Sized(12)
+			if i == 0 {
+				st = st.With(th.P.Text)
+			}
+			m := th.Measure(gtx, st, s)
+			lx := x + d/2 - m.Size.X/2
+			lx = min(max(lx, 0), w-m.Size.X)
+			ds.Offset(gtx, lx, d+gtx.Dp(8), th.L(st, s))
+		}
+		return layout.Dimensions{Size: image.Pt(w, h)}
+	}
+}
+
+func (a *App) actProgress(gtx layout.Context) layout.Dimensions {
+	th := a.th
+	return ds.Card{Pad: 14, Flat: true}.Layout(gtx, th, func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Inset{Right: 12}.Layout(gtx, ds.IconStar.Widget(18, th.P.AccentText))
+			}),
+			layout.Rigid(th.L(th.Strong(), "Act I")),
+			layout.Rigid(ds.Sp(10, 0)),
+			layout.Rigid(th.L(th.Muted().Sized(13), "1 of 6 quests done · 1 running")),
+			layout.Rigid(ds.Sp(16, 0)),
+			layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
+				return ds.Steps{Done: 1, Total: 6, Running: true}.Layout(gtx, th)
+			}),
+		)
+	})
+}
