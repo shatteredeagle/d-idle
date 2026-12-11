@@ -355,6 +355,8 @@
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| potionq | proposed | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
+| stall6111 | proposed | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
 | stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
 | roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
 | soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
@@ -389,7 +391,14 @@
 | waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
 | paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
 | levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
+| rowmetrics | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/testdata/rowmetrics`<br>`tools/morning.sh`<br>`tools/ci/check.sh` | - |
+| paladintools | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
 | akaraheal | proposed | - | `internal/town` | - |
+| videofpsfix | proposed | - | `internal/watch/videofps_test.go` | - |
+| ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
+| tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
+| barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -454,14 +463,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 9ef296469 12-11 15:52 `Merge agent/akaraheal: Merge branch 'main' into akaraheal` (akaraheal)
-- cab96088d 12-11 15:50 `Merge branch 'main' into akaraheal` (-)
-- 26d7d0934 12-11 15:42 `Merge agent/prnext7: Merge branch 'main' into 62609` (prnext7)
-- 834af3967 12-11 15:41 `Merge branch 'main' into 62609` (-)
-- 95a60aa58 12-11 14:48 `Merge agent/levers: Merge branch 'main' into levers` (levers)
-- 9bd90d823 12-11 14:46 `Merge branch 'main' into levers` (-)
-- 60207b284 12-11 14:46 `Merge agent/paladinplan: Merge branch 'main' into paladinplan` (paladinplan)
-- 57d6f374c 12-11 14:45 `Merge branch 'main' into paladinplan` (-)
-- 14e38686c 12-11 14:38 `Merge agent/quietworker: Merge branch 'main' into quietworker` (quietworker)
-- 223a8c941 12-11 14:38 `Merge agent/waypoints: Merge branch 'main' into waypoints` (waypoints)
+- 396fc7310 12-11 16:32 `Merge agent/potionq: Merge branch 'main' into 62602` (potionq)
+- 501ba21c3 12-11 16:32 `Merge agent/barracksdata: barracksdata: Monastery road monsters Normal (docs-only)` (barracksdata)
+- 1452f0fa3 12-11 16:32 `Merge agent/tapsign: tapsign: tapskip XP sign (docs only)` (tapsign)
+- 50e3d35c6 12-11 16:29 `Merge branch 'main' into 62602` (-)
+- 78e9eab2c 12-11 16:29 `Merge branch 'main' into barracksdata` (-)
+- 65eb3a80d 12-11 16:29 `Merge branch 'main' into tapsign` (-)
+- 95f8572f5 12-11 16:20 `Merge agent/videofpsfix: Merge branch 'main' into videofpsfix` (videofpsfix)
+- 39cbd1e3f 12-11 16:17 `Merge branch 'main' into videofpsfix` (-)
+- 784ed306d 12-11 16:13 `Merge agent/rowmetrics: rowmetrics: per-hero recert row metrics script` (rowmetrics)
+- b3ed772d6 12-11 16:13 `Merge agent/paladintools: Merge branch 'main' into paladintools` (paladintools)
 <!-- statusgen:end -->
