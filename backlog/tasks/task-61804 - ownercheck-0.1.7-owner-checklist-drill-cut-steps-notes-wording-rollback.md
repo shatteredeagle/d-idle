@@ -16,6 +16,7 @@ card: "ownercheck"
 branch: agent/ownercheck
 lane: next
 verified: U
+result: "One-page 0.1.7 owner checklist (drill, ordered cut steps, notes wording, rollback); docs only, not run."
 owns:
   - "docs/process/cut-0.1.7-owner-checklist-2026-12-11.md"
 exclusive: []
