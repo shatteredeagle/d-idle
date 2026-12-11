@@ -3,6 +3,8 @@
 > status: plan, docs only, nothing in it was run by the author beyond the read-only checks marked V (card cut018plan). Template: the 0.1.7 cut docs ([commands](cut-0.1.7-commands-2026-12-10.md), [evidence](cut-0.1.7-evidence-collection-2026-12-10.md), [owner brief v2](cut-0.1.7-owner-brief-v2-2026-12-10.md)). Scope source: [board](didle-0.1.8-board-2026-12-10.md), [group1 status](didle-0.1.8-group1-status-2026-12-10.md) (G1S), [notes draft](../releases/0.1.8-draft.md), [ADR 0037](../adr/0037-release-gates-and-night-window.md). Classic 1.14d. Times EST.
 > Tags: V = read or run by me on 2026-12-10 (merge queue list, `git rev-list` against origin/main `1e8b2161f`, `effcfg`); S = from another doc or card result, not rechecked; U = unverified or my judgment.
 
+> UPDATE 2026-12-11 (owner popup, ready018b): 0.1.8 is cut as a release candidate (rc), not stable. G1 (Andariel, 8 of 10 Earned per class) is handled by real rows on the cut bytes, Paladin first, over several nights, after the tag; no waiver, no rule change, no save-resume. Section 5 items 1 and 3 are decided accordingly (below). The order, the rc versus stable gate table, the exact rc command list and the pre-cut merge list are in [cut-0.1.8-readiness](cut-0.1.8-readiness-2026-12-11.md) sections 3 to 8; where this plan says otherwise (sections 1, 2b G1 row, 3, 7), the readiness doc wins. Section 4 commands stay valid with `channel` rc.
+
 ## 0. What 0.1.8 is
 
 Owner decision 2026-12-10 (popup, S: memory `d2-018-release-split-decisions`, G1S header): 0.1.8 is the hash-stable, Go-only Group 1, config hash `bfaf8094fdc6`. Group 2 (skill cap table reorders, opener1; hash-changing) is 0.1.9 with fresh G1 to G5. V: `go run ./cmd/effcfg --app --check` on origin/main prints `bfaf8094fdc6` today. V: `release/release.json` is still 0.1.6 seq 7 rc and no tag `didle-v0.1.7` exists on origin yet (`git ls-remote --tags origin` ends at `didle-v0.1.6`): this plan assumes 0.1.7 is tagged first, and every date below slides with it.
@@ -45,7 +47,7 @@ Queue at the time of writing (V `tools/mergeq.sh list`, in the ops checkout): #2
 ### 1b2. Added 2026-12-11 (notes018f; verify at the cut)
 
 - Merged since 1b: w-lastchar (app reopens on the active hero), w-hirereader (reader only), w-apiadd2 (API additions, goldens additive). All hash-neutral `bfaf8094fdc6` per their cards.
-- PENDING MERGE, check `git log origin/main` for them before the cut: agent/w-brcount `eaecc7f01` (Blood Raven own-exit counting; bot behaviour change, owner decided to ship in 0.1.8) and agent/sockpath `552fa4d37` (control socket falls back to a short path; whole didlebundle and d2d-container packages verified on a long temp dir). Both are in the draft inside PENDING MERGE comments: remove the comments once merged.
+- MERGED to origin/main (checked 2026-12-11): agent/w-brcount `eaecc7f01` (Blood Raven own-exit counting; bot behaviour change, owner decided to ship in 0.1.8) and agent/sockpath `552fa4d37` (control socket falls back to a short path; whole didlebundle and d2d-container packages verified on a long temp dir). Their PENDING MERGE markers were removed from the draft.
 - Waived 0.1.7 gates to re-test: G1 Andariel evidence and stand-in soak progression (G2/G3); the soaks need the Blood Raven fix in the pinned bytes.
 
 ### 1c. Held out of 0.1.8 (V `rev-list`; reasons S)
@@ -147,9 +149,9 @@ Drill rows to run in N1/N2 (all CHEATED, mechanics only, never counted as eviden
 
 ## 5. Owner decisions needed
 
-1. rc first or stable direct (G1S section 4, S). Recommendation: rc first (U), because G2 to G5 are bound to the shipped bytes and Group 1 is 15 branches of untested-live Go; stable-direct only if the owner accepts soaking an unsigned pinned build.
+1. DECIDED 2026-12-11: rc only; stable follows later on the same bytes with the G1 file. (Was: rc first or stable direct, G1S section 4, S. Recommendation: rc first (U), because G2 to G5 are bound to the shipped bytes and Group 1 is 15 branches of untested-live Go; stable-direct only if the owner accepts soaking an unsigned pinned build.)
 2. Release the whole Group 1 queue at the pin, and the order (G1S: after the 22:00 pin).
-3. G1 for 0.1.8: carry the 0.1.7 table with a WARN plus a non-blocking reduced recert (recommended, U) or demand a full 8 of 10 re-run (about two more nights, 0.1.7 cost: one Sorceress run 318 to 490 min).
+3. DECIDED 2026-12-11: real Earned rows on the cut bytes, Paladin first, no waiver; the rc ships with G1 MISSING and a warning in the notes. (Was: G1 for 0.1.8: carry the 0.1.7 table with a WARN plus a non-blocking reduced recert (recommended, U) or demand a full 8 of 10 re-run (about two more nights, 0.1.7 cost: one Sorceress run 318 to 490 min).)
 4. w-baalrestart go: it changes every managed start of a hero with progression >= 5 (its own result). Include or hold to 0.1.9?
 5. G7 wording if the character-select drill passes but only on a CHEATED row.
 6. 8-of-10 Earned versus Verified labelling and the 7-of-10 fallback (still open, S: G1S). No fallback rule exists (V evidence doc section 2).
