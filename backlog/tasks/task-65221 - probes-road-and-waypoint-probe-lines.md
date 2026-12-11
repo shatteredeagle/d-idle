@@ -15,6 +15,7 @@ card: "probes"
 no_milestone: "one-off probe for tonight's recert"
 branch: agent/probes
 lane: next
+result: "Logging only, unit-tested (bot package green), not live. New lines: waypoint: touch skipped, waypoint: active, road: entry, road: chicken, road: death; each once per key per game; no decision reads them."
 verified: U
 controls: TODO
 owns:
@@ -37,6 +38,6 @@ Step 0 of barracks-and-waypoints design. Hash-neutral.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Probe lines for waypoint skip/active, road entry, road chicken/death; logging only
-- [ ] #2 Runtime-checked tests: lines appear once, no decision change
+- [x] #1 Probe lines for waypoint skip/active, road entry, road chicken/death; logging only
+- [x] #2 Runtime-checked tests: lines appear once, no decision change
 <!-- AC:END -->
