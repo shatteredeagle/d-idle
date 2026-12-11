@@ -46,6 +46,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge origin/main <!--sg:agent/w-routetable-->
+- Merge branch 'main' into w-dualwield <!--sg:agent/w-dualwield-->
+- Merge branch 'main' into prnext3 <!--sg:agent/prnext3-->
+- 57900: lp4 cap-count correction (docs only) <!--sg:agent/lp4fix-->
+- Merge branch 'main' into TASK-57600 <!--sg:agent/lp4sme-->
+- Merge branch 'main' into resistq <!--sg:agent/resistq-->
 - Merge branch 'main' into whywait <!--sg:agent/w-whywait-->
 - Merge branch 'main' into lp4 <!--sg:agent/lp4-->
 - Merge branch 'main' into nophone <!--sg:agent/w-nophone-->

@@ -502,6 +502,7 @@ docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
 docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-d2d-before.txt  credit-runner  prnext2
 docs/research/data/pn2-gidpack-game.txt  credit-runner  prnext2
+docs/research/data/prnext3-*.txt  credit-runner  prnext3
 docs/research/data/ui-engines-vault-header.png  credit-runner  uipics
 docs/research/data/ui-fair  credit-runner  uifair
 docs/research/data/ui-gio-mockup.go.txt  credit-runner  uipics
@@ -552,7 +553,9 @@ docs/research/lab-storage-cleanup-log-2026-12-10.md  credit-runner  storagesurve
 docs/research/lab-storage-cleanup-log-2026-12-10.md  credit-runner  storagesurvey2
 docs/research/lab-storage-cleanup-pass2-2026-12-10.md  credit-runner  storagesurvey3
 docs/research/lab-storage-survey-2026-12-10.md  credit-runner  storagesurvey
+docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  57900
 docs/research/levelplan-four-classes-2026-12-11.md  credit-runner  lp4
+docs/research/levelplan-four-classes-sme-2026-12-11.md  credit-runner  lp4sme
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/merc-and-sellprompt-2026-12-10.md  credit-runner  mercprice
 docs/research/merc-hire-price-correction-2026-12-11.md  credit-runner  mercprice
@@ -571,6 +574,7 @@ docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  prnext
 docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  gidgfix
 docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  prnext2
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
+docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  prnext3
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
@@ -600,6 +604,7 @@ docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalfix
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalpr
+docs/upstream/drafts/council-rounds.md  credit-runner  prnext3
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidfix
@@ -766,6 +771,8 @@ internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
 internal/combat/fighter.go  live-agent  palskills
+internal/combat/gearcheck.go  credit-runner  w-dualwield
+internal/combat/gearcheck_test.go  credit-runner  w-dualwield
 internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
@@ -850,6 +857,7 @@ internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  gatekn2
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
+internal/gear  credit-runner  w-dualwield
 internal/input/evasive.go  credit-runner  wiredeliv
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
@@ -924,6 +932,8 @@ internal/resource/tuning.go  credit-runner  beltrefill
 internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/types.go  credit-runner  beltrefill
 internal/scenario/earned.go  credit-runner  saveedit
+internal/scenario/geartier_attack.go  credit-runner  w-dualwield
+internal/scenario/geartier_attack_test.go  credit-runner  w-dualwield
 internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/saveedit.go  credit-runner  saveedit
 internal/scenario/saveedit_test.go  credit-runner  saveedit
@@ -932,6 +942,7 @@ internal/scenario/scenario.go  credit-runner  saveedit
 internal/scenario/setup.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
+internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-dualwield
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
 internal/sweep/classify_test.go  credit-runner  sweepnight
@@ -973,7 +984,9 @@ internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
+internal/watch/routetable_test.go  credit-runner  routetable
 internal/watch/testdata/quests/  credit-runner  act34auto
+internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/web/characters.js  live-agent  setupupd
@@ -993,6 +1006,7 @@ tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
+tools/emu/council_rounds.expect  credit-runner  prnext3
 tools/emu/d57_*  credit-runner  decomp57
 tools/emu/d58_*  credit-runner  decomp58
 tools/emu/d58b_*  credit-runner  decomp58b
@@ -1023,6 +1037,7 @@ tools/emu/mf_act_hop_landing.py  credit-runner  meshfix
 tools/emu/mv_actarm.py  pro-runner  meshverify
 tools/emu/pn2_expect.py  credit-runner  prnext2
 tools/emu/pn2_gidpack.py  credit-runner  prnext2
+tools/emu/pn3_*  credit-runner  prnext3
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/labdriver  credit-runner  labdriver2
