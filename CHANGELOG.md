@@ -46,6 +46,21 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into stack19map2 <!--sg:agent/stack19map2-->
+- Merge branch 'main' into 62613 <!--sg:agent/drillfix-->
+- Merge branch 'main' into portable2 <!--sg:agent/portable2-->
+- 0.1.7 owner checklist: prep3 <!--sg:agent/ownercheck-->
+- cut 0.1.7 owner docs: prep3 <!--sg:agent/prep3docs-->
+- portable: shell tools run on macOS <!--sg:agent/portable-->
+- 0.1.8 draft notes: plain-wording copy edit, docs only <!--sg:agent/notes018h-->
+- Merge branch 'main' into 62606 <!--sg:agent/soakfreeze-->
+- Merge branch 'main' into rehearse <!--sg:agent/rehearse-->
+- Merge branch 'main' into prnext6b <!--sg:agent/prnext6b-->
+- Merge branch 'main' into 62605 <!--sg:agent/roamloop-->
+- stallfreeze: INVALID-STALLED watchdog for frozen virtual clock in drain rows <!--sg:agent/stallwatch-->
+- notes018g: 0.1.8 draft notes refresh (docs only) <!--sg:agent/notes018g-->
+- Merge branch 'main' into councilfix6 <!--sg:agent/councilfix6-->
+- Merge branch 'main' into ready018 <!--sg:agent/ready018-->
 - Merge branch 'main' into flakes <!--sg:agent/flakes-->
 - Merge branch 'main' into racemini <!--sg:agent/racemini-->
 - docs-only: imbue staff-mod PR verification, PASS WITH CHANGES <!--sg:agent/imbueverify2-->

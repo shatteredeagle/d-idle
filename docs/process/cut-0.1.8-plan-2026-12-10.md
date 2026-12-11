@@ -45,7 +45,7 @@ Queue at the time of writing (V `tools/mergeq.sh list`, in the ops checkout): #2
 ### 1b2. Added 2026-12-11 (notes018f; verify at the cut)
 
 - Merged since 1b: w-lastchar (app reopens on the active hero), w-hirereader (reader only), w-apiadd2 (API additions, goldens additive). All hash-neutral `bfaf8094fdc6` per their cards.
-- PENDING MERGE, check `git log origin/main` for them before the cut: agent/w-brcount `eaecc7f01` (Blood Raven own-exit counting; bot behaviour change, owner decided to ship in 0.1.8) and agent/sockpath `552fa4d37` (control socket falls back to a short path; whole didlebundle and d2d-container packages verified on a long temp dir). Both are in the draft inside PENDING MERGE comments: remove the comments once merged.
+- MERGED to origin/main (checked 2026-12-11): agent/w-brcount `eaecc7f01` (Blood Raven own-exit counting; bot behaviour change, owner decided to ship in 0.1.8) and agent/sockpath `552fa4d37` (control socket falls back to a short path; whole didlebundle and d2d-container packages verified on a long temp dir). Their PENDING MERGE markers were removed from the draft.
 - Waived 0.1.7 gates to re-test: G1 Andariel evidence and stand-in soak progression (G2/G3); the soaks need the Blood Raven fix in the pinned bytes.
 
 ### 1c. Held out of 0.1.8 (V `rev-list`; reasons S)

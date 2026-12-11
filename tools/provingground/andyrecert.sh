@@ -8,6 +8,9 @@
 #                                       Claims are mkdir files, so a second `drain` (ANDY_SLOTS=2) adds slots to a running one.
 #                                       A run still going at the window end is killed (timeout): RUN.txt gets `ttl`, no `rc` line,
 #                                       i.e. NOT a try (delete its folder to rerun the same seed, the spare seeds stay unused).
+#                                       A row whose virtual clock is frozen for ANDY_STALL_MIN (10) minutes is stopped by
+#                                       stallwatch.sh: RUN.txt gets `STALLED: ...` and `INVALID-STALLED`, run_one returns 75
+#                                       (not a try, not a pass; seed stays spent, morning.sh prints it).
 # Env: PG_D2D_BIN (default: the pin's build under $LABFORK/bin (LABFORK from the environment or local.env); else a lab build whose file name holds the first 8 characters of the commit in release/fork-pins.json),
 #      PG_DATA, PG_HERO_CORPUS as run.sh; ANDY_OUT (default ~/.cache/andyrecert/sum).
 #      Window (EST, same calendar day, start before end): ANDY_WIN_START (default 00:00), ANDY_WIN_END (default 08:30).
@@ -15,6 +18,7 @@
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
+. "$here/../lib/portable.sh"
 out=${ANDY_OUT:-$HOME/.cache/andyrecert/sum}
 pin=$(sed -n 's/.*"commit": *"\([0-9a-f]\{8\}\).*/\1/p' release/fork-pins.json | head -1)
 # default engine: the lab build of the pin under $LABFORK/bin (a repo path cannot be hard-coded; set LABFORK in local.env)
@@ -29,7 +33,7 @@ for key, row, cls in (("sorc-b-recert", "level.fresh-andariel-sorc-b-recert", "S
         print(row, cls, s)
 P
 }
-done_p() { grep -qs '^rc ' "$out/$1-$2/RUN.txt"; }
+done_p() { grep -qsE '^(rc |INVALID-STALLED)' "$out/$1-$2/RUN.txt"; }
 run_one() {
 	row=$1; cls=$2; seed=$3
 	case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must be a build of the shipped engine $pin (release/fork-pins.json), got '${PG_D2D_BIN:-}'" >&2; return 2 ;; esac
@@ -37,18 +41,24 @@ run_one() {
 	W=$out/$row-$seed; mkdir -p "$W/out"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "start $(date -u +%FT%TZ)"; } > "$W/RUN.txt"
-	lim=; [ -n "${WINDOW_END:-}" ] && lim="timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
-	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1
-	rc=$?
-	if [ -n "$lim" ] && [ "$rc" -eq 124 ]; then echo "ttl window end, not a try" >> "$W/RUN.txt"; else echo "rc $rc" >> "$W/RUN.txt"; fi
+	lim=; [ -n "${WINDOW_END:-}" ] && lim="pt_timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
+	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1 &
+	rp=$!
+	# frozen virtual clock for ANDY_STALL_MIN minutes (default 10) = INVALID-STALLED, exit 75, the slot is released (stallwatch.sh)
+	tools/provingground/stallwatch.sh poll "$W" "$rp" $(( ${ANDY_STALL_MIN:-10} * 60 )) "${ANDY_STALL_POLL:-60}" &
+	wp=$!
+	wait "$rp"; rc=$?
+	if kill -0 "$wp" 2>/dev/null; then kill "$wp" 2>/dev/null; wait "$wp" 2>/dev/null; fi
+	if grep -qs '^INVALID-STALLED' "$W/RUN.txt"; then rc=75
+	elif [ -n "$lim" ] && [ "$rc" -eq 124 ]; then echo "ttl window end, not a try" >> "$W/RUN.txt"; elif [ "$rc" -ne 75 ]; then echo "rc $rc" >> "$W/RUN.txt"; fi
 	rm -rf "$W/snaps" "$W/pg"
 	return $rc
 }
 # "START END" epoch seconds of the window we are in or the next one (owner decision 2026-12-10: unlimited runs 00:00 to 08:30 EST)
 window_epochs() {
 	ws=${ANDY_WIN_START:-00:00}; we=${ANDY_WIN_END:-08:30}
-	s=$(TZ=EST5 date -d "today $ws" +%s); e=$(TZ=EST5 date -d "today $we" +%s)
-	if [ "$(date +%s)" -ge "$e" ]; then s=$(TZ=EST5 date -d "tomorrow $ws" +%s); e=$(TZ=EST5 date -d "tomorrow $we" +%s); fi
+	s=$(TZ=EST5 pt_date -d "today $ws" +%s); e=$(TZ=EST5 pt_date -d "today $we" +%s)
+	if [ "$(date +%s)" -ge "$e" ]; then s=$(TZ=EST5 pt_date -d "tomorrow $ws" +%s); e=$(TZ=EST5 pt_date -d "tomorrow $we" +%s); fi
 	echo "$s $e"
 }
 case ${1:-} in
