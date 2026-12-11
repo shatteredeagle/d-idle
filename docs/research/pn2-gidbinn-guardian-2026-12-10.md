@@ -7,7 +7,7 @@ Tags: **V read** disassembly read, **V run** game.exe's own code run in the emul
 ## 0. Answer
 
 1. The survey's best remaining candidate was 78-D2 (d2d draws `2 + rng % 6` fetishes, game 3 to 6). Run from the real entry it is not alone: the guardian goes through the same maker as every boss of a room fill, so game.exe makes it a **champion with one champion mod and no pack** about a quarter of the time (120 of 450 seeds), else a **unique with 1 + difficulty unique mods and 3 to 6 fetishes**. d2d makes it a unique with NO mods and 2 to 7 fetishes, always (V run both sides).
-2. PR candidate: yes. One mechanism (the maker), one file (`act3.cpp`, about 14 lines), one test with an oracle. Differential: before 315 mismatches of 300 d2d runs plus 15 outcome rows, after 0 (section 5). Verifier (Opus, own harness) not yet run; the draft lists what it must attack first.
+2. PR candidate: yes. One mechanism (the maker), one file (`act3.cpp`, about 14 lines), one test with an oracle. Differential: before 315 mismatches of 300 d2d runs plus 15 outcome rows, after 0 (section 5; the before run used the test at `6d6b26c93`, the after run the tip, the two differ only in include order). Verifier (Opus, own harness) not yet run; the draft lists what it must attack first.
 3. Not claimed: seed-by-seed identity (section 6, D4), the altar click and the player-in-room gate (an earlier oracle's work, decomp78 `timer`), placement of the pack (decomp78 D3).
 
 ## 1. Questions
@@ -70,7 +70,7 @@ Fork branch `didle/gidbinn-pack-pr` on the private fork (commits authored under 
 | tree | mismatches |
 |---|---|
 | upstream `953ef361b` plus the test | **315** (300 d2d runs with 0 mods, 15 game outcomes d2d never made) |
-| plus the fix | **AFTER** |
+| plus the fix (tip `c099fb929`) | **0** |
 
 Draft: [../upstream/drafts/gidbinn-guardian-roll.md](../upstream/drafts/gidbinn-guardian-roll.md). Verification by an independent Opus reviewer is pending and required before anything is posted.
 

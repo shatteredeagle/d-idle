@@ -1,6 +1,6 @@
 # Draft (local, NOT posted): "The Gidbinn's guardian is rolled like any boss: a champion alone, else a unique with its mods and 3 to 6 fetishes"
 
-> status: draft r1, 2026-12-10 (card prnext2). Branch `didle/gidbinn-pack-pr` on the private fork remote only, four commits on upstream `953ef361b` (test, oracle, claim, include order; tip in the trace doc), authored under the owner's GitHub noreply identity with the trailer `Agent: Claude Code`. Independent verification NOT done yet; nothing here is posted. Trace and the attack list: [../../research/pn2-gidbinn-guardian-2026-12-10.md](../../research/pn2-gidbinn-guardian-2026-12-10.md). This is not the Gidbinn drop-trigger draft (dropped, see the decomp78 correction); it is a different mechanism.
+> status: draft r1, 2026-12-10 (card prnext2). Branch `didle/gidbinn-pack-pr` on the private fork remote only, four commits on upstream `953ef361b` (test `44dcab1b7`, oracle `6d6b26c93`, claim `ec78fcc63`, include order `c099fb929`), authored under the owner's GitHub noreply identity with the trailer `Agent: Claude Code`. Independent verification NOT done yet; nothing here is posted. Trace and the attack list: [../../research/pn2-gidbinn-guardian-2026-12-10.md](../../research/pn2-gidbinn-guardian-2026-12-10.md). This is not the Gidbinn drop-trigger draft (dropped, see the decomp78 correction); it is a different mechanism.
 
 PR title: `The Gidbinn's guardian is rolled like any boss: a champion alone, else a unique with its mods and 3 to 6 fetishes`
 
@@ -21,8 +21,8 @@ Counted differential (V run, the worker host; tree = upstream `953ef361b` plus t
 
 | 300 d2d runs, 15 game outcomes | mismatches |
 |---|---|
-| parent plus the test | **315** (every d2d run has 0 mods; the game's champion and the 3-fetish and 6-fetish packs d2d... see the output files) |
-| claim | **AFTER** |
+| parent plus the test | **315** (all 300 d2d runs: no mods and a pack of 2 to 7, an outcome game.exe never makes; plus the 15 game outcomes (champion, four pack sizes, per difficulty) d2d never made) |
+| claim (tip `c099fb929`) | **0** |
 
 ## How to re-check
 
