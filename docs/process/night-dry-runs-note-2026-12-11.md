@@ -21,7 +21,5 @@ V: run this way into a scratch dir, the folder was empty before and after. Do no
     rmdir ~/.cache/andyrecert/night-2026-12-12/*.claim
 `night-precheck.sh` "no stale run folders" row (night-<id> non-empty) fails on them; mv the folder aside as it prints.
 
-## Proposed fix (not applied: the night files are queued)
-One line in `andyrecert.sh`, `drain` branch, right after `dry=0; [ "${2:-}" = --dry ] && dry=1`:
-`; [ "$dry" = 1 ] && trap "" PIPE`
-V: with it, a dry run piped to `head -1` leaves the folder empty. The real drain is untouched.
+## The fix is merged
+agent/tapseeds (#2996) added `[ "$dry" = 1 ] && trap "" PIPE` to the `drain` branch of `andyrecert.sh` (V: `grep -n 'trap "" PIPE' tools/provingground/andyrecert.sh`): a piped `--dry` no longer leaves claims. The scratch `ANDY_OUT` command above stays the recommended 23:05 dry run. Tonight's real command is the single drain `ANDY_TAPSKIP_SEEDS=6112:0 ANDY_SLOTS=3 T/night.sh drain --go` (see the final sheet); `drain --dry` prints `tapskip 0` for the 6112 slot only. Fallback: the two-drain plan in the final sheet.
