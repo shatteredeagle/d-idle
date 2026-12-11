@@ -451,17 +451,26 @@ func (h *Hub) Uptime() UptimeView {
 
 // ConfigView is GET /api/config: what the page needs to find the answer route.
 type ConfigView struct {
-	Schema     string `json:"schema"`
-	AnswerBase string `json:"answerBase,omitempty"`
-	AnswerPort int    `json:"answerPort,omitempty"`
-	FadeSec    int    `json:"fadeSec"`
-	FrameURL   string `json:"frameUrl,omitempty"`   // the viewer's frame stream, empty when there is no game
-	Build      string `json:"build,omitempty"`      // this viewer's build id, for the stream monitor's header
-	PalFeedURL string `json:"palFeedUrl,omitempty"` // the lossless feed (palfeed.go), empty while the knob is off
-	Currency   bool   `json:"currency,omitempty"`   // the page shows the balance strip (d.idle mode)
+	Schema      string `json:"schema"`
+	AnswerBase  string `json:"answerBase,omitempty"`
+	AnswerPort  int    `json:"answerPort,omitempty"`
+	FadeSec     int    `json:"fadeSec"`
+	FrameURL    string `json:"frameUrl,omitempty"`   // the viewer's frame stream, empty when there is no game
+	Build       string `json:"build,omitempty"`      // this viewer's build id, for the stream monitor's header
+	PalFeedURL  string `json:"palFeedUrl,omitempty"` // the lossless feed (palfeed.go), empty while the knob is off
+	Currency    bool   `json:"currency,omitempty"`   // the page shows the balance strip (d.idle mode)
+	Contract    string `json:"contract"`             // the API contract version a native client checks (additive changes only within one major)
+	ContractMin string `json:"contractMin"`          // the oldest contract this server still honours
 }
+
+// Contract and ContractMin: major.minor of the watch API. Minor grows with every additive change (a new field, route
+// or event topic); major changes only with a breaking one. 1.1: contract fields, change-event topics, item tipText.
+const (
+	Contract    = "1.1"
+	ContractMin = "1.0"
+)
 
 func (h *Hub) Config() ConfigView {
 	return ConfigView{Schema: configSchema, AnswerBase: strings.TrimRight(h.cfg.AnswerBase, "/"), AnswerPort: h.cfg.AnswerPort,
-		FadeSec: h.cfg.Cat.Config.FadeSec, FrameURL: h.cfg.FrameURL, PalFeedURL: h.palFeedURL(), Build: h.build, Currency: h.cur.Load() != nil}
+		FadeSec: h.cfg.Cat.Config.FadeSec, FrameURL: h.cfg.FrameURL, PalFeedURL: h.palFeedURL(), Build: h.build, Currency: h.cur.Load() != nil, Contract: Contract, ContractMin: ContractMin}
 }
