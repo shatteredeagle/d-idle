@@ -1,5 +1,7 @@
 # Draft (local, NOT posted): "The Gidbinn drops from the first flagged death, not only the guardian (FUN_005b9980)"
 
+> status: DROPPED 2026-12-10: do not post. "Runs for every monster that dies" is false (only class-407 units carry record 0x11; upstream d2d already matches) and the patch lets a second Gidbinn drop. See [decomp78-correction-2026-12-10.md](../../research/decomp78-correction-2026-12-10.md).
+
 > status: r1, ready for the independent verifier (2026-12-10). Branch `didle/gidbinn-pr` on the private fork remote, ONE commit (`282ba4aef`) on upstream main `953ef361b`. Method: decomp78 (docs/research/decomp78-gidbinn-2026-12-10.md, game.exe side, V run) and the card gidpr (d2d side, V run; the game side re-run this session, output identical to the recorded file). Nothing here is posted.
 
 PR title: `The Gidbinn drops from the first flagged death, not only the guardian`

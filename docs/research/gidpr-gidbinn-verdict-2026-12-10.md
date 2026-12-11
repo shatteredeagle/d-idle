@@ -1,5 +1,7 @@
 # gidpr: the Gidbinn drop trigger, verdict (2026-12-10)
 
+> status: DROPPED 2026-12-10: the PR candidate failed independent verification (the oracle bound the quest record by hand to every unit; game.exe binds it only to class 407). Do not post. See [decomp78-correction-2026-12-10.md](decomp78-correction-2026-12-10.md).
+
 > status: current (card gidpr, Sonnet; docs only here; code on the private fork branch `didle/gidbinn-pr`, never pushed upstream, nothing posted). Builds on [decomp78](decomp78-gidbinn-2026-12-10.md).
 
 Tags: V run (emulator or d2d test executed), V read, I inferred, U unverified.
