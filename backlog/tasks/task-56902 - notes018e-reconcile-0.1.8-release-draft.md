@@ -20,6 +20,7 @@ owns:
   - "docs/releases/0.1.8-draft.md"
 exclusive: []
 contracts: []
+result: "0.1.8 draft reconciled with merged and held Group 1; docs only, not verified live"
 ---
 
 ## Description
