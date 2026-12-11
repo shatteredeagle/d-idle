@@ -198,7 +198,9 @@ cmd/d2scenario/smokegame.go  credit-runner  dangerscore
 cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  m4relaunch
+cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
+cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
@@ -363,6 +365,7 @@ docs/probes/m4-act2-arming-fix.md  credit-runner  m4relaunch
 docs/probes/m4-navstuck-2800-2026-12-10.md  credit-runner  navstuck
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
+docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
@@ -404,6 +407,8 @@ docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
+docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
+docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
