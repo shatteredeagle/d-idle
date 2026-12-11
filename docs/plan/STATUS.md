@@ -375,6 +375,7 @@
 | lifegate | proposed | - | `docs/research/band-life-gate-prior-art-2026-12-11.md` | - |
 | precheck | proposed | - | `tools/night-precheck.sh`<br>`tools/night-precheck_test.sh` | - |
 | imbuetext2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| pitdata | proposed | - | `docs/sme/pit-tamoe-monsters-normal-2026-12-11.md` | - |
 | gatesdesign | proposed | - | `docs/research/farm-gates-extension-design-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
@@ -440,14 +441,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ea719db6e 12-11 13:51 `Merge agent/pitdata: Merge branch 'main' into pitdata` (pitdata)
 - f4ff566ae 12-11 13:51 `Merge agent/gatesdesign: gatesdesign: farm gates extension design note (docs only)` (gatesdesign)
 - 45ec173a3 12-11 13:51 `Merge agent/imbuetext2: Merge branch 'main' into imbuetext2` (imbuetext2)
+- a5e9d206f 12-11 13:48 `Merge branch 'main' into pitdata` (-)
 - fb1276b57 12-11 13:48 `Merge branch 'main' into gatesdesign` (-)
 - e21c90d0b 12-11 13:48 `Merge branch 'main' into imbuetext2` (-)
 - 4314611a1 12-11 13:45 `Merge agent/precheck: Merge branch 'main' into precheck` (precheck)
 - 5d5b5ca9c 12-11 13:44 `Merge branch 'main' into precheck` (-)
 - dadaf9e3f 12-11 13:42 `Merge agent/lifegate: lifegate: prior art for the Tamoe/Pit 2 band life gate (docs only)` (lifegate)
 - 1755daa26 12-11 13:41 `Merge branch 'main' into lifegate` (-)
-- 95bb14d18 12-11 13:31 `Merge agent/oraclenight: Merge branch 'main' into oraclenight` (oraclenight)
-- d4bc4b9fc 12-11 13:30 `Merge branch 'main' into oraclenight` (-)
 <!-- statusgen:end -->

@@ -2826,6 +2826,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - precheck: one GO/NO-GO command for the night start (TASK-64601, merged 2026-12-11, acceptance 2 of 2): tools/night-precheck.sh: 20 checks in 8 groups, GO/NO-GO table, exit 1 on NO-GO, --quiet, --json; PATH-shim test all ok; real run at 13:30 printed the table; not verified at night. <!--sg:agent/precheck-->
 - imbuetext2: imbue PR text claims only what the shipped expect file reproduces (TASK-64602, merged 2026-12-11, acceptance 2 of 2): Option (b): PR text claims only the 300 shipped expect lines; wider runs labelled local; night TODO to regenerate expect files. Docs only, not verified live. <!--sg:agent/imbuetext2-->
 - gatesdesign: farm gates extension design note (TASK-64604, merged 2026-12-11, acceptance 1 of 1): Design note written, docs only: nothing run or built; claims tagged V/S/U, nothing verified live. <!--sg:agent/gatesdesign-->
+- pitdata: Tamoe/Pit monster table Normal 1.14d (TASK-64603, merged 2026-12-11, acceptance 1 of 1): docs-only: levels and monstats V dump, XP gap table V, community S; not verified live <!--sg:agent/pitdata-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
