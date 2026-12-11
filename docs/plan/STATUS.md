@@ -342,9 +342,32 @@
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
 | aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
+| leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
+| workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
+| imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
+| macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
+| councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
+| flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
+| ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
+| racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
+| ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
+| notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
+| roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
+| soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
+| prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
+| rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
+| portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
+| notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| drillfix | proposed | - | `docs/process/update-drill-neo.md` | - |
+| portable2 | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/night.sh`<br>`tools/morning.sh`<br>`tools/linuxsoak-launch.sh` | - |
+| imbuefix2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| stack19map2 | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` | - |
+| ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -411,14 +434,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 6bd9ca038 12-11 11:05 `Merge agent/xphour: Merge branch 'main' into xphour` (xphour)
-- b4d35700b 12-11 11:05 `Merge agent/aftg1b: Merge branch 'main' into aftg1b` (aftg1b)
-- e3546ab1d 12-11 11:03 `Merge branch 'main' into xphour` (-)
-- c269ecb8e 12-11 11:03 `Merge branch 'main' into aftg1b` (-)
-- 35bd62ad2 12-11 10:47 `Merge agent/councilverify3: councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES` (councilverify3)
-- c9c5b0e9a 12-11 10:46 `Merge branch 'main' into councilverify3` (-)
-- 0294782ef 12-11 10:39 `Merge agent/radfix3: radfix3: Radament search draft r3 and rebuild addendum (docs only)` (radfix3)
-- a15d270f8 12-11 10:35 `Merge branch 'main' into radfix3` (-)
-- f3de00401 12-11 10:31 `Merge agent/nighttools: Merge branch 'main' into nighttools` (nighttools)
-- 22530e028 12-11 10:28 `Merge branch 'main' into nighttools` (-)
+- f4d2d4e25 12-11 13:22 `Merge agent/ownercheck2: ownercheck2: owner checklist quotes the current drill paste block (docs only)` (ownercheck2)
+- 6820e205b 12-11 13:22 `Merge agent/imbuefix: Merge branch 'main' into 62615` (imbuefix)
+- 2f2ae5212 12-11 13:20 `Merge branch 'main' into ownercheck2` (-)
+- d64d179a0 12-11 13:20 `Merge branch 'main' into 62615` (-)
+- 60e35a110 12-11 13:20 `Merge agent/stack19map2: Merge branch 'main' into stack19map2` (stack19map2)
+- 02fcabfcf 12-11 13:18 `Merge branch 'main' into stack19map2` (-)
+- 6fbb04a4e 12-11 13:11 `Merge agent/drillfix: Merge branch 'main' into 62613` (drillfix)
+- 1c4dfcf16 12-11 13:10 `Merge branch 'main' into 62613` (-)
+- 20eb3d3d4 12-11 13:09 `Merge agent/portable2: Merge branch 'main' into portable2` (portable2)
+- ffeb33da0 12-11 13:08 `Merge branch 'main' into portable2` (-)
 <!-- statusgen:end -->
