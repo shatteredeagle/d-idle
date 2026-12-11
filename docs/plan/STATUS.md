@@ -322,8 +322,20 @@
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
 | h6stall | proposed | - | `docs/probes/standin-soaks-h6-stall-2026-12-11.md` | - |
+| aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
+| apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
+| w-brcount | in-progress | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go`<br>`internal/bot/task.go`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go` | - |
+| waivers | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
+| finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
+| waivers2 | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md`<br>`backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md` | - |
+| radfix2 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-verification-addendum-2026-12-11.md` | - |
+| sockpath | proposed | - | `cmd/didlebundle`<br>`deploy/d2d-container` | - |
+| radverify2 | proposed | - | `docs/probes/radament-search-reverification-2026-12-11.md` | - |
+| nightcmds | proposed | - | `docs/process/night-2026-12-11-commands.md` | - |
+| notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -392,14 +404,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4b49bcbe6 12-11 09:00 `Merge agent/w-hirereader: Merge origin/main` (w-hirereader)
-- d29e4a761 12-11 08:56 `Merge origin/main` (-)
-- 864a5166d 12-11 08:55 `Merge agent/prnext4: prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate)` (prnext4)
-- 94f7820e5 12-11 08:53 `Merge branch 'main' into prnext4` (-)
-- 63edcb006 12-11 08:42 `Merge agent/h6stall: h6stall: stand-in soaks h6 stall addendum (docs only)` (h6stall)
-- 6e0a08720 12-11 08:33 `Merge origin/main` (-)
-- 1c74513f6 12-11 07:46 `Merge agent/councilverify2: docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only)` (councilverify2)
-- f89b02a8b 12-11 07:44 `Merge branch 'main' into councilverify2` (-)
-- 1429af878 12-11 07:16 `Merge agent/h6diag: docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G)` (h6diag)
-- 5ed639835 12-11 07:14 `Merge branch 'main' into h6diag` (-)
+- 0c310f5e4 12-11 10:16 `Merge agent/radverify2: Radament search PR candidate r2 re-verification: PASS WITH CHANGES (docs only)` (radverify2)
+- cd5b6d77f 12-11 10:14 `Merge branch 'main' into radverify2` (-)
+- 5f87e9bca 12-11 10:12 `Merge agent/sockpath: Merge branch 'main' into sockpath` (sockpath)
+- 54bcc5550 12-11 10:11 `Merge branch 'main' into sockpath` (-)
+- c4f3cbffb 12-11 10:09 `Merge agent/nightcmds: Merge branch 'main' into nightcmds` (nightcmds)
+- 7700c4487 12-11 10:09 `Merge agent/notes018f: Merge branch 'main' into notes018f` (notes018f)
+- 6b2693a58 12-11 10:08 `Merge branch 'main' into nightcmds` (-)
+- 04d946235 12-11 10:08 `Merge branch 'main' into notes018f` (-)
+- cd64bd6bd 12-11 09:57 `Merge agent/w-brcount: Merge branch 'main' into w-brcount` (w-brcount)
+- 2c598063c 12-11 09:54 `Merge branch 'main' into w-brcount` (-)
 <!-- statusgen:end -->

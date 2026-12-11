@@ -152,6 +152,7 @@ backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-bui
 backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md  credit-runner  w-act3b
 backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md  live-agent  wpark
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
+backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md  credit-runner  waivers2
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/adapters.go  credit-runner  beltrefill
@@ -164,6 +165,7 @@ cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  hcwire
 cmd/d2bot/boss.go  credit-runner  stage2
+cmd/d2bot/boss.go  live-agent  w-brcount
 cmd/d2bot/bossstage.go  credit-runner  hcwire
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/burialword_test.go  credit-runner  w-rogue
@@ -214,6 +216,7 @@ cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/didleapp/install.go  credit-runner  buildstamp
+cmd/didlebundle  credit-runner  sockpath
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/**  credit-runner  w-lastchar
@@ -293,6 +296,7 @@ data/sweeps/coverage.json  credit-runner  sweepnight
 data/sweeps/embed.go  credit-runner  sweepnight
 data/sweeps/segments.json  credit-runner  sweepnight
 data/sweeps/trend.jsonl  credit-runner  sweepnight
+deploy/d2d-container  credit-runner  sockpath
 deploy/d2d-container/**  credit-runner  w-lastchar
 docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
@@ -394,6 +398,7 @@ docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
+docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
 docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
@@ -412,6 +417,9 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
+docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
+docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
@@ -439,10 +447,14 @@ docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
+docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
+docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers
+docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers2
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
+docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  notes018f
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
@@ -454,6 +466,7 @@ docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
+docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -472,6 +485,7 @@ docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/releases/0.1.8-draft.md  credit-runner  notes018e
+docs/releases/0.1.8-draft.md  credit-runner  notes018f
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -629,9 +643,12 @@ docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
+docs/upstream/drafts/radament-search.md  credit-runner  radfix2
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
+docs/watch-api.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apiadd
+docs/watch.md  credit-runner  apiadd2
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
@@ -639,6 +656,8 @@ experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
+internal/attempt/attempt.go  live-agent  w-brcount
+internal/attempt/attempt_test.go  live-agent  w-brcount
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/act2.go  credit-runner  durfix
@@ -679,6 +698,8 @@ internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  hcwire
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
+internal/bot/broke.go  live-agent  w-brcount
+internal/bot/broke_test.go  live-agent  w-brcount
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/campsim_objects_test.go  credit-runner  w-act3b
 internal/bot/contracts.go  credit-runner  beltrefill
@@ -752,6 +773,7 @@ internal/bot/shrinerules.json  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
+internal/bot/task.go  live-agent  w-brcount
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/yield.go  live-agent  engagefix
@@ -759,6 +781,7 @@ internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
 internal/buildlint/  credit-runner  buildlint8
+internal/charsel  credit-runner  apiadd2
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  live-agent  palskills
@@ -1000,6 +1023,7 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch  credit-runner  apiadd
+internal/watch  credit-runner  apiadd2
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/glance.go  live-agent  wpark

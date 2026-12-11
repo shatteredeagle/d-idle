@@ -64,7 +64,7 @@ func Loopback(addr string) bool {
 const maxSockPath = 96
 
 // RunDir is the short private directory for the sockets and the tap's screenshots: $XDG_RUNTIME_DIR when set, else
-// the temp dir, with a per-data-root suffix so two bundles do not share it.
+// the temp dir (a short /tmp one when that path is too long), with a per-data-root suffix so two bundles do not share it.
 func RunDir(getenv func(string) string, tmp string, uid int, dataRoot string) string {
 	base := getenv("XDG_RUNTIME_DIR")
 	switch {
@@ -74,7 +74,13 @@ func RunDir(getenv func(string) string, tmp string, uid int, dataRoot string) st
 	default:
 		base = filepath.Join(tmp, "didle-"+strconv.Itoa(uid))
 	}
-	return filepath.Join(base, "didle-"+shortHash(dataRoot))
+	dir := filepath.Join(base, "didle-"+shortHash(dataRoot))
+	// A long $XDG_RUNTIME_DIR or temp dir (a sandboxed TMPDIR, a deep macOS folder) would break the socket path limit:
+	// use a short fixed one. The caller creates it 0700.
+	if uid >= 0 && len(dir)+len("/d2d.sock.ctl") > maxSockPath {
+		dir = filepath.Join("/tmp", "didle-"+strconv.Itoa(uid), "didle-"+shortHash(dataRoot))
+	}
+	return dir
 }
 
 func shortHash(s string) string { // FNV-1a, enough to tell data roots apart
