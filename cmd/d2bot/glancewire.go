@@ -1,6 +1,7 @@
 package main
 
 import (
+	"d2lod-bot/internal/task"
 	"time"
 
 	"fmt"
@@ -28,15 +29,16 @@ var glanceExtra []func(*watch.GlanceSources, glanceDeps)
 
 // glanceDeps is what an extension may read: the runner status, the pause and reset views and the quest board desk.
 type glanceDeps struct {
-	Status  func() goals.Status
-	Pause   func() string // the player pause state (bot.PauseRunning, PauseGoingHome, PausePaused)
-	PauseV  func() bot.PlayerPauseView
-	Reset   func() bot.ResetView
-	Stuck   func() time.Duration    // how long the bot made no progress (the stall detector), 0 = not stuck
-	Beat    func() time.Time        // the loop's last finished iteration
-	Quests  func() *questboard.Desk // the quest board desk (questwire.go); nil result: none
-	Points  func() *points.Desk     // the points desk (pointswire.go); nil result: none
-	PlayCap func() *playcap.Cap     // the play-time cap (playcapwire.go); nil result: none
+	Status     func() goals.Status
+	Pause      func() string // the player pause state (bot.PauseRunning, PauseGoingHome, PausePaused)
+	PauseV     func() bot.PlayerPauseView
+	Reset      func() bot.ResetView
+	Stuck      func() time.Duration           // how long the bot made no progress (the stall detector), 0 = not stuck
+	Beat       func() time.Time               // the loop's last finished iteration
+	Quests     func() *questboard.Desk        // the quest board desk (questwire.go); nil result: none
+	Points     func() *points.Desk            // the points desk (pointswire.go); nil result: none
+	PlayCap    func() *playcap.Cap            // the play-time cap (playcapwire.go); nil result: none
+	RouteLevel func() (task.RouteLevel, bool) // the road guard's level numbers (traininghold.go)
 }
 
 // useGlance binds the bot's sources to the Hub. No rig, no Hub or no runner: nothing (the lights stay "unknown").
@@ -58,7 +60,7 @@ func useGlance(rig *ladderRig, r *bot.Runner, db *data.DB, levelerBuild string, 
 	}
 	deps := glanceDeps{Status: r.Status,
 		Pause: func() string { return r.PlayerPauseView().State }, PauseV: r.PlayerPauseView,
-		Reset: r.ResetView, Stuck: r.StuckFor, Beat: r.LastStep, Quests: func() *questboard.Desk {
+		RouteLevel: r.RouteLevelHold, Reset: r.ResetView, Stuck: r.StuckFor, Beat: r.LastStep, Quests: func() *questboard.Desk {
 			if ref == nil {
 				return nil
 			}

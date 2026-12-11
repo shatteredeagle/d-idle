@@ -305,6 +305,7 @@
 | notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
 | morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
 | lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
+| lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -374,14 +375,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e019f6c9d 12-11 02:58 `Merge agent/lp4sme: Merge branch 'main' into TASK-57600` (lp4sme)
+- 4cec3f276 12-11 02:58 `Merge agent/resistq: Merge branch 'main' into resistq` (resistq)
+- e023d4749 12-11 02:52 `Merge branch 'main' into TASK-57600` (-)
+- 1f818ad5a 12-11 02:52 `Merge branch 'main' into resistq` (-)
+- 7dab799a4 12-11 02:41 `Merge agent/w-whywait: Merge branch 'main' into whywait` (w-whywait)
+- ebcd3f879 12-11 02:37 `Merge branch 'main' into whywait` (-)
 - 2780ddfe7 12-11 02:37 `Merge agent/lp4: Merge branch 'main' into lp4` (lp4)
 - 1cf8e3d3c 12-11 02:33 `Merge branch 'main' into lp4` (-)
+- 19a52d6d0 12-11 02:31 `Merge origin/main` (-)
 - 5266adbdb 12-11 02:27 `Merge agent/w-nophone: Merge branch 'main' into nophone` (w-nophone)
-- 365571c7d 12-11 02:26 `Merge agent/morning: morning status script, test and 0.1.7 checklist (tools+docs only)` (morning)
-- d14a24c0c 12-11 02:23 `Merge branch 'main' into nophone` (-)
-- 1f46e22eb 12-11 02:23 `Merge branch 'main' into morning0117` (-)
-- 9de50403b 12-11 02:22 `Merge agent/notes018e: notes018e: reconcile 0.1.8 release draft (docs only)` (notes018e)
-- 639b6c40e 12-11 02:20 `Merge origin/main` (-)
-- 15970d98e 12-11 02:19 `Merge branch 'main' into notes018e` (-)
-- 0809e10f0 12-11 02:14 `Merge agent/w-tidy1: Merge origin/main` (w-tidy1)
 <!-- statusgen:end -->
