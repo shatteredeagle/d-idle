@@ -209,6 +209,7 @@ cmd/d2scenario/run.go  credit-runner  arenagates
 cmd/d2scenario/run.go  credit-runner  dangerscore
 cmd/d2scenario/run.go  credit-runner  m4relaunch
 cmd/d2scenario/run.go  credit-runner  saveedit
+cmd/d2scenario/run.go  credit-runner  tapswitch
 cmd/d2scenario/saveedit_test.go  credit-runner  saveedit
 cmd/d2scenario/seed_test.go  credit-runner  arenagates
 cmd/d2scenario/smokegame.go  credit-runner  dangerscore
@@ -216,8 +217,10 @@ cmd/d2scenario/sweep.go  credit-runner  sweepnight
 cmd/d2scenario/sweep_test.go  credit-runner  sweepnight
 cmd/d2scenario/tap.go  credit-runner  m4relaunch
 cmd/d2scenario/tap.go  credit-runner  tapskip
+cmd/d2scenario/tap.go  credit-runner  tapswitch
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
+cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/didleapp/install.go  credit-runner  buildstamp
 cmd/didlebundle  credit-runner  sockpath
 cmd/didlebundle/  credit-runner  bundleuserdir
@@ -495,6 +498,7 @@ docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/morning-after-2026-12-12.md  credit-runner  morningafter
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
 docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
+docs/process/night-2026-12-11-commands.md  credit-runner  tapswitch
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/oracle-rerun-night-2026-12-11.md  credit-runner  oraclenight
@@ -1115,6 +1119,7 @@ internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/videofps_test.go  credit-runner  videofpsfix
+internal/watch/videofps_test.go  credit-runner  videonq
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
@@ -1237,6 +1242,7 @@ tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  paladintools
 tools/provingground/andyrecert.sh  credit-runner  portable
 tools/provingground/andyrecert.sh  credit-runner  stallfreeze
+tools/provingground/andyrecert.sh  credit-runner  tapswitch
 tools/provingground/andyrecert_drain_test.sh  credit-runner  paladintools
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
 tools/provingground/bossarena.sh  credit-runner  arenagates

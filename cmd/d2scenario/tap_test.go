@@ -782,3 +782,65 @@ func TestTapperKeepsRetryingARequiredQuestToTheLimit(t *testing.T) {
 		t.Fatalf("a required quest was given up as optional:\n%s", log.String())
 	}
 }
+
+// tapOptionalParksOf is the switch D2SCEN_TAPSKIP: unset keeps tapOptionalParks, 0 never gives up, N gives up after N parks.
+func TestTapSkipFromEnv(t *testing.T) {
+	for _, c := range []struct {
+		val  string
+		set  bool
+		want int
+		err  bool
+	}{
+		{set: false, want: tapOptionalParks},
+		{val: "", set: true, want: tapOptionalParks},
+		{val: "2", set: true, want: 2},
+		{val: "0", set: true, want: 0},
+		{val: "5", set: true, want: 5},
+		{val: "-1", set: true, err: true},
+		{val: "abc", set: true, err: true},
+		{val: "1.5", set: true, err: true},
+	} {
+		if c.set {
+			t.Setenv("D2SCEN_TAPSKIP", c.val)
+		} else {
+			os.Unsetenv("D2SCEN_TAPSKIP")
+		}
+		got, err := tapSkipFromEnv()
+		if c.err {
+			if err == nil || !strings.Contains(err.Error(), "D2SCEN_TAPSKIP") {
+				t.Fatalf("%q: want an error naming D2SCEN_TAPSKIP, got %v", c.val, err)
+			}
+			continue
+		}
+		if err != nil || got != c.want {
+			t.Fatalf("%q: got %d, %v; want %d", c.val, got, err, c.want)
+		}
+	}
+}
+
+// With the switch at 0 an optional quest is never given up; at 5 it is given up after the fifth park.
+func TestTapperSkipSwitch(t *testing.T) {
+	for _, c := range []struct {
+		skip   int
+		parks  int
+		giveUp bool
+	}{{0, 7, false}, {5, 4, false}, {5, 5, true}} {
+		b := &board{}
+		srv := httptest.NewServer(b.handler(t))
+		var log strings.Builder
+		tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, &log)
+		tp.optionalParks = c.skip
+		tp.vnow = 100
+		got := "start"
+		for i := 0; i < c.parks; i++ {
+			got = parkAndFree(t, tp, b, "tools_of_the_trade", "malus")
+		}
+		srv.Close()
+		if c.giveUp != (got == "") {
+			t.Fatalf("skip %d after %d parks: tap %q, want given up %v", c.skip, c.parks, got, c.giveUp)
+		}
+		if strings.Contains(log.String(), "skipped optional quest") != c.giveUp {
+			t.Fatalf("skip %d after %d parks: log %q", c.skip, c.parks, log.String())
+		}
+	}
+}
