@@ -344,6 +344,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d67115fe6 12-10 22:20 `Merge agent/w-hop: Merge origin/main` (w-hop)
+- 8af1d2dea 12-10 22:17 `Merge origin/main` (-)
 - 45745e8b0 12-10 22:15 `Merge agent/w-buildstamp: Merge origin/main` (w-buildstamp)
 - 50cd48082 12-10 22:13 `Merge origin/main` (-)
 - 103fbf3bb 12-10 22:12 `Merge agent/meshverify: meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES` (meshverify)
@@ -352,6 +354,4 @@
 - 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
 - 3967fbd34 12-10 22:07 `Merge agent/runfabort: Merge branch 'main' into runfabort` (runfabort)
 - 0752b4e67 12-10 22:06 `Merge branch 'main' into runfabort` (-)
-- 93408ca9e 12-10 22:00 `Merge agent/w-tapskip: Merge branch 'main' into tapskip` (w-tapskip)
-- c079f6773 12-10 21:58 `Merge branch 'main' into tapskip` (-)
 <!-- statusgen:end -->
