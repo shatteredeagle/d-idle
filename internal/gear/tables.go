@@ -20,7 +20,7 @@ import (
 // repo: d2tables extracts them from the user's own MPQ files into a cache dir (THIRD_PARTY.md). Extraction is a port of
 // the former gen.py / gen_armor.py (V: output proven equal to the old committed JSON, docs/gear.md).
 
-const tablesSchema = 1
+const tablesSchema = 2 // 2: skills carry itypeb/etypeb (re-extract with cmd/d2tables)
 
 var archiveOrder = []string{"patch_d2.mpq", "d2exp.mpq", "d2data.mpq"} // highest priority first
 
@@ -327,6 +327,7 @@ func generate(read func(string) ([]byte, error)) (*table, map[string]Armor, erro
 		t.Skills[k] = skillRow{Class: r["charclass"], ReqLevel: num(r["reqlevel"]),
 			Req:    nonEmpty(r["reqskill1"], r["reqskill2"], r["reqskill3"]),
 			ItypeA: nonEmpty(r["itypea1"], r["itypea2"], r["itypea3"]), EtypeA: nonEmpty(r["etypea1"], r["etypea2"]),
+			ItypeB: nonEmpty(r["itypeb1"], r["itypeb2"], r["itypeb3"]), EtypeB: nonEmpty(r["etypeb1"], r["etypeb2"]),
 			Left: r["leftskill"] == "1", Passive: r["passive"] == "1", ID: num(r["Id"])}
 	}
 
