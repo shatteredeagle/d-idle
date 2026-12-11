@@ -150,6 +150,7 @@ backlog/tasks/task-32633 - cfgorder-one-knob-precedence-table-tested-across-all-
 backlog/tasks/task-33210 - durfix-Duriel-comment-fixes-from-decomp64-no-behaviour-change.md  credit-runner  durfix
 backlog/tasks/task-37400 - buildlint-build-lint-test-that-rejects-impossible-builds-in-the-plan-data.md  credit-runner  buildlint
 backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md  credit-runner  w-act3b
+backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md  live-agent  wpark
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
@@ -176,6 +177,7 @@ cmd/d2bot/objects.go  live-agent  act2chain
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3b
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
+cmd/d2bot/playcapsynth_test.go  live-agent  wpark
 cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
 cmd/d2bot/resource_test.go  credit-runner  gatekn2
@@ -396,6 +398,7 @@ docs/probes/open-wait-2026-12-05.md  credit-runner  openwait
 docs/probes/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/probes/palskills-2026-12.md  live-agent  palskills
 docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
+docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
 docs/probes/ready-audit.md  live-agent  ready-audit
@@ -668,6 +671,7 @@ internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
+internal/bot/goal.go  live-agent  wpark
 internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leveling.go  credit-runner  gatekn2
@@ -686,6 +690,7 @@ internal/bot/packbuffer.go  credit-runner  beltrefill
 internal/bot/packbuffer_test.go  credit-runner  beltrefill
 internal/bot/plan.go  live-agent  sorcfields
 internal/bot/playcapsynth_test.go  credit-runner  parksynth
+internal/bot/playcapsynth_test.go  live-agent  wpark
 internal/bot/questboard.go  credit-runner  act34auto
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/questboard.go  credit-runner  navstall
@@ -952,7 +957,11 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/funwire.go  credit-runner  planrespecgold
+internal/watch/glance.go  live-agent  wpark
+internal/watch/glance_test.go  live-agent  wpark
+internal/watch/orders.go  live-agent  wpark
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
+internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/testdata/quests/  credit-runner  act34auto

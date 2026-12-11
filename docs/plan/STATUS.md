@@ -243,6 +243,7 @@
 | saveedit | in-progress | - | `internal/scenario/saveedit.go`<br>`internal/scenario/saveedit_test.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/earned.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/saveedit_test.go`<br>`docs/process/proving-ground.md` | - |
 | parkfind | in-progress | - | `docs/research/park-findings-2026-12-10.md` | - |
 | m4relaunch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`docs/probes/m4-act2-arming-fix.md` | - |
+| wpark | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/glance_test.go`<br>`internal/watch/orders.go`<br>`cmd/d2bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`docs/probes/park-synthetic-2026-12-10.md`<br>`backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md` | - |
 | g5tool | in-progress | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md`<br>`backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md` | - |
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
@@ -368,14 +369,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c0af8e07b 12-11 01:57 `Merge agent/w-park: Merge branch 'main' into wpark` (w-park)
+- cb926fe45 12-11 01:54 `Merge branch 'main' into wpark` (-)
 - a8ec1cd12 12-11 01:54 `Merge agent/gidgfix: gidgfix: record upstream PR 1043 (docs only)` (gidgfix)
 - 6129f3fac 12-11 01:52 `Merge branch 'main' into gidgfix` (-)
 - ff56c7855 12-11 01:52 `Merge agent/mercprice: mercprice: 360 hire price impossible, real ranges (docs only)` (mercprice)
 - 71e68dd7d 12-11 01:49 `Merge branch 'main' into mercprice` (-)
+- 0bcf77f64 12-11 01:48 `Merge origin/main` (-)
 - 699323b22 12-11 01:43 `Merge agent/w-stairs: Merge branch 'main' into wstairs` (w-stairs)
 - 9749a6dad 12-11 01:43 `Merge agent/hirereader: hirereader: merc hire window reader trace and spec (docs only)` (hirereader)
 - 408537766 12-11 01:40 `Merge branch 'main' into wstairs` (-)
-- 4112411ce 12-11 01:40 `Merge branch 'main' into hirereader` (-)
-- ae3ee504c 12-11 01:34 `Merge agent/gidgfix: Merge branch 'main' into gidgfix` (gidgfix)
-- 04080706d 12-11 01:33 `Merge agent/gatepre: Merge branch 'main' into gatepre` (gatepre)
 <!-- statusgen:end -->
