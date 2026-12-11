@@ -244,6 +244,7 @@
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
+| act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
 | uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
@@ -284,8 +285,10 @@
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
+| raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
 | readme016 | proposed | - | `README.md` | - |
 | drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
+| prnext2 | in-progress | - | `docs/research/pn2-gidbinn-guardian-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/data/pn2-gidpack-game.txt`<br>`tools/emu/pn2_gidpack.py`<br>`tools/emu/pn2_expect.py`<br>`docs/research/data/pn2-gidpack-d2d-before.txt`<br>`docs/research/data/pn2-gidpack-d2d-after.txt` | - |
 | cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
@@ -358,14 +361,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 27dc483fe 12-11 00:17 `Merge agent/idlemode: Merge branch 'main' into idlemode` (idlemode)
-- 69d4cc092 12-11 00:15 `Merge branch 'main' into idlemode` (-)
-- a1161848d 12-11 00:14 `Merge agent/apigaps: docs only: Flutter client API gaps` (apigaps)
-- fed91f136 12-11 00:10 `Merge branch 'main' into apigaps` (-)
-- 2e82a7c6b 12-11 00:10 `Merge agent/barbsme2: Merge branch 'main' into barbsme2` (barbsme2)
-- 11df2ebb2 12-11 00:07 `Merge branch 'main' into barbsme2` (-)
-- fc41ef2ad 12-10 23:50 `Merge agent/cut018plan: Merge branch 'main' into cut018plan` (cut018plan)
-- c62a9dc4a 12-10 23:49 `Merge branch 'main' into cut018plan` (-)
-- 92a1d85d0 12-10 23:41 `Merge agent/drillsteps: docs-only: owner steps to install 0.1.5 on the Neo for the update drill` (drillsteps)
-- 7f9a59ddb 12-10 23:41 `Merge agent/readme016: README download section: 0.1.6 rc (docs only)` (readme016)
+- 7a993a0f0 12-11 00:55 `Merge agent/w-act2chain: Merge origin/main` (w-act2chain)
+- e9c17aac2 12-11 00:50 `Merge origin/main` (-)
+- 0bb3d761e 12-11 00:40 `Merge agent/w-act3chain: Merge origin/main` (w-act3chain)
+- 8f159338d 12-11 00:35 `Merge origin/main` (-)
+- 1b612fcbd 12-11 00:30 `Merge agent/prnext2: Merge branch 'main' into prnext2` (prnext2)
+- 7fe6c5f05 12-11 00:29 `Merge agent/flashy: flashy: Flutter flashy slice spike (docs + experiments)` (flashy)
+- 309754b7f 12-11 00:27 `Merge branch 'main' into prnext2` (-)
+- 837485a94 12-11 00:27 `Merge branch 'main' into flashy` (-)
+- a2973a927 12-11 00:24 `Merge branch 'main' into act3chain` (-)
+- d38a2db45 12-11 00:20 `Merge agent/raylibmac: raylibmac: Raylib Mac window spike (docs + experiments)` (raylibmac)
 <!-- statusgen:end -->

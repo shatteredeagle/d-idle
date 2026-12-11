@@ -123,7 +123,7 @@ func (g *act3Game) Talk(_ context.Context, npc, pick string) error {
 	case npc == task.NPCAlkor && g.W.Items[task.ItemLamTome] > 0:
 		g.W.Items[task.ItemLamTome] = 0
 		g.stage[task.QLamEsen] = task.StageDone
-	case npc == task.NPCHratli && g.W.Items[task.ItemGidbinnRaw] > 0:
+	case npc == task.NPCOrmus && g.W.Items[task.ItemGidbinnRaw] > 0: // V read decomp77 Q7: Ormus takes it, not Hratli
 		g.W.Items[task.ItemGidbinnRaw] = 0
 		g.stage[task.QBlade] = task.StageDone
 	}
@@ -301,7 +301,7 @@ func TestAct3OptionalQuests(t *testing.T) {
 	g.W.Items[task.ItemJade] = 1
 	driveAct3(t, g, task.NormalAct3(task.Act3Options{GoldenBird: true, LamEsen: true, Blade: true}), false)
 	checkAct3Run(t, g)
-	for _, l := range []string{"talk:Alkor:golden bird", "talk:Alkor:lam esen", "talk:Hratli:blade"} {
+	for _, l := range []string{"talk:Alkor:golden bird", "talk:Alkor:lam esen", "talk:Ormus:blade"} {
 		if pos(g.Log, l) < 0 {
 			t.Errorf("missing %s", l)
 		}
