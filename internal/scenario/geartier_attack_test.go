@@ -72,7 +72,7 @@ func TestCheckTierMainAttackNamedError(t *testing.T) {
 			t.Errorf("Barbarian/%s: %v, want ErrTierCannotCast", tier, err)
 		}
 	}
-	for _, tier := range []string{"T10", "T18"} { // not a dual-wield class: unaffected
+	for _, tier := range []string{"T14", "T18"} { // not a dual-wield class: unaffected
 		if err := CheckTierMainAttack("Amazon", tier); err != nil && !errors.Is(err, ErrNoMainAttack) {
 			t.Errorf("Amazon/%s: %v", tier, err)
 		}
