@@ -358,6 +358,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a1161848d 12-11 00:14 `Merge agent/apigaps: docs only: Flutter client API gaps` (apigaps)
+- fed91f136 12-11 00:10 `Merge branch 'main' into apigaps` (-)
 - 2e82a7c6b 12-11 00:10 `Merge agent/barbsme2: Merge branch 'main' into barbsme2` (barbsme2)
 - 11df2ebb2 12-11 00:07 `Merge branch 'main' into barbsme2` (-)
 - fc41ef2ad 12-10 23:50 `Merge agent/cut018plan: Merge branch 'main' into cut018plan` (cut018plan)
@@ -366,6 +368,4 @@
 - 7f9a59ddb 12-10 23:41 `Merge agent/readme016: README download section: 0.1.6 rc (docs only)` (readme016)
 - e12a303b8 12-10 23:39 `Merge branch 'main' into drillsteps` (-)
 - 417b13cb7 12-10 23:39 `Merge branch 'main' into readme016` (-)
-- bf02c1480 12-10 23:31 `Merge agent/w-act3b: Merge branch 'main' into w-act3b` (w-act3b)
-- 1a6574feb 12-10 23:30 `Merge branch 'main' into w-act3b` (-)
 <!-- statusgen:end -->
