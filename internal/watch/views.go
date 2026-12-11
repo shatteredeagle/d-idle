@@ -461,16 +461,27 @@ type ConfigView struct {
 	Currency    bool   `json:"currency,omitempty"`   // the page shows the balance strip (d.idle mode)
 	Contract    string `json:"contract"`             // the API contract version a native client checks (additive changes only within one major)
 	ContractMin string `json:"contractMin"`          // the oldest contract this server still honours
+	Engine      any    `json:"engine,omitempty"`     // present only while the engine is about to restart (charsel.EngineView)
 }
 
 // Contract and ContractMin: major.minor of the watch API. Minor grows with every additive change (a new field, route
-// or event topic); major changes only with a breaking one. 1.1: contract fields, change-event topics, item tipText.
+// or event topic); major changes only with a breaking one. 1.1: contract fields, change-event topics, item tipText. 1.2: vault, quests and alerts topics, /api/log seq and since, the engine block, choice words.
 const (
-	Contract    = "1.1"
+	Contract    = "1.2"
 	ContractMin = "1.0"
 )
 
 func (h *Hub) Config() ConfigView {
 	return ConfigView{Schema: configSchema, AnswerBase: strings.TrimRight(h.cfg.AnswerBase, "/"), AnswerPort: h.cfg.AnswerPort,
-		FadeSec: h.cfg.Cat.Config.FadeSec, FrameURL: h.cfg.FrameURL, PalFeedURL: h.palFeedURL(), Build: h.build, Currency: h.cur.Load() != nil, Contract: Contract, ContractMin: ContractMin}
+		FadeSec: h.cfg.Cat.Config.FadeSec, FrameURL: h.cfg.FrameURL, PalFeedURL: h.palFeedURL(), Build: h.build, Currency: h.cur.Load() != nil, Contract: Contract, ContractMin: ContractMin, Engine: h.engineState()}
+}
+
+// SetEngineSource tells /api/config where to read a pending restart from (nil result: running). Call before serving.
+func (h *Hub) SetEngineSource(f func() any) { h.engine.Store(&f) }
+
+func (h *Hub) engineState() any {
+	if f := h.engine.Load(); f != nil {
+		return (*f)()
+	}
+	return nil
 }

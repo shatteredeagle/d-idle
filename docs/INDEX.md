@@ -1063,6 +1063,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [video-feed.md](video-feed.md): Lossless delta frame feed for the watch video (card videofeed, 2026-11-15) (status: mounted behind the knob `watch.paletteFeed` (default OFF) by card videofeed2 (2026-11-16); not deployed....)
 - [viewer-fps.md](viewer-fps.md): Viewer game video at 12.5 to 25 fps (card viewerfps1, TASK-293, 2026-11-10)
 - [walksmooth.md](walksmooth.md): walksmooth: the stop-and-go walk (TASK-188) (status: offline fix merged-ready, NOT proven live. Tags: V verified (how stated), S read in code, U unverified.)
+- [watch-api.md](watch-api.md): Watch API for native clients: query, kinds, codes, formatting (status: current, 2026-12-11 (cards A2, A6, A8, A11 of `docs/research/flutter-client-api-gaps-2026-12-10.md`)....)
 - [watch-origin.md](watch-origin.md): Same-origin rule for state-changing requests (watch login, setup wizard)
 - [watch-screen.md](watch-screen.md): Watch screen (TASK-20) (status: offline on the simulated runner; not verified live. Design, contract and API needs:...)
 - [waypoints.md](waypoints.md): Waypoints (agent WPUSE, 2026-10-30) (status: partly superseded: the 10 s arrival wait described below is gone (`nav.wpCooldownSec` defaults to 0,...)
