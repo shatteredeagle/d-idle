@@ -164,7 +164,7 @@ def scan(botlog, min_clvl):
 
 def hero(rundir, min_clvl):
     out = os.path.join(rundir, "out")
-    logs = (glob.glob(os.path.join(out, "*.bot.log*")) or glob.glob(os.path.join(rundir, "*.bot.log*")))
+    logs = (glob.glob(os.path.join(out, "*bot.log*")) or glob.glob(os.path.join(rundir, "*bot.log*")))
     if not logs:
         return {"run": os.path.basename(rundir), "error": "no bot.log"}
     run = open(os.path.join(rundir, "RUN.txt")).read() if os.path.exists(os.path.join(rundir, "RUN.txt")) else ""
@@ -200,7 +200,7 @@ def hero(rundir, min_clvl):
     r["barracks_chickens"] = m["chicken_by_area"].get(28, 0)
     r["chickens_by_area"] = {AREAS.get(a, str(a)): n for a, n in sorted(m["chicken_by_area"].items(), key=lambda kv: -kv[1])}
     r["exits"] = m["exits"]
-    taps = glob.glob(os.path.join(out, "*.taps.log"))
+    taps = glob.glob(os.path.join(out, "*.taps.log")) or glob.glob(os.path.join(out, "taps.txt"))
     tap = {}
     if taps:
         for ln in open(taps[0], errors="replace"):
@@ -247,7 +247,7 @@ def table(r):
 def rundirs(paths):
     out = []
     for p in paths:
-        if os.path.exists(os.path.join(p, "RUN.txt")) or glob.glob(os.path.join(p, "out", "*.bot.log*")):
+        if os.path.exists(os.path.join(p, "RUN.txt")) or glob.glob(os.path.join(p, "out", "*bot.log*")):
             out.append(p)
         else:
             out += sorted(d for d in glob.glob(os.path.join(p, "level.*-[0-9]*")) if os.path.isdir(d))
