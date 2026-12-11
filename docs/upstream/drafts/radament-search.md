@@ -16,7 +16,7 @@ Differential (V run, the worker host): `tools/emu/radament_search.py` runs game.
 |---|---|---|
 | upstream `db6d9cb32` plus the test | 864 | **48** (Nightmare and Hell, Radament only; 36 with a champion, unique or superunique skeleton, 12 with an hUndead-only unit) |
 | plus the fix | 864 | **0** |
-| `test_act2_search` after the fix | 16 | 0 |
+| `test_act2_search`, `test_radament_think_quest`, `test_monster_ai` after the fix | 16 rows, ok, ok | 0 |
 
 The search draws no random number, so there is no per-seed comparison to make.
 

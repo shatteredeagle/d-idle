@@ -61,7 +61,7 @@ d2d side: `tests/game/test_radament_search.cpp` (fork branch): the same rows thr
 | + the fix (`9a41ebc26`) | 864 | **0** |
 | upstream's own `test_act2_search` after the fix | 16 | 0 |
 
-Built from a fresh worktree of the fork checkout: CMake configure (apps on, tests on), targets `test_act2_search`, `test_radament_search`, `mpq-cat`; a full `ninja` and `ctest -R "act2|ai|radament|mummy|quest"` were started afterwards, see the result line at the end of section 7. The test uses no game data; the oracle needs the MPQ folder and the patch installer (emu env file).
+Built from a fresh worktree of the fork checkout: CMake configure (apps on, tests on), targets `test_act2_search`, `test_radament_search`, `test_radament_think_quest`, `test_monster_ai`, `mpq-cat` (all four tests exit 0 after the fix). NOT built: the full tree (a full `ninja` is about 2,000 targets; I stopped it at 83) and the `d2d` binary, so the rest of the fork's ctest was not run. The test uses no game data; the oracle needs the MPQ folder and the patch installer (emu env file).
 
 Commands: `cmake --build build --target test_radament_search && build/tests/test_radament_search` (prints `rows 864, mismatches 0`); oracle `uv run python tools/emu/radament_search.py --inc > tests/radament_search_cases.inc` (about 2 minutes on the worker host).
 
@@ -98,7 +98,7 @@ Confirm the effect on the lab binary built from the fork branch against one from
 ## 8. Not covered, and tests I did not run
 
 - Frozen hurt candidates (D3), minion-flag candidates (`+0x16 = 0x10`: both sides count them; not a row), two-player difficulty (d2d's `monster.difficulty` is the spawn difficulty; game.exe's byte is the game's: equal in one game), real boss makers for the flags (section Q3), the quest-hook and spawn deviations.
-- A full `ctest` of the fork was started in the background; its result is in the draft's evidence block when it finished (see the last lines of this doc).
+- The full fork build and `ctest` (section 3): only the four tests that name the Greater Mummy or Radament were built and run.
 
 ## 9. Shared-file lines
 
