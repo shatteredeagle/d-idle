@@ -1,6 +1,6 @@
 # Flutter four-ideas spike: inventory art grid, heatmap minimap, game feed, idle corner window (2026-12-10)
 
-> status: spike result (card ideas4, TASK-56000). The owner chose Flutter for the app window ([flutter-decision-pack](flutter-decision-pack-2026-12-10.md)) but worries it boxes in the design ideas. This builds four of them in one throwaway Flutter app on the lab Mac mini, measures them against the pack's gates (250 MB RSS, 1.5 % idle CPU, effects budget) and says where Flutter fought back. Docs and experiments only; nothing here is a contract. Base: the flashy spike's Mac project ([flutter-flashy-slice](flutter-flashy-slice-2026-12-10.md), branch `agent/flashy`, not yet on main).
+> status: spike result (card ideas4, TASK-56000). The owner chose Flutter for the app window ([flutter-decision-pack](flutter-decision-pack-2026-12-10.md)) but worries it boxes in the design ideas. This builds four of them in one throwaway Flutter app on the lab Mac mini, measures them against the pack's gates (250 MB RSS, 1.5 % idle CPU, effects budget) and says where Flutter fought back. Docs and experiments only; nothing here is a contract. Base: the flashy spike's Mac project (doc flutter-flashy-slice-2026-12-10.md, branch `agent/flashy`, not yet on main).
 
 Tags: V = measured or seen in this run (how is said), S = from a source I read, U = not verified.
 
