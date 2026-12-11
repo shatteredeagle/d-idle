@@ -154,8 +154,10 @@ backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md  credit-runner  waivers2
 backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md  credit-runner  flakes2
+backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md  credit-runner  cleanupfix
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
+cmd/d2bot/  credit-runner  cleanupfix
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
@@ -175,6 +177,7 @@ cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  orderflake
+cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/objects.go  credit-runner  w-act3
 cmd/d2bot/objects.go  credit-runner  w-act3b
@@ -198,6 +201,7 @@ cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2bot/unlockwire_test.go  credit-runner  orderflake
+cmd/d2bot/unlockwire_test.go  credit-runner  orderproof
 cmd/d2dview/pacing_test.go  credit-runner  flakes
 cmd/d2dview/pacing_test.go  credit-runner  flakes2
 cmd/d2scenario/arenastats.go  credit-runner  arenagates

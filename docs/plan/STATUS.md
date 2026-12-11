@@ -412,10 +412,12 @@
 | drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | decisionbrief | proposed | - | `docs/process/owner-decision-brief-2026-12-12.md` | - |
 | tapseeds | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| orderproof | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
 | wroughtdoc | proposed | - | `docs/process/wrought-host-2026-12-11.md` | - |
 | sheetone | proposed | - | `docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | cleanupaudit | proposed | - | `docs/process/cleanup-order-audit-2026-12-11.md` | - |
 | imbueoracle | proposed | - | `docs/probes/imbue-oracle-rerun-2026-12-11.md` | - |
+| cleanupfix | proposed | - | `cmd/d2bot/`<br>`backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -480,6 +482,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8f172f119 12-11 18:41 `Merge agent/cleanupfix: Merge branch 'main' into cleanupfix` (cleanupfix)
+- d4f02bf71 12-11 18:40 `Merge branch 'main' into cleanupfix` (-)
 - 2d31cfd31 12-11 18:39 `Merge agent/imbueverify: Merge branch 'main' into 59910` (imbueverify)
 - af21369dc 12-11 18:38 `Merge agent/imbueoracle: Merge branch 'main' into imbueoracle` (imbueoracle)
 - bfb8402b7 12-11 18:37 `Merge branch 'main' into 59910` (-)
@@ -488,6 +492,4 @@
 - 5a39e6dfd 12-11 18:02 `Merge agent/wroughtdoc: Merge branch 'main' into wroughtdoc` (wroughtdoc)
 - 60b43a37d 12-11 18:01 `Merge branch 'main' into cleanupaudit` (-)
 - 5678debd3 12-11 18:01 `Merge branch 'main' into wroughtdoc` (-)
-- 0386a49d8 12-11 17:58 `Merge agent/sheetone: Merge branch 'main' into sheetone` (sheetone)
-- 2696c3a35 12-11 17:57 `Merge branch 'main' into sheetone` (-)
 <!-- statusgen:end -->
