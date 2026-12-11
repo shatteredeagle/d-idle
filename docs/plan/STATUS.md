@@ -362,14 +362,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fb3e30b1e 12-11 01:04 `Merge agent/w-gidskip: Merge branch 'main' into gidskip` (w-gidskip)
+- e1bc4aac5 12-11 01:02 `Merge branch 'main' into gidskip` (-)
 - 9649d51e7 12-11 01:01 `Merge agent/gidgverify: docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES` (gidgverify)
+- 6244bc443 12-11 00:58 `Merge origin/main` (-)
 - 7534149b8 12-11 00:58 `Merge branch 'main' into gidgverify` (-)
 - 7a993a0f0 12-11 00:55 `Merge agent/w-act2chain: Merge origin/main` (w-act2chain)
 - e9c17aac2 12-11 00:50 `Merge origin/main` (-)
 - 0bb3d761e 12-11 00:40 `Merge agent/w-act3chain: Merge origin/main` (w-act3chain)
 - 8f159338d 12-11 00:35 `Merge origin/main` (-)
-- 1b612fcbd 12-11 00:30 `Merge agent/prnext2: Merge branch 'main' into prnext2` (prnext2)
-- 7fe6c5f05 12-11 00:29 `Merge agent/flashy: flashy: Flutter flashy slice spike (docs + experiments)` (flashy)
-- 309754b7f 12-11 00:27 `Merge branch 'main' into prnext2` (-)
-- 837485a94 12-11 00:27 `Merge branch 'main' into flashy` (-)
+- 9dee5e16d 12-11 00:35 `Merge agent/w-act3chain into agent/w-gidskip; quest goldens regenerated (Ormus hand-in plus autoStart never)` (w-act3chain)
 <!-- statusgen:end -->
