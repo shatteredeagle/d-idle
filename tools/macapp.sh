@@ -91,10 +91,9 @@ run ditto "$bundle" "$app/Contents/Resources/bundle"
 # BUILD stamp: the launcher refreshes the working copy when VERSION is equal but BUILD differs (cmd/didleapp/install.go).
 # Computed from the UNSIGNED input bundle (signing changes the bytes) and written before the app is sealed.
 if [ "$dry" = 1 ]; then
-  echo "+ BUILD = sha256(didle + bot-commit lines of VERSION) > $app/Contents/Resources/bundle/BUILD"
+  echo "+ BUILD = tools/buildstamp.sh (sha256 over every file and symlink of the bundle) > $app/Contents/Resources/bundle/BUILD"
 else
-  build=$( { cat "$bundle/didle"; grep -i 'bot' "$bundle/VERSION" || true; } | shasum -a 256 | cut -d' ' -f1)
-  printf 'sha256:%s\n' "$build" > "$app/Contents/Resources/bundle/BUILD"
+  "$here/buildstamp.sh" "$bundle" > "$app/Contents/Resources/bundle/BUILD"
 fi
 
 # --- the icon: the project's own icon-512.png, resized into an iconset (no @2x 512 entry: the source is 512 px)
