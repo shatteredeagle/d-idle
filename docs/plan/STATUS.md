@@ -274,7 +274,12 @@
 | cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
 | meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
 | runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
+| macrerun | proposed | - | `experiments/slint-mac/**`<br>`experiments/flutter-mac/**`<br>`experiments/macrerun/**`<br>`docs/research/ui-mac-window-rerun-2026-12-10.md`<br>`docs/research/data/ui-mac-rerun/**` | - |
+| meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
+| slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
+| gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
+| sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -345,14 +350,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 0f80baa90 12-10 22:27 `Merge agent/rung: Merge branch 'main' into rung` (rung)
-- cb54e6146 12-10 22:26 `Merge branch 'main' into rung` (-)
-- d67115fe6 12-10 22:20 `Merge agent/w-hop: Merge origin/main` (w-hop)
-- 8af1d2dea 12-10 22:17 `Merge origin/main` (-)
-- 45745e8b0 12-10 22:15 `Merge agent/w-buildstamp: Merge origin/main` (w-buildstamp)
-- 50cd48082 12-10 22:13 `Merge origin/main` (-)
-- 103fbf3bb 12-10 22:12 `Merge agent/meshverify: meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES` (meshverify)
-- d0a7ddc8c 12-10 22:11 `Merge branch 'main' into meshverify` (-)
-- bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
-- 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
+- 4103177ec 12-10 22:50 `Merge agent/sme3145: Merge branch 'main' into sme3145` (sme3145)
+- 872897d94 12-10 22:49 `Merge branch 'main' into sme3145` (-)
+- efd07b1df 12-10 22:48 `Merge agent/gearplan: gearplan: gear cache schema 2 plan (docs only)` (gearplan)
+- 20237656e 12-10 22:47 `Merge branch 'main' into gearplan` (-)
+- 8dc36e942 12-10 22:35 `Merge agent/w-act4: Merge branch 'main' into w-act4` (w-act4)
+- f0599446d 12-10 22:34 `Merge branch 'main' into w-act4` (-)
+- 66de185f6 12-10 22:34 `Merge agent/slintpack: Merge branch 'main' into slintpack` (slintpack)
+- d9bbc8ce4 12-10 22:33 `Merge branch 'main' into slintpack` (-)
+- 16045ba98 12-10 22:29 `Merge agent/meshfix: Merge branch 'main' into meshfix` (meshfix)
+- fe7a91686 12-10 22:28 `Merge agent/macrerun: macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only)` (macrerun)
 <!-- statusgen:end -->
