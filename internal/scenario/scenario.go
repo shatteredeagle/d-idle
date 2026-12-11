@@ -131,13 +131,15 @@ type Pre struct {
 	// HeroProfile is the hero library profile of the prepared hero (internal/scenario/hero): "played" (opt-in: the points
 	// are spent as the build table spends them and the main attack is bound, so the hero fights with its class skills) or
 	// "banked" (every point left unspent, as before the profile existed). Mandatory: Validate refuses a scenario without it.
-	HeroProfile string    `json:"hero_profile,omitempty"`
-	Gold        int       `json:"gold,omitempty"`
-	Stash       int       `json:"stash,omitempty"`
-	Difficulty  string    `json:"difficulty,omitempty"` // normal (default), nightmare, hell
-	Waypoints   []int     `json:"waypoints,omitempty"`  // waypoint bits to activate (internal/saves waypointTable order)
-	Quests      []QWord   `json:"quests,omitempty"`     // quest records written as the hero's own state
-	Board       *QuestRef `json:"board,omitempty"`      // chunk the player accepted (the plan store)
+	HeroProfile string  `json:"hero_profile,omitempty"`
+	Gold        int     `json:"gold,omitempty"`
+	Stash       int     `json:"stash,omitempty"`
+	Difficulty  string  `json:"difficulty,omitempty"` // normal (default), nightmare, hell
+	Waypoints   []int   `json:"waypoints,omitempty"`  // waypoint bits to activate (internal/saves waypointTable order)
+	Quests      []QWord `json:"quests,omitempty"`     // quest records written as the hero's own state
+	// SaveEdit edits the hero's .d2s offline between the prep game and the bot's game (saveedit.go); no memory write. CHEATED.
+	SaveEdit *SaveEdit `json:"save_edit,omitempty"`
+	Board    *QuestRef `json:"board,omitempty"` // chunk the player accepted (the plan store)
 	// BoardAlso lists further chunks accepted in the same game (a plan file that holds more than one record).
 	BoardAlso []QuestRef `json:"board_also,omitempty"`
 	Items     []Item     `json:"items,omitempty"`
@@ -643,6 +645,9 @@ func (s Scenario) Validate() error {
 		return fmt.Errorf("%s: pre.hero_profile played with raw pre.stats of the level or the points (the stats declare the points; use banked or drop them)", at)
 	}
 	if err := s.validateFromSave(); err != nil {
+		return err
+	}
+	if err := s.validateSaveEdit(); err != nil {
 		return err
 	}
 	if err := s.validateHandSkills(); err != nil {

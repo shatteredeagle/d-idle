@@ -1,0 +1,30 @@
+# act 2 chests: dispatcher FUN_00584420 -> OperateFn of objects.txt rows 354 / 355 / 356
+cube(354) fn39 | alone | op1 drops 1 gold 5 mode 1 rec (1, 0, 1, '0001') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+cube(354) fn39 | has_part | op1 drops 0 gold 5 mode 1 rec (0, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+cube(354) fn39 | has_other | op1 drops 1 gold 5 mode 1 rec (1, 0, 1, '0001') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+cube(354) fn39 | word10bit0 | op1 drops 1 gold 5 mode 1 rec (1, 0, 1, '0001') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+cube(354) fn39 | word10bit3 | op1 drops 1 gold 5 mode 1 rec (1, 0, 1, '0001') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+cube(354) fn39 | two_players | op1 drops 2 gold 5 mode 1 rec (2, 0, 2, '0001') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 2
+cube(354) fn39 | two_one_has_part | op1 drops 1 gold 5 mode 1 rec (1, 0, 1, '0001') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+cube(354) fn39 | no_record | op1 drops 0 gold 5 mode 1 rec None ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+cube(354) fn39 | record_shut | op1 drops 1 gold 5 mode 1 rec (1, 0, 1, '0001') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+scroll(355) fn40 | alone | op1 drops 1 gold 5 mode 1 rec (1, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+scroll(355) fn40 | has_part | op1 drops 1 gold 5 mode 1 rec (1, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+scroll(355) fn40 | has_other | op1 drops 1 gold 5 mode 1 rec (1, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+scroll(355) fn40 | word10bit0 | op1 drops 0 gold 5 mode 1 rec (0, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+scroll(355) fn40 | word10bit3 | op1 drops 0 gold 5 mode 1 rec (0, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+scroll(355) fn40 | two_players | op1 drops 2 gold 5 mode 1 rec (2, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 2
+scroll(355) fn40 | two_one_bit3 | op1 drops 1 gold 5 mode 1 rec (1, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+scroll(355) fn40 | no_record | op1 drops 0 gold 5 mode 1 rec None ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+scroll(355) fn40 | record_shut | op1 drops 1 gold 5 mode 1 rec (1, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 1
+shaft(356) fn41 | alone | op1 drops 1 gold 5 mode 1 rec (1, 1, 0, '0100') ident 1 ; op2 drops 0 gold 0 mode 1 | want drops 1
+shaft(356) fn41 | has_part | op1 drops 0 gold 5 mode 1 rec (0, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+shaft(356) fn41 | has_other | op1 drops 0 gold 5 mode 1 rec (0, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+shaft(356) fn41 | word10bit0 | op1 drops 0 gold 5 mode 1 rec (0, 0, 0, '0000') ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+shaft(356) fn41 | word10bit3 | op1 drops 1 gold 5 mode 1 rec (1, 1, 0, '0100') ident 1 ; op2 drops 0 gold 0 mode 1 | want drops 1
+shaft(356) fn41 | two_players | op1 drops 2 gold 5 mode 1 rec (2, 2, 0, '0100') ident 2 ; op2 drops 0 gold 0 mode 1 | want drops 2
+shaft(356) fn41 | two_one_has_part | op1 drops 1 gold 5 mode 1 rec (1, 1, 0, '0100') ident 1 ; op2 drops 0 gold 0 mode 1 | want drops 1
+shaft(356) fn41 | no_record | op1 drops 0 gold 5 mode 1 rec None ident 0 ; op2 drops 0 gold 0 mode 1 | want drops 0
+shaft(356) fn41 | record_shut | op1 drops 1 gold 5 mode 1 rec (1, 1, 0, '0100') ident 1 ; op2 drops 0 gold 0 mode 1 | want drops 1
+# gold piles over 40 seeds: [5, 6, 7, 8, 9]
+# mismatches 0

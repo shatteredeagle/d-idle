@@ -1,0 +1,30 @@
+# Scratch spikes, card uitk, 2026-12-10. Worker host: Linux x86-64, 16 cores, load 12 to 17, everything at nice 19. Lab Mac: Apple silicon (M4), load about 28.
+# Scene = the Gio spike's scene (nativeui-spike-gio.go.txt): 2000 x 10 item grid scrolled to row 700, 9-line tooltip in item-quality colours, 1280x800, Go Regular font embedded, no system fonts. Diff tool: nativeui-pngdiff.go.txt.
+candidate	version	measure	value	how
+flutter	3.50.2 (Linux), 3.50.3 (Mac)	SDK download / unpacked	1.5 GB xz / 2.6 GB (Mac unpacked 4.2 GB with caches)	official stable archive
+flutter	3.50.2	first `flutter --version`	0.2 s (archive ships the Dart SDK)	time
+flutter	3.50.2	golden PNG with no display (`flutter test --update-goldens`)	ok; 10.1 s wall first run incl. compile, 0.6 s pump + golden	flutter_tester, software Skia
+flutter	3.50.2	same run twice	identical (second run passes against the stored golden)	flutter test
+flutter	3.50.x	Linux golden vs lab Mac golden	5.76% of pixels differ, max channel delta 225, 39389 px above 8; layout equal, glyph rasterisation and sub-pixel placement differ	pngdiff
+flutter	3.50.2	Linux release bundle (`flutter build linux --release`)	22 MB: 17 MB engine .so, 3.5 MB AOT app, 1.2 MB data; build 20 s	du
+flutter	3.50.2	window on Xvfb + llvmpipe	opens; Impeller OpenGLES backend; RSS 277 to 334 MB; idle CPU 0% over 5 s	/proc
+flutter	3.50.2	cross build to Windows or macOS from Linux	not supported by Flutter (each desktop target builds on its own OS)	Flutter docs
+slint	1.19.1	PNG with no display, software renderer (MinimalSoftwareWindow)	ok, 0.11 s incl. start	cargo build --release
+slint	1.19.1	same run twice	byte-identical	sha256
+slint	1.19.1	Linux x86-64 vs lab Mac arm64 (built natively on each)	BYTE-IDENTICAL: 0 pixels differ, same sha256	pngdiff, shasum
+slint	1.19.1	binary, software renderer only, stripped	8.2 MB Linux, 7.8 MB Mac; cold build 49 s Linux, 42 s Mac	ls
+slint	1.19.1	binary, windowed default features (winit, FemtoVG, software, AccessKit), stripped	21.4 MB; cold build 1 min 55 s	ls
+slint	1.19.1	window on Xvfb	opens; RSS 224 MB (scene not virtualised: 20000 cells instantiated); idle CPU 0%	/proc
+slint	1.19.1	first compile of the spike	4 errors from the inline slint! macro (Rust tokeniser vs Slint string interpolation and colour literal); fixed in one edit	cargo
+qtquick	6.12.1 (system packages)	PNG with no display, software scene graph, offscreen QPA	ok, about 0.2 s render (0.68 s incl. a 0.5 s timer)	qml runtime, grabToImage
+qtquick	6.12.1	same run three times	byte-identical	sha256
+qtquick	6.12.1	OpenGL scene graph on offscreen QPA	crashed (core dump); not pursued	qml runtime
+qtquick	6.12.1	cross-OS	not run (no Qt on the lab Mac)	-
+web	Chromium (Playwright 1.66 build) vs WebKitGTK 2.54.4	same scene as HTML with the font bundled by @font-face	7.94% of pixels differ, max delta 255; layout boxes equal; WebKit places every text line 1 px lower	pngdiff
+web	same engines	today's Vault page from the fixture viewer, 1366x768 (system fonts, no bundled font)	6.43% differ, max 223; different typefaces, different line breaks in item names, native select control differs	tools/uishots serve
+web	same engines	today's cockpit, 1366x768	8.50% differ, max 236	tools/uishots serve
+web	same engines	today's Gear page, 1366x768	11.46% differ, max 241	tools/uishots serve
+web	Playwright WebKit build	launch on this distribution	FAILS (needs libicu74; host has a newer ICU); system WebKitGTK used instead, which is what Tauri and Wails use on Linux	playwright
+compose	-	not run	host has a Java runtime without a compiler; a JDK plus Gradle download was out of scope	-
+egui	-	not run	egui_kittest snapshots need wgpu; no software Vulkan driver installed	-
+any new candidate	-	real Windows	not run	-

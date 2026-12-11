@@ -1,0 +1,65 @@
+# party callback FUN_0058dc60 (the 0x58dd90 slot walks the party, here run natively on each member)
+d0 member in level 132 bits before []: after [0, 13] progression 5
+d0 member in level 132 bits before [0]: after [0] progression 0
+d0 member in level 132 bits before [1]: after [1] progression 0
+d0 member in level 131 bits before []: after [0, 13] progression 5
+d0 member in level 131 bits before [0]: after [0] progression 0
+d0 member in level 131 bits before [1]: after [1] progression 0
+d0 member in level 109 bits before []: after [0, 13] progression 5
+d0 member in level 109 bits before [0]: after [0] progression 0
+d0 member in level 109 bits before [1]: after [1] progression 0
+d0 member in level 120 bits before []: after [0, 13] progression 5
+d0 member in level 120 bits before [0]: after [0] progression 0
+d0 member in level 120 bits before [1]: after [1] progression 0
+d0 member in level 118 bits before []: after [0, 13] progression 5
+d0 member in level 118 bits before [0]: after [0] progression 0
+d0 member in level 118 bits before [1]: after [1] progression 0
+d0 member in level 1 bits before []: after [] progression 0
+d0 member in level 1 bits before [0]: after [0] progression 0
+d0 member in level 1 bits before [1]: after [1] progression 0
+d0 member in level 102 bits before []: after [] progression 0
+d0 member in level 102 bits before [0]: after [0] progression 0
+d0 member in level 102 bits before [1]: after [1] progression 0
+d1 member in level 132 bits before []: after [0, 13] progression 10
+d1 member in level 132 bits before [0]: after [0] progression 0
+d1 member in level 132 bits before [1]: after [1] progression 0
+d1 member in level 131 bits before []: after [0, 13] progression 10
+d1 member in level 131 bits before [0]: after [0] progression 0
+d1 member in level 131 bits before [1]: after [1] progression 0
+d1 member in level 109 bits before []: after [0, 13] progression 10
+d1 member in level 109 bits before [0]: after [0] progression 0
+d1 member in level 109 bits before [1]: after [1] progression 0
+d1 member in level 120 bits before []: after [0, 13] progression 10
+d1 member in level 120 bits before [0]: after [0] progression 0
+d1 member in level 120 bits before [1]: after [1] progression 0
+d1 member in level 118 bits before []: after [0, 13] progression 10
+d1 member in level 118 bits before [0]: after [0] progression 0
+d1 member in level 118 bits before [1]: after [1] progression 0
+d1 member in level 1 bits before []: after [] progression 0
+d1 member in level 1 bits before [0]: after [0] progression 0
+d1 member in level 1 bits before [1]: after [1] progression 0
+d1 member in level 102 bits before []: after [] progression 0
+d1 member in level 102 bits before [0]: after [0] progression 0
+d1 member in level 102 bits before [1]: after [1] progression 0
+d2 member in level 132 bits before []: after [0, 13] progression 15
+d2 member in level 132 bits before [0]: after [0] progression 0
+d2 member in level 132 bits before [1]: after [1] progression 0
+d2 member in level 131 bits before []: after [0, 13] progression 15
+d2 member in level 131 bits before [0]: after [0] progression 0
+d2 member in level 131 bits before [1]: after [1] progression 0
+d2 member in level 109 bits before []: after [0, 13] progression 15
+d2 member in level 109 bits before [0]: after [0] progression 0
+d2 member in level 109 bits before [1]: after [1] progression 0
+d2 member in level 120 bits before []: after [0, 13] progression 15
+d2 member in level 120 bits before [0]: after [0] progression 0
+d2 member in level 120 bits before [1]: after [1] progression 0
+d2 member in level 118 bits before []: after [0, 13] progression 15
+d2 member in level 118 bits before [0]: after [0] progression 0
+d2 member in level 118 bits before [1]: after [1] progression 0
+d2 member in level 1 bits before []: after [] progression 0
+d2 member in level 1 bits before [0]: after [0] progression 0
+d2 member in level 1 bits before [1]: after [1] progression 0
+d2 member in level 102 bits before []: after [] progression 0
+d2 member in level 102 bits before [0]: after [0] progression 0
+d2 member in level 102 bits before [1]: after [1] progression 0
+# rule: a member in an Act 5 level (act index 4) with neither bit 0 nor 1 gets 13 and 0 and the progression write; mismatches 0
