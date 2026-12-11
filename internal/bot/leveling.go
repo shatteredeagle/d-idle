@@ -493,26 +493,45 @@ func (r *Runner) claimStep(ctx context.Context, snap *d2.Snapshot, c control) bo
 // a merc that was ever seen (r.merc.known, also a dead Rogue) ends it for the run, the reward is spent at the first grant.
 func (r *Runner) rogueClaimStep(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	td := r.d.Task
-	if td == nil || td.ClaimMerc == nil || r.e.Tune == nil || r.e.Tune.Merc.Enabled == 0 {
+	p := snap.Player
+	if p == nil || p.Difficulty != 0 || p.Area != areaRogueEncampment {
 		return false
 	}
-	p := snap.Player
-	if p == nil || p.Difficulty != 0 || p.Area != areaRogueEncampment || r.e.Clock.Now().Before(r.loop.rogueClaimUntil) {
+	switch {
+	case td == nil || td.ClaimMerc == nil:
+		return r.rogueGate("no claim backend wired")
+	case r.e.Tune == nil || r.e.Tune.Merc.Enabled == 0:
+		return r.rogueGate("merc.enabled is 0")
+	case r.e.Clock.Now().Before(r.loop.rogueClaimUntil):
 		return false
 	}
 	r.merc.mu.Lock()
 	known := r.merc.known
 	r.merc.mu.Unlock()
 	if known || d2.FindMerc(snap).Present {
-		return false
+		return r.rogueGate("a merc is already known")
 	}
-	if met, ok := r.questObjectiveMet(task.QBurial); !ok || !met {
-		return false
+	if met, ok := r.questObjectiveMet(task.QBurial); !ok {
+		return r.rogueGate("quest word unreadable (no live reader or no word)")
+	} else if !met {
+		return r.rogueGate("Blood Raven quest word below cleared")
 	}
 	r.loop.rogueClaimUntil = r.e.Clock.Now().Add(claimBackoff)
 	r.e.Log.Info("merc: claiming the free rogue", "clvl", p.Level, "class", p.Class.String())
 	r.do(ctx, c, StateInTown, "Claiming the free Rogue", sec(r.cfg.TownTimeoutSec), "claim merc", td.ClaimMerc)
 	return true
+}
+
+// rogueGate names the gate that stopped the free Rogue claim in the Rogue Encampment on Normal, once per gate change and
+// at most every claimBackoff otherwise (Mac soak run F: the step returned silently for 38 minutes). Always false.
+func (r *Runner) rogueGate(gate string) bool {
+	now := r.e.Clock.Now()
+	if gate == r.loop.rogueGateLast && now.Before(r.loop.rogueGateAt) {
+		return false
+	}
+	r.loop.rogueGateLast, r.loop.rogueGateAt = gate, now.Add(claimBackoff)
+	r.e.Log.Info("merc: free rogue claim blocked", "gate", gate)
+	return false
 }
 
 // ---- difficulty ----------------------------------------------------------------------------------

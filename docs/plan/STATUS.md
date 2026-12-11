@@ -279,6 +279,7 @@
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
 | uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
+| nofallback | proposed | - | `internal/bot/plan.go`<br>`internal/bot/plan_farmband.go`<br>`internal/bot/plan_farmband_test.go`<br>`docs/research/class-fallback-audit-2026-12-10.md` | - |
 | w-act3b | in-progress | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
 | briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
@@ -289,9 +290,11 @@
 | meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
+| w-rogue | proposed | - | `internal/bot/leveling.go`<br>`internal/bot/runner.go`<br>`internal/bot/roguclaim_test.go`<br>`cmd/d2bot/burialword_test.go` | - |
 | gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
+| w-lastchar | proposed | - | `deploy/d2d-container/**`<br>`cmd/didlebundle/**` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
 | raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
 | readme016 | proposed | - | `README.md` | - |
@@ -311,6 +314,7 @@
 | prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
+| handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -380,14 +384,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 94c33c0c7 12-11 04:26 `Merge agent/w-lastchar: Merge branch 'main' into w-lastchar` (w-lastchar)
+- bd70a0f85 12-11 04:22 `Merge branch 'main' into w-lastchar` (-)
+- c896edcff 12-11 04:22 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
+- 605fb5e32 12-11 04:19 `Merge branch 'main' into handoff2` (-)
+- 9cf7f5f16 12-11 04:19 `Merge origin/main` (-)
+- 20d72154d 12-11 04:09 `Merge agent/w-rogue: Merge origin/main` (w-rogue)
+- 39e2ec2ed 12-11 04:03 `Merge origin/main` (-)
+- 381ceb621 12-11 03:52 `Merge agent/w-nofallback: Merge origin/main` (w-nofallback)
+- 521418334 12-11 03:47 `Merge origin/main` (-)
 - 7986b53a4 12-11 03:42 `Merge agent/drillrows: Merge origin/main` (drillrows)
-- 3a8bbd6c0 12-11 03:37 `Merge origin/main` (-)
-- aab0df9e7 12-11 03:34 `Merge agent/w-baalrestart: Merge branch 'main' into baalrestart` (w-baalrestart)
-- 213895f99 12-11 03:31 `Merge branch 'main' into baalrestart` (-)
-- 06574443e 12-11 03:31 `Merge agent/councilverify: councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only)` (councilverify)
-- 37f5c5067 12-11 03:29 `Merge branch 'main' into councilverify` (-)
-- 8c1122870 12-11 03:27 `Merge origin/main` (-)
-- e7bc3db25 12-11 03:22 `Merge agent/w-routetable: Merge origin/main` (w-routetable)
-- ad50a8525 12-11 03:16 `Merge origin/main` (-)
-- 401e4a7cf 12-11 03:10 `Merge agent/w-dualwield: Merge branch 'main' into w-dualwield` (w-dualwield)
 <!-- statusgen:end -->
