@@ -516,6 +516,7 @@ docs/research/farmband-past30-gap-2026-12-10.md  credit-runner  past30gap
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/gear-schema2-reextract-2026-12-10.md  credit-runner  gearschema
 docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidfix
@@ -575,6 +576,7 @@ docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 experiments/flutter-mac/**  live-agent  macrerun
+experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
