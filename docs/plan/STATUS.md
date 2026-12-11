@@ -274,6 +274,7 @@
 | cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
 | meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
 | runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
+| macrerun | proposed | - | `experiments/slint-mac/**`<br>`experiments/flutter-mac/**`<br>`experiments/macrerun/**`<br>`docs/research/ui-mac-window-rerun-2026-12-10.md`<br>`docs/research/data/ui-mac-rerun/**` | - |
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -345,6 +346,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fe7a91686 12-10 22:28 `Merge agent/macrerun: macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only)` (macrerun)
+- eb334896a 12-10 22:27 `Merge branch 'main' into macrerun` (-)
 - 0f80baa90 12-10 22:27 `Merge agent/rung: Merge branch 'main' into rung` (rung)
 - cb54e6146 12-10 22:26 `Merge branch 'main' into rung` (-)
 - d67115fe6 12-10 22:20 `Merge agent/w-hop: Merge origin/main` (w-hop)
@@ -353,6 +356,4 @@
 - 50cd48082 12-10 22:13 `Merge origin/main` (-)
 - 103fbf3bb 12-10 22:12 `Merge agent/meshverify: meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES` (meshverify)
 - d0a7ddc8c 12-10 22:11 `Merge branch 'main' into meshverify` (-)
-- bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
-- 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
 <!-- statusgen:end -->
