@@ -427,6 +427,7 @@ docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
+docs/research/barb-level-plan-proposal-2026-12-10.md  credit-runner  barbplan
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
@@ -453,6 +454,11 @@ docs/research/data/decomp65-*  credit-runner  decomp65
 docs/research/data/decomp66-*  credit-runner  decomp66
 docs/research/data/decomp68-*  credit-runner  decomp68
 docs/research/data/decomp69-*  credit-runner  decomp69
+docs/research/data/ui-engines-vault-header.png  credit-runner  uipics
+docs/research/data/ui-gio-mockup.go.txt  credit-runner  uipics
+docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
+docs/research/data/ui-sidebyside-quest.png  credit-runner  uipics
+docs/research/data/ui-sidebyside-vault.png  credit-runner  uipics
 docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md  credit-runner  decomp57
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  decomp58
 docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md  credit-runner  refuted58
@@ -499,6 +505,7 @@ docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/setup-failures-fable-review-2026-12-09.md  credit-runner  setupfail
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
+docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/respec-driver.md  credit-runner  planrespecgold
