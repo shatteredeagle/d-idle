@@ -13,6 +13,7 @@
 #                                       (not a try, not a pass; seed stays spent, morning.sh prints it).
 # ANDY_TAPSKIP=N (unset = default: the harness tapper gives up optional quests after 2 parks; 0 = never) is exported as
 #      D2SCEN_TAPSKIP and recorded as a `tapskip` line in RUN.txt, so the evidence shows the arm.
+# ANDY_TAPSKIP_SEEDS="6112:0,6110:3": per-seed value, beats ANDY_TAPSKIP for that seed only; a malformed entry refuses to start (exit 2).
 # Class filter: ANDY_CLASS=paladin (or sorceress) queues and drains one class only; unset keeps both, Sorceress first.
 # Paladin start-by: ANDY_NEED_PAL minutes left needed (default ANDY_HERO_PAL_MIN + 10, ANDY_HERO_PAL_MIN default 86 = the old 96);
 #      set ANDY_HERO_PAL_MIN to the measured wall minutes of one finished hero. A slot that cannot start any row prints REFUSED and why.
@@ -60,18 +61,27 @@ for c, s in bad:
 sys.exit(1 if bad else 0)'
 }
 done_p() { grep -qsE '^(rc |INVALID-STALLED)' "$out/$1-$2/RUN.txt"; }
+# sets $tapskip for a seed: an ANDY_TAPSKIP_SEEDS entry ("6112:0,6110:3") beats ANDY_TAPSKIP, which beats the tapper default (2 parks); 0 never skips
+tapskip_for() {
+	tapskip=${ANDY_TAPSKIP:-}
+	for e in $(echo "${ANDY_TAPSKIP_SEEDS:-}" | tr , ' '); do
+		case $e in [0-9]*:[0-9]*) case ${e//:/} in *[!0-9]*) e=bad ;; esac; case $e in *:*:*) e=bad ;; esac ;; *) e=bad ;; esac
+		[ "$e" != bad ] || { echo "andyrecert: ANDY_TAPSKIP_SEEDS must be comma separated seed:value whole numbers like 6112:0,6110:3, got '$ANDY_TAPSKIP_SEEDS'" >&2; return 2; }
+		[ "${e%%:*}" = "$1" ] && tapskip=${e#*:}
+	done
+	case $tapskip in ""|[0-9]|[0-9][0-9]*) ;; *) echo "andyrecert: ANDY_TAPSKIP must be a whole number >= 0, got '$tapskip'" >&2; return 2 ;; esac
+}
 run_one() {
 	row=$1; cls=$2; seed=$3
 	echo "$cls $seed" | unregistered >&2 || return 2
 	case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must be a build of the shipped engine $pin (release/fork-pins.json), got '${PG_D2D_BIN:-}'" >&2; return 2 ;; esac
 	[ -x "$PG_D2D_BIN" ] || { echo "andyrecert: $PG_D2D_BIN is not executable" >&2; return 2; }
-	# ANDY_TAPSKIP (unset = the tapper default, 2 parks) is exported as D2SCEN_TAPSKIP; 0 never skips optional quests
-	case ${ANDY_TAPSKIP:-} in ""|[0-9]|[0-9][0-9]*) ;; *) echo "andyrecert: ANDY_TAPSKIP must be a whole number >= 0, got '$ANDY_TAPSKIP'" >&2; return 2 ;; esac
-	if [ -n "${ANDY_TAPSKIP:-}" ]; then export D2SCEN_TAPSKIP=$ANDY_TAPSKIP; else unset D2SCEN_TAPSKIP; fi
+	tapskip_for "$seed" || return 2
+	if [ -n "$tapskip" ]; then export D2SCEN_TAPSKIP=$tapskip; else unset D2SCEN_TAPSKIP; fi
 	W=$out/$row-$seed; mkdir -p "$W/out"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
 	long_check || return 2
-	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "tapskip ${ANDY_TAPSKIP:-default(2)}"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
+	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "tapskip ${tapskip:-default(2)}"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
 	lim=; [ -n "${WINDOW_END:-}" ] && lim="pt_timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
 	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1 &
 	rp=$!
@@ -111,7 +121,7 @@ case ${1:-} in
 queue) queue ;;
 run) shift; [ $# -eq 3 ] || { echo "usage: andyrecert.sh run ROW CLASS SEED" >&2; exit 2; }; run_one "$@" ;;
 drain)
-	dry=0; [ "${2:-}" = --dry ] && dry=1
+	dry=0; [ "${2:-}" = --dry ] && dry=1; [ "$dry" = 1 ] && trap "" PIPE
 	long_check || exit 2
 	if [ -n "${ANDY_END_EPOCH:-}" ]; then end=$ANDY_END_EPOCH; else
 		read -r wstart end < <(window_epochs)
@@ -129,11 +139,13 @@ drain)
 				got="$row $cls $seed"; break
 			done < <(queue)
 			[ -n "$got" ] || { [ -z "${refused:-}" ] || echo "slot $1: REFUSED to start $refused (it would be cut by the window)"; return 0; }
-			if [ "$dry" = 1 ]; then echo "slot $1 would run $got ($left min left)"; sleep 0; else echo "slot $1: $got"; run_one $got; fi
+			tapskip_for "${got##* }" || return 2
+			if [ "$dry" = 1 ]; then echo "slot $1 would run $got ($left min left) tapskip ${tapskip:-default(2)}"; sleep 0; else echo "slot $1: $got"; run_one $got; fi
 			[ "$dry" = 1 ] && { rmdir "$out/${got%% *}-${got##* }.claim"; return 0; }
 			rmdir "$out/${got%% *}-${got##* }.claim"
 		done
 	}
+	tapskip_for "" || exit 2
 	if ! queue | awk '{print $2, $3}' | unregistered; then exit 2; fi
 	[ "$dry" = 0 ] || echo "engine: ${PG_D2D_BIN:-NONE (set PG_D2D_BIN)} (pin $pin)"
 	if [ "$dry" = 0 ]; then case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must name a build of $pin" >&2; exit 2 ;; esac; fi
