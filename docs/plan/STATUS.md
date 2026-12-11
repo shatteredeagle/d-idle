@@ -395,14 +395,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9d9c690dd 12-11 09:44 `Merge agent/nightplan3: Merge branch 'main' into nightplan3` (nightplan3)
 - 283616d59 12-11 09:44 `Merge agent/finalsteps: docs-only: owner final-steps checklist for the 0.1.7 cut` (finalsteps)
 - 6d2d21dba 12-11 09:43 `Merge agent/radverify: docs-only: Radament search PR verification, PASS WITH CHANGES (text only)` (radverify)
+- 42efd38ab 12-11 09:36 `Merge branch 'main' into nightplan3` (-)
 - fc67d0457 12-11 09:36 `Merge branch 'main' into finalsteps` (-)
 - ec6283b93 12-11 09:36 `Merge branch 'main' into radverify` (-)
 - 4c485bbf5 12-11 09:30 `Merge agent/w-apiadd2: Merge origin/main` (w-apiadd2)
+- 14c562609 12-11 09:11 `Merge branch 'main' into nightplan3` (-)
 - f2b3b76cf 12-11 09:09 `Merge branch 'main' into radverify` (-)
 - 0cb42acfd 12-11 09:02 `Merge origin/main` (-)
-- 4b49bcbe6 12-11 09:00 `Merge agent/w-hirereader: Merge origin/main` (w-hirereader)
-- d29e4a761 12-11 08:56 `Merge origin/main` (-)
-- 864a5166d 12-11 08:55 `Merge agent/prnext4: prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate)` (prnext4)
 <!-- statusgen:end -->

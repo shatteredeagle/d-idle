@@ -1196,6 +1196,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [morning-0.1.7-checklist-2026-12-11.md](process/morning-0.1.7-checklist-2026-12-11.md): Morning checklist, 0.1.7 stable cut (2026-12-11) (status: current, docs only; nothing here was run by the author. Companion script: `tools/morning.sh` (read-only...)
 - [mpq-data-reading.md](process/mpq-data-reading.md): Reading 1.14d tables with mpq-cat (trap and recipe)
 - [necromancer-support.md](process/necromancer-support.md): Necromancer summoner: what the engine plays, and what a later card must build (status: current (card necro1, 2026-11-20; Fable roadmap Q8, class 2 after the Sorceress fire build). Design note,...)
+- [next-night-plan-2026-12-11.md](process/next-night-plan-2026-12-11.md): Next night plan 2026-12-11 (night of 12-11 to 12-12) (status: plan only, nothing started. Window: 00:00 to 08:30 EST, owner-approved heavy runs. Runbook:...)
 - [night-runbook-2026-12-10.md](process/night-runbook-2026-12-10.md): Night runbook 2026-12-10 (tools/night.sh)
 - [openspec-fit-notes.md](process/openspec-fit-notes.md): OpenSpec fit notes for d2lod-bot (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [openspec-reference.md](process/openspec-reference.md): OpenSpec reference (SME notes for setting it up and writing its documents) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
