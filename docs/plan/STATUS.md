@@ -277,6 +277,7 @@
 | macrerun | proposed | - | `experiments/slint-mac/**`<br>`experiments/flutter-mac/**`<br>`experiments/macrerun/**`<br>`docs/research/ui-mac-window-rerun-2026-12-10.md`<br>`docs/research/data/ui-mac-rerun/**` | - |
 | meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
 | rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
+| slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -347,6 +348,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 66de185f6 12-10 22:34 `Merge agent/slintpack: Merge branch 'main' into slintpack` (slintpack)
+- d9bbc8ce4 12-10 22:33 `Merge branch 'main' into slintpack` (-)
 - 16045ba98 12-10 22:29 `Merge agent/meshfix: Merge branch 'main' into meshfix` (meshfix)
 - fe7a91686 12-10 22:28 `Merge agent/macrerun: macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only)` (macrerun)
 - 3e8400248 12-10 22:27 `Merge branch 'main' into meshfix` (-)
@@ -355,6 +358,4 @@
 - cb54e6146 12-10 22:26 `Merge branch 'main' into rung` (-)
 - d67115fe6 12-10 22:20 `Merge agent/w-hop: Merge origin/main` (w-hop)
 - 8af1d2dea 12-10 22:17 `Merge origin/main` (-)
-- 45745e8b0 12-10 22:15 `Merge agent/w-buildstamp: Merge origin/main` (w-buildstamp)
-- 50cd48082 12-10 22:13 `Merge origin/main` (-)
 <!-- statusgen:end -->
