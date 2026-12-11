@@ -325,6 +325,7 @@
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
 | apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
+| w-brcount | in-progress | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go`<br>`internal/bot/task.go`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go` | - |
 | waivers | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
 | finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
@@ -399,6 +400,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cd64bd6bd 12-11 09:57 `Merge agent/w-brcount: Merge branch 'main' into w-brcount` (w-brcount)
+- 2c598063c 12-11 09:54 `Merge branch 'main' into w-brcount` (-)
 - 15334a06a 12-11 09:51 `Merge agent/radfix: Merge branch 'main' into radfix2` (radfix)
 - 4cd27d3a8 12-11 09:50 `Merge agent/waivers2: Merge branch 'main' into waivers2` (waivers2)
 - 24b9f9241 12-11 09:50 `Merge agent/waivers: Merge branch 'main' into waivers` (waivers)
@@ -407,6 +410,4 @@
 - 38c6358e1 12-11 09:46 `Merge branch 'main' into waivers` (-)
 - ec66c3e61 12-11 09:44 `Merge agent/aftg1: aftg1: whole-main verification after 0.1.8 group 1 (docs only)` (aftg1)
 - 9d9c690dd 12-11 09:44 `Merge agent/nightplan3: Merge branch 'main' into nightplan3` (nightplan3)
-- 283616d59 12-11 09:44 `Merge agent/finalsteps: docs-only: owner final-steps checklist for the 0.1.7 cut` (finalsteps)
-- 6d2d21dba 12-11 09:43 `Merge agent/radverify: docs-only: Radament search PR verification, PASS WITH CHANGES (text only)` (radverify)
 <!-- statusgen:end -->

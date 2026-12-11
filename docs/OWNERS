@@ -165,6 +165,7 @@ cmd/d2bot/behaviors.go  live-agent  engagefix
 cmd/d2bot/boss.go  credit-runner  andystage
 cmd/d2bot/boss.go  credit-runner  hcwire
 cmd/d2bot/boss.go  credit-runner  stage2
+cmd/d2bot/boss.go  live-agent  w-brcount
 cmd/d2bot/bossstage.go  credit-runner  hcwire
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/burialword_test.go  credit-runner  w-rogue
@@ -649,6 +650,8 @@ experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
+internal/attempt/attempt.go  live-agent  w-brcount
+internal/attempt/attempt_test.go  live-agent  w-brcount
 internal/boss  credit-runner  stage2
 internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/act2.go  credit-runner  durfix
@@ -689,6 +692,8 @@ internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  hcwire
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
+internal/bot/broke.go  live-agent  w-brcount
+internal/bot/broke_test.go  live-agent  w-brcount
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/campsim_objects_test.go  credit-runner  w-act3b
 internal/bot/contracts.go  credit-runner  beltrefill
@@ -762,6 +767,7 @@ internal/bot/shrinerules.json  credit-runner  shrinewell
 internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
+internal/bot/task.go  live-agent  w-brcount
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/yield.go  live-agent  engagefix
