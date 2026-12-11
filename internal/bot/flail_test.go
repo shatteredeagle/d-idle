@@ -146,3 +146,32 @@ func TestSweepPassOnClearedAreaTakesATick(t *testing.T) {
 		})
 	}
 }
+
+// roamloop (seed 6111, 2026-12-11): a farm reset left pending while a recovery chain swept the zone made every pass end
+// at "the farm loop ends the roam" with no pause (LevelTo, the only clearer of pending, never ran), so the lockstep
+// clock froze for hours. A pass that ends there must take a tick, and a pending reset must not outlive a recovery.
+func TestSweepPassWithPendingFarmResetTakesATick(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			g := newRig(t)
+			g.w.set(func(w *world) { w.area, w.class = 2, class })
+			g.r.poll()
+			l := &g.r.loop
+			l.levelSlice = true
+			l.farm.pending, l.farm.pendingAt = 2, g.clock.Now()
+			g.r.loop.broke.on = true
+			start := g.clock.Now()
+			for i := 0; i < 50; i++ {
+				if err := g.r.sweepPass(context.Background(), 2); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if g.clock.Now().Sub(start) < 50*time.Duration(g.r.e.Tune.Bot.TickMs)*time.Millisecond {
+				t.Fatalf("50 passes with a pending farm reset took %v of virtual time", g.clock.Now().Sub(start))
+			}
+			if g.r.recoveryActive() && l.farm.pending != 0 {
+				t.Fatalf("farm.pending %d outlived the recovery", l.farm.pending)
+			}
+		})
+	}
+}
