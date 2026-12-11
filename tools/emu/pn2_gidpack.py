@@ -19,10 +19,10 @@ import sys
 EMU = os.environ.get("D2_UP_EMU", os.path.expanduser("~/d2d-lab/emu/upstream/tools/emu"))
 sys.path.insert(0, EMU)
 os.chdir(EMU)
-from unicorn import UC_HOOK_CODE                                # noqa: E402
-from unicorn.x86_const import UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESP    # noqa: E402
 import drlg                                                     # noqa: E402
 import monsters                                                 # noqa: E402
+from unicorn import UC_HOOK_CODE                                # noqa: E402
+from unicorn.x86_const import UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESP    # noqa: E402
 
 JUNGLE = 78
 GUARD = 407
