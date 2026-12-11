@@ -31,7 +31,7 @@ Why: the cleanup-order audit (2026-12-11) HIGH rows 1-5. Done when: the session 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ladderRig.Wait joins runSession, startPacts and startEther loops
-- [ ] #2 funwire, hallwire, proposewire tests and startCurrencyRig register the stop after their dirs and call Wait
-- [ ] #3 TestRigWaitJoinsEtherLoop fails without the join and passes with it
+- [x] #1 ladderRig.Wait joins runSession, startPacts and startEther loops
+- [x] #2 funwire, hallwire, proposewire tests and startCurrencyRig register the stop after their dirs and call Wait
+- [x] #3 TestRigWaitJoinsEtherLoop fails without the join and passes with it
 <!-- AC:END -->
