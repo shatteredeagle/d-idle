@@ -1202,6 +1202,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [matt-pocock-skills-fit.md](process/matt-pocock-skills-fit.md): Matt Pocock skills plugin: fit for d2lod-bot (PLUGINFIT, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [mini-grill.md](process/mini-grill.md): Mini-grill: small and medium decisions asked inline
 - [morning-0.1.7-checklist-2026-12-11.md](process/morning-0.1.7-checklist-2026-12-11.md): Morning checklist, 0.1.7 stable cut (2026-12-11) (status: current, docs only; nothing here was run by the author. Companion script: `tools/morning.sh` (read-only...)
+- [morning-after-2026-12-12.md](process/morning-after-2026-12-12.md): Morning after the 2026-12-11 night: ordered plan (Sat 2026-12-12) (status: PLAN, docs only; nothing here was run. Covers 08:30 EST onward after the 00:00 to 08:30 run (3 drain...)
 - [mpq-data-reading.md](process/mpq-data-reading.md): Reading 1.14d tables with mpq-cat (trap and recipe)
 - [necromancer-support.md](process/necromancer-support.md): Necromancer summoner: what the engine plays, and what a later card must build (status: current (card necro1, 2026-11-20; Fable roadmap Q8, class 2 after the Sorceress fire build). Design note,...)
 - [next-night-plan-2026-12-11.md](process/next-night-plan-2026-12-11.md): Next night plan 2026-12-11 (night of 12-11 to 12-12) (status: plan only, nothing started. Window: 00:00 to 08:30 EST, owner-approved heavy runs. Runbook:...)
