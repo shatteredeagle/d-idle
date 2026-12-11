@@ -254,7 +254,6 @@
 | bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
 | apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
-| guirun | proposed | - | `tools/guirun.sh`<br>`tools/guirun_test.sh`<br>`docs/process/gui-drill-isolation.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -326,6 +325,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6f0efb032 12-10 20:16 `Merge agent/notes018d: Merge branch 'main' into notes018d` (notes018d)
+- 6bae2374a 12-10 20:15 `Merge branch 'main' into notes018d` (-)
 - adcb144fe 12-10 20:08 `Merge agent/macbundle: Merge branch 'main' into macbundle` (macbundle)
 - 722f9bd9e 12-10 20:06 `Merge branch 'main' into macbundle` (-)
 - c82b36032 12-10 20:03 `Merge agent/bakecmp: Merge branch 'main' into bakecmp` (bakecmp)
@@ -334,6 +335,4 @@
 - 58227d86b 12-10 20:01 `Merge branch 'main' into guirun` (-)
 - a3273a4b4 12-10 20:00 `Merge agent/gearschema: Merge branch 'main' into gearschema` (gearschema)
 - 7c57b57d7 12-10 19:59 `Merge branch 'main' into gearschema` (-)
-- 28d61e98a 12-10 19:58 `Merge agent/apiinv: Merge branch 'main' into apiinv` (apiinv)
-- 14db1d6ae 12-10 19:57 `Merge branch 'main' into apiinv` (-)
 <!-- statusgen:end -->
