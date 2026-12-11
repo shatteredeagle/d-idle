@@ -68,4 +68,6 @@ out=$(NIGHT_ID=2026-12-12 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2
 [ $rc != 0 ] && echo "$out" | grep -q 'already holds runs.*mv ' && [ -f "$T/andy/night-2026-12-12/level.x-6110/RUN.txt" ] && ok "drain refuses stale seeds, prints the mv, moves nothing" || bad "drain stale: $out"
 
 out=$(NIGHT_LOADAVG=$T/low FAKE_HM=2315 MAC_LABRUN_HOST=mac run status | grep '^night: next'); echo "$out" | grep -q 'flip at 23:30' && ok "status next step by clock" || bad "status: $out"
+out=$(PT_FORCE_FALLBACK=1 NIGHT_NPROC=$T/nproc NIGHT_LOADAVG=$T/low NIGHT_LABRUN=$T/labrun NIGHT_CACHE=$T/cache NIGHT_SOAK_DIR=$T/soak NIGHT_LABFORK=$T/fork NIGHT_BASE=HEAD NIGHT_EFFCFG="echo bfaf8094fdc6" "$N" status 2>&1)
+echo "$out" | grep -qE '^night: EST [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$' && ok "default date helper (fallback path) prints the EST clock" || bad "fallback date: $out"
 [ "$fails" = 0 ] && echo "night_test: all ok" || { echo "night_test: $fails failed"; exit 1; }
