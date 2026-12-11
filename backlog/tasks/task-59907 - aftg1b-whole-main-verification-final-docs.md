@@ -21,6 +21,7 @@ owns:
   - "docs/probes/main-after-group1-final-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "docs/probes/main-after-group1-final-2026-12-11.md: main d177f44b7 vet ok, 2 load-flaky tests, effcfg ok, hygiene ok, digest 391b18840c62; not verified live (no game)"
 ---
 
 ## Description
