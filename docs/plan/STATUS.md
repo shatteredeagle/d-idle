@@ -355,6 +355,7 @@
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| stall6111 | proposed | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
 | stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
 | roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
 | soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
@@ -455,7 +456,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c0ac88918 12-11 16:08 `Merge agent/stall6111: Merge branch 'main' into 62603` (stall6111)
 - 2ede1a6e5 12-11 16:07 `Merge agent/ready018b: ready018b: 0.1.8 rc cut docs` (ready018b)
+- c34546a6d 12-11 16:06 `Merge branch 'main' into 62603` (-)
 - f0dd4e78b 12-11 16:06 `Merge branch 'main' into ready018b` (-)
 - 9ef296469 12-11 15:52 `Merge agent/akaraheal: Merge branch 'main' into akaraheal` (akaraheal)
 - cab96088d 12-11 15:50 `Merge branch 'main' into akaraheal` (-)
@@ -463,6 +466,4 @@
 - 834af3967 12-11 15:41 `Merge branch 'main' into 62609` (-)
 - 95a60aa58 12-11 14:48 `Merge agent/levers: Merge branch 'main' into levers` (levers)
 - 9bd90d823 12-11 14:46 `Merge branch 'main' into levers` (-)
-- 60207b284 12-11 14:46 `Merge agent/paladinplan: Merge branch 'main' into paladinplan` (paladinplan)
-- 57d6f374c 12-11 14:45 `Merge branch 'main' into paladinplan` (-)
 <!-- statusgen:end -->
