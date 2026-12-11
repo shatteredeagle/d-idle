@@ -1180,6 +1180,8 @@ tools/morning_test.sh  credit-runner  morning0117
 tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
+tools/night-precheck.sh  credit-runner  precheck
+tools/night-precheck_test.sh  credit-runner  precheck
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  portable
