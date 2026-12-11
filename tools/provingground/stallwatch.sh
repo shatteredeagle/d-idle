@@ -7,6 +7,7 @@
 #                                                    RUNDIR/RUN.txt, TERM PID (the caller's own run) and exit 75. No bot.log yet = no verdict.
 # A row with no pace sample at all is not judged (the bot has not started playing). Exit 75 = EX_TEMPFAIL, "INVALID-STALLED": not a try, not a pass.
 set -u
+. "$(cd "$(dirname "$0")" && pwd)/../lib/portable.sh"
 last_virtual() { # newest pace line's virtual value, empty if none
 	tail -c 400000 "$1" 2>/dev/null | grep '"msg":"pace"' | tail -n 1 | sed -n 's/.*"virtual":\([0-9]*\).*/\1/p'
 }
@@ -15,7 +16,7 @@ eval_one() {
 	v=$(last_virtual "$log"); [ -n "$v" ] || return 0
 	if [ -f "$st" ] && read -r pv pw < "$st" && [ "$pv" = "$v" ]; then
 		if [ $((now - pw)) -ge "$lim" ]; then
-			echo "STALLED: virtual clock frozen at $((v / 1000000000)) s since $(TZ=America/New_York date -d "@$pw" '+%F %H:%M:%S') EST (unchanged for $((now - pw)) s wall)"
+			echo "STALLED: virtual clock frozen at $((v / 1000000000)) s since $(TZ=America/New_York pt_date -d "@$pw" '+%F %H:%M:%S') EST (unchanged for $((now - pw)) s wall)"
 			return 75
 		fi
 		return 0
