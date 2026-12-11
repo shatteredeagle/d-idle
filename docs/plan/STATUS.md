@@ -261,6 +261,7 @@
 | baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
 | gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
 | mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
+| slintmac | proposed | - | `experiments/slint-mac/**`<br>`docs/research/ui-mac-window-slint-2026-12-10.md`<br>`docs/research/data/ui-mac-slint/**` | - |
 | baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | gidverify | proposed | - | `docs/probes/gidbinn-pr-verification-2026-12-10.md` | - |
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
@@ -336,6 +337,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 72f1cce68 12-10 21:37 `Merge agent/slintmac: Merge branch 'main' into TASK-51201` (slintmac)
+- 56e804bf9 12-10 21:36 `Merge branch 'main' into TASK-51201` (-)
 - 4855a1cc6 12-10 21:32 `Merge agent/fluttermac: Merge branch 'main' into fluttermac` (fluttermac)
 - 30a70654f 12-10 21:31 `Merge branch 'main' into fluttermac` (-)
 - 2dfa732bb 12-10 21:25 `Merge agent/uifair: Merge branch 'main' into uifair` (uifair)
@@ -344,6 +347,4 @@
 - 74d33caed 12-10 21:21 `Merge branch 'main' into gidfix` (-)
 - 0da6f37ae 12-10 21:19 `Merge agent/prwatch: docs: CodeRabbit round 1 note for upstream PR 1041` (prwatch)
 - f8cac5d01 12-10 21:19 `Merge agent/gidverify: Merge branch 'main' into gidverify` (gidverify)
-- 8c462e583 12-10 21:17 `Merge branch 'main' into prwatch` (-)
-- 6bc776f5b 12-10 21:17 `Merge branch 'main' into gidverify` (-)
 <!-- statusgen:end -->
