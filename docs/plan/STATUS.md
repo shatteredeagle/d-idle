@@ -321,6 +321,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 12312d695 12-10 19:30 `Merge agent/qtriage: Merge branch 'main' into qtriage` (qtriage)
+- 2c2f0b4b5 12-10 19:29 `Merge branch 'main' into qtriage` (-)
 - 60dc3e760 12-10 19:27 `Merge agent/lpprogram: Merge branch 'main' into lpprogram` (lpprogram)
 - 4525dd011 12-10 19:26 `Merge branch 'main' into lpprogram` (-)
 - bf523def5 12-10 19:23 `Merge agent/ownerbrief: Merge branch 'main' into ownerbrief` (ownerbrief)
@@ -329,6 +331,4 @@
 - da42d2888 12-10 19:18 `Merge branch 'main' into lpsources` (-)
 - 9ba3e4095 12-10 19:17 `Merge agent/barbsl: Merge branch 'main' into barbsl` (barbsl)
 - 2ff127121 12-10 19:16 `Merge branch 'main' into barbsl` (-)
-- 983a2b52f 12-10 19:14 `Merge agent/uitk: Merge branch 'main' into uitk` (uitk)
-- d3da8f166 12-10 19:13 `Merge branch 'main' into uitk` (-)
 <!-- statusgen:end -->
