@@ -320,6 +320,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9ba3e4095 12-10 19:17 `Merge agent/barbsl: Merge branch 'main' into barbsl` (barbsl)
+- 2ff127121 12-10 19:16 `Merge branch 'main' into barbsl` (-)
 - 983a2b52f 12-10 19:14 `Merge agent/uitk: Merge branch 'main' into uitk` (uitk)
 - d3da8f166 12-10 19:13 `Merge branch 'main' into uitk` (-)
 - dc0879c0e 12-10 19:13 `Merge agent/barbplan: Merge branch 'main' into barbplan` (barbplan)
@@ -328,6 +330,4 @@
 - add93be2e 12-10 19:08 `Merge branch 'main' into uipics` (-)
 - 0d7822d81 12-10 19:07 `Merge agent/barbstall: Merge branch 'main' into barbstall` (barbstall)
 - d1bf3de98 12-10 19:06 `Merge branch 'main' into barbstall` (-)
-- 54104909c 12-10 19:05 `Merge agent/baalpr: Merge branch 'main' into baalpr` (baalpr)
-- fd8fc810d 12-10 19:04 `Merge branch 'main' into baalpr` (-)
 <!-- statusgen:end -->
