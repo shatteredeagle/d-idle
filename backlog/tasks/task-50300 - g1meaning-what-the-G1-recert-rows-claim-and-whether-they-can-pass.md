@@ -8,9 +8,9 @@ assignee:
   - live-agent
 created_date: '2026-12-10T20:30:00Z'
 labels:
-  - research
   - docs
   - research
+dependencies: []
 priority: high
 ordinal: 50300000
 card: "g1meaning"
