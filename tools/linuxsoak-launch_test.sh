@@ -22,4 +22,7 @@ out=$(SOAK_RUN=r2 SOAK_TAG=deadbee START_AT=now "$L" 2>&1); rc=$?
 [ $rc != 0 ] && echo "$out" | grep -q 'not commit deadbee' && ok "wrong tag refused" || bad "tag: $out"
 out=$(env -u SOAK_RUN SOAK_TAG=$tag "$L" 2>&1); rc=$?
 [ $rc != 0 ] && echo "$out" | grep -q 'SOAK_RUN is required' && ok "no hidden defaults: run id required" || bad "need: $out"
+# the start/end/window lines are identical on the GNU date and on the portable fallback (the macOS path)
+a=$(SOAK_RUN=r2 SOAK_TAG=$tag SOAK_DRY=1 START_AT="2030-01-02 01:00" "$L" 2>&1); b=$(PT_FORCE_FALLBACK=1 SOAK_RUN=r2 SOAK_TAG=$tag SOAK_DRY=1 START_AT="2030-01-02 01:00" "$L" 2>&1)
+[ -n "$a" ] && [ "$a" = "$b" ] && echo "$a" | grep -q 'start 2030-01-02 01:00 EST' && ok "dry plan equal on native and fallback date" || bad "dry: [$a] vs [$b]"
 [ "$fails" = 0 ] && echo "launch_test: all ok" || { echo "launch_test: $fails failed"; exit 1; }
