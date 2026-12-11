@@ -337,6 +337,7 @@
 | radverify2 | proposed | - | `docs/probes/radament-search-reverification-2026-12-11.md` | - |
 | nightcmds | proposed | - | `docs/process/night-2026-12-11-commands.md` | - |
 | notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -405,6 +406,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cac860afa 12-11 10:26 `Merge agent/stack19map: Merge branch 'main' into stack19map` (stack19map)
+- c7f9b2cd0 12-11 10:23 `Merge branch 'main' into stack19map` (-)
 - f1b596dbb 12-11 10:19 `Merge agent/prnext5: Merge branch 'main' into prnext5` (prnext5)
 - da2c86ed9 12-11 10:16 `Merge branch 'main' into prnext5` (-)
 - 0c310f5e4 12-11 10:16 `Merge agent/radverify2: Radament search PR candidate r2 re-verification: PASS WITH CHANGES (docs only)` (radverify2)
@@ -413,6 +416,4 @@
 - 54bcc5550 12-11 10:11 `Merge branch 'main' into sockpath` (-)
 - c4f3cbffb 12-11 10:09 `Merge agent/nightcmds: Merge branch 'main' into nightcmds` (nightcmds)
 - 7700c4487 12-11 10:09 `Merge agent/notes018f: Merge branch 'main' into notes018f` (notes018f)
-- 6b2693a58 12-11 10:08 `Merge branch 'main' into nightcmds` (-)
-- 04d946235 12-11 10:08 `Merge branch 'main' into notes018f` (-)
 <!-- statusgen:end -->
