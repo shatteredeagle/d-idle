@@ -1,0 +1,3 @@
+# bossflag: FUN_0063e9f0(0, unit of class c) over every MonStats row; mask word at 0x6ce280
+mask 0x40
+rows 734 boss classes [156, 211, 229, 242, 243, 250, 256, 267, 333, 365, 526, 544, 546, 547, 548, 549, 550, 559, 570, 704, 705, 706, 707, 708, 709]

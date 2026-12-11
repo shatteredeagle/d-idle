@@ -554,7 +554,7 @@ func TestWaveSimPortalNeverOpens(t *testing.T) {
 	if !errors.Is(err, ErrLeftArena) {
 		t.Fatalf("want ErrLeftArena, got %v", err)
 	}
-	if len(o.uses) != 1 {
-		t.Fatalf("portal clicked %d times", len(o.uses))
+	if n := len(o.uses); n < 2 || n > 20 { // retried every 2 s for 30 s (V read decomp72 Q12), then given up
+		t.Fatalf("portal clicked %d times", n)
 	}
 }
