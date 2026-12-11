@@ -1,0 +1,35 @@
+---
+id: TASK-49601
+title: 'andystall: M4 Act 2 Andariel stall, seeds 2800 and 3800'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-11T01:13:00Z'
+updated_date: '2026-12-11T01:13:00Z'
+labels:
+  - docs
+  - readonly
+dependencies: []
+priority: medium
+ordinal: 47002000
+card: "andystall"
+no_milestone: "one-off evidence doc"
+branch: agent/andystall
+lane: next
+verified: U
+owns:
+  - "docs/probes/m4-act2-andariel-stall-2026-12-10.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 stall classified from the logs
+<!-- AC:END -->
