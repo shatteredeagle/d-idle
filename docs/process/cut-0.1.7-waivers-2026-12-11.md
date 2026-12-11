@@ -1,8 +1,10 @@
 # 0.1.7 stable cut: waivers, wording and commands (2026-12-11)
 
-> status: owner decision page, docs only; nothing here was run, tagged or edited on the release branch. Companion to [owner brief v2](cut-0.1.7-owner-brief-v2-2026-12-10.md), [morning checklist](morning-0.1.7-checklist-2026-12-11.md), [commands](cut-0.1.7-commands-2026-12-10.md), [h6 diagnosis](../probes/soak-h6-blood-raven-2026-12-11.md) and [h6 stall addendum](../probes/standin-soaks-h6-stall-2026-12-11.md). Tags: V = read in the named file on origin/main this session, S = derived, U = unverified or from the brief (run states of the night are U: no evidence file for them exists on main yet). Classic 1.14d. Times EST. Card 58800.
+> status: owner decision page, docs only; nothing here was run, tagged or edited on the release branch. Companion to [owner brief v2](cut-0.1.7-owner-brief-v2-2026-12-10.md), [morning checklist](morning-0.1.7-checklist-2026-12-11.md), [commands](cut-0.1.7-commands-2026-12-10.md), [h6 diagnosis](../probes/soak-h6-blood-raven-2026-12-11.md) and [h6 stall addendum](../probes/standin-soaks-h6-stall-2026-12-11.md). Tags: V = read in the named file on origin/main this session, S = derived, U = unverified or from the brief (run states of the night are U: no evidence file for them exists on main yet). Classic 1.14d. Times EST. Cards 58800 and 59500 (update).
 
 ## 0. What the owner decided and what the rules say
+
+**Update 2026-12-11 (later, after prep2; wins over any older line below).** Owner decisions: G1 is WAIVED with a plain note; the stand-in progression halves of G2 and G3 are WAIVED; G5 stays a HARD gate and the owner runs the update drill on a real client. G3 now has real evidence (V `docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`, commit f1a9589d8 on the release prep branch): run C, rc-bound shipped config, 48 of 48 samples, 9 of 9 criteria PASS, binding bot 1767faa24, config bfaf8094fdc6. The stand-in run D stopped at sample 36 of 48 on the Blood Raven tripwire; that half is waived and the fix goes to 0.1.8. The evidence tool prints `GATE G3: PARTIAL` because it needs both run C and the stand-in, so the file quotes that line as evidence and ends with `GATE G3: WAIVED`; the marker `^GATE G3: (MET|WAIVED)` in `release/gates.json` then reads MET. The separate waiver-G3 stub was removed on prep2, so cite the evidence file, not a waiver-G3 file. Gate table after prep2: G1 WAIVED, G2 WAIVED, G3 MET, G4 MET, G5 MISSING, G6 to G8 MET. G5 is the only gate still open.
 
 - Owner popup 2026-12-11 (U: from the brief, no file records it): stable 0.1.7 ships WITH A WRITTEN WAIVER of the stand-in soak progression gates; the fix goes to 0.1.8.
 - ADR 0037 (V `docs/adr/0037-release-gates-and-night-window.md`) names no waiver clause. Item 1: the shipped-config 8 h soak passes when the hero parks cleanly; "progression is judged only on the stand-in soak". Item 2: Linux and macOS 8 h soaks and the Andariel table (8 of 10 per class) are hard gates. The only written waiver mechanism is in the commands doc (V): "edit `release/gates.json` on the branch, quote the decision in the commit message and in `docs/releases/0.1.7.md` (Release gates section)". So a waiver is an owner override recorded in those three places, not an ADR change. Do not edit the ADR (agents never do; only the coordinator or the owner's grill session).
@@ -15,8 +17,8 @@
 |---|---|---|---|
 | G1 Andariel table | MISSING. Six Sorceress runs on engine e882f88b were killed at the window end; their ledgers are Unverified, no valid row; Paladin never started | Yes | waiver file plus gates.json edit (section 2) |
 | G2 Linux 8 h soak | PARTIAL. rc-bound run C file is MET (V `docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md` exists); the `linux-soak-0.1.6-standin-*` glob has no file because stand-in E aborted at 6 h on the h6 Blood Raven tripwire | Yes, but only for the stand-in half | narrow `files` to the rc-bound glob (the commands doc offers exactly this) and add a waiver file for the stand-in |
-| G3 Mac 8 h soak | MISSING in the tree: no `mac-soak-0.1.6-*` file yet. Run C PASS (shipped config, parks cleanly, the ADR 0037 item 1 pass). Stand-in F aborted at 4 h (merc tripwire, already waived 2026-12-10, V `docs/probes/mac-soak-runG-2026-12-10.md`), G aborted at 6 h (h6) | Yes, for the stand-in half. The C half can stand as MET | generate the C evidence file with `tools/macsoak-gate-evidence.sh` (morning checklist section 1), then a waiver file for F and G |
-| G5 update drill, real client | MISSING. The stand-in drill is PARTIAL by its own header (V `docs/probes/update-drill-standin-2026-12-10.md`). The real drill needs the 0.1.6 rc published as a pre-release first and is the owner's | Not covered by tonight's decision. The decision named the stand-in soak progression gates only | either run the drill (rec, v1 decision 5) or waive it separately |
+| G3 Mac 8 h soak | DONE on prep2: evidence file `docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md` ends `GATE G3: WAIVED` (tool line PARTIAL quoted above it; gate reads MET). Earlier state: no file. Run C PASS (shipped config, parks cleanly, the ADR 0037 item 1 pass). Stand-in F aborted at 4 h (merc tripwire, already waived 2026-12-10, V `docs/probes/mac-soak-runG-2026-12-10.md`), G aborted at 6 h (h6) | Stand-in half waived (done); C half is real evidence | evidence file above; no separate waiver file |
+| G5 update drill, real client | MISSING. The stand-in drill is PARTIAL by its own header (V `docs/probes/update-drill-standin-2026-12-10.md`). The real drill needs the 0.1.6 rc published as a pre-release first and is the owner's | No. Owner decision 2026-12-11: G5 stays a HARD gate | the owner runs the real drill and commits `docs/probes/update-drill-real-<date>.md` with `GATE G5: MET` |
 
 G4, G6, G7, G8: MET (V, brief v2 and gate table). G7 is MET on a synthetic save only (V `docs/probes/baal-unlock-faithful-2026-12-10.md`); that caveat is already in the notes.
 
@@ -26,9 +28,9 @@ G4, G6, G7, G8: MET (V, brief v2 and gate table). G7 is MET on a synthetic save 
 
 **G2.** "G2 stand-in half WAIVED for 0.1.7 by the owner, 2026-12-11. The Linux soak of the exact bundle (run C) parked cleanly and is recorded as MET. The stand-in run E, which plays the part of an active player, stopped at 6 hours because the hero had not killed Blood Raven yet (it was at level 11). That is a bot defect, not a crash, a memory or a disk problem. The fix goes to 0.1.8."
 
-**G3.** "G3 stand-in half WAIVED for 0.1.7 by the owner, 2026-12-11. The Mac soak of the shipped bundle (run C) parked cleanly and passed all checks. The stand-in runs did not finish: F stopped at 4 hours because the hero never claimed the free Rogue mercenary after Blood Raven (waived 2026-12-10), and G stopped at 6 hours on the same Blood Raven stall as the Linux run. The fix goes to 0.1.8."
+**G3.** "G3 stand-in half WAIVED for 0.1.7 by the owner, 2026-12-11. The Mac soak of the shipped bundle (run C, 48 of 48 samples, 9 of 9 checks) parked cleanly. The stand-in run (D) stopped at sample 36 of 48 because the hero had not killed Blood Raven (clvl 11). The fix goes to 0.1.8." (This is the wording now in the evidence file.)
 
-**G5 (only if the owner waives it; not covered by tonight's decision).** "G5 WAIVED for 0.1.7 by the owner. The update from a real 0.1.5 install to a published release has not been run on a real machine; the offline and stand-in drills passed. The real drill is done after 0.1.7 is published."
+**G5 (NOT waived).** Owner decision 2026-12-11: the owner runs the real update drill before the cut. No waiver wording is needed; if that changes, the earlier draft was: "G5 WAIVED for 0.1.7 by the owner. The update from a real 0.1.5 install to a published release has not been run on a real machine; the offline and stand-in drills passed."
 
 ## 2. G1 in depth: is a waiver acceptable?
 
@@ -52,8 +54,8 @@ Release gates section (waived lines):
 
 - G1 Andariel table: WAIVED by the owner on 2026-12-11. No valid table exists for this build. This stable build has not shown an earned Andariel kill; earlier lab-path earned runs (Paladin 9 of 9, Sorceress 4 of 4 and 5 of 5) are not the packaged app. Waiver file: `docs/probes/waiver-G1-0.1.7-2026-12-11.md`.
 - G2 Linux soak: the exact bundle parked cleanly (MET, stand-in not claimed); the stand-in half is WAIVED, see Known limits.
-- G3 Mac soak: the shipped bundle parked cleanly (run C, no crash, bounded memory, clean stop); the stand-in half is WAIVED, see Known limits.
-- G5 update drill on a real client: PENDING or MET, whichever the owner decides on 2026-12-11 (U); never claim it without `docs/probes/update-drill-real-*.md`.
+- G3 Mac soak: the shipped bundle parked cleanly (run C, 48 of 48 samples, all 9 checks); the stand-in half is WAIVED, see Known limits. Evidence: `docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md`.
+- G5 update drill on a real client: a hard gate, run by the owner; PENDING until `docs/probes/update-drill-real-*.md` exists with `GATE G5: MET`. Never claim it before.
 
 Known limits (add):
 
@@ -61,7 +63,7 @@ Known limits (add):
 - **No earned run has shown an Andariel kill for this build.** The Andariel table (8 of 10 fresh heroes per class) was not completed, and its gate is waived. Heroes that start from nothing and earn everything from play (no starting kit, no gold, no merc) may not reliably reach Andariel yet; the earned runs we ran never got that far (U for the night's rows).
 - **Earned heroes are poor.** A fresh hero with no kit buys potions and revives with gold it does not have; our earned runs ran out of gold and stalled in Act 2 because the test player kept redoing an optional quest (a test-harness bug, fixed on a held branch and not in this build; `docs/research/earned-hero-broke-2026-12-10.md`). Expect to tend gold, gear and potions yourself.
 - **The free Rogue is not claimed automatically here.** In one Mac stand-in run (F), the hero killed Blood Raven but never took the free Rogue mercenary afterwards, so it played without a merc. The notes above say the free Rogue is automatic; in this build treat it as a claim you may have to make yourself (U: probable bot gap, cause not proven). Mercenary handling is being redesigned (player-managed first; planned after 0.1.8).
-- **Unverified gates:** G1 (Andariel table), the stand-in halves of G2 and G3 (progression) are waived, and G5 (real update drill) is whatever the owner decides (U). Soaks of this exact bundle show the hero parks cleanly and does not crash; they do not show progression. No Windows 8 h soak exists (a smoke run passed).
+- **Unverified gates:** G1 (Andariel table), the stand-in halves of G2 and G3 (progression) are waived, and G5 (real update drill) is a hard gate still pending until the owner's drill. Soaks of this exact bundle show the hero parks cleanly and does not crash; they do not show progression. No Windows 8 h soak exists (a smoke run passed).
 
 Also fix, as v1 decision 7 and the checklist already say: lines 25, 38 and 91 of the release notes to the faithful-synthetic Baal wording. The current Release gates section of the draft (V, release branch tip d82b5d046) still lists G2 as MET "with a stand-in player" at run C; reword so the stand-in is not claimed to pass.
 
@@ -72,13 +74,13 @@ Nothing here was run. Shorthand: `M=~/code/d2lod-wt/main-night`, `R=~/code/d2lod
 ```
 # 0. facts first
 cd $M && tools/morning.sh                      # read-only status
-# 1. Mac C evidence (checklist section 1); Mac F and G stay unwaived-by-file, the waiver file covers them
+# 1. Mac C evidence: DONE on prep2 (docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md, ends GATE G3: WAIVED); skip. Historic command:
 cd $M && TRIP_MERC_GRACE_S=999999 tools/macsoak-gate-evidence.sh ~/.cache/g3prep/final/run-C ~/.cache/g3prep/final/run-G \
   > $R/docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md       # then read it; if it says PARTIAL because of G, edit nothing in the GATE line
-# 2. waiver files (write the section 1 wording; one file per waived gate), on the release branch
+# 2. waiver files (section 1 wording) for G1 and G2 only; G3 has none (the evidence file carries the waiver), on the release branch
 cd $R && git status --short                    # only the new files
-$EDITOR docs/probes/waiver-G1-0.1.7-2026-12-11.md docs/probes/waiver-G2-0.1.7-2026-12-11.md docs/probes/waiver-G3-0.1.7-2026-12-11.md   # each ends with: GATE <id>: WAIVED
-# 3. release/gates.json: G1, G2, G3 as in section 0; G2 files narrowed to the rc-bound glob + waiver; G5 only if waived
+$EDITOR docs/probes/waiver-G1-0.1.7-2026-12-11.md docs/probes/waiver-G2-0.1.7-2026-12-11.md   # each ends with: GATE <id>: WAIVED
+# 3. release/gates.json: G1 and G2 as in section 0; G2 files narrowed to the rc-bound glob + waiver; G3 already points at the evidence file; G5 stays as is
 $EDITOR release/gates.json docs/releases/0.1.7.md      # section 3 text; keep config_hash bfaf8094fdc6
 git add docs/probes release/gates.json docs/releases/0.1.7.md
 git -c user.name=<owner> -c user.email=<owner email> commit    # message QUOTES the decision: "owner decision 2026-12-11: stable 0.1.7 ships with a written waiver of G1 and the stand-in halves of G2 and G3; fix in 0.1.8"
@@ -87,7 +89,7 @@ git diff --stat didle-v0.1.6..HEAD -- . ':!docs' ':!backlog' ':!CHANGELOG.md'   
 go run ./cmd/effcfg --app --check                       # config bfaf8094fdc6
 tools/didle-release-meta.sh didle-v0.1.7 --dry-run      # channel=stable prerelease=false seq=8
 tools/didle-gate-check.sh didle-v0.1.7                  # exit 0; the waived gates print MET with WAIVED in the title, or PARTIAL
-# 5. G5: publish the 0.1.6 rc pre-release and run the real drill (rec), then add docs/probes/update-drill-real-<date>.md with GATE G5: MET; or waive it too (section 1)
+# 5. G5 (HARD gate, owner decision): publish the 0.1.6 rc pre-release and run the real drill, then add docs/probes/update-drill-real-<date>.md with GATE G5: MET
 # 6. tag, push, release (owner only)
 git tag didle-v0.1.7 HEAD
 git push origin release/0.1.7-prep didle-v0.1.7
@@ -102,7 +104,7 @@ The release branch is never queued for the merge queue. Steps 3 and 6 are the ow
 ## 5. Decisions for the owner in the morning
 
 1. **G1: confirm option (a)** (waive, ship stable with the wording in section 1), or switch to (c) a second rc. Say so in the commit message.
-2. **G5:** drill first (publish the 0.1.6 rc pre-release, run it on a real 0.1.5 client) or waive it too. Tonight's decision did not cover it.
-3. **G2 and G3 stand-in halves:** confirm the waiver wording (C counts as the 8 h shipped soak under ADR 0037 item 1; E, F, G are waived).
+2. **G5:** decided: hard gate. Publish the 0.1.6 rc pre-release and run the drill on a real 0.1.5 client before the tag.
+3. **G2 and G3 stand-in halves:** decided: waived (C counts as the 8 h shipped soak under ADR 0037 item 1; the stand-in runs are waived).
 4. **Notes on the merc and the free Rogue:** keep the current "free Rogue after Blood Raven is automatic" line in the agency contract, or replace it with the Known limits text above (rec: replace, since F contradicts it).
 5. **0.1.8 first item:** approve the Blood Raven fix (count the bot's own safety exits as failed attempts) as the first branch after the cut.
