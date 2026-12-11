@@ -238,6 +238,7 @@
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
 | runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
 | macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| w-tidy1 | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_tidy.mjs`<br>`internal/watch/vaultapi_tidy.go`<br>`docs/automation-unlocks.md` | - |
 | parksynth | in-progress | - | `docs/probes/park-synthetic-2026-12-10.md`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`cmd/d2bot/playcapsynth_test.go` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | saveedit | in-progress | - | `internal/scenario/saveedit.go`<br>`internal/scenario/saveedit_test.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/earned.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/saveedit_test.go`<br>`docs/process/proving-ground.md` | - |
@@ -369,6 +370,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0809e10f0 12-11 02:14 `Merge agent/w-tidy1: Merge origin/main` (w-tidy1)
+- 44c9bb187 12-11 02:07 `Merge origin/main` (-)
 - c0af8e07b 12-11 01:57 `Merge agent/w-park: Merge branch 'main' into wpark` (w-park)
 - cb926fe45 12-11 01:54 `Merge branch 'main' into wpark` (-)
 - a8ec1cd12 12-11 01:54 `Merge agent/gidgfix: gidgfix: record upstream PR 1043 (docs only)` (gidgfix)
@@ -377,6 +380,4 @@
 - 71e68dd7d 12-11 01:49 `Merge branch 'main' into mercprice` (-)
 - 0bcf77f64 12-11 01:48 `Merge origin/main` (-)
 - 699323b22 12-11 01:43 `Merge agent/w-stairs: Merge branch 'main' into wstairs` (w-stairs)
-- 9749a6dad 12-11 01:43 `Merge agent/hirereader: hirereader: merc hire window reader trace and spec (docs only)` (hirereader)
-- 408537766 12-11 01:40 `Merge branch 'main' into wstairs` (-)
 <!-- statusgen:end -->
