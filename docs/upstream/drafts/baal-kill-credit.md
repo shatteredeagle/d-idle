@@ -1,6 +1,6 @@
 # Draft (local, NOT posted): "Baal's credit goes by each hero's own level (FUN_0058dea0)"
 
-> status: r1, ready for the independent verifier (2026-12-10). Branch `didle/baal-credit-pr` on the private fork remote, ONE commit on upstream main `953ef361b`. Method: [decomp76](../../research/decomp76-baal-unlock-2026-12-10.md) (game.exe side, V run) and the card baalpr (d2d side, V run). Nothing here is posted.
+> status: r1, ready for the independent verifier (2026-12-10). Branch `didle/baal-credit-pr` on the private fork remote, ONE commit on upstream main `953ef361b`. Method: decomp76 (docs/research/decomp76-baal-unlock-2026-12-10.md, branch agent/decomp76 until it merges) (game.exe side, V run) and the card baalpr (d2d side, V run). Nothing here is posted.
 
 PR title: `Baal's credit goes by each hero's own level, not the level of the kill`
 
