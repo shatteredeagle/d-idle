@@ -229,6 +229,7 @@
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
+| w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
@@ -351,14 +352,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dc090506a 12-10 23:08 `Merge agent/w-act3: Merge branch 'main' into w-act3` (w-act3)
+- 75fb5a2e8 12-10 23:06 `Merge branch 'main' into w-act3` (-)
+- 956cc5c27 12-10 23:04 `Merge agent/flutterpack: Merge branch 'main' into flutterpack` (flutterpack)
+- 1b1b04669 12-10 23:03 `Merge branch 'main' into flutterpack` (-)
 - 1b339057b 12-10 22:59 `Merge agent/past30gap: past30gap: farm band gap doc and farmgates card` (past30gap)
+- b057b31a4 12-10 22:58 `w-act3: merge origin/main (campsim_objects_test.go: union the plain list)` (-)
 - 4103177ec 12-10 22:50 `Merge agent/sme3145: Merge branch 'main' into sme3145` (sme3145)
 - 872897d94 12-10 22:49 `Merge branch 'main' into sme3145` (-)
 - efd07b1df 12-10 22:48 `Merge agent/gearplan: gearplan: gear cache schema 2 plan (docs only)` (gearplan)
 - 20237656e 12-10 22:47 `Merge branch 'main' into gearplan` (-)
-- 8dc36e942 12-10 22:35 `Merge agent/w-act4: Merge branch 'main' into w-act4` (w-act4)
-- f0599446d 12-10 22:34 `Merge branch 'main' into w-act4` (-)
-- 66de185f6 12-10 22:34 `Merge agent/slintpack: Merge branch 'main' into slintpack` (slintpack)
-- d9bbc8ce4 12-10 22:33 `Merge branch 'main' into slintpack` (-)
-- 16045ba98 12-10 22:29 `Merge agent/meshfix: Merge branch 'main' into meshfix` (meshfix)
 <!-- statusgen:end -->

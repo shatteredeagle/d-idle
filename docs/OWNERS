@@ -168,6 +168,8 @@ cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/objects.go  credit-runner  w-act3
+cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
 cmd/d2bot/resource_test.go  credit-runner  beltrefill
@@ -582,6 +584,8 @@ internal/boss/act1.go  credit-runner  bossnotes57
 internal/boss/act2.go  credit-runner  durfix
 internal/boss/act2.go  credit-runner  radfix
 internal/boss/act2.go  credit-runner  summfix
+internal/boss/act3.go  credit-runner  w-act3
+internal/boss/act3_test.go  credit-runner  w-act3
 internal/boss/cure_test.go  credit-runner  townbuycure
 internal/boss/encounter.go  credit-runner  andystage
 internal/boss/encounter.go  credit-runner  hcwire
@@ -600,6 +604,7 @@ internal/bot/actgate.go  credit-runner  act34auto
 internal/bot/actgate.go  credit-runner  hcwire
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
+internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
 internal/bot/death.go  credit-runner  hcwire
@@ -876,7 +881,9 @@ internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
 internal/task/act3.go  credit-runner  act3portal
+internal/task/act3.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  act3portal
+internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3town_test.go  credit-runner  act3portal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
