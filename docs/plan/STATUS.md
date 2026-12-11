@@ -306,6 +306,7 @@
 | morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
 | lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
+| prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -376,6 +377,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 063c02de6 12-11 03:10 `Merge agent/prnext3: Merge branch 'main' into prnext3` (prnext3)
+- 996152de1 12-11 03:07 `Merge branch 'main' into prnext3` (-)
 - 032385601 12-11 03:06 `Merge agent/lp4fix: 57900: lp4 cap-count correction (docs only)` (lp4fix)
 - 2f3cbbe4f 12-11 03:04 `Merge branch 'main' into lp4fix` (-)
 - e019f6c9d 12-11 02:58 `Merge agent/lp4sme: Merge branch 'main' into TASK-57600` (lp4sme)
@@ -384,6 +387,4 @@
 - 1f818ad5a 12-11 02:52 `Merge branch 'main' into resistq` (-)
 - 7dab799a4 12-11 02:41 `Merge agent/w-whywait: Merge branch 'main' into whywait` (w-whywait)
 - ebcd3f879 12-11 02:37 `Merge branch 'main' into whywait` (-)
-- 2780ddfe7 12-11 02:37 `Merge agent/lp4: Merge branch 'main' into lp4` (lp4)
-- 1cf8e3d3c 12-11 02:33 `Merge branch 'main' into lp4` (-)
 <!-- statusgen:end -->
