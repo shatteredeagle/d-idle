@@ -19,6 +19,9 @@
 #      PG_DATA, PG_HERO_CORPUS as run.sh; ANDY_OUT (default ~/.cache/andyrecert/sum).
 #      Window (EST, same calendar day, start before end): ANDY_WIN_START (default 00:00), ANDY_WIN_END (default 08:30).
 #      ANDY_END_EPOCH overrides the end and skips the wait (tests).
+# LONG-RUN (default OFF, docs/process/long-rows-switch-2026-12-11.md): the window end stays 08:30 EST (owner rule 2026-12-10). A later ANDY_WIN_END
+#      is refused unless ANDY_LONG_RUN=yes AND ANDY_I_HAVE_OWNER_GO=yes; then a banner is printed and RUN.txt gets `LONG-RUN (owner go required)`.
+#      ANDY_END_EPOCH (tests) is not checked. The row's own 600 wall min cap lives in the scenario data, not here.
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
@@ -62,7 +65,8 @@ run_one() {
 	[ -x "$PG_D2D_BIN" ] || { echo "andyrecert: $PG_D2D_BIN is not executable" >&2; return 2; }
 	W=$out/$row-$seed; mkdir -p "$W/out"
 	export PG_DIR=$W/pg D2D_AGENT=andyrecert D2SCEN_SNAP_ROOT=$W/snaps PG_JOB=andyrecert-$row-$seed
-	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "start $(date -u +%FT%TZ)"; } > "$W/RUN.txt"
+	long_check || return 2
+	{ echo "tip $(git rev-parse HEAD)"; echo "engine $pin"; echo "bin $PG_D2D_BIN"; echo "row $row class $cls seed $seed"; echo "start $(date -u +%FT%TZ)"; [ "$long_run" = 1 ] && echo "LONG-RUN (owner go required)"; } > "$W/RUN.txt"
 	lim=; [ -n "${WINDOW_END:-}" ] && lim="pt_timeout -k 30 $(( WINDOW_END - $(date +%s) ))"
 	$lim nice -n 19 tools/provingground/run.sh -id "$row" -class "$cls" -seed "$seed" -parallel 1 -out "$W/out" > "$W/run.log" 2>&1 &
 	rp=$!
@@ -76,6 +80,21 @@ run_one() {
 	rm -rf "$W/snaps" "$W/pg"
 	return $rc
 }
+# 08:30 rule: 0 = the window end is within the default, 1 = LONG-RUN allowed (banner printed once), exit 2 = refused
+long_run=0
+long_check() {
+	we=${ANDY_WIN_END:-08:30}
+	[ -n "${ANDY_END_EPOCH:-}" ] && return 0
+	case $we in [0-2][0-9]:[0-5][0-9]) ;; *) echo "andyrecert: ANDY_WIN_END must be HH:MM, got '$we'" >&2; return 2 ;; esac
+	[ "$we" \> "08:30" ] || return 0
+	if [ "${ANDY_LONG_RUN:-}" != yes ]; then echo "andyrecert: REFUSED: ANDY_WIN_END=$we is after 08:30 EST (owner window rule); a longer run needs ANDY_LONG_RUN=yes and ANDY_I_HAVE_OWNER_GO=yes" >&2; return 2; fi
+	if [ "${ANDY_I_HAVE_OWNER_GO:-}" != yes ]; then echo "andyrecert: REFUSED: ANDY_LONG_RUN=yes without ANDY_I_HAVE_OWNER_GO=yes (the owner's go is required to run past 08:30 EST)" >&2; return 2; fi
+	long_run=1
+	echo "################################################################" >&2
+	echo "# LONG-RUN (owner go required): window end $we EST, past 08:30    #" >&2
+	echo "# heavy load on the worker host after the owner's window; stop at the owner's word #" >&2
+	echo "################################################################" >&2
+}
 # "START END" epoch seconds of the window we are in or the next one (owner decision 2026-12-10: unlimited runs 00:00 to 08:30 EST)
 window_epochs() {
 	ws=${ANDY_WIN_START:-00:00}; we=${ANDY_WIN_END:-08:30}
@@ -88,6 +107,7 @@ queue) queue ;;
 run) shift; [ $# -eq 3 ] || { echo "usage: andyrecert.sh run ROW CLASS SEED" >&2; exit 2; }; run_one "$@" ;;
 drain)
 	dry=0; [ "${2:-}" = --dry ] && dry=1
+	long_check || exit 2
 	if [ -n "${ANDY_END_EPOCH:-}" ]; then end=$ANDY_END_EPOCH; else
 		read -r wstart end < <(window_epochs)
 		[ "$dry" = 1 ] || while [ "$(date +%s)" -lt "$wstart" ]; do sleep 30; done
