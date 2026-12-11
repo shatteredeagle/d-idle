@@ -485,6 +485,9 @@ docs/research/data/decomp68-*  credit-runner  decomp68
 docs/research/data/decomp69-*  credit-runner  decomp69
 docs/research/data/mf-act-hop-expect48.txt  credit-runner  meshfix
 docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
+docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
+docs/research/data/pn2-gidpack-d2d-before.txt  credit-runner  prnext2
+docs/research/data/pn2-gidpack-game.txt  credit-runner  prnext2
 docs/research/data/ui-engines-vault-header.png  credit-runner  uipics
 docs/research/data/ui-fair  credit-runner  uifair
 docs/research/data/ui-gio-mockup.go.txt  credit-runner  uipics
@@ -547,6 +550,7 @@ docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
 docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  meshfix
 docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  prnext
+docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  prnext2
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -580,6 +584,7 @@ docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidfix
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidpr
+docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
@@ -969,6 +974,8 @@ tools/emu/d78_gid.py  credit-runner  gidfix
 tools/emu/hp_*  credit-runner  decomp67
 tools/emu/mf_act_hop_landing.py  credit-runner  meshfix
 tools/emu/mv_actarm.py  pro-runner  meshverify
+tools/emu/pn2_expect.py  credit-runner  prnext2
+tools/emu/pn2_gidpack.py  credit-runner  prnext2
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/labdriver  credit-runner  labdriver2
