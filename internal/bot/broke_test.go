@@ -214,3 +214,63 @@ func TestClaimFreeMercStubSkips(t *testing.T) {
 		t.Fatal(buf.String())
 	}
 }
+
+// A Blood Raven run ended by the hero's own safety exit counts as an attempt and raises the wait level; an outside
+// cancel (Stop, pause, new goal, shutdown) is refunded (h6 stall, run G).
+func TestBloodRavenOwnExitCounts(t *testing.T) {
+	for _, caster := range []bool{true, false} { // Sorceress, Paladin
+		w := func(l int) task.World { x := brWorld(l); x.Caster = caster; return x }
+		own := map[string]error{
+			"safety portal": safetyInterrupt{SafetyTownPortal},
+			"chicken":       safetyInterrupt{SafetyChicken},
+			"crowd retreat": safetyInterrupt{SafetyCrowdRetreat},
+			"town trip due": errTripDue,
+			"left game":     errLeftGame,
+		}
+		for name, cause := range own {
+			g := newRig(t)
+			if err := g.r.brAttempt(w(10)); err != nil {
+				t.Fatal(err)
+			}
+			g.r.brEnd(brOutcome(context.Canceled, cause), 10, 300)
+			if g.r.loop.br.attempts != 1 || g.r.loop.br.waitLvl != 11 {
+				t.Errorf("%s caster=%v: attempts %d wait %d, want 1 and 11", name, caster, g.r.loop.br.attempts, g.r.loop.br.waitLvl)
+			}
+		}
+		outside := map[string]error{
+			"stop": errStop, "pause": errPause, "new goal": errNewGoal, "shutdown": context.Canceled,
+			"drink": safetyInterrupt{SafetyDrinkLife}, "replan": errReplan, "player": errPlayer,
+		}
+		for name, cause := range outside {
+			g := newRig(t)
+			if err := g.r.brAttempt(w(10)); err != nil {
+				t.Fatal(err)
+			}
+			g.r.brEnd(brOutcome(context.Canceled, cause), 10, 300)
+			if g.r.loop.br.attempts != 0 || g.r.loop.br.waitLvl != 0 {
+				t.Errorf("%s caster=%v: attempts %d wait %d, want a refund", name, caster, g.r.loop.br.attempts, g.r.loop.br.waitLvl)
+			}
+		}
+	}
+}
+
+// The run-G loop: portal-ended attempts at falling gold. They now spend the budget, so the third parks the quest.
+func TestBloodRavenOwnExitLoopParks(t *testing.T) {
+	g := newRig(t)
+	lvl := 10
+	for i := 0; i < 3; i++ {
+		if err := g.r.brAttempt(brWorld(lvl)); err != nil {
+			t.Fatalf("attempt %d refused: %v", i+1, err)
+		}
+		g.r.brEnd(brOutcome(context.Canceled, safetyInterrupt{SafetyTownPortal}), lvl, 227)
+		lvl += 2
+	}
+	if err := g.r.brAttempt(brWorld(lvl - 1)); !errors.Is(err, errAreaGated) {
+		t.Fatalf("4th attempt: %v, want the budget to park the quest", err)
+	}
+	w := brWorld(lvl + 5)
+	w.Gold = 227
+	if err := g.r.brAttempt(w); !errors.Is(err, errAreaGated) {
+		t.Fatalf("under the gold gate: %v", err)
+	}
+}
