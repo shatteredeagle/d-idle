@@ -48,8 +48,24 @@ out=$(NIGHT_LOADAVG=$T/low FAKE_HM=0030 run drain --dry); rc=$?
 out=$(NIGHT_LOADAVG=$T/low FAKE_HM=0600 run drain --go); rc=$?
 [ $rc != 0 ] && echo "$out" | grep -q 'after 00:20 EST' && ok "drain --go refuses at 06:00" || bad "drain 0600: $out"
 
-out=$(NIGHT_LOADAVG=$T/low run soak --dry); rc=$?
-[ $rc != 0 ] && echo "$out" | grep -q 'does not exist' && ok "soak refuses without launch.sh" || bad "soak: $out"
+# soak: the repo launcher, a fake bundle (tarball with a didle that names the tag), a stale-folder refusal and the window rule
+mkdir -p "$T/pk/didle-9"; printf '#!/bin/sh\necho "didle 9 bot commit abc1234"\n' > "$T/pk/didle-9/didle"; chmod +x "$T/pk/didle-9/didle"
+tar -czf "$T/b.tar.gz" -C "$T/pk" didle-9; sha=$(sha256sum "$T/b.tar.gz" | cut -d' ' -f1)
+soak() { NIGHT_ID=2026-12-12 NIGHT_WT=$T/good NIGHT_SOAK_BUNDLE=$T/b.tar.gz NIGHT_SOAK_SHA=$sha NIGHT_SOAK_TAG=abc1234 NIGHT_SOAK_CFG=c NIGHT_SOAK_GAME_SRC=$T/g \
+	NIGHT_STATE=$T/state.env NIGHT_LOADAVG=$T/low run soak "$@"; }
+out=$(SOAK_HOURS=1 START_AT=00:00 soak --dry); rc=$?
+[ $rc = 0 ] && echo "$out" | grep -q 'run night-2026-12-12 in .*/soak/run-night-2026-12-12; start .* EST, end .* EST' && [ ! -e "$T/soak/run-night-2026-12-12" ] && [ ! -e "$T/state.env" ] && ok "soak --dry prints start/end, creates nothing" || bad "soak dry: $out"
+out=$(SOAK_HOURS=8 START_AT=03:00 soak --dry); rc=$?
+[ $rc != 0 ] && echo "$out" | grep -q 'ends after the window end' && ok "soak refuses an 8 h run that ends after 08:30" || bad "soak window: $out"
+mkdir -p "$T/soak/run-night-2026-12-12/out"; echo x > "$T/soak/run-night-2026-12-12/out/samples.log"
+out=$(SOAK_HOURS=1 soak --dry); rc=$?
+[ $rc != 0 ] && echo "$out" | grep -q 'not empty.*mv ' && [ -s "$T/soak/run-night-2026-12-12/out/samples.log" ] && ok "soak refuses a stale run folder, prints the mv, moves nothing" || bad "soak stale: $out"
+out=$(NIGHT_ID=2026-12-12 NIGHT_WT=$T/good NIGHT_SOAK_BUNDLE=$T/none NIGHT_LOADAVG=$T/low run soak --dry); rc=$?
+[ $rc != 0 ] && echo "$out" | grep -q 'bundle .* does not exist' && ok "soak refuses a missing bundle" || bad "soak bundle: $out"
+grep -q 'NIGHT_WT:=$HOME/code/d2lod-wt/nightrun' "$N" && ok "night worktree defaults to nightrun" || bad "default worktree"
+mkdir -p "$T/andy/night-2026-12-12/level.x-6110"; echo 'rc 0' > "$T/andy/night-2026-12-12/level.x-6110/RUN.txt"
+out=$(NIGHT_ID=2026-12-12 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2300 run drain --dry); rc=$?
+[ $rc != 0 ] && echo "$out" | grep -q 'already holds runs.*mv ' && [ -f "$T/andy/night-2026-12-12/level.x-6110/RUN.txt" ] && ok "drain refuses stale seeds, prints the mv, moves nothing" || bad "drain stale: $out"
 
 out=$(NIGHT_LOADAVG=$T/low FAKE_HM=2315 MAC_LABRUN_HOST=mac run status | grep '^night: next'); echo "$out" | grep -q 'flip at 23:30' && ok "status next step by clock" || bad "status: $out"
 [ "$fails" = 0 ] && echo "night_test: all ok" || { echo "night_test: $fails failed"; exit 1; }
