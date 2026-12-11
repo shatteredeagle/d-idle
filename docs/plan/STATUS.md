@@ -407,6 +407,7 @@
 | videonq | proposed | - | `internal/watch/videofps_test.go` | - |
 | longrows | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`docs/process/long-rows-switch-2026-12-11.md` | - |
 | nightfinal | proposed | - | `docs/process/night-final-sheet-2026-12-11.md` | - |
+| orderflake | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
 | drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | decisionbrief | proposed | - | `docs/process/owner-decision-brief-2026-12-12.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -473,6 +474,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 90079fccf 12-11 17:42 `Merge agent/orderflake: Merge branch 'main' into orderflake` (orderflake)
+- 7ff0e215f 12-11 17:40 `Merge branch 'main' into orderflake` (-)
 - 85aeb4e26 12-11 17:30 `Merge agent/decisionbrief: Merge branch 'main' into decisionbrief` (decisionbrief)
 - bb32baf62 12-11 17:28 `Merge branch 'main' into decisionbrief` (-)
 - c5d336b5f 12-11 17:25 `Merge agent/longrows: Merge branch 'main' into 67302` (longrows)
@@ -481,6 +484,4 @@
 - 8e0ac4596 12-11 17:19 `Merge branch 'main' into drynote` (-)
 - c537d838d 12-11 17:10 `Merge agent/nightfinal: docs-only: final night sheet 2026-12-12` (nightfinal)
 - b5618c240 12-11 17:10 `Merge agent/potionpol: Merge branch 'main' into 61806` (potionpol)
-- 227641b35 12-11 17:08 `Merge branch 'main' into nightfinal` (-)
-- 09bce1c90 12-11 17:08 `Merge branch 'main' into 61806` (-)
 <!-- statusgen:end -->
