@@ -201,6 +201,7 @@ cmd/d2scenario/tap.go  credit-runner  m4relaunch
 cmd/d2scenario/tap.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
+cmd/didleapp/install.go  credit-runner  buildstamp
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
 cmd/didlebundle/background.go  credit-runner  openwait
@@ -893,6 +894,8 @@ release/gates.json  credit-runner  gateglobs
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 tools/agentreap.sh  live-agent  maclab
+tools/buildstamp.sh  credit-runner  buildstamp
+tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
 tools/didle-gate-check.sh  pro-runner  gatelaunch
@@ -933,6 +936,8 @@ tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab
+tools/macapp.sh  credit-runner  buildstamp
+tools/macapp_test.sh  credit-runner  buildstamp
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
