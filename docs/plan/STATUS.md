@@ -256,10 +256,12 @@
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
+| buildstamp | proposed | - | `tools/buildstamp.sh`<br>`tools/buildstamp_test.sh`<br>`tools/macapp.sh`<br>`tools/macapp_test.sh`<br>`cmd/didleapp/install.go` | - |
 | brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
 | standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
 | baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
 | gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
+| tapskip | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
 | slintmac | proposed | - | `experiments/slint-mac/**`<br>`docs/research/ui-mac-window-slint-2026-12-10.md`<br>`docs/research/data/ui-mac-slint/**` | - |
 | baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
@@ -268,6 +270,11 @@
 | uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
+| briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
+| cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
+| meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
+| runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
+| rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -338,14 +345,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 62fce5ef0 12-10 21:53 `Merge agent/prnext: prnext: Meshif boat landing trace, PR draft, differential (docs and tools/emu only)` (prnext)
-- 3d69b5d5c 12-10 21:52 `Merge branch 'main' into prnext` (-)
-- bc6a318be 12-10 21:37 `Merge agent/councilre: decomp74 recheck: record 0x13 binds the three Council leaders and the orb monster (V run)` (councilre)
-- 72f1cce68 12-10 21:37 `Merge agent/slintmac: Merge branch 'main' into TASK-51201` (slintmac)
-- 9ba54cd24 12-10 21:36 `Merge branch 'main' into councilre` (-)
-- 56e804bf9 12-10 21:36 `Merge branch 'main' into TASK-51201` (-)
-- 4855a1cc6 12-10 21:32 `Merge agent/fluttermac: Merge branch 'main' into fluttermac` (fluttermac)
-- 30a70654f 12-10 21:31 `Merge branch 'main' into fluttermac` (-)
-- 2dfa732bb 12-10 21:25 `Merge agent/uifair: Merge branch 'main' into uifair` (uifair)
-- f75394f43 12-10 21:24 `Merge branch 'main' into uifair` (-)
+- 0f80baa90 12-10 22:27 `Merge agent/rung: Merge branch 'main' into rung` (rung)
+- cb54e6146 12-10 22:26 `Merge branch 'main' into rung` (-)
+- d67115fe6 12-10 22:20 `Merge agent/w-hop: Merge origin/main` (w-hop)
+- 8af1d2dea 12-10 22:17 `Merge origin/main` (-)
+- 45745e8b0 12-10 22:15 `Merge agent/w-buildstamp: Merge origin/main` (w-buildstamp)
+- 50cd48082 12-10 22:13 `Merge origin/main` (-)
+- 103fbf3bb 12-10 22:12 `Merge agent/meshverify: meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES` (meshverify)
+- d0a7ddc8c 12-10 22:11 `Merge branch 'main' into meshverify` (-)
+- bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
+- 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
 <!-- statusgen:end -->
