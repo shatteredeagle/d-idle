@@ -349,10 +349,47 @@
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
+| councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
 | flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
+| ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
+| ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
+| notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
+| roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
+| soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
+| prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
+| rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
+| prnext7 | proposed | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
+| portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
+| notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| drillfix | proposed | - | `docs/process/update-drill-neo.md` | - |
+| portable2 | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/night.sh`<br>`tools/morning.sh`<br>`tools/linuxsoak-launch.sh` | - |
+| imbuefix2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| stack19map2 | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` | - |
+| ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
+| oraclenight | proposed | - | `docs/process/oracle-rerun-night-2026-12-11.md` | - |
+| flakes2 | proposed | - | `cmd/d2dview/pacing_test.go`<br>`backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
+| lifegate | proposed | - | `docs/research/band-life-gate-prior-art-2026-12-11.md` | - |
+| precheck | proposed | - | `tools/night-precheck.sh`<br>`tools/night-precheck_test.sh` | - |
+| imbuetext2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| pitdata | proposed | - | `docs/sme/pit-tamoe-monsters-normal-2026-12-11.md` | - |
+| gatesdesign | proposed | - | `docs/research/farm-gates-extension-design-2026-12-11.md` | - |
+| morningafter | proposed | - | `docs/process/morning-after-2026-12-12.md` | - |
+| mercalive | proposed | - | `docs/probes/merc-alive-wiring-2026-12-11.md` | - |
+| xpreconcile | proposed | - | `docs/sme/xp-reconcile-2026-12-11.md` | - |
+| campaignflake | in-progress | - | `internal/bot/task_test.go` | - |
+| roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
+| timingaudit | proposed | - | `docs/process/timing-audit-2026-12-11.md` | - |
+| 65900 | proposed | - | `docs/process/g1-evidence-options-2026-12-11.md` | - |
+| quietworker | proposed | - | `docs/process/quiet-worker-options-2026-12-11.md` | - |
+| waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
+| paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
+| akaraheal | proposed | - | `internal/town` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -417,14 +454,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7d32d316b 12-11 11:42 `Merge agent/flakes: Merge branch 'main' into flakes` (flakes)
-- fdf7f1d31 12-11 11:41 `Merge branch 'main' into flakes` (-)
-- 54593674e 12-11 11:39 `Merge agent/racemini: Merge branch 'main' into racemini` (racemini)
-- 0b879fdfa 12-11 11:38 `Merge branch 'main' into racemini` (-)
-- e91375f65 12-11 11:34 `Merge agent/imbueverify2: docs-only: imbue staff-mod PR verification, PASS WITH CHANGES` (imbueverify2)
-- a6ebee0f0 12-11 11:33 `Merge branch 'main' into imbueverify2` (-)
-- 1a6efb758 12-11 11:24 `Merge agent/macdrain: macdrain: drain-on-Mac feasibility note (docs only)` (macdrain)
-- 8555cb18a 12-11 11:23 `Merge branch 'main' into macdrain` (-)
-- fafaceb6f 12-11 11:20 `Merge agent/workerplan: workerplan: restart plan for worker host work (docs only)` (workerplan)
-- c038b41dd 12-11 11:19 `Merge branch 'main' into workerplan` (-)
+- 9ef296469 12-11 15:52 `Merge agent/akaraheal: Merge branch 'main' into akaraheal` (akaraheal)
+- cab96088d 12-11 15:50 `Merge branch 'main' into akaraheal` (-)
+- 26d7d0934 12-11 15:42 `Merge agent/prnext7: Merge branch 'main' into 62609` (prnext7)
+- 834af3967 12-11 15:41 `Merge branch 'main' into 62609` (-)
+- 95a60aa58 12-11 14:48 `Merge agent/levers: Merge branch 'main' into levers` (levers)
+- 9bd90d823 12-11 14:46 `Merge branch 'main' into levers` (-)
+- 60207b284 12-11 14:46 `Merge agent/paladinplan: Merge branch 'main' into paladinplan` (paladinplan)
+- 57d6f374c 12-11 14:45 `Merge branch 'main' into paladinplan` (-)
+- 14e38686c 12-11 14:38 `Merge agent/quietworker: Merge branch 'main' into quietworker` (quietworker)
+- 223a8c941 12-11 14:38 `Merge agent/waypoints: Merge branch 'main' into waypoints` (waypoints)
 <!-- statusgen:end -->

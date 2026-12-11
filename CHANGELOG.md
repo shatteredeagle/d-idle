@@ -46,6 +46,44 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into akaraheal <!--sg:agent/akaraheal-->
+- Merge branch 'main' into 62609 <!--sg:agent/prnext7-->
+- Merge branch 'main' into levers <!--sg:agent/levers-->
+- Merge branch 'main' into paladinplan <!--sg:agent/paladinplan-->
+- Merge branch 'main' into quietworker <!--sg:agent/quietworker-->
+- Merge branch 'main' into waypoints <!--sg:agent/waypoints-->
+- Merge branch 'main' into g1options <!--sg:agent/g1options-->
+- Merge branch 'main' into timingaudit <!--sg:agent/timingaudit-->
+- roadguard: road guard vs Catacombs analysis (docs only) <!--sg:agent/roadguard-->
+- 66000 docs: correct merc wiring facts in farm gates design note <!--sg:agent/gatesdesign2-->
+- Merge branch 'main' into campaignflake <!--sg:agent/campaignflake-->
+- Merge branch 'main' into mercalive <!--sg:agent/mercalive-->
+- Merge branch 'main' into morningafter <!--sg:agent/morningafter-->
+- docs-only: XP/h reconcile, Tamoe/Pit 2 band verdict <!--sg:agent/xpreconcile-->
+- docs: oracle rerun plan open-PR limit and imbue claim wording <!--sg:agent/oraclenight2-->
+- Merge branch 'main' into pitdata <!--sg:agent/pitdata-->
+- gatesdesign: farm gates extension design note (docs only) <!--sg:agent/gatesdesign-->
+- Merge branch 'main' into imbuetext2 <!--sg:agent/imbuetext2-->
+- Merge branch 'main' into precheck <!--sg:agent/precheck-->
+- lifegate: prior art for the Tamoe/Pit 2 band life gate (docs only) <!--sg:agent/lifegate-->
+- Merge branch 'main' into oraclenight <!--sg:agent/oraclenight-->
+- Merge branch 'main' into flakes2 <!--sg:agent/flakes2-->
+- ownercheck2: owner checklist quotes the current drill paste block (docs only) <!--sg:agent/ownercheck2-->
+- Merge branch 'main' into stack19map2 <!--sg:agent/stack19map2-->
+- Merge branch 'main' into 62613 <!--sg:agent/drillfix-->
+- Merge branch 'main' into portable2 <!--sg:agent/portable2-->
+- 0.1.7 owner checklist: prep3 <!--sg:agent/ownercheck-->
+- cut 0.1.7 owner docs: prep3 <!--sg:agent/prep3docs-->
+- portable: shell tools run on macOS <!--sg:agent/portable-->
+- 0.1.8 draft notes: plain-wording copy edit, docs only <!--sg:agent/notes018h-->
+- Merge branch 'main' into 62606 <!--sg:agent/soakfreeze-->
+- Merge branch 'main' into rehearse <!--sg:agent/rehearse-->
+- Merge branch 'main' into prnext6b <!--sg:agent/prnext6b-->
+- Merge branch 'main' into 62605 <!--sg:agent/roamloop-->
+- stallfreeze: INVALID-STALLED watchdog for frozen virtual clock in drain rows <!--sg:agent/stallwatch-->
+- notes018g: 0.1.8 draft notes refresh (docs only) <!--sg:agent/notes018g-->
+- Merge branch 'main' into councilfix6 <!--sg:agent/councilfix6-->
+- Merge branch 'main' into ready018 <!--sg:agent/ready018-->
 - Merge branch 'main' into flakes <!--sg:agent/flakes-->
 - Merge branch 'main' into racemini <!--sg:agent/racemini-->
 - docs-only: imbue staff-mod PR verification, PASS WITH CHANGES <!--sg:agent/imbueverify2-->
