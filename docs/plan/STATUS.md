@@ -229,6 +229,7 @@
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
+| w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
@@ -280,6 +281,8 @@
 | slintpack | proposed | - | `docs/research/slint-decision-pack-2026-12-10.md` | - |
 | gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
+| past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
+| fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -350,14 +353,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c0c062ded 12-10 23:20 `Merge agent/fcodesign: Merge branch 'main' into fcodesign` (fcodesign)
+- 18753e6c4 12-10 23:19 `Merge branch 'main' into fcodesign` (-)
+- dc090506a 12-10 23:08 `Merge agent/w-act3: Merge branch 'main' into w-act3` (w-act3)
+- 75fb5a2e8 12-10 23:06 `Merge branch 'main' into w-act3` (-)
+- 956cc5c27 12-10 23:04 `Merge agent/flutterpack: Merge branch 'main' into flutterpack` (flutterpack)
+- 1b1b04669 12-10 23:03 `Merge branch 'main' into flutterpack` (-)
+- 1b339057b 12-10 22:59 `Merge agent/past30gap: past30gap: farm band gap doc and farmgates card` (past30gap)
+- b057b31a4 12-10 22:58 `w-act3: merge origin/main (campsim_objects_test.go: union the plain list)` (-)
 - 4103177ec 12-10 22:50 `Merge agent/sme3145: Merge branch 'main' into sme3145` (sme3145)
 - 872897d94 12-10 22:49 `Merge branch 'main' into sme3145` (-)
-- efd07b1df 12-10 22:48 `Merge agent/gearplan: gearplan: gear cache schema 2 plan (docs only)` (gearplan)
-- 20237656e 12-10 22:47 `Merge branch 'main' into gearplan` (-)
-- 8dc36e942 12-10 22:35 `Merge agent/w-act4: Merge branch 'main' into w-act4` (w-act4)
-- f0599446d 12-10 22:34 `Merge branch 'main' into w-act4` (-)
-- 66de185f6 12-10 22:34 `Merge agent/slintpack: Merge branch 'main' into slintpack` (slintpack)
-- d9bbc8ce4 12-10 22:33 `Merge branch 'main' into slintpack` (-)
-- 16045ba98 12-10 22:29 `Merge agent/meshfix: Merge branch 'main' into meshfix` (meshfix)
-- fe7a91686 12-10 22:28 `Merge agent/macrerun: macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only)` (macrerun)
 <!-- statusgen:end -->
