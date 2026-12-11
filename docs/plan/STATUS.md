@@ -313,6 +313,7 @@
 | prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
+| handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -382,6 +383,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c896edcff 12-11 04:22 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
+- 605fb5e32 12-11 04:19 `Merge branch 'main' into handoff2` (-)
 - 20d72154d 12-11 04:09 `Merge agent/w-rogue: Merge origin/main` (w-rogue)
 - 39e2ec2ed 12-11 04:03 `Merge origin/main` (-)
 - 381ceb621 12-11 03:52 `Merge agent/w-nofallback: Merge origin/main` (w-nofallback)
@@ -390,6 +393,4 @@
 - 3a8bbd6c0 12-11 03:37 `Merge origin/main` (-)
 - aab0df9e7 12-11 03:34 `Merge agent/w-baalrestart: Merge branch 'main' into baalrestart` (w-baalrestart)
 - 213895f99 12-11 03:31 `Merge branch 'main' into baalrestart` (-)
-- 06574443e 12-11 03:31 `Merge agent/councilverify: councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only)` (councilverify)
-- 37f5c5067 12-11 03:29 `Merge branch 'main' into councilverify` (-)
 <!-- statusgen:end -->
