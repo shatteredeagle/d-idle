@@ -612,6 +612,9 @@ func liveRuleKeys(st *decide.Store) []string {
 // feedHub forwards the goal manager's events (orders, deaths, kills, area changes) and a status poll to the Hub and,
 // when fun is set, to the return screen, tally strip and Codex: the
 // uptime source (docs/research/watch-screen-design.md, 3.5).
+// feedStep, when set by a test, runs at the start of each feed-loop status tick.
+var feedStep func()
+
 func feedHub(ctx context.Context, hub *watch.Hub, o *watch.GoalsOrders, fun *watch.Fun, rec *watch.Session, ch <-chan goals.Event, unsub func(), status func() goals.Status) {
 	defer unsub()
 	tick := time.NewTicker(2 * time.Second)
@@ -632,6 +635,9 @@ func feedHub(ctx context.Context, hub *watch.Hub, o *watch.GoalsOrders, fun *wat
 				fun.OnGoalEvent(ev)
 			}
 		case <-tick.C:
+			if feedStep != nil {
+				feedStep()
+			}
 			if status != nil {
 				o.OnStatus(status())
 			}
