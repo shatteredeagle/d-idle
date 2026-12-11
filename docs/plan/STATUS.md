@@ -249,6 +249,7 @@
 | baalpr | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | barbstall | proposed | - | `docs/research/neo-barb-stall-2026-12-10.md` | - |
 | barbplan | proposed | - | `docs/research/barb-level-plan-proposal-2026-12-10.md` | - |
+| lpprogram | proposed | - | `docs/process/levelplan-all-classes-program-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -320,6 +321,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60dc3e760 12-10 19:27 `Merge agent/lpprogram: Merge branch 'main' into lpprogram` (lpprogram)
+- 4525dd011 12-10 19:26 `Merge branch 'main' into lpprogram` (-)
 - bf523def5 12-10 19:23 `Merge agent/ownerbrief: Merge branch 'main' into ownerbrief` (ownerbrief)
 - eb7b25543 12-10 19:22 `Merge branch 'main' into ownerbrief` (-)
 - 94af68169 12-10 19:19 `Merge agent/lpsources: Merge branch 'main' into lpsources` (lpsources)
@@ -328,6 +331,4 @@
 - 2ff127121 12-10 19:16 `Merge branch 'main' into barbsl` (-)
 - 983a2b52f 12-10 19:14 `Merge agent/uitk: Merge branch 'main' into uitk` (uitk)
 - d3da8f166 12-10 19:13 `Merge branch 'main' into uitk` (-)
-- dc0879c0e 12-10 19:13 `Merge agent/barbplan: Merge branch 'main' into barbplan` (barbplan)
-- e9fa538c6 12-10 19:12 `Merge branch 'main' into barbplan` (-)
 <!-- statusgen:end -->
