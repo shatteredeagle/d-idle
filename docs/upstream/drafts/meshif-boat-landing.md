@@ -1,6 +1,6 @@
 # Draft (local, NOT posted): "Meshif's boat lands the hero at Lut Gholein's spawn index 5, as FUN_00579d60 asks"
 
-> status: r2, the independent verifier's three changes applied (card meshfix, task 53102); re-verify pending. Branch `didle/meshif-arrival-pr` on the private fork remote, two commits on upstream `953ef361b`: oracle and test `57163836d`, claim `183fa8313` (both authored under the owner's GitHub noreply identity with the trailer `Agent: Claude Code`; r1 was `9d05d5a75` and `3cbed021d`). Trace and the attack list: [../../research/pn-meshif-boat-landing-2026-12-10.md](../../research/pn-meshif-boat-landing-2026-12-10.md). Verification: [../../probes/meshif-pr-verification-2026-12-10.md](../../probes/meshif-pr-verification-2026-12-10.md). Nothing here is posted.
+> status: r2, the independent verifier's three changes applied (card meshfix, task 53102); re-verify pending. Branch `didle/meshif-arrival-pr` on the private fork remote, two commits on upstream `953ef361b`: oracle and test `57163836d`, claim `183fa8313` (both authored under the owner's GitHub noreply identity with the trailer `Agent: Claude Code`; r1 was `9d05d5a75` and `3cbed021d`). Trace and the attack list: [../../research/pn-meshif-boat-landing-2026-12-10.md](../../research/pn-meshif-boat-landing-2026-12-10.md). Verification: `docs/probes/meshif-pr-verification-2026-12-10.md` (branch agent/meshverify). Nothing here is posted.
 
 PR title: `Meshif's boat lands the hero at Lut Gholein's spawn index 5, as FUN_00579d60 asks`
 
