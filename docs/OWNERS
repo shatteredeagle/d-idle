@@ -220,9 +220,11 @@ cmd/didlebundle/background_test.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/monitor.go  credit-runner  openwait
+cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
+cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/navinfer/analyze.go  credit-runner  navbot
@@ -799,7 +801,10 @@ internal/d2dctl/respecgold.go  credit-runner  planrespecgold
 internal/d2dctl/respecgold_test.go  credit-runner  planrespecgold
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
 internal/d2denv/proc.go  live-agent  maclab
+internal/d2dinput/crashenv.go  live-agent  nophone
+internal/d2dinput/crashenv_test.go  live-agent  nophone
 internal/d2dinput/lifecycle.go  live-agent  maclab
+internal/d2dinput/lifecycle.go  live-agent  nophone
 internal/d2dinput/userdir.go  live-agent  maclab
 internal/d2dinput/userdir_test.go  live-agent  maclab
 internal/d2dworld/border.go  credit-runner  navbot

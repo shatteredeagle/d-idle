@@ -249,6 +249,7 @@
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
+| nophone | in-progress | - | `internal/d2dinput/crashenv.go`<br>`internal/d2dinput/crashenv_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/nophone_test.go` | - |
 | act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
@@ -372,14 +373,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5266adbdb 12-11 02:27 `Merge agent/w-nophone: Merge branch 'main' into nophone` (w-nophone)
 - 365571c7d 12-11 02:26 `Merge agent/morning: morning status script, test and 0.1.7 checklist (tools+docs only)` (morning)
+- d14a24c0c 12-11 02:23 `Merge branch 'main' into nophone` (-)
 - 1f46e22eb 12-11 02:23 `Merge branch 'main' into morning0117` (-)
 - 9de50403b 12-11 02:22 `Merge agent/notes018e: notes018e: reconcile 0.1.8 release draft (docs only)` (notes018e)
+- 639b6c40e 12-11 02:20 `Merge origin/main` (-)
 - 15970d98e 12-11 02:19 `Merge branch 'main' into notes018e` (-)
 - 0809e10f0 12-11 02:14 `Merge agent/w-tidy1: Merge origin/main` (w-tidy1)
 - 44c9bb187 12-11 02:07 `Merge origin/main` (-)
 - c0af8e07b 12-11 01:57 `Merge agent/w-park: Merge branch 'main' into wpark` (w-park)
-- cb926fe45 12-11 01:54 `Merge branch 'main' into wpark` (-)
-- a8ec1cd12 12-11 01:54 `Merge agent/gidgfix: gidgfix: record upstream PR 1043 (docs only)` (gidgfix)
-- 6129f3fac 12-11 01:52 `Merge branch 'main' into gidgfix` (-)
 <!-- statusgen:end -->
