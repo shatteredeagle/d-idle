@@ -314,6 +314,7 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
+docs/items.md  credit-runner  mercprice
 docs/knobs.md  credit-runner  andystage
 docs/knobs.md  credit-runner  dangerscore
 docs/knobs.md  credit-runner  gatekn2
@@ -364,6 +365,7 @@ docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedan
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
 docs/probes/flipwave2.md  live-agent  flipwave2
+docs/probes/gate-precheck-group1-2026-12-11.md  credit-runner  gatepre
 docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgverify
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
@@ -543,6 +545,9 @@ docs/research/lab-storage-cleanup-log-2026-12-10.md  credit-runner  storagesurve
 docs/research/lab-storage-cleanup-pass2-2026-12-10.md  credit-runner  storagesurvey3
 docs/research/lab-storage-survey-2026-12-10.md  credit-runner  storagesurvey
 docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
+docs/research/merc-and-sellprompt-2026-12-10.md  credit-runner  mercprice
+docs/research/merc-hire-price-correction-2026-12-11.md  credit-runner  mercprice
+docs/research/merc-player-managed-spec-2026-12-10.md  credit-runner  mercprice
 docs/research/native-client-api-inventory-2026-12-10.md  credit-runner  apiinv
 docs/research/neo-barb-stall-2026-12-10.md  credit-runner  barbstall
 docs/research/next-upstream-prs-2026-12-10.md  credit-runner  gidfix
@@ -554,6 +559,7 @@ docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
 docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  meshfix
 docs/research/pn-meshif-boat-landing-2026-12-10.md  credit-runner  prnext
+docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  gidgfix
 docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  prnext2
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
@@ -580,6 +586,7 @@ docs/standalone-macos.md  credit-runner  macdeploy
 docs/standalone-quickstart.md  credit-runner  trayfix
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
+docs/town.md  credit-runner  mercprice
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalfix
@@ -588,6 +595,7 @@ docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidfix
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidpr
+docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  gidgfix
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
@@ -609,6 +617,7 @@ internal/boss/act3.go  credit-runner  w-act3
 internal/boss/act3.go  credit-runner  w-act3b
 internal/boss/act3_test.go  credit-runner  w-act3
 internal/boss/act3_test.go  credit-runner  w-act3b
+internal/boss/act45.go  credit-runner  wstairs
 internal/boss/act4_test.go  credit-runner  wseals
 internal/boss/act5.go  credit-runner  w-act5
 internal/boss/cure_test.go  credit-runner  townbuycure
@@ -629,6 +638,8 @@ internal/boss/seals.go  credit-runner  wseals
 internal/boss/seals_alive_test.go  credit-runner  wseals
 internal/boss/sim_test.go  credit-runner  w-act5
 internal/boss/sim_test.go  credit-runner  wseals
+internal/boss/summit.go  credit-runner  wstairs
+internal/boss/summit_test.go  credit-runner  wstairs
 internal/boss/types.go  credit-runner  hcwire
 internal/boss/waves.go  credit-runner  w-act5
 internal/boss/waves_test.go  credit-runner  w-act5
