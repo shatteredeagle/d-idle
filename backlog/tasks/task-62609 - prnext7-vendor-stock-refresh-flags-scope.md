@@ -20,6 +20,7 @@ owns:
   - "docs/research/prnext7-vendor-refresh-scope-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "Scope written: setter 0x5bbce7 is in the Act 3 Council drop handler (record 0x10), likely not the NPC record (I); trace plan A-D. Read-only, not verified live, nothing run."
 ---
 
 ## Description
