@@ -838,6 +838,7 @@ internal/d2dinput/lifecycle.go  live-agent  maclab
 internal/d2dinput/lifecycle.go  live-agent  nophone
 internal/d2dinput/userdir.go  live-agent  maclab
 internal/d2dinput/userdir_test.go  live-agent  maclab
+internal/d2dmerc/**  live-agent  w-hirereader
 internal/d2dworld/border.go  credit-runner  navbot
 internal/d2dworld/border.go  credit-runner  navsweep
 internal/d2dworld/doors_test.go  credit-runner  navbot
