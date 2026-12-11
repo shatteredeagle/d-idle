@@ -13,7 +13,7 @@ for mode in native fallback; do
 	( pt_timeout 1 sleep 5 ); [ $? = 124 ] && ok "$mode: pt_timeout expiry exits 124" || bad "$mode: timeout expiry"
 	( pt_timeout 5 sh -c 'exit 7' ); [ $? = 7 ] && ok "$mode: pt_timeout passes the exit code" || bad "$mode: timeout rc"
 	s=$(date +%s)
-	rc=$(bash -c 'bash -c ". \"\$0\"; pt_timeout -k 1 1 sh -c \"trap \\\"\\\" TERM; sleep 20\"" "$0" 2>/dev/null; echo $?' "$here/portable.sh" 2>/dev/null); e=$(date +%s)
+	rc=$(bash -c 'bash -c ". \"\$0\"; pt_timeout -k 1 1 sh -c \"trap \\\"\\\" TERM; exec sleep 20\"" "$0" 2>/dev/null; echo $?' "$here/portable.sh" 2>/dev/null); e=$(date +%s)
 	{ [ $rc = 124 ] || [ $rc = 137 ]; } && [ $((e - s)) -le 6 ] && ok "$mode: pt_timeout -k ends a TERM-ignoring child (rc $rc)" || bad "$mode: timeout -k took $((e - s)) s"
 	pt_timeout 30 sleep 30 & tp=$!; sleep 0.3; kill -TERM $tp; wait $tp 2>/dev/null
 	! kill -0 $tp 2>/dev/null && ok "$mode: TERM to the timeout process stops it" || bad "$mode: TERM"
@@ -27,10 +27,10 @@ for mode in native fallback; do
 	done
 	[ "$(pt_date -d "2026-12-11 tomorrow 08:30" +%s)" = "$(PT_FORCE_FALLBACK=1 pt_date -d "2026-12-11 tomorrow 08:30" +%s)" ] && [ "$(pt_date -d "2026-12-11 08:35" +%s)" = "$(PT_FORCE_FALLBACK=1 pt_date -d "2026-12-11 08:35" +%s)" ] && ok "$mode: native and fallback agree on dated specs" || bad "$mode: disagree"
 	( pt_date -d "garbage in" +%s ) >/dev/null 2>&1; [ $? != 0 ] && ok "$mode: pt_date rejects garbage" || bad "$mode: garbage accepted"
-	# setsid: the command becomes session leader (pid == sid) and $! is that pid
-	pt_setsid sh -c 'echo $$ > "$0"; ps -o sid= -p $$ > "$0.sid"; sleep 0.2' "$here/.pt_sid.$$" & sp=$!; wait $sp
+	# setsid: the command becomes a group leader (pid == pgid; BSD ps has no sid column) and $! is that pid
+	pt_setsid sh -c 'echo $$ > "$0"; ps -o pgid= -p $$ > "$0.sid"; sleep 0.2' "$here/.pt_sid.$$" & sp=$!; wait $sp
 	pid=$(cat "$here/.pt_sid.$$"); sid=$(tr -d ' ' < "$here/.pt_sid.$$.sid"); rm -f "$here/.pt_sid.$$" "$here/.pt_sid.$$.sid"
-	[ "$pid" = "$sp" ] && [ "$pid" = "$sid" ] && ok "$mode: pt_setsid keeps the pid and makes it session leader" || bad "$mode: setsid pid=$pid bg=$sp sid=$sid"
+	[ "$pid" = "$sp" ] && [ "$pid" = "$sid" ] && ok "$mode: pt_setsid keeps the pid and makes it its own group (session) leader" || bad "$mode: setsid pid=$pid bg=$sp sid=$sid"
 	# starttime: stable for one process, different token once it is gone
 	sleep 5 & q=$!; a=$(pt_starttime $q); b=$(pt_starttime $q)
 	[ -n "$a" ] && [ "$a" = "$b" ] && ok "$mode: pt_starttime stable ($a)" || bad "$mode: starttime '$a' '$b'"

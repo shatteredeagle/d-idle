@@ -30,7 +30,7 @@ echo "== morning, night ${NIGHT_ID:-UNKNOWN (no state file)} ==  $(est '+%F %H:%
 
 echo "-- Andariel drain (recert, ${MORNING_ANDY_OUT:-no night state})"
 agents=$($MORNING_AGENTS 2>&1 || true)
-alive=$(printf '%s\n' "$agents" | awk '$1=="andyrecert" && $NF=="alive"' | wc -l)
+alive=$(printf '%s\n' "$agents" | awk '$1=="andyrecert" && $NF=="alive"' | wc -l | tr -d " ")
 echo "slots alive: $alive"
 drain_done=0; ndirs=0
 for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do
