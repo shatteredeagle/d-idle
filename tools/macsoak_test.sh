@@ -127,6 +127,17 @@ rc=0; TRIP_M10_S=1 "$here/macsoak.sh" --bundle "$tmp/fb" --game /g --name H --cl
 grep -q 'TRIPWIRE: m10' "$tmp/live/samples.log" || fail "no TRIPWIRE line"
 grep -q 'ABORTED by tripwire' "$tmp/live/verdict.txt" || fail "verdict has no ABORTED line"
 
+# record-only tripwire note under set -u (card macsoakfix): the live loop wrote `$lastnote` before it was set and run-E died at the
+# first note. Take the init line and the note line from the script itself and run the note path twice (same note, then a new one).
+(
+  set -eu
+  note() { echo "$*" >> "$tmp/lastnote.out"; }
+  eval "$(grep -m1 '^aborted=""; lastnote=""' "$here/macsoak.sh")"
+  line=$(grep -m1 'WARNING record-only tripwire' "$here/macsoak.sh" | sed 's/^ *//')
+  for twn in "h4: clvl 9 < 10" "h4: clvl 9 < 10" "h4: clvl 8 < 10"; do eval "$line"; done
+) || fail "record-only tripwire note path failed under set -u (lastnote unset?)"
+[ "$(grep -c 'WARNING record-only' "$tmp/lastnote.out")" = 2 ] || fail "record-only note: want 2 lines (dedupe), got $(grep -c 'WARNING record-only' "$tmp/lastnote.out")"
+
 # binding (card soakbind): a fake effcfg prints a hash that depends on --state, so the effective and expected hashes differ
 # exactly when the state dir changes the config; the verdict's 9-config is judged from the `binding` lines.
 cat > "$tmp/effcfg" <<'F'
