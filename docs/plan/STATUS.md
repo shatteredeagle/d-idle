@@ -263,6 +263,7 @@
 | mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
 | baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | gidverify | proposed | - | `docs/probes/gidbinn-pr-verification-2026-12-10.md` | - |
+| prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -333,7 +334,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0da6f37ae 12-10 21:19 `Merge agent/prwatch: docs: CodeRabbit round 1 note for upstream PR 1041` (prwatch)
 - f8cac5d01 12-10 21:19 `Merge agent/gidverify: Merge branch 'main' into gidverify` (gidverify)
+- 8c462e583 12-10 21:17 `Merge branch 'main' into prwatch` (-)
 - 6bc776f5b 12-10 21:17 `Merge branch 'main' into gidverify` (-)
 - 281ca4127 12-10 21:07 `Merge agent/baalfix: Merge branch 'main' into 51600` (baalfix)
 - 1de7bb14a 12-10 21:05 `Merge branch 'main' into 51600` (-)
@@ -341,6 +344,4 @@
 - 3ca6041d3 12-10 21:01 `Merge branch 'main' into mercspec` (-)
 - bf904ec0f 12-10 20:57 `Merge agent/uinext: Merge branch 'main' into uinext` (uinext)
 - e9cd836c6 12-10 20:55 `Merge branch 'main' into uinext` (-)
-- 1eb73511b 12-10 20:54 `Merge agent/gidpr: Merge branch 'main' into gidpr` (gidpr)
-- 7749dbdbe 12-10 20:54 `Merge agent/baalverify: Merge branch 'main' into baalverify` (baalverify)
 <!-- statusgen:end -->
