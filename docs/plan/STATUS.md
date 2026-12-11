@@ -325,6 +325,7 @@
 | prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
 | apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
 | radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
+| finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -394,7 +395,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 283616d59 12-11 09:44 `Merge agent/finalsteps: docs-only: owner final-steps checklist for the 0.1.7 cut` (finalsteps)
 - 6d2d21dba 12-11 09:43 `Merge agent/radverify: docs-only: Radament search PR verification, PASS WITH CHANGES (text only)` (radverify)
+- fc67d0457 12-11 09:36 `Merge branch 'main' into finalsteps` (-)
 - ec6283b93 12-11 09:36 `Merge branch 'main' into radverify` (-)
 - 4c485bbf5 12-11 09:30 `Merge agent/w-apiadd2: Merge origin/main` (w-apiadd2)
 - f2b3b76cf 12-11 09:09 `Merge branch 'main' into radverify` (-)
@@ -402,6 +405,4 @@
 - 4b49bcbe6 12-11 09:00 `Merge agent/w-hirereader: Merge origin/main` (w-hirereader)
 - d29e4a761 12-11 08:56 `Merge origin/main` (-)
 - 864a5166d 12-11 08:55 `Merge agent/prnext4: prnext4: Radament search outside Normal (docs, oracle, card; local PR candidate)` (prnext4)
-- 94f7820e5 12-11 08:53 `Merge branch 'main' into prnext4` (-)
-- 63edcb006 12-11 08:42 `Merge agent/h6stall: h6stall: stand-in soaks h6 stall addendum (docs only)` (h6stall)
 <!-- statusgen:end -->
