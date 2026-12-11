@@ -366,6 +366,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9749a6dad 12-11 01:43 `Merge agent/hirereader: hirereader: merc hire window reader trace and spec (docs only)` (hirereader)
+- 4112411ce 12-11 01:40 `Merge branch 'main' into hirereader` (-)
 - ae3ee504c 12-11 01:34 `Merge agent/gidgfix: Merge branch 'main' into gidgfix` (gidgfix)
 - 04080706d 12-11 01:33 `Merge agent/gatepre: Merge branch 'main' into gatepre` (gatepre)
 - 444f52eaf 12-11 01:29 `Merge branch 'main' into gidgfix` (-)
@@ -374,6 +376,4 @@
 - 60946fd4b 12-11 01:20 `Merge origin/main` (-)
 - daf1400c5 12-11 01:15 `Merge agent/w-act5: Merge origin/main` (w-act5)
 - 7ad4d1e0d 12-11 01:15 `Merge agent/ideas4: Merge branch 'main' into ideas4` (ideas4)
-- 69198f17a 12-11 01:10 `Merge origin/main` (-)
-- 5aafee603 12-11 01:09 `Merge branch 'main' into ideas4` (-)
 <!-- statusgen:end -->
