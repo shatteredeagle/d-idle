@@ -21,6 +21,7 @@ owns:
   - "docs/probes/road-guard-catacombs-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "Docs-only analysis of the Monastery road guard vs the Catacombs from the six recert logs; not verified live, no run."
 ---
 
 ## Description
@@ -31,5 +32,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Analysis doc lists the guard conditions with file:line, log counts per seed, counterfactual and options
+- [x] #1 Analysis doc lists the guard conditions with file:line, log counts per seed, counterfactual and options
 <!-- AC:END -->
