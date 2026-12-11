@@ -1,6 +1,7 @@
 # d.idle 0.1.8 release plan
 
 > status: plan, written 2026-12-10, refreshed 2026-12-10 (notes018b) from card results (S: read from the cards and `git log`, not re-run). Nothing is tagged. Notes draft: [../releases/0.1.8-draft.md](../releases/0.1.8-draft.md). Scratch source for the held branches: docs/process/prep-0.1.8-held-branches.md on branch agent/prep018 (not merged). Tags: V = run seen, S = card or log read, U = not checked.
+> scope update 2026-12-10 (notes018c): 0.1.8 = hash-stable Go-only Group 1; skill-cap reorders, opener1 and the clvl 31-45 continuation are 0.1.9 (owner decision). Player wording: ../releases/0.1.8-draft.md.
 
 ## 1. What ships (player-facing)
 

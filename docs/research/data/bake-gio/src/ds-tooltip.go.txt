@@ -1,0 +1,105 @@
+package ds
+
+import (
+	"image"
+	"image/color"
+
+	"gioui.org/font"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/text"
+	"gioui.org/unit"
+)
+
+// TipLine is one centred line of an item tooltip.
+type TipLine struct {
+	Text  string
+	Color color.NRGBA
+	Title bool // the item name: display face, larger
+	Space bool // extra gap before this line
+}
+
+// Tooltip is the Diablo-style item card: near-black panel, a gold hairline frame with corner studs,
+// every line centred and coloured by meaning.
+type Tooltip struct {
+	Lines []TipLine
+	MaxW  unit.Dp
+}
+
+func (t Tooltip) Layout(gtx layout.Context, th *Theme) layout.Dimensions {
+	px, py := gtx.Dp(18), gtx.Dp(14)
+	maxW := gtx.Dp(t.MaxW)
+	if maxW == 0 {
+		maxW = gtx.Dp(300)
+	}
+	m := op.Record(gtx.Ops)
+	cg := gtx
+	cg.Constraints = layout.Constraints{Max: image.Pt(maxW-2*px, gtx.Constraints.Max.Y)}
+	var kids []layout.FlexChild
+	for _, l := range t.Lines {
+		l := l
+		kids = append(kids, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			st := TextStyle{Face: Body, Weight: font.Medium, Size: 13.5, Color: l.Color, Align: text.Middle, LineH: 1.3}
+			if l.Title {
+				st = TextStyle{Face: Display, Weight: font.Bold, Size: 17, Color: l.Color, Align: text.Middle}
+			}
+			in := layout.Inset{}
+			if l.Space {
+				in.Top = dp(8)
+			}
+			return in.Layout(gtx, th.L(st, l.Text))
+		}))
+	}
+	cd := layout.Flex{Axis: layout.Vertical, Alignment: layout.Middle}.Layout(cg, kids...)
+	call := m.Stop()
+	sz := image.Pt(cd.Size.X+2*px, cd.Size.Y+2*py)
+	r := image.Rectangle{Max: sz}
+	rad := gtx.Dp(6)
+	Shadow(gtx.Ops, r, rad, gtx.Dp(24), gtx.Dp(10), .7)
+	Fill(gtx.Ops, r, rad, color.NRGBA{5, 4, 3, 255})
+	VGradient(gtx.Ops, r, rad, color.NRGBA{24, 20, 15, 255}, color.NRGBA{5, 4, 3, 255})
+	Stroke(gtx.Ops, r, rad, 1, th.P.TipLine)
+	Stroke(gtx.Ops, r.Inset(gtx.Dp(3)), rad-2, 1, A(th.P.Ornament, .35))
+	// corner studs
+	s := gtx.Dp(3)
+	for _, p := range []image.Point{{gtx.Dp(3), gtx.Dp(3)}, {sz.X - gtx.Dp(3), gtx.Dp(3)}, {gtx.Dp(3), sz.Y - gtx.Dp(3)}, {sz.X - gtx.Dp(3), sz.Y - gtx.Dp(3)}} {
+		diamond(gtx.Ops, p, s, th.P.Accent)
+	}
+	st := op.Offset(image.Pt(px, py)).Push(gtx.Ops)
+	call.Add(gtx.Ops)
+	st.Pop()
+	return layout.Dimensions{Size: sz}
+}
+
+func diamond(ops *op.Ops, c image.Point, r int, col color.NRGBA) {
+	ic := Icon("F M12 4 L20 12 L12 20 L4 12 Z")
+	st := op.Offset(c.Sub(image.Pt(r*2, r*2))).Push(ops)
+	ic.Draw(ops, r*4, col)
+	st.Pop()
+}
+
+// PlaceTip draws w on top of everything (op.Defer), beside anchor, kept inside bounds.
+// anchor and bounds are in the coordinates of the caller's current transform, which must be the
+// window's (call it from the view root, not from inside a list).
+func PlaceTip(gtx layout.Context, anchor, bounds image.Rectangle, w layout.Widget) {
+	m := op.Record(gtx.Ops)
+	g := gtx
+	g.Constraints = layout.Constraints{Max: bounds.Size()}
+	d := w(g)
+	call := m.Stop()
+	gap := gtx.Dp(10)
+	x := anchor.Max.X + gap
+	if x+d.Size.X > bounds.Max.X {
+		x = anchor.Min.X - gap - d.Size.X
+	}
+	y := anchor.Min.Y - gtx.Dp(8)
+	if y+d.Size.Y > bounds.Max.Y {
+		y = bounds.Max.Y - d.Size.Y
+	}
+	y = max(y, bounds.Min.Y)
+	m2 := op.Record(gtx.Ops)
+	st := op.Offset(image.Pt(x, y)).Push(gtx.Ops)
+	call.Add(gtx.Ops)
+	st.Pop()
+	op.Defer(gtx.Ops, m2.Stop())
+}
