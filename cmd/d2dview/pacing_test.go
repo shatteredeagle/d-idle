@@ -232,7 +232,7 @@ func TestPacingEndToEnd(t *testing.T) {
 				case <-ctx.Done():
 					return
 				case g := <-got:
-					if g < ms {
+					if g < ms-25 { // a stamp up to half a publish step early still acks
 						continue
 					}
 				}

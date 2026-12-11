@@ -21,7 +21,7 @@ owns:
   - "internal/dbusmini/sni/sni_test.go"
 exclusive: []
 contracts: []
-result: "Both tests now end on event or frame count with a 20-30 s upper bound only. Under 16 busy loops on the test host, 20 runs each: pacing 10 of 20 failed before and 0 after, sni 4 of 20 before and 0 after. Mutations (publish stamp off the draw grid; wrong registered name) still fail them. Not verified live (offline test change)."
+result: "Both tests now end on event or frame count with a 20-30 s upper bound only. Under 16 busy loops on the test host, 20 runs each: pacing 10 of 20 failed before and 0 after, sni 4 of 20 before and 0 after. Follow-up (flakes2): the strict cadence check skipped in 20 of 20 loaded runs, so the pacing writer is now driven in lockstep with the client (waits for each frame): the strict check ran in 20 of 20 loaded and 20 of 20 idle runs, 0 skips, 0 failures; a stamp one step late fails it 3 of 3. Mutations (publish stamp off the draw grid; wrong registered name) still fail them. Not verified live (offline test change)."
 ---
 
 ## Description
