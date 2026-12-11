@@ -1,11 +1,13 @@
 # Level plan for Amazon, Assassin, Necromancer, Druid (Normal, clvl 1 to 30): families, gates, tests, cards
 
+> status: CORRECTION 2026-12-11 (card 57900): the cap replay below counted quest points as exempt, which is wrong (quest points obey the cap; SME file point 2). Current main (51b6b249f) `go run ./cmd/buildlint` B8 on the default tables: `assassin_fireblast_normal30` Wake of Fire Sentry holds 5 at clvl 15, cap 4 (needs 16); `sorceress_normal30_atk` Fire Ball holds 10 at clvl 20, cap 9 (needs 21); Amazon bow, Druid fire and Necromancer summoner: no hit. The counts and clvl dates in sections 0 (item 2), 3.3, 4 (Assassin row), 6, 9 and 10.2 (item 6) that disagree with this line are withdrawn; the replay numbers are kept as history only.
+>
 > status: plan, docs only, nothing run, no data changed. Classic 1.14d, offline Normal. Tags: **V** = read in a repo file this run (file named) or computed by me from such files (arithmetic shown); **S** = from a doc of ours that I did not re-read the primary of (doc named); **U** = estimate, judgement or veteran memory, not verified. Where I quote the class audits, their tags carry over (S). Branches `agent/w-barb019` (Barbarian family) and `agent/w-farmgates2` (gates) are NOT on main; I read them from git, so everything about them is V of the branch tip, not of main. Not read this run: the primary `docs/research/decomp71-skill-cap-2026-12-10.md` (the cap rule is S through the audits), `docs/probes/amazon-andariel-2026-12-06.md`, any live log.
 
 ## 0. Summary (what to do, in one screen)
 
 1. All four classes have NO class-specific data today. Amazon and Assassin run the Paladin's `martial` bands; Necromancer and Druid run the `caster` bands made for the Sorceress. The only `active:true` row is the Paladin's (V `levelplan-normal.json`, `farmband.json` read on main at `210b713ca`).
-2. The Sorceress needs no new family: she is the `caster` family's own class, her inactive row equals the caster bands before clvl 13 (V lpsources 3), and she has an Andariel gate row (V `actgates.json`). Her one data fault is `sorceress_normal30_atk` buying Fire Ball points 11 and 12 one level early at clvl 21 and 22 (V: my replay of the cap rule, section 3, 2 break rows; S skillcap doc). It is a table fix, not a band fix.
+2. The Sorceress needs no new family: she is the `caster` family's own class, her inactive row equals the caster bands before clvl 13 (V lpsources 3), and she has an Andariel gate row (V `actgates.json`). Her one data fault is `sorceress_normal30_atk` holding Fire Ball 10 at clvl 20 against a cap of 9 (V buildlint B8 on 51b6b249f; the earlier "11th and 12th point at clvl 21 and 22" was the older table). It is a table fix, not a band fix.
 3. Mechanism: copy the Barbarian's choice (V branch `w-barb019`, test comment "0.1.9 spec D1 option B"): one `farmband.json` family per class, so no class ever reads another class's rows. After this plan `caster` = [sorceress] and `martial` = [paladin]; the new families are `amazon`, `assassin`, `necromancer`, `druid`.
 4. Honest content of the first version: Amazon and Assassin get the Barbarian-proposal windows (U, one level later than the Paladin's) plus a class gate row; Necromancer and Druid keep the caster windows unchanged (V numbers, the SME file gives no reason to move them, sections 7 and 8) and only gain their own family so they can carry gates and a class Andariel row. No number in this plan beats the first earned run; every window is U until one exists.
 5. Two Go gaps block part of what the veterans ask for (section 2.3): `actgates.json` cannot carry a life floor or an antidote count (V `ActGate` struct), and band `gates` cannot express a physical-damage or supply floor (V `Gates` struct on `w-farmgates2`).
@@ -107,17 +109,17 @@ Reading (V of the numbers, U of what they mean): the Necromancer is within 3 per
 
 ### 3.3 Skill-order check against the cap rule (V replay of the five default tables)
 
-Rule: the nth point of a skill needs `clvl >= reqlevel + n - 1` (S: decomp71, run against game.exe, quoted by the Necromancer audit section 2 and the Assassin audit 1.3 where `rules.cpp:1513` `can_learn` says the same; the repo's own `points_test.go:150` says the opposite, the Assassin audit leaves it open). I replayed every row of each default table with `reqLevel` from `data/capabilities/capabilities.json` (itself S: "generated row: class is S"), counting quest-tagged points as exempt (they arrive when the quest is done).
+Rule: the nth point of a skill needs `clvl >= reqlevel + n - 1` (S: decomp71, run against game.exe, quoted by the Necromancer audit section 2 and the Assassin audit 1.3 where `rules.cpp:1513` `can_learn` says the same; the repo's own `points_test.go:150` says the opposite, the Assassin audit leaves it open). I replayed every row of each default table with `reqLevel` from `data/capabilities/capabilities.json` (itself S: "generated row: class is S"), counting quest-tagged points as exempt. CORRECTION (banner): quest points are checked against the cap too, so this replay is withdrawn in favour of buildlint B8.
 
-| Table (default) | Rows | Cap breaks (V replay) |
+| Table (default) | Rows | Cap breaks (current main, V buildlint B8 on 51b6b249f) |
 |---|---|---|
-| `amazon_bow_normal30` | 2-30 | 0 |
-| `assassin_fireblast_normal30` | 2-30 | 14 rows: Wake of Fire Sentry from clvl 16 (6th point needs 17) to 29 (20th point needs 31); it is the main attack from clvl 12 |
-| `druid_fire_normal30` | 2-30 | 0 |
-| `necromancer_summoner_normal30` | 2-30 | 0 (agrees with the Necromancer audit) |
-| `sorceress_normal30_atk` | 2-30 | 2 rows: Fire Ball 11th point at clvl 21 (needs 22), 12th at clvl 22 (needs 23); agrees with S skillcap-paladin-sorc and program section 1 |
+| `amazon_bow_normal30` | 2-30 | 0 (`amazon_javelin_normal30` is B8, not the default) |
+| `assassin_fireblast_normal30` | 2-30 | 1 skill: Wake of Fire Sentry holds 5 at clvl 15, cap 4 (needs 16); the Radament point at 15 is the first point over the cap |
+| `druid_fire_normal30` | 2-30 | 0 (`druid_fire_guide` is B8, not the default) |
+| `necromancer_summoner_normal30` | 2-30 | 0 |
+| `sorceress_normal30_atk` | 2-30 | 1 skill: Fire Ball holds 10 at clvl 20, cap 9 (needs 21) |
 
-So only the Assassin has a table fault big enough to matter for the Andariel fight: if the cap is real, the game refuses points the table plans, and at clvl 18 the hero holds Wake of Fire 7, not the 8 the table counts. Settle the cap first (Assassin audit card 1) or fix the table to the cap (it loses nothing if the cap is not real, because points only move later). The dispute itself is not mine to settle.
+So the Assassin and the Sorceress are the two default tables with a cap fault, and both are small. The Assassin one matters for the Andariel fight: if the cap is real, the game refuses points the table plans, and the Wake of Fire level at clvl 15 to 18 is one point above what the cap allows. (The earlier "14 rows" and "Wake of Fire 7, not 8 at clvl 18" figures came from the quest-exempt replay and are withdrawn.) Settle the cap first (Assassin audit card 1) or fix the table to the cap (it loses nothing if the cap is not real, because points only move later). The dispute itself is not mine to settle.
 
 ## 4. Quest and readiness anchors per class (S: `docs/sme/class-*.md` section 10; table values V from my replay)
 
@@ -126,7 +128,7 @@ Den, Blood Raven, Countess and Andariel are quest slices, not bands (V `ApplyFar
 | Class | Den / Blood Raven (SME) | Table holds | Andariel (SME) | Table holds at clvl 15 / 16 / 18 |
 |---|---|---|---|---|
 | Amazon | clvl 5-6, Fire Arrow >= 3, 4 health + 1 mana, 3+ arrow stacks | Fire Arrow 5 at 6 | clvl 14-16, life >= 220, Exploding Arrow 1 (clvl 12), antidotes, merc | life 258/275/309, Exploding Arrow 4/5/7 |
-| Assassin | clvl 6-8, Fire Blast >= 4, 4 health + 3 mana | Fire Blast 4 at 6 (`Fire Trauma`) | clvl 16-18, Wake of Fire >= 4, life >= 230, 4 mana + 4 health, merc | life 243/260/294, Wake of Fire 5/6/8 (cap: 5/6/7) |
+| Assassin | clvl 6-8, Fire Blast >= 4, 4 health + 3 mana | Fire Blast 4 at 6 (`Fire Trauma`) | clvl 16-18, Wake of Fire >= 4, life >= 230, 4 mana + 4 health, merc | life 243/260/294, Wake of Fire 5/6/8 on the older table (cap at 16/17/18 is 5/6/7; current main breaks the cap at 15, see banner) |
 | Druid | clvl 6-8, Firestorm >= 5 | Firestorm 5 at 6 | clvl 16-18, Fissure (Eruption) >= 5, life >= 190, Cyclone Armor cast first, merc | life 196/208/230, Eruption 4/5/7, NO Cyclone Armor in the table |
 | Necromancer | clvl 7-8, Raise Skeleton >= 3, Skeleton Mastery >= 2, Clay Golem 1 at 6 | RS 3 SM 2 at 7; golem at 6 | clvl 16-18, RS and SM 5 each, mage 1+, life >= 150, 6 potions, merc | life 180/192/194; RS 4, SM 4 until clvl 18 (RS 5 at 18, SM 5 at 19) |
 
@@ -164,7 +166,7 @@ Finding (V arithmetic): the Necromancer default reaches the SME's "5 and 5" only
 
 **Gate on bands.** `minLife` on jail and catacombs rows with the rule floor: jail entry 13 gives about 210, catacombs entry 13 about 210, cellars entry 16 gives 260 (V arithmetic, 192 at clvl 12 plus 17 life per level from the table's Vit pace). U that these floors add anything for an on-plan hero (section 2.2).
 
-**Skill-order check.** 14 cap breaks on Wake of Fire Sentry (section 3.3). Blocker: a family that sends her into Catacombs at 13 on the strength of a Wake of Fire she does not legally hold is data that lies. Run the cap card (`skillcap-oracle` of the audit) and `assassin-tablefix` BEFORE the Assassin family activates. Related V faults that do not touch bands but touch the Andariel kill: `classOptions[Assassin]` names `Fire Blast` and `Dragon Flight`, neither a row (immune workaround dead), `NeedsWeapon(Assassin)` true although the table needs none (S audit gaps 4 and 5).
+**Skill-order check.** One B8 break on Wake of Fire Sentry from clvl 15 (holds 5, cap 4; section 3.3 as corrected). Blocker: a family that sends her into Catacombs at 13 on the strength of a Wake of Fire she does not legally hold is data that lies. Run the cap card (`skillcap-oracle` of the audit) and `assassin-tablefix` BEFORE the Assassin family activates. Related V faults that do not touch bands but touch the Andariel kill: `classOptions[Assassin]` names `Fire Blast` and `Dragon Flight`, neither a row (immune workaround dead), `NeedsWeapon(Assassin)` true although the table needs none (S audit gaps 4 and 5).
 
 **Andariel gate row.** Today the archetype `caster` 18/18 applies (V; family tag UNSURE). SME says clvl 16-18 and life >= 230, 4 mana + 4 health. Proposal: an explicit class row `{"level":18,"levelMerc":18,"potions":6,"torso":true,"minResist":0,"provisional":true}`: same numbers, but the Assassin gets a row of her own and a G1 line of her own (no row exists for her today, V). The life floor (230) and the mana potions cannot be written yet (section 2.3); the table's life at 16 is 260 (V), so the floor would not bind.
 
@@ -196,7 +198,7 @@ Finding (V arithmetic): the Necromancer default reaches the SME's "5 and 5" only
 
 - Her family `caster` is data about her (V: the caster rows equal her review row before clvl 13, entries Blood Moor 1, Cold Plains 5, Caves 6, Stony Field 8, Woods 9; she differs in Jail 13-16 (own row only) and Catacombs 13-18 against the family's 13-21).
 - Andariel row exists, 18/18 (V). Retreat off.
-- Fixes owned elsewhere: Fire Ball cap fault (V section 3.3; S card in 0.1.8), `freshBuild` vs catalogue default mismatch (S program doc section 2).
+- Fixes owned elsewhere: Fire Ball cap fault (V buildlint B8 on 51b6b249f, clvl 20; S card in 0.1.8), `freshBuild` vs catalogue default mismatch (S program doc section 2).
 - After `lpfam` she keeps exactly today's behaviour: `caster` = [sorceress] with the same 7 rows; the test of section 10.2 pins every clvl 1 to 35.
 
 ## 10. Hash impact, tests, order
@@ -212,7 +214,7 @@ Any edit under `internal/plandata/` (farmband.json, actgates.json, a `build-*.js
 3. `TestFarmBandNoSilentShare` (plandata): for each of the five non-Paladin classes, `Bands(normal, class)` differs from the Paladin's in at least one row (id, window or areas) OR its family carries a `U` "unchanged copy" row tag, so an accidental copy cannot ship unnoticed. Necromancer and Druid fall under the second branch in v1 and the test names them.
 4. Gate tests (after `w-farmgates2` is on main): per gated band, `PickWith` with life one under the floor falls back to the named cover band; with nil hero the band is skipped; with the floor met the band holds. A coverage test: every gated band's `[min,max]` window is covered by an ungated band of the same family (section 2.2).
 5. `actgates_test.go`: every class has a class row or an explicit archetype with a `provisional` line; Amazon, Assassin, Druid new rows parse; `minLife`/`antidotes` once added.
-6. A cap test over the four default tables (reuse B8 of buildlint, TASK-40711, when it lands): 0 breaks for Amazon, Druid, Necromancer, Assassin after `assassin-tablefix`, 2 for the Sorceress until her fix. Until B8 is on main, the replay of section 3.3 is a Python script, not a gate.
+6. A cap test over the default tables (buildlint B8 is on main, 51b6b249f): 0 breaks for Amazon, Druid and Necromancer today; 1 each for Assassin (clvl 15) and Sorceress (clvl 20) until `assassin-tablefix` and her Fire Ball fix. The section 3.3 replay is withdrawn.
 7. Per package `go test -p 1 ./internal/plandata ./internal/bot` on the small box; whole repo only on the worker host.
 
 ### 10.3 Order and file ownership
