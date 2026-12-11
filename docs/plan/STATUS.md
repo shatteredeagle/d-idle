@@ -353,6 +353,7 @@
 | flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
+| potionpol | in-progress | - | `docs/process/potion-spend-policy-proposal-2026-12-11.md` | - |
 | ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | potionq | proposed | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
@@ -468,6 +469,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b5618c240 12-11 17:10 `Merge agent/potionpol: Merge branch 'main' into 61806` (potionpol)
+- 09bce1c90 12-11 17:08 `Merge branch 'main' into 61806` (-)
 - 40b1f529d 12-11 16:57 `Merge agent/videonq: Merge branch 'main' into videonq` (videonq)
 - 1d0502f63 12-11 16:55 `Merge branch 'main' into videonq` (-)
 - c8d7589b4 12-11 16:52 `Merge agent/tapswitch: Merge branch 'main' into tapswitch` (tapswitch)
@@ -476,6 +479,4 @@
 - 0d5d9dcc6 12-11 16:49 `Merge branch 'main' into dayreport` (-)
 - af6ba0a2f 12-11 16:36 `Merge agent/quiet-pub: quietpub: gaming-mode flag for the non-essential timers` (quiet-pub)
 - 0c38be288 12-11 16:35 `Merge agent/probes: Merge branch 'main' into probes` (probes)
-- 56da7a920 12-11 16:34 `Merge branch 'main' into quiet-pub` (-)
-- 5ba368b32 12-11 16:34 `Merge branch 'main' into probes` (-)
 <!-- statusgen:end -->
