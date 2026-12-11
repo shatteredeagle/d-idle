@@ -2,6 +2,7 @@ package main
 
 import (
 	"d2lod-bot/internal/apppreset"
+	"d2lod-bot/internal/d2dinput"
 	"errors"
 	"fmt"
 	"net"
@@ -161,7 +162,7 @@ func BuildPlan(in PlanInput) (Plan, error) {
 		class = strconv.Itoa(*s.Class)
 	}
 
-	env := stripMeasured(in.BaseEnv)
+	env := d2dinput.ScrubCrashEnv(stripMeasured(in.BaseEnv))
 	env = append(env,
 		"D2BOT_DATA="+in.L.Data,
 		// d2d honours this on every OS: saves in <data>/save, d2d.cfg and d2d.log beside it. Absolute, so the engine's
