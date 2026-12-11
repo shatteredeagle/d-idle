@@ -274,6 +274,9 @@
 | cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
 | meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
 | runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
+| macrerun | proposed | - | `experiments/slint-mac/**`<br>`experiments/flutter-mac/**`<br>`experiments/macrerun/**`<br>`docs/research/ui-mac-window-rerun-2026-12-10.md`<br>`docs/research/data/ui-mac-rerun/**` | - |
+| meshfix | proposed | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/mf-act-hop-expect48.txt`<br>`tools/emu/mf_act_hop_landing.py` | - |
+| rung | proposed | - | `docs/probes/mac-soak-runG-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -344,14 +347,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 16045ba98 12-10 22:29 `Merge agent/meshfix: Merge branch 'main' into meshfix` (meshfix)
+- fe7a91686 12-10 22:28 `Merge agent/macrerun: macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only)` (macrerun)
+- 3e8400248 12-10 22:27 `Merge branch 'main' into meshfix` (-)
+- eb334896a 12-10 22:27 `Merge branch 'main' into macrerun` (-)
+- 0f80baa90 12-10 22:27 `Merge agent/rung: Merge branch 'main' into rung` (rung)
+- cb54e6146 12-10 22:26 `Merge branch 'main' into rung` (-)
+- d67115fe6 12-10 22:20 `Merge agent/w-hop: Merge origin/main` (w-hop)
+- 8af1d2dea 12-10 22:17 `Merge origin/main` (-)
 - 45745e8b0 12-10 22:15 `Merge agent/w-buildstamp: Merge origin/main` (w-buildstamp)
 - 50cd48082 12-10 22:13 `Merge origin/main` (-)
-- 103fbf3bb 12-10 22:12 `Merge agent/meshverify: meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES` (meshverify)
-- d0a7ddc8c 12-10 22:11 `Merge branch 'main' into meshverify` (-)
-- bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
-- 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
-- 3967fbd34 12-10 22:07 `Merge agent/runfabort: Merge branch 'main' into runfabort` (runfabort)
-- 0752b4e67 12-10 22:06 `Merge branch 'main' into runfabort` (-)
-- 93408ca9e 12-10 22:00 `Merge agent/w-tapskip: Merge branch 'main' into tapskip` (w-tapskip)
-- c079f6773 12-10 21:58 `Merge branch 'main' into tapskip` (-)
 <!-- statusgen:end -->
