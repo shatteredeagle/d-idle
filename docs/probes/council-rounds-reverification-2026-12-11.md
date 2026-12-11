@@ -47,7 +47,7 @@ d2d side: `git archive` of `874a1cc0d` on the worker host, configured Release wi
 | r1 `1c2249909` sources (landed ignored) | **9** (the 3 `noland` rows x 3 deaths) | 9 |
 | M1 recount only while the flail round is open | 40 | 35 (161 rows) |
 | M2 `each_player`, killer's act (killer's level only) | 69 | 57 (161 rows) |
-| M3 flail round closes at the first death whoever needs one | M3_RESULT | 204 (161 rows) |
+| M3 flail round closes at the first death whoever needs one | 309 | 204 (161 rows) |
 | M4 every player in the game, killer's act for all | 69 | 57 (161 rows) |
 | M5 Khalim's Will bit ignored | 96 | - |
 | M6 Cube round also gated on a landed Cube | **0** (not pinned, section 4) | - |
@@ -64,7 +64,7 @@ Diff: `act3.cpp` (+14/-4), `quests_act3.hpp` (+17/-7), test, expect file, one CM
 
 | # | Rank | Change | Why |
 |---|---|---|---|
-| R1 | medium | Replace the draft's four "earlier run" mutant rows with the 211-row numbers of section 5 (M1 40, M2 69, M3 M3_RESULT, M4 69) and add M5 96 / M7 252 if wanted | the table mixes 161-row and 211-row runs; a reviewer re-running the mutants gets other numbers |
+| R1 | medium | Replace the draft's four "earlier run" mutant rows with the 211-row numbers of section 5 (M1 40, M2 69, M3 309, M4 69) and add M5 96 / M7 252 if wanted | the table mixes 161-row and 211-row runs; a reviewer re-running the mutants gets other numbers |
 | R2 | low | `council_died` writes a provisional `flail_dropped = flails_wanted > 0` that `act3_kill` always overwrites. Either let `council_died` leave the flag alone in the flail branch (the caller sets it from `landed`) or pass `landed` in. Same behaviour, one writer | two writers of one flag is the kind of thing review bots flag; the "provisional" comment explains it but the rules layer then lies when called alone (`test_temple_log` calls it alone) |
 | R3 | low | The PR body says "V run, the worker host": say "run under the emulator and on a Linux build" (the reader does not know our host role). The test's header comment lists six states (missing `needs>box`, `cursor-flail`) and names only the constructor, maker call and attach, not the factory, first join and closer the expect file now comes from. The fix commit body: "whoever needed one or whether a flail landed" reads badly; "whether anyone needed one and whether one landed" | accuracy of public text |
 | R4 | low | Say in Limits that the Cube round ignoring its drop's result is read from the code (`0x5bbd23`) and not pinned by a row (a `noland` row for a hero holding a Flail and needing a Cube, with only the Cube landing blocked, would pin it; optional) | honest V/U split |
