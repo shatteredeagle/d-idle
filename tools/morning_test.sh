@@ -54,4 +54,6 @@ out=$(FAKE_MAC="printf 'N=48\nLAST=l\nSTOP=s\nVERDICT=v\n'" run)
 echo "$out" | grep -q 'wait: the drain ends at 08:30' && ok "next: wait while drain alive" || bad "next drain: $out"
 out=$(FAKE_STATE=$T/none run)
 echo "$out" | grep -q 'night UNKNOWN' && echo "$out" | grep -q 'no run folders yet' && echo "$out" | grep -q 'no night state' && ok "no state: nothing guessed" || bad "no state: $out"
+out=$(PT_FORCE_FALLBACK=1 MORNING_STATE=$T/none MORNING_LOADAVG=$T/load MORNING_AGENTS="sh $T/agents.cmd" MORNING_MERGEQ="cat $T/mq.txt" MORNING_SYSTEMCTL=$T/systemctl MORNING_G3_DIR=$T/g3 "$M" 2>&1)
+echo "$out" | grep -qE '^== morning.*[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} EST' && ok "portable date and nproc helpers (fallback path) in the banner" || bad "fallback banner: $out"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

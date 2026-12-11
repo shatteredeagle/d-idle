@@ -12,7 +12,8 @@
 # plus MORNING_GATE (gate check command) enable the gate table; both unset skips it.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/.." && pwd)
-: "${MORNING_DATE:=date}" "${MORNING_LOADAVG:=/proc/loadavg}" "${MORNING_NPROC:=nproc}"
+. "$(cd "$(dirname "$0")" && pwd)/lib/portable.sh"
+: "${MORNING_DATE:=pt_date}" "${MORNING_LOADAVG:=/proc/loadavg}" "${MORNING_NPROC:=pt_nproc}"
 : "${MORNING_STATE:=$HOME/.cache/tick/night-state.env}"
 [ ! -f "$MORNING_STATE" ] || { set -a; . "$MORNING_STATE"; set +a; }
 : "${MORNING_AGENTS:=$repo/tools/agentreap.sh --list}" "${MORNING_ANDY_OUT:=${NIGHT_ANDY_OUT:-}}"

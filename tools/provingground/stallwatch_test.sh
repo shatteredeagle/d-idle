@@ -23,4 +23,8 @@ sleep 30 & sp=$!
 $S poll "$D" "$sp" 2 1; rc=$?
 wait "$sp" 2>/dev/null
 [ $rc = 75 ] && grep -q '^STALLED' "$D/RUN.txt" && grep -q '^INVALID-STALLED' "$D/RUN.txt" && ! kill -0 "$sp" 2>/dev/null && ok "poll: marks row, exits 75, run stopped" || bad "poll: $rc $(cat "$D/RUN.txt")"
+# the STALLED timestamp through the portable date (the path macOS takes), fixed epoch 1000 = 1969-12-31 19:16:40 EST
+pace 5 > "$T/d.log"; echo "5000000000 1000" > "$T/d.st"
+out=$(PT_FORCE_FALLBACK=1 $S eval "$T/d.log" "$T/d.st" 600 1700); rc=$?
+[ $rc = 75 ] && echo "$out" | grep -q 'since 1969-12-31 19:16:40 EST (unchanged for 700 s wall)' && ok "fallback date: STALLED timestamp" || bad "fallback date: $rc $out"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

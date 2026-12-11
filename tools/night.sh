@@ -11,7 +11,8 @@
 # already holds a run is REFUSED with the mv command to move it; nothing is reused or moved silently. Commands are env-overridable for tools/night_test.sh.
 set -euo pipefail
 
-: "${NIGHT_DATE:=date}" "${NIGHT_LOADAVG:=/proc/loadavg}" "${NIGHT_NPROC:=nproc}" "${NIGHT_LABRUN:=labrun}"
+. "$(cd "$(dirname "$0")" && pwd)/lib/portable.sh"
+: "${NIGHT_DATE:=pt_date}" "${NIGHT_LOADAVG:=/proc/loadavg}" "${NIGHT_NPROC:=pt_nproc}" "${NIGHT_LABRUN:=labrun}"
 : "${NIGHT_WT:=$HOME/code/d2lod-wt/nightrun}" "${NIGHT_CACHE:=$HOME/.cache/tick}" "${NIGHT_SOAK_DIR:=$HOME/.cache/linuxsoak5}"
 : "${NIGHT_LABFORK:=$HOME/d2d-lab/fork}" "${NIGHT_ENGINE:=d2d.line20261209-e882f88b-linuxbuild}"
 : "${NIGHT_CFG:=bfaf8094fdc6}" "${NIGHT_BASE:=1767faa24}" "${NIGHT_MAX_LOAD:=2}"
