@@ -325,6 +325,7 @@
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
 | apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
+| waivers | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
 | finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -396,6 +397,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 24b9f9241 12-11 09:50 `Merge agent/waivers: Merge branch 'main' into waivers` (waivers)
+- 38c6358e1 12-11 09:46 `Merge branch 'main' into waivers` (-)
 - ec66c3e61 12-11 09:44 `Merge agent/aftg1: aftg1: whole-main verification after 0.1.8 group 1 (docs only)` (aftg1)
 - 9d9c690dd 12-11 09:44 `Merge agent/nightplan3: Merge branch 'main' into nightplan3` (nightplan3)
 - 283616d59 12-11 09:44 `Merge agent/finalsteps: docs-only: owner final-steps checklist for the 0.1.7 cut` (finalsteps)
@@ -404,6 +407,4 @@
 - 42efd38ab 12-11 09:36 `Merge branch 'main' into nightplan3` (-)
 - fc67d0457 12-11 09:36 `Merge branch 'main' into finalsteps` (-)
 - ec6283b93 12-11 09:36 `Merge branch 'main' into radverify` (-)
-- 4c485bbf5 12-11 09:30 `Merge agent/w-apiadd2: Merge origin/main` (w-apiadd2)
-- a661d0a8f 12-11 09:15 `Merge branch 'main' into aftg1` (-)
 <!-- statusgen:end -->
