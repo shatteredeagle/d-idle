@@ -323,6 +323,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7a0d563b5 12-10 19:54 `Merge agent/bake-slint: Merge branch 'main' into bake-slint` (bake-slint)
+- c024c9db5 12-10 19:53 `Merge branch 'main' into bake-slint` (-)
 - f5fa78941 12-10 19:52 `Merge agent/bake-gio: Merge branch 'main' into bakegio` (bake-gio)
 - 759eb3da1 12-10 19:51 `Merge branch 'main' into bakegio` (-)
 - b1dc013d3 12-10 19:51 `Merge agent/bake-flutter: Merge branch 'main' into bake-flutter` (bake-flutter)
@@ -331,6 +333,4 @@
 - 007f7bab5 12-10 19:43 `Merge branch 'main' into decomp80` (-)
 - b7a837077 12-10 19:32 `Merge agent/barbspec: Merge branch 'main' into barbspec` (barbspec)
 - c54c65ce0 12-10 19:31 `Merge branch 'main' into barbspec` (-)
-- 12312d695 12-10 19:30 `Merge agent/qtriage: Merge branch 'main' into qtriage` (qtriage)
-- 2c2f0b4b5 12-10 19:29 `Merge branch 'main' into qtriage` (-)
 <!-- statusgen:end -->
