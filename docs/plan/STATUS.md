@@ -310,6 +310,7 @@
 | lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
 | prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
+| councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -379,6 +380,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 06574443e 12-11 03:31 `Merge agent/councilverify: councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only)` (councilverify)
+- 37f5c5067 12-11 03:29 `Merge branch 'main' into councilverify` (-)
 - e7bc3db25 12-11 03:22 `Merge agent/w-routetable: Merge origin/main` (w-routetable)
 - ad50a8525 12-11 03:16 `Merge origin/main` (-)
 - 401e4a7cf 12-11 03:10 `Merge agent/w-dualwield: Merge branch 'main' into w-dualwield` (w-dualwield)
@@ -387,6 +390,4 @@
 - 996152de1 12-11 03:07 `Merge branch 'main' into prnext3` (-)
 - 032385601 12-11 03:06 `Merge agent/lp4fix: 57900: lp4 cap-count correction (docs only)` (lp4fix)
 - 2f3cbbe4f 12-11 03:04 `Merge branch 'main' into lp4fix` (-)
-- e019f6c9d 12-11 02:58 `Merge agent/lp4sme: Merge branch 'main' into TASK-57600` (lp4sme)
-- 4cec3f276 12-11 02:58 `Merge agent/resistq: Merge branch 'main' into resistq` (resistq)
 <!-- statusgen:end -->
