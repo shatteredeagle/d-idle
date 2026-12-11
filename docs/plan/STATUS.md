@@ -317,6 +317,7 @@
 | councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
 | councilfix | in-progress | - | `docs/upstream/drafts/council-rounds.md`<br>`docs/research/prnext3-council-rounds-2026-12-11.md`<br>`tools/emu/cf_council.py`<br>`tools/emu/cf_run.sh` | - |
 | g1val | in-progress | - | `docs/probes/group1-main-validation-2026-12-11.md` | - |
+| councilverify2 | in-progress | - | `docs/probes/council-rounds-reverification-2026-12-11.md`<br>`docs/probes/data/councilverify2/` | - |
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -388,6 +389,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1c74513f6 12-11 07:46 `Merge agent/councilverify2: docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only)` (councilverify2)
+- f89b02a8b 12-11 07:44 `Merge branch 'main' into councilverify2` (-)
 - 1429af878 12-11 07:16 `Merge agent/h6diag: docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G)` (h6diag)
 - 5ed639835 12-11 07:14 `Merge branch 'main' into h6diag` (-)
 - da868e41c 12-11 07:13 `Merge agent/lp4fix2: lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts)` (lp4fix2)
@@ -396,6 +399,4 @@
 - 6b7f0b580 12-11 04:40 `Merge branch 'main' into apiadd` (-)
 - c48a918bb 12-11 04:31 `Merge agent/councilfix: Merge branch 'main' into councilfix` (councilfix)
 - 713267543 12-11 04:29 `Merge branch 'main' into councilfix` (-)
-- 94c33c0c7 12-11 04:26 `Merge agent/w-lastchar: Merge branch 'main' into w-lastchar` (w-lastchar)
-- bd70a0f85 12-11 04:22 `Merge branch 'main' into w-lastchar` (-)
 <!-- statusgen:end -->
