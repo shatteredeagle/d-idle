@@ -2731,6 +2731,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - fcodesign: Flutter macOS .app codesign cause and ad-hoc resign recipe (TASK-54702, merged 2026-12-10, acceptance 3 of 3): Cause (V): the app CodeResources cdhash for App.framework is stale because that framework was re-signed after the app seal; frameworks verify alone. ... <!--sg:agent/fcodesign-->
 - w-act3b: Council target prefers the leaders (SU 26, 27, 29) over company units (TASK-52600, merged 2026-12-10, acceptance 2 of 2): runner.find prefers alive units whose super unique number is in Match.Prefer (Council leaders SU 26, 29 class 345 and 27 class 346, table councilLeaders in act3.go); company units are the fallback. ... <!--sg:agent/w-act3b-->
 - readme016: README download section names 0.1.6 rc (TASK-54704, merged 2026-12-10, acceptance 1 of 1): README download section updated for the 0.1.6 pre-release; docs only, not verified live. <!--sg:agent/readme016-->
+- drillsteps: owner steps to install 0.1.5 on the Neo for the update drill (TASK-54705, merged 2026-12-10, acceptance 1 of 1): Owner steps for installing 0.1.5 on the Neo, throwaway-data path recommended; docs only, not verified on a Neo. <!--sg:agent/drillsteps-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

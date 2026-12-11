@@ -285,6 +285,7 @@
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
 | readme016 | proposed | - | `README.md` | - |
+| drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -355,7 +356,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 92a1d85d0 12-10 23:41 `Merge agent/drillsteps: docs-only: owner steps to install 0.1.5 on the Neo for the update drill` (drillsteps)
 - 7f9a59ddb 12-10 23:41 `Merge agent/readme016: README download section: 0.1.6 rc (docs only)` (readme016)
+- e12a303b8 12-10 23:39 `Merge branch 'main' into drillsteps` (-)
 - 417b13cb7 12-10 23:39 `Merge branch 'main' into readme016` (-)
 - bf02c1480 12-10 23:31 `Merge agent/w-act3b: Merge branch 'main' into w-act3b` (w-act3b)
 - 1a6574feb 12-10 23:30 `Merge branch 'main' into w-act3b` (-)
@@ -363,6 +366,4 @@
 - 18753e6c4 12-10 23:19 `Merge branch 'main' into fcodesign` (-)
 - dc090506a 12-10 23:08 `Merge agent/w-act3: Merge branch 'main' into w-act3` (w-act3)
 - 75fb5a2e8 12-10 23:06 `Merge branch 'main' into w-act3` (-)
-- 956cc5c27 12-10 23:04 `Merge agent/flutterpack: Merge branch 'main' into flutterpack` (flutterpack)
-- 1b1b04669 12-10 23:03 `Merge branch 'main' into flutterpack` (-)
 <!-- statusgen:end -->
