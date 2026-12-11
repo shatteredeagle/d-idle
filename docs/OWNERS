@@ -588,6 +588,7 @@ docs/research/pn2-gidbinn-guardian-2026-12-10.md  credit-runner  prnext2
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  councilfix
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  prnext3
+docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
@@ -627,6 +628,7 @@ docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  gidgfix
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
+docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch.md  credit-runner  apiadd
@@ -1064,6 +1066,7 @@ tools/emu/pn2_gidpack.py  credit-runner  prnext2
 tools/emu/pn3_*  credit-runner  prnext3
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
+tools/emu/rs4_*  credit-runner  prnext4
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
