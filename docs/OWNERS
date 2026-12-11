@@ -371,12 +371,14 @@ docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
+docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2
 docs/probes/council-rounds-verification-2026-12-11.md  credit-runner  councilverify
 docs/probes/dangerscore-2026-12.md  credit-runner  dangerscore
 docs/probes/dangerscore-2026-12.rows.json  credit-runner  dangerscore
 docs/probes/data/councilverify/  credit-runner  councilverify
 docs/probes/data/councilverify2/  credit-runner  councilverify2
+docs/probes/data/councilverify3/  credit-runner  councilverify3
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
