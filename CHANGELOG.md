@@ -46,6 +46,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into sme3145 <!--sg:agent/sme3145-->
+- gearplan: gear cache schema 2 plan (docs only) <!--sg:agent/gearplan-->
+- Merge branch 'main' into w-act4 <!--sg:agent/w-act4-->
+- Merge branch 'main' into slintpack <!--sg:agent/slintpack-->
+- Merge branch 'main' into meshfix <!--sg:agent/meshfix-->
+- macrerun: Slint vs Flutter real Mac window re-run (docs and experiments only) <!--sg:agent/macrerun-->
 - Merge branch 'main' into rung <!--sg:agent/rung-->
 - Merge origin/main <!--sg:agent/w-hop-->
 - Merge origin/main <!--sg:agent/w-buildstamp-->

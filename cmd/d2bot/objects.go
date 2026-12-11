@@ -102,10 +102,11 @@ var objSpecs = map[string]objSpec{
 	// V decomp74 B3 (class V, role V run): the stairs out of Travincal. See objOperableMode.
 	"Durance stairs": {quest.ObjDuranceStairs, objLeave, ""},
 	// Acts 4 and 5. Classes V (objects.txt, docs/act4.md and act5.md), roles S (Kolbot), every click U live.
-	ForgePlaceObject: {quest.ObjHellforge, objPlace, quest.ItemSoulstone},
-	ForgeSmashObject: {quest.ObjHellforge, objSmash, ""},
-	anyaObject:       {quest.ObjFrozenAnya, objClick, ""},
-	"Anya's portal":  {quest.ObjRedPortal, objLeave, ""}, // S Kolbot: class 60 in Harrogath (not the Act 3 portal, 342)
+	ForgePlaceObject:   {quest.ObjHellforge, objPlace, quest.ItemSoulstone},
+	ForgeSmashObject:   {quest.ObjHellforge, objSmash, ""},
+	anyaObject:         {quest.ObjFrozenAnya, objClick, ""},
+	"Harrogath portal": {quest.ObjHarrogath, objLeave, ""}, // V name "Harrogath", click works after Tyrael's talk (V run decomp73 Q7-Q10)
+	"Anya's portal":    {quest.ObjRedPortal, objLeave, ""}, // S Kolbot: class 60 in Harrogath (not the Act 3 portal, 342)
 	// Act 1 (docs/quest.md check 7): classes 30, 26 are U (objects.txt names not re-read), 60 is S (Kolbot RedPortal), 473 V.
 	"Tree of Inifuss": {quest.ObjTreeInifuss, objClick, ""},
 	"Tristram portal": {quest.ObjRedPortal, objLeave, ""},
