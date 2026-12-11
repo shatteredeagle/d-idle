@@ -380,14 +380,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aab0df9e7 12-11 03:34 `Merge agent/w-baalrestart: Merge branch 'main' into baalrestart` (w-baalrestart)
+- 213895f99 12-11 03:31 `Merge branch 'main' into baalrestart` (-)
 - 06574443e 12-11 03:31 `Merge agent/councilverify: councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only)` (councilverify)
 - 37f5c5067 12-11 03:29 `Merge branch 'main' into councilverify` (-)
+- 8c1122870 12-11 03:27 `Merge origin/main` (-)
 - e7bc3db25 12-11 03:22 `Merge agent/w-routetable: Merge origin/main` (w-routetable)
 - ad50a8525 12-11 03:16 `Merge origin/main` (-)
 - 401e4a7cf 12-11 03:10 `Merge agent/w-dualwield: Merge branch 'main' into w-dualwield` (w-dualwield)
 - 063c02de6 12-11 03:10 `Merge agent/prnext3: Merge branch 'main' into prnext3` (prnext3)
 - ff81bdb29 12-11 03:07 `Merge branch 'main' into w-dualwield` (-)
-- 996152de1 12-11 03:07 `Merge branch 'main' into prnext3` (-)
-- 032385601 12-11 03:06 `Merge agent/lp4fix: 57900: lp4 cap-count correction (docs only)` (lp4fix)
-- 2f3cbbe4f 12-11 03:04 `Merge branch 'main' into lp4fix` (-)
 <!-- statusgen:end -->
