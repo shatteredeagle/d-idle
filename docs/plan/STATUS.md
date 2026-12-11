@@ -327,6 +327,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 630ed33df 12-10 20:35 `Merge agent/mercsell: Merge branch 'main' into mercsell` (mercsell)
+- 198f65019 12-10 20:33 `Merge branch 'main' into mercsell` (-)
 - e79b8a3f7 12-10 20:30 `Merge agent/g1meaning: Merge branch 'main' into g1meaning` (g1meaning)
 - 6017a1835 12-10 20:28 `Merge branch 'main' into g1meaning` (-)
 - 157ea6a72 12-10 20:26 `Merge agent/standin: Merge branch 'main' into standin` (standin)
@@ -335,6 +337,4 @@
 - 339fbed82 12-10 20:21 `Merge branch 'main' into m4evid` (-)
 - 37ef1711a 12-10 20:20 `Merge agent/andystall: Merge branch 'main' into andystall` (andystall)
 - 991d95d1e 12-10 20:19 `Merge branch 'main' into andystall` (-)
-- ca9331362 12-10 20:17 `Merge agent/slintrisk: Merge branch 'main' into slintrisk` (slintrisk)
-- 9bfd96524 12-10 20:17 `Merge agent/flutmac: Merge branch 'main' into flutmac` (flutmac)
 <!-- statusgen:end -->
