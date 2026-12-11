@@ -28,7 +28,7 @@ est() { TZ=America/New_York pt_date "$@"; }
 if [ -d "$RUN/out" ] && [ -n "$(ls -A "$RUN/out" 2>/dev/null)" ]; then
 	die "$RUN/out is not empty (a finished or stale run). Move it, then retry: mv $RUN $RUN-$(est +%m%d)-old"
 fi
-echo "$SOAK_SHA  $SOAK_BUNDLE" | sha256sum -c - >/dev/null || die "bundle sha mismatch"
+[ "$(pt_sha256 "$SOAK_BUNDLE" | cut -d' ' -f1)" = "$SOAK_SHA" ] || die "bundle sha mismatch"
 
 # resolve the start
 START=${START_AT:-00:00}

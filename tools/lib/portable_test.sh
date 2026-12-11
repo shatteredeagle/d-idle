@@ -35,6 +35,15 @@ for mode in native fallback; do
 	sleep 5 & q=$!; a=$(pt_starttime $q); b=$(pt_starttime $q)
 	[ -n "$a" ] && [ "$a" = "$b" ] && ok "$mode: pt_starttime stable ($a)" || bad "$mode: starttime '$a' '$b'"
 	kill $q; wait $q 2>/dev/null; pt_starttime $q >/dev/null 2>&1; [ $? != 0 ] && ok "$mode: pt_starttime fails for a dead pid" || bad "$mode: dead pid"
+	# sha256: sha256sum format, same hash on every path; file, stdin, several files
+	printf abc > "$here/.pt_h.$$"; want=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+	[ "$(pt_sha256 "$here/.pt_h.$$")" = "$want  $here/.pt_h.$$" ] && ok "$mode: pt_sha256 file" || bad "$mode: sha256 file '$(pt_sha256 "$here/.pt_h.$$")'"
+	[ "$(pt_sha256 < "$here/.pt_h.$$")" = "$want  -" ] && ok "$mode: pt_sha256 stdin" || bad "$mode: sha256 stdin"
+	[ "$(pt_sha256 "$here/.pt_h.$$" "$here/.pt_h.$$" | wc -l | tr -d ' ')" = 2 ] && ok "$mode: pt_sha256 two files" || bad "$mode: sha256 two"
+	rm -f "$here/.pt_h.$$"
+	# loadavg: a given file is passed through; the default yields three numbers
+	echo "0.50 0.40 0.30 1/200 999" > "$here/.pt_l.$$"; [ "$(pt_loadavg "$here/.pt_l.$$")" = "0.50 0.40 0.30 1/200 999" ] && ok "$mode: pt_loadavg file passthrough" || bad "$mode: loadavg file"; rm -f "$here/.pt_l.$$"
+	l=$(pt_loadavg | cut -d' ' -f1-3); echo "$l" | grep -Eq '^[0-9]+([.,][0-9]+)? [0-9]+([.,][0-9]+)? [0-9]+([.,][0-9]+)?$' && ok "$mode: pt_loadavg default ($l)" || bad "$mode: loadavg default '$l'"
 	[ "$(pt_nproc)" -ge 1 ] 2>/dev/null && ok "$mode: pt_nproc" || bad "$mode: nproc"
 done
 echo; [ $fails = 0 ] && echo "portable_test: all ok" || { echo "portable_test: $fails FAILED"; exit 1; }
