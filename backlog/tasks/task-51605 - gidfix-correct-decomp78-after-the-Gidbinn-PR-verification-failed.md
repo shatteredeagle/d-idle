@@ -25,6 +25,7 @@ owns:
   - "tools/emu/d78_gid.py"
 exclusive: []
 contracts: []
+result: "decomp78 drop-trigger claim retracted (only class-407 units carry record 0x11); PR candidate dropped; audit and bot check in the correction doc. Docs only, nothing run, not verified live."
 ---
 
 ## Description
