@@ -339,6 +339,7 @@ docs/probes/andyrecert-runbook.md  credit-runner  nightv2
 docs/probes/andystage-2026-12-05.md  credit-runner  andystage
 docs/probes/arena-gates-2026-12-04.md  credit-runner  arenagates
 docs/probes/awaydensity-2026-12.md  credit-runner  awaydensity
+docs/probes/baal-credit-pr-verification-2026-12-10.md  credit-runner  baalverify
 docs/probes/baal-unlock-synthetic-2026-12-10.md  credit-runner  g7synth
 docs/probes/barbarian-levers-2026-12-06.md  live-agent  barbsmelevers
 docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill
@@ -408,6 +409,7 @@ docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
+docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
 docs/process/mac-lab.md  live-agent  maclab
@@ -494,6 +496,7 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/gear-schema2-reextract-2026-12-10.md  credit-runner  gearschema
+docs/research/gidpr-gidbinn-verdict-2026-12-10.md  credit-runner  gidpr
 docs/research/glossary-proposals-2026-12-10.md  credit-runner  glossprop
 docs/research/hardcore-variables-scope-2026-12-10.md  credit-runner  hcscope
 docs/research/lab-storage-cleanup-log-2026-12-10.md  credit-runner  storagesurvey
@@ -533,6 +536,7 @@ docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalpr
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
+docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidpr
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 internal/boss  credit-runner  stage2
