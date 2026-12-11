@@ -237,7 +237,7 @@ static void txc(int face, int size, float xc, float cy, const char *s, Color c, 
 // ---- widget: panel (rounded gradient box with border, shadow and halo through one fragment shader)
 static Shader psh;
 static Texture2D white;
-static int uSz, uPad, uRad, uBw, uGlow, uShadow, uTm, uTop, uBot, uBor, uGlc;
+static int uTint, uSz, uPad, uRad, uBw, uGlow, uShadow, uTm, uTop, uBot, uBor, uGlc;
 static void setv4(int loc, Color c) { float v[4] = {c.r / 255.f, c.g / 255.f, c.b / 255.f, c.a / 255.f}; SetShaderValue(psh, loc, v, SHADER_UNIFORM_VEC4); }
 static void setf(int loc, float f) { SetShaderValue(psh, loc, &f, SHADER_UNIFORM_FLOAT); }
 static void rr(float x, float y, float w, float h, float r, Color top, Color bot, Color border, float bw, float shadow, Color glowc, float glow) {
@@ -245,7 +245,7 @@ static void rr(float x, float y, float w, float h, float r, Color top, Color bot
 	BeginShaderMode(psh);
 	float sz[2] = {w, h};
 	SetShaderValue(psh, uSz, sz, SHADER_UNIFORM_VEC2);
-	setf(uPad, pad); setf(uRad, r); setf(uBw, bw); setf(uGlow, glow); setf(uShadow, shadow); setf(uTm, (float)gT);
+	setf(uTint, 0); setf(uPad, pad); setf(uRad, r); setf(uBw, bw); setf(uGlow, glow); setf(uShadow, shadow); setf(uTm, (float)gT);
 	setv4(uTop, top); setv4(uBot, bot); setv4(uBor, border); setv4(uGlc, glowc);
 	DrawTexturePro(white, (Rectangle){0, 0, 4, 4}, (Rectangle){x - pad, y - pad, w + 2 * pad, h + 2 * pad}, (Vector2){0, 0}, 0, WHITE);
 	EndShaderMode();
@@ -259,7 +259,7 @@ static void bar(float x, float y, float w, float h, float frac, Color a, Color b
 }
 static void icon(int kind, float cx, float cy, float s, Color c) { // simple geometric stand-ins for the vector icons (no icon font in the toolbox)
 	switch (kind) {
-	case 0: rr(cx - s / 2, cy - s / 2, s, s, s / 2, BLANK, BLANK, c, 1.6f, 0, BLANK, 0); break;      // ring
+	case 0: DrawRing((Vector2){cx, cy}, s / 2 - 1.6f, s / 2, 0, 360, 28, c); break;                  // ring
 	case 1: DrawPolyLinesEx((Vector2){cx, cy}, 4, s * 0.62f, 0, 1.6f, c); break;                    // diamond (jewel, amulet)
 	case 2: rr(cx - s * .42f, cy - s * .42f, s * .84f, s * .84f, 3, BLANK, BLANK, c, 1.6f, 0, BLANK, 0); break; // shield / armor
 	case 3: DrawLineEx((Vector2){cx - s * .4f, cy + s * .4f}, (Vector2){cx + s * .4f, cy - s * .4f}, 2.2f, c); break; // blade
@@ -282,31 +282,46 @@ static void label_line(float x, float y, float w, const char *title) { // Cinzel
 #define GX 24
 #define GY 182
 static float maxScroll(void) { return (NCELLS / COLS) * PY - (H - GY) - 8 + 8; }
-static void draw_cell(int i, float x, float y, int hot) {
+static int kind_of(const Item *it) {
+	return !strcmp(it->kind, "jewel") || !strcmp(it->kind, "amulet") ? 1 : !strcmp(it->kind, "ring") ? 0 : !strcmp(it->kind, "shield") ? 2 : !strcmp(it->kind, "boots") ? 4 : 3;
+}
+// Pass 1: every visible cell background in ONE draw call (uniforms set once, border colour in the vertex tint). One draw call per cell
+// cost about 0.3 ms each through Apple's GL, which made a scroll frame 44 ms (docs: "first version").
+static void cells_background(int r0, int r1) {
+	BeginShaderMode(psh);
+	float sz[2] = {CW, CH};
+	SetShaderValue(psh, uSz, sz, SHADER_UNIFORM_VEC2);
+	setf(uTint, 1); setf(uPad, 2); setf(uRad, 8); setf(uBw, 1); setf(uGlow, 0); setf(uShadow, 0); setf(uTm, 0);
+	setv4(uTop, HEX(0x211D18)); setv4(uBot, HEX(0x14110E)); setv4(uBor, WHITE); setv4(uGlc, BLANK);
+	for (int r = r0; r <= r1 && r * COLS < NCELLS; r++)
+		for (int c = 0; c < COLS; c++) {
+			int i = r * COLS + c;
+			Item *it = &items[i % nitems];
+			Color b = it->q >= 4 ? A(RARITY[it->q], 110) : LINE;
+			DrawTexturePro(white, (Rectangle){0, 0, 4, 4}, (Rectangle){GX + c * PX - 2, GY + r * PY - scrollY - 2, CW + 4, CH + 4}, (Vector2){0, 0}, 0, b);
+		}
+	EndShaderMode();
+}
+// Pass 2: icons, names and badges with the default shader (text quads batch by font texture).
+static void cell_contents(int i, float x, float y) {
 	Item *it = &items[i % nitems];
 	Color rc = RARITY[it->q];
-	int fancy = it->q >= 4;
-	Color top = fancy ? (Color){0x2a, 0x24, 0x18, 255} : HEX(0x211D18);
-	rr(x, y, CW, CH, 8, top, HEX(0x14110E), hot ? GOLDB : (fancy ? A(rc, 90) : LINE), hot ? 1.5f : 1, 0, rc, hot ? 0.9f : 0);
-	int k = !strcmp(it->kind, "jewel") || !strcmp(it->kind, "amulet") ? 1 : !strcmp(it->kind, "ring") ? 0 :
-		!strncmp(it->kind, "weapon", 6) || !strcmp(it->kind, "sword") || !strcmp(it->kind, "axe") ? 3 : !strcmp(it->kind, "armor") || !strcmp(it->kind, "shield") ? 2 : 4;
-	icon(k, x + CW / 2, y + 36, 26, it->ident ? rc : MUTE);
-	// name, two lines max, greedy word wrap at 104 px
+	icon(kind_of(it), x + CW / 2, y + 36, 26, it->ident ? rc : MUTE);
 	char l1[48] = "", l2[48] = "", t[48];
 	strcpy(t, it->ident ? it->name : "Unidentified");
 	char *w = strtok(t, " ");
-	int second = 0;
+	int second = 0; // greedy word wrap, two lines at most, 100 px wide
 	while (w) {
 		char tryl[96];
 		snprintf(tryl, sizeof tryl, "%s%s%s", second ? l2 : l1, (second ? l2 : l1)[0] ? " " : "", w);
 		if (!second && tw(SEMI, 11, tryl, 0) > 100) { second = 1; snprintf(tryl, sizeof tryl, "%s", w); }
-		strncpy(second ? l2 : l1, tryl, 47);
+		snprintf(second ? l2 : l1, 48, "%s", tryl);
 		w = strtok(NULL, " ");
 	}
 	Color nc = it->ident ? rc : DIM;
 	if (l2[0]) { txc(SEMI, 11, x + CW / 2, y + CH - 28, l1, nc, 0); txc(SEMI, 11, x + CW / 2, y + CH - 14, l2, nc, 0); }
 	else txc(SEMI, 11, x + CW / 2, y + CH - 14, l1, nc, 0);
-	if (!it->ident) { rr(x + 7, y + 7, 16, 16, 8, GOLDC, GOLDC, BLANK, 0, 0, BLANK, 0); txc(SEMI, 11, x + 15, y + 15, "?", ON_GOLD, 0); }
+	if (!it->ident) { DrawCircleV((Vector2){x + 15, y + 15}, 8, GOLDC); txc(SEMI, 11, x + 15, y + 15, "?", ON_GOLD, 0); }
 	if (i % 7 == 4) txr(SEMI, 10, x + CW - 8, y + 12, "ETH", MUTE, 0.6f);
 }
 static int cell_at(float mx, float my) {
@@ -490,11 +505,14 @@ static void vault_view(const Hero *h) {
 	rlDrawRenderBatchActive();
 	BeginScissorMode(0, (int)(GY * S), (int)(W * S), (int)((H - GY) * S));
 	int r0 = (int)(scrollY / PY), r1 = (int)((scrollY + H - GY) / PY) + 1;
+	cells_background(r0, r1);
 	for (int r = r0; r <= r1 && r * COLS < NCELLS; r++)
-		for (int c2 = 0; c2 < COLS; c2++) {
-			int i = r * COLS + c2;
-			draw_cell(i, GX + c2 * PX, GY + r * PY - scrollY, i == hoverCell);
-		}
+		for (int c2 = 0; c2 < COLS; c2++) cell_contents(r * COLS + c2, GX + c2 * PX, GY + r * PY - scrollY);
+	if (hoverCell >= 0) { // the hovered cell gets its own halo draw on top
+		float x = GX + (hoverCell % COLS) * PX, y = GY + (hoverCell / COLS) * PY - scrollY;
+		rr(x, y, CW, CH, 8, HEX(0x211D18), HEX(0x14110E), GOLDB, 1.5f, 0, RARITY[items[hoverCell % nitems].q], 0.9f);
+		cell_contents(hoverCell, x, y);
+	}
 	EndScissorMode();
 	float tr = (H - GY) / (float)((NCELLS / COLS) * PY), th = fmaxf(30, (H - GY - 8) * tr);
 	rr(1250, GY + (scrollY / maxScroll()) * (H - GY - 8 - th), 5, th, 2.5f, LINE_S, LINE_S, BLANK, 0, 0, BLANK, 0);
@@ -533,8 +551,13 @@ static void draw_ui(const Hero *h) {
 
 int main(int argc, char **argv) {
 	double t0 = mono();
+	{ // inside a .app the shader and fonts sit in Contents/Resources
+		char rp[600];
+		snprintf(rp, sizeof rp, "%s../Resources", GetApplicationDirectory());
+		if (DirectoryExists(rp)) ChangeDirectory(rp);
+	}
 	const char *shot = NULL, *bench = NULL;
-	int quitMs = 0, offscreen = 0, cont = 0, effects = 1;
+	int quitMs = 0, offscreen = 0, cont = 0, effects = 1, glowFps = 0;
 	float idleSec = 0;
 	for (int i = 1; i < argc; i++) {
 		if (!strcmp(argv[i], "--api") && i + 1 < argc) apiAddr = argv[++i];
@@ -546,6 +569,7 @@ int main(int argc, char **argv) {
 		else if (!strcmp(argv[i], "--quit-ms") && i + 1 < argc) quitMs = atoi(argv[++i]);
 		else if (!strcmp(argv[i], "--idle") && i + 1 < argc) idleSec = atof(argv[++i]);
 		else if (!strcmp(argv[i], "--cont")) cont = 1;
+		else if (!strcmp(argv[i], "--glow-fps") && i + 1 < argc) glowFps = atoi(argv[++i]);
 		else if (!strcmp(argv[i], "--no-effects")) effects = 0;
 		else if (!strcmp(argv[i], "--scroll") && i + 1 < argc) scrollY = atof(argv[++i]);
 	}
@@ -574,7 +598,7 @@ int main(int argc, char **argv) {
 	white = LoadTextureFromImage(wi); UnloadImage(wi);
 	psh = LoadShader(NULL, "panel.fs");
 	uSz = GetShaderLocation(psh, "sz"); uPad = GetShaderLocation(psh, "pad"); uRad = GetShaderLocation(psh, "rad"); uBw = GetShaderLocation(psh, "bw");
-	uGlow = GetShaderLocation(psh, "glow"); uShadow = GetShaderLocation(psh, "shadow"); uTm = GetShaderLocation(psh, "tm");
+	uTint = GetShaderLocation(psh, "tint"); uGlow = GetShaderLocation(psh, "glow"); uShadow = GetShaderLocation(psh, "shadow"); uTm = GetShaderLocation(psh, "tm");
 	uTop = GetShaderLocation(psh, "ctop"); uBot = GetShaderLocation(psh, "cbot"); uBor = GetShaderLocation(psh, "cborder"); uGlc = GetShaderLocation(psh, "cglow");
 	if (psh.id == 0 || uSz < 0) { fprintf(stderr, "shader failed\n"); return 4; }
 	static const int sizes[3][8] = {{11, 12, 13, 14, 15, 0, 0, 0}, {10, 11, 13, 14, 15, 17, 0, 0}, {13, 14, 17, 18, 22, 30, 0, 0}};
@@ -614,11 +638,12 @@ int main(int argc, char **argv) {
 		int hc = view == 1 ? cell_at(m.x, m.y) : -1;
 		if (hc != hoverCell) { hoverCell = hc; hoverSince = mono() - (shot ? 1 : 0); }
 		if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && m.y < 59) view = m.x < 228 ? 0 : m.x < 296 ? 1 : 2;
-		int focused = IsWindowFocused() || haveMouseOv;
+		int focused = IsWindowFocused();
 		int animating = effects && focused && hoverCell >= 0 && view == 1; // glow runs only on the hovered cell and tooltip, and only while focused
 		if (shot) gT = 0.5; // fixed halo phase so two renders can be compared
 		else if (animating) gT += GetFrameTime();
 		if (!cont) { if (animating || (hoverCell >= 0 && mono() - hoverSince < 0.45)) DisableEventWaiting(); else EnableEventWaiting(); }
+		if (glowFps) SetTargetFPS(animating ? glowFps : 0); // cap the halo animation; 0 = vsync only
 		Hero h;
 		pthread_mutex_lock(&heroMu); h = hero; pthread_mutex_unlock(&heroMu);
 		if (offscreen) { BeginTextureMode(rt); rlPushMatrix(); rlScalef(S, S, 1); draw_ui(&h); rlPopMatrix(); EndTextureMode(); BeginDrawing(); ClearBackground(BG); DrawTexturePro(rt.texture, (Rectangle){0, 0, rt.texture.width, -rt.texture.height}, (Rectangle){0, 0, W, H}, (Vector2){0, 0}, 0, WHITE); }
@@ -641,7 +666,7 @@ int main(int argc, char **argv) {
 		last = ne;
 		if (shot && framesDrawn >= 6) break;
 		if (idleSec > 0) {
-			if (now >= rssNext) { printf("RSS t=%.0fs %ld kB sse=%d frames=%d focused=%d cpu_s=%.3f\n", now, rss_kb(), atomic_load(&sseCount), framesDrawn, IsWindowFocused(), cpu_s() - cpu0); rssNext += 10; }
+			if (now >= rssNext) { printf("RSS t=%.0fs %ld kB sse=%d frames=%d focused=%d cpu_s=%.3f\n", now, rss_kb(), atomic_load(&sseCount), framesDrawn, IsWindowFocused(), cpu_s() - cpu0); rssNext += 5; }
 			if (now >= idleSec) break;
 		}
 	}
