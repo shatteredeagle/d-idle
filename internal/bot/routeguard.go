@@ -402,7 +402,9 @@ func (r *Runner) routeGuardHop(s *d2.Snapshot, h, cur int) error {
 	if !task.AreaGuarded(task.Area(h)) {
 		return nil
 	}
-	if why := r.hopGuardWhy(s, h, cur); why != "" {
+	why := r.hopGuardWhy(s, h, cur)
+	r.probeRoadEntry(s, h, cur, why)
+	if why != "" {
 		return r.refuse(fmt.Errorf("%w: %s (%d): route guard (%s)", errAreaGated, r.areaName(h), h, why))
 	}
 	return nil
