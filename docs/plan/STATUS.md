@@ -230,6 +230,8 @@
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
 | w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
+| w-act5 | proposed | - | `internal/boss/waves.go`<br>`internal/boss/act5.go`<br>`internal/boss/waves_test.go`<br>`internal/boss/sim_test.go` | - |
+| wseals | proposed | - | `internal/boss/seals.go`<br>`internal/boss/seals_alive_test.go`<br>`internal/boss/sim_test.go`<br>`internal/boss/act4_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
@@ -362,14 +364,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d90eae0b7 12-11 01:25 `Merge agent/w-seals: Merge origin/main` (w-seals)
+- 60946fd4b 12-11 01:20 `Merge origin/main` (-)
+- daf1400c5 12-11 01:15 `Merge agent/w-act5: Merge origin/main` (w-act5)
+- 7ad4d1e0d 12-11 01:15 `Merge agent/ideas4: Merge branch 'main' into ideas4` (ideas4)
+- 69198f17a 12-11 01:10 `Merge origin/main` (-)
+- 5aafee603 12-11 01:09 `Merge branch 'main' into ideas4` (-)
 - fb3e30b1e 12-11 01:04 `Merge agent/w-gidskip: Merge branch 'main' into gidskip` (w-gidskip)
 - e1bc4aac5 12-11 01:02 `Merge branch 'main' into gidskip` (-)
 - 9649d51e7 12-11 01:01 `Merge agent/gidgverify: docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES` (gidgverify)
 - 6244bc443 12-11 00:58 `Merge origin/main` (-)
-- 7534149b8 12-11 00:58 `Merge branch 'main' into gidgverify` (-)
-- 7a993a0f0 12-11 00:55 `Merge agent/w-act2chain: Merge origin/main` (w-act2chain)
-- e9c17aac2 12-11 00:50 `Merge origin/main` (-)
-- 0bb3d761e 12-11 00:40 `Merge agent/w-act3chain: Merge origin/main` (w-act3chain)
-- 8f159338d 12-11 00:35 `Merge origin/main` (-)
-- 9dee5e16d 12-11 00:35 `Merge agent/w-act3chain into agent/w-gidskip; quest goldens regenerated (Ormus hand-in plus autoStart never)` (w-act3chain)
 <!-- statusgen:end -->
