@@ -322,6 +322,7 @@
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | h6diag | proposed | - | `docs/probes/soak-h6-blood-raven-2026-12-11.md` | - |
 | h6stall | proposed | - | `docs/probes/standin-soaks-h6-stall-2026-12-11.md` | - |
+| aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
 | apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
 | radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
@@ -395,14 +396,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ec66c3e61 12-11 09:44 `Merge agent/aftg1: aftg1: whole-main verification after 0.1.8 group 1 (docs only)` (aftg1)
 - 9d9c690dd 12-11 09:44 `Merge agent/nightplan3: Merge branch 'main' into nightplan3` (nightplan3)
 - 283616d59 12-11 09:44 `Merge agent/finalsteps: docs-only: owner final-steps checklist for the 0.1.7 cut` (finalsteps)
 - 6d2d21dba 12-11 09:43 `Merge agent/radverify: docs-only: Radament search PR verification, PASS WITH CHANGES (text only)` (radverify)
+- 63d783f56 12-11 09:36 `Merge branch 'main' into aftg1` (-)
 - 42efd38ab 12-11 09:36 `Merge branch 'main' into nightplan3` (-)
 - fc67d0457 12-11 09:36 `Merge branch 'main' into finalsteps` (-)
 - ec6283b93 12-11 09:36 `Merge branch 'main' into radverify` (-)
 - 4c485bbf5 12-11 09:30 `Merge agent/w-apiadd2: Merge origin/main` (w-apiadd2)
-- 14c562609 12-11 09:11 `Merge branch 'main' into nightplan3` (-)
-- f2b3b76cf 12-11 09:09 `Merge branch 'main' into radverify` (-)
-- 0cb42acfd 12-11 09:02 `Merge origin/main` (-)
+- a661d0a8f 12-11 09:15 `Merge branch 'main' into aftg1` (-)
 <!-- statusgen:end -->
