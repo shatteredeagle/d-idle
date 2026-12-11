@@ -631,7 +631,9 @@ docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
+docs/watch-api.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apiadd
+docs/watch.md  credit-runner  apiadd2
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
@@ -759,6 +761,7 @@ internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
 internal/buildlint/  credit-runner  buildlint8
+internal/charsel  credit-runner  apiadd2
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  live-agent  palskills
@@ -1000,6 +1003,7 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch  credit-runner  apiadd
+internal/watch  credit-runner  apiadd2
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/glance.go  live-agent  wpark
