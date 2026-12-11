@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"math"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -12,6 +13,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -207,8 +209,11 @@ func TestPacingEndToEnd(t *testing.T) {
 		t.Fatal(err)
 	}
 	fr.Feed = mux.FeedPath
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	// the wall limit is an upper bound for a starved box, not a measurement: the run ends at a frame count
+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 	defer cancel()
+	var draws atomic.Int64 // what the writer got done, to tell a starved box from a pacing bug
+	began := time.Now()
 	// the d2d side: draws at 60 Hz, publishes every `every`-th draw as framefeed would (every read from the lease line
 	// is not visible here, so the writer follows the sampler's own choice)
 	go func() {
@@ -219,6 +224,7 @@ func TestPacingEndToEnd(t *testing.T) {
 		defer tk.Stop()
 		for draw := uint64(1); ctx.Err() == nil; draw++ {
 			<-tk.C
+			draws.Store(int64(draw))
 			every := uint64(max(1, fr.Stats.everyHint.Load()))
 			if draw%every == 0 {
 				pix[int(draw)%len(pix)]++ // a different picture each frame
@@ -239,12 +245,16 @@ func TestPacingEndToEnd(t *testing.T) {
 	rd := bufio.NewReader(resp.Body)
 	var at []time.Time
 	var game []int64
-	end := time.Now().Add(8 * time.Second)
-	for time.Now().Before(end) {
+	var divs []int64 // the sampler divisor seen with each frame
+	for len(at) < 160 {
 		gms, n := int64(-1), 0
 		for {
 			l, err := rd.ReadString('\n')
 			if err != nil {
+				if ctx.Err() != nil && len(at) > 0 { // the upper bound hit: judge what arrived
+					n = -1
+					break
+				}
 				t.Fatal(err)
 			}
 			if l == "\r\n" && n > 0 {
@@ -257,10 +267,14 @@ func TestPacingEndToEnd(t *testing.T) {
 				n, _ = strconv.Atoi(strings.TrimSpace(v))
 			}
 		}
+		if n < 0 {
+			break
+		}
 		rd.Discard(n + 2)
 		at, game = append(at, time.Now()), append(game, gms)
+		divs = append(divs, fr.Stats.everyHint.Load())
 	}
-	at, game = at[len(at)/4:], game[len(game)/4:] // skip the start (divisor settling)
+	at, game, divs = at[len(at)/4:], game[len(game)/4:], divs[len(divs)/4:] // skip the start (divisor settling)
 	var wall, gg []float64
 	for i := 1; i < len(at); i++ {
 		wall = append(wall, ms(at[i].Sub(at[i-1])))
@@ -273,9 +287,32 @@ func TestPacingEndToEnd(t *testing.T) {
 	if every < 2 {
 		t.Fatalf("divisor %d on a 60 Hz source at -fps 25", every)
 	}
+	// Frames are published on the d2d draw grid, so whatever the box does, every game-time gap is a whole number of
+	// draw intervals (the divisor may back off mid-run): nothing lands in between. This holds under any load; a
+	// sampler that stamped frames off the grid breaks it.
+	step := 1000.0 / 60
 	for _, g := range gg {
-		if int(g) != int(gg[0]) && int(g) != 2*int(gg[0]) { // a skipped frame doubles a gap, nothing in between
-			t.Fatalf("uneven game-time spacing: %v", gg)
+		k := math.Round(g / step)
+		if k < 1 || math.Abs(g-k*step) > 1.5 { // 1 ms of integer rounding at each end
+			t.Fatalf("game-time gap %v is off the %.1f ms publish grid: %v", g, step, gg)
+		}
+	}
+	// Only gaps between frames under one unchanged divisor count: the sampler backs off under load, and the gap
+	// across a change is a mix of two steps.
+	var steady []float64
+	for i := 1; i < len(divs); i++ {
+		if i >= 2 && divs[i] == divs[i-1] && divs[i] == divs[i-2] { // the hint is read after the frame, so demand two quiet steps
+			steady = append(steady, gg[i-1]/(float64(divs[i])*1000/60))
+		}
+	}
+	// The strict even-cadence claim (gaps of one step or two) needs a box that kept the 60 Hz writer on time: the
+	// writer's own draw count is the ratio against the wall clock that says so.
+	if want := time.Since(began).Seconds() * 60; float64(draws.Load()) < 0.9*want || len(steady) < 20 {
+		t.Skipf("box too loaded for the cadence check (writer %d of %.0f draws, %d gaps); grid check passed", draws.Load(), want, len(gg))
+	}
+	for _, r := range steady {
+		if math.Abs(r-1) > 0.03 && math.Abs(r-2) > 0.03 { // a skipped frame doubles a gap, nothing in between
+			t.Fatalf("uneven game-time spacing (gap in publish steps): %v", steady)
 		}
 	}
 }

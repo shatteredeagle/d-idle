@@ -20,7 +20,8 @@ BASE=${SOAK_BASE:-$HOME/.cache/linuxsoak5}; RUN=$BASE/run-$SOAK_RUN
 HOURS=${SOAK_HOURS:-8}; AGENT=${SOAK_AGENT:-linuxsoak5e}; WINEND=${SOAK_WIN_END:-08:30}
 GAME_SRC=${SOAK_GAME_SRC:-$HOME/.cache/linuxsoak4/run-D/game}
 EFFCFG=${SOAK_EFFCFG:-$BASE/effcfg} EFFREPO=${SOAK_EFFREPO:-$BASE/effrepo}
-est() { TZ=America/New_York date "$@"; }
+. "$(cd "$(dirname "$0")" && pwd)/lib/portable.sh"
+est() { TZ=America/New_York pt_date "$@"; }
 
 [ -f "$SOAK_BUNDLE" ] || die "bundle $SOAK_BUNDLE does not exist"
 [ -f "$WT/tools/macsoak.sh" ] || die "$WT has no tools/macsoak.sh"

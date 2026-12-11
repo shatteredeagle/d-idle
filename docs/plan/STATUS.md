@@ -345,8 +345,23 @@
 | leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
 | workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
+| imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
+| macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
+| councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
+| flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
+| racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
+| ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
+| notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
+| roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
+| soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
+| prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
+| rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
+| portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
+| notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -413,14 +428,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- fafaceb6f 12-11 11:20 `Merge agent/workerplan: workerplan: restart plan for worker host work (docs only)` (workerplan)
-- c038b41dd 12-11 11:19 `Merge branch 'main' into workerplan` (-)
-- a0bce2c6b 12-11 11:07 `Merge agent/leanloop: Merge branch 'main' into 59908` (leanloop)
-- b6d83b324 12-11 11:06 `Merge branch 'main' into 59908` (-)
-- 6bd9ca038 12-11 11:05 `Merge agent/xphour: Merge branch 'main' into xphour` (xphour)
-- b4d35700b 12-11 11:05 `Merge agent/aftg1b: Merge branch 'main' into aftg1b` (aftg1b)
-- e3546ab1d 12-11 11:03 `Merge branch 'main' into xphour` (-)
-- c269ecb8e 12-11 11:03 `Merge branch 'main' into aftg1b` (-)
-- b7b294182 12-11 10:47 `Merge branch 'main' into leanloop` (-)
-- 35bd62ad2 12-11 10:47 `Merge agent/councilverify3: councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES` (councilverify3)
+- 6b5a6a1e7 12-11 13:02 `Merge agent/prep3docs: cut 0.1.7 owner docs: prep3` (prep3docs)
+- 235b656dd 12-11 13:01 `Merge branch 'main' into prep3docs` (-)
+- b7608843f 12-11 12:56 `Merge agent/portable: portable: shell tools run on macOS` (portable)
+- 0146be93c 12-11 12:55 `Merge branch 'main' into portable` (-)
+- 4fd6bce3c 12-11 12:52 `Merge agent/notes018h: 0.1.8 draft notes: plain-wording copy edit, docs only` (notes018h)
+- 288e8885a 12-11 12:44 `Merge agent/soakfreeze: Merge branch 'main' into 62606` (soakfreeze)
+- d6347f0e3 12-11 12:43 `Merge branch 'main' into 62606` (-)
+- a29024c20 12-11 12:42 `Merge agent/rehearse: Merge branch 'main' into rehearse` (rehearse)
+- 97a4ce348 12-11 12:41 `Merge agent/prnext6b: Merge branch 'main' into prnext6b` (prnext6b)
+- 553160d97 12-11 12:40 `Merge branch 'main' into rehearse` (-)
 <!-- statusgen:end -->
