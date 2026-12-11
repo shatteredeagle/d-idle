@@ -1,0 +1,114 @@
+package main
+
+import (
+	"image"
+
+	"gioui.org/font"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/widget"
+
+	"bakegio/ds"
+)
+
+const (
+	viewLive = iota
+	viewVault
+	viewQuest
+)
+
+// App holds all UI state; views are methods on it.
+type App struct {
+	th  *ds.Theme
+	fx  *Fixture
+	nav ds.TabBar
+
+	pause, start, viewBoard, addOrder, fullLog widget.Clickable
+	identify, sell, tidy, search               widget.Clickable
+	vaultTabs, actTabs                         ds.TabBar
+	grid                                       ds.Grid
+	questStart, questStop, questHold, qStart2  widget.Clickable
+
+	// set by the harness for the headless pictures
+	focusOnce any
+	// vault: grid origin in window coordinates (for the tooltip)
+	gridOrigin image.Point
+}
+
+func newApp(th *ds.Theme, fx *Fixture) *App {
+	a := &App{th: th, fx: fx}
+	a.nav = ds.TabBar{Display: true, Height: 60, Tabs: []ds.Tab{
+		{Label: "Live", Icon: ds.IconLive}, {Label: "Vault", Icon: ds.IconVault},
+		{Label: "Quests", Icon: ds.IconQuest}, {Label: "Gear", Icon: ds.IconShield}, {Label: "Settings", Icon: ds.IconGear},
+	}}
+	a.vaultTabs = ds.TabBar{Tabs: []ds.Tab{
+		{Label: "All", Count: "2,000"}, {Label: "Weapons", Count: "586"}, {Label: "Armor", Count: "771"},
+		{Label: "Jewelry", Count: "629"}, {Label: "Runes", Count: "14"},
+	}}
+	a.actTabs = ds.TabBar{Tabs: []ds.Tab{
+		{Label: "Act I", Count: "6"}, {Label: "Act II", Count: "7"}, {Label: "Act III", Count: "7"},
+		{Label: "Act IV", Count: "4"}, {Label: "Act V", Count: "6"},
+	}}
+	a.grid = ds.Grid{Cols: 6, N: len(fx.Items), CellH: 66, Gap: 10, Fade: th.P.Surface1}
+	return a
+}
+
+func (a *App) Layout(gtx layout.Context) layout.Dimensions {
+	th := a.th
+	if a.focusOnce != nil {
+		gtx.Execute(focusCmd(a.focusOnce))
+		a.focusOnce = nil
+	}
+	sz := gtx.Constraints.Max
+	// page background: warm near-black, darker toward the bottom
+	ds.VGradient(gtx.Ops, image.Rectangle{Max: sz}, 0, ds.Hex("15120e"), th.P.Bg)
+	barH := gtx.Dp(60)
+	a.topBar(gtx, image.Pt(sz.X, barH))
+	pad := gtx.Dp(24)
+	body := image.Rect(pad, barH+gtx.Dp(20), sz.X-pad, sz.Y-gtx.Dp(20))
+	st := op.Offset(body.Min).Push(gtx.Ops)
+	bg := gtx
+	bg.Constraints = layout.Exact(body.Size())
+	switch a.nav.Selected {
+	case viewVault:
+		a.vault(bg, body.Min)
+	case viewQuest:
+		a.questBoard(bg)
+	default:
+		a.live(bg)
+	}
+	st.Pop()
+	return layout.Dimensions{Size: sz}
+}
+
+func (a *App) topBar(gtx layout.Context, sz image.Point) {
+	th := a.th
+	r := image.Rectangle{Max: sz}
+	ds.Shadow(gtx.Ops, r, 0, gtx.Dp(12), gtx.Dp(2), .5)
+	ds.VGradient(gtx.Ops, r, 0, ds.Hex("1d1914"), ds.Hex("131009"))
+	ds.Divider(gtx.Ops, 0, sz.X, sz.Y-1, th.P.Ornament)
+	g := gtx
+	g.Constraints = layout.Exact(sz)
+	layout.Inset{Left: 24, Right: 24}.Layout(g, func(gtx layout.Context) layout.Dimensions {
+		return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return layout.Inset{Right: 10}.Layout(gtx, ds.IconSigil.Widget(26, th.P.Accent))
+			}),
+			layout.Rigid(th.L(ds.TextStyle{Face: ds.Display, Weight: font.Bold, Size: 22, Color: th.P.AccentText}, "d.idle")),
+			layout.Rigid(ds.Sp(28, 0)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return a.nav.Layout(gtx, th)
+			}),
+			layout.Flexed(1, ds.Grow),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return ds.Chip{Label: "RUNNING", Color: th.P.Good}.Layout(gtx, th)
+			}),
+			layout.Rigid(ds.Sp(14, 0)),
+			layout.Rigid(th.L(th.Muted(), "session 0:42:17")),
+			layout.Rigid(ds.Sp(14, 0)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				return ds.Button{Kind: ds.Secondary, Small: true, Label: "Pause", Icon: ds.IconPause, Click: &a.pause}.Layout(gtx, th)
+			}),
+		)
+	})
+}
