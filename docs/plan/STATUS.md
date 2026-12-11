@@ -287,6 +287,7 @@
 | readme016 | proposed | - | `README.md` | - |
 | drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
 | cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -357,6 +358,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2e82a7c6b 12-11 00:10 `Merge agent/barbsme2: Merge branch 'main' into barbsme2` (barbsme2)
+- 11df2ebb2 12-11 00:07 `Merge branch 'main' into barbsme2` (-)
 - fc41ef2ad 12-10 23:50 `Merge agent/cut018plan: Merge branch 'main' into cut018plan` (cut018plan)
 - c62a9dc4a 12-10 23:49 `Merge branch 'main' into cut018plan` (-)
 - 92a1d85d0 12-10 23:41 `Merge agent/drillsteps: docs-only: owner steps to install 0.1.5 on the Neo for the update drill` (drillsteps)
@@ -365,6 +368,4 @@
 - 417b13cb7 12-10 23:39 `Merge branch 'main' into readme016` (-)
 - bf02c1480 12-10 23:31 `Merge agent/w-act3b: Merge branch 'main' into w-act3b` (w-act3b)
 - 1a6574feb 12-10 23:30 `Merge branch 'main' into w-act3b` (-)
-- c0c062ded 12-10 23:20 `Merge agent/fcodesign: Merge branch 'main' into fcodesign` (fcodesign)
-- 18753e6c4 12-10 23:19 `Merge branch 'main' into fcodesign` (-)
 <!-- statusgen:end -->
