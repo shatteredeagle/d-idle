@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 137 | 119 | 5 | 0 | 8 | 0 | 3 | 87% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-15 Town and economy | 66 | 51 | 0 | 0 | 3 | 0 | 8 | 77% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-16 Quests and navigation | 136 | 109 | 7 | 0 | 7 | 0 | 12 | 80% | 2026-12-11 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
-| m-18 Upstream PRs (decomp) | 148 | 108 | 27 | 0 | 3 | 0 | 10 | 73% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
+| m-18 Upstream PRs (decomp) | 149 | 108 | 27 | 0 | 3 | 0 | 11 | 72% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 126 | 122 | 0 | 0 | 2 | 0 | 2 | 97% | 2026-12-11 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac |
 | m-21 Bot core and arbiter | 164 | 133 | 3 | 0 | 16 | 0 | 9 | 81% | 2026-12-11 | 20 | TASK-2023 dangerscore, TASK-2024 antidotestack, TASK-2026 awaydensity |
 | m-23 Lab ops and tooling | 52 | 24 | 3 | 1 | 2 | 0 | 22 | 46% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
