@@ -26,8 +26,8 @@ func TestRunCouncilKillsAllThreeAndLootsFlail(t *testing.T) {
 	f.level = 26
 	f.lootN = 1
 	f.addBoss(Mon{Class: ClassCouncil1, UniqueNo: 26, Name: "Ismail Vilehand", Pos: Pt{300, 300}}, AreaTravincal, 60)
-	f.addBoss(Mon{Class: ClassCouncil2, UniqueNo: 28, Name: "Bremm Sparkfist", Pos: Pt{306, 300}}, AreaTravincal, 60)
-	f.addBoss(Mon{Class: ClassCouncil1, UniqueNo: 30, Name: "Wyand Voidbringer", Pos: Pt{300, 306}}, AreaTravincal, 60)
+	f.addBoss(Mon{Class: ClassCouncil2, UniqueNo: 27, Name: "Bremm Sparkfist", Pos: Pt{306, 300}}, AreaTravincal, 60)
+	f.addBoss(Mon{Class: ClassCouncil1, UniqueNo: 29, Name: "Wyand Voidbringer", Pos: Pt{300, 306}}, AreaTravincal, 60)
 	res, err := RunCouncil(context.Background(), f, f, Opts{})
 	if err != nil || !res.Killed {
 		t.Fatalf("res %+v err %v log %v", res, err, f.log)
