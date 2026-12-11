@@ -23,9 +23,9 @@
     },
     {
       "id": "G3",
-      "title": "WAIVED: 8 h soak, Mac, final bundle",
+      "title": "8 h soak, Mac, rc-bound bundle (run C PASS, stand-in half WAIVED)",
       "files": [
-        "docs/probes/waiver-G3-0.1.7-2026-12-11.md"
+        "docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md"
       ],
       "marker": "^GATE G3: (MET|WAIVED)"
     },
