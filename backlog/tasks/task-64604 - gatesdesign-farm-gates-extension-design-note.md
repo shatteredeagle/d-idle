@@ -20,6 +20,7 @@ owns:
   - "docs/research/farm-gates-extension-design-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "Design note written, docs only: nothing run or built; claims tagged V/S/U, nothing verified live."
 ---
 
 ## Description
