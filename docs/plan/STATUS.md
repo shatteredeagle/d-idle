@@ -284,6 +284,7 @@
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
+| readme016 | proposed | - | `README.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -354,6 +355,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7f9a59ddb 12-10 23:41 `Merge agent/readme016: README download section: 0.1.6 rc (docs only)` (readme016)
+- 417b13cb7 12-10 23:39 `Merge branch 'main' into readme016` (-)
 - bf02c1480 12-10 23:31 `Merge agent/w-act3b: Merge branch 'main' into w-act3b` (w-act3b)
 - 1a6574feb 12-10 23:30 `Merge branch 'main' into w-act3b` (-)
 - c0c062ded 12-10 23:20 `Merge agent/fcodesign: Merge branch 'main' into fcodesign` (fcodesign)
@@ -362,6 +365,4 @@
 - 75fb5a2e8 12-10 23:06 `Merge branch 'main' into w-act3` (-)
 - 956cc5c27 12-10 23:04 `Merge agent/flutterpack: Merge branch 'main' into flutterpack` (flutterpack)
 - 1b1b04669 12-10 23:03 `Merge branch 'main' into flutterpack` (-)
-- 1b339057b 12-10 22:59 `Merge agent/past30gap: past30gap: farm band gap doc and farmgates card` (past30gap)
-- 374c0d9ad 12-10 22:58 `w-act3b: merge w-act3` (-)
 <!-- statusgen:end -->

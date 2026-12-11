@@ -131,6 +131,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
+README.md  credit-runner  readme016
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
