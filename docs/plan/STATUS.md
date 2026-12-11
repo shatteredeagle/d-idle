@@ -230,6 +230,8 @@
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
 | w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
+| w-act5 | proposed | - | `internal/boss/waves.go`<br>`internal/boss/act5.go`<br>`internal/boss/waves_test.go`<br>`internal/boss/sim_test.go` | - |
+| wseals | proposed | - | `internal/boss/seals.go`<br>`internal/boss/seals_alive_test.go`<br>`internal/boss/sim_test.go`<br>`internal/boss/act4_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
@@ -244,6 +246,7 @@
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
+| act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
 | uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
@@ -270,6 +273,7 @@
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
 | uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
+| w-act3b | in-progress | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
 | briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
 | cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
@@ -283,7 +287,14 @@
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
+| raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
+| readme016 | proposed | - | `README.md` | - |
+| drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
+| prnext2 | in-progress | - | `docs/research/pn2-gidbinn-guardian-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/data/pn2-gidpack-game.txt`<br>`tools/emu/pn2_gidpack.py`<br>`tools/emu/pn2_expect.py`<br>`docs/research/data/pn2-gidpack-d2d-before.txt`<br>`docs/research/data/pn2-gidpack-d2d-after.txt` | - |
+| cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
+| gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -353,14 +364,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- c0c062ded 12-10 23:20 `Merge agent/fcodesign: Merge branch 'main' into fcodesign` (fcodesign)
-- 18753e6c4 12-10 23:19 `Merge branch 'main' into fcodesign` (-)
-- dc090506a 12-10 23:08 `Merge agent/w-act3: Merge branch 'main' into w-act3` (w-act3)
-- 75fb5a2e8 12-10 23:06 `Merge branch 'main' into w-act3` (-)
-- 956cc5c27 12-10 23:04 `Merge agent/flutterpack: Merge branch 'main' into flutterpack` (flutterpack)
-- 1b1b04669 12-10 23:03 `Merge branch 'main' into flutterpack` (-)
-- 1b339057b 12-10 22:59 `Merge agent/past30gap: past30gap: farm band gap doc and farmgates card` (past30gap)
-- b057b31a4 12-10 22:58 `w-act3: merge origin/main (campsim_objects_test.go: union the plain list)` (-)
-- 4103177ec 12-10 22:50 `Merge agent/sme3145: Merge branch 'main' into sme3145` (sme3145)
-- 872897d94 12-10 22:49 `Merge branch 'main' into sme3145` (-)
+- d90eae0b7 12-11 01:25 `Merge agent/w-seals: Merge origin/main` (w-seals)
+- 60946fd4b 12-11 01:20 `Merge origin/main` (-)
+- daf1400c5 12-11 01:15 `Merge agent/w-act5: Merge origin/main` (w-act5)
+- 7ad4d1e0d 12-11 01:15 `Merge agent/ideas4: Merge branch 'main' into ideas4` (ideas4)
+- 69198f17a 12-11 01:10 `Merge origin/main` (-)
+- 5aafee603 12-11 01:09 `Merge branch 'main' into ideas4` (-)
+- fb3e30b1e 12-11 01:04 `Merge agent/w-gidskip: Merge branch 'main' into gidskip` (w-gidskip)
+- e1bc4aac5 12-11 01:02 `Merge branch 'main' into gidskip` (-)
+- 9649d51e7 12-11 01:01 `Merge agent/gidgverify: docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES` (gidgverify)
+- 6244bc443 12-11 00:58 `Merge origin/main` (-)
 <!-- statusgen:end -->
