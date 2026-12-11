@@ -1,0 +1,108 @@
+== level 49 seeds 1-8
+units level 49: 8/8 seeds match game.exe
+monsters level 49: 101/101 populated rooms match game.exe
+monsters level 49: 8/8 seeds match game.exe
+collision level 49: 8/8 seeds match game.exe
+objgroups level 49: 8/8 seeds match game.exe
+layout level 49: 8/8 seeds match game.exe
+exit 0
+== level 57 seeds 1-8
+units level 57: 8/8 seeds match game.exe
+monsters level 57: 134/134 populated rooms match game.exe
+monsters level 57: 8/8 seeds match game.exe
+collision level 57: 8/8 seeds match game.exe
+objgroups level 57: 8/8 seeds match game.exe
+layout level 57: 8/8 seeds match game.exe
+exit 0
+== level 60 seeds 1-8
+units level 60: 8/8 seeds match game.exe
+monsters level 60: 144/144 populated rooms match game.exe
+monsters level 60: 8/8 seeds match game.exe
+collision level 60: 8/8 seeds match game.exe
+objgroups level 60: 8/8 seeds match game.exe
+layout level 60: 8/8 seeds match game.exe
+exit 0
+== level 61 seeds 1-8
+units level 61: 8/8 seeds match game.exe
+monsters level 61: 17/17 populated rooms match game.exe
+monsters level 61: 8/8 seeds match game.exe
+collision level 61: 8/8 seeds match game.exe
+objgroups level 61: 8/8 seeds match game.exe
+layout level 61: 8/8 seeds match game.exe
+exit 0
+== level 64 seeds 1-8
+units level 64: 8/8 seeds match game.exe
+monsters level 64: 74/74 populated rooms match game.exe
+monsters level 64: 8/8 seeds match game.exe
+collision level 64: 8/8 seeds match game.exe
+objgroups level 64: 8/8 seeds match game.exe
+layout level 64: 8/8 seeds match game.exe
+exit 0
+== level 66 seeds 1-8
+units level 66: 8/8 seeds match game.exe
+monsters level 66: 211/211 populated rooms match game.exe
+monsters level 66: 8/8 seeds match game.exe
+collision level 66: 8/8 seeds match game.exe
+objgroups level 66: 8/8 seeds match game.exe
+layout level 66: 8/8 seeds match game.exe
+exit 0
+== level 67 seeds 1-8
+units level 67: 8/8 seeds match game.exe
+monsters level 67: 198/198 populated rooms match game.exe
+monsters level 67: 8/8 seeds match game.exe
+collision level 67: 8/8 seeds match game.exe
+objgroups level 67: 8/8 seeds match game.exe
+layout level 67: 8/8 seeds match game.exe
+exit 0
+== level 68 seeds 1-8
+units level 68: 8/8 seeds match game.exe
+monsters level 68: 228/228 populated rooms match game.exe
+monsters level 68: 8/8 seeds match game.exe
+collision level 68: 8/8 seeds match game.exe
+objgroups level 68: 8/8 seeds match game.exe
+layout level 68: 8/8 seeds match game.exe
+exit 0
+== level 69 seeds 1-8
+units level 69: 8/8 seeds match game.exe
+monsters level 69: 251/251 populated rooms match game.exe
+monsters level 69: 8/8 seeds match game.exe
+collision level 69: 8/8 seeds match game.exe
+objgroups level 69: 8/8 seeds match game.exe
+layout level 69: 8/8 seeds match game.exe
+exit 0
+== level 70 seeds 1-8
+units level 70: 8/8 seeds match game.exe
+monsters level 70: 168/168 populated rooms match game.exe
+monsters level 70: 8/8 seeds match game.exe
+collision level 70: 8/8 seeds match game.exe
+objgroups level 70: 8/8 seeds match game.exe
+layout level 70: 8/8 seeds match game.exe
+exit 0
+== level 71 seeds 1-8
+units level 71: 8/8 seeds match game.exe
+monsters level 71: 177/177 populated rooms match game.exe
+monsters level 71: 8/8 seeds match game.exe
+collision level 71: 8/8 seeds match game.exe
+objgroups level 71: 8/8 seeds match game.exe
+layout level 71: 8/8 seeds match game.exe
+exit 0
+== level 72 seeds 1-8
+units level 72: 8/8 seeds match game.exe
+monsters level 72: 142/142 populated rooms match game.exe
+monsters level 72: 8/8 seeds match game.exe
+collision level 72: 8/8 seeds match game.exe
+objgroups level 72: 8/8 seeds match game.exe
+layout level 72: 8/8 seeds match game.exe
+exit 0
+== level 73 seeds 1-8
+units level 73: 8/8 seeds match game.exe
+monsters level 73: 8/8 populated rooms match game.exe
+monsters level 73: 8/8 seeds match game.exe
+collision level 73: 8/8 seeds match game.exe
+objgroups level 73: 8/8 seeds match game.exe
+layout level 73: 8/8 seeds match game.exe
+exit 0
+== level 46 seeds 1-40
+layout level 46: 40/40 seeds match game.exe
+units level 46: 40/40 seeds match game.exe
+exit 0

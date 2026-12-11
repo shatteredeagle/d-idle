@@ -1,0 +1,272 @@
+seed 1 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 1 level 41 tiles [(35, 101, 272)] objs []
+  from 5:35@101,272 
+seed 1 level 42 tiles [(33, 231, 346)] objs [('wp', 179, 339)]
+  from 5:33@231,346 wp=58
+  from 2:156@179,339 tile33=58
+seed 1 level 43 tiles [(47, 58, 342)] objs [('wp', 259, 339)]
+  from 5:47@58,342 wp=201
+  from 2:156@259,339 tile47=201
+seed 1 level 44 tiles [(50, 335, 70)] objs [('wp', 139, 339)]
+  from 5:50@335,70 wp=330
+  from 2:156@139,339 tile50=330
+seed 1 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 1 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=104 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=190 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=273
+  from 5:39@29,126 tile38=91 tile42=104 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=190 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=273 tile39=160 tile40=80
+seed 1 level 55 tiles [(46, 5, 137), (45, 122, 140)] objs []
+  from 5:46@5,137 tile45=116
+  from 5:45@122,140 tile46=116
+seed 1 level 56 tiles [(46, 20, 27), (45, 22, 110)] objs []
+  from 5:46@20,27 tile45=104
+  from 5:45@22,110 tile46=104
+seed 1 level 65 tiles [(22, 140, 18)] objs []
+  from 5:22@140,18 
+seed 2 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 2 level 41 tiles [(36, 66, 112)] objs []
+  from 5:36@66,112 
+seed 2 level 42 tiles [(36, 106, 72)] objs [('wp', 259, 219)]
+  from 5:36@106,72 wp=304
+  from 2:156@259,219 tile36=304
+seed 2 level 43 tiles [(47, 138, 222)] objs [('wp', 259, 299)]
+  from 5:47@138,222 wp=142
+  from 2:156@259,299 tile47=142
+seed 2 level 44 tiles [(50, 335, 350)] objs [('wp', 139, 219)]
+  from 5:50@335,350 wp=221
+  from 2:156@139,219 tile50=221
+seed 2 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 2 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=104 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=200 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=271
+  from 5:39@29,126 tile38=91 tile42=104 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=200 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=271 tile39=160 tile40=80
+seed 2 level 55 tiles [(46, 20, 117), (45, 117, 130)] objs []
+  from 5:46@20,117 tile45=139
+  from 5:45@117,130 tile46=139
+seed 2 level 56 tiles [(46, 20, 27), (45, 42, 130)] objs []
+  from 5:46@20,27 tile45=119
+  from 5:45@42,130 tile46=119
+seed 2 level 65 tiles [(22, 20, 128)] objs []
+  from 5:22@20,128 
+seed 3 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 3 level 41 tiles [(34, 311, 306)] objs []
+  from 5:34@311,306 
+seed 3 level 42 tiles [(33, 151, 66)] objs [('wp', 59, 99)]
+  from 5:33@151,66 wp=98
+  from 2:156@59,99 tile33=98
+seed 3 level 43 tiles [(47, 58, 102)] objs [('wp', 299, 59)]
+  from 5:47@58,102 wp=431
+  from 2:156@299,59 tile47=431
+seed 3 level 44 tiles [(50, 335, 230)] objs [('wp', 259, 139)]
+  from 5:50@335,230 wp=112
+  from 2:156@259,139 tile50=112
+seed 3 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 3 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=104 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=190 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=272
+  from 5:39@29,126 tile38=91 tile42=104 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=190 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=272 tile39=160 tile40=80
+seed 3 level 55 tiles [(45, 142, 110), (46, 110, 227)] objs []
+  from 5:45@142,110 tile46=119
+  from 5:46@110,227 tile45=119
+seed 3 level 56 tiles [(46, 100, 27), (45, 42, 210)] objs []
+  from 5:46@100,27 tile45=236
+  from 5:45@42,210 tile46=236
+seed 3 level 65 tiles [(22, 20, 128)] objs []
+  from 5:22@20,128 
+seed 4 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 4 level 41 tiles [(36, 266, 72)] objs []
+  from 5:36@266,72 
+seed 4 level 42 tiles [(34, 351, 346)] objs [('wp', 99, 259)]
+  from 5:34@351,346 wp=258
+  from 2:156@99,259 tile34=258
+seed 4 level 43 tiles [(47, 58, 142)] objs [('wp', 59, 59)]
+  from 5:47@58,142 wp=83
+  from 2:156@59,59 tile47=83
+seed 4 level 44 tiles [(50, 295, 310)] objs [('wp', 219, 59)]
+  from 5:50@295,310 wp=251
+  from 2:156@219,59 tile50=251
+seed 4 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 4 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=104 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=190 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=272
+  from 5:39@29,126 tile38=91 tile42=104 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=190 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=272 tile39=160 tile40=80
+seed 4 level 55 tiles [(46, 5, 137), (45, 122, 140)] objs []
+  from 5:46@5,137 tile45=116
+  from 5:45@122,140 tile46=116
+seed 4 level 56 tiles [(46, 105, 22), (45, 122, 130)] objs []
+  from 5:46@105,22 tile45=117
+  from 5:45@122,130 tile46=117
+seed 4 level 65 tiles [(22, 260, 8)] objs []
+  from 5:22@260,8 
+seed 5 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 5 level 41 tiles [(33, 111, 186)] objs []
+  from 5:33@111,186 
+seed 5 level 42 tiles [(34, 351, 306)] objs [('wp', 299, 179)]
+  from 5:34@351,306 wp=127
+  from 2:156@299,179 tile34=127
+seed 5 level 43 tiles [(47, 138, 302)] objs [('wp', 59, 259)]
+  from 5:47@138,302 wp=79
+  from 2:156@59,259 tile47=79
+seed 5 level 44 tiles [(50, 255, 350)] objs [('wp', 139, 299)]
+  from 5:50@255,350 wp=413
+  from 2:156@139,299 tile50=413
+seed 5 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 5 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=104 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=191 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=271
+  from 5:39@29,126 tile38=91 tile42=104 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=191 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=271 tile39=160 tile40=80
+seed 5 level 55 tiles [(45, 142, 95), (46, 110, 227)] objs []
+  from 5:45@142,95 tile46=136
+  from 5:46@110,227 tile45=136
+seed 5 level 56 tiles [(46, 25, 22), (45, 42, 130)] objs []
+  from 5:46@25,22 tile45=117
+  from 5:45@42,130 tile46=117
+seed 5 level 65 tiles [(22, 200, 8)] objs []
+  from 5:22@200,8 
+seed 6 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 6 level 41 tiles [(36, 186, 152)] objs []
+  from 5:36@186,152 
+seed 6 level 42 tiles [(33, 311, 226)] objs [('wp', 299, 59)]
+  from 5:33@311,226 wp=246
+  from 2:156@299,59 tile33=246
+seed 6 level 43 tiles [(47, 98, 142)] objs [('wp', 299, 339)]
+  from 5:47@98,142 wp=347
+  from 2:156@299,339 tile47=347
+seed 6 level 44 tiles [(50, 135, 150)] objs [('wp', 299, 219)]
+  from 5:50@135,150 wp=217
+  from 2:156@299,219 tile50=217
+seed 6 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 6 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=104 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=192 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=273
+  from 5:39@29,126 tile38=91 tile42=104 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=192 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=273 tile39=160 tile40=80
+seed 6 level 55 tiles [(46, 5, 137), (45, 117, 130)] objs []
+  from 5:46@5,137 tile45=154
+  from 5:45@117,130 tile46=154
+seed 6 level 56 tiles [(46, 25, 22), (45, 22, 110)] objs []
+  from 5:46@25,22 tile45=102
+  from 5:45@22,110 tile46=102
+seed 6 level 65 tiles [(22, 200, 188)] objs []
+  from 5:22@200,188 
+seed 7 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 7 level 41 tiles [(33, 151, 66)] objs []
+  from 5:33@151,66 
+seed 7 level 42 tiles [(34, 71, 266)] objs [('wp', 219, 139)]
+  from 5:34@71,266 wp=277
+  from 2:156@219,139 tile34=277
+seed 7 level 43 tiles [(47, 58, 262)] objs [('wp', 259, 139)]
+  from 5:47@58,262 wp=204
+  from 2:156@259,139 tile47=204
+seed 7 level 44 tiles [(50, 55, 70)] objs [('wp', 59, 99)]
+  from 5:50@55,70 wp=29
+  from 2:156@59,99 tile50=29
+seed 7 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 7 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=104 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=190 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=271
+  from 5:39@29,126 tile38=91 tile42=104 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=190 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=271 tile39=160 tile40=80
+seed 7 level 55 tiles [(46, 20, 117), (45, 122, 140)] objs []
+  from 5:46@20,117 tile45=101
+  from 5:45@122,140 tile46=101
+seed 7 level 56 tiles [(46, 25, 22), (45, 42, 130)] objs []
+  from 5:46@25,22 tile45=117
+  from 5:45@42,130 tile46=117
+seed 7 level 65 tiles [(22, 200, 188)] objs []
+  from 5:22@200,188 
+seed 8 level 40 tiles [(19, 35, 55), (24, 50, 142), (20, 218, 180)] objs [('wp', 69, 84)]
+  from 5:19@35,55 wp=38 tile24=120 tile20=198
+  from 5:24@50,142 wp=91 tile19=120 tile20=183
+  from 5:20@218,180 wp=164 tile19=198 tile24=183
+  from 2:156@69,84 tile19=38 tile24=91 tile20=164
+seed 8 level 41 tiles [(34, 311, 186)] objs []
+  from 5:34@311,186 
+seed 8 level 42 tiles [(35, 341, 112)] objs [('wp', 339, 299)]
+  from 5:35@341,112 wp=485
+  from 2:156@339,299 tile35=485
+seed 8 level 43 tiles [(47, 58, 102)] objs [('wp', 219, 339)]
+  from 5:47@58,102 wp=387
+  from 2:156@219,339 tile47=387
+seed 8 level 44 tiles [(50, 95, 110)] objs [('wp', 59, 139)]
+  from 5:50@95,110 wp=36
+  from 2:156@59,139 tile50=36
+seed 8 level 45 tiles [(37, 84, 76)] objs []
+  from 5:37@84,76 
+seed 8 level 46 tiles [(38, 35, 35), (42, 133, 32), (43, 214, 25), (44, 295, 32), (39, 29, 126), (40, 30, 206), (41, 24, 285)] objs []
+  from 5:38@35,35 tile42=98 tile43=185 tile44=260 tile39=91 tile40=171 tile41=251
+  from 5:42@133,32 tile38=98 tile43=87 tile44=162 tile39=108 tile40=174 tile41=254
+  from 5:43@214,25 tile38=185 tile42=87 tile44=84 tile39=191 tile40=190 tile41=261
+  from 5:44@295,32 tile38=260 tile42=162 tile43=84 tile39=266 tile40=265 tile41=271
+  from 5:39@29,126 tile38=91 tile42=108 tile43=191 tile44=266 tile40=80 tile41=160
+  from 5:40@30,206 tile38=171 tile42=174 tile43=190 tile44=265 tile39=80 tile41=80
+  from 5:41@24,285 tile38=251 tile42=254 tile43=261 tile44=271 tile39=160 tile40=80
+seed 8 level 55 tiles [(45, 142, 110), (46, 115, 202)] objs []
+  from 5:45@142,110 tile46=91
+  from 5:46@115,202 tile45=91
+seed 8 level 56 tiles [(46, 180, 27), (45, 102, 190)] objs []
+  from 5:46@180,27 tile45=217
+  from 5:45@102,190 tile46=217
+seed 8 level 65 tiles [(22, 30, 98)] objs []
+  from 5:22@30,98 
