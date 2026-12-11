@@ -43,6 +43,12 @@ Future<void> main() async {
     runShot(Platform.environment['SHOT_OUT'] ?? 'shot.png');
     return;
   }
+  if (_bench == 'interact') {
+    // Real window, real release engine: Vault page, synthetic hover (tooltip), then every metrics change (native window resize) is shot.
+    runApp(RepaintBoundary(key: shotKey, child: DidleApp(fixture: fx, page: AppPage.vault, api: api)));
+    runInteract(fx.tooltipIndex);
+    return;
+  }
   runApp(DidleApp(fixture: fx, page: _bench == 'vault' ? AppPage.vault : AppPage.live, api: api));
   if (_bench.isNotEmpty) runBench(sinceMain);
 }
