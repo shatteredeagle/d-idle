@@ -349,6 +349,8 @@
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
+| flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
+| racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -415,14 +417,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7d32d316b 12-11 11:42 `Merge agent/flakes: Merge branch 'main' into flakes` (flakes)
+- fdf7f1d31 12-11 11:41 `Merge branch 'main' into flakes` (-)
+- 54593674e 12-11 11:39 `Merge agent/racemini: Merge branch 'main' into racemini` (racemini)
+- 0b879fdfa 12-11 11:38 `Merge branch 'main' into racemini` (-)
 - e91375f65 12-11 11:34 `Merge agent/imbueverify2: docs-only: imbue staff-mod PR verification, PASS WITH CHANGES` (imbueverify2)
 - a6ebee0f0 12-11 11:33 `Merge branch 'main' into imbueverify2` (-)
 - 1a6efb758 12-11 11:24 `Merge agent/macdrain: macdrain: drain-on-Mac feasibility note (docs only)` (macdrain)
 - 8555cb18a 12-11 11:23 `Merge branch 'main' into macdrain` (-)
 - fafaceb6f 12-11 11:20 `Merge agent/workerplan: workerplan: restart plan for worker host work (docs only)` (workerplan)
 - c038b41dd 12-11 11:19 `Merge branch 'main' into workerplan` (-)
-- a0bce2c6b 12-11 11:07 `Merge agent/leanloop: Merge branch 'main' into 59908` (leanloop)
-- b6d83b324 12-11 11:06 `Merge branch 'main' into 59908` (-)
-- 6bd9ca038 12-11 11:05 `Merge agent/xphour: Merge branch 'main' into xphour` (xphour)
-- b4d35700b 12-11 11:05 `Merge agent/aftg1b: Merge branch 'main' into aftg1b` (aftg1b)
 <!-- statusgen:end -->
