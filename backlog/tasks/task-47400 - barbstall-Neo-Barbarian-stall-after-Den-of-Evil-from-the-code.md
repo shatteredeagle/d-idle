@@ -12,6 +12,7 @@ dependencies: []
 priority: medium
 ordinal: 25640000
 card: "barbstall"
+result: 'Research doc only; code read at tag didle-v0.1.6, not verified live.'
 no_milestone: "one-off research"
 branch: agent/barbstall
 lane: next
