@@ -30,5 +30,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 SME doc answers the four questions for 7 classes, S/U tagged
+- [x] #1 SME doc answers the four questions for 7 classes, S/U tagged
 <!-- AC:END -->
