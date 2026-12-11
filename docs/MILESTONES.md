@@ -49,7 +49,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 136 | 119 | 4 | 0 | 8 | 0 | 3 | 88% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-18 Upstream PRs (decomp) | 143 | 108 | 27 | 0 | 3 | 0 | 5 | 76% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 126 | 122 | 0 | 0 | 2 | 0 | 2 | 97% | 2026-12-11 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac |
-| m-23 Lab ops and tooling | 40 | 24 | 1 | 1 | 2 | 0 | 12 | 60% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-745 mgonejob |
+| m-23 Lab ops and tooling | 41 | 24 | 2 | 1 | 2 | 0 | 12 | 59% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
 | m-24 Research and reviews | 80 | 63 | 7 | 0 | 4 | 0 | 5 | 79% | 2026-12-11 | 5 | TASK-25738 setupfail, TASK-50100 brokehero, TASK-32631 cfgscope |
 | m-25 Fidelity gates | 32 | 21 | 0 | 0 | 1 | 0 | 3 | 66% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57, TASK-53103 rung |
 | m-1 Friends build | 57 | 50 | 0 | 0 | 1 | 0 | 2 | 88% | 2026-12-10 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs |

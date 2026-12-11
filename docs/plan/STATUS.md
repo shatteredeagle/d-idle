@@ -302,6 +302,7 @@
 | gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
 | mercprice | proposed | - | `docs/research/merc-hire-price-correction-2026-12-11.md`<br>`docs/town.md`<br>`docs/items.md`<br>`docs/research/merc-player-managed-spec-2026-12-10.md`<br>`docs/research/merc-and-sellprompt-2026-12-10.md` | - |
 | notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -371,6 +372,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 365571c7d 12-11 02:26 `Merge agent/morning: morning status script, test and 0.1.7 checklist (tools+docs only)` (morning)
+- 1f46e22eb 12-11 02:23 `Merge branch 'main' into morning0117` (-)
 - 9de50403b 12-11 02:22 `Merge agent/notes018e: notes018e: reconcile 0.1.8 release draft (docs only)` (notes018e)
 - 15970d98e 12-11 02:19 `Merge branch 'main' into notes018e` (-)
 - 0809e10f0 12-11 02:14 `Merge agent/w-tidy1: Merge origin/main` (w-tidy1)
@@ -379,6 +382,4 @@
 - cb926fe45 12-11 01:54 `Merge branch 'main' into wpark` (-)
 - a8ec1cd12 12-11 01:54 `Merge agent/gidgfix: gidgfix: record upstream PR 1043 (docs only)` (gidgfix)
 - 6129f3fac 12-11 01:52 `Merge branch 'main' into gidgfix` (-)
-- ff56c7855 12-11 01:52 `Merge agent/mercprice: mercprice: 360 hire price impossible, real ranges (docs only)` (mercprice)
-- 71e68dd7d 12-11 01:49 `Merge branch 'main' into mercprice` (-)
 <!-- statusgen:end -->

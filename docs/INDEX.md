@@ -1188,6 +1188,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [management-fast-path.md](process/management-fast-path.md): Management fast path (audit, lane design, first slice) (status: GRADUATED 2026-11-28 (card mgmtgrad): the knob `ui.managementFast` is deleted (retired key in...)
 - [matt-pocock-skills-fit.md](process/matt-pocock-skills-fit.md): Matt Pocock skills plugin: fit for d2lod-bot (PLUGINFIT, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [mini-grill.md](process/mini-grill.md): Mini-grill: small and medium decisions asked inline
+- [morning-0.1.7-checklist-2026-12-11.md](process/morning-0.1.7-checklist-2026-12-11.md): Morning checklist, 0.1.7 stable cut (2026-12-11) (status: current, docs only; nothing here was run by the author. Companion script: `tools/morning.sh` (read-only...)
 - [mpq-data-reading.md](process/mpq-data-reading.md): Reading 1.14d tables with mpq-cat (trap and recipe)
 - [necromancer-support.md](process/necromancer-support.md): Necromancer summoner: what the engine plays, and what a later card must build (status: current (card necro1, 2026-11-20; Fable roadmap Q8, class 2 after the Sorceress fire build). Design note,...)
 - [night-runbook-2026-12-10.md](process/night-runbook-2026-12-10.md): Night runbook 2026-12-10 (tools/night.sh)

@@ -440,6 +440,7 @@ docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
 docs/process/mac-lab.md  live-agent  maclab
+docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -1040,6 +1041,8 @@ tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
+tools/morning.sh  credit-runner  morning0117
+tools/morning_test.sh  credit-runner  morning0117
 tools/night.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nightsh
 tools/provingground/andyrecert.py  credit-runner  nightv2
