@@ -259,6 +259,7 @@
 | brokehero | in-progress | - | `docs/research/earned-hero-broke-2026-12-10.md` | - |
 | standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
 | baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
+| gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
 | mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -330,7 +331,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1eb73511b 12-10 20:54 `Merge agent/gidpr: Merge branch 'main' into gidpr` (gidpr)
 - 7749dbdbe 12-10 20:54 `Merge agent/baalverify: Merge branch 'main' into baalverify` (baalverify)
+- bf1324f14 12-10 20:53 `Merge branch 'main' into gidpr` (-)
 - 726411708 12-10 20:53 `Merge branch 'main' into baalverify` (-)
 - 838a28145 12-10 20:52 `Merge agent/mergereh: mergereh: leakcheck wording` (mergereh)
 - 60745479b 12-10 20:35 `Merge agent/brokehero: Merge branch 'main' into brokehero` (brokehero)
@@ -338,6 +341,4 @@
 - 1fe2507c6 12-10 20:33 `Merge branch 'main' into brokehero` (-)
 - 198f65019 12-10 20:33 `Merge branch 'main' into mercsell` (-)
 - e79b8a3f7 12-10 20:30 `Merge agent/g1meaning: Merge branch 'main' into g1meaning` (g1meaning)
-- 6017a1835 12-10 20:28 `Merge branch 'main' into g1meaning` (-)
-- 157ea6a72 12-10 20:26 `Merge agent/standin: Merge branch 'main' into standin` (standin)
 <!-- statusgen:end -->
