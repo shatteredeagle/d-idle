@@ -1,6 +1,6 @@
 # Verification: the Gidbinn guardian roll PR candidate (2026-12-11)
 
-> status: current (card gidgverify, docs only). Independent verification of prnext2 (task-55400): trace [pn2-gidbinn-guardian](../research/pn2-gidbinn-guardian-2026-12-10.md) and draft `docs/upstream/drafts/gidbinn-guardian-roll.md` on branch `agent/prnext2`, private fork branch `didle/gidbinn-pack-pr` tip `c099fb929` (read only, nothing pushed or edited there). Method per docs/process/upstream-pr-standard.md and the two earlier verifications ([gidbinn-pr-verification](gidbinn-pr-verification-2026-12-10.md) FAILED for hand-attached oracle state).
+> status: current (card gidgverify, docs only). Independent verification of prnext2 (task-55400): trace `docs/research/pn2-gidbinn-guardian-2026-12-10.md` and draft `docs/upstream/drafts/gidbinn-guardian-roll.md` on branch `agent/prnext2`, private fork branch `didle/gidbinn-pack-pr` tip `c099fb929` (read only, nothing pushed or edited there). Method per docs/process/upstream-pr-standard.md and the two earlier verifications ([gidbinn-pr-verification](gidbinn-pr-verification-2026-12-10.md) FAILED for hand-attached oracle state).
 
 Tags: **V read** disassembly or source read here, **V run** run here, **I** inferred, **U** unverified.
 
