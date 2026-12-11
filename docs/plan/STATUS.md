@@ -294,6 +294,7 @@
 | gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
+| w-lastchar | proposed | - | `deploy/d2d-container/**`<br>`cmd/didlebundle/**` | - |
 | fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
 | raylibmac | proposed | - | `experiments/raylib-mac/**`<br>`docs/research/ui-mac-window-raylib-2026-12-10.md`<br>`docs/research/data/ui-mac-raylib/**` | - |
 | readme016 | proposed | - | `README.md` | - |
@@ -383,14 +384,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 94c33c0c7 12-11 04:26 `Merge agent/w-lastchar: Merge branch 'main' into w-lastchar` (w-lastchar)
+- bd70a0f85 12-11 04:22 `Merge branch 'main' into w-lastchar` (-)
 - c896edcff 12-11 04:22 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
 - 605fb5e32 12-11 04:19 `Merge branch 'main' into handoff2` (-)
+- 9cf7f5f16 12-11 04:19 `Merge origin/main` (-)
 - 20d72154d 12-11 04:09 `Merge agent/w-rogue: Merge origin/main` (w-rogue)
 - 39e2ec2ed 12-11 04:03 `Merge origin/main` (-)
 - 381ceb621 12-11 03:52 `Merge agent/w-nofallback: Merge origin/main` (w-nofallback)
 - 521418334 12-11 03:47 `Merge origin/main` (-)
 - 7986b53a4 12-11 03:42 `Merge agent/drillrows: Merge origin/main` (drillrows)
-- 3a8bbd6c0 12-11 03:37 `Merge origin/main` (-)
-- aab0df9e7 12-11 03:34 `Merge agent/w-baalrestart: Merge branch 'main' into baalrestart` (w-baalrestart)
-- 213895f99 12-11 03:31 `Merge branch 'main' into baalrestart` (-)
 <!-- statusgen:end -->
