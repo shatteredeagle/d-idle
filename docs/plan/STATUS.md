@@ -302,6 +302,7 @@
 | prnext2 | in-progress | - | `docs/research/pn2-gidbinn-guardian-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/data/pn2-gidpack-game.txt`<br>`tools/emu/pn2_gidpack.py`<br>`tools/emu/pn2_expect.py`<br>`docs/research/data/pn2-gidpack-d2d-before.txt`<br>`docs/research/data/pn2-gidpack-d2d-after.txt` | - |
 | cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
+| apiadd | proposed | - | `internal/watch`<br>`docs/watch.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
 | gatepre | proposed | - | `docs/probes/gate-precheck-group1-2026-12-11.md` | - |
@@ -385,6 +386,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 45b022520 12-11 04:42 `Merge agent/w-apiadd: Merge branch 'main' into apiadd` (w-apiadd)
+- 6b7f0b580 12-11 04:40 `Merge branch 'main' into apiadd` (-)
 - c48a918bb 12-11 04:31 `Merge agent/councilfix: Merge branch 'main' into councilfix` (councilfix)
 - 713267543 12-11 04:29 `Merge branch 'main' into councilfix` (-)
 - 94c33c0c7 12-11 04:26 `Merge agent/w-lastchar: Merge branch 'main' into w-lastchar` (w-lastchar)
@@ -393,6 +396,4 @@
 - 605fb5e32 12-11 04:19 `Merge branch 'main' into handoff2` (-)
 - 9cf7f5f16 12-11 04:19 `Merge origin/main` (-)
 - 20d72154d 12-11 04:09 `Merge agent/w-rogue: Merge origin/main` (w-rogue)
-- 39e2ec2ed 12-11 04:03 `Merge origin/main` (-)
-- 381ceb621 12-11 03:52 `Merge agent/w-nofallback: Merge origin/main` (w-nofallback)
 <!-- statusgen:end -->
