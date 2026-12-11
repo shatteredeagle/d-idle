@@ -1166,6 +1166,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [dispatcher-brief.md](process/dispatcher-brief.md): Dispatcher brief (status: moved to the private ops repo (d2lod-ops, `docs/process/dispatcher-brief.md`). Not part of the public tree.)
 - [doc-audit.md](process/doc-audit.md): Doc audit (2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): a one-off report that is finished (cleanup,...)
 - [docs-hygiene.md](process/docs-hygiene.md): Docs hygiene check (status: current. Added by the cruft audit of 2026-12-07 (item 1.20, section 6).)
+- [drain-on-mac-feasibility-2026-12-11.md](process/drain-on-mac-feasibility-2026-12-11.md): Can the Andariel recert drain run on the Mac host tonight? (2026-12-11) (status: current (task 62200, read-only dry run). Question: can the 3 Sorceress drain slots (seeds 6110 to 6112,...)
 - [druid-support.md](process/druid-support.md): Druid fire: what the engine plays, and what a later card must build (status: current (card druid1, 2026-11-20; Fable roadmap Q8, class 5 after the Sorceress fire build, the...)
 - [effective-config.md](process/effective-config.md): Effective config: one resolved dump, asserted (status: current (card effcfg). Recommendation 1 of `docs/research/setup-failures-fable-review-2026-12-09.md`: what...)
 - [fast-lane.md](process/fast-lane.md): Fast lane: new work ships on by default (status: current (card fastlane, TASK-1145, 2026-11-28; owner goal of the same day, step 1 of the pre-approved...)
@@ -1257,6 +1258,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [worker-compute.md](process/worker-compute.md): Worker compute (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-compute.md`). Not part of the public tree.)
 - [worker-iowait.md](process/worker-iowait.md): Worker iowait (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-iowait.md`). Not part of the public tree.)
 - [worker-ops-2026-10-30.md](process/worker-ops-2026-10-30.md): Worker ops 2026-10-30 (status: moved to the private ops repo (d2lod-ops, `docs/process/worker-ops-2026-10-30.md`). Not part of the public...)
+- [worker-restart-plan-2026-12-11.md](process/worker-restart-plan-2026-12-11.md): Worker host restart plan after the owner stop (2026-12-11) (status: PLAN, nothing here starts by itself and nothing was run for it. Owner order at 11:05 EST: all worker host...)
 - [publish.md](publish.md): Public status page (tools/publish)
 - [quickstart.md](quickstart.md): Quickstart: run d.idle on your own machine (agent USERDOC, 2026-10-29) (status: Audience: developers running from source. Players: read standalone-quickstart.md, the one player guide....)
 - [release.md](release.md): Release packaging
