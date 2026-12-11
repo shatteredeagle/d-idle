@@ -351,6 +351,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 956cc5c27 12-10 23:04 `Merge agent/flutterpack: Merge branch 'main' into flutterpack` (flutterpack)
+- 1b1b04669 12-10 23:03 `Merge branch 'main' into flutterpack` (-)
 - 1b339057b 12-10 22:59 `Merge agent/past30gap: past30gap: farm band gap doc and farmgates card` (past30gap)
 - 4103177ec 12-10 22:50 `Merge agent/sme3145: Merge branch 'main' into sme3145` (sme3145)
 - 872897d94 12-10 22:49 `Merge branch 'main' into sme3145` (-)
@@ -359,6 +361,4 @@
 - 8dc36e942 12-10 22:35 `Merge agent/w-act4: Merge branch 'main' into w-act4` (w-act4)
 - f0599446d 12-10 22:34 `Merge branch 'main' into w-act4` (-)
 - 66de185f6 12-10 22:34 `Merge agent/slintpack: Merge branch 'main' into slintpack` (slintpack)
-- d9bbc8ce4 12-10 22:33 `Merge branch 'main' into slintpack` (-)
-- 16045ba98 12-10 22:29 `Merge agent/meshfix: Merge branch 'main' into meshfix` (meshfix)
 <!-- statusgen:end -->
