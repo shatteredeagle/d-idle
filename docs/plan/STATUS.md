@@ -245,6 +245,7 @@
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
+| uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
 | baalpr | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | barbstall | proposed | - | `docs/research/neo-barb-stall-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -318,6 +319,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f5fdd1ba9 12-10 19:09 `Merge agent/uipics: Merge branch 'main' into uipics` (uipics)
+- add93be2e 12-10 19:08 `Merge branch 'main' into uipics` (-)
 - 0d7822d81 12-10 19:07 `Merge agent/barbstall: Merge branch 'main' into barbstall` (barbstall)
 - d1bf3de98 12-10 19:06 `Merge branch 'main' into barbstall` (-)
 - 54104909c 12-10 19:05 `Merge agent/baalpr: Merge branch 'main' into baalpr` (baalpr)
@@ -326,6 +329,4 @@
 - e1b005291 12-10 18:49 `Merge branch 'main' into nextprs` (-)
 - a2b3eef17 12-10 18:48 `Merge agent/native-ui-plan: Merge branch 'main' into nativeuiplan` (native-ui-plan)
 - e4c676503 12-10 18:46 `Merge branch 'main' into nativeuiplan` (-)
-- a863e73b9 12-10 18:43 `Merge agent/handoff: Merge branch 'main' into handoff` (handoff)
-- de8a29a8f 12-10 18:42 `Merge branch 'main' into handoff` (-)
 <!-- statusgen:end -->
