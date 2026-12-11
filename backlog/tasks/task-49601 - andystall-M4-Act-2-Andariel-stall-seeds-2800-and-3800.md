@@ -13,6 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 47002000
 card: "andystall"
+result: "Both runs classified as a potion and gold dead loop with 3 and 8 failed Andariel attempts (V from fetched logs; not verified live by me; recommend cancel)."
 no_milestone: "one-off evidence doc"
 branch: agent/andystall
 lane: next
