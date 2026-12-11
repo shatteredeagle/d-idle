@@ -6,7 +6,7 @@ PR title: `Baal's credit goes by each hero's own level, not the level of the kil
 
 ## What changes
 
-One block in `components/game/world/quests/act5.cpp` (Baal's death, `World::act5_kill`) plus one test. game.exe's Eve of Destruction death slot `FUN_0058df20` walks **every player of the game**: `FUN_0058dea0` gives quest word 40 bits 13 and 0 and the progression byte (`FUN_00538680`) to those whose **own** level is 132 (the Chamber); `FUN_0058dde0` gives bit 14 to everyone else without bit 0. d2d computed `in_chamber` once from the level of the kill and walked only the heroes on the level of the current turn (`each_player` keeps the `here()` ones), so with split levels (a LAN joiner who travels alone) a hero on the Throne (131) or in town at Baal's death got nothing instead of bit 14. With `auto_party` on (the default), partners in Act 5 already get bits 0 and 13 from the party share, so the change is bit 14 (and the credit) for heroes outside the party or outside Act 5.
+One block in `components/game/world/quests/act5.cpp` (Baal's death, `World::act5_kill`) plus one test. game.exe's Eve of Destruction death slot `FUN_0058df20` walks **every player of the game**: `FUN_0058dea0` gives quest word 40 bits 13 and 0 and the progression byte (`FUN_00538680`) to those whose **own** level is 132 (the Chamber); `FUN_0058dde0` gives bit 14 to everyone else without bit 0. d2d computed `in_chamber` once from the level of the kill and walked only the heroes on the level of the current turn (`each_player` keeps the `here()` ones), so with split levels (a LAN joiner who travels alone) a hero on the Throne (131) or in town at Baal's death got nothing instead of bit 14. With `auto_party` on (the default), partners in Act 5 already get bits 0 and 13 from the party share, so the change is bit 14 for heroes outside the party or outside Act 5 (the credit itself, bits 13 and 0 and the progression byte, stays with the Chamber heroes).
 
 The fix walks `each_in_game` (every hero, any level) and tests `level_of(player)->id == kChamber` in both passes. With one level (no split levels) `level_of` is the level of the turn, so single player and shared-screen co-op do not change. The party share (`party_bits_all`), the gold piles and the save are untouched.
 
@@ -51,7 +51,7 @@ Other tests run after the change (all pass; `test_tyrael_leaves` skips without g
 
 ## Not in this PR (found on the way)
 
-- **Party partner's progression (U for upstream, V run both sides).** game.exe's party share `FUN_0058dc60` also writes the progression byte (5 x (difficulty + 1)) of a party member in any Act 5 level (decomp76 `party.txt`). d2d's `party_bits_all` sets bits 0 and 13 but not the progression byte: in the same test with `auto_party` on, the Throne and town (Harrogath) heroes got bits 0 and 13 and progression 0. Separate mechanism (the shared party helper), left for its own PR.
+- **Party partner's progression (U for upstream, V run both sides).** game.exe's party share `FUN_0058dc60` also writes the progression byte (5 x (difficulty + 1)) of a party member in any Act 5 level (decomp76 `party.txt`). d2d's `party_bits_all` sets bits 0 and 13 but not the progression byte: in the earlier four-hero run of the same test with `auto_party` on, the Throne and town (Harrogath) heroes got bits 0 and 13 and progression 0. Separate mechanism (the shared party helper), left for its own PR.
 - Gold bound (`1500 + 6000 d .. 2999` vs `FUN_004bc500`'s inclusive upper bound): not run.
 
 ## Re-verify (reviewer changes H1 to H3, M1)
