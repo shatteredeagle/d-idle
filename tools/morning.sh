@@ -47,6 +47,9 @@ for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do
 	printf '  %-9s %s  %s; %s\n' "${cls:-?}" "$seed" "$st" "$kill"
 done
 [ "$ndirs" -gt 0 ] || echo "  no run folders yet"
+# INVALID-STALLED rows (tools/provingground/stallwatch.sh): shown prominently, they are neither a try nor a pass
+stalled=$(for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do [ -f "$d/RUN.txt" ] && grep -q '^INVALID-STALLED' "$d/RUN.txt" && echo "  *** INVALID-STALLED ${d##*-}: $(grep -m1 '^STALLED' "$d/RUN.txt" | cut -c1-140)"; done)
+[ -z "$stalled" ] || { echo "!!!!!!!! STALLED ROWS (bot froze the virtual clock; not a try, not a pass) !!!!!!!!"; echo "$stalled"; }
 [ "$alive" -eq 0 ] || echo "  drain still running (window ends 08:30 EST)"
 
 echo "-- Linux soak (${MORNING_SOAK_LOG:-no night state})"
