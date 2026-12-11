@@ -1,0 +1,31 @@
+# Slint bake-off entry, card bake-slint, 2026-12-10. Slint 1.19.1, Rust stable, release builds at nice 19.
+# Worker host: Linux x86-64, 16 cores, load 9 to 15 during the runs. Lab Mac: Apple M4 arm64, macOS 27.0.1, load about 10.
+# Scene: 1280x800, three views from the uishots fixture JSON (hero.json, vault.json: 140 items repeated to 2000), fonts bundled.
+measure	value	how
+agent wall time, start to three finished pictures	about 14 min (19:29 to 19:43 EST), one agent, no human	timestamps of the session
+  of which: fonts (download, instancing, tabular figures)	about 2 min	fontTools
+  of which: tokens + components + shell	about 5 min	theme.slint, components.slint, app.slint
+  of which: Live	about 4 min writing + 1 fit round (bottom cards overflowed by 46 px)	live.slint
+  of which: Vault	about 4 min writing + 1 round (tooltip base line) + 1 build fix (std-widgets SVG decoders)	vault.slint
+  of which: Quest board	about 3 min writing + 1 round (segmented control added)	quests.slint
+measurements, Mac, window, doc	about 25 min	-
+build failures	2 (a callback named start shadowed the enum value start in alignment: start; std-widgets embeds SVGs that need i-slint-core image-decoders when default features are off); 1 deprecation warning (viewport-y)	cargo
+visual rounds after the first picture	3	renders
+lines .slint	1208 in 7 files (theme 122, components 189, data 48, app 152, live 272, vault 236, quests 189)	wc -l
+lines Rust	383 in 3 files (main 279: fixture to models, tooltip lines; headless 70; api sketch 34) + build.rs 4	wc -l
+files	12 source files + 7 bundled TTFs	ls
+model build, 2000 items with tooltip lines	2.3 to 6 ms (Mac 2.3, Linux 3.7 to 6)	Instant in fill()
+first frame of the Vault (layout, instantiate visible ListView rows, full software raster)	11 to 17 ms (Linux 14 to 17, Mac 11 to 17)	Instant around draw_if_needed
+scroll one row per frame, full 1280x800 repaint, 120 frames	9.2 ms per frame Linux (loaded), 2.95 ms per frame Mac	BENCH_SCROLL=1
+cold start, process start to PNG written	88 to 106 ms Linux, 48 to 72 ms Mac (about 35 ms is AppWindow::new parsing 2.7 MB of embedded fonts)	date +%s%N around the run
+release binary, headless (software renderer, fonts, png, serde_json), stripped	15.3 MB Linux, 14.3 MB Mac	ls -l
+release binary, window build (winit, FemtoVG, software, AccessKit), stripped	26.4 MB Linux	ls -l
+cold build of the crate (deps cached in registry)	57 s Mac (loaded), first build here about 1 min	cargo
+incremental rebuild after one .slint edit	15 s release	cargo
+same view rendered twice	byte-identical for all three (sha256 below)	sha256sum
+Linux x86-64 vs Mac arm64, Live	BYTE-IDENTICAL 76c9bb9fbdceb4a8ecef91aaf7d5dd8d9ee4ac64dac4c7c2e744af808873d48b	sha256 of the raw render
+Linux x86-64 vs Mac arm64, Quest board	BYTE-IDENTICAL d330cd53e7bc05f10aa9fe271a3043dcf18df70d1816f25cacf27f6ee652ba12	sha256 of the raw render
+Linux x86-64 vs Mac arm64, Vault	NOT identical: 20 of 1,024,000 pixels differ by 1 level (max channel delta 1); all on the top edge of 30 px vector item icons (Path); Linux 72a9bb4a..., Mac e50c8964...	pngdiff, pixel list
+real window, software renderer (SLINT_BACKEND=winit-software) on private Xvfb, hovered by a real X pointer	0 pixels differ from the headless Vault PNG; window mapped in 0.55 s; RSS 40 MB; idle CPU 0 over 3 s	import -window root, pngdiff, /proc
+real window, FemtoVG (OpenGL, llvmpipe) on the same Xvfb	same layout; 65% of pixels differ (glyph and gradient raster, max delta 249); mapped in 1.0 s; RSS 192 MB; idle CPU 0	same
+PNGs in the repo	optipng -o2 (lossless, pixels unchanged): live 131 KB, vault 226 KB, quests 120 KB	optipng

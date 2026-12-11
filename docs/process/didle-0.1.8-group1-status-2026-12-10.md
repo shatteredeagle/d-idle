@@ -60,3 +60,26 @@ Queue order is HELD section 4 (V) plus RQ "HELD INTEGRATION" (w-hop c07df787e, t
 2. Signing approval click.
 3. Read the draft release, then press Publish (RQ: the Neo install/Publish is snoozed to 18:07 EST today).
 4. Before those, a coordinator step: the stable bundle needs `release/release.json` version 0.1.8 / seq 9 (S: 0.1.7 is 8), `docs/releases/0.1.8.md`, `tools/didle-gate-check.sh didle-v0.1.8` exit 0, `effcfg --app --check` printing `bfaf8094fdc6`.
+
+## 6. Added branches (card notes018d, 2026-12-10 evening)
+
+Tags: V = tip and commit count from `git -C ~/code/d2lod-wt/<name>` today; S = card `result:` line or the ready queue (RQ) entry; U = not recorded. Whole-package column quotes RQ (S); I did not rerun anything. All unmerged. Nothing here is verified live.
+
+| Card, branch (tip V) | Commits over main (V) | Red-before (S, card result) | Whole `internal/bot` run (S) | Hash |
+|---|---|---|---|---|
+| TASK-47500 w-whywait `36510954d` | 2 | yes, runtime (hardened tip) | not stated (U) | not stated (U) |
+| TASK-48601 w-dualwield `e704dddb8` | 4 | yes, gear/combat/schema-1 tests | not stated (U) | `bfaf8094fdc6`, hash-neutral; needs re-extracted gear cache or falls back |
+| TASK-49101 w-routetable `4f61342ed` | 1 | yes (route added or removed fails) | not needed (server tests) | `bfaf8094fdc6`; ship digest moves |
+| TASK-46800 w-nophone `7f899590a` | 2 | yes | not stated (U) | ok (S); may move ship digest. Fork TODO outside this repo |
+| TASK-44100 w-baalrestart `769efe3be` | 1 | yes | pass | `bfaf8094fdc6`; HELD for owner go |
+| TASK-45700 w-park `866c409e5` | 1 | yes | pass | ok (S) |
+| TASK-44901 w-tidy1 `1d4e9570c` | 2 | yes (JS test) | pass | JS not hashed |
+| TASK-46900 w-act2chain `15856aee3` | 2 | yes (tomb hint) | not confirmed (U) | ok (S); duplicate openAndTake hunk with act3chain |
+| TASK-45900 w-gidskip `3bdb99332` | 3 (stacked on act3chain) | data only | pass (with act3chain) | unchanged |
+| TASK-44400 w-act3chain `48179c6c4` | 2 | yes | pass | `bfaf8094fdc6` |
+
+Test and infra: drillrows `4b28465e8` (eight CHEATED rows now, never run); saveedit, guirun and g7faithful are merged or queued test tools, not release content.
+
+Queue order after the 22:00 pin (RQ, final rehearsal passed with two keep-both conflicts, saves_test.go and campsim_objects_test.go): w-hop `c07df787e`, w-act4 `60352fa3c`, w-act3 `95d94052d`, w-act3chain `48179c6c4`, w-act2chain `15856aee3`, w-gidskip `3bdb99332`, w-act5 `a519a5f01`, w-seals `1d93024aa`, w-stairs `64a854fc8`, w-park, w-tidy1, w-nophone, w-baalrestart (owner-visible), drillrows. Not in RQ's order line (U): w-whywait, w-dualwield, w-routetable; place them after w-park.
+
+Honest limits: no change in Groups above has been seen on a real machine; the gate-grade chain past Andariel does not exist; the Gidbinn guardian kill is not built (decomp78 recommends skipping the leg).

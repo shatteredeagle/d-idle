@@ -1,0 +1,58 @@
+// Scratch spike: same vault grid (2000 x 10) + coloured tooltip, Slint software renderer to PNG, no display.
+use slint::platform::software_renderer::{MinimalSoftwareWindow, PremultipliedRgbaColor, RepaintBufferType};
+use slint::platform::{Platform, WindowAdapter};
+use std::rc::Rc;
+
+slint::slint! {
+    import { ListView } from "std-widgets.slint";
+    import "GoRegular.ttf";
+    export component Scene inherits Window {
+        width: 1280px; height: 800px; background: #0c0a08;
+        default-font-family: "Go";
+        in property <int> first: 700;
+        property <[color]> q: [#ffffff, #6969ff, #ffff64, #00ff00, #c7b377, #ffa800];
+        Flickable {
+            content-height: 2000 * 48px; content-y: -root.first * 48px;
+            for i in 2000: Rectangle {
+                y: i * 48px; height: 48px; width: 1280px;
+                for c in 10: Rectangle {
+                    x: c * 128px + 2px; y: 2px; width: 124px; height: 44px; background: #1c1814;
+                    property <color> qc: root.q[Math.mod(i * 7 + c * 3, 6)];
+                    Rectangle { x: 0; width: 3px; height: 44px; background: qc; }
+                    Text { x: 6px; y: 6px; width: 112px; text: "Item " + i + "-" + c; font-size: 12px; color: qc; overflow: clip; }
+                }
+            }
+        }
+        Rectangle { x: 420px; y: 180px; background: rgba(0, 0, 0, 0.92); width: col.preferred-width + 20px; height: col.preferred-height + 20px;
+            col := VerticalLayout { x: 10px; y: 10px; alignment: start;
+                for l in [{t: "Stone of Jordan", c: #c7b377}, {t: "Ring", c: #c7b377}, {t: "Required Level: 29", c: #ffffff},
+                    {t: "+1 to All Skills", c: #6969ff}, {t: "Adds 1-12 lightning damage", c: #6969ff}, {t: "Increase Maximum Mana 25%", c: #6969ff},
+                    {t: "+20 to Mana", c: #6969ff}, {t: "Ethereal (Cannot be Repaired), Socketed (2)", c: #787878}, {t: "Unidentified", c: #ff3c3c}]:
+                    Text { text: l.t; color: l.c; font-size: 14px; horizontal-alignment: center; }
+            }
+        }
+    }
+}
+
+struct P(Rc<MinimalSoftwareWindow>);
+impl Platform for P {
+    fn create_window_adapter(&self) -> Result<Rc<dyn WindowAdapter>, slint::PlatformError> { Ok(self.0.clone()) }
+}
+
+fn main() {
+    let t0 = std::time::Instant::now();
+    let out = std::env::args().nth(1).expect("out.png");
+    let w = MinimalSoftwareWindow::new(RepaintBufferType::NewBuffer);
+    slint::platform::set_platform(Box::new(P(w.clone()))).unwrap();
+    let s = Scene::new().unwrap();
+    s.show().unwrap();
+    w.set_size(slint::PhysicalSize::new(1280, 800));
+    let mut buf = vec![PremultipliedRgbaColor::default(); 1280 * 800];
+    w.draw_if_needed(|r| { r.render(&mut buf, 1280); });
+    let mut img = image::RgbaImage::new(1280, 800);
+    for (i, p) in buf.iter().enumerate() {
+        img.put_pixel((i % 1280) as u32, (i / 1280) as u32, image::Rgba([p.red, p.green, p.blue, 255]));
+    }
+    img.save(&out).unwrap();
+    println!("slint software ms={}", t0.elapsed().as_millis());
+}
