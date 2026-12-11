@@ -69,7 +69,7 @@ class _IdleViewState extends State<IdleView> {
     final prog = glance['progress'] as Map? ?? const {};
     final sup = ((glance['health'] as Map?)?['supplies'] as Map?)?['word'] ?? '?';
     final sentence = glance['sentence'] as Map? ?? const {};
-    Widget chip(String t, {Color c = text2}) => Text(t, style: ts(12, color: c));
+    Widget chip(String t, {Color c = text2}) => Text(t, style: ts(11.5, color: c));
     return Container(
       decoration: BoxDecoration(color: const Color(0xF2171310), border: Border.all(color: line), borderRadius: BorderRadius.circular(10)),
       clipBehavior: Clip.antiAlias,
@@ -92,13 +92,13 @@ class _IdleViewState extends State<IdleView> {
                     const SizedBox(height: 3),
                     Row(children: [
                       chip('${_k(prog['xpPerHour'] as num?)} xp/h'),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 8),
                       chip('deaths n/a'), // not in /api/glance or /api/hero today: see the doc
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 8),
                       chip('potions $sup'),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 8),
                       chip('${hero['gold'] ?? '?'} g', c: accent),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 8),
                       chip('$needs needs you', c: needs > 0 ? bad : good),
                     ]),
                     if ('${sentence['word'] ?? ''}'.isNotEmpty) const SizedBox(height: 0),

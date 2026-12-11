@@ -2,6 +2,7 @@
 // AUTO=1 (scripted map camera), SHOT_OUT + SHOT_AFTER (own screenshot), EXIT_AFTER, IDLE_MOVE=x,y.
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui';
 
 import 'package:flutter/widgets.dart';
 
@@ -16,6 +17,11 @@ import 'win.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  FlutterError.onError = (d) => stdout.writeln('ERR ${d.exceptionAsString()}\n${d.stack.toString().split('\n').take(6).join('\n')}');
+  PlatformDispatcher.instance.onError = (e, st) {
+    stdout.writeln('ERR $e\n${st.toString().split('\n').take(6).join('\n')}');
+    return true;
+  };
   runApp(const App());
 }
 
@@ -65,6 +71,8 @@ class _AppState extends State<App> {
       final p = mv.split(',').map(double.parse).toList();
       Timer(const Duration(seconds: 4), () async => stdout.writeln('MOVED ${await Win.moveTo(p[0], p[1])}'));
     }
+    final dk = env['IDLE_DOCK'];
+    if (dk != null) Timer(const Duration(seconds: 5), () async => stdout.writeln('DOCKED ${await Win.dock(dk)}'));
     _feedFor();
   }
 

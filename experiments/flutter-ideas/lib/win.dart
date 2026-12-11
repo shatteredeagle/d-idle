@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 class Win {
   static const _ch = MethodChannel('d2/window');
-  static const idleW = 400.0, stripH = 56.0, feedH = 300.0;
+  static const idleW = 440.0, stripH = 56.0, feedH = 300.0;
 
   /// Turns the window into the frameless always-on-top corner window ([expanded]: feed above the strip).
   static Future<Map?> idle(bool on, {bool expanded = false}) =>

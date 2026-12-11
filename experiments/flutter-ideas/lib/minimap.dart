@@ -115,13 +115,28 @@ class AreaModel {
       ..w = w
       ..h = h
       ..cells = Uint8List(w * h);
-    final ph = [for (var i = 0; i < 6; i++) r.nextDouble() * 6.28];
-    for (var y = 0; y < h; y++) {
-      for (var x = 0; x < w; x++) {
-        final v = math.sin(x * 0.07 + ph[0]) * math.cos(y * 0.09 + ph[1]) + 0.6 * math.sin((x + y) * 0.13 + ph[2]) + 0.4 * math.sin(x * 0.31 + y * 0.23 + ph[3]);
-        a.cells[y * w + x] = v > -0.15 ? 1 : 0;
-      }
+    // cave by cellular automaton: 52 % random floor, five smoothing passes (a cell is floor when 5+ of its 9 neighbours are)
+    var g = Uint8List(w * h);
+    for (var i = 0; i < g.length; i++) {
+      g[i] = r.nextDouble() < 0.52 ? 1 : 0;
     }
+    for (var pass = 0; pass < 5; pass++) {
+      final n = Uint8List(w * h);
+      for (var y = 0; y < h; y++) {
+        for (var x = 0; x < w; x++) {
+          var c = 0;
+          for (var dy = -1; dy <= 1; dy++) {
+            for (var dx = -1; dx <= 1; dx++) {
+              final nx = x + dx, ny = y + dy;
+              if (nx >= 0 && ny >= 0 && nx < w && ny < h) c += g[ny * w + nx];
+            }
+          }
+          n[y * w + x] = c >= 5 ? 1 : 0;
+        }
+      }
+      g = n;
+    }
+    a.cells = g;
     for (var y = 0; y < h; y++) {
       for (var x = 0; x < w; x++) {
         if (a.cells[y * w + x] != 0) continue;
@@ -142,24 +157,48 @@ class AreaModel {
     a.shrines = [for (var i = 0; i < 4; i++) any()];
     a.hero = any();
     a.objective = any();
-    a.synthHeat(seed, 3000); // MaxHeatCells
-    a.heat = a.heat.toSet().map((e) => e).toList();
-    // coverage: a cell grid over the floor with the three states
-    for (var y = 0; y < h * 4; y += 8) {
-      for (var x = 0; x < w * 4; x += 8) {
-        final gx = x ~/ 4, gy = y ~/ 4;
-        if (gx < w && gy < h && a.cells[gy * w + gx] == 1) a.coverage.add([x, y, r.nextInt(7) == 0 ? 2 : (r.nextBool() ? 1 : 0)]);
+    // a 900-point trail with momentum, kept on floor, activity coded
+    var p = a.hero;
+    var ang = r.nextDouble() * 6.28;
+    for (var i = 0; i < 900; i++) {
+      ang += (r.nextDouble() - 0.5) * 0.6;
+      var nx = p.x + math.cos(ang) * 6, ny = p.y + math.sin(ang) * 6;
+      final gx = nx ~/ 4, gy = ny ~/ 4;
+      if (gx < 0 || gy < 0 || gx >= w || gy >= h || a.cells[gy * w + gx] != 1) {
+        ang += 2.4;
+        nx = p.x;
+        ny = p.y;
+      }
+      p = Pt(nx, ny);
+      a.trail.add(TrailPt(p.x, p.y, (900 - i) * 2000, i % 97 < 12 ? 1 : (i % 53 < 6 ? 3 : 0)));
+    }
+    // coverage: the roam grid, only where the hero has been (within 24 subtiles of the trail)
+    final seen = <int>{};
+    for (final t in a.trail) {
+      for (var dy = -24; dy <= 24; dy += 8) {
+        for (var dx = -24; dx <= 24; dx += 8) {
+          final cx = ((t.x + dx) / 8).floor() * 8, cy = ((t.y + dy) / 8).floor() * 8;
+          final gx = cx ~/ 4, gy = cy ~/ 4;
+          if (gx >= 0 && gy >= 0 && gx < w && gy < h && a.cells[gy * w + gx] == 1 && seen.add(cy * 4096 + cx)) {
+            a.coverage.add([cx, cy, r.nextInt(14) == 0 ? 2 : (r.nextInt(5) == 0 ? 0 : 1)]);
+          }
+        }
       }
     }
-    // a 600-point trail that random-walks over floor, activity coded
-    var p = a.hero;
-    for (var i = 0; i < 600; i++) {
-      final nx = p.x + (r.nextDouble() - 0.5) * 14, ny = p.y + (r.nextDouble() - 0.5) * 14;
-      final gx = nx ~/ 4, gy = ny ~/ 4;
-      if (gx >= 0 && gy >= 0 && gx < w && gy < h && a.cells[gy * w + gx] == 1) p = Pt(nx, ny);
-      a.trail.add(TrailPt(p.x, p.y, (600 - i) * 3000, i % 97 < 12 ? 1 : (i % 53 < 6 ? 3 : 0)));
-    }
     a.hero = p;
+    // heat follows the trail (kills, dwell seconds, damage), at most MaxHeatCells = 3000 cells
+    final hm = <int, List<int>>{};
+    for (var n = 0; n < 9000 && hm.length < 3000; n++) {
+      final t = a.trail[r.nextInt(a.trail.length)];
+      final cx = ((t.x + (r.nextDouble() - 0.5) * 60) / a.heatCell).floor() * a.heatCell, cy = ((t.y + (r.nextDouble() - 0.5) * 60) / a.heatCell).floor() * a.heatCell;
+      final gx = cx ~/ 4, gy = cy ~/ 4;
+      if (gx < 0 || gy < 0 || gx >= w || gy >= h || a.cells[gy * w + gx] != 1) continue;
+      final c = hm.putIfAbsent(cy * 4096 + cx, () => [cx, cy, 0, 0, 0]);
+      c[2] += r.nextInt(3);
+      c[3] += 1 + r.nextInt(20);
+      c[4] += r.nextInt(80);
+    }
+    a.heat = hm.values.toList();
     const kinds = ['kill', 'kill', 'loot', 'potion', 'damage', 'death', 'portal'];
     for (var i = 0; i < 60; i++) {
       final t = a.trail[r.nextInt(a.trail.length)];
@@ -209,7 +248,8 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
   double k = 1;
   Offset pan = Offset.zero;
   Size size = Size.zero;
-  bool fitted = false;
+  bool fitted = false, touched = false;
+  Size _fitSize = Size.zero; // the window grows after the first frame: refit until the user has moved the camera
   ui.Image? ground;
   double _k0 = 1;
   Offset _pan0 = Offset.zero, _f0 = Offset.zero;
@@ -260,12 +300,15 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
     k = math.min(size.width / wr.width, size.height / wr.height) * 0.95;
     pan = Offset((size.width - wr.width * k) / 2 - wr.left * k, (size.height - wr.height * k) / 2 - wr.top * k);
     fitted = true;
+    _fitSize = size;
+    touched = false;
   }
 
   void _zoomAt(Offset p, double f) {
     final nk = (k * f).clamp(0.2, 80.0);
     pan = p - (p - pan) * (nk / k);
     k = nk;
+    touched = true;
     setState(() {});
   }
 
@@ -280,7 +323,9 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
-      Padding(
+      Align(
+        alignment: Alignment.centerLeft,
+        child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
         child: ListenableBuilder(
           listenable: layers,
@@ -296,11 +341,11 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
             _chip('Fit', false, () => setState(() => fitted = false)),
           ]),
         ),
-      ),
+      )),
       Expanded(
         child: LayoutBuilder(builder: (context, c) {
           size = c.biggest;
-          if (area != null && !fitted) _fit();
+          if (area != null && (!fitted || (!touched && size != _fitSize))) _fit();
           return Listener(
             onPointerSignal: (e) {
               if (e is PointerScrollEvent) _zoomAt(e.localPosition, math.exp(-e.scrollDelta.dy / 300));
@@ -313,6 +358,7 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
               },
               onScaleUpdate: (d) {
                 setState(() {
+                  touched = true;
                   k = (_k0 * d.scale).clamp(0.2, 80.0);
                   pan = d.localFocalPoint - (_f0 - _pan0) * (k / _k0);
                 });

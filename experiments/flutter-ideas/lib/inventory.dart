@@ -2,6 +2,7 @@
 // icons from the bot's art route GET /watch/art/item-<art>.png (decoded from the user's own install at runtime, never shipped),
 // tooltips with a rarity glow.
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
@@ -76,7 +77,14 @@ class _InventoryState extends State<Inventory> with SingleTickerProviderStateMix
     for (final i in s) {
       i.ox = 24 + 10 * cell + 2 + 32;
     }
-    if (mounted) setState(() { pack = p; stash = s; });
+    final hv = Platform.environment['HOVER']; // test aid: start with the tooltip of the first item with this code open
+    if (mounted) {
+      setState(() {
+        pack = p;
+        stash = s;
+        if (hv != null) hover = all.where((i) => i.code == hv).firstOrNull;
+      });
+    }
   }
 
   @override
