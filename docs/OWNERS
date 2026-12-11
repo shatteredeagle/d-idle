@@ -493,6 +493,7 @@ docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
+docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/morning-after-2026-12-12.md  credit-runner  morningafter
@@ -1231,6 +1232,7 @@ tools/night-precheck.sh  credit-runner  precheck
 tools/night-precheck.sh  credit-runner  quietpub
 tools/night-precheck_test.sh  credit-runner  precheck
 tools/night-precheck_test.sh  credit-runner  quietpub
+tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
@@ -1241,11 +1243,13 @@ tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  paladintools
 tools/night_test.sh  credit-runner  portable
 tools/provingground/andyrecert.py  credit-runner  nightv2
+tools/provingground/andyrecert.sh  credit-runner  longrows
 tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  paladintools
 tools/provingground/andyrecert.sh  credit-runner  portable
 tools/provingground/andyrecert.sh  credit-runner  stallfreeze
 tools/provingground/andyrecert.sh  credit-runner  tapswitch
+tools/provingground/andyrecert_drain_test.sh  credit-runner  longrows
 tools/provingground/andyrecert_drain_test.sh  credit-runner  paladintools
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
 tools/provingground/bossarena.sh  credit-runner  arenagates

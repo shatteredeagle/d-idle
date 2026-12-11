@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 800 | 203 | 42 | 2 | 359 | 0 | 194 | 25% | 2026-12-11 | 246 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 801 | 203 | 42 | 2 | 359 | 0 | 195 | 25% | 2026-12-11 | 246 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 138 | 119 | 5 | 0 | 8 | 0 | 4 | 86% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-15 Town and economy | 67 | 51 | 0 | 0 | 3 | 0 | 9 | 76% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
