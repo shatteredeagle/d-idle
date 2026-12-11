@@ -33,7 +33,7 @@ Differential: `tools/emu/imbue_oracle.py` runs game.exe's `FUN_00579d60` from it
 | upstream plus commit 1 (the oracle; the parent of the fix) | 300 | **240** (188 only in the item_singleskill mods; 52 elsewhere, because the extra rolls shift later draws) |
 | plus commit 2 (the fix) | 300 | **0** |
 
-Those 300 game.exe lines were written by an earlier run of the oracle. The same oracle over 1050 class-base imbues gave 816 differ on the parent and 0 with the fix; the controls (960 non-class bases and two jewellery bases, 11,862 eligibility cases of `FUN_0062c590`, and `drops.py igo` and `drops.py` runs showing drops are unchanged) were run then and not re-run for this text. See Limits.
+The 300 game.exe lines are committed (`tools/emu/pn5_imbue.expect`), so the table above can be re-run by a reviewer with only d2d and the emulator image; the `diff` command compares d2d's lines against them.
 
 `tests/test_drops.cpp` pins the arithmetic without game data, on a wand over 600 seeds at item level 60 and over 1,800 imbues at character levels 1, 3 and 5: the imbue never rolls zero class skills, and the exact count of class skills and of level 3s is asserted. Each of these one-line changes to `staff_mods` or `imbue_item` makes it fail: the level roll adding the whole item level, a zero count left at zero, the add off by one, the level add rounded up, the flag not set by the imbue, and the add 0 of the parent.
 
@@ -58,6 +58,7 @@ D2_BUILD=<build dir> python3 imbue_oracle.py diff 1-300 class       # expect: 30
 
 - Expansion game only. A classic game takes `FUN_005c0d70`, which gets no add; `imbue_item` always makes an expansion item and a classic imbue is not modelled (the fix guards it anyway).
 - The unit maker `FUN_00555230` is hooked (a fresh item whose seeds come off the game seed, the cube oracle's hook); the flag is read after it, in `FUN_005c1260`, which runs for real. The old item is made by game.exe's own maker (normal quality, no sockets), not copied from a real inventory item. Low and superior old items, personalized items and two players are not rows. Live game: not verified.
+- Only the 300 class-base jobs above are shipped and reproducible from this PR. Wider runs of the same oracle (more seeds, non-class bases, eligibility cases, drop and gamble controls) were done locally for the author and are not part of this PR; no number from them is claimed here.
 - Writers of the `0x20` bit: none besides `FUN_00579d60` found; I scanned the code section for tests of `+0x80` against `0x20` and the 19 `FUN_00558d90` call sites; a caller that loads a flag word from a table is not excluded.
 - ctest with no game data: 870 of 871 pass at each commit; `test_outdoor` aborts at both (it reads the MPQs through the map code and does not touch the changed files); 56 skip.
 
@@ -119,6 +120,10 @@ The fix passes. The asserted numbers are d2d's arithmetic; that they equal game.
 
 `test_outdoor` was not run on upstream `7d2e71db1` itself; its includes are the map and MPQ code only (I). Commit 1's ctest line: the failed list held that one test; its pass count was not printed (the summary line was cut), 870 of 871 is inferred from one failure of 871 total (I).
 
-### B4. Oracle rerun (TODO, night window)
+### B4. Reproducibility decision (card imbuetext2, 2026-12-11)
 
-The 300 game lines compared above are the committed ones; no fresh run of game.exe's handler was made today (the owner's gaming load rule). Before the owner is asked for a go, in a quiet window on the worker host: `D2_BUILD=<build dir> python3 imbue_oracle.py diff 1-300 class` (expect 240 mismatches with the commit 1 binary, 0 with the tip), then `diff 1-1050 class` (816 and 0), `diff 1-960 mixed` and `elig` (0), and the two `drops.py` control runs. Live game: not run.
+Problem: the earlier text quoted runs whose game.exe lines are not shipped (1-1050 class bases 816 differ / 0; 960 mixed bases; 11,862 eligibility cases; igo 2,800; drops 3,000), and the old B4 call `diff 1-960 mixed` does not exist (the script takes `class` or nothing as its third argument, plus `elig` and `classcodes`). Upstream's standard is that the oracle goes in the same PR and a reviewer can re-run it. Decision: option (b), the smallest honest cut. Section A now claims only the 300 shipped lines (240 differ on the parent, 0 at the tip; six mutants fail `test_drops`) and says the wider runs are local and not shipped.
+
+TODO (night window, only if the wider claim is wanted): on the worker host, `D2_BUILD=<build dir> python3 imbue_oracle.py diff 1-300 class` (expect 240 with the commit 1 binary, 0 with the tip) as a fresh check of the shipped lines. For option (a), generate expect files for `diff 1-1050 class` (about 1050 lines, a few tens of KB; upstream's largest `.expect` in `tools/emu` is about 18 KB, so check the PR size limits and CodeRabbit file count first); the 11,862 `elig` cases would be large: ship a count plus the differing cases only, or leave them out. Commit on `didle/imbue-pr2` locally only. Not started.
+
+Open-PR limit: upstream's queue allows 5 open PRs of ours other than #855; we have 2 (#1049, #1051). The night sheet's "limit 3, three open" counts #855 and is wrong on this point.

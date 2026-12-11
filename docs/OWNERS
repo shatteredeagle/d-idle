@@ -590,6 +590,7 @@ docs/research/decomp78-correction-2026-12-10.md  credit-runner  gidfix
 docs/research/decomp78-gidbinn-2026-12-10.md  credit-runner  gidfix
 docs/research/earned-hero-broke-2026-12-10.md  credit-runner  brokehero
 docs/research/earned-run-player-standin-2026-12-10.md  credit-runner  standin
+docs/research/farm-gates-extension-design-2026-12-11.md  credit-runner  gatesdesign
 docs/research/farmband-past30-gap-2026-12-10.md  credit-runner  past30gap
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
@@ -648,7 +649,9 @@ docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
 docs/sme/class-necromancer.md  credit-runner  andypoison
+docs/sme/pit-tamoe-monsters-normal-2026-12-11.md  credit-runner  pitdata
 docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md  credit-runner  xphour
+docs/sme/xp-reconcile-2026-12-11.md  credit-runner  xpreconcile
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait
@@ -672,6 +675,7 @@ docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  gidgfix
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
 docs/upstream/drafts/imbue-*  credit-runner  prnext5
 docs/upstream/drafts/imbue-staff-mods.md  credit-runner  imbuefix2
+docs/upstream/drafts/imbue-staff-mods.md  credit-runner  imbuetext2
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
