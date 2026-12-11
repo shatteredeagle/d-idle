@@ -1,0 +1,34 @@
+---
+id: TASK-59913
+title: 'workerplan: plan for resuming the worker host work after the owner stop'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-11T16:07:00Z'
+labels:
+  - docs
+  - research
+milestone: m-23
+dependencies: []
+priority: medium
+ordinal: 59504000
+card: "workerplan"
+branch: agent/workerplan
+lane: next
+verified: U
+owns:
+  - "docs/process/worker-restart-plan-2026-12-11.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 docs/process/worker-restart-plan-2026-12-11.md written with phases, host options, owner decisions, cost table, Neo drill
+<!-- AC:END -->
