@@ -244,6 +244,7 @@
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
+| act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
 | uipics | proposed | - | `docs/research/ui-side-by-side-2026-12-10.md`<br>`docs/research/data/ui-sidebyside-live.png`<br>`docs/research/data/ui-sidebyside-vault.png`<br>`docs/research/data/ui-sidebyside-quest.png`<br>`docs/research/data/ui-engines-vault-header.png`<br>`docs/research/data/ui-gio-mockup.go.txt` | - |
@@ -360,6 +361,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7a993a0f0 12-11 00:55 `Merge agent/w-act2chain: Merge origin/main` (w-act2chain)
+- e9c17aac2 12-11 00:50 `Merge origin/main` (-)
 - 0bb3d761e 12-11 00:40 `Merge agent/w-act3chain: Merge origin/main` (w-act3chain)
 - 8f159338d 12-11 00:35 `Merge origin/main` (-)
 - 1b612fcbd 12-11 00:30 `Merge agent/prnext2: Merge branch 'main' into prnext2` (prnext2)
@@ -368,6 +371,4 @@
 - 837485a94 12-11 00:27 `Merge branch 'main' into flashy` (-)
 - a2973a927 12-11 00:24 `Merge branch 'main' into act3chain` (-)
 - d38a2db45 12-11 00:20 `Merge agent/raylibmac: raylibmac: Raylib Mac window spike (docs + experiments)` (raylibmac)
-- 392abf923 12-11 00:18 `Merge branch 'main' into raylibmac` (-)
-- 27dc483fe 12-11 00:17 `Merge agent/idlemode: Merge branch 'main' into idlemode` (idlemode)
 <!-- statusgen:end -->

@@ -172,6 +172,7 @@ cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/objects.go  credit-runner  w-act3
 cmd/d2bot/objects.go  credit-runner  w-act3b
+cmd/d2bot/objects.go  live-agent  act2chain
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3b
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
@@ -187,6 +188,8 @@ cmd/d2bot/respecwire.go  credit-runner  planrespecgold
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
+cmd/d2bot/tombscan.go  live-agent  act2chain
+cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -902,6 +905,7 @@ internal/sweep/data.go  credit-runner  sweepnight
 internal/sweep/gen.go  credit-runner  sweepnight
 internal/sweep/report.go  credit-runner  sweepnight
 internal/sweep/sweep_test.go  credit-runner  sweepnight
+internal/task/act2.go  live-agent  act2chain
 internal/task/act3.go  credit-runner  act3portal
 internal/task/act3.go  credit-runner  w-act3
 internal/task/act3.go  credit-runner  w-act3b
@@ -909,6 +913,7 @@ internal/task/act3_test.go  credit-runner  act3portal
 internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act3town_test.go  credit-runner  act3portal
+internal/task/openandtake_test.go  live-agent  act2chain
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
