@@ -970,6 +970,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/drafts/`
 
+- [baal-kill-credit.md](upstream/drafts/baal-kill-credit.md): Draft (local, NOT posted): "Baal's credit goes by each hero's own level (FUN_0058dea0)" (status: r1, ready for the independent verifier (2026-12-10). Branch `didle/baal-credit-pr` on the private fork...)
 - [cold-enchanted-length.md](upstream/drafts/cold-enchanted-length.md): Draft (local, NOT posted): "Cold Enchanted chills for its level x 5 + 100 frames (FUN_005a1c70)" (status: r4, ready for the verifier's second pass (prprep2, 2026-11-11). Branch `fid/cold-enchanted-length-r4` on...)
 - [duriel-hf-level.md](upstream/drafts/duriel-hf-level.md): DRAFT (not posted; needs the owner's go): Duriel's own aura takes his skill level, not aip1 (status: REFUTED 2026-12-10 by decomp58c, see docs/research/decomp58c-duriel-hf-verify-2026-12-10.md: game.exe sets...)
 - [hitrec-interrupt.md](upstream/drafts/hitrec-interrupt.md): Draft (local, NOT posted): "A hit interrupts a swing or cast whose skill allows it" (P04) (status: 2026-11-15 (card prfix7, TASK-509). Fork branch `fid/hitrec-interrupt-r3` (private fork remote only), two...)
