@@ -45,12 +45,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 685 | 202 | 27 | 2 | 327 | 0 | 127 | 29% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 686 | 202 | 27 | 2 | 328 | 0 | 127 | 29% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-1 Friends build | 57 | 50 | 0 | 1 | 1 | 0 | 1 | 88% | 2026-12-10 | 14 | TASK-28317 gateglobs, TASK-120 ghcrpublish |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 41 | 34 | 0 | 0 | 5 | 0 | 2 | 83% | 2026-12-10 | 1 | TASK-44200 runegap, TASK-1333 fam-vaulttabs |
 | m-10 Backlog and merge tooling | 35 | 27 | 3 | 0 | 5 | 0 | 0 | 77% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
-| m-14 Proving Ground and lab | 133 | 119 | 3 | 0 | 8 | 0 | 1 | 89% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
+| m-14 Proving Ground and lab | 134 | 119 | 3 | 0 | 8 | 0 | 2 | 89% | 2026-12-10 | 10 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-16 Quests and navigation | 134 | 109 | 7 | 0 | 7 | 0 | 10 | 81% | 2026-12-10 | 12 | TASK-2028 shrinewell, TASK-27700 sandboxroll, TASK-27960 gatelines |
 | m-17 Combat (legacy) | 89 | 76 | 1 | 0 | 0 | 0 | 11 | 85% | 2026-12-10 | 24 | TASK-26210 andypoison, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
 | m-18 Upstream PRs (decomp) | 137 | 108 | 24 | 0 | 3 | 0 | 2 | 79% | 2026-12-10 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
