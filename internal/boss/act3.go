@@ -32,6 +32,10 @@ const (
 // members share a class, so scripts 1 and 2 each take whichever one is alive.
 var councilRoster = [3]int{ClassCouncil1, ClassCouncil1, ClassCouncil2}
 
+// councilLeaders is the super unique index of the leaders per class (V decomp74 recheck: SU 26 and 29 are class 345, SU 27
+// is class 346). Only leaders carry quest record 0x13, so they win over same-class company units.
+var councilLeaders = map[int][]int{ClassCouncil1: {26, 29}, ClassCouncil2: {27}}
+
 // Act 3 area ids (V levels.txt).
 const (
 	AreaTravincal  = 83
@@ -58,11 +62,11 @@ func CouncilNames() []string { return []string{NameCouncil, NameCouncil2, NameCo
 // (Kolbot fights at waypoint + (101,-56), S), so PostClear after each kill sweeps the other two and their packs. The
 // quest item Khalim's Flail drops at the first death of a LEADER, not of a company unit (V run, decomp74 recheck;
 // company carries no record 0x13); every member's loot spec still asks for it by name so the pickup does not depend on
-// which leader died first. The class match alone also fits company (U open finding: runner.find takes the first alive class match).
+// which leader died first. The class match also fits company, so Match.Prefer lists the leaders' super unique numbers and runner.find takes those first.
 func council(name string, class int) *Script {
 	return withLines(&Script{
 		Name: name, Act: 3, WP: AreaTravincal, Arena: AreaTravincal,
-		Match:  Match{Class: class, UniqueNo: -1},
+		Match:  Match{Class: class, UniqueNo: -1, Prefer: councilLeaders[class]},
 		Anchor: Anchor{Boss: true},
 		Stand: []StandPoint{
 			{Name: "west", Pos: Pt{-12, 12}, Rel: true},
