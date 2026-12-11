@@ -1,0 +1,141 @@
+#!/usr/bin/env bash
+# Tonight's worker-host sequence as one script (runbook: docs/process/night-runbook-2026-12-10.md).
+#   tools/night.sh pin    [--dry] [--force]   22:00: advance the night worktree to origin/main, check, record the engine commit
+#   tools/night.sh soak   [--dry] [--go]      arm the Linux stand-in soak (waits for 00:00 itself)
+#   tools/night.sh flip   [--dry] [--go] [--force]  23:30: point d2d.current at the shipped build (rollback printed)
+#   tools/night.sh drain  [--dry] [--go]      00:00: recert drain; refuses to start after 00:20 EST (Sorceress needs 490 min)
+#   tools/night.sh status                     load, disk, registered agents, soak dirs, Mac run-F tail, next step
+# --dry only prints and checks. Nothing starts or changes without its explicit flag (--go, or pin which edits only the night
+# worktree). Nothing is ever killed. Commands are env-overridable for tools/night_test.sh.
+set -euo pipefail
+
+: "${NIGHT_DATE:=date}" "${NIGHT_LOADAVG:=/proc/loadavg}" "${NIGHT_NPROC:=nproc}" "${NIGHT_LABRUN:=labrun}"
+: "${NIGHT_WT:=$HOME/code/d2lod-wt/main-night}" "${NIGHT_CACHE:=$HOME/.cache/tick}" "${NIGHT_SOAK_DIR:=$HOME/.cache/linuxsoak5}"
+: "${NIGHT_LABFORK:=$HOME/d2d-lab/fork}" "${NIGHT_ENGINE:=d2d.line20261209-e882f88b-linuxbuild}"
+: "${NIGHT_CFG:=bfaf8094fdc6}" "${NIGHT_BASE:=1767faa24}" "${NIGHT_MAX_LOAD:=2}"
+: "${NIGHT_EFFCFG:=env -u D2BOT_RUN go run ./cmd/effcfg --app --check}"
+: "${NIGHT_MAC_TAIL:=tail -n 5 ~/macsoak-0.1.6/run-F/out/samples.log}"
+here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/.." && pwd)
+dry=0 go=0 force=0
+
+say() { printf 'night: %s\n' "$*"; }
+die() { printf 'night: REFUSED: %s\n' "$*" >&2; exit 1; }
+est() { TZ=America/New_York $NIGHT_DATE "$@"; }
+# minutes since midnight EST
+now_min() { local hm; hm=$(est +%H%M); echo $((10#${hm:0:2} * 60 + 10#${hm:2:2})); }
+
+load_check() {
+	local l n
+	l=$(cut -d' ' -f1 "$NIGHT_LOADAVG"); n=$($NIGHT_NPROC)
+	say "load1 $l on $n cores (limit $NIGHT_MAX_LOAD per core)"
+	if awk -v l="$l" -v n="$n" -v m="$NIGHT_MAX_LOAD" 'BEGIN{exit !(l/n > m)}'; then
+		[ "$force" = 1 ] || die "load1/core above $NIGHT_MAX_LOAD (use --force to override)"
+		say "load is high, continuing because of --force"
+	fi
+}
+
+macsoak_fix_on() { # $1 = git ref or a worktree path marker; prints the matching line
+	git -C "$NIGHT_WT" show "$1:tools/macsoak.sh" 2>/dev/null | grep -n 'lastnote=' | head -1
+}
+
+cmd_pin() {
+	say "pin: fetch origin, check macsoakfix, advance $NIGHT_WT, check config hash, record the engine commit"
+	load_check
+	[ -e "$NIGHT_WT/.git" ] || die "$NIGHT_WT is not a worktree"
+	say "git fetch origin"
+	git -C "$NIGHT_WT" fetch -q origin
+	local fix; fix=$(macsoak_fix_on origin/main) || true
+	[ -n "$fix" ] || die "macsoakfix is not on origin/main (no lastnote= in tools/macsoak.sh)"
+	say "macsoakfix on origin/main: $fix"
+	if [ "$dry" = 1 ]; then
+		say "would run: git -C $NIGHT_WT checkout --detach origin/main"
+		say "would run in the worktree: $NIGHT_EFFCFG (expect $NIGHT_CFG)"
+		say "would write $NIGHT_CACHE/night-engine-commit.txt = $(git -C "$NIGHT_WT" rev-parse --short origin/main)"
+		diffstat origin/main
+		return
+	fi
+	git -C "$NIGHT_WT" checkout -q --detach origin/main
+	local c; c=$(git -C "$NIGHT_WT" rev-parse HEAD)
+	say "night worktree at $c ($(git -C "$NIGHT_WT" log -1 --format=%s))"
+	local out; out=$(cd "$NIGHT_WT" && $NIGHT_EFFCFG 2>&1) || true
+	case $out in *"$NIGHT_CFG"*) say "config hash $NIGHT_CFG: ok" ;; *) printf '%s\n' "$out" | tail -5; die "config hash is not $NIGHT_CFG" ;; esac
+	diffstat HEAD
+	mkdir -p "$NIGHT_CACHE"; echo "$c" > "$NIGHT_CACHE/night-engine-commit.txt"
+	say "wrote $NIGHT_CACHE/night-engine-commit.txt"
+}
+
+diffstat() {
+	say "git diff --stat $NIGHT_BASE..$1 (combat boss nav town)"
+	git -C "$NIGHT_WT" diff --stat "$NIGHT_BASE..$1" -- internal/combat internal/boss internal/nav internal/town
+}
+
+cmd_soak() {
+	local launch=$NIGHT_SOAK_DIR/launch.sh
+	say "soak: arm the Linux stand-in soak from the night worktree (launch.sh waits for 00:00 EST)"
+	[ -x "$launch" ] || [ -f "$launch" ] || die "$launch does not exist"
+	[ -n "${WT:-}" ] || say "WT is unset: the script sets it to $NIGHT_WT (the launcher's own default must not be used)"
+	local wt=${WT:-$NIGHT_WT}
+	[ "$wt" = "$NIGHT_WT" ] || die "WT=$wt is not the night worktree $NIGHT_WT"
+	[ -f "$wt/tools/macsoak.sh" ] || die "$wt has no tools/macsoak.sh"
+	grep -q 'lastnote=' "$wt/tools/macsoak.sh" || die "$wt/tools/macsoak.sh lacks macsoakfix (run pin first)"
+	if [ -f "$NIGHT_CACHE/night-engine-commit.txt" ]; then
+		[ "$(cat "$NIGHT_CACHE/night-engine-commit.txt")" = "$(git -C "$wt" rev-parse HEAD)" ] || die "night worktree HEAD differs from night-engine-commit.txt (run pin again)"
+	else say "WARN no night-engine-commit.txt (pin not run)"; fi
+	if "$repo/tools/agentreap.sh" --list 2>/dev/null | grep -q '^linuxsoak5w\b'; then die "linuxsoak5w is already registered"; fi
+	say "command: WT=$wt tools/agentrun.sh linuxsoak5w --ttl 86400 -- $launch"
+	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not started (pass --go)"; return; }
+	cd "$repo" && WT=$wt tools/agentrun.sh linuxsoak5w --ttl 86400 -- "$launch"
+}
+
+cmd_flip() {
+	local link=$NIGHT_LABFORK/bin/d2d.current cur
+	cur=$(readlink "$link" || echo none)
+	say "flip: d2d.current -> $cur; target $NIGHT_ENGINE"
+	load_check
+	[ -e "$NIGHT_LABFORK/bin/$NIGHT_ENGINE" ] || die "$NIGHT_LABFORK/bin/$NIGHT_ENGINE does not exist"
+	say "rollback: ln -sfn $cur $link   (run from $NIGHT_LABFORK/bin; known good rollback target d2d.rebase-20261208-e1c33aac-linuxbuild)"
+	[ "$cur" != "$NIGHT_ENGINE" ] || { say "already on the shipped build"; return; }
+	say "command: ln -sfn $NIGHT_ENGINE $link"
+	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not changed (pass --go)"; return; }
+	ln -sfn "$NIGHT_ENGINE" "$link"
+	say "now -> $(readlink "$link"); the first night run is the live smoke; roll back if it does not start"
+}
+
+cmd_drain() {
+	local m; m=$(now_min)
+	say "drain: recert drain on the shipped engine (EST $(est +%H:%M))"
+	# 00:20 to 08:30: a Sorceress run (490 min) can no longer finish before the window end
+	if [ "$m" -ge 20 ] && [ "$m" -lt 510 ]; then die "after 00:20 EST: a Sorceress slot needs 490 min and the window ends 08:30, so it cannot start now"; fi
+	export LABFORK=$NIGHT_LABFORK
+	export PG_D2D_BIN=$LABFORK/bin/$NIGHT_ENGINE PG_DATA=$HOME/d2d-lab/data PG_HERO_CORPUS=$HOME/d2d-lab/hero-corpus
+	say "LABFORK=$LABFORK PG_D2D_BIN=$PG_D2D_BIN PG_DATA=$PG_DATA PG_HERO_CORPUS=$PG_HERO_CORPUS"
+	[ "$(readlink "$LABFORK/bin/d2d.current" || true)" = "$NIGHT_ENGINE" ] || say "WARN d2d.current is not the shipped build (flip not done)"
+	say "tools/provingground/andyrecert.sh drain --dry"
+	"$repo/tools/provingground/andyrecert.sh" drain --dry || die "drain --dry failed"
+	say "command: tools/agentrun.sh andyrecert --ttl 31000 -- tools/provingground/andyrecert.sh drain"
+	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not started (pass --go)"; return; }
+	cd "$repo" && tools/agentrun.sh andyrecert --ttl 31000 -- tools/provingground/andyrecert.sh drain
+}
+
+cmd_status() {
+	say "EST $(est '+%F %H:%M')"
+	say "load: $(cat "$NIGHT_LOADAVG")  cores: $($NIGHT_NPROC)"
+	df -h "$HOME" | tail -1
+	say "registered agents:"; "$repo/tools/agentreap.sh" --list 2>&1 || true
+	say "soak run dirs:"; ls -d "$NIGHT_SOAK_DIR"/run-* 2>/dev/null || echo "  none"
+	say "d2d.current -> $(readlink "$NIGHT_LABFORK/bin/d2d.current" || echo none)"
+	say "Mac run-F tail:"; if [ -n "${MAC_LABRUN_HOST:-}" ]; then $NIGHT_LABRUN "$MAC_LABRUN_HOST" -- sh -c "$NIGHT_MAC_TAIL" 2>&1 | tail -8 || true; else echo "  MAC_LABRUN_HOST unset: skipped"; fi
+	local m; m=$(now_min)
+	if [ "$m" -lt 20 ]; then say "next: drain at 00:00 (start-by 00:20)"
+	elif [ "$m" -lt 510 ]; then say "next: nothing; Sorceress start-by (00:20) has passed, window ends 08:30"
+	elif [ "$m" -lt 1320 ]; then say "next: pin then soak at 22:00"
+	elif [ "$m" -lt 1410 ]; then say "next: pin and soak if not done, flip at 23:30"
+	else say "next: flip now if not done, then drain at 00:00"; fi
+}
+
+[ $# -ge 1 ] || { sed -n 2,10p "$0"; exit 2; }
+sub=$1; shift
+for a in "$@"; do
+	case $a in --dry) dry=1 ;; --go) go=1 ;; --force) force=1 ;; *) die "unknown flag $a" ;; esac
+done
+case $sub in pin|soak|flip|drain|status) "cmd_$sub" ;; *) die "unknown subcommand $sub" ;; esac

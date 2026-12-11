@@ -1,0 +1,53 @@
+surface	files	js_lines	css_lines	api_endpoints	endpoints
+css:tokens-components	4	0	591	0	
+other:cockpit.json	1	0	0	0	
+other:stream.json	1	0	0	0	
+page:characters	4	783	126	8	api/characters api/characters/rules api/config api/plans api/setup/gamecheck api/update/check api/update/setting api/update/settings
+page:fighting	4	785	110	6	api/config api/loadout api/loadout/advisor api/loadout/preview api/loadout/undo api/loadout/words
+page:gear	14	2533	587	25	api/art api/config api/hero api/inventory api/inventory/buyid api/inventory/cain api/inventory/cancel api/inventory/equip api/inventory/gold api/inventory/identify api/inventory/mark api/inventory/sellnow api/inventory/setpreview api/inventory/sets/apply api/inventory/sets/cancel api/inventory/sets/delete api/inventory/sets/rename api/inventory/sets/save api/inventory/stash api/inventory/take api/inventory/trash api/inventory/unequip api/repair api/repair/cancel api/repair/request
+page:loot-rules	1	321	0	1	api/lootrules
+page:plan-points	3	405	83	7	api/config api/hero/build api/hero/build/autospend api/hero/points api/hero/points/stat api/plans api/respec
+page:skills-tree	2	337	77	3	api/config api/hero/points/skill api/skills
+page:vault	10	3844	400	33	api/config api/ether api/inventory api/inventory/buyid api/lootfilter api/playcap api/recall api/reveals api/vault api/vault/cancel api/vault/carry api/vault/cube api/vault/discard api/vault/downgrade api/vault/equip api/vault/equipcancel api/vault/item api/vault/keep api/vault/move api/vault/pin api/vault/recipes api/vault/reveal api/vault/revealgold api/vault/revealgold/cancel api/vault/sell api/vault/sellprompt api/vault/sellquote api/vault/shop api/vault/stow api/vault/tabs api/vault/tidy api/vault/unpin api/vault/upgrade
+panel:activity	3	56	8	0	
+panel:alerts-count	3	30	5	0	
+panel:area-map	3	331	17	0	
+panel:counters	3	90	13	2	api/return api/uptime
+panel:currency	3	22	4	0	
+panel:gear	3	98	4	3	api/farmgold api/repair/cancel api/repair/request
+panel:health	3	74	37	0	
+panel:hero-detail	3	67	8	0	
+panel:hero-meters	3	70	13	1	api/uptime
+panel:hero-status	3	46	13	0	
+panel:hero-vitals	3	91	9	0	
+panel:journey	3	284	6	0	
+panel:log	3	76	25	0	
+panel:map	3	633	17	1	api/history/export
+panel:needs-count	3	36	13	0	
+panel:needs-you	3	120	58	0	
+panel:onboarding	3	266	22	1	api/onboarding
+panel:orders	3	281	54	1	api/commands
+panel:progress	3	121	37	0	
+panel:quest-board	4	628	68	3	api/quests api/quests/away/dismiss api/quests/mode
+panel:quest-list	3	6	68	0	
+panel:quest-strip	3	122	65	0	
+panel:statusline	3	103	24	1	api/unlocks/next
+panel:tally	3	22	6	0	
+panel:town-plan	3	51	8	0	
+panel:video	7	1063	65	4	api/labels api/palfeed api/reveals api/reveals/ack
+panel:why	3	24	6	0	
+panel:zone-map	3	404	73	0	
+panel:zoneclear	3	109	19	1	api/zoneclear
+shell:feeds	4	515	0	3	api/glance api/hero/build api/palfeed
+shell:layout	2	377	0	0	
+shell:layout-editor	1	454	0	0	
+shell:nav	3	320	136	2	api/config api/hero
+shell:onboarding	3	173	24	5	api/explain api/hero api/questlog api/uptime api/vault
+shell:pause-reset	4	297	26	2	api/pause api/reset
+shell:settings	2	254	0	9	api/automation api/automation/switch api/revoke api/revoke-all api/rules api/update/check api/update/setting api/update/settings api/update/status
+shell:shell	5	1176	344	5	api/config api/events api/layout api/onboarding api/tally
+shell:support	1	214	0	5	api/support api/support/bundle api/support/download api/support/file api/support/send
+shell:toast-alerts	3	267	0	2	api/alerts api/glance
+shell:update	1	81	0	6	api/config api/update/apply api/update/cancel api/update/download api/update/seen api/update/status
+video:overlay	3	249	25	0	
+video:stream	1	154	0	0	

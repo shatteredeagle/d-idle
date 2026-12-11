@@ -1,0 +1,30 @@
+# chests: dispatcher FUN_00584420 -> OperateFn of objects.txt rows 405 / 407 / 406
+heart(405) fn57 | alone | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+heart(405) fn57 | has_part | op1 drops 0 gold 5 mode 1 rec (0, 0) ; op2 drops 0 gold 0 mode 1 | want drops 0
+heart(405) fn57 | has_will | op1 drops 0 gold 5 mode 1 rec (0, 0) ; op2 drops 0 gold 0 mode 1 | want drops 0
+heart(405) fn57 | has_other_part | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+heart(405) fn57 | word12bit0 | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+heart(405) fn57 | two_players | op1 drops 2 gold 5 mode 1 rec (2, 1) ; op2 drops 0 gold 0 mode 1 | want drops 2
+heart(405) fn57 | two_one_has_part | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+heart(405) fn57 | no_record | op1 drops 0 gold 5 mode 1 rec None ; op2 drops 0 gold 0 mode 1 | want drops 0
+heart(405) fn57 | record_shut | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+eye(407) fn58 | alone | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+eye(407) fn58 | has_part | op1 drops 0 gold 5 mode 1 rec (0, 0) ; op2 drops 0 gold 0 mode 1 | want drops 0
+eye(407) fn58 | has_will | op1 drops 0 gold 5 mode 1 rec (0, 0) ; op2 drops 0 gold 0 mode 1 | want drops 0
+eye(407) fn58 | has_other_part | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+eye(407) fn58 | word12bit0 | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+eye(407) fn58 | two_players | op1 drops 2 gold 5 mode 1 rec (2, 1) ; op2 drops 0 gold 0 mode 1 | want drops 2
+eye(407) fn58 | two_one_has_part | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+eye(407) fn58 | no_record | op1 drops 0 gold 5 mode 1 rec None ; op2 drops 0 gold 0 mode 1 | want drops 0
+eye(407) fn58 | record_shut | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+brain(406) fn59 | alone | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+brain(406) fn59 | has_part | op1 drops 0 gold 5 mode 1 rec (0, 0) ; op2 drops 0 gold 0 mode 1 | want drops 0
+brain(406) fn59 | has_will | op1 drops 0 gold 5 mode 1 rec (0, 0) ; op2 drops 0 gold 0 mode 1 | want drops 0
+brain(406) fn59 | has_other_part | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+brain(406) fn59 | word12bit0 | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+brain(406) fn59 | two_players | op1 drops 2 gold 5 mode 1 rec (2, 1) ; op2 drops 0 gold 0 mode 1 | want drops 2
+brain(406) fn59 | two_one_has_part | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+brain(406) fn59 | no_record | op1 drops 0 gold 5 mode 1 rec None ; op2 drops 0 gold 0 mode 1 | want drops 0
+brain(406) fn59 | record_shut | op1 drops 1 gold 5 mode 1 rec (1, 1) ; op2 drops 0 gold 0 mode 1 | want drops 1
+# gold piles over 40 seeds: [5, 6, 7, 8, 9]
+# mismatches 0
