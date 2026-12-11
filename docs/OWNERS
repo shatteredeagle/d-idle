@@ -771,6 +771,8 @@ internal/combat/fighter.go  credit-runner  wiredeliv
 internal/combat/fighter.go  live-agent  barbsmelevers
 internal/combat/fighter.go  live-agent  engagefix
 internal/combat/fighter.go  live-agent  palskills
+internal/combat/gearcheck.go  credit-runner  w-dualwield
+internal/combat/gearcheck_test.go  credit-runner  w-dualwield
 internal/combat/hammerspot.go  live-agent  palskills
 internal/combat/hammerspot_test.go  live-agent  palskills
 internal/combat/hard.go  credit-runner  antidotestack
@@ -855,6 +857,7 @@ internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  gatekn2
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
+internal/gear  credit-runner  w-dualwield
 internal/input/evasive.go  credit-runner  wiredeliv
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
@@ -929,6 +932,8 @@ internal/resource/tuning.go  credit-runner  beltrefill
 internal/resource/tuning.go  credit-runner  gatekn2
 internal/resource/types.go  credit-runner  beltrefill
 internal/scenario/earned.go  credit-runner  saveedit
+internal/scenario/geartier_attack.go  credit-runner  w-dualwield
+internal/scenario/geartier_attack_test.go  credit-runner  w-dualwield
 internal/scenario/geartier_test.go  credit-runner  arenagates
 internal/scenario/saveedit.go  credit-runner  saveedit
 internal/scenario/saveedit_test.go  credit-runner  saveedit
@@ -937,6 +942,7 @@ internal/scenario/scenario.go  credit-runner  saveedit
 internal/scenario/setup.go  credit-runner  arenagates
 internal/scenario/setup.go  credit-runner  saveedit
 internal/scenario/setup_test.go  credit-runner  arenagates
+internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-dualwield
 internal/splits/splits.json  credit-runner  sweepnight
 internal/sweep/classify.go  credit-runner  sweepnight
 internal/sweep/classify_test.go  credit-runner  sweepnight

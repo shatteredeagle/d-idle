@@ -260,6 +260,7 @@
 | lpprogram | proposed | - | `docs/process/levelplan-all-classes-program-2026-12-10.md` | - |
 | bake-flutter | proposed | - | `docs/research/bake-off-flutter-2026-12-10.md`<br>`docs/research/data/bake-flutter/` | - |
 | bakegio | proposed | - | `docs/research/bake-off-gio-2026-12-10.md`<br>`docs/research/data/bake-gio/` | - |
+| w-dualwield | proposed | - | `internal/gear`<br>`internal/combat/gearcheck.go`<br>`internal/combat/gearcheck_test.go`<br>`internal/scenario/geartier_attack.go`<br>`internal/scenario/geartier_attack_test.go`<br>`internal/scenario/testdata/tier_attack_allowlist.json` | - |
 | apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
@@ -377,7 +378,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 401e4a7cf 12-11 03:10 `Merge agent/w-dualwield: Merge branch 'main' into w-dualwield` (w-dualwield)
 - 063c02de6 12-11 03:10 `Merge agent/prnext3: Merge branch 'main' into prnext3` (prnext3)
+- ff81bdb29 12-11 03:07 `Merge branch 'main' into w-dualwield` (-)
 - 996152de1 12-11 03:07 `Merge branch 'main' into prnext3` (-)
 - 032385601 12-11 03:06 `Merge agent/lp4fix: 57900: lp4 cap-count correction (docs only)` (lp4fix)
 - 2f3cbbe4f 12-11 03:04 `Merge branch 'main' into lp4fix` (-)
@@ -385,6 +388,4 @@
 - 4cec3f276 12-11 02:58 `Merge agent/resistq: Merge branch 'main' into resistq` (resistq)
 - e023d4749 12-11 02:52 `Merge branch 'main' into TASK-57600` (-)
 - 1f818ad5a 12-11 02:52 `Merge branch 'main' into resistq` (-)
-- 7dab799a4 12-11 02:41 `Merge agent/w-whywait: Merge branch 'main' into whywait` (w-whywait)
-- ebcd3f879 12-11 02:37 `Merge branch 'main' into whywait` (-)
 <!-- statusgen:end -->
