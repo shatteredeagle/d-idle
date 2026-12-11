@@ -264,6 +264,7 @@
 | baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
 | gidverify | proposed | - | `docs/probes/gidbinn-pr-verification-2026-12-10.md` | - |
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
+| uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -335,6 +336,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2dfa732bb 12-10 21:25 `Merge agent/uifair: Merge branch 'main' into uifair` (uifair)
+- f75394f43 12-10 21:24 `Merge branch 'main' into uifair` (-)
 - 068206c4d 12-10 21:22 `Merge agent/gidfix: Merge branch 'main' into gidfix` (gidfix)
 - 74d33caed 12-10 21:21 `Merge branch 'main' into gidfix` (-)
 - 0da6f37ae 12-10 21:19 `Merge agent/prwatch: docs: CodeRabbit round 1 note for upstream PR 1041` (prwatch)
@@ -343,6 +346,4 @@
 - 6bc776f5b 12-10 21:17 `Merge branch 'main' into gidverify` (-)
 - 281ca4127 12-10 21:07 `Merge agent/baalfix: Merge branch 'main' into 51600` (baalfix)
 - 1de7bb14a 12-10 21:05 `Merge branch 'main' into 51600` (-)
-- 804f1c466 12-10 21:02 `Merge agent/mercspec: Merge branch 'main' into mercspec` (mercspec)
-- 3ca6041d3 12-10 21:01 `Merge branch 'main' into mercspec` (-)
 <!-- statusgen:end -->
