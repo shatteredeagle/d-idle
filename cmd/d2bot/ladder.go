@@ -247,7 +247,7 @@ type ladderRig struct {
 	Senses *senses.Publisher // side-panel minimap source (sensesfeed.go); nil when senses.tier is 0
 	Ether  *etherHome        // the account's ETHER wallet (etherwire.go); nil without a vault root or an account ledger
 
-	loops sync.WaitGroup // the hub ticker and the goal-event feed: both can still write (place an order) until ctx ends
+	loops sync.WaitGroup // the hub ticker, the goal-event feed, the session recorder, Pacts and ETHER: all can still write until ctx ends
 }
 
 // Wait returns when the rig's background loops have stopped; call it after cancelling the context given to startLadder.
@@ -466,13 +466,14 @@ func startLadder(ctx context.Context, l ladderOptions, apiToken, stateDir string
 	rig.loops.Add(1)
 	go func() { defer rig.loops.Done(); rig.Hub.RunTicker(ctx, time.Second) }()
 	if rig.Rec != nil {
-		go runSession(ctx, rig.Rec)
+		rig.loops.Add(1)
+		go func() { defer rig.loops.Done(); runSession(ctx, rig.Rec) }()
 	}
 	ch, unsub := m.Subscribe() // subscribed before startLadder returns: the first events of the run are not lost
 	rig.loops.Add(1)
 	go func() { defer rig.loops.Done(); feedHub(ctx, rig.Hub, orders, rig.Fun, rig.Rec, ch, unsub, status) }()
 	startPacts(ctx, l, rig, m, status, stateDir, os.Getenv)
-	startEther(ctx, rig.Ether, m, func() ether.Hero {
+	startEther(ctx, &rig.loops, rig.Ether, m, func() ether.Hero {
 		h := rig.Hub.Hero()
 		return ether.Hero{Name: h.Name, Difficulty: etherDifficulty(h.Difficulty)}
 	}, func(s string) { slog.Warn(s) })
