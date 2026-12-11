@@ -1489,6 +1489,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [live-feed-resume-2-2026-12-05.md](probes/live-feed-resume-2-2026-12-05.md): Live video resume, second look (2026-12-05)
 - [live-feed-resume-2026-12-05.md](probes/live-feed-resume-2026-12-05.md): Live video resume after a page switch (2026-12-05)
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
+- [m4-act2-andariel-stall-2026-12-10.md](probes/m4-act2-andariel-stall-2026-12-10.md): M4 earned Act 2 runs, seeds 2800 and 3800: why no split after before_andariel (2026-12-10)
 - [m4-act2-arming-fix.md](probes/m4-act2-arming-fix.md): M4 earned Act 2 runs: the play-time cap park and its fix (2026-12-10)
 - [m4-act2-status-2026-12-10.md](probes/m4-act2-status-2026-12-10.md): M4 Act 2 earned runs: status at 17:41 EST, 2026-12-10
 - [m4-navstuck-2800-2026-12-10.md](probes/m4-navstuck-2800-2026-12-10.md): M4 nav-stuck lines, Act 2 earned run seed 2800 (2026-12-10) (status: read-only analysis of the M4 job logs; no run was touched.)

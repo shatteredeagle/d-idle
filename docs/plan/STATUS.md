@@ -255,6 +255,7 @@
 | apiinv | in-progress | - | `docs/research/native-client-api-inventory-2026-12-10.md` | - |
 | gearschema | proposed | - | `docs/research/gear-schema2-reextract-2026-12-10.md` | - |
 | onboardctl | deferred | - | `internal/watch/control.go`<br>`internal/watch/control_test.go`<br>`docs/onboarding-controls.md` | - |
+| andystall | proposed | - | `docs/probes/m4-act2-andariel-stall-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -325,6 +326,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 37ef1711a 12-10 20:20 `Merge agent/andystall: Merge branch 'main' into andystall` (andystall)
+- 991d95d1e 12-10 20:19 `Merge branch 'main' into andystall` (-)
 - ca9331362 12-10 20:17 `Merge agent/slintrisk: Merge branch 'main' into slintrisk` (slintrisk)
 - 9bfd96524 12-10 20:17 `Merge agent/flutmac: Merge branch 'main' into flutmac` (flutmac)
 - a9ec4cdc2 12-10 20:16 `Merge branch 'main' into slintrisk` (-)
@@ -333,6 +336,4 @@
 - 6bae2374a 12-10 20:15 `Merge branch 'main' into notes018d` (-)
 - adcb144fe 12-10 20:08 `Merge agent/macbundle: Merge branch 'main' into macbundle` (macbundle)
 - 722f9bd9e 12-10 20:06 `Merge branch 'main' into macbundle` (-)
-- c82b36032 12-10 20:03 `Merge agent/bakecmp: Merge branch 'main' into bakecmp` (bakecmp)
-- 791e9b663 12-10 20:02 `Merge branch 'main' into bakecmp` (-)
 <!-- statusgen:end -->
