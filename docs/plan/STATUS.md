@@ -341,6 +341,8 @@
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
+| aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
+| xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -409,14 +411,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6bd9ca038 12-11 11:05 `Merge agent/xphour: Merge branch 'main' into xphour` (xphour)
+- b4d35700b 12-11 11:05 `Merge agent/aftg1b: Merge branch 'main' into aftg1b` (aftg1b)
+- e3546ab1d 12-11 11:03 `Merge branch 'main' into xphour` (-)
+- c269ecb8e 12-11 11:03 `Merge branch 'main' into aftg1b` (-)
 - 35bd62ad2 12-11 10:47 `Merge agent/councilverify3: councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES` (councilverify3)
 - c9c5b0e9a 12-11 10:46 `Merge branch 'main' into councilverify3` (-)
 - 0294782ef 12-11 10:39 `Merge agent/radfix3: radfix3: Radament search draft r3 and rebuild addendum (docs only)` (radfix3)
 - a15d270f8 12-11 10:35 `Merge branch 'main' into radfix3` (-)
 - f3de00401 12-11 10:31 `Merge agent/nighttools: Merge branch 'main' into nighttools` (nighttools)
 - 22530e028 12-11 10:28 `Merge branch 'main' into nighttools` (-)
-- cac860afa 12-11 10:26 `Merge agent/stack19map: Merge branch 'main' into stack19map` (stack19map)
-- c7f9b2cd0 12-11 10:23 `Merge branch 'main' into stack19map` (-)
-- f1b596dbb 12-11 10:19 `Merge agent/prnext5: Merge branch 'main' into prnext5` (prnext5)
-- da2c86ed9 12-11 10:16 `Merge branch 'main' into prnext5` (-)
 <!-- statusgen:end -->

@@ -401,6 +401,7 @@ docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
+docs/probes/main-after-group1-final-2026-12-11.md  credit-runner  aftg1b
 docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
@@ -626,6 +627,7 @@ docs/research/wseals-rule-check-2026-12-10.md  pro-runner  sealcheck
 docs/respec-driver.md  credit-runner  planrespecgold
 docs/respec-driver.md  credit-runner  respecdriver
 docs/sme/class-necromancer.md  credit-runner  andypoison
+docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md  credit-runner  xphour
 docs/standalone-bundle.md  credit-runner  bundleuserdir
 docs/standalone-bundle.md  credit-runner  didlestatus
 docs/standalone-bundle.md  credit-runner  openwait

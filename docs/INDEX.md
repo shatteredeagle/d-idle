@@ -229,6 +229,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [play-safety.md](sme/play-safety.md): Play patterns 3: what kills characters, and what humans do about it
 - [potion-policy.md](sme/potion-policy.md): Potion and belt policy (d2-sme review, 2026-10-29)
 - [resist-floors.md](sme/resist-floors.md): Resist floors per difficulty (classic LoD 1.14d)
+- [xp-per-hour-normal-act1-2-2026-12-11.md](sme/xp-per-hour-normal-act1-2-2026-12-11.md): XP per hour by area, Normal Act 1 and early Act 2, caster clvl 10-20 (2026-12-11) (status: research, docs only (card 60900, agent xphour). No game, no code, no live run. Classic 1.14d, nothing here...)
 - [snaplib.md](snaplib.md): Snapshot library (d2restore)
 - [spec-skip-audit.md](spec-skip-audit.md): Audit of earlier behavioural skip_specs cards (status: audit of card spec-skip-audit (2026-10-31). Nothing here is a spec; the needs-spec rows are a backlog for...)
 
@@ -1538,6 +1539,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [mac-soak-runG-2026-12-10.md](probes/mac-soak-runG-2026-12-10.md): Mac stand-in soak run G: start record (merc tripwire waived) (status: current record for gate G3 evidence (0.1.6 rc bundle). Tags: V = observed on the lab Mac mini this...)
 - [macsoak-run-E-note-2026-12-10.md](probes/macsoak-run-E-note-2026-12-10.md): Mac stand-in soak run-E (0.1.6 rc), replaces run-D (status: current note for gate G3 evidence. Not the G3 evidence file (that is `docs/probes/mac-soak-0.1.6-*.md`,...)
 - [main-after-group1-2026-12-11.md](probes/main-after-group1-2026-12-11.md): Whole-main verification after 0.1.8 Group 1 (2026-12-11) (status: current (card aftg1). Tags: V = run this session on the worker host at nice 19, tree = origin/main...)
+- [main-after-group1-final-2026-12-11.md](probes/main-after-group1-final-2026-12-11.md): Whole-main verification, final (2026-12-11) (status: current (card aftg1b). Supersedes the numbers of `main-after-group1-2026-12-11.md` (branch agent/aftg1). V...)
 - [mana-kit-fit-2026-12-04.md](probes/mana-kit-fit-2026-12-04.md): route.manaKitFit criteria run, Mac lab, 2026-12-04 (card dlmana2) (status: RESULT IN after the wiring fix (section 4): the flat floor is gone with the knob on, but the criteria are...)
 - [managementfast-synthetic-2026-11-28.md](probes/managementfast-synthetic-2026-11-28.md): ui.managementFast synthetic proof (2026-11-28) (status: current. Ledger row `ui.managementFast`; user policy 2026-11-28: synthetic proof replaces a human click....)
 - [manifest-014-compat-2026-12-08.md](probes/manifest-014-compat-2026-12-08.md): 0.1.4 client vs a one-manifest release with a darwin asset (2026-12-08)
