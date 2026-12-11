@@ -1,0 +1,701 @@
+DIFF radament d0 skeleton4 f0x0 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x0 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x0 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x0 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x0 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x0 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x0 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x0 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x2 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x2 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x2 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x2 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x2 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x2 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x2 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x2 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x4 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x4 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x4 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x4 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x4 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x4 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x4 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x4 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x8 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x8 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x8 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x8 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x8 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x8 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x8 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x8 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x10 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x10 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x10 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x10 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0x10 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x10 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x10 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0x10 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0xb corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0xb corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0xb corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0xb corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 skeleton4 f0xb frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0xb frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0xb frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 skeleton4 f0xb frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x0 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x0 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x0 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x0 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x0 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x0 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x0 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x0 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x2 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x2 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x2 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x2 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x2 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x2 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x2 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x2 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x4 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x4 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x4 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x4 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x4 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x4 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x4 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x4 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x8 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x8 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x8 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x8 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x8 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x8 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x8 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x8 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x10 corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x10 corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x10 corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x10 corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0x10 frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x10 frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x10 frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0x10 frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0xb corpse_nodraw dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0xb corpse_nodraw dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0xb corpse_nodraw dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0xb corpse_nodraw dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d0 vampire1 f0xb frozen_hurt dist10 sq100 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0xb frozen_hurt dist24 sq576 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0xb frozen_hurt dist25 sq625 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d0 vampire1 f0xb frozen_hurt dist34 sq1156 reach1156 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x0 corpse_nodraw dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x0 corpse_nodraw dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x0 corpse_nodraw dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x0 corpse_nodraw dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x0 corpse_nodraw dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x0 corpse_nodraw dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x0 frozen_hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x0 frozen_hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x0 frozen_hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x0 frozen_hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x0 frozen_hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x0 frozen_hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x2 corpse_nodraw dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x2 corpse_nodraw dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x2 corpse_nodraw dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x2 corpse_nodraw dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x2 corpse_nodraw dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x2 corpse_nodraw dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x2 frozen_hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x2 frozen_hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x2 frozen_hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x2 frozen_hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x2 frozen_hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x2 frozen_hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x4 corpse_nodraw dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x4 corpse_nodraw dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x4 corpse_nodraw dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x4 corpse_nodraw dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x4 corpse_nodraw dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x4 corpse_nodraw dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x4 frozen_hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x4 frozen_hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x4 frozen_hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x4 frozen_hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x4 frozen_hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x4 frozen_hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 full dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 full dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 full dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 full dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 full dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 full dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 corpse dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse_nodraw dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse_nodraw dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse_nodraw dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse_nodraw dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse_nodraw dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 corpse_nodraw dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x8 frozen_hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 frozen_hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 frozen_hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 frozen_hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 frozen_hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x8 frozen_hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x10 corpse_nodraw dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x10 corpse_nodraw dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x10 corpse_nodraw dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x10 corpse_nodraw dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x10 corpse_nodraw dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x10 corpse_nodraw dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0x10 frozen_hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x10 frozen_hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x10 frozen_hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x10 frozen_hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x10 frozen_hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0x10 frozen_hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb full dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb full dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb full dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb full dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb full dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb full dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb corpse dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse_nodraw dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse_nodraw dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse_nodraw dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse_nodraw dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse_nodraw dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb corpse_nodraw dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d1 skeleton4 f0xb frozen_hurt dist10 sq100 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb frozen_hurt dist24 sq576 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb frozen_hurt dist25 sq625 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb frozen_hurt dist34 sq1156 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb frozen_hurt dist35 sq1225 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 skeleton4 f0xb frozen_hurt dist37 sq1369 reach1369 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d1 vampire1 f0x0 full dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 full dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 full dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 full dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 full dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 full dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 hurt dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 hurt dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 hurt dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 hurt dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 hurt dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 hurt dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 corpse dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 corpse dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 corpse dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 corpse dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 corpse dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x0 corpse dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 full dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 full dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 full dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 full dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 full dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 full dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 hurt dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 hurt dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 hurt dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 hurt dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 hurt dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 hurt dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 corpse dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 corpse dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 corpse dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 corpse dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 corpse dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x2 corpse dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 full dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 full dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 full dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 full dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 full dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 full dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 hurt dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 hurt dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 hurt dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 hurt dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 hurt dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 hurt dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 corpse dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 corpse dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 corpse dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 corpse dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 corpse dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x4 corpse dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 full dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 full dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 full dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 full dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 full dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 full dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 hurt dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 hurt dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 hurt dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 hurt dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 hurt dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 hurt dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 corpse dist10 sq100 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 corpse dist24 sq576 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 corpse dist25 sq625 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 corpse dist34 sq1156 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 corpse dist35 sq1225 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d1 vampire1 f0x10 corpse dist37 sq1369 reach1369 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 corpse_nodraw dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x0 frozen_hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 corpse_nodraw dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x2 frozen_hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 corpse_nodraw dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x4 frozen_hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 full dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 full dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 full dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 full dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 full dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 full dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 full dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 full dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 corpse dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 corpse_nodraw dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x8 frozen_hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 corpse_nodraw dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0x10 frozen_hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb full dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb full dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb full dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb full dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb full dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb full dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb full dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb full dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb corpse dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 1, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb corpse_nodraw dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist10 sq100 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist24 sq576 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist25 sq625 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist34 sq1156 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist35 sq1225 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist37 sq1369 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist38 sq1444 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 skeleton4 f0xb frozen_hurt dist41 sq1681 reach1681 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF radament d2 vampire1 f0x0 full dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 full dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 full dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 full dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 full dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 full dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 full dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 full dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 hurt dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x0 corpse dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 full dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 hurt dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x2 corpse dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 full dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 hurt dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x4 corpse dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 full dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 hurt dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist10 sq100 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist24 sq576 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist25 sq625 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist34 sq1156 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist35 sq1225 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist37 sq1369 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist38 sq1444 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF radament d2 vampire1 f0x10 corpse dist41 sq1681 reach1681 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x0 corpse_nodraw dist10 sq100 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x0 corpse_nodraw dist24 sq576 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x0 frozen_hurt dist10 sq100 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d0 skeleton4 f0x0 frozen_hurt dist24 sq576 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d0 skeleton4 f0x2 full dist10 sq100 reach576 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x2 full dist24 sq576 reach576 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x2 hurt dist10 sq100 reach576 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x2 hurt dist24 sq576 reach576 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x2 corpse dist10 sq100 reach576 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x2 corpse dist24 sq576 reach576 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x4 corpse_nodraw dist10 sq100 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x4 corpse_nodraw dist24 sq576 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x4 frozen_hurt dist10 sq100 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d0 skeleton4 f0x4 frozen_hurt dist24 sq576 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d0 skeleton4 f0x10 corpse_nodraw dist10 sq100 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x10 corpse_nodraw dist24 sq576 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d0 skeleton4 f0x10 frozen_hurt dist10 sq100 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d0 skeleton4 f0x10 frozen_hurt dist24 sq576 reach576 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x0 corpse_nodraw dist10 sq100 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x0 corpse_nodraw dist24 sq576 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x0 corpse_nodraw dist25 sq625 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x0 frozen_hurt dist10 sq100 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x0 frozen_hurt dist24 sq576 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x0 frozen_hurt dist25 sq625 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x2 full dist10 sq100 reach729 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 full dist24 sq576 reach729 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 full dist25 sq625 reach729 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 hurt dist10 sq100 reach729 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 hurt dist24 sq576 reach729 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 hurt dist25 sq625 reach729 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 corpse dist10 sq100 reach729 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 corpse dist24 sq576 reach729 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x2 corpse dist25 sq625 reach729 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x4 corpse_nodraw dist10 sq100 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x4 corpse_nodraw dist24 sq576 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x4 corpse_nodraw dist25 sq625 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x4 frozen_hurt dist10 sq100 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x4 frozen_hurt dist24 sq576 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x4 frozen_hurt dist25 sq625 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x10 corpse_nodraw dist10 sq100 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x10 corpse_nodraw dist24 sq576 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x10 corpse_nodraw dist25 sq625 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d1 skeleton4 f0x10 frozen_hurt dist10 sq100 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x10 frozen_hurt dist24 sq576 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d1 skeleton4 f0x10 frozen_hurt dist25 sq625 reach729 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x0 corpse_nodraw dist10 sq100 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x0 corpse_nodraw dist24 sq576 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x0 corpse_nodraw dist25 sq625 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x0 frozen_hurt dist10 sq100 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x0 frozen_hurt dist24 sq576 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x0 frozen_hurt dist25 sq625 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x2 full dist10 sq100 reach961 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 full dist24 sq576 reach961 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 full dist25 sq625 reach961 game {'inreach': 1, 'corpse': 0, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 hurt dist10 sq100 reach961 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 hurt dist24 sq576 reach961 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 hurt dist25 sq625 reach961 game {'inreach': 1, 'corpse': 0, 'aid': 1} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 corpse dist10 sq100 reach961 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 corpse dist24 sq576 reach961 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x2 corpse dist25 sq625 reach961 game {'inreach': 1, 'corpse': 1, 'aid': 0} d2d {'inreach': 0, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x4 corpse_nodraw dist10 sq100 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x4 corpse_nodraw dist24 sq576 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x4 corpse_nodraw dist25 sq625 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x4 frozen_hurt dist10 sq100 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x4 frozen_hurt dist24 sq576 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x4 frozen_hurt dist25 sq625 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x10 corpse_nodraw dist10 sq100 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x10 corpse_nodraw dist24 sq576 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x10 corpse_nodraw dist25 sq625 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 0}
+DIFF unraveler3 d2 skeleton4 f0x10 frozen_hurt dist10 sq100 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x10 frozen_hurt dist24 sq576 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+DIFF unraveler3 d2 skeleton4 f0x10 frozen_hurt dist25 sq625 reach961 game {'inreach': 0, 'corpse': 0, 'aid': 0} d2d {'inreach': 1, 'corpse': 0, 'aid': 1}
+# per group (who diff cand flags kind): same / differ over the distances
+G radament 0 skeleton4 0 corpse_nodraw 5 4
+G radament 0 skeleton4 0 frozen_hurt 5 4
+G radament 0 skeleton4 2 corpse_nodraw 5 4
+G radament 0 skeleton4 2 frozen_hurt 5 4
+G radament 0 skeleton4 4 corpse_nodraw 5 4
+G radament 0 skeleton4 4 frozen_hurt 5 4
+G radament 0 skeleton4 8 corpse_nodraw 5 4
+G radament 0 skeleton4 8 frozen_hurt 5 4
+G radament 0 skeleton4 16 corpse_nodraw 5 4
+G radament 0 skeleton4 16 frozen_hurt 5 4
+G radament 0 skeleton4 11 corpse_nodraw 5 4
+G radament 0 skeleton4 11 frozen_hurt 5 4
+G radament 0 vampire1 0 corpse_nodraw 5 4
+G radament 0 vampire1 0 frozen_hurt 5 4
+G radament 0 vampire1 2 corpse_nodraw 5 4
+G radament 0 vampire1 2 frozen_hurt 5 4
+G radament 0 vampire1 4 corpse_nodraw 5 4
+G radament 0 vampire1 4 frozen_hurt 5 4
+G radament 0 vampire1 8 corpse_nodraw 5 4
+G radament 0 vampire1 8 frozen_hurt 5 4
+G radament 0 vampire1 16 corpse_nodraw 5 4
+G radament 0 vampire1 16 frozen_hurt 5 4
+G radament 0 vampire1 11 corpse_nodraw 5 4
+G radament 0 vampire1 11 frozen_hurt 5 4
+G radament 1 skeleton4 0 corpse_nodraw 3 6
+G radament 1 skeleton4 0 frozen_hurt 3 6
+G radament 1 skeleton4 2 corpse_nodraw 3 6
+G radament 1 skeleton4 2 frozen_hurt 3 6
+G radament 1 skeleton4 4 corpse_nodraw 3 6
+G radament 1 skeleton4 4 frozen_hurt 3 6
+G radament 1 skeleton4 8 full 3 6
+G radament 1 skeleton4 8 hurt 3 6
+G radament 1 skeleton4 8 corpse 3 6
+G radament 1 skeleton4 8 corpse_nodraw 3 6
+G radament 1 skeleton4 8 frozen_hurt 3 6
+G radament 1 skeleton4 16 corpse_nodraw 3 6
+G radament 1 skeleton4 16 frozen_hurt 3 6
+G radament 1 skeleton4 11 full 3 6
+G radament 1 skeleton4 11 hurt 3 6
+G radament 1 skeleton4 11 corpse 3 6
+G radament 1 skeleton4 11 corpse_nodraw 3 6
+G radament 1 skeleton4 11 frozen_hurt 3 6
+G radament 1 vampire1 0 full 3 6
+G radament 1 vampire1 0 hurt 3 6
+G radament 1 vampire1 0 corpse 3 6
+G radament 1 vampire1 2 full 3 6
+G radament 1 vampire1 2 hurt 3 6
+G radament 1 vampire1 2 corpse 3 6
+G radament 1 vampire1 4 full 3 6
+G radament 1 vampire1 4 hurt 3 6
+G radament 1 vampire1 4 corpse 3 6
+G radament 1 vampire1 16 full 3 6
+G radament 1 vampire1 16 hurt 3 6
+G radament 1 vampire1 16 corpse 3 6
+G radament 2 skeleton4 0 corpse_nodraw 1 8
+G radament 2 skeleton4 0 frozen_hurt 1 8
+G radament 2 skeleton4 2 corpse_nodraw 1 8
+G radament 2 skeleton4 2 frozen_hurt 1 8
+G radament 2 skeleton4 4 corpse_nodraw 1 8
+G radament 2 skeleton4 4 frozen_hurt 1 8
+G radament 2 skeleton4 8 full 1 8
+G radament 2 skeleton4 8 hurt 1 8
+G radament 2 skeleton4 8 corpse 1 8
+G radament 2 skeleton4 8 corpse_nodraw 1 8
+G radament 2 skeleton4 8 frozen_hurt 1 8
+G radament 2 skeleton4 16 corpse_nodraw 1 8
+G radament 2 skeleton4 16 frozen_hurt 1 8
+G radament 2 skeleton4 11 full 1 8
+G radament 2 skeleton4 11 hurt 1 8
+G radament 2 skeleton4 11 corpse 1 8
+G radament 2 skeleton4 11 corpse_nodraw 1 8
+G radament 2 skeleton4 11 frozen_hurt 1 8
+G radament 2 vampire1 0 full 1 8
+G radament 2 vampire1 0 hurt 1 8
+G radament 2 vampire1 0 corpse 1 8
+G radament 2 vampire1 2 full 1 8
+G radament 2 vampire1 2 hurt 1 8
+G radament 2 vampire1 2 corpse 1 8
+G radament 2 vampire1 4 full 1 8
+G radament 2 vampire1 4 hurt 1 8
+G radament 2 vampire1 4 corpse 1 8
+G radament 2 vampire1 16 full 1 8
+G radament 2 vampire1 16 hurt 1 8
+G radament 2 vampire1 16 corpse 1 8
+G unraveler3 0 skeleton4 0 corpse_nodraw 7 2
+G unraveler3 0 skeleton4 0 frozen_hurt 7 2
+G unraveler3 0 skeleton4 2 full 7 2
+G unraveler3 0 skeleton4 2 hurt 7 2
+G unraveler3 0 skeleton4 2 corpse 7 2
+G unraveler3 0 skeleton4 4 corpse_nodraw 7 2
+G unraveler3 0 skeleton4 4 frozen_hurt 7 2
+G unraveler3 0 skeleton4 16 corpse_nodraw 7 2
+G unraveler3 0 skeleton4 16 frozen_hurt 7 2
+G unraveler3 1 skeleton4 0 corpse_nodraw 6 3
+G unraveler3 1 skeleton4 0 frozen_hurt 6 3
+G unraveler3 1 skeleton4 2 full 6 3
+G unraveler3 1 skeleton4 2 hurt 6 3
+G unraveler3 1 skeleton4 2 corpse 6 3
+G unraveler3 1 skeleton4 4 corpse_nodraw 6 3
+G unraveler3 1 skeleton4 4 frozen_hurt 6 3
+G unraveler3 1 skeleton4 16 corpse_nodraw 6 3
+G unraveler3 1 skeleton4 16 frozen_hurt 6 3
+G unraveler3 2 skeleton4 0 corpse_nodraw 6 3
+G unraveler3 2 skeleton4 0 frozen_hurt 6 3
+G unraveler3 2 skeleton4 2 full 6 3
+G unraveler3 2 skeleton4 2 hurt 6 3
+G unraveler3 2 skeleton4 2 corpse 6 3
+G unraveler3 2 skeleton4 4 corpse_nodraw 6 3
+G unraveler3 2 skeleton4 4 frozen_hurt 6 3
+G unraveler3 2 skeleton4 16 corpse_nodraw 6 3
+G unraveler3 2 skeleton4 16 frozen_hurt 6 3
+cases 4860 differ 588

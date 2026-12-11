@@ -79,7 +79,7 @@ Is an import worth a tooling card? Yes, small: card 2081 builds `docs/research/d
 |---|---|---|---|
 | a | Arach charge run or walk, Spider Lay target | Spider Lay V; charge CONFLICT | all three sources: walk with path type 13, cast with no unit |
 | b | El types `stam`, `mana`, stat ids, units | V | stats 0x3e/0x3f mana, 0x40/0x41 stamina, points shifted left 8 at the roll, taken off the hero, 0 below 256 |
-| c | melee poison for long rows | V formula, U on the Q14 arithmetic | stat is 10 times min and max, length 2 times El duration, per frame 256ths |
+| c | melee poison for long rows | V formula; the Q14 arithmetic was corrected by decomp56 (a percent of the level's damage first) | stat is 10 times min and max, length 2 times El duration, per frame 256ths |
 | d | Fetish extra back-off | S: reference sequence given | one escape ask per think at the state change |
 | e | spray sequence length SQ against SC | lead (I) | SQ ends on a different predicate and a different length source |
 | f | merc damage on boss rows 50, 35, 25 | V | FUN_0057c060, `HireableBossDamagePercent` of DifficultyLevels, run checked by d2-recon |

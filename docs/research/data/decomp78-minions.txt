@@ -1,0 +1,2 @@
+# minions: FUN_005a0c00(0, 3, 6) on a class 407 leader; per seed: members made, class
+members histogram {3: 100, 4: 100, 5: 100, 6: 100} classes passed [143]

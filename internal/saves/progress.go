@@ -43,7 +43,7 @@ var questTable = []questSlot{
 	{"search_for_cain", "The Search for Cain", 1, 4},
 	{"forgotten_tower", "The Forgotten Tower", 1, 5},
 	{"sisters_to_the_slaughter", "Sisters to the Slaughter", 1, 6},
-	{"act1_done", "Act I complete", 1, 7},
+	{"act1_done", "Act I complete", 1, 7}, // rises at the hop (arrival in Act 2), not at the kill; Go East gates on word 6 bit 0 (decomp67 doc, V run),
 
 	{"act2_intro", "Act II introduction", 2, 8},
 	{"radament", "Radament's Lair", 2, 9},

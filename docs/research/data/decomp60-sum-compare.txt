@@ -1,0 +1,11 @@
+diff skill count level_game level_d2d missile_game missile_d2d | game_min game_max (points,256ths/256) | d2d_min d2d_max | dur game d2d | floor_equal exact_equal
+0 glacial_spike 1 6 6 96 glacialspike | 51 61.5 | 51 61 | 0 0 | True False
+0 frost_nova 64 5 5 119 frostnova | 10 14 | 10 14 | 300 300 | True True
+0 fire_ball 1 5 5 62 fireball | 32 44 | 32 44 | 0 0 | True True
+1 glacial_spike 1 9 9 96 glacialspike | 78 90 | 78 90 | 0 0 | True True
+1 frost_nova 64 8 8 119 frostnova | 16 21.5 | 16 21 | 375 375 | True False
+1 fire_ball 1 8 8 62 fireball | 51.5 66.5 | 51 66 | 0 0 | True False
+2 glacial_spike 1 13 13 96 glacialspike | 130 144 | 130 144 | 0 0 | True True
+2 frost_nova 64 12 12 119 frostnova | 28 35.5 | 28 35 | 475 475 | True False
+2 fire_ball 1 12 12 62 fireball | 97.5 116.5 | 97 116 | 0 0 | True False
+# 9 cases: floor-equal 9, exactly equal 4; game owner damage 0/0 and missile physical 0/0 in all

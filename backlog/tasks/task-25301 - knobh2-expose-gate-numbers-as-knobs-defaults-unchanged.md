@@ -1,10 +1,13 @@
 ---
 id: TASK-25301
-title: 'knobh2: expose potion-trip gold, poverty sell items, left-behind pack line and merc hire gold as knobs (defaults unchanged)'
-status: Proposed
+title: >-
+  knobh2: expose potion-trip gold, poverty sell items, left-behind pack line and
+  merc hire gold as knobs (defaults unchanged)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T20:59:00Z'
+updated_date: '2026-12-10T13:36:00Z'
 labels:
   - bot
   - feature
@@ -16,6 +19,7 @@ card: "knobh2"
 branch: agent/knobh2
 lane: next
 verified: U
+evidence: "closed by cardclose 2026-12-10 from docs/research/proposed-cards-triage-2026-12-10.md: every acceptance box ticked or cited merge hash is an ancestor of origin/main (git merge-base --is-ancestor)"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/povertysell_test.go"
