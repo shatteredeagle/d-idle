@@ -435,6 +435,7 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/road-guard-catacombs-2026-12-11.md  credit-runner  roadguard
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
+docs/probes/seed-6111-roam-done-stall-2026-12-11.md  credit-runner  stall6111
 docs/probes/shrinewell-2026-12.md  credit-runner  shrinewell
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slgear-earned-2026-12-07.md  live-agent  slgearres
@@ -472,7 +473,9 @@ docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers2
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  notes018f
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  notes018g
+docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  ready018b
 docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018
+docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018b
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
@@ -493,6 +496,7 @@ docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/oracle-rerun-night-2026-12-11.md  credit-runner  oraclenight
 docs/process/paladin-recert-plan-2026-12-11.md  credit-runner  paladinplan
+docs/process/paladin-recert-plan-2026-12-11.md  credit-runner  ready018b
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/progression-levers-2026-12-11.md  credit-runner  levers
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -520,6 +524,7 @@ docs/releases/0.1.8-draft.md  credit-runner  notes018e
 docs/releases/0.1.8-draft.md  credit-runner  notes018f
 docs/releases/0.1.8-draft.md  credit-runner  notes018g
 docs/releases/0.1.8-draft.md  credit-runner  notes018h
+docs/releases/0.1.8-draft.md  credit-runner  ready018b
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -528,6 +533,7 @@ docs/research/bake-off-gio-2026-12-10.md  credit-runner  bakegio
 docs/research/band-life-gate-prior-art-2026-12-11.md  credit-runner  lifegate
 docs/research/barb-data-sme-review-2026-12-10.md  live-agent  barbsme2
 docs/research/barb-level-plan-proposal-2026-12-10.md  credit-runner  barbplan
+docs/research/barracks-and-waypoints-design-2026-12-11.md  credit-runner  barracksdesign
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
 docs/research/boss1-trace.md  credit-runner  decomp57
@@ -641,6 +647,7 @@ docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  prnext3
 docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
 docs/research/prnext5-imbue-2026-12-11.md  credit-runner  prnext5
 docs/research/prnext6-scope-2026-12-11.md  credit-runner  prnext6b
+docs/research/prnext7-vendor-refresh-scope-2026-12-11.md  credit-runner  prnext7
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
@@ -1062,6 +1069,7 @@ internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act3town_test.go  credit-runner  act3portal
 internal/task/openandtake_test.go  live-agent  act2chain
+internal/town  credit-runner  akaraheal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
