@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 2
 name=$1 secs=$2; shift 2
 app=$PWD/build/macos/Build/Products/Release/didle_ui.app
 mkdir -p run; : > run/$name.out
-args=(--env D2_API=http://127.0.0.1:18962)
+args=(--env D2_API=${D2_API:-http://127.0.0.1:18962})
 for kv in "$@"; do args+=(--env "$kv"); done
 open -n --stdout "$PWD/run/$name.out" --stderr "$PWD/run/$name.out" "${args[@]}" "$app"
 sleep 2

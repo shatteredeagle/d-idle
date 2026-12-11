@@ -18,9 +18,10 @@ class FeedStats {
 }
 
 class MjpegFeed {
-  MjpegFeed(this.url, {this.fps = 30});
+  MjpegFeed(this.url, {this.fps = 30, this.decodeWidth});
   final String url;
   final int fps;
+  final int? decodeWidth; // decode at about the size it is shown at (JPEG scaled decode is cheaper than full size)
   final frame = ValueNotifier<ui.Image?>(null);
   final stats = FeedStats();
   HttpClient? _http;
@@ -34,46 +35,59 @@ class MjpegFeed {
         _http = HttpClient()..connectionTimeout = const Duration(seconds: 3);
         final rq = await _http!.getUrl(Uri.parse('$url/stream?fps=$fps'));
         final rs = await rq.close();
-        final buf = BytesBuilder(copy: false);
-        var acc = Uint8List(0);
+        _len = 0;
+        _need = -1;
         await for (final chunk in rs) {
           if (!_run) break;
           stats.bytes += chunk.length;
-          acc = acc.isEmpty ? Uint8List.fromList(chunk) : (Uint8List(acc.length + chunk.length)..setAll(0, acc)..setAll(acc.length, chunk));
-          acc = _parts(acc);
+          _push(chunk);
         }
-        buf.clear();
       } catch (_) {}
       _http?.close(force: true);
       if (_run) await Future<void>.delayed(const Duration(seconds: 1));
     }
   }
 
-  static final _crlf2 = Uint8List.fromList([13, 10, 13, 10]);
+  // One growing buffer: bytes are copied in once, a frame is handed on as a view (no per-chunk concatenation), the tail moves to the front.
+  Uint8List _buf = Uint8List(1 << 18);
+  int _len = 0, _need = -1, _start = 0;
+  static final _cl = RegExp(r'Content-Length:\s*(\d+)', caseSensitive: false);
 
-  /// Takes every complete part off the front of [b], returns the rest.
-  Uint8List _parts(Uint8List b) {
+  void _push(List<int> chunk) {
+    if (_len + chunk.length > _buf.length) {
+      final nb = Uint8List((_len + chunk.length) * 2)..setRange(0, _len, _buf);
+      _buf = nb;
+    }
+    _buf.setRange(_len, _len + chunk.length, chunk);
+    _len += chunk.length;
     var at = 0;
     while (true) {
-      final h = _find(b, _crlf2, at);
-      if (h < 0) break;
-      final head = latin1.decode(b.sublist(at, h));
-      final m = RegExp(r'Content-Length:\s*(\d+)', caseSensitive: false).firstMatch(head);
-      if (m == null) {
-        at = h + 4;
-        continue;
+      if (_need < 0) {
+        final h = _headerEnd(at);
+        if (h < 0) break;
+        final m = _cl.firstMatch(latin1.decode(_buf.sublist(at, h)));
+        if (m == null) {
+          at = h + 4;
+          continue;
+        }
+        _need = int.parse(m.group(1)!);
+        _start = h + 4;
       }
-      final n = int.parse(m.group(1)!), start = h + 4;
-      if (b.length < start + n) break;
-      _frame(Uint8List.sublistView(b, start, start + n));
-      at = start + n;
+      if (_len < _start + _need) break;
+      _frame(Uint8List.sublistView(_buf, _start, _start + _need));
+      at = _start + _need;
+      _need = -1;
     }
-    return at == 0 ? b : Uint8List.sublistView(b, at);
+    if (at > 0) {
+      _buf.setRange(0, _len - at, _buf, at);
+      _len -= at;
+      if (_need >= 0) _start -= at;
+    }
   }
 
-  int _find(Uint8List b, Uint8List pat, int from) {
-    for (var i = from; i + pat.length <= b.length; i++) {
-      if (b[i] == pat[0] && b[i + 1] == pat[1] && b[i + 2] == pat[2] && b[i + 3] == pat[3]) return i;
+  int _headerEnd(int from) {
+    for (var i = from; i + 3 < _len; i++) {
+      if (_buf[i] == 13 && _buf[i + 1] == 10 && _buf[i + 2] == 13 && _buf[i + 3] == 10) return i;
     }
     return -1;
   }
@@ -85,13 +99,33 @@ class MjpegFeed {
       return;
     }
     _busy = true;
-    ui.decodeImageFromList(Uint8List.fromList(jpeg), (img) {
+    if (Platform.environment['FEED_DECODE'] == '0') {
       _busy = false;
+      return; // test aid: parse and copy only, to price the decode separately
+    }
+    unawaited(_decode(jpeg));
+  }
+
+  Future<void> _decode(Uint8List jpeg) async {
+    try {
+      final buf = await ui.ImmutableBuffer.fromUint8List(jpeg);
+      final desc = await ui.ImageDescriptor.encoded(buf);
+      final codec = await desc.instantiateCodec(targetWidth: decodeWidth);
+      final img = (await codec.getNextFrame()).image;
+      // only now: the engine decodes on its own thread and still reads the descriptor and the buffer until the frame is out
+      // (disposing them earlier segfaulted the release app: a native crash, not a Dart exception)
+      codec.dispose();
+      desc.dispose();
+      buf.dispose();
       stats.decoded++;
       final old = frame.value;
       frame.value = img;
       old?.dispose();
-    });
+    } catch (_) {
+      stats.dropped++;
+    } finally {
+      _busy = false;
+    }
   }
 
   void stop() {

@@ -1,6 +1,7 @@
 // IDEA 4: idle mode. A small frameless always-on-top window in a bottom corner: the data strip (hero, area, XP/h, deaths, potions, gold,
 // needs-you count) from the same API the app uses, and above it, when expanded, the embedded game feed. Collapsed: no feed connection at all.
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 
@@ -41,7 +42,7 @@ class _IdleViewState extends State<IdleView> {
 
   void _syncFeed() {
     if (widget.expanded && feed == null) {
-      feed = MjpegFeed(apiBase, fps: widget.fps)..start();
+      feed = MjpegFeed(apiBase, fps: widget.fps, decodeWidth: int.tryParse(Platform.environment['DECODE_W'] ?? '') ?? 440)..start();
     } else if (!widget.expanded && feed != null) {
       feed!.stop();
       feed = null;

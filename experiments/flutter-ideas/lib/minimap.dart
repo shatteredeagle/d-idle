@@ -2,15 +2,16 @@
 // units, waypoints and exits, objective, hero; pan, zoom, layer toggles. Data shapes are /api/senses (watch.senses/1) and the heat block of
 // /api/history (HeatBlock); the large area is generated here in the same shapes (the fixture area is 48x32 cells).
 import 'dart:async';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import 'api.dart';
+import 'pacer.dart';
 import 'theme.dart';
 
 const actColors = [Color(0xFF7AB0E8), Color(0xFFEC7D6C), Color(0xFFC7A44A), Color(0xFF6FBF73), Color(0xFFE0A030), Color(0xFFA89D8A), Color(0xFF6FBF73)];
@@ -84,6 +85,12 @@ class AreaModel {
     if (c != null) {
       a.covCell = c['cell'] as int;
       a.coverage = [for (final e in (c['cells'] as List)) (e as List).cast<int>()];
+    }
+    // the heat block rides in history when the caller asked ?hist=1&heat=1 (HeatBlock: cells [x, y, kills, dwell s, damage]); U: not seen from a real bot
+    final hb = (j['history'] as Map?)?['heat'] as Map?;
+    if (hb != null) {
+      a.heatCell = (hb['cell'] ?? 7) as int;
+      a.heat = [for (final e in (hb['cells'] as List)) (e as List).cast<int>()];
     }
     final o = j['objective'] as Map<String, dynamic>?;
     if (o != null) a.objective = pt(o);
@@ -243,8 +250,8 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
   AreaModel? area;
   late bool large = widget.large;
   final layers = MapLayers();
-  final clock = ValueNotifier<double>(0);
-  late final Ticker _tick;
+  late final Pacer pacer = Pacer(this, idleFps: 15, sleepAfter: const Duration(seconds: 10));
+  ValueNotifier<double> get clock => pacer.t;
   double k = 1;
   Offset pan = Offset.zero;
   Size size = Size.zero;
@@ -258,7 +265,8 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
   void initState() {
     super.initState();
     _load();
-    _tick = createTicker((d) => clock.value = d.inMicroseconds / 1e6)..start();
+    pacer.start();
+    if (widget.auto) pacer.poke(hot: true, forever: true);
   }
 
   Future<void> _load() async {
@@ -302,6 +310,11 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
     fitted = true;
     _fitSize = size;
     touched = false;
+    final z = double.tryParse(Platform.environment['ZOOM_HERO'] ?? ''); // test aid: start zoomed on the hero (for the pictures)
+    if (z != null) {
+      k *= z;
+      pan = Offset(size.width / 2 - a.hero.x * k, size.height / 2 - a.hero.y * k);
+    }
   }
 
   void _zoomAt(Offset p, double f) {
@@ -309,13 +322,13 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
     pan = p - (p - pan) * (nk / k);
     k = nk;
     touched = true;
+    pacer.poke(hot: true);
     setState(() {});
   }
 
   @override
   void dispose() {
-    _tick.dispose();
-    clock.dispose();
+    pacer.dispose();
     ground?.dispose();
     super.dispose();
   }
@@ -359,6 +372,7 @@ class _MiniMapState extends State<MiniMap> with SingleTickerProviderStateMixin {
               onScaleUpdate: (d) {
                 setState(() {
                   touched = true;
+                  pacer.poke(hot: true);
                   k = (_k0 * d.scale).clamp(0.2, 80.0);
                   pan = d.localFocalPoint - (_f0 - _pan0) * (k / _k0);
                 });

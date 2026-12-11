@@ -11,16 +11,22 @@ for sc in "$@"; do
   case $sc in
     inv)          envs="START=inventory" ;;
     inv-hover)    envs="START=inventory HOVER=rin" ;;
+    inv-active)   envs="START=inventory HOVER=rin ACTIVE=1" ;;
+    map-active)   envs="START=map ACTIVE=1" ;;
+    map-large-active) envs="START=map-large ACTIVE=1" ;;
     map)          envs="START=map" ;;
     map-auto)     envs="START=map AUTO=1" ;;
     map-large)    envs="START=map-large" ;;
     map-large-auto) envs="START=map-large AUTO=1" ;;
     feed30)       envs="START=feed FEED_FPS=30" ;;
     feed10)       envs="START=feed FEED_FPS=10" ;;
+    feed30-nodecode) envs="START=feed FEED_FPS=30 FEED_DECODE=0" ;;
     idle-col)     envs="START=idle" ;;
     idle-exp30)   envs="START=idle-expanded FEED_FPS=30" ;;
+    idle-exp30-full) envs="START=idle-expanded FEED_FPS=30 DECODE_W=800" ;;
     idle-exp10)   envs="START=idle-expanded FEED_FPS=10" ;;
     idle-exp5)    envs="START=idle-expanded FEED_FPS=5" ;;
+    none) ws=$(top -l 2 -s 5 -n 15 -stats command,cpu 2>/dev/null | awk '/^WindowServer/ {v=$2} END {print v}'); echo "none (no app): windowserver=${ws}% load=$(sysctl -n vm.loadavg | tr -d '{}')"; continue ;;
     *) echo "unknown $sc"; continue ;;
   esac
   args=(--env D2_API=http://127.0.0.1:18962 --env STATS=1)

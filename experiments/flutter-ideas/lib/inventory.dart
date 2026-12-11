@@ -6,10 +6,10 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
 import 'api.dart';
+import 'pacer.dart';
 import 'theme.dart';
 
 const cell = 44.0;
@@ -41,21 +41,15 @@ class _InventoryState extends State<Inventory> with SingleTickerProviderStateMix
   List<InvItem> pack = [], stash = [];
   InvItem? hover;
   Offset hoverAt = Offset.zero;
-  final phase = ValueNotifier<double>(0);
-  late final Ticker _tick;
-  Duration _last = Duration.zero;
+  late final Pacer pacer = Pacer(this, idleFps: 30, sleepAfter: const Duration(seconds: 5));
+  ValueNotifier<double> get phase => pacer.t;
 
   @override
   void initState() {
     super.initState();
     _load();
-    // one 30 fps clock for every glow (the 30 fps cap measured 2.5 x cheaper than vsync in the flashy spike)
-    _tick = createTicker((d) {
-      if ((d - _last).inMilliseconds >= 33) {
-        _last = d;
-        phase.value = d.inMilliseconds / 1000.0;
-      }
-    })..start();
+    // one 30 fps clock for every glow; it sleeps 5 s after the last pointer move and whenever the app is not in front
+    pacer.start();
   }
 
   Future<void> _load() async {
@@ -66,13 +60,16 @@ class _InventoryState extends State<Inventory> with SingleTickerProviderStateMix
     // The bot puts the invfile name in "art" (inventory.js artKey). The fixture does not; ask the helper that reads the install.
     final need = {for (final i in all) if (i.j['art'] == null) i.code};
     var map = <String, dynamic>{};
+    var helper = false;
     if (need.isNotEmpty && !widget.noArt) {
       try {
         map = await widget.api.getJson('/ideas/invfile?codes=${need.join(",")}');
+        helper = true;
       } catch (_) {}
     }
     for (final i in all) {
-      i.art = (i.j['art'] ?? map[i.code]) as String?;
+      // without the helper (placeholder art) use the fixture's own naming, "inv" + code
+      i.art = (i.j['art'] ?? map[i.code] ?? (helper || widget.noArt ? null : 'inv${i.code}')) as String?;
     }
     for (final i in s) {
       i.ox = 24 + 10 * cell + 2 + 32;
@@ -89,8 +86,7 @@ class _InventoryState extends State<Inventory> with SingleTickerProviderStateMix
 
   @override
   void dispose() {
-    _tick.dispose();
-    phase.dispose();
+    pacer.dispose();
     super.dispose();
   }
 
@@ -146,7 +142,10 @@ class _InventoryState extends State<Inventory> with SingleTickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    return Stack(children: [
+    return Listener(
+      onPointerHover: (_) => pacer.poke(),
+      onPointerDown: (_) => pacer.poke(),
+      child: Stack(children: [
       Padding(
         padding: const EdgeInsets.all(24),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -161,7 +160,7 @@ class _InventoryState extends State<Inventory> with SingleTickerProviderStateMix
           top: 24 + 20 + hover!.y * cell,
           child: IgnorePointer(child: GlowTooltip(item: hover!, phase: phase)),
         ),
-    ]);
+    ]));
   }
 }
 
