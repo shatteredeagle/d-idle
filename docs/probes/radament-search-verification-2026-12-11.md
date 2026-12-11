@@ -6,7 +6,7 @@ Tags: **V run** (run here, command given), **V read** (disassembly of the stock 
 
 ## Verdict
 
-**PASS WITH CHANGES (draft text only; the code diff and the test stand as they are).** VERDICT_DETAIL
+**PASS WITH CHANGES (draft text only; the code diff and the test stand as they are).** Every link of the causal chain re-ran or re-read here: game.exe's search from its real entry gives the same 864 rows (byte-identical); the compiled d2d test gives 48 mismatches before the fix and 0 after; the hand-written boss flags are exactly what game.exe's own champion, unique and superunique makers write in the same rig (they run there, contrary to the draft), and with maker-made units the real search drops exactly those units outside Normal; the hand-built control block cannot touch the flags under test (every byte the think reads listed); the difficulty source is one value per game on both sides. The changes are wording in the draft and the oracle docstring (below); no code change is required.
 
 ## 1. The hand-written boss flags (attack 1)
 
@@ -37,13 +37,21 @@ V read, `FUN_005f2b10` `5f2b10..5f2c85`, every read of the control block `[ebp+8
 ## 4. Re-runs (attack 4)
 
 - **Game side, V run.** `$PY tools/emu/rs4_search.py` (branch agent/prnext4 copy) from the real entry on the worker host: 864 lines, `cmp` byte-identical with `rs4_search.expect`, and `sort` identical with the fork's `tools/emu/radament_search.expect`. The fork's `tests/radament_search_cases.inc` holds exactly the same 864 tuples (parsed and compared as sets: equal).
-- **d2d side, V run.** D2D_RESULTS
+- **d2d side, V run.** Both fork commits exported with `git archive` (the fork checkout untouched) into scratch trees, configured with `cmake -G Ninja -DCMAKE_BUILD_TYPE=Debug -DD2D_BUILD_APPS=ON -DD2D_BUILD_TESTS=ON` and built with `nice -n 19 cmake --build <dir> -j 6 --target test_radament_search test_act2_search test_radament_think_quest test_monster_ai` on the worker host (GCC 16.2.1); each binary run from the source root:
+
+  | tree | `test_radament_search` | `test_act2_search` | `test_radament_think_quest` | `test_monster_ai` |
+  |---|---|---|---|---|
+  | `217060d4a` (upstream + test) | exit 1, **rows 864, mismatches 48** | ok (16 cases) | ok | ok |
+  | `9a41ebc26` (+ fix) | exit 0, **rows 864, mismatches 0** | ok (16 cases) | ok | ok |
+
+  The first 20 printed mismatches before the fix are all Radament in Nightmare: skeleton champion, unique and superunique (6 each) and a vampire (hUndead only) with no boss flag (2); the 36/12 split of the 48 is not printed by the test (the print stops at 20), I.
+- **What "the app targets do not build under this GCC" means.** Configure needs `D2D_BUILD_APPS=ON` (with it OFF, `tests/CMakeLists.txt:113-118` fails on `$<TARGET_FILE:d2d>`: some ctest entries run the `d2d` binary). Only the four test targets were built; the `d2d` binary and the rest of `ctest` (about 2,000 targets) were not, by the author or here. The four targets above do not link the app, so the before/after result stands; what is not shown is that the fork tree's whole test set is green after the fix. Upstream CI (MSVC and its Linux validator) will build the rest; the diff touches one function in `act2.cpp`, so the risk is low (I).
 
 ## 5. PR hygiene (attack 5)
 
 - One topic, minimal diff: V read, `git diff 217060d4a 9a41ebc26` touches only `components/game/ai/act2.cpp` (6+, 4-; two condition lines and the comment). The test commit adds the test, the rows, the oracle and its expect.
 - No private paths in the fork files (grep for home paths, host names, `d2d-lab`, `didle` in the oracle, test and rows: none). The draft body names no branch; its status line does (local header, not posted).
-- CodeRabbit risk, low: the test includes headers it does not use (`<cassert>`, `<cmath>`, `<iterator>`, `<string>`, `uniques.hpp`, `montypes.hpp`, I by reading); its header says "a spent corpse and a shattered one are dropped" but no row has a shattered candidate (only `corpse_used`).
+- CodeRabbit risk, low: the test includes headers it does not use (`<cassert>`, `<cmath>`, `<iterator>`: no `assert`, no math call, no iterator helper in the file; V read by grep); its header says "a spent corpse and a shattered one are dropped" but no row has a shattered candidate (only `corpse_used`).
 
 ## Changes required before the user's go
 
