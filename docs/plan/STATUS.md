@@ -238,15 +238,18 @@
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
 | runegap | proposed | - | `docs/probes/mac-run-e-gap-2026-12-10.md` | - |
 | macsoakfix2 | proposed | - | `tools/macsoak.sh`<br>`tools/macsoak_test.sh` | - |
+| w-tidy1 | proposed | - | `internal/watch/web/vault.js`<br>`internal/watch/web/vault.json`<br>`internal/watch/testdata/vault_tidy.mjs`<br>`internal/watch/vaultapi_tidy.go`<br>`docs/automation-unlocks.md` | - |
 | parksynth | in-progress | - | `docs/probes/park-synthetic-2026-12-10.md`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`cmd/d2bot/playcapsynth_test.go` | - |
 | upstream-next | proposed | - | `docs/research/upstream-next.md` | - |
 | saveedit | in-progress | - | `internal/scenario/saveedit.go`<br>`internal/scenario/saveedit_test.go`<br>`internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/earned.go`<br>`cmd/d2scenario/run.go`<br>`cmd/d2scenario/saveedit_test.go`<br>`docs/process/proving-ground.md` | - |
 | parkfind | in-progress | - | `docs/research/park-findings-2026-12-10.md` | - |
 | m4relaunch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`docs/probes/m4-act2-arming-fix.md` | - |
+| wpark | in-progress | - | `internal/bot/goal.go`<br>`internal/bot/playcapsynth_test.go`<br>`internal/watch/glance.go`<br>`internal/watch/glance_test.go`<br>`internal/watch/orders.go`<br>`cmd/d2bot/playcapsynth_test.go`<br>`internal/watch/playcapsynth_test.go`<br>`docs/probes/park-synthetic-2026-12-10.md`<br>`backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md` | - |
 | g5tool | in-progress | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md`<br>`backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md` | - |
 | nightsh | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/process/night-runbook-2026-12-10.md` | - |
 | navstuck | proposed | - | `docs/probes/m4-navstuck-2800-2026-12-10.md` | - |
 | phonehome | in-progress | - | `docs/research/phone-home-audit-2026-12-10.md` | - |
+| nophone | in-progress | - | `internal/d2dinput/crashenv.go`<br>`internal/d2dinput/crashenv_test.go`<br>`internal/d2dinput/lifecycle.go`<br>`cmd/didlebundle/plan.go`<br>`cmd/didlebundle/nophone_test.go` | - |
 | act2chain | in-progress | - | `cmd/d2bot/tombscan.go`<br>`cmd/d2bot/tombscan_test.go`<br>`cmd/d2bot/objects.go`<br>`internal/task/act2.go`<br>`internal/task/openandtake_test.go` | - |
 | ordersux3 | deferred | - | `internal/watch/mapdata.go`<br>`internal/watch/web/**`<br>`docs/orders-slice3.md` | - |
 | nextprs | in-progress | - | `docs/research/next-upstream-prs-2026-12-10.md` | - |
@@ -298,6 +301,12 @@
 | gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
 | gatepre | proposed | - | `docs/probes/gate-precheck-group1-2026-12-11.md` | - |
 | gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
+| mercprice | proposed | - | `docs/research/merc-hire-price-correction-2026-12-11.md`<br>`docs/town.md`<br>`docs/items.md`<br>`docs/research/merc-player-managed-spec-2026-12-10.md`<br>`docs/research/merc-and-sellprompt-2026-12-10.md` | - |
+| notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| morning0117 | in-progress | - | `tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/morning-0.1.7-checklist-2026-12-11.md` | - |
+| lp4 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
+| lp4sme | proposed | - | `docs/research/levelplan-four-classes-sme-2026-12-11.md` | - |
+| 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -367,14 +376,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 699323b22 12-11 01:43 `Merge agent/w-stairs: Merge branch 'main' into wstairs` (w-stairs)
-- 9749a6dad 12-11 01:43 `Merge agent/hirereader: hirereader: merc hire window reader trace and spec (docs only)` (hirereader)
-- 408537766 12-11 01:40 `Merge branch 'main' into wstairs` (-)
-- 4112411ce 12-11 01:40 `Merge branch 'main' into hirereader` (-)
-- ae3ee504c 12-11 01:34 `Merge agent/gidgfix: Merge branch 'main' into gidgfix` (gidgfix)
-- 04080706d 12-11 01:33 `Merge agent/gatepre: Merge branch 'main' into gatepre` (gatepre)
-- e20258b77 12-11 01:30 `Merge origin/main` (-)
-- 444f52eaf 12-11 01:29 `Merge branch 'main' into gidgfix` (-)
-- 55109be41 12-11 01:29 `Merge branch 'main' into gatepre` (-)
-- d90eae0b7 12-11 01:25 `Merge agent/w-seals: Merge origin/main` (w-seals)
+- 032385601 12-11 03:06 `Merge agent/lp4fix: 57900: lp4 cap-count correction (docs only)` (lp4fix)
+- 2f3cbbe4f 12-11 03:04 `Merge branch 'main' into lp4fix` (-)
+- e019f6c9d 12-11 02:58 `Merge agent/lp4sme: Merge branch 'main' into TASK-57600` (lp4sme)
+- 4cec3f276 12-11 02:58 `Merge agent/resistq: Merge branch 'main' into resistq` (resistq)
+- e023d4749 12-11 02:52 `Merge branch 'main' into TASK-57600` (-)
+- 1f818ad5a 12-11 02:52 `Merge branch 'main' into resistq` (-)
+- 7dab799a4 12-11 02:41 `Merge agent/w-whywait: Merge branch 'main' into whywait` (w-whywait)
+- ebcd3f879 12-11 02:37 `Merge branch 'main' into whywait` (-)
+- 2780ddfe7 12-11 02:37 `Merge agent/lp4: Merge branch 'main' into lp4` (lp4)
+- 1cf8e3d3c 12-11 02:33 `Merge branch 'main' into lp4` (-)
 <!-- statusgen:end -->
