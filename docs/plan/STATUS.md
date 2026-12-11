@@ -356,6 +356,7 @@
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
 | roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
+| soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
 | prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
 | rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -424,6 +425,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 288e8885a 12-11 12:44 `Merge agent/soakfreeze: Merge branch 'main' into 62606` (soakfreeze)
+- d6347f0e3 12-11 12:43 `Merge branch 'main' into 62606` (-)
 - a29024c20 12-11 12:42 `Merge agent/rehearse: Merge branch 'main' into rehearse` (rehearse)
 - 97a4ce348 12-11 12:41 `Merge agent/prnext6b: Merge branch 'main' into prnext6b` (prnext6b)
 - 553160d97 12-11 12:40 `Merge branch 'main' into rehearse` (-)
@@ -432,6 +435,4 @@
 - 9a1dfa159 12-11 12:14 `Merge branch 'main' into 62605` (-)
 - a1294fb92 12-11 12:09 `Merge agent/stallwatch: stallfreeze: INVALID-STALLED watchdog for frozen virtual clock in drain rows` (stallwatch)
 - 44bcf6dad 12-11 11:55 `Merge agent/notes018g: notes018g: 0.1.8 draft notes refresh (docs only)` (notes018g)
-- 47799fae8 12-11 11:54 `Merge agent/councilfix6: Merge branch 'main' into councilfix6` (councilfix6)
-- f4c813778 12-11 11:54 `Merge agent/ready018: Merge branch 'main' into ready018` (ready018)
 <!-- statusgen:end -->

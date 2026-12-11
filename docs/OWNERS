@@ -1124,7 +1124,9 @@ tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
+tools/linuxsoak-gate-evidence.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
+tools/linuxsoak-gate-evidence_test.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/linuxsoak-launch.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  nighttools
@@ -1139,6 +1141,7 @@ tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  parkstuck
+tools/macsoak.sh  credit-runner  soakfreeze
 tools/macsoak.sh  credit-runner  soakh4
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak.sh  live-agent  macsoakfix2
@@ -1209,6 +1212,8 @@ tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/tiers.json  live-agent  slgear
 tools/provingground/stallwatch.sh  credit-runner  stallfreeze
 tools/provingground/stallwatch_test.sh  credit-runner  stallfreeze
+tools/soakvclock.sh  credit-runner  soakfreeze
+tools/soakvclock_test.sh  credit-runner  soakfreeze
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
