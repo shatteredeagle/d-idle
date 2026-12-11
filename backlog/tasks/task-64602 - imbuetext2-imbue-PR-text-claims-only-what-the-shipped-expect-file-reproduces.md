@@ -18,6 +18,7 @@ lane: next
 verified: U
 owns:
   - "docs/upstream/drafts/imbue-staff-mods.md"
+result: "Option (b): PR text claims only the 300 shipped expect lines; wider runs labelled local; night TODO to regenerate expect files. Docs only, not verified live."
 exclusive: []
 contracts: []
 ---
@@ -30,6 +31,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 PR text claims only the 300 shipped lines; wider runs labelled local
-- [ ] #2 night TODO written
+- [x] #1 PR text claims only the 300 shipped lines; wider runs labelled local
+- [x] #2 night TODO written
 <!-- AC:END -->
