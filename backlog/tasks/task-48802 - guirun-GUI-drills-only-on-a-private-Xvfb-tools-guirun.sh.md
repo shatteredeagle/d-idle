@@ -1,10 +1,11 @@
 ---
 id: TASK-48802
 title: 'guirun: GUI drills only on a private Xvfb (tools/guirun.sh)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T00:55:00Z'
+updated_date: '2026-12-11T01:12:00Z'
 labels:
   - ops
   - chore
