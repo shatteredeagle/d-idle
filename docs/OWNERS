@@ -478,6 +478,7 @@ docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
 docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
+docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -500,6 +501,7 @@ docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/releases/0.1.8-draft.md  credit-runner  notes018e
 docs/releases/0.1.8-draft.md  credit-runner  notes018f
 docs/releases/0.1.8-draft.md  credit-runner  notes018g
+docs/releases/0.1.8-draft.md  credit-runner  notes018h
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -618,6 +620,7 @@ docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  councilfix
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  prnext3
 docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
 docs/research/prnext5-imbue-2026-12-11.md  credit-runner  prnext5
+docs/research/prnext6-scope-2026-12-11.md  credit-runner  prnext6b
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
@@ -733,10 +736,12 @@ internal/bot/failhazard_test.go  credit-runner  navbot
 internal/bot/fieldstall.go  credit-runner  wiredeliv
 internal/bot/fieldstall_test.go  credit-runner  wiredeliv
 internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
+internal/bot/flail_test.go  credit-runner  roamloop
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
+internal/bot/goal.go  credit-runner  roamloop
 internal/bot/goal.go  credit-runner  wiredeliv
 internal/bot/goal.go  live-agent  engagefix
 internal/bot/goal.go  live-agent  wpark
@@ -748,6 +753,7 @@ internal/bot/leveling.go  credit-runner  w-rogue
 internal/bot/loop.go  credit-runner  beltrefill
 internal/bot/loop.go  credit-runner  hcwire
 internal/bot/loop.go  credit-runner  navbot
+internal/bot/loop.go  credit-runner  roamloop
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop.go  credit-runner  townbuycure
 internal/bot/loop.go  credit-runner  wiredeliv
@@ -784,6 +790,7 @@ internal/bot/routeguard.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  beltrefill
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  navstall
+internal/bot/runner.go  credit-runner  roamloop
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/runner.go  credit-runner  w-rogue
 internal/bot/runner.go  credit-runner  wiredeliv
@@ -1118,7 +1125,9 @@ tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
+tools/linuxsoak-gate-evidence.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
+tools/linuxsoak-gate-evidence_test.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/linuxsoak-launch.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  nighttools
@@ -1133,6 +1142,7 @@ tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
 tools/macsoak.sh  credit-runner  macdeploy
 tools/macsoak.sh  credit-runner  parkstuck
+tools/macsoak.sh  credit-runner  soakfreeze
 tools/macsoak.sh  credit-runner  soakh4
 tools/macsoak.sh  credit-runner  strfloor
 tools/macsoak.sh  live-agent  macsoakfix2
@@ -1203,6 +1213,8 @@ tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/tiers.json  live-agent  slgear
 tools/provingground/stallwatch.sh  credit-runner  stallfreeze
 tools/provingground/stallwatch_test.sh  credit-runner  stallfreeze
+tools/soakvclock.sh  credit-runner  soakfreeze
+tools/soakvclock_test.sh  credit-runner  soakfreeze
 tools/sweeps/README.md  credit-runner  sweepnight
 tools/sweeps/com.didle.sweepnight.plist  credit-runner  sweepnight
 tools/sweeps/nightly.sh  credit-runner  sweepnight
