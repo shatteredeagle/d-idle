@@ -1,6 +1,6 @@
 # Why the earned Paladin heroes reached Andariel broke (2026-12-10)
 
-> status: diagnosis, read-only. Nothing applied. Consumer: the coordinator's 0.1.8/0.1.9 Andariel follow-up cards; companion of [../probes/m4-act2-andariel-stall-2026-12-10.md](../probes/m4-act2-andariel-stall-2026-12-10.md) (branch agent/andystall), which it corrects on the merc point.
+> status: diagnosis, read-only. Nothing applied. Consumer: the coordinator's 0.1.8/0.1.9 Andariel follow-up cards; companion of `docs/probes/m4-act2-andariel-stall-2026-12-10.md` (branch agent/andystall, commit 3fce31b06, not on main yet), which it corrects on the merc point.
 
 Evidence: the two M4 lab jobs, both cancelled before this read, fetched with `tools/labmac.sh fetch` (copy, no prune): seed 2800 job `20261210-180707-23c3de-6b99fa` (row `level.fresh-act2`) and seed 3800 job `20261210-181655-2c2c2a-031efe` (row `level.fresh-act2-nostaffx`). Both Paladin, label EARNED, `writes after start: 0`. Files read: `out/*.bot.log` (JSON lines), `out/*.taps.log`, `out/*.board.jsonl`, `out/results.json`. Sums come from small jq/Python passes over the bot log lines named below (`town budget`, `shop: bought`, `sell: sold`, `merc: revived`, `boss run`, `town: withdrew`, `split`). Tags: V = read in those logs or in the code at origin/main f10e8e3c0; S = secondary (another doc or card); U = not checked (game rules from memory).
 
