@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- workerplan: restart plan for worker host work (docs only) <!--sg:agent/workerplan-->
 - Merge branch 'main' into 59908 <!--sg:agent/leanloop-->
 - Merge branch 'main' into xphour <!--sg:agent/xphour-->
 - Merge branch 'main' into aftg1b <!--sg:agent/aftg1b-->
