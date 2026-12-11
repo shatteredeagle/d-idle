@@ -99,6 +99,8 @@ var objSpecs = map[string]objSpec{
 	"Lam Esen altar": {quest.ObjLamTomeAltar, objClick, ""},
 	"red portal":     {quest.ObjRedPortalA3, objLeave, ""},
 	"Compelling Orb": {quest.ObjCompellingOrb, objOrb, ""},
+	// V decomp74 B3 (class V, role V run): the stairs out of Travincal. See objOperableMode.
+	"Durance stairs": {quest.ObjDuranceStairs, objLeave, ""},
 	// Acts 4 and 5. Classes V (objects.txt, docs/act4.md and act5.md), roles S (Kolbot), every click U live.
 	ForgePlaceObject:   {quest.ObjHellforge, objPlace, quest.ItemSoulstone},
 	ForgeSmashObject:   {quest.ObjHellforge, objSmash, ""},
@@ -118,6 +120,14 @@ var objSpecs = map[string]objSpec{
 // (docs/probes/search-for-cain-l2-2026-11-18.md): from the arrival a bare interact stands at (22.7, 24.7); walking to
 // (25, 27) first, 2.3 cells west and 0.7 north of the gibbet (27.3, 27.7), then interacting opens the cage. Tristram is a
 // fixed map, so the offset holds for every seed (U: only seed 11 was run).
+// objOperableMode is the mode an objLeave object must reach before a click does anything. V decomp74: the Durance stairs
+// (386) ignore clicks in modes 0 and 1 without a message; the orb's death sends the mist, whose hit puts them in mode 1
+// and then mode 2 nine frames later, about 219 frames (8.8 s) after the orb break. objOperableWait is 300 frames
+// (12 s at 25 fps), longer than that.
+var objOperableMode = map[int]int{quest.ObjDuranceStairs: 2}
+
+const objOperableWait = 12 * time.Second
+
 var objApproach = map[int]input.Point{quest.ObjCainGibbet: {X: -11, Y: -3}}
 
 // Object names the Hellforge step uses (bot.ForgePlaceObject and bot.ForgeSmashObject, shared with internal/bot).
@@ -152,6 +162,11 @@ func (o objectAdapter) Interact(ctx context.Context, name string) error {
 		tries = 8
 	case objSmash:
 		tries = 4
+	}
+	if m, ok := objOperableMode[spec.class]; ok && spec.kind == objLeave {
+		if err := o.waitOperable(ctx, spec.class, m); err != nil {
+			return task.Wrap(task.KindNotFound, fmt.Errorf("%s: %w", name, err))
+		}
 	}
 	farWalks := 0
 	for try := 0; try < tries; try++ {
@@ -486,6 +501,26 @@ func (o objectAdapter) waitMode(ctx context.Context, id uint32, mode int, d time
 		o.e.Clock.Sleep(250 * time.Millisecond)
 	}
 	return false
+}
+
+// waitOperable polls until an object of the class is in mode. The object is looked up each poll (the first sight may be
+// before the stairs are in the snapshot); a timeout is a KindNotFound the step retries.
+func (o objectAdapter) waitOperable(ctx context.Context, class, mode int) error {
+	deadline := o.e.Clock.Now().Add(objOperableWait)
+	for ctx.Err() == nil {
+		if s, err := o.e.Snapshot(); err == nil {
+			for i := range s.Objects {
+				if s.Objects[i].Class == class && s.Objects[i].Mode == mode {
+					return nil
+				}
+			}
+		}
+		if !o.e.Clock.Now().Before(deadline) {
+			return fmt.Errorf("object class %d never reached mode %d in %s", class, mode, objOperableWait)
+		}
+		o.e.Clock.Sleep(250 * time.Millisecond)
+	}
+	return ctx.Err()
 }
 
 // useItem right-clicks the pack item with the display name (the Book of Skill: +1 skill point).
