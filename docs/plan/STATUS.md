@@ -326,6 +326,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6c0d4b07d 12-10 20:22 `Merge agent/m4evid: Merge branch 'main' into m4evid` (m4evid)
+- 339fbed82 12-10 20:21 `Merge branch 'main' into m4evid` (-)
 - 37ef1711a 12-10 20:20 `Merge agent/andystall: Merge branch 'main' into andystall` (andystall)
 - 991d95d1e 12-10 20:19 `Merge branch 'main' into andystall` (-)
 - ca9331362 12-10 20:17 `Merge agent/slintrisk: Merge branch 'main' into slintrisk` (slintrisk)
@@ -334,6 +336,4 @@
 - 0d6d109b0 12-10 20:16 `Merge branch 'main' into flutmac` (-)
 - 6f0efb032 12-10 20:16 `Merge agent/notes018d: Merge branch 'main' into notes018d` (notes018d)
 - 6bae2374a 12-10 20:15 `Merge branch 'main' into notes018d` (-)
-- adcb144fe 12-10 20:08 `Merge agent/macbundle: Merge branch 'main' into macbundle` (macbundle)
-- 722f9bd9e 12-10 20:06 `Merge branch 'main' into macbundle` (-)
 <!-- statusgen:end -->
