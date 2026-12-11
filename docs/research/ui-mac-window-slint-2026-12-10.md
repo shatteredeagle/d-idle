@@ -1,11 +1,11 @@
 # Slint in a real Mac window: measured on the lab Mac (2026-12-10)
 
-> status: spike result for the owner's side-by-side with Flutter (card TASK-51201, branch agent/slintmac). Follows [bake-off-slint-2026-12-10.md](bake-off-slint-2026-12-10.md) (same UI, same fixture). Code: `experiments/slint-mac/` (not part of the Go module). Pictures and raw lines: `data/ui-mac-slint/`. Tags: V = measured here with the command shown, U = not measured or inferred.
+> status: spike result for the owner's side-by-side with Flutter (card TASK-51201, branch agent/slintmac). Follows [bake-off-slint-2026-12-10.md](bake-off-slint-2026-12-10.md) (same UI, same fixture). Code: `experiments/slint-mac/` (not part of the Go module). Pictures and raw lines: `data/ui-mac-slint/` (the 2x pictures are the top-left 1280x800 crops of the 2560x1600 renders, to stay under the repo size guard). Tags: V = measured here with the command shown, U = not measured or inferred.
 
 ## What was built and run
 
 - The bake-off UI (Live hero view, Vault grid of 2000 virtualised items with the hover tooltip, quest strip and quest board; 1208 lines of `.slint`) plus a real window and a std-only API client (`src/api.rs`, `src/window.rs`). Slint 1.19.1, Rust, winit backend, software renderer (FemtoVG selectable with `SLINT_RENDERER=femtovg`).
-- **Built on the lab Mac** (M4 mini, arm64, macOS 27.0.1, Homebrew Rust): `cargo build --release --features window`, 57 s from a cold target dir with the registry warm (V). Not cross-built.
+- **Built on the lab Mac** (M4 mini, arm64, macOS 27.0.1, Homebrew Rust): `cargo build --release --features window`, 57 s for the first build there (V). Not cross-built.
 - **Fed by the real local API (read-only)**: the Go fixture viewer `tools/uishots serve` (the real `internal/watch` handlers, frozen fixture; cross-built `GOOS=darwin GOARCH=arm64`) answers `GET /api/hero` and `/api/vault` (two pages of 100, the server's cap: `limit=500` returns "bad limit", V). The viewer has no event stream, so `sse_front.py` (stdlib) forwards GETs unchanged and answers `GET /api/events` in the framing copied from `internal/watch/http_view.go` (hello, then one `change` with `id` and `{"schema":"watch.event/1","seq":N}` every 2 s). The UI re-reads `/api/hero` on each change and applies it on the UI thread; the log shows `SSE change seq=N applied` every 2 s over the whole run (V). The fixture hero is static, so the picture does not move (`--wobble` makes life vary; not run). Not from the API, typed in as in the bake-off: the 2000-item repeat of the 140 vault items, kills, XP rates, quest list, log lines. No write endpoint is called.
 - Display: LG FHD 1920x1080 at 1x (`NSScreen.backingScaleFactor` 1.0, V). **The console session was locked** (`ioreg` `CGSSessionScreenIsLocked` true, V); nothing here unlocked it.
 
@@ -54,7 +54,7 @@ The real software-rendered window is pixel-equal to the headless render on the M
 
 ## Verdict for this half
 
-The window works on the Mac with the real API and pixels equal to Linux, at 17 MB, about 115 MB RSS (the headless 34 MB shows the rest is window machinery: winit, AccessKit, the surface), 0.1 % idle CPU, a first paint near 120 ms. Open: paced scroll and a compositor-level picture need an unlocked console session; Retina behaviour needs a HiDPI display. Slint's UI stays a second program in Rust next to the Go core (bake-off section "How a Go core would talk to it").
+The window works on the Mac with the real API and pixels equal to Linux, at 17 MB, about 115 MB RSS (headless is 34 MB; the rest is probably window machinery: winit, AccessKit, the surface, U), 0.1 % idle CPU, a first paint near 120 ms. Open: paced scroll and a compositor-level picture need an unlocked console session; Retina behaviour needs a HiDPI display. Slint's UI stays a second program in Rust next to the Go core (bake-off section "How a Go core would talk to it").
 
 ## Reproduce
 

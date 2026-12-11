@@ -22,6 +22,7 @@ owns:
   - "docs/research/data/ui-mac-slint/**"
 exclusive: []
 contracts: []
+result: "Slint window runs on the lab M4 Mac (built there, arm64) from the real watch API with SSE; measured: first paint ~120 ms, RSS ~115 MB, idle CPU 0.1 percent, binary 17.4 MB, bundle 17.0 MB (8.3 MB zip), ad-hoc codesign strict OK, raster 2.7 ms p50 per scroll frame at 1x and 8.8 ms at 2x, pixels equal to Linux (Vault 20 px by 1 level). Not measured: paced scroll in a presented window and a compositor screenshot, because the lab Mac console session is locked; no HiDPI display. Verified on the Mac, not on a Retina panel."
 ---
 
 ## Description
@@ -32,7 +33,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Slint window on the lab Mac (arm64) shows Live from the real local API (SSE), Vault grid with tooltip, quest strip; close works
-- [ ] #2 Measured on the Mac: first frame, RSS, idle CPU, size, 2x, scroll p50/p95, cold start
-- [ ] #3 Pixel diff Mac vs Linux render; bundle and codesign facts; doc written
+- [x] #1 Slint window on the lab Mac (arm64) shows Live from the real local API (SSE), Vault grid with tooltip, quest strip; close works
+- [x] #2 Measured on the Mac: first frame, RSS, idle CPU, size, 2x, scroll p50/p95, cold start
+- [x] #3 Pixel diff Mac vs Linux render; bundle and codesign facts; doc written
 <!-- AC:END -->
