@@ -1215,6 +1215,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [openspec-removal-plan.md](process/openspec-removal-plan.md): OpenSpec removal plan (proposal for the user), revised for Backlog.md (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [oracle-rerun-night-2026-12-11.md](process/oracle-rerun-night-2026-12-11.md): Night rerun of two game.exe oracles (imbue, Council), 2026-12-11 (status: plan, 2026-12-11 (card oraclenight). Docs only: nothing was started, no oracle was run, nothing was pushed...)
 - [outside-prs.md](process/outside-prs.md): Outside pull requests: the proposed review gate (status: policy text APPROVED by the maintainer 2026-11-01 (card communitywork); its proposed repository settings...)
+- [paladin-recert-plan-2026-12-11.md](process/paladin-recert-plan-2026-12-11.md): Paladin G1 recert plan for the 0.1.8 release candidate (2026-12-11) (status: current, docs only, nothing run, nothing started. Classic 1.14d, engine d2d (not D2R). Tags: V = read in...)
 - [pg-ledger-ops.md](process/pg-ledger-ops.md): Proving Ground results ledger: how it is turned on (card pgledgeron) (status: current, 2026-11-21. Code of the ledger line and the status page: `internal/scenario/ledger.go`,...)
 - [pg-ops-mgcache.md](process/pg-ops-mgcache.md): Cached whole-repo gate: measurement, and the nightly uncached race run (card mgcache, TASK-747) (status: current, 2026-11-21. Design: `docs/design/fable-review-2026-11-21/proving-ground-gate.md` sections 4.2 and...)
 - [pg-ops-mglanes.md](process/pg-ops-mglanes.md): Lane policy on the builder: quotas, merge priority, two long slots (card mglanes, TASK-749) (status: current, rolled out 2026-11-21 (warn-only for one day, then enforced). Design:...)
@@ -1230,6 +1231,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [public-split.md](process/public-split.md): Public split: rules going forward (change `pubsplit`) (status: cut done 2026-10-31: GitHub `main` is primary; the the private forge steps below are the historical plan.)
 - [queue-failed-triage-2026-12-10.md](process/queue-failed-triage-2026-12-10.md): Failed merge queue entries: triage 2026-12-10 (status: point-in-time triage; the queue itself (`tools/mergeq.sh list`) is the live source.)
 - [queuespeed.md](process/queuespeed.md): Queue speed changes (TASK-312) (status: current. Source: docs/research/merge-queue-profile-2026-11-11.md. Code lives in the ops repo...)
+- [quiet-worker-options-2026-12-11.md](process/quiet-worker-options-2026-12-11.md): Keeping the worker host quiet while the owner plays (options, 2026-12-11) (status: analysis only, nothing was changed. Tags: V = read in the ops repo or on the host during this run, S =...)
 - [retired-terms-20261104.md](process/retired-terms-20261104.md): Retired-terms banner pass (2026-11-04) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [route-sweeps.md](process/route-sweeps.md): Standing route sweeps: prove every Act 1 and Act 2 quest and area (status: current (card sweepnight, owner decision 2026-12-04). Tags: V = seen working in this run or a log, S =...)
 - [run-labels.md](process/run-labels.md): Run labels: Unverified, Verified from gate, Verified, Earned (status: current (owner decision 2026-12-06, card runlabels). Code: `internal/scenario/runlabel.go`. The internal...)
@@ -1319,6 +1321,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [act-hop-review-2026-12-10.md](probes/act-hop-review-2026-12-10.md): Act hop review (offline), 2026-12-10 (status: offline review (card hopreview). No game was run. Tags: V = read in code or run as a unit test today, S =...)
+- [act1-waypoints-reachability-2026-12-11.md](probes/act1-waypoints-reachability-2026-12-11.md): Why the Act 1 waypoints are missing at clvl 14-18, and what the Catacombs reachability check needs... (status: current, docs only (card waypoints, task 65210; the brief asked for 66200, `new_task.py` reserved the next...)
 - [act2-earned-2026-12-07.md](probes/act2-earned-2026-12-07.md): Earned Paladin after Andariel: where does it stop? (2026-12-07)
 - [act2-earned-m4-2026-12-10.md](probes/act2-earned-m4-2026-12-10.md): Earned Paladin Act 2 on the M4: launcher and how to read it (2026-12-10) (status: current (card act2m4). Reading guide for the first EARNED Act 2 runs; the row design is in...)
 - [act2-offline-2026-12-09.md](probes/act2-offline-2026-12-09.md): Act 2 offline checks O1-O7 (2026-12-09) (status: probe result (card act2offline). Plan: docs/research/act2-validation-plan-2026-12-09.md section 4.2. No...)

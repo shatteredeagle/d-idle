@@ -361,6 +361,7 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
+docs/probes/act1-waypoints-reachability-2026-12-11.md  credit-runner  waypoints
 docs/probes/act2-earned-m4-2026-12-10.md  credit-runner  act2m4
 docs/probes/act2-offline-results-2026-12-10.md  credit-runner  act2off
 docs/probes/andyrecert-runbook.md  credit-runner  nightv2
@@ -491,8 +492,10 @@ docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/oracle-rerun-night-2026-12-11.md  credit-runner  oraclenight
+docs/process/paladin-recert-plan-2026-12-11.md  credit-runner  paladinplan
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
+docs/process/quiet-worker-options-2026-12-11.md  credit-runner  quietworker
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft

@@ -2836,6 +2836,9 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - roadguard: why the Monastery road guard keeps Catacombs closed at clvl 14-18 (TASK-65205, merged 2026-12-11, acceptance 1 of 1): Docs-only analysis of the Monastery road guard vs the Catacombs from the six recert logs; not verified live, no run. <!--sg:agent/roadguard-->
 - timingaudit: wall-clock test audit 2026-12-11 (TASK-65206, merged 2026-12-11, acceptance 1 of 1): docs only; read-only grep audit of 2000 test files, top 20 ranked, not run live <!--sg:agent/timingaudit-->
 - 65900: G1 evidence options for 0.1.8 (TASK-65207, merged 2026-12-11, acceptance 1 of 1): docs only, not live: options A to E for G1 with labels, validity, time, cost, recommendation <!--sg:agent/g1options-->
+- waypoints: why Act 1 waypoints (Cloisters, Catacombs) are not active at clvl 14-18 (TASK-65210, merged 2026-12-11, acceptance 1 of 1): Docs-only analysis of Act 1 waypoint reachability and the Cloister/Barracks chickens from the six recert logs; not verified live, no run. <!--sg:agent/waypoints-->
+- quietworker: options to keep the worker host quiet while the owner plays (TASK-65209, merged 2026-12-11, acceptance 1 of 1): analysis doc written from reads only (nothing run live, nothing changed) <!--sg:agent/quietworker-->
+- paladinplan: Paladin G1 recert plan for the 0.1.8 rc (TASK-65211, merged 2026-12-11, acceptance 1 of 1): Docs-only plan: Paladin row exists and is registered; 510 min window vs 600-900 min per hero is the blocker; schedule by case, night-1 commands, risks, 4 owner decisions. Nothing run, not verified live. <!--sg:agent/paladinplan-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
