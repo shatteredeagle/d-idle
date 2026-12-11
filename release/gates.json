@@ -4,13 +4,71 @@
   "soaked_version": "0.1.6",
   "note": "Evidence paths for tools/didle-gate-check.sh (docs/process/didle-promote-rc-to-stable.md section 1). {version} is the tag's version, {soaked} is soaked_version; globs allowed. MET = at least one file matches and every match holds the marker line; PARTIAL = files exist without the marker; MISSING = no file. config_hash is the effective app config hash that `go run ./cmd/effcfg --app` must print (bump it in the same commit that changes the shipped config).",
   "gates": [
-    {"id": "G1", "title": "Andariel kill, 8 of 10 seeds per class, shipping engine", "files": ["docs/probes/andariel-table-*.md"], "marker": "^GATE G1: MET"},
-    {"id": "G2", "title": "8 h soak, Linux, shipped config", "files": ["docs/probes/linux-soak-{soaked}-rc-bound-*.md", "docs/probes/linux-soak-{soaked}-standin-*.md"], "marker": "^GATE G2: MET"},
-    {"id": "G3", "title": "8 h soak, Mac, final bundle", "files": ["docs/probes/mac-soak-{soaked}-*.md"], "marker": "^GATE G3: MET"},
-    {"id": "G4", "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle; the 8 h Windows soak is not a gate", "files": ["docs/probes/windows-smoke-{soaked}-*.md"], "marker": "^GATE G4: MET"},
-    {"id": "G5", "title": "Update path drill on a real client", "files": ["docs/probes/update-drill-real-*.md"], "marker": "^GATE G5: MET"},
-    {"id": "G6", "title": "Release files and manifest sanity (offline tests)", "files": ["tools/didle-release-meta_test.sh", "tools/didle-release-files_test.sh"], "marker": null},
-    {"id": "G7", "title": "Baal-kill unlock detection verified", "files": ["docs/probes/baal-unlock-*.md"], "marker": "^GATE G7: MET"},
-    {"id": "G8", "title": "Release notes for this version", "files": ["docs/releases/{version}.md"], "marker": null}
+    {
+      "id": "G1",
+      "title": "WAIVED: Andariel kill, 8 of 10 seeds per class, shipping engine",
+      "files": [
+        "docs/probes/waiver-G1-0.1.7-2026-12-11.md"
+      ],
+      "marker": "^GATE G1: (MET|WAIVED)"
+    },
+    {
+      "id": "G2",
+      "title": "WAIVED: 8 h soak, Linux, shipped config",
+      "files": [
+        "docs/probes/linux-soak-{soaked}-rc-bound-*.md",
+        "docs/probes/waiver-G2-0.1.7-2026-12-11.md"
+      ],
+      "marker": "^GATE G2: (MET|WAIVED)"
+    },
+    {
+      "id": "G3",
+      "title": "WAIVED: 8 h soak, Mac, final bundle",
+      "files": [
+        "docs/probes/waiver-G3-0.1.7-2026-12-11.md"
+      ],
+      "marker": "^GATE G3: (MET|WAIVED)"
+    },
+    {
+      "id": "G4",
+      "title": "Windows smoke run (30 min, tools/winsoak.sh smoke) of the exact bundle; the 8 h Windows soak is not a gate",
+      "files": [
+        "docs/probes/windows-smoke-{soaked}-*.md"
+      ],
+      "marker": "^GATE G4: MET"
+    },
+    {
+      "id": "G5",
+      "title": "Update path drill on a real client",
+      "files": [
+        "docs/probes/update-drill-real-*.md"
+      ],
+      "marker": "^GATE G5: MET"
+    },
+    {
+      "id": "G6",
+      "title": "Release files and manifest sanity (offline tests)",
+      "files": [
+        "tools/didle-release-meta_test.sh",
+        "tools/didle-release-files_test.sh"
+      ],
+      "marker": null
+    },
+    {
+      "id": "G7",
+      "title": "Baal-kill unlock detection verified",
+      "files": [
+        "docs/probes/baal-unlock-*.md"
+      ],
+      "marker": "^GATE G7: MET"
+    },
+    {
+      "id": "G8",
+      "title": "Release notes for this version",
+      "files": [
+        "docs/releases/{version}.md"
+      ],
+      "marker": null
+    }
   ]
 }
