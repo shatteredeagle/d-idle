@@ -403,6 +403,7 @@ docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
+docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
 docs/process/didle-promote-rc-to-stable.md  credit-runner  promote
 docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
@@ -428,6 +429,8 @@ docs/releases/0.1.7-draft.md  live-agent  notes017c
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
+docs/research/bake-off-flutter-2026-12-10.md  credit-runner  bake-flutter
+docs/research/bake-off-gio-2026-12-10.md  credit-runner  bakegio
 docs/research/barb-level-plan-proposal-2026-12-10.md  credit-runner  barbplan
 docs/research/boss-fidelity-2026-12-04.md  credit-runner  decomp57
 docs/research/boss-fidelity-static-2026-12-04.md  credit-runner  decomp57
@@ -436,6 +439,8 @@ docs/research/class-audit-assassin-2026-12-10.md  credit-runner  classaudit-assa
 docs/research/config-scope-2026-12-10.md  credit-runner  cfgscope
 docs/research/danger-score-2026-12-05.md  credit-runner  dangerscore
 docs/research/danger-score-fight-decisions-2026-12-08.md  credit-runner  dangerscore
+docs/research/data/bake-flutter/  credit-runner  bake-flutter
+docs/research/data/bake-gio/  credit-runner  bakegio
 docs/research/data/d61d_*  credit-runner  decomp61d
 docs/research/data/decomp57-*  credit-runner  decomp57
 docs/research/data/decomp58-*  credit-runner  decomp58
@@ -851,12 +856,14 @@ internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
+release/gates.json  credit-runner  gateglobs
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
 tools/agentreap.sh  live-agent  maclab
 tools/ci/  credit-runner  dlv-cleanup
 tools/d2dslot.sh  live-agent  maclab
 tools/didle-gate-check.sh  pro-runner  gatelaunch
+tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft
 tools/didle-gate-check_test.sh  pro-runner  gatelaunch
 tools/emu/d57_*  credit-runner  decomp57
