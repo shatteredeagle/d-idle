@@ -16,6 +16,7 @@ no_milestone: "CI flake fix"
 branch: agent/cleanupfix
 lane: next
 verified: U
+result: "ladderRig.Wait now joins the session recorder, Pacts and ETHER loops; funwire, hallwire, proposewire and the currency rig create dirs first and stop plus Wait after. TestRigWaitJoinsEtherLoop fails without the join. Pacts and session loops joined by the same pattern, no own proof (2 s tick). Not verified live."
 owns:
   - "cmd/d2bot/"
   - "backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md"
