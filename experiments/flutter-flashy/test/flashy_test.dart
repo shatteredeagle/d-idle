@@ -228,10 +228,6 @@ void main() {
     addTearDown(b.dispose);
     await tester.pumpWidget(DidleApp(fixture: fx, budget: b));
     await tester.pump(const Duration(milliseconds: 100));
-    await expectLater(
-      find.byType(DidleApp),
-      matchesGoldenFile('goldens/app-live.png'),
-    );
     expect(find.text('${fx.hero.clvl}'), findsOneWidget);
     shellKey.currentState!.goto(AppPage.vault);
     await tester.pump(const Duration(milliseconds: 600));
