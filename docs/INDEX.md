@@ -1491,6 +1491,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [live-queue-2026-11-27.md](probes/live-queue-2026-11-27.md): Live queue, 2026-11-27: cards waiting only on a live run (status: current (docs only; made by card cardfix2 on current main, no game, no lab run). Supersedes the unmerged...)
 - [m4-act2-andariel-stall-2026-12-10.md](probes/m4-act2-andariel-stall-2026-12-10.md): M4 earned Act 2 runs, seeds 2800 and 3800: why no split after before_andariel (2026-12-10)
 - [m4-act2-arming-fix.md](probes/m4-act2-arming-fix.md): M4 earned Act 2 runs: the play-time cap park and its fix (2026-12-10)
+- [m4-act2-evidence-plan-2026-12-10.md](probes/m4-act2-evidence-plan-2026-12-10.md): M4 earned Act 2 runs: evidence plan (2026-12-10) (status: current, docs only, nothing run by this card (card m4evid). Tags: V = read in a file or on the M4 this...)
 - [m4-act2-status-2026-12-10.md](probes/m4-act2-status-2026-12-10.md): M4 Act 2 earned runs: status at 17:41 EST, 2026-12-10
 - [m4-navstuck-2800-2026-12-10.md](probes/m4-navstuck-2800-2026-12-10.md): M4 nav-stuck lines, Act 2 earned run seed 2800 (2026-12-10) (status: read-only analysis of the M4 job logs; no run was touched.)
 - [mac-app-2026-12-04.md](probes/mac-app-2026-12-04.md): Probe: d.idle.app and the dmg on the Mac (2026-12-04) (status: current. Card `macapp`; design ../research/mac-installer-2026-12-04.md. Everything below ran on the Mac...)
