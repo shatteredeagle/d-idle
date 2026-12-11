@@ -405,7 +405,9 @@
 | tapswitch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`tools/provingground/andyrecert.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
 | dayreport | proposed | - | `docs/process/day-report-2026-12-11.md` | - |
 | videonq | proposed | - | `internal/watch/videofps_test.go` | - |
+| longrows | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`docs/process/long-rows-switch-2026-12-11.md` | - |
 | nightfinal | proposed | - | `docs/process/night-final-sheet-2026-12-11.md` | - |
+| drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -470,14 +472,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c5d336b5f 12-11 17:25 `Merge agent/longrows: Merge branch 'main' into 67302` (longrows)
+- 9c80f407b 12-11 17:24 `Merge branch 'main' into 67302` (-)
+- 05e21c51d 12-11 17:20 `Merge agent/drynote: Merge branch 'main' into drynote` (drynote)
+- 8e0ac4596 12-11 17:19 `Merge branch 'main' into drynote` (-)
 - c537d838d 12-11 17:10 `Merge agent/nightfinal: docs-only: final night sheet 2026-12-12` (nightfinal)
 - b5618c240 12-11 17:10 `Merge agent/potionpol: Merge branch 'main' into 61806` (potionpol)
 - 227641b35 12-11 17:08 `Merge branch 'main' into nightfinal` (-)
 - 09bce1c90 12-11 17:08 `Merge branch 'main' into 61806` (-)
+- 0c6936b5a 12-11 17:03 `longrows: merge origin/main (keep ANDY_TAPSKIP tapskip line and long-run guard)` (-)
 - 40b1f529d 12-11 16:57 `Merge agent/videonq: Merge branch 'main' into videonq` (videonq)
-- 1d0502f63 12-11 16:55 `Merge branch 'main' into videonq` (-)
-- c8d7589b4 12-11 16:52 `Merge agent/tapswitch: Merge branch 'main' into tapswitch` (tapswitch)
-- de73d6b6b 12-11 16:51 `Merge branch 'main' into tapswitch` (-)
-- 318a2af25 12-11 16:50 `Merge agent/dayreport: Merge branch 'main' into dayreport` (dayreport)
-- 0d5d9dcc6 12-11 16:49 `Merge branch 'main' into dayreport` (-)
 <!-- statusgen:end -->
