@@ -491,6 +491,7 @@ docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
 docs/process/stack-0.1.9-conflict-map-2026-12-11.md  credit-runner  stack19map
 docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
+docs/process/update-drill-neo.md  credit-runner  drillfix
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/process/worker-restart-plan-2026-12-11.md  credit-runner  workerplan
