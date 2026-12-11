@@ -7,6 +7,8 @@
 #   pt_setsid CMD...                   EXECS setsid (else perl POSIX::setsid + exec), replacing the calling shell: call it as `pt_setsid cmd &`
 #                                      or in a subshell so $! is the new session leader; the caller must not be a group leader
 #   pt_starttime PID                   a stable token for "this incarnation of PID" (/proc starttime, else ps lstart with _ for blanks)
+#   pt_sha256 [FILE...]                sha256sum output format ("HASH  FILE"; stdin is "-"): sha256sum, else shasum -a 256, else openssl dgst
+#   pt_loadavg [FILE]                  one line "1m 5m 15m ...": FILE or /proc/loadavg when readable, else sysctl vm.loadavg / uptime
 #   pt_nproc                           nproc, else getconf _NPROCESSORS_ONLN / sysctl -n hw.ncpu
 
 _pt_gnu() { [ -z "${PT_FORCE_FALLBACK:-}" ] && command -v "$1" >/dev/null 2>&1; }
@@ -79,3 +81,23 @@ pt_starttime() {
 }
 
 pt_nproc() { if _pt_gnu nproc; then nproc; else getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.ncpu; fi; }
+
+pt_sha256() {
+	if _pt_gnu sha256sum; then sha256sum "$@"; return; fi
+	if _pt_gnu shasum; then shasum -a 256 "$@"; return; fi
+	local f h
+	[ $# -gt 0 ] || set -- -
+	for f in "$@"; do
+		if [ "$f" = - ]; then h=$(openssl dgst -sha256 | sed 's/^.* //') || return 1
+		else h=$(openssl dgst -sha256 "$f" | sed 's/^.* //') || return 1; fi
+		echo "$h  $f"
+	done
+}
+
+pt_loadavg() {
+	local f=${1:-/proc/loadavg}
+	if [ -r "$f" ] && { [ -z "${PT_FORCE_FALLBACK:-}" ] || [ "$f" != /proc/loadavg ]; }; then cat "$f"; return; fi
+	local v
+	if v=$(sysctl -n vm.loadavg 2>/dev/null) && [ -n "$v" ]; then set -- ${v#\{} ; echo "$1 $2 $3 - -"; return; fi
+	v=$(uptime | sed 's/.*load averages*: *//; s/,/ /g'); set -- $v; echo "$1 $2 $3 - -"
+}

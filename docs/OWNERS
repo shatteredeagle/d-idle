@@ -454,10 +454,13 @@ docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
+docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  63900
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
+docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  ownercheck
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
+docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  63900
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers2
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
@@ -1128,13 +1131,16 @@ tools/emu/rs4_*  credit-runner  prnext4
 tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/lib/portable.sh  credit-runner  portable
+tools/lib/portable.sh  credit-runner  portable2
 tools/lib/portable_test.sh  credit-runner  portable
+tools/lib/portable_test.sh  credit-runner  portable2
 tools/linuxsoak-gate-evidence.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  credit-runner  soakfreeze
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/linuxsoak-launch.sh  credit-runner  nighttools
 tools/linuxsoak-launch.sh  credit-runner  portable
+tools/linuxsoak-launch.sh  credit-runner  portable2
 tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  portable
 tools/mac  live-agent  maclab
@@ -1159,6 +1165,7 @@ tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
 tools/morning.sh  credit-runner  nighttools
 tools/morning.sh  credit-runner  portable
+tools/morning.sh  credit-runner  portable2
 tools/morning.sh  credit-runner  stallfreeze
 tools/morning_test.sh  credit-runner  morning0117
 tools/morning_test.sh  credit-runner  nighttools
@@ -1167,6 +1174,7 @@ tools/morning_test.sh  credit-runner  stallfreeze
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  portable
+tools/night.sh  credit-runner  portable2
 tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  portable
