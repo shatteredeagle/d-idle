@@ -6,7 +6,7 @@ Rehearsed 12:17 to 12:45 EST on origin/main `874ef0c0f` plus the merges listed u
 
 ## Merge state
 
-MERGESTATE
+Waited 20 minutes (12:17 to 12:37). NOT merged at the end of the wait: #2938 `agent/roamloop` was still `running` (preflight, 23 min after queueing) and #2939 `agent/soakfreeze` still `queued`. #2937 stallwatch is merged. The dry outputs below therefore do NOT include the roamloop fix (the frozen-clock seed 6111 symptom) or the soak freeze check; the stallwatch watchdog does catch the freeze and releases the slot, but the fix is what keeps the seed from being burnt. Re-run `tools/night.sh pin --dry` and the soak/drain dry modes once both are merged (23:05 gate).
 
 ## Dry outputs (night worktree detached at origin/main, V)
 
@@ -48,4 +48,17 @@ Possible blockers (V unless marked): stale pin file (fixed by the 23:30 pin); th
 
 ## Go / no-go
 
-GONOGO
+| # | Check | Result |
+|---|---|---|
+| 1 | roamloop merged | NO (running at 12:37); needed before 23:30 or accept a stalled-and-released seed |
+| 2 | soakfreeze merged | NO (queued at 12:37); soak runs without the freeze check if late |
+| 3 | stallwatch wired in the drain rows | GO (V, `andyrecert.sh` line 47) |
+| 4 | config hash `bfaf8094fdc6` | GO (V, effcfg check) |
+| 5 | engine `e882f88b` is `d2d.current` | GO (V, flip dry: already shipped) |
+| 6 | soak dry: start 00:00, end 08:00, window end 08:30 | GO (V) |
+| 7 | drain dry: 3 slots, seeds 6110 to 6112, ttl computed from the clock | GO (V; the repeated 6111 is a dry artefact) |
+| 8 | morning.sh with no state | GO (V: reports unknown, guesses nothing) |
+| 9 | Mac soak command | NO-GO as written (U): run-G not prepared, a foreign `d2d` runs on the Mac host |
+| 10 | worker host load, owner playing | WATCH: load 10 to 18 on 16 cores by day; decide at 23:30 |
+
+Verdict: CONDITIONAL GO for the Linux soak and 3-slot drain, provided roamloop is merged by 23:05 (else say the seed risk to the owner); NO-GO for the Mac soak until run-G is prepared and its dry run passes.

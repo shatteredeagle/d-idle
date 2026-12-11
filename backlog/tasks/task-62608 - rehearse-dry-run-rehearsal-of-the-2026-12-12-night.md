@@ -16,6 +16,7 @@ card: "rehearse"
 branch: agent/rehearse
 lane: next
 verified: U
+result: "Dry rehearsal only, nothing started: sheet commands check out except the Mac soak (not prepared) and roamloop/soakfreeze not yet merged. Not verified live."
 owns:
   - "docs/process/night-rehearsal-2026-12-11.md"
 exclusive: []
@@ -30,5 +31,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Rehearsal doc with dry outputs, manual steps and go/no-go table
+- [x] #1 Rehearsal doc with dry outputs, manual steps and go/no-go table
 <!-- AC:END -->
