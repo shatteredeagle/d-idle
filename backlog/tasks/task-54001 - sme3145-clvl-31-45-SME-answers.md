@@ -20,6 +20,7 @@ owns:
   - "docs/research/clvl31-45-sme-answers-2026-12-10.md"
 exclusive: []
 contracts: []
+result: "SME doc clvl31-45-sme-answers-2026-12-10.md: areas, immunities, resist floors, ladder rows, skill points, do-nots for 7 classes. Doc only, not verified live."
 ---
 
 ## Description
