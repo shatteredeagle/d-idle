@@ -1,0 +1,2800 @@
+// ===== pubspec.yaml =====
+name: didle_ui
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/fixture.json
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter.ttf
+    - family: Cinzel
+      fonts:
+        - asset: assets/fonts/Cinzel.ttf
+
+// ===== lib/main.dart =====
+// d.idle native client, bake-off slice: Live, Vault and Quests drawn from fixture JSON.
+import 'dart:io' show Platform;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+
+import 'bench.dart';
+import 'data/fixture.dart';
+import 'theme/tokens.dart';
+import 'views/live.dart';
+import 'views/quests.dart';
+import 'views/vault.dart';
+import 'widgets/icons.dart';
+
+enum AppPage { live, vault, quests }
+
+const _bench = String.fromEnvironment('BENCH');
+
+Future<void> main() async {
+  final sinceMain = Stopwatch()..start();
+  WidgetsFlutterBinding.ensureInitialized();
+  final fx = Fixture.parse(await rootBundle.loadString('assets/data/fixture.json'));
+  if (_bench.startsWith('shot-')) {
+    final page = AppPage.values.byName(_bench.substring(5));
+    runApp(
+      RepaintBoundary(
+        key: shotKey,
+        child: DidleApp(fixture: fx, page: page),
+      ),
+    );
+    runShot(Platform.environment['SHOT_OUT'] ?? 'shot.png');
+    return;
+  }
+  runApp(DidleApp(fixture: fx, page: _bench == 'vault' ? AppPage.vault : AppPage.live));
+  if (_bench.isNotEmpty) runBench(sinceMain);
+}
+
+class DidleApp extends StatelessWidget {
+  const DidleApp({super.key, required this.fixture, this.page = AppPage.live, this.vaultFirstRow = 0});
+  final Fixture fixture;
+  final AppPage page;
+  final int vaultFirstRow;
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'd.idle',
+    debugShowCheckedModeBanner: false,
+    theme: buildTheme(),
+    home: Shell(fixture: fixture, initial: page, vaultFirstRow: vaultFirstRow),
+  );
+}
+
+class Shell extends StatefulWidget {
+  const Shell({super.key, required this.fixture, required this.initial, this.vaultFirstRow = 0});
+  final Fixture fixture;
+  final AppPage initial;
+  final int vaultFirstRow;
+
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> {
+  late AppPage _page = widget.initial;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final fx = widget.fixture;
+    return Scaffold(
+      body: DecoratedBox(
+        // a low, warm vignette behind everything: the only "atmosphere" the design allows itself
+        decoration: BoxDecoration(
+          gradient: RadialGradient(center: const Alignment(-0.6, -1.1), radius: 1.5, colors: [const Color(0xFF231A12), t.bg]),
+        ),
+        child: Column(
+          children: [
+            _TopBar(hero: fx.hero, page: _page, onPage: (p) => setState(() => _page = p)),
+            Expanded(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 180),
+                child: KeyedSubtree(
+                  key: ValueKey(_page),
+                  child: switch (_page) {
+                    AppPage.live => LiveView(fx: fx),
+                    AppPage.vault => VaultView(fx: fx, firstRow: widget.vaultFirstRow),
+                    AppPage.quests => QuestView(fx: fx),
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.hero, required this.page, required this.onPage});
+  final HeroStatus hero;
+  final AppPage page;
+  final ValueChanged<AppPage> onPage;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Container(
+      height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: Space.x6),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [const Color(0xFF16120E), t.bgRaised]),
+        border: Border(bottom: BorderSide(color: t.line)),
+        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 12, offset: Offset(0, 4))],
+      ),
+      child: Row(
+        children: [
+          const _Sigil(),
+          const SizedBox(width: Space.x3),
+          Text('d.idle', style: Txt.title.copyWith(color: t.goldBright, fontSize: 21)),
+          const SizedBox(width: Space.x10),
+          for (final p in AppPage.values) _NavTab(label: _label(p), selected: p == page, onTap: () => onPage(p)),
+          const Spacer(),
+          Semantics(
+            label: 'Hero ${hero.name}, ${hero.cls}, level ${hero.clvl}, ${hero.state}',
+            excludeSemantics: true,
+            child: Row(
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: t.good,
+                    boxShadow: [BoxShadow(color: t.good.withValues(alpha: 0.6), blurRadius: 8)],
+                  ),
+                ),
+                const SizedBox(width: Space.x2),
+                Text(hero.state, style: Txt.bodyStrong.copyWith(color: t.text)),
+                const SizedBox(width: Space.x4),
+                Container(width: 1, height: 22, color: t.line),
+                const SizedBox(width: Space.x4),
+                Text(hero.name, style: Txt.bodyStrong.copyWith(color: t.text)),
+                const SizedBox(width: Space.x2),
+                Text('${hero.cls} · clvl ${hero.clvl}', style: Txt.body.copyWith(color: t.textDim)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  static String _label(AppPage p) => switch (p) {
+    AppPage.live => 'Live',
+    AppPage.vault => 'Vault',
+    AppPage.quests => 'Quests',
+  };
+}
+
+class _NavTab extends StatefulWidget {
+  const _NavTab({required this.label, required this.selected, required this.onTap});
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_NavTab> createState() => _NavTabState();
+}
+
+class _NavTabState extends State<_NavTab> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final c = widget.selected ? t.goldBright : (_hover ? t.text : t.textDim);
+    return Semantics(
+      selected: widget.selected,
+      button: true,
+      label: widget.label,
+      excludeSemantics: true,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: Container(
+            height: 60,
+            padding: const EdgeInsets.symmetric(horizontal: Space.x4),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: widget.selected ? t.gold : const Color(0x00000000), width: 2)),
+              gradient: widget.selected
+                  ? LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: [t.gold.withValues(alpha: 0.14), t.gold.withValues(alpha: 0)],
+                    )
+                  : null,
+            ),
+            child: Text(widget.label, style: Txt.bodyL.wt(widget.selected ? 650 : 500).copyWith(color: c)),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The brand mark: a gold lozenge with an inner flame, drawn as vector.
+class _Sigil extends StatelessWidget {
+  const _Sigil();
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Transform.rotate(
+      angle: 0.785398,
+      child: Container(
+        width: 22,
+        height: 22,
+        decoration: BoxDecoration(
+          border: Border.all(color: t.gold, width: 1.5),
+          borderRadius: BorderRadius.circular(3),
+          boxShadow: [BoxShadow(color: t.gold.withValues(alpha: 0.35), blurRadius: 10)],
+        ),
+        alignment: Alignment.center,
+        child: Transform.rotate(angle: -0.785398, child: GlyphIcon(Glyph.flame, size: 13, color: t.goldBright, fill: true)),
+      ),
+    );
+  }
+}
+
+// ===== lib/theme/tokens.dart =====
+// Design tokens for the d.idle native client: colour, type, space, radius, elevation.
+// One ThemeExtension so every widget reads Theme.of(context).extension<DTokens>().
+
+import 'package:material_ui/material_ui.dart';
+
+/// Spacing scale (4 px base). Use these, never literals, in layouts.
+abstract final class Space {
+  static const double x1 = 4, x2 = 8, x3 = 12, x4 = 16, x5 = 20, x6 = 24, x8 = 32, x10 = 40;
+}
+
+abstract final class Radii {
+  static const double sm = 4, md = 8, lg = 12, pill = 999;
+}
+
+/// Item rarity, in the order the game sorts it.
+enum Rarity { low, normal, superior, magic, rare, set, unique, crafted }
+
+Rarity rarityOf(String q) => switch (q) {
+  'low' => Rarity.low,
+  'superior' => Rarity.superior,
+  'magic' => Rarity.magic,
+  'rare' => Rarity.rare,
+  'set' => Rarity.set,
+  'unique' => Rarity.unique,
+  'crafted' => Rarity.crafted,
+  _ => Rarity.normal,
+};
+
+@immutable
+class DTokens extends ThemeExtension<DTokens> {
+  const DTokens({
+    required this.bg,
+    required this.bgRaised,
+    required this.panelTop,
+    required this.panelBottom,
+    required this.inset,
+    required this.line,
+    required this.lineStrong,
+    required this.text,
+    required this.textDim,
+    required this.textMute,
+    required this.gold,
+    required this.goldBright,
+    required this.onGold,
+    required this.life,
+    required this.lifeDeep,
+    required this.mana,
+    required this.manaDeep,
+    required this.good,
+    required this.warn,
+    required this.bad,
+    required this.info,
+    required this.focus,
+  });
+
+  final Color bg, bgRaised, panelTop, panelBottom, inset, line, lineStrong;
+  final Color text, textDim, textMute;
+  final Color gold, goldBright, onGold;
+  final Color life, lifeDeep, mana, manaDeep;
+  final Color good, warn, bad, info, focus;
+
+  static const ember = DTokens(
+    bg: Color(0xFF0B0908),
+    bgRaised: Color(0xFF12100D),
+    panelTop: Color(0xFF1C1814),
+    panelBottom: Color(0xFF15120F),
+    inset: Color(0xFF0E0C0A),
+    line: Color(0xFF2C2620),
+    lineStrong: Color(0xFF453B30),
+    text: Color(0xFFEDE4D3),
+    textDim: Color(0xFFBDAE98),
+    textMute: Color(0xFF9C8B76),
+    gold: Color(0xFFC9A24F),
+    goldBright: Color(0xFFE9CB7A),
+    onGold: Color(0xFF1B1305),
+    life: Color(0xFFD9463A),
+    lifeDeep: Color(0xFF7A1A14),
+    mana: Color(0xFF4D86E8),
+    manaDeep: Color(0xFF1C3A7A),
+    good: Color(0xFF7DCB86),
+    warn: Color(0xFFE6AE4A),
+    bad: Color(0xFFEE7A6A),
+    info: Color(0xFF8FB0E8),
+    focus: Color(0xFFF2D58C),
+  );
+
+  /// Rarity colours: the game's hues, lifted where needed for AA contrast on the dark tiles.
+  Color rarity(Rarity r) => switch (r) {
+    Rarity.low => const Color(0xFF9D978D),
+    Rarity.normal => const Color(0xFFE4DED3),
+    Rarity.superior => const Color(0xFFE4DED3),
+    Rarity.magic => const Color(0xFF8495FF),
+    Rarity.rare => const Color(0xFFF1DE6E),
+    Rarity.set => const Color(0xFF55D46E),
+    Rarity.unique => const Color(0xFFCDAE70),
+    Rarity.crafted => const Color(0xFFF2A23A),
+  };
+
+  LinearGradient get panelGradient =>
+      LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [panelTop, panelBottom]);
+
+  List<BoxShadow> get panelShadow => const [
+    BoxShadow(color: Color(0x8C000000), blurRadius: 18, offset: Offset(0, 8)),
+    BoxShadow(color: Color(0x40000000), blurRadius: 2, offset: Offset(0, 1)),
+  ];
+
+  @override
+  DTokens copyWith() => this;
+
+  @override
+  DTokens lerp(DTokens? other, double t) => this;
+}
+
+/// Type ramp. Cinzel (display) for titles, Inter (text) for everything else, tabular figures for numbers.
+abstract final class Txt {
+  static const displayFamily = 'Cinzel';
+  static const bodyFamily = 'Inter';
+  static const _tnum = [FontFeature.tabularFigures()];
+
+  static TextStyle _t(String f, double size, double w, double height, {double ls = 0, bool tnum = false}) => TextStyle(
+    fontFamily: f,
+    fontSize: size,
+    fontWeight: FontWeight.values[((w / 100).round() - 1).clamp(0, 8)],
+    fontVariations: [FontVariation.weight(w)],
+    height: height,
+    letterSpacing: ls,
+    fontFeatures: tnum ? _tnum : null,
+  );
+
+  static final hero = _t(displayFamily, 30, 700, 1.1, ls: 0.6);
+  static final title = _t(displayFamily, 22, 700, 1.15, ls: 0.4);
+  static final panelTitle = _t(displayFamily, 13, 700, 1.2, ls: 1.6);
+  static final itemName = _t(displayFamily, 15, 700, 1.25, ls: 0.3);
+  static final bodyL = _t(bodyFamily, 15, 500, 1.4);
+  static final body = _t(bodyFamily, 14, 400, 1.45);
+  static final bodyStrong = _t(bodyFamily, 14, 600, 1.45);
+  static final small = _t(bodyFamily, 12.5, 450, 1.4);
+  static final label = _t(bodyFamily, 11, 650, 1.2, ls: 0.9);
+  static final button = _t(bodyFamily, 14, 600, 1.0, ls: 0.2);
+  static final num = _t(bodyFamily, 14, 600, 1.2, tnum: true);
+  static final numL = _t(bodyFamily, 22, 650, 1.1, tnum: true, ls: -0.2);
+  static final numS = _t(bodyFamily, 12.5, 500, 1.2, tnum: true);
+  static final tiny = _t(bodyFamily, 10.5, 500, 1.25);
+}
+
+ThemeData buildTheme() {
+  const t = DTokens.ember;
+  return ThemeData(
+    brightness: Brightness.dark,
+    fontFamily: Txt.bodyFamily,
+    scaffoldBackgroundColor: t.bg,
+    colorScheme: const ColorScheme.dark(
+      surface: Color(0xFF15120F),
+      primary: Color(0xFFC9A24F),
+      onPrimary: Color(0xFF1B1305),
+      secondary: Color(0xFF8FB0E8),
+      error: Color(0xFFEE7A6A),
+    ),
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.hovered) ? t.goldBright.withValues(alpha: 0.6) : t.lineStrong,
+      ),
+      thickness: const WidgetStatePropertyAll(6),
+      radius: const Radius.circular(3),
+      thumbVisibility: const WidgetStatePropertyAll(true),
+    ),
+    extensions: const [t],
+  );
+}
+
+extension TokensX on BuildContext {
+  DTokens get tk => Theme.of(this).extension<DTokens>()!;
+}
+
+extension WeightX on TextStyle {
+  /// Sets the weight on both the static and the variable-font axis (Inter and Cinzel ship as variable fonts).
+  TextStyle wt(double w) =>
+      copyWith(fontWeight: FontWeight.values[((w / 100).round() - 1).clamp(0, 8)], fontVariations: [FontVariation.weight(w)]);
+}
+
+// ===== lib/data/fixture.dart =====
+// The slice's data, parsed from the fixture JSON the bot's API would serve. Plain immutable records.
+import 'dart:convert';
+
+class HeroStatus {
+  HeroStatus(Map<String, dynamic> j)
+    : name = j['name'],
+      cls = j['class'],
+      clvl = j['clvl'],
+      life = j['life'],
+      maxLife = j['maxLife'],
+      mana = j['mana'],
+      maxMana = j['maxMana'],
+      xp = j['xp'],
+      xpLevel = j['xpLevel'],
+      xpNext = j['xpNext'],
+      area = j['area'],
+      kills = j['kills'],
+      gold = j['gold'],
+      stashGold = j['stashGold'],
+      deaths = j['deaths'],
+      state = j['state'],
+      activity = j['activity'];
+  final String name, cls, area, state, activity;
+  final int clvl, life, maxLife, mana, maxMana, xp, xpLevel, xpNext, kills, gold, stashGold, deaths;
+  double get xpFrac => (xp - xpLevel) / (xpNext - xpLevel);
+}
+
+class Item {
+  Item(Map<String, dynamic> j)
+    : name = j['name'],
+      quality = j['quality'],
+      kind = j['kind'],
+      identified = j['identified'],
+      ethereal = j['ethereal'],
+      pinned = j['pinned'],
+      ilvl = j['ilvl'];
+  final String name, quality, kind;
+  final bool identified, ethereal, pinned;
+  final int ilvl;
+}
+
+enum QuestState { ready, running, held, done }
+
+class Quest {
+  Quest(Map<String, dynamic> j)
+    : title = j['title'],
+      act = j['act'],
+      state = QuestState.values.byName(j['state']),
+      giver = j['giver'],
+      note = j['note'],
+      steps = List<String>.from(j['steps']),
+      at = j['at'];
+  final String title, giver, note;
+  final int act, at;
+  final QuestState state;
+  final List<String> steps;
+}
+
+class LogLine {
+  LogLine(List<dynamic> l) : time = l[0], kind = l[1], text = l[2];
+  final String time, kind, text;
+}
+
+class ItemTip {
+  ItemTip(Map<String, dynamic> j)
+    : name = j['name'],
+      quality = j['quality'],
+      base = j['base'],
+      lines = [for (final l in j['lines']) (l[0] as String, l[1] as String)];
+  final String name, quality, base;
+  final List<(String, String)> lines;
+}
+
+class Fixture {
+  Fixture._(Map<String, dynamic> j)
+    : hero = HeroStatus(j['hero']),
+      info = j['questStrip']['info'],
+      readyText = j['questStrip']['readyText'],
+      queue = List<String>.from(j['orders']['queue']),
+      verbs = List<String>.from(j['orders']['verbs']),
+      log = [for (final l in j['log']) LogLine(l)],
+      quests = [for (final q in j['quests']) Quest(q)],
+      tooltipIndex = j['tooltipIndex'],
+      tooltip = ItemTip(j['tooltip']),
+      kept = j['vault']['count'],
+      capacity = j['vault']['capacity'],
+      cells = j['vault']['cells'],
+      items = [for (final i in j['vault']['items']) Item(i)];
+
+  factory Fixture.parse(String s) => Fixture._(jsonDecode(s));
+
+  final HeroStatus hero;
+  final String info, readyText;
+  final List<String> queue, verbs;
+  final List<LogLine> log;
+  final List<Quest> quests;
+  final int tooltipIndex, kept, capacity, cells;
+  final ItemTip tooltip;
+  final List<Item> items;
+
+  /// The grid shows [cells] entries; the 140 fixture items repeat to fill it.
+  Item cell(int i) => items[i % items.length];
+}
+
+// ===== lib/widgets/common.dart =====
+// Reusable building blocks: Panel, Button, Chip, Meter, Stat. All read DTokens; no colours inline.
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+
+import '../data/fixture.dart';
+import '../theme/tokens.dart';
+import 'icons.dart';
+
+/// A raised card: vertical gradient, hairline border with a warm top highlight, soft drop shadow.
+class Panel extends StatelessWidget {
+  const Panel({super.key, this.title, this.trailing, required this.child, this.padding = const EdgeInsets.all(Space.x5)});
+  final String? title;
+  final Widget? trailing;
+  final Widget child;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: t.panelGradient,
+        borderRadius: BorderRadius.circular(Radii.lg),
+        border: Border.all(color: t.line),
+        boxShadow: t.panelShadow,
+      ),
+      child: DecoratedBox(
+        // the warm hairline along the top edge that makes the card read as lit from above
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(Radii.lg),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: const Alignment(0, -0.92),
+            colors: [t.goldBright.withValues(alpha: 0.07), t.goldBright.withValues(alpha: 0)],
+          ),
+        ),
+        child: Padding(
+          padding: padding,
+          child: title == null
+              ? child
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(title!.toUpperCase(), style: Txt.panelTitle.copyWith(color: t.goldBright)),
+                        ),
+                        const SizedBox(width: Space.x3),
+                        Expanded(child: Container(height: 1, color: t.line)),
+                        if (trailing != null) ...[const SizedBox(width: Space.x3), trailing!],
+                      ],
+                    ),
+                    const SizedBox(height: Space.x3),
+                    child,
+                  ],
+                ),
+        ),
+      ),
+    );
+  }
+}
+
+enum ButtonKind { primary, secondary, ghost }
+
+/// A button with hover, pressed and keyboard-focus states (focus ring), animated.
+class DButton extends StatefulWidget {
+  const DButton(
+    this.label, {
+    super.key,
+    this.icon,
+    this.kind = ButtonKind.secondary,
+    this.onPressed,
+    this.dense = false,
+    this.expand = false,
+    this.autofocus = false,
+  });
+  final String label;
+  final Glyph? icon;
+  final ButtonKind kind;
+  final VoidCallback? onPressed;
+  final bool dense, expand, autofocus;
+
+  @override
+  State<DButton> createState() => _DButtonState();
+}
+
+class _DButtonState extends State<DButton> {
+  bool _hover = false, _focus = false, _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final enabled = widget.onPressed != null;
+    final (Color bg, Color fg, Color border) = switch (widget.kind) {
+      ButtonKind.primary => (_hover ? t.goldBright : t.gold, t.onGold, _hover ? t.goldBright : t.gold),
+      ButtonKind.secondary => (
+        _hover ? const Color(0xFF2A241E) : const Color(0xFF211C17),
+        t.text,
+        _hover ? t.gold.withValues(alpha: 0.7) : t.lineStrong,
+      ),
+      ButtonKind.ghost => (
+        _hover ? const Color(0xFF221D18) : const Color(0x00000000),
+        t.textDim,
+        _hover ? t.lineStrong : const Color(0x00000000),
+      ),
+    };
+    final h = widget.dense ? 32.0 : 40.0;
+    return FocusableActionDetector(
+      enabled: enabled,
+      autofocus: widget.autofocus,
+      mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+      onShowHoverHighlight: (v) => setState(() => _hover = v),
+      onShowFocusHighlight: (v) => setState(() => _focus = v),
+      actions: {ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) => widget.onPressed?.call())},
+      shortcuts: const {
+        SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+        SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+      },
+      child: Semantics(
+        button: true,
+        enabled: enabled,
+        label: widget.label,
+        excludeSemantics: true,
+        child: GestureDetector(
+          onTapDown: (_) => setState(() => _down = true),
+          onTapUp: (_) => setState(() => _down = false),
+          onTapCancel: () => setState(() => _down = false),
+          onTap: widget.onPressed,
+          child: AnimatedScale(
+            scale: _down ? 0.97 : 1,
+            duration: const Duration(milliseconds: 90),
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 140),
+              curve: Curves.easeOut,
+              height: h,
+              padding: EdgeInsets.symmetric(horizontal: widget.dense ? Space.x3 : Space.x4),
+              decoration: BoxDecoration(
+                color: widget.kind == ButtonKind.primary ? null : bg,
+                gradient: widget.kind == ButtonKind.primary
+                    ? LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Color.lerp(bg, Colors.white, 0.12)!, bg],
+                      )
+                    : null,
+                borderRadius: BorderRadius.circular(Radii.md),
+                border: Border.all(color: border),
+                boxShadow: [
+                  if (widget.kind == ButtonKind.primary)
+                    BoxShadow(
+                      color: t.gold.withValues(alpha: _hover ? 0.38 : 0.22),
+                      blurRadius: _hover ? 18 : 12,
+                      offset: const Offset(0, 3),
+                    ),
+                  if (_focus) BoxShadow(color: t.focus, spreadRadius: 2),
+                  if (_focus) BoxShadow(color: t.bg, spreadRadius: 1),
+                ],
+              ),
+              child: Row(
+                mainAxisSize: widget.expand ? MainAxisSize.max : MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (widget.icon != null) ...[
+                    GlyphIcon(widget.icon!, size: widget.dense ? 14 : 16, color: fg),
+                    const SizedBox(width: Space.x2),
+                  ],
+                  Text(widget.label, style: Txt.button.copyWith(color: enabled ? fg : t.textMute)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A small status chip for quest states.
+class StateChip extends StatelessWidget {
+  const StateChip(this.state, {super.key});
+  final QuestState state;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final (String label, Color c, Glyph g) = switch (state) {
+      QuestState.ready => ('READY', t.goldBright, Glyph.star),
+      QuestState.running => ('RUNNING', t.info, Glyph.play),
+      QuestState.held => ('HELD', t.warn, Glyph.hourglass),
+      QuestState.done => ('DONE', t.good, Glyph.check),
+    };
+    return Semantics(
+      label: 'state $label',
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(Space.x2, 3, Space.x3, 3),
+        decoration: BoxDecoration(
+          color: c.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(Radii.pill),
+          border: Border.all(color: c.withValues(alpha: 0.45)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            GlyphIcon(g, size: 11, color: c),
+            const SizedBox(width: 5),
+            Text(label, style: Txt.label.copyWith(color: c)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A horizontal meter: inset track, gradient fill with a glossy top, optional label and figures.
+class Meter extends StatelessWidget {
+  const Meter({super.key, required this.frac, required this.from, required this.to, this.height = 10, this.label});
+  final double frac;
+  final Color from, to;
+  final double height;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Semantics(
+      label: label,
+      value: '${(frac * 100).round()} percent',
+      child: Container(
+        height: height,
+        decoration: BoxDecoration(
+          color: t.inset,
+          borderRadius: BorderRadius.circular(height / 2),
+          border: Border.all(color: const Color(0xFF000000).withValues(alpha: 0.6)),
+        ),
+        child: FractionallySizedBox(
+          alignment: Alignment.centerLeft,
+          widthFactor: frac.clamp(0, 1),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(height / 2),
+              gradient: LinearGradient(colors: [from, to]),
+              boxShadow: [BoxShadow(color: to.withValues(alpha: 0.35), blurRadius: 8)],
+            ),
+            foregroundDecoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(height / 2),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [const Color(0x40FFFFFF), const Color(0x00FFFFFF)],
+                stops: const [0, 0.55],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A figure with a caption and an icon: kills, gold, area.
+class Stat extends StatelessWidget {
+  const Stat({super.key, required this.glyph, required this.value, required this.caption, this.tint});
+  final Glyph glyph;
+  final String value, caption;
+  final Color? tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return MergeSemantics(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: Space.x3, vertical: Space.x3),
+        decoration: BoxDecoration(
+          color: t.inset.withValues(alpha: 0.7),
+          borderRadius: BorderRadius.circular(Radii.md),
+          border: Border.all(color: t.line),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: (tint ?? t.gold).withValues(alpha: 0.1),
+                border: Border.all(color: (tint ?? t.gold).withValues(alpha: 0.35)),
+              ),
+              alignment: Alignment.center,
+              child: GlyphIcon(glyph, size: 17, color: tint ?? t.goldBright, fill: true),
+            ),
+            const SizedBox(width: Space.x3),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    value,
+                    style: Txt.num.copyWith(color: t.text, fontSize: 16),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(caption.toUpperCase(), style: Txt.label.copyWith(color: t.textMute, fontSize: 10)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String thousands(int n) {
+  final s = n.toString();
+  final b = StringBuffer();
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
+    b.write(s[i]);
+  }
+  return b.toString();
+}
+
+// ===== lib/widgets/icons.dart =====
+// Vector icons drawn as paths on a 24x24 grid: item kinds and UI glyphs. No bitmaps, no icon font.
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+enum Glyph {
+  sword,
+  axe,
+  bow,
+  shield,
+  helm,
+  boots,
+  gloves,
+  ring,
+  amulet,
+  jewel,
+  rune,
+  info,
+  play,
+  pause,
+  town,
+  compass,
+  more,
+  check,
+  hourglass,
+  lock,
+  skull,
+  coin,
+  pin,
+  flame,
+  sparkle,
+  sell,
+  tidy,
+  scroll,
+  heart,
+  drop,
+  star,
+  dot,
+}
+
+Glyph glyphForKind(String kind) => switch (kind) {
+  'sword' => Glyph.sword,
+  'axe' => Glyph.axe,
+  'bow' => Glyph.bow,
+  'shield' => Glyph.shield,
+  'helm' => Glyph.helm,
+  'boots' => Glyph.boots,
+  'gloves' => Glyph.gloves,
+  'ring' => Glyph.ring,
+  'amulet' => Glyph.amulet,
+  'jewel' => Glyph.jewel,
+  'rune' => Glyph.rune,
+  _ => Glyph.dot,
+};
+
+/// A crisp, stroked vector icon. [fill] adds a translucent body fill for the item glyphs.
+class GlyphIcon extends StatelessWidget {
+  const GlyphIcon(this.glyph, {super.key, this.size = 18, required this.color, this.fill = false, this.semanticLabel});
+  final Glyph glyph;
+  final double size;
+  final Color color;
+  final bool fill;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = SizedBox.square(
+      dimension: size,
+      child: CustomPaint(painter: _GlyphPainter(glyph, color, fill)),
+    );
+    return semanticLabel == null ? ExcludeSemantics(child: icon) : Semantics(label: semanticLabel, image: true, child: icon);
+  }
+}
+
+class _GlyphPainter extends CustomPainter {
+  _GlyphPainter(this.g, this.color, this.fill);
+  final Glyph g;
+  final Color color;
+  final bool fill;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final s = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = size.width >= 32 ? 1.4 : 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final f = Paint()..color = color.withValues(alpha: fill ? 0.18 : 0);
+    final solid = Paint()..color = color;
+    void both(Path p) {
+      if (fill) canvas.drawPath(p, f);
+      canvas.drawPath(p, s);
+    }
+
+    switch (g) {
+      case Glyph.sword:
+        both(
+          Path()
+            ..moveTo(19.5, 3)
+            ..lineTo(21, 3)
+            ..lineTo(21, 4.5)
+            ..lineTo(10, 15.5)
+            ..lineTo(8.5, 14)
+            ..close(),
+        );
+        canvas.drawLine(const Offset(6, 12), const Offset(12, 18), s);
+        canvas.drawLine(const Offset(8.6, 15.4), const Offset(4, 20), s);
+        canvas.drawCircle(const Offset(3.6, 20.4), 1.2, solid);
+      case Glyph.axe:
+        canvas.drawLine(const Offset(5, 21), const Offset(15.5, 6.5), s);
+        both(
+          Path()
+            ..moveTo(13, 4)
+            ..quadraticBezierTo(17, 1.5, 21.5, 4.5)
+            ..quadraticBezierTo(21, 10, 17.5, 12.5)
+            ..quadraticBezierTo(16.5, 8.5, 13, 8)
+            ..close(),
+        );
+      case Glyph.bow:
+        both(
+          Path()
+            ..moveTo(6, 3)
+            ..quadraticBezierTo(21, 4, 21, 18)
+            ..lineTo(19.5, 19.5)
+            ..quadraticBezierTo(18.5, 6, 4.5, 4.5)
+            ..close(),
+        );
+        canvas.drawLine(const Offset(5, 4), const Offset(20, 19), s..strokeWidth = 1);
+        s.strokeWidth = size.width >= 32 ? 1.4 : 1.8;
+        canvas.drawLine(const Offset(3, 21), const Offset(14, 10), s);
+        canvas.drawPath(
+          Path()
+            ..moveTo(14, 10)
+            ..lineTo(14, 13)
+            ..moveTo(14, 10)
+            ..lineTo(11, 10),
+          s,
+        );
+      case Glyph.shield:
+        both(
+          Path()
+            ..moveTo(12, 2.5)
+            ..lineTo(20, 5.5)
+            ..quadraticBezierTo(20, 16, 12, 21.5)
+            ..quadraticBezierTo(4, 16, 4, 5.5)
+            ..close(),
+        );
+        canvas.drawLine(const Offset(12, 6), const Offset(12, 17.5), s);
+        canvas.drawLine(const Offset(7.5, 10), const Offset(16.5, 10), s);
+      case Glyph.helm:
+        both(
+          Path()
+            ..moveTo(4, 19)
+            ..lineTo(4, 11)
+            ..quadraticBezierTo(4, 3.5, 12, 3.5)
+            ..quadraticBezierTo(20, 3.5, 20, 11)
+            ..lineTo(20, 19)
+            ..lineTo(14, 19)
+            ..lineTo(14, 12)
+            ..lineTo(10, 12)
+            ..lineTo(10, 19)
+            ..close(),
+        );
+        canvas.drawLine(const Offset(12, 3.5), const Offset(12, 8), s);
+      case Glyph.boots:
+        both(
+          Path()
+            ..moveTo(7, 3)
+            ..lineTo(14, 3)
+            ..lineTo(14, 13)
+            ..lineTo(20, 15.5)
+            ..quadraticBezierTo(21.5, 16.5, 21, 20)
+            ..lineTo(5, 20)
+            ..lineTo(5.5, 13)
+            ..close(),
+        );
+        canvas.drawLine(const Offset(7, 7), const Offset(14, 7), s);
+      case Glyph.gloves:
+        both(
+          Path()
+            ..moveTo(7, 21)
+            ..lineTo(7, 14)
+            ..lineTo(4, 10.5)
+            ..quadraticBezierTo(4.5, 8.5, 6.5, 9.5)
+            ..lineTo(8, 11)
+            ..lineTo(8, 4.5)
+            ..quadraticBezierTo(9.25, 3, 10.5, 4.5)
+            ..lineTo(10.5, 10)
+            ..lineTo(10.5, 3.5)
+            ..quadraticBezierTo(11.75, 2, 13, 3.5)
+            ..lineTo(13, 10)
+            ..lineTo(13, 4.5)
+            ..quadraticBezierTo(14.25, 3, 15.5, 4.5)
+            ..lineTo(15.5, 10.5)
+            ..lineTo(15.5, 6.5)
+            ..quadraticBezierTo(16.75, 5, 18, 6.5)
+            ..lineTo(18, 15)
+            ..quadraticBezierTo(17, 18, 16, 18.5)
+            ..lineTo(16, 21)
+            ..close(),
+        );
+      case Glyph.ring:
+        if (fill) canvas.drawCircle(const Offset(12, 14), 6.5, f);
+        canvas.drawCircle(const Offset(12, 14), 6.5, s);
+        both(
+          Path()
+            ..moveTo(12, 3)
+            ..lineTo(15, 6)
+            ..lineTo(12, 8.5)
+            ..lineTo(9, 6)
+            ..close(),
+        );
+      case Glyph.amulet:
+        canvas.drawPath(
+          Path()
+            ..moveTo(5, 3)
+            ..quadraticBezierTo(12, 13, 19, 3),
+          s,
+        );
+        both(
+          Path()
+            ..moveTo(12, 10.5)
+            ..lineTo(16, 15)
+            ..lineTo(12, 21)
+            ..lineTo(8, 15)
+            ..close(),
+        );
+        canvas.drawCircle(const Offset(12, 15.5), 1.3, solid);
+      case Glyph.jewel:
+        both(
+          Path()
+            ..moveTo(7, 4)
+            ..lineTo(17, 4)
+            ..lineTo(21, 9)
+            ..lineTo(12, 21)
+            ..lineTo(3, 9)
+            ..close(),
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(3, 9)
+            ..lineTo(21, 9)
+            ..moveTo(9.5, 4)
+            ..lineTo(8, 9)
+            ..lineTo(12, 21)
+            ..lineTo(16, 9)
+            ..lineTo(14.5, 4),
+          s..strokeWidth = 1.1,
+        );
+      case Glyph.rune:
+        both(
+          Path()
+            ..moveTo(7, 3)
+            ..lineTo(17, 3)
+            ..quadraticBezierTo(20, 3, 20, 6)
+            ..lineTo(19, 19)
+            ..quadraticBezierTo(18.5, 21, 16, 21)
+            ..lineTo(8, 21)
+            ..quadraticBezierTo(5.5, 21, 5, 19)
+            ..lineTo(4, 6)
+            ..quadraticBezierTo(4, 3, 7, 3)
+            ..close(),
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(10, 7)
+            ..lineTo(10, 17)
+            ..moveTo(10, 9)
+            ..lineTo(15, 12)
+            ..lineTo(10, 15),
+          s,
+        );
+      case Glyph.info:
+        canvas.drawCircle(const Offset(12, 12), 9, s);
+        canvas.drawLine(const Offset(12, 11), const Offset(12, 16.5), s);
+        canvas.drawCircle(const Offset(12, 7.6), 1.2, solid);
+      case Glyph.play:
+        canvas.drawPath(
+          Path()
+            ..moveTo(7.5, 4.5)
+            ..lineTo(19, 12)
+            ..lineTo(7.5, 19.5)
+            ..close(),
+          solid,
+        );
+      case Glyph.pause:
+        canvas.drawRRect(RRect.fromLTRBR(6, 4.5, 10, 19.5, const Radius.circular(1.2)), solid);
+        canvas.drawRRect(RRect.fromLTRBR(14, 4.5, 18, 19.5, const Radius.circular(1.2)), solid);
+      case Glyph.town:
+        both(
+          Path()
+            ..moveTo(3.5, 20.5)
+            ..lineTo(3.5, 10)
+            ..lineTo(12, 3.5)
+            ..lineTo(20.5, 10)
+            ..lineTo(20.5, 20.5)
+            ..close(),
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(9.5, 20.5)
+            ..lineTo(9.5, 15)
+            ..arcToPoint(const Offset(14.5, 15), radius: const Radius.circular(2.5))
+            ..lineTo(14.5, 20.5),
+          s,
+        );
+      case Glyph.compass:
+        canvas.drawCircle(const Offset(12, 12), 9, s);
+        canvas.drawPath(
+          Path()
+            ..moveTo(15.5, 8.5)
+            ..lineTo(13.4, 13.4)
+            ..lineTo(8.5, 15.5)
+            ..lineTo(10.6, 10.6)
+            ..close(),
+          solid,
+        );
+      case Glyph.more:
+        for (final x in [6.0, 12.0, 18.0]) {
+          canvas.drawCircle(Offset(x, 12), 1.7, solid);
+        }
+      case Glyph.check:
+        canvas.drawPath(
+          Path()
+            ..moveTo(5, 12.5)
+            ..lineTo(10, 17.5)
+            ..lineTo(19.5, 7),
+          s..strokeWidth = 2.2,
+        );
+      case Glyph.hourglass:
+        both(
+          Path()
+            ..moveTo(6.5, 3.5)
+            ..lineTo(17.5, 3.5)
+            ..lineTo(17.5, 6)
+            ..quadraticBezierTo(17, 10, 13, 12)
+            ..quadraticBezierTo(17, 14, 17.5, 18)
+            ..lineTo(17.5, 20.5)
+            ..lineTo(6.5, 20.5)
+            ..lineTo(6.5, 18)
+            ..quadraticBezierTo(7, 14, 11, 12)
+            ..quadraticBezierTo(7, 10, 6.5, 6)
+            ..close(),
+        );
+      case Glyph.lock:
+        canvas.drawRRect(RRect.fromLTRBR(5, 10.5, 19, 20.5, const Radius.circular(2)), s);
+        canvas.drawPath(
+          Path()
+            ..moveTo(8, 10.5)
+            ..lineTo(8, 7.5)
+            ..arcToPoint(const Offset(16, 7.5), radius: const Radius.circular(4))
+            ..lineTo(16, 10.5),
+          s,
+        );
+      case Glyph.skull:
+        both(
+          Path()
+            ..moveTo(12, 3)
+            ..quadraticBezierTo(20, 3, 20, 11)
+            ..quadraticBezierTo(20, 14.5, 17, 15.5)
+            ..lineTo(17, 19.5)
+            ..lineTo(7, 19.5)
+            ..lineTo(7, 15.5)
+            ..quadraticBezierTo(4, 14.5, 4, 11)
+            ..quadraticBezierTo(4, 3, 12, 3)
+            ..close(),
+        );
+        canvas.drawCircle(const Offset(9, 11), 2, solid);
+        canvas.drawCircle(const Offset(15, 11), 2, solid);
+        canvas.drawLine(const Offset(12, 16.5), const Offset(12, 19.5), s..strokeWidth = 1.2);
+      case Glyph.coin:
+        both(Path()..addOval(Rect.fromCircle(center: const Offset(12, 12), radius: 8.5)));
+        canvas.drawCircle(const Offset(12, 12), 5, s..strokeWidth = 1.1);
+      case Glyph.pin:
+        both(
+          Path()
+            ..moveTo(12, 21.5)
+            ..quadraticBezierTo(5, 14, 5, 9.5)
+            ..arcToPoint(const Offset(19, 9.5), radius: const Radius.circular(7))
+            ..quadraticBezierTo(19, 14, 12, 21.5)
+            ..close(),
+        );
+        canvas.drawCircle(const Offset(12, 9.5), 2.4, solid);
+      case Glyph.flame:
+        both(
+          Path()
+            ..moveTo(12, 2.5)
+            ..quadraticBezierTo(19, 9, 18.5, 14.5)
+            ..quadraticBezierTo(18, 21, 12, 21.5)
+            ..quadraticBezierTo(6, 21, 5.5, 15)
+            ..quadraticBezierTo(5.5, 11, 9, 8.5)
+            ..quadraticBezierTo(9, 12, 11, 13)
+            ..quadraticBezierTo(10.5, 7, 12, 2.5)
+            ..close(),
+        );
+      case Glyph.sparkle:
+        final p = Path();
+        for (var i = 0; i < 8; i++) {
+          final a = i * math.pi / 4 - math.pi / 2;
+          final r = i.isEven ? 9.0 : 2.6;
+          final o = Offset(12 + r * math.cos(a), 12 + r * math.sin(a));
+          i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+        }
+        both(p..close());
+      case Glyph.sell:
+        both(Path()..addOval(Rect.fromCircle(center: const Offset(9, 14), radius: 6)));
+        canvas.drawPath(
+          Path()
+            ..moveTo(14, 4.5)
+            ..lineTo(20, 4.5)
+            ..lineTo(20, 10.5)
+            ..moveTo(20, 4.5)
+            ..lineTo(13.5, 11),
+          s,
+        );
+      case Glyph.tidy:
+        for (final y in [6.0, 12.0, 18.0]) {
+          canvas.drawRRect(RRect.fromLTRBR(4, y - 2, 20, y + 2, const Radius.circular(1.5)), s);
+        }
+      case Glyph.scroll:
+        both(
+          Path()
+            ..moveTo(6, 4)
+            ..lineTo(18, 4)
+            ..quadraticBezierTo(20, 4, 20, 6)
+            ..lineTo(20, 18)
+            ..quadraticBezierTo(20, 20, 18, 20)
+            ..lineTo(6, 20)
+            ..quadraticBezierTo(4, 20, 4, 18)
+            ..lineTo(4, 6)
+            ..quadraticBezierTo(4, 4, 6, 4)
+            ..close(),
+        );
+        for (final y in [9.0, 12.5, 16.0]) {
+          canvas.drawLine(Offset(8, y), Offset(y == 16 ? 13 : 16, y), s..strokeWidth = 1.3);
+        }
+      case Glyph.heart:
+        both(
+          Path()
+            ..moveTo(12, 20)
+            ..cubicTo(2, 13, 3, 4.5, 8.5, 4.5)
+            ..quadraticBezierTo(11, 4.5, 12, 7.5)
+            ..quadraticBezierTo(13, 4.5, 15.5, 4.5)
+            ..cubicTo(21, 4.5, 22, 13, 12, 20)
+            ..close(),
+        );
+      case Glyph.drop:
+        both(
+          Path()
+            ..moveTo(12, 3)
+            ..quadraticBezierTo(19, 11.5, 19, 14.5)
+            ..arcToPoint(const Offset(5, 14.5), radius: const Radius.circular(7))
+            ..quadraticBezierTo(5, 11.5, 12, 3)
+            ..close(),
+        );
+      case Glyph.star:
+        final p = Path();
+        for (var i = 0; i < 10; i++) {
+          final a = i * math.pi / 5 - math.pi / 2;
+          final r = i.isEven ? 9.0 : 4.0;
+          final o = Offset(12 + r * math.cos(a), 12.5 + r * math.sin(a));
+          i == 0 ? p.moveTo(o.dx, o.dy) : p.lineTo(o.dx, o.dy);
+        }
+        both(p..close());
+      case Glyph.dot:
+        canvas.drawCircle(const Offset(12, 12), 4, solid);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GlyphPainter old) => old.g != g || old.color != color || old.fill != fill;
+}
+
+// ===== lib/views/live.dart =====
+// LIVE: hero card, quest strip, orders, activity log.
+import 'package:material_ui/material_ui.dart';
+
+import '../data/fixture.dart';
+import '../theme/tokens.dart';
+import '../widgets/common.dart';
+import '../widgets/icons.dart';
+
+class LiveView extends StatelessWidget {
+  const LiveView({super.key, required this.fx});
+  final Fixture fx;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(Space.x6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 7,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _HeroCard(hero: fx.hero),
+                const SizedBox(height: Space.x3),
+                _QuestStrip(fx: fx),
+                const SizedBox(height: Space.x3),
+                Expanded(child: _Orders(fx: fx)),
+              ],
+            ),
+          ),
+          const SizedBox(width: Space.x4),
+          Expanded(
+            flex: 4,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _NowCard(quest: fx.quests.firstWhere((q) => q.state == QuestState.running), hero: fx.hero),
+                const SizedBox(height: Space.x4),
+                Expanded(child: _ActivityLog(lines: fx.log)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroCard extends StatelessWidget {
+  const _HeroCard({required this.hero});
+  final HeroStatus hero;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final toNext = hero.xpNext - hero.xp;
+    return Panel(
+      padding: const EdgeInsets.all(Space.x5),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              _Medallion(size: 76),
+              const SizedBox(width: Space.x5),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(hero.name, style: Txt.hero.copyWith(color: t.text)),
+                    ),
+                    const SizedBox(height: Space.x1),
+                    Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(
+                            text: hero.cls,
+                            style: Txt.bodyL.copyWith(color: t.textDim),
+                          ),
+                          TextSpan(
+                            text: '  ·  ',
+                            style: Txt.bodyL.copyWith(color: t.textMute),
+                          ),
+                          TextSpan(
+                            text: 'Character level ',
+                            style: Txt.bodyL.copyWith(color: t.textDim),
+                          ),
+                          TextSpan(
+                            text: '${hero.clvl}',
+                            style: Txt.num.copyWith(color: t.goldBright, fontSize: 15),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              _Badge(label: hero.state.toUpperCase(), color: t.info),
+            ],
+          ),
+          const SizedBox(height: Space.x4),
+          Row(
+            children: [
+              Expanded(
+                child: _Vital(glyph: Glyph.heart, label: 'Life', v: hero.life, max: hero.maxLife, from: t.lifeDeep, to: t.life),
+              ),
+              const SizedBox(width: Space.x6),
+              Expanded(
+                child: _Vital(glyph: Glyph.drop, label: 'Mana', v: hero.mana, max: hero.maxMana, from: t.manaDeep, to: t.mana),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.x4),
+          Row(
+            children: [
+              Text('EXPERIENCE', style: Txt.label.copyWith(color: t.textMute)),
+              const Spacer(),
+              Text('${(hero.xpFrac * 100).round()}% to clvl ${hero.clvl + 1}', style: Txt.numS.copyWith(color: t.goldBright)),
+              Text('  ·  ${thousands(toNext)} xp to go', style: Txt.numS.copyWith(color: t.textDim)),
+            ],
+          ),
+          const SizedBox(height: Space.x2),
+          Meter(frac: hero.xpFrac, from: const Color(0xFF7A5A1E), to: t.goldBright, height: 6, label: 'Experience to next level'),
+          const SizedBox(height: Space.x4),
+          Row(
+            children: [
+              Expanded(
+                child: Stat(glyph: Glyph.pin, value: hero.area, caption: 'Area'),
+              ),
+              const SizedBox(width: Space.x3),
+              Expanded(
+                child: Stat(glyph: Glyph.skull, value: thousands(hero.kills), caption: 'Kills', tint: t.bad),
+              ),
+              const SizedBox(width: Space.x3),
+              Expanded(
+                child: Stat(glyph: Glyph.coin, value: thousands(hero.gold), caption: 'Gold'),
+              ),
+              const SizedBox(width: Space.x3),
+              Expanded(
+                child: Stat(glyph: Glyph.check, value: '${hero.deaths}', caption: 'Deaths', tint: t.good),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Vital extends StatelessWidget {
+  const _Vital({required this.glyph, required this.label, required this.v, required this.max, required this.from, required this.to});
+  final Glyph glyph;
+  final String label;
+  final int v, max;
+  final Color from, to;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            GlyphIcon(glyph, size: 14, color: to, fill: true),
+            const SizedBox(width: Space.x2),
+            Text(label.toUpperCase(), style: Txt.label.copyWith(color: t.textMute)),
+            const Spacer(),
+            Text('$v', style: Txt.num.copyWith(color: t.text)),
+            Text(' / $max', style: Txt.num.copyWith(color: t.textMute)),
+          ],
+        ),
+        const SizedBox(height: Space.x2),
+        Meter(frac: v / max, from: from, to: to, height: 12, label: label),
+      ],
+    );
+  }
+}
+
+/// The class medallion: a gilded ring with the class glyph; vector only.
+class _Medallion extends StatelessWidget {
+  const _Medallion({required this.size});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Container(
+      width: size,
+      height: size,
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: SweepGradient(colors: [t.gold, const Color(0xFF6B5220), t.goldBright, const Color(0xFF6B5220), t.gold]),
+        boxShadow: [BoxShadow(color: t.gold.withValues(alpha: 0.25), blurRadius: 18)],
+      ),
+      child: Container(
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(colors: [Color(0xFF3A1E14), Color(0xFF120D0A)]),
+        ),
+        alignment: Alignment.center,
+        child: GlyphIcon(Glyph.flame, size: size * 0.46, color: const Color(0xFFF08A4B), fill: true, semanticLabel: 'Sorceress'),
+      ),
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({required this.label, required this.color});
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: Space.x3, vertical: 6),
+    decoration: BoxDecoration(
+      color: color.withValues(alpha: 0.1),
+      borderRadius: BorderRadius.circular(Radii.pill),
+      border: Border.all(color: color.withValues(alpha: 0.45)),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 7,
+          height: 7,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+        ),
+        const SizedBox(width: Space.x2),
+        Text(label, style: Txt.label.copyWith(color: color)),
+      ],
+    ),
+  );
+}
+
+class _QuestStrip extends StatelessWidget {
+  const _QuestStrip({required this.fx});
+  final Fixture fx;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final ready = fx.quests.firstWhere((q) => q.state == QuestState.ready);
+    return Panel(
+      title: 'Quests',
+      trailing: Text('Act I · Normal', style: Txt.small.copyWith(color: t.textMute)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: Space.x4, vertical: Space.x3),
+            decoration: BoxDecoration(
+              color: t.info.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(Radii.md),
+              border: Border.all(color: t.info.withValues(alpha: 0.22)),
+            ),
+            child: Row(
+              children: [
+                GlyphIcon(Glyph.info, size: 16, color: t.info, semanticLabel: 'Info'),
+                const SizedBox(width: Space.x3),
+                Expanded(
+                  child: Text(fx.info, style: Txt.body.copyWith(color: t.textDim)),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: Space.x3),
+          Container(
+            padding: const EdgeInsets.fromLTRB(Space.x4, Space.x3, Space.x3, Space.x3),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [t.gold.withValues(alpha: 0.13), t.gold.withValues(alpha: 0.03)]),
+              borderRadius: BorderRadius.circular(Radii.md),
+              border: Border.all(color: t.gold.withValues(alpha: 0.4)),
+            ),
+            child: Row(
+              children: [
+                GlyphIcon(Glyph.star, size: 18, color: t.goldBright, fill: true),
+                const SizedBox(width: Space.x3),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(fx.readyText, style: Txt.bodyStrong.copyWith(color: t.text, fontSize: 15)),
+                      Text('${ready.giver} · about 8 to 15 min · ${ready.steps.length} steps', style: Txt.small.copyWith(color: t.textDim)),
+                    ],
+                  ),
+                ),
+                DButton('Start', icon: Glyph.play, kind: ButtonKind.primary, onPressed: () {}),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Orders extends StatelessWidget {
+  const _Orders({required this.fx});
+  final Fixture fx;
+
+  static const _icons = [Glyph.compass, Glyph.town, Glyph.pause, Glyph.more];
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Panel(
+      title: 'Orders',
+      trailing: Text('${fx.queue.length} queued', style: Txt.small.copyWith(color: t.textMute)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              for (var i = 0; i < fx.verbs.length; i++) ...[
+                if (i > 0) const SizedBox(width: Space.x2),
+                DButton(
+                  fx.verbs[i],
+                  icon: _icons[i],
+                  kind: i == fx.verbs.length - 1 ? ButtonKind.ghost : ButtonKind.secondary,
+                  onPressed: () {},
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: Space.x2),
+          for (var i = 0; i < fx.queue.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(top: Space.x2),
+              child: Row(
+                children: [
+                  Container(
+                    width: 22,
+                    height: 22,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: t.inset,
+                      border: Border.all(color: t.lineStrong),
+                    ),
+                    child: Text('${i + 1}', style: Txt.numS.copyWith(color: t.textDim, fontSize: 11)),
+                  ),
+                  const SizedBox(width: Space.x3),
+                  Text(fx.queue[i], style: Txt.body.copyWith(color: i == 0 ? t.text : t.textDim)),
+                  const SizedBox(width: Space.x2),
+                  if (i == 0) Text('next', style: Txt.small.copyWith(color: t.textMute)),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NowCard extends StatelessWidget {
+  const _NowCard({required this.quest, required this.hero});
+  final Quest quest;
+  final HeroStatus hero;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Panel(
+      title: 'Now',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(quest.title, style: Txt.itemName.copyWith(color: t.text, fontSize: 17)),
+          const SizedBox(height: Space.x1),
+          Text('Step ${quest.at + 1} of ${quest.steps.length}: ${quest.steps[quest.at]}', style: Txt.body.copyWith(color: t.textDim)),
+          const SizedBox(height: Space.x3),
+          StepTrack(total: quest.steps.length, done: quest.at, running: true),
+          const SizedBox(height: Space.x3),
+          Row(
+            children: [
+              GlyphIcon(Glyph.pin, size: 14, color: t.textMute),
+              const SizedBox(width: Space.x2),
+              Text(hero.area, style: Txt.small.copyWith(color: t.textDim)),
+              const Spacer(),
+              Text('started 6 min ago', style: Txt.small.copyWith(color: t.textMute)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Segmented step progress: done segments gold, the current one pulsing-blue (static in a still), the rest inset.
+class StepTrack extends StatelessWidget {
+  const StepTrack({super.key, required this.total, required this.done, this.running = false});
+  final int total, done;
+  final bool running;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Semantics(
+      label: 'Step progress',
+      value: '$done of $total steps done',
+      excludeSemantics: true,
+      child: Row(
+        children: [
+          for (var i = 0; i < total; i++) ...[
+            if (i > 0) const SizedBox(width: 4),
+            Expanded(
+              child: Container(
+                height: 6,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(3),
+                  color: i < done ? t.gold : (i == done && running ? t.info : t.inset),
+                  border: i < done || (i == done && running) ? null : Border.all(color: t.line),
+                  boxShadow: i == done && running ? [BoxShadow(color: t.info.withValues(alpha: 0.5), blurRadius: 8)] : null,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ActivityLog extends StatelessWidget {
+  const _ActivityLog({required this.lines});
+  final List<LogLine> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    (Glyph, Color) look(String k) => switch (k) {
+      'kill' => (Glyph.skull, t.bad),
+      'loot' => (Glyph.sparkle, t.rarity(Rarity.rare)),
+      'quest' => (Glyph.scroll, t.goldBright),
+      'town' => (Glyph.town, t.info),
+      'warn' => (Glyph.heart, t.warn),
+      _ => (Glyph.check, t.good),
+    };
+    return Panel(
+      title: 'Activity',
+      trailing: Text('last 6', style: Txt.small.copyWith(color: t.textMute)),
+      child: Column(
+        children: [
+          for (var i = 0; i < lines.length; i++)
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: Space.x3),
+              decoration: BoxDecoration(
+                border: i == 0 ? null : Border(top: BorderSide(color: t.line.withValues(alpha: 0.7))),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Builder(
+                    builder: (context) {
+                      final (g, c) = look(lines[i].kind);
+                      return Container(
+                        width: 26,
+                        height: 26,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(shape: BoxShape.circle, color: c.withValues(alpha: 0.1)),
+                        child: GlyphIcon(g, size: 14, color: c, fill: true),
+                      );
+                    },
+                  ),
+                  const SizedBox(width: Space.x3),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(lines[i].text, style: Txt.body.copyWith(color: i == 0 ? t.text : t.textDim, height: 1.35)),
+                        const SizedBox(height: 2),
+                        Text(lines[i].time, style: Txt.numS.copyWith(color: t.textMute, fontSize: 11.5)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ===== lib/views/vault.dart =====
+// VAULT: tabs, actions, a virtualised grid of 2000 items with rarity colours and a hover tooltip.
+import 'package:material_ui/material_ui.dart';
+
+import '../data/fixture.dart';
+import '../theme/tokens.dart';
+import '../widgets/common.dart';
+import '../widgets/icons.dart';
+
+const _cols = 10;
+const _rowExtent = 108.0;
+const _gap = 8.0;
+
+enum _Tab { all, weapons, armor, jewelry, jewels }
+
+_Tab _tabOf(String kind) => switch (kind) {
+  'sword' || 'axe' || 'bow' => _Tab.weapons,
+  'shield' || 'helm' || 'boots' || 'gloves' => _Tab.armor,
+  'ring' || 'amulet' => _Tab.jewelry,
+  _ => _Tab.jewels,
+};
+
+class VaultView extends StatefulWidget {
+  const VaultView({super.key, required this.fx, this.firstRow = 0});
+  final Fixture fx;
+  final int firstRow;
+
+  @override
+  State<VaultView> createState() => _VaultViewState();
+}
+
+class _Hover {
+  const _Hover(this.index, this.rect);
+  final int index;
+  final Rect rect;
+}
+
+class _VaultViewState extends State<VaultView> {
+  late final _scroll = ScrollController(initialScrollOffset: widget.firstRow * (_rowExtent + _gap));
+  final _hover = ValueNotifier<_Hover?>(null);
+  final _stackKey = GlobalKey();
+  _Tab _tab = _Tab.all;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    _hover.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final fx = widget.fx;
+    final counts = {for (final tab in _Tab.values) tab: 0};
+    var unid = 0;
+    for (var i = 0; i < fx.cells; i++) {
+      final it = fx.cell(i);
+      counts[_tabOf(it.kind)] = counts[_tabOf(it.kind)]! + 1;
+      if (!it.identified) unid++;
+    }
+    counts[_Tab.all] = fx.cells;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.x6, Space.x5, Space.x6, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Semantics(
+                header: true,
+                child: Text('Vault', style: Txt.title.copyWith(color: t.text, fontSize: 26)),
+              ),
+              const SizedBox(width: Space.x4),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Text('${thousands(fx.cells)} items · $unid not identified', style: Txt.body.copyWith(color: t.textDim)),
+              ),
+              const Spacer(),
+              SizedBox(
+                width: 240,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Text('STASH SPACE', style: Txt.label.copyWith(color: t.textMute)),
+                        const Spacer(),
+                        Text('${fx.kept} / ${fx.capacity}', style: Txt.numS.copyWith(color: t.text)),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Meter(frac: fx.kept / fx.capacity, from: const Color(0xFF3E7A47), to: t.good, height: 6, label: 'Stash space'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Space.x4),
+          Row(
+            children: [
+              for (final tab in _Tab.values) ...[
+                _TabPill(label: _tabLabel(tab), count: counts[tab]!, selected: tab == _tab, onTap: () => setState(() => _tab = tab)),
+                const SizedBox(width: Space.x2),
+              ],
+              const Spacer(),
+              DButton('Identify ($unid)', icon: Glyph.sparkle, kind: ButtonKind.primary, onPressed: () {}),
+              const SizedBox(width: Space.x2),
+              DButton('Sell junk', icon: Glyph.sell, onPressed: () {}),
+              const SizedBox(width: Space.x2),
+              DButton('Tidy', icon: Glyph.tidy, onPressed: () {}),
+            ],
+          ),
+          const SizedBox(height: Space.x4),
+          Expanded(
+            child: Stack(
+              key: _stackKey,
+              clipBehavior: Clip.none,
+              children: [
+                Scrollbar(
+                  controller: _scroll,
+                  child: GridView.builder(
+                    controller: _scroll,
+                    padding: const EdgeInsets.only(right: Space.x4, bottom: Space.x6),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: _cols,
+                      mainAxisExtent: _rowExtent,
+                      mainAxisSpacing: _gap,
+                      crossAxisSpacing: _gap,
+                    ),
+                    itemCount: fx.cells,
+                    itemBuilder: (context, i) => _ItemCell(
+                      key: ValueKey('cell-$i'),
+                      item: i == fx.tooltipIndex ? _tipItem(fx) : fx.cell(i),
+                      hovered: _hover,
+                      index: i,
+                      onHover: (rect) => _hover.value = rect == null ? null : _Hover(i, rect),
+                      stackKey: _stackKey,
+                    ),
+                  ),
+                ),
+                ValueListenableBuilder(
+                  valueListenable: _hover,
+                  builder: (context, h, _) => h == null ? const SizedBox.shrink() : _placeTip(context, h),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Item _tipItem(Fixture fx) => fx.cell(fx.tooltipIndex);
+
+  Widget _placeTip(BuildContext context, _Hover h) {
+    final box = _stackKey.currentContext!.findRenderObject() as RenderBox;
+    const w = 300.0;
+    final right = h.rect.right + Space.x3;
+    final left = right + w > box.size.width ? h.rect.left - Space.x3 - w : right;
+    final fx = widget.fx;
+    final tip = h.index == fx.tooltipIndex ? fx.tooltip : null;
+    return Positioned(
+      left: left,
+      top: (h.rect.top - Space.x2).clamp(0, box.size.height - 260),
+      width: w,
+      child: IgnorePointer(
+        child: ItemTooltip(item: fx.cell(h.index), rich: tip),
+      ),
+    );
+  }
+
+  static String _tabLabel(_Tab t) => switch (t) {
+    _Tab.all => 'All',
+    _Tab.weapons => 'Weapons',
+    _Tab.armor => 'Armor',
+    _Tab.jewelry => 'Rings & amulets',
+    _Tab.jewels => 'Jewels & runes',
+  };
+}
+
+class _TabPill extends StatefulWidget {
+  const _TabPill({required this.label, required this.count, required this.selected, required this.onTap});
+  final String label;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_TabPill> createState() => _TabPillState();
+}
+
+class _TabPillState extends State<_TabPill> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final sel = widget.selected;
+    return Semantics(
+      button: true,
+      selected: sel,
+      label: '${widget.label}, ${widget.count} items',
+      excludeSemantics: true,
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 140),
+            height: 36,
+            padding: const EdgeInsets.only(left: Space.x4, right: Space.x2),
+            decoration: BoxDecoration(
+              color: sel ? t.gold.withValues(alpha: 0.16) : (_hover ? const Color(0xFF221D18) : const Color(0xFF171410)),
+              borderRadius: BorderRadius.circular(Radii.pill),
+              border: Border.all(color: sel ? t.gold.withValues(alpha: 0.7) : t.line),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(widget.label, style: Txt.button.copyWith(color: sel ? t.goldBright : t.textDim)),
+                const SizedBox(width: Space.x2),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: sel ? t.gold.withValues(alpha: 0.22) : t.inset,
+                    borderRadius: BorderRadius.circular(Radii.pill),
+                  ),
+                  child: Text(thousands(widget.count), style: Txt.numS.copyWith(fontSize: 11, color: sel ? t.goldBright : t.textMute)),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ItemCell extends StatelessWidget {
+  const _ItemCell({
+    super.key,
+    required this.item,
+    required this.hovered,
+    required this.index,
+    required this.onHover,
+    required this.stackKey,
+  });
+  final Item item;
+  final ValueNotifier<_Hover?> hovered;
+  final int index;
+  final void Function(Rect?) onHover;
+  final GlobalKey stackKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final r = rarityOf(item.quality);
+    final rc = t.rarity(r);
+    final fancy = r.index >= Rarity.magic.index;
+    return MouseRegion(
+      onEnter: (_) {
+        final me = context.findRenderObject() as RenderBox;
+        final stack = stackKey.currentContext!.findRenderObject() as RenderBox;
+        final o = me.localToGlobal(Offset.zero, ancestor: stack);
+        onHover(o & me.size);
+      },
+      onExit: (_) {
+        if (hovered.value?.index == index) onHover(null);
+      },
+      child: Semantics(
+        label: '${item.name}, ${item.quality}${item.identified ? '' : ', not identified'}${item.ethereal ? ', ethereal' : ''}',
+        button: true,
+        excludeSemantics: true,
+        child: ValueListenableBuilder(
+          valueListenable: hovered,
+          builder: (context, h, child) {
+            final on = h?.index == index;
+            return AnimatedContainer(
+              duration: const Duration(milliseconds: 120),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Radii.md),
+                gradient: RadialGradient(
+                  center: const Alignment(0, -0.35),
+                  radius: 0.9,
+                  colors: [
+                    fancy ? Color.alphaBlend(rc.withValues(alpha: on ? 0.2 : 0.1), const Color(0xFF1D1915)) : const Color(0xFF1D1915),
+                    const Color(0xFF13110E),
+                  ],
+                ),
+                border: Border.all(color: on ? rc.withValues(alpha: 0.9) : (fancy ? rc.withValues(alpha: 0.28) : t.line)),
+                boxShadow: on ? [BoxShadow(color: rc.withValues(alpha: 0.35), blurRadius: 14)] : null,
+              ),
+              child: child,
+            );
+          },
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(6, 12, 6, 6),
+                  child: Column(
+                    children: [
+                      GlyphIcon(glyphForKind(item.kind), size: 36, color: item.identified ? rc : t.textMute, fill: true),
+                      const Spacer(),
+                      Text(
+                        item.identified ? item.name : 'Unidentified ${item.kind}',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: Txt.tiny.copyWith(color: item.identified ? rc : t.textDim, height: 1.2),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (!item.identified)
+                Positioned(
+                  left: 5,
+                  top: 5,
+                  child: Container(
+                    width: 16,
+                    height: 16,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: t.warn),
+                    child: Text('?', style: Txt.label.copyWith(color: t.onGold, fontSize: 10.5)),
+                  ),
+                ),
+              if (item.pinned) Positioned(right: 5, top: 5, child: GlyphIcon(Glyph.star, size: 13, color: t.goldBright, fill: true)),
+              if (item.ethereal)
+                Positioned(
+                  right: 5,
+                  top: item.pinned ? 22 : 5,
+                  child: Text('ETH', style: Txt.label.copyWith(fontSize: 8.5, color: t.info)),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The Diablo-style item tooltip: centred lines, coloured by meaning, on a near-black glass card.
+class ItemTooltip extends StatelessWidget {
+  const ItemTooltip({super.key, required this.item, this.rich});
+  final Item item;
+  final ItemTip? rich;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final name = rich?.name ?? item.name;
+    final r = rarityOf(rich?.quality ?? item.quality);
+    final lines = rich?.lines ?? [('Item level: ${item.ilvl}', 'plain'), ('Sells for ${thousands(item.ilvl * 7)} gold', 'muted')];
+    Color c(String kind) => switch (kind) {
+      'magic' => t.rarity(Rarity.magic),
+      'muted' => t.textMute,
+      _ => t.text,
+    };
+    return Semantics(
+      container: true,
+      label: [name, rich?.base ?? item.kind, ...lines.map((l) => l.$1)].join('. '),
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(Space.x5, Space.x4, Space.x5, Space.x4),
+        decoration: BoxDecoration(
+          color: const Color(0xF2080706),
+          borderRadius: BorderRadius.circular(Radii.md),
+          border: Border.all(color: t.rarity(r).withValues(alpha: 0.45)),
+          boxShadow: const [BoxShadow(color: Color(0xCC000000), blurRadius: 28, offset: Offset(0, 12))],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              name,
+              textAlign: TextAlign.center,
+              style: Txt.itemName.copyWith(color: t.rarity(r), fontSize: 17),
+            ),
+            Text(
+              rich?.base ?? item.kind,
+              textAlign: TextAlign.center,
+              style: Txt.itemName.copyWith(color: t.rarity(r), fontSize: 14, fontVariations: const [FontVariation.weight(400)]),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Space.x3),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      height: 1,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: [const Color(0x00000000), t.rarity(r).withValues(alpha: 0.5)]),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: GlyphIcon(Glyph.sparkle, size: 9, color: t.rarity(r).withValues(alpha: 0.8)),
+                  ),
+                  Expanded(
+                    child: Container(
+                      height: 1,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(colors: [t.rarity(r).withValues(alpha: 0.5), const Color(0x00000000)]),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            for (final (i, l) in lines.indexed)
+              Padding(
+                padding: EdgeInsets.only(top: l.$2 == 'muted' ? Space.x3 : (i == 0 ? 0 : 3)),
+                child: Text(
+                  l.$1,
+                  textAlign: TextAlign.center,
+                  style: (l.$2 == 'magic' ? Txt.bodyStrong : Txt.body).copyWith(
+                    color: c(l.$2),
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ===== lib/views/quests.dart =====
+// QUEST BOARD: quests with state chips and step progress; the selected quest's detail with Start.
+import 'package:material_ui/material_ui.dart';
+
+import '../data/fixture.dart';
+import '../theme/tokens.dart';
+import '../widgets/common.dart';
+import '../widgets/icons.dart';
+import 'live.dart' show StepTrack;
+
+class QuestView extends StatefulWidget {
+  const QuestView({super.key, required this.fx});
+  final Fixture fx;
+
+  @override
+  State<QuestView> createState() => _QuestViewState();
+}
+
+class _QuestViewState extends State<QuestView> {
+  late int _sel = widget.fx.quests.indexWhere((q) => q.state == QuestState.ready);
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final qs = widget.fx.quests;
+    final done = qs.where((q) => q.state == QuestState.done).length;
+    return Padding(
+      padding: const EdgeInsets.all(Space.x6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Semantics(
+                header: true,
+                child: Text('Quest board', style: Txt.title.copyWith(color: t.text, fontSize: 26)),
+              ),
+              const SizedBox(width: Space.x4),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Text('Act I · Normal', style: Txt.body.copyWith(color: t.textDim)),
+              ),
+              const Spacer(),
+              for (final s in QuestState.values) ...[
+                _Count(state: s, n: qs.where((q) => q.state == s).length),
+                const SizedBox(width: Space.x4),
+              ],
+              Text('$done of ${qs.length} done', style: Txt.numS.copyWith(color: t.textMute)),
+            ],
+          ),
+          const SizedBox(height: Space.x5),
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  flex: 7,
+                  child: ListView.separated(
+                    padding: const EdgeInsets.only(right: Space.x2, bottom: Space.x2),
+                    itemCount: qs.length,
+                    separatorBuilder: (_, _) => const SizedBox(height: Space.x3),
+                    itemBuilder: (context, i) => _QuestRow(quest: qs[i], selected: i == _sel, onTap: () => setState(() => _sel = i)),
+                  ),
+                ),
+                const SizedBox(width: Space.x4),
+                Expanded(flex: 5, child: _Detail(quest: qs[_sel])),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Count extends StatelessWidget {
+  const _Count({required this.state, required this.n});
+  final QuestState state;
+  final int n;
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final c = _stateColor(t, state);
+    return Row(
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(shape: BoxShape.circle, color: c),
+        ),
+        const SizedBox(width: 6),
+        Text('$n ${state.name}', style: Txt.numS.copyWith(color: t.textDim)),
+      ],
+    );
+  }
+}
+
+Color _stateColor(DTokens t, QuestState s) => switch (s) {
+  QuestState.ready => t.goldBright,
+  QuestState.running => t.info,
+  QuestState.held => t.warn,
+  QuestState.done => t.good,
+};
+
+class _QuestRow extends StatefulWidget {
+  const _QuestRow({required this.quest, required this.selected, required this.onTap});
+  final Quest quest;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  State<_QuestRow> createState() => _QuestRowState();
+}
+
+class _QuestRowState extends State<_QuestRow> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final q = widget.quest;
+    final c = _stateColor(t, q.state);
+    final dim = q.state == QuestState.held;
+    final doneSteps = q.state == QuestState.done ? q.steps.length : q.at;
+    return Semantics(
+      button: true,
+      selected: widget.selected,
+      label: '${q.title}, ${q.state.name}, ${q.note}',
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: GestureDetector(
+          onTap: widget.onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 140),
+            padding: const EdgeInsets.fromLTRB(Space.x4, Space.x4, Space.x5, Space.x4),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: widget.selected
+                    ? [Color.alphaBlend(t.gold.withValues(alpha: 0.12), t.panelTop), t.panelBottom]
+                    : [_hover ? const Color(0xFF201B16) : t.panelTop, t.panelBottom],
+              ),
+              borderRadius: BorderRadius.circular(Radii.lg),
+              border: Border.all(color: widget.selected ? t.gold.withValues(alpha: 0.6) : t.line),
+              boxShadow: t.panelShadow,
+            ),
+            child: Row(
+              children: [
+                _ActSeal(act: q.act, color: c, dim: dim),
+                const SizedBox(width: Space.x4),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              q.title,
+                              style: Txt.itemName.copyWith(color: dim ? t.textDim : t.text, fontSize: 16),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: Space.x3),
+                          StateChip(q.state),
+                        ],
+                      ),
+                      const SizedBox(height: Space.x1),
+                      Text(q.note, style: Txt.small.copyWith(color: t.textDim)),
+                      const SizedBox(height: Space.x3),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: StepTrack(total: q.steps.length, done: doneSteps, running: q.state == QuestState.running),
+                          ),
+                          const SizedBox(width: Space.x3),
+                          Text('$doneSteps / ${q.steps.length}', style: Txt.numS.copyWith(color: t.textMute)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: Space.x5),
+                SizedBox(
+                  width: 96,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: switch (q.state) {
+                      QuestState.ready => DButton('Start', icon: Glyph.play, kind: ButtonKind.primary, dense: true, onPressed: () {}),
+                      QuestState.running => DButton('Pause', icon: Glyph.pause, dense: true, onPressed: () {}),
+                      QuestState.held => GlyphIcon(Glyph.lock, size: 18, color: t.textMute, semanticLabel: 'Held'),
+                      QuestState.done => GlyphIcon(Glyph.check, size: 20, color: t.good, semanticLabel: 'Done'),
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A small wax-seal style act marker: a ring tinted by quest state with the act numeral.
+class _ActSeal extends StatelessWidget {
+  const _ActSeal({required this.act, required this.color, required this.dim});
+  final int act;
+  final Color color;
+  final bool dim;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    return Container(
+      width: 44,
+      height: 44,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: RadialGradient(
+          colors: [
+            color.withValues(alpha: dim ? 0.08 : 0.2),
+            color.withValues(alpha: 0.02),
+          ],
+        ),
+        border: Border.all(color: color.withValues(alpha: dim ? 0.35 : 0.7), width: 1.5),
+      ),
+      child: Text(const ['I', 'II', 'III', 'IV', 'V'][act - 1], style: Txt.title.copyWith(fontSize: 16, color: dim ? t.textDim : color)),
+    );
+  }
+}
+
+class _Detail extends StatelessWidget {
+  const _Detail({required this.quest});
+  final Quest quest;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final q = quest;
+    final doneSteps = q.state == QuestState.done ? q.steps.length : q.at;
+    return Panel(
+      padding: const EdgeInsets.all(Space.x6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Text('ACT I QUEST', style: Txt.label.copyWith(color: t.textMute)),
+              const Spacer(),
+              StateChip(q.state),
+            ],
+          ),
+          const SizedBox(height: Space.x2),
+          Semantics(
+            header: true,
+            child: Text(q.title, style: Txt.title.copyWith(color: t.text, fontSize: 24)),
+          ),
+          const SizedBox(height: Space.x1),
+          Text('Given by ${q.giver} · about 8 to 15 min · routine risk', style: Txt.body.copyWith(color: t.textDim)),
+          const SizedBox(height: Space.x5),
+          Text('STEPS', style: Txt.label.copyWith(color: t.textMute)),
+          const SizedBox(height: Space.x3),
+          for (final (i, s) in q.steps.indexed)
+            _StepLine(
+              n: i + 1,
+              text: s,
+              done: i < doneSteps,
+              current: i == doneSteps && q.state != QuestState.held,
+              last: i == q.steps.length - 1,
+            ),
+          const SizedBox(height: Space.x5),
+          Container(
+            padding: const EdgeInsets.all(Space.x3),
+            decoration: BoxDecoration(
+              color: t.inset.withValues(alpha: 0.7),
+              borderRadius: BorderRadius.circular(Radii.md),
+              border: Border.all(color: t.line),
+            ),
+            child: Row(
+              children: [
+                GlyphIcon(Glyph.info, size: 15, color: t.info),
+                const SizedBox(width: Space.x3),
+                Expanded(
+                  child: Text(
+                    'Safe for a clvl 4 Sorceress. The hero walks to the Den, clears it and reports to Akara by itself.',
+                    style: Txt.small.copyWith(color: t.textDim),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: Space.x5),
+          if (q.state == QuestState.ready)
+            DButton('Start Den of Evil', icon: Glyph.play, kind: ButtonKind.primary, expand: true, autofocus: true, onPressed: () {}),
+          const SizedBox(height: Space.x2),
+          Row(
+            children: [
+              Expanded(
+                child: DButton('Start by itself: off', kind: ButtonKind.secondary, expand: true, onPressed: () {}),
+              ),
+              const SizedBox(width: Space.x2),
+              DButton('Hold', icon: Glyph.hourglass, kind: ButtonKind.ghost, onPressed: () {}),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StepLine extends StatelessWidget {
+  const _StepLine({required this.n, required this.text, required this.done, required this.current, required this.last});
+  final int n;
+  final String text;
+  final bool done, current, last;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tk;
+    final c = done ? t.gold : (current ? t.goldBright : t.lineStrong);
+    return Semantics(
+      label: 'Step $n: $text, ${done ? 'done' : (current ? 'next' : 'not started')}',
+      excludeSemantics: true,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: 24,
+              child: Column(
+                children: [
+                  Container(
+                    width: 24,
+                    height: 24,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: done ? t.gold : (current ? t.gold.withValues(alpha: 0.15) : const Color(0xFF1E1A15)),
+                      border: Border.all(color: c, width: 1.5),
+                    ),
+                    child: done
+                        ? GlyphIcon(Glyph.check, size: 13, color: t.onGold)
+                        : Text('$n', style: Txt.numS.wt(650).copyWith(fontSize: 12, color: current ? t.goldBright : t.textDim)),
+                  ),
+                  if (!last) Expanded(child: Container(width: 1.5, color: done ? t.gold.withValues(alpha: 0.6) : t.line)),
+                ],
+              ),
+            ),
+            const SizedBox(width: Space.x3),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(top: 3, bottom: last ? 0 : Space.x4),
+                child: Text(text, style: (current ? Txt.bodyStrong : Txt.body).copyWith(color: current || done ? t.text : t.textDim)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// ===== lib/bench.dart =====
+// Release-mode measurement: first-frame time and vault scroll frame timings, printed to stdout, then exit.
+// Built only when --dart-define=BENCH=vault is passed.
+import 'dart:io';
+
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+
+void runBench(Stopwatch sinceMain) {
+  final timings = <FrameTiming>[];
+  var first = true;
+  SchedulerBinding.instance.addPostFrameCallback((_) {
+    if (first) {
+      first = false;
+      stdout.writeln('BENCH first_frame_ms=${sinceMain.elapsedMilliseconds}');
+    }
+  });
+  Future<void>.delayed(const Duration(seconds: 2), () async {
+    ScrollableState? grid;
+    void walk(Element e) {
+      if (e is StatefulElement && e.state is ScrollableState) grid ??= e.state as ScrollableState;
+      e.visitChildren(walk);
+    }
+
+    WidgetsBinding.instance.rootElement!.visitChildren(walk);
+    final pos = grid!.position;
+    SchedulerBinding.instance.addTimingsCallback(timings.addAll);
+    final sw = Stopwatch()..start();
+    await pos.animateTo(pos.maxScrollExtent, duration: const Duration(seconds: 6), curve: Curves.linear);
+    await pos.animateTo(0, duration: const Duration(seconds: 3), curve: Curves.easeInOut);
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    final secs = sw.elapsedMilliseconds / 1000;
+    List<int> pct(List<int> v) {
+      v.sort();
+      return [v[v.length ~/ 2], v[(v.length * 0.9).floor()], v[(v.length * 0.99).floor()], v.last];
+    }
+
+    final build = pct([for (final t in timings) t.buildDuration.inMicroseconds]);
+    final raster = pct([for (final t in timings) t.rasterDuration.inMicroseconds]);
+    stdout.writeln(
+      'BENCH scroll frames=${timings.length} fps=${(timings.length / secs).toStringAsFixed(1)} '
+      'build_us p50/p90/p99/max=${build.join('/')} raster_us p50/p90/p99/max=${raster.join('/')} rss_mb=${ProcessInfo.currentRss ~/ (1 << 20)}',
+    );
+    exit(0);
+  });
+}
+
+/// Captures the real window's layer tree (release engine, Impeller) to a PNG: BENCH=shot-live|shot-vault|shot-quests.
+final shotKey = GlobalKey();
+
+void runShot(String out) {
+  Future<void>.delayed(const Duration(seconds: 3), () async {
+    final b = shotKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+    final img = await b.toImage();
+    final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+    File(out).writeAsBytesSync(bytes!.buffer.asUint8List());
+    stdout.writeln('SHOT $out ${img.width}x${img.height}');
+    exit(0);
+  });
+}
+
+// ===== test/golden_test.dart =====
+// Golden screenshots of the three views at 1280x800 with the bundled fonts, plus grid timing.
+import 'dart:io';
+
+import 'package:didle_ui/data/fixture.dart';
+import 'package:didle_ui/main.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+Future<void> _fonts() async {
+  for (final (fam, file) in [('Inter', 'assets/fonts/Inter.ttf'), ('Cinzel', 'assets/fonts/Cinzel.ttf')]) {
+    final l = FontLoader(fam)..addFont(Future.value(ByteData.sublistView(File(file).readAsBytesSync())));
+    await l.load();
+  }
+}
+
+void main() {
+  late Fixture fx;
+  setUpAll(() async {
+    await _fonts();
+    fx = Fixture.parse(File('assets/data/fixture.json').readAsStringSync());
+  });
+
+  Future<void> sized(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+  }
+
+  testWidgets('live', (tester) async {
+    await sized(tester);
+    await tester.pumpWidget(DidleApp(fixture: fx, page: AppPage.live));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(DidleApp), matchesGoldenFile('goldens/live.png'));
+  });
+
+  testWidgets('vault with hover tooltip', (tester) async {
+    await sized(tester);
+    final sw = Stopwatch()..start();
+    await tester.pumpWidget(DidleApp(fixture: fx, page: AppPage.vault));
+    await tester.pumpAndSettle();
+    final firstMs = sw.elapsedMilliseconds;
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    await mouse.moveTo(tester.getCenter(find.byKey(ValueKey('cell-${fx.tooltipIndex}'))));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(DidleApp), matchesGoldenFile('goldens/vault.png'));
+
+    // Scroll timing: jump through the 200 rows and time each frame (build + layout + paint record, no raster).
+    final scrollable = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    final frames = <int>[];
+    for (var r = 0; r < 200; r += 5) {
+      final f = Stopwatch()..start();
+      scrollable.position.jumpTo(r * 116.0);
+      await tester.pump();
+      frames.add(f.elapsedMicroseconds);
+    }
+    frames.sort();
+    final cells = find.byType(GestureDetector).evaluate().length;
+    // ignore: avoid_print
+    print(
+      'TIMING vault first_frame_ms=$firstMs scroll_frames=${frames.length} median_us=${frames[frames.length ~/ 2]} p90_us=${frames[(frames.length * 0.9).floor()]} max_us=${frames.last} live_widgets_with_gestures=$cells',
+    );
+  });
+
+  testWidgets('quests', (tester) async {
+    await sized(tester);
+    FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTraditional;
+    await tester.pumpWidget(DidleApp(fixture: fx, page: AppPage.quests));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(DidleApp), matchesGoldenFile('goldens/quests.png'));
+  });
+
+  testWidgets('semantics tree has labels', (tester) async {
+    await sized(tester);
+    final h = tester.ensureSemantics();
+    await tester.pumpWidget(DidleApp(fixture: fx, page: AppPage.quests));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(RegExp('Den of Evil, ready')), findsOneWidget);
+    expect(find.bySemanticsLabel('Start Den of Evil'), findsOneWidget);
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+    h.dispose();
+  });
+}
+
