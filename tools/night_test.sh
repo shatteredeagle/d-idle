@@ -70,4 +70,13 @@ out=$(NIGHT_ID=2026-12-12 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2
 out=$(NIGHT_LOADAVG=$T/low FAKE_HM=2315 MAC_LABRUN_HOST=mac run status | grep '^night: next'); echo "$out" | grep -q 'flip at 23:30' && ok "status next step by clock" || bad "status: $out"
 out=$(PT_FORCE_FALLBACK=1 NIGHT_NPROC=$T/nproc NIGHT_LOADAVG=$T/low NIGHT_LABRUN=$T/labrun NIGHT_CACHE=$T/cache NIGHT_SOAK_DIR=$T/soak NIGHT_LABFORK=$T/fork NIGHT_BASE=HEAD NIGHT_EFFCFG="echo bfaf8094fdc6" "$N" status 2>&1)
 echo "$out" | grep -qE '^night: EST [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}$' && ok "default date helper (fallback path) prints the EST clock" || bad "fallback date: $out"
+# tree-for-the-label line and the Paladin class filter after 00:20 (fake worktree good: clean, HEAD on origin/main)
+out=$(NIGHT_WT=$T/good NIGHT_ID=2026-12-13 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2330 run drain --dry)
+echo "$out" | grep -q 'night: tree: clean, HEAD .* ancestor of origin/main' && ok "drain --dry: tree line clean" || bad "tree clean: $out"
+echo dirty > "$T/good/junk.txt"
+out=$(NIGHT_WT=$T/good NIGHT_ID=2026-12-13 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2330 run drain --dry)
+echo "$out" | grep -q 'NO-GO tree: 1 uncommitted' && ok "drain --dry: dirty tree NO-GO" || bad "tree dirty: $out"
+rm -f "$T/good/junk.txt"
+out=$(ANDY_CLASS=paladin NIGHT_WT=$T/good NIGHT_ID=2026-12-13 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=0100 run drain --dry)
+echo "$out" | grep -q 'after 00:20' && bad "paladin after 00:20 must not hit the Sorceress rule: $out" || ok "ANDY_CLASS=paladin skips the 00:20 Sorceress rule"
 [ "$fails" = 0 ] && echo "night_test: all ok" || { echo "night_test: $fails failed"; exit 1; }
