@@ -359,6 +359,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7fe6c5f05 12-11 00:29 `Merge agent/flashy: flashy: Flutter flashy slice spike (docs + experiments)` (flashy)
+- 837485a94 12-11 00:27 `Merge branch 'main' into flashy` (-)
 - d38a2db45 12-11 00:20 `Merge agent/raylibmac: raylibmac: Raylib Mac window spike (docs + experiments)` (raylibmac)
 - 392abf923 12-11 00:18 `Merge branch 'main' into raylibmac` (-)
 - 27dc483fe 12-11 00:17 `Merge agent/idlemode: Merge branch 'main' into idlemode` (idlemode)
@@ -367,6 +369,4 @@
 - fed91f136 12-11 00:10 `Merge branch 'main' into apigaps` (-)
 - 2e82a7c6b 12-11 00:10 `Merge agent/barbsme2: Merge branch 'main' into barbsme2` (barbsme2)
 - 11df2ebb2 12-11 00:07 `Merge branch 'main' into barbsme2` (-)
-- 9e1b4013a 12-10 23:53 `Merge branch 'main' into raylibmac` (-)
-- fc41ef2ad 12-10 23:50 `Merge agent/cut018plan: Merge branch 'main' into cut018plan` (cut018plan)
 <!-- statusgen:end -->
