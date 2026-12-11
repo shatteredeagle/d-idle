@@ -31,6 +31,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Open-PR limit corrected (5 other than #855; 2 open)
-- [ ] #2 Imbue claim wording matches the 300-line PR on af8e05246
+- [x] #1 Open-PR limit corrected (5 other than #855; 2 open)
+- [x] #2 Imbue claim wording matches the 300-line PR on af8e05246
 <!-- AC:END -->
