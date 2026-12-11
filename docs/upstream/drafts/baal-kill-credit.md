@@ -1,3 +1,5 @@
+# POSTED as psi29a/d2decomped#1041 on 2026-12-10 (head shatteredeagle:didle/baal-credit-pr, commit 18e00ac49). Watch CodeRabbit on it. Original draft heading follows.
+
 # Draft (local, NOT posted): "Baal's credit goes by each hero's own level (FUN_0058dea0)"
 
 > status: r2, reviewer changes H1 to H3 and M1 applied, ready for the re-verify (2026-12-10; review: docs/probes/baal-credit-pr-verification-2026-12-10.md). Branch `didle/baal-credit-pr` on the private fork remote, commit `18e00ac49`, ONE commit on upstream main `953ef361b` (upstream refetched 2026-12-10: main is still `953ef361b`, so the rebase is a no-op). Method: decomp76 (docs/research/decomp76-baal-unlock-2026-12-10.md) (game.exe side, V run) and the card baalpr (d2d side, V run). Nothing here is posted.
