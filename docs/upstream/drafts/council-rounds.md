@@ -1,6 +1,6 @@
 # Draft (local, NOT posted): "The Council's drops count every player in Act 3 by their own level, and the flail round ends only when a flail dropped"
 
-> status: draft r1, 2026-12-11 (card prnext3). Branch `didle/council-rounds-pr` on the private fork remote only, four commits on upstream `953ef361b` (test `38ebaf64f`, fix `d43fefa70`, tidy `c390c28e1`, recount `ed2382c48`), authored under the owner's GitHub noreply identity with the trailer `Agent: Claude Code`. Independent verifier not yet run. Nothing here is posted. Trace and the attack list: [../../research/prnext3-council-rounds-2026-12-11.md](../../research/prnext3-council-rounds-2026-12-11.md).
+> status: draft r1, 2026-12-11 (card prnext3). Branch `didle/council-rounds-pr` on the private fork remote only, five commits on upstream `953ef361b` (test `38ebaf64f`, fix `d43fefa70`, tidy `c390c28e1`, recount `ed2382c48`, registration `1c2249909`), authored under the owner's GitHub noreply identity with the trailer `Agent: Claude Code`. Independent verifier not yet run. Nothing here is posted. Trace and the attack list: [../../research/prnext3-council-rounds-2026-12-11.md](../../research/prnext3-council-rounds-2026-12-11.md).
 
 PR title: `The Council's flail and cube drops count every player in Act 3 by their own level`
 
@@ -25,7 +25,7 @@ Differential (V run, the worker host): 161 rows (killer in Travincal in one of s
 | 161 rows (483 checks) | checks that differ |
 |---|---|
 | parent plus the test | **241** |
-| claim (tip `ed2382c48`, `D2_REQUIRE_DATA=1`) | **0** |
+| claim (tip `1c2249909`, `D2_REQUIRE_DATA=1`) | **0** |
 | mutant: recount only while neither round is done | 35 |
 | mutant: players on the killer's level only | 57 |
 | mutant: flail round ends at the first death | 204 |

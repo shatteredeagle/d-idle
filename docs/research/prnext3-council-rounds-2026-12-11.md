@@ -62,14 +62,14 @@ Findings in the rows (V run):
 | Run | Result |
 |---|---|
 | Before (the final test and rows on the unmodified base `953ef361b`) | `rows 161, mismatches 241` |
-| After (branch tip `ed2382c48`) | `rows 161, mismatches 0` |
+| After (branch tip `1c2249909`, pushed to the private remote only) | `rows 161, mismatches 0` |
 | Mutant M1: recount only while neither round is done (a snapshot) | 35 (the `needs>box` rows) |
 | Mutant M2: players on the killer's level only | 57 |
 | Mutant M3: flail round closes at the first death whoever needs one | 204 |
 
 Data: [data/prnext3-before.txt](data/prnext3-before.txt), [data/prnext3-after.txt](data/prnext3-after.txt). The cases that matched before: alone and needing both (K needs, S none), a second player on level 83 with the same needs, a second player on level 40 (not counted on either side).
 
-Mutants: the table above (V run).
+Mutants: the table above (V run). Regression: `ctest` of the whole fork build (865 tests, `D2_REQUIRE_DATA=1`): every library and rules test that was built passes; not run: the d2d application targets and `quests_act1..5`, `smoke_d2d` and the other app tests (`apps/d2d/ui.cpp` fails to compile under this host's GCC with `-Werror=array-bounds`, a file the diff does not touch), `test_d2s` (same build stop), and `test_mpq` aborts (a file the diff does not touch; cause not looked at: U).
 
 ## 4. Deviations
 
