@@ -341,6 +341,7 @@
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
+| timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
 | aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
 | leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
@@ -482,6 +483,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e6b5f9c1b 12-11 18:53 `Merge agent/timebudget: Merge branch 'main' into 59906` (timebudget)
+- 7062efd8f 12-11 18:52 `Merge branch 'main' into 59906` (-)
 - 8f172f119 12-11 18:41 `Merge agent/cleanupfix: Merge branch 'main' into cleanupfix` (cleanupfix)
 - d4f02bf71 12-11 18:40 `Merge branch 'main' into cleanupfix` (-)
 - 2d31cfd31 12-11 18:39 `Merge agent/imbueverify: Merge branch 'main' into 59910` (imbueverify)
@@ -490,6 +493,4 @@
 - 272a928bd 12-11 18:37 `Merge branch 'main' into imbueoracle` (-)
 - 528488b34 12-11 18:02 `Merge agent/cleanupaudit: Merge branch 'main' into cleanupaudit` (cleanupaudit)
 - 5a39e6dfd 12-11 18:02 `Merge agent/wroughtdoc: Merge branch 'main' into wroughtdoc` (wroughtdoc)
-- 60b43a37d 12-11 18:01 `Merge branch 'main' into cleanupaudit` (-)
-- 5678debd3 12-11 18:01 `Merge branch 'main' into wroughtdoc` (-)
 <!-- statusgen:end -->
