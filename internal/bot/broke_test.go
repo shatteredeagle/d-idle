@@ -274,3 +274,36 @@ func TestBloodRavenOwnExitLoopParks(t *testing.T) {
 		t.Fatalf("under the gold gate: %v", err)
 	}
 }
+
+// Through the public KillBoss path: the boss hook is cut with a cancel cause. A safety town portal counts (+1, wait raised);
+// the pause the play-cap park rides on (errPause: the park never cancels an action itself, playCapStep runs between steps)
+// and Stop are refunded. On the base all three read "attempts 0".
+func TestKillBossBRCancelCauseThroughKillBoss(t *testing.T) {
+	for _, caster := range []bool{true, false} {
+		cases := []struct {
+			name  string
+			cause error
+			want  int
+		}{
+			{"safety town portal", safetyInterrupt{SafetyTownPortal}, 1},
+			{"play-cap park pause", errPause, 0},
+			{"stop button", errStop, 0},
+		}
+		for _, c := range cases {
+			g := newRig(t)
+			w := brWorld(10)
+			w.Caster = caster
+			g.r.loop.brWorldFn = func(context.Context) (task.World, error) { return w, nil }
+			g.r.d.Task = &TaskDeps{Boss: func(ctx context.Context, name string) error { return ctx.Err() }}
+			ctx, cancel := context.WithCancelCause(context.Background())
+			cancel(c.cause)
+			_ = taskActs{r: g.r}.KillBoss(ctx, task.BossBR)
+			if got := g.r.loop.br.attempts; got != c.want {
+				t.Errorf("%s caster=%v: attempts %d, want %d", c.name, caster, got, c.want)
+			}
+			if (g.r.loop.br.waitLvl > 0) != (c.want == 1) {
+				t.Errorf("%s caster=%v: wait level %d", c.name, caster, g.r.loop.br.waitLvl)
+			}
+		}
+	}
+}

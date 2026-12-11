@@ -25,7 +25,7 @@ owns:
   - "cmd/d2bot/boss.go"
 exclusive: []
 contracts: []
-result: "Blood Raven runs cut by the hero's own safety exit (safety town portal, chicken, crowd retreat/abandon, town trip due, death, left game) are counted attempts and raise the wait level; attempt.Classify gives them Behaviour/Misfire/retreat instead of Void/Harness. Stop, pause, new goal, re-plan, drinks, shutdown stay refunded. No knob, class-independent, data-free. Unit tests only, not verified live."
+result: "Blood Raven runs cut by the hero's own safety exit (safety town portal, chicken, crowd retreat/abandon, town trip due, death, left game) are counted attempts and raise the wait level; attempt.Classify gives them Behaviour/Misfire/retreat instead of Void/Harness. Stop, pause, new goal, re-plan, drinks, shutdown stay refunded. No knob, class-independent, data-free. Red on the base at runtime: TestKillBossBRCancelCauseThroughKillBoss 'safety town portal caster=true: attempts 0, want 1' (and wait level 0; Sorceress and Paladin). Play-cap park never cancels an action itself (playCapStep runs between steps; an in-flight run is cut by errPause), so it stays refunded; test asserts it, and the existing park tests (Parked: waiting for you) pass. A hero looping on town-portal exits now spends the 3-attempt budget and the wait level, so the board parks the quest by the existing rules (run E pattern; TestBloodRavenOwnExitLoopParks). effcfg hash base bfaf8094fdc6, tip bfaf8094fdc6 (unchanged, no knob). Unit tests only, not verified live."
 ---
 
 ## Description
