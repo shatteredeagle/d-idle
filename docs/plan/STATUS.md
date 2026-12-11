@@ -337,6 +337,7 @@
 | radverify2 | proposed | - | `docs/probes/radament-search-reverification-2026-12-11.md` | - |
 | nightcmds | proposed | - | `docs/process/night-2026-12-11-commands.md` | - |
 | notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -406,6 +407,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f3de00401 12-11 10:31 `Merge agent/nighttools: Merge branch 'main' into nighttools` (nighttools)
+- 22530e028 12-11 10:28 `Merge branch 'main' into nighttools` (-)
 - cac860afa 12-11 10:26 `Merge agent/stack19map: Merge branch 'main' into stack19map` (stack19map)
 - c7f9b2cd0 12-11 10:23 `Merge branch 'main' into stack19map` (-)
 - f1b596dbb 12-11 10:19 `Merge agent/prnext5: Merge branch 'main' into prnext5` (prnext5)
@@ -414,6 +417,4 @@
 - cd5b6d77f 12-11 10:14 `Merge branch 'main' into radverify2` (-)
 - 5f87e9bca 12-11 10:12 `Merge agent/sockpath: Merge branch 'main' into sockpath` (sockpath)
 - 54bcc5550 12-11 10:11 `Merge branch 'main' into sockpath` (-)
-- c4f3cbffb 12-11 10:09 `Merge agent/nightcmds: Merge branch 'main' into nightcmds` (nightcmds)
-- 7700c4487 12-11 10:09 `Merge agent/notes018f: Merge branch 'main' into notes018f` (notes018f)
 <!-- statusgen:end -->
