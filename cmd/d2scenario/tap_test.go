@@ -607,8 +607,8 @@ func TestTapEngineHandsInAgainAfterAFinishedHandIn(t *testing.T) {
 // passes, and never past tapStopHardMax stops. The tapper holds no class: a Paladin-shaped and a Sorceress-shaped campaign.
 func TestTapperRearmsASpentStopBudget(t *testing.T) {
 	for _, c := range []struct{ class, quest, chunk string }{
-		{"Paladin", "tools_of_the_trade", "malus"},
-		{"Sorceress", "forgotten_tower", "countess"},
+		{"Paladin", "sisters_to_the_slaughter", "andariel"},
+		{"Sorceress", "seven_tombs", "duriel"},
 	} {
 		var mu sync.Mutex
 		level := 20
@@ -678,5 +678,107 @@ func TestTapperRearmsASpentStopBudget(t *testing.T) {
 			t.Fatalf("%s: %d stops, want the cap %d", c.class, n, tapStopHardMax)
 		}
 		srv.Close()
+	}
+}
+
+// The play-time cap parks a hero that nobody taps; the runner's stand-in player must POST Resume on the virtual cadence.
+// Without RunResume (or with every 0) the fake board sees no resume POST and this test fails.
+func TestRunResumeTapsOnTheVirtualCadence(t *testing.T) {
+	var mu sync.Mutex
+	var now float64
+	var posts int
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		if r.Method == http.MethodPost && r.URL.Path == "/api/playcap/resume" {
+			posts++
+			io.WriteString(w, `{"ok":true}`)
+			return
+		}
+		fmt.Fprintf(w, `{"now":%v}`, now)
+	}))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "x", nil, &log)
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { tp.RunResume(ctx, 600, 5*time.Millisecond); close(done) }()
+	for _, v := range []float64{100, 650, 900, 1300} {
+		mu.Lock()
+		now = v
+		mu.Unlock()
+		time.Sleep(60 * time.Millisecond)
+	}
+	cancel()
+	<-done
+	mu.Lock()
+	defer mu.Unlock()
+	if posts != 2 {
+		t.Fatalf("resume posts = %d, want 2 (virtual 650 and 1300)", posts)
+	}
+	posts = 0
+	ctx2 := context.Background()
+	tp.RunResume(ctx2, 0, time.Millisecond) // every 0: returns at once, no tap
+	if posts != 0 {
+		t.Fatal("every 0 must not tap")
+	}
+}
+
+// parkAndFree drives one park of a quest/chunk and then the freed board after the skip wait; it returns the tap made on
+// the freed board.
+func parkAndFree(t *testing.T, tp *tapper, b *board, quest, chunk string) string {
+	t.Helper()
+	b.set(fmt.Sprintf(`{"blocked":{"quest":%q,"chunk":%q,"why":"gave up"},"quests":[{"id":%q,"chunks":[{"id":%q,"state":"blocked","action":{"verb":"retry"}}]}]}`, quest, chunk, quest, chunk))
+	tp.vnow += 2 * tapParkSkipS
+	tp.Step(context.Background())
+	b.set(fmt.Sprintf(`{"quests":[{"id":%q,"chunks":[{"id":%q,"state":"ready","action":{"verb":"start"}}]}]}`, quest, chunk))
+	tp.vnow += 2 * tapParkSkipS
+	tap, _, _ := tp.Step(context.Background())
+	return tap
+}
+
+// An optional quest (kind "optional": the Smith) the hero parked on twice is given up for the rest of the run, with the
+// reason in the taps log (earned-hero-broke-2026-12-10: 51 and 35 Smith attempts burned the gold).
+func TestTapperGivesUpAnOptionalQuestAfterTwoParks(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, &log)
+	tp.vnow = 100
+	if got := parkAndFree(t, tp, b, "tools_of_the_trade", "malus"); got != "start malus" {
+		t.Fatalf("after the first park the optional quest is tried again: %q", got)
+	}
+	if got := parkAndFree(t, tp, b, "tools_of_the_trade", "malus"); got != "" {
+		t.Fatalf("after the second park the optional quest must stay untapped: %q", got)
+	}
+	for i := 0; i < 5; i++ {
+		tp.vnow += 10 * tapRearmEveryS
+		if tap, _, _ := tp.Step(context.Background()); tap != "" {
+			t.Fatalf("an optional quest given up was tapped again (%d): %q", i, tap)
+		}
+	}
+	if !strings.Contains(log.String(), "tap: skipped optional quest Tools of the Trade after 2 parks") {
+		t.Fatalf("log lacks the skip line:\n%s", log.String())
+	}
+}
+
+// A required (story) quest keeps retrying up to the Stop limit.
+func TestTapperKeepsRetryingARequiredQuestToTheLimit(t *testing.T) {
+	b := &board{}
+	srv := httptest.NewServer(b.handler(t))
+	defer srv.Close()
+	var log strings.Builder
+	tp := newTapper(srv.URL, srv.URL, "tok", "*", nil, &log)
+	tp.vnow = 100
+	for i := 1; i <= tapRetryMax; i++ {
+		if got := parkAndFree(t, tp, b, "sisters_to_the_slaughter", "andariel"); got != "start andariel" && i < tapRetryMax {
+			t.Fatalf("park %d: required quest must be tried again: %q", i, got)
+		} else if i == tapRetryMax && got != "" {
+			t.Fatalf("after %d stops the chunk stays skipped: %q", tapRetryMax, got)
+		}
+	}
+	if strings.Contains(log.String(), "skipped optional quest") {
+		t.Fatalf("a required quest was given up as optional:\n%s", log.String())
 	}
 }

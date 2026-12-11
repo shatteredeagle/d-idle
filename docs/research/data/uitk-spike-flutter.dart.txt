@@ -1,0 +1,81 @@
+// Scratch spike: the same vault grid (2000 rows x 10) + coloured tooltip as the Gio spike.
+import 'package:flutter/material.dart';
+
+const rows = 2000, cols = 10;
+const quality = [Color(0xFFFFFFFF), Color(0xFF6969FF), Color(0xFFFFFF64), Color(0xFF00FF00), Color(0xFFC7B377), Color(0xFFFFA800)];
+const tip = [
+  ('Stone of Jordan', Color(0xFFC7B377)), ('Ring', Color(0xFFC7B377)), ('Required Level: 29', Color(0xFFFFFFFF)),
+  ('+1 to All Skills', Color(0xFF6969FF)), ('Adds 1-12 lightning damage', Color(0xFF6969FF)), ('Increase Maximum Mana 25%', Color(0xFF6969FF)),
+  ('+20 to Mana', Color(0xFF6969FF)), ('Ethereal (Cannot be Repaired), Socketed (2)', Color(0xFF787878)), ('Unidentified', Color(0xFFFF3C3C)),
+];
+
+void main() => runApp(const SpikeApp());
+
+class SpikeApp extends StatelessWidget {
+  const SpikeApp({super.key, this.first = 700});
+  final int first;
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(fontFamily: 'GoR', scaffoldBackgroundColor: const Color(0xFF0C0A08)),
+        home: Scaffold(body: Stack(children: [
+          ListView.builder(
+            controller: ScrollController(initialScrollOffset: first * 48.0),
+            itemExtent: 48,
+            itemCount: rows,
+            itemBuilder: (_, i) => Row(children: [
+              for (var c = 0; c < cols; c++) Expanded(child: _Cell(i, c)),
+            ]),
+          ),
+          Positioned(left: 420, top: 180, child: _Tooltip()),
+        ])),
+      );
+}
+
+class _Cell extends StatelessWidget {
+  const _Cell(this.i, this.c);
+  final int i, c;
+  @override
+  Widget build(BuildContext context) {
+    final q = quality[(i * 7 + c * 3) % quality.length];
+    return Container(
+      margin: const EdgeInsets.all(2),
+      height: 44,
+      decoration: BoxDecoration(color: const Color(0xFF1C1814), border: Border(left: BorderSide(color: q, width: 3))),
+      padding: const EdgeInsets.fromLTRB(3, 6, 6, 6),
+      alignment: Alignment.topLeft,
+      child: Text('Item $i-$c', maxLines: 1, overflow: TextOverflow.clip, style: TextStyle(fontSize: 12, color: q)),
+    );
+  }
+}
+
+class _Tooltip extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Container(
+        constraints: const BoxConstraints(maxWidth: 360),
+        padding: const EdgeInsets.all(10),
+        color: const Color(0xEB000000),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          for (final (t, c) in tip) Text(t, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: c)),
+        ]),
+      );
+}
+import 'dart:io';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:fspike/main.dart';
+
+void main() {
+  testWidgets('vault grid golden', (tester) async {
+    final loader = FontLoader('GoR')..addFont(Future.value(ByteData.sublistView(File('assets/GoRegular.ttf').readAsBytesSync())));
+    await loader.load();
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    final sw = Stopwatch()..start();
+    await tester.pumpWidget(const SpikeApp());
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(SpikeApp), matchesGoldenFile('goldens/vault.png'));
+    // ignore: avoid_print
+    print('flutter golden ms=${sw.elapsedMilliseconds}');
+  });
+}

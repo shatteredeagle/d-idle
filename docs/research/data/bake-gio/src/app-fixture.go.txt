@@ -1,0 +1,102 @@
+package main
+
+import (
+	"embed"
+	"encoding/json"
+	"fmt"
+	"strings"
+)
+
+//go:embed fixture/*.json
+var fixtureFS embed.FS
+
+type Hero struct {
+	Name, Class, Area string
+	Level             int
+	Life, MaxLife     int
+	Mana, MaxMana     int
+	Gold, StashGold   int
+	StateLabel        string
+	Goal              struct{ Text string }
+	Queue             []string
+	Stats             struct {
+		Resists   struct{ Fire, Cold, Light, Poison int }
+		Readiness struct{ Reason string }
+		Attrs     struct{ Str, Dex, Vit, Energy int }
+		Defense   int
+		Damage    struct{ Min, Max int }
+	}
+}
+
+type Item struct {
+	ID, Code, Name, Quality string
+	Q, Ilvl, Level          int
+	Identified, Ethereal    bool
+	Base                    struct{ Name string }
+	SellPrice               int
+	Props                   []string
+	Area                    string
+}
+
+type Quest struct {
+	ID, Title, State string
+	Act              int
+	Chunks           []struct{ Title, State string }
+}
+
+type Fixture struct {
+	Hero   Hero
+	Items  []Item // the 140 fixture items repeated to 2000
+	Quests []Quest
+}
+
+func loadFixture() (*Fixture, error) {
+	f := &Fixture{}
+	read := func(name string, v any) error {
+		b, err := fixtureFS.ReadFile("fixture/" + name)
+		if err != nil {
+			return err
+		}
+		return json.Unmarshal(b, v)
+	}
+	if err := read("hero.json", &f.Hero); err != nil {
+		return nil, err
+	}
+	var v struct{ Items []Item }
+	if err := read("vault.json", &v); err != nil {
+		return nil, err
+	}
+	if len(v.Items) == 0 {
+		return nil, fmt.Errorf("vault fixture has no items")
+	}
+	for i := 0; i < 2000; i++ {
+		it := v.Items[i%len(v.Items)]
+		it.ID = fmt.Sprintf("%s-%d", it.ID, i)
+		f.Items = append(f.Items, it)
+	}
+	var q struct{ Quests []Quest }
+	if err := read("quests-offer.json", &q); err != nil {
+		return nil, err
+	}
+	f.Quests = q.Quests
+	// The slice brief: the hero is clvl 4 so the quest strip can say "Sisters to the Slaughter opens at clvl 10".
+	f.Hero.Level = 4
+	return f, nil
+}
+
+func comma(n int) string {
+	s := fmt.Sprint(n)
+	neg := strings.HasPrefix(s, "-")
+	s = strings.TrimPrefix(s, "-")
+	var b strings.Builder
+	for i, c := range s {
+		if i > 0 && (len(s)-i)%3 == 0 {
+			b.WriteByte(',')
+		}
+		b.WriteRune(c)
+	}
+	if neg {
+		return "-" + b.String()
+	}
+	return b.String()
+}
