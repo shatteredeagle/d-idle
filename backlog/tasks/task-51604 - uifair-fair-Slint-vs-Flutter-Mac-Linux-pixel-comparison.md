@@ -22,6 +22,7 @@ owns:
   - "experiments/uifair"
 exclusive: []
 contracts: []
+result: "Same renderer class on both OSes (Slint software; Flutter flutter_tester golden path, CPU): Slint 0 to 20 px differ (0 over 2 levels); Flutter 3.0 to 3.8 % differ (2.7 to 3.4 % over 2) at 1x, 1.7 to 2.3 % at 2x, all of it glyph edges (text crops 5 to 12 %), gradients 0 %. The earlier 64 to 80 % was GPU vs software GL. 30 pictures + metrics in docs/research/data/ui-fair. Offscreen, not a real window; verified by measurement here, Retina and compositor colour management not verified (owner steps in the doc)."
 ---
 
 ## Description
@@ -32,6 +33,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Same-renderer-class Mac vs Linux renders of the bake-off fixture in both toolkits, with the bake-off metrics
-- [ ] #2 Text and gradient crop comparison, remaining differences by cause, owner steps for the real Retina and scroll re-run
+- [x] #1 Same-renderer-class Mac vs Linux renders of the bake-off fixture in both toolkits, with the bake-off metrics
+- [x] #2 Text and gradient crop comparison, remaining differences by cause, owner steps for the real Retina and scroll re-run
 <!-- AC:END -->
