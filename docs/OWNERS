@@ -131,6 +131,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
+README.md  credit-runner  readme016
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
@@ -418,6 +419,7 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
+docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
@@ -435,6 +437,7 @@ docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
+docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
 docs/questboard.md  credit-runner  act34auto
