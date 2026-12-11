@@ -407,6 +407,7 @@ docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
 docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
 docs/probes/main-after-group1-final-2026-12-11.md  credit-runner  aftg1b
 docs/probes/main-race-mini-2026-12-11.md  credit-runner  racemini
+docs/probes/merc-alive-wiring-2026-12-11.md  credit-runner  mercalive
 docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
@@ -482,6 +483,7 @@ docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
+docs/process/morning-after-2026-12-12.md  credit-runner  morningafter
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
 docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
@@ -818,6 +820,7 @@ internal/bot/shrinerules.json  credit-runner  wiredeliv
 internal/bot/shrinestep.go  credit-runner  wiredeliv
 internal/bot/shrinestep_test.go  credit-runner  wiredeliv
 internal/bot/task.go  live-agent  w-brcount
+internal/bot/task_test.go  credit-runner  campaignflake
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/yield.go  live-agent  engagefix
