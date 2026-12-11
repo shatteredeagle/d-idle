@@ -1063,6 +1063,7 @@ internal/task/act3_test.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3b
 internal/task/act3town_test.go  credit-runner  act3portal
 internal/task/openandtake_test.go  live-agent  act2chain
+internal/town  credit-runner  akaraheal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/chores.go  credit-runner  beltrefill
 internal/town/chores.go  credit-runner  cainfix4
