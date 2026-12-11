@@ -13,7 +13,7 @@ dependencies: []
 priority: medium
 ordinal: 59504000
 card: "workerplan"
-branch: agent/workerplan
+branch: "agent/workerplan"
 lane: next
 verified: U
 owns:
