@@ -1,0 +1,35 @@
+---
+id: TASK-48801
+title: 'gearschema: gear tables schema 2 re-extraction note'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-11T00:54:00Z'
+labels:
+  - docs
+  - research
+dependencies: []
+priority: medium
+ordinal: 25640000
+card: "gearschema"
+no_milestone: "docs-only research note"
+branch: agent/gearschema
+lane: next
+verified: U
+owns:
+  - "docs/research/gear-schema2-reextract-2026-12-10.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Research for held card TASK-48601
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Measured schema 1 vs 2 diff in a scratch copy
+- [ ] #2 Documented effect of rule off vs on and the plan
+<!-- AC:END -->
