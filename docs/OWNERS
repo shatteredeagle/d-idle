@@ -394,6 +394,7 @@ docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
+docs/probes/main-after-group1-2026-12-11.md  credit-runner  aftg1
 docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
@@ -412,6 +413,7 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
@@ -439,6 +441,7 @@ docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/wiring-2026-12.md  credit-runner  wiredeliv
 docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
+docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
@@ -631,7 +634,9 @@ docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
+docs/watch-api.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apiadd
+docs/watch.md  credit-runner  apiadd2
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
@@ -759,6 +764,7 @@ internal/bot/yield_test.go  live-agent  engagefix
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/buildlint/  credit-runner  buildlint
 internal/buildlint/  credit-runner  buildlint8
+internal/charsel  credit-runner  apiadd2
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  live-agent  palskills
@@ -1000,6 +1006,7 @@ internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch  credit-runner  apiadd
+internal/watch  credit-runner  apiadd2
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/glance.go  live-agent  wpark
