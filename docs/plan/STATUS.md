@@ -271,6 +271,7 @@
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
 | briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
 | cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
+| meshverify | proposed | - | `docs/probes/meshif-pr-verification-2026-12-10.md`<br>`tools/emu/mv_actarm.py` | - |
 | runfabort | proposed | - | `docs/probes/mac-soak-runF-abort-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -342,6 +343,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 103fbf3bb 12-10 22:12 `Merge agent/meshverify: meshverify: Meshif PR verification doc (docs plus one emulator script), PASS WITH CHANGES` (meshverify)
+- d0a7ddc8c 12-10 22:11 `Merge branch 'main' into meshverify` (-)
 - bafc4b374 12-10 22:11 `Merge agent/cut019plan: Merge branch 'main' into cut019plan` (cut019plan)
 - 3420f08ec 12-10 22:10 `Merge branch 'main' into cut019plan` (-)
 - 3967fbd34 12-10 22:07 `Merge agent/runfabort: Merge branch 'main' into runfabort` (runfabort)
@@ -350,6 +353,4 @@
 - c079f6773 12-10 21:58 `Merge branch 'main' into tapskip` (-)
 - 6c9a5c87f 12-10 21:57 `Merge agent/briefv2: Merge branch 'main' into briefv2` (briefv2)
 - 0f33cc2ba 12-10 21:57 `Merge origin/main` (-)
-- c9f8b915a 12-10 21:56 `Merge branch 'main' into briefv2` (-)
-- 62fce5ef0 12-10 21:53 `Merge agent/prnext: prnext: Meshif boat landing trace, PR draft, differential (docs and tools/emu only)` (prnext)
 <!-- statusgen:end -->

@@ -367,6 +367,7 @@ docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
 docs/probes/mac-run-e-gap-2026-12-10.md  credit-runner  runegap
 docs/probes/mac-soak-runF-abort-2026-12-10.md  credit-runner  runfabort
 docs/probes/macsoak-run-E-note-2026-12-10.md  live-agent  macE
+docs/probes/meshif-pr-verification-2026-12-10.md  pro-runner  meshverify
 docs/probes/nav-inference-measurement-2026-12-04.md  credit-runner  navbot
 docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
@@ -924,6 +925,7 @@ tools/emu/d75_run.sh  credit-runner  decomp75
 tools/emu/d75_sel14.py  credit-runner  decomp75
 tools/emu/d78_gid.py  credit-runner  gidfix
 tools/emu/hp_*  credit-runner  decomp67
+tools/emu/mv_actarm.py  pro-runner  meshverify
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/labdriver  credit-runner  labdriver2
