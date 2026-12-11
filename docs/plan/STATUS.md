@@ -325,9 +325,15 @@
 | aftg1 | proposed | - | `docs/probes/main-after-group1-2026-12-11.md` | - |
 | prnext4 | proposed | - | `docs/research/prnext4-radament-search-2026-12-11.md`<br>`docs/upstream/drafts/radament-search.md`<br>`tools/emu/rs4_*` | - |
 | apiadd2 | in-progress | - | `internal/watch`<br>`internal/charsel`<br>`docs/watch.md`<br>`docs/watch-api.md` | - |
+| w-brcount | in-progress | - | `internal/bot/broke.go`<br>`internal/bot/broke_test.go`<br>`internal/bot/task.go`<br>`internal/attempt/attempt.go`<br>`internal/attempt/attempt_test.go`<br>`cmd/d2bot/boss.go` | - |
+| waivers | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | radverify | in-progress | - | `docs/probes/radament-search-verification-2026-12-11.md` | - |
 | finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
+| waivers2 | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md`<br>`backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md` | - |
+| radfix2 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-verification-addendum-2026-12-11.md` | - |
+| nightcmds | proposed | - | `docs/process/night-2026-12-11-commands.md` | - |
+| notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -396,14 +402,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- ec66c3e61 12-11 09:44 `Merge agent/aftg1: aftg1: whole-main verification after 0.1.8 group 1 (docs only)` (aftg1)
-- 9d9c690dd 12-11 09:44 `Merge agent/nightplan3: Merge branch 'main' into nightplan3` (nightplan3)
-- 283616d59 12-11 09:44 `Merge agent/finalsteps: docs-only: owner final-steps checklist for the 0.1.7 cut` (finalsteps)
-- 6d2d21dba 12-11 09:43 `Merge agent/radverify: docs-only: Radament search PR verification, PASS WITH CHANGES (text only)` (radverify)
-- 63d783f56 12-11 09:36 `Merge branch 'main' into aftg1` (-)
-- 42efd38ab 12-11 09:36 `Merge branch 'main' into nightplan3` (-)
-- fc67d0457 12-11 09:36 `Merge branch 'main' into finalsteps` (-)
-- ec6283b93 12-11 09:36 `Merge branch 'main' into radverify` (-)
-- 4c485bbf5 12-11 09:30 `Merge agent/w-apiadd2: Merge origin/main` (w-apiadd2)
-- a661d0a8f 12-11 09:15 `Merge branch 'main' into aftg1` (-)
+- c4f3cbffb 12-11 10:09 `Merge agent/nightcmds: Merge branch 'main' into nightcmds` (nightcmds)
+- 7700c4487 12-11 10:09 `Merge agent/notes018f: Merge branch 'main' into notes018f` (notes018f)
+- 6b2693a58 12-11 10:08 `Merge branch 'main' into nightcmds` (-)
+- 04d946235 12-11 10:08 `Merge branch 'main' into notes018f` (-)
+- cd64bd6bd 12-11 09:57 `Merge agent/w-brcount: Merge branch 'main' into w-brcount` (w-brcount)
+- 2c598063c 12-11 09:54 `Merge branch 'main' into w-brcount` (-)
+- 15334a06a 12-11 09:51 `Merge agent/radfix: Merge branch 'main' into radfix2` (radfix)
+- 4cd27d3a8 12-11 09:50 `Merge agent/waivers2: Merge branch 'main' into waivers2` (waivers2)
+- 24b9f9241 12-11 09:50 `Merge agent/waivers: Merge branch 'main' into waivers` (waivers)
+- 26c6d068e 12-11 09:46 `Merge branch 'main' into radfix2` (-)
 <!-- statusgen:end -->
