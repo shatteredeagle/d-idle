@@ -331,10 +331,15 @@
 | finalsteps | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | waivers2 | proposed | - | `docs/process/cut-0.1.7-waivers-2026-12-11.md`<br>`backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md` | - |
+| prnext5 | proposed | - | `docs/research/prnext5-imbue-2026-12-11.md`<br>`docs/upstream/drafts/imbue-*`<br>`tools/emu/pn5_*` | - |
 | radfix2 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-verification-addendum-2026-12-11.md` | - |
 | sockpath | proposed | - | `cmd/didlebundle`<br>`deploy/d2d-container` | - |
+| radverify2 | proposed | - | `docs/probes/radament-search-reverification-2026-12-11.md` | - |
 | nightcmds | proposed | - | `docs/process/night-2026-12-11-commands.md` | - |
 | notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
+| stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
+| radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
@@ -403,14 +408,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 5f87e9bca 12-11 10:12 `Merge agent/sockpath: Merge branch 'main' into sockpath` (sockpath)
-- 54bcc5550 12-11 10:11 `Merge branch 'main' into sockpath` (-)
-- c4f3cbffb 12-11 10:09 `Merge agent/nightcmds: Merge branch 'main' into nightcmds` (nightcmds)
-- 7700c4487 12-11 10:09 `Merge agent/notes018f: Merge branch 'main' into notes018f` (notes018f)
-- 6b2693a58 12-11 10:08 `Merge branch 'main' into nightcmds` (-)
-- 04d946235 12-11 10:08 `Merge branch 'main' into notes018f` (-)
-- cd64bd6bd 12-11 09:57 `Merge agent/w-brcount: Merge branch 'main' into w-brcount` (w-brcount)
-- 2c598063c 12-11 09:54 `Merge branch 'main' into w-brcount` (-)
-- 415d7cc36 12-11 09:52 `Merge origin/main` (-)
-- 15334a06a 12-11 09:51 `Merge agent/radfix: Merge branch 'main' into radfix2` (radfix)
+- 0294782ef 12-11 10:39 `Merge agent/radfix3: radfix3: Radament search draft r3 and rebuild addendum (docs only)` (radfix3)
+- a15d270f8 12-11 10:35 `Merge branch 'main' into radfix3` (-)
+- f3de00401 12-11 10:31 `Merge agent/nighttools: Merge branch 'main' into nighttools` (nighttools)
+- 22530e028 12-11 10:28 `Merge branch 'main' into nighttools` (-)
+- cac860afa 12-11 10:26 `Merge agent/stack19map: Merge branch 'main' into stack19map` (stack19map)
+- c7f9b2cd0 12-11 10:23 `Merge branch 'main' into stack19map` (-)
+- f1b596dbb 12-11 10:19 `Merge agent/prnext5: Merge branch 'main' into prnext5` (prnext5)
+- da2c86ed9 12-11 10:16 `Merge branch 'main' into prnext5` (-)
+- 0c310f5e4 12-11 10:16 `Merge agent/radverify2: Radament search PR candidate r2 re-verification: PASS WITH CHANGES (docs only)` (radverify2)
+- cd5b6d77f 12-11 10:14 `Merge branch 'main' into radverify2` (-)
 <!-- statusgen:end -->

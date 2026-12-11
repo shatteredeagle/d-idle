@@ -417,6 +417,8 @@ docs/probes/park-synthetic-2026-12-10.md  credit-runner  parksynth
 docs/probes/park-synthetic-2026-12-10.md  live-agent  wpark
 docs/probes/pg-nightly-red-2026-12-10.md  credit-runner  nightv2
 docs/probes/placer-live-2026-12-10.md  credit-runner  nightv2
+docs/probes/radament-search-rebase-addendum-2026-12-11.md  credit-runner  radfix3
+docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radverify2
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
@@ -466,6 +468,7 @@ docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogr
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
+docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -473,6 +476,7 @@ docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft
 docs/process/soak-mac-2026-12-08.md  live-agent  soakmac1208
+docs/process/stack-0.1.9-conflict-map-2026-12-11.md  credit-runner  stack19map
 docs/process/update-drill-neo-install-steps-2026-12-10.md  credit-runner  drillsteps
 docs/process/update-drill-neo.md  live-agent  g5tool
 docs/process/windows-soak.md  credit-runner  winsmoke
@@ -602,6 +606,7 @@ docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  councilfix
 docs/research/prnext3-council-rounds-2026-12-11.md  credit-runner  prnext3
 docs/research/prnext4-radament-search-2026-12-11.md  credit-runner  prnext4
+docs/research/prnext5-imbue-2026-12-11.md  credit-runner  prnext5
 docs/research/proposed-cards-triage-2026-12-10.md  credit-runner  cardtriage
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
@@ -639,10 +644,12 @@ docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidfix
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidpr
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  gidgfix
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  prnext2
+docs/upstream/drafts/imbue-*  credit-runner  prnext5
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  meshfix
 docs/upstream/drafts/meshif-boat-landing.md  credit-runner  prnext
 docs/upstream/drafts/radament-search.md  credit-runner  prnext4
 docs/upstream/drafts/radament-search.md  credit-runner  radfix2
+docs/upstream/drafts/radament-search.md  credit-runner  radfix3
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61c
 docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  apiadd2
@@ -1088,6 +1095,7 @@ tools/emu/mv_actarm.py  pro-runner  meshverify
 tools/emu/pn2_expect.py  credit-runner  prnext2
 tools/emu/pn2_gidpack.py  credit-runner  prnext2
 tools/emu/pn3_*  credit-runner  prnext3
+tools/emu/pn5_*  credit-runner  prnext5
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
@@ -1095,6 +1103,8 @@ tools/labdriver  credit-runner  labdriver2
 tools/labmac.sh  live-agent  maclab
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
+tools/linuxsoak-launch.sh  credit-runner  nighttools
+tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/mac  live-agent  maclab
 tools/macapp.sh  credit-runner  buildstamp
 tools/macapp_test.sh  credit-runner  buildstamp
@@ -1114,9 +1124,13 @@ tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
+tools/morning.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  morning0117
+tools/morning_test.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  nightsh
+tools/night.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  nightsh
+tools/night_test.sh  credit-runner  nighttools
 tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  nightv2
 tools/provingground/andyrecert_test.py  credit-runner  nightv2
