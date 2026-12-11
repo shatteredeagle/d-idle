@@ -20,6 +20,7 @@ owns:
   - "docs/process/cut-0.1.9-stack-plan-2026-12-10.md"
 exclusive: []
 contracts: []
+result: "Docs only, not verified live: 0.1.9 candidate list, merge rehearsal (hash chain to d22707d34e99, w-barb019 fails internal/agency tests) and evidence plan."
 ---
 
 ## Description
@@ -30,7 +31,7 @@ Docs only; rehearsal was a throwaway worktree.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Doc lists every 0.1.9 candidate with status, owner decisions and hash effect
-- [ ] #2 Rehearsal merge order, conflicts and hash chain recorded
-- [ ] #3 Evidence plan per ADR 0037 gate recorded
+- [x] #1 Doc lists every 0.1.9 candidate with status, owner decisions and hash effect
+- [x] #2 Rehearsal merge order, conflicts and hash chain recorded
+- [x] #3 Evidence plan per ADR 0037 gate recorded
 <!-- AC:END -->
