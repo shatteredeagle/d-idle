@@ -148,6 +148,8 @@ cmd_drain() {
 	"$repo/tools/provingground/andyrecert.sh" drain --dry || die "drain --dry failed"
 	# the drain waits for 00:00 itself, so the ttl runs from arming to 08:35 EST (a fixed 31000 s would cut a 00:00 start at 08:06)
 	local ttl; ttl=$(( $(est -d "$id 08:35" +%s) - $(est +%s) ))
+	# LONG-RUN (andyrecert.sh checks the owner confirm in the dry run above): the ttl follows ANDY_WIN_END plus 5 min
+	[ "${ANDY_LONG_RUN:-}" = yes ] && ttl=$(( $(est -d "$id ${ANDY_WIN_END:-08:30}" +%s) + 300 - $(est +%s) ))
 	[ "$ttl" -gt 3600 ] || die "ttl to 08:35 EST on $id is only $ttl s: wrong night id? (NIGHT_ID=$id)"
 	say "command: ANDY_OUT=$andy ANDY_SLOTS=$ANDY_SLOTS tools/agentrun.sh andyrecert --ttl $ttl -- tools/provingground/andyrecert.sh drain"
 	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not started (pass --go)"; return; }
