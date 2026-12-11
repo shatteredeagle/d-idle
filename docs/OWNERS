@@ -488,6 +488,7 @@ docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
 docs/research/data/ui-engines-vault-header.png  credit-runner  uipics
 docs/research/data/ui-fair  credit-runner  uifair
 docs/research/data/ui-gio-mockup.go.txt  credit-runner  uipics
+docs/research/data/ui-mac-raylib/**  credit-runner  raylibmac
 docs/research/data/ui-mac-rerun/**  live-agent  macrerun
 docs/research/data/ui-mac-slint/**  live-agent  slintmac
 docs/research/data/ui-sidebyside-live.png  credit-runner  uipics
@@ -555,6 +556,7 @@ docs/research/setup-failures-fable-review-2026-12-09.md  credit-runner  setupfai
 docs/research/slint-decision-pack-2026-12-10.md  credit-runner  slintpack
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-fair-pixel-compare-2026-12-10.md  credit-runner  uifair
+docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
 docs/research/ui-mac-window-rerun-2026-12-10.md  live-agent  macrerun
 docs/research/ui-mac-window-slint-2026-12-10.md  live-agent  slintmac
 docs/research/ui-side-by-side-2026-12-10.md  credit-runner  uipics
@@ -585,6 +587,7 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
+experiments/raylib-mac/**  credit-runner  raylibmac
 experiments/slint-mac/**  live-agent  macrerun
 experiments/slint-mac/**  live-agent  slintmac
 experiments/uifair  credit-runner  uifair
