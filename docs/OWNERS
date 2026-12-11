@@ -220,9 +220,11 @@ cmd/didlebundle/background_test.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  openwait
 cmd/didlebundle/main.go  credit-runner  trayfix
 cmd/didlebundle/monitor.go  credit-runner  openwait
+cmd/didlebundle/nophone_test.go  live-agent  nophone
 cmd/didlebundle/openwait.go  credit-runner  openwait
 cmd/didlebundle/openwait_test.go  credit-runner  openwait
 cmd/didlebundle/orphans_test.go  credit-runner  openwait
+cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
 cmd/navinfer/analyze.go  credit-runner  navbot
@@ -292,6 +294,7 @@ data/sweeps/trend.jsonl  credit-runner  sweepnight
 docs/act3.md  credit-runner  act3portal
 docs/adr/0036-idle-vs-play-balance.md  user  decisions1210b
 docs/adr/0037-release-gates-and-night-window.md  user  decisions1210
+docs/automation-unlocks.md  credit-runner  w-tidy1
 docs/automation-unlocks.md  user  decisions1210b
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
@@ -439,6 +442,7 @@ docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
 docs/process/mac-lab.md  live-agent  maclab
+docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -456,6 +460,7 @@ docs/releases/0.1.6-neo-checklist.md  credit-runner  neocheck
 docs/releases/0.1.7-draft.md  credit-runner  trayfix
 docs/releases/0.1.7-draft.md  live-agent  notes017
 docs/releases/0.1.7-draft.md  live-agent  notes017c
+docs/releases/0.1.8-draft.md  credit-runner  notes018e
 docs/research/act2-monster-fidelity-d-bosses-2026-12-05.md  credit-runner  decomp57
 docs/research/act4-fix-plan-2026-12-10.md  credit-runner  act4plan
 docs/research/andariel-staging-2026-12-05.md  credit-runner  andystage
@@ -796,7 +801,10 @@ internal/d2dctl/respecgold.go  credit-runner  planrespecgold
 internal/d2dctl/respecgold_test.go  credit-runner  planrespecgold
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
 internal/d2denv/proc.go  live-agent  maclab
+internal/d2dinput/crashenv.go  live-agent  nophone
+internal/d2dinput/crashenv_test.go  live-agent  nophone
 internal/d2dinput/lifecycle.go  live-agent  maclab
+internal/d2dinput/lifecycle.go  live-agent  nophone
 internal/d2dinput/userdir.go  live-agent  maclab
 internal/d2dinput/userdir_test.go  live-agent  maclab
 internal/d2dworld/border.go  credit-runner  navbot
@@ -965,9 +973,13 @@ internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/testdata/quests/  credit-runner  act34auto
+internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
+internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
+internal/watch/web/vault.js  credit-runner  w-tidy1
+internal/watch/web/vault.json  credit-runner  w-tidy1
 release/gates.json  credit-runner  gateglobs
 release/gates.json  credit-runner  winsoft
 release/gates.json  pro-runner  gatelaunch
@@ -1034,6 +1046,8 @@ tools/macsoak_test.sh  credit-runner  parkstuck
 tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
+tools/morning.sh  credit-runner  morning0117
+tools/morning_test.sh  credit-runner  morning0117
 tools/night.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nightsh
 tools/provingground/andyrecert.py  credit-runner  nightv2

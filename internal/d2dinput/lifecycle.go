@@ -132,7 +132,7 @@ func (p *Process) Start(ctx context.Context, s Spec) error {
 	}
 	_ = os.Remove(p.Sock)
 	cmd := exec.Command(name, args...)
-	cmd.Env = os.Environ()
+	cmd.Env = ScrubCrashEnv(os.Environ())
 	if p.ConfigDir != "" {
 		cmd.Env = append(cmd.Env, "XDG_CONFIG_HOME="+p.ConfigDir)
 		cmd.Env = append(cmd.Env, PlatformUserDirEnv(p.ConfigDir, cmd.Env)...)

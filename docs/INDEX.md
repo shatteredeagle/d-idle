@@ -725,7 +725,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [0.1.6-neo-checklist.md](releases/0.1.6-neo-checklist.md): 0.1.6 rc: check on the MacBook Neo before Publish (status: current for the 0.1.6 release candidate. Source: docs/releases/0.1.6.md, CHANGELOG 0.1.6,...)
 - [0.1.6.md](releases/0.1.6.md): d.idle 0.1.6 (release candidate) (status: release notes prepared for the cut; nothing is tagged or published yet. Decisions:...)
 - [0.1.7-draft.md](releases/0.1.7-draft.md): d.idle 0.1.7 (draft) (status: draft notes for the stable build; nothing is tagged or published. Replaces nothing yet: 0.1.6.md stays the...)
-- [0.1.8-draft.md](releases/0.1.8-draft.md): d.idle 0.1.8 (draft) (status: draft notes; nothing is tagged or published. Plan and hash options: docs/process/didle-0.1.8-plan.md....)
+- [0.1.8-draft.md](releases/0.1.8-draft.md): d.idle 0.1.8 (draft) (status: draft notes; nothing is tagged or published. Reconciled 2026-12-11 against origin/main and the held queue....)
 - [next-draft.md](releases/next-draft.md): Friends release notes: draft for the next cut (status: DRAFT. The version number is not chosen (the owner picks it at cut time). Covers what merged on main after...)
 - [repair.md](repair.md): Manual repair (TASK-226, repairmanual) and the repair trip (TASK-303, repairtrip) (status: since 2026-11-11 "Repair now" is a TRIP, not a wait for the next town visit (user decision, section "The...)
 - [reset.md](reset.md): Reset: leave the game and rejoin (status: current (botreset + resetinstant, 2026-11-15). Offline tested only; not verified live (checklist at the end).)
@@ -1188,6 +1188,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [management-fast-path.md](process/management-fast-path.md): Management fast path (audit, lane design, first slice) (status: GRADUATED 2026-11-28 (card mgmtgrad): the knob `ui.managementFast` is deleted (retired key in...)
 - [matt-pocock-skills-fit.md](process/matt-pocock-skills-fit.md): Matt Pocock skills plugin: fit for d2lod-bot (PLUGINFIT, 2026-10-30) (status: archived 2026-12-03 (governance docs pass, card govdocs): the OpenSpec era (retired 2026-11-04) is over....)
 - [mini-grill.md](process/mini-grill.md): Mini-grill: small and medium decisions asked inline
+- [morning-0.1.7-checklist-2026-12-11.md](process/morning-0.1.7-checklist-2026-12-11.md): Morning checklist, 0.1.7 stable cut (2026-12-11) (status: current, docs only; nothing here was run by the author. Companion script: `tools/morning.sh` (read-only...)
 - [mpq-data-reading.md](process/mpq-data-reading.md): Reading 1.14d tables with mpq-cat (trap and recipe)
 - [necromancer-support.md](process/necromancer-support.md): Necromancer summoner: what the engine plays, and what a later card must build (status: current (card necro1, 2026-11-20; Fable roadmap Q8, class 2 after the Sorceress fire build). Design note,...)
 - [night-runbook-2026-12-10.md](process/night-runbook-2026-12-10.md): Night runbook 2026-12-10 (tools/night.sh)
