@@ -970,7 +970,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/drafts/`
 
-- [baal-kill-credit.md](upstream/drafts/baal-kill-credit.md): Draft (local, NOT posted): "Baal's credit goes by each hero's own level (FUN_0058dea0)" (status: r1, ready for the independent verifier (2026-12-10). Branch `didle/baal-credit-pr` on the private fork...)
+- [baal-kill-credit.md](upstream/drafts/baal-kill-credit.md): POSTED as psi29a/d2decomped#1041 on 2026-12-10 (head shatteredeagle:didle/baal-credit-pr, commit... (status: r2, reviewer changes H1 to H3 and M1 applied, ready for the re-verify (2026-12-10; review:...)
 - [cold-enchanted-length.md](upstream/drafts/cold-enchanted-length.md): Draft (local, NOT posted): "Cold Enchanted chills for its level x 5 + 100 frames (FUN_005a1c70)" (status: r4, ready for the verifier's second pass (prprep2, 2026-11-11). Branch `fid/cold-enchanted-length-r4` on...)
 - [duriel-hf-level.md](upstream/drafts/duriel-hf-level.md): DRAFT (not posted; needs the owner's go): Duriel's own aura takes his skill level, not aip1 (status: REFUTED 2026-12-10 by decomp58c, see docs/research/decomp58c-duriel-hf-verify-2026-12-10.md: game.exe sets...)
 - [gidbinn-drop-trigger.md](upstream/drafts/gidbinn-drop-trigger.md): Draft (local, NOT posted): "The Gidbinn drops from the first flagged death, not only the guardian... (status: r1, ready for the independent verifier (2026-12-10). Branch `didle/gidbinn-pr` on the private fork remote,...)
