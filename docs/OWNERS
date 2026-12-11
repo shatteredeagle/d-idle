@@ -154,8 +154,10 @@ backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md  credit-runner  waivers2
 backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md  credit-runner  flakes2
+backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md  credit-runner  cleanupfix
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
+cmd/d2bot/  credit-runner  cleanupfix
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
@@ -175,6 +177,7 @@ cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  orderflake
+cmd/d2bot/ladder.go  credit-runner  orderproof
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/objects.go  credit-runner  w-act3
 cmd/d2bot/objects.go  credit-runner  w-act3b
@@ -198,6 +201,7 @@ cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2bot/unlockwire_test.go  credit-runner  orderflake
+cmd/d2bot/unlockwire_test.go  credit-runner  orderproof
 cmd/d2dview/pacing_test.go  credit-runner  flakes
 cmd/d2dview/pacing_test.go  credit-runner  flakes2
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
@@ -397,6 +401,8 @@ docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgveri
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
 docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
+docs/probes/imbue-oracle-rerun-2026-12-11.md  credit-runner  imbueoracle
+docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify2
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
@@ -438,6 +444,7 @@ docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radveri
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/recert-time-budget-2026-12-11.md  credit-runner  timebudget
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/road-guard-catacombs-2026-12-11.md  credit-runner  roadguard
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
