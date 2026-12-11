@@ -21,6 +21,7 @@ owns:
   - "docs/probes/main-race-mini-2026-12-11.md"
 exclusive: []
 contracts: []
+result: "Run on the Mac mini at a4f4b739: no data race; vet and tests fail only on linux-only code (platform); pacing test flaky under load. Not verified live. docs/probes/main-race-mini-2026-12-11.md"
 ---
 
 ## Description
@@ -31,5 +32,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 vet, test and race results recorded with sha
+- [x] #1 vet, test and race results recorded with sha
 <!-- AC:END -->
