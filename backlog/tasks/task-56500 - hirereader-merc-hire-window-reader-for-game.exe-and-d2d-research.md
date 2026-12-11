@@ -1,7 +1,7 @@
 ---
 id: TASK-56500
 title: 'hirereader: merc hire window reader for game.exe and d2d (research)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T06:17:00Z'
@@ -23,6 +23,7 @@ owns:
   - "tools/emu/hrr_run.sh"
 exclusive: []
 contracts: []
+result: "Trace and reader spec for the merc hire window on game.exe and d2d: the list is ten (name id, seed) client entries at 0x7c0c85 and the rows follow from the hireling table (emulator chain, 15,120 offers, 0 differ). No PR candidate. Docs and tools/emu only, not run live."
 ---
 
 ## Description
@@ -33,6 +34,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Trace answers where the hire list lives in game.exe and what d2d does
-- [ ] #2 Reader spec, test plan, live capture recipe and cards
+- [x] #1 Trace answers where the hire list lives in game.exe and what d2d does
+- [x] #2 Reader spec, test plan, live capture recipe and cards
 <!-- AC:END -->
