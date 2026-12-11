@@ -1,0 +1,133 @@
+// Scratch spike: Ebitengine as a UI canvas. Hand-virtualised item grid (2000 rows x 10) + tooltip with coloured lines.
+package main
+
+import (
+	"bytes"
+	"flag"
+	"fmt"
+	"image"
+	"image/color"
+	"image/png"
+	"os"
+	"strings"
+	"time"
+
+	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/text/v2"
+	"github.com/hajimehoshi/ebiten/v2/vector"
+	"golang.org/x/image/font/gofont/goregular"
+)
+
+var start = time.Now()
+
+const rows, cols, W, H = 2000, 10, 1280, 800
+
+var quality = []color.NRGBA{{255, 255, 255, 255}, {105, 105, 255, 255}, {255, 255, 100, 255}, {0, 255, 0, 255}, {199, 179, 119, 255}, {255, 168, 0, 255}}
+
+type game struct {
+	off          *ebiten.Image
+	f12, f14     *text.GoTextFace
+	first, n     int
+	png          string
+	frames       int
+	t0           time.Time
+}
+
+func (g *game) label(dst *ebiten.Image, s string, f *text.GoTextFace, x, y float64, c color.NRGBA) {
+	op := &text.DrawOptions{}
+	op.GeoM.Translate(x, y)
+	op.ColorScale.ScaleWithColor(c)
+	text.Draw(dst, s, f, op)
+}
+
+func (g *game) paint(dst *ebiten.Image, first int) {
+	dst.Fill(color.NRGBA{12, 10, 8, 255})
+	cw := float32(W) / cols
+	for r := 0; r*48 < H; r++ {
+		i := first + r
+		for c := 0; c < cols; c++ {
+			x, y := float32(c)*cw+2, float32(r*48+2)
+			q := quality[(i*7+c*3)%len(quality)]
+			vector.DrawFilledRect(dst, x, y, cw-4, 44, color.NRGBA{28, 24, 20, 255}, false)
+			vector.DrawFilledRect(dst, x, y, 3, 44, q, false)
+			g.label(dst, fmt.Sprintf("Item %d-%d", i, c), g.f12, float64(x+6), float64(y+6), q)
+		}
+	}
+	lines := []struct {
+		t string
+		c color.NRGBA
+	}{
+		{"Stone of Jordan", quality[4]}, {"Ring", quality[4]}, {"Required Level: 29", quality[0]},
+		{"+1 to All Skills", quality[1]}, {"Adds 1-12 lightning damage", quality[1]}, {"Increase Maximum Mana 25%", quality[1]},
+		{"+20 to Mana", quality[1]}, {"Ethereal (Cannot be Repaired), Socketed (2)", color.NRGBA{120, 120, 120, 255}}, {"Unidentified", color.NRGBA{255, 60, 60, 255}},
+	}
+	maxw := 0.0
+	for _, l := range lines {
+		if w, _ := text.Measure(l.t, g.f14, 0); w > maxw {
+			maxw = w
+		}
+	}
+	vector.DrawFilledRect(dst, 420, 180, float32(maxw)+20, float32(len(lines)*18+20), color.NRGBA{0, 0, 0, 235}, false)
+	for k, l := range lines {
+		w, _ := text.Measure(l.t, g.f14, 0)
+		g.label(dst, l.t, g.f14, 430+(maxw-w)/2, float64(190+k*18), l.c)
+	}
+}
+
+func (g *game) Update() error {
+	if g.png != "" && g.n == 3 {
+		pix := make([]byte, 4*W*H)
+		g.off.ReadPixels(pix)
+		img := &image.RGBA{Pix: pix, Stride: 4 * W, Rect: image.Rect(0, 0, W, H)}
+		f, _ := os.Create(g.png)
+		png.Encode(f, img)
+		f.Close()
+		fmt.Printf("ebiten png ok ms=%d\n", time.Since(start).Milliseconds())
+		return ebiten.Termination
+	}
+	if g.png == "" && g.n >= g.frames {
+		b, _ := os.ReadFile("/proc/self/status")
+		fmt.Printf("ebiten %d frames in %dms\n", g.n-1, time.Since(g.t0).Milliseconds())
+		for _, l := range strings.Split(string(b), "\n") {
+			if strings.HasPrefix(l, "VmRSS") || strings.HasPrefix(l, "VmHWM") {
+				fmt.Println(l)
+			}
+		}
+		return ebiten.Termination
+	}
+	return nil
+}
+
+func (g *game) Draw(screen *ebiten.Image) {
+	first := g.first
+	if g.png == "" {
+		first = (g.first + g.n*5) % (rows - 40)
+	}
+	g.paint(g.off, first)
+	screen.DrawImage(g.off, nil)
+	if g.n == 0 {
+		fmt.Printf("ebiten first frame ms=%d\n", time.Since(start).Milliseconds())
+		g.t0 = time.Now()
+	}
+	g.n++
+}
+
+func (g *game) Layout(int, int) (int, int) { return W, H }
+
+func main() {
+	out := flag.String("png", "", "write PNG of frame 3 and exit")
+	first := flag.Int("first", 700, "first visible row")
+	frames := flag.Int("frames", 120, "frames before exit")
+	flag.Parse()
+	src, err := text.NewGoTextFaceSource(bytes.NewReader(goregular.TTF))
+	if err != nil {
+		panic(err)
+	}
+	g := &game{off: ebiten.NewImage(W, H), f12: &text.GoTextFace{Source: src, Size: 12}, f14: &text.GoTextFace{Source: src, Size: 14}, first: *first, png: *out, frames: *frames}
+	ebiten.SetWindowSize(W, H)
+	ebiten.SetWindowTitle("ebiten spike")
+	if err := ebiten.RunGame(g); err != nil {
+		fmt.Println("run:", err)
+		os.Exit(1)
+	}
+}

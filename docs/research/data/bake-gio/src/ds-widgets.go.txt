@@ -1,0 +1,514 @@
+package ds
+
+import (
+	"image"
+	"image/color"
+
+	"gioui.org/font"
+	"gioui.org/io/pointer"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/op/clip"
+	"gioui.org/text"
+	"gioui.org/unit"
+	"gioui.org/widget"
+)
+
+func dp(v int) unit.Dp { return unit.Dp(v) }
+
+// --- Card -------------------------------------------------------------------------------------------
+
+// Card is the raised panel every section sits on: soft shadow, a faint top-lit gradient, a hairline border
+// and an optional header row (icon, display-face title, trailing widget).
+type Card struct {
+	Title    string
+	Icon     Icon
+	Trailing layout.Widget
+	Pad      unit.Dp // 0 = theme S4
+	Accent   color.NRGBA
+	Flat     bool // no shadow (cards nested in cards)
+}
+
+func (c Card) Layout(gtx layout.Context, th *Theme, body layout.Widget) layout.Dimensions {
+	pad := c.Pad
+	if pad == 0 {
+		pad = th.S.S4
+	}
+	p := gtx.Dp(pad)
+	fill := gtx.Constraints.Min.Y > 0 // stretched by the parent: the body takes the rest
+	m := op.Record(gtx.Ops)
+	inner := gtx
+	inner.Constraints.Min.X = gtx.Constraints.Min.X - 2*p
+	inner.Constraints.Max.X = gtx.Constraints.Max.X - 2*p
+	inner.Constraints.Min.Y = max(0, gtx.Constraints.Min.Y-2*p)
+	inner.Constraints.Max.Y = gtx.Constraints.Max.Y - 2*p
+	d := layout.Flex{Axis: layout.Vertical}.Layout(inner,
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			if c.Title == "" {
+				return layout.Dimensions{}
+			}
+			return layout.Inset{Bottom: th.S.S3}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+				return c.header(gtx, th)
+			})
+		}),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			if fill {
+				gtx.Constraints.Min.Y = gtx.Constraints.Max.Y
+			}
+			return body(gtx)
+		}),
+	)
+	call := m.Stop()
+	sz := image.Pt(max(d.Size.X+2*p, gtx.Constraints.Min.X), max(d.Size.Y+2*p, gtx.Constraints.Min.Y))
+	r := image.Rectangle{Max: sz}
+	rad := gtx.Dp(th.R.Lg)
+	if !c.Flat {
+		Shadow(gtx.Ops, r, rad, gtx.Dp(18), gtx.Dp(6), .42)
+	}
+	VGradient(gtx.Ops, r, rad, th.P.Surface2, th.P.Surface1)
+	// top light: a 1 px highlight just inside the top edge
+	HGradient(gtx.Ops, image.Rect(rad, 1, sz.X-rad, 2), 0, A(th.P.Text, 0), A(th.P.Text, .07))
+	Stroke(gtx.Ops, r, rad, 1, th.P.Line)
+	if c.Accent.A > 0 {
+		Fill(gtx.Ops, image.Rect(0, rad, gtx.Dp(3), sz.Y-rad), 2, c.Accent)
+	}
+	defer op.Offset(image.Pt(p, p)).Push(gtx.Ops).Pop()
+	call.Add(gtx.Ops)
+	return layout.Dimensions{Size: sz}
+}
+
+func (c Card) header(gtx layout.Context, th *Theme) layout.Dimensions {
+	return layout.Flex{Alignment: layout.Middle}.Layout(gtx,
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			if c.Icon == "" {
+				return layout.Dimensions{}
+			}
+			return layout.Inset{Right: th.S.S2}.Layout(gtx, c.Icon.Widget(18, th.P.Ornament))
+		}),
+		layout.Flexed(1, th.L(th.Heading(), c.Title)),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			if c.Trailing == nil {
+				return layout.Dimensions{}
+			}
+			return c.Trailing(gtx)
+		}),
+	)
+}
+
+// --- Button -----------------------------------------------------------------------------------------
+
+type ButtonKind int
+
+const (
+	Primary ButtonKind = iota
+	Secondary
+	Ghost
+)
+
+// Button is a clickable with our look. Hover, press and keyboard focus come from the real input router.
+type Button struct {
+	Kind  ButtonKind
+	Label string
+	Icon  Icon
+	Small bool
+	Click *widget.Clickable
+}
+
+func (b Button) Layout(gtx layout.Context, th *Theme) layout.Dimensions {
+	// Process input first so this frame draws the current state. Halo effects (shadow, glow, focus ring)
+	// are drawn before Clickable.Layout because Clickable clips what it wraps to the button's own size.
+	for {
+		if _, ok := b.Click.Update(gtx); !ok {
+			break
+		}
+	}
+	hover, press, focus := b.Click.Hovered(), b.Click.Pressed(), gtx.Focused(b.Click)
+	h := gtx.Dp(36)
+	px := gtx.Dp(16)
+	ts := th.Strong()
+	isz := 16
+	if b.Small {
+		h, px, ts, isz = gtx.Dp(28), gtx.Dp(12), ts.Sized(th.T.Small), 14
+	}
+	fg := th.P.Text
+	switch b.Kind {
+	case Primary:
+		fg = th.P.OnAccent
+	case Ghost:
+		fg = th.P.AccentText
+	}
+	m := op.Record(gtx.Ops)
+	cg := gtx
+	cg.Constraints.Min = image.Point{}
+	cd := layout.Flex{Alignment: layout.Middle}.Layout(cg,
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			if b.Icon == "" {
+				return layout.Dimensions{}
+			}
+			return layout.Inset{Right: th.S.S2}.Layout(gtx, b.Icon.Widget(isz, fg))
+		}),
+		layout.Rigid(th.L(ts.With(fg), b.Label)),
+	)
+	content := m.Stop()
+	sz := image.Pt(max(cd.Size.X+2*px, gtx.Constraints.Min.X), h)
+	r := image.Rectangle{Max: sz}
+	rad := gtx.Dp(th.R.Md)
+	switch b.Kind {
+	case Primary:
+		if hover {
+			Glow(gtx.Ops, r, rad, gtx.Dp(10), A(th.P.Accent, .4))
+		}
+		Shadow(gtx.Ops, r, rad, gtx.Dp(6), gtx.Dp(2), .5)
+	case Secondary:
+		Shadow(gtx.Ops, r, rad, gtx.Dp(4), gtx.Dp(1), .35)
+	}
+	if focus {
+		FocusRing(gtx, r, rad, th.P.Focus)
+	}
+	return b.Click.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+		switch b.Kind {
+		case Primary:
+			top, bot := Hex("e3c46a"), Hex("a8842e")
+			if hover {
+				top, bot = Hex("f0d47e"), Hex("b8933a")
+			}
+			if press {
+				top, bot = bot, top
+			}
+			VGradient(gtx.Ops, r, rad, top, bot)
+			HGradient(gtx.Ops, image.Rect(rad, 1, sz.X-rad, 2), 0, A(Hex("fff3c4"), .2), A(Hex("fff3c4"), .7))
+			Stroke(gtx.Ops, r, rad, 1, Hex("6e5418"))
+		case Secondary:
+			top, bot := th.P.Surface3, th.P.Surface2
+			line := th.P.LineControl
+			if hover {
+				top, line = Mix(th.P.Surface3, th.P.Accent, .12), th.P.Accent
+			}
+			VGradient(gtx.Ops, r, rad, top, bot)
+			Stroke(gtx.Ops, r, rad, 1, line)
+		case Ghost:
+			if hover {
+				Fill(gtx.Ops, r, rad, A(th.P.Accent, .12))
+			}
+		}
+		defer op.Offset(image.Pt((sz.X-cd.Size.X)/2, (h-cd.Size.Y)/2)).Push(gtx.Ops).Pop()
+		content.Add(gtx.Ops)
+		pointer.CursorPointer.Add(gtx.Ops)
+		return layout.Dimensions{Size: sz}
+	})
+}
+
+// --- Chip -------------------------------------------------------------------------------------------
+
+// Chip is a small state pill: tinted background, dot, label in the state colour.
+type Chip struct {
+	Label string
+	Color color.NRGBA
+	Icon  Icon // optional, replaces the dot
+	Solid bool // filled with the colour (for the one chip that must shout)
+}
+
+func (c Chip) Layout(gtx layout.Context, th *Theme) layout.Dimensions {
+	h := gtx.Dp(22)
+	px := gtx.Dp(9)
+	ts := th.Overline().With(c.Color).Sized(11.5)
+	fg := c.Color
+	if c.Solid {
+		fg = Hex("120e08")
+		ts = ts.With(fg)
+	}
+	m := op.Record(gtx.Ops)
+	cg := gtx
+	cg.Constraints.Min = image.Point{}
+	cd := layout.Flex{Alignment: layout.Middle}.Layout(cg,
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			s := gtx.Dp(6)
+			if c.Icon != "" {
+				return layout.Inset{Right: dp(5)}.Layout(gtx, c.Icon.Widget(12, fg))
+			}
+			return layout.Inset{Right: dp(6)}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+				Fill(gtx.Ops, image.Rect(0, 0, s, s), s/2, fg)
+				return layout.Dimensions{Size: image.Pt(s, s)}
+			})
+		}),
+		layout.Rigid(th.L(ts, c.Label)),
+	)
+	content := m.Stop()
+	sz := image.Pt(cd.Size.X+2*px, h)
+	r := image.Rectangle{Max: sz}
+	if c.Solid {
+		VGradient(gtx.Ops, r, h/2, Mix(c.Color, Hex("ffffff"), .15), c.Color)
+	} else {
+		Fill(gtx.Ops, r, h/2, Mix(th.P.Surface1, c.Color, .14))
+		Stroke(gtx.Ops, r, h/2, 1, A(c.Color, .38))
+	}
+	defer op.Offset(image.Pt(px, (h-cd.Size.Y)/2)).Push(gtx.Ops).Pop()
+	content.Add(gtx.Ops)
+	return layout.Dimensions{Size: sz}
+}
+
+// --- Progress ---------------------------------------------------------------------------------------
+
+// ProgressBar is a rounded meter with a lit fill (two-stop gradient plus a top sheen).
+type ProgressBar struct {
+	Value    float32 // 0..1
+	Lo, Hi   color.NRGBA
+	Height   unit.Dp
+	Segments int // optional tick marks (e.g. 10 for XP)
+}
+
+func (p ProgressBar) Layout(gtx layout.Context, th *Theme) layout.Dimensions {
+	h := gtx.Dp(p.Height)
+	if h == 0 {
+		h = gtx.Dp(10)
+	}
+	w := gtx.Constraints.Max.X
+	r := image.Rect(0, 0, w, h)
+	rad := h / 2
+	Fill(gtx.Ops, r, rad, Hex("070605"))
+	Stroke(gtx.Ops, r, rad, 1, A(th.P.Line, .9))
+	v := min(max(p.Value, 0), 1)
+	fw := int(float32(w-2)*v + .5)
+	if fw > 0 {
+		fr := image.Rect(1, 1, 1+fw, h-1)
+		{
+			st := clip.UniformRRect(r.Inset(1), rad-1).Push(gtx.Ops)
+			VGradient(gtx.Ops, fr, 0, p.Hi, p.Lo)
+			HGradient(gtx.Ops, image.Rect(1, 1, 1+fw, 1+max(1, (h-2)/2)), 0, A(Hex("ffffff"), .05), A(Hex("ffffff"), .22))
+			// bright leading edge
+			Fill(gtx.Ops, image.Rect(fw-1, 1, fw+1, h-1), 0, A(Mix(p.Hi, Hex("ffffff"), .5), .8))
+			st.Pop()
+		}
+	}
+	if p.Segments > 1 {
+		for i := 1; i < p.Segments; i++ {
+			x := w * i / p.Segments
+			Fill(gtx.Ops, image.Rect(x, 2, x+1, h-2), 0, A(Hex("000000"), .45))
+		}
+	}
+	return layout.Dimensions{Size: image.Pt(w, h)}
+}
+
+// Steps draws n segments: done ones in the accent, the current one half lit, the rest as empty slots.
+type Steps struct {
+	Done, Total int
+	Running     bool
+}
+
+func (s Steps) Layout(gtx layout.Context, th *Theme) layout.Dimensions {
+	h := gtx.Dp(6)
+	gap := gtx.Dp(4)
+	w := gtx.Constraints.Max.X
+	if s.Total < 1 {
+		return layout.Dimensions{}
+	}
+	seg := (w - gap*(s.Total-1)) / s.Total
+	for i := 0; i < s.Total; i++ {
+		r := image.Rect(i*(seg+gap), 0, i*(seg+gap)+seg, h)
+		switch {
+		case i < s.Done:
+			VGradient(gtx.Ops, r, h/2, th.P.AccentText, th.P.Ornament)
+		case i == s.Done && s.Running:
+			Fill(gtx.Ops, r, h/2, Hex("070605"))
+			Glow(gtx.Ops, image.Rect(r.Min.X, r.Min.Y, r.Min.X+seg/2, r.Max.Y), h/2, gtx.Dp(3), A(th.P.Info, .35))
+			VGradient(gtx.Ops, image.Rect(r.Min.X, r.Min.Y, r.Min.X+seg/2, r.Max.Y), h/2, Hex("9cc6f2"), Hex("3d6fa8"))
+		default:
+			Fill(gtx.Ops, r, h/2, Hex("070605"))
+			Stroke(gtx.Ops, r, h/2, 1, th.P.Line)
+		}
+	}
+	return layout.Dimensions{Size: image.Pt(w, h)}
+}
+
+// --- TabBar -----------------------------------------------------------------------------------------
+
+type Tab struct {
+	Label string
+	Count string
+	Icon  Icon
+}
+
+// TabBar is a row of text tabs with an accent underline on the selected one.
+type TabBar struct {
+	Tabs     []Tab
+	Selected int
+	Clicks   []widget.Clickable
+	Display  bool    // use the display face (top navigation)
+	Height   unit.Dp // 0 = 40
+}
+
+func (t *TabBar) Layout(gtx layout.Context, th *Theme) layout.Dimensions {
+	if len(t.Clicks) != len(t.Tabs) {
+		t.Clicks = make([]widget.Clickable, len(t.Tabs))
+	}
+	for i := range t.Clicks {
+		if t.Clicks[i].Clicked(gtx) {
+			t.Selected = i
+		}
+	}
+	children := make([]layout.FlexChild, 0, len(t.Tabs))
+	for i := range t.Tabs {
+		i := i
+		children = append(children, layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return t.tab(gtx, th, i)
+		}))
+	}
+	return layout.Flex{Alignment: layout.End}.Layout(gtx, children...)
+}
+
+func (t *TabBar) tab(gtx layout.Context, th *Theme, i int) layout.Dimensions {
+	tb := t.Tabs[i]
+	cl := &t.Clicks[i]
+	return cl.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+		sel := i == t.Selected
+		hover := cl.Hovered()
+		fg := th.P.Text2
+		if sel {
+			fg = th.P.Text
+		} else if hover {
+			fg = Mix(th.P.Text2, th.P.Text, .6)
+		}
+		ts := th.Strong().With(fg)
+		if t.Display {
+			ts = TextStyle{Face: Display, Weight: font.Bold, Size: 15, Color: fg}
+			if sel {
+				ts.Color = th.P.AccentText
+			}
+		}
+		px, h := gtx.Dp(14), gtx.Dp(40)
+		if t.Height > 0 {
+			h = gtx.Dp(t.Height)
+		}
+		m := op.Record(gtx.Ops)
+		cg := gtx
+		cg.Constraints.Min = image.Point{}
+		cd := layout.Flex{Alignment: layout.Middle}.Layout(cg,
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				if tb.Icon == "" {
+					return layout.Dimensions{}
+				}
+				c := th.P.Text3
+				if sel {
+					c = th.P.Accent
+				}
+				return layout.Inset{Right: dp(8)}.Layout(gtx, tb.Icon.Widget(16, c))
+			}),
+			layout.Rigid(th.L(ts, tb.Label)),
+			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+				if tb.Count == "" {
+					return layout.Dimensions{}
+				}
+				return layout.Inset{Left: dp(7)}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+					cs := th.Overline().With(th.P.Text2)
+					if sel {
+						cs = cs.With(th.P.AccentText)
+					}
+					mm := op.Record(gtx.Ops)
+					d := th.Label(gtx, cs, tb.Count)
+					c := mm.Stop()
+					bx := image.Rect(0, 0, d.Size.X+gtx.Dp(12), d.Size.Y+gtx.Dp(2))
+					bg := th.P.Surface3
+					if sel {
+						bg = Mix(th.P.Surface2, th.P.Accent, .18)
+					}
+					Fill(gtx.Ops, bx, bx.Dy()/2, bg)
+					st := op.Offset(image.Pt(gtx.Dp(6), gtx.Dp(1))).Push(gtx.Ops)
+					c.Add(gtx.Ops)
+					st.Pop()
+					return layout.Dimensions{Size: bx.Max, Baseline: d.Baseline}
+				})
+			}),
+		)
+		content := m.Stop()
+		sz := image.Pt(cd.Size.X+2*px, h)
+		if hover && !sel {
+			Fill(gtx.Ops, image.Rect(0, gtx.Dp(4), sz.X, h-gtx.Dp(4)), gtx.Dp(6), A(th.P.Text, .04))
+		}
+		if gtx.Focused(cl) {
+			Stroke(gtx.Ops, image.Rect(0, gtx.Dp(2), sz.X, h-gtx.Dp(2)), gtx.Dp(6), float32(gtx.Dp(2)), th.P.Focus)
+		}
+		if sel {
+			u := image.Rect(px-gtx.Dp(2), h-gtx.Dp(2), sz.X-px+gtx.Dp(2), h)
+			Glow(gtx.Ops, u, 1, gtx.Dp(5), A(th.P.Accent, .45))
+			HGradient(gtx.Ops, u, 1, th.P.Ornament, th.P.AccentText)
+		}
+		st := op.Offset(image.Pt(px, (h-cd.Size.Y)/2)).Push(gtx.Ops)
+		content.Add(gtx.Ops)
+		st.Pop()
+		pointer.CursorPointer.Add(gtx.Ops)
+		return layout.Dimensions{Size: sz}
+	})
+}
+
+// --- Stat --------------------------------------------------------------------------------------------
+
+// Stat is a small labelled figure: icon, overline label, big tabular number, optional sub line.
+type Stat struct {
+	Icon  Icon
+	Tint  color.NRGBA
+	Label string
+	Value string
+	Sub   string
+}
+
+func (s Stat) Layout(gtx layout.Context, th *Theme) layout.Dimensions {
+	return layout.Flex{Alignment: layout.Start}.Layout(gtx,
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Inset{Right: dp(10), Top: dp(2)}.Layout(gtx, func(gtx layout.Context) layout.Dimensions {
+				sz := gtx.Dp(30)
+				r := image.Rect(0, 0, sz, sz)
+				Fill(gtx.Ops, r, gtx.Dp(8), Mix(th.P.Surface1, s.Tint, .16))
+				Stroke(gtx.Ops, r, gtx.Dp(8), 1, A(s.Tint, .3))
+				st := op.Offset(image.Pt(gtx.Dp(7), gtx.Dp(7))).Push(gtx.Ops)
+				s.Icon.Draw(gtx.Ops, gtx.Dp(16), s.Tint)
+				st.Pop()
+				return layout.Dimensions{Size: r.Max}
+			})
+		}),
+		layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+			return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+				layout.Rigid(th.L(th.Overline(), s.Label)),
+				layout.Rigid(th.L(th.Num().Sized(18).Weighted(font.SemiBold), s.Value)),
+				layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+					if s.Sub == "" {
+						return layout.Dimensions{}
+					}
+					return th.Label(gtx, th.Muted().Sized(11.5), s.Sub)
+				}),
+			)
+		}),
+	)
+}
+
+// HRule is a full-width fading hairline with vertical margin m dp.
+func HRule(th *Theme, m unit.Dp) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions {
+		mm := gtx.Dp(m)
+		w := gtx.Constraints.Max.X
+		Divider(gtx.Ops, 0, w, mm, th.P.LineStrong)
+		return layout.Dimensions{Size: image.Pt(w, 2*mm+1)}
+	}
+}
+
+// FocusRing draws a 2 dp ring 3 dp outside r. It is drawn as a filled ring (outer rounded rectangle minus
+// the inner one, even-odd by winding) because a stroked rounded rectangle at negative coordinates lost its sides.
+func FocusRing(gtx layout.Context, r image.Rectangle, rad int, c color.NRGBA) {
+	o, w := gtx.Dp(3), gtx.Dp(2)
+	outer := r.Inset(-(o + w))
+	st := op.Offset(outer.Min).Push(gtx.Ops)
+	ring := outer.Sub(outer.Min)
+	Stroke(gtx.Ops, ring.Inset(w/2), rad+o+w/2, float32(w), c)
+	st.Pop()
+}
+
+// Grow fills whatever a Flexed slot offers (layout.Flexed(1, ds.Grow) is a spring).
+func Grow(gtx layout.Context) layout.Dimensions { return layout.Dimensions{Size: gtx.Constraints.Min} }
+
+// Sp is a fixed gap.
+func Sp(w, h unit.Dp) layout.Widget {
+	return func(gtx layout.Context) layout.Dimensions {
+		return layout.Dimensions{Size: image.Pt(gtx.Dp(w), gtx.Dp(h))}
+	}
+}
+
+var _ = text.Start
