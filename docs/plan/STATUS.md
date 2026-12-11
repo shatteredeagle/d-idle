@@ -260,6 +260,7 @@
 | standin | in-progress | - | `docs/research/earned-run-player-standin-2026-12-10.md` | - |
 | baalverify | proposed | - | `docs/probes/baal-credit-pr-verification-2026-12-10.md` | - |
 | gidpr | proposed | - | `docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md` | `fork-branch:didle/gidbinn-pr`<br>`upstream-pr:gidbinn-drop` |
+| tapskip | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | mergereh | proposed | - | `docs/process/held-merge-rehearsal-2026-12-10.md` | - |
 | slintmac | proposed | - | `experiments/slint-mac/**`<br>`docs/research/ui-mac-window-slint-2026-12-10.md`<br>`docs/research/data/ui-mac-slint/**` | - |
 | baalfix | proposed | - | `docs/upstream/drafts/baal-kill-credit.md` | `fork-branch:didle/baal-credit-pr`<br>`upstream-pr:baal-credit` |
@@ -339,14 +340,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 93408ca9e 12-10 22:00 `Merge agent/w-tapskip: Merge branch 'main' into tapskip` (w-tapskip)
+- c079f6773 12-10 21:58 `Merge branch 'main' into tapskip` (-)
 - 6c9a5c87f 12-10 21:57 `Merge agent/briefv2: Merge branch 'main' into briefv2` (briefv2)
+- 0f33cc2ba 12-10 21:57 `Merge origin/main` (-)
 - c9f8b915a 12-10 21:56 `Merge branch 'main' into briefv2` (-)
 - 62fce5ef0 12-10 21:53 `Merge agent/prnext: prnext: Meshif boat landing trace, PR draft, differential (docs and tools/emu only)` (prnext)
 - 3d69b5d5c 12-10 21:52 `Merge branch 'main' into prnext` (-)
 - bc6a318be 12-10 21:37 `Merge agent/councilre: decomp74 recheck: record 0x13 binds the three Council leaders and the orb monster (V run)` (councilre)
 - 72f1cce68 12-10 21:37 `Merge agent/slintmac: Merge branch 'main' into TASK-51201` (slintmac)
 - 9ba54cd24 12-10 21:36 `Merge branch 'main' into councilre` (-)
-- 56e804bf9 12-10 21:36 `Merge branch 'main' into TASK-51201` (-)
-- 4855a1cc6 12-10 21:32 `Merge agent/fluttermac: Merge branch 'main' into fluttermac` (fluttermac)
-- 30a70654f 12-10 21:31 `Merge branch 'main' into fluttermac` (-)
 <!-- statusgen:end -->
