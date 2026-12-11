@@ -1,11 +1,11 @@
 ---
 id: TASK-49800
 title: 'm4evid: evidence plan for the three M4 earned Act 2 runs'
-status: To Do
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-10T20:20:00Z'
-updated_date: '2026-12-10T20:20:00Z'
+updated_date: '2026-12-11T01:28:00Z'
 labels:
   - ops
   - research
