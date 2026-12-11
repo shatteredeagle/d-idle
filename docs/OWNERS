@@ -153,6 +153,7 @@ backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-sta
 backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-checklist-item-10.md  live-agent  wpark
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md  credit-runner  waivers2
+backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md  credit-runner  flakes2
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/adapters.go  credit-runner  beltrefill
@@ -196,6 +197,7 @@ cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2dview/pacing_test.go  credit-runner  flakes
+cmd/d2dview/pacing_test.go  credit-runner  flakes2
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
 cmd/d2scenario/arenastats_test.go  credit-runner  arenagates
 cmd/d2scenario/bossarena.go  credit-runner  antidotestack
@@ -917,6 +919,7 @@ internal/data/statdesc.go  credit-runner  stat35
 internal/data/statdesc_real_test.go  credit-runner  stat35
 internal/data/statdesc_test.go  credit-runner  stat35
 internal/dbusmini/sni/sni_test.go  credit-runner  flakes
+internal/dbusmini/sni/sni_test.go  credit-runner  flakes2
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity

@@ -368,6 +368,7 @@
 | imbuefix2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
 | stack19map2 | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` | - |
 | ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
+| flakes2 | proposed | - | `cmd/d2dview/pacing_test.go`<br>`backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
@@ -434,6 +435,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5a891078c 12-11 13:26 `Merge agent/flakes2: Merge branch 'main' into flakes2` (flakes2)
+- 768ec3f12 12-11 13:25 `Merge branch 'main' into flakes2` (-)
 - f4d2d4e25 12-11 13:22 `Merge agent/ownercheck2: ownercheck2: owner checklist quotes the current drill paste block (docs only)` (ownercheck2)
 - 6820e205b 12-11 13:22 `Merge agent/imbuefix: Merge branch 'main' into 62615` (imbuefix)
 - 2f2ae5212 12-11 13:20 `Merge branch 'main' into ownercheck2` (-)
@@ -442,6 +445,4 @@
 - 02fcabfcf 12-11 13:18 `Merge branch 'main' into stack19map2` (-)
 - 6fbb04a4e 12-11 13:11 `Merge agent/drillfix: Merge branch 'main' into 62613` (drillfix)
 - 1c4dfcf16 12-11 13:10 `Merge branch 'main' into 62613` (-)
-- 20eb3d3d4 12-11 13:09 `Merge agent/portable2: Merge branch 'main' into portable2` (portable2)
-- ffeb33da0 12-11 13:08 `Merge branch 'main' into portable2` (-)
 <!-- statusgen:end -->
