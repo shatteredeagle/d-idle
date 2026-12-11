@@ -231,6 +231,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [potion-policy.md](sme/potion-policy.md): Potion and belt policy (d2-sme review, 2026-10-29)
 - [resist-floors.md](sme/resist-floors.md): Resist floors per difficulty (classic LoD 1.14d)
 - [xp-per-hour-normal-act1-2-2026-12-11.md](sme/xp-per-hour-normal-act1-2-2026-12-11.md): XP per hour by area, Normal Act 1 and early Act 2, caster clvl 10-20 (2026-12-11) (status: research, docs only (card 60900, agent xphour). No game, no code, no live run. Classic 1.14d, nothing here...)
+- [xp-reconcile-2026-12-11.md](sme/xp-reconcile-2026-12-11.md): XP per hour: reconciling the xphour and pitdata documents, Tamoe/Pit 2 band for clvl 14-17 (2026-12-11) (status: current research (card 65500, agent xpreconcile). Docs only: no game, no Go change. Classic 1.14d Normal,...)
 - [snaplib.md](snaplib.md): Snapshot library (d2restore)
 - [spec-skip-audit.md](spec-skip-audit.md): Audit of earlier behavioural skip_specs cards (status: audit of card spec-skip-audit (2026-10-31). Nothing here is a spec; the needs-spec rows are a backlog for...)
 

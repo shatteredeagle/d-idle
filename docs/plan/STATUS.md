@@ -377,6 +377,7 @@
 | imbuetext2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
 | pitdata | proposed | - | `docs/sme/pit-tamoe-monsters-normal-2026-12-11.md` | - |
 | gatesdesign | proposed | - | `docs/research/farm-gates-extension-design-2026-12-11.md` | - |
+| xpreconcile | proposed | - | `docs/sme/xp-reconcile-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -441,7 +442,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b0e7716ad 12-11 14:01 `Merge agent/xpreconcile: docs-only: XP/h reconcile, Tamoe/Pit 2 band verdict` (xpreconcile)
 - 25f3885d6 12-11 14:01 `Merge agent/oraclenight2: docs: oracle rerun plan open-PR limit and imbue claim wording` (oraclenight2)
+- 53aa8eb2d 12-11 14:00 `Merge branch 'main' into xpreconcile` (-)
 - fba7bce4c 12-11 14:00 `Merge branch 'main' into 65200` (-)
 - ea719db6e 12-11 13:51 `Merge agent/pitdata: Merge branch 'main' into pitdata` (pitdata)
 - f4ff566ae 12-11 13:51 `Merge agent/gatesdesign: gatesdesign: farm gates extension design note (docs only)` (gatesdesign)
@@ -449,6 +452,4 @@
 - a5e9d206f 12-11 13:48 `Merge branch 'main' into pitdata` (-)
 - fb1276b57 12-11 13:48 `Merge branch 'main' into gatesdesign` (-)
 - e21c90d0b 12-11 13:48 `Merge branch 'main' into imbuetext2` (-)
-- 4314611a1 12-11 13:45 `Merge agent/precheck: Merge branch 'main' into precheck` (precheck)
-- 5d5b5ca9c 12-11 13:44 `Merge branch 'main' into precheck` (-)
 <!-- statusgen:end -->
