@@ -351,6 +351,7 @@
 | macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
 | councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
 | flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
+| ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
 | racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
 | ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
 | notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
@@ -428,6 +429,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- aeeb5cfa4 12-11 13:04 `Merge agent/ownercheck: 0.1.7 owner checklist: prep3` (ownercheck)
+- c2510c2e1 12-11 13:03 `Merge branch 'main' into ownercheck` (-)
 - 6b5a6a1e7 12-11 13:02 `Merge agent/prep3docs: cut 0.1.7 owner docs: prep3` (prep3docs)
 - 235b656dd 12-11 13:01 `Merge branch 'main' into prep3docs` (-)
 - b7608843f 12-11 12:56 `Merge agent/portable: portable: shell tools run on macOS` (portable)
@@ -436,6 +439,4 @@
 - 288e8885a 12-11 12:44 `Merge agent/soakfreeze: Merge branch 'main' into 62606` (soakfreeze)
 - d6347f0e3 12-11 12:43 `Merge branch 'main' into 62606` (-)
 - a29024c20 12-11 12:42 `Merge agent/rehearse: Merge branch 'main' into rehearse` (rehearse)
-- 97a4ce348 12-11 12:41 `Merge agent/prnext6b: Merge branch 'main' into prnext6b` (prnext6b)
-- 553160d97 12-11 12:40 `Merge branch 'main' into rehearse` (-)
 <!-- statusgen:end -->
