@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 713 | 202 | 27 | 2 | 343 | 0 | 139 | 28% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| (none) no milestone | 714 | 202 | 27 | 2 | 344 | 0 | 139 | 28% | 2026-12-11 | 244 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-18 Upstream PRs (decomp) | 139 | 108 | 24 | 0 | 3 | 0 | 4 | 78% | 2026-12-11 | 2 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 125 | 122 | 0 | 0 | 2 | 0 | 1 | 98% | 2026-12-11 | 1 | TASK-23901 planrespecgold |
 | m-23 Lab ops and tooling | 37 | 24 | 0 | 1 | 2 | 0 | 10 | 65% | 2026-12-11 | 5 | TASK-32632 shipdigest, TASK-745 mgonejob, TASK-1811 ciwinfix |

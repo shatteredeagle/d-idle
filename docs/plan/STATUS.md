@@ -337,7 +337,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bc6a318be 12-10 21:37 `Merge agent/councilre: decomp74 recheck: record 0x13 binds the three Council leaders and the orb monster (V run)` (councilre)
 - 72f1cce68 12-10 21:37 `Merge agent/slintmac: Merge branch 'main' into TASK-51201` (slintmac)
+- 9ba54cd24 12-10 21:36 `Merge branch 'main' into councilre` (-)
 - 56e804bf9 12-10 21:36 `Merge branch 'main' into TASK-51201` (-)
 - 4855a1cc6 12-10 21:32 `Merge agent/fluttermac: Merge branch 'main' into fluttermac` (fluttermac)
 - 30a70654f 12-10 21:31 `Merge branch 'main' into fluttermac` (-)
@@ -345,6 +347,4 @@
 - f75394f43 12-10 21:24 `Merge branch 'main' into uifair` (-)
 - 068206c4d 12-10 21:22 `Merge agent/gidfix: Merge branch 'main' into gidfix` (gidfix)
 - 74d33caed 12-10 21:21 `Merge branch 'main' into gidfix` (-)
-- 0da6f37ae 12-10 21:19 `Merge agent/prwatch: docs: CodeRabbit round 1 note for upstream PR 1041` (prwatch)
-- f8cac5d01 12-10 21:19 `Merge agent/gidverify: Merge branch 'main' into gidverify` (gidverify)
 <!-- statusgen:end -->
