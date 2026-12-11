@@ -7,7 +7,7 @@ Tags: **V read** disassembly read (`tools/emu/dc22_dis.py`), **V run** game.exe 
 ## 0. Answer
 
 1. Pick: decomp74 D1 (the flail round) widened by a second finding from the same function. The other candidates died or are not provable (section 6).
-2. game.exe's Council death slot `FUN_005bbc00` recounts, while neither round is done, who needs a Flail and who needs a Cube over EVERY player in the game, each by the act of their OWN level (`0x5bb7b0`: act index 2); the flail round drops that many and is done only if at least one drop landed; the next death recounts again (the recount is skipped only when both rounds are done), drops that Cube count and is done (V read, V run).
+2. game.exe's Council death slot `FUN_005bbc00` recounts, until both rounds are done, who needs a Flail and who needs a Cube over EVERY player in the game, each by the act of their OWN level (`0x5bb7b0`: act index 2); the flail round drops that many and is done only if at least one drop landed; the next death recounts again (the recount is skipped only when both rounds are done), drops that Cube count and is done (V read, V run).
 3. d2d (`act3_kill`, `BlackenedTempleQuest::council_died`, base `953ef361b`) counted only players on the killer's level (`each_player`) and took the killer's act for all of them, and closed the flail round at the first Council death whether or not a flail dropped (V read, V run).
 4. Differential (V run both sides, 161 cases x 3 deaths = 483 checks): game side `tools/emu/pn3_council.py` from the real constructor, maker call and attach (no hand-bound record); d2d side `tests/game/test_council_rounds.cpp` on the fork branch through `World::act3_kill`. Before the fix: 241 of 483 checks differ; after: 0.
 5. Reachable in play: a hero in the Act 3 town (or any Act 3 level) while the killer fights the Council (co-op, 2 flails in game, 1 in d2d), and a hero whose Khalim's Will quest is already done (or holding a Flail or Will) killing the Council again: game drops nothing at any death (the flail round never closes, the Cube round never starts); d2d drops a Cube at the second death. Small effect, real fidelity difference.
@@ -63,7 +63,7 @@ Findings in the rows (V run):
 |---|---|
 | Before (the final test and rows on the unmodified base `953ef361b`) | `rows 161, mismatches 241` |
 | After (branch tip `1c2249909`, pushed to the private remote only) | `rows 161, mismatches 0` |
-| Mutant M1: recount only while neither round is done (a snapshot) | 35 (the `needs>box` rows) |
+| Mutant M1: recount only while the flail round is open (a snapshot) | 35 (the `needs>box` rows) |
 | Mutant M2: players on the killer's level only | 57 |
 | Mutant M3: flail round closes at the first death whoever needs one | 204 |
 
@@ -75,7 +75,7 @@ Mutants: the table above (V run). Regression: `ctest` of the whole fork build (8
 
 | id | game.exe | d2d (base `953ef361b`) | tag | differential |
 |---|---|---|---|---|
-| D1 | the flail round ends only if a flail dropped; with no needy player the flail branch repeats at every death and the Cube round never starts | `flail_dropped` at the first counted death regardless | V run both | yes, 120 rows, fixed in the branch |
+| D1 | the flail round ends only if a flail dropped; with no needy player the flail branch repeats at every death and the Cube round never starts | `flail_dropped` at the first counted death regardless | V run both | yes, in the 161 rows, fixed in the branch |
 | D2 | needs are counted over every player in the game by their OWN level's act (town and any Act 3 level count) | `each_player`: players on the killer's level only, and the killer's act for all | V run both | yes, fixed in the branch |
 | D3 | the Cube need is recounted at the second death too (the recount stops only when both rounds are done) | base: also fresh at the second death (equal); my first fix took it once (wrong, caught by the `needs>box` rows) | V run both | yes, in the 161 rows |
 | D4 | after the flail round, record 0x10's data `+0x1c += landed`, `+0x27 = 1` (`0x5bbcd0..0x5bbce7`) | not modelled; what reads those fields is not traced | V read; effect U | no |
@@ -129,3 +129,7 @@ How this could be wrong, for the independent reviewer:
 BACKLOG: prnext3: Council flail and cube rounds, game.exe vs d2d (local PR candidate, 241 of 483 checks differ before, 0 after)
 INDEX: docs/research/prnext3-council-rounds-2026-12-11.md | the Council's flail/cube rounds, trace and differential
 CHANGELOG: Research: the Council's flail and cube rounds counted per player by their own level in game.exe; d2d deviation proven with a differential (local branch, not posted).
+
+## Update 2026-12-11 (card councilfix): reviewer changes applied
+
+> The independent verifier ([../probes/council-rounds-verification-2026-12-11.md](../probes/council-rounds-verification-2026-12-11.md)) passed this with changes. Applied in the fork branch and in [the draft](../upstream/drafts/council-rounds.md): C1 landed flails close the flail round, C2 dead `Death` fields dropped and the "neither round" wording above corrected, C3-C5 in the draft. Fork branch `didle/council-rounds-pr2`.
