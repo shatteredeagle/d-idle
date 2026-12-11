@@ -203,6 +203,7 @@ pub struct Opts {
     pub api: Option<String>,
     pub bench: bool,
     pub snap_dir: String,
+    pub quit_ms: u64,
 }
 
 pub fn fill(ui: &AppWindow, o: &Opts) -> std::time::Duration {
@@ -248,7 +249,7 @@ pub fn fill(ui: &AppWindow, o: &Opts) -> std::time::Duration {
 
 fn main() {
     let _ = window_t0();
-    let mut o = Opts { view: 0, out: None, hover: None, start_row: 93, data: "data".into(), focus: false, api: None, bench: false, snap_dir: ".".into() };
+    let mut o = Opts { view: 0, out: None, hover: None, start_row: 93, data: "data".into(), focus: false, api: None, bench: false, snap_dir: ".".into(), quit_ms: 0 };
     let mut window = false;
     let args: Vec<String> = std::env::args().collect();
     let mut i = 1;
@@ -269,6 +270,7 @@ fn main() {
             "--focus" => o.focus = true,
             "--api" => { i += 1; o.api = Some(args[i].clone()); }
             "--bench" => o.bench = true,
+            "--quit-ms" => { i += 1; o.quit_ms = args[i].parse().unwrap(); }
             "--snap-dir" => { i += 1; o.snap_dir = args[i].clone(); }
             "--window" => window = true,
             x => panic!("unknown arg {x}"),

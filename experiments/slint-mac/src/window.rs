@@ -2,9 +2,39 @@
 use crate::{api, fill, hero_from, window_t0, AppWindow, Opts};
 use slint::platform::WindowEvent;
 use slint::{ComponentHandle, Timer, TimerMode};
-use std::cell::RefCell;
 use std::rc::Rc;
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
+use slint::winit_030::{winit, CustomApplicationHandler, EventResult};
+
+// Every winit RedrawRequested (one per painted frame: Slint renders in its handler right after this one returns).
+static REDRAWS: Mutex<Vec<Instant>> = Mutex::new(Vec::new());
+struct FrameLog;
+impl CustomApplicationHandler for FrameLog {
+    fn window_event(
+        &mut self,
+        _el: &winit::event_loop::ActiveEventLoop,
+        _id: winit::window::WindowId,
+        _w: Option<&winit::window::Window>,
+        _sw: Option<&slint::Window>,
+        event: &winit::event::WindowEvent,
+    ) -> EventResult {
+        match event {
+            winit::event::WindowEvent::RedrawRequested => {
+                let mut v = REDRAWS.lock().unwrap();
+                if v.is_empty() {
+                    eprintln!("STARTUP first_redraw_ms={:.1}", window_t0().elapsed().as_secs_f64() * 1e3);
+                }
+                v.push(Instant::now());
+            }
+            winit::event::WindowEvent::Resized(s) => eprintln!("WINIT resized {}x{} at {:.0} ms", s.width, s.height, window_t0().elapsed().as_secs_f64() * 1e3),
+            winit::event::WindowEvent::Occluded(o) => eprintln!("WINIT occluded={o} at {:.0} ms", window_t0().elapsed().as_secs_f64() * 1e3),
+            winit::event::WindowEvent::ScaleFactorChanged { scale_factor, .. } => eprintln!("WINIT scale_factor {scale_factor}"),
+            _ => {}
+        }
+        EventResult::Propagate
+    }
+}
 
 #[repr(C)]
 #[derive(Default)]
@@ -52,6 +82,13 @@ fn pct(v: &mut Vec<f64>, p: f64) -> f64 {
 
 pub fn run(o: Opts) {
     let t0 = window_t0();
+    let renderer = std::env::var("SLINT_RENDERER").unwrap_or_else(|_| "software".into());
+    slint::BackendSelector::new()
+        .backend_name("winit".into())
+        .renderer_name(renderer)
+        .with_winit_custom_application_handler(FrameLog)
+        .select()
+        .unwrap();
     let ui = AppWindow::new().unwrap();
     let t_new = t0.elapsed();
     let fill_t = fill(&ui, &o);
@@ -77,7 +114,7 @@ pub fn run(o: Opts) {
         t_fill.as_secs_f64() * 1e3,
         fill_t.as_secs_f64() * 1e3,
         t_show.as_secs_f64() * 1e3,
-        std::env::var("SLINT_BACKEND").unwrap_or_default()
+        std::env::var("SLINT_RENDERER").unwrap_or_else(|_| "software".into())
     );
     let first = Rc::new(Timer::default());
     first.start(TimerMode::SingleShot, Duration::from_millis(0), move || {
@@ -86,6 +123,13 @@ pub fn run(o: Opts) {
     std::mem::forget(first);
     if o.bench {
         bench(&ui, &o);
+    }
+    if o.quit_ms > 0 {
+        let w = ui.as_weak();
+        after(o.quit_ms, move || {
+            eprintln!("RSS at_quit_mb={:.1}", rss_mb());
+            w.upgrade().unwrap().window().dispatch_event(WindowEvent::CloseRequested);
+        });
     }
     ui.run().unwrap();
     eprintln!("EXIT event loop returned at {:.0} ms", t0.elapsed().as_secs_f64() * 1e3);
@@ -101,9 +145,10 @@ fn bench(ui: &AppWindow, o: &Opts) {
     let dir = o.snap_dir.clone();
     let scale = ui.window().scale_factor();
     let start_row = o.start_row;
-    eprintln!("BENCH scale_factor={scale} size={:?}", ui.window().size());
+    eprintln!("BENCH scale_factor={scale}");
     after(1500, move || {
         let ui = w.upgrade().unwrap();
+        eprintln!("BENCH window size={:?} scale={}", ui.window().size(), ui.window().scale_factor());
         eprintln!("RSS after_start_mb={:.1}", rss_mb());
         snapshot(&ui, &format!("{dir}/live.png"));
         ui.set_view(1);
@@ -136,35 +181,51 @@ fn dir_of(_ui: &AppWindow) -> String {
     std::env::var("SNAP_DIR").unwrap_or_else(|_| ".".into())
 }
 
-// 5 s scripted scroll of the 2000-item grid at 600 logical px/s; every event-loop turn that applies the next offset
-// is one sample (interval since the previous one).
+// 5 s scripted scroll of the 2000-item grid at 600 logical px/s, a new offset on every event-loop turn (1 ms timer).
+// Samples are the intervals between the painted frames (RedrawRequested) inside that window.
 fn scroll(w: slint::Weak<AppWindow>, start_row: usize) {
     let base = start_row as f32 * 106.0;
     let t = Instant::now();
-    let last = Rc::new(RefCell::new(Instant::now()));
-    let ivs = Rc::new(RefCell::new(Vec::<f64>::new()));
     let timer = Rc::new(Timer::default());
-    let (w2, ivs2, tm) = (w.clone(), ivs.clone(), timer.clone());
+    let (w2, tm) = (w.clone(), timer.clone());
     timer.start(TimerMode::Repeated, Duration::from_millis(1), move || {
         let el = t.elapsed().as_secs_f64();
         if let Some(ui) = w2.upgrade() {
             if el >= 5.0 {
                 tm.stop();
-                let mut v = ivs2.borrow().clone();
-                let (p50, p95, p99, max) = (pct(&mut v, 0.5), pct(&mut v, 0.95), pct(&mut v, 0.99), v.last().copied().unwrap_or(0.0));
-                let mean = v.iter().sum::<f64>() / v.len().max(1) as f64;
-                eprintln!("SCROLL samples={} mean_ms={mean:.2} p50_ms={p50:.2} p95_ms={p95:.2} p99_ms={p99:.2} max_ms={max:.2} fps_mean={:.1}", v.len(), 1000.0 / mean);
+                let st: Vec<Instant> = REDRAWS.lock().unwrap().iter().copied().filter(|x| *x >= t).collect();
+                let mut v: Vec<f64> = st.windows(2).map(|p| p[1].duration_since(p[0]).as_secs_f64() * 1e3).collect();
+                let n = v.len();
+                let mean = v.iter().sum::<f64>() / n.max(1) as f64;
+                let (p50, p95, p99) = (pct(&mut v, 0.5), pct(&mut v, 0.95), pct(&mut v, 0.99));
+                let max = v.last().copied().unwrap_or(0.0);
+                eprintln!("SCROLL frames={} mean_ms={mean:.2} p50_ms={p50:.2} p95_ms={p95:.2} p99_ms={p99:.2} max_ms={max:.2} fps_mean={:.1}", n + 1, 1000.0 / mean);
                 eprintln!("RSS after_scroll_mb={:.1}", rss_mb());
+                snapshot_scroll(&ui, start_row);
                 idle(ui.as_weak());
                 return;
             }
             ui.set_vault_start_y(base + (el * 600.0) as f32);
-            let now = Instant::now();
-            ivs2.borrow_mut().push(now.duration_since(*last.borrow()).as_secs_f64() * 1e3);
-            *last.borrow_mut() = now;
         }
     });
     std::mem::forget(timer);
+}
+
+// A locked or covered window gets no RedrawRequested (seen on the lab Mac: one paint, then none), so the paced numbers above
+// are empty there. This measures what the window's own renderer costs per scrolled frame: set the offset, take_snapshot()
+// (full render into a buffer plus the copy out), 300 frames.
+fn snapshot_scroll(ui: &AppWindow, start_row: usize) {
+    let mut ms = Vec::new();
+    for k in 0..300 {
+        ui.set_vault_start_y(((start_row + k) * 106) as f32);
+        let t = Instant::now();
+        let b = ui.window().take_snapshot();
+        ms.push(t.elapsed().as_secs_f64() * 1e3);
+        drop(b);
+    }
+    let mean = ms.iter().sum::<f64>() / ms.len() as f64;
+    let (p50, p95, p99) = (pct(&mut ms, 0.5), pct(&mut ms, 0.95), pct(&mut ms, 0.99));
+    eprintln!("SNAPSCROLL frames=300 mean_ms={mean:.2} p50_ms={p50:.2} p95_ms={p95:.2} p99_ms={p99:.2} max_ms={:.2} size={:?}", ms.last().unwrap(), ui.window().size());
 }
 
 fn idle(w: slint::Weak<AppWindow>) {

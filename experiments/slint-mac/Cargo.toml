@@ -7,7 +7,7 @@ license = "GPL-3.0-only"
 [features]
 default = []
 # Real window (winit + FemtoVG/software) with the AccessKit tree; off for headless PNG renders.
-window = ["slint/backend-winit", "slint/renderer-femtovg", "slint/accessibility"]
+window = ["slint/backend-winit", "slint/renderer-femtovg", "slint/accessibility", "slint/unstable-winit-030"]
 
 [dependencies]
 slint = { version = "=1.19.1", default-features = false, features = ["compat-1-2", "std", "renderer-software"] }
