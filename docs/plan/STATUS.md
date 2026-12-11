@@ -295,6 +295,8 @@
 | barbsme2 | in-progress | - | `docs/research/barb-data-sme-review-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | gidgverify | in-progress | - | `docs/probes/gidbinn-guardian-verification-2026-12-11.md` | - |
+| gatepre | proposed | - | `docs/probes/gate-precheck-group1-2026-12-11.md` | - |
+| gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -364,14 +366,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ae3ee504c 12-11 01:34 `Merge agent/gidgfix: Merge branch 'main' into gidgfix` (gidgfix)
+- 04080706d 12-11 01:33 `Merge agent/gatepre: Merge branch 'main' into gatepre` (gatepre)
+- 444f52eaf 12-11 01:29 `Merge branch 'main' into gidgfix` (-)
+- 55109be41 12-11 01:29 `Merge branch 'main' into gatepre` (-)
 - d90eae0b7 12-11 01:25 `Merge agent/w-seals: Merge origin/main` (w-seals)
 - 60946fd4b 12-11 01:20 `Merge origin/main` (-)
 - daf1400c5 12-11 01:15 `Merge agent/w-act5: Merge origin/main` (w-act5)
 - 7ad4d1e0d 12-11 01:15 `Merge agent/ideas4: Merge branch 'main' into ideas4` (ideas4)
 - 69198f17a 12-11 01:10 `Merge origin/main` (-)
 - 5aafee603 12-11 01:09 `Merge branch 'main' into ideas4` (-)
-- fb3e30b1e 12-11 01:04 `Merge agent/w-gidskip: Merge branch 'main' into gidskip` (w-gidskip)
-- e1bc4aac5 12-11 01:02 `Merge branch 'main' into gidskip` (-)
-- 9649d51e7 12-11 01:01 `Merge agent/gidgverify: docs-only: Gidbinn guardian roll PR candidate verified seed by seed, PASS WITH CHANGES` (gidgverify)
-- 6244bc443 12-11 00:58 `Merge origin/main` (-)
 <!-- statusgen:end -->
