@@ -341,10 +341,79 @@
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
+| aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
+| leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
+| xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
+| workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
+| imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
+| macdrain | proposed | - | `docs/process/drain-on-mac-feasibility-2026-12-11.md` | - |
+| councilfix6 | proposed | - | `docs/upstream/drafts/council-rounds.md` | - |
+| flakes | proposed | - | `cmd/d2dview/pacing_test.go`<br>`internal/dbusmini/sni/sni_test.go` | - |
+| ownercheck | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
+| racemini | proposed | - | `docs/probes/main-race-mini-2026-12-11.md` | - |
+| potionpol | in-progress | - | `docs/process/potion-spend-policy-proposal-2026-12-11.md` | - |
+| ready018 | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md` | - |
+| notes018g | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
+| potionq | proposed | - | `docs/probes/potion-open-questions-2026-12-11.md` | - |
+| stall6111 | proposed | - | `docs/probes/seed-6111-roam-done-stall-2026-12-11.md` | - |
+| stallfreeze | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh` | - |
+| roamloop | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/runner.go`<br>`internal/bot/flail_test.go` | - |
+| soakfreeze | in-progress | - | `tools/soakvclock.sh`<br>`tools/soakvclock_test.sh`<br>`tools/macsoak.sh`<br>`tools/linuxsoak-gate-evidence.sh`<br>`tools/linuxsoak-gate-evidence_test.sh` | - |
+| prnext6b | proposed | - | `docs/research/prnext6-scope-2026-12-11.md` | - |
+| rehearse | proposed | - | `docs/process/night-rehearsal-2026-12-11.md` | - |
+| prnext7 | proposed | - | `docs/research/prnext7-vendor-refresh-scope-2026-12-11.md` | - |
+| portable | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/agentrun.sh`<br>`tools/agentrun_test.sh`<br>`tools/provingground/andyrecert.sh`<br>`tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh` | - |
+| notes018h | proposed | - | `docs/releases/0.1.8-draft.md` | - |
+| 63900 | proposed | - | `docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| drillfix | proposed | - | `docs/process/update-drill-neo.md` | - |
+| portable2 | proposed | - | `tools/lib/portable.sh`<br>`tools/lib/portable_test.sh`<br>`tools/night.sh`<br>`tools/morning.sh`<br>`tools/linuxsoak-launch.sh` | - |
+| imbuefix2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| stack19map2 | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11b.md` | - |
+| ownercheck2 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md` | - |
+| oraclenight | proposed | - | `docs/process/oracle-rerun-night-2026-12-11.md` | - |
+| flakes2 | proposed | - | `cmd/d2dview/pacing_test.go`<br>`backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md`<br>`internal/dbusmini/sni/sni_test.go` | - |
 | currency-rows | deferred | - | `data/overlay/didle-v1/`<br>`internal/overlay/didlev1_test.go`<br>`internal/loot/currencymark_test.go`<br>`internal/loot/pickit_starter.json`<br>`docs/research/currency-rows.md`<br>`docs/probes/currency1.md`<br>`docs/probes/currency1-drill.py`<br>`docs/overlay.md` | - |
 | currency-slice | deferred | - | `internal/currencyflow/`<br>`docs/probes/currency-drill.md` | - |
+| lifegate | proposed | - | `docs/research/band-life-gate-prior-art-2026-12-11.md` | - |
+| precheck | proposed | - | `tools/night-precheck.sh`<br>`tools/night-precheck_test.sh` | - |
+| imbuetext2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
+| pitdata | proposed | - | `docs/sme/pit-tamoe-monsters-normal-2026-12-11.md` | - |
+| gatesdesign | proposed | - | `docs/research/farm-gates-extension-design-2026-12-11.md` | - |
+| morningafter | proposed | - | `docs/process/morning-after-2026-12-12.md` | - |
+| mercalive | proposed | - | `docs/probes/merc-alive-wiring-2026-12-11.md` | - |
+| xpreconcile | proposed | - | `docs/sme/xp-reconcile-2026-12-11.md` | - |
+| campaignflake | in-progress | - | `internal/bot/task_test.go` | - |
+| roadguard | proposed | - | `docs/probes/road-guard-catacombs-2026-12-11.md` | - |
+| timingaudit | proposed | - | `docs/process/timing-audit-2026-12-11.md` | - |
+| 65900 | proposed | - | `docs/process/g1-evidence-options-2026-12-11.md` | - |
+| quietworker | proposed | - | `docs/process/quiet-worker-options-2026-12-11.md` | - |
+| waypoints | proposed | - | `docs/probes/act1-waypoints-reachability-2026-12-11.md` | - |
+| paladinplan | proposed | - | `docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| levers | proposed | - | `docs/process/progression-levers-2026-12-11.md` | - |
+| rowmetrics | proposed | - | `tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/testdata/rowmetrics`<br>`tools/morning.sh`<br>`tools/ci/check.sh` | - |
+| paladintools | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh` | - |
+| akaraheal | proposed | - | `internal/town` | - |
+| videofpsfix | proposed | - | `internal/watch/videofps_test.go` | - |
+| ready018b | proposed | - | `docs/process/cut-0.1.8-readiness-2026-12-11.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md`<br>`docs/releases/0.1.8-draft.md`<br>`docs/process/paladin-recert-plan-2026-12-11.md` | - |
+| barracksdesign | proposed | - | `docs/research/barracks-and-waypoints-design-2026-12-11.md` | - |
+| quietpub | proposed | - | `tools/gaming-mode`<br>`tools/gaming-mode_test.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`docs/process/quiet-worker-gaming-mode.md` | - |
+| tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
+| probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |
+| barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
+| tapswitch | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go`<br>`cmd/d2scenario/run.go`<br>`tools/provingground/andyrecert.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
+| dayreport | proposed | - | `docs/process/day-report-2026-12-11.md` | - |
+| videonq | proposed | - | `internal/watch/videofps_test.go` | - |
+| longrows | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/night.sh`<br>`docs/process/long-rows-switch-2026-12-11.md` | - |
+| nightfinal | proposed | - | `docs/process/night-final-sheet-2026-12-11.md` | - |
+| orderflake | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
+| drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
+| decisionbrief | proposed | - | `docs/process/owner-decision-brief-2026-12-12.md` | - |
+| tapseeds | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| wroughtdoc | proposed | - | `docs/process/wrought-host-2026-12-11.md` | - |
+| sheetone | proposed | - | `docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/night-dry-runs-note-2026-12-11.md` | - |
+| cleanupaudit | proposed | - | `docs/process/cleanup-order-audit-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -409,14 +478,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 35bd62ad2 12-11 10:47 `Merge agent/councilverify3: councilverify3: Council rounds PR r3 final verification (docs only): PASS WITH CHANGES` (councilverify3)
-- c9c5b0e9a 12-11 10:46 `Merge branch 'main' into councilverify3` (-)
-- 0294782ef 12-11 10:39 `Merge agent/radfix3: radfix3: Radament search draft r3 and rebuild addendum (docs only)` (radfix3)
-- a15d270f8 12-11 10:35 `Merge branch 'main' into radfix3` (-)
-- f3de00401 12-11 10:31 `Merge agent/nighttools: Merge branch 'main' into nighttools` (nighttools)
-- 22530e028 12-11 10:28 `Merge branch 'main' into nighttools` (-)
-- cac860afa 12-11 10:26 `Merge agent/stack19map: Merge branch 'main' into stack19map` (stack19map)
-- c7f9b2cd0 12-11 10:23 `Merge branch 'main' into stack19map` (-)
-- f1b596dbb 12-11 10:19 `Merge agent/prnext5: Merge branch 'main' into prnext5` (prnext5)
-- da2c86ed9 12-11 10:16 `Merge branch 'main' into prnext5` (-)
+- 528488b34 12-11 18:02 `Merge agent/cleanupaudit: Merge branch 'main' into cleanupaudit` (cleanupaudit)
+- 5a39e6dfd 12-11 18:02 `Merge agent/wroughtdoc: Merge branch 'main' into wroughtdoc` (wroughtdoc)
+- 60b43a37d 12-11 18:01 `Merge branch 'main' into cleanupaudit` (-)
+- 5678debd3 12-11 18:01 `Merge branch 'main' into wroughtdoc` (-)
+- 0386a49d8 12-11 17:58 `Merge agent/sheetone: Merge branch 'main' into sheetone` (sheetone)
+- 2696c3a35 12-11 17:57 `Merge branch 'main' into sheetone` (-)
+- e529cccde 12-11 17:49 `Merge agent/fluttertrip: Merge branch 'main' into 61800` (fluttertrip)
+- a27e48b25 12-11 17:47 `Merge branch 'main' into 61800` (-)
+- b032017f7 12-11 17:42 `Merge agent/tapseeds: Merge branch 'main' into tapseeds` (tapseeds)
+- 90079fccf 12-11 17:42 `Merge agent/orderflake: Merge branch 'main' into orderflake` (orderflake)
 <!-- statusgen:end -->

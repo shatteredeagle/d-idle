@@ -31,6 +31,10 @@ out=$(run); rc=$?
 echo "$out" | grep -q 'slots alive: 2' && ok "counts alive slots" || bad "slots: $out"
 echo "$out" | grep -q '6110  finished rc 0; boss_killed: KILL' && ok "finished seed with kill result" || bad "kill: $out"
 echo "$out" | grep -q '6111  running; kill result: not yet' && ok "running seed" || bad "running: $out"
+echo "$out" | grep -q 'INVALID-STALLED' && bad "stalled shown without a stalled row" || ok "no stalled row, no banner"
+mkdir -p "$A/level.x-sorc-b-recert-6112/out"; printf 'row r class Sorceress seed 6112\nSTALLED: virtual clock frozen at 42524 s since 2026-12-11 03:08:21 EST (unchanged for 600 s wall)\nINVALID-STALLED exit 75, not a try, not a pass\n' > "$A/level.x-sorc-b-recert-6112/RUN.txt"
+out2=$(run); echo "$out2" | grep -q 'STALLED ROWS' && echo "$out2" | grep -q 'INVALID-STALLED 6112: STALLED: virtual clock frozen at 42524 s' && ok "stalled row printed prominently" || bad "stalled: $out2"
+rm -rf "$A/level.x-sorc-b-recert-6112"
 echo "$out" | grep -q 'running: 2/48 samples' && ok "soak sample count" || bad "soak: $out"
 echo "$out" | grep -q 'samples 30/48' && ok "Mac sample count" || bad "mac: $out"
 echo "$out" | grep -q '#1 failed' && ok "mergeq failed list" || bad "mergeq: $out"
@@ -50,4 +54,6 @@ out=$(FAKE_MAC="printf 'N=48\nLAST=l\nSTOP=s\nVERDICT=v\n'" run)
 echo "$out" | grep -q 'wait: the drain ends at 08:30' && ok "next: wait while drain alive" || bad "next drain: $out"
 out=$(FAKE_STATE=$T/none run)
 echo "$out" | grep -q 'night UNKNOWN' && echo "$out" | grep -q 'no run folders yet' && echo "$out" | grep -q 'no night state' && ok "no state: nothing guessed" || bad "no state: $out"
+out=$(PT_FORCE_FALLBACK=1 MORNING_STATE=$T/none MORNING_LOADAVG=$T/load MORNING_AGENTS="sh $T/agents.cmd" MORNING_MERGEQ="cat $T/mq.txt" MORNING_SYSTEMCTL=$T/systemctl MORNING_G3_DIR=$T/g3 "$M" 2>&1)
+echo "$out" | grep -qE '^== morning.*[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} EST' && ok "portable date and nproc helpers (fallback path) in the banner" || bad "fallback banner: $out"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

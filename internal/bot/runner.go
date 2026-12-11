@@ -120,6 +120,11 @@ type control struct {
 // Runner is the real goals.Runner: a state machine driven by a tick loop on d2.Snapshot. Create it with New, start
 // its goroutine with Run, and hand it to goals.New. See docs/bot.md.
 type Runner struct {
+	probeMu    sync.Mutex // road probe lines (roadprobe.go): once-per-game keys and the last entry verdict per area
+	probeSeen  map[string]bool
+	probeGame  int
+	probeEntry map[int]string
+
 	capParked  atomic.Bool
 	playCap    atomic.Pointer[PlayCapGate] // the play-time cap (playcap.go); nil: none
 	pointsGate atomic.Pointer[func() bool] // who spends points: nil = the bot (pointsgate.go)
@@ -163,6 +168,8 @@ type Runner struct {
 	lootWalk atomic.Bool // true while walkBackLoot runs (LootWalking, for the watch minimap)
 
 	lastStep atomic.Int64 // wall-clock unix nanos of the last finished loop iteration (heartbeat for the d2bot watchdog)
+	noTimeAt time.Time    // noTimeLoop: game time of the last acting step
+	noTimeN  int
 
 	lastLogAt   atomic.Int64  // clock nanos of the last log record (stallguard.go)
 	lastStallAt atomic.Int64  // clock nanos of the last stall line

@@ -54,9 +54,12 @@ const wireTok = "wire-watch-token-1234"
 
 func newWireRig(t *testing.T, class, state string, table watch.MonsterTables) *wireRig {
 	t.Helper()
+	// Cleanups run last-in first-out: the goal manager's TempDir is created first so it is removed last, after the rig's
+	// loops (which place orders through the manager and so write goals.json) have been stopped and joined.
+	m := goalManager(t)
 	ctx, cancel := context.WithCancel(context.Background())
-	t.Cleanup(cancel)
-	w := &wireRig{m: goalManager(t), cancel: cancel, state: state, class: class}
+	w := &wireRig{m: m, cancel: cancel, state: state, class: class}
+	t.Cleanup(func() { cancel(); w.rig.Wait() })
 	w.life.Store(100)
 	lo := ladderOptions{on: true, watch: true, viewAddr: "127.0.0.1:0", answerAddr: "127.0.0.1:0", watchToken: wireTok,
 		currencyDir: filepath.Join(state, "currency"), monsters: table,
