@@ -314,6 +314,7 @@
 | prnext3 | in-progress | - | `docs/research/prnext3-council-rounds-2026-12-11.md`<br>`docs/upstream/drafts/council-rounds.md`<br>`docs/research/data/prnext3-*.txt`<br>`tools/emu/pn3_*`<br>`tools/emu/council_rounds.expect` | - |
 | 57900 | proposed | - | `docs/research/levelplan-four-classes-2026-12-11.md` | - |
 | councilverify | in-progress | - | `docs/probes/council-rounds-verification-2026-12-11.md`<br>`docs/probes/data/councilverify/` | - |
+| councilfix | in-progress | - | `docs/upstream/drafts/council-rounds.md`<br>`docs/research/prnext3-council-rounds-2026-12-11.md`<br>`tools/emu/cf_council.py`<br>`tools/emu/cf_run.sh` | - |
 | handoff2 | in-progress | - | `docs/process/coordinator-handoff-2026-12-11.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -384,6 +385,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c48a918bb 12-11 04:31 `Merge agent/councilfix: Merge branch 'main' into councilfix` (councilfix)
+- 713267543 12-11 04:29 `Merge branch 'main' into councilfix` (-)
 - 94c33c0c7 12-11 04:26 `Merge agent/w-lastchar: Merge branch 'main' into w-lastchar` (w-lastchar)
 - bd70a0f85 12-11 04:22 `Merge branch 'main' into w-lastchar` (-)
 - c896edcff 12-11 04:22 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
@@ -392,6 +395,4 @@
 - 20d72154d 12-11 04:09 `Merge agent/w-rogue: Merge origin/main` (w-rogue)
 - 39e2ec2ed 12-11 04:03 `Merge origin/main` (-)
 - 381ceb621 12-11 03:52 `Merge agent/w-nofallback: Merge origin/main` (w-nofallback)
-- 521418334 12-11 03:47 `Merge origin/main` (-)
-- 7986b53a4 12-11 03:42 `Merge agent/drillrows: Merge origin/main` (drillrows)
 <!-- statusgen:end -->
