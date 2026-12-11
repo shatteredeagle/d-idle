@@ -229,6 +229,7 @@
 | nightready | proposed | - | `docs/probes/night-readiness-2026-12-10.md` | - |
 | stashany | proposed | - | `docs/ui/redesign-2026-11-14/stash-anywhere.md` | - |
 | decomp75 | in-progress | - | `docs/research/decomp75-hop-words-2026-12-10.md`<br>`tools/emu/d75_q14.py`<br>`tools/emu/d75_sel14.py`<br>`tools/emu/d75_block.py`<br>`tools/emu/d75_row.py`<br>`tools/emu/d75_run.sh` | - |
+| w-act3 | in-progress | - | `internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go` | - |
 | sealcheck | proposed | - | `docs/research/wseals-rule-check-2026-12-10.md` | - |
 | heldint | proposed | - | `docs/probes/held-integration-2026-12-10.md` | - |
 | clvl30 | proposed | - | `docs/research/past-clvl30-continuation-2026-12-10.md` | - |
@@ -269,6 +270,7 @@
 | prwatch | proposed | - | `docs/upstream/drafts/baal-credit-pr1041.md` | - |
 | uifair | proposed | - | `docs/research/ui-fair-pixel-compare-2026-12-10.md`<br>`docs/research/data/ui-fair`<br>`experiments/uifair` | - |
 | gidfix | proposed | - | `docs/research/decomp78-correction-2026-12-10.md`<br>`docs/research/decomp78-gidbinn-2026-12-10.md`<br>`docs/research/gidpr-gidbinn-verdict-2026-12-10.md`<br>`docs/upstream/drafts/gidbinn-drop-trigger.md`<br>`docs/research/next-upstream-prs-2026-12-10.md`<br>`tools/emu/d78_gid.py` | - |
+| w-act3b | in-progress | - | `internal/boss/run.go`<br>`internal/boss/script.go`<br>`internal/boss/act3.go`<br>`internal/boss/act3_test.go`<br>`cmd/d2bot/objects.go`<br>`cmd/d2bot/objects_stairs_test.go`<br>`internal/task/act3.go`<br>`internal/task/act3_test.go`<br>`internal/bot/campsim_objects_test.go`<br>`backlog/tasks/task-42500 - w-act3-Council-roster-345-345-346-and-the-Durance-stairs-click.md` | - |
 | prnext | in-progress | - | `docs/research/pn-meshif-boat-landing-2026-12-10.md`<br>`docs/upstream/drafts/meshif-boat-landing.md`<br>`docs/research/data/pn-act-hop-expect.txt`<br>`tools/emu/pn_spawns.py`<br>`tools/emu/pn_meshif.py` | - |
 | briefv2 | proposed | - | `docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md`<br>`docs/process/cut-0.1.7-owner-brief-2026-12-10.md` | - |
 | cut019plan | proposed | - | `docs/process/cut-0.1.9-stack-plan-2026-12-10.md` | - |
@@ -281,6 +283,10 @@
 | gearplan | in-progress | - | `docs/research/gear-cache-schema2-plan-2026-12-10.md` | - |
 | sme3145 | proposed | - | `docs/research/clvl31-45-sme-answers-2026-12-10.md` | - |
 | past30gap | proposed | - | `docs/research/farmband-past30-gap-2026-12-10.md` | - |
+| fcodesign | proposed | - | `docs/research/flutter-codesign-recipe-2026-12-10.md`<br>`experiments/flutter-mac/resign-adhoc.sh` | - |
+| readme016 | proposed | - | `README.md` | - |
+| drillsteps | proposed | - | `docs/process/update-drill-neo-install-steps-2026-12-10.md` | - |
+| cut018plan | proposed | - | `docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | fidprobe-vendor | proposed | - | `internal/fidvendor`<br>`docs/research/fidelity-vendor-probe.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -351,14 +357,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 956cc5c27 12-10 23:04 `Merge agent/flutterpack: Merge branch 'main' into flutterpack` (flutterpack)
-- 1b1b04669 12-10 23:03 `Merge branch 'main' into flutterpack` (-)
-- 1b339057b 12-10 22:59 `Merge agent/past30gap: past30gap: farm band gap doc and farmgates card` (past30gap)
-- 4103177ec 12-10 22:50 `Merge agent/sme3145: Merge branch 'main' into sme3145` (sme3145)
-- 872897d94 12-10 22:49 `Merge branch 'main' into sme3145` (-)
-- efd07b1df 12-10 22:48 `Merge agent/gearplan: gearplan: gear cache schema 2 plan (docs only)` (gearplan)
-- 20237656e 12-10 22:47 `Merge branch 'main' into gearplan` (-)
-- 8dc36e942 12-10 22:35 `Merge agent/w-act4: Merge branch 'main' into w-act4` (w-act4)
-- f0599446d 12-10 22:34 `Merge branch 'main' into w-act4` (-)
-- 66de185f6 12-10 22:34 `Merge agent/slintpack: Merge branch 'main' into slintpack` (slintpack)
+- fc41ef2ad 12-10 23:50 `Merge agent/cut018plan: Merge branch 'main' into cut018plan` (cut018plan)
+- c62a9dc4a 12-10 23:49 `Merge branch 'main' into cut018plan` (-)
+- 92a1d85d0 12-10 23:41 `Merge agent/drillsteps: docs-only: owner steps to install 0.1.5 on the Neo for the update drill` (drillsteps)
+- 7f9a59ddb 12-10 23:41 `Merge agent/readme016: README download section: 0.1.6 rc (docs only)` (readme016)
+- e12a303b8 12-10 23:39 `Merge branch 'main' into drillsteps` (-)
+- 417b13cb7 12-10 23:39 `Merge branch 'main' into readme016` (-)
+- bf02c1480 12-10 23:31 `Merge agent/w-act3b: Merge branch 'main' into w-act3b` (w-act3b)
+- 1a6574feb 12-10 23:30 `Merge branch 'main' into w-act3b` (-)
+- c0c062ded 12-10 23:20 `Merge agent/fcodesign: Merge branch 'main' into fcodesign` (fcodesign)
+- 18753e6c4 12-10 23:19 `Merge branch 'main' into fcodesign` (-)
 <!-- statusgen:end -->

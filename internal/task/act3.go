@@ -21,6 +21,7 @@ const (
 	FlayerDungeon3 Area = 91
 	KurastSewers2  Area = 93
 	RuinedTemple   Area = 94
+	Durance1       Area = 100
 	Durance2       Area = 101
 	Durance3       Area = 102
 	Fortress       Area = 103
@@ -230,6 +231,11 @@ func khalimNodes() []Node {
 		{Step: StepWaypoint(id(q, "wp"), Travincal, done)},
 		{Step: withReady(StepTravelA2(id(q, "to"), "Go to Travincal", Travincal, func(w World) bool { return done(w) || w.Items[ItemWill] == 0 }), gate(24, "the orb needs clvl 24"))},
 		req(Node{Step: smash}, id(q, "to")),
+		// V decomp74 B3: smashing the orb does not move the hero; the stairs (object 386) open about 9 s later and nothing
+		// else clicks them. The adapter waits for the stairs to become operable.
+		req(Node{Step: StepInteract(id(q, "stairs"), "Take the Durance stairs", "Durance stairs",
+			func(w World) bool { return w.Area != Travincal },
+			func(w World) bool { return w.Area == Travincal && w.Items[ItemOrbSmashed] > 0 })}, id(q, "orb")),
 	}
 }
 
