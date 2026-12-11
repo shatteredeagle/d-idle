@@ -22,6 +22,7 @@ owns:
   - "docs/research/data/ui-mac-raylib/**"
 exclusive: []
 contracts: []
+result: "C raylib 5.5 window on the lab M4 Mac (built there from source in seconds) draws Live + quest strip + Vault grid with tooltip and a fragment-shader halo from the real watch API with SSE. Measured: first paint 193 to 215 ms, RSS 100 MB flat, bundle 1.96 MB (0 symlinks, ad-hoc codesign strict OK), scroll p50 13.2 / p95 14.4 ms after a batching rewrite (44 ms before), idle 1.5 percent CPU with event waiting but 32 percent with the stock loop, glow 32 percent CPU / about 90 percent GPU while animating (gate not met), pixels vs Linux 6 to 7 percent differing, over 2 levels 0.0001 percent. GL 4.1 Metal translation; no accessibility, no layout, no text input; Quests board not built. Verified on the 1x lab Mac, not on a Retina panel."
 ---
 
 ## Description
