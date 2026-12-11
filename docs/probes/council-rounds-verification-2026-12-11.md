@@ -45,7 +45,18 @@ Game side: the author's oracle as is (`pn3_run.sh`, 13 s) reproduces the committ
 
 d2d side: a fresh `git archive` of `1c2249909` on the worker host, configured Release with tests, building only `test_council_rounds`, `test_temple_log`, `test_council_a1` and `test_council_s1` at nice 19. Only `act3.cpp` and `quests_act3.hpp` were swapped per variant. `D2_REQUIRE_DATA=1` with the real data.
 
-RESULTS_TABLE
+| Variant | Result (161 rows, 483 checks) | Author's number |
+|---|---|---|
+| after (tip `1c2249909`) | **0** mismatches (run twice, before and after the mutants) | 0 |
+| before (parent `953ef361b` act3.cpp + quests_act3.hpp, the tip's test) | **241** | 241 |
+| M1 recount only while the flail round is open (snapshot) | 35 | 35 |
+| M2 `each_player` with the killer's act (killer's level only) | 57 | 57 |
+| M3 flail round ends at the first death | 204 | 204 |
+| M4 (mine) every player in the game, but the killer's act for all | 57 | - |
+| M5 (mine) Khalim's Will bit ignored | 81 (e.g. `khalim` alone: d2d `qf1`/`box`, game nothing) | - |
+| `test_temple_log`, `test_council_a1`, `test_council_s1` on the tip | pass | - |
+
+All V run. M4 shows the per-player act matters on its own: the Act 3 town (75) and Act 2 town (40) rows catch it. Each claimed sub-rule (per-player act, whole-game walk, recount until both rounds are done, landed-gated close, Khalim bit) is pinned by rows that fail when it is broken.
 
 ## 5. Attack (7): single-player and adjacent behaviour (V run, V read)
 
@@ -67,7 +78,7 @@ RESULTS_TABLE
 
 ## 7. Minimal, one topic, review-proof
 
-- Diff: `act3.cpp` (+16/-4), `quests_act3.hpp` (+24/-?), test, expect file, one CMake line. One topic (the two rounds' counting and closing). V read.
+- Diff: `act3.cpp` (+12/-4), `quests_act3.hpp` (+17/-7), test, expect file, one CMake line. One topic (the two rounds' counting and closing). V read.
 - No private paths, hostnames or names in the diff, the test or the expect file (grep). Commits are authored with the owner's noreply identity, trailer `Agent: Claude Code`. V read.
 - Reproduction: the test needs the MPQ data; without it the test skips, and with `D2_REQUIRE_DATA=1` it fails, as the draft says. The oracle script is not in the PR tree, so a reviewer cannot regenerate the expect file without our rig (state it; it is the same arrangement as the earlier PRs).
 
