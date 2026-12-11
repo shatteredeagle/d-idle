@@ -88,6 +88,9 @@ def main():
         e.call(0x54d750, packet, 13, ecx=game, edx=player)
         ox, oy = e.s32(lvl + 0x1c), e.s32(lvl + 0x20)
         print(f"seed {seed} class {cls} act {actno}: level origin {ox},{oy}; calls {out}")
+        mv = [c for c in out if c[0] == "move"]
+        if len(mv) == 1:
+            print(f"expect {cls} {seed} {mv[0][2] - 5 * ox} {mv[0][3] - 5 * oy}")
 
 
 main()
