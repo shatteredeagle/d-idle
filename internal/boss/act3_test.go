@@ -178,3 +178,27 @@ func TestRunCouncilKillsSpawnedRosterWithoutIdling(t *testing.T) {
 		})
 	}
 }
+
+// A company unit (no super unique number) and a leader of the same class are both alive, company listed first: the
+// leader must be picked, for both Council classes (V: leaders are SU 26/29 class 345, SU 27 class 346).
+func TestCouncilPicksLeaderOverCompany(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		class int
+		su    int
+	}{{NameCouncil, ClassCouncil1, 26}, {NameCouncil2, ClassCouncil1, 29}, {NameCouncil3, ClassCouncil2, 27}} {
+		r := &runner{s: Act3()[tc.name]}
+		v := View{Monsters: []Mon{
+			{ID: 1, Class: tc.class, UniqueNo: -1, Mode: 2},
+			{ID: 2, Class: tc.class, UniqueNo: tc.su, Name: "Leader", Mode: 2},
+		}}
+		m, ok := r.find(v)
+		if !ok || m.ID != 2 {
+			t.Fatalf("%s: picked %+v ok=%v, want the leader (ID 2)", tc.name, m, ok)
+		}
+		v.Monsters[1].Mode = 12 // leader dead: the company unit is still a valid fallback
+		if m, _ := r.find(v); m.ID != 1 {
+			t.Fatalf("%s: dead leader hid the live company unit: %+v", tc.name, m)
+		}
+	}
+}
