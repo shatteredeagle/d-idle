@@ -401,6 +401,7 @@
 | tapsign | proposed | - | `docs/probes/tapskip-xp-sign-2026-12-11.md` | - |
 | probes | proposed | - | `internal/bot/roadprobe.go`<br>`internal/bot/roadprobe_test.go`<br>`internal/bot/waypoints.go`<br>`internal/bot/loop.go`<br>`internal/bot/observe.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/runner.go` | - |
 | barracksdata | proposed | - | `docs/sme/monastery-road-monsters-normal-2026-12-11.md` | - |
+| dayreport | proposed | - | `docs/process/day-report-2026-12-11.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -465,6 +466,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 318a2af25 12-11 16:50 `Merge agent/dayreport: Merge branch 'main' into dayreport` (dayreport)
+- 0d5d9dcc6 12-11 16:49 `Merge branch 'main' into dayreport` (-)
 - af6ba0a2f 12-11 16:36 `Merge agent/quiet-pub: quietpub: gaming-mode flag for the non-essential timers` (quiet-pub)
 - 0c38be288 12-11 16:35 `Merge agent/probes: Merge branch 'main' into probes` (probes)
 - 56da7a920 12-11 16:34 `Merge branch 'main' into quiet-pub` (-)
@@ -473,6 +476,4 @@
 - 501ba21c3 12-11 16:32 `Merge agent/barracksdata: barracksdata: Monastery road monsters Normal (docs-only)` (barracksdata)
 - 1452f0fa3 12-11 16:32 `Merge agent/tapsign: tapsign: tapskip XP sign (docs only)` (tapsign)
 - 50e3d35c6 12-11 16:29 `Merge branch 'main' into 62602` (-)
-- 78e9eab2c 12-11 16:29 `Merge branch 'main' into barracksdata` (-)
-- 65eb3a80d 12-11 16:29 `Merge branch 'main' into tapsign` (-)
 <!-- statusgen:end -->

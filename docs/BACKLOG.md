@@ -2853,6 +2853,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - potionq: potion study open questions (TASK-62602, merged 2026-12-11, acceptance 1 of 1): Docs only, from logs, not run live: 6111 stalled at 03:05 (exclude after); Akara heal restores mana (verified in 12 visits). <!--sg:agent/potionq-->
 - probes: road and waypoint probe lines (TASK-65221, merged 2026-12-11, acceptance 2 of 2): Logging only, unit-tested (bot package green), not live. New lines: waypoint: touch skipped, waypoint: active, road: entry, road: chicken, road: death; each once per key per game; no decision reads them. <!--sg:agent/probes-->
 - quietpub: gaming-mode flag for the non-essential timers (TASK-65219, merged 2026-12-11, acceptance 2 of 2): tools/gaming-mode (on/off/status/dropins) with shell test and a night-precheck WARN row; drop-ins pass systemd-analyze verify but are not applied; not live-checked <!--sg:agent/quiet-pub-->
+- dayreport: one-page day report for the owner, 2026-12-11 (TASK-67300, merged 2026-12-11, acceptance 1 of 1): docs only; one-page owner day report built from the coordinator log, main history and the PR list; nothing run live <!--sg:agent/dayreport-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
