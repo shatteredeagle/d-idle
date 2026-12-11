@@ -75,7 +75,8 @@ func (a *QuestsAPI) Handler() http.Handler {
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
-		writeJSON(w, 200, d.View())
+		v := d.View()
+		writeJSON(w, 200, questsReply{View: v, Words: questWordsOf(v)})
 	}))
 }
 

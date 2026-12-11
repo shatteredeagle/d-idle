@@ -196,8 +196,10 @@ func (h *Hub) events(w http.ResponseWriter, r *http.Request) {
 		case <-ka.C:
 			fmt.Fprint(w, ": keepalive\n\n")
 		case <-ch:
+			prev := seq
 			seq, ch = h.Changed()
-			fmt.Fprintf(w, "event: change\nid: %d\ndata: {\"schema\":\"watch.event/1\",\"seq\":%d}\n\n", seq, seq)
+			tp, _ := json.Marshal(h.topicsSince(prev))
+			fmt.Fprintf(w, "event: change\nid: %d\ndata: {\"schema\":\"watch.event/1\",\"seq\":%d,\"topics\":%s}\n\n", seq, seq, tp)
 		}
 		fl.Flush()
 	}

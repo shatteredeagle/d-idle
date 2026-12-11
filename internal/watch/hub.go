@@ -94,6 +94,7 @@ type Hub struct {
 	mu      sync.Mutex
 	seq     uint64
 	ch      chan struct{}
+	topics  [topicRing]topicRec // the topics of the last bumps, for the SSE change event
 	recs    map[int]*thoughtRec
 	extras  []extra
 	nextX   int
@@ -174,11 +175,49 @@ func (h *Hub) rel(t time.Duration) float64 { return secs(t - h.base) }
 func (h *Hub) SetAnswerPort(p int)  { h.cfg.AnswerPort = p }
 func (h *Hub) SetFrameURL(u string) { h.cfg.FrameURL = u }
 
-// notifyLocked wakes everybody waiting on Changed.
-func (h *Hub) notifyLocked() {
+// Topics a change event names (docs/watch.md). They are a hint of which views to re-read; a bump whose topic is not
+// listed (the vault and quest panels change without a bump) is not announced, so a client keeps its slow refresh.
+const (
+	TopicHero   = "hero"
+	TopicGlance = "glance"
+	TopicOrders = "orders"
+)
+
+const topicRing = 64
+
+type topicRec struct {
+	seq    uint64
+	topics string // the topic that bumped this seq
+}
+
+// notifyLocked wakes everybody waiting on Changed; topic says which view changed.
+func (h *Hub) notifyLocked(topic string) {
 	h.seq++
+	h.topics[h.seq%topicRing] = topicRec{h.seq, topic}
 	close(h.ch)
 	h.ch = make(chan struct{})
+}
+
+// topicsSince lists, sorted and without repeats, the topics of the bumps after seq up to now. When more than the ring
+// happened in between it returns all of them.
+func (h *Hub) topicsSince(seq uint64) []string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.seq-seq >= topicRing {
+		return []string{TopicGlance, TopicHero, TopicOrders}
+	}
+	set := map[string]bool{}
+	for s := seq + 1; s <= h.seq; s++ {
+		if r := h.topics[s%topicRing]; r.seq == s {
+			set[r.topics] = true
+		}
+	}
+	out := make([]string, 0, len(set))
+	for t := range set {
+		out = append(out, t)
+	}
+	sort.Strings(out)
+	return out
 }
 
 // Seq is the change counter every GET response carries.
@@ -218,7 +257,7 @@ func (h *Hub) onEvent(e decide.Event) {
 			text: fmt.Sprintf("Too late: you answered \"%s\" after the question faded, so I carried on and nothing was counted.", q)})
 	case decide.EvThoughtFaded, decide.EvRevoked:
 	}
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 type snapshot struct {
@@ -308,7 +347,7 @@ func (h *Hub) Event(kind string, v ladder.ThoughtView, detail string) {
 			}
 		}
 	}
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 // Reply implements ladder.AnswerSource. The ladder asks once, at the moment a thought is first shown, and a person
@@ -437,7 +476,7 @@ func (h *Hub) Activity(kind, label string) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.up.set(h.cfg.Clock.Now(), kind, safeText(label, 80))
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 // Note puts a line in the feed and the journal: kind "idle" (the hero talks), "story" or "incident". ruleKeys name the
@@ -455,7 +494,7 @@ func (h *Hub) Note(kind, text string, ruleKeys ...string) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	h.addExtraLocked(extra{kind: kind, text: text, rules: append([]string(nil), ruleKeys...)})
-	h.notifyLocked()
+	h.notifyLocked(TopicGlance)
 }
 
 // Incident is Note("incident", ...).
@@ -543,7 +582,7 @@ func (h *Hub) Give(r OrderRequest) (Order, error) {
 	rec := o
 	h.orders = append(h.orders, &rec)
 	h.addExtraLocked(extra{kind: "order", text: "Order given: " + o.Text})
-	h.notifyLocked()
+	h.notifyLocked(TopicOrders)
 	h.mu.Unlock()
 	if h.cfg.Orders != nil {
 		if err := h.cfg.Orders.Order(o); err != nil {
@@ -617,7 +656,7 @@ func (h *Hub) OrderState(id int, state, note string) {
 			}
 		}
 		h.addExtraLocked(extra{kind: "order", text: orderLine(*o, state)})
-		h.notifyLocked()
+		h.notifyLocked(TopicOrders)
 	}
 }
 

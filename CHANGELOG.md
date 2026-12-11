@@ -46,6 +46,36 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- docs only: Council rounds r2 re-verification (PASS WITH CHANGES, text only) <!--sg:agent/councilverify2-->
+- docs-only: diagnosis of the h6 Blood Raven tripwire aborts (soaks E, G) <!--sg:agent/h6diag-->
+- lp4fix2: card 58301 (docs-only correction of the lp4 cap-break counts) <!--sg:agent/lp4fix2-->
+- g1val: Group 1 main validation record <!--sg:agent/g1val-->
+- Merge branch 'main' into apiadd <!--sg:agent/w-apiadd-->
+- Merge branch 'main' into councilfix <!--sg:agent/councilfix-->
+- Merge branch 'main' into w-lastchar <!--sg:agent/w-lastchar-->
+- Merge branch 'main' into handoff2 <!--sg:agent/handoff2-->
+- Merge origin/main <!--sg:agent/w-rogue-->
+- Merge origin/main <!--sg:agent/w-nofallback-->
+- Merge origin/main <!--sg:agent/drillrows-->
+- Merge branch 'main' into baalrestart <!--sg:agent/w-baalrestart-->
+- councilverify: Council rounds PR verification, PASS WITH CHANGES (docs only) <!--sg:agent/councilverify-->
+- Merge origin/main <!--sg:agent/w-routetable-->
+- Merge branch 'main' into w-dualwield <!--sg:agent/w-dualwield-->
+- Merge branch 'main' into prnext3 <!--sg:agent/prnext3-->
+- 57900: lp4 cap-count correction (docs only) <!--sg:agent/lp4fix-->
+- Merge branch 'main' into TASK-57600 <!--sg:agent/lp4sme-->
+- Merge branch 'main' into resistq <!--sg:agent/resistq-->
+- Merge branch 'main' into whywait <!--sg:agent/w-whywait-->
+- Merge branch 'main' into lp4 <!--sg:agent/lp4-->
+- Merge branch 'main' into nophone <!--sg:agent/w-nophone-->
+- notes018e: reconcile 0.1.8 release draft (docs only) <!--sg:agent/notes018e-->
+- Merge origin/main <!--sg:agent/w-tidy1-->
+- Merge branch 'main' into wpark <!--sg:agent/w-park-->
+- mercprice: 360 hire price impossible, real ranges (docs only) <!--sg:agent/mercprice-->
+- Merge branch 'main' into wstairs <!--sg:agent/w-stairs-->
+- hirereader: merc hire window reader trace and spec (docs only) <!--sg:agent/hirereader-->
+- Merge branch 'main' into gidgfix <!--sg:agent/gidgfix-->
+- Merge branch 'main' into gatepre <!--sg:agent/gatepre-->
 - Merge origin/main <!--sg:agent/w-seals-->
 - Merge origin/main <!--sg:agent/w-act5-->
 - Merge branch 'main' into ideas4 <!--sg:agent/ideas4-->

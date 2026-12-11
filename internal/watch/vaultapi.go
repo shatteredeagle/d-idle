@@ -996,6 +996,7 @@ type VaultDetail struct {
 	Where   map[string]string      `json:"where,omitempty"`
 	Lines   []string               `json:"lines"`
 	Actions map[string]VaultAction `json:"actions"`
+	TipView *TipView               `json:"tipView,omitempty"` // the finished tooltip (tipview.go), for clients that do not port the page's JS
 }
 
 type VaultAction struct {
@@ -1035,7 +1036,8 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 		}
 		return VaultAction{OK: true}
 	}
-	return VaultDetail{Schema: vaultSchema, Item: it, Where: w, Lines: lines, Actions: map[string]VaultAction{
+	tv := tipViewOf(it)
+	return VaultDetail{Schema: vaultSchema, Item: it, Where: w, Lines: lines, TipView: &tv, Actions: map[string]VaultAction{
 		"pin":     off(!r.Pin, "already pinned"),
 		"unpin":   off(r.Pin, "not pinned"),
 		"discard": off(true, ""),
