@@ -441,6 +441,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 25f3885d6 12-11 14:01 `Merge agent/oraclenight2: docs: oracle rerun plan open-PR limit and imbue claim wording` (oraclenight2)
+- fba7bce4c 12-11 14:00 `Merge branch 'main' into 65200` (-)
 - ea719db6e 12-11 13:51 `Merge agent/pitdata: Merge branch 'main' into pitdata` (pitdata)
 - f4ff566ae 12-11 13:51 `Merge agent/gatesdesign: gatesdesign: farm gates extension design note (docs only)` (gatesdesign)
 - 45ec173a3 12-11 13:51 `Merge agent/imbuetext2: Merge branch 'main' into imbuetext2` (imbuetext2)
@@ -449,6 +451,4 @@
 - e21c90d0b 12-11 13:48 `Merge branch 'main' into imbuetext2` (-)
 - 4314611a1 12-11 13:45 `Merge agent/precheck: Merge branch 'main' into precheck` (precheck)
 - 5d5b5ca9c 12-11 13:44 `Merge branch 'main' into precheck` (-)
-- dadaf9e3f 12-11 13:42 `Merge agent/lifegate: lifegate: prior art for the Tamoe/Pit 2 band life gate (docs only)` (lifegate)
-- 1755daa26 12-11 13:41 `Merge branch 'main' into lifegate` (-)
 <!-- statusgen:end -->
