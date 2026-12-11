@@ -325,7 +325,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ca9331362 12-10 20:17 `Merge agent/slintrisk: Merge branch 'main' into slintrisk` (slintrisk)
 - 9bfd96524 12-10 20:17 `Merge agent/flutmac: Merge branch 'main' into flutmac` (flutmac)
+- a9ec4cdc2 12-10 20:16 `Merge branch 'main' into slintrisk` (-)
 - 0d6d109b0 12-10 20:16 `Merge branch 'main' into flutmac` (-)
 - 6f0efb032 12-10 20:16 `Merge agent/notes018d: Merge branch 'main' into notes018d` (notes018d)
 - 6bae2374a 12-10 20:15 `Merge branch 'main' into notes018d` (-)
@@ -333,6 +335,4 @@
 - 722f9bd9e 12-10 20:06 `Merge branch 'main' into macbundle` (-)
 - c82b36032 12-10 20:03 `Merge agent/bakecmp: Merge branch 'main' into bakecmp` (bakecmp)
 - 791e9b663 12-10 20:02 `Merge branch 'main' into bakecmp` (-)
-- a9b9b9ef7 12-10 20:02 `Merge agent/guirun: Merge branch 'main' into guirun` (guirun)
-- 58227d86b 12-10 20:01 `Merge branch 'main' into guirun` (-)
 <!-- statusgen:end -->
