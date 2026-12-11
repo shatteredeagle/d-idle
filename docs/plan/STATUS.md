@@ -377,7 +377,10 @@
 | imbuetext2 | proposed | - | `docs/upstream/drafts/imbue-staff-mods.md` | - |
 | pitdata | proposed | - | `docs/sme/pit-tamoe-monsters-normal-2026-12-11.md` | - |
 | gatesdesign | proposed | - | `docs/research/farm-gates-extension-design-2026-12-11.md` | - |
+| morningafter | proposed | - | `docs/process/morning-after-2026-12-12.md` | - |
+| mercalive | proposed | - | `docs/probes/merc-alive-wiring-2026-12-11.md` | - |
 | xpreconcile | proposed | - | `docs/sme/xp-reconcile-2026-12-11.md` | - |
+| campaignflake | in-progress | - | `internal/bot/task_test.go` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -442,14 +445,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b3d2ce72 12-11 14:14 `Merge agent/campaignflake: Merge branch 'main' into campaignflake` (campaignflake)
+- 9853ee800 12-11 14:12 `Merge branch 'main' into campaignflake` (-)
+- 62b501d8a 12-11 14:09 `Merge agent/mercalive: Merge branch 'main' into mercalive` (mercalive)
+- 785e25c60 12-11 14:07 `Merge branch 'main' into mercalive` (-)
+- 53855884a 12-11 14:05 `Merge agent/morningafter: Merge branch 'main' into morningafter` (morningafter)
+- e724bcbf9 12-11 14:04 `Merge branch 'main' into morningafter` (-)
 - b0e7716ad 12-11 14:01 `Merge agent/xpreconcile: docs-only: XP/h reconcile, Tamoe/Pit 2 band verdict` (xpreconcile)
 - 25f3885d6 12-11 14:01 `Merge agent/oraclenight2: docs: oracle rerun plan open-PR limit and imbue claim wording` (oraclenight2)
 - 53aa8eb2d 12-11 14:00 `Merge branch 'main' into xpreconcile` (-)
 - fba7bce4c 12-11 14:00 `Merge branch 'main' into 65200` (-)
-- ea719db6e 12-11 13:51 `Merge agent/pitdata: Merge branch 'main' into pitdata` (pitdata)
-- f4ff566ae 12-11 13:51 `Merge agent/gatesdesign: gatesdesign: farm gates extension design note (docs only)` (gatesdesign)
-- 45ec173a3 12-11 13:51 `Merge agent/imbuetext2: Merge branch 'main' into imbuetext2` (imbuetext2)
-- a5e9d206f 12-11 13:48 `Merge branch 'main' into pitdata` (-)
-- fb1276b57 12-11 13:48 `Merge branch 'main' into gatesdesign` (-)
-- e21c90d0b 12-11 13:48 `Merge branch 'main' into imbuetext2` (-)
 <!-- statusgen:end -->
