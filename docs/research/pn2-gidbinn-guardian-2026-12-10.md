@@ -45,7 +45,7 @@ Output: [data/pn2-gidpack-game.txt](data/pn2-gidpack-game.txt) (450 lines). Summ
 | Nightmare | 40 | 2 | 28 / 24 / 28 / 30 |
 | Hell | 41 | 3 | 22 / 32 / 25 / 30 |
 
-117 champions of 450 = 26 percent against a table chance of 20: seeds 1..150 are consecutive game seeds and the low bits of the unit seeds are correlated; I take the SET of outcomes, not the rate, as the claim (W3).
+117 champions of 450 = 26 percent against a table chance of 20: the rate is the sampling of the emulator's unit seeds, not the rule (W3); the claim is the rule and the per-seed identity.
 
 ## 3. d2d side (V run)
 
@@ -60,7 +60,7 @@ Output: [data/pn2-gidpack-d2d-before.txt](data/pn2-gidpack-d2d-before.txt), [dat
 | D1 | guardian goes through the champion roll (about 20 percent by the table) | never a champion | V run both | yes, the test above |
 | D2 | unique mods rolled: 1 + difficulty | none (`{}`) | V run both | yes |
 | D3 | pack 3 to 6 (`rand(4) + 3`), none for a champion | 2 to 7, always | V run both | yes |
-| D4 | the pack and mods draw from the leader's own seed after its look and life roll | the quest's `fight.rng` | V read | no per-seed differential (needs the game seed state and `FUN_005b2f20`'s draws mirrored); the set differential is what is claimed |
+| D4 | the pack and mods draw from the leader's own seed after its look and life roll | the quest's `fight.rng` | V read | per-seed differential 450 of 450 rows (gidgfix, V run) |
 | D5 | fetishes take the leader's mods' inits (`FUN_0058f380`) | stats without them | V read (`5a2160`), not run on d2d | covered by the same code path in objgroups; a fetish's stats are not compared |
 
 ## 5. PR candidate (local only)
