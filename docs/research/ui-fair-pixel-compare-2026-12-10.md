@@ -1,6 +1,6 @@
 # Fair Mac vs Linux pixel comparison, Slint and Flutter (2026-12-10)
 
-> status: measurement (card uifair, branch agent/uifair). Corrects the Flutter number in [ui-mac-window-flutter-2026-12-10.md](ui-mac-window-flutter-2026-12-10.md) (agent/fluttermac), which compared a Mac Metal render with a Linux software-GL render. Slint half: [ui-mac-window-slint-2026-12-10.md](ui-mac-window-slint-2026-12-10.md) (agent/slintmac). Tags: V = measured here with the command shown, S = secondary or inferred from how the engines are built, U = not verified. No live window on any desktop: Linux runs headless, the Mac was driven over ssh (offscreen, console session untouched).
+> status: measurement (card uifair, branch agent/uifair). Corrects the Flutter number in `ui-mac-window-flutter-2026-12-10.md` (agent/fluttermac, not yet merged), which compared a Mac Metal render with a Linux software-GL render. Slint half: `ui-mac-window-slint-2026-12-10.md` (agent/slintmac). Tags: V = measured here with the command shown, S = secondary or inferred from how the engines are built, U = not verified. No live window on any desktop: Linux runs headless, the Mac was driven over ssh (offscreen, console session untouched).
 
 ## Method (V)
 
