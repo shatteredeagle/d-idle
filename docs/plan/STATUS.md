@@ -301,6 +301,7 @@
 | gatepre | proposed | - | `docs/probes/gate-precheck-group1-2026-12-11.md` | - |
 | gidgfix | in-progress | - | `docs/upstream/drafts/gidbinn-guardian-roll.md`<br>`docs/research/pn2-gidbinn-guardian-2026-12-10.md` | - |
 | mercprice | proposed | - | `docs/research/merc-hire-price-correction-2026-12-11.md`<br>`docs/town.md`<br>`docs/items.md`<br>`docs/research/merc-player-managed-spec-2026-12-10.md`<br>`docs/research/merc-and-sellprompt-2026-12-10.md` | - |
+| notes018e | proposed | - | `docs/releases/0.1.8-draft.md` | - |
 | custom-overlay | deferred | - | `docs/research/custom-overlay-spec.md`<br>`docs/overlay.md`<br>`docs/research/custom-items.md`<br>`internal/overlay/`<br>`internal/data/`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
 | monkgatenav | in-progress | - | `internal/nav/gatedoor.go`<br>`internal/nav/monkgate_test.go` | - |
@@ -370,6 +371,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9de50403b 12-11 02:22 `Merge agent/notes018e: notes018e: reconcile 0.1.8 release draft (docs only)` (notes018e)
+- 15970d98e 12-11 02:19 `Merge branch 'main' into notes018e` (-)
 - 0809e10f0 12-11 02:14 `Merge agent/w-tidy1: Merge origin/main` (w-tidy1)
 - 44c9bb187 12-11 02:07 `Merge origin/main` (-)
 - c0af8e07b 12-11 01:57 `Merge agent/w-park: Merge branch 'main' into wpark` (w-park)
@@ -378,6 +381,4 @@
 - 6129f3fac 12-11 01:52 `Merge branch 'main' into gidgfix` (-)
 - ff56c7855 12-11 01:52 `Merge agent/mercprice: mercprice: 360 hire price impossible, real ranges (docs only)` (mercprice)
 - 71e68dd7d 12-11 01:49 `Merge branch 'main' into mercprice` (-)
-- 0bcf77f64 12-11 01:48 `Merge origin/main` (-)
-- 699323b22 12-11 01:43 `Merge agent/w-stairs: Merge branch 'main' into wstairs` (w-stairs)
 <!-- statusgen:end -->
