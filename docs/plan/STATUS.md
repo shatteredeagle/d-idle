@@ -455,6 +455,7 @@
 | 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
+| palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -518,14 +519,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
 - 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
 - 63a2be5d9 12-11 23:05 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
 - 7cc8de49d 12-11 23:05 `Merge agent/elverify: Merge branch 'main' into elverify` (elverify)
 - ce3ad6137 12-11 23:05 `Merge agent/redprevent: red-main prevention proposal (docs only)` (redprevent)
+- 03c97db10 12-11 23:02 `Merge branch 'main' into palnight` (-)
 - a34707577 12-11 23:02 `Merge branch 'main' into slact1` (-)
 - dde51f701 12-11 23:02 `Merge branch 'main' into handoff2` (-)
 - ac7a9031e 12-11 23:02 `Merge branch 'main' into elverify` (-)
 - 45f85e53a 12-11 23:02 `Merge branch 'main' into redprevent` (-)
-- 75f215c47 12-11 22:45 `Merge agent/winfix5: winfix5: refuse a link over an existing path before symlink; skip remaining Windows-only link tests (fix-forward for red Windows CI)` (winfix5)
-- 37493981e 12-11 22:17 `Merge agent/winfix4: winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI)` (winfix4)
 <!-- statusgen:end -->
