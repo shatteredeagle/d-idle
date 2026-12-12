@@ -507,12 +507,14 @@ docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/morning-after-2026-12-12.md  credit-runner  morningafter
+docs/process/morning-after-2026-12-12.md  credit-runner  nightfix
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
 docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-2026-12-11-commands.md  credit-runner  tapswitch
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  drynote
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  sheetone
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfinal
+docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfix
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  sheetone
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-review-2026-12-11.md  credit-runner  nightreview
@@ -1234,6 +1236,7 @@ tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
+tools/morning.sh  credit-runner  nightfix
 tools/morning.sh  credit-runner  nighttools
 tools/morning.sh  credit-runner  portable
 tools/morning.sh  credit-runner  portable2
@@ -1243,11 +1246,14 @@ tools/morning_test.sh  credit-runner  morning0117
 tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
+tools/night-precheck.sh  credit-runner  nightfix
 tools/night-precheck.sh  credit-runner  precheck
 tools/night-precheck.sh  credit-runner  quietpub
+tools/night-precheck_test.sh  credit-runner  nightfix
 tools/night-precheck_test.sh  credit-runner  precheck
 tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night.sh  credit-runner  longrows
+tools/night.sh  credit-runner  nightfix
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools

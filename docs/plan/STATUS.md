@@ -421,6 +421,7 @@
 | cleanupfix | proposed | - | `cmd/d2bot/`<br>`backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
+| nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -484,6 +485,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4d2561006 12-11 19:00 `Merge agent/nightfix: Merge branch 'main' into nightfix` (nightfix)
+- 5c2e7eac4 12-11 18:59 `Merge branch 'main' into nightfix` (-)
 - 1087c745c 12-11 18:54 `Merge agent/nightreview: Merge branch 'main' into nightreview` (nightreview)
 - d2d607986 12-11 18:53 `Merge branch 'main' into nightreview` (-)
 - e6b5f9c1b 12-11 18:53 `Merge agent/timebudget: Merge branch 'main' into 59906` (timebudget)
@@ -492,6 +495,4 @@
 - d4f02bf71 12-11 18:40 `Merge branch 'main' into cleanupfix` (-)
 - 2d31cfd31 12-11 18:39 `Merge agent/imbueverify: Merge branch 'main' into 59910` (imbueverify)
 - af21369dc 12-11 18:38 `Merge agent/imbueoracle: Merge branch 'main' into imbueoracle` (imbueoracle)
-- bfb8402b7 12-11 18:37 `Merge branch 'main' into 59910` (-)
-- 272a928bd 12-11 18:37 `Merge branch 'main' into imbueoracle` (-)
 <!-- statusgen:end -->
