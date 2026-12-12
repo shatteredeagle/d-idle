@@ -384,6 +384,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-basics.md](contracts/town-basics.md): town-basics contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [upstream-pr.md](contracts/upstream-pr.md): upstream-pr contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [vault-tabs.md](contracts/vault-tabs.md): vault-tabs contract (status: the rules are agreed (user, 2026-11-28); the code follows in the cards of design section 14 behind the...)
+
+`contracts/watch-api/`
+
+- [vq.md](contracts/watch-api/vq.md): GET /api/vault query parameters
 - [coverage.md](coverage.md): Test coverage and unattended-run gaps
 - [currency.md](currency.md): Currencies: registry, ledger and the bank operation (status: implemented offline, 2026-11-06, TASK-62. NOT verified live: nothing here has met a real game. The...)
 - [deathautopsy.md](deathautopsy.md): deathautopsy (archived)
@@ -1192,6 +1196,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [guarded-proposals.md](process/guarded-proposals.md): Guarded-file proposals from the roadmap decisions (2026-10-31) (status: archived 2026-12-03 (governance docs pass, card govdocs): its content was applied to docs/decisions.md and...)
 - [gui-drill-isolation.md](process/gui-drill-isolation.md): GUI drill isolation
 - [hammerdin-support.md](process/hammerdin-support.md): Paladin Hammerdin: what the engine plays, and what a later card must build (status: current (card hammer1, 2026-11-20; Fable roadmap Q8, class 3 after the Sorceress fire build and the...)
+- [handoff-2026-12-12.md](process/handoff-2026-12-12.md): Handoff for Saturday 2026-12-12 (read this first) (status: current, docs only. Written 2026-12-11 evening from the coordinator log (last entry 20:05 EST) and the...)
 - [held-merge-rehearsal-2026-12-10.md](process/held-merge-rehearsal-2026-12-10.md): Held 0.1.8 merge rehearsal, 2026-12-10 (status: one-off record. Rehearsed on a throwaway branch off origin/main (e1fc1b206), never pushed or queued; held...)
 - [hooks.md](process/hooks.md): Hooks (change card `hooks`) (status: current since OpenSpec removal stage 5 (2026-11-04): changecheck and `openspec/` are gone; the pre-push...)
 - [input-verbs2.md](process/input-verbs2.md): Input verbs, second set: buy, sell, waypoint, portal, pickup (Q13, ADR 0021; 2026-11-21) (status: candidate. Fork branch `didle/input-verbs2-20261121` (private remote only, never upstream without the...)
@@ -1413,6 +1418,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [clone-sandbox-2026-11-28.md](probes/clone-sandbox-2026-11-28.md): Clone sandbox pal19, 2026-11-28 (a copy of the canary's played Paladin) (status: record (owner approval 2026-11-28). Tags: V = checked on the worker host today, S = an older doc, U =...)
 - [combat-drills-2026-11-27.md](probes/combat-drills-2026-11-27.md): Combat drill scenarios, lab run commands (2026-11-27) (status: current. Authored offline (card whirlscen); NOT run live. Tags: V verified, S secondary, U unverified.)
 - [combat-foundation-2026-11-21.md](probes/combat-foundation-2026-11-21.md): Combat engine foundation group, 2026-11-21 (status: record of the foundation group of the approved combat engine plan...)
+- [council-follow-up-2026-12-11.md](probes/council-follow-up-2026-12-11.md): Council rounds PR #1051: struct-registry follow-up (2026-12-11) (status: result, card councilfollow. Answers the CodeRabbit nitpick on upstream PR 1051 (bare offsets in...)
 - [council-rounds-final-verification-2026-12-11.md](probes/council-rounds-final-verification-2026-12-11.md): Final verification: the Council rounds PR candidate, r3 (2026-12-11) (status: current (card councilverify3, docs only). Third independent check of the Council rounds PR candidate:...)
 - [council-rounds-reverification-2026-12-11.md](probes/council-rounds-reverification-2026-12-11.md): Re-verification: the Council rounds PR candidate, r2 (2026-12-11) (status: current (card councilverify2, docs only). Independent re-verification of the Council rounds PR candidate...)
 - [council-rounds-verification-2026-12-11.md](probes/council-rounds-verification-2026-12-11.md): Verification: the Council rounds PR candidate (2026-12-11) (status: current (card councilverify, docs only). Independent verification of prnext3 (#2887): trace...)
@@ -1516,6 +1522,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [gridfix-2026-11-28.md](probes/gridfix-2026-11-28.md): Gridfix: out-of-grid goal under `nav.fullGrid`, Countess A/B and nav drill (2026-11-28) (status: current. Card gridfix (TASK-1196). Follows `docs/probes/nav-pair-proof-2026-11-28.md` (which found the...)
 - [gridwhole-2026-11-22.md](probes/gridwhole-2026-11-22.md): gridwhole: is `debug grid 5` whole at arrival? (card gridwhole, 2026-11-22) (status: current. Card `gridwhole` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
 - [group1-main-validation-2026-12-11.md](probes/group1-main-validation-2026-12-11.md): Group 1 main validation, 2026-12-11
+- [healer-stamina-2026-12-11.md](probes/healer-stamina-2026-12-11.md): Healer talk refills stamina in game.exe, not in d2d (decompnext, 2026-12-11) (status: result, card decompnext. Closes the "designed, not run" status of prnext6-scope. Tags: V read (disassembly...)
 - [held-integration-2026-12-10.md](probes/held-integration-2026-12-10.md): Held Group 1 branches: integration check (2026-12-10) (status: one-off check, offline. Scratch merge only; nothing here was queued. Tags: V = verified by running it.)
 - [hero-kit-plan-2026-11-28.md](probes/hero-kit-plan-2026-11-28.md): Hero kits for the dark ledger, 2026-11-28 (reviewer, branch agent/herokit) (status: current. Plan only: nothing was built, flipped, cloned or written to a sandbox; sandbox logs and folders...)
 - [hero14-analysis-2026-11-14.md](probes/hero14-analysis-2026-11-14.md): Hero Doofer (Paladin clvl 14 to 15): why it is poor and slow (2026-11-14) (status: analysis, docs only (task hero14). Tags: V verified (how is said), S secondary, U unverified. No code, no...)
@@ -1692,6 +1699,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [rc-vs-main-engine-diff-2026-12-10.md](probes/rc-vs-main-engine-diff-2026-12-10.md): Engine under test (main) versus the 0.1.6 rc, 2026-12-10
 - [reachtest-triage-2026-12-08.md](probes/reachtest-triage-2026-12-08.md): Reach flags triage (card reachtriage, 2026-12-08) (status: current. Follow-up to card `reachtest` (`internal/reach`, `internal/reach/known_flags.txt`). Offline;...)
 - [readiness-floors-2026-11-24.md](probes/readiness-floors-2026-11-24.md): Readiness floors from game data, not from the SME ballpark (2026-11-24)
+- [recert-stall-diagnosis-2026-12-11.md](probes/recert-stall-diagnosis-2026-12-11.md): Andariel recert drain 12-10/12-11: why the six Sorceress heroes never fought Andariel (status: diagnosis, read-only (no game, no code change). Evidence: the six slot folders...)
 - [recert-time-budget-2026-12-11.md](probes/recert-time-budget-2026-12-11.md): Recert time budget: where the 510 wall minutes went (Sorceress seed 6112), 2026-12-11 (status: current, docs only (card timebudget). Nothing run, no game, no code change. Tags: V = quoted from a log...)
 - [regress1-2026-12-05.md](probes/regress1-2026-12-05.md): regress1: combined no-regression check of the second wave of 2026-12-05 (card TASK-2450) (status: current (card regress1). Tags: V = read from the runner report or a log named here, S = derived from V...)
 - [respec-verb-2026-12-04.md](probes/respec-verb-2026-12-04.md): Probe: the respec verb and the Akara dialog respec on the lab d2d (card respecdriver, 2026-12-04) (status: done. Tags: **V live** (ran on the lab d2d, how said), **S** source or offline test, **U** not run. Both...)
@@ -1700,6 +1708,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [road-guard-catacombs-2026-12-11.md](probes/road-guard-catacombs-2026-12-11.md): Why the Catacombs stay closed at clvl 14-18: the road guard, the recert logs, a counterfactual (2026-12-11) (status: current, docs only (card roadguard, task 65205; the brief asked for id 65700, `new_task.py` gave the next...)
 - [roadmap-refresh-2026-11-28.md](probes/roadmap-refresh-2026-11-28.md): Roadmap refresh 2026-11-28: every row of roadmap-fable.md against main (status: current (card roadfresh, TASK-1123; docs and one read-only script, no game run). Consumer: the...)
 - [route-sweep-first-2026-12-04.md](probes/route-sweep-first-2026-12-04.md): Route sweeps: first run (2026-12-04), built, queued, not yet measured (status: current. Tags: V = seen this run, S = derived/offline, U = not shown. Card sweepnight (TASK-1632)....)
+- [rules-engine-tidy-replay-2026-12-11.md](probes/rules-engine-tidy-replay-2026-12-11.md): Rules engine tidy replay differential, 2026-12-11 (status: probe result for the dark-launch knob `loot.rulesEngineLate` (enable criterion: "tidy stash/drop decisions...)
 - [sandbox-deploy-plan-2026-11-27.md](probes/sandbox-deploy-plan-2026-11-27.md): Sandbox deploy plan, 2026-11-27 (runbook, nothing run) (status: PLAN, docs only. Nothing was deployed, restarted or pruned in writing this. Tags: V = read in code or...)
 - [sandbox-expansion-2026-11-28.md](probes/sandbox-expansion-2026-11-28.md): Sandbox expansion, 2026-11-28 (survey and first new sandboxes) (status: record (agent sandboxes). Owner request 2026-11-28: as many play sandboxes as run RELIABLY, to speed up...)
 - [sandbox-fresh-20261115.md](probes/sandbox-fresh-20261115.md): Sandbox reset to a fresh hero, 2026-11-15 (status: record. Task sandboxfresh. Tags: V = verified in this run, U = not verified.)
