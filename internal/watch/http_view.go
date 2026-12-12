@@ -45,6 +45,7 @@ func queryOf(r *http.Request) string {
 // ViewHandler serves the screen and its GET endpoints. It refuses every method but GET and HEAD, and it never writes
 // to the store: faded thoughts are recorded by the bot side (Tick), not by a read.
 func (h *Hub) ViewHandler() http.Handler {
+	h.addNeedsProbe()
 	m := http.NewServeMux()
 	sub, _ := fs.Sub(webFS, "web")
 	asset := func(name, ctype string) http.HandlerFunc {
@@ -222,4 +223,34 @@ func (h *Hub) RunTicker(ctx context.Context, period time.Duration) {
 			h.Tick()
 		}
 	}
+}
+
+// addNeedsProbe makes a change of the "needs you" rows announce the glance topic: the rows of the pluggable sources
+// (GlanceSources.Needs) change without a Hub bump, so a probe compares their fingerprint. It registers once per Hub.
+func (h *Hub) addNeedsProbe() {
+	h.pmu.Lock()
+	for _, p := range h.probes {
+		if p.topic == TopicGlance {
+			h.pmu.Unlock()
+			return
+		}
+	}
+	h.pmu.Unlock()
+	h.AddProbe(TopicGlance, h.needsVersion)
+}
+
+// needsVersion fingerprints the needs rows (id, kind, severity, text); clock fields are not part of it.
+func (h *Hub) needsVersion() string {
+	h.gl.mu.Lock()
+	src := h.gl.src
+	h.gl.mu.Unlock()
+	rows := h.questionNeeds()
+	if src.Needs != nil {
+		rows = append(rows, src.Needs()...)
+	}
+	var b strings.Builder
+	for _, n := range rows {
+		fmt.Fprintf(&b, "%s|%s|%s|%s\n", n.ID, n.Kind, n.Sev, n.Text)
+	}
+	return b.String()
 }
