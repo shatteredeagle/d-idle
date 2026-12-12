@@ -279,8 +279,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
+data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkext
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/darklaunch/respec.planSwitch.json  credit-runner  darkext
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
 data/gates  credit-runner  resistown
 data/gearTiers/paladin.json  credit-runner  arenagates
@@ -390,6 +392,7 @@ docs/probes/belt-refill-2026-12-05.md  credit-runner  beltrefill
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/classorder1.md  user  classorder1
+docs/probes/council-follow-up-2026-12-11.md  credit-runner  councilfollow
 docs/probes/council-rounds-final-verification-2026-12-11.md  credit-runner  councilverify3
 docs/probes/council-rounds-reverification-2026-12-11.md  credit-runner  councilverify2
 docs/probes/council-rounds-verification-2026-12-11.md  credit-runner  councilverify
@@ -453,10 +456,12 @@ docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radveri
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/recert-stall-diagnosis-2026-12-11.md  credit-runner  stall2
 docs/probes/recert-time-budget-2026-12-11.md  credit-runner  timebudget
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/road-guard-catacombs-2026-12-11.md  credit-runner  roadguard
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
+docs/probes/rules-engine-tidy-replay-2026-12-11.md  credit-runner  tidyreplay
 docs/probes/seed-6111-roam-done-stall-2026-12-11.md  credit-runner  stall6111
 docs/probes/shrinewell-2026-12.md  credit-runner  shrinewell
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
@@ -501,6 +506,7 @@ docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  ready018b
 docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018
 docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018b
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
+docs/process/dark-launch.md  credit-runner  darkext
 docs/process/day-report-2026-12-11.md  credit-runner  dayreport
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
@@ -509,6 +515,7 @@ docs/process/didle-promote-rc-to-stable.md  credit-runner  winsoft
 docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
+docs/process/handoff-2026-12-12.md  credit-runner  69500
 docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
@@ -741,6 +748,7 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apiadd
 docs/watch.md  credit-runner  apiadd2
+docs/watch.md  credit-runner  apislice1
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
@@ -1166,6 +1174,8 @@ tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  rowmetrics
 tools/d2dslot.sh  live-agent  maclab
+tools/darklaunch/check.py  credit-runner  darkext
+tools/darklaunch/test_check.py  credit-runner  darkext
 tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft

@@ -46,8 +46,12 @@ def new_row_problems(it):
             out.append("flip_plan.bundle (group name) is empty")
         if fp.get("window") != "2h":
             out.append('flip_plan.window must be "2h"')
-    if (L.parse_date(it["review_by"]) - L.parse_date(it["dark_since"])).days > L.MAX_REVIEW_DAYS:
-        out.append(f"review_by more than {L.MAX_REVIEW_DAYS} days after dark_since")
+    # A weekly review sets reviewed_on; the next date may then be up to 7 days after it.
+    base, cap, what = it["dark_since"], L.MAX_REVIEW_DAYS, "dark_since"
+    if it.get("reviewed_on"):
+        base, cap, what = it["reviewed_on"], 7, "reviewed_on"
+    if (L.parse_date(it["review_by"]) - L.parse_date(base)).days > cap:
+        out.append(f"review_by more than {cap} days after {what}")
     return out
 
 
