@@ -2708,7 +2708,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - forkstats: the private fork's dump stats can show worn-gear property sums and weapon base damage (read only); d2d has no player stats 17, 18, 21, 22 (docs/forkdbg.md).
 - docs: PR vetting can run on a second machine (portable differentials, Python checks, clang-tidy, merge check); parity checked, one float parity bug (fused multiply-add on arm64) found and fixed by -ffp-contract=off (docs/review-strategy.md).
 - linuxbuild: a Linux builder container (limited CPU and memory) builds the fork binaries and tests; results match the game host's builds.
-- oriontune: capacity rule counts I/O wait only when a local disk is busy; worker-capacity doc updated.
+- worker hosttune: capacity rule counts I/O wait only when a local disk is busy; worker-capacity doc updated.
 - SKGROUND: ground skills traced (Blizzard, Meteor): d2d deviations and bot delay-timer findings recorded in docs/research/sk-ground-trace.md.
 - Waypoint trips no longer wait 10 s after arriving (nav.wpCooldownSec default 0, deprecated).
 - capdocs: capabilities.md, README, running.md and the sorc skill matrix refreshed (Teleport hops and the Frozen Armor retry proven live, #159 and #160 open, melee, resist and Paladin offline-verified).
