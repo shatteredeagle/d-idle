@@ -7,6 +7,7 @@ class MainFlutterWindow: NSWindow {
     self.contentViewController = flutterViewController
     self.title = "d.idle"
     self.isRestorable = false
+    self.contentMinSize = NSSize(width: 800, height: 560)
 
     RegisterGeneratedPlugins(registry: flutterViewController)
 
