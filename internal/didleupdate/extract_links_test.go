@@ -262,3 +262,20 @@ func TestStageLimitsGate(t *testing.T) {
 		t.Errorf("darwin: %+v", d)
 	}
 }
+
+// A link is never created over an existing path, and the refusal must not depend on os.Symlink returning EEXIST
+// (Windows returns "access denied" without the symlink privilege).
+func TestLinkOverExistingRefusedBeforeSymlink(t *testing.T) {
+	old := makeSymlink
+	defer func() { makeSymlink = old }()
+	makeSymlink = func(string, string) error { return os.ErrPermission }
+	for name, es := range map[string][]ent{
+		"over file": {{name: "bin/f", body: "x"}, lnk("bin/f", "../d2d")},
+		"over dir":  {{name: "bin/lnk/f", body: "x"}, lnk("bin/lnk", "../d2d")},
+	} {
+		t.Run(name, func(t *testing.T) {
+			dst, err := extractTar(t, es, linkLimits())
+			wantRefused(t, dst, err)
+		})
+	}
+}

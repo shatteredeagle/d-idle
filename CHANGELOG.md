@@ -46,6 +46,11 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into palnight <!--sg:agent/palnight-->
+- Merge branch 'main' into slact1 <!--sg:agent/slact1-->
+- Merge branch 'main' into elverify <!--sg:agent/elverify-->
+- red-main prevention proposal (docs only) <!--sg:agent/redprevent-->
+- winfix5: refuse a link over an existing path before symlink; skip remaining Windows-only link tests (fix-forward for red Windows CI) <!--sg:agent/winfix5-->
 - winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI) <!--sg:agent/winfix4-->
 - Merge branch 'main' into 69108 <!--sg:agent/flutterslice1-->
 - Merge branch 'main' into extractmac <!--sg:agent/extractmac-->

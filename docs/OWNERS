@@ -428,6 +428,7 @@ docs/probes/data/councilverify2/  credit-runner  councilverify2
 docs/probes/data/councilverify3/  credit-runner  councilverify3
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
+docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
 docs/probes/extract-apfs-codesign-2026-12-11.md  credit-runner  extractmac
 docs/probes/extract-links-security-review-2026-12-11.md  credit-runner  extractreview
@@ -548,6 +549,7 @@ docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/handoff-2026-12-12.md  credit-runner  69500
+docs/process/handoff-2026-12-12.md  credit-runner  71700
 docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
@@ -564,6 +566,7 @@ docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  sheetone
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfinal
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfix
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  sheetone
+docs/process/night-paladin-sheet-2026-12-12.md  credit-runner  palnight
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-review-2026-12-11.md  credit-runner  nightreview
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
@@ -577,6 +580,7 @@ docs/process/progression-levers-2026-12-11.md  credit-runner  levers
 docs/process/proving-ground.md  credit-runner  saveedit
 docs/process/quiet-worker-gaming-mode.md  credit-runner  quietpub
 docs/process/quiet-worker-options-2026-12-11.md  credit-runner  quietworker
+docs/process/red-main-prevention-2026-12-11.md  credit-runner  redprevent
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft
@@ -734,6 +738,7 @@ docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/setup-failures-fable-review-2026-12-09.md  credit-runner  setupfail
 docs/research/slint-decision-pack-2026-12-10.md  credit-runner  slintpack
+docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slact1
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-fair-pixel-compare-2026-12-10.md  credit-runner  uifair
 docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
@@ -1042,9 +1047,11 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
 internal/didleupdate/  credit-runner  uiextract
 internal/didleupdate/darwin_apfs_links_test.go  credit-runner  extractmac
+internal/didleupdate/extract.go  credit-runner  winfix5
 internal/didleupdate/extract_links_adv_test.go  credit-runner  extractsec
 internal/didleupdate/extract_links_adv_test.go  credit-runner  winfix4
 internal/didleupdate/extract_links_test.go  credit-runner  winfix4
+internal/didleupdate/extract_links_test.go  credit-runner  winfix5
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall

@@ -450,6 +450,12 @@
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
 | winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
+| redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
+| elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
+| 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
+| slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
+| palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -513,14 +519,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 37493981e 12-11 22:17 `Merge agent/winfix4: winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI)` (winfix4)
-- 83926b250 12-11 20:57 `Merge agent/flutterslice1: Merge branch 'main' into 69108` (flutterslice1)
-- 8f4da9db5 12-11 20:57 `Merge agent/extractmac: Merge branch 'main' into extractmac` (extractmac)
-- eb56fc66c 12-11 20:56 `Merge branch 'main' into 69108` (-)
-- d57cf4a27 12-11 20:56 `Merge branch 'main' into extractmac` (-)
-- 875d00356 12-11 20:54 `Merge agent/extractsec: Merge branch 'main' into extractsec` (extractsec)
-- f04af4997 12-11 20:52 `Merge branch 'main' into extractsec` (-)
-- 07e8ceb94 12-11 20:52 `Merge agent/extractreview: Merge branch 'main' into extractreview` (extractreview)
-- 773446026 12-11 20:51 `Merge remote-tracking branch 'origin/main' into agent/flutterslice1` (-)
-- 8f4bd7b36 12-11 20:50 `Merge branch 'main' into extractreview` (-)
+- d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
+- 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
+- 63a2be5d9 12-11 23:05 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
+- 7cc8de49d 12-11 23:05 `Merge agent/elverify: Merge branch 'main' into elverify` (elverify)
+- ce3ad6137 12-11 23:05 `Merge agent/redprevent: red-main prevention proposal (docs only)` (redprevent)
+- 03c97db10 12-11 23:02 `Merge branch 'main' into palnight` (-)
+- a34707577 12-11 23:02 `Merge branch 'main' into slact1` (-)
+- dde51f701 12-11 23:02 `Merge branch 'main' into handoff2` (-)
+- ac7a9031e 12-11 23:02 `Merge branch 'main' into elverify` (-)
+- 45f85e53a 12-11 23:02 `Merge branch 'main' into redprevent` (-)
 <!-- statusgen:end -->
