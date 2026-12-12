@@ -428,6 +428,7 @@ docs/probes/data/councilverify2/  credit-runner  councilverify2
 docs/probes/data/councilverify3/  credit-runner  councilverify3
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
+docs/probes/el-slot-numbers-2026-12-11.md  credit-runner  decompnext3
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
 docs/probes/extract-apfs-codesign-2026-12-11.md  credit-runner  extractmac
@@ -775,6 +776,7 @@ docs/upstream/drafts/council-rounds.md  credit-runner  councilfix6
 docs/upstream/drafts/council-rounds.md  credit-runner  prnext3
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  decomp58b
 docs/upstream/drafts/duriel-hf-level.md  credit-runner  refuted58
+docs/upstream/drafts/el-slot-numbers.md  credit-runner  decompnext3
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidfix
 docs/upstream/drafts/gidbinn-drop-trigger.md  credit-runner  gidpr
 docs/upstream/drafts/gidbinn-guardian-roll.md  credit-runner  gidgfix
@@ -1272,6 +1274,8 @@ tools/emu/d75_row.py  credit-runner  decomp75
 tools/emu/d75_run.sh  credit-runner  decomp75
 tools/emu/d75_sel14.py  credit-runner  decomp75
 tools/emu/d78_gid.py  credit-runner  gidfix
+tools/emu/dn3_chain.py  credit-runner  decompnext3
+tools/emu/dn3_drain.py  credit-runner  decompnext3
 tools/emu/dp2_restock.expect  credit-runner  decompnext2
 tools/emu/dp2_restock.py  credit-runner  decompnext2
 tools/emu/hp_*  credit-runner  decomp67

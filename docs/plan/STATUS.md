@@ -450,6 +450,7 @@
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
 | decompnext2 | proposed | - | `docs/probes/vendor-restock-2026-12-11.md`<br>`tools/emu/dp2_restock.py`<br>`tools/emu/dp2_restock.expect` | - |
+| decompnext3 | proposed | - | `docs/probes/el-slot-numbers-2026-12-11.md`<br>`docs/upstream/drafts/el-slot-numbers.md`<br>`tools/emu/dn3_drain.py`<br>`tools/emu/dn3_chain.py` | - |
 | winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
 | redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
@@ -521,6 +522,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ea313edbf 12-11 23:12 `Merge agent/decompnext3: Merge branch 'main' into decompnext3` (decompnext3)
+- 57463de1a 12-11 23:10 `Merge branch 'main' into decompnext3` (-)
 - 2ba0c844c 12-11 23:09 `Merge agent/uiclient: Merge branch 'main' into uiclient` (uiclient)
 - 8ce08e6a1 12-11 23:09 `Merge agent/uigates: Merge branch 'main' into 69113` (uigates)
 - 4574aa8e5 12-11 23:09 `Merge agent/decompnext2: Merge branch 'main' into decompnext2` (decompnext2)
@@ -529,6 +532,4 @@
 - c80a8e26d 12-11 23:07 `Merge branch 'main' into 69113` (-)
 - 10e280259 12-11 23:07 `Merge branch 'main' into decompnext2` (-)
 - 4f1c65afc 12-11 23:07 `Merge branch 'main' into g5tool` (-)
-- d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
-- 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
 <!-- statusgen:end -->
