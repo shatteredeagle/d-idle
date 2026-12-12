@@ -1450,6 +1450,8 @@ ui/lib/panels/quest_strip.dart  credit-runner  uilive
 ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/macos/  credit-runner  uishell
+ui/test/api_client_test.dart  credit-runner  uiclient
 ui/test/fixtures/  credit-runner  uiclient
+ui/test/sse_test.dart  credit-runner  uiclient
 ui/tools/  credit-runner  uigates
 # END GENERATED OWNERS
