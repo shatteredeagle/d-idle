@@ -234,6 +234,7 @@ cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/didleapp/install.go  credit-runner  buildstamp
+cmd/didleapp/install.go  credit-runner  uiextract
 cmd/didlebundle  credit-runner  sockpath
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -1004,6 +1005,7 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
+internal/didleupdate/  credit-runner  uiextract
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
