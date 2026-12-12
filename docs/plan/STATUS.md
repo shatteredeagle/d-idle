@@ -495,6 +495,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b733f85a8 12-11 20:35 `Merge agent/readsafe: Merge branch 'main' into 58260` (readsafe)
+- 77d3fa3ef 12-11 20:33 `Merge branch 'main' into 58260` (-)
 - 5937b37c1 12-11 20:32 `Merge agent/tidyreplay: Merge branch 'main' into tidyreplay` (tidyreplay)
 - 91b958bea 12-11 20:32 `Merge agent/apislice1: Merge branch 'main' into apislice1` (apislice1)
 - 9011c6083 12-11 20:32 `Merge agent/councilfollow: Merge branch 'main' into councilfollow` (councilfollow)
@@ -503,6 +505,4 @@
 - 0ba22fa65 12-11 20:28 `Merge branch 'main' into tidyreplay` (-)
 - 0aa42e2c6 12-11 20:28 `Merge branch 'main' into apislice1` (-)
 - a1ef55f46 12-11 20:28 `Merge branch 'main' into councilfollow` (-)
-- 1c9db74f5 12-11 20:28 `Merge branch 'main' into 59903` (-)
-- 92bfe59a5 12-11 20:28 `Merge branch 'main' into 69500` (-)
 <!-- statusgen:end -->
