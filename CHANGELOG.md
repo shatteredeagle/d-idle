@@ -46,6 +46,15 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- compute today in UTC in the date gates <!--sg:agent/utcdate-->
+- Merge branch 'main' into redfix <!--sg:agent/redfix-->
+- Merge branch 'main' into uisign <!--sg:agent/uisign-->
+- Merge branch 'main' into archash <!--sg:agent/archash-->
+- Merge branch 'main' into deathprice <!--sg:agent/deathprice-->
+- Merge branch 'main' into uilive <!--sg:agent/uilive-->
+- Merge branch 'main' into uishell <!--sg:agent/uishell-->
+- Merge branch 'main' into apiresume <!--sg:agent/apiresume-->
+- Merge branch 'main' into decompnext3 <!--sg:agent/decompnext3-->
 - Merge branch 'main' into uiclient <!--sg:agent/uiclient-->
 - Merge branch 'main' into 69113 <!--sg:agent/uigates-->
 - Merge branch 'main' into decompnext2 <!--sg:agent/decompnext2-->
