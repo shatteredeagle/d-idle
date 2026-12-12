@@ -69,7 +69,7 @@ Also fix, as v1 decision 7 and the checklist already say: lines 25, 38 and 91 of
 
 ## 4. Commands, in order (from the commands doc, adjusted for waivers)
 
-Nothing here was run. Shorthand: `M=~/code/d2lod-wt/main-night`, `R=~/code/d2lod-wt/cut017`.
+Nothing here was run. Shorthand: `M=~/code/d2lod-wt/main-night`, `R=~/code/d2lod-wt/cut017d`.
 
 ```
 # 0. facts first
@@ -92,7 +92,7 @@ tools/didle-gate-check.sh didle-v0.1.7                  # exit 0; the waived gat
 # 5. G5 (HARD gate, owner decision): publish the 0.1.6 rc pre-release and run the real drill, then add docs/probes/update-drill-real-<date>.md with GATE G5: MET
 # 6. tag, push, release (owner only)
 git tag didle-v0.1.7 HEAD
-git push origin release/0.1.7-prep didle-v0.1.7
+git push origin release/0.1.7-prep4 didle-v0.1.7
 # optional: Actions, didle-release, Run workflow, tag=didle-v0.1.7, dry_run=true
 # approve the `sign` environment after reading the job summary; read the draft (SHA256SUMS, MANIFEST.json.sig, assets); Publish
 # 7. normal PR on main: release.json 0.1.7 seq 8 stable, docs/releases/0.1.7.md, the waiver files
