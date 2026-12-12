@@ -1723,6 +1723,12 @@ func (r *Runner) sweepPass(ctx context.Context, area int) error {
 			return fmt.Errorf("explore: %w", err)
 		}
 		if l.farm.pending == area {
+			// Only LevelTo clears pending; a recovery chain sweeps without it, and a pass that returns here without
+			// waiting freezes the lockstep clock (seed 6111). Recovery outranks a reset (farmResetDue's own guard).
+			if r.recoveryActive() {
+				l.farm.pending = 0
+			}
+			r.pause(ctx, time.Duration(r.e.Tune.Bot.TickMs)*time.Millisecond)
 			return nil // the farm loop ends the roam: LevelTo takes the fresh game next
 		}
 		if goldStop && !hostile() {

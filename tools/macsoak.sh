@@ -64,6 +64,7 @@ TRIP_FLAGS=${TRIP_FLAGS:---vault-pay,--read-combat,--item-verbs}
 # count for criterion 2 (no stall), and the h1..h8 checkpoints after the park are skipped. A stall before the park, or a
 # hero neither progressing nor parked, still FAILs. Stand-in runs (TRIP_SHIPPED=0) are unchanged.
 TRIP_SHIPPED=${TRIP_SHIPPED:-0}
+here=$(cd "$(dirname "$0")" && pwd)
 
 effbin="" effrepo="" bsha="" dry=0 bundle="" game="" name="" class="" hours=8 out="" interval=600 samples_n="" settle=20 vonly="" logdir="" plan=""
 while [ $# -gt 0 ]; do
@@ -279,10 +280,13 @@ verdict() {
       if (kv("features") != "ok") bad = bad "features check " kv("features") " (" kv("at") "); "
       if (b == "unavailable" || r == "unavailable" || b == "" || r == "" || index(r, b) != 1) bad = bad "checkout " r " is not bot commit " b "; " }
     END { if (bad != "") { gsub(/ *$/, "", bad); print "FAIL(" bad ")" } else if (n == 0 || unk) print "UNKNOWN"; else print "PASS" }')
+  # 10 virtual clock: a STALLED line from tools/soakvclock.sh fails it; no vclock line (older runs, no pace log) is UNKNOWN
+  c10=$(awk '/ STALLED: virtual clock frozen/ { if (!m) { sub(/^[^ ]* [^ ]* /, ""); m = $0 } } / vclock virtual=/ { n++ }
+    END { if (m != "") print "FAIL(" m ")"; else if (n) print "PASS"; else print "UNKNOWN" }' "$L")
   ran=$(grep -o ' sample [0-9]* of [0-9]*$' "$L" | tail -n 1 | sed 's/^ sample //; s/ of / of /')
   tr0=$(tripeval "$d"); tr=$(tripfatal "$tr0"); trn=$(tripnotes "$tr0")
   case $tr in OK) c8=PASS ;; NA) c8=NA ;; *) c8="FAIL($(printf '%s' "$tr" | tr '\n' ' ' | sed 's/ *$//'))" ;; esac
-  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 9-config=$c9 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB, ran ${ran:-?} samples)${trn:+ NOTE record-only: $trn}"
+  echo "verdict 1-no-crash=$c1 2-no-stall=$c2 3-memory=$c3 4-deaths=$c4 5-clean-stop=$c5 6-disk=$c6 7-points-spent=$c7 8-tripwires=$c8 9-config=$c9 (deaths max ${dm:-?}, d2d max rss ${mx}kB, log ${lk:-?}kB, ran ${ran:-?} samples)${trn:+ NOTE record-only: $trn} 10-vclock=$c10"
 }
 
 [ -z "$vonly" ] || { verdict "$vonly"; exit $?; }
@@ -364,6 +368,8 @@ while [ "$i" -lt "$samples" ]; do
     lkb=$(du -sk "$ld" | cut -f1)
   fi
   note "progress ts=$(date +%s) ${prog:-unavailable}"
+  # frozen virtual clock (soakfreeze): a live process whose pace clock stands still is a stall, not a quiet hero
+  [ ! -f "$ld/bot.log" ] || "$here/soakvclock.sh" "$log" "$ld/bot.log" "$out/.vclock.state" "${SOAK_VCLOCK_STALL_S:-600}"
   dfk() { df -Pk "$1" 2>/dev/null | awk 'NR==2{printf "%d", $4/1024}'; }
   dd_=${ld:+$(dirname "$ld")}
   note "disk datafreeMB=$(dfk "${dd_:-$HOME}") homefreeMB=$(dfk "$HOME") logkb=${lkb:-unknown}"
