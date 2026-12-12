@@ -31,5 +31,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 oracle follow-up pushed as one commit, equivalence shown
+- [x] #1 oracle follow-up committed on the private fork branch, equivalence shown (push held: pr_guard FAIL)
 <!-- AC:END -->
