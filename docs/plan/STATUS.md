@@ -435,6 +435,7 @@
 | apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
 | apislice1 | proposed | - | `docs/watch.md` | - |
 | decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
+| healerverify | proposed | - | `docs/probes/healer-stamina-verification-2026-12-11.md` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
@@ -500,7 +501,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 815d1a9b8 12-11 20:47 `Merge agent/healerverify: Merge branch 'main' into 69122` (healerverify)
 - 5468d350b 12-11 20:46 `Merge agent/cut017docs: Merge branch 'main' into cut017docs` (cut017docs)
+- f44820290 12-11 20:45 `Merge branch 'main' into 69122` (-)
 - f0e0b2dfd 12-11 20:45 `Merge branch 'main' into cut017docs` (-)
 - 096f84e0c 12-11 20:39 `Merge agent/apisse: Merge branch 'main' into apisse` (apisse)
 - 3b099e60b 12-11 20:39 `Merge agent/uiextract: Merge branch 'main' into uiextract` (uiextract)
@@ -508,6 +511,4 @@
 - 1db25a605 12-11 20:38 `Merge agent/decompnext: Merge branch 'main' into decompnext` (decompnext)
 - 6053c2fef 12-11 20:35 `Merge branch 'main' into apisse` (-)
 - c4fa88c69 12-11 20:35 `Merge branch 'main' into uiextract` (-)
-- 677d5efe1 12-11 20:35 `Merge branch 'main' into apicontract` (-)
-- b7930fac1 12-11 20:35 `Merge branch 'main' into decompnext` (-)
 <!-- statusgen:end -->
