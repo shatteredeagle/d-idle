@@ -409,6 +409,7 @@ docs/probes/gate-precheck-group1-2026-12-11.md  credit-runner  gatepre
 docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgverify
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
+docs/probes/healer-stamina-2026-12-11.md  credit-runner  decompnext
 docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow2
@@ -1215,6 +1216,8 @@ tools/emu/pn2_expect.py  credit-runner  prnext2
 tools/emu/pn2_gidpack.py  credit-runner  prnext2
 tools/emu/pn3_*  credit-runner  prnext3
 tools/emu/pn5_*  credit-runner  prnext5
+tools/emu/pn6_heal.py  credit-runner  decompnext
+tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4

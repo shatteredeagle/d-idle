@@ -431,6 +431,7 @@
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
 | apislice1 | proposed | - | `docs/watch.md` | - |
+| decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -495,6 +496,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1db25a605 12-11 20:38 `Merge agent/decompnext: Merge branch 'main' into decompnext` (decompnext)
+- b7930fac1 12-11 20:35 `Merge branch 'main' into decompnext` (-)
 - b733f85a8 12-11 20:35 `Merge agent/readsafe: Merge branch 'main' into 58260` (readsafe)
 - 77d3fa3ef 12-11 20:33 `Merge branch 'main' into 58260` (-)
 - 5937b37c1 12-11 20:32 `Merge agent/tidyreplay: Merge branch 'main' into tidyreplay` (tidyreplay)
@@ -503,6 +506,4 @@
 - b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
 - 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
 - 0ba22fa65 12-11 20:28 `Merge branch 'main' into tidyreplay` (-)
-- 0aa42e2c6 12-11 20:28 `Merge branch 'main' into apislice1` (-)
-- a1ef55f46 12-11 20:28 `Merge branch 'main' into councilfollow` (-)
 <!-- statusgen:end -->
