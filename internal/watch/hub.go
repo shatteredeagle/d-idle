@@ -259,12 +259,16 @@ func (h *Hub) topicsSince(seq uint64) []string {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if h.seq-seq >= topicRing {
-		all := []string{TopicGlance, TopicHero, TopicOrders}
+		set := map[string]bool{TopicGlance: true, TopicHero: true, TopicOrders: true}
 		h.pmu.Lock()
 		for _, p := range h.probes {
-			all = append(all, p.topic)
+			set[p.topic] = true
 		}
 		h.pmu.Unlock()
+		all := make([]string, 0, len(set))
+		for t := range set {
+			all = append(all, t)
+		}
 		sort.Strings(all)
 		return all
 	}
