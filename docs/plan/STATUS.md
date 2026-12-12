@@ -450,6 +450,7 @@
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
 | winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
+| winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -513,6 +514,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 75f215c47 12-11 22:45 `Merge agent/winfix5: winfix5: refuse a link over an existing path before symlink; skip remaining Windows-only link tests (fix-forward for red Windows CI)` (winfix5)
 - 37493981e 12-11 22:17 `Merge agent/winfix4: winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI)` (winfix4)
 - 83926b250 12-11 20:57 `Merge agent/flutterslice1: Merge branch 'main' into 69108` (flutterslice1)
 - 8f4da9db5 12-11 20:57 `Merge agent/extractmac: Merge branch 'main' into extractmac` (extractmac)
@@ -522,5 +524,4 @@
 - f04af4997 12-11 20:52 `Merge branch 'main' into extractsec` (-)
 - 07e8ceb94 12-11 20:52 `Merge agent/extractreview: Merge branch 'main' into extractreview` (extractreview)
 - 773446026 12-11 20:51 `Merge remote-tracking branch 'origin/main' into agent/flutterslice1` (-)
-- 8f4bd7b36 12-11 20:50 `Merge branch 'main' into extractreview` (-)
 <!-- statusgen:end -->
