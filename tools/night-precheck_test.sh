@@ -59,6 +59,7 @@ exp "all GO" "" F_ACTIVE=
 touch "$T/gflag"; out=$(run F_ACTIVE=); echo "$out" | grep -q "^WARN.*gaming mode off" && echo "$out" | grep -q "VERDICT: GO" && ok "gaming mode flag is a WARN, not NO-GO" || bad "gaming flag: $out"
 rm -f "$T/gflag"
 exp "timer active" "timer d2-pg-nightly" F_ACTIVE=d2-pg-nightly.timer
+exp "gate-measure timer active" "timer d2-gate-measure.*systemctl --user stop" F_ACTIVE=d2-gate-measure.timer
 exp "high load" "load1 9.5" F_LOAD=9.5
 exp "load 7 passes at 23:05 but not at 23:55" "" F_LOAD=7
 out=$(run F_LOAD=7 F_HM=2355); echo "$out" | grep -q '^NO-GO.*load1 7 >= 6' && ok "load limit 6 at 23:55" || bad "load 23:55: $out"

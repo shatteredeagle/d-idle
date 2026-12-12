@@ -45,7 +45,8 @@ for d in ${MORNING_ANDY_OUT:+"$MORNING_ANDY_OUT"/level.*-[0-9]*}; do
 		kill="boss_killed: $(jq -r '[.. | objects | select(.kind? == "boss_killed")] | first | (if . == null then "no assert" elif .ok then "KILL" else "MISS (" + ((.got // "?") | tostring) + ")" end)' "$r" 2>/dev/null || echo "unreadable")"
 		l=$(find "$d" -name ledger.jsonl 2>/dev/null | head -1); [ -z "$l" ] || kill="$kill, ledger $(jq -rs '[.[] | .run_label // empty] | last // "no label"' "$l" 2>/dev/null)"
 	fi
-	printf '  %-9s %s  %s; %s\n' "${cls:-?}" "$seed" "$st" "$kill"
+	arm=$(sed -n 's/^tapskip *//p' "$d/RUN.txt" | head -1)
+	printf '  %-9s %s  %s; %s; arm tapskip %s\n' "${cls:-?}" "$seed" "$st" "$kill" "${arm:-unrecorded}"
 	printf '            metrics: python3 -I tools/provingground/rowmetrics.py %s\n' "$d"
 done
 [ "$ndirs" -gt 0 ] || echo "  no run folders yet"
@@ -84,7 +85,7 @@ f=$(printf '%s\n' "$mq" | grep -E '^#[0-9]+ +failed ' | tail -5)
 echo "  running: $(printf '%s\n' "$mq" | grep -cE '^#[0-9]+ +running ')"
 
 echo "-- nightly timers"
-for t in d2-pg-nightly.timer d2-nightly-race.timer; do printf '  %s: %s\n' "$t" "$($MORNING_SYSTEMCTL $t 2>&1 | head -1)"; done
+for t in d2-pg-nightly.timer d2-nightly-race.timer d2-gate-measure.timer; do printf '  %s: %s\n' "$t" "$($MORNING_SYSTEMCTL $t 2>&1 | head -1)"; done
 
 echo "-- gates (optional)"
 if [ -n "$MORNING_CUT" ] && [ -n "$MORNING_GATE" ] && [ -d "$MORNING_CUT" ]; then

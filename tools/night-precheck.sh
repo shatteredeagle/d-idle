@@ -10,7 +10,7 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/.." && pwd)
 . "$here/lib/portable.sh"
 : "${PC_REPO:=$HOME/code/d2lod-bot}" "${PC_WT:=$HOME/code/d2lod-wt/nightrun}" "${PC_NIGHT:=$here/night.sh}" "${PC_MORNING:=$here/morning.sh}"
 : "${PC_CFG:=bfaf8094fdc6}" "${PC_EFFCFG:=env -u D2BOT_RUN go run ./cmd/effcfg --app --check}" "${PC_PIN:=e882f88b}"
-: "${PC_ROAMLOOP:=4173c0238}" "${PC_SOAKFREEZE:=244196ce3}" "${PC_TIMERS:=d2-nightly-race.timer d2-pg-nightly.timer}"
+: "${PC_ROAMLOOP:=4173c0238}" "${PC_SOAKFREEZE:=244196ce3}" "${PC_TIMERS:=d2-nightly-race.timer d2-pg-nightly.timer d2-gate-measure.timer}"
 : "${PC_DATE:=pt_date}" "${PC_AGENTS:=$repo/tools/agentreap.sh --list}" "${PC_HOST:=${D2_LABRUN_HOST:-}}" "${PC_MIN_FREE_GB:=20}" "${PC_TMP:=/tmp}"
 : "${PC_CACHE:=$HOME/.cache/tick}" "${PC_SOAK_DIR:=$HOME/.cache/linuxsoak5}" "${PC_ANDY_BASE:=$HOME/.cache/andyrecert}" "${PC_TMP_MAX:=80}"
 : "${PC_GAMING_FLAG:=${D2_GAMING_FLAG:-${XDG_RUNTIME_DIR:-$HOME/.cache}/d2-gaming-mode}}" "${PC_OWNER_RE:=steamapps|Pixels|Wow|PathOfExile|Diablo}" "${PC_PLAY_RE:=^d2play}" "${PC_AGENT_IGNORE:=mergeq}"
@@ -57,7 +57,7 @@ miss=""; for f in tools/night.sh tools/morning.sh tools/linuxsoak-launch.sh tool
 # 3 nightly timers must not be active
 for t in $PC_TIMERS; do
 	s=$(systemctl --user is-active "$t" 2>&1 | head -1)
-	[ "$s" != active ] && row GO "timer $t stopped" "is-active: ${s:-none}" || row NO-GO "timer $t stopped" "is-active: active (systemctl --user stop $t)"
+	[ "$s" != active ] && row GO "timer $t stopped" "is-active: ${s:-none}" || row NO-GO "timer $t stopped" "is-active: active (stop: systemctl --user stop $t)"
 done
 
 # 3b gaming mode (tools/gaming-mode) quiets the housekeeping timers; at night they should run again
