@@ -424,6 +424,7 @@
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
 | imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| councilfollow | proposed | - | `docs/probes/council-follow-up-2026-12-11.md` | - |
 | nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
 | nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
 | 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
@@ -492,14 +493,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9011c6083 12-11 20:32 `Merge agent/councilfollow: Merge branch 'main' into councilfollow` (councilfollow)
 - b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
 - 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
+- a1ef55f46 12-11 20:28 `Merge branch 'main' into councilfollow` (-)
 - 1c9db74f5 12-11 20:28 `Merge branch 'main' into 59903` (-)
 - 92bfe59a5 12-11 20:28 `Merge branch 'main' into 69500` (-)
 - ae9ede2ef 12-11 20:16 `Merge agent/darkext: darkext: reviewed_on extension (fix-forward for red hygiene)` (darkext)
 - 7c0e629ca 12-11 19:18 `Merge agent/imbuefollow2: Merge branch 'main' into imbuefollow2` (imbuefollow2)
 - 689a56134 12-11 19:17 `Merge branch 'main' into imbuefollow2` (-)
 - c59c48cb2 12-11 19:10 `Merge agent/cleanupmed: Merge branch 'main' into cleanupmed` (cleanupmed)
-- c6a164b47 12-11 19:09 `Merge branch 'main' into cleanupmed` (-)
-- 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
 <!-- statusgen:end -->
