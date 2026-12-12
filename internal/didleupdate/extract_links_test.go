@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -29,6 +30,9 @@ func extractTar(t *testing.T, es []ent, lim Limits) (string, error) {
 // The shape of a macOS framework: Versions/Current -> A, a top link and a Resources link through Current, plus a
 // link that climbs out of its directory but stays in the program item.
 func TestExtractSafeFrameworkLinks(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symlinks need a privilege on Windows; links are darwin-only")
+	}
 	const fw = "bin/ui.app/Contents/Frameworks/X.framework/"
 	es := []ent{
 		{name: fw + "Versions/A/X", body: "macho", mode: 0o755},
@@ -102,8 +106,18 @@ func TestExtractHostileLinksRefused(t *testing.T) {
 		"link case collision":      {lnk("bin/L", "../d2d"), {name: "bin/l/evil", body: "x"}},
 		"link then link over link": {lnk("bin/a", "../d2d"), lnk("bin/a", "../d2d")},
 	}
+	// These first create a legitimate link and are refused only at a later entry; Windows cannot create the
+	// link without a privilege, so the later refusal is never reached there. Every other case is refused before
+	// any os.Symlink call and runs on every OS.
+	needsLink := map[string]bool{
+		"write through dir link": true, "dir through dir link": true, "write through chain": true,
+		"link case collision": true, "link then link over link": true,
+	}
 	for name, es := range cases {
 		t.Run(name, func(t *testing.T) {
+			if runtime.GOOS == "windows" && needsLink[name] {
+				t.Skip("symlinks need a privilege on Windows; links are darwin-only")
+			}
 			dst, err := extractTar(t, es, linkLimits())
 			wantRefused(t, dst, err)
 		})
@@ -158,6 +172,9 @@ func TestExtractLinksOffByDefaultAndOnZip(t *testing.T) {
 
 func TestExtractLinkLoopAndCount(t *testing.T) {
 	t.Run("loops are extracted and never followed", func(t *testing.T) {
+		if runtime.GOOS == "windows" {
+			t.Skip("symlinks need a privilege on Windows; links are darwin-only")
+		}
 		es := []ent{lnk("bin/a", "b"), lnk("bin/b", "a"), lnk("bin/self", "self"), {name: "bin/ok", body: "x"}}
 		dst, err := extractTar(t, es, linkLimits())
 		if err != nil {
@@ -168,6 +185,9 @@ func TestExtractLinkLoopAndCount(t *testing.T) {
 		}
 	})
 	t.Run("count cap", func(t *testing.T) {
+		if runtime.GOOS == "windows" {
+			t.Skip("symlinks need a privilege on Windows; links are darwin-only")
+		}
 		var es []ent
 		for i := 0; i < 9; i++ {
 			es = append(es, lnk(fmt.Sprintf("bin/l%d", i), "../d2d"))
@@ -179,6 +199,9 @@ func TestExtractLinkLoopAndCount(t *testing.T) {
 		}
 	})
 	t.Run("count at cap passes", func(t *testing.T) {
+		if runtime.GOOS == "windows" {
+			t.Skip("symlinks need a privilege on Windows; links are darwin-only")
+		}
 		var es []ent
 		for i := 0; i < 8; i++ {
 			es = append(es, lnk(fmt.Sprintf("bin/l%d", i), "../d2d"))
@@ -188,6 +211,9 @@ func TestExtractLinkLoopAndCount(t *testing.T) {
 		}
 	})
 	t.Run("long chain over the cap", func(t *testing.T) {
+		if runtime.GOOS == "windows" {
+			t.Skip("symlinks need a privilege on Windows; links are darwin-only")
+		}
 		l := linkLimits()
 		l.MaxLinks = 100
 		var es []ent
