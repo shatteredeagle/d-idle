@@ -430,8 +430,32 @@
 | 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
+| uisdk | proposed | - | `ui/`<br>`docs/ui-build.md`<br>`docs/research/data/flutter-slice1/`<br>`CHANGELOG.md`<br>`backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md`<br>`backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md`<br>`backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md`<br>`backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md`<br>`backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md`<br>`backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md`<br>`backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md`<br>`backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md`<br>`backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md`<br>`backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md`<br>`backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md`<br>`docs/research/flutter-app-week-one-plan-2026-12-11.md` | - |
+| apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
+| uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
+| uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/` | - |
+| uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/` | - |
+| uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
+| uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart` | - |
+| fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/` | - |
+| apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
+| uisign | proposed | - | `tools/macapp.sh`<br>`tools/macsign.sh`<br>`cmd/didlepack/`<br>`docs/ui-build.md` | - |
+| flutterweek1 | proposed | - | `docs/research/flutter-app-week-one-plan-2026-12-11.md`<br>`backlog/tasks/task-69108*`<br>`backlog/tasks/task-69109*`<br>`backlog/tasks/task-69110*`<br>`backlog/tasks/task-69111*`<br>`backlog/tasks/task-69112*`<br>`backlog/tasks/task-69113*`<br>`backlog/tasks/task-69114*`<br>`backlog/tasks/task-69116*`<br>`backlog/tasks/task-69117*`<br>`backlog/tasks/task-69118*` | - |
 | apislice1 | proposed | - | `docs/watch.md` | - |
+| decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
+| healerverify | proposed | - | `docs/probes/healer-stamina-verification-2026-12-11.md` | - |
+| extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
+| extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
+| cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
+| winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
+| redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
+| elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
+| 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
+| slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
+| palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -495,14 +519,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b733f85a8 12-11 20:35 `Merge agent/readsafe: Merge branch 'main' into 58260` (readsafe)
-- 77d3fa3ef 12-11 20:33 `Merge branch 'main' into 58260` (-)
-- 5937b37c1 12-11 20:32 `Merge agent/tidyreplay: Merge branch 'main' into tidyreplay` (tidyreplay)
-- 91b958bea 12-11 20:32 `Merge agent/apislice1: Merge branch 'main' into apislice1` (apislice1)
-- 9011c6083 12-11 20:32 `Merge agent/councilfollow: Merge branch 'main' into councilfollow` (councilfollow)
-- b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
-- 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
-- 0ba22fa65 12-11 20:28 `Merge branch 'main' into tidyreplay` (-)
-- 0aa42e2c6 12-11 20:28 `Merge branch 'main' into apislice1` (-)
-- a1ef55f46 12-11 20:28 `Merge branch 'main' into councilfollow` (-)
+- d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
+- 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
+- 63a2be5d9 12-11 23:05 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
+- 7cc8de49d 12-11 23:05 `Merge agent/elverify: Merge branch 'main' into elverify` (elverify)
+- ce3ad6137 12-11 23:05 `Merge agent/redprevent: red-main prevention proposal (docs only)` (redprevent)
+- 03c97db10 12-11 23:02 `Merge branch 'main' into palnight` (-)
+- a34707577 12-11 23:02 `Merge branch 'main' into slact1` (-)
+- dde51f701 12-11 23:02 `Merge branch 'main' into handoff2` (-)
+- ac7a9031e 12-11 23:02 `Merge branch 'main' into elverify` (-)
+- 45f85e53a 12-11 23:02 `Merge branch 'main' into redprevent` (-)
 <!-- statusgen:end -->

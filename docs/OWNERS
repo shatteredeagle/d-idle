@@ -129,6 +129,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
+CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
 README.md  credit-runner  readme016
@@ -155,6 +156,27 @@ backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update
 backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md  credit-runner  waivers2
 backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md  credit-runner  flakes2
 backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md  credit-runner  cleanupfix
+backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md  credit-runner  uisdk
+backlog/tasks/task-69108*  credit-runner  flutterweek1
+backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md  credit-runner  uisdk
+backlog/tasks/task-69109*  credit-runner  flutterweek1
+backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md  credit-runner  uisdk
+backlog/tasks/task-69110*  credit-runner  flutterweek1
+backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md  credit-runner  uisdk
+backlog/tasks/task-69111*  credit-runner  flutterweek1
+backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md  credit-runner  uisdk
+backlog/tasks/task-69112*  credit-runner  flutterweek1
+backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md  credit-runner  uisdk
+backlog/tasks/task-69113*  credit-runner  flutterweek1
+backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md  credit-runner  uisdk
+backlog/tasks/task-69114*  credit-runner  flutterweek1
+backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md  credit-runner  uisdk
+backlog/tasks/task-69116*  credit-runner  flutterweek1
+backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md  credit-runner  uisdk
+backlog/tasks/task-69117*  credit-runner  flutterweek1
+backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md  credit-runner  uisdk
+backlog/tasks/task-69118*  credit-runner  flutterweek1
+backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
 cmd/d2bot/  credit-runner  cleanupfix
@@ -234,6 +256,7 @@ cmd/d2scenario/tap_test.go  credit-runner  m4relaunch
 cmd/d2scenario/tap_test.go  credit-runner  tapskip
 cmd/d2scenario/tap_test.go  credit-runner  tapswitch
 cmd/didleapp/install.go  credit-runner  buildstamp
+cmd/didleapp/install.go  credit-runner  uiextract
 cmd/didlebundle  credit-runner  sockpath
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/  credit-runner  didlestatus
@@ -250,6 +273,7 @@ cmd/didlebundle/orphans_test.go  credit-runner  openwait
 cmd/didlebundle/plan.go  live-agent  nophone
 cmd/didlebundle/run_test.go  credit-runner  openwait
 cmd/didlebundle/tray_model.go  credit-runner  openwait
+cmd/didlepack/  credit-runner  uisign
 cmd/navinfer/analyze.go  credit-runner  navbot
 cmd/navinfer/analyze_test.go  credit-runner  navbot
 cmd/navinfer/collect.go  credit-runner  navbot
@@ -327,6 +351,7 @@ docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
 docs/contracts/soak-gates.md  credit-runner  winsoft
+docs/contracts/watch-api/  credit-runner  apicontract
 docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -403,12 +428,17 @@ docs/probes/data/councilverify2/  credit-runner  councilverify2
 docs/probes/data/councilverify3/  credit-runner  councilverify3
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/earned-sorceress-andariel-2026-12-04.md  credit-runner  earnedsorc
+docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/engagement-fix-2026-12-04.md  live-agent  engagefix
+docs/probes/extract-apfs-codesign-2026-12-11.md  credit-runner  extractmac
+docs/probes/extract-links-security-review-2026-12-11.md  credit-runner  extractreview
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/gate-precheck-group1-2026-12-11.md  credit-runner  gatepre
 docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgverify
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
+docs/probes/healer-stamina-2026-12-11.md  credit-runner  decompnext
+docs/probes/healer-stamina-verification-2026-12-11.md  credit-runner  healerverify
 docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow2
@@ -490,13 +520,16 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cleanup-order-audit-2026-12-11.md  credit-runner  cleanupaudit
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  63900
+docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
+docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  ownercheck
 docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  ownercheck2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  63900
+docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers2
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
@@ -516,6 +549,7 @@ docs/process/drain-on-mac-feasibility-2026-12-11.md  credit-runner  macdrain
 docs/process/g1-evidence-options-2026-12-11.md  credit-runner  65900
 docs/process/gate-evidence-plan-2026-12-10.md  pro-runner  gateplan
 docs/process/handoff-2026-12-12.md  credit-runner  69500
+docs/process/handoff-2026-12-12.md  credit-runner  71700
 docs/process/held-merge-rehearsal-2026-12-10.md  credit-runner  mergereh
 docs/process/labdriver-migration.md  credit-runner  labdriver2
 docs/process/levelplan-all-classes-program-2026-12-10.md  credit-runner  lpprogram
@@ -532,6 +566,7 @@ docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  sheetone
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfinal
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfix
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  sheetone
+docs/process/night-paladin-sheet-2026-12-12.md  credit-runner  palnight
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
 docs/process/night-review-2026-12-11.md  credit-runner  nightreview
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
@@ -545,6 +580,7 @@ docs/process/progression-levers-2026-12-11.md  credit-runner  levers
 docs/process/proving-ground.md  credit-runner  saveedit
 docs/process/quiet-worker-gaming-mode.md  credit-runner  quietpub
 docs/process/quiet-worker-options-2026-12-11.md  credit-runner  quietworker
+docs/process/red-main-prevention-2026-12-11.md  credit-runner  redprevent
 docs/process/route-sweeps.md  credit-runner  sweepnight
 docs/process/sandbox-roll-2026-12-10.md  credit-runner  sandboxroll
 docs/process/soak-gates.md  credit-runner  winsoft
@@ -609,6 +645,7 @@ docs/research/data/decomp65-*  credit-runner  decomp65
 docs/research/data/decomp66-*  credit-runner  decomp66
 docs/research/data/decomp68-*  credit-runner  decomp68
 docs/research/data/decomp69-*  credit-runner  decomp69
+docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/data/mf-act-hop-expect48.txt  credit-runner  meshfix
 docs/research/data/pn-act-hop-expect.txt  credit-runner  prnext
 docs/research/data/pn2-gidpack-d2d-after.txt  credit-runner  prnext2
@@ -655,6 +692,8 @@ docs/research/farmband-past30-gap-2026-12-10.md  credit-runner  past30gap
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-matrix.md  credit-runner  decomp57
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
+docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  flutterweek1
+docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/flutter-codesign-recipe-2026-12-10.md  credit-runner  fcodesign
 docs/research/gear-cache-schema2-plan-2026-12-10.md  live-agent  gearplan
 docs/research/gear-schema2-reextract-2026-12-10.md  credit-runner  gearschema
@@ -699,6 +738,7 @@ docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
 docs/research/setup-failures-fable-review-2026-12-09.md  credit-runner  setupfail
 docs/research/slint-decision-pack-2026-12-10.md  credit-runner  slintpack
+docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slact1
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/ui-fair-pixel-compare-2026-12-10.md  credit-runner  uifair
 docs/research/ui-mac-window-raylib-2026-12-10.md  credit-runner  raylibmac
@@ -722,6 +762,8 @@ docs/standalone-quickstart.md  credit-runner  trayfix
 docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/town.md  credit-runner  mercprice
+docs/ui-build.md  credit-runner  uisdk
+docs/ui-build.md  credit-runner  uisign
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 docs/upstream/drafts/baal-credit-pr1041.md  credit-runner  prwatch
 docs/upstream/drafts/baal-kill-credit.md  credit-runner  baalfix
@@ -749,6 +791,7 @@ docs/watch-api.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apiadd
 docs/watch.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apislice1
+docs/watch.md  credit-runner  apisse
 experiments/flutter-mac/**  live-agent  macrerun
 experiments/flutter-mac/resign-adhoc.sh  credit-runner  fcodesign
 experiments/macrerun/**  live-agent  macrerun
@@ -1002,6 +1045,13 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
+internal/didleupdate/  credit-runner  uiextract
+internal/didleupdate/darwin_apfs_links_test.go  credit-runner  extractmac
+internal/didleupdate/extract.go  credit-runner  winfix5
+internal/didleupdate/extract_links_adv_test.go  credit-runner  extractsec
+internal/didleupdate/extract_links_adv_test.go  credit-runner  winfix4
+internal/didleupdate/extract_links_test.go  credit-runner  winfix4
+internal/didleupdate/extract_links_test.go  credit-runner  winfix5
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
@@ -1142,22 +1192,33 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch  credit-runner  apiadd
 internal/watch  credit-runner  apiadd2
+internal/watch/apiadd_test.go  credit-runner  apisse
+internal/watch/charactersapi.go  credit-runner  apisse
 internal/watch/charactersui_test.go  live-agent  setupupd
+internal/watch/contract_test.go  credit-runner  apicontract
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/glance.go  live-agent  wpark
 internal/watch/glance_test.go  live-agent  wpark
+internal/watch/http_view.go  credit-runner  apisse
+internal/watch/http_view_test.go  credit-runner  apisse
+internal/watch/hub.go  credit-runner  apisse
 internal/watch/orders.go  live-agent  wpark
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
 internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/routetable_test.go  credit-runner  routetable
+internal/watch/testdata/config.json  credit-runner  apisse
+internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/videofps_test.go  credit-runner  videofpsfix
 internal/watch/videofps_test.go  credit-runner  videonq
+internal/watch/views.go  credit-runner  apicontract
+internal/watch/views.go  credit-runner  apisse
+internal/watch/views_test.go  credit-runner  apicontract
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold
@@ -1173,6 +1234,7 @@ tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  rowmetrics
+tools/ci/ui-gates.sh  credit-runner  uigates
 tools/d2dslot.sh  live-agent  maclab
 tools/darklaunch/check.py  credit-runner  darkext
 tools/darklaunch/test_check.py  credit-runner  darkext
@@ -1215,6 +1277,8 @@ tools/emu/pn2_expect.py  credit-runner  prnext2
 tools/emu/pn2_gidpack.py  credit-runner  prnext2
 tools/emu/pn3_*  credit-runner  prnext3
 tools/emu/pn5_*  credit-runner  prnext5
+tools/emu/pn6_heal.py  credit-runner  decompnext
+tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/emu/pn_meshif.py  credit-runner  prnext
 tools/emu/pn_spawns.py  credit-runner  prnext
 tools/emu/rs4_*  credit-runner  prnext4
@@ -1237,10 +1301,12 @@ tools/linuxsoak-launch_test.sh  credit-runner  nighttools
 tools/linuxsoak-launch_test.sh  credit-runner  portable
 tools/mac  live-agent  maclab
 tools/macapp.sh  credit-runner  buildstamp
+tools/macapp.sh  credit-runner  uisign
 tools/macapp_test.sh  credit-runner  buildstamp
 tools/macdeploy.sh  credit-runner  macdeploy
 tools/macdeploy_test.sh  credit-runner  macdeploy
 tools/macshims  live-agent  maclab
+tools/macsign.sh  credit-runner  uisign
 tools/macsoak-gate-evidence.sh  live-agent  macE
 tools/macsoak-gate-evidence.sh  pro-runner  g3prep
 tools/macsoak-gate-evidence_test.sh  pro-runner  g3prep
@@ -1367,4 +1433,17 @@ tools/winsoak-win.ps1  credit-runner  winsmoke
 tools/winsoak.sh  credit-runner  winpsfix
 tools/winsoak.sh  credit-runner  winsmoke
 tools/winsoak_test.sh  credit-runner  winsmoke
+ui/  credit-runner  uisdk
+ui/assets/shaders/  credit-runner  fwvault
+ui/lib/app.dart  credit-runner  uishell
+ui/lib/data/  credit-runner  uiclient
+ui/lib/effects/budget.dart  credit-runner  uishell
+ui/lib/effects/glow.dart  credit-runner  fwvault
+ui/lib/panels/live.dart  credit-runner  uilive
+ui/lib/panels/quest_strip.dart  credit-runner  uilive
+ui/lib/panels/shell.dart  credit-runner  uishell
+ui/lib/panels/vault.dart  credit-runner  fwvault
+ui/macos/  credit-runner  uishell
+ui/test/fixtures/  credit-runner  uiclient
+ui/tools/  credit-runner  uigates
 # END GENERATED OWNERS

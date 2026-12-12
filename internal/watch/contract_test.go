@@ -161,3 +161,16 @@ func TestContractShapesVault(t *testing.T) {
 		checkShape(t, "vault-item-"+strings.TrimPrefix(tc.name, "vault-"), rawGet(t, r.a, path))
 	}
 }
+
+// A config reply from an engine older than the handshake has no contract fields: it must still parse, and the client
+// reads the missing fields as contract 0 (docs/research/flutter-client-api-gaps-2026-12-10.md section 5, rule 3).
+func TestOldConfigFixtureStillParses(t *testing.T) {
+	old := `{"schema":"watch.config/1","answerBase":"http://x","fadeSec":8,"build":"0.1.5"}`
+	var v ConfigView
+	if err := json.Unmarshal([]byte(old), &v); err != nil {
+		t.Fatal(err)
+	}
+	if v.Schema != "watch.config/1" || v.FadeSec != 8 || v.Contract != "" || v.ContractMin != "" {
+		t.Errorf("old fixture parsed as %+v", v)
+	}
+}
