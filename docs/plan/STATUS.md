@@ -423,6 +423,7 @@
 | nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
 | imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
+| nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -486,6 +487,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
+- 54eaf5b0e 12-11 19:07 `Merge branch 'main' into nightproof` (-)
 - 542d3f0f6 12-11 19:05 `Merge agent/imbuefollow: Merge branch 'main' into imbuefollow` (imbuefollow)
 - 84c8969b8 12-11 19:04 `Merge branch 'main' into imbuefollow` (-)
 - 4d2561006 12-11 19:00 `Merge agent/nightfix: Merge branch 'main' into nightfix` (nightfix)
@@ -494,6 +497,4 @@
 - d2d607986 12-11 18:53 `Merge branch 'main' into nightreview` (-)
 - e6b5f9c1b 12-11 18:53 `Merge agent/timebudget: Merge branch 'main' into 59906` (timebudget)
 - 7062efd8f 12-11 18:52 `Merge branch 'main' into 59906` (-)
-- 8f172f119 12-11 18:41 `Merge agent/cleanupfix: Merge branch 'main' into cleanupfix` (cleanupfix)
-- d4f02bf71 12-11 18:40 `Merge branch 'main' into cleanupfix` (-)
 <!-- statusgen:end -->

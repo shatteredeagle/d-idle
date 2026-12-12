@@ -427,6 +427,7 @@ docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
+docs/probes/night-detach-proof-2026-12-11.md  credit-runner  nightproof
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightplan
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightv2
 docs/probes/night-plan-v2-2026-12-10.md  credit-runner  nightv2
@@ -1255,11 +1256,13 @@ tools/night-precheck_test.sh  credit-runner  precheck
 tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night.sh  credit-runner  longrows
 tools/night.sh  credit-runner  nightfix
+tools/night.sh  credit-runner  nightproof
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
 tools/night.sh  credit-runner  portable
 tools/night.sh  credit-runner  portable2
+tools/night_test.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  paladintools
