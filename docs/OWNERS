@@ -327,6 +327,7 @@ docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
 docs/contracts/soak-gates.md  credit-runner  winsoft
+docs/contracts/watch-api/  credit-runner  apicontract
 docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -1144,6 +1145,7 @@ internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch  credit-runner  apiadd
 internal/watch  credit-runner  apiadd2
 internal/watch/charactersui_test.go  live-agent  setupupd
+internal/watch/contract_test.go  credit-runner  apicontract
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/glance.go  live-agent  wpark
 internal/watch/glance_test.go  live-agent  wpark
@@ -1153,12 +1155,15 @@ internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/routetable_test.go  credit-runner  routetable
+internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/quests/  credit-runner  act34auto
 internal/watch/testdata/routes.tsv  credit-runner  routetable
 internal/watch/testdata/vault_tidy.mjs  credit-runner  w-tidy1
 internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/videofps_test.go  credit-runner  videofpsfix
 internal/watch/videofps_test.go  credit-runner  videonq
+internal/watch/views.go  credit-runner  apicontract
+internal/watch/views_test.go  credit-runner  apicontract
 internal/watch/web/characters.js  live-agent  setupupd
 internal/watch/web/characters.json  live-agent  setupupd
 internal/watch/web/points.js  credit-runner  planrespecgold

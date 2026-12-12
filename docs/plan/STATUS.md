@@ -430,6 +430,7 @@
 | 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
+| apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
 | apislice1 | proposed | - | `docs/watch.md` | - |
 | decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
@@ -496,7 +497,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 780f1a199 12-11 20:39 `Merge agent/apicontract: Merge branch 'main' into apicontract` (apicontract)
 - 1db25a605 12-11 20:38 `Merge agent/decompnext: Merge branch 'main' into decompnext` (decompnext)
+- 677d5efe1 12-11 20:35 `Merge branch 'main' into apicontract` (-)
 - b7930fac1 12-11 20:35 `Merge branch 'main' into decompnext` (-)
 - b733f85a8 12-11 20:35 `Merge agent/readsafe: Merge branch 'main' into 58260` (readsafe)
 - 77d3fa3ef 12-11 20:33 `Merge branch 'main' into 58260` (-)
@@ -504,6 +507,4 @@
 - 91b958bea 12-11 20:32 `Merge agent/apislice1: Merge branch 'main' into apislice1` (apislice1)
 - 9011c6083 12-11 20:32 `Merge agent/councilfollow: Merge branch 'main' into councilfollow` (councilfollow)
 - b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
-- 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
-- 0ba22fa65 12-11 20:28 `Merge branch 'main' into tidyreplay` (-)
 <!-- statusgen:end -->

@@ -384,6 +384,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-basics.md](contracts/town-basics.md): town-basics contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [upstream-pr.md](contracts/upstream-pr.md): upstream-pr contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [vault-tabs.md](contracts/vault-tabs.md): vault-tabs contract (status: the rules are agreed (user, 2026-11-28); the code follows in the cards of design section 14 behind the...)
+
+`contracts/watch-api/`
+
+- [vq.md](contracts/watch-api/vq.md): GET /api/vault query parameters
 - [coverage.md](coverage.md): Test coverage and unattended-run gaps
 - [currency.md](currency.md): Currencies: registry, ledger and the bank operation (status: implemented offline, 2026-11-06, TASK-62. NOT verified live: nothing here has met a real game. The...)
 - [deathautopsy.md](deathautopsy.md): deathautopsy (archived)
