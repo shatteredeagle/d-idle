@@ -444,8 +444,10 @@
 | apislice1 | proposed | - | `docs/watch.md` | - |
 | decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
 | healerverify | proposed | - | `docs/probes/healer-stamina-verification-2026-12-11.md` | - |
+| extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
+| extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -509,14 +511,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 875d00356 12-11 20:54 `Merge agent/extractsec: Merge branch 'main' into extractsec` (extractsec)
+- f04af4997 12-11 20:52 `Merge branch 'main' into extractsec` (-)
+- 07e8ceb94 12-11 20:52 `Merge agent/extractreview: Merge branch 'main' into extractreview` (extractreview)
+- 8f4bd7b36 12-11 20:50 `Merge branch 'main' into extractreview` (-)
 - 44ff5f49f 12-11 20:50 `Merge agent/flutterweek1: Merge branch 'main' into 69119` (flutterweek1)
 - 71a2364b2 12-11 20:48 `Merge branch 'main' into 69119` (-)
 - 815d1a9b8 12-11 20:47 `Merge agent/healerverify: Merge branch 'main' into 69122` (healerverify)
 - 5468d350b 12-11 20:46 `Merge agent/cut017docs: Merge branch 'main' into cut017docs` (cut017docs)
 - 0621c0e44 12-11 20:46 `Merge origin/main into flutterweek1 (cards take main's versions)` (-)
 - f44820290 12-11 20:45 `Merge branch 'main' into 69122` (-)
-- f0e0b2dfd 12-11 20:45 `Merge branch 'main' into cut017docs` (-)
-- 096f84e0c 12-11 20:39 `Merge agent/apisse: Merge branch 'main' into apisse` (apisse)
-- 3b099e60b 12-11 20:39 `Merge agent/uiextract: Merge branch 'main' into uiextract` (uiextract)
-- 780f1a199 12-11 20:39 `Merge agent/apicontract: Merge branch 'main' into apicontract` (apicontract)
 <!-- statusgen:end -->
