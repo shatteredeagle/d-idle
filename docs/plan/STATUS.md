@@ -430,7 +430,7 @@
 | 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
-| uisdk | proposed | - | `ui/`<br>`docs/ui-build.md` | - |
+| uisdk | proposed | - | `ui/`<br>`docs/ui-build.md`<br>`docs/research/data/flutter-slice1/`<br>`CHANGELOG.md`<br>`backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md`<br>`backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md`<br>`backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md`<br>`backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md`<br>`backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md`<br>`backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md`<br>`backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md`<br>`backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md`<br>`backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md`<br>`backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md`<br>`backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md`<br>`docs/research/flutter-app-week-one-plan-2026-12-11.md` | - |
 | apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
 | uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/` | - |
@@ -512,14 +512,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 83926b250 12-11 20:57 `Merge agent/flutterslice1: Merge branch 'main' into 69108` (flutterslice1)
 - 8f4da9db5 12-11 20:57 `Merge agent/extractmac: Merge branch 'main' into extractmac` (extractmac)
+- eb56fc66c 12-11 20:56 `Merge branch 'main' into 69108` (-)
 - d57cf4a27 12-11 20:56 `Merge branch 'main' into extractmac` (-)
 - 875d00356 12-11 20:54 `Merge agent/extractsec: Merge branch 'main' into extractsec` (extractsec)
 - f04af4997 12-11 20:52 `Merge branch 'main' into extractsec` (-)
 - 07e8ceb94 12-11 20:52 `Merge agent/extractreview: Merge branch 'main' into extractreview` (extractreview)
+- 773446026 12-11 20:51 `Merge remote-tracking branch 'origin/main' into agent/flutterslice1` (-)
 - 8f4bd7b36 12-11 20:50 `Merge branch 'main' into extractreview` (-)
 - 44ff5f49f 12-11 20:50 `Merge agent/flutterweek1: Merge branch 'main' into 69119` (flutterweek1)
-- 71a2364b2 12-11 20:48 `Merge branch 'main' into 69119` (-)
-- 815d1a9b8 12-11 20:47 `Merge agent/healerverify: Merge branch 'main' into 69122` (healerverify)
-- 5468d350b 12-11 20:46 `Merge agent/cut017docs: Merge branch 'main' into cut017docs` (cut017docs)
 <!-- statusgen:end -->

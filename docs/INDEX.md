@@ -838,6 +838,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [tphoard.md](tphoard.md): tphoard: loose town portal scrolls beside a tome (status: current (card tphoard, 2026-11-20). Tags: V verified (command or source named), S secondary, U unverified.)
 - [tray-model.md](tray-model.md): Tray menu model: `didle tray model --json` (status: current (cards linuxtray and trayquit, 2026-12-05). Card trayquit changed the last row (Quit d.idle stops...)
 - [tuning-saved-file.md](tuning-saved-file.md): Saved tuning.json and the app preset
+- [ui-build.md](ui-build.md): Building and measuring ui/ (the Flutter window) (status: current (card uisdk, TASK-69108, first slice). Plan: flutter-app-week-one-plan. Tags: V = run on the lab...)
 - [ui-design-system.md](ui-design-system.md): d.idle watch UI design system (TASK-228, uidesign) (status: accepted design (user decisions 2026-11-09 in section 13), being implemented in small PRs (section 15)....)
 - [ui-overlays.md](ui-overlays.md): Watch UI overlays: one at a time, one layer scale
 - [ui-regression-plan.md](ui-regression-plan.md): Watch UI regression tests and migration plan (TASK-228, uidesign) (status: proposal (2026-11-09); built so far: see ui-design-system.md section 15 (row 14 `uilayout` is section...)
