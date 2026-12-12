@@ -10,6 +10,12 @@ import 'state/live_model.dart';
 final shotKey = GlobalKey();
 
 Future<void> shoot(String path) async {
+  // The macOS window is created tiny and resized by the runner shortly after start: wait for a real size.
+  for (var i = 0; i < 100; i++) {
+    final s = (shotKey.currentContext?.findRenderObject() as RenderBox?)?.size;
+    if (s != null && s.width >= 400 && s.height >= 300) break;
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  }
   final b = shotKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
   final img = await b.toImage(
     pixelRatio: ui.PlatformDispatcher.instance.views.first.devicePixelRatio,
