@@ -22,6 +22,15 @@ owns:
   - "ui/lib/panels/shell.dart"
   - "ui/lib/effects/budget.dart"
   - "ui/macos/"
+  - "ui/test/effects_budget_test.dart"
+  - "ui/test/shell_test.dart"
+  - "ui/test/shell_golden_test.dart"
+  - "ui/test/hero_panel_golden_test.dart"
+  - "ui/test/goldens/macos/shell_expanded_1280.png"
+  - "ui/test/goldens/macos/shell_collapsed_1280.png"
+  - "ui/test/goldens/macos/shell_narrow_1000.png"
+  - "ui/test/goldens/macos/shell_wide_1600.png"
+  - "ui/test/goldens/macos/shell_focus_ring.png"
 exclusive: []
 contracts: []
 ---
