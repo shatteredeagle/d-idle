@@ -339,6 +339,7 @@
 | notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
+| stall2 | proposed | - | `docs/probes/recert-stall-diagnosis-2026-12-11.md` | - |
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
 | timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
@@ -491,7 +492,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
 - 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
+- 1c9db74f5 12-11 20:28 `Merge branch 'main' into 59903` (-)
 - 92bfe59a5 12-11 20:28 `Merge branch 'main' into 69500` (-)
 - ae9ede2ef 12-11 20:16 `Merge agent/darkext: darkext: reviewed_on extension (fix-forward for red hygiene)` (darkext)
 - 7c0e629ca 12-11 19:18 `Merge agent/imbuefollow2: Merge branch 'main' into imbuefollow2` (imbuefollow2)
@@ -499,6 +502,4 @@
 - c59c48cb2 12-11 19:10 `Merge agent/cleanupmed: Merge branch 'main' into cleanupmed` (cleanupmed)
 - c6a164b47 12-11 19:09 `Merge branch 'main' into cleanupmed` (-)
 - 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
-- 54eaf5b0e 12-11 19:07 `Merge branch 'main' into nightproof` (-)
-- 542d3f0f6 12-11 19:05 `Merge agent/imbuefollow: Merge branch 'main' into imbuefollow` (imbuefollow)
 <!-- statusgen:end -->
