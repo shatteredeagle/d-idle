@@ -46,6 +46,6 @@ Agent: Claude Code
 
 ## Part 2: before posting
 
-- Rebase on the current upstream main and rerun the test; run the full ctest on a rebuilt tree (the trace has the 133-test preload subset only).
+- Rebase on the current upstream main and rerun the test; run the full ctest on a rebuilt tree (the trace has a parameterless preload pass over the 853 test binaries of the unfixed build: 0 differ; not a rebuild).
 - Independent verification (d2-reviewer, own harness), the owner's go, `tools/presubmit.py`.
 - Commit author identity, PR body from the upstream template (owner), no emoji.

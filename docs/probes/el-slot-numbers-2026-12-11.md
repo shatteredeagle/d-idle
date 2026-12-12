@@ -9,7 +9,7 @@
 3. **One d2d deviation is proven and fixed locally (D1): El2 and El3 take El1's min, max and length.** Cause now **V read** (decomp56 had it as I): the overlay passes mask `0x40 + slot` to `FUN_006538a0`; bit 6 of the mask is El1's numbers; the El2 and El3 groups (bits 7 and 8, `0x653c30`, `0x653ca4`) are never asked. 64 of the 867 comparable rows differ before, 0 after (V run, section 4).
 4. **A second finding (D2): a chance of 0 never rolls in game.exe** (`0x5a521d`), d2d reads 0 as 100 (`monsters.cpp` `pct ? pct : 100`). It was hidden by the "max 0 means no damage" rule; the D1 fix needs it (section 4).
 5. **D1 is wider than decomp56 said.** It hit "no Normal Act 1 or 2 row", true; but the 64 rows are Normal Act 3 (Will-o-the-wisp 1 in Dungeon 1 and Jungle 2), Normal Act 5 (Snow Yeti, Claw Viper 6 to 9), and Nightmare and Hell rows from Act 1 (Big Head 1 to 4 in Catacombs, Cathedral, Monastery and Caves) up (section 4).
-6. **PR candidate: yes, local, unproven by a verifier.** Private fork branch `didle/el-slot-numbers` (base `7d2e71db1`, tip `6476a3c0f`, on the private remote): test and oracle, then the fix. 133 other tests that touch monster stats pass unchanged with the fix (V run, preload). Needs a rebase check, a full build and ctest, and the independent verifier before the owner's go.
+6. **PR candidate: yes, local, unproven by a verifier.** Private fork branch `didle/el-slot-numbers` (base `7d2e71db1`, tip `6476a3c0f`, on the private remote): test and oracle, then the fix. All 853 test binaries of the unfixed build give the same exit code with the fix loaded (838 pass, 13 skip, 2 need an argument: V run, preload, section 6). Needs a rebase check, a full build and ctest, and the independent verifier before the owner's go.
 7. Bot finding B1 (section 7): `internal/data/monsterdmg.go:41` reads each slot's own El columns. Effect small (it takes the strongest slot).
 8. A constant extra draw of the game's melee gate on the attacker's seed (+1 on every case, with or without drains) is a harness difference (I, section 5), not a drain finding.
 
@@ -80,7 +80,7 @@ Local branch `didle/el-slot-numbers` on the private fork remote, base `7d2e71db1
 2. `889febb55` fix (above). Green (867 of 867).
 3. `6476a3c0f` scratch drivers of the differentials (not built by cmake).
 
-Proof status against the standard: differential vs game.exe's own code, mismatches before 64, after 0 (V run); cause read (V read); 133 tests touching monster stats, elements or `make_monster` give the same exit code with and without the fix (121 pass, 12 skip, 0 differ; V run, the fix loaded with `LD_PRELOAD` over a build of the unfixed tree: not a rebuild). Open: a full ctest on a rebuilt tree (the full preload pass is in section 8), the rebase, the independent verifier (d2-reviewer, own harness), `pr_guard` and presubmit. Not posted; draft text in [docs/upstream/drafts/el-slot-numbers.md](../upstream/drafts/el-slot-numbers.md).
+Proof status against the standard: differential vs game.exe's own code, mismatches before 64, after 0 (V run); cause read (V read); the 853 test binaries of a build of the unfixed tree (the healer-verification build, same upstream base) give the same exit code with the fixed `monsters.cpp` loaded with `LD_PRELOAD`: 838 pass, 13 skip (oracle modes, no argument), 2 exit 1 with and without the fix (`test_act_hop_landing`, `test_gidbinn_pack`: they need their EXPECT argument, which ctest passes and this pass did not), 0 differ; a first pass over the 133 tests that mention monster stats, elements or `make_monster` gave the same. V run, but a preload is not a rebuild. Open: a full ctest on a rebuilt tree with the arguments, the rebase, the independent verifier (d2-reviewer, own harness), `pr_guard` and presubmit. Not posted; draft text in [docs/upstream/drafts/el-slot-numbers.md](../upstream/drafts/el-slot-numbers.md).
 
 ## 7. Bot findings B1.. (described, not changed)
 
@@ -122,7 +122,7 @@ Cost on the container: one overlay run about 6 minutes (4 to 5 CPU minutes), the
 
 ## 11. Open and unverified
 
-- Full ctest of the branch on a rebuilt tree (V run only for the 133-test preload subset); the preload pass over the other test binaries is in the card result.
+- Full ctest of the branch on a rebuilt tree with the oracle arguments (V run only for the parameterless preload pass of 853 binaries; the argument tests `act_hop_landing`, `gidbinn_pack` and the 13 oracle-mode skips were not exercised).
 - Rebase on current upstream main (U); upstream may have touched `monster_stats` or the loader since `7d2e71db1`.
 - Independent verification (d2d reviewer, own harness) before the owner is asked: the claim rests on one harness family (mine plus decomp56's, written separately).
 - Frze rows (Baal's Crab, Uber Baal): game writes nothing in 400 calls (U), left alone by the fix.
