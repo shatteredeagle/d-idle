@@ -341,9 +341,11 @@
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
+| timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
 | aftg1b | proposed | - | `docs/probes/main-after-group1-final-2026-12-11.md` | - |
 | leanloop | proposed | - | `internal/bot/resource.go`<br>`internal/bot/povertyfarm.go`<br>`internal/bot/leanfar_test.go` | - |
 | xphour | proposed | - | `docs/sme/xp-per-hour-normal-act1-2-2026-12-11.md` | - |
+| imbueverify | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | workerplan | proposed | - | `docs/process/worker-restart-plan-2026-12-11.md` | - |
 | imbueverify2 | proposed | - | `docs/probes/imbue-verification-2026-12-11.md` | - |
 | custom-item-1 | deferred | - | `docs/research/custom-item-1.md` | - |
@@ -411,10 +413,20 @@
 | drynote | proposed | - | `docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | decisionbrief | proposed | - | `docs/process/owner-decision-brief-2026-12-12.md` | - |
 | tapseeds | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| orderproof | proposed | - | `cmd/d2bot/unlockwire_test.go`<br>`cmd/d2bot/ladder.go` | - |
 | wroughtdoc | proposed | - | `docs/process/wrought-host-2026-12-11.md` | - |
 | sheetone | proposed | - | `docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/night-dry-runs-note-2026-12-11.md` | - |
 | cleanupaudit | proposed | - | `docs/process/cleanup-order-audit-2026-12-11.md` | - |
+| imbueoracle | proposed | - | `docs/probes/imbue-oracle-rerun-2026-12-11.md` | - |
+| cleanupfix | proposed | - | `cmd/d2bot/`<br>`backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md` | - |
+| cleanupmed | proposed | - | `cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/main_test.go`<br>`cmd/d2bot/ladder_test.go`<br>`cmd/d2bot/play_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2dview/pacing_test.go` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
+| nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
+| imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
+| nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
+| imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -478,14 +490,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 528488b34 12-11 18:02 `Merge agent/cleanupaudit: Merge branch 'main' into cleanupaudit` (cleanupaudit)
-- 5a39e6dfd 12-11 18:02 `Merge agent/wroughtdoc: Merge branch 'main' into wroughtdoc` (wroughtdoc)
-- 60b43a37d 12-11 18:01 `Merge branch 'main' into cleanupaudit` (-)
-- 5678debd3 12-11 18:01 `Merge branch 'main' into wroughtdoc` (-)
-- 0386a49d8 12-11 17:58 `Merge agent/sheetone: Merge branch 'main' into sheetone` (sheetone)
-- 2696c3a35 12-11 17:57 `Merge branch 'main' into sheetone` (-)
-- e529cccde 12-11 17:49 `Merge agent/fluttertrip: Merge branch 'main' into 61800` (fluttertrip)
-- a27e48b25 12-11 17:47 `Merge branch 'main' into 61800` (-)
-- b032017f7 12-11 17:42 `Merge agent/tapseeds: Merge branch 'main' into tapseeds` (tapseeds)
-- 90079fccf 12-11 17:42 `Merge agent/orderflake: Merge branch 'main' into orderflake` (orderflake)
+- ae9ede2ef 12-11 20:16 `Merge agent/darkext: darkext: reviewed_on extension (fix-forward for red hygiene)` (darkext)
+- 7c0e629ca 12-11 19:18 `Merge agent/imbuefollow2: Merge branch 'main' into imbuefollow2` (imbuefollow2)
+- 689a56134 12-11 19:17 `Merge branch 'main' into imbuefollow2` (-)
+- c59c48cb2 12-11 19:10 `Merge agent/cleanupmed: Merge branch 'main' into cleanupmed` (cleanupmed)
+- c6a164b47 12-11 19:09 `Merge branch 'main' into cleanupmed` (-)
+- 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
+- 54eaf5b0e 12-11 19:07 `Merge branch 'main' into nightproof` (-)
+- 542d3f0f6 12-11 19:05 `Merge agent/imbuefollow: Merge branch 'main' into imbuefollow` (imbuefollow)
+- 84c8969b8 12-11 19:04 `Merge branch 'main' into imbuefollow` (-)
+- 4d2561006 12-11 19:00 `Merge agent/nightfix: Merge branch 'main' into nightfix` (nightfix)
 <!-- statusgen:end -->

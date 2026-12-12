@@ -46,6 +46,17 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- darkext: reviewed_on extension (fix-forward for red hygiene) <!--sg:agent/darkext-->
+- Merge branch 'main' into imbuefollow2 <!--sg:agent/imbuefollow2-->
+- Merge branch 'main' into cleanupmed <!--sg:agent/cleanupmed-->
+- Merge branch 'main' into nightproof <!--sg:agent/nightproof-->
+- Merge branch 'main' into imbuefollow <!--sg:agent/imbuefollow-->
+- Merge branch 'main' into nightfix <!--sg:agent/nightfix-->
+- Merge branch 'main' into nightreview <!--sg:agent/nightreview-->
+- Merge branch 'main' into 59906 <!--sg:agent/timebudget-->
+- Merge branch 'main' into cleanupfix <!--sg:agent/cleanupfix-->
+- Merge branch 'main' into 59910 <!--sg:agent/imbueverify-->
+- Merge branch 'main' into imbueoracle <!--sg:agent/imbueoracle-->
 - Merge branch 'main' into cleanupaudit <!--sg:agent/cleanupaudit-->
 - Merge branch 'main' into wroughtdoc <!--sg:agent/wroughtdoc-->
 - Merge branch 'main' into sheetone <!--sg:agent/sheetone-->

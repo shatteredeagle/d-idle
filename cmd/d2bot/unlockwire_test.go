@@ -295,3 +295,29 @@ func wireTempDir(t *testing.T) string {
 	})
 	return dir
 }
+
+// The rig's cleanup must join the feed loop before the goal manager's TempDir goes: a tick that is mid-step when the
+// test ends (feedStep holds it) would otherwise place its order, a goals.json write, into a directory being removed.
+func TestRigCleanupJoinsFeedLoop(t *testing.T) {
+	var inStep atomic.Int32
+	entered := make(chan struct{}, 16)
+	feedStep = func() {
+		inStep.Add(1)
+		defer inStep.Add(-1)
+		select {
+		case entered <- struct{}{}:
+		default:
+		}
+		time.Sleep(400 * time.Millisecond)
+	}
+	// registered first, so it runs after the rig's cleanup and the TempDir removal
+	t.Cleanup(func() {
+		feedStep = nil
+		if n := inStep.Load(); n != 0 {
+			t.Errorf("feed loop still mid-tick after the rig cleanup (%d)", n)
+		}
+	})
+	w := newWireRig(t, "Sorceress", wireTempDir(t), nil)
+	<-entered // a tick has started and is sleeping; the test returns now
+	_ = w
+}

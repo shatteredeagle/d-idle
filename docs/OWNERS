@@ -154,8 +154,10 @@ backlog/tasks/task-44902 - parksynth-synthetic-checks-of-the-60-minute-park-Neo-
 backlog/tasks/task-45800 - g5tool-g5-evidence-tool-from-the-owners-pasted-update-drill-output.md  live-agent  g5tool
 backlog/tasks/task-58800 - waivers-0.1.7-stable-waiver-decision-page-and-release-note-text.md  credit-runner  waivers2
 backlog/tasks/task-61803 - flakes-harden-d2dview-pacing-and-sni-registration-tests.md  credit-runner  flakes2
+backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md  credit-runner  cleanupfix
 cmd/buildlint/  credit-runner  buildlint
 cmd/buildlint/  credit-runner  buildlint8
+cmd/d2bot/  credit-runner  cleanupfix
 cmd/d2bot/adapters.go  credit-runner  beltrefill
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/adapters.go  credit-runner  hcwire
@@ -172,15 +174,20 @@ cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/burialword_test.go  credit-runner  w-rogue
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/d2dbackend_test.go  credit-runner  cleanupmed
 cmd/d2bot/glancewire_reset.go  credit-runner  parkstuck
 cmd/d2bot/hcadapter_test.go  credit-runner  hcwire
 cmd/d2bot/ladder.go  credit-runner  orderflake
+cmd/d2bot/ladder.go  credit-runner  orderproof
+cmd/d2bot/ladder_test.go  credit-runner  cleanupmed
+cmd/d2bot/main_test.go  credit-runner  cleanupmed
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/objects.go  credit-runner  w-act3
 cmd/d2bot/objects.go  credit-runner  w-act3b
 cmd/d2bot/objects.go  live-agent  act2chain
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3
 cmd/d2bot/objects_stairs_test.go  credit-runner  w-act3b
+cmd/d2bot/play_test.go  credit-runner  cleanupmed
 cmd/d2bot/playcapsynth_test.go  credit-runner  parksynth
 cmd/d2bot/playcapsynth_test.go  live-agent  wpark
 cmd/d2bot/resetwire_test.go  credit-runner  parkstuck
@@ -193,11 +200,14 @@ cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  planrespecgold
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2bot/startrun_test.go  credit-runner  cleanupmed
 cmd/d2bot/switchwire.go  credit-runner  planrespecgold
 cmd/d2bot/switchwire_test.go  credit-runner  planrespecgold
 cmd/d2bot/tombscan.go  live-agent  act2chain
 cmd/d2bot/tombscan_test.go  live-agent  act2chain
 cmd/d2bot/unlockwire_test.go  credit-runner  orderflake
+cmd/d2bot/unlockwire_test.go  credit-runner  orderproof
+cmd/d2dview/pacing_test.go  credit-runner  cleanupmed
 cmd/d2dview/pacing_test.go  credit-runner  flakes
 cmd/d2dview/pacing_test.go  credit-runner  flakes2
 cmd/d2scenario/arenastats.go  credit-runner  arenagates
@@ -269,8 +279,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
+data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkext
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/darklaunch/respec.planSwitch.json  credit-runner  darkext
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
 data/gates  credit-runner  resistown
 data/gearTiers/paladin.json  credit-runner  arenagates
@@ -397,6 +409,10 @@ docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgveri
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
 docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
+docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow
+docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow2
+docs/probes/imbue-oracle-rerun-2026-12-11.md  credit-runner  imbueoracle
+docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify2
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
@@ -420,6 +436,7 @@ docs/probes/nav-stall-2026-12-05.md  credit-runner  navstall
 docs/probes/nav-sweep-2026-12-03.md  credit-runner  navsweep
 docs/probes/necromancer-arena-2026-12.md  credit-runner  necroarena
 docs/probes/necromancer-compare-2026-12-05.md  credit-runner  necroarena
+docs/probes/night-detach-proof-2026-12-11.md  credit-runner  nightproof
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightplan
 docs/probes/night-plan-2026-12-10.md  credit-runner  nightv2
 docs/probes/night-plan-v2-2026-12-10.md  credit-runner  nightv2
@@ -438,6 +455,7 @@ docs/probes/radament-search-reverification-2026-12-11.md  credit-runner  radveri
 docs/probes/radament-search-verification-2026-12-11.md  credit-runner  radverify
 docs/probes/radament-search-verification-addendum-2026-12-11.md  credit-runner  radfix2
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/recert-time-budget-2026-12-11.md  credit-runner  timebudget
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/road-guard-catacombs-2026-12-11.md  credit-runner  roadguard
 docs/probes/route-sweep-first-2026-12-04.md  credit-runner  sweepnight
@@ -485,6 +503,7 @@ docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  ready018b
 docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018
 docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018b
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
+docs/process/dark-launch.md  credit-runner  darkext
 docs/process/day-report-2026-12-11.md  credit-runner  dayreport
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
@@ -500,14 +519,17 @@ docs/process/long-rows-switch-2026-12-11.md  credit-runner  longrows
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/morning-0.1.7-checklist-2026-12-11.md  credit-runner  morning0117
 docs/process/morning-after-2026-12-12.md  credit-runner  morningafter
+docs/process/morning-after-2026-12-12.md  credit-runner  nightfix
 docs/process/night-2026-12-11-commands.md  credit-runner  nightcmds
 docs/process/night-2026-12-11-commands.md  credit-runner  nighttools
 docs/process/night-2026-12-11-commands.md  credit-runner  tapswitch
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  drynote
 docs/process/night-dry-runs-note-2026-12-11.md  credit-runner  sheetone
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfinal
+docs/process/night-final-sheet-2026-12-11.md  credit-runner  nightfix
 docs/process/night-final-sheet-2026-12-11.md  credit-runner  sheetone
 docs/process/night-rehearsal-2026-12-11.md  credit-runner  rehearse
+docs/process/night-review-2026-12-11.md  credit-runner  nightreview
 docs/process/night-runbook-2026-12-10.md  credit-runner  nightsh
 docs/process/oracle-rerun-night-2026-12-11.md  credit-runner  oraclenight
 docs/process/owner-decision-brief-2026-12-12.md  credit-runner  decisionbrief
@@ -1147,6 +1169,8 @@ tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  rowmetrics
 tools/d2dslot.sh  live-agent  maclab
+tools/darklaunch/check.py  credit-runner  darkext
+tools/darklaunch/test_check.py  credit-runner  darkext
 tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft
@@ -1226,6 +1250,7 @@ tools/macsoak_test.sh  credit-runner  soakh4
 tools/macsoak_test.sh  credit-runner  strfloor
 tools/macsoak_test.sh  live-agent  macsoakfix2
 tools/morning.sh  credit-runner  morning0117
+tools/morning.sh  credit-runner  nightfix
 tools/morning.sh  credit-runner  nighttools
 tools/morning.sh  credit-runner  portable
 tools/morning.sh  credit-runner  portable2
@@ -1235,16 +1260,21 @@ tools/morning_test.sh  credit-runner  morning0117
 tools/morning_test.sh  credit-runner  nighttools
 tools/morning_test.sh  credit-runner  portable
 tools/morning_test.sh  credit-runner  stallfreeze
+tools/night-precheck.sh  credit-runner  nightfix
 tools/night-precheck.sh  credit-runner  precheck
 tools/night-precheck.sh  credit-runner  quietpub
+tools/night-precheck_test.sh  credit-runner  nightfix
 tools/night-precheck_test.sh  credit-runner  precheck
 tools/night-precheck_test.sh  credit-runner  quietpub
 tools/night.sh  credit-runner  longrows
+tools/night.sh  credit-runner  nightfix
+tools/night.sh  credit-runner  nightproof
 tools/night.sh  credit-runner  nightsh
 tools/night.sh  credit-runner  nighttools
 tools/night.sh  credit-runner  paladintools
 tools/night.sh  credit-runner  portable
 tools/night.sh  credit-runner  portable2
+tools/night_test.sh  credit-runner  nightproof
 tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  paladintools
