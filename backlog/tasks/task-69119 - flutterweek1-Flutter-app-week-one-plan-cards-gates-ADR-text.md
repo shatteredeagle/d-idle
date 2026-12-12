@@ -18,6 +18,16 @@ lane: next
 verified: U
 owns:
   - "docs/research/flutter-app-week-one-plan-2026-12-11.md"
+  - "backlog/tasks/task-69108*"
+  - "backlog/tasks/task-69109*"
+  - "backlog/tasks/task-69110*"
+  - "backlog/tasks/task-69111*"
+  - "backlog/tasks/task-69112*"
+  - "backlog/tasks/task-69113*"
+  - "backlog/tasks/task-69114*"
+  - "backlog/tasks/task-69116*"
+  - "backlog/tasks/task-69117*"
+  - "backlog/tasks/task-69118*"
 exclusive: []
 contracts: []
 result: "Week-one plan doc plus ten real Backlog.md cards (69108 to 69118 except 69115): layout, order, API additions, gates, proposed ADR text, tripwires, five owner questions. Docs and task files only; nothing built or run, not verified live."
