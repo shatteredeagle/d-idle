@@ -16,6 +16,8 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/flutterslice1
 lane: next
 verified: U
+partial: true
+partial_reason: "AC 4 (three bake-off reference pictures regenerated from goldens) not done; first slice built a new skeleton with one panel golden"
 result: "Partly done, verified on the lab Mac (not live game; fake data from the fixture viewer): ui/ skeleton (client for config/hero/glance/uptime + SSE with contract check, hero panel with placeholder art, tokens.json, in-app shot harness, measure.py), flutter check + 8 tests + release build pass. Release build idle CPU 0.27 percent focused, 0.23 unfocused, RSS 137 MB (gates 10 percent, 250 MB). Not done: #4 (the three bake-off reference pictures from goldens); the skeleton is new code, not a copy of the spike views. Shot: docs/research/data/flutter-slice1/hero-panel-mac.png"
 owns:
   - "ui/"
