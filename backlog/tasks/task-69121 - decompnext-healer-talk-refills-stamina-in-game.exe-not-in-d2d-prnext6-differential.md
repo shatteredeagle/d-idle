@@ -16,7 +16,8 @@ no_milestone: "downtime decomp pull"
 branch: agent/decompnext
 lane: next
 verified: U
-controls: TODO
+controls: "free: docs and emulator run of game.exe code plus a fork unit test, no game run"
+result: "game.exe FUN_00578d30 refills life, mana and stamina; d2d rules::heal not stamina. V run emulator differential: 11,968 of 20,006 cases differ before (seed 7: 11,896), 0 after the one-line fix; local fork branch didle/healer-stamina-pr f339e219c, not posted, needs rebase, full ctest and Opus verifier. Offline, not verified live."
 owns:
   - "docs/probes/healer-stamina-2026-12-11.md"
   - "tools/emu/pn6_heal.py"
