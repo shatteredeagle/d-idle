@@ -12,6 +12,10 @@ WINDOW = float(sys.argv[4]) if len(sys.argv) > 4 else 30
 BIN = APP + "/Contents/MacOS/didle_ui"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gates_lib import CPU_MAX, RSS_MAX
+# MEASURE_ENV="K=V K=V": extra environment of the app (a view, a cursor cell). MEASURE_INFO=1: foreground active use is
+# measured, never gated (owner 2026-12-11): only the focused scenario runs and nothing breaches.
+EXTRA = "".join(" --env %s" % kv for kv in os.environ.get("MEASURE_ENV", "").split())
+INFO = os.environ.get("MEASURE_INFO") == "1"
 
 
 def sh(cmd):
@@ -27,7 +31,7 @@ def cpu_time(pid):
 
 
 def scenario(name):
-    sh("open -n --env D2_API=%s %s" % (API, APP))
+    sh("open -n --env D2_API=%s%s %s" % (API, EXTRA, APP))
     time.sleep(3)
     pids = sh("pgrep -f '%s'" % BIN).split()
     if not pids:
@@ -49,12 +53,12 @@ def scenario(name):
     sh("kill %d" % pid)
     time.sleep(2)
     return {"scenario": name, "cpu_pct_of_one_core": round(cpu, 2), "rss_mb": round(rss, 1),
-            "ok": name == "active" or (cpu <= CPU_MAX and rss <= RSS_MAX)}
+            "ok": INFO or name == "active" or (cpu <= CPU_MAX and rss <= RSS_MAX)}
 
 
 if "true" in sh("ioreg -n Root -d1 -a | grep -A1 CGSSessionScreenIsLocked").lower():
     print(json.dumps({"error": "console locked: stop and report"}))
     sys.exit(2)
-res = [scenario("focused"), scenario("unfocused"), scenario("active")]
+res = [scenario("focused")] if INFO else [scenario("focused"), scenario("unfocused"), scenario("active")]
 print(json.dumps({"gates": {"cpu_pct_max": CPU_MAX, "rss_mb_max": RSS_MAX}, "api": API, "results": res}))
 sys.exit(0 if all(r.get("ok") for r in res) else 1)
