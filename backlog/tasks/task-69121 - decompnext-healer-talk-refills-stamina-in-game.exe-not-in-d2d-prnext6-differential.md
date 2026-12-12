@@ -33,6 +33,6 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Differential run: game.exe FUN_00578d30 vs d2d rules::heal, before and after
-- [ ] #2 Trace doc written with V/U tags
+- [x] #1 Differential run: game.exe FUN_00578d30 vs d2d rules::heal, before and after
+- [x] #2 Trace doc written with V/U tags
 <!-- AC:END -->
