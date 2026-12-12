@@ -67,6 +67,15 @@ class T(unittest.TestCase):
         new["flip_plan"] = dict(fp, instance="x")
         self.assertTrue(any("instance" in p for p in check.problems([item(**new)], KNOBS, TODAY)))
 
+    def test_extended_row_counts_from_reviewed_on(self):
+        fp = {"instance": "both", "bundle": "x", "window": "2h"}
+        row = dict(dark_since="2026-12-08", review_by="2026-12-12", flip_plan=fp)
+        self.assertTrue(any("3 days" in p for p in check.problems([item(**row)], KNOBS, TODAY)))
+        row.update(review_by="2026-12-18", reviewed_on="2026-12-11")
+        self.assertEqual(check.problems([item(**row)], KNOBS, TODAY), [])
+        row["review_by"] = "2026-12-19"
+        self.assertTrue(any("7 days" in p for p in check.problems([item(**row)], KNOBS, TODAY)))
+
     def test_new_row_review_by_too_far(self):
         fp = dict(instance="doofer", bundle="g1", window="2h")
         ps = check.problems([item(dark_since="2026-11-29", review_by="2026-12-10", flip_plan=fp)], KNOBS, TODAY)
