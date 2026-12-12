@@ -412,6 +412,7 @@ docs/probes/gidbinn-guardian-verification-2026-12-11.md  credit-runner  gidgveri
 docs/probes/gidbinn-pr-verification-2026-12-10.md  credit-runner  gidverify
 docs/probes/group1-main-validation-2026-12-11.md  live-agent  g1val
 docs/probes/healer-stamina-2026-12-11.md  credit-runner  decompnext
+docs/probes/healer-stamina-verification-2026-12-11.md  credit-runner  healerverify
 docs/probes/held-integration-2026-12-10.md  credit-runner  heldint
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow
 docs/probes/imbue-follow-up-2026-12-11.md  credit-runner  imbuefollow2
@@ -493,13 +494,16 @@ docs/process/boss-arena.md  credit-runner  arenagates
 docs/process/cleanup-order-audit-2026-12-11.md  credit-runner  cleanupaudit
 docs/process/coordinator-handoff-2026-12-11.md  credit-runner  handoff2
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  63900
+docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-final-steps-2026-12-11.md  credit-runner  finalsteps
 docs/process/cut-0.1.7-owner-brief-2026-12-10.md  credit-runner  briefv2
 docs/process/cut-0.1.7-owner-brief-v2-2026-12-10.md  credit-runner  briefv2
+docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  ownercheck
 docs/process/cut-0.1.7-owner-checklist-2026-12-11.md  credit-runner  ownercheck2
 docs/process/cut-0.1.7-rehearsal-2026-12-10.md  live-agent  cutrehearse
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  63900
+docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  cut017docs4
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers
 docs/process/cut-0.1.7-waivers-2026-12-11.md  credit-runner  waivers2
 docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  cut018plan
