@@ -465,9 +465,9 @@ type ConfigView struct {
 }
 
 // Contract and ContractMin: major.minor of the watch API. Minor grows with every additive change (a new field, route
-// or event topic); major changes only with a breaking one. 1.1: contract fields, change-event topics, item tipText. 1.2: vault, quests and alerts topics, /api/log seq and since, the engine block, choice words.
+// or event topic); major changes only with a breaking one. 1.1: contract fields, change-event topics, item tipText. 1.2: vault, quests and alerts topics, /api/log seq and since, the engine block, choice words.  1.3: the glance topic also fires when the needs rows of the pluggable sources change.
 const (
-	Contract    = "1.2"
+	Contract    = "1.3"
 	ContractMin = "1.0"
 )
 
