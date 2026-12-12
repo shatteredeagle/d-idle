@@ -1,0 +1,38 @@
+---
+id: TASK-69121
+title: 'decompnext: healer talk refills stamina in game.exe, not in d2d (prnext6 differential)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-12T00:31:00Z'
+labels:
+  - d2d
+  - d2d-measure
+dependencies: []
+priority: medium
+ordinal: 68704000
+card: "decompnext"
+no_milestone: "downtime decomp pull"
+branch: agent/decompnext
+lane: next
+verified: U
+controls: TODO
+owns:
+  - "docs/probes/healer-stamina-2026-12-11.md"
+  - "tools/emu/pn6_heal.py"
+  - "tools/emu/pn6_inc.py"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: TODO. Done when: TODO.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Differential run: game.exe FUN_00578d30 vs d2d rules::heal, before and after
+- [ ] #2 Trace doc written with V/U tags
+<!-- AC:END -->
