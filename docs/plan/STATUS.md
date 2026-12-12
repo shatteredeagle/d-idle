@@ -431,6 +431,7 @@
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
 | apislice1 | proposed | - | `docs/watch.md` | - |
+| tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -494,14 +495,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5937b37c1 12-11 20:32 `Merge agent/tidyreplay: Merge branch 'main' into tidyreplay` (tidyreplay)
 - 91b958bea 12-11 20:32 `Merge agent/apislice1: Merge branch 'main' into apislice1` (apislice1)
 - 9011c6083 12-11 20:32 `Merge agent/councilfollow: Merge branch 'main' into councilfollow` (councilfollow)
 - b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
 - 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
+- 0ba22fa65 12-11 20:28 `Merge branch 'main' into tidyreplay` (-)
 - 0aa42e2c6 12-11 20:28 `Merge branch 'main' into apislice1` (-)
 - a1ef55f46 12-11 20:28 `Merge branch 'main' into councilfollow` (-)
 - 1c9db74f5 12-11 20:28 `Merge branch 'main' into 59903` (-)
 - 92bfe59a5 12-11 20:28 `Merge branch 'main' into 69500` (-)
-- ae9ede2ef 12-11 20:16 `Merge agent/darkext: darkext: reviewed_on extension (fix-forward for red hygiene)` (darkext)
-- 7c0e629ca 12-11 19:18 `Merge agent/imbuefollow2: Merge branch 'main' into imbuefollow2` (imbuefollow2)
 <!-- statusgen:end -->
