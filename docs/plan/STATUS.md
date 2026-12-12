@@ -437,7 +437,7 @@
 | uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/`<br>`ui/test/effects_budget_test.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/shell_golden_test.dart`<br>`ui/test/hero_panel_golden_test.dart`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/test/goldens/macos/shell_focus_ring.png` | - |
 | uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
 | uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart`<br>`ui/lib/live/live_api.dart`<br>`ui/lib/live/live_view_model.dart`<br>`ui/lib/live/live_app.dart`<br>`ui/lib/live/live_main.dart`<br>`ui/test/live_test.dart`<br>`ui/test/live_support.dart`<br>`ui/test/live_golden_test.dart`<br>`ui/test/fixtures/quests_running.json`<br>`ui/test/fixtures/log_now.json`<br>`ui/test/goldens/macos/live_data.png`<br>`ui/test/goldens/macos/live_loading.png`<br>`ui/test/goldens/macos/live_empty.png`<br>`ui/test/goldens/macos/live_error.png`<br>`ui/test/goldens/macos/live_disconnected.png`<br>`ui/test/goldens/macos/live_noquests.png` | - |
-| fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/` | - |
+| fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/`<br>`ui/assets/tokens.json`<br>`ui/pubspec.yaml`<br>`ui/lib/main.dart`<br>`ui/lib/data/client.dart`<br>`ui/test/vault_golden_test.dart`<br>`ui/test/fixtures/vault.json`<br>`ui/test/fixtures/vault_grid.json`<br>`ui/test/fixtures/vault_item_tipview.json`<br>`ui/test/goldens/macos/vault_`<br>`ui/test/goldens/macos/vault_empty.png`<br>`ui/test/goldens/macos/vault_error.png`<br>`ui/test/goldens/macos/vault_grid.png`<br>`ui/test/goldens/macos/vault_loading.png`<br>`ui/test/goldens/macos/vault_tooltip_rare.png`<br>`ui/test/goldens/linux/vault_`<br>`ui/tools/measure.py`<br>`data/ui-flutter-vault-tooltip.png` | - |
 | apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
 | uisign | proposed | - | `tools/macapp.sh`<br>`tools/macsign.sh`<br>`cmd/didlepack/`<br>`docs/ui-build.md` | - |
 | flutterweek1 | proposed | - | `docs/research/flutter-app-week-one-plan-2026-12-11.md`<br>`backlog/tasks/task-69108*`<br>`backlog/tasks/task-69109*`<br>`backlog/tasks/task-69110*`<br>`backlog/tasks/task-69111*`<br>`backlog/tasks/task-69112*`<br>`backlog/tasks/task-69113*`<br>`backlog/tasks/task-69114*`<br>`backlog/tasks/task-69116*`<br>`backlog/tasks/task-69117*`<br>`backlog/tasks/task-69118*` | - |
@@ -529,6 +529,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1f3bd806c 12-11 23:34 `Merge agent/fwvault: Merge branch 'main' into 69116` (fwvault)
+- 46125f6de 12-11 23:32 `Merge branch 'main' into 69116` (-)
 - a5a51e725 12-11 23:32 `Merge agent/stack19c: Merge branch 'main' into stack19c` (stack19c)
 - 0dfea3bf4 12-11 23:31 `Merge branch 'main' into stack19c` (-)
 - c7403ca96 12-11 23:24 `Merge agent/flakefix: Merge branch 'main' into flakefix` (flakefix)
@@ -537,6 +539,4 @@
 - 5a2a351ac 12-11 23:23 `Merge agent/uisign: Merge branch 'main' into uisign` (uisign)
 - f547089f4 12-11 23:21 `Merge branch 'main' into flakefix` (-)
 - 609eb2dff 12-11 23:21 `Merge branch 'main' into utcdate` (-)
-- 1cc841e14 12-11 23:21 `Merge branch 'main' into redfix` (-)
-- 354ef15fa 12-11 23:21 `Merge branch 'main' into uisign` (-)
 <!-- statusgen:end -->
