@@ -1247,11 +1247,18 @@ tools/agentrun_test.sh  credit-runner  portable
 tools/buildstamp.sh  credit-runner  buildstamp
 tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/check.sh  credit-runner  redfix
 tools/ci/check.sh  credit-runner  rowmetrics
+tools/ci/test_windows_check.py  credit-runner  redfix
 tools/ci/ui-gates.sh  credit-runner  uigates
+tools/ci/windows-check.sh  credit-runner  redfix
+tools/ci/windows-skip.txt  credit-runner  redfix
 tools/d2dslot.sh  live-agent  maclab
 tools/darklaunch/check.py  credit-runner  darkext
+tools/darklaunch/expiring.py  credit-runner  redfix
+tools/darklaunch/report.py  credit-runner  redfix
 tools/darklaunch/test_check.py  credit-runner  darkext
+tools/darklaunch/test_expiring.py  credit-runner  redfix
 tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft
@@ -1368,6 +1375,7 @@ tools/night_test.sh  credit-runner  nightsh
 tools/night_test.sh  credit-runner  nighttools
 tools/night_test.sh  credit-runner  paladintools
 tools/night_test.sh  credit-runner  portable
+tools/preflight-local.sh  credit-runner  redfix
 tools/provingground/andyrecert.py  credit-runner  nightv2
 tools/provingground/andyrecert.sh  credit-runner  longrows
 tools/provingground/andyrecert.sh  credit-runner  nightv2

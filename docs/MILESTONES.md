@@ -46,6 +46,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 839 | 203 | 45 | 2 | 360 | 0 | 229 | 24% | 2026-12-12 | 257 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
+| m-10 Backlog and merge tooling | 36 | 27 | 3 | 0 | 5 | 0 | 1 | 75% | 2026-12-12 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 159 | 109 | 27 | 0 | 3 | 0 | 20 | 69% | 2026-12-12 | 4 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-19 Watch screen and UI | 129 | 122 | 0 | 0 | 2 | 0 | 5 | 95% | 2026-12-12 | 1 | TASK-23901 planrespecgold, TASK-54703 raylibmac, TASK-65216 videofpsfix |
@@ -59,7 +60,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-25 Fidelity gates | 32 | 21 | 0 | 0 | 1 | 0 | 3 | 66% | 2026-12-11 | 7 | TASK-216 ready-audit, TASK-27541 bossnotes57, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 20 | 0 | 0 | 0 | 0 | 4 | 50% | 2026-12-10 | 55 | TASK-44900 m4status, TASK-56 fidprobe-vendor, TASK-105 fid-fixtures |
 | m-5 Vault tabs | 43 | 34 | 2 | 0 | 5 | 0 | 2 | 79% | 2026-12-10 | 2 | TASK-42500 w-act3, TASK-52600 w-act3b, TASK-44200 runegap |
-| m-10 Backlog and merge tooling | 35 | 27 | 3 | 0 | 5 | 0 | 0 | 77% | 2026-12-10 | 0 | TASK-28117 notes017, TASK-28118 notes017c, TASK-35100 cutrehearse |
 | m-17 Combat (legacy) | 89 | 76 | 1 | 0 | 0 | 0 | 11 | 85% | 2026-12-10 | 24 | TASK-26210 andypoison, TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point |
 | m-20 Loot and vault (legacy) | 60 | 58 | 0 | 0 | 0 | 0 | 2 | 97% | 2026-12-09 | 2 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-22 Agency, ladder and epics | 47 | 27 | 0 | 0 | 0 | 0 | 15 | 57% | 2026-12-09 | 109 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |

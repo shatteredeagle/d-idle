@@ -458,6 +458,7 @@
 | 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
+| redfix | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/windows-skip.txt`<br>`tools/ci/test_windows_check.py`<br>`tools/darklaunch/expiring.py`<br>`tools/darklaunch/test_expiring.py`<br>`tools/darklaunch/report.py`<br>`tools/ci/check.sh`<br>`tools/preflight-local.sh` | - |
 | slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
 | deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
@@ -525,7 +526,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 56e6bca05 12-11 23:24 `Merge agent/redfix: Merge branch 'main' into redfix` (redfix)
 - 5a2a351ac 12-11 23:23 `Merge agent/uisign: Merge branch 'main' into uisign` (uisign)
+- 1cc841e14 12-11 23:21 `Merge branch 'main' into redfix` (-)
 - 354ef15fa 12-11 23:21 `Merge branch 'main' into uisign` (-)
 - 16de9f631 12-11 23:20 `Merge agent/archash: Merge branch 'main' into archash` (archash)
 - 2ffea4b8c 12-11 23:20 `Merge agent/deathprice: Merge branch 'main' into deathprice` (deathprice)
@@ -533,6 +536,4 @@
 - 262647048 12-11 23:19 `Merge branch 'main' into deathprice` (-)
 - b1cf18408 12-11 23:13 `Merge agent/uilive: Merge branch 'main' into uilive` (uilive)
 - e5cb6c1fd 12-11 23:13 `Merge agent/uishell: Merge branch 'main' into uishell` (uishell)
-- cea17a313 12-11 23:13 `Merge agent/apiresume: Merge branch 'main' into apiresume` (apiresume)
-- ea313edbf 12-11 23:12 `Merge agent/decompnext3: Merge branch 'main' into decompnext3` (decompnext3)
 <!-- statusgen:end -->
