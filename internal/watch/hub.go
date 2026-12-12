@@ -91,6 +91,11 @@ type Hub struct {
 	ladder    atomic.Pointer[func() *MapLadder] // the Loop and queue state the act map shows (SetMapLadder)
 	gl        glanceState                       // sources and sample ring of /api/glance (glance.go); its own mutex
 
+	engine  atomic.Pointer[func() any] // the pending-restart source of /api/config (SetEngineSource)
+	pmu     sync.Mutex                 // guards probes and probeAt; never held with mu
+	probes  []*probe
+	probeAt time.Time
+
 	mu      sync.Mutex
 	seq     uint64
 	ch      chan struct{}
@@ -181,6 +186,11 @@ const (
 	TopicHero   = "hero"
 	TopicGlance = "glance"
 	TopicOrders = "orders"
+	// Probed topics: the vault, the quest board and the alert ring change without a Hub bump, so a probe (AddProbe)
+	// compares a cheap version of each and bumps when it moved.
+	TopicVault  = "vault"
+	TopicQuests = "quests"
+	TopicAlerts = "alerts"
 )
 
 const topicRing = 64
@@ -188,6 +198,51 @@ const topicRing = 64
 type topicRec struct {
 	seq    uint64
 	topics string // the topic that bumped this seq
+}
+
+type probe struct {
+	topic string
+	fn    func() string
+	last  string
+	seen  bool
+}
+
+// ProbeEvery is the least time between two probe passes (a pass runs from every open event stream).
+var ProbeEvery = 500 * time.Millisecond
+
+// AddProbe registers a topic whose view changes without a Hub bump: fn returns a version string, and PollProbes bumps the
+// topic whenever it differs from the last one. The first pass only records it. Call it before the handlers serve.
+func (h *Hub) AddProbe(topic string, fn func() string) {
+	h.pmu.Lock()
+	h.probes = append(h.probes, &probe{topic: topic, fn: fn})
+	h.pmu.Unlock()
+}
+
+// PollProbes runs the probes (at most once per ProbeEvery) and announces each topic whose version moved.
+func (h *Hub) PollProbes() {
+	h.pmu.Lock()
+	if len(h.probes) == 0 || time.Since(h.probeAt) < ProbeEvery {
+		h.pmu.Unlock()
+		return
+	}
+	h.probeAt = time.Now()
+	var moved []string
+	for _, p := range h.probes {
+		v := p.fn()
+		if p.seen && v != p.last {
+			moved = append(moved, p.topic)
+		}
+		p.last, p.seen = v, true
+	}
+	h.pmu.Unlock()
+	if len(moved) == 0 {
+		return
+	}
+	h.mu.Lock()
+	for _, t := range moved {
+		h.notifyLocked(t)
+	}
+	h.mu.Unlock()
 }
 
 // notifyLocked wakes everybody waiting on Changed; topic says which view changed.
@@ -204,7 +259,14 @@ func (h *Hub) topicsSince(seq uint64) []string {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if h.seq-seq >= topicRing {
-		return []string{TopicGlance, TopicHero, TopicOrders}
+		all := []string{TopicGlance, TopicHero, TopicOrders}
+		h.pmu.Lock()
+		for _, p := range h.probes {
+			all = append(all, p.topic)
+		}
+		h.pmu.Unlock()
+		sort.Strings(all)
+		return all
 	}
 	set := map[string]bool{}
 	for s := seq + 1; s <= h.seq; s++ {

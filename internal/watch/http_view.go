@@ -189,8 +189,13 @@ func (h *Hub) events(w http.ResponseWriter, r *http.Request) {
 	fl.Flush()
 	ka := time.NewTicker(SSEKeepAlive)
 	defer ka.Stop()
+	pr := time.NewTicker(ProbeEvery)
+	defer pr.Stop()
 	for {
 		select {
+		case <-pr.C:
+			h.PollProbes() // a moved topic closes ch; the next pass writes the change event
+			continue
 		case <-r.Context().Done():
 			return
 		case <-ka.C:

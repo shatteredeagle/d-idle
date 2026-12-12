@@ -746,7 +746,7 @@ func (a taskActs) KillBoss(ctx context.Context, name string) (ret error) {
 			}
 			return a.tag(err)
 		}
-		defer func() { r.brFinish(ret) }()
+		defer func() { r.brFinish(ret, context.Cause(ctx)) }()
 	}
 	if td := r.d.Task; td != nil && td.Boss != nil {
 		// At most one start per bossRestartGap and name: an aborted run (no kill) must not be restarted by the next

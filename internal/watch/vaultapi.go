@@ -1048,6 +1048,21 @@ func detailOf(r *vault.Rec, tip VaultTipFunc, readOnly bool, keep, reveal, sell 
 }
 
 // Handler serves the page, its files and the two GET routes.
+// version is the store version of the active hero's vault ("" while there is none), the probe of the "vault" event topic.
+func (a *VaultAPI) version() string {
+	a.mu.Lock()
+	d := a.d
+	a.mu.Unlock()
+	if d == nil || d.Store == nil {
+		return ""
+	}
+	st := d.Store()
+	if st == nil {
+		return ""
+	}
+	return strconv.FormatUint(st.Version(), 10)
+}
+
 func (a *VaultAPI) Handler() http.Handler {
 	m := http.NewServeMux()
 	m.Handle(VaultRoute, gzipJSON(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
