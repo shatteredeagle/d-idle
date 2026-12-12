@@ -1,6 +1,6 @@
 # Healer stamina PR candidate: independent verification (healerverify, 2026-12-11)
 
-> status: result, card healerverify. Verifies [healer-stamina-2026-12-11](healer-stamina-2026-12-11.md) (branch agent/decompnext, not yet on main) and the private fork branch `didle/healer-stamina-pr` (f339e219c, base upstream 7d2e71db1). Tags: V read (disassembly read by me today), V run (run by me today, output compared), I inferred, U not checked. Nothing pushed, nothing posted to GitHub. No game, no worker host; heavy steps on the shared d2-decomp container, own dir `/data/healerverify/` only, nice 19.
+> status: result, card healerverify. Verifies `docs/probes/healer-stamina-2026-12-11.md` (on branch agent/decompnext f4ceb7a84, not yet on main) and the private fork branch `didle/healer-stamina-pr` (f339e219c, base upstream 7d2e71db1). Tags: V read (disassembly read by me today), V run (run by me today, output compared), I inferred, U not checked. Nothing pushed, nothing posted to GitHub. No game, no worker host; heavy steps on the shared d2-decomp container, own dir `/data/healerverify/` only, nice 19.
 
 ## Verdict: PASS WITH CHANGES
 
