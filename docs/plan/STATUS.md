@@ -433,7 +433,7 @@
 | uisdk | proposed | - | `ui/`<br>`docs/ui-build.md`<br>`docs/research/data/flutter-slice1/`<br>`CHANGELOG.md`<br>`backlog/tasks/task-69108 - uisdk-pin-Flutter-SDK-and-move-the-spike-into-ui.md`<br>`backlog/tasks/task-69109 - apicontract-api-config-contract-handshake-and-API-goldens.md`<br>`backlog/tasks/task-69110 - uiextract-update-extractor-admits-safe-in-bundle-symlinks-darwin.md`<br>`backlog/tasks/task-69111 - uiclient-Dart-JSON-and-SSE-client-with-token-handling.md`<br>`backlog/tasks/task-69112 - uishell-window-shell-sidebar-and-effects-budget.md`<br>`backlog/tasks/task-69113 - uigates-UI-gate-scripts-idle-CPU-RSS-analyzer-pixel-diff.md`<br>`backlog/tasks/task-69114 - uilive-Live-view-with-quest-strip.md`<br>`backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md`<br>`backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md`<br>`backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md`<br>`backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md`<br>`docs/research/flutter-app-week-one-plan-2026-12-11.md` | - |
 | apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
 | uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
-| uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/` | - |
+| uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
 | uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/` | - |
 | uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
 | uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart` | - |
@@ -449,6 +449,15 @@
 | extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
+| decompnext2 | proposed | - | `docs/probes/vendor-restock-2026-12-11.md`<br>`tools/emu/dp2_restock.py`<br>`tools/emu/dp2_restock.expect` | - |
+| winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
+| redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
+| elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
+| 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
+| winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
+| slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
+| palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -512,14 +521,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 83926b250 12-11 20:57 `Merge agent/flutterslice1: Merge branch 'main' into 69108` (flutterslice1)
-- 8f4da9db5 12-11 20:57 `Merge agent/extractmac: Merge branch 'main' into extractmac` (extractmac)
-- eb56fc66c 12-11 20:56 `Merge branch 'main' into 69108` (-)
-- d57cf4a27 12-11 20:56 `Merge branch 'main' into extractmac` (-)
-- 875d00356 12-11 20:54 `Merge agent/extractsec: Merge branch 'main' into extractsec` (extractsec)
-- f04af4997 12-11 20:52 `Merge branch 'main' into extractsec` (-)
-- 07e8ceb94 12-11 20:52 `Merge agent/extractreview: Merge branch 'main' into extractreview` (extractreview)
-- 773446026 12-11 20:51 `Merge remote-tracking branch 'origin/main' into agent/flutterslice1` (-)
-- 8f4bd7b36 12-11 20:50 `Merge branch 'main' into extractreview` (-)
-- 44ff5f49f 12-11 20:50 `Merge agent/flutterweek1: Merge branch 'main' into 69119` (flutterweek1)
+- 2ba0c844c 12-11 23:09 `Merge agent/uiclient: Merge branch 'main' into uiclient` (uiclient)
+- 8ce08e6a1 12-11 23:09 `Merge agent/uigates: Merge branch 'main' into 69113` (uigates)
+- 4574aa8e5 12-11 23:09 `Merge agent/decompnext2: Merge branch 'main' into decompnext2` (decompnext2)
+- 3f03cf1c7 12-11 23:09 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
+- 3081611de 12-11 23:07 `Merge branch 'main' into uiclient` (-)
+- c80a8e26d 12-11 23:07 `Merge branch 'main' into 69113` (-)
+- 10e280259 12-11 23:07 `Merge branch 'main' into decompnext2` (-)
+- 4f1c65afc 12-11 23:07 `Merge branch 'main' into g5tool` (-)
+- d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
+- 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
 <!-- statusgen:end -->
