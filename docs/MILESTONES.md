@@ -45,10 +45,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (none) no milestone | 810 | 203 | 42 | 2 | 360 | 0 | 203 | 25% | 2026-12-12 | 246 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-13 Dark ledger | 35 | 12 | 0 | 0 | 0 | 17 | 1 | 34% | 2026-12-12 | 22 | TASK-69107 darkext |
 | m-18 Upstream PRs (decomp) | 155 | 109 | 27 | 0 | 3 | 0 | 16 | 70% | 2026-12-12 | 3 | TASK-27530 decomp57, TASK-27650 decomp58c, TASK-28170 decomp58 |
 | m-23 Lab ops and tooling | 62 | 24 | 3 | 1 | 2 | 0 | 32 | 39% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
-| (none) no milestone | 809 | 203 | 42 | 2 | 360 | 0 | 202 | 25% | 2026-12-11 | 246 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 138 | 119 | 5 | 0 | 8 | 0 | 4 | 86% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |
 | m-15 Town and economy | 67 | 51 | 0 | 0 | 3 | 0 | 9 | 76% | 2026-12-11 | 19 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |

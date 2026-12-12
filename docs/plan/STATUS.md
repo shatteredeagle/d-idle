@@ -425,6 +425,7 @@
 | imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
 | nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
+| 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
@@ -490,6 +491,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
+- 92bfe59a5 12-11 20:28 `Merge branch 'main' into 69500` (-)
 - ae9ede2ef 12-11 20:16 `Merge agent/darkext: darkext: reviewed_on extension (fix-forward for red hygiene)` (darkext)
 - 7c0e629ca 12-11 19:18 `Merge agent/imbuefollow2: Merge branch 'main' into imbuefollow2` (imbuefollow2)
 - 689a56134 12-11 19:17 `Merge branch 'main' into imbuefollow2` (-)
@@ -498,6 +501,4 @@
 - 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
 - 54eaf5b0e 12-11 19:07 `Merge branch 'main' into nightproof` (-)
 - 542d3f0f6 12-11 19:05 `Merge agent/imbuefollow: Merge branch 'main' into imbuefollow` (imbuefollow)
-- 84c8969b8 12-11 19:04 `Merge branch 'main' into imbuefollow` (-)
-- 4d2561006 12-11 19:00 `Merge agent/nightfix: Merge branch 'main' into nightfix` (nightfix)
 <!-- statusgen:end -->
