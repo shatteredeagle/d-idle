@@ -446,6 +446,7 @@
 | healerverify | proposed | - | `docs/probes/healer-stamina-verification-2026-12-11.md` | - |
 | extractsec | proposed | - | `internal/didleupdate/extract_links_adv_test.go` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
+| extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
@@ -511,6 +512,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8f4da9db5 12-11 20:57 `Merge agent/extractmac: Merge branch 'main' into extractmac` (extractmac)
+- d57cf4a27 12-11 20:56 `Merge branch 'main' into extractmac` (-)
 - 875d00356 12-11 20:54 `Merge agent/extractsec: Merge branch 'main' into extractsec` (extractsec)
 - f04af4997 12-11 20:52 `Merge branch 'main' into extractsec` (-)
 - 07e8ceb94 12-11 20:52 `Merge agent/extractreview: Merge branch 'main' into extractreview` (extractreview)
@@ -519,6 +522,4 @@
 - 71a2364b2 12-11 20:48 `Merge branch 'main' into 69119` (-)
 - 815d1a9b8 12-11 20:47 `Merge agent/healerverify: Merge branch 'main' into 69122` (healerverify)
 - 5468d350b 12-11 20:46 `Merge agent/cut017docs: Merge branch 'main' into cut017docs` (cut017docs)
-- 0621c0e44 12-11 20:46 `Merge origin/main into flutterweek1 (cards take main's versions)` (-)
-- f44820290 12-11 20:45 `Merge branch 'main' into 69122` (-)
 <!-- statusgen:end -->
