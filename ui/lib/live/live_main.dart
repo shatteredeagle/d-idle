@@ -16,12 +16,25 @@ import 'live_view_model.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final env = Platform.environment;
-  final tokens = Tokens.parse(await rootBundle.loadString('assets/tokens.json'));
-  final client = ApiClient(env['D2_API'] ?? 'http://127.0.0.1:8890', token: env['D2_TOKEN'] ?? '');
+  final tokens = Tokens.parse(
+    await rootBundle.loadString('assets/tokens.json'),
+  );
+  final client = ApiClient(
+    env['D2_API'] ?? 'http://127.0.0.1:8890',
+    token: env['D2_TOKEN'] ?? '',
+  );
   final base = LiveModel(client);
-  final vm = LiveViewModel(base, HttpLiveApi(client, questsReferer: env['D2_QUESTS_REF'] ?? ''));
+  final vm = LiveViewModel(
+    base,
+    HttpLiveApi(client, questsReferer: env['D2_QUESTS_REF'] ?? ''),
+  );
   final out = env['SHOT_OUT'];
-  runApp(RepaintBoundary(key: shotKey, child: LiveApp(tokens: tokens, vm: vm)));
+  runApp(
+    RepaintBoundary(
+      key: shotKey,
+      child: LiveApp(tokens: tokens, vm: vm),
+    ),
+  );
   if (out != null && out.isNotEmpty) shootLive(vm, out);
   base.run();
 }
@@ -29,7 +42,11 @@ Future<void> main() async {
 /// Like shootWhenReady, but also waits for the feed and the quest board.
 void shootLive(LiveViewModel vm, String path) {
   void check() async {
-    if (vm.base.hero == null || vm.board == null && vm.boardError.isEmpty || vm.feed.isEmpty && vm.feedError.isEmpty) return;
+    if (vm.base.hero == null ||
+        vm.board == null && vm.boardError.isEmpty ||
+        vm.feed.isEmpty && vm.feedError.isEmpty) {
+      return;
+    }
     vm.removeListener(check);
     await WidgetsBinding.instance.endOfFrame;
     await WidgetsBinding.instance.endOfFrame;

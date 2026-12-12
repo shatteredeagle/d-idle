@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -144,7 +143,10 @@ void main() {
         seen.add({
           'method': rq.method,
           'path': rq.uri.toString(),
-          'auth': rq.headers.value('Auth' 'orization'),
+          'auth': rq.headers.value(
+            'Auth'
+            'orization',
+          ),
           'ctype': rq.headers.contentType?.mimeType,
           'body': await utf8.decoder.bind(rq).join(),
         });
@@ -158,7 +160,13 @@ void main() {
         HttpLiveApi(ApiClient('http://127.0.0.1:${srv.port}', token: token));
 
     test('the body is the row body, the route is the row route', () async {
-      await api('tok').post(Verb({'label': 'x', 'post': '/api/repair', 'body': {'why': 'gear'}}));
+      await api('tok').post(
+        Verb({
+          'label': 'x',
+          'post': '/api/repair',
+          'body': {'why': 'gear'},
+        }),
+      );
       expect(seen.single['method'], 'POST');
       expect(seen.single['path'], '/api/repair');
       expect(seen.single['body'], '{"why":"gear"}');

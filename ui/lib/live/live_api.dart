@@ -46,7 +46,9 @@ class QuestBoard {
       meterLine = ((j['meter'] as Map?)?['line']) as String? ?? '',
       strip = j['strip'] is Map ? QuestRun(j['strip'] as Map) : null,
       steps = [
-        for (final s in (((j['running'] ?? j['blocked']) as Map?)?['steps'] as List? ?? const []))
+        for (final s
+            in (((j['running'] ?? j['blocked']) as Map?)?['steps'] as List? ??
+                const []))
           QuestStep(s as Map<String, dynamic>),
       ],
       offerTitle = _offer(j, 'questTitle'),
@@ -80,7 +82,6 @@ class QuestRun {
   final String quest, title, state, step, npc, queued;
   final int stepNo, stepCount;
 }
-
 
 class LogRow {
   LogRow(Map<String, dynamic> j)
@@ -134,8 +135,12 @@ class HttpLiveApi implements LiveApi {
 
   /// Only for the fixture viewer, which picks the quest variant from the page that asks. Empty against the real bot.
   final String questsReferer;
-  static const _hdr = 'Auth' 'orization';
-  static const _scheme = 'Bear' 'er';
+  static const _hdr =
+      'Auth'
+      'orization';
+  static const _scheme =
+      'Bear'
+      'er';
 
   @override
   bool get hasToken => api.token.isNotEmpty;

@@ -10,7 +10,6 @@ import 'package:didle_ui/theme/tokens.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'fixtures.dart';
 import 'live_support.dart';
 
 void main() {
@@ -35,7 +34,10 @@ void main() {
     );
   }
 
-  Future<LiveViewModel> ready(FakeLiveApi api, void Function(TestBase) tweak) async {
+  Future<LiveViewModel> ready(
+    FakeLiveApi api,
+    void Function(TestBase) tweak,
+  ) async {
     final base = TestBase()..load();
     final vm = LiveViewModel(base, api);
     await Future<void>.delayed(const Duration(milliseconds: 30));
@@ -43,20 +45,54 @@ void main() {
     return vm;
   }
 
-  testWidgets('data', (t) => shot(t, 'data', () => ready(FakeLiveApi(), (_) {})));
-  testWidgets('loading', (t) => shot(t, 'loading', () async => LiveViewModel(TestBase(), FakeLiveApi())));
-  testWidgets('empty', (t) => shot(t, 'empty', () async {
-    final base = TestBase();
-    final vm = LiveViewModel(base, FakeLiveApi());
-    base.set(LinkState.ok, hero: HeroStatus({'known': false}));
-    return vm;
-  }));
-  testWidgets('error', (t) => shot(t, 'error', () async {
-    final base = TestBase();
-    final vm = LiveViewModel(base, FakeLiveApi());
-    base.set(LinkState.contractMismatch, err: 'API contract 2.0 does not fit this client');
-    return vm;
-  }));
-  testWidgets('disconnected', (t) => shot(t, 'disconnected', () => ready(FakeLiveApi(), (b) => b.set(LinkState.offline, err: 'closed'))));
-  testWidgets('no quests', (t) => shot(t, 'noquests', () => ready(FakeLiveApi()..questsFail = true, (_) {})));
+  testWidgets(
+    'data',
+    (t) => shot(t, 'data', () => ready(FakeLiveApi(), (_) {})),
+  );
+  testWidgets(
+    'loading',
+    (t) => shot(
+      t,
+      'loading',
+      () async => LiveViewModel(TestBase(), FakeLiveApi()),
+    ),
+  );
+  testWidgets(
+    'empty',
+    (t) => shot(t, 'empty', () async {
+      final base = TestBase();
+      final vm = LiveViewModel(base, FakeLiveApi());
+      base.set(LinkState.ok, hero: HeroStatus({'known': false}));
+      return vm;
+    }),
+  );
+  testWidgets(
+    'error',
+    (t) => shot(t, 'error', () async {
+      final base = TestBase();
+      final vm = LiveViewModel(base, FakeLiveApi());
+      base.set(
+        LinkState.contractMismatch,
+        err: 'API contract 2.0 does not fit this client',
+      );
+      return vm;
+    }),
+  );
+  testWidgets(
+    'disconnected',
+    (t) => shot(
+      t,
+      'disconnected',
+      () =>
+          ready(FakeLiveApi(), (b) => b.set(LinkState.offline, err: 'closed')),
+    ),
+  );
+  testWidgets(
+    'no quests',
+    (t) => shot(
+      t,
+      'noquests',
+      () => ready(FakeLiveApi()..questsFail = true, (_) {}),
+    ),
+  );
 }

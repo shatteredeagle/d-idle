@@ -17,13 +17,18 @@ class LiveApp extends StatelessWidget {
       color: tokens.color('bg'),
       title: 'd.idle',
       debugShowCheckedModeBanner: false,
-      pageRouteBuilder: <T>(settings, builder) =>
-          PageRouteBuilder<T>(settings: settings, pageBuilder: (c, _, _) => builder(c)),
+      pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (c, _, _) => builder(c),
+      ),
       builder: (c, _) => ColoredBox(
         color: tokens.color('bg'),
         child: Align(
           alignment: Alignment.topLeft,
-          child: Padding(padding: EdgeInsets.all(tokens.space('x6')), child: LivePanel(vm: vm)),
+          child: Padding(
+            padding: EdgeInsets.all(tokens.space('x6')),
+            child: LivePanel(vm: vm),
+          ),
         ),
       ),
     ),

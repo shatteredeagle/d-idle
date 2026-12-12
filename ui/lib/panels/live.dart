@@ -4,7 +4,6 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/models.dart';
-import '../live/live_api.dart';
 import '../live/live_view_model.dart';
 import '../theme/tokens.dart';
 import 'quest_strip.dart';
@@ -76,7 +75,10 @@ class LivePanel extends StatelessWidget {
             child: ExcludeSemantics(
               child: Text(
                 'Disconnected: showing the last data, reconnecting...',
-                style: TextStyle(color: t.color('warn'), fontSize: t.type('small')),
+                style: TextStyle(
+                  color: t.color('warn'),
+                  fontSize: t.type('small'),
+                ),
               ),
             ),
           ),
@@ -84,7 +86,10 @@ class LivePanel extends StatelessWidget {
         ],
         _header(t, h, dim),
         gap,
-        Text(h.activity, style: TextStyle(color: t.color('text'), fontSize: t.type('body'))),
+        Text(
+          h.activity,
+          style: TextStyle(color: t.color('text'), fontSize: t.type('body')),
+        ),
         gap,
         QuestStrip(board: vm.board, error: vm.boardError),
         if (vm.needs.isNotEmpty) ...[gap, _needs(t)],
@@ -120,7 +125,10 @@ class LivePanel extends StatelessWidget {
                   ),
                   child: Text(
                     h.cls.isEmpty ? '?' : h.cls[0],
-                    style: TextStyle(color: t.color('gold'), fontSize: t.type('title')),
+                    style: TextStyle(
+                      color: t.color('gold'),
+                      fontSize: t.type('title'),
+                    ),
                   ),
                 ),
                 SizedBox(width: t.space('x3')),
@@ -136,18 +144,42 @@ class LivePanel extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      Text('Level ${h.level} ${h.cls}  -  ${h.area}', style: dim),
+                      Text(
+                        'Level ${h.level} ${h.cls}  -  ${h.area}',
+                        style: dim,
+                      ),
                     ],
                   ),
                 ),
               ],
             ),
             SizedBox(height: t.space('x3')),
-            _Meter('Life', '${h.life}/${h.maxLife}', h.lifeFrac, t.color('life'), t.color('lifeDeep'), t),
+            _Meter(
+              'Life',
+              '${h.life}/${h.maxLife}',
+              h.lifeFrac,
+              t.color('life'),
+              t.color('lifeDeep'),
+              t,
+            ),
             SizedBox(height: t.space('x1')),
-            _Meter('Mana', '${h.mana}/${h.maxMana}', h.manaFrac, t.color('mana'), t.color('manaDeep'), t),
+            _Meter(
+              'Mana',
+              '${h.mana}/${h.maxMana}',
+              h.manaFrac,
+              t.color('mana'),
+              t.color('manaDeep'),
+              t,
+            ),
             SizedBox(height: t.space('x1')),
-            _Meter('XP', '${(h.xpFrac * 100).round()}%', h.xpFrac, t.color('xp'), t.color('inset'), t),
+            _Meter(
+              'XP',
+              '${(h.xpFrac * 100).round()}%',
+              h.xpFrac,
+              t.color('xp'),
+              t.color('inset'),
+              t,
+            ),
           ],
         ),
       ),
@@ -207,7 +239,10 @@ class LivePanel extends StatelessWidget {
                       r.text,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: t.color('text'), fontSize: t.type('small')),
+                      style: TextStyle(
+                        color: t.color('text'),
+                        fontSize: t.type('small'),
+                      ),
                     ),
                   ),
                 ],
@@ -227,24 +262,36 @@ class _Meter extends StatelessWidget {
   final Tokens t;
   @override
   Widget build(BuildContext context) {
-    final small = TextStyle(color: t.color('textDim'), fontSize: t.type('small'));
+    final small = TextStyle(
+      color: t.color('textDim'),
+      fontSize: t.type('small'),
+    );
     return Row(
       children: [
         SizedBox(width: 44, child: Text(label, style: small)),
         Expanded(
           child: Container(
             height: 12,
-            decoration: BoxDecoration(color: back, borderRadius: BorderRadius.circular(t.radius('sm'))),
+            decoration: BoxDecoration(
+              color: back,
+              borderRadius: BorderRadius.circular(t.radius('sm')),
+            ),
             alignment: Alignment.centerLeft,
             child: FractionallySizedBox(
               widthFactor: frac,
               child: Container(
-                decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(t.radius('sm'))),
+                decoration: BoxDecoration(
+                  color: fill,
+                  borderRadius: BorderRadius.circular(t.radius('sm')),
+                ),
               ),
             ),
           ),
         ),
-        SizedBox(width: 72, child: Text(text, textAlign: TextAlign.right, style: small)),
+        SizedBox(
+          width: 72,
+          child: Text(text, textAlign: TextAlign.right, style: small),
+        ),
       ],
     );
   }
@@ -267,12 +314,21 @@ class _Button extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: Container(
-            padding: EdgeInsets.symmetric(horizontal: t.space('x3'), vertical: t.space('x1')),
+            padding: EdgeInsets.symmetric(
+              horizontal: t.space('x3'),
+              vertical: t.space('x1'),
+            ),
             decoration: BoxDecoration(
               border: Border.all(color: t.color('gold')),
               borderRadius: BorderRadius.circular(t.radius('sm')),
             ),
-            child: Text(label, style: TextStyle(color: t.color('gold'), fontSize: t.type('small'))),
+            child: Text(
+              label,
+              style: TextStyle(
+                color: t.color('gold'),
+                fontSize: t.type('small'),
+              ),
+            ),
           ),
         ),
       ),
