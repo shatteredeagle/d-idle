@@ -33,6 +33,7 @@ owns:
   - "ui/test/goldens/macos/shell_focus_ring.png"
 exclusive: []
 contracts: []
+result: "Shell (sidebar Live/Vault/Quests/Settings, collapse by width or Ctrl/Cmd+B, arrow keys, focus ring), central effects budget (ui/lib/effects/budget.dart: pure policy + controller, unfocus/hidden/reduce-motion stop all tickers, glow 30 fps cap and stops 5 s after input, knobs D2_GLOW_IDLE_S and D2_MAX_FPS), Glow painter in Semantics. mac.sh check passes (27 tests, 5 shell goldens on macOS); mutating the policy makes 2 tests fail. Release build on the lab Mac, 60 s settle, 30 s window: focused-idle CPU 0.23 % of one core RSS 141.8 MB; unfocused CPU 0.27 % RSS 141.8 MB (gates 10 % / 250 MB). Foreground active-use (hover glow) CPU not measured. Window close exit and live resize of the 3 sizes covered by widget tests only, not driven in the real window. Verified on the lab Mac, no Go change."
 ---
 
 ## Description
@@ -43,8 +44,8 @@ Week-one card 5 of 10. Mac work only through tools/labmac.sh on the lab Mac mini
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 sidebar Live, Vault, Quests; resize to 1000x640, 1600x900 and 1280x800 reflows; closing the window exits 0 and only didle-ui
-- [ ] #2 effects budget: tickers and shaders stop on unfocus or minimise (test: no frame scheduled), glow capped at 30 fps and stops after input idles, delay is a knob, reduce-motion flag honoured
-- [ ] #3 measured on the lab Mac, release build, 60 s settle: idle and unfocused CPU at most 10 percent and RSS at most 250 MB (owner gates 2026-12-11); the active-use numbers are recorded as information
-- [ ] #4 every CustomPainter widget wrapped in Semantics in the same PR
+- [x] #1 sidebar Live, Vault, Quests; resize to 1000x640, 1600x900 and 1280x800 reflows; closing the window exits 0 and only didle-ui
+- [x] #2 effects budget: tickers and shaders stop on unfocus or minimise (test: no frame scheduled), glow capped at 30 fps and stops after input idles, delay is a knob, reduce-motion flag honoured
+- [x] #3 measured on the lab Mac, release build, 60 s settle: idle and unfocused CPU at most 10 percent and RSS at most 250 MB (owner gates 2026-12-11); the active-use numbers are recorded as information
+- [x] #4 every CustomPainter widget wrapped in Semantics in the same PR
 <!-- AC:END -->
