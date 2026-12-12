@@ -38,8 +38,9 @@ void main() {
     FakeLiveApi api,
     void Function(TestBase) tweak,
   ) async {
-    final base = TestBase()..load();
+    final base = TestBase();
     final vm = LiveViewModel(base, api);
+    base.load();
     await Future<void>.delayed(const Duration(milliseconds: 30));
     tweak(base);
     return vm;
