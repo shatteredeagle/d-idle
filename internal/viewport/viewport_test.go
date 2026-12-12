@@ -181,7 +181,11 @@ func TestPersistentHoldsSlotAndClosesWhenIdle(t *testing.T) {
 		}
 		time.Sleep(time.Millisecond)
 	}
-	if _, err := s.Frame(context.Background(), time.Millisecond); err != nil || fc.opens.Load() != 2 {
+	// a request after the idle close reopens the session and gets a newer frame
+	last, _ := s.Latest()
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second) // hang bound only
+	defer cancel()
+	if f, err := s.Next(ctx, last.Seq); err != nil || f.Seq <= last.Seq || fc.opens.Load() != 2 {
 		t.Fatalf("reopen: %v opens %d", err, fc.opens.Load())
 	}
 }
