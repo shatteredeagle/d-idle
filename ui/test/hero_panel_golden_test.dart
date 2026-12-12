@@ -3,9 +3,9 @@
 // and colours, not glyph shapes; the real-window shot (SHOT_OUT) shows the text.
 import 'dart:io';
 
-import 'package:didle_ui/app.dart';
 import 'package:didle_ui/data/client.dart';
 import 'package:didle_ui/data/models.dart';
+import 'package:didle_ui/panels/hero_panel.dart';
 import 'package:didle_ui/state/live_model.dart';
 import 'package:didle_ui/theme/tokens.dart';
 import 'package:flutter/widgets.dart';
@@ -24,14 +24,33 @@ void main() {
         Glance(fixture('glance')),
         Uptime(fixture('uptime')),
       );
+    final tokens = Tokens.parse(File('assets/tokens.json').readAsStringSync());
+    // The panel alone, laid out as before the shell existed.
     await tester.pumpWidget(
-      DidleApp(
-        tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
-        model: m,
+      TokenScope(
+        tokens: tokens,
+        child: WidgetsApp(
+          color: tokens.color('bg'),
+          debugShowCheckedModeBanner: false,
+          pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+            settings: settings,
+            pageBuilder: (c, _, _) => builder(c),
+          ),
+          builder: (c, _) => ColoredBox(
+            color: tokens.color('bg'),
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: EdgeInsets.all(tokens.space('x6')),
+                child: HeroPanel(model: m),
+              ),
+            ),
+          ),
+        ),
       ),
     );
     await expectLater(
-      find.byType(DidleApp),
+      find.byType(WidgetsApp),
       matchesGoldenFile('goldens/${Platform.operatingSystem}/hero_panel.png'),
     );
   });
