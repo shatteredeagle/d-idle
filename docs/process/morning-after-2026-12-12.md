@@ -29,15 +29,15 @@ What each outcome means for 0.1.8 (U: judgment; the file `gates.json` and ADR 00
 |---|---|---|---|
 | 3 rows finished, any Andariel attempt, kills or not | PARTIAL: 3 Sorceress rows, no Paladin; below the 8 of 10 per class bar, so owner accepts partial or waives | n/a | n/a |
 | Seeds end clvl below 18 in town, 0 attempts (last drain: clvl 15 to 17) | no G1 evidence; the farm-band fix is 0.1.9 (hash change), so a second waiver is the likely path | n/a | n/a |
-| Stand-in clears Blood Raven and runs 8 h, MET | n/a | stand-in half MET, first real test of the Blood Raven counting fix (w-brcount) | n/a |
-| Stand-in PARTIAL (h6 tripwire "Blood Raven not dead" again, or 10-vclock) | n/a | stays PARTIAL, as for 0.1.7 | n/a |
+| Stand-in clears Blood Raven and runs 8 h, MET | n/a | stand-in half MET for the 0.1.6 BUNDLE (V: the soak runs the 0.1.6 bundle, which has no w-brcount and no roamloop); it is a stand-in soak of the 0.1.6 build, NOT a test of w-brcount | n/a |
+| Stand-in PARTIAL (h6 tripwire "Blood Raven not dead" again, or 10-vclock) | n/a | stays PARTIAL, as for 0.1.7 (expected again: the bundle has no w-brcount) | n/a |
 | Mac soak clean 8 h | n/a | n/a | MET only for the shipped-bundle half unless a Mac stand-in also ran |
 | Any STALLED row | row void, report as a bot bug | n/a | n/a |
 
 ## 2. Cleanup (08:30 to 09:00)
 
 1. Wait for `slots alive` 0. Reap only registered processes: `tools/agentreap.sh andyrecert`, `tools/agentreap.sh linuxsoak5w`, `tools/agentreap.sh linuxsoak5e` for leftovers, then `tools/agentreap.sh --list` must be empty. Never `pkill`, never `kill` a pid you did not start. Do not reap while a soak is still inside its window.
-2. Nightly timers: `d2-nightly-race.timer` (fires 23:10) and `d2-pg-nightly.timer` (23:40) stay STOPPED until the owner agrees; they would double manual runs. The night sheet's `systemctl --user start d2-pg-nightly.timer d2-nightly-race.timer` is run only after the owner says so; ask in the report.
+2. Nightly timers: `d2-nightly-race.timer` (fires 23:10), `d2-pg-nightly.timer` (23:40) and `d2-gate-measure.timer` (01:30) stay STOPPED until the owner agrees; they would double manual runs. The night sheet's `systemctl --user start d2-pg-nightly.timer d2-nightly-race.timer d2-gate-measure.timer` is run only after the owner says so; ask in the report.
 3. Play containers (`d2play-20261125q`, `d2play-20261108`, `d2play-20261128-sorc`) and the five old rebase test instances stay stopped unless the owner asks (`docker start <name>`). S: stopped by the owner at 11:05 on 12-11.
 4. Move the night folders aside only by hand (the tools never move a run).
 

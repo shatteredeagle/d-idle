@@ -4,7 +4,9 @@
 #   tools/night.sh soak   [--dry] [--go]      arm the Linux stand-in soak (tools/linuxsoak-launch.sh; START_AT=HH:MM, default 00:00)
 #   tools/night.sh flip   [--dry] [--go] [--force]  23:30: point d2d.current at the shipped build (rollback printed)
 #   tools/night.sh drain  [--dry] [--go]      recert drain (NIGHT_SLOTS, default 3), waits for 00:00 itself; refuses after 00:20 EST (Sorceress needs 490 min; not with ANDY_CLASS=paladin)
+#   tools/night.sh stop                       stop what soak/drain --go started (agentreap by registered name: andyrecert, linuxsoak5w, linuxsoak5e)
 #   tools/night.sh status                     load, disk, registered agents, soak dirs, Mac run-F tail, next step
+# soak --go and drain --go start DETACHED (own session, nohup, log $NIGHT_CACHE/<agent>-go.log): they survive the shell that ran them.
 # --dry only prints and checks. Nothing starts or changes without its explicit flag (--go, or pin which edits only the night
 # worktree). Nothing is ever killed. The night id (the date the window ends, EST) names tonight's folders: the soak run
 # run-night-<id> and andyrecert/night-<id>; --go records them in $NIGHT_STATE, which tools/morning.sh reads. A folder that
@@ -23,6 +25,15 @@ set -euo pipefail
 : "${NIGHT_SOAK_SHA:=997cf512b7e9a4ae4fcd499d61f3a1ef2eb2fef29afcf0923c00ab84c2b61416}" "${NIGHT_SLOTS:=3}"
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/.." && pwd)
 dry=0 go=0 force=0
+
+# agentrun's guardian kills the group when its wrapper dies, so the wrapper must not be tied to the caller's shell (HUP, tool timeout)
+detach() { # AGENT CMD...: start CMD under agentrun's registry name, then check it registered
+	local name=$1 log=$NIGHT_CACHE/$1-go.log; shift; mkdir -p "$NIGHT_CACHE"
+	( cd "$repo" && pt_setsid nohup tools/agentrun.sh "$name" "$@" >"$log" 2>&1 </dev/null & )
+	sleep "${NIGHT_DETACH_WAIT:-3}"
+	"$repo/tools/agentreap.sh" --list 2>/dev/null | awk -v n="$name" '$1==n && $NF=="alive"{f=1} END{exit !f}' || { tail -5 "$log" >&2; die "$name is not registered after start (log $log)"; }
+	say "$name started detached; log $log; stop with tools/night.sh stop"
+}
 
 say() { printf 'night: %s\n' "$*"; }
 die() { printf 'night: REFUSED: %s\n' "$*" >&2; exit 1; }
@@ -98,7 +109,7 @@ cmd_soak() {
 	say "command: WT=$wt SOAK_RUN=$run tools/agentrun.sh linuxsoak5w --ttl 86400 -- $launch"
 	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not started (pass --go)"; return; }
 	record NIGHT_ID "$id"; record NIGHT_SOAK_OUT "$NIGHT_SOAK_DIR/run-$run/out"
-	cd "$repo" && tools/agentrun.sh linuxsoak5w --ttl 86400 -- "$launch"
+	detach linuxsoak5w --ttl 86400 -- "$launch"
 }
 
 cmd_flip() {
@@ -133,6 +144,8 @@ cmd_drain() {
 	# 00:20 to 08:30: a Sorceress run (490 min) can no longer finish before the window end
 	# ANDY_CLASS=paladin has no 490 min rule: andyrecert.sh refuses a start that cannot finish (ANDY_HERO_PAL_MIN)
 	if [ "$m" -ge 20 ] && [ "$m" -lt 510 ] && [ "$(echo "${ANDY_CLASS:-}" | tr 'A-Z' 'a-z')" != paladin ]; then die "after 00:20 EST: a Sorceress slot needs 490 min and the window ends 08:30, so it cannot start now"; fi
+	# like soak: no second detached drain (a second one would double the slots; the arming folder is still empty before 00:00, so the folder check below cannot see it)
+	if "$repo/tools/agentreap.sh" --list 2>/dev/null | awk '$1=="andyrecert" && $NF=="alive"{f=1} END{exit !f}'; then die "andyrecert is already registered (a drain is armed or running; tools/night.sh stop first)"; fi
 	local id andy; id=${NIGHT_ID:-$(night_id)}; andy=$NIGHT_ANDY_BASE/night-$id
 	if [ -d "$andy" ] && [ -n "$(ls -A "$andy" 2>/dev/null)" ]; then
 		die "$andy already holds runs (done seeds would be skipped silently). Move it: mv $andy $andy-$(est +%m%d)-old"
@@ -154,7 +167,16 @@ cmd_drain() {
 	say "command: ANDY_OUT=$andy ANDY_SLOTS=$ANDY_SLOTS tools/agentrun.sh andyrecert --ttl $ttl -- tools/provingground/andyrecert.sh drain"
 	[ "$dry" = 0 ] && [ "$go" = 1 ] || { say "dry: not started (pass --go)"; return; }
 	record NIGHT_ID "$id"; record NIGHT_ANDY_OUT "$andy"
-	cd "$repo" && tools/agentrun.sh andyrecert --ttl "$ttl" -- tools/provingground/andyrecert.sh drain
+	detach andyrecert --ttl "$ttl" -- tools/provingground/andyrecert.sh drain
+}
+
+cmd_stop() { # reaps only registered groups (agentreap checks pid and starttime); never pkill
+	local a
+	for a in andyrecert linuxsoak5w linuxsoak5e; do
+		say "stop $a"; "$repo/tools/agentreap.sh" "$a" 2>&1 || true
+	done
+	"$repo/tools/agentreap.sh" --list 2>&1 || true
+	say "if a process of ours still shows (pgrep -af d2scenario), stop it by its registered agent name only"
 }
 
 cmd_status() {
@@ -181,4 +203,4 @@ sub=$1; shift
 for a in "$@"; do
 	case $a in --dry) dry=1 ;; --go) go=1 ;; --force) force=1 ;; *) die "unknown flag $a" ;; esac
 done
-case $sub in pin|soak|flip|drain|status) "cmd_$sub" ;; *) die "unknown subcommand $sub" ;; esac
+case $sub in pin|soak|flip|drain|stop|status) "cmd_$sub" ;; *) die "unknown subcommand $sub" ;; esac
