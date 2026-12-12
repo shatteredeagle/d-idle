@@ -16,6 +16,7 @@ no_milestone: "docs-only planning note"
 branch: agent/stack19c
 lane: next
 verified: U
+result: "docs only: 0.1.9 stack order, conflicts, recert plan; nothing built or run live (not verified live)"
 owns:
   - "docs/process/stack-0.1.9-order-2026-12-12.md"
 exclusive: []
@@ -30,5 +31,5 @@ Why: new members joined the 0.1.9 held stack. Done when: the doc lists members, 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 order doc written with tags
+- [x] #1 order doc written with tags
 <!-- AC:END -->
