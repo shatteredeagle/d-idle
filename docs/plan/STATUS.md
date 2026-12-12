@@ -453,6 +453,7 @@
 | redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
 | 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
@@ -519,6 +520,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3f03cf1c7 12-11 23:09 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
+- 4f1c65afc 12-11 23:07 `Merge branch 'main' into g5tool` (-)
 - d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
 - 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
 - 63a2be5d9 12-11 23:05 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
@@ -527,6 +530,4 @@
 - 03c97db10 12-11 23:02 `Merge branch 'main' into palnight` (-)
 - a34707577 12-11 23:02 `Merge branch 'main' into slact1` (-)
 - dde51f701 12-11 23:02 `Merge branch 'main' into handoff2` (-)
-- ac7a9031e 12-11 23:02 `Merge branch 'main' into elverify` (-)
-- 45f85e53a 12-11 23:02 `Merge branch 'main' into redprevent` (-)
 <!-- statusgen:end -->
