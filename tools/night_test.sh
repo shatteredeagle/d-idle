@@ -79,4 +79,13 @@ echo "$out" | grep -q 'NO-GO tree: 1 uncommitted' && ok "drain --dry: dirty tree
 rm -f "$T/good/junk.txt"
 out=$(ANDY_CLASS=paladin NIGHT_WT=$T/good NIGHT_ID=2026-12-13 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=0100 run drain --dry)
 echo "$out" | grep -q 'after 00:20' && bad "paladin after 00:20 must not hit the Sorceress rule: $out" || ok "ANDY_CLASS=paladin skips the 00:20 Sorceress rule"
+# a registered andyrecert (own registry) refuses a second drain; an unrelated registered name does not
+export D2D_PROCS_DIR=$T/procs
+"$here/agentrun.sh" decoyname --ttl 60 -- sleep 30 & sleep 1
+out=$(NIGHT_ID=2026-12-14 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2330 run drain --dry); echo "$out" | grep -q 'already registered' && bad "unrelated agent blocks drain: $out" || ok "drain ignores an unrelated registered agent"
+"$here/agentrun.sh" andyrecert --ttl 60 -- sleep 30 & sleep 1
+out=$(NIGHT_ID=2026-12-14 NIGHT_ANDY_BASE=$T/andy NIGHT_LOADAVG=$T/low FAKE_HM=2330 run drain --go); rc=$?
+[ $rc != 0 ] && echo "$out" | grep -q 'andyrecert is already registered' && ok "second drain --go refuses while andyrecert is registered" || bad "double drain: $out"
+"$here/agentreap.sh" andyrecert >/dev/null; "$here/agentreap.sh" decoyname >/dev/null; wait
+unset D2D_PROCS_DIR
 [ "$fails" = 0 ] && echo "night_test: all ok" || { echo "night_test: $fails failed"; exit 1; }

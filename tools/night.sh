@@ -144,6 +144,8 @@ cmd_drain() {
 	# 00:20 to 08:30: a Sorceress run (490 min) can no longer finish before the window end
 	# ANDY_CLASS=paladin has no 490 min rule: andyrecert.sh refuses a start that cannot finish (ANDY_HERO_PAL_MIN)
 	if [ "$m" -ge 20 ] && [ "$m" -lt 510 ] && [ "$(echo "${ANDY_CLASS:-}" | tr 'A-Z' 'a-z')" != paladin ]; then die "after 00:20 EST: a Sorceress slot needs 490 min and the window ends 08:30, so it cannot start now"; fi
+	# like soak: no second detached drain (a second one would double the slots; the arming folder is still empty before 00:00, so the folder check below cannot see it)
+	if "$repo/tools/agentreap.sh" --list 2>/dev/null | awk '$1=="andyrecert" && $NF=="alive"{f=1} END{exit !f}'; then die "andyrecert is already registered (a drain is armed or running; tools/night.sh stop first)"; fi
 	local id andy; id=${NIGHT_ID:-$(night_id)}; andy=$NIGHT_ANDY_BASE/night-$id
 	if [ -d "$andy" ] && [ -n "$(ls -A "$andy" 2>/dev/null)" ]; then
 		die "$andy already holds runs (done seeds would be skipped silently). Move it: mv $andy $andy-$(est +%m%d)-old"
