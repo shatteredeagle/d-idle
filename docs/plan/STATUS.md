@@ -434,7 +434,7 @@
 | apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
 | uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
 | uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/`<br>`ui/test/api_client_test.dart`<br>`ui/test/sse_test.dart` | - |
-| uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/` | - |
+| uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/`<br>`ui/test/effects_budget_test.dart`<br>`ui/test/shell_test.dart`<br>`ui/test/shell_golden_test.dart`<br>`ui/test/hero_panel_golden_test.dart`<br>`ui/test/goldens/macos/shell_expanded_1280.png`<br>`ui/test/goldens/macos/shell_collapsed_1280.png`<br>`ui/test/goldens/macos/shell_narrow_1000.png`<br>`ui/test/goldens/macos/shell_wide_1600.png`<br>`ui/test/goldens/macos/shell_focus_ring.png` | - |
 | uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
 | uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart` | - |
 | fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/` | - |
@@ -523,14 +523,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e5cb6c1fd 12-11 23:13 `Merge agent/uishell: Merge branch 'main' into uishell` (uishell)
 - cea17a313 12-11 23:13 `Merge agent/apiresume: Merge branch 'main' into apiresume` (apiresume)
 - ea313edbf 12-11 23:12 `Merge agent/decompnext3: Merge branch 'main' into decompnext3` (decompnext3)
+- ae6638d2b 12-11 23:10 `Merge branch 'main' into uishell` (-)
 - d5973a88e 12-11 23:10 `Merge branch 'main' into apiresume` (-)
 - 57463de1a 12-11 23:10 `Merge branch 'main' into decompnext3` (-)
 - 2ba0c844c 12-11 23:09 `Merge agent/uiclient: Merge branch 'main' into uiclient` (uiclient)
 - 8ce08e6a1 12-11 23:09 `Merge agent/uigates: Merge branch 'main' into 69113` (uigates)
 - 4574aa8e5 12-11 23:09 `Merge agent/decompnext2: Merge branch 'main' into decompnext2` (decompnext2)
 - 3f03cf1c7 12-11 23:09 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
-- 3081611de 12-11 23:07 `Merge branch 'main' into uiclient` (-)
-- c80a8e26d 12-11 23:07 `Merge branch 'main' into 69113` (-)
 <!-- statusgen:end -->

@@ -1463,7 +1463,16 @@ ui/lib/panels/shell.dart  credit-runner  uishell
 ui/lib/panels/vault.dart  credit-runner  fwvault
 ui/macos/  credit-runner  uishell
 ui/test/api_client_test.dart  credit-runner  uiclient
+ui/test/effects_budget_test.dart  credit-runner  uishell
 ui/test/fixtures/  credit-runner  uiclient
+ui/test/goldens/macos/shell_collapsed_1280.png  credit-runner  uishell
+ui/test/goldens/macos/shell_expanded_1280.png  credit-runner  uishell
+ui/test/goldens/macos/shell_focus_ring.png  credit-runner  uishell
+ui/test/goldens/macos/shell_narrow_1000.png  credit-runner  uishell
+ui/test/goldens/macos/shell_wide_1600.png  credit-runner  uishell
+ui/test/hero_panel_golden_test.dart  credit-runner  uishell
+ui/test/shell_golden_test.dart  credit-runner  uishell
+ui/test/shell_test.dart  credit-runner  uishell
 ui/test/sse_test.dart  credit-runner  uiclient
 ui/tools/  credit-runner  uigates
 # END GENERATED OWNERS
