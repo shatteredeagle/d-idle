@@ -31,6 +31,6 @@ Docs only. Rewrites the stale owner handoff page from the coordinator log to 22:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one page, under 120 lines: cut error and fix, red main incidents, overnight run, Flutter table, upstream, decisions, do-not-touch
-- [ ] #2 preflight-local clean
+- [x] #1 one page, under 120 lines: cut error and fix, red main incidents, overnight run, Flutter table, upstream, decisions, do-not-touch
+- [x] #2 preflight-local clean
 <!-- AC:END -->
