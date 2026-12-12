@@ -419,6 +419,7 @@
 | cleanupaudit | proposed | - | `docs/process/cleanup-order-audit-2026-12-11.md` | - |
 | imbueoracle | proposed | - | `docs/probes/imbue-oracle-rerun-2026-12-11.md` | - |
 | cleanupfix | proposed | - | `cmd/d2bot/`<br>`backlog/tasks/task-67605 - orderproof-regression-test-that-the-rig-cleanup-joins-the-feed-loop.md` | - |
+| cleanupmed | proposed | - | `cmd/d2bot/d2dbackend_test.go`<br>`cmd/d2bot/main_test.go`<br>`cmd/d2bot/ladder_test.go`<br>`cmd/d2bot/play_test.go`<br>`cmd/d2bot/startrun_test.go`<br>`cmd/d2dview/pacing_test.go` | - |
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
 | imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
@@ -487,6 +488,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c59c48cb2 12-11 19:10 `Merge agent/cleanupmed: Merge branch 'main' into cleanupmed` (cleanupmed)
+- c6a164b47 12-11 19:09 `Merge branch 'main' into cleanupmed` (-)
 - 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
 - 54eaf5b0e 12-11 19:07 `Merge branch 'main' into nightproof` (-)
 - 542d3f0f6 12-11 19:05 `Merge agent/imbuefollow: Merge branch 'main' into imbuefollow` (imbuefollow)
@@ -495,6 +498,4 @@
 - 5c2e7eac4 12-11 18:59 `Merge branch 'main' into nightfix` (-)
 - 1087c745c 12-11 18:54 `Merge agent/nightreview: Merge branch 'main' into nightreview` (nightreview)
 - d2d607986 12-11 18:53 `Merge branch 'main' into nightreview` (-)
-- e6b5f9c1b 12-11 18:53 `Merge agent/timebudget: Merge branch 'main' into 59906` (timebudget)
-- 7062efd8f 12-11 18:52 `Merge branch 'main' into 59906` (-)
 <!-- statusgen:end -->
