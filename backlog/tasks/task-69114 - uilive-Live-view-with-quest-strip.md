@@ -21,6 +21,21 @@ verified: U
 owns:
   - "ui/lib/panels/live.dart"
   - "ui/lib/panels/quest_strip.dart"
+  - "ui/lib/live/live_api.dart"
+  - "ui/lib/live/live_view_model.dart"
+  - "ui/lib/live/live_app.dart"
+  - "ui/lib/live/live_main.dart"
+  - "ui/test/live_test.dart"
+  - "ui/test/live_support.dart"
+  - "ui/test/live_golden_test.dart"
+  - "ui/test/fixtures/quests_running.json"
+  - "ui/test/fixtures/log_now.json"
+  - "ui/test/goldens/macos/live_data.png"
+  - "ui/test/goldens/macos/live_loading.png"
+  - "ui/test/goldens/macos/live_empty.png"
+  - "ui/test/goldens/macos/live_error.png"
+  - "ui/test/goldens/macos/live_disconnected.png"
+  - "ui/test/goldens/macos/live_noquests.png"
 exclusive: []
 contracts: []
 ---
