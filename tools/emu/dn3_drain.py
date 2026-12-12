@@ -5,7 +5,7 @@
 Runs game.exe 1.14d under upstream's emulator (copy this file into upstream tools/emu next to mm_launch.py and run it there):
 
     D2_MPQ_DIR=<mpq dir> D2_PATCH_INSTALLER=<LODPatch_114d.exe> python dn3_drain.py game MONSTATS.txt > game.txt
-    python dn3_drain.py cases game.txt > cases.txt                    # `id difficulty level`, the unit's own level stat
+    python dn3_drain.py cases game.txt MONSTATS.txt > cases.txt        # `id difficulty level hcIdx`, the unit's own level stat
     test_el_rows cases.txt | grep -E '^[a-z0-9_]+ [0-9] ' > d2d.txt   # d2d's monster_stats (the fork's scratch driver)
     python dn3_drain.py compare game.txt d2d.txt
 
@@ -69,7 +69,7 @@ def todo(mons):
         by_mode = {}
         for k in (1, 2, 3):
             t, mode = m.get(f"El{k}Type", ""), m.get(f"El{k}Mode", "")
-            if t in D2D_KIND and mode in MODE:
+            if (t in D2D_KIND or t == "rand") and mode in MODE:
                 by_mode.setdefault(mode, []).append(k)
         out += [(m, mode, ks) for mode, ks in by_mode.items()]
     return out
@@ -118,6 +118,10 @@ def parse_game(path):
 def expect(kind, lo, hi, dur, sh):
     """What a d2d El row (whole points) becomes as game.exe stat words when the words are `points << sh`."""
     lo, hi = lo << sh, hi << sh
+    return {k: v for k, v in expect_all(kind, lo, hi, dur).items() if v}
+
+
+def expect_all(kind, lo, hi, dur):
     if kind == 0: return {0x30: lo, 0x31: hi}
     if kind == 1: return {0x32: lo, 0x33: hi}
     if kind == 4: return {0x34: lo, 0x35: hi}
@@ -138,13 +142,15 @@ def compare(game_path, d2d_path):
         if len(t) != 10: continue
         mid, diff, lvl, slot, mode, kind, pct, lo, hi, dur = t
         d[(int(diff), mid, int(slot))] = (int(lvl), mode, int(kind), int(pct), int(lo), int(hi), int(dur))
-    n = bad_lvl = bad_val = bad_pct = skipped = 0
+    n = bad_lvl = bad_val = bad_pct = skipped = skipped_rand = h1_ok = h1_refuted = 0
     by_kind, by_form = {}, {}
     shown = 0
     for diff, mid, mode, slots, lvl, calls, landed, stats in g:
-        rs = [d.get((diff, mid, s)) for s in slots]
-        if not all(rs):
+        rs = [r for r in (d.get((diff, mid, s)) for s in slots) if r]
+        if not rs:
             print(f"NO d2d row: {diff} {mid} slots {slots}"); continue
+        if any(r[2] == -3 for r in rs):
+            skipped_rand += 1; continue          # a rand slot rolls its kind (rand(5) + 1, 0x5a52f1) and shares the stats
         if len(rs) > 1 and any(r[3] < 100 for r in rs):
             skipped += 1; continue          # slots that roll apart land apart: not one fixed record
         dl, dmode, kind, pct, lo, hi, dur = rs[0]
@@ -157,36 +163,80 @@ def compare(game_path, d2d_path):
             wants[sh] = w
         want = wants[0]
         if len(rs) > 1: kind = -len(rs)
+        # decomp56 D1: slots 2 and 3 take slot 1's min / max / length (one FUN_006538a0 call); H1 builds that expectation
+        r0 = d.get((diff, mid, 0))
+        h1 = {}
+        if r0 and slots[0] > 0:
+            for r in rs:
+                for st, v in expect(r[2], r0[4], r0[5], r0[6], 0).items(): h1[st] = h1.get(st, 0) + v
         ok = True
         if dl != lvl: bad_lvl += 1; ok = False
-        elif stats == wants[0]: by_form[(kind, 0)] = by_form.get((kind, 0), 0) + 1
+        elif stats == wants[0]:
+            by_form[(kind, 0)] = by_form.get((kind, 0), 0) + 1
+            if h1 and h1 != want and slots[0] > 0:       # slot 2 / 3 with its own numbers equal to the game's, and unlike slot 1's: H1 is false for it
+                h1_refuted += 1
+                if h1_refuted <= 6: print(f"H1 refuted: diff {diff} {mid} {mode} slots {slots}: game {stats}, own columns equal, slot 1's numbers would give {h1}")
         elif stats == wants[8]: by_form[(kind, 8)] = by_form.get((kind, 8), 0) + 1
+        elif h1 and stats == h1: h1_ok += 1
         else:
             bad_val += 1; ok = False
             by_kind[kind] = by_kind.get(kind, 0) + 1
-        if calls > 1 and abs(landed / calls - pct / 100) > 0.12: bad_pct += 1
+        if calls > 1 and abs(landed / calls - pct / 100) > 0.12:
+            bad_pct += 1
+            print(f"landing rate: diff {diff} {mid} {mode} slots {slots}: game landed {landed} of {calls}, table chance {pct}")
         if not ok and shown < 40:
             shown += 1
             print(f"differ: diff {diff} {mid} {mode} slots {slots} kind {kind} level game {lvl} d2d {dl}: game {{{', '.join(f'{s:#x}={v}' for s, v in stats.items())}}} "
                   f"d2d points {lo}..{hi} dur {dur} (as points {{{', '.join(f'{s:#x}={v}' for s, v in want.items())}}})")
     print(f"rows equal by d2d kind and shift (words = points << shift): {dict(sorted(by_form.items()))}")
-    print(f"skipped (several slots, one with a chance) {skipped}")
+    print(f"rows on slot 2 or 3 where the own columns equal the game and slot 1's numbers would not (H1 refuted): {h1_refuted}")
+    print(f"rows that differ but equal slot 1's numbers on slot 2 or 3 (decomp56 D1, hypothesis H1): {h1_ok}")
+    print(f"skipped: several slots with a chance {skipped}, a rand slot {skipped_rand}")
     print(f"rows {n}: level differ {bad_lvl}, values differ {bad_val} (by d2d kind {by_kind}), landing rate off by more than 12 points {bad_pct}")
     return 1 if bad_lvl or bad_val else 0
 
 
-def cases(game_path):
+def equal_rows(game_path, d2d_path):
+    """The game rows a d2d line set reproduces exactly (level, stat words, chance rows by their one landing): for the test's .inc."""
+    d = {}
+    for ln in open(d2d_path):
+        t = ln.split()
+        if len(t) == 10:
+            d[(int(t[1]), t[0], int(t[3]))] = (int(t[2]), t[4], int(t[5]), int(t[6]), int(t[7]), int(t[8]), int(t[9]))
+    out = []
+    for diff, mid, mode, slots, lvl, calls, landed, stats in parse_game(game_path):
+        rs = [r for r in (d.get((diff, mid, s)) for s in slots) if r]
+        if not rs or any(r[2] == -3 for r in rs) or (len(slots) > 1 and any(r[3] < 100 for r in rs)) or rs[0][0] != lvl: continue
+        want = {}
+        for r in rs:
+            for st, v in expect(r[2], r[4], r[5], r[6], 0).items(): want[st] = want.get(st, 0) + v
+        if want == stats and (stats or all(r[2] == -2 for r in rs)): out.append((diff, mid, mode, slots, lvl, stats))
+    return out
+
+
+def inc(game_path, d2d_path, monstats_path):
+    hc = {m["Id"]: num(m["hcIdx"]) for m in rows(monstats_path)}
+    for diff, mid, mode, slots, lvl, stats in equal_rows(game_path, d2d_path):
+        words = " ".join(f"{s}:{v}" for s, v in sorted(stats.items())) or "-"
+        print(f'"{mid} {hc[mid]} {diff} {lvl} {",".join(map(str, slots))} {words}",')
+
+
+def cases(game_path, monstats_path):
+    """`id difficulty level hcIdx`: d2d is asked for the MonStats row by index, as game.exe spawns by class (the Id lookup shifts
+    one row early after MonStats' second cr_lancer8, docs/research/re/bugs.md)."""
+    hc = {m["Id"]: num(m["hcIdx"]) for m in rows(monstats_path)}
     seen = set()
     for diff, mid, mode, slots, lvl, calls, landed, stats in parse_game(game_path):
         if (diff, mid) not in seen:
-            seen.add((diff, mid)); print(mid, diff, lvl)
+            seen.add((diff, mid)); print(mid, diff, lvl, hc[mid])
 
 
 def main():
     a = sys.argv[1:]
     if a[:1] == ["game"]: game(a[1])
-    elif a[:1] == ["cases"]: cases(a[1])
+    elif a[:1] == ["cases"]: cases(a[1], a[2])
     elif a[:1] == ["compare"]: sys.exit(compare(a[1], a[2]))
+    elif a[:1] == ["inc"]: inc(a[1], a[2], a[3])
     else: print(__doc__); sys.exit(2)
 
 
