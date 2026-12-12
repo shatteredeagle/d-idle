@@ -1042,7 +1042,11 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/delivery/rotation.go  live-agent  palskills
 internal/didleupdate/  credit-runner  uiextract
 internal/didleupdate/darwin_apfs_links_test.go  credit-runner  extractmac
+internal/didleupdate/extract.go  credit-runner  winfix5
 internal/didleupdate/extract_links_adv_test.go  credit-runner  extractsec
+internal/didleupdate/extract_links_adv_test.go  credit-runner  winfix4
+internal/didleupdate/extract_links_test.go  credit-runner  winfix4
+internal/didleupdate/extract_links_test.go  credit-runner  winfix5
 internal/env/tuning_boss.go  credit-runner  andystage
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  navstall
