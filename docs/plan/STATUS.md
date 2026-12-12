@@ -461,6 +461,7 @@
 | slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
 | deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
+| archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -524,7 +525,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 16de9f631 12-11 23:20 `Merge agent/archash: Merge branch 'main' into archash` (archash)
 - 2ffea4b8c 12-11 23:20 `Merge agent/deathprice: Merge branch 'main' into deathprice` (deathprice)
+- 83595dd90 12-11 23:19 `Merge branch 'main' into archash` (-)
 - 262647048 12-11 23:19 `Merge branch 'main' into deathprice` (-)
 - b1cf18408 12-11 23:13 `Merge agent/uilive: Merge branch 'main' into uilive` (uilive)
 - e5cb6c1fd 12-11 23:13 `Merge agent/uishell: Merge branch 'main' into uishell` (uishell)
@@ -532,6 +535,4 @@
 - ea313edbf 12-11 23:12 `Merge agent/decompnext3: Merge branch 'main' into decompnext3` (decompnext3)
 - 5e3dc4bfe 12-11 23:10 `Merge branch 'main' into uilive` (-)
 - ae6638d2b 12-11 23:10 `Merge branch 'main' into uishell` (-)
-- d5973a88e 12-11 23:10 `Merge branch 'main' into apiresume` (-)
-- 57463de1a 12-11 23:10 `Merge branch 'main' into decompnext3` (-)
 <!-- statusgen:end -->
