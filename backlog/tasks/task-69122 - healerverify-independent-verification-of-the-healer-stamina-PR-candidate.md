@@ -16,9 +16,7 @@ card: "healerverify"
 branch: agent/healerverify
 lane: next
 verified: U
-result: "PASS WITH CHANGES: game.exe FUN_00578d30 refills stamina (V read), differential reproduced from scratch seeds 1/7/4242 (11968/11896/11960 before, 0 after, cmp identical), 4 mutants fail, pr_guard 0/0; two fix-up commits local on the container (oracle rename + docstring, stale comments); full ctest not run (20 heal/stamina tests pass); author identity and PR template left to the owner. Not verified live (offline oracle)."
-partial: true
-partial_reason: "full ctest of all 853 tests not finished in the time box on the loaded container; the 20 affected tests ran"
+result: "PASS WITH CHANGES: game.exe FUN_00578d30 refills stamina (V read), differential reproduced from scratch seeds 1/7/4242 (11968/11896/11960 before, 0 after, cmp identical), 4 mutants fail, pr_guard 0/0; two fix-up commits local on the container (oracle rename + docstring, stale comments); full ctest 858 passed, 0 failed, 14 skipped; author identity and PR template left to the owner. Not verified live (offline oracle)."
 owns:
   - "docs/probes/healer-stamina-verification-2026-12-11.md"
 exclusive: []
@@ -36,6 +34,6 @@ Why: TODO. Done when: TODO.
 - [x] #1 FUN_00578d30 read independently and every d2d caller of rules::heal checked
 - [x] #2 differential rerun from scratch, seeds 1, 7 and a third
 - [x] #3 three mutations each fail the test
-- [ ] #4 rebased on current upstream main, full ctest and pr_guard run
+- [x] #4 rebased on current upstream main, full ctest and pr_guard run
 - [x] #5 commit hygiene and PR claims listed, verdict written
 <!-- AC:END -->

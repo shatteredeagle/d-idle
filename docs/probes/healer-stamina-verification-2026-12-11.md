@@ -4,7 +4,7 @@
 
 ## Verdict: PASS WITH CHANGES
 
-The code claim holds (V read + V run): game.exe's healer talk sets stamina to its maximum when below, d2d did not, the one line fixes it, the differential reproduces from scratch for the two seeds and a third, and every mutation of the fix fails the test. Before posting, five changes: two applied here as new local commits, three for the owner (identity, full ctest, PR body). Details in "Changes" below.
+The code claim holds (V read + V run): game.exe's healer talk sets stamina to its maximum when below, d2d did not, the one line fixes it, the differential reproduces from scratch for the two seeds and a third, and every mutation of the fix fails the test. Before posting: two changes applied here as new local commits (oracle name and docstring, stale comments), two for the owner (commit author identity, PR body from the template). Full ctest: 858 passed, 0 failed, 14 skipped. Details in "Changes" below.
 
 ## 1. What FUN_00578d30 does (V read, my own disassembly of the 1.14d game.exe on the container)
 
@@ -63,7 +63,7 @@ The brief's "refilled also on poison" mutant is not expressible: `rules::heal` t
 - Upstream main fetched today is still 7d2e71db1, the branch's base: the rebase is a no-op (local branch `healerverify/rebased` in `/data/healerverify/src`). V run.
 - `python3 tools/pr_guard.py upstream/main HEAD`: 0 FAIL, 0 WARN; `--sorted`: 0 FAIL (on f339e219c and again on the branch tip with my two commits). No process launch or network use added. V run.
 - `tools/presubmit.py --quick`: 0 FAIL, 3 WARN (docs-sync: no .md changed; build and gcc skipped by `--quick`). V run.
-- Full ctest: NOT finished. The container under today's load builds about one test target per 3 to 4 s at nice 19, so the 853 tests need well over an hour of build before ctest; out of the time box. Ran instead, `ctest -j2` with `D2_REQUIRE_DATA=1` and the game data: the 20 tests that mention a healer NPC, `heal(`, `is_healer` or stamina (test_rules, test_game, test_game_missiles, test_game_tables, test_respawn_refill, test_stamina_percent, test_akara_decipher, test_akara_ring_no_floor, test_ormus_stand, the quest log and temple tests, test_healer_refill, ...): 20 passed, 0 failed, 4.9 s (test_walk_velocity skipped: oracle mode, no emu .venv beside it). V run. The full ctest stays a step before posting (upstream AGENTS.md section 4 step 5 wants its counts in the body).
+- Full ctest (V run, tree f339e219c, own Release build of `tests/all` and the `d2d` app, `D2_MPQ_DIR` = the container's game data, `ctest -j2` at nice 19): **872 tests: 858 passed, 0 failed, 14 skipped**. The first pass ran before the app was built (840 passed, 18 failed with `No such file or directory: .../apps/d2d/d2d`: smoke, coop, pad, touch and quests_act1..5); after building `d2d`, `ctest --rerun-failed`: 18 of 18 passed. Time: 307 s plus 470 s of test time; the build took about 40 minutes of the box at today's load. The 14 skips are the 13 oracle-mode tests (no emu `.venv` in `tools/emu`) and `test_exe_tables`. Earlier, with `D2_REQUIRE_DATA=1`, the 20 tests that mention a healer, `heal(`, `is_healer` or stamina: 20 passed. My two later commits change comments and the oracle's Python only; they were not rebuilt (I).
 
 ## 5. Commit hygiene against upstream AGENTS.md sections 5 to 7 (V read, fetched today)
 
@@ -83,7 +83,7 @@ The brief's "refilled also on poison" mutant is not expressible: `rules::heal` t
 
 Reproducible from the PR alone (no game files): the one-line change, the 106 embedded rows and `test_healer_refill` passing (they are game.exe's answers, copied, so CI checks d2d against them); pr_guard.
 Needs game.exe 1.14d and the emu .venv (say so): the disassembly addresses, `healer_refill.py game` and the 20,006-case counts per seed (11,968 / 11,896 before, 0 after). The counts are "cases whose stamina is below its max", nothing else differs.
-Must scope: the cases give the unit no other stats, so no gear raises a maximum (I: the same getters would pass it through; d2d's saved maxima are base values, `fight/setup.cpp:167`, a known gap the existing comment already names). Must not claim: the whole ctest counts until run; anything about the NPC feedback or the cure half; "matches game.exe for every player".
+Must scope: the cases give the unit no other stats, so no gear raises a maximum (I: the same getters would pass it through; d2d's saved maxima are base values, `fight/setup.cpp:167`, a known gap the existing comment already names). Must not claim: ctest counts other than the ones run (858 / 0 / 14 here, on f339e219c); anything about the NPC feedback or the cure half; "matches game.exe for every player".
 
 ## Changes (local only, `/data/healerverify/src`, branch `healerverify/rebased`)
 
@@ -91,4 +91,4 @@ f339e219c (original, untouched) -> d4b771afb (oracle rename, docstring) -> 7b2e0
 
 ## Load note
 
-The 20-test subset build, the oracle runs and the mutants ran while my test build was also running, so two of my processes overlapped at times (both nice 19); the ffmpeg external project inside the first full build ran its own `make -j16`. The full test build was stopped at the end of the time box; the build dir is incremental for a later run.
+The 20-test subset build, the oracle runs and the mutants ran while my test build was also running, so two of my processes overlapped at times (both nice 19); the ffmpeg external project inside the first full build ran its own `make -j16`. The full test build and ctest finished inside the box; nothing of mine is left running on the container.
