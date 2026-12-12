@@ -465,6 +465,7 @@
 | utcdate | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`tools/ci/docs_hygiene.py`<br>`tools/ci/ownscheck.py` | - |
 | deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
 | archash | proposed | - | `docs/research/scenario-overrides-and-hash-2026-12-11.md` | - |
+| stack19c | proposed | - | `docs/process/stack-0.1.9-order-2026-12-12.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -528,6 +529,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a5a51e725 12-11 23:32 `Merge agent/stack19c: Merge branch 'main' into stack19c` (stack19c)
+- 0dfea3bf4 12-11 23:31 `Merge branch 'main' into stack19c` (-)
 - c7403ca96 12-11 23:24 `Merge agent/flakefix: Merge branch 'main' into flakefix` (flakefix)
 - b9860e114 12-11 23:24 `Merge agent/utcdate: compute today in UTC in the date gates` (utcdate)
 - 56e6bca05 12-11 23:24 `Merge agent/redfix: Merge branch 'main' into redfix` (redfix)
@@ -536,6 +539,4 @@
 - 609eb2dff 12-11 23:21 `Merge branch 'main' into utcdate` (-)
 - 1cc841e14 12-11 23:21 `Merge branch 'main' into redfix` (-)
 - 354ef15fa 12-11 23:21 `Merge branch 'main' into uisign` (-)
-- 16de9f631 12-11 23:20 `Merge agent/archash: Merge branch 'main' into archash` (archash)
-- 2ffea4b8c 12-11 23:20 `Merge agent/deathprice: Merge branch 'main' into deathprice` (deathprice)
 <!-- statusgen:end -->
