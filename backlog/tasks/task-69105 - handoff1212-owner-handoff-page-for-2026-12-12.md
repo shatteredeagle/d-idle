@@ -30,6 +30,6 @@ Docs only. Written from the coordinator log and the morning docs; facts after 20
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one page: what merged, what runs tonight, five decisions, what not to touch, where to look
+- [x] #1 one page: what merged, what runs tonight, five decisions, what not to touch, where to look
 - [ ] #2 preflight-local clean
 <!-- AC:END -->
