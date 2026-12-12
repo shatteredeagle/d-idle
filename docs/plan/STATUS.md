@@ -458,6 +458,7 @@
 | 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
+| flakefix2 | proposed | - | `internal/viewport/stream.go`<br>`internal/viewport/viewport_test.go` | - |
 | redfix | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/windows-skip.txt`<br>`tools/ci/test_windows_check.py`<br>`tools/darklaunch/expiring.py`<br>`tools/darklaunch/test_expiring.py`<br>`tools/darklaunch/report.py`<br>`tools/ci/check.sh`<br>`tools/preflight-local.sh` | - |
 | slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
@@ -527,14 +528,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c7403ca96 12-11 23:24 `Merge agent/flakefix: Merge branch 'main' into flakefix` (flakefix)
 - b9860e114 12-11 23:24 `Merge agent/utcdate: compute today in UTC in the date gates` (utcdate)
 - 56e6bca05 12-11 23:24 `Merge agent/redfix: Merge branch 'main' into redfix` (redfix)
 - 5a2a351ac 12-11 23:23 `Merge agent/uisign: Merge branch 'main' into uisign` (uisign)
+- f547089f4 12-11 23:21 `Merge branch 'main' into flakefix` (-)
 - 609eb2dff 12-11 23:21 `Merge branch 'main' into utcdate` (-)
 - 1cc841e14 12-11 23:21 `Merge branch 'main' into redfix` (-)
 - 354ef15fa 12-11 23:21 `Merge branch 'main' into uisign` (-)
 - 16de9f631 12-11 23:20 `Merge agent/archash: Merge branch 'main' into archash` (archash)
 - 2ffea4b8c 12-11 23:20 `Merge agent/deathprice: Merge branch 'main' into deathprice` (deathprice)
-- 83595dd90 12-11 23:19 `Merge branch 'main' into archash` (-)
-- 262647048 12-11 23:19 `Merge branch 'main' into deathprice` (-)
 <!-- statusgen:end -->

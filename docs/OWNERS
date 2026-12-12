@@ -1198,6 +1198,8 @@ internal/town/shop.go  live-agent  barbsmelevers
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
+internal/viewport/stream.go  credit-runner  flakefix2
+internal/viewport/viewport_test.go  credit-runner  flakefix2
 internal/watch  credit-runner  apiadd
 internal/watch  credit-runner  apiadd2
 internal/watch/apiadd_test.go  credit-runner  apiresume
