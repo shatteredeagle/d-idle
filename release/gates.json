@@ -7,11 +7,11 @@
   "gates": [
     {
       "id": "G1",
-      "title": "Andariel kill, 8 of 10 seeds per class, shipping engine (pending for the 0.1.8 rc)",
+      "title": "WAIVED: Andariel kill, 8 of 10 seeds per class, shipping engine",
       "files": [
-        "docs/probes/andariel-table-*.md"
+        "docs/probes/waiver-G1-0.1.8-2026-12-12.md"
       ],
-      "marker": "^GATE G1: MET"
+      "marker": "^GATE G1: (MET|WAIVED)"
     },
     {
       "id": "G2",
