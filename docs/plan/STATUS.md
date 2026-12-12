@@ -452,6 +452,7 @@
 | winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
 | redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
+| 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
@@ -516,14 +517,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 63a2be5d9 12-11 23:05 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
 - 7cc8de49d 12-11 23:05 `Merge agent/elverify: Merge branch 'main' into elverify` (elverify)
 - ce3ad6137 12-11 23:05 `Merge agent/redprevent: red-main prevention proposal (docs only)` (redprevent)
+- dde51f701 12-11 23:02 `Merge branch 'main' into handoff2` (-)
 - ac7a9031e 12-11 23:02 `Merge branch 'main' into elverify` (-)
 - 45f85e53a 12-11 23:02 `Merge branch 'main' into redprevent` (-)
 - 75f215c47 12-11 22:45 `Merge agent/winfix5: winfix5: refuse a link over an existing path before symlink; skip remaining Windows-only link tests (fix-forward for red Windows CI)` (winfix5)
 - 37493981e 12-11 22:17 `Merge agent/winfix4: winfix4: skip Windows-only symlink test cases (fix-forward for red Windows CI)` (winfix4)
 - 83926b250 12-11 20:57 `Merge agent/flutterslice1: Merge branch 'main' into 69108` (flutterslice1)
 - 8f4da9db5 12-11 20:57 `Merge agent/extractmac: Merge branch 'main' into extractmac` (extractmac)
-- eb56fc66c 12-11 20:56 `Merge branch 'main' into 69108` (-)
-- d57cf4a27 12-11 20:56 `Merge branch 'main' into extractmac` (-)
 <!-- statusgen:end -->
