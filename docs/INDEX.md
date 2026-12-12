@@ -384,6 +384,10 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [town-basics.md](contracts/town-basics.md): town-basics contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [upstream-pr.md](contracts/upstream-pr.md): upstream-pr contract (status: reconciled 2026-11-04 against docs/process/spec-ledger-20261104.md; pending deltas: none)
 - [vault-tabs.md](contracts/vault-tabs.md): vault-tabs contract (status: the rules are agreed (user, 2026-11-28); the code follows in the cards of design section 14 behind the...)
+
+`contracts/watch-api/`
+
+- [vq.md](contracts/watch-api/vq.md): GET /api/vault query parameters
 - [coverage.md](coverage.md): Test coverage and unattended-run gaps
 - [currency.md](currency.md): Currencies: registry, ledger and the bank operation (status: implemented offline, 2026-11-06, TASK-62. NOT verified live: nothing here has met a real game. The...)
 - [deathautopsy.md](deathautopsy.md): deathautopsy (archived)
@@ -1518,6 +1522,8 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [gridfix-2026-11-28.md](probes/gridfix-2026-11-28.md): Gridfix: out-of-grid goal under `nav.fullGrid`, Countess A/B and nav drill (2026-11-28) (status: current. Card gridfix (TASK-1196). Follows `docs/probes/nav-pair-proof-2026-11-28.md` (which found the...)
 - [gridwhole-2026-11-22.md](probes/gridwhole-2026-11-22.md): gridwhole: is `debug grid 5` whole at arrival? (card gridwhole, 2026-11-22) (status: current. Card `gridwhole` (first slice of `docs/design/fable-review-2026-11-22/map-knowledge.md`, user...)
 - [group1-main-validation-2026-12-11.md](probes/group1-main-validation-2026-12-11.md): Group 1 main validation, 2026-12-11
+- [healer-stamina-2026-12-11.md](probes/healer-stamina-2026-12-11.md): Healer talk refills stamina in game.exe, not in d2d (decompnext, 2026-12-11) (status: result, card decompnext. Closes the "designed, not run" status of prnext6-scope. Tags: V read (disassembly...)
+- [healer-stamina-verification-2026-12-11.md](probes/healer-stamina-verification-2026-12-11.md): Healer stamina PR candidate: independent verification (healerverify, 2026-12-11) (status: result, card healerverify. Verifies `docs/probes/healer-stamina-2026-12-11.md` (on branch agent/decompnext...)
 - [held-integration-2026-12-10.md](probes/held-integration-2026-12-10.md): Held Group 1 branches: integration check (2026-12-10) (status: one-off check, offline. Scratch merge only; nothing here was queued. Tags: V = verified by running it.)
 - [hero-kit-plan-2026-11-28.md](probes/hero-kit-plan-2026-11-28.md): Hero kits for the dark ledger, 2026-11-28 (reviewer, branch agent/herokit) (status: current. Plan only: nothing was built, flipped, cloned or written to a sandbox; sandbox logs and folders...)
 - [hero14-analysis-2026-11-14.md](probes/hero14-analysis-2026-11-14.md): Hero Doofer (Paladin clvl 14 to 15): why it is poor and slow (2026-11-14) (status: analysis, docs only (task hero14). Tags: V verified (how is said), S secondary, U unverified. No code, no...)

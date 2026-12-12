@@ -430,8 +430,22 @@
 | 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
 | darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
+| uisdk | proposed | - | `ui/`<br>`docs/ui-build.md` | - |
+| apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
+| uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
+| uiclient | proposed | - | `ui/lib/data/`<br>`ui/test/fixtures/` | - |
+| uishell | proposed | - | `ui/lib/app.dart`<br>`ui/lib/panels/shell.dart`<br>`ui/lib/effects/budget.dart`<br>`ui/macos/` | - |
+| uigates | proposed | - | `ui/tools/`<br>`tools/ci/ui-gates.sh` | - |
+| uilive | proposed | - | `ui/lib/panels/live.dart`<br>`ui/lib/panels/quest_strip.dart` | - |
+| fwvault | proposed | - | `ui/lib/panels/vault.dart`<br>`ui/lib/effects/glow.dart`<br>`ui/assets/shaders/` | - |
+| apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
+| uisign | proposed | - | `tools/macapp.sh`<br>`tools/macsign.sh`<br>`cmd/didlepack/`<br>`docs/ui-build.md` | - |
+| flutterweek1 | proposed | - | `docs/research/flutter-app-week-one-plan-2026-12-11.md`<br>`backlog/tasks/task-69108*`<br>`backlog/tasks/task-69109*`<br>`backlog/tasks/task-69110*`<br>`backlog/tasks/task-69111*`<br>`backlog/tasks/task-69112*`<br>`backlog/tasks/task-69113*`<br>`backlog/tasks/task-69114*`<br>`backlog/tasks/task-69116*`<br>`backlog/tasks/task-69117*`<br>`backlog/tasks/task-69118*` | - |
 | apislice1 | proposed | - | `docs/watch.md` | - |
+| decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
+| healerverify | proposed | - | `docs/probes/healer-stamina-verification-2026-12-11.md` | - |
 | tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
+| cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -495,14 +509,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b733f85a8 12-11 20:35 `Merge agent/readsafe: Merge branch 'main' into 58260` (readsafe)
-- 77d3fa3ef 12-11 20:33 `Merge branch 'main' into 58260` (-)
-- 5937b37c1 12-11 20:32 `Merge agent/tidyreplay: Merge branch 'main' into tidyreplay` (tidyreplay)
-- 91b958bea 12-11 20:32 `Merge agent/apislice1: Merge branch 'main' into apislice1` (apislice1)
-- 9011c6083 12-11 20:32 `Merge agent/councilfollow: Merge branch 'main' into councilfollow` (councilfollow)
-- b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
-- 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
-- 0ba22fa65 12-11 20:28 `Merge branch 'main' into tidyreplay` (-)
-- 0aa42e2c6 12-11 20:28 `Merge branch 'main' into apislice1` (-)
-- a1ef55f46 12-11 20:28 `Merge branch 'main' into councilfollow` (-)
+- 44ff5f49f 12-11 20:50 `Merge agent/flutterweek1: Merge branch 'main' into 69119` (flutterweek1)
+- 71a2364b2 12-11 20:48 `Merge branch 'main' into 69119` (-)
+- 815d1a9b8 12-11 20:47 `Merge agent/healerverify: Merge branch 'main' into 69122` (healerverify)
+- 5468d350b 12-11 20:46 `Merge agent/cut017docs: Merge branch 'main' into cut017docs` (cut017docs)
+- 0621c0e44 12-11 20:46 `Merge origin/main into flutterweek1 (cards take main's versions)` (-)
+- f44820290 12-11 20:45 `Merge branch 'main' into 69122` (-)
+- f0e0b2dfd 12-11 20:45 `Merge branch 'main' into cut017docs` (-)
+- 096f84e0c 12-11 20:39 `Merge agent/apisse: Merge branch 'main' into apisse` (apisse)
+- 3b099e60b 12-11 20:39 `Merge agent/uiextract: Merge branch 'main' into uiextract` (uiextract)
+- 780f1a199 12-11 20:39 `Merge agent/apicontract: Merge branch 'main' into apicontract` (apicontract)
 <!-- statusgen:end -->
