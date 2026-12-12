@@ -279,8 +279,10 @@ data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/boss.pullHold.json  credit-runner  andystage
 data/darklaunch/combat.antidoteNormal.json  credit-runner  antidotestack
 data/darklaunch/combat.dangerScore.json  credit-runner  dangerscore
+data/darklaunch/loot.rulesEngineLate.json  credit-runner  darkext
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/darklaunch/respec.planSwitch.json  credit-runner  darkext
 data/darklaunch/respec.planSwitch.json  credit-runner  planrespecgold
 data/gates  credit-runner  resistown
 data/gearTiers/paladin.json  credit-runner  arenagates
@@ -501,6 +503,7 @@ docs/process/cut-0.1.8-plan-2026-12-10.md  credit-runner  ready018b
 docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018
 docs/process/cut-0.1.8-readiness-2026-12-11.md  credit-runner  ready018b
 docs/process/cut-0.1.9-stack-plan-2026-12-10.md  credit-runner  cut019plan
+docs/process/dark-launch.md  credit-runner  darkext
 docs/process/day-report-2026-12-11.md  credit-runner  dayreport
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/didle-promote-rc-to-stable.md  credit-runner  gateglobs
@@ -1166,6 +1169,8 @@ tools/buildstamp_test.sh  credit-runner  buildstamp
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/check.sh  credit-runner  rowmetrics
 tools/d2dslot.sh  live-agent  maclab
+tools/darklaunch/check.py  credit-runner  darkext
+tools/darklaunch/test_check.py  credit-runner  darkext
 tools/didle-gate-check.sh  pro-runner  gatelaunch
 tools/didle-gate-check_test.sh  credit-runner  gateglobs
 tools/didle-gate-check_test.sh  credit-runner  winsoft
