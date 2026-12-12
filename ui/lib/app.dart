@@ -30,7 +30,8 @@ class DidleApp extends StatefulWidget {
 
 class _DidleAppState extends State<DidleApp> {
   late final EffectsBudget _budget =
-      widget.budget ?? EffectsBudget(policy: EffectsPolicy.fromEnv(Platform.environment));
+      widget.budget ??
+      EffectsBudget(policy: EffectsPolicy.fromEnv(Platform.environment));
 
   @override
   void dispose() {
@@ -57,7 +58,9 @@ class _DidleAppState extends State<DidleApp> {
             forceCollapsed: widget.collapsed,
             content: (c, section) => switch (section) {
               'live' => HeroPanel(model: widget.model),
-              _ => SectionStub(title: sections.firstWhere((s) => s.id == section).label),
+              _ => SectionStub(
+                title: sections.firstWhere((s) => s.id == section).label,
+              ),
             },
           ),
         ),

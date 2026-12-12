@@ -23,7 +23,12 @@ const collapseBelow = 1100.0;
 const sidebarWide = 200.0, sidebarRail = 56.0;
 
 class Shell extends StatefulWidget {
-  const Shell({super.key, required this.content, this.initial = 'live', this.forceCollapsed});
+  const Shell({
+    super.key,
+    required this.content,
+    this.initial = 'live',
+    this.forceCollapsed,
+  });
   final Widget Function(BuildContext, String section) content;
   final String initial;
 
@@ -62,7 +67,8 @@ class _ShellState extends State<Shell> {
     final t = TokenScope.of(context);
     return LayoutBuilder(
       builder: (c, box) {
-        final collapsed = widget.forceCollapsed ?? _user ?? box.maxWidth < collapseBelow;
+        final collapsed =
+            widget.forceCollapsed ?? _user ?? box.maxWidth < collapseBelow;
         return CallbackShortcuts(
           bindings: {
             const SingleActivator(LogicalKeyboardKey.keyB, control: true): () =>
@@ -159,17 +165,22 @@ class _ItemState extends State<_Item> {
         focusNode: widget.node,
         onShowFocusHighlight: (v) => setState(() => _focus = v),
         actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-            widget.onTap();
-            return null;
-          }),
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onTap();
+              return null;
+            },
+          ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,
           child: Container(
             height: 40,
-            margin: EdgeInsets.symmetric(horizontal: t.space('x2'), vertical: 2),
+            margin: EdgeInsets.symmetric(
+              horizontal: t.space('x2'),
+              vertical: 2,
+            ),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(t.radius('md')),
               // The focus ring is always the same 2 px gold outline, never colour alone.
@@ -181,13 +192,25 @@ class _ItemState extends State<_Item> {
             child: Stack(
               children: [
                 if (widget.selected)
-                  Positioned.fill(child: Glow(color: t.color('gold'), radius: t.radius('md'), label: '${s.label} selected')),
+                  Positioned.fill(
+                    child: Glow(
+                      color: t.color('gold'),
+                      radius: t.radius('md'),
+                      label: '${s.label} selected',
+                    ),
+                  ),
                 Row(
                   children: [
                     SizedBox(
                       width: sidebarRail - t.space('x2') * 2 - 4,
                       child: Center(
-                        child: Text(s.glyph, style: TextStyle(color: color, fontSize: t.type('title'))),
+                        child: Text(
+                          s.glyph,
+                          style: TextStyle(
+                            color: color,
+                            fontSize: t.type('title'),
+                          ),
+                        ),
                       ),
                     ),
                     if (!widget.collapsed)
@@ -196,7 +219,10 @@ class _ItemState extends State<_Item> {
                           s.label,
                           maxLines: 1,
                           overflow: TextOverflow.clip,
-                          style: TextStyle(color: color, fontSize: t.type('body')),
+                          style: TextStyle(
+                            color: color,
+                            fontSize: t.type('body'),
+                          ),
                         ),
                       ),
                   ],

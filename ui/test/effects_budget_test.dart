@@ -25,7 +25,10 @@ void main() {
         expect(p.level(i), MotionLevel.off);
         expect(p.tickersEnabled(i), isFalse);
         expect(p.glowActive(i), isFalse);
-        expect(p.transition(i, const Duration(milliseconds: 220)), Duration.zero);
+        expect(
+          p.transition(i, const Duration(milliseconds: 220)),
+          Duration.zero,
+        );
       }
     });
     test('reduce-motion has no tickers, no glow, instant transitions', () {
@@ -36,18 +39,40 @@ void main() {
       expect(p.transition(i, s), Duration.zero);
     });
     test('glow stops after the idle delay, not before', () {
-      expect(p.glowActive(const BudgetInput(sinceInput: Duration(milliseconds: 4999))), isTrue);
-      expect(p.glowActive(const BudgetInput(sinceInput: Duration(seconds: 5))), isFalse);
+      expect(
+        p.glowActive(
+          const BudgetInput(sinceInput: Duration(milliseconds: 4999)),
+        ),
+        isTrue,
+      );
+      expect(
+        p.glowActive(const BudgetInput(sinceInput: Duration(seconds: 5))),
+        isFalse,
+      );
     });
     test('the delay and fps are knobs', () {
-      const q = EffectsPolicy(glowIdleAfter: Duration(seconds: 2), maxGlowFps: 10);
-      expect(q.glowActive(const BudgetInput(sinceInput: Duration(milliseconds: 2500))), isFalse);
+      const q = EffectsPolicy(
+        glowIdleAfter: Duration(seconds: 2),
+        maxGlowFps: 10,
+      );
+      expect(
+        q.glowActive(
+          const BudgetInput(sinceInput: Duration(milliseconds: 2500)),
+        ),
+        isFalse,
+      );
       expect(q.glowFrameInterval, const Duration(milliseconds: 100));
       expect(p.glowFrameInterval.inMicroseconds, 33333);
-      final e = EffectsPolicy.fromEnv({'D2_GLOW_IDLE_S': '1.5', 'D2_MAX_FPS': '99'});
+      final e = EffectsPolicy.fromEnv({
+        'D2_GLOW_IDLE_S': '1.5',
+        'D2_MAX_FPS': '99',
+      });
       expect(e.glowIdleAfter, const Duration(milliseconds: 1500));
       expect(e.maxGlowFps, 60);
-      final bad = EffectsPolicy.fromEnv({'D2_GLOW_IDLE_S': 'x', 'D2_MAX_FPS': '-3'});
+      final bad = EffectsPolicy.fromEnv({
+        'D2_GLOW_IDLE_S': 'x',
+        'D2_MAX_FPS': '-3',
+      });
       expect(bad.glowIdleAfter, const Duration(seconds: 5));
       expect(bad.maxGlowFps, 30);
     });
@@ -78,7 +103,9 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('focused and just used: the glow schedules frames', (tester) async {
+    testWidgets('focused and just used: the glow schedules frames', (
+      tester,
+    ) async {
       await pumpApp(tester);
       await tester.pump(const Duration(milliseconds: 100));
       expect(tester.binding.hasScheduledFrame, isTrue);
@@ -111,13 +138,17 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
       expect(tester.binding.hasScheduledFrame, isFalse);
       // input wakes it again
-      await tester.sendEventToBinding(TestPointer(1).hover(const Offset(500, 400)));
+      await tester.sendEventToBinding(
+        TestPointer(1).hover(const Offset(500, 400)),
+      );
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(tester.binding.hasScheduledFrame, isTrue);
     });
 
-    testWidgets('reduce-motion: no frame is scheduled even when focused', (tester) async {
+    testWidgets('reduce-motion: no frame is scheduled even when focused', (
+      tester,
+    ) async {
       await pumpApp(tester, reduce: true);
       await tester.pump(const Duration(milliseconds: 100));
       expect(tester.binding.hasScheduledFrame, isFalse);

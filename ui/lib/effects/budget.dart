@@ -113,9 +113,10 @@ class EffectsBudget extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState s) {
-    final f = s == AppLifecycleState.resumed;
-    final v = s != AppLifecycleState.hidden && s != AppLifecycleState.paused;
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final f = state == AppLifecycleState.resumed;
+    final v =
+        state != AppLifecycleState.hidden && state != AppLifecycleState.paused;
     if (f == _focused && v == _visible) return;
     _focused = f;
     _visible = v;
@@ -160,7 +161,8 @@ class _EffectsScopeState extends State<EffectsScope> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    widget.budget.reduceMotion = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    widget.budget.reduceMotion =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
   }
 
   @override
@@ -192,17 +194,27 @@ class _EffectsScopeState extends State<EffectsScope> {
 }
 
 class _Inherited extends InheritedWidget {
-  const _Inherited({required this.budget, required this.stamp, required super.child});
+  const _Inherited({
+    required this.budget,
+    required this.stamp,
+    required super.child,
+  });
   final EffectsBudget budget;
   final bool stamp;
   @override
-  bool updateShouldNotify(_Inherited old) => old.stamp != stamp || old.budget != budget;
+  bool updateShouldNotify(_Inherited old) =>
+      old.stamp != stamp || old.budget != budget;
 }
 
 /// A glow that pulses at most [EffectsPolicy.maxGlowFps] times a second, only while the budget allows, and sits still
 /// (one static frame) otherwise. The painter is wrapped in Semantics as the card requires.
 class Glow extends StatefulWidget {
-  const Glow({super.key, required this.color, required this.radius, this.label = 'Selected'});
+  const Glow({
+    super.key,
+    required this.color,
+    required this.radius,
+    this.label = 'Selected',
+  });
   final Color color;
   final double radius;
   final String label;
@@ -210,7 +222,7 @@ class Glow extends StatefulWidget {
   State<Glow> createState() => _GlowState();
 }
 
-class _GlowState extends State<Glow> with SingleTickerProviderStateMixin {
+class _GlowState extends State<Glow> with TickerProviderStateMixin {
   Ticker? _ticker;
   Duration _last = Duration.zero;
   double _phase = 0;
@@ -261,7 +273,10 @@ class _GlowPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final a = 0.25 + 0.2 * (0.5 - (phase - 0.5).abs()) * 2;
-    final r = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius));
+    final r = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      Radius.circular(radius),
+    );
     canvas.drawRRect(
       r,
       Paint()

@@ -31,6 +31,7 @@ void main() {
         tokens: tokens,
         child: WidgetsApp(
           color: tokens.color('bg'),
+          debugShowCheckedModeBanner: false,
           pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
             settings: settings,
             pageBuilder: (c, _, _) => builder(c),
