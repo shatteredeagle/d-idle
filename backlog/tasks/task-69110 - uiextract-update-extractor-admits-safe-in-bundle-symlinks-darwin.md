@@ -16,6 +16,8 @@ no_milestone: "owner decided Flutter 2026-12-10; native app UI week one, paralle
 branch: agent/uiextract
 lane: next
 verified: U
+partial: true
+partial_reason: "AC4 needs the lab Mac (codesign on the extracted spike archive); not run, Linux tests only"
 result: "Tar symlinks admitted only with Limits.AllowLinks (stageLimits sets it on darwin only), MaxLinks 256, SafeLinkTarget (relative, leading .. only, stays below root, resolves into a program item; shared with the cmd/didleapp install copy); zip and hard links refused; admit Lstat-walks the real tree against write-through. Tests green on Linux (go test -p 1 ./internal/didleupdate ./cmd/didleapp); NOT verified on macOS; AC4 (codesign --verify on the extracted spike) NOT run. A second-agent security review is REQUIRED before merge (signed-update path). effcfg --app --check still prints bfaf8094fdc6; the package is not among the ship digest roots as far as that check shows."
 owns:
   - "internal/didleupdate/"
