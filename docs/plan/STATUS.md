@@ -339,6 +339,7 @@
 | notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
+| stall2 | proposed | - | `docs/probes/recert-stall-diagnosis-2026-12-11.md` | - |
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
 | timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
@@ -423,9 +424,14 @@
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
 | imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| councilfollow | proposed | - | `docs/probes/council-follow-up-2026-12-11.md` | - |
 | nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
 | nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
+| 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
+| apislice1 | proposed | - | `docs/watch.md` | - |
+| tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -489,14 +495,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7c0e629ca 12-11 19:18 `Merge agent/imbuefollow2: Merge branch 'main' into imbuefollow2` (imbuefollow2)
-- 689a56134 12-11 19:17 `Merge branch 'main' into imbuefollow2` (-)
-- c59c48cb2 12-11 19:10 `Merge agent/cleanupmed: Merge branch 'main' into cleanupmed` (cleanupmed)
-- c6a164b47 12-11 19:09 `Merge branch 'main' into cleanupmed` (-)
-- 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
-- 54eaf5b0e 12-11 19:07 `Merge branch 'main' into nightproof` (-)
-- 542d3f0f6 12-11 19:05 `Merge agent/imbuefollow: Merge branch 'main' into imbuefollow` (imbuefollow)
-- 84c8969b8 12-11 19:04 `Merge branch 'main' into imbuefollow` (-)
-- 4d2561006 12-11 19:00 `Merge agent/nightfix: Merge branch 'main' into nightfix` (nightfix)
-- 5c2e7eac4 12-11 18:59 `Merge branch 'main' into nightfix` (-)
+- b733f85a8 12-11 20:35 `Merge agent/readsafe: Merge branch 'main' into 58260` (readsafe)
+- 77d3fa3ef 12-11 20:33 `Merge branch 'main' into 58260` (-)
+- 5937b37c1 12-11 20:32 `Merge agent/tidyreplay: Merge branch 'main' into tidyreplay` (tidyreplay)
+- 91b958bea 12-11 20:32 `Merge agent/apislice1: Merge branch 'main' into apislice1` (apislice1)
+- 9011c6083 12-11 20:32 `Merge agent/councilfollow: Merge branch 'main' into councilfollow` (councilfollow)
+- b1f4ff3f7 12-11 20:32 `Merge agent/stall2: Merge branch 'main' into 59903` (stall2)
+- 14e196673 12-11 20:32 `Merge agent/handoff1212: Merge branch 'main' into 69500` (handoff1212)
+- 0ba22fa65 12-11 20:28 `Merge branch 'main' into tidyreplay` (-)
+- 0aa42e2c6 12-11 20:28 `Merge branch 'main' into apislice1` (-)
+- a1ef55f46 12-11 20:28 `Merge branch 'main' into councilfollow` (-)
 <!-- statusgen:end -->
