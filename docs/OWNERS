@@ -512,6 +512,7 @@ docs/probes/townnpc/  credit-runner  townnpcpreset
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md  pro-runner  gatelines
 docs/probes/update-drill-standin-2026-12-10.md  pro-runner  gatelines
+docs/probes/vendor-restock-2026-12-11.md  credit-runner  decompnext2
 docs/probes/windows-smoke-0.1.6-2026-12-10.md  credit-runner  winpsfix
 docs/probes/windows-smoke-2026-12-09.md  credit-runner  winsmoke
 docs/probes/windows-soak-0.1.6-2026-12-10.md  credit-runner  winpsfix
@@ -1271,6 +1272,8 @@ tools/emu/d75_row.py  credit-runner  decomp75
 tools/emu/d75_run.sh  credit-runner  decomp75
 tools/emu/d75_sel14.py  credit-runner  decomp75
 tools/emu/d78_gid.py  credit-runner  gidfix
+tools/emu/dp2_restock.expect  credit-runner  decompnext2
+tools/emu/dp2_restock.py  credit-runner  decompnext2
 tools/emu/hp_*  credit-runner  decomp67
 tools/emu/mf_act_hop_landing.py  credit-runner  meshfix
 tools/emu/mv_actarm.py  pro-runner  meshverify

@@ -1811,6 +1811,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [vault-tabs-graduation-runs-2026-12-05.md](probes/vault-tabs-graduation-runs-2026-12-05.md): loot.vaultTabs graduation: scenario runs on the Mac lab (2026-12-05)
 - [vault-verbs-itemfull-2026-12-05.md](probes/vault-verbs-itemfull-2026-12-05.md): vaultverbs: `item full` answers a `#-1` unit on the rebase-20261130 d2d line (card vaultverbs, 2026-12-05)
 - [vaultflip-2026-11-29.md](probes/vaultflip-2026-11-29.md): Vault tabs flip with the vault cleared (2026-11-29)
+- [vendor-restock-2026-12-11.md](probes/vendor-restock-2026-12-11.md): Vendor stock restock rule: game.exe 1.14d against d2d (decompnext2, 2026-12-11) (status: result, docs and a tools/emu script only (card decompnext2). Closes the open items "setter of `+0x23` /...)
 - [verify-sweep-2026-12-03.md](probes/verify-sweep-2026-12-03.md): Verify sweep, 2026-12-03
 - [video-feed-2026-11-15.md](probes/video-feed-2026-11-15.md): Probe: lossless delta feed on real d2d frames (card videofeed, 2026-11-15)
 - [viewer-brightness-2026-11-17.md](probes/viewer-brightness-2026-11-17.md): Probe: why the watch viewer looks "a bit too bright" (card brightness, 2026-11-17)

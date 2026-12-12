@@ -449,6 +449,7 @@
 | extractmac | proposed | - | `internal/didleupdate/darwin_apfs_links_test.go`<br>`docs/probes/extract-apfs-codesign-2026-12-11.md` | - |
 | cut017docs4 | proposed | - | `docs/process/cut-0.1.7-owner-checklist-2026-12-11.md`<br>`docs/process/cut-0.1.7-final-steps-2026-12-11.md`<br>`docs/process/cut-0.1.7-waivers-2026-12-11.md` | - |
 | extractreview | proposed | - | `docs/probes/extract-links-security-review-2026-12-11.md` | - |
+| decompnext2 | proposed | - | `docs/probes/vendor-restock-2026-12-11.md`<br>`tools/emu/dp2_restock.py`<br>`tools/emu/dp2_restock.expect` | - |
 | winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
 | redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
@@ -520,7 +521,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4574aa8e5 12-11 23:09 `Merge agent/decompnext2: Merge branch 'main' into decompnext2` (decompnext2)
 - 3f03cf1c7 12-11 23:09 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
+- 10e280259 12-11 23:07 `Merge branch 'main' into decompnext2` (-)
 - 4f1c65afc 12-11 23:07 `Merge branch 'main' into g5tool` (-)
 - d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
 - 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
@@ -528,6 +531,4 @@
 - 7cc8de49d 12-11 23:05 `Merge agent/elverify: Merge branch 'main' into elverify` (elverify)
 - ce3ad6137 12-11 23:05 `Merge agent/redprevent: red-main prevention proposal (docs only)` (redprevent)
 - 03c97db10 12-11 23:02 `Merge branch 'main' into palnight` (-)
-- a34707577 12-11 23:02 `Merge branch 'main' into slact1` (-)
-- dde51f701 12-11 23:02 `Merge branch 'main' into handoff2` (-)
 <!-- statusgen:end -->
