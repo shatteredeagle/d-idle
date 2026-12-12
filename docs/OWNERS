@@ -352,6 +352,7 @@ docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
 docs/contracts/soak-gates.md  credit-runner  winsoft
 docs/contracts/watch-api/  credit-runner  apicontract
+docs/contracts/watch-api/vq.md  credit-runner  apiresume
 docs/decisions.md  user  decisions1210
 docs/decisions.md  user  decisions1210b
 docs/epics/epic-act1.md  live-agent  epic-act1
@@ -794,6 +795,7 @@ docs/upstream/drafts/sandraider-fire-hit.md  credit-runner  decomp61e
 docs/watch-api.md  credit-runner  apiadd2
 docs/watch.md  credit-runner  apiadd
 docs/watch.md  credit-runner  apiadd2
+docs/watch.md  credit-runner  apiresume
 docs/watch.md  credit-runner  apislice1
 docs/watch.md  credit-runner  apisse
 experiments/flutter-mac/**  live-agent  macrerun
@@ -1196,15 +1198,19 @@ internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
 internal/watch  credit-runner  apiadd
 internal/watch  credit-runner  apiadd2
+internal/watch/apiadd_test.go  credit-runner  apiresume
 internal/watch/apiadd_test.go  credit-runner  apisse
 internal/watch/charactersapi.go  credit-runner  apisse
 internal/watch/charactersui_test.go  live-agent  setupupd
 internal/watch/contract_test.go  credit-runner  apicontract
+internal/watch/events_resume_test.go  credit-runner  apiresume
 internal/watch/funwire.go  credit-runner  planrespecgold
 internal/watch/glance.go  live-agent  wpark
 internal/watch/glance_test.go  live-agent  wpark
+internal/watch/http_view.go  credit-runner  apiresume
 internal/watch/http_view.go  credit-runner  apisse
 internal/watch/http_view_test.go  credit-runner  apisse
+internal/watch/hub.go  credit-runner  apiresume
 internal/watch/hub.go  credit-runner  apisse
 internal/watch/orders.go  live-agent  wpark
 internal/watch/playcapsynth_test.go  credit-runner  parksynth
@@ -1212,6 +1218,7 @@ internal/watch/playcapsynth_test.go  live-agent  wpark
 internal/watch/pointsapi.go  credit-runner  planrespecgold
 internal/watch/pointsswitch_test.go  credit-runner  planrespecgold
 internal/watch/routetable_test.go  credit-runner  routetable
+internal/watch/testdata/config.json  credit-runner  apiresume
 internal/watch/testdata/config.json  credit-runner  apisse
 internal/watch/testdata/contract/  credit-runner  apicontract
 internal/watch/testdata/quests/  credit-runner  act34auto
@@ -1221,6 +1228,7 @@ internal/watch/vaultapi_tidy.go  credit-runner  w-tidy1
 internal/watch/videofps_test.go  credit-runner  videofpsfix
 internal/watch/videofps_test.go  credit-runner  videonq
 internal/watch/views.go  credit-runner  apicontract
+internal/watch/views.go  credit-runner  apiresume
 internal/watch/views.go  credit-runner  apisse
 internal/watch/views_test.go  credit-runner  apicontract
 internal/watch/web/characters.js  live-agent  setupupd

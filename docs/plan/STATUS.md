@@ -453,6 +453,7 @@
 | decompnext3 | proposed | - | `docs/probes/el-slot-numbers-2026-12-11.md`<br>`docs/upstream/drafts/el-slot-numbers.md`<br>`tools/emu/dn3_drain.py`<br>`tools/emu/dn3_chain.py` | - |
 | winfix4 | proposed | - | `internal/didleupdate/extract_links_test.go`<br>`internal/didleupdate/extract_links_adv_test.go` | - |
 | redprevent | proposed | - | `docs/process/red-main-prevention-2026-12-11.md` | - |
+| apiresume | proposed | - | `internal/watch/hub.go`<br>`internal/watch/http_view.go`<br>`internal/watch/views.go`<br>`internal/watch/events_resume_test.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`docs/contracts/watch-api/vq.md` | - |
 | elverify | proposed | - | `docs/probes/el-slot-numbers-verification-2026-12-11.md` | - |
 | 71700 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
 | g5tool2 | proposed | - | `tools/updatedrill-evidence.sh`<br>`tools/updatedrill-evidence_test.sh`<br>`docs/process/update-drill-neo.md` | - |
@@ -522,7 +523,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cea17a313 12-11 23:13 `Merge agent/apiresume: Merge branch 'main' into apiresume` (apiresume)
 - ea313edbf 12-11 23:12 `Merge agent/decompnext3: Merge branch 'main' into decompnext3` (decompnext3)
+- d5973a88e 12-11 23:10 `Merge branch 'main' into apiresume` (-)
 - 57463de1a 12-11 23:10 `Merge branch 'main' into decompnext3` (-)
 - 2ba0c844c 12-11 23:09 `Merge agent/uiclient: Merge branch 'main' into uiclient` (uiclient)
 - 8ce08e6a1 12-11 23:09 `Merge agent/uigates: Merge branch 'main' into 69113` (uigates)
@@ -530,6 +533,4 @@
 - 3f03cf1c7 12-11 23:09 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
 - 3081611de 12-11 23:07 `Merge branch 'main' into uiclient` (-)
 - c80a8e26d 12-11 23:07 `Merge branch 'main' into 69113` (-)
-- 10e280259 12-11 23:07 `Merge branch 'main' into decompnext2` (-)
-- 4f1c65afc 12-11 23:07 `Merge branch 'main' into g5tool` (-)
 <!-- statusgen:end -->
