@@ -460,6 +460,7 @@
 | winfix5 | proposed | - | `internal/didleupdate/extract.go`<br>`internal/didleupdate/extract_links_test.go` | - |
 | slact1 | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | palnight | proposed | - | `docs/process/night-paladin-sheet-2026-12-12.md` | - |
+| deathprice | proposed | - | `docs/research/death-is-inevitable-act1-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -523,6 +524,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ffea4b8c 12-11 23:20 `Merge agent/deathprice: Merge branch 'main' into deathprice` (deathprice)
+- 262647048 12-11 23:19 `Merge branch 'main' into deathprice` (-)
 - b1cf18408 12-11 23:13 `Merge agent/uilive: Merge branch 'main' into uilive` (uilive)
 - e5cb6c1fd 12-11 23:13 `Merge agent/uishell: Merge branch 'main' into uishell` (uishell)
 - cea17a313 12-11 23:13 `Merge agent/apiresume: Merge branch 'main' into apiresume` (apiresume)
@@ -531,6 +534,4 @@
 - ae6638d2b 12-11 23:10 `Merge branch 'main' into uishell` (-)
 - d5973a88e 12-11 23:10 `Merge branch 'main' into apiresume` (-)
 - 57463de1a 12-11 23:10 `Merge branch 'main' into decompnext3` (-)
-- 2ba0c844c 12-11 23:09 `Merge agent/uiclient: Merge branch 'main' into uiclient` (uiclient)
-- 8ce08e6a1 12-11 23:09 `Merge agent/uigates: Merge branch 'main' into 69113` (uigates)
 <!-- statusgen:end -->
