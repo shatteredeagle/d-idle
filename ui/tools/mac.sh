@@ -1,5 +1,5 @@
 #!/bin/bash
-# Lab Mac driver for ui/ (GUI work only on the lab Mac, never Orion or an owner desktop). Needs ~/.config/d2lab/labmac.env (MACLAB_M4_SSH).
+# Lab Mac driver for ui/ (GUI work only on the lab Mac, never any other desktop). Needs ~/.config/d2lab/labmac.env (MACLAB_M4_SSH).
 #   mac.sh sync | pub | check | build | fake-start | fake-stop | shot OUT.png | measure | pull-shot FILE DEST
 # check = pub get --enforce-lockfile, dart format, analyze, test. The Flutter SDK is the shared one under ~/maclab/flutterspike/flutter.
 # Fake data: the repo's fixture viewer (go run ./tools/uishots serve), cross-built for darwin/arm64 into $UI_FAKE_BIN, behind ssproxy.py (SSE).

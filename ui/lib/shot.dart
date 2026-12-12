@@ -11,7 +11,9 @@ final shotKey = GlobalKey();
 
 Future<void> shoot(String path) async {
   final b = shotKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
-  final img = await b.toImage(pixelRatio: ui.PlatformDispatcher.instance.views.first.devicePixelRatio);
+  final img = await b.toImage(
+    pixelRatio: ui.PlatformDispatcher.instance.views.first.devicePixelRatio,
+  );
   final data = await img.toByteData(format: ui.ImageByteFormat.png);
   await File(path).writeAsBytes(data!.buffer.asUint8List());
   stdout.writeln('SHOT $path ${img.width}x${img.height}');

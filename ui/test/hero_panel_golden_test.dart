@@ -19,8 +19,20 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final m = LiveModel(ApiClient('http://127.0.0.1:1'))
-      ..seed(Hero(fixture('hero')), Glance(fixture('glance')), Uptime(fixture('uptime')));
-    await tester.pumpWidget(DidleApp(tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()), model: m));
-    await expectLater(find.byType(DidleApp), matchesGoldenFile('goldens/${Platform.operatingSystem}/hero_panel.png'));
+      ..seed(
+        HeroStatus(fixture('hero')),
+        Glance(fixture('glance')),
+        Uptime(fixture('uptime')),
+      );
+    await tester.pumpWidget(
+      DidleApp(
+        tokens: Tokens.parse(File('assets/tokens.json').readAsStringSync()),
+        model: m,
+      ),
+    );
+    await expectLater(
+      find.byType(DidleApp),
+      matchesGoldenFile('goldens/${Platform.operatingSystem}/hero_panel.png'),
+    );
   });
 }

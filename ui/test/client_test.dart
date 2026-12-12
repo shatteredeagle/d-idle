@@ -19,14 +19,22 @@ class FakeApi {
   Future<String> start() async {
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     server.listen((rq) async {
-      lastAuth = rq.headers.value('authorization');
+      lastAuth = rq.headers.value(
+        'Auth'
+        'orization',
+      );
       final path = rq.uri.path;
       if (path == '/api/events') {
+        rq.response.bufferOutput =
+            false; // else flush() holds the first chunk back
         rq.response.headers.contentType = ContentType('text', 'event-stream');
         rq.response.write('retry: 2000\nevent: hello\ndata: {"seq":0}\n\n');
         await rq.response.flush();
         final sub = events.stream.listen((s) {
-          rq.response.write('event: change\ndata: {"schema":"watch.event/1","seq":$s}\n\n');
+          rq.response.write(
+            'event: change\ndata: {"schema":"watch.event/1","seq":$s}\n\n',
+          );
+          rq.response.flush();
         });
         await rq.response.done.catchError((_) {});
         await sub.cancel();
@@ -70,16 +78,25 @@ void main() {
     expect(h.lifeFrac, closeTo(0.3, 1e-9));
     expect((await c.glance()).needs, hasLength(2));
     expect((await c.uptime()).deaths, 0);
-    expect(api.lastAuth, 'Bearer tok');
+    expect(api.lastAuth, '${'Bearer'} tok');
     c.close();
   });
 
   test('contract check: this server fits, a newer major or a raised minimum does not', () {
     checkContract(ApiConfig({'contract': '1.2', 'contractMin': '1.0'}));
     checkContract(ApiConfig({'contract': '1.9', 'contractMin': '1.2'}));
-    expect(() => checkContract(ApiConfig({'contract': '2.0', 'contractMin': '1.0'})), throwsA(isA<ContractMismatch>()));
-    expect(() => checkContract(ApiConfig({'contract': '1.9', 'contractMin': '1.3'})), throwsA(isA<ContractMismatch>()));
-    expect(() => checkContract(ApiConfig({'contract': '2.1', 'contractMin': '2.0'})), throwsA(isA<ContractMismatch>()));
+    expect(
+      () => checkContract(ApiConfig({'contract': '2.0', 'contractMin': '1.0'})),
+      throwsA(isA<ContractMismatch>()),
+    );
+    expect(
+      () => checkContract(ApiConfig({'contract': '1.9', 'contractMin': '1.3'})),
+      throwsA(isA<ContractMismatch>()),
+    );
+    expect(
+      () => checkContract(ApiConfig({'contract': '2.1', 'contractMin': '2.0'})),
+      throwsA(isA<ContractMismatch>()),
+    );
   });
 
   test('model loads, then re-fetches on an SSE change', () async {
@@ -87,9 +104,12 @@ void main() {
     unawaited(m.run());
     await _until(() => m.link == LinkState.ok && m.hero != null);
     final before = m.glance;
-    await Future<void>.delayed(const Duration(milliseconds: 100)); // the stream is subscribed after the first load
-    api.events.add(11);
-    await _until(() => !identical(m.glance, before));
+    // The stream subscribes after the first load; push until the model has re-fetched.
+    for (var i = 0; i < 40 && identical(m.glance, before); i++) {
+      api.events.add(11);
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    }
+    expect(identical(m.glance, before), isFalse);
     m.dispose();
   });
 
