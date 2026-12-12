@@ -521,14 +521,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8ce08e6a1 12-11 23:09 `Merge agent/uigates: Merge branch 'main' into 69113` (uigates)
 - 4574aa8e5 12-11 23:09 `Merge agent/decompnext2: Merge branch 'main' into decompnext2` (decompnext2)
 - 3f03cf1c7 12-11 23:09 `Merge agent/g5tool: Merge branch 'main' into g5tool` (g5tool)
+- c80a8e26d 12-11 23:07 `Merge branch 'main' into 69113` (-)
 - 10e280259 12-11 23:07 `Merge branch 'main' into decompnext2` (-)
 - 4f1c65afc 12-11 23:07 `Merge branch 'main' into g5tool` (-)
 - d05220e57 12-11 23:06 `Merge agent/palnight: Merge branch 'main' into palnight` (palnight)
 - 1331b11b5 12-11 23:05 `Merge agent/slact1: Merge branch 'main' into slact1` (slact1)
 - 63a2be5d9 12-11 23:05 `Merge agent/handoff2: Merge branch 'main' into handoff2` (handoff2)
 - 7cc8de49d 12-11 23:05 `Merge agent/elverify: Merge branch 'main' into elverify` (elverify)
-- ce3ad6137 12-11 23:05 `Merge agent/redprevent: red-main prevention proposal (docs only)` (redprevent)
-- 03c97db10 12-11 23:02 `Merge branch 'main' into palnight` (-)
 <!-- statusgen:end -->
