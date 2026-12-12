@@ -525,6 +525,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5a2a351ac 12-11 23:23 `Merge agent/uisign: Merge branch 'main' into uisign` (uisign)
+- 354ef15fa 12-11 23:21 `Merge branch 'main' into uisign` (-)
 - 16de9f631 12-11 23:20 `Merge agent/archash: Merge branch 'main' into archash` (archash)
 - 2ffea4b8c 12-11 23:20 `Merge agent/deathprice: Merge branch 'main' into deathprice` (deathprice)
 - 83595dd90 12-11 23:19 `Merge branch 'main' into archash` (-)
@@ -533,6 +535,4 @@
 - e5cb6c1fd 12-11 23:13 `Merge agent/uishell: Merge branch 'main' into uishell` (uishell)
 - cea17a313 12-11 23:13 `Merge agent/apiresume: Merge branch 'main' into apiresume` (apiresume)
 - ea313edbf 12-11 23:12 `Merge agent/decompnext3: Merge branch 'main' into decompnext3` (decompnext3)
-- 5e3dc4bfe 12-11 23:10 `Merge branch 'main' into uilive` (-)
-- ae6638d2b 12-11 23:10 `Merge branch 'main' into uishell` (-)
 <!-- statusgen:end -->
