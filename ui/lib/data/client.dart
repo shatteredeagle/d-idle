@@ -65,6 +65,9 @@ class ApiClient {
     return jsonDecode(body) as Map<String, dynamic>;
   }
 
+  /// GET a JSON object (panels with their own models).
+  Future<Map<String, dynamic>> getJson(String path) => _json(path);
+
   Future<ApiConfig> config() async => ApiConfig(await _json('/api/config'));
   Future<HeroStatus> hero() async => HeroStatus(await _json('/api/hero'));
   Future<Glance> glance() async => Glance(await _json('/api/glance'));
