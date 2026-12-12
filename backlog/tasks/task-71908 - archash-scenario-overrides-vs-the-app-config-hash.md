@@ -12,6 +12,7 @@ dependencies: []
 priority: medium
 ordinal: 68716000
 card: "archash"
+result: "docs-only research, nothing run (not verified live): scenario overrides are not in the app hash bfaf8094fdc6; per-row hash records them"
 no_milestone: "docs-only research"
 branch: agent/archash
 lane: next
@@ -30,5 +31,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc answers the three questions with file:line evidence
+- [x] #1 doc answers the three questions with file:line evidence
 <!-- AC:END -->
