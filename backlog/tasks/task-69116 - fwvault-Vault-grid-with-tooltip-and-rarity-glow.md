@@ -28,6 +28,7 @@ owns:
   - "ui/lib/data/client.dart"
   - "ui/test/vault_golden_test.dart"
   - "ui/test/fixtures/vault.json"
+  - "ui/test/fixtures/vault_grid.json"
   - "ui/test/fixtures/vault_item_tipview.json"
   - "ui/test/goldens/macos/vault_"
   - "ui/test/goldens/macos/vault_empty.png"

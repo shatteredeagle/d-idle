@@ -31,7 +31,7 @@ Widget _app(VaultModel m, EffectsBudget b, {double? frozen}) => TokenScope(
 );
 
 List<VaultItem> _items() => [
-  for (final j in fixture('vault')['items'] as List)
+  for (final j in fixture('vault_grid')['items'] as List)
     VaultItem(j as Map<String, dynamic>),
 ];
 
@@ -120,7 +120,7 @@ void main() {
     expect(tip.rarity, Rarity.unique);
     expect(tip.lines.first.k, 'type');
     final it = VaultItem(
-      (fixture('vault')['items'] as List).first as Map<String, dynamic>,
+      (fixture('vault_grid')['items'] as List).first as Map<String, dynamic>,
     );
     expect(VaultTip.fromItem(it).title, it.name);
   });
