@@ -339,6 +339,7 @@
 | notes018f | proposed | - | `docs/releases/0.1.8-draft.md`<br>`docs/process/cut-0.1.8-plan-2026-12-10.md` | - |
 | nighttools | proposed | - | `tools/linuxsoak-launch.sh`<br>`tools/linuxsoak-launch_test.sh`<br>`tools/night.sh`<br>`tools/night_test.sh`<br>`tools/morning.sh`<br>`tools/morning_test.sh`<br>`docs/process/night-2026-12-11-commands.md` | - |
 | stack19map | proposed | - | `docs/process/stack-0.1.9-conflict-map-2026-12-11.md` | - |
+| stall2 | proposed | - | `docs/probes/recert-stall-diagnosis-2026-12-11.md` | - |
 | councilverify3 | proposed | - | `docs/probes/council-rounds-final-verification-2026-12-11.md`<br>`docs/probes/data/councilverify3/` | - |
 | radfix3 | proposed | - | `docs/upstream/drafts/radament-search.md`<br>`docs/probes/radament-search-rebase-addendum-2026-12-11.md` | - |
 | timebudget | proposed | - | `docs/probes/recert-time-budget-2026-12-11.md` | - |
@@ -423,8 +424,18 @@
 | slgearres | in-progress | - | `docs/probes/slgear-earned-2026-12-07.md`<br>`docs/gear-score-equip.md` | - |
 | nightreview | proposed | - | `docs/process/night-review-2026-12-11.md` | - |
 | imbuefollow | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| councilfollow | proposed | - | `docs/probes/council-follow-up-2026-12-11.md` | - |
 | nightfix | proposed | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night-precheck_test.sh`<br>`tools/morning.sh`<br>`docs/process/night-final-sheet-2026-12-11.md`<br>`docs/process/morning-after-2026-12-12.md` | - |
 | nightproof | proposed | - | `tools/night.sh`<br>`tools/night_test.sh`<br>`docs/probes/night-detach-proof-2026-12-11.md` | - |
+| 69500 | proposed | - | `docs/process/handoff-2026-12-12.md` | - |
+| imbuefollow2 | proposed | - | `docs/probes/imbue-follow-up-2026-12-11.md` | - |
+| darkext | proposed | - | `tools/darklaunch/check.py`<br>`tools/darklaunch/test_check.py`<br>`docs/process/dark-launch.md`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/respec.planSwitch.json` | - |
+| apicontract | in-progress | - | `internal/watch/views.go`<br>`internal/watch/views_test.go`<br>`internal/watch/contract_test.go`<br>`internal/watch/testdata/contract/`<br>`docs/contracts/watch-api/` | - |
+| uiextract | in-progress | - | `internal/didleupdate/`<br>`cmd/didleapp/install.go` | - |
+| apisse | in-progress | - | `internal/watch/http_view.go`<br>`internal/watch/hub.go`<br>`internal/watch/views.go`<br>`internal/watch/apiadd_test.go`<br>`internal/watch/testdata/config.json`<br>`docs/watch.md`<br>`internal/watch/charactersapi.go`<br>`internal/watch/http_view_test.go` | - |
+| apislice1 | proposed | - | `docs/watch.md` | - |
+| decompnext | proposed | - | `docs/probes/healer-stamina-2026-12-11.md`<br>`tools/emu/pn6_heal.py`<br>`tools/emu/pn6_inc.py` | - |
+| tidyreplay | proposed | - | `docs/probes/rules-engine-tidy-replay-2026-12-11.md` | - |
 | fid-probe-readers | deferred | - | `docs/probes/fid/fid-probe-readers.md` | - |
 | fid-probe-equip | deferred | - | `docs/probes/fid/fid-probe-equip.md` | - |
 | dlv-cleanup | proposed | - | `internal/combat/`<br>`internal/power/`<br>`tools/ci/` | - |
@@ -488,14 +499,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- c59c48cb2 12-11 19:10 `Merge agent/cleanupmed: Merge branch 'main' into cleanupmed` (cleanupmed)
-- c6a164b47 12-11 19:09 `Merge branch 'main' into cleanupmed` (-)
-- 57525b252 12-11 19:09 `Merge agent/nightproof: Merge branch 'main' into nightproof` (nightproof)
-- 54eaf5b0e 12-11 19:07 `Merge branch 'main' into nightproof` (-)
-- 542d3f0f6 12-11 19:05 `Merge agent/imbuefollow: Merge branch 'main' into imbuefollow` (imbuefollow)
-- 84c8969b8 12-11 19:04 `Merge branch 'main' into imbuefollow` (-)
-- 4d2561006 12-11 19:00 `Merge agent/nightfix: Merge branch 'main' into nightfix` (nightfix)
-- 5c2e7eac4 12-11 18:59 `Merge branch 'main' into nightfix` (-)
-- 1087c745c 12-11 18:54 `Merge agent/nightreview: Merge branch 'main' into nightreview` (nightreview)
-- d2d607986 12-11 18:53 `Merge branch 'main' into nightreview` (-)
+- 096f84e0c 12-11 20:39 `Merge agent/apisse: Merge branch 'main' into apisse` (apisse)
+- 3b099e60b 12-11 20:39 `Merge agent/uiextract: Merge branch 'main' into uiextract` (uiextract)
+- 780f1a199 12-11 20:39 `Merge agent/apicontract: Merge branch 'main' into apicontract` (apicontract)
+- 1db25a605 12-11 20:38 `Merge agent/decompnext: Merge branch 'main' into decompnext` (decompnext)
+- 6053c2fef 12-11 20:35 `Merge branch 'main' into apisse` (-)
+- c4fa88c69 12-11 20:35 `Merge branch 'main' into uiextract` (-)
+- 677d5efe1 12-11 20:35 `Merge branch 'main' into apicontract` (-)
+- b7930fac1 12-11 20:35 `Merge branch 'main' into decompnext` (-)
+- b733f85a8 12-11 20:35 `Merge agent/readsafe: Merge branch 'main' into 58260` (readsafe)
+- 77d3fa3ef 12-11 20:33 `Merge branch 'main' into 58260` (-)
 <!-- statusgen:end -->

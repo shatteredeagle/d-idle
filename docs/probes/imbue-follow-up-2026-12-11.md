@@ -40,3 +40,9 @@ The diff is `item_gen.hpp`, `rules.cpp`, `test_drops.cpp`, `drop-dump.cpp`, `imb
 ## Shared-file lines for the merger
 
 None (the card generates them).
+
+## Update (coordinator decision): item 1 deferred, item 2 pushed
+
+- Pushed, fast-forward on the PR branch: cde81fd94 (the `e.view` naming in `imbue_oracle.py` plus the `test_drops.cpp` rename; no `drops.py`). `pr_guard` 0 FAIL, 0 WARN. V run on d2-decomp at that commit: `game 1-300 class` identical to `pn5_imbue.expect`, `classcodes` equal to `CLASS_CODES`, `diff 1-300 class` 0 mismatches, `test_drops`, `test_classic_items`, `test_cube` exit 0. One PR comment posted; body checklist wording adjusted.
+- `-Wshadow` claim re-checked on a clean clone of 62f46e63c with upstream's defaults (`RelWithDebInfo`, `D2D_WERROR` ON, `D2D_MSVC_PROXY_WARNINGS` ON, GCC 15.2, the same compiler as upstream's ubuntu-26.04 job): `test_drops.cpp` fails to compile at lines 386 and 387 (V run). Why the earlier builder runs reported a pass is U: the builder's build cache in the container predates the option (its CMakeCache has no `D2D_MSVC_PROXY_WARNINGS`), so a stale configure is the likely cause.
+- Item 1 (`D2_BUILD` for the comparison executable) is deferred, not done: the patch is `tools/emu/drops.py:474`, `emu.ROOT / "build/tools/drop-dump/drop-dump"` to `emu.BUILD / "tools/drop-dump/drop-dump"`. It adds a `subprocess` line, which `pr_guard` sends to maintainer review. The patch is kept as commit 7b9663d3c on the private fork branch `didle/imbue-follow` (plus the e.view and rename, which went out as cde81fd94).
