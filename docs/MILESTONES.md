@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-23 Lab ops and tooling | 61 | 24 | 3 | 1 | 2 | 0 | 31 | 39% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
+| m-23 Lab ops and tooling | 62 | 24 | 3 | 1 | 2 | 0 | 32 | 39% | 2026-12-12 | 5 | TASK-32632 shipdigest, TASK-54000 gearplan, TASK-56903 morning0117 |
 | (none) no milestone | 809 | 203 | 42 | 2 | 360 | 0 | 202 | 25% | 2026-12-11 | 246 | TASK-1628 arenagates, TASK-1742 dlmana, TASK-2190 townbuycure |
 | m-1 Friends build | 58 | 50 | 0 | 0 | 1 | 0 | 3 | 86% | 2026-12-11 | 14 | TASK-120 ghcrpublish, TASK-28317 gateglobs, TASK-62611 notes018h |
 | m-14 Proving Ground and lab | 138 | 119 | 5 | 0 | 8 | 0 | 4 | 86% | 2026-12-11 | 11 | TASK-1632 sweepnight, TASK-2300 kolbotlane2, TASK-46600 phonehome |

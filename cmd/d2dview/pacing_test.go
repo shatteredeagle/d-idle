@@ -13,6 +13,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -210,12 +211,16 @@ func TestPacingEndToEnd(t *testing.T) {
 	fr.Feed = mux.FeedPath
 	// the wall limit is an upper bound for a starved box, not a measurement: the run ends at a frame count
 	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	var wg sync.WaitGroup
+	defer wg.Wait() // registered before cancel, so it runs after it and before the TempDir removal
 	defer cancel()
 	// The d2d side is driven, not timed: draws are counted at the 60 Hz grid but not paced against the wall clock, and
 	// after each publish the writer waits until the client has received that frame. A loaded box can then only make the
 	// run slower, never make the sampler skip a frame, so the even-cadence check below runs every time.
 	got := make(chan int64, 1024) // game ms of each frame the client received
+	wg.Add(2)
 	go func() {
+		defer wg.Done()
 		w, _ := os.OpenFile(fr.Feed, os.O_RDWR|os.O_CREATE, 0o600)
 		defer w.Close()
 		pix := testFrame(800, 600)
@@ -240,7 +245,7 @@ func TestPacingEndToEnd(t *testing.T) {
 			}
 		}
 	}()
-	go fr.Run(ctx)
+	go func() { defer wg.Done(); fr.Run(ctx) }()
 	s := &server{frames: fr, mux: mux}
 	srv := httptest.NewServer(http.HandlerFunc(s.stream))
 	defer srv.Close()
