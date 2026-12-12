@@ -17,15 +17,17 @@ branch: agent/relfix
 lane: next
 verified: U
 owns:
-  - ".github/workflows/didle-release.yml,tools/didle-gate-check_test.sh"
+  - ".github/workflows/didle-release.yml"
+  - "tools/didle-gate-check_test.sh"
 exclusive: []
 contracts: []
+result: "sign and draft now run after build when mac is skipped (S: from run 48937721000 jobs vs dry-run 48473981981; not redispatched yet)"
 ---
 
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Why: TODO. Done when: TODO.
+Why: on a tag push mac and mac-sign are skipped, so sign and draft (no status function) were skipped too. Done when: their if carries !cancelled() and the build/sign results.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
