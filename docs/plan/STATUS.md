@@ -256,7 +256,6 @@
 | uiqa | proposed | - | `docs/probes/ui-qa-marionette-2026-12-13.md` | - |
 | labstat | proposed | - | `internal/scenario/scenario.go`<br>`internal/scenario/setup.go`<br>`internal/scenario/setup_test.go`<br>`tools/provingground/scenarios/labstat.json`<br>`tools/provingground/golden/setup-banked.tsv`<br>`tools/provingground/scenarios/tiers.json`<br>`docs/probes/labstat-2026-12-13.md`<br>`docs/cheats.md` | `fork-branch:didle/labstat-ext`<br>`d2d-lab-binary` |
 | earned-baseline | proposed | - | `docs/probes/earned-act1-baseline-2026-12-14.md` | - |
-| uipilot | proposed | - | `docs/probes/lane-pilot-ui.md` | - |
 | laneimports | proposed | - | `tools/lanes/imports_test.go`<br>`tools/lanes/imports-allow.txt` | - |
 | lane3-bot | proposed | - | `lanes/bot/`<br>`lanes/core/` | - |
 | laneq | proposed | - | `docs/process/lane-queue-plan.md` | - |
@@ -330,6 +329,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4ce27e485 12-17 10:23 `Merge agent/board-decisions3: ownerdecpilot: owns covers the uipilot card` (board-decisions3)
 - d2b37b720 12-17 10:02 `Merge agent/pr29review: Merge branch 'main' into pr29review` (pr29review)
 - 0f80e31b4 12-17 10:02 `Merge agent/board-lanes4: Merge branch 'main' into board-lanes4` (board-lanes4)
 - a5f2b6e18 12-17 10:00 `Merge branch 'main' into pr29review` (-)
@@ -339,5 +339,4 @@
 - 006d18965 12-17 09:49 `Merge agent/board-decomp1: Merge branch 'main' into board-decomp1` (board-decomp1)
 - 2dfdf3b06 12-17 09:48 `Merge branch 'main' into board-decomp1` (-)
 - 1b5f5babc 12-17 09:46 `Merge agent/epicnolane: Merge branch 'main' into epicnolane` (epicnolane)
-- 128dd62bb 12-17 09:45 `Merge branch 'main' into epicnolane` (-)
 <!-- statusgen:end -->
