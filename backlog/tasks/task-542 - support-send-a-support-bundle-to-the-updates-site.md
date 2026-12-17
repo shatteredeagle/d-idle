@@ -1,7 +1,7 @@
 ---
 id: TASK-542
 title: 'support: send a support bundle to the updates site'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-16T04:02:00Z'
@@ -39,7 +39,7 @@ owns:
   - "docs/support-bundle.md"
 exclusive: []
 contracts: []
-result: "Offline only, NOT verified live: bundle builder + redaction + fail-closed scan (internal/support), receiver cmd/d2supportrecv (auth, rate limits, quota, traversal tests), watch routes, UI sheet (node test), fit pages (browser run not done), docs/support-bundle.md with the threat model. Not deployed; deploy steps in cmd/d2supportrecv/README.md; ops fetch script written in the ops repo, uncommitted. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here."
+result: "Offline only, NOT verified live: bundle builder + redaction + fail-closed scan (internal/support), receiver cmd/d2supportrecv (auth, rate limits, quota, traversal tests), watch routes, UI sheet (node test), fit pages (browser run not done), docs/support-bundle.md with the threat model. Not deployed; deploy steps in cmd/d2supportrecv/README.md; ops fetch script written in the ops repo, uncommitted. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check real upload on the updates site (owner, after deploy)."
 ---
 
 ## Description

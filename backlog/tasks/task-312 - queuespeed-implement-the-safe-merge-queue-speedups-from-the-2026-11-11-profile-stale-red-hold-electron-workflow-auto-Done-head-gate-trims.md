@@ -3,7 +3,7 @@ id: TASK-312
 title: >-
   queuespeed: implement the safe merge-queue speedups from the 2026-11-11
   profile (stale red hold, electron workflow, auto-Done head, gate trims)
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-11T17:14:00Z'
@@ -20,7 +20,7 @@ owns:
   - "docs/process/queuespeed.md"
 exclusive: []
 contracts: []
-result: "Steps 1 to 3 implemented in the ops repo (tools/mergeq.py, branch queuespeed of the ops repo; tests in tools/tests/test_mergeq.py against a scratch bare repo with fake runs), MERGE_TIMINGS=1 set in the worker env file; NOT deployed or verified live until the worker restarts on an empty queue. Step 4 (timings read after 24 h) and gate trims stay open. closecards3 Remaining (not live): #4 open, needs a day of MERGE_TIMINGS data."
+result: "Steps 1 to 3 implemented in the ops repo (tools/mergeq.py, branch queuespeed of the ops repo; tests in tools/tests/test_mergeq.py against a scratch bare repo with fake runs), MERGE_TIMINGS=1 set in the worker env file; NOT deployed or verified live until the worker restarts on an empty queue. Step 4 (timings read after 24 h) and gate trims stay open. closecards3 Remaining (not live): #4 open, needs a day of MERGE_TIMINGS data. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Measure with MERGE_TIMINGS=1 for a day, then decide gate trims (a, b, e)."
 lane: next
 ---
 

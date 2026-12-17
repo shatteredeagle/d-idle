@@ -1,7 +1,7 @@
 ---
 id: TASK-6910
 title: 'slgearres: fresh earned Paladin to Andariel, A/B results (partial)'
-status: In Progress
+status: To Do
 assignee:
   - live-agent
 created_date: '2026-12-07T08:00:00Z'
@@ -40,3 +40,5 @@ Why: owner asked for the SoloLeveling start table with gear score equip measured
 - [x] #1 comparison table of seeds 2600 to 2603 with reasons for non-counting runs
 - [ ] #2 seeds 2604 and 2605 added when their runs finish
 <!-- AC:END -->
+
+remaining: seeds 2604 and 2605 added when their runs finish. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 10 days (limit 3), not in the merge queue; set In Progress when work restarts.)

@@ -1,7 +1,8 @@
 ---
 id: TASK-1874
 title: 'elsidedmg: Incoming damage model and watches ignore El side parts, mana drain and stamina drain'
-status: To Do
+status: Done
+verified: offline
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
@@ -18,6 +19,7 @@ no_milestone: "from the Act 2 fidelity bot findings"
 lane: next
 branch: agent/land019-p10
 result: "ElSideRows/ElSideLoss (resource/sim.go) read the El rows as game.exe applies them (slots 2,3 take El1 numbers, chance 0 never rolls, unknown type errors naming the row; el-slot-numbers-2026-12-11 V run) and ElSideHit (safety.go) applies the hero resists; manaBurnClose and the flee points also fire for a mana El row (Target.drainsMana). Sim Scenario takes El rows. Tests: poison, lightning, mana, Sorceress/Barbarian/Necromancer. Offline, not live. NOT wired into combat/danger.go HitDamage (not in owns); stamina drain is modelled as no pool loss. Behaviour change: held, not queued."
+evidence: "merged to main, merge commit 2197e8f6b (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "internal/resource/sim.go"
   - "internal/combat/safety.go"

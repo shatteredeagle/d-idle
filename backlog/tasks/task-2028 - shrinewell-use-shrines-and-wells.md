@@ -1,7 +1,7 @@
 ---
 id: TASK-2028
 title: 'shrinewell: use shrines and wells met on the walk, by rule'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -41,3 +41,5 @@ Kolbot takes health, mana, refilling and experience shrines and wells by rule wh
 - [ ] #1 lab read first: count shrines and wells per Act 1 game from the existing area metrics before any code
 - [x] #2 rule table test with shrine ids, two classes
 <!-- AC:END -->
+
+remaining: lab read first: count shrines and wells per Act 1 game from the existing area metrics before any cod. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 11 days (limit 3), not in the merge queue; set In Progress when work restarts.)

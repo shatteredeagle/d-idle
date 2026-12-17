@@ -1,7 +1,7 @@
 ---
 id: TASK-69124
 title: 'tidyreplay: loot.rulesEngineLate tidy replay differential'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T01:03:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "264,600 tidy decisions replayed (7 classes, pack/stash levels, marks, full item table), 0 mismatches vs tidy policy; offline on a lab Mac worker, not verified live; recommend enabling value 1 for the 2 h window, sell stays dark"
+evidence: "merged to main, merge commit e354b1784 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

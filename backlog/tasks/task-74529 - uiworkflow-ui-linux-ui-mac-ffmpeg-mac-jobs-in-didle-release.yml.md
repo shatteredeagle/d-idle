@@ -1,7 +1,7 @@
 ---
 id: TASK-74529
 title: 'uiworkflow: ui-linux, ui-mac, ffmpeg-mac jobs in didle-release.yml'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T04:26:00Z'
@@ -23,7 +23,7 @@ owns:
   - ".github/workflows/didle-release.yml"
 exclusive: []
 contracts: []
-result: "merged, not run in CI; YAML parsed and release script tests only. Needs repo variables DIDLE_UI_LINUX / DIDLE_UI_MAC = true."
+result: "merged, not run in CI; YAML parsed and release script tests only. Needs repo variables DIDLE_UI_LINUX / DIDLE_UI_MAC = true. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: A real CI run of the three jobs is green (live check)."
 ---
 
 ## Description

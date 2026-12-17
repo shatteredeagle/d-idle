@@ -1,7 +1,7 @@
 ---
 id: TASK-580
 title: 'pausemenufit: Pause shares the Reset row of the menu (fit at 1280x620)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-17T03:05:00Z'
@@ -19,7 +19,7 @@ owns:
   - "internal/watch/web/shell.css"
 exclusive: []
 contracts: []
-result: "Pause moved into the Reset row of the menu; default-pause* fit pages green on Tower (all sizes incl. 1280x620). Full fit result in the merge report. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "Pause moved into the Reset row of the menu; default-pause* fit pages green on Tower (all sizes incl. 1280x620). Full fit result in the merge report. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: full fit green."
 lane: next
 ---
 

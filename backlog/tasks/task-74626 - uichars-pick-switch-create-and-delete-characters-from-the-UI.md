@@ -1,7 +1,7 @@
 ---
 id: TASK-74626
 title: 'uicharsui: pick, switch, create and delete characters from the UI'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:48:00Z'

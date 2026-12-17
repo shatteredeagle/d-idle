@@ -1,7 +1,7 @@
 ---
 id: TASK-1415
 title: 'patchwire: opt-in 1.14d patch download wired to the pinned vendor source and to d2d'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T23:10:00Z'
@@ -15,7 +15,7 @@ card: "patchwire"
 no_milestone: "stand-alone app initiative, same as bundle2"
 branch: agent/patchwire
 lane: next
-result: "DefaultPatchSource pinned from internal/launch; DownloadPatch wraps launch.Fetch; launcher sets D2_PATCH_INSTALLER; fake-server tests only; NOT verified live (no real download, d2d env inheritance unproven)"
+result: "DefaultPatchSource pinned from internal/launch; DownloadPatch wraps launch.Fetch; launcher sets D2_PATCH_INSTALLER; fake-server tests only; NOT verified live (no real download, d2d env inheritance unproven) Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check real download and d2d reading the installer (not done)."
 evidence: "TestDownloadPatch*, TestPlanHandsPatchToD2d in cmd/didlebundle"
 owns:
   - "cmd/didlebundle/patchwire.go"

@@ -1,7 +1,7 @@
 ---
 id: TASK-27530
 title: 'decomp57: Andariel melee poison claims corrected, her mode rates run vs d2d'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:00:00Z'
@@ -17,7 +17,7 @@ ordinal: 27530000
 card: "decomp57"
 branch: agent/decomp57
 lane: next
-verified: U
+verified: offline
 controls: "free: docs-only decomposition (emulator and scratch d2d test, no game run)"
 result: "docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md: the wrong x16 melee poison claims corrected in six boss docs (decomp56 values, and the reversed 'melee cuts a bolt poison' claim); Andariel's 7 mode rows x 81 stat cases: game.exe FUN_00623f50 equals d2d on 567 of 567 (V run); no deviation, no PR candidate; bot notes B1 to B4; offline, not verified live"
 owns:
@@ -32,6 +32,7 @@ owns:
   - "docs/research/priorart/engine-knowledge-2026-12-05.md"
 exclusive: []
 contracts: []
+evidence: "merged on origin/main, commit ae4afade5 (Merge agent/decomp57: Merge branch 'main' into decomp57); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description
