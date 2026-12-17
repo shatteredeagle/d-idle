@@ -1,7 +1,7 @@
 ---
 id: TASK-74457
 title: 'uilinux: Linux runner prep and build doc for ui/'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T17:05:00Z'
@@ -17,7 +17,7 @@ card: "uilinux"
 no_milestone: "scope card 2 of ui-all-platforms-scope"
 branch: agent/uilinux
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3265 (commit a27f90f, 2026-12-14); not verified live"
 owns:
   - "docs/ui-linux-build.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-69119
 title: 'flutterweek1: Flutter app week-one plan, cards, gates, ADR text'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:22:00Z'
@@ -17,7 +17,7 @@ card: "flutterweek1"
 no_milestone: "owner decided Flutter 2026-12-10; native app UI week one"
 branch: agent/flutterweek1
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3034 (commit 44ff5f4, 2026-12-12); not verified live"
 owns:
   - "docs/research/flutter-app-week-one-plan-2026-12-11.md"

@@ -3,7 +3,7 @@ id: TASK-71907
 title: >-
   deathprice: price our Act 1 death-avoidance rules against SoloLeveling and the
   death-is-inevitable principle
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:01:00Z'
@@ -19,7 +19,7 @@ card: "deathprice"
 no_milestone: "research card, owner-approved popup 2026-12-11"
 branch: agent/deathprice
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3060 (commit 2ffea4b, 2026-12-12); not verified live"
 result: "Research doc written from the SoloLeveling source (e938a70) and our docs; no run, no game, not verified live. Verdicts are proposals; deaths-avoided is U per rule."
 owns:

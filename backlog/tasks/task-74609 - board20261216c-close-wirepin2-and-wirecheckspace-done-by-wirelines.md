@@ -1,7 +1,7 @@
 ---
 id: TASK-74609
 title: 'board20261216c: close wirepin2 and wirecheckspace (done by wirelines)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:58:00Z'
@@ -19,7 +19,7 @@ card: "board20261216c"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216c
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-74616
 title: 'board20261216d: file the Act 1 and lane supervisor cards'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:16:00Z'
@@ -19,7 +19,7 @@ card: "board20261216d"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216d
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

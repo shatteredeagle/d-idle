@@ -3,7 +3,7 @@ id: TASK-74598
 title: >-
   portalprobe: why seed 6101 logged 4484 'no town portal scroll or tome' lines
   and a walk-home storm, and the smallest fix
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T06:24:00Z'
@@ -19,7 +19,7 @@ card: "portalprobe"
 no_milestone: "earned Act 1 first (owner 2026-12-14); fix 3 of docs/probes/earned-andariel-treatment-2026-12-16.md (owner accepted the list 2026-12-16)"
 branch: agent/portalprobe
 lane: now
-verified: U
+verified: offline
 controls: "offline log and code read of two finished runs (6101, 6102); nothing run or measured; counts are one pass over the logs, claims tagged VERIFIED or NOT VERIFIED"
 owns:
   - "docs/probes/portal-supply-2026-12-16.md"

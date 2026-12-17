@@ -1,7 +1,7 @@
 ---
 id: TASK-71917
 title: 'gateown2: owner per open gate conflict'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:53:00Z'
@@ -16,7 +16,7 @@ card: "gateown2"
 no_milestone: "docs-only research note"
 branch: agent/gateown
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3068 (commit d39540d, 2026-12-12); not verified live"
 owns:
   - "docs/research/gate-conflicts-owner-2026-12-12.md"

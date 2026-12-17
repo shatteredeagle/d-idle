@@ -3,7 +3,7 @@ id: TASK-74685
 title: >-
   deathsum: what kills the Paladin before Andariel (death analysis doc from the
   new death fields)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:12:00Z'
@@ -19,7 +19,7 @@ ordinal: 68908000
 card: "deathsum"
 branch: agent/deathsum
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/deathsum-2026-12-16.md"
 exclusive: []

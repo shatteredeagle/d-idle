@@ -3,7 +3,7 @@ id: TASK-74671
 title: >-
   board20261216p: put the responsive-layout cards uiresp2 to uiresp9 on the
   board
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:02:00Z'
@@ -21,7 +21,7 @@ card: "board20261216p"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216p
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

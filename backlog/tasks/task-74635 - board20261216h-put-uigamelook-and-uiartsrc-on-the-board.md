@@ -1,7 +1,7 @@
 ---
 id: TASK-74635
 title: 'board20261216h: put uigamelook and uiartsrc on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:01:00Z'
@@ -19,7 +19,7 @@ card: "board20261216h"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216h
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

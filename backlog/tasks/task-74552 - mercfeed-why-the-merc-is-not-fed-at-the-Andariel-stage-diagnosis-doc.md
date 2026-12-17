@@ -1,7 +1,7 @@
 ---
 id: TASK-74552
 title: 'mercfeed: why the merc is not fed at the Andariel stage (diagnosis doc)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:32:00Z'
@@ -16,7 +16,8 @@ card: "mercfeed"
 no_milestone: "diagnosis before a fix card"
 branch: agent/stagediag
 lane: next
-verified: U
+verified: offline
+evidence: "closed from the 2026-12-17 verify triage: nothing to run"
 controls: TODO
 owns:
   - "docs/probes/andariel-merc-feed-2026-12.md"

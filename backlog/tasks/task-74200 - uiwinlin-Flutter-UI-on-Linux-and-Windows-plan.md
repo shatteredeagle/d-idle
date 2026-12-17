@@ -1,7 +1,7 @@
 ---
 id: TASK-74200
 title: 'uiwinlin: Flutter UI on Linux and Windows plan'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:01:00Z'
@@ -17,7 +17,7 @@ card: "uiwinlin"
 no_milestone: "research doc under the native UI plan"
 branch: agent/uiwinlin
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3072 (commit 01f44f2, 2026-12-12); not verified live"
 owns:
   - "docs/research/flutter-windows-linux-plan-2026-12-12.md"

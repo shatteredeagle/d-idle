@@ -1,7 +1,7 @@
 ---
 id: TASK-74700
 title: 'board20261217c: put artserve on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:02:00Z'
@@ -19,7 +19,7 @@ card: "board20261217c"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261217c
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

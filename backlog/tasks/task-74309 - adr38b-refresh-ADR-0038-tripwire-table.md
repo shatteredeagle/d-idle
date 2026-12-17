@@ -1,7 +1,7 @@
 ---
 id: TASK-74309
 title: 'adr38b: refresh ADR 0038 tripwire table'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:16:00Z'
@@ -16,7 +16,7 @@ card: "adr38b"
 no_milestone: "docs refresh"
 branch: agent/adr38b
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3084 (commit 43f8f9a, 2026-12-12); not verified live"
 owns:
   - "docs/adr/0038-flutter-second-toolchain.md"
