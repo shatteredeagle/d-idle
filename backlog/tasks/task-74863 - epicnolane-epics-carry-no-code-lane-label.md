@@ -1,11 +1,11 @@
 ---
 id: TASK-74863
 title: 'epicnolane: epics carry no code lane label'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T14:40:00Z'
-updated_date: '2026-12-17T14:40:00Z'
+updated_date: '2026-12-17T15:00:00Z'
 labels:
   - ops
   - chore
