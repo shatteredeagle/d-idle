@@ -1,0 +1,34 @@
+---
+id: TASK-74881
+title: 'epic-slecon: true up our economy and town behaviour to the SoloLeveling prior art (owner priority 1)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-17T15:38:00Z'
+labels:
+  - docs
+  - research
+dependencies: []
+priority: high
+ordinal: 68960000
+card: "epic-slecon"
+no_milestone: "epic"
+branch: agent/board-slecon
+lane: now
+verified: U
+owns:
+  - "docs/epics/epic-slecon.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner priority 1, 2026-12-17: 'The SL economy and true up should be #1 priority.' Source: Fable comparison, scratchpad sl-act1-deviations.md (10 rows: junk-sale thresholds, kit gates, Andariel gate 18 vs none, Sorceress build table, tome vs potions, levelling place, Tools of the Trade, merc revive, stage retreat, Paladin respec). Children: sleconloot, sleconkit, sleconportal, sleconrevive, sleconclaims. Lane-agnostic epic (no lane label).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 every row of docs/research/slecon-trueup.md is SAME, or a decided deviation with a measured reason
+<!-- AC:END -->
