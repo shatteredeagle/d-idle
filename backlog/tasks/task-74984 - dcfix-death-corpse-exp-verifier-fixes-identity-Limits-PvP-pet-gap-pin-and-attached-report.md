@@ -1,10 +1,13 @@
 ---
 id: TASK-74984
-title: 'dcfix: death-corpse-exp verifier fixes (identity, Limits, PvP/pet gap, pin) and attached report'
-status: Proposed
+title: >-
+  dcfix: death-corpse-exp verifier fixes (identity, Limits, PvP/pet gap, pin)
+  and attached report
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T20:55:00Z'
+updated_date: '2026-12-17T22:00:00Z'
 labels:
   - d2d
   - upstream-pr
