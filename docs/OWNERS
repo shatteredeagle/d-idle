@@ -152,6 +152,9 @@ cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/mercwire.go  credit-runner  sleconrevive
+cmd/d2bot/mercwire_chores_test.go  credit-runner  sleconrevive
+cmd/d2bot/mercwire_test.go  credit-runner  sleconrevive
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
@@ -189,6 +192,7 @@ data/unlocks/automations.json  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/contracts/merc-policy.md  credit-runner  sleconrevive
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -210,6 +214,7 @@ docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  sleconloot
 docs/knobs.md  credit-runner  sleconportal
+docs/knobs.md  credit-runner  sleconrevive
 docs/knobs.md  credit-runner  stage2
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  mercplayer
@@ -317,6 +322,7 @@ internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  mercplayer
+internal/env/tuning_merc.go  credit-runner  sleconrevive
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  stage2
@@ -332,6 +338,10 @@ internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/loot/pickup.go  credit-runner  sleconloot
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
+internal/merc/farm_test.go  credit-runner  sleconrevive
+internal/merc/logs_test.go  credit-runner  sleconrevive
+internal/merc/policy.go  credit-runner  sleconrevive
+internal/merc/policy_test.go  credit-runner  sleconrevive
 internal/plandata/  credit-runner  necrodefault
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
@@ -339,6 +349,7 @@ internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
 internal/survival/revive.go  credit-runner  sleconrevive
+internal/survival/sleconrevive_test.go  credit-runner  sleconrevive
 internal/task/  credit-runner  mercplayer
 internal/task/gate.go  credit-runner  sleconkit
 internal/task/route.go  credit-runner  sleconkit

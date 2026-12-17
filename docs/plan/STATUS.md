@@ -153,7 +153,7 @@
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
-| sleconrevive | proposed | - | `internal/survival/revive.go` | - |
+| sleconrevive | proposed | - | `internal/survival/revive.go`<br>`internal/survival/sleconrevive_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/knobs.md`<br>`internal/merc/farm_test.go`<br>`internal/merc/logs_test.go`<br>`internal/merc/policy_test.go`<br>`internal/merc/policy.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercwire_test.go`<br>`cmd/d2bot/mercwire_chores_test.go`<br>`docs/contracts/merc-policy.md` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -218,14 +218,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2ecd42296 12-17 17:47 `Merge agent/slecrevivecode: Merge branch 'main' into slecrevivecode` (slecrevivecode)
+- 43895f1c4 12-17 17:46 `Merge branch 'main' into slecrevivecode` (-)
+- 559aa7f7e 12-17 17:44 `Merge agent/gatepack: Merge branch 'main' into gatepack` (gatepack)
+- 4893a30af 12-17 17:42 `Merge branch 'main' into gatepack` (-)
+- 7817f54b3 12-17 17:32 `Merge agent/sr-gate: Merge branch 'main' into sr-gate` (sr-gate)
+- 92d652c23 12-17 17:31 `Merge origin/main into slecrevivecode` (-)
+- 522fb8f37 12-17 17:31 `Merge branch 'main' into sr-gate` (-)
 - f336d9e65 12-17 17:08 `Merge agent/board-rejudge: Merge branch 'main' into board-rejudge` (board-rejudge)
 - a03ad2dc8 12-17 17:07 `Merge branch 'main' into board-rejudge` (-)
 - bfbd2befd 12-17 17:01 `Merge agent/sr-p3b-hash: Merge branch 'main' into sr-p3b-hash` (sr-p3b-hash)
-- 9140dd71b 12-17 17:00 `Merge branch 'main' into sr-p3b-hash` (-)
-- b17dc322f 12-17 16:47 `Merge agent/detmb-note: Merge branch 'main' into detmb-note` (detmb-note)
-- d6df0bc3a 12-17 16:46 `Merge branch 'main' into detmb-note` (-)
-- cc45738eb 12-17 16:46 `Merge agent/detdc-prep: Merge branch 'main' into detdc-prep` (detdc-prep)
-- dd7a14a37 12-17 16:44 `Merge branch 'main' into detdc-prep` (-)
-- a89c818ad 12-17 16:43 `Merge agent/scenmb: Merge branch 'main' into scenmb` (scenmb)
-- c16546bfb 12-17 16:42 `Merge branch 'main' into scenmb` (-)
 <!-- statusgen:end -->
