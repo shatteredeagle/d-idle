@@ -14,24 +14,31 @@ priority: high
 ordinal: 68963000
 card: "sleconportal"
 no_milestone: "owner priority 1 SL economy"
-branch: agent/sleconportalowns
+branch: agent/slecportalcode
 lane: now
 epic: epic-slecon
 verified: U
-partial: true
-partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
-result: "card only: owns widened by approval; the tome-first rule is not written yet, not verified live"
+evidence: "the worker host: go test -run TomeFirst ./internal/town (4 tests, Sorceress and Paladin); wider tests per package, see report"
+result: "merged, not verified live: new knob town.tomeFirst (default 1, SL order): a hero with no Tome of Town Portal and gold for one buys it before any potion, then a scroll into it, then potions; DELIBERATE DEVIATION from SL TownOverrides.js:358-362 (no potion without a tome even when it cannot pay one): below tpTomeMinGold or without the vendor price the hero keeps potionsFirst so a poor hero never deadlocks; the tome then comes from the first junk sale once the loot flip (loot.lowGoldBelow 25000, minValuePerCell 10) is on. Not class-specific; knob in internal/env/tuning_town.go"
 owns:
   - "internal/town/basicsfix.go"
   - "internal/town/shop.go"
   - "internal/env/tuning_town.go"
   - "docs/knobs.md"
   - "internal/town/sleconportal_test.go"
+  - "internal/town/town_test.go"
+  - "internal/town/seed_test.go"
+  - "internal/town/manarestock_test.go"
+  - "internal/town/packbuffer_test.go"
+  - "internal/town/stagescroll_test.go"
 exclusive: []
 contracts: []
 ---
 
 ## Description
+
+owns widened, approved by the coordinator 2026-12-17 (the five existing town test files get one line each, TomeFirst = 0 with a comment, no assertion weakened).
+
 
 owns widened, approved by the coordinator 2026-12-17 (the first guess internal/town/acts.go was wrong; the tome and scroll order lives in basicsfix.go and shop.go, the knob in tuning_town.go; docs/knobs.md is regenerated; the new test file is internal/town/sleconportal_test.go).
 
@@ -42,5 +49,5 @@ Fable row 5; ours knobs.md:182,225 (potions first, tome from 450 gold). Find the
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 tome of town portal is bought before potions; a hero never stands in town without a portal when it can afford one; two-build test
+- [x] #1 tome of town portal is bought before potions; a hero never stands in town without a portal when it can afford one; two-build test
 <!-- AC:END -->

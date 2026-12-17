@@ -2,7 +2,9 @@
 
 > status: current, 2026-12-17, updated by card mbrun (TASK-74962): section 13 holds the V runs of the rebase r3; sections 1 to 12 are the first pack (card monsterblock, TASK-74942, docs only) and are kept as written, with the rows section 13 supersedes marked. Nothing pushed, posted or commented; no game, emulator or build was run for this pack, so every number below is copied from the file named in its row (tag S) and none is a V run of this card. What I did run: read-only `git` queries on the private fork checkout (V read; its `upstream/main` ref is 2026-12-11 `7d2e71db1`, not fetched today, so "current main" below means that ref). Sources: [decomp43-monster-block-trace.md](decomp43-monster-block-trace.md), [decomp43-monster-block-verify.md](decomp43-monster-block-verify.md), [decomp44-monster-block-r2.md](decomp44-monster-block-r2.md), body [../upstream/bodies/monster-block-body.md](../upstream/bodies/monster-block-body.md), inventory `docs/upstream/pack-inventory-2026-12-17.md` (branch agent/packinv).
 
-PROOF: incomplete
+PROOF: complete
+
+Verdict 2026-12-17 (card gatepack, sections 14.4 and 15): `PROOF: complete` for the claim as scoped by its Limits. Every item of the pack's own list is closed: the differential (0 of 2,469, parent 228), the independent verifier (GO WITH FIXES, all applied, r4 re-authored with the tree unchanged), `pr_guard` 0 and 0 on the current upstream main, one claim, the whole-ctest baseline (the same 20 tests fail on clean main), L7 run (V run, the act index by hook: tag I), and "nothing else moved" by the scenario-runner gate (GO for the melee path at Normal; 21 same-binary pairs identical). Left as disclosed Limits, not closed: the missile block path, Nightmare and Hell, the other NoShldBlock rows, the session tier, other hosts (14.4). Gate 8 of the standard (spacing, one open bundle) is the owner's check at push time: the count command is in section 15.
 
 Update 2026-12-17 (section 14.3, V run): L7 is run: game.exe's real Act 2 branch (`FUN_00664860`, `0x664860..0x66490b`) gives the same block chance as the Act 1 run in all 2,469 cases and r4 equals it (0 differ), with the act index supplied by a hook (tag I for "the act index is the only act-dependent read on this path"). What is still open for `PROOF: complete`: the determinism hashes (lab card detmb, TASK-74979, section 14.1) and that I caveat.
 
@@ -221,10 +223,10 @@ Whole ctest, 950 tests, 20 not passing, none of them a test of this claim:
 
 ### 13.5 What is still missing for `PROOF: complete`
 
-`PROOF: incomplete` stays. Remaining, each with its command:
+`PROOF: complete` (see the head of this pack). What was left, each item with its state:
 
 1. ~~The whole-ctest baseline on main~~: done, section 14.2: the same 20 tests fail on `d4533c915`, none is ours.
-2. Det state hashes ("nothing else moved" after 14+ AI PRs): no allowed way for an agent (a live d2d instance is needed); the lab card is `detmb` (TASK-74979), draft in 14.1 (U).
+2. ~~Det state hashes~~: done by the scenario-runner gate, 14.4 (melee, Normal; the rest is in the Limits).
 3. ~~An independent verifier report on r3~~: done, GO WITH FIXES, section 14; a second look at the r4 re-authoring is the tree-hash check in F1 (V run).
 4. L6: the shield half is settled by data and no mod moves stat 20 (section 14); mod combinations are I. Nothing to run unless the verifier's attack is to be widened.
 5. ~~L7 (Act 2 BaseId 0 rows)~~: run, section 14.3. What is left of it is the tag I there (the act index supplied by a hook, not a brought-up level) and its lab card draft.
@@ -244,7 +246,7 @@ Verifier: an Opus agent with its own scratch build, read-only on the fork, every
 
 L6 is now: shield half settled by data (no MonEquip row equips a shield) and no mod moves stat 20 (V run); mod combinations remain I. L7: equal by data (BaseId 0 rows' list and the Act 2 table match entry by entry, D) and now run in the emulator (section 14.3).
 
-### 14.1 "Nothing else moved": the determinism hashes (not run)
+### 14.1 "Nothing else moved": the live-bot determinism hashes (not run; replaced by the scenario-runner gate, 14.4)
 
 What exists (V read): `tools/d2ddet/pair.sh` runs the full bot twice with the same seed and a fresh character on the lab binary (lockstep, managed by the bot), journals every command and a checkpoint hash every 250 ticks, then `cmd/d2ddet` compares the journals (`docs/d2d-determinism.md`). It needs a live d2d application instance with a running bot, a slot (`d2dslot.sh`) and the lab lock. The verifier read the harness as using `pkill`; my grep of `tools/d2ddet` and `cmd/d2ddet` finds none (the slot scripts outside this repo may), but either way the run is a live game instance, which decomposition agents may not start. A hash-only mode without a game does not exist (V read: the hash is over the replies of `dump` and `monsters` of a running game). The harness also compares two runs of ONE binary: to compare main with r4 it needs the lab patch set (the lockstep clock, `dump`) built on each of `d4533c915` and the r4 tip, then `D2D_BIN` set per run. So: **not run, no allowed way**; this is the card draft for the lab lane:
 
@@ -298,3 +300,38 @@ The negative control shows the run is not vacuous: the Act 2 table is the one re
 **Caveat (I).** The act index was supplied by a hook, not by a brought-up Act 2 level: "`FUN_006427f0` is the only act-dependent read on this path" is from my read of the disassembly of `0x664860..0x66490b`, not shown by a run in a real level. The units also stand in an Act 1 room, so any other act-dependent state of the room is not exercised.
 
 **Lab/emu card draft (removes the caveat; not run).** Title `l7act2: monster-block chance in a real Act 2 level`. Scenario: fix the Act 2 level bring-up fault of the emulator harness (the fault at `0x67c581`, an unmapped read while the level builder runs for level 41; level 40 does not finish), then run `mb_act2.py 41` and `monster_block.py game` with the units spawned in that level. Expected: the same 2,469 results, 0 differ, and `mb_act2.py`'s block chances equal for Act 1 and Act 2 levels. Evidence line: the level id, the compare line, the hook-free run.
+
+### 14.4 "Nothing else moved": the scenario-runner gate (V run by the lab, card srgate; replaces 14.1)
+
+The live-bot pairs of 14.1 are not used. The lab ran the scenario runner (world tier, `scenario-run`, per-section state digests after every checkpoint) on three binaries built the same way from one lab base `c53141a5e` (the scenario loader gained `hero.difficulty`, `--sections`, `--units`): the base, the base plus the three r4 claim commits (`gate-mb-r4`, tip `536a941bc`, 8 files, 399 insertions, 3 deletions: the same 8 files as r4) and the base plus the two death-corpse commits. Full record: `docs/probes/sr-gate-monster-block-death-corpse.md` (branch `agent/sr-gate`). Every same-binary pair (21 run pairs: 7 scenario files x 3 binaries, each run twice) was byte-identical.
+
+| Scenario file | Result against the base (V run) |
+|---|---|
+| `mb-controls`: 20 zombies, 40 hero swings, 11 seeds (779 to 789) | identical for the whole run on every seed (no affected row, no change) |
+| `mb-andariel`: Andariel alone (a NoShldBlock row, Normal: no block in the claim at Normal either) | identical for the whole run |
+| `mb-affected`: 15 Fallen, 15 skeletons, 10 Corrupt Rogues, 80 swings, seed 777 | first changed state is the struck affected monster (unit 26, a `fallen1`, at the tick of the blow, no event differs); next change unit 42 (a skeleton), then `rng`, `ground`, `gr.items` (one extra drop line, from that monster's seed); **no hero section (`pl.*`) differs at any tick** |
+| `mb-affected` seeds 779 and 790 | visible effect: the base blocks 3 times (Fallen units), the arm 0; the hero's state first differs one tick after the first changed block line |
+| `mb-bosses`: Mephisto and Andariel | first change at tick 64, Mephisto only (the claim rolls a 20 percent block for him at Normal that the parent does not); his later damage differs (57 against 62), then the hero by cascade; Andariel only at tick 304, by cascade (hence her own file above) |
+
+Reading: in every file the first divergence is a hero blow on an affected row; the changed values are that monster's state and loot and, later, what the different timing brings; no control row ever moved. The same arm run on the death-corpse files and the death-corpse arm on these files are identical to the base (one claim per arm). Gate verdict of the lab: **GO for the melee path at Normal**.
+
+**Not covered by the gate (so not claimed):** the missile block path (the scenario loader has no `set_skill` / `equip`, so no missile scenario exists), Nightmare and Hell for the block claim, the other NoShldBlock rows (Unraveler, Duriel, Doom Knight, Baal crab, Ubers), the session tier of the scenario runner (`d2d --scenario` refuses `hero.difficulty`; the death files run in the world tier only), other hosts and other builds (one host, one build per branch). These go into the body's Limits.
+
+## 15. Re-check against current upstream main, hygiene, and the prepared commands (card gatepack, 2026-12-17)
+
+**Main moved.** `git fetch` of the upstream remote (read-only) shows upstream `a1d3292c4` (5 commits since `d4533c915`, the missile-hit ports of #1139). Files changed on both sides: `components/game/ai/units.hpp` (a one-line field in `struct Missile`, far from `Monster::target`) and `tools/emu/README.md` (another table row). `git merge-tree --write-tree upstream/main fid/monster-block-r4` succeeds with no conflict (V run), so no rebase branch is needed. `python3 tools/pr_guard.py upstream/main fid/monster-block-r4`: `pr_guard: 0 FAIL, 0 WARN against upstream/main` (V run). The merged tree was not rebuilt and not re-compared (U: the five commits are missile ports; the claim code and the oracle did not change).
+
+**Commit hygiene (V run, `git log` on r4 over `upstream/main..`).** Three commits `f98a367ac`, `bc94582a9`, `87b31853b`: author and committer are the owner's noreply identity on all three, no `Co-Authored-By`, each body is one paragraph (at most 3 lines) ending `Agent: Claude Code`. The diff against `upstream/main...r4` is 8 files, 399 insertions, 3 deletions (`ai/units.hpp`, `gamedata.hpp`, `gamedata_load.cpp`, `montypes.hpp`, `docs/research/re/combat.md`, `test_monster_block.cpp`, `tools/emu/README.md`, `monster_block.py`): code, a test, an emulator script and a research doc; no game data and no decompiled listings (addresses and `FUN_` names only; `pr_guard` checks the same).
+
+**Commands to open (NOT RUN; the owner runs or approves each).** Check the spacing first (gate 8: at most one open PR per topic bundle):
+
+```sh
+gh pr list --repo psi29a/d2decomped --author @me --state open        # the count: gate 8 needs it to allow one more
+cd ~/d2d-lab/fork/src                                                 # the fork checkout on the worker host
+git log upstream/main..fid/monster-block-r4 --format='%h %an <%ae> | %cn <%ce>'    # all three: the owner's noreply identity
+git push ghfork fid/monster-block-r4                                  # the owner's public fork remote, never the private remote's PR branch
+gh pr create --repo psi29a/d2decomped --base main --head shatteredeagle:fid/monster-block-r4 \
+  --title "Monsters block only with NoShldBlock or a shield look (FUN_00622720)" \
+  --body-file docs/upstream/bodies/monster-block-body.md              # copy the file to the worker host first; the body ends with "Agent: Claude Code"
+gh pr checks <n> --watch                                              # then answer threads; review fixes in one push
+```

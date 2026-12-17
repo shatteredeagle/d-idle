@@ -421,6 +421,50 @@ func (t *Town) logManaRestock(s *d2.Snapshot, mpHave, bought int) {
 	}
 }
 
+// buyTomeFirst is the SoloLeveling order (town.tomeFirst, TownOverrides buyBook before buyPotions): a hero that owns no
+// tome and can pay one buys it before any potion. Tome-less and too poor, or no tome in stock, it returns false and the
+// caller keeps the potionsFirst order: SL itself buys no potion without a tome, which would leave a poor hero with
+// nothing, so that case is a deliberate deviation. The merc reserve does not apply: the portal source is survival.
+func (t *Town) buyTomeFirst(ctx context.Context, npc d2.Unit, rep *ChoreReport) (bool, error) {
+	if t.tune().TomeFirst == 0 {
+		return false, nil
+	}
+	s, err := t.current()
+	if err != nil {
+		return false, err
+	}
+	if _, hasTome := t.scrollCount(s, "tsc", "tbk"); hasTome || s.Player.Gold < t.tune().TPTomeMinGold {
+		return false, nil
+	}
+	stock, err := t.Stock(npc)
+	if err != nil {
+		return false, err
+	}
+	var tu d2.Unit
+	price := 0
+	for _, u := range stock {
+		if b := t.base(u); b != nil && b.Code == "tbk" {
+			tu, price = u, b.Cost
+		}
+	}
+	// The tome is optional spending for the merc revive reserve (mercReserve), the scrolls it holds are not.
+	if price <= 0 || s.Player.Gold < price || !t.aboveReserve(s.Player.Gold, price) {
+		return false, nil
+	}
+	lay, err := t.layout(s)
+	if err != nil {
+		return false, err
+	}
+	p, err := t.buyUnit(ctx, lay, tu)
+	if err != nil {
+		t.e.Log.Warn("shop: tome first not bought", "err", err, "gold", s.Player.Gold)
+		return false, nil
+	}
+	rep.Spent += p
+	rep.Bought[t.nameOf(tu)]++
+	return true, nil
+}
+
 // buyFirstTP buys one town portal scroll when the pack holds none and the gold allows (resource.BuyKit, priced from
 // the vendor's actual stock), so the potions bought next only get what is left.
 //
@@ -432,6 +476,15 @@ func (t *Town) buyFirstTP(ctx context.Context, npc d2.Unit, rep *ChoreReport, be
 	s, err := t.current()
 	if err != nil {
 		return err
+	}
+	// First call of every shop visit, so the SL order (tome before any potion) lives here: shopVisit is not ours.
+	if beforeKit || t.tune().PotionsFirst == 0 {
+		if _, err := t.buyTomeFirst(ctx, npc, rep); err != nil {
+			return err
+		}
+		if s, err = t.current(); err != nil {
+			return err
+		}
 	}
 	// An empty tome is no portal source (NAVEXIT21, Gate 1 ms1 seed 17: clvl 9, empty tome, 284 gold, no scroll bought,
 	// the next trip had to walk): only a tome or scrolls that count above zero make the first scroll unnecessary.

@@ -40,9 +40,14 @@ python3 tools/pr_guard.py
 - `FUN_0057f700` (`0x57f81c..0x57f86c`) takes `(told / 100) x 75` above 1,048,576 points where d2d takes `told x 75 / 100`; read, not run (clvl 60 and up), not in this change; its own PR once it has a differential.
 - A death by a player or a player's pet: game.exe takes no experience on it (`FUN_00535ab0` skips `FUN_005359f0`, `0x535ac4..0x535adb`), d2d does (`World::death_penalty` runs the experience block before its `by_player` check). Not in this change and not covered by the cases (the generator uses a monster with no owner, and draws experience from the level's span, never below its start); a separate claim.
 - Game types other than single player (the stash overflow) are not modelled by d2d and not touched.
-- The determinism state hashes were not run. The new pins skip in upstream CI without the game data (the test returns `D2D_TEST_SKIPPED`).
+- "Nothing else moved" was checked with the scenario runner (world tier, per-section state hashes after every checkpoint): in the file where a Nightmare death falls inside the penalty band only the section that holds the experience lost and the corpse record differs (3 against 4); the file where the clamp does not bind and the Normal file are identical to the base; 21 same-binary run pairs are byte-identical. It does not cover: the Nightmare and Hell deaths other than that file, the death by a player or a player's pet, the session tier of the runner (it refuses a hero difficulty), other hosts and builds.
+- The new pins skip in upstream CI without the game data (the test returns `D2D_TEST_SKIPPED`).
 
 ## Checklist
 
-- [ ] `python3 tools/presubmit.py --quick` 0 FAIL, `python3 tools/pr_guard.py` 0 / 0, ctest as the parent (not run yet; verifier)
-- [ ] each commit builds alone (both built on the builder: yes)
+- [x] `python3 tools/pr_guard.py` 0 / 0; `python3 tools/presubmit.py --quick` has one FAIL, the gcc array-bounds error in `tests/test_d2s.cpp` (not touched by this branch; the same FAIL on current main); the whole ctest fails the same 20 tests as on main, `test_death_penalty` passes
+- [x] each commit builds alone (both built on the worker host)
+
+---
+
+Agent: Claude Code

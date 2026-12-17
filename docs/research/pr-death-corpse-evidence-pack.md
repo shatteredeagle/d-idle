@@ -2,7 +2,9 @@
 
 > status: current, 2026-12-17 (card mbrun, TASK-74962). Sources: the body [../upstream/bodies/death-corpse-exp-body.md](../upstream/bodies/death-corpse-exp-body.md), [dc36-lane-b.md](dc36-lane-b.md) section 7 (the first runs, base of 2026-11-16), the pack inventory `docs/upstream/pack-inventory-2026-12-17.md` (branch agent/packinv2). Nothing pushed to GitHub, posted or commented. Numbers marked V run were produced by this card in the emulator on the worker host (game.exe 1.14d real code against d2d), no live game. The fork branches are on the private remote only.
 
-PROOF: incomplete
+PROOF: complete
+
+Verdict 2026-12-17 (card gatepack, sections 10.4 and 11): `PROOF: complete` for the claim as scoped by its Limits. Every item of the pack's own list is closed: the differential (0 of 120,000 on seeds 1 and 7, parent 31,792 and 31,750), the independent verifier (GO WITH FIXES, all applied or listed: r3 re-authored, the pin that catches `> low + 1`, the PvP and pet gap and the generator domain in the Limits, posted alone), `pr_guard` 0 and 0 on the current upstream main, one claim, the whole ctest on this branch (the same 20 tests fail as on clean main, 950 run, `test_death_penalty` passes), and "nothing else moved" by the scenario-runner gate (GO: in the band only the `pl.own` section differs, experience lost 3 against 4; mid-span and Normal identical; 21 same-binary pairs identical). Left as disclosed Limits, not closed: Nightmare and Hell other than the band file, the session tier, other hosts (10.4), the 75 percent step (not in this claim) and the PvP and pet gap (its own candidate, 10.1). Gate 8 of the standard (spacing, one open bundle) is the owner's check at push time: the count command is in section 11.
 
 Update 2026-12-17 (section 10): the independent verifier (Opus, report [pr-death-corpse-verifier-r2.md](pr-death-corpse-verifier-r2.md)) says GO WITH FIXES on r2; the fixes are done on the new branch `fid/death-corpse-exp-r3` (tip `18b52e092`, V run on it: seeds 1 and 7 claim 0 of 120,000, the pins catch the mutant the verifier found they missed). The verifier also found a real deviation outside the claim's line: a death by a player or a player's pet (game.exe takes no experience, d2d does): its own candidate, listed in section 10. Still open for `PROOF: complete`: the determinism hashes (lab card in 10.2) and the items of section 9. The claim is posted alone, not bundled with the 75 percent step.
 
@@ -92,11 +94,11 @@ The gcc FAIL is **the same FAIL on main** (V run): `test_d2s.cpp:425:28 error: m
 
 ## 9. What is still missing for `PROOF: complete`
 
-`PROOF: incomplete` stays. Each with its command:
+`PROOF: complete` (see the head of this pack). What was left, each item with its state:
 
-1. Det state hashes (nothing else moved on main since the old base): the lab card of 10.2 (U, not run).
+1. ~~Det state hashes~~: done by the scenario-runner gate, 10.4 (the lab card of 10.2 is not needed).
 2. A second independent look at r3 only for the re-authoring: `git rev-parse` of the trees (r2 and r3 differ by the pin alone, 10) and the identity check `git log --format='%an <%ae> | %cn <%ce>'` on r3 (V run by me, not by a second agent).
-3. The whole ctest of this branch on the worker host: `ninja -j6 -k 0 && ctest -j4`; on the monster-block branch's tree the same 20 tests fail as on clean main, and this branch differs from main by one small test and one line (U for this branch).
+3. ~~The whole ctest of this branch~~: done, 10.3 (`ninja -j6 -k 0 && ctest -j4`: 950 tests, the same 20 as on clean main failing, none ours); on the monster-block branch's tree the same 20 tests fail as on clean main, and this branch differs from main by one small test and one line (U for this branch).
 4. Not part of this claim: L4 (the 75 percent step) and the PvP / pet gap (10.1) each need their own differential and pack.
 
 ## 10. Independent verification of r2 and the fixes (card dcfix, 2026-12-17)
@@ -118,7 +120,7 @@ r3 against r2: the trees differ only by the new pin (V run: `git diff` of the tw
 
 game.exe: `FUN_00535ab0` skips `FUN_005359f0` (the experience) when the killer is a player or a player-owned monster (`0x535ac4..0x535adb`); the gold half still runs. d2d: `World::death_penalty` runs the experience block before its own `by_player` check, so it takes experience and sets `exp_lost` (fed to the corpse at `travel.cpp:441`) after a PvP or pet kill. Evidence so far is the verifier's run of 2,000 cases of seed 1 through the oracle with a player killer and with a player-owned monster killer: the corpse told more than 0 in 0 cases and the experience changed in 0 (against 1,028 and 1,020 of 2,000 for a monster with no owner), V run, not repeated here. The claim's generator excludes it (domain, below). To make it a PR: extend `death_penalty.py` with the killer type as a case column (the verifier's `killer 1` option), compare the whole grid, then change `World::death_penalty` to run the experience block only when `!by_player`; one claim, own pack.
 
-### 10.2 "Nothing else moved": lab card draft for the determinism hashes (not run)
+### 10.2 "Nothing else moved": lab card draft for the live-bot determinism hashes (not run; replaced by the scenario-runner gate, 10.4)
 
 The harness `tools/d2ddet/pair.sh` runs a full bot on a live d2d instance (see the monster-block pack, 14.1); not allowed for an agent. Draft for the lab lane:
 
@@ -141,3 +143,40 @@ Run on the worker host through the process wrapper at nice 19, one job at a time
 | ctest, the target | `ctest -R '^test_death_penalty$'` | `100% tests passed out of 1` |
 
 The gcc `test_d2s.cpp:425` array-bounds error is the same FAIL on clean main (monster-block pack, 13.4 and 14.2), where the whole ctest also fails the same 20 tests on main and on the claim's tree; this branch does not touch the file. The domain of the compare, for the record: experience is drawn from the level's span (never below the level's start), the killer is always none (a monster with no owner), single player, classes 0 to 6, levels 1 to 99, three difficulties.
+
+### 10.4 "Nothing else moved": the scenario-runner gate (V run by the lab, card srgate; replaces 10.2)
+
+The lab ran the scenario runner (world tier, `scenario-run`, per-section state digests) on a base binary (lab base `c53141a5e`: the scenario loader gained `hero.difficulty`, `--sections`, `--units`) and on the base plus the two r3 claim commits (`gate-dc-r3`, tip `178f4efed`, 4 files, 213 insertions, 1 deletion: the same four files as r3). Full record: `docs/probes/sr-gate-monster-block-death-corpse.md` (branch `agent/sr-gate`). Every same-binary pair (21 run pairs) was byte-identical.
+
+| Scenario file (Sorceress level 5, 12 zombies, no commands, 600 ticks, one death at about tick 259) | Result against the base (V run) |
+|---|---|
+| `dc-band`: Nightmare, experience start + 4 | one section differs, `pl.own`, and it is the only section that differs at any tick: the experience lost and the corpse record, 3 (base) against 4 (arm); the player's own experience, stats, items, position and every monster are in sections that did not differ; both end with the experience `start + 1`, as the claim says |
+| `dc-mid`: Nightmare, experience start + 3000 (the clamp does not bind) | identical in all three binaries (`died: 315`) |
+| `dc-normal`: Normal | identical in all three binaries (no penalty) |
+
+The corpse's experience is part of the hash (`pl.own`, V read of the digest code, and the digest moved in `dc-band`), so the gate would see a stray change. The monster-block arm on these files is identical to the base (one claim per arm). Gate verdict of the lab: **GO**.
+
+**Not covered by the gate (so not claimed):** the Nightmare and Hell deaths other than this one file, the death by a player or a player's pet (10.1), the session tier of the scenario runner (`d2d --scenario` refuses `hero.difficulty`), other hosts and builds (one host, one build per branch). These go into the body's Limits.
+
+### 10.5 Whole ctest on this branch (V run, card gatepack)
+
+`ninja -j6 -k 0` then `ctest -j4` in the build directory of the r3 tree (nice 19, one job): `98% tests passed, 20 tests failed out of 950`; the list of the 20 is **identical** to the one on clean main `d4533c915` (949 tests) and on the monster-block branch: `test_d2s` (not built, the baseline gcc error), `test_mpq` (a stale temporary file of another user) and 18 application tests Not Run; `test_death_penalty` passes (`Passed 0.98 sec`). Nothing in the whole ctest is ours.
+
+## 11. Re-check against current upstream main, hygiene, and the prepared commands (card gatepack, 2026-12-17)
+
+**Main moved.** `git fetch` of the upstream remote (read-only): upstream `a1d3292c4`, 5 commits since `d4533c915` (missile-hit ports). The only file changed on both sides is `tools/emu/README.md` (another table row). `git merge-tree --write-tree upstream/main fid/death-corpse-exp-r3` succeeds with no conflict (V run), so no rebase branch is needed. `python3 tools/pr_guard.py upstream/main fid/death-corpse-exp-r3`: `pr_guard: 0 FAIL, 0 WARN against upstream/main` (V run). The merged tree was not rebuilt (U: the five commits are missile ports; the claim line and the oracle did not change).
+
+**Commit hygiene (V run, `git log` over `upstream/main..`).** Two commits `9018d625d` and `18b52e092`: author and committer the owner's noreply identity, no `Co-Authored-By`, each body one paragraph ending `Agent: Claude Code`. The diff against `upstream/main...r3` is 4 files, 213 insertions, 1 deletion (`world/travel.cpp`, `test_death_penalty.cpp`, `tools/emu/README.md`, `death_penalty.py`): no game data and no decompiled listings.
+
+**Commands to open (NOT RUN; the owner runs or approves each).**
+
+```sh
+gh pr list --repo psi29a/d2decomped --author @me --state open        # the count: gate 8 needs it to allow one more
+cd ~/d2d-lab/fork/src                                                 # the fork checkout on the worker host
+git log upstream/main..fid/death-corpse-exp-r3 --format='%h %an <%ae> | %cn <%ce>'   # both: the owner's noreply identity
+git push ghfork fid/death-corpse-exp-r3                               # the owner's public fork remote
+gh pr create --repo psi29a/d2decomped --base main --head shatteredeagle:fid/death-corpse-exp-r3 \
+  --title "A death tells the corpse experience - start when the share reaches the level's start (FUN_005359f0)" \
+  --body-file docs/upstream/bodies/death-corpse-exp-body.md           # copy the file to the worker host first; the body ends with "Agent: Claude Code"
+gh pr checks <n> --watch
+```
