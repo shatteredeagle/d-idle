@@ -320,6 +320,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/gear-score-equip.md  live-agent  slgear
 docs/gear-score-equip.md  live-agent  slgearres
 docs/knobs.md  credit-runner  andystage
@@ -327,6 +328,7 @@ docs/knobs.md  credit-runner  gatekn2
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  planrespecgold
 docs/knobs.md  credit-runner  respecdriver
+docs/knobs.md  credit-runner  sleconloot
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
 docs/liveruns-checks.md  pro-runner  durielhp
@@ -502,6 +504,7 @@ docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
+docs/research/slecon-trueup.md  credit-runner  sleconclaims
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
@@ -746,6 +749,7 @@ internal/env/tuning_bot.go  live-agent  engagefix
 internal/env/tuning_combat.go  credit-runner  antidotestack
 internal/env/tuning_combat.go  pro-runner  monkite
 internal/env/tuning_leveler.go  live-agent  slgear
+internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  andystage
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
@@ -779,6 +783,7 @@ internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/leveler/score.go  live-agent  slgear
 internal/leveler/shop.go  live-agent  slgear
 internal/levelplan/levelplan.go  live-agent  sorcfields
+internal/loot/pickup.go  credit-runner  sleconloot
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/merc/gear_test.go  credit-runner  andystage
@@ -857,6 +862,7 @@ internal/scenario/setup_test.go  credit-runner  labstat
 internal/scenario/testdata/tier_attack_allowlist.json  credit-runner  w-barb019d
 internal/splits/splits.json  credit-runner  act2entry
 internal/splits/splits.json  credit-runner  sweepnight
+internal/survival/revive.go  credit-runner  sleconrevive
 internal/sweep/classify.go  credit-runner  sweepnight
 internal/sweep/classify_test.go  credit-runner  sweepnight
 internal/sweep/data.go  credit-runner  sweepnight
@@ -869,7 +875,10 @@ internal/task/act2.go  live-agent  act2chain
 internal/task/act2tomb_test.go  credit-runner  act2duriel
 internal/task/act3.go  credit-runner  w-act3
 internal/task/act3_test.go  credit-runner  w-act3
+internal/task/gate.go  credit-runner  sleconkit
 internal/task/openandtake_test.go  live-agent  act2chain
+internal/task/route.go  credit-runner  sleconkit
+internal/town/acts.go  credit-runner  sleconportal
 internal/town/acts.go  credit-runner  townnpcpreset
 internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3

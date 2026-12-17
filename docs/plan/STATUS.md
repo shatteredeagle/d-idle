@@ -273,6 +273,12 @@
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | brokehero2 | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
 | anchornote | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md`<br>`lanes/README.md`<br>`lanes/coordinator/CLAUDE.md` | - |
+| epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
+| sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
+| sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
+| sleconportal | proposed | - | `internal/town/acts.go` | - |
+| sleconrevive | proposed | - | `internal/survival/revive.go` | - |
+| sleconclaims | proposed | - | `docs/research/slecon-trueup.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -330,6 +336,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 68491ad60 12-17 10:48 `Merge agent/board-slecon: Merge branch 'main' into board-slecon` (board-slecon)
+- f2e53250e 12-17 10:45 `Merge branch 'main' into board-slecon` (-)
 - 13e72baf9 12-17 10:33 `Merge agent/anchornote: Merge branch 'main' into anchornote` (anchornote)
 - af85ac65b 12-17 10:32 `Merge branch 'main' into anchornote` (-)
 - 8464c574f 12-17 10:29 `Merge agent/reconintake: Merge branch 'main' into reconintake` (reconintake)
@@ -338,6 +346,4 @@
 - 3372e6219 12-17 10:27 `Merge branch 'main' into board-pr29` (-)
 - 4ce27e485 12-17 10:23 `Merge agent/board-decisions3: ownerdecpilot: owns covers the uipilot card` (board-decisions3)
 - d2b37b720 12-17 10:02 `Merge agent/pr29review: Merge branch 'main' into pr29review` (pr29review)
-- 0f80e31b4 12-17 10:02 `Merge agent/board-lanes4: Merge branch 'main' into board-lanes4` (board-lanes4)
-- a5f2b6e18 12-17 10:00 `Merge branch 'main' into pr29review` (-)
 <!-- statusgen:end -->
