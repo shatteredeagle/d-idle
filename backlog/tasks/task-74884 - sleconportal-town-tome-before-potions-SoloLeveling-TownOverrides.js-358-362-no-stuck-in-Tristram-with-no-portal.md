@@ -20,6 +20,7 @@ epic: epic-slecon
 verified: U
 partial: true
 partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
+result: "card only: owns widened by approval; the tome-first rule is not written yet, not verified live"
 owns:
   - "internal/town/basicsfix.go"
   - "internal/town/shop.go"
