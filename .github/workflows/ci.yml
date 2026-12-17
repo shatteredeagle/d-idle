@@ -157,7 +157,7 @@ jobs:
           if tools/ci/ui-gates.sh --touches-ui "$base"; then echo "ui=true" >> "$GITHUB_OUTPUT"; else echo "ui=false" >> "$GITHUB_OUTPUT"; fi
 
   # Non-blocking Flutter gates (owner decision 2026-12-14). Not in release/notify-failure needs; becomes required only through card uici-required.
-  # Goldens are excluded on Linux (fonts differ, U): they stay a lab Mac gate (ui/tools/mac.sh check).
+  # Goldens run on Linux from ui/test/goldens/linux (generated in the debian:13 image, card goldens-linux); GOLDEN_STRICT=1 makes a missing file red.
   ui:
     needs: changes
     if: needs.changes.outputs.ui == 'true'
@@ -170,9 +170,9 @@ jobs:
         run: |
           git clone --depth 1 --branch "$(tr -d '[:space:]' < ui/.flutter-version)" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-      - name: ui gates (pub get --enforce-lockfile, format, analyze, test without goldens)
+      - name: ui gates (pub get --enforce-lockfile, format, analyze, test with the Linux goldens)
         env:
-          UI_GATES_NO_GOLDEN: "1"
+          GOLDEN_STRICT: "1"
         run: tools/ci/ui-gates.sh
 
   release:
