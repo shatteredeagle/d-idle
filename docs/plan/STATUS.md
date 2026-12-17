@@ -165,6 +165,7 @@
 | mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
 | beltroad | proposed | - | `internal/env/tuning_town.go`<br>`internal/env/belttrigger_test.go`<br>`data/darklaunch/town.beltTrigger.json`<br>`docs/knobs.md`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/outcome_hold_test.go`<br>`internal/bot/kitplan_test.go`<br>`internal/bot/fakes_test.go`<br>`internal/town/town_test.go` | - |
 | posted2 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
+| decompscope | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -221,7 +222,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e82ba6b7c 12-17 18:58 `Merge agent/decompscope: Merge branch 'main' into decompscope` (decompscope)
 - 3ea8a3e3d 12-17 18:57 `Merge agent/posted2: posted2: CodeRabbit round 1 on #1142 and #1143, posted lines` (posted2)
+- 951fb3309 12-17 18:55 `Merge branch 'main' into decompscope` (-)
 - a44e7bd50 12-17 18:44 `Merge agent/beltroad: Merge branch 'main' into beltroad` (beltroad)
 - e63e5844a 12-17 18:42 `Merge branch 'main' into beltroad` (-)
 - 89172be36 12-17 18:42 `Merge agent/andinv: Merge branch 'main' into andinv` (andinv)
@@ -229,6 +232,4 @@
 - 481df4e5f 12-17 18:22 `Merge remote-tracking branch 'origin/main' into agent/beltroad` (-)
 - 15447944f 12-17 18:21 `Merge agent/sleclootcode: Merge branch 'main' into sleclootcode` (sleclootcode)
 - 58d84e5e4 12-17 18:19 `Merge branch 'main' into sleclootcode` (-)
-- e624e451c 12-17 18:07 `Merge agent/sleckitcode: Merge branch 'main' into sleckitcode` (sleckitcode)
-- 471bd1b67 12-17 18:06 `Merge branch 'main' into sleckitcode` (-)
 <!-- statusgen:end -->
