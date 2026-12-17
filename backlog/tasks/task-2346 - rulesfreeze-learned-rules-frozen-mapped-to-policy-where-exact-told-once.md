@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - ladder
+  - lane-bot
 dependencies:
   - TASK-2344
 priority: low

@@ -12,6 +12,7 @@ labels:
   - bot
   - bug
   - merged-not-verified
+  - lane-ship
 milestone: m-24
 dependencies: []
 priority: medium

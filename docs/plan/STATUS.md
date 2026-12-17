@@ -273,6 +273,7 @@
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | brokehero2 | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
+| decomplane | proposed | - | `backlog/config.yml`<br>`tools/lanes/lanes.tsv`<br>`tools/lanes/check.py`<br>`tools/backlog/check.py`<br>`docs/backlog-howto.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -330,14 +331,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- a72a2f44b 12-17 09:33 `Merge agent/board-lanes1: boardlanes1: lane labels on 170 open cards` (board-lanes1)
-- ea629acdf 12-17 09:22 `Merge agent/goldenstrict: goldenstrict: ui job runs the Linux goldens with GOLDEN_STRICT=1` (goldenstrict)
-- d269e3052 12-17 09:16 `Merge agent/board-decisions: ownerdecmd: nightly decision wording` (board-decisions)
-- e6aafa2d1 12-17 05:10 `Merge agent/brokehero2: Merge branch 'main' into brokehero2` (brokehero2)
-- cd5f79ec5 12-17 05:09 `Merge branch 'main' into brokehero2` (-)
-- 9e22a0421 12-17 05:08 `Merge agent/nightdoc: Merge branch 'main' into nightdoc` (nightdoc)
-- d35e023a5 12-17 05:07 `Merge branch 'main' into nightdoc` (-)
-- 83317c15f 12-17 05:05 `Merge agent/failsafestall: Merge branch 'main' into failsafestall` (failsafestall)
-- 75859d4e6 12-17 05:03 `Merge branch 'main' into failsafestall` (-)
-- d0352a08a 12-17 05:00 `Merge agent/herostatlook: Merge branch 'main' into herostatlook` (herostatlook)
+- 389d67243 12-17 09:43 `Merge agent/decomplane: Merge branch 'main' into decomplane` (decomplane)
+- 41f52d2d7 12-17 09:41 `Merge branch 'main' into decomplane` (-)
+- d67b266f2 12-17 09:40 `Merge agent/uipilot: Merge branch 'main' into uipilot` (uipilot)
+- 85ad9dd91 12-17 09:40 `Merge agent/board-lanes3: Merge branch 'main' into board-lanes3` (board-lanes3)
+- 94dc596d6 12-17 09:38 `Merge branch 'main' into uipilot` (-)
+- 4ba5e4c74 12-17 09:38 `Merge branch 'main' into board-lanes3` (-)
+- 03fde2dec 12-17 09:37 `Merge agent/board-split1: Merge branch 'main' into board-split1` (board-split1)
+- f7d00db59 12-17 09:37 `Merge agent/board-lanes2: Merge branch 'main' into board-lanes2` (board-lanes2)
+- 3ba9f1835 12-17 09:35 `Merge branch 'main' into board-split1` (-)
+- 9e7f0cd67 12-17 09:35 `Merge branch 'main' into board-lanes2` (-)
 <!-- statusgen:end -->

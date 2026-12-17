@@ -14,8 +14,8 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-LANES = ("ui", "api", "bot", "core", "lab", "ship", "ops", "board", "commons")
-CODE = ("ui", "api", "bot", "lab", "ship", "ops")  # core is shared by all, so it never counts as a second lane
+LANES = ("ui", "api", "bot", "core", "lab", "ship", "ops", "decomp", "board", "commons")
+CODE = ("ui", "api", "bot", "lab", "ship", "ops", "decomp")  # core is shared by all, so it never counts as a second lane
 AREA = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 DEFAULT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lanes.tsv")
 

@@ -10,6 +10,7 @@ labels:
   - d2d
   - feature
   - merged-not-verified
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 736000
