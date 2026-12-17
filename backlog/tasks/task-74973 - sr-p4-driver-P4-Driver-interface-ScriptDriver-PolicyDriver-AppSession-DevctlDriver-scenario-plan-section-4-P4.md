@@ -18,7 +18,7 @@ no_milestone: "owner order 2026-12-17 scenario runner"
 branch: agent/sr-p4-driver
 lane: next
 epic: epic-scenariorunner
-verified: V
+verified: offline
 result: "P4 built on the fork (tip b86553701 on the private remote): Driver/ScriptDriver/PolicyDriver, AppSession, --scenario, fork-only hash/events/scenario-setup verbs, R6 reach test. Five parallel session-tier processes (3 level changes) give identical hashes, a different seed differs; Go client unchanged; ctest subset 9/9. Session hash differs from world hash (cause U). Record docs/probes/sr-p4-driver.md; headless, no game instance"
 evidence: "ctest -R sr_p|scenario|test_world_determinism|lab_verbs_d2d|smoke_d2d 9/9; p4-run5 five processes sha 839ac79a...; temporary Go test TestP4Binary passed; git ls-remote private remote scenario-runner b86553701"
 owns:
