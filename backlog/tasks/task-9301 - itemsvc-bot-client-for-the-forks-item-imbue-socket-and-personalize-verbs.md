@@ -10,6 +10,7 @@ labels:
   - d2d
   - feature
   - unverified-live
+  - lane-core
 dependencies: []
 priority: medium
 ordinal: 6612000

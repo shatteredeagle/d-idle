@@ -9,6 +9,7 @@ labels:
   - bot
   - model-check
   - merged-not-verified
+  - lane-bot
 milestone: m-21
 dependencies:
   - TASK-19904

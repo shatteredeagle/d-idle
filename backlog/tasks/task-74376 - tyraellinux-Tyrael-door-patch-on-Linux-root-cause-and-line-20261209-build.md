@@ -8,6 +8,7 @@ created_date: '2026-12-13T18:38:00Z'
 labels:
   - d2d
   - probe
+  - lane-lab
 milestone: m-8
 dependencies: []
 priority: medium
