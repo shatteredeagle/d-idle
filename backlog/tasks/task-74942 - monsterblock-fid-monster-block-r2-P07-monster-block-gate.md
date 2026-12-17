@@ -1,0 +1,36 @@
+---
+id: TASK-74942
+title: 'monsterblock: fid/monster-block-r2 (P07 monster block gate)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-17T16:22:00Z'
+labels:
+  - d2d
+  - upstream-pr
+  - lane-decomp
+dependencies: []
+priority: medium
+ordinal: 68966000
+card: "monsterblock"
+no_milestone: "decomp standing mode, owner decision 2026-12-17"
+branch: agent/packcards
+lane: next
+verified: U
+owns:
+  - " evidence pack, U links and rebase plan:docs/research/pr-monster-block-evidence-pack.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Why: standing mode, take one of the best two packs (docs/upstream/pack-inventory-2026-12-17.md) to 'passes the contract'. Done when: pack on branch; nothing posted.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 evidence pack written per docs/contracts/upstream-pr.md with PROOF: complete or PROOF: incomplete and the named missing proof
+- [ ] #2 every U link in the chain verified or listed as a narrowed limit; lab differential card drafted if one is needed
+<!-- AC:END -->
