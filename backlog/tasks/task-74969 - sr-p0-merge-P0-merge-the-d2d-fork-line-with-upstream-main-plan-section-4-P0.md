@@ -28,7 +28,7 @@ exclusive:
   - "d2d-lab-binary"
 evidence: "docs/probes/sr-p0-merge.md: cmake and ninja -j4 of the fork worktree, ctest -j4 with read-only game data, git ls-remote <private remote> scenario-runner = 0d3e596eda337c4d55c33caf7c8bf31d2023fc55"
 contracts: []
-updated_date: '2026-12-17 19:39'
+updated_date: '2026-12-17 20:01'
 ---
 
 ## Description
