@@ -1,6 +1,6 @@
 # sr-next: runner ops for the missile block path, and the gate2 run
 
-> status: current, 2026-12-17 (card srnext, TASK-74995; follow-up to [sr-gate](sr-gate-monster-block-death-corpse.md), owner order 2026-12-17). Fork code is not in this repo (GPL); this file is the record. Branch names are on the private remote only.
+> status: current, 2026-12-17 (card srnext, TASK-74995; follow-up to sr-gate (docs/probes/sr-gate-monster-block-death-corpse.md, branch agent/sr-gate, not yet on main), owner order 2026-12-17). Fork code is not in this repo (GPL); this file is the record. Branch names are on the private remote only.
 
 Tags: V = verified this session (command named), S = secondary, U = not verified.
 
