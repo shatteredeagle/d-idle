@@ -432,7 +432,6 @@ docs/process/dark-launch.md  credit-runner  darkext
 docs/process/didle-cut-0.1.7-from-rc.md  pro-runner  cut017
 docs/process/effective-config.md  credit-runner  shipdigest
 docs/process/lane-queue-plan.md  credit-runner  laneq
-docs/process/lane-supervisor.md  credit-runner  anchornote
 docs/process/mac-lab.md  live-agent  maclab
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/process/proving-ground.md  credit-runner  saveedit
@@ -504,7 +503,6 @@ docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
-docs/research/slecon-trueup.md  credit-runner  sleconclaims
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
@@ -550,7 +548,6 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/actgate.go  credit-runner  w-barb019d
 internal/bot/beltfill_test.go  credit-runner  beltrefill
 internal/bot/beltrefill_test.go  credit-runner  beltrefill
-internal/bot/brokehero2_test.go  credit-runner  brokehero2
 internal/bot/campsim_objects_test.go  credit-runner  w-act3
 internal/bot/contracts.go  credit-runner  beltrefill
 internal/bot/death.go  credit-runner  gatekn2
@@ -566,7 +563,6 @@ internal/bot/fieldstallrungs.json  credit-runner  wiredeliv
 internal/bot/freshratio_test.go  live-agent  sorcfields
 internal/bot/goal.go  credit-runner  act2duriel
 internal/bot/goal.go  credit-runner  act2fix3
-internal/bot/goal.go  credit-runner  brokehero2
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  gatekn2
 internal/bot/goal.go  credit-runner  navexec
@@ -576,7 +572,6 @@ internal/bot/hellrules_test.go  credit-runner  townbuycure
 internal/bot/kitgate.go  credit-runner  beltrefill
 internal/bot/leveling.go  credit-runner  gatekn2
 internal/bot/loop.go  credit-runner  beltrefill
-internal/bot/loop.go  credit-runner  brokehero2
 internal/bot/loop.go  credit-runner  navbot
 internal/bot/loop.go  credit-runner  probes
 internal/bot/loop.go  credit-runner  stage2
@@ -912,9 +907,7 @@ internal/watch/web/points.js  credit-runner  planrespecgold
 internal/watch/whychange.json  credit-runner  apiwordsshort
 internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
-lanes/README.md  credit-runner  anchornote
 lanes/bot/  credit-runner  lane3-bot
-lanes/coordinator/CLAUDE.md  credit-runner  anchornote
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  shipdigest
@@ -962,8 +955,6 @@ tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/labmac.sh  live-agent  maclab
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/lanes/supervise.sh  credit-runner  anchornote
-tools/lanes/supervise_test.sh  credit-runner  anchornote
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab
