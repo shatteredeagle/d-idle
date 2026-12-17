@@ -2,9 +2,9 @@ package env
 
 import "testing"
 
-func TestBeltTriggerDefaultOffAndReady(t *testing.T) {
-	if DefaultTownTuning().BeltTrigger != 0 {
-		t.Fatal("town.beltTrigger must default to 0: main behaves as before")
+func TestBeltTriggerDefaultOnAndReady(t *testing.T) {
+	if DefaultTownTuning().BeltTrigger != 1 {
+		t.Fatal("town.beltTrigger must default to 1: the SoloLeveling trip trigger")
 	}
 	for _, c := range []struct {
 		level, gold int
