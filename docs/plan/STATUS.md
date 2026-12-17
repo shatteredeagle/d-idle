@@ -331,6 +331,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0f80e31b4 12-17 10:02 `Merge agent/board-lanes4: Merge branch 'main' into board-lanes4` (board-lanes4)
+- 3e82b10e0 12-17 10:00 `Merge branch 'main' into board-lanes4` (-)
 - a5a40cf4a 12-17 09:53 `Merge agent/lab-cards-2026-12-17d: Merge branch 'main' into lab-cards-2026-12-17d` (lab-cards-2026-12-17d)
 - 3459030d7 12-17 09:52 `Merge branch 'main' into lab-cards-2026-12-17d` (-)
 - 006d18965 12-17 09:49 `Merge agent/board-decomp1: Merge branch 'main' into board-decomp1` (board-decomp1)
@@ -339,6 +341,4 @@
 - 128dd62bb 12-17 09:45 `Merge branch 'main' into epicnolane` (-)
 - c324f9626 12-17 09:44 `Merge agent/board-decisions2: Merge branch 'main' into board-decisions2` (board-decisions2)
 - b0dc93daf 12-17 09:43 `Merge branch 'main' into board-decisions2` (-)
-- 389d67243 12-17 09:43 `Merge agent/decomplane: Merge branch 'main' into decomplane` (decomplane)
-- 41f52d2d7 12-17 09:41 `Merge branch 'main' into decomplane` (-)
 <!-- statusgen:end -->
