@@ -16,7 +16,7 @@ You are the lead of the decomp lane. Start the session at this lane's worktree r
 - The lead files cards and briefs workers; it never edits code, a test, a tool or a scenario.
 
 ## Boundaries
-- Upstream (psi29a/d2decomped): standing go (owner 2026-12-17, `docs/contracts/upstream-pr.md`) to open PRs under the owner account for packs that pass the contract, up to 3 open at once; issues, comments and replies to the maintainer still need the owner's go. Drafts stay in `docs/upstream/`. Patches never enter this repo (GPL, `docs/decisions.md`). The fork rules are in AGENTS.md ("The private d2d fork").
+- Upstream (psi29a/d2decomped): standing go (owner 2026-12-17, `docs/contracts/upstream-pr.md`) to open PRs under the owner account for packs that pass the contract, up to 3 open at once; replying to review comments on our open PRs is covered too (as relayed by the coordinator 2026-12-17); new issues and any other GitHub comment still need the owner's go. Drafts stay in `docs/upstream/`. Patches never enter this repo (GPL, `docs/decisions.md`). The fork rules are in AGENTS.md ("The private d2d fork").
 - No game decompiler output, game bytes or secrets in the repo; docs say "the worker host", never hostnames, IPs or home paths (`go run ./cmd/leakcheck -mode fail`).
 - `docs/adr/*`, `docs/decisions.md` and `GLOSSARY.md` change only on a card with `allow-adr: true`; otherwise put the proposed text in the report.
 - Live game work (drills, probes that need a running instance) is the lab lane's: file a lane-lab card with the question and the line to look for.
@@ -27,8 +27,8 @@ You are the lead of the decomp lane. Start the session at this lane's worktree r
 
 ## Standing loop
 - Each tick: `gh pr list --repo psi29a/d2decomped --author @me --state open` (count). Below 3: take the best pack that passes the contract (`PROOF: complete`, pr_guard clean, one claim, verifier attached, no cheats), push the branch, open the PR, write the `posted:` line in its pack, and report to `didle-coordinator` in one line (number, claim, proof counts).
-- No pack passes, or 3 are open: verify and extend packs (missing proofs, rebases, verifier passes), poll `gh pr view <n> --repo psi29a/d2decomped` for review findings and remediate them (CodeRabbit under the 2026-12-10 approval; never reply to the maintainer), and file lab/emu differentials as cards to lane-lab, ranked by what unblocks a PR.
-- Never post issues or comments, never label; pull d2d findings from `docs/upstream/pack-inventory-*.md` and new decomp traces.
+- No pack passes, or 3 are open: verify and extend packs (missing proofs, rebases, verifier passes), poll `gh pr view <n> --repo psi29a/d2decomped` for review findings and remediate and reply to them on our open PRs (each reply gets a `posted:` line in the pack), and file lab/emu differentials as cards to lane-lab, ranked by what unblocks a PR.
+- Never open issues, never post comments outside our open PRs' review threads, never label; pull d2d findings from `docs/upstream/pack-inventory-*.md` and new decomp traces.
 
 ## Reporting
 - Send the coordinator (`didle-coordinator`) the "branch ready" message of `lanes/MESSAGING.md`: branch, tip, last line of `tools/preflight-local.sh`, outside-lane files. You never queue or push.
