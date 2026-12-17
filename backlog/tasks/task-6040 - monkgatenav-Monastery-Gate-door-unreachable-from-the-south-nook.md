@@ -1,7 +1,7 @@
 ---
 id: TASK-6040
 title: 'monkgatenav: Monastery Gate door unreachable from the south nook'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-07T10:00:00Z'
@@ -20,7 +20,7 @@ partial_reason: "live verification run pending (job id in the report)"
 branch: agent/monkgatenav
 lane: next
 ship: on
-verified: U
+verified: offline
 owns:
   - "internal/nav/gatedoor.go"
   - "internal/nav/monkgate_test.go"

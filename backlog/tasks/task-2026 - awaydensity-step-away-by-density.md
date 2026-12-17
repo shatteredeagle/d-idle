@@ -1,7 +1,7 @@
 ---
 id: TASK-2026
 title: 'awaydensity: choose the step away cell by monster density and an open line, test against the Neo pin'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -17,7 +17,7 @@ card: "awaydensity"
 branch: agent/kolbotlane2
 lane: later
 evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
-verified: U
+verified: offline
 result: "awayPoint scores candidate cells by threat density near the cell (position.go); fixtures with a wall and eight adjacent monsters pass; the Neo coordinates are not in the repo (U). Verified offline only; arena no-regression in docs/probes/kolbotlane2-2026-12.md."
 owns:
   - "internal/combat/position.go"

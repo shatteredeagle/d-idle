@@ -1,7 +1,7 @@
 ---
 id: TASK-28277
 title: 'decomp58b: Duriel Holy Freeze level, behavioural differential and local fix'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T15:30:00Z'
@@ -17,7 +17,7 @@ ordinal: 28277000
 card: "decomp58b"
 branch: agent/decomp58b
 lane: next
-verified: U
+verified: offline
 controls: "free: docs and a private fork branch; unit test on real tables, no game run"
 result: "Built the differential for decomp58 D1: fork test_duriel_aura_level runs d2d's real Duriel think; 3 of 3 difficulties differ before (aura level 5/5/6), 0 after the one-line fix (1/4/8 = game.exe FUN_005701b0 stat 0x15f, V run by decomp58). Fork branch didle/duriel-hf-level 97f17f906 pushed to the private remote. PR candidate pending independent verifier, rebase onto upstream main, and owner go; nothing posted. Offline, not verified live."
 owns:
@@ -27,6 +27,7 @@ owns:
 exclusive:
   - "fork-branch:didle/duriel-hf-level"
 contracts: []
+evidence: "merged on origin/main, commit 95cea1d87 (Merge agent/decomp58b: Merge branch 'main' into 28277); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description
