@@ -161,7 +161,7 @@
 | cairnpack | queued | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
 | packinv2 | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| upstreamdir | proposed | - | `docs/research/priorart/upstream-design-direction.md` | - |
+| forkmap | proposed | - | `docs/research/priorart/fork-patch-direction-map.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -218,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6ea61bf2e 12-17 12:08 `Merge agent/forkmap: Merge branch 'main' into forkmap` (forkmap)
+- cab000859 12-17 12:06 `Merge branch 'main' into forkmap` (-)
 - eaf1fd95f 12-17 11:55 `Merge agent/seeds-more: Merge branch 'main' into seeds-more` (seeds-more)
 - 289e46fa0 12-17 11:54 `Merge branch 'main' into seeds-more` (-)
 - db8aa4424 12-17 11:53 `Merge agent/upstreamdirection: upstreamdir: card result and evidence` (upstreamdirection)
@@ -226,6 +228,4 @@
 - e1e9dd4b1 12-17 11:50 `Merge agent/packcards: Merge branch 'main' into packcards` (packcards)
 - 039119bf6 12-17 11:47 `Merge branch 'main' into packinv2` (-)
 - 5ecaaf4fc 12-17 11:47 `Merge branch 'main' into board-verifyx` (-)
-- ddc743734 12-17 11:47 `Merge branch 'main' into packcards` (-)
-- d0b65a3e2 12-17 11:42 `Merge agent/verifymatrix: Merge branch 'main' into verifymatrix` (verifymatrix)
 <!-- statusgen:end -->
