@@ -16,6 +16,10 @@ no_milestone: "epic"
 branch: agent/board-slecon
 lane: now
 verified: U
+partial: true
+partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
+result: "epic filed 2026-12-17, nothing done yet; children sleconloot, sleconkit, sleconportal, sleconrevive, sleconclaims carry the work; not verified live"
+evidence: "Fable comparison report (scratchpad sl-act1-deviations.md), read-only, file:line cells V, impacts U"
 owns:
   - "docs/epics/epic-slecon.md"
 exclusive: []

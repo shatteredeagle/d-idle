@@ -18,6 +18,8 @@ branch: agent/sleconkit
 lane: now
 epic: epic-slecon
 verified: U
+partial: true
+partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
 owns:
   - "internal/task/gate.go"
   - "internal/task/route.go"

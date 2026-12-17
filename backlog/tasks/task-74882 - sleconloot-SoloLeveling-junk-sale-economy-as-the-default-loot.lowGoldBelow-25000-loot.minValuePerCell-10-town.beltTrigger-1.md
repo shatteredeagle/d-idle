@@ -18,6 +18,8 @@ branch: agent/sleconloot
 lane: now
 epic: epic-slecon
 verified: U
+partial: true
+partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
 owns:
   - "internal/loot/pickup.go"
   - "internal/env/tuning_loot.go"
