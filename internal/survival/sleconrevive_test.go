@@ -19,7 +19,7 @@ func previousMerc() merc.Knobs {
 }
 
 func reviveCtx(class string, k merc.Knobs, gold, revives, deaths int) merc.Ctx {
-	return merc.Ctx{Gold: gold, Level: 12, PlayerClass: class, Knobs: k, RevivesLastHour: revives, DeathsLastHour: deaths}
+	return merc.Ctx{Gold: gold, Level: 14, PlayerClass: class, Knobs: k, RevivesLastHour: revives, DeathsLastHour: deaths}
 }
 
 func TestSLReviveEveryVisitWhenAffordable(t *testing.T) {

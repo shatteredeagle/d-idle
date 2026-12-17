@@ -436,10 +436,10 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
-| merc.reviveMaxPerHour | 2 | 0..12 | count | 2 | 2 | Most merc revives in one hour; a merc that keeps dying costs more than it saves. |
+| merc.reviveMaxPerHour | 12 | 0..12 | count | 12 | 2 | Most merc revives in one hour. 12 is the top of the range and means no cap in practice (SoloLeveling revives at every town visit when it can pay; card sleconrevive, 2026-12-17); the old value was 2. |
 | merc.reviveGoldMult | 1 | 1..10 | x | 1 | 3 | Revive only with gold of at least this many times the quote plus the revive reserve (merc.reviveReserveLow/High). |
-| merc.stopDeathsPerHour | 3 | 1..12 | count | 3 | 3 | More merc deaths than this in an hour stop reviving until gold reaches the stop multiple. |
-| merc.stopGoldMult | 5 | 1..20 | x | 5 | 2 | While reviving is stopped by deaths, revive only with gold of at least this many times the price. |
+| merc.stopDeathsPerHour | 12 | 1..12 | count | 12 | 3 | More merc deaths than this in an hour stop reviving until gold reaches the stop multiple. 12 is the top of the range (the old value was 3). |
+| merc.stopGoldMult | 1 | 1..20 | x | 1 | 2 | While reviving is stopped by deaths, revive only with gold of at least this many times the price. 1 (the old value was 5) means a death streak no longer raises the bar. |
 | merc.hireGoldMult | 1 | 1..10 | x | 1 | 2 | Hire or replace only when gold is at least this many times the quote plus merc.kitReservePct of the full kit refill. |
 | merc.freeRogueOnly | 0 | 0..1 | bool | 0 | 2 | 1 never pays for the Act 1 Rogue, even once Blood Raven is skipped for good; 0 allows that fallback. |
 | merc.replaceAtAct2 | 1 | 0..1 | bool | 1 | 2 | 1 swaps the Rogue for a Desert Mercenary with the class aura at the first Lut Gholein visit per difficulty. |
