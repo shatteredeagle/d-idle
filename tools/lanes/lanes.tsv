@@ -1,7 +1,7 @@
 # Lane manifest (enforced by tools/lanes/check.py, called from tools/ci/check.sh). Plan: docs/research/lanes-proposal-2026-12-14.md.
 # Format: <path prefix or exact file><TAB><lane>[<TAB><area>]. The LONGEST matching prefix wins; a prefix ending in "/" matches a tree.
 # The optional third field is an area (lowercase letters, digits, dashes); the lane checks ignore it. A fourth field or a bad area fails.
-# Lanes: ui api bot core lab ship ops | board (the coordinator's records) | commons (any lane, governed by the card's owns: only).
+# Lanes: ui api bot core lab ship ops decomp | board (the coordinator's records) | commons (any lane, governed by the card's owns: only).
 # New top-level path: add a line here, or check.py fails and names the file.
 #
 # --- defaults for whole trees ---
@@ -154,7 +154,6 @@ cmd/d2dsnap/	core
 cmd/d2dportalfar/	core
 cmd/doorsprobe/	core
 cmd/clipstap/	core
-docs/d2-1.14d-memory.md	core
 docs/cheats.md	core
 docs/digest/d2d-fork-lab.md	core
 #
@@ -316,7 +315,6 @@ docs/ci.md	ops
 docs/START-HERE.md	ops
 docs/contracts/README.md	ops
 docs/contracts/process-hygiene.md	ops
-docs/contracts/upstream-pr.md	ops
 docs/digest/merge-ci-process.md	ops
 #
 # --- evidence that travels with a change: scenario rows, verdicts, seeds, ledger rows, per-change process notes.
@@ -339,3 +337,77 @@ docs/plan/STATUS.md	board
 docs/decisions.md	board
 docs/adr/	board
 lanes/	commons
+#
+# --- decomp: the game.exe 1.14d decomposition and upstream work (docs only, no Go; owner decision 2026-12-17; lanes/decomp/CLAUDE.md) ---
+# Exact files, because a manifest prefix matches a tree or one file: a NEW decomp research doc needs its line here (or goes in a card's owns:).
+docs/decomp-queue.md	decomp
+docs/d2-1.14d-memory.md	decomp
+docs/d2-knowledge.md	decomp
+docs/upstreamsync.md	decomp
+docs/contracts/upstream-pr.md	decomp
+docs/upstream/	decomp
+docs/research/decomp-arms-2026-12-09.md	decomp
+docs/research/decomp-tyrael-door-2026-12-12.md	decomp
+docs/research/decomp26-trace.md	decomp
+docs/research/decomp27-trace.md	decomp
+docs/research/decomp28-trace.md	decomp
+docs/research/decomp29-skilldamage.md	decomp
+docs/research/decomp30-mercai.md	decomp
+docs/research/decomp31-drops.md	decomp
+docs/research/decomp33-p17-p19.md	decomp
+docs/research/decomp34-fallen-flee.md	decomp
+docs/research/decomp35-combat.md	decomp
+docs/research/decomp37-combat.md	decomp
+docs/research/decomp39-melee-walls.md	decomp
+docs/research/decomp40-cairn-portal.md	decomp
+docs/research/decomp41-merc-crush-trace.md	decomp
+docs/research/decomp42-crush-d6-trace.md	decomp
+docs/research/decomp43-monster-block-trace.md	decomp
+docs/research/decomp43-monster-block-verify.md	decomp
+docs/research/decomp44-monster-block-r2.md	decomp
+docs/research/decomp44-pet-block-trace.md	decomp
+docs/research/decomp45-50-synthesis-2026-12-09.md	decomp
+docs/research/decomp45-skmage-vampire-trace.md	decomp
+docs/research/decomp46-countess-bloodraven-trace.md	decomp
+docs/research/decomp47-missile-flight-hitrecovery-trace.md	decomp
+docs/research/decomp48-attack-cadence-trace.md	decomp
+docs/research/decomp49-fallen-pack-raise-trace.md	decomp
+docs/research/decomp50-act1-unique-mods-trace.md	decomp
+docs/research/decomp51-review-2026-12-09.md	decomp
+docs/research/decomp51-shaman-raise-d2d-harness.md	decomp
+docs/research/decomp52-act1-head-replay-2026-12-09.md	decomp
+docs/research/decomp53-path-crowd-2026-12-09.md	decomp
+docs/research/decomp54-act2-head-replay-2026-12-09.md	decomp
+docs/research/decomp55-active-rooms-first-think-2026-12-09.md	decomp
+docs/research/decomp56-melee-el-side-parts-2026-12-10.md	decomp
+docs/research/decomp57-andariel-poison-and-modes-2026-12-10.md	decomp
+docs/research/decomp58-duriel-holy-freeze-level-2026-12-10.md	decomp
+docs/research/decomp58b-duriel-hf-differential-2026-12-10.md	decomp
+docs/research/decomp58c-duriel-hf-verify-2026-12-10.md	decomp
+docs/research/decomp59-duriel-smite-stun-2026-12-10.md	decomp
+docs/research/decomp60-summoner-skills-2026-12-10.md	decomp
+docs/research/decomp61-fire-hit-tohit-2026-12-10.md	decomp
+docs/research/decomp61b-fire-hit-verify-2026-12-10.md	decomp
+docs/research/decomp61c-fire-hit-fix-2026-12-10.md	decomp
+docs/research/decomp61d-fire-hit-verify2-2026-12-10.md	decomp
+docs/research/decomp62-mephisto-portal-2026-12-10.md	decomp
+docs/research/decomp63-radament-2026-12-10.md	decomp
+docs/research/decomp64-duriel-gate-2026-12-10.md	decomp
+docs/research/decomp65-act2-staff-chain-2026-12-10.md	decomp
+docs/research/decomp66-arcane-summoner-2026-12-10.md	decomp
+docs/research/decomp67-act-hop-2026-12-10.md	decomp
+docs/research/decomp68-act3-2026-12-10.md	decomp
+docs/research/decomp69-act4-2026-12-10.md	decomp
+docs/research/decomp70-act5-2026-12-10.md	decomp
+docs/research/decomp71-skill-cap-2026-12-10.md	decomp
+docs/research/decomp72-act5-verify-2026-12-10.md	decomp
+docs/research/decomp73-act4-verify-2026-12-10.md	decomp
+docs/research/decomp74-act3-orb-2026-12-10.md	decomp
+docs/research/decomp74-recheck-2026-12-10.md	decomp
+docs/research/decomp75-hop-words-2026-12-10.md	decomp
+docs/research/decomp76-baal-unlock-2026-12-10.md	decomp
+docs/research/decomp77-act3-chain-2026-12-10.md	decomp
+docs/research/decomp78-correction-2026-12-10.md	decomp
+docs/research/decomp78-gidbinn-2026-12-10.md	decomp
+docs/research/decomp79-act2-chain-2026-12-10.md	decomp
+docs/research/decomp80-barb-dual-wield-2026-12-10.md	decomp
