@@ -191,7 +191,6 @@ data/unlocks/automations.json  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/decision-queue.md  credit-runner  qqueue
-docs/contracts/upstream-pr.md  credit-runner  decompstanding
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -263,8 +262,6 @@ docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
-docs/research/pr-cairn-portal-evidence-pack.md  credit-runner  cairnpack
-docs/research/pr-monster-block-evidence-pack.md  credit-runner  monsterblock
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/priorart/upstream-design-direction.md  credit-runner  upstreamdir
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -364,7 +361,6 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
-lanes/decomp/CLAUDE.md  credit-runner  decompstanding
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
 tools/lanes/imports-allow.txt  credit-runner  laneimports

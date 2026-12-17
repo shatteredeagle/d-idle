@@ -1,10 +1,13 @@
 ---
 id: TASK-74892
-title: 'decompstanding: decomp lane standing mode, pulls d2d work and keeps up to 3 upstream PRs open'
-status: Proposed
+title: >-
+  decompstanding: decomp lane standing mode, pulls d2d work and keeps up to 3
+  upstream PRs open
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:01:00Z'
+updated_date: '2026-12-17T16:59:00Z'
 labels:
   - docs
   - chore

@@ -1,7 +1,7 @@
 ---
 id: TASK-74942
 title: 'monsterblock: fid/monster-block-r2 (P07 monster block gate)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:22:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/research/pr-monster-block-evidence-pack.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-17 16:59'
 ---
 
 ## Description

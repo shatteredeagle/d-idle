@@ -155,11 +155,10 @@
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
-| decompstanding | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| monsterblock | proposed | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
-| cairnpack | proposed | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
+| monsterblock | queued | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
+| cairnpack | queued | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
 | verifymatrix | proposed | - | `docs/probes/verify-matrix-2026-12-17.md` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
 | packinv2 | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
