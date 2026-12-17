@@ -1,0 +1,516 @@
+# 1.14d AI parameter meanings: the 111 enums of AiThink.cpp as a table (card d2mooaip, TASK-2083).
+# Source: D2MOO (MIT, ThePhrozenKeep/D2MOO, commit 4c74633) source/D2Game/src/AI/AiThink.cpp, enums named D2C_<Ai>AIParams. Only names, indexes, line numbers and addresses are listed, no code. The bodies are 1.10f; the 1.14d address is the function comment "1.14d: 0x..." (annotation, not a decompile of ours).
+# Column map (function names have the AITHINK_ prefix dropped): monstats.txt aip<k> column = enum value + 1 (D2MOO AI_GetParamValue reads wAiParam[value][difficulty], AiThink.cpp:223). ai_table_id = index in D2MOO gpAiTable (AiThink.cpp:17288, the FnNNN number); use none = the constant is declared but never referenced in the AI functions (18 of 510).
+# meaning = the constant name decoded (D2MOO author naming, tag J: a name, not a verified behaviour) plus D2MOO inline comment when present. Constants D2MOO comments out (e.g. Brute index 0 "unused") have no row.
+# tag: D2MOO read = V for the name, value, line and use count (I read the source; use count = textual references in the function body); 1.14d address = S (D2MOO annotation); behaviour at 1.14d = U (bodies are 1.10f); recon_xcheck "agree" = S (the d2-recon claim as quoted in docs/research/priorart/recon-intake.md; I did not read the d2-recon files, no clone on this box); verified10 = yes for the 10 rows whose use sites I read.
+enum	enum_line	const_line	const	index	aip_column	ai_table_id	function	addr_1.14d	uses	meaning	recon_xcheck	verified10
+D2C_SkeletonAIParams	302	304	SKELETON_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	2	Fn002_Skeleton	0x005EFCF0	1	approach chance pct		
+D2C_SkeletonAIParams	302	305	SKELETON_AI_PARAM_STALL_TIME	1	aip2	2	Fn002_Skeleton	0x005EFCF0	1	stall time		
+D2C_SkeletonAIParams	302	306	SKELETON_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	2	Fn002_Skeleton	0x005EFCF0	1	attack chance pct		
+D2C_SkeletonAIParams	302	307	SKELETON_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT	3	aip4	2	Fn002_Skeleton	0x005EFCF0	1	attack 1 or 2 chance pct		
+D2C_ZombieAIParams	334	336	ZOMBIE_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	3	Fn003_Zombie	0x005EFE20	1	approach chance pct		
+D2C_ZombieAIParams	334	337	ZOMBIE_AI_PARAM_AWARE_DISTANCE	1	aip2	3	Fn003_Zombie	0x005EFE20	1	aware distance		
+D2C_ZombieAIParams	334	339	ZOMBIE_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT	3	aip4	3	Fn003_Zombie	0x005EFE20	1	attack 1 or 2 chance pct		yes
+D2C_BigHeadAIParams	366	368	BIGHEAD_AI_PARAM_HURT_PCT	0	aip1	4	Fn004_Bighead	0x005EFF50	1	hurt pct		
+D2C_BigHeadAIParams	366	369	BIGHEAD_AI_PARAM_CIRCLE_CHANCE_PCT	1	aip2	4	Fn004_Bighead	0x005EFF50	1	circle chance pct		yes
+D2C_BigHeadAIParams	366	370	BIGHEAD_AI_PARAM_FIRE_WHILE_HEALTHY_CHANCE_PCT	2	aip3	4	Fn004_Bighead	0x005EFF50	1	fire while healthy chance pct		
+D2C_BigHeadAIParams	366	371	BIGHEAD_AI_PARAM_FIRE_WHILE_HURT_CHANCE_PCT	3	aip4	4	Fn004_Bighead	0x005EFF50	1	fire while hurt chance pct		
+D2C_BloodHawkAIParams	441	443	BLOODHAWK_AI_PARAM_CHARGE_CHANCE_PCT	0	aip1	5	Fn005_BloodHawk	0x005F00E0	1	charge chance pct		
+D2C_BloodHawkAIParams	441	444	BLOODHAWK_AI_PARAM_WANDER_CHANCE_PCT	1	aip2	5	Fn005_BloodHawk	0x005F00E0	1	wander chance pct		
+D2C_BloodHawkAIParams	441	445	BLOODHAWK_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	5	Fn005_BloodHawk	0x005F00E0	1	attack chance pct		
+D2C_BloodHawkAIParams	441	446	BLOODHAWK_AI_PARAM_RUN_VELOCITY	3	aip4	5	Fn005_BloodHawk	0x005F00E0	2	run velocity		
+D2C_BloodHawkAIParams	441	447	BLOODHAWK_AI_PARAM_CHARGE_VELOCITY	4	aip5	5	Fn005_BloodHawk	0x005F00E0	1	charge velocity		
+D2C_FallenAIParams	511	513	FALLEN_AI_PARAM_COMMAND_ATTACK_CHANCE_PCT	0	aip1	6	Fn006_Fallen	0x005F02C0	1	command attack chance pct	agree: recon T6 rally when dist<15, owner, Range(100)<aip(1)	
+D2C_FallenAIParams	511	514	FALLEN_AI_PARAM_APPROACH_DISTANCE	1	aip2	6	Fn006_Fallen	0x005F02C0	1	approach distance		
+D2C_FallenAIParams	511	515	FALLEN_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	6	Fn006_Fallen	0x005F02C0	2	attack chance pct		
+D2C_FallenAIParams	511	516	FALLEN_AI_PARAM_ATTACK1_OR_2_CHANCE_PCT	3	aip4	6	Fn006_Fallen	0x005F02C0	2	attack1 or 2 chance pct		
+D2C_BruteAIParams	664	667	BRUTE_AI_PARAM_CIRCLE_CHANCE_PCT	1	aip2	none	none	none	0	circle chance pct [Unused]		
+D2C_BruteAIParams	664	668	BRUTE_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	7	Fn007_Brute	0x005EFB80	2	attack chance pct		
+D2C_BruteAIParams	664	669	BRUTE_AI_PARAM_ATTACK1_OR_2_CHANCE_PCT	3	aip4	7	Fn007_Brute	0x005EFB80	1	attack1 or 2 chance pct		
+D2C_SandRaiderAIParams	701	703	SANDRAIDER_AI_PARAM_HURT_PCT	0	aip1	8	Fn008_SandRaider	0x005F0700	1	hurt pct		
+D2C_SandRaiderAIParams	701	704	SANDRAIDER_AI_PARAM_CIRCLE_CHANCE_PCT	1	aip2	8	Fn008_SandRaider	0x005F0700	1	circle chance pct		
+D2C_SandRaiderAIParams	701	705	SANDRAIDER_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	8	Fn008_SandRaider	0x005F0700	1	attack chance pct		
+D2C_SandRaiderAIParams	701	706	SANDRAIDER_AI_PARAM_APPROACH	3	aip4	8	Fn008_SandRaider	0x005F0700	1	approach		
+D2C_SandRaiderAIParams	701	707	SANDRAIDER_AI_PARAM_CHARGE_DURATION	4	aip5	8	Fn008_SandRaider	0x005F0700	3	charge duration		
+D2C_SandRaiderAIParams	701	708	SANDRAIDER_AI_PARAM_CHARGE_COLOR	5	aip6	8	Fn008_SandRaider	0x005F0700	1	charge color		
+D2C_SandRaiderAIParams	701	709	SANDRAIDER_AI_PARAM_ATTACK2_OR_1_CHANCE_PCT	6	aip7	8	Fn008_SandRaider	0x005F0700	1	attack2 or 1 chance pct		
+D2C_WraitAIParams	831	833	WRAITH_AI_PARAM_APPROACH	0	aip1	9	Fn009_Wraith	0x005F0A20	1	approach		
+D2C_WraitAIParams	831	834	WRAITH_AI_PARAM_STALL_DURATION	1	aip2	9	Fn009_Wraith	0x005F0A20	1	stall duration		
+D2C_WraitAIParams	831	835	WRAITH_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	9	Fn009_Wraith	0x005F0A20	1	attack chance pct		
+D2C_CorruptRogueAIParams	862	864	CORRUPTROGUE_AI_PARAM_APPROACH	0	aip1	10	Fn010_CorruptRogue	0x005F0B00	1	approach		
+D2C_CorruptRogueAIParams	862	865	CORRUPTROGUE_AI_PARAM_STALL_DURATION	1	aip2	10	Fn010_CorruptRogue	0x005F0B00	2	stall duration		
+D2C_CorruptRogueAIParams	862	866	CORRUPTROGUE_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	10	Fn010_CorruptRogue	0x005F0B00	1	attack chance pct		
+D2C_CorruptRogueAIParams	862	867	CORRUPTROGUE_AI_PARAM_RUN_VELOCITY	3	aip4	10	Fn010_CorruptRogue	0x005F0B00	1	run velocity		
+D2C_CorruptRogueAIParams	862	868	CORRUPTROGUE_AI_PARAM_RUN_CHANCE_PCT	4	aip5	10	Fn010_CorruptRogue	0x005F0B00	1	run chance pct		
+D2C_BaboonAIParams	911	913	BABOON_AI_PARAM_HURT_PCT	0	aip1	11	Fn011_Baboon	0x005F0CD0	1	hurt pct		
+D2C_BaboonAIParams	911	914	BABOON_AI_PARAM_CIRCLE_CHANCE_PCT	1	aip2	11	Fn011_Baboon	0x005F0CD0	1	circle chance pct		
+D2C_BaboonAIParams	911	915	BABOON_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	11	Fn011_Baboon	0x005F0CD0	1	attack chance pct		
+D2C_BaboonAIParams	911	916	BABOON_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT	3	aip4	11	Fn011_Baboon	0x005F0CD0	4	attack 1 or 2 chance pct		
+D2C_BaboonAIParams	911	917	BABOON_AI_PARAM_REGEN_BONUS	4	aip5	11	Fn011_Baboon	0x005F0CD0	1	regen bonus		
+D2C_QuillRatAIParams	1055	1057	QUILLRAT_AI_PARAM_ACTIVATE_DISTANCE	0	aip1	14	Fn014_QuillRat	0x005F1140	1	activate distance		
+D2C_QuillRatAIParams	1055	1058	QUILLRAT_AI_PARAM_SHOOT_CHANCE_PCT	1	aip2	14	Fn014_QuillRat	0x005F1140	1	shoot chance pct		
+D2C_QuillRatAIParams	1055	1060	QUILLRAT_AI_PARAM_WALK_DISTANCE	3	aip4	14	Fn014_QuillRat	0x005F1140	2	walk distance		
+D2C_FallenShamanAIParams	1132	1134	FALLENSHAMAN_AI_PARAM_RESURRECT_AND_COMMAND_CHANCE_PCT	0	aip1	13	Fn013_FallenShaman	0x005F1440	2	resurrect and command chance pct		
+D2C_FallenShamanAIParams	1132	1135	FALLENSHAMAN_AI_PARAM_SHOOT_CHANCE_PCT	1	aip2	13	Fn013_FallenShaman	0x005F1440	2	shoot chance pct		
+D2C_FallenShamanAIParams	1132	1136	FALLENSHAMAN_AI_PARAM_MELEE_AND_CIRCLE_CHANCE_PCT	2	aip3	13	Fn013_FallenShaman	0x005F1440	2	melee and circle chance pct		
+D2C_FallenShamanAIParams	1132	1137	FALLENSHAMAN_AI_PARAM_RESURRECT_DISTANCE	3	aip4	13	Fn013_FallenShaman	0x005F1440	2	resurrect distance	agree: recon T13 corpse search bound aip4 squared	
+D2C_FallenShamanAIParams	1132	1138	FALLENSHAMAN_AI_PARAM_SHOOT_DISTANCE	4	aip5	13	Fn013_FallenShaman	0x005F1440	2	shoot distance		
+D2C_SandMaggotAIParams	1242	1244	SANDMAGGOT_AI_PARAM_LAY_CHANCE_PCT	0	aip1	15	Fn015_SandMaggot	0x005F1800	1	lay chance pct		
+D2C_SandMaggotAIParams	1242	1245	SANDMAGGOT_AI_PARAM_SPIT_CHANCE_PCT	1	aip2	15	Fn015_SandMaggot	0x005F1800	1	spit chance pct		
+D2C_SandMaggotAIParams	1242	1246	SANDMAGGOT_AI_PARAM_NUMBER_OF_EGGS	2	aip3	15	Fn015_SandMaggot	0x005F1800	1	number of eggs		
+D2C_SandMaggotAIParams	1242	1247	SANDMAGGOT_AI_PARAM_MELEE_CHANCE_PCT	3	aip4	15	Fn015_SandMaggot	0x005F1800	1	melee chance pct		
+D2C_SandMaggotAIParams	1242	1248	SANDMAGGOT_AI_PARAM_MIN_UP_DOWN_TIME	4	aip5	15	Fn015_SandMaggot	0x005F1800	3	min up down time		
+D2C_ClawViperAIParams	1371	1373	CLAWVIPER_AI_PARAM_CHARGE_CHANCE_PCT	0	aip1	16	Fn016_ClawViper	0x005F1B60	1	charge chance pct		
+D2C_ClawViperAIParams	1371	1374	CLAWVIPER_AI_PARAM_CHARGE_DISTANCE	1	aip2	16	Fn016_ClawViper	0x005F1B60	1	charge distance		
+D2C_ClawViperAIParams	1371	1375	CLAWVIPER_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	16	Fn016_ClawViper	0x005F1B60	1	attack chance pct		
+D2C_ClawViperAIParams	1371	1376	CLAWVIPER_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT	3	aip4	16	Fn016_ClawViper	0x005F1B60	1	attack 1 or 2 chance pct		
+D2C_ClawViperAIParams	1371	1377	CLAWVIPER_AI_PARAM_STALL_DURATION	4	aip5	16	Fn016_ClawViper	0x005F1B60	2	stall duration		
+D2C_ClawViperAIParams	1371	1378	CLAWVIPER_AI_PARAM_CHARGE_COLOR	5	aip6	16;142	Fn016_ClawViper;Fn142_ClawViperEx	0x005F1B60;0x005F1DE0	2	charge color		yes
+D2C_ClawViperExAIParams	1427	1429	CLAWVIPEREX_AI_PARAM_CHARGE_CHANCE_PCT	0	aip1	142	Fn142_ClawViperEx	0x005F1DE0	1	charge chance pct		
+D2C_ClawViperExAIParams	1427	1430	CLAWVIPEREX_AI_PARAM_CHARGE_DISTANCE	1	aip2	142	Fn142_ClawViperEx	0x005F1DE0	1	charge distance		
+D2C_ClawViperExAIParams	1427	1431	CLAWVIPEREX_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	142	Fn142_ClawViperEx	0x005F1DE0	1	attack chance pct		
+D2C_ClawViperExAIParams	1427	1432	CLAWVIPEREX_AI_PARAM_SHOOT_CHANCE_PCT	3	aip4	142	Fn142_ClawViperEx	0x005F1DE0	1	shoot chance pct		
+D2C_ClawViperExAIParams	1427	1433	CLAWVIPEREX_AI_PARAM_STALL_DURATION	4	aip5	142	Fn142_ClawViperEx	0x005F1DE0	3	stall duration		
+D2C_ClawViperExAIParams	1427	1434	CLAWVIPEREX_AI_PARAM_CHARGE_COLOR	5	aip6	none	none	none	0	charge color		
+D2C_ClawViperExAIParams	1427	1435	CLAWVIPEREX_AI_PARAM_SHOOT_DISTANCE	6	aip7	142	Fn142_ClawViperEx	0x005F1DE0	1	shoot distance		
+D2C_ClawViperExAIParams	1427	1436	CLAWVIPEREX_AI_PARAM_SHOOT_TIMER	7	aip8	142	Fn142_ClawViperEx	0x005F1DE0	1	shoot timer		
+D2C_SandLeaperAIParams	1506	1508	SANDLEAPER_AI_PARAM_LEAP_CHANCE_PCT	0	aip1	17	Fn017_SandLeaper	0x005F20A0	1	leap chance pct		
+D2C_SandLeaperAIParams	1506	1509	SANDLEAPER_AI_PARAM_ATTACK_CHANCE_PCT	1	aip2	17	Fn017_SandLeaper	0x005F20A0	1	attack chance pct		
+D2C_SandLeaperAIParams	1506	1510	SANDLEAPER_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	17	Fn017_SandLeaper	0x005F20A0	1	approach chance pct		
+D2C_SandLeaperAIParams	1506	1511	SANDLEAPER_AI_PARAM_CIRCLE_CHANCE_PCT	3	aip4	17	Fn017_SandLeaper	0x005F20A0	1	circle chance pct		
+D2C_PantherWomanAIParams	1559	1561	PANTHERWOMAN_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	18	Fn018_PantherWoman	0x005F22B0	1	approach chance pct		
+D2C_PantherWomanAIParams	1559	1562	PANTHERWOMAN_AI_PARAM_ATTACK_CHANCE_PCT	1	aip2	18	Fn018_PantherWoman	0x005F22B0	1	attack chance pct		
+D2C_PantherWomanAIParams	1559	1563	PANTHERWOMAN_AI_PARAM_PACK_DISTANCE	2	aip3	18	Fn018_PantherWoman	0x005F22B0	2	pack distance		
+D2C_PantherWomanAIParams	1559	1564	PANTHERWOMAN_AI_PARAM_STALL_DURATION	3	aip4	18	Fn018_PantherWoman	0x005F22B0	2	stall duration		
+D2C_PantherWomanAIParams	1559	1565	PANTHERWOMAN_AI_PARAM_REGROUP_FROM_MELEE	4	aip5	none	none	none	0	regroup from melee [unused]		
+D2C_Goatman_SwarmAIParams	1659	1661	GOATMAN_SWARM_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	12,19	Fn012_019_Goatman_Swarm	0x005F12A0	1	goatman swarm ai param approach chance pct		
+D2C_Goatman_SwarmAIParams	1659	1662	GOATMAN_SWARM_AI_PARAM_STALL_DURATION	1	aip2	12,19	Fn012_019_Goatman_Swarm	0x005F12A0	1	goatman swarm ai param stall duration		
+D2C_Goatman_SwarmAIParams	1659	1663	GOATMAN_SWARM_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	12,19	Fn012_019_Goatman_Swarm	0x005F12A0	1	goatman swarm ai param attack chance pct		
+D2C_ScarabAIParams	1690	1692	SCARAB_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	20	Fn020_Scarab	0x005F2540	1	attack chance pct		
+D2C_ScarabAIParams	1690	1693	SCARAB_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT	1	aip2	20	Fn020_Scarab	0x005F2540	1	attack 1 or 2 chance pct		
+D2C_ScarabAIParams	1690	1694	SCARAB_AI_PARAM_STALL_DURATION	2	aip3	20	Fn020_Scarab	0x005F2540	1	stall duration		
+D2C_ScarabAIParams	1690	1695	SCARAB_AI_PARAM_JAB_CHANCE_PCT	3	aip4	20	Fn020_Scarab	0x005F2540	1	jab chance pct		
+D2C_ScarabAIParams	1690	1696	SCARAB_AI_PARAM_COMMAND_CHANCE_PCT	4	aip5	20	Fn020_Scarab	0x005F2540	1	command chance pct		
+D2C_MummyAIParams	1766	1768	MUMMY_AI_PARAM_AWAKE_DISTANCE	0	aip1	21	Fn021_Mummy	0x005F2850	1	awake distance		
+D2C_MummyAIParams	1766	1769	MUMMY_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	21	Fn021_Mummy	0x005F2850	1	approach chance pct		
+D2C_MummyAIParams	1766	1770	MUMMY_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	21	Fn021_Mummy	0x005F2850	1	attack chance pct		
+D2C_MummyAIParams	1766	1771	MUMMY_AI_PARAM_ATTACK_1_OR_2_CHANCE_PCT	3	aip4	21	Fn021_Mummy	0x005F2850	1	attack 1 or 2 chance pct		
+D2C_MummyAIParams	1766	1772	MUMMY_AI_PARAM_STALL_DURATION	4	aip5	21	Fn021_Mummy	0x005F2850	2	stall duration		
+D2C_GreatMummyAIParams	1814	1816	GREATMUMMY_AI_PARAM_MELEE_BREATHE_CHANCE_PCT	0	aip1	22	Fn022_GreaterMummy	0x005F2B10	2	melee breathe chance pct		
+D2C_GreatMummyAIParams	1814	1817	GREATMUMMY_AI_PARAM_RAISE_CHANCE_PCT	1	aip2	22	Fn022_GreaterMummy	0x005F2B10	1	raise chance pct		
+D2C_GreatMummyAIParams	1814	1818	GREATMUMMY_AI_PARAM_HEAL_CHANCE_PCT	2	aip3	22	Fn022_GreaterMummy	0x005F2B10	1	heal chance pct		
+D2C_GreatMummyAIParams	1814	1819	GREATMUMMY_AI_PARAM_SHOOT_CHANCE_PCT	3	aip4	22	Fn022_GreaterMummy	0x005F2B10	1	shoot chance pct		
+D2C_GreatMummyAIParams	1814	1820	GREATMUMMY_AI_PARAM_RAISE_RANGE	4	aip5	22	Fn022_GreaterMummy	0x005F2B10	4	raise range	agree: recon T22 step 3 bound aip(5) squared	
+D2C_VultureAIParams	1950	1952	VULTURE_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	23	Fn023_Vulture	0x005F3170	1	attack chance pct		
+D2C_VultureAIParams	1950	1953	VULTURE_AI_PARAM_STALL_DURATION	1	aip2	23	Fn023_Vulture	0x005F3170	2	stall duration		
+D2C_VultureAIParams	1950	1954	VULTURE_AI_PARAM_WOUNDED_PCT	2	aip3	23	Fn023_Vulture	0x005F3170	1	wounded pct		
+D2C_VultureAIParams	1950	1955	VULTURE_AI_PARAM_CIRCLE_CHANCE_PCT	3	aip4	23	Fn023_Vulture	0x005F3170	1	circle chance pct		
+D2C_VultureAIParams	1950	1956	VULTURE_AI_PARAM_MOVE_CHANCE_PCT	4	aip5	23	Fn023_Vulture	0x005F3170	1	move chance pct		
+D2C_MosquitoAIParams	2205	2207	MOSQUITO_AI_PARAM_MIN_SUCK_LOOP	0	aip1	none	none	none	0	min suck loop		
+D2C_MosquitoAIParams	2205	2208	MOSQUITO_AI_PARAM_SUCK_LOOP_RNG	1	aip2	none	none	none	0	suck loop rng		
+D2C_MosquitoAIParams	2205	2209	MOSQUITO_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	24	Fn024_Mosquito	0x005F3730	1	attack chance pct		
+D2C_MosquitoAIParams	2205	2210	MOSQUITO_AI_PARAM_SUCK_OR_ATTACK_CHANCE_PCT	3	aip4	24	Fn024_Mosquito	0x005F3730	1	suck or attack chance pct		
+D2C_MosquitoAIParams	2205	2211	MOSQUITO_AI_PARAM_MAX_AMBIENT_LOOP	4	aip5	24	Fn024_Mosquito	0x005F3730	1	max ambient loop		
+D2C_WillowispAIParams	2302	2304	WILLOWISP_AI_PARAM_CAST_CHANCE_PCT	0	aip1	none	none	none	0	cast chance pct		
+D2C_WillowispAIParams	2302	2305	WILLOWISP_AI_PARAM_MELEE_CHANCE_PCT	1	aip2	none	none	none	0	melee chance pct		
+D2C_WillowispAIParams	2302	2306	WILLOWISP_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	none	none	none	0	approach chance pct		
+D2C_ArachAIParams	2688	2690	ARACH_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	26	Fn026_Arach	0x005F4510	3	attack chance pct	agree: recon R26 aip(1) chance of A1 in melee range	
+D2C_ArachAIParams	2688	2691	ARACH_AI_PARAM_CIRCLE_IN_MELEE_CHANCE_PCT	1	aip2	none	none	none	0	circle in melee chance pct		
+D2C_ArachAIParams	2688	2692	ARACH_AI_PARAM_ENGAGE_CHANCE_PCT	2	aip3	26	Fn026_Arach	0x005F4510	2	engage chance pct		
+D2C_ArachAIParams	2688	2693	ARACH_AI_PARAM_RUN_DISTANCE	3	aip4	26	Fn026_Arach	0x005F4510	1	run distance		
+D2C_ArachAIParams	2688	2694	ARACH_AI_PARAM_HURT_PCT	4	aip5	26	Fn026_Arach	0x005F4510	1	hurt pct		
+D2C_ThornHulkAIParams	2811	2813	THORNHULK_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	none	none	none	0	attack chance pct		
+D2C_ThornHulkAIParams	2811	2814	THORNHULK_AI_PARAM_ATTACK_2_OR_1_CHANCE_PCT	1	aip2	27	Fn027_ThornHulk	0x005F4850	1	attack 2 or 1 chance pct		
+D2C_ThornHulkAIParams	2811	2815	THORNHULK_AI_PARAM_CIRCLE_IN_MELEE_CHANCE_PCT	2	aip3	27	Fn027_ThornHulk	0x005F4850	1	circle in melee chance pct		
+D2C_ThornHulkAIParams	2811	2816	THORNHULK_AI_PARAM_FRENZY_CHANCE_PCT	3	aip4	27	Fn027_ThornHulk	0x005F4850	1	frenzy chance pct		
+D2C_ThornHulkAIParams	2811	2817	THORNHULK_AI_PARAM_FRENZY_SPEED	4	aip5	27	Fn027_ThornHulk	0x005F4850	2	frenzy speed		
+D2C_ThornHulkAIParams	2811	2818	THORNHULK_AI_PARAM_CONSECUTIVE_ATTACK2	5	aip6	27	Fn027_ThornHulk	0x005F4850	1	consecutive attack2		
+D2C_VampireAIParams	2890	2892	VAMPIRE_AI_PARAM_MELEE_CHANCE_PCT	0	aip1	28	Fn028_Vampire	0x005F4A70	1	melee chance pct	agree: recon T28 step 6 melee draws D100() < aip(1)	
+D2C_VampireAIParams	2890	2893	VAMPIRE_AI_PARAM_CAST_CHANCE_PCT	1	aip2	28	Fn028_Vampire	0x005F4A70	1	cast chance pct	agree: recon T28 step 7 ranged draw against aip(2)	
+D2C_VampireAIParams	2890	2894	VAMPIRE_AI_PARAM_ACTIVE_DISTANCE	2	aip3	28	Fn028_Vampire	0x005F4A70	2	active distance		
+D2C_VampireAIParams	2890	2895	VAMPIRE_AI_PARAM_UPGRADE_CAST_CHANCE_PCT	3	aip4	28	Fn028_Vampire	0x005F4A70	4	upgrade cast chance pct		
+D2C_VampireAIParams	2890	2896	VAMPIRE_AI_PARAM_SPELL_FLAGS	4	aip5	28	Fn028_Vampire	0x005F4A70	1	spell flags	agree: recon T28 skill flags from aip(5) bits 0,1,2 (Pair, Skill2, Skill3)	
+D2C_BatDemonAIParams	3156	3158	BATDEMON_AI_PARAM_HURT_PCT	0	aip1	29	Fn029_BatDemon	0x005F5040	2	hurt pct		
+D2C_BatDemonAIParams	3156	3159	BATDEMON_AI_PARAM_DISENGAGE_ON_HIT_CHANCE_PCT	1	aip2	29	Fn029_BatDemon	0x005F5040	1	disengage on hit chance pct		
+D2C_BatDemonAIParams	3156	3160	BATDEMON_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	29	Fn029_BatDemon	0x005F5040	1	attack chance pct		
+D2C_BatDemonAIParams	3156	3161	BATDEMON_AI_PARAM_LIGHTNING_OR_ATTACK_1_CHANCE_PCT	3	aip4	29	Fn029_BatDemon	0x005F5040	1	lightning or attack 1 chance pct		
+D2C_BatDemonAIParams	3156	3162	BATDEMON_AI_PARAM_REGEN_ROOSTED	4	aip5	29	Fn029_BatDemon	0x005F5040	1	regen roosted		
+D2C_FetishAIParams	3312	3314	FETISH_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	30	Fn030_Fetish	0x005F53E0	2	attack chance pct		
+D2C_FetishAIParams	3312	3315	FETISH_AI_PARAM_STALL_DURATION	1	aip2	30	Fn030_Fetish	0x005F53E0	1	stall duration		
+D2C_FetishAIParams	3312	3316	FETISH_AI_PARAM_ATTACK_LOOP	2	aip3	30	Fn030_Fetish	0x005F53E0	1	attack loop		
+D2C_FetishAIParams	3312	3317	FETISH_AI_PARAM_WEAK_PCT	3	aip4	30	Fn030_Fetish	0x005F53E0	1	weak pct		
+D2C_HellMeteorAIParams	3435	3437	HELLMETEOR_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	33	Fn033_HellMeteor	0x005F56D0	1	attack chance pct		
+D2C_HellMeteorAIParams	3435	3438	HELLMETEOR_AI_PARAM_STALL_DURATION	1	aip2	33	Fn033_HellMeteor	0x005F56D0	1	stall duration		
+D2C_HellMeteorAIParams	3435	3439	HELLMETEOR_AI_PARAM_RANGE	2	aip3	33	Fn033_HellMeteor	0x005F56D0	1	range		
+D2C_AndarielAIParams	3460	3462	ANDARIEL_AI_PARAM_SPRAY_IN_MELEE_CHANCE_PCT	0	aip1	34	Fn034_Andariel	0x005F5830	1	spray in melee chance pct		
+D2C_AndarielAIParams	3460	3463	ANDARIEL_AI_PARAM_STALL_CHANCE_PCT	1	aip2	34	Fn034_Andariel	0x005F5830	1	stall chance pct		
+D2C_AndarielAIParams	3460	3464	ANDARIEL_AI_PARAM_FIRE_OR_ENGAGE_CHANCE_PCT	2	aip3	34	Fn034_Andariel	0x005F5830	1	fire or engage chance pct		
+D2C_AndarielAIParams	3460	3465	ANDARIEL_AI_PARAM_SPRAY_FROM_DISTANCE_CHANCE_PCT	3	aip4	34	Fn034_Andariel	0x005F5830	1	spray from distance chance pct		
+D2C_CorruptArcherAIParams	3510	3512	CORRUPTARCHER_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	35	Fn035_CorruptArcher	0x005F5A20	1	approach chance pct		
+D2C_CorruptArcherAIParams	3510	3513	CORRUPTARCHER_AI_PARAM_SHOOT_CHANCE_PCT	1	aip2	35	Fn035_CorruptArcher	0x005F5A20	1	shoot chance pct		
+D2C_CorruptArcherAIParams	3510	3514	CORRUPTARCHER_AI_PARAM_STALL_DURATION	2	aip3	35	Fn035_CorruptArcher	0x005F5A20	2	stall duration		
+D2C_CorruptArcherAIParams	3510	3515	CORRUPTARCHER_AI_PARAM_RUN_CHANCE_PCT	3	aip4	35	Fn035_CorruptArcher	0x005F5A20	1	run chance pct		
+D2C_CorruptArcherAIParams	3510	3516	CORRUPTARCHER_AI_PARAM_ALWAYS_RUN_DISTANCE	4	aip5	35	Fn035_CorruptArcher	0x005F5A20	2	always run distance		
+D2C_CorruptArcherAIParams	3510	3517	CORRUPTARCHER_AI_PARAM_USE_SKILL_2_CHANCE_PCT	5	aip6	35	Fn035_CorruptArcher	0x005F5A20	1	use skill 2 chance pct		
+D2C_CorruptArcherAIParams	3510	3518	CORRUPTARCHER_AI_PARAM_USE_SKILL_3_CHANCE_PCT	6	aip7	35	Fn035_CorruptArcher	0x005F5A20	1	use skill 3 chance pct		yes
+D2C_CorruptArcherAIParams	3510	3519	CORRUPTARCHER_AI_PARAM_WALK_TOW_DISTANCE	7	aip8	35	Fn035_CorruptArcher	0x005F5A20	3	walk tow distance		
+D2C_CorruptLancerAIParams	3598	3600	CORRUPTLANCER_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	36	Fn036_CorruptLancer	0x005F5D50	1	approach chance pct		yes
+D2C_CorruptLancerAIParams	3598	3601	CORRUPTLANCER_AI_PARAM_ATTACK_CHANCE_PCT	1	aip2	36	Fn036_CorruptLancer	0x005F5D50	1	attack chance pct		
+D2C_CorruptLancerAIParams	3598	3602	CORRUPTLANCER_AI_PARAM_STALL_DURATION	2	aip3	36	Fn036_CorruptLancer	0x005F5D50	2	stall duration		
+D2C_CorruptLancerAIParams	3598	3603	CORRUPTLANCER_AI_PARAM_RUN_CHANCE_PCT	3	aip4	36	Fn036_CorruptLancer	0x005F5D50	1	run chance pct		
+D2C_CorruptLancerAIParams	3598	3604	CORRUPTLANCER_AI_PARAM_ALWAYS_RUN_DISTANCE	4	aip5	36	Fn036_CorruptLancer	0x005F5D50	1	always run distance		
+D2C_CorruptLancerAIParams	3598	3605	CORRUPTLANCER_AI_PARAM_USE_SKILL_1_CHANCE_PCT	5	aip6	36	Fn036_CorruptLancer	0x005F5D50	1	use skill 1 chance pct		
+D2C_CorruptLancerAIParams	3598	3606	CORRUPTLANCER_AI_PARAM_USE_SKILL_2_CHANCE_PCT	6	aip7	36	Fn036_CorruptLancer	0x005F5D50	1	use skill 2 chance pct		
+D2C_CorruptLancerAIParams	3598	3607	CORRUPTLANCER_AI_PARAM_USE_SKILL_3_CHANCE_PCT	7	aip8	36	Fn036_CorruptLancer	0x005F5D50	1	use skill 3 chance pct		
+D2C_SkeletonBowAIParams	3670	3672	SKELETONBOW_AI_PARAM_SHOOT_CHANCE_PCT	0	aip1	37	Fn037_SkeletonBow	0x005F6070	1	shoot chance pct		
+D2C_SkeletonBowAIParams	3670	3673	SKELETONBOW_AI_PARAM_STALL_DURATION	1	aip2	37	Fn037_SkeletonBow	0x005F6070	1	stall duration		
+D2C_SkeletonBowAIParams	3670	3674	SKELETONBOW_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	37	Fn037_SkeletonBow	0x005F6070	1	approach chance pct		
+D2C_SkeletonBowAIParams	3670	3675	SKELETONBOW_AI_PARAM_WALK_STEPS	3	aip4	37	Fn037_SkeletonBow	0x005F6070	1	walk steps		
+D2C_SkeletonBowAIParams	3670	3676	SKELETONBOW_AI_PARAM_TARGET_DISTANCE	4	aip5	37	Fn037_SkeletonBow	0x005F6070	1	target distance		
+D2C_MaggotLarvaAIParams	3723	3725	MAGGOTLARVA_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	38	Fn038_MaggotLarva	0x005F6220	1	attack chance pct		
+D2C_MaggotLarvaAIParams	3723	3726	MAGGOTLARVA_AI_PARAM_ATTACK_RECOVERY_DURATION	1	aip2	38	Fn038_MaggotLarva	0x005F6220	1	attack recovery duration		
+D2C_MaggotLarvaAIParams	3723	3727	MAGGOTLARVA_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	38	Fn038_MaggotLarva	0x005F6220	1	approach chance pct		
+D2C_MaggotLarvaAIParams	3723	3728	MAGGOTLARVA_AI_PARAM_STALL_DURATION	3	aip4	38	Fn038_MaggotLarva	0x005F6220	1	stall duration		
+D2C_MaggotLarvaAIParams	3723	3729	MAGGOTLARVA_AI_PARAM_CIRCLE_CHANCE_PCT	4	aip5	none	none	none	0	circle chance pct [unused]		
+D2C_PinHeadAIParams	3762	3764	PINHEAD_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	39	Fn039_PinHead	0x005F6340	1	attack chance pct		
+D2C_PinHeadAIParams	3762	3765	PINHEAD_AI_PARAM_ATTACK_STALL_DURATION	1	aip2	39	Fn039_PinHead	0x005F6340	1	attack stall duration		
+D2C_PinHeadAIParams	3762	3766	PINHEAD_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	39	Fn039_PinHead	0x005F6340	1	approach chance pct		
+D2C_PinHeadAIParams	3762	3767	PINHEAD_AI_PARAM_IDLE_STALL_DURATION	3	aip4	39	Fn039_PinHead	0x005F6340	1	idle stall duration		
+D2C_PinHeadAIParams	3762	3768	PINHEAD_AI_PARAM_SMITE_CHANCE_PCT	4	aip5	39	Fn039_PinHead	0x005F6340	1	smite chance pct		
+D2C_PinHeadAIParams	3762	3769	PINHEAD_AI_PARAM_SKILL2_CHANCE_PCT	5	aip6	39	Fn039_PinHead	0x005F6340	1	skill2 chance pct [Unused in original game, skill not set]		
+D2C_MaggotEggAIParams	3812	3814	MAGGOTEGG_AI_PARAM_STALL_DURATION	0	aip1	40	Fn040_MaggotEgg	0x005F6530	3	stall duration		
+D2C_MaggotEggAIParams	3812	3815	MAGGOTEGG_AI_PARAM_HATCH_CHANCE_PCT	1	aip2	40	Fn040_MaggotEgg	0x005F6530	1	hatch chance pct		
+D2C_FoulCrowNestAIParams	3856	3858	FOULCROWNEST_AI_PARAM_SPAWN_INTERVAL	0	aip1	43	Fn043_FoulCrowNest	0x005F6650	1	spawn interval		
+D2C_FoulCrowNestAIParams	3856	3859	FOULCROWNEST_AI_PARAM_NUM_TO_SPAWN	2	aip3	43	Fn043_FoulCrowNest	0x005F6650	1	num to spawn		
+D2C_DurielAIParams	3903	3905	DURIEL_AI_PARAM_HOLY_FREEZE_LEVEL	0	aip1	44	Fn044_Duriel	0x005F67B0	1	holy freeze level		
+D2C_DurielAIParams	3903	3906	DURIEL_AI_PARAM_SMITE_CHANCE_PCT	1	aip2	44	Fn044_Duriel	0x005F67B0	1	smite chance pct		
+D2C_DurielAIParams	3903	3907	DURIEL_AI_PARAM_JAB_CHANCE_PCT	2	aip3	44	Fn044_Duriel	0x005F67B0	1	jab chance pct		
+D2C_DurielAIParams	3903	3908	DURIEL_AI_PARAM_ATTACK2_CHANCE_PCT	3	aip4	44	Fn044_Duriel	0x005F67B0	1	attack2 chance pct		
+D2C_DurielAIParams	3903	3909	DURIEL_AI_PARAM_CHARGE_CHANCE_PCT	4	aip5	44	Fn044_Duriel	0x005F67B0	1	charge chance pct		
+D2C_SarcophagusAIParams	3954	3956	SARCOPHAGUS_AI_PARAM_SPAWN_INTERVAL	0	aip1	45	Fn045_Sarcophagus	0x005F6A10	1	spawn interval		
+D2C_SarcophagusAIParams	3954	3957	SARCOPHAGUS_AI_PARAM_NUM_TO_SPAWN	2	aip3	45	Fn045_Sarcophagus	0x005F6A10	1	num to spawn		
+D2C_ElementalBeastAIParams	3997	3999	ELEMENTALBEAST_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	46	Fn046_ElementalBeast	0x005F6B70	1	approach chance pct		
+D2C_ElementalBeastAIParams	3997	4000	ELEMENTALBEAST_AI_PARAM_ACTIVATION_DISTANCE	1	aip2	46	Fn046_ElementalBeast	0x005F6B70	1	activation distance		
+D2C_ElementalBeastAIParams	3997	4001	ELEMENTALBEAST_AI_PARAM_STALL_DURATION	2	aip3	46	Fn046_ElementalBeast	0x005F6B70	1	stall duration		
+D2C_FlyingScimitarAIParams	4049	4051	FLYINGSCIMITAR_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	47	Fn047_FlyingScimitar	0x005F6CA0	2	approach chance pct		
+D2C_FlyingScimitarAIParams	4049	4052	FLYINGSCIMITAR_AI_PARAM_ATTACK_CHANCE_PCT	1	aip2	47	Fn047_FlyingScimitar	0x005F6CA0	1	attack chance pct		
+D2C_FlyingScimitarAIParams	4049	4053	FLYINGSCIMITAR_AI_PARAM_STALL_DURATION	2	aip3	47	Fn047_FlyingScimitar	0x005F6CA0	1	stall duration		
+D2C_FlyingScimitarAIParams	4049	4054	FLYINGSCIMITAR_AI_PARAM_CIRCLE_CHANCE_PCT	3	aip4	47	Fn047_FlyingScimitar	0x005F6CA0	1	circle chance pct		
+D2C_ZakarumZealotAIParams	4093	4095	ZAKARUMZEALOT_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	48	Fn048_ZakarumZealot	0x005F6E60	1	attack chance pct		
+D2C_ZakarumZealotAIParams	4093	4096	ZAKARUMZEALOT_AI_PARAM_ATTACK2_CHANCE_PCT	1	aip2	48	Fn048_ZakarumZealot	0x005F6E60	1	attack2 chance pct		
+D2C_ZakarumZealotAIParams	4093	4097	ZAKARUMZEALOT_AI_PARAM_HURT_PCT	2	aip3	48	Fn048_ZakarumZealot	0x005F6E60	1	hurt pct		
+D2C_ZakarumZealotAIParams	4093	4098	ZAKARUMZEALOT_AI_PARAM_RUN_CHANCE_PCT	3	aip4	48	Fn048_ZakarumZealot	0x005F6E60	1	run chance pct		
+D2C_ZakarumPriestAIParams	4223	4225	ZAKARUMPRIEST_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	49	Fn049_ZakarumPriest	0x005F72D0	2	attack chance pct		
+D2C_ZakarumPriestAIParams	4223	4226	ZAKARUMPRIEST_AI_PARAM_BLIZZARD_CHANCE_PCT	1	aip2	49	Fn049_ZakarumPriest	0x005F72D0	2	blizzard chance pct		
+D2C_ZakarumPriestAIParams	4223	4227	ZAKARUMPRIEST_AI_PARAM_LIGHTNING_CHANCE_PCT	2	aip3	49	Fn049_ZakarumPriest	0x005F72D0	1	lightning chance pct		
+D2C_ZakarumPriestAIParams	4223	4228	ZAKARUMPRIEST_AI_PARAM_CAST_CHANCE_PCT	3	aip4	49	Fn049_ZakarumPriest	0x005F72D0	1	cast chance pct		
+D2C_ZakarumPriestAIParams	4223	4229	ZAKARUMPRIEST_AI_PARAM_SPELL_TIMER	4	aip5	49	Fn049_ZakarumPriest	0x005F72D0	3	spell timer		
+D2C_ZakarumPriestAIParams	4223	4230	ZAKARUMPRIEST_AI_PARAM_HEAL_RANGE	5	aip6	49	Fn049_ZakarumPriest	0x005F72D0	2	heal range		
+D2C_MephistoAIParams	4369	4371	MEPHISTO_AI_PARAM_STATE_2_OR_3_CHANCE_PCT	0	aip1	50;146	Fn050_Mephisto;Fn146_UberMephisto	0x005F78B0;0x005F81C0	2	state 2 or 3 chance pct		
+D2C_MephistoAIParams	4369	4372	MEPHISTO_AI_PARAM_1	1	aip2	none	none	none	0	1		
+D2C_MephistoAIParams	4369	4373	MEPHISTO_AI_PARAM_2	2	aip3	none	none	none	0	2		
+D2C_FrogDemonAIParams	5048	5050	FROGDEMON_AI_PARAM_ATTACK_MELEE_CHANCE_PCT	0	aip1	52	Fn052_FrogDemon	0x005F8260	1	attack melee chance pct		
+D2C_FrogDemonAIParams	5048	5051	FROGDEMON_AI_PARAM_SHOOT_MELEE_CHANCE_PCT	1	aip2	52	Fn052_FrogDemon	0x005F8260	1	shoot melee chance pct		
+D2C_FrogDemonAIParams	5048	5052	FROGDEMON_AI_PARAM_CIRCLE_MELEE_CHANCE_PCT	2	aip3	52	Fn052_FrogDemon	0x005F8260	1	circle melee chance pct		
+D2C_FrogDemonAIParams	5048	5053	FROGDEMON_AI_PARAM_CIRCLE_RANGED_CHANCE_PCT	3	aip4	52	Fn052_FrogDemon	0x005F8260	2	circle ranged chance pct		
+D2C_FrogDemonAIParams	5048	5054	FROGDEMON_AI_PARAM_SHOOT_CHANCE_PCT	4	aip5	52	Fn052_FrogDemon	0x005F8260	1	shoot chance pct		
+D2C_FrogDemonAIParams	5048	5055	FROGDEMON_AI_PARAM_SHOOT_DISTANCE	5	aip6	52	Fn052_FrogDemon	0x005F8260	1	shoot distance		
+D2C_FrogDemonAIParams	5048	5056	FROGDEMON_AI_PARAM_STALL_DURATION	6	aip7	52	Fn052_FrogDemon	0x005F8260	1	stall duration		
+D2C_FrogDemonAIParams	5048	5057	FROGDEMON_AI_PARAM_EMERGE_DISTANCE	7	aip8	52	Fn052_FrogDemon	0x005F8260	1	emerge distance		
+D2C_SummonerAIParams	5189	5191	SUMMONER_AI_PARAM_CAST_CHANCE_PCT	0	aip1	53	Fn053_Summoner	0x005F85C0	1	cast chance pct		
+D2C_SummonerAIParams	5189	5192	SUMMONER_AI_PARAM_WEAKEN_CHANCE_PCT	1	aip2	53	Fn053_Summoner	0x005F85C0	1	weaken chance pct		
+D2C_SummonerAIParams	5189	5193	SUMMONER_AI_PARAM_PREF_ELEMENT_CHANCE_PCT	2	aip3	53	Fn053_Summoner	0x005F85C0	1	pref element chance pct		
+D2C_SummonerAIParams	5189	5194	SUMMONER_AI_PARAM_NOVA_TIMER	3	aip4	53	Fn053_Summoner	0x005F85C0	2	nova timer		
+D2C_SummonerAIParams	5189	5195	SUMMONER_AI_PARAM_FIREWALL_TIMER	4	aip5	53	Fn053_Summoner	0x005F85C0	1	firewall timer		
+D2C_SummonerAIParams	5189	5196	SUMMONER_AI_PARAM_WALK_AWAY_CHANCE_PCT	5	aip6	53	Fn053_Summoner	0x005F85C0	1	walk away chance pct		
+D2C_SummonerAIParams	5189	5197	SUMMONER_AI_PARAM_NOVA_DISTANCE	6	aip7	53	Fn053_Summoner	0x005F85C0	2	nova distance		
+D2C_SummonerAIParams	5189	5198	SUMMONER_AI_PARAM_MISSILE_DISTANCE	7	aip8	53	Fn053_Summoner	0x005F85C0	2	missile distance		
+D2C_IzualAIParams	5283	5285	IZUAL_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	55;144	Fn055_Izual;Fn144_UberIzual	0x005F89B0;0x005F8C80	2	attack chance pct		
+D2C_IzualAIParams	5283	5286	IZUAL_AI_PARAM_ENGAGE_CHANCE_PCT	1	aip2	55;144	Fn055_Izual;Fn144_UberIzual	0x005F89B0;0x005F8C80	2	engage chance pct		
+D2C_IzualAIParams	5283	5287	IZUAL_AI_PARAM_NOVA_AT_RANGE_CHANCE_PCT	2	aip3	55;144	Fn055_Izual;Fn144_UberIzual	0x005F89B0;0x005F8C80	2	nova at range chance pct		
+D2C_IzualAIParams	5283	5288	IZUAL_AI_PARAM_NOVA_IN_MELEE_CHANCE_PCT	3	aip4	55;144	Fn055_Izual;Fn144_UberIzual	0x005F89B0;0x005F8C80	2	nova in melee chance pct		
+D2C_IzualAIParams	5283	5289	IZUAL_AI_PARAM_POST_NOVA_DOLDRUMS	4	aip5	55;144	Fn055_Izual;Fn144_UberIzual	0x005F89B0;0x005F8C80	4	post nova doldrums		
+D2C_IzualAIParams	5283	5290	IZUAL_AI_PARAM_NUM_SWINGS	5	aip6	55;144	Fn055_Izual;Fn144_UberIzual	0x005F89B0;0x005F8C80	4	num swings		
+D2C_TentacleAIParams	5479	5481	TENTACLE_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	56;57	Fn056_Tentacle;Fn057_TentacleHead	0x005F8F80;0x005F9270	3	attack chance pct		
+D2C_TentacleAIParams	5479	5482	TENTACLE_AI_PARAM_SUBMERGE_CHANCE_PCT	1	aip2	56	Fn056_Tentacle	0x005F8F80	1	submerge chance pct		
+D2C_TentacleAIParams	5479	5483	TENTACLE_AI_PARAM_SUBMERGE_DURATION_SECONDS	2	aip3	56;57	Fn056_Tentacle;Fn057_TentacleHead	0x005F8F80;0x005F9270	5	submerge duration seconds		
+D2C_TentacleAIParams	5479	5484	TENTACLE_AI_PARAM_EMERGE_DURATION_SECONDS	3	aip4	56;57	Fn056_Tentacle;Fn057_TentacleHead	0x005F8F80;0x005F9270	2	emerge duration seconds		
+D2C_TentacleAIParams	5479	5485	TENTACLE_AI_PARAM_STALL_DURATION	4	aip5	56;57	Fn056_Tentacle;Fn057_TentacleHead	0x005F8F80;0x005F9270	4	stall duration		
+D2C_TentacleAIParams	5479	5486	TENTACLE_AI_PARAM_ACTIVE_DISTANCE	5	aip6	56;57	Fn056_Tentacle;Fn057_TentacleHead	0x005F8F80;0x005F9270	4	active distance		
+D2C_GargoyleTrapAIParams	5634	5636	GORGOYLETRAP_AI_PARAM_SHOOT_DISTANCE	0	aip1	63	Fn063_GargoyleTrap	0x005F9490	1	shoot distance		
+D2C_GargoyleTrapAIParams	5634	5637	GORGOYLETRAP_AI_PARAM_SHOOT_CHANCE_PCT	1	aip2	63	Fn063_GargoyleTrap	0x005F9490	1	shoot chance pct		
+D2C_GargoyleTrapAIParams	5634	5638	GORGOYLETRAP_AI_PARAM_FIRE_RECOVERY	2	aip3	63	Fn063_GargoyleTrap	0x005F9490	1	fire recovery		
+D2C_GargoyleTrapAIParams	5634	5639	GORGOYLETRAP_AI_PARAM_STALL_DURATION	3	aip4	63	Fn063_GargoyleTrap	0x005F9490	1	stall duration		
+D2C_SkeletonMageAIParams	5695	5697	SKELETONMAGE_AI_PARAM_SHOOT_CHANCE_PCT	0	aip1	64	Fn064_SkeletonMage	0x005F96C0	1	shoot chance pct		
+D2C_SkeletonMageAIParams	5695	5698	SKELETONMAGE_AI_PARAM_APPROACH_DISTANCE	1	aip2	64	Fn064_SkeletonMage	0x005F96C0	4	approach distance	agree: recon T64 walk-stop distance is low byte of aip2 (width detail recon only)	
+D2C_SkeletonMageAIParams	5695	5699	SKELETONMAGE_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	64	Fn064_SkeletonMage	0x005F96C0	2	approach chance pct		
+D2C_SkeletonMageAIParams	5695	5700	SKELETONMAGE_AI_PARAM_TOO_CLOSE_DISTANCE	3	aip4	64	Fn064_SkeletonMage	0x005F96C0	1	too close distance		
+D2C_SkeletonMageAIParams	5695	5701	SKELETONMAGE_AI_PARAM_WALK_AWAY_CHANCE_PCT	4	aip5	64	Fn064_SkeletonMage	0x005F96C0	1	walk away chance pct		
+D2C_SkeletonMageAIParams	5695	5702	SKELETONMAGE_AI_PARAM_FIRE_DIST	5	aip6	64	Fn064_SkeletonMage	0x005F96C0	1	fire dist		
+D2C_SkeletonMageAIParams	5695	5703	SKELETONMAGE_AI_PARAM_CIRCLE_CHANCE_PCT	6	aip7	64	Fn064_SkeletonMage	0x005F96C0	1	circle chance pct		
+D2C_SkeletonMageAIParams	5695	5704	SKELETONMAGE_AI_PARAM_STALL_DURATION	7	aip8	64	Fn064_SkeletonMage	0x005F96C0	1	stall duration		
+D2C_FetishShamanAIParams	5770	5772	FETISHSHAMAN_AI_PARAM_HEAL_CHANCE_PCT	0	aip1	65	Fn065_FetishShaman	0x005F9A80	1	heal chance pct		
+D2C_FetishShamanAIParams	5770	5773	FETISHSHAMAN_AI_PARAM_HEAL_CAPABILITY	1	aip2	65	Fn065_FetishShaman	0x005F9A80	1	heal capability		
+D2C_FetishShamanAIParams	5770	5774	FETISHSHAMAN_AI_PARAM_HEAL_RANGE	2	aip3	65	Fn065_FetishShaman	0x005F9A80	1	heal range		
+D2C_FetishShamanAIParams	5770	5775	FETISHSHAMAN_AI_PARAM_CIRCLE_CHANCE_PCT	3	aip4	65	Fn065_FetishShaman	0x005F9A80	1	circle chance pct		
+D2C_FetishShamanAIParams	5770	5776	FETISHSHAMAN_AI_PARAM_HEAL_SEARCH_RANGE	4	aip5	65	Fn065_FetishShaman	0x005F9A80	2	heal search range		
+D2C_SandMaggotQueenAIParams	5907	5909	SANDMAGGOTQUEEN_AI_PARAM_MAX_SPAWN	0	aip1	66	Fn066_SandMaggotQueen	0x005F9CF0	1	max spawn		
+D2C_SandMaggotQueenAIParams	5907	5910	SANDMAGGOTQUEEN_AI_PARAM_DELAY	1	aip2	66	Fn066_SandMaggotQueen	0x005F9CF0	3	delay		
+D2C_VileMotherAIParams	5957	5959	VILEMOTHER_AI_PARAM_MAX_SPAWN	0	aip1	68	Fn068_VileMother	0x005FA010	2	max spawn		
+D2C_VileMotherAIParams	5957	5960	VILEMOTHER_AI_PARAM_MAX_AT_ONCE	1	aip2	68	Fn068_VileMother	0x005FA010	1	max at once		
+D2C_VileMotherAIParams	5957	5961	VILEMOTHER_AI_PARAM_SPAWN_CHANCE_PCT	2	aip3	68	Fn068_VileMother	0x005FA010	1	spawn chance pct		
+D2C_VileMotherAIParams	5957	5962	VILEMOTHER_AI_PARAM_ATTACK_CHANCE_PCT	3	aip4	68	Fn068_VileMother	0x005FA010	1	attack chance pct		
+D2C_VileMotherAIParams	5957	5963	VILEMOTHER_AI_PARAM_APPROACH_CHANCE_PCT	4	aip5	68	Fn068_VileMother	0x005FA010	1	approach chance pct		
+D2C_VileMotherAIParams	5957	5964	VILEMOTHER_AI_PARAM_CIRCLE_CHANCE_PCT	5	aip6	68	Fn068_VileMother	0x005FA010	1	circle chance pct		
+D2C_VileMotherAIParams	5957	5965	VILEMOTHER_AI_PARAM_STALL_DURATION	6	aip7	68	Fn068_VileMother	0x005FA010	1	stall duration		
+D2C_VileDogAIParams	6055	6057	VILEDOG_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	69	Fn069_VileDog	0x005FA280	1	attack chance pct		
+D2C_VileDogAIParams	6055	6058	VILEDOG_AI_PARAM_STALL_DURATION	1	aip2	69	Fn069_VileDog	0x005FA280	1	stall duration		
+D2C_VileDogAIParams	6055	6059	VILEDOG_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	69	Fn069_VileDog	0x005FA280	1	approach chance pct		
+D2C_FingerMageAIParams	6094	6096	FINGERMAGE_AI_PARAM_ATTACK_CIRCLE_CHANCE_PCT	0	aip1	70	Fn070_FingerMage	0x005FA380	1	attack circle chance pct		
+D2C_FingerMageAIParams	6094	6097	FINGERMAGE_AI_PARAM_CAST_CHANCE_PCT	1	aip2	70	Fn070_FingerMage	0x005FA380	2	cast chance pct		
+D2C_FingerMageAIParams	6094	6098	FINGERMAGE_AI_PARAM_HEALTHY_PCT	2	aip3	70	Fn070_FingerMage	0x005FA380	1	healthy pct		
+D2C_FingerMageAIParams	6094	6099	FINGERMAGE_AI_PARAM_HURT_PCT	3	aip4	70	Fn070_FingerMage	0x005FA380	1	hurt pct		
+D2C_FingerMageAIParams	6094	6100	FINGERMAGE_AI_PARAM_CAST_RANGE	4	aip5	70	Fn070_FingerMage	0x005FA380	2	cast range		
+D2C_FingerMageAIParams	6094	6101	FINGERMAGE_AI_PARAM_MAX_RUN_TRIES	5	aip6	70	Fn070_FingerMage	0x005FA380	1	max run tries		
+D2C_FingerMageAIParams	6094	6102	FINGERMAGE_AI_PARAM_OUT_OF_RANGE	6	aip7	70	Fn070_FingerMage	0x005FA380	1	out of range		
+D2C_FingerMageAIParams	6094	6103	FINGERMAGE_AI_PARAM_MELEE_STALL_DURATION	7	aip8	70	Fn070_FingerMage	0x005FA380	1	melee stall duration		
+D2C_RegurgitatorAIParams	6217	6219	REGURGIGATOR_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	71	Fn071_Regurgitator	0x005FA710	1	attack chance pct		
+D2C_RegurgitatorAIParams	6217	6220	REGURGIGATOR_AI_PARAM_EAT_IN_MELEE_CHANCE_PCT	1	aip2	71	Fn071_Regurgitator	0x005FA710	1	eat in melee chance pct		
+D2C_RegurgitatorAIParams	6217	6221	REGURGIGATOR_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	71	Fn071_Regurgitator	0x005FA710	1	approach chance pct		
+D2C_RegurgitatorAIParams	6217	6222	REGURGIGATOR_AI_PARAM_LOOK_FOR_FOOD_CHANCE_PCT	3	aip4	71	Fn071_Regurgitator	0x005FA710	1	look for food chance pct		
+D2C_RegurgitatorAIParams	6217	6223	REGURGIGATOR_AI_PARAM_LOOK_FOR_FOOD_IN_MELEE_PCT	4	aip5	71	Fn071_Regurgitator	0x005FA710	1	look for food in melee pct		
+D2C_RegurgitatorAIParams	6217	6224	REGURGIGATOR_AI_PARAM_SMELL_DISTANCE	5	aip6	71	Fn071_Regurgitator	0x005FA710	2	smell distance		
+D2C_DoomKnightAIParams	6418	6420	DOOMKNIGHT_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	72	Fn072_DoomKnight	0x005FAA90	1	attack chance pct		
+D2C_DoomKnightAIParams	6418	6421	DOOMKNIGHT_AI_PARAM_MELEE_STALL_DURATION	1	aip2	72	Fn072_DoomKnight	0x005FAA90	1	melee stall duration		
+D2C_DoomKnightAIParams	6418	6422	DOOMKNIGHT_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	72	Fn072_DoomKnight	0x005FAA90	1	approach chance pct		
+D2C_DoomKnightAIParams	6418	6423	DOOMKNIGHT_AI_PARAM_REGULAR_STALL_DURATION	3	aip4	72	Fn072_DoomKnight	0x005FAA90	1	regular stall duration		
+D2C_AbyssKnightAIParams	6451	6453	ABYSSKNIGHT_AI_PARAM_BONE_ARMOR_HP_PCT	0	aip1	73	Fn073_AbyssKnight	0x005FAB80	1	bone armor hp pct		
+D2C_AbyssKnightAIParams	6451	6454	ABYSSKNIGHT_AI_PARAM_BONE_ARMOR_CHANCE_PCT	1	aip2	73	Fn073_AbyssKnight	0x005FAB80	1	bone armor chance pct		
+D2C_AbyssKnightAIParams	6451	6455	ABYSSKNIGHT_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	73	Fn073_AbyssKnight	0x005FAB80	1	attack chance pct		
+D2C_AbyssKnightAIParams	6451	6456	ABYSSKNIGHT_AI_PARAM_MELEE_STALL_DURATION	3	aip4	73	Fn073_AbyssKnight	0x005FAB80	1	melee stall duration		
+D2C_AbyssKnightAIParams	6451	6457	ABYSSKNIGHT_AI_PARAM_NO_FIRE_DISTANCE	4	aip5	73	Fn073_AbyssKnight	0x005FAB80	1	no fire distance		
+D2C_AbyssKnightAIParams	6451	6458	ABYSSKNIGHT_AI_PARAM_FIRE_RECOVERY	5	aip6	73	Fn073_AbyssKnight	0x005FAB80	2	fire recovery		
+D2C_AbyssKnightAIParams	6451	6459	ABYSSKNIGHT_AI_PARAM_APPROACH_CHANCE_PCT	6	aip7	73	Fn073_AbyssKnight	0x005FAB80	1	approach chance pct		
+D2C_AbyssKnightAIParams	6451	6460	ABYSSKNIGHT_AI_PARAM_ACTIVE_DISTANCE	7	aip8	73	Fn073_AbyssKnight	0x005FAB80	1	active distance		
+D2C_OblivionKnightAIParams	6521	6523	OBLIVIONKNIGHT_AI_PARAM_FLEE_RANGE	0	aip1	74	Fn074_OblivionKnight	0x005FAF00	1	flee range		
+D2C_OblivionKnightAIParams	6521	6524	OBLIVIONKNIGHT_AI_PARAM_ENGAGE_RANGE	1	aip2	74	Fn074_OblivionKnight	0x005FAF00	1	engage range		
+D2C_OblivionKnightAIParams	6521	6525	OBLIVIONKNIGHT_AI_PARAM_CURSE_TIMER	2	aip3	74	Fn074_OblivionKnight	0x005FAF00	2	curse timer		
+D2C_OblivionKnightAIParams	6521	6526	OBLIVIONKNIGHT_AI_PARAM_CURSE_CHANCE_PCT	3	aip4	74	Fn074_OblivionKnight	0x005FAF00	1	curse chance pct		
+D2C_OblivionKnightAIParams	6521	6527	OBLIVIONKNIGHT_AI_PARAM_SHOOT_CHANCE_PCT	4	aip5	74	Fn074_OblivionKnight	0x005FAF00	1	shoot chance pct		
+D2C_OblivionKnightAIParams	6521	6528	OBLIVIONKNIGHT_AI_PARAM_BONESPIRIT_CHANCE_PCT	5	aip6	74	Fn074_OblivionKnight	0x005FAF00	1	bonespirit chance pct		
+D2C_OblivionKnightAIParams	6521	6529	OBLIVIONKNIGHT_AI_PARAM_APPROACH_CHANCE_PCT	6	aip7	74	Fn074_OblivionKnight	0x005FAF00	1	approach chance pct		
+D2C_OblivionKnightAIParams	6521	6530	OBLIVIONKNIGHT_AI_PARAM_APPROACH_DISTANCE	7	aip8	74	Fn074_OblivionKnight	0x005FAF00	1	approach distance		
+D2C_QuillMotherAIParams	6664	6666	QUILLMOTHER_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	75	Fn075_QuillMother	0x005FB2A0	1	attack chance pct		
+D2C_QuillMotherAIParams	6664	6667	QUILLMOTHER_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	75	Fn075_QuillMother	0x005FB2A0	1	approach chance pct		
+D2C_QuillMotherAIParams	6664	6668	QUILLMOTHER_AI_PARAM_MELEE_STALL_DURATION	2	aip3	75	Fn075_QuillMother	0x005FB2A0	1	melee stall duration		
+D2C_QuillMotherAIParams	6664	6669	QUILLMOTHER_AI_PARAM_REGULAR_STALL_DURATION	3	aip4	75	Fn075_QuillMother	0x005FB2A0	1	regular stall duration		
+D2C_EvilHoleAIParams	6728	6730	EVILHOLE_AI_PARAM_RUN_TO_SPAWN	0	aip1	76	Fn076_EvilHole	0x005FB410	1	run to spawn		
+D2C_EvilHoleAIParams	6728	6731	EVILHOLE_AI_PARAM_SPAWN_DELAY	1	aip2	76	Fn076_EvilHole	0x005FB410	4	spawn delay		
+D2C_TrapMissileAIParams	6811	6813	TRAPMISSILE_AI_PARAM_DISTANCE	0	aip1	77	Fn077_TrapMissile	0x005FB5B0	1	distance		
+D2C_TrapMissileAIParams	6811	6814	TRAPMISSILE_AI_PARAM_NUM_TO_SHOOT	1	aip2	77	Fn077_TrapMissile	0x005FB5B0	1	num to shoot		
+D2C_TrapMissileAIParams	6811	6815	TRAPMISSILE_AI_PARAM_DELAY	2	aip3	77	Fn077_TrapMissile	0x005FB5B0	1	delay		
+D2C_TrapArrowAIParams	6847	6849	TRAPARROW_AI_PARAM_MIN_DISTANCE	0	aip1	78;79	Fn078_TrapRightArrow;Fn079_TrapLeftArrow	0x005FB6C0;0x005FB7E0	2	min distance		
+D2C_TrapArrowAIParams	6847	6850	TRAPARROW_AI_PARAM_MAX_DISTANCE	1	aip2	78;79	Fn078_TrapRightArrow;Fn079_TrapLeftArrow	0x005FB6C0;0x005FB7E0	2	max distance		
+D2C_TrapArrowAIParams	6847	6851	TRAPARROW_AI_PARAM_DELAY	2	aip3	78;79	Fn078_TrapRightArrow;Fn079_TrapLeftArrow	0x005FB6C0;0x005FB7E0	2	delay		
+D2C_TrapArrowAIParams	6847	6852	TRAPARROW_AI_PARAM_DELAY2	2	aip3	78;79	Fn078_TrapRightArrow;Fn079_TrapLeftArrow	0x005FB6C0;0x005FB7E0	2	delay2		
+D2C_TrapNovaAIParams	6967	6969	TRAPNOVA_AI_PARAM_DISTANCE	0	aip1	80,92	Fn080_092_TrapPoison_TrapNova	0x005FB900	1	distance		
+D2C_TrapNovaAIParams	6967	6970	TRAPNOVA_AI_PARAM_NUM_TIMES	1	aip2	80,92	Fn080_092_TrapPoison_TrapNova	0x005FB900	1	num times		
+D2C_TrapNovaAIParams	6967	6971	TRAPNOVA_AI_PARAM_DELAY	2	aip3	80,92	Fn080_092_TrapPoison_TrapNova	0x005FB900	1	delay		
+D2C_TrapMeleeAIParams	7003	7005	TRAPMELEE_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	87	Fn087_TrapMelee	0x005FBA60	1	attack chance pct		
+D2C_TrapMeleeAIParams	7003	7006	TRAPMELEE_AI_PARAM_STALL_DURATION	1	aip2	87	Fn087_TrapMelee	0x005FBA60	1	stall duration		
+D2C_SpawnerAIParams	7028	7030	SPAWNER_AI_PARAM_NUM_TO_SPAWN	0	aip1	82;83	Fn082_InvisoSpawner;Fn083_MosquitoNest	0x005E0160;0x005E0260	2	num to spawn		
+D2C_SpawnerAIParams	7028	7031	SPAWNER_AI_PARAM_ACTIVATION_DISTANCE	1	aip2	82;83	Fn082_InvisoSpawner;Fn083_MosquitoNest	0x005E0160;0x005E0260	2	activation distance		
+D2C_SpawnerAIParams	7028	7032	SPAWNER_AI_PARAM_DELAY	2	aip3	82;83	Fn082_InvisoSpawner;Fn083_MosquitoNest	0x005E0160;0x005E0260	2	delay		
+D2C_HighPriestAIParams	7133	7135	HIGHPRIEST_AI_PARAM_ENGAGE_CHANCE_PCT	0	aip1	85	Fn085_HighPriest	0x005E0490	1	engage chance pct		
+D2C_HighPriestAIParams	7133	7136	HIGHPRIEST_AI_PARAM_HEAL_AT_RANGE_CHANCE_PCT	1	aip2	85	Fn085_HighPriest	0x005E0490	1	heal at range chance pct		
+D2C_HighPriestAIParams	7133	7137	HIGHPRIEST_AI_PARAM_HEAL_HYDRA_TIMER	2	aip3	85	Fn085_HighPriest	0x005E0490	1	heal hydra timer		
+D2C_HighPriestAIParams	7133	7138	HIGHPRIEST_AI_PARAM_HYDRA_AT_RANGE_CHANCE_PCT	3	aip4	85	Fn085_HighPriest	0x005E0490	1	hydra at range chance pct		
+D2C_HighPriestAIParams	7133	7139	HIGHPRIEST_AI_PARAM_LIGHTNING_AT_RANGE_CHANCE_PCT	4	aip5	85	Fn085_HighPriest	0x005E0490	2	lightning at range chance pct		
+D2C_HighPriestAIParams	7133	7140	HIGHPRIEST_AI_PARAM_DISENGAGE_CHANCE_PCT	5	aip6	85	Fn085_HighPriest	0x005E0490	2	disengage chance pct		
+D2C_HighPriestAIParams	7133	7141	HIGHPRIEST_AI_PARAM_LIGHTNING_ENGAGED_CHANCE_PCT	6	aip7	85	Fn085_HighPriest	0x005E0490	1	lightning engaged chance pct		
+D2C_HighPriestAIParams	7133	7142	HIGHPRIEST_AI_PARAM_RANGE	7	aip8	85	Fn085_HighPriest	0x005E0490	2	range		
+D2C_DesertTurretAIParams	7310	7312	DESERTTURRET_AI_PARAM_SHORT_DELAY	0	aip1	94	Fn094_DesertTurret	0x005E0980	1	short delay		
+D2C_DesertTurretAIParams	7310	7313	DESERTTURRET_AI_PARAM_NUM_SHOTS	1	aip2	none	none	none	0	num shots		
+D2C_DesertTurretAIParams	7310	7314	DESERTTURRET_AI_PARAM_LONG_DELAY	2	aip3	94	Fn094_DesertTurret	0x005E0980	1	long delay		
+D2C_DesertTurretAIParams	7310	7315	DESERTTURRET_AI_PARAM_RANGE	3	aip4	94	Fn094_DesertTurret	0x005E0980	1	range		
+D2C_DesertTurretAIParams	7310	7316	DESERTTURRET_AI_PARAM_SPREAD	4	aip5	94	Fn094_DesertTurret	0x005E0980	2	spread		
+D2C_MegademonAIParams	7416	7418	MEGADEMON_AI_PARAM_INFERNO_RANGED_CHANCE_PCT	0	aip1	89	Fn089_Megademon	0x005E0C80	1	inferno ranged chance pct		
+D2C_MegademonAIParams	7416	7419	MEGADEMON_AI_PARAM_INFERNO_MELEE_CHANCE_PCT	1	aip2	89	Fn089_Megademon	0x005E0C80	1	inferno melee chance pct		
+D2C_MegademonAIParams	7416	7420	MEGADEMON_AI_PARAM_SWING_MELEE_CHANCE_PCT	2	aip3	89	Fn089_Megademon	0x005E0C80	1	swing melee chance pct		
+D2C_MegademonAIParams	7416	7421	MEGADEMON_AI_PARAM_APPROACH_CHANCE_PCT	3	aip4	89	Fn089_Megademon	0x005E0C80	2	approach chance pct		yes
+D2C_MegademonAIParams	7416	7422	MEGADEMON_AI_PARAM_CIRCLE_MELEE_CHANCE_PCT	4	aip5	89	Fn089_Megademon	0x005E0C80	1	circle melee chance pct		
+D2C_MegademonAIParams	7416	7423	MEGADEMON_AI_PARAM_INFERNO_TIMER	5	aip6	89	Fn089_Megademon	0x005E0C80	2	inferno timer		
+D2C_ArcaneTowerAIParams	7514	7516	ARCANETOWER_AI_PARAM_NUM_SKILL_1	0	aip1	93	Fn093_ArcaneTower	0x005E0F60	2	num skill 1		
+D2C_ArcaneTowerAIParams	7514	7517	ARCANETOWER_AI_PARAM_SKILL_1_STALL_DURATION	1	aip2	93	Fn093_ArcaneTower	0x005E0F60	1	skill 1 stall duration		
+D2C_ArcaneTowerAIParams	7514	7518	ARCANETOWER_AI_PARAM_SKILL_1_LONG_DELAY	2	aip3	93	Fn093_ArcaneTower	0x005E0F60	1	skill 1 long delay		
+D2C_ArcaneTowerAIParams	7514	7519	ARCANETOWER_AI_PARAM_NUM_SKILL_2	3	aip4	93	Fn093_ArcaneTower	0x005E0F60	1	num skill 2		
+D2C_ArcaneTowerAIParams	7514	7520	ARCANETOWER_AI_PARAM_SKILL_2_STALL_DURATION	4	aip5	93	Fn093_ArcaneTower	0x005E0F60	1	skill 2 stall duration		
+D2C_ArcaneTowerAIParams	7514	7521	ARCANETOWER_AI_PARAM_SKILL_2_LONG_DELAY	5	aip6	93	Fn093_ArcaneTower	0x005E0F60	1	skill 2 long delay		
+D2C_PantherJavelinAIParams	7573	7575	PANTHERJAVELIN_AI_PARAM_APPROACH_CHANCE_PCT	0	aip1	95	Fn095_PantherJavelin	0x005E1080	1	approach chance pct		
+D2C_PantherJavelinAIParams	7573	7576	PANTHERJAVELIN_AI_PARAM_THROW_CHANCE_PCT	1	aip2	95	Fn095_PantherJavelin	0x005E1080	1	throw chance pct		
+D2C_PantherJavelinAIParams	7573	7577	PANTHERJAVELIN_AI_PARAM_GROUP_DISTANCE	2	aip3	95	Fn095_PantherJavelin	0x005E1080	1	group distance		
+D2C_PantherJavelinAIParams	7573	7578	PANTHERJAVELIN_AI_PARAM_WALK_AWAY_CHANCE_PCT	3	aip4	95	Fn095_PantherJavelin	0x005E1080	1	walk away chance pct		
+D2C_PantherJavelinAIParams	7573	7579	PANTHERJAVELIN_AI_PARAM_STALL_DURATION	4	aip5	95	Fn095_PantherJavelin	0x005E1080	2	stall duration		
+D2C_PantherJavelinAIParams	7573	7580	PANTHERJAVELIN_AI_PARAM_THROW_DISTANCE	5	aip6	95	Fn095_PantherJavelin	0x005E1080	1	throw distance		
+D2C_FetishBlowgunAIParams	7628	7630	FETISHBLOWGUN_AI_PARAM_STAY_IN_RANGE	0	aip1	96	Fn096_FetishBlowgun	0x005E1250	1	stay in range		
+D2C_FetishBlowgunAIParams	7628	7631	FETISHBLOWGUN_AI_PARAM_RUN_AWAY_CHANCE_PCT	1	aip2	96	Fn096_FetishBlowgun	0x005E1250	2	run away chance pct		
+D2C_ReanimatedHordeAIParams	7756	7758	REANIMATEDHORDE_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	114	Fn114_ReanimatedHorde	0x005E1540	1	attack chance pct		
+D2C_ReanimatedHordeAIParams	7756	7759	REANIMATEDHORDE_AI_PARAM_MELEE_STALL_DURATION	1	aip2	114	Fn114_ReanimatedHorde	0x005E1540	1	melee stall duration		
+D2C_ReanimatedHordeAIParams	7756	7760	REANIMATEDHORDE_AI_PARAM_CHARGE_RANGE	2	aip3	114	Fn114_ReanimatedHorde	0x005E1540	1	charge range		
+D2C_ReanimatedHordeAIParams	7756	7761	REANIMATEDHORDE_AI_PARAM_CHARGE_CHANCE_PCT	3	aip4	114	Fn114_ReanimatedHorde	0x005E1540	1	charge chance pct		
+D2C_ReanimatedHordeAIParams	7756	7762	REANIMATEDHORDE_AI_PARAM_FOLLOW_CHANCE_PCT	4	aip5	114	Fn114_ReanimatedHorde	0x005E1540	1	follow chance pct		
+D2C_ReanimatedHordeAIParams	7756	7763	REANIMATEDHORDE_AI_PARAM_WALK_FORWARD_CHANCE_PCT	5	aip6	114	Fn114_ReanimatedHorde	0x005E1540	1	walk forward chance pct		
+D2C_ReanimatedHordeAIParams	7756	7764	REANIMATEDHORDE_AI_PARAM_RANGED_STALL_DURATION	6	aip7	114	Fn114_ReanimatedHorde	0x005E1540	1	ranged stall duration		
+D2C_ReanimatedHordeAIParams	7756	7765	REANIMATEDHORDE_AI_PARAM_REANIMATE	7	aip8	none	none	none	0	reanimate		
+D2C_SiegeTowerAIParams	7813	7815	SIEGETOWER_AI_PARAM_STALL_DURATION	0	aip1	113	Fn113_SiegeTower	0x005E1860	2	stall duration		
+D2C_SiegeBeastAIParams	7902	7904	SIEGEBEAST_AI_PARAM_CALL_IMP_DISTANCE	0	aip1	115	Fn115_SiegeBeast	0x005E1900	2	call imp distance		
+D2C_SiegeBeastAIParams	7902	7905	SIEGEBEAST_AI_PARAM_ATTACK_CHANCE_PCT	1	aip2	115	Fn115_SiegeBeast	0x005E1900	1	attack chance pct		
+D2C_SiegeBeastAIParams	7902	7906	SIEGEBEAST_AI_PARAM_STAMP_MELEE_CHANCE_PCT	2	aip3	115	Fn115_SiegeBeast	0x005E1900	1	stamp melee chance pct		
+D2C_SiegeBeastAIParams	7902	7907	SIEGEBEAST_AI_PARAM_MELEE_STALL_DURATION	3	aip4	115	Fn115_SiegeBeast	0x005E1900	1	melee stall duration		
+D2C_SiegeBeastAIParams	7902	7908	SIEGEBEAST_AI_PARAM_STOMP_RANGED_CHANCE_PCT	4	aip5	115	Fn115_SiegeBeast	0x005E1900	1	stomp ranged chance pct		yes
+D2C_SiegeBeastAIParams	7902	7909	SIEGEBEAST_AI_PARAM_CHARGE_CHANCE_PCT	5	aip6	115	Fn115_SiegeBeast	0x005E1900	1	charge chance pct		
+D2C_SiegeBeastAIParams	7902	7910	SIEGEBEAST_AI_PARAM_CHARGE_VELOCITY	6	aip7	115	Fn115_SiegeBeast	0x005E1900	1	charge velocity		
+D2C_MinionAIParams	8013	8015	MINION_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	116	Fn116_Minion	0x005E1B60	1	attack chance pct		
+D2C_MinionAIParams	8013	8016	MINION_AI_PARAM_MELEE_STALL_DURATION	1	aip2	116	Fn116_Minion	0x005E1B60	1	melee stall duration		
+D2C_MinionAIParams	8013	8017	MINION_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	116	Fn116_Minion	0x005E1B60	1	approach chance pct		
+D2C_MinionAIParams	8013	8018	MINION_AI_PARAM_RANGED_STALL_DURATION	3	aip4	116	Fn116_Minion	0x005E1B60	1	ranged stall duration		
+D2C_SuicideMinionAIParams	8090	8092	SUICIDEMINION_AI_PARAM_STALL_DURATION	1	aip2	117	Fn117_SuicideMinion	0x005E1D30	3	stall duration		
+D2C_SuicideMinionAIParams	8090	8093	SUICIDEMINION_AI_PARAM_APPROACH_CHANCE_PCT	2	aip3	117	Fn117_SuicideMinion	0x005E1D30	1	approach chance pct		
+D2C_SuicideMinionAIParams	8090	8094	SUICIDEMINION_AI_PARAM_BLOW_UP_DELAY	4	aip5	none	none	none	0	blow up delay [Actually referenced as = 0 in MonAi.txt]		
+D2C_SuccubusAIParams	8129	8131	SUCCUBUS_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	118	Fn118_Succubus	0x005E1E00	1	attack chance pct		
+D2C_SuccubusAIParams	8129	8132	SUCCUBUS_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	118	Fn118_Succubus	0x005E1E00	1	approach chance pct		
+D2C_SuccubusAIParams	8129	8133	SUCCUBUS_AI_PARAM_CURSE_CHANCE_PCT	2	aip3	118	Fn118_Succubus	0x005E1E00	1	curse chance pct		
+D2C_SuccubusAIParams	8129	8134	SUCCUBUS_AI_PARAM_CURSE_RANGE	3	aip4	118	Fn118_Succubus	0x005E1E00	1	curse range		
+D2C_SuccubusAIParams	8129	8135	SUCCUBUS_AI_PARAM_MELEE_STALL_DURATION	4	aip5	118	Fn118_Succubus	0x005E1E00	1	melee stall duration		
+D2C_SuccubusAIParams	8129	8136	SUCCUBUS_AI_PARAM_RANGED_STALL_DURATION	5	aip6	118	Fn118_Succubus	0x005E1E00	1	ranged stall duration		
+D2C_SuccubusAIParams	8129	8137	SUCCUBUS_AI_PARAM_CURSE_LEVEL	6	aip7	118	Fn118_Succubus	0x005E1E00	1	curse level		
+D2C_SuccubusAIParams	8129	8138	SUCCUBUS_AI_PARAM_CURSE2_LEVEL	7	aip8	118	Fn118_Succubus	0x005E1E00	3	curse2 level		
+D2C_SuccubusWitchAIParams	8210	8212	SUCCUBUSWITCH_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	119	Fn119_SuccubusWitch	0x005E2120	1	attack chance pct		
+D2C_SuccubusWitchAIParams	8210	8213	SUCCUBUSWITCH_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	119	Fn119_SuccubusWitch	0x005E2120	1	approach chance pct		
+D2C_SuccubusWitchAIParams	8210	8214	SUCCUBUSWITCH_AI_PARAM_WALK_AWAY_CHANCE_PCT	2	aip3	119	Fn119_SuccubusWitch	0x005E2120	3	walk away chance pct		
+D2C_SuccubusWitchAIParams	8210	8215	SUCCUBUSWITCH_AI_PARAM_COMFORT_DISTANCE	3	aip4	119	Fn119_SuccubusWitch	0x005E2120	4	comfort distance		
+D2C_SuccubusWitchAIParams	8210	8216	SUCCUBUSWITCH_AI_PARAM_SHOOT_CHANCE_PCT	4	aip5	119	Fn119_SuccubusWitch	0x005E2120	2	shoot chance pct		
+D2C_SuccubusWitchAIParams	8210	8217	SUCCUBUSWITCH_AI_PARAM_STALL_DURATION	5	aip6	119	Fn119_SuccubusWitch	0x005E2120	2	stall duration		
+D2C_SuccubusWitchAIParams	8210	8218	SUCCUBUSWITCH_AI_PARAM_AMPLIFY_DAMAGE_TARGET_HP_PCT	6	aip7	119	Fn119_SuccubusWitch	0x005E2120	1	amplify damage target hp pct		
+D2C_SuccubusWitchAIParams	8210	8219	SUCCUBUSWITCH_AI_PARAM_WEAKEN_MY_HP_PCT	7	aip8	119	Fn119_SuccubusWitch	0x005E2120	3	weaken my hp pct		
+D2C_OverseerAIParams	8339	8341	OVERSEER_AI_PARAM_RALLY_SPELL_TIMER	0	aip1	120	Fn120_Overseer	0x005E27A0	1	rally spell timer		
+D2C_OverseerAIParams	8339	8342	OVERSEER_AI_PARAM_HEAL_CHANCE_PCT	1	aip2	120	Fn120_Overseer	0x005E27A0	1	heal chance pct		
+D2C_OverseerAIParams	8339	8343	OVERSEER_AI_PARAM_WHIP_CHANCE_PCT	2	aip3	120	Fn120_Overseer	0x005E27A0	1	whip chance pct		
+D2C_OverseerAIParams	8339	8344	OVERSEER_AI_PARAM_COMFORT_DISTANCE	3	aip4	120	Fn120_Overseer	0x005E27A0	2	comfort distance		
+D2C_OverseerAIParams	8339	8345	OVERSEER_AI_PARAM_COMFORT_ZONE	4	aip5	120	Fn120_Overseer	0x005E27A0	2	comfort zone		
+D2C_OverseerAIParams	8339	8346	OVERSEER_AI_PARAM_ATTACK_CHANCE_PCT	5	aip6	120	Fn120_Overseer	0x005E27A0	1	attack chance pct		
+D2C_OverseerAIParams	8339	8347	OVERSEER_AI_PARAM_ATTACK_2_OR_1_CHANCE_PCT	6	aip7	120	Fn120_Overseer	0x005E27A0	1	attack 2 or 1 chance pct		
+D2C_MinionSpawnerAIParams	8473	8475	MINIONSPAWNER_AI_PARAM_NUM_TO_SPAWN	0	aip1	121	Fn121_MinionSpawner	0x005E2BD0	1	num to spawn		
+D2C_MinionSpawnerAIParams	8473	8476	MINIONSPAWNER_AI_PARAM_STALL_DURATION	1	aip2	121	Fn121_MinionSpawner	0x005E2BD0	2	stall duration		
+D2C_MinionSpawnerAIParams	8473	8477	MINIONSPAWNER_AI_PARAM_SPAWN_DELAY	2	aip3	121	Fn121_MinionSpawner	0x005E2BD0	1	spawn delay		yes
+D2C_MinionSpawnerAIParams	8473	8478	MINIONSPAWNER_AI_PARAM_ACTIVATION_RANGE	3	aip4	121	Fn121_MinionSpawner	0x005E2BD0	1	activation range		
+D2C_MinionSpawnerAIParams	8473	8479	MINIONSPAWNER_AI_PARAM_MAX_IN_AREA	4	aip5	none	none	none	0	max in area [Unused]		
+D2C_ImpAIParams	8628	8630	IMP1_AI_PARAM_CAST_SKILL_HP_PCT	0	aip1	122	Fn122_Imp	0x005E2FF0	1	cast skill hp pct		
+D2C_ImpAIParams	8628	8631	IMP1_AI_PARAM_CAST_SKILL_RANGE	1	aip2	122	Fn122_Imp	0x005E2FF0	1	cast skill range		
+D2C_ImpAIParams	8628	8633	IMP2_AI_PARAM_APPROACH_DISTANCE	0	aip1	122	Fn122_Imp	0x005E2FF0	2	approach distance		
+D2C_ImpAIParams	8628	8635	IMP3_AI_PARAM_WALK_AWAY_DISTANCE	0	aip1	122	Fn122_Imp	0x005E2FF0	1	walk away distance		
+D2C_ImpAIParams	8628	8636	IMP3_AI_PARAM_WALK_AWAY_CHANCE_PCT	1	aip2	122	Fn122_Imp	0x005E2FF0	2	walk away chance pct		
+D2C_ImpAIParams	8628	8637	IMP3_AI_PARAM_CAST_SKILL_DISTANCE	2	aip3	122	Fn122_Imp	0x005E2FF0	1	cast skill distance		
+D2C_ImpAIParams	8628	8638	IMP3_AI_PARAM_CAST_SKILL_CHANCE_PCT	3	aip4	122	Fn122_Imp	0x005E2FF0	1	cast skill chance pct		
+D2C_ImpAIParams	8628	8640	IMP4_AI_PARAM_CAST_SKILL_DISTANCE	2	aip3	122	Fn122_Imp	0x005E2FF0	1	cast skill distance		
+D2C_ImpAIParams	8628	8641	IMP4_AI_PARAM_CAST_SKILL_CHANCE_PCT	3	aip4	122	Fn122_Imp	0x005E2FF0	1	cast skill chance pct		
+D2C_CatapultAIParams	8743	8745	CATAPULT_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	123	Fn123_Catapult	0x005E34C0	1	attack chance pct		
+D2C_FrozenHorrorAIParams	8761	8763	FROZENHORROR_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	124	Fn124_FrozenHorror	0x005E3530	1	attack chance pct		
+D2C_FrozenHorrorAIParams	8761	8764	FROZENHORROR_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	124	Fn124_FrozenHorror	0x005E3530	1	approach chance pct		
+D2C_FrozenHorrorAIParams	8761	8765	FROZENHORROR_AI_PARAM_ARCTIC_BLAST_CHANCE_PCT	2	aip3	124	Fn124_FrozenHorror	0x005E3530	1	arctic blast chance pct		
+D2C_FrozenHorrorAIParams	8761	8766	FROZENHORROR_AI_PARAM_STALL_DURATION	3	aip4	124	Fn124_FrozenHorror	0x005E3530	1	stall duration		
+D2C_BloodLordAIParams	8812	8814	BLOODLORD_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	125	Fn125_BloodLord	0x005E36F0	1	attack chance pct		
+D2C_BloodLordAIParams	8812	8815	BLOODLORD_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	125	Fn125_BloodLord	0x005E36F0	1	approach chance pct		
+D2C_BloodLordAIParams	8812	8816	BLOODLORD_AI_PARAM_FRENZY_ATTACK1_CHANCE_PCT	2	aip3	125	Fn125_BloodLord	0x005E36F0	1	frenzy attack1 chance pct		
+D2C_BloodLordAIParams	8812	8817	BLOODLORD_AI_PARAM_STALL_DURATION	3	aip4	125	Fn125_BloodLord	0x005E36F0	1	stall duration		
+D2C_HireableAIParams	9877	9879	HIREABLE_AI_PARAM_IS_MELEE	0	aip1	none	HirelingCombat	0x005E5050	1	is melee		
+D2C_SpecialState13AIParams	10242	10244	SPECIALSTATE13_AI_PARAM_RUN_CHANCE_PCT	0	aip1	none	SpecialState13_Countess	0x005E5C50	1	run chance pct		
+D2C_SpecialState13AIParams	10242	10245	SPECIALSTATE13_AI_PARAM_STALL_DURATION	1	aip2	none	SpecialState13_Countess	0x005E5C50	1	stall duration		
+D2C_SpecialState13AIParams	10242	10246	SPECIALSTATE13_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	none	SpecialState13_Countess	0x005E5C50	1	attack chance pct		
+D2C_AssassinSentryAIParams	13810	13812	ASSASSINSENTRY_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	101	Fn101_AssassinSentry	0x005EA3D0	1	attack chance pct		
+D2C_AssassinSentryAIParams	13810	13813	ASSASSINSENTRY_AI_PARAM_STALL_DURATION	1	aip2	101	Fn101_AssassinSentry	0x005EA3D0	1	stall duration		
+D2C_AssassinSentryAIParams	13810	13814	ASSASSINSENTRY_AI_PARAM_INACTIVE_STALL_DURATION	2	aip3	101	Fn101_AssassinSentry	0x005EA3D0	1	inactive stall duration		
+D2C_AssassinSentryAIParams	13810	13815	ASSASSINSENTRY_AI_PARAM_ACTIVE_DISTANCE	3	aip4	101	Fn101_AssassinSentry	0x005EA3D0	1	active distance		
+D2C_DeathSentryAIParams	14057	14059	DEATHSENTRY_AI_PARAM_STALL_DURATION	1	aip2	104	Fn104_DeathSentry	0x005EA980	2	stall duration		
+D2C_DeathSentryAIParams	14057	14060	DEATHSENTRY_AI_PARAM_SKILL_CHANCE_PCT	2	aip3	104	Fn104_DeathSentry	0x005EA980	1	skill chance pct		
+D2C_DeathSentryAIParams	14057	14061	DEATHSENTRY_AI_PARAM_ACTIVE_DISTANCE	3	aip4	104	Fn104_DeathSentry	0x005EA980	1	active distance		
+D2C_ShadowWarriorAIParams	14146	14148	SHADOWWARRIOR_AI_PARAM_MAX_TARGET_DISTANCE	0	aip1	105	Fn105_ShadowWarrior	0x005EAFA0	1	max target distance		
+D2C_ShadowWarriorAIParams	14146	14149	SHADOWWARRIOR_AI_PARAM_MAX_BOSS_DISTANCE	1	aip2	105	Fn105_ShadowWarrior	0x005EAFA0	1	max boss distance		
+D2C_ShadowWarriorAIParams	14146	14150	SHADOWWARRIOR_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	105	Fn105_ShadowWarrior	0x005EAFA0	1	attack chance pct		
+D2C_ShadowWarriorAIParams	14146	14151	SHADOWWARRIOR_AI_PARAM_SKILL_DECREMENT	3	aip4	105	Fn105_ShadowWarrior	0x005EAFA0	1	skill decrement		
+D2C_ShadowWarriorAIParams	14146	14152	SHADOWWARRIOR_AI_PARAM_SUMMONING_SKILL_MIN_MAX_TO_USE_SKILL	7	aip8	none	ShadowWarriorCheckUseSkill	0x005EAD50	2	summoning skill min max to use skill		
+D2C_ShadowMasterAIParams	14411	14413	SHADOWMASTER_AI_PARAM_APPROACH_DISTANCE_MELEE_BONUS_PROGRESSIVE_BONUS	0	aip1	106,143	Fn106_143_ShadowMaster	0x005EB970	3	approach distance melee bonus progressive bonus		
+D2C_ShadowMasterAIParams	14411	14414	SHADOWMASTER_AI_PARAM_RANDOM_PICK_IGNORE_RANGE_BOSS_LEASH	1	aip2	106,143	Fn106_143_ShadowMaster	0x005EB970	3	random pick ignore range boss leash		
+D2C_ShadowMasterAIParams	14411	14415	SHADOWMASTER_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	106,143	Fn106_143_ShadowMaster	0x005EB970	1	attack chance pct		
+D2C_ShadowMasterAIParams	14411	14417	SHADOWMASTER_AI_PARAM_SUMMONING_SKILL	7	aip8	106	InitializeShadowMaster	0x005EB490	1	summoning skill		
+D2C_VinesAIParams	15273	15275	VINES_AI_PARAM_TARGET_SKILL_DELAY	0	aip1	110	Fn110_Vines	0x005EC6C0	1	target skill delay		
+D2C_VinesAIParams	15273	15276	VINES_AI_PARAM_TARGET_SIGHT_DISTANCE	1	aip2	110	Fn110_Vines	0x005EC6C0	1	target sight distance		
+D2C_VinesAIParams	15273	15277	VINES_AI_PARAM_STALL_DURATION	2	aip3	110	Fn110_Vines	0x005EC6C0	2	stall duration		
+D2C_VinesAIParams	15273	15278	VINES_AI_PARAM_WALK_AWAY_DISTANCE	3	aip4	110	Fn110_Vines	0x005EC6C0	1	walk away distance		
+D2C_VinesAIParams	15273	15279	VINES_AI_PARAM_MOVE_BACK_TO_OWNER_DISTANCE	4	aip5	110	Fn110_Vines	0x005EC6C0	1	move back to owner distance		
+D2C_CycleOfLifeAIParams	15343	15345	CYCLEOFLIFE_AI_PARAM_TARGET_SKILL_DELAY	0	aip1	111	Fn111_CycleOfLife	0x005EC8C0	1	target skill delay		
+D2C_CycleOfLifeAIParams	15343	15346	CYCLEOFLIFE_AI_PARAM_TARGET_SIGHT_DISTANCE	1	aip2	111	Fn111_CycleOfLife	0x005EC8C0	1	target sight distance		
+D2C_CycleOfLifeAIParams	15343	15347	CYCLEOFLIFE_AI_PARAM_STALL_DURATION	2	aip3	111	Fn111_CycleOfLife	0x005EC8C0	1	stall duration		
+D2C_CycleOfLifeAIParams	15343	15348	CYCLEOFLIFE_AI_PARAM_WALK_AWAY_DISTANCE	3	aip4	111	Fn111_CycleOfLife	0x005EC8C0	1	walk away distance		
+D2C_CycleOfLifeAIParams	15343	15349	CYCLEOFLIFE_AI_PARAM_MOVE_BACK_TO_OWNER_DISTANCE	4	aip5	111	Fn111_CycleOfLife	0x005EC8C0	1	move back to owner distance		
+D2C_RavenAIParams	15457	15459	RAVEN_AI_PARAM_CIRCLE_OWNER_MAX_DISTANCE	0	aip1	107	Fn107_Raven	0x005ECC10	2	circle owner max distance		
+D2C_RavenAIParams	15457	15460	RAVEN_AI_PARAM_CIRCLE_OWNER_MIN_DISTANCE	1	aip2	107	Fn107_Raven	0x005ECC10	2	circle owner min distance		
+D2C_RavenAIParams	15457	15461	RAVEN_AI_PARAM_ATTACK_DELAY	2	aip3	107;107	InitializeRaven;Fn107_Raven	0x005ECB70;0x005ECC10	2	attack delay		
+D2C_RavenAIParams	15457	15462	RAVEN_AI_PARAM_ATTACK_CHANCE_PCT	3	aip4	107	Fn107_Raven	0x005ECC10	1	attack chance pct		
+D2C_RavenAIParams	15457	15463	RAVEN_AI_PARAM_MAX_TARGET_DISTANCE	4	aip5	107	Fn107_Raven	0x005ECC10	1	max target distance		
+D2C_DruidWolfAIParams	15625	15627	DRUIDWOLF_AI_PARAM_STALL_DURATION	0	aip1	none;none	Fn108_Fenris;Fn108_SpiritWolf	noaddr;noaddr	3	stall duration		
+D2C_DruidWolfAIParams	15625	15628	DRUIDWOLF_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	none;none	Fn108_Fenris;Fn108_SpiritWolf	noaddr;noaddr	2	approach chance pct		
+D2C_DruidWolfAIParams	15625	15629	DRUIDWOLF_FENRIS_AI_PARAM_EAT_CORPSE_CHANCE_PCT	2	aip3	none	Fn108_Fenris	noaddr	1	druidwolf fenris ai param eat corpse chance pct		
+D2C_DruidWolfAIParams	15625	15630	DRUIDWOLF_SPIRITWOLF_AI_PARAM_FOLLOW_OWNER_DISTANCE	2	aip3	none	Fn108_SpiritWolf	noaddr	1	druidwolf spiritwolf ai param follow owner distance		
+D2C_DruidWolfAIParams	15625	15631	DRUIDWOLF_AI_PARAM_MAX_TARGET_DISTANCE	3	aip4	none;none	Fn108_Fenris;Fn108_SpiritWolf	noaddr;noaddr	11	max target distance		
+D2C_DruidWolfAIParams	15625	15632	DRUIDWOLF_AI_PARAM_MAX_OWNER_DISTANCE	4	aip5	none;none	Fn108_Fenris;Fn108_SpiritWolf	noaddr;noaddr	2	max owner distance		
+D2C_DruidBearAIParams	15967	15969	DRUIDBEAR_AI_PARAM_STALL_DURATION	0	aip1	112	Fn112_DruidBear	0x005ED730	1	stall duration		
+D2C_DruidBearAIParams	15967	15970	DRUIDBEAR_AI_PARAM_RUN_CHANCE_PCT	1	aip2	112	Fn112_DruidBear	0x005ED730	1	run chance pct		
+D2C_DruidBearAIParams	15967	15971	DRUIDBEAR_AI_PARAM_SKILL_OR_ATTACK_CHANCE_PCT	2	aip3	112	Fn112_DruidBear	0x005ED730	1	skill or attack chance pct		
+D2C_TotemAIParams	16109	16111	TOTEM_AI_PARAM_WALK_AWAY_CHANCE_PCT	0	aip1	109	Fn109_Totem	0x005ED9E0	1	walk away chance pct		
+D2C_TotemAIParams	16109	16112	TOTEM_AI_PARAM_IGNORE_TARGET_CHANCE_PCT	1	aip2	109	Fn109_Totem	0x005ED9E0	1	ignore target chance pct		
+D2C_TotemAIParams	16109	16113	TOTEM_AI_PARAM_TELEPORT_TO_OWNER_DISTANCE	2	aip3	109	Fn109_Totem	0x005ED9E0	1	teleport to owner distance		
+D2C_TotemAIParams	16109	16114	TOTEM_AI_PARAM_FOLLOW_OWNER_DISTANCE	3	aip4	109	Fn109_Totem	0x005ED9E0	1	follow owner distance		
+D2C_NpcBarbAIParams	16169	16171	NPCBARB_AI_PARAM_STALL_DURATION	0	aip1	127	Fn127_NpcBarb	0x005EDC50	1	stall duration		
+D2C_NpcBarbAIParams	16169	16172	NPCBARB_AI_PARAM_RUN_TO_TARGET_CHANCE_PCT	1	aip2	127	Fn127_NpcBarb	0x005EDC50	1	run to target chance pct		
+D2C_NpcBarbAIParams	16169	16173	NPCBARB_AI_PARAM_RUN_TO_TARGET_MAX_DISTANCE	2	aip3	127	Fn127_NpcBarb	0x005EDC50	1	run to target max distance		yes
+D2C_CatapultSpotterbAIParams	16219	16221	CATAPULTSPOTTER_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	126	Fn126_CatapultSpotter	0x005EE040	1	attack chance pct		
+D2C_CatapultSpotterbAIParams	16219	16222	CATAPULTSPOTTER_AI_PARAM_DELAY	1	aip2	126	Fn126_CatapultSpotter	0x005EE040	1	delay		
+D2C_CatapultSpotterbAIParams	16219	16223	CATAPULTSPOTTER_AI_PARAM_RANGE	2	aip3	none	none	none	0	range [Unused]		
+D2C_CatapultSpotterbAIParams	16219	16224	CATAPULTSPOTTER_AI_PARAM_RANDOM_RANGE	3	aip4	126	Fn126_CatapultSpotter	0x005EE040	1	random range		
+D2C_CatapultSpotterbAIParams	16219	16225	CATAPULTSPOTTER_AI_PARAM_SHOTS_PER_KILL	4	aip5	126	Fn126_CatapultSpotter	0x005EE040	1	shots per kill		
+D2C_DeathMaulerAIParams	16310	16312	DEATHMAULER_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	130	Fn130_DeathMauler	0x005EE260	1	attack chance pct		
+D2C_DeathMaulerAIParams	16310	16313	DEATHMAULER_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	130	Fn130_DeathMauler	0x005EE260	1	approach chance pct		
+D2C_DeathMaulerAIParams	16310	16314	DEATHMAULER_AI_PARAM_SHOOT_RANGE	2	aip3	130	Fn130_DeathMauler	0x005EE260	1	shoot range		
+D2C_DeathMaulerAIParams	16310	16315	DEATHMAULER_AI_PARAM_SHOOT_CHANCE_PCT	3	aip4	130	Fn130_DeathMauler	0x005EE260	1	shoot chance pct		
+D2C_NihlathakAIParams	16430	16432	NIHLATAK_AI_PARAM_SKILL0_CHANCE_PCT	0	aip1	128	Fn128_Nihlathak	0x005EE5D0	1	skill0 chance pct		
+D2C_NihlathakAIParams	16430	16433	NIHLATAK_AI_PARAM_SKILL_RANGE	1	aip2	128	Fn128_Nihlathak	0x005EE5D0	2	skill range		
+D2C_NihlathakAIParams	16430	16434	NIHLATAK_AI_PARAM_SKILL2_CHANCE_PCT	2	aip3	128	Fn128_Nihlathak	0x005EE5D0	1	skill2 chance pct		
+D2C_NihlathakAIParams	16430	16435	NIHLATAK_AI_PARAM_SKILL1_CHANCE_PCT	3	aip4	128	Fn128_Nihlathak	0x005EE5D0	1	skill1 chance pct		
+D2C_NihlathakAIParams	16430	16436	NIHLATAK_AI_PARAM_WALK_AWAY_DISTANCE	4	aip5	128	Fn128_Nihlathak	0x005EE5D0	1	walk away distance		
+D2C_AncientBarb1AIParams	16556	16558	ANCIENTBARB1_AI_PARAM_WHIRLWIND_DISTANCE	0	aip1	none	AncientBarb1SkillHandler	0x005EEB70	1	whirlwind distance		
+D2C_AncientBarb1AIParams	16556	16559	ANCIENTBARB1_AI_PARAM_WHIRLWIND_CHANCE_PCT	1	aip2	none	AncientBarb1SkillHandler	0x005EEB70	1	whirlwind chance pct		
+D2C_AncientBarb1AIParams	16556	16560	ANCIENTBARB1_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	none	AncientBarb1SkillHandler	0x005EEB70	1	attack chance pct		
+D2C_AncientBarb1AIParams	16556	16561	ANCIENTBARB1_AI_PARAM_SKILL_REACH	3	aip4	none	AncientBarb1SkillHandler	0x005EEB70	2	skill reach		
+D2C_AncientBarb2AIParams	16657	16659	ANCIENTBARB2_AI_PARAM_ATTACK_DISTANCE	0	aip1	none	AncientBarb2SkillHandler	noaddr	2	attack distance		
+D2C_AncientBarb2AIParams	16657	16660	ANCIENTBARB2_AI_PARAM_ATTACK_CHANCE_PCT	1	aip2	none	AncientBarb2SkillHandler	noaddr	1	attack chance pct		
+D2C_AncientBarb2AIParams	16657	16661	ANCIENTBARB2_AI_PARAM_SHOUT_CHANCE_PCT	2	aip3	none	AncientBarb2SkillHandler	noaddr	1	shout chance pct		
+D2C_AncientBarb2AIParams	16657	16662	ANCIENTBARB2_AI_PARAM_WALK_AWAY_CHANCE_PCT	3	aip4	none	AncientBarb2SkillHandler	noaddr	1	walk away chance pct		
+D2C_AncientBarb2AIParams	16657	16663	ANCIENTBARB2_AI_PARAM_WALK_AWAY_MAX_DISTANCE	4	aip5	none	AncientBarb2SkillHandler	noaddr	1	walk away max distance		
+D2C_AncientBarb3AIParams	16731	16733	ANCIENTBARB3_AI_PARAM_LEAP_DISTANCE	0	aip1	none	AncientBarb3SkillHandler	0x005EF010	1	leap distance		
+D2C_AncientBarb3AIParams	16731	16734	ANCIENTBARB3_AI_PARAM_LEAP_CHANCE_PCT	1	aip2	none	AncientBarb3SkillHandler	0x005EF010	1	leap chance pct		
+D2C_AncientBarb3AIParams	16731	16735	ANCIENTBARB3_AI_PARAM_ATTACK_CHANCE_PCT	2	aip3	none	AncientBarb3SkillHandler	0x005EF010	1	attack chance pct		
+D2C_BaalThroneAIParams	16819	16821	BAALTHRONE_AI_PARAM_SKILL_CHANCE_PCT	0	aip1	134	Fn134_BaalThrone	0x005EF320	1	skill chance pct		
+D2C_BaalToStairsAIParams	16999	17001	BAALTOSTAIRS_AI_PARAM_ACTIVE_DISTANCE	0	aip1	138	Fn138_BaalToStairs	0x005EF620	1	active distance		
+D2C_BaalTauntAIParams	17036	17038	BAALTAUNT_AI_PARAM_IN_RANGE_DISTANCE	0	aip1	136	Fn136_BaalTaunt	0x005EF710	1	in range distance		
+D2C_BaalTauntAIParams	17036	17039	BAALTAUNT_AI_PARAM_FRAMES_IN_SIGHT_BEFORE_TAUNT	1	aip2	136	Fn136_BaalTaunt	0x005EF710	1	frames in sight before taunt		
+D2C_BaalTauntAIParams	17036	17040	BAALTAUNT_AI_PARAM_MAX_TARGET_DISTANCE	2	aip3	136	Fn136_BaalTaunt	0x005EF710	1	max target distance		yes
+D2C_BaalTentacleAIParams	17087	17089	BAALTENTACLE_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	139	Fn139_BaalTentacle	0x005EF820	1	attack chance pct		
+D2C_BaalTentacleAIParams	17087	17090	BAALTENTACLE_AI_PARAM_STALL_DURATION	1	aip2	139	Fn139_BaalTentacle	0x005EF820	1	stall duration		
+D2C_BaalTentacleAIParams	17087	17091	BAALTENTACLE_AI_PARAM_STAY_ALIVE_RANDOM_RANGE_SECONDS	2	aip3	139	Fn139_BaalTentacle	0x005EF820	2	stay alive random range seconds		
+D2C_BaalMinionAIParams	17125	17127	BAALMINION_AI_PARAM_ATTACK_CHANCE_PCT	0	aip1	141	Fn141_BaalMinion	0x005EF910	1	attack chance pct		
+D2C_BaalMinionAIParams	17125	17128	BAALMINION_AI_PARAM_APPROACH_CHANCE_PCT	1	aip2	141	Fn141_BaalMinion	0x005EF910	1	approach chance pct		
+D2C_BaalMinionAIParams	17125	17129	BAALMINION_AI_PARAM_SKILL_CHANCE_PCT_MELEE_STALL_DURATION	2	aip3	141	Fn141_BaalMinion	0x005EF910	2	skill chance pct melee stall duration		
+D2C_BaalMinionAIParams	17125	17130	BAALMINION_AI_PARAM_SKILL_STALL_DURATION	3	aip4	141	Fn141_BaalMinion	0x005EF910	1	skill stall duration		
+D2C_PutridDefilerAIParams	17180	17182	PUTRIDDEFILER_AI_PARAM_TOO_CLOSE_DISTANCE	0	aip1	137	Fn137_PutridDefiler	0x005EFA90	1	too close distance		
+D2C_PutridDefilerAIParams	17180	17183	PUTRIDDEFILER_AI_PARAM_WALK_AWAY_MAX_DISTANCE	1	aip2	137	Fn137_PutridDefiler	0x005EFA90	1	walk away max distance		
