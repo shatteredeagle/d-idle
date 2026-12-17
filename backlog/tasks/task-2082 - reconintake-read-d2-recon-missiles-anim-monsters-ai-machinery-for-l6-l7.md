@@ -3,11 +3,11 @@ id: TASK-2082
 title: >-
   reconintake: read d2-recon missiles, anim, monsters/ai machinery for L6, L7,
   L12
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-17T15:16:00Z'
+updated_date: '2026-12-17T15:38:00Z'
 labels:
   - docs
   - research
