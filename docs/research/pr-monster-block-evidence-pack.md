@@ -4,7 +4,9 @@
 
 PROOF: incomplete
 
-Update 2026-12-17 (section 14): the independent verifier (Opus, report [pr-monster-block-verifier-r3.md](pr-monster-block-verifier-r3.md)) says GO WITH FIXES on r3; the fixes F1 to F3 are done (branch `fid/monster-block-r4`, tip `87b31853b`, same tree as r3; body updated), F4 and F5 are wording. Still missing for `PROOF: complete`: the determinism hashes, a whole-ctest baseline on main, an Act 2 unit run (L7), the layer-7 pick for boss and minion spawns. Section 14 has the table.
+Update 2026-12-17 (section 14.2, V run): the whole ctest on clean main and on r3 fails the same 20 tests (host baseline); nothing is ours.
+
+Update 2026-12-17 (section 14): the independent verifier (Opus, report [pr-monster-block-verifier-r3.md](pr-monster-block-verifier-r3.md)) says GO WITH FIXES on r3; the fixes F1 to F3 are done (branch `fid/monster-block-r4`, tip `87b31853b`, same tree as r3; body updated), F4 and F5 are wording. Still missing for `PROOF: complete`: the determinism hashes, an Act 2 unit run (L7), the layer-7 pick for boss and minion spawns. Section 14 has the table.
 
 Earlier update 2026-12-17 (section 13, V run): the rebase onto upstream main `d4533c915` exists on the private remote as `fid/monster-block-r3` (tip `7d3516264`); claim 0 of 2,469, parent 228, control 0; gates 1 and 2 now hold on the current base except L6 and L7. Remaining for PROOF: complete: see the list at the end of section 13.
 
@@ -213,13 +215,13 @@ Whole ctest, 950 tests, 20 not passing, none of them a test of this claim:
 - `test_d2s` (Not Run): not built, the baseline gcc error above;
 - `test_mpq` (Failed): `filesystem error: cannot copy file: Permission denied ... /tmp/test_mpq_damaged.mpq`, a stale file of another user on the worker host (environment, V run of the message; rerun on its own gives the same);
 - 18 tests of the `d2d` application and its quest and pad scripts (`smoke_d2d`, `coop_d2d`, `quests_act1` to `quests_act5` and others) Not Run: the application binary was not built in this build directory (U: not investigated why; the build had stopped on the `test_d2s` error and I did not build the application targets).
-`test_monster_block`, `test_unit_seed_init` and the other game tests passed; 26 were skipped by their own rule. So the whole-tree result is not a clean 100 percent: gate 4's "ctest as the parent" needs the same run on the parent (main) to show these 20 are the baseline: U (not run on main; only `test_d2s` is shown to be).
+`test_monster_block`, `test_unit_seed_init` and the other game tests passed; 26 were skipped by their own rule. So the whole-tree result is not a clean 100 percent; section 14.2 shows the same 20 on clean main.
 
 ### 13.5 What is still missing for `PROOF: complete`
 
 `PROOF: incomplete` stays. Remaining, each with its command:
 
-1. Show the whole-ctest baseline: `ninja -j6 -k 0 && ctest -j4` in a clean build of upstream `d4533c915` (the worktree and build directory of the `test_d2s` check exist), expected: `test_d2s`, `test_mpq` and the application tests fail the same way (U).
+1. ~~The whole-ctest baseline on main~~: done, section 14.2: the same 20 tests fail on `d4533c915`, none is ours.
 2. Det state hashes ("nothing else moved" after 14+ AI PRs): no allowed way for an agent (a live d2d instance is needed); the lab card draft is in 14.1 (U).
 3. ~~An independent verifier report on r3~~: done, GO WITH FIXES, section 14; a second look at the r4 re-authoring is the tree-hash check in F1 (V run).
 4. L6: the shield half is settled by data and no mod moves stat 20 (section 14); mod combinations are I. Nothing to run unless the verifier's attack is to be widened.
@@ -249,3 +251,14 @@ What exists (V read): `tools/d2ddet/pair.sh` runs the full bot twice with the sa
 - Expected: within one binary the pair is equal (the harness's own sanity check); between the two binaries the checkpoint hashes are equal up to the first tick at which a monster of a row the claim changes (a Fallen without a shield, a skeleton, a Corrupt Rogue, Mephisto and the NoShldBlock rows) is struck by the player or the merc and the block roll applies; from there only the fields the claim changes may differ (the block roll's outcome, and what follows from it: life, experience, position). A divergence before any block roll, or one that persists in a field no block outcome reaches, falsifies "nothing else moved".
 - Evidence line: the two binaries' commit hashes, the seed, the ticks, the four journal names, the `cmd/d2ddet` verdict lines, and the first differing tick with the unit and the block roll that caused it.
 - Cost: two games of the lab slot pool, about 15 minutes each; exclusive resources `d2d-lab-binary` and `instance` of the lab lane.
+
+### 14.2 Whole ctest on clean main versus r3 (V run)
+
+Commands, the same on both trees (a build directory each, Release, the emulator's game-data environment set, nice 19 through the process wrapper, one build job at a time, load 25 to 35, no live game, the application not started): `ninja -j6 -k 0` then `ctest -j4`. Main is a detached worktree of upstream `d4533c915` with a fresh build directory (the build took about 50 minutes at that priority); r3 is the tree of the tip `7d3516264`, which is also r4's tree.
+
+| Tree | Result line | Not passing |
+|---|---|---|
+| clean main `d4533c915` | `98% tests passed, 20 tests failed out of 949` | 20 |
+| r3 / r4 tree | `98% tests passed, 20 tests failed out of 950` | 20 |
+
+The 950th test is `test_monster_block`, the one this change adds; it passes (`Passed 0.89 sec`). The two lists of the 20 failing tests, sorted by name and compared with `diff`, are **identical** (status and name): `test_d2s` (Not Run: the gcc array-bounds error stops its build, the same error as in 13.4), `test_mpq` (Failed: `Permission denied` copying to a stale file under the temp directory that belongs to another user, an environment fault), and the 18 application tests (`smoke_d2d`, `coop_d2d`, `coop_lobby_d2d`, `keyboard_bindings_d2d`, `pad_*_d2d`, `touch_*_d2d`, `quests_act1` to `quests_act5`) Not Run because the application binary is not built when `ninja -k 0` stops on the `test_d2s` error. Both trees skip 26 tests by their own rule. No test passes on main and fails on r3, so nothing in the whole ctest is ours. Gate 4 reads: the tests that can run pass, and the 20 that cannot are the baseline of this host.
