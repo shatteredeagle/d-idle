@@ -2,9 +2,11 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"d2lod-bot/internal/agency"
@@ -193,7 +195,12 @@ func fillAutoAlloc(cfg *points.Config, db *data.DB, e *env.Env, log *slog.Logger
 		return
 	}
 	cfg.Builds, cfg.Next, cfg.OffBuild = w.builds, w.next, w.offBuild
-	cfg.DefaultPlan = classDefaultPlan
+	cfg.DefaultPlan = configuredDefaultPlan(func() string {
+		if p := allocBuild.Load(); p != nil {
+			return *p
+		}
+		return ""
+	})
 	cfg.Respec = func() points.RespecParams {
 		t := env.DefaultRespecTuning()
 		if e.Tune != nil {
@@ -202,6 +209,34 @@ func fillAutoAlloc(cfg *points.Config, db *data.DB, e *env.Env, log *slog.Logger
 		return points.RespecParams{BaseGold: t.BaseGold, PerLevel: t.PerLevel, PerRespecPct: t.PerRespecPct, FirstFree: t.FirstFree, MinGold: t.MinGold, MaxGold: t.MaxGold}
 	}
 	cfg.Logf = func(msg string, kv ...any) { log.Info(msg, kv...) }
+}
+
+// allocBuild is the operator's configured leveler table (config levelerBuild, what a scenario's trigger.build writes);
+// the backend wiring sets it with setAllocBuild right after it loads the bot config, before wirePoints.
+var allocBuild atomic.Pointer[string]
+
+func setAllocBuild(name string) { allocBuild.Store(&name) }
+
+// configuredDefaultPlan is the desk's DefaultPlan: the configured levelerBuild when one is set, else the class default.
+// The desk only asks when no plan is locked, so a plan chosen through RecordPlan or POST /api/hero/build still wins
+// (points.Store.LockDefault leaves a locked hero alone).
+func configuredDefaultPlan(cfgBuild func() string) func(string, int) (string, error) {
+	return func(class string, level int) (string, error) {
+		name := leveler.ResolveBuild(cfgBuild(), strings.ToLower(class))
+		if name == "" {
+			return classDefaultPlan(class, level)
+		}
+		// A configured table that does not load or belongs to another class is an error, never the class default: the
+		// run would otherwise spend by a table the operator did not ask for.
+		b, err := leveler.LoadBuild(name, "")
+		if err != nil {
+			return "", fmt.Errorf("configured levelerBuild %q for class %s: %w", name, class, err)
+		}
+		if !strings.EqualFold(b.Class, class) {
+			return "", fmt.Errorf("configured levelerBuild %q belongs to class %s, the hero is class %s", name, b.Class, class)
+		}
+		return name, nil
+	}
 }
 
 // classDefaultPlan is the plan table of the class's default build (build-catalog.json "classDefault"); an unknown class

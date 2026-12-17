@@ -154,14 +154,7 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
-| slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
-| packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| monsterblock | queued | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
-| cairnpack | queued | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
-| buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
-| packinv2 | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| forkmap | proposed | - | `docs/research/priorart/fork-patch-direction-map.md` | - |
+| buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/wiring_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -218,14 +211,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 147dee36c 12-17 12:26 `Merge agent/buildselcode: Merge branch 'main' into buildselcode` (buildselcode)
+- e59a7f17e 12-17 12:24 `Merge branch 'main' into buildselcode` (-)
+- efe6b5905 12-17 12:24 `Merge agent/srdesign: Merge branch 'main' into srdesign` (srdesign)
+- 4cc0a6dfa 12-17 12:22 `Merge branch 'main' into srdesign` (-)
+- 873de86c4 12-17 12:22 `Merge agent/scenariorunner: Merge branch 'main' into scenariorunner` (scenariorunner)
+- 894ca3d8b 12-17 12:20 `Merge branch 'main' into scenariorunner` (-)
+- e5e3b1ea9 12-17 12:08 `Merge branch 'main' into scenariorunner` (-)
 - 6ea61bf2e 12-17 12:08 `Merge agent/forkmap: Merge branch 'main' into forkmap` (forkmap)
 - cab000859 12-17 12:06 `Merge branch 'main' into forkmap` (-)
 - eaf1fd95f 12-17 11:55 `Merge agent/seeds-more: Merge branch 'main' into seeds-more` (seeds-more)
-- 289e46fa0 12-17 11:54 `Merge branch 'main' into seeds-more` (-)
-- db8aa4424 12-17 11:53 `Merge agent/upstreamdirection: upstreamdir: card result and evidence` (upstreamdirection)
-- 8d97eddf6 12-17 11:50 `Merge agent/packinv2: Merge branch 'main' into packinv2` (packinv2)
-- 46d39a8a2 12-17 11:50 `Merge agent/board-verifyx: Merge branch 'main' into board-verifyx` (board-verifyx)
-- e1e9dd4b1 12-17 11:50 `Merge agent/packcards: Merge branch 'main' into packcards` (packcards)
-- 039119bf6 12-17 11:47 `Merge branch 'main' into packinv2` (-)
-- 5ecaaf4fc 12-17 11:47 `Merge branch 'main' into board-verifyx` (-)
 <!-- statusgen:end -->

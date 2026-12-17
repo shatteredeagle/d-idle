@@ -152,7 +152,9 @@ cmd/d2bot/autoallocwire_test.go  credit-runner  buildsel
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
+cmd/d2bot/d2dbackend.go  credit-runner  buildsel
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/live.go  credit-runner  buildsel
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
@@ -160,6 +162,7 @@ cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2bot/wiring_test.go  credit-runner  buildsel
 cmd/didlebundle/  credit-runner  bundleuserdir
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
@@ -262,9 +265,7 @@ docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
-docs/research/priorart/fork-patch-direction-map.md  credit-runner  forkmap
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
-docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slecondoc
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/respec-driver.md  credit-runner  respecdriver
 docs/standalone-bundle.md  credit-runner  bundleuserdir
@@ -272,8 +273,6 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/upstream/pack-inventory-2026-12-17.md  credit-runner  packinv
-docs/upstream/pack-inventory-2026-12-17.md  credit-runner  packinv2
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
