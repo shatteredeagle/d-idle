@@ -19,7 +19,7 @@ lane: now
 verified: U
 result: "r3 binary built (rc 0, 509 s) from detmb-base plus only the 2 r3 claim commits; branch detdc-r3 on the private remote at 419de750a; not run, not verified live"
 evidence: "git diff detmb-base detdc-r3 --stat (4 claim files); git ls-remote of detdc-r3 on the private remote; ninja rc=0; docs/probes/detdc-prep.md"
-controls: TODO
+controls: "free: build-prep card, nothing is measured; seeds, hero, judge and decision rule belong to TASK-74986"
 owns:
   - "docs/probes/detdc-prep.md"
 exclusive: []
