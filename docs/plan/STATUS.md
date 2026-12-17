@@ -152,7 +152,7 @@
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
-| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
+| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go`<br>`internal/town/town_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/stagescroll_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go`<br>`internal/survival/sleconrevive_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/knobs.md`<br>`internal/merc/farm_test.go`<br>`internal/merc/logs_test.go`<br>`internal/merc/policy_test.go`<br>`internal/merc/policy.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercwire_test.go`<br>`cmd/d2bot/mercwire_chores_test.go`<br>`docs/contracts/merc-policy.md` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -218,14 +218,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ead70355f 12-17 17:56 `Merge agent/slecportalcode: Merge branch 'main' into slecportalcode` (slecportalcode)
+- d83cc09c0 12-17 17:54 `Merge branch 'main' into slecportalcode` (-)
 - 2ecd42296 12-17 17:47 `Merge agent/slecrevivecode: Merge branch 'main' into slecrevivecode` (slecrevivecode)
 - 43895f1c4 12-17 17:46 `Merge branch 'main' into slecrevivecode` (-)
 - 559aa7f7e 12-17 17:44 `Merge agent/gatepack: Merge branch 'main' into gatepack` (gatepack)
 - 4893a30af 12-17 17:42 `Merge branch 'main' into gatepack` (-)
 - 7817f54b3 12-17 17:32 `Merge agent/sr-gate: Merge branch 'main' into sr-gate` (sr-gate)
+- b15d93cbe 12-17 17:31 `Merge origin/main into slecportalcode` (-)
 - 92d652c23 12-17 17:31 `Merge origin/main into slecrevivecode` (-)
 - 522fb8f37 12-17 17:31 `Merge branch 'main' into sr-gate` (-)
-- f336d9e65 12-17 17:08 `Merge agent/board-rejudge: Merge branch 'main' into board-rejudge` (board-rejudge)
-- a03ad2dc8 12-17 17:07 `Merge branch 'main' into board-rejudge` (-)
-- bfbd2befd 12-17 17:01 `Merge agent/sr-p3b-hash: Merge branch 'main' into sr-p3b-hash` (sr-p3b-hash)
 <!-- statusgen:end -->

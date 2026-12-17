@@ -355,11 +355,16 @@ internal/task/gate.go  credit-runner  sleconkit
 internal/task/route.go  credit-runner  sleconkit
 internal/town/basicsfix.go  credit-runner  sleconportal
 internal/town/chores.go  credit-runner  cainfix4
+internal/town/manarestock_test.go  credit-runner  sleconportal
 internal/town/mercplan_wire.go  credit-runner  mercwire
+internal/town/packbuffer_test.go  credit-runner  sleconportal
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
+internal/town/seed_test.go  credit-runner  sleconportal
 internal/town/shop.go  credit-runner  sleconportal
 internal/town/sleconportal_test.go  credit-runner  sleconportal
+internal/town/stagescroll_test.go  credit-runner  sleconportal
+internal/town/town_test.go  credit-runner  sleconportal
 internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
