@@ -18,13 +18,16 @@ branch: agent/buildselcode
 lane: next
 epic: epic-slecon
 verified: U
-result: "merged, not verified live: cmd/d2bot/autoallocwire.go DefaultPlan prefers the configured levelerBuild (leveler.ResolveBuild, class-checked, error naming table and class, unset keeps the class default); NOT YET EFFECTIVE until the backend calls setAllocBuild(cfg.LevelerBuild) after bot.LoadConfig (d2dbackend.go, live.go: outside owns, patch in the report). Class-neutral code; data in the leveler tables and build-catalog.json"
+result: "merged, not verified live: the desk DefaultPlan prefers the configured levelerBuild (cmd/d2bot/autoallocwire.go; runD2D and runLive call setAllocBuild(cfg.LevelerBuild) after bot.LoadConfig); class-checked, error naming table and class, unset keeps the class default; class-neutral code, data in the leveler tables and build-catalog.json"
 partial: true
-evidence: "go vet + GOOS=windows go vet ./cmd/d2bot; D2_MPQ_DIR=... go test -count=1 -p 1 ./cmd/d2bot ok (2 SKIP); new tests TestConfiguredDefaultPlanTwoBuilds, TestConfiguredDefaultPlanErrors"
-partial_reason: "earned run pending; the setAllocBuild call in d2dbackend.go and live.go is outside owns"
+evidence: "go vet + GOOS=windows go vet ./cmd/d2bot; D2_MPQ_DIR=... go test -count=1 -p 1 ./cmd/d2bot ok (2 SKIP); new tests TestConfiguredDefaultPlanTwoBuilds, TestConfiguredDefaultPlanErrors; TestRunD2DConfiguredBuildReachesPlan drives runD2D with a config levelerBuild"
+partial_reason: "earned run pending"
 owns:
   - "cmd/d2bot/autoallocwire.go"
   - "cmd/d2bot/autoallocwire_test.go"
+  - "cmd/d2bot/d2dbackend.go"
+  - "cmd/d2bot/live.go"
+  - "cmd/d2bot/wiring_test.go"
 exclusive: []
 contracts: []
 ---
