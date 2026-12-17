@@ -19,7 +19,7 @@ lane: next
 verified: U
 owns:
   - "backlog/tasks"
-result: "45 stale In Progress cards closed or reset: 28 Done, 9 Verify, 8 To Do; merged, nothing to verify live"
+result: "45 stale In Progress cards closed or reset: 24 Done, 13 Verify, 8 To Do; merged, nothing to verify live"
 evidence: "python3 -I tools/backlog/check.py clean; tools/preflight-local.sh"
 exclusive: []
 contracts: []
