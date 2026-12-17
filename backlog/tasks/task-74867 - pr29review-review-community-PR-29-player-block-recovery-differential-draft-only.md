@@ -17,6 +17,8 @@ no_milestone: "community PR review, decomp lane"
 branch: agent/pr29review
 lane: next
 verified: U
+result: "Draft review in docs/research/pr29-review.md: approve with small asks; nothing posted to GitHub; partial: the emulator run was not reproduced and the d4533c915 line numbers could not be matched (U)."
+evidence: "gh pr view 29 / gh pr diff 29 read only; local d2d tree read for combat.cpp, combat.hpp, setup.cpp; no run"
 owns:
   - "docs/research/pr29-review.md"
 exclusive: []
@@ -32,5 +34,5 @@ Why: community PR 29 (docs/research/playerdef-diff-block.md + tools/emu/playerde
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/pr29-review.md lists claims checked against the repo, with file reads and a recommended review text; nothing is posted to GitHub
+- [x] #1 docs/research/pr29-review.md lists claims checked against the repo, with file reads and a recommended review text; nothing is posted to GitHub
 <!-- AC:END -->
