@@ -161,6 +161,9 @@
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
+| dcfix | proposed | - | `docs/research/pr-death-corpse-evidence-pack.md`<br>`docs/research/pr-death-corpse-verifier-r2.md`<br>`docs/upstream/bodies/death-corpse-exp-body.md` | - |
+| seedsreg | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
+| pvpdeath | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,14 +220,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- be13e202e 12-17 15:11 `Merge agent/mbrun4: Merge branch 'main' into mbrun4` (mbrun4)
-- e1d11ac12 12-17 15:09 `Merge branch 'main' into mbrun4` (-)
-- 44ddf6952 12-17 15:05 `Merge agent/sr-p2-loader: Merge branch 'main' into sr-p2-loader` (sr-p2-loader)
-- 6de31303a 12-17 15:04 `Merge branch 'main' into sr-p2-loader` (-)
-- b1307ee5d 12-17 14:54 `Merge agent/sr-p1b-clock: Merge branch 'main' into sr-p1b-clock` (sr-p1b-clock)
-- 14ca42438 12-17 14:52 `Merge branch 'main' into sr-p1b-clock` (-)
-- ccd0cce8b 12-17 14:51 `Merge agent/sr-p0-merge: Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (sr-p0-merge)
-- 859edc025 12-17 14:40 `Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (-)
-- 362ae7aab 12-17 14:36 `Merge agent/detmb: detmb: lab card for the monster-block determinism hashes` (detmb)
-- 315382587 12-17 14:33 `Merge agent/mbrun3: mbrun3: attach the r3 verifier report, update the monster-block pack and body, r4 re-authored` (mbrun3)
+- 6b54097f5 12-17 16:26 `Merge agent/pvpdeath: pvpdeath: card for the PvP and pet-death penalty candidate` (pvpdeath)
+- 34c234d22 12-17 16:24 `Merge agent/dcfix: Merge branch 'main' into dcfix` (dcfix)
+- 09a91fd46 12-17 16:23 `Merge branch 'main' into dcfix` (-)
+- 60db099b5 12-17 16:22 `Merge agent/seeds-reg: seedsreg: register spare seeds under a seeds block so runs label Earned` (seeds-reg)
+- 73e53bc29 12-17 16:03 `Merge agent/detmb-prep: Merge branch 'main' into detmb-prep` (detmb-prep)
+- 7ea4bfad6 12-17 16:01 `Merge branch 'main' into detmb-prep` (-)
+- ee27623a9 12-17 15:46 `Merge agent/sr-p3-review: Merge branch 'main' into sr-p3-review` (sr-p3-review)
+- 9e254c6dc 12-17 15:44 `Merge branch 'main' into sr-p3-review` (-)
+- 170b707d4 12-17 15:38 `Merge agent/sr-p3-hash: Merge branch 'main' into sr-p3-hash` (sr-p3-hash)
+- c9ce9cc58 12-17 15:36 `Merge branch 'main' into sr-p3-hash` (-)
 <!-- statusgen:end -->

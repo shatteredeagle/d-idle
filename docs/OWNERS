@@ -183,6 +183,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/seeds/heldout.d/andyrecert.json  credit-runner  seedsreg
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
 data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/unlocks/automations.json  credit-runner  mercplayer
@@ -265,6 +266,9 @@ docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
+docs/research/pr-death-corpse-evidence-pack.md  credit-runner  dcfix
+docs/research/pr-death-corpse-verifier-r2.md  credit-runner  dcfix
+docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/upstream-next.md  credit-runner  upstream-next
@@ -274,6 +278,7 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/upstream/bodies/death-corpse-exp-body.md  credit-runner  dcfix
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
@@ -337,6 +342,7 @@ internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
+internal/scenario/runlabel_spare_test.go  credit-runner  seedsreg
 internal/survival/revive.go  credit-runner  sleconrevive
 internal/task/  credit-runner  mercplayer
 internal/task/gate.go  credit-runner  sleconkit
