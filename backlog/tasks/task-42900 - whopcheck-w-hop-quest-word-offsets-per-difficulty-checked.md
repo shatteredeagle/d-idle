@@ -9,6 +9,7 @@ updated_date: '2026-12-10T22:00:00Z'
 labels:
   - docs
   - research
+  - lane-decomp
 dependencies: []
 priority: medium
 card: "whopcheck"

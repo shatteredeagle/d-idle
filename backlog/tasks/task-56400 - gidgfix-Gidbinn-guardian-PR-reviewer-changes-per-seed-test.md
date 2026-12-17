@@ -11,6 +11,7 @@ updated_date: '2026-12-15T20:53:00Z'
 labels:
   - d2d
   - upstream-pr
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium

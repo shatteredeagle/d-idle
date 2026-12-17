@@ -10,6 +10,7 @@ labels:
   - oracle
   - d2d-items
   - fidelity
+  - lane-decomp
 milestone: m-2
 dependencies:
   - TASK-72

@@ -11,6 +11,7 @@ updated_date: '2026-12-15T21:20:00Z'
 labels:
   - docs
   - research
+  - lane-decomp
 dependencies: []
 priority: medium
 ordinal: 68728000
