@@ -220,6 +220,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b644f4158 12-17 16:28 `Merge agent/sr-p4-driver: Merge branch 'main' into sr-p4-driver` (sr-p4-driver)
+- ccee0c5dd 12-17 16:27 `Merge branch 'main' into sr-p4-driver` (-)
 - 6b54097f5 12-17 16:26 `Merge agent/pvpdeath: pvpdeath: card for the PvP and pet-death penalty candidate` (pvpdeath)
 - 34c234d22 12-17 16:24 `Merge agent/dcfix: Merge branch 'main' into dcfix` (dcfix)
 - 09a91fd46 12-17 16:23 `Merge branch 'main' into dcfix` (-)
@@ -228,6 +230,4 @@
 - 7ea4bfad6 12-17 16:01 `Merge branch 'main' into detmb-prep` (-)
 - ee27623a9 12-17 15:46 `Merge agent/sr-p3-review: Merge branch 'main' into sr-p3-review` (sr-p3-review)
 - 9e254c6dc 12-17 15:44 `Merge branch 'main' into sr-p3-review` (-)
-- 170b707d4 12-17 15:38 `Merge agent/sr-p3-hash: Merge branch 'main' into sr-p3-hash` (sr-p3-hash)
-- c9ce9cc58 12-17 15:36 `Merge branch 'main' into sr-p3-hash` (-)
 <!-- statusgen:end -->
