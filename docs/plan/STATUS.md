@@ -161,6 +161,7 @@
 | sr-p4-driver | proposed | - | `docs/probes/sr-p4-driver.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| mbrun2 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,6 +218,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 21e238a01 12-17 14:13 `Merge agent/mbrun2: mbrun2: refresh the packs after the lint fixes and reruns (V run, PROOF incomplete)` (mbrun2)
 - c837c017c 12-17 13:41 `Merge agent/mbrun: Merge branch 'main' into mbrun` (mbrun)
 - 692a5f98e 12-17 13:39 `Merge branch 'main' into mbrun` (-)
 - 2308c0f3a 12-17 12:43 `Merge agent/board-srcards: Merge branch 'main' into board-srcards` (board-srcards)
@@ -226,5 +228,4 @@
 - 147dee36c 12-17 12:26 `Merge agent/buildselcode: Merge branch 'main' into buildselcode` (buildselcode)
 - e59a7f17e 12-17 12:24 `Merge branch 'main' into buildselcode` (-)
 - efe6b5905 12-17 12:24 `Merge agent/srdesign: Merge branch 'main' into srdesign` (srdesign)
-- 4cc0a6dfa 12-17 12:22 `Merge branch 'main' into srdesign` (-)
 <!-- statusgen:end -->
