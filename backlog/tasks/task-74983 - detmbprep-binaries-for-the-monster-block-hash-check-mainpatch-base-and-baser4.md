@@ -17,12 +17,13 @@ no_milestone: "owner order 2026-12-17"
 branch: agent/detmb-prep
 lane: now
 verified: U
-controls: TODO
 owns:
   - "docs/probes/detmb-prep.md"
 exclusive: []
 contracts: []
 result: "Both d2d binaries built (base 573 s, r4 511 s) from detmb-base and detmb-r4 on the private remote; built, not run, no game used."
+evidence: "cmake+ninja -j4 target d2d at nice 19 via agentrun in two worktrees; git diff detmb-base detmb-r4 --stat shows only the 8 r4 files; git ls-remote proof in docs/probes/detmb-prep.md"
+controls: "n/a: build prep only, no run; docs/probes/detmb-prep.md lists the shas and flags"
 ---
 
 ## Description
