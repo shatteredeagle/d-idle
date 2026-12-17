@@ -251,6 +251,7 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
+docs/probes/sr-p1a-kill-test-2026-12-17.md  live-agent  srp1a
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
@@ -266,7 +267,6 @@ docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
-docs/research/scenario-runner-build-plan.md  credit-runner  srdesign
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/respec-driver.md  credit-runner  respecdriver
 docs/standalone-bundle.md  credit-runner  bundleuserdir
