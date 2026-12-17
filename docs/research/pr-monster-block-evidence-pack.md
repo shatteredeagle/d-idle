@@ -191,16 +191,31 @@ The existing differential `tools/emu/unit_seed_init.py` runs game.exe's real loo
 
 So the per-spawn pick of the layer-7 index is the same on both sides (V run). That `Monster::block_chance` reads exactly that byte (`npc.comp[7]`, set from `monster_look` in `ai.cpp`) is read, not run end to end: **I**. L5 moves from U to V run + I.
 
-### 13.4 Checks of the branch (placeholders until the second commit)
+### 13.4 Checks of the branch
 
-PRE_CHECKS_PLACEHOLDER
+Run by card mbrun, 2026-12-17, on the worker host through the process wrapper at nice 19, one job at a time (load stayed under 40); r3 tip `0d20df75c`, base `upstream/main` = `d4533c915`. All V run (the tool outputs).
+
+| Check | Command | Result |
+|---|---|---|
+| pr_guard | `python3 tools/pr_guard.py upstream/main fid/monster-block-r3` | `pr_guard: 0 FAIL, 0 WARN against upstream/main`, rc 0 |
+| presubmit --quick | `python3 tools/presubmit.py --quick --base upstream/main -C <checkout>` | `presubmit: 3 FAIL, 4 WARN`, rc 1 (below) |
+| ctest, two targets | `ctest -R '^test_(monster_block\|unit_seed_init)$' --output-on-failure` in the build dir | `100% tests passed out of 2` (`test_monster_block` and `test_unit_seed_init`, with the game data set) |
+| whole ctest | not run | U |
+
+The three presubmit FAILs, not fixed (the branch was not changed after the proof; a fix commit would be a new tip):
+1. `ruff: tools/emu/monster_block.py:81: F841` local `bad` assigned and never used (the oracle script, first commit): trivial fix, an unused variable.
+2. `clang-tidy: tests/game/test_monster_block.cpp:42: no header providing "std::max" is directly included` (misc-include-cleaner): add `#include <algorithm>`.
+3. `gcc: tests/test_d2s.cpp:425: -Werror=array-bounds` in a file this branch does not touch: the host's GCC 16 against an old test; not caused by r3 (the same line fails on the death-corpse branch).
+WARNs: ruff BLE001 and the broad `except Exception` at `monster_block.py:93` (the oracle skips a row it cannot spawn: it prints `-2` and counts it, so the failure does surface in the compare line "93 rows the emulator cannot spawn skipped"), "siblings" (monster only: pets and the merc do not use `Monster::target`, section 5), and the `--quick` build skip.
+
+A fix commit for 1 and 2 on top of r3 is the cheap way to a clean presubmit; it changes the tip (the proof above is of `0d20df75c`, and the fix touches the oracle only, not the claim), so it needs the owner's word and a rerun of 13.1.
 
 ### 13.5 What is still missing for `PROOF: complete`
 
 `PROOF: incomplete` stays. Remaining, each with its command (the lab runs them; none was run for this section unless 13.4 says so):
 
-1. pr_guard and `presubmit --quick` on r3: see 13.4 (a ruff F841 in the oracle script needs a decision).
-2. The full ctest of the rebased tree (the result of the monster-block target is in 13.4): `cd build && ctest --output-on-failure` on the worker host, one build job, single run.
+1. Fix the presubmit FAILs of 13.4 (unused variable, a missing `<algorithm>` include; the GCC failure is in an untouched file) and rerun `python3 tools/presubmit.py --quick --base upstream/main -C <checkout of r3>`; pr_guard is clean (13.4).
+2. The full ctest of the rebased tree (the two targets pass, 13.4): `cd build && ctest --output-on-failure` on the worker host, one build job, single run.
 3. Det state hashes ("nothing else moved" after 14+ AI PRs): the det harness named in `docs/d2d-determinism.md`, run on r3 against main, same seeds (U: not run).
 4. An independent verifier report on r3 (Opus, own harness): rerun m1 to m19 with the original texts (the reconstructions and m14, m18 above need it), check commit hygiene: `docs/process/upstream-pr-standard.md` gate 5.
 5. L6 (MonEquip shields change layer 7, unique/champion stat 20): read the MonEquip table (D) and run the equip step once in the emulator; U.

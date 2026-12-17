@@ -4,7 +4,7 @@
 
 PROOF: incomplete
 
-Reason: gates 1, 2 and 3 now hold on a current base (V run below), but gate 4 has no ctest result and no pr_guard / presubmit result for this branch (see 5), there is no independent verifier report on r2 (gate 5), and the held-back decision stands: the effect is at most one point of the corpse's experience, and the body itself says to hold it for a PR that also fixes the 75 percent step (section 7).
+Reason: gates 1, 2 and 3 now hold on a current base (V run below), but gate 4 fails (presubmit --quick 3 FAILs, no whole ctest: section 8), there is no independent verifier report on r2 (gate 5), and the held-back decision stands: the effect is at most one point of the corpse's experience, and the body itself says to hold it for a PR that also fixes the 75 percent step (section 7).
 
 ## 1. The claim (one sentence)
 
@@ -63,7 +63,7 @@ So four of five mutants are caught by both the compare and the pin; d3 is equiva
 
 ## 5. Gates (docs/process/upstream-pr-standard.md section 7) and what is missing
 
-1 differential: pass on a current base (3). 2 addresses: the two addresses are read and the function is run; L4 is outside the claim: pass for the claim. 3 statistics: none used: pass. 4 their tests: **no result yet**: neither `tools/pr_guard.py`, `tools/presubmit.py --quick` nor the death-corpse ctest target has a recorded result for r2 before section 8 below (if section 8 is empty they were not run). 5 independent verifier on r2: **none**. 6 limits: in the body. 7 their rules: commits made on the noreply identity with `Agent: Claude Code` (V read of the commit trailers is not repeated here: U for the exact text). 8 spacing: one slot.
+1 differential: pass on a current base (3). 2 addresses: the two addresses are read and the function is run; L4 is outside the claim: pass for the claim. 3 statistics: none used: pass. 4 their tests: pr_guard 0/0 and the one ctest target pass; `presubmit --quick` has 3 FAILs (section 8), the whole ctest is not run: **fail until fixed**. 5 independent verifier on r2: **none**. 6 limits: in the body. 7 their rules: commits made on the noreply identity with `Agent: Claude Code` (V read of the commit trailers is not repeated here: U for the exact text). 8 spacing: one slot.
 
 ## 6. Bot finding
 
@@ -73,15 +73,26 @@ None for the bot: the experience told to the corpse is a one-point effect inside
 
 **Hold, as before.** The claim is true on current main and one line. The body says to bundle it with a PR that also fixes the 75 percent step (L4, V read only): that needs its own differential (clvl 60 and up, experience above 1,048,576) before anything is asked. Decision for the owner: bundle (needs the L4 differential first) or post alone (tiny effect, a cheap first PR with a clean proof).
 
-## 8. Checks of the branch (placeholders until the second commit)
+## 8. Checks of the branch
 
-PRE_CHECKS_PLACEHOLDER
+Run by card mbrun, 2026-12-17, same conditions as in the monster-block pack (13.4); r2 tip `9e10b1df6`, base `upstream/main` = `d4533c915`. V run.
+
+| Check | Command | Result |
+|---|---|---|
+| pr_guard | `python3 tools/pr_guard.py upstream/main fid/death-corpse-exp-r2` | `pr_guard: 0 FAIL, 0 WARN against upstream/main`, rc 0 |
+| presubmit --quick | `python3 tools/presubmit.py --quick --base upstream/main -C <checkout>` | `presubmit: 3 FAIL, 2 WARN` (below) |
+| ctest, one target | `ctest -R '^test_death_penalty$' --output-on-failure` in the build dir | `100% tests passed out of 1` |
+| whole ctest | not run | U |
+
+The FAILs (not fixed): `short-names` and the same line from clang-tidy: `tests/game/test_death_penalty.cpp:85` variable `o` is shorter than 3 letters (the oracle commit's test; rename it); and `gcc: tests/test_d2s.cpp:425` array-bounds, a file the branch does not touch (the host's GCC 16, same as on the monster-block branch). WARNs: the test reads game data (data-gating: say it is 1.14d-only or gate on `data->patched`), and the `--quick` build skip. A rename of `o` is a new tip and needs the owner's word.
+
+An earlier attempt of the presubmit on this branch was cut off by the wrapper's time limit before its GCC and clang-tidy stages; the numbers above come from the second, complete run.
 
 ## 9. What is still missing for `PROOF: complete`
 
 `PROOF: incomplete` stays. Each with its command (the lab runs them):
 
-1. `python3 tools/pr_guard.py upstream/main fid/death-corpse-exp-r2` and `python3 tools/presubmit.py --quick --base upstream/main -C <checkout of r2>` (section 8 records what was run).
+1. Fix the presubmit FAILs of section 8 (rename `o`; the GCC failure is in an untouched file) and rerun `python3 tools/presubmit.py --quick --base upstream/main -C <checkout of r2>`; pr_guard is clean (section 8).
 2. The ctest of the rebased tree: `ctest -R death_penalty --output-on-failure` in the build directory, and the whole suite once on the worker host (single build job).
 3. Det state hashes (nothing else moved on main since the old base): the det harness of `docs/d2d-determinism.md`, r2 against main, same seeds (U: not run).
 4. An independent verifier report on r2 (Opus, own harness): the mutants of 3.1 with the verifier's own list, commit hygiene (gate 5).
