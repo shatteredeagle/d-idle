@@ -4,9 +4,11 @@
 
 PROOF: incomplete
 
-Update 2026-12-17 (section 14.2, V run): the whole ctest on clean main and on r3 fails the same 20 tests (host baseline); nothing is ours.
+Update 2026-12-17 (section 14.3, V run): L7 is run: game.exe's real Act 2 branch (`FUN_00664860`, `0x664860..0x66490b`) gives the same block chance as the Act 1 run in all 2,469 cases and r4 equals it (0 differ), with the act index supplied by a hook (tag I for "the act index is the only act-dependent read on this path"). What is still open for `PROOF: complete`: the determinism hashes (lab card detmb, TASK-74979, section 14.1) and that I caveat.
 
-Update 2026-12-17 (section 14): the independent verifier (Opus, report [pr-monster-block-verifier-r3.md](pr-monster-block-verifier-r3.md)) says GO WITH FIXES on r3; the fixes F1 to F3 are done (branch `fid/monster-block-r4`, tip `87b31853b`, same tree as r3; body updated), F4 and F5 are wording. Still missing for `PROOF: complete`: the determinism hashes, an Act 2 unit run (L7), the layer-7 pick for boss and minion spawns. Section 14 has the table.
+Earlier update 2026-12-17 (section 14.2, V run): the whole ctest on clean main and on r3 fails the same 20 tests (host baseline); nothing is ours.
+
+Update 2026-12-17 (section 14): the independent verifier (Opus, report [pr-monster-block-verifier-r3.md](pr-monster-block-verifier-r3.md)) says GO WITH FIXES on r3; the fixes F1 to F3 are done (branch `fid/monster-block-r4`, tip `87b31853b`, same tree as r3; body updated), F4 and F5 are wording. Still missing for `PROOF: complete`: the determinism hashes; L7 was run later (section 14.3). Section 14 has the table.
 
 Earlier update 2026-12-17 (section 13, V run): the rebase onto upstream main `d4533c915` exists on the private remote as `fid/monster-block-r3` (tip `7d3516264`); claim 0 of 2,469, parent 228, control 0; gates 1 and 2 now hold on the current base except L6 and L7. Remaining for PROOF: complete: see the list at the end of section 13.
 
@@ -79,7 +81,7 @@ Expected on a correct rebase: claim compare 0 of 2,469 (the case count may chang
 | L4 | d2d side: `Monster::target(...).block` and the shield test | V run on r1/r2 base (0 of 2,469) | rerun on rebase (card 1) |
 | L5 | the shield index in d2d (`npc.comp[7]` from `monster_look`) equals game.exe's per spawn | **U** (body Limits: "the existing population port's claim, not re-run"); the oracle sets the index on both sides, so it cannot show this | card 3; the claim stays correct for any index, but the player-visible block rate depends on it, so the PR must say so |
 | L6 | MonEquip shields changing layer 7 in game.exe; unique/champion stat 20 | **U** (verify43 s7) | card 4 |
-| L7 | Act 2 BaseId 0 rows use the table at `0x7489a8` | V read agrees with the MonStats2 list; no unit run (emulator could not bring up an Act 2 level) = **U for a run** | card 2; a narrowed limit if the card fails |
+| L7 | Act 2 BaseId 0 rows use the table at `0x7489a8` | V read agrees with the MonStats2 list (D); **V run in section 14.3**: game.exe's Act 2 branch run natively (act index hooked), 0 differ of 2,469; I for "the act index is the only act-dependent read" |
 | L8 | 31 placeholder rows | narrowed limit: they have no shield list and no `NoShldBlock` (D) | none |
 | L9 | rebased code is the same rule | **U** until card 1 | card 1 |
 
@@ -222,10 +224,10 @@ Whole ctest, 950 tests, 20 not passing, none of them a test of this claim:
 `PROOF: incomplete` stays. Remaining, each with its command:
 
 1. ~~The whole-ctest baseline on main~~: done, section 14.2: the same 20 tests fail on `d4533c915`, none is ours.
-2. Det state hashes ("nothing else moved" after 14+ AI PRs): no allowed way for an agent (a live d2d instance is needed); the lab card draft is in 14.1 (U).
+2. Det state hashes ("nothing else moved" after 14+ AI PRs): no allowed way for an agent (a live d2d instance is needed); the lab card is `detmb` (TASK-74979), draft in 14.1 (U).
 3. ~~An independent verifier report on r3~~: done, GO WITH FIXES, section 14; a second look at the r4 re-authoring is the tree-hash check in F1 (V run).
 4. L6: the shield half is settled by data and no mod moves stat 20 (section 14); mod combinations are I. Nothing to run unless the verifier's attack is to be widened.
-5. L7 (Act 2 BaseId 0 rows): equal by data; a unit run needs an Act 2 level in the emulator (`tools/emu/mb_act2.py` is the existing attempt; U).
+5. ~~L7 (Act 2 BaseId 0 rows)~~: run, section 14.3. What is left of it is the tag I there (the act index supplied by a hook, not a brought-up level) and its lab card draft.
 6. Optional: split the narrower claim (gate A only; 45 of the 228 rows are gate A alone, m2) as a first PR.
 
 ## 14. Independent verification of r3 and the fixes (card mbrun3, 2026-12-17)
@@ -240,7 +242,7 @@ Verifier: an Opus agent with its own scratch build, read-only on the fork, every
 | F4 | low | the pins skip in upstream CI without MPQs; the oracle is not among the oracle recipes | stated in the body Limits | done (wording) |
 | F5 | low | the room control is byte-identical to the main run | the body says it shows room independence and adds no power | done (wording) |
 
-L6 is now: shield half settled by data (no MonEquip row equips a shield) and no mod moves stat 20 (V run); mod combinations remain I. L7: equal by data (BaseId 0 rows' list and the Act 2 table match entry by entry, D), no unit run (U).
+L6 is now: shield half settled by data (no MonEquip row equips a shield) and no mod moves stat 20 (V run); mod combinations remain I. L7: equal by data (BaseId 0 rows' list and the Act 2 table match entry by entry, D) and now run in the emulator (section 14.3).
 
 ### 14.1 "Nothing else moved": the determinism hashes (not run)
 
@@ -262,3 +264,37 @@ Commands, the same on both trees (a build directory each, Release, the emulator'
 | r3 / r4 tree | `98% tests passed, 20 tests failed out of 950` | 20 |
 
 The 950th test is `test_monster_block`, the one this change adds; it passes (`Passed 0.89 sec`). The two lists of the 20 failing tests, sorted by name and compared with `diff`, are **identical** (status and name): `test_d2s` (Not Run: the gcc array-bounds error stops its build, the same error as in 13.4), `test_mpq` (Failed: `Permission denied` copying to a stale file under the temp directory that belongs to another user, an environment fault), and the 18 application tests (`smoke_d2d`, `coop_d2d`, `coop_lobby_d2d`, `keyboard_bindings_d2d`, `pad_*_d2d`, `touch_*_d2d`, `quests_act1` to `quests_act5`) Not Run because the application binary is not built when `ninja -k 0` stops on the `test_d2s` error. Both trees skip 26 tests by their own rule. No test passes on main and fails on r3, so nothing in the whole ctest is ours. Gate 4 reads: the tests that can run pass, and the 20 that cannot are the baseline of this host.
+
+### 14.3 L7: the Act 2 branch run in the emulator (V run, card mbrun5; findings of a separate job)
+
+**What the earlier runs spanned.** The 2,469 cases cover the rows of all acts, but `monster_block.py game` spawns every unit in an Act 1 room (Blood Moor), so game.exe's Act 2 branch was never taken in them; the look-pick differential (13.3) does not touch it either. L7 was therefore open.
+
+**Dead ends (V run, recorded so nobody repeats them).** `tools/emu/mb_act2.py 41` (an Act 2 level brought up by the emulator's level builder) stops with `emu fault at 0067c581: Invalid memory read` and `level 41 could not be brought up`; `mb_act2.py 40` ran more than 13 minutes with no output and was stopped by its time limit. A real Act 2 level is out of reach for this harness today.
+
+**The run that works, with no level bring-up.** The Act 2 branch is in `FUN_00664860` (V read, own disassembly of `0x664860..0x66490b`): for a monster whose MonStats BaseId word is 0 (the skeleton family) or `0xaa` (the archers) it asks `FUN_006427f0` (the level's act index, reached through `0x620bb0` and `0x61a1b0`) and, when that is 1 (`cmp al, 1` at `0x6648d7`), takes the variant code from the tables at `0x7489a8` (BaseId 0) or `0x748a18` (`0xaa`) instead of the MonStats2 list. The probe is the unchanged `monster_block.py game` with one extra hook installed after the game boots: `FUN_006427f0` (one stack argument) returns a fixed value, 1 for Act 2 and 0 for the control. The units still stand in the Act 1 room; game.exe's own `FUN_00622720`, `FUN_006225f0` and `FUN_00664860` run natively. The hook script is a scratch file and is not in the repo (it is about 25 lines: subclass the game launcher, call the emulator's `hook(0x6427F0, fn, 1)`, then call `monster_block.game`).
+
+Command shape (worker host, game data and the emulator environment set; nice 19, one job; `c.tsv` is the 2,469-case file and `d.tsv` the d2d output of 13.1):
+
+```sh
+python l7_probe.py c.tsv 1 > g_act2.tsv     # hook returns 1: Act 2
+python l7_probe.py c.tsv 0 > g_ctrl.tsv     # hook returns 0: control, must equal the plain run
+diff g.tsv g_ctrl.tsv  | grep -c '^<'       # differing cases, control
+diff g.tsv g_act2.tsv  | grep -c '^<'       # differing cases, Act 2 against the plain Act 1 run
+python monster_block.py compare c.tsv g_act2.tsv d.tsv
+```
+
+| Check | Result | Tag |
+|---|---|---|
+| the hook was reached (the gate of the branch) | `# act hook calls 1546` | V run |
+| control (hook returns 0) against the plain Act 1 run | 0 differing cases | V run |
+| Act 2 run against the plain Act 1 run | **0 differing cases** | V run |
+| Act 2 run against d2d on r4's tree | `compare: 2469 cases (93 rows the emulator cannot spawn skipped, 300 where game.exe lets the monster block), d2d differs from game.exe in 0` | V run |
+| negative control: with the hook at 1, the Act 2 table's layer-7 entry 1 (`buc`) overwritten in emulator memory by `lit` | 24 cases differ (`276 where game.exe lets the monster block`, `d2d differs from game.exe in 24`) | V run |
+
+The negative control shows the run is not vacuous: the Act 2 table is the one read, so the 0 above is the table's content (`'', buc, lrg, kit, sml` on layer 7) giving the same chance as the MonStats2 list. The archers (BaseId `0xaa`) have no shield list, so their branch changes nothing.
+
+**Answer.** For every spawnable row, the Act 2 skeleton family included, game.exe's Act 2 branch gives the same block chance as the Act 1 run, and r4's `Monster::target(...).block` equals it in all 2,469 cases (0 differ). L7 moves from U to V run.
+
+**Caveat (I).** The act index was supplied by a hook, not by a brought-up Act 2 level: "`FUN_006427f0` is the only act-dependent read on this path" is from my read of the disassembly of `0x664860..0x66490b`, not shown by a run in a real level. The units also stand in an Act 1 room, so any other act-dependent state of the room is not exercised.
+
+**Lab/emu card draft (removes the caveat; not run).** Title `l7act2: monster-block chance in a real Act 2 level`. Scenario: fix the Act 2 level bring-up fault of the emulator harness (the fault at `0x67c581`, an unmapped read while the level builder runs for level 41; level 40 does not finish), then run `mb_act2.py 41` and `monster_block.py game` with the units spawned in that level. Expected: the same 2,469 results, 0 differ, and `mb_act2.py`'s block chances equal for Act 1 and Act 2 levels. Evidence line: the level id, the compare line, the hook-free run.
