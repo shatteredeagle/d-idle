@@ -9,6 +9,7 @@ labels:
   - docs
   - probe
   - merged-not-verified
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 2453000

@@ -9,6 +9,7 @@ labels:
   - bot
   - probe
   - T2
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 68747000

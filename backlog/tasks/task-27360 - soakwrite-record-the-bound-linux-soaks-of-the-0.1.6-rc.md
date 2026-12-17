@@ -10,6 +10,7 @@ labels:
   - docs
   - readonly
   - unverified-live
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 27360000

@@ -9,6 +9,7 @@ updated_date: '2026-12-10T22:45:00Z'
 labels:
   - readonly
   - docs
+  - lane-lab
 milestone: m-2
 dependencies: []
 priority: low
