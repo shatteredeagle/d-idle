@@ -110,7 +110,6 @@ func TestOnRoadKitSkipStopsAtTheBossLevelBothJudges(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		{
 			g := admitRig(t, class, 30, lair2, 1400, 0, true)
-			g.r.e.Tune.Town.BeltTrigger = 0 // pins the old road kit counts at the boss level
 			g.w.set(func(w *world) { w.maxL = 1400 })
 			g.r.poll()
 			s := g.r.latest()

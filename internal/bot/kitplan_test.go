@@ -537,7 +537,7 @@ func TestKitFloorTiersEndThePovertyDeadlock(t *testing.T) {
 			{1, 2, map[int]bool{2: true, 3: false, 4: false, 9: false}, nil},
 			{4, 0, map[int]bool{2: true, 3: true, 4: true, 9: true, 5: true}, nil},
 		} {
-			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1; tu.Town.BeltTrigger = 0 }) // pins the old kit floor tiers
+			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
 			ml := map[int]int{}
 			for k, v := range mlvl {
 				ml[k] = v

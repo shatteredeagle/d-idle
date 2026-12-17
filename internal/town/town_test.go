@@ -29,6 +29,7 @@ func newRigAt(t *testing.T, dx, dy int) *rig {
 	r := &rig{Rig: sim.NewRig(t)}
 	r.Env.Tune.Resource.GearDecisions = 1 // the old equip and rebuy tests pin the bot-decides policy; gearplayer_test.go covers the player policy
 	r.Env.Tune.Resource.EarlyGearMax = 0  // the rebuy tests pin the full rebuy; early-gear tests set it back
+	r.Env.Tune.Town.BeltTrigger = 0       // rigs pin the pre-flip count gates; belttrigger tests set 1 explicitly
 	w := r.W
 	w.Player.Gold = 3000
 	w.Player.Strength, w.Player.Dexterity = 30, 30
