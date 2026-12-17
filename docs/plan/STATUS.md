@@ -218,7 +218,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 46d39a8a2 12-17 11:50 `Merge agent/board-verifyx: Merge branch 'main' into board-verifyx` (board-verifyx)
 - e1e9dd4b1 12-17 11:50 `Merge agent/packcards: Merge branch 'main' into packcards` (packcards)
+- 5ecaaf4fc 12-17 11:47 `Merge branch 'main' into board-verifyx` (-)
 - ddc743734 12-17 11:47 `Merge branch 'main' into packcards` (-)
 - d0b65a3e2 12-17 11:42 `Merge agent/verifymatrix: Merge branch 'main' into verifymatrix` (verifymatrix)
 - e2428c95c 12-17 11:42 `Merge agent/buildsel: Merge branch 'main' into buildsel` (buildsel)
@@ -226,6 +228,4 @@
 - 85d5bdf42 12-17 11:38 `Merge branch 'main' into verifymatrix` (-)
 - 1d132a0ed 12-17 11:38 `Merge branch 'main' into buildsel` (-)
 - 0479a5f20 12-17 11:38 `Merge branch 'main' into decompstanding` (-)
-- daf92bda2 12-17 11:38 `Merge agent/slecongates: Merge branch 'main' into slecongates` (slecongates)
-- 7bf931f7f 12-17 11:34 `Merge branch 'main' into slecongates` (-)
 <!-- statusgen:end -->
