@@ -144,6 +144,12 @@ class T(unittest.TestCase):
         self.assertTrue(any("has lane 'ui'" in x for x in self.run_dir([task(1, "a", extra="lane: ui\n")])))
         self.assertEqual(self.run_dir([task(1, "a", labels=("bot", "feature", "lane-bot"), extra="lane: next\n")]), [])
 
+    def test_epic_needs_no_code_lane(self):
+        # owner decision 2026-12-17: epics are lane-agnostic goals and carry no code lane label; check.py never requires one on any card
+        epic = task(1, "epic-act1", labels=("docs", "feature"))
+        child = task(2, "kid", labels=("bot", "feature", "lane-bot"), extra="epic: epic-act1\n")
+        self.assertEqual(self.run_dir([epic, child]), [])
+
     def test_config_yml_lists_the_closed_label_set(self):
         cfg = Path(__file__).resolve().parents[2] / "backlog" / "config.yml"
         m = check.re.search(r"^labels:\s*\[(.*)\]\s*$", cfg.read_text(), check.re.M)
