@@ -46,6 +46,14 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into inactiverestore <!--sg:agent/inactiverestore-->
+- Merge branch 'main' into structnames <!--sg:agent/structnames-->
+- Merge branch 'main' into reconruns <!--sg:agent/reconruns-->
+- Merge branch 'main' into libd2probe <!--sg:agent/libd2probe-->
+- Merge branch 'main' into monguide <!--sg:agent/monguide-->
+- Merge branch 'main' into d2mooaip <!--sg:agent/d2mooaip-->
+- Merge branch 'main' into pr29fix <!--sg:agent/pr29fix-->
+- Merge branch 'main' into board-slecon <!--sg:agent/board-slecon-->
 - Merge branch 'main' into anchornote <!--sg:agent/anchornote-->
 - Merge branch 'main' into reconintake <!--sg:agent/reconintake-->
 - Merge branch 'main' into board-pr29 <!--sg:agent/board-pr29-->

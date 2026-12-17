@@ -1,10 +1,13 @@
 ---
 id: TASK-74874
-title: 'pr29fix: reword the rate<=0 point in the PR 29 review draft (reachable at fbr -35, unsampled)'
-status: To Do
+title: >-
+  pr29fix: reword the rate<=0 point in the PR 29 review draft (reachable at fbr
+  -35, unsampled)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:22:00Z'
+updated_date: '2026-12-17T16:02:00Z'
 labels:
   - docs
   - research
@@ -17,6 +20,8 @@ no_milestone: "community PR review, decomp lane"
 branch: agent/pr29fix
 lane: next
 verified: U
+result: "reworded the rate<=0 point (reachable only at fbr -35 non-holy speed 64..99, essentially unsampled, 1 tick UNVERIFIED) and added section 6b, a ready-to-post comment; docs only, not verified live, nothing posted"
+evidence: "read gh pr diff 29; arithmetic of E(fbr) and factor by hand; tools/preflight-local.sh"
 owns:
   - "docs/research/pr29-review.md"
 exclusive: []
@@ -31,5 +36,5 @@ Why: lane-decomp verdict 2026-12-17: the draft's 'never hit' is the wrong condit
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pr29-review.md says the rate<=0 branch is reachable only at fbr -35 non-holy speed 64..99, essentially unsampled, its 1-tick result UNVERIFIED; the line-number mismatch (609 local vs 614 PR) stays an ask to the author
+- [x] #1 pr29-review.md says the rate<=0 branch is reachable only at fbr -35 non-holy speed 64..99, essentially unsampled, its 1-tick result UNVERIFIED; the line-number mismatch (609 local vs 614 PR) stays an ask to the author
 <!-- AC:END -->

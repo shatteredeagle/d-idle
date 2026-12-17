@@ -1,11 +1,11 @@
 ---
 id: TASK-74873
 title: 'anchornote: start lanes by path, never cd in the anchor shell'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:21:00Z'
-updated_date: '2026-12-17T15:21:00Z'
+updated_date: '2026-12-17T15:52:00Z'
 labels:
   - ops
   - chore
