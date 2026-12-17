@@ -37,7 +37,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | resource.pointsDecisions | by_design | 2026-11-19 |  | Owner go only (product decision, not a defect); stays 0 by design |
 | respec.driver | by_design | 2026-12-04 |  | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
 | route.roadFloorsOff | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-nofloor (both classes) against the control level.fresh-andariel-b (8 of 8 kills, 0 deaths): no more deaths, and time to Andariel not longer |
-| town.beltTrigger | by_design | 2026-12-08 |  | Paired Earned runs (6 seeds per row, 2780 to 2791): no more deaths, chickens or stalls than the control rows, and fewer town/field loops |
 | town.identifyTome | by_design | 2026-11-15 |  | None: permanent player option |
 
 ## Milestones
@@ -46,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1183 | 695 | 4 | 2 | 403 | 0 | 79 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
+| (none) no milestone | 1184 | 695 | 4 | 2 | 403 | 0 | 80 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-14 Proving Ground and lab | 141 | 116 | 0 | 0 | 19 | 0 | 4 | 82% | 2026-12-16 | 24 | TASK-1632 sweepnight, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
