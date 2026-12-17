@@ -9,6 +9,7 @@ labels:
   - ops
   - probe
   - unverified-live
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 1806000

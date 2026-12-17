@@ -8,6 +8,7 @@ created_date: '2026-12-01T17:12:00Z'
 labels:
   - bot
   - drill
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 689000
