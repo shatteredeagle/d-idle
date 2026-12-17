@@ -152,6 +152,9 @@ cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/mercwire.go  credit-runner  sleconrevive
+cmd/d2bot/mercwire_chores_test.go  credit-runner  sleconrevive
+cmd/d2bot/mercwire_test.go  credit-runner  sleconrevive
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
@@ -189,6 +192,7 @@ data/unlocks/automations.json  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/contracts/merc-policy.md  credit-runner  sleconrevive
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -210,6 +214,7 @@ docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  sleconloot
 docs/knobs.md  credit-runner  sleconportal
+docs/knobs.md  credit-runner  sleconrevive
 docs/knobs.md  credit-runner  stage2
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  mercplayer
@@ -265,8 +270,6 @@ docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
-docs/research/pr-death-corpse-evidence-pack.md  credit-runner  gatepack
-docs/research/pr-monster-block-evidence-pack.md  credit-runner  gatepack
 docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -277,8 +280,6 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/upstream/bodies/death-corpse-exp-body.md  credit-runner  gatepack
-docs/upstream/bodies/monster-block-body.md  credit-runner  gatepack
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
@@ -321,6 +322,7 @@ internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  mercplayer
+internal/env/tuning_merc.go  credit-runner  sleconrevive
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  stage2
@@ -336,6 +338,10 @@ internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/loot/pickup.go  credit-runner  sleconloot
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
+internal/merc/farm_test.go  credit-runner  sleconrevive
+internal/merc/logs_test.go  credit-runner  sleconrevive
+internal/merc/policy.go  credit-runner  sleconrevive
+internal/merc/policy_test.go  credit-runner  sleconrevive
 internal/plandata/  credit-runner  necrodefault
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
@@ -343,16 +349,22 @@ internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
 internal/survival/revive.go  credit-runner  sleconrevive
+internal/survival/sleconrevive_test.go  credit-runner  sleconrevive
 internal/task/  credit-runner  mercplayer
 internal/task/gate.go  credit-runner  sleconkit
 internal/task/route.go  credit-runner  sleconkit
 internal/town/basicsfix.go  credit-runner  sleconportal
 internal/town/chores.go  credit-runner  cainfix4
+internal/town/manarestock_test.go  credit-runner  sleconportal
 internal/town/mercplan_wire.go  credit-runner  mercwire
+internal/town/packbuffer_test.go  credit-runner  sleconportal
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
+internal/town/seed_test.go  credit-runner  sleconportal
 internal/town/shop.go  credit-runner  sleconportal
 internal/town/sleconportal_test.go  credit-runner  sleconportal
+internal/town/stagescroll_test.go  credit-runner  sleconportal
+internal/town/town_test.go  credit-runner  sleconportal
 internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort

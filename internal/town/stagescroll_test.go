@@ -15,6 +15,7 @@ func TestStageKitBuysSpareScrollBeforeBulkPotions(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
 		for _, anti := range []int{0, 4} {
 			r := audit(t, 650, 8, false)
+			r.Env.Tune.Town.TomeFirst = 0 // pins the old order: this test is about the stage kit scroll, the tome order is sleconportal_test.go
 			r.W.Player.Class = class
 			r.W.Add("tsc", d2.ContInventory, 9, 3) // the one scroll the staging portal would use
 			rep, err := r.T.Chores(context.Background(), town.ChorePlan{Potions: true, Scrolls: true, Antidotes: anti})

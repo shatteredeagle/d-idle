@@ -22,6 +22,7 @@ func TestChoresAtOtherSeedOrigins(t *testing.T) {
 	geartest.Need(t)
 	for _, o := range [][2]int{{0, 0}, {1300, -400}, {-900, 700}} {
 		r := newRigAt(t, o[0], o[1])
+		r.Env.Tune.Town.TomeFirst = 0 // pins the old order: this test is about town origins, the tome order is sleconportal_test.go
 		w := r.W
 		w.Player.Life = 10
 		w.Player.Level = 10
