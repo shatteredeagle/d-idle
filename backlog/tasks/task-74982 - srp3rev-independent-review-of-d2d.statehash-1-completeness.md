@@ -22,6 +22,8 @@ owns:
   - "docs/probes/sr-p3-hash-review.md"
 exclusive: []
 contracts: []
+result: "review done, not verified live (reading only): GO WITH FIXES; d2d.statehash/1 misses the Spawning RNGs and state, object seeds in GameData, found_uniques, ~120 Monster and ~90 Hero members, quest records; GroundItem timed/asleep are commented out; docs/probes/sr-p3-hash-review.md"
+evidence: "read the fork scratch clone at db7b4c8119a10b0cdbee47093c8b3da2b5cd5d95 (statehash.cpp, world.hpp, fight.hpp, ai/units.hpp, loot.hpp, spawning.hpp, level.hpp, npc.hpp, d2s headers) with a member-vs-hash script; no build, no run"
 ---
 
 ## Description
@@ -32,5 +34,5 @@ Review of P3.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the review lists every World member as hashed, excluded or missing with severity and the fixes to make
+- [x] #1 the review lists every World member as hashed, excluded or missing with severity and the fixes to make
 <!-- AC:END -->
