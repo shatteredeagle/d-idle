@@ -352,3 +352,10 @@ gh pr checks <n> --watch                                              # then ans
 ```
 
 posted: 2026-12-17 PR #1142 opened https://github.com/psi29a/d2decomped/pull/1142 (head shatteredeagle:fid/monster-block-r4, 87b31853b) go: standing go (owner decision 2026-12-17, docs/decisions.md); the gh pr create itself was run by the owner after the permission classifier blocked the agent twice
+
+## CodeRabbit round 1 on #1142 (2026-12-17, V run)
+
+Two inline comments (tests/game/test_monster_block.cpp: calls inside assert at 109, 135, 141; variant narrowed before validation at 127), both valid and fixed in one commit `9f73188b6` on `fid/monster-block-r4` (on top of `87b31853b`): the asserts take a stored result, the oracle reads difficulty (0..2) and variant (0..255) through `case_input.hpp`, `read_cases` uses the same bound; the `0 skeleton1 0 4294967297` line and a difficulty of 3 are rejected (rc 1). After the fix: pins ok, compare 2,469 cases (93 skipped, 300 blocking) d2d differs in 0, `pr_guard` 0 FAIL 0 WARN, `presubmit --quick` 1 FAIL (the baseline gcc `test_d2s` error), 4 WARN (as before).
+
+posted: 2026-12-17 pushed `9f73188b6` to `fid/monster-block-r4` on the owner's fork (87b31853b..9f73188b6) go: standing go (owner decision 2026-12-17, AGENTS.md: fix and answer CodeRabbit on our open PRs)
+posted: 2026-12-17 replied on https://github.com/psi29a/d2decomped/pull/1142#discussion_r4970801261 and https://github.com/psi29a/d2decomped/pull/1142#discussion_r4970803269 (both CodeRabbit threads) go: standing go

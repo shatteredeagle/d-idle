@@ -182,3 +182,10 @@ gh pr checks <n> --watch
 ```
 
 posted: 2026-12-17 PR #1143 opened https://github.com/psi29a/d2decomped/pull/1143 (head shatteredeagle:fid/death-corpse-exp-r3, 18b52e092) go: standing go (owner decision 2026-12-17) and the owner's popup answer 'Yes, open it' in the lead session
+
+## CodeRabbit round 1 on #1143 (2026-12-17, V run)
+
+Two inline comments (tests/game/test_death_penalty.cpp:75 case values unchecked before they index an array; tools/emu/README.md:401 row says monster killer but the command passes none), both valid and fixed in one commit `0fa600e28` on `fid/death-corpse-exp-r3` (on top of `18b52e092`): each case field is read through `case_input.hpp` with bounds (class 0..6, difficulty 0..2, level 1..99, stats as unsigned words; a bad line fails rc 1); the README row names the no-killer default, and a run with killer 1 (a monster without owner) on the same 120,000 cases gives identical rows (V run). After the fix: pins ok, seeds 1 and 7 claim 0 of 120,000 each, `pr_guard` 0 FAIL 0 WARN, `presubmit --quick` 1 FAIL (the baseline gcc `test_d2s` error), 2 WARN.
+
+posted: 2026-12-17 pushed `0fa600e28` to `fid/death-corpse-exp-r3` on the owner's fork (18b52e092..0fa600e28) go: standing go (owner decision 2026-12-17, AGENTS.md: fix and answer CodeRabbit on our open PRs)
+posted: 2026-12-17 replied on https://github.com/psi29a/d2decomped/pull/1143#discussion_r4970803430 and https://github.com/psi29a/d2decomped/pull/1143#discussion_r4970803657 (both CodeRabbit threads) go: standing go
