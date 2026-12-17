@@ -17,6 +17,8 @@ no_milestone: "decomp standing mode, owner decision 2026-12-17"
 branch: agent/forkmap
 lane: now
 verified: U
+result: "Doc docs/research/priorart/fork-patch-direction-map.md: 173 fork commits over base 4fae3e750 grouped into A (3 conflicts: lockstep clock, combat journal, input/item verbs), B (6 fits, mostly merged upstream) and C (10 lab-only); upstream main has no scenario runner and no devctl CMake option, only the World-tick determinism test and a session game clock; 2,390 commits behind, 3-way merge conflicts in 6 files / 9 hunks; order: merge main in, then re-home lockstep first. Not verified live (read-only git and gh GET, no build)."
+evidence: "git rev-list --count, git cherry, git diff --shortstat, git merge-tree --write-tree (tip and every tenth prefix), git grep on upstream/main, gh api GET (compare, issues/855, pulls); nothing in the fork changed"
 owns:
   - "docs/research/priorart/fork-patch-direction-map.md"
 exclusive: []
@@ -31,6 +33,6 @@ Why: owner go 2026-12-17, read-only fork-patch mapping. Done when: doc on branch
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 every fork patch classified A conflicts / B fits / C lab-only with files, size, lab dependency, re-home effort; scenario runner / World-tick clock on upstream main checked
-- [ ] #2 fork base distance and rebase conflicts from a scratch dry run; recommended order (rebase first, then which A patch to re-home first)
+- [x] #1 every fork patch classified A conflicts / B fits / C lab-only with files, size, lab dependency, re-home effort; scenario runner / World-tick clock on upstream main checked
+- [x] #2 fork base distance and rebase conflicts from a scratch dry run; recommended order (rebase first, then which A patch to re-home first)
 <!-- AC:END -->
