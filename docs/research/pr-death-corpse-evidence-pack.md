@@ -180,3 +180,5 @@ gh pr create --repo psi29a/d2decomped --base main --head shatteredeagle:fid/deat
   --body-file docs/upstream/bodies/death-corpse-exp-body.md           # copy the file to the worker host first; the body ends with "Agent: Claude Code"
 gh pr checks <n> --watch
 ```
+
+posted: 2026-12-17 PR #1143 opened https://github.com/psi29a/d2decomped/pull/1143 (head shatteredeagle:fid/death-corpse-exp-r3, 18b52e092) go: standing go (owner decision 2026-12-17) and the owner's popup answer 'Yes, open it' in the lead session

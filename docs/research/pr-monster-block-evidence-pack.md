@@ -335,3 +335,5 @@ gh pr create --repo psi29a/d2decomped --base main --head shatteredeagle:fid/mons
   --body-file docs/upstream/bodies/monster-block-body.md              # copy the file to the worker host first; the body ends with "Agent: Claude Code"
 gh pr checks <n> --watch                                              # then answer threads; review fixes in one push
 ```
+
+posted: 2026-12-17 PR #1142 opened https://github.com/psi29a/d2decomped/pull/1142 (head shatteredeagle:fid/monster-block-r4, 87b31853b) go: standing go (owner decision 2026-12-17, docs/decisions.md); the gh pr create itself was run by the owner after the permission classifier blocked the agent twice
