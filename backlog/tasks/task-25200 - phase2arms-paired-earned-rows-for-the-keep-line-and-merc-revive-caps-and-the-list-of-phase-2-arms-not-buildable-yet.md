@@ -8,6 +8,7 @@ created_date: '2026-12-08T21:41:00Z'
 labels:
   - bot
   - bot-fix
+  - lane-lab
 milestone: m-14
 dependencies: []
 priority: medium

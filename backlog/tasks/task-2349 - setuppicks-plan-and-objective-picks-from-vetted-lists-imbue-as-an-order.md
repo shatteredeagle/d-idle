@@ -10,6 +10,7 @@ labels:
   - watch
   - feature
   - onboarding
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 744349
