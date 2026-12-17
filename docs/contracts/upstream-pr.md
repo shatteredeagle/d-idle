@@ -121,11 +121,19 @@ Upstream PR commits SHALL be authored and committed as the user (noreply identit
 - **WHEN** the PR body draft is checked
 - **THEN** it contains the line `Agent: Claude Code`
 
-### Requirement: Nothing posted without the user's go
-No agent SHALL push, post, comment on or label anything on the upstream GitHub project, and each push and each PR needs the user's go on its own. Source: AGENTS.md (upstream rules); `upstream-pr:<topic>` exclusive resource.
+### Requirement: Standing go for contract-passing packs, otherwise nothing posted without the user's go
+The decomp lane SHALL act on a STANDING GO (owner decision 2026-12-17, docs/decisions.md) to push a branch and open a PR on the upstream project, under the owner's account, for every evidence pack that passes this contract: `PROOF: complete`, differential proof complete, `tools/pr_guard.py` clean, one claim per PR, a verifier report attached, no test cheats. At most 3 of our PRs are open at once, counted with `gh pr list --repo psi29a/d2decomped --author @me --state open`; at 3 the lane stops opening PRs and instead verifies and extends packs and answers review findings, and it resumes opening when the count drops below 3 (merge, close or reply). The lane reports each opened PR to the coordinator in one line (number, claim, proof counts). On the lane's own open PRs the lane SHALL respond to and fix ALL CodeRabbit comments (login `coderabbitai`): it pushes the fixes to the PR branch and replies on the thread. The lane MUST NEVER respond to a human reviewer's comment (maintainer, contributor, anyone not CodeRabbit): it alerts the coordinator the same minute with a one-line message (PR number, who, quote, link) and adds the item to `docs/needs-you.md`. A fix SHALL keep this contract (one claim per PR, proof counts intact); a CodeRabbit suggestion that would change the claim or weaken the proof is NOT applied: the lane replies with the reason and tells the coordinator. Everything else MUST have the owner's go on its own: new issues, any other GitHub comment, labels, and any pack that does not pass. Source: user decisions 2026-12-17 and 2026-12-10 (amends AGENTS.md upstream rules and the earlier per-PR go); `upstream-pr:<topic>` exclusive resource.
 
-#### Scenario: Agent asked to push
-- **WHEN** an agent holds a finished PR branch without the user's go
+#### Scenario: Pack passes the contract and fewer than 3 PRs are open
+- **WHEN** a pack says `PROOF: complete`, pr_guard is clean, the verifier report is attached and the open count is below 3
+- **THEN** the lane pushes and opens the PR without asking, adds the `posted:` line to the pack, and reports it to the coordinator in one line
+
+#### Scenario: Three PRs open
+- **WHEN** the open count is 3
+- **THEN** the lane opens nothing; it verifies and extends packs and handles review findings until a PR merges, closes or is answered
+
+#### Scenario: Pack does not pass
+- **WHEN** a pack says `PROOF: incomplete` or lacks a verifier report
 - **THEN** it stops and reports; the commands stay unrun in the pack
 
 ### Requirement: PR spacing and bundled follow-ups
