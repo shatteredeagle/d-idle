@@ -1,10 +1,13 @@
 ---
 id: TASK-74963
-title: 'upstreamdir: record the maintainer''s design direction (modding.md) for later packs'
-status: Proposed
+title: >-
+  upstreamdir: record the maintainer's design direction (modding.md) for later
+  packs
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:46:00Z'
+updated_date: '2026-12-17T17:04:00Z'
 labels:
   - docs
   - research
