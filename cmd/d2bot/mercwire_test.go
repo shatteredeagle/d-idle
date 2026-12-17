@@ -474,7 +474,7 @@ func TestReviveCapTwoPerHour(t *testing.T) {
 	rd := &fakeReader{st: merc.MercState{Known: true, Owned: true, Level: 10}}
 	rev := &fakeReviver{paid: 750}
 	w, _, clk := testWire(t, rd, rev)
-	setMercAuto(t, w, 1, "merc.reviveMaxPerHour", 2.0)
+	w.knobs.ReviveMaxPerHour = 2 // the policy knobs are copied when the wire is built
 	for i := 0; i < 3; i++ {
 		clk.t = clk.t.Add(10 * time.Minute)
 		rd.set(merc.MercState{Known: true, Owned: true, Level: 10})
