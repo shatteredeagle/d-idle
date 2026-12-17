@@ -35,7 +35,7 @@ owns:
   - "docs/contracts/merc-policy.md"
 exclusive: []
 contracts:
-  - "docs/contracts/merc-policy.md"
+  - "merc-policy"
 ---
 
 ## Description
