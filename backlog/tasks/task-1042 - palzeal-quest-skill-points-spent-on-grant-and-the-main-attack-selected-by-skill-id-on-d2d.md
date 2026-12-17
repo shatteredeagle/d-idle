@@ -3,7 +3,7 @@ id: TASK-1042
 title: >-
   palzeal: quest skill points spent on grant and the main attack selected by
   skill id on d2d
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T11:10:00Z'
@@ -26,7 +26,7 @@ owns:
   - "internal/d2dcombat/input.go"
 exclusive: []
 contracts: []
-result: "Not verified live (offline tests only). A build table skill entry may carry a quest key; such a point is bought only once the hero holds more skill points than its levels grant (Have.QuestPts from hard tree points plus unspent), so a missing Den never delays later rows and a granted bonus point is spent at once. Zealot-lite rows: clvl 4 Might, row 5 Might tagged den_of_evil, row 16 Zeal plus Holy Fire tagged radament. On d2d a right-hand attack skill with no hotkey yet is cast by its id (Teeth learned mid-game no longer waits for the next binding); Zeal was already swung by id. Build-specific: only the zealot-lite table data; other tables that fold a quest point into a row (paladin normal30 v2 row 5 and others) are not tagged yet. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+result: "Not verified live (offline tests only). A build table skill entry may carry a quest key; such a point is bought only once the hero holds more skill points than its levels grant (Have.QuestPts from hard tree points plus unspent), so a missing Den never delays later rows and a granted bonus point is spent at once. Zealot-lite rows: clvl 4 Might, row 5 Might tagged den_of_evil, row 16 Zeal plus Holy Fire tagged radament. On d2d a right-hand attack skill with no hotkey yet is cast by its id (Teeth learned mid-game no longer waits for the next binding); Zeal was already swung by id. Build-specific: only the zealot-lite table data; other tables that fold a quest point into a row (paladin normal30 v2 row 5 and others) are not tagged yet. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live a fresh zealot-lite Paladin logs last_skill=Zeal at kills from clvl 12."
 ---
 
 ## Description

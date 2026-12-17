@@ -1,7 +1,7 @@
 ---
 id: TASK-536
 title: 'viewerfps: viewer game picture fps diagnosis and fixes'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-16T03:31:00Z'
@@ -26,7 +26,7 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
-result: "Friend (Waterfox, fast PC) reports bad game-view fps. Server was already latest-wins and shares one encode; added /stream?fps=N, duplicate skip, glance stream stats, page low-rate mode + hint + fps line, copy-free parser. Browser fps NOT measured (builder saturated); not verified live. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here."
+result: "Friend (Waterfox, fast PC) reports bad game-view fps. Server was already latest-wins and shares one encode; added /stream?fps=N, duplicate skip, glance stream stats, page low-rate mode + hint + fps line, copy-free parser. Browser fps NOT measured (builder saturated); not verified live. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Browser measurement (not done builder saturated)."
 lane: next
 ---
 

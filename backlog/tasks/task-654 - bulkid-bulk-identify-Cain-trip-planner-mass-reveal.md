@@ -1,7 +1,7 @@
 ---
 id: TASK-654
 title: 'bulkid: bulk identify, Cain trip planner, mass reveal'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-18T21:49:00Z'
@@ -31,7 +31,7 @@ owns:
   - "cmd/d2bot/vaultpage.go"
 exclusive: []
 contracts: []
-result: "B1-B5 built offline: identify.* knobs and filter table, planner, chunked stash-pack moves with journal, Cain trip orchestrator on fakes, mass reveal preview and Cain-not-rescued note in the vault view and page. NOT wired to the town click path and NOT run live (design section 9 drill). closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here."
+result: "B1-B5 built offline: identify.* knobs and filter table, planner, chunked stash-pack moves with journal, Cain trip orchestrator on fakes, mass reveal preview and Cain-not-rescued note in the vault view and page. NOT wired to the town click path and NOT run live (design section 9 drill). closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Town adapters for Mover, Lister and CainTalk wired into the town visit (live-dependent, left for the drill)."
 lane: next
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-930
 title: 'equipv2: instant vault equip through direct item verbs'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-25T05:03:00Z'
@@ -30,7 +30,7 @@ owns:
 exclusive: []
 contracts: []
 allow-adr: true
-result: "Built offline and Proving Ground GREEN on the devp29 binary (swap and 10-piece wearset, Paladin 11, builder lab). NOT verified live on the sandbox image (needs devp29); Sorceress 3 not run. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here."
+result: "Built offline and Proving Ground GREEN on the devp29 binary (swap and 10-piece wearset, Paladin 11, builder lab). NOT verified live on the sandbox image (needs devp29); Sorceress 3 not run. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check on the sandbox image (needs the devp29 image)."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-75
 title: 'fid-xp-award: oracle plus live: XP per kill and level-difference penalty'
-status: Done
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-07T18:03:00Z'
@@ -22,7 +22,7 @@ owns:
   - "docs/probes/fid/fid-xp-award.md"
 exclusive: []
 contracts: []
-result: "AC1 proven (0 of 219,790 lines, real rules::kill_exp vs FUN_0057e2f0, upstream 7557a54d, V run). AC2 live read not done. Doc docs/probes/fid/fid-xp-award.md. Not verified live. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "AC1 proven (0 of 219,790 lines, real rules::kill_exp vs FUN_0057e2f0, upstream 7557a54d, V run). AC2 live read not done. Doc docs/probes/fid/fid-xp-award.md. Not verified live. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live read of XP before/after a Fallen, Zombie and Dark Hunter kill at clvl 4 to 6 on game.exe (read-only); exp."
 ---
 
 ## Description

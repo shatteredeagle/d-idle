@@ -1,7 +1,7 @@
 ---
 id: TASK-1110
 title: 'led1: dark ledger split, one design file per knob in git, runtime state in the flip tool''s state file'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:31:00Z'
@@ -24,7 +24,7 @@ owns:
   - "docs/process/autoflip.md"
 exclusive: []
 contracts: []
-result: "Offline only, NOT verified live (the watcher still runs the old code until the coordinator restarts it). The ledger is data/darklaunch/<knob>.json (43 design files, git) plus the runtime state file of the flip tool (<D2_FLIP_STATE>/ledger/ledger-state.json, a subdirectory so the window store never lists it); data/darklaunch.json is removed and check.py fails when it returns. flip, close and revert write only the state file; commit_ledger and the watcher ledger branches are gone; close and revert print the one-line git commit for the status word. Golden test: the split of the frozen old ledger merges back to the same content. Not build-specific."
+result: "Offline only, NOT verified live (the watcher still runs the old code until the coordinator restarts it). The ledger is data/darklaunch/<knob>.json (43 design files, git) plus the runtime state file of the flip tool (<D2_FLIP_STATE>/ledger/ledger-state.json, a subdirectory so the window store never lists it); data/darklaunch.json is removed and check.py fails when it returns. flip, close and revert write only the state file; commit_ledger and the watcher ledger branches are gone; close and revert print the one-line git commit for the status word. Golden test: the split of the frozen old ledger merges back to the same content. Not build-specific. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live the watcher is restarted on the new code and the state file is seeded from the main checkout s ledger (co."
 partial: true
 partial_reason: "box #6 is a live coordinator step (restart the watcher and seed the state file); the code is merged"
 merge_hash: "cded674d7"
