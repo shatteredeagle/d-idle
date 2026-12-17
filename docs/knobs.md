@@ -34,6 +34,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 <!-- knobdump:begin -->
 
+
 ### nav.*
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
@@ -422,12 +423,12 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | boss.mercShare | 1 | 0..1 | bool | 1 | 5 | 1: while a merc lives the town visits buy the row's mercAntidotes on top of carryAntidotes (data: Andariel 4 + 4) and the restock visit hands them to the merc (card mercantidote; Koolo buys 4 antidotes, 8 with a merc). 0: the hero kit only. |
 | boss.andarielGateFromPlan | 0 | 0..1 | bool | 0 | 1 | [dark-launch] 1: the campaign's Andariel wall (task.BossGate) also wants the class row of internal/plandata/actgates.json: its level (merc or not, the no-retreat level when the staged retreat is off), its healing potion count and its antidotes, whichever is higher than the floor knobs and the flat 4 potions. A class without a row holds the quest with a reason that names it. 0: the floor knobs (boss.andarielMinLevel*, class row of boss_levels.go) and 4 potions only (diagnosis docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md, P3). |
 | boss.andarielHold | 1 | 0..1 | bool | 1 | 3 | 1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3. |
-| boss.brCasterLevel | 11 | 6..14 | levels | 11 | 0 | Character level a Sorceress, Druid or Amazon needs before the campaign attempts Blood Raven (the free Rogue). SME: below 8 it is a death trap, 11 with the kit is the first clean try for a no-merc caster (SME 2026-12-12: 9 is two levels early; Paladin keeps 8). |
-| boss.brMeleeLevel | 8 | 6..14 | levels | 8 | 0 | Same floor for the Necromancer (skeletons and Clay Golem do physical damage, her 0 percent resist) and the melee classes. |
-| boss.brPotions | 4 | 2..8 | count | 4 | 0 | Healing potions (belt and pack) the kit needs before each Blood Raven attempt. |
-| boss.brManaPotions | 4 | 1..6 | count | 4 | 0 | Mana potions a caster needs before each Blood Raven attempt (she resists every element by half: a mana race). |
-| boss.brTPCharges | 2 | 1..5 | count | 2 | 0 | Town portal tome charges or scrolls needed before each attempt. The bot cannot read charges yet (U), then any portal counts. |
-| boss.brGold | 250 | 0..1500 | gold | 250 | 0 | Gold needed at each attempt: a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first. |
+| boss.brCasterLevel | 6 | 6..14 | levels | 6 | 0 | Character level a Sorceress, Druid or Amazon needs before the campaign attempts Blood Raven (the free Rogue). 6 = the boss script floor (internal/boss/act1.go), the SoloLeveling setup (it tests no level; owner order 2026-12-17, card sleconkit); the old value was 11. SME: below 8 it is a death trap, 11 with the kit is the first clean try for a no-merc caster (SME 2026-12-12: 9 is two levels early; Paladin keeps 8). |
+| boss.brMeleeLevel | 6 | 6..14 | levels | 6 | 0 | Same floor (old default 8; SL alignment, card sleconkit) for the Necromancer (skeletons and Clay Golem do physical damage, her 0 percent resist) and the melee classes. |
+| boss.brPotions | 0 | 0..8 | count | 0 | 0 | Healing potions (belt and pack) the kit needs before each Blood Raven attempt. 0 = not asked (SoloLeveling setup, card sleconkit; the old default was 4). |
+| boss.brManaPotions | 0 | 0..6 | count | 0 | 0 | Mana potions a caster needs before each Blood Raven attempt (she resists every element by half: a mana race). 0 = not asked (SoloLeveling setup, card sleconkit; the old default was 4). |
+| boss.brTPCharges | 0 | 0..5 | count | 0 | 0 | Town portal tome charges or scrolls needed before each attempt; 0 = not asked, not even a portal (SoloLeveling setup, card sleconkit; the old default was 2). The bot cannot read charges yet (U), then any portal counts. |
+| boss.brGold | 0 | 0..1500 | gold | 0 | 0 | Gold needed at each attempt (0 = not asked, SoloLeveling setup, card sleconkit; the old default was 250): a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first. |
 | boss.brMaxRetreats | 2 | 1..4 | count | 2 | 2 | Retreats to the entry (drink, regroup) one attempt may use. The last one ends the attempt with a town portal; the next attempt waits for more levels. |
 | boss.preAntidotes | 0 | -1..9 | count | 0 | 10 | Antidotes drunk in a row before the first attack when poison resist is under the script's line (Andariel 75); 0 = the script's own single drink, -1 = none, N = N (each adds 30 s to the running state in the game, V read). Card antidotestack probe. |
 | boss.drinkPct | 0 | 0..90 | % | 0 | 17 | Life percent below which a boss fight drinks a healing potion; 0 = the encounter row (drinkPct) or the script's own line (Andariel 50, other bosses 45 to 50). Kolbot SoloPlay drinks at 80 (card bossdrink A/B, docs/probes/drink-thresholds-2026-12-05.md). |
@@ -684,6 +685,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 |---|---|---|---|---|---|---|
 | leveler.gearScore | 0 | 0..1 | bool | 0 | 1 | 0 (default): the leveler's equip and shop steps rate items with leveler.scoreOf. 1: they rate worn and pack items (and vendor stock) with internal/gearscore, a resist-capped weighted sum whose weights are data (weights.json), measured against the hero's resists without the replaced piece. Opt-in experiment (card slgear), documented in docs/gear-score-equip.md; applies only where the bot decides gear (resource.gearDecisions 1). Not a dark-launch row: default stays 0 and it is not a feature rollout. |
 | leveler.farmSchedule | 1 | 0..1 | bool | 1 | 1 | 1 (default): a class whose level plan v3 row is not active (the default Sorceress) farms Act 1 by the level banded schedule internal/plandata/farmband.json (measured XP: Catacombs from clvl 13 to 21 instead of Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains); Act 2 and later rows stay as in progression-normal.json. 0 keeps progression-normal.json for Act 1 too. Classes with an active v3 plan are never changed. Card farmsched, docs/research/farm-schedule-2026-12-05.md. |
+
+Fields without a knob entry:
 <!-- knobdump:end -->
 
 ### Fields without a Knob entry (V)
