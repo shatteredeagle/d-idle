@@ -32,11 +32,16 @@ owns:
   - "cmd/d2bot/mercwire.go"
   - "cmd/d2bot/mercwire_test.go"
   - "cmd/d2bot/mercwire_chores_test.go"
+  - "docs/contracts/merc-policy.md"
 exclusive: []
-contracts: []
+contracts:
+  - "docs/contracts/merc-policy.md"
 ---
 
 ## Description
+
+owns and contracts widened for docs/contracts/merc-policy.md, owner approval 2026-12-17 (popup, relayed by the coordinator): line 44 limits 12 / 1 / 12 and the spending-order requirement (kit first, revive after when merc.reviveAfterKit 1).
+
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Fable row 8; ours internal/survival/revive.go:43-78 (value model and caps). merc_left_dead was 83 to 126 lines per run.
