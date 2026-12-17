@@ -33,6 +33,9 @@ owns:
   - "internal/bot/broke_test.go"
   - "internal/watch/herostrip_test.go"
   - "docs/knobs.md"
+  - "internal/task/world.go"
+  - "internal/bot/task.go"
+  - "internal/bot/task_test.go"
 exclusive: []
 contracts: []
 result: "merged, not verified live: Blood Raven gate defaults are the SL setup (level 6 = boss script floor, kit and gold 0; knobs boss.br* restore 11/8/4/4/2/250) and the Andariel Paladin/Sorceress rows ask 1 potion, no torso (internal/plandata/actgates.json; level untouched). Road kit counts NOT aligned: they ride with the town.beltTrigger default flip, a later card. Build-specific data: boss.br* knobs (BRHigh class set by the bot), actgates.json class rows."
@@ -48,6 +51,7 @@ owns widened, approved by the coordinator 2026-12-17 (test files that pin the ol
 Fable row 2: ours internal/task/gate.go:30,50-62 and route.go:286; SL MiscOverrides.js:307-355. Keep the fight-or-flee survival rules; only the pre-gate on kit goes.
 
 owns widened, approved by the coordinator 2026-12-17.
+Sorceress BR floor (caster 10, mana 3) as class data in internal/env/tuning_boss.go; World.BRClass set from p.Class (owns widened, approved by the coordinator 2026-12-17).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
