@@ -154,7 +154,7 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
+| buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/wiring_test.go` | - |
 | scenariorunner | proposed | - | `docs/research/priorart/scenario-runner-slice.md` | - |
 | srdesign | proposed | - | `docs/research/scenario-runner-build-plan.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -213,6 +213,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 147dee36c 12-17 12:26 `Merge agent/buildselcode: Merge branch 'main' into buildselcode` (buildselcode)
+- e59a7f17e 12-17 12:24 `Merge branch 'main' into buildselcode` (-)
 - efe6b5905 12-17 12:24 `Merge agent/srdesign: Merge branch 'main' into srdesign` (srdesign)
 - 4cc0a6dfa 12-17 12:22 `Merge branch 'main' into srdesign` (-)
 - 873de86c4 12-17 12:22 `Merge agent/scenariorunner: Merge branch 'main' into scenariorunner` (scenariorunner)
@@ -221,6 +223,4 @@
 - 6ea61bf2e 12-17 12:08 `Merge agent/forkmap: Merge branch 'main' into forkmap` (forkmap)
 - cab000859 12-17 12:06 `Merge branch 'main' into forkmap` (-)
 - eaf1fd95f 12-17 11:55 `Merge agent/seeds-more: Merge branch 'main' into seeds-more` (seeds-more)
-- 289e46fa0 12-17 11:54 `Merge branch 'main' into seeds-more` (-)
-- db8aa4424 12-17 11:53 `Merge agent/upstreamdirection: upstreamdir: card result and evidence` (upstreamdirection)
 <!-- statusgen:end -->
