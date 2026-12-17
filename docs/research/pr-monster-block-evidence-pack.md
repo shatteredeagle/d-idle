@@ -4,7 +4,7 @@
 
 PROOF: incomplete
 
-Update 2026-12-17 (section 13, V run): the rebase onto upstream main `d4533c915` exists on the private remote as `fid/monster-block-r3` (tip `0d20df75c`); claim 0 of 2,469, parent 228, control 0; gates 1 and 2 now hold on the current base except L6 and L7. Remaining for PROOF: complete: see the list at the end of section 13.
+Update 2026-12-17 (section 13, V run): the rebase onto upstream main `d4533c915` exists on the private remote as `fid/monster-block-r3` (tip `7d3516264`); claim 0 of 2,469, parent 228, control 0; gates 1 and 2 now hold on the current base except L6 and L7. Remaining for PROOF: complete: see the list at the end of section 13.
 
 Reason as first written (gates of docs/process/upstream-pr-standard.md section 7 that fail): gate 1 and 2 hold on the OLD base only (r2 sits on upstream `c1b38311`, 2026-11-20; the numbers were never rerun on a current base); gate 4 (their tests green) has no result (the full ctest was "queued", never read); gate 5 (the verifier's mutants m1 to m19 ran on r1, not on r2, and not on a rebase); gate 2 also fails on U links L5 to L7 below. Detail in section 6.
 
@@ -121,11 +121,11 @@ gh pr create --repo psi29a/d2decomped --head <user>:fid/monster-block-r3 --title
 
 ## 13. Reruns on the rebase (card mbrun, 2026-12-17; V run unless marked)
 
-Setup: the emulator environment on the worker host (game.exe 1.14d under the emulator, MPQ data), no live game. The fork branch `fid/monster-block-r3` is on the private remote only, three commits on upstream main `d4533c915` (2026-12-17): `572644d75` oracle, `dc42cab02` claim, `0d20df75c` finish; `fid/monster-block-r2` is untouched. The rebase had two conflicts: `ai.hpp` (the file was split; the claim's `block_chance` and its call in `Monster::target` were applied by hand in `components/game/ai/units.hpp`) and the `tools/emu/README.md` table (rows merged). The parent compared below is the oracle commit alone on main (`572644d75`), built apart. Builds: Release, `test_monster_block` and the MPQ tool only.
+Setup: the emulator environment on the worker host (game.exe 1.14d under the emulator, MPQ data), no live game. The fork branch `fid/monster-block-r3` is on the private remote only, five commits on upstream main `d4533c915` (2026-12-17): `572644d75` oracle, `dc42cab02` claim, `0d20df75c` finish, then two lint-only commits made after the first proof, no behaviour change: `db69a392c` (an unused counter dropped in `monster_block.py`, `#include <algorithm>` in the test) and `7d3516264` (`#include <ai/units.hpp>` in the test for `Monster`, a clang-tidy include-cleaner finding). The first proof ran on `0d20df75c`; sections 13.1, 13.3 and 13.4 were rerun on `db69a392c` and, for the compare, pins and ctest, again on the tip `7d3516264`, with the same results; `fid/monster-block-r2` is untouched. The rebase had two conflicts: `ai.hpp` (the file was split; the claim's `block_chance` and its call in `Monster::target` were applied by hand in `components/game/ai/units.hpp`) and the `tools/emu/README.md` table (rows merged). The parent compared below is the oracle commit alone on main (`572644d75`), built apart. Builds: Release, `test_monster_block` and the MPQ tool only.
 
 ### 13.1 The differential (replaces the S rows of section 3)
 
-Commands (in `tools/emu` of the branch, emulator environment loaded; the d2d side is `build/tests/test_monster_block`):
+Commands, same on `0d20df75c`, `db69a392c` and `7d3516264` (in `tools/emu` of the branch, emulator environment loaded; the d2d side is `build/tests/test_monster_block`):
 
 ```sh
 set -o pipefail
@@ -148,7 +148,7 @@ python monster_block.py codes ; python monster_block.py cap ; build/tests/test_m
 
 The case count and the game side did not move since 2026-11-20 (2,469, 93 skipped, 300 blocking), so the tables did not change under it.
 
-### 13.2 Mutants of the claim on r3 (own runner; V run)
+### 13.2 Mutants of the claim on r3 (own runner; V run on `0d20df75c`; not rerun after the lint commits, which do not touch the claim code)
 
 One text change on a copy of the r3 tree, the test unit rebuilt (the NoShldBlock loader mutants rebuilt the loader unit), pins run, compare of the 2,469 cases. "Differ" is the compare's count; "pins" is the exit of `test_monster_block` with no argument (abort = caught).
 
@@ -191,33 +191,34 @@ The existing differential `tools/emu/unit_seed_init.py` runs game.exe's real loo
 
 So the per-spawn pick of the layer-7 index is the same on both sides (V run). That `Monster::block_chance` reads exactly that byte (`npc.comp[7]`, set from `monster_look` in `ai.cpp`) is read, not run end to end: **I**. L5 moves from U to V run + I.
 
-### 13.4 Checks of the branch
+### 13.4 Checks of the branch (V run)
 
-Run by card mbrun, 2026-12-17, on the worker host through the process wrapper at nice 19, one job at a time (load stayed under 40); r3 tip `0d20df75c`, base `upstream/main` = `d4533c915`. All V run (the tool outputs).
+Run by card mbrun, 2026-12-17, on the worker host through the process wrapper at nice 19, one job at a time (load 16 to 40); base `upstream/main` = `d4533c915`. The gates were first run on `0d20df75c`, which gave `presubmit: 3 FAIL`; the lint commits `db69a392c` and `7d3516264` fixed the two that belong to the branch; the table is the run on the tip `7d3516264`.
 
 | Check | Command | Result |
 |---|---|---|
-| pr_guard | `python3 tools/pr_guard.py upstream/main fid/monster-block-r3` | `pr_guard: 0 FAIL, 0 WARN against upstream/main`, rc 0 |
-| presubmit --quick | `python3 tools/presubmit.py --quick --base upstream/main -C <checkout>` | `presubmit: 3 FAIL, 4 WARN`, rc 1 (below) |
-| ctest, two targets | `ctest -R '^test_(monster_block\|unit_seed_init)$' --output-on-failure` in the build dir | `100% tests passed out of 2` (`test_monster_block` and `test_unit_seed_init`, with the game data set) |
-| whole ctest | not run | U |
+| pr_guard | `python3 tools/pr_guard.py upstream/main fid/monster-block-r3` | `pr_guard: 0 FAIL, 0 WARN against upstream/main` |
+| presubmit --quick | `python3 tools/presubmit.py --quick --base upstream/main -C <checkout>` | `presubmit: 1 FAIL, 4 WARN`: the one FAIL is the gcc array-bounds error in `tests/test_d2s.cpp:425` (below) |
+| ctest, the two targets | `ctest -R '^test_(monster_block\|unit_seed_init)$' --output-on-failure` | `100% tests passed out of 2` |
+| ctest, whole tree | `ninja -j6 -k 0` then `ctest -j4` in the build dir (one build job, load under 40) | `98% tests passed, 20 tests failed out of 950` (below) |
 
-The three presubmit FAILs, not fixed (the branch was not changed after the proof; a fix commit would be a new tip):
-1. `ruff: tools/emu/monster_block.py:81: F841` local `bad` assigned and never used (the oracle script, first commit): trivial fix, an unused variable.
-2. `clang-tidy: tests/game/test_monster_block.cpp:42: no header providing "std::max" is directly included` (misc-include-cleaner): add `#include <algorithm>`.
-3. `gcc: tests/test_d2s.cpp:425: -Werror=array-bounds` in a file this branch does not touch: the host's GCC 16 against an old test; not caused by r3 (the same line fails on the death-corpse branch).
-WARNs: ruff BLE001 and the broad `except Exception` at `monster_block.py:93` (the oracle skips a row it cannot spawn: it prints `-2` and counts it, so the failure does surface in the compare line "93 rows the emulator cannot spawn skipped"), "siblings" (monster only: pets and the merc do not use `Monster::target`, section 5), and the `--quick` build skip.
+The remaining FAIL, `test_d2s.cpp:425:28 error: memset offset [0, 3] is out of the bounds [0, 0] [-Werror=array-bounds=]`, is **the same FAIL on main**: a GCC 16 compile of that file with the presubmit's flags (`-Wshadow -Wconversion -Wno-sign-conversion -Werror`) on a clean checkout of upstream `d4533c915` (a detached worktree of that commit, its own build directory) fails on the same line with the same message, and the same FAIL shows on the death-corpse branch (V run). The branch does not touch the file; not fixed.
 
-A fix commit for 1 and 2 on top of r3 is the cheap way to a clean presubmit; it changes the tip (the proof above is of `0d20df75c`, and the fix touches the oracle only, not the claim), so it needs the owner's word and a rerun of 13.1.
+The four WARNs, answered: ruff BLE001 and "error-path" at `monster_block.py:93` (the broad `except` makes the oracle print `-2` for a row it cannot spawn; the compare line then counts "93 rows the emulator cannot spawn skipped", so the failure does surface); "siblings" (monster only: pets and the merc do not go through `Monster::target`, section 5); the `--quick` build skip.
+
+Whole ctest, 950 tests, 20 not passing, none of them a test of this claim:
+- `test_d2s` (Not Run): not built, the baseline gcc error above;
+- `test_mpq` (Failed): `filesystem error: cannot copy file: Permission denied ... /tmp/test_mpq_damaged.mpq`, a stale file of another user on the worker host (environment, V run of the message; rerun on its own gives the same);
+- 18 tests of the `d2d` application and its quest and pad scripts (`smoke_d2d`, `coop_d2d`, `quests_act1` to `quests_act5` and others) Not Run: the application binary was not built in this build directory (U: not investigated why; the build had stopped on the `test_d2s` error and I did not build the application targets).
+`test_monster_block`, `test_unit_seed_init` and the other game tests passed; 26 were skipped by their own rule. So the whole-tree result is not a clean 100 percent: gate 4's "ctest as the parent" needs the same run on the parent (main) to show these 20 are the baseline: U (not run on main; only `test_d2s` is shown to be).
 
 ### 13.5 What is still missing for `PROOF: complete`
 
-`PROOF: incomplete` stays. Remaining, each with its command (the lab runs them; none was run for this section unless 13.4 says so):
+`PROOF: incomplete` stays. Remaining, each with its command:
 
-1. Fix the presubmit FAILs of 13.4 (unused variable, a missing `<algorithm>` include; the GCC failure is in an untouched file) and rerun `python3 tools/presubmit.py --quick --base upstream/main -C <checkout of r3>`; pr_guard is clean (13.4).
-2. The full ctest of the rebased tree (the two targets pass, 13.4): `cd build && ctest --output-on-failure` on the worker host, one build job, single run.
-3. Det state hashes ("nothing else moved" after 14+ AI PRs): the det harness named in `docs/d2d-determinism.md`, run on r3 against main, same seeds (U: not run).
-4. An independent verifier report on r3 (Opus, own harness): rerun m1 to m19 with the original texts (the reconstructions and m14, m18 above need it), check commit hygiene: `docs/process/upstream-pr-standard.md` gate 5.
-5. L6 (MonEquip shields change layer 7, unique/champion stat 20): read the MonEquip table (D) and run the equip step once in the emulator; U.
-6. L7 (Act 2 BaseId 0 rows): needs an Act 2 level in the emulator; `tools/emu/mb_act2.py` is the existing attempt; U.
-7. Optional: split the narrower claim (gate A only; 45 of the 228 rows are gate A alone, m2) as a first PR.
+1. Show the whole-ctest baseline: `ninja -j6 -k 0 && ctest -j4` in a clean build of upstream `d4533c915` (the worktree and build directory of the `test_d2s` check exist), expected: `test_d2s`, `test_mpq` and the application tests fail the same way (U).
+2. Det state hashes ("nothing else moved" after 14+ AI PRs): the det harness named in `docs/d2d-determinism.md`, run on r3 against main, same seeds (U: not run).
+3. An independent verifier report on r3 (Opus, own harness): rerun m1 to m19 with the original texts (the reconstructions and m14, m18 above need it), check commit hygiene: `docs/process/upstream-pr-standard.md` gate 5.
+4. L6 (MonEquip shields change layer 7, unique/champion stat 20): read the MonEquip table (D) and run the equip step once in the emulator; U.
+5. L7 (Act 2 BaseId 0 rows): needs an Act 2 level in the emulator; `tools/emu/mb_act2.py` is the existing attempt; U.
+6. Optional: split the narrower claim (gate A only; 45 of the 228 rows are gate A alone, m2) as a first PR.
