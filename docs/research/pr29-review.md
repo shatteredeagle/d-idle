@@ -25,7 +25,7 @@ PR 29 adds `docs/research/playerdef-diff-block.md` (110 lines) and `tools/emu/pl
 | C7 | Old `speed_frames` has 126,733 tick diffs of 160,000 | Matches the direction of `playerdef-trace.md` D2 (S, numbers were U there). First case checked by hand: frames 12, speed 240, fbr 0: rate 120, `(12*256-1)/120 = 25`, +1 = 26, as stated. | V by arithmetic on one case; the count not reproduced |
 | C8 | Negative FBR: game.exe takes unsigned 32-bit product, `/100`, clamp `0x7fff`, so factors below 0 give rate 32767 and 2 ticks | Arithmetic of the port checked: speed 345, fbr -50: effective -85, factor -35, unsigned product 42,949,552, `/100` over the clamp, rate 32767, ticks `max((9*256-1)/32767,1)+1 = 2`. This confirms the PR's example, not that game.exe does it. Our drafts say only "U for game.exe's unsigned wrap" (`hitrec-modes.md` line 27; `verifier-p03-p05-2026-11-14.md` line 92). | V run by the contributor, not reproduced; port arithmetic checked |
 | C9 | Negative FBR is "unreachable in vanilla play" | No evidence given. Stat 102 can in principle be negative only through some item or curse source; not checked in the MPQ tables. | U (should be tagged I or U) |
-| C10 | The proposed fix with `if (rate <= 0) return 1;` matches game.exe | The `rate <= 0` branch is never exercised: a factor of exactly 0 needs `50 + E(fbr) + 50*holy == 0`, and `E(-35) = -49`, `E(-36) = -51`, `E(-54) = -98`, `E(-55) = -101`, so no integer FBR hits 0. The returned 1 tick there comes from `get_hit_ticks`, not from a game.exe run. | U |
+| C10 | The proposed fix with `if (rate <= 0) return 1;` matches game.exe | The PR's `d2d_fixed` returns early when `product // 100 == 0`, i.e. `speed * factor < 100` (not only when the factor is 0). That is reachable at one point of the domain: fbr -35 (`E(-35) = -49`, factor 1), non-holy, speed 64..99. Holy gives factor >= 2 (`E(-54) = -98`) and speed >= 64, so rate >= 1. The generator hits that point almost never (fbr -35 only through the one `randint(-119, -1)` slot, speed < 100 only through the 30 % uniform draw: about 0.2 expected cases per seed, so essentially unsampled). The 1 tick there is carried over from `get_hit_ticks`; whether game.exe guards a rate of 0 or divides by it is UNVERIFIED. | U |
 | C11 | `fbr == -120` excluded (divide by zero in `FUN_00621740`) | Stated as a limit; `effective_speed` has the same guard in d2d (`speed != -cap`). What game.exe does at -120 (a crash or a trapped divide) is not tested. | U (stated honestly) |
 | C12 | Hooks stub only stat 102 and state 0x65; `(frames, speed)` passed directly | Stated in section 7 of the doc; same pattern as `block_len.py`. | V read |
 
@@ -49,7 +49,7 @@ PR 29 adds `docs/research/playerdef-diff-block.md` (110 lines) and `tools/emu/pl
 2. The negative-FBR claim is plausible and the port arithmetic checks, but it is the contributor's emulator result; I did not reproduce it (no game data, no unicorn, nothing heavy). An independent run of `playerdef_blk.py 100000 20261104` on the worker host would settle it (a lab job, needs the owner's go for the host).
 3. Line numbers cannot be matched to `d4533c915`; the text matches a later-or-similar tree. Ask the author to confirm them at the pin (cheap).
 4. "Unreachable in vanilla play" needs a tag (I) or a source.
-5. The proposed `rate <= 0` branch is untested by the harness (never hit); the PR should say so or add a hand case (it would be reached by the formula only when the factor is 0, which no integer FBR gives).
+5. The proposed `rate <= 0` branch is reachable only at fbr -35, non-holy, speed 64..99, and essentially unsampled by the harness; its 1-tick result is UNVERIFIED on game.exe. The PR should say so or add a hand case there (a targeted lab run is card pr29run, TASK-74875).
 6. No bot finding is added (the bot has no block model, B3 of `playerdef-trace.md`).
 7. Matrix cell proposal: `playerdef-trace.md` D2 row, "U (numbers)" becomes "V run (community PR 29, native, 160,000 cases) for FBR >= 0; negative FBR: V run by the contributor, not reproduced here".
 
@@ -60,8 +60,19 @@ Recommendation: approve with small asks (comment-only changes, no code change ne
 > Thanks, this is a clean differential and it agrees with our own compiled check on the standard range (0 of 34,314 against the closed form). I read both files, the harness imports `emu` the same way our other `playerdef_*` scripts do, and nothing in the diff trips the game-code or leak guards. Small asks before merge:
 > 1. Please confirm the line numbers cited for `combat.cpp` and `setup.cpp` at `d4533c915`; I could only match the text, not the numbers, against the trees I have.
 > 2. "Unreachable in vanilla play" for negative FBR has no source; please tag it I (inferred) or cite where stat 102 can go negative.
-> 3. Please note that the `rate <= 0` branch of the proposed fix is never exercised by the harness (no integer FBR makes the factor exactly 0), so the 1-tick result there is carried over from `get_hit_ticks`, not shown on game.exe.
+> 3. Please note that the `rate <= 0` branch of the proposed fix is reachable only at fbr -35 (non-holy, speed 64..99) and the harness almost never samples it, so the 1-tick result there is carried over from `get_hit_ticks` and not shown on game.exe. A hand case for that point would settle it.
 > 4. The negative-FBR wrap is the interesting new claim; we have not reproduced it yet and will run the harness on our side before treating D2b as settled.
+
+## 6b. Ready-to-post GitHub review comment (comment-only; NOT posted, the owner decides)
+
+> Thanks for this, it is a clear differential. On the standard range (FBR 0..300) it agrees with a separate check we ran against the closed form (0 of 34,314 differences), the harness uses the same `emu` import pattern as the other `playerdef_*` scripts, and nothing in the diff looks like game code or private data. The negative-FBR wrap (D2b) is the interesting new claim; we have not reproduced it yet. A few small asks, none of them blocking the research:
+>
+> 1. Could you confirm the line numbers cited for `combat.cpp` and `setup.cpp` at `d4533c915`? The quoted text matches what we see, but the numbers differ by a few lines in the tree we compared (for example the "Negative FBR: not read" comment).
+> 2. "Unreachable in vanilla play" for negative FBR has no source. Please mark it as inferred, or cite where stat 102 can go negative.
+> 3. In the proposed fix, `rate <= 0` is reached only when `speed * factor < 100`. In the tested domain that is fbr -35, no Holy Shield, speed 64..99, and the generator almost never samples it. Please say so in the doc, or add a hand case there, since the 1-tick result is carried over from `get_hit_ticks` and not shown on game.exe.
+> 4. The `fbr == -120` exclusion is stated honestly; it would help to say that game.exe's behaviour at that value is untested.
+>
+> We plan to re-run the negative-FBR arm on our side before treating D2b as settled. Thanks again.
 
 ## 7. Not checked
 
