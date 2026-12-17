@@ -248,7 +248,6 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
-docs/probes/sr-p2-loader.md  live-agent  sr-p2-loader
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p4-driver.md  live-agent  sr-p4-driver
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
@@ -266,6 +265,7 @@ docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
+docs/research/pr-monster-block-evidence-pack.md  credit-runner  mbrun5
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/upstream-next.md  credit-runner  upstream-next
