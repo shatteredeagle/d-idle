@@ -264,6 +264,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/questboard.md  credit-runner  mercplayer
+docs/research/andariel-pal-gear-loss-2026-12-17.md  credit-runner  gearB
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
