@@ -161,6 +161,7 @@
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
 | pvpdeath | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bfbd2befd 12-17 17:01 `Merge agent/sr-p3b-hash: Merge branch 'main' into sr-p3b-hash` (sr-p3b-hash)
+- 9140dd71b 12-17 17:00 `Merge branch 'main' into sr-p3b-hash` (-)
 - b17dc322f 12-17 16:47 `Merge agent/detmb-note: Merge branch 'main' into detmb-note` (detmb-note)
 - d6df0bc3a 12-17 16:46 `Merge branch 'main' into detmb-note` (-)
 - cc45738eb 12-17 16:46 `Merge agent/detdc-prep: Merge branch 'main' into detdc-prep` (detdc-prep)
@@ -225,6 +228,4 @@
 - c16546bfb 12-17 16:42 `Merge branch 'main' into scenmb` (-)
 - 90bcc9104 12-17 16:35 `Merge agent/brinv: Merge branch 'main' into brinv` (brinv)
 - 83699e343 12-17 16:34 `Merge branch 'main' into brinv` (-)
-- b644f4158 12-17 16:28 `Merge agent/sr-p4-driver: Merge branch 'main' into sr-p4-driver` (sr-p4-driver)
-- ccee0c5dd 12-17 16:27 `Merge branch 'main' into sr-p4-driver` (-)
 <!-- statusgen:end -->
