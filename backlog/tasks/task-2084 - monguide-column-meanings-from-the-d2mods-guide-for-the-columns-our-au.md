@@ -1,11 +1,13 @@
 ---
 id: TASK-2084
-title: 'monguide: column meanings from the d2mods guide for the columns our audits flagged'
-status: Done
+title: >-
+  monguide: column meanings from the d2mods guide for the columns our audits
+  flagged
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-17T16:16:00Z'
 labels:
   - docs
   - research

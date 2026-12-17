@@ -1,11 +1,13 @@
 ---
 id: TASK-2086
-title: 'reconruns: list d2-recon run records for Arach, Fetish, Vampire, sequences that we can repeat'
+title: >-
+  reconruns: list d2-recon run records for Arach, Fetish, Vampire, sequences
+  that we can repeat
 status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-17T16:16:00Z'
 labels:
   - docs
   - research

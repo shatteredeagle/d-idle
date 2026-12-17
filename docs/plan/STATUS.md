@@ -118,6 +118,7 @@
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
+| elreference | in-progress | - | `docs/research/priorart/el-rows-reference.md` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
@@ -275,9 +276,12 @@
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
-| sleconportal | proposed | - | `internal/town/acts.go` | - |
+| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| sleconclaims | proposed | - | `docs/research/slecon-trueup.md` | - |
+| sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
+| decompstanding | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
+| agentspr | proposed | - | `AGENTS.md` | - |
+| slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -335,14 +339,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 6b7707ace 12-17 11:03 `Merge agent/inactiverestore: Merge branch 'main' into inactiverestore` (inactiverestore)
-- ca9cadbbd 12-17 11:03 `Merge agent/structnames: Merge branch 'main' into structnames` (structnames)
-- f57417455 12-17 11:02 `Merge branch 'main' into inactiverestore` (-)
-- 771afc480 12-17 11:02 `Merge branch 'main' into structnames` (-)
-- 0903afb1a 12-17 11:00 `Merge agent/reconruns: Merge branch 'main' into reconruns` (reconruns)
-- 1fd349f0e 12-17 11:00 `Merge agent/libd2probe: Merge branch 'main' into libd2probe` (libd2probe)
-- 8878ab97a 12-17 11:00 `Merge agent/monguide: Merge branch 'main' into monguide` (monguide)
-- 9e28e3c44 12-17 10:57 `Merge branch 'main' into reconruns` (-)
-- cccaccf02 12-17 10:57 `Merge branch 'main' into libd2probe` (-)
-- 90b18e387 12-17 10:57 `Merge branch 'main' into monguide` (-)
+- 23985f3e1 12-17 11:22 `Merge agent/sleconportalowns: Merge branch 'main' into sleconportalowns` (sleconportalowns)
+- fc4ae383c 12-17 11:22 `Merge agent/slecondocs: Merge branch 'main' into slecondocs` (slecondocs)
+- 3b95e9017 12-17 11:22 `Merge agent/thinkcompare: Merge branch 'main' into thinkcompare` (thinkcompare)
+- 7027e780a 12-17 11:22 `Merge agent/elreference: Merge branch 'main' into elreference` (elreference)
+- 43f864d04 12-17 11:22 `Merge agent/sleconclaims: Merge branch 'main' into sleconclaims` (sleconclaims)
+- ac9e2e906 12-17 11:22 `Merge agent/board-decomp2: Merge branch 'main' into board-decomp2` (board-decomp2)
+- 5f579c3c5 12-17 11:17 `Merge branch 'main' into sleconportalowns` (-)
+- 125cf2d74 12-17 11:17 `Merge branch 'main' into slecondocs` (-)
+- c80bd5d59 12-17 11:17 `Merge branch 'main' into thinkcompare` (-)
+- 346bf482c 12-17 11:17 `Merge branch 'main' into elreference` (-)
 <!-- statusgen:end -->
