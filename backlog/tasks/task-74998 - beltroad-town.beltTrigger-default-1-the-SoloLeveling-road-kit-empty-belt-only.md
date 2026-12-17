@@ -18,6 +18,8 @@ branch: agent/beltroad
 lane: next
 epic: epic-slecon
 verified: U
+result: 'merged, not verified live: town.beltTrigger default 1 (SL trip on an empty belt, clvl 3, gold above 500, tome; road kit counts off, same switch as the road counts); town.mercReserve left at 1 as card 74885 says reserve unchanged (healing potions still first); not build-specific (knob in internal/env/tuning_town.go, tests for both classes already in internal/town/belttrigger_test.go)'
+evidence: 'go test -p 1 ./internal/env ./internal/town ./internal/task ./internal/admit ./internal/bot ./tools/knobdump on the worker host; tools/preflight-local.sh'
 owns:
   - "internal/env/tuning_town.go"
   - "internal/env/belttrigger_test.go"
@@ -35,5 +37,5 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 town.beltTrigger defaults to 1 (road kit counts off, SL empty-belt trip); mercReserve unchanged per card 74885
+- [x] #1 town.beltTrigger defaults to 1 (road kit counts off, SL empty-belt trip); mercReserve unchanged per card 74885
 <!-- AC:END -->
