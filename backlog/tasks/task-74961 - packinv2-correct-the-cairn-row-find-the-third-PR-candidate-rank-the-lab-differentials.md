@@ -1,10 +1,13 @@
 ---
 id: TASK-74961
-title: 'packinv2: correct the cairn row, find the third PR candidate, rank the lab differentials'
-status: Proposed
+title: >-
+  packinv2: correct the cairn row, find the third PR candidate, rank the lab
+  differentials
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:39:00Z'
+updated_date: '2026-12-17T17:19:00Z'
 labels:
   - docs
   - research
