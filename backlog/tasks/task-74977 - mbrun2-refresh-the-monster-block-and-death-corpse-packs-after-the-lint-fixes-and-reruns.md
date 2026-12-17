@@ -1,10 +1,13 @@
 ---
 id: TASK-74977
-title: 'mbrun2: refresh the monster-block and death-corpse packs after the lint fixes and reruns'
-status: Proposed
+title: >-
+  mbrun2: refresh the monster-block and death-corpse packs after the lint fixes
+  and reruns
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T18:37:00Z'
+updated_date: '2026-12-17T19:19:00Z'
 labels:
   - d2d
   - upstream-pr
