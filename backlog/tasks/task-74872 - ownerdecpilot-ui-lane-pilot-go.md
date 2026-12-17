@@ -22,6 +22,7 @@ result: "pilot go line added to docs/decisions.md and card uipilot closed; docs 
 evidence: "tools/preflight-local.sh; backlog check clean"
 owns:
   - "docs/decisions.md"
+  - "backlog/tasks/task-74484 - uipilot-ui-lane-pilot-twenty-ui-cards-through-the-lane-go-or-no-go-record.md"
 exclusive: []
 contracts: []
 ---
