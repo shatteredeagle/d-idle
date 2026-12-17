@@ -340,6 +340,7 @@ internal/leveler/palzeal_test.go  credit-runner  sorcstatic
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/loot/pickup.go  credit-runner  sleconloot
+internal/loot/sleconloot_test.go  credit-runner  sleconloot
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
