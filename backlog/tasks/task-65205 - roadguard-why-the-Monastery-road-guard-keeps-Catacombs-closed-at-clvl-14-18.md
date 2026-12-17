@@ -1,7 +1,7 @@
 ---
 id: TASK-65205
 title: 'roadguard: why the Monastery road guard keeps Catacombs closed at clvl 14-18'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:04:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs-only analysis of the Monastery road guard vs the Catacombs from the six recert logs; not verified live, no run."
+evidence: "merged to main, merge commit 68fe1df9e (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

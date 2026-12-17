@@ -1,7 +1,7 @@
 ---
 id: TASK-32632
 title: 'shipdigest: shipped-closure digest beside the config hash, report-only (0.1.8)'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:26:00Z'
@@ -21,7 +21,7 @@ lane: next
 ship: on
 evidence: tools/didle-gate-check.sh prints the ship_digest line (WARN on mismatch, exit code unchanged); go run ./cmd/effcfg --app --check prints the unchanged config hash
 verified: U
-controls: TODO
+controls: "n/a: no new measured run; status set from the card and git (board-close sweep 2026-12-17)"
 owns:
   - "internal/effcfg/"
   - "cmd/effcfg/"

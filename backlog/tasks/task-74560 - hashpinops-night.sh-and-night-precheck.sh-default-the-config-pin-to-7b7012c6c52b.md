@@ -1,7 +1,7 @@
 ---
 id: TASK-74560
 title: 'hashpinops: night.sh and night-precheck.sh default the config pin to 7b7012c6c52b'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T15:35:00Z'

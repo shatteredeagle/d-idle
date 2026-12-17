@@ -1,7 +1,7 @@
 ---
 id: TASK-1034
 title: 'arbloop: no chicken and re-enter loop when only some families are under arbiter control'
-status: Done
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-27T06:16:00Z'
@@ -19,7 +19,7 @@ owns:
   - "internal/bot/arbloop_test.go"
 exclusive: []
 contracts: []
-result: "Cause: a chicken outside the trip's own action (the survive hook fighting mid-leg under families 3) re-entered the game in town with the trip still on its leg back to the field, which walked out at 9 of 45 life and chickened again, 169 times. Fix: in town below the resume line that leg ends the trip and the low-life gate heals and holds; shared by the chain and the arbiter chores hook, no build data. Offline test on Necromancer and Paladin, arbiter off, families 3 and 255; not verified live (lab rerun box open). Remaining (lab): AC 2 featuresoak arbiter3 necromancer seed 201 rerun. Remaining (live): AC 2, featuresoak arbiter3 necromancer seed 201 rerun (Run 3 of the night plan plus one --classes necromancer line)."
+result: "Cause: a chicken outside the trip's own action (the survive hook fighting mid-leg under families 3) re-entered the game in town with the trip still on its leg back to the field, which walked out at 9 of 45 life and chickened again, 169 times. Fix: in town below the resume line that leg ends the trip and the low-life gate heals and holds; shared by the chain and the arbiter chores hook, no build data. Offline test on Necromancer and Paladin, arbiter off, families 3 and 255; not verified live (lab rerun box open). Remaining (lab): AC 2 featuresoak arbiter3 necromancer seed 201 rerun. Remaining (live): AC 2, featuresoak arbiter3 necromancer seed 201 rerun (Run 3 of the night plan plus one --classes necromancer line). Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit near the base count and no mode-no-exit hi."
 partial: true
 partial_reason: "merged on origin/main (fce2a0b5d Merge agent/arbloop: Merge branch 'main' into arbl); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #2 featuresoak arbiter3 necromancer seed 201 rerun shows Save and Exit ne"
 merge_hash: "fce2a0b5d"

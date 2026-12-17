@@ -1,7 +1,7 @@
 ---
 id: TASK-1045
 title: 'act2handin: the Act 2 task nodes follow the hand-in quest bits'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T13:22:00Z'
@@ -22,7 +22,7 @@ owns:
   - "internal/task/act2handin_test.go"
 exclusive: []
 contracts: []
-result: "The Duriel and Act 2 hand-in nodes now read the Seven Tombs quest bits from the questspec rows: Tyrael is done on his bits, Jerhyn runs after Tyrael and before Meshif, Meshif waits for the Jerhyn bit; without a raw word the old stage checks apply; unit tests on two builds, not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+result: "The Duriel and Act 2 hand-in nodes now read the Seven Tombs quest bits from the questspec rows: Tyrael is done on his bits, Jerhyn runs after Tyrael and before Meshif, Meshif waits for the Jerhyn bit; without a raw word the old stage checks apply; unit tests on two builds, not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live a drill hands in kill, Tyrael, Jerhyn, Meshif and ends with bit 0x0001."
 ---
 
 ## Description

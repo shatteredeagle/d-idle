@@ -3,7 +3,7 @@ id: TASK-320
 title: >-
   lootmemory: remember drops beyond the pickup radius and walk back for
   worthwhile ones
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-11T18:55:00Z'
@@ -28,7 +28,7 @@ owns:
   - "docs/lootmemory.md"
   - "docs/knobs.md"
 exclusive: []
-result: "Built and tested offline on Sorceress and Paladin (sim, game tables on the worker host); NOT verified live. Build-specific: nothing (class-generic, knobs loot.mem*). closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+result: "Built and tested offline on Sorceress and Paladin (sim, game tables on the worker host); NOT verified live. Build-specific: nothing (class-generic, knobs loot.mem*). closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check after a pack fight on d2d, the hero walks back for a pile dropped beyond 30 subtiles (loot_memory l."
 contracts: []
 ---
 

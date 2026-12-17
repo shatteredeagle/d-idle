@@ -1,7 +1,7 @@
 ---
 id: TASK-69121
 title: 'decompnext: healer talk refills stamina in game.exe, not in d2d (prnext6 differential)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:31:00Z'
@@ -19,6 +19,7 @@ lane: next
 verified: U
 controls: "free: docs and emulator run of game.exe code plus a fork unit test, no game run"
 result: "game.exe FUN_00578d30 refills life, mana and stamina; d2d rules::heal not stamina. V run emulator differential: 11,968 of 20,006 cases differ before (seed 7: 11,896), 0 after the one-line fix; local fork branch didle/healer-stamina-pr f339e219c, not posted, needs rebase, full ctest and Opus verifier. Offline, not verified live."
+evidence: "merged to main, merge commit 224902186 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "docs/probes/healer-stamina-2026-12-11.md"
   - "tools/emu/pn6_heal.py"

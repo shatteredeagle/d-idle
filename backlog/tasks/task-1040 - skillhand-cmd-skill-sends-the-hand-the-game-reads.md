@@ -1,7 +1,7 @@
 ---
 id: TASK-1040
 title: 'skillhand: cmd skill sends the hand the game reads'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T08:08:00Z'
@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 502000
 card: "skillhand"
-result: "cmd skill now sends the hand as 1 or 0 and no unit as -1, the numbers d2d reads on stock and fork builds; before, the word left read as the right hand, which the single-player world ignores, and unit 0 skipped the at-the-spot swing (only the aura probe sent that today). Offline tests, not verified live. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here."
+result: "cmd skill now sends the hand as 1 or 0 and no unit as -1, the numbers d2d reads on stock and fork builds; before, the word left read as the right hand, which the single-player world ignores, and unit 0 skipped the at-the-spot swing (only the aura probe sent that today). Offline tests, not verified live. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live a Paladin Zeal or Smite with cmd skill <id> x y -1 1 swings at the spot on a sandbox."
 lane: next
 owns:
   - "internal/d2dctl/verbs.go"

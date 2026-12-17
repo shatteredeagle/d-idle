@@ -1,7 +1,7 @@
 ---
 id: TASK-206
 title: 'whyline: the watch screen shows why the hero is doing what it is doing'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-08T19:51:00Z'
@@ -41,6 +41,7 @@ owns:
   - "cmd/d2bot/play.go"
 exclusive: []
 contracts: []
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: verified on the live sandbox (needs the passphrase for the page; API fields by curl)."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-246
 title: 'sessions: H4/H1, H3 and 4-hour away runs with one record format'
-status: Done
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-10T16:55:00Z'
@@ -19,6 +19,7 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: three runs (H4/H1, H3, 4-hour away) share docs/session-record.md; replaces TASK-43, 110 and 134."
 ---
 
 ## Description

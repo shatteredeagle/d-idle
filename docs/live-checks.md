@@ -187,3 +187,4 @@ Closing rule: a card closes when merged with offline acceptance proven; every op
 | TASK-19200 fightdesk | #3 | live check: a real hero shows its merc and worn gear | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-27520 andyrecert | #4 | live: the 20 runs (live check, docs/live-checks.md) | live drill on the sandbox, fresh hero, per the card result | open |
 | TASK-74529 uiworkflow | #3 | A real CI run of the three jobs is green (live check) | live drill on the sandbox, fresh hero, per the card result | open |
+| TASK-74821 brokehero2 | #3 | Result states merged not verified live; an earned Sorceress level run (the 6116 and 6117 scenario) reaches Andariel or logs the new line instead of the 60 virtual min campaign stall | live drill on the sandbox, fresh hero, per the card result | open |

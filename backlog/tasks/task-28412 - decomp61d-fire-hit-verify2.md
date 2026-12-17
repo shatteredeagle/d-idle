@@ -1,7 +1,7 @@
 ---
 id: TASK-28412
 title: 'decomp61d: second independent verification of the Sand Raider Fire Hit per-swing to-hit fix'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T22:00:00Z'
@@ -26,6 +26,7 @@ owns:
   - "docs/research/data/d61d_*"
 exclusive: []
 contracts: []
+evidence: "merged on origin/main, commit 4ff227367 (Merge agent/decomp61d: Merge branch 'main' into decomp61d); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

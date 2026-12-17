@@ -3,7 +3,7 @@ id: TASK-54000
 title: >-
   gearplan: gear cache schema 2, what it adds, how it is extracted and the
   regeneration plan
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:40:00Z'
@@ -23,6 +23,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs only. Plan for the gear cache schema-2 re-extraction: itypeb/etypeb, fallback, extraction timing (V run 1.3 s), hash neutrality, cards. Nothing verified live."
+verified: offline
+evidence: "merged on origin/main, commit efd07b1df (Merge agent/gearplan: gearplan: gear cache schema 2 plan (docs only)); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

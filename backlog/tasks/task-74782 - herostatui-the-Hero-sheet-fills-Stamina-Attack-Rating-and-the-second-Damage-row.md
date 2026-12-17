@@ -1,7 +1,7 @@
 ---
 id: TASK-74782
 title: 'herostatui: the Hero sheet fills Stamina, Attack Rating and the second Damage row'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:19:00Z'

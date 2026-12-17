@@ -1,7 +1,7 @@
 ---
 id: TASK-74384
 title: 'vspike: live video transport spike (numbers and recommendation)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:08:00Z'

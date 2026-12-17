@@ -1,7 +1,7 @@
 ---
 id: TASK-30510
 title: 'summfix: correct the Summoner script comments after decomp60 (B1 to B4), no behaviour change'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:30:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive:
 contracts: []
 result: "Comments only: Summoner life 82/1417/5405 and resists 50/50/75 (V decomp60 Q7) replace the MonStats 129..172; the raised-adds hazard (B2) and the hero floors 24/50/70 (B3) carry an UNVERIFIED/WRONG BASIS comment, values unchanged. effcfg --app --check unchanged before and after; go test ./internal/boss passes. Not verified live. Measured-change candidates: B2 and B3, see the report."
+evidence: "merged to main, merge commit 6fb9d04fe (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

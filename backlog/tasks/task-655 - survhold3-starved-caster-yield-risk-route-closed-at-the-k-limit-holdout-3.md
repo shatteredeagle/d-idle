@@ -1,7 +1,7 @@
 ---
 id: TASK-655
 title: 'survhold3: starved caster yield, risk route closed at the k limit, holdout 3'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-18T22:46:00Z'
@@ -19,7 +19,7 @@ owns:
   - "docs/probes/survival-holdout3-2026-11-18.md"
 exclusive: []
 contracts: []
-result: "Risk route closed at the k limit (riskMaxK) and caster yieldMinMinutes/starveValueMul as data, must-fail tests on two builds; Sorceress seeds 101/103 re-run on the builder (103 recovered: margin 22.9k against legacy 16.9k; 101 12.0k against 16.1k; writes after start 0): INCONCLUSIVE with 2 pairs; seed 107 and the Paladin waves not run (builder yielded to merge gates); no default changed closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "Risk route closed at the k limit (riskMaxK) and caster yieldMinMinutes/starveValueMul as data, must-fail tests on two builds; Sorceress seeds 101/103 re-run on the builder (103 recovered: margin 22.9k against legacy 16.9k; 101 12.0k against 16.1k; writes after start 0): INCONCLUSIVE with 2 pairs; seed 107 and the Paladin waves not run (builder yielded to merge gates); no default changed closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Sorceress 3-seed screen and 2 more Paladin seeds on the builder long lane, writes after start 0."
 lane: next
 ---
 

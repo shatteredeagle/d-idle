@@ -1,7 +1,7 @@
 ---
 id: TASK-74380
 title: 'uirc: RC packaging for the d.idle Flutter window'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:54:00Z'
@@ -28,6 +28,7 @@ owns:
   - "docs/ui-rc.md"
 exclusive: []
 result: "RC checklist docs/ui-rc.md; token file fallback, adviceFor, AboutInfo, --version, mac.sh app/dmg/locked, version 0.1.8, bundle id; analyze and 259 tests pass on the lab Mac (verified); mac.sh app/dmg NOT run (console locked), shell wiring is hook-only"
+evidence: "merged to main, merge commit 851f732d6 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 contracts: []
 ---
 

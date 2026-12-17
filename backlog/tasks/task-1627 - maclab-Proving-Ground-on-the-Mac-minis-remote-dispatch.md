@@ -1,7 +1,7 @@
 ---
 id: TASK-1627
 title: 'maclab: Proving Ground on the Mac minis, remote dispatch'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-04T17:57:00Z'

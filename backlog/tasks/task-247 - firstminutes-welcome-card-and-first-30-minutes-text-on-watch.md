@@ -1,7 +1,7 @@
 ---
 id: TASK-247
 title: 'firstminutes: welcome card and first-30-minutes text on /watch'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-10T16:55:00Z'
@@ -23,7 +23,7 @@ owns:
   - "internal/watch/onboarding_test.go"
 exclusive: []
 contracts: []
-result: "BUILT offline 2026-11-11 (branch agent/onboarding): panel web/panels/onboarding, /api/onboarding, data/onboarding/en.json, docs/onboarding.md. Tests: Go state/endpoints, node DOM golden, pattern tests, uilint. Not verified live or in a browser. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+result: "BUILT offline 2026-11-11 (branch agent/onboarding): panel web/panels/onboarding, /api/onboarding, data/onboarding/en.json, docs/onboarding.md. Tests: Go state/endpoints, node DOM golden, pattern tests, uilint. Not verified live or in a browser. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: looked at in a real browser on a fresh hero (live check, not done)."
 lane: next
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-23901
 title: 'planrespecgold: paid plan-switch respec wired to the fork verb debug respecgold'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-08T20:51:00Z'

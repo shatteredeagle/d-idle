@@ -3,7 +3,7 @@ id: TASK-1044
 title: >-
   bossdone: a boss step is done when the boss is dead, plus the Act 2 hand-in
   rows
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-27T13:07:00Z'
@@ -26,7 +26,7 @@ owns:
   - "docs/design/stepexec-p9.md"
 exclusive: []
 contracts: []
-result: "A boss kill step now reads its postcondition from game state (seen kill, dead unit, or the quest word bit in the data row), so a boss the general fight killed counts as done; Act 2 hand-in rows for Tyrael, Jerhyn and Meshif are data, bits from the d2d port; unit tests on two classes, not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+result: "A boss kill step now reads its postcondition from game state (seen kill, dead unit, or the quest word bit in the data row), so a boss the general fight killed counts as done; Act 2 hand-in rows for Tyrael, Jerhyn and Meshif are data, bits from the d2d port; unit tests on two classes, not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live drill.act2.duriel.stepexec passes the kill step and the hand-in on the lab."
 ---
 
 ## Description

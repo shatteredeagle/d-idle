@@ -1,7 +1,7 @@
 ---
 id: TASK-1792
 title: 'roadmanasupply: why the Sorceress runs out of mana potions on the Monastery road'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-05T04:04:00Z'
@@ -41,3 +41,5 @@ Diagnosis from code and the first-pair logs (V: read from the Mac lab run job 20
 - [x] #1 diagnosis: why one mana potion at clvl 16, what a played hero carries
 - [ ] #2 route.manakitfit-sorc seeds 930-937 with the default on: no 'blocked ... 0 mana potions < 1' lines and no extra deaths versus the dlmana2 knob-on arm (4 deaths)
 <!-- AC:END -->
+
+remaining: route.manakitfit-sorc seeds 930-937 with the default on: no 'blocked ... 0 mana potions < 1' lines a. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 12 days (limit 3), not in the merge queue; set In Progress when work restarts.)

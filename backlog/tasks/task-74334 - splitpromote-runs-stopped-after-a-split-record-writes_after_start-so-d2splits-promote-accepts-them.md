@@ -1,7 +1,7 @@
 ---
 id: TASK-74334
 title: 'splitpromote: runs stopped after a split record writes_after_start so d2splits promote accepts them'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T19:03:00Z'
@@ -18,6 +18,7 @@ branch: agent/splitpromote
 lane: next
 verified: U
 result: "splitStopResult (cmd/d2scenario/splitwatch.go) writes state.writes_after_start from the run ledger count (-1 unknown, never 0) on the D2SCEN_STOP_AFTER_SPLIT path; test TestSplitStopResultRecordsLedgerCount (0,1,4,-1). Unit-tested only, not verified live: promotion of the act2_entry snapshots needs a rerun with this runner."
+evidence: "merged to main, merge commit 322a811ee (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "cmd/d2scenario/splitwatch.go"
   - "cmd/d2scenario/splitwatch_test.go"

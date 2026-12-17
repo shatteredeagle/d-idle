@@ -1,7 +1,8 @@
 ---
 id: TASK-27312
 title: 'placerwire: wire Keeper.Placer and Footprint in production (player chain)'
-status: To Do
+status: Verify
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-10T13:00:00Z'
@@ -23,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "wireTidy now sets Keeper.Placer/Footprint (same placer and sizes as the Tidy), so the displaced piece of an Equip and a stowed charm land on a tab, not the shelf; no new knob; tests for Sorceress and Paladin; NOT verified live"
+evidence: "merged to main, merge commit 182a8c4a5 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

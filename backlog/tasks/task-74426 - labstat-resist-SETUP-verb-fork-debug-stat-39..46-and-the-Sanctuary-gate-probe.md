@@ -1,7 +1,7 @@
 ---
 id: TASK-74426
 title: 'labstat: resist SETUP verb (fork debug stat 39..46) and the Sanctuary gate probe'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T00:27:00Z'
@@ -20,6 +20,7 @@ verified: U
 partial: true
 partial_reason: "the farm picker does not show the Sanctuary gate verdict (Tal Rasha Tomb 1 outranks it; XP fallback); needs a bot log line, see docs/probes/labstat-2026-12-13.md"
 result: "Fork verb debug stat 39..46 (didle/labstat-ext 0ae2d3b9, tag tyraeldoor-labstat, pushed) verified live by d2drill probe, C++ test not built. pre.resists SETUP verb with test. Probe rows labstat.sanctuary.resist30 and resist0 GREEN as setup proof only, verdict not asserted. Finding: an untouched Seven Tombs word fails the gate closed. CHEATED, mechanics only."
+evidence: "merged to main, merge commit 5d4bdfa3c (board-close sweep 2026-12-17: status from the card and git, no new run)"
 controls: TODO
 owns:
   - "internal/scenario/scenario.go"

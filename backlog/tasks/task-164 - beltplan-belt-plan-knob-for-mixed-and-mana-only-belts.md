@@ -1,7 +1,7 @@
 ---
 id: TASK-164
 title: 'beltplan: belt plan knob for mixed and mana-only belts'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-08T03:18:00Z'
@@ -30,7 +30,7 @@ owns:
   - "cmd/d2bot/resource_test.go"
 exclusive: []
 contracts: []
-result: "Built and tested offline, whole-repo gate green on the worker host. NOT verified live: the live drill was skipped (host busy: 18 game processes, load 7; no free hidden instance claimed). Drill checklist in docs/belt-plan.md. Status sync 2026-11-08 (stays open): live drill skipped. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here."
+result: "Built and tested offline, whole-repo gate green on the worker host. NOT verified live: the live drill was skipped (host busy: 18 game processes, load 7; no free hidden instance claimed). Drill checklist in docs/belt-plan.md. Status sync 2026-11-08 (stays open): live drill skipped. closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live drill all mana (or skipped with reason)."
 ---
 
 ## Description
