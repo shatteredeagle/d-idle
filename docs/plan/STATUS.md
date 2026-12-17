@@ -156,9 +156,10 @@
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
 | decompstanding | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
-| agentspr | proposed | - | `AGENTS.md` | - |
 | slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
+| verifymatrix | proposed | - | `docs/probes/verify-matrix-2026-12-17.md` | - |
+| buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -215,14 +216,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d0b65a3e2 12-17 11:42 `Merge agent/verifymatrix: Merge branch 'main' into verifymatrix` (verifymatrix)
+- e2428c95c 12-17 11:42 `Merge agent/buildsel: Merge branch 'main' into buildsel` (buildsel)
+- fdeb31838 12-17 11:42 `Merge agent/decompstanding: Merge branch 'main' into decompstanding` (decompstanding)
+- 85d5bdf42 12-17 11:38 `Merge branch 'main' into verifymatrix` (-)
+- 1d132a0ed 12-17 11:38 `Merge branch 'main' into buildsel` (-)
+- 0479a5f20 12-17 11:38 `Merge branch 'main' into decompstanding` (-)
+- daf92bda2 12-17 11:38 `Merge agent/slecongates: Merge branch 'main' into slecongates` (slecongates)
+- 7bf931f7f 12-17 11:34 `Merge branch 'main' into slecongates` (-)
 - 4c200ba37 12-17 11:33 `Merge agent/board-decisions4: Merge branch 'main' into board-decisions4` (board-decisions4)
 - 3411ae88a 12-17 11:33 `Merge agent/agentspr: Merge branch 'main' into agentspr` (agentspr)
-- d66451d62 12-17 11:32 `Merge branch 'main' into board-decisions4` (-)
-- 42a7ea183 12-17 11:32 `Merge branch 'main' into agentspr` (-)
-- 635c57caf 12-17 11:28 `Merge agent/packinv: Merge branch 'main' into packinv` (packinv)
-- e31b63217 12-17 11:27 `Merge agent/board-doneopen: Merge branch 'main' into board-doneopen` (board-doneopen)
-- ebd6d83ea 12-17 11:26 `Merge branch 'main' into packinv` (-)
-- cafe93599 12-17 11:26 `Merge branch 'main' into board-doneopen` (-)
-- 8b69d0d36 12-17 11:25 `Merge agent/board-stale: Merge branch 'main' into board-stale` (board-stale)
-- 52b88b5a4 12-17 11:25 `Merge agent/board-close: Merge branch 'main' into board-close` (board-close)
 <!-- statusgen:end -->

@@ -128,7 +128,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
-AGENTS.md  credit-runner  agentspr
 CHANGELOG.md  credit-runner  uisdk
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -148,6 +147,8 @@ backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-sig
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/autoallocwire.go  credit-runner  buildsel
+cmd/d2bot/autoallocwire_test.go  credit-runner  buildsel
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
@@ -253,6 +254,7 @@ docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
+docs/probes/verify-matrix-2026-12-17.md  credit-runner  verifymatrix
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/questboard.md  credit-runner  mercplayer

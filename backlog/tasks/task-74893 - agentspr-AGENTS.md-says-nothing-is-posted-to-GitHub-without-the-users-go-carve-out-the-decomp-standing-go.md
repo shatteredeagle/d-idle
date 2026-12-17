@@ -3,11 +3,11 @@ id: TASK-74893
 title: >-
   agentspr: AGENTS.md says nothing is posted to GitHub without the user's go;
   carve out the decomp standing go
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:01:00Z'
-updated_date: '2026-12-17T16:24:00Z'
+updated_date: '2026-12-17T16:46:00Z'
 labels:
   - docs
   - chore
