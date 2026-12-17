@@ -29,7 +29,7 @@
 | `--mod` / data mod layer | **No** (`--mod` is absent from `options.cpp` and `main.cpp`); `-direct` and `-txt` mapping is plan item 1.1 | V run `git grep` |
 | #855 (lockstep) | open, not merged, conflicts with main; branch `feat/lockstep-clock`, last updated 2026-12-05. Owner decision 2026-12-17: let it close, no reply | V run `gh api issues/855`; decision from upstream-design-direction.md |
 | #849 (API proposal) | open | V run `gh api search/issues` |
-| Open upstream PRs of ours | #855, plus #1138 and #1139 (items getters, missile hit functions) | V run `gh api pulls` |
+| Open upstream PRs of ours | #855 only (`gh pr list --repo psi29a/d2decomped --author @me --state open`; #1138 and #1139, items getters and missile hit functions, are other authors' PRs) | V run `gh pr list` |
 
 ## 3. The patch map
 
