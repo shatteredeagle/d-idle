@@ -277,7 +277,7 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/acts.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| sleconclaims | proposed | - | `docs/research/slecon-trueup.md` | - |
+| sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
