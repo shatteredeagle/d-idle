@@ -139,7 +139,6 @@ backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
 backlog/  credit-runner  fam-vaulttabs
 backlog/  credit-runner  fam-vaultv
-backlog/config.yml  credit-runner  decomplane
 backlog/tasks/task-1792 - roadmanasupply-why-the-Sorceress-runs-out-of-mana-potions-on-the-Monastery-road.md  credit-runner  beltrefill
 backlog/tasks/task-1901 - packbuffer-a-pack-buffer-of-potions-separate-from-the-belt.md  credit-runner  beltrefill
 backlog/tasks/task-23501 - planrespecgo-player-plan-switch-uses-the-free-respec-first-then-gold.md  credit-runner  planrespecgold
@@ -300,8 +299,6 @@ data/ui-flutter-vault-tooltip.png  credit-runner  fwvault
 data/unlocks/automations.json  credit-runner  mercplayer
 docs/act2.md  pro-runner  durielhp
 docs/automation-unlocks.md  credit-runner  mercplayer
-docs/backlog-howto.md  credit-runner  decomplane
-docs/backlog-howto.md  credit-runner  epicnolane
 docs/cheats.md  credit-runner  labstat
 docs/ci.md  credit-runner  areavault-ci
 docs/ci.md  credit-runner  uici-required
@@ -908,15 +905,12 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
-lanes/decomp/CLAUDE.md  credit-runner  decomplane
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
 tools/agentreap.sh  live-agent  maclab
 tools/areas/ci.sh  credit-runner  areavault-ci
 tools/areas/ci_test.go  credit-runner  areavault-ci
-tools/backlog/check.py  credit-runner  decomplane
-tools/backlog/test_check.py  credit-runner  epicnolane
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/ui-gates.sh  credit-runner  uigates
 tools/d2dslot.sh  live-agent  maclab
@@ -955,10 +949,8 @@ tools/emu/hp_*  credit-runner  decomp67
 tools/emu/pn6_heal.py  credit-runner  decompnext
 tools/emu/pn6_inc.py  credit-runner  decompnext
 tools/labmac.sh  live-agent  maclab
-tools/lanes/check.py  credit-runner  decomplane
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/lanes/lanes.tsv  credit-runner  decomplane
 tools/linuxsoak-gate-evidence.sh  live-agent  g2prep
 tools/linuxsoak-gate-evidence_test.sh  live-agent  g2prep
 tools/mac  live-agent  maclab
