@@ -152,7 +152,6 @@
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.json`<br>`internal/bot/earlyroute.go`<br>`internal/task/sleconkit_test.go`<br>`internal/plandata/actgates_test.go`<br>`internal/task/gate_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/broke_test.go`<br>`internal/watch/herostrip_test.go`<br>`docs/knobs.md`<br>`internal/task/world.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
-| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go`<br>`internal/town/town_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/stagescroll_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
