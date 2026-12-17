@@ -20,6 +20,8 @@ no_milestone: "community PR review, decomp lane"
 branch: agent/pr29fix
 lane: next
 verified: U
+result: "reworded the rate<=0 point (reachable only at fbr -35 non-holy speed 64..99, essentially unsampled, 1 tick UNVERIFIED) and added section 6b, a ready-to-post comment; docs only, not verified live, nothing posted"
+evidence: "read gh pr diff 29; arithmetic of E(fbr) and factor by hand; tools/preflight-local.sh"
 owns:
   - "docs/research/pr29-review.md"
 exclusive: []
