@@ -1,7 +1,7 @@
 ---
 id: TASK-74386
 title: 'uigo2: the launcher publishes the viewer address as ui-addr beside ui-token'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:27:00Z'

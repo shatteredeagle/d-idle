@@ -1,7 +1,7 @@
 ---
 id: TASK-2472
 title: 'barbsmelevers: portal-first crowd rule and Howl crowd row for the Barbarian (levers 1 to 3 of the SME review)'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-06T13:00:00Z'
@@ -20,6 +20,7 @@ verified: U
 partial: true
 partial_reason: "lab measurement partial: 6 to 8 of 16 seeds, no kills in any arm; rerun on an idle PC and add portal-scroll supply; see the probe note"
 result: "Profile `safety` block (crowdN 4, crowdPortalPct 45 for the four Barbarian profiles; class-agnostic mechanism in internal/combat/safetyrule.go, reuses the crowd rule and town portal decision) and mark-row gates minNear/maxLifePct with a Howl self row (4 within 6, life 85 or less). Ships ON, no knob, no dark-launch row. Lever 3: Akara stocks Minor only in every difficulty (V, Misc.txt AkaraMin/Max read this run). Measured on the Windows lab, PARTIAL (6 to 8 of 16 seeds, jobs stopped by the owner-activity watchdog): levers 0 kills 0 deaths, A/A 0 kills 0 deaths twice; levers not worse than the A/A spread (lowest life 39 vs 30/32, hits and potions higher but within A/A noise), not better (chickens 14 vs 15/19, town-portal 1; the Barbarian often has no portal scroll). Howl fires. Details in the probe note; writes after start 0."
+evidence: "merged to main, merge commit 22ee5f715 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "internal/combat/safetyrule.go"
   - "internal/combat/safetyrule_test.go"

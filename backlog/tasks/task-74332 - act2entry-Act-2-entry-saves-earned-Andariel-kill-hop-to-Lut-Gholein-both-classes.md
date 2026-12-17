@@ -1,7 +1,7 @@
 ---
 id: TASK-74332
 title: 'act2entry: Act 2 entry saves (earned Andariel kill + hop to Lut Gholein, both classes)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T18:33:00Z'
@@ -19,6 +19,7 @@ lane: next
 verified: U
 controls: TODO
 result: "Both classes reached Lut Gholein from the earned before_andariel save on the M4 lab engine, writes after start 0 (Paladin seed 3631 job 20261212-133709-224589-388249; Sorceress seed 3620 job 20261212-133805-225774-1f8c16); act2_entry split snapshots saved; NOT promoted to the corpus (d2splits promote refuses a stop-after-split run without writes_after_start; runner fix needed). Verified on the lab engine, not the real game."
+evidence: "merged to main, merge commit a625648f7 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "internal/splits/splits.json"
   - "tools/provingground/scenarios/earnedsave.json"

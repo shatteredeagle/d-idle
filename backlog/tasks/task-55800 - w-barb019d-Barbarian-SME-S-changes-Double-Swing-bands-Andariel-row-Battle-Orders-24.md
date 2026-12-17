@@ -1,7 +1,7 @@
 ---
 id: TASK-55800
 title: 'w-barb019d: Barbarian SME review S changes (Double Swing bands, Andariel row, Battle Orders 24)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T05:00:00Z'

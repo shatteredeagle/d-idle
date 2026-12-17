@@ -1,7 +1,7 @@
 ---
 id: TASK-27910
 title: 'cut017: how to cut stable 0.1.7 so its binary is the 0.1.6 rc code'
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-10T20:00:00Z'

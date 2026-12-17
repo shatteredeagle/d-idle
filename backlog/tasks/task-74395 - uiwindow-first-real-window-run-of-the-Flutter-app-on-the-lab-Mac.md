@@ -1,7 +1,7 @@
 ---
 id: TASK-74395
 title: 'uiwindow: first real-window run of the Flutter app on the lab Mac'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:43:00Z'

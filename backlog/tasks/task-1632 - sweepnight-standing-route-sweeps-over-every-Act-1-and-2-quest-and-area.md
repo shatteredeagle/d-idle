@@ -1,7 +1,7 @@
 ---
 id: TASK-1632
 title: 'sweepnight: standing route sweeps over every Act 1 and 2 quest and area'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:21:00Z'
@@ -62,3 +62,5 @@ Owner decision 2026-12-04: standing route sweeps (nightly, many seeds, trend) to
 - [ ] #4 first Act 1 sweep (seeds 700-799 range registered as sweeps in data/seeds/heldout.json before the run) and first Act 2 segments run, failure catalogue in docs/probes/route-sweep-first-2026-12-04.md
 - [x] #5 nightly command, launchd plist proposal and alarm line documented (docs/process/route-sweeps.md, tools/sweeps/)
 <!-- AC:END -->
+
+remaining: first Act 1 sweep (seeds 700-799 range registered as sweeps in data/seeds/heldout.json before the ru. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 4 days (limit 3), not in the merge queue; set In Progress when work restarts.)

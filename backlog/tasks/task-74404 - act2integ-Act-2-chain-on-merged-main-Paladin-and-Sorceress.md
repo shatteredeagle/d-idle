@@ -1,7 +1,7 @@
 ---
 id: TASK-74404
 title: 'act2integ: Act 2 chain on merged main (Paladin and Sorceress)'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-13T22:40:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "see probe doc; Paladin chain GREEN, Sorceress partial, sancgate not verified live"
+evidence: "merged to main, merge commit 169115dd6 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

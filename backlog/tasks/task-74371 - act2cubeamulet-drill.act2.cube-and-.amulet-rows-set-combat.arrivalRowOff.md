@@ -1,7 +1,7 @@
 ---
 id: TASK-74371
 title: 'act2cubeamulet: drill.act2.cube and .amulet rows set combat.arrivalRowOff'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T15:02:00Z'
@@ -24,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Verified from stored lab runs (not a new live run): cube and amulet RED on 2026-12-12 are the arrival crowd rule (act2temple 2026-11-26), crowd-abandon at 92 to 99 percent life, area skipped, step never runs; drills had no knob. Rows drill.act2.cube, .amulet and .amulet.strong now set combat.arrivalRowOff 1 (knob from TASK-74357). Amulet was already RED 11-25 by a death in the temple, so it may still fail on survival. Verified on the lab engine (M4, Unverified, CHEATED setups): cube 20261213-111739-6cf84-81f35d GREEN 3/3, amulet and amulet.strong 20261213-112708-73090-e2f796 GREEN 3/3 each, control without the knob 20261213-114940-89162-2bf499 RED (crowd-abandon area 57). Build-specific: none (data rows)."
+evidence: "merged to main, merge commit b8b8b9d14 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

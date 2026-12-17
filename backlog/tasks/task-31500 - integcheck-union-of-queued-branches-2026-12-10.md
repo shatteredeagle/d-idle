@@ -1,7 +1,7 @@
 ---
 id: TASK-31500
 title: 'integcheck: do the queued branches hold together (effcfg hash, tests), 2026-12-10'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T17:10:00Z'
@@ -21,6 +21,7 @@ owns:
 exclusive:
 contracts: []
 result: "Union of notes018, hcwire, decomp60, summfix, act34auto, hopreview, act3town, winfix, towerguard merges with no conflicts; effcfg --app --check bfaf8094fdc6 holds. Two test failures: TestAct3HopKilledButInTown (act3town vs hopreview) and cmd/d2bot wiring test (hcwire SetHardcore hidden by fighterAdapter). Not verified live."
+evidence: "merged to main, merge commit 34b24983c (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

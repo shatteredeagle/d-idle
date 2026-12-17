@@ -19,9 +19,10 @@ no_milestone: "bot fix from the 2026-12-17 drain, held with dlgradbot"
 branch: agent/brokehero2
 lane: next
 verified: U
-result: "card only: the fix is not written yet; held with dlgradbot until the next drain pin; not verified live"
+result: "merged, not verified live: a hero with no portal scroll or tome (raw look, not the 2 min debounced verdict) and wealth under resource.recoveryKitGold is not sent through the town portal hop to a waypoint-only area (goal.go brokeNoPortal, brokeNoPortalHop, townHopOK, travelTo returns a needs_gold_farm refusal, so otherWay lets the planner pick another target); the failsafe pause rung keeps the failing target skipped for the pause plus navSkip (loop.go escalate), so a virtual pause that ends in seconds of wall time does not replay the same travel. Build-specific: none, data only (kit price tuning, item catalog, route graph); tests run Sorceress and Paladin"
 partial: true
-partial_reason: "card filed by lane-bot from TASK-74804; the boxes stay open until the fix and its tests merge"
+partial_reason: "earned run pending (lane-lab ARM B)"
+evidence: "go test -count=1 -p 1 -run BrokeHero|RichHero|PauseKeeps ./internal/bot fails before the fix and passes after; gofmt, go vet and GOOS=windows go vet ./internal/bot clean; full ./internal/bot package on the worker host"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/loop.go"
@@ -39,7 +40,7 @@ Cause found by TASK-74804 (failsafestall) on the 2026-12-17 drain, seeds 6116 an
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Travel to a waypoint-only area from a place with no walk route (Tristram to Black Marsh or Cave Level 1) is not attempted when the hero has no town portal scroll or tome and gold below the kit price; the planner picks another target or goes to the recovery chore; test with two builds (default Sorceress and a Paladin), data in the plan or class tables, no class literal in Go
-- [ ] #2 The failsafe pause ladder (loop.go escalate, pauseBackoff, autoResumeIn) does not run the same failing travel again after a self pause that ended in seconds of wall time: backoff counted so a repeat of the same failing step is skipped or the pause measured in wall terms; test shows the ladder repeated at most once per identical failure
+- [x] #1 Travel to a waypoint-only area from a place with no walk route (Tristram to Black Marsh or Cave Level 1) is not attempted when the hero has no town portal scroll or tome and gold below the kit price; the planner picks another target or goes to the recovery chore; test with two builds (default Sorceress and a Paladin), data in the plan or class tables, no class literal in Go
+- [x] #2 The failsafe pause ladder (loop.go escalate, pauseBackoff, autoResumeIn) does not run the same failing travel again after a self pause that ended in seconds of wall time: backoff counted so a repeat of the same failing step is skipped or the pause measured in wall terms; test shows the ladder repeated at most once per identical failure
 - [ ] #3 Result states merged not verified live; an earned Sorceress level run (the 6116 and 6117 scenario) reaches Andariel or logs the new line instead of the 60 virtual min campaign stall
 <!-- AC:END -->

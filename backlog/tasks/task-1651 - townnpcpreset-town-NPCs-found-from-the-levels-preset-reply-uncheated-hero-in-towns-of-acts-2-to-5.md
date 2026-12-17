@@ -1,7 +1,7 @@
 ---
 id: TASK-1651
 title: 'townnpcpreset: town NPCs found from the level''s preset reply, uncheated hero in towns of acts 2 to 5'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:14:00Z'

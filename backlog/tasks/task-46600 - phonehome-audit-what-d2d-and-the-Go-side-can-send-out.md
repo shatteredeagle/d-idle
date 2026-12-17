@@ -1,7 +1,7 @@
 ---
 id: TASK-46600
 title: 'phonehome: audit what d2d (Sentry) and the Go side can send out'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T12:00:00Z'
@@ -21,6 +21,9 @@ owns:
 exclusive: []
 contracts: []
 result: "Engine: Sentry Native with Crashpad is compiled into d2d, but it starts only with --send-crash-reports plus a SENTRY_DSN env; no DSN is in the engine binary (strings), the bundle never passes the flag. Go: no automatic outbound request by default (update check is opt-in, the rest is click, opt-in or loopback). Three guards proposed (flag test, env scrub, empty launcher DSN). Read-only; nothing run live; component table and open questions in the doc."
+verified: offline
+evidence: "merged on origin/main, commit 33cd9ca0d (Merge agent/phonehome: Merge branch 'main' into phonehome); closed by the stale-claim sweep, nothing re-run"
+controls: "free: read-only audit or log read, no measured run, nothing varied"
 ---
 
 ## Description

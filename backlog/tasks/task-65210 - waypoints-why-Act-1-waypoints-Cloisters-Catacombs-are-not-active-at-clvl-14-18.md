@@ -1,7 +1,7 @@
 ---
 id: TASK-65210
 title: 'waypoints: why Act 1 waypoints (Cloisters, Catacombs) are not active at clvl 14-18'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:19:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs-only analysis of Act 1 waypoint reachability and the Cloister/Barracks chickens from the six recert logs; not verified live, no run."
+evidence: "merged to main, merge commit 46976e05e (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

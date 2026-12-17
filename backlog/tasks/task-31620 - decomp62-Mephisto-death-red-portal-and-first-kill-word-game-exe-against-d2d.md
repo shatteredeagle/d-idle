@@ -1,7 +1,7 @@
 ---
 id: TASK-31620
 title: 'decomp62: Mephisto death, the red portal and the first-kill word, game.exe against d2d and the bot'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
@@ -9,7 +9,7 @@ updated_date: '2026-12-10T20:00:00Z'
 labels:
   - d2d
   - d2d-measure
-  - lane-lab
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium
@@ -17,7 +17,7 @@ ordinal: 31620000
 card: "decomp62"
 branch: agent/decomp62
 lane: next
-verified: U
+verified: offline
 controls: "free: docs only; emulator run of game.exe code, no game run"
 result: "Mephisto's death hook, the hellgate (red portal) and its use run from game.exe's real entries under the emulator (V run): the first-kill word 0x16 bits 0, 11 and 13 change only for a killer without bit 0 (per difficulty); a repeat kill still opens the portal; a new game opens it at once for a hero with bit 0 (join). d2d agrees on every rule run here except the record state 6 and the co-op bit 14; no PR candidate. Bot findings: the portal is NOT lost on leaving the game, and modeAttacking2 = 6 is the Block mode. Offline, not verified live."
 owns:
@@ -28,6 +28,7 @@ owns:
   - "tools/emu/d62_run.sh"
 exclusive: []
 contracts: []
+evidence: "merged on origin/main, commit 5b200690d (Merge agent/decomp62: Merge branch 'main' into decomp62); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description
