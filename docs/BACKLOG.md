@@ -2191,6 +2191,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - ownerdecepic: epics are lane agnostic; decomp lane (TASK-74862, merged 2026-12-17, acceptance 1 of 1): two owner decisions of 2026-12-17 added to docs/decisions.md; docs only, nothing to verify live <!--sg:agent/board-decisions2-->
 - epicnolane: epics carry no code lane label (TASK-74863, merged 2026-12-17, acceptance 2 of 2): Howto Code lanes section says epics carry no lane label; test_epic_needs_no_code_lane pins that check.py requires none (it only caps at one). Offline docs and test, merged, not verified live. <!--sg:agent/epicnolane-->
 - boarddecomp1: lane-decomp labels on 20 decomp cards; card pr29review (TASK-74870, merged 2026-12-17, acceptance 1 of 1): labelled 20 open decomp research cards lane-decomp and added review card pr29review (draft only); merged, nothing to verify live <!--sg:agent/board-decomp1-->
+- malusgold: town.plan=3 malus-errand-gold RED 4/4, stash short of 5000 (mechanics-only, Unverified) (TASK-74864, merged 2026-12-17, acceptance 0 of 0): card only: investigation card from a lab prep run, nothing fixed <!--sg:agent/lab-cards-2026-12-17d-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
