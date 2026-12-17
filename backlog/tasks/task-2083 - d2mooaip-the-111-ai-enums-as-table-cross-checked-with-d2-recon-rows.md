@@ -1,11 +1,11 @@
 ---
 id: TASK-2083
 title: 'd2mooaip: the 111 AI enums as table, cross checked with d2-recon rows'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-17T16:02:00Z'
 labels:
   - docs
   - research
