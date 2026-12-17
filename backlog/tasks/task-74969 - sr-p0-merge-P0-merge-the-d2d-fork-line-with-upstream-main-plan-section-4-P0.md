@@ -1,7 +1,7 @@
 ---
 id: TASK-74969
 title: 'sr-p0-merge: P0 merge the d2d fork line with upstream main (plan section 4 P0)'
-status: To Do
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-17T17:33:00Z'
@@ -27,6 +27,7 @@ exclusive:
   - "fork-branch:scenario-runner"
   - "d2d-lab-binary"
 contracts: []
+updated_date: '2026-12-17 19:39'
 ---
 
 ## Description

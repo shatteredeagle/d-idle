@@ -155,13 +155,13 @@
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
+| sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p1b-clock | proposed | - | `docs/probes/sr-p1b-clock.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p2-loader | proposed | - | `docs/probes/sr-p2-loader.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p4-driver | proposed | - | `docs/probes/sr-p4-driver.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
-| mbrun3 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md`<br>`docs/research/pr-monster-block-verifier-r3.md` | - |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |

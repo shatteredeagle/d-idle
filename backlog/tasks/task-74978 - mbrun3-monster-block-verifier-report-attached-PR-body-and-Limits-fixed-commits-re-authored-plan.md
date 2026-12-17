@@ -1,10 +1,13 @@
 ---
 id: TASK-74978
-title: 'mbrun3: monster-block verifier report attached, PR body and Limits fixed, commits re-authored plan'
-status: Proposed
+title: >-
+  mbrun3: monster-block verifier report attached, PR body and Limits fixed,
+  commits re-authored plan
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T19:24:00Z'
+updated_date: '2026-12-17T19:39:00Z'
 labels:
   - d2d
   - upstream-pr
