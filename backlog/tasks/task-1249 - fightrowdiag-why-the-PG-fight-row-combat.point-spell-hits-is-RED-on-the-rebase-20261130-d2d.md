@@ -1,7 +1,7 @@
 ---
 id: TASK-1249
 title: 'fightrowdiag: why the PG fight row combat.point-spell-hits is RED on the rebase-20261130 d2d'
-status: Done
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-29T17:26:00Z'
@@ -21,7 +21,7 @@ owns:
   - "docs/probes/fight-row-rebase-2026-11-29.md"
 exclusive: []
 contracts: []
-result: "Not verified live (lab slot runs only). Verdict: upstream seed-step fidelity commits (20c8377d9, 134f4591b, b111ff329, 47b2c72bc) reshuffle the world from frame 0 and tip a one-Blizzard row; casts did not drop (window metric). Seed sweep BLOCKED by host load; accept the line after seeds 12-15 or de-gate the row."
+result: "Not verified live (lab slot runs only). Verdict: upstream seed-step fidelity commits (20c8377d9, 134f4591b, b111ff329, 47b2c72bc) reshuffle the world from frame 0 and tip a one-Blizzard row; casts did not drop (window metric). Seed sweep BLOCKED by host load; accept the line after seeds 12-15 or de-gate the row. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Fight row per binary per seed (old eaba5280, new 6a0e3d85, upstream 10cc53438 where runnable), seeds 11-13 at ."
 partial: true
 partial_reason: "merged on origin/main (416065f75 Merge agent/milestonefix: backlog: fill the milest); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #1 Fight row per binary per seed (old eaba5280, new 6a0e3d85, upstream 10"
 merge_hash: "416065f75"

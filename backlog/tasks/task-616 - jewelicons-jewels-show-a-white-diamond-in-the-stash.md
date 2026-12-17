@@ -1,7 +1,7 @@
 ---
 id: TASK-616
 title: 'jewelicons: jewels show a white diamond in the stash'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-17T14:36:00Z'
@@ -25,7 +25,7 @@ owns:
   - "internal/data/invfile_real_test.go"
   - "cmd/d2bot/itemart_test.go"
   - "tools/uishots/fit_char_test.go"
-result: "Cause (S, no install on the build hosts): the icon was already picked by base class; the game jewel art is untinted grey-white, so all jewels looked alike. Fix: status.Item.kind, jewel cells tinted by quality, type-letter fallback for items with no icon, console debug log once per code, fixture, TestRealIconAudit (not run: no install). Pictures viewed on the worker host, not live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+result: "Cause (S, no install on the build hosts): the icon was already picked by base class; the game jewel art is untinted grey-white, so all jewels looked alike. Fix: status.Item.kind, jewel cells tinted by quality, type-letter fallback for items with no icon, console debug log once per code, fixture, TestRealIconAudit (not run: no install). Pictures viewed on the worker host, not live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Pictures viewed at 1366x768 and 412x780, dark and light."
 exclusive: []
 contracts: []
 lane: next

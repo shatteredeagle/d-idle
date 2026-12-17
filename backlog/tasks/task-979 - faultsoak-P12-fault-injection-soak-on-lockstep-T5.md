@@ -1,7 +1,7 @@
 ---
 id: TASK-979
 title: 'faultsoak: P12 fault-injection soak on lockstep (T5)'
-status: Done
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-26T03:56:00Z'
@@ -24,7 +24,7 @@ owns:
   - "tools/provingground/scenarios/faultsoak.json"
 exclusive: []
 contracts: []
-result: "Runner side built and tested offline: fault proxy (late and dropped replies, delayed input, cancel storm), fault sets as data, soak command with invariant hit and survival report, five soak.fault rows. Not run live; the fork verbs for NPC remove, portal expire and belt clear are proposed in the design note. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "Runner side built and tested offline: fault proxy (late and dropped replies, delayed input, cancel storm), fault sets as data, soak command with invariant hit and survival report, five soak.fault rows. Not run live; the fork verbs for NPC remove, portal expire and belt clear are proposed in the design note. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: First soak run recorded with writes ledger (live check d2scenario soak -id soak.fault. -duration 1h on the wor."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-239
 title: "packfight2: basic Attack fallback when gear rules out the build skill, fight.tick telemetry"
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-10T01:36:00Z'
@@ -18,7 +18,7 @@ owns:
   - "internal/combat"
 exclusive: []
 contracts: []
-result: " closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here."
+result: " closecards3 Remaining (live): #1 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin without a shield still attacks; fight.tick logged."
 ---
 
 ## Description

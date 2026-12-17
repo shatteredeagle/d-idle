@@ -1,7 +1,7 @@
 ---
 id: TASK-186
 title: "sensestarget: d2d source never sets Snapshot.Hovered, so the minimap target bar never shows"
-status: Done
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-11-08T14:50:00Z'
@@ -22,7 +22,7 @@ owns:
   - "internal/combat/fighter.go"
 exclusive: []
 contracts: []
-result: "Offline only. unitSource.Attacking (fed by combat.Fighter.Attacking) flags the attacked monster; d2d has per-monster HP (cur/max) so lifePct needs no fake. Not verified live: no live lockstep poll showing lifePct falling. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "Offline only. unitSource.Attacking (fed by combat.Fighter.Attacking) flags the attacked monster; d2d has per-monster HP (cur/max) so lifePct needs no fake. Not verified live: no live lockstep poll showing lifePct falling. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Test with two classes (Sorceress, Paladin) and a live lockstep poll shows lifePct falling during a fight."
 ---
 
 ## Description

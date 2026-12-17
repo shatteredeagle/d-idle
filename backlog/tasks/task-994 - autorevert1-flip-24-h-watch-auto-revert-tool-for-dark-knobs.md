@@ -1,7 +1,7 @@
 ---
 id: TASK-994
 title: 'autorevert1: flip, 24 h watch, auto-revert tool for dark knobs'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-26T04:15:00Z'
@@ -28,7 +28,7 @@ owns:
   - "internal/bot/explain.go"
 exclusive: []
 contracts: []
-result: "Built (v2 fixes the envelope: data.overrides, live knob verify, dry-run, restart mode), not verified live: bot counters (hard flag, since) on /api/explain and ops status --why; tools/flip/flip.py flip and watch with fake-sandbox tests. The AC 2 drill on a real sandbox is still open (see docs/process/dark-launch.md How to flip). closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "Built (v2 fixes the envelope: data.overrides, live knob verify, dry-run, restart mode), not verified live: bot counters (hard flag, since) on /api/explain and ops status --why; tools/flip/flip.py flip and watch with fake-sandbox tests. The AC 2 drill on a real sandbox is still open (see docs/process/dark-launch.md How to flip). closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Drill a knob flipped and auto-reverted on a forced breach on a sandbox."
 ---
 
 ## Description

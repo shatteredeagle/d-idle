@@ -1,10 +1,14 @@
 ---
 id: TASK-74821
-title: 'brokehero2: a hero with no town portal and gold below the kit is not sent to a waypoint-only area; the failsafe pause ladder does not replay the same failing travel'
-status: Queued
+title: >-
+  brokehero2: a hero with no town portal and gold below the kit is not sent to a
+  waypoint-only area; the failsafe pause ladder does not replay the same failing
+  travel
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T10:02:00Z'
+updated_date: '2026-12-17T16:29:00Z'
 labels:
   - bot
   - bot-fix
@@ -29,7 +33,6 @@ owns:
   - "internal/bot/brokehero2_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-17 16:01'
 ---
 
 ## Description

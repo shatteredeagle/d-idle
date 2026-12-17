@@ -1,7 +1,7 @@
 ---
 id: TASK-711
 title: 'chores2: shop buys healing to the route guard kit minimum'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T03:06:00Z'
@@ -25,7 +25,7 @@ owns:
   - "cmd/d2bot/adapters.go"
   - "docs/probes/chores2-2026-11-21.md"
 exclusive: []
-result: "Restock and stash withdraw now satisfy the route guard kit (belt+pack, KitHealing), kit-only guard block inserts chores; unit tests Paladin+Sorceress green on the builder; live on the builder the guard restocks, but act1.tools.malus Paladin 11 stays BLOCKED (cheated hero drains potions on the road); not verified GREEN closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "Restock and stash withdraw now satisfy the route guard kit (belt+pack, KitHealing), kit-only guard block inserts chores; unit tests Paladin+Sorceress green on the builder; live on the builder the guard restocks, but act1.tools.malus Paladin 11 stays BLOCKED (cheated hero drains potions on the road); not verified GREEN closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: act1.tools.malus Paladin 11 and Sorceress 3 GREEN on the builder (CHEATED setup, mechanics only)."
 contracts: []
 lane: next
 ---

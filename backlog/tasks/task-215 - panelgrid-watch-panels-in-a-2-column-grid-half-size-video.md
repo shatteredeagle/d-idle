@@ -1,7 +1,7 @@
 ---
 id: TASK-215
 title: 'panelgrid: watch panels in a 2-column grid, half-size video'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-09T14:27:00Z'
@@ -19,7 +19,7 @@ owns:
   - "internal/watch/watchlayout_test.go"
 exclusive: []
 contracts: []
-result: "CSS + string test pass; preview deployed to the sandbox, not verified by eye or live closecards3 Remaining (live): #1, #2 need the live game, a browser or a worker-host run; not verified here."
+result: "CSS + string test pass; preview deployed to the sandbox, not verified by eye or live closecards3 Remaining (live): #1, #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: unplaced watch panels no longer one 90 px column."
 ---
 
 ## Description
