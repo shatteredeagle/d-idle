@@ -3,7 +3,7 @@ id: TASK-74633
 title: >-
   uiartsrc: spike which game files hold the character screen art and how the app
   reads them at runtime
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:53:00Z'
@@ -19,7 +19,7 @@ ordinal: 68871000
 card: "uiartsrc"
 branch: agent/uiartsrc
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/ui-game-art-source-2026-12-16.md"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-59913
 title: 'workerplan: plan for resuming the worker host work after the owner stop'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:07:00Z'
@@ -17,7 +17,7 @@ ordinal: 59504000
 card: "workerplan"
 branch: "agent/workerplan"
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2929 (commit fafaceb, 2026-12-11); not verified live"
 owns:
   - "docs/process/worker-restart-plan-2026-12-11.md"

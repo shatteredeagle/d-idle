@@ -1,7 +1,7 @@
 ---
 id: TASK-61806
 title: 'potionpol: potion spend policy proposal for the owner'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:33:00Z'
@@ -17,7 +17,7 @@ card: "potionpol"
 no_milestone: "docs-only owner proposal"
 branch: agent/potionpol
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2989 (commit b5618c2, 2026-12-11); not verified live"
 owns:
   - "docs/process/potion-spend-policy-proposal-2026-12-11.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-74201
 title: 'handoff3: morning hand-off page for 2026-12-12'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:02:00Z'
@@ -18,7 +18,7 @@ no_milestone: "docs only hand-off page"
 branch: agent/handoff3
 result: "Page rewritten (51 lines) from the log at 00:05 EST; night rows 6110 to 6113 found VOID (gear armor.json read error); not verified live, docs only."
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3071 (commit 6419ed6, 2026-12-12); not verified live"
 owns:
   - "docs/process/handoff-2026-12-12.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-1614
 title: 'earnedpal: earned Paladin vs Andariel, held-out seeds 411-413'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T12:57:00Z'
@@ -19,7 +19,7 @@ branch: agent/earnedpal
 lane: next
 evidence: bot log lines boss run killed=true and split id=andariel per seed 411-413
 verify: live
-verified: U
+verified: offline
 owns:
   - "docs/probes/earned-paladin-andariel-2-2026-12-04.md"
   - "data/seeds/heldout.json"

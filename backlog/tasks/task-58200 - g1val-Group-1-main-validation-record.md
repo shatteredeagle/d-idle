@@ -1,7 +1,7 @@
 ---
 id: TASK-58200
 title: 'g1val: Group 1 main validation record'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T10:00:00Z'
@@ -18,7 +18,7 @@ no_milestone: "validation record"
 branch: agent/g1val
 result: "effcfg hash bfaf8094fdc6 holds, go vet clean, go test -short -p 1 over all packages passes, hygiene-only check and gofmt clean on main 728d019e0. Offline on the worker host, not verified live"
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2900 (commit dcf57d2, 2026-12-11); not verified live"
 owns:
   - "docs/probes/group1-main-validation-2026-12-11.md"

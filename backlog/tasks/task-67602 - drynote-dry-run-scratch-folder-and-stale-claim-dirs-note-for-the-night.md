@@ -1,7 +1,7 @@
 ---
 id: TASK-67602
 title: 'drynote: dry-run scratch folder and stale claim dirs note for the night'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:08:00Z'
@@ -17,7 +17,7 @@ ordinal: 67301000
 card: "drynote"
 branch: agent/drynote
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2992 (commit 05e21c5, 2026-12-11); not verified live"
 result: "Note written; claim leak reproduced (SIGPIPE on a piped dry run) and the one-line trap fix tested on a scratch copy, not applied. Not verified live."
 owns:

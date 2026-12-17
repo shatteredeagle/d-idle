@@ -1,7 +1,7 @@
 ---
 id: TASK-54001
 title: 'sme3145: clvl 31-45 SME answers'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:36:00Z'
@@ -17,7 +17,7 @@ card: "sme3145"
 no_milestone: "docs-only SME answer"
 branch: agent/sme3145
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2849 (commit 4103177, 2026-12-11); not verified live"
 owns:
   - "docs/research/clvl31-45-sme-answers-2026-12-10.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-59504
 title: 'radverify2: independent re-verification of the Radament search PR candidate r2'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:52:00Z'
@@ -17,7 +17,7 @@ card: "radverify2"
 no_milestone: "docs-only verification"
 branch: agent/radverify2
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2920 (commit 0c310f5, 2026-12-11); not verified live"
 owns:
   - "docs/probes/radament-search-reverification-2026-12-11.md"

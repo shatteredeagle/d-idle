@@ -8,6 +8,7 @@ created_date: '2026-11-22T19:39:00Z'
 labels:
   - watch
   - feature
+  - lane-bot
 milestone: m-15
 dependencies: []
 priority: medium

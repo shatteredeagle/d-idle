@@ -3,7 +3,7 @@ id: TASK-58900
 title: >-
   radverify: independent verification of the Radament search PR candidate
   (prnext4)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:00:00Z'
@@ -20,7 +20,7 @@ no_milestone: "verification of an upstream PR candidate"
 branch: agent/radverify
 result: "PASS WITH CHANGES (draft text only) on fork 9a41ebc26: oracle from the real entry re-run byte-identical (864 rows, .inc equal); fresh d2d test build 48 mismatches before, 0 after, act2_search/think_quest/monster_ai ok; game.exe makers FUN_005a48c0/5a4940/5a49b0 run in the rig and write 0xd/0x9/0xb (bit 8 only via FUN_005a0320), real search drops them outside Normal; control block cannot touch the flags; one difficulty per game on both sides. Changes: correct the makers-abort wording, cite disassembly not private oracles, optionally use the real makers. Offline (emulator and d2d test on the worker host), not verified live"
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2909 (commit 6d2d21d, 2026-12-11); not verified live"
 owns:
   - "docs/probes/radament-search-verification-2026-12-11.md"

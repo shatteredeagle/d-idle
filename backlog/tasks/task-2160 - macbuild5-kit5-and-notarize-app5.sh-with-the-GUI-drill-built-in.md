@@ -1,7 +1,7 @@
 ---
 id: TASK-2160
 title: 'macbuild5: kit5 and notarize-app5.sh with the GUI drill built in'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T20:00:00Z'

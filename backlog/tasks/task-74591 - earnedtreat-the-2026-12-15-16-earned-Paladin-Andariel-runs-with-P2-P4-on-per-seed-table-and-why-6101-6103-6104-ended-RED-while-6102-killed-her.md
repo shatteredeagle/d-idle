@@ -3,7 +3,7 @@ id: TASK-74591
 title: >-
   earnedtreat: the 2026-12-15/16 earned Paladin Andariel runs with P2-P4 on:
   per-seed table and why 6101, 6103, 6104 ended RED while 6102 killed her
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:05:00Z'
@@ -19,7 +19,7 @@ card: "earnedtreat"
 no_milestone: "earned Act 1 first (owner decision 2026-12-14); results of the overnight run"
 branch: agent/earnedtreat
 lane: now
-verified: U
+verified: offline
 controls: "free: offline analysis of finished runs, no run started here. 1 claim: 1 of 4 judged seeds GREEN on the treatment arm, no knob attribution, label Earned. 2 event: Andariel kill line, VOID if no boss decision. 3 hero: fresh Paladin EARNED chain, seeds 6100 to 6104 read. 4 gear: earned, nothing declared. 5 seeds: andyrecert register 6100 to 6104, 6105 and 6106 unfinished and not counted. 6 code: bot 6279428cb, engine e882f88b, config e838f2b7ba7a, equal across seeds. 7 clock: 4000 virtual minutes, wall is a VOID cap only. 8 judge: runner verdicts in results.json. 9 can fail: 3 RED rows in this set. 10 rule: no new threshold; G1 stays 8 of 10."
 owns:
   - "docs/probes/earned-andariel-treatment-2026-12-16.md"

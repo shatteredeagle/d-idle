@@ -1,7 +1,7 @@
 ---
 id: TASK-3520
 title: 'crutchlabel: CRUTCH RULE names the Unverified, Verified and Earned run labels'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T12:00:00Z'
@@ -18,7 +18,7 @@ card: "crutchlabel"
 no_milestone: "follows runlabels"
 branch: agent/crutchlabel
 lane: next
-verified: U
+verified: offline
 owns:
   - "AGENTS.md"
 evidence: "tools/preflight-local.sh; owner approval 2026-12-06 in chat for this one sentence"

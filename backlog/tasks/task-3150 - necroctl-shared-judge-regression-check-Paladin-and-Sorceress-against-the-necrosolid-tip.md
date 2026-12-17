@@ -3,7 +3,7 @@ id: TASK-3150
 title: >-
   necroctl: shared-judge regression check, Paladin and Sorceress against the
   necrosolid tip
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T23:00:00Z'

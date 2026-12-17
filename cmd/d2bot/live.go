@@ -43,6 +43,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	if err != nil {
 		return err
 	}
+	setAllocBuild(cfg.LevelerBuild) // the points desk's default plan follows it (autoallocwire.go)
 	ip, err := instancePaths(o, log)
 	if err != nil {
 		return err

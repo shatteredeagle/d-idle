@@ -1,7 +1,7 @@
 ---
 id: TASK-71920
 title: 'softarm: softened-rules arm on the shipped engine (research doc)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T04:58:00Z'
@@ -17,7 +17,7 @@ ordinal: 68717000
 card: "softarm"
 branch: agent/softarm
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3073 (commit 8e513f9, 2026-12-12); not verified live"
 owns:
   - "docs/research/softened-arm-experiment-2026-12-12.md"

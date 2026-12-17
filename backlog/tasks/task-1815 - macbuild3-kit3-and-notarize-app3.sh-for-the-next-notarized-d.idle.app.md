@@ -1,7 +1,7 @@
 ---
 id: TASK-1815
 title: 'macbuild3: kit3 and notarize-app3.sh for the next notarized d.idle.app'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T16:01:00Z'

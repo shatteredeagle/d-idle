@@ -1,7 +1,7 @@
 ---
 id: TASK-58800
 title: 'waivers: 0.1.7 stable waiver decision page and release-note text'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:30:00Z'
@@ -17,7 +17,7 @@ card: "waivers"
 no_milestone: "0.1.7 cut decision page"
 branch: agent/waivers
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2907 (commit 24b9f92, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.7-waivers-2026-12-11.md"

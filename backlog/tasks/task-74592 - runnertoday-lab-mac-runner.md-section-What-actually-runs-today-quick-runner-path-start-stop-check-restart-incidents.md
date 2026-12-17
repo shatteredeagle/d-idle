@@ -3,7 +3,7 @@ id: TASK-74592
 title: >-
   runnertoday: lab-mac-runner.md section 'What actually runs today' (quick
   runner path, start/stop/check/restart, incidents)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T04:06:00Z'
@@ -19,7 +19,7 @@ card: "runnertoday"
 no_milestone: "ops doc follow-up"
 branch: agent/runnertoday
 lane: next
-verified: U
+verified: offline
 result: "Docs only: section 'What actually runs today' added to docs/process/lab-mac-runner.md from the coordinator's report; not verified live."
 evidence: "go run ./cmd/leakcheck -mode fail; tools/preflight-local.sh"
 owns:

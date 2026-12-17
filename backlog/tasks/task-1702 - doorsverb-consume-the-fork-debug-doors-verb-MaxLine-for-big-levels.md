@@ -1,7 +1,7 @@
 ---
 id: TASK-1702
 title: 'doorsverb: consume the fork debug doors verb, reply limit for big levels'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T21:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-67600
 title: 'nightfinal: one-page final command sheet for the 2026-12-12 night'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:55:00Z'
@@ -17,7 +17,7 @@ ordinal: 67600000
 card: "nightfinal"
 branch: agent/nightfinal
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2990 (commit c537d83, 2026-12-11); not verified live"
 result: "Docs only, not verified live. Final night sheet: commands in time order, go/no-go, tapskip arms, pause answer (no tool), morning read order, stale list of the older sheet."
 owns:
