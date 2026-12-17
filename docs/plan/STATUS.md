@@ -336,7 +336,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ca8861089 12-17 10:48 `Merge agent/pr29fix: Merge branch 'main' into pr29fix` (pr29fix)
 - 68491ad60 12-17 10:48 `Merge agent/board-slecon: Merge branch 'main' into board-slecon` (board-slecon)
+- 318671e42 12-17 10:45 `Merge branch 'main' into pr29fix` (-)
 - f2e53250e 12-17 10:45 `Merge branch 'main' into board-slecon` (-)
 - 13e72baf9 12-17 10:33 `Merge agent/anchornote: Merge branch 'main' into anchornote` (anchornote)
 - af85ac65b 12-17 10:32 `Merge branch 'main' into anchornote` (-)
@@ -344,6 +346,4 @@
 - fe2d9db52 12-17 10:29 `Merge agent/board-pr29: Merge branch 'main' into board-pr29` (board-pr29)
 - 5116dc2f1 12-17 10:27 `Merge branch 'main' into reconintake` (-)
 - 3372e6219 12-17 10:27 `Merge branch 'main' into board-pr29` (-)
-- 4ce27e485 12-17 10:23 `Merge agent/board-decisions3: ownerdecpilot: owns covers the uipilot card` (board-decisions3)
-- d2b37b720 12-17 10:02 `Merge agent/pr29review: Merge branch 'main' into pr29review` (pr29review)
 <!-- statusgen:end -->
