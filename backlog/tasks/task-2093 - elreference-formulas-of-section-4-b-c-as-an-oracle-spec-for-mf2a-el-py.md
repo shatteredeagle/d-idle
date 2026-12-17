@@ -1,7 +1,7 @@
 ---
 id: TASK-2093
 title: 'elreference: formulas of section 4 b, c as an oracle spec for `mf2a_el.py`'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -18,6 +18,10 @@ card: "elreference"
 owns:
   - "docs/research/priorart/el-rows-reference.md"
 exclusive: []
+branch: agent/elreference
+verified: U
+result: "Oracle spec written: docs/research/priorart/el-rows-reference.md (F1 to F8, worked examples, source file:line, differences X1 to X8 against mh_rows.py and monster_hit.py). mf2a_el.py does not exist yet, so the comparison is against the plan and the existing helpers. Read-only evidence (V read), nothing run; verified: U."
+evidence: "read of D2MOO MonsterMode.cpp, SUnitDmg.cpp, MonsterTbls.cpp, d2-recon damage.md and delivery.md; no emulator or game run"
 contracts: []
 ---
 
@@ -29,6 +33,6 @@ Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 formulas of section 4 b, c as an oracle spec for `mf2a_el.py`
+- [x] #1 formulas of section 4 b, c as an oracle spec for `mf2a_el.py`
 - [ ] #2 reviewed by the emulator owner
 <!-- AC:END -->
