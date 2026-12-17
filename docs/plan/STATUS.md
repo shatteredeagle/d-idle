@@ -163,6 +163,7 @@
 | verifymatrix | proposed | - | `docs/probes/verify-matrix-2026-12-17.md` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
 | packinv2 | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
+| upstreamdir | proposed | - | `docs/research/priorart/upstream-design-direction.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -219,6 +220,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- db8aa4424 12-17 11:53 `Merge agent/upstreamdirection: upstreamdir: card result and evidence` (upstreamdirection)
 - 8d97eddf6 12-17 11:50 `Merge agent/packinv2: Merge branch 'main' into packinv2` (packinv2)
 - 46d39a8a2 12-17 11:50 `Merge agent/board-verifyx: Merge branch 'main' into board-verifyx` (board-verifyx)
 - e1e9dd4b1 12-17 11:50 `Merge agent/packcards: Merge branch 'main' into packcards` (packcards)
@@ -228,5 +230,4 @@
 - d0b65a3e2 12-17 11:42 `Merge agent/verifymatrix: Merge branch 'main' into verifymatrix` (verifymatrix)
 - e2428c95c 12-17 11:42 `Merge agent/buildsel: Merge branch 'main' into buildsel` (buildsel)
 - fdeb31838 12-17 11:42 `Merge agent/decompstanding: Merge branch 'main' into decompstanding` (decompstanding)
-- 85d5bdf42 12-17 11:38 `Merge branch 'main' into verifymatrix` (-)
 <!-- statusgen:end -->
