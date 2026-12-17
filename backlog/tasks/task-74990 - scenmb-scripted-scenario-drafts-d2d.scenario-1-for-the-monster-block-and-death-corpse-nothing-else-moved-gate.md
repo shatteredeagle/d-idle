@@ -1,10 +1,13 @@
 ---
 id: TASK-74990
-title: 'scenmb: scripted-scenario drafts (d2d.scenario/1) for the monster-block and death-corpse nothing-else-moved gate'
-status: Proposed
+title: >-
+  scenmb: scripted-scenario drafts (d2d.scenario/1) for the monster-block and
+  death-corpse nothing-else-moved gate
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T21:33:00Z'
+updated_date: '2026-12-17T21:49:00Z'
 labels:
   - d2d
   - upstream-pr
