@@ -16,6 +16,7 @@ ordinal: 2083000
 no_milestone: "research side card"
 card: "d2mooaip"
 branch: "agent/d2mooaip"
+verified: offline
 owns:
   - "docs/research/data/aip-meanings-1.14d.tsv"
 exclusive: []
