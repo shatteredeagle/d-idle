@@ -17,6 +17,8 @@ no_milestone: "decomp standing mode, owner decision 2026-12-17"
 branch: agent/upstreamdirection
 lane: now
 verified: U
+result: "note written: maintainer routes lockstep, lab verbs, frame feed to the scenario runner, devctl dev-only, time to the World tick (1.5); rules for packs listed; read only, not verified live"
+evidence: "gh api GET of docs/design/modding.md (sections 1.5, Dev tooling, #849 items) and of the #855 comment; tools/preflight-local.sh"
 owns:
   - "docs/research/priorart/upstream-design-direction.md"
 exclusive: []
@@ -31,6 +33,6 @@ Why: owner 2026-12-17, PR #855 is left to close; later packs must respect the pl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 note says where the maintainer routes lockstep, debug setters, lab verbs and devctl verbs, with the source section
-- [ ] #2 rule for packs: tooling and fork-only items are not upstream PRs; a fidelity claim never adds devctl verbs
+- [x] #1 note says where the maintainer routes lockstep, debug setters, lab verbs and devctl verbs, with the source section
+- [x] #2 rule for packs: tooling and fork-only items are not upstream PRs; a fidelity claim never adds devctl verbs
 <!-- AC:END -->
