@@ -1,10 +1,13 @@
 ---
 id: TASK-74994
-title: 'gatepack: both packs get the scenario-runner gate (PROOF complete) and the PR bodies'' Limits; PRs opened under the standing go'
-status: Proposed
+title: >-
+  gatepack: both packs get the scenario-runner gate (PROOF complete) and the PR
+  bodies' Limits; PRs opened under the standing go
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T22:30:00Z'
+updated_date: '2026-12-17T22:54:00Z'
 labels:
   - d2d
   - upstream-pr
