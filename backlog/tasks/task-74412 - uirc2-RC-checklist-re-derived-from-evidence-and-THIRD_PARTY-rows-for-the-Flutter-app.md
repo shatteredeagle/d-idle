@@ -11,6 +11,7 @@ updated_date: '2026-12-15T22:29:00Z'
 labels:
   - docs
   - chore
+  - lane-ui
 milestone: m-19
 dependencies: []
 priority: medium

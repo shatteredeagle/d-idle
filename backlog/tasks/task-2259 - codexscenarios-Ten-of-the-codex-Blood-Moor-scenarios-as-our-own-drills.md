@@ -9,6 +9,7 @@ updated_date: '2026-12-05T20:30:00Z'
 labels:
   - docs
   - research
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 2259000

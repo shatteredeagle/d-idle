@@ -11,6 +11,7 @@ updated_date: '2026-12-06T23:00:00Z'
 labels:
   - bot
   - probe
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 737000
