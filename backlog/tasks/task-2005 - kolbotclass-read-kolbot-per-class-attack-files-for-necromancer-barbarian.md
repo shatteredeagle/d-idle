@@ -1,7 +1,8 @@
 ---
 id: TASK-2005
 title: 'kolbotclass: read kolbot per-class attack files for Necromancer, Barbarian, Druid, Amazon, Assassin'
-status: To Do
+status: Done
+verified: offline
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -22,6 +23,7 @@ exclusive: []
 contracts: []
 branch: "agent/kolbotclass"
 result: "docs/research/priorart/kolbotclass.md: all five per-class attack files read in full from a local kolbot clone (restructure, f74106d); answers by class with V/U tags and file lines; proposes P001 to V and two new rows; offline, not verified against the live game."
+evidence: "merged to main, merge commit 9380eb562 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

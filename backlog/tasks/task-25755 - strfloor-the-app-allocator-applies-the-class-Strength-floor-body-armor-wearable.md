@@ -1,7 +1,7 @@
 ---
 id: TASK-25755
 title: 'strfloor: the app allocator applies the class Strength floor (body armor wearable)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-09T20:34:00Z'
@@ -26,6 +26,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Fixed offline, NOT verified live. allocWire.next now sets Have.Floor from leveler.ClassFloor (Sorceress Str 12): 2 table stat points shift behind the floor points; Necromancer unchanged. Tripwire gear: torso worn by clvl 8 added to macsoak. No release/features.json row: that file asserts knobs/flags only. gate_torso untouched. Live recheck: new 8 h soak, hour-1 Str 12 by clvl 4, body armor by clvl 8, gear shop spent > 0."
+evidence: "merged to main, merge commit 799717d60 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

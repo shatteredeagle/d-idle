@@ -1,7 +1,7 @@
 ---
 id: TASK-1512
 title: 'didlestatus: didle status and stop, state.json schema 2, last-exit.json'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-02T15:14:00Z'
@@ -24,6 +24,7 @@ contracts: []
 partial: true
 partial_reason: "AC 5 is a real Windows and Linux desktop drill; checklist in result"
 result: "didle status [--json] and didle stop (stop.request file, same ordered stop as Ctrl+C), state.json schema 2 with heartbeat, last-exit.json; verified offline only (fake runner, -race, GOOS=windows/darwin vet); not run on a real Linux or Windows desktop. Drill: (1) Linux: start didle, status=running(0), kill -9 the launcher, status=crashed(5), didle stop=4; (2) start again, didle stop from a second terminal, hero save time changes, status=4, last-exit.json says stopped by didle stop; (3) Windows 11: start didle.exe without a console (conhost --headless), didle status, didle stop, check the .d2s time changed and OpenProcess liveness after Task Manager kill."
+evidence: "merged to main, merge commit d9091dea2 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

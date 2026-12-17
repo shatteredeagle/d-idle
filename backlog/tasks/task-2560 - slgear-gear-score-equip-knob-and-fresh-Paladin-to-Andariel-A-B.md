@@ -1,7 +1,7 @@
 ---
 id: TASK-2560
 title: 'slgear: gear score equip knob and fresh Paladin to Andariel A/B'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-06T10:00:00Z'

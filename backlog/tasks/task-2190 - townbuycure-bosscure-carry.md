@@ -1,7 +1,7 @@
 ---
 id: TASK-2190
 title: 'townbuycure: bosscure carry: antidote counts per boss as encounter-row data (Andariel: drink 1 on arrival, carry 4)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T22:00:00Z'
@@ -28,6 +28,7 @@ owns:
   - "internal/bot/hellrules_test.go"
   - "data/seeds/heldout.d/townbuy.json"
 result: "Ships ON. Row data: Andariel rows (all four) preAntidotes 1 (same single drink as before, V by reading the runner) and carryAntidotes 4 (was 2). CureFor, runner and bot.antidotesWanted read it; unit tests pass offline (boss, bot). Duriel and Mephisto stubs stay off. Not verified live: see the no-regression line in the branch report."
+evidence: "merged to main, merge commit f32428f0c (board-close sweep 2026-12-17: status from the card and git, no new run)"
 exclusive: []
 contracts: []
 ---

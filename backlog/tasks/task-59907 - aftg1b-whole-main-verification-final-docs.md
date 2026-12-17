@@ -1,7 +1,7 @@
 ---
 id: TASK-59907
 title: 'aftg1b: whole-main verification final (docs)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:42:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "docs/probes/main-after-group1-final-2026-12-11.md: main d177f44b7 vet ok, 2 load-flaky tests, effcfg ok, hygiene ok, digest 391b18840c62; not verified live (no game)"
+evidence: "merged to main, merge commit 9e954d89c (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

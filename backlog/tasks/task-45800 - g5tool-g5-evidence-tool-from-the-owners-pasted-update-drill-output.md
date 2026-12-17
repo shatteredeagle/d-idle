@@ -2,7 +2,8 @@
 id: TASK-45800
 title: >-
   g5tool: G5 evidence tool from the owner's pasted update-drill output
-status: In Progress
+status: Done
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-10T12:00:00Z'
@@ -25,6 +26,7 @@ owns:
 exclusive: []
 contracts: []
 result: "tools/updatedrill-evidence.sh parses the owner's pasted Neo output into docs/probes/update-drill-real-<date>-<host>.md (MET only when all checks hold, token lines redacted); paste block in docs/process/update-drill-neo.md. Offline self-test only; not run on a real Neo."
+evidence: "merged to main, merge commit a2234a693 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description
