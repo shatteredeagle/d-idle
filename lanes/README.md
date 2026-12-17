@@ -13,3 +13,6 @@ One file per lane, `lanes/<lane>/CLAUDE.md`, 80 lines at most (`lanes/check-size
 
 ## Size check
 `lanes/check-size.sh` fails when a lane file has more than 80 lines. Run it by hand; it is not part of `tools/ci/check.sh`.
+
+## Starting lanes
+- Start lanes by path or in a subshell, never `cd` in the d.idle anchor shell (it must stay in the main checkout `~/code/d2lod-bot`, else every lane row in the sidebar flattens): `~/code/d2lod-bot/tools/lanes/supervise.sh start <lane>` or `(cd ~/code/d2lod-wt/<x> && tools/lanes/supervise.sh start <lane>)`; `supervise.sh start` prints a note when run from a linked worktree.

@@ -43,3 +43,4 @@ You manage the board. You never edit code, tests, tools, workflows or lane docs:
 
 ## End of session
 - Write the handoff file: five headings (running now, in the queue, waiting on the owner, next three per lane, not finished), at most 40 lines, pointers not content. Warn at 300 turns or 6 hours, hard stop at 450 turns or 24 hours; the handoff is the last act.
+- Start lanes by path or in a subshell, never `cd` in the d.idle anchor shell (it must stay in the main checkout `~/code/d2lod-bot`, else every lane row in the sidebar flattens): `~/code/d2lod-bot/tools/lanes/supervise.sh start <lane>` or `(cd ~/code/d2lod-wt/<x> && tools/lanes/supervise.sh start <lane>)`; `supervise.sh start` prints a note when run from a linked worktree.
