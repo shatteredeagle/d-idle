@@ -1,7 +1,7 @@
 ---
 id: TASK-65212
 title: 'levers: ranked progression levers for the clvl 15-17 stall'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:34:00Z'
@@ -17,7 +17,7 @@ card: "levers"
 no_milestone: "one-off docs synthesis for the owner"
 branch: agent/levers
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2970 (commit 95a60aa, 2026-12-11); not verified live"
 owns:
   - "docs/process/progression-levers-2026-12-11.md"

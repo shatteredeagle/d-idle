@@ -10,6 +10,7 @@ labels:
   - watch
   - feature
   - T2
+  - lane-bot
 milestone: m-20
 dependencies: []
 priority: medium

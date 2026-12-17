@@ -12,19 +12,25 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"io"
 	"io/fs"
+	"log/slog"
 	"os"
+	"path/filepath"
 	"reflect"
 	"sort"
 	"strings"
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2dctl/fake"
 	"d2lod-bot/internal/d2denv"
 	"d2lod-bot/internal/d2dtown"
 	"d2lod-bot/internal/d2dworld"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/invdesk"
 	"d2lod-bot/internal/leveler"
 	"d2lod-bot/internal/loot"
@@ -340,3 +346,64 @@ var (
 	_ func() bool                                         = (*bot.Runner)(nil).IdleSafe
 	_ interface{ SetDeathWeights(w combat.DeathWeights) } = fighterAdapter{}
 )
+
+// The configured levelerBuild reaches the points desk's default plan through the real runD2D startup: the config is
+// loaded, setAllocBuild runs before the runner and its desk are built, and the desk's closure then plans that table.
+func TestRunD2DConfiguredBuildReachesPlan(t *testing.T) {
+	dir := t.TempDir()
+	srv, err := fake.New(filepath.Join(dir, "d.sock"), fake.Sample(), fake.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer srv.Close()
+	dataDir, _ := os.MkdirTemp("", "d2dbotdata")
+	t.Cleanup(func() { os.RemoveAll(dataDir) })
+	cfgPath := filepath.Join(dir, "config.json")
+	if err := os.WriteFile(cfgPath, []byte(`{"levelerBuild":"sololeveling_sorceress_leveling"}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cache := synthTables(t)
+	old := openTables
+	openTables = func(string, string) (*data.DB, error) { return data.Load(cache) }
+	t.Cleanup(func() { openTables = old; allocBuild.Store(nil) })
+	allocBuild.Store(nil)
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	type seenPlan struct {
+		table string
+		err   error
+	}
+	seen := make(chan seenPlan, 1)
+	seeDeps = func(bot.Deps) {
+		table, err := configuredDefaultPlan(func() string {
+			if p := allocBuild.Load(); p != nil {
+				return *p
+			}
+			return ""
+		})("Sorceress", 1)
+		select {
+		case seen <- seenPlan{table, err}:
+		default:
+		}
+	}
+	t.Cleanup(func() { seeDeps = nil })
+	o := options{attach: true, data: dataDir, config: cfgPath, addr: "127.0.0.1:0", instance: "t", goalSpec: "farm:Blood Moor", gameDir: "synthetic",
+		d2d: d2dOptions{backend: "d2d", sock: filepath.Join(dir, "d.sock"), class: -1, attach: true}}
+	done := startRun(t, cancel, func() error { return runD2D(ctx, o, slog.New(slog.NewTextHandler(io.Discard, nil))) })
+	select {
+	case got := <-seen:
+		if got.err != nil || got.table != "sololeveling_sorceress_leveling" {
+			t.Errorf("desk default plan %q, %v", got.table, got.err)
+		}
+	case err := <-done:
+		t.Fatalf("runD2D returned before the deps were assembled: %v", err)
+	case <-time.After(60 * time.Second):
+		t.Fatal("deps were never assembled")
+	}
+	cancel()
+	select {
+	case <-done:
+	case <-time.After(30 * time.Second):
+		t.Fatal("no graceful shutdown")
+	}
+}

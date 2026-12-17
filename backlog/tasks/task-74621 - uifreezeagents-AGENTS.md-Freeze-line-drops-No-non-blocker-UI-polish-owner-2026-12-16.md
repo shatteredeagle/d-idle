@@ -3,7 +3,7 @@ id: TASK-74621
 title: >-
   uifreezeagents: AGENTS.md Freeze line drops 'No non-blocker UI polish' (owner
   2026-12-16)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:46:00Z'
@@ -20,7 +20,7 @@ card: "uifreezeagents"
 no_milestone: "owner decision 2026-12-16"
 branch: agent/uifreezeagents
 lane: next
-verified: U
+verified: offline
 owns:
   - "AGENTS.md"
 exclusive: []

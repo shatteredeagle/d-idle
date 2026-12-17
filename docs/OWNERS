@@ -128,7 +128,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
-AGENTS.md  credit-runner  agentspr
 CHANGELOG.md  credit-runner  uisdk
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
@@ -190,7 +189,6 @@ data/unlocks/automations.json  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/decision-queue.md  credit-runner  qqueue
-docs/contracts/upstream-pr.md  credit-runner  decompstanding
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -206,6 +204,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
@@ -239,6 +238,7 @@ docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
+docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/flipwave2.md  live-agent  flipwave2
@@ -248,6 +248,10 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
+docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
+docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
+docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
+docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
@@ -261,9 +265,9 @@ docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
+docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
-docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slecondoc
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/respec-driver.md  credit-runner  respecdriver
 docs/standalone-bundle.md  credit-runner  bundleuserdir
@@ -271,7 +275,6 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/upstream/pack-inventory-2026-12-17.md  credit-runner  packinv
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
@@ -358,7 +361,6 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
-lanes/decomp/CLAUDE.md  credit-runner  decompstanding
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
 tools/lanes/imports-allow.txt  credit-runner  laneimports

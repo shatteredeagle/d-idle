@@ -1,7 +1,7 @@
 ---
 id: TASK-74576
 title: 'uidocbuild: ui-linux-build.md lists build-essential'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T21:59:00Z'
@@ -19,7 +19,7 @@ branch: agent/uidocbuild
 result: "docs/ui-linux-build.md step 2 now lists build-essential and says why (minimal Debian 13 with --no-install-recommends has clang but no make/gcc/g++). Doc-only, not verified live here; the CI fix is 2706642c8."
 evidence: "git diff origin/main -- docs/ui-linux-build.md (one list line); CI dry run 2 failed without build-essential and passed after the workflow apt fix 2706642c8 (coordinator report 2026-12-15)"
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/ui-linux-build.md"
 exclusive: []

@@ -3,7 +3,7 @@ id: TASK-65222
 title: >-
   barracksdata: Monastery road monsters Normal data dump and Barracks chicken
   facts
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:14:00Z'
@@ -19,7 +19,7 @@ card: "barracksdata"
 no_milestone: "docs-only research"
 branch: agent/barracksdata
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2982 (commit 501ba21, 2026-12-11); not verified live"
 owns:
   - "docs/sme/monastery-road-monsters-normal-2026-12-11.md"

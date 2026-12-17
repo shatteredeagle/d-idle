@@ -1,7 +1,7 @@
 ---
 id: TASK-55500
 title: 'cut018plan: 0.1.8 cut plan (branches, gates, nights, commands, risks)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T04:40:00Z'
@@ -17,7 +17,7 @@ card: "cut018plan"
 no_milestone: "docs-only planning card"
 branch: agent/cut018plan
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2859 (commit fc41ef2, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.8-plan-2026-12-10.md"

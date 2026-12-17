@@ -3,7 +3,7 @@ id: TASK-74661
 title: >-
   board20261216o: put the skills follow-up cards (uishotsskills, uireplayskills,
   skilltabnames, skilltabapi, uiskilltabs) on the board
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:36:00Z'
@@ -21,7 +21,7 @@ card: "board20261216o"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216o
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

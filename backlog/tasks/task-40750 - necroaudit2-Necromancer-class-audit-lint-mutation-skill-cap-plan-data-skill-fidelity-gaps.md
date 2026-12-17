@@ -1,7 +1,7 @@
 ---
 id: TASK-40750
 title: 'necroaudit2: Necromancer class audit (lint mutation test, skill cap, plan data, skill fidelity, earned-run gaps)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:00:00Z'
@@ -17,7 +17,7 @@ card: "necroaudit2"
 no_milestone: "owner class order, research only"
 branch: agent/audit-necro
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/class-audit-necromancer-2026-12-10.md"
 evidence: "docs only; every claim cites the file or doc it came from, tagged V/S/U; mutation runs done with a temporary test that was not committed; cap replay by script over internal/plandata"

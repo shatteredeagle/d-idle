@@ -1,7 +1,7 @@
 ---
 id: TASK-62609
 title: 'prnext7: vendor stock refresh flags scope'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:32:00Z'
@@ -17,7 +17,7 @@ ordinal: 62602000
 card: "prnext7"
 branch: agent/prnext7
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2971 (commit 26d7d09, 2026-12-11); not verified live"
 owns:
   - "docs/research/prnext7-vendor-refresh-scope-2026-12-11.md"

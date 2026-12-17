@@ -1,7 +1,7 @@
 ---
 id: TASK-38310
 title: 'amazonaudit: Amazon class audit (lint mutation test, plan data, skill fidelity, earned-run gaps)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T14:00:00Z'
@@ -17,7 +17,7 @@ card: "amazonaudit"
 no_milestone: "owner class order, research only"
 branch: agent/audit-amazon
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/class-audit-amazon-2026-12-10.md"
 evidence: "docs only; every claim cites the file or doc it came from, tagged V/S/U; mutation runs done in a scratch copy of the lint branch"

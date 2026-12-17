@@ -1,7 +1,7 @@
 ---
 id: TASK-65203
 title: 'xpreconcile: reconcile xphour and pitdata XP/h, Tamoe/Pit 2 band verdict'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:52:00Z'
@@ -17,7 +17,7 @@ ordinal: 64601000
 card: "xpreconcile"
 branch: agent/xpreconcile
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2959 (commit b0e7716, 2026-12-11); not verified live"
 result: "docs/sme/xp-reconcile-2026-12-11.md: no number conflict (gap applied in both); DOC-A baseline compared model vs measured rate; Tamoe is road-guarded so the held row fails when the road guard closes; recommend clvl 14-16. Docs only, not verified live."
 owns:

@@ -1,7 +1,7 @@
 ---
 id: TASK-74680
 title: 'board20261216u: put panelcapture on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:33:00Z'
@@ -19,7 +19,7 @@ card: "board20261216u"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216u
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

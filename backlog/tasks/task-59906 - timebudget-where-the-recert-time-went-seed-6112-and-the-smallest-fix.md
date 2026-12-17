@@ -1,7 +1,7 @@
 ---
 id: TASK-59906
 title: 'timebudget: where the recert time went (seed 6112) and the smallest fix'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:31:00Z'
@@ -17,7 +17,7 @@ card: "timebudget"
 no_milestone: "docs-only analysis of the 2026-12-10 recert drain"
 branch: agent/timebudget
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3006 (commit e6b5f9c, 2026-12-11); not verified live"
 owns:
   - "docs/probes/recert-time-budget-2026-12-11.md"

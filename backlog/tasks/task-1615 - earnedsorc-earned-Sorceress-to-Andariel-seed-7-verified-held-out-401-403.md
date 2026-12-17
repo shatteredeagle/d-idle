@@ -1,7 +1,7 @@
 ---
 id: TASK-1615
 title: 'earnedsorc: earned Sorceress to Andariel, seed 7 verified, held-out 401-403'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T12:58:00Z'
@@ -17,7 +17,7 @@ no_milestone: "probe of the earned track, follows sorcheld"
 branch: agent/earnedsorc
 lane: next
 verify: live
-verified: S
+verified: offline
 owns:
   - "data/seeds/heldout.json"
   - "docs/probes/earned-sorceress-andariel-2026-12-04.md"

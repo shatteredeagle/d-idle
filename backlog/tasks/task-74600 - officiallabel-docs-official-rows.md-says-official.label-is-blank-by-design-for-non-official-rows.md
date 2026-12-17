@@ -3,7 +3,7 @@ id: TASK-74600
 title: >-
   officiallabel: docs/official-rows.md says official.label is blank by design
   for non-official rows
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T14:12:00Z'
@@ -20,7 +20,7 @@ card: "officiallabel"
 no_milestone: "docs follow-up of runlabelblank"
 branch: agent/officiallabel
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/official-rows.md"
 exclusive: []

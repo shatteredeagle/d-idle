@@ -1,0 +1,36 @@
+package scenario
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+// The spare seeds of the Andariel recertification count as registered (the label reads keys named `seeds`).
+func TestSeedListedSpareSeeds(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join("..", "..", "data", "seeds", "heldout.d", "andyrecert.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var seeds []int64
+	for s := int64(6120); s <= 6123; s++ {
+		seeds = append(seeds, s)
+	}
+	for s := int64(6130); s <= 6133; s++ {
+		seeds = append(seeds, s)
+	}
+	for s := int64(6140); s <= 6147; s++ {
+		seeds = append(seeds, s)
+	}
+	for s := int64(6150); s <= 6155; s++ {
+		seeds = append(seeds, s)
+	}
+	for _, s := range seeds {
+		if !SeedRegistered(b, s) {
+			t.Errorf("seed %d not registered", s)
+		}
+	}
+	if SeedRegistered(b, 6124) {
+		t.Error("6124 must stay unregistered")
+	}
+}

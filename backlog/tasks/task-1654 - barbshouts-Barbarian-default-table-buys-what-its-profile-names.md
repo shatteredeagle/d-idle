@@ -1,7 +1,7 @@
 ---
 id: TASK-1654
 title: 'barbshouts: Barbarian default table buys what its profile names'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:49:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-59506
 title: 'nightcmds: night 2026-12-11 command sheet'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:53:00Z'
@@ -18,7 +18,7 @@ result: "Command sheet written from dry runs; nothing started, not verified live
 no_milestone: "overnight ops sheet"
 branch: agent/nightcmds
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2918 (commit c4f3cbf, 2026-12-11); not verified live"
 owns:
   - "docs/process/night-2026-12-11-commands.md"

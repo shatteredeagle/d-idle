@@ -1,7 +1,7 @@
 ---
 id: TASK-62603
 title: 'stall6111: seed 6111 roam done stall diagnosis'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T16:57:00Z'
@@ -17,7 +17,7 @@ ordinal: 59506000
 card: "stall6111"
 branch: agent/stall6111
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2976 (commit c0ac889, 2026-12-11); not verified live"
 result: "Diagnosis doc: bot no-sleep loop (stale farm.pending under recovery, UNVERIFIED in detail), not harness; offline repro and fix proposed; not verified live."
 owns:

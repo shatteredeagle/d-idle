@@ -1,7 +1,7 @@
 ---
 id: TASK-74404
 title: 'act2integ: Act 2 chain on merged main (Paladin and Sorceress)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-13T22:40:00Z'
@@ -17,7 +17,7 @@ card: "act2integ"
 no_milestone: "probe of merged work"
 branch: agent/act2-integ
 lane: next
-verified: U
+verified: offline
 controls: TODO
 owns:
   - "docs/probes/act2-integration-2026-12-13.md"
