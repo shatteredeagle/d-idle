@@ -18,6 +18,10 @@ branch: agent/detmb
 lane: next
 verify: live
 verified: U
+partial: true
+partial_reason: "games ran; same-binary pairs diverged at tick 15 (state text only), then a level refetch at 4411 with -ignore state; r4 not compared; gate parked"
+result: "games ran, same-binary pairs diverged at tick 15 state text only then a level refetch at 4411 with -ignore state, r4 not compared, gate parked, not verified live (AC 1 and 2 not met)"
+evidence: "docs/probes/detmb-monster-block-r4.md"
 controls: TODO
 owns:
   - "docs/probes/detmb-monster-block-r4.md"
