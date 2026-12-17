@@ -32,7 +32,7 @@ func TestSLJunkEconomyTakesJunkWhileBelow25k(t *testing.T) {
 			dress(w)
 			w.Player.Class = class
 			w.Player.Gold = c.gold
-			w.AddGround("dgr", 2, 6021, 4931)
+			w.AddGround("dgr", 4, 6021, 4931) // magic: a normal dagger is a pickit drop row
 			rep, _ := l.PickUp(context.Background(), loot.PickOpts{})
 			if got := len(rep.Picked) == 1; got != c.take {
 				t.Errorf("class %v gold %d: picked %v, want %v (%+v)", class, c.gold, got, c.take, rep.Skipped)
