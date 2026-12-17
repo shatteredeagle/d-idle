@@ -35,7 +35,7 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
-result: "merged, not verified live: Blood Raven gate defaults are the SL setup (level 6 = boss script floor, kit and gold 0; knobs boss.br* restore 11/8/4/4/2/250) and the Andariel Paladin/Sorceress rows ask 1 potion, no torso (internal/plandata/actgates.json; level untouched). Road kit counts NOT aligned (needs a file outside owns). Build-specific data: boss.br* knobs (BRHigh class set by the bot), actgates.json class rows."
+result: "merged, not verified live: Blood Raven gate defaults are the SL setup (level 6 = boss script floor, kit and gold 0; knobs boss.br* restore 11/8/4/4/2/250) and the Andariel Paladin/Sorceress rows ask 1 potion, no torso (internal/plandata/actgates.json; level untouched). Road kit counts NOT aligned: they ride with the town.beltTrigger default flip, a later card. Build-specific data: boss.br* knobs (BRHigh class set by the bot), actgates.json class rows."
 evidence: "go test -count=1 -p 1 ./internal/task ./internal/env ./internal/plandata ./tools/knobdump; sleconkit_test.go two builds"
 ---
 
