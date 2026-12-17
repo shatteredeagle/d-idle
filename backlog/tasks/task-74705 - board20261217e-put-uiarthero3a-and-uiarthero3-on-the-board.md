@@ -1,7 +1,7 @@
 ---
 id: TASK-74705
 title: 'board20261217e: put uiarthero3a and uiarthero3 on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:18:00Z'
@@ -19,7 +19,7 @@ card: "board20261217e"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261217e
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

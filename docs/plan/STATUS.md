@@ -154,11 +154,14 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
-| decompstanding | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
-| agentspr | proposed | - | `AGENTS.md` | - |
-| slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
-| packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
+| epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
+| sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
+| pvpdeath | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -215,14 +218,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 4c200ba37 12-17 11:33 `Merge agent/board-decisions4: Merge branch 'main' into board-decisions4` (board-decisions4)
-- 3411ae88a 12-17 11:33 `Merge agent/agentspr: Merge branch 'main' into agentspr` (agentspr)
-- d66451d62 12-17 11:32 `Merge branch 'main' into board-decisions4` (-)
-- 42a7ea183 12-17 11:32 `Merge branch 'main' into agentspr` (-)
-- 635c57caf 12-17 11:28 `Merge agent/packinv: Merge branch 'main' into packinv` (packinv)
-- e31b63217 12-17 11:27 `Merge agent/board-doneopen: Merge branch 'main' into board-doneopen` (board-doneopen)
-- ebd6d83ea 12-17 11:26 `Merge branch 'main' into packinv` (-)
-- cafe93599 12-17 11:26 `Merge branch 'main' into board-doneopen` (-)
-- 8b69d0d36 12-17 11:25 `Merge agent/board-stale: Merge branch 'main' into board-stale` (board-stale)
-- 52b88b5a4 12-17 11:25 `Merge agent/board-close: Merge branch 'main' into board-close` (board-close)
+- f336d9e65 12-17 17:08 `Merge agent/board-rejudge: Merge branch 'main' into board-rejudge` (board-rejudge)
+- a03ad2dc8 12-17 17:07 `Merge branch 'main' into board-rejudge` (-)
+- bfbd2befd 12-17 17:01 `Merge agent/sr-p3b-hash: Merge branch 'main' into sr-p3b-hash` (sr-p3b-hash)
+- 9140dd71b 12-17 17:00 `Merge branch 'main' into sr-p3b-hash` (-)
+- b17dc322f 12-17 16:47 `Merge agent/detmb-note: Merge branch 'main' into detmb-note` (detmb-note)
+- d6df0bc3a 12-17 16:46 `Merge branch 'main' into detmb-note` (-)
+- cc45738eb 12-17 16:46 `Merge agent/detdc-prep: Merge branch 'main' into detdc-prep` (detdc-prep)
+- dd7a14a37 12-17 16:44 `Merge branch 'main' into detdc-prep` (-)
+- a89c818ad 12-17 16:43 `Merge agent/scenmb: Merge branch 'main' into scenmb` (scenmb)
+- c16546bfb 12-17 16:42 `Merge branch 'main' into scenmb` (-)
 <!-- statusgen:end -->

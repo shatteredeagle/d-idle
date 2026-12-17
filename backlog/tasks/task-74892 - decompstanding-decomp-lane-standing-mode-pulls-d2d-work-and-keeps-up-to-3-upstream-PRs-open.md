@@ -1,10 +1,13 @@
 ---
 id: TASK-74892
-title: 'decompstanding: decomp lane standing mode, pulls d2d work and keeps up to 3 upstream PRs open'
-status: Proposed
+title: >-
+  decompstanding: decomp lane standing mode, pulls d2d work and keeps up to 3
+  upstream PRs open
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:01:00Z'
+updated_date: '2026-12-17T16:59:00Z'
 labels:
   - docs
   - chore
@@ -17,10 +20,8 @@ no_milestone: "owner decision 2026-12-17"
 branch: agent/decompstanding
 lane: now
 verified: U
-partial: true
-partial_reason: "card-only branch: the work is not started"
-result: "filed 2026-12-17 on the owner decision; not started; not verified live"
-evidence: "owner popup 2026-12-17"
+result: "contract requirement rewritten into the standing go with cap 3 and scenarios; lanes/decomp/CLAUDE.md has the standing loop; docs only, not verified live"
+evidence: "docs/decisions.md line 2026-12-17 standing go; tools/preflight-local.sh"
 owns:
   - "docs/contracts/upstream-pr.md"
   - "lanes/decomp/CLAUDE.md"
@@ -36,6 +37,6 @@ Owner decided 2026-12-17: the decomp lane keeps up to 3 upstream PRs open under 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/contracts/upstream-pr.md: the no-posting-without-go line becomes a standing go for packs that pass the contract (proof complete, pr_guard clean, one claim per PR, no cheats), cap 3 open PRs counted with gh pr list --repo psi29a/d2decomped --author @me --state open, stop at 3, resume on merge/close/reply
-- [ ] #2 lanes/decomp/CLAUDE.md: standing loop (check open count, pull the next pack, else verify/extend packs and answer review comments, lab differentials as cards to lane-lab), report each opened PR to the coordinator in one line
+- [x] #1 docs/contracts/upstream-pr.md: the no-posting-without-go line becomes a standing go for packs that pass the contract (proof complete, pr_guard clean, one claim per PR, no cheats), cap 3 open PRs counted with gh pr list --repo psi29a/d2decomped --author @me --state open, stop at 3, resume on merge/close/reply
+- [x] #2 lanes/decomp/CLAUDE.md: standing loop (check open count, pull the next pack, else verify/extend packs and answer review comments, lab differentials as cards to lane-lab), report each opened PR to the coordinator in one line
 <!-- AC:END -->

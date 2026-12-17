@@ -1,7 +1,7 @@
 ---
 id: TASK-1798
 title: 'winswapfix: Windows swap helper leaves no copy and a failed swap says so'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T13:43:00Z'

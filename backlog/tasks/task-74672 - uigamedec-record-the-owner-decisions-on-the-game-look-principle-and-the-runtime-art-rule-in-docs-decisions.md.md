@@ -3,7 +3,7 @@ id: TASK-74672
 title: >-
   uigamedec: record the owner decisions on the game-look principle and the
   runtime art rule in docs/decisions.md
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:12:00Z'
@@ -21,7 +21,7 @@ card: "uigamedec"
 no_milestone: "owner decision record"
 branch: agent/board-20261216q
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/decisions.md"
 exclusive: []

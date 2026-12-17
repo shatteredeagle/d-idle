@@ -1,7 +1,7 @@
 ---
 id: TASK-74550
 title: 'andyrecert2: earned Paladin Andariel check 2026-12-15 results doc'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T13:42:00Z'
@@ -16,7 +16,8 @@ card: "andyrecert2"
 no_milestone: "result doc of an owner-run lab check"
 branch: agent/andyrecert-doc
 lane: next
-verified: U
+verified: offline
+evidence: "closed from the 2026-12-17 verify triage: nothing to run"
 controls: TODO
 owns:
   - "docs/probes/earned-andariel-recert-2026-12-15.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-69127
 title: 'extractreview: security review of the update extractor symlinks (TASK-69110)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T01:43:00Z'
@@ -17,7 +17,7 @@ card: "extractreview"
 no_milestone: "review doc for TASK-69110"
 branch: agent/extractreview
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3035 (commit 07e8ceb, 2026-12-12); not verified live"
 owns:
   - "docs/probes/extract-links-security-review-2026-12-11.md"

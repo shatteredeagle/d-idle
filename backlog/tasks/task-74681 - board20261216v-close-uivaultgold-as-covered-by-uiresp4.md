@@ -1,7 +1,7 @@
 ---
 id: TASK-74681
 title: 'board20261216v: close uivaultgold as covered by uiresp4'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:37:00Z'
@@ -19,7 +19,7 @@ card: "board20261216v"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216v
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

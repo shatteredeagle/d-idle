@@ -1,7 +1,7 @@
 ---
 id: TASK-27360
 title: 'soakwrite: record the bound Linux soaks of the 0.1.6 rc bundle (2026-12-10)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T13:30:00Z'
@@ -18,7 +18,7 @@ card: "soakwrite"
 branch: agent/soakwrite
 lane: next
 no_milestone: "soak evidence record"
-verified: U
+verified: offline
 owns:
   - "docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md"
 exclusive: []

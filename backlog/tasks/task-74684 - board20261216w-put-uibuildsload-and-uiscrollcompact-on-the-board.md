@@ -1,7 +1,7 @@
 ---
 id: TASK-74684
 title: 'board20261216w: put uibuildsload and uiscrollcompact on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:06:00Z'
@@ -19,7 +19,7 @@ card: "board20261216w"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216w
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

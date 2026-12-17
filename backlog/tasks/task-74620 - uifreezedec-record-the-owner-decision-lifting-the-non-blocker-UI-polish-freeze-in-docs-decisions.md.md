@@ -3,7 +3,7 @@ id: TASK-74620
 title: >-
   uifreezedec: record the owner decision lifting the non-blocker UI polish
   freeze in docs/decisions.md
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:45:00Z'
@@ -21,7 +21,7 @@ card: "uifreezedec"
 no_milestone: "owner decision record"
 branch: agent/board-20261216f
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/decisions.md"
   - "backlog/tasks"

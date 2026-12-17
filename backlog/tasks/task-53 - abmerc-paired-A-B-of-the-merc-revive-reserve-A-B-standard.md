@@ -10,6 +10,7 @@ labels:
   - ops
   - feature
   - gate
+  - lane-lab
 milestone: m-0
 dependencies: []
 priority: medium

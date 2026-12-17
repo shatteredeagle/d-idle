@@ -3,7 +3,7 @@ id: TASK-74662
 title: >-
   uirespread: read the sources uiresp could not, and measure real D2/D2R panel
   proportions
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:51:00Z'
@@ -19,7 +19,7 @@ card: "uirespread"
 no_milestone: "research addendum to uiresp"
 branch: agent/uirespread
 lane: next
-verified: U
+verified: offline
 partial: true
 partial_reason: "Game UI Database, Fandom, WSGF, GameSpot blocked (403); Blizzard D2R notes had no UI content; D2R and 1080p panel proportions not measurable from public text, no game window touched"
 result: "Docs only, not verified live. Addendum section 13 added: Apple HIG and PC Gamer read, D2 800x600 panel facts from Phrozen Keep tagged V/U, blocked sources named."

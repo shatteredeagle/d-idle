@@ -1,10 +1,13 @@
 ---
 id: TASK-74896
-title: 'slecondoc: status banner on the 12-11 SoloLeveling Act 1 doc pointing at slecon-trueup'
-status: Proposed
+title: >-
+  slecondoc: status banner on the 12-11 SoloLeveling Act 1 doc pointing at
+  slecon-trueup
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:04:00Z'
+updated_date: '2026-12-17T17:18:00Z'
 labels:
   - docs
   - research

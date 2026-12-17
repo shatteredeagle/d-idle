@@ -1,7 +1,7 @@
 ---
 id: TASK-41800
 title: 'rcdiff: how the engine under tonight''s Andariel recert and soak (main) differs from the 0.1.6 rc'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T22:00:00Z'
@@ -17,7 +17,7 @@ card: "rcdiff"
 no_milestone: "evidence write-up for the 0.1.7 stable claim; a one-off diff audit"
 branch: agent/rcdiff
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/rc-vs-main-engine-diff-2026-12-10.md"
 exclusive: []

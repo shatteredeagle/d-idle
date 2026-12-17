@@ -1,7 +1,7 @@
 ---
 id: TASK-1750
 title: 'macapp: d.idle.app and a signed dmg for macOS'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T22:00:00Z'

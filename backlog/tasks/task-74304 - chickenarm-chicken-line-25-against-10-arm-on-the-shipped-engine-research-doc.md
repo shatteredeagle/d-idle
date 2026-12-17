@@ -3,7 +3,7 @@ id: TASK-74304
 title: >-
   chickenarm: chicken line 25 against 10 arm on the shipped engine (research
   doc)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T06:07:00Z'
@@ -19,7 +19,7 @@ card: "chickenarm"
 no_milestone: "research doc"
 branch: agent/chickenarm
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3078 (commit 5a0e625, 2026-12-12); not verified live"
 owns:
   - "docs/research/chicken-arm-experiment-2026-12-12.md"

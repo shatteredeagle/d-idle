@@ -1,7 +1,7 @@
 ---
 id: TASK-69100
 title: 'nightreview: adversarial review of the 2026-12-12 night plan'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:46:00Z'
@@ -17,7 +17,7 @@ card: "nightreview"
 no_milestone: "one-night review"
 branch: agent/nightreview
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3007 (commit 1087c74, 2026-12-11); not verified live"
 result: "docs/process/night-review-2026-12-11.md: 10 ranked failure modes for the 2026-12-12 night (foreground --go hosting, unstopped d2-gate-measure 01:30 timer, morning report reading the old sum folder, slot spill into 6113+/Paladin, tapskip arm pooling, soak bundle predates w-brcount, 0-kill expectation) with fixes; docs only, read-only, not verified live"
 owns:

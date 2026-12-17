@@ -4,6 +4,7 @@ import (
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/leveler"
 	"encoding/json"
+	"fmt"
 	"strings"
 	"testing"
 
@@ -290,5 +291,75 @@ func TestAllocStrengthFloorTwoClasses(t *testing.T) {
 				t.Errorf("%v clvl %d: %d leading str points, want %d (stats %v)", tc.class, clvl, n, tc.shifted, stats)
 			}
 		}
+	}
+}
+
+func cfgBuild(name string) func() string { return func() string { return name } }
+
+// A configured levelerBuild (scenario trigger.build) is the desk's plan table when none is locked, for two builds;
+// unset keeps the class default (card buildsel).
+func TestConfiguredDefaultPlanTwoBuilds(t *testing.T) {
+	w := testAllocWire(t)
+	for _, tc := range []struct {
+		class d2.Class
+		build string
+	}{
+		{d2.Sorceress, "sololeveling_sorceress_leveling"},
+		{d2.Sorceress, "sololeveling_sorceress_start"},
+		{d2.Paladin, "sololeveling_paladin_start"},
+	} {
+		got, err := configuredDefaultPlan(cfgBuild(tc.build))(tc.class.String(), 1)
+		if err != nil || got != tc.build {
+			t.Fatalf("%v %s: got %q, %v", tc.class, tc.build, got, err)
+		}
+		p := &d2.Player{Class: tc.class, Level: 6, StatPoints: 25, SkillPoints: 5, Strength: 10}
+		if _, err := w.next(got, "", p); err != nil {
+			t.Errorf("%s: the allocator cannot read the table: %v", got, err)
+		}
+		// unset: the class default, not the configured table
+		def, err := configuredDefaultPlan(cfgBuild(""))(tc.class.String(), 1)
+		want, _ := classDefaultPlan(tc.class.String(), 1)
+		if err != nil || def != want || def == tc.build {
+			t.Errorf("%v unset: %q, %v, want class default %q", tc.class, def, err, want)
+		}
+	}
+	// the Sorceress SL table plans different steps than the class default at some early clvl
+	slSteps, def := "", ""
+	cd, _ := classDefaultPlan("Sorceress", 1)
+	for clvl := 2; clvl <= 12 && slSteps == def; clvl++ {
+		p := &d2.Player{Class: d2.Sorceress, Level: clvl, StatPoints: 5 * (clvl - 1), SkillPoints: clvl - 1, Strength: 10}
+		a, err1 := w.next("sololeveling_sorceress_leveling", "", p)
+		b, err2 := w.next(cd, "", p)
+		if err1 != nil || err2 != nil {
+			t.Fatal(err1, err2)
+		}
+		slSteps, def = fmt.Sprint(a), fmt.Sprint(b)
+	}
+	if slSteps == def {
+		t.Errorf("SL leveling table plans the same steps as %s", cd)
+	}
+}
+
+func TestConfiguredDefaultPlanErrors(t *testing.T) {
+	_, err := configuredDefaultPlan(cfgBuild("sololeveling_sorceress_leveling"))("Paladin", 1)
+	if err == nil || !strings.Contains(err.Error(), "sololeveling_sorceress_leveling") || !strings.Contains(strings.ToLower(err.Error()), "paladin") || !strings.Contains(strings.ToLower(err.Error()), "sorceress") {
+		t.Errorf("wrong class: %v", err)
+	}
+	_, err = configuredDefaultPlan(cfgBuild("sololeveling_paladin_start"))("Sorceress", 1)
+	if err == nil || !strings.Contains(err.Error(), "sololeveling_paladin_start") {
+		t.Errorf("wrong class (reverse): %v", err)
+	}
+	_, err = configuredDefaultPlan(cfgBuild("no_such_table"))("Sorceress", 1)
+	if err == nil || !strings.Contains(err.Error(), "no_such_table") {
+		t.Errorf("unknown build: %v", err)
+	}
+}
+
+// The backend sets the configured table through setAllocBuild; the desk closure reads it.
+func TestAllocBuildSetter(t *testing.T) {
+	defer allocBuild.Store(nil)
+	setAllocBuild("sololeveling_paladin_start")
+	if p := allocBuild.Load(); p == nil || *p != "sololeveling_paladin_start" {
+		t.Fatal("setter")
 	}
 }

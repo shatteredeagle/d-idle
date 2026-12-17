@@ -1,7 +1,7 @@
 ---
 id: TASK-49600
 title: 'notes018d: 0.1.8 notes and Group 1 status for the later held branches'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:30:00Z'

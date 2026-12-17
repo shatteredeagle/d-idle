@@ -1,7 +1,7 @@
 ---
 id: TASK-64600
 title: 'lifegate: prior art for the Tamoe Highland + Pit 2 band life gate'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:00:00Z'
@@ -17,7 +17,7 @@ ordinal: 64600000
 card: "lifegate"
 branch: "agent/lifegate"
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2953 (commit dadaf9e, 2026-12-11); not verified live"
 owns:
   - "docs/research/band-life-gate-prior-art-2026-12-11.md"

@@ -46,6 +46,43 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into board-rejudge <!--sg:agent/board-rejudge-->
+- Merge branch 'main' into sr-p3b-hash <!--sg:agent/sr-p3b-hash-->
+- Merge branch 'main' into detmb-note <!--sg:agent/detmb-note-->
+- Merge branch 'main' into detdc-prep <!--sg:agent/detdc-prep-->
+- Merge branch 'main' into scenmb <!--sg:agent/scenmb-->
+- Merge branch 'main' into brinv <!--sg:agent/brinv-->
+- Merge branch 'main' into sr-p4-driver <!--sg:agent/sr-p4-driver-->
+- pvpdeath: card for the PvP and pet-death penalty candidate <!--sg:agent/pvpdeath-->
+- Merge branch 'main' into dcfix <!--sg:agent/dcfix-->
+- seedsreg: register spare seeds under a seeds block so runs label Earned <!--sg:agent/seeds-reg-->
+- Merge branch 'main' into detmb-prep <!--sg:agent/detmb-prep-->
+- Merge branch 'main' into sr-p3-review <!--sg:agent/sr-p3-review-->
+- Merge branch 'main' into sr-p3-hash <!--sg:agent/sr-p3-hash-->
+- mbrun5: monster-block pack gets the L7 Act 2 branch run (hook-supplied act, V run) <!--sg:agent/mbrun5-->
+- Merge branch 'main' into mbrun4 <!--sg:agent/mbrun4-->
+- Merge branch 'main' into sr-p2-loader <!--sg:agent/sr-p2-loader-->
+- Merge branch 'main' into sr-p1b-clock <!--sg:agent/sr-p1b-clock-->
+- Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result) <!--sg:agent/sr-p0-merge-->
+- detmb: lab card for the monster-block determinism hashes <!--sg:agent/detmb-->
+- mbrun3: attach the r3 verifier report, update the monster-block pack and body, r4 re-authored <!--sg:agent/mbrun3-->
+- mbrun2: refresh the packs after the lint fixes and reruns (V run, PROOF incomplete) <!--sg:agent/mbrun2-->
+- Merge branch 'main' into mbrun <!--sg:agent/mbrun-->
+- Merge branch 'main' into board-srcards <!--sg:agent/board-srcards-->
+- Merge branch 'main' into srp1a <!--sg:agent/srp1a-->
+- Merge branch 'main' into buildselcode <!--sg:agent/buildselcode-->
+- Merge branch 'main' into srdesign <!--sg:agent/srdesign-->
+- Merge branch 'main' into scenariorunner <!--sg:agent/scenariorunner-->
+- Merge branch 'main' into forkmap <!--sg:agent/forkmap-->
+- Merge branch 'main' into seeds-more <!--sg:agent/seeds-more-->
+- upstreamdir: card result and evidence <!--sg:agent/upstreamdirection-->
+- Merge branch 'main' into packinv2 <!--sg:agent/packinv2-->
+- Merge branch 'main' into board-verifyx <!--sg:agent/board-verifyx-->
+- Merge branch 'main' into packcards <!--sg:agent/packcards-->
+- Merge branch 'main' into verifymatrix <!--sg:agent/verifymatrix-->
+- Merge branch 'main' into buildsel <!--sg:agent/buildsel-->
+- Merge branch 'main' into decompstanding <!--sg:agent/decompstanding-->
+- Merge branch 'main' into slecongates <!--sg:agent/slecongates-->
 - Merge branch 'main' into board-decisions4 <!--sg:agent/board-decisions4-->
 - Merge branch 'main' into agentspr <!--sg:agent/agentspr-->
 - Merge branch 'main' into packinv <!--sg:agent/packinv-->

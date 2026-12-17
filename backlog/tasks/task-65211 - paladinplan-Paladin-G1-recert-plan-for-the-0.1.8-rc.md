@@ -1,7 +1,7 @@
 ---
 id: TASK-65211
 title: 'paladinplan: Paladin G1 recert plan for the 0.1.8 rc'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T19:30:00Z'
@@ -17,7 +17,7 @@ ordinal: 64602000
 card: "paladinplan"
 branch: agent/paladinplan
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2969 (commit 60207b2, 2026-12-11); not verified live"
 owns:
   - "docs/process/paladin-recert-plan-2026-12-11.md"
