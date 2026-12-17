@@ -59,7 +59,9 @@ func TestRecoveryOffKeepsOldBehaviour(t *testing.T) {
 
 // brWorld is a world that passes the Blood Raven gate at the given level (melee floor 8, caster floor 11).
 func brWorld(level int) task.World {
-	return task.World{Level: level, Gold: 400, Potions: 5, HasTP: true, ManaPotions: 4, Caster: true, BRHigh: true}
+	return task.World{Level: level, Gold: 400, Potions: 5, HasTP: true, ManaPotions: 4, Caster: true, BRHigh: true,
+		// the pre-sleconkit Blood Raven knobs (boss.br*); the defaults are the SoloLeveling setup now
+		BR: task.BRKnobs{CasterLevel: 11, MeleeLevel: 8, Potions: 4, ManaPotions: 4, TPCharges: 2, Gold: 250}}
 }
 
 // finish an attempt the way KillBoss does: the character failed and is at level lvl.

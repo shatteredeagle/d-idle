@@ -1,10 +1,13 @@
 ---
 id: TASK-74884
-title: 'sleconportal: town tome before potions (SoloLeveling TownOverrides.js:358-362), no stuck-in-Tristram with no portal'
-status: Proposed
+title: >-
+  sleconportal: town tome before potions (SoloLeveling
+  TownOverrides.js:358-362), no stuck-in-Tristram with no portal
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
+updated_date: '2026-12-17T23:19:00Z'
 labels:
   - bot
   - bot-fix

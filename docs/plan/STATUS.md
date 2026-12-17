@@ -151,8 +151,7 @@
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
-| sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
-| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go`<br>`internal/town/town_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/stagescroll_test.go` | - |
+| sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.json`<br>`internal/bot/earlyroute.go`<br>`internal/task/sleconkit_test.go`<br>`internal/plandata/actgates_test.go`<br>`internal/task/gate_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/broke_test.go`<br>`internal/watch/herostrip_test.go`<br>`docs/knobs.md`<br>`internal/task/world.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -220,6 +219,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e624e451c 12-17 18:07 `Merge agent/sleckitcode: Merge branch 'main' into sleckitcode` (sleckitcode)
+- 471bd1b67 12-17 18:06 `Merge branch 'main' into sleckitcode` (-)
 - 4237d76fd 12-17 18:05 `Merge agent/mbmissile: Merge branch 'main' into mbmissile` (mbmissile)
 - 6b8373448 12-17 18:04 `Merge agent/sr-next: Merge branch 'main' into sr-next` (sr-next)
 - 5d0ba4be6 12-17 18:04 `Merge agent/posted1: posted1: posted lines for upstream PRs 1142 and 1143` (posted1)
@@ -228,6 +229,4 @@
 - ead70355f 12-17 17:56 `Merge agent/slecportalcode: Merge branch 'main' into slecportalcode` (slecportalcode)
 - d83cc09c0 12-17 17:54 `Merge branch 'main' into slecportalcode` (-)
 - 2ecd42296 12-17 17:47 `Merge agent/slecrevivecode: Merge branch 'main' into slecrevivecode` (slecrevivecode)
-- 43895f1c4 12-17 17:46 `Merge branch 'main' into slecrevivecode` (-)
-- 559aa7f7e 12-17 17:44 `Merge agent/gatepack: Merge branch 'main' into gatepack` (gatepack)
 <!-- statusgen:end -->

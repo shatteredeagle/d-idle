@@ -168,6 +168,7 @@ type World struct {
 	// BRWaitLevel is the level a failed attempt waits for (0 = none). TPKnown false: the bot cannot read portal charges and
 	// HasTP alone counts (U: no quantity reader).
 	BRHigh      bool
+	BRClass     string // class name for the per-class Blood Raven row (env.BRClassFloorFor); "" = none
 	BR          BRKnobs
 	BRWaitLevel int
 	TPCharges   int
