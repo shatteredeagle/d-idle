@@ -1,7 +1,7 @@
 ---
 id: TASK-2450
 title: 'regress1: combined no-regression check of the second wave of 2026-12-05'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:30:00Z'

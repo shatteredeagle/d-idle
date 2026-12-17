@@ -1,7 +1,7 @@
 ---
 id: TASK-59909
 title: 'xphour: XP per hour by area, Normal Act 1-2 caster'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:44:00Z'
@@ -17,7 +17,7 @@ card: "xphour"
 no_milestone: "one-off research doc"
 branch: agent/xphour
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2927 (commit 6bd9ca0, 2026-12-11); not verified live"
 result: "docs only; model from repo areaxp.csv, kill rate ESTIMATE; not verified live"
 owns:

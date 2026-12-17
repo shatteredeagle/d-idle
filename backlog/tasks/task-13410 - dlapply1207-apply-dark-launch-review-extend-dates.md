@@ -1,7 +1,7 @@
 ---
 id: TASK-13410
 title: 'dlapply1207: apply the dark-launch review (9 extend dates)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T22:00:00Z'
@@ -18,7 +18,7 @@ card: "dlapply1207"
 no_milestone: "ledger hygiene, owner-approved 2026-12-07"
 branch: agent/dlapply1207
 lane: next
-verified: U
+verified: offline
 owns:
   - "data/darklaunch/bot.arbiterControl.json"
   - "data/darklaunch/bot.arbiterFamilies.json"

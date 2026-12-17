@@ -1,7 +1,7 @@
 ---
 id: TASK-8720
 title: 'navroot: why nav keeps breaking, root-cause review and proposal'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T17:30:00Z'
@@ -17,7 +17,7 @@ card: "navroot"
 no_milestone: "owner question 2026-12-07, docs only"
 branch: agent/navroot
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/nav-root-cause-2026-12-07.md"
 evidence: "git log of main since 2026-10-26 (111 merges touch internal/nav, d2dworld, d2map), nav failure lines counted in 858 bot logs, earned runs 2604, 2605, sorc 2710, code read at origin/main 293c475f9"

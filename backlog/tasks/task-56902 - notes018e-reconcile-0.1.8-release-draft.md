@@ -1,7 +1,7 @@
 ---
 id: TASK-56902
 title: 'notes018e: reconcile 0.1.8 release draft'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T07:08:00Z'
@@ -17,7 +17,7 @@ ordinal: 56401000
 card: "notes018e"
 branch: agent/notes018e
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2881 (commit 9de5040, 2026-12-11); not verified live"
 owns:
   - "docs/releases/0.1.8-draft.md"

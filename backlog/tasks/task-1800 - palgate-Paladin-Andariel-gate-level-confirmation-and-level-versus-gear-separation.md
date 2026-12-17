@@ -1,7 +1,7 @@
 ---
 id: TASK-1800
 title: 'palgate: Paladin Andariel gate level, confirmation and level-versus-gear separation'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:15:00Z'

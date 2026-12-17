@@ -1,7 +1,7 @@
 ---
 id: TASK-74629
 title: 'uiresp: research how UIs and game UIs adapt to window size and resolution'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:49:00Z'
@@ -16,7 +16,7 @@ priority: high
 ordinal: 68875000
 card: "uiresp"
 lane: next
-verified: U
+verified: offline
 branch: agent/uiresp
 result: "Research note written (docs/research/ui-responsive-layout-2026-12-16.md): size classes, reflow/scale/cap, game-UI section, card list. Docs only; not verified live (nothing run in app or game)."
 evidence: "WebFetch of Android, Flutter, Microsoft, MDN, Unity, Unreal, VS Code pages; tools/preflight-local.sh"

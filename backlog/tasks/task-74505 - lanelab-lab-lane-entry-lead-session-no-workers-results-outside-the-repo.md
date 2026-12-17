@@ -1,7 +1,7 @@
 ---
 id: TASK-74505
 title: 'lanelab: lab lane entry: lead session, no workers, results outside the repo'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T20:31:00Z'
@@ -20,7 +20,7 @@ ordinal: 68792000
 card: "lanelab"
 branch: agent/lanelab
 lane: later
-verified: U
+verified: offline
 owns:
   - "lanes/lab/"
   - "docs/process/lab-lane.md"

@@ -3,7 +3,7 @@ id: TASK-48300
 title: >-
   bake-flutter: UI bake-off, the Flutter entry (Live, Vault, Quest board
   pictures)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T00:30:00Z'
@@ -19,7 +19,7 @@ card: "bake-flutter"
 no_milestone: "research picture set for the native UI decision"
 branch: agent/bake-flutter
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2804 (commit b1dc013, 2026-12-11); not verified live"
 owns:
   - "docs/research/bake-off-flutter-2026-12-10.md"

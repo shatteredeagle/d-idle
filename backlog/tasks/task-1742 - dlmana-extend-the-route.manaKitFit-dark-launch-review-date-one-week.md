@@ -1,7 +1,7 @@
 ---
 id: TASK-1742
 title: 'dlmana: extend the route.manaKitFit dark-launch review date one week'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T00:29:00Z'
@@ -18,7 +18,7 @@ no_milestone: "dark-launch review extension"
 branch: agent/dlextend
 lane: now
 evidence: tools/ci/check.sh dark-launch check green
-verified: U
+verified: offline
 result: "route.manaKitFit review_by moved from 2026-12-04 to 2026-12-07 with dark_since re-armed to 2026-12-04 (owner asked one week; the ledger check allows 3 days after dark_since), note added. The criteria run is card dlmana2. Not verified live."
 controls: []
 owns:

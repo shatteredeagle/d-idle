@@ -1,7 +1,7 @@
 ---
 id: TASK-74674
 title: 'board20261216r: put uivaultgold on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T19:40:00Z'
@@ -19,7 +19,7 @@ card: "board20261216r"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216r
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

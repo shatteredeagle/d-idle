@@ -1,7 +1,7 @@
 ---
 id: TASK-2260
 title: 'venuslab: Windows PC lab, dispatcher tools/labwin.sh and routing page'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'

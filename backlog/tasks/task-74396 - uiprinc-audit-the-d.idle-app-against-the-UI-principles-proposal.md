@@ -1,7 +1,7 @@
 ---
 id: TASK-74396
 title: 'uiprinc: audit the d.idle app against the UI principles proposal'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:52:00Z'
@@ -18,7 +18,7 @@ result: "Audit doc written from reading ui/lib on origin/main; no Flutter run, n
 no_milestone: "read-only audit for the owner"
 branch: agent/uiaudit
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3200 (commit 1cf203c, 2026-12-13); not verified live"
 owns:
   - "docs/research/ui-principles-audit-2026-12-13.md"
