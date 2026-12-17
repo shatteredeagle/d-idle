@@ -2213,6 +2213,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - slecondoc: status banner on the 12-11 SoloLeveling Act 1 doc pointing at slecon-trueup (TASK-74896, merged 2026-12-17, acceptance 1 of 1): doc only, banner added to the 12-11 doc, no code, not verified live <!--sg:agent/slecondocs-->
 - sleconportal: town tome before potions (SoloLeveling TownOverrides.js:358-362), no stuck-in-Tristram with no portal (TASK-74884, merged 2026-12-17, acceptance 0 of 1): card only: owns widened by approval; the tome-first rule is not written yet, not verified live <!--sg:agent/sleconportalowns-->
 - boardclose: merged cards closed (Done) or moved to Verify (TASK-74920, merged 2026-12-17, acceptance 1 of 1): 103 merged cards from the drift A/D list set to Done (45) or Verify (58) from card text and git; no new runs; merged, nothing to verify live <!--sg:agent/board-close-->
+- boardstale: stale In Progress claims closed or reset (TASK-74900, merged 2026-12-17, acceptance 1 of 1): 45 stale In Progress cards closed or reset: 24 Done, 13 Verify, 8 To Do; merged, nothing to verify live <!--sg:agent/board-stale-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
