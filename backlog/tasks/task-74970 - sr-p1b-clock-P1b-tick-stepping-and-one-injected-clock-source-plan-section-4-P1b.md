@@ -1,7 +1,7 @@
 ---
 id: TASK-74970
 title: 'sr-p1b-clock: P1b tick stepping and one injected clock source (plan section 4 P1b)'
-status: Proposed
+status: In Progress
 assignee:
   - live-agent
 created_date: '2026-12-17T17:33:00Z'
@@ -20,8 +20,9 @@ lane: next
 epic: epic-scenariorunner
 verified: U
 partial: true
-partial_reason: "card-only branch, work not started"
-result: "card filed 2026-12-17 (owner order scenario runner), work not started; not verified live"
+partial_reason: "session-tier determinism shown with a text-dump digest over 400 ticks, not the engine hash (P3); held-input timers and screenshot spacing not exercised; the fork branch is not yet merged into a deployable line"
+result: "P1b done on fork branch scenario-runner, pushed to the private remote as 906522c31 (apps/d2d/time_source.hpp, lockstep.cpp, main.cpp, tests/game/test_sr_p1b_stepping.cpp): stepping source = one tick per requested frame, idle lockstep passes are not frames (frame == tick), default source unchanged; world-tier and new stepping tests pass; 5 parallel processes give identical hash streams across 3 level changes (sha 63ac775d...) and 5 parallel headless lockstep sessions give identical digests; K1 and K2 not triggered; offline fork test run only, not verified live in a game window; ctest: 973 tests, 3 fail (test_mpq, item_create_identified_d2d, coop_d2d), the same 3 failed before the change"
+evidence: "docs/probes/sr-p1b-clock.md: fork sha 906522c319ddd09e9cb61ab63d926153bc3755fd on the private remote branch scenario-runner (git ls-remote proof); test_sr_p1b_stepping ok; 5 processes sha256 63ac775d51c2d22b31da4a7ac5be452d5aaf222fa14f9b10886bad54ad96453c; 5 sessions 316265883b55...; Go client Clock/Step run against the binary"
 owns:
   - "docs/probes/sr-p1b-clock.md"
 exclusive:
@@ -38,7 +39,7 @@ Plan section 4 P1b and 2.2, size M. One time source in main.cpp, stepping source
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 existing lockstep tests pass unchanged; new test: N steps give N ticks and frame == tick (V, fork commit)
-- [ ] #2 the Go client Step/Clock work unchanged against the binary (V, run named)
-- [ ] #3 record docs/probes/sr-p1b-clock.md written with V/U tags, cites only commits on the fork's private remote, sha256 of outputs
+- [x] #1 existing lockstep tests pass unchanged; new test: N steps give N ticks and frame == tick (V, fork commit)
+- [x] #2 the Go client Step/Clock work unchanged against the binary (V, run named)
+- [x] #3 record docs/probes/sr-p1b-clock.md written with V/U tags, cites only commits on the fork's private remote, sha256 of outputs
 <!-- AC:END -->
