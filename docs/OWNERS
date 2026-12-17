@@ -183,6 +183,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/darklaunch/town.beltTrigger.json  credit-runner  beltroad
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
 data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/unlocks/automations.json  credit-runner  mercplayer
@@ -206,6 +207,7 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  beltroad
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  sleconkit
@@ -287,9 +289,12 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/andplan_test.go  credit-runner  sleconkit
 internal/bot/broke_test.go  credit-runner  sleconkit
 internal/bot/earlyroute.go  credit-runner  sleconkit
+internal/bot/fakes_test.go  credit-runner  beltroad
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/kitplan_test.go  credit-runner  beltroad
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/observe.go  credit-runner  stage2
+internal/bot/outcome_hold_test.go  credit-runner  beltroad
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
@@ -301,6 +306,7 @@ internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
+internal/bot/sweep2_test.go  credit-runner  beltroad
 internal/bot/task.go  credit-runner  sleconkit
 internal/bot/task_test.go  credit-runner  sleconkit
 internal/bot/townloop.go  credit-runner  stage2
@@ -323,6 +329,7 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env/belttrigger_test.go  credit-runner  beltroad
 internal/env/tuning_boss.go  credit-runner  sleconkit
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
@@ -332,6 +339,7 @@ internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  respecdriver
+internal/env/tuning_town.go  credit-runner  beltroad
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
@@ -361,6 +369,7 @@ internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
+internal/town/town_test.go  credit-runner  beltroad
 internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/herostrip_test.go  credit-runner  sleconkit
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
