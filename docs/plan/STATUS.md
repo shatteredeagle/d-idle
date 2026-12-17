@@ -150,7 +150,7 @@
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
-| sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
+| sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`internal/loot/sleconloot_test.go` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.json`<br>`internal/bot/earlyroute.go`<br>`internal/task/sleconkit_test.go`<br>`internal/plandata/actgates_test.go`<br>`internal/task/gate_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/broke_test.go`<br>`internal/watch/herostrip_test.go`<br>`docs/knobs.md`<br>`internal/task/world.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -219,6 +219,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 15447944f 12-17 18:21 `Merge agent/sleclootcode: Merge branch 'main' into sleclootcode` (sleclootcode)
+- 58d84e5e4 12-17 18:19 `Merge branch 'main' into sleclootcode` (-)
 - e624e451c 12-17 18:07 `Merge agent/sleckitcode: Merge branch 'main' into sleckitcode` (sleckitcode)
 - 471bd1b67 12-17 18:06 `Merge branch 'main' into sleckitcode` (-)
 - 4237d76fd 12-17 18:05 `Merge agent/mbmissile: Merge branch 'main' into mbmissile` (mbmissile)
@@ -227,6 +229,4 @@
 - ad38a3dba 12-17 18:02 `Merge branch 'main' into mbmissile` (-)
 - 3440ca11a 12-17 18:02 `Merge branch 'main' into sr-next` (-)
 - ead70355f 12-17 17:56 `Merge agent/slecportalcode: Merge branch 'main' into slecportalcode` (slecportalcode)
-- d83cc09c0 12-17 17:54 `Merge branch 'main' into slecportalcode` (-)
-- 2ecd42296 12-17 17:47 `Merge agent/slecrevivecode: Merge branch 'main' into slecrevivecode` (slecrevivecode)
 <!-- statusgen:end -->

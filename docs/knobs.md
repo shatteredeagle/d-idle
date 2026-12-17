@@ -267,8 +267,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | loot.potionBuffer | 4 | 0..10 | count | 0 | 0 | Extra healing potions carried in the pack beyond the belt (SME EXP, docs/levelplan.md: 4). |
 | loot.potionBufferMana | 2 | 0..10 | count | 0 | 0 | Extra mana potions carried in the pack beyond the belt. |
 | loot.rejuvSpare | 3 | 0..6 | count | 0 | 5 | Rejuvenation potions carried in total (belt plus pack); more are left on the ground or sold, Full Rejuvenation preferred over regular. Pack ones are moved to a free belt slot in town so the belt hotkey can drink them. |
-| loot.lowGoldBelow | 2000 | 0..1e+05 | gold | 1e+05 | 3 | Below this gold, also pick items worth selling. |
-| loot.minValuePerCell | 100 | 0..5000 | gold | 5000 | 1 | Sell value per cell an item needs to be picked in low-gold mode. |
+| loot.lowGoldBelow | 2.5e+04 | 0..1e+05 | gold | 1e+05 | 3 | Below this gold, also pick items worth selling. |
+| loot.minValuePerCell | 10 | 0..5000 | gold | 5000 | 1 | Sell value per cell an item needs to be picked in low-gold mode. |
 | loot.valuableMinGold | 1500 | 100..1e+05 | gold | 1e+05 | 4 | Unequipped items worth at least this are valuables (stash before dangerous trips). |
 | loot.valuableMinPrio | 70 | 1..100 | prio | 100 | 8 | Items whose pickit rule prio is at least this are valuables. |
 | loot.carryValuables | 0 | 0..20 | count | 0 | 1 | Valuables allowed in the pack outside town (insurance: the rest stay in the stash). |
