@@ -335,6 +335,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8878ab97a 12-17 11:00 `Merge agent/monguide: Merge branch 'main' into monguide` (monguide)
+- 90b18e387 12-17 10:57 `Merge branch 'main' into monguide` (-)
 - bb0d68b9d 12-17 10:48 `Merge agent/d2mooaip: Merge branch 'main' into d2mooaip` (d2mooaip)
 - ca8861089 12-17 10:48 `Merge agent/pr29fix: Merge branch 'main' into pr29fix` (pr29fix)
 - 68491ad60 12-17 10:48 `Merge agent/board-slecon: Merge branch 'main' into board-slecon` (board-slecon)
@@ -343,6 +345,4 @@
 - f2e53250e 12-17 10:45 `Merge branch 'main' into board-slecon` (-)
 - 13e72baf9 12-17 10:33 `Merge agent/anchornote: Merge branch 'main' into anchornote` (anchornote)
 - af85ac65b 12-17 10:32 `Merge branch 'main' into anchornote` (-)
-- 8464c574f 12-17 10:29 `Merge agent/reconintake: Merge branch 'main' into reconintake` (reconintake)
-- fe2d9db52 12-17 10:29 `Merge agent/board-pr29: Merge branch 'main' into board-pr29` (board-pr29)
 <!-- statusgen:end -->
