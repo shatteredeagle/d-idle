@@ -1,7 +1,7 @@
 ---
 id: TASK-46300
 title: 'notes018c: 0.1.8 notes for the Group 1 scope'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:00:00Z'

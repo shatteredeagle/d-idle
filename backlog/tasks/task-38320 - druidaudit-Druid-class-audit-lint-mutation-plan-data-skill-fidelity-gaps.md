@@ -1,7 +1,7 @@
 ---
 id: TASK-38320
 title: 'druidaudit: Druid class audit (lint mutation test, plan data, skill fidelity, earned-run gaps)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T15:00:00Z'
@@ -17,7 +17,7 @@ card: "druidaudit"
 no_milestone: "owner class order, research only"
 branch: agent/audit-druid
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/class-audit-druid-2026-12-10.md"
 evidence: "docs only; every claim cites the file or doc it came from, tagged V/S/U; mutation runs done in a scratch copy of the lint branch"

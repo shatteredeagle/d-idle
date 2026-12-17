@@ -1,7 +1,7 @@
 ---
 id: TASK-56201
 title: 'gatepre: group 1 gate precheck'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T06:13:00Z'
@@ -17,7 +17,7 @@ ordinal: 56201000
 card: "gatepre"
 branch: agent/gatepre
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2872 (commit 0408070, 2026-12-11); not verified live"
 owns:
   - "docs/probes/gate-precheck-group1-2026-12-11.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-64603
 title: 'pitdata: Tamoe/Pit monster table Normal 1.14d'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:31:00Z'
@@ -17,7 +17,7 @@ card: "pitdata"
 no_milestone: "docs-only research"
 branch: agent/pitdata
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2957 (commit ea719db, 2026-12-11); not verified live"
 result: "docs-only: levels and monstats V dump, XP gap table V, community S; not verified live"
 owns:

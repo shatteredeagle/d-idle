@@ -1,7 +1,7 @@
 ---
 id: TASK-62611
 title: 'notes018h: plain-wording copy edit of the 0.1.8 draft notes'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:46:00Z'
@@ -17,7 +17,7 @@ ordinal: 62603000
 card: "notes018h"
 branch: agent/notes018h
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2942 (commit 4fd6bce, 2026-12-11); not verified live"
 owns:
   - "docs/releases/0.1.8-draft.md"

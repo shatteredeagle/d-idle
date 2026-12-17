@@ -1,7 +1,7 @@
 ---
 id: TASK-23300
 title: 'linuxsmoke: packaged Linux bundle smoke 0.1.5'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T20:00:00Z'
