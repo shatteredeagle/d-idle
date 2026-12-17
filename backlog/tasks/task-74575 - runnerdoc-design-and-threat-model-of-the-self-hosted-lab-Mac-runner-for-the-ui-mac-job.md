@@ -3,7 +3,7 @@ id: TASK-74575
 title: >-
   runnerdoc: design and threat model of the self-hosted lab Mac runner for the
   ui-mac job
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T21:50:00Z'
@@ -19,7 +19,7 @@ card: "runnerdoc"
 no_milestone: "owner order 2026-12-15 lab runner"
 branch: agent/runnerdoc
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/process/lab-mac-runner.md"
 exclusive: []

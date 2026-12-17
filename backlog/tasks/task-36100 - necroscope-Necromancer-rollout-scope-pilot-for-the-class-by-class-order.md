@@ -1,7 +1,7 @@
 ---
 id: TASK-36100
 title: 'necroscope: scope the Necromancer as the pilot for the class-by-class rollout'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T12:00:00Z'
@@ -17,7 +17,7 @@ card: "necroscope"
 no_milestone: "owner class order, research only"
 branch: agent/necroscope
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/necro-rollout-scope-2026-12-10.md"
 evidence: "docs only; every line cites the card or doc it came from, tagged V/S/U"

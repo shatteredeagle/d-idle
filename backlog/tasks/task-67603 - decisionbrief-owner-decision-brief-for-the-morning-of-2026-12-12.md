@@ -1,7 +1,7 @@
 ---
 id: TASK-67603
 title: 'decisionbrief: owner decision brief for the morning of 2026-12-12'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T22:15:00Z'
@@ -17,7 +17,7 @@ ordinal: 67601000
 card: "decisionbrief"
 branch: agent/decisionbrief
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2993 (commit 85aeb4e, 2026-12-11); not verified live"
 result: "One-page owner decision brief for 2026-12-12 (10 items in blocking order, uncertain parts marked); docs only, nothing run, not verified live."
 owns:

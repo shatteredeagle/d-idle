@@ -10,6 +10,7 @@ labels:
   - bot
   - feature
   - G-C
+  - lane-bot
 milestone: m-4
 dependencies:
   - TASK-128

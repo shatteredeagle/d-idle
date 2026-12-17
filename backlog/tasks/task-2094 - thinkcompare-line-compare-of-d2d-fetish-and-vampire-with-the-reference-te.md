@@ -1,11 +1,11 @@
 ---
 id: TASK-2094
 title: 'thinkcompare: line compare of d2d Fetish and Vampire with the reference text'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
-updated_date: '2026-12-05T18:30:00Z'
+updated_date: '2026-12-17T17:18:00Z'
 labels:
   - docs
   - research

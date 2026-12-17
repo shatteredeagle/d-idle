@@ -1,7 +1,7 @@
 ---
 id: TASK-74418
 title: 'act2review: combined review of the Act 2 changes merged 2026-12-13'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:46:00Z'
@@ -17,7 +17,7 @@ card: "act2review"
 no_milestone: "act 2 closing push, review only"
 branch: agent/act2review
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3221 (commit ef80bfa, 2026-12-14); not verified live"
 result: "Review doc written from code and tests on origin/main b36379383; not verified live, no game or drill run. No Blocker. High: wpHub ignores inactive waypoints and stops after one failed hub; release/gates.json and night-precheck still name config hash bfaf8094fdc6 while main prints c39c1d973780. Seven Medium, seven Low. Per-package tests ok for plandata, task, boss, nav, questspec; internal/bot whole package stopped at the 4 minute limit, its change-set tests pass. Nothing build-specific added."
 owns:

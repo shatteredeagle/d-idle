@@ -3,7 +3,7 @@ id: TASK-74361
 title: >-
   updreview: security review of the darwin symlink path in the d.idle update
   extractor
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T04:59:00Z'
@@ -19,7 +19,7 @@ card: "updreview"
 no_milestone: "one-off security review"
 branch: agent/updreview
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3164 (commit 825f35d, 2026-12-13); not verified live"
 owns:
   - "docs/research/updater-symlink-review-2026-12-13.md"

@@ -1,7 +1,7 @@
 ---
 id: TASK-54400
 title: 'flutterpack: Flutter decision pack (ADR text, layout, CI, licence, week-one cards, risks)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T03:00:00Z'
@@ -17,7 +17,7 @@ card: "flutterpack"
 no_milestone: "owner decided Flutter 2026-12-10; work starts now"
 branch: agent/flutterpack
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/flutter-decision-pack-2026-12-10.md"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-55900
 title: 'idlemode: Idle Mode trends and design (corner window plus data strip)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T05:00:00Z'
@@ -16,7 +16,8 @@ card: "idlemode"
 no_milestone: "owner decided Flutter 2026-12-10"
 branch: agent/idlemode
 lane: next
-verified: U
+verified: offline
+evidence: "closed from the 2026-12-17 verify triage: nothing to run"
 owns:
   - "docs/research/idle-mode-trends-and-design-2026-12-10.md"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-25700
 title: 'soakstall: progression stalls of the 0.1.5 Mac 8 h soak, gate rows and paired fixes'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T22:30:00Z'
@@ -18,7 +18,7 @@ card: "soakstall"
 no_milestone: "user directive 2026-12-08: re-evaluate all progression gates against prior art; soak evidence for the same gates"
 branch: agent/soakstall
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/soak-stall-analysis-2026-12-08.md"
 evidence: "docs only; computed from the 76 262 bot.log lines of the soak (V), gate numbers read in internal/plandata/admission.json and internal/admit (V), prior art from the registers (S)"

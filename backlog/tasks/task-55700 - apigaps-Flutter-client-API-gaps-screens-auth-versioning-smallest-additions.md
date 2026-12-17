@@ -1,7 +1,7 @@
 ---
 id: TASK-55700
 title: 'apigaps: Flutter client API gaps (screens, auth, versioning, smallest additions)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T04:55:00Z'
@@ -16,7 +16,8 @@ card: "apigaps"
 no_milestone: "owner decided Flutter 2026-12-10"
 branch: agent/apigaps
 lane: next
-verified: U
+verified: offline
+evidence: "closed from the 2026-12-17 verify triage: nothing to run"
 owns:
   - "docs/research/flutter-client-api-gaps-2026-12-10.md"
 exclusive: []

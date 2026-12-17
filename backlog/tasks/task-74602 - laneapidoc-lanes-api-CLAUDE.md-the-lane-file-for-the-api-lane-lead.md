@@ -1,7 +1,7 @@
 ---
 id: TASK-74602
 title: 'laneapidoc: lanes/api/CLAUDE.md, the lane file for the api lane lead'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:18:00Z'
@@ -17,7 +17,7 @@ card: "laneapidoc"
 no_milestone: "lane pilot, fourth lane after ui, ops, bot (owner request 2026-12-16)"
 branch: agent/laneapidoc
 lane: next
-verified: U
+verified: offline
 owns:
   - "lanes/api/CLAUDE.md"
 exclusive: []

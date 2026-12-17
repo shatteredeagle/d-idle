@@ -1,7 +1,8 @@
 ---
 id: TASK-1589
 title: 'macengine: macOS M1 engine artifact from the fork'
-status: Verify
+status: Done
+verified: offline
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:02:00Z'

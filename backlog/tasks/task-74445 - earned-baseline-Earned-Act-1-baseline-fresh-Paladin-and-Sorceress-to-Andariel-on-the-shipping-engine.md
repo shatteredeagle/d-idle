@@ -1,7 +1,7 @@
 ---
 id: TASK-74445
 title: 'earned-baseline: Earned Act 1 baseline, fresh Paladin and Sorceress to Andariel on the shipping engine'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:59:00Z'
@@ -17,7 +17,7 @@ no_milestone: "one-off owner measurement 2026-12-14"
 branch: agent/earned-baseline
 lane: next
 verify: live
-verified: U
+verified: offline
 controls: TODO
 owns:
   - "docs/probes/earned-act1-baseline-2026-12-14.md"

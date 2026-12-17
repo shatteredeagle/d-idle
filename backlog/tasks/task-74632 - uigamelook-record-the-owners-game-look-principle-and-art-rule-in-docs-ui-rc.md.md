@@ -3,7 +3,7 @@ id: TASK-74632
 title: >-
   uigamelook: record the owner's game-look principle and art rule in
   docs/ui-rc.md
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:52:00Z'
@@ -19,7 +19,7 @@ ordinal: 68870000
 card: "uigamelook"
 branch: agent/uigamelook
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/ui-rc.md"
 exclusive: []

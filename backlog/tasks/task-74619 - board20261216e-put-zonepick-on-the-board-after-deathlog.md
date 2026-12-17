@@ -1,7 +1,7 @@
 ---
 id: TASK-74619
 title: 'board20261216e: put zonepick on the board, after deathlog'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:36:00Z'
@@ -19,7 +19,7 @@ card: "board20261216e"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216e
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []
