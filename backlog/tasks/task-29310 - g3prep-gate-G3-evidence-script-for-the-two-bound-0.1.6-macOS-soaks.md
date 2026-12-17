@@ -2,7 +2,7 @@
 id: TASK-29310
 title: >-
   g3prep: gate G3 evidence script for the two bound 0.1.6 macOS soaks
-status: In Progress
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-10T15:40:00Z'
@@ -23,6 +23,8 @@ owns:
 exclusive: []
 contracts: []
 result: "tools/macsoak-gate-evidence.sh (--fetch pulls the two out/ folders from the M4 read-only; then RUN_C_OUT RUN_D_OUT prints the draft docs/probes/mac-soak-0.1.6-rc-bound-DATE.md body: macsoak --verdict-only per run, binding check (bundle sha, bot commit, cfg hash), GATE G3: MET only when C parked cleanly and D is a full 8 h run without a hard tripwire, else PARTIAL with the reason). Self-test with synthetic folders passes; the in-progress samples print PARTIAL (run not finished). Not run on a finished soak yet."
+verified: U
+evidence: "merged on origin/main, commit 7657764b5 (Merge agent/g3prep: Merge branch 'main' into g3prep); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

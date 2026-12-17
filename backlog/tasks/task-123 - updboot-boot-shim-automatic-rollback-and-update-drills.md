@@ -1,7 +1,7 @@
 ---
 id: TASK-123
 title: 'updboot: boot shim, automatic rollback and update drills'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-07T23:28:00Z'
@@ -28,6 +28,7 @@ owns:
   - "tools/release"
 exclusive: []
 contracts: []
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: worker host drills update, bad update rolls back, hash mismatch refused, bad signature refused, offline, image."
 ---
 
 ## Description

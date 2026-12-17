@@ -1,7 +1,7 @@
 ---
 id: TASK-31740
 title: 'decomp61c: Sand Raider Fire Hit per-swing A1 then S1 rating, fork fix and three-roll differential against game.exe'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
@@ -17,7 +17,7 @@ ordinal: 31740000
 card: "decomp61c"
 branch: agent/decomp61c
 lane: next
-verified: U
+verified: offline
 controls: "free: docs and emulator tools; the fix lives in the private d2d fork (branch didle/sandraider-firehit, never posted)"
 result: "docs/research/decomp61c-fire-hit-fix-2026-12-10.md: Fire Hit per-swing rule built in the private fork (branch didle/sandraider-firehit 7a6560d34: A1 rating until a roll of the swing hits, then S1; flag cleared at mode start) and checked against game.exe rolls for Sand Raiders 1 to 10, 150 forced-pattern swings, 390 applied rolls: unfixed line 240 differ, the one-liner 150, the fix 0; a blocked roll does not set the hit bit (V run, block forced by one hook); test_s1_strike now asserts and aborts on the old rules; draft text updated, second verification still needed; offline, not verified live"
 owns:
@@ -28,6 +28,7 @@ owns:
 exclusive:
   - "fork-branch:didle/sandraider-firehit"
 contracts: []
+evidence: "merged on origin/main, commit c35f8ec71 (Merge agent/decomp61c: Merge branch 'main' into decomp61c); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

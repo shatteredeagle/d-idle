@@ -1,7 +1,7 @@
 ---
 id: TASK-34061
 title: 'decomp61e: Sand Raider Fire Hit upstream PR branch after the second verification'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T23:00:00Z'
@@ -25,6 +25,7 @@ owns:
 exclusive:
   - "fork-branch:didle/sandraider-firehit-pr"
 contracts: []
+evidence: "merged on origin/main, commit 75ae26f9d (Merge agent/decomp61e: Merge branch 'main' into decomp61e); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

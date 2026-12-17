@@ -3,7 +3,7 @@ id: TASK-2420
 title: >-
   palskills: Paladin skill rows, aura conditions and hammer stand spots from the
   Kolbot read
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-05T21:00:00Z'

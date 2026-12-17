@@ -1,7 +1,7 @@
 ---
 id: TASK-816
 title: 'sellall: Vault Sell all button, two-tap confirm, scope all_sellable'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-22T19:39:00Z'
@@ -25,7 +25,7 @@ owns:
 exclusive: []
 contracts: []
 lane: next
-result: " Remaining (live): AC 2 scenario vault.sell-all GREEN on a lab slot. closecards3: status set to Done, merged on main; only the live or lab boxes above remain open (listed in Remaining)."
+result: " Remaining (live): AC 2 scenario vault.sell-all GREEN on a lab slot. closecards3: status set to Done, merged on main; only the live or lab boxes above remain open (listed in Remaining). Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Scenario vault.sell-all GREEN on a lab slot (live check, not run by the worker)."
 ---
 
 ## Description

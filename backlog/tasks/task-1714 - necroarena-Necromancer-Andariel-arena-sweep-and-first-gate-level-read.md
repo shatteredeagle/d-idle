@@ -1,7 +1,7 @@
 ---
 id: TASK-1714
 title: 'necroarena: Necromancer Andariel arena sweep and first gate-level read'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-04T22:00:00Z'
@@ -42,3 +42,5 @@ Why: the first Necromancer Andariel gate level is a hypothesis (docs/research/ne
 - [ ] #2 the doc says whether the arena hero is faithful (kit, stats and skills as staged runs) or the result is direction only; no gate number is written into data by this card
 - [ ] #3 the controls line is filled (checklist of docs/process/variable-control.md) and writes after start is stated
 <!-- AC:END -->
+
+remaining: sweep run and written up: levels, seeds, merc, retreat arm, kill rate per cell, deaths, mana and pot; the doc says whether the arena hero is faithful (kit, stats and skills as staged runs) or the result; the controls line is filled (checklist of docs/process/variable-control.md) and writes after start i. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 11 days (limit 3), not in the merge queue; set In Progress when work restarts.)

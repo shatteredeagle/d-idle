@@ -1,7 +1,7 @@
 ---
 id: TASK-248
 title: 'awaydrill: 4-hour away run and return-screen read'
-status: Done
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-11-10T16:55:00Z'
@@ -19,6 +19,7 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: one 4-hour unattended run; return screen read in under 3 minutes and 3 or more policies set from it (absorbs T."
 ---
 
 ## Description

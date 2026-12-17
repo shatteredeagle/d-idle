@@ -1,7 +1,7 @@
 ---
 id: TASK-2300
 title: 'kolbotlane2: no-regression arena for the Kolbot idea rules'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-05T21:30:00Z'
@@ -39,3 +39,5 @@ Why: TODO. Done when: TODO.
 - [x] #1 seeds registered before any run
 - [ ] #2  Paladin and Sorceress clvl 18 gate cell, 8 seeds per arm, runner judged, writes after start 0
 <!-- AC:END -->
+
+remaining: Paladin and Sorceress clvl 18 gate cell, 8 seeds per arm, runner judged, writes after start 0. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 11 days (limit 3), not in the merge queue; set In Progress when work restarts.)

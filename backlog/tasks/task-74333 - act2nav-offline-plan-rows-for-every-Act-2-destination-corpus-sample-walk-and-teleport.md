@@ -1,7 +1,7 @@
 ---
 id: TASK-74333
 title: 'act2nav: offline plan rows for every Act 2 destination (corpus sample, walk and teleport)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T18:34:00Z'
@@ -17,8 +17,9 @@ no_milestone: "tests only, no bot change"
 branch: agent/act2nav
 lane: next
 verified: U
-controls: TODO
+controls: "n/a: no new measured run; status set from the card and git (board-close sweep 2026-12-17)"
 result: "Offline only, not verified live. internal/nav/act2plan_test.go: 4 tests over the committed 20-seed sample; Paladin walk and Sorceress teleport plan rows for town NPCs, sewers, halls, maggot, claw viper, palace, canyon, true tomb, arcane; routes; waypoint slots. 4 mutations fail it. Walks needing doors (Maggot, tombs) are U: the sample has no door objects. Class-specific data: the movement profile only."
+evidence: "merged to main, merge commit 5da6da144 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "internal/nav/act2plan_test.go"
 exclusive: []

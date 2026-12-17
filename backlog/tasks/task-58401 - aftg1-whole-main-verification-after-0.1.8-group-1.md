@@ -1,7 +1,7 @@
 ---
 id: TASK-58401
 title: 'aftg1: whole-main verification after 0.1.8 group 1'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T13:46:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Whole main 42089179a: vet, race, effcfg (bfaf8094fdc6), hygiene PASS; go test FAIL in cmd/didlebundle (9 tests) and deploy/d2d-container TestBundle, likely host temp-path length; ship digest 6dc72a03bfc4. Not live."
+evidence: "merged to main, merge commit ad67d34ca (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

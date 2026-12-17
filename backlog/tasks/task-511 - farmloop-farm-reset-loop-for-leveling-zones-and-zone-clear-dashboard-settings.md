@@ -1,7 +1,7 @@
 ---
 id: TASK-511
 title: 'farmloop: farm reset loop for leveling zones and zone clear dashboard settings'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-15T17:04:00Z'
@@ -25,7 +25,7 @@ owns:
   - "docs/farmloop.md"
 exclusive: []
 contracts: []
-result: "Farm loop built, shipped OFF (calibrated model +2.5 percent, prior +8, steep +16, never a loss with the value rule); /api/zoneclear and the opt-in zoneclear panel added; offline tests only, not verified live, fit-check fixtures not run (needs Chromium) closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here."
+result: "Farm loop built, shipped OFF (calibrated model +2.5 percent, prior +8, steep +16, never a loss with the value rule); /api/zoneclear and the opt-in zoneclear panel added; offline tests only, not verified live, fit-check fixtures not run (needs Chromium) closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check 30 minutes in Cold Plains with bot.farmReset 1 (not run)."
 lane: next
 ---
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-699
 title: 'countess: walk to her known spawn when the preset and hint fail on d2d'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-20T19:34:00Z'
@@ -23,7 +23,7 @@ owns:
   - "docs/probes/provingground-countess-2026-11-20.md"
 exclusive: []
 contracts: []
-result: "Unit-tested only (go test -race -count=20 ./internal/boss). Live: NOT verified; act1.forgotten.countess was RED/BLOCKED on the builder (potion guard, record not observed), no determinism pair. level 25 levelmap lists no chest 580. See the probe doc. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: "Unit-tested only (go test -race -count=20 ./internal/boss). Live: NOT verified; act1.forgotten.countess was RED/BLOCKED on the builder (potion guard, record not observed), no determinism pair. level 25 levelmap lists no chest 580. See the probe doc. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: act1.forgotten.countess GREEN Paladin 11 and Sorceress 3 on the builder (CHEATED setup, mechanics only)."
 lane: next
 ---
 

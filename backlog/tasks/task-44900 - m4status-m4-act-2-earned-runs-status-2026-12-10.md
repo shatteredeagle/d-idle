@@ -1,7 +1,8 @@
 ---
 id: TASK-44900
 title: 'm4status: M4 Act 2 earned runs status 2026-12-10'
-status: To Do
+status: Done
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-10T22:45:00Z'
@@ -21,6 +22,7 @@ owns:
 exclusive: []
 contracts: []
 result: "read-only status of the M4 Act 2 earned runs at 17:41 EST; both stopped in Act 1 town (Parked), neither reached Act 2; not verified live by this card (read-only log reads)"
+evidence: "merged to main, merge commit e7f082687 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

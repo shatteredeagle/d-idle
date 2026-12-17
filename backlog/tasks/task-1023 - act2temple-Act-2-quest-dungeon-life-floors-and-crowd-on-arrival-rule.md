@@ -1,7 +1,7 @@
 ---
 id: TASK-1023
 title: 'act2temple: Act 2 quest dungeon life floors and crowd-on-arrival rule'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-26T20:00:00Z'
@@ -26,7 +26,7 @@ owns:
   - "internal/combat/crowd.go"
 exclusive: []
 contracts: []
-result: "Act 2 quest dungeon road rows now carry life floors (Sewers, Halls of the Dead, Claw Viper Temple, Maggot Lair, Palace Cellar, Ancient Tunnels; SME ballparks, S and U), and an arrival crowd row (14 hostiles within 8 subtiles in the first 60 s in the Halls, Claw Viper Temple and Maggot Lair levels) makes the fighter open a portal at once with no retreat walk. Unit tested, gate green on the builder, not verified live. The drill run on the old code showed 19 to 21 hostiles 12 s into the walk, not a kill 1 s after arrival; the run with the new rule is not done (the worker host stopped answering labrun). Build-specific: none, rows are data keyed by archetype. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here."
+result: "Act 2 quest dungeon road rows now carry life floors (Sewers, Halls of the Dead, Claw Viper Temple, Maggot Lair, Palace Cellar, Ancient Tunnels; SME ballparks, S and U), and an arrival crowd row (14 hostiles within 8 subtiles in the first 60 s in the Halls, Claw Viper Temple and Maggot Lair levels) makes the fighter open a portal at once with no retreat walk. Unit tested, gate green on the builder, not verified live. The drill run on the old code showed 19 to 21 hostiles 12 s into the walk, not a kill 1 s after arrival; the run with the new rule is not done (the worker host stopped answering labrun). Build-specific: none, rows are data keyed by archetype. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: drill.act2.amulet repeat 3 on the worker host."
 ---
 
 ## Description

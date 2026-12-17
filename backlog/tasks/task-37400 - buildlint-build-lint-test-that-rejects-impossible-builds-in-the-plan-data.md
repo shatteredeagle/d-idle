@@ -1,7 +1,7 @@
 ---
 id: TASK-37400
 title: 'buildlint: a build lint test that rejects impossible builds in the plan data'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T18:00:00Z'
@@ -22,6 +22,7 @@ owns:
 exclusive:
 contracts: []
 result: "internal/buildlint checks every plan table of every class for skill point budget (B1), required level (B2), prerequisites (B3), skill exists/class/max 20 (B4), stat budget (B5), class default (B6) and references (B7); TestPlanDataHasNoNewViolations fails on any violation not in internal/buildlint/allowlist.json (and on stale entries). go run ./cmd/buildlint prints the table. Today: 0 violations in all 71 tables, so the allowlist is empty. No data file changed, effcfg --app --check bfaf8094fdc6. Not verified live (no game needed). Stat-minimum warnings for kit are not implemented (plan rows carry no kit)."
+evidence: "merged to main, merge commit b2276a118 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

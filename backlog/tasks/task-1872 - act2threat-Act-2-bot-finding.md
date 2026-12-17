@@ -1,7 +1,8 @@
 ---
 id: TASK-1872
 title: 'act2threat: Act 2 runners and shooter peak: runnerAIs lists Act 1 AIs only, ShooterPeak reads percent columns'
-status: Proposed
+status: Verify
+verified: offline
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
@@ -26,6 +27,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Runs() now reads the monstats Run column (or Flying), no AI name list; ShooterPeakPct raises the percent-column peak to the missile and skill record sizes (new ShooterPeakRecords, unknown names error naming the row). Offline tests only (combat package); NOT verified live (nothing verified live); one bot-package failure, TestCorpseResetAfterFailedTriesAndTakenInTown, passed alone on rerun; real Run values and base-level record damage (monster skill level scaling) unverified. Build-flexibility: pure data, build-independent."
+evidence: "merged to main, merge commit 94c27078b (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

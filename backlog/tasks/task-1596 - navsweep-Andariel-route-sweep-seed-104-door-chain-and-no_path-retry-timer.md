@@ -1,7 +1,7 @@
 ---
 id: TASK-1596
 title: 'navsweep: Andariel route sweep, seed 104 door chain and no_path retry timer'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:48:00Z'

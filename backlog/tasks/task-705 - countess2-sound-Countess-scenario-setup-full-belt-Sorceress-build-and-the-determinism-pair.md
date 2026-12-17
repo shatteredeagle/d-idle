@@ -3,7 +3,7 @@ id: TASK-705
 title: >-
   countess2: sound Countess scenario setup (full belt, Sorceress build) and the
   determinism pair
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-21T00:34:00Z'
@@ -15,7 +15,7 @@ milestone: m-16
 dependencies: []
 priority: medium
 ordinal: 338000
-result: "setup fixed (Light potions, town.spareKeep 30, own Sorceress scenario with the fire build; V builder job 20261120-203007-6700). Paladin RED (reaches Tower Cellar 5; the Spawns walk resolves to one blocked click; Countess not found), Sorceress BLOCKED (mana potions used up, 35 max mana). Determinism pairs NOT run. CHEATED setup, mechanics only. closecards3 Remaining (live): #2, #3 need the live game, a browser or a worker-host run; not verified here."
+result: "setup fixed (Light potions, town.spareKeep 30, own Sorceress scenario with the fire build; V builder job 20261120-203007-6700). Paladin RED (reaches Tower Cellar 5; the Spawns walk resolves to one blocked click; Countess not found), Sorceress BLOCKED (mana potions used up, 35 max mana). Determinism pairs NOT run. CHEATED setup, mechanics only. closecards3 Remaining (live): #2, #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Paladin and Sorceress GREEN on the builder (CHEATED mechanics)."
 card: "countess2"
 owns:
   - "tools/provingground/scenarios/act1.json"

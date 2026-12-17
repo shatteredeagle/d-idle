@@ -1,7 +1,7 @@
 ---
 id: TASK-46800
 title: 'nophone: d2d never gets a crash-report flag or a SENTRY env'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-10T20:00:00Z'
@@ -25,6 +25,8 @@ owns:
 exclusive: []
 contracts: []
 result: "d2dinput.ScrubCrashEnv drops SENTRY_* and D2D_CRASH_NOTES from the env of the d2d child (Process.Start) and from the bundle plan env. Tests: TestStartScrubsSentryEnv (fake d2d dumps its env; red before: 'd2d child env carries SENTRY_'), TestBundleNeverEnablesCrashReports (red before: 'd2bot env carries SENTRY_DSN=x'; also pins D2DArgs without --send-crash-reports/--enable-crash-test), TestScrubCrashEnv. Not verified live. Guard 3 (empty launcher DSN) lives only in the private d2d fork (apps/launcher/CMakeLists.txt:17-19, option D2D_SENTRY_DSN, non-empty cache default); fork patch for the owner: change that line's default value to an empty string, i.e. set(D2D_SENTRY_DSN \"\" CACHE STRING ...); commit and push to the private remote the same day."
+verified: offline
+evidence: "merged on origin/main, commit 5266adbdb (Merge agent/w-nophone: Merge branch 'main' into nophone); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description
