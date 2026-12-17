@@ -25,10 +25,20 @@ type BossGate struct {
 // BRKnobs are the Blood Raven gate numbers (Tuning.Boss.BR*); a zero field takes the default below.
 type BRKnobs struct{ CasterLevel, MeleeLevel, Potions, ManaPotions, TPCharges, Gold int }
 
-// Blood Raven defaults (docs/sme/blood-raven-caster.md section 7; U: judgment). Same values as env.DefaultBossTuning.
+// Blood Raven defaults: the SoloLeveling setup (SL, owner order 2026-12-17, card sleconkit): SL tests nothing about kit
+// before her (only "Normal and not done", Globals.js 225-229, S prior art), a town trip comes on an empty belt only. So the
+// kit and gold counts are 0 (not asked) and the level floor is the boss script's own (internal/boss/act1.go MinLevel 6).
+// The survival margin of the board and the in-fight ladder are untouched. Same values as env.DefaultBossTuning; the old
+// numbers (11, 8, 4, 4, 2, 250; docs/sme/blood-raven-caster.md section 7, U: judgment) come back through the boss.br* knobs.
 const (
-	brCasterLevel, brMeleeLevel, brPotions, brManaPotions, brTPCharges, brGold = 11, 8, 4, 4, 2, 250
+	brCasterLevel, brMeleeLevel, brPotions, brManaPotions, brTPCharges, brGold = 6, 6, 0, 0, 0, 0
 )
+
+// brClassRow is the class row of w; an unknown class was refused when the World was built, so the error is dropped here.
+func brClassRow(w World) env.BRClassFloor {
+	f, _ := env.BRClassFloorFor(w.BRClass)
+	return f
+}
 
 func orDef(v, d int) int {
 	if v <= 0 {
@@ -43,6 +53,9 @@ func brFloor(w World) int {
 	if w.BRHigh {
 		f = orDef(w.BR.CasterLevel, brCasterLevel)
 	}
+	if w.BRHigh {
+		f = max(f, brClassRow(w).CasterLevel)
+	}
 	return max(f, w.BRWaitLevel)
 }
 
@@ -50,15 +63,16 @@ func brFloor(w World) int {
 // a chores trip, missing gold by farming.
 func brShort(w World) string {
 	k := w.BR
+	manaPots := max(orDef(k.ManaPotions, brManaPotions), brClassRow(w).ManaPotions)
 	switch {
 	case w.Potions < orDef(k.Potions, brPotions):
 		return fmt.Sprintf("%d healing potions < %d", w.Potions, orDef(k.Potions, brPotions))
-	case !w.HasTP:
+	case !w.HasTP && orDef(k.TPCharges, brTPCharges) > 0: // 0 charges asked = no portal needed (the SL default)
 		return "no town portal"
 	case w.TPKnown && w.TPCharges < orDef(k.TPCharges, brTPCharges):
 		return fmt.Sprintf("%d portal charges < %d", w.TPCharges, orDef(k.TPCharges, brTPCharges))
-	case w.Caster && w.ManaPotions < orDef(k.ManaPotions, brManaPotions):
-		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, orDef(k.ManaPotions, brManaPotions))
+	case w.Caster && w.ManaPotions < manaPots:
+		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, manaPots)
 	}
 	return ""
 }

@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/boss"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/task"
@@ -374,6 +375,10 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 	w.BoardSM = r.questBoardOn()
 	bt := r.e.Tune.Boss
 	w.BRHigh = p.Class == d2.Sorceress || p.Class == d2.Druid || p.Class == d2.Amazon
+	if _, err := env.BRClassFloorFor(p.Class.String()); err != nil {
+		return task.World{}, err
+	}
+	w.BRClass = p.Class.String()
 	w.BR = task.BRKnobs{CasterLevel: bt.BRCasterLevel, MeleeLevel: bt.BRMeleeLevel, Potions: bt.BRPotions, ManaPotions: bt.BRManaPotions, TPCharges: bt.BRTPCharges, Gold: bt.BRGold}
 	w.BRWaitLevel = l.br.waitLvl
 	if g := r.gearVerdict(s); g.Gated {

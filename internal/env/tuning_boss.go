@@ -1,5 +1,7 @@
 package env
 
+import "fmt"
+
 // DefaultAndarielMinLevel is the character level at which the campaign lets the bot try Andariel in Normal (the one
 // source of truth: internal/task, internal/boss and plandata runs.json read it or are tested against it).
 // U: a judgment from docs/sme/pace-tables.md s5.2 (humans kill her at clvl 14 to 18) and docs/plan/code-reality.md
@@ -43,9 +45,31 @@ func (b BossTuning) AndarielLowFloor() int {
 	return b.AndarielMinLevel
 }
 
+// BRClassFloor is the per-class Blood Raven minimum on top of the boss.br* knobs (the larger of the two counts).
+// Class data: the Sorceress died at clvl 6 to 8 on her (docs/research/blood-raven-sorc-2026-12-17.md, S evidence).
+type BRClassFloor struct{ CasterLevel, ManaPotions int }
+
+// brClassFloors lists every class the bot plays; a zero row adds nothing to the knobs.
+var brClassFloors = map[string]BRClassFloor{
+	"Amazon": {}, "Sorceress": {CasterLevel: 10, ManaPotions: 3}, "Necromancer": {}, "Paladin": {},
+	"Barbarian": {}, "Druid": {}, "Assassin": {},
+}
+
+// BRClassFloorFor returns the row of a class name ("" = no class row, for a bare World); an unknown name is an error.
+func BRClassFloorFor(class string) (BRClassFloor, error) {
+	if class == "" {
+		return BRClassFloor{}, nil
+	}
+	f, ok := brClassFloors[class]
+	if !ok {
+		return BRClassFloor{}, fmt.Errorf("env: no Blood Raven class row for class %q", class)
+	}
+	return f, nil
+}
+
 func DefaultBossTuning() BossTuning {
-	return BossTuning{Behaviour: 1, HoldRings: 1, PullHold: 1, RestockVisit: 1, MercShare: 1, AndarielHold: 1, BRCasterLevel: 11, BRMeleeLevel: 8, BRPotions: 4, BRManaPotions: 4,
-		BRTPCharges: 2, BRGold: 250, BRMaxRetreats: 2}
+	return BossTuning{Behaviour: 1, HoldRings: 1, PullHold: 1, RestockVisit: 1, MercShare: 1, AndarielHold: 1, BRCasterLevel: 6, BRMeleeLevel: 6, BRPotions: 0, BRManaPotions: 0,
+		BRTPCharges: 0, BRGold: 0, BRMaxRetreats: 2}
 }
 
 func bossKnobs() []Knob {
@@ -70,18 +94,18 @@ func bossKnobs() []Knob {
 			Desc: "[dark-launch] 1: the campaign's Andariel wall (task.BossGate) also wants the class row of internal/plandata/actgates.json: its level (merc or not, the no-retreat level when the staged retreat is off), its healing potion count and its antidotes, whichever is higher than the floor knobs and the flat 4 potions. A class without a row holds the quest with a reason that names it. 0: the floor knobs (boss.andarielMinLevel*, class row of boss_levels.go) and 4 potions only (diagnosis docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md, P3)."},
 		{Key: "boss.andarielHold", Label: "Andariel: no unattended attempt yet", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the board-off campaign (quests.board 0) does not enter Andariel unattended (log: boss: held for andariel (unattended hold ...)) until the throwaway fight of card m3-andariel has won once; the level farms instead. With quests.board on (the default) it has no effect: the board starts her itself when the act gate holds. Attended runs (bossrun) are not affected. ADR 0011 gate 3."},
-		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 11, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Character level a Sorceress, Druid or Amazon needs before the campaign attempts Blood Raven (the free Rogue). SME: below 8 it is a death trap, 11 with the kit is the first clean try for a no-merc caster (SME 2026-12-12: 9 is two levels early; Paladin keeps 8)."},
-		{Key: "boss.brMeleeLevel", Label: "Blood Raven floor (Necro/melee)", Unit: "levels", Default: 8, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Same floor for the Necromancer (skeletons and Clay Golem do physical damage, her 0 percent resist) and the melee classes."},
-		{Key: "boss.brPotions", Label: "Blood Raven healing potions", Unit: "count", Default: 4, Min: 2, Max: 8, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Healing potions (belt and pack) the kit needs before each Blood Raven attempt."},
-		{Key: "boss.brManaPotions", Label: "Blood Raven mana potions (caster)", Unit: "count", Default: 4, Min: 1, Max: 6, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Mana potions a caster needs before each Blood Raven attempt (she resists every element by half: a mana race)."},
-		{Key: "boss.brTPCharges", Label: "Blood Raven town portal charges", Unit: "count", Default: 2, Min: 1, Max: 5, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Town portal tome charges or scrolls needed before each attempt. The bot cannot read charges yet (U), then any portal counts."},
-		{Key: "boss.brGold", Label: "Blood Raven gold reserve", Unit: "gold", Default: 250, Min: 0, Max: 1500, HigherIsBetter: true, NoHandicap: true,
-			Desc: "Gold needed at each attempt: a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first."},
+		{Key: "boss.brCasterLevel", Label: "Blood Raven floor (Sorc/Druid/Ama)", Unit: "levels", Default: 6, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
+			Desc: "Character level a Sorceress, Druid or Amazon needs before the campaign attempts Blood Raven (the free Rogue). 6 = the boss script floor (internal/boss/act1.go), the SoloLeveling setup (it tests no level; owner order 2026-12-17, card sleconkit); the old value was 11. SME: below 8 it is a death trap, 11 with the kit is the first clean try for a no-merc caster (SME 2026-12-12: 9 is two levels early; Paladin keeps 8)."},
+		{Key: "boss.brMeleeLevel", Label: "Blood Raven floor (Necro/melee)", Unit: "levels", Default: 6, Min: 6, Max: 14, HigherIsBetter: true, NoHandicap: true,
+			Desc: "Same floor (old default 8; SL alignment, card sleconkit) for the Necromancer (skeletons and Clay Golem do physical damage, her 0 percent resist) and the melee classes."},
+		{Key: "boss.brPotions", Label: "Blood Raven healing potions", Unit: "count", Default: 0, Min: 0, Max: 8, HigherIsBetter: true, NoHandicap: true,
+			Desc: "Healing potions (belt and pack) the kit needs before each Blood Raven attempt. 0 = not asked (SoloLeveling setup, card sleconkit; the old default was 4)."},
+		{Key: "boss.brManaPotions", Label: "Blood Raven mana potions (caster)", Unit: "count", Default: 0, Min: 0, Max: 6, HigherIsBetter: true, NoHandicap: true,
+			Desc: "Mana potions a caster needs before each Blood Raven attempt (she resists every element by half: a mana race). 0 = not asked (SoloLeveling setup, card sleconkit; the old default was 4)."},
+		{Key: "boss.brTPCharges", Label: "Blood Raven town portal charges", Unit: "count", Default: 0, Min: 0, Max: 5, HigherIsBetter: true, NoHandicap: true,
+			Desc: "Town portal tome charges or scrolls needed before each attempt; 0 = not asked, not even a portal (SoloLeveling setup, card sleconkit; the old default was 2). The bot cannot read charges yet (U), then any portal counts."},
+		{Key: "boss.brGold", Label: "Blood Raven gold reserve", Unit: "gold", Default: 0, Min: 0, Max: 1500, HigherIsBetter: true, NoHandicap: true,
+			Desc: "Gold needed at each attempt (0 = not asked, SoloLeveling setup, card sleconkit; the old default was 250): a retreat trip refills potions and a portal, and an empty purse made G1 attempt 8 drain its gold. Below it the character levels and farms first."},
 		{Key: "boss.brMaxRetreats", Label: "Blood Raven retreats per attempt", Unit: "count", Default: 2, Min: 1, Max: 4, HigherIsBetter: false, NoHandicap: true,
 			Desc: "Retreats to the entry (drink, regroup) one attempt may use. The last one ends the attempt with a town portal; the next attempt waits for more levels."},
 		{Key: "boss.preAntidotes", Label: "Boss fight: antidotes drunk before the pull", Unit: "count", Default: 0, Min: -1, Max: 9, HigherIsBetter: false, NoHandicap: true,
