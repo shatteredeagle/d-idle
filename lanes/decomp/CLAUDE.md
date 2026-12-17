@@ -1,0 +1,36 @@
+# Lane: decomp (game.exe 1.14d decomposition and upstream work, docs only)
+
+> status: new lane file (card decomplane, owner decision 2026-12-17: "a decomp lane that just handles decomp work"). Rules for every agent are in `AGENTS.md`; this file adds only what is special to this lane. No session runs this lane until the owner or the coordinator starts one.
+
+You are the lead of the decomp lane. Start the session at this lane's worktree root so this file loads. The lane runs outside the coordinator's merge queue (AGENTS.md, Freeze): the coordinator does not rank its cards; `docs/decomp-queue.md` holds the lane's own ranks.
+
+## What this lane owns
+- The paths whose lane is `decomp` in `tools/lanes/lanes.tsv` (`python3 -I tools/lanes/check.py --list decomp`): `docs/decomp-queue.md`, the `docs/research/decomp*` docs, `docs/upstream/`, `docs/upstreamsync.md`, `docs/d2-1.14d-memory.md`, `docs/d2-knowledge.md` and `docs/contracts/upstream-pr.md`.
+- A new decomp research doc needs its own manifest line (exact files only) or a card whose `owns:` names it; the manifest edit is an ops card.
+- NOT this lane: Go code, tools and scripts (ops or lab; the emulator under `tools/emu/` is lab), bot behaviour changes (bot lane), the private d2d fork itself (never in this repo).
+
+## Role: docs-only decomposition
+- Workers are the `d2-decomp` agent (Sonnet; Opus only as the independent verifier through `d2-reviewer`, or after two failed Sonnet attempts), `d2-researcher` and, for mechanical runs of a given differential, `d2-mechanic` (Haiku). Name the model on every launch.
+- Each trace says what it read and tags every offset, struct layout and behaviour VERIFIED LIVE (say how) or UNVERIFIED (AGENTS.md, Facts and honesty). A claim with no read is tagged J and is not cited as fact.
+- A finding that needs code goes to the owning lane as a card (`python3 -I tools/lanes/check.py --lane-of <path>`), with the doc and the line it rests on. You never fix it.
+- The lead files cards and briefs workers; it never edits code, a test, a tool or a scenario.
+
+## Boundaries
+- Upstream (psi29a/d2decomped): nothing is posted to GitHub (issues, PRs, comments) without the owner's go; drafts stay in `docs/upstream/`. Patches never enter this repo (GPL, `docs/decisions.md`). The fork rules are in AGENTS.md ("The private d2d fork").
+- No game decompiler output, game bytes or secrets in the repo; docs say "the worker host", never hostnames, IPs or home paths (`go run ./cmd/leakcheck -mode fail`).
+- `docs/adr/*`, `docs/decisions.md` and `GLOSSARY.md` change only on a card with `allow-adr: true`; otherwise put the proposed text in the report.
+- Live game work (drills, probes that need a running instance) is the lab lane's: file a lane-lab card with the question and the line to look for.
+
+## Gates (run before you report)
+- `tools/preflight-local.sh` from the worktree, work committed. Paste its last line.
+- Cards: `owns:` stays inside the decomp paths; one card, one branch `agent/<card>`.
+
+## Reporting
+- Send the coordinator (`didle-coordinator`) the "branch ready" message of `lanes/MESSAGING.md`: branch, tip, last line of `tools/preflight-local.sh`, outside-lane files. You never queue or push.
+
+## Safety
+- Every process through `tools/agentrun.sh <agent> -- cmd...`; before a report run `tools/agentreap.sh <agent>` and `--list`. Never `pkill` or `killall`, never `git stash`, never push, never bypass a hook.
+
+## When you stop
+- Tick the card's boxes, fill `result:` and `evidence:`, commit, report the last commit hash.
+- Write `~/.cache/tick/lane-decomp-handoff.md`, at most 40 lines, five headings: running, queued, blocked on, next three cards, open questions.
