@@ -154,6 +154,7 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
+| mbrun | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p1b-clock | proposed | - | `docs/probes/sr-p1b-clock.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p2-loader | proposed | - | `docs/probes/sr-p2-loader.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -217,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c837c017c 12-17 13:41 `Merge agent/mbrun: Merge branch 'main' into mbrun` (mbrun)
+- 692a5f98e 12-17 13:39 `Merge branch 'main' into mbrun` (-)
 - 2308c0f3a 12-17 12:43 `Merge agent/board-srcards: Merge branch 'main' into board-srcards` (board-srcards)
 - 4f95e1054 12-17 12:41 `Merge branch 'main' into board-srcards` (-)
 - 0e7e2bafd 12-17 12:36 `Merge agent/srp1a: Merge branch 'main' into srp1a` (srp1a)
@@ -225,6 +228,4 @@
 - e59a7f17e 12-17 12:24 `Merge branch 'main' into buildselcode` (-)
 - efe6b5905 12-17 12:24 `Merge agent/srdesign: Merge branch 'main' into srdesign` (srdesign)
 - 4cc0a6dfa 12-17 12:22 `Merge branch 'main' into srdesign` (-)
-- 873de86c4 12-17 12:22 `Merge agent/scenariorunner: Merge branch 'main' into scenariorunner` (scenariorunner)
-- 894ca3d8b 12-17 12:20 `Merge branch 'main' into scenariorunner` (-)
 <!-- statusgen:end -->
