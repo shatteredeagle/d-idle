@@ -1,10 +1,11 @@
 ---
 id: TASK-74941
 title: 'slecongates: audit of our Act 1 gates and kits vs SoloLeveling, keep/drop'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:19:00Z'
+updated_date: '2026-12-17T16:47:00Z'
 labels:
   - docs
   - research

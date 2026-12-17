@@ -158,7 +158,6 @@
 | decompstanding | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| slecongates | proposed | - | `docs/research/slecon-gates-audit.md` | - |
 | verifymatrix | proposed | - | `docs/probes/verify-matrix-2026-12-17.md` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
