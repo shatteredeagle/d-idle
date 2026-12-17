@@ -156,7 +156,7 @@
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
-| sr-p1b-clock | proposed | - | `docs/probes/sr-p1b-clock.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p1b-clock | in-progress | - | `docs/probes/sr-p1b-clock.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p2-loader | proposed | - | `docs/probes/sr-p2-loader.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p4-driver | proposed | - | `docs/probes/sr-p4-driver.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -219,6 +219,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b1307ee5d 12-17 14:54 `Merge agent/sr-p1b-clock: Merge branch 'main' into sr-p1b-clock` (sr-p1b-clock)
+- 14ca42438 12-17 14:52 `Merge branch 'main' into sr-p1b-clock` (-)
 - ccd0cce8b 12-17 14:51 `Merge agent/sr-p0-merge: Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (sr-p0-merge)
 - 859edc025 12-17 14:40 `Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (-)
 - 362ae7aab 12-17 14:36 `Merge agent/detmb: detmb: lab card for the monster-block determinism hashes` (detmb)
@@ -227,6 +229,4 @@
 - c837c017c 12-17 13:41 `Merge agent/mbrun: Merge branch 'main' into mbrun` (mbrun)
 - 692a5f98e 12-17 13:39 `Merge branch 'main' into mbrun` (-)
 - 2308c0f3a 12-17 12:43 `Merge agent/board-srcards: Merge branch 'main' into board-srcards` (board-srcards)
-- 4f95e1054 12-17 12:41 `Merge branch 'main' into board-srcards` (-)
-- 0e7e2bafd 12-17 12:36 `Merge agent/srp1a: Merge branch 'main' into srp1a` (srp1a)
 <!-- statusgen:end -->
