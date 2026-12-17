@@ -9,6 +9,7 @@ updated_date: '2026-12-10T12:00:00Z'
 labels:
   - docs
   - research
+  - lane-bot
 milestone: m-16
 dependencies: []
 priority: low

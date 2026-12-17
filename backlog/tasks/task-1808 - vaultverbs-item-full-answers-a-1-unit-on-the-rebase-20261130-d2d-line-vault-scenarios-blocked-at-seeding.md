@@ -11,6 +11,7 @@ updated_date: '2026-12-05T17:18:00Z'
 labels:
   - d2d
   - bug
+  - lane-core
 dependencies: []
 priority: medium
 ordinal: 759000

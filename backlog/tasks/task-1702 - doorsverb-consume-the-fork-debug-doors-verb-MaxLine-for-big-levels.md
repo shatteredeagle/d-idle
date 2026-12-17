@@ -10,6 +10,7 @@ labels:
   - bot
   - probe
   - unverified-live
+  - lane-core
 dependencies: []
 priority: high
 ordinal: 738000

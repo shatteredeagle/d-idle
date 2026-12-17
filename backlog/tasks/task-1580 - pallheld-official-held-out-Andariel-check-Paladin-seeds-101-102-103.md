@@ -10,6 +10,7 @@ labels:
   - d2d
   - probe
   - unverified-live
+  - lane-lab
 dependencies: []
 priority: high
 ordinal: 724000
