@@ -215,7 +215,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4c200ba37 12-17 11:33 `Merge agent/board-decisions4: Merge branch 'main' into board-decisions4` (board-decisions4)
 - 3411ae88a 12-17 11:33 `Merge agent/agentspr: Merge branch 'main' into agentspr` (agentspr)
+- d66451d62 12-17 11:32 `Merge branch 'main' into board-decisions4` (-)
 - 42a7ea183 12-17 11:32 `Merge branch 'main' into agentspr` (-)
 - 635c57caf 12-17 11:28 `Merge agent/packinv: Merge branch 'main' into packinv` (packinv)
 - e31b63217 12-17 11:27 `Merge agent/board-doneopen: Merge branch 'main' into board-doneopen` (board-doneopen)
@@ -223,6 +225,4 @@
 - cafe93599 12-17 11:26 `Merge branch 'main' into board-doneopen` (-)
 - 8b69d0d36 12-17 11:25 `Merge agent/board-stale: Merge branch 'main' into board-stale` (board-stale)
 - 52b88b5a4 12-17 11:25 `Merge agent/board-close: Merge branch 'main' into board-close` (board-close)
-- 3c0e10e4e 12-17 11:24 `Merge branch 'main' into board-stale` (-)
-- c97435ebb 12-17 11:23 `Merge branch 'main' into board-close` (-)
 <!-- statusgen:end -->
