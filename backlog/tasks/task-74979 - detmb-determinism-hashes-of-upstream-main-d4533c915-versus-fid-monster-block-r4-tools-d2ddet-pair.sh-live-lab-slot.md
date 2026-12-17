@@ -14,7 +14,7 @@ priority: medium
 ordinal: 68980000
 card: "detmb"
 no_milestone: "decomp standing mode, owner decision 2026-12-17"
-branch: agent/detmb
+branch: agent/detmb-note
 lane: next
 verify: live
 verified: U
