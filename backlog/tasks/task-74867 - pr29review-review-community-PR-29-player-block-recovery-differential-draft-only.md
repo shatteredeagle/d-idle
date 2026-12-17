@@ -1,7 +1,7 @@
 ---
 id: TASK-74867
 title: 'pr29review: review community PR 29 (player block recovery differential), draft only'
-status: To Do
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-17T14:44:00Z'
@@ -23,6 +23,7 @@ owns:
   - "docs/research/pr29-review.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-17 15:00'
 ---
 
 ## Description

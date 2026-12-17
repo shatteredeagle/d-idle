@@ -273,8 +273,7 @@
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | brokehero2 | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
-| decomplane | proposed | - | `backlog/config.yml`<br>`tools/lanes/lanes.tsv`<br>`tools/lanes/check.py`<br>`tools/backlog/check.py`<br>`docs/backlog-howto.md`<br>`lanes/decomp/CLAUDE.md` | - |
-| epicnolane | proposed | - | `docs/backlog-howto.md`<br>`tools/backlog/test_check.py` | - |
+| pr29review | queued | - | `docs/research/pr29-review.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

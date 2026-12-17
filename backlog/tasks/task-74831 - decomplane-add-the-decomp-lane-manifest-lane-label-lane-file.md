@@ -1,11 +1,11 @@
 ---
 id: TASK-74831
 title: 'decomplane: add the decomp lane (manifest, lane label, lane file)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T14:31:00Z'
-updated_date: '2026-12-17T14:31:00Z'
+updated_date: '2026-12-17T15:00:00Z'
 labels:
   - ops
   - chore
