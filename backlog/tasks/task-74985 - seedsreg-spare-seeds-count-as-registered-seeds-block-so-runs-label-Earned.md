@@ -1,10 +1,11 @@
 ---
 id: TASK-74985
 title: 'seedsreg: spare seeds count as registered (seeds block) so runs label Earned'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T21:12:00Z'
+updated_date: '2026-12-17T21:37:00Z'
 labels:
   - bot
   - bot-fix
