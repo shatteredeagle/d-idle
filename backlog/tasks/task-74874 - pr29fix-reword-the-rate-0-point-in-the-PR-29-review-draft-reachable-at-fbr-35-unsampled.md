@@ -3,11 +3,11 @@ id: TASK-74874
 title: >-
   pr29fix: reword the rate<=0 point in the PR 29 review draft (reachable at fbr
   -35, unsampled)
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:22:00Z'
-updated_date: '2026-12-17T15:36:00Z'
+updated_date: '2026-12-17T16:02:00Z'
 labels:
   - docs
   - research

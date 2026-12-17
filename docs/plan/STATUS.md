@@ -271,7 +271,7 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
-| brokehero2 | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
+| brokehero2 | queued | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
@@ -335,14 +335,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0903afb1a 12-17 11:00 `Merge agent/reconruns: Merge branch 'main' into reconruns` (reconruns)
+- 1fd349f0e 12-17 11:00 `Merge agent/libd2probe: Merge branch 'main' into libd2probe` (libd2probe)
+- 8878ab97a 12-17 11:00 `Merge agent/monguide: Merge branch 'main' into monguide` (monguide)
+- 9e28e3c44 12-17 10:57 `Merge branch 'main' into reconruns` (-)
+- cccaccf02 12-17 10:57 `Merge branch 'main' into libd2probe` (-)
+- 90b18e387 12-17 10:57 `Merge branch 'main' into monguide` (-)
 - bb0d68b9d 12-17 10:48 `Merge agent/d2mooaip: Merge branch 'main' into d2mooaip` (d2mooaip)
 - ca8861089 12-17 10:48 `Merge agent/pr29fix: Merge branch 'main' into pr29fix` (pr29fix)
 - 68491ad60 12-17 10:48 `Merge agent/board-slecon: Merge branch 'main' into board-slecon` (board-slecon)
 - 7ef303dcb 12-17 10:45 `Merge branch 'main' into d2mooaip` (-)
-- 318671e42 12-17 10:45 `Merge branch 'main' into pr29fix` (-)
-- f2e53250e 12-17 10:45 `Merge branch 'main' into board-slecon` (-)
-- 13e72baf9 12-17 10:33 `Merge agent/anchornote: Merge branch 'main' into anchornote` (anchornote)
-- af85ac65b 12-17 10:32 `Merge branch 'main' into anchornote` (-)
-- 8464c574f 12-17 10:29 `Merge agent/reconintake: Merge branch 'main' into reconintake` (reconintake)
-- fe2d9db52 12-17 10:29 `Merge agent/board-pr29: Merge branch 'main' into board-pr29` (board-pr29)
 <!-- statusgen:end -->
