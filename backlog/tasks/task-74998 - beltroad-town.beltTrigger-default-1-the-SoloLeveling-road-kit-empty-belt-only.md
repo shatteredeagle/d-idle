@@ -28,6 +28,8 @@ owns:
   - "internal/bot/sweep2_test.go"
   - "internal/bot/outcome_hold_test.go"
   - "internal/bot/kitplan_test.go"
+  - "internal/bot/fakes_test.go"
+  - "internal/town/town_test.go"
 exclusive: []
 contracts: []
 ---
@@ -37,6 +39,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Why: TODO. Done when: TODO.
 owns widened, approved by the coordinator 2026-12-17 (three internal/bot tests pin the old count gates; each rig sets Town.BeltTrigger = 0).
+owns widened, approved by the coordinator 2026-12-17 (shared rig builders newRig and newRigAt set Town.BeltTrigger = 0; 14 tests pin the pre-flip count gates and run with BeltTrigger=0 by design).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
