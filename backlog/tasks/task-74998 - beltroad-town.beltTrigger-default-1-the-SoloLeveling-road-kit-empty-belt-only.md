@@ -25,6 +25,9 @@ owns:
   - "internal/env/belttrigger_test.go"
   - "data/darklaunch/town.beltTrigger.json"
   - "docs/knobs.md"
+  - "internal/bot/sweep2_test.go"
+  - "internal/bot/outcome_hold_test.go"
+  - "internal/bot/kitplan_test.go"
 exclusive: []
 contracts: []
 ---
@@ -33,6 +36,7 @@ contracts: []
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Why: TODO. Done when: TODO.
+owns widened, approved by the coordinator 2026-12-17 (three internal/bot tests pin the old count gates; each rig sets Town.BeltTrigger = 0).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
