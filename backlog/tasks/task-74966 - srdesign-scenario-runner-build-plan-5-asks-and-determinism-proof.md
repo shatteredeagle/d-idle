@@ -1,10 +1,11 @@
 ---
 id: TASK-74966
 title: 'srdesign: scenario runner build plan (5 asks) and determinism proof'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T17:05:00Z'
+updated_date: '2026-12-17T17:33:00Z'
 labels:
   - docs
   - research
