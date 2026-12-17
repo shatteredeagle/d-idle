@@ -6,7 +6,7 @@ d2d gave every `mBL` row its `ToBlock` whatever it carried: a Fallen without a s
 
 `Monster::block_chance` applies the two gates on the monster's own look (`npc.comp[7]`, which `spawn_monsters` sets from `monster_look`'s layer-7 pick); `MonType::no_shield_block` is the new column; `GameData::shield_code` is the item-code test (`type == shie` over `item_pieces`). `Monster::target` calls it. `docs/research/re/combat.md` records the rule.
 
-Three commits: the oracle (`tools/emu/monster_block.py` and `tests/game/test_monster_block.cpp --monster-block`; it builds and runs alone on the parent), the claim (the rule and the pins), then the finish (the README row, the `MB_SPOT` room control, `D2D_TEST_SKIPPED` in every mode when the data is missing, `compare` reading plain integers only).
+Three commits on upstream main `d4533c915` (branch `fid/monster-block-r4`): the oracle (`tools/emu/monster_block.py` and `tests/game/test_monster_block.cpp --monster-block`; it builds and runs alone on the parent), the claim (the rule and the pins; the rule sits in `components/game/ai/units.hpp`, where `Monster::target` now is), then the finish (the README row, the `MB_SPOT` room control, `D2D_TEST_SKIPPED` in every mode when the data is missing, `compare` reading plain integers only, and the includes the lint wants).
 
 ## Evidence from game.exe 1.14d
 
@@ -25,11 +25,11 @@ Three commits: the oracle (`tools/emu/monster_block.py` and `tests/game/test_mon
 | parent | 2,469 | 228 (195 d2d blocks where game.exe does not, 33 game.exe blocks where d2d does not) |
 | claim | 2,469 | 0 |
 
-The room control (`MB_SPOT=5`, each unit spawned in another room) also gives 0 of 2,469.
+The room control (`MB_SPOT=5`, each unit spawned in another room) also gives 0 of 2,469; its output is byte for byte the main run's, so it shows that the room changes nothing and adds no further power.
 
 `monster_block.py codes` runs the shield test over all 659 item codes of the tables: 24 shields in game.exe, 0 where the `type` column disagrees. `monster_block.py cap` sets Mephisto's stat 20 to 0, 1, 74, 75, 76, 90, 200: game.exe gives 0, 1, 74, 75, 75, 75, 75.
 
-Mutants of the claim (one text change each on a copy of the tree, `test_monster_block` rebuilt, pins run, compare of the 2,469 cases): 17 mutants that change behaviour all abort the pins: the parent rule, gate A or gate B dropped, no gate, the cap removed or 74, the difficulty ignored, layer 6 for 7, `mBL` ANDed in or required for gate A, the shield read from the `component` column, any item code as a shield, the torch as a shield, gate A read from `boss` or `primeevil`, `shld` for `shie`, gate B by code name. 15 of them also differ on the compare (228, 45, 255, 1,560, 30, 33 and others of 2,469); the two cap mutants are caught by the cap pins only (no row has a `ToBlock` above 75). Two mutants equal the claim on the shipped tables and are not counted: `NoShldBlock` read as any non-empty value (the column holds `1` or nothing) and gate B also accepting `type2 == shie` (no layer-7 code has it). The control, the claim unchanged through the same runner, passes. m10, m11, m12 and m13 were rerun as edits of `ai.hpp` (the first runner could not compile them). They were run on the pre-rebase tree; the rule lines did not change in the rebase (only `gear_res` joined the resistance loop).
+Mutants of the claim (one text change each on a copy of the tree, `test_monster_block` rebuilt, pins run, compare of the 2,469 cases; run on the rebased tree, an independent verifier reran m14 and m18): the mutants that change behaviour all abort the pins: the parent rule, gate A or gate B dropped, no gate, the cap removed or 74, the difficulty ignored, layer 6 for 7, `mBL` ANDed in or required for gate A, the shield read from the `component` column, any item code as a shield, the torch as a shield, gate A read from `boss`, `primeevil` or any non-empty `NoShldBlock` value, `shld` for `shie`. Most also differ on the compare (228, 45, 255, 1,560, 30, 33, 24, 49, 304 and others of 2,469); the two cap mutants are caught by the cap pins only (no row has a `ToBlock` above 75). Reading `NoShldBlock` as any non-empty value is **caught** (1,560 differ, the pins abort): d2d reads MonStats from the compiled `.bin`, where the empty cell is the bit's `0`, never an empty string. Gate B also accepting `type2 == shie` equals the claim on the shipped tables (game.exe reads only the primary type word, and no layer-7 code has `shie` as its second type only) and is not counted. Mutants 15 to 19 of the list are reconstructions of the earlier verifier's texts. The control, the claim unchanged through the same runner, passes.
 
 ## In play
 
@@ -37,7 +37,12 @@ At Normal, game.exe lets Mephisto block 20 percent of the landed blows (40 and 5
 
 ## Limits
 
-- The shield entry is the one `spawn_monsters` sets from `monster_look`; that d2d's pick equals game.exe's per spawn is the existing population port's claim (not re-run here). The oracle sets the entry directly on both sides.
+- The shield entry is the one `spawn_monsters` sets from `monster_look`. The oracle sets the entry directly on both sides; that d2d's pick equals game.exe's per spawn is the population port's differential (`unit_seed_init.py`: 21,750 plain and 21,750 region cases, 0 differ, rerun for this change).
+- Monsters made outside `spawn_monsters` (minions, a uniform pick over the list) follow that pick; whether game.exe's pick matches there is not shown (U).
+- Unique, champion, superunique and minion units: no mod moves stat 20 from the plain unit's (36,624 units of every row, difficulty and kind, 0 moved, run in the emulator); no MonProp or MonUMod row carries a block property, and none of the 45 MonEquip rows equips a shield (table data).
+- Player pets still never block in d2d (a separate deviation, not in this change).
+- The determinism state hashes ("nothing else moved") were not run.
+- The new pins skip in upstream CI without the game data (the test returns `D2D_TEST_SKIPPED`), so CI runs the build, not the comparison.
 - An Act 2 level's table for BaseId 0 rows was read and agrees with the MonStats2 list on layer 7; an Act 2 level could not be brought up in the emulator, so no unit was run there.
 - 31 placeholder MonStats rows could not be spawned by the emulator; they have no shield list and no `NoShldBlock`.
 - Gate A was found as MonStats column `NoShldBlock` by matching bit 26 of the compiled table against every column of `monstats.txt`: all 734 rows agree.
