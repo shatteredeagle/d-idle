@@ -25,9 +25,13 @@ type BossGate struct {
 // BRKnobs are the Blood Raven gate numbers (Tuning.Boss.BR*); a zero field takes the default below.
 type BRKnobs struct{ CasterLevel, MeleeLevel, Potions, ManaPotions, TPCharges, Gold int }
 
-// Blood Raven defaults (docs/sme/blood-raven-caster.md section 7; U: judgment). Same values as env.DefaultBossTuning.
+// Blood Raven defaults: the SoloLeveling setup (SL, owner order 2026-12-17, card sleconkit): SL tests nothing about kit
+// before her (only "Normal and not done", Globals.js 225-229, S prior art), a town trip comes on an empty belt only. So the
+// kit and gold counts are 0 (not asked) and the level floor is the boss script's own (internal/boss/act1.go MinLevel 6).
+// The survival margin of the board and the in-fight ladder are untouched. Same values as env.DefaultBossTuning; the old
+// numbers (11, 8, 4, 4, 2, 250; docs/sme/blood-raven-caster.md section 7, U: judgment) come back through the boss.br* knobs.
 const (
-	brCasterLevel, brMeleeLevel, brPotions, brManaPotions, brTPCharges, brGold = 11, 8, 4, 4, 2, 250
+	brCasterLevel, brMeleeLevel, brPotions, brManaPotions, brTPCharges, brGold = 6, 6, 0, 0, 0, 0
 )
 
 func orDef(v, d int) int {
@@ -53,7 +57,7 @@ func brShort(w World) string {
 	switch {
 	case w.Potions < orDef(k.Potions, brPotions):
 		return fmt.Sprintf("%d healing potions < %d", w.Potions, orDef(k.Potions, brPotions))
-	case !w.HasTP:
+	case !w.HasTP && orDef(k.TPCharges, brTPCharges) > 0: // 0 charges asked = no portal needed (the SL default)
 		return "no town portal"
 	case w.TPKnown && w.TPCharges < orDef(k.TPCharges, brTPCharges):
 		return fmt.Sprintf("%d portal charges < %d", w.TPCharges, orDef(k.TPCharges, brTPCharges))
