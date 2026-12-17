@@ -1,10 +1,13 @@
 ---
 id: TASK-74962
-title: 'mbrun: monster-block and death-corpse-exp emulator reruns on current upstream main (no game)'
-status: Proposed
+title: >-
+  mbrun: monster-block and death-corpse-exp emulator reruns on current upstream
+  main (no game)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:45:00Z'
+updated_date: '2026-12-17T18:46:00Z'
 labels:
   - d2d
   - upstream-pr
