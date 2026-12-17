@@ -155,6 +155,7 @@
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/wiring_test.go` | - |
+| srp1a | in-progress | - | `docs/probes/sr-p1a-kill-test-2026-12-17.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -211,6 +212,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0e7e2bafd 12-17 12:36 `Merge agent/srp1a: Merge branch 'main' into srp1a` (srp1a)
+- 1912c7514 12-17 12:34 `Merge branch 'main' into srp1a` (-)
 - 147dee36c 12-17 12:26 `Merge agent/buildselcode: Merge branch 'main' into buildselcode` (buildselcode)
 - e59a7f17e 12-17 12:24 `Merge branch 'main' into buildselcode` (-)
 - efe6b5905 12-17 12:24 `Merge agent/srdesign: Merge branch 'main' into srdesign` (srdesign)
@@ -219,6 +222,4 @@
 - 894ca3d8b 12-17 12:20 `Merge branch 'main' into scenariorunner` (-)
 - e5e3b1ea9 12-17 12:08 `Merge branch 'main' into scenariorunner` (-)
 - 6ea61bf2e 12-17 12:08 `Merge agent/forkmap: Merge branch 'main' into forkmap` (forkmap)
-- cab000859 12-17 12:06 `Merge branch 'main' into forkmap` (-)
-- eaf1fd95f 12-17 11:55 `Merge agent/seeds-more: Merge branch 'main' into seeds-more` (seeds-more)
 <!-- statusgen:end -->
