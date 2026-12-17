@@ -9,6 +9,7 @@ labels:
   - docs
   - probe
   - fidelity
+  - lane-lab
 milestone: m-25
 dependencies:
   - TASK-214

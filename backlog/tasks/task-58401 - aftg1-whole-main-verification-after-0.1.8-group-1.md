@@ -8,6 +8,7 @@ created_date: '2026-12-11T13:46:00Z'
 labels:
   - docs
   - probe
+  - lane-lab
 milestone: m-23
 dependencies: []
 priority: medium

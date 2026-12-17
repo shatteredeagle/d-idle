@@ -10,6 +10,7 @@ labels:
   - bot
   - bot-fix
   - merged-not-verified
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 738000

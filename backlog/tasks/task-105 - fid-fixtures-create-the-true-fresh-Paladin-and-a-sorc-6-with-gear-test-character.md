@@ -9,6 +9,7 @@ labels:
   - ops
   - chore
   - fidelity
+  - lane-lab
 milestone: m-2
 dependencies:
   - TASK-55
