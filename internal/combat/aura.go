@@ -92,7 +92,10 @@ func (f *Fighter) wantAura(p *d2.Player, pr *Profile, tg *Target, resting bool) 
 	ladder := auraPrefs(f.rotationFor(p, pr, has))
 	reachable := func(a AuraPref) (SkillSpec, bool) {
 		sp, ok := known[a.Name]
-		return sp, ok && (sp.Key != "" || p.RightSkill == sp.ID)
+		// d2d picks an aura through the right-skill popup (applyAura), never by key, and the pseudo keys of
+		// Rig.BindSkills miss a skill the allocator learned mid-game: a key must not gate an aura there (V: the
+		// 2026-12-17 recert run, Might learned at clvl 2, planner chose it 3,714 times, keepAura never tried once).
+		return sp, ok && (sp.Key != "" || f.D2D || p.RightSkill == sp.ID)
 	}
 	for _, a := range ladder {
 		sp, ok := reachable(a)
