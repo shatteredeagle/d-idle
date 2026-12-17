@@ -335,6 +335,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ccbf434e9 12-17 11:06 `Merge agent/brokehero2: Merge branch 'main' into brokehero2` (brokehero2)
+- f080fe88b 12-17 11:04 `Merge branch 'main' into brokehero2` (-)
 - 6b7707ace 12-17 11:03 `Merge agent/inactiverestore: Merge branch 'main' into inactiverestore` (inactiverestore)
 - ca9cadbbd 12-17 11:03 `Merge agent/structnames: Merge branch 'main' into structnames` (structnames)
 - f57417455 12-17 11:02 `Merge branch 'main' into inactiverestore` (-)
@@ -343,6 +345,4 @@
 - 1fd349f0e 12-17 11:00 `Merge agent/libd2probe: Merge branch 'main' into libd2probe` (libd2probe)
 - 8878ab97a 12-17 11:00 `Merge agent/monguide: Merge branch 'main' into monguide` (monguide)
 - 9e28e3c44 12-17 10:57 `Merge branch 'main' into reconruns` (-)
-- cccaccf02 12-17 10:57 `Merge branch 'main' into libd2probe` (-)
-- 90b18e387 12-17 10:57 `Merge branch 'main' into monguide` (-)
 <!-- statusgen:end -->
