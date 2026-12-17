@@ -20,7 +20,7 @@ verified: U
 owns:
   - "docs/research/pr-death-corpse-evidence-pack.md"
   - "docs/research/pr-death-corpse-verifier-r2.md"
-  - "docs/upstream/bodies/death-corpse-body.md"
+  - "docs/upstream/bodies/death-corpse-exp-body.md"
 exclusive: []
 contracts: []
 ---
