@@ -161,6 +161,7 @@
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
+| detmbprep | proposed | - | `docs/probes/detmb-prep.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 73e53bc29 12-17 16:03 `Merge agent/detmb-prep: Merge branch 'main' into detmb-prep` (detmb-prep)
+- 7ea4bfad6 12-17 16:01 `Merge branch 'main' into detmb-prep` (-)
 - ee27623a9 12-17 15:46 `Merge agent/sr-p3-review: Merge branch 'main' into sr-p3-review` (sr-p3-review)
 - 9e254c6dc 12-17 15:44 `Merge branch 'main' into sr-p3-review` (-)
 - 170b707d4 12-17 15:38 `Merge agent/sr-p3-hash: Merge branch 'main' into sr-p3-hash` (sr-p3-hash)
@@ -225,6 +228,4 @@
 - be13e202e 12-17 15:11 `Merge agent/mbrun4: Merge branch 'main' into mbrun4` (mbrun4)
 - e1d11ac12 12-17 15:09 `Merge branch 'main' into mbrun4` (-)
 - 44ddf6952 12-17 15:05 `Merge agent/sr-p2-loader: Merge branch 'main' into sr-p2-loader` (sr-p2-loader)
-- 6de31303a 12-17 15:04 `Merge branch 'main' into sr-p2-loader` (-)
-- b1307ee5d 12-17 14:54 `Merge agent/sr-p1b-clock: Merge branch 'main' into sr-p1b-clock` (sr-p1b-clock)
 <!-- statusgen:end -->
