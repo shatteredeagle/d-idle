@@ -219,6 +219,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ccd0cce8b 12-17 14:51 `Merge agent/sr-p0-merge: Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (sr-p0-merge)
+- 859edc025 12-17 14:40 `Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (-)
 - 362ae7aab 12-17 14:36 `Merge agent/detmb: detmb: lab card for the monster-block determinism hashes` (detmb)
 - 315382587 12-17 14:33 `Merge agent/mbrun3: mbrun3: attach the r3 verifier report, update the monster-block pack and body, r4 re-authored` (mbrun3)
 - 21e238a01 12-17 14:13 `Merge agent/mbrun2: mbrun2: refresh the packs after the lint fixes and reruns (V run, PROOF incomplete)` (mbrun2)
@@ -227,6 +229,4 @@
 - 2308c0f3a 12-17 12:43 `Merge agent/board-srcards: Merge branch 'main' into board-srcards` (board-srcards)
 - 4f95e1054 12-17 12:41 `Merge branch 'main' into board-srcards` (-)
 - 0e7e2bafd 12-17 12:36 `Merge agent/srp1a: Merge branch 'main' into srp1a` (srp1a)
-- 1912c7514 12-17 12:34 `Merge branch 'main' into srp1a` (-)
-- 147dee36c 12-17 12:26 `Merge agent/buildselcode: Merge branch 'main' into buildselcode` (buildselcode)
 <!-- statusgen:end -->
