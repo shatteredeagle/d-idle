@@ -153,7 +153,6 @@
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go`<br>`internal/town/town_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/stagescroll_test.go` | - |
-| sleconrevive | proposed | - | `internal/survival/revive.go`<br>`internal/survival/sleconrevive_test.go`<br>`internal/env/tuning_merc.go`<br>`docs/knobs.md`<br>`internal/merc/farm_test.go`<br>`internal/merc/logs_test.go`<br>`internal/merc/policy_test.go`<br>`internal/merc/policy.go`<br>`cmd/d2bot/mercwire.go`<br>`cmd/d2bot/mercwire_test.go`<br>`cmd/d2bot/mercwire_chores_test.go`<br>`docs/contracts/merc-policy.md` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |

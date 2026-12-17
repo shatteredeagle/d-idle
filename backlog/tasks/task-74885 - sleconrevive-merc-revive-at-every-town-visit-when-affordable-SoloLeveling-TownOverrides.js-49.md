@@ -1,10 +1,13 @@
 ---
 id: TASK-74885
-title: 'sleconrevive: merc revive at every town visit when affordable (SoloLeveling TownOverrides.js:49)'
-status: Proposed
+title: >-
+  sleconrevive: merc revive at every town visit when affordable (SoloLeveling
+  TownOverrides.js:49)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
+updated_date: '2026-12-17T23:06:00Z'
 labels:
   - bot
   - bot-fix
