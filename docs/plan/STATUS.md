@@ -222,14 +222,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d76544164 12-17 18:58 `Merge agent/board-decindep: Merge branch 'main' into board-decindep` (board-decindep)
 - e82ba6b7c 12-17 18:58 `Merge agent/decompscope: Merge branch 'main' into decompscope` (decompscope)
 - 3ea8a3e3d 12-17 18:57 `Merge agent/posted2: posted2: CodeRabbit round 1 on #1142 and #1143, posted lines` (posted2)
+- 450fec53c 12-17 18:55 `Merge branch 'main' into board-decindep` (-)
 - 951fb3309 12-17 18:55 `Merge branch 'main' into decompscope` (-)
 - a44e7bd50 12-17 18:44 `Merge agent/beltroad: Merge branch 'main' into beltroad` (beltroad)
 - e63e5844a 12-17 18:42 `Merge branch 'main' into beltroad` (-)
 - 89172be36 12-17 18:42 `Merge agent/andinv: Merge branch 'main' into andinv` (andinv)
 - 7cb652f6d 12-17 18:40 `Merge branch 'main' into andinv` (-)
 - 481df4e5f 12-17 18:22 `Merge remote-tracking branch 'origin/main' into agent/beltroad` (-)
-- 15447944f 12-17 18:21 `Merge agent/sleclootcode: Merge branch 'main' into sleclootcode` (sleclootcode)
-- 58d84e5e4 12-17 18:19 `Merge branch 'main' into sleclootcode` (-)
 <!-- statusgen:end -->
