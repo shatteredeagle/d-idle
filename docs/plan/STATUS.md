@@ -163,6 +163,7 @@
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
 | posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
+| andinv | in-progress | - | `docs/research/andariel-pal-retreat-2026-12-17.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -219,6 +220,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 89172be36 12-17 18:42 `Merge agent/andinv: Merge branch 'main' into andinv` (andinv)
+- 7cb652f6d 12-17 18:40 `Merge branch 'main' into andinv` (-)
 - 15447944f 12-17 18:21 `Merge agent/sleclootcode: Merge branch 'main' into sleclootcode` (sleclootcode)
 - 58d84e5e4 12-17 18:19 `Merge branch 'main' into sleclootcode` (-)
 - e624e451c 12-17 18:07 `Merge agent/sleckitcode: Merge branch 'main' into sleckitcode` (sleckitcode)
@@ -227,6 +230,4 @@
 - 6b8373448 12-17 18:04 `Merge agent/sr-next: Merge branch 'main' into sr-next` (sr-next)
 - 5d0ba4be6 12-17 18:04 `Merge agent/posted1: posted1: posted lines for upstream PRs 1142 and 1143` (posted1)
 - ad38a3dba 12-17 18:02 `Merge branch 'main' into mbmissile` (-)
-- 3440ca11a 12-17 18:02 `Merge branch 'main' into sr-next` (-)
-- ead70355f 12-17 17:56 `Merge agent/slecportalcode: Merge branch 'main' into slecportalcode` (slecportalcode)
 <!-- statusgen:end -->
