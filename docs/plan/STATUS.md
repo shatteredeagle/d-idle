@@ -221,6 +221,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b17dc322f 12-17 16:47 `Merge agent/detmb-note: Merge branch 'main' into detmb-note` (detmb-note)
+- d6df0bc3a 12-17 16:46 `Merge branch 'main' into detmb-note` (-)
 - cc45738eb 12-17 16:46 `Merge agent/detdc-prep: Merge branch 'main' into detdc-prep` (detdc-prep)
 - dd7a14a37 12-17 16:44 `Merge branch 'main' into detdc-prep` (-)
 - a89c818ad 12-17 16:43 `Merge agent/scenmb: Merge branch 'main' into scenmb` (scenmb)
@@ -229,6 +231,4 @@
 - 83699e343 12-17 16:34 `Merge branch 'main' into brinv` (-)
 - b644f4158 12-17 16:28 `Merge agent/sr-p4-driver: Merge branch 'main' into sr-p4-driver` (sr-p4-driver)
 - ccee0c5dd 12-17 16:27 `Merge branch 'main' into sr-p4-driver` (-)
-- 6b54097f5 12-17 16:26 `Merge agent/pvpdeath: pvpdeath: card for the PvP and pet-death penalty candidate` (pvpdeath)
-- 34c234d22 12-17 16:24 `Merge agent/dcfix: Merge branch 'main' into dcfix` (dcfix)
 <!-- statusgen:end -->
