@@ -1,6 +1,6 @@
 # sr-p3-hash: scenario runner P3 (event log, state hash d2d.statehash/1, mutation tests)
 
-> status: current, 2026-12-17 (card sr-p3-hash, TASK-74972). Plan: [../research/scenario-runner-build-plan.md](../research/scenario-runner-build-plan.md) section 2.5, the P3 row, risks R1 and R2. Previous phase: [sr-p2-loader.md](sr-p2-loader.md) (on its branch until merged). Fork code is not in this repo (GPL); this file is the record.
+> status: current, 2026-12-17 (card sr-p3-hash, TASK-74972). Plan: [../research/scenario-runner-build-plan.md](../research/scenario-runner-build-plan.md) section 2.5, the P3 row, risks R1 and R2. Previous phase: the sr-p2-loader record (docs/probes/sr-p2-loader.md once merged). Fork code is not in this repo (GPL); this file is the record.
 
 Tags: V = verified this session (command named), S = secondary, U = not verified.
 
