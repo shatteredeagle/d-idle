@@ -10,6 +10,7 @@ labels:
   - docs
   - chore
   - merged-not-verified
+  - lane-bot
 dependencies: []
 priority: low
 ordinal: 735000

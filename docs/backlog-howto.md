@@ -78,7 +78,7 @@ User go 2026-11-07. The label set is CLOSED: `backlog/config.yml` lists it and `
 | Kind | `feature`, `bug`, `probe`, `oracle`, `drill`, `research`, `chore`, `readonly`, `d2d-measure`, `model-check`, `upstream-pr`, `bot-fix` | exactly one per card |
 | Track | `fidelity`, `gate`, `tester`, `onboarding`, `metacurrency`, `ladder` | at least one when it applies |
 | Tier / gate | `T0`..`T5` (at most one), `G-A`..`G-G` (the Gate A..G groups, exactly as used) | when it applies |
-| Code lane | `lane-ui`, `lane-api`, `lane-bot`, `lane-core`, `lane-lab`, `lane-ship`, `lane-ops` | at most one per card, optional; see "Code lanes" below |
+| Code lane | `lane-ui`, `lane-api`, `lane-bot`, `lane-core`, `lane-lab`, `lane-ship`, `lane-ops`, `lane-decomp` | at most one per card, optional; see "Code lanes" below |
 | Modifier | `soak` (needs a soak slot), `parked` (kept, not ranked; also status Deferred), `dark` (mirrors an open dark-launch ledger row, or a ship: dark card whose knob is open), `by-design` (a by_design ledger row) | when it applies; `dark` and `by-design` are set by `tools/backlog/darkcards.py sync`, not by hand |
 
 Mapping of the retired labels: `bot-defect` is kind `bug` (or `bot-fix` for a bot change that answers a d2d deviation) with component `bot`; `upstream` is kind `upstream-pr` with component `d2d`; `drills` is kind `drill`; `tooling` is component `ops`; `decisions` is component `docs`; `watch` stays as a component; `tester`, `onboarding`, `gate` stay as tracks. Component by `owns:` paths: internal/ and cmd/ is `bot` (cmd/d2dsetup, deploy/, the image is `container`; internal/watch is `watch`; fork work is `d2d`), tools/ and ops is `ops`, docs only is `docs`. A fidelity card is `d2d` for oracle, probe, upstream and measure work on the engine, `bot` for tooling and policy work in internal/. `docs/cards.md` shows the tier, else the first label (the component), in its goal column.
@@ -311,6 +311,7 @@ Every open card carries exactly one code lane label, except epics (`epic-*` card
 | `lane-lab` | Proving Ground, drills, soaks, probes |
 | `lane-ship` | launcher, updater, bundles, containers, release |
 | `lane-ops` | process tooling, CI, the backlog tools |
+| `lane-decomp` | game.exe decomposition and upstream work: docs only (`docs/decomp-queue.md`, the decomp research docs, `docs/upstream/`, `docs/d2-1.14d-memory.md`); runs outside the coordinator's queue, `lanes/decomp/CLAUDE.md` |
 
 Rules (`tools/backlog/check.py`, tests in `test_check.py`): the label is in the closed set and a card carries at most one, because one lane does a card; a job that needs two lanes is two cards linked with `dependencies:` (`new_task.py --after`). It is optional: an untagged card is worked as before.
 

@@ -10,6 +10,7 @@ labels:
   - watch
   - feature
   - merged-not-verified
+  - lane-bot
 dependencies: []
 priority: high
 ordinal: 735000
