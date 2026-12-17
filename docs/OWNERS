@@ -246,6 +246,7 @@ docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
+docs/probes/scenarios-monster-block-death-corpse.md  credit-runner  scenmb
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
