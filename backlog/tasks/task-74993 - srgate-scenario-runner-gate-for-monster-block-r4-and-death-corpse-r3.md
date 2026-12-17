@@ -1,10 +1,11 @@
 ---
 id: TASK-74993
 title: 'srgate: scenario-runner gate for monster-block r4 and death-corpse r3'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-17T22:06:00Z'
+updated_date: '2026-12-17T22:38:00Z'
 labels:
   - docs
   - probe
