@@ -2,7 +2,7 @@
 id: TASK-29320
 title: >-
   g2prep: gate G2 evidence script for the bound 0.1.6 Linux stand-in soak
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-10T15:40:00Z'
@@ -23,6 +23,8 @@ owns:
 exclusive: []
 contracts: []
 result: "tools/linuxsoak-gate-evidence.sh RUN_DIR prints the draft docs/probes/linux-soak-0.1.6-standin-DATE.md body: macsoak --verdict-only (TRIP_SHIPPED=0), binding check (bundle sha, bot commit, cfg hash), 48 samples, no hard tripwire, final clvl >= 14; GATE G2: MET only if all hold, else PARTIAL with the reason. Self-test with synthetic dirs and old run-D (PARTIAL) passes. Not run on finished run E yet."
+verified: U
+evidence: "merged on origin/main, commit 7f1694046 (Merge agent/g2prep: Merge branch 'main' into g2prep); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

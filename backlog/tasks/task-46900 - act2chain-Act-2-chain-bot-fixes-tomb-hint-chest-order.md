@@ -1,7 +1,7 @@
 ---
 id: TASK-46900
 title: 'act2chain: Act 2 chain bot fixes (tomb hint, chest look-then-click)'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-10T12:00:00Z'
@@ -27,6 +27,8 @@ owns:
 exclusive: []
 contracts: []
 result: "B2 done: findTrueTomb takes a hint (objectAdapter.tombHint, d2.StaffTombLevel when the reader offers it) and enters that tomb first, the old 66..72 order behind it; unreadable hint = old scan. Test TestFindTrueTombStartsAtTheHintedTomb fails at runtime on the old order (explored tomb 66). B3 done: openAndTake picks up first, clicks only on KindNotFound, same text as agent/w-act3chain 48179c6c4 (openandtake_test.go identical, fails at runtime on click-first: clicked the opened chest again). B1 NOT done, spec: after the journal step add an Optional StepInteract on a class-60 portal (objLeave, objSpecs row like Tristram portal) in ArcaneSanctuary that must land in CanyonOfMagi (46); decomp79 gives the rule only as S (FUN_0059af50 string 396 makes the object-60 portal) with no V spot or timing for the portal relative to the journal, so it needs a live look first (drill U3). Not run live."
+verified: offline
+evidence: "merged on origin/main, commit 7a993a0f0 (Merge agent/w-act2chain: Merge origin/main); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

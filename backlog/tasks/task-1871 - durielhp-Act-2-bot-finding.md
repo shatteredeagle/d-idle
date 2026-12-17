@@ -1,7 +1,7 @@
 ---
 id: TASK-1871
 title: 'durielhp: Duriel life is 3,995 in the unit, the Normal script says 4,757 (HP percent column)'
-status: In Progress
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-05T13:00:00Z'
@@ -25,6 +25,8 @@ exclusive: []
 contracts: []
 branch: agent/durielhp
 result: "Offline: docs fixed (act2.go comment already said 3,995); TestDurielNormalLifeIsNotTheTablePercent (internal/boss/act2_test.go) asserts ScaledHP(Duriel, Normal, level 22) = 3,995 via internal/data, passed on the worker host; skips without install. Timeout 15 min kept. Not verified live (no game). Data-driven, no class literal beyond the existing ClassDuriel constant."
+verified: offline
+evidence: "merged on origin/main, commit 2d90d1f90 (Merge agent/durielhp: Merge branch 'main' into 1871); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

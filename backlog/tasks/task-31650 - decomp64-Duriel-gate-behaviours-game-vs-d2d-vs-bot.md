@@ -1,7 +1,7 @@
 ---
 id: TASK-31650
 title: 'decomp64: Duriel gate behaviours (attack choice, lair entry, spawn stats, hand-in) game.exe against d2d and the bot'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T18:00:00Z'
@@ -17,7 +17,7 @@ ordinal: 31650000
 card: "decomp64"
 branch: agent/decomp64
 lane: next
-verified: U
+verified: offline
 controls: "free: docs-only decomposition (emulator and scratch d2d program, no game run)"
 result: "docs/research/decomp64-duriel-gate-2026-12-10.md: Duriel made by game.exe's real room population (level 73) in a LoD game: life 3,995 / 55,799 / 84,524, defence 112 / 907 / 2,044, cold resist 50 / 75 / 95; spawn and swing stats equal d2d in 66 of 66 fields (V run); his think (Smite, Jab, A1 a third each in melee, never A2 or Charge) V run, d2d rule read equal; kill and Tyrael hand-in V read both sides (quest handlers not run); latent classic-column difference only; no PR candidate; bot findings B1 to B6 (act2.go life comment, no resists, ColdAura radius, Tyrael is in the lair); offline, not verified live"
 owns:
@@ -26,6 +26,7 @@ owns:
   - "docs/research/data/decomp64-*"
 exclusive: []
 contracts: []
+evidence: "merged on origin/main, commit 6cb592f69 (Merge agent/decomp64: Merge branch 'main' into decomp64); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

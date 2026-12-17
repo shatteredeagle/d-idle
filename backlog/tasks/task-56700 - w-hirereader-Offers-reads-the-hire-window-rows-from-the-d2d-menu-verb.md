@@ -1,7 +1,7 @@
 ---
 id: TASK-56700
 title: 'w-hirereader: Offers() reads the hire window rows from the d2d menu verb'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-11T12:00:00Z'
@@ -15,12 +15,13 @@ card: "w-hirereader"
 branch: agent/w-hirereader
 lane: next
 no_milestone: "0.1.9 held reader, no hiring behaviour"
-verified: U
+verified: offline
 owns:
   - "internal/d2dmerc/**"
 exclusive: []
 contracts: []
 result: "Reader only: Reader.Menu plus ParseOffers and Affordable in internal/d2dmerc, fixture testdata/menu_hire.txt (rows partly derived from the formatter text, U). Offline tests only, not verified live; nothing hires, no knob."
+evidence: "merged on origin/main, commit 4b49bcbe6 (Merge agent/w-hirereader: Merge origin/main); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description
