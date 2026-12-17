@@ -329,6 +329,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fe2d9db52 12-17 10:29 `Merge agent/board-pr29: Merge branch 'main' into board-pr29` (board-pr29)
+- 3372e6219 12-17 10:27 `Merge branch 'main' into board-pr29` (-)
 - 4ce27e485 12-17 10:23 `Merge agent/board-decisions3: ownerdecpilot: owns covers the uipilot card` (board-decisions3)
 - d2b37b720 12-17 10:02 `Merge agent/pr29review: Merge branch 'main' into pr29review` (pr29review)
 - 0f80e31b4 12-17 10:02 `Merge agent/board-lanes4: Merge branch 'main' into board-lanes4` (board-lanes4)
@@ -337,6 +339,4 @@
 - a5a40cf4a 12-17 09:53 `Merge agent/lab-cards-2026-12-17d: Merge branch 'main' into lab-cards-2026-12-17d` (lab-cards-2026-12-17d)
 - 3459030d7 12-17 09:52 `Merge branch 'main' into lab-cards-2026-12-17d` (-)
 - 006d18965 12-17 09:49 `Merge agent/board-decomp1: Merge branch 'main' into board-decomp1` (board-decomp1)
-- 2dfdf3b06 12-17 09:48 `Merge branch 'main' into board-decomp1` (-)
-- 1b5f5babc 12-17 09:46 `Merge agent/epicnolane: Merge branch 'main' into epicnolane` (epicnolane)
 <!-- statusgen:end -->

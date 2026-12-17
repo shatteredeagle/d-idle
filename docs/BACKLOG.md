@@ -2195,6 +2195,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - boardlanes4: lane labels on the remaining open cards (TASK-74871, merged 2026-12-17, acceptance 1 of 1): added one lane-* label to the remaining open cards (stale In Progress included, no active branch); epics and board records (decisions, ADR, glossary) stay unlabeled by owner decision; merged, nothing to verify live <!--sg:agent/board-lanes4-->
 - pr29review: review community PR 29 (player block recovery differential), draft only (TASK-74867, merged 2026-12-17, acceptance 1 of 1): Draft review in docs/research/pr29-review.md: approve with small asks; nothing posted to GitHub; partial: the emulator run was not reproduced and the d4533c915 line numbers could not be matched (U). <!--sg:agent/pr29review-->
 - ownerdecpilot: ui lane pilot go (TASK-74872, merged 2026-12-17, acceptance 1 of 1): pilot go line added to docs/decisions.md and card uipilot closed; docs only, nothing to verify live <!--sg:agent/board-decisions3-->
+- boardpr29: cards pr29fix and pr29run (TASK-74880, merged 2026-12-17, acceptance 1 of 1): added two cards after the lane-decomp verdict on community PR 29; merged, nothing to verify live <!--sg:agent/board-pr29-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
