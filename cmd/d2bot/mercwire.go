@@ -1034,8 +1034,27 @@ func (t *mercTown) SupplyPlan(s *d2.Snapshot, profile string, reserve int) (supp
 	return p.SupplyPlan(s, profile, reserve)
 }
 
+// reviveAfterKit is merc.reviveAfterKit, read live: the SoloLeveling order buys the kit before the merc is paid.
+func (w *mercWire) reviveAfterKit() bool {
+	return w.e != nil && w.e.Tune != nil && w.e.Tune.Merc.ReviveAfterKit != 0
+}
+
 func (t *mercTown) Chores(ctx context.Context, plan bot.ChorePlan) (bot.ChoreReport, error) {
 	var first string
+	if t.w.reviveAfterKit() {
+		// SL order: the inner town buys the kit with the whole purse, then ReviveStep below pays the merc from what is
+		// left (a broke hero leaves him dead until gold allows). No revive before the shop, no hook after the repair.
+		rep, err := t.Townsman.Chores(ctx, plan)
+		if s, serr := t.w.e.Snapshot(); serr == nil {
+			if what := t.w.HireStep(ctx, s); what != "" {
+				rep.Done = append(rep.Done, what)
+			}
+			if what := t.w.ReviveStep(ctx, s); what != "" {
+				rep.Done = append(rep.Done, what)
+			}
+		}
+		return rep, err
+	}
 	if s, serr := t.w.e.Snapshot(); serr == nil {
 		first = t.w.ReviveFirst(ctx, s)
 	}

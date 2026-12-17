@@ -36,6 +36,7 @@ func TestMercTownHandsTheReviveHookToTheChores(t *testing.T) {
 		rd := &fakeReader{st: merc.MercState{Known: true, Owned: true, Alive: true, Level: 10}}
 		rev := &fakeReviver{paid: 750}
 		w, _, _ := testWire(t, rd, rev)
+		setMercAuto(t, w, 1, "merc.reviveAfterKit", 0.0) // the hook belongs to the old revive-first order
 		s := townSnap(9000, true)
 		s.Player.Class = cls
 		w.e.Read = snapOnly{s: s}

@@ -982,13 +982,15 @@ func (r *mercSnapReader) Snapshot() (*d2.Snapshot, error) { return r.s, nil }
 // revive asked again, still before any potion is bought. Quote unreadable: nothing is bought for the merc and the next
 // visit tries again.
 func TestReviveBeforePotionsSellsJunkFirst(t *testing.T) {
-	dead := merc.MercState{Known: true, Owned: true, Level: 10} // 750, clvl 12 reserve 0
+	oldOrder := func(w *mercWire) { setMercAuto(t, w, 1, "merc.reviveAfterKit", 0.0) } // merc.reviveAfterKit 0 restores it
+	dead := merc.MercState{Known: true, Owned: true, Level: 10}                        // 750, clvl 12 reserve 0
 	var order []string
 	rev := &orderReviver{order: &order}
 	rev.paid = 750
 	rdr := &fakeReader{st: dead}
 	rev.after = func() { rdr.set(merc.MercState{Known: true, Owned: true, Alive: true, Level: 10}) }
 	w, _, _ := testWire(t, rdr, rev)
+	oldOrder(w)
 	snap := townSnap(400, true)
 	snap.Player.Level = 12
 	w.e.Read = &mercSnapReader{s: snap}
@@ -1011,6 +1013,7 @@ func TestReviveBeforePotionsSellsJunkFirst(t *testing.T) {
 	rdr2 := &fakeReader{st: dead}
 	rev2.after = func() { rdr2.set(merc.MercState{Known: true, Owned: true, Alive: true, Level: 10}) }
 	w2, _, _ := testWire(t, rdr2, rev2)
+	oldOrder(w2)
 	snap2 := townSnap(900, true)
 	snap2.Player.Level = 12
 	w2.e.Read = &mercSnapReader{s: snap2}
@@ -1338,5 +1341,49 @@ func TestNoMercSaysWhy(t *testing.T) {
 				t.Errorf("lines %d -> %d, want once per %v", n, got, noMercEvery)
 			}
 		})
+	}
+}
+
+// shopTown spends gold in its chores, as the potion kit does.
+type shopTown struct {
+	bot.Townsman
+	order *[]string
+	snap  *d2.Snapshot
+	spend int
+}
+
+func (o *shopTown) Chores(_ context.Context, _ bot.ChorePlan) (bot.ChoreReport, error) {
+	*o.order = append(*o.order, "shop")
+	o.snap.Player.Gold -= o.spend
+	return bot.ChoreReport{}, nil
+}
+
+// Card sleconrevive (SoloLeveling order, merc.reviveAfterKit 1 by default): the kit is bought first and the merc is
+// revived with what is left; a hero too poor for both buys potions and leaves him dead. Caster and melee hero.
+func TestReviveAfterKitIsTheDefaultOrder(t *testing.T) {
+	for _, cls := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, tc := range []struct {
+			gold   int
+			revive bool
+			want   string
+		}{{1500, true, "shop,revive"}, {1000, false, "shop"}} { // quote 750, kit 400: 1100 covers both, 1000 does not
+			dead := merc.MercState{Known: true, Owned: true, Level: 10}
+			var order []string
+			rev := &orderReviver{order: &order}
+			rev.paid = 750
+			rdr := &fakeReader{st: dead}
+			rev.after = func() { rdr.set(merc.MercState{Known: true, Owned: true, Alive: true, Level: 10}) }
+			w, _, _ := testWire(t, rdr, rev)
+			snap := townSnap(tc.gold, true)
+			snap.Player.Level, snap.Player.Class = 12, cls
+			w.e.Read = &mercSnapReader{s: snap}
+			mt := &mercTown{Townsman: &shopTown{order: &order, snap: snap, spend: 400}, w: w}
+			if _, err := mt.Chores(context.Background(), bot.ChorePlan{Potions: true, Repair: true}); err != nil {
+				t.Fatal(err)
+			}
+			if got := strings.Join(order, ","); got != tc.want || (rev.calls == 1) != tc.revive {
+				t.Errorf("%v gold %d: order %s calls %d, want %s", cls, tc.gold, got, rev.calls, tc.want)
+			}
+		}
 	}
 }

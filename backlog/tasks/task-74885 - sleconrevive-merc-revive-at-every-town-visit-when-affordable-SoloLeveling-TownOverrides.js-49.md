@@ -18,13 +18,20 @@ branch: agent/slecrevivecode
 lane: now
 epic: epic-slecon
 verified: U
-partial: true
-partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
+result: 'merged, not verified live: SL revive default (revive after the kit, cap 12/h, stop deaths 12, stop mult 1, reserve unchanged 0/50); knobs merc.reviveAfterKit, reviveMaxPerHour, stopDeathsPerHour, stopGoldMult in internal/env/tuning_merc.go; no build-specific code, tests with Sorceress and Paladin'
+evidence: 'go test -count=1 -p 1 ./internal/merc ./internal/env ./internal/survival ./tools/knobdump ./cmd/d2bot; go vet of the same; tools/preflight-local.sh'
 owns:
   - "internal/survival/revive.go"
   - "internal/survival/sleconrevive_test.go"
   - "internal/env/tuning_merc.go"
   - "docs/knobs.md"
+  - "internal/merc/farm_test.go"
+  - "internal/merc/logs_test.go"
+  - "internal/merc/policy_test.go"
+  - "internal/merc/policy.go"
+  - "cmd/d2bot/mercwire.go"
+  - "cmd/d2bot/mercwire_test.go"
+  - "cmd/d2bot/mercwire_chores_test.go"
 exclusive: []
 contracts: []
 ---
@@ -36,10 +43,10 @@ Fable row 8; ours internal/survival/revive.go:43-78 (value model and caps). merc
 
 owns widened, approved by the coordinator 2026-12-17.
 
-Finding: the production revive policy is internal/merc/policy.go ShouldRevive (not owned); survival/revive.go is a shadow value model (log only). The rule is carried by knob defaults in internal/env/tuning_merc.go: merc.reviveMaxPerHour 12 (was 2), merc.stopDeathsPerHour 12 (was 3), merc.stopGoldMult 1 (was 5). Blocked: four tests in internal/merc (farm_test.go, logs_test.go, policy_test.go) assert the old defaults and are outside owns.
+Finding: the production revive policy is internal/merc/policy.go ShouldRevive (not owned); survival/revive.go is a shadow value model (log only). The rule is carried by knob defaults in internal/env/tuning_merc.go: merc.reviveMaxPerHour 12 (was 2), merc.stopDeathsPerHour 12 (was 3), merc.stopGoldMult 1 (was 5). Owns widened a second time, approved by the coordinator 2026-12-17 (internal/merc tests, mercwire.go and tests). New knob merc.reviveAfterKit (default 1, SL order): mercTown.Chores buys the kit first (inner town, whole purse), then ReviveStep pays the merc from what is left; 0 restores revive-first plus the hook after the repair. When the hero is broke the merc stays dead until gold allows, as in SL (potions first). Build-specific: none; the tests run Sorceress and Paladin; data in internal/env/tuning_merc.go.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 revive happens every visit when gold covers it, before the potion kit; two-build test
+- [x] #1 revive happens every visit when gold covers it, before the potion kit; two-build test
 <!-- AC:END -->

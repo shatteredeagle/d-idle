@@ -45,7 +45,10 @@ func TestReviveCapBinds(t *testing.T) {
 	c := ctx()
 	c.Gold = 99999
 	dead := MercState{Known: true, Owned: true, Level: 10}
-	for n, want := range []bool{true, true, false, false} {
+	// merc.reviveMaxPerHour defaults to 12 (card sleconrevive; was 2): 0..11 revives pass, 12 binds. The old 2/h cap is
+	// restored and tested in internal/survival TestPreviousReviveKnobsRestoreTheOldRule.
+	for _, n := range []int{0, 1, 2, 3, 11, 12} {
+		want := n < 12
 		c.RevivesLastHour = n
 		if d, _ := ShouldRevive(dead, c, 0); d.Do != want {
 			t.Errorf("%d revives this hour: %+v", n, d)
@@ -128,10 +131,10 @@ func TestReviveReserveBands(t *testing.T) {
 			}
 		}
 	}
-	// the stop rule stays: 3+ deaths an hour raise the bar to 5x the price plus the reserve
+	// the stop rule is neutral by default: merc.stopGoldMult 1, so a death streak raises no bar (the old 5x is restorable)
 	c := ctx()
-	c.Knobs, c.Level, c.DeathsLastHour = DefaultKnobs(), 14, 4
-	if got := ReviveNeed(c, 750); got != 5*750+50 {
+	c.Knobs, c.Level, c.DeathsLastHour = DefaultKnobs(), 14, 13
+	if got := ReviveNeed(c, 750); got != 750+50 {
 		t.Errorf("stop bar %d", got)
 	}
 	// a hire still applies kitReservePct (and the full-kit pct) whatever the clvl
