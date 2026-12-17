@@ -118,6 +118,7 @@
 | shrinewell | in-progress | - | `internal/bot/shrine.go`<br>`internal/bot/shrine_test.go`<br>`docs/probes/shrinewell-2026-12.md`<br>`internal/bot/shrinerules.json` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
+| elreference | in-progress | - | `docs/research/priorart/el-rows-reference.md` | - |
 | t0-slice | deferred | t0-slice | `internal/decide/t0/**`<br>`internal/ladder/**`<br>`internal/env/tuning_ladder.go`<br>`internal/town/ladder_test.go`<br>`internal/drill/t0.go`<br>`internal/drill/t0_test.go`<br>`cmd/d2drill/t0_lab.go`<br>`cmd/d2drill/t0_lab_test.go`<br>`docs/probes/t0drill.md`<br>`internal/bot/thoughts.go`<br>`internal/bot/thoughts_test.go`<br>`internal/combat/thoughtshook.go`<br>`docs/t0-slice.md` | - |
 | ready-audit | proposed | - | `docs/probes/ready-audit.md` | - |
 | ready-wire-gates | deferred | - | `internal/bot/riskfacts.go`<br>`internal/bot/geargate.go`<br>`internal/task/gate.go` | - |
@@ -337,14 +338,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7027e780a 12-17 11:22 `Merge agent/elreference: Merge branch 'main' into elreference` (elreference)
 - 43f864d04 12-17 11:22 `Merge agent/sleconclaims: Merge branch 'main' into sleconclaims` (sleconclaims)
 - ac9e2e906 12-17 11:22 `Merge agent/board-decomp2: Merge branch 'main' into board-decomp2` (board-decomp2)
+- 346bf482c 12-17 11:17 `Merge branch 'main' into elreference` (-)
 - 2a19d5123 12-17 11:17 `Merge branch 'main' into sleconclaims` (-)
 - c27b3fb6a 12-17 11:17 `Merge branch 'main' into board-decomp2` (-)
 - ccbf434e9 12-17 11:06 `Merge agent/brokehero2: Merge branch 'main' into brokehero2` (brokehero2)
 - f080fe88b 12-17 11:04 `Merge branch 'main' into brokehero2` (-)
 - 6b7707ace 12-17 11:03 `Merge agent/inactiverestore: Merge branch 'main' into inactiverestore` (inactiverestore)
 - ca9cadbbd 12-17 11:03 `Merge agent/structnames: Merge branch 'main' into structnames` (structnames)
-- f57417455 12-17 11:02 `Merge branch 'main' into inactiverestore` (-)
-- 771afc480 12-17 11:02 `Merge branch 'main' into structnames` (-)
 <!-- statusgen:end -->
