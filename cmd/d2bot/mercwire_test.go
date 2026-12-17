@@ -468,10 +468,13 @@ func TestHireStepNoMercHires(t *testing.T) {
 	}
 }
 
+// The 2 an hour cap is merc.reviveMaxPerHour 2, the value before card sleconrevive (the default is now 12); the knob
+// restores it.
 func TestReviveCapTwoPerHour(t *testing.T) {
 	rd := &fakeReader{st: merc.MercState{Known: true, Owned: true, Level: 10}}
 	rev := &fakeReviver{paid: 750}
 	w, _, clk := testWire(t, rd, rev)
+	setMercAuto(t, w, 1, "merc.reviveMaxPerHour", 2.0)
 	for i := 0; i < 3; i++ {
 		clk.t = clk.t.Add(10 * time.Minute)
 		rd.set(merc.MercState{Known: true, Owned: true, Level: 10})
