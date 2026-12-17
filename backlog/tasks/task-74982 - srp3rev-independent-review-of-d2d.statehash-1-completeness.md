@@ -1,10 +1,11 @@
 ---
 id: TASK-74982
 title: 'srp3rev: independent review of d2d.statehash/1 completeness'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-17T20:34:00Z'
+updated_date: '2026-12-17T20:54:00Z'
 labels:
   - docs
   - research
