@@ -1,7 +1,7 @@
 ---
 id: TASK-1108
 title: 'townnight: town.plan stage 4 and 5 REDs of the lab night (route kept the list, Charsi talk not credited, scroll before potions)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T05:19:00Z'
@@ -20,7 +20,7 @@ owns:
   - "tools/provingground/scenarios/townplan.json"
 exclusive: []
 contracts: []
-result: "Not live-verified. one-visit: product gap fixed in internal/town/route.go (a chore whose NPC has no preset no longer drops the route to the fixed list; tests TestReinsertChoresKeepsPrecedence, TestRouteKeepsListOnlyWhenNoStopHasAPreset; a visit where NO stop has a preset still keeps the fixed list, TestChoresAct1AtRouteStage now Sorceress and Paladin; nothing build-specific); rerun to see the stops line. malus-errand-gold: not the Charsi talk (optional greeting, skipped), the chunk parks on the route guard (life 180 needed, max 55): scenario note records it, U setup life and which record-3 bit. gold-short-priorities: marked pending for card town7; the setup also left a belt of 4 healing and a scroll so the plan saw verdict=ready. short-gold-handover and sell-keeps-need were fixed in labtriage; rerun."
+result: "Not live-verified. one-visit: product gap fixed in internal/town/route.go (a chore whose NPC has no preset no longer drops the route to the fixed list; tests TestReinsertChoresKeepsPrecedence, TestRouteKeepsListOnlyWhenNoStopHasAPreset; a visit where NO stop has a preset still keeps the fixed list, TestChoresAct1AtRouteStage now Sorceress and Paladin; nothing build-specific); rerun to see the stops line. malus-errand-gold: not the Charsi talk (optional greeting, skipped), the chunk parks on the route guard (life 180 needed, max 55): scenario note records it, U setup life and which record-3 bit. gold-short-priorities: marked pending for card town7; the setup also left a belt of 4 healing and a scroll so the plan saw verdict=ready. short-gold-handover and sell-keeps-need were fixed in labtriage; rerun. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: town.plan.one-visit logs  town plan route stops=  (Cain gets a position or the route tolerates a chore without."
 ---
 
 ## Description

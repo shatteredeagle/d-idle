@@ -1,7 +1,7 @@
 ---
 id: TASK-1144
 title: 'ownerdec: owner decisions 2026-11-28 (player-claimed rewards, starter weapon, ticklog text)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-28T13:53:00Z'
@@ -14,7 +14,7 @@ priority: medium
 ordinal: 542000
 card: "ownerdec"
 lane: next
-result: "NOT verified live (offline tests only); see docs/gear-policy.md and docs/questboard.md"
+result: "NOT verified live (offline tests only); see docs/gear-policy.md and docs/questboard.md Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live Questy passes Akara with the Cain reward pending and does not claim it (not run)."
 owns:
   - "internal/bot/"
   - "internal/town/"

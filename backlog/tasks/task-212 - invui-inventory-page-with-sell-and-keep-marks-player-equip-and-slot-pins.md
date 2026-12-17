@@ -1,7 +1,7 @@
 ---
 id: TASK-212
 title: 'invui: inventory page with sell and keep marks, player equip and slot pins'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-09T13:53:00Z'
@@ -43,7 +43,7 @@ owns:
   - "cmd/d2bot/ladder.go"
 exclusive: []
 contracts: []
-result: "Offline only: desk, routes and wiring tested; table-dependent town and leveler tests compile but skip without game tables (U). Not verified live. Deployed to the preview sandbox, see docs/inventory-ui.md. closecards3: ticked #1, #2, #3 (desk and API tests green: go test ./internal/invdesk (V 2026-11-27)). closecards3: #4 not ticked, superseded by card nopins 2026-11-11, pins deprecated (docs/inventory-ui.md). closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here."
+result: "Offline only: desk, routes and wiring tested; table-dependent town and leveler tests compile but skip without game tables (U). Not verified live. Deployed to the preview sandbox, see docs/inventory-ui.md. closecards3: ticked #1, #2, #3 (desk and API tests green: go test ./internal/invdesk (V 2026-11-27)). closecards3: #4 not ticked, superseded by card nopins 2026-11-11, pins deprecated (docs/inventory-ui.md). closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: A player equip pins the slot; the bot never undoes it; only the player s unpin ends a pin."
 ---
 
 ## Description

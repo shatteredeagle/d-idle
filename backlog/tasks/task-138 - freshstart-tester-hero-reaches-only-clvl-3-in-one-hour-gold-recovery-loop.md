@@ -1,7 +1,7 @@
 ---
 id: TASK-138
 title: 'freshstart: tester hero reaches only clvl 3 in one hour (gold recovery loop)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-08T00:43:00Z'
@@ -30,6 +30,7 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: uncheated realtime hour reaches the next campaign step."
 ---
 
 ## Description

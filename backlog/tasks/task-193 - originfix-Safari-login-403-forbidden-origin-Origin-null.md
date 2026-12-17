@@ -1,7 +1,7 @@
 ---
 id: TASK-193
 title: 'originfix: Safari login 403 forbidden origin (Origin null)'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-08T16:22:00Z'
@@ -24,7 +24,7 @@ owns:
   - "docs/watch-origin.md"
 exclusive: []
 contracts: []
-result: " closecards2: AC 1 verified (internal/access/sameorigin.go, TestSameOrigin, Referrer-Policy set). AC 2 deploy not checked. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here."
+result: " closecards2: AC 1 verified (internal/access/sameorigin.go, TestSameOrigin, Referrer-Policy set). AC 2 deploy not checked. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: deployed to the dev container and curl-verified."
 ---
 
 ## Description
