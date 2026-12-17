@@ -1,10 +1,13 @@
 ---
 id: TASK-74970
-title: 'sr-p1b-clock: P1b tick stepping and one injected clock source (plan section 4 P1b)'
-status: In Progress
+title: >-
+  sr-p1b-clock: P1b tick stepping and one injected clock source (plan section 4
+  P1b)
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-17T17:33:00Z'
+updated_date: '2026-12-17T20:01:00Z'
 labels:
   - d2d
   - feature

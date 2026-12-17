@@ -155,8 +155,7 @@
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
-| sr-p0-merge | in-progress | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
-| sr-p1b-clock | in-progress | - | `docs/probes/sr-p1b-clock.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p2-loader | proposed | - | `docs/probes/sr-p2-loader.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p4-driver | proposed | - | `docs/probes/sr-p4-driver.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
