@@ -34,6 +34,12 @@ const (
 	brCasterLevel, brMeleeLevel, brPotions, brManaPotions, brTPCharges, brGold = 6, 6, 0, 0, 0, 0
 )
 
+// brClassRow is the class row of w; an unknown class was refused when the World was built, so the error is dropped here.
+func brClassRow(w World) env.BRClassFloor {
+	f, _ := env.BRClassFloorFor(w.BRClass)
+	return f
+}
+
 func orDef(v, d int) int {
 	if v <= 0 {
 		return d
@@ -47,6 +53,9 @@ func brFloor(w World) int {
 	if w.BRHigh {
 		f = orDef(w.BR.CasterLevel, brCasterLevel)
 	}
+	if w.BRHigh {
+		f = max(f, brClassRow(w).CasterLevel)
+	}
 	return max(f, w.BRWaitLevel)
 }
 
@@ -54,6 +63,7 @@ func brFloor(w World) int {
 // a chores trip, missing gold by farming.
 func brShort(w World) string {
 	k := w.BR
+	manaPots := max(orDef(k.ManaPotions, brManaPotions), brClassRow(w).ManaPotions)
 	switch {
 	case w.Potions < orDef(k.Potions, brPotions):
 		return fmt.Sprintf("%d healing potions < %d", w.Potions, orDef(k.Potions, brPotions))
@@ -61,8 +71,8 @@ func brShort(w World) string {
 		return "no town portal"
 	case w.TPKnown && w.TPCharges < orDef(k.TPCharges, brTPCharges):
 		return fmt.Sprintf("%d portal charges < %d", w.TPCharges, orDef(k.TPCharges, brTPCharges))
-	case w.Caster && w.ManaPotions < orDef(k.ManaPotions, brManaPotions):
-		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, orDef(k.ManaPotions, brManaPotions))
+	case w.Caster && w.ManaPotions < manaPots:
+		return fmt.Sprintf("%d mana potions < %d (caster)", w.ManaPotions, manaPots)
 	}
 	return ""
 }

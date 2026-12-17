@@ -1,5 +1,7 @@
 package env
 
+import "fmt"
+
 // DefaultAndarielMinLevel is the character level at which the campaign lets the bot try Andariel in Normal (the one
 // source of truth: internal/task, internal/boss and plandata runs.json read it or are tested against it).
 // U: a judgment from docs/sme/pace-tables.md s5.2 (humans kill her at clvl 14 to 18) and docs/plan/code-reality.md
@@ -41,6 +43,28 @@ func (b BossTuning) AndarielLowFloor() int {
 		return min(b.AndarielMinLevel, b.AndarielMinLevelMerc)
 	}
 	return b.AndarielMinLevel
+}
+
+// BRClassFloor is the per-class Blood Raven minimum on top of the boss.br* knobs (the larger of the two counts).
+// Class data: the Sorceress died at clvl 6 to 8 on her (docs/research/blood-raven-sorc-2026-12-17.md, S evidence).
+type BRClassFloor struct{ CasterLevel, ManaPotions int }
+
+// brClassFloors lists every class the bot plays; a zero row adds nothing to the knobs.
+var brClassFloors = map[string]BRClassFloor{
+	"Amazon": {}, "Sorceress": {CasterLevel: 10, ManaPotions: 3}, "Necromancer": {}, "Paladin": {},
+	"Barbarian": {}, "Druid": {}, "Assassin": {},
+}
+
+// BRClassFloorFor returns the row of a class name ("" = no class row, for a bare World); an unknown name is an error.
+func BRClassFloorFor(class string) (BRClassFloor, error) {
+	if class == "" {
+		return BRClassFloor{}, nil
+	}
+	f, ok := brClassFloors[class]
+	if !ok {
+		return BRClassFloor{}, fmt.Errorf("env: no Blood Raven class row for class %q", class)
+	}
+	return f, nil
 }
 
 func DefaultBossTuning() BossTuning {

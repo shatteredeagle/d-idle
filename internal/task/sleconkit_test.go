@@ -3,6 +3,7 @@ package task_test
 import (
 	"testing"
 
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/task"
 )
 
@@ -47,5 +48,32 @@ func TestSLKitRoadBrokeHeroPasses(t *testing.T) {
 		if why := task.RouteKitWhy(w); why == "" {
 			t.Errorf("caster %v: the old count gate must still refuse", caster)
 		}
+	}
+}
+
+// The Sorceress safeguard (coordinator, owner go 2026-12-17; docs/research/blood-raven-sorc-2026-12-17.md): the class row
+// lifts her Blood Raven floor to 10 and her mana potions to 3; the Paladin keeps the SL defaults (6, none). Data: env.brClassFloors.
+func TestBloodRavenSorceressClassRow(t *testing.T) {
+	g, _ := task.GateFor(task.QBurial)
+	cases := []struct {
+		class       string
+		brHigh      bool
+		level, mana int
+		wantReady   bool
+	}{
+		{"Sorceress", true, 9, 3, false},
+		{"Sorceress", true, 10, 2, false},
+		{"Sorceress", true, 10, 3, true},
+		{"Paladin", false, 6, 0, true},
+		{"Druid", true, 6, 0, true},
+	}
+	for _, c := range cases {
+		w := task.World{Level: c.level, Caster: true, BRHigh: c.brHigh, BRClass: c.class, ManaPotions: c.mana, Difficulty: "normal"}
+		if got := g.NotReady(w) == ""; got != c.wantReady {
+			t.Errorf("%s clvl %d mana %d: ready %v, want %v (%q)", c.class, c.level, c.mana, got, c.wantReady, g.NotReady(w))
+		}
+	}
+	if _, err := env.BRClassFloorFor("Wizard"); err == nil {
+		t.Error("unknown class must be an error")
 	}
 }
