@@ -218,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f336d9e65 12-17 17:08 `Merge agent/board-rejudge: Merge branch 'main' into board-rejudge` (board-rejudge)
+- a03ad2dc8 12-17 17:07 `Merge branch 'main' into board-rejudge` (-)
 - bfbd2befd 12-17 17:01 `Merge agent/sr-p3b-hash: Merge branch 'main' into sr-p3b-hash` (sr-p3b-hash)
 - 9140dd71b 12-17 17:00 `Merge branch 'main' into sr-p3b-hash` (-)
 - b17dc322f 12-17 16:47 `Merge agent/detmb-note: Merge branch 'main' into detmb-note` (detmb-note)
@@ -226,6 +228,4 @@
 - dd7a14a37 12-17 16:44 `Merge branch 'main' into detdc-prep` (-)
 - a89c818ad 12-17 16:43 `Merge agent/scenmb: Merge branch 'main' into scenmb` (scenmb)
 - c16546bfb 12-17 16:42 `Merge branch 'main' into scenmb` (-)
-- 90bcc9104 12-17 16:35 `Merge agent/brinv: Merge branch 'main' into brinv` (brinv)
-- 83699e343 12-17 16:34 `Merge branch 'main' into brinv` (-)
 <!-- statusgen:end -->
