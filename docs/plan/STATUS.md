@@ -159,7 +159,6 @@
 | packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
 | monsterblock | queued | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
 | cairnpack | queued | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
-| verifymatrix | proposed | - | `docs/probes/verify-matrix-2026-12-17.md` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
 | packinv2 | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
 | upstreamdir | proposed | - | `docs/research/priorart/upstream-design-direction.md` | - |
