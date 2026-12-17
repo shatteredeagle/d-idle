@@ -29,6 +29,8 @@ A lane session (`claude -n lane-<lane>`) or the coordinator session runs interac
 5. Processes: the loop runs directly on the pane's or terminal's tty (no agentrun, no setsid), and so does claude: the loop starts it with an explicit `<&0` and signals only its own child pid (`/exit` through the multiplexer when there is one, then TERM, then KILL). Reason (V, 2026-12-16 trial): under `agentrun.sh` (setsid, stdin `/dev/null`) interactive claude exits at once with "stdin is not a terminal". Registry and `agentreap.sh` do not cover claude any more; stop and the time cap use the child pid. No pkill, killall or kill of foreign pids.
 
 ## Owner commands (run once, on the worker host, from a checkout of main)
+Start lanes by path or in a subshell, never `cd` in the d.idle anchor shell (it must stay in the main checkout `~/code/d2lod-bot`, else every lane row in the sidebar flattens): `~/code/d2lod-bot/tools/lanes/supervise.sh start <lane>` or `(cd ~/code/d2lod-wt/<x> && tools/lanes/supervise.sh start <lane>)`; `supervise.sh start` prints a note when run from a linked worktree.
+
 The multiplexer is the terminal-workspace manager on the worker host (the `mux` of the tests). Its binary is a host value: set `LANESUP_MUX_BIN` in the gitignored `local.env` (or the environment); the script refuses to run without it. The calls it relies on: `workspace create --cwd --label --no-focus`, `pane list --workspace`, `pane run <pane> <cmd>`, `pane send-text`, `pane send-keys <pane> Enter`, `workspace close`.
 ```
 # one time per lane: the worktree and its link (see lanes/ops/CLAUDE.md), then

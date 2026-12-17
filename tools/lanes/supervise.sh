@@ -167,11 +167,18 @@ app_argv() { # JSON array: env NAME=value ... bash SELF run NAME (the app has no
 app_space_id() { # id of the space named $SESSION (read-only `ls`), empty when none
 	"$APP" ls 2>/dev/null | grep -B1 "\"name\": \"$APP_SPACE\"" | json_field id
 }
+# The d.idle anchor shell must stay in the main checkout: starting a lane after `cd <linked worktree>` flattens the sidebar lane rows.
+anchor_note() {
+	local g c
+	g=$(git rev-parse --git-dir 2>/dev/null) && c=$(git rev-parse --git-common-dir 2>/dev/null) || return 0
+	[ "$(cd "$g" && pwd -P)" = "$(cd "$c" && pwd -P)" ] || say "note: run from a linked worktree ($PWD); the d.idle anchor shell must stay in the main checkout (~/code/d2lod-bot): start lanes by path or in a subshell, never cd in the anchor shell"
+}
 cmd_start() {
 	local dry=$1 loopcmd ws pane out sid
 	APP_SPACE=$SESSION; [ "$NAME" != coordinator ] || APP_SPACE=coordinator
 	[ -n "$APP" ] || [ -n "$MUX" ] || die "set LANESUP_APP_BIN (the terminal-workspace app) or LANESUP_MUX_BIN (a multiplexer) in the environment or local.env"
 	[ -d "$DIR" ] || die "no worktree at $DIR (create it first, see the doc)"
+	anchor_note
 	if loop_alive; then say "$NAME already running (pid $(cat "$PIDF"))"; return 0; fi
 	loopcmd="env $(pass_env)bash $SELF run $NAME" # no agentrun: setsid would take the pane tty away from claude
 	if [ "$dry" -eq 1 ]; then

@@ -40,6 +40,11 @@ echo "$OUT" | grep -q 'lane-demo-handoff.md' || fail "plan lacks handoff"
 echo "$OUT" | grep -q 'dangerously' && fail "script set a permission mode"
 [ ! -e "$T/mux.log" ] && [ ! -e "$T/state" ] || fail "dry run changed things"
 
+# anchor note: printed from a linked worktree only, never from a main checkout
+git init -q "$T/main" && git -C "$T/main" -c user.name=t -c user.email=t@t commit -q --allow-empty -m x && git -C "$T/main" worktree add -q "$T/linked" -b linked
+OUT=$(cd "$T/linked" && "$S" start --dry-run demo 2>&1); echo "$OUT" | grep -q 'anchor shell must stay in the main checkout' || fail "no anchor note from a linked worktree: $OUT"
+OUT=$(cd "$T/main" && "$S" start --dry-run demo 2>&1); echo "$OUT" | grep -q 'anchor shell' && fail "anchor note from the main checkout"
+
 # start: multiplexer workspace created at the lane dir, loop command sent to the pane
 run start demo; [ "$RC" = 0 ] || fail "start rc $RC: $OUT"
 grep -q "workspace create --cwd $T/wt/lane-demo --label lane-demo" "$T/mux.log" || fail "workspace create call"
