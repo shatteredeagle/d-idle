@@ -9,6 +9,7 @@ updated_date: '2026-12-07T20:20:00Z'
 labels:
   - docs
   - research
+  - lane-decomp
 dependencies: []
 priority: medium
 ordinal: 734100

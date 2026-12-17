@@ -11,6 +11,7 @@ updated_date: '2026-12-15T21:18:00Z'
 labels:
   - d2d
   - research
+  - lane-decomp
 dependencies: []
 priority: medium
 ordinal: 737000

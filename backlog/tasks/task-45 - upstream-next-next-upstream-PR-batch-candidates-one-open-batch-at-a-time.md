@@ -8,6 +8,7 @@ created_date: '2026-11-06T16:02:00Z'
 labels:
   - d2d
   - research
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: low
