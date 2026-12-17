@@ -1,7 +1,7 @@
 ---
 id: TASK-74971
 title: 'sr-p2-loader: P2 runner library, WorldSession, JSON scenario reader, setup operations and seal (plan section 4 P2)'
-status: Proposed
+status: In Progress
 assignee:
   - live-agent
 created_date: '2026-12-17T17:34:00Z'
@@ -20,8 +20,9 @@ lane: next
 epic: epic-scenariorunner
 verified: U
 partial: true
-partial_reason: "card-only branch, work not started"
-result: "card filed 2026-12-17 (owner order scenario runner), work not started; not verified live"
+partial_reason: "merc and object setup operations, set_level experience and the --scenario app entry (P4) not done; the runner, reader, seal, include check and CLI are"
+result: "world-tier runner built and pushed to the private remote (37b8f4dd7, daf65c1de on scenario-runner); reader, 8 setup operations, seal, include check, d2d-not-linked check and 5 equal CLI streams pass; merged only as a record, not verified live"
+evidence: "test_sr_p2_json, test_sr_p2_includes, test_sr_p2_runner, scenario_not_in_d2d pass; five scenario-run processes give one stream sha256 f700f125...235c; docs/probes/sr-p2-loader.md"
 owns:
   - "docs/probes/sr-p2-loader.md"
 exclusive:
@@ -38,7 +39,7 @@ Plan section 4 P2 and 2.1, 2.3, 2.4, size L. New components/scenario/, tools/sce
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 reader tests pass (bad key names the path); each setup operation has a test that reads the state back; a sealed setup call is refused (V, fork commit)
-- [ ] #2 include check of plan 2.1 (no socket, thread, clock or SDL in the runner) enforced and the plain app target cannot reach a setup operation without --scenario (R6)
-- [ ] #3 record docs/probes/sr-p2-loader.md written with V/U tags, cites only commits on the fork's private remote, sha256 of outputs
+- [x] #1 reader tests pass (bad key names the path); each setup operation has a test that reads the state back; a sealed setup call is refused (V, fork commit)
+- [x] #2 include check of plan 2.1 (no socket, thread, clock or SDL in the runner) enforced and the plain app target cannot reach a setup operation without --scenario (R6)
+- [x] #3 record docs/probes/sr-p2-loader.md written with V/U tags, cites only commits on the fork's private remote, sha256 of outputs
 <!-- AC:END -->
