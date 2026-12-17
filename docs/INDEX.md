@@ -537,6 +537,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [epic-merc.md](epics/epic-merc.md): epic-merc (status: OPEN epic, 2026-11-25.)
 - [epic-nightmare.md](epics/epic-nightmare.md): epic-nightmare (status: OPEN epic, 2026-11-25, blocked on epic-normal. docs/nightmare-campaign.md is U (offline only, 400+ commits...)
 - [epic-normal.md](epics/epic-normal.md): epic-normal: Normal complete (status: OPEN epic, 2026-11-25. Roll-up page; per-act status is in epic-act1..5.md. Nothing is proven live end to...)
+- [epic-scenariorunner.md](epics/epic-scenariorunner.md): Epic: headless scenario runner in our d2d fork (status: current, 2026-12-17. Owner order: build it, all five asks, prove identical hashes. Plan:...)
 - [ether.md](ether.md): ETHER: the account meta wallet of the Ethereal Vault (status: CAPACITY STEPS RETIRED (decision 2026-11-28, design `docs/design/vault-tabs-2026-11-28.md` question 5,...)
 - [exploredpct.md](exploredpct.md): Explored share: when a zone counts as explored (bot.exploredPct) (status: CURRENT. Tags: V = read from the code in this worktree and covered by a unit test, U = not run in a live game.)
 - [farm.md](farm.md): Farm runs (FARMRUNS, 2026-10-29)
