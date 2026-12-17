@@ -46,7 +46,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1138 | 511 | 3 | 3 | 545 | 0 | 76 | 45% | 2026-12-17 | 207 | TASK-74821 brokehero2, TASK-74886 sleconclaims, TASK-2044 bandhealth |
+| (none) no milestone | 1138 | 511 | 3 | 2 | 546 | 0 | 76 | 45% | 2026-12-17 | 207 | TASK-74886 sleconclaims, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-19 Watch screen and UI | 231 | 143 | 2 | 0 | 81 | 0 | 5 | 62% | 2026-12-17 | 24 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-14 Proving Ground and lab | 141 | 116 | 0 | 0 | 19 | 0 | 4 | 82% | 2026-12-16 | 24 | TASK-1632 sweepnight, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
 | m-16 Quests and navigation | 148 | 92 | 0 | 0 | 51 | 0 | 4 | 62% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
