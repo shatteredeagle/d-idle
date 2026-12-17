@@ -150,7 +150,7 @@
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
-| sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
+| sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`internal/loot/sleconloot_test.go` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.json`<br>`internal/bot/earlyroute.go`<br>`internal/task/sleconkit_test.go`<br>`internal/plandata/actgates_test.go`<br>`internal/task/gate_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/broke_test.go`<br>`internal/watch/herostrip_test.go`<br>`docs/knobs.md`<br>`internal/task/world.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -163,6 +163,7 @@
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
 | posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
+| andinv | in-progress | - | `docs/research/andariel-pal-retreat-2026-12-17.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -219,14 +220,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 89172be36 12-17 18:42 `Merge agent/andinv: Merge branch 'main' into andinv` (andinv)
+- 7cb652f6d 12-17 18:40 `Merge branch 'main' into andinv` (-)
+- 15447944f 12-17 18:21 `Merge agent/sleclootcode: Merge branch 'main' into sleclootcode` (sleclootcode)
+- 58d84e5e4 12-17 18:19 `Merge branch 'main' into sleclootcode` (-)
 - e624e451c 12-17 18:07 `Merge agent/sleckitcode: Merge branch 'main' into sleckitcode` (sleckitcode)
 - 471bd1b67 12-17 18:06 `Merge branch 'main' into sleckitcode` (-)
 - 4237d76fd 12-17 18:05 `Merge agent/mbmissile: Merge branch 'main' into mbmissile` (mbmissile)
 - 6b8373448 12-17 18:04 `Merge agent/sr-next: Merge branch 'main' into sr-next` (sr-next)
 - 5d0ba4be6 12-17 18:04 `Merge agent/posted1: posted1: posted lines for upstream PRs 1142 and 1143` (posted1)
 - ad38a3dba 12-17 18:02 `Merge branch 'main' into mbmissile` (-)
-- 3440ca11a 12-17 18:02 `Merge branch 'main' into sr-next` (-)
-- ead70355f 12-17 17:56 `Merge agent/slecportalcode: Merge branch 'main' into slecportalcode` (slecportalcode)
-- d83cc09c0 12-17 17:54 `Merge branch 'main' into slecportalcode` (-)
-- 2ecd42296 12-17 17:47 `Merge agent/slecrevivecode: Merge branch 'main' into slecrevivecode` (slecrevivecode)
 <!-- statusgen:end -->

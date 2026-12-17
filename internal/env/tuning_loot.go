@@ -55,7 +55,7 @@ type LootTuning struct {
 func DefaultLootTuning() LootTuning {
 	return LootTuning{
 		PickRadius: 30, PickStrictness: 1, PickTries: 3, WalkDist: 4, ConfirmMs: 1500, GapMs: 150,
-		GoldMinStack: 10, GoldPileShare: 50, FreeCellsKeep: 2, PotionBuffer: 4, PotionBufferMana: 2, RejuvSpare: 3, LowGoldBelow: 2000, MinValuePerCell: 100, ValuableMinGold: 1500, ValuableMinPrio: 70, CarryValuables: 0, MaxPerCall: 30,
+		GoldMinStack: 10, GoldPileShare: 50, FreeCellsKeep: 2, PotionBuffer: 4, PotionBufferMana: 2, RejuvSpare: 3, LowGoldBelow: 25000, MinValuePerCell: 10, ValuableMinGold: 1500, ValuableMinPrio: 70, CarryValuables: 0, MaxPerCall: 30,
 		PoorGoldBelow: 300, PoorMinSell: 20,
 		MemEnabled: 1, MemMinGold: 20, MemMaxDist: 120, MemMaxTrips: 6, MemCap: 64,
 		GoldPriority: 1, GoldGrabDist: 20, GoldSafeDist: 8, GoldMaxDanger: 0, GoldMinLifePct: 60, GoldRetries: 4, RulesEngine: 1, RulesEngineLate: 1, VaultKeep: 1, VaultKeepPerVisit: 20, VaultSellPerVisit: 10, VaultPoorPickup: 1, VaultRevealGoldConfirm: 2000, VaultSellInstant: 1, VaultDirectEquip: 1, VaultSellConfirm: 2000, VaultRevealMethods: 4,

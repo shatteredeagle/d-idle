@@ -261,6 +261,7 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/questboard.md  credit-runner  mercplayer
+docs/research/andariel-pal-retreat-2026-12-17.md  credit-runner  andinv
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
@@ -340,6 +341,7 @@ internal/leveler/palzeal_test.go  credit-runner  sorcstatic
 internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/loot/pickup.go  credit-runner  sleconloot
+internal/loot/sleconloot_test.go  credit-runner  sleconloot
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
