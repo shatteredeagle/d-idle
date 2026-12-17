@@ -20,7 +20,7 @@ no_milestone: "owner decision 2026-12-17"
 branch: agent/agentspr
 lane: now
 verified: U
-result: "AGENTS.md private-fork section: one sentence carves out the decomp lane standing go for contract-passing upstream PRs (cap 3 open); replies to review comments on those PRs are covered; new issues and unrelated comments still need the go; queue wording kept. Doc only, merged, not verified live."
+result: "AGENTS.md private-fork section: one sentence carves out the decomp lane standing go for contract-passing upstream PRs (cap 3 open); the lane answers and fixes CodeRabbit comments on those PRs, never replies to a human (alerts the coordinator); new issues and other comments still need the go; queue wording kept. Doc only, merged, not verified live."
 evidence: "owner popup 2026-12-17"
 owns:
   - "AGENTS.md"
