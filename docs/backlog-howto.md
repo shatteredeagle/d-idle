@@ -300,6 +300,8 @@ MCP does nothing the CLI cannot do (same code, same file edits, same churn) and 
 
 A code lane says WHICH session does a card (the part of the tree it works in). It is a label, so the board and the CLI filter on it: `backlog task list -l lane-ui -s "To Do" --ready --plain` is how a lane pulls its own ready cards. Set it with `new_task.py -l lane-ui` or `backlog task edit <n> --add-label lane-ui`.
 
+Every open card carries exactly one code lane label, except epics (`epic-*` cards): an epic is a lane-agnostic goal and carries none, and a check that requires a lane label must exempt epics and board records (owner decision 2026-12-17; `tools/backlog/check.py` requires no lane label today).
+
 | Label | Paths (draft; the list is `docs/research/lane-drafts/lanes-draft.tsv`) |
 |---|---|
 | `lane-ui` | the Flutter client `ui/` and its docs |

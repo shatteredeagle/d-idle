@@ -274,6 +274,7 @@
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | brokehero2 | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
 | decomplane | proposed | - | `backlog/config.yml`<br>`tools/lanes/lanes.tsv`<br>`tools/lanes/check.py`<br>`tools/backlog/check.py`<br>`docs/backlog-howto.md`<br>`lanes/decomp/CLAUDE.md` | - |
+| epicnolane | proposed | - | `docs/backlog-howto.md`<br>`tools/backlog/test_check.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -331,14 +332,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1b5f5babc 12-17 09:46 `Merge agent/epicnolane: Merge branch 'main' into epicnolane` (epicnolane)
+- 128dd62bb 12-17 09:45 `Merge branch 'main' into epicnolane` (-)
+- c324f9626 12-17 09:44 `Merge agent/board-decisions2: Merge branch 'main' into board-decisions2` (board-decisions2)
+- b0dc93daf 12-17 09:43 `Merge branch 'main' into board-decisions2` (-)
 - 389d67243 12-17 09:43 `Merge agent/decomplane: Merge branch 'main' into decomplane` (decomplane)
 - 41f52d2d7 12-17 09:41 `Merge branch 'main' into decomplane` (-)
 - d67b266f2 12-17 09:40 `Merge agent/uipilot: Merge branch 'main' into uipilot` (uipilot)
 - 85ad9dd91 12-17 09:40 `Merge agent/board-lanes3: Merge branch 'main' into board-lanes3` (board-lanes3)
 - 94dc596d6 12-17 09:38 `Merge branch 'main' into uipilot` (-)
 - 4ba5e4c74 12-17 09:38 `Merge branch 'main' into board-lanes3` (-)
-- 03fde2dec 12-17 09:37 `Merge agent/board-split1: Merge branch 'main' into board-split1` (board-split1)
-- f7d00db59 12-17 09:37 `Merge agent/board-lanes2: Merge branch 'main' into board-lanes2` (board-lanes2)
-- 3ba9f1835 12-17 09:35 `Merge branch 'main' into board-split1` (-)
-- 9e7f0cd67 12-17 09:35 `Merge branch 'main' into board-lanes2` (-)
 <!-- statusgen:end -->
