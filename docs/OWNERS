@@ -147,14 +147,10 @@ backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-sig
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
-cmd/d2bot/autoallocwire.go  credit-runner  buildsel
-cmd/d2bot/autoallocwire_test.go  credit-runner  buildsel
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
-cmd/d2bot/d2dbackend.go  credit-runner  buildsel
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
-cmd/d2bot/live.go  credit-runner  buildsel
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
@@ -162,7 +158,6 @@ cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
-cmd/d2bot/wiring_test.go  credit-runner  buildsel
 cmd/didlebundle/  credit-runner  bundleuserdir
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
@@ -209,6 +204,7 @@ docs/epics/epic-hell.md  live-agent  epic-hell
 docs/epics/epic-merc.md  live-agent  epic-merc
 docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
+docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
@@ -242,6 +238,7 @@ docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
+docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/flipwave2.md  live-agent  flipwave2
@@ -251,7 +248,12 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
-docs/probes/sr-p1a-kill-test-2026-12-17.md  live-agent  srp1a
+docs/probes/sr-p1b-clock.md  live-agent  sr-p1b-clock
+docs/probes/sr-p2-loader.md  live-agent  sr-p2-loader
+docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
+docs/probes/sr-p4-driver.md  live-agent  sr-p4-driver
+docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
+docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb

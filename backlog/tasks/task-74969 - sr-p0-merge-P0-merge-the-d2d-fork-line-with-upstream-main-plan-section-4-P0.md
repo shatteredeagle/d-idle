@@ -1,7 +1,7 @@
 ---
 id: TASK-74969
 title: 'sr-p0-merge: P0 merge the d2d fork line with upstream main (plan section 4 P0)'
-status: To Do
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-17T17:33:00Z'
@@ -21,13 +21,14 @@ verified: U
 partial: true
 partial_reason: "criterion 2 is the Tyrael door live check (K5), needs the game; everything else done"
 result: "P0 done: upstream main d4533c915 merged into new fork branch scenario-runner (pushed to the fork private remote, tip 0d3e596ed): full build green, ctest 953 of 972 pass, 14 skipped, 5 fail (2 pass after a test fix, 2 and test_mpq are pre-existing or environmental); test_world_determinism passes; not verified live, Tyrael door drill left as a live-check box"
-evidence: "docs/probes/sr-p0-merge.md: cmake and ninja -j4 of the fork worktree, ctest -j4 with read-only game data, git ls-remote <private remote> scenario-runner = 0d3e596eda337c4d55c33caf7c8bf31d2023fc55"
 owns:
   - "docs/probes/sr-p0-merge.md"
 exclusive:
   - "fork-branch:scenario-runner"
   - "d2d-lab-binary"
+evidence: "docs/probes/sr-p0-merge.md: cmake and ninja -j4 of the fork worktree, ctest -j4 with read-only game data, git ls-remote <private remote> scenario-runner = 0d3e596eda337c4d55c33caf7c8bf31d2023fc55"
 contracts: []
+updated_date: '2026-12-17 19:39'
 ---
 
 ## Description

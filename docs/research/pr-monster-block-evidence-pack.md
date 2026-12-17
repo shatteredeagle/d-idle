@@ -1,10 +1,14 @@
-# PR candidate evidence pack: monster block gate (fid/monster-block-r2)
+# PR candidate evidence pack: monster block gate (fid/monster-block-r4, re-authored from r3, rebased from r2)
 
-> status: current, 2026-12-17 (card monsterblock, TASK-74942, Sonnet; docs only). Nothing pushed, posted or commented; no game, emulator or build was run for this pack, so every number below is copied from the file named in its row (tag S) and none is a V run of this card. What I did run: read-only `git` queries on the private fork checkout (V read; its `upstream/main` ref is 2026-12-11 `7d2e71db1`, not fetched today, so "current main" below means that ref). Sources: [decomp43-monster-block-trace.md](decomp43-monster-block-trace.md), [decomp43-monster-block-verify.md](decomp43-monster-block-verify.md), [decomp44-monster-block-r2.md](decomp44-monster-block-r2.md), body [../upstream/bodies/monster-block-body.md](../upstream/bodies/monster-block-body.md), inventory `docs/upstream/pack-inventory-2026-12-17.md` (branch agent/packinv).
+> status: current, 2026-12-17, updated by card mbrun (TASK-74962): section 13 holds the V runs of the rebase r3; sections 1 to 12 are the first pack (card monsterblock, TASK-74942, docs only) and are kept as written, with the rows section 13 supersedes marked. Nothing pushed, posted or commented; no game, emulator or build was run for this pack, so every number below is copied from the file named in its row (tag S) and none is a V run of this card. What I did run: read-only `git` queries on the private fork checkout (V read; its `upstream/main` ref is 2026-12-11 `7d2e71db1`, not fetched today, so "current main" below means that ref). Sources: [decomp43-monster-block-trace.md](decomp43-monster-block-trace.md), [decomp43-monster-block-verify.md](decomp43-monster-block-verify.md), [decomp44-monster-block-r2.md](decomp44-monster-block-r2.md), body [../upstream/bodies/monster-block-body.md](../upstream/bodies/monster-block-body.md), inventory `docs/upstream/pack-inventory-2026-12-17.md` (branch agent/packinv).
 
 PROOF: incomplete
 
-Reason (gates of docs/process/upstream-pr-standard.md section 7 that fail): gate 1 and 2 hold on the OLD base only (r2 sits on upstream `c1b38311`, 2026-11-20; the numbers were never rerun on a current base); gate 4 (their tests green) has no result (the full ctest was "queued", never read); gate 5 (the verifier's mutants m1 to m19 ran on r1, not on r2, and not on a rebase); gate 2 also fails on U links L5 to L7 below. Detail in section 6.
+Update 2026-12-17 (section 14): the independent verifier (Opus, report [pr-monster-block-verifier-r3.md](pr-monster-block-verifier-r3.md)) says GO WITH FIXES on r3; the fixes F1 to F3 are done (branch `fid/monster-block-r4`, tip `87b31853b`, same tree as r3; body updated), F4 and F5 are wording. Still missing for `PROOF: complete`: the determinism hashes, a whole-ctest baseline on main, an Act 2 unit run (L7), the layer-7 pick for boss and minion spawns. Section 14 has the table.
+
+Earlier update 2026-12-17 (section 13, V run): the rebase onto upstream main `d4533c915` exists on the private remote as `fid/monster-block-r3` (tip `7d3516264`); claim 0 of 2,469, parent 228, control 0; gates 1 and 2 now hold on the current base except L6 and L7. Remaining for PROOF: complete: see the list at the end of section 13.
+
+Reason as first written (gates of docs/process/upstream-pr-standard.md section 7 that fail): gate 1 and 2 hold on the OLD base only (r2 sits on upstream `c1b38311`, 2026-11-20; the numbers were never rerun on a current base); gate 4 (their tests green) has no result (the full ctest was "queued", never read); gate 5 (the verifier's mutants m1 to m19 ran on r1, not on r2, and not on a rebase); gate 2 also fails on U links L5 to L7 below. Detail in section 6.
 
 ## 1. The claim (one sentence)
 
@@ -116,5 +120,132 @@ gh pr create --repo psi29a/d2decomped --head <user>:fid/monster-block-r3 --title
 - Bot: B1 `internal/data/monsters.go:71,179` loads `ToBlock` per difficulty and nothing reads it (V read: `grep -rn "\.ToBlock" internal cmd` outside tests finds only the load). So the bot never models a monster's block; the claim changes no bot behaviour, and a future model must apply the two gates (NoShldBlock, layer-7 shield look), not `ToBlock` alone (the table value is only the number when a gate opens). Described, not changed.
 - Matrix row (proposed, for the combat matrix): `monster block | game.exe: NoShldBlock bit or layer-7 shield look, cap 75 (FUN_00622720) | d2d: any mBL row, deviation open (D, 228 of 2,469 differ), fix on fid/monster-block-r2, PROOF incomplete`.
 
-## Shared-file lines for the merger
-Generated from the task card at merge.
+
+## 13. Reruns on the rebase (card mbrun, 2026-12-17; V run unless marked)
+
+Setup: the emulator environment on the worker host (game.exe 1.14d under the emulator, MPQ data), no live game. The fork branch `fid/monster-block-r3` is on the private remote only, five commits on upstream main `d4533c915` (2026-12-17): `572644d75` oracle, `dc42cab02` claim, `0d20df75c` finish, then two lint-only commits made after the first proof, no behaviour change: `db69a392c` (an unused counter dropped in `monster_block.py`, `#include <algorithm>` in the test) and `7d3516264` (`#include <ai/units.hpp>` in the test for `Monster`, a clang-tidy include-cleaner finding). The first proof ran on `0d20df75c`; sections 13.1, 13.3 and 13.4 were rerun on `db69a392c` and, for the compare, pins and ctest, again on the tip `7d3516264`, with the same results; `fid/monster-block-r2` is untouched. The rebase had two conflicts: `ai.hpp` (the file was split; the claim's `block_chance` and its call in `Monster::target` were applied by hand in `components/game/ai/units.hpp`) and the `tools/emu/README.md` table (rows merged). The parent compared below is the oracle commit alone on main (`572644d75`), built apart. Builds: Release, `test_monster_block` and the MPQ tool only.
+
+### 13.1 The differential (replaces the S rows of section 3)
+
+Commands, same on `0d20df75c`, `db69a392c` and `7d3516264` (in `tools/emu` of the branch, emulator environment loaded; the d2d side is `build/tests/test_monster_block`):
+
+```sh
+set -o pipefail
+python monster_block.py gen > c.tsv                         # 2,469 cases
+python monster_block.py game c.tsv > g.tsv                  # game.exe's FUN_00622720, 2,469 lines
+build/tests/test_monster_block --monster-block c.tsv | grep -E '^[0-9]+ -?[0-9]+$' > d.tsv
+python monster_block.py compare c.tsv g.tsv d.tsv
+MB_SPOT=5 python monster_block.py game c.tsv > g5.tsv       # room control, then compare c.tsv g5.tsv d.tsv
+python monster_block.py codes ; python monster_block.py cap ; build/tests/test_monster_block
+```
+
+| Check | Result (output line) | Tag |
+|---|---|---|
+| claim (r3 tip) vs game.exe | `compare: 2469 cases (93 rows the emulator cannot spawn skipped, 300 where game.exe lets the monster block), d2d differs from game.exe in 0` | V run |
+| parent (oracle commit `572644d75` alone, on main) | 228 differ: 195 where d2d blocks and game.exe does not, 33 the reverse (same case count line) | V run |
+| room control, `MB_SPOT=5` | same line, differs in 0 | V run |
+| `codes` | `659 item codes, 24 shields in game.exe, 0 where the type column disagrees` | V run |
+| `cap` (stat 20 = 0, 1, 74, 75, 76, 90, 200) | game.exe 0, 1, 74, 75, 75, 75, 75 | V run |
+| pins (`test_monster_block`, no argument) | `ok`, rc 0 | V run |
+
+The case count and the game side did not move since 2026-11-20 (2,469, 93 skipped, 300 blocking), so the tables did not change under it.
+
+### 13.2 Mutants of the claim on r3 (own runner; V run on `0d20df75c`; not rerun after the lint commits, which do not touch the claim code)
+
+One text change on a copy of the r3 tree, the test unit rebuilt (the NoShldBlock loader mutants rebuilt the loader unit), pins run, compare of the 2,469 cases. "Differ" is the compare's count; "pins" is the exit of `test_monster_block` with no argument (abort = caught).
+
+| Mutant | Differ of 2,469 | Pins |
+|---|---|---|
+| m1 parent rule (`mBL` only) | 228 | abort |
+| m2 gate A dropped | 45 | abort |
+| m3 gate B dropped | 255 | abort |
+| m4 no gate | 1,560 | abort |
+| m5 cap removed | 0 | abort (cap pins only) |
+| m6 cap 74 | 0 | abort (cap pins only) |
+| m7 difficulty ignored | 30 | abort |
+| m8 layer 6 for layer 7 | 255 | abort |
+| m9 `mBL` ANDed in | 33 | abort |
+| m10 shield by the `component` column | 24 | abort |
+| m11 any item code is a shield | 24 | abort |
+| m12 gate A read from the `boss` column | 49 | abort |
+| m13 `shld` for `shie` | 304 | abort |
+| m14 `NoShldBlock` read as any non-empty value | **1,560** | abort |
+| m15 gate A only together with `mBL` (reconstruction) | 228 | abort |
+| m16 the torch code as a shield (reconstruction) | 24 | abort |
+| m17 gate B by four code names buc, sml, lrg, kit (my own version, not the old m17 text) | 0 | pass |
+| m18 gate B also by `type2 == shie` (reconstruction) | not obtained here | my reconstruction segfaulted the pins (rc 139); the verifier's own text builds, passes and differs in 0: **equivalent on the shipped tables** (section 14) |
+| m19 gate A read from `primeevil` (reconstruction) | 13 | abort |
+| control: claim unchanged, rebuilt through the same runner | 0 | rc 0 |
+
+Reading it:
+- m1 to m13 follow the list of the first pack; **m15 to m19 are my reconstructions** of mutants the pack names without text, so only their numbers, not their identity with the verifier's, stand.
+- **m14 is NOT equivalent here** (the first pack, from verify43, called it equivalent on the shipped tables): with the loader's `text()` it differs in 1,560 cases (the same count as "no gate") and aborts the pins. Either the empty cell is read as a non-empty string by `text()` on this base, or the old mutation text was different; U which. The claim itself is unaffected (control 0).
+- m14: the verifier found the cause (V read): d2d reads MonStats from the compiled `.bin`, where an empty cell is `0`, never an empty string, so "non-empty" is always true and the mutant opens every row; the earlier "equivalent" held for the `.txt` reading only.
+- m17 of mine passes because the four codes cover every layer-7 look code that occurs in the 2,469 cases: equivalent on the shipped tables for that text only. m18: the segfault was my reconstruction's, not the claim's; the verifier ran it clean (equivalent, section 14).
+
+### 13.3 L5: the shield pick in d2d equals game.exe's (V run; the link to the claim is I)
+
+The existing differential `tools/emu/unit_seed_init.py` runs game.exe's real look pick `FUN_005739d0` (inside `FUN_00573cb0`) and compares the sixteen component bytes of the unit (unit data `+4`; layer 7 is byte `+0xb`, the byte the block oracle writes) with d2d's `make_monster` (`rules::monster_look`). Run on the r3 build (`build/tests/test_unit_seed_init`, `diff` of the two files):
+
+| Run | Cases | Rows differing |
+|---|---|---|
+| `gen 20000 7` (every row x difficulty, then 20,000 random) | 21,750 | 0 |
+| `gen-region 20000 7` (the look inside a level region, `FUN_00547bc0` first) | 21,750 | 0 |
+
+So the per-spawn pick of the layer-7 index is the same on both sides (V run). That `Monster::block_chance` reads exactly that byte (`npc.comp[7]`, set from `monster_look` in `ai.cpp`) is read, not run end to end: **I**. L5 moves from U to V run + I.
+
+### 13.4 Checks of the branch (V run)
+
+Run by card mbrun, 2026-12-17, on the worker host through the process wrapper at nice 19, one job at a time (load 16 to 40); base `upstream/main` = `d4533c915`. The gates were first run on `0d20df75c`, which gave `presubmit: 3 FAIL`; the lint commits `db69a392c` and `7d3516264` fixed the two that belong to the branch; the table is the run on the tip `7d3516264`.
+
+| Check | Command | Result |
+|---|---|---|
+| pr_guard | `python3 tools/pr_guard.py upstream/main fid/monster-block-r3` | `pr_guard: 0 FAIL, 0 WARN against upstream/main` |
+| presubmit --quick | `python3 tools/presubmit.py --quick --base upstream/main -C <checkout>` | `presubmit: 1 FAIL, 4 WARN`: the one FAIL is the gcc array-bounds error in `tests/test_d2s.cpp:425` (below) |
+| ctest, the two targets | `ctest -R '^test_(monster_block\|unit_seed_init)$' --output-on-failure` | `100% tests passed out of 2` |
+| ctest, whole tree | `ninja -j6 -k 0` then `ctest -j4` in the build dir (one build job, load under 40) | `98% tests passed, 20 tests failed out of 950` (below) |
+
+The remaining FAIL, `test_d2s.cpp:425:28 error: memset offset [0, 3] is out of the bounds [0, 0] [-Werror=array-bounds=]`, is **the same FAIL on main**: a GCC 16 compile of that file with the presubmit's flags (`-Wshadow -Wconversion -Wno-sign-conversion -Werror`) on a clean checkout of upstream `d4533c915` (a detached worktree of that commit, its own build directory) fails on the same line with the same message, and the same FAIL shows on the death-corpse branch (V run). The branch does not touch the file; not fixed.
+
+The four WARNs, answered: ruff BLE001 and "error-path" at `monster_block.py:93` (the broad `except` makes the oracle print `-2` for a row it cannot spawn; the compare line then counts "93 rows the emulator cannot spawn skipped", so the failure does surface); "siblings" (monster only: pets and the merc do not go through `Monster::target`, section 5); the `--quick` build skip.
+
+Whole ctest, 950 tests, 20 not passing, none of them a test of this claim:
+- `test_d2s` (Not Run): not built, the baseline gcc error above;
+- `test_mpq` (Failed): `filesystem error: cannot copy file: Permission denied ... /tmp/test_mpq_damaged.mpq`, a stale file of another user on the worker host (environment, V run of the message; rerun on its own gives the same);
+- 18 tests of the `d2d` application and its quest and pad scripts (`smoke_d2d`, `coop_d2d`, `quests_act1` to `quests_act5` and others) Not Run: the application binary was not built in this build directory (U: not investigated why; the build had stopped on the `test_d2s` error and I did not build the application targets).
+`test_monster_block`, `test_unit_seed_init` and the other game tests passed; 26 were skipped by their own rule. So the whole-tree result is not a clean 100 percent: gate 4's "ctest as the parent" needs the same run on the parent (main) to show these 20 are the baseline: U (not run on main; only `test_d2s` is shown to be).
+
+### 13.5 What is still missing for `PROOF: complete`
+
+`PROOF: incomplete` stays. Remaining, each with its command:
+
+1. Show the whole-ctest baseline: `ninja -j6 -k 0 && ctest -j4` in a clean build of upstream `d4533c915` (the worktree and build directory of the `test_d2s` check exist), expected: `test_d2s`, `test_mpq` and the application tests fail the same way (U).
+2. Det state hashes ("nothing else moved" after 14+ AI PRs): no allowed way for an agent (a live d2d instance is needed); the lab card draft is in 14.1 (U).
+3. ~~An independent verifier report on r3~~: done, GO WITH FIXES, section 14; a second look at the r4 re-authoring is the tree-hash check in F1 (V run).
+4. L6: the shield half is settled by data and no mod moves stat 20 (section 14); mod combinations are I. Nothing to run unless the verifier's attack is to be widened.
+5. L7 (Act 2 BaseId 0 rows): equal by data; a unit run needs an Act 2 level in the emulator (`tools/emu/mb_act2.py` is the existing attempt; U).
+6. Optional: split the narrower claim (gate A only; 45 of the 228 rows are gate A alone, m2) as a first PR.
+
+## 14. Independent verification of r3 and the fixes (card mbrun3, 2026-12-17)
+
+Verifier: an Opus agent with its own scratch build, read-only on the fork, every job at nice 19 through the process wrapper, no game, no d2d instance. Report, verbatim: [pr-monster-block-verifier-r3.md](pr-monster-block-verifier-r3.md). Verdict **GO WITH FIXES**: the claim reproduced exactly (0 of 2,469; parent 228 = 195 + 33; control 0; codes 659 / 24 / 0; cap line; pins ok, and rc 77 without game data), m14 caught, m18 equivalent, two attacks outside the oracle's input space found nothing: 36,624 boss, champion and unique units over every row and difficulty, 0 where a mod moves stat 20 (V run); none of the 45 MonEquip rows equips a shield (D). No mBL or mode check sits between the chance and the roll in the caller `FUN_0057dfb0` (V read). `pr_guard` 0 and 0.
+
+| # | Sev | Finding | Fix | Status |
+|---|---|---|---|---|
+| F1 | high | commits 4 and 5 (the lint commits) authored by the Claude identity; all five committed by it | new branch `fid/monster-block-r4` on the private remote: the two lint commits folded into the finish commit, the three commits re-authored and re-committed as the owner's noreply identity of the first three, bodies at most 3 lines, last line `Agent: Claude Code`, no `Co-Authored-By`; r3 untouched. Tree check (V run): `git rev-parse fid/monster-block-r3^{tree} fid/monster-block-r4^{tree}` gives `d41281baab3784aa76ddd999f047c79f89786f99` twice, so every number above stands for r4; `pr_guard` on r4: 0 and 0 | done; r4 tip `87b31853b` (commits `f98a367ac`, `bc94582a9`, `87b31853b`) |
+| F2 | medium | body stale: three commits, m14 "equivalent", "the rule lines did not change in the rebase" | body rewritten: commit list, mutant paragraph (m14 caught with its cause, m18 equivalent, m15 to m19 reconstructions) | done (`docs/upstream/bodies/monster-block-body.md`) |
+| F3 | medium | Limits missing uniques and champions, MonEquip, D3, pets, determinism, CI skip | one line each added; the look-pick differential cited (21,750 + 21,750, 0 differ) | done |
+| F4 | low | the pins skip in upstream CI without MPQs; the oracle is not among the oracle recipes | stated in the body Limits | done (wording) |
+| F5 | low | the room control is byte-identical to the main run | the body says it shows room independence and adds no power | done (wording) |
+
+L6 is now: shield half settled by data (no MonEquip row equips a shield) and no mod moves stat 20 (V run); mod combinations remain I. L7: equal by data (BaseId 0 rows' list and the Act 2 table match entry by entry, D), no unit run (U).
+
+### 14.1 "Nothing else moved": the determinism hashes (not run)
+
+What exists (V read): `tools/d2ddet/pair.sh` runs the full bot twice with the same seed and a fresh character on the lab binary (lockstep, managed by the bot), journals every command and a checkpoint hash every 250 ticks, then `cmd/d2ddet` compares the journals (`docs/d2d-determinism.md`). It needs a live d2d application instance with a running bot, a slot (`d2dslot.sh`) and the lab lock. The verifier read the harness as using `pkill`; my grep of `tools/d2ddet` and `cmd/d2ddet` finds none (the slot scripts outside this repo may), but either way the run is a live game instance, which decomposition agents may not start. A hash-only mode without a game does not exist (V read: the hash is over the replies of `dump` and `monsters` of a running game). The harness also compares two runs of ONE binary: to compare main with r4 it needs the lab patch set (the lockstep clock, `dump`) built on each of `d4533c915` and the r4 tip, then `D2D_BIN` set per run. So: **not run, no allowed way**; this is the card draft for the lab lane:
+
+- Title: `detmb: determinism hashes of upstream main d4533c915 versus fid/monster-block-r4`.
+- Scenario: build the lab binary twice from the same patch set, once on `d4533c915`, once on r4 (tip `87b31853b`); run `tools/d2ddet/pair.sh` as set B against set A of the other binary, same seed (the lab's standard campaign seed), at least 50,000 ticks, a fresh Sorceress, N = 2 per binary; compare the journals with `cmd/d2ddet`.
+- Expected: within one binary the pair is equal (the harness's own sanity check); between the two binaries the checkpoint hashes are equal up to the first tick at which a monster of a row the claim changes (a Fallen without a shield, a skeleton, a Corrupt Rogue, Mephisto and the NoShldBlock rows) is struck by the player or the merc and the block roll applies; from there only the fields the claim changes may differ (the block roll's outcome, and what follows from it: life, experience, position). A divergence before any block roll, or one that persists in a field no block outcome reaches, falsifies "nothing else moved".
+- Evidence line: the two binaries' commit hashes, the seed, the ticks, the four journal names, the `cmd/d2ddet` verdict lines, and the first differing tick with the unit and the block roll that caused it.
+- Cost: two games of the lab slot pool, about 15 minutes each; exclusive resources `d2d-lab-binary` and `instance` of the lab lane.

@@ -154,8 +154,15 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/wiring_test.go` | - |
-| srp1a | in-progress | - | `docs/probes/sr-p1a-kill-test-2026-12-17.md` | - |
+| epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
+| sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p1b-clock | proposed | - | `docs/probes/sr-p1b-clock.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p2-loader | proposed | - | `docs/probes/sr-p2-loader.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p4-driver | proposed | - | `docs/probes/sr-p4-driver.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
+| detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -212,14 +219,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 362ae7aab 12-17 14:36 `Merge agent/detmb: detmb: lab card for the monster-block determinism hashes` (detmb)
+- 315382587 12-17 14:33 `Merge agent/mbrun3: mbrun3: attach the r3 verifier report, update the monster-block pack and body, r4 re-authored` (mbrun3)
+- 21e238a01 12-17 14:13 `Merge agent/mbrun2: mbrun2: refresh the packs after the lint fixes and reruns (V run, PROOF incomplete)` (mbrun2)
+- c837c017c 12-17 13:41 `Merge agent/mbrun: Merge branch 'main' into mbrun` (mbrun)
+- 692a5f98e 12-17 13:39 `Merge branch 'main' into mbrun` (-)
+- 2308c0f3a 12-17 12:43 `Merge agent/board-srcards: Merge branch 'main' into board-srcards` (board-srcards)
+- 4f95e1054 12-17 12:41 `Merge branch 'main' into board-srcards` (-)
 - 0e7e2bafd 12-17 12:36 `Merge agent/srp1a: Merge branch 'main' into srp1a` (srp1a)
 - 1912c7514 12-17 12:34 `Merge branch 'main' into srp1a` (-)
 - 147dee36c 12-17 12:26 `Merge agent/buildselcode: Merge branch 'main' into buildselcode` (buildselcode)
-- e59a7f17e 12-17 12:24 `Merge branch 'main' into buildselcode` (-)
-- efe6b5905 12-17 12:24 `Merge agent/srdesign: Merge branch 'main' into srdesign` (srdesign)
-- 4cc0a6dfa 12-17 12:22 `Merge branch 'main' into srdesign` (-)
-- 873de86c4 12-17 12:22 `Merge agent/scenariorunner: Merge branch 'main' into scenariorunner` (scenariorunner)
-- 894ca3d8b 12-17 12:20 `Merge branch 'main' into scenariorunner` (-)
-- e5e3b1ea9 12-17 12:08 `Merge branch 'main' into scenariorunner` (-)
-- 6ea61bf2e 12-17 12:08 `Merge agent/forkmap: Merge branch 'main' into forkmap` (forkmap)
 <!-- statusgen:end -->

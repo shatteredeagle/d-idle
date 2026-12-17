@@ -1,10 +1,13 @@
 ---
 id: TASK-74946
-title: 'buildsel: the configured levelerBuild (scenario trigger.build) never locks the allocation desk, so recert rows spend points by the class default'
-status: Proposed
+title: >-
+  buildsel: the configured levelerBuild (scenario trigger.build) never locks the
+  allocation desk, so recert rows spend points by the class default
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:32:00Z'
+updated_date: '2026-12-17T17:53:00Z'
 labels:
   - bot
   - bot-fix
