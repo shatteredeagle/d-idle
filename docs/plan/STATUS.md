@@ -218,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 170b707d4 12-17 15:38 `Merge agent/sr-p3-hash: Merge branch 'main' into sr-p3-hash` (sr-p3-hash)
+- c9ce9cc58 12-17 15:36 `Merge branch 'main' into sr-p3-hash` (-)
 - 7b0b1cc78 12-17 15:35 `Merge agent/mbrun5: mbrun5: monster-block pack gets the L7 Act 2 branch run (hook-supplied act, V run)` (mbrun5)
 - be13e202e 12-17 15:11 `Merge agent/mbrun4: Merge branch 'main' into mbrun4` (mbrun4)
 - e1d11ac12 12-17 15:09 `Merge branch 'main' into mbrun4` (-)
@@ -226,6 +228,4 @@
 - b1307ee5d 12-17 14:54 `Merge agent/sr-p1b-clock: Merge branch 'main' into sr-p1b-clock` (sr-p1b-clock)
 - 14ca42438 12-17 14:52 `Merge branch 'main' into sr-p1b-clock` (-)
 - ccd0cce8b 12-17 14:51 `Merge agent/sr-p0-merge: Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (sr-p0-merge)
-- 859edc025 12-17 14:40 `Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (-)
-- 362ae7aab 12-17 14:36 `Merge agent/detmb: detmb: lab card for the monster-block determinism hashes` (detmb)
 <!-- statusgen:end -->
