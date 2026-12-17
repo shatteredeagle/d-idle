@@ -11,6 +11,7 @@ updated_date: '2026-12-15T21:00:00Z'
 labels:
   - docs
   - upstream-pr
+  - lane-decomp
 dependencies: []
 priority: medium
 ordinal: 59505000
