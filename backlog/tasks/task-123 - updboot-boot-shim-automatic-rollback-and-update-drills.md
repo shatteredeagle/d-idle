@@ -10,6 +10,7 @@ labels:
   - container
   - drill
   - tester
+  - lane-lab
 milestone: m-1
 dependencies:
   - TASK-25

@@ -1,7 +1,7 @@
 ---
 id: TASK-65220
 title: 'tapsign: does w-tapskip cost XP (harness-only; sign and size for tonight)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:12:00Z'
@@ -17,7 +17,7 @@ ordinal: 64605000
 card: "tapsign"
 branch: agent/tapsign
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2980 (commit 1452f0f, 2026-12-11); not verified live"
 result: "Docs only, not verified live. w-tapskip is harness only (cmd/d2scenario), absent from the recert tip f2da05a42; ESTIMATE it costs the harness hero 15 to 40 percent XP (Malus and Countess windows paid 94 and 128 XP per vmin vs 68 to 82 replacement); morning read table in the doc."
 owns:

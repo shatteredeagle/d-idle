@@ -3,7 +3,7 @@ id: TASK-2250
 title: >-
   priorartround2: reading round 2 (SoloPlay issues, Koolo routes, Phrozen Keep,
   codex checks, Reddit rerun)
-status: Verify
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -19,7 +19,7 @@ card: "priorartround2"
 no_milestone: "owner priority 2026-12-05, closes the unread prior art rows"
 branch: agent/priorartround2
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2237 (commit 9a91d7b, 2026-12-05); not verified live"
 owns:
   - "docs/research/priorart/reading-round2-2026-12-05.md"

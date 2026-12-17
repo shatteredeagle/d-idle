@@ -3,7 +3,7 @@ id: TASK-74608
 title: >-
   board20261216b: file wirecheckspace for the ui lane, link wirepin2, close
   lane2-api
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:37:00Z'
@@ -21,7 +21,7 @@ card: "board20261216b"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216b
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

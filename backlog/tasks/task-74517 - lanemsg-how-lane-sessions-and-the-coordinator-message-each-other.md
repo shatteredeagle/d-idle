@@ -1,7 +1,7 @@
 ---
 id: TASK-74517
 title: 'lanemsg: how lane sessions and the coordinator message each other'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:40:00Z'
@@ -17,7 +17,7 @@ ordinal: 68804000
 card: "lanemsg"
 branch: agent/lanemsg
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3294 (commit 78ba725, 2026-12-15); not verified live"
 owns:
   - "lanes/MESSAGING.md"

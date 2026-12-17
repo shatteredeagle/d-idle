@@ -3,7 +3,7 @@ id: TASK-74606
 title: >-
   board20261216: file lane-bot cards stageretreat and gatekitwait for the new
   bot lane
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T15:35:00Z'
@@ -21,7 +21,7 @@ card: "board20261216"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

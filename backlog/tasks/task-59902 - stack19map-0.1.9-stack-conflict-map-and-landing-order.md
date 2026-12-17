@@ -1,7 +1,7 @@
 ---
 id: TASK-59902
 title: 'stack19map: 0.1.9 stack conflict map and landing order'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T15:11:00Z'
@@ -17,7 +17,7 @@ card: "stack19map"
 no_milestone: "docs-only research, no data or code changed"
 branch: agent/stack19map
 lane: later
-verified: U
+verified: offline
 evidence: "merged via queue #2921 (commit cac860a, 2026-12-11); not verified live"
 result: "Docs only. Conflict map of the held 0.1.9 branches (mercplayer2, mercprice, barb019c, past30b patch) with the main commit behind each, resolutions rehearsed in a scratch tree (build, vet, tests, buildlint B8 0 new), landing order and chained effcfg hashes (final e34499c23e7b). Not verified live."
 owns:

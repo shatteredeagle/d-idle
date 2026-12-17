@@ -1,7 +1,7 @@
 ---
 id: TASK-62608
 title: 'rehearse: dry-run rehearsal of the 2026-12-12 night'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:21:00Z'
@@ -17,7 +17,7 @@ ordinal: 62602000
 card: "rehearse"
 branch: agent/rehearse
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2941 (commit a29024c, 2026-12-11); not verified live"
 result: "Dry rehearsal only, nothing started: sheet commands check out except the Mac soak (not prepared) and roamloop/soakfreeze not yet merged. Not verified live."
 owns:

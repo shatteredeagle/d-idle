@@ -1,7 +1,7 @@
 ---
 id: TASK-49100
 title: 'bakecmp: UI bake-off decision pack'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T02:00:00Z'
@@ -17,7 +17,7 @@ card: "bakecmp"
 no_milestone: "one-off decision pack for the owner's app toolkit choice (natively drawn UI, 2026-12-10), compares the Flutter, Slint and Gio bake-off entries"
 branch: agent/bakecmp
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/bake-off-comparison-2026-12-10.md"
 exclusive: []

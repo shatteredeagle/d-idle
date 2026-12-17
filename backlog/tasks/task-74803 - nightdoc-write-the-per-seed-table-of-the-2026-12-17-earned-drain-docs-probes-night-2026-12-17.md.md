@@ -3,7 +3,7 @@ id: TASK-74803
 title: >-
   nightdoc: write the per-seed table of the 2026-12-17 earned drain
   (docs/probes/night-2026-12-17.md)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T09:51:00Z'
@@ -19,7 +19,7 @@ card: "nightdoc"
 no_milestone: "probe doc of one night"
 branch: agent/nightdoc
 lane: next
-verified: U
+verified: offline
 result: "docs/probes/night-2026-12-17.md written: per-seed table of the 2026-12-17 drain; deaths, boss-run and escape-blocked counts for all five seeds re-counted from the bot logs and ledgers on the worker host (read only); not verified live (docs only)"
 owns:
   - "docs/probes/night-2026-12-17.md"

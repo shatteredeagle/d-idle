@@ -1,7 +1,7 @@
 ---
 id: TASK-16742
 title: 'updatepath: design the d.idle update path after the feed retirement'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-08T05:20:00Z'

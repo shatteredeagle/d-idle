@@ -3,7 +3,7 @@ id: TASK-58400
 title: >-
   h6stall: stand-in soaks h6 stall, cancel classification and gate options
   (0.1.6 rc)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T13:40:00Z'
@@ -19,7 +19,7 @@ card: "h6stall"
 no_milestone: "soak evidence diagnosis"
 branch: agent/h6stall
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2904 (commit 63edcb0, 2026-12-11); not verified live"
 owns:
   - "docs/probes/standin-soaks-h6-stall-2026-12-11.md"

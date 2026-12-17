@@ -1,7 +1,7 @@
 ---
 id: TASK-74483
 title: 'coordrunbook: coordinator runbook: what a fresh session reads and may touch'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -19,7 +19,7 @@ ordinal: 68783000
 card: "coordrunbook"
 branch: agent/lanecoord
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3300 (commit f8fe494, 2026-12-15); not verified live"
 result: "docs/process/coordinator-runbook.md and lanes/coordinator/CLAUDE.md (45 lines) written from the drafts; the first five commands were run on main (plan.py, mergeq.sh list via ops.sh, drift.py --summary: last lines pasted by the agent report). Not verified live; lanes/MESSAGING.md and ui/tools/wirecheck.py are cited as 'when present'."
 owns:

@@ -1032,7 +1032,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `upstream/`
 
 - [offline-decomp21-2026-11-14.md](upstream/offline-decomp21-2026-11-14.md): Offline upstream work, 2026-11-14 (card decomp21, TASK-440, Sonnet) (status: current. Two pipeline items taken to "ready for the verifier" while the worker host was off limits (no...)
-- [pack-inventory-2026-12-17.md](upstream/pack-inventory-2026-12-17.md): Upstream pack inventory, 2026-12-17: every draft and decomp finding against the PR contract (status: current (card packinv, TASK-74897, 2026-12-17). Docs only: nothing posted, pushed, commented or labelled;...)
+- [pack-inventory-2026-12-17.md](upstream/pack-inventory-2026-12-17.md): Upstream pack inventory, 2026-12-17: every draft and decomp finding against the PR contract (status: current (card packinv, TASK-74897, 2026-12-17; corrected by card packinv2, TASK-74961, same day: the cairn...)
 - [pipeline-2026-11-14.md](upstream/pipeline-2026-11-14.md): Upstream PR pipeline: from finding to merged PR (2026-11-14) (status: current, 2026-11-14 (card TASK-422, agent prpipeline, Sonnet). User instruction 2026-11-14: run every...)
 - [pr-queue.md](upstream/pr-queue.md): Upstream PR queue (d2d fidelity fixes against game.exe 1.14d) (status: current, 2026-11-11 (card TASK-332, agent prprep). Audit of every local candidate against upstream main...)
 - [pr921-modding-review-DRAFT.md](upstream/pr921-modding-review-DRAFT.md): DRAFT review of psi29a/d2decomped#921 (modding and automation design), NOT POSTED (status: draft for the user's go (card pr921, TASK-1519). Nothing is posted, commented or reviewed on GitHub. Tags:...)
@@ -1880,6 +1880,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [vault-verbs-itemfull-2026-12-05.md](probes/vault-verbs-itemfull-2026-12-05.md): vaultverbs: `item full` answers a `#-1` unit on the rebase-20261130 d2d line (card vaultverbs, 2026-12-05)
 - [vaultflip-2026-11-29.md](probes/vaultflip-2026-11-29.md): Vault tabs flip with the vault cleared (2026-11-29)
 - [vendor-restock-2026-12-11.md](probes/vendor-restock-2026-12-11.md): Vendor stock restock rule: game.exe 1.14d against d2d (decompnext2, 2026-12-11) (status: result, docs and a tools/emu script only (card decompnext2). Closes the open items "setter of `+0x23` /...)
+- [verify-matrix-2026-12-17.md](probes/verify-matrix-2026-12-17.md): Verify matrix 2026-12-17: the Verify column grouped by the check that closes it (status: current (card verifymatrix, owner go 2026-12-17: verify triage, no verify lane; live checks are batched...)
 - [verify-sweep-2026-12-03.md](probes/verify-sweep-2026-12-03.md): Verify sweep, 2026-12-03
 - [video-feed-2026-11-15.md](probes/video-feed-2026-11-15.md): Probe: lossless delta feed on real d2d frames (card videofeed, 2026-11-15)
 - [viewer-brightness-2026-11-17.md](probes/viewer-brightness-2026-11-17.md): Probe: why the watch viewer looks "a bit too bright" (card brightness, 2026-11-17)

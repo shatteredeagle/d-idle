@@ -1,7 +1,7 @@
 ---
 id: TASK-18100
 title: 'macsmoke: live smoke of the packaged Mac bundle (save-folder fix)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T07:30:00Z'

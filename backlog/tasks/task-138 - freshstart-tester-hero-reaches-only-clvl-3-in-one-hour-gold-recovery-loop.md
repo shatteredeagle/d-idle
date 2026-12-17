@@ -9,6 +9,7 @@ labels:
   - bot
   - bug
   - tester
+  - lane-bot
 milestone: m-1
 dependencies: []
 priority: medium

@@ -3,7 +3,7 @@ id: TASK-74692
 title: >-
   board20261216y: put the game-art cards (uiartguard, artkeyshero, uiarthero) on
   the board
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T21:42:00Z'
@@ -21,7 +21,7 @@ card: "board20261216y"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216y
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

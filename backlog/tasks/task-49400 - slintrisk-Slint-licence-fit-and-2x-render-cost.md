@@ -1,7 +1,7 @@
 ---
 id: TASK-49400
 title: 'slintrisk: Slint licence fit and 2x render cost'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T02:30:00Z'
@@ -18,7 +18,7 @@ card: "slintrisk"
 no_milestone: "one-off follow-up to the UI bake-off decision pack: checks the two Slint risks (licence option fit with GPL-3.0-or-later, Retina render cost)"
 branch: agent/slintrisk
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/slint-licence-retina-2026-12-10.md"
 exclusive: []

@@ -1,7 +1,7 @@
 ---
 id: TASK-51200
 title: 'uinext: native UI next steps per toolkit'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T02:00:00Z'
@@ -17,7 +17,7 @@ card: "uinext"
 no_milestone: "prep for the owner's pending native toolkit choice (2026-12-10)"
 branch: agent/uinext
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/native-ui-next-steps-2026-12-10.md"
 exclusive: []

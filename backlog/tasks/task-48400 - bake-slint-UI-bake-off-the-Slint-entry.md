@@ -1,7 +1,7 @@
 ---
 id: TASK-48400
 title: 'bake-slint: UI bake-off, the Slint entry'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T00:45:00Z'
@@ -18,7 +18,7 @@ card: "bake-slint"
 no_milestone: "one-off bake-off entry for the owner's app toolkit decision (natively drawn UI, 2026-12-10), sibling of the Flutter and Gio entries"
 branch: agent/bake-slint
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/bake-off-slint-2026-12-10.md"
   - "docs/research/data/bake-slint/**"

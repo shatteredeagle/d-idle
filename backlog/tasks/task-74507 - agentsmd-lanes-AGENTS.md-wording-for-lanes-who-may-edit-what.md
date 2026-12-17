@@ -1,7 +1,7 @@
 ---
 id: TASK-74507
 title: 'agentsmd-lanes: AGENTS.md wording for lanes: who may edit what'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T21:59:00Z'
@@ -19,7 +19,7 @@ ordinal: 68794000
 card: "agentsmd-lanes"
 branch: agent/agentsmd-lanes
 lane: later
-verified: U
+verified: offline
 evidence: "merged via queue #3347 (commit d4aec5c, 2026-12-15); not verified live"
 owns:
   - "AGENTS.md"

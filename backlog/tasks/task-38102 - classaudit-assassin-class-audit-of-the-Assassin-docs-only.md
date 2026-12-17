@@ -1,7 +1,7 @@
 ---
 id: TASK-38102
 title: 'classaudit-assassin: class audit of the Assassin (docs only)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T19:02:00Z'
@@ -17,7 +17,7 @@ card: "classaudit-assassin"
 no_milestone: "owner class-readiness audit, docs only"
 branch: agent/audit-assassin
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2737 (commit 2522737, 2026-12-10); not verified live"
 owns:
   - "docs/research/class-audit-assassin-2026-12-10.md"

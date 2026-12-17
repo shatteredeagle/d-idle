@@ -1,7 +1,7 @@
 ---
 id: TASK-41600
 title: 'nightready: readiness check for the 2026-12-10 night window (read-only)'
-status: Verify
+status: Done
 assignee:
   - user
 created_date: '2026-12-10T21:20:00Z'
@@ -17,7 +17,7 @@ card: "nightready"
 no_milestone: "night readiness check"
 branch: agent/nightready
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2752 (commit a39d4ec, 2026-12-10); not verified live"
 owns:
   - "docs/probes/night-readiness-2026-12-10.md"

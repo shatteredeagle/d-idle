@@ -1,7 +1,7 @@
 ---
 id: TASK-54004
 title: 'past30gap: why no clvl 31-45 farm band rows, and the farmgates card'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T03:51:00Z'
@@ -17,7 +17,7 @@ card: "past30gap"
 no_milestone: "held 0.1.9 draft"
 branch: agent/past30gap
 lane: later
-verified: U
+verified: offline
 evidence: "merged via queue #2850 (commit 1b33905, 2026-12-11); not verified live"
 owns:
   - "docs/research/farmband-past30-gap-2026-12-10.md"

@@ -3,7 +3,7 @@ id: TASK-74653
 title: >-
   board20261216n: put the builds follow-up cards (uiskills, apibuildcur,
   uishotsbuild, uireplaybuild) on the board
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:05:00Z'
@@ -21,7 +21,7 @@ card: "board20261216n"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216n
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

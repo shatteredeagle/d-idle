@@ -8,6 +8,7 @@ created_date: '2026-11-10T16:55:00Z'
 labels:
   - ops
   - drill
+  - lane-ship
 milestone: m-4
 dependencies: []
 priority: high

@@ -1,7 +1,7 @@
 ---
 id: TASK-47001
 title: 'uipics: web vs Gio side-by-side pictures for the UI decision'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T23:56:00Z'
@@ -17,7 +17,7 @@ card: "uipics"
 no_milestone: "research picture set for the native UI decision"
 branch: agent/uipics
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2794 (commit f5fdd1b, 2026-12-11); not verified live"
 owns:
   - "docs/research/ui-side-by-side-2026-12-10.md"

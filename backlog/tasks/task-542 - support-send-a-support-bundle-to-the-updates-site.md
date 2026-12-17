@@ -9,6 +9,7 @@ updated_date: '2026-11-16T14:26:00Z'
 labels:
   - watch
   - feature
+  - lane-bot
 milestone: m-19
 dependencies: []
 priority: medium
