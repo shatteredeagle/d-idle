@@ -1,7 +1,7 @@
 ---
 id: TASK-2655
 title: 'officialtown: official.* Andariel rows from town, Paladin and Sorceress, n = 10'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T15:30:00Z'

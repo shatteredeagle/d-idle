@@ -1,7 +1,8 @@
 ---
 id: TASK-1548
 title: 'linsoak: Linux packaged-bundle 8 hour soak (didle 0.1.3)'
-status: Verify
+status: Done
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-03T05:20:00Z'

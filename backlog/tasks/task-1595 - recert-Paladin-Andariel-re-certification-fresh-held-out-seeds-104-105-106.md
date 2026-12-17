@@ -1,7 +1,8 @@
 ---
 id: TASK-1595
 title: 'recert: Paladin Andariel re-certification, fresh held-out seeds 104/105/106'
-status: Verify
+status: Done
+verified: offline
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:38:00Z'
