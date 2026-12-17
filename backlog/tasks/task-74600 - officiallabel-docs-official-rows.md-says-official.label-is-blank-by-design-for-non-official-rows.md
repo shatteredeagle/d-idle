@@ -12,6 +12,7 @@ labels:
   - docs
   - chore
   - lane-ops
+  - lane-ops
 dependencies: []
 priority: low
 ordinal: 68854000

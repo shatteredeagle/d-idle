@@ -9,6 +9,7 @@ updated_date: '2026-12-10T21:00:00Z'
 labels:
   - d2d
   - d2d-measure
+  - lane-bot
 milestone: m-18
 dependencies: []
 priority: medium
