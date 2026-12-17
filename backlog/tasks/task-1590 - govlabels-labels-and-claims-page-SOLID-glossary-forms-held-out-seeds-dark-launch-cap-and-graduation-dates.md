@@ -12,6 +12,8 @@ labels:
   - docs
   - chore
   - merged-not-verified
+  - lane-ops
+  - lane-ops
 milestone: m-24
 dependencies: []
 priority: medium

@@ -9,6 +9,7 @@ updated_date: '2026-12-07T19:00:00Z'
 labels:
   - bot
   - bot-fix
+  - lane-bot
 dependencies: []
 priority: high
 ordinal: 734100

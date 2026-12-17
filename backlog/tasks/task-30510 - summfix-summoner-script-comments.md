@@ -8,6 +8,7 @@ created_date: '2026-12-10T16:30:00Z'
 labels:
   - bot
   - bot-fix
+  - lane-bot
 dependencies: []
 priority: low
 card: "summfix"

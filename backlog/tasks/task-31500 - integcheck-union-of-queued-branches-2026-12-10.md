@@ -8,6 +8,7 @@ created_date: '2026-12-10T17:10:00Z'
 labels:
   - docs
   - probe
+  - lane-ops
 dependencies: []
 priority: low
 card: "integcheck"

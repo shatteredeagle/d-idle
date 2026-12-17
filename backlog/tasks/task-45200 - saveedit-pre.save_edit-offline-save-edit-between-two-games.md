@@ -9,6 +9,7 @@ updated_date: '2026-12-10T18:00:00Z'
 labels:
   - bot
   - drill
+  - lane-lab
 milestone: m-18
 dependencies: []
 priority: medium

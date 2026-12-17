@@ -9,6 +9,7 @@ updated_date: '2026-12-10T16:00:00Z'
 labels:
   - d2d
   - d2d-measure
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium

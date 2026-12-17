@@ -9,6 +9,7 @@ labels:
   - ops
   - feature
   - gate
+  - lane-lab
 milestone: m-23
 dependencies:
   - TASK-32631

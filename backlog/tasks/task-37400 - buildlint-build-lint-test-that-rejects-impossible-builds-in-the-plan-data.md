@@ -8,6 +8,7 @@ created_date: '2026-12-10T18:00:00Z'
 labels:
   - bot
   - bot-fix
+  - lane-bot
 dependencies: []
 priority: medium
 card: "buildlint"
