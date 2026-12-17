@@ -159,6 +159,7 @@
 | agentspr | proposed | - | `AGENTS.md` | - |
 | slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
+| slecongates | proposed | - | `docs/research/slecon-gates-audit.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -215,14 +216,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- daf92bda2 12-17 11:38 `Merge agent/slecongates: Merge branch 'main' into slecongates` (slecongates)
+- 7bf931f7f 12-17 11:34 `Merge branch 'main' into slecongates` (-)
+- 4c200ba37 12-17 11:33 `Merge agent/board-decisions4: Merge branch 'main' into board-decisions4` (board-decisions4)
+- 3411ae88a 12-17 11:33 `Merge agent/agentspr: Merge branch 'main' into agentspr` (agentspr)
+- d66451d62 12-17 11:32 `Merge branch 'main' into board-decisions4` (-)
+- 42a7ea183 12-17 11:32 `Merge branch 'main' into agentspr` (-)
 - 635c57caf 12-17 11:28 `Merge agent/packinv: Merge branch 'main' into packinv` (packinv)
 - e31b63217 12-17 11:27 `Merge agent/board-doneopen: Merge branch 'main' into board-doneopen` (board-doneopen)
 - ebd6d83ea 12-17 11:26 `Merge branch 'main' into packinv` (-)
 - cafe93599 12-17 11:26 `Merge branch 'main' into board-doneopen` (-)
-- 8b69d0d36 12-17 11:25 `Merge agent/board-stale: Merge branch 'main' into board-stale` (board-stale)
-- 52b88b5a4 12-17 11:25 `Merge agent/board-close: Merge branch 'main' into board-close` (board-close)
-- 3c0e10e4e 12-17 11:24 `Merge branch 'main' into board-stale` (-)
-- c97435ebb 12-17 11:23 `Merge branch 'main' into board-close` (-)
-- 23985f3e1 12-17 11:22 `Merge agent/sleconportalowns: Merge branch 'main' into sleconportalowns` (sleconportalowns)
-- fc4ae383c 12-17 11:22 `Merge agent/slecondocs: Merge branch 'main' into slecondocs` (slecondocs)
 <!-- statusgen:end -->
