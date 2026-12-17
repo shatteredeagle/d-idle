@@ -18,8 +18,8 @@ branch: agent/sleconclaims
 lane: now
 epic: epic-slecon
 verified: U
-partial: true
-partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
+result: "doc only, no code change, not verified live"
+evidence: "docs/research/slecon-trueup.md; every ours file:line opened in this tree at fa064f1be; SL cites re-read in the prior-art clone at e938a70 or marked report"
 owns:
   - "docs/research/slecon-trueup.md"
 exclusive: []
@@ -35,5 +35,5 @@ Fable report in scratchpad sl-act1-deviations.md is the source; copy the table i
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/slecon-trueup.md holds the 10-row table (SAME/DIFFERENT/MISSING/OFF with file:line both sides) and the list of docs that overclaim; nothing hand-counted
+- [x] #1 docs/research/slecon-trueup.md holds the 10-row table (SAME/DIFFERENT/MISSING/OFF with file:line both sides) and the list of docs that overclaim; nothing hand-counted
 <!-- AC:END -->
