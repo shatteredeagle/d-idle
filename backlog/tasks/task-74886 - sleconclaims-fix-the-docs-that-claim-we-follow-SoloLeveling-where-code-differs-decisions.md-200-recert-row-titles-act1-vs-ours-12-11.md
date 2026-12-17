@@ -1,0 +1,38 @@
+---
+id: TASK-74886
+title: 'sleconclaims: fix the docs that claim we follow SoloLeveling where code differs (decisions.md:200, recert row titles, act1 vs ours 12-11)'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-17T15:38:00Z'
+labels:
+  - docs
+  - research
+  - lane-bot
+dependencies: []
+priority: high
+ordinal: 68965000
+card: "sleconclaims"
+no_milestone: "owner priority 1 SL economy"
+branch: agent/sleconclaims
+lane: now
+epic: epic-slecon
+verified: U
+partial: true
+partial_reason: "card-only branch: the work is not started, this branch only files the card (owner priority 1, 2026-12-17)"
+owns:
+  - "docs/research/slecon-trueup.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Fable report in scratchpad sl-act1-deviations.md is the source; copy the table into the repo with its V/U tags. Proposed decisions.md corrections go in the report; the coordinator files them.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 docs/research/slecon-trueup.md holds the 10-row table (SAME/DIFFERENT/MISSING/OFF with file:line both sides) and the list of docs that overclaim; nothing hand-counted
+<!-- AC:END -->
