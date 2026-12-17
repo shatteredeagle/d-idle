@@ -161,6 +161,7 @@
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
+| seedsreg | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,6 +218,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 60db099b5 12-17 16:22 `Merge agent/seeds-reg: seedsreg: register spare seeds under a seeds block so runs label Earned` (seeds-reg)
 - 73e53bc29 12-17 16:03 `Merge agent/detmb-prep: Merge branch 'main' into detmb-prep` (detmb-prep)
 - 7ea4bfad6 12-17 16:01 `Merge branch 'main' into detmb-prep` (-)
 - ee27623a9 12-17 15:46 `Merge agent/sr-p3-review: Merge branch 'main' into sr-p3-review` (sr-p3-review)
@@ -226,5 +228,4 @@
 - 7b0b1cc78 12-17 15:35 `Merge agent/mbrun5: mbrun5: monster-block pack gets the L7 Act 2 branch run (hook-supplied act, V run)` (mbrun5)
 - be13e202e 12-17 15:11 `Merge agent/mbrun4: Merge branch 'main' into mbrun4` (mbrun4)
 - e1d11ac12 12-17 15:09 `Merge branch 'main' into mbrun4` (-)
-- 44ddf6952 12-17 15:05 `Merge agent/sr-p2-loader: Merge branch 'main' into sr-p2-loader` (sr-p2-loader)
 <!-- statusgen:end -->
