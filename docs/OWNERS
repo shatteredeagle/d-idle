@@ -132,6 +132,7 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 .github/workflows/didle-mac-bundle.yml  credit-runner  macdeploy
 .github/workflows/didle-release.yml  credit-runner  relfix
 .github/workflows/didle-release.yml  pro-runner  gatelaunch
+AGENTS.md  credit-runner  agentspr
 CHANGELOG.md  credit-runner  uisdk
 CHANGELOG.md  live-agent  notes017
 CHANGELOG.md  live-agent  notes017c
@@ -305,6 +306,7 @@ docs/ci.md  credit-runner  uici-required
 docs/contracts/combat-loop.md  live-agent  engagefix
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/merc-policy.md  credit-runner  andystage
+docs/contracts/upstream-pr.md  credit-runner  decompstanding
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -329,6 +331,7 @@ docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  planrespecgold
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  sleconloot
+docs/knobs.md  credit-runner  sleconportal
 docs/knobs.md  credit-runner  stage2
 docs/knobs.md  live-agent  barbsmelevers
 docs/liveruns-checks.md  pro-runner  durielhp
@@ -499,11 +502,12 @@ docs/research/mac-lab-fleet-2026-12-04.md  live-agent  maclab
 docs/research/pack-buffer-2026-12-05.md  credit-runner  beltrefill
 docs/research/phase2-next-arms-2026-12-08.md  credit-runner  phase2arms
 docs/research/phone-home-audit-2026-12-10.md  live-agent  phonehome
+docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/priorart/engine-knowledge-2026-12-05.md  credit-runner  decomp57
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
 docs/research/roadmanasupply.md  credit-runner  roadmanasupply
 docs/research/route-coverage-2026-12-04.md  credit-runner  sweepnight
-docs/research/slecon-trueup.md  credit-runner  sleconclaims
+docs/research/sololeveling-act1-vs-ours-2026-12-11.md  credit-runner  slecondoc
 docs/research/sorcfields-2026-12-04.md  live-agent  sorcfields
 docs/research/upstream-next.md  credit-runner  upstream-next
 docs/research/video-transport-spike-2026-12-13.md  credit-runner  vspike
@@ -757,6 +761,7 @@ internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  planrespecgold
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/env/tuning_route.go  credit-runner  gatekn2
+internal/env/tuning_town.go  credit-runner  sleconportal
 internal/env/tuning_town.go  live-agent  barbsmelevers
 internal/fidvendor  live-agent  fidprobe-vendor
 internal/gear/dualwield_test.go  credit-runner  w-barb019d
@@ -874,8 +879,8 @@ internal/task/act3_test.go  credit-runner  w-act3
 internal/task/gate.go  credit-runner  sleconkit
 internal/task/openandtake_test.go  live-agent  act2chain
 internal/task/route.go  credit-runner  sleconkit
-internal/town/acts.go  credit-runner  sleconportal
 internal/town/acts.go  credit-runner  townnpcpreset
+internal/town/basicsfix.go  credit-runner  sleconportal
 internal/town/choice.go  credit-runner  act2fix3
 internal/town/choice_test.go  credit-runner  act2fix3
 internal/town/chores.go  credit-runner  beltrefill
@@ -889,7 +894,9 @@ internal/town/packbuffer_test.go  credit-runner  beltrefill
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/town/seed_test.go  credit-runner  townnpcpreset
+internal/town/shop.go  credit-runner  sleconportal
 internal/town/shop.go  live-agent  barbsmelevers
+internal/town/sleconportal_test.go  credit-runner  sleconportal
 internal/town/testdata/townnpc/  credit-runner  townnpcpreset
 internal/town/town.go  credit-runner  beltrefill
 internal/town/town_test.go  live-agent  barbsmelevers
@@ -910,6 +917,7 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
+lanes/decomp/CLAUDE.md  credit-runner  decompstanding
 release/features.json  credit-runner  mercplayer
 release/gates.json  credit-runner  shipdigest
 release/gates.json  pro-runner  gatelaunch
