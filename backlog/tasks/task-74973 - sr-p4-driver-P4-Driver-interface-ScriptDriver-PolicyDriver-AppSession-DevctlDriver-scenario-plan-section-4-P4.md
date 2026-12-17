@@ -1,10 +1,13 @@
 ---
 id: TASK-74973
-title: 'sr-p4-driver: P4 Driver interface, ScriptDriver, PolicyDriver, AppSession, DevctlDriver, --scenario (plan section 4 P4)'
-status: Proposed
+title: >-
+  sr-p4-driver: P4 Driver interface, ScriptDriver, PolicyDriver, AppSession,
+  DevctlDriver, --scenario (plan section 4 P4)
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-17T17:34:00Z'
+updated_date: '2026-12-17T22:00:00Z'
 labels:
   - d2d
   - feature

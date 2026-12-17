@@ -238,7 +238,6 @@ docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
-docs/probes/detdc-prep.md  live-agent  detdcprep
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
@@ -250,7 +249,7 @@ docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
-docs/probes/sr-p4-driver.md  live-agent  sr-p4-driver
+docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  earnedandy
@@ -266,8 +265,6 @@ docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
-docs/research/pr-death-corpse-evidence-pack.md  credit-runner  dcfix
-docs/research/pr-death-corpse-verifier-r2.md  credit-runner  dcfix
 docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -278,7 +275,6 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/upstream/bodies/death-corpse-exp-body.md  credit-runner  dcfix
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2

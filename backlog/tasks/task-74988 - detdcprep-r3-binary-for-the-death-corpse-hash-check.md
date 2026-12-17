@@ -1,10 +1,11 @@
 ---
 id: TASK-74988
 title: 'detdcprep: r3 binary for the death-corpse hash check'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-17T21:23:00Z'
+updated_date: '2026-12-17T22:00:00Z'
 labels:
   - docs
   - probe
