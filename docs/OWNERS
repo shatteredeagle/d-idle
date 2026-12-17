@@ -252,7 +252,6 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
-docs/probes/sr-p1a-kill-test-2026-12-17.md  live-agent  srp1a
 docs/probes/sr-p1b-clock.md  live-agent  sr-p1b-clock
 docs/probes/sr-p2-loader.md  live-agent  sr-p2-loader
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash

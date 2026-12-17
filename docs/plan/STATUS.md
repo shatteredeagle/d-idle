@@ -155,7 +155,6 @@
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/wiring_test.go` | - |
-| srp1a | in-progress | - | `docs/probes/sr-p1a-kill-test-2026-12-17.md` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p1b-clock | proposed | - | `docs/probes/sr-p1b-clock.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p2-loader | proposed | - | `docs/probes/sr-p2-loader.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |

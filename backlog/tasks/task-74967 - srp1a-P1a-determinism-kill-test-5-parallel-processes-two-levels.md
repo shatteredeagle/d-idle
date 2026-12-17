@@ -1,10 +1,11 @@
 ---
 id: TASK-74967
 title: 'srp1a: P1a determinism kill test, 5 parallel processes, two levels'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-17T17:17:00Z'
+updated_date: '2026-12-17T17:43:00Z'
 labels:
   - docs
   - probe
