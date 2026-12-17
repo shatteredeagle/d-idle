@@ -183,15 +183,16 @@ func TestShouldRevive(t *testing.T) {
 		{"ok", dead, mut(func(c *Ctx) { c.Gold = 750 }), 0, true, ReasonOK, 750}, // bar: price alone below clvl 13 (SME rule, mercrevive)
 		{"gold short", dead, mut(func(c *Ctx) { c.Gold = 749 }), 0, false, ReasonGold, 750},
 		{"quote overrides formula", dead, mut(func(c *Ctx) { c.Gold = 799 }), 800, false, ReasonGold, 800},
-		{"cap", dead, mut(func(c *Ctx) { c.RevivesLastHour = 2 }), 0, false, ReasonCap, 750},
+		{"cap", dead, mut(func(c *Ctx) { c.RevivesLastHour = 12 }), 0, false, ReasonCap, 750}, // merc.reviveMaxPerHour default 12 (was 2)
 		{"one more allowed", dead, mut(func(c *Ctx) { c.RevivesLastHour = 1 }), 0, true, ReasonOK, 750},
 		{"no tp: still revives", dead, mut(func(c *Ctx) { c.HaveTP = false }), 0, true, ReasonOK, 750},
 		{"no potions: still revives", dead, mut(func(c *Ctx) { c.HavePotions = false }), 0, true, ReasonOK, 750},
 		{"no kit, gold below price+reserve (clvl 14)", dead, mut(func(c *Ctx) { c.HaveTP, c.HavePotions, c.Level, c.Gold = false, false, 14, 799 }), 0, false, ReasonGold, 750},
 		{"no kit, gold at price+reserve (clvl 14)", dead, mut(func(c *Ctx) { c.HaveTP, c.HavePotions, c.Level, c.Gold = false, false, 14, 800 }), 0, true, ReasonOK, 750},
 		{"3 deaths still normal", dead, mut(func(c *Ctx) { c.DeathsLastHour = 3; c.Gold = 1200 }), 0, true, ReasonOK, 750},
-		{"4 deaths need 5x", dead, mut(func(c *Ctx) { c.DeathsLastHour = 4; c.Gold = 3749 }), 0, false, ReasonStopped, 750},
-		{"4 deaths 5x ok", dead, mut(func(c *Ctx) { c.DeathsLastHour = 4; c.Gold = 3750 }), 0, true, ReasonOK, 750},
+		{"13 deaths need the stop bar", dead, mut(func(c *Ctx) { c.DeathsLastHour = 13; c.Knobs.StopGoldMult = 5; c.Gold = 3749 }), 0, false, ReasonStopped, 750}, // stop deaths default 12 (was 3), mult 1 (was 5): restored here
+		{"13 deaths stop bar ok", dead, mut(func(c *Ctx) { c.DeathsLastHour = 13; c.Knobs.StopGoldMult = 5; c.Gold = 3750 }), 0, true, ReasonOK, 750},
+		{"13 deaths default bar is the plain price", dead, mut(func(c *Ctx) { c.DeathsLastHour = 13; c.Gold = 750 }), 0, true, ReasonOK, 750},
 		{"alive", MercState{Known: true, Owned: true, Alive: true, Level: 10}, ctx(), 0, false, ReasonAlive, 0},
 		{"not owned", MercState{Known: true}, ctx(), 0, false, ReasonNotOwned, 0},
 		{"unknown", MercState{}, ctx(), 0, false, ReasonUnknown, 0},
