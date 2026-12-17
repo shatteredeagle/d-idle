@@ -10,6 +10,7 @@ labels:
   - watch
   - feature
   - unverified-live
+  - lane-bot
 dependencies: []
 priority: medium
 ordinal: 15002200
