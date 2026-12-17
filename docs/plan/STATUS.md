@@ -220,6 +220,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eaf1fd95f 12-17 11:55 `Merge agent/seeds-more: Merge branch 'main' into seeds-more` (seeds-more)
+- 289e46fa0 12-17 11:54 `Merge branch 'main' into seeds-more` (-)
 - db8aa4424 12-17 11:53 `Merge agent/upstreamdirection: upstreamdir: card result and evidence` (upstreamdirection)
 - 8d97eddf6 12-17 11:50 `Merge agent/packinv2: Merge branch 'main' into packinv2` (packinv2)
 - 46d39a8a2 12-17 11:50 `Merge agent/board-verifyx: Merge branch 'main' into board-verifyx` (board-verifyx)
@@ -228,6 +230,4 @@
 - 5ecaaf4fc 12-17 11:47 `Merge branch 'main' into board-verifyx` (-)
 - ddc743734 12-17 11:47 `Merge branch 'main' into packcards` (-)
 - d0b65a3e2 12-17 11:42 `Merge agent/verifymatrix: Merge branch 'main' into verifymatrix` (verifymatrix)
-- e2428c95c 12-17 11:42 `Merge agent/buildsel: Merge branch 'main' into buildsel` (buildsel)
-- fdeb31838 12-17 11:42 `Merge agent/decompstanding: Merge branch 'main' into decompstanding` (decompstanding)
 <!-- statusgen:end -->
