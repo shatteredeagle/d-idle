@@ -276,7 +276,7 @@
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
-| sleconportal | proposed | - | `internal/town/acts.go` | - |
+| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
 | decompstanding | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
@@ -339,14 +339,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 23985f3e1 12-17 11:22 `Merge agent/sleconportalowns: Merge branch 'main' into sleconportalowns` (sleconportalowns)
 - fc4ae383c 12-17 11:22 `Merge agent/slecondocs: Merge branch 'main' into slecondocs` (slecondocs)
 - 3b95e9017 12-17 11:22 `Merge agent/thinkcompare: Merge branch 'main' into thinkcompare` (thinkcompare)
 - 7027e780a 12-17 11:22 `Merge agent/elreference: Merge branch 'main' into elreference` (elreference)
 - 43f864d04 12-17 11:22 `Merge agent/sleconclaims: Merge branch 'main' into sleconclaims` (sleconclaims)
 - ac9e2e906 12-17 11:22 `Merge agent/board-decomp2: Merge branch 'main' into board-decomp2` (board-decomp2)
+- 5f579c3c5 12-17 11:17 `Merge branch 'main' into sleconportalowns` (-)
 - 125cf2d74 12-17 11:17 `Merge branch 'main' into slecondocs` (-)
 - c80bd5d59 12-17 11:17 `Merge branch 'main' into thinkcompare` (-)
 - 346bf482c 12-17 11:17 `Merge branch 'main' into elreference` (-)
-- 2a19d5123 12-17 11:17 `Merge branch 'main' into sleconclaims` (-)
-- c27b3fb6a 12-17 11:17 `Merge branch 'main' into board-decomp2` (-)
 <!-- statusgen:end -->
