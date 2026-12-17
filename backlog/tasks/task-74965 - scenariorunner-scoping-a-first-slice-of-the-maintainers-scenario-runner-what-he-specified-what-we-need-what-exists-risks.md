@@ -17,6 +17,8 @@ no_milestone: "decomp standing mode, owner decision 2026-12-17"
 branch: agent/scenariorunner
 lane: now
 verified: U
+result: "Scoping doc docs/research/priorart/scenario-runner-slice.md: maintainer spec, our needs vs fork patches, upstream tree at d4533c915 (no runner on main), first slice, ranked ask list, risks. Docs only, nothing posted; verified U."
+evidence: "gh api GET of modding.md and the git tree of main; repo reads named in the doc; tools/preflight-local.sh"
 owns:
   - "docs/research/priorart/scenario-runner-slice.md"
 exclusive: []
@@ -31,6 +33,6 @@ Why: owner told the maintainer we would look into getting the scenario runner cr
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc covers: the maintainer's spec, what our drills/scenarios/differentials need (V/U from the repo), what exists on upstream d4533c915, the smallest first slice with files/size/determinism proof, questions for him
-- [ ] #2 risks listed: fork conflicts, GPL, same-day private-remote push, lane time vs SoloLeveling; nothing posted anywhere
+- [x] #1 doc covers: the maintainer's spec, what our drills/scenarios/differentials need (V/U from the repo), what exists on upstream d4533c915, the smallest first slice with files/size/determinism proof, questions for him
+- [x] #2 risks listed: fork conflicts, GPL, same-day private-remote push, lane time vs SoloLeveling; nothing posted anywhere
 <!-- AC:END -->
