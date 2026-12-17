@@ -1,11 +1,11 @@
 ---
 id: TASK-74989
 title: 'brinv: why the Sorceress never kills Blood Raven'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T21:28:00Z'
-updated_date: '2026-12-17T21:30:00Z'
+updated_date: '2026-12-17T21:41:00Z'
 labels:
   - docs
   - research
