@@ -154,7 +154,6 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
 | monsterblock | queued | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
 | cairnpack | queued | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
