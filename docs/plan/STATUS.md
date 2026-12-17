@@ -161,6 +161,7 @@
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
+| mbrun5 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,6 +218,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7b0b1cc78 12-17 15:35 `Merge agent/mbrun5: mbrun5: monster-block pack gets the L7 Act 2 branch run (hook-supplied act, V run)` (mbrun5)
 - be13e202e 12-17 15:11 `Merge agent/mbrun4: Merge branch 'main' into mbrun4` (mbrun4)
 - e1d11ac12 12-17 15:09 `Merge branch 'main' into mbrun4` (-)
 - 44ddf6952 12-17 15:05 `Merge agent/sr-p2-loader: Merge branch 'main' into sr-p2-loader` (sr-p2-loader)
@@ -226,5 +228,4 @@
 - ccd0cce8b 12-17 14:51 `Merge agent/sr-p0-merge: Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (sr-p0-merge)
 - 859edc025 12-17 14:40 `Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (-)
 - 362ae7aab 12-17 14:36 `Merge agent/detmb: detmb: lab card for the monster-block determinism hashes` (detmb)
-- 315382587 12-17 14:33 `Merge agent/mbrun3: mbrun3: attach the r3 verifier report, update the monster-block pack and body, r4 re-authored` (mbrun3)
 <!-- statusgen:end -->
