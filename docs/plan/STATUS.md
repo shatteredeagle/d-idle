@@ -154,14 +154,7 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
-| slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
-| packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| monsterblock | queued | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
-| cairnpack | queued | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
-| packinv2 | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| forkmap | proposed | - | `docs/research/priorart/fork-patch-direction-map.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

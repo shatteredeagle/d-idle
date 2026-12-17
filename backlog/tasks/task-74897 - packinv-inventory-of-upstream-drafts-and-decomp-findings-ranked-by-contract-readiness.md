@@ -1,10 +1,13 @@
 ---
 id: TASK-74897
-title: 'packinv: inventory of upstream drafts and decomp findings ranked by contract readiness'
-status: Proposed
+title: >-
+  packinv: inventory of upstream drafts and decomp findings ranked by contract
+  readiness
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:14:00Z'
+updated_date: '2026-12-17T17:19:00Z'
 labels:
   - docs
   - research

@@ -1,10 +1,13 @@
 ---
 id: TASK-74964
-title: 'forkmap: map every fork patch against the maintainer''s direction (conflicts, fits, lab-only) and the rebase conflicts'
-status: Proposed
+title: >-
+  forkmap: map every fork patch against the maintainer's direction (conflicts,
+  fits, lab-only) and the rebase conflicts
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:51:00Z'
+updated_date: '2026-12-17T17:20:00Z'
 labels:
   - docs
   - research
