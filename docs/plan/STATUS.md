@@ -162,7 +162,6 @@
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
 | dcfix | proposed | - | `docs/research/pr-death-corpse-evidence-pack.md`<br>`docs/research/pr-death-corpse-verifier-r2.md`<br>`docs/upstream/bodies/death-corpse-exp-body.md` | - |
-| seedsreg | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | pvpdeath | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -220,6 +219,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 90bcc9104 12-17 16:35 `Merge agent/brinv: Merge branch 'main' into brinv` (brinv)
+- 83699e343 12-17 16:34 `Merge branch 'main' into brinv` (-)
 - b644f4158 12-17 16:28 `Merge agent/sr-p4-driver: Merge branch 'main' into sr-p4-driver` (sr-p4-driver)
 - ccee0c5dd 12-17 16:27 `Merge branch 'main' into sr-p4-driver` (-)
 - 6b54097f5 12-17 16:26 `Merge agent/pvpdeath: pvpdeath: card for the PvP and pet-death penalty candidate` (pvpdeath)
@@ -228,6 +229,4 @@
 - 60db099b5 12-17 16:22 `Merge agent/seeds-reg: seedsreg: register spare seeds under a seeds block so runs label Earned` (seeds-reg)
 - 73e53bc29 12-17 16:03 `Merge agent/detmb-prep: Merge branch 'main' into detmb-prep` (detmb-prep)
 - 7ea4bfad6 12-17 16:01 `Merge branch 'main' into detmb-prep` (-)
-- ee27623a9 12-17 15:46 `Merge agent/sr-p3-review: Merge branch 'main' into sr-p3-review` (sr-p3-review)
-- 9e254c6dc 12-17 15:44 `Merge branch 'main' into sr-p3-review` (-)
 <!-- statusgen:end -->
