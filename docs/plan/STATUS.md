@@ -338,14 +338,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3b95e9017 12-17 11:22 `Merge agent/thinkcompare: Merge branch 'main' into thinkcompare` (thinkcompare)
 - 7027e780a 12-17 11:22 `Merge agent/elreference: Merge branch 'main' into elreference` (elreference)
 - 43f864d04 12-17 11:22 `Merge agent/sleconclaims: Merge branch 'main' into sleconclaims` (sleconclaims)
 - ac9e2e906 12-17 11:22 `Merge agent/board-decomp2: Merge branch 'main' into board-decomp2` (board-decomp2)
+- c80bd5d59 12-17 11:17 `Merge branch 'main' into thinkcompare` (-)
 - 346bf482c 12-17 11:17 `Merge branch 'main' into elreference` (-)
 - 2a19d5123 12-17 11:17 `Merge branch 'main' into sleconclaims` (-)
 - c27b3fb6a 12-17 11:17 `Merge branch 'main' into board-decomp2` (-)
 - ccbf434e9 12-17 11:06 `Merge agent/brokehero2: Merge branch 'main' into brokehero2` (brokehero2)
 - f080fe88b 12-17 11:04 `Merge branch 'main' into brokehero2` (-)
-- 6b7707ace 12-17 11:03 `Merge agent/inactiverestore: Merge branch 'main' into inactiverestore` (inactiverestore)
-- ca9cadbbd 12-17 11:03 `Merge agent/structnames: Merge branch 'main' into structnames` (structnames)
 <!-- statusgen:end -->
