@@ -17,6 +17,7 @@ priority: medium
 ordinal: 2082000
 no_milestone: "research side card"
 card: "reconintake"
+branch: agent/reconintake
 owns:
   - "docs/research/priorart/recon-intake.md"
 exclusive: []
