@@ -10,6 +10,7 @@ labels:
   - bot
   - chore
   - merged-not-verified
+  - lane-bot
 milestone: m-21
 dependencies:
   - TASK-32632

@@ -10,6 +10,7 @@ labels:
   - watch
   - feature
   - merged-not-verified
+  - lane-bot
 milestone: m-5
 dependencies: []
 priority: medium

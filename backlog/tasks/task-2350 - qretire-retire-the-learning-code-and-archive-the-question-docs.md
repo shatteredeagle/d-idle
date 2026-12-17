@@ -10,6 +10,7 @@ labels:
   - bot
   - chore
   - ladder
+  - lane-bot
 dependencies:
   - TASK-2345
   - TASK-2346
