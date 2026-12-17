@@ -1,7 +1,7 @@
 ---
 id: TASK-74558
 title: 'uinotice: the UI settings or about view shows a not-affiliated notice'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-15T14:54:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "About block at the bottom of the settings view (settings.dart) with the not-affiliated notice; widget test added (settings_test.dart, 18 pass on Linux and on the lab Mac via ssh flutter test). Render verified live on the lab Mac with a temporary build that put the block first (committed placement is the bottom of the scroll, below the fold in a 800-928 px window). Existing 'offline' finder in one test narrowed to find.text."
+evidence: "merged to main, merge commit 9d17eae8f (board-close sweep 2026-12-17: status from the card and git, no new run)"
 partial: true
 partial_reason: "box #2: the screenshot is only from a temporary build with the About block moved up; the committed layout has the notice below the fold at 800-928 px (owner of the lane kept the bottom placement). The widget test half of #2 ran via the lab Mac."
 ---

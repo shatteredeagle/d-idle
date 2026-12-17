@@ -1,7 +1,7 @@
 ---
 id: TASK-23800
 title: 'gatekn2: expose fullKitPotions, minPotionPrice and GearGateLevel as knobs (defaults unchanged)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-08T20:38:00Z'
@@ -30,6 +30,7 @@ owns:
   - "docs/knobs.md"
   - "cmd/d2bot/resource_test.go"
 result: "Three knobs at today's values: campaign.fullKitPotions 4 (was const fullKitPotions), resource.potionTripMinGold 30 (was const minPotionPrice; readers goal.go potion trip and the two sell chores) and resource.gearGateLevel 5 (was resource.GearGateLevel, kept as the default; GearTune.GateLevel, 0 falls back to it; death.go reads the knob). Zero diff proven by grid tests (class x level x potions x gold x gate mode in internal/resource, class x potions in internal/bot). Descriptions cite SoloPlay C18/C19 and SoloLeveling D4. docs/knobs.md regenerated. Not run, nothing verified live."
+evidence: "merged to main, merge commit 132ca15ba (board-close sweep 2026-12-17: status from the card and git, no new run)"
 exclusive: []
 contracts: []
 ---

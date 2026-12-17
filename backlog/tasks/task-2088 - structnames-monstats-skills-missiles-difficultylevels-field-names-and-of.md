@@ -1,7 +1,7 @@
 ---
 id: TASK-2088
 title: 'structnames: MonStats, Skills, Missiles, DifficultyLevels field names and offsets from D2MOO'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

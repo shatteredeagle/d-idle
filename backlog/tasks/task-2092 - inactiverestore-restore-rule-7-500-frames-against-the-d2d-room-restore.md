@@ -1,7 +1,7 @@
 ---
 id: TASK-2092
 title: 'inactiverestore: restore rule (7,500 frames) against the d2d room restore'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-65221
 title: 'probes: road and waypoint probe lines'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:13:00Z'
@@ -17,6 +17,7 @@ no_milestone: "one-off probe for tonight's recert"
 branch: agent/probes
 lane: next
 result: "Logging only, unit-tested (bot package green), not live. New lines: waypoint: touch skipped, waypoint: active, road: entry, road: chicken, road: death; each once per key per game; no decision reads them."
+evidence: "merged to main, merge commit 5942cd432 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 verified: U
 controls: TODO
 owns:

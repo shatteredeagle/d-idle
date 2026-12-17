@@ -1,7 +1,7 @@
 ---
 id: TASK-2085
 title: 'libd2probe: read libd2 drlg and monpop packages as an oracle for population (MA04, MA05)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

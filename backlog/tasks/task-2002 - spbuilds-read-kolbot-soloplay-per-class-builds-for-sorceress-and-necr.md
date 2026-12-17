@@ -1,7 +1,8 @@
 ---
 id: TASK-2002
 title: 'spbuilds: read Kolbot-SoloPlay per-class builds for Sorceress and Necromancer'
-status: To Do
+status: Done
+verified: offline
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -18,6 +19,7 @@ no_milestone: "from the prior art audit (priorartaudit)"
 lane: next
 branch: agent/spbuilds
 result: "Note docs/research/priorart/spbuilds.md: Sorceress and Necromancer Start/Stepping/Leveling builds, respec flow, attack templates, Andariel gate (clvl 12) read at SoloPlay cf741fd; final-build tables and AutoBuild engine not read; not verified live (docs only)."
+evidence: "merged to main, merge commit dbc31f8ae (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "docs/research/priorart/spbuilds.md"
 exclusive: []

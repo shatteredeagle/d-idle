@@ -1,7 +1,8 @@
 ---
 id: TASK-2003
 title: 'spgear: read Kolbot-SoloPlay gear scoring (DynamicTiers, CharmEquip, tier files)'
-status: To Do
+status: Done
+verified: offline
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -22,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Note docs/research/priorart/spgear.md: DynamicTiers.js read whole, ItemOverrides equip loop and 3 Config tier blocks read, CharmEquip and Mercenary only partly (listed). Offline, no live run. Owner rule respected: score usable as advisor only."
+evidence: "merged to main, merge commit 042e8128c (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-2086
 title: 'reconruns: list d2-recon run records for Arach, Fetish, Vampire, sequences that we can repeat'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

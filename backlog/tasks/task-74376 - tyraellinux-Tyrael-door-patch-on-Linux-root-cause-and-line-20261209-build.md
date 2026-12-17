@@ -1,7 +1,7 @@
 ---
 id: TASK-74376
 title: 'tyraellinux: Tyrael door patch on Linux, root cause and line-20261209 build'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:38:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Root cause: the earlier Linux RED did not run the patched binary (control with the default engine reproduces it); the patch works on Linux. New binary on line-20261209 built (sha256 788d47d1...), stepexec 2/3, sail and resupply GREEN. Verified live on local lab slots, CHEATED setups, d2d.current not flipped."
+evidence: "merged to main, merge commit 1271255a1 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

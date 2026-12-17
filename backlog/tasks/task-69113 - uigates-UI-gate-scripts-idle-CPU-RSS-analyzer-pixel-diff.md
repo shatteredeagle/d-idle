@@ -1,7 +1,7 @@
 ---
 id: TASK-69113
 title: 'uigates: UI gate scripts (idle CPU, RSS, analyzer, pixel diff)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:21:00Z'

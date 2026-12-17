@@ -1,7 +1,7 @@
 ---
 id: TASK-2084
 title: 'monguide: column meanings from the d2mods guide for the columns our audits flagged'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'

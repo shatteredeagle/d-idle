@@ -1,7 +1,9 @@
 ---
 id: TASK-27380
 title: 'placerlive: live drill row for the vault player chain (displaced piece, stowed charm, Tidy 0 moves)'
-status: To Do
+status: Verify
+controls: "n/a: no new measured run; status set from the card and git (board-close sweep 2026-12-17)"
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-10T14:00:00Z'
@@ -24,6 +26,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Proving Ground row vault.placer-player-chain (Carry, Equip that displaces a cap, Stow of a charm, then a Tidy preview) declared and validated offline (d2scenario validate, setup-golden); NOT run live, status pending; night-window command in docs/probes/placer-live-2026-12-10.md"
+evidence: "merged to main, merge commit 9975bd080 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

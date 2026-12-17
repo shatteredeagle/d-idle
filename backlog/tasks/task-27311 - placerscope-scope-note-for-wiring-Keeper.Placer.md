@@ -1,7 +1,8 @@
 ---
 id: TASK-27311
 title: 'placerscope: scope note for wiring Keeper.Placer (player chain)'
-status: To Do
+status: Done
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-10T12:00:00Z'
@@ -20,6 +21,7 @@ owns:
 exclusive: []
 contracts: []
 result: "scope doc only: Keeper.Placer is the player chain and is nil in production; Tidy (manual and auto) is already wired; three cards proposed, not created; nothing run live"
+evidence: "merged to main, merge commit 0a603a6da (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description
