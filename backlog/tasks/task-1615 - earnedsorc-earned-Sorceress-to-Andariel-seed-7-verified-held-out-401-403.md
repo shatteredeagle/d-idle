@@ -1,7 +1,7 @@
 ---
 id: TASK-1615
 title: 'earnedsorc: earned Sorceress to Andariel, seed 7 verified, held-out 401-403'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T12:58:00Z'

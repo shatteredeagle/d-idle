@@ -1,7 +1,7 @@
 ---
 id: TASK-44902
 title: 'parksynth: synthetic checks of the 60-minute park (Neo checklist item 10)'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T22:45:00Z'
@@ -16,7 +16,7 @@ card: "parksynth"
 no_milestone: "owner request 2026-12-10, one-off probe"
 branch: agent/parksynth
 lane: next
-verified: U
+verified: offline
 controls: none (tests and docs only)
 owns:
   - "docs/probes/park-synthetic-2026-12-10.md"
@@ -26,6 +26,7 @@ owns:
 exclusive: []
 result: "Synthetic tests (fake clock, fake game view, in-process HTTP) pass for park at cap, banner and hint, waiting errands, tap reset, Resume; mutation checks fail as they should. Findings in docs/probes/park-synthetic-2026-12-10.md (hint cut at 120 chars; a chores trip can run queued errands while parked). No production change. Not run live."
 contracts: []
+evidence: "merged on origin/main, commit 4a22bc60d (Merge agent/parksynth: Merge branch 'main' into parksynth); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

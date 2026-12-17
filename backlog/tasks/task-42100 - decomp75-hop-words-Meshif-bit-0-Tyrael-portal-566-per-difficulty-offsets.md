@@ -1,7 +1,7 @@
 ---
 id: TASK-42100
 title: 'decomp75: hop words, Meshif bit 0, Tyrael portal 566, per-difficulty offsets'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:00:00Z'
@@ -9,7 +9,7 @@ updated_date: '2026-12-10T21:00:00Z'
 labels:
   - d2d
   - d2d-measure
-  - lane-lab
+  - lane-decomp
 milestone: m-18
 dependencies: []
 priority: medium
@@ -17,7 +17,7 @@ ordinal: 42100000
 card: "decomp75"
 branch: agent/decomp75
 lane: next
-verified: U
+verified: offline
 controls: "free: docs and tools/emu oracle scripts only (game.exe's own code under the emulator, no game)"
 result: "docs/research/decomp75-hop-words-2026-12-10.md: Meshif's greeting (line 450, needs bit 4) sets quest 14 bit 0 via the chain Tyrael 302 -> Jerhyn 442 -> Meshif 450 (V run, 65536 words); Tyrael's greeting 20000 (word 26 bit 0, bit 9 clear) makes portal 566, the click enters, the menu row needs word 28 bit 0 and the server word 26 bit 0 (V run); red portal confirmed and persists per difficulty (decomp62 re-run); per-difficulty save and memory offsets; bot fixes F1 (task.go:160 Status(0)), F2, F3, F4 listed, bot-only; no d2d deviation proven, no PR candidate; not verified live"
 owns:
@@ -29,6 +29,7 @@ owns:
   - "tools/emu/d75_run.sh"
 exclusive: []
 contracts: []
+evidence: "merged on origin/main, commit 13a029e97 (Merge agent/decomp75: Merge branch 'main' into decomp75); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

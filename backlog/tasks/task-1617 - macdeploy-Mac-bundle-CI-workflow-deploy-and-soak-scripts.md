@@ -1,7 +1,7 @@
 ---
 id: TASK-1617
 title: 'macdeploy: Mac bundle CI workflow, deploy and soak scripts'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T13:41:00Z'

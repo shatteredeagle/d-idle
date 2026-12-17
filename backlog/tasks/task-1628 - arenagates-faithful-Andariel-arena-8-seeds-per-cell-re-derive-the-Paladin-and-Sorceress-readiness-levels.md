@@ -1,7 +1,7 @@
 ---
 id: TASK-1628
 title: 'arenagates: faithful Andariel arena, 8 seeds per cell, re-derive the Paladin and Sorceress readiness levels'
-status: In Progress
+status: To Do
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:01:00Z'
@@ -57,3 +57,5 @@ Owner decision 2026-12-04: re-derive the Andariel readiness numbers from a faith
 - [x] #5 docs/process/boss-arena.md states the owner rule for arena readiness evidence
 - [x] #6 checks clean: preflight-local, ownscheck, backlog, contracts, seeds check, leakcheck, go tests
 <!-- AC:END -->
+
+remaining: Paladin and Sorceress sweeps run, runner-judged, 8 seeds per cell, VOID reruns unchanged; Report per cell with Clopper-Pearson intervals, derived gates, comparison with the current rows. (To Do 2026-12-17 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 3 days (limit 3), not in the merge queue; set In Progress when work restarts.)

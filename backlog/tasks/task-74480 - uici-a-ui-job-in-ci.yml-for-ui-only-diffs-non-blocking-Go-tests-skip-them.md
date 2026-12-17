@@ -1,7 +1,7 @@
 ---
 id: TASK-74480
 title: 'uici: a ui job in ci.yml for ui-only diffs, non-blocking; Go tests skip them'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -22,6 +22,7 @@ verified: U
 partial: true
 partial_reason: "boxes 1 and 2 need a real GitHub run (link the run); no push is possible from the agent. First-run expectations are in docs/ci.md."
 result: "ui job (needs changes, continue-on-error, Flutter cloned at ui/.flutter-version, goldens excluded) and a ui-only skip of the Go test steps are in ci.yml; wiring test tools/ci/ui-gates.sh --check-workflow fails on the old tree and passes now. NOT verified on GitHub: no run exists yet; first-run expectations are in docs/ci.md. Promotion is card uici-required, not done."
+evidence: "merged to main, merge commit c9aef6fd0 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - ".github/workflows/ci.yml"
   - "docs/ci.md"

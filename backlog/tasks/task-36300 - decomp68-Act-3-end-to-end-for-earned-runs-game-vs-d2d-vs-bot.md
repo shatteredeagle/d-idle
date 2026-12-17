@@ -1,7 +1,7 @@
 ---
 id: TASK-36300
 title: 'decomp68: Act 3 end to end for the earned runs, game.exe against d2d against bot'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T19:00:00Z'
@@ -17,7 +17,7 @@ ordinal: 36300000
 card: "decomp68"
 branch: agent/decomp68
 lane: next
-verified: U
+verified: offline
 controls: "free: docs-only decomposition (emulator, no game run)"
 result: "docs/research/decomp68-act3-2026-12-10.md: game.exe's own Act 3 levels: Docks, Travincal and Durance 3 are one map in every seed, Durance 1 and 2 mazes always connect up tile to down tile on foot (12 of 12 seeds, 119 to 436 steps); Travincal's Council is classes 345, 345, 346 (no 347, so the bot's third Council script never matches); the flail drops at the first Council death only (FUN_005bbc00 read); the orb breaks at the second operate with Khalim's Will as weapon, no Council kill needed (FUN_005bb980 read), the stairs object 386 is operable only in mode 2; Durance 3 holds Hydra-casting Council Members (346 x1, 347 x4 to 6), six spirits and Mephisto at a fixed spot; d2d equals game.exe on levels 83, 100, 101, 102 (units, monsters, collision, objgroups, layout, 6 of 6 seeds) and on the Docks except the object-group room seed (0 of 6, cause not located); no PR candidate; bot findings B1 to B9 with a ranked risk list; offline, not verified live"
 owns:
@@ -26,6 +26,7 @@ owns:
   - "docs/research/data/decomp68-*"
 exclusive: []
 contracts: []
+evidence: "merged on origin/main, commit 4aadb0d03 (Merge agent/decomp68: Merge branch 'main' into decomp68); closed by the stale-claim sweep, nothing re-run"
 ---
 
 ## Description

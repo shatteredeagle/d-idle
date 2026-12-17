@@ -1,7 +1,7 @@
 ---
 id: TASK-69106
 title: 'imbuefollow2: record item 1 deferred and item 2 pushed on PR 1055'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:12:00Z'

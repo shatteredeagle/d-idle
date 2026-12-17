@@ -1,7 +1,7 @@
 ---
 id: TASK-58260
 title: 'readsafe: readiness floors safety review of the resist double-count fix (docs)'
-status: To Do
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-11T00:00:00Z'
@@ -19,6 +19,7 @@ exclusive: []
 branch: "agent/readsafe"
 agent: "readsafe"
 result: "Docs only, nothing run: Normal-to-Nightmare door is unchanged by the fix; Hell has no resist term and placeholder life floors; ResistGate Hell unreachable at the cap; per-class and hardcore recommendations. Not verified live."
+evidence: "merged to main, merge commit 4ceeb3500 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 live: ""
 merge_hash: ""
 overlap: ""

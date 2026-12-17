@@ -1,7 +1,7 @@
 ---
 id: TASK-68701
 title: 'cleanupmed: join bootOnFake, runSim and pacing loops before their dirs go'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T23:40:00Z'

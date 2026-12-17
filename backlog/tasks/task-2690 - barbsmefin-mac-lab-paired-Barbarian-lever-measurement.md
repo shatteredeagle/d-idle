@@ -1,7 +1,7 @@
 ---
 id: TASK-2690
 title: 'barbsmefin: Mac-lab paired Barbarian lever measurement for TASK-2472 (A/A pair, levers arm, probe note)'
-status: In Progress
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T16:00:00Z'

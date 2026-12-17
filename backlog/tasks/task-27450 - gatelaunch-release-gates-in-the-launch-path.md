@@ -1,7 +1,7 @@
 ---
 id: TASK-27450
 title: 'gatelaunch: put the d.idle release gates into the launch path'
-status: In Progress
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-10T16:00:00Z'

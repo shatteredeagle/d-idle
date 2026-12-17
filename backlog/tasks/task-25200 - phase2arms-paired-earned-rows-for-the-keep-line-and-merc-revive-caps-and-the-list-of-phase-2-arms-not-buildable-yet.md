@@ -1,7 +1,7 @@
 ---
 id: TASK-25200
 title: 'phase2arms: paired earned rows for the keep line and merc revive caps, and the list of phase-2 arms not buildable yet'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-08T21:41:00Z'
@@ -18,6 +18,7 @@ branch: agent/phase2arms
 lane: next
 verified: U
 result: "Rows level.fresh-andariel-b-keep, -sorc-b-keep, -b-mercrev, -sorc-b-mercrev (Earned, seeds 3700 to 3723 in earned17.json, existing knobs only: town.stashGoldBase/PerLvl and merc.reviveMaxPerHour/stopDeathsPerHour, defaults unchanged); tiers and setup golden updated (only 4 added rows, no existing row moved); P3, P8, P9, P10 and the mechanic-less ideas listed in docs/research/phase2-next-arms-2026-12-08.md. Not run live."
+evidence: "merged to main, merge commit db3e356cf (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"

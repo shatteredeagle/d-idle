@@ -1,7 +1,7 @@
 ---
 id: TASK-74302
 title: 'relfix: didle-release sign and draft skipped when mac is skipped'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T05:47:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "sign and draft now run after build when mac is skipped (S: from run 48937721000 jobs vs dry-run 48473981981; not redispatched yet)"
+evidence: "merged to main, merge commit 007566517 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description
