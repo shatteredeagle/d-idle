@@ -162,6 +162,7 @@
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
 | pvpdeath | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
+| srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
 | posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -219,7 +220,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6b8373448 12-17 18:04 `Merge agent/sr-next: Merge branch 'main' into sr-next` (sr-next)
 - 5d0ba4be6 12-17 18:04 `Merge agent/posted1: posted1: posted lines for upstream PRs 1142 and 1143` (posted1)
+- 3440ca11a 12-17 18:02 `Merge branch 'main' into sr-next` (-)
 - ead70355f 12-17 17:56 `Merge agent/slecportalcode: Merge branch 'main' into slecportalcode` (slecportalcode)
 - d83cc09c0 12-17 17:54 `Merge branch 'main' into slecportalcode` (-)
 - 2ecd42296 12-17 17:47 `Merge agent/slecrevivecode: Merge branch 'main' into slecrevivecode` (slecrevivecode)
@@ -227,6 +230,4 @@
 - 559aa7f7e 12-17 17:44 `Merge agent/gatepack: Merge branch 'main' into gatepack` (gatepack)
 - 4893a30af 12-17 17:42 `Merge branch 'main' into gatepack` (-)
 - 7817f54b3 12-17 17:32 `Merge agent/sr-gate: Merge branch 'main' into sr-gate` (sr-gate)
-- b15d93cbe 12-17 17:31 `Merge origin/main into slecportalcode` (-)
-- 92d652c23 12-17 17:31 `Merge origin/main into slecrevivecode` (-)
 <!-- statusgen:end -->
