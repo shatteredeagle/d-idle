@@ -29,25 +29,26 @@ type MercTuning struct {
 	AutoHire             int // 1: the bot hires and rehires the mercenary by itself (a later unlock); 0: hiring stays the player's
 	ClaimErrandClvl      int // the free Rogue errand (one trip home) leaves at once below this clvl; 0 = never by level
 	ClaimErrandWaitMin   int // ... and at any clvl once the claim has been open this many virtual minutes; 0 = never by wait
+	ReviveAfterKit       int // 1: the town visit revives the merc AFTER the potion kit is bought (SoloLeveling order); 0: before the shop
 	RevivePursePct       int // an automatic revive may take at most this % of the gold held; 0 = no share limit
 }
 
 func DefaultMercTuning() MercTuning {
-	return MercTuning{ReviveMaxPerHour: 2, ReviveGoldMult: 1, StopDeathsPerHour: 3, StopGoldMult: 5, HireGoldMult: 1,
+	return MercTuning{ReviveMaxPerHour: 12, ReviveGoldMult: 1, StopDeathsPerHour: 12, StopGoldMult: 1, HireGoldMult: 1,
 		FreeRogueOnly: 0, ReplaceAtAct2: 1, SwapGainPct: 10, ReqStrDex: 1, PotionLifePct: 75, KitReservePct: 100, GoldFarmMaxLevel: 17,
-		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0, ClaimErrandClvl: 20, ClaimErrandWaitMin: 15}
+		KitReservePctFullKit: 50, GoldFarmBudgetMin: 40, GoldFarmCooldownMin: 60, ReviveReserveLow: 0, ReviveReserveHigh: 50, ReviveReserveClvl: 13, QuoteMaxAgeHours: 4, RehireRatio: 0, LeaveGapSec: 5, Enabled: 1, Auto: 1, AutoHire: 0, RevivePursePct: 0, ReviveAfterKit: 1, ClaimErrandClvl: 20, ClaimErrandWaitMin: 15}
 }
 
 func mercKnobs() []Knob {
 	return []Knob{
-		{Key: "merc.reviveMaxPerHour", Label: "Merc revives per hour", Unit: "count", Default: 2, Min: 0, Max: 12, NoHandicap: true,
-			Desc: "Most merc revives in one hour; a merc that keeps dying costs more than it saves."},
+		{Key: "merc.reviveMaxPerHour", Label: "Merc revives per hour", Unit: "count", Default: 12, Min: 0, Max: 12, NoHandicap: true,
+			Desc: "Most merc revives in one hour. 12 is the top of the range and means no cap in practice (SoloLeveling revives at every town visit when it can pay; card sleconrevive, 2026-12-17); the old value was 2."},
 		{Key: "merc.reviveGoldMult", Label: "Revive gold multiple", Unit: "x", Default: 1, Min: 1, Max: 10, NoHandicap: true,
 			Desc: "Revive only with gold of at least this many times the quote plus the revive reserve (merc.reviveReserveLow/High)."},
-		{Key: "merc.stopDeathsPerHour", Label: "Merc deaths before stop", Unit: "count", Default: 3, Min: 1, Max: 12, NoHandicap: true,
-			Desc: "More merc deaths than this in an hour stop reviving until gold reaches the stop multiple."},
-		{Key: "merc.stopGoldMult", Label: "Stop-state gold multiple", Unit: "x", Default: 5, Min: 1, Max: 20, NoHandicap: true,
-			Desc: "While reviving is stopped by deaths, revive only with gold of at least this many times the price."},
+		{Key: "merc.stopDeathsPerHour", Label: "Merc deaths before stop", Unit: "count", Default: 12, Min: 1, Max: 12, NoHandicap: true,
+			Desc: "More merc deaths than this in an hour stop reviving until gold reaches the stop multiple. 12 is the top of the range (the old value was 3)."},
+		{Key: "merc.stopGoldMult", Label: "Stop-state gold multiple", Unit: "x", Default: 1, Min: 1, Max: 20, NoHandicap: true,
+			Desc: "While reviving is stopped by deaths, revive only with gold of at least this many times the price. 1 (the old value was 5) means a death streak no longer raises the bar."},
 		{Key: "merc.hireGoldMult", Label: "Hire gold multiple", Unit: "x", Default: 1, Min: 1, Max: 10, NoHandicap: true,
 			Desc: "Hire or replace only when gold is at least this many times the quote plus merc.kitReservePct of the full kit refill."},
 		{Key: "merc.freeRogueOnly", Label: "Free Rogue only", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
@@ -86,6 +87,8 @@ func mercKnobs() []Knob {
 			Desc: "1: the bot hires and revives the mercenary by itself (lab and measured runs, and the packaged app once Andariel is dead on Normal: the earned automation auto_merc). 0: the packaged app's start state, the mercenary is the player's: the bot does not hire, rehire or revive, and does not detour to earn gold for it; the Revive button acts on the player's order only. The free Blood Raven Rogue is claimed by the bot whatever this says (owner 2026-12-14); the Claim row stays for a claim not yet made. The reader and the status stay on (merc.enabled). A hero that already employs a mercenary keeps him; nothing dismisses him (the game has no dismiss). Owner decision 2026-12-10; docs/research/merc-player-managed-spec-2026-12-10.md."},
 		{Key: "merc.autoHire", Label: "Merc automatic hire", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: the bot hires and rehires the mercenary by itself (the Act 2 hire, the rehire rule and the legacy hire chore). 0 (default): hiring stays the player's, whatever merc.auto says; revive and the free Rogue claim follow merc.auto. Owner decision 2026-12-10: an automated buy-best hire is a later unlock at the Duriel kill (not built yet; nothing lays this knob today)."},
+		{Key: "merc.reviveAfterKit", Label: "Revive after the kit", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "1 (SoloLeveling order, card sleconrevive): a town visit buys the potion kit first and then revives the merc with what is left; a broke hero leaves him dead until gold allows. 0: the old order, a revive before the shop and again after the repair (the purse is short: sell junk first)."},
 		{Key: "merc.revivePursePct", Label: "Merc revive share of purse", Unit: "%", Default: 0, Min: 0, Max: 100, NoHandicap: true,
 			Desc: "An AUTOMATIC revive (merc.auto 1) is refused while its price is more than this percent of the gold held (pack plus stash): the 22 revives for 19.4k gold of docs/research/earned-hero-broke-2026-12-10.md passed every other limit. The player's own Revive order ignores it. 0 (default, lab and measured runs: unchanged) = no share limit; the earned automation auto_merc lays 50. U: 50 is a first value, the spec leaves the number to the owner (Q3)."},
 		{Key: "merc.claimErrandClvl", Label: "Free Rogue errand below clvl", Unit: "levels", Default: 20, Min: 0, Max: 99, NoHandicap: true,

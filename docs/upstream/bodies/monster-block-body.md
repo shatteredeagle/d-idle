@@ -41,7 +41,7 @@ At Normal, game.exe lets Mephisto block 20 percent of the landed blows (40 and 5
 - Monsters made outside `spawn_monsters` (minions, a uniform pick over the list) follow that pick; whether game.exe's pick matches there is not shown (U).
 - Unique, champion, superunique and minion units: no mod moves stat 20 from the plain unit's (36,624 units of every row, difficulty and kind, 0 moved, run in the emulator); no MonProp or MonUMod row carries a block property, and none of the 45 MonEquip rows equips a shield (table data).
 - Player pets still never block in d2d (a separate deviation, not in this change).
-- The determinism state hashes ("nothing else moved") were not run.
+- "Nothing else moved" was checked with the scenario runner (world tier, per-section state hashes of the whole game after every checkpoint; three builds of one base: the base, the base plus these commits, the base plus an unrelated change): 21 same-binary run pairs are byte-identical; the control files (zombies, Andariel alone, 11 seeds) are identical to the base for the whole run; in the files with affected rows (Fallen, skeletons, Corrupt Rogues, Mephisto) the first difference is always the struck monster of an affected row, and no hero section differs until a changed block makes the next blow differ. That gate covers the melee path at Normal. A second run added the bow: an Amazon with a short bow and a quiver against the same kinds of monsters (Normal, world tier, one seed per file): the 20-zombie control is identical to the base for the whole run; with affected rows the first changed state is one struck monster (a Corrupt Rogue hit by an arrow, tick 28), the first changed block outcome is a skeleton at tick 337 (the base hits and kills it, the claim blocks), and no hero section differs before the tick after it (338). A Fire Bolt run (a spell missile) is identical to the base, with no block line in either log. So the melee path and the bow path are covered, at Normal. Not covered: Nightmare and Hell for the block claim, the other NoShldBlock rows (Unraveler, Duriel, Doom Knight, Baal crab, Ubers), thrown weapons, which of the two missile call sites in the fork's tree the arrows used (the runner reports events, not call sites), a seed sweep (one seed per file), the session tier of the scenario runner (`d2d --scenario` refuses `hero.difficulty`), other hosts and other builds (one host, one build per branch).
 - The new pins skip in upstream CI without the game data (the test returns `D2D_TEST_SKIPPED`), so CI runs the build, not the comparison.
 - An Act 2 level's table for BaseId 0 rows was read and agrees with the MonStats2 list on layer 7; an Act 2 level could not be brought up in the emulator, so no unit was run there.
 - 31 placeholder MonStats rows could not be spawned by the emulator; they have no shield list and no `NoShldBlock`.
@@ -60,6 +60,11 @@ uv run python monster_block.py compare /tmp/c.tsv /tmp/g.tsv /tmp/d.tsv   # pare
 uv run python monster_block.py codes && uv run python monster_block.py cap
 ../../build/tests/test_monster_block
 ```
+
+## Checklist
+
+- [x] `python3 tools/pr_guard.py` 0 / 0; `python3 tools/presubmit.py --quick` has one FAIL, the gcc array-bounds error in `tests/test_d2s.cpp` (a file this branch does not touch; the same FAIL on current main); the whole ctest fails the same 20 tests as on main (`test_d2s` not built, `test_mpq` a stale temporary file, 18 application tests not run), `test_monster_block` passes
+- [x] each commit builds alone (all three built on the worker host)
 
 ---
 

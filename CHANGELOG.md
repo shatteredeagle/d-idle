@@ -46,6 +46,13 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into mbmissile <!--sg:agent/mbmissile-->
+- Merge branch 'main' into sr-next <!--sg:agent/sr-next-->
+- posted1: posted lines for upstream PRs 1142 and 1143 <!--sg:agent/posted1-->
+- Merge branch 'main' into slecportalcode <!--sg:agent/slecportalcode-->
+- Merge branch 'main' into slecrevivecode <!--sg:agent/slecrevivecode-->
+- Merge branch 'main' into gatepack <!--sg:agent/gatepack-->
+- Merge branch 'main' into sr-gate <!--sg:agent/sr-gate-->
 - Merge branch 'main' into board-rejudge <!--sg:agent/board-rejudge-->
 - Merge branch 'main' into sr-p3b-hash <!--sg:agent/sr-p3b-hash-->
 - Merge branch 'main' into detmb-note <!--sg:agent/detmb-note-->

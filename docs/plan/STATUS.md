@@ -152,8 +152,7 @@
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
-| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
-| sleconrevive | proposed | - | `internal/survival/revive.go` | - |
+| sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go`<br>`internal/town/town_test.go`<br>`internal/town/seed_test.go`<br>`internal/town/manarestock_test.go`<br>`internal/town/packbuffer_test.go`<br>`internal/town/stagescroll_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -162,6 +161,9 @@
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
 | pvpdeath | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
+| srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
+| posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
+| mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -218,14 +220,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- f336d9e65 12-17 17:08 `Merge agent/board-rejudge: Merge branch 'main' into board-rejudge` (board-rejudge)
-- a03ad2dc8 12-17 17:07 `Merge branch 'main' into board-rejudge` (-)
-- bfbd2befd 12-17 17:01 `Merge agent/sr-p3b-hash: Merge branch 'main' into sr-p3b-hash` (sr-p3b-hash)
-- 9140dd71b 12-17 17:00 `Merge branch 'main' into sr-p3b-hash` (-)
-- b17dc322f 12-17 16:47 `Merge agent/detmb-note: Merge branch 'main' into detmb-note` (detmb-note)
-- d6df0bc3a 12-17 16:46 `Merge branch 'main' into detmb-note` (-)
-- cc45738eb 12-17 16:46 `Merge agent/detdc-prep: Merge branch 'main' into detdc-prep` (detdc-prep)
-- dd7a14a37 12-17 16:44 `Merge branch 'main' into detdc-prep` (-)
-- a89c818ad 12-17 16:43 `Merge agent/scenmb: Merge branch 'main' into scenmb` (scenmb)
-- c16546bfb 12-17 16:42 `Merge branch 'main' into scenmb` (-)
+- 4237d76fd 12-17 18:05 `Merge agent/mbmissile: Merge branch 'main' into mbmissile` (mbmissile)
+- 6b8373448 12-17 18:04 `Merge agent/sr-next: Merge branch 'main' into sr-next` (sr-next)
+- 5d0ba4be6 12-17 18:04 `Merge agent/posted1: posted1: posted lines for upstream PRs 1142 and 1143` (posted1)
+- ad38a3dba 12-17 18:02 `Merge branch 'main' into mbmissile` (-)
+- 3440ca11a 12-17 18:02 `Merge branch 'main' into sr-next` (-)
+- ead70355f 12-17 17:56 `Merge agent/slecportalcode: Merge branch 'main' into slecportalcode` (slecportalcode)
+- d83cc09c0 12-17 17:54 `Merge branch 'main' into slecportalcode` (-)
+- 2ecd42296 12-17 17:47 `Merge agent/slecrevivecode: Merge branch 'main' into slecrevivecode` (slecrevivecode)
+- 43895f1c4 12-17 17:46 `Merge branch 'main' into slecrevivecode` (-)
+- 559aa7f7e 12-17 17:44 `Merge agent/gatepack: Merge branch 'main' into gatepack` (gatepack)
 <!-- statusgen:end -->
