@@ -54,6 +54,7 @@ type TownTuning struct {
 	MakeRoomMin           int // card stalls: valuables left for lack of room raise a trip below the 80 percent line when the pack holds something sellable, at most once per this many minutes after any trip (0 = off)
 	FutileMinutes         int // a trip reason a visit left unfixed stays quiet this long, whatever the gold
 	PotionsFirst          int // 1: kit potions before the first town portal scroll, which needs gold for the scroll plus TPScrollPotions potions (d2-sme order, D3); 0 = scroll first
+	TomeFirst             int // 1 (SoloLeveling order): a hero without a Tome of Town Portal that can pay one buys it before any potion; 0 = potions first (old, lab arms)
 	TPFirstLevel          int // PotionsFirst: extra floor, no first town portal scroll below this clvl (0 = none; the old rule was 4)
 	TPScrollPotions       int // PotionsFirst: the first scroll needs gold for the scroll plus this many healing potions (SME: 2; 0 with TPFirstLevel 4 = the old rule)
 	SellLowGems           int // 1: chipped and flawed gems are sold while no Horadric Cube is held (decision D4); 0 = keep them for the cube as before
@@ -87,7 +88,7 @@ func DefaultTownTuning() TownTuning {
 		RepairBelowPct: 30, StashGoldBase: 300, StashGoldPerLvl: 50, SellJunk: 1, BeltBuyLevel: 10,
 		NPCStopDist: 4, NPCOpenTries: 3, UITimeoutMs: 2500, ClickSettleMs: 150, MoveTries: 3, BeltUpgradeMax: 8, DropTries: 6, CursorStuckMax: 3,
 		RebuyGearTier: 1, RebuyPotionPct: 40, RebuyItemMaxPct: 60, PortalSettle: 4500, ChoreBudgetS: 150, SellMaxS: 60, FutileGoldStep: 100, TripMinSpend: 0, TripEmptyHPBelt: 1, BeltTrigger: 0, MPCapEarly: 0, MPCapLevel: 0, PotionSpendPct: 70, FutileMinutes: 10, MakeRoomMin: 5, LeftBehindPackPct: 80, PovertyWalkMinItems: 4, PovertyPortalMinItems: 6, SpareKeep: 4, GreetingWaitS: 90, GreetingSkip: 0, PortalReuseDist: 40, PortalClickFails: 2,
-		PotionsFirst: 1, TPFirstLevel: 0, TPScrollPotions: 2, SellLowGems: 1, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, WithdrawShop: 1, RepairLatch: 1, EquipKindFails: 2,
+		PotionsFirst: 1, TomeFirst: 1, TPFirstLevel: 0, TPScrollPotions: 2, SellLowGems: 1, IDScrollNeed: 1, IdentifyTome: 0, IdentifyTopUpBelow: 10, BankFirst: 1, WithdrawShop: 1, RepairLatch: 1, EquipKindFails: 2,
 		TidyEnabled: 1, TidyMaxActions: 12, TidyMinPackPct: 60, MercReserve: 1,
 	}
 }
@@ -156,6 +157,7 @@ func townKnobs() []Knob {
 		townK("spareKeep", "Spare supplies kept", "count", "A full pack sells spare potions and identify scrolls beyond this many per kind (they fill the pack but are never belted).", d.SpareKeep, 0, 30, true),
 		townK("sellMaxS", "Sell chore cap", "s", "Time the sell chore alone may take before it is cut off.", d.SellMaxS, 15, 300, true),
 		townK("potionsFirst", "Potions before first scroll", "bool", "1 buys the kit potions before the first town portal scroll, which then needs gold for the scroll plus tpScrollPotions potions (d2-sme order, decision D3). 0 = scroll first (old).", d.PotionsFirst, 0, 1, true),
+		townK("tomeFirst", "Tome before potions", "bool", "1 (SoloLeveling order, TownOverrides buyBook/buyPotions): a hero that owns no Tome of Town Portal and has the gold for one (tpTomeMinGold and the vendor price) buys it before any potion, so it is never portal-less in the field; a hero that cannot pay a tome keeps the potionsFirst order and buys what it can (no deadlock). 0 = potions first, the tome only from the later scroll pass (old order).", d.TomeFirst, 0, 1, true),
 		townK("sellLowGems", "Sell chipped and flawed gems", "bool", "1 sells chipped and flawed gems until the Horadric Cube is in the pack or stash (decision D4, SME: the Cube recipe comes in Act 2); better gems, runes and charms stay. 0 keeps them (the player cubes by hand; the bot cube chore is retired).", d.SellLowGems, 0, 1, true),
 		townK("tpFirstLevel", "First scroll from clvl", "clvl", "potionsFirst: extra floor, no first town portal scroll below this level. 0 = none (default, the SME gold rule decides); 4 with tpScrollPotions 0 restores the old BASICSFIX rule.", d.TPFirstLevel, 0, 30, false),
 		townK("tpScrollPotions", "Potions kept for the first scroll", "potions", "potionsFirst: the first town portal scroll is bought only when the gold left after the kit potions covers the scroll plus this many healing potions (d2-sme order, decision D3). 0 = no gold margin.", d.TPScrollPotions, 0, 10, false),
