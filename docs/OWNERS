@@ -383,7 +383,6 @@ docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/integration-check-2026-12-10.md  credit-runner  integcheck
 docs/probes/kolbotlane2-2026-12.md  credit-runner  kolbotlane2
 docs/probes/labstat-2026-12-13.md  credit-runner  labstat
-docs/probes/lane-pilot-ui.md  live-agent  uipilot
 docs/probes/linux-soak-0.1.6-2026-12-09.md  pro-runner  gatelines
 docs/probes/linux-soak-0.1.6-rc-bound-2026-12-10.md  pro-runner  gatelines
 docs/probes/mac-lab-prove-2026-12-04.md  live-agent  maclab
