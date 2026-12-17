@@ -271,7 +271,7 @@
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
-| brokehero2 | proposed | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
+| brokehero2 | queued | - | `internal/bot/goal.go`<br>`internal/bot/loop.go`<br>`internal/bot/brokehero2_test.go` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md` | - |
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
