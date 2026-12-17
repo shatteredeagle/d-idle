@@ -3,7 +3,6 @@ package bot
 import (
 	"context"
 	"errors"
-	"strings"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -83,24 +82,26 @@ func TestRichHeroNoPortalStillTriesTheHop(t *testing.T) {
 	}
 }
 
-// An identical failure after a pause climbs only to the pause again: rungs 2 to 4 ran for the first failure and are not
-// repeated (6116/6117: the ladder replayed the same failing travel 4 times in 50 s of wall time).
-func TestLadderIdenticalFailureAfterPauseSkipsRungs(t *testing.T) {
-	for _, cl := range brokeBuilds {
-		t.Run(cl.String(), func(t *testing.T) {
-			g := ladderRig(t, cl, 0) // rung 3 cap off: only the memo limits the repeats
-			if g.climb(4) != 4 {
-				t.Fatal("did not pause 4 times")
+// The failing target stays skipped for the whole pause and a skip after it, so the ladder does not replay the same
+// failing travel when a virtual pause ends in seconds of wall time.
+func TestPauseKeepsTheFailingTargetSkipped(t *testing.T) {
+	for _, class := range brokeBuilds {
+		t.Run(class.String(), func(t *testing.T) {
+			g := soakyRig(t, 2)
+			g.w.set(func(w *world) { w.class = class })
+			a := g.r.safeFarmArea(g.r.latest()) + 1
+			g.r.Start(reach(10))
+			g.r.ob.targetArea = a
+			for i := 0; i < 8 && !g.r.isSelfPaused(); i++ {
+				g.r.escalate(context.Background(), g.r.control(), "no progress in state travelling", errStuck)
+				g.r.ob.targetArea = a
 			}
-			if n := strings.Count(g.w.log(), "newgame"); n > 1 {
-				t.Fatalf("rung 3 ran %d times for one identical failure, want at most 1: %s", n, g.w.log())
+			if !g.r.isSelfPaused() {
+				t.Fatal("the ladder never reached the pause")
 			}
-			g.realProgress(realResetMin)
-			g.r.escalate(context.Background(), g.r.control(), "stuck", errStuck)
-			g.resume()
-			g.r.escalate(context.Background(), g.r.control(), "other failure", errStuck)
-			if g.r.loop.stuckStage != 1 {
-				t.Fatalf("another failure must start its own ladder, stage %d", g.r.loop.stuckStage)
+			wait := failsafeRetry // the first pause of a streak
+			if left := g.r.avoid[a].Sub(g.clock.Now()); left < wait {
+				t.Fatalf("target skipped for %v, want at least the pause %v", left, wait)
 			}
 		})
 	}

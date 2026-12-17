@@ -1456,6 +1456,9 @@ func (r *Runner) travelTo(ctx context.Context, target int) error {
 		if (err != nil || len(hops) == 0) && (r.wpOnly(ctx, cur, target) || r.wpHub(ctx, cur, target) || r.wpActTown(ctx, cur, target)) {
 			continue
 		}
+		if (err != nil || len(hops) == 0) && r.brokeNoPortalHop(cur, target) {
+			return r.refuse(fmt.Errorf("no walk from %s (%d) to %s (%d) and the town portal hop needs gold: no town portal and gold under the kit", r.areaName(cur), cur, r.areaName(target), target))
+		}
 		if (err != nil || len(hops) == 0) && !townHopTried && r.townHopForWaypoint(ctx, cur, target) {
 			townHopTried = true
 			continue
@@ -1705,10 +1708,34 @@ func (r *Runner) otherWay(snap *d2.Snapshot, cur, target int) bool {
 
 // townHopOK: the town portal is possible now and leads to a way to target.
 func (r *Runner) townHopOK(snap *d2.Snapshot, cur, target int) bool {
-	if r.d.Town == nil || r.d.Plan.IsTown(cur) || snap == nil || snap.Player == nil || !r.resInput(snap).HasTP {
+	if r.d.Town == nil || r.d.Plan.IsTown(cur) || snap == nil || snap.Player == nil || !r.resInput(snap).HasTP || r.brokeNoPortal(snap) {
 		return false
 	}
 	return r.townWayTo(snap, cur, target)
+}
+
+// brokeNoPortal: no portal scroll or charged tome in the pack right now and gold (wealth) under the kit price
+// (resource.recoveryKitGold, the recovery rule's own threshold). The portal verdict of resInput is debounced for two
+// virtual minutes after the last scroll is used, so the raw look decides here: a hop that needs a portal the hero no
+// longer holds ends in "town: no town portal available" (brokehero2, 6116/6117). Data only, no class.
+func (r *Runner) brokeNoPortal(snap *d2.Snapshot) bool {
+	if snap == nil || snap.Player == nil || r.d.Catalog == nil {
+		return false
+	}
+	var st combat.Stats
+	if r.e.Read != nil {
+		st = r.e.Read.UnitStats
+	}
+	if combat.PortalSource(snap, portalClasses{r.d.Catalog}, st) != nil {
+		return false
+	}
+	return r.wealthFor(snap) < r.e.Tune.Resource.RecoveryKitGold
+}
+
+// brokeNoPortalHop: the only way from cur to target is the town portal hop (townWayTo) and a broke hero cannot make it.
+func (r *Runner) brokeNoPortalHop(cur, target int) bool {
+	snap := r.latest()
+	return r.d.Town != nil && !r.d.Plan.IsTown(cur) && r.brokeNoPortal(snap) && r.townWayTo(snap, cur, target)
 }
 
 // wpActTown takes the waypoint to the town of target's act when target lies in another act and nothing else reaches it
