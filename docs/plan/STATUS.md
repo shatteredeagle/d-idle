@@ -161,6 +161,7 @@
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
+| srp3rev | proposed | - | `docs/probes/sr-p3-hash-review.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,6 +218,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ee27623a9 12-17 15:46 `Merge agent/sr-p3-review: Merge branch 'main' into sr-p3-review` (sr-p3-review)
+- 9e254c6dc 12-17 15:44 `Merge branch 'main' into sr-p3-review` (-)
 - 170b707d4 12-17 15:38 `Merge agent/sr-p3-hash: Merge branch 'main' into sr-p3-hash` (sr-p3-hash)
 - c9ce9cc58 12-17 15:36 `Merge branch 'main' into sr-p3-hash` (-)
 - 7b0b1cc78 12-17 15:35 `Merge agent/mbrun5: mbrun5: monster-block pack gets the L7 Act 2 branch run (hook-supplied act, V run)` (mbrun5)
@@ -225,6 +228,4 @@
 - 44ddf6952 12-17 15:05 `Merge agent/sr-p2-loader: Merge branch 'main' into sr-p2-loader` (sr-p2-loader)
 - 6de31303a 12-17 15:04 `Merge branch 'main' into sr-p2-loader` (-)
 - b1307ee5d 12-17 14:54 `Merge agent/sr-p1b-clock: Merge branch 'main' into sr-p1b-clock` (sr-p1b-clock)
-- 14ca42438 12-17 14:52 `Merge branch 'main' into sr-p1b-clock` (-)
-- ccd0cce8b 12-17 14:51 `Merge agent/sr-p0-merge: Merge origin/main into agent/sr-p0-merge (card: keep main structure, branch result)` (sr-p0-merge)
 <!-- statusgen:end -->
