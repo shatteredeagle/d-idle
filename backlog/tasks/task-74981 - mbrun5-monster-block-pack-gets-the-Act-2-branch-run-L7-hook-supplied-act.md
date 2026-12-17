@@ -1,10 +1,11 @@
 ---
 id: TASK-74981
 title: 'mbrun5: monster-block pack gets the Act 2 branch run (L7, hook-supplied act)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T20:27:00Z'
+updated_date: '2026-12-17T20:40:00Z'
 labels:
   - d2d
   - upstream-pr
