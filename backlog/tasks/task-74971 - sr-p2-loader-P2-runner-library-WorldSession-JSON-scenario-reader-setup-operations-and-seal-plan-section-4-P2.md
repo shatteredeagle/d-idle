@@ -1,10 +1,13 @@
 ---
 id: TASK-74971
-title: 'sr-p2-loader: P2 runner library, WorldSession, JSON scenario reader, setup operations and seal (plan section 4 P2)'
-status: In Progress
+title: >-
+  sr-p2-loader: P2 runner library, WorldSession, JSON scenario reader, setup
+  operations and seal (plan section 4 P2)
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-17T17:34:00Z'
+updated_date: '2026-12-17T20:11:00Z'
 labels:
   - d2d
   - feature
