@@ -19,6 +19,10 @@ owns:
   - "docs/research/priorart/recon-runs.md"
 exclusive: []
 contracts: []
+branch: agent/reconruns
+verified: U
+result: "docs/research/priorart/recon-runs.md: d2-recon run records for Arach, Fetish, Vampire as 10 sequences (S1 to S10) with command, expected log lines and our counterpart (tools/emu/mai3_run.sh, lab fork verbs). The clone holds records, not logs; no count re-run by us (verified: U)."
+evidence: "read-only reads of the d2-recon clone at a2912c1 (files listed in the doc); docs only, no run"
 ---
 
 ## Description
@@ -29,6 +33,6 @@ Consumer: the fidelity open items card. Why: proposed by docs/research/priorart/
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 list d2-recon run records for Arach, Fetish, Vampire, sequences that we can repeat
-- [ ] #2 table with command, log, our counterpart
+- [x] #1 list d2-recon run records for Arach, Fetish, Vampire, sequences that we can repeat
+- [x] #2 table with command, log, our counterpart
 <!-- AC:END -->
