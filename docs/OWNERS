@@ -148,6 +148,8 @@ backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-sig
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/autoallocwire.go  credit-runner  buildsel
+cmd/d2bot/autoallocwire_test.go  credit-runner  buildsel
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
