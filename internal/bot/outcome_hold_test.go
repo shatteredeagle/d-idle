@@ -13,6 +13,7 @@ import (
 func TestKitGateAndChoreHoldsAreTyped(t *testing.T) {
 	for _, class := range []d2.Class{d2.Sorceress, d2.Barbarian} {
 		g, s := kitField(t, 14, 0, true, 5) // clvl 14, no healing potion, a scroll, 5 gold: held for gold
+		g.r.e.Tune.Town.BeltTrigger = 0 // pins the old count kit gate, not the empty-belt trigger
 		g.w.set(func(w *world) { w.class = class })
 		s, _ = g.w.snapshot()
 		buf := &lockedBuf{}
