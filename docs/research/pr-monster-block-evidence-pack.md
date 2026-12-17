@@ -1,0 +1,120 @@
+# PR candidate evidence pack: monster block gate (fid/monster-block-r2)
+
+> status: current, 2026-12-17 (card monsterblock, TASK-74942, Sonnet; docs only). Nothing pushed, posted or commented; no game, emulator or build was run for this pack, so every number below is copied from the file named in its row (tag S) and none is a V run of this card. What I did run: read-only `git` queries on the private fork checkout (V read; its `upstream/main` ref is 2026-12-11 `7d2e71db1`, not fetched today, so "current main" below means that ref). Sources: [decomp43-monster-block-trace.md](decomp43-monster-block-trace.md), [decomp43-monster-block-verify.md](decomp43-monster-block-verify.md), [decomp44-monster-block-r2.md](decomp44-monster-block-r2.md), body [../upstream/bodies/monster-block-body.md](../upstream/bodies/monster-block-body.md), inventory `docs/upstream/pack-inventory-2026-12-17.md` (branch agent/packinv).
+
+PROOF: incomplete
+
+Reason (gates of docs/process/upstream-pr-standard.md section 7 that fail): gate 1 and 2 hold on the OLD base only (r2 sits on upstream `c1b38311`, 2026-11-20; the numbers were never rerun on a current base); gate 4 (their tests green) has no result (the full ctest was "queued", never read); gate 5 (the verifier's mutants m1 to m19 ran on r1, not on r2, and not on a rebase); gate 2 also fails on U links L5 to L7 below. Detail in section 6.
+
+## 1. The claim (one sentence)
+
+A monster that is hit blocks, in game.exe, only through gate A (MonStats `NoShldBlock`) or a layer-7 shield look, with `ToBlock` capped at 75 (`FUN_00622720`, `FUN_006225f0`, `FUN_00664860`); d2d lets every MonStats2 `mBL` row block.
+
+## 2. What exists
+
+| | |
+|---|---|
+| Fork branch | `fid/monster-block-r2`, three commits `8b1c4cd2` (oracle), `fddcba54` (claim), `32e23986` (finish), on upstream `c1b38311` (2026-11-20); on the private remote (V read: remote branch list) |
+| Distance to current main | 2,700 commits behind the 2026-12-11 ref (V read: `git rev-list --count`) |
+| Moved under the claim (V read, `git grep` on that ref) | `Monster::target` left `components/game/ai.hpp` (now 426 lines, was 1,473) for `components/game/ai/units.hpp:511..517`; the line is still `type_info.can_block ? per_difficulty.to_block : 0`, i.e. **the parent rule is still there: the deviation is not fixed upstream**. `gear_res` is there. `NoShldBlock` is only a column name in `bin_columns.inc`; no `shield_code`, no `block_chance`. The look pick is `ai.cpp:3553..3563` (`rules::monster_look`, `monster.npc.comp[layer]`) |
+| Upstream state of the claim | not posted; no merged PR with this claim (V read: no commit in `git log upstream/main` with "block" and a monster rule) |
+| Oracle files | `tools/emu/monster_block.py`, `tests/game/test_monster_block.cpp`: not on upstream main (V read: `git ls-tree`) |
+
+The rebase is no longer "one trivial conflict" (verify43 F1): the claim edits a function that has moved to another file, and `Monster::target` is built there from `type_info.can_block`. Re-applying means moving the `block_chance` call to `ai/units.hpp`, re-checking that `GameData::shield_code` (uses `item_pieces`, still at `gamedata.hpp:103`) and `MonType::no_shield_block` (load in `gamedata_load.cpp:277`) still fit. Estimated small, but it is a new commit set: I.
+
+## 3. Proof summary (all S, copied from decomp44 section 2 and the body)
+
+An emulator differential: game.exe's own `FUN_00622720`, called natively on every spawnable MonStats row x difficulty x shield-list entry (spawned with the real spawner `FUN_00555230`, the list entry written to monster data `+0xb`), against d2d's real `make_monster` and `Monster::target(...).block` for the same cases. The case space is the whole row space (under the contract's 100,000, so exhaustive is the route).
+
+| Check | Cases | Differ | Source |
+|---|---|---|---|
+| parent (oracle commit alone) vs game.exe | 2,469 | **228** (195 d2d blocks, game.exe does not; 33 the reverse) | decomp44 s2 (V run, 2026-11-20) |
+| claim vs game.exe | 2,469 | **0** | same |
+| room control `MB_SPOT=5` | 2,469 | 0 | same; also verify43 s3 |
+| all 659 item codes, shield test | 659 | 0 disagree (24 shields) | decomp44 s2, verify43 s3 |
+| cap, Mephisto stat 20 = 0,1,74,75,76,90,200 | 7 | game.exe 0,1,74,75,75,75,75 | same |
+| skipped, not spawnable (31 placeholder rows) | 93 | n/a | body Limits |
+
+Mutants: on r1, 14 of 14 non-equivalent mutants of the trace's list (m1 to m13, m15) and 3 of 3 extra ones (m16, m17, m19) abort the pins; m14 and m18 are equivalent on the shipped tables (verify43 s4, V run on r1). The two cap mutants (m5, m6) are caught by the cap pins only. **Not rerun on r2** (decomp44 s2).
+
+Statistics: none used (gate 3 passes by absence).
+
+## 4. Commands a reviewer can paste (from the body; worker host with game data and the emulator environment)
+
+```sh
+python3 tools/pr_guard.py upstream/main HEAD
+cd build && ninja test_monster_block && cd ../tools/emu && uv sync
+set -o pipefail
+uv run python monster_block.py gen > /tmp/c.tsv
+uv run python monster_block.py game /tmp/c.tsv > /tmp/g.tsv
+../../build/tests/test_monster_block --monster-block /tmp/c.tsv | grep -E '^[0-9]+ -?[0-9]+$' > /tmp/d.tsv
+uv run python monster_block.py compare /tmp/c.tsv /tmp/g.tsv /tmp/d.tsv   # parent: differs, exit 1; claim: 0, exit 0
+uv run python monster_block.py codes && uv run python monster_block.py cap
+../../build/tests/test_monster_block
+```
+
+Expected on a correct rebase: claim compare 0 of 2,469 (the case count may change if the tables did; say so), the parent (oracle commit alone, rebased) 228, pins ok, rc 0.
+
+## 5. Callers and what else the change touches (V read, verify43 s7; line numbers were r1's)
+
+- Producer: only `Monster::target` produces `Target::block`. Readers: `player_blow`, `monster_blow`, and the Confuse / Attract path that turns a monster into a foe (`fight/tick.cpp`); in game.exe all ask `FUN_00622720` of the struck monster, so the claim applies uniformly (S/I: `FUN_0057dfb0` is the shared caller). Line numbers moved with the refactor: re-list on the rebase (U).
+- Mercenaries: `fight/merc.cpp` computes block from gear, not through `Monster::target`: unchanged (merc.cpp:129 still does, V read on the ref).
+- Player pets get no block in d2d at all (`pets.cpp`): unchanged; this is the separate deviation D6 of [decomp44-pet-block-trace.md](decomp44-pet-block-trace.md) (I, no PR).
+- Monsters made outside `spawn_monsters` (minions, uniform pick over the list): the block follows that pick; whether game.exe's pick matches is decomp43 D3 (U).
+- Unique and champion units, MonEquip shields: not in the oracle (see L6).
+
+## 6. Chain links and gates
+
+| # | Link | Tag | How to settle if not V run |
+|---|---|---|---|
+| L1 | `FUN_00622720` monster branch: gate A (`record+0xf & [0x6ce270]`), else `FUN_006225f0`, cap 75 | V read (decomp43, re-read by verify43) and V run (oracle calls the function natively, 2,469 cases) | none needed |
+| L2 | `FUN_006225f0`: four-class jump table (243, 310, 333 open; 359 closed), then `FUN_00664860(unit,7,idx)`, torch list, item word `+0x11e` == 2 | V read (verify43 decoded the table) and V run | none needed |
+| L3 | gate A = MonStats `NoShldBlock` column | D: all 734 rows agree with bit 26 (decomp44 body) | none needed |
+| L4 | d2d side: `Monster::target(...).block` and the shield test | V run on r1/r2 base (0 of 2,469) | rerun on rebase (card 1) |
+| L5 | the shield index in d2d (`npc.comp[7]` from `monster_look`) equals game.exe's per spawn | **U** (body Limits: "the existing population port's claim, not re-run"); the oracle sets the index on both sides, so it cannot show this | card 3; the claim stays correct for any index, but the player-visible block rate depends on it, so the PR must say so |
+| L6 | MonEquip shields changing layer 7 in game.exe; unique/champion stat 20 | **U** (verify43 s7) | card 4 |
+| L7 | Act 2 BaseId 0 rows use the table at `0x7489a8` | V read agrees with the MonStats2 list; no unit run (emulator could not bring up an Act 2 level) = **U for a run** | card 2; a narrowed limit if the card fails |
+| L8 | 31 placeholder rows | narrowed limit: they have no shield list and no `NoShldBlock` (D) | none |
+| L9 | rebased code is the same rule | **U** until card 1 | card 1 |
+
+Gates (standard s7): 1 differential: pass on the old base, not rerun: **fail until card 1**; 2 addresses: **fail** (L5, L6, L7, L9 are U; pr_guard 0/0 was run on r2's old base only); 3 statistics: pass (absent); 4 scope and tests: one claim, three commits pass; full ctest **not read** (decomp44 s4 "queued"): fail; callers listed above: pass; 5 verifier: report exists (verify43, Opus) but for r1; fixes applied in r2; mutants not rerun; no pass on the rebase: **fail**; 6 limits: written in the body: pass (needs the L5 to L7 lines refreshed); 7 their rules: body has `Agent: Claude Code` and three commits by the noreply identity (V read r2 commits, authors shown by `git log`): pass; 8 spacing: one fidelity slot; open #855 is a feature: pass.
+
+## 7. Verifier verdict
+
+Attached: [decomp43-monster-block-verify.md](decomp43-monster-block-verify.md), GO WITH FIXES (Opus, 2026-11-20, on r1). F1 (rebase), F2 (skip code), F3 (commit count), F4 (mutant paragraph), F5 (jump table wording), F7 (integer compare) applied in r2 (decomp44). F6 left optional. Absent: any verdict on a rebased tree; so the verdict does not cover what would be posted.
+
+## 8. Residual risks and limits (for the body)
+
+1. L5 to L7 above (the shield pick, MonEquip, Act 2 run).
+2. The effect size is real but narrow: Fallen, skeleton, Corrupt Rogue without a shield stop blocking (9 to 49 percent by row at the old rule), Mephisto, the Unravelers, Andariel and Duriel start to (decomp44 body, "In play").
+3. The pets question (D6) and the minion pick (D3) are outside the claim.
+4. The new base may have changed the rest of the fight path (14 or more AI PRs landed since); card 1 covers it by the same compare, but the det state hashes ("nothing else moved") have not been run (U).
+
+## 9. Recommendation
+
+**No-go today; do not ask for a go.** The claim is still unmerged and still true on the ref I read, so it stays rank 1, but it is a rebase plus three small proofs away. Order: card 1 (rebase and rerun), card 5 (second verifier on the rebased tree, mutants rerun), then ask. The narrower claim ("gate A only", `NoShldBlock`) needs no L5 link at all: 45 of the 228 differ rows are gate A alone (mutant m2), and a PR for it could go first if the owner wants a smaller claim. That is I: the count is the m2 mutant's compare, not a separate before/after run.
+
+## 10. Unrun commands (each needs the owner's own go; no agent pushes or posts; nothing here was run)
+
+```sh
+# after the rebase branch fid/monster-block-r3 exists and the cards pass
+git -C <fork checkout> push <private remote> fid/monster-block-r3
+git -C <fork checkout> push <upstream fork remote> fid/monster-block-r3
+gh pr create --repo psi29a/d2decomped --head <user>:fid/monster-block-r3 --title "Monsters block only with NoShldBlock or a shield look (FUN_00622720)" --body-file docs/upstream/bodies/monster-block-body.md   # body refreshed for r3; contains "Agent: Claude Code"
+```
+
+## 11. Lab differential cards drafted (to the lab lane; none exists yet)
+
+1. **monsterblock-rebase** (emu, worker host with game data). Scenario: apply the claim to current upstream main (`Monster::target` in `ai/units.hpp`), build `test_monster_block`, rerun `gen`, `game`, d2d output, `compare` for claim and parent. Expected: game side byte-identical to the stored `game.tsv` (game.exe did not change), claim 0 of N, parent 228 of N, room control 0, pins rc 0, `pr_guard` 0/0, full ctest line recorded. Evidence line: the compare outputs and the ctest `tests passed` line.
+2. **monsterblock-act2** (emu). Scenario: bring an Act 2 level up in the emulator (the blocker named in decomp44 body Limits) and run `FUN_00622720` on a BaseId 0 row there. Expected game.exe: same chance as the MonStats2 layer-7 list says; d2d: the same on the rebase. Evidence line: rows run and 0 differ, or the reason the level cannot start (then L7 stays a limit).
+3. **monsterblock-look** (emu, bigger): run `FUN_005739d0` (the look pick) against `rules::monster_look` for every row with a shield list over many seeds. Expected both sides: same layer-7 index per seed. Evidence line: cases and mismatches. Settles L5; if the existing population port already has such a differential, cite it instead (U: not searched for this pack).
+4. **monsterblock-equip**: list which MonEquip rows (monequip table) carry a shield and whether game.exe changes `+0xb` when it equips them; read of the table (D) plus one emulator run of the equip step. Settles L6.
+5. **monsterblock-verify2** (verifier, Opus, own harness): rerun mutants m1 to m19 on the rebased tree and check commit hygiene. Expected: 17 non-equivalent abort the pins, m14 and m18 equivalent.
+
+## 12. Bot findings and matrix text (not changed)
+
+- Bot: B1 `internal/data/monsters.go:71,179` loads `ToBlock` per difficulty and nothing reads it (V read: `grep -rn "\.ToBlock" internal cmd` outside tests finds only the load). So the bot never models a monster's block; the claim changes no bot behaviour, and a future model must apply the two gates (NoShldBlock, layer-7 shield look), not `ToBlock` alone (the table value is only the number when a gate opens). Described, not changed.
+- Matrix row (proposed, for the combat matrix): `monster block | game.exe: NoShldBlock bit or layer-7 shield look, cap 75 (FUN_00622720) | d2d: any mBL row, deviation open (D, 228 of 2,469 differ), fix on fid/monster-block-r2, PROOF incomplete`.
+
+## Shared-file lines for the merger
+Generated from the task card at merge.

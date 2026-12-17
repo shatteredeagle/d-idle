@@ -8,6 +8,7 @@ created_date: '2026-11-28T05:18:00Z'
 labels:
   - bot
   - bug
+  - lane-bot
 milestone: m-16
 dependencies: []
 priority: medium

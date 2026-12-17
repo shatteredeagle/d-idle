@@ -1,7 +1,7 @@
 ---
 id: TASK-74710
 title: 'charboxfix: correct the A y column of the Character screen box doc'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T01:08:00Z'
@@ -17,7 +17,7 @@ card: "charboxfix"
 no_milestone: "doc correction, no milestone"
 branch: agent/lab-cards-2026-12-17
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/charboxes-2026-12-17.md"
 exclusive: []

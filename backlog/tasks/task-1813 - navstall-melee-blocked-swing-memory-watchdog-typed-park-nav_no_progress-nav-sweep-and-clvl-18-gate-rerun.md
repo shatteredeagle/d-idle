@@ -1,7 +1,7 @@
 ---
 id: TASK-1813
 title: 'navstall: melee blocked-swing memory, watchdog typed park nav_no_progress, nav sweep and clvl 18 gate rerun'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T15:41:00Z'

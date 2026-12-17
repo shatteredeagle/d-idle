@@ -3,7 +3,7 @@ id: TASK-59500
 title: >-
   waivers2: update the 0.1.7 waiver page with the owner decisions and the real
   G3 evidence
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T14:30:00Z'
@@ -19,7 +19,7 @@ card: "waivers2"
 no_milestone: "0.1.7 cut decision page"
 branch: agent/waivers2
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2913 (commit 4cd27d3, 2026-12-11); not verified live"
 owns:
   - "docs/process/cut-0.1.7-waivers-2026-12-11.md"

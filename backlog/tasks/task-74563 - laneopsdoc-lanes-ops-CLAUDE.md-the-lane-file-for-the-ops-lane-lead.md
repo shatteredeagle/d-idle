@@ -1,7 +1,7 @@
 ---
 id: TASK-74563
 title: 'laneopsdoc: lanes/ops/CLAUDE.md, the lane file for the ops lane lead'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T18:18:00Z'
@@ -17,7 +17,7 @@ card: "laneopsdoc"
 no_milestone: "owner order 2026-12-15: second lane after ui"
 branch: agent/laneopsdoc
 lane: now
-verified: U
+verified: offline
 evidence: "merged via queue #3343 (commit 1039dc1, 2026-12-15); not verified live"
 owns:
   - "lanes/ops/CLAUDE.md"

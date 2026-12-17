@@ -1,7 +1,7 @@
 ---
 id: TASK-1799
 title: 'wintests: the Windows unit tests of the updater and launcher run green'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-05T14:00:00Z'

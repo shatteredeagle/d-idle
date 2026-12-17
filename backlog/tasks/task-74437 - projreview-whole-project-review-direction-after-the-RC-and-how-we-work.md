@@ -1,7 +1,7 @@
 ---
 id: TASK-74437
 title: 'projreview: whole-project review, direction after the RC and how we work'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T03:04:00Z'
@@ -16,7 +16,7 @@ card: "projreview"
 no_milestone: "owner-requested review, not part of an initiative"
 branch: agent/projreview
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3243 (commit 36d2ac7, 2026-12-14); not verified live"
 owns:
   - "docs/research/project-review-2026-12-14.md"

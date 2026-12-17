@@ -155,11 +155,12 @@
 | sleconportal | proposed | - | `internal/town/basicsfix.go`<br>`internal/town/shop.go`<br>`internal/env/tuning_town.go`<br>`docs/knobs.md`<br>`internal/town/sleconportal_test.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
 | sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
-| decompstanding | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
 | slecondoc | proposed | - | `docs/research/sololeveling-act1-vs-ours-2026-12-11.md` | - |
 | packinv | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
-| verifymatrix | proposed | - | `docs/probes/verify-matrix-2026-12-17.md` | - |
+| monsterblock | queued | - | `docs/research/pr-monster-block-evidence-pack.md` | - |
+| cairnpack | queued | - | `docs/research/pr-cairn-portal-evidence-pack.md` | - |
 | buildsel | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/autoallocwire_test.go` | - |
+| packinv2 | proposed | - | `docs/upstream/pack-inventory-2026-12-17.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -216,14 +217,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- eaf1fd95f 12-17 11:55 `Merge agent/seeds-more: Merge branch 'main' into seeds-more` (seeds-more)
+- 289e46fa0 12-17 11:54 `Merge branch 'main' into seeds-more` (-)
+- db8aa4424 12-17 11:53 `Merge agent/upstreamdirection: upstreamdir: card result and evidence` (upstreamdirection)
+- 8d97eddf6 12-17 11:50 `Merge agent/packinv2: Merge branch 'main' into packinv2` (packinv2)
+- 46d39a8a2 12-17 11:50 `Merge agent/board-verifyx: Merge branch 'main' into board-verifyx` (board-verifyx)
+- e1e9dd4b1 12-17 11:50 `Merge agent/packcards: Merge branch 'main' into packcards` (packcards)
+- 039119bf6 12-17 11:47 `Merge branch 'main' into packinv2` (-)
+- 5ecaaf4fc 12-17 11:47 `Merge branch 'main' into board-verifyx` (-)
+- ddc743734 12-17 11:47 `Merge branch 'main' into packcards` (-)
 - d0b65a3e2 12-17 11:42 `Merge agent/verifymatrix: Merge branch 'main' into verifymatrix` (verifymatrix)
-- e2428c95c 12-17 11:42 `Merge agent/buildsel: Merge branch 'main' into buildsel` (buildsel)
-- fdeb31838 12-17 11:42 `Merge agent/decompstanding: Merge branch 'main' into decompstanding` (decompstanding)
-- 85d5bdf42 12-17 11:38 `Merge branch 'main' into verifymatrix` (-)
-- 1d132a0ed 12-17 11:38 `Merge branch 'main' into buildsel` (-)
-- 0479a5f20 12-17 11:38 `Merge branch 'main' into decompstanding` (-)
-- daf92bda2 12-17 11:38 `Merge agent/slecongates: Merge branch 'main' into slecongates` (slecongates)
-- 7bf931f7f 12-17 11:34 `Merge branch 'main' into slecongates` (-)
-- 4c200ba37 12-17 11:33 `Merge agent/board-decisions4: Merge branch 'main' into board-decisions4` (board-decisions4)
-- 3411ae88a 12-17 11:33 `Merge agent/agentspr: Merge branch 'main' into agentspr` (agentspr)
 <!-- statusgen:end -->

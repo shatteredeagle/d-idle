@@ -1,7 +1,7 @@
 ---
 id: TASK-74350
 title: 'land019docs: watch-api lists the quest_gaveup Needs-you kind'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T00:59:00Z'

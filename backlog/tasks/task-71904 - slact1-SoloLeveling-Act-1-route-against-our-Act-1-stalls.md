@@ -1,7 +1,7 @@
 ---
 id: TASK-71904
 title: 'slact1: SoloLeveling Act 1 route against our Act 1 stalls'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T03:42:00Z'
@@ -17,7 +17,7 @@ card: "slact1"
 no_milestone: "owner question 2026-12-11, one-off prior-art comparison"
 branch: agent/slact1
 lane: next
-verified: U
+verified: offline
 result: "Doc: SoloLeveling has no Act 1 area route or Andariel level gate (second-hand V via prior docs); it avoids our stalls by absence. In-script clvl 5 to 18 behavior is not read (U), file list given. Docs only, not verified live."
 evidence: "docs only, read of origin/main prior-art docs; SoloLeveling source not opened"
 owns:

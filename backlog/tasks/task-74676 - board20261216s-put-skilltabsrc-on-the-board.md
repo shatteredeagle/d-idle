@@ -1,7 +1,7 @@
 ---
 id: TASK-74676
 title: 'board20261216s: put skilltabsrc on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T20:03:00Z'
@@ -19,7 +19,7 @@ card: "board20261216s"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216s
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

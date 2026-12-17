@@ -1,7 +1,7 @@
 ---
 id: TASK-5410
 title: 'sorcearned: fresh earned Sorceress to Andariel, rows and runs'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T00:20:00Z'

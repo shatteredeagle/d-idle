@@ -1,7 +1,7 @@
 ---
 id: TASK-74694
 title: 'board20261216z: put uirespbuilds on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T22:06:00Z'
@@ -19,7 +19,7 @@ card: "board20261216z"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216z
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

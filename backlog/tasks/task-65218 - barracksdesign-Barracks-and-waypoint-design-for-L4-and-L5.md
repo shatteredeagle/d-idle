@@ -1,7 +1,7 @@
 ---
 id: TASK-65218
 title: 'barracksdesign: Barracks and waypoint design for L4 and L5'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T21:00:00Z'
@@ -17,7 +17,7 @@ card: "barracksdesign"
 no_milestone: "docs-only research"
 branch: agent/barracksdesign
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #2977 (commit 1a6c7fc, 2026-12-11); not verified live"
 owns:
   - "docs/research/barracks-and-waypoints-design-2026-12-11.md"

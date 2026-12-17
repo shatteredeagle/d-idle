@@ -3,7 +3,7 @@ id: TASK-74701
 title: >-
   charboxes: measure the stat box rectangles of the classic Character screen
   from the existing panelcapture image (numbers only)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T23:16:00Z'
@@ -19,7 +19,7 @@ ordinal: 68925000
 card: "charboxes"
 branch: agent/charboxes
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/charboxes-2026-12-17.md"
 exclusive: []

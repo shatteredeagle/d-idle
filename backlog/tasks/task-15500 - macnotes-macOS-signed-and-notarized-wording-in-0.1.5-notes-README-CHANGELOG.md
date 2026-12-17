@@ -1,7 +1,7 @@
 ---
 id: TASK-15500
 title: 'macnotes: macOS signed and notarized wording in 0.1.5 notes, README, CHANGELOG'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T22:00:00Z'
@@ -18,7 +18,7 @@ card: "macnotes"
 no_milestone: "follows rel015"
 branch: agent/macnotes0715
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/releases/0.1.5.md"
   - "README.md"

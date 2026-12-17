@@ -1,7 +1,7 @@
 ---
 id: TASK-2641
 title: 'solidstatus: Paladin and Sorceress Andariel status on main 2026-12-06 (11 and 12 of 12)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T15:23:00Z'
@@ -18,6 +18,7 @@ no_milestone: "status probe"
 branch: agent/solidstatus
 lane: next
 verified: live
+evidence: "closed from the 2026-12-17 verify triage: nothing to run"
 result: "Fresh runner-judged arena cells on origin/main 2c5295ec7, same M4 host, writes after start 0: Paladin clvl 18 11 of 12 (62 to 100), Sorceress clvl 18 12 of 12 (74 to 100); the one Paladin miss is a nav stall (never started the boss run). Kit-solid arena evidence only, not an official row. Table of all earlier probes and release-gate gaps in docs/probes/solid-status-2026-12-06.md."
 controls: TODO
 owns:

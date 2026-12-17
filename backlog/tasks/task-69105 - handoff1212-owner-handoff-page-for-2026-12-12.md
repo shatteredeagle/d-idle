@@ -1,7 +1,7 @@
 ---
 id: TASK-69105
 title: 'handoff1212: owner handoff page for 2026-12-12'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:11:00Z'
@@ -18,7 +18,7 @@ result: "docs/process/handoff-2026-12-12.md written (docs only, not live). Facts
 no_milestone: "owner handoff page, not a milestone item"
 branch: agent/handoff1212
 lane: next
-verified: U
+verified: offline
 evidence: "merged via queue #3013 (commit 14e1966, 2026-12-12); not verified live"
 owns:
   - "docs/process/handoff-2026-12-12.md"

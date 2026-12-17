@@ -1,7 +1,7 @@
 ---
 id: TASK-74631
 title: 'board20261216g: put the lane-ui cards (74622 to 74630) on the board'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:50:00Z'
@@ -19,7 +19,7 @@ card: "board20261216g"
 no_milestone: "board bookkeeping"
 branch: agent/board-20261216g
 lane: next
-verified: U
+verified: offline
 owns:
   - "backlog/tasks"
 exclusive: []

@@ -1,10 +1,11 @@
 ---
 id: TASK-74945
 title: 'verifymatrix: the Verify column grouped by the check that closes it'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:31:00Z'
+updated_date: '2026-12-17T16:59:00Z'
 labels:
   - docs
   - research

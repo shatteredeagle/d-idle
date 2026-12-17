@@ -1,7 +1,7 @@
 ---
 id: TASK-23700
 title: 'attnlive: live check of attnfix on a Linux bundle'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T20:50:00Z'

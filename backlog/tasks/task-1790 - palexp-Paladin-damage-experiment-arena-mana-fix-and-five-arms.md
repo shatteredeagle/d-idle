@@ -1,7 +1,7 @@
 ---
 id: TASK-1790
 title: 'palexp: Paladin damage experiment (arena mana fix, five arms on seeds 620-627)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-04T19:45:00Z'
