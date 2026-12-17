@@ -331,7 +331,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d2b37b720 12-17 10:02 `Merge agent/pr29review: Merge branch 'main' into pr29review` (pr29review)
 - 0f80e31b4 12-17 10:02 `Merge agent/board-lanes4: Merge branch 'main' into board-lanes4` (board-lanes4)
+- a5f2b6e18 12-17 10:00 `Merge branch 'main' into pr29review` (-)
 - 3e82b10e0 12-17 10:00 `Merge branch 'main' into board-lanes4` (-)
 - a5a40cf4a 12-17 09:53 `Merge agent/lab-cards-2026-12-17d: Merge branch 'main' into lab-cards-2026-12-17d` (lab-cards-2026-12-17d)
 - 3459030d7 12-17 09:52 `Merge branch 'main' into lab-cards-2026-12-17d` (-)
@@ -339,6 +341,4 @@
 - 2dfdf3b06 12-17 09:48 `Merge branch 'main' into board-decomp1` (-)
 - 1b5f5babc 12-17 09:46 `Merge agent/epicnolane: Merge branch 'main' into epicnolane` (epicnolane)
 - 128dd62bb 12-17 09:45 `Merge branch 'main' into epicnolane` (-)
-- c324f9626 12-17 09:44 `Merge agent/board-decisions2: Merge branch 'main' into board-decisions2` (board-decisions2)
-- b0dc93daf 12-17 09:43 `Merge branch 'main' into board-decisions2` (-)
 <!-- statusgen:end -->
