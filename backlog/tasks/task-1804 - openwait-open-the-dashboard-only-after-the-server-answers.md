@@ -1,7 +1,7 @@
 ---
 id: TASK-1804
 title: 'openwait: open the dashboard only after the server answers'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T14:35:00Z'

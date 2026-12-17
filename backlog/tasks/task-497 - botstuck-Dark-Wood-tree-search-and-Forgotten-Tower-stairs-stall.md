@@ -1,7 +1,7 @@
 ---
 id: TASK-497
 title: 'botstuck: Dark Wood tree search and Forgotten Tower stairs stall'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-15T14:37:00Z'
@@ -27,7 +27,7 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
-result: "Offline only, not verified live. nav: the mouth gate skips an unwanted exit within mouthTriggerR of a wanted exit (test TestGateSkipsMouthBesideWantedExit). d2bot objectAdapter.find explores up to 100 s until the object or its preset appears. Park rule: internal/bot/staletarget.go parkStep/unparkDue, test parkstep_test.go (class neutral, reads step ids and knobs only). No unit test for the find explore path: it needs a real nav.Navigator whose simulator lives in package nav (unexported). Knobs are bot.parkAfter and bot.parkMinutes (flat keys like the other bot knobs, not bot.stuck.*). closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here."
+result: "Offline only, not verified live. nav: the mouth gate skips an unwanted exit within mouthTriggerR of a wanted exit (test TestGateSkipsMouthBesideWantedExit). d2bot objectAdapter.find explores up to 100 s until the object or its preset appears. Park rule: internal/bot/staletarget.go parkStep/unparkDue, test parkstep_test.go (class neutral, reads step ids and knobs only). No unit test for the find explore path: it needs a real nav.Navigator whose simulator lives in package nav (unexported). Knobs are bot.parkAfter and bot.parkMinutes (flat keys like the other bot knobs, not bot.stuck.*). closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live check Doofer reaches the Inifuss tree and the Tower Cellar stairs."
 lane: next
 ---
 

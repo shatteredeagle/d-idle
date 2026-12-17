@@ -2,7 +2,7 @@
 id: TASK-33210
 title: >-
   durfix: Duriel comment fixes from decomp64, no behaviour change
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T12:00:00Z'
@@ -23,6 +23,7 @@ owns:
 exclusive:
 contracts: []
 result: "Comments only in internal/boss/act2.go: Duriel life/defence/resists as spawned, 4757 is the table percent, ColdAura radius flagged UNVERIFIED/WRONG BASIS (decomp64 B2/B3). No behaviour change (effcfg --app --check bfaf8094fdc6). Measured-change candidates: B2 resists, B3 aura radius, B6 stun burst. encounters.json untouched (held agent/durielrow). Not verified live."
+evidence: "merged to main, merge commit f60bf6421 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

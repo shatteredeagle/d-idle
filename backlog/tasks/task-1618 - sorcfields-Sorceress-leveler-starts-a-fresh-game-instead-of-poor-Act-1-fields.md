@@ -1,7 +1,7 @@
 ---
 id: TASK-1618
 title: 'sorcfields: Sorceress leveler starts a fresh game instead of poor Act 1 fields'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-04T13:50:00Z'

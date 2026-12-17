@@ -1,7 +1,7 @@
 ---
 id: TASK-9610
 title: 'navexec: one transition executor with a single obstacle handler (Act 1 table)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-07T19:00:00Z'

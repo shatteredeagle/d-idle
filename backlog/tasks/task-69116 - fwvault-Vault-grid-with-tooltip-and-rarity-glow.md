@@ -1,7 +1,7 @@
 ---
 id: TASK-69116
 title: 'fwvault: Vault grid with tooltip and rarity glow'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-12T00:22:00Z'

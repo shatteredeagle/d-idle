@@ -2,7 +2,8 @@
 id: TASK-47800
 title: >-
   lpsources: level plan sources per class and difficulty (docs only)
-status: To Do
+status: Done
+verified: offline
 assignee:
   - pro-runner
 created_date: '2026-12-10T12:00:00Z'
@@ -22,6 +23,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs only, read from code and JSON, not run live: only Paladin has an active v3 row; Barbarian, Amazon, Assassin use the martial bands (Paladin copies); Sorceress, Necromancer, Druid use caster bands; Nightmare and Hell have no per-class source. No route knob is class-keyed."
+evidence: "merged to main, merge commit 815c57914 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

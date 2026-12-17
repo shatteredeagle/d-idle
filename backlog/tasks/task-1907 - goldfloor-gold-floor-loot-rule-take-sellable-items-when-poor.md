@@ -1,7 +1,7 @@
 ---
 id: TASK-1907
 title: 'goldfloor: gold floor loot rule: take sellable items when poor (SoloLeveling idea)'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'

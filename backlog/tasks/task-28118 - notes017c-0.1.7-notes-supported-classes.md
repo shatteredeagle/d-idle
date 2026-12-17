@@ -1,7 +1,8 @@
 ---
 id: TASK-28118
 title: 'notes017c: 0.1.7 notes name Paladin and Sorceress as supported'
-status: In Progress
+status: Done
+verified: offline
 assignee:
   - live-agent
 created_date: '2026-12-10T15:00:00Z'
@@ -23,6 +24,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Docs only: 0.1.7 draft notes and CHANGELOG name Paladin and Sorceress as supported (owner decision 2026-12-10); Andariel numbers stay TBD; nothing run"
+evidence: "merged to main, merge commit 148bfef96 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

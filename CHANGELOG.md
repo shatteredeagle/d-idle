@@ -46,6 +46,18 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into board-decisions4 <!--sg:agent/board-decisions4-->
+- Merge branch 'main' into agentspr <!--sg:agent/agentspr-->
+- Merge branch 'main' into packinv <!--sg:agent/packinv-->
+- Merge branch 'main' into board-doneopen <!--sg:agent/board-doneopen-->
+- Merge branch 'main' into board-stale <!--sg:agent/board-stale-->
+- Merge branch 'main' into board-close <!--sg:agent/board-close-->
+- Merge branch 'main' into sleconportalowns <!--sg:agent/sleconportalowns-->
+- Merge branch 'main' into slecondocs <!--sg:agent/slecondocs-->
+- Merge branch 'main' into thinkcompare <!--sg:agent/thinkcompare-->
+- Merge branch 'main' into elreference <!--sg:agent/elreference-->
+- Merge branch 'main' into sleconclaims <!--sg:agent/sleconclaims-->
+- Merge branch 'main' into board-decomp2 <!--sg:agent/board-decomp2-->
 - Merge branch 'main' into inactiverestore <!--sg:agent/inactiverestore-->
 - Merge branch 'main' into structnames <!--sg:agent/structnames-->
 - Merge branch 'main' into reconruns <!--sg:agent/reconruns-->

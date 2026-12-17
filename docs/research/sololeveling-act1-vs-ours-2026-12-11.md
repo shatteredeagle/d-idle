@@ -1,6 +1,7 @@
 # SoloLeveling Act 1 against our Act 1 stalls (2026-12-11)
 
 > status: research, docs only (card slact1, task 71904). No Go, no game, no web, nothing pushed. Owner question 2026-12-11: "Why are we tuning Act 1 performance when we have handcrafted paths from SoloLeveling?" Classic 1.14d Normal; nothing here is D2R. Prior-art rule (owner 2026-12-05): SoloLeveling and Kolbot are read for IDEAS only, GPL, read-only; facts such as script order are cited, no code or tables are copied.
+> status: partly superseded 2026-12-17. This doc covered routes and the Andariel gate only, did not open the SoloLeveling source and did not cover economy (sell-junk threshold, tome before potions, belt-empty trip, merc revive); the line "nothing to adopt but the gate" is a paraphrase, not its text. Current table with file and line on both sides: `docs/research/slecon-trueup.md`.
 >
 > Tags: V = read this session in a repo doc (the doc's own tag and its source citation are named; I did NOT open the SoloLeveling source this session); S = secondary or derived by me, method stated; U = unverified or not read. Every SoloLeveling fact below is V-through-our-docs (a prior card read the source at commit `e938a70`), so treat it as "V, second hand".
 

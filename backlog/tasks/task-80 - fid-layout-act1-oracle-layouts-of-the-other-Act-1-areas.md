@@ -1,7 +1,7 @@
 ---
 id: TASK-80
 title: 'fid-layout-act1: oracle: layouts of the other Act 1 areas'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-07T18:03:00Z'
@@ -22,7 +22,7 @@ owns:
   - "docs/probes/fid/fid-layout-act1.md"
 exclusive: []
 contracts: []
-result: "decomp8 2026-11-09, offline only (not verified live): ids 5-7 and 9-39 equal game.exe on upstream 83fc7ba1, tiles/units/seeds/monsters, seeds 1..30 and two 32-bit ranges, 0 differ (170 + 340 comparisons, 13,497 + 9,184 populated rooms); Lut Gholein now equal; AC 3 (same-save first load) open, needs a game; docs/probes/fid/fid-layout-act1.md closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here."
+result: "decomp8 2026-11-09, offline only (not verified live): ids 5-7 and 9-39 equal game.exe on upstream 83fc7ba1, tiles/units/seeds/monsters, seeds 1..30 and two 32-bit ranges, 0 differ (170 + 340 comparisons, 13,497 + 9,184 populated rooms); Lut Gholein now equal; AC 3 (same-save first load) open, needs a game; docs/probes/fid/fid-layout-act1.md closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Same-save check (scenario 8, Stony Field) first-load monster/object list equals on a pinned seed."
 ---
 
 ## Description

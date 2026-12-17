@@ -1,7 +1,7 @@
 ---
 id: TASK-2024
 title: 'antidotestack: antidote drink on poison in ordinary Normal combat, and a probe of stacked antidote duration'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'

@@ -1,7 +1,7 @@
 ---
 id: TASK-25748
 title: 'winsmoke: one-command Windows bundle smoke and soak (winsoak.sh)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-09T18:40:00Z'
@@ -20,6 +20,7 @@ verified: U
 partial: true
 partial_reason: "live smoke needs the PC reachable over ssh"
 result: "Script, Windows-side sampler, offline fake-ssh test and docs done (V offline). NOT run live: the PC answered ping but not ssh on 2026-12-09, so the 30-minute smoke is U; box 3 stays open."
+evidence: "merged to main, merge commit dea72ef17 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 owns:
   - "tools/winsoak.sh"
   - "tools/winsoak-win.ps1"

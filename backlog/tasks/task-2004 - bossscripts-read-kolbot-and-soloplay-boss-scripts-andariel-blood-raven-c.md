@@ -1,7 +1,8 @@
 ---
 id: TASK-2004
 title: 'bossscripts: read kolbot and SoloPlay boss scripts (Andariel, Blood Raven, Countess, Summoner, Radament, Duriel, Mephisto)'
-status: To Do
+status: Done
+verified: offline
 assignee:
   - pro-runner
 created_date: '2026-12-05T12:00:00Z'
@@ -22,6 +23,7 @@ exclusive: []
 contracts: []
 branch: agent/bossscripts
 result: "docs/research/priorart/bossscripts.md: 11 boss scripts read in local clones (kolbot f74106d, SoloPlay cf741fd), tagged V/S/U, register row proposals included; fight logic in the generic Attack layer not read; offline, no live verification."
+evidence: "merged to main, merge commit 9e2d8fae2 (board-close sweep 2026-12-17: status from the card and git, no new run)"
 ---
 
 ## Description

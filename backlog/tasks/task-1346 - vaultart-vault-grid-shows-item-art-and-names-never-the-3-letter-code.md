@@ -1,7 +1,7 @@
 ---
 id: TASK-1346
 title: 'vaultart: vault grid shows item art and names, never the 3-letter code'
-status: Done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-11-30T05:57:00Z'
@@ -18,7 +18,7 @@ lane: next
 ship: on
 evidence: GET /api/vault places carry name and art; Go tests TestVaultViewResolvesFromCode and TestVaultTabsUIJS
 wireframe: n/a
-result: "Cause: the tab grid drew every place the filter or search left out of the list as a dim cell labelled with the raw item code (Filters (1) hid all but one item). Places now carry name, art and tint from the server, the dim cell draws the icon (object-fit contain over its w x h span) or the name, a record stored without a name gets its base type name, and no code label path remains. Unit and stub-DOM tests only, not verified on the phone."
+result: "Cause: the tab grid drew every place the filter or search left out of the list as a dim cell labelled with the raw item code (Filters (1) hid all but one item). Places now carry name, art and tint from the server, the dim cell draws the icon (object-fit contain over its w x h span) or the name, a record stored without a name gets its base type name, and no code label path remains. Unit and stub-DOM tests only, not verified on the phone. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Look at the Vault tab on the phone (390 px) with art on every item."
 owns:
   - "internal/watch/"
   - "cmd/d2bot/vaultart_test.go"
@@ -53,5 +53,5 @@ Phone screenshot: dimmed tab-grid places (items the filter left out) drew the ra
 - [x] #3 Docs of the area updated (or: no doc change needed, say why)
 - [x] #4 result: line filled
 - [x] #5 evidence: line names the log line, scenario or drill
-- [ ] #6 Live-check status stated: verified live (how), or verify: live set
+- [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->

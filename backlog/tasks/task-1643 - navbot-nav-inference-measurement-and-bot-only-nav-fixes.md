@@ -1,7 +1,7 @@
 ---
 id: TASK-1643
 title: 'navbot: nav inference measurement and bot-only nav fixes'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:57:00Z'

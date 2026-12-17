@@ -1,7 +1,7 @@
 ---
 id: TASK-74793
 title: 'dlreviewafter: review_after trigger for dark rows that need an earned run'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:46:00Z'

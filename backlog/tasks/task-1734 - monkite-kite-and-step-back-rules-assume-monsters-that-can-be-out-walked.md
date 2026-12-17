@@ -1,7 +1,7 @@
 ---
 id: TASK-1734
 title: 'monkite: kite and step-back rules assume monsters that can be out-walked'
-status: In Progress
+status: Verify
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
