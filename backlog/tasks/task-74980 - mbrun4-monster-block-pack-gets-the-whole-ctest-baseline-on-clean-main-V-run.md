@@ -1,10 +1,11 @@
 ---
 id: TASK-74980
 title: 'mbrun4: monster-block pack gets the whole-ctest baseline on clean main (V run)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T20:05:00Z'
+updated_date: '2026-12-17T20:15:00Z'
 labels:
   - d2d
   - upstream-pr
