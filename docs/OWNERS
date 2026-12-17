@@ -128,7 +128,6 @@ docs/probes/soak-logs/gate2-s17-20261107-1008-g2h-extras.jsonl.gz  gaterun  gate
 # BEGIN GENERATED OWNERS (tools/sharedgen/sharedgen.py from the owns: keys of open tasks; do not edit between the markers)
 .github/workflows/ci.yml  credit-runner  ciwinfix
 .github/workflows/ci.yml  credit-runner  uici-required
-AGENTS.md  credit-runner  agentspr
 CHANGELOG.md  credit-runner  uisdk
 backlog/  credit-runner  fam-dlv
 backlog/  credit-runner  fam-town
