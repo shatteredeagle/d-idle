@@ -1,10 +1,13 @@
 ---
 id: TASK-74983
-title: 'detmbprep: binaries for the monster-block hash check (main+patch base and base+r4)'
-status: Proposed
+title: >-
+  detmbprep: binaries for the monster-block hash check (main+patch base and
+  base+r4)
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-17T20:36:00Z'
+updated_date: '2026-12-17T21:07:00Z'
 labels:
   - docs
   - probe
