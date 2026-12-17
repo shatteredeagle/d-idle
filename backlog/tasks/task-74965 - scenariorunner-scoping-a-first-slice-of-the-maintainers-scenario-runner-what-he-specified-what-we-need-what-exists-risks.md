@@ -1,10 +1,13 @@
 ---
 id: TASK-74965
-title: 'scenariorunner: scoping a first slice of the maintainer''s scenario runner (what he specified, what we need, what exists, risks)'
-status: Proposed
+title: >-
+  scenariorunner: scoping a first slice of the maintainer's scenario runner
+  (what he specified, what we need, what exists, risks)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T17:01:00Z'
+updated_date: '2026-12-17T17:29:00Z'
 labels:
   - docs
   - research
