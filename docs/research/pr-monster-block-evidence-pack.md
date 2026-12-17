@@ -1,10 +1,12 @@
-# PR candidate evidence pack: monster block gate (fid/monster-block-r2)
+# PR candidate evidence pack: monster block gate (fid/monster-block-r3, rebased from r2)
 
-> status: current, 2026-12-17 (card monsterblock, TASK-74942, Sonnet; docs only). Nothing pushed, posted or commented; no game, emulator or build was run for this pack, so every number below is copied from the file named in its row (tag S) and none is a V run of this card. What I did run: read-only `git` queries on the private fork checkout (V read; its `upstream/main` ref is 2026-12-11 `7d2e71db1`, not fetched today, so "current main" below means that ref). Sources: [decomp43-monster-block-trace.md](decomp43-monster-block-trace.md), [decomp43-monster-block-verify.md](decomp43-monster-block-verify.md), [decomp44-monster-block-r2.md](decomp44-monster-block-r2.md), body [../upstream/bodies/monster-block-body.md](../upstream/bodies/monster-block-body.md), inventory `docs/upstream/pack-inventory-2026-12-17.md` (branch agent/packinv).
+> status: current, 2026-12-17, updated by card mbrun (TASK-74962): section 13 holds the V runs of the rebase r3; sections 1 to 12 are the first pack (card monsterblock, TASK-74942, docs only) and are kept as written, with the rows section 13 supersedes marked. Nothing pushed, posted or commented; no game, emulator or build was run for this pack, so every number below is copied from the file named in its row (tag S) and none is a V run of this card. What I did run: read-only `git` queries on the private fork checkout (V read; its `upstream/main` ref is 2026-12-11 `7d2e71db1`, not fetched today, so "current main" below means that ref). Sources: [decomp43-monster-block-trace.md](decomp43-monster-block-trace.md), [decomp43-monster-block-verify.md](decomp43-monster-block-verify.md), [decomp44-monster-block-r2.md](decomp44-monster-block-r2.md), body [../upstream/bodies/monster-block-body.md](../upstream/bodies/monster-block-body.md), inventory `docs/upstream/pack-inventory-2026-12-17.md` (branch agent/packinv).
 
 PROOF: incomplete
 
-Reason (gates of docs/process/upstream-pr-standard.md section 7 that fail): gate 1 and 2 hold on the OLD base only (r2 sits on upstream `c1b38311`, 2026-11-20; the numbers were never rerun on a current base); gate 4 (their tests green) has no result (the full ctest was "queued", never read); gate 5 (the verifier's mutants m1 to m19 ran on r1, not on r2, and not on a rebase); gate 2 also fails on U links L5 to L7 below. Detail in section 6.
+Update 2026-12-17 (section 13, V run): the rebase onto upstream main `d4533c915` exists on the private remote as `fid/monster-block-r3` (tip `0d20df75c`); claim 0 of 2,469, parent 228, control 0; gates 1 and 2 now hold on the current base except L6 and L7. Remaining for PROOF: complete: see the list at the end of section 13.
+
+Reason as first written (gates of docs/process/upstream-pr-standard.md section 7 that fail): gate 1 and 2 hold on the OLD base only (r2 sits on upstream `c1b38311`, 2026-11-20; the numbers were never rerun on a current base); gate 4 (their tests green) has no result (the full ctest was "queued", never read); gate 5 (the verifier's mutants m1 to m19 ran on r1, not on r2, and not on a rebase); gate 2 also fails on U links L5 to L7 below. Detail in section 6.
 
 ## 1. The claim (one sentence)
 
@@ -116,5 +118,106 @@ gh pr create --repo psi29a/d2decomped --head <user>:fid/monster-block-r3 --title
 - Bot: B1 `internal/data/monsters.go:71,179` loads `ToBlock` per difficulty and nothing reads it (V read: `grep -rn "\.ToBlock" internal cmd` outside tests finds only the load). So the bot never models a monster's block; the claim changes no bot behaviour, and a future model must apply the two gates (NoShldBlock, layer-7 shield look), not `ToBlock` alone (the table value is only the number when a gate opens). Described, not changed.
 - Matrix row (proposed, for the combat matrix): `monster block | game.exe: NoShldBlock bit or layer-7 shield look, cap 75 (FUN_00622720) | d2d: any mBL row, deviation open (D, 228 of 2,469 differ), fix on fid/monster-block-r2, PROOF incomplete`.
 
-## Shared-file lines for the merger
-Generated from the task card at merge.
+
+## 13. Reruns on the rebase (card mbrun, 2026-12-17; V run unless marked)
+
+Setup: the emulator environment on the worker host (game.exe 1.14d under the emulator, MPQ data), no live game. The fork branch `fid/monster-block-r3` is on the private remote only, three commits on upstream main `d4533c915` (2026-12-17): `572644d75` oracle, `dc42cab02` claim, `0d20df75c` finish; `fid/monster-block-r2` is untouched. The rebase had two conflicts: `ai.hpp` (the file was split; the claim's `block_chance` and its call in `Monster::target` were applied by hand in `components/game/ai/units.hpp`) and the `tools/emu/README.md` table (rows merged). The parent compared below is the oracle commit alone on main (`572644d75`), built apart. Builds: Release, `test_monster_block` and the MPQ tool only.
+
+### 13.1 The differential (replaces the S rows of section 3)
+
+Commands (in `tools/emu` of the branch, emulator environment loaded; the d2d side is `build/tests/test_monster_block`):
+
+```sh
+set -o pipefail
+python monster_block.py gen > c.tsv                         # 2,469 cases
+python monster_block.py game c.tsv > g.tsv                  # game.exe's FUN_00622720, 2,469 lines
+build/tests/test_monster_block --monster-block c.tsv | grep -E '^[0-9]+ -?[0-9]+$' > d.tsv
+python monster_block.py compare c.tsv g.tsv d.tsv
+MB_SPOT=5 python monster_block.py game c.tsv > g5.tsv       # room control, then compare c.tsv g5.tsv d.tsv
+python monster_block.py codes ; python monster_block.py cap ; build/tests/test_monster_block
+```
+
+| Check | Result (output line) | Tag |
+|---|---|---|
+| claim (r3 tip) vs game.exe | `compare: 2469 cases (93 rows the emulator cannot spawn skipped, 300 where game.exe lets the monster block), d2d differs from game.exe in 0` | V run |
+| parent (oracle commit `572644d75` alone, on main) | 228 differ: 195 where d2d blocks and game.exe does not, 33 the reverse (same case count line) | V run |
+| room control, `MB_SPOT=5` | same line, differs in 0 | V run |
+| `codes` | `659 item codes, 24 shields in game.exe, 0 where the type column disagrees` | V run |
+| `cap` (stat 20 = 0, 1, 74, 75, 76, 90, 200) | game.exe 0, 1, 74, 75, 75, 75, 75 | V run |
+| pins (`test_monster_block`, no argument) | `ok`, rc 0 | V run |
+
+The case count and the game side did not move since 2026-11-20 (2,469, 93 skipped, 300 blocking), so the tables did not change under it.
+
+### 13.2 Mutants of the claim on r3 (own runner; V run)
+
+One text change on a copy of the r3 tree, the test unit rebuilt (the NoShldBlock loader mutants rebuilt the loader unit), pins run, compare of the 2,469 cases. "Differ" is the compare's count; "pins" is the exit of `test_monster_block` with no argument (abort = caught).
+
+| Mutant | Differ of 2,469 | Pins |
+|---|---|---|
+| m1 parent rule (`mBL` only) | 228 | abort |
+| m2 gate A dropped | 45 | abort |
+| m3 gate B dropped | 255 | abort |
+| m4 no gate | 1,560 | abort |
+| m5 cap removed | 0 | abort (cap pins only) |
+| m6 cap 74 | 0 | abort (cap pins only) |
+| m7 difficulty ignored | 30 | abort |
+| m8 layer 6 for layer 7 | 255 | abort |
+| m9 `mBL` ANDed in | 33 | abort |
+| m10 shield by the `component` column | 24 | abort |
+| m11 any item code is a shield | 24 | abort |
+| m12 gate A read from the `boss` column | 49 | abort |
+| m13 `shld` for `shie` | 304 | abort |
+| m14 `NoShldBlock` read as any non-empty value | **1,560** | abort |
+| m15 gate A only together with `mBL` (reconstruction) | 228 | abort |
+| m16 the torch code as a shield (reconstruction) | 24 | abort |
+| m17 gate B by four code names buc, sml, lrg, kit (my own version, not the old m17 text) | 0 | pass |
+| m18 gate B also by `type2 == shie` (reconstruction) | not obtained | the pins binary segfaulted (rc 139); inconclusive, **U** |
+| m19 gate A read from `primeevil` (reconstruction) | 13 | abort |
+| control: claim unchanged, rebuilt through the same runner | 0 | rc 0 |
+
+Reading it:
+- m1 to m13 follow the list of the first pack; **m15 to m19 are my reconstructions** of mutants the pack names without text, so only their numbers, not their identity with the verifier's, stand.
+- **m14 is NOT equivalent here** (the first pack, from verify43, called it equivalent on the shipped tables): with the loader's `text()` it differs in 1,560 cases (the same count as "no gate") and aborts the pins. Either the empty cell is read as a non-empty string by `text()` on this base, or the old mutation text was different; U which. The claim itself is unaffected (control 0).
+- m17 of mine passes because the four codes cover every layer-7 look code that occurs in the 2,469 cases: equivalent on the shipped tables for that text only. m18 stays U until the segfault is explained (a crash of the mutated test, not a verdict).
+
+### 13.3 L5: the shield pick in d2d equals game.exe's (V run; the link to the claim is I)
+
+The existing differential `tools/emu/unit_seed_init.py` runs game.exe's real look pick `FUN_005739d0` (inside `FUN_00573cb0`) and compares the sixteen component bytes of the unit (unit data `+4`; layer 7 is byte `+0xb`, the byte the block oracle writes) with d2d's `make_monster` (`rules::monster_look`). Run on the r3 build (`build/tests/test_unit_seed_init`, `diff` of the two files):
+
+| Run | Cases | Rows differing |
+|---|---|---|
+| `gen 20000 7` (every row x difficulty, then 20,000 random) | 21,750 | 0 |
+| `gen-region 20000 7` (the look inside a level region, `FUN_00547bc0` first) | 21,750 | 0 |
+
+So the per-spawn pick of the layer-7 index is the same on both sides (V run). That `Monster::block_chance` reads exactly that byte (`npc.comp[7]`, set from `monster_look` in `ai.cpp`) is read, not run end to end: **I**. L5 moves from U to V run + I.
+
+### 13.4 Checks of the branch
+
+Run by card mbrun, 2026-12-17, on the worker host through the process wrapper at nice 19, one job at a time (load stayed under 40); r3 tip `0d20df75c`, base `upstream/main` = `d4533c915`. All V run (the tool outputs).
+
+| Check | Command | Result |
+|---|---|---|
+| pr_guard | `python3 tools/pr_guard.py upstream/main fid/monster-block-r3` | `pr_guard: 0 FAIL, 0 WARN against upstream/main`, rc 0 |
+| presubmit --quick | `python3 tools/presubmit.py --quick --base upstream/main -C <checkout>` | `presubmit: 3 FAIL, 4 WARN`, rc 1 (below) |
+| ctest, two targets | `ctest -R '^test_(monster_block\|unit_seed_init)$' --output-on-failure` in the build dir | `100% tests passed out of 2` (`test_monster_block` and `test_unit_seed_init`, with the game data set) |
+| whole ctest | not run | U |
+
+The three presubmit FAILs, not fixed (the branch was not changed after the proof; a fix commit would be a new tip):
+1. `ruff: tools/emu/monster_block.py:81: F841` local `bad` assigned and never used (the oracle script, first commit): trivial fix, an unused variable.
+2. `clang-tidy: tests/game/test_monster_block.cpp:42: no header providing "std::max" is directly included` (misc-include-cleaner): add `#include <algorithm>`.
+3. `gcc: tests/test_d2s.cpp:425: -Werror=array-bounds` in a file this branch does not touch: the host's GCC 16 against an old test; not caused by r3 (the same line fails on the death-corpse branch).
+WARNs: ruff BLE001 and the broad `except Exception` at `monster_block.py:93` (the oracle skips a row it cannot spawn: it prints `-2` and counts it, so the failure does surface in the compare line "93 rows the emulator cannot spawn skipped"), "siblings" (monster only: pets and the merc do not use `Monster::target`, section 5), and the `--quick` build skip.
+
+A fix commit for 1 and 2 on top of r3 is the cheap way to a clean presubmit; it changes the tip (the proof above is of `0d20df75c`, and the fix touches the oracle only, not the claim), so it needs the owner's word and a rerun of 13.1.
+
+### 13.5 What is still missing for `PROOF: complete`
+
+`PROOF: incomplete` stays. Remaining, each with its command (the lab runs them; none was run for this section unless 13.4 says so):
+
+1. Fix the presubmit FAILs of 13.4 (unused variable, a missing `<algorithm>` include; the GCC failure is in an untouched file) and rerun `python3 tools/presubmit.py --quick --base upstream/main -C <checkout of r3>`; pr_guard is clean (13.4).
+2. The full ctest of the rebased tree (the two targets pass, 13.4): `cd build && ctest --output-on-failure` on the worker host, one build job, single run.
+3. Det state hashes ("nothing else moved" after 14+ AI PRs): the det harness named in `docs/d2d-determinism.md`, run on r3 against main, same seeds (U: not run).
+4. An independent verifier report on r3 (Opus, own harness): rerun m1 to m19 with the original texts (the reconstructions and m14, m18 above need it), check commit hygiene: `docs/process/upstream-pr-standard.md` gate 5.
+5. L6 (MonEquip shields change layer 7, unique/champion stat 20): read the MonEquip table (D) and run the equip step once in the emulator; U.
+6. L7 (Act 2 BaseId 0 rows): needs an Act 2 level in the emulator; `tools/emu/mb_act2.py` is the existing attempt; U.
+7. Optional: split the narrower claim (gate A only; 45 of the 228 rows are gate A alone, m2) as a first PR.
