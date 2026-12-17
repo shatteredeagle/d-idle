@@ -1,7 +1,7 @@
 ---
 id: TASK-74886
 title: 'sleconclaims: fix the docs that claim we follow SoloLeveling where code differs (decisions.md:200, recert row titles, act1 vs ours 12-11)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
@@ -24,6 +24,7 @@ owns:
   - "docs/research/slecon-trueup.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-17 16:16'
 ---
 
 ## Description

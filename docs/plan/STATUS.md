@@ -277,7 +277,7 @@
 | sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go` | - |
 | sleconportal | proposed | - | `internal/town/acts.go` | - |
 | sleconrevive | proposed | - | `internal/survival/revive.go` | - |
-| sleconclaims | proposed | - | `docs/research/slecon-trueup.md` | - |
+| sleconclaims | queued | - | `docs/research/slecon-trueup.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -335,6 +335,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ccbf434e9 12-17 11:06 `Merge agent/brokehero2: Merge branch 'main' into brokehero2` (brokehero2)
+- f080fe88b 12-17 11:04 `Merge branch 'main' into brokehero2` (-)
 - 6b7707ace 12-17 11:03 `Merge agent/inactiverestore: Merge branch 'main' into inactiverestore` (inactiverestore)
 - ca9cadbbd 12-17 11:03 `Merge agent/structnames: Merge branch 'main' into structnames` (structnames)
 - f57417455 12-17 11:02 `Merge branch 'main' into inactiverestore` (-)
@@ -343,6 +345,4 @@
 - 1fd349f0e 12-17 11:00 `Merge agent/libd2probe: Merge branch 'main' into libd2probe` (libd2probe)
 - 8878ab97a 12-17 11:00 `Merge agent/monguide: Merge branch 'main' into monguide` (monguide)
 - 9e28e3c44 12-17 10:57 `Merge branch 'main' into reconruns` (-)
-- cccaccf02 12-17 10:57 `Merge branch 'main' into libd2probe` (-)
-- 90b18e387 12-17 10:57 `Merge branch 'main' into monguide` (-)
 <!-- statusgen:end -->
