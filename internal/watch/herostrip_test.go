@@ -50,7 +50,7 @@ console.log(JSON.stringify(out));`
 }
 
 // The quest board's Andariel line (panels/quest-board bossLine) reads the level out of the act gate's own reason text and keys the other
-// needs on the gate codes; this pins the producer to that reading, for a melee and a caster archetype.
+// needs on the gate codes (the torso need is gone from these rows since card sleconkit); this pins the producer to that reading, for a melee and a caster archetype.
 func TestActGateReasonsMatchTheBossLine(t *testing.T) {
 	for _, c := range []struct{ arch, class string }{{"melee", "paladin"}, {"caster", "sorceress"}} {
 		g, err := plandata.ActGateFor(plandata.GateAndariel, "normal", c.arch, c.class)
@@ -61,7 +61,7 @@ func TestActGateReasonsMatchTheBossLine(t *testing.T) {
 		for _, s := range g.Short(plandata.ActHero{Level: 1, Potions: 0, ResistKnown: false}) {
 			got[s.Code] = s.Text
 		}
-		if !regexp.MustCompile(`level \d+`).MatchString(got["gate_level"]) || got["gate_torso"] == "" || got["gate_potions"] == "" {
+		if !regexp.MustCompile(`level \d+`).MatchString(got["gate_level"]) || got["gate_potions"] == "" {
 			t.Errorf("%s: gate reasons %v no longer fit the page's reading", c.arch, got)
 		}
 	}

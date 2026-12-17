@@ -32,8 +32,8 @@ func TestActGateTwoBuilds(t *testing.T) {
 		t.Errorf("sorceress at 17 without a merc must be one level short: %v", s)
 	}
 	bare := full
-	bare.Torso, bare.Potions = false, 2
-	if s := pal.Short(bare); len(s) != 2 || s[0].Code != "gate_torso" || s[1].Code != "gate_potions" {
+	bare.Torso, bare.Potions = false, 0 // SL alignment (card sleconkit): no torso test, the belt must only not be empty
+	if s := pal.Short(bare); len(s) != 1 || s[0].Code != "gate_potions" {
 		t.Errorf("bare paladin: %v", s)
 	}
 	unread := full
@@ -123,7 +123,7 @@ func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
 	bar, _ := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
-	if pal.Level != 18 || pal.LevelMerc != 18 || !pal.RequiresRetreat || pal.Potions != 6 || !pal.Torso || pal.NoRetreatLevel != 21 {
+	if pal.Level != 18 || pal.LevelMerc != 18 || !pal.RequiresRetreat || pal.Potions != 1 || pal.Torso || pal.NoRetreatLevel != 21 {
 		t.Errorf("paladin %+v", pal)
 	}
 	if sor.Level != 18 || sor.LevelMerc != 18 {
@@ -212,19 +212,21 @@ func TestActGateBarbarianSMEReviewRow(t *testing.T) {
 
 // Card gatekitwait: the wall relief comes from data for both builds, lowers potions and torso only, never the level.
 func TestActGateWallRelief(t *testing.T) {
-	for _, c := range []struct{ arch, class string }{{"melee", "paladin"}, {"caster", "sorceress"}} {
+	// the Paladin and Sorceress rows ask 1 potion and no torso since card sleconkit (SL alignment), so the wall has nothing
+	// left to relieve there; the Barbarian row keeps 6 potions and a torso and carries the wall test
+	for _, c := range []struct{ arch, class string }{{"melee", "barbarian"}} {
 		g, err := ActGateFor(GateAndariel, "normal", c.arch, c.class)
 		if err != nil || g.Wall.Minutes <= 0 {
 			t.Fatalf("%s: %v wall %+v", c.class, err, g.Wall)
 		}
-		h := ActHero{Level: 18, Potions: 3, Torso: false, RetreatOn: true}
+		h := ActHero{Level: 16, Potions: 3, Torso: false, RetreatOn: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true}
 		if s := g.Short(h); len(s) != 2 {
 			t.Errorf("%s unrelieved: %v", c.class, s)
 		}
 		if s := g.Relieved().Short(h); len(s) != 0 {
 			t.Errorf("%s relieved: %v", c.class, s)
 		}
-		h.Level = 17
+		h.Level = 15
 		if s := g.Relieved().Short(h); len(s) != 1 || s[0].Code != "gate_level" {
 			t.Errorf("%s relief must not touch the level: %v", c.class, s)
 		}

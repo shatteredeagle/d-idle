@@ -7,10 +7,13 @@ import (
 	"d2lod-bot/internal/task"
 )
 
+// oldBR is the Blood Raven gate before card sleconkit (SL alignment 2026-12-17), restored through the boss.br* knobs.
+var oldBR = task.BRKnobs{CasterLevel: 11, MeleeLevel: 8, Potions: 4, ManaPotions: 4, TPCharges: 2, Gold: 250}
+
 // The Soaky log 11:05 to 11:12 (soak-analysis R1): clvl 6, belt 0 refuses; kit and clvl 8 allows.
 func TestBossGateTable(t *testing.T) {
 	kit := func(mut func(*task.World)) task.World {
-		w := task.World{Level: 8, Potions: 4, HasTP: true, ManaPotions: 4, Caster: true, Gold: 300}
+		w := task.World{Level: 8, Potions: 4, HasTP: true, ManaPotions: 4, Caster: true, Gold: 300, BR: oldBR}
 		if mut != nil {
 			mut(&w)
 		}
@@ -22,7 +25,7 @@ func TestBossGateTable(t *testing.T) {
 		w     task.World
 		ready bool
 	}{
-		{"soaky 11:06 clvl 6 belt 0", task.QBurial, task.World{Level: 6, HasTP: true, Caster: true}, false},
+		{"soaky 11:06 clvl 6 belt 0", task.QBurial, task.World{Level: 6, HasTP: true, Caster: true, BR: oldBR}, false},
 		{"clvl 7 full kit", task.QBurial, kit(func(w *task.World) { w.Level = 7 }), false},
 		{"clvl 8 full kit", task.QBurial, kit(nil), true},
 		{"clvl 8 belt 0", task.QBurial, kit(func(w *task.World) { w.Potions = 0 }), false},
@@ -64,7 +67,7 @@ func TestBossGateTable(t *testing.T) {
 func TestBurialGateInPlanAndReady(t *testing.T) {
 	c := task.NormalAct1(task.Act1Options{SkipTools: true, SkipTower: true})
 	base := func(lvl, pots int, tp bool) task.World {
-		return task.World{Act: 1, Level: lvl, Potions: pots, HasTP: tp, Gold: 300, Quests: map[string]task.QuestState{
+		return task.World{Act: 1, Level: lvl, Potions: pots, HasTP: tp, Gold: 300, BR: oldBR, Quests: map[string]task.QuestState{
 			task.QDen: {Stage: task.StageDone}}}
 	}
 	if p := c.Plan(base(6, 0, true), nil); p.Group == task.QBurial || p.ID != "level.8" {
@@ -121,7 +124,7 @@ func TestBarracksKitGate(t *testing.T) {
 // and farms, a chores trip would buy nothing) while a short kit is a chores insert.
 func TestBurialClassFloorAndGoldFault(t *testing.T) {
 	c := task.NormalAct1(task.Act1Options{SkipTools: true, SkipTower: true})
-	w := task.World{Act: 1, Level: 8, Potions: 5, HasTP: true, Gold: 400, BRHigh: true, Caster: true, ManaPotions: 4,
+	w := task.World{Act: 1, Level: 8, Potions: 5, HasTP: true, Gold: 400, BRHigh: true, Caster: true, ManaPotions: 4, BR: oldBR,
 		Quests: map[string]task.QuestState{task.QDen: {Stage: task.StageDone}}}
 	if p := c.Plan(w, nil); p.ID != "level.11" {
 		t.Errorf("sorceress clvl 8 plan %q, want level.11", p.ID)
