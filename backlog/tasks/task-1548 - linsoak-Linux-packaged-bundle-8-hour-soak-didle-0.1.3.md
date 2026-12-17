@@ -9,6 +9,7 @@ updated_date: '2026-12-03T13:59:00Z'
 labels:
   - bot
   - drill
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 711000

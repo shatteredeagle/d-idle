@@ -9,6 +9,7 @@ labels:
   - bot
   - drill
   - gate
+  - lane-lab
 milestone: m-0
 dependencies: []
 priority: medium

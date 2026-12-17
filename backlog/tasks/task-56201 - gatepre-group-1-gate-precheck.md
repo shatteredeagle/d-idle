@@ -9,6 +9,7 @@ updated_date: '2026-12-15T20:52:00Z'
 labels:
   - docs
   - research
+  - lane-lab
 milestone: m-23
 dependencies: []
 priority: medium

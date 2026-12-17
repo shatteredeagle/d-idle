@@ -330,6 +330,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a72a2f44b 12-17 09:33 `Merge agent/board-lanes1: boardlanes1: lane labels on 170 open cards` (board-lanes1)
 - ea629acdf 12-17 09:22 `Merge agent/goldenstrict: goldenstrict: ui job runs the Linux goldens with GOLDEN_STRICT=1` (goldenstrict)
 - d269e3052 12-17 09:16 `Merge agent/board-decisions: ownerdecmd: nightly decision wording` (board-decisions)
 - e6aafa2d1 12-17 05:10 `Merge agent/brokehero2: Merge branch 'main' into brokehero2` (brokehero2)
@@ -339,5 +340,4 @@
 - 83317c15f 12-17 05:05 `Merge agent/failsafestall: Merge branch 'main' into failsafestall` (failsafestall)
 - 75859d4e6 12-17 05:03 `Merge branch 'main' into failsafestall` (-)
 - d0352a08a 12-17 05:00 `Merge agent/herostatlook: Merge branch 'main' into herostatlook` (herostatlook)
-- da4ec9815 12-17 04:58 `Merge branch 'main' into herostatlook` (-)
 <!-- statusgen:end -->

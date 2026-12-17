@@ -8,6 +8,7 @@ created_date: '2026-12-10T20:00:00Z'
 labels:
   - docs
   - probe
+  - lane-lab
 dependencies: []
 priority: medium
 ordinal: 27350000

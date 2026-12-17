@@ -9,6 +9,7 @@ labels:
   - bot
   - probe
   - gate
+  - lane-lab
 milestone: m-25
 dependencies: []
 priority: medium

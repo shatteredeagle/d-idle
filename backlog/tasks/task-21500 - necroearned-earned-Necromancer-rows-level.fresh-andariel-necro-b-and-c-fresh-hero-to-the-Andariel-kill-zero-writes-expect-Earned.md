@@ -9,6 +9,7 @@ labels:
   - bot
   - feature
   - unverified-live
+  - lane-lab
 milestone: m-14
 dependencies: []
 priority: medium
