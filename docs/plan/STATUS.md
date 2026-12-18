@@ -230,6 +230,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8316dbe12 12-18 15:17 `Merge agent/tablecover: Merge branch 'main' into tablecover` (tablecover)
+- 646bd97ef 12-18 15:16 `Merge branch 'main' into tablecover` (-)
 - 06411e834 12-18 15:04 `Merge agent/corpseorder: Merge branch 'main' into corpseorder` (corpseorder)
 - 2b21dd1a4 12-18 15:03 `Merge branch 'main' into corpseorder` (-)
 - fa5b25846 12-18 14:53 `Merge remote-tracking branch 'origin/main' into agent/corpseorder` (-)
@@ -238,6 +240,4 @@
 - f00e007c2 12-18 14:30 `Merge agent/castlen: Merge branch 'main' into castlen` (castlen)
 - 1bd7484aa 12-18 14:28 `Merge branch 'main' into castlen` (-)
 - 0e7831708 12-18 14:28 `Merge agent/cfgpin: Merge branch 'main' into cfgpin` (cfgpin)
-- a66ed7144 12-18 14:27 `Merge branch 'main' into cfgpin` (-)
-- c181948f3 12-18 14:27 `Merge remote-tracking branch 'origin/main' into agent/castlen` (-)
 <!-- statusgen:end -->
