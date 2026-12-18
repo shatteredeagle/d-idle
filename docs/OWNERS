@@ -288,9 +288,7 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  stage2
-internal/bot/observe.go  credit-runner  d2botgc2
 internal/bot/observe.go  credit-runner  stage2
-internal/bot/observe_test.go  credit-runner  d2botgc2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
@@ -313,8 +311,6 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/friendly.go  credit-runner  d2botgc2
-internal/combat/friendly_test.go  credit-runner  d2botgc2
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind

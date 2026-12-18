@@ -164,7 +164,6 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
-| d2botgc2 | proposed | - | `internal/combat/friendly.go`<br>`internal/combat/friendly_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | wallclock | proposed | - | `internal/d2dtown/adapter_wait_test.go`<br>`internal/d2denv/freeze_test.go`<br>`internal/d2denv/env_test.go`<br>`internal/d2denv/waits_test.go`<br>`internal/d2denv/fixobj_test.go`<br>`internal/d2dworld/linkabort_test.go`<br>`internal/d2dctl/waits_test.go`<br>`internal/bot/runner_test.go`<br>`internal/input/client_test.go`<br>`cmd/didlebundle/webwizard_test.go` | - |
 | presetreach | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
