@@ -237,14 +237,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 63e65f3c5 12-18 12:44 `Merge agent/memprofrate: Merge branch 'main' into memprofrate` (memprofrate)
 - 258f01e0d 12-18 12:44 `Merge agent/nestedclear: Merge branch 'main' into nestedclear` (nestedclear)
 - fb6ed2d95 12-18 12:44 `Merge agent/sellonce: Merge branch 'main' into sellonce` (sellonce)
+- 10bc5eea3 12-18 12:41 `Merge branch 'main' into memprofrate` (-)
 - 0dbc9c3ed 12-18 12:41 `Merge branch 'main' into nestedclear` (-)
 - 582202c81 12-18 12:41 `Merge branch 'main' into sellonce` (-)
 - b44d63db4 12-18 12:39 `Merge agent/seedssorc3: Merge branch 'main' into seedssorc3` (seedssorc3)
 - 46522440e 12-18 12:37 `Merge branch 'main' into seedssorc3` (-)
 - 7abdb9107 12-18 12:37 `Merge agent/immuneanswer: Merge branch 'main' into immuneanswer` (immuneanswer)
 - 1662a92a0 12-18 12:36 `Merge branch 'main' into immuneanswer` (-)
-- 895786fb8 12-18 12:31 `Merge agent/readlean: Merge branch 'main' into readlean` (readlean)
-- 0283dbf46 12-18 12:30 `Merge branch 'main' into readlean` (-)
 <!-- statusgen:end -->
