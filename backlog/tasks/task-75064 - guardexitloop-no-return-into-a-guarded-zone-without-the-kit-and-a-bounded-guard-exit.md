@@ -24,6 +24,8 @@ owns:
   - "internal/bot/routeguard_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live: returnToField refuses the portal into the zone just left when the route guard refuses it (errAreaGated, log 'the portal leads into a guarded zone'); guardedExit leaves the game after 2 failed exits with no hostile within 20 (log 'guard: two exits failed, nobody near: leaving the game'). Earned-run check: count 'action failed what=guard exit' per run. Build-specific: none (no class data touched; tests run Sorceress and Paladin)."
+evidence: "go vet ./internal/bot; go test -p 1 ./internal/bot (TestGuardExit*, TestReturnToFieldNeverPortalsIntoAGuardedZone, TestPortalIntoGuardOnlyForTheZoneLeft)"
 ---
 
 ## Description
@@ -34,5 +36,5 @@ From docs/probes/fable-review-fbrecover-2026-12-18.md (review D, branch agent/fb
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 no return without kit, bounded guard exit, two-class test
+- [x] #1 no return without kit, bounded guard exit, two-class test
 <!-- AC:END -->
