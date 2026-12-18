@@ -1,10 +1,13 @@
 ---
 id: TASK-75020
-title: 'snapfix2: TestPromoteRefusals builds its own git work tree (gate host has no .git)'
-status: Proposed
+title: >-
+  snapfix2: TestPromoteRefusals builds its own git work tree (gate host has no
+  .git)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T04:10:00Z'
+updated_date: '2026-12-18T04:39:00Z'
 labels:
   - bot
   - bot-fix
