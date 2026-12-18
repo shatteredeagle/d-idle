@@ -91,8 +91,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.crowdN | 8 | 0..20 | count | 20 | 18 | Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off. |
 | combat.crowdPortalPct | 70 | 40..90 | % | 40 | 13 | In a crowd, open a town portal at or below this life percent when a scroll exists and fewer than 3 monsters are adjacent (a 2 s cast fails when surrounded). |
 | combat.crowdDrinkPct | 65 | 40..85 | % | 40 | 3 | In a crowd, drink a healing potion below this life percent (the portal cannot be cast when surrounded); the normal rule drinks at 55. |
-| combat.crowdAdjacent | 8 | 3..12 | subtiles | 12 | 7 | A hostile within this distance (centre to centre) is in melee reach and counts as adjacent: three or more make a town portal cast a non-escape (potion, else leave the game) and a crowd 'surrounded'. Default 8 from the live zombie reads (drills11), UNVERIFIED for other monsters. |
-| combat.crowdAbandonN | 15 | 0..30 | count | 30 | 1 | Hostiles within 8 subtiles on a travel or quest walk that make the bot abandon the walk at once, retreat 20+ subtiles and open a portal. 0 turns it off. |
+| combat.crowdAdjacent | 8 | 3..12 | subtiles | 12 | 8 | A hostile within this distance (centre to centre) is in melee reach and counts as adjacent: three or more make a town portal cast a non-escape (potion, else leave the game) and a crowd 'surrounded'. Default 8 from the live zombie reads (drills11), UNVERIFIED for other monsters. |
+| combat.crowdAbandonN | 15 | 0..30 | count | 30 | 2 | Hostiles within 8 subtiles on a travel or quest walk that make the bot abandon the walk at once, retreat 20+ subtiles and open a portal. 0 turns it off. |
 | combat.crowdStepSec | 3 | 1..8 | s | 8 | 1 | A crowd-retreat step walk is cut off after this many seconds and does not yield into a fight; a step that left the hero within 2 subtiles counts as a failed retreat at once (the old rule counted it when the 15 s safety context ended). |
 | combat.dangerScore | 0 | 0..1 | bool | 0 | 4 | [dark-launch] 1 adds the expected damage score to the safety decision: damage the hostiles near the hero can deal in the next 2 s over the life above the chicken line; from 100 percent a potion is drunk, else the hero leaves (portal, else a step away), from 60 percent a potion is drunk early. 0 = the crowd count rules and life lines alone. Falls back to them whenever a monster has no damage term (card dangerscore). |
 | combat.dangerHorizonMs | 2000 | 1000..4000 | ms | 4000 | 1 | Damage window of the danger score. |
@@ -136,7 +136,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.staticFloorHell | 50 | 10..70 | % | 70 | 1 | Same in Hell. |
 | combat.novaManaFloor | 25 | 0..60 | mana | 60 | 1 | Frost Nova on a crowd of 3 or more is not cast with less mana than this, so the mana stays for the bolts. |
 | combat.kiteEnabled | 1 | 0..1 | bool | 0 | 2 | 1 backs away from melee monsters that get close. |
-| combat.kiteDistance | 10 | 4..20 | subtiles | 4 | 3 | Back away when a melee monster is closer than this. |
+| combat.kiteDistance | 10 | 4..20 | subtiles | 4 | 4 | Back away when a melee monster is closer than this. |
 | combat.kiteLifePct | 60 | 40..100 | % | 40 | 2 | Step back from a single melee monster only below this life percent (and falling). |
 | combat.kiteMaxSteps | 6 | 0..12 | count | 0 | 4 | Retreat steps per target before standing to fight. |
 | combat.kiteRetreat | 12 | 6..20 | subtiles | 6 | 10 | Length of one retreat step. |
