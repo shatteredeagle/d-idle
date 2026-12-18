@@ -1,7 +1,7 @@
 ---
 id: TASK-75035
 title: 'd2botgc: cut the allocation rate of the d2bot poll path (GC is about half of its CPU)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T08:49:00Z'
@@ -23,6 +23,7 @@ owns:
   - "cmd/d2bot/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 09:05'
 result: "merged, not verified live. d2dsrc dump decode off map[string]any: BenchmarkReadLate 1027 to 289 allocs/op, 70171 to 45280 B/op, 277 to 166 us (worker host, nice 19). Items 2 and 3 (combat Friendlies, bot friendCat) are outside owns (card names friend.go, the file is friendly.go) and go as patches in the report; scanSaves left alone (equal behaviour not provable). bucket.mp: runtime default MemProfileRate is on in every d2bot, not a pprof-listener artifact (U, no live measure). CPU per slot before/after needs a lab profile."
 evidence: "go test -p 1 ./internal/d2dsrc (TestParseObjMatchesEncodingJSON, TestParseObjRecordedDumps against encoding/json on every recorded dump, Sorceress and Necromancer fixtures); go test -bench ReadLate -benchmem before/after; commit on branch agent/d2botgc"
 ---
