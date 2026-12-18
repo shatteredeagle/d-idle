@@ -17,6 +17,8 @@ card: "dmgresult"
 branch: agent/dmgresult
 lane: now
 verified: U
+result: "merged, not verified live beyond the lab runs; numbers from lane-lab"
+evidence: "12 EARNED lab runs on pin 0ecc4857b, status per run read from the lab run dir DMG/; doc docs/probes/dmgunits-paladin-2026-12-18.md"
 owns:
   - "docs/probes/dmgunits-paladin-2026-12-18.md"
 exclusive: []
@@ -31,5 +33,5 @@ Record the six Paladin pairs of the dmgunits arms (card TASK-22500, row data/dar
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 doc with six-pair table, sums and criterion reading, numbers tagged R or V
+- [x] #1 doc with six-pair table, sums and criterion reading, numbers tagged R or V
 <!-- AC:END -->
