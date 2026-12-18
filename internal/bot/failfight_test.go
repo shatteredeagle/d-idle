@@ -61,3 +61,34 @@ func TestFailedStepFightsBeforeTheWait(t *testing.T) {
 		}
 	}
 }
+
+// Card softleave2: under the leave line the failed step does not sweep (the exit is about to happen); a softcore hero with a
+// tome never answers Chicken, so the same pack with the fighter answering none (back-off) still sweeps. Two classes.
+func TestFailFightSkipsUnderTheLeaveLine(t *testing.T) {
+	noExit := fmt.Errorf("exit to Outer Cloister: %w: level 27 from 26", nav.ErrNoExit)
+	for _, cl := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, c := range []struct {
+			name  string
+			ask   SafetyAction
+			sweep bool
+		}{
+			{"hardcore chicken", SafetyChicken, false},
+			{"softcore town portal", SafetyTownPortal, false},
+			{"crowd abandon", SafetyCrowdAbandon, false},
+			{"softcore backed off", SafetyNone, true},
+		} {
+			g := newRig(t)
+			g.w.class = cl
+			g.w.set(func(w *world) { w.area = 26 })
+			for i := 0; i < 5; i++ {
+				g.w.addMonster(uint32(900+i), 10, 2+i, 1)
+			}
+			g.fight.safety = func(*d2.Snapshot) SafetyAction { return c.ask }
+			g.r.poll()
+			g.r.fail(context.Background(), g.r.control(), "travel to Catacombs Level 3", noExit)
+			if got := g.w.count("clear ") != 0; got != c.sweep {
+				t.Fatalf("class %v, %s: swept=%v want %v: %v", cl, c.name, got, c.sweep, g.w.log())
+			}
+		}
+	}
+}
