@@ -17,6 +17,8 @@ card: "fbloops"
 branch: agent/fbloops
 lane: now
 verified: U
+result: "merged, not verified live; review only. Report docs/probes/fable-review-fbloops-2026-12-18.md: a lockstep slot has no idle state (LateClock.Sleep is the guard, one look per step); a level re-plan cancel storm on the quest-board path sits inside profile window w1; GC cycles and the heap-profile walk are the largest share; cmd/d2bot tickers and scanSaves are under 1.5 percent of a core. Five proposed cards as text, none filed."
+evidence: "go tool pprof -peek and -top on cpu-w1.pprof and cpu-w2.pprof of the lab run dir GQP3; verb, step and call-site counts of that run's d2dctl journal; pace and re-plan lines of its bot log; code read at the file:line references in the report. No lab run, no game, no Go change."
 owns:
   - "docs/probes/fable-review-fbloops-2026-12-18.md"
 exclusive: []
@@ -31,5 +33,5 @@ Owner go 2026-12-18 (Fable read-only review, one of five parallel agents A-E). G
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 report with ranked findings, file:line references and proposed cards
+- [x] #1 report with ranked findings, file:line references and proposed cards
 <!-- AC:END -->
