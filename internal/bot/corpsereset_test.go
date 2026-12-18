@@ -12,12 +12,13 @@ import (
 
 // fakeTaker is the corpse click of the d2d adapter: in town after a fresh game it puts the gear back on the body.
 type fakeTaker struct {
-	g      *rig
-	always bool         // the corpse lies in town from the start (a death the bot never tracked); else only after a fresh game
-	taken  atomic.Bool  // the corpse is gone once clicked
-	calls  atomic.Int32 // read by the test goroutine while the bot goroutine clicks
-	misses int32        // the first misses clicks in town report a body not taken (the click did not land)
-	tried  atomic.Int32 // clicks in town of the new game
+	g       *rig
+	always  bool         // the corpse lies in town from the start (a death the bot never tracked); else only after a fresh game
+	taken   atomic.Bool  // the corpse is gone once clicked
+	calls   atomic.Int32 // read by the test goroutine while the bot goroutine clicks
+	misses  int32        // the first misses clicks in town report found but the gear stays on the body (the click did not land)
+	pending atomic.Bool  // the click that took the body ran while the pending pickup was still on
+	tried   atomic.Int32 // clicks in town of the new game
 }
 
 func (f *fakeTaker) TakeCorpse(ctx context.Context, area int) (bool, error) {
@@ -25,12 +26,15 @@ func (f *fakeTaker) TakeCorpse(ctx context.Context, area int) (bool, error) {
 		return false, nil // in the field the corpse is gone with the game's ground: nothing to click
 	}
 	if f.tried.Add(1) <= f.misses {
-		return false, nil
+		return true, nil // listed and clicked, the body stays (what the old wire reported as found)
 	}
 	if !f.taken.CompareAndSwap(false, true) {
 		return false, nil
 	}
 	f.calls.Add(1)
+	if p, _, _, _ := f.g.r.corpseTown.get(); p {
+		f.pending.Store(true) // the taking click came from the pending pickup, not from the standing sweep
+	}
 	f.g.w.call("takecorpse")
 	f.g.w.set(func(w *world) { w.items = append(w.items, gearUnit()) })
 	return true, nil
@@ -175,6 +179,9 @@ func TestCorpseTownMissesInsideGraceDoNotSpendTheTries(t *testing.T) {
 			g.w.set(func(w *world) { w.x, w.y = 300, 310 })
 			g.waitFor("fresh game", func() bool { return g.w.count("newgame") > 0 })
 			g.waitFor("corpse taken in town", func() bool { return tk.calls.Load() > 0 })
+			if !tk.pending.Load() {
+				t.Fatalf("the pending pickup was given up before the body was taken (the standing sweep took it): %s", g.w.log())
+			}
 		})
 	}
 }

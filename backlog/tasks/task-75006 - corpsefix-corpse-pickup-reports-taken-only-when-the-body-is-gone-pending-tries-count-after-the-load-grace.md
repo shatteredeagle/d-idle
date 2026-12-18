@@ -33,6 +33,8 @@ contracts: []
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Owns widened, approved by the coordinator 2026-12-17. Evidence: docs/research/andariel-pal-gear-loss-2026-12-17.md (branch agent/gearB).
+Live checklist (not run): new game after a field death with gear on the body; log `debug corpses` before and after the click; look for `corpse: recovered in town`.
+Old-code check: the new bot test TestCorpseTownMissesInsideGraceDoNotSpendTheTries fails on origin/main code; the wire test does not compile there (needs the corpseAPI seam).
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria

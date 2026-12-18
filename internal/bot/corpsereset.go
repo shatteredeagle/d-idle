@@ -124,12 +124,6 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 	if err != nil {
 		r.e.Log.Warn("corpse: the click failed", "err", err)
 	}
-	if !found && inTown < corpseLoadGrace {
-		// Inside the load grace nothing counts: the corpse unit may not be there yet or the click may not have landed (gearB
-		// 2026-12-17: the three tries were gone within 2 s of the new game, 1 of 42 pickups worked).
-		r.pause(ctx, corpseLoadPoll)
-		return true
-	}
 	after := before
 	if s := r.poll(); s != nil && s.Player != nil {
 		after = equipCount(s)
@@ -140,7 +134,13 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 		r.afterTownPickup(ctx)
 		return true
 	}
-	// A try counts only after the grace and after the click, which walks to the body, did not take it.
+	// Inside the load grace nothing counts: the corpse unit may not be there yet or the click may not have landed (gearB
+	// 2026-12-17: the three tries were gone within 2 s of the new game, 1 of 42 pickups worked). A try counts only after the
+	// grace and after a click, which walks to the body, did not take it.
+	if inTown < corpseLoadGrace {
+		r.pause(ctx, corpseLoadPoll)
+		return true
+	}
 	r.corpseTown.tried()
 	r.nudgeForCorpse(ctx, snap, tries)
 	return true
