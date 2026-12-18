@@ -1,10 +1,11 @@
 ---
 id: TASK-75011
 title: 'evf6140: first earned Paladin Andariel kill on the SoloLeveling-aligned pin'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T01:13:00Z'
+updated_date: '2026-12-18T01:34:00Z'
 labels:
   - docs
   - probe
