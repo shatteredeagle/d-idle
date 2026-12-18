@@ -1,10 +1,11 @@
 ---
 id: TASK-75042
 title: 'lifereenter: a game re-entry starts the life-zero-alive grace'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T11:47:00Z'
+updated_date: '2026-12-18T12:27:00Z'
 labels:
   - bot
   - bot-fix
