@@ -236,6 +236,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7abdb9107 12-18 12:37 `Merge agent/immuneanswer: Merge branch 'main' into immuneanswer` (immuneanswer)
+- 1662a92a0 12-18 12:36 `Merge branch 'main' into immuneanswer` (-)
 - 895786fb8 12-18 12:31 `Merge agent/readlean: Merge branch 'main' into readlean` (readlean)
 - 0283dbf46 12-18 12:30 `Merge branch 'main' into readlean` (-)
 - 5b6c8d4e2 12-18 12:19 `Merge agent/guardexitloop: Merge branch 'main' into guardexitloop` (guardexitloop)
@@ -244,6 +246,4 @@
 - 9b6622ba4 12-18 12:11 `Merge agent/gcfacts: Merge branch 'main' into gcfacts` (gcfacts)
 - 10e6a535a 12-18 12:08 `Merge branch 'main' into lockstepalloc` (-)
 - 29e790138 12-18 12:08 `Merge branch 'main' into gcfacts` (-)
-- 400b74d92 12-18 12:08 `Merge remote-tracking branch 'origin/main' into agent/guardexitloop` (-)
-- 3f1ea4ef4 12-18 12:04 `Merge agent/pacecpu: Merge branch 'main' into pacecpu` (pacecpu)
 <!-- statusgen:end -->
