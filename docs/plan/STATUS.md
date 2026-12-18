@@ -164,6 +164,7 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | portalclick | queued | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go` | - |
+| stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -220,6 +221,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0bd0a1d89 12-18 02:27 `Merge agent/board-1218c: board-1218c: stdmissing card` (board-1218c)
 - 45b586afb 12-18 01:55 `Merge agent/portalcopy: Merge branch 'main' into portalcopy` (portalcopy)
 - 6be036fe5 12-18 01:54 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
 - a3b48ddec 12-18 01:54 `Merge agent/liferespawn: Merge branch 'main' into liferespawn` (liferespawn)
@@ -229,5 +231,4 @@
 - 7f071c43f 12-18 01:41 `Merge agent/portalfix: Merge branch 'main' into portalfix` (portalfix)
 - cdce8e805 12-18 01:39 `Merge branch 'main' into portalfix` (-)
 - 72466ee22 12-18 01:33 `Merge agent/sldrink: Merge branch 'main' into sldrink` (sldrink)
-- 94d082661 12-18 01:32 `Merge branch 'main' into sldrink` (-)
 <!-- statusgen:end -->

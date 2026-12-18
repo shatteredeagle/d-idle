@@ -362,6 +362,9 @@ lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/test_windows_check.py  credit-runner  stdmissing
+tools/ci/windows-check.sh  credit-runner  stdmissing
+tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/golden/  credit-runner  mercplayer
