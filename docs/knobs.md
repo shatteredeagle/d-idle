@@ -77,8 +77,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
 |---|---|---|---|---|---|---|
-| combat.drinkLifePct | 55 | 35..80 | % | 35 | 9 | Life percent that triggers a healing potion. |
-| combat.drinkRejuvPct | 35 | 20..60 | % | 20 | 7 | Life percent that triggers a rejuvenation potion. |
+| combat.drinkLifePct | 55 | 35..80 | % | 35 | 9 | Life percent that triggers a healing potion. SoloLeveling softcore uses 75 (Paladin.SoloLeveling.js l.102); default stays 55; arm test only: raising it above combat.kiteLifePct 60 / combat.crowdDrinkPct 65 / combat.dangerDrinkAt 60 makes the hero drink instead of fighting at 55-71% life. |
+| combat.drinkRejuvPct | 40 | 20..60 | % | 20 | 7 | Life percent that triggers a rejuvenation potion. Default 40 = SoloLeveling softcore UseRejuvHP (priorart/SoloLeveling/libs/config/Paladin.SoloLeveling.js line 103, same for every class); the old default was 35 (set it back here). |
 | combat.fightRefillN | 4 | 0..16 | potions | 0 | 2 | With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md. |
 | combat.packDrinkPct | 55 | 0..80 | % | 0 | 2 | Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md. |
 | combat.drinkRejuvBossPct | 50 | 0..70 | % | 0 | 0 | Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP. |
