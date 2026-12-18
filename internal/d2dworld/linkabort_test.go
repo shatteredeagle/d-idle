@@ -39,12 +39,13 @@ func TestLinkWaitEndsOnDanger(t *testing.T) {
 
 func TestLinkWaitIdleCap(t *testing.T) {
 	b := newBorderStub()
-	w := New(b, Options{LinkWait: 5 * time.Second, LinkIdle: 50 * time.Millisecond, Sleep: func(time.Duration) { time.Sleep(10 * time.Millisecond) }})
-	t0 := time.Now()
+	polls := 0
+	w := New(b, Options{LinkWait: 5 * time.Second, LinkIdle: 50 * time.Millisecond, Sleep: func(time.Duration) { polls++; time.Sleep(10 * time.Millisecond) }})
 	if _, err := w.Update(); err != nil {
 		t.Fatal(err)
 	}
-	if w.LinkEnd != "idle" || time.Since(t0) > 2*time.Second {
-		t.Fatalf("ended by %q after %v", w.LinkEnd, time.Since(t0))
+	// The idle cap ends the wait at about 5 polls; the 5 s LinkWait would take 500. Counting polls, not wall time.
+	if w.LinkEnd != "idle" || polls >= 250 {
+		t.Fatalf("ended by %q after %d polls", w.LinkEnd, polls)
 	}
 }

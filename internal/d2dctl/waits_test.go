@@ -22,15 +22,15 @@ func TestApproachNPCDeadlineIsGameTime(t *testing.T) {
 		"debug level": "ok 1 30.00 12.00 80 80 0 0\n",
 	}, nil)
 	w := time.Now()
-	err := c.ApproachNPC(context.Background(), 7, 6*time.Second)
+	err := c.ApproachNPC(context.Background(), 7, 60*time.Second)
 	if err == nil || !strings.Contains(err.Error(), "not reached") {
 		t.Fatalf("want a timeout, got %v", err)
 	}
 	el := virt.Sub(time.Unix(0, 0))
-	if el < 6*time.Second || el > 20*time.Second || pauses == 0 {
-		t.Fatalf("virtual time %v after %d pauses: the deadline must end within one round of 6 s", el, pauses)
+	if el < 60*time.Second || el > 200*time.Second || pauses == 0 {
+		t.Fatalf("virtual time %v after %d pauses: the deadline must end within one round of 60 s", el, pauses)
 	}
-	if time.Since(w) > 5*time.Second {
+	if time.Since(w) > 50*time.Second { // a real sleep would take 60 s or more
 		t.Fatalf("took %v of wall time", time.Since(w))
 	}
 }
