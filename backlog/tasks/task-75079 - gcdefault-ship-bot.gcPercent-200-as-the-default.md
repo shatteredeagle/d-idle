@@ -14,6 +14,8 @@ dependencies: []
 priority: high
 ordinal: 69027000
 card: "gcdefault"
+result: "Merged, not verified live beyond the lane-lab pair that motivated it (MC/MD, tree 3fa190797: 69.1 vs 86.4 cpu_s_per_game_hour, GC cycles per minute 257 vs 546). bot.gcPercent default 100 -> 200 in internal/env/tuning_bot.go, ships ON, the heap guard limit stays the ceiling; docs/knobs.md row regenerated; TestGCPercentDefaultIs200 plus the existing row-override test TestStartGCPercentRowKnob (cmd/d2bot/gcfacts_test.go). effcfg --app --check holds (config d1d0053a483a). Stale comment outside owns: cmd/d2bot/gcfacts_test.go says the default stays a 100 no-op."
+evidence: "go vet ./internal/env; go test -p 1 -count=1 ./internal/env ./tools/knobdump; go test -p 1 -count=1 -run GCPercent ./cmd/d2bot; go run ./cmd/effcfg --app --check exit 0; tools/preflight-local.sh."
 branch: agent/gcdefault
 lane: now
 verified: U
@@ -33,5 +35,5 @@ Live result (lane-lab, 2026-12-18, tree 3fa190797, 26 min each, same time, profi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 default 200, knobs.md regenerated, test default and row override
+- [x] #1 default 200, knobs.md regenerated, test default and row override
 <!-- AC:END -->
