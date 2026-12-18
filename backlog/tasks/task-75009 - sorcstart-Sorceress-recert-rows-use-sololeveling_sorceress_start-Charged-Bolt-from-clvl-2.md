@@ -1,10 +1,13 @@
 ---
 id: TASK-75009
-title: 'sorcstart: Sorceress recert rows use sololeveling_sorceress_start (Charged Bolt from clvl 2)'
-status: Proposed
+title: >-
+  sorcstart: Sorceress recert rows use sololeveling_sorceress_start (Charged
+  Bolt from clvl 2)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T00:34:00Z'
+updated_date: '2026-12-18T01:17:00Z'
 labels:
   - bot
   - bot-fix
