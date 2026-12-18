@@ -3,6 +3,7 @@
   {
    "class": "sorceress",
    "build": "blizzard",
+   "economy": {"keepPrimary": true, "belowClvl": 26},
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,
@@ -137,6 +138,7 @@
   {
    "class": "sorceress",
    "build": "lightning",
+   "economy": {"keepPrimary": true},
    "commit": {
     "stickBonus": 300,
     "minCommitMs": 800,

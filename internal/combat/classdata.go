@@ -95,6 +95,19 @@ type MeleeParams struct {
 	ManaReserve int     `json:"manaReserve"`           // extra mana needed to switch TO a mana-costing left skill (hysteresis)
 }
 
+// EconomyParams: KeepPrimary stops the economy from replacing the first affordable, ready attack of the band with a
+// cheaper lower-ranked one; BelowClvl limits that to character levels under it (0 = every level).
+type EconomyParams struct {
+	KeepPrimary bool `json:"keepPrimary"`
+	BelowClvl   int  `json:"belowClvl,omitempty"`
+}
+
+// keepsPrimary says whether the economy must leave the primary attack alone at this character level.
+func (p *Profile) keepsPrimary(clvl int) bool {
+	e := p.Economy
+	return e != nil && e.KeepPrimary && (e.BelowClvl == 0 || clvl < e.BelowClvl)
+}
+
 // Profile is the combat profile of a class (and Sorceress build).
 type Profile struct {
 	Class string     `json:"class"`
@@ -110,6 +123,9 @@ type Profile struct {
 	Buffs     [][]string        `json:"buffs"`
 	Layout    map[string]string `json:"layout"`
 	Melee     *MeleeParams      `json:"melee"`
+	// Economy tunes how the mana economy (resource.AttackChoice: cheapest cast below economyManaPct) treats the band;
+	// nil is today's economy.
+	Economy *EconomyParams `json:"economy,omitempty"`
 	// Commit is the target commitment block (commit.go); nil keeps the old ranking.
 	Commit *CommitParams `json:"commit,omitempty"`
 	// Necro is the summon, curse and golem data of a Necromancer profile (card necro4): required on every

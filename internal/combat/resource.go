@@ -42,11 +42,15 @@ func (f *Fighter) rtune() resource.Tuning { return resource.FromEnv(*f.e.Tune) }
 // target is immune to, plus the basic attack when the left hand skill is "Attack" (id 0).
 func (f *Fighter) resSkills(p *d2.Player, tg *Target, order []SkillSpec, weakPack bool) []resource.Skill {
 	var out []resource.Skill
+	keep := f.profileFor(p).keepsPrimary(p.Level)
 	for _, sp := range order {
 		if tg != nil && tg.Immune(sp.Elem) {
 			continue
 		}
 		out = append(out, resource.Skill{Name: sp.Name, Cost: sp.Cost, Ready: f.skillReady(sp)})
+		if keep && sp.Cost > 0 && sp.Cost <= p.Mana && f.skillReady(sp) {
+			break // the economy then has only the primary to choose
+		}
 	}
 	// A caster whose left skill is a spell can still swing when the pack is weak: the fight loop rebinds the left skill.
 	if p.LeftSkill == 0 || weakPack || f.profileFor(p).MeleeClass() {
