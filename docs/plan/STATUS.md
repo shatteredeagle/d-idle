@@ -164,7 +164,7 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
-| d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
+| d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botgc3 | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/d2dcombat/rig_test.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | dlext | proposed | - | `data/darklaunch/combat.standOK.json`<br>`data/darklaunch/town.plan.json`<br>`data/darklaunch/boss.andarielGateFromPlan.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/town.tripMaxPerHour.json` | - |
@@ -224,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 10f48cf69 12-18 09:36 `Merge agent/d2botgogc: Merge branch 'main' into d2botgogc` (d2botgogc)
+- 9c3729c63 12-18 09:34 `Merge branch 'main' into d2botgogc` (-)
 - f57f7a49c 12-18 09:30 `Merge agent/d2botgc3: Merge branch 'main' into d2botgc3` (d2botgc3)
 - 89c87741b 12-18 09:29 `Merge branch 'main' into d2botgc3` (-)
 - 2dcdf6e59 12-18 09:28 `Merge agent/dlext: Merge branch 'main' into dlext` (dlext)
@@ -232,6 +234,4 @@
 - cd1db3743 12-18 07:03 `Merge agent/lifereenter: Merge branch 'main' into lifereenter` (lifereenter)
 - 2b7c309f0 12-18 07:01 `Merge branch 'main' into lifereenter` (-)
 - 623a4ee65 12-18 06:51 `Merge agent/dmgresult: dmgresult: Paladin dmgunits six-pair result record` (dmgresult)
-- 53ec6afbd 12-18 05:18 `Merge agent/presetreach: Merge branch 'main' into presetreach` (presetreach)
-- 1871b8203 12-18 05:16 `Merge branch 'main' into presetreach` (-)
 <!-- statusgen:end -->

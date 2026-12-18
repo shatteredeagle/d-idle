@@ -155,6 +155,7 @@ cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/heapguard.go  credit-runner  d2botgogc
 cmd/d2bot/heapguard_test.go  credit-runner  d2botgogc
+cmd/d2bot/live.go  credit-runner  d2botgogc
 cmd/d2bot/main.go  credit-runner  d2botgogc
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
