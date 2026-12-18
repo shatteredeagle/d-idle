@@ -188,9 +188,9 @@ func (s *Source) dump(ctx context.Context, sections string) (obj, error) {
 	r, err := s.c.Do(ctx, "dump "+sections)
 	if err != nil {
 		if isUnknownVerb(err) {
-			return nil, errNoDump
+			return obj{}, errNoDump
 		}
-		return nil, err
+		return obj{}, err
 	}
 	line := strings.TrimSpace(r.Rest)
 	for _, l := range r.Lines {
@@ -199,7 +199,7 @@ func (s *Source) dump(ctx context.Context, sections string) (obj, error) {
 			break
 		}
 	}
-	return parseObj([]byte(line))
+	return parseObjString(line)
 }
 
 const headDump = "player,stats,skills,ui,merc,time"
