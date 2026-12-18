@@ -39,5 +39,5 @@ Owns widened, approved by the coordinator 2026-12-17. Evidence: docs/research/an
 <!-- AC:BEGIN -->
 - [x] #1 TakeCorpse reports taken only when the body is gone from the corpse list (test, two kinds of body)
 - [x] #2 town pickup tries count only after the load grace (Paladin and Sorceress test)
-- [ ] #3 preflight clean
+- [x] #3 preflight clean
 <!-- AC:END -->
