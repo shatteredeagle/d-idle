@@ -166,6 +166,8 @@
 | portalclick | queued | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go` | - |
 | d2botprof | proposed | - | `docs/probes/d2bot-cpu-live-profile-2026-12-18.md` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
+| d2botgc | proposed | - | `internal/d2dsrc/`<br>`internal/combat/friend.go`<br>`cmd/d2bot/` | - |
+| castguard | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -222,6 +224,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- d2d699804 12-18 03:54 `Merge agent/board-1218d: board-1218d: d2botgc, castguard cards` (board-1218d)
 - 268166dde 12-18 03:26 `Merge agent/d2botprof: Merge branch 'main' into d2botprof` (d2botprof)
 - defb8d399 12-18 03:24 `Merge branch 'main' into d2botprof` (-)
 - fa76ed2ee 12-18 02:30 `Merge agent/portalgate: Merge branch 'main' into portalgate` (portalgate)
@@ -231,5 +234,4 @@
 - 6be036fe5 12-18 01:54 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
 - a3b48ddec 12-18 01:54 `Merge agent/liferespawn: Merge branch 'main' into liferespawn` (liferespawn)
 - 65a4d1af7 12-18 01:51 `Merge branch 'main' into portalcopy` (-)
-- d4e764ee4 12-18 01:51 `Merge branch 'main' into d2botcpu` (-)
 <!-- statusgen:end -->
