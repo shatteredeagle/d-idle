@@ -174,6 +174,11 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 			return DrinkRejuv
 		case in.Belt.Count(PotionHealing) > 0 && in.HealReady:
 			return DrinkLife
+		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 && !in.Staged:
+			// Card nopotion (V, 636 logged cases, docs/probes/fable-review-fbsafety-2026-12-18.md finding 3): nothing to drink
+			// and the cast too exposed used to return nothing from the drink line to the chicken line. Step away first, then
+			// cast (crowdAct); it skips the walk when a runner is close, a pack potion exists or no step is possible.
+			return CrowdAbandon
 		}
 		return SafetyNone
 	}
