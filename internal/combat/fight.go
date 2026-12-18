@@ -117,6 +117,15 @@ func newFightState() *fightState {
 	return &fightState{tracks: map[uint32]*track{}, seen: map[uint32]seenUnit{}, blacklist: map[uint32]bool{}, avoided: map[uint32]bool{}}
 }
 
+// ErrNestedRefused is what a Clear called by a walk's hand-over (ClearOpts.Yield) gets when a fight already runs deep enough
+// to refuse it. It carries NestedRefused() so a caller that cannot import this package (bot.PackYield) can tell it apart.
+var ErrNestedRefused error = nestedRefusedError{}
+
+type nestedRefusedError struct{}
+
+func (nestedRefusedError) Error() string       { return "combat: nested fight refused" }
+func (nestedRefusedError) NestedRefused() bool { return true }
+
 // Clear kills every hostile monster within o.Radius of the origin (and anything within engageDist of the player)
 // until none is left, the deadline passes or the character has to leave: ErrTownPortal (a portal was opened),
 // ErrChicken (the game was left) or ErrDead are returned with the partial result.
@@ -125,6 +134,10 @@ func (f *Fighter) Clear(ctx context.Context, o ClearOpts) (ClearResult, error) {
 		return ClearResult{}, err
 	}
 	if f.refuseNested("clear") {
+		if o.Yield {
+			// a walk's hand-over must not call again at once (card nestedclear): it gets the sentinel, not an empty success
+			return ClearResult{}, ErrNestedRefused
+		}
 		return ClearResult{}, nil
 	}
 	t := f.tune()

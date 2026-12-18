@@ -126,6 +126,10 @@ func TestNestedFightDepthIsBounded(t *testing.T) {
 				if r, err := h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second}); err != nil || r.Elapsed != 0 {
 					t.Errorf("%v: third level Clear = %+v, %v; want an empty result at once", class, r, err)
 				}
+				// a walk's hand-over at the limit gets the sentinel, not an empty success (card nestedclear)
+				if _, err := h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second, Yield: true}); !errors.Is(err, ErrNestedRefused) {
+					t.Errorf("%v: yield Clear at the limit = %v, want ErrNestedRefused", class, err)
+				}
 				killErr = h.f.Kill(context.Background(), 10)
 			}
 		}
@@ -137,8 +141,8 @@ func TestNestedFightDepthIsBounded(t *testing.T) {
 		if !errors.Is(killErr, ErrTargetGaveUp) {
 			t.Fatalf("%v: third level Kill = %v", class, killErr)
 		}
-		if n := h.f.NestRefusals(); n != 2 {
-			t.Fatalf("%v: refusals = %d, want 2", class, n)
+		if n := h.f.NestRefusals(); n != 3 {
+			t.Fatalf("%v: refusals = %d, want 3", class, n)
 		}
 		if h.f.FightDepth() != 0 {
 			t.Fatalf("%v: depth after the fight = %d", class, h.f.FightDepth())
@@ -146,7 +150,7 @@ func TestNestedFightDepthIsBounded(t *testing.T) {
 		// a retreat step walks: no fight inside it, whatever the depth
 		h.f.fightDepth.Store(1)
 		h.f.retreating.Store(true)
-		if r, err := h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second}); err != nil || r.Elapsed != 0 || h.f.NestRefusals() != 3 {
+		if r, err := h.f.Clear(context.Background(), ClearOpts{Timeout: time.Second}); err != nil || r.Elapsed != 0 || h.f.NestRefusals() != 4 {
 			t.Fatalf("%v: Clear inside a retreat walk = %+v, %v, refusals %d", class, r, err, h.f.NestRefusals())
 		}
 	}

@@ -21,6 +21,8 @@ owns:
   - "internal/bot/failfight.go"
   - "internal/combat/fight.go"
   - "internal/bot/nestedclear_test.go"
+  - "internal/bot/yield.go"
+  - "internal/combat/nestguard_test.go"
 exclusive: []
 contracts: []
 ---
