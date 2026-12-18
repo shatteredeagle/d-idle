@@ -166,6 +166,7 @@
 | auraA | proposed | - | `internal/combat/aura.go`<br>`internal/combat/aurad2d_test.go` | - |
 | drinkC | proposed | - | `internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`internal/env/drinkc_test.go`<br>`internal/combat/bandhealth_test.go` | - |
 | corpsefix | queued | - | `cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/corpsewire_test.go`<br>`internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go` | - |
+| firebolt | proposed | - | `docs/research/sorc-firebolt-vs-chargedbolt-2026-12-17.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -222,6 +223,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5b7fef695 12-17 19:47 `Merge agent/firebolt: Merge branch 'main' into firebolt` (firebolt)
+- cafd49222 12-17 19:45 `Merge branch 'main' into firebolt` (-)
 - 49d6b3ba9 12-17 19:35 `Merge agent/corpsefix: Merge branch 'main' into corpsefix` (corpsefix)
 - 719b9eed8 12-17 19:32 `Merge branch 'main' into corpsefix` (-)
 - 4ee942379 12-17 19:21 `Merge remote-tracking branch 'origin/main' into agent/corpsefix` (-)
@@ -230,6 +233,4 @@
 - 791785208 12-17 19:10 `Merge agent/drinkC: Merge branch 'main' into drinkC` (drinkC)
 - 14c28f8fe 12-17 19:08 `Merge branch 'main' into drinkC` (-)
 - ea21d4979 12-17 19:07 `Merge remote-tracking branch 'origin/main' into agent/skillkey` (-)
-- 416dcfa25 12-17 19:03 `Merge remote-tracking branch 'origin/main' into agent/corpsefix` (-)
-- a4da05451 12-17 19:01 `Merge agent/auraA: Merge branch 'main' into auraA` (auraA)
 <!-- statusgen:end -->
