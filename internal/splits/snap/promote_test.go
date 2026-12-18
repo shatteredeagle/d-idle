@@ -3,6 +3,7 @@ package snap
 import (
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -90,7 +91,15 @@ func TestPromoteRefusals(t *testing.T) {
 	if _, err := Promote(root, man.Key, t.TempDir(), "Bad Key", res); err == nil {
 		t.Error("accepted a bad corpus key")
 	}
-	if _, err := Promote(root, man.Key, ".", "k", res); err == nil || !strings.Contains(err.Error(), "git work tree") {
+	// The work tree is built here so the test does not depend on a .git above the package (the gate host has none).
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("git not on PATH")
+	}
+	repo := t.TempDir()
+	if out, err := exec.Command("git", "-c", "user.name=t", "-c", "user.email=t@t", "init", "-q", repo).CombinedOutput(); err != nil {
+		t.Fatalf("git init: %v: %s", err, out)
+	}
+	if _, err := Promote(root, man.Key, repo, "k", res); err == nil || !strings.Contains(err.Error(), "git work tree") {
 		t.Errorf("corpus in the repo: %v", err)
 	}
 	os.WriteFile(filepath.Join(root, man.Key, "shared.d2x"), []byte("tampered"), 0o600)
