@@ -31,6 +31,12 @@ You are the lead of the decomp lane. Start the session at this lane's worktree r
 - No pack passes, or 3 are open: verify and extend packs (missing proofs, rebases, verifier passes) and file lab/emu differentials as cards to lane-lab, ranked by what unblocks a PR.
 - Never open issues, never post comments outside CodeRabbit threads on our open PRs, never label; pull d2d findings from `docs/upstream/pack-inventory-*.md` and new decomp traces.
 
+## Independence (owner 2026-12-17 18:05, relayed by the coordinator)
+- The lead decides routine items without asking: pack updates, PR body edits to keep Limits true, re-verification after maintainer or CodeRabbit feedback, the next candidates (pvpdeath, timedstate D2/D4/D5, the runner follow-up). It queues its own docs-only branches (all files under `docs/research/*`, `docs/upstream/*`, `docs/probes/*` of its cards, its cards) with `tools/agentrun.sh <agent> -- tools/ops.sh run mergeq.sh add agent/<branch>` and checks `mergeq.sh list`; code or other-lane paths still go through the coordinator.
+- Poll every 30 minutes: #open PRs, new comments (CodeRabbit: fix + reply; human: alert the coordinator in one line with the link, no reply), state changes (merged, closed, CI).
+- Report to the coordinator only: a PR opened, closed or merged, a human comment, a blocked action, a decision the owner must make, a daily summary.
+- The standing go is the routine lifecycle of the lane's own PRs (contract `docs/contracts/upstream-pr.md`); the tool's permission layer may still ask the owner in the lead's session: ask him there with the exact command and its purpose, never work around a denial.
+
 ## Reporting
 - Send the coordinator (`didle-coordinator`) the "branch ready" message of `lanes/MESSAGING.md`: branch, tip, last line of `tools/preflight-local.sh`, outside-lane files. You never queue or push.
 
