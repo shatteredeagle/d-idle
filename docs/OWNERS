@@ -438,8 +438,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
-tools/provingground/stallwatch.sh  credit-runner  stallwin
-tools/provingground/stallwatch_test.sh  credit-runner  stallwin
 tools/safereplay/  credit-runner  safereplay
 ui/  credit-runner  uisdk
 ui/lib/app.dart  credit-runner  uiarthero2

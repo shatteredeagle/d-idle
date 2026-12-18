@@ -1,7 +1,7 @@
 ---
 id: TASK-75061
 title: 'stallwin: the stall watchdog cannot miss a pace line'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:59:00Z'
@@ -22,6 +22,7 @@ owns:
   - "tools/provingground/stallwatch_test.sh"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 15:30'
 ---
 
 ## Description
