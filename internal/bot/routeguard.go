@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 
 	"d2lod-bot/internal/d2"
@@ -394,7 +395,43 @@ func (r *Runner) guardedAreasNoFarm(s *d2.Snapshot, ex map[int]bool) string {
 const (
 	guardCrowdN      = 3
 	guardCrowdRadius = 6
+	// guardQuietRadius: no hostile within it counts as "nothing near" for leaving the game after failed exits; the fighter's
+	// own scope is wider. guardExitFails is the failed exits in a row that make the way out count as shut. U: judgment.
+	guardQuietRadius = 20
+	guardExitFails   = 2
 )
+
+// guardExitTrack counts consecutive failed guard exits. Kept per runner in a side table because the Runner struct is
+// outside this card's files (a field there would be the tidier home).
+type guardExitTrack struct {
+	mu sync.Mutex
+	n  int
+}
+
+func (g *guardExitTrack) note(ok bool) {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if ok {
+		g.n = 0
+	} else {
+		g.n++
+	}
+}
+
+func (g *guardExitTrack) stuck() bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	return g.n >= guardExitFails
+}
+
+func (g *guardExitTrack) reset() { g.note(true) }
+
+var guardExitTable sync.Map // *Runner -> *guardExitTrack
+
+func guardExits(r *Runner) *guardExitTrack {
+	t, _ := guardExitTable.LoadOrStore(r, new(guardExitTrack))
+	return t.(*guardExitTrack)
+}
 
 // guardedExit is the first action of a character that stands in a guarded area it may not be in (no merc and below the
 // level floor, or a thin kit; a portal landing or a mistaken entry): leave toward town before any planning. With a crowd
@@ -403,16 +440,30 @@ const (
 func (r *Runner) guardedExit(ctx context.Context, snap *d2.Snapshot, c control) bool {
 	p := snap.Player
 	if p.InTown() {
+		guardExits(r).reset()
 		return false
 	}
 	why := r.areaLeaveWhy(snap, p.Area)
 	if why == "" {
+		guardExits(r).reset()
 		return false
+	}
+	if guardExits(r).stuck() && r.hostileNear(snap, guardQuietRadius) == 0 && r.d.Cycler != nil {
+		// two exits failed and nothing is near: the way out is shut (no scroll, a door the walk cannot pass). A new game
+		// starts in town. Logged once per leave; the counter starts again afterwards.
+		r.e.Log.Warn("guard: two exits failed, nobody near: leaving the game", "area", p.Area, "name", r.areaName(p.Area), "why", why)
+		guardExits(r).reset()
+		if r.do(ctx, c, StateRecovering, "No way out of a guarded area: leaving and re-entering the game", sec(r.cfg.TownTimeoutSec), "new game", r.newGameRun(func(ctx context.Context) error {
+			return r.d.Cycler.NewGame(ctx, difficultyName(p.Difficulty))
+		})) {
+			r.forgetGame()
+		}
+		return true
 	}
 	crowd := r.hostileNear(snap, guardCrowdRadius) >= guardCrowdN
 	r.e.Log.Info(fmt.Sprintf("guard: leaving guarded area %d first (%s)", p.Area, why), "name", r.areaName(p.Area), "crowd", crowd)
 	r.setWhy(WhyGuardExit, "why", why)
-	return r.do(ctx, c, StateResupplying, "Leaving a guarded area ("+why+")", sec(r.cfg.TownTimeoutSec), "guard exit", func(ctx context.Context) error {
+	ok := r.do(ctx, c, StateResupplying, "Leaving a guarded area ("+why+")", sec(r.cfg.TownTimeoutSec), "guard exit", func(ctx context.Context) error {
 		if crowd {
 			if err := r.travelTo(ctx, int(task.RogueEncampment)); err == nil || ctx.Err() != nil {
 				return err
@@ -431,6 +482,8 @@ func (r *Runner) guardedExit(ctx context.Context, snap *d2.Snapshot, c control) 
 		}
 		return nil
 	})
+	guardExits(r).note(ok)
+	return ok
 }
 
 // routeGuardHop is the error of a walk through a guarded area while the guard is closed (nil = fine).

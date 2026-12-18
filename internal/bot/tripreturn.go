@@ -1,6 +1,9 @@
 package bot
 
-import "context"
+import (
+	"context"
+	"fmt"
+)
 
 // portalLandsBurned: the town portal leads to where the last scroll was read, not to the zone the trip returns to. When
 // the two differ and the landing zone is not allowed or a stale pack stands there, the portal would drop it into the
@@ -27,6 +30,13 @@ func (r *Runner) portalLandsBurned(level int, redirected bool) bool {
 // taken; the hero walks from town to the wanted zone (waypoints and exits, like the corpse run) and only falls back to the
 // portal when that walk fails.
 func (r *Runner) returnToField(ctx context.Context, level int, redirected bool) error {
+	if why := r.portalIntoGuard(level); why != "" {
+		// The portal drops the hero into the guarded zone it left, which the route guard refuses for the kit it has now:
+		// guardedExit would take it straight out again, 347 exits and 314 failures in one run (review fbrecover, finding 4).
+		// No walk either: the walk is refused by the same guard. The trip ends and the planner picks a zone the hero may be in.
+		r.e.Log.Info("back to field: the portal leads into a guarded zone the kit does not open, not taking it", "area", level, "name", r.areaName(level), "why", why)
+		return r.refuse(fmt.Errorf("%w: %s (%d): route guard (%s)", errAreaGated, r.areaName(level), level, why))
+	}
 	if r.portalLandsBurned(level, redirected) {
 		r.e.Log.Info("back to field: portal lands in a burned zone, walking instead", "area", level, "name", r.areaName(level))
 		err := r.travelTo(ctx, level)
@@ -36,4 +46,18 @@ func (r *Runner) returnToField(ctx context.Context, level int, redirected bool) 
 		r.e.Log.Warn("back to field: walk failed, taking the portal", "err", err)
 	}
 	return r.d.Town.BackToField(ctx, level)
+}
+
+// portalIntoGuard says why the town portal must not be taken back to zone level ("" = fine): the zone is the one the
+// portal leads to (the zone left) and the route guard refuses it now. The verdict is the entry one (areaGuardWhy): a hero
+// in town has a full kit if it can ever have one, so a refusal here is not one that a thin mid-route kit would pass.
+func (r *Runner) portalIntoGuard(level int) string {
+	r.obMu.Lock()
+	from := r.ob.portalFrom
+	r.obMu.Unlock()
+	s := r.latest()
+	if level == 0 || from != level || r.d.Plan.IsTown(level) || s == nil || s.Player == nil {
+		return ""
+	}
+	return r.areaGuardWhy(s, level)
 }

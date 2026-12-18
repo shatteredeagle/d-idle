@@ -81,17 +81,34 @@ func (t *tracker) snapshot() map[string]uint64 {
 // rep is the per-snapshot builder of a Report.
 type rep struct {
 	Report
-	t *tracker
+	t    *tracker
+	seen map[string]struct{} // Present entries, so a field filled by many rows is listed once
 }
 
 func newRep(t *tracker) *rep {
 	return &rep{Report: Report{Derived: map[string]string{}, Unknown: map[string]string{}, Source: map[string]string{}}, t: t}
 }
 
-func (r *rep) have(fields ...string) { r.Present = append(r.Present, fields...) }
+func (r *rep) have(fields ...string) {
+	for _, f := range fields {
+		r.add(f)
+	}
+}
+
+func (r *rep) add(f string) {
+	if _, dup := r.seen[f]; dup {
+		return
+	}
+	if r.seen == nil {
+		r.seen = make(map[string]struct{}, 64)
+		r.Present = make([]string, 0, 64)
+	}
+	r.seen[f] = struct{}{}
+	r.Present = append(r.Present, f)
+}
 
 func (r *rep) derived(field, how string) {
-	r.Present = append(r.Present, field)
+	r.add(field)
 	r.Derived[field] = how
 }
 
