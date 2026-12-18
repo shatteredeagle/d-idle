@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 146 | 118 | 1 | 0 | 20 | 0 | 5 | 81% | 2026-12-18 | 28 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
 | m-15 Town and economy | 71 | 48 | 0 | 1 | 12 | 0 | 6 | 68% | 2026-12-18 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-21 Bot core and arbiter | 177 | 125 | 0 | 2 | 41 | 0 | 6 | 71% | 2026-12-18 | 34 | TASK-75035 d2botgc, TASK-75036 castguard, TASK-973 arbmig |
+| m-21 Bot core and arbiter | 177 | 125 | 0 | 1 | 42 | 0 | 6 | 71% | 2026-12-18 | 34 | TASK-75035 d2botgc, TASK-973 arbmig, TASK-2025 evademask |
 | m-23 Lab ops and tooling | 72 | 54 | 0 | 0 | 16 | 0 | 2 | 75% | 2026-12-18 | 6 | TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 95 | 88 | 0 | 0 | 6 | 0 | 0 | 93% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 9 | 0 | 19 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
