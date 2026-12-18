@@ -245,7 +245,7 @@ func (b *builder) world(ctx context.Context) error {
 		rp.have("monsters")
 		if n := len(mons.Items); n > 0 {
 			infos := make([]d2.MonsterInfo, n)
-			b.snap.Monsters = growUnits(b.snap.Monsters, n)
+			b.snap.Monsters = growUnits(b.snap.Monsters, n+8) // + the town npcs filed after the monsters
 			for i, m := range mons.Items {
 				b.monster(m, &infos[i])
 			}
