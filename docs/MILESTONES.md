@@ -47,7 +47,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1192 | 700 | 4 | 2 | 409 | 0 | 77 | 59% | 2026-12-18 | 210 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-17 Combat (legacy) | 90 | 70 | 0 | 0 | 11 | 0 | 8 | 78% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-6 Combat loadout | 65 | 36 | 1 | 0 | 8 | 0 | 20 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
+| m-6 Combat loadout | 65 | 36 | 1 | 0 | 9 | 0 | 19 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-21 Bot core and arbiter | 171 | 125 | 0 | 0 | 37 | 0 | 6 | 73% | 2026-12-17 | 33 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
 | m-14 Proving Ground and lab | 141 | 116 | 0 | 0 | 19 | 0 | 4 | 82% | 2026-12-16 | 24 | TASK-1632 sweepnight, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
