@@ -176,6 +176,7 @@
 | nestedclear | queued | - | `internal/bot/failfight.go`<br>`internal/combat/fight.go`<br>`internal/bot/nestedclear_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | readlean2 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/parse.go`<br>`internal/d2dsrc/jsonx.go`<br>`internal/d2dctl/readlean2_bench_test.go` | - |
+| seedssorc3 | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | corpseorder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
 | corpseolder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | softleave2 | proposed | - | `internal/combat/hard.go`<br>`internal/bot/failfight_test.go`<br>`internal/bot/fakes_test.go` | - |
@@ -236,6 +237,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b44d63db4 12-18 12:39 `Merge agent/seedssorc3: Merge branch 'main' into seedssorc3` (seedssorc3)
+- 46522440e 12-18 12:37 `Merge branch 'main' into seedssorc3` (-)
 - 7abdb9107 12-18 12:37 `Merge agent/immuneanswer: Merge branch 'main' into immuneanswer` (immuneanswer)
 - 1662a92a0 12-18 12:36 `Merge branch 'main' into immuneanswer` (-)
 - 895786fb8 12-18 12:31 `Merge agent/readlean: Merge branch 'main' into readlean` (readlean)
@@ -244,6 +247,4 @@
 - df52cb04f 12-18 12:17 `Merge branch 'main' into guardexitloop` (-)
 - cdaaf9317 12-18 12:11 `Merge agent/lockstepalloc: Merge branch 'main' into lockstepalloc` (lockstepalloc)
 - 9b6622ba4 12-18 12:11 `Merge agent/gcfacts: Merge branch 'main' into gcfacts` (gcfacts)
-- 10e6a535a 12-18 12:08 `Merge branch 'main' into lockstepalloc` (-)
-- 29e790138 12-18 12:08 `Merge branch 'main' into gcfacts` (-)
 <!-- statusgen:end -->
