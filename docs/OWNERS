@@ -342,8 +342,6 @@ internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/fidvendor  live-agent  fidprobe-vendor
-internal/goals/manager.go  credit-runner  deathholdfarm
-internal/goals/manager_test.go  credit-runner  deathholdfarm
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcstatic
