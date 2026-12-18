@@ -17,6 +17,8 @@ card: "fbpipe"
 branch: agent/fbpipe
 lane: now
 verified: U
+result: "merged, not verified live; review only. Report docs/probes/fable-review-fbpipe-2026-12-18.md: five ranked groups (memory-profile bucket walk that grows with uptime and is not a listener artifact; a fight-sized snapshot read allocates 413 KB and 1030 objects, about 30 percent plain waste; every reader pays a whole read; sell count judged up to four times per choresDue, goal.go patch as text; shared friendly set), a table of the rest and seven proposed cards as text. Build-specific: nothing."
+evidence: "go tool pprof -top -cum and -peek on cpu-w1.pprof and cpu-w2.pprof of lab run dir GQP3/profile; on the worker host at nice 19: go test -p 1 -count=1 ./internal/d2dsrc -run XXX -bench ReadLate -benchmem -memprofile (45710 B/op, 289 allocs/op), a temporary fight-sized benchmark (413002 B/op, 1030 allocs/op; file not committed), go test -bench on ./internal/combat, ./internal/bot, ./cmd/d2bot; no lab run, no game."
 owns:
   - "docs/probes/fable-review-fbpipe-2026-12-18.md"
 exclusive: []
@@ -31,5 +33,5 @@ Owner go 2026-12-18 (Fable read-only review, one of five parallel agents A-E). W
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 report with ranked findings, file:line references and proposed cards
+- [x] #1 report with ranked findings, file:line references and proposed cards
 <!-- AC:END -->
