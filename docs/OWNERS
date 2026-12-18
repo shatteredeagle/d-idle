@@ -209,7 +209,6 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
-docs/knobs.md  credit-runner  sleconloot
 docs/knobs.md  credit-runner  stage2
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  mercplayer
@@ -337,7 +336,6 @@ internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  potpack
-internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_quests.go  credit-runner  mercplayer
@@ -354,12 +352,12 @@ internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/loot/loot.go  credit-runner  potpack
 internal/loot/lootskip_test.go  credit-runner  potpack
-internal/loot/pickup.go  credit-runner  sleconloot
 internal/loot/potionplan.go  credit-runner  potpack
-internal/loot/sleconloot_test.go  credit-runner  sleconloot
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
+internal/plandata/actgates.json  credit-runner  slecongate18
+internal/plandata/actgates_test.go  credit-runner  slecongate18
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
@@ -399,6 +397,7 @@ tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-multishot
