@@ -298,7 +298,6 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
-internal/bot/failfight.go  credit-runner  softleave
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  sellonce
 internal/bot/loop.go  credit-runner  replanboard
@@ -314,15 +313,11 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
-internal/bot/routeguard.go  credit-runner  guardexitloop
-internal/bot/routeguard_test.go  credit-runner  guardexitloop
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/sellonce_test.go  credit-runner  sellonce
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
-internal/bot/tripreturn.go  credit-runner  guardexitloop
-internal/bot/tripreturn_test.go  credit-runner  guardexitloop
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
@@ -331,11 +326,8 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/fight.go  credit-runner  softleave
-internal/combat/fighter.go  credit-runner  softleave
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
-internal/combat/softleave_test.go  credit-runner  softleave
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver

@@ -1,7 +1,7 @@
 ---
 id: TASK-75065
 title: 'softleave: a softcore hero does not leave the game while a tome is in the pack'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:30:00Z'
@@ -24,6 +24,7 @@ owns:
   - "internal/combat/softleave_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 16:02'
 ---
 
 ## Description
