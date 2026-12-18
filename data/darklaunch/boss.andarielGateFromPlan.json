@@ -7,12 +7,12 @@
  "owner": "owner",
  "default_if_silent": "keep",
  "reviewed_on": "2026-12-16",
- "review_by": "2026-12-23",
+ "review_by": "2026-12-30",
  "status": "dark",
  "flip_plan": {
   "instance": "doofer",
   "bundle": "boss",
   "window": "2h"
  },
- "note": "Card andfix, proposal P3 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. Offline tests only. extended 2026-12-16: waits for the 12-17 night earned runs"
+ "note": "Card andfix, proposal P3 of docs/research/andariel-retreat-loop-diagnosis-2026-12-14.md. Offline tests only. extended 2026-12-16: waits for the 12-17 night earned runs extended 2026-12-18 (owner): still dark, waits for the earned runs."
 }

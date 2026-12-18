@@ -17,6 +17,8 @@ card: "d2botgc3"
 branch: agent/d2botgc3
 lane: now
 verified: U
+result: "merged, not verified live. Callers cmd/d2bot/behaviors.go packYield and internal/d2dcombat/rig.go (Meter.Hostile, yield) now use d2dcombat.FriendlyFn (Friendlies once per snapshot, IsFriendlyIn). Bench 60 monsters per op, per-unit IsFriendly before: 160133 ns, 930 allocs/op, 95723 B; per-snapshot after: 3211 ns, 19 allocs/op, 152 B (the 19 are strings.ToLower in friendlyKind). Report-only lab callers: cmd/bossrun/main.go:166, cmd/fiddyn/arrive.go:273."
+evidence: "go test -p 1 ./internal/d2dcombat ./cmd/d2bot; TestFriendlyFnMatchesIsFriendly (Sorceress, Paladin); go test -bench Friendly ./internal/d2dcombat"
 owns:
   - "cmd/d2bot/behaviors.go"
   - "internal/d2dcombat/rig.go"
@@ -33,5 +35,5 @@ Follow-up of d2botgc2 (TASK-75037): callers still on the per-unit IsFriendly in 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 three callers switched, equality test for two builds, bench before and after
+- [x] #1 three callers switched, equality test for two builds, bench before and after
 <!-- AC:END -->
