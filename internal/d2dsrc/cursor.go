@@ -22,7 +22,7 @@ func (b *builder) cursor() {
 		return
 	}
 	row := b.row(b.held)
-	here := map[uint32]bool{}
+	here := make(map[uint32]bool, len(inv.Items))
 	for _, u := range inv.Items {
 		here[u.ID] = true
 	}
@@ -70,7 +70,7 @@ type seenUnit struct {
 // within cursorMemory reads.
 func (s *Source) remember(items []d2.Unit) []seenUnit {
 	out := make([]seenUnit, 0, len(items)+len(s.prev))
-	here := map[uint32]bool{}
+	here := make(map[uint32]bool, len(items))
 	for _, u := range items {
 		here[u.ID] = true
 		out = append(out, seenUnit{u: u})
