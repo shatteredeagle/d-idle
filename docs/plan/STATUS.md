@@ -92,7 +92,7 @@
 | ciwinfix | proposed | - | `.github/workflows/ci.yml` | - |
 | decision-point-store | deferred | decision-point-store | `internal/decide/**`<br>`docs/decision-points.md`<br>`docs/research/decision-point-store-spec.md`<br>`docs/research/decision-point-sme-review.md` | - |
 | m3-andariel | deferred | m3-andariel | `internal/boss/act1.go`<br>`internal/boss/andariel_d2d_test.go`<br>`docs/andariel.md`<br>`docs/probes/andariel/**` | `soak-slot:3` |
-| potpack | queued | - | `internal/env/tuning_loot.go`<br>`docs/probes/potpack-2026-12.md`<br>`internal/loot/loot.go`<br>`internal/loot/potionplan.go`<br>`internal/env/packstock_test.go`<br>`internal/loot/lootskip_test.go` | - |
+| potpack | proposed | - | `internal/env/tuning_loot.go`<br>`docs/probes/potpack-2026-12.md`<br>`internal/loot/loot.go`<br>`internal/loot/potionplan.go`<br>`internal/env/packstock_test.go`<br>`internal/loot/lootskip_test.go` | - |
 | amazonammo | deferred | - | `internal/combat`<br>`internal/leveler` | - |
 | bandhealth | in-progress | - | `internal/combat/bandhealth.go`<br>`internal/combat/bandhealth.json`<br>`internal/combat/bandhealth_test.go` | - |
 | elreference | in-progress | - | `docs/research/priorart/el-rows-reference.md` | - |
@@ -148,7 +148,7 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
-| dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
+| dlnodates | proposed | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`internal/loot/sleconloot_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
@@ -238,14 +238,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3f1ea4ef4 12-18 12:04 `Merge agent/pacecpu: Merge branch 'main' into pacecpu` (pacecpu)
+- 0c95325ad 12-18 12:03 `Merge branch 'main' into pacecpu` (-)
 - f90f9a907 12-18 11:51 `Merge agent/board-1218q: Merge branch 'main' into board-1218q` (board-1218q)
 - d28c1b1b9 12-18 11:50 `Merge branch 'main' into board-1218q` (-)
+- 41ffc8544 12-18 11:34 `Merge branch 'main' into pacecpu` (-)
 - 0b4149ede 12-18 11:34 `Merge agent/srt6: Merge branch 'main' into srt6` (srt6)
 - db0cccbf3 12-18 11:33 `Merge branch 'main' into srt6` (-)
 - e5231a5b1 12-18 11:21 `Merge agent/softleave: Merge branch 'main' into softleave` (softleave)
 - e5084e9aa 12-18 11:20 `Merge branch 'main' into softleave` (-)
 - 62a64c8fa 12-18 11:19 `Merge agent/board-1218p: Merge branch 'main' into board-1218p` (board-1218p)
-- 183216e92 12-18 11:18 `Merge branch 'main' into board-1218p` (-)
-- dd506d9b2 12-18 11:04 `Merge branch 'main' into softleave` (-)
-- 5eea815a6 12-18 11:04 `Merge agent/board-1218o: Merge branch 'main' into board-1218o` (board-1218o)
 <!-- statusgen:end -->
