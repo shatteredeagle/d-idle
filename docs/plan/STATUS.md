@@ -175,7 +175,7 @@
 | corpseorder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
 | corpseolder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
-| gcdefault | proposed | - | `internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`internal/env/gcdefault_test.go`<br>`cmd/d2bot/heapguard_test.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
+| cfgpin | proposed | - | `release/gates.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -232,14 +232,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f00e007c2 12-18 14:30 `Merge agent/castlen: Merge branch 'main' into castlen` (castlen)
+- 1bd7484aa 12-18 14:28 `Merge branch 'main' into castlen` (-)
+- 0e7831708 12-18 14:28 `Merge agent/cfgpin: Merge branch 'main' into cfgpin` (cfgpin)
+- a66ed7144 12-18 14:27 `Merge branch 'main' into cfgpin` (-)
+- c181948f3 12-18 14:27 `Merge remote-tracking branch 'origin/main' into agent/castlen` (-)
+- 2bc49a290 12-18 14:23 `merge origin/main into agent/cfgpin` (-)
 - 5f03e2b3f 12-18 14:02 `Merge agent/gcdefault: Merge branch 'main' into gcdefault` (gcdefault)
 - 0dc703b33 12-18 14:01 `Merge branch 'main' into gcdefault` (-)
 - 0023b468c 12-18 13:50 `Merge agent/softleave2: softleave2: hardcore harness for the two old chicken tests, TestManaChickenSoftNoLeave, owns widened` (softleave2)
 - 8d8de9eed 12-18 13:49 `Merge agent/slotwhen: Merge branch 'main' into slotwhen` (slotwhen)
-- cd3e1da6d 12-18 13:48 `Merge branch 'main' into slotwhen` (-)
-- fb338b494 12-18 13:38 `Merge remote-tracking branch 'origin/main' into agent/gcdefault` (-)
-- 19ac41200 12-18 13:36 `Merge remote-tracking branch 'origin/main' into agent/softleave2` (-)
-- a4be9d19e 12-18 13:30 `Merge agent/memprofrate: memprofrate: card text without the lab path` (memprofrate)
-- 8daaea3c5 12-18 13:26 `Merge remote-tracking branch 'origin/main' into agent/memprofrate` (-)
-- ddcb20153 12-18 12:44 `Merge agent/readlean2: Merge branch 'main' into readlean2` (readlean2)
 <!-- statusgen:end -->

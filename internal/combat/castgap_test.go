@@ -140,3 +140,97 @@ func TestLightningGapPerBackend(t *testing.T) {
 		t.Errorf("fighter on d2d: %v", g)
 	}
 }
+
+// castlen: base frames per class and the skill kinds are data (classdata/basic.json "cast"), the oracle rows of
+// docs/sme/cast-timing-sources.md section 3 (V formula, S tables). Sorceress stays as TestCastTicksMatchOracle pins it.
+func TestCastTicksPerClassOracle(t *testing.T) {
+	rows := []struct {
+		skill string
+		fcr   map[int]int
+	}{
+		{"Bone Spear", map[int]int{0: 15, 9: 14, 18: 13, 30: 12, 48: 11, 75: 10, 125: 9}},               // Necromancer 16@256
+		{"Twister", map[int]int{0: 18, 4: 17, 10: 16, 19: 15, 30: 14, 46: 13, 68: 12, 99: 11, 163: 10}}, // Druid human 15@208
+		{"Fire Ball", map[int]int{0: 13, 9: 12, 20: 11, 37: 10, 63: 9, 105: 8, 200: 7}},                 // Sorceress 14@256
+	}
+	for _, r := range rows {
+		for fcr, want := range r.fcr {
+			if g := castTicks(r.skill, fcr, false); g != want {
+				t.Errorf("%s at FCR %d: %d ticks, want %d", r.skill, fcr, g, want)
+			}
+		}
+	}
+	// a skill of a class with a base row but no listed skill, and a name nobody lists: unknown, never a Sorceress length
+	for _, n := range []string{"Zeal", "Hydra", ""} {
+		if castTicks(n, 0, false) != 0 {
+			t.Errorf("%q must have no cast length", n)
+		}
+	}
+}
+
+// Necromancer and Druid gaps: cast + one dispatch tick + margin, floored at CastGapMs (the default 650).
+func TestCastGapNecroDruid(t *testing.T) {
+	d := env.DefaultCombatTuning()
+	if g := castGapFor("Bone Spear", d.CastGapMs, d.CastMarginMs, 0, true, false); g != 730*time.Millisecond { // (15+1)*40+90
+		t.Errorf("Bone Spear at FCR 0: %v, want 730ms (the flat 650 was shorter than the cast)", g)
+	}
+	if g := castGapFor("Twister", d.CastGapMs, d.CastMarginMs, 0, true, false); g != 850*time.Millisecond { // (18+1)*40+90
+		t.Errorf("Twister at FCR 0: %v, want 850ms", g)
+	}
+	if g := castGapFor("Bone Spear", d.CastGapMs, d.CastMarginMs, 125, true, false); g != 650*time.Millisecond {
+		t.Errorf("Bone Spear at FCR 125: %v, want the CastGapMs floor", g)
+	}
+}
+
+func TestCastTableErrors(t *testing.T) {
+	cases := map[string]string{
+		"unknown class":   `{"cast":{"classes":[{"class":"sorceress","base":14,"speed":256}],"skills":[{"class":"necromancer","kind":"sc","names":["Teeth"]}]}}`,
+		"bad kind":        `{"cast":{"classes":[{"class":"sorceress","base":14,"speed":256}],"skills":[{"class":"sorceress","kind":"s9","names":["Fire Bolt"]}]}}`,
+		"sq without seq":  `{"cast":{"classes":[{"class":"sorceress","base":14,"speed":256}],"skills":[{"class":"sorceress","kind":"sq","names":["Lightning"]}]}}`,
+		"duplicate skill": `{"cast":{"classes":[{"class":"sorceress","base":14,"speed":256},{"class":"necromancer","base":16,"speed":256}],"skills":[{"class":"sorceress","kind":"sc","names":["Teeth"]},{"class":"necromancer","kind":"sc","names":["Teeth"]}]}}`,
+		"zero base":       `{"cast":{"classes":[{"class":"sorceress","base":0,"speed":256}],"skills":[]}}`,
+	}
+	for name, js := range cases {
+		if _, err := loadCastTable([]byte(js)); err == nil {
+			t.Errorf("%s: no error", name)
+		}
+	}
+	if _, err := loadCastTable([]byte(`{}`)); err == nil {
+		t.Error("a file without a cast block must be an error")
+	}
+}
+
+func TestHeroFCR(t *testing.T) {
+	p := &d2.Player{Stats: d2.Stats{statFasterCastRate: 63}}
+	if g := heroFCR(p, 0); g != 63 {
+		t.Errorf("stat read: %d, want 63", g)
+	}
+	if g := heroFCR(p, 20); g != 20 {
+		t.Errorf("the knob overrides the stat: %d, want 20", g)
+	}
+	if g := heroFCR(&d2.Player{}, 0); g != 0 {
+		t.Errorf("no stat: %d, want 0", g)
+	}
+	if g := heroFCR(nil, 0); g != 0 {
+		t.Errorf("no player: %d, want 0", g)
+	}
+	if g := heroFCR(&d2.Player{Stats: d2.Stats{statFasterCastRate: -5}}, 0); g < 0 {
+		t.Errorf("negative stat clamps to 0, got %d", g)
+	}
+}
+
+// The Fighter reads the hero's FCR from the snapshot unless the knob is set: a Necromancer with 75 FCR waits less than
+// one with none, and the knob wins over the stat.
+func TestFighterGapUsesHeroFCR(t *testing.T) {
+	for _, c := range []struct {
+		stat, knob int
+		want       time.Duration
+	}{{0, 0, 730 * time.Millisecond}, {75, 0, 650 * time.Millisecond}, {0, 75, 650 * time.Millisecond}, {75, 1, 730 * time.Millisecond}} {
+		f := &Fighter{e: &env.Env{}, lastCastName: "Bone Spear"}
+		p := &d2.Player{Class: d2.Necromancer, Stats: d2.Stats{statFasterCastRate: int32(c.stat)}}
+		f.snapFn = func() (*d2.Snapshot, error) { return &d2.Snapshot{Player: p}, nil }
+		got := castGapFor(f.lastCastName, 650, 90, f.castFCR(c.knob), true, false)
+		if got != c.want {
+			t.Errorf("stat %d knob %d: gap %v, want %v", c.stat, c.knob, got, c.want)
+		}
+	}
+}
