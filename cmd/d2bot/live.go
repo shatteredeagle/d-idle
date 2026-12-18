@@ -75,6 +75,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	if err := tuner.SetMode(mi.Mode, overlay.Values("")); err != nil {
 		return err
 	}
+	applyRunPresets(&tune) // the final tuning (row, tuning.json) decides the gear and repair presets
 	g, err := openGame(ctx, o, log)
 	if err != nil {
 		return err

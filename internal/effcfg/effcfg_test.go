@@ -3,6 +3,7 @@ package effcfg
 import (
 	"encoding/json"
 	"flag"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -273,5 +274,66 @@ func TestResolveStateLayersSavedTuning(t *testing.T) {
 	k := c.Knobs["loot.vaultRevealGold"]
 	if k.Value != 0 || k.Source != SrcDash || base.Knobs["loot.vaultKeep"] != c.Knobs["loot.vaultKeep"] {
 		t.Fatalf("%+v vs %+v", k, base.Knobs["loot.vaultRevealGold"])
+	}
+}
+
+// The gear layer follows bot.presetGear (card presetreach): 0 follows the run marker (measured = bot decides, app = the
+// player), 1 is the app path, 2 the measured path, with and without the marker, for two classes.
+func TestGearLayerFollowsPreset(t *testing.T) {
+	scs, err := scenario.LoadDir(filepath.Join(repo, "tools", "provingground", "scenarios"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	get := func(string) string { return "" }
+	cfgFile := func(preset int) string {
+		p := filepath.Join(t.TempDir(), "cfg.json")
+		if err := os.WriteFile(p, []byte(fmt.Sprintf(`{"tuning":{"bot.presetGear":%d}}`, preset)), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return p
+	}
+	// preset -> the bot decides gear and points, in a measured run (marker) and in the app (no marker).
+	cases := []struct {
+		preset        int
+		measured, app float64
+	}{{0, 1, 0}, {1, 0, 0}, {2, 1, 1}}
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		for _, c := range cases {
+			m, err := Resolve(Input{Mode: ModeScenario, Row: "vault.reveal-gold", Class: class, Repo: repo, Scenarios: scs, Getenv: get, ConfigFile: cfgFile(c.preset)})
+			if err != nil {
+				t.Fatal(err)
+			}
+			a, err := Resolve(Input{Mode: ModeApp, Repo: repo, Getenv: get, ConfigFile: cfgFile(c.preset)})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, k := range []string{"resource.gearDecisions", "resource.pointsDecisions"} {
+				if m.Knobs[k].Value != c.measured {
+					t.Errorf("%s measured preset %d: %s = %+v, want %v", class, c.preset, k, m.Knobs[k], c.measured)
+				}
+				if k == "resource.gearDecisions" && a.Knobs[k].Value != c.app { // the d.idle app preset sets points itself
+					t.Errorf("%s app preset %d: %s = %+v, want %v", class, c.preset, k, a.Knobs[k], c.app)
+				}
+			}
+		}
+	}
+	// A row-level knob (D2SCEN_KNOBS) is read as the final preset, as applyRunPresets does after the tuner merged it.
+	row, err := Resolve(Input{Mode: ModeLab, Repo: repo, Getenv: func(k string) string {
+		if k == "D2SCEN_KNOBS" {
+			return "bot.presetGear=1"
+		}
+		return ""
+	}})
+	if err != nil || row.Knobs["resource.gearDecisions"].Value != 0 {
+		t.Errorf("row preset 1: %v %+v", err, row.Knobs["resource.gearDecisions"])
+	}
+	// Defaults: the measured layer shows as before, the app shows the plain default.
+	d, _ := Resolve(Input{Mode: ModeLab, Repo: repo, Getenv: get})
+	if k := d.Knobs["resource.gearDecisions"]; k.Value != 1 || k.Source != SrcMeasured {
+		t.Errorf("lab default: %+v", k)
+	}
+	ap, _ := Resolve(Input{Mode: ModeApp, Repo: repo, Getenv: get})
+	if k := ap.Knobs["resource.gearDecisions"]; k.Source == SrcMeasured || k.Source == SrcPreset {
+		t.Errorf("app default: %+v", k)
 	}
 }
