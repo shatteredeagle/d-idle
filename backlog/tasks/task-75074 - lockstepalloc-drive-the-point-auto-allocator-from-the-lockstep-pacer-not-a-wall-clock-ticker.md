@@ -17,6 +17,8 @@ card: "lockstepalloc"
 branch: agent/lockstepalloc
 lane: next
 verified: U
+result: 'merged, not verified live. Under lockstep the point allocator is driven by Pacer.Watch (3 s of virtual time), the wall ticker stays for live play and the original game; Pacer.Watch now holds a list of watchers (the guard and the allocator no longer replace each other). Earned-run check still to do (lab lane): two lockstep runs, same seed, first point spend (cmd skillpt) at the same virtual tick; other wall-clock tickers may show on the T6 re-run.'
+evidence: 'go test -p 1 ./internal/d2dinput ./cmd/d2bot (TestPacerWatchManyWatchers, TestAutoAllocLockstepSameTickTwoBuilds Sorceress+Paladin, TestAutoAllocWallClockKeepsTheTicker)'
 owns:
   - "cmd/d2bot/autoallocwire.go"
   - "cmd/d2bot/pointswire.go"
@@ -35,5 +37,5 @@ From docs/probes/sr-p5-t6-divergence.md (card srt6, branch agent/srt6): the T6 s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 allocator runs on the lockstep pacer in lockstep, ticker otherwise, Watch holds several watchers, two-build test
+- [x] #1 allocator runs on the lockstep pacer in lockstep, ticker otherwise, Watch holds several watchers, two-build test
 <!-- AC:END -->
