@@ -54,8 +54,14 @@ type recovery struct {
 	lastEsc     time.Time
 	nextSample  time.Duration
 	lostCore    string // "weapon", "body armour" or both: core gear the body holds (empty: none or unknown)
+	choreFails  int    // failed after-death chore actions so far (restockMaxFails)
+	choreGaveUp bool   // the after-death chores were given up: the recovery goes on without them
 	gearFirst   bool   // the after-death chores rebuy gear before the corpse run (the gear gate would close the road)
 }
+
+// restockMaxFails is how many failed after-death chore actions end the restock: the recovery then goes on without it (the
+// corpse run, the next goal) instead of retrying for ever. A paused runner does not run the chores at all (step).
+var restockMaxFails = 5
 
 // deathWait runs while the character is dead: it opens the recovery once per death and waits for the respawn.
 func (r *Runner) deathWait(c control) bool {
@@ -447,7 +453,7 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			"value", rec.rec.CorpseValue, "naked", r.gearVerdict(snap).Naked, "older", !rec.target.IsZero(), "gearFirst", rec.gearFirst, "lost", rec.lostCore)
 	}
 	lost := equipCount(snap) < rec.equipBefore
-	if snap.Player.InTown() {
+	if snap.Player.InTown() && !rec.choreGaveUp {
 		plan := r.fullChores("after death") // heals and restocks potions before any corpse run
 		if rec.gearFirst {
 			plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
@@ -462,6 +468,13 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			_, err := r.townChores(ctx, plan)
 			return err
 		}) {
+			if ctx.Err() == nil {
+				rec.choreFails++
+				if rec.choreFails >= restockMaxFails {
+					rec.choreGaveUp = true
+					r.e.Log.Warn("restock after death given up: the chores kept failing", "fails", rec.choreFails, "gold", snap.Player.Gold)
+				}
+			}
 			return true
 		}
 	}
