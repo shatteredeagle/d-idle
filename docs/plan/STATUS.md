@@ -222,6 +222,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a380c7ee3 12-18 05:05 `Merge agent/wallclock: Merge branch 'main' into wallclock` (wallclock)
+- cc5ea638d 12-18 05:03 `Merge branch 'main' into wallclock` (-)
 - 1563ad5ef 12-18 04:44 `Merge agent/board-1218f: Merge branch 'main' into board-1218f` (board-1218f)
 - eb3486092 12-18 04:42 `Merge branch 'main' into board-1218f` (-)
 - b7cbf591b 12-18 04:31 `Merge agent/d2botgc2: Merge branch 'main' into d2botgc2` (d2botgc2)
@@ -230,6 +232,4 @@
 - 810a28ee0 12-18 04:29 `Merge branch 'main' into runswitch` (-)
 - 464a523b4 12-18 04:06 `Merge agent/d2botgc: Merge branch 'main' into d2botgc` (d2botgc)
 - 48b32c649 12-18 04:05 `Merge branch 'main' into d2botgc` (-)
-- 4bd401a32 12-18 04:01 `Merge agent/castguard: Merge branch 'main' into castguard` (castguard)
-- aa693c730 12-18 04:00 `Merge branch 'main' into castguard` (-)
 <!-- statusgen:end -->
