@@ -183,6 +183,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
+data/seeds/heldout.d/andyrecert.json  credit-runner  seedspal2
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
 data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/unlocks/automations.json  credit-runner  mercplayer
@@ -357,6 +358,7 @@ internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
+internal/scenario/runlabel_spare_test.go  credit-runner  seedspal2
 internal/task/  credit-runner  mercplayer
 internal/task/gate.go  credit-runner  sleconkit
 internal/task/gate_test.go  credit-runner  sleconkit
