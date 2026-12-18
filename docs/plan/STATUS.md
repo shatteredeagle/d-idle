@@ -164,23 +164,21 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
-| d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
-| pacecpu | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
+| pacecpu | queued | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
 | sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
-| gcfacts | proposed | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
+| gcfacts | queued | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
 | memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
-| readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
-| stallwin | queued | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
-| corpsebook | queued | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
+| readlean | queued | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | guardexitloop | queued | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
 | softleave | queued | - | `internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/bot/failfight.go`<br>`internal/combat/softleave_test.go` | - |
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | nestedclear | proposed | - | `internal/bot/failfight.go`<br>`internal/combat/fight.go`<br>`internal/bot/nestedclear_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
+| readlean2 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/parse.go`<br>`internal/d2dsrc/jsonx.go`<br>`internal/d2dctl/readlean2_bench_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -237,14 +235,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e5231a5b1 12-18 11:21 `Merge agent/softleave: Merge branch 'main' into softleave` (softleave)
+- e5084e9aa 12-18 11:20 `Merge branch 'main' into softleave` (-)
+- 62a64c8fa 12-18 11:19 `Merge agent/board-1218p: Merge branch 'main' into board-1218p` (board-1218p)
+- 183216e92 12-18 11:18 `Merge branch 'main' into board-1218p` (-)
+- dd506d9b2 12-18 11:04 `Merge branch 'main' into softleave` (-)
 - 5eea815a6 12-18 11:04 `Merge agent/board-1218o: Merge branch 'main' into board-1218o` (board-1218o)
 - 6e9459cea 12-18 11:02 `Merge branch 'main' into board-1218o` (-)
 - 741736027 12-18 10:51 `Merge agent/corpsebook: Merge branch 'main' into corpsebook` (corpsebook)
 - 304c93ee8 12-18 10:49 `Merge branch 'main' into corpsebook` (-)
 - da3afd6e6 12-18 10:43 `Merge agent/andyzst: Merge branch 'main' into andyzst` (andyzst)
-- 7d036a1f7 12-18 10:43 `Merge agent/nopotion: Merge branch 'main' into nopotion` (nopotion)
-- 7d7f1ebae 12-18 10:41 `Merge branch 'main' into andyzst` (-)
-- c15deded1 12-18 10:41 `Merge branch 'main' into nopotion` (-)
-- 1389e9543 12-18 10:39 `Merge agent/sr-p5-proof: Merge branch 'main' into sr-p5-proof` (sr-p5-proof)
-- 65c314c73 12-18 10:39 `Merge agent/board-1218n: Merge branch 'main' into board-1218n` (board-1218n)
 <!-- statusgen:end -->

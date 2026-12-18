@@ -2330,6 +2330,8 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - andyzst: compress journals and bot logs after the judge (TASK-75062, merged 2026-12-18, acceptance 1 of 1): merged, not verified live: run_one compresses *.jnl and *.bot.log after the final RUN.txt line (MANIFEST, zstd -3 -T1, zstd -t before delete); readers read .zst; compress DIR [--go] verb; tested with fake data only <!--sg:agent/andyzst-->
 - corpsebook: the town corpse pickup is booked by the worn count (TASK-75063, merged 2026-12-18, acceptance 1 of 1): merged, not verified live. Build-specific: none (worn counts only; tests run Paladin and Sorceress). The settle wait now runs on the env clock through the package var corpseClock in cmd/d2bot/corpsewire.go ... <!--sg:agent/corpsebook-->
 - agent/board-1218o: Merge branch 'main' into board-1218o (merged 2026-12-18) <!--sg:agent/board-1218o-->
+- agent/board-1218p: Merge branch 'main' into board-1218p (merged 2026-12-18) <!--sg:agent/board-1218p-->
+- softleave: a softcore hero does not leave the game while a tome is in the pack (TASK-75065, merged 2026-12-18, acceptance 1 of 1): merged, not verified live: Fighter.Safety turns a softcore Chicken into TownPortal (or fight on during the 30 s back-off) while a tome with a usable scroll is in the pack; a failed cast at fight.go keeps the game in softcore with a tome ... <!--sg:agent/softleave-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

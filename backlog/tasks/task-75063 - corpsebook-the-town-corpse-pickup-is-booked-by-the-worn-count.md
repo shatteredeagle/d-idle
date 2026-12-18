@@ -1,10 +1,11 @@
 ---
 id: TASK-75063
 title: 'corpsebook: the town corpse pickup is booked by the worn count'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:00:00Z'
+updated_date: '2026-12-18T16:18:00Z'
 labels:
   - bot
   - bug
@@ -25,7 +26,6 @@ owns:
   - "cmd/d2bot/corpsewire_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 15:49'
 result: "merged, not verified live. Build-specific: none (worn counts only; tests run Paladin and Sorceress). The settle wait now runs on the env clock through the package var corpseClock in cmd/d2bot/corpsewire.go; d2dbackend.go sets it (one line, corpseClock = be.Clock, before the deps literal; owns widened by the coordinator 12-18; that line has no test of its own). Earned-run check: grep 'corpse: recovered in town' in the bot log after a death with a failed field retrieval, no 'not found in town, giving up', the death-log record has retrieved true, and no 'chores poverty rebuild after failed retrieval' after the pickup."
 evidence: "go vet + go test -p 1 ./internal/bot ./cmd/d2bot green; TestCorpseResetAfterFailedTriesAndTakenInTown (late gear, 2 classes), TestTakeCorpseSettleStepsTheEnvClock, TestCorpseRetrievedDropsThePovertyTripAndMarksTheRecord"
 ---
