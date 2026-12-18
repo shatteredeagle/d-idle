@@ -46,6 +46,12 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into gearB <!--sg:agent/gearB-->
+- Merge branch 'main' into board-decindep <!--sg:agent/board-decindep-->
+- Merge branch 'main' into decompscope <!--sg:agent/decompscope-->
+- posted2: CodeRabbit round 1 on #1142 and #1143, posted lines <!--sg:agent/posted2-->
+- Merge branch 'main' into beltroad <!--sg:agent/beltroad-->
+- Merge branch 'main' into andinv <!--sg:agent/andinv-->
 - Merge branch 'main' into sleclootcode <!--sg:agent/sleclootcode-->
 - Merge branch 'main' into sleckitcode <!--sg:agent/sleckitcode-->
 - Merge branch 'main' into mbmissile <!--sg:agent/mbmissile-->
