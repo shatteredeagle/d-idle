@@ -17,6 +17,8 @@ card: "sellonce"
 branch: agent/sellonce
 lane: next
 verified: U
+result: "merged, not verified live; choresDue and makeRoomDue use sellableOnce (4 call sites), same plans for Sorceress and Paladin, at most 1 sell judgement per snapshot"
+evidence: "go test -run TestChoresDueJudgesSellsOncePerSnapshot (fails before, passes after); go test ./internal/bot ok; other open goal.go owners at start: bandfix-held, stack019d, stack019e (not this branch)"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/sellonce_test.go"
