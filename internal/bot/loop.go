@@ -464,7 +464,7 @@ func (r *Runner) do(ctx context.Context, c control, st State, activity string, t
 	case errors.As(cause, &si):
 		r.handleSafety(ctx, si.Action)
 		r.retryCancelledPortal(ctx, err, si.Action)
-	case errors.Is(err, ErrPortalOpened):
+	case portalOpened(err):
 		area := 0
 		if s := r.latest(); s != nil {
 			area = s.Player.Area
