@@ -2315,6 +2315,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - fbsafety: C: combat and safety decisions (TASK-75049, merged 2026-12-18, acceptance 1 of 1): merged, not verified live; review only: ranked design critique of the safety layer (top 5), per-build data table, measurements and seven proposed cards as text in docs/probes/fable-review-fbsafety-2026-12-18.md <!--sg:agent/fbsafety-->
 - agent/board-1218h: Merge branch 'main' into board-1218h (merged 2026-12-18) <!--sg:agent/board-1218h-->
 - agent/board-1218i: Merge branch 'main' into board-1218i (merged 2026-12-18) <!--sg:agent/board-1218i-->
+- fbpipe: A: d2bot data pipeline, snapshot decode and derived views (TASK-75047, merged 2026-12-18, acceptance 1 of 1): merged, not verified live; review only. Report docs/probes/fable-review-fbpipe-2026-12-18.md: five ranked groups (memory-profile bucket walk that grows with uptime and is not a listener artifact ... <!--sg:agent/fbpipe-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

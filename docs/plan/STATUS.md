@@ -166,6 +166,7 @@
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
 | d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
+| fbpipe | proposed | - | `docs/probes/fable-review-fbpipe-2026-12-18.md` | - |
 | fbloops | proposed | - | `docs/probes/fable-review-fbloops-2026-12-18.md` | - |
 | fbsafety | proposed | - | `docs/probes/fable-review-fbsafety-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
@@ -230,14 +231,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2c2e16141 12-18 10:06 `Merge agent/fbpipe: Merge branch 'main' into fbpipe` (fbpipe)
 - c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
 - 6f3553347 12-18 10:05 `Merge agent/board-1218h: Merge branch 'main' into board-1218h` (board-1218h)
 - 8916c865a 12-18 10:05 `Merge agent/fbsafety: Merge branch 'main' into fbsafety` (fbsafety)
+- d0ec8527b 12-18 10:01 `Merge branch 'main' into fbpipe` (-)
 - 3874aae42 12-18 10:01 `Merge branch 'main' into board-1218i` (-)
 - 87ab2302b 12-18 10:01 `Merge branch 'main' into board-1218h` (-)
 - e7e7e67d8 12-18 10:01 `Merge branch 'main' into fbsafety` (-)
 - c8c0f2041 12-18 10:00 `Merge agent/fbloops: Merge branch 'main' into fbloops` (fbloops)
 - 49ee94cdb 12-18 09:56 `Merge branch 'main' into fbloops` (-)
-- 10f48cf69 12-18 09:36 `Merge agent/d2botgogc: Merge branch 'main' into d2botgogc` (d2botgogc)
-- 9c3729c63 12-18 09:34 `Merge branch 'main' into d2botgogc` (-)
 <!-- statusgen:end -->
