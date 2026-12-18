@@ -1,0 +1,37 @@
+---
+id: TASK-75079
+title: 'gcdefault: ship bot.gcPercent 200 as the default'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T18:21:00Z'
+labels:
+  - bot
+  - chore
+  - lane-bot
+milestone: m-21
+dependencies: []
+priority: high
+ordinal: 69027000
+card: "gcdefault"
+branch: agent/gcdefault
+lane: now
+verified: U
+owns:
+  - "internal/env/tuning_bot.go"
+  - "docs/knobs.md"
+  - "internal/env/gcdefault_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Live result (lane-lab, 2026-12-18, tree 3fa190797, 26 min each, same time, profiler on; files in the lab run dir MC/ and MD/ under night-2026-12-18-L): bot.gcPercent 100 (MC) vs 200 (MD, log line percent=200 source=dashboard verified): cpu_s_per_game_hour 86.4 vs 69.1 (-20%), gcfacts gcCycles per minute 546 vs 257 (-53%), gcPauseMs per minute 38 vs 18, gcBgMarkWorker share at minute 25 32.7% vs 21.3%, pace ratio 17.4 vs 18.7, allocation rate the same (about 14k MB per minute); cost: heapAllocMB 39 vs 58, d2bot RSS at end 159 vs 193 MB. Caveats: different seeds (6178 vs 6179), min-4 window really minute 3.5. Change: the default of bot.gcPercent in internal/env/tuning_bot.go from 100 to 200 (range 50..800 unchanged), docs/knobs.md regenerated, a test that the default is 200 and a row knob still overrides it; the heap guard memory limit stays the ceiling. Ships ON (not dark: no play decision changes). Owner priority 1 (performance). Result: merged, verified live by the MC/MD pair (one pair); NIGHT_CFG hash will change: say so.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 default 200, knobs.md regenerated, test default and row override
+<!-- AC:END -->
