@@ -239,3 +239,39 @@ func TestPortalCancelledFlagForwards(t *testing.T) {
 		}
 	}
 }
+
+// portalclick: a hero that is dead (PlrMode 0 or 17) gets no click and no retry; before, the click went to a corpse
+// and the three tries logged "the click was dropped". Two builds: the death mode differs and so does the item class.
+func TestD2DPortalDeadPlayerNoRetry(t *testing.T) {
+	for _, tc := range []struct {
+		build string
+		mode  int
+	}{{"sorceress", 0}, {"paladin", 17}} {
+		t.Run(tc.build, func(t *testing.T) {
+			w, _, run := newPortalWorld(7)
+			w.mode = tc.mode
+			err := run(t.Context())
+			if !errors.Is(err, errPlayerDead) {
+				t.Fatalf("err %v, want errPlayerDead", err)
+			}
+			if len(w.clicks) != 0 {
+				t.Fatalf("clicks %v, want none on a dead player", w.clicks)
+			}
+		})
+	}
+}
+
+// The hero dies during the click: the diagnostic sees a death mode and the loop does not try again.
+func TestD2DPortalDiesAfterClickNoRetry(t *testing.T) {
+	for _, mode := range []int{0, 17} {
+		w, _, run := newPortalWorld(7)
+		w.onClick = func(w *portalWorld, _ uint32) { w.mode = mode }
+		err := run(t.Context())
+		if !errors.Is(err, errPlayerDead) {
+			t.Fatalf("mode %d: err %v, want errPlayerDead", mode, err)
+		}
+		if len(w.clicks) != 1 {
+			t.Fatalf("mode %d: clicks %v, want exactly one", mode, w.clicks)
+		}
+	}
+}
