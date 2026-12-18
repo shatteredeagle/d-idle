@@ -1,7 +1,7 @@
 ---
 id: TASK-75023
 title: 'd2botcpu: profile why d2bot uses 110-125% of a core per slot'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T05:23:00Z'
@@ -23,6 +23,7 @@ owns:
   - "cmd/d2bot/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 06:39'
 ---
 
 ## Description

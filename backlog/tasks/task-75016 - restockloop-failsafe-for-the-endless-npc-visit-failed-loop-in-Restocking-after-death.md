@@ -1,10 +1,13 @@
 ---
 id: TASK-75016
-title: 'restockloop: failsafe for the endless npc visit failed loop in Restocking after death'
-status: Proposed
+title: >-
+  restockloop: failsafe for the endless npc visit failed loop in Restocking
+  after death
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T03:52:00Z'
+updated_date: '2026-12-18T06:39:00Z'
 labels:
   - bot
   - bot-fix
