@@ -10,6 +10,7 @@ import (
 	"runtime/debug"
 	"runtime/pprof"
 	"sort"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -24,6 +25,22 @@ const (
 	heapGuardKeep  = 3               // profile sets kept in the state dir
 	softLimitPct   = 125             // GC soft memory limit, percent of the guard limit
 )
+
+// memProfileRate is the heap profile sampling interval in bytes. The runtime default (512 KiB) makes every distinct
+// allocation stack a never-freed profile bucket that mProf_Flush walks once per GC cycle (V: 2.8 s to 20 s per 60 s
+// window, docs/probes/fable-review-fbpipe-2026-12-18.md). 16 MiB samples about 30 times less often; the runaway the
+// guard exists for allocates GBs, so its profile still carries hundreds of samples. U: the value is reasoned, not
+// measured (checklist in task 75059). Never 0: that empties the heap profile (owner's yes needed).
+const memProfileRate = 16 << 20
+
+// setMemProfileRate applies memProfileRate unless GODEBUG already sets memprofilerate. It must run before the first
+// allocation-heavy goroutine starts, so main.go calls it from init.
+func setMemProfileRate() {
+	if strings.Contains(os.Getenv("GODEBUG"), "memprofilerate") {
+		return
+	}
+	runtime.MemProfileRate = memProfileRate
+}
 
 // heapGuard is the defence in depth against an unbounded allocation anywhere in the bot: past limitMB of heap in use
 // it logs, writes a heap profile and a goroutine dump to dir and exits with exitHeap, long before the kernel's OOM
