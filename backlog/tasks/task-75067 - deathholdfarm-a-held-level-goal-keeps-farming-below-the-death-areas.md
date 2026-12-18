@@ -17,6 +17,8 @@ card: "deathholdfarm"
 branch: agent/deathholdfarm
 lane: now
 verified: U
+result: "merged, not verified live. A ReachLevel goal at MaxDeaths is no longer paused: it stays active (the corpse decision still sees a goal), farms where the planner and the bot's death-spiral ban allow, with a rest marker (ResumeAt, lock) that clears on a level up or the timer; other goal types unchanged. The area ban is the bot's existing spiral breaker (V by code read), the manager has no area list. Arm check, to read from the next earned runs: idle minute share (steps Stopped) and deaths per 100 game minutes. Risk: more play means more absolute deaths per run."
+evidence: "go test -p 1 ./internal/goals (TestDeathHoldLevelGoalKeepsFarming, Sorceress and Paladin, level up and timer); preflight-local"
 owns:
   - "internal/goals/manager.go"
   - "internal/goals/manager_test.go"
@@ -32,6 +34,6 @@ From docs/probes/fable-review-fbrecover-2026-12-18.md finding F2 (branch agent/f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 level goal farms outside banned death areas during the hold, ends on level up or timer, two-build test
-- [ ] #2 corpse decision not 'no goal' because of the hold
+- [x] #1 level goal farms outside banned death areas during the hold, ends on level up or timer, two-build test
+- [x] #2 corpse decision not 'no goal' because of the hold
 <!-- AC:END -->
