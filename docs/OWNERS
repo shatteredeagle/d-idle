@@ -334,7 +334,13 @@ internal/d2dctl/readlean2_bench_test.go  credit-runner  readlean2
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
+internal/d2dctl/verbs.go  credit-runner  readlean
+internal/d2dsrc/cursor.go  credit-runner  readlean
+internal/d2dsrc/items.go  credit-runner  readlean
 internal/d2dsrc/jsonx.go  credit-runner  readlean2
+internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
+internal/d2dsrc/report.go  credit-runner  readlean
+internal/d2dsrc/source.go  credit-runner  readlean
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
