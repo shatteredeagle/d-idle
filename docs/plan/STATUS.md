@@ -151,7 +151,6 @@
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`internal/loot/sleconloot_test.go` | - |
-| sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.json`<br>`internal/bot/earlyroute.go`<br>`internal/task/sleconkit_test.go`<br>`internal/plandata/actgates_test.go`<br>`internal/task/gate_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/broke_test.go`<br>`internal/watch/herostrip_test.go`<br>`docs/knobs.md`<br>`internal/task/world.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |

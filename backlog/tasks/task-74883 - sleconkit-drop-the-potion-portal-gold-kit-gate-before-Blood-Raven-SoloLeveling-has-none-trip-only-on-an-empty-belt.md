@@ -1,10 +1,13 @@
 ---
 id: TASK-74883
-title: 'sleconkit: drop the potion/portal/gold kit gate before Blood Raven (SoloLeveling has none; trip only on an empty belt)'
-status: Proposed
+title: >-
+  sleconkit: drop the potion/portal/gold kit gate before Blood Raven
+  (SoloLeveling has none; trip only on an empty belt)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
+updated_date: '2026-12-18T01:31:00Z'
 labels:
   - bot
   - bot-fix
