@@ -1,10 +1,13 @@
 ---
 id: TASK-75044
-title: 'd2botgc3: switch the remaining per-unit friendly callers to the per-snapshot lookup'
-status: Proposed
+title: >-
+  d2botgc3: switch the remaining per-unit friendly callers to the per-snapshot
+  lookup
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:17:00Z'
+updated_date: '2026-12-18T14:53:00Z'
 labels:
   - bot
   - bot-fix

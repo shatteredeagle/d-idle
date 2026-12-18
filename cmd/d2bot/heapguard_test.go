@@ -2,9 +2,11 @@ package main
 
 import (
 	"bytes"
+	"d2lod-bot/internal/env"
 	"log/slog"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strings"
 	"testing"
 	"time"
@@ -62,5 +64,47 @@ func TestHeapGuardOffAndSoftLimit(t *testing.T) {
 	g.check()
 	if want := int64(1250) << 20; soft != want {
 		t.Fatalf("soft limit %d, want %d", soft, want)
+	}
+}
+
+func TestApplyGCPercent(t *testing.T) {
+	orig := debug.SetGCPercent(100)
+	defer debug.SetGCPercent(orig)
+	if prev, ok := applyGCPercent(100); !ok || prev != 100 {
+		t.Fatalf("default 100: prev %d ok %v, want 100 true", prev, ok)
+	}
+	if prev, ok := applyGCPercent(300); !ok || prev != 100 {
+		t.Fatalf("300: prev %d ok %v", prev, ok)
+	}
+	if got := debug.SetGCPercent(300); got != 300 {
+		t.Fatalf("GC percent after apply = %d, want 300", got)
+	}
+	if _, ok := applyGCPercent(0); ok {
+		t.Fatal("0 must be ignored")
+	}
+	if got := debug.SetGCPercent(300); got != 300 {
+		t.Fatalf("0 changed the GC percent to %d", got)
+	}
+}
+
+// The knob defaults to Go's own 100 and the heap guard still sets the soft limit with a higher percent applied.
+func TestGCPercentKnobDefaultAndLimit(t *testing.T) {
+	if d := env.DefaultBotTuning(); d.GCPercent != 100 {
+		t.Fatalf("bot.gcPercent default %d, want 100", d.GCPercent)
+	}
+	orig := debug.SetGCPercent(100)
+	defer debug.SetGCPercent(orig)
+	applyGCPercent(400)
+	var got int64
+	g := newHeapGuard(slog.New(slog.NewTextHandler(&bytes.Buffer{}, nil)), func() int { return 512 }, t.TempDir())
+	g.heap = func() uint64 { return 1 << 20 }
+	g.soft = func(b int64) { got = b }
+	if v, set := os.LookupEnv("GOMEMLIMIT"); set {
+		os.Unsetenv("GOMEMLIMIT")
+		defer os.Setenv("GOMEMLIMIT", v)
+	}
+	g.check()
+	if want := int64(512) * softLimitPct / 100 << 20; got != want {
+		t.Fatalf("soft limit %d, want %d", got, want)
 	}
 }
