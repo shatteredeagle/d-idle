@@ -257,8 +257,6 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
-docs/probes/fable-review-fblab-2026-12-18.md  credit-runner  fblab
-docs/probes/fable-review-fbrecover-2026-12-18.md  credit-runner  fbrecover
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
@@ -304,6 +302,7 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
 internal/bot/corpsereset.go  credit-runner  corpsebook
 internal/bot/corpsereset_test.go  credit-runner  corpsebook
+internal/bot/failfight.go  credit-runner  softleave
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  sellonce
 internal/bot/loop.go  credit-runner  replanboard
@@ -336,11 +335,11 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/crowd.go  credit-runner  nopotion
+internal/combat/fight.go  credit-runner  softleave
+internal/combat/fighter.go  credit-runner  softleave
 internal/combat/mercfield.go  credit-runner  stage2
-internal/combat/safety.go  credit-runner  nopotion
-internal/combat/safety_test.go  credit-runner  nopotion
 internal/combat/sim_test.go  credit-runner  sorcstatic
+internal/combat/softleave_test.go  credit-runner  softleave
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
@@ -366,6 +365,8 @@ internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/fidvendor  live-agent  fidprobe-vendor
+internal/goals/manager.go  credit-runner  deathholdfarm
+internal/goals/manager_test.go  credit-runner  deathholdfarm
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcstatic
@@ -406,14 +407,9 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/provingground/andyrecert.sh  credit-runner  andyzst
-tools/provingground/andyrecert_drain_test.sh  credit-runner  andyzst
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
-tools/provingground/levelfresh.sh  credit-runner  andyzst
-tools/provingground/rowmetrics.py  credit-runner  andyzst
-tools/provingground/rowmetrics_test.sh  credit-runner  andyzst
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
@@ -440,8 +436,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
-tools/provingground/stallwatch.sh  credit-runner  stallwin
-tools/provingground/stallwatch_test.sh  credit-runner  stallwin
 tools/safereplay/  credit-runner  safereplay
 ui/  credit-runner  uisdk
 ui/lib/app.dart  credit-runner  uiarthero2

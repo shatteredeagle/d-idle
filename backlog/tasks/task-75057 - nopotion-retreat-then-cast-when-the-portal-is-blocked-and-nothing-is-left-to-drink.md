@@ -1,7 +1,7 @@
 ---
 id: TASK-75057
 title: 'nopotion: retreat then cast when the portal is blocked and nothing is left to drink'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:56:00Z'
@@ -23,6 +23,7 @@ owns:
   - "internal/combat/crowd.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 15:41'
 ---
 
 ## Description
