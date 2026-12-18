@@ -1,10 +1,11 @@
 ---
 id: TASK-75043
 title: 'd2botgogc: GC percent as a knob for d2bot (GC is about half of its CPU)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:17:00Z'
+updated_date: '2026-12-18T16:17:00Z'
 labels:
   - bot
   - bot-fix
