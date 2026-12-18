@@ -146,7 +146,8 @@ func TestGoldenParityWithTheOldTables(t *testing.T) {
 	}
 	for _, o := range old.Skills {
 		g := got[o.Name]
-		g.Blocked = false // card blockedtier adds the flag; the aiming stays the old table's
+		g.RangeByLevel = nil // card slotwhen: the scale is new data, the old tables never had it
+		g.Blocked = false    // card blockedtier adds the flag; the aiming stays the old table's
 		if g != o {
 			t.Errorf("%s: generated %+v, old %+v", o.Name, got[o.Name], o)
 		}
@@ -161,5 +162,40 @@ func TestGoldenParityWithTheOldTables(t *testing.T) {
 	}
 	if gk := tb.PowerKinds(); !reflect.DeepEqual(gk, kinds) {
 		t.Errorf("power skillKinds differ from the golden: generated %d entries, golden %d", len(gk), len(kinds))
+	}
+}
+
+// Card slotwhen: reach.rangeByLevel is data, floor((lvl+base)*mul/div); a bad row is a load error naming the skill.
+func TestRangeByLevelCarriedAndValidated(t *testing.T) {
+	good := string(capdata.JSON)
+	tb := load(t)
+	v, err := tb.CombatView()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sf *CombatSkill
+	for i := range v {
+		if v[i].Name == "Static Field" {
+			sf = &v[i]
+		}
+	}
+	if sf == nil || sf.RangeByLevel == nil || *sf.RangeByLevel != (RangeScale{Base: 4, Mul: 2, Div: 3}) {
+		t.Fatalf("Static Field must carry rangeByLevel 4/2/3, got %+v", sf)
+	}
+	// a bad scale is a load error that names the skill.
+	for name, scale := range map[string]string{"zero div": `{"base": 1, "mul": 1, "div": 0}`, "zero mul": `{"base": 1, "mul": 0, "div": 1}`} {
+		bad := strings.Replace(good, `"rangeByLevel": {"base": 4, "mul": 2, "div": 3}`, `"rangeByLevel": `+scale, 1)
+		if bad == good {
+			t.Fatalf("%s: marker not found", name)
+		}
+		if _, err := Load([]byte(bad)); err == nil || !strings.Contains(err.Error(), "Static Field") {
+			t.Errorf("%s: want an error naming Static Field, got %v", name, err)
+		}
+	}
+	// no rangeByLevel on a skill without one
+	for _, s := range v {
+		if s.Name == "Smite" && s.RangeByLevel != nil {
+			t.Errorf("Smite must not carry rangeByLevel")
+		}
 	}
 }

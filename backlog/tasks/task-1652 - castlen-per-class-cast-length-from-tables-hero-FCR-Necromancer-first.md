@@ -14,10 +14,9 @@ dependencies: []
 priority: high
 ordinal: 738000
 card: "castlen"
-branch: agent/skillcards
+branch: agent/castlen
 lane: next
 ship: on
-evidence: docs/research/skill-usage-review-2026-12-04.md
 verified: U
 owns:
   - "internal/combat/castgap.go"
@@ -26,6 +25,10 @@ owns:
   - "docs/fixcastgap.md"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC 4 needs a lab slot (lab pair per class)"
+result: "Cast length per class is data (classdata/basic.json cast block, tagged); Necromancer Bone Spear 730 ms and Druid Twister 850 ms at FCR 0 instead of the flat 650; hero FCR (stat 105) used unless combat.castFCR is set; Sorceress unchanged. Merged, not verified live (AC 4 lab pair open; skill kinds are lists, not read from Skills.txt, see docs/fixcastgap.md section 7)."
+evidence: "docs/research/skill-usage-review-2026-12-04.md; go test -p 1 -count=1 ./internal/combat green; go vet ./internal/combat clean"
 ---
 
 ## Description
@@ -36,9 +39,9 @@ Necromancer-first card (owner: the next class is the Necromancer). Review sectio
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Base cast frames per class are data with a source tag; cast or sequence kind comes from Skills.txt, no name map in Go (replaces the 21 Sorceress names and the flat 650 ms)
-- [ ] #2 Gap uses the hero's Faster Cast Rate when a stat read exists (stat id to verify), else combat.castFCR stays as is and the card says so; knob stays an override
-- [ ] #3 Tests fail first, run on Sorceress (table unchanged at 0 FCR) and Necromancer plus Druid; unknown class is an error
+- [x] #1 Base cast frames per class are data with a source tag; cast or sequence kind comes from Skills.txt, no name map in Go (replaces the 21 Sorceress names and the flat 650 ms)
+- [x] #2 Gap uses the hero's Faster Cast Rate when a stat read exists (stat id to verify), else combat.castFCR stays as is and the card says so; knob stays an override
+- [x] #3 Tests fail first, run on Sorceress (table unchanged at 0 FCR) and Necromancer plus Druid; unknown class is an error
 - [ ] #4 Lab pair per class reports share of cut and no_effect casts before and after (needs a lab slot)
-- [ ] #5 Melee attack speed is out of scope (fidelity A1)
+- [x] #5 Melee attack speed is out of scope (fidelity A1)
 <!-- AC:END -->

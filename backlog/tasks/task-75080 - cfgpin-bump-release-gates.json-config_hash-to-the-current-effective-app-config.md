@@ -1,10 +1,13 @@
 ---
 id: TASK-75080
-title: 'cfgpin: bump release/gates.json config_hash to the current effective app config'
-status: Proposed
+title: >-
+  cfgpin: bump release/gates.json config_hash to the current effective app
+  config
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T18:28:00Z'
+updated_date: '2026-12-18T19:43:00Z'
 labels:
   - bot
   - chore
