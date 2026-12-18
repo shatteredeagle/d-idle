@@ -1,10 +1,11 @@
 ---
 id: TASK-74792
 title: 'dlnodates: no review dates on by_design, retired and default-on rows'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:46:00Z'
+updated_date: '2026-12-18T20:43:00Z'
 labels:
   - ops
   - feature
@@ -26,7 +27,6 @@ owns:
   - "docs/process/dark-launch.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 17:03'
 ---
 
 ## Description
