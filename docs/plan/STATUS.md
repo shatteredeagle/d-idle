@@ -216,6 +216,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5ec29cb04 12-17 20:39 `Merge agent/board-slmet: Merge branch 'main' into board-slmet` (board-slmet)
+- e542dc672 12-17 20:35 `Merge branch 'main' into board-slmet` (-)
 - c3e05204d 12-17 20:24 `Merge agent/evf6140: Merge branch 'main' into evf6140` (evf6140)
 - caf34058e 12-17 20:22 `Merge branch 'main' into evf6140` (-)
 - e8ef9aa4d 12-17 20:22 `Merge agent/seeds-pal2: Merge branch 'main' into seeds-pal2` (seeds-pal2)
@@ -224,6 +226,4 @@
 - da2c58f5e 12-17 20:00 `Merge branch 'main' into sorcstart` (-)
 - 607fa2779 12-17 19:58 `Merge agent/pvpdeath: Merge branch 'main' into pvpdeath` (pvpdeath)
 - 8905e671c 12-17 19:56 `Merge branch 'main' into pvpdeath` (-)
-- 5b7fef695 12-17 19:47 `Merge agent/firebolt: Merge branch 'main' into firebolt` (firebolt)
-- cafd49222 12-17 19:45 `Merge branch 'main' into firebolt` (-)
 <!-- statusgen:end -->
