@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 )
 
@@ -120,7 +121,7 @@ func (r *Runner) farmResetDue(area int) bool {
 	// never in town, never outside the zone of this visit, never when the run is not a leveling slice: a stale pending or
 	// coverage from another place must not act (the sandbox thrash)
 	if !l.levelSlice || l.keepRoaming(area) || r.d.Cycler == nil || f.area != area || r.farmOffWhy() != "" ||
-		os.Getenv("D2BOT_RUN") != "" || s == nil || s.Player == nil || s.Player.InTown() || s.Player.Area != area || isDead(s.Player) {
+		!env.PresetApp(t.PresetFarmReset, os.Getenv("D2BOT_RUN") != "") || s == nil || s.Player == nil || s.Player.InTown() || s.Player.Area != area || isDead(s.Player) {
 		return false
 	}
 	if f.pending != 0 {
