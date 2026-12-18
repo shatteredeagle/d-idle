@@ -17,6 +17,8 @@ card: "seedssorc3"
 branch: agent/seedssorc3
 lane: now
 verified: U
+result: "merged, not verified live; config only"
+evidence: "python3 -I -m json.tool data/seeds/heldout.d/andyrecert.json OK; both sorc-b-recert lists equal, 30 entries, 6180-6189 present in both; hygiene: python3 -I data/seeds/check.py and tools/ci/check.sh (see preflight run)"
 owns:
   - "data/seeds/heldout.d/andyrecert.json"
 exclusive: []
@@ -31,5 +33,5 @@ Same job as seedssorc2 (TASK-75018): add Sorceress seeds 6180-6189 to andyrecert
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 6180-6189 in both lists, JSON valid, tools/seeds or hygiene check green
+- [x] #1 6180-6189 in both lists, JSON valid, tools/seeds or hygiene check green
 <!-- AC:END -->
