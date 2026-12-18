@@ -164,8 +164,6 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
-| d2botgc | proposed | - | `internal/d2dsrc/`<br>`internal/combat/friend.go`<br>`cmd/d2bot/` | - |
-| castguard | queued | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -222,6 +220,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 464a523b4 12-18 04:06 `Merge agent/d2botgc: Merge branch 'main' into d2botgc` (d2botgc)
+- 48b32c649 12-18 04:05 `Merge branch 'main' into d2botgc` (-)
 - 4bd401a32 12-18 04:01 `Merge agent/castguard: Merge branch 'main' into castguard` (castguard)
 - aa693c730 12-18 04:00 `Merge branch 'main' into castguard` (-)
 - 1ee1322c7 12-18 04:00 `Merge agent/board-1218e: board-1218e: close d2botprof, portalclick to Verify` (board-1218e)
@@ -230,6 +230,4 @@
 - d2d699804 12-18 03:54 `Merge agent/board-1218d: board-1218d: d2botgc, castguard cards` (board-1218d)
 - 268166dde 12-18 03:26 `Merge agent/d2botprof: Merge branch 'main' into d2botprof` (d2botprof)
 - defb8d399 12-18 03:24 `Merge branch 'main' into d2botprof` (-)
-- fa76ed2ee 12-18 02:30 `Merge agent/portalgate: Merge branch 'main' into portalgate` (portalgate)
-- 4e6530b64 12-18 02:29 `Merge branch 'main' into portalgate` (-)
 <!-- statusgen:end -->

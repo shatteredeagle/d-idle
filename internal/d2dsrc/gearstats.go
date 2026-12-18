@@ -17,7 +17,7 @@ const (
 // 21 / 22 are the right-hand weapon's base range plus gear flats, and only when a weapon sits in the right hand
 // (slot 4); the model applies stat 25 itself. The dump has no weapon speed, so none is modelled (U: no source).
 func gearStats(st obj) map[int]int {
-	if _, ok := st["gear"].([]any); !ok {
+	if _, ok := st.get("gear").arrLen(); !ok {
 		return nil
 	}
 	sum := map[int]int{}
@@ -52,7 +52,7 @@ func gearStats(st obj) map[int]int {
 // the right-hand weapon's range with its own enhanced damage replaces base plus gear flats. A missing or null "hero"
 // (an older fork) changes nothing.
 func heroStats(h obj, out map[int]int) {
-	if h == nil {
+	if h.isNil() {
 		return
 	}
 	if b, ok := h.int("block"); ok {

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -573,13 +574,17 @@ func TestPlayerStatsKeepFraction(t *testing.T) {
 		b := &builder{rp: newRep(&tracker{counts: map[string]uint64{}, logf: quiet})}
 		pl := &d2.Player{Mana: c.mana, MaxMana: c.mxMan}
 		b.rp.have("player.mana")
-		st := obj{"base": map[string]any{}}
+		js := `{"base":{}}`
 		if c.raw != nil {
-			a := make([]any, len(c.raw))
+			parts := make([]string, len(c.raw))
 			for i, v := range c.raw {
-				a[i] = float64(v)
+				parts[i] = strconv.Itoa(v)
 			}
-			st["raw"] = a
+			js = `{"base":{},"raw":[` + strings.Join(parts, ",") + `]}`
+		}
+		st, err := parseObj([]byte(js))
+		if err != nil {
+			t.Fatal(err)
 		}
 		b.playerStats(pl, st, obj{})
 		if got := pl.Stats[uint32(d2.StatMaxMana)]; got != c.wantMax {
