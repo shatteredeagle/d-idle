@@ -86,10 +86,10 @@ func friendlyKind(u d2.Unit, cat Catalog) FriendlyWhy {
 // why the kind tests exist. Revived monsters keep their own class and need state 105 (U: not seen live).
 // cat may be nil (class table and states only).
 func Friendlies(snap *d2.Snapshot, cat Catalog) map[uint32]FriendlyWhy {
-	out := map[uint32]FriendlyWhy{}
 	if snap == nil {
-		return out
+		return map[uint32]FriendlyWhy{}
 	}
+	out := make(map[uint32]FriendlyWhy, len(snap.Monsters))
 	var pid uint32
 	if snap.Player != nil {
 		pid = snap.Player.ID
@@ -135,5 +135,21 @@ func FriendlyWhyOf(snap *d2.Snapshot, u d2.Unit, cat Catalog) (FriendlyWhy, bool
 		return w, true
 	}
 	w, ok := Friendlies(snap, cat)[u.ID]
+	return w, ok
+}
+
+// IsFriendlyIn is IsFriendly with the snapshot's Friendlies result passed in (fr = Friendlies(snap, cat), built once
+// per snapshot), so a scan over the monsters does not rebuild the map per unit. Same answer as IsFriendly.
+func IsFriendlyIn(fr map[uint32]FriendlyWhy, u d2.Unit, cat Catalog) bool {
+	_, ok := FriendlyWhyIn(fr, u, cat)
+	return ok
+}
+
+// FriendlyWhyIn is FriendlyWhyOf with the snapshot's Friendlies result passed in.
+func FriendlyWhyIn(fr map[uint32]FriendlyWhy, u d2.Unit, cat Catalog) (FriendlyWhy, bool) {
+	if w := friendlyKind(u, cat); w != NotFriendly {
+		return w, true
+	}
+	w, ok := fr[u.ID]
 	return w, ok
 }
