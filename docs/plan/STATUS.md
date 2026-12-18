@@ -160,11 +160,10 @@
 | pvpdeath | in-progress | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
-| liferespawn | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
-| d2botcpu | proposed | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
+| liferespawn | queued | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| d2botcpu | queued | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
-| sordeath | proposed | - | `docs/probes/sorceress-deaths-2026-12-18.md` | - |
-| projreviewfable | proposed | - | `docs/probes/project-review-2026-12-18.md` | - |
+| portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -221,14 +220,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7f071c43f 12-18 01:41 `Merge agent/portalfix: Merge branch 'main' into portalfix` (portalfix)
+- cdce8e805 12-18 01:39 `Merge branch 'main' into portalfix` (-)
+- 72466ee22 12-18 01:33 `Merge agent/sldrink: Merge branch 'main' into sldrink` (sldrink)
+- 94d082661 12-18 01:32 `Merge branch 'main' into sldrink` (-)
+- 2db4515f2 12-18 01:22 `Merge branch 'main' into portalfix` (-)
+- f2943de87 12-18 01:10 `Merge agent/restockloop: Merge branch 'main' into restockloop` (restockloop)
+- e39193b29 12-18 01:08 `Merge branch 'main' into restockloop` (-)
 - ee1a819f1 12-18 01:06 `Merge agent/sordeath: Merge branch 'main' into sordeath` (sordeath)
 - d502bde2c 12-18 01:04 `Merge branch 'main' into sordeath` (-)
 - 92261d8b1 12-18 01:04 `Merge agent/projreview: projreview: card result wording (not verified live)` (projreview)
-- bb53338f1 12-18 00:29 `Merge agent/board-1218b: board-1218b: priority decision card` (board-1218b)
-- 77d070ee7 12-18 00:09 `Merge agent/board-1218: Merge branch 'main' into board-1218` (board-1218)
-- e586eed14 12-18 00:07 `Merge branch 'main' into board-1218` (-)
-- a057a4859 12-17 23:49 `Merge agent/seeds-sorc2: Merge branch 'main' into seeds-sorc2` (seeds-sorc2)
-- bb0300d05 12-17 23:40 `Merge branch 'main' into seeds-sorc2` (-)
-- a5223629c 12-17 23:22 `Merge agent/snapfix: snapfix2: TestPromoteRefusals builds its own git work tree` (snapfix)
-- df6cb8971 12-17 21:41 `Merge agent/coordrc: Merge branch 'main' into coordrc` (coordrc)
 <!-- statusgen:end -->

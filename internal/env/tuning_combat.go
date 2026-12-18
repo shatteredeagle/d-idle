@@ -155,7 +155,7 @@ func combatKnobs() []Knob {
 		k("portalEarlyPct", "Portal early below", "%", "In a fight (not a staged boss fight) with a town portal scroll, open the town portal below this life percent instead of drinking, down to the leave-game line; an exposed cast still becomes a drink. 0 = off (drink first, the old rule). Card portalearly, docs/probes/deathsum-2026-12-16.md.", float64(d.PortalEarlyPct), 0, 70, true),
 		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 10, 45, true),
 		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
-		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 60, true),
+		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 65, true),
 		k("townPotionMin", "Town trip at potions left", "count", "Healing potions left in the belt at which the bot wants a town trip.", float64(d.TownPotionMin), 0, 4, true),
 		k("crowdN", "Crowd size", "count", "Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off.", float64(d.CrowdN), 0, 20, false),
 		k("crowdPortalPct", "Crowd portal at life", "%", "In a crowd, open a town portal at or below this life percent when a scroll exists and fewer than 3 monsters are adjacent (a 2 s cast fails when surrounded).", float64(d.CrowdPortalPct), 40, 90, true),

@@ -576,7 +576,7 @@ func (a taskActs) tag(err error) error {
 		// loop forever through fresh games, but a kit that drinks and retreats at the Smith is not "too weak" after three.
 		r.loop.task.err = err
 		return task.Wrap(task.KindChicken, err)
-	case errors.Is(err, ErrPortalOpened):
+	case portalOpened(err):
 		r.loop.task.err = err
 		return task.Wrap(task.KindFatal, err)
 	case errors.Is(err, errAreaGated):
@@ -733,7 +733,7 @@ func (a taskActs) markBossKilled(name string) {
 // countOwnExit counts a boss run the hero ended itself (a town portal, a chicken, a town trip) against the boss's
 // ownExitBudget; the run that spends it sets bossSpent so the board parks the chunk. A pause, re-plan or shutdown is no exit.
 func (r *Runner) countOwnExit(name string, budget int, err, cause error) {
-	own := errors.Is(err, ErrPortalOpened) || errors.Is(err, ErrLeftGame) ||
+	own := portalOpened(err) || errors.Is(err, ErrLeftGame) ||
 		errors.Is(err, context.Canceled) && OwnExit(cause)
 	if err == nil || !own {
 		return

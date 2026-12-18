@@ -138,6 +138,7 @@
   {
    "class": "sorceress",
    "build": "lightning",
+   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (prior art, not verified live)"},
    "economy": {"keepPrimary": true},
    "commit": {
     "stickBonus": 300,

@@ -1,7 +1,7 @@
 ---
 id: TASK-75021
 title: 'liferespawn: life-zero-alive tolerates a respawn'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T05:02:00Z'
@@ -24,6 +24,7 @@ owns:
   - "internal/bot/invariants_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 06:39'
 ---
 
 ## Description

@@ -36,7 +36,11 @@ func meleeSpec() SkillSpec {
 	return SkillSpec{ID: 0, Name: "Attack", Kind: KindMelee, Range: meleeRange, Hand: HandLeft}
 }
 
-func (f *Fighter) rtune() resource.Tuning { return resource.FromEnv(*f.e.Tune) }
+func (f *Fighter) rtune() resource.Tuning {
+	t := *f.e.Tune
+	t.Combat = f.tune()
+	return resource.FromEnv(t)
+}
 
 // resSkills lists the attack skills for the policy: the key-bound spells in preference order without the ones the
 // target is immune to, plus the basic attack when the left hand skill is "Attack" (id 0).

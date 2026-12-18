@@ -129,7 +129,10 @@ func (r *Runner) step(ctx context.Context) bool {
 	if r.droughtCheck(ctx, snap, c) {
 		return true
 	}
-	if r.loop.rec != nil {
+	if c.paused && r.autoResumed() {
+		c.paused = false // a timed self pause must end while a recovery is open too (GS 6130 2026-12-17: the pause cancelled every restock action, so this line was never reached)
+	}
+	if r.loop.rec != nil && !c.paused {
 		return r.finishRecovery(ctx, snap, c)
 	}
 	if r.corpseTownStep(ctx, snap) {
@@ -461,7 +464,7 @@ func (r *Runner) do(ctx context.Context, c control, st State, activity string, t
 	case errors.As(cause, &si):
 		r.handleSafety(ctx, si.Action)
 		r.retryCancelledPortal(ctx, err, si.Action)
-	case errors.Is(err, ErrPortalOpened):
+	case portalOpened(err):
 		area := 0
 		if s := r.latest(); s != nil {
 			area = s.Player.Area
