@@ -231,7 +231,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b07c26b89 12-18 16:08 `Merge agent/board-1218s: Merge branch 'main' into board-1218s` (board-1218s)
 - fcdaa1612 12-18 16:08 `Merge agent/board-1218r: Merge branch 'main' into board-1218r` (board-1218r)
+- 5b304ea1b 12-18 16:06 `Merge branch 'main' into board-1218s` (-)
 - ca4d3a4aa 12-18 16:06 `Merge branch 'main' into board-1218r` (-)
 - f14cd4e6e 12-18 16:04 `Merge agent/boardsweep: Merge branch 'main' into boardsweep` (boardsweep)
 - 7a52020db 12-18 16:04 `Merge agent/sleconrec: Merge branch 'main' into sleconrec` (sleconrec)
@@ -239,6 +241,4 @@
 - c57af63c5 12-18 16:03 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
 - 79893158e 12-18 16:03 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
 - 173ab8501 12-18 15:56 `Merge branch 'main' into boardsweep` (-)
-- 51f8c2aac 12-18 15:56 `Merge branch 'main' into sleconrec` (-)
-- ceaec06fc 12-18 15:56 `Merge branch 'main' into kitbuygold` (-)
 <!-- statusgen:end -->
