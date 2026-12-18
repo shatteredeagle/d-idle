@@ -281,6 +281,7 @@ internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
+internal/bot/  credit-runner  portalfix
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/observe.go  credit-runner  stage2
@@ -301,6 +302,7 @@ internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat  credit-runner  sldrink
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/  credit-runner  portalfix
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth

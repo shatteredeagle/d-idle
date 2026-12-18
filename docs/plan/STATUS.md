@@ -164,6 +164,7 @@
 | liferespawn | queued | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | d2botcpu | queued | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
+| portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -220,14 +221,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7f071c43f 12-18 01:41 `Merge agent/portalfix: Merge branch 'main' into portalfix` (portalfix)
+- cdce8e805 12-18 01:39 `Merge branch 'main' into portalfix` (-)
 - 72466ee22 12-18 01:33 `Merge agent/sldrink: Merge branch 'main' into sldrink` (sldrink)
 - 94d082661 12-18 01:32 `Merge branch 'main' into sldrink` (-)
+- 2db4515f2 12-18 01:22 `Merge branch 'main' into portalfix` (-)
 - f2943de87 12-18 01:10 `Merge agent/restockloop: Merge branch 'main' into restockloop` (restockloop)
 - e39193b29 12-18 01:08 `Merge branch 'main' into restockloop` (-)
 - ee1a819f1 12-18 01:06 `Merge agent/sordeath: Merge branch 'main' into sordeath` (sordeath)
 - d502bde2c 12-18 01:04 `Merge branch 'main' into sordeath` (-)
 - 92261d8b1 12-18 01:04 `Merge agent/projreview: projreview: card result wording (not verified live)` (projreview)
-- d99d84a2a 12-18 00:36 `Merge branch 'main' into sldrink` (-)
-- 36590c22d 12-18 00:29 `Merge branch 'main' into restockloop` (-)
-- bb53338f1 12-18 00:29 `Merge agent/board-1218b: board-1218b: priority decision card` (board-1218b)
 <!-- statusgen:end -->
