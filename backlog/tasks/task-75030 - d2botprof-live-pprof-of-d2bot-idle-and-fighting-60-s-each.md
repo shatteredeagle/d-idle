@@ -1,7 +1,7 @@
 ---
 id: TASK-75030
 title: 'd2botprof: live pprof of d2bot (idle and fighting, 60 s each)'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-18T06:37:00Z'
@@ -14,10 +14,12 @@ dependencies: []
 priority: high
 ordinal: 69002000
 card: "d2botprof"
-branch: agent/d2botprof
+branch: agent/d2botprofdoc
 lane: next
 verified: U
-controls: TODO
+controls: "n/a: a profile run, no measured claim and no gate weight; numbers are read from the saved pprof files"
+result: "merged, not verified live beyond the profile run (a profile run, not a gate run)"
+evidence: "docs/probes/d2bot-cpu-live-profile-2026-12-18.md; top-cum/top-flat/ps files of the lab run GQP3/profile"
 owns:
   - "docs/probes/d2bot-cpu-live-profile-2026-12-18.md"
 exclusive: []
@@ -32,6 +34,6 @@ Follow-up of d2botcpu (TASK-75023, lane-bot, branch agent/d2botcpu; checklist in
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 idle and fighting 60 s profiles with top 10 cumulative in the probe doc
-- [ ] #2 CPU per slot before and after stated
+- [x] #1 idle and fighting 60 s profiles with top 10 cumulative in the probe doc
+- [x] #2 CPU per slot before and after stated
 <!-- AC:END -->

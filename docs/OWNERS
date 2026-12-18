@@ -146,6 +146,7 @@ backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md
 backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md  credit-runner  uisdk
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
 cmd/d2bot/  credit-runner  d2botcpu
+cmd/d2bot/  credit-runner  d2botgc
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  stage2
@@ -238,7 +239,6 @@ docs/probes/  live-agent  skp-sorceress-lightning
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
-docs/probes/d2bot-cpu-live-profile-2026-12-18.md  live-agent  d2botprof
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
@@ -308,12 +308,14 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/friend.go  credit-runner  d2botgc
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
+internal/d2dsrc/  credit-runner  d2botgc
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
