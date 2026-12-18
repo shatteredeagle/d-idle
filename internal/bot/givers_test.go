@@ -5,7 +5,6 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
-	"d2lod-bot/internal/task"
 )
 
 // The four run presets (card runswitch): marker + default knob = the measured path, no marker = the app path, a flipped
@@ -23,8 +22,7 @@ func TestRunPresetQuestGivers(t *testing.T) {
 				t.Setenv("D2BOT_QUEST_GIVERS", "")
 				g := ladderRig(t, cl, 6)
 				g.r.e.Tune.Bot.PresetGivers = c.preset
-				camp := task.NormalAct1(task.Act1Options{})
-				if got := g.r.withQuestGivers(camp) != camp; got != c.visits {
+				if got := g.r.questGiversOn(); got != c.visits {
 					t.Errorf("run %q preset %d: visits %v, want %v", c.run, c.preset, got, c.visits)
 				}
 			})

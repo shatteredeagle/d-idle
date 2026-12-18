@@ -17,6 +17,8 @@ card: "runswitch"
 branch: agent/runswitch
 lane: next
 verified: U
+result: "merged, not verified live. Four knobs bot.presetGear, bot.presetRepair, bot.presetGivers, bot.presetFarmReset (0 follows D2BOT_RUN = today, 1 app path, 2 measured path); defaults reproduce today in both measured and app, so measured-run behaviour and pins are unchanged, but the effcfg config hash (NIGHT_CFG 97739ada4ec3) changes because four new knobs exist. Gear and repair presets are read at wiring time: config knobs always, the final tuning only after applyRunPresets is called (two lines in d2dbackend.go and live.go, outside owns). effcfg.go:191 still shows the measured layer for gear."
+evidence: "go test -p 1 ./cmd/d2bot ./internal/bot ./internal/env on the worker host; TestRunPresetGear, TestRunPresetGearFinalTuning, TestRunPresetRepairGate, TestRunPresetQuestGivers, TestRunPresetFarmReset (Sorceress and Paladin), TestPresetApp"
 owns:
   - "internal/env/tuning_bot.go"
   - "docs/knobs.md"
@@ -40,6 +42,6 @@ From docs/probes/project-review-2026-12-18.md Q2-1 (VERIFIED): a measured run (D
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 four play paths are named knobs in effcfg, measured-run default unchanged
-- [ ] #2 two-build test; other D2BOT_RUN reads listed in the report
+- [x] #1 four play paths are named knobs in effcfg, measured-run default unchanged
+- [x] #2 two-build test; other D2BOT_RUN reads listed in the report
 <!-- AC:END -->
