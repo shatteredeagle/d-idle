@@ -1,10 +1,11 @@
 ---
 id: TASK-75071
 title: 'readlean2: fewer allocations in the control-socket line reader and parsers'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:14:00Z'
+updated_date: '2026-12-18T18:13:00Z'
 labels:
   - bot
   - bot-fix
