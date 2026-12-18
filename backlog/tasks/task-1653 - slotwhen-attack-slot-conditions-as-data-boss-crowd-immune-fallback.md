@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 739000
 card: "slotwhen"
-branch: agent/slotwhen
+branch: agent/slotwhen2
 lane: next
 ship: on
 verified: U
@@ -27,12 +27,18 @@ owns:
   - "internal/combat/classdata.go"
   - "internal/combat/classdata/profiles.json"
   - "docs/combat.md"
+  - "data/capabilities/capabilities.json"
+  - "internal/delivery/delivery.go"
+  - "internal/delivery/gen.go"
+  - "internal/delivery/delivery_test.go"
+  - "tools/capgen"
+  - "internal/combat/skills.go"
+  - "internal/combat/classdata/skills.json"
+  - "internal/combat/rangescale_test.go"
 exclusive: []
 contracts: []
-partial: true
-partial_reason: "AC 3: the Static Field range formula is one literal in makeSpec (internal/combat/skills.go), outside this card's owns; fight.go, castfirst.go and affix.go hold no skill name. No Necromancer data row ships (the test row is a band entry in the test); the object form of a band entry is built and tested."
-result: "merged, not verified live. Build-specific data: slots rows on the six Sorceress profiles in classdata/profiles.json (Static Field opener and fallback, Frost Nova crowd 3 within 4); the condition words are generic (internal/delivery/slot.go) and a band entry may carry them for any class. Sorceress decisions pinned by golden digests; default Sorceress buys no new skill."
-evidence: "go test -p 1 ./internal/combat ./internal/delivery (TestSlotDecisionsGoldenColdSorceress, TestNovaDecisionsGoldenColdSorceress, TestBandEntryBossOnlyForTheNecromancer, TestBandEntryConditions, TestSlotRowsValidate)"
+result: "merged, not verified live. Static Field reach is data now: reach.rangeByLevel {base 4, mul 2, div 3} in capabilities.json, carried by capgen into classdata/skills.json and skillMeta; makeSpec holds no skill name. Build-specific data: slots rows on the six Sorceress profiles in classdata/profiles.json (Static Field opener and fallback, Frost Nova crowd 3 within 4); the condition words are generic (internal/delivery/slot.go) and a band entry may carry them for any class. Sorceress decisions pinned by golden digests; default Sorceress buys no new skill."
+evidence: "go test -p 1 ./internal/combat ./internal/delivery (TestRangeByLevelFormula, TestMakeSpecStaticFieldRange, TestRangeByLevelCarriedAndValidated); go test -p 1 ./internal/combat ./internal/delivery (TestSlotDecisionsGoldenColdSorceress, TestNovaDecisionsGoldenColdSorceress, TestBandEntryBossOnlyForTheNecromancer, TestBandEntryConditions, TestSlotRowsValidate)"
 ---
 
 ## Description
@@ -45,6 +51,6 @@ Necromancer-first card: Necromancer needs boss-only curses/attacks (Iron Maiden,
 <!-- AC:BEGIN -->
 - [x] #1 A band entry is a name or an object with when: targetIs boss or elite, crowdWithin n and radius, targetLifeAbovePct per difficulty, maxCastsPerTarget, onlyWhenBlocked (Kolbot slot idea: boss, trash, immune fallback)
 - [x] #2 Sorceress profiles carry the Static Field opener, the immune fallback and the Frost Nova crowd cast as rows with today's numbers; knobs combat.staticCasts, staticFloor*, novaManaFloor keep working; the default Sorceress gets no new skills
-- [ ] #3 No skill name left in fight.go, castfirst.go, affix.go, makeSpec
+- [x] #3 No skill name left in fight.go, castfirst.go, affix.go, makeSpec
 - [x] #4 Golden test: same decisions as today on the cold Sorceress table; second test on a Necromancer or Paladin boss-only attack row; tests written to fail first
 <!-- AC:END -->

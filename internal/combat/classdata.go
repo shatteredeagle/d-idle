@@ -37,11 +37,12 @@ const (
 func (h Hand) String() string { return [...]string{"right", "left"}[h] }
 
 type skillJSON struct {
-	Name  string `json:"name"`
-	Kind  string `json:"kind"`
-	Range int    `json:"range"`
-	Hand  string `json:"hand"`
-	Hold  bool   `json:"hold"` // the button is held on the target (Zeal's chain, Whirlwind)
+	Name         string               `json:"name"`
+	Kind         string               `json:"kind"`
+	Range        int                  `json:"range"`
+	Hand         string               `json:"hand"`
+	Hold         bool                 `json:"hold"`         // the button is held on the target (Zeal's chain, Whirlwind)
+	RangeByLevel *delivery.RangeScale `json:"rangeByLevel"` // reach grows with the skill level
 	// Blocked: known broken on the d2d build or not castable by the bot (capability table, card blockedtier).
 	Blocked bool `json:"blocked"`
 }
@@ -359,7 +360,7 @@ func loadClassData() *classData {
 			if s.Blocked {
 				classDB.blocked[s.Name] = true
 			}
-			classDB.skills[s.Name] = skillMeta{Kind: kindOf(s.Kind), Range: s.Range, Hand: handOf(s.Hand), Hold: s.Hold}
+			classDB.skills[s.Name] = skillMeta{Kind: kindOf(s.Kind), Range: s.Range, Hand: handOf(s.Hand), Hold: s.Hold, RangeByLevel: s.RangeByLevel}
 		}
 		if err := validateSafety(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
