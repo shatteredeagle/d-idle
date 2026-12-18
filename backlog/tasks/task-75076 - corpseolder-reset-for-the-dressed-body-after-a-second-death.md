@@ -1,10 +1,11 @@
 ---
 id: TASK-75076
 title: 'corpseolder: reset for the dressed body after a second death'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:41:00Z'
+updated_date: '2026-12-18T20:43:00Z'
 labels:
   - bot
   - bot-fix

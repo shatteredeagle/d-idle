@@ -1,10 +1,11 @@
 ---
 id: TASK-1632
 title: 'sweepnight: standing route sweeps over every Act 1 and 2 quest and area'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:21:00Z'
+updated_date: '2026-12-18T20:43:00Z'
 labels:
   - bot
   - probe
