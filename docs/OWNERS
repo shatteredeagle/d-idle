@@ -338,6 +338,7 @@ internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
+internal/splits/snap/promote_test.go  credit-runner  snapfix2
 internal/task/  credit-runner  mercplayer
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire

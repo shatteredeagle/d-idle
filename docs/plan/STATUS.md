@@ -160,6 +160,7 @@
 | pvpdeath | in-progress | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
+| snapfix2 | proposed | - | `internal/splits/snap/promote_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -216,6 +217,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a5223629c 12-17 23:22 `Merge agent/snapfix: snapfix2: TestPromoteRefusals builds its own git work tree` (snapfix)
 - df6cb8971 12-17 21:41 `Merge agent/coordrc: Merge branch 'main' into coordrc` (coordrc)
 - 65c13e15d 12-17 21:40 `Merge branch 'main' into coordrc` (-)
 - 6f04f10dd 12-17 21:34 `Merge agent/sorcattack: TASK-75014 sorcattack: card result` (sorcattack)
@@ -225,5 +227,4 @@
 - c3e05204d 12-17 20:24 `Merge agent/evf6140: Merge branch 'main' into evf6140` (evf6140)
 - caf34058e 12-17 20:22 `Merge branch 'main' into evf6140` (-)
 - e8ef9aa4d 12-17 20:22 `Merge agent/seeds-pal2: Merge branch 'main' into seeds-pal2` (seeds-pal2)
-- 34c9b8aa5 12-17 20:20 `Merge branch 'main' into seeds-pal2` (-)
 <!-- statusgen:end -->
