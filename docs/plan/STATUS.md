@@ -161,6 +161,8 @@
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
 | liferespawn | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
+| d2botcpu | proposed | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
+| loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -217,6 +219,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- bb53338f1 12-18 00:29 `Merge agent/board-1218b: board-1218b: priority decision card` (board-1218b)
 - 77d070ee7 12-18 00:09 `Merge agent/board-1218: Merge branch 'main' into board-1218` (board-1218)
 - e586eed14 12-18 00:07 `Merge branch 'main' into board-1218` (-)
 - a057a4859 12-17 23:49 `Merge agent/seeds-sorc2: Merge branch 'main' into seeds-sorc2` (seeds-sorc2)
@@ -226,5 +229,4 @@
 - 65c13e15d 12-17 21:40 `Merge branch 'main' into coordrc` (-)
 - 6f04f10dd 12-17 21:34 `Merge agent/sorcattack: TASK-75014 sorcattack: card result` (sorcattack)
 - 0baa199dc 12-17 20:46 `Merge agent/pvpdeath2: pvpdeath2: pack phase 2 and the PR body draft (PROOF incomplete)` (pvpdeath2)
-- 5ec29cb04 12-17 20:39 `Merge agent/board-slmet: Merge branch 'main' into board-slmet` (board-slmet)
 <!-- statusgen:end -->
