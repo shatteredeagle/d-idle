@@ -169,6 +169,7 @@
 | fbpipe | proposed | - | `docs/probes/fable-review-fbpipe-2026-12-18.md` | - |
 | fbloops | proposed | - | `docs/probes/fable-review-fbloops-2026-12-18.md` | - |
 | fbsafety | proposed | - | `docs/probes/fable-review-fbsafety-2026-12-18.md` | - |
+| fbrecover | proposed | - | `docs/probes/fable-review-fbrecover-2026-12-18.md` | - |
 | fblab | proposed | - | `docs/probes/fable-review-fblab-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
 | pacecpu | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
@@ -237,14 +238,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c9c944317 12-18 10:13 `Merge agent/fbrecover: Merge branch 'main' into fbrecover` (fbrecover)
 - e55d98d5b 12-18 10:13 `Merge agent/board-1218k: Merge branch 'main' into board-1218k` (board-1218k)
 - 559caff20 12-18 10:13 `Merge agent/fblab: Merge branch 'main' into fblab` (fblab)
 - cd33f9ab2 12-18 10:12 `Merge agent/board-1218j: Merge branch 'main' into board-1218j` (board-1218j)
+- 7e77978b1 12-18 10:07 `Merge branch 'main' into fbrecover` (-)
 - c2136c6da 12-18 10:07 `Merge branch 'main' into board-1218k` (-)
 - 44ab7ecfd 12-18 10:07 `Merge branch 'main' into fblab` (-)
 - 64f3b6561 12-18 10:07 `Merge branch 'main' into board-1218j` (-)
 - 2c2e16141 12-18 10:06 `Merge agent/fbpipe: Merge branch 'main' into fbpipe` (fbpipe)
 - c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
-- 6f3553347 12-18 10:05 `Merge agent/board-1218h: Merge branch 'main' into board-1218h` (board-1218h)
-- 8916c865a 12-18 10:05 `Merge agent/fbsafety: Merge branch 'main' into fbsafety` (fbsafety)
 <!-- statusgen:end -->
