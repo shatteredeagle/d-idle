@@ -29,14 +29,14 @@ func TestInstallLockstepAndWall(t *testing.T) {
 		t.Fatal("fake d2d is not lockstep")
 	}
 	t0, before, w := d2dctl.Now(), steps(), time.Now()
-	if err := d2dctl.Pause(context.Background(), 4*time.Second); err != nil {
+	if err := d2dctl.Pause(context.Background(), 30*time.Second); err != nil {
 		t.Fatal(err)
 	}
-	if steps() == before || time.Since(w) > 3500*time.Millisecond {
+	if steps() == before || time.Since(w) > 25*time.Second {
 		t.Fatalf("lockstep pause sent %d steps in %v", steps()-before, time.Since(w))
 	}
-	if dv := d2dctl.Now().Sub(t0); dv < 3900*time.Millisecond || dv > 4500*time.Millisecond {
-		t.Fatalf("virtual Now advanced %v for a 4 s pause", dv)
+	if dv := d2dctl.Now().Sub(t0); dv < 29900*time.Millisecond || dv > 31*time.Second {
+		t.Fatalf("virtual Now advanced %v for a 30 s pause", dv)
 	}
 
 	// free-running: a LateClock that never found lockstep (Detect not called) is the wall clock

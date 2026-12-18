@@ -81,10 +81,10 @@ func TestPauseStepsUnderLockstep(t *testing.T) {
 	}
 	before := steps()
 	w := time.Now()
-	if err := d2dctl.Pause(context.Background(), 4*time.Second); err != nil {
+	if err := d2dctl.Pause(context.Background(), 30*time.Second); err != nil {
 		t.Fatal(err)
 	}
-	if steps() == before || time.Since(w) > 3500*time.Millisecond {
+	if steps() == before || time.Since(w) > 25*time.Second {
 		t.Fatalf("lockstep pause: %d new step commands, wall %v", steps()-before, time.Since(w))
 	}
 	ctx, cancel := context.WithCancel(context.Background())

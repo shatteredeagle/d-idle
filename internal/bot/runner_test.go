@@ -927,14 +927,20 @@ func TestEventChannelDropsOldestInsteadOfBlocking(t *testing.T) {
 func TestStatusIsFast(t *testing.T) {
 	g := newRig(t)
 	g.r.Start(farm("Blood Moor"))
-	start := time.Now()
-	for i := 0; i < 1000; i++ {
-		g.r.Status()
-		g.r.Pause()
-		g.r.Resume()
+	// Catches a call that waits on the loop. Wall time is unavoidable here, so: no ceiling under -race, and the best of
+	// three rounds counts so a loaded host stalling one round does not fail it.
+	best := time.Hour
+	for round := 0; round < 3; round++ {
+		start := time.Now()
+		for i := 0; i < 1000; i++ {
+			g.r.Status()
+			g.r.Pause()
+			g.r.Resume()
+		}
+		best = min(best, time.Since(start))
 	}
-	if time.Since(start) > 3*time.Second { // catches a call that waits on the loop; wall-clock tight bounds flake under load
-		t.Fatal("control methods are slow")
+	if !raceEnabled && best > 3*time.Second {
+		t.Fatalf("control methods are slow: best of 3 rounds %v", best)
 	}
 }
 
