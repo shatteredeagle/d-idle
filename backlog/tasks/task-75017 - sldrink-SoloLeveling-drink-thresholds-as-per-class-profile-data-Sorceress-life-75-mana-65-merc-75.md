@@ -1,10 +1,13 @@
 ---
 id: TASK-75017
-title: 'sldrink: SoloLeveling drink thresholds as per-class profile data (Sorceress life 75, mana 65, merc 75)'
-status: Proposed
+title: >-
+  sldrink: SoloLeveling drink thresholds as per-class profile data (Sorceress
+  life 75, mana 65, merc 75)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T03:53:00Z'
+updated_date: '2026-12-18T06:51:00Z'
 labels:
   - bot
   - bot-fix
