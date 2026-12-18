@@ -21,9 +21,14 @@ type BotTuning struct {
 	// The farm loop (docs/farmloop.md): in a leveling zone at FarmResetPct coverage the hero takes a fresh game and comes back to the same zone when that pays.
 	FarmResetPct         int // coverage percent from which a reset is considered
 	FarmResetCooldownMin int // least minutes between two farm resets
-	ReflexDrink          int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
-	ReflexDeadlineMs     int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
-	FieldPauseWatch      int // 1: a loop pause in the field (a refused step, a failed step, a gate) asks the safety check every slice; a refusal pause ends when a hostile comes near (internal/bot/fieldpause.go)
+	// Run presets (card runswitch): which play paths a process takes. 0 follows D2BOT_RUN (a measured run keeps the legacy path, the app takes the product path), 1 forces the app path, 2 the measured-run path. See PresetApp.
+	PresetGear       int // bot decides gear and points (measured) or the player does (app)
+	PresetRepair     int // legacy durability rule (measured) or the player's repair controller (app)
+	PresetGivers     int // quest-giver town visits off (measured) or on (app)
+	PresetFarmReset  int // no farm reset (measured) or farm reset allowed (app)
+	ReflexDrink      int // 1: the guard sends a belt drink itself without cancelling the running action (internal/bot/safetylat.go; Fable review P3 c)
+	ReflexDeadlineMs int // ms after a portal, chicken or crowd cancel when the guard carries the action out itself if the cancelled action has not returned (0 = off)
+	FieldPauseWatch  int // 1: a loop pause in the field (a refused step, a failed step, a gate) asks the safety check every slice; a refusal pause ends when a hostile comes near (internal/bot/fieldpause.go)
 	// Engagement discipline (card engagefix, docs/probes/engagement-fix-2026-12-04.md): a walk that meets a pack fights it out.
 	YieldRoundSec    int // length of one hand-over round of a walk that meets a pack (was the literal 4 s of cmd/d2bot packYield)
 	YieldStaleRounds int // rounds in a row without a kill or a fall in the hostiles' life that end the hand-over (was the literal 2)
@@ -183,6 +188,19 @@ type BotTuning struct {
 
 }
 
+// PresetApp reports whether a play path takes its packaged-app behaviour: mode 1 yes, 2 no, 0 (the default) when no
+// measured run (D2BOT_RUN) is set, so every default equals the behaviour before the presets existed. Refusals of player
+// orders and writes stay keyed on the run marker itself, not on this.
+func PresetApp(mode int, measured bool) bool {
+	switch mode {
+	case 1:
+		return true
+	case 2:
+		return false
+	}
+	return !measured
+}
+
 func DefaultBotTuning() BotTuning {
 	return BotTuning{
 		TickMs: 100, WatchMs: 50, ReactionMs: 0, ResupplyPotions: 2, InvFullPct: 85,
@@ -237,6 +255,14 @@ func botKnobs() []Knob {
 			Desc: "Share of a zone's roam coverage points that must be visited before the farm loop may reset it (docs/farmloop.md). A zone below this share is never reset."},
 		{Key: "bot.farmResetCooldownMin", Label: "Farm reset cooldown", Unit: "min", Default: 5, Min: 1, Max: 60, NoHandicap: true,
 			Desc: "Least minutes between two farm resets: a reset that did not pay cannot repeat at once."},
+		{Key: "bot.presetGear", Label: "Run preset: gear and points", Unit: "mode", Default: 0, Min: 0, Max: 2, NoHandicap: true,
+			Desc: "0 (default): follow D2BOT_RUN, so a measured run keeps today's path and the app its own; 1: the app path whatever the run marker says; 2: the measured-run path even in the app. App path: the player decides equipment and spends points (resource.gearDecisions and resource.pointsDecisions stay 0); measured path: the bot does (both laid to 1). cmd/d2bot/gearpolicy.go. Card runswitch."},
+		{Key: "bot.presetRepair", Label: "Run preset: repair controller", Unit: "mode", Default: 0, Min: 0, Max: 2, NoHandicap: true,
+			Desc: "0 (default): follow D2BOT_RUN, so a measured run keeps today's path and the app its own; 1: the app path whatever the run marker says; 2: the measured-run path even in the app. App path: the player's repair controller gates the town's repairs; measured path: the legacy durability rule. Read when the town is wired. cmd/d2bot/repairwire.go. Card runswitch."},
+		{Key: "bot.presetGivers", Label: "Run preset: quest givers", Unit: "mode", Default: 0, Min: 0, Max: 2, NoHandicap: true,
+			Desc: "0 (default): follow D2BOT_RUN, so a measured run keeps today's path and the app its own; 1: the app path whatever the run marker says; 2: the measured-run path even in the app. App path: town visits to quest givers (docs/quest-givers.md); measured path: none. D2BOT_QUEST_GIVERS=0 still turns them off. internal/bot/givers.go. Card runswitch."},
+		{Key: "bot.presetFarmReset", Label: "Run preset: farm reset", Unit: "mode", Default: 0, Min: 0, Max: 2, NoHandicap: true,
+			Desc: "0 (default): follow D2BOT_RUN, so a measured run keeps today's path and the app its own; 1: the app path whatever the run marker says; 2: the measured-run path even in the app. App path: the farm loop may reset an explored leveling zone; measured path: never. internal/bot/farmreset.go. Card runswitch."},
 		{Key: "bot.reflexDrink", Label: "Reflex drink", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1: when the safety check wants a life or rejuvenation potion from the belt, the guard sends the key itself through the input controller and does not cancel the running action (a drink needs no stop). 0: the old way, the guard cancels the action and the loop drinks after it returns. A drink that needs the pack, a portal, a chicken and a crowd retreat always cancel. Measured by safetyLatAvgMs, safetyLatMaxMs and reflexDrinks on the minute line."},
 		{Key: "bot.fieldPauseWatch", Label: "Watched field pause", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,

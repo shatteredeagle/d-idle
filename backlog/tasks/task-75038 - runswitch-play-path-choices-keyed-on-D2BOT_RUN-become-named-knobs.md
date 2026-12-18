@@ -18,10 +18,16 @@ branch: agent/runswitch
 lane: next
 verified: U
 owns:
+  - "internal/env/tuning_bot.go"
+  - "docs/knobs.md"
   - "cmd/d2bot/gearpolicy.go"
   - "cmd/d2bot/repairwire.go"
   - "internal/bot/givers.go"
   - "internal/bot/farmreset.go"
+  - "internal/bot/farmreset_test.go"
+  - "internal/bot/givers_test.go"
+  - "internal/env/tuning_bot_hourfix_test.go"
+  - "cmd/d2bot/runpreset_test.go"
 exclusive: []
 contracts: []
 ---
