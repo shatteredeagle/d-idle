@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -116,18 +117,19 @@ func TestAutoAllocWallClockKeepsTheTicker(t *testing.T) {
 	for _, clk := range []any{nil, fakeWall{}} {
 		var spends []time.Duration
 		start := time.Now()
-		d := allocLockstepDesk(t, d2.Sorceress, "Sorceress", "sorceress_normal30", func() time.Duration { return time.Since(start) }, &spends)
+		var n atomic.Int32 // the allocator goroutine writes spends; the test only reads this counter
+		d := allocLockstepDesk(t, d2.Sorceress, "Sorceress", "sorceress_normal30", func() time.Duration { n.Add(1); return time.Since(start) }, &spends)
 		stop := runAutoAlloc(context.Background(), clk, d, 20*time.Millisecond)
 		deadline := time.Now().Add(5 * time.Second)
 		for time.Now().Before(deadline) {
 			time.Sleep(10 * time.Millisecond)
-			if len(spends) >= 2 { // racy read is fine for a count that only grows
+			if n.Load() >= 2 {
 				break
 			}
 		}
 		stop()
-		if len(spends) < 2 {
-			t.Fatalf("clock %T: ticker spent %d", clk, len(spends))
+		if n.Load() < 2 {
+			t.Fatalf("clock %T: ticker spent %d", clk, n.Load())
 		}
 	}
 }
