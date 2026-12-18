@@ -21,10 +21,11 @@ owns:
   - "internal/bot/corpsereset.go"
   - "internal/bot/corpsereset_test.go"
   - "cmd/d2bot/corpsewire.go"
+  - "cmd/d2bot/d2dbackend.go"
   - "cmd/d2bot/corpsewire_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Build-specific: none (worn counts only; tests run Paladin and Sorceress). The settle wait now runs on the env clock through the package var corpseClock in cmd/d2bot/corpsewire.go; d2dbackend.go (not in owns) must set it, one line next to the d2dCorpse literal at line 367: corpseClock = be.Clock. Until that line lands the wait is the game-time wall clock as before. Earned-run check: grep 'corpse: recovered in town' in the bot log after a death with a failed field retrieval, no 'not found in town, giving up', the death-log record has retrieved true, and no 'chores poverty rebuild after failed retrieval' after the pickup."
+result: "merged, not verified live. Build-specific: none (worn counts only; tests run Paladin and Sorceress). The settle wait now runs on the env clock through the package var corpseClock in cmd/d2bot/corpsewire.go; d2dbackend.go sets it (one line, corpseClock = be.Clock, before the deps literal; owns widened by the coordinator 12-18; that line has no test of its own). Earned-run check: grep 'corpse: recovered in town' in the bot log after a death with a failed field retrieval, no 'not found in town, giving up', the death-log record has retrieved true, and no 'chores poverty rebuild after failed retrieval' after the pickup."
 evidence: "go vet + go test -p 1 ./internal/bot ./cmd/d2bot green; TestCorpseResetAfterFailedTriesAndTakenInTown (late gear, 2 classes), TestTakeCorpseSettleStepsTheEnvClock, TestCorpseRetrievedDropsThePovertyTripAndMarksTheRecord"
 ---
 
