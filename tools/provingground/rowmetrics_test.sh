@@ -26,4 +26,12 @@ chk deaths "r['deaths']" 1 1
 chk poverty_on "r['poverty_on']" 38 59
 chk stall_marker "1 if r['stall']['marker'] else 0" 0 0
 t=$(python3 -I "$here/rowmetrics.py" "$F") && printf '%s' "$t" | grep -q 'closed on potions' && echo "ok   human table" || { echo "FAIL human table"; fails=$((fails+1)); }
+# the same log as .zst (a compressed night) reads identically through zstd -dc
+if command -v zstd >/dev/null; then
+	z=$(mktemp -d); trap 'rm -rf "$z"' EXIT; mkdir -p "$z/r/out"; cp "$F/RUN.txt" "$z/r/"; cp "$F/out/taps.txt" "$z/r/out/"
+	zcat "$F/out/bot.log.gz" | zstd -3 -q -o "$z/r/out/bot.log.zst"
+	a=$(python3 -I "$here/rowmetrics.py" --json "$F" | python3 -I -c "import sys,json; r=json.load(sys.stdin)[0]; r.pop('run',None); print(json.dumps(r,sort_keys=True))")
+	b=$(python3 -I "$here/rowmetrics.py" --json "$z/r" | python3 -I -c "import sys,json; r=json.load(sys.stdin)[0]; r.pop('run',None); print(json.dumps(r,sort_keys=True))")
+	[ -n "$a" ] && [ "$a" = "$b" ] && echo "ok   .zst log gives the same metrics" || { echo "FAIL .zst log differs"; fails=$((fails+1)); }
+fi
 [ "$fails" = 0 ] && echo "rowmetrics_test: all ok" || { echo "rowmetrics_test: $fails failed"; exit 1; }

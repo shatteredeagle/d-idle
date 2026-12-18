@@ -11,12 +11,13 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 if [ "${1:-}" = report ]; then
 	# from the bot logs (the minute lines are the game minutes; works for runs made before PaceMin existed)
 	shift
-	find "$@" -name 'level.fresh-*.bot.log' 2>/dev/null | LC_ALL=C sort | python3 -I -c '
-import json,sys,re
+	find "$@" \( -name 'level.fresh-*.bot.log' -o -name 'level.fresh-*.bot.log.zst' \) 2>/dev/null | LC_ALL=C sort | python3 -I -c '
+import json,sys,re,subprocess
 T=int(18)
 for f in sys.stdin.read().split():
     m=re.search(r"level.fresh-([\w-]+?)_(\w+)_(\d+)",f); n=0; end=0; d=0; hit=None; ticks=0; first={}
-    for line in open(f,errors="replace"):
+    fh = subprocess.run(["zstd","-dc","-q",f],capture_output=True,text=True,errors="replace").stdout.splitlines() if f.endswith(".zst") else open(f,errors="replace")
+    for line in fh:
         if "\"msg\":\"pace\"" in line:
             try: ticks=json.loads(line)["ticks"]
             except Exception: pass

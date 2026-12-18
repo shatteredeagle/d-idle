@@ -78,7 +78,7 @@ def scan(botlog, min_clvl):
     lvl_state = {}       # state -> [minutes, xp] for leveling minutes at clvl >= min_clvl
     area_all, area_hi = {}, {}
     last = None
-    with (gzip.open(botlog, "rt", errors="replace") if botlog.endswith(".gz") else open(botlog, errors="replace")) as f:
+    with _open_log(botlog) as f:
         for line in f:
             if '"msg":"' not in line:
                 continue
@@ -160,6 +160,29 @@ def scan(botlog, min_clvl):
     m["last_pace"] = last_pace
     m["area_all"], m["area_hi"], m["lvl_state"], m["pick_hold"] = area_all, area_hi, lvl_state, pick_hold
     return m
+
+
+def _open_log(path):
+    """Text handle on a bot log: plain, .gz, or .zst (through `zstd -dc`, stdlib only)."""
+    if path.endswith(".gz"):
+        return gzip.open(path, "rt", errors="replace")
+    if path.endswith(".zst"):
+        import subprocess
+        return _Proc(subprocess.Popen(["zstd", "-dc", "-q", path], stdout=subprocess.PIPE))
+    return open(path, errors="replace")
+
+
+class _Proc:
+    def __init__(self, p):
+        import io
+        self.p, self.f = p, io.TextIOWrapper(p.stdout, errors="replace")
+
+    def __enter__(self):
+        return self.f
+
+    def __exit__(self, *a):
+        self.f.close()
+        self.p.wait()
 
 
 def hero(rundir, min_clvl):
