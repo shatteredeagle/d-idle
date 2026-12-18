@@ -291,6 +291,8 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/corpsereset.go  credit-runner  corpseorder
+internal/bot/corpsereset_test.go  credit-runner  corpseorder
 internal/bot/death.go  credit-runner  corpseolder
 internal/bot/death.go  credit-runner  corpseorder
 internal/bot/death_test.go  credit-runner  corpseolder
