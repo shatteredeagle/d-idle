@@ -151,8 +151,6 @@ cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
-cmd/d2bot/corpsewire.go  credit-runner  corpsebook
-cmd/d2bot/corpsewire_test.go  credit-runner  corpsebook
 cmd/d2bot/d2dbackend.go  credit-runner  pacecpu
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/gcfacts_test.go  credit-runner  gcfacts
@@ -300,8 +298,6 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
-internal/bot/corpsereset.go  credit-runner  corpsebook
-internal/bot/corpsereset_test.go  credit-runner  corpsebook
 internal/bot/failfight.go  credit-runner  softleave
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  sellonce

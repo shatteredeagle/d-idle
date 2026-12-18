@@ -1,7 +1,7 @@
 ---
 id: TASK-75063
 title: 'corpsebook: the town corpse pickup is booked by the worn count'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:00:00Z'
@@ -24,6 +24,7 @@ owns:
   - "cmd/d2bot/corpsewire_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 15:49'
 ---
 
 ## Description
