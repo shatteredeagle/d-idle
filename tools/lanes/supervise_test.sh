@@ -53,6 +53,15 @@ grep -q 'pane run p1 .*run demo' "$T/mux.log" || fail "pane run call"
 grep -q 'lane-demo-handoff.md' "$T/state/demo.boot.txt" || fail "boot prompt lacks handoff"
 grep -q 'start /loop' "$T/state/demo.boot.txt" || fail "boot prompt lacks /loop"
 
+# coordinator gets --remote-control once; a caller-supplied one is not duplicated; other lanes and LANESUP_NO_RC are unchanged
+mkdir -p "$T/wt/lane-lab"
+n() { echo "$1" | grep 'session: ' | grep -o -e '--remote-control' | wc -l; }
+O=$("$S" start --dry-run coordinator); [ "$(n "$O")" = 1 ] || fail "coordinator lacks one --remote-control: $O"
+echo "$O" | grep -q 'claude -n .* --remote-control .* --flag-a --flag-b' || fail "coordinator args order"
+O=$(CLAUDE_ARGS="--remote-control mine --flag-a" "$S" start --dry-run coordinator); [ "$(n "$O")" = 1 ] || fail "duplicated flag: $O"
+O=$("$S" start --dry-run lab); [ "$(n "$O")" = 0 ] || fail "lab got --remote-control: $O"
+O=$(LANESUP_NO_RC=1 "$S" start --dry-run coordinator); [ "$(n "$O")" = 0 ] || fail "opt-out ignored: $O"
+
 # coordinator boot prompt recreates the crons
 "$S" start --dry-run coordinator | grep -q 'weekly crons' || fail "coordinator prompt lacks crons"
 

@@ -15,7 +15,7 @@
 # Restart means a fresh claude process; the handoff file is the continuity. This script never sets a permission mode:
 # the owner passes flags in CLAUDE_ARGS (whitespace separated). It never uses pkill, killall or kill on foreign pids.
 # Environment (all optional): LANESUP_WT_BASE, LANESUP_COORD_DIR, LANESUP_TICK_DIR, LANESUP_STATE_DIR, CLAUDE_BIN, CLAUDE_ARGS,
-# LANESUP_APP_BIN, LANESUP_MUX_BIN, LANESUP_MAX_SECS, LANESUP_GRACE_SECS, LANESUP_POLL_SECS, LANESUP_MAX_RESTARTS, LANESUP_COORD_SESSION.
+# LANESUP_NO_RC=1 skips the automatic coordinator-only --remote-control flag. LANESUP_APP_BIN, LANESUP_MUX_BIN, LANESUP_MAX_SECS, LANESUP_GRACE_SECS, LANESUP_POLL_SECS, LANESUP_MAX_RESTARTS, LANESUP_COORD_SESSION.
 # Exit: 0 ok, 1 error or refusal, 2 usage.
 set -uo pipefail
 
@@ -60,6 +60,14 @@ set_target() { # NAME: sets NAME DIR SESSION HANDOFF AGENT and the state file pa
 	AGENT=lanesup-$NAME
 	PIDF=$STATE/$NAME.pid; WSF=$STATE/$NAME.ws; PANEF=$STATE/$NAME.pane; LAUNCHES=$STATE/$NAME.launches
 	STOPF=$STATE/$NAME.stop; RESTARTF=$TICK/$NAME.restart; BOOTF=$STATE/$NAME.boot.txt
+}
+# Coordinator only: --remote-control <session> is prepended unless CLAUDE_ARGS has one; LANESUP_NO_RC=1 opts out (owner 2026-12-17).
+effective_args() {
+	local a=${CLAUDE_ARGS:-}
+	if [ "$NAME" = coordinator ] && [ "${LANESUP_NO_RC:-0}" != 1 ]; then
+		case " $a " in *" --remote-control"*) ;; *) a="--remote-control $SESSION${a:+ $a}" ;; esac
+	fi
+	printf '%s' "$a"
 }
 loop_alive() { # pid file holds a live process whose command line is our loop
 	local p; p=$(cat "$PIDF" 2>/dev/null) || return 1
@@ -116,7 +124,7 @@ run_loop() {
 	trap '[ -z "$cpid" ] || end_claude "$cpid"; rm -f "$PIDF"' EXIT
 	trap 'exit 143' TERM INT HUP
 	local args=() reason first=1 n started now
-	[ -z "${CLAUDE_ARGS:-}" ] || read -r -a args <<<"$CLAUDE_ARGS"
+	read -r -a args <<<"$(effective_args)"
 	while :; do
 		[ ! -e "$STOPF" ] || { note_handoff "stopped on request"; break; }
 		n=$(launches_recent)
@@ -184,7 +192,7 @@ cmd_start() {
 	if [ "$dry" -eq 1 ]; then
 		say "plan for $NAME (dry run, nothing changed)"
 		echo "  dir:       $DIR"
-		echo "  session:   claude -n $SESSION ${CLAUDE_ARGS:-}"
+		echo "  session:   claude -n $SESSION $(effective_args)"
 		echo "  handoff:   $HANDOFF"
 		if [ -n "$APP" ]; then
 			echo "  app:       $APP do space.new {name:$APP_SPACE, folder:$DIR, tab:1, argv:<run loop>, focus:false} (reuse: tab.new when the space exists)"

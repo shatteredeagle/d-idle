@@ -68,7 +68,7 @@ The lab's cards reach main the same way as yours: a card-only branch that you qu
 
 ## Session start, the owner and the tick
 
-The first five commands are in `lanes/coordinator/CLAUDE.md`. The owner is reached through `docs/needs-you.md` and AskUserQuestion popups. The tick cron (`7,22,37,52 * * * *`) is session-only: recreate it with CronCreate from the handoff's tick section and confirm with CronList. Messaging between sessions: `lanes/MESSAGING.md` when present (coordinator session `didle-coordinator`).
+The first five commands are in `lanes/coordinator/CLAUDE.md`. The owner is reached through `docs/needs-you.md` and AskUserQuestion popups. The tick cron (`7,22,37,52 * * * *`) is session-only: recreate it with CronCreate from the handoff's tick section and confirm with CronList. Messaging between sessions: `lanes/MESSAGING.md` when present (coordinator session `didle-coordinator`; `supervise.sh` adds `--remote-control didle-coordinator` to the coordinator start automatically, no hand-set CLAUDE_ARGS needed; `LANESUP_NO_RC=1` opts out).
 
 ## Reconcile after merges
 
