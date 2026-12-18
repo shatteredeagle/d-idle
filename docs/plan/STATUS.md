@@ -171,8 +171,6 @@
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
-| corpseorder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
-| corpseolder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -230,14 +228,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- e008e9b5d 12-18 14:37 `Merge agent/slotwhen2: Merge branch 'main' into slotwhen2` (slotwhen2)
-- bdbb927b4 12-18 14:36 `Merge branch 'main' into slotwhen2` (-)
-- f00e007c2 12-18 14:30 `Merge agent/castlen: Merge branch 'main' into castlen` (castlen)
-- 1bd7484aa 12-18 14:28 `Merge branch 'main' into castlen` (-)
-- 0e7831708 12-18 14:28 `Merge agent/cfgpin: Merge branch 'main' into cfgpin` (cfgpin)
-- a66ed7144 12-18 14:27 `Merge branch 'main' into cfgpin` (-)
-- c181948f3 12-18 14:27 `Merge remote-tracking branch 'origin/main' into agent/castlen` (-)
-- 2bc49a290 12-18 14:23 `merge origin/main into agent/cfgpin` (-)
-- 5f03e2b3f 12-18 14:02 `Merge agent/gcdefault: Merge branch 'main' into gcdefault` (gcdefault)
-- 0dc703b33 12-18 14:01 `Merge branch 'main' into gcdefault` (-)
+- bb9adbed0 12-18 15:50 `Merge agent/deathholdfarm: Merge branch 'main' into deathholdfarm` (deathholdfarm)
+- dba786546 12-18 15:48 `Merge branch 'main' into deathholdfarm` (-)
+- 445f6c709 12-18 15:25 `Merge agent/corpseolder: Merge branch 'main' into corpseolder` (corpseolder)
+- 8bb2713cc 12-18 15:23 `Merge branch 'main' into corpseolder` (-)
+- 280129c62 12-18 15:18 `Merge remote-tracking branch 'origin/main' into agent/corpseolder` (-)
+- 8316dbe12 12-18 15:17 `Merge agent/tablecover: Merge branch 'main' into tablecover` (tablecover)
+- 646bd97ef 12-18 15:16 `Merge branch 'main' into tablecover` (-)
+- 06411e834 12-18 15:04 `Merge agent/corpseorder: Merge branch 'main' into corpseorder` (corpseorder)
+- 2b21dd1a4 12-18 15:03 `Merge branch 'main' into corpseorder` (-)
+- fa5b25846 12-18 14:53 `Merge remote-tracking branch 'origin/main' into agent/corpseorder` (-)
 <!-- statusgen:end -->

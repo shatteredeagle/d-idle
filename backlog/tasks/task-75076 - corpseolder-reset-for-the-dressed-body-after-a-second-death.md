@@ -1,10 +1,11 @@
 ---
 id: TASK-75076
 title: 'corpseolder: reset for the dressed body after a second death'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:41:00Z'
+updated_date: '2026-12-18T20:46:00Z'
 labels:
   - bot
   - bot-fix
@@ -18,6 +19,8 @@ card: "corpseolder"
 branch: agent/corpseolder
 lane: next
 verified: U
+result: merged, not verified live (offline two-class test only; the lab check is a second death followed by a reset for the older body)
+evidence: go test -p 1 ./internal/bot -run TestResetFirstForOlderDressedBody (Paladin, Sorceress; five cases each)
 owns:
   - "internal/bot/death.go"
   - "internal/bot/death_test.go"
@@ -33,5 +36,5 @@ From docs/probes/fable-review-fbrecover-2026-12-18.md (review D) and review E (f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 reset for the dressed older body, two-class test
+- [x] #1 reset for the dressed older body, two-class test
 <!-- AC:END -->
