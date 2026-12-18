@@ -1,7 +1,7 @@
 ---
 id: TASK-75029
 title: 'portalclick: find why the town portal click is dropped (portalfix AC2)'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T06:10:00Z'
