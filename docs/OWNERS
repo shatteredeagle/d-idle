@@ -150,8 +150,6 @@ cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
-cmd/d2bot/corpsewire.go  credit-runner  corpsefix
-cmd/d2bot/corpsewire_test.go  credit-runner  corpsefix
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
@@ -289,8 +287,6 @@ internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/andplan_test.go  credit-runner  sleconkit
 internal/bot/broke_test.go  credit-runner  sleconkit
-internal/bot/corpsereset.go  credit-runner  corpsefix
-internal/bot/corpsereset_test.go  credit-runner  corpsefix
 internal/bot/earlyroute.go  credit-runner  sleconkit
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  stage2
@@ -311,7 +307,6 @@ internal/bot/task_test.go  credit-runner  sleconkit
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
-internal/combat  credit-runner  skillkey
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  credit-runner  auraA

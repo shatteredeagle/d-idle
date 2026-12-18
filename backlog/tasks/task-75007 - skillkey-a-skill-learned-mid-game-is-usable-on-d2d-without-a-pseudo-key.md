@@ -1,10 +1,11 @@
 ---
 id: TASK-75007
 title: 'skillkey: a skill learned mid-game is usable on d2d without a pseudo key'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T00:03:00Z'
+updated_date: '2026-12-18T00:45:00Z'
 labels:
   - bot
   - bot-fix
