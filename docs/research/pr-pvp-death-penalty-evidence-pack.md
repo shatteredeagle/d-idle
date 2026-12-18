@@ -1,0 +1,105 @@
+# PR candidate evidence pack: no experience penalty when a player or a player's monster kills (candidate, phase 1)
+
+> status: current, 2026-12-17 (card pvpdeath, TASK-74987, Sonnet; phase 1: claim, chain, differential and parent counts; no d2d fix written). Found by the independent verifier of the death-corpse claim ([pr-death-corpse-verifier-r2.md](pr-death-corpse-verifier-r2.md), finding 2; [pr-death-corpse-evidence-pack.md](pr-death-corpse-evidence-pack.md) section 10.1). The numbers below are V run by this card in the emulator on the worker host (game.exe 1.14d's real code against d2d), no live game, nice 19 through the process wrapper, one job at a time. Fork work is on the private remote only; nothing is posted.
+
+PROOF: incomplete
+
+Reason: the claim and its parent counts are proved on the oracle; the d2d fix is not written, so there is no "claim 0" run; no independent verifier, no pr_guard / presubmit / ctest of a fix branch, no "nothing else moved" gate (needs two players in the scenario runner: U). Section 7 lists what is missing.
+
+## 1. The claim (one sentence)
+
+In game.exe, `FUN_00535ab0` takes no experience penalty (it never runs `FUN_005359f0`) when the killer unit is a player or a monster whose owner is a player; d2d's `World::death_penalty` takes the experience and sets `exp_lost` (the corpse's share) on those deaths too.
+
+## 2. The exact condition (game.exe `FUN_00535ab0`, V read: `disasm.py 535ab0`)
+
+```
+00535abf  call 0x5357d0          ; the gold half always runs first
+00535ac4  test edi, edi          ; edi = the killer unit
+00535ac6  je   0x535add          ; no killer: run the experience
+00535ac8  cmp  dword ptr [edi], 0
+00535acb  je   0x535ae5          ; killer is a player unit (type 0): SKIP the experience
+00535acd  mov  ecx, edi
+00535acf  call 0x58f0d0          ; the killer's owner
+00535ad4  test eax, eax
+00535ad6  je   0x535add          ; no owner: run the experience
+00535ad8  cmp  dword ptr [eax], 0
+00535adb  je   0x535ae5          ; owner is a player unit: SKIP
+00535add  push esi / mov eax, ebx / call 0x5359f0   ; the experience penalty
+```
+
+| Killer | game.exe | d2d (upstream `a1d3292c4`, V read of `travel.cpp`) | Tag |
+|---|---|---|---|
+| none (null) | runs the experience | runs it | V read; V run (0 of 120,000 differ) |
+| a monster with no owner | runs it | runs it | V read; V run (0 of 120,000 differ) |
+| a player (unit type 0), another player | **skips** | runs it | V read; V run (parent below) |
+| a monster whose owner is a player (a pet, a summon, a hireling-like owned unit) | **skips** | runs it (`by_player` is computed after the experience block) | V read; V run |
+| the dying player's own unit (type 0) | **skips** (the test is on the type word only) | runs it | V read; V run; whether d2d can produce such a death is U |
+| a monster whose owner is a monster (an owner of type 1) | runs it (`[eax]` is not 0) | runs it | V read only (not in the oracle) |
+| a party member / hostile flags | not tested here: the test is the killer's type, not the party | not applicable | V read |
+
+`FUN_0058f0d0` (the owner lookup, V read): for a unit of type 1 it follows monster data `+0x14` then `+0x28` to a (type, id) pair and returns the unit found by `FUN_00552f60`; for a unit of any other type, or with no owner record, it returns 0. The gold half already follows the killer: upstream main has `d5b52a012` "a PvP death drops the loss and keeps the rest (FUN_005357d0)" (V read, `git log` of the upstream remote), and `World::death_penalty` computes `by_player` for the gold from `killer.kind == 0 && killer.id != actor->id` or a player owner (`Fight::pet_owner`). That flag excludes the dying player itself; the experience test in game.exe does not.
+
+## 3. Upstream state (V read, `git fetch` of the upstream remote, read-only)
+
+Upstream `a1d3292c4` (2026-12-17): `World::death_penalty` still runs the experience block first, unconditionally (the text of the function on that ref begins with `actor->exp_lost = 0;` and the loss, before `by_player`). `git log` of the upstream remote finds the gold-side PvP commit above and nothing that skips the experience. No merged or open PR for this known to me (the open ones are #1142 and #1143, ours, about other claims; U for pull requests I cannot list: `gh pr list --repo psi29a/d2decomped --search "death penalty"` is the check, not run).
+
+## 4. The differential (oracle extension, fork branch `fid/pvp-death-exp-r1`, tip `4387e4e0f`, on the private remote)
+
+Built on `fid/death-corpse-exp-r3` (the death-corpse oracle, #1143), one commit by the owner identity: the killer argument of `tools/emu/death_penalty.py game` and of `build/tests/test_death_penalty --death-penalty CASES KILLER` takes the same number on both sides: 0 none, 1 a monster without owner, 2 another player, 3 a monster a player owns, 4 the dying player itself. Game side: the killer pointer is a null, a type-1 block, a type-0 block, the same type-1 block with `FUN_0058f0d0` hooked to return a type-0 block, or the dying unit; hooked otherwise as before (`FUN_00535510`, `FUN_005531c0`, `FUN_005391e0`). d2d side: `World::death_penalty` itself, with `actor->killer` set to `{1, id}` (kinds 1, 3), `{0, other id}` (2) or `{0, own id}` (4), and for kind 3 a pet with that monster id on the dying hero's list (`Fight::pet_owner` finds it).
+
+Commands (in `tools/emu` of the branch; the d2d binary built from it; `cases1.tsv` is `death_penalty.py gen 120000 1`, 120,000 cases: classes 0..6, difficulties, levels 1..99, experience from the level's start; the same file for every kind):
+
+```sh
+set -o pipefail
+for k in 0 1 2 3 4; do
+  uv run python death_penalty.py game cases.tsv $k > game_k$k.tsv
+  ../../build/tests/test_death_penalty --death-penalty cases.tsv $k | grep -E '^c[0-9]+( -?[0-9]+){6}$' > d2d_k$k.tsv
+  diff game_k$k.tsv d2d_k$k.tsv | grep -c '^<'          # rows that differ
+done
+```
+
+### Parent counts (V run; the d2d side is the unchanged parent, upstream main plus the death-corpse commits)
+
+| Killer kind | Cases | Rows differing (all columns) | Rows differing in the experience column | Rows differing in the corpse's told experience | Rows where game.exe tells the corpse > 0 | Rows where d2d tells it > 0 |
+|---|---|---|---|---|---|---|
+| 0 none | 120,000 | 0 | 0 | 0 | 62,315 | 62,315 |
+| 1 monster, no owner | 120,000 | 0 | 0 | 0 | 62,315 | 62,315 |
+| 2 another player | 120,000 | 108,138 | 62,393 | 62,315 | **0** | 62,315 |
+| 3 monster owned by a player | 120,000 | 108,138 | 62,393 | 62,315 | **0** | 62,315 |
+| 4 the dying player itself | 120,000 | 70,172 | 62,393 | 62,315 | **0** | 62,315 |
+
+So game.exe tells the corpse nothing on all 120,000 deaths of kinds 2 to 4 and leaves the experience alone; d2d takes it in 62,393 of them (every case where the penalty applies: the Nightmare and Hell deaths with a loss) and tells the corpse in 62,315. The same 62,315 rows are the ones where both sides agree for kinds 0 and 1 (the claim of #1143 is in the parent, so those rows are 0 differing). The pins of the test (no argument) pass on this tree.
+
+**Harness limit (disclosed, not a deviation).** The gold column differs in 90,442 rows of kinds 2 and 3 and in none of kind 4. Cause (V read of the numbers: gold lost and the pile agree, 0 differing, only the purse left differs): on a player kill game.exe's `FUN_00535510` takes the dropped loss off the purse itself, and the oracle hooks that function (it only records the amount), so the game side keeps the whole purse. This is an artifact of the hook, not a d2d deviation (upstream `d5b52a012` and the bot-free pins already cover the PvP gold). Phase 2 must either make the hook subtract the amount or compare only the experience columns for kinds 2 to 4; the experience columns are what this claim is about.
+
+## 5. The planned fix in d2d (in words; not written)
+
+In `World::death_penalty` (`components/game/world/travel.cpp`): decide first whether the killer is a player or a player's monster, for the experience with game.exe's test (the killer's type is 0, whoever it is, the dying player included, or the killer's owner is a player: `Fight::pet_owner`), and run the experience block (loss, `exp_lost`, the new experience) only when it is not. When it is, `exp_lost` stays 0, so the corpse (`make_corpse`) is told nothing. Keep the gold half exactly as it is (its own flag excludes the dying player). One claim, one commit for the rule plus pins (a player kill, a pet kill, a monster with no owner), on top of the oracle commit; the death-corpse claim (#1143) is a different claim and a different PR, so this one is posted after it is merged, or rebased on it.
+
+## 6. Chain links
+
+| # | Link | Tag |
+|---|---|---|
+| L1 | the skip condition in `FUN_00535ab0` (killer type 0, or owner type 0) | V read (disassembly above) and V run (kinds 2 to 4: 0 of 120,000 told) |
+| L2 | `FUN_0058f0d0` returns a unit of type 0 for a pet of a player | V read; the oracle hooks it, so the real lookup is not run (U for the lookup itself; the pet's owner record is the game's, outside this claim) |
+| L3 | d2d's `Fight::pet_owner` finds the owner of a pet for the killer id | V read (`fight/tick.cpp`), used on the d2d side of kind 3 |
+| L4 | the parent d2d takes the experience on these deaths | V run (parent counts above) |
+| L5 | d2d can produce a death with a player killer or a pet killer | V read (`test_pvp_world.cpp` builds `killer.kind == 0`; the slain message names a pet's owner); in a live game it needs two players (PvP) or a hostile owner's pet |
+| L6 | a death by the player's own unit (kind 4) can happen in d2d | U (no source found; the fix follows game.exe's type test regardless) |
+| L7 | other callers of the experience block | V read: `World::death_penalty` is the only d2d caller (`tick.cpp:713`) |
+
+## 7. What is missing for `PROOF: complete`
+
+1. The fix commit and the "claim 0" run: the five kinds, 120,000 cases (and a second seed), experience columns for kinds 2 to 4, all columns for 0 and 1; the gold hook limit above resolved (hook subtracts the pile, or the columns are masked); mutants of the new condition (drop the owner test; drop the player test; include or exclude the self case; run the block before the test).
+2. `pr_guard`, `presubmit --quick` (baseline gcc `test_d2s` FAIL only), the death-penalty ctest target, and a whole ctest once.
+3. An independent verifier report on the fix branch (own harness).
+4. A "nothing else moved" gate: the scenario runner needs two player heroes (one kills the other, or a pet kills its owner's enemy player); the lab record `docs/probes/sr-gate-monster-block-death-corpse.md` used one hero. Lab/runner card draft below (U whether the world tier can place a second hero).
+5. The spacing check (open PR count) and the decision whether this waits for #1143.
+
+**Lab/runner card draft (not run).** Title `pvpgate: nothing else moved when a player kills a player`. Scenario: a world-tier file with two heroes (or a hero and a hostile player the loader can create), the first kills the second inside a band where the parent would take experience (Nightmare, experience just over a level start), 600 ticks. Expected: the base binary and the fix binary identical up to the death; at the death only the section that holds the experience lost and the corpse record differs, and the dying hero's experience is unchanged in the fix binary; a monster kill file stays identical in both. Evidence line: the binaries' commits, the file names, the `H` / event differences and the first differing tick. If the loader cannot place a second hero, a pet-kill file (a hero whose pet is a hostile player's) is the fallback; if neither can be set up the card needs a loader change first.
+
+## 8. Bot findings and matrix
+
+None for the bot: the bot never fights players in its builds; a PvP death is not modelled in `internal/` (U: not grepped for this pack). Proposed matrix row (combat, death): `death experience penalty | game.exe: skipped when the killer is a player or a player-owned monster (FUN_00535ab0 0x535ac4..0x535adb) | d2d: taken on every death, deviation open (parent: 62,393 of 120,000 cases take experience that game.exe leaves), oracle on fid/pvp-death-exp-r1, PROOF incomplete`.
+
+Proposed row for the pack inventory (shared file, not edited by this card): `PvP / pet death: experience penalty skipped | fid/pvp-death-exp-r1 (oracle only, tip 4387e4e0f; fix not written) | readiness: claim and parent counts V run; fix, verifier and a two-player gate missing`.
