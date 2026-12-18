@@ -178,6 +178,8 @@
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | nestedclear | proposed | - | `internal/bot/failfight.go`<br>`internal/combat/fight.go`<br>`internal/bot/nestedclear_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
+| readlean2 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/parse.go`<br>`internal/d2dsrc/jsonx.go`<br>`internal/d2dctl/readlean2_bench_test.go` | - |
+| srt6 | proposed | - | `docs/probes/sr-p5-t6-divergence.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -234,14 +236,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 0b4149ede 12-18 11:34 `Merge agent/srt6: Merge branch 'main' into srt6` (srt6)
+- db0cccbf3 12-18 11:33 `Merge branch 'main' into srt6` (-)
+- e5231a5b1 12-18 11:21 `Merge agent/softleave: Merge branch 'main' into softleave` (softleave)
+- e5084e9aa 12-18 11:20 `Merge branch 'main' into softleave` (-)
+- 62a64c8fa 12-18 11:19 `Merge agent/board-1218p: Merge branch 'main' into board-1218p` (board-1218p)
+- 183216e92 12-18 11:18 `Merge branch 'main' into board-1218p` (-)
+- dd506d9b2 12-18 11:04 `Merge branch 'main' into softleave` (-)
 - 5eea815a6 12-18 11:04 `Merge agent/board-1218o: Merge branch 'main' into board-1218o` (board-1218o)
 - 6e9459cea 12-18 11:02 `Merge branch 'main' into board-1218o` (-)
 - 741736027 12-18 10:51 `Merge agent/corpsebook: Merge branch 'main' into corpsebook` (corpsebook)
-- 304c93ee8 12-18 10:49 `Merge branch 'main' into corpsebook` (-)
-- da3afd6e6 12-18 10:43 `Merge agent/andyzst: Merge branch 'main' into andyzst` (andyzst)
-- 7d036a1f7 12-18 10:43 `Merge agent/nopotion: Merge branch 'main' into nopotion` (nopotion)
-- 7d7f1ebae 12-18 10:41 `Merge branch 'main' into andyzst` (-)
-- c15deded1 12-18 10:41 `Merge branch 'main' into nopotion` (-)
-- 1389e9543 12-18 10:39 `Merge agent/sr-p5-proof: Merge branch 'main' into sr-p5-proof` (sr-p5-proof)
-- 65c314c73 12-18 10:39 `Merge agent/board-1218n: Merge branch 'main' into board-1218n` (board-1218n)
 <!-- statusgen:end -->
