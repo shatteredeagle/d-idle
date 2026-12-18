@@ -173,7 +173,7 @@
 | readlean | queued | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | guardexitloop | queued | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
-| nestedclear | queued | - | `internal/bot/failfight.go`<br>`internal/combat/fight.go`<br>`internal/bot/nestedclear_test.go` | - |
+| nestedclear | queued | - | `internal/bot/failfight.go`<br>`internal/combat/fight.go`<br>`internal/bot/nestedclear_test.go`<br>`internal/bot/yield.go`<br>`internal/combat/nestguard_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | readlean2 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/parse.go`<br>`internal/d2dsrc/jsonx.go`<br>`internal/d2dctl/readlean2_bench_test.go` | - |
 | seedssorc3 | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
@@ -237,7 +237,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 258f01e0d 12-18 12:44 `Merge agent/nestedclear: Merge branch 'main' into nestedclear` (nestedclear)
 - fb6ed2d95 12-18 12:44 `Merge agent/sellonce: Merge branch 'main' into sellonce` (sellonce)
+- 0dbc9c3ed 12-18 12:41 `Merge branch 'main' into nestedclear` (-)
 - 582202c81 12-18 12:41 `Merge branch 'main' into sellonce` (-)
 - b44d63db4 12-18 12:39 `Merge agent/seedssorc3: Merge branch 'main' into seedssorc3` (seedssorc3)
 - 46522440e 12-18 12:37 `Merge branch 'main' into seedssorc3` (-)
@@ -245,6 +247,4 @@
 - 1662a92a0 12-18 12:36 `Merge branch 'main' into immuneanswer` (-)
 - 895786fb8 12-18 12:31 `Merge agent/readlean: Merge branch 'main' into readlean` (readlean)
 - 0283dbf46 12-18 12:30 `Merge branch 'main' into readlean` (-)
-- 5b6c8d4e2 12-18 12:19 `Merge agent/guardexitloop: Merge branch 'main' into guardexitloop` (guardexitloop)
-- df52cb04f 12-18 12:17 `Merge branch 'main' into guardexitloop` (-)
 <!-- statusgen:end -->
