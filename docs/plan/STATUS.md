@@ -232,14 +232,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a4be9d19e 12-18 13:30 `Merge agent/memprofrate: memprofrate: card text without the lab path` (memprofrate)
+- 8daaea3c5 12-18 13:26 `Merge remote-tracking branch 'origin/main' into agent/memprofrate` (-)
 - ddcb20153 12-18 12:44 `Merge agent/readlean2: Merge branch 'main' into readlean2` (readlean2)
 - 63e65f3c5 12-18 12:44 `Merge agent/memprofrate: Merge branch 'main' into memprofrate` (memprofrate)
 - 258f01e0d 12-18 12:44 `Merge agent/nestedclear: Merge branch 'main' into nestedclear` (nestedclear)
 - fb6ed2d95 12-18 12:44 `Merge agent/sellonce: Merge branch 'main' into sellonce` (sellonce)
-- 262f59960 12-18 12:41 `Merge branch 'main' into readlean2` (-)
 - 10bc5eea3 12-18 12:41 `Merge branch 'main' into memprofrate` (-)
+- 262f59960 12-18 12:41 `Merge branch 'main' into readlean2` (-)
 - 0dbc9c3ed 12-18 12:41 `Merge branch 'main' into nestedclear` (-)
 - 582202c81 12-18 12:41 `Merge branch 'main' into sellonce` (-)
-- b44d63db4 12-18 12:39 `Merge agent/seedssorc3: Merge branch 'main' into seedssorc3` (seedssorc3)
-- 46522440e 12-18 12:37 `Merge branch 'main' into seedssorc3` (-)
 <!-- statusgen:end -->
