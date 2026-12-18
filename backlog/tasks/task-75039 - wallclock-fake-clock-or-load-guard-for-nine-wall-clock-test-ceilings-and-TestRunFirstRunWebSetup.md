@@ -1,10 +1,13 @@
 ---
 id: TASK-75039
-title: 'wallclock: fake clock or load guard for nine wall-clock test ceilings, and TestRunFirstRunWebSetup'
-status: Proposed
+title: >-
+  wallclock: fake clock or load guard for nine wall-clock test ceilings, and
+  TestRunFirstRunWebSetup
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T09:27:00Z'
+updated_date: '2026-12-18T10:27:00Z'
 labels:
   - bot
   - chore
