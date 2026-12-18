@@ -32,5 +32,5 @@ From docs/probes/fable-review-fbloops-2026-12-18.md (review B, branch agent/fblo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 same plan/reasons before and after for two classes; guard-look benchmark
+- [x] #1 same plan/reasons before and after for two classes; guard-look benchmark
 <!-- AC:END -->
