@@ -22,13 +22,24 @@ type YieldDeps struct {
 	StaleRounds int
 	// MaxRounds is the hard cap of one hand-over in rounds of Timeout; 0 = yieldMaxRounds (knob bot.yieldMaxRounds).
 	MaxRounds int
+	// Now is the clock of the refusal hold; nil = time.Now.
+	Now func() time.Time
 }
 
 // Defaults of the hand-over when the wiring gives none: the numbers before card engagefix (2 stale rounds, 10 rounds).
 const (
 	yieldStaleRounds = 2
 	yieldMaxRounds   = 10
+	// yieldRefusedHold: after the fighter refused a hand-over (a fight already runs inside a fight) the hook does not
+	// call it again for this long (card nestedclear: 544 refusals in one run, three within 4 ms).
+	yieldRefusedHold = 2 * time.Second
 )
+
+// nestedRefused reports the combat sentinel for a refused nested fight without importing combat.
+func nestedRefused(err error) bool {
+	var r interface{ NestedRefused() bool }
+	return errors.As(err, &r) && r.NestedRefused()
+}
 
 // remaining counts the living, non-friendly monsters within the clear radius of the player and adds up their life
 // percent (100 when the game gave none), so a fight against one big monster that is losing life counts as progress.
@@ -66,7 +77,15 @@ func PackYield(d YieldDeps) func(ctx context.Context, near []d2.Unit) error {
 	if d.MaxRounds <= 0 {
 		d.MaxRounds = yieldMaxRounds
 	}
+	now := d.Now
+	if now == nil {
+		now = time.Now
+	}
+	var heldUntil time.Time
 	return func(ctx context.Context, near []d2.Unit) error {
+		if now().Before(heldUntil) {
+			return nil
+		}
 		snap, err := d.Snapshot()
 		if err != nil || snap == nil || snap.Player == nil || snap.Player.InTown() {
 			return nil
@@ -93,6 +112,10 @@ func PackYield(d YieldDeps) func(ctx context.Context, near []d2.Unit) error {
 			err = d.Clear(ctx, d.Radius, d.Timeout)
 			if cerr := ctx.Err(); cerr != nil {
 				return cerr
+			}
+			if nestedRefused(err) {
+				heldUntil = now().Add(yieldRefusedHold)
+				return nil
 			}
 			if err != nil && !errors.Is(err, context.DeadlineExceeded) {
 				return err
