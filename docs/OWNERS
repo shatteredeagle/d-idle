@@ -209,6 +209,7 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
+docs/knobs.md  credit-runner  sldrink
 docs/knobs.md  credit-runner  sleconloot
 docs/knobs.md  credit-runner  stage2
 docs/merc-revive.md  credit-runner  mercplayer
@@ -302,6 +303,7 @@ internal/bot/runner.go  credit-runner  stage2
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
+internal/combat  credit-runner  sldrink
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/bandhealth.go  credit-runner  bandhealth
@@ -319,6 +321,7 @@ internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/env  credit-runner  sldrink
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  sleconloot
