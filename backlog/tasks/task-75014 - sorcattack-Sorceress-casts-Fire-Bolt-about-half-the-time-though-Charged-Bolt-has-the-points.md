@@ -1,10 +1,13 @@
 ---
 id: TASK-75014
-title: 'sorcattack: Sorceress casts Fire Bolt about half the time though Charged Bolt has the points'
-status: Proposed
+title: >-
+  sorcattack: Sorceress casts Fire Bolt about half the time though Charged Bolt
+  has the points
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T02:07:00Z'
+updated_date: '2026-12-18T03:01:00Z'
 labels:
   - bot
   - bot-fix

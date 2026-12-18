@@ -297,7 +297,6 @@ internal/bot/runner.go  credit-runner  stage2
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
-internal/combat  credit-runner  sorcattack
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/bandhealth.go  credit-runner  bandhealth
