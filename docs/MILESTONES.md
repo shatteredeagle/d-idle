@@ -48,12 +48,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1188 | 697 | 3 | 2 | 404 | 0 | 82 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 8 | 0 | 20 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
+| m-21 Bot core and arbiter | 170 | 125 | 0 | 0 | 36 | 0 | 6 | 74% | 2026-12-17 | 33 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
 | m-14 Proving Ground and lab | 141 | 116 | 0 | 0 | 19 | 0 | 4 | 82% | 2026-12-16 | 24 | TASK-1632 sweepnight, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
 | m-23 Lab ops and tooling | 70 | 53 | 0 | 0 | 15 | 0 | 2 | 76% | 2026-12-16 | 6 | TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-10 Backlog and merge tooling | 101 | 78 | 0 | 0 | 18 | 0 | 5 | 77% | 2026-12-15 | 16 | TASK-74501 areadec-07, TASK-74485 laneimports, TASK-74487 lane3-bot |
 | m-15 Town and economy | 70 | 48 | 0 | 1 | 11 | 0 | 6 | 69% | 2026-12-14 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
-| m-21 Bot core and arbiter | 169 | 125 | 0 | 0 | 36 | 0 | 5 | 74% | 2026-12-14 | 33 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 3 | 0 | 22 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 49 | 0 | 0 | 5 | 0 | 0 | 83% | 2026-12-13 | 18 | - |
 | m-13 Dark ledger | 35 | 13 | 0 | 0 | 0 | 17 | 0 | 37% | 2026-12-12 | 22 | - |
