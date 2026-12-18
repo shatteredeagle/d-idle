@@ -359,7 +359,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.potionBurstN | 5 | 0..12 | count | 12 | 2 | Life drinks within bot.potionBurstSec that turn the next drink into a town portal while bot.potionBurstHostiles or more hostiles are near and a portal exists. 0 turns the rule off. Seed 13 drank 11 potions in about 17 s and then died. |
 | bot.potionBurstSec | 20 | 5..60 | s | 60 | 2 | Window in which the life drinks are counted. |
 | bot.potionBurstHostiles | 3 | 1..8 | count | 8 | 1 | Hostiles within the fight radius the potion burst rule needs before it retreats. |
-| bot.povertyTier | 0 | 0..2 | tier | 2 | 4 | Gear tier bought after an abandoned corpse: 0 is the cheapest viable weapon and armor, potions first. |
+| bot.povertyTier | 0 | 0..2 | tier | 2 | 5 | Gear tier bought after an abandoned corpse: 0 is the cheapest viable weapon and armor, potions first. |
 | bot.goldFloor | 2000 | 0..2000 | gold | 0 | 7 | Gold town visits must not spend, kept to rebuy gear after a death. |
 | bot.pointsRetrySec | 30 | 30..300 | s | 300 | 2 | Wait before spending stat and skill points again after an attempt that did not finish. Longer leaves points unspent. |
 | bot.gearCheckSec | 60 | 60..600 | s | 600 | 1 | Minimum time between gear passes in town (equip better items, shop). Longer wears worse gear for longer. |
@@ -369,6 +369,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | bot.sellMinItems | 4 | 4..12 | items | 12 | 3 | Sellable pack items that justify a town trip for a character without gold. Higher carries loot longer. |
 | bot.difficultyBanMin | 60 | 60..600 | min | 600 | 3 | Minutes the bot stays in its difficulty after a switch to the next one did not happen. |
 | bot.savePointMin | 20 | 0..120 | min | 20 | 2 | Minutes in one game before the bot, in town and idle, saves and re-enters it (a crash loses what came after the last save); 0 is off. |
+| bot.corpseResetFirst | 1 | 0..1 | switch | 1 | 1 | 1: after a death, with a corpse worth fetching and a backend that can start a fresh game and click the corpse in town, the bot respawns, resets, takes the corpse in town and only then does the chores; no field corpse run and no poverty plan before the pickup. A pickup that finds nothing falls back to one poverty rebuild. 0 keeps the original order (chores, field corpse run, then the reset). Card corpseorder. |
 | bot.saveAtSplit | 1 | 0..1 | switch | 1 | 1 | 1 writes the character file through d2d's save verb when a quest split fires (no restart, no state change), so a split snapshot is exact; 0 is off. Needs a d2d control channel. |
 | bot.savePointInPlace | 0 | 0..1 | switch | 0 | 1 | [dark-launch] 1 makes a due save point write the character file through d2d's save verb and stay in the game (no Save and Exit, no re-entry); 0 keeps the relaunch. Needs a d2d control channel, else the relaunch runs. |
 | bot.savePointCapMin | 0 | 0..240 | min | 0 | 2 | [dark-launch] Adaptive spacing: the age at which a save point is due whatever the xp at risk. Works only with bot.savePointRiskPct above 0 and a value above bot.savePointMin; 0 is off. |
