@@ -222,6 +222,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4bd401a32 12-18 04:01 `Merge agent/castguard: Merge branch 'main' into castguard` (castguard)
+- aa693c730 12-18 04:00 `Merge branch 'main' into castguard` (-)
 - 1ee1322c7 12-18 04:00 `Merge agent/board-1218e: board-1218e: close d2botprof, portalclick to Verify` (board-1218e)
 - 1083f6a73 12-18 03:56 `Merge agent/d2botprofdoc: Merge branch 'main' into d2botprofdoc` (d2botprofdoc)
 - de3f1a121 12-18 03:55 `Merge branch 'main' into d2botprofdoc` (-)
@@ -230,6 +232,4 @@
 - defb8d399 12-18 03:24 `Merge branch 'main' into d2botprof` (-)
 - fa76ed2ee 12-18 02:30 `Merge agent/portalgate: Merge branch 'main' into portalgate` (portalgate)
 - 4e6530b64 12-18 02:29 `Merge branch 'main' into portalgate` (-)
-- 0bd0a1d89 12-18 02:27 `Merge agent/board-1218c: board-1218c: stdmissing card` (board-1218c)
-- 45b586afb 12-18 01:55 `Merge agent/portalcopy: Merge branch 'main' into portalcopy` (portalcopy)
 <!-- statusgen:end -->
