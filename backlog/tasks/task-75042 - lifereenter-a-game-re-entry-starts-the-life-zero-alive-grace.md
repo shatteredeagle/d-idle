@@ -1,0 +1,36 @@
+---
+id: TASK-75042
+title: 'lifereenter: a game re-entry starts the life-zero-alive grace'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T11:47:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-bot
+milestone: m-21
+dependencies: []
+priority: medium
+ordinal: 69010000
+card: "lifereenter"
+branch: agent/lifereenter
+lane: next
+verified: U
+owns:
+  - "internal/bot/invariants.go"
+  - "internal/bot/invariants_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+From lane-bot's read of Paladin dmgfix 3005 (lab run dir DMG/level.fresh-andariel-b-dmgfix-3005/out, bot.log, 2026-12-18 06:03): after a death (06:03:04) the bot reset the game via farmreset.go:283 ('new game requested'), re-entered at 06:03:14.7 with stats and items not read yet ('zone entry life 0/84', worn set empty), and life-zero-alive hit at 06:03:17 (3 s). The 20 s grace (lifeZeroRespawnGrace, game clock, starts at the last dead tick) cannot cover it: a longer constant only moves the miss. Fix: treat a game (re)entry as a grace start: on the arrival after a relaunch/new game reset m.zeroSince and set m.deadAt = f.now, or gate the row on stats loaded (worn set non-empty or maxLife read this entry). Tests, two builds: a respawn-free re-entry with life 0 for 3 s must not hit; a living hero at life 0 for 3 s mid-game must still hit; the existing respawn test stays. Done when the tests pass (say verified live or not).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 re-entry grace, two-build tests: re-entry no hit, mid-game life 0 still hits
+<!-- AC:END -->
