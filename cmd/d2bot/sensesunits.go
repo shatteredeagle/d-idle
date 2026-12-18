@@ -52,12 +52,14 @@ func (s unitSource) Units() []senses.Unit {
 		return nil
 	}
 	out := make([]senses.Unit, 0, len(snap.Monsters))
+	// One pass for the whole snapshot: FriendlyWhyOf rebuilt this map for every monster (quadratic in the monster count).
+	friends := combat.Friendlies(snap, s.Cat)
 	for _, m := range snap.Monsters {
 		if !m.Alive() {
 			continue
 		}
 		u := senses.Unit{ID: m.ID, X: m.X, Y: m.Y, Class: m.Class}
-		why, friendly := combat.FriendlyWhyOf(snap, m, s.Cat)
+		why, friendly := friends[m.ID]
 		switch {
 		case friendly && (why == combat.WhyNPC):
 			u.Kind = senses.KindNPC

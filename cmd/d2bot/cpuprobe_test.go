@@ -8,6 +8,7 @@ import (
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2/fake"
 	"d2lod-bot/internal/telemetry"
 )
 
@@ -152,6 +153,37 @@ func TestDisplayFrameUnchanged(t *testing.T) {
 						t.Fatalf("class %v cat %v round %d snap %d: frame differs\n got %+v\nwant %+v", class, cat != nil, round, i, got, want)
 					}
 				}
+			}
+		}
+	}
+}
+
+// BenchmarkUnitSourceUnits is the minimap unit list (2 Hz, senses.tier on) over the same fight-sized snapshot.
+func BenchmarkUnitSourceUnits(b *testing.B) {
+	s := busySnap(d2.Sorceress)
+	us := unitSource{Read: &fake.Reader{Snap: s}, Cat: unitCat()}
+	b.ReportAllocs()
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		_ = us.Units()
+	}
+}
+
+// TestFriendsOncePerSnapshotMatchesPerUnit: the one Friendlies map that unitSource.Units now builds answers every unit
+// as combat.FriendlyWhyOf did one by one, including owner chains and minion state, for two classes.
+func TestFriendsOncePerSnapshotMatchesPerUnit(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		s := busySnap(class)
+		s.Monsters = append(s.Monsters,
+			d2.Unit{ID: 7001, Type: d2.TypeMonster, Class: 5, Mode: d2.MonModeStand, OwnerID: s.Player.ID},
+			d2.Unit{ID: 7002, Type: d2.TypeMonster, Class: 6, Mode: d2.MonModeStand, OwnerID: 7001, OwnerType: 1},
+			d2.Unit{ID: 7003, Type: d2.TypeMonster, Class: 271, Mode: d2.MonModeStand})
+		cat := unitCat()
+		friends := combat.Friendlies(s, cat)
+		for _, m := range s.Monsters {
+			w, ok := combat.FriendlyWhyOf(s, m, cat)
+			if gw, gok := friends[m.ID]; gw != w || gok != ok {
+				t.Fatalf("class %v unit %d: map says %v,%v, FriendlyWhyOf %v,%v", class, m.ID, gw, gok, w, ok)
 			}
 		}
 	}
