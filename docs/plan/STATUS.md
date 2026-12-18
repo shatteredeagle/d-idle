@@ -164,6 +164,22 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
+| d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
+| d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
+| replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
+| pacecpu | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
+| sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
+| slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
+| safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
+| nopotion | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/crowd.go` | - |
+| gcfacts | proposed | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
+| memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
+| readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
+| stallwin | queued | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
+| andyzst | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/levelfresh.sh` | - |
+| corpsebook | proposed | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
+| guardexitloop | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
+| softleave | proposed | - | `internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/bot/failfight.go`<br>`internal/combat/softleave_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -220,14 +236,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- cd1db3743 12-18 07:03 `Merge agent/lifereenter: Merge branch 'main' into lifereenter` (lifereenter)
-- 2b7c309f0 12-18 07:01 `Merge branch 'main' into lifereenter` (-)
-- 623a4ee65 12-18 06:51 `Merge agent/dmgresult: dmgresult: Paladin dmgunits six-pair result record` (dmgresult)
-- 53ec6afbd 12-18 05:18 `Merge agent/presetreach: Merge branch 'main' into presetreach` (presetreach)
-- 1871b8203 12-18 05:16 `Merge branch 'main' into presetreach` (-)
-- a380c7ee3 12-18 05:05 `Merge agent/wallclock: Merge branch 'main' into wallclock` (wallclock)
-- cc5ea638d 12-18 05:03 `Merge branch 'main' into wallclock` (-)
-- 1563ad5ef 12-18 04:44 `Merge agent/board-1218f: Merge branch 'main' into board-1218f` (board-1218f)
-- eb3486092 12-18 04:42 `Merge branch 'main' into board-1218f` (-)
-- b7cbf591b 12-18 04:31 `Merge agent/d2botgc2: Merge branch 'main' into d2botgc2` (d2botgc2)
+- d2074bef3 12-18 10:36 `Merge agent/board-1218m: Merge branch 'main' into board-1218m` (board-1218m)
+- be89f1162 12-18 10:34 `Merge branch 'main' into board-1218m` (-)
+- ed843944e 12-18 10:33 `Merge agent/stallwin: Merge branch 'main' into stallwin` (stallwin)
+- db48cdc3e 12-18 10:31 `Merge branch 'main' into stallwin` (-)
+- dad648a4c 12-18 10:18 `Merge agent/replanboard: Merge branch 'main' into replanboard` (replanboard)
+- f35b7b515 12-18 10:16 `Merge branch 'main' into replanboard` (-)
+- 2a5f455c8 12-18 10:13 `Merge agent/board-1218l: Merge branch 'main' into board-1218l` (board-1218l)
+- c9c944317 12-18 10:13 `Merge agent/fbrecover: Merge branch 'main' into fbrecover` (fbrecover)
+- e55d98d5b 12-18 10:13 `Merge agent/board-1218k: Merge branch 'main' into board-1218k` (board-1218k)
+- 559caff20 12-18 10:13 `Merge agent/fblab: Merge branch 'main' into fblab` (fblab)
 <!-- statusgen:end -->

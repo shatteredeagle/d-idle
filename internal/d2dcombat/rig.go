@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"sync"
 	"time"
 
 	"d2lod-bot/internal/bot"
@@ -108,13 +109,43 @@ func Attach(ctx context.Context, e *env.Env, nv *nav.Navigator, ctl *d2dinput.Co
 	// per-sleep cost is unchanged. Monsters come from the backend reader, friends are filtered as combat does.
 	cat := combat.NewCatalog(e.Data)
 	r.Meter = &Meter{C: ctl.C, Ctx: ctx, Clk: e.Clock, Off: true, Mons: e.Snapshot,
-		Hostile: func(s *d2.Snapshot, u d2.Unit) bool { return !combat.IsFriendly(s, u, cat) }}
+		Hostile: hostileFn(cat)}
 	ce.Clock = r.Meter
 	r.Fighter = combat.New(r.Env, nv)
 	r.Fighter.D2D = true
 	r.Fighter.MinionRead = minionReader(ctx, ctl.C)
 	nv.Yield = r.yield()
 	return r
+}
+
+// FriendlyFn is combat.IsFriendly as a closure that builds combat.Friendlies once per snapshot (the last snapshot is
+// remembered by pointer, monster slice start and length) instead of once per unit. Same answers as IsFriendly.
+func FriendlyFn(cat combat.Catalog) func(*d2.Snapshot, d2.Unit) bool {
+	var mu sync.Mutex
+	var snap *d2.Snapshot
+	var first *d2.Unit
+	var n int
+	var fr map[uint32]combat.FriendlyWhy
+	return func(s *d2.Snapshot, u d2.Unit) bool {
+		mu.Lock()
+		defer mu.Unlock()
+		var f *d2.Unit
+		if s != nil && len(s.Monsters) > 0 {
+			f = &s.Monsters[0]
+		}
+		if fr == nil || s != snap || f != first || (s != nil && len(s.Monsters) != n) {
+			fr, snap, first, n = combat.Friendlies(s, cat), s, f, 0
+			if s != nil {
+				n = len(s.Monsters)
+			}
+		}
+		return combat.IsFriendlyIn(fr, u, cat)
+	}
+}
+
+func hostileFn(cat combat.Catalog) func(*d2.Snapshot, d2.Unit) bool {
+	fr := FriendlyFn(cat)
+	return func(s *d2.Snapshot, u d2.Unit) bool { return !fr(s, u) }
 }
 
 // yield is the nav pack-stall hook: bot.PackYield around Fighter.Clear, as in cmd/d2bot/behaviors.go packYield
@@ -130,7 +161,7 @@ func (r *Rig) yield() func(context.Context, []d2.Unit) error {
 		StaleRounds: bt.YieldStaleRounds,
 		MaxRounds:   bt.YieldMaxRounds,
 		Snapshot:    r.Env.Snapshot,
-		Friendly:    func(s *d2.Snapshot, u d2.Unit) bool { return combat.IsFriendly(s, u, cat) },
+		Friendly:    FriendlyFn(cat),
 		Clear: func(ctx context.Context, radius int, timeout time.Duration) error {
 			_, err := r.Fighter.Clear(ctx, combat.ClearOpts{Radius: radius, Timeout: timeout, Yield: true})
 			return err

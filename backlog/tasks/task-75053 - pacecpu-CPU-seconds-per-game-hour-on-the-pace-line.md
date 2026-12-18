@@ -1,0 +1,36 @@
+---
+id: TASK-75053
+title: 'pacecpu: CPU seconds per game hour on the pace line'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T14:55:00Z'
+labels:
+  - bot
+  - chore
+  - lane-bot
+milestone: m-21
+dependencies: []
+priority: high
+ordinal: 69015000
+card: "pacecpu"
+branch: agent/pacecpu
+lane: now
+verified: U
+owns:
+  - "cmd/d2bot/d2dbackend.go"
+  - "cmd/d2bot/pace_cpu_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+From docs/probes/fable-review-fbloops-2026-12-18.md (review B, branch agent/fbloops; section numbers there). P1: the unit for slot cost is CPU seconds per game hour (ps percent is the wrong unit in lockstep: a slot runs at 5-23 game seconds per wall second). Add cumulative process CPU seconds and CPU seconds per game hour to the pace line (logPace in cmd/d2bot/d2dbackend.go); a platform without the counter logs the field as absent (Windows vet clean: GOOS=windows go vet ./cmd/d2bot); unit test of the arithmetic with a fake reader. Ship on; no decision change.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 pace line carries cpu_s and cpu_s_per_game_hour; fake-reader test; Windows vet clean
+<!-- AC:END -->
