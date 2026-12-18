@@ -17,6 +17,9 @@ no_milestone: "board bookkeeping, owner decisions"
 branch: agent/board-slmet
 lane: next
 verified: U
+allow-adr: true
+result: "line added; docs only, nothing to verify live"
+evidence: "tools/preflight-local.sh; backlog check clean"
 owns:
   - "docs/decisions.md"
 exclusive: []
@@ -31,5 +34,5 @@ Owner order 2026-12-17.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 decisions.md carries the condition-met line
+- [x] #1 decisions.md carries the condition-met line
 <!-- AC:END -->
