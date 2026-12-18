@@ -14,6 +14,8 @@ dependencies: []
 priority: medium
 ordinal: 69020000
 card: "nestedclear"
+result: "Merged, not verified live. The caller is bot.PackYield (internal/bot/yield.go), not failFight: at depth 2 Fighter.Clear(Yield) returned an empty success and PackYield re-called it up to StaleRounds times with no time passing. Clear with Yield now returns combat.ErrNestedRefused; PackYield ends the hand-over and holds 2 s before the next Clear. Owns widened to yield.go and nestguard_test.go on the coordinator's word (2026-12-18). Sorceress and Paladin tests in nestedclear_test.go."
+evidence: "go vet ./internal/bot ./internal/combat; go test -count=1 -p 1 ./internal/bot ./internal/combat on the worker host at nice 19: ok (222 s, 7 s); tools/preflight-local.sh. Live check: no 'nested fight refused' burst (refused=1,2,3 within 4 ms) in a bot log."
 branch: agent/nestedclear
 lane: next
 verified: U
@@ -35,5 +37,5 @@ From lane-bot's read-only read of GQ1 (6172) and GQ4 (6175) bot.logs, 2026-12-18
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 caller found, refusal bounded, two-build test
+- [x] #1 caller found, refusal bounded, two-build test
 <!-- AC:END -->
