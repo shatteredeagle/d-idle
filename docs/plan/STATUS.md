@@ -232,14 +232,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f00e007c2 12-18 14:30 `Merge agent/castlen: Merge branch 'main' into castlen` (castlen)
+- 1bd7484aa 12-18 14:28 `Merge branch 'main' into castlen` (-)
 - 0e7831708 12-18 14:28 `Merge agent/cfgpin: Merge branch 'main' into cfgpin` (cfgpin)
 - a66ed7144 12-18 14:27 `Merge branch 'main' into cfgpin` (-)
+- c181948f3 12-18 14:27 `Merge remote-tracking branch 'origin/main' into agent/castlen` (-)
 - 2bc49a290 12-18 14:23 `merge origin/main into agent/cfgpin` (-)
 - 5f03e2b3f 12-18 14:02 `Merge agent/gcdefault: Merge branch 'main' into gcdefault` (gcdefault)
 - 0dc703b33 12-18 14:01 `Merge branch 'main' into gcdefault` (-)
 - 0023b468c 12-18 13:50 `Merge agent/softleave2: softleave2: hardcore harness for the two old chicken tests, TestManaChickenSoftNoLeave, owns widened` (softleave2)
 - 8d8de9eed 12-18 13:49 `Merge agent/slotwhen: Merge branch 'main' into slotwhen` (slotwhen)
-- cd3e1da6d 12-18 13:48 `Merge branch 'main' into slotwhen` (-)
-- fb338b494 12-18 13:38 `Merge remote-tracking branch 'origin/main' into agent/gcdefault` (-)
-- 19ac41200 12-18 13:36 `Merge remote-tracking branch 'origin/main' into agent/softleave2` (-)
 <!-- statusgen:end -->
