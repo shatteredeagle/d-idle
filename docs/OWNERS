@@ -257,6 +257,7 @@ docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedan
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
+docs/probes/kitbuy-gold-2026-12-18.md  credit-runner  kitbuygold
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/ready-audit.md  live-agent  ready-audit
@@ -298,10 +299,12 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/failfight.go  credit-runner  nestedclear
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  sellonce
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
+internal/bot/nestedclear_test.go  credit-runner  nestedclear
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/recoveryxp.go  credit-runner  zonepick
@@ -326,6 +329,7 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/fight.go  credit-runner  nestedclear
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
