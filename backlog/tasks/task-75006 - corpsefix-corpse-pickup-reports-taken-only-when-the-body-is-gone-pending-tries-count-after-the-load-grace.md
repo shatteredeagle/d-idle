@@ -1,10 +1,13 @@
 ---
 id: TASK-75006
-title: 'corpsefix: corpse pickup reports taken only when the body is gone, pending tries count after the load grace'
-status: Queued
+title: >-
+  corpsefix: corpse pickup reports taken only when the body is gone, pending
+  tries count after the load grace
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:55:00Z'
+updated_date: '2026-12-18T00:56:00Z'
 labels:
   - bot
   - bot-fix
@@ -27,7 +30,6 @@ owns:
   - "internal/bot/corpsereset_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 00:45'
 ---
 
 ## Description

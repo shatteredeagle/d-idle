@@ -1,7 +1,7 @@
 ---
 id: TASK-74987
 title: 'pvpdeath: game.exe skips the death experience penalty when a player or player-owned monster kills; d2d still takes it (one claim, candidate pack)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-17T21:21:00Z'
@@ -21,6 +21,7 @@ owns:
   - "docs/research/pr-pvp-death-penalty-evidence-pack.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 00:56'
 ---
 
 ## Description
