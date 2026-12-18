@@ -238,14 +238,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3f1ea4ef4 12-18 12:04 `Merge agent/pacecpu: Merge branch 'main' into pacecpu` (pacecpu)
+- 0c95325ad 12-18 12:03 `Merge branch 'main' into pacecpu` (-)
 - f90f9a907 12-18 11:51 `Merge agent/board-1218q: Merge branch 'main' into board-1218q` (board-1218q)
 - d28c1b1b9 12-18 11:50 `Merge branch 'main' into board-1218q` (-)
+- 41ffc8544 12-18 11:34 `Merge branch 'main' into pacecpu` (-)
 - 0b4149ede 12-18 11:34 `Merge agent/srt6: Merge branch 'main' into srt6` (srt6)
 - db0cccbf3 12-18 11:33 `Merge branch 'main' into srt6` (-)
 - e5231a5b1 12-18 11:21 `Merge agent/softleave: Merge branch 'main' into softleave` (softleave)
 - e5084e9aa 12-18 11:20 `Merge branch 'main' into softleave` (-)
 - 62a64c8fa 12-18 11:19 `Merge agent/board-1218p: Merge branch 'main' into board-1218p` (board-1218p)
-- 183216e92 12-18 11:18 `Merge branch 'main' into board-1218p` (-)
-- dd506d9b2 12-18 11:04 `Merge branch 'main' into softleave` (-)
-- 5eea815a6 12-18 11:04 `Merge agent/board-1218o: Merge branch 'main' into board-1218o` (board-1218o)
 <!-- statusgen:end -->
