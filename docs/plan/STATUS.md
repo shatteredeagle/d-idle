@@ -170,7 +170,7 @@
 | sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
-| gcfacts | queued | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
+| gcfacts | queued | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go` | - |
 | memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
 | readlean | queued | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | guardexitloop | queued | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
@@ -178,6 +178,7 @@
 | nestedclear | proposed | - | `internal/bot/failfight.go`<br>`internal/combat/fight.go`<br>`internal/bot/nestedclear_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | readlean2 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/parse.go`<br>`internal/d2dsrc/jsonx.go`<br>`internal/d2dctl/readlean2_bench_test.go` | - |
+| lockstepalloc | proposed | - | `cmd/d2bot/autoallocwire.go`<br>`cmd/d2bot/pointswire.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`cmd/d2bot/autoalloc_lockstep_test.go` | - |
 | corpseorder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
 | corpseolder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | softleave2 | proposed | - | `internal/combat/hard.go`<br>`internal/bot/failfight_test.go`<br>`internal/bot/fakes_test.go` | - |
@@ -238,14 +239,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cdaaf9317 12-18 12:11 `Merge agent/lockstepalloc: Merge branch 'main' into lockstepalloc` (lockstepalloc)
+- 9b6622ba4 12-18 12:11 `Merge agent/gcfacts: Merge branch 'main' into gcfacts` (gcfacts)
+- 10e6a535a 12-18 12:08 `Merge branch 'main' into lockstepalloc` (-)
+- 29e790138 12-18 12:08 `Merge branch 'main' into gcfacts` (-)
+- 3f1ea4ef4 12-18 12:04 `Merge agent/pacecpu: Merge branch 'main' into pacecpu` (pacecpu)
+- 0c95325ad 12-18 12:03 `Merge branch 'main' into pacecpu` (-)
+- f21da02ff 12-18 11:53 `Merge remote-tracking branch 'origin/main' into agent/lockstepalloc` (-)
 - f90f9a907 12-18 11:51 `Merge agent/board-1218q: Merge branch 'main' into board-1218q` (board-1218q)
 - d28c1b1b9 12-18 11:50 `Merge branch 'main' into board-1218q` (-)
-- 0b4149ede 12-18 11:34 `Merge agent/srt6: Merge branch 'main' into srt6` (srt6)
-- db0cccbf3 12-18 11:33 `Merge branch 'main' into srt6` (-)
-- e5231a5b1 12-18 11:21 `Merge agent/softleave: Merge branch 'main' into softleave` (softleave)
-- e5084e9aa 12-18 11:20 `Merge branch 'main' into softleave` (-)
-- 62a64c8fa 12-18 11:19 `Merge agent/board-1218p: Merge branch 'main' into board-1218p` (board-1218p)
-- 183216e92 12-18 11:18 `Merge branch 'main' into board-1218p` (-)
-- dd506d9b2 12-18 11:04 `Merge branch 'main' into softleave` (-)
-- 5eea815a6 12-18 11:04 `Merge agent/board-1218o: Merge branch 'main' into board-1218o` (board-1218o)
+- 41ffc8544 12-18 11:34 `Merge branch 'main' into pacecpu` (-)
 <!-- statusgen:end -->

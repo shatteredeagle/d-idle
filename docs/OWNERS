@@ -148,6 +148,8 @@ backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-AD
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/autoalloc_lockstep_test.go  credit-runner  lockstepalloc
+cmd/d2bot/autoallocwire.go  credit-runner  lockstepalloc
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
@@ -156,6 +158,7 @@ cmd/d2bot/heapguard.go  credit-runner  memprofrate
 cmd/d2bot/heapguard_test.go  credit-runner  memprofrate
 cmd/d2bot/main.go  credit-runner  memprofrate
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/pointswire.go  credit-runner  lockstepalloc
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
@@ -341,6 +344,8 @@ internal/d2dctl/readlean2_bench_test.go  credit-runner  readlean2
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
+internal/d2dinput/pacer.go  credit-runner  lockstepalloc
+internal/d2dinput/pacer_test.go  credit-runner  lockstepalloc
 internal/d2dsrc/jsonx.go  credit-runner  readlean2
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue

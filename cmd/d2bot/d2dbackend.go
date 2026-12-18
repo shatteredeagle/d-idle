@@ -1,12 +1,14 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"d2lod-bot/internal/automation"
 	"errors"
 	"flag"
 	"fmt"
 	"log/slog"
+	"math"
 	"net"
 	"net/http"
 	"os"
@@ -267,6 +269,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		return err
 	}
 	applyRunPresets(&tune) // the final tuning (row, tuning.json) decides the gear and repair presets
+	startGCPercent(log, &tune, tuner)
 	var db *data.DB
 	if o.gameDir != "" {
 		if db, err = openTables(o.gameDir, filepath.Join(o.data, "cache", "tables")); err != nil {
@@ -585,6 +588,12 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if lim := watchdogLimit(); lim > 0 {
 		go goSafe(runCtx, log, "watchdog", func() { newWatchdog(log, runner.LastStep, lim).run(runCtx) })
 	}
+	// the d2d path has no heap guard; a limit-off one carries the minute line (no soft limit, no exit)
+	go goSafe(runCtx, log, "gcfacts", func() {
+		g := newHeapGuard(log, func() int { return 0 }, "")
+		g.facts = newGCFacts(log)
+		g.run(runCtx)
+	})
 	if o.managed {
 		startSaveGuard(runCtx, filepath.Join(ip.Dir(), "d2d"), ip.State(), charName, runner.LastSnapshot, log)
 	}
@@ -712,7 +721,50 @@ func logPace(ctx context.Context, c *d2denv.LateClock, log *slog.Logger) {
 				return
 			}
 			wall := time.Since(w0)
-			log.Info("pace", "wall", wall.Round(time.Second), "virtual", v.Round(time.Second), "ratio", float64(v)/float64(wall), "steps", steps, "ticks", ticks)
+			args := []any{"wall", wall.Round(time.Second), "virtual", v.Round(time.Second), "ratio", float64(v) / float64(wall), "steps", steps, "ticks", ticks}
+			log.Info("pace", append(args, paceCPUAttrs(procCPUSeconds, v)...)...)
 		}
 	}
+}
+
+// procCPUSeconds is the cumulative user plus system CPU time of this process, from /proc/self/stat (fields 14 and 15,
+// USER_HZ is 100 on Linux). ok is false where /proc is absent (Windows, macOS): the pace line then omits the cpu fields.
+func procCPUSeconds() (sec float64, ok bool) {
+	b, err := os.ReadFile("/proc/self/stat")
+	if err != nil {
+		return 0, false
+	}
+	return parseProcStatCPU(b)
+}
+
+func parseProcStatCPU(b []byte) (float64, bool) {
+	// comm (field 2) may hold spaces; the fields after the last ')' start at field 3.
+	i := bytes.LastIndexByte(b, ')')
+	if i < 0 {
+		return 0, false
+	}
+	f := strings.Fields(string(b[i+1:]))
+	if len(f) < 13 {
+		return 0, false
+	}
+	ut, e1 := strconv.ParseUint(f[11], 10, 64)
+	st, e2 := strconv.ParseUint(f[12], 10, 64)
+	if e1 != nil || e2 != nil {
+		return 0, false
+	}
+	return float64(ut+st) / 100, true
+}
+
+// paceCPUAttrs returns the cpu_s and cpu_s_per_game_hour log attributes. A reader that reports not-ok, or no virtual time
+// yet, gives no attributes (the field is absent, not zero).
+func paceCPUAttrs(read func() (float64, bool), virtual time.Duration) []any {
+	cpu, ok := read()
+	if !ok {
+		return nil
+	}
+	attrs := []any{"cpu_s", math.Round(cpu*10) / 10}
+	if virtual > 0 {
+		attrs = append(attrs, "cpu_s_per_game_hour", math.Round(cpu/virtual.Hours()*10)/10)
+	}
+	return attrs
 }
