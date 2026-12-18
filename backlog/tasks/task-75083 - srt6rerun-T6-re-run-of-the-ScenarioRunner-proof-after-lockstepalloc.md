@@ -22,6 +22,8 @@ owns:
   - "docs/probes/sr-p5-t6-rerun.md"
 exclusive: []
 contracts: []
+result: "T6 re-run RED on main, divergence classified (not verified live in the game: headless d2d lockstep runs only). Cause 1 (allocator ticker) fixed: skill and stat spends at equal ticks in all five runs. First divergence now tick 4200 (tick 5 in one pair): wall-clock preset cache age (presetMaxAge 2 s, internal/d2dsrc/items.go) sends debug presets in some runs only. Next: Desk.fresh read-back polls 40+ times on a 150 ms wall sleep with a 6 s wall deadline (internal/points/desk.go). With both removed in a throwaway local build, all 48 checkpoints to tick 12000 equal in five runs with the engine state hash in every checkpoint; the runs then differ only at the run-end save (ticks 12151 to 12172). No fork change was needed (the d2d already has the hash verb). Doc: docs/probes/sr-p5-t6-rerun.md."
+evidence: "pair.sh p6/p6h/p6i seed 23, 12000 ticks, 5 runs, d2ddet compare -ignore state; journal sha256 and commands in docs/probes/sr-p5-t6-rerun.md"
 ---
 
 ## Description
@@ -32,5 +34,5 @@ Owner go 2026-12-18 (ScenarioRunner continues; T6 first, then the Opus review, t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 T6 re-run with five same-seed runs compared, divergence classified or none up to 12000 ticks
+- [x] #1 T6 re-run with five same-seed runs compared, divergence classified or none up to 12000 ticks
 <!-- AC:END -->
