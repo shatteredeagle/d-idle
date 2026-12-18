@@ -18,8 +18,6 @@ import (
 const (
 	watchdogSec   = 6               // no cast for this long with a hostile in range and mana: force one
 	evadeGap      = 2 * time.Second // a dodge/sidestep/back-off is allowed only this soon after a cast
-	novaCrowd     = 3               // hostiles within novaRadius that make Frost Nova worth a cast
-	novaRadius    = 4               // subtiles
 	novaGap       = 2500 * time.Millisecond
 	stepBackDist  = 3 // single melee monster this close ...
 	stepBackSteps = 2 // steps per burst, then a cast or a drink
@@ -97,28 +95,32 @@ func (f *Fighter) castFirst(ctx context.Context, snap *d2.Snapshot, cand []Targe
 	return f.forceCast(snap, cand, st, idle)
 }
 
-// novaTick casts Frost Nova once when a crowd stands within novaRadius (a bound Frost Nova is needed; the plan gives it
-// a key in the Sorceress layouts). The bolts follow on the next ticks.
+// novaTick casts the profile's crowd row (Frost Nova for the Sorceress) once when its crowd stands within its radius (the
+// skill must be bound; the plan gives it a key in the Sorceress layouts). The bolts follow on the next ticks.
 func (f *Fighter) novaTick(snap *d2.Snapshot, st *fightState) (bool, error) {
 	p := snap.Player
 	now := f.now()
 	if now.Sub(st.lastNova) < novaGap {
 		return false, nil
 	}
-	nova, ok := KnownSkills(p, f.cat, f.keys)["Frost Nova"]
+	row := f.profileFor(p).slotRow(SlotCrowd)
+	if row == nil {
+		return false, nil
+	}
+	nova, ok := KnownSkills(p, f.cat, f.keys)[row.Skill]
 	if !ok || !f.skillUsable(p, nova) || nova.Cost > p.Mana || p.Mana < f.tune().NovaManaFloor {
 		return false, nil
 	}
 	n := 0
 	for _, h := range Hostiles(snap, f.hostileCtx(p)) {
-		if h.Dist > novaRadius {
+		if h.Dist > float64(row.When.CrowdWithin.Radius) {
 			break
 		}
 		if !h.Immune(nova.Elem) {
 			n++
 		}
 	}
-	if n < novaCrowd {
+	if !row.When.CrowdOK(n) {
 		return false, nil
 	}
 	st.lastNova = now
