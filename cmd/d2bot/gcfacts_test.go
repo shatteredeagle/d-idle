@@ -23,7 +23,7 @@ func testLog() (*slog.Logger, *bytes.Buffer) {
 }
 
 // A row knob (the runner writes a scenario row and D2SCEN_KNOBS into tuning.json) reaches the applied GC percent when
-// startGCPercent runs after the tuner, which both runLive and runD2D now do; the default stays a 100 no-op.
+// startGCPercent runs after the tuner, which both runLive and runD2D now do; the default is 200 (card gcdefault).
 func TestStartGCPercentRowKnob(t *testing.T) {
 	orig := debug.SetGCPercent(100)
 	defer debug.SetGCPercent(orig)
@@ -32,7 +32,7 @@ func TestStartGCPercentRowKnob(t *testing.T) {
 		name, file string
 		want       int
 	}{
-		{"default", "", 100},
+		{"default", "", 200},
 		{"row", `{"version":1,"data":{"overrides":{"bot.gcPercent":250}}}`, 250},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -43,7 +43,7 @@ func TestStartGCPercentRowKnob(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			var tune env.Tuning
+			tune := env.DefaultTuning() // runLive builds the defaults first (cfg.BuildTuningWith)
 			tuner, err := bot.NewTuner(&tune, bot.Config{}, path)
 			if err != nil {
 				t.Fatal(err)
