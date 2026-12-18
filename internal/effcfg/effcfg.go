@@ -45,6 +45,7 @@ const (
 	SrcRow      = "scenario-row"
 	SrcEnvKnobs = "env D2SCEN_KNOBS"
 	SrcMeasured = "measured-run policy (D2BOT_RUN)"
+	SrcPreset   = "run preset (bot.presetGear)"
 )
 
 // Input says what to resolve. Zero Getenv reads the process environment.
@@ -139,6 +140,7 @@ func Resolve(in Input) (Config, error) {
 	c.Plan.TablesHash = th
 
 	var layers []layer
+	measured := false
 	var runLayers []layer // lab and scenario: the row and env knobs, applied after the config file (see below)
 	switch in.Mode {
 	case ModeApp:
@@ -187,8 +189,8 @@ func Resolve(in Input) (Config, error) {
 		}
 		c.Engine.Argv = scenario.BotD2DArgs(needs, vault)
 		// The runner sets D2BOT_RUN on every measured run; gearpolicy.go then lays gear and points decisions under the row
-		// (D2BOT_GEAR=bot does the same). The row and env knobs come later (after the config file), see below.
-		layers = append(layers, layer{SrcMeasured, map[string]float64{apppreset.GearDecisionsKey: 1, apppreset.PointsDecisionsKey: 1}})
+		// unless bot.presetGear says otherwise (D2BOT_GEAR=bot forces them). Laid below, once the config layers are known.
+		measured = true
 		m := map[string]float64{}
 		for k, v := range rowKnobs {
 			f, ok := knobNum(v)
@@ -231,7 +233,8 @@ func Resolve(in Input) (Config, error) {
 	}
 	// The runner hands the row's knobs (and D2SCEN_KNOBS) to the bot as the saved tuning.json, which layers over the config
 	// file; the measured-run policy is laid under the config file (cmd/d2bot withGearPolicy). TestMergeSitesAgree binds this.
-	layers = append(layers, runLayers...)
+	baseLayers := layers
+	layers = append(append([]layer(nil), layers...), runLayers...)
 
 	if in.StateDir != "" {
 		saved, err := readSavedTuning(filepath.Join(in.StateDir, "tuning.json"))
@@ -241,6 +244,7 @@ func Resolve(in Input) (Config, error) {
 		layers = append(layers, layer{SrcDash, saved})
 	}
 
+	layers = gearLayers(baseLayers, layers, measured, measured && getenv("D2BOT_GEAR") == "bot")
 	knobs, err := applyLayers(layers)
 	if err != nil {
 		return c, err
@@ -251,6 +255,30 @@ func Resolve(in Input) (Config, error) {
 	}
 	c.Hash = c.hash()
 	return c, nil
+}
+
+// gearLayers adds the gear policy of cmd/d2bot (withGearPolicy, applyRunPresets). withGearPolicy sees the config-level
+// preset (base: the layers before the row, env knobs and dashboard) and lays gear and points decisions = bot below
+// everything when the preset says measured (0 follows the run marker); applyRunPresets then reads the final preset and,
+// for 1 (app) in a measured run, takes both keys back to 0 on top. forced is D2BOT_GEAR=bot.
+func gearLayers(base, all []layer, measured, forced bool) []layer {
+	if !env.PresetApp(presetGear(base), measured) || forced {
+		bot := map[string]float64{apppreset.GearDecisionsKey: 1, apppreset.PointsDecisionsKey: 1}
+		all = append([]layer{{SrcMeasured, bot}}, all...)
+	}
+	if measured && !forced && presetGear(all) == 1 {
+		all = append(all, layer{SrcPreset, map[string]float64{apppreset.GearDecisionsKey: 0, apppreset.PointsDecisionsKey: 0}})
+	}
+	return all
+}
+
+// presetGear is bot.presetGear after layers; a layer that does not parse is left to the final applyLayers to report.
+func presetGear(layers []layer) int {
+	k, err := applyLayers(layers)
+	if err != nil {
+		return 0
+	}
+	return int(k["bot.presetGear"].Value)
 }
 
 // AppArgv is the d2d argument list of the packaged app, in the order d2bot builds it (d2bot d2dConfig): the toggles, the

@@ -266,6 +266,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if err := tuner.SetMode(mi.Mode, overlay.Values("")); err != nil {
 		return err
 	}
+	applyRunPresets(&tune) // the final tuning (row, tuning.json) decides the gear and repair presets
 	var db *data.DB
 	if o.gameDir != "" {
 		if db, err = openTables(o.gameDir, filepath.Join(o.data, "cache", "tables")); err != nil {
