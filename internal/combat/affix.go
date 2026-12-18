@@ -172,8 +172,8 @@ func (f *Fighter) attackBlocked(p *d2.Player, tg *Target) bool {
 }
 
 func (f *Fighter) hasFallback(p *d2.Player, tg *Target) bool {
-	sf, ok := KnownSkills(p, f.cat, f.keys)["Static Field"]
-	return ok && !tg.Immune(sf.Elem)
+	_, ok := f.fallbackKnown(p, tg)
+	return ok
 }
 
 // packSkips are the immune pack members to leave alone before approaching them (P1 item 5): a unique/champion/boss
