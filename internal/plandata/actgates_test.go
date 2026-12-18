@@ -43,9 +43,9 @@ func TestActGateTwoBuilds(t *testing.T) {
 	if s := pal.Short(unread); len(s) != 1 {
 		t.Errorf("unread belt must fail closed: %v", s)
 	}
-	merc := ActHero{Level: 1, MercAlive: true, Potions: 6, Torso: true, RetreatOn: false}
+	merc := ActHero{Level: 1, MercAlive: true, Potions: 6, Torso: true, RetreatOn: true}
 	if s := pal.Short(merc); len(s) != 0 {
-		t.Errorf("paladin at 1 with a merc and the retreat off has no level gate: %v", s)
+		t.Errorf("paladin at 1 with a merc and the retreat on has no level gate: %v", s)
 	}
 }
 
@@ -75,10 +75,12 @@ func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 		retr  bool
 		ready bool
 	}{
-		// none for the two recert classes, whatever the retreat or the merc says (no no-retreat level survives)
+		// none for the two recert classes at their default (retreat on); the owner decided only the LEVEL gate, so the
+		// Paladin's retreat-off levels (21) stay as they were
 		{"paladin 1 retreat on", pal, 1, false, true, true},
-		{"paladin 1 retreat off", pal, 1, false, false, true},
-		{"paladin 1 merc retreat off", pal, 1, true, false, true},
+		{"paladin 1 merc retreat on", pal, 1, true, true, true},
+		{"paladin 20 merc retreat off", pal, 20, true, false, false},
+		{"paladin 21 retreat off", pal, 21, false, false, true},
 		{"sorceress 1 merc", sor, 1, true, false, true},
 		{"sorceress 1 no merc retreat on", sor, 1, false, true, true},
 		{"other caster 17", oth, 17, false, false, false},
@@ -106,16 +108,18 @@ func TestActGateAndarielLevelNone(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", c[1], err)
 		}
-		if g.Level != 1 || g.LevelMerc != 1 || g.RequiresRetreat || g.NoRetreatLevel != 0 || g.NoRetreatLevelMerc != 0 {
+		if g.Level != 1 || g.LevelMerc != 1 || g.KitLevel != 18 || g.KitLevelMerc != 18 {
 			t.Errorf("%s: row %+v is not the none row", c[1], g)
 		}
-		for _, retreat := range []bool{true, false} {
-			if n, m := g.Levels(retreat); n != 1 || m != 1 {
-				t.Errorf("%s retreat %v: levels %d/%d", c[1], retreat, n, m)
-			}
+		if n, m := g.Levels(true); n != 1 || m != 1 {
+			t.Errorf("%s retreat on: levels %d/%d", c[1], n, m)
+		}
+		// the boss kit is still shopped from the old level (a clvl 1 hero must not buy it): knob 0 reads these
+		if n, m := g.KitLevels(); n != 18 || m != 18 {
+			t.Errorf("%s: kit levels %d/%d, want 18/18", c[1], n, m)
 		}
 		for _, merc := range []bool{false, true} {
-			h := ActHero{Level: 1, MercAlive: merc, Potions: 1}
+			h := ActHero{Level: 1, MercAlive: merc, Potions: 1, RetreatOn: true}
 			if s := g.Short(h); len(s) != 0 {
 				t.Errorf("%s at clvl 1 merc %v: %v", c[1], merc, s)
 			}
@@ -127,6 +131,9 @@ func TestActGateAndarielLevelNone(t *testing.T) {
 		if got := g.WithLevel(0); got != g {
 			t.Errorf("%s: WithLevel(0) changed the none row", c[1])
 		}
+	}
+	if n, m := (ActGate{Level: 5, LevelMerc: 4}).KitLevels(); n != 5 || m != 4 {
+		t.Errorf("a row without kit levels reads its own gate levels: %d/%d", n, m)
 	}
 	nec, _ := ActGateFor(GateAndariel, "normal", "summoner", "necromancer")
 	if s := nec.Short(ActHero{Level: 1, Potions: 1}); len(s) != 1 || s[0].Code != "gate_level" {
@@ -158,7 +165,7 @@ func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
 	bar, _ := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
-	if pal.Level != 1 || pal.LevelMerc != 1 || pal.RequiresRetreat || pal.Potions != 1 || pal.Torso || pal.NoRetreatLevel != 0 {
+	if pal.Level != 1 || pal.LevelMerc != 1 || !pal.RequiresRetreat || pal.Potions != 1 || pal.Torso || pal.NoRetreatLevel != 21 {
 		t.Errorf("paladin %+v", pal)
 	}
 	if sor.Level != 1 || sor.LevelMerc != 1 {

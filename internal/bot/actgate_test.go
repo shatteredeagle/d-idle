@@ -171,7 +171,7 @@ func TestActGateMetLiftsTheMarginWall(t *testing.T) {
 // (18) by default and meets it at knob 11, for a melee and a caster class; the default path (knob 0) is the row.
 func TestActGateAndarielLevelKnob(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
-		for _, knob := range []int{0, 11} {
+		for _, knob := range []int{0, 11, 12} {
 			t.Run(class.String()+"/"+strconv.Itoa(knob), func(t *testing.T) {
 				g, _, _ := smBoardRig(t, class, func(tn *env.Tuning) { tn.Quests.AndarielGateLevel = knob })
 				g.w.set(func(w *world) { w.level, w.maxL, w.life = 11, 1400, 1400 })
@@ -195,7 +195,7 @@ func TestActGateAndarielLevelKnob(t *testing.T) {
 				for _, r := range rd.Reasons {
 					levelShort = levelShort || r.Code == "gate_level"
 				}
-				if want := knob == 0; levelShort != want {
+				if want := knob == 12; levelShort != want { // knob 0 reads the data row: level gate none since card slecongate18
 					t.Fatalf("knob %d: gate_level short = %v, want %v: %+v", knob, levelShort, want, rd.Reasons)
 				}
 			})
