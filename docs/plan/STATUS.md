@@ -167,7 +167,6 @@
 | d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | fbpipe | proposed | - | `docs/probes/fable-review-fbpipe-2026-12-18.md` | - |
-| fbloops | proposed | - | `docs/probes/fable-review-fbloops-2026-12-18.md` | - |
 | fbsafety | proposed | - | `docs/probes/fable-review-fbsafety-2026-12-18.md` | - |
 | fbrecover | proposed | - | `docs/probes/fable-review-fbrecover-2026-12-18.md` | - |
 | fblab | proposed | - | `docs/probes/fable-review-fblab-2026-12-18.md` | - |
