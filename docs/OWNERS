@@ -152,9 +152,7 @@ cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
-cmd/d2bot/d2dwire.go  credit-runner  portalclick
 cmd/d2bot/d2dwire.go  credit-runner  portalcopy
-cmd/d2bot/d2dwire_test.go  credit-runner  portalclick
 cmd/d2bot/d2dwire_test.go  credit-runner  portalcopy
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer

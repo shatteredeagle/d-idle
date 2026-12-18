@@ -1,7 +1,7 @@
 ---
 id: TASK-75029
 title: 'portalclick: find why the town portal click is dropped (portalfix AC2)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T06:10:00Z'
@@ -24,6 +24,7 @@ owns:
   - "cmd/d2bot/d2dwire_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 07:17'
 ---
 
 ## Description
