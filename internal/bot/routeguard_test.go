@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/task"
 )
 
@@ -169,5 +170,59 @@ func TestEffectiveFloorLinesLoggedOncePerChange(t *testing.T) {
 		if n := strings.Count(out, want); n != 1 {
 			t.Errorf("%q logged %d times:\n%s", want, n, out)
 		}
+	}
+}
+
+// Review fbrecover finding 4: the way out of a guarded area was a shut door, 314 of 347 exits failed. After two failed
+// exits with nothing hostile near the hero leaves the game (a new game starts in town), logged once; with a hostile near
+// it keeps trying. Two classes.
+func TestGuardExitLeavesTheGameAfterTwoFailures(t *testing.T) {
+	for _, cl := range reaskClasses {
+		t.Run(cl.String(), func(t *testing.T) {
+			g := campaignRig(t, &fakeQuests{}, 14)
+			g.r.d.Cycler = fakeCycler{g.w}
+			g.town.toTownErr = errors.New("no town portal available")
+			g.mover.routeFn = func(from, to int) ([]int, error) { return nil, errors.New("door shut") }
+			g.w.set(func(w *world) { w.class = cl; w.area = 21 })
+			g.r.poll()
+			buf := new(bytes.Buffer)
+			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+			c := control{goal: &goals.Goal{}}
+			for i := 0; i < 2; i++ {
+				g.r.guardedExit(context.Background(), g.r.latest(), c)
+				if g.w.count("newgame") != 0 {
+					t.Fatalf("left the game after %d failures", i+1)
+				}
+			}
+			g.r.guardedExit(context.Background(), g.r.latest(), c)
+			if g.w.count("newgame") != 1 {
+				t.Fatalf("no new game after two failed exits: %s", g.w.log())
+			}
+			if n := strings.Count(buf.String(), "two exits failed"); n != 1 {
+				t.Fatalf("logged %d times", n)
+			}
+		})
+	}
+}
+
+func TestGuardExitKeepsTryingWithAHostileNear(t *testing.T) {
+	g := campaignRig(t, &fakeQuests{}, 14)
+	g.r.d.Cycler = fakeCycler{g.w}
+	g.town.toTownErr = errors.New("no town portal available")
+	g.mover.routeFn = func(from, to int) ([]int, error) { return nil, errors.New("door shut") }
+	g.w.set(func(w *world) {
+		w.area = 21
+		w.mons = []d2.Unit{{ID: 9, Type: d2.TypeMonster, Class: 10, Mode: d2.MonModeStand, X: 103, Y: 100}}
+	})
+	g.r.poll()
+	if g.r.hostileNear(g.r.latest(), guardQuietRadius) == 0 {
+		t.Skip("the rig's monster is not counted as hostile near")
+	}
+	c := control{goal: &goals.Goal{}}
+	for i := 0; i < 4; i++ {
+		g.r.guardedExit(context.Background(), g.r.latest(), c)
+	}
+	if g.w.count("newgame") != 0 {
+		t.Fatalf("left the game with a hostile near: %s", g.w.log())
 	}
 }

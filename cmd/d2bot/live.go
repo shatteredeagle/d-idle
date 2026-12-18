@@ -76,6 +76,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 		return err
 	}
 	applyRunPresets(&tune) // the final tuning (row, tuning.json) decides the gear and repair presets
+	startGCPercent(log, &tune, tuner)
 	g, err := openGame(ctx, o, log)
 	if err != nil {
 		return err
@@ -273,9 +274,10 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	if lim := watchdogLimit(); lim > 0 {
 		go goSafe(runCtx, log, "watchdog", func() { newWatchdog(log, runner.LastStep, lim).run(runCtx) })
 	}
-	applyGCPercent(tune.Bot.GCPercent)
 	go goSafe(runCtx, log, "heapguard", func() {
-		newHeapGuard(log, func() int { return tune.Bot.HeapLimitMB }, filepath.Join(ip.State(), "heapguard")).run(runCtx)
+		g := newHeapGuard(log, func() int { return tune.Bot.HeapLimitMB }, filepath.Join(ip.State(), "heapguard"))
+		g.facts = newGCFacts(log)
+		g.run(runCtx)
 	})
 	runnerFinished := make(chan struct{})
 	go func() {
