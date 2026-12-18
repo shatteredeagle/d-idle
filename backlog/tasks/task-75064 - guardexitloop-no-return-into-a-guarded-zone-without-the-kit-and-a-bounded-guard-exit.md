@@ -1,10 +1,13 @@
 ---
 id: TASK-75064
-title: 'guardexitloop: no return into a guarded zone without the kit, and a bounded guard exit'
-status: Queued
+title: >-
+  guardexitloop: no return into a guarded zone without the kit, and a bounded
+  guard exit
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:00:00Z'
+updated_date: '2026-12-18T18:12:00Z'
 labels:
   - bot
   - bug
@@ -24,7 +27,6 @@ owns:
   - "internal/bot/routeguard_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 16:02'
 result: "merged, not verified live: returnToField refuses the portal into the zone just left when the route guard refuses it (errAreaGated, log 'the portal leads into a guarded zone'); guardedExit leaves the game after 2 failed exits with no hostile within 20 (log 'guard: two exits failed, nobody near: leaving the game'). Earned-run check: count 'action failed what=guard exit' per run. Build-specific: none (no class data touched; tests run Sorceress and Paladin)."
 evidence: "go vet ./internal/bot; go test -p 1 ./internal/bot (TestGuardExit*, TestReturnToFieldNeverPortalsIntoAGuardedZone, TestPortalIntoGuardOnlyForTheZoneLeft)"
 ---
