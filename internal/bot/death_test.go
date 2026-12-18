@@ -3,6 +3,7 @@ package bot
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
@@ -124,6 +125,54 @@ func TestResetFirstChoresAfterPickupOnce(t *testing.T) {
 		g.r.resetFirstChores()
 		if g.r.loop.trip != nil {
 			t.Fatalf("%v: a second chore round was queued", class)
+		}
+	}
+}
+
+// Card corpseolder (finding F5): after a second death the newest body is empty and the gear lies on an older one. A naked
+// hero resets for it when the death log holds an unretrieved body with gear younger than gearCorpseAge; with no such body
+// (none logged, too old, already retrieved, or the hero still dressed) the order stays as it was. Two classes.
+func TestResetFirstForOlderDressedBody(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, tc := range []struct {
+			name  string
+			older *DeathRecord // the earlier body in the log, nil: none
+			dress bool
+			want  bool
+		}{
+			{"young dressed body", &DeathRecord{Area: 3, CorpseValue: 5000}, false, true},
+			{"no older body", nil, false, false},
+			{"older than the limit", &DeathRecord{Area: 3, CorpseValue: 5000}, false, false},
+			{"already retrieved", &DeathRecord{Area: 3, CorpseValue: 5000, Retrieved: true}, false, false},
+			{"hero still dressed", &DeathRecord{Area: 3, CorpseValue: 5000}, true, false},
+		} {
+			t.Run(class.String()+"/"+tc.name, func(t *testing.T) {
+				g := newRig(t)
+				g.r.d.CorpseTake, g.r.d.Cycler = &fakeTaker{g: g}, fakeCycler{g.w}
+				g.w.set(func(w *world) {
+					w.class, w.level, w.area = class, 20, 2
+					if !tc.dress {
+						w.items = nil // the rig dresses the hero with a weapon and body armour
+					}
+				})
+				snap := g.r.poll()
+				now := g.clock.Now()
+				if tc.older != nil {
+					o := *tc.older
+					o.Time = now.Add(-30 * time.Minute)
+					if tc.name == "older than the limit" {
+						o.Time = now.Add(-gearCorpseAge - time.Minute)
+					}
+					g.r.dlog.add(o)
+				}
+				newest := DeathRecord{Time: now, Area: 2, CorpseValue: 0}
+				g.r.dlog.add(newest)
+				rec := &recovery{rec: newest, area: 2}
+				g.r.retrievalDecision(rec, snap)
+				if got := g.r.resetFirst(rec); got != tc.want {
+					t.Fatalf("resetFirst = %v, want %v (target %v, area %d)", got, tc.want, rec.target, rec.area)
+				}
+			})
 		}
 	}
 }

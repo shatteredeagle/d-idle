@@ -430,8 +430,20 @@ const whyResetFirst = "reset first: corpse fetched in town"
 // resetFirst: knob bot.corpseResetFirst is on, the backend can start a fresh game and click the corpse in town, and this
 // death leaves a corpse worth chasing (own body, softcore, field area). The original order is kept otherwise.
 func (r *Runner) resetFirst(rec *recovery) bool {
-	return r.e.Tune.Bot.CorpseResetFirst > 0 && r.d.Cycler != nil && r.d.CorpseTake != nil && rec.target.IsZero() &&
-		r.corpseWorthChasing(rec)
+	if r.e.Tune.Bot.CorpseResetFirst <= 0 || r.d.Cycler == nil || r.d.CorpseTake == nil {
+		return false
+	}
+	if rec.target.IsZero() {
+		return r.corpseWorthChasing(rec)
+	}
+	return r.olderBodyChasing(rec)
+}
+
+// olderBodyChasing (card corpseolder, finding F5): a second death left an empty newest body and the gear lies on an older one
+// (retrievalDecision picked it: naked hero, unretrieved, worth the value floor, younger than gearCorpseAge). The town pickup
+// does not walk the field, so the area guards of the field run do not apply; only softcore, a field area and the retry knob do.
+func (r *Runner) olderBodyChasing(rec *recovery) bool {
+	return !r.cfg.Hardcore && !rec.target.IsZero() && rec.area != 0 && !r.d.Plan.IsTown(rec.area) && r.e.Tune.Bot.CorpseRetries > 0
 }
 
 // finishRecovery runs once the character is alive again: decide on the corpse, restock (poverty mode when the gear
@@ -543,7 +555,7 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 	if !first {
 		r.sweepDeathGold(ctx, c, rec)
 	}
-	if !retrieved && rec.target.IsZero() && (first || r.corpseWorthChasing(rec)) {
+	if !retrieved && (first || (rec.target.IsZero() && r.corpseWorthChasing(rec))) {
 		r.resetForCorpse(ctx, r.latest(), rec.why, first, rec.equipBefore)
 	}
 	now := r.e.Clock.Now()
