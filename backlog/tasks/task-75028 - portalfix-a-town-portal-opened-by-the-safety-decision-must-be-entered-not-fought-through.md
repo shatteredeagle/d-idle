@@ -17,6 +17,8 @@ card: "portalfix"
 branch: agent/portalfix
 lane: now
 verified: U
+result: "merged, not verified live. AC1 done: portalOpened() maps an unmapped combat.ErrTownPortal (nav fight on a travel walk) to the emergency town trip in r.do, task tag and boss end. AC2 NOT done: the click retry lives in cmd/d2bot/d2dwire.go (outside owns); it already pauses 300 ms on the game clock between tries, patch in the report."
+evidence: "go test -p 1 -run PortalOpened|TravelPortal|DoStarts ./internal/bot (Sorceress and Paladin)"
 owns:
   - "internal/combat/"
   - "internal/bot/"
@@ -32,6 +34,6 @@ Evidence: docs/probes/sorceress-deaths-2026-12-18.md (branch agent/sordeath, TAS
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 portal error handled: bot enters the opened portal; test for two builds
+- [x] #1 portal error handled: bot enters the opened portal; test for two builds
 - [ ] #2 dropped portal click retried with pause; test
 <!-- AC:END -->
