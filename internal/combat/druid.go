@@ -122,7 +122,7 @@ func (f *Fighter) planPet(snap *d2.Snapshot) (SkillSpec, bool) {
 	have := CountDruidPets(snap, f.cat)
 	for _, pl := range druidPlans(have) {
 		s, ok := known[pl.name]
-		if !ok || s.Kind != KindSummon || (s.Key == "" && p.RightSkill != s.ID) || s.Cost > p.Mana-p.MaxMana/10 {
+		if !ok || s.Kind != KindSummon || !f.skillUsable(p, s) || s.Cost > p.Mana-p.MaxMana/10 {
 			continue
 		}
 		n := pl.have
