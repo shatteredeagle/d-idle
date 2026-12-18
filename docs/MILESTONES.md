@@ -45,10 +45,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1188 | 699 | 3 | 2 | 405 | 0 | 79 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
+| (none) no milestone | 1189 | 699 | 3 | 3 | 405 | 0 | 79 | 59% | 2026-12-18 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
+| m-17 Combat (legacy) | 90 | 70 | 0 | 0 | 11 | 0 | 8 | 78% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 8 | 0 | 20 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
-| m-21 Bot core and arbiter | 170 | 125 | 0 | 0 | 36 | 0 | 6 | 74% | 2026-12-17 | 33 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
+| m-21 Bot core and arbiter | 171 | 125 | 0 | 0 | 37 | 0 | 6 | 73% | 2026-12-17 | 33 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
 | m-14 Proving Ground and lab | 141 | 116 | 0 | 0 | 19 | 0 | 4 | 82% | 2026-12-16 | 24 | TASK-1632 sweepnight, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
 | m-23 Lab ops and tooling | 70 | 53 | 0 | 0 | 15 | 0 | 2 | 76% | 2026-12-16 | 6 | TASK-745 mgonejob, TASK-1811 ciwinfix |
@@ -62,7 +63,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-25 Fidelity gates | 32 | 23 | 0 | 0 | 1 | 0 | 2 | 72% | 2026-12-11 | 9 | TASK-216 ready-audit, TASK-53103 rung |
 | m-2 Fidelity Gate A | 40 | 19 | 0 | 0 | 2 | 0 | 3 | 48% | 2026-12-10 | 57 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-5 Vault tabs | 43 | 34 | 0 | 0 | 8 | 0 | 1 | 79% | 2026-12-10 | 3 | TASK-1333 fam-vaulttabs |
-| m-17 Combat (legacy) | 89 | 70 | 0 | 0 | 10 | 0 | 8 | 79% | 2026-12-10 | 31 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-20 Loot and vault (legacy) | 60 | 48 | 0 | 0 | 10 | 0 | 2 | 80% | 2026-12-09 | 13 | TASK-1334 fam-vaultv, TASK-420 stashany |
 | m-22 Agency, ladder and epics | 47 | 24 | 0 | 0 | 3 | 0 | 15 | 51% | 2026-12-09 | 112 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-12 Sandboxes and autodeploy | 29 | 26 | 0 | 0 | 2 | 0 | 1 | 90% | 2026-12-02 | 5 | TASK-998 flipwave2 |

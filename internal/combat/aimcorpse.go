@@ -252,7 +252,7 @@ func (f *Fighter) corpseExplode(ctx context.Context, snap *d2.Snapshot, nd *Necr
 		return false, nil
 	}
 	switch {
-	case sp.Key == "" && p.RightSkill != sp.ID:
+	case !f.skillUsable(p, sp):
 		f.hold(holdCorpse, holdUnbound)
 		return false, nil
 	case sp.Cost*2 > p.Mana:

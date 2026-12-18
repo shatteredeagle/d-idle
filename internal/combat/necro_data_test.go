@@ -72,14 +72,14 @@ func TestCurseAndSummonFollowTheData(t *testing.T) {
 	p := w.snap.Player
 	tg := Target{Unit: mon(2, 1, 112, 100), Name: "f", Dist: 12, LifePct: 100}
 	def := ProfileFor(d2.Necromancer, "").Necro
-	if sp, _ := curseFor(def, known, p, tg); sp.Name != "Amplify Damage" {
+	if sp, _ := curseFor(def, known, p, tg, false); sp.Name != "Amplify Damage" {
 		t.Fatalf("default data picks %q", sp.Name)
 	}
 	alt := &NecroParams{Curses: []CurseRule{{Name: "Weaken", When: "any"}, {Name: "Amplify Damage", When: "any"}}}
-	if sp, _ := curseFor(alt, known, p, tg); sp.Name != "Weaken" {
+	if sp, _ := curseFor(alt, known, p, tg, false); sp.Name != "Weaken" {
 		t.Fatalf("alt data picks %q", sp.Name)
 	}
-	if _, ok := curseFor(&NecroParams{Curses: []CurseRule{{Name: "Amplify Damage"}}}, known, p, tg); ok {
+	if _, ok := curseFor(&NecroParams{Curses: []CurseRule{{Name: "Amplify Damage"}}}, known, p, tg, false); ok {
 		t.Fatal("a rule with no When must never be cast")
 	}
 	if got := wantMinions(SummonRule{Max: 3}, 10); got != 3 {
@@ -148,11 +148,11 @@ func TestPoisonNovaProfileCurses(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if sp, _ := curseFor(caster.Necro, known, p, tg); sp.Name != "Lower Resist" {
+	if sp, _ := curseFor(caster.Necro, known, p, tg, false); sp.Name != "Lower Resist" {
 		t.Fatalf("caster curses %q", sp.Name)
 	}
 	summ, _ := LookupProfile(d2.Necromancer, "summoner")
-	if sp, _ := curseFor(summ.Necro, known, p, tg); sp.Name != "Amplify Damage" {
+	if sp, _ := curseFor(summ.Necro, known, p, tg, false); sp.Name != "Amplify Damage" {
 		t.Fatalf("summoner curses %q", sp.Name)
 	}
 	if _, err := LookupProfile(d2.Paladin, "poisonnova"); err == nil || !strings.Contains(err.Error(), "paladin") {
