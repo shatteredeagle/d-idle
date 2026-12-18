@@ -1,7 +1,7 @@
 ---
 id: TASK-75058
 title: 'gcfacts: one line a minute with GC cycles, bytes allocated, bucket table size'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:57:00Z'
@@ -22,6 +22,7 @@ owns:
   - "cmd/d2bot/gcfacts_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 16:17'
 ---
 
 ## Description

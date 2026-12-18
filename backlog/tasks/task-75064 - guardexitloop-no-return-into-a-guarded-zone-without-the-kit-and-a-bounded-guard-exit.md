@@ -1,7 +1,7 @@
 ---
 id: TASK-75064
 title: 'guardexitloop: no return into a guarded zone without the kit, and a bounded guard exit'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:00:00Z'
@@ -24,6 +24,7 @@ owns:
   - "internal/bot/routeguard_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 16:02'
 ---
 
 ## Description
