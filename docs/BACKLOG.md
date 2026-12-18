@@ -2320,6 +2320,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - fblab: E: lab throughput and logging (TASK-75051, merged 2026-12-18, acceptance 1 of 1): merged, not verified live; review only. Report docs/probes/fable-review-fblab-2026-12-18.md: journals are 89 percent of the run disk (60.5 of 68 GB) and compress 11.7 times with zstd -3 ... <!--sg:agent/fblab-->
 - agent/board-1218k: Merge branch 'main' into board-1218k (merged 2026-12-18) <!--sg:agent/board-1218k-->
 - fbrecover: D: recovery and town flows (TASK-75050, merged 2026-12-18, acceptance 1 of 1): merged, not verified live; review only. Top findings: the fresh-game town corpse pickup returned the gear 192 of 192 times in GK 6150 to 6152 and was booked as failed every time (wall-clock settle wait under lockstep, success test needs found) ... <!--sg:agent/fbrecover-->
+- agent/board-1218l: Merge branch 'main' into board-1218l (merged 2026-12-18) <!--sg:agent/board-1218l-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.

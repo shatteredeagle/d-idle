@@ -182,6 +182,8 @@
 | readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | stallwin | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
 | andyzst | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/levelfresh.sh` | - |
+| corpsebook | proposed | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
+| guardexitloop | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -238,14 +240,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2a5f455c8 12-18 10:13 `Merge agent/board-1218l: Merge branch 'main' into board-1218l` (board-1218l)
 - c9c944317 12-18 10:13 `Merge agent/fbrecover: Merge branch 'main' into fbrecover` (fbrecover)
 - e55d98d5b 12-18 10:13 `Merge agent/board-1218k: Merge branch 'main' into board-1218k` (board-1218k)
 - 559caff20 12-18 10:13 `Merge agent/fblab: Merge branch 'main' into fblab` (fblab)
 - cd33f9ab2 12-18 10:12 `Merge agent/board-1218j: Merge branch 'main' into board-1218j` (board-1218j)
+- 27cce9c81 12-18 10:07 `Merge branch 'main' into board-1218l` (-)
 - 7e77978b1 12-18 10:07 `Merge branch 'main' into fbrecover` (-)
 - c2136c6da 12-18 10:07 `Merge branch 'main' into board-1218k` (-)
 - 44ab7ecfd 12-18 10:07 `Merge branch 'main' into fblab` (-)
 - 64f3b6561 12-18 10:07 `Merge branch 'main' into board-1218j` (-)
-- 2c2e16141 12-18 10:06 `Merge agent/fbpipe: Merge branch 'main' into fbpipe` (fbpipe)
-- c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
 <!-- statusgen:end -->

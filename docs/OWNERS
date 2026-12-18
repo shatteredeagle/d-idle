@@ -151,6 +151,8 @@ cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
+cmd/d2bot/corpsewire.go  credit-runner  corpsebook
+cmd/d2bot/corpsewire_test.go  credit-runner  corpsebook
 cmd/d2bot/d2dbackend.go  credit-runner  pacecpu
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/gcfacts_test.go  credit-runner  gcfacts
@@ -303,6 +305,8 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/corpsereset.go  credit-runner  corpsebook
+internal/bot/corpsereset_test.go  credit-runner  corpsebook
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  sellonce
 internal/bot/loop.go  credit-runner  replanboard
@@ -318,11 +322,15 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
+internal/bot/routeguard.go  credit-runner  guardexitloop
+internal/bot/routeguard_test.go  credit-runner  guardexitloop
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/sellonce_test.go  credit-runner  sellonce
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
+internal/bot/tripreturn.go  credit-runner  guardexitloop
+internal/bot/tripreturn_test.go  credit-runner  guardexitloop
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
