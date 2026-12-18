@@ -23,6 +23,11 @@ owns:
   - "internal/d2dctl/checkpoint.go"
   - "internal/d2dsrc/lockstepclocks_test.go"
   - "internal/points/desk_lockstep_test.go"
+  - "internal/d2dctl/journal.go"
+  - "internal/d2dctl/journal_hash_test.go"
+  - "internal/d2dsrc/source.go"
+  - "internal/d2denv/env.go"
+  - "cmd/d2bot/pointswire.go"
 exclusive: []
 contracts: []
 ---
@@ -35,5 +40,8 @@ From docs/probes/sr-p5-t6-rerun.md (card srt6rerun, branch agent/sr-t6rerun; 5 s
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 both reads on the env clock, hash in the checkpoint verbs, fake-clock tests
+- [x] #1 both reads on the env clock, hash in the checkpoint verbs, fake-clock tests
 <!-- AC:END -->
+
+result: merged, not verified live; T6 re-run is the proof (srt6rerun follow-up). Presets age: d2dsrc.Options.Now (env.go passes the LateClock). Desk.fresh: unchanged code, Config.Now/Sleep already existed, pointswire.go now wires the env clock. Checkpoint verb list lives in journal.go (not checkpoint.go); hash is optional there (err reply from a stock d2d skips it).
+evidence: go vet and go test -p 1 ./internal/d2dsrc ./internal/points ./internal/d2dctl ./internal/d2dinput ./internal/d2denv ./cmd/d2bot (ok); GOOS=windows go vet ./cmd/d2bot ./internal/d2dctl (clean).
