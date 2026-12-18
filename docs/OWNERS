@@ -257,7 +257,6 @@ docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/process/coordinator-runbook.md  credit-runner  coordrc
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/questboard.md  credit-runner  mercplayer
@@ -360,8 +359,6 @@ release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/lanes/supervise.sh  credit-runner  coordrc
-tools/lanes/supervise_test.sh  credit-runner  coordrc
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold

@@ -1,10 +1,11 @@
 ---
 id: TASK-75015
 title: 'coordrc: coordinator always starts with Remote Control'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T02:30:00Z'
+updated_date: '2026-12-18T03:02:00Z'
 labels:
   - ops
   - chore
