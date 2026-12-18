@@ -167,6 +167,7 @@
 | d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
 | d2botgc3 | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/d2dcombat/rig_test.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
+| dlext | proposed | - | `data/darklaunch/combat.standOK.json`<br>`data/darklaunch/town.plan.json`<br>`data/darklaunch/boss.andarielGateFromPlan.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/town.tripMaxPerHour.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -223,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2dcdf6e59 12-18 09:28 `Merge agent/dlext: Merge branch 'main' into dlext` (dlext)
+- 9dd0a214d 12-18 09:28 `Merge branch 'main' into dlext` (-)
 - 5eb663af5 12-18 09:20 `Merge agent/board-1218g: board-1218g: d2botgogc, d2botgc3, d2botreprof cards` (board-1218g)
 - cd1db3743 12-18 07:03 `Merge agent/lifereenter: Merge branch 'main' into lifereenter` (lifereenter)
 - 2b7c309f0 12-18 07:01 `Merge branch 'main' into lifereenter` (-)
@@ -231,6 +234,4 @@
 - 1871b8203 12-18 05:16 `Merge branch 'main' into presetreach` (-)
 - a380c7ee3 12-18 05:05 `Merge agent/wallclock: Merge branch 'main' into wallclock` (wallclock)
 - cc5ea638d 12-18 05:03 `Merge branch 'main' into wallclock` (-)
-- 1563ad5ef 12-18 04:44 `Merge agent/board-1218f: Merge branch 'main' into board-1218f` (board-1218f)
-- eb3486092 12-18 04:42 `Merge branch 'main' into board-1218f` (-)
 <!-- statusgen:end -->
