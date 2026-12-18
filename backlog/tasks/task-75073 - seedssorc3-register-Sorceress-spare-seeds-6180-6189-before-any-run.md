@@ -21,6 +21,7 @@ result: "merged, not verified live; config only"
 evidence: "python3 -I -m json.tool data/seeds/heldout.d/andyrecert.json OK; both sorc-b-recert lists equal, 30 entries, 6180-6189 present in both; hygiene: python3 -I data/seeds/check.py and tools/ci/check.sh (see preflight run)"
 owns:
   - "data/seeds/heldout.d/andyrecert.json"
+  - "internal/scenario/runlabel_spare_test.go"
 exclusive: []
 contracts: []
 ---
