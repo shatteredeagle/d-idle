@@ -170,7 +170,7 @@
 | sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
-| gcfacts | queued | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
+| gcfacts | queued | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go`<br>`cmd/d2bot/live.go`<br>`cmd/d2bot/d2dbackend.go` | - |
 | memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
 | readlean | queued | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | guardexitloop | queued | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
@@ -238,6 +238,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9b6622ba4 12-18 12:11 `Merge agent/gcfacts: Merge branch 'main' into gcfacts` (gcfacts)
+- 29e790138 12-18 12:08 `Merge branch 'main' into gcfacts` (-)
 - 3f1ea4ef4 12-18 12:04 `Merge agent/pacecpu: Merge branch 'main' into pacecpu` (pacecpu)
 - 0c95325ad 12-18 12:03 `Merge branch 'main' into pacecpu` (-)
 - f90f9a907 12-18 11:51 `Merge agent/board-1218q: Merge branch 'main' into board-1218q` (board-1218q)
@@ -246,6 +248,4 @@
 - 0b4149ede 12-18 11:34 `Merge agent/srt6: Merge branch 'main' into srt6` (srt6)
 - db0cccbf3 12-18 11:33 `Merge branch 'main' into srt6` (-)
 - e5231a5b1 12-18 11:21 `Merge agent/softleave: Merge branch 'main' into softleave` (softleave)
-- e5084e9aa 12-18 11:20 `Merge branch 'main' into softleave` (-)
-- 62a64c8fa 12-18 11:19 `Merge agent/board-1218p: Merge branch 'main' into board-1218p` (board-1218p)
 <!-- statusgen:end -->
