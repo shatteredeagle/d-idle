@@ -1,10 +1,11 @@
 ---
 id: TASK-75061
 title: 'stallwin: the stall watchdog cannot miss a pace line'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:59:00Z'
+updated_date: '2026-12-18T16:18:00Z'
 labels:
   - bot
   - bug
@@ -22,6 +23,8 @@ owns:
   - "tools/provingground/stallwatch_test.sh"
 exclusive: []
 contracts: []
+result: "merged, not verified live: window widens 1 M, 8 M, 64 M; NO-PACE count in state line 2 and RUN.txt after 10 polls"
+evidence: "bash tools/provingground/stallwatch_test.sh: all ok (2.5 M gap frozen returns 75, NO-PACE at poll 10, 2 G poll by ratio)"
 ---
 
 ## Description
@@ -32,5 +35,5 @@ From docs/probes/fable-review-fblab-2026-12-18.md (review E, branch agent/fblab)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 window or backward search, frozen-run test returns 75, NO-PACE count, poll on 2 G file under 1 s by ratio
+- [x] #1 window or backward search, frozen-run test returns 75, NO-PACE count, poll on 2 G file under 1 s by ratio
 <!-- AC:END -->

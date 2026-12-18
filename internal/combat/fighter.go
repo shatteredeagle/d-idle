@@ -280,6 +280,24 @@ func (f *Fighter) hostileCtx(p *d2.Player) HostileCtx {
 
 // Safety is the pure survival decision for one snapshot (cooldowns come from the Fighter's own drink times).
 func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
+	return f.softNoLeave(snap, f.safety(snap))
+}
+
+// softNoLeave is the softcore rule of card softleave (owner decision 2026-12-18, restating the 2026-12-14 boss-room reflex):
+// a softcore hero never leaves the game while a town portal tome or scroll with a usable cast is in the pack, whatever made
+// the portal unusable (nothing hostile in the fight radius, the portal back-off after failed tries, a staged run). It asks
+// for the portal; during the back-off it fights on instead of repeating the clicks. Hardcore keeps the leave.
+func (f *Fighter) softNoLeave(snap *d2.Snapshot, a SafetyAction) SafetyAction {
+	if a != Chicken || f.hardcore.Load() || f.portalItem(snap) == nil {
+		return a
+	}
+	if f.portalBackedOff() {
+		return SafetyNone
+	}
+	return TownPortal
+}
+
+func (f *Fighter) safety(snap *d2.Snapshot) SafetyAction {
 	if snap == nil || snap.Player == nil || snap.State != d2.StateInGame {
 		return SafetyNone
 	}
@@ -672,6 +690,23 @@ func (f *Fighter) drinkIfDue(ctx context.Context) {
 // portalBackoff is how long a failed cast (all tries) silences the TownPortal safety action, so the fight falls
 // back to potions, retreat and the chicken rule instead of retrying the same clicks.
 const portalBackoff = 30 * time.Second
+
+// softKeepsTome reports a softcore hero with a usable portal item in the last snapshot (the rule of softNoLeave).
+func (f *Fighter) softKeepsTome() bool {
+	if f.hardcore.Load() {
+		return false
+	}
+	s, err := f.snapFn()
+	return err == nil && f.portalItem(s) != nil
+}
+
+func (f *Fighter) setPortalBackoff() {
+	f.diagMu.Lock()
+	defer f.diagMu.Unlock()
+	if until := f.now().Add(portalBackoff); until.After(f.portalBackoff) {
+		f.portalBackoff = until
+	}
+}
 
 func (f *Fighter) portalBackedOff() bool {
 	f.diagMu.Lock()

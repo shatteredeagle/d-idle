@@ -1,10 +1,11 @@
 ---
 id: TASK-75050
 title: 'fbrecover: D: recovery and town flows'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:42:00Z'
+updated_date: '2026-12-18T15:30:00Z'
 labels:
   - docs
   - research

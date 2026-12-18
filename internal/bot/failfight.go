@@ -20,6 +20,14 @@ func (r *Runner) failFight(ctx context.Context, c control, s *d2.Snapshot) bool 
 	if n <= 0 || l.failFighting || s == nil || s.Player == nil || s.Player.InTown() || isDead(s.Player) || ctx.Err() != nil {
 		return false
 	}
+	// Under the leave line (chicken, portal or crowd abandon asked for) the sweep would only delay the exit the safety guard
+	// is about to carry out (card softleave); softcore with a backed-off portal answers none and does sweep.
+	if r.d.Fighter != nil {
+		switch r.d.Fighter.Safety(s) {
+		case SafetyChicken, SafetyTownPortal, SafetyCrowdAbandon:
+			return false
+		}
+	}
 	near := r.hostileNear(s, r.e.Tune.Bot.ClearRadius)
 	if near < n {
 		return false

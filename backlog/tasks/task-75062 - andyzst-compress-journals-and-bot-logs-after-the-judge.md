@@ -1,10 +1,11 @@
 ---
 id: TASK-75062
 title: 'andyzst: compress journals and bot logs after the judge'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:59:00Z'
+updated_date: '2026-12-18T16:02:00Z'
 labels:
   - bot
   - chore
@@ -17,6 +18,8 @@ card: "andyzst"
 branch: agent/andyzst
 lane: now
 verified: U
+result: "merged, not verified live: run_one compresses *.jnl and *.bot.log after the final RUN.txt line (MANIFEST, zstd -3 -T1, zstd -t before delete); readers read .zst; compress DIR [--go] verb; tested with fake data only"
+evidence: "bash tools/provingground/andyrecert_drain_test.sh and rowmetrics_test.sh (fake files); tools/preflight-local.sh"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"
@@ -35,5 +38,5 @@ From docs/probes/fable-review-fblab-2026-12-18.md (review E, branch agent/fblab)
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 manifest + zstd with verify before delete, readers read .zst, dry-run compress verb, drain test
+- [x] #1 manifest + zstd with verify before delete, readers read .zst, dry-run compress verb, drain test
 <!-- AC:END -->

@@ -32,6 +32,11 @@
 #      between that is not one resets the count; shared by all slots through $out/.recent) open the breaker: the drain prints
 #      `BREAKER OPEN: <reason>`, writes $out/BREAKER and starts no new seed; runs already going finish. Remove $out/BREAKER to go on (opening it also empties $out/.recent, so the next failures count from zero).
 #      ANDY_BREAKER_N=0 or ANDY_BREAKER_MIN=0 turns it off (a fast failure is then `rc N`, a try, as before: a reusable VOID without a breaker would loop). ANDY_RUN_CMD (default tools/provingground/run.sh) is the run command (tests).
+# COMPRESSION (card andyzst): once the final line is in RUN.txt (rc, VOID, ttl or STALLED), run_one writes $W/MANIFEST (sha256, size, name of each
+#      *.jnl and *.bot.log), compresses each with `zstd -3 -T1` at nice 19 and removes the original only when `zstd -t` passes (else the plain file
+#      stays and a WARN is printed). No zstd (ANDY_ZSTD overrides the name): files stay plain, one WARN. Readers: rowmetrics.py, levelfresh.sh report.
+#   andyrecert.sh compress DIR [--go]   the same for an old night (DIR = a night folder or one run folder); dry by default, --go does it.
+#      Only run folders whose RUN.txt already holds a final line are touched, so a run in flight is never compressed.
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
@@ -78,6 +83,22 @@ tapskip_for() {
 	done
 	case $tapskip in ""|[0-9]|[0-9][0-9]*) ;; *) echo "andyrecert: ANDY_TAPSKIP must be a whole number >= 0, got '$tapskip'" >&2; return 2 ;; esac
 }
+# the final line of a finished run (run_one writes exactly one of these last)
+final_p() { grep -qsE '^(rc |VOID |ttl |INVALID-STALLED|STALLED)' "$1/RUN.txt"; }
+# compress_run DIR [dry]: manifest first, then zstd -3 -T1 at nice 19, original removed only after zstd -t passes
+compress_run() {
+	d=$1; dry=${2:-0}; zs=${ANDY_ZSTD:-zstd}
+	final_p "$d" || { echo "compress: $d has no final RUN.txt line, skipped (run in flight?)" >&2; return 0; }
+	files=$(find "$d" -type f \( -name '*.jnl' -o -name '*.bot.log' \) 2>/dev/null | LC_ALL=C sort)
+	[ -n "$files" ] || return 0
+	if [ "$dry" = 1 ]; then echo "$files" | sed 's/^/would compress /'; return 0; fi
+	command -v "$zs" >/dev/null 2>&1 || { [ -n "${zwarned:-}" ] || echo "andyrecert: WARN: $zs not found, journals and bot logs stay plain" >&2; zwarned=1; return 0; }
+	echo "$files" | while read -r f; do
+		echo "$(sha256sum "$f" | cut -d' ' -f1) $(wc -c < "$f" | tr -d ' ') ${f#$d/}" >> "$d/MANIFEST"
+		if nice -n 19 "$zs" -3 -T1 -q -f -o "$f.zst" "$f" && "$zs" -t -q "$f.zst"; then rm -f "$f"
+		else rm -f "$f.zst"; echo "andyrecert: WARN: zstd failed for $f, kept plain" >&2; fi
+	done
+}
 run_one() {
 	row=$1; cls=$2; seed=$3
 	echo "$cls $seed" | unregistered >&2 || return 2
@@ -107,6 +128,7 @@ run_one() {
 		else echo "rc $rc" >> "$W/RUN.txt"; echo "$(date +%s) $rc $secs ok" >> "$out/.recent"; fi
 	fi
 	rm -rf "$W/snaps" "$W/pg"
+	compress_run "$W"
 	return $rc
 }
 # 0 while the breaker is open: the last ANDY_BREAKER_N runs of all slots were fast failures (see the header)
@@ -145,6 +167,11 @@ window_epochs() {
 case ${1:-} in
 queue) queue ;;
 run) shift; [ $# -eq 3 ] || { echo "usage: andyrecert.sh run ROW CLASS SEED" >&2; exit 2; }; run_one "$@" ;;
+compress)
+	shift; [ -d "${1:-}" ] || { echo "usage: andyrecert.sh compress DIR [--go]" >&2; exit 2; }
+	dry=1; [ "${2:-}" = --go ] && dry=0
+	if [ -e "$1/RUN.txt" ]; then compress_run "$1" $dry; else for r in "$1"/*/; do [ -e "$r/RUN.txt" ] && compress_run "${r%/}" $dry; done; fi
+	[ "$dry" = 0 ] || echo "dry run: nothing changed (add --go to compress)"; exit 0 ;;
 drain)
 	dry=0; [ "${2:-}" = --dry ] && dry=1; [ "$dry" = 1 ] && trap "" PIPE
 	long_check || exit 2

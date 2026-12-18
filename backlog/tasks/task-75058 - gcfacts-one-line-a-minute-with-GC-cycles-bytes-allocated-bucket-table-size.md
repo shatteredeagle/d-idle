@@ -1,7 +1,7 @@
 ---
 id: TASK-75058
 title: 'gcfacts: one line a minute with GC cycles, bytes allocated, bucket table size'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:57:00Z'
@@ -24,6 +24,7 @@ owns:
   - "cmd/d2bot/d2dbackend.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 16:17'
 result: "merged, not verified live. Item 1: bot.gcPercent now applied (and logged once: prev, applied, source) after the tuner merged row/tuning.json in BOTH runLive and runD2D; before, runD2D never applied it (and had no heap guard). Item 2: gcfacts minute line (gcCycles, allocMB, heapAllocMB, buckHashSysKB, gcPauseMs, gcPercent) in the heap guard loop; the d2d path runs a limit-off guard for it."
 evidence: "go vet ./cmd/d2bot; go test -p 1 ./cmd/d2bot (TestStartGCPercentRowKnob, TestGCFactsMinuteLine, TestHeapGuardCarriesFacts)"
 ---

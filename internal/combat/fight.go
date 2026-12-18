@@ -304,6 +304,10 @@ func (f *Fighter) fight(ctx context.Context, sp fightSpec, snap *d2.Snapshot) (r
 				res.Potions++
 			case errors.Is(aerr, ErrNoPotion), errors.Is(aerr, ErrNoPortal):
 				f.info("survival action unavailable", "action", a.String(), "err", aerr)
+			case (a == TownPortal || a == CrowdAbandon) && ctx.Err() == nil && f.softKeepsTome():
+				// softcore with a usable tome never leaves (card softleave): the back-off now silences the portal and the fight goes on
+				f.info("town portal failed, softcore keeps the game", "err", aerr)
+				f.setPortalBackoff()
 			case (a == TownPortal || a == CrowdAbandon) && ctx.Err() == nil:
 				// the portal could not be opened (BOSSLIVE died at 85% boss after 5 failed casts): leave the game
 				f.info("town portal failed, leaving the game", "err", aerr)

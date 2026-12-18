@@ -1,7 +1,7 @@
 ---
 id: TASK-75060
 title: 'readlean: leaner snapshot read, no duplicate Present, sized slices, slabbed monster and item structs'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:58:00Z'
@@ -26,6 +26,7 @@ owns:
   - "internal/d2dsrc/readlean_bench_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 16:17'
 ---
 
 ## Description
