@@ -1,7 +1,7 @@
 ---
 id: TASK-75053
 title: 'pacecpu: CPU seconds per game hour on the pace line'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:55:00Z'
@@ -22,6 +22,7 @@ owns:
   - "cmd/d2bot/pace_cpu_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 16:17'
 ---
 
 ## Description
