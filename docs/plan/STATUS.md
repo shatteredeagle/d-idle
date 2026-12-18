@@ -165,7 +165,7 @@
 | mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
 | auraA | proposed | - | `internal/combat/aura.go`<br>`internal/combat/aurad2d_test.go` | - |
 | drinkC | proposed | - | `internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`internal/env/drinkc_test.go`<br>`internal/combat/bandhealth_test.go` | - |
-| sorcstart | proposed | - | `tools/provingground/scenarios/levelfresh.json`<br>`tools/provingground/golden/setup-banked.tsv` | - |
+| seedspal2 | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -222,6 +222,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e8ef9aa4d 12-17 20:22 `Merge agent/seeds-pal2: Merge branch 'main' into seeds-pal2` (seeds-pal2)
+- 34c9b8aa5 12-17 20:20 `Merge branch 'main' into seeds-pal2` (-)
 - 34c462351 12-17 20:03 `Merge agent/sorcstart: Merge branch 'main' into sorcstart` (sorcstart)
 - da2c58f5e 12-17 20:00 `Merge branch 'main' into sorcstart` (-)
 - 607fa2779 12-17 19:58 `Merge agent/pvpdeath: Merge branch 'main' into pvpdeath` (pvpdeath)
@@ -230,6 +232,4 @@
 - cafd49222 12-17 19:45 `Merge branch 'main' into firebolt` (-)
 - 49d6b3ba9 12-17 19:35 `Merge agent/corpsefix: Merge branch 'main' into corpsefix` (corpsefix)
 - 719b9eed8 12-17 19:32 `Merge branch 'main' into corpsefix` (-)
-- 4ee942379 12-17 19:21 `Merge remote-tracking branch 'origin/main' into agent/corpsefix` (-)
-- dde89c491 12-17 19:18 `Merge agent/skillkey: Merge branch 'main' into skillkey` (skillkey)
 <!-- statusgen:end -->
