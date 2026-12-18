@@ -17,6 +17,8 @@ card: "seedssorc4"
 branch: agent/seedssorc4
 lane: now
 verified: U
+result: merged, not verified live; config only
+evidence: python3 -m json.tool data/seeds/heldout.d/andyrecert.json; python3 -I data/seeds/check.py (rc 0); go test -count=1 -p 1 -run TestSeedListedSpareSeeds ./internal/scenario (ok); go vet ./internal/scenario (rc 0)
 owns:
   - "data/seeds/heldout.d/andyrecert.json"
   - "internal/scenario/runlabel_spare_test.go"
@@ -32,5 +34,5 @@ Same job as seedssorc3 (TASK-75073): add Sorceress seeds 6190-6209 to andyrecert
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 6190-6209 in both lists, test updated, seed checks pass
+- [x] #1 6190-6209 in both lists, test updated, seed checks pass
 <!-- AC:END -->
