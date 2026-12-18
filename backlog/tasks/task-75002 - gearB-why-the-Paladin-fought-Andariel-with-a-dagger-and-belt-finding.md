@@ -1,10 +1,11 @@
 ---
 id: TASK-75002
 title: 'gearB: why the Paladin fought Andariel with a dagger and belt (finding)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:41:00Z'
+updated_date: '2026-12-18T00:16:00Z'
 labels:
   - docs
   - research

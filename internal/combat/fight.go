@@ -987,7 +987,7 @@ func (f *Fighter) staticOpener(p *d2.Player, tg *Target, tr *track) (SkillSpec, 
 		return SkillSpec{}, false
 	}
 	sf, ok := KnownSkills(p, f.cat, f.keys)["Static Field"]
-	if !ok || (sf.Key == "" && p.RightSkill != sf.ID) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
+	if !ok || !f.skillUsable(p, sf) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
 		return SkillSpec{}, false
 	}
 	if reach < 0 {
@@ -1011,7 +1011,7 @@ func (f *Fighter) openerRowFor(p *d2.Player, tg *Target) *OpenerRow {
 // fallbackSkill: when every attack is blocked, Static Field still works on cold immunes (plan section 2).
 func (f *Fighter) fallbackSkill(p *d2.Player, tg *Target) (SkillSpec, bool) {
 	sf, ok := KnownSkills(p, f.cat, f.keys)["Static Field"]
-	if !ok || (sf.Key == "" && p.RightSkill != sf.ID) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
+	if !ok || !f.skillUsable(p, sf) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
 		return SkillSpec{}, false
 	}
 	return sf, true
