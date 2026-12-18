@@ -1,7 +1,7 @@
 ---
 id: TASK-75100
 title: 'evsorc3007: record the first earned Sorceress Andariel kill (dmgunits control 3007)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T23:00:00Z'
@@ -21,6 +21,8 @@ owns:
   - "docs/probes/earned-andariel-sorc3007-2026-12-18.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live beyond the lab run"
+evidence: "offline read of results.json, ledger.jsonl and the zstd bot.log of the run dir; git merge-base checks"
 ---
 
 ## Description
@@ -31,5 +33,5 @@ lane-lab report 2026-12-18 ~18:00: Sorceress control row level.fresh-andariel-so
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 evidence doc with run label basis, kill facts and caveats
+- [x] #1 evidence doc with run label basis, kill facts and caveats
 <!-- AC:END -->
