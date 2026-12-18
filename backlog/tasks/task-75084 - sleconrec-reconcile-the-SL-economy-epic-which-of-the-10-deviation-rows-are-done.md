@@ -1,0 +1,35 @@
+---
+id: TASK-75084
+title: 'sleconrec: reconcile the SL economy epic: which of the 10 deviation rows are done'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T20:39:00Z'
+labels:
+  - docs
+  - research
+  - lane-ops
+milestone: m-22
+dependencies: []
+priority: high
+ordinal: 69028000
+card: "sleconrec"
+branch: agent/sleconrec
+lane: now
+verified: U
+owns:
+  - "docs/probes/slecon-reconcile-2026-12-18.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner priority 1 of 2026-12-17: 'The SL economy and true up should be #1 priority' (epic-slecon, TASK-74881; Fable comparison of 10 deviation rows: junk-sale thresholds, kit gates, Andariel gate 18 vs none, Sorceress build table, tome vs potions, levelling place, Tools of the Trade, merc revive, stage retreat, Paladin respec; children sleconloot, sleconkit, sleconportal, sleconrevive, sleconclaims). The aligned pin 6c033f5d1 of 2026-12-17 flipped tomeFirst, kit gates, merc revive after kit, junk-sale economy, beltTrigger and more, and killed Andariel (Paladin 15 of 15 since). Reconcile: for each of the 10 rows say DONE (merged, with commit/card), PARTIAL, or OPEN, with file:line evidence from main; list the child cards' real status. Docs only; no run.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 table of the 10 rows with status, evidence and the open ones named as card proposals
+<!-- AC:END -->
