@@ -39,6 +39,13 @@ func busyPMode(m int) bool {
 	return false
 }
 
+// errPlayerDead: the hero is in a death mode (0 DT, 17 DD in PlrMode.txt order). A click is dropped and every retry
+// is too, so the portal verb gives up at once instead of burning three tries of game time (portalclick, bot.log
+// 2026-12-18: 49 of 51 first-try drops dropped all three, 35 of 49 were followed by "character died" within 60 lines).
+var errPlayerDead = errors.New("d2d portal: the player is dead, the click cannot work")
+
+func deadPMode(m int) bool { return m == 0 || m == 17 }
+
 func portalDead(ctx context.Context) error {
 	return fmt.Errorf("d2d portal: cancelled, nothing clicked (%v): %w", context.Cause(ctx), town.ErrPortalCancelled)
 }
@@ -80,8 +87,13 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 			if ctx.Err() != nil {
 				return portalDead(ctx)
 			}
-			if s, err := e.Snapshot(); err == nil && s.Player != nil && !busyPMode(s.Player.Mode) {
-				return nil
+			if s, err := e.Snapshot(); err == nil && s.Player != nil {
+				if deadPMode(s.Player.Mode) {
+					return errPlayerDead
+				}
+				if !busyPMode(s.Player.Mode) {
+					return nil
+				}
 			}
 			if waited >= portalIdleWait {
 				return errPortalBusy
@@ -184,6 +196,10 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 				// diagnostic for the unexplained failures (docs/fixportal.md): what was clicked and what the world showed
 				nearN, anyN, spent := 0, 0, false
 				if ns, nerr := e.Snapshot(); nerr == nil && ns.Player != nil {
+					if deadPMode(ns.Player.Mode) {
+						e.Log.Info("d2d portal: the player died during the cast", "item", it.ID, "mode", ns.Player.Mode)
+						return errPlayerDead
+					}
 					nearN, anyN = portals(ns)
 					spent = true // gone from the pack, unless it is still there with as many casts as before
 					if ns.Inventory != nil {
@@ -204,7 +220,7 @@ func d2dPortalWith(e *env.Env, itemAt func(context.Context, int) (int, int, erro
 				return nil
 			}
 			e.Log.Info("d2d town portal attempt failed", "try", try+1, "err", last)
-			if ctx.Err() != nil {
+			if ctx.Err() != nil || errors.Is(last, errPlayerDead) {
 				return last
 			}
 			e.Clock.Sleep(300 * time.Millisecond)
