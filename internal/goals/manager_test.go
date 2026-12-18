@@ -21,6 +21,7 @@ type fakeRunner struct {
 	stops   int
 	ch      chan Event
 	cfg     *Settings
+	class   string
 }
 
 func newFake() *fakeRunner {
@@ -49,7 +50,7 @@ func (f *fakeRunner) Stop() error {
 func (f *fakeRunner) Status() Status {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return Status{State: f.state, Character: Character{Level: f.level}}
+	return Status{State: f.state, Character: Character{Level: f.level, Class: f.class}}
 }
 func (f *fakeRunner) Events() <-chan Event { return f.ch }
 func (f *fakeRunner) Configure(s Settings) { f.cfg = &s }
@@ -797,5 +798,49 @@ func TestStaleHoldLevelFromLevelUpEvent(t *testing.T) {
 	m.Handle(Event{Type: EvError, Hold: true, Level: 20, Message: "x"})
 	if m.find(a.ID).State == StatePaused {
 		t.Fatalf("not resumed: %s", titles(m))
+	}
+}
+
+// A level goal that died MaxDeaths times keeps farming (it is not paused, so the runner and the corpse decision still see
+// a goal); the rest ends on a level up or on the timer, and goals of other types still pause. Two builds.
+func TestDeathHoldLevelGoalKeepsFarming(t *testing.T) {
+	for _, class := range []string{"Sorceress", "Paladin"} {
+		for _, end := range []string{"levelup", "timer"} {
+			t.Run(class+"/"+end, func(t *testing.T) {
+				m, f, c := newMgr(t, "")
+				f.class = class
+				s := m.Settings()
+				s.MaxDeaths = 2
+				if err := m.SetSettings(s); err != nil {
+					t.Fatal(err)
+				}
+				mustAdd(t, m, lvl(30))
+				m.Start()
+				m.Handle(Event{Type: EvDeath})
+				m.Handle(Event{Type: EvDeath})
+				g, _ := m.Goal("g1")
+				if g.State != StateActive || g.ResumeAt == nil || !strings.Contains(g.Note, "2 deaths") {
+					t.Fatalf("%s %q resume=%v", g.State, g.Note, g.ResumeAt)
+				}
+				if f.stops != 0 || f.Status().State != RunnerRunning {
+					t.Fatalf("runner stopped (%d) or not running: %s", f.stops, f.Status().State)
+				}
+				m.Handle(Event{Type: EvDeath})
+				if g, _ = m.Goal("g1"); g.DeathHolds != 1 {
+					t.Fatalf("holds = %d after one more death", g.DeathHolds)
+				}
+				if end == "levelup" {
+					f.level = 5
+					m.Handle(Event{Type: EvLevelUp, Level: 5})
+				} else {
+					c.advance(deathRestBase + time.Minute)
+					m.Tick(c.now())
+				}
+				g, _ = m.Goal("g1")
+				if g.State != StateActive || g.ResumeAt != nil || g.Note != "" {
+					t.Fatalf("rest not over: %s %q resume=%v", g.State, g.Note, g.ResumeAt)
+				}
+			})
+		}
 	}
 }
