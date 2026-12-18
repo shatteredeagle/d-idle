@@ -129,7 +129,10 @@ func (r *Runner) step(ctx context.Context) bool {
 	if r.droughtCheck(ctx, snap, c) {
 		return true
 	}
-	if r.loop.rec != nil {
+	if c.paused && r.autoResumed() {
+		c.paused = false // a timed self pause must end while a recovery is open too (GS 6130 2026-12-17: the pause cancelled every restock action, so this line was never reached)
+	}
+	if r.loop.rec != nil && !c.paused {
 		return r.finishRecovery(ctx, snap, c)
 	}
 	if r.corpseTownStep(ctx, snap) {

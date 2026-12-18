@@ -552,11 +552,17 @@ func (t *Town) openShop(ctx context.Context, classes []int, approx input.Point) 
 	t.shopClass = 0
 	npc, err := t.openNPC(ctx, classes, approx)
 	if err != nil {
+		if ctx.Err() != nil {
+			return d2.Unit{}, err // cancelled from outside: not a vendor failure, and the caller logs the cancel once
+		}
 		t.e.Log.Warn("npc visit failed", "classes", classes, "stage", "open", "ms", t.e.Clock.Now().Sub(start).Milliseconds(), "err", err)
 		return d2.Unit{}, err
 	}
 	t.tab = 0
 	if err := t.pickEntry(ctx, npc, EntryTrade, d2.UIShop); err != nil {
+		if ctx.Err() != nil {
+			return d2.Unit{}, fmt.Errorf("trade window: %w", err)
+		}
 		t.e.Log.Warn("npc visit failed", "class", npc.Class, "stage", "trade", "ms", t.e.Clock.Now().Sub(start).Milliseconds(), "err", err)
 		_ = t.h.CloseAll(ctx)
 		return d2.Unit{}, fmt.Errorf("trade window: %w", err)
