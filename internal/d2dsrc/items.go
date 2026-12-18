@@ -29,7 +29,7 @@ func (b *builder) items(ctx context.Context, nodump bool) error {
 	}
 	b.rp.Source["items"] = "dump"
 	list := d.list("items")
-	if _, ok := d["items"]; !ok {
+	if !d.has("items") {
 		b.rp.unknown("inventory", "dump has no items array")
 		return nil
 	}
@@ -100,7 +100,7 @@ func (b *builder) dumpItem(it obj) (d2.Unit, bool) {
 		rp.unknown("item.quality", "missing in dump item")
 	}
 	var flags uint32
-	if f := it.sub("flags"); f != nil {
+	if f := it.sub("flags"); !f.isNil() {
 		if v, _ := f.bool("identified"); v {
 			flags |= d2.FlagIdentified
 		}

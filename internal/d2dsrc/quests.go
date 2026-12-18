@@ -29,17 +29,16 @@ func (s *Source) Progress(ctx context.Context) (*d2.PlayerProgress, error) {
 		return nil, err
 	}
 	q := d.sub("quests")
-	if q == nil {
+	if q.isNil() {
 		return nil, fmt.Errorf("d2dsrc: dump has no quests section")
 	}
 	out := &d2.PlayerProgress{}
-	a, ok := q["diff"].([]any)
-	if !ok || len(a) != 3 {
+	diff := q.get("diff")
+	if n, ok := diff.arrLen(); !ok || n != 3 {
 		return nil, fmt.Errorf("d2dsrc: quests.diff is not 3 arrays")
 	}
 	for dif := 0; dif < 3; dif++ {
-		row := obj{"r": a[dif]}
-		w, ok := row.ints("r")
+		w, ok := diff.elem(dif).selfInts()
 		if !ok || len(w) != d2.QuestWords {
 			return nil, fmt.Errorf("d2dsrc: quests.diff[%d] is not %d numbers", dif, d2.QuestWords)
 		}
@@ -50,9 +49,9 @@ func (s *Source) Progress(ctx context.Context) (*d2.PlayerProgress, error) {
 			out.Quest[dif][i] = uint16(v)
 		}
 	}
-	if wp, ok := q["waypoints"].([]any); ok && len(wp) == 3 {
-		for i, v := range wp {
-			if f, ok := v.(float64); ok && f >= 0 {
+	if wp := q.get("waypoints"); wp.d != nil && wp.kind() == kArr && wp.d.nodes[wp.i].a == 3 {
+		for i := 0; i < 3; i++ {
+			if f, ok := wp.elem(i).self(); ok && f >= 0 {
 				out.Waypoints[i] = uint64(f)
 			}
 		}

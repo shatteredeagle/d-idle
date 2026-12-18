@@ -31,7 +31,7 @@ func (b *builder) pos(cx, cy float64) (int, int) {
 func (b *builder) head(ctx context.Context, d obj) {
 	b.clock(d.sub("time"))
 	p := d.sub("player")
-	if p == nil {
+	if p.isNil() {
 		b.rp.unknown("player", "dump has no player section")
 		return
 	}
@@ -78,7 +78,7 @@ func (b *builder) levelOrigin(ctx context.Context, force bool) {
 }
 
 func (b *builder) clock(t obj) {
-	if t == nil {
+	if t.isNil() {
 		b.rp.unknown("time", "dump has no time section (stock d2d: only info frame=)")
 		return
 	}
@@ -269,7 +269,7 @@ func (b *builder) playerStats(pl *d2.Player, st, p obj) {
 	if rp.Has("player.skill_points") {
 		put(d2.StatSkillPts, pl.SkillPoints)
 	}
-	if st == nil {
+	if st.isNil() {
 		for _, f := range []string{"player.str", "player.dex", "player.vit", "player.ene", "player.resist"} {
 			rp.unknown(f, "dump has no stats section")
 		}
@@ -304,7 +304,7 @@ func (b *builder) playerStats(pl *d2.Player, st, p obj) {
 		put(a.id, *a.dst)
 		rp.derived(a.name, how)
 	}
-	if res := st.sub("res"); res != nil {
+	if res := st.sub("res"); !res.isNil() {
 		pl.ResistShown = true // V-d2d: a no-gear Nightmare hero reads -40 (docs/research/player-resist-raw-vs-displayed-2026-12-11.md)
 		pl.Resist.Fire, _ = res.int("fire")
 		pl.Resist.Cold, _ = res.int("cold")
@@ -334,7 +334,7 @@ func (b *builder) playerStats(pl *d2.Player, st, p obj) {
 // playerSkills maps skills.base_levels (class order) to ids. Bonus levels are unknown.
 func (b *builder) playerSkills(pl *d2.Player, sk, p obj) {
 	rp := b.rp
-	if sk == nil {
+	if sk.isNil() {
 		rp.unknown("player.skills", "dump has no skills section")
 		return
 	}
@@ -357,7 +357,7 @@ func (b *builder) playerSkills(pl *d2.Player, sk, p obj) {
 // ui maps the dump ui flags onto our panel flag array. Panels d2d does not report stay 0 and are listed.
 func (b *builder) ui(u obj) {
 	rp := b.rp
-	if u == nil {
+	if u.isNil() {
 		rp.unknown("ui", "dump has no ui section")
 		return
 	}
@@ -382,9 +382,8 @@ func (b *builder) ui(u obj) {
 	set("game_menu", d2.UIEscMenu)
 	set("mini_panel", d2.UIMiniPanel)
 	set("automap", d2.UIAutomap)
-	if r := u.sub("rects"); r != nil { // lab3+: only open panels appear, inv_grid is the backpack (V live in D2DVERBS)
-		_, open := r["inv_grid"]
-		if open {
+	if r := u.sub("rects"); !r.isNil() { // lab3+: only open panels appear, inv_grid is the backpack (V live in D2DVERBS)
+		if r.has("inv_grid") {
 			b.snap.UI[d2.UIInventory] = 1
 		}
 		rp.have("ui.inventory")
@@ -407,7 +406,7 @@ func (b *builder) ui(u obj) {
 
 func (b *builder) merc(m obj) {
 	rp := b.rp
-	if m == nil {
+	if m.isNil() {
 		rp.unknown("merc", "dump has no merc section")
 		return
 	}
@@ -482,7 +481,7 @@ func (b *builder) mercSheet(m obj, present, dead bool) *d2.MercSheet {
 	sh.Exp, _ = m.int("exp")
 	sh.NameID, _ = m.int("name_id")
 	rp.have("merc.level", "merc.stats")
-	if _, ok := m["items"]; ok {
+	if m.has("items") {
 		sh.GearKnown = true
 		b.mercEx = map[uint32]ItemExtra{}
 		for _, it := range m.list("items") {
