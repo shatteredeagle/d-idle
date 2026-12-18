@@ -15,7 +15,8 @@ import (
 type LoadoutFunc func(p *d2.Player, pr *Profile, known func(string) bool) (delivery.Rotation, loadout.Origin, error)
 
 type loadoutState struct {
-	origin atomic.Value // loadout.Origin of the last rotation, for the one change line
+	origin  atomic.Value // loadout.Origin of the last rotation, for the one change line
+	profile atomic.Value // profile id of the last rotation: a build change (blizzard at clvl 1, then lightning) logs again
 
 	mu    sync.Mutex
 	words wordState // the loadout words in play (words.go)
@@ -56,7 +57,8 @@ func (f *Fighter) rotationFor(p *d2.Player, pr *Profile, known func(string) bool
 		}
 		return pr.Rotation(p.Level, known)
 	}
-	if prev, _ := f.ld.origin.Swap(origin).(loadout.Origin); prev != origin {
+	prevID, _ := f.ld.profile.Swap(pr.ProfileID()).(string)
+	if prev, _ := f.ld.origin.Swap(origin).(loadout.Origin); prev != origin || prevID != pr.ProfileID() {
 		f.log().Info("combat loadout", "origin", string(origin), "profile", pr.ProfileID(), "slots", len(r.Slots))
 	}
 	return f.narrowWords(p, r)
