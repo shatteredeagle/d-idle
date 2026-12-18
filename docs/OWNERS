@@ -299,8 +299,6 @@ internal/bot/death.go  credit-runner  corpseolder
 internal/bot/death.go  credit-runner  corpseorder
 internal/bot/death_test.go  credit-runner  corpseolder
 internal/bot/death_test.go  credit-runner  corpseorder
-internal/bot/failfight_test.go  credit-runner  softleave2
-internal/bot/fakes_test.go  credit-runner  softleave2
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -332,12 +330,9 @@ internal/combat/classdata.go  credit-runner  slotwhen
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slotwhen
 internal/combat/fight.go  credit-runner  slotwhen
-internal/combat/hard.go  credit-runner  softleave2
-internal/combat/hard_test.go  credit-runner  softleave2
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/rotation.go  credit-runner  slotwhen
 internal/combat/sim_test.go  credit-runner  sorcstatic
-internal/combat/softleave_test.go  credit-runner  softleave2
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver

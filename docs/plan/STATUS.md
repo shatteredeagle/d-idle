@@ -174,7 +174,6 @@
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | corpseorder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
 | corpseolder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
-| softleave2 | proposed | - | `internal/combat/hard.go`<br>`internal/bot/failfight_test.go`<br>`internal/bot/fakes_test.go`<br>`internal/combat/hard_test.go`<br>`internal/combat/softleave_test.go` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | gcdefault | proposed | - | `internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`internal/env/gcdefault_test.go`<br>`cmd/d2bot/heapguard_test.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
