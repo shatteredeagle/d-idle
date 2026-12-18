@@ -1,10 +1,11 @@
 ---
 id: TASK-1655
 title: 'tablecover: every default table buys what its profile names'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:50:00Z'
+updated_date: '2026-12-18T20:37:00Z'
 labels:
   - bot
   - chore
