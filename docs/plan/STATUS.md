@@ -176,7 +176,6 @@
 | nestedclear | queued | - | `internal/bot/failfight.go`<br>`internal/combat/fight.go`<br>`internal/bot/nestedclear_test.go`<br>`internal/bot/yield.go`<br>`internal/combat/nestguard_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | readlean2 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/parse.go`<br>`internal/d2dsrc/jsonx.go`<br>`internal/d2dctl/readlean2_bench_test.go` | - |
-| seedssorc3 | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | corpseorder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
 | corpseolder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | softleave2 | proposed | - | `internal/combat/hard.go`<br>`internal/bot/failfight_test.go`<br>`internal/bot/fakes_test.go` | - |

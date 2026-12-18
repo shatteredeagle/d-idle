@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1197 | 704 | 4 | 1 | 412 | 0 | 76 | 59% | 2026-12-18 | 209 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-10 Backlog and merge tooling | 103 | 78 | 0 | 0 | 19 | 0 | 6 | 76% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
-| m-14 Proving Ground and lab | 150 | 118 | 1 | 0 | 22 | 0 | 7 | 79% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 150 | 118 | 1 | 0 | 23 | 0 | 6 | 79% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-21 Bot core and arbiter | 203 | 127 | 1 | 4 | 55 | 0 | 13 | 63% | 2026-12-18 | 43 | TASK-75059 memprofrate, TASK-75054 sellonce, TASK-75060 readlean |
