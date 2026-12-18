@@ -17,6 +17,8 @@ card: "dlext"
 branch: agent/dlext
 lane: now
 verified: U
+result: "blocked: four rows edited (combat.standOK, town.plan, boss.andarielGateFromPlan, town.tripMaxPerHour); loot.rulesEngineLate 2026-12-30 fails tools/darklaunch check (coordinator row, reviewed_on 2026-12-16 + 7 = 12-23 max); hygiene not green"
+evidence: "python3 -m json.tool on all five files ok; tools/ci/check.sh --hygiene-only FAIL darklaunch: loot.rulesEngineLate review_by more than 7 days after reviewed_on; tools/darklaunch/test_check.py 1 of 45 failed (same row)"
 owns:
   - "data/darklaunch/combat.standOK.json"
   - "data/darklaunch/town.plan.json"
