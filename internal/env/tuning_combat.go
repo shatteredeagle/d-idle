@@ -129,7 +129,7 @@ func (t CombatTuning) AbandonN(quest bool) int {
 
 func DefaultCombatTuning() CombatTuning {
 	return CombatTuning{
-		DrinkLifePct: 55, DrinkRejuvPct: 35, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, PortalEarlyPct: 40, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
+		DrinkLifePct: 55, DrinkRejuvPct: 40, PackDrinkPct: 55, FightRefillN: 4, DrinkRejuvBossPct: 50, ChampionEarlyPct: 10, PortalEarlyPct: 40, ChickenPct: 25, ChickenHellPct: 30, DrinkManaPct: 25, TownPotionMin: 2,
 		CrowdN: 8, CrowdAdjacent: 8, CrowdPortalPct: 70, CrowdDrinkPct: 65, CrowdAbandonN: 15, CrowdStepSec: 3, CrowdFailSec: 5, DangerScore: 0, DangerHorizonMs: 2000, DangerHitMs: 1500, DangerHitChance: 80, DangerEliteMult: 150, DangerMeleeReach: 3, DangerRangedReach: 12, DangerDrinkAt: 60, DangerLeaveAt: 100, DangerDrinkMaxPct: 90, CrowdAbandonQuestN: 40, CrowdFarN: 5, CrowdFarPct: 55, CrowdFarRadius: 14,
 		PotionGapMs: 1000, PotionEmergencyPct: 30, RejuvGapMs: 300, ReactionMs: 120, PollMs: 60,
 		TargetQuality: 100, RangeMargin: 3, ClearRadius: 40, FightRadius: 22, MaxTargetSec: 45, NoProgressSec: 12, ClearMaxSec: 180,
@@ -146,8 +146,8 @@ func combatKnobs() []Knob {
 	}
 	d := DefaultCombatTuning()
 	return []Knob{
-		k("drinkLifePct", "Drink healing potion below", "%", "Life percent that triggers a healing potion.", float64(d.DrinkLifePct), 35, 80, true),
-		k("drinkRejuvPct", "Drink rejuvenation below", "%", "Life percent that triggers a rejuvenation potion.", float64(d.DrinkRejuvPct), 20, 60, true),
+		k("drinkLifePct", "Drink healing potion below", "%", "Life percent that triggers a healing potion. SoloLeveling softcore uses 75 (Paladin.SoloLeveling.js l.102); default stays 55; arm test only: raising it above combat.kiteLifePct 60 / combat.crowdDrinkPct 65 / combat.dangerDrinkAt 60 makes the hero drink instead of fighting at 55-71% life.", float64(d.DrinkLifePct), 35, 80, true),
+		k("drinkRejuvPct", "Drink rejuvenation below", "%", "Life percent that triggers a rejuvenation potion. Default 40 = SoloLeveling softcore UseRejuvHP (priorart/SoloLeveling/libs/config/Paladin.SoloLeveling.js line 103, same for every class); the old default was 35 (set it back here).", float64(d.DrinkRejuvPct), 20, 60, true),
 		k("fightRefillN", "In-fight belt refill", "potions", "With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md.", float64(d.FightRefillN), 0, 16, true),
 		k("packDrinkPct", "Pack potion drink below", "%", "Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md.", float64(d.PackDrinkPct), 0, 80, true),
 		k("drinkRejuvBossPct", "Drink rejuvenation below (boss)", "%", "Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP.", float64(d.DrinkRejuvBossPct), 0, 70, true),

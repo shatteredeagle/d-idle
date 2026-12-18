@@ -163,10 +163,8 @@
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
 | posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
-| beltroad | proposed | - | `internal/env/tuning_town.go`<br>`internal/env/belttrigger_test.go`<br>`data/darklaunch/town.beltTrigger.json`<br>`docs/knobs.md`<br>`internal/bot/sweep2_test.go`<br>`internal/bot/outcome_hold_test.go`<br>`internal/bot/kitplan_test.go`<br>`internal/bot/fakes_test.go`<br>`internal/town/town_test.go` | - |
-| posted2 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
-| gearB | proposed | - | `docs/research/andariel-pal-gear-loss-2026-12-17.md` | - |
-| decompscope | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
+| auraA | proposed | - | `internal/combat/aura.go`<br>`internal/combat/aurad2d_test.go` | - |
+| drinkC | proposed | - | `internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`internal/env/drinkc_test.go`<br>`internal/combat/bandhealth_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -223,14 +221,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 791785208 12-17 19:10 `Merge agent/drinkC: Merge branch 'main' into drinkC` (drinkC)
+- 14c28f8fe 12-17 19:08 `Merge branch 'main' into drinkC` (-)
+- a4da05451 12-17 19:01 `Merge agent/auraA: Merge branch 'main' into auraA` (auraA)
+- 2e142735a 12-17 19:00 `Merge branch 'main' into auraA` (-)
 - 986f6bccc 12-17 18:58 `Merge agent/gearB: Merge branch 'main' into gearB` (gearB)
 - d76544164 12-17 18:58 `Merge agent/board-decindep: Merge branch 'main' into board-decindep` (board-decindep)
 - e82ba6b7c 12-17 18:58 `Merge agent/decompscope: Merge branch 'main' into decompscope` (decompscope)
 - 3ea8a3e3d 12-17 18:57 `Merge agent/posted2: posted2: CodeRabbit round 1 on #1142 and #1143, posted lines` (posted2)
 - 99f60f49e 12-17 18:55 `Merge branch 'main' into gearB` (-)
 - 450fec53c 12-17 18:55 `Merge branch 'main' into board-decindep` (-)
-- 951fb3309 12-17 18:55 `Merge branch 'main' into decompscope` (-)
-- a44e7bd50 12-17 18:44 `Merge agent/beltroad: Merge branch 'main' into beltroad` (beltroad)
-- e63e5844a 12-17 18:42 `Merge branch 'main' into beltroad` (-)
-- 89172be36 12-17 18:42 `Merge agent/andinv: Merge branch 'main' into andinv` (andinv)
 <!-- statusgen:end -->

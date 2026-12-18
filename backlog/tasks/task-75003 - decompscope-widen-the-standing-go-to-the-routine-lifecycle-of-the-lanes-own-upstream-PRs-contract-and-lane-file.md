@@ -1,10 +1,13 @@
 ---
 id: TASK-75003
-title: 'decompscope: widen the standing go to the routine lifecycle of the lane''s own upstream PRs (contract and lane file)'
-status: Proposed
+title: >-
+  decompscope: widen the standing go to the routine lifecycle of the lane's own
+  upstream PRs (contract and lane file)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:44:00Z'
+updated_date: '2026-12-18T00:16:00Z'
 labels:
   - docs
   - chore

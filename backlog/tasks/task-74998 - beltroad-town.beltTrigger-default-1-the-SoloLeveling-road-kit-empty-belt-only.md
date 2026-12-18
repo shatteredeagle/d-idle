@@ -1,10 +1,13 @@
 ---
 id: TASK-74998
-title: 'beltroad: town.beltTrigger default 1, the SoloLeveling road kit (empty belt only)'
-status: Proposed
+title: >-
+  beltroad: town.beltTrigger default 1, the SoloLeveling road kit (empty belt
+  only)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:10:00Z'
+updated_date: '2026-12-18T00:06:00Z'
 labels:
   - bot
   - bot-fix

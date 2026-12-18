@@ -18,7 +18,7 @@ func TestBandDefaultRowKeepsKnobs(t *testing.T) {
 			}
 		}
 	}
-	if d.DrinkLifePct != 55 || d.DrinkRejuvPct != 35 || d.ChickenPct != 25 || d.ChickenHellPct != 30 || d.PortalEarlyPct != 40 {
+	if d.DrinkLifePct != 55 || d.DrinkRejuvPct != 40 || d.ChickenPct != 25 || d.ChickenHellPct != 30 || d.PortalEarlyPct != 40 {
 		t.Fatalf("today's knobs moved: %+v", d)
 	}
 }
@@ -50,7 +50,7 @@ func TestBandSpecificBeatsDefault(t *testing.T) {
 	}{{"sorceress", 8}, {"paladin", 8}} {
 		r, _ := tb.Lookup(c.clvl, d2.Normal)
 		got := r.Apply(env.DefaultCombatTuning())
-		if got.DrinkLifePct != 70 || got.ChickenPct != 15 || got.DrinkRejuvPct != 35 {
+		if got.DrinkLifePct != 70 || got.ChickenPct != 15 || got.DrinkRejuvPct != 40 {
 			t.Errorf("%s: %+v", c.build, got)
 		}
 		if r, _ := tb.Lookup(c.clvl, d2.Hell); r.Name != "d" {

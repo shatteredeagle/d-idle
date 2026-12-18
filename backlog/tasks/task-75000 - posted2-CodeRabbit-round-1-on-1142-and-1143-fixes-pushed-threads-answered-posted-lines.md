@@ -1,10 +1,13 @@
 ---
 id: TASK-75000
-title: 'posted2: CodeRabbit round 1 on #1142 and #1143 (fixes pushed, threads answered), posted lines'
-status: Proposed
+title: >-
+  posted2: CodeRabbit round 1 on #1142 and #1143 (fixes pushed, threads
+  answered), posted lines
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:40:00Z'
+updated_date: '2026-12-18T00:15:00Z'
 labels:
   - d2d
   - upstream-pr
