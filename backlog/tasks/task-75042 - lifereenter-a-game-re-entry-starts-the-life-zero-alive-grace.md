@@ -17,6 +17,8 @@ card: "lifereenter"
 branch: agent/lifereenter
 lane: next
 verified: U
+result: "merged, not verified live. A tick gap of 5 s or more (invReentryGap, the out-of-game stretch of a re-entry) resets zeroSince and sets deadAt, so life-zero-alive gets the 20 s grace; a hero at life 0 on steady ticks still hits. Gap signal, no frame field; a fresh process still has no grace."
+evidence: "go test -p 1 ./internal/bot ok; TestInvariantLifeZeroReentry (sorc + pala)"
 owns:
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"
@@ -32,5 +34,5 @@ From lane-bot's read of Paladin dmgfix 3005 (lab run dir DMG/level.fresh-andarie
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 re-entry grace, two-build tests: re-entry no hit, mid-game life 0 still hits
+- [x] #1 re-entry grace, two-build tests: re-entry no hit, mid-game life 0 still hits
 <!-- AC:END -->
