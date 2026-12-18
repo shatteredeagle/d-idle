@@ -151,7 +151,6 @@
 | dlnodates | queued | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`internal/loot/sleconloot_test.go` | - |
-| sleconkit | proposed | - | `internal/task/gate.go`<br>`internal/task/route.go`<br>`internal/env/tuning_boss.go`<br>`internal/plandata/actgates.json`<br>`internal/bot/earlyroute.go`<br>`internal/task/sleconkit_test.go`<br>`internal/plandata/actgates_test.go`<br>`internal/task/gate_test.go`<br>`internal/bot/andplan_test.go`<br>`internal/bot/broke_test.go`<br>`internal/watch/herostrip_test.go`<br>`docs/knobs.md`<br>`internal/task/world.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
 | sr-p0-merge | queued | - | `docs/probes/sr-p0-merge.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p3-hash | proposed | - | `docs/probes/sr-p3-hash.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
@@ -161,11 +160,6 @@
 | pvpdeath | in-progress | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
-| posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
-| mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
-| auraA | proposed | - | `internal/combat/aura.go`<br>`internal/combat/aurad2d_test.go` | - |
-| drinkC | proposed | - | `internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`internal/env/drinkc_test.go`<br>`internal/combat/bandhealth_test.go` | - |
-| seedspal2 | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -222,6 +216,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c3e05204d 12-17 20:24 `Merge agent/evf6140: Merge branch 'main' into evf6140` (evf6140)
+- caf34058e 12-17 20:22 `Merge branch 'main' into evf6140` (-)
 - e8ef9aa4d 12-17 20:22 `Merge agent/seeds-pal2: Merge branch 'main' into seeds-pal2` (seeds-pal2)
 - 34c9b8aa5 12-17 20:20 `Merge branch 'main' into seeds-pal2` (-)
 - 34c462351 12-17 20:03 `Merge agent/sorcstart: Merge branch 'main' into sorcstart` (sorcstart)
@@ -230,6 +226,4 @@
 - 8905e671c 12-17 19:56 `Merge branch 'main' into pvpdeath` (-)
 - 5b7fef695 12-17 19:47 `Merge agent/firebolt: Merge branch 'main' into firebolt` (firebolt)
 - cafd49222 12-17 19:45 `Merge branch 'main' into firebolt` (-)
-- 49d6b3ba9 12-17 19:35 `Merge agent/corpsefix: Merge branch 'main' into corpsefix` (corpsefix)
-- 719b9eed8 12-17 19:32 `Merge branch 'main' into corpsefix` (-)
 <!-- statusgen:end -->

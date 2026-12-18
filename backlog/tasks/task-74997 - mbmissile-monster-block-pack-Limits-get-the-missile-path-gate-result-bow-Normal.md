@@ -1,10 +1,13 @@
 ---
 id: TASK-74997
-title: 'mbmissile: monster-block pack Limits get the missile-path gate result (bow, Normal)'
-status: Proposed
+title: >-
+  mbmissile: monster-block pack Limits get the missile-path gate result (bow,
+  Normal)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T22:54:00Z'
+updated_date: '2026-12-18T01:32:00Z'
 labels:
   - d2d
   - upstream-pr

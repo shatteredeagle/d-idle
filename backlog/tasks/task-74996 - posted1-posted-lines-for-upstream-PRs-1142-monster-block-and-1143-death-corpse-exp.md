@@ -1,10 +1,13 @@
 ---
 id: TASK-74996
-title: 'posted1: posted lines for upstream PRs 1142 (monster-block) and 1143 (death-corpse-exp)'
-status: Proposed
+title: >-
+  posted1: posted lines for upstream PRs 1142 (monster-block) and 1143
+  (death-corpse-exp)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T22:51:00Z'
+updated_date: '2026-12-18T01:32:00Z'
 labels:
   - d2d
   - upstream-pr

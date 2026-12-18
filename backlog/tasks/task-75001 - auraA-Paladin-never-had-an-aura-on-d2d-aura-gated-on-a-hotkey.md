@@ -1,10 +1,11 @@
 ---
 id: TASK-75001
 title: 'auraA: Paladin never had an aura on d2d (aura gated on a hotkey)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:41:00Z'
+updated_date: '2026-12-18T01:33:00Z'
 labels:
   - bot
   - bot-fix
