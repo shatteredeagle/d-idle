@@ -1,10 +1,11 @@
 ---
 id: TASK-75010
 title: 'seedspal2: register Paladin spare seeds 6160-6169'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T01:12:00Z'
+updated_date: '2026-12-18T01:34:00Z'
 labels:
   - bot
   - chore
