@@ -23,6 +23,8 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Profile field drink {lifePct, manaPct, source} (internal/combat/drinkrule.go) on sorceress/lightning, the combat profile of build sololeveling_sorceress_start: life 75, mana 65 (SL UseHP 75, UseMP 65). Every other profile has no block and keeps the knobs (Paladin, Sorceress cold unchanged, tested). Side effect: the three fallback-lightning builds use the same profile and also get 75/65 (their plan files are outside owns). Merc: knob merc.potionLifePct already exists with default 75 = SL UseMercHP, so no merc field was added. LifeChicken 10 not applied (combat.chickenPct 25 is the safer line, range 10..45 allows 10 for a test). Knobs for lane-lab via D2SCEN_KNOBS to test the same values on other profiles: combat.drinkLifePct=75, combat.drinkManaPct=65 (max widened 60 to 65), combat.chickenPct, merc.potionLifePct. Live check: first Sorceress death's lifeTrail shows drink/retreat earlier than before."
+evidence: "go vet and go test -p 1 ./internal/env ./internal/combat on the worker host; TestDrinkRule; tools/preflight-local.sh"
 ---
 
 ## Description
@@ -33,7 +35,7 @@ SL Sorceress config: UseHP 75, UseMP 65, UseMercHP 75, LifeChicken 10. Ours: com
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Per-class drink fields in profile data, default = today's values for every other profile; Sorceress start build 75/65/merc 75
-- [ ] #2 Two-class test (Sorceress plus Paladin unchanged); knob names listed in result
-- [ ] #3 result says merged, not verified live; live check named
+- [x] #1 Per-class drink fields in profile data, default = today's values for every other profile; Sorceress start build 75/65/merc 75
+- [x] #2 Two-class test (Sorceress plus Paladin unchanged); knob names listed in result
+- [x] #3 result says merged, not verified live; live check named
 <!-- AC:END -->
