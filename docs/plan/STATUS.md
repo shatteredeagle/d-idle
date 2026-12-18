@@ -220,7 +220,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6be036fe5 12-18 01:54 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
 - a3b48ddec 12-18 01:54 `Merge agent/liferespawn: Merge branch 'main' into liferespawn` (liferespawn)
+- d4e764ee4 12-18 01:51 `Merge branch 'main' into d2botcpu` (-)
 - d2246aa59 12-18 01:51 `Merge branch 'main' into liferespawn` (-)
 - 7f071c43f 12-18 01:41 `Merge agent/portalfix: Merge branch 'main' into portalfix` (portalfix)
 - cdce8e805 12-18 01:39 `Merge branch 'main' into portalfix` (-)
@@ -228,6 +230,4 @@
 - 94d082661 12-18 01:32 `Merge branch 'main' into sldrink` (-)
 - 2db4515f2 12-18 01:22 `Merge branch 'main' into portalfix` (-)
 - f2943de87 12-18 01:10 `Merge agent/restockloop: Merge branch 'main' into restockloop` (restockloop)
-- e39193b29 12-18 01:08 `Merge branch 'main' into restockloop` (-)
-- ee1a819f1 12-18 01:06 `Merge agent/sordeath: Merge branch 'main' into sordeath` (sordeath)
 <!-- statusgen:end -->
