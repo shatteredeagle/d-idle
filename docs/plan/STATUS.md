@@ -164,6 +164,7 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
+| dmgresult | proposed | - | `docs/probes/dmgunits-paladin-2026-12-18.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -220,6 +221,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 623a4ee65 12-18 06:51 `Merge agent/dmgresult: dmgresult: Paladin dmgunits six-pair result record` (dmgresult)
 - 53ec6afbd 12-18 05:18 `Merge agent/presetreach: Merge branch 'main' into presetreach` (presetreach)
 - 1871b8203 12-18 05:16 `Merge branch 'main' into presetreach` (-)
 - a380c7ee3 12-18 05:05 `Merge agent/wallclock: Merge branch 'main' into wallclock` (wallclock)
@@ -229,5 +231,4 @@
 - b7cbf591b 12-18 04:31 `Merge agent/d2botgc2: Merge branch 'main' into d2botgc2` (d2botgc2)
 - 46c35e54b 12-18 04:31 `Merge agent/runswitch: Merge branch 'main' into runswitch` (runswitch)
 - bc693189e 12-18 04:29 `Merge branch 'main' into d2botgc2` (-)
-- 810a28ee0 12-18 04:29 `Merge branch 'main' into runswitch` (-)
 <!-- statusgen:end -->

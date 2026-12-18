@@ -240,6 +240,7 @@ docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
+docs/probes/dmgunits-paladin-2026-12-18.md  credit-runner  dmgresult
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/flipwave2.md  live-agent  flipwave2

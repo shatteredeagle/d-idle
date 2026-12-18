@@ -2305,6 +2305,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/board-1218f: Merge branch 'main' into board-1218f (merged 2026-12-18) <!--sg:agent/board-1218f-->
 - wallclock: fake clock or load guard for nine wall-clock test ceilings, and TestRunFirstRunWebSetup (TASK-75039, merged 2026-12-18, acceptance 2 of 2): tests only, no play change; merged, not verified live (no play path touched). internal/input/client_test.go:118 is TestSeqWork, a pure function with no wall clock, left unchanged. Shared waitFor in cmd/didlebundle/run_test.go (not owned) still polls 2 s ... <!--sg:agent/wallclock-->
 - presetreach: scenario rows reach the gear and repair presets, effcfg shows the real gear layer (TASK-75040, merged 2026-12-18, acceptance 2 of 2): merged, not verified live. applyRunPresets(&tune) is now called after tuner.SetMode in d2dbackend.go and live.go, so a row/tuning.json bot.presetGear and bot.presetRepair reach the gear and repair wiring. ... <!--sg:agent/presetreach-->
+- dmgresult: Paladin dmgunits six-pair result record (TASK-75041, merged 2026-12-18, acceptance 1 of 1): merged, not verified live beyond the lab runs; numbers from lane-lab <!--sg:agent/dmgresult-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
