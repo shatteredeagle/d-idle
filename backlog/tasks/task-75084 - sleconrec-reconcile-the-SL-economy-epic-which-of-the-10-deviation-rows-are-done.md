@@ -17,6 +17,8 @@ card: "sleconrec"
 branch: agent/sleconrec
 lane: now
 verified: U
+result: 'merged, not verified live; reconciliation: of the 10 rows 4 DONE (1 junk sale, 2 kit gates, 5 tome first, 8 merc revive), 1 PARTIAL (4 Sorceress build), 5 OPEN (3 Andariel gate 18, 6 levelling place, 7 Tools of the Trade, 9 retreat, 10 respec); docs/probes/slecon-reconcile-2026-12-18.md'
+evidence: 'read-only: card files, git log of origin/main, file:line reads listed in the doc; tools/preflight-local.sh'
 owns:
   - "docs/probes/slecon-reconcile-2026-12-18.md"
 exclusive: []
@@ -31,5 +33,5 @@ Owner priority 1 of 2026-12-17: 'The SL economy and true up should be #1 priorit
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 table of the 10 rows with status, evidence and the open ones named as card proposals
+- [x] #1 table of the 10 rows with status, evidence and the open ones named as card proposals
 <!-- AC:END -->
