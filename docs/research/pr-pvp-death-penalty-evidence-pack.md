@@ -97,3 +97,24 @@ In `World::death_penalty` (`components/game/world/travel.cpp`): decide first whe
 None for the bot: the bot never fights players in its builds; a PvP death is not modelled in `internal/` (U: not grepped for this pack). Proposed matrix row (combat, death): `death experience penalty | game.exe: skipped when the killer is a player or a player-owned monster (FUN_00535ab0 0x535ac4..0x535adb) | d2d: taken on every death, deviation open (parent: 62,393 of 120,000 cases take experience that game.exe leaves), oracle on fid/pvp-death-exp-r1, PROOF incomplete`.
 
 Proposed row for the pack inventory (shared file, not edited by this card): `PvP / pet death: experience penalty skipped | fid/pvp-death-exp-r1 (oracle only, tip 4387e4e0f; fix not written) | readiness: claim and parent counts V run; fix, verifier and a two-player gate missing`.
+
+## Phase 2 (2026-12-17, V run in the emulator unless noted)
+
+**Fork branch** `fid/pvp-death-exp-r2` (private remote), tip `ed5db0bad`: the three death-corpse commits of #1143 (`9018d625d`, `18b52e092`, `0fa600e28`), then the oracle killer kinds (`4387e4e0f`), then the claim (`ed5db0bad`). All commits carry the owner noreply identity and `Agent: Claude Code`. It is stacked on #1143's tip because the oracle files and the changed function come from there; once #1143 merges it is rebased onto upstream main and the three commits are dropped.
+
+**The claim in the code.** `World::death_penalty` decides the skip before the experience block with game.exe's test: killer kind 0 (any player, the dying one included), or a player owner found by `Fight::pet_owner`. The gold flag is unchanged. One pin per killer kind.
+
+**Compare.** For killer kinds 2 to 4 the purse column is left out (`cut -d' ' -f1,3-7` on both files): the oracle hooks `FUN_00535510`, which in game.exe takes the dropped gold off the purse, so it shows a gold difference that is not a d2d deviation. The README row and the `death_penalty.py` docstring say so.
+
+| Run (120,000 cases each) | Kind 0 | Kind 1 | Kind 2 | Kind 3 | Kind 4 |
+|---|---|---|---|---|---|
+| Parent, seed 1 (differing rows) | 0 | 0 | 70,172 | 70,172 | 70,172 |
+| Claim, seeds 1 and 7 | 0 | 0 | 0 | 0 | 0 |
+
+Kinds: 0 none, 1 ownerless monster, 2 another player, 3 player-owned monster, 4 the dying player itself. All five pins pass on the claim. Mutants of the decision (seed 1; differing rows for kinds 0, 1, 2, 3, 4; each aborts the pins): player test only 0, 0, 0, 70,172, 0; player-owned monster test only 0, 0, 70,172, 0, 70,172; skip for any monster killer 0, 70,172, 70,172, 0, 70,172; the dying player excluded as the gold flag does 0, 0, 0, 0, 70,172; no skip (the parent rule) 0, 0, 70,172, 70,172, 70,172; owner test inverted 0, 70,172, 0, 70,172, 0. The restored control passes. `pr_guard`: 0 FAIL, 0 WARN against upstream main and against `fid/death-corpse-exp-r3`.
+
+**Self-kill (kind 4).** By reading, d2d sets the striker `{0, id}` only from a hostile player's strike (`fight/tick.cpp` lines 1216 and 1444), never from the dying player's own id (I, inferred from the code, not run). The fix still follows game.exe's type test; the PR body keeps it as a documented limit.
+
+**Deferred (lab load; resume when the 5-minute load is under 20 or after 09:00 on 2026-12-18):** `presubmit --quick` on the claim branch (expect 1 FAIL, the baseline gcc `test_d2s` error) and the death-penalty ctest target.
+
+**Still missing for `PROOF: complete`:** (1) the two items above; (2) the independent Opus verifier report; (3) the two-player gate in the scenario runner (whether the loader can place a second hero is U; the lab card draft in this pack covers it); (4) #1143 merged, then a rebase onto upstream main with the three commits dropped and the counts rerun; (5) a free slot in the cap of three open PRs. `PROOF: incomplete`.

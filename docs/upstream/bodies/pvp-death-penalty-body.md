@@ -1,0 +1,70 @@
+## What changes
+
+`FUN_00535ab0` (the death penalty, called from `FUN_00580ec0`) runs the gold half (`FUN_005357d0`) for every death but the experience half (`FUN_005359f0`) only when the killer is not a player unit and not a monster a player owns: a null killer, or a killer whose type word is not 0 and whose owner (`FUN_0058f0d0`) is none or not a player, gets the penalty (`0x535ac4..0x535add`); a killer of type 0 (another player, or the dying player's own unit) or a monster owned by a player skips it (`0x535acb`, `0x535adb`). d2d ran the experience block for every death, so a player or a pet that killed a player took experience that game.exe leaves, and the corpse was told a share (`exp_lost`) that game.exe never tells.
+
+`World::death_penalty` now decides that first, with game.exe's test (the killer's kind is a player, or `Fight::pet_owner` finds an owner), and runs the experience block only when it is not. The gold half and its own flag are unchanged.
+
+Two commits on top of the death-corpse oracle (`tools/emu/death_penalty.py`, `tests/game/test_death_penalty.cpp`, PR "death corpse"): the oracle's killer kinds, then the claim (the rule and one pin per killer kind).
+
+## Evidence from game.exe 1.14d
+
+| Address | What it shows |
+|---|---|
+| `FUN_00580ec0` `0x580f51` | a death calls `FUN_00535ab0(game, player, killer)` |
+| `FUN_00535ab0` `0x535abf` | calls the gold half first, always |
+| `0x535ac4..0x535ac6` | no killer unit: runs the experience call |
+| `0x535ac8..0x535acb` | killer's type word 0: skips the experience call |
+| `0x535acd..0x535adb` | otherwise the owner from `FUN_0058f0d0`: none runs the call; owner's type word 0 skips it |
+| `FUN_0058f0d0` | for a unit of type 1 follows monster data `+0x14`, `+0x28` to an owner (type, id) and looks it up (`FUN_00552f60`); any other unit, or no record: none |
+
+## Counted differential (V run)
+
+The game side is game.exe's own `FUN_00535ab0` under the emulator; the killer is a null, a monster block, a player block, the same monster with `FUN_0058f0d0` returning a player block, or the dying unit itself. 120,000 cases per seed (classes 0..6, difficulties, levels 1..99, experience from the level's start; seeds 1 and 7) for each killer kind, the same file for every kind.
+
+| Killer kind | parent: rows differ | claim: rows differ |
+|---|---|---|
+| 0 none | 0 | 0 |
+| 1 a monster without owner | 0 | 0 |
+| 2 another player | 70,172 (seed 1) | 0 (seeds 1 and 7) |
+| 3 a monster a player owns | 70,172 | 0 |
+| 4 the dying player itself | 70,172 | 0 |
+
+For kinds 2 to 4 the purse column is left out of the compare (`cut -d' ' -f1,3-7` on both files): the oracle hooks `FUN_00535510`, which in game.exe takes the dropped gold off the purse, so the game side keeps the whole purse; the gold lost and the pile, which the same compare keeps, agree. In game.exe the corpse is told nothing in all 360,000 deaths of kinds 2 to 4; d2d told it a share in 62,315 per 120,000.
+
+Mutants of the one decision (one text change each, test rebuilt, pins run, compare of seed 1): skip only for a player 70,172 differ (kind 3), only for a player-owned monster 70,172 (kinds 2 and 4), for any monster killer 70,172 (kinds 1, 2, 4), the dying player excluded as the gold flag does 70,172 (kind 4), no skip (the parent) 70,172 (kinds 2, 3, 4), owner test inverted 70,172 (kinds 1 and 3); each aborts the pins. The control passes.
+
+## Limits
+
+- A death by the dying player's own unit (kind 4) is covered by the oracle and follows game.exe's type test; d2d has no source of it (a hit by a player is credited to another player's id), so it is a limit of reachability, not of the rule.
+- The party and hostile flags are not part of game.exe's test: it reads the killer's type and its owner's type only. A party member's kill takes the same path as any player's.
+- `FUN_0058f0d0`, the owner lookup, is hooked in the oracle (it returns a player block for a pet); the real lookup and a pet's owner record are the game's, outside this change. A monster owned by a monster takes the penalty in game.exe (owner type 1); it is not a case of the oracle.
+- The gold half is not changed; its own flag excludes the dying player, game.exe's gold test agrees on the compared columns.
+- A death with a killer that is an object (a barrel, a soul) has a kind of 2 in d2d and takes the penalty in d2d; game.exe's test reads the killer unit's type word, which for an object is not 0, so the same by the disassembly, but it is not a case of the oracle (U).
+- "Nothing else moved" with the scenario runner is not done for this change: it needs two players in one world, which the runner's loader may not place; a pending item, not a result.
+- Single player game record only, as the death-corpse oracle. The pins skip in upstream CI without the game data (`D2D_TEST_SKIPPED`).
+
+## How to re-check
+
+```sh
+python3 tools/pr_guard.py upstream/main HEAD
+cd build && ninja test_death_penalty && cd ../tools/emu && uv sync
+set -o pipefail
+uv run python death_penalty.py gen 120000 1 > cases.tsv
+for k in 0 1 2 3 4; do
+  uv run python death_penalty.py game cases.tsv $k > game_k$k.tsv
+  ../../build/tests/test_death_penalty --death-penalty cases.tsv $k | grep -E '^c[0-9]+( -?[0-9]+){6}$' > d2d_k$k.tsv
+done
+diff game_k0.tsv d2d_k0.tsv; diff game_k1.tsv d2d_k1.tsv                       # no output
+for k in 2 3 4; do diff <(cut -d' ' -f1,3-7 game_k$k.tsv) <(cut -d' ' -f1,3-7 d2d_k$k.tsv); done   # no output with the claim
+../../build/tests/test_death_penalty
+```
+
+## Checklist
+
+- [x] `python3 tools/pr_guard.py` 0 / 0
+- [ ] `python3 tools/presubmit.py --quick`: NOT RUN YET (deferred for lab load); expected: 1 FAIL, the baseline gcc test_d2s error, as on main
+- [x] each commit builds alone
+
+---
+
+Agent: Claude Code
