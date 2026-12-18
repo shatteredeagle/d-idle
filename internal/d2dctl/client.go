@@ -11,6 +11,7 @@ package d2dctl
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -92,7 +93,9 @@ type Client struct {
 	invHint     atomic.Bool           // the inventory panel is believed open (see InventoryHint)
 	charHint    atomic.Bool           // the character panel is believed open (see CharacterHint)
 	pre         map[string]prefetched // replies fetched ahead by Prefetch, consumed by the matching Do
-	jr          *Journal              // command journal for the determinism finder (OpenJournal), nil: off
+	lineBuf     []byte                // readReply scratch, reused across replies
+	lineEnds    []int
+	jr          *Journal // command journal for the determinism finder (OpenJournal), nil: off
 }
 
 type prefetched struct {
@@ -294,22 +297,45 @@ func (c *Client) exchange(line string) (*Reply, error) {
 	return c.readReply(line)
 }
 
-// readReply reads one command's reply from the stream.
+// readReply reads one command's reply from the stream. Payload lines are collected in one reusable byte buffer and
+// turned into ONE string that every Lines entry slices, instead of one string per line (c.mu is held, so the
+// buffers are not shared).
 func (c *Client) readReply(line string) (*Reply, error) {
 	rep := &Reply{Cmd: line}
+	buf, ends := c.lineBuf[:0], c.lineEnds[:0]
+	finish := func() {
+		if cap(buf) <= 1<<20 { // do not pin a one-off giant reply
+			c.lineBuf = buf
+		}
+		c.lineEnds = ends
+		if len(ends) == 0 {
+			return
+		}
+		all := string(buf)
+		rep.Lines = make([]string, len(ends))
+		start := 0
+		for i, e := range ends {
+			rep.Lines[i] = all[start:e]
+			start = e
+		}
+	}
 	for {
-		l, err := c.readLine()
+		b, err := c.readRaw()
 		if err != nil {
+			finish()
 			return rep, err
 		}
 		switch {
-		case l == "ok":
+		case string(b) == "ok":
+			finish()
 			return rep, nil
-		case strings.HasPrefix(l, "ok "):
-			rep.Rest = strings.TrimSpace(l[3:])
+		case bytes.HasPrefix(b, []byte("ok ")):
+			finish()
+			rep.Rest = strings.TrimSpace(string(b[3:]))
 			return rep, nil
-		case l == "err" || strings.HasPrefix(l, "err "):
-			msg := strings.TrimSpace(strings.TrimPrefix(l, "err"))
+		case string(b) == "err" || bytes.HasPrefix(b, []byte("err ")):
+			finish()
+			msg := strings.TrimSpace(strings.TrimPrefix(string(b), "err"))
 			ce := &CmdError{Msg: msg, Reply: rep}
 			switch msg {
 			case "busy":
@@ -319,22 +345,29 @@ func (c *Client) readReply(line string) (*Reply, error) {
 			}
 			return rep, ce
 		}
-		rep.Lines = append(rep.Lines, l)
+		buf = append(buf, b...)
+		ends = append(ends, len(buf))
 	}
 }
 
-func (c *Client) readLine() (string, error) {
+// readRaw returns the next line without its line end. The slice is valid until the next read.
+func (c *Client) readRaw() ([]byte, error) {
 	b, err := c.rd.ReadSlice('\n')
 	switch {
 	case errors.Is(err, bufio.ErrBufferFull):
-		return "", ErrLineTooLong
+		return nil, ErrLineTooLong
 	case err != nil:
 		if len(b) > 0 {
 			err = fmt.Errorf("d2dctl: connection closed mid-line: %w", err)
 		}
-		return "", err
+		return nil, err
 	}
-	return strings.TrimRight(string(b), "\r\n"), nil
+	return bytes.TrimRight(b, "\r\n"), nil
+}
+
+func (c *Client) readLine() (string, error) {
+	b, err := c.readRaw()
+	return string(b), err
 }
 
 // noteKey keeps the inventory hint: d2d's "dump ui" of lab2 has no inventory flag, so the client remembers the hotkey.
