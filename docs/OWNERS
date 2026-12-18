@@ -151,8 +151,10 @@ cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
+cmd/d2bot/d2dbackend.go  credit-runner  presetreach
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/gearpolicy.go  credit-runner  runswitch
+cmd/d2bot/live.go  credit-runner  presetreach
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/repairwire.go  credit-runner  runswitch
@@ -163,6 +165,7 @@ cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/d2bot/runpreset_test.go  credit-runner  runswitch
 cmd/didlebundle/  credit-runner  bundleuserdir
+cmd/didlebundle/webwizard_test.go  credit-runner  wallclock
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -307,6 +310,7 @@ internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
+internal/bot/runner_test.go  credit-runner  wallclock
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
@@ -325,11 +329,20 @@ internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
+internal/d2dctl/waits_test.go  credit-runner  wallclock
+internal/d2denv/env_test.go  credit-runner  wallclock
+internal/d2denv/fixobj_test.go  credit-runner  wallclock
+internal/d2denv/freeze_test.go  credit-runner  wallclock
+internal/d2denv/waits_test.go  credit-runner  wallclock
+internal/d2dtown/adapter_wait_test.go  credit-runner  wallclock
+internal/d2dworld/linkabort_test.go  credit-runner  wallclock
 internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/effcfg/effcfg.go  credit-runner  presetreach
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
+internal/effcfg/effcfg_test.go  credit-runner  presetreach
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  runswitch
 internal/env/tuning_bot.go  credit-runner  stage2
@@ -341,6 +354,7 @@ internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/fidvendor  live-agent  fidprobe-vendor
+internal/input/client_test.go  credit-runner  wallclock
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcstatic

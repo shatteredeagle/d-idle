@@ -166,6 +166,8 @@
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
 | d2botgc2 | proposed | - | `internal/combat/friendly.go`<br>`internal/combat/friendly_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
 | runswitch | proposed | - | `internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/gearpolicy.go`<br>`cmd/d2bot/repairwire.go`<br>`internal/bot/givers.go`<br>`internal/bot/farmreset.go`<br>`internal/bot/farmreset_test.go`<br>`internal/bot/givers_test.go`<br>`internal/env/tuning_bot_hourfix_test.go`<br>`cmd/d2bot/runpreset_test.go` | - |
+| wallclock | proposed | - | `internal/d2dtown/adapter_wait_test.go`<br>`internal/d2denv/freeze_test.go`<br>`internal/d2denv/env_test.go`<br>`internal/d2denv/waits_test.go`<br>`internal/d2denv/fixobj_test.go`<br>`internal/d2dworld/linkabort_test.go`<br>`internal/d2dctl/waits_test.go`<br>`internal/bot/runner_test.go`<br>`internal/input/client_test.go`<br>`cmd/didlebundle/webwizard_test.go` | - |
+| presetreach | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -222,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1563ad5ef 12-18 04:44 `Merge agent/board-1218f: Merge branch 'main' into board-1218f` (board-1218f)
+- eb3486092 12-18 04:42 `Merge branch 'main' into board-1218f` (-)
 - b7cbf591b 12-18 04:31 `Merge agent/d2botgc2: Merge branch 'main' into d2botgc2` (d2botgc2)
 - 46c35e54b 12-18 04:31 `Merge agent/runswitch: Merge branch 'main' into runswitch` (runswitch)
 - bc693189e 12-18 04:29 `Merge branch 'main' into d2botgc2` (-)
@@ -230,6 +234,4 @@
 - 48b32c649 12-18 04:05 `Merge branch 'main' into d2botgc` (-)
 - 4bd401a32 12-18 04:01 `Merge agent/castguard: Merge branch 'main' into castguard` (castguard)
 - aa693c730 12-18 04:00 `Merge branch 'main' into castguard` (-)
-- 1ee1322c7 12-18 04:00 `Merge agent/board-1218e: board-1218e: close d2botprof, portalclick to Verify` (board-1218e)
-- 1083f6a73 12-18 03:56 `Merge agent/d2botprofdoc: Merge branch 'main' into d2botprofdoc` (d2botprofdoc)
 <!-- statusgen:end -->

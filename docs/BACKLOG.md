@@ -2302,6 +2302,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - d2botgc: cut the allocation rate of the d2bot poll path (GC is about half of its CPU) (TASK-75035, merged 2026-12-18, acceptance 3 of 3): merged, not verified live. d2dsrc dump decode off map[string]any: BenchmarkReadLate 1027 to 289 allocs/op, 70171 to 45280 B/op, 277 to 166 us (worker host, nice 19). ... <!--sg:agent/d2botgc-->
 - runswitch: play-path choices keyed on D2BOT_RUN become named knobs (TASK-75038, merged 2026-12-18, acceptance 2 of 2): merged, not verified live. Four knobs bot.presetGear, bot.presetRepair, bot.presetGivers, bot.presetFarmReset (0 follows D2BOT_RUN = today, 1 app path, 2 measured path) ... <!--sg:agent/runswitch-->
 - d2botgc2: per-snapshot Friendlies and a friendCat.Monster memo (TASK-75037, merged 2026-12-18, acceptance 2 of 2): merged, not verified live. Per-snapshot IsFriendlyIn/FriendlyWhyIn added beside the old IsFriendly/FriendlyWhyOf, Friendlies presized, friendCat memo (class -> *data.Monster) in the observer; observeKills builds the friendly set once per snapshot. ... <!--sg:agent/d2botgc2-->
+- agent/board-1218f: Merge branch 'main' into board-1218f (merged 2026-12-18) <!--sg:agent/board-1218f-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
