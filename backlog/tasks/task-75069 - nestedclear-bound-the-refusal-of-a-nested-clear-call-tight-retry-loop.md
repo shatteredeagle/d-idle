@@ -1,7 +1,7 @@
 ---
 id: TASK-75069
 title: 'nestedclear: bound the refusal of a nested clear call (tight retry loop)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:59:00Z'
@@ -23,6 +23,7 @@ owns:
   - "internal/bot/nestedclear_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 17:29'
 ---
 
 ## Description
