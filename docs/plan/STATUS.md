@@ -179,6 +179,8 @@
 | gcfacts | proposed | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
 | memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
 | readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
+| stallwin | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
+| andyzst | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/levelfresh.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -235,14 +237,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e55d98d5b 12-18 10:13 `Merge agent/board-1218k: Merge branch 'main' into board-1218k` (board-1218k)
 - 559caff20 12-18 10:13 `Merge agent/fblab: Merge branch 'main' into fblab` (fblab)
 - cd33f9ab2 12-18 10:12 `Merge agent/board-1218j: Merge branch 'main' into board-1218j` (board-1218j)
+- c2136c6da 12-18 10:07 `Merge branch 'main' into board-1218k` (-)
 - 44ab7ecfd 12-18 10:07 `Merge branch 'main' into fblab` (-)
 - 64f3b6561 12-18 10:07 `Merge branch 'main' into board-1218j` (-)
 - 2c2e16141 12-18 10:06 `Merge agent/fbpipe: Merge branch 'main' into fbpipe` (fbpipe)
 - c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
 - 6f3553347 12-18 10:05 `Merge agent/board-1218h: Merge branch 'main' into board-1218h` (board-1218h)
 - 8916c865a 12-18 10:05 `Merge agent/fbsafety: Merge branch 'main' into fbsafety` (fbsafety)
-- d0ec8527b 12-18 10:01 `Merge branch 'main' into fbpipe` (-)
-- 3874aae42 12-18 10:01 `Merge branch 'main' into board-1218i` (-)
 <!-- statusgen:end -->

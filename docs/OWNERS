@@ -400,9 +400,14 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
+tools/provingground/andyrecert.sh  credit-runner  andyzst
+tools/provingground/andyrecert_drain_test.sh  credit-runner  andyzst
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
+tools/provingground/levelfresh.sh  credit-runner  andyzst
+tools/provingground/rowmetrics.py  credit-runner  andyzst
+tools/provingground/rowmetrics_test.sh  credit-runner  andyzst
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
@@ -429,6 +434,8 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
+tools/provingground/stallwatch.sh  credit-runner  stallwin
+tools/provingground/stallwatch_test.sh  credit-runner  stallwin
 tools/safereplay/  credit-runner  safereplay
 ui/  credit-runner  uisdk
 ui/lib/app.dart  credit-runner  uiarthero2
