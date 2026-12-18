@@ -25,6 +25,8 @@ owns:
   - "internal/bot/observe_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Per-snapshot IsFriendlyIn/FriendlyWhyIn added beside the old IsFriendly/FriendlyWhyOf, Friendlies presized, friendCat memo (class -> *data.Monster) in the observer; observeKills builds the friendly set once per snapshot. Bench (53 monsters, the worker host): per-call IsFriendly 196 allocs 60761 B 99.8us vs per-snapshot 4 allocs 1240 B 3.1us; Friendlies fresh catalog 35 allocs 27800 B vs memo 13 allocs 1328 B."
+evidence: "on the worker host: go test -p 1 -count=1 ./internal/combat ./internal/bot ok; go test -bench 'Friendly|FriendCat' -benchmem; TestFriendlyInMatchesPerCall, TestFriendCatMemoMatchesFresh (Sorceress and Paladin)"
 ---
 
 ## Description
@@ -35,6 +37,6 @@ Items 2 and 3 of d2botgc (TASK-75035), which lane-bot could not do inside that c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 IsFriendly/FriendlyWhyOf per-snapshot, bench allocs/op before and after, equality test for two builds
-- [ ] #2 friendCat.Monster memo, bench and equality test
+- [x] #1 IsFriendly/FriendlyWhyOf per-snapshot, bench allocs/op before and after, equality test for two builds
+- [x] #2 friendCat.Monster memo, bench and equality test
 <!-- AC:END -->
