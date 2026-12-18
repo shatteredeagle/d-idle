@@ -302,6 +302,7 @@ internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
 internal/bot/corpsereset.go  credit-runner  corpsebook
 internal/bot/corpsereset_test.go  credit-runner  corpsebook
+internal/bot/failfight.go  credit-runner  softleave
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  sellonce
 internal/bot/loop.go  credit-runner  replanboard
@@ -335,10 +336,13 @@ internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/crowd.go  credit-runner  nopotion
+internal/combat/fight.go  credit-runner  softleave
+internal/combat/fighter.go  credit-runner  softleave
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/safety.go  credit-runner  nopotion
 internal/combat/safety_test.go  credit-runner  nopotion
 internal/combat/sim_test.go  credit-runner  sorcstatic
+internal/combat/softleave_test.go  credit-runner  softleave
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
