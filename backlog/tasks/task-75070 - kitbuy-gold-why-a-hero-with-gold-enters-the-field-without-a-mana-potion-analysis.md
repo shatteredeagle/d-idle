@@ -1,10 +1,13 @@
 ---
 id: TASK-75070
-title: 'kitbuy-gold: why a hero with gold enters the field without a mana potion (analysis)'
-status: Proposed
+title: >-
+  kitbuy-gold: why a hero with gold enters the field without a mana potion
+  (analysis)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:00:00Z'
+updated_date: '2026-12-18T21:21:00Z'
 labels:
   - bot
   - research
