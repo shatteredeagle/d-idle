@@ -424,6 +424,16 @@ func (r *Runner) bossCorpseWanted(killer string, area int, snap *d2.Snapshot) bo
 	return boss.CorpseRetrieveOn(killer, h) || boss.CorpseRetrieveAt(area, h)
 }
 
+// whyResetFirst is the death record's reason while the corpse is fetched in the fresh game's town.
+const whyResetFirst = "reset first: corpse fetched in town"
+
+// resetFirst: knob bot.corpseResetFirst is on, the backend can start a fresh game and click the corpse in town, and this
+// death leaves a corpse worth chasing (own body, softcore, field area). The original order is kept otherwise.
+func (r *Runner) resetFirst(rec *recovery) bool {
+	return r.e.Tune.Bot.CorpseResetFirst > 0 && r.d.Cycler != nil && r.d.CorpseTake != nil && rec.target.IsZero() &&
+		r.corpseWorthChasing(rec)
+}
+
 // finishRecovery runs once the character is alive again: decide on the corpse, restock (poverty mode when the gear
 // is gone for good), retrieve at most once, then record what the death cost.
 func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c control) bool {
@@ -452,8 +462,15 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 		r.e.Log.Info("corpse decision", "retrieve", rec.retrieve, "why", rec.why, "area", rec.area, "x", rec.pos.X, "y", rec.pos.Y,
 			"value", rec.rec.CorpseValue, "naked", r.gearVerdict(snap).Naked, "older", !rec.target.IsZero(), "gearFirst", rec.gearFirst, "lost", rec.lostCore)
 	}
+	first := r.resetFirst(rec)
+	if first {
+		// Reset-first (card corpseorder): the chores run after the pickup in the new game, the field run and the death-spot gold
+		// sweep never run (the field run took the body 0 of 142 times, live 2026-12-18), and no poverty plan runs before the pickup.
+		rec.retrieve, rec.why = false, whyResetFirst
+		r.e.Log.Info("corpse: reset first", "area", rec.area, "worn", equipCount(snap), "before", rec.equipBefore)
+	}
 	lost := equipCount(snap) < rec.equipBefore
-	if snap.Player.InTown() && !rec.choreGaveUp {
+	if !first && snap.Player.InTown() && !rec.choreGaveUp {
 		plan := r.fullChores("after death") // heals and restocks potions before any corpse run
 		if rec.gearFirst {
 			plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
@@ -523,9 +540,11 @@ func (r *Runner) finishRecovery(ctx context.Context, snap *d2.Snapshot, c contro
 			}
 		}
 	}
-	r.sweepDeathGold(ctx, c, rec)
-	if !retrieved && rec.target.IsZero() && r.corpseWorthChasing(rec) {
-		r.resetForCorpse(ctx, r.latest(), rec.why)
+	if !first {
+		r.sweepDeathGold(ctx, c, rec)
+	}
+	if !retrieved && rec.target.IsZero() && (first || r.corpseWorthChasing(rec)) {
+		r.resetForCorpse(ctx, r.latest(), rec.why, first, rec.equipBefore)
 	}
 	now := r.e.Clock.Now()
 	r.obMu.Lock()
