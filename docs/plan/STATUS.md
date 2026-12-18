@@ -220,6 +220,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a3b48ddec 12-18 01:54 `Merge agent/liferespawn: Merge branch 'main' into liferespawn` (liferespawn)
+- d2246aa59 12-18 01:51 `Merge branch 'main' into liferespawn` (-)
 - 7f071c43f 12-18 01:41 `Merge agent/portalfix: Merge branch 'main' into portalfix` (portalfix)
 - cdce8e805 12-18 01:39 `Merge branch 'main' into portalfix` (-)
 - 72466ee22 12-18 01:33 `Merge agent/sldrink: Merge branch 'main' into sldrink` (sldrink)
@@ -228,6 +230,4 @@
 - f2943de87 12-18 01:10 `Merge agent/restockloop: Merge branch 'main' into restockloop` (restockloop)
 - e39193b29 12-18 01:08 `Merge branch 'main' into restockloop` (-)
 - ee1a819f1 12-18 01:06 `Merge agent/sordeath: Merge branch 'main' into sordeath` (sordeath)
-- d502bde2c 12-18 01:04 `Merge branch 'main' into sordeath` (-)
-- 92261d8b1 12-18 01:04 `Merge agent/projreview: projreview: card result wording (not verified live)` (projreview)
 <!-- statusgen:end -->
