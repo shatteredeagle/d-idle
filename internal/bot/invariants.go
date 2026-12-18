@@ -113,6 +113,11 @@ func invRowOf(name string) invRow {
 // town. Game clock (the monitor's now). Beyond it plus the row's Secs the hero counts as stuck.
 const lifeZeroRespawnGrace = 20 * time.Second
 
+// invReentryGap is the silence between two ticks that marks a game re-entry (Save and Exit, new game): invTick only
+// runs on a valid in-game snapshot, so the out-of-game stretch shows as a gap. The stats read 0 for a few seconds
+// after it, so the gap starts the same grace as a death.
+const invReentryGap = 5 * time.Second
+
 // invFacts is everything one tick needs; built from the snapshot and loop state by (*Runner).invTick.
 type invFacts struct {
 	now                    time.Time
@@ -168,6 +173,7 @@ type invMon struct {
 	tpArea                int
 	packSince             time.Time
 	resupSince, zeroSince time.Time
+	lastTick              time.Time // the previous tick, for the re-entry gap
 	deadAt                time.Time // the last tick that saw the hero dead; life 0 right after it is the respawn
 	auraOffSince          time.Time
 	summonSince           time.Time
@@ -334,6 +340,10 @@ func (m *invMon) tick(f invFacts) []invHit {
 	if m.started.IsZero() {
 		m.started = f.now
 	}
+	if !m.lastTick.IsZero() && f.now.Sub(m.lastTick) >= invReentryGap {
+		m.deadAt, m.zeroSince = f.now, time.Time{}
+	}
+	m.lastTick = f.now
 	var raw []invHit
 	hit := func(name, format string, a ...any) { raw = append(raw, invHit{name, fmt.Sprintf(format, a...)}) }
 	raw = append(raw, m.pending...)

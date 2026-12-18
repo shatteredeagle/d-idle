@@ -533,3 +533,32 @@ func TestInvariantLifeZeroRespawn(t *testing.T) {
 		}
 	}
 }
+
+// A game re-entry (a tick gap, then life 0 for a few seconds while the stats load) is not a stuck hero; the same
+// reading mid-game with ticks every second still is.
+func TestInvariantLifeZeroReentry(t *testing.T) {
+	for _, h := range invHeroes {
+		m := &invMon{}
+		f := h.facts(t0)
+		runInv(m, f, 10, nil)
+		f.now = f.now.Add(20 * time.Second) // 10 s of ticks, then 10 s out of the game
+		f.life, f.lifePct, f.inTown = 0, 0, true
+		if got := runInv(m, f, 4, nil); got["life-zero-alive"] != 0 {
+			t.Errorf("%s: re-entry flagged %v", h.name, got)
+		}
+		// still zero long after the re-entry grace: flagged
+		if got := runInv(m, f, int(lifeZeroRespawnGrace/time.Second)+10, nil); got["life-zero-alive"] == 0 {
+			t.Errorf("%s: stuck at 0 after a re-entry not flagged", h.name)
+		}
+		// mid-game, steady ticks, no death
+		m = &invMon{}
+		f = h.facts(t0)
+		if got := runInv(m, f, 10, func(f *invFacts, i int) {
+			if i >= 5 {
+				f.life, f.lifePct, f.inTown = 0, 0, true
+			}
+		}); got["life-zero-alive"] == 0 {
+			t.Errorf("%s: mid-game life 0 not flagged", h.name)
+		}
+	}
+}
