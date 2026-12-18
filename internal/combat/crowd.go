@@ -168,6 +168,15 @@ func (f *Fighter) crowdAct(ctx context.Context, a SafetyAction) error {
 		_, err := f.retreatStep(ctx, snap, hs)
 		return err
 	}
+	if f.potionlessCase(snap, hs) {
+		if f.packPotion(snap, PotionHealing) != nil || f.packPotion(snap, PotionRejuv) != nil {
+			return f.drink(ctx, DrinkLife) // drinkMode falls back to the pack (packdrink.go)
+		}
+		if f.runnerClose(snap, snap.Player, float64(f.tune().KiteDistance)) || !f.canRetreat(snap, hs) {
+			return nil // walking away from a runner, or a pinned hero, only costs hits: as before, the fight goes on
+		}
+		f.info("crowd: potionless retreat then portal", "hostiles", len(hs), "life", pct(snap.Player.Life, snap.Player.MaxLife))
+	}
 	start := input.Point{X: snap.Player.X, Y: snap.Player.Y}
 	f.info("crowd: abandoning the walk", "crowd", len(crowdPoints(hs)), "life", pct(snap.Player.Life, snap.Player.MaxLife))
 	for i := 0; i < crowdMaxSteps && f.mv != nil && !f.arr.bounce.Load(); i++ { // an arrival crowd stands at 1 to 2 subtiles: no walk, the portal at once
@@ -191,6 +200,23 @@ func (f *Fighter) crowdAct(ctx context.Context, a SafetyAction) error {
 		return f.Portal(ctx)
 	}
 	return f.openPortal(ctx)
+}
+
+// potionlessCase reports that a CrowdAbandon is the card nopotion answer (meleeCastGuard) and not a crowd rule: no healing
+// or rejuvenation potion in the belt, the portal cast too exposed, and fewer hostiles than combat.crowdAbandonN.
+func (f *Fighter) potionlessCase(snap *d2.Snapshot, hs []Target) bool {
+	t := f.tune()
+	p := snap.Player
+	crowd, adj := Crowd(p, hs, float64(t.CrowdAdjacent))
+	if t.CrowdAbandonN > 0 && crowd >= t.AbandonN(f.questCrowd.Load()) {
+		return false
+	}
+	belt := BeltOf(snap.Inventory, f.cat)
+	if belt.Count(PotionHealing)+belt.Count(PotionRejuv) > 0 {
+		return false
+	}
+	blocked, _ := castGuard(f.e.Data, f.e.Tune.Bot, t, p, hs).Blocked(adj, p.Life)
+	return blocked
 }
 
 // portalFlightMax bounds PortalInFlight: a cast that has not ended after this long is not protected from a cancel.

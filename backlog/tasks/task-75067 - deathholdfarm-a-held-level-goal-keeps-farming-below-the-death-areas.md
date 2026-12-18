@@ -1,0 +1,37 @@
+---
+id: TASK-75067
+title: 'deathholdfarm: a held level goal keeps farming below the death areas'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T15:32:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-bot
+milestone: m-21
+dependencies: []
+priority: high
+ordinal: 69018000
+card: "deathholdfarm"
+branch: agent/deathholdfarm
+lane: now
+verified: U
+owns:
+  - "internal/goals/manager.go"
+  - "internal/goals/manager_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+From docs/probes/fable-review-fbrecover-2026-12-18.md finding F2 (branch agent/fbrecover, merged). OWNER DECISION 2026-12-18 (popup, option 1): after MaxDeaths (5, internal/goals/settings.go:16) a level goal no longer idles in town for 15 min doubling to 2 h (3642 of 9133 game minutes, 40% of three runs): during the rest the death areas of the hold are banned and the level goal runs, farming the highest allowed zone, as the non-level branch already does (manager.go:384). The hold still ends on a level up or the timer. This overrides the 'nobody may be there' idle rest for level goals (owner choice). Acceptance: (1) test: a level goal with 5 deaths keeps farming outside the banned death areas and the hold ends on a level up and on the timer, two builds; (2) the corpse decision no longer reads 'no goal' because of the hold (37 of 199 decisions in review D); (3) result names the arm check: idle 'minute' share per run (steps 'Stopped') and deaths per 100 game minutes, to be read from the next earned runs; a risk note: more play means more absolute deaths per run. Goals of other types unchanged. Result says merged, not verified live until an earned run shows the idle share.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 level goal farms outside banned death areas during the hold, ends on level up or timer, two-build test
+- [ ] #2 corpse decision not 'no goal' because of the hold
+<!-- AC:END -->

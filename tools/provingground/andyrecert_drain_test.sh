@@ -52,4 +52,21 @@ o=$T/brk3; out=$(real env ANDY_OUT=$o ANDY_BREAKER_N=0); [ ! -e "$o/BREAKER" ] &
 # a judged RED run (rc 3 plus a results.json) is a result, not a fast failure: no VOID row, no breaker
 printf '#!/bin/bash\nwhile [ $# -gt 0 ]; do [ "$1" = -out ] && d=$2; shift; done\nmkdir -p "$d/r"; echo "{}" > "$d/r/results.json"\nexit 3\n' > "$T/fakered"; chmod +x "$T/fakered"
 o=$T/brk4; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakered SLOTS=1); [ ! -e "$o/BREAKER" ] && ! echo "$out" | grep -q 'BREAKER OPEN' && grep -q '^rc 3' "$o"/level.*-6110/RUN.txt && ! grep -q '^VOID' "$o"/level.*-6110/RUN.txt && ok "short RED run (rc 3 + results.json): a try, not a fast failure" || bad "red: $out"
+# journal compression (card andyzst): manifest, zstd -t before delete, kept on failure, missing zstd, compress verb, in-flight run untouched
+if command -v zstd >/dev/null; then
+printf '#!/bin/bash\nwhile [ $# -gt 0 ]; do [ "$1" = -out ] && d=$2; shift; done\nmkdir -p "$d"; seq 1 2000 > "$d/a.jnl"; echo log > "$d/a.bot.log"\nexit 0\n' > "$T/fakejnl"; chmod +x "$T/fakejnl"
+o=$T/cz1; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakejnl); W=$(echo "$o"/level.*-6110)
+[ -f "$W/out/a.jnl.zst" ] && [ -f "$W/out/a.bot.log.zst" ] && [ ! -e "$W/out/a.jnl" ] && [ ! -e "$W/out/a.bot.log" ] && ok "after rc: .jnl and .bot.log are .zst, originals removed" || bad "zst: $(ls "$W/out")"
+want=$(seq 1 2000 | sha256sum | cut -d' ' -f1); got=$(zstd -dc -q "$W/out/a.jnl.zst" | sha256sum | cut -d' ' -f1)
+grep -q "^$want $(seq 1 2000 | wc -c) out/a.jnl\$" "$W/MANIFEST" && [ "$want" = "$got" ] && [ "$(wc -l < "$W/MANIFEST")" = 2 ] && ok "MANIFEST holds sha256 and size of each file, lossless" || bad "manifest: $(cat "$W/MANIFEST")"
+printf '#!/bin/sh\n[ "$1" = -t ] && exit 1\nexec zstd "$@"\n' > "$T/zbad"; chmod +x "$T/zbad"
+o=$T/cz2; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakejnl ANDY_ZSTD=$T/zbad); W=$(echo "$o"/level.*-6110)
+[ -f "$W/out/a.jnl" ] && [ ! -e "$W/out/a.jnl.zst" ] && [ -f "$W/MANIFEST" ] && echo "$out" | grep -q 'WARN: zstd failed' && ok "zstd -t fails: plain files kept, partial .zst removed, WARN" || bad "keep: $out $(ls "$W/out")"
+o=$T/cz3; out=$(real env ANDY_OUT=$o ANDY_RUN_CMD=$T/fakejnl ANDY_ZSTD=/no/such/zstd); W=$(echo "$o"/level.*-6110)
+[ "$(echo "$out" | grep -c 'WARN')" = 1 ] && [ -f "$W/out/a.jnl" ] && [ ! -e "$W/MANIFEST" ] && ok "no zstd: files plain, one WARN" || bad "nozstd: $out"
+# compress verb on an old night: dry by default, --go compresses, a run without a final line is skipped
+n=$T/night; mkdir -p "$n/r1/out" "$n/r2/out"; for r in r1 r2; do seq 1 500 > "$n/$r/out/x.jnl"; done; echo "rc 0" > "$n/r1/RUN.txt"; echo "start" > "$n/r2/RUN.txt"
+out=$("$A" compress "$n"); [ -f "$n/r1/out/x.jnl" ] && [ ! -e "$n/r1/MANIFEST" ] && echo "$out" | grep -q 'would compress .*r1/out/x.jnl' && echo "$out" | grep -q 'dry run' && ok "compress DIR is dry by default" || bad "dry: $out"
+out=$("$A" compress "$n" --go 2>&1); [ -f "$n/r1/out/x.jnl.zst" ] && [ ! -e "$n/r1/out/x.jnl" ] && [ -f "$n/r2/out/x.jnl" ] && [ ! -e "$n/r2/MANIFEST" ] && ok "compress --go: finished run done, in-flight run untouched" || bad "go: $out"
+else echo "skip compression tests: no zstd"; fi
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
