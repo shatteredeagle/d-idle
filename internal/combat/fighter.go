@@ -866,7 +866,7 @@ func (f *Fighter) buffPass(ctx context.Context, snap *d2.Snapshot) (cast bool, e
 	for _, group := range f.rotationFor(p, prof, has).Groups() {
 		for _, name := range group {
 			sp, ok := known[name]
-			if !ok || (sp.Key == "" && p.RightSkill != sp.ID) || !f.wornOK(snap, prof, name) {
+			if !ok || !f.skillUsable(p, sp) || !f.wornOK(snap, prof, name) {
 				continue
 			}
 			mark := curses[name]
@@ -981,6 +981,12 @@ type idCaster interface {
 }
 
 func (f *Fighter) castsByID() bool { _, ok := f.e.In.(idCaster); return ok }
+
+// skillUsable reports whether sp can be cast now: bound to a key, already the right-hand skill, or (d2d) cast by id. A skill
+// the allocator learned mid-game has no pseudo key until the next Rig.BindSkills, so a key alone must not gate it on d2d.
+func (f *Fighter) skillUsable(p *d2.Player, sp SkillSpec) bool {
+	return sp.Key != "" || p.RightSkill == sp.ID || f.castsByID()
+}
 
 // holdClicker is implemented by input.Game: press the button, keep it down for d, release.
 type holdClicker interface {
@@ -1140,7 +1146,7 @@ func (f *Fighter) attackSkills(p *d2.Player) []SkillSpec {
 					sp.Cost += reserve
 				}
 			}
-		} else if sp.Key == "" && p.RightSkill != sp.ID && !f.castsByID() {
+		} else if !f.skillUsable(p, sp) {
 			continue
 		}
 		out = append(out, pr.withRecast(sp))

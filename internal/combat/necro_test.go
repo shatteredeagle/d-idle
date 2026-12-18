@@ -223,14 +223,14 @@ func TestCurseTargetAndChoice(t *testing.T) {
 	known := KnownSkills(w.snap.Player, h.f.cat, h.f.keys)
 	p := w.snap.Player
 	nd := ProfileFor(d2.Necromancer, "").Necro
-	if sp, ok := curseFor(nd, known, p, a); !ok || sp.Name != "Amplify Damage" {
+	if sp, ok := curseFor(nd, known, p, a, false); !ok || sp.Name != "Amplify Damage" {
 		t.Fatalf("default %v", sp.Name)
 	}
 	a.HasRes = true
 	a.Res[data.Magic] = 75
 	// Lower Resist lowers fire, cold, lightning and poison, never magic (S: skills.txt and the D2 expert, card
 	// necroteeth): a magic-resistant target still gets Amplify Damage from the Teeth and summoner profiles.
-	if sp, _ := curseFor(nd, known, p, a); sp.Name != "Amplify Damage" {
+	if sp, _ := curseFor(nd, known, p, a, false); sp.Name != "Amplify Damage" {
 		t.Fatalf("magic resistant: %v", sp.Name)
 	}
 	for _, build := range []Build{"", "summoner"} {
@@ -246,14 +246,14 @@ func TestCurseTargetAndChoice(t *testing.T) {
 	}
 	delete(known, "Amplify Damage")
 	a.HasRes = false
-	if _, ok := curseFor(nd, known, p, a); ok {
+	if _, ok := curseFor(nd, known, p, a, false); ok {
 		t.Fatal("weaken on trash")
 	}
-	if sp, ok := curseFor(nd, known, p, boss); !ok || sp.Name != "Weaken" {
+	if sp, ok := curseFor(nd, known, p, boss, false); !ok || sp.Name != "Weaken" {
 		t.Fatal("weaken on boss")
 	}
 	p.Mana = 5
-	if _, ok := curseFor(nd, known, p, boss); ok {
+	if _, ok := curseFor(nd, known, p, boss, false); ok {
 		t.Fatal("cursed without mana to spare")
 	}
 }

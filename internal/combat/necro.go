@@ -201,7 +201,7 @@ func (f *Fighter) planSummon(snap *d2.Snapshot, nd *NecroParams, allowWalk bool)
 	known := KnownSkills(p, f.cat, f.keys)
 	usable := func(name string) (SkillSpec, bool) {
 		s, ok := known[name]
-		if !ok || s.Kind != KindSummon || (s.Key == "" && p.RightSkill != s.ID) || s.Cost > p.Mana-p.MaxMana/10 {
+		if !ok || s.Kind != KindSummon || !f.skillUsable(p, s) || s.Cost > p.Mana-p.MaxMana/10 {
 			return SkillSpec{}, false
 		}
 		return s, true
@@ -372,7 +372,7 @@ func pickCurseTargetIn(hs []Target, rng float64) (Target, bool) {
 // curseFor picks the curse for a target from the profile's curse rules, in their order: the first learned, bound and
 // affordable curse whose When holds. "magicResist": the target resists magic strongly and physical not (Teeth and
 // Bone Spear are magic); "eliteOrBoss": only elites and bosses; "any": every target.
-func curseFor(nd *NecroParams, known map[string]SkillSpec, p *d2.Player, tg Target) (SkillSpec, bool) {
+func curseFor(nd *NecroParams, known map[string]SkillSpec, p *d2.Player, tg Target, byID bool) (SkillSpec, bool) {
 	for _, r := range nd.Curses {
 		switch r.When {
 		case "any":
@@ -387,7 +387,7 @@ func curseFor(nd *NecroParams, known map[string]SkillSpec, p *d2.Player, tg Targ
 		default:
 			continue
 		}
-		if s, has := known[r.Name]; has && (s.Key != "" || p.RightSkill == s.ID) && s.Cost*2 <= p.Mana {
+		if s, has := known[r.Name]; has && (s.Key != "" || p.RightSkill == s.ID || byID) && s.Cost*2 <= p.Mana {
 			return s, true
 		}
 	}
@@ -461,7 +461,7 @@ func (f *Fighter) Curse(ctx context.Context, snap *d2.Snapshot, hs []Target) (bo
 		return false, nil
 	}
 	known := KnownSkills(p, f.cat, f.keys)
-	sp, ok := curseFor(nd, known, p, tg)
+	sp, ok := curseFor(nd, known, p, tg, f.castsByID())
 	if !ok || f.curseUp(nd, tg.Unit, sp) {
 		return false, nil
 	}
