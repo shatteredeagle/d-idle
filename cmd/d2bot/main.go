@@ -176,6 +176,7 @@ func newLogger(level, instance string, file io.Writer) (*slog.Logger, error) {
 }
 
 func init() {
+	setMemProfileRate()
 	if version == "dev" {
 		version = buildinfo.Current()
 	}
