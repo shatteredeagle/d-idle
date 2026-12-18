@@ -56,6 +56,9 @@ func MonsterDpsPct(db *data.DB, m *data.Monster, d d2.Difficulty, hitSec float64
 // melee reach. A cast is a scroll or tome read: its time is the bot.portalCastMs knob (the Skills.txt frames of the
 // scroll/tome row are not parsed by internal/data; R3 measures it), plus the walk into the portal.
 func castGuard(db *data.DB, bt env.BotTuning, ct env.CombatTuning, p *d2.Player, hs []Target) resource.CastGuard {
+	if guardOneOn(bt, ct) {
+		return castGuardOne(bt, ct, p, hs)
+	}
 	g := resource.CastGuard{
 		Mode:        1, // expected damage (bot.portalGuard graduated); a missing term falls back to the count rule
 		ExposureSec: float64(bt.PortalCastMs+bt.PortalWalkMs) / 1000,
@@ -83,4 +86,85 @@ func castGuard(db *data.DB, bt env.BotTuning, ct env.CombatTuning, p *d2.Player,
 		g.Incoming += dps
 	}
 	return g
+}
+
+// guardOneOn is the seam of card guardone (TASK-75087): it says whether the one-estimator guard replaces the old one. It
+// is off, so every caller keeps today's behaviour exactly. The knob (internal/env, a dark launch) replaces this function
+// with a read of its value; the tests set it.
+var guardOneOn = func(bt env.BotTuning, ct env.CombatTuning) bool { return false }
+
+// castGuardOne is the guard of card guardone: ONE estimator and ONE reach for every portal path.
+//   - Estimator: DangerScore (HitDamage: the monstats columns as percent of the monlvl DM row, the mean hit, elementals
+//     through the hero's resists, the area monster level, a hit chance, a walk-in time), with the danger knobs, over the
+//     exposure (cast plus walk) in place of the danger horizon and with no chicken-line headroom. The old MonsterDps
+//     read peak points and every swing landing.
+//   - Reach: the danger parameters' own (combat.dangerMeleeReach, combat.dangerRangedReach for a shooter). The old
+//     "adjacent" was combat.crowdAdjacent, the radius of the crowd itself, so a crowd always had its whole self adjacent.
+//
+// A missing damage term (no table, an unknown row) leaves DmgKnown false: the count rule on Reached decides, never zero.
+func castGuardOne(bt env.BotTuning, ct env.CombatTuning, p *d2.Player, hs []Target) resource.CastGuard {
+	g := resource.CastGuard{
+		Mode:        1,
+		ExposureSec: float64(bt.PortalCastMs+bt.PortalWalkMs) / 1000,
+		LifeFrac:    float64(bt.PortalLifePct) / 100,
+		DmgKnown:    true,
+		One:         true,
+		ReachSet:    true,
+	}
+	if p == nil {
+		return g
+	}
+	pr := DangerParamsOf(ct)
+	for _, h := range hs {
+		reach := pr.MeleeReach
+		if h.Mon != nil && h.Mon.Shooter() {
+			reach = pr.RangedReach
+		}
+		if h.Dist <= reach {
+			g.Reached++
+		}
+	}
+	pr.HorizonSec = g.ExposureSec
+	d := DangerScore(p, hs, 0, dangerTables, pr)
+	g.DmgKnown = d.Known
+	if d.Known && g.ExposureSec > 0 {
+		g.Incoming = d.Damage / g.ExposureSec
+	}
+	return g
+}
+
+// castWaived is the ONE waiver of the guard, for every portal path: a softcore hero at or below its chicken line casts
+// anyway (owner 2026-12-14, death is inevitable: nothing is left that would save it, and a refused cast there only
+// returns the fight to the chicken loop). Above the line, and for a hardcore hero at any life, an exposed cast is refused.
+func castWaived(softcore bool, life, max, chickenPct int) bool {
+	return softcore && pct(life, max) <= chickenPct
+}
+
+// exposedCast reports that the guardone guard refuses the cast now and the waiver does not apply (false whenever the
+// guard is the old one, so a caller that asks it changes nothing with the knob off).
+func (in SafetyInput) exposedCast() bool {
+	b, _ := in.castBlocked()
+	return in.CastGuard.One && b && !castWaived(in.Softcore, in.Life, in.Max, in.chickenLine())
+}
+
+// CastExposed is exposedCast for a caller outside the fight loop (the potion burst rule of internal/bot): the guard of
+// the fighter's own tuning against the hostiles of snap, with the reason. False with the knob off.
+func (f *Fighter) CastExposed(snap *d2.Snapshot) (bool, string) {
+	if snap == nil || snap.Player == nil || !guardOneOn(f.e.Tune.Bot, f.tune()) {
+		return false, ""
+	}
+	p, t := snap.Player, f.tune()
+	g := castGuard(f.e.Data, f.e.Tune.Bot, t, p, Hostiles(snap, f.hostileCtx(p)))
+	b, why := g.Blocked(0, p.Life)
+	if !b {
+		return false, ""
+	}
+	line := t.ChickenPct
+	if p.Difficulty == d2.Hell {
+		line = t.ChickenHellPct
+	}
+	if castWaived(!f.hardcore.Load(), p.Life, p.MaxLife, line) {
+		return false, ""
+	}
+	return true, why
 }
