@@ -1,10 +1,11 @@
 ---
 id: TASK-75026
 title: 'sordeath: why the Sorceress dies in the GK and GL runs'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T05:43:00Z'
+updated_date: '2026-12-18T06:22:00Z'
 labels:
   - docs
   - research
