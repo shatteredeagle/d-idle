@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2dctl"
+	"d2lod-bot/internal/env"
 )
 
 // corpseAPI is the part of the d2d client the corpse click uses (a fake in the test).
@@ -18,22 +19,17 @@ type corpseAPI interface {
 // next game (V d2d, docs/d2d-spike.md), where the bot takes it first thing.
 type d2dCorpse struct{ c corpseAPI }
 
+// corpseClock times the settle wait. Under lockstep the game moves only when Sleep steps it, so a wall wait saw a frozen body
+// in 192 of 192 town pickups (fable review D, GK 6150-6152). It is the env clock of the run (virtual under lockstep); the backend sets it next to the d2dCorpse it builds
+// (d2dbackend.go is not in this card's owns: the one-line patch is in the card result). Unset it is the game-time wall clock.
+var corpseClock env.Clock = env.RealClock{}
+
 // corpseSettle: how long and how often the corpse list is read again after a click to see whether the body was taken. The click
 // is accepted before the body is gone (U: the game needs the walk to the body and a few frames).
 const (
 	corpseSettleWait = 2 * time.Second
 	corpseSettlePoll = 250 * time.Millisecond
 )
-
-// corpseSettleSleep is the wait between two reads; the test replaces it.
-var corpseSettleSleep = func(ctx context.Context, d time.Duration) {
-	t := time.NewTimer(d)
-	defer t.Stop()
-	select {
-	case <-ctx.Done():
-	case <-t.C:
-	}
-}
 
 // TakeCorpse clicks the first corpse that carries items and lies in area (0: any level). found is true only when the body was
 // taken: the click was accepted AND the corpse list then shows no corpse with items in that area, or fewer items on it than
@@ -51,14 +47,15 @@ func (a d2dCorpse) TakeCorpse(ctx context.Context, area int) (bool, error) {
 		if err := a.c.CorpseInteract(ctx, i); err != nil {
 			return false, err
 		}
-		for waited := time.Duration(0); ; waited += corpseSettlePoll {
+		deadline := corpseClock.Now().Add(corpseSettleWait)
+		for {
 			if taken(a.c, ctx, area, c.Items) {
 				return true, nil
 			}
-			if waited >= corpseSettleWait || ctx.Err() != nil {
+			if !corpseClock.Now().Before(deadline) || ctx.Err() != nil {
 				return false, nil
 			}
-			corpseSettleSleep(ctx, corpseSettlePoll)
+			corpseClock.Sleep(corpseSettlePoll)
 		}
 	}
 	return false, nil
