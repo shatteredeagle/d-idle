@@ -180,6 +180,7 @@
 | corpsebook | proposed | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
 | guardexitloop | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
 | softleave | proposed | - | `internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/bot/failfight.go`<br>`internal/combat/softleave_test.go` | - |
+| deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -236,6 +237,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 65c314c73 12-18 10:39 `Merge agent/board-1218n: Merge branch 'main' into board-1218n` (board-1218n)
+- feb931d6f 12-18 10:37 `Merge branch 'main' into board-1218n` (-)
 - d2074bef3 12-18 10:36 `Merge agent/board-1218m: Merge branch 'main' into board-1218m` (board-1218m)
 - be89f1162 12-18 10:34 `Merge branch 'main' into board-1218m` (-)
 - ed843944e 12-18 10:33 `Merge agent/stallwin: Merge branch 'main' into stallwin` (stallwin)
@@ -244,6 +247,4 @@
 - f35b7b515 12-18 10:16 `Merge branch 'main' into replanboard` (-)
 - 2a5f455c8 12-18 10:13 `Merge agent/board-1218l: Merge branch 'main' into board-1218l` (board-1218l)
 - c9c944317 12-18 10:13 `Merge agent/fbrecover: Merge branch 'main' into fbrecover` (fbrecover)
-- e55d98d5b 12-18 10:13 `Merge agent/board-1218k: Merge branch 'main' into board-1218k` (board-1218k)
-- 559caff20 12-18 10:13 `Merge agent/fblab: Merge branch 'main' into fblab` (fblab)
 <!-- statusgen:end -->
