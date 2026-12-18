@@ -17,6 +17,8 @@ card: "sorctablegap"
 branch: agent/sorctablegap
 lane: next
 verified: U
+result: "docs only, not verified live. Verdicts: Charged Bolt keep (inert fallback on the fire profile, reword gap note); Shiver Armor and Chilling Armor drop the profile rows (dead in all 17 Sorceress tables). Follow-up card text in the doc."
+evidence: "files read: internal/combat/{barbshouts_test,tablecover_test,classdata,skills,resource,fighter,castlog}.go, classdata/profiles.json, internal/plandata/build-sorceress_*.json and sololeveling_sorceress_*.json, internal/leveler/build.go, docs/research/{sk-armor-trace,sorc-firebolt-vs-chargedbolt-2026-12-17}.md, docs/probes/sorceress-deaths-2026-12-18.md"
 owns:
   - "docs/probes/sorc-table-gap-2026-12-18.md"
 exclusive: []
@@ -31,5 +33,5 @@ From lane-bot's tablecover finding (TASK-1655, knownTableGaps in internal/combat
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 per-skill verdict with file:line and a recommendation
+- [x] #1 per-skill verdict with file:line and a recommendation
 <!-- AC:END -->
