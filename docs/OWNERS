@@ -246,12 +246,10 @@ docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
-docs/probes/project-review-2026-12-18.md  credit-runner  projreviewfable
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
-docs/probes/sorceress-deaths-2026-12-18.md  credit-runner  sordeath
 docs/probes/sr-next.md  live-agent  srnext
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
@@ -283,6 +281,7 @@ docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
+internal/bot  credit-runner  restockloop
 internal/bot/  credit-runner  mercplayer
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/invariants.go  credit-runner  liferespawn
@@ -346,6 +345,7 @@ internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
 internal/task/  credit-runner  mercplayer
+internal/town  credit-runner  restockloop
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rewardhold.go  credit-runner  cainfix4

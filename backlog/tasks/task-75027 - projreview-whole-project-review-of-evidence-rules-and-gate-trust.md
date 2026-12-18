@@ -1,10 +1,11 @@
 ---
 id: TASK-75027
 title: 'projreviewfable: whole-project review of evidence, rules and gate trust'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T05:43:00Z'
+updated_date: '2026-12-18T06:21:00Z'
 labels:
   - docs
   - research

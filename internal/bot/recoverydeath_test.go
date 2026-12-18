@@ -6,6 +6,8 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/goals"
 )
 
 // Problem 8 of docs/probes/sandbox-log-analysis-2026-11-27.md: a Paladin at clvl 4 with 15 gold and an empty belt died in Cold
@@ -186,5 +188,31 @@ func TestRecoveryFarmFallbackKeepsTheNoPotionRule(t *testing.T) {
 		if ml := g.r.recoveryMLvl(a, d2.Normal); ml > level-3 && a != first {
 			t.Errorf("%v clvl %d, low areas cleared: picked area %d, monster level %d, not the first field %d", class, level, a, ml, first)
 		}
+	}
+}
+
+// GS 6130 2026-12-17: a self pause after the death left the runner in "Restocking after death" for 95 minutes, because
+// the guard cancelled every chore action with errPause while step() kept re-entering finishRecovery ahead of the pause
+// (and the timed auto-resume). A paused runner must park in Paused with the recovery still open, and resume it later.
+func TestSelfPausedRecoveryParksInsteadOfRestockLoop(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
+			tu.Bot.PauseDeathsPerHour = 1
+			tu.Bot.SpiralDeaths = 99
+		})
+		g.w.set(func(w *world) { w.area, w.class = 2, class })
+		g.mover.exploreFn = blockExplore
+		g.run()
+		g.r.Start(farm("Blood Moor"))
+		g.waitFor("in field", func() bool { return g.r.State() == StateClearing && g.w.count("explore") == 1 })
+		die(g)
+		g.waitFor("recovering", func() bool { return g.r.State() == StateRecovering })
+		respawn(g)
+		g.waitFor("parked", func() bool { return g.r.Status().State == goals.RunnerPaused })
+		g.waitFor("paused state", func() bool { return g.r.State() == StatePaused })
+		if g.r.loop.rec == nil {
+			t.Errorf("%v: the recovery was dropped instead of parked", class)
+		}
+		g.finish()
 	}
 }
