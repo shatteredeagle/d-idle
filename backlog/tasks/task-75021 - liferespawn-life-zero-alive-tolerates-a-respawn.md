@@ -1,0 +1,36 @@
+---
+id: TASK-75021
+title: 'liferespawn: life-zero-alive tolerates a respawn'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T05:02:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-bot
+milestone: m-21
+dependencies: []
+priority: medium
+ordinal: 68996000
+card: "liferespawn"
+branch: agent/liferespawn
+lane: next
+verified: U
+owns:
+  - "internal/bot/invariants.go"
+  - "internal/bot/invariants_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner decision 2026-12-18: the life-zero-alive row (internal/bot/invariants.go:410) ignores life 0 while the death/respawn flow is active, and still flags life 0 beyond a time limit. Motive: Paladin 6144 killed Andariel and went RED only on a harmless respawn. Done when: test with two builds (respawn tolerated, stuck at 0 still flagged).
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 respawn window tolerated, stuck life 0 still flagged, tested for Sorceress and Paladin
+<!-- AC:END -->
