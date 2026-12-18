@@ -1,10 +1,11 @@
 ---
 id: TASK-75046
 title: 'dlext: extend the review_by of five dark-launch rows by one week'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:20:00Z'
+updated_date: '2026-12-18T14:43:00Z'
 labels:
   - bot
   - chore

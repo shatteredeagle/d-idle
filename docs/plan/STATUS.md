@@ -164,10 +164,17 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
-| d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
-| d2botgc3 | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/d2dcombat/rig_test.go` | - |
+| d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
-| dlext | proposed | - | `data/darklaunch/combat.standOK.json`<br>`data/darklaunch/town.plan.json`<br>`data/darklaunch/boss.andarielGateFromPlan.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`data/darklaunch/town.tripMaxPerHour.json` | - |
+| fbpipe | proposed | - | `docs/probes/fable-review-fbpipe-2026-12-18.md` | - |
+| fbloops | proposed | - | `docs/probes/fable-review-fbloops-2026-12-18.md` | - |
+| fbsafety | proposed | - | `docs/probes/fable-review-fbsafety-2026-12-18.md` | - |
+| replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
+| pacecpu | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
+| sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
+| slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
+| safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
+| nopotion | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/crowd.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -224,14 +231,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- f57f7a49c 12-18 09:30 `Merge agent/d2botgc3: Merge branch 'main' into d2botgc3` (d2botgc3)
-- 89c87741b 12-18 09:29 `Merge branch 'main' into d2botgc3` (-)
-- 2dcdf6e59 12-18 09:28 `Merge agent/dlext: Merge branch 'main' into dlext` (dlext)
-- 9dd0a214d 12-18 09:28 `Merge branch 'main' into dlext` (-)
-- 5eb663af5 12-18 09:20 `Merge agent/board-1218g: board-1218g: d2botgogc, d2botgc3, d2botreprof cards` (board-1218g)
-- cd1db3743 12-18 07:03 `Merge agent/lifereenter: Merge branch 'main' into lifereenter` (lifereenter)
-- 2b7c309f0 12-18 07:01 `Merge branch 'main' into lifereenter` (-)
-- 623a4ee65 12-18 06:51 `Merge agent/dmgresult: dmgresult: Paladin dmgunits six-pair result record` (dmgresult)
-- 53ec6afbd 12-18 05:18 `Merge agent/presetreach: Merge branch 'main' into presetreach` (presetreach)
-- 1871b8203 12-18 05:16 `Merge branch 'main' into presetreach` (-)
+- 2c2e16141 12-18 10:06 `Merge agent/fbpipe: Merge branch 'main' into fbpipe` (fbpipe)
+- c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
+- 6f3553347 12-18 10:05 `Merge agent/board-1218h: Merge branch 'main' into board-1218h` (board-1218h)
+- 8916c865a 12-18 10:05 `Merge agent/fbsafety: Merge branch 'main' into fbsafety` (fbsafety)
+- d0ec8527b 12-18 10:01 `Merge branch 'main' into fbpipe` (-)
+- 3874aae42 12-18 10:01 `Merge branch 'main' into board-1218i` (-)
+- 87ab2302b 12-18 10:01 `Merge branch 'main' into board-1218h` (-)
+- e7e7e67d8 12-18 10:01 `Merge branch 'main' into fbsafety` (-)
+- c8c0f2041 12-18 10:00 `Merge agent/fbloops: Merge branch 'main' into fbloops` (fbloops)
+- 49ee94cdb 12-18 09:56 `Merge branch 'main' into fbloops` (-)
 <!-- statusgen:end -->
