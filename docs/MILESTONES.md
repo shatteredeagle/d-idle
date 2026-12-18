@@ -45,7 +45,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1188 | 698 | 3 | 2 | 404 | 0 | 81 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
+| (none) no milestone | 1188 | 699 | 3 | 2 | 404 | 0 | 80 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 8 | 0 | 20 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-21 Bot core and arbiter | 170 | 125 | 0 | 0 | 36 | 0 | 6 | 74% | 2026-12-17 | 33 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
