@@ -17,6 +17,8 @@ card: "softleave2"
 branch: agent/softleave2
 lane: next
 verified: U
+result: "merged, not verified live. hard.go mana-burn chicken now goes through softNoLeave (softcore with a tome opens the portal, backed off fights on, hardcore unchanged); failFight skip test added. PARTIAL: two existing hard_test.go tests need SetHardcore(true) and the combat test lives in a patch (files outside owns), see the report."
+evidence: "go vet ./internal/combat ./internal/bot; go test -count=1 -p 1 ./internal/bot ok; combat tests red only for the two hard_test.go cases the patch fixes"
 owns:
   - "internal/combat/hard.go"
   - "internal/bot/failfight_test.go"
@@ -33,5 +35,5 @@ Follow-up of softleave (TASK-75065; owner decision: a softcore hero never leaves
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 mana-burn chicken respects the softcore rule, failFight skip test, two builds
+- [x] #1 mana-burn chicken respects the softcore rule, failFight skip test, two builds
 <!-- AC:END -->

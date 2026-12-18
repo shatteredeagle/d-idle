@@ -126,6 +126,26 @@ func (f *Fighter) hardTick(ctx context.Context, snap *d2.Snapshot, hs []Target, 
 			return nil
 		}
 		f.manaChickenAt = f.now()
+		// the softcore rule of softNoLeave applies here too: a usable tome opens the portal instead of leaving the game
+		switch f.softNoLeave(snap, Chicken) {
+		case SafetyNone:
+			f.info("mana burn: pool empty twice, portal backed off, softcore keeps the game")
+			st.mb.Reset()
+			return nil
+		case TownPortal:
+			f.info("mana burn: pool empty twice, opening a town portal")
+			err := f.Act(ctx, TownPortal)
+			switch {
+			case err == nil:
+				return ErrTownPortal
+			case ctx.Err() != nil:
+				return err
+			}
+			f.info("mana burn: town portal failed, softcore keeps the game", "err", err)
+			f.setPortalBackoff()
+			st.mb.Reset()
+			return nil
+		}
 		f.info("mana burn: pool empty twice, leaving the game")
 		if err := f.Act(ctx, Chicken); err != nil {
 			return err
