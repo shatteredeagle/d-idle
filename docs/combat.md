@@ -137,6 +137,12 @@ Tags: **V** verified live on Palli (clvl 13 Paladin, i1, Normal Blood Moor), **U
 - **Tuning**: `combat.auraCheckMs`, `combat.leftFailSec`.
 - **Live tool**: `tools/rigs/combatclass` (`state`, `bind`, `setleft NAME`, `auras A B N`, `farm SECS [AREA]`, `key K...`), run with `tools/live.sh combatclass combatclass ...` (instance i1 in tools/instances.conf).
 
+## Slot rows and band conditions (card slotwhen, 2026-12-18)
+- The three special attacks are profile data, not code: `slots` in `classdata/profiles.json` holds rows `{skill, role, when, source}` with role `opener` (cast first on a boss or elite), `crowd` (cast from the spot when a pack stands near) and `fallback` (cast when no band attack can hurt the target). A profile without a row plays none of them; an unknown class or profile is an error, never the Sorceress rows. The six Sorceress profiles carry today's three rows (Static Field opener, Static Field fallback, Frost Nova crowd of 3 within 4 subtiles); nothing else has any, and the default Sorceress buys no new skill.
+- `when` words (`internal/delivery/slot.go`, AttackWhen): `targetIs` (boss, elite), `crowdWithin {n, radius}`, `targetLifeAbovePct` per difficulty, `maxCastsPerTarget`, `onlyWhenBlocked`. A word left out keeps the knob: `combat.staticCasts`, `staticFloorNorm/NM/Hell` for the opener, `novaManaFloor` for the crowd row. A band attack entry may also be `{"skill": "...", "when": {...}}` instead of a name; the active band filters its order by it before the pick (`filterWhen`), so a boss-only curse or attack is one row. No shipped band uses it yet (U: the Necromancer rows are the next card).
+- Golden: `TestSlotDecisionsGoldenColdSorceress` and `TestNovaDecisionsGoldenColdSorceress` pin the decisions of the cold Sorceress table (digest of a matrix of difficulty, boss, kind, life, distance, casts, immunity, mana). `TestBandEntryBossOnlyForTheNecromancer` is the boss-only attack row.
+- Not done: the `Static Field` range formula still sits in `makeSpec` (skills.go, outside the card's owns); Static Field point timing is card sorcstatic.
+
 ## Cast-first loop (agent COMBATLOOP, 2026-10-29)
 
 Tags: **V** from the G1 attempt 13 log and `docs/deathautopsy.md`, **U** not run live (offline fakes only).

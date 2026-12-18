@@ -1,7 +1,7 @@
 ---
 id: TASK-75060
 title: 'readlean: leaner snapshot read, no duplicate Present, sized slices, slabbed monster and item structs'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:58:00Z'
@@ -26,7 +26,11 @@ owns:
   - "internal/d2dsrc/readlean_bench_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 16:17'
+updated_date: '2026-12-18 17:56'
+partial: true
+partial_reason: "bytes target met (435743 to 293429 B/op); the 750 allocs/op target is missed (1350 to 973): the rest sits in d2dctl/client.go readLine, parse.go strings.Fields and jsonx.go, outside owns"
+result: "merged, not verified live. Fight-sized Source.Read (122 monsters, 30 ground, 80 items) 435743 B / 1350 allocs -> 293429 B / 973 allocs (BenchmarkReadFight, -benchtime 300x); BenchmarkReadLate 48559 B / 289 allocs -> 48815 B / 268 allocs. Bytes target (300 KB) met; allocs target (750) NOT met: the rest is d2dctl client.go readLine, parse.go strings.Fields and jsonx.go, outside owns. No wire change (verbs.go: parseList slice sized on first good line). Not build-specific. Present is now listed once per field (Report.Has the only reader). Retention: the cursor memory holds Item pointers, so up to 7 reads of item slabs stay alive."
+evidence: "go test -p 1 ./internal/d2dsrc ./internal/d2dctl ./internal/d2dmerc green; TestReadLeanEqualsOld compares sha256 of the JSON of the whole Result (Snap, Report with Present reduced to first occurrences, Extras) of 6 scenarios (sample, late, fight; with and without Tables) against digests captured on the parent commit; TestReadLeanPresentOnce"
 ---
 
 ## Description

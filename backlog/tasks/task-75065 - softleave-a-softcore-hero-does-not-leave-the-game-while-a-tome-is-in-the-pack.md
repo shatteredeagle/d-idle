@@ -1,10 +1,11 @@
 ---
 id: TASK-75065
 title: 'softleave: a softcore hero does not leave the game while a tome is in the pack'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T15:30:00Z'
+updated_date: '2026-12-18T16:49:00Z'
 labels:
   - bot
   - bot-fix
@@ -24,7 +25,6 @@ owns:
   - "internal/combat/softleave_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 16:02'
 result: "merged, not verified live: Fighter.Safety turns a softcore Chicken into TownPortal (or fight on during the 30 s back-off) while a tome with a usable scroll is in the pack; a failed cast at fight.go keeps the game in softcore with a tome; failFight does not sweep when Safety asks for chicken, portal or abandon. Hardcore unchanged. Earned run must show no 'leave game' decision with a tome in softcore; grep: 'town portal failed, softcore keeps the game'. Data: mode from Fighter.hardcore (SetHardcore), no literal; rule is class generic."
 evidence: "go test -p 1 ./internal/combat (TestSoftcoreNeverLeavesWithATome, TestFailedCastSoftKeepsTome, Sorceress and Paladin, both modes); go test -p 1 ./internal/bot"
 ---

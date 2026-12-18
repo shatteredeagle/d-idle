@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"runtime"
 	"runtime/debug"
 	"strings"
 	"testing"
@@ -87,10 +88,10 @@ func TestApplyGCPercent(t *testing.T) {
 	}
 }
 
-// The knob defaults to Go's own 100 and the heap guard still sets the soft limit with a higher percent applied.
+// The knob defaults to 200 (card gcdefault; Go's own is 100) and the heap guard still sets the soft limit with a higher percent applied.
 func TestGCPercentKnobDefaultAndLimit(t *testing.T) {
-	if d := env.DefaultBotTuning(); d.GCPercent != 100 {
-		t.Fatalf("bot.gcPercent default %d, want 100", d.GCPercent)
+	if d := env.DefaultBotTuning(); d.GCPercent != 200 {
+		t.Fatalf("bot.gcPercent default %d, want 200", d.GCPercent)
 	}
 	orig := debug.SetGCPercent(100)
 	defer debug.SetGCPercent(orig)
@@ -107,4 +108,34 @@ func TestGCPercentKnobDefaultAndLimit(t *testing.T) {
 	if want := int64(512) * softLimitPct / 100 << 20; got != want {
 		t.Fatalf("soft limit %d, want %d", got, want)
 	}
+}
+
+// At the chosen rate a runaway-sized allocation still shows up in the heap profile.
+func TestMemProfileRateKeepsSamples(t *testing.T) {
+	old := runtime.MemProfileRate
+	t.Cleanup(func() { runtime.MemProfileRate = old })
+	t.Setenv("GODEBUG", "")
+	setMemProfileRate()
+	if runtime.MemProfileRate != memProfileRate || memProfileRate == 0 {
+		t.Fatalf("rate %d, want %d (non-zero)", runtime.MemProfileRate, memProfileRate)
+	}
+	keep := make([][]byte, 0, 8)
+	for i := 0; i < 8; i++ { // 64 MiB objects are sampled with p=0.98 at 16 MiB
+		keep = append(keep, make([]byte, 64<<20))
+	}
+	runtime.GC()
+	runtime.GC() // samples publish after a GC cycle
+	recs := make([]runtime.MemProfileRecord, 4096)
+	n, ok := runtime.MemProfile(recs, true)
+	if !ok {
+		t.Fatalf("profile of %d records did not fit", n)
+	}
+	var inuse int64
+	for _, r := range recs[:n] {
+		inuse += r.InUseBytes()
+	}
+	if inuse < 128<<20 {
+		t.Fatalf("heap profile in use %d MB for a 512 MB allocation: unusable at rate %d", inuse>>20, memProfileRate)
+	}
+	runtime.KeepAlive(keep)
 }

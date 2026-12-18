@@ -46,6 +46,21 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into gcdefault <!--sg:agent/gcdefault-->
+- softleave2: hardcore harness for the two old chicken tests, TestManaChickenSoftNoLeave, owns widened <!--sg:agent/softleave2-->
+- Merge branch 'main' into slotwhen <!--sg:agent/slotwhen-->
+- Merge branch 'main' into readlean2 <!--sg:agent/readlean2-->
+- Merge branch 'main' into memprofrate <!--sg:agent/memprofrate-->
+- Merge branch 'main' into nestedclear <!--sg:agent/nestedclear-->
+- Merge branch 'main' into sellonce <!--sg:agent/sellonce-->
+- Merge branch 'main' into seedssorc3 <!--sg:agent/seedssorc3-->
+- Merge branch 'main' into immuneanswer <!--sg:agent/immuneanswer-->
+- Merge branch 'main' into readlean <!--sg:agent/readlean-->
+- Merge branch 'main' into guardexitloop <!--sg:agent/guardexitloop-->
+- Merge branch 'main' into lockstepalloc <!--sg:agent/lockstepalloc-->
+- Merge branch 'main' into gcfacts <!--sg:agent/gcfacts-->
+- Merge branch 'main' into pacecpu <!--sg:agent/pacecpu-->
+- Merge branch 'main' into board-1218q <!--sg:agent/board-1218q-->
 - Merge branch 'main' into srt6 <!--sg:agent/srt6-->
 - Merge branch 'main' into softleave <!--sg:agent/softleave-->
 - Merge branch 'main' into board-1218p <!--sg:agent/board-1218p-->

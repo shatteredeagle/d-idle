@@ -12,6 +12,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/delivery"
 )
 
 // The skill model and the per-class attack profiles are data, not code (docs/combat.md "Class profiles"):
@@ -79,6 +80,9 @@ type Band struct {
 	Requires string     `json:"requires"`
 	Attack   []string   `json:"attack"`
 	Aura     []AuraPref `json:"aura"`
+	// When holds the conditions of attack entries written as {"skill", "when"} (card slotwhen), by skill name; an entry
+	// written as a plain name has none and is offered against every target as before.
+	When map[string]delivery.AttackWhen `json:"-"`
 }
 
 // MeleeParams are the knobs of a melee profile (positioning and the left-hand loop).
@@ -161,6 +165,8 @@ type Profile struct {
 	SkillRows []SkillRow `json:"skillRows,omitempty"`
 	// Safety overrides the crowd numbers of the survival ladder for this profile (safetyrule.go); nil = the knobs alone.
 	Safety *SafetyRule `json:"safety,omitempty"`
+	// Slots are the opener, crowd and fallback rows (rotation.go, card slotwhen); a profile without a row plays none of them.
+	Slots []SlotRow `json:"slots,omitempty"`
 	// Drink overrides the life and mana potion lines for this profile (drinkrule.go); nil = the knobs alone.
 	Drink *DrinkRule `json:"drink,omitempty"`
 }
@@ -392,6 +398,9 @@ func loadClassData() *classData {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateSkillRows(pr.Profiles, classDB.skills); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateSlots(pr.Profiles, classDB.skills); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateRecasts(pr.Profiles, classDB.skills); err != nil {

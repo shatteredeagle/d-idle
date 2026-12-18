@@ -34,7 +34,7 @@ type Pacer struct {
 	steps  int
 	ticks  int
 	err    error
-	watch  *watcher
+	watch  []*watcher   // Watch registrations, in registration order
 	timers []*gameTimer // AfterGame registrations, fired on the stepping goroutine
 }
 
@@ -122,19 +122,19 @@ func (p *Pacer) Sleep(d time.Duration) {
 		p.lastOK.Store(time.Now().UnixNano())
 		p.follow(ci.GameMS)
 		due := p.dueTimers()
-		fn := p.dueWatch()
+		watch := p.dueWatch()
 		p.mu.Unlock()
 		for _, t := range due {
 			t()
 		}
-		if fn != nil {
+		for _, fn := range watch {
 			fn()
 		}
 		n -= k
 	}
 }
 
-// watcher is the one Watch registration: fn runs on the stepping goroutine when virtual time crosses a multiple of every.
+// watcher is one Watch registration: fn runs on the stepping goroutine when virtual time crosses a multiple of every.
 type watcher struct {
 	every int // ms
 	last  int // virtual ms when it last ran (or was registered)
@@ -147,37 +147,44 @@ type watcher struct {
 // (the runner's guard) under lockstep: a goroutine that sleeps on this clock would step the game by itself, and the
 // order in which its steps and reads interleave with the acting goroutine's is scheduling, not game state, so two
 // same-seed runs diverge at the first action (docs/d2d-determinism.md). fn may call Sleep (it steps more) but is not
-// re-entered. The returned stop unregisters it; only one watcher is kept (a new Watch replaces the previous one).
+// re-entered. Several watchers coexist (the guard and the point allocator); those due after one step run in
+// registration order. The returned stop unregisters only this one.
 func (p *Pacer) Watch(every time.Duration, fn func()) (stop func()) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	w := &watcher{every: max(int(every/time.Millisecond), 1), last: p.cur, fn: fn}
-	p.watch = w
+	p.watch = append(p.watch, w)
 	return func() {
 		p.mu.Lock()
-		if p.watch == w {
-			p.watch = nil
+		defer p.mu.Unlock()
+		for i, x := range p.watch {
+			if x == w {
+				p.watch = append(p.watch[:i:i], p.watch[i+1:]...)
+				return
+			}
 		}
-		p.mu.Unlock()
 	}
 }
 
-// dueWatch (caller holds mu) returns the watcher's fn when the interval was crossed since it last ran.
-func (p *Pacer) dueWatch() func() {
-	w := p.watch
-	if w == nil || w.busy || p.cur/w.every == w.last/w.every {
-		return nil
+// dueWatch (caller holds mu) returns the fns of the watchers whose interval was crossed since they last ran.
+func (p *Pacer) dueWatch() []func() {
+	var due []func()
+	for _, w := range p.watch {
+		if w.busy || p.cur/w.every == w.last/w.every {
+			continue
+		}
+		w.last = p.cur
+		w.busy = true
+		due = append(due, func() {
+			defer func() {
+				p.mu.Lock()
+				w.busy = false
+				p.mu.Unlock()
+			}()
+			w.fn()
+		})
 	}
-	w.last = p.cur
-	w.busy = true
-	return func() {
-		defer func() {
-			p.mu.Lock()
-			w.busy = false
-			p.mu.Unlock()
-		}()
-		w.fn()
-	}
+	return due
 }
 
 // gameTimer is one AfterGame registration: fn runs once when virtual time reaches at (ms).

@@ -19,6 +19,49 @@ func fields(line string) []string {
 	return strings.Fields(line)
 }
 
+// splitSpans is strings.Fields with the tokens appended to tok and their start offsets to off, so callers can keep
+// their buffers on the stack. Non-ASCII input (Unicode spaces) and its offsets fall back to strings.Fields (off nil).
+func splitSpans(s string, tok []string, off []int) ([]string, []int) {
+	for i := 0; i < len(s); i++ {
+		if s[i] >= 0x80 {
+			return strings.Fields(s), nil
+		}
+	}
+	for i := 0; i < len(s); {
+		for i < len(s) && isASCIISpace(s[i]) {
+			i++
+		}
+		j := i
+		for j < len(s) && !isASCIISpace(s[j]) {
+			j++
+		}
+		if j > i {
+			tok, off = append(tok, s[i:j]), append(off, i)
+		}
+		i = j
+	}
+	return tok, off
+}
+
+// isASCIISpace matches the ASCII part of unicode.IsSpace, which strings.Fields uses.
+func isASCIISpace(c byte) bool {
+	return c == ' ' || c >= '\t' && c <= '\r'
+}
+
+// joinSpaced is strings.Join(f[a:b], " ") that returns a substring of line, without allocating, when the tokens are
+// single-space separated in it (off are the token start offsets, nil when unknown).
+func joinSpaced(line string, f []string, off []int, a, b int) string {
+	if b-a < 2 || off == nil {
+		return strings.Join(f[a:b], " ")
+	}
+	for i := a + 1; i < b; i++ {
+		if off[i] != off[i-1]+len(f[i-1])+1 || line[off[i]-1] != ' ' {
+			return strings.Join(f[a:b], " ")
+		}
+	}
+	return line[off[a] : off[b-1]+len(f[b-1])]
+}
+
 func atoi(s string) (int, error)     { return strconv.Atoi(strings.TrimSpace(s)) }
 func atof(s string) (float64, error) { return strconv.ParseFloat(strings.TrimSpace(s), 64) }
 func unitID(s string) (int, error)   { return atoi(strings.TrimPrefix(strings.TrimSpace(s), "#")) }
@@ -208,7 +251,9 @@ func (m Monster) Dead() bool { return m.Mode == "DD" || m.HP.Cur <= 0 }
 // the "#<unit>" token. Layout V from the spike transcript.
 func ParseMonster(line string) (Monster, error) {
 	m := Monster{Raw: line}
-	f := strings.Fields(line)
+	var tokBuf [24]string
+	var offBuf [24]int
+	f, off := splitSpans(line, tokBuf[:0], offBuf[:0])
 	if len(f) < 12 {
 		return m, fmt.Errorf("monster: want >=12 fields, got %d", len(f))
 	}
@@ -231,21 +276,28 @@ func ParseMonster(line string) (Monster, error) {
 	m.HP, e[4] = ParsePair(f[5])
 	m.Mode, m.Boss = f[6], f[7]
 	if f[8] != "-" {
-		for _, t := range strings.Split(f[8], ",") {
+		mods := f[8]
+		for more := true; more; {
+			var t string
+			t, mods, more = strings.Cut(mods, ",")
 			n, err := atoi(t)
 			if err != nil {
 				e[5] = err
 				continue
 			}
+			if m.Mods == nil {
+				m.Mods = make([]int, 0, strings.Count(mods, ",")+1)
+			}
 			m.Mods = append(m.Mods, n)
 		}
 	}
 	m.Level, e[6] = atoi(strings.TrimPrefix(f[9], "lvl"))
-	m.Name = strings.Join(f[10:u], " ")
+	m.Name = joinSpaced(line, f, off, 10, u)
 	m.Unit, e[7] = unitID(f[u])
 	if u+1 < len(f) {
 		m.Row = f[u+1]
-		m.Extra = f[u+2:]
+		m.Extra = make([]string, len(f)-u-2) // not a view of f: that may live on the stack; empty but non-nil, as before
+		copy(m.Extra, f[u+2:])
 	}
 	return m, firstErr(e[:]...)
 }

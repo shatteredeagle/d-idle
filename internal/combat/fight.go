@@ -44,8 +44,9 @@ type track struct {
 	plan            reachPlan
 	firePos         input.Point
 	statics         int
-	swings          int // attacks since its life last fell (commit.blockedSwings)
-	spotMoves       int // walks to a standing spot (hammerspot.go)
+	bySkill         map[string]int // casts per skill name on this target (band conditions: maxCastsPerTarget)
+	swings          int            // attacks since its life last fell (commit.blockedSwings)
+	spotMoves       int            // walks to a standing spot (hammerspot.go)
 }
 
 type seenUnit struct {
@@ -117,6 +118,15 @@ func newFightState() *fightState {
 	return &fightState{tracks: map[uint32]*track{}, seen: map[uint32]seenUnit{}, blacklist: map[uint32]bool{}, avoided: map[uint32]bool{}}
 }
 
+// ErrNestedRefused is what a Clear called by a walk's hand-over (ClearOpts.Yield) gets when a fight already runs deep enough
+// to refuse it. It carries NestedRefused() so a caller that cannot import this package (bot.PackYield) can tell it apart.
+var ErrNestedRefused error = nestedRefusedError{}
+
+type nestedRefusedError struct{}
+
+func (nestedRefusedError) Error() string       { return "combat: nested fight refused" }
+func (nestedRefusedError) NestedRefused() bool { return true }
+
 // Clear kills every hostile monster within o.Radius of the origin (and anything within engageDist of the player)
 // until none is left, the deadline passes or the character has to leave: ErrTownPortal (a portal was opened),
 // ErrChicken (the game was left) or ErrDead are returned with the partial result.
@@ -125,6 +135,10 @@ func (f *Fighter) Clear(ctx context.Context, o ClearOpts) (ClearResult, error) {
 		return ClearResult{}, err
 	}
 	if f.refuseNested("clear") {
+		if o.Yield {
+			// a walk's hand-over must not call again at once (card nestedclear): it gets the sentinel, not an empty success
+			return ClearResult{}, ErrNestedRefused
+		}
 		return ClearResult{}, nil
 	}
 	t := f.tune()
@@ -706,7 +720,7 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 	}
 	f.noteGear(snap)
 	f.noteLifePrice(snap)
-	order := filterRows(pr, &tg, f.attackSkills(p))
+	order := f.whenOrder(snap, p, pr, &tg, tr, filterRows(pr, &tg, f.attackSkills(p)))
 	pick := PickAttack
 	if hard {
 		pick = PickByResist
@@ -946,6 +960,10 @@ func (f *Fighter) engage(ctx context.Context, snap *d2.Snapshot, tg Target, sp f
 		return f.sleep(ctx, ms(t.PollMs))
 	}
 	tr.casts++
+	if tr.bySkill == nil {
+		tr.bySkill = map[string]int{}
+	}
+	tr.bySkill[spec.Name]++
 	tr.swings = f.commit.noteSwing(tg.Unit.ID, tg.LifePct)
 	st.noteCast(now)
 	f.egAttack(st, spec.Name)
@@ -965,12 +983,21 @@ func (f *Fighter) castReady() bool {
 	return f.now().Sub(f.lastCast) >= f.castGap()
 }
 
+// staticOpener is the profile's opener row (Static Field on the Sorceress) for a boss or elite: the row names the skill
+// and its condition; a field it leaves out keeps the combat.static* knob.
 func (f *Fighter) staticOpener(p *d2.Player, tg *Target, tr *track) (SkillSpec, bool) {
-	t := f.tune()
-	if !(tg.Elite || tg.Boss) {
+	row := f.profileFor(p).slotRow(SlotOpener)
+	if row == nil || !row.When.TargetOK(tg.Boss, tg.Elite) {
 		return SkillSpec{}, false
 	}
+	t := f.tune()
 	casts, floor, reach := t.StaticCasts, staticFloor(t, p.Difficulty), -1
+	if row.When.MaxCastsPerTarget != nil {
+		casts = *row.When.MaxCastsPerTarget
+	}
+	if v, ok := row.When.LifeAbove(diffNames[p.Difficulty]); ok {
+		floor = v
+	}
 	if r := f.openerRowFor(p, tg); r != nil { // card staticboss: the data row replaces the knob and the skill range
 		if r.Casts != nil {
 			casts = *r.Casts
@@ -990,7 +1017,7 @@ func (f *Fighter) staticOpener(p *d2.Player, tg *Target, tr *track) (SkillSpec, 
 	if tg.Mon != nil && strings.Contains(strings.ToLower(tg.Mon.Key), "bloodraven") && tr.statics >= t.StaticCastsBR {
 		return SkillSpec{}, false
 	}
-	sf, ok := KnownSkills(p, f.cat, f.keys)["Static Field"]
+	sf, ok := KnownSkills(p, f.cat, f.keys)[row.Skill]
 	if !ok || !f.skillUsable(p, sf) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
 		return SkillSpec{}, false
 	}
@@ -1012,10 +1039,25 @@ func (f *Fighter) openerRowFor(p *d2.Player, tg *Target) *OpenerRow {
 	return openerRow(f.profileFor(p), boss)
 }
 
-// fallbackSkill: when every attack is blocked, Static Field still works on cold immunes (plan section 2).
+// fallbackSkill: when every attack is blocked, the profile's fallback row (Static Field for the Sorceress) still works
+// on the cold immunes (plan section 2).
 func (f *Fighter) fallbackSkill(p *d2.Player, tg *Target) (SkillSpec, bool) {
-	sf, ok := KnownSkills(p, f.cat, f.keys)["Static Field"]
-	if !ok || !f.skillUsable(p, sf) || sf.Cost > p.Mana || tg.Immune(sf.Elem) {
+	sf, ok := f.fallbackKnown(p, tg)
+	if !ok || !f.skillUsable(p, sf) || sf.Cost > p.Mana {
+		return SkillSpec{}, false
+	}
+	return sf, true
+}
+
+// fallbackKnown is the fallback row's skill when the hero knows it and the target is not immune to it (mana and
+// cooldown ignored: attackBlocked is about immunity only).
+func (f *Fighter) fallbackKnown(p *d2.Player, tg *Target) (SkillSpec, bool) {
+	row := f.profileFor(p).slotRow(SlotFallback)
+	if row == nil || !row.When.TargetOK(tg.Boss, tg.Elite) {
+		return SkillSpec{}, false
+	}
+	sf, ok := KnownSkills(p, f.cat, f.keys)[row.Skill]
+	if !ok || tg.Immune(sf.Elem) {
 		return SkillSpec{}, false
 	}
 	return sf, true

@@ -1,7 +1,7 @@
 ---
 id: TASK-1653
 title: 'slotwhen: attack-slot conditions as data (boss, crowd, immune fallback)'
-status: To Do
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:47:00Z'
@@ -14,10 +14,9 @@ dependencies: []
 priority: high
 ordinal: 739000
 card: "slotwhen"
-branch: agent/skillcards
+branch: agent/slotwhen
 lane: next
 ship: on
-evidence: docs/research/skill-usage-review-2026-12-04.md
 verified: U
 owns:
   - "internal/delivery/slot.go"
@@ -30,6 +29,10 @@ owns:
   - "docs/combat.md"
 exclusive: []
 contracts: []
+partial: true
+partial_reason: "AC 3: the Static Field range formula is one literal in makeSpec (internal/combat/skills.go), outside this card's owns; fight.go, castfirst.go and affix.go hold no skill name. No Necromancer data row ships (the test row is a band entry in the test); the object form of a band entry is built and tested."
+result: "merged, not verified live. Build-specific data: slots rows on the six Sorceress profiles in classdata/profiles.json (Static Field opener and fallback, Frost Nova crowd 3 within 4); the condition words are generic (internal/delivery/slot.go) and a band entry may carry them for any class. Sorceress decisions pinned by golden digests; default Sorceress buys no new skill."
+evidence: "go test -p 1 ./internal/combat ./internal/delivery (TestSlotDecisionsGoldenColdSorceress, TestNovaDecisionsGoldenColdSorceress, TestBandEntryBossOnlyForTheNecromancer, TestBandEntryConditions, TestSlotRowsValidate)"
 ---
 
 ## Description
@@ -40,8 +43,8 @@ Necromancer-first card: Necromancer needs boss-only curses/attacks (Iron Maiden,
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A band entry is a name or an object with when: targetIs boss or elite, crowdWithin n and radius, targetLifeAbovePct per difficulty, maxCastsPerTarget, onlyWhenBlocked (Kolbot slot idea: boss, trash, immune fallback)
-- [ ] #2 Sorceress profiles carry the Static Field opener, the immune fallback and the Frost Nova crowd cast as rows with today's numbers; knobs combat.staticCasts, staticFloor*, novaManaFloor keep working; the default Sorceress gets no new skills
+- [x] #1 A band entry is a name or an object with when: targetIs boss or elite, crowdWithin n and radius, targetLifeAbovePct per difficulty, maxCastsPerTarget, onlyWhenBlocked (Kolbot slot idea: boss, trash, immune fallback)
+- [x] #2 Sorceress profiles carry the Static Field opener, the immune fallback and the Frost Nova crowd cast as rows with today's numbers; knobs combat.staticCasts, staticFloor*, novaManaFloor keep working; the default Sorceress gets no new skills
 - [ ] #3 No skill name left in fight.go, castfirst.go, affix.go, makeSpec
-- [ ] #4 Golden test: same decisions as today on the cold Sorceress table; second test on a Necromancer or Paladin boss-only attack row; tests written to fail first
+- [x] #4 Golden test: same decisions as today on the cold Sorceress table; second test on a Necromancer or Paladin boss-only attack row; tests written to fail first
 <!-- AC:END -->
