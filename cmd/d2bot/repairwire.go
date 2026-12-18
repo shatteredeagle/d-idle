@@ -3,10 +3,12 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"time"
 
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goldfarm"
 	"d2lod-bot/internal/invdesk"
 	"d2lod-bot/internal/repair"
@@ -121,13 +123,22 @@ func (r *runnerRef) estimate() int {
 	return tw.RepairEstimate(s)
 }
 
+// repairPreset is bot.presetRepair as withGearPolicy or applyRunPresets last saw it (0: follow D2BOT_RUN); the town is
+// wired once, so the mode is read then.
+var repairPreset atomic.Int64
+
+// repairGated reports whether the town takes the player's repair controller (the app path) and not the legacy durability rule.
+func repairGated() bool {
+	return env.PresetApp(int(repairPreset.Load()), os.Getenv("D2BOT_RUN") != "")
+}
+
 // wireRepair gives the town its gate and the controller its readings once the town exists.
 func wireRepair(ref *runnerRef, tw *town.Town) {
 	if ref == nil || ref.rep == nil || tw == nil {
 		return
 	}
 	ref.tw.Store(tw)
-	if os.Getenv("D2BOT_RUN") == "" {
+	if repairGated() {
 		tw.SetRepairGate(ref.rep)
 	}
 }

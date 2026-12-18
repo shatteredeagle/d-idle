@@ -5,14 +5,20 @@ import (
 	"strings"
 	"sync"
 
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/task"
 )
 
-// withQuestGivers opts a campaign into town visits to quest givers (docs/quest-givers.md, internal/task/givers.go). On by
-// default for the player's game; off in a named run (D2BOT_RUN: gates and soaks keep today's plan) and with
-// D2BOT_QUEST_GIVERS=0. The live part is U.
+// questGiversOn: the visits are on for the player's game, off in a named run (D2BOT_RUN: gates and soaks keep today's plan)
+// unless bot.presetGivers says 1, and off with D2BOT_QUEST_GIVERS=0.
+func (r *Runner) questGiversOn() bool {
+	return env.PresetApp(r.e.Tune.Bot.PresetGivers, os.Getenv("D2BOT_RUN") != "") && os.Getenv("D2BOT_QUEST_GIVERS") != "0"
+}
+
+// withQuestGivers opts a campaign into town visits to quest givers (docs/quest-givers.md, internal/task/givers.go) when
+// questGiversOn says so. The live part is U.
 func (r *Runner) withQuestGivers(c *task.Campaign) *task.Campaign {
-	if os.Getenv("D2BOT_RUN") != "" || os.Getenv("D2BOT_QUEST_GIVERS") == "0" {
+	if !r.questGiversOn() {
 		return c
 	}
 	gt, err := task.ShippedGivers()
