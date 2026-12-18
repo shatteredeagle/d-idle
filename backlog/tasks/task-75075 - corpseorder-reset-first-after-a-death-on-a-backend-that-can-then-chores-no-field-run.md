@@ -1,10 +1,13 @@
 ---
 id: TASK-75075
-title: 'corpseorder: reset first after a death on a backend that can, then chores, no field run'
-status: Proposed
+title: >-
+  corpseorder: reset first after a death on a backend that can, then chores, no
+  field run
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:41:00Z'
+updated_date: '2026-12-18T20:36:00Z'
 labels:
   - bot
   - bot-fix
