@@ -164,6 +164,7 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
+| lifereenter | proposed | - | `internal/bot/invariants.go`<br>`internal/bot/invariants_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -220,6 +221,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cd1db3743 12-18 07:03 `Merge agent/lifereenter: Merge branch 'main' into lifereenter` (lifereenter)
+- 2b7c309f0 12-18 07:01 `Merge branch 'main' into lifereenter` (-)
 - 623a4ee65 12-18 06:51 `Merge agent/dmgresult: dmgresult: Paladin dmgunits six-pair result record` (dmgresult)
 - 53ec6afbd 12-18 05:18 `Merge agent/presetreach: Merge branch 'main' into presetreach` (presetreach)
 - 1871b8203 12-18 05:16 `Merge branch 'main' into presetreach` (-)
@@ -228,6 +231,4 @@
 - 1563ad5ef 12-18 04:44 `Merge agent/board-1218f: Merge branch 'main' into board-1218f` (board-1218f)
 - eb3486092 12-18 04:42 `Merge branch 'main' into board-1218f` (-)
 - b7cbf591b 12-18 04:31 `Merge agent/d2botgc2: Merge branch 'main' into d2botgc2` (d2botgc2)
-- 46c35e54b 12-18 04:31 `Merge agent/runswitch: Merge branch 'main' into runswitch` (runswitch)
-- bc693189e 12-18 04:29 `Merge branch 'main' into d2botgc2` (-)
 <!-- statusgen:end -->
