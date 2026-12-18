@@ -229,7 +229,7 @@ func (f *Fighter) planMinion(snap *d2.Snapshot, pr *Profile, inFight, allowWalk 
 			if !ok {
 				continue
 			}
-			if s.Key == "" && p.RightSkill != s.ID {
+			if !f.skillUsable(p, s) {
 				refused = holdUnbound
 				continue
 			}
@@ -436,7 +436,7 @@ func (f *Fighter) oldMinionPick(snap *d2.Snapshot, inFight, allowWalk bool) stri
 	known := KnownSkills(p, f.cat, f.keys)
 	for _, g := range f.profileFor(p).minionParams().groupsAfterFight() {
 		for _, name := range g.Skills {
-			if sp, ok := known[name]; ok && (sp.Key != "" || p.RightSkill == sp.ID) && sp.Cost <= p.Mana-p.MaxMana/10 {
+			if sp, ok := known[name]; ok && f.skillUsable(p, sp) && sp.Cost <= p.Mana-p.MaxMana/10 {
 				return sp.Name
 			}
 		}

@@ -106,7 +106,7 @@ func (f *Fighter) novaTick(snap *d2.Snapshot, st *fightState) (bool, error) {
 		return false, nil
 	}
 	nova, ok := KnownSkills(p, f.cat, f.keys)["Frost Nova"]
-	if !ok || (nova.Key == "" && p.RightSkill != nova.ID) || nova.Cost > p.Mana || p.Mana < f.tune().NovaManaFloor {
+	if !ok || !f.skillUsable(p, nova) || nova.Cost > p.Mana || p.Mana < f.tune().NovaManaFloor {
 		return false, nil
 	}
 	n := 0
