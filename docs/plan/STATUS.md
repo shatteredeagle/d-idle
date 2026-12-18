@@ -167,6 +167,7 @@
 | d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | fbloops | proposed | - | `docs/probes/fable-review-fbloops-2026-12-18.md` | - |
+| fbsafety | proposed | - | `docs/probes/fable-review-fbsafety-2026-12-18.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -223,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 8916c865a 12-18 10:05 `Merge agent/fbsafety: Merge branch 'main' into fbsafety` (fbsafety)
+- e7e7e67d8 12-18 10:01 `Merge branch 'main' into fbsafety` (-)
 - c8c0f2041 12-18 10:00 `Merge agent/fbloops: Merge branch 'main' into fbloops` (fbloops)
 - 49ee94cdb 12-18 09:56 `Merge branch 'main' into fbloops` (-)
 - 10f48cf69 12-18 09:36 `Merge agent/d2botgogc: Merge branch 'main' into d2botgogc` (d2botgogc)
@@ -231,6 +234,4 @@
 - 89c87741b 12-18 09:29 `Merge branch 'main' into d2botgc3` (-)
 - 2dcdf6e59 12-18 09:28 `Merge agent/dlext: Merge branch 'main' into dlext` (dlext)
 - 9dd0a214d 12-18 09:28 `Merge branch 'main' into dlext` (-)
-- 5eb663af5 12-18 09:20 `Merge agent/board-1218g: board-1218g: d2botgogc, d2botgc3, d2botreprof cards` (board-1218g)
-- cd1db3743 12-18 07:03 `Merge agent/lifereenter: Merge branch 'main' into lifereenter` (lifereenter)
 <!-- statusgen:end -->
