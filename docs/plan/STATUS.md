@@ -160,7 +160,7 @@
 | pvpdeath | in-progress | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
-| d2botcpu | queued | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
+| d2botcpu | in-progress | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | portalclick | queued | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go` | - |
