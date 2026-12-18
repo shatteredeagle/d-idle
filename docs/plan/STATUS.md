@@ -172,6 +172,8 @@
 | pacecpu | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
 | sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
+| safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
+| nopotion | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/crowd.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -228,14 +230,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
 - 6f3553347 12-18 10:05 `Merge agent/board-1218h: Merge branch 'main' into board-1218h` (board-1218h)
 - 8916c865a 12-18 10:05 `Merge agent/fbsafety: Merge branch 'main' into fbsafety` (fbsafety)
+- 3874aae42 12-18 10:01 `Merge branch 'main' into board-1218i` (-)
 - 87ab2302b 12-18 10:01 `Merge branch 'main' into board-1218h` (-)
 - e7e7e67d8 12-18 10:01 `Merge branch 'main' into fbsafety` (-)
 - c8c0f2041 12-18 10:00 `Merge agent/fbloops: Merge branch 'main' into fbloops` (fbloops)
 - 49ee94cdb 12-18 09:56 `Merge branch 'main' into fbloops` (-)
 - 10f48cf69 12-18 09:36 `Merge agent/d2botgogc: Merge branch 'main' into d2botgogc` (d2botgogc)
 - 9c3729c63 12-18 09:34 `Merge branch 'main' into d2botgogc` (-)
-- f57f7a49c 12-18 09:30 `Merge agent/d2botgc3: Merge branch 'main' into d2botgc3` (d2botgc3)
-- 89c87741b 12-18 09:29 `Merge branch 'main' into d2botgc3` (-)
 <!-- statusgen:end -->
