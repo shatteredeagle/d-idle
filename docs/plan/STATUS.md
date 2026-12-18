@@ -158,14 +158,13 @@
 | sr-p5-proof | proposed | - | `docs/probes/sr-p5-proof.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | sr-p6-split | proposed | - | `docs/probes/sr-p6-split.md` | `fork-branch:scenario-runner`<br>`d2d-lab-binary` |
 | detmb | proposed | - | `docs/probes/detmb-monster-block-r4.md` | `d2d-lab-binary` |
-| pvpdeath | proposed | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
+| pvpdeath | queued | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
 | posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
 | auraA | proposed | - | `internal/combat/aura.go`<br>`internal/combat/aurad2d_test.go` | - |
 | drinkC | proposed | - | `internal/env/tuning_combat.go`<br>`docs/knobs.md`<br>`internal/env/drinkc_test.go`<br>`internal/combat/bandhealth_test.go` | - |
-| skillkey | proposed | - | `internal/combat` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -222,14 +221,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 607fa2779 12-17 19:58 `Merge agent/pvpdeath: Merge branch 'main' into pvpdeath` (pvpdeath)
+- 8905e671c 12-17 19:56 `Merge branch 'main' into pvpdeath` (-)
+- 5b7fef695 12-17 19:47 `Merge agent/firebolt: Merge branch 'main' into firebolt` (firebolt)
+- cafd49222 12-17 19:45 `Merge branch 'main' into firebolt` (-)
+- 49d6b3ba9 12-17 19:35 `Merge agent/corpsefix: Merge branch 'main' into corpsefix` (corpsefix)
+- 719b9eed8 12-17 19:32 `Merge branch 'main' into corpsefix` (-)
+- 4ee942379 12-17 19:21 `Merge remote-tracking branch 'origin/main' into agent/corpsefix` (-)
 - dde89c491 12-17 19:18 `Merge agent/skillkey: Merge branch 'main' into skillkey` (skillkey)
 - 4de40b716 12-17 19:16 `Merge branch 'main' into skillkey` (-)
 - 791785208 12-17 19:10 `Merge agent/drinkC: Merge branch 'main' into drinkC` (drinkC)
-- 14c28f8fe 12-17 19:08 `Merge branch 'main' into drinkC` (-)
-- ea21d4979 12-17 19:07 `Merge remote-tracking branch 'origin/main' into agent/skillkey` (-)
-- a4da05451 12-17 19:01 `Merge agent/auraA: Merge branch 'main' into auraA` (auraA)
-- 2e142735a 12-17 19:00 `Merge branch 'main' into auraA` (-)
-- 986f6bccc 12-17 18:58 `Merge agent/gearB: Merge branch 'main' into gearB` (gearB)
-- d76544164 12-17 18:58 `Merge agent/board-decindep: Merge branch 'main' into board-decindep` (board-decindep)
-- e82ba6b7c 12-17 18:58 `Merge agent/decompscope: Merge branch 'main' into decompscope` (decompscope)
 <!-- statusgen:end -->
