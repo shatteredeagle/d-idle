@@ -1,0 +1,38 @@
+---
+id: TASK-75010
+title: 'seedspal2: register Paladin spare seeds 6160-6169'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T01:12:00Z'
+labels:
+  - bot
+  - chore
+  - lane-lab
+dependencies: []
+priority: high
+ordinal: 68991000
+card: "seedspal2"
+no_milestone: "owner order SL alignment 2026-12-17"
+branch: agent/seeds-pal2
+lane: now
+verified: U
+owns:
+  - "data/seeds/heldout.d/andyrecert.json"
+  - "internal/scenario/runlabel_spare_test.go"
+exclusive: []
+contracts: []
+result: "Paladin spare seeds 6160-6169 added to andyrecert_g1.spare_seeds and andyrecert_g1_spares.seeds (identical lists); label test asserts all registered, 6170 not. Not verified live."
+evidence: "go test -p 1  ./internal/scenario -run RunLabel|SeedListed|Spare ok; go vet and GOOS=windows go vet ok"
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Replication of the first earned Paladin Andariel kill.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [x] #1 seeds 6160-6169 registered both ways; label test passes
+<!-- AC:END -->
