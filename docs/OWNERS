@@ -210,6 +210,7 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  corpseorder
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  sleconloot
@@ -261,7 +262,6 @@ docs/probes/sr-next.md  live-agent  srnext
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
-docs/probes/sr-p5-t6-divergence.md  live-agent  srt6
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
@@ -291,7 +291,13 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/death.go  credit-runner  corpseolder
+internal/bot/death.go  credit-runner  corpseorder
+internal/bot/death_test.go  credit-runner  corpseolder
+internal/bot/death_test.go  credit-runner  corpseorder
 internal/bot/failfight.go  credit-runner  nestedclear
+internal/bot/failfight_test.go  credit-runner  softleave2
+internal/bot/fakes_test.go  credit-runner  softleave2
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/goal.go  credit-runner  sellonce
 internal/bot/loop.go  credit-runner  replanboard
@@ -322,6 +328,7 @@ internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/fight.go  credit-runner  nestedclear
+internal/combat/hard.go  credit-runner  softleave2
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
@@ -338,6 +345,7 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/tuning_boss.go  credit-runner  stage2
+internal/env/tuning_bot.go  credit-runner  corpseorder
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  mercplayer
@@ -388,6 +396,8 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
+tools/provingground/andyrecert.sh  credit-runner  slotclean
+tools/provingground/andyrecert_drain_test.sh  credit-runner  slotclean
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
