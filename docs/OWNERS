@@ -187,13 +187,8 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/darklaunch/boss.andarielGateFromPlan.json  credit-runner  dlext
-data/darklaunch/combat.standOK.json  credit-runner  dlext
-data/darklaunch/loot.rulesEngineLate.json  credit-runner  dlext
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
-data/darklaunch/town.plan.json  credit-runner  dlext
-data/darklaunch/town.tripMaxPerHour.json  credit-runner  dlext
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
 data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/unlocks/automations.json  credit-runner  mercplayer
