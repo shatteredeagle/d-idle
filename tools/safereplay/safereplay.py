@@ -194,7 +194,8 @@ def pct(xs, p):
 
 def summary(d):
     deaths, trips = read(d, 'deaths.tsv'), read(d, 'trips.tsv')
-    refs, fights = read(d, 'refusals.tsv'), read(d, 'fights.tsv')
+    refs = read(d, 'refusals.tsv')
+    fights = read(d, 'fights.tsv') if os.path.exists(os.path.join(d, 'fights.tsv')) else []
     n = len(deaths)
     print('deaths', n, 'runs', len({(x['arm'], x['run']) for x in deaths}))
     def col(c):
@@ -248,7 +249,8 @@ def summary(d):
         s, dmg = num(x['sec']), num(x['damage'])
         if s and dmg:
             fr.append(dmg / s)
-    print('fights', len(fights), 'damage per second per fight with damage (points): median %.1f p75 %.1f p90 %.1f' % (med(fr), pct(fr, .75), pct(fr, .9)))
+    if fights:
+      print('fights', len(fights), 'damage per second per fight with damage (points): median %.1f p75 %.1f p90 %.1f' % (med(fr), pct(fr, .75), pct(fr, .9)))
 
 def main(argv):
     if len(argv) >= 3 and argv[1] == 'summary':
