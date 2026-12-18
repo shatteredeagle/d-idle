@@ -160,6 +160,7 @@
 | pvpdeath | in-progress | - | `docs/research/pr-pvp-death-penalty-evidence-pack.md` | - |
 | sr-p3b-hashfix | proposed | - | `docs/probes/sr-p3b-hashfix.md` | `fork-branch:scenario-runner` |
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
+| sorcattack | proposed | - | `internal/combat` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -216,6 +217,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6f04f10dd 12-17 21:34 `Merge agent/sorcattack: TASK-75014 sorcattack: card result` (sorcattack)
 - 0baa199dc 12-17 20:46 `Merge agent/pvpdeath2: pvpdeath2: pack phase 2 and the PR body draft (PROOF incomplete)` (pvpdeath2)
 - 5ec29cb04 12-17 20:39 `Merge agent/board-slmet: Merge branch 'main' into board-slmet` (board-slmet)
 - e542dc672 12-17 20:35 `Merge branch 'main' into board-slmet` (-)
@@ -225,5 +227,4 @@
 - 34c9b8aa5 12-17 20:20 `Merge branch 'main' into seeds-pal2` (-)
 - 34c462351 12-17 20:03 `Merge agent/sorcstart: Merge branch 'main' into sorcstart` (sorcstart)
 - da2c58f5e 12-17 20:00 `Merge branch 'main' into sorcstart` (-)
-- 607fa2779 12-17 19:58 `Merge agent/pvpdeath: Merge branch 'main' into pvpdeath` (pvpdeath)
 <!-- statusgen:end -->
