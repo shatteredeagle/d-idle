@@ -166,15 +166,21 @@
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
 | d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
-| fbpipe | proposed | - | `docs/probes/fable-review-fbpipe-2026-12-18.md` | - |
-| fbloops | proposed | - | `docs/probes/fable-review-fbloops-2026-12-18.md` | - |
-| fbsafety | proposed | - | `docs/probes/fable-review-fbsafety-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
 | pacecpu | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
 | sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
-| nopotion | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/crowd.go` | - |
+| nopotion | queued | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/crowd.go` | - |
+| gcfacts | proposed | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
+| memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
+| readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
+| stallwin | queued | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
+| andyzst | queued | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/levelfresh.sh` | - |
+| corpsebook | proposed | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
+| guardexitloop | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
+| softleave | proposed | - | `internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/bot/failfight.go`<br>`internal/combat/softleave_test.go` | - |
+| deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -231,14 +237,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 2c2e16141 12-18 10:06 `Merge agent/fbpipe: Merge branch 'main' into fbpipe` (fbpipe)
-- c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
-- 6f3553347 12-18 10:05 `Merge agent/board-1218h: Merge branch 'main' into board-1218h` (board-1218h)
-- 8916c865a 12-18 10:05 `Merge agent/fbsafety: Merge branch 'main' into fbsafety` (fbsafety)
-- d0ec8527b 12-18 10:01 `Merge branch 'main' into fbpipe` (-)
-- 3874aae42 12-18 10:01 `Merge branch 'main' into board-1218i` (-)
-- 87ab2302b 12-18 10:01 `Merge branch 'main' into board-1218h` (-)
-- e7e7e67d8 12-18 10:01 `Merge branch 'main' into fbsafety` (-)
-- c8c0f2041 12-18 10:00 `Merge agent/fbloops: Merge branch 'main' into fbloops` (fbloops)
-- 49ee94cdb 12-18 09:56 `Merge branch 'main' into fbloops` (-)
+- 1389e9543 12-18 10:39 `Merge agent/sr-p5-proof: Merge branch 'main' into sr-p5-proof` (sr-p5-proof)
+- 65c314c73 12-18 10:39 `Merge agent/board-1218n: Merge branch 'main' into board-1218n` (board-1218n)
+- fc52c9179 12-18 10:37 `Merge branch 'main' into sr-p5-proof` (-)
+- feb931d6f 12-18 10:37 `Merge branch 'main' into board-1218n` (-)
+- d2074bef3 12-18 10:36 `Merge agent/board-1218m: Merge branch 'main' into board-1218m` (board-1218m)
+- be89f1162 12-18 10:34 `Merge branch 'main' into board-1218m` (-)
+- ed843944e 12-18 10:33 `Merge agent/stallwin: Merge branch 'main' into stallwin` (stallwin)
+- db48cdc3e 12-18 10:31 `Merge branch 'main' into stallwin` (-)
+- dad648a4c 12-18 10:18 `Merge agent/replanboard: Merge branch 'main' into replanboard` (replanboard)
+- f35b7b515 12-18 10:16 `Merge branch 'main' into replanboard` (-)
 <!-- statusgen:end -->

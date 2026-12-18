@@ -1,0 +1,38 @@
+---
+id: TASK-75064
+title: 'guardexitloop: no return into a guarded zone without the kit, and a bounded guard exit'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T15:00:00Z'
+labels:
+  - bot
+  - bug
+  - lane-bot
+milestone: m-21
+dependencies: []
+priority: medium
+ordinal: 69015000
+card: "guardexitloop"
+branch: agent/guardexitloop
+lane: next
+verified: U
+owns:
+  - "internal/bot/tripreturn.go"
+  - "internal/bot/routeguard.go"
+  - "internal/bot/tripreturn_test.go"
+  - "internal/bot/routeguard_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+From docs/probes/fable-review-fbrecover-2026-12-18.md (review D, branch agent/fbrecover). Finding 4 (V): the hero is back in a guarded zone with no scroll and the way out is a shut door: 347 guard exits, 314 failed (routeguard.go:403-433). Acceptance: (1) a trip whose return zone equals the zone left and is refused by the route guard for the kit does not take the portal back; two-class test; (2) after two failed guard exits with nothing hostile near the hero leaves and re-enters the game, logged once; (3) lab check named: 'action failed what=guard exit' per run.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 no return without kit, bounded guard exit, two-class test
+<!-- AC:END -->

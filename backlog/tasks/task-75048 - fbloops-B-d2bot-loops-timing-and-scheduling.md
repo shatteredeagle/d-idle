@@ -1,10 +1,11 @@
 ---
 id: TASK-75048
 title: 'fbloops: B: d2bot loops, timing and scheduling'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:41:00Z'
+updated_date: '2026-12-18T15:15:00Z'
 labels:
   - docs
   - research

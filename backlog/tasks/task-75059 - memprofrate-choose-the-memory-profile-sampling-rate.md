@@ -1,0 +1,37 @@
+---
+id: TASK-75059
+title: 'memprofrate: choose the memory-profile sampling rate'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-18T14:58:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-bot
+milestone: m-21
+dependencies: []
+priority: high
+ordinal: 69015000
+card: "memprofrate"
+branch: agent/memprofrate
+lane: next
+verified: U
+owns:
+  - "cmd/d2bot/main.go"
+  - "cmd/d2bot/heapguard.go"
+  - "cmd/d2bot/heapguard_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+From docs/probes/fable-review-fbpipe-2026-12-18.md (review A, branch agent/fbpipe). Card 2 (start after gcfacts is on main): mProf_Flush is the memory-profile bucket walk each GC cycle (7x growth, 2.8 s to 20 s per 60 s window). Set runtime.MemProfileRate before the first goroutine starts to a sampling rate that keeps the heap guard's heap profile usable (its runaway test must still pass); pick the rate by measurement: quote the mProf_Flush share and BuckHashSys at process minute 1 and minute 25 before and after (gcfacts line). A rate of 0 empties the heap guard's profile: only with the owner's explicit yes. Not a play change, no dark launch.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 rate set at start, heap guard runaway test passes, mProf_Flush and BuckHashSys before/after
+<!-- AC:END -->

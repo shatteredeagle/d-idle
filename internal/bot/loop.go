@@ -1284,6 +1284,13 @@ func (r *Runner) guardOnce(ctx context.Context, cancel context.CancelCauseFunc, 
 		}
 		if why := r.replanCause(snap, st); why != "" && !r.heldReplan(why, snap, st) {
 			r.e.Log.Info("action cancelled: re-plan", "why", why, "area", snap.Player.Area, "level", snap.Player.Level)
+			if why == "character level changed" {
+				// target() refreshes stepLevel only on its own paths; the board and hold paths return before it, so
+				// stamp it here and the level-up cancels once, not on every guard look (fable review fbloops, finding 2).
+				r.obMu.Lock()
+				r.ob.stepLevel = snap.Player.Level
+				r.obMu.Unlock()
+			}
 			cancel(errReplan)
 			return true
 		}

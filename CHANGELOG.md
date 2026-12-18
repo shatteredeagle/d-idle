@@ -46,6 +46,16 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into sr-p5-proof <!--sg:agent/sr-p5-proof-->
+- Merge branch 'main' into board-1218n <!--sg:agent/board-1218n-->
+- Merge branch 'main' into board-1218m <!--sg:agent/board-1218m-->
+- Merge branch 'main' into stallwin <!--sg:agent/stallwin-->
+- Merge branch 'main' into replanboard <!--sg:agent/replanboard-->
+- Merge branch 'main' into board-1218l <!--sg:agent/board-1218l-->
+- Merge branch 'main' into fbrecover <!--sg:agent/fbrecover-->
+- Merge branch 'main' into board-1218k <!--sg:agent/board-1218k-->
+- Merge branch 'main' into fblab <!--sg:agent/fblab-->
+- Merge branch 'main' into board-1218j <!--sg:agent/board-1218j-->
 - Merge branch 'main' into fbpipe <!--sg:agent/fbpipe-->
 - Merge branch 'main' into board-1218i <!--sg:agent/board-1218i-->
 - Merge branch 'main' into board-1218h <!--sg:agent/board-1218h-->
