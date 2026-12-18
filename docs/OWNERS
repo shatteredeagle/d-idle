@@ -148,7 +148,6 @@ backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-AD
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
-cmd/d2bot/behaviors.go  credit-runner  d2botgc3
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
@@ -317,8 +316,6 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
-internal/d2dcombat/rig.go  credit-runner  d2botgc3
-internal/d2dcombat/rig_test.go  credit-runner  d2botgc3
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
