@@ -106,8 +106,8 @@ type BotTuning struct {
 	// when the Go heap in use passes this many MB (G1 attempt 16: a runaway took 28 GB in 30 s and the OOM killer ended
 	// the process). The Go GC also gets a soft limit 25 percent above it. 0 = off.
 	HeapLimitMB int
-	// GCPercent: Go GC target percent, applied once at d2bot start (applyGCPercent in cmd/d2bot/heapguard.go). 100 is
-	// the Go default (no change); the heap guard's soft memory limit stays the ceiling. Card d2botgogc.
+	// GCPercent: Go GC target percent, applied once at d2bot start (applyGCPercent in cmd/d2bot/heapguard.go). Go's own default is 100; ours is 200 (card gcdefault);
+	// the heap guard's soft memory limit stays the ceiling. Card d2botgogc.
 	GCPercent int
 	// FailsafeRung3Max: leave/re-enter cycles (failsafe ladder rung 3) per progress window before the ladder goes to the
 	// pause rung (0 = unbounded). FailsafePauseMaxSec caps the doubling pause of that rung.
@@ -210,7 +210,7 @@ func DefaultBotTuning() BotTuning {
 		LevelMargin: 0, LeaveSlack: 0, CorpseRetries: 3, PortalSettleMs: 600, ClearRadius: 30, ExploredPct: 100, FarmResetPct: 85, FarmResetCooldownMin: 5, LootShadow: 1, YieldRoundSec: 4, YieldStaleRounds: 4, YieldMaxRounds: 15, HoldEngaged: 1, EngageHoldMaxSec: 120, ReflexDrink: 1, ReflexDeadlineMs: 1000, FieldPauseWatch: 1,
 		CorpseValueMin: 1000, SpiralDeaths: 4, SpiralMinutes: 15, DangerBanMin: 20, StarterBanMin: 3, QuestBlockedFarmMin: 10, ParkAfter: 2, ParkMinutes: 15, RepeatSiteBanMin: 30, RepeatSiteEscalate: 0, RepeatSiteWindowMin: 30, RepeatSiteGapSec: 180, CorpseMinValue: 50, CorpseReachLvl: 2, CorpseSpotTries: 3, NavSkipSec: 150, NoExitCoolSec: 20, FailFightN: 3, NavStallReplans: 1, NavStallRadius: 15, AreaIdleSec: 60, StallWarnMin: 30, StallExitMin: 30, TownStallMin: 10, TownLoopTrips: 3, PauseDeathsPerHour: 8, PauseCapMin: 60, StalePackHostiles: 4, StalePackMinutes: 10, StalePackMinHP: 5, StalePackMinTier: 2, PotionBurstN: 5, PotionBurstSec: 20, PotionBurstHostiles: 3, PovertyTier: 0, GoldFloor: 2000,
 		PointsRetrySec: 30, GearCheckSec: 60, GearMinGold: 150, GearBudgetPct: 70, GearReserve: 100,
-		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 100, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
+		SellMinItems: 4, DifficultyBanMin: 60, SavePointMin: 20, SaveAtSplit: 1, SavePointInPlace: 0, SavePointCapMin: 0, SavePointRiskPct: 0, HeapLimitMB: 4096, GCPercent: 200, FailsafeRung3Max: 6, FailsafePauseMaxSec: 3600, FlailMoves: 6, FlailWindowMin: 10, FlailHoldMin: 5,
 		Invariants: 1, TypedOutcome: 1, ArbiterDwellSec: 120, ArbiterTravelSec: 600, ArbiterLogGapSec: 60, ArbiterControl: 0, ArbiterFamilies: 3,
 		Rung3WindowMax: 3, Rung3WindowMin: 20, DroughtMin: 8, EmptyFieldSec: 150, ClearIdleMin: 3, NoPortalWaitSec: 20, PortalRetryWaitSec: 3, CheckpointEnable: 0, CheckpointMinLifePct: 80, CheckpointRetreatPct: 40, CheckpointGapSec: 60, CheckpointMinScrolls: 2, CheckpointSafeRadius: 30, CheckpointEntryDist: 40, CheckpointReach: 60, CheckpointArrivalHostiles: 4, DroughtStage2Min: 2, DroughtSlowMin: 10, DroughtSlowKills: 3, DroughtSlowMaxLevel: 10, FreshAfterRecoverySec: 180, RecoveryDryMin: 5, RecoveryDryKills: 5, RecoveryDrySkipMin: 15,
 		ZoneDial: 1, PortalCastMs: 3000, PortalWalkMs: 3000, PortalHitMs: 700, PortalLifePct: 50,
@@ -382,8 +382,8 @@ func botKnobs() []Knob {
 			Desc: "[dark-launch] Adaptive spacing: from bot.savePointMin the save point waits while the xp at risk is under this percent of the current level's xp span, until bot.savePointCapMin. 0 is off."},
 		{Key: "bot.heapLimitMB", Label: "Heap guard limit", Unit: "MB", Default: 4096, Min: 0, Max: 8192, NoHandicap: true,
 			Desc: "Go heap in use above which d2bot writes a heap profile and exits for a supervisor restart (a runaway allocation would otherwise end in the OOM killer); the GC gets a soft limit 25 percent above it. 0 is off. Normal runs use under 100 MB."},
-		{Key: "bot.gcPercent", Label: "GC target percent", Unit: "%", Default: 100, Min: 50, Max: 800, NoHandicap: true,
-			Desc: "Go garbage-collector target percent applied once when d2bot starts (debug.SetGCPercent). 100 is Go's default and changes nothing; a higher value trades resident memory for less GC CPU (GC mark workers were 39 to 46 percent of d2bot samples, docs/probes/d2bot-gogc-2026-12-18.md). The heap guard's soft memory limit (bot.heapLimitMB) stays the ceiling. A GOGC environment variable is overridden."},
+		{Key: "bot.gcPercent", Label: "GC target percent", Unit: "%", Default: 200, Min: 50, Max: 800, NoHandicap: true,
+			Desc: "Go garbage-collector target percent applied once when d2bot starts (debug.SetGCPercent). Go's own default is 100; 200 is ours (live pair 2026-12-18: 20 percent less CPU per game hour, half the GC cycles, about 34 MB more resident memory); a higher value trades resident memory for less GC CPU (GC mark workers were 39 to 46 percent of d2bot samples, docs/probes/d2bot-gogc-2026-12-18.md). The heap guard's soft memory limit (bot.heapLimitMB) stays the ceiling. A GOGC environment variable is overridden."},
 		{Key: "bot.failsafeRung3Max", Label: "Failsafe re-entry cap", Unit: "count", Default: 6, Min: 0, Max: 50, NoHandicap: true,
 			Desc: "Leave-and-re-enter cycles of failsafe ladder rung 3 allowed without real progress (XP, kills, levels) before the ladder skips to the pause rung. 0 is unbounded."},
 		{Key: "bot.rung3WindowMax", Label: "Re-entry burst cap", Unit: "count", Default: 3, Min: 0, Max: 20, NoHandicap: true,
