@@ -384,6 +384,9 @@ lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/cfgpin_check.sh  credit-runner  cfgpincheck
+tools/ci/check.sh  credit-runner  cfgpincheck
+tools/ci/test_cfgpin_check.sh  credit-runner  cfgpincheck
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing

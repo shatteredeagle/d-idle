@@ -172,6 +172,7 @@
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -228,6 +229,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 79893158e 12-18 16:03 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
+- a2e860502 12-18 15:56 `Merge branch 'main' into cfgpincheck` (-)
 - bb9adbed0 12-18 15:50 `Merge agent/deathholdfarm: Merge branch 'main' into deathholdfarm` (deathholdfarm)
 - dba786546 12-18 15:48 `Merge branch 'main' into deathholdfarm` (-)
 - 445f6c709 12-18 15:25 `Merge agent/corpseolder: Merge branch 'main' into corpseolder` (corpseolder)
@@ -236,6 +239,4 @@
 - 8316dbe12 12-18 15:17 `Merge agent/tablecover: Merge branch 'main' into tablecover` (tablecover)
 - 646bd97ef 12-18 15:16 `Merge branch 'main' into tablecover` (-)
 - 06411e834 12-18 15:04 `Merge agent/corpseorder: Merge branch 'main' into corpseorder` (corpseorder)
-- 2b21dd1a4 12-18 15:03 `Merge branch 'main' into corpseorder` (-)
-- fa5b25846 12-18 14:53 `Merge remote-tracking branch 'origin/main' into agent/corpseorder` (-)
 <!-- statusgen:end -->
