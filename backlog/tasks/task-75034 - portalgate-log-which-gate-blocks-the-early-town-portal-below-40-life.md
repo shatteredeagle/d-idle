@@ -21,6 +21,8 @@ owns:
   - "internal/combat/"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Fighter.Safety logs `combat early portal skipped gate=<not-in-fight|staged|portal-backoff|no-portal-scroll|cast-blocked|earlier-rule> life=<pct> scrolls=<n> action=<a>` once per reason per 8 s when life is under combat.portalEarlyPct and the rule did not answer TownPortal; decisions unchanged. The rule fires in an in-radius fight with a scroll for Paladin and Sorceress (the cast guard blocks it with 3 adjacent hostiles, which is by design, not a gate bug). Earned run: grep the GQ Andariel log for 'early portal skipped' and read the gate counts."
+evidence: "go test -count=1 -run EarlyPortalGate ./internal/combat (TestEarlyPortalGateLines, two builds); preflight line in the report"
 ---
 
 ## Description
@@ -31,6 +33,6 @@ From lane-bot's read of 374 Sorceress deaths (GK, GL, GS, GT): combat.portalEarl
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one rate-limited log line names the blocking gate
-- [ ] #2 test for two builds: rule fires in a nav yield fight with a scroll
+- [x] #1 one rate-limited log line names the blocking gate
+- [x] #2 test for two builds: rule fires in a nav yield fight with a scroll
 <!-- AC:END -->
