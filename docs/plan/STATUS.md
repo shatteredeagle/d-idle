@@ -239,14 +239,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5b6c8d4e2 12-18 12:19 `Merge agent/guardexitloop: Merge branch 'main' into guardexitloop` (guardexitloop)
+- df52cb04f 12-18 12:17 `Merge branch 'main' into guardexitloop` (-)
 - cdaaf9317 12-18 12:11 `Merge agent/lockstepalloc: Merge branch 'main' into lockstepalloc` (lockstepalloc)
 - 9b6622ba4 12-18 12:11 `Merge agent/gcfacts: Merge branch 'main' into gcfacts` (gcfacts)
 - 10e6a535a 12-18 12:08 `Merge branch 'main' into lockstepalloc` (-)
 - 29e790138 12-18 12:08 `Merge branch 'main' into gcfacts` (-)
+- 400b74d92 12-18 12:08 `Merge remote-tracking branch 'origin/main' into agent/guardexitloop` (-)
 - 3f1ea4ef4 12-18 12:04 `Merge agent/pacecpu: Merge branch 'main' into pacecpu` (pacecpu)
 - 0c95325ad 12-18 12:03 `Merge branch 'main' into pacecpu` (-)
 - f21da02ff 12-18 11:53 `Merge remote-tracking branch 'origin/main' into agent/lockstepalloc` (-)
-- f90f9a907 12-18 11:51 `Merge agent/board-1218q: Merge branch 'main' into board-1218q` (board-1218q)
-- d28c1b1b9 12-18 11:50 `Merge branch 'main' into board-1218q` (-)
-- 41ffc8544 12-18 11:34 `Merge branch 'main' into pacecpu` (-)
 <!-- statusgen:end -->
