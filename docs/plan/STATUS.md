@@ -237,7 +237,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- da3afd6e6 12-18 10:43 `Merge agent/andyzst: Merge branch 'main' into andyzst` (andyzst)
 - 7d036a1f7 12-18 10:43 `Merge agent/nopotion: Merge branch 'main' into nopotion` (nopotion)
+- 7d7f1ebae 12-18 10:41 `Merge branch 'main' into andyzst` (-)
 - c15deded1 12-18 10:41 `Merge branch 'main' into nopotion` (-)
 - 1389e9543 12-18 10:39 `Merge agent/sr-p5-proof: Merge branch 'main' into sr-p5-proof` (sr-p5-proof)
 - 65c314c73 12-18 10:39 `Merge agent/board-1218n: Merge branch 'main' into board-1218n` (board-1218n)
@@ -245,6 +247,4 @@
 - feb931d6f 12-18 10:37 `Merge branch 'main' into board-1218n` (-)
 - d2074bef3 12-18 10:36 `Merge agent/board-1218m: Merge branch 'main' into board-1218m` (board-1218m)
 - be89f1162 12-18 10:34 `Merge branch 'main' into board-1218m` (-)
-- ed843944e 12-18 10:33 `Merge agent/stallwin: Merge branch 'main' into stallwin` (stallwin)
-- db48cdc3e 12-18 10:31 `Merge branch 'main' into stallwin` (-)
 <!-- statusgen:end -->
