@@ -10,7 +10,10 @@ import (
 	"runtime/debug"
 	"runtime/pprof"
 	"sort"
+	"sync/atomic"
 	"time"
+
+	"d2lod-bot/internal/env"
 )
 
 // exitHeap is the exit code of the heap guard: the supervisor restarts it like any panic storm (supervise.go).
@@ -36,6 +39,7 @@ type heapGuard struct {
 	exit    func(code int)
 	soft    func(bytes int64) // debug.SetMemoryLimit
 	softMB  int
+	facts   *gcFacts // the once-a-minute GC line (card gcfacts); nil in tests
 }
 
 func newHeapGuard(log *slog.Logger, limitMB func() int, dir string) *heapGuard {
@@ -57,6 +61,9 @@ func newHeapGuard(log *slog.Logger, limitMB func() int, dir string) *heapGuard {
 
 // check reports whether the guard fired.
 func (g *heapGuard) check() bool {
+	if g.facts != nil {
+		g.facts.sample(g.now())
+	}
 	limit := g.limitMB()
 	if limit <= 0 {
 		return false
@@ -139,4 +146,73 @@ func applyGCPercent(pct int) (prev int, applied bool) {
 		return 0, false
 	}
 	return debug.SetGCPercent(pct), true
+}
+
+const gcFactsEvery = time.Minute
+
+// gcPercentNow is the GC percent in force; the minute line quotes it so a log shows which setting a window ran with.
+var gcPercentNow atomic.Int64
+
+// knobValuer is the part of bot.Tuner that names where a knob's live value comes from.
+type knobValuer interface {
+	Value(key string) (float64, string, error)
+}
+
+// startGCPercent applies knob bot.gcPercent once and logs it once: previous, applied, source. Call it after the tuner
+// has merged the row, D2SCEN_KNOBS and tuning.json layers (right after applyRunPresets): at the old call site in
+// runLive the d2d lab path never reached it, so the knob did nothing there. Source is the tuner's: "default", "profile",
+// "overlay", "config" or "dashboard" (the saved tuning.json, which is where the runner puts a row's knobs).
+func startGCPercent(log *slog.Logger, tune *env.Tuning, tuner knobValuer) {
+	src := "default"
+	if tuner != nil {
+		if _, s, err := tuner.Value("bot.gcPercent"); err == nil {
+			src = s
+		}
+	}
+	prev, applied := applyGCPercent(tune.Bot.GCPercent)
+	if !applied {
+		prev = debug.SetGCPercent(-1) // read the current value without changing it
+		debug.SetGCPercent(prev)
+	}
+	now := prev
+	if applied {
+		now = tune.Bot.GCPercent
+	}
+	gcPercentNow.Store(int64(now))
+	_, gogcEnv := os.LookupEnv("GOGC")
+	log.Info("gc percent", "prev", prev, "applied", applied, "percent", now, "source", src, "gogcEnv", gogcEnv)
+}
+
+// gcFacts logs one line a minute with deltas of the runtime's GC counters (card gcfacts): the bucket table
+// (BuckHashSys) is what mProf_Flush walks inside every GC cycle. It piggybacks on the heap guard's loop, no ticker.
+type gcFacts struct {
+	log  *slog.Logger
+	read func(*runtime.MemStats)
+	pct  func() int
+	last time.Time
+	prev runtime.MemStats
+	have bool
+}
+
+func newGCFacts(log *slog.Logger) *gcFacts {
+	return &gcFacts{log: log, read: runtime.ReadMemStats, pct: func() int { return int(gcPercentNow.Load()) }}
+}
+
+// sample logs when a minute has passed since the last line; the first call only records the baseline.
+func (f *gcFacts) sample(now time.Time) {
+	if !f.have {
+		f.read(&f.prev)
+		f.last, f.have = now, true
+		return
+	}
+	if now.Sub(f.last) < gcFactsEvery {
+		return
+	}
+	var m runtime.MemStats
+	f.read(&m)
+	f.log.Info("gcfacts", "gcCycles", m.NumGC-f.prev.NumGC, "allocMB", (m.TotalAlloc-f.prev.TotalAlloc)>>20,
+		"heapAllocMB", m.HeapAlloc>>20, "buckHashSysKB", m.BuckHashSys>>10,
+		"gcPauseMs", (m.PauseTotalNs-f.prev.PauseTotalNs)/1e6, "gcPercent", f.pct(),
+		"windowSec", int(now.Sub(f.last).Seconds()))
+	f.prev, f.last = m, now
 }

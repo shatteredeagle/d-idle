@@ -34,12 +34,17 @@ func (b *builder) items(ctx context.Context, nodump bool) error {
 		return nil
 	}
 	b.rp.have("inventory")
-	for _, it := range list {
-		u, ok := b.dumpItem(it)
-		if !ok {
-			continue
+	if n := len(list); n > 0 { // one slab for the d2.Item values, row counts known up front
+		slab := make([]d2.Item, n)
+		b.snap.Inventory.Items = growUnits(b.snap.Inventory.Items, n)
+		b.res.Extras.Items = make(map[uint32]ItemExtra, n)
+		for i, it := range list {
+			u, ok := b.dumpItemIn(it, &slab[i])
+			if !ok {
+				continue
+			}
+			b.addItem(u)
 		}
-		b.addItem(u)
 	}
 	b.s.noteDuplicateIDs(b.snap.Inventory.Items)
 	if b.s.o.Tooltips {
@@ -68,7 +73,9 @@ func (b *builder) row(code string) int {
 			b.rp.have("item.class")
 			return n
 		}
-		b.rp.unknown("item.class", "item code "+strconv.Quote(code)+" not in the item tables")
+		if _, dup := b.rp.Unknown["item.class"]; !dup { // the first reason stays; skip building the rest
+			b.rp.unknown("item.class", "item code "+strconv.Quote(code)+" not in the item tables")
+		}
 		return -1
 	}
 	b.rp.unknown("item.class", "no Tables configured: item base row unknown (Class = -1)")
@@ -77,7 +84,10 @@ func (b *builder) row(code string) int {
 
 // dumpItem converts one dump item. Socketed gems/runes (loc "socketed") are not units of the inventory
 // list in our reader either, so they are skipped.
-func (b *builder) dumpItem(it obj) (d2.Unit, bool) {
+func (b *builder) dumpItem(it obj) (d2.Unit, bool) { return b.dumpItemIn(it, nil) }
+
+// dumpItemIn is dumpItem with the d2.Item taken from a caller's slab slot (nil: a fresh one).
+func (b *builder) dumpItemIn(it obj, dst *d2.Item) (d2.Unit, bool) {
 	rp := b.rp
 	loc, _ := it.str("loc")
 	code, _ := it.str("code")
@@ -95,7 +105,11 @@ func (b *builder) dumpItem(it obj) (d2.Unit, bool) {
 	slot, _ := it.int("slot")
 	q, qok := it.int("quality")
 	ilvl, _ := it.int("ilvl")
-	m := &d2.Item{Quality: q, ILvl: ilvl, GX: x, GY: y}
+	if dst == nil {
+		dst = new(d2.Item)
+	}
+	*dst = d2.Item{Quality: q, ILvl: ilvl, GX: x, GY: y}
+	m := dst
 	if !qok {
 		rp.unknown("item.quality", "missing in dump item")
 	}
@@ -229,8 +243,12 @@ func (b *builder) world(ctx context.Context) error {
 	switch {
 	case err == nil:
 		rp.have("monsters")
-		for _, m := range mons.Items {
-			b.monster(m)
+		if n := len(mons.Items); n > 0 {
+			infos := make([]d2.MonsterInfo, n)
+			b.snap.Monsters = growUnits(b.snap.Monsters, n+8) // + the town npcs filed after the monsters
+			for i, m := range mons.Items {
+				b.monster(m, &infos[i])
+			}
 		}
 		rp.unknown("monster.states", "no child state list (curses, minion mark)")
 		rp.unknown("monster.resists", "no per-monster resist/immunity")
@@ -258,8 +276,13 @@ func (b *builder) world(ctx context.Context) error {
 	switch {
 	case err == nil:
 		rp.have("ground")
-		for _, it := range g.Items {
-			b.ground(it)
+		if n := len(g.Items); n > 0 {
+			items := make([]d2.Item, n)
+			b.snap.Ground = growUnits(b.snap.Ground, n)
+			b.res.Extras.Ground = make(map[uint32]ItemExtra, n)
+			for i, it := range g.Items {
+				b.ground(it, &items[i])
+			}
 		}
 	case isCmdErr(err):
 		rp.unknown("ground", "ground verb failed: "+err.Error())
@@ -465,7 +488,7 @@ const (
 // Kolbot); for these "debug objects" is read and its state column becomes Unit.Mode (NU 0, ON 1).
 func stateObjClass(class int) bool { return class >= 17 && class <= 21 }
 
-func (b *builder) monster(m d2dctl.Monster) {
+func (b *builder) monster(m d2dctl.Monster, info *d2.MonsterInfo) {
 	rp := b.rp
 	u := d2.Unit{Type: d2.TypeMonster, ID: uint32(m.Unit), Class: -1, Mode: -1}
 	u.X, u.Y = b.pos(m.CellX, m.CellY)
@@ -474,7 +497,9 @@ func (b *builder) monster(m d2dctl.Monster) {
 			u.Class = n
 			rp.have("monster.class")
 		} else {
-			rp.unknown("monster.class", "class key "+strconv.Quote(m.ClassID)+" not in monstats")
+			if _, dup := rp.Unknown["monster.class"]; !dup {
+				rp.unknown("monster.class", "class key "+strconv.Quote(m.ClassID)+" not in monstats")
+			}
 		}
 	} else {
 		rp.unknown("monster.class", "no Tables configured: monster class id unknown (Class = -1)")
@@ -488,7 +513,7 @@ func (b *builder) monster(m d2dctl.Monster) {
 	if m.Dead() {
 		u.Mode = d2.MonModeDead
 	}
-	info := &d2.MonsterInfo{Life: m.HP.Cur, MaxLife: m.HP.Max, Level: m.Level, Name: m.Name}
+	*info = d2.MonsterInfo{Life: m.HP.Cur, MaxLife: m.HP.Max, Level: m.Level, Name: m.Name}
 	if m.HP.Max > 0 {
 		info.LifePct = m.HP.Cur * 100 / m.HP.Max
 	}
@@ -564,13 +589,14 @@ func actClassIn(name string, p *d2.Player) (int, bool) {
 	if p == nil {
 		return 0, false
 	}
-	byAct := map[string]map[int]int{
-		"Deckard Cain": {0: quest.CainTown, 1: quest.CainA2, 2: quest.CainA3, 3: quest.CainA4, 4: quest.CainA5},
-		"Warriv":       {0: quest.Warriv, 1: quest.WarrivA2},
-		"Meshif":       {1: quest.Meshif, 2: quest.MeshifA3},
-	}
-	c, ok := byAct[name][p.Act]
+	c, ok := actClasses[name][p.Act]
 	return c, ok
+}
+
+var actClasses = map[string]map[int]int{
+	"Deckard Cain": {0: quest.CainTown, 1: quest.CainA2, 2: quest.CainA3, 3: quest.CainA4, 4: quest.CainA5},
+	"Warriv":       {0: quest.Warriv, 1: quest.WarrivA2},
+	"Meshif":       {1: quest.Meshif, 2: quest.MeshifA3},
 }
 
 // WaypointClass stands for every waypoint object of every act: npcs names the object "Waypoint" but not its
@@ -579,7 +605,7 @@ const WaypointClass = 119
 
 func isWaypointName(name string) bool { return strings.Contains(strings.ToLower(name), "waypoint") }
 
-func (b *builder) ground(g d2dctl.GroundItem) {
+func (b *builder) ground(g d2dctl.GroundItem, item *d2.Item) {
 	rp := b.rp
 	u := d2.Unit{Type: d2.TypeItem, ID: uint32(g.Unit), Class: b.row(g.Code), Mode: d2.ItemModeGround, X: -1, Y: -1}
 	if cx, cy, ok := g.Cell(); ok {
@@ -588,7 +614,8 @@ func (b *builder) ground(g d2dctl.GroundItem) {
 	} else {
 		rp.unknown("ground.pos", "ground line carries only screen x y here (X,Y = -1)")
 	}
-	u.Item = &d2.Item{Where: d2.ContGround}
+	*item = d2.Item{Where: d2.ContGround}
+	u.Item = item
 	rp.unknown("ground.quality", "only the label text (name prefixes) shows quality; Quality = 0")
 	rp.unknown("ground.ilvl", "not in the ground line")
 	// Ground ids come from the loot table's own counter, carried ids from the character's: both start at 1, so one
@@ -642,4 +669,9 @@ func (s *Source) noteDuplicateIDs(items []d2.Unit) {
 	if len(fresh) > 0 {
 		s.o.Logf("d2dsrc: carried items share unit ids %v (a fork numbered a pick-up with the id of an item made by item create); an operation by id may move the wrong item", fresh)
 	}
+}
+
+// growUnits is u with room for n more units (the head may have filed one already: the merc).
+func growUnits(u []d2.Unit, n int) []d2.Unit {
+	return append(make([]d2.Unit, 0, len(u)+n), u...)
 }

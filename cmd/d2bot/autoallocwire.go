@@ -253,21 +253,49 @@ func classDefaultPlan(class string, _ int) (string, error) {
 	return b.DefaultVariant, nil
 }
 
+// gameWatcher is the lockstep clock's Watch (d2denv.LateClock, d2dinput.Pacer): fn runs on the goroutine that steps the
+// game. On a wall clock it returns nil.
+type gameWatcher interface {
+	Watch(every time.Duration, fn func()) (stop func())
+}
+
 // runAutoAlloc asks the desk for one point every few seconds while a build is locked and Auto-spend is on. The desk checks
-// the calm moment, the game's rules and the read-back; this loop only paces it.
-func runAutoAlloc(ctx context.Context, d *points.Desk, every time.Duration) {
-	t := time.NewTicker(every)
-	defer t.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-t.C:
-			cctx, cancel := context.WithTimeout(ctx, 10*time.Second)
-			d.AutoAllocOnce(cctx)
-			cancel()
+// the calm moment, the game's rules and the read-back; this loop only paces it. Under lockstep the pace is virtual time
+// (Pacer.Watch): a wall ticker lands at a different tick each run, so two same-seed runs diverged at the first point
+// spend (docs/probes/sr-p5-t6-divergence.md). On a wall clock or the original game it is the ticker. The returned stop
+// ends either; the ticker also ends with ctx.
+func runAutoAlloc(ctx context.Context, clock any, d *points.Desk, every time.Duration) (stop func()) {
+	once := func() {
+		cctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+		d.AutoAllocOnce(cctx)
+		cancel()
+	}
+	if w, ok := clock.(gameWatcher); ok {
+		if unwatch := w.Watch(every, func() {
+			if ctx.Err() == nil {
+				once()
+			}
+		}); unwatch != nil {
+			return unwatch
 		}
 	}
+	t := time.NewTicker(every)
+	done := make(chan struct{})
+	var closeOnce sync.Once
+	go func() {
+		defer t.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-done:
+				return
+			case <-t.C:
+				once()
+			}
+		}
+	}()
+	return func() { closeOnce.Do(func() { close(done) }) }
 }
 
 // skillsFirst keeps each group's order and puts the skill steps before the stat steps.

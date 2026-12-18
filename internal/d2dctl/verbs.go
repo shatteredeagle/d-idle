@@ -24,6 +24,9 @@ func parseList[T any](r *Reply, err error, parse func(string) (T, error)) (List[
 			r.Bad = append(r.Bad, line)
 			continue
 		}
+		if l.Items == nil {
+			l.Items = make([]T, 0, len(r.Lines)) // exact for a clean reply; nil stays nil for an empty one
+		}
 		l.Items = append(l.Items, v)
 	}
 	return l, nil
