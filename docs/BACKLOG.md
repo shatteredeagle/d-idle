@@ -2294,6 +2294,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - portalcopy: refresh the lab copy of the portal verb after portalclick (TASK-75031, merged 2026-12-18, acceptance 1 of 1): merged, not verified live <!--sg:agent/portalcopy-->
 - agent/board-1218c: board-1218c: stdmissing card (merged 2026-12-18) <!--sg:agent/board-1218c-->
 - portalgate: log which gate blocks the early town portal below 40% life (TASK-75034, merged 2026-12-18, acceptance 2 of 2): merged, not verified live. Fighter.Safety logs `combat early portal skipped gate=<not-in-fight|staged|portal-backoff|no-portal-scroll|cast-blocked|earlier-rule> life=<pct> scrolls=<n> action=<a>` once per reason per 8 s when life is under ... <!--sg:agent/portalgate-->
+- d2botprof: live pprof of d2bot (idle and fighting, 60 s each) (TASK-75030, merged 2026-12-18, acceptance 0 of 2) <!--sg:agent/d2botprof-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
