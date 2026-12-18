@@ -71,7 +71,7 @@ func testCorpseTownPickup(t *testing.T, class d2.Class, late bool) {
 	{
 		t.Run(fmt.Sprintf("%v/late=%v", class, late), func(t *testing.T) {
 			var tk *fakeTaker
-			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {})
+			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Bot.CorpseResetFirst = 0 }) // the field tries are the original order
 			tk = &fakeTaker{g: g, late: late}
 			g.r.d.CorpseTake = tk
 			g.r.d.Cycler = fakeCycler{g.w}

@@ -40,12 +40,14 @@ type corpseTownState struct {
 	sweepNext   time.Time // the next standing sweep (corpseSweep)
 	sweepFails  int
 	claimed     bool      // a click took the body (found) but the gear was not on the hero yet: the next step books by the worn count
+	first       bool      // reset-first order (bot.corpseResetFirst): no chore ran before the reset, so the pickup is followed by one chore round and a miss by one poverty rebuild
+	lostFrom    int       // the worn count before the death (the rebuild is due while the hero wears less)
 	deathAt     time.Time // the Time of the death record whose corpse this pickup is for (zero: none known)
 }
 
 func (c *corpseTownState) set(now time.Time, equip int) {
 	c.mu.Lock()
-	c.pending, c.since, c.equipBefore, c.tries, c.arrived, c.claimed = true, now, equip, 0, time.Time{}, false
+	c.pending, c.since, c.equipBefore, c.tries, c.arrived, c.claimed, c.first = true, now, equip, 0, time.Time{}, false, false
 	c.mu.Unlock()
 }
 
@@ -88,7 +90,7 @@ func (c *corpseTownState) arrive(now time.Time) time.Duration {
 
 // resetForCorpse abandons the corpse of the field and starts a fresh game, so the game moves it to town. It goes home first
 // when the hero stands in the field (the fresh game saves and leaves from anywhere, the walk home only keeps the hero safe).
-func (r *Runner) resetForCorpse(ctx context.Context, snap *d2.Snapshot, why string) {
+func (r *Runner) resetForCorpse(ctx context.Context, snap *d2.Snapshot, why string, first bool, wornBefore int) {
 	if r.d.Cycler == nil || r.d.CorpseTake == nil || snap == nil || snap.Player == nil {
 		return
 	}
@@ -103,6 +105,9 @@ func (r *Runner) resetForCorpse(ctx context.Context, snap *d2.Snapshot, why stri
 		return
 	}
 	r.corpseTown.set(r.e.Clock.Now(), equipCount(s))
+	r.corpseTown.mu.Lock()
+	r.corpseTown.first, r.corpseTown.lostFrom = first, wornBefore
+	r.corpseTown.mu.Unlock()
 	r.obMu.Lock()
 	if lr := r.dlog.last(); lr != nil {
 		r.corpseTown.deathAt = lr.Time
@@ -111,6 +116,9 @@ func (r *Runner) resetForCorpse(ctx context.Context, snap *d2.Snapshot, why stri
 	if err := r.startFreshGame(ctx, s); err != nil {
 		r.e.Log.Warn("corpse: the fresh game failed", "err", err)
 		r.corpseTown.clear()
+		if first {
+			r.resetFirstFallback("fresh game failed")
+		}
 	}
 }
 
@@ -126,6 +134,7 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 	if r.e.Clock.Now().Sub(since) > corpseTownMaxAge || tries >= 3 {
 		r.e.Log.Info("corpse: not found in town, giving up", "tries", tries)
 		r.corpseTown.clear()
+		r.resetFirstFallback("corpse not found in town")
 		return false
 	}
 	if !snap.Player.InTown() || snap.UI.BlockingPanelOpen() || r.hostileNear(snap, r.e.Tune.Bot.ClearRadius) > 0 {
@@ -142,6 +151,7 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 			r.corpseTown.clear()
 			r.corpseRetrieved()
 			r.afterTownPickup(ctx)
+			r.resetFirstChores()
 			return true
 		}
 		if inTown >= corpseLoadGrace { // the click took nothing: a try, as a miss would be, after the grace
@@ -161,6 +171,7 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 		r.corpseTown.clear()
 		r.corpseRetrieved()
 		r.afterTownPickup(ctx)
+		r.resetFirstChores()
 		return true
 	}
 	// The click took the body and the gear is not on yet: it arrives a step later (fable review D: 192 of 192 pickups returned the
@@ -182,6 +193,46 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 	r.corpseTown.tried()
 	r.nudgeForCorpse(ctx, snap, tries)
 	return true
+}
+
+// takeFirst reports and clears the reset-first mark of the pending pickup (the fallback and the chore round run once).
+func (c *corpseTownState) takeFirst() (first bool, lostFrom int) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	first, lostFrom = c.first, c.lostFrom
+	c.first = false
+	return
+}
+
+// resetFirstChores is the one chore round after a reset-first pickup: the death-time chores were skipped, so the kit is
+// restocked now that the gear is back on the hero. Nothing runs when the order was not reset-first.
+func (r *Runner) resetFirstChores() {
+	if first, _ := r.corpseTown.takeFirst(); !first {
+		return
+	}
+	s := r.latest()
+	if s == nil || s.Player == nil || isDead(s.Player) || r.loop.trip != nil {
+		return
+	}
+	r.loop.trip = &trip{plan: r.fullChores("after death, corpse back"), returnTo: fieldArea(s.Player), emergency: true}
+	r.setLastTrip(r.e.Clock.Now())
+}
+
+// resetFirstFallback: the town pickup found nothing (or never started). The poverty rebuild the original order runs after a
+// failed retrieval runs now, once, when the hero is still short of gear.
+func (r *Runner) resetFirstFallback(why string) {
+	first, lostFrom := r.corpseTown.takeFirst()
+	s := r.latest()
+	if !first || s == nil || s.Player == nil || isDead(s.Player) || r.loop.trip != nil {
+		return
+	}
+	plan := r.fullChores("poverty rebuild after " + why)
+	if equipCount(s) < lostFrom {
+		plan.Poverty, plan.GearTier = true, r.e.Tune.Bot.PovertyTier
+	}
+	r.e.Log.Info("corpse: reset-first fallback", "why", why, "worn", equipCount(s), "poverty", plan.Poverty)
+	r.loop.trip = &trip{plan: plan, returnTo: fieldArea(s.Player), emergency: true}
+	r.setLastTrip(r.e.Clock.Now())
 }
 
 // corpseRetrieved settles what the failed field retrieval left behind once the town pickup worked: the death record reads
