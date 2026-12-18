@@ -152,13 +152,16 @@ cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/gearpolicy.go  credit-runner  runswitch
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
+cmd/d2bot/repairwire.go  credit-runner  runswitch
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2bot/runpreset_test.go  credit-runner  runswitch
 cmd/didlebundle/  credit-runner  bundleuserdir
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
@@ -209,6 +212,7 @@ docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
+docs/knobs.md  credit-runner  runswitch
 docs/knobs.md  credit-runner  sleconloot
 docs/knobs.md  credit-runner  stage2
 docs/merc-revive.md  credit-runner  mercplayer
@@ -283,6 +287,10 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/farmreset.go  credit-runner  runswitch
+internal/bot/farmreset_test.go  credit-runner  runswitch
+internal/bot/givers.go  credit-runner  runswitch
+internal/bot/givers_test.go  credit-runner  runswitch
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/observe.go  credit-runner  stage2
@@ -319,7 +327,9 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/tuning_boss.go  credit-runner  stage2
+internal/env/tuning_bot.go  credit-runner  runswitch
 internal/env/tuning_bot.go  credit-runner  stage2
+internal/env/tuning_bot_hourfix_test.go  credit-runner  runswitch
 internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2

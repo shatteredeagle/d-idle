@@ -164,6 +164,7 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
+| runswitch | proposed | - | `internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/gearpolicy.go`<br>`cmd/d2bot/repairwire.go`<br>`internal/bot/givers.go`<br>`internal/bot/farmreset.go`<br>`internal/bot/farmreset_test.go`<br>`internal/bot/givers_test.go`<br>`internal/env/tuning_bot_hourfix_test.go`<br>`cmd/d2bot/runpreset_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -220,6 +221,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 46c35e54b 12-18 04:31 `Merge agent/runswitch: Merge branch 'main' into runswitch` (runswitch)
+- 810a28ee0 12-18 04:29 `Merge branch 'main' into runswitch` (-)
 - 464a523b4 12-18 04:06 `Merge agent/d2botgc: Merge branch 'main' into d2botgc` (d2botgc)
 - 48b32c649 12-18 04:05 `Merge branch 'main' into d2botgc` (-)
 - 4bd401a32 12-18 04:01 `Merge agent/castguard: Merge branch 'main' into castguard` (castguard)
@@ -228,6 +231,4 @@
 - 1083f6a73 12-18 03:56 `Merge agent/d2botprofdoc: Merge branch 'main' into d2botprofdoc` (d2botprofdoc)
 - de3f1a121 12-18 03:55 `Merge branch 'main' into d2botprofdoc` (-)
 - d2d699804 12-18 03:54 `Merge agent/board-1218d: board-1218d: d2botgc, castguard cards` (board-1218d)
-- 268166dde 12-18 03:26 `Merge agent/d2botprof: Merge branch 'main' into d2botprof` (d2botprof)
-- defb8d399 12-18 03:24 `Merge branch 'main' into d2botprof` (-)
 <!-- statusgen:end -->
