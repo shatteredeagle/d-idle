@@ -1,10 +1,11 @@
 ---
 id: TASK-75047
 title: 'fbpipe: A: d2bot data pipeline, snapshot decode and derived views'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:41:00Z'
+updated_date: '2026-12-18T15:16:00Z'
 labels:
   - docs
   - research
