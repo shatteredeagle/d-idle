@@ -37,7 +37,6 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | resource.pointsDecisions | by_design | 2026-11-19 |  | Owner go only (product decision, not a defect); stays 0 by design |
 | respec.driver | by_design | 2026-12-04 |  | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
 | route.roadFloorsOff | by_design | 2026-12-08 |  | Phase-2 Earned rows level.fresh-andariel-b-nofloor (both classes) against the control level.fresh-andariel-b (8 of 8 kills, 0 deaths): no more deaths, and time to Andariel not longer |
-| town.beltTrigger | by_design | 2026-12-08 |  | Paired Earned runs (6 seeds per row, 2780 to 2791): no more deaths, chickens or stalls than the control rows, and fewer town/field loops |
 | town.identifyTome | by_design | 2026-11-15 |  | None: permanent player option |
 
 ## Milestones
@@ -46,12 +45,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1183 | 695 | 4 | 2 | 403 | 0 | 79 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
+| (none) no milestone | 1188 | 697 | 3 | 2 | 404 | 0 | 82 | 59% | 2026-12-17 | 211 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
+| m-6 Combat loadout | 65 | 36 | 1 | 0 | 8 | 0 | 20 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-14 Proving Ground and lab | 141 | 116 | 0 | 0 | 19 | 0 | 4 | 82% | 2026-12-16 | 24 | TASK-1632 sweepnight, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
 | m-23 Lab ops and tooling | 70 | 53 | 0 | 0 | 15 | 0 | 2 | 76% | 2026-12-16 | 6 | TASK-745 mgonejob, TASK-1811 ciwinfix |
-| m-6 Combat loadout | 64 | 36 | 1 | 0 | 8 | 0 | 19 | 56% | 2026-12-15 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-10 Backlog and merge tooling | 101 | 78 | 0 | 0 | 18 | 0 | 5 | 77% | 2026-12-15 | 16 | TASK-74501 areadec-07, TASK-74485 laneimports, TASK-74487 lane3-bot |
 | m-15 Town and economy | 70 | 48 | 0 | 1 | 11 | 0 | 6 | 69% | 2026-12-14 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
 | m-21 Bot core and arbiter | 169 | 125 | 0 | 0 | 36 | 0 | 5 | 74% | 2026-12-14 | 33 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |

@@ -189,6 +189,7 @@ data/unlocks/automations.json  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/contracts/upstream-pr.md  credit-runner  decompscope
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -261,15 +262,17 @@ docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/questboard.md  credit-runner  mercplayer
-docs/research/andariel-pal-retreat-2026-12-17.md  credit-runner  andinv
+docs/research/andariel-pal-gear-loss-2026-12-17.md  credit-runner  gearB
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
 docs/research/pr-death-corpse-evidence-pack.md  credit-runner  posted1
+docs/research/pr-death-corpse-evidence-pack.md  credit-runner  posted2
 docs/research/pr-monster-block-evidence-pack.md  credit-runner  mbmissile
 docs/research/pr-monster-block-evidence-pack.md  credit-runner  posted1
+docs/research/pr-monster-block-evidence-pack.md  credit-runner  posted2
 docs/research/pr-pvp-death-penalty-evidence-pack.md  credit-runner  pvpdeath
 docs/research/priorart/el-rows-reference.md  credit-runner  elreference
 docs/research/respec-driver-2026-12.md  credit-runner  respecdriver
@@ -309,6 +312,8 @@ internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/aura.go  credit-runner  auraA
+internal/combat/aurad2d_test.go  credit-runner  auraA
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
@@ -375,6 +380,7 @@ internal/watch/whyline.json  credit-runner  apiwordsshort
 internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
+lanes/decomp/CLAUDE.md  credit-runner  decompscope
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
 tools/lanes/imports-allow.txt  credit-runner  laneimports

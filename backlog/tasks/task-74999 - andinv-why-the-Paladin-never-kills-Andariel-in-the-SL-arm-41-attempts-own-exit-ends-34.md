@@ -1,10 +1,13 @@
 ---
 id: TASK-74999
-title: 'andinv: why the Paladin never kills Andariel in the SL arm (41 attempts, own exit ends 34)'
-status: In Progress
+title: >-
+  andinv: why the Paladin never kills Andariel in the SL arm (41 attempts, own
+  exit ends 34)
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:28:00Z'
+updated_date: '2026-12-17T23:55:00Z'
 labels:
   - docs
   - research
