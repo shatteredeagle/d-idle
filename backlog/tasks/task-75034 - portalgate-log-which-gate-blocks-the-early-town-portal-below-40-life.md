@@ -1,10 +1,11 @@
 ---
 id: TASK-75034
 title: 'portalgate: log which gate blocks the early town portal below 40% life'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T07:26:00Z'
+updated_date: '2026-12-18T07:47:00Z'
 labels:
   - bot
   - bot-fix
