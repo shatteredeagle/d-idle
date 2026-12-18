@@ -14,9 +14,10 @@ dependencies: []
 priority: high
 ordinal: 742000
 card: "immuneanswer"
-branch: agent/skillcards
+branch: agent/immuneanswer
 lane: next
-evidence: docs/research/skill-usage-review-2026-12-04.md
+result: "docs only, not verified live: per-table immune behaviour read from source and tables, 5 follow-up cards drafted (A to E, plus F and G), lab cells C1 to C5 defined"
+evidence: "docs/research/immune-answers-2026-12.md; sources are file reads and the extracted skills/monstats tables, no command beyond scripts reading them"
 verified: U
 owns:
   - "docs/research/immune-answers-2026-12.md"
@@ -32,7 +33,7 @@ Every default table is one element, so immune means skip the monster (review gap
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Per default table, what the hero does against an immune pack today (skip) and the class answer: Necromancer first (Poison/Bone vs physical immune undead, golems, curses), then the others
-- [ ] #2 Concrete table or profile rows proposed as follow-up cards, with Nightmare as the first time it matters
-- [ ] #3 Immune-pack lab cell defined (variable-control)
+- [x] #1 Per default table, what the hero does against an immune pack today (skip) and the class answer: Necromancer first (Poison/Bone vs physical immune undead, golems, curses), then the others
+- [x] #2 Concrete table or profile rows proposed as follow-up cards, with Nightmare as the first time it matters
+- [x] #3 Immune-pack lab cell defined (variable-control)
 <!-- AC:END -->

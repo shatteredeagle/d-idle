@@ -1,10 +1,11 @@
 ---
 id: TASK-75072
 title: 'srt6: why the five same-seed bot runs diverge at tick 4486-4516 (T6)'
-status: Proposed
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-18T16:16:00Z'
+updated_date: '2026-12-18T16:50:00Z'
 labels:
   - docs
   - research
