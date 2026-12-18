@@ -2782,7 +2782,7 @@
   {
    "id": "level.fresh-andariel-sorc-b-recert",
    "expect_label": "Earned",
-   "title": "Fresh Sorceress on the SoloLeveling leveling table plays the campaign to Andariel (gear score equip), zero setup writes (G1 recertification on the shipped line, default config)",
+   "title": "Fresh Sorceress on the SoloLeveling start table (Charged Bolt from clvl 2; was sololeveling_sorceress_leveling until 2026-12-17, see docs/research/sorc-firebolt-vs-chargedbolt-2026-12-17.md) plays the campaign to Andariel (gear score equip), zero setup writes (G1 recertification on the shipped line, default config)",
    "kind": "e2e",
    "tier": "nightly",
    "covers": [
@@ -2826,7 +2826,7 @@
     },
     "driver": "board-taps",
     "tap_quest": "den_of_evil,sisters_burial_grounds,search_for_cain,forgotten_tower,tools_of_the_trade,sisters_to_the_slaughter",
-    "build": "sololeveling_sorceress_leveling"
+    "build": "sololeveling_sorceress_start"
    },
    "budget": {
     "virtual_min": 4000,
