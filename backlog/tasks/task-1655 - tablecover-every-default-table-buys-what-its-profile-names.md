@@ -14,10 +14,11 @@ dependencies: []
 priority: medium
 ordinal: 741000
 card: "tablecover"
-branch: agent/skillcards
+branch: agent/tablecover
 lane: later
-evidence: docs/research/skill-usage-review-2026-12-04.md
 verified: U
+result: "Not verified live (offline test). The generic all-seven-class test already sits on main (barbshouts_test.go, gaps since cut by tablewire, drudefault, assfade, deadrows); this card adds TestKnownTableGapsAreExplained: each remaining gap has a reason and an owner, no stale note. Gaps today: Paladin Holy Shield (task-1293, kept on purpose); Sorceress Charged Bolt, Chilling Armor, Shiver Armor (needs card each, one card: drop the profile rows or buy them). Amazon, Assassin, Druid, Barbarian, Necromancer: none."
+evidence: "docs/research/skill-usage-review-2026-12-04.md; go vet ./internal/combat; go test -p 1 -run TestKnownTableGaps|TestDefaultTableBuys ./internal/combat"
 owns:
   - "internal/combat/tablecover_test.go"
 exclusive: []
@@ -32,7 +33,7 @@ Review gaps 1, 7, 9. Per gap decide: add the skill to the table or delete the de
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Generic test over all seven classes: the fresh default table buys by clvl 30 every skill its combat profile's bands and buff groups name
-- [ ] #2 Known gaps are an explicit per-class list that may only shrink, each gap owned by a card
-- [ ] #3 Gaps found by the draft run (agent/barbshouts 1f37f3d3c, before the Barbarian fix): Amazon Jab and Valkyrie; Assassin Fade; Druid Cyclone Armor; Paladin Holy Shield; Sorceress Charged Bolt, Chilling Armor, Shiver Armor; Barbarian Battle Orders, Frenzy, Shout; Necromancer none
+- [x] #1 Generic test over all seven classes: the fresh default table buys by clvl 30 every skill its combat profile's bands and buff groups name
+- [x] #2 Known gaps are an explicit per-class list that may only shrink, each gap owned by a card
+- [x] #3 Gaps found by the draft run (agent/barbshouts 1f37f3d3c, before the Barbarian fix): Amazon Jab and Valkyrie; Assassin Fade; Druid Cyclone Armor; Paladin Holy Shield; Sorceress Charged Bolt, Chilling Armor, Shiver Armor; Barbarian Battle Orders, Frenzy, Shout; Necromancer none
 <!-- AC:END -->
