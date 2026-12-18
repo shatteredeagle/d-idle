@@ -1,10 +1,11 @@
 ---
 id: TASK-75008
 title: 'firebolt: why the recert Sorceress casts Fire Bolt not Charged Bolt (finding)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T00:15:00Z'
+updated_date: '2026-12-18T01:00:00Z'
 labels:
   - docs
   - research
