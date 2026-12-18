@@ -22,6 +22,8 @@ owns:
   - "cmd/d2bot/pace_cpu_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Grep the d2bot log for the pace line: fields cpu_s and cpu_s_per_game_hour (absent where /proc is missing)."
+evidence: "go test -p 1 -run PaceCPU|ParseProcStat ./cmd/d2bot ok; GOOS=windows go vet ./cmd/d2bot clean"
 ---
 
 ## Description
@@ -32,5 +34,5 @@ From docs/probes/fable-review-fbloops-2026-12-18.md (review B, branch agent/fblo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 pace line carries cpu_s and cpu_s_per_game_hour; fake-reader test; Windows vet clean
+- [x] #1 pace line carries cpu_s and cpu_s_per_game_hour; fake-reader test; Windows vet clean
 <!-- AC:END -->
