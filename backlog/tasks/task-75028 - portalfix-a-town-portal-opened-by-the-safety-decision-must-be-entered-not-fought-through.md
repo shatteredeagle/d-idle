@@ -17,6 +17,8 @@ card: "portalfix"
 branch: agent/portalfix
 lane: now
 verified: U
+partial: true
+partial_reason: "AC2 click retry is in cmd/d2bot/d2dwire.go, outside owns; patch in the report"
 result: "merged, not verified live. AC1 done: portalOpened() maps an unmapped combat.ErrTownPortal (nav fight on a travel walk) to the emergency town trip in r.do, task tag and boss end. AC2 NOT done: the click retry lives in cmd/d2bot/d2dwire.go (outside owns); it already pauses 300 ms on the game clock between tries, patch in the report."
 evidence: "go test -p 1 -run PortalOpened|TravelPortal|DoStarts ./internal/bot (Sorceress and Paladin)"
 owns:
