@@ -3,6 +3,8 @@ package d2dsrc
 import (
 	"encoding/json"
 	"math"
+	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 )
@@ -111,5 +113,30 @@ func TestObjAccessors(t *testing.T) {
 	var zero obj
 	if _, ok := zero.int("n"); ok || zero.has("n") || len(zero.list("l")) != 0 {
 		t.Error("zero obj")
+	}
+}
+
+// Every recorded dump (a late Sorceress, a Necromancer, mercenaries, items, quests) reads the same as encoding/json.
+func TestParseObjRecordedDumps(t *testing.T) {
+	files, _ := filepath.Glob("testdata/*.json")
+	if len(files) == 0 {
+		t.Fatal("no recorded dumps")
+	}
+	for _, f := range files {
+		b, err := os.ReadFile(f)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var want map[string]any
+		if err := json.Unmarshal(b, &want); err != nil {
+			t.Fatalf("%s: %v", f, err)
+		}
+		o, err := parseObj(b)
+		if err != nil {
+			t.Fatalf("%s: %v", f, err)
+		}
+		if !reflect.DeepEqual(toAny(o.d, 0), any(want)) {
+			t.Errorf("%s: tape differs from encoding/json", f)
+		}
 	}
 }
