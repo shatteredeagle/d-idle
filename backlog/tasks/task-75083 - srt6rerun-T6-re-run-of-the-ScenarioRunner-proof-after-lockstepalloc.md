@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 69028000
 card: "srt6rerun"
-branch: agent/srt6rerun
+branch: agent/sr-t6rerun
 lane: now
 verified: U
 controls: TODO
