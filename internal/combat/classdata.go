@@ -161,6 +161,8 @@ type Profile struct {
 	SkillRows []SkillRow `json:"skillRows,omitempty"`
 	// Safety overrides the crowd numbers of the survival ladder for this profile (safetyrule.go); nil = the knobs alone.
 	Safety *SafetyRule `json:"safety,omitempty"`
+	// Drink overrides the life and mana potion lines for this profile (drinkrule.go); nil = the knobs alone.
+	Drink *DrinkRule `json:"drink,omitempty"`
 }
 
 // NecroParams is the upkeep data of a Necromancer profile; combat/necro.go holds no skill name.
@@ -354,6 +356,9 @@ func loadClassData() *classData {
 			classDB.skills[s.Name] = skillMeta{Kind: kindOf(s.Kind), Range: s.Range, Hand: handOf(s.Hand), Hold: s.Hold}
 		}
 		if err := validateSafety(pr.Profiles); err != nil {
+			panic("combat: classdata/profiles.json: " + err.Error())
+		}
+		if err := validateDrink(pr.Profiles); err != nil {
 			panic("combat: classdata/profiles.json: " + err.Error())
 		}
 		if err := validateMarks(pr.Profiles); err != nil {

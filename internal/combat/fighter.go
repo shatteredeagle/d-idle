@@ -146,9 +146,10 @@ type Fighter struct {
 
 	eq               *gear.Equipped // last noted gear, nil when unknown
 	weaponProblem    string
-	planErr          atomic.Pointer[error] // set by the caller that picks the build (SetProfileErr)
-	selErr           atomic.Pointer[error] // the last profile selection failed; cleared by the next good one
-	ld               loadoutState          // origin of the last rotation (slot.go)
+	planErr          atomic.Pointer[error]     // set by the caller that picks the build (SetProfileErr)
+	selErr           atomic.Pointer[error]     // the last profile selection failed; cleared by the next good one
+	drinkRule        atomic.Pointer[DrinkRule] // the drink rule of the profile last selected (profileFor); nil = knobs
+	ld               loadoutState              // origin of the last rotation (slot.go)
 	weaponLogged     string
 	statsFn          func(uint32) (d2.Stats, error) // test seam; nil = e.Read.UnitStats
 	skipWhy          string                         // last skipped-drink reason logged (noteDrinkSkip)
@@ -209,7 +210,8 @@ func (f *Fighter) Hotkeys() map[int]string {
 	return out
 }
 
-func (f *Fighter) tune() env.CombatTuning { return f.e.Tune.Combat }
+// tune is the combat knobs with the selected profile's drink rule on top (drinkrule.go).
+func (f *Fighter) tune() env.CombatTuning { return f.drinkRule.Load().apply(f.e.Tune.Combat) }
 func (f *Fighter) now() time.Time         { return f.e.Clock.Now() }
 func (f *Fighter) log() *slog.Logger {
 	if f.e.Log != nil {
@@ -347,6 +349,7 @@ func (f *Fighter) Safety(snap *d2.Snapshot) SafetyAction {
 		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
 	}
 	f.noteCastGuard(in, a)
+	f.noteEarlyPortal(in, a)
 	if a == SafetyNone && f.packDrinkWanted(snap, in) {
 		a = DrinkLife // the belt is empty: drink() falls back to the pack (packdrink.go)
 	}
@@ -1046,6 +1049,7 @@ func (f *Fighter) profileFor(p *d2.Player) *Profile {
 		f.selErr.Store(&err)
 		return noProfile
 	}
+	f.drinkRule.Store(pr.Drink)
 	if f.selErr.Load() != nil { // one bad read must not stop the fighting for the rest of the game
 		f.selErr.Store(nil)
 	}

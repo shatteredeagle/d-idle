@@ -296,7 +296,7 @@ func (r *Runner) brEnd(err error, level, gold int) {
 		case errors.Is(err, context.Canceled), errors.Is(err, context.DeadlineExceeded):
 			reason = "cancelled"
 			b.attempts-- // not the character's failure: a pause or re-plan must not spend the budget
-		case errors.Is(err, ErrPortalOpened):
+		case portalOpened(err):
 			reason = "retreat (town portal)"
 			fallthrough
 		default:

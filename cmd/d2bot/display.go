@@ -2,9 +2,11 @@ package main
 
 import (
 	"context"
-	"d2lod-bot/internal/combat"
 	"fmt"
+	"sync"
 	"time"
+
+	"d2lod-bot/internal/combat"
 
 	"d2lod-bot/internal/bot"
 	"d2lod-bot/internal/d2"
@@ -23,6 +25,18 @@ type display struct {
 	run  *bot.Runner                                // set after the runner exists
 	tips itemTips                                   // tooltip facts (itemtipwire.go)
 	dur  func(u d2.Unit) (dur, maxDur int, ok bool) // worn-item durability (repairwire.go); nil: not read
+
+	mu   sync.Mutex // guards mons; OnSnapshot runs on one goroutine today
+	mons map[int]monMemo
+}
+
+// monMemo is what frame needs of one monster class. The game tables never change while the bot runs, and frame runs per
+// monster per poll: the memo saves two catalog lookups per unit and the data.Monster copy the friend catalog builds on
+// every call (docs/probes/d2bot-cpu-profile-2026-12-18.md).
+type monMemo struct {
+	meta bot.MonsterMeta
+	ok   bool
+	fm   *data.Monster // the friend catalog's answer, shared and read-only
 }
 
 func newDisplay(cat bot.Catalog) *display {
@@ -43,18 +57,51 @@ func newDisplay(cat bot.Catalog) *display {
 // OnSnapshot is bot.Deps.OnSnapshot: it feeds the tracker (must stay quick, must not call the Runner).
 func (d *display) OnSnapshot(s *d2.Snapshot) { d.tr.Observe(d.frame(s)) }
 
+// Monster answers combat.Catalog from the memo, for combat.Friendlies. Only Monster is read there.
+func (d *display) Monster(class int) *data.Monster { return d.memoOf(class).fm }
+
+func (d *display) MonsterName(m *data.Monster) string {
+	if m == nil {
+		return ""
+	}
+	return m.Name
+}
+func (d *display) Skill(int) *data.Skill          { return nil }
+func (d *display) SkillByName(string) *data.Skill { return nil }
+func (d *display) Item(int) combat.ItemClass      { return combat.ItemClass{} }
+
+// memoOf must run with d.mu held (frame does) or from a single goroutine.
+func (d *display) memoOf(class int) monMemo {
+	if m, ok := d.mons[class]; ok {
+		return m
+	}
+	var m monMemo
+	if d.cat != nil {
+		m.meta, m.ok = d.cat.Monster(class)
+	}
+	m.fm = bot.FriendCatalog(d.cat).Monster(class)
+	if d.mons == nil {
+		d.mons = map[int]monMemo{}
+	}
+	d.mons[class] = m
+	return m
+}
+
 func (d *display) frame(s *d2.Snapshot) telemetry.Frame {
+	d.mu.Lock()
+	defer d.mu.Unlock()
 	p := s.Player
 	f := telemetry.Frame{InGame: true, InTown: p.InTown(), Area: p.Area, Level: p.Level, Exp: p.Exp, Gold: p.Gold, Dead: p.Life <= 0 || p.Mode == 0 || p.Mode == 17}
-	friends := combat.Friendlies(s, bot.FriendCatalog(d.cat))
+	friends := combat.Friendlies(s, d)
+	if len(s.Monsters) > 0 {
+		f.Monsters = make([]telemetry.Monster, 0, len(s.Monsters))
+	}
 	for i := range s.Monsters {
 		u := &s.Monsters[i]
 		m := telemetry.Monster{ID: u.ID, TxtNo: u.Class, Mode: u.Mode, X: u.X, Y: u.Y}
-		if d.cat != nil {
-			if mm, ok := d.cat.Monster(u.Class); ok {
-				m.Name = mm.Name
-				m.Friendly = !mm.Killable
-			}
+		if mm := d.memoOf(u.Class); mm.ok {
+			m.Name = mm.meta.Name
+			m.Friendly = !mm.meta.Killable
 		}
 		m.Friendly = m.Friendly || friends[u.ID] != combat.NotFriendly
 		f.Monsters = append(f.Monsters, m)

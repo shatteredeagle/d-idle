@@ -281,11 +281,9 @@ docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
-internal/bot  credit-runner  restockloop
 internal/bot/  credit-runner  mercplayer
+internal/bot/  credit-runner  portalfix
 internal/bot/goal.go  credit-runner  cainfix4
-internal/bot/invariants.go  credit-runner  liferespawn
-internal/bot/invariants_test.go  credit-runner  liferespawn
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/questboard.go  credit-runner  cainfix4
@@ -304,6 +302,7 @@ internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
+internal/combat/  credit-runner  portalfix
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
@@ -345,7 +344,6 @@ internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
 internal/task/  credit-runner  mercplayer
-internal/town  credit-runner  restockloop
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rewardhold.go  credit-runner  cainfix4
@@ -364,6 +362,9 @@ lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/test_windows_check.py  credit-runner  stdmissing
+tools/ci/windows-check.sh  credit-runner  stdmissing
+tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/golden/  credit-runner  mercplayer
