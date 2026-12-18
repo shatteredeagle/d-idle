@@ -307,6 +307,7 @@ internal/bot/task_test.go  credit-runner  sleconkit
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
+internal/combat  credit-runner  skillkey
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/aura.go  credit-runner  auraA
