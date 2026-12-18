@@ -12,6 +12,7 @@ import (
 	"d2lod-bot/internal/cheat"
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/d2dcombat"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goldfarm"
@@ -251,7 +252,7 @@ func packYield(e *env.Env, cb *combat.Fighter) func(context.Context, []d2.Unit) 
 		StaleRounds: bt.YieldStaleRounds,
 		MaxRounds:   bt.YieldMaxRounds,
 		Snapshot:    e.Snapshot,
-		Friendly:    func(s *d2.Snapshot, u d2.Unit) bool { return combat.IsFriendly(s, u, cat) },
+		Friendly:    d2dcombat.FriendlyFn(cat),
 		Clear: func(ctx context.Context, radius int, timeout time.Duration) error {
 			return unpinned(e, &pin, func() error {
 				_, err := cb.Clear(ctx, combat.ClearOpts{Radius: radius, Timeout: timeout, Yield: true})
