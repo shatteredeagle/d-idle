@@ -1,4 +1,143 @@
 {
-"note": "Skills the game gives every hero as the default hand skill: not a learned skill row, so they have no popup icon to bind and need no hotkey (the left click already swings). Names are Skills.txt rows. V: Attack is the id 0 default left skill (docs/d2-1.14d-memory.md); the pal2 sandbox WARN 'skill Attack not known' came from binding it.",
-"unbound": ["Attack"]
+ "note": "Skills the game gives every hero as the default hand skill: not a learned skill row, so they have no popup icon to bind and need no hotkey (the left click already swings). Names are Skills.txt rows. V: Attack is the id 0 default left skill (docs/d2-1.14d-memory.md); the pal2 sandbox WARN 'skill Attack not known' came from binding it.",
+ "unbound": [
+  "Attack"
+ ],
+ "cast": {
+  "note": "Cast length model of internal/combat/castgap.go: ticks = ceil(base*256/speed) - 1 for a plain cast (kind sc), ceil(seq*256/speed) for a sequence whose seqtrans is SC (kind sq), speed = floor(animspeed*rate/100), rate = min(100 + 120*FCR/(120+FCR), 175). A skill name is listed under exactly one class; a skill not listed has no cast length and the flat combat.castGapMs applies. Tags: V verified, D read from Skills.txt, S secondary source, U unverified.",
+  "classes": [
+   {
+    "class": "sorceress",
+    "base": 14,
+    "speed": 256,
+    "source": "V: game.exe oracle table 0/9/20/37/63/105/200 = 13..7 (docs/research/cast-trace-gameexe.md)",
+    "seq": 19
+   },
+   {
+    "class": "necromancer",
+    "base": 16,
+    "speed": 256,
+    "source": "S: animdata base NESCHTH 16 (D2D read of the 1.14d MPQ) and ALMAR/PURE/D2AND tables reproduce 15..9 (docs/sme/cast-timing-sources.md c4); formula V; not timed live. Vampire form (15@160) not modelled"
+   },
+   {
+    "class": "druid",
+    "base": 15,
+    "speed": 208,
+    "source": "S: base DZSCHTH 15 at animspeed 208 (FEXT, D2D) reproduces the human row 18..10 (docs/sme/cast-timing-sources.md c6); wolf and bear forms (15@229, 15@228) not modelled, they do not cast"
+   },
+   {
+    "class": "amazon",
+    "base": 20,
+    "speed": 256,
+    "source": "S: AMSCHTH 20, row 19..11 (cast-timing-sources c3); no skill rows listed yet"
+   },
+   {
+    "class": "paladin",
+    "base": 16,
+    "speed": 256,
+    "source": "S: PASCHTH 16, row 15..9 (cast-timing-sources c4); no skill rows listed yet"
+   },
+   {
+    "class": "assassin",
+    "base": 17,
+    "speed": 256,
+    "source": "S: AISCHTH 17, row 16..9 (cast-timing-sources c5); no skill rows listed yet"
+   },
+   {
+    "class": "barbarian",
+    "base": 14,
+    "speed": 256,
+    "source": "S: BASCHTH 14, row 13..7 (cast-timing-sources c7); no skill rows listed yet"
+   }
+  ],
+  "skills": [
+   {
+    "class": "sorceress",
+    "kind": "sc",
+    "source": "D: Skills.txt anim=SC, seqtrans SC (docs/fixcastgap.md section 2); Lightning and Chain Lightning below are the only SQ rows",
+    "names": [
+     "Fire Bolt",
+     "Charged Bolt",
+     "Ice Bolt",
+     "Frozen Armor",
+     "Static Field",
+     "Telekinesis",
+     "Frost Nova",
+     "Ice Blast",
+     "Blaze",
+     "Fire Ball",
+     "Nova",
+     "Shiver Armor",
+     "Chilling Armor",
+     "Fire Wall",
+     "Enchant",
+     "Teleport",
+     "Glacial Spike",
+     "Meteor",
+     "Thunder Storm",
+     "Energy Shield",
+     "Blizzard"
+    ]
+   },
+   {
+    "class": "sorceress",
+    "kind": "sq",
+    "source": "D: Skills.txt anim=SQ seqtrans=SC seqnum=12 (19 steps); V game.exe oracle 19/18/11 at FCR 0/7/194",
+    "names": [
+     "Lightning",
+     "Chain Lightning"
+    ]
+   },
+   {
+    "class": "necromancer",
+    "kind": "sc",
+    "source": "U: anim=SC read from memory of the 1.13 Skills.txt (cast-timing-sources f2: necromancer summons SC), not checked against 1.14d; Poison Dagger is a weapon attack and is not listed",
+    "names": [
+     "Amplify Damage",
+     "Weaken",
+     "Iron Maiden",
+     "Decrepify",
+     "Lower Resist",
+     "Raise Skeleton",
+     "Raise Skeletal Mage",
+     "Clay Golem",
+     "BloodGolem",
+     "FireGolem",
+     "Fire Golem",
+     "Revive",
+     "Bone Armor",
+     "Bone Spear",
+     "Bone Spirit",
+     "Corpse Explosion",
+     "Poison Nova",
+     "Teeth"
+    ]
+   },
+   {
+    "class": "druid",
+    "kind": "sc",
+    "source": "U: anim=SC read from memory of the 1.13 Skills.txt (cast-timing-sources f2: druid summons SC), not checked against 1.14d; Arctic Blast is a sequence with seqtrans SQ (no FCR, cast-timing-sources d4) and is left out",
+    "names": [
+     "Cyclone Armor",
+     "Firestorm",
+     "Molten Boulder",
+     "Eruption",
+     "Volcano",
+     "Tornado",
+     "Twister",
+     "Hurricane",
+     "Oak Sage",
+     "Heart of Wolverine",
+     "Spirit of Barbs",
+     "Raven",
+     "Summon Spirit Wolf",
+     "Summon Fenris",
+     "Summon Grizzly",
+     "Vines",
+     "Plague Poppy",
+     "Cycle of Life"
+    ]
+   }
+  ]
+ }
 }
