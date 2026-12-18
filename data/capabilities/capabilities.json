@@ -429,7 +429,8 @@
      "press": "tap"
     },
     "reach": {
-     "range": 0
+     "range": 0,
+     "rangeByLevel": {"base": 4, "mul": 2, "div": 3}
     },
     "power": "spell",
     "driver": "attack"

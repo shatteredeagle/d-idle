@@ -18,6 +18,8 @@ card: "corpseolder"
 branch: agent/corpseolder
 lane: next
 verified: U
+result: merged, not verified live (offline two-class test only; the lab check is a second death followed by a reset for the older body)
+evidence: go test -p 1 ./internal/bot -run TestResetFirstForOlderDressedBody (Paladin, Sorceress; five cases each)
 owns:
   - "internal/bot/death.go"
   - "internal/bot/death_test.go"
@@ -33,5 +35,5 @@ From docs/probes/fable-review-fbrecover-2026-12-18.md (review D) and review E (f
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 reset for the dressed older body, two-class test
+- [x] #1 reset for the dressed older body, two-class test
 <!-- AC:END -->

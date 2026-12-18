@@ -83,7 +83,6 @@
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
-| slotwhen | in-progress | - | `internal/delivery/slot.go`<br>`internal/combat/rotation.go`<br>`internal/combat/fight.go`<br>`internal/combat/castfirst.go`<br>`internal/combat/affix.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`docs/combat.md` | - |
 | sorcstatic | proposed | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
 | respecdriver | in-progress | - | `docs/research/respec-driver-2026-12.md`<br>`docs/respec-driver.md`<br>`docs/probes/respec-verb-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`internal/leveler/build.go`<br>`internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecdriver_test.go`<br>`internal/d2dctl/respec.go`<br>`internal/d2dctl/respec_test.go`<br>`internal/d2dctl/testdata/respec_stats_reply.txt`<br>`internal/env/tuning_respec.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/respecd2d_test.go`<br>`cmd/d2bot/respeclive_test.go`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`data/darklaunch/respec.driver.json`<br>`docs/knobs.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -172,10 +171,8 @@
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
-| corpseorder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md` | - |
 | corpseolder | proposed | - | `internal/bot/death.go`<br>`internal/bot/death_test.go` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
-| gcdefault | proposed | - | `internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`internal/env/gcdefault_test.go`<br>`cmd/d2bot/heapguard_test.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -232,14 +229,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 5f03e2b3f 12-18 14:02 `Merge agent/gcdefault: Merge branch 'main' into gcdefault` (gcdefault)
-- 0dc703b33 12-18 14:01 `Merge branch 'main' into gcdefault` (-)
-- 0023b468c 12-18 13:50 `Merge agent/softleave2: softleave2: hardcore harness for the two old chicken tests, TestManaChickenSoftNoLeave, owns widened` (softleave2)
-- 8d8de9eed 12-18 13:49 `Merge agent/slotwhen: Merge branch 'main' into slotwhen` (slotwhen)
-- cd3e1da6d 12-18 13:48 `Merge branch 'main' into slotwhen` (-)
-- fb338b494 12-18 13:38 `Merge remote-tracking branch 'origin/main' into agent/gcdefault` (-)
-- 19ac41200 12-18 13:36 `Merge remote-tracking branch 'origin/main' into agent/softleave2` (-)
-- a4be9d19e 12-18 13:30 `Merge agent/memprofrate: memprofrate: card text without the lab path` (memprofrate)
-- 8daaea3c5 12-18 13:26 `Merge remote-tracking branch 'origin/main' into agent/memprofrate` (-)
-- ddcb20153 12-18 12:44 `Merge agent/readlean2: Merge branch 'main' into readlean2` (readlean2)
+- 445f6c709 12-18 15:25 `Merge agent/corpseolder: Merge branch 'main' into corpseolder` (corpseolder)
+- 8bb2713cc 12-18 15:23 `Merge branch 'main' into corpseolder` (-)
+- 280129c62 12-18 15:18 `Merge remote-tracking branch 'origin/main' into agent/corpseolder` (-)
+- 8316dbe12 12-18 15:17 `Merge agent/tablecover: Merge branch 'main' into tablecover` (tablecover)
+- 646bd97ef 12-18 15:16 `Merge branch 'main' into tablecover` (-)
+- 06411e834 12-18 15:04 `Merge agent/corpseorder: Merge branch 'main' into corpseorder` (corpseorder)
+- 2b21dd1a4 12-18 15:03 `Merge branch 'main' into corpseorder` (-)
+- fa5b25846 12-18 14:53 `Merge remote-tracking branch 'origin/main' into agent/corpseorder` (-)
+- e008e9b5d 12-18 14:37 `Merge agent/slotwhen2: Merge branch 'main' into slotwhen2` (slotwhen2)
+- bdbb927b4 12-18 14:36 `Merge branch 'main' into slotwhen2` (-)
 <!-- statusgen:end -->

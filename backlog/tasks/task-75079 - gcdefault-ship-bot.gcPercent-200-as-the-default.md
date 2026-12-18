@@ -1,10 +1,11 @@
 ---
 id: TASK-75079
 title: 'gcdefault: ship bot.gcPercent 200 as the default'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T18:21:00Z'
+updated_date: '2026-12-18T19:27:00Z'
 labels:
   - bot
   - chore
