@@ -1,10 +1,11 @@
 ---
 id: TASK-75031
 title: 'portalcopy: refresh the lab copy of the portal verb after portalclick'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T06:38:00Z'
+updated_date: '2026-12-18T07:18:00Z'
 labels:
   - bot
   - bot-fix

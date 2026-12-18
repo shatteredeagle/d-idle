@@ -145,7 +145,6 @@ backlog/tasks/task-69116 - fwvault-Vault-grid-with-tooltip-and-rarity-glow.md  c
 backlog/tasks/task-69117 - apisse-SSE-topics-on-change-and-engine-state-field.md  credit-runner  uisdk
 backlog/tasks/task-69118 - uisign-ship-didle-ui.app-in-the-bundle-inside-out-signing-BUILD-stamp.md  credit-runner  uisdk
 backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-ADR-text.md  credit-runner  uisdk
-backlog/tasks/task-75029 - portalclick-find-why-the-town-portal-click-is-dropped-portalfix-AC2.md  credit-runner  portalcopy
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
@@ -153,8 +152,6 @@ cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
-cmd/d2bot/d2dwire.go  credit-runner  portalcopy
-cmd/d2bot/d2dwire_test.go  credit-runner  portalcopy
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
@@ -162,8 +159,6 @@ cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
-cmd/d2drill/portal_copy.go  credit-runner  portalcopy
-cmd/d2drill/portal_copy_test.go  credit-runner  portalcopy
 cmd/didlebundle/  credit-runner  bundleuserdir
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default

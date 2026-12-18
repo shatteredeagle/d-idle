@@ -164,7 +164,6 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | portalclick | queued | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go` | - |
-| portalcopy | proposed | - | `cmd/d2drill/portal_copy.go`<br>`cmd/d2drill/portal_copy_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`backlog/tasks/task-75029 - portalclick-find-why-the-town-portal-click-is-dropped-portalfix-AC2.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
