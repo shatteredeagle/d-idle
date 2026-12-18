@@ -1,10 +1,11 @@
 ---
 id: TASK-1653
 title: 'slotwhen: attack-slot conditions as data (boss, crowd, immune fallback)'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:47:00Z'
+updated_date: '2026-12-18T19:59:00Z'
 labels:
   - bot
   - feature
