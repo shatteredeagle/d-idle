@@ -503,3 +503,33 @@ func TestInvariantBuildDrift(t *testing.T) {
 		t.Fatalf("drift not recorded: calls %d pending %v", calls, m.pending)
 	}
 }
+
+// Life 0 right after a death is the respawn in town; it is tolerated for lifeZeroRespawnGrace, a hero stuck at 0
+// beyond that and a hero that never died are still flagged.
+func TestInvariantLifeZeroRespawn(t *testing.T) {
+	zero := func(f *invFacts) { f.life, f.lifePct, f.inTown = 0, 0, true }
+	grace := int(lifeZeroRespawnGrace / time.Second)
+	for _, h := range invHeroes {
+		// died, then reads life 0 alive for less than the grace window
+		m := &invMon{}
+		f := h.facts(t0)
+		f.dead, f.inTown = true, true
+		runInv(m, f, 5, nil)
+		f.dead = false
+		zero(&f)
+		f.now = f.now.Add(5 * time.Second)
+		if got := runInv(m, f, grace-1, nil); got["life-zero-alive"] != 0 {
+			t.Errorf("%s: respawn window flagged %v", h.name, got)
+		}
+		// stuck at 0 well past the window
+		if got := runInv(m, f, grace+30, nil); got["life-zero-alive"] == 0 {
+			t.Errorf("%s: stuck at 0 beyond the limit not flagged", h.name)
+		}
+		// never died
+		f = h.facts(t0)
+		zero(&f)
+		if got := runInv(&invMon{}, f, 10, nil); got["life-zero-alive"] == 0 {
+			t.Errorf("%s: never-died hero at life 0 not flagged", h.name)
+		}
+	}
+}

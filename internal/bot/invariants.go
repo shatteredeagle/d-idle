@@ -109,6 +109,10 @@ func invRowOf(name string) invRow {
 	panic("invariant row missing: " + name) // a programming error caught by the table test
 }
 
+// lifeZeroRespawnGrace is how long after the last dead tick a living hero may still read life 0: the respawn in
+// town. Game clock (the monitor's now). Beyond it plus the row's Secs the hero counts as stuck.
+const lifeZeroRespawnGrace = 20 * time.Second
+
 // invFacts is everything one tick needs; built from the snapshot and loop state by (*Runner).invTick.
 type invFacts struct {
 	now                    time.Time
@@ -164,6 +168,7 @@ type invMon struct {
 	tpArea                int
 	packSince             time.Time
 	resupSince, zeroSince time.Time
+	deadAt                time.Time // the last tick that saw the hero dead; life 0 right after it is the respawn
 	auraOffSince          time.Time
 	summonSince           time.Time
 	xpAt                  time.Time
@@ -334,6 +339,7 @@ func (m *invMon) tick(f invFacts) []invHit {
 	raw = append(raw, m.pending...)
 	m.pending = nil
 	if f.dead {
+		m.deadAt = f.now
 		// a dead hero breaks no field invariant; keep the stopwatches clean
 		m.lowSince, m.tpSince, m.resupSince, m.zeroSince, m.packSince, m.auraOffSince, m.summonSince = time.Time{}, time.Time{}, time.Time{}, time.Time{}, time.Time{}, time.Time{}, time.Time{}
 		m.seen, m.prevTown = false, false
@@ -408,7 +414,7 @@ func (m *invMon) tick(f invFacts) []invHit {
 	}
 
 	r = invRowOf("life-zero-alive")
-	if d := invSince(&m.zeroSince, f.maxLife > 0 && f.life <= 0, f.now); d >= r.dur() {
+	if d := invSince(&m.zeroSince, f.maxLife > 0 && f.life <= 0 && (m.deadAt.IsZero() || f.now.Sub(m.deadAt) >= lifeZeroRespawnGrace), f.now); d >= r.dur() {
 		hit(r.Name, "life=0/%d inTown=%v area=%d for=%ds", f.maxLife, f.inTown, f.area, int(d.Seconds()))
 	}
 

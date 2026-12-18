@@ -17,6 +17,8 @@ card: "liferespawn"
 branch: agent/liferespawn
 lane: next
 verified: U
+result: "merged, not verified live: life-zero-alive tolerates life 0 for 20s (lifeZeroRespawnGrace, game clock) after the last dead tick; stuck beyond 20s+Secs and never-died heroes still flagged; tested for sorc and pala"
+evidence: "go test ./internal/bot (TestInvariantLifeZeroRespawn) on the worker host"
 owns:
   - "internal/bot/invariants.go"
   - "internal/bot/invariants_test.go"
@@ -33,5 +35,5 @@ Owner decision 2026-12-18: the life-zero-alive row (internal/bot/invariants.go:4
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 respawn window tolerated, stuck life 0 still flagged, tested for Sorceress and Paladin
+- [x] #1 respawn window tolerated, stuck life 0 still flagged, tested for Sorceress and Paladin
 <!-- AC:END -->
