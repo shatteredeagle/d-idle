@@ -397,6 +397,7 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
+release/gates.json  credit-runner  cfgpin
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
