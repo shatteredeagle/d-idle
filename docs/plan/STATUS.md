@@ -148,7 +148,6 @@
 | zonepick | proposed | - | `internal/bot/recoveryxp.go`<br>`internal/bot/recoveryxp_test.go` | - |
 | apiwordsshort | in-progress | - | `docs/probes/api-words-short-2026-12-16.md`<br>`internal/watch/whyline.json`<br>`internal/watch/whychange.json`<br>`internal/watch/hero.go`<br>`internal/watch/loadoutsummary.go`<br>`internal/watch/loadoutsummary_test.go`<br>`internal/watch/whyline_test.go`<br>`internal/watch/testdata/whyline-paladin.json`<br>`internal/watch/testdata/whyline-sorceress.json`<br>`internal/watch/testdata/glance` | - |
 | uiarthero2 | in-progress | - | `ui/lib/panels/hero_section.dart`<br>`ui/lib/app.dart`<br>`ui/test` | - |
-| dlnodates | proposed | - | `tools/darklaunch/`<br>`data/darklaunch/`<br>`docs/process/dark-launch.md` | - |
 | epic-slecon | proposed | - | `docs/epics/epic-slecon.md` | - |
 | sleconloot | proposed | - | `internal/loot/pickup.go`<br>`internal/env/tuning_loot.go`<br>`docs/knobs.md`<br>`internal/loot/sleconloot_test.go` | - |
 | epic-scenariorunner | proposed | - | `docs/epics/epic-scenariorunner.md` | - |
@@ -172,6 +171,9 @@
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
+| sleconrec | proposed | - | `docs/probes/slecon-reconcile-2026-12-18.md` | - |
+| cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -228,14 +230,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- bb9adbed0 12-18 15:50 `Merge agent/deathholdfarm: Merge branch 'main' into deathholdfarm` (deathholdfarm)
-- dba786546 12-18 15:48 `Merge branch 'main' into deathholdfarm` (-)
-- 445f6c709 12-18 15:25 `Merge agent/corpseolder: Merge branch 'main' into corpseolder` (corpseolder)
-- 8bb2713cc 12-18 15:23 `Merge branch 'main' into corpseolder` (-)
-- 280129c62 12-18 15:18 `Merge remote-tracking branch 'origin/main' into agent/corpseolder` (-)
-- 8316dbe12 12-18 15:17 `Merge agent/tablecover: Merge branch 'main' into tablecover` (tablecover)
-- 646bd97ef 12-18 15:16 `Merge branch 'main' into tablecover` (-)
-- 06411e834 12-18 15:04 `Merge agent/corpseorder: Merge branch 'main' into corpseorder` (corpseorder)
-- 2b21dd1a4 12-18 15:03 `Merge branch 'main' into corpseorder` (-)
-- fa5b25846 12-18 14:53 `Merge remote-tracking branch 'origin/main' into agent/corpseorder` (-)
+- f14cd4e6e 12-18 16:04 `Merge agent/boardsweep: Merge branch 'main' into boardsweep` (boardsweep)
+- 7a52020db 12-18 16:04 `Merge agent/sleconrec: Merge branch 'main' into sleconrec` (sleconrec)
+- ecf4df54a 12-18 16:04 `Merge agent/kitbuygold: Merge branch 'main' into kitbuygold` (kitbuygold)
+- c57af63c5 12-18 16:03 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
+- 79893158e 12-18 16:03 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
+- 173ab8501 12-18 15:56 `Merge branch 'main' into boardsweep` (-)
+- 51f8c2aac 12-18 15:56 `Merge branch 'main' into sleconrec` (-)
+- ceaec06fc 12-18 15:56 `Merge branch 'main' into kitbuygold` (-)
+- 88eae3f20 12-18 15:56 `Merge branch 'main' into sorctablegap` (-)
+- a2e860502 12-18 15:56 `Merge branch 'main' into cfgpincheck` (-)
 <!-- statusgen:end -->
