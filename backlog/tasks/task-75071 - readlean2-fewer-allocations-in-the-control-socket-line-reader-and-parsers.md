@@ -17,6 +17,8 @@ card: "readlean2"
 branch: agent/readlean2
 lane: next
 verified: U
+result: "merged, not verified live. Needs the readlean branch (agent/readlean, its BenchmarkReadFight and TestReadLeanEqualsOld are not on main). Measured on that branch plus this one: BenchmarkReadFight 289835 B / 969 allocs to 255393 B / 530 allocs, six equality digests green. On main alone, new BenchmarkFightReads in d2dctl: 113631 B / 609 allocs to 107314 B / 118 allocs. Line reader: one string per reply; ParseMonster: stack tokens, name as substring, no Split/Join. jsonx.go untouched (target met without it)."
+evidence: "go test -p 1 ./internal/d2dctl (TestParseMonsterEqualsOld vs the old function, TestFightReplyLines); go test -bench Fight -benchmem on the readlean tip with these files copied in"
 owns:
   - "internal/d2dctl/client.go"
   - "internal/d2dctl/parse.go"
@@ -34,5 +36,5 @@ Follow-up of readlean (TASK-75060, partial: bytes target met, 750-alloc target m
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 fight-sized read at or under 750 allocs and 300 KB, equality test unchanged
+- [x] #1 fight-sized read at or under 750 allocs and 300 KB, equality test unchanged
 <!-- AC:END -->
