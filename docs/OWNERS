@@ -148,13 +148,13 @@ backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-AD
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
-cmd/d2bot/behaviors.go  credit-runner  d2botgc3
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/heapguard.go  credit-runner  d2botgogc
 cmd/d2bot/heapguard_test.go  credit-runner  d2botgogc
+cmd/d2bot/live.go  credit-runner  d2botgogc
 cmd/d2bot/main.go  credit-runner  d2botgogc
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
@@ -186,13 +186,8 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/darklaunch/boss.andarielGateFromPlan.json  credit-runner  dlext
-data/darklaunch/combat.standOK.json  credit-runner  dlext
-data/darklaunch/loot.rulesEngineLate.json  credit-runner  dlext
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
-data/darklaunch/town.plan.json  credit-runner  dlext
-data/darklaunch/town.tripMaxPerHour.json  credit-runner  dlext
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
 data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/unlocks/automations.json  credit-runner  mercplayer
@@ -253,6 +248,7 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
+docs/probes/fable-review-fbloops-2026-12-18.md  credit-runner  fbloops
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
@@ -321,8 +317,6 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
-internal/d2dcombat/rig.go  credit-runner  d2botgc3
-internal/d2dcombat/rig_test.go  credit-runner  d2botgc3
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
