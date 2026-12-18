@@ -32,7 +32,7 @@ GS 6130 stalled from 21:16:55 EST in step Restocking after death, state dead-rec
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Cause of the 212k npc visit failed loop (GS 6130, npc class 148, gold 0) found and written in the result
-- [ ] #2 Failsafe: after N failed npc visits in a step the step is given up, logged once; two-class test
-- [ ] #3 Checked whether Paladin or other Sorceress runs can hit the same loop; result says merged, not verified live
+- [x] #1 Cause of the 212k npc visit failed loop (GS 6130, npc class 148, gold 0) found and written in the result
+- [x] #2 Failsafe: after N failed npc visits in a step the step is given up, logged once; two-class test
+- [x] #3 Checked whether Paladin or other Sorceress runs can hit the same loop; result says merged, not verified live
 <!-- AC:END -->
