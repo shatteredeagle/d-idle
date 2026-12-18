@@ -1,7 +1,7 @@
 ---
 id: TASK-75059
 title: 'memprofrate: choose the memory-profile sampling rate'
-status: Queued
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:58:00Z'
@@ -27,7 +27,7 @@ owns:
   - "cmd/d2bot/heapguard_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 17:29'
+updated_date: '2026-12-18 18:12'
 ---
 
 ## Description
