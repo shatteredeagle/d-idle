@@ -1,10 +1,13 @@
 ---
 id: TASK-75084
-title: 'sleconrec: reconcile the SL economy epic: which of the 10 deviation rows are done'
-status: Proposed
+title: >-
+  sleconrec: reconcile the SL economy epic: which of the 10 deviation rows are
+  done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:39:00Z'
+updated_date: '2026-12-18T21:21:00Z'
 labels:
   - docs
   - research

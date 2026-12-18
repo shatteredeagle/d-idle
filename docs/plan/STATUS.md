@@ -169,7 +169,6 @@
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
-| sleconrec | proposed | - | `docs/probes/slecon-reconcile-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slecongate18 | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
