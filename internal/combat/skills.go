@@ -7,6 +7,7 @@ import (
 
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
+	"d2lod-bot/internal/delivery"
 )
 
 // Build is the combat profile id within a class (the Build field of a classdata profile; docs/plan/leveling.md
@@ -43,10 +44,17 @@ type skillMeta struct {
 	Range int
 	Hand  Hand
 	Hold  bool
+	// RangeByLevel scales the reach with the skill level (Static Field: Kolbot's floor((lvl+4)*2/3), R).
+	RangeByLevel *delivery.RangeScale
 }
 
-// staticRange: Kolbot's floor((lvl+4)*2/3) (R).
-func staticRange(level int) int { return (level + 4) * 2 / 3 }
+// rangeAt is the reach at a skill level.
+func (m skillMeta) rangeAt(level int) int {
+	if r := m.RangeByLevel; r != nil {
+		return (level + r.Base) * r.Mul / r.Div
+	}
+	return m.Range
+}
 
 // SkillSpec is a skill the character can use right now.
 type SkillSpec struct {
@@ -99,7 +107,7 @@ func makeSpec(cat Catalog, name string, level int) (SkillSpec, bool) {
 			return SkillSpec{}, false
 		}
 	}
-	sp := SkillSpec{ID: s.ID, Name: name, Level: level, Elem: elemOf(s.EType), Kind: meta.Kind, Range: meta.Range, Hand: meta.Hand, Hold: meta.Hold,
+	sp := SkillSpec{ID: s.ID, Name: name, Level: level, Elem: elemOf(s.EType), Kind: meta.Kind, Range: meta.rangeAt(level), Hand: meta.Hand, Hold: meta.Hold,
 		ReqLevel: s.ReqLevel}
 	for _, r := range s.ReqSkills {
 		if r != "" {
@@ -108,9 +116,6 @@ func makeSpec(cat Catalog, name string, level int) (SkillSpec, bool) {
 	}
 	if meta.Kind != KindAura {
 		sp.Cost = int(math.Ceil(s.ManaCost(level)))
-	}
-	if name == "Static Field" {
-		sp.Range = staticRange(level)
 	}
 	if sp.Kind == KindMelee && sp.Range == 0 {
 		sp.Range = defaultMeleeRange

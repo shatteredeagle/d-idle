@@ -135,7 +135,7 @@
 {"name":"Slow Missiles","kind":"buff","range":0},
 {"name":"Smite","kind":"melee","range":7,"hand":"left"},
 {"name":"Spirit of Barbs","kind":"summon","range":0},
-{"name":"Static Field","kind":"self","range":0},
+{"name":"Static Field","kind":"self","range":0,"rangeByLevel":{"base":4,"mul":2,"div":3}},
 {"name":"Strafe","kind":"bolt","range":25,"hold":true},
 {"name":"Stun","kind":"melee","range":7,"hand":"left"},
 {"name":"Summon Fenris","kind":"summon","range":0},

@@ -65,6 +65,15 @@ type Use struct {
 type Reach struct {
 	Range  int    `json:"range"`
 	Stance string `json:"stance,omitempty"`
+	// RangeByLevel replaces Range with floor((level+Base)*Mul/Div) for a skill whose reach grows with its level.
+	RangeByLevel *RangeScale `json:"rangeByLevel,omitempty"`
+}
+
+// RangeScale is a level-scaled reach: floor((level+Base)*Mul/Div); Mul and Div are positive.
+type RangeScale struct {
+	Base int `json:"base"`
+	Mul  int `json:"mul"`
+	Div  int `json:"div"`
 }
 
 // Observe says how the engine sees that the skill is up.
@@ -154,6 +163,9 @@ func (d *Delivery) Validate() error {
 	}
 	if err := firstErr(chk("use.hand", d.Use.Hand, hands), chk("use.target", d.Use.Target, targets), chk("use.press", d.Use.Press, presses), chk("reach.stance", d.Reach.Stance, stances)); err != nil {
 		return err
+	}
+	if r := d.Reach.RangeByLevel; r != nil && (r.Mul <= 0 || r.Div <= 0) {
+		return fmt.Errorf("reach.rangeByLevel needs a positive mul and div, got %d and %d", r.Mul, r.Div)
 	}
 	if _, err := d.CombatKind(); err != nil {
 		return err
@@ -260,6 +272,8 @@ type CombatSkill struct {
 	Range int    `json:"range"`
 	Hand  string `json:"hand,omitempty"`
 	Hold  bool   `json:"hold,omitempty"`
+	// RangeByLevel: the reach grows with the skill level (Reach.RangeByLevel); Range is then the base value.
+	RangeByLevel *RangeScale `json:"rangeByLevel,omitempty"`
 	// Blocked: no list plays the skill (Entry.Blocked).
 	Blocked bool `json:"blocked,omitempty"`
 }
@@ -276,7 +290,7 @@ func (t *Table) CombatView() ([]CombatSkill, error) {
 		if err != nil {
 			return nil, fmt.Errorf("delivery: skill %q: %w", n, err)
 		}
-		out = append(out, CombatSkill{Name: n, Kind: k, Range: d.Reach.Range, Hand: d.Use.Hand, Hold: d.Use.Press == "repeat", Blocked: e.Blocked})
+		out = append(out, CombatSkill{Name: n, Kind: k, Range: d.Reach.Range, Hand: d.Use.Hand, Hold: d.Use.Press == "repeat", RangeByLevel: d.Reach.RangeByLevel, Blocked: e.Blocked})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out, nil
