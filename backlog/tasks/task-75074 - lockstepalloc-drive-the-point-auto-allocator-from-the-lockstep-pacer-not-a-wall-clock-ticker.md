@@ -1,7 +1,7 @@
 ---
 id: TASK-75074
 title: 'lockstepalloc: drive the point auto-allocator from the lockstep pacer, not a wall-clock ticker'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:22:00Z'
@@ -27,6 +27,7 @@ owns:
   - "cmd/d2bot/autoalloc_lockstep_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 17:29'
 ---
 
 ## Description
