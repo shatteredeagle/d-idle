@@ -12,20 +12,14 @@ In game.exe, `FUN_00535ab0` takes no experience penalty (it never runs `FUN_0053
 
 ## 2. The exact condition (game.exe `FUN_00535ab0`, V read: `disasm.py 535ab0`)
 
-```
-00535abf  call 0x5357d0          ; the gold half always runs first
-00535ac4  test edi, edi          ; edi = the killer unit
-00535ac6  je   0x535add          ; no killer: run the experience
-00535ac8  cmp  dword ptr [edi], 0
-00535acb  je   0x535ae5          ; killer is a player unit (type 0): SKIP the experience
-00535acd  mov  ecx, edi
-00535acf  call 0x58f0d0          ; the killer's owner
-00535ad4  test eax, eax
-00535ad6  je   0x535add          ; no owner: run the experience
-00535ad8  cmp  dword ptr [eax], 0
-00535adb  je   0x535ae5          ; owner is a player unit: SKIP
-00535add  push esi / mov eax, ebx / call 0x5359f0   ; the experience penalty
-```
+| Address | What it does (V read) |
+|---|---|
+| `0x535abf` | calls `FUN_005357d0`, the gold half, always first |
+| `0x535ac4..0x535ac6` | no killer unit (a null): jumps to the experience call |
+| `0x535ac8..0x535acb` | the killer's type word is 0 (a player unit): jumps past the experience call, so the penalty is skipped |
+| `0x535acd..0x535ad6` | otherwise asks `FUN_0058f0d0` for the killer's owner; none: jumps to the experience call |
+| `0x535ad8..0x535adb` | the owner's type word is 0 (a player unit): jumps past the experience call; skipped |
+| `0x535add..0x535ae0` | the experience call, `FUN_005359f0`, reached only for no killer, a killer that is not a player with no owner, or an owner that is not a player |
 
 | Killer | game.exe | d2d (upstream `a1d3292c4`, V read of `travel.cpp`) | Tag |
 |---|---|---|---|
