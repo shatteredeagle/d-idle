@@ -101,13 +101,10 @@ func castGuard(db *data.DB, bt env.BotTuning, ct env.CombatTuning, p *d2.Player,
 // when the profile safety block carries the field (card leavetime).
 const guardOneExposureSec = 3.5
 
-// guardOneOn is the seam of card guardone (TASK-75087): whether the one-estimator guard replaces the old one. It is OFF
-// here because turning it on needs a knob row (combat.guardOne, default 1, a kill switch) and an update of the tests that
-// pin the old guard (castguard_test.go, evidence_test.go, fixcrowd_test.go), none of them in the card's owns; the patch is
-// in the card report. The case for ON: the replay showed the old guard predicting a median 5426 points over 6 s against
-// 2.3 observed (ratio about 600), so it refuses by construction and is not a safety (docs/probes/safereplay-2026-12-18.md).
-// The knob replaces this function with a read of its value; the tests set it.
-var guardOneOn = func(bt env.BotTuning, ct env.CombatTuning) bool { return false }
+// guardOneOn says whether the one-estimator guard of card guardone replaces the old one: bot.castGuardMode 3 (a dark launch,
+// default 0). The replay showed the old guard predicting a median 5426 points over 6 s against 2.3 observed (ratio about
+// 600), so it refuses by construction (docs/probes/safereplay-2026-12-18.md). A variable so the tests can pin it.
+var guardOneOn = func(bt env.BotTuning, ct env.CombatTuning) bool { return bt.CastGuardMode == 3 }
 
 // castGuardOne is the guard of card guardone: ONE estimator and ONE reach for every portal path.
 //   - Estimator: DangerScore (HitDamage: the monstats columns as percent of the monlvl DM row, the mean hit, elementals

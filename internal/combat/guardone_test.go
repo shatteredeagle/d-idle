@@ -225,3 +225,20 @@ func TestCastGuardModes(t *testing.T) {
 		}
 	}
 }
+
+// Mode 3 of the knob selects the estimator (the seam reads it); modes 0 to 2 do not.
+func TestCastGuardMode3SelectsOne(t *testing.T) {
+	old := dangerTables
+	dangerTables = testDangerTables()
+	defer func() { dangerTables = old }()
+	bt, ct := env.DefaultBotTuning(), env.DefaultCombatTuning()
+	for _, b := range guardBuilds {
+		p := &d2.Player{Class: b.cls, Life: b.life, MaxLife: b.maxL, Difficulty: d2.Normal}
+		for mode := 0; mode <= 3; mode++ {
+			bt.CastGuardMode = mode
+			if got := castGuard(nil, bt, ct, p, crowdOfEight()).One; got != (mode == 3) {
+				t.Errorf("%s: mode %d One=%v", b.name, mode, got)
+			}
+		}
+	}
+}
