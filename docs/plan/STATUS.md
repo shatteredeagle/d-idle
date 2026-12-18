@@ -237,6 +237,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fb6ed2d95 12-18 12:44 `Merge agent/sellonce: Merge branch 'main' into sellonce` (sellonce)
+- 582202c81 12-18 12:41 `Merge branch 'main' into sellonce` (-)
 - b44d63db4 12-18 12:39 `Merge agent/seedssorc3: Merge branch 'main' into seedssorc3` (seedssorc3)
 - 46522440e 12-18 12:37 `Merge branch 'main' into seedssorc3` (-)
 - 7abdb9107 12-18 12:37 `Merge agent/immuneanswer: Merge branch 'main' into immuneanswer` (immuneanswer)
@@ -245,6 +247,4 @@
 - 0283dbf46 12-18 12:30 `Merge branch 'main' into readlean` (-)
 - 5b6c8d4e2 12-18 12:19 `Merge agent/guardexitloop: Merge branch 'main' into guardexitloop` (guardexitloop)
 - df52cb04f 12-18 12:17 `Merge branch 'main' into guardexitloop` (-)
-- cdaaf9317 12-18 12:11 `Merge agent/lockstepalloc: Merge branch 'main' into lockstepalloc` (lockstepalloc)
-- 9b6622ba4 12-18 12:11 `Merge agent/gcfacts: Merge branch 'main' into gcfacts` (gcfacts)
 <!-- statusgen:end -->
