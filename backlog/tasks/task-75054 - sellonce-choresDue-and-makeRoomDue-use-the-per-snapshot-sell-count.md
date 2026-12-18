@@ -1,7 +1,7 @@
 ---
 id: TASK-75054
 title: 'sellonce: choresDue and makeRoomDue use the per-snapshot sell count'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:55:00Z'
@@ -24,6 +24,7 @@ owns:
   - "internal/bot/sellonce_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 17:29'
 ---
 
 ## Description

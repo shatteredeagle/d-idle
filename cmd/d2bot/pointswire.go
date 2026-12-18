@@ -189,7 +189,7 @@ func wirePoints(stateDir, hero string, ref *runnerRef, r *bot.Runner, e *env.Env
 	r.SetPointsGate(func() bool { return (res().BotSpendsPoints() || d.Autopilot()) && !d.Locked() })
 	ref.pd = d
 	wireRespec(r, d, e)
-	go runAutoAlloc(context.Background(), d, 3*time.Second)
+	runAutoAlloc(context.Background(), e.Clock, d, 3*time.Second)
 	return d
 }
 
