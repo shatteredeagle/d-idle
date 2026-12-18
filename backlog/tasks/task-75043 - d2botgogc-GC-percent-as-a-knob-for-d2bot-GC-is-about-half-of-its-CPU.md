@@ -17,7 +17,7 @@ card: "d2botgogc"
 branch: agent/d2botgogc
 lane: now
 verified: U
-result: "merged, not verified live. Knob bot.gcPercent (default 100 = no change) and applyGCPercent exist with tests; the call in cmd/d2bot/live.go is a one-line patch outside owns (see section Wiring). Offline table below; recommended 200."
+result: "merged, not verified live. Knob bot.gcPercent (default 100 = no change) and applyGCPercent exist with tests; the call is wired in cmd/d2bot/live.go before the heapguard goroutine (owns widened by the coordinator 12-18; the call line itself has no test). Offline table below; recommended 200."
 evidence: "go test -p 1 ./cmd/d2bot ./internal/env; offline loop table in this card"
 owns:
   - "cmd/d2bot/main.go"
@@ -25,6 +25,7 @@ owns:
   - "cmd/d2bot/heapguard_test.go"
   - "internal/env/tuning_bot.go"
   - "docs/knobs.md"
+  - "cmd/d2bot/live.go"
 exclusive: []
 contracts: []
 ---
