@@ -1,10 +1,11 @@
 ---
 id: TASK-75018
 title: 'seedssorc2: register Sorceress spare seeds 6170-6179'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T03:53:00Z'
+updated_date: '2026-12-18T05:07:00Z'
 labels:
   - bot
   - chore
