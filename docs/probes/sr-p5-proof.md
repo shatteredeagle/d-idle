@@ -23,7 +23,7 @@ Scenarios (`d2d.scenario/1`, written by a short generator kept in the lab work a
 
 | File | sha256 of the file | Content |
 |---|---|---|
-| `p5a.json` | `a5c362d79fbc585d7ba5e49a819660a7225fd1fe294c5021b5e1a9bae74895b1` | Barbarian (class 4), map seed 3, start Blood Moor, `goto` cell (68,29), `set_level` 12, 6 `zombie1` and 6 `fallen1` spawned, a `hax` given; a `move` every tick (held button) walking Blood Moor to the Den of Evil and back (legs at ticks 0, 400, 900, 1500, 2100, 2700). Level changes seen in the event log: Blood Moor to the Den at tick 480, back at 900 and again later (V: `level_changed` event lines). Hits, hurt and death events: 51 event lines |
+| `p5a.json` | `a5c362d79fbc585d7ba5e49a819660a7225fd1fe294c5021b5e1a9bae74895b1` | hero class 4 (Barbarian by the usual class order; U, not read back), map seed 3, start Blood Moor, `goto` cell (68,29), `set_level` 12, 6 `zombie1` and 6 `fallen1` spawned, a `hax` given; a `move` every tick (held button) walking Blood Moor to the Den of Evil and back (legs at ticks 0, 400, 900, 1500, 2100, 2700). Level changes seen in the event log: Blood Moor to the Den at tick 480, back at 900 and again later (V: `level_changed` event lines). Hits, hurt and death events: 51 event lines |
 | `p5b.json` | `cf2f943e9b866dcaeb6f21f3977124d78690859471608ac760e57901a75b9afa` | Sorceress (class 1, expansion), map seed 12345, `rng_seed` 777, Cold Plains, level 24, Fire Bolt level 12, 18 spawned monsters (8 `fallen1`, 6 `skeleton1`, 4 `zombie1`), 18 Fire Bolt casts 45 ticks apart: missiles, hits, kills and drops, 70 event lines. No level change in this file |
 
 The plan asks for the maintainer's content plus a level change and a return in one scenario; here that is split over two files (`p5a` level change, `p5b` missiles, drops). U: one file with both was not made.
@@ -77,7 +77,23 @@ Reading: a changed seed or setup value changes the state at the first tick (it i
 
 ## T6 five same-seed full-bot runs of 10,000+ ticks
 
-RESULT_T6
+Capacity first (V): the worker host was busy with the night recert runs of other work (load 22 to 50, six of the seven d2d slots held by others, `d2dslot.sh status`), so five parallel d2d runs (about 27 extra load) were NOT started; the five runs went one after the other on the one free slot (same seed and binaries, so serial is as valid as parallel, `tools/d2ddet/pair.sh` comment). The slot pool (`d2dslot.sh`) admitted every run; no process of anyone else was touched.
+
+Command (V, from a private copy of `tools/d2ddet/pair.sh` and the bot built from this branch, `go build -o d2bot.p5 ./cmd/d2bot` at tip `8d8c622d6` of this branch, sha256 `2f70c91d8d72f7b0cddce58049de5b5b574167d665ed16bb1c94d0444be430fb`; the d2d is the P5 build of fork commit `5051ddd36`, headless, `--lockstep`, `SDL_VIDEODRIVER=dummy`):
+
+```
+D2D_AGENT=sr-p5 D2D_BIN=<p5-build>/apps/d2d/d2d PAR=1 ./pair.sh p6 d2bot.p5 23 12000 12m 5
+./d2ddet compare p6-A.jnl p6-X.jnl -ignore state          # X = B, C, D, E
+```
+Five full-bot runs (`--backend d2d --managed --d2d-class 4 --char Dety --seed 23 --goals campaign`, fresh Sorceress character in a run-private data dir, journal checkpoint every 250 ticks), each 12,000 virtual ticks: journals of 65,923 / 66,769 / 66,798 / 66,932 / 66,833 records (A to E), last ticks 12007, 12176, 12194, 12218, 12175, 48 journal checkpoints each; journal sha256 (first 16 hex) A `46c0d130a9e89c8e`, B `0b7298a830386059`, C `5da108352b2e557f`, D `15cf71aba36ad6e4`, E `9ecc5ddaf56306b3`.
+
+Result: **NOT identical. T6 is RED** (the gate "5 same-seed runs identical to 10,000+ ticks" is not met).
+
+| Pair | Plain compare | With `-ignore state` |
+|---|---|---|
+| A vs B, C, D, E | all four diverge at record 73, tick 15: the `state` reply differs (the camera `cam=` smoothing runs in wall time: known source 6 of docs/d2d-determinism.md; the journal's mask did not hide it in these runs, U why) | A vs B, C, E: identical for **22,794 records and 18 equal checkpoints (to tick 4501)**, first divergence tick 4516; A vs D: 22,657 records, 17 equal checkpoints (to tick 4251), first divergence tick 4486 |
+
+The first divergence (all four pairs), per `d2ddet`: "COMMAND differs with identical state so far: BOT-SIDE". Concretely (V, journal lines 25159/25160): at tick 4516 runs B, C and E send `debug level` (from `d2dworld.(*World).update`, a level refetch) before `state`; run A does not (reads `state` directly). All dumps, monsters, npcs and ground replies before it are byte-equal (same digests), so the engine's state was equal up to the refetch. This is the shape of source 4 of docs/d2d-determinism.md (a refetch that depends on when neighbour level data is installed): the fork's `--lockstep` wait for level builds is in this binary (S: `wait_for_level_builds` in `gamedata.cpp`), and the divergence moved from tick 3002 to 3230 (old pairs) to about 4500; why `d2dworld.update` refetches in one run only is not investigated (U): by `d2ddet`'s rule it is classified bot-side, by the older note it may be the install timing; this record does not decide. The engine's own `d2d.statehash` is not in the journal (the `hash` verb is not read by the bot), so "compared by both the engine hash and the journal hash" is NOT done: journal hash only (U for the engine hash across bot runs).
 
 ## T7 memory checker
 
