@@ -1,7 +1,7 @@
 ---
 id: TASK-75036
 title: 'castguard: is the cast-exposure guard too strict for the early portal at 26-39% life'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T08:50:00Z'
@@ -22,6 +22,7 @@ owns:
   - "internal/combat/safety_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 09:00'
 ---
 
 ## Description

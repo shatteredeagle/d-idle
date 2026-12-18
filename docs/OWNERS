@@ -310,8 +310,6 @@ internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/friend.go  credit-runner  d2botgc
 internal/combat/mercfield.go  credit-runner  stage2
-internal/combat/safety.go  credit-runner  castguard
-internal/combat/safety_test.go  credit-runner  castguard
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
