@@ -1,6 +1,7 @@
 package combat
 
 import (
+	"encoding/json"
 	"fmt"
 	"hash/fnv"
 	"reflect"
@@ -141,5 +142,140 @@ func TestNovaDecisionsGoldenColdSorceress(t *testing.T) {
 	t.Logf("digest %016x", h.Sum64())
 	if want := uint64(0xb6f97474b0f258d3); h.Sum64() != want {
 		t.Fatalf("nova decisions changed: digest %016x (want %016x)", h.Sum64(), want)
+	}
+}
+
+func whenSpecs(names ...string) []SkillSpec {
+	var out []SkillSpec
+	for _, n := range names {
+		out = append(out, SkillSpec{Name: n})
+	}
+	return out
+}
+
+func skNames(order []SkillSpec) []string {
+	var out []string
+	for _, s := range order {
+		out = append(out, s.Name)
+	}
+	return out
+}
+
+// Card slotwhen, criterion 4: a Necromancer band lists Bone Spear as a boss-only entry; the same line serves a boss and
+// a trash target, and only the boss keeps it. Written as band JSON so the object form of an attack entry is read too.
+func TestBandEntryBossOnlyForTheNecromancer(t *testing.T) {
+	var b Band
+	raw := `{"minLevel":18,"requires":"Bone Spear","attack":[{"skill":"Bone Spear","when":{"targetIs":["boss"]}},"Teeth","Attack"]}`
+	if err := json.Unmarshal([]byte(raw), &b); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(b.Attack, []string{"Bone Spear", "Teeth", "Attack"}) {
+		t.Fatalf("names %v", b.Attack)
+	}
+	none := func(string) int { return 0 }
+	nobody := func(int) int { return 0 }
+	boss := Target{Boss: true, Elite: true, LifePct: 100}
+	elite := Target{Elite: true, LifePct: 100}
+	trash := Target{LifePct: 100}
+	order := whenSpecs("Bone Spear", "Teeth", "Attack")
+	if got := skNames(filterWhen(&b, order, &boss, d2.Normal, none, nobody)); !slices.Equal(got, []string{"Bone Spear", "Teeth", "Attack"}) {
+		t.Errorf("boss: %v", got)
+	}
+	for name, tg := range map[string]Target{"elite": elite, "trash": trash} {
+		if got := skNames(filterWhen(&b, order, &tg, d2.Normal, none, nobody)); !slices.Equal(got, []string{"Teeth", "Attack"}) {
+			t.Errorf("%s: %v, want Bone Spear dropped", name, got)
+		}
+	}
+	// the real Necromancer profile reads the same shape: no entry has a condition today, so its order is untouched
+	for _, pr := range Profiles() {
+		for _, bd := range pr.Bands {
+			if len(bd.When) != 0 {
+				t.Errorf("%s: band %d carries conditions the card did not ship", pr.ProfileID(), bd.MinLevel)
+			}
+		}
+	}
+}
+
+// The other conditions: life floor per difficulty, casts per target, crowd, and the immune fallback, on a Paladin-style
+// band (a second class, build rules need two builds).
+func TestBandEntryConditions(t *testing.T) {
+	var b Band
+	raw := `{"attack":["Fire Bolt",
+		{"skill":"Smite","when":{"targetLifeAbovePct":{"hell":50},"maxCastsPerTarget":2}},
+		{"skill":"Holy Fire","when":{"crowdWithin":{"n":3,"radius":5}}},
+		{"skill":"Static Field","when":{"onlyWhenBlocked":true}}]}`
+	if err := json.Unmarshal([]byte(raw), &b); err != nil {
+		t.Fatal(err)
+	}
+	order := whenSpecs("Fire Bolt", "Smite", "Holy Fire", "Static Field")
+	casts := map[string]int{}
+	crowd := 0
+	run := func(tg Target, d d2.Difficulty) []string {
+		return skNames(filterWhen(&b, order, &tg, d, func(n string) int { return casts[n] }, func(int) int { return crowd }))
+	}
+	tg := Target{LifePct: 40}
+	if got := run(tg, d2.Normal); !slices.Equal(got, []string{"Fire Bolt", "Smite"}) {
+		t.Errorf("normal 40 percent: %v", got)
+	}
+	if got := run(tg, d2.Hell); !slices.Equal(got, []string{"Fire Bolt"}) {
+		t.Errorf("hell 40 percent (floor 50): %v", got)
+	}
+	casts["Smite"] = 2
+	if got := run(tg, d2.Normal); !slices.Equal(got, []string{"Fire Bolt"}) {
+		t.Errorf("after two casts: %v", got)
+	}
+	crowd = 3
+	if got := run(tg, d2.Normal); !slices.Equal(got, []string{"Fire Bolt", "Holy Fire"}) {
+		t.Errorf("crowd of three: %v", got)
+	}
+	for i := 0; i < 3; i++ {
+		order[i].Elem = data.Fire
+	}
+	immune := Target{LifePct: 100, HasRes: true}
+	immune.Res[data.Fire] = 100
+	crowd = 0
+	if got := run(Target{LifePct: 100, HasRes: true}, d2.Normal); slices.Contains(got, "Static Field") {
+		t.Errorf("a target the first entry hurts still offers the fallback: %v", got)
+	}
+	if got := run(immune, d2.Normal); !slices.Contains(got, "Static Field") {
+		t.Errorf("fire immune target keeps no fallback: %v", got)
+	}
+}
+
+func TestSlotRowsValidate(t *testing.T) {
+	skills := map[string]skillMeta{"Static Field": {}, "Frost Nova": {}}
+	ok := Profile{Class: "sorceress", Build: "x", Slots: []SlotRow{{Skill: "Static Field", Role: SlotOpener, Source: "U"}}}
+	if err := validateSlots([]Profile{ok}, skills); err != nil {
+		t.Fatal(err)
+	}
+	for name, row := range map[string]SlotRow{
+		"unknown role":    {Skill: "Static Field", Role: "boss", Source: "U"},
+		"no source":       {Skill: "Static Field", Role: SlotOpener},
+		"unknown skill":   {Skill: "Nope", Role: SlotOpener, Source: "U"},
+		"crowd w/o crowd": {Skill: "Frost Nova", Role: SlotCrowd, Source: "U"},
+		"fallback always": {Skill: "Static Field", Role: SlotFallback, Source: "U"},
+		"bad difficulty":  {Skill: "Static Field", Role: SlotOpener, Source: "U", When: delivery.AttackWhen{TargetLifeAbovePct: map[string]int{"easy": 5}}},
+	} {
+		p := Profile{Class: "sorceress", Build: "x", Slots: []SlotRow{row}}
+		err := validateSlots([]Profile{p}, skills)
+		if err == nil || !strings.Contains(err.Error(), "sorceress") {
+			t.Errorf("%s: err %v, want one naming the profile", name, err)
+		}
+	}
+}
+
+// Build data: only the Sorceress profiles carry the three rows, and a profile without rows plays none of them.
+func TestSorceressProfilesCarryTheSlotRows(t *testing.T) {
+	for _, pr := range Profiles() {
+		pr := pr
+		want := pr.Class == "sorceress"
+		for _, role := range []string{SlotOpener, SlotCrowd, SlotFallback} {
+			if got := pr.slotRow(role) != nil; got != want {
+				t.Errorf("%s: row %s present %v, want %v", pr.ProfileID(), role, got, want)
+			}
+		}
+	}
+	if noProfile.slotRow(SlotOpener) != nil {
+		t.Error("the no-profile placeholder has an opener row")
 	}
 }
