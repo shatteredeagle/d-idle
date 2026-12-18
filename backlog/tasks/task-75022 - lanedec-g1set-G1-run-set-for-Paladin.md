@@ -21,6 +21,7 @@ owns:
   - "backlog/tasks/"
 exclusive: []
 contracts: []
+evidence: "owner popup answer 2026-12-18 in the coordinator session; run list in docs/probes/earned-andariel-f6140-2026-12-18.md"
 result: "DECIDED by the owner 2026-12-18 (popup relayed by the coordinator): all 11 finished aligned-setup Paladin Andariel runs across pins F, G and H count toward G1 (8 of 10); Paladin G1 met 11 of 11, first-attempt kills. Pins and run list: docs/probes/earned-andariel-f6140-2026-12-18.md. Sorceress not proven. Not verified live by this card (decision only)."
 ---
 
