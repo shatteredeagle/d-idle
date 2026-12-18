@@ -46,10 +46,10 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (none) no milestone | 1197 | 704 | 4 | 2 | 412 | 0 | 75 | 59% | 2026-12-18 | 210 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
-| m-14 Proving Ground and lab | 146 | 118 | 0 | 0 | 20 | 0 | 6 | 81% | 2026-12-18 | 29 | TASK-1632 sweepnight, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
-| m-15 Town and economy | 71 | 48 | 0 | 1 | 11 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
+| m-14 Proving Ground and lab | 146 | 118 | 0 | 1 | 20 | 0 | 5 | 81% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
+| m-15 Town and economy | 71 | 48 | 0 | 1 | 12 | 0 | 6 | 68% | 2026-12-18 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 12 | 0 | 9 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-21 Bot core and arbiter | 172 | 125 | 0 | 0 | 38 | 0 | 6 | 73% | 2026-12-18 | 34 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
+| m-21 Bot core and arbiter | 172 | 125 | 0 | 1 | 38 | 0 | 5 | 73% | 2026-12-18 | 34 | TASK-75021 liferespawn, TASK-973 arbmig, TASK-2025 evademask |
 | m-24 Research and reviews | 95 | 88 | 0 | 0 | 6 | 0 | 0 | 93% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 9 | 0 | 19 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
