@@ -1,10 +1,11 @@
 ---
 id: TASK-75005
 title: 'drinkC: rejuvenation potion line 35 to 40 (SoloLeveling parity)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T23:48:00Z'
+updated_date: '2026-12-18T01:33:00Z'
 labels:
   - bot
   - bot-fix
