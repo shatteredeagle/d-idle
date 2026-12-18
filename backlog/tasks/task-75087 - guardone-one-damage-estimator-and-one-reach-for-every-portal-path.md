@@ -27,6 +27,7 @@ owns:
   - "internal/env/tuning_bot.go"
   - "docs/knobs.md"
   - "data/darklaunch/bot.castGuardMode.json"
+  - "cmd/d2bot/adapters.go"
 exclusive: []
 contracts: []
 result: "merged, not verified live. Dark knob bot.castGuardMode (0 today, byte-identical; 1 count rule only; 2 never block) and the guardone estimator (DangerScore/HitDamage over the measured 3.5 s exposure, one reach: combat.dangerMeleeReach/dangerRangedReach) behind a seam that is off; crowd portal reachable with 8 in the crowd and 2 in reach (Sorceress, Paladin). ONE waiver: a softcore hero at or below its chicken line casts anyway. Curse retreat path (fighter.go) left to a patch."
