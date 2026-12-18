@@ -190,6 +190,7 @@ data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/unlocks/automations.json  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
+docs/combat.md  credit-runner  slotwhen
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -319,12 +320,18 @@ internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  portalfix
+internal/combat/affix.go  credit-runner  slotwhen
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
+internal/combat/castfirst.go  credit-runner  slotwhen
+internal/combat/classdata.go  credit-runner  slotwhen
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/classdata/profiles.json  credit-runner  slotwhen
+internal/combat/fight.go  credit-runner  slotwhen
 internal/combat/hard.go  credit-runner  softleave2
 internal/combat/mercfield.go  credit-runner  stage2
+internal/combat/rotation.go  credit-runner  slotwhen
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
@@ -340,6 +347,7 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
+internal/delivery/slot.go  credit-runner  slotwhen
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  stage2
