@@ -1,10 +1,13 @@
 ---
 id: TASK-75013
-title: 'pvpdeath2: pvp-death pack gets the fix, claim-0 counts, mutants and the PR body draft'
-status: Proposed
+title: >-
+  pvpdeath2: pvp-death pack gets the fix, claim-0 counts, mutants and the PR
+  body draft
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T01:40:00Z'
+updated_date: '2026-12-18T01:51:00Z'
 labels:
   - d2d
   - upstream-pr
