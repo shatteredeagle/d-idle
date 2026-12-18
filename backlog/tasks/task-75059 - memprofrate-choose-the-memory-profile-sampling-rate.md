@@ -18,7 +18,7 @@ branch: agent/memprofrate
 lane: next
 verified: U
 result: "Verified live, one A/B pair (lane-lab, 26 min, same host load, profiler on; A=main 3fa190797, B=14c34982d). Rate set in init() at 16 MiB (memProfileRate, heapguard.go; skipped when GODEBUG sets memprofilerate; never 0). BuckHashSysKB at minute 1/12/24: A 2813/19380/40258 (about 1.6 MB/min), B 1503/3412/5445 (about 0.17 MB/min: slow, not strictly flat). mProf_Flush at minute 25: A 4.10 s = 11.3% of the 60 s window, B not in the top 45. gcBgMarkWorker A 34.6% vs B 29.7%. cpu_s_per_game_hour at minute 26: A 90.2 vs B 72.8. Caveats: the minute-1 window was really minute 3.5; gate compiles were running at start. 64 MiB fallback not needed. Optional follow-up: flatness retest."
-evidence: "go test -p 1 -count=1 ./cmd/d2bot -run HeapGuard|MemProfile; go vet ./cmd/d2bot; lab pair profiles in ~/.cache/andyrecert/night-2026-12-18-L/MA and MB/profile/; preflight-local clean."
+evidence: "go test -p 1 -count=1 ./cmd/d2bot -run HeapGuard|MemProfile; go vet ./cmd/d2bot; lab pair profiles in the lab run dir MA and MB profile folders; preflight-local clean."
 owns:
   - "cmd/d2bot/main.go"
   - "cmd/d2bot/heapguard.go"
