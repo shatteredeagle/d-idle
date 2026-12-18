@@ -21,6 +21,8 @@ owns:
   - "docs/probes/kitbuy-gold-2026-12-18.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live; analysis. The hit gold is purse plus stash; 8 of 16 lines (gold >= 100, GQ1, GQ4, GS1 to GS5) are pack mana potions that never reach the belt (kit counts belt only, shop counts pack): bug, card proposed in the doc"
+evidence: "bot.log greps of the lab night dirs, source read (kitgate.go, shop.go, invariants.go); docs/probes/kitbuy-gold-2026-12-18.md"
 ---
 
 ## Description
@@ -31,5 +33,5 @@ From lane-bot's read-only read of GQ1 (6172) and GQ4 (6175) bot.logs, 2026-12-18
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 each gold>=100 field-entry-no-kit line explained with log references
+- [x] #1 each gold>=100 field-entry-no-kit line explained with log references
 <!-- AC:END -->
