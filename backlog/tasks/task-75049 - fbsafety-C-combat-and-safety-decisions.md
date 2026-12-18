@@ -17,6 +17,8 @@ card: "fbsafety"
 branch: agent/fbsafety
 lane: now
 verified: U
+result: "merged, not verified live; review only: ranked design critique of the safety layer (top 5), per-build data table, measurements and seven proposed cards as text in docs/probes/fable-review-fbsafety-2026-12-18.md"
+evidence: "code reads of internal/combat (safety, crowd, castguard, danger, potioneffect, mercfield, arrival, fighter, fight), internal/resource/castguard.go, internal/bot (loop, failfight, earlyexit, safetylat, routeguard); grep -n marker extraction and a scratch count over ten Sorceress bot.logs of night-2026-12-18 (GK, GK2-4, GS, GL1, GL2: 445 deaths, 1415 portal decisions); git merge-base --is-ancestor for the pin; no run, no game"
 owns:
   - "docs/probes/fable-review-fbsafety-2026-12-18.md"
 exclusive: []
@@ -31,5 +33,5 @@ Owner go 2026-12-18 (Fable read-only review, one of five parallel agents A-E). D
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 report with ranked findings, file:line references and proposed cards
+- [x] #1 report with ranked findings, file:line references and proposed cards
 <!-- AC:END -->
