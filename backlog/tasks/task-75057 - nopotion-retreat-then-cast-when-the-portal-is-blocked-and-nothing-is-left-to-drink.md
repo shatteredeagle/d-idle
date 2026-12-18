@@ -17,6 +17,8 @@ card: "nopotion"
 branch: agent/nopotion
 lane: now
 verified: U
+result: "merged, not verified live. Softcore, exposed cast, no potion in the belt: Decide returns CrowdAbandon (step away up to 20 subtiles, then portal); crowdAct drinks from the pack first, and skips the walk with a runner close (RunnerGuard) or when pinned. Hardcore, staged and cooldown cases unchanged. Earned run: grep 'crowd: potionless retreat then portal' and fewer 'no rule asks' lines at 26-39% life."
+evidence: "go test -p 1 ./internal/combat (TestPotionlessRetreatThenPortal Sorceress+Paladin bars, TestPotionlessAbandonRetreatsThenPortals)"
 owns:
   - "internal/combat/safety.go"
   - "internal/combat/safety_test.go"
@@ -34,5 +36,5 @@ From docs/probes/fable-review-fbsafety-2026-12-18.md (review C, branch agent/fbs
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 potionless case returns retreat-then-portal, two-build test
+- [x] #1 potionless case returns retreat-then-portal, two-build test
 <!-- AC:END -->

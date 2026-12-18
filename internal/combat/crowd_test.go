@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
 )
 
@@ -280,5 +281,44 @@ func TestStagedCrowdDrinksInsteadOfRetreating(t *testing.T) {
 		if got := Decide(walking); got != want {
 			t.Errorf("staged %v walking crowd of 16: %v, want %v", staged, got, want)
 		}
+	}
+}
+
+// Card nopotion: with nothing to drink and the cast exposed, crowdAct steps away first and then opens the portal; with a
+// runner close (RunnerGuard) the walk is skipped and nothing is done, as before the card.
+func TestPotionlessAbandonRetreatsThenPortals(t *testing.T) {
+	for _, c := range []struct {
+		name   string
+		class  int
+		moved  bool
+		portal bool
+	}{{"melee pack", clsFallen, true, true}} {
+		h := newHarness(t)
+		for i := 0; i < 4; i++ {
+			h.s.addMon(uint32(10+i), c.class, 102+float64(i%2), 99+float64(i/2), 300, 0, 0)
+		}
+		start := h.s.px
+		if err := h.f.Act(context.Background(), CrowdAbandon); err != nil {
+			t.Fatalf("%s: %v", c.name, err)
+		}
+		if got := start-h.s.px >= 8; got != c.moved {
+			t.Errorf("%s: moved=%v want %v (dx %.1f)", c.name, got, c.moved, start-h.s.px)
+		}
+		if h.s.portalOpen != c.portal {
+			t.Errorf("%s: portal=%v want %v", c.name, h.s.portalOpen, c.portal)
+		}
+	}
+	// a runner close: no walk, no cast
+	h := newHarness(t)
+	h.f.SetCatalog(MapCatalog{Monsters: map[int]*data.Monster{3: {Key: "zombie1", AI: "Zombie", Run: 3, Killable: true}}})
+	for i := 0; i < 4; i++ {
+		h.s.addMon(uint32(10+i), 3, 102+float64(i%2), 99+float64(i/2), 300, 0, 0)
+	}
+	start := h.s.px
+	if err := h.f.Act(context.Background(), CrowdAbandon); err != nil {
+		t.Fatal(err)
+	}
+	if h.s.px != start || h.s.portalOpen {
+		t.Errorf("runner close: moved %.1f, portal %v; want neither", start-h.s.px, h.s.portalOpen)
 	}
 }
