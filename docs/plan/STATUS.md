@@ -173,6 +173,7 @@
 | kitbuygold | proposed | - | `docs/probes/kitbuy-gold-2026-12-18.md` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
+| sleconrec | proposed | - | `docs/probes/slecon-reconcile-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -230,14 +231,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7a52020db 12-18 16:04 `Merge agent/sleconrec: Merge branch 'main' into sleconrec` (sleconrec)
 - ecf4df54a 12-18 16:04 `Merge agent/kitbuygold: Merge branch 'main' into kitbuygold` (kitbuygold)
 - c57af63c5 12-18 16:03 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
 - 79893158e 12-18 16:03 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
+- 51f8c2aac 12-18 15:56 `Merge branch 'main' into sleconrec` (-)
 - ceaec06fc 12-18 15:56 `Merge branch 'main' into kitbuygold` (-)
 - 88eae3f20 12-18 15:56 `Merge branch 'main' into sorctablegap` (-)
 - a2e860502 12-18 15:56 `Merge branch 'main' into cfgpincheck` (-)
 - bb9adbed0 12-18 15:50 `Merge agent/deathholdfarm: Merge branch 'main' into deathholdfarm` (deathholdfarm)
 - dba786546 12-18 15:48 `Merge branch 'main' into deathholdfarm` (-)
-- 445f6c709 12-18 15:25 `Merge agent/corpseolder: Merge branch 'main' into corpseolder` (corpseolder)
-- 8bb2713cc 12-18 15:23 `Merge branch 'main' into corpseolder` (-)
 <!-- statusgen:end -->

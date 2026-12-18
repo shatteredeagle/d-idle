@@ -52,6 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-21 Bot core and arbiter | 205 | 128 | 1 | 0 | 63 | 0 | 10 | 62% | 2026-12-18 | 37 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
+| m-22 Agency, ladder and epics | 48 | 24 | 0 | 0 | 3 | 0 | 16 | 50% | 2026-12-18 | 112 | TASK-75084 sleconrec, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 77 | 54 | 0 | 0 | 18 | 0 | 5 | 70% | 2026-12-18 | 10 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 100 | 88 | 0 | 0 | 11 | 0 | 0 | 88% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 12 | 0 | 16 | 55% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1677 paladinrow |
@@ -64,7 +65,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-2 Fidelity Gate A | 40 | 19 | 0 | 0 | 2 | 0 | 3 | 48% | 2026-12-10 | 57 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-5 Vault tabs | 43 | 34 | 0 | 0 | 8 | 0 | 1 | 79% | 2026-12-10 | 3 | TASK-1333 fam-vaulttabs |
 | m-20 Loot and vault (legacy) | 60 | 48 | 0 | 0 | 10 | 0 | 2 | 80% | 2026-12-09 | 13 | TASK-1334 fam-vaultv, TASK-420 stashany |
-| m-22 Agency, ladder and epics | 47 | 24 | 0 | 0 | 3 | 0 | 15 | 51% | 2026-12-09 | 112 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-12 Sandboxes and autodeploy | 29 | 26 | 0 | 0 | 2 | 0 | 1 | 90% | 2026-12-02 | 5 | TASK-998 flipwave2 |
 | m-4 Find the fun | 91 | 67 | 0 | 0 | 14 | 0 | 2 | 74% | 2026-11-30 | 39 | TASK-108 qdensity, TASK-115 qqueue |
 | m-9 Dark ledger closeout | 36 | 35 | 0 | 0 | 1 | 0 | 0 | 97% | 2026-11-29 | 1 | - |
