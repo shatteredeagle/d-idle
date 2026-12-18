@@ -39,11 +39,13 @@ type corpseTownState struct {
 	arrived     time.Time // the first step in town of the new game (zero until then): the start of the load grace
 	sweepNext   time.Time // the next standing sweep (corpseSweep)
 	sweepFails  int
+	claimed     bool      // a click took the body (found) but the gear was not on the hero yet: the next step books by the worn count
+	deathAt     time.Time // the Time of the death record whose corpse this pickup is for (zero: none known)
 }
 
 func (c *corpseTownState) set(now time.Time, equip int) {
 	c.mu.Lock()
-	c.pending, c.since, c.equipBefore, c.tries, c.arrived = true, now, equip, 0, time.Time{}
+	c.pending, c.since, c.equipBefore, c.tries, c.arrived, c.claimed = true, now, equip, 0, time.Time{}, false
 	c.mu.Unlock()
 }
 
@@ -57,6 +59,15 @@ func (c *corpseTownState) clear() {
 	c.mu.Lock()
 	c.pending = false
 	c.mu.Unlock()
+}
+
+// takeClaim reports and clears the claim of a click that took the body.
+func (c *corpseTownState) takeClaim() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	was := c.claimed
+	c.claimed = false
+	return was
 }
 
 func (c *corpseTownState) tried() {
@@ -92,6 +103,11 @@ func (r *Runner) resetForCorpse(ctx context.Context, snap *d2.Snapshot, why stri
 		return
 	}
 	r.corpseTown.set(r.e.Clock.Now(), equipCount(s))
+	r.obMu.Lock()
+	if lr := r.dlog.last(); lr != nil {
+		r.corpseTown.deathAt = lr.Time
+	}
+	r.obMu.Unlock()
 	if err := r.startFreshGame(ctx, s); err != nil {
 		r.e.Log.Warn("corpse: the fresh game failed", "err", err)
 		r.corpseTown.clear()
@@ -120,6 +136,18 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 		return false
 	}
 	inTown := r.corpseTown.arrive(r.e.Clock.Now())
+	if r.corpseTown.takeClaim() {
+		if equipCount(snap) > before {
+			r.e.Log.Info("corpse: recovered in town", "worn", equipCount(snap), "before", before)
+			r.corpseTown.clear()
+			r.corpseRetrieved()
+			r.afterTownPickup(ctx)
+			return true
+		}
+		if inTown >= corpseLoadGrace { // the click took nothing: a try, as a miss would be, after the grace
+			r.corpseTown.tried()
+		}
+	}
 	found, err := r.d.CorpseTake.TakeCorpse(ctx, snap.Player.Area)
 	if err != nil {
 		r.e.Log.Warn("corpse: the click failed", "err", err)
@@ -131,7 +159,17 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 	if found && after > before {
 		r.e.Log.Info("corpse: recovered in town", "worn", after, "before", before)
 		r.corpseTown.clear()
+		r.corpseRetrieved()
 		r.afterTownPickup(ctx)
+		return true
+	}
+	// The click took the body and the gear is not on yet: it arrives a step later (fable review D: 192 of 192 pickups returned the
+	// worn set and all were booked as misses). Not a miss and not a try; the next step books it by the worn count.
+	if found {
+		r.corpseTown.mu.Lock()
+		r.corpseTown.claimed = true
+		r.corpseTown.mu.Unlock()
+		r.pause(ctx, corpseLoadPoll)
 		return true
 	}
 	// Inside the load grace nothing counts: the corpse unit may not be there yet or the click may not have landed (gearB
@@ -144,6 +182,27 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 	r.corpseTown.tried()
 	r.nudgeForCorpse(ctx, snap, tries)
 	return true
+}
+
+// corpseRetrieved settles what the failed field retrieval left behind once the town pickup worked: the death record reads
+// retrieved, and the poverty trip queued for the failed retrieval is dropped (the kit is back on the hero).
+func (r *Runner) corpseRetrieved() {
+	r.corpseTown.mu.Lock()
+	at := r.corpseTown.deathAt
+	r.corpseTown.deathAt = time.Time{}
+	r.corpseTown.mu.Unlock()
+	if !at.IsZero() {
+		r.obMu.Lock()
+		r.markCorpse(at, true, "retrieved in town")
+		if err := r.dlog.save(r.cfg.DeathLogPath); err != nil {
+			r.e.Log.Warn("death log not saved", "err", err)
+		}
+		r.obMu.Unlock()
+	}
+	if t := r.loop.trip; t != nil && t.emergency && t.plan.Poverty && t.stage == 0 {
+		r.e.Log.Info("corpse: poverty trip dropped, the kit is back")
+		r.loop.trip = nil
+	}
 }
 
 // nudgeForCorpse steps to a free cell near the hero before the next click (idea 2). The cell varies with the try number so two
