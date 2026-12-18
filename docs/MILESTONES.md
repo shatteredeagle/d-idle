@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 148 | 118 | 1 | 0 | 21 | 0 | 6 | 80% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
 | m-15 Town and economy | 71 | 48 | 0 | 1 | 12 | 0 | 6 | 68% | 2026-12-18 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-21 Bot core and arbiter | 187 | 125 | 0 | 0 | 48 | 0 | 11 | 67% | 2026-12-18 | 38 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
+| m-21 Bot core and arbiter | 190 | 125 | 0 | 0 | 48 | 0 | 14 | 66% | 2026-12-18 | 41 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
 | m-23 Lab ops and tooling | 74 | 54 | 0 | 0 | 16 | 0 | 4 | 73% | 2026-12-18 | 9 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 98 | 88 | 0 | 0 | 6 | 0 | 3 | 90% | 2026-12-18 | 5 | TASK-75047 fbpipe, TASK-75048 fbloops, TASK-75049 fbsafety |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 9 | 0 | 19 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |

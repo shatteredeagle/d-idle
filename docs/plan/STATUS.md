@@ -175,6 +175,9 @@
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
 | nopotion | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safety_test.go`<br>`internal/combat/crowd.go` | - |
+| gcfacts | proposed | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
+| memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
+| readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -231,6 +234,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- cd33f9ab2 12-18 10:12 `Merge agent/board-1218j: Merge branch 'main' into board-1218j` (board-1218j)
+- 64f3b6561 12-18 10:07 `Merge branch 'main' into board-1218j` (-)
 - 2c2e16141 12-18 10:06 `Merge agent/fbpipe: Merge branch 'main' into fbpipe` (fbpipe)
 - c5ff44d9c 12-18 10:05 `Merge agent/board-1218i: Merge branch 'main' into board-1218i` (board-1218i)
 - 6f3553347 12-18 10:05 `Merge agent/board-1218h: Merge branch 'main' into board-1218h` (board-1218h)
@@ -239,6 +244,4 @@
 - 3874aae42 12-18 10:01 `Merge branch 'main' into board-1218i` (-)
 - 87ab2302b 12-18 10:01 `Merge branch 'main' into board-1218h` (-)
 - e7e7e67d8 12-18 10:01 `Merge branch 'main' into fbsafety` (-)
-- c8c0f2041 12-18 10:00 `Merge agent/fbloops: Merge branch 'main' into fbloops` (fbloops)
-- 49ee94cdb 12-18 09:56 `Merge branch 'main' into fbloops` (-)
 <!-- statusgen:end -->
