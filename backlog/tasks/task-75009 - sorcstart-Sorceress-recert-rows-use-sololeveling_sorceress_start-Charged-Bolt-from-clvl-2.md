@@ -19,6 +19,7 @@ lane: now
 verified: U
 owns:
   - "tools/provingground/scenarios/levelfresh.json"
+  - "tools/provingground/golden/setup-banked.tsv"
 exclusive: []
 contracts: []
 result: "Only level.fresh-andariel-sorc-b-recert named the leveling table; it now names sololeveling_sorceress_start (combat lightning, read from the build file). Unit tests green; not verified live."
