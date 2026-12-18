@@ -387,10 +387,8 @@ tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
-tools/provingground/golden/setup-banked.tsv  credit-runner  sorcstart
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
-tools/provingground/scenarios/levelfresh.json  credit-runner  sorcstart
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-multishot
