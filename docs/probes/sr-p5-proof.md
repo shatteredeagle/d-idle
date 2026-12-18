@@ -1,6 +1,6 @@
 # sr-p5-proof: the determinism proof of the scenario runner (plan section 4, rows T1 to T7)
 
-> status: in progress, 2026-12-18 (card sr-p5-proof, TASK-74974). T1 to T5 done and green, T6 and T7 below. Plan: [../research/scenario-runner-build-plan.md](../research/scenario-runner-build-plan.md) "The proof (P5)". Fork code is not in this repo (GPL); this file is the record. Earlier phases: sr-p3b-hashfix, sr-p4-driver, sr-next.
+> status: current, 2026-12-18 (card sr-p5-proof, TASK-74974). Verdict: T1, T2, T3, T5 green; T4 green for load, second day not run; T6 RED (first divergence at tick 4486 to 4516, classified bot-side by d2ddet); T7 partial (perturbation checks green, MemorySanitizer not usable). The Opus review after P5 (card AC 2) is not run. Plan: [../research/scenario-runner-build-plan.md](../research/scenario-runner-build-plan.md) "The proof (P5)". Fork code is not in this repo (GPL); this file is the record. Earlier phases: sr-p3b-hashfix, sr-p4-driver, sr-next.
 
 Tags: V = verified this session (command named), S = secondary, U = not verified.
 
@@ -97,7 +97,16 @@ The first divergence (all four pairs), per `d2ddet`: "COMMAND differs with ident
 
 ## T7 memory checker
 
-RESULT_T7
+**T7 is PARTIAL: the memory checker proper (MemorySanitizer) is NOT clean-verified; two perturbation checks are green.**
+
+What a memory checker needs here: valgrind is not installed on the worker host (V: `which valgrind`), so MemorySanitizer was tried (clang 23, `-fsanitize=memory -fsanitize-memory-track-origins=1 -O1`, `scenario-run` only, build rc 0, 245 s; a second build with `-fsanitize-recover=memory`, 361 s). Result (V): it is unusable without an instrumented C++ standard library: the first report is in `std::filesystem::path` assignment in `main` and the runs print 40,000 to 100,000 reports per scenario, nearly all in the scenario file parser (`std::from_chars` and `std::set<std::string>` from libstdc++, which MSan cannot see initialised, plus the values that flow from them). With the parser put on an ignore list the garbage flowed on into `components/scenario/scenario.cpp` reports; a report-per-stack filter (kept in the lab work area) found 99,261 reports whose first project frame is in `components/scenario` and none classified in `components/game` or `components/rules` before it was stopped, but the run did not finish (the 1.1 GB per scenario stream is far slower than the plain run) and a clean "no report" result was never reached. So "no uninitialised read in `components/game` or `components/rules`" is NOT shown by MSan (U). What would make it work: build libc++ with MSan (a separate multi-hour job) or run the plain engine tests under valgrind on a host that has it.
+
+Green substitutes (V, they detect an uninitialised read only if it changes the state hash or the events):
+1. Heap fill: `MALLOC_PERTURB_=165` and `=90` (glibc fills freed and fresh allocations with a pattern), `scenario-run p5a.json` and `p5b.json` each three times (0, 165, 90): the three outputs of each file are identical to the T2 values (`b94887da...` and `d07e266d...` for the H lines, event files `6e638655...` and `e49b1e9e...`).
+2. Stack fill: a second build of `scenario-run` with `-ftrivial-auto-var-init=pattern` (rc 0, 271 s, sha256 `b2dc82ec9a2440d93c67bc0079de451321ec0c372b3854aea234b328d3b52ac2`) run through the T2 five-process harness for both files (tag `t7pat_`): all five H files and all five event files equal the T2 values; and the same binary with `MALLOC_PERTURB_=165`: H stream sha256 equal to the T2 value.
+3. The fork's own tests, same build, rc 0: `test_world_determinism` (2 s), `test_sr_p3_statehash` ("548 mutation cases over 11 sections, 0 failures", 15 s), `test_sr_p2_runner` (24 s).
+
+Limits of the substitutes (U): they do not see a read of garbage that is ignored by the hash, nor a read that happens to equal the fill pattern, nor paths the two scenarios do not execute.
 
 ## Limits (U)
 
