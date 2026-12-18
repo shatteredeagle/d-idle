@@ -235,14 +235,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e5231a5b1 12-18 11:21 `Merge agent/softleave: Merge branch 'main' into softleave` (softleave)
+- e5084e9aa 12-18 11:20 `Merge branch 'main' into softleave` (-)
 - 62a64c8fa 12-18 11:19 `Merge agent/board-1218p: Merge branch 'main' into board-1218p` (board-1218p)
 - 183216e92 12-18 11:18 `Merge branch 'main' into board-1218p` (-)
+- dd506d9b2 12-18 11:04 `Merge branch 'main' into softleave` (-)
 - 5eea815a6 12-18 11:04 `Merge agent/board-1218o: Merge branch 'main' into board-1218o` (board-1218o)
 - 6e9459cea 12-18 11:02 `Merge branch 'main' into board-1218o` (-)
 - 741736027 12-18 10:51 `Merge agent/corpsebook: Merge branch 'main' into corpsebook` (corpsebook)
 - 304c93ee8 12-18 10:49 `Merge branch 'main' into corpsebook` (-)
 - da3afd6e6 12-18 10:43 `Merge agent/andyzst: Merge branch 'main' into andyzst` (andyzst)
-- 7d036a1f7 12-18 10:43 `Merge agent/nopotion: Merge branch 'main' into nopotion` (nopotion)
-- 7d7f1ebae 12-18 10:41 `Merge branch 'main' into andyzst` (-)
-- c15deded1 12-18 10:41 `Merge branch 'main' into nopotion` (-)
 <!-- statusgen:end -->
