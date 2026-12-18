@@ -42,6 +42,7 @@ func TestHardTickChickensOnRepeatedEmptyPoolInHell(t *testing.T) {
 	h := newHarness(t)
 	left := false
 	h.f.Leave = func(ctx context.Context) error { left = true; return nil }
+	h.f.SetHardcore(true) // asserts the hardcore leave; softcore with a tome portals (card softleave2)
 	snap, _ := h.s.snapshot()
 	snap.Player.Difficulty, snap.Player.Level = d2.Hell, 80
 	snap.Player.MaxMana = 100
@@ -93,6 +94,7 @@ func TestManaBurnWatchGates(t *testing.T) {
 func TestManaChickenCooldown(t *testing.T) {
 	h := newHarness(t)
 	h.f.Leave = func(ctx context.Context) error { return nil }
+	h.f.SetHardcore(true)
 	snap, _ := h.s.snapshot()
 	snap.Player.Difficulty, snap.Player.Level, snap.Player.Class, snap.Player.MaxMana = d2.Hell, 80, d2.Sorceress, 100
 	hs := []Target{{Affixes: AffixManaBurn, Dist: 4}}

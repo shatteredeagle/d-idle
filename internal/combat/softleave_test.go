@@ -1,6 +1,8 @@
 package combat
 
 import (
+	"context"
+	"errors"
 	"testing"
 
 	"d2lod-bot/internal/d2"
@@ -62,6 +64,47 @@ func TestFailedCastSoftKeepsTome(t *testing.T) {
 			if !h.f.portalBackedOff() {
 				t.Errorf("%v: setPortalBackoff did not back off", class)
 			}
+		}
+	}
+}
+
+// Card softleave2: the mana-burn chicken obeys the same leave line as Safety's. Softcore with a tome portals; a backed-off
+// portal fights on; no tome (softcore) or hardcore leaves as before. Two builds.
+func TestManaChickenSoftNoLeave(t *testing.T) {
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, c := range []struct {
+			name           string
+			hardcore, tome bool
+			backedOff      bool
+			wantPortal     bool
+			wantChicken    bool
+		}{
+			{"softcore tome", false, true, false, true, false},
+			{"softcore tome portal backed off", false, true, true, false, false},
+			{"softcore no tome", false, false, false, false, true},
+			{"hardcore tome", true, true, false, false, true},
+		} {
+			t.Run(class.String()+"/"+c.name, func(t *testing.T) {
+				h := newHarness(t)
+				h.f.Leave = func(ctx context.Context) error { return nil }
+				h.f.SetHardcore(c.hardcore)
+				h.s.noTP = !c.tome
+				snap, _ := h.s.snapshot()
+				snap.Player.Difficulty, snap.Player.Level, snap.Player.Class, snap.Player.MaxMana = d2.Hell, 80, class, 100
+				if c.backedOff {
+					h.f.portalBackoff = h.f.now().Add(portalBackoff)
+				}
+				hs := []Target{{Affixes: AffixManaBurn, Dist: 4}}
+				err := burnTicks(h, snap, newFightState(), hs, 90, 10, 60, 10)
+				switch {
+				case c.wantPortal && !errors.Is(err, ErrTownPortal):
+					t.Fatalf("want ErrTownPortal, got %v", err)
+				case c.wantChicken && !errors.Is(err, ErrChicken):
+					t.Fatalf("want ErrChicken, got %v", err)
+				case !c.wantPortal && !c.wantChicken && err != nil:
+					t.Fatalf("want fight on (nil), got %v", err)
+				}
+			})
 		}
 	}
 }

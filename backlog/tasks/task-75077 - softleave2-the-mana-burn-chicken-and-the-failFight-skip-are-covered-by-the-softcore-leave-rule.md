@@ -17,12 +17,14 @@ card: "softleave2"
 branch: agent/softleave2
 lane: next
 verified: U
-result: "merged, not verified live. hard.go mana-burn chicken now goes through softNoLeave (softcore with a tome opens the portal, backed off fights on, hardcore unchanged); failFight skip test added. PARTIAL: two existing hard_test.go tests need SetHardcore(true) and the combat test lives in a patch (files outside owns), see the report."
-evidence: "go vet ./internal/combat ./internal/bot; go test -count=1 -p 1 ./internal/bot ok; combat tests red only for the two hard_test.go cases the patch fixes"
+result: "Merged, not verified live. hard.go mana-burn chicken goes through softNoLeave (softcore with a tome opens the portal, a backed-off portal fights on, hardcore and softcore without a tome leave as before); TestFailFightSkipsUnderTheLeaveLine (failFight does not sweep when Safety answers Chicken, TownPortal or CrowdAbandon) and TestManaChickenSoftNoLeave, both Sorceress and Paladin. The two old harness tests in hard_test.go now set SetHardcore(true), since they assert the hardcore leave. Owns widened to hard_test.go and softleave_test.go on the coordinator's word (2026-12-18)."
+evidence: "go vet ./internal/combat ./internal/bot; go test -count=1 -p 1 ./internal/combat ok; go test -count=1 -p 1 ./internal/bot ./internal/combat on the worker host at nice 19; tools/preflight-local.sh."
 owns:
   - "internal/combat/hard.go"
   - "internal/bot/failfight_test.go"
   - "internal/bot/fakes_test.go"
+  - "internal/combat/hard_test.go"
+  - "internal/combat/softleave_test.go"
 exclusive: []
 contracts: []
 ---
