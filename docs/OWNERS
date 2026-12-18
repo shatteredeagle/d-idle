@@ -330,9 +330,11 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/classdata/profiles.json  credit-runner  slotwhen
 internal/combat/fight.go  credit-runner  slotwhen
 internal/combat/hard.go  credit-runner  softleave2
+internal/combat/hard_test.go  credit-runner  softleave2
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/rotation.go  credit-runner  slotwhen
 internal/combat/sim_test.go  credit-runner  sorcstatic
+internal/combat/softleave_test.go  credit-runner  softleave2
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
