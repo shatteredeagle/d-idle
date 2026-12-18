@@ -164,6 +164,8 @@
 | d2botcpu | queued | - | `docs/probes/d2bot-cpu-profile-2026-12-18.md`<br>`cmd/d2bot/` | - |
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
+| portalclick | proposed | - | `cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go` | - |
+| portalcopy | proposed | - | `cmd/d2drill/portal_copy.go`<br>`cmd/d2drill/portal_copy_test.go`<br>`cmd/d2bot/d2dwire.go`<br>`cmd/d2bot/d2dwire_test.go`<br>`backlog/tasks/task-75029 - portalclick-find-why-the-town-portal-click-is-dropped-portalfix-AC2.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -220,14 +222,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 45b586afb 12-18 01:55 `Merge agent/portalcopy: Merge branch 'main' into portalcopy` (portalcopy)
 - 6be036fe5 12-18 01:54 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
 - a3b48ddec 12-18 01:54 `Merge agent/liferespawn: Merge branch 'main' into liferespawn` (liferespawn)
+- 65a4d1af7 12-18 01:51 `Merge branch 'main' into portalcopy` (-)
 - d4e764ee4 12-18 01:51 `Merge branch 'main' into d2botcpu` (-)
 - d2246aa59 12-18 01:51 `Merge branch 'main' into liferespawn` (-)
 - 7f071c43f 12-18 01:41 `Merge agent/portalfix: Merge branch 'main' into portalfix` (portalfix)
 - cdce8e805 12-18 01:39 `Merge branch 'main' into portalfix` (-)
 - 72466ee22 12-18 01:33 `Merge agent/sldrink: Merge branch 'main' into sldrink` (sldrink)
 - 94d082661 12-18 01:32 `Merge branch 'main' into sldrink` (-)
-- 2db4515f2 12-18 01:22 `Merge branch 'main' into portalfix` (-)
-- f2943de87 12-18 01:10 `Merge agent/restockloop: Merge branch 'main' into restockloop` (restockloop)
 <!-- statusgen:end -->

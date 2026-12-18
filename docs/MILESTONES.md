@@ -49,12 +49,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 146 | 118 | 0 | 1 | 20 | 0 | 5 | 81% | 2026-12-18 | 28 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
 | m-15 Town and economy | 71 | 48 | 0 | 1 | 12 | 0 | 6 | 68% | 2026-12-18 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-21 Bot core and arbiter | 173 | 125 | 0 | 1 | 38 | 0 | 6 | 72% | 2026-12-18 | 34 | TASK-75021 liferespawn, TASK-973 arbmig, TASK-2025 evademask |
+| m-21 Bot core and arbiter | 174 | 125 | 0 | 1 | 38 | 0 | 7 | 72% | 2026-12-18 | 34 | TASK-75021 liferespawn, TASK-973 arbmig, TASK-2025 evademask |
+| m-23 Lab ops and tooling | 71 | 53 | 0 | 0 | 15 | 0 | 3 | 75% | 2026-12-18 | 6 | TASK-75031 portalcopy, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 95 | 88 | 0 | 0 | 6 | 0 | 0 | 93% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 9 | 0 | 19 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
-| m-23 Lab ops and tooling | 70 | 53 | 0 | 0 | 15 | 0 | 2 | 76% | 2026-12-16 | 6 | TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-10 Backlog and merge tooling | 101 | 78 | 0 | 0 | 18 | 0 | 5 | 77% | 2026-12-15 | 16 | TASK-74501 areadec-07, TASK-74485 laneimports, TASK-74487 lane3-bot |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 3 | 0 | 22 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
 | m-1 Friends build | 59 | 49 | 0 | 0 | 5 | 0 | 0 | 83% | 2026-12-13 | 18 | - |
