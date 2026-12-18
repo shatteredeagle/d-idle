@@ -152,9 +152,6 @@ cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
-cmd/d2bot/heapguard.go  credit-runner  memprofrate
-cmd/d2bot/heapguard_test.go  credit-runner  memprofrate
-cmd/d2bot/main.go  credit-runner  memprofrate
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
