@@ -130,3 +130,13 @@ func (g *heapGuard) run(ctx context.Context) {
 		g.sleep(ctx, g.every)
 	}
 }
+
+// applyGCPercent sets the GC target percent once at start (knob bot.gcPercent, card d2botgogc) and returns the previous
+// value. 100 is Go's default, so the knob's default changes nothing; the soft memory limit the heap guard sets stays the
+// ceiling for a higher percent. A value of 0 or below is ignored (negative would switch the GC off) and reports false.
+func applyGCPercent(pct int) (prev int, applied bool) {
+	if pct <= 0 {
+		return 0, false
+	}
+	return debug.SetGCPercent(pct), true
+}

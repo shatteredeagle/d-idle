@@ -273,6 +273,7 @@ func runLive(ctx context.Context, o options, log *slog.Logger) error {
 	if lim := watchdogLimit(); lim > 0 {
 		go goSafe(runCtx, log, "watchdog", func() { newWatchdog(log, runner.LastStep, lim).run(runCtx) })
 	}
+	applyGCPercent(tune.Bot.GCPercent)
 	go goSafe(runCtx, log, "heapguard", func() {
 		newHeapGuard(log, func() int { return tune.Bot.HeapLimitMB }, filepath.Join(ip.State(), "heapguard")).run(runCtx)
 	})
