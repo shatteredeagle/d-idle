@@ -1,10 +1,11 @@
 ---
 id: TASK-75051
 title: 'fblab: E: lab throughput and logging'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:42:00Z'
+updated_date: '2026-12-18T15:29:00Z'
 labels:
   - docs
   - research
