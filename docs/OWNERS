@@ -280,6 +280,8 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/invariants.go  credit-runner  liferespawn
+internal/bot/invariants_test.go  credit-runner  liferespawn
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/questboard.go  credit-runner  cainfix4
