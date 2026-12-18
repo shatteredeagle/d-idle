@@ -88,10 +88,10 @@ func TestApplyGCPercent(t *testing.T) {
 	}
 }
 
-// The knob defaults to Go's own 100 and the heap guard still sets the soft limit with a higher percent applied.
+// The knob defaults to 200 (card gcdefault; Go's own is 100) and the heap guard still sets the soft limit with a higher percent applied.
 func TestGCPercentKnobDefaultAndLimit(t *testing.T) {
-	if d := env.DefaultBotTuning(); d.GCPercent != 100 {
-		t.Fatalf("bot.gcPercent default %d, want 100", d.GCPercent)
+	if d := env.DefaultBotTuning(); d.GCPercent != 200 {
+		t.Fatalf("bot.gcPercent default %d, want 200", d.GCPercent)
 	}
 	orig := debug.SetGCPercent(100)
 	defer debug.SetGCPercent(orig)
