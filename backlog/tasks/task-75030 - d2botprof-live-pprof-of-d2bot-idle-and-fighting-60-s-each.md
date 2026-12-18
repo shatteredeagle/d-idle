@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 69002000
 card: "d2botprof"
-branch: agent/d2botprof
+branch: agent/d2botprofdoc
 lane: next
 verified: U
 controls: TODO
