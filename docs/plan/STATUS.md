@@ -220,6 +220,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 623a4ee65 12-18 06:51 `Merge agent/dmgresult: dmgresult: Paladin dmgunits six-pair result record` (dmgresult)
 - 53ec6afbd 12-18 05:18 `Merge agent/presetreach: Merge branch 'main' into presetreach` (presetreach)
 - 1871b8203 12-18 05:16 `Merge branch 'main' into presetreach` (-)
 - a380c7ee3 12-18 05:05 `Merge agent/wallclock: Merge branch 'main' into wallclock` (wallclock)
@@ -229,5 +230,4 @@
 - b7cbf591b 12-18 04:31 `Merge agent/d2botgc2: Merge branch 'main' into d2botgc2` (d2botgc2)
 - 46c35e54b 12-18 04:31 `Merge agent/runswitch: Merge branch 'main' into runswitch` (runswitch)
 - bc693189e 12-18 04:29 `Merge branch 'main' into d2botgc2` (-)
-- 810a28ee0 12-18 04:29 `Merge branch 'main' into runswitch` (-)
 <!-- statusgen:end -->
