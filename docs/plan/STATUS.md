@@ -224,6 +224,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1083f6a73 12-18 03:56 `Merge agent/d2botprofdoc: Merge branch 'main' into d2botprofdoc` (d2botprofdoc)
+- de3f1a121 12-18 03:55 `Merge branch 'main' into d2botprofdoc` (-)
 - d2d699804 12-18 03:54 `Merge agent/board-1218d: board-1218d: d2botgc, castguard cards` (board-1218d)
 - 268166dde 12-18 03:26 `Merge agent/d2botprof: Merge branch 'main' into d2botprof` (d2botprof)
 - defb8d399 12-18 03:24 `Merge branch 'main' into d2botprof` (-)
@@ -232,6 +234,4 @@
 - 0bd0a1d89 12-18 02:27 `Merge agent/board-1218c: board-1218c: stdmissing card` (board-1218c)
 - 45b586afb 12-18 01:55 `Merge agent/portalcopy: Merge branch 'main' into portalcopy` (portalcopy)
 - 6be036fe5 12-18 01:54 `Merge agent/d2botcpu: Merge branch 'main' into d2botcpu` (d2botcpu)
-- a3b48ddec 12-18 01:54 `Merge agent/liferespawn: Merge branch 'main' into liferespawn` (liferespawn)
-- 65a4d1af7 12-18 01:51 `Merge branch 'main' into portalcopy` (-)
 <!-- statusgen:end -->
