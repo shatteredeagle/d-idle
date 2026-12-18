@@ -148,10 +148,14 @@ backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-AD
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
+cmd/d2bot/behaviors.go  credit-runner  d2botgc3
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/heapguard.go  credit-runner  d2botgogc
+cmd/d2bot/heapguard_test.go  credit-runner  d2botgogc
+cmd/d2bot/main.go  credit-runner  d2botgogc
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
@@ -207,6 +211,7 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  d2botgogc
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  sleconloot
@@ -239,6 +244,7 @@ docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
+docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
@@ -310,6 +316,8 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
+internal/d2dcombat/rig.go  credit-runner  d2botgc3
+internal/d2dcombat/rig_test.go  credit-runner  d2botgc3
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
@@ -319,6 +327,7 @@ internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/tuning_boss.go  credit-runner  stage2
+internal/env/tuning_bot.go  credit-runner  d2botgogc
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  mercplayer
