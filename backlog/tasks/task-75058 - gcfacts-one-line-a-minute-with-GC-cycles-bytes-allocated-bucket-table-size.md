@@ -20,9 +20,13 @@ verified: U
 owns:
   - "cmd/d2bot/heapguard.go"
   - "cmd/d2bot/gcfacts_test.go"
+  - "cmd/d2bot/live.go"
+  - "cmd/d2bot/d2dbackend.go"
 exclusive: []
 contracts: []
 updated_date: '2026-12-18 16:17'
+result: "merged, not verified live. Item 1: bot.gcPercent now applied (and logged once: prev, applied, source) after the tuner merged row/tuning.json in BOTH runLive and runD2D; before, runD2D never applied it (and had no heap guard). Item 2: gcfacts minute line (gcCycles, allocMB, heapAllocMB, buckHashSysKB, gcPauseMs, gcPercent) in the heap guard loop; the d2d path runs a limit-off guard for it."
+evidence: "go vet ./cmd/d2bot; go test -p 1 ./cmd/d2bot (TestStartGCPercentRowKnob, TestGCFactsMinuteLine, TestHeapGuardCarriesFacts)"
 ---
 
 ## Description
@@ -33,5 +37,5 @@ From docs/probes/fable-review-fbpipe-2026-12-18.md (review A, branch agent/fbpip
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 minute line with the five MemStats fields, no new ticker, test
+- [x] #1 minute line with the five MemStats fields, no new ticker, test
 <!-- AC:END -->

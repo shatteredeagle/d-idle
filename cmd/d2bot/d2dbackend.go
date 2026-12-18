@@ -269,6 +269,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		return err
 	}
 	applyRunPresets(&tune) // the final tuning (row, tuning.json) decides the gear and repair presets
+	startGCPercent(log, &tune, tuner)
 	var db *data.DB
 	if o.gameDir != "" {
 		if db, err = openTables(o.gameDir, filepath.Join(o.data, "cache", "tables")); err != nil {
@@ -587,6 +588,12 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if lim := watchdogLimit(); lim > 0 {
 		go goSafe(runCtx, log, "watchdog", func() { newWatchdog(log, runner.LastStep, lim).run(runCtx) })
 	}
+	// the d2d path has no heap guard; a limit-off one carries the minute line (no soft limit, no exit)
+	go goSafe(runCtx, log, "gcfacts", func() {
+		g := newHeapGuard(log, func() int { return 0 }, "")
+		g.facts = newGCFacts(log)
+		g.run(runCtx)
+	})
 	if o.managed {
 		startSaveGuard(runCtx, filepath.Join(ip.Dir(), "d2d"), ip.State(), charName, runner.LastSnapshot, log)
 	}
