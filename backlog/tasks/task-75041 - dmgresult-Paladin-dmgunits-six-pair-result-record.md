@@ -1,10 +1,11 @@
 ---
 id: TASK-75041
 title: 'dmgresult: Paladin dmgunits six-pair result record'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T11:46:00Z'
+updated_date: '2026-12-18T11:57:00Z'
 labels:
   - docs
   - research
