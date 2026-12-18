@@ -1,7 +1,7 @@
 ---
 id: TASK-75062
 title: 'andyzst: compress journals and bot logs after the judge'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:59:00Z'
@@ -25,6 +25,7 @@ owns:
   - "tools/provingground/levelfresh.sh"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 15:41'
 ---
 
 ## Description

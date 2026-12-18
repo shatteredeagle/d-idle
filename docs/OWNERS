@@ -335,12 +335,9 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/crowd.go  credit-runner  nopotion
 internal/combat/fight.go  credit-runner  softleave
 internal/combat/fighter.go  credit-runner  softleave
 internal/combat/mercfield.go  credit-runner  stage2
-internal/combat/safety.go  credit-runner  nopotion
-internal/combat/safety_test.go  credit-runner  nopotion
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/combat/softleave_test.go  credit-runner  softleave
 internal/d2/  credit-runner  missilekind
@@ -410,14 +407,9 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/provingground/andyrecert.sh  credit-runner  andyzst
-tools/provingground/andyrecert_drain_test.sh  credit-runner  andyzst
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
-tools/provingground/levelfresh.sh  credit-runner  andyzst
-tools/provingground/rowmetrics.py  credit-runner  andyzst
-tools/provingground/rowmetrics_test.sh  credit-runner  andyzst
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
