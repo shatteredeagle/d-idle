@@ -65,15 +65,6 @@ func (c *corpseTownState) tried() {
 	c.mu.Unlock()
 }
 
-// untried gives a try back (the click was inside the load grace and found nothing).
-func (c *corpseTownState) untried() {
-	c.mu.Lock()
-	if c.tries > 0 {
-		c.tries--
-	}
-	c.mu.Unlock()
-}
-
 // arrive stamps the first step in town and reports how long the hero has been there.
 func (c *corpseTownState) arrive(now time.Time) time.Duration {
 	c.mu.Lock()
@@ -129,13 +120,13 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 		return false
 	}
 	inTown := r.corpseTown.arrive(r.e.Clock.Now())
-	r.corpseTown.tried()
 	found, err := r.d.CorpseTake.TakeCorpse(ctx, snap.Player.Area)
 	if err != nil {
 		r.e.Log.Warn("corpse: the click failed", "err", err)
 	}
-	if !found && err == nil && inTown < corpseLoadGrace {
-		r.corpseTown.untried()
+	if !found && inTown < corpseLoadGrace {
+		// Inside the load grace nothing counts: the corpse unit may not be there yet or the click may not have landed (gearB
+		// 2026-12-17: the three tries were gone within 2 s of the new game, 1 of 42 pickups worked).
 		r.pause(ctx, corpseLoadPoll)
 		return true
 	}
@@ -149,6 +140,8 @@ func (r *Runner) corpseTownStep(ctx context.Context, snap *d2.Snapshot) bool {
 		r.afterTownPickup(ctx)
 		return true
 	}
+	// A try counts only after the grace and after the click, which walks to the body, did not take it.
+	r.corpseTown.tried()
 	r.nudgeForCorpse(ctx, snap, tries)
 	return true
 }

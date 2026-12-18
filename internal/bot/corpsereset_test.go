@@ -16,11 +16,16 @@ type fakeTaker struct {
 	always bool         // the corpse lies in town from the start (a death the bot never tracked); else only after a fresh game
 	taken  atomic.Bool  // the corpse is gone once clicked
 	calls  atomic.Int32 // read by the test goroutine while the bot goroutine clicks
+	misses int32        // the first misses clicks in town report a body not taken (the click did not land)
+	tried  atomic.Int32 // clicks in town of the new game
 }
 
 func (f *fakeTaker) TakeCorpse(ctx context.Context, area int) (bool, error) {
 	if area != 1 || !f.always && f.g.w.count("newgame") == 0 {
 		return false, nil // in the field the corpse is gone with the game's ground: nothing to click
+	}
+	if f.tried.Add(1) <= f.misses {
+		return false, nil
 	}
 	if !f.taken.CompareAndSwap(false, true) {
 		return false, nil
@@ -139,5 +144,37 @@ func TestOneEmptyWornReadDoesNotZeroTheDeathRecord(t *testing.T) {
 		if a.equip < 2 || a.kit.Equipped < 2 || a.equipValue <= 0 {
 			t.Fatalf("%v: record reads equip %d kit %d value %d after one empty read", class, a.equip, a.kit.Equipped, a.equipValue)
 		}
+	}
+}
+
+// gearB 2026-12-17: the three pending tries were spent within about 2 s of the new game (found reported for a click that did not
+// take the body) and the pickup was given up, 1 of 42 worked. Clicks that miss inside the load grace, and a few after it, must
+// not end the pending pickup before the body is taken. Two classes. Must fail with tries counted from the first click.
+func TestCorpseTownMissesInsideGraceDoNotSpendTheTries(t *testing.T) {
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		t.Run(class.String(), func(t *testing.T) {
+			g := newRig(t)
+			tk := &fakeTaker{g: g, misses: 5}
+			g.r.d.CorpseTake = tk
+			g.r.d.Cycler = fakeCycler{g.w}
+			g.mover.exploreFn = blockExplore
+			g.w.set(func(w *world) {
+				w.class = class
+				w.level = 3
+				w.area = 2
+				w.x, w.y = 300, 310
+				w.items = append(w.items, gearUnit())
+			})
+			g.run()
+			defer g.finish()
+			g.r.Start(farm("Blood Moor"))
+			g.waitFor("in field", func() bool { return g.w.count("explore") > 0 })
+			die(g)
+			g.waitFor("death", func() bool { return len(g.events(goals.EvDeath)) == 1 })
+			respawn(g)
+			g.w.set(func(w *world) { w.x, w.y = 300, 310 })
+			g.waitFor("fresh game", func() bool { return g.w.count("newgame") > 0 })
+			g.waitFor("corpse taken in town", func() bool { return tk.calls.Load() > 0 })
+		})
 	}
 }
