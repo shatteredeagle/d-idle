@@ -237,7 +237,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1389e9543 12-18 10:39 `Merge agent/sr-p5-proof: Merge branch 'main' into sr-p5-proof` (sr-p5-proof)
 - 65c314c73 12-18 10:39 `Merge agent/board-1218n: Merge branch 'main' into board-1218n` (board-1218n)
+- fc52c9179 12-18 10:37 `Merge branch 'main' into sr-p5-proof` (-)
 - feb931d6f 12-18 10:37 `Merge branch 'main' into board-1218n` (-)
 - d2074bef3 12-18 10:36 `Merge agent/board-1218m: Merge branch 'main' into board-1218m` (board-1218m)
 - be89f1162 12-18 10:34 `Merge branch 'main' into board-1218m` (-)
@@ -245,6 +247,4 @@
 - db48cdc3e 12-18 10:31 `Merge branch 'main' into stallwin` (-)
 - dad648a4c 12-18 10:18 `Merge agent/replanboard: Merge branch 'main' into replanboard` (replanboard)
 - f35b7b515 12-18 10:16 `Merge branch 'main' into replanboard` (-)
-- 2a5f455c8 12-18 10:13 `Merge agent/board-1218l: Merge branch 'main' into board-1218l` (board-1218l)
-- c9c944317 12-18 10:13 `Merge agent/fbrecover: Merge branch 'main' into fbrecover` (fbrecover)
 <!-- statusgen:end -->
