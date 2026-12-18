@@ -166,8 +166,6 @@
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
 | d2botgogc | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/live.go` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
-| fbrecover | proposed | - | `docs/probes/fable-review-fbrecover-2026-12-18.md` | - |
-| fblab | proposed | - | `docs/probes/fable-review-fblab-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
 | pacecpu | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/pace_cpu_test.go` | - |
 | sellonce | proposed | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
@@ -177,7 +175,7 @@
 | gcfacts | proposed | - | `cmd/d2bot/heapguard.go`<br>`cmd/d2bot/gcfacts_test.go` | - |
 | memprofrate | proposed | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
 | readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
-| stallwin | proposed | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
+| stallwin | queued | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
 | andyzst | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/levelfresh.sh` | - |
 | corpsebook | proposed | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
 | guardexitloop | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
@@ -237,6 +235,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- dad648a4c 12-18 10:18 `Merge agent/replanboard: Merge branch 'main' into replanboard` (replanboard)
+- f35b7b515 12-18 10:16 `Merge branch 'main' into replanboard` (-)
 - 2a5f455c8 12-18 10:13 `Merge agent/board-1218l: Merge branch 'main' into board-1218l` (board-1218l)
 - c9c944317 12-18 10:13 `Merge agent/fbrecover: Merge branch 'main' into fbrecover` (fbrecover)
 - e55d98d5b 12-18 10:13 `Merge agent/board-1218k: Merge branch 'main' into board-1218k` (board-1218k)
@@ -245,6 +245,4 @@
 - 27cce9c81 12-18 10:07 `Merge branch 'main' into board-1218l` (-)
 - 7e77978b1 12-18 10:07 `Merge branch 'main' into fbrecover` (-)
 - c2136c6da 12-18 10:07 `Merge branch 'main' into board-1218k` (-)
-- 44ab7ecfd 12-18 10:07 `Merge branch 'main' into fblab` (-)
-- 64f3b6561 12-18 10:07 `Merge branch 'main' into board-1218j` (-)
 <!-- statusgen:end -->

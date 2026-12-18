@@ -257,8 +257,6 @@ docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
-docs/probes/fable-review-fblab-2026-12-18.md  credit-runner  fblab
-docs/probes/fable-review-fbrecover-2026-12-18.md  credit-runner  fbrecover
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
@@ -440,8 +438,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
-tools/provingground/stallwatch.sh  credit-runner  stallwin
-tools/provingground/stallwatch_test.sh  credit-runner  stallwin
 tools/safereplay/  credit-runner  safereplay
 ui/  credit-runner  uisdk
 ui/lib/app.dart  credit-runner  uiarthero2
