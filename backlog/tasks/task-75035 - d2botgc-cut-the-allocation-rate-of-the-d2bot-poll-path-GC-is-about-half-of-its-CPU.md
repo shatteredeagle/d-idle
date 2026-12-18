@@ -1,7 +1,7 @@
 ---
 id: TASK-75035
 title: 'd2botgc: cut the allocation rate of the d2bot poll path (GC is about half of its CPU)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T08:49:00Z'
@@ -23,6 +23,7 @@ owns:
   - "cmd/d2bot/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-18 09:05'
 ---
 
 ## Description
