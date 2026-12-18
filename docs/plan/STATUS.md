@@ -177,7 +177,7 @@
 | readlean | proposed | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | stallwin | queued | - | `tools/provingground/stallwatch.sh`<br>`tools/provingground/stallwatch_test.sh` | - |
 | andyzst | queued | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh`<br>`tools/provingground/rowmetrics.py`<br>`tools/provingground/rowmetrics_test.sh`<br>`tools/provingground/levelfresh.sh` | - |
-| corpsebook | queued | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
+| corpsebook | queued | - | `internal/bot/corpsereset.go`<br>`internal/bot/corpsereset_test.go`<br>`cmd/d2bot/corpsewire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/corpsewire_test.go` | - |
 | guardexitloop | proposed | - | `internal/bot/tripreturn.go`<br>`internal/bot/routeguard.go`<br>`internal/bot/tripreturn_test.go`<br>`internal/bot/routeguard_test.go` | - |
 | softleave | proposed | - | `internal/combat/fight.go`<br>`internal/combat/fighter.go`<br>`internal/bot/failfight.go`<br>`internal/combat/softleave_test.go` | - |
 | deathholdfarm | proposed | - | `internal/goals/manager.go`<br>`internal/goals/manager_test.go` | - |
@@ -237,6 +237,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 741736027 12-18 10:51 `Merge agent/corpsebook: Merge branch 'main' into corpsebook` (corpsebook)
+- 304c93ee8 12-18 10:49 `Merge branch 'main' into corpsebook` (-)
 - da3afd6e6 12-18 10:43 `Merge agent/andyzst: Merge branch 'main' into andyzst` (andyzst)
 - 7d036a1f7 12-18 10:43 `Merge agent/nopotion: Merge branch 'main' into nopotion` (nopotion)
 - 7d7f1ebae 12-18 10:41 `Merge branch 'main' into andyzst` (-)
@@ -245,6 +247,4 @@
 - 65c314c73 12-18 10:39 `Merge agent/board-1218n: Merge branch 'main' into board-1218n` (board-1218n)
 - fc52c9179 12-18 10:37 `Merge branch 'main' into sr-p5-proof` (-)
 - feb931d6f 12-18 10:37 `Merge branch 'main' into board-1218n` (-)
-- d2074bef3 12-18 10:36 `Merge agent/board-1218m: Merge branch 'main' into board-1218m` (board-1218m)
-- be89f1162 12-18 10:34 `Merge branch 'main' into board-1218m` (-)
 <!-- statusgen:end -->
