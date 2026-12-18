@@ -151,12 +151,14 @@ cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
+cmd/d2bot/d2dbackend.go  credit-runner  pacecpu
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
 cmd/d2bot/heapguard.go  credit-runner  d2botgogc
 cmd/d2bot/heapguard_test.go  credit-runner  d2botgogc
 cmd/d2bot/live.go  credit-runner  d2botgogc
 cmd/d2bot/main.go  credit-runner  d2botgogc
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
+cmd/d2bot/pace_cpu_test.go  credit-runner  pacecpu
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
 cmd/d2bot/respecd2d.go  credit-runner  respecdriver
@@ -258,6 +260,7 @@ docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
+docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sr-next.md  live-agent  srnext
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
@@ -292,11 +295,14 @@ internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/goal.go  credit-runner  sellonce
+internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
+internal/bot/replan_board_test.go  credit-runner  replanboard
 internal/bot/respec.go  credit-runner  respecdriver
 internal/bot/respec_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_test.go  credit-runner  respecdriver
@@ -305,6 +311,7 @@ internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
+internal/bot/sellonce_test.go  credit-runner  sellonce
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
