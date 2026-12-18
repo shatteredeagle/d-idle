@@ -161,7 +161,6 @@ cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
 cmd/didlebundle/  credit-runner  bundleuserdir
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
-data/capabilities/capabilities.json  credit-runner  slotwhen
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
 data/capabilities/proven.json  live-agent  skp-amazon-multishot
@@ -191,7 +190,6 @@ data/seeds/heldout.d/stage2.json  credit-runner  stage2
 data/unlocks/automations.json  credit-runner  mercplayer
 docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
-docs/combat.md  credit-runner  slotwhen
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
@@ -319,21 +317,12 @@ internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
 internal/combat/  credit-runner  portalfix
-internal/combat/affix.go  credit-runner  slotwhen
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
-internal/combat/castfirst.go  credit-runner  slotwhen
-internal/combat/classdata.go  credit-runner  slotwhen
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/classdata/profiles.json  credit-runner  slotwhen
-internal/combat/classdata/skills.json  credit-runner  slotwhen
-internal/combat/fight.go  credit-runner  slotwhen
 internal/combat/mercfield.go  credit-runner  stage2
-internal/combat/rangescale_test.go  credit-runner  slotwhen
-internal/combat/rotation.go  credit-runner  slotwhen
 internal/combat/sim_test.go  credit-runner  sorcstatic
-internal/combat/skills.go  credit-runner  slotwhen
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
@@ -348,10 +337,6 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
-internal/delivery/delivery.go  credit-runner  slotwhen
-internal/delivery/delivery_test.go  credit-runner  slotwhen
-internal/delivery/gen.go  credit-runner  slotwhen
-internal/delivery/slot.go  credit-runner  slotwhen
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  stage2
@@ -404,7 +389,6 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
-tools/capgen  credit-runner  slotwhen
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
