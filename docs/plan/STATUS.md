@@ -83,7 +83,7 @@
 | cainfix4 | proposed | - | `internal/bot/rewardhold.go`<br>`internal/bot/rewardhold_test.go`<br>`internal/bot/runner.go`<br>`internal/bot/questboard.go`<br>`docs/probes/cainfix4-2026-12-03.md`<br>`internal/bot/goal.go`<br>`internal/town/rewardhold.go`<br>`internal/town/rewardhold_test.go`<br>`internal/town/chores.go`<br>`cmd/d2bot/adapters.go`<br>`cmd/d2bot/mercwire.go` | - |
 | m2-roam | deferred | m2-roam | `internal/nav/roam.go`<br>`internal/nav/roam_test.go`<br>`internal/nav/exit.go`<br>`internal/nav/exit_test.go`<br>`internal/bot/goal.go`<br>`internal/bot/emptyarea_test.go`<br>`docs/roam.md` | `soak-slot:3` |
 | unlockhall | deferred | - | `internal/watch/unlockhall.go`<br>`internal/watch/unlockhall_test.go` | - |
-| slotwhen | in-progress | - | `internal/delivery/slot.go`<br>`internal/combat/rotation.go`<br>`internal/combat/fight.go`<br>`internal/combat/castfirst.go`<br>`internal/combat/affix.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`docs/combat.md` | - |
+| slotwhen | in-progress | - | `internal/delivery/slot.go`<br>`internal/combat/rotation.go`<br>`internal/combat/fight.go`<br>`internal/combat/castfirst.go`<br>`internal/combat/affix.go`<br>`internal/combat/classdata.go`<br>`internal/combat/classdata/profiles.json`<br>`docs/combat.md`<br>`data/capabilities/capabilities.json`<br>`internal/delivery/delivery.go`<br>`internal/delivery/gen.go`<br>`internal/delivery/delivery_test.go`<br>`tools/capgen`<br>`internal/combat/skills.go`<br>`internal/combat/classdata/skills.json`<br>`internal/combat/rangescale_test.go` | - |
 | sorcstatic | proposed | - | `internal/plandata/build-sorceress_normal30_atk.json`<br>`internal/leveler/build.go`<br>`internal/leveler/early_test.go`<br>`internal/leveler/palzeal_test.go`<br>`cmd/d2bot/class_test.go`<br>`internal/buildfile/sorcatk_test.go`<br>`internal/combat/sim_test.go` | - |
 | respecdriver | in-progress | - | `docs/research/respec-driver-2026-12.md`<br>`docs/respec-driver.md`<br>`docs/probes/respec-verb-2026-12-04.md`<br>`docs/probes/test-characters.md`<br>`internal/leveler/build.go`<br>`internal/leveler/respec.go`<br>`internal/leveler/respec_test.go`<br>`internal/bot/respec.go`<br>`internal/bot/respec_test.go`<br>`internal/bot/respecdriver_test.go`<br>`internal/d2dctl/respec.go`<br>`internal/d2dctl/respec_test.go`<br>`internal/d2dctl/testdata/respec_stats_reply.txt`<br>`internal/env/tuning_respec.go`<br>`cmd/d2bot/respecd2d.go`<br>`cmd/d2bot/respecd2d_test.go`<br>`cmd/d2bot/respeclive_test.go`<br>`cmd/d2bot/respecwire.go`<br>`cmd/d2bot/d2dbackend.go`<br>`data/darklaunch/respec.driver.json`<br>`docs/knobs.md` | - |
 | m2-tripwp | deferred | m2-tripwp | `internal/town/trip.go`<br>`internal/town/trip_test.go`<br>`internal/bot/waypoints_test.go`<br>`docs/tripwp.md`<br>`docs/probes/tripwp/**` | `soak-slot:3` |
@@ -232,6 +232,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e008e9b5d 12-18 14:37 `Merge agent/slotwhen2: Merge branch 'main' into slotwhen2` (slotwhen2)
+- bdbb927b4 12-18 14:36 `Merge branch 'main' into slotwhen2` (-)
 - f00e007c2 12-18 14:30 `Merge agent/castlen: Merge branch 'main' into castlen` (castlen)
 - 1bd7484aa 12-18 14:28 `Merge branch 'main' into castlen` (-)
 - 0e7831708 12-18 14:28 `Merge agent/cfgpin: Merge branch 'main' into cfgpin` (cfgpin)
@@ -240,6 +242,4 @@
 - 2bc49a290 12-18 14:23 `merge origin/main into agent/cfgpin` (-)
 - 5f03e2b3f 12-18 14:02 `Merge agent/gcdefault: Merge branch 'main' into gcdefault` (gcdefault)
 - 0dc703b33 12-18 14:01 `Merge branch 'main' into gcdefault` (-)
-- 0023b468c 12-18 13:50 `Merge agent/softleave2: softleave2: hardcore harness for the two old chicken tests, TestManaChickenSoftNoLeave, owns widened` (softleave2)
-- 8d8de9eed 12-18 13:49 `Merge agent/slotwhen: Merge branch 'main' into slotwhen` (slotwhen)
 <!-- statusgen:end -->

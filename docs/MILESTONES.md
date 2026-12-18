@@ -54,7 +54,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-21 Bot core and arbiter | 204 | 128 | 1 | 0 | 61 | 0 | 11 | 63% | 2026-12-18 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-23 Lab ops and tooling | 77 | 54 | 0 | 0 | 18 | 0 | 5 | 70% | 2026-12-18 | 10 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 100 | 88 | 0 | 0 | 11 | 0 | 0 | 88% | 2026-12-18 | 5 | - |
-| m-6 Combat loadout | 65 | 36 | 2 | 0 | 10 | 0 | 17 | 55% | 2026-12-17 | 54 | TASK-1653 slotwhen, TASK-1661 respecdriver, TASK-1652 castlen |
+| m-6 Combat loadout | 65 | 36 | 2 | 0 | 10 | 0 | 17 | 55% | 2026-12-17 | 53 | TASK-1653 slotwhen, TASK-1661 respecdriver, TASK-1652 castlen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
 | m-26 Skill proof | 54 | 28 | 0 | 1 | 3 | 0 | 22 | 52% | 2026-12-14 | 65 | TASK-1492 paldiffs, TASK-1291 skp-paladin-default, TASK-1292 skp-sorceress-cold |
