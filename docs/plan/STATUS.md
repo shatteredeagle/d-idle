@@ -163,7 +163,6 @@
 | srnext | proposed | - | `docs/probes/sr-next.md` | `fork-branch:scenario-runner` |
 | posted1 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | mbmissile | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/upstream/bodies/monster-block-body.md` | - |
-| posted2 | proposed | - | `docs/research/pr-monster-block-evidence-pack.md`<br>`docs/research/pr-death-corpse-evidence-pack.md` | - |
 | auraA | proposed | - | `internal/combat/aura.go`<br>`internal/combat/aurad2d_test.go` | - |
 | gearB | proposed | - | `docs/research/andariel-pal-gear-loss-2026-12-17.md` | - |
 | decompscope | proposed | - | `docs/contracts/upstream-pr.md`<br>`lanes/decomp/CLAUDE.md` | - |
