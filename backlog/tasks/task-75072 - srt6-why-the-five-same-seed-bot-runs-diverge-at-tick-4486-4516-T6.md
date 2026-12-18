@@ -21,6 +21,8 @@ owns:
   - "docs/probes/sr-p5-t6-divergence.md"
 exclusive: []
 contracts: []
+result: "merged, not verified live; analysis. Cause: the 3 s wall-clock auto-allocator goroutine (cmd/d2bot/pointswire.go:192, autoallocwire.go:258) spends the first skill point at a different virtual tick in each run (4486, 4516, 4633, 5341, 8568); bot-side, not an engine fault; fix = drive it from the Pacer under lockstep."
+evidence: "journals and bot logs of the det-p5 run dir read with grep/sed/python; docs/probes/sr-p5-t6-divergence.md"
 ---
 
 ## Description
@@ -31,5 +33,5 @@ Owner order 2026-12-18: look at the T6 divergence before the Opus review after P
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 root cause of the debug level refetch difference named with file:line, bot or engine, proposal for T6
+- [x] #1 root cause of the debug level refetch difference named with file:line, bot or engine, proposal for T6
 <!-- AC:END -->
