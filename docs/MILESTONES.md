@@ -48,12 +48,12 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1197 | 704 | 4 | 2 | 412 | 0 | 75 | 59% | 2026-12-18 | 210 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-10 Backlog and merge tooling | 103 | 78 | 0 | 0 | 19 | 0 | 6 | 76% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
-| m-14 Proving Ground and lab | 147 | 118 | 1 | 0 | 21 | 0 | 5 | 80% | 2026-12-18 | 28 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 148 | 118 | 1 | 0 | 21 | 0 | 6 | 80% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-1632 sweepnight, TASK-74614 earnedfixes |
 | m-15 Town and economy | 71 | 48 | 0 | 1 | 12 | 0 | 6 | 68% | 2026-12-18 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-21 Bot core and arbiter | 183 | 125 | 0 | 0 | 48 | 0 | 7 | 68% | 2026-12-18 | 34 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
-| m-23 Lab ops and tooling | 73 | 54 | 0 | 0 | 16 | 0 | 3 | 74% | 2026-12-18 | 8 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
-| m-24 Research and reviews | 96 | 88 | 0 | 0 | 6 | 0 | 1 | 92% | 2026-12-18 | 5 | TASK-75048 fbloops |
+| m-21 Bot core and arbiter | 192 | 125 | 0 | 0 | 48 | 0 | 16 | 65% | 2026-12-18 | 43 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
+| m-23 Lab ops and tooling | 76 | 54 | 0 | 0 | 16 | 0 | 6 | 71% | 2026-12-18 | 11 | TASK-75045 d2botreprof, TASK-75061 stallwin, TASK-75062 andyzst |
+| m-24 Research and reviews | 100 | 88 | 0 | 0 | 9 | 0 | 2 | 88% | 2026-12-18 | 5 | TASK-75050 fbrecover, TASK-75051 fblab |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 9 | 0 | 19 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |

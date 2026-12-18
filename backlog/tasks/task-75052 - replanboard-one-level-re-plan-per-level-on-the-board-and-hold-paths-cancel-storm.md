@@ -22,8 +22,6 @@ owns:
   - "internal/bot/replan_board_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. guardOnce stamps ob.stepLevel on a level-change re-plan, so board and hold paths cancel once per level (play changes on purpose, inside a storm only). Earned or zero-write run: grep the bot log for 'action cancelled: re-plan' with why 'character level changed'; count must be at most the levels gained. Build-specific part: none."
-evidence: "go test -p 1 ./internal/bot (TestLevelUpOnTheBoardPathReplansOnce, Sorceress and Paladin, fails without the stamp: 4 cancels vs 1); TASK-1143 tests green"
 ---
 
 ## Description
@@ -34,5 +32,5 @@ From docs/probes/fable-review-fbloops-2026-12-18.md (review B, branch agent/fblo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 one errReplan per level on board and hold paths, two-class test, TASK-1143 tests green
+- [ ] #1 one errReplan per level on board and hold paths, two-class test, TASK-1143 tests green
 <!-- AC:END -->
