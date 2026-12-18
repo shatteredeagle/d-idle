@@ -38,5 +38,5 @@ From docs/probes/fable-review-fbpipe-2026-12-18.md (review A, branch agent/fbpip
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [x] #1 DeepEqual of Result over every fixture, fight-sized bench at or under target
+- [ ] #1 DeepEqual of Result over every fixture, fight-sized bench at or under target
 <!-- AC:END -->
