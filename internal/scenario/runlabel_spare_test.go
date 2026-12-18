@@ -28,6 +28,9 @@ func TestSeedListedSpareSeeds(t *testing.T) {
 	for s := int64(6160); s <= 6169; s++ {
 		seeds = append(seeds, s)
 	}
+	for s := int64(6170); s <= 6179; s++ {
+		seeds = append(seeds, s)
+	}
 	for _, s := range seeds {
 		if !SeedRegistered(b, s) {
 			t.Errorf("seed %d not registered", s)
@@ -36,7 +39,7 @@ func TestSeedListedSpareSeeds(t *testing.T) {
 	if SeedRegistered(b, 6124) {
 		t.Error("6124 must stay unregistered")
 	}
-	if SeedRegistered(b, 6170) {
-		t.Error("6170 must stay unregistered")
+	if SeedRegistered(b, 6180) {
+		t.Error("6180 must stay unregistered")
 	}
 }
