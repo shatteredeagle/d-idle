@@ -9,6 +9,7 @@ import (
 	"runtime"
 	"sort"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -45,6 +46,7 @@ type itemTrack struct {
 
 // observer turns the stream of snapshots into events and progress marks. All fields are guarded by Runner.obMu.
 type observer struct {
+	friendMemo   monsterMemo // friendCat.Monster pointers by class (own lock: hostile runs outside obMu)
 	init         bool
 	worn         string // wornWord of the last look (logging only: a worn item that leaves the body is named in the log)
 	init2        bool
@@ -647,15 +649,46 @@ func (r *Runner) monsterMeta(class int) (MonsterMeta, bool) {
 }
 
 // friendCat feeds combat.IsFriendly from the bot catalog: only Monster is real, the fight-only lookups are empty.
-type friendCat struct{ c Catalog }
+type friendCat struct {
+	c    Catalog
+	memo *monsterMemo // nil: build a fresh *data.Monster per call
+}
+
+// monsterMemo caches the *data.Monster friendCat.Monster builds, per class. combat.Friendlies and friendlyKind only
+// read the returned monster (V: read friendly.go, no write through it), so one pointer per class is safe to share.
+// A missing class is cached as nil. The catalog does not change during a Runner's life (U: set once in Deps).
+type monsterMemo struct {
+	mu sync.Mutex
+	m  map[int]*data.Monster
+}
 
 // FriendCatalog adapts the bot catalog for combat.IsFriendly (nil gives class table and states only).
-func FriendCatalog(c Catalog) combat.Catalog { return friendCat{c} }
+func FriendCatalog(c Catalog) combat.Catalog { return friendCat{c: c} }
+
+// friendCat is the Runner's adapter, sharing the observer's memo.
+func (r *Runner) friendCat() friendCat { return friendCat{c: r.d.Catalog, memo: &r.ob.friendMemo} }
 
 func (c friendCat) Monster(class int) *data.Monster {
 	if c.c == nil {
 		return nil
 	}
+	if c.memo == nil {
+		return c.build(class)
+	}
+	c.memo.mu.Lock()
+	defer c.memo.mu.Unlock()
+	if m, ok := c.memo.m[class]; ok {
+		return m
+	}
+	if c.memo.m == nil {
+		c.memo.m = map[int]*data.Monster{}
+	}
+	m := c.build(class)
+	c.memo.m[class] = m
+	return m
+}
+
+func (c friendCat) build(class int) *data.Monster {
 	m, ok := c.c.Monster(class)
 	if !ok {
 		return nil
@@ -689,7 +722,7 @@ func (r *Runner) hostiles(s *d2.Snapshot) func(u *d2.Unit) bool {
 			return false
 		}
 		if fr == nil {
-			fr = combat.Friendlies(s, friendCat{r.d.Catalog})
+			fr = combat.Friendlies(s, r.friendCat())
 		}
 		_, f := fr[u.ID]
 		return !f
@@ -770,12 +803,21 @@ func (r *Runner) observeKills(s *d2.Snapshot, now time.Time) {
 		return
 	}
 	next := make(map[uint32]monTrack, len(s.Monsters))
+	// One friendly set per snapshot: IsFriendly rebuilt it for every unit that was not a friendly kind.
+	fcat := r.friendCat()
+	var frs map[uint32]combat.FriendlyWhy
+	fr := func() map[uint32]combat.FriendlyWhy {
+		if frs == nil {
+			frs = combat.Friendlies(s, fcat)
+		}
+		return frs
+	}
 	var kills []goals.Event
 	life := 0
 	for i := range s.Monsters {
 		u := &s.Monsters[i]
 		m, _ := r.monsterMeta(u.Class)
-		if !m.Killable || combat.IsFriendly(s, *u, friendCat{r.d.Catalog}) {
+		if !m.Killable || combat.IsFriendlyIn(fr(), *u, fcat) {
 			continue
 		}
 		tr := o.mons[u.ID]

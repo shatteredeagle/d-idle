@@ -125,3 +125,58 @@ func TestFriendliesOwnerCycleBounded(t *testing.T) {
 		}
 	}
 }
+
+// crowdSnap is a snapshot of n monsters, every fifth a summon of the player, every seventh a summon of a summon.
+func crowdSnap(class d2.Class, n int) *d2.Snapshot {
+	snap := &d2.Snapshot{Player: &d2.Player{ID: 1, Class: class}}
+	for i := 0; i < n; i++ {
+		u := d2.Unit{ID: uint32(100 + i), Class: 1 + i%3}
+		switch {
+		case i%5 == 0:
+			u.OwnerID, u.OwnerType = 1, ownerPlayer
+		case i%7 == 0 && i > 0:
+			u.OwnerID, u.OwnerType = uint32(100+i-i%5), 1
+		case i%11 == 0:
+			u.Class = 271
+		}
+		snap.Monsters = append(snap.Monsters, u)
+	}
+	return snap
+}
+
+// IsFriendlyIn / FriendlyWhyIn with one Friendlies result per snapshot answer exactly like the per-call functions.
+func TestFriendlyInMatchesPerCall(t *testing.T) {
+	cat := MapCatalog{Monsters: map[int]*data.Monster{2: {AI: "NecroPet", Killable: true}}}
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		snap := crowdSnap(class, 60)
+		fr := Friendlies(snap, cat)
+		for _, u := range snap.Monsters {
+			w, ok := FriendlyWhyOf(snap, u, cat)
+			gw, gok := FriendlyWhyIn(fr, u, cat)
+			if w != gw || ok != gok || IsFriendly(snap, u, cat) != IsFriendlyIn(fr, u, cat) {
+				t.Fatalf("%v unit %d: per call %v,%v; per snapshot %v,%v", class, u.ID, w, ok, gw, gok)
+			}
+		}
+	}
+}
+
+func BenchmarkFriendlyPerCall(b *testing.B) {
+	snap := crowdSnap(d2.Sorceress, 53)
+	b.ReportAllocs()
+	for i := 0; i < b.N; i++ {
+		for _, u := range snap.Monsters {
+			IsFriendly(snap, u, nil)
+		}
+	}
+}
+
+func BenchmarkFriendlyPerSnapshot(b *testing.B) {
+	snap := crowdSnap(d2.Sorceress, 53)
+	b.ReportAllocs()
+	for i := 0; i < b.N; i++ {
+		fr := Friendlies(snap, nil)
+		for _, u := range snap.Monsters {
+			IsFriendlyIn(fr, u, nil)
+		}
+	}
+}
