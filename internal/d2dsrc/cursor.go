@@ -16,13 +16,17 @@ func (b *builder) cursor() {
 	s.cmu.Lock()
 	defer s.cmu.Unlock()
 	carried := s.remember(inv.Items)
-	defer func() { s.prev = carried }()
+	defer func() {
+		old := s.prev
+		clear(old) // drop the unit pointers; the array is reused by the read after this one
+		s.spare, s.prev = old[:0], carried
+	}()
 	if b.held == "" || inv.Cursor != nil {
 		s.cur = nil
 		return
 	}
 	row := b.row(b.held)
-	here := map[uint32]bool{}
+	here := make(map[uint32]bool, len(inv.Items))
 	for _, u := range inv.Items {
 		here[u.ID] = true
 	}
@@ -69,8 +73,11 @@ type seenUnit struct {
 // remember is the new memory after a read with the given item list: the units of the list, then the earlier ones that left it
 // within cursorMemory reads.
 func (s *Source) remember(items []d2.Unit) []seenUnit {
-	out := make([]seenUnit, 0, len(items)+len(s.prev))
-	here := map[uint32]bool{}
+	out := s.spare
+	if need := len(items) + len(s.prev); cap(out) < need {
+		out = make([]seenUnit, 0, need)
+	}
+	here := make(map[uint32]bool, len(items))
 	for _, u := range items {
 		here[u.ID] = true
 		out = append(out, seenUnit{u: u})
