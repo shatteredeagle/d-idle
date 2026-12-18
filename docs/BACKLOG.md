@@ -2331,6 +2331,8 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - corpsebook: the town corpse pickup is booked by the worn count (TASK-75063, merged 2026-12-18, acceptance 1 of 1): merged, not verified live. Build-specific: none (worn counts only; tests run Paladin and Sorceress). The settle wait now runs on the env clock through the package var corpseClock in cmd/d2bot/corpsewire.go ... <!--sg:agent/corpsebook-->
 - agent/board-1218o: Merge branch 'main' into board-1218o (merged 2026-12-18) <!--sg:agent/board-1218o-->
 - agent/board-1218p: Merge branch 'main' into board-1218p (merged 2026-12-18) <!--sg:agent/board-1218p-->
+- softleave: a softcore hero does not leave the game while a tome is in the pack (TASK-75065, merged 2026-12-18, acceptance 1 of 1): merged, not verified live: Fighter.Safety turns a softcore Chicken into TownPortal (or fight on during the 30 s back-off) while a tome with a usable scroll is in the pack; a failed cast at fight.go keeps the game in softcore with a tome ... <!--sg:agent/softleave-->
+- srt6: why the five same-seed bot runs diverge at tick 4486-4516 (T6) (TASK-75072, merged 2026-12-18, acceptance 1 of 1): merged, not verified live; analysis. Cause: the 3 s wall-clock auto-allocator goroutine (cmd/d2bot/pointswire.go:192, autoallocwire.go:258) spends the first skill point at a different virtual tick in each run (4486, 4516, 4633, 5341, 8568) ... <!--sg:agent/srt6-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
