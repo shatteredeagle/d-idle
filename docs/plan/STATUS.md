@@ -166,7 +166,6 @@
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
-| sellonce | queued | - | `internal/bot/goal.go`<br>`internal/bot/sellonce_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
 | memprofrate | queued | - | `cmd/d2bot/main.go`<br>`cmd/d2bot/heapguard.go`<br>`cmd/d2bot/heapguard_test.go` | - |
