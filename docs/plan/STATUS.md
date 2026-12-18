@@ -222,6 +222,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 607fa2779 12-17 19:58 `Merge agent/pvpdeath: Merge branch 'main' into pvpdeath` (pvpdeath)
+- 8905e671c 12-17 19:56 `Merge branch 'main' into pvpdeath` (-)
 - 5b7fef695 12-17 19:47 `Merge agent/firebolt: Merge branch 'main' into firebolt` (firebolt)
 - cafd49222 12-17 19:45 `Merge branch 'main' into firebolt` (-)
 - 49d6b3ba9 12-17 19:35 `Merge agent/corpsefix: Merge branch 'main' into corpsefix` (corpsefix)
@@ -230,6 +232,4 @@
 - dde89c491 12-17 19:18 `Merge agent/skillkey: Merge branch 'main' into skillkey` (skillkey)
 - 4de40b716 12-17 19:16 `Merge branch 'main' into skillkey` (-)
 - 791785208 12-17 19:10 `Merge agent/drinkC: Merge branch 'main' into drinkC` (drinkC)
-- 14c28f8fe 12-17 19:08 `Merge branch 'main' into drinkC` (-)
-- ea21d4979 12-17 19:07 `Merge remote-tracking branch 'origin/main' into agent/skillkey` (-)
 <!-- statusgen:end -->
