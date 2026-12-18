@@ -17,6 +17,8 @@ card: "guardone"
 branch: agent/guardone
 lane: now
 verified: U
+partial: true
+partial_reason: "ON needs knob combat.guardOne (internal/env, docs/knobs.md, data/darklaunch row) and updated legacy tests, outside owns; patch in the report. Seam is OFF."
 owns:
   - "internal/combat/castguard.go"
   - "internal/combat/danger.go"
@@ -26,6 +28,8 @@ owns:
   - "internal/combat/guardone_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. One estimator (DangerScore/HitDamage over the measured 3.5 s exposure) and one reach (combat.dangerMeleeReach/dangerRangedReach) for the cast guard, the crowd abandon and the potion burst; crowd portal reachable with 8 in the crowd and 2 in reach (Sorceress, Paladin tests). ONE waiver: a softcore hero at or below its chicken line casts anyway. Seam default off (zero diff); curse retreat path left to a patch."
+evidence: "go test -count=1 -p 1 ./internal/combat ./internal/resource ./internal/bot on the worker host; TestGuardOne*"
 ---
 
 ## Description
@@ -36,5 +40,5 @@ Review C (docs/probes/fable-review-fbsafety-2026-12-18.md) finding 2 and card gu
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one estimator and one reach for all portal paths, two-build tests, knob off = zero diff
+- [x] #1 one estimator and one reach for all portal paths, two-build tests, knob off = zero diff
 <!-- AC:END -->

@@ -19,6 +19,14 @@ func withGuardOne(t *testing.T) (restore func()) {
 	return restore
 }
 
+// withGuardOff pins the old guard (the zero-diff arm).
+func withGuardOff(t *testing.T) {
+	t.Helper()
+	old := guardOneOn
+	guardOneOn = func(env.BotTuning, env.CombatTuning) bool { return false }
+	t.Cleanup(func() { guardOneOn = old })
+}
+
 // A crowd of eight Fallen: two within melee reach, six more spread out to 7 subtiles.
 func crowdOfEight() []Target {
 	hs := make([]Target, 0, 8)
@@ -60,6 +68,7 @@ func TestGuardOneCrowdPortalReachable(t *testing.T) {
 		if c, adj := Crowd(p, hs, 8); c != 8 || adj != 8 {
 			t.Fatalf("%s: setup crowd %d adjacent %d", b.name, c, adj)
 		}
+		withGuardOff(t)
 		old := guardInput(p, hs)
 		if old.CastGuard.One {
 			t.Fatalf("%s: the seam is off, the old guard builds", b.name)
@@ -154,6 +163,7 @@ func TestGuardOneAbandon(t *testing.T) {
 
 // Knob off = zero diff: the guard is the old one field for field, and the new fields stay zero.
 func TestGuardOneOffIsIdentical(t *testing.T) {
+	withGuardOff(t)
 	bt, ct := env.DefaultBotTuning(), env.DefaultCombatTuning()
 	for _, b := range guardBuilds {
 		p := &d2.Player{Class: b.cls, Life: b.life, MaxLife: b.maxL, Difficulty: d2.Normal}
