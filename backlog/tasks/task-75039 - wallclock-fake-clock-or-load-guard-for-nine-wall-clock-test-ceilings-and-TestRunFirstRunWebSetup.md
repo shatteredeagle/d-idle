@@ -30,6 +30,8 @@ owns:
   - "cmd/didlebundle/webwizard_test.go"
 exclusive: []
 contracts: []
+result: "tests only, no play change; merged, not verified live (no play path touched). internal/input/client_test.go:118 is TestSeqWork, a pure function with no wall clock, left unchanged. Shared waitFor in cmd/didlebundle/run_test.go (not owned) still polls 2 s; the wizard test now uses its own 30 s waitStarted."
+evidence: "go test -p 1 -count=20 of the changed tests on the worker host and -count=5 under 8 CPU burners at nice 19, all ok; gofmt, go vet of 7 packages, GOOS=windows go vet ./cmd/didlebundle clean"
 ---
 
 ## Description
@@ -40,6 +42,6 @@ From docs/probes/project-review-2026-12-18.md Q2-4 (VERIFIED): real time.Since b
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 each listed test uses a fake clock, ratio or raceEnabled/load guard
-- [ ] #2 TestRunFirstRunWebSetup waits on a condition with a generous bound
+- [x] #1 each listed test uses a fake clock, ratio or raceEnabled/load guard
+- [x] #2 TestRunFirstRunWebSetup waits on a condition with a generous bound
 <!-- AC:END -->

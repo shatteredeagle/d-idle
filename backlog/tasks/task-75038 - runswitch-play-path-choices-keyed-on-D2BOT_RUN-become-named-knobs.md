@@ -1,10 +1,11 @@
 ---
 id: TASK-75038
 title: 'runswitch: play-path choices keyed on D2BOT_RUN become named knobs'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T09:04:00Z'
+updated_date: '2026-12-18T09:57:00Z'
 labels:
   - bot
   - bot-fix

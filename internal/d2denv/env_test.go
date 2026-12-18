@@ -79,7 +79,8 @@ func TestBuildReadsStateAndAddsAddr(t *testing.T) {
 	t0 := be.Env.Clock.Now()
 	w := time.Now()
 	be.Env.Clock.Sleep(10 * time.Second)
-	if time.Since(w) > 2*time.Second || be.Env.Clock.Now().Sub(t0) < 9*time.Second {
+	if time.Since(w) >= 10*time.Second || // a real sleep would take the full 10 s; the bound is the excluded thing, not a speed
+		be.Env.Clock.Now().Sub(t0) < 9*time.Second {
 		t.Fatalf("virtual sleep: wall %v virtual %v", time.Since(w), be.Env.Clock.Now().Sub(t0))
 	}
 	if _, err := be.Env.Mem.(interface{ ReadAt([]byte, uint32) error }); !err {

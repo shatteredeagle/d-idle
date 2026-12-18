@@ -164,8 +164,6 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
-| d2botgc2 | proposed | - | `internal/combat/friendly.go`<br>`internal/combat/friendly_test.go`<br>`internal/bot/observe.go`<br>`internal/bot/observe_test.go` | - |
-| runswitch | proposed | - | `internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`cmd/d2bot/gearpolicy.go`<br>`cmd/d2bot/repairwire.go`<br>`internal/bot/givers.go`<br>`internal/bot/farmreset.go`<br>`internal/bot/farmreset_test.go`<br>`internal/bot/givers_test.go`<br>`internal/env/tuning_bot_hourfix_test.go`<br>`cmd/d2bot/runpreset_test.go` | - |
 | wallclock | proposed | - | `internal/d2dtown/adapter_wait_test.go`<br>`internal/d2denv/freeze_test.go`<br>`internal/d2denv/env_test.go`<br>`internal/d2denv/waits_test.go`<br>`internal/d2denv/fixobj_test.go`<br>`internal/d2dworld/linkabort_test.go`<br>`internal/d2dctl/waits_test.go`<br>`internal/bot/runner_test.go`<br>`internal/input/client_test.go`<br>`cmd/didlebundle/webwizard_test.go` | - |
 | presetreach | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -224,6 +222,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a380c7ee3 12-18 05:05 `Merge agent/wallclock: Merge branch 'main' into wallclock` (wallclock)
+- cc5ea638d 12-18 05:03 `Merge branch 'main' into wallclock` (-)
 - 1563ad5ef 12-18 04:44 `Merge agent/board-1218f: Merge branch 'main' into board-1218f` (board-1218f)
 - eb3486092 12-18 04:42 `Merge branch 'main' into board-1218f` (-)
 - b7cbf591b 12-18 04:31 `Merge agent/d2botgc2: Merge branch 'main' into d2botgc2` (d2botgc2)
@@ -232,6 +232,4 @@
 - 810a28ee0 12-18 04:29 `Merge branch 'main' into runswitch` (-)
 - 464a523b4 12-18 04:06 `Merge agent/d2botgc: Merge branch 'main' into d2botgc` (d2botgc)
 - 48b32c649 12-18 04:05 `Merge branch 'main' into d2botgc` (-)
-- 4bd401a32 12-18 04:01 `Merge agent/castguard: Merge branch 'main' into castguard` (castguard)
-- aa693c730 12-18 04:00 `Merge branch 'main' into castguard` (-)
 <!-- statusgen:end -->

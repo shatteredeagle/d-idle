@@ -11,6 +11,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 )
 
 type webRig struct {
@@ -200,6 +201,19 @@ func TestWebSetupAdvancedAccessIsKept(t *testing.T) {
 	}
 }
 
+// waitStarted waits for the bot to start with a generous bound: the shared waitFor (run_test.go) polls 2 s, which a
+// loaded gate host misses while this test boots a web server and a real HTTP round trip.
+func waitStarted(t *testing.T, fr *fakeRunner) {
+	t.Helper()
+	deadline := time.Now().Add(30 * time.Second)
+	for !strings.HasSuffix(fr.events(), "start d2bot") {
+		if time.Now().After(deadline) {
+			t.Fatal("d2bot never started")
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+}
+
 // The whole launcher: no settings, WebSetup on, a "browser" that answers the page; the next start asks nothing.
 func TestRunFirstRunWebSetup(t *testing.T) {
 	d, fr, out, errb, game := setupMachine(t)
@@ -221,7 +235,7 @@ func TestRunFirstRunWebSetup(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan int, 1)
 	go func() { done <- run(ctx, nil, d) }()
-	waitFor(t, func() bool { return strings.HasSuffix(fr.events(), "start d2bot") })
+	waitStarted(t, fr)
 	cancel()
 	if rc := <-done; rc != exitOK {
 		t.Fatalf("rc %d: %s\n%s", rc, errb, out)
@@ -251,7 +265,7 @@ func TestRunTerminalFlagKeepsTheConsoleQuestions(t *testing.T) {
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan int, 1)
 	go func() { done <- run(ctx, []string{"--terminal"}, d) }()
-	waitFor(t, func() bool { return strings.HasSuffix(fr.events(), "start d2bot") })
+	waitStarted(t, fr)
 	cancel()
 	if rc := <-done; rc != exitOK {
 		t.Fatalf("rc %d: %s\n%s", rc, errb, out)

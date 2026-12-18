@@ -1,10 +1,11 @@
 ---
 id: TASK-75037
 title: 'd2botgc2: per-snapshot Friendlies and a friendCat.Monster memo'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T09:03:00Z'
+updated_date: '2026-12-18T09:58:00Z'
 labels:
   - bot
   - bot-fix

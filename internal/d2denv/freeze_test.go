@@ -64,17 +64,21 @@ func TestFreezerRefusals(t *testing.T) {
 // The wall clock stands still while frozen and does not jump when it runs again.
 func TestLateClockFrozenStandsStill(t *testing.T) {
 	l := &LateClock{}
+	start := time.Now()
 	a := l.Now()
 	l.SetFrozen(true)
 	f1 := l.Now()
-	time.Sleep(100 * time.Millisecond)
+	const frozen = 100 * time.Millisecond
+	time.Sleep(frozen)
 	if f2 := l.Now(); !f2.Equal(f1) {
 		t.Fatalf("clock moved while frozen: %v -> %v", f1, f2)
 	}
 	l.SetFrozen(true) // idempotent
 	l.SetFrozen(false)
 	b := l.Now()
-	if b.Before(f1) || b.Sub(a) > 100*time.Millisecond {
+	// The clock may only have advanced by the real time that was NOT frozen: elapsed minus the frozen stretch (a ratio,
+	// so a loaded host that stalls the test does not trip it; a leak would add the whole stretch).
+	if b.Before(f1) || b.Sub(a) > time.Since(start)-frozen+20*time.Millisecond {
 		t.Fatalf("the frozen stretch leaked into the clock: a=%v b=%v", a, b)
 	}
 }
