@@ -5,6 +5,7 @@ import (
 	"errors"
 	"time"
 
+	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/input"
 	"d2lod-bot/internal/launch"
@@ -261,4 +262,12 @@ type Quester interface {
 // Health reports game process health; *launch.Monitor satisfies it.
 type Health interface {
 	Step(now time.Time) launch.Event
+}
+
+// portalOpened reports whether err says a town portal was opened by the fighter: the fighter adapter's sentinel, or the
+// combat error itself when it came up through a nav fight on a travel walk (nav/pursuit.go, n.Yield), which no adapter maps.
+// Both start the emergency town trip; the hero must enter the portal it opened instead of failing the step and fighting
+// on next to it (docs/probes/sorceress-deaths-2026-12-18.md, row 1).
+func portalOpened(err error) bool {
+	return errors.Is(err, ErrPortalOpened) || errors.Is(err, combat.ErrTownPortal)
 }
