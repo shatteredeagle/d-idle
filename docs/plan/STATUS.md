@@ -164,7 +164,6 @@
 | loadsens | proposed | - | `docs/probes/load-sensitivity-2026-12-18.md` | - |
 | portalfix | proposed | - | `internal/combat/`<br>`internal/bot/` | - |
 | stdmissing | proposed | - | `tools/ci/windows-check.sh`<br>`tools/ci/wingate.py`<br>`tools/ci/test_windows_check.py` | - |
-| presetreach | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/live.go`<br>`internal/effcfg/effcfg.go`<br>`internal/effcfg/effcfg_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

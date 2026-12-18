@@ -151,9 +151,7 @@ cmd/d2bot/adapters.go  credit-runner  cainfix4
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
-cmd/d2bot/d2dbackend.go  credit-runner  presetreach
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
-cmd/d2bot/live.go  credit-runner  presetreach
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
 cmd/d2bot/questwire.go  credit-runner  mercplayer
 cmd/d2bot/resource_test.go  credit-runner  stage2
@@ -319,9 +317,7 @@ internal/decide/queue.go  credit-runner  qqueue
 internal/decide/queue_test.go  credit-runner  qqueue
 internal/decide/variants.go  credit-runner  qdensity
 internal/decide/variants_test.go  credit-runner  qdensity
-internal/effcfg/effcfg.go  credit-runner  presetreach
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
-internal/effcfg/effcfg_test.go  credit-runner  presetreach
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  sleconloot

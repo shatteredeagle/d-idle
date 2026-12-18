@@ -1,10 +1,13 @@
 ---
 id: TASK-75040
-title: 'presetreach: scenario rows reach the gear and repair presets, effcfg shows the real gear layer'
-status: Proposed
+title: >-
+  presetreach: scenario rows reach the gear and repair presets, effcfg shows the
+  real gear layer
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T09:28:00Z'
+updated_date: '2026-12-18T10:38:00Z'
 labels:
   - bot
   - bot-fix
