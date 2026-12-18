@@ -56,6 +56,12 @@ func MonsterDpsPct(db *data.DB, m *data.Monster, d d2.Difficulty, hitSec float64
 // melee reach. A cast is a scroll or tome read: its time is the bot.portalCastMs knob (the Skills.txt frames of the
 // scroll/tome row are not parsed by internal/data; R3 measures it), plus the walk into the portal.
 func castGuard(db *data.DB, bt env.BotTuning, ct env.CombatTuning, p *d2.Player, hs []Target) resource.CastGuard {
+	switch bt.CastGuardMode {
+	case 1:
+		return resource.CastGuard{} // the count rule only (Mode 0)
+	case 2:
+		return resource.CastGuard{Never: true}
+	}
 	if guardOneOn(bt, ct) {
 		return castGuardOne(bt, ct, p, hs)
 	}

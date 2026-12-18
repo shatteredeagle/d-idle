@@ -196,3 +196,32 @@ func castGuardOld(db interface{}, bt env.BotTuning, ct env.CombatTuning, p *d2.P
 	}
 	return g
 }
+
+// bot.castGuardMode: 0 is today's guard (the identity test above), 1 the count rule only, 2 never blocks; two builds.
+func TestCastGuardModes(t *testing.T) {
+	withGuardOff(t)
+	bt, ct := env.DefaultBotTuning(), env.DefaultCombatTuning()
+	if bt.CastGuardMode != 0 {
+		t.Fatal("default mode is not 0")
+	}
+	boss := []Target{{Mon: rowAndariel(), Dist: 1, Boss: true}, {Mon: rowAndariel(), Dist: 2, Boss: true}, {Mon: rowAndariel(), Dist: 2, Boss: true}}
+	one := []Target{{Mon: rowAndariel(), Dist: 1, Boss: true}}
+	for _, b := range guardBuilds {
+		p := &d2.Player{Class: b.cls, Life: b.life, MaxLife: b.maxL, Difficulty: d2.Normal}
+		blocked := func(mode int, hs []Target) bool {
+			bt.CastGuardMode = mode
+			_, adj := Crowd(p, hs, float64(ct.CrowdAdjacent))
+			x, _ := castGuard(nil, bt, ct, p, hs).Blocked(adj, p.Life)
+			return x
+		}
+		if !blocked(0, one) {
+			t.Errorf("%s: mode 0, one boss not blocked by damage", b.name)
+		}
+		if blocked(1, one) || !blocked(1, boss) {
+			t.Errorf("%s: mode 1 must be the count rule (one passes, three block)", b.name)
+		}
+		if blocked(2, boss) || blocked(2, one) {
+			t.Errorf("%s: mode 2 blocked", b.name)
+		}
+	}
+}

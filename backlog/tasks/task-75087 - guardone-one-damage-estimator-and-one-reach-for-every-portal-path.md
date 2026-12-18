@@ -17,8 +17,6 @@ card: "guardone"
 branch: agent/guardone
 lane: now
 verified: U
-partial: true
-partial_reason: "ON needs knob combat.guardOne (internal/env, docs/knobs.md, data/darklaunch row) and updated legacy tests, outside owns; patch in the report. Seam is OFF."
 owns:
   - "internal/combat/castguard.go"
   - "internal/combat/danger.go"
@@ -26,9 +24,12 @@ owns:
   - "internal/resource/castguard.go"
   - "internal/bot/earlyexit.go"
   - "internal/combat/guardone_test.go"
+  - "internal/env/tuning_bot.go"
+  - "docs/knobs.md"
+  - "data/darklaunch/bot.castGuardMode.json"
 exclusive: []
 contracts: []
-result: "merged, not verified live. One estimator (DangerScore/HitDamage over the measured 3.5 s exposure) and one reach (combat.dangerMeleeReach/dangerRangedReach) for the cast guard, the crowd abandon and the potion burst; crowd portal reachable with 8 in the crowd and 2 in reach (Sorceress, Paladin tests). ONE waiver: a softcore hero at or below its chicken line casts anyway. Seam default off (zero diff); curse retreat path left to a patch."
+result: "merged, not verified live. Dark knob bot.castGuardMode (0 today, byte-identical; 1 count rule only; 2 never block) and the guardone estimator (DangerScore/HitDamage over the measured 3.5 s exposure, one reach: combat.dangerMeleeReach/dangerRangedReach) behind a seam that is off; crowd portal reachable with 8 in the crowd and 2 in reach (Sorceress, Paladin). ONE waiver: a softcore hero at or below its chicken line casts anyway. Curse retreat path (fighter.go) left to a patch."
 evidence: "go test -count=1 -p 1 ./internal/combat ./internal/resource ./internal/bot on the worker host; TestGuardOne*"
 ---
 

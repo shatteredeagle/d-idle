@@ -23,10 +23,15 @@ type CastGuard struct {
 	One      bool
 	ReachSet bool
 	Reached  int
+	// Never turns the guard off (bot.castGuardMode 2): Blocked is always false.
+	Never bool
 }
 
 // Blocked reports whether the cast must not be tried, with the reason for the log and the status sentence.
 func (g CastGuard) Blocked(adjacent, life int) (bool, string) {
+	if g.Never {
+		return false, ""
+	}
 	if g.ReachSet {
 		adjacent = g.Reached
 	}
