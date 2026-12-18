@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 71 | 48 | 0 | 1 | 11 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-2022 potpack, TASK-757 town5, TASK-972 townflip |
 | m-17 Combat (legacy) | 91 | 70 | 0 | 0 | 12 | 0 | 8 | 77% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-21 Bot core and arbiter | 172 | 125 | 0 | 0 | 38 | 0 | 6 | 73% | 2026-12-18 | 34 | TASK-973 arbmig, TASK-2025 evademask, TASK-2027 mercdrink |
-| m-24 Research and reviews | 95 | 88 | 0 | 0 | 5 | 0 | 1 | 93% | 2026-12-18 | 5 | TASK-75027 projreviewfable |
+| m-24 Research and reviews | 95 | 88 | 0 | 0 | 6 | 0 | 0 | 93% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 9 | 0 | 19 | 55% | 2026-12-17 | 64 | TASK-1661 respecdriver, TASK-1652 castlen, TASK-1653 slotwhen |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
