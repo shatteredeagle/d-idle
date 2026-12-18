@@ -614,17 +614,17 @@ func (r *Runner) choresDue(s *d2.Snapshot) (plan ChorePlan, emergency, ok bool) 
 	// Without a town portal scroll the trip is a walk of about a minute each way: one junk item is not worth it (D2DLOOP r22,
 	// V live: a trip every 6 virtual minutes, about 40 % of the farming time, for 1 to 2 items and 2 to 30 gold).
 	sellMin := r.e.Tune.Resource.PovertySellMin // XPGAP knob, 0 = the built-in minimums
-	if sell, left := r.sellable(s), r.povertySellLeft(); r.inPoverty() && sell > left &&
+	if sell, left := r.sellableOnce(s), r.povertySellLeft(); r.inPoverty() && sell > left &&
 		povertySellOK(sell, r.resInput(s).HasTP, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
 		// poor: junk is the quickest gold, sell it before anything else (one item is enough, the pack need not be full); also in town:
 		// Questy 2026-11-26 stood in the camp with 7 sellable items and 19 gold, and every visit skipped the sell chore
 		hard = true
 		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
 		why = append(why, fmt.Sprintf("poverty: %d items to sell, %d gold", sell, p.Gold))
-	} else if !p.InTown() && p.Gold < t.GearMinGold && lowGoldSellOK(r.sellable(s), r.resInput(s).HasTP, t.SellMinItems, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
+	} else if !p.InTown() && p.Gold < t.GearMinGold && lowGoldSellOK(r.sellableOnce(s), r.resInput(s).HasTP, t.SellMinItems, sellMin, r.e.Tune.Town.PovertyWalkMinItems, r.e.Tune.Town.PovertyPortalMinItems) {
 		hard = true
 		plan.Sell, plan.Potions = true, p.Gold >= r.e.Tune.Resource.PotionTripMinGold
-		why = append(why, fmt.Sprintf("%d items to sell, %d gold", r.sellable(s), p.Gold))
+		why = append(why, fmt.Sprintf("%d items to sell, %d gold", r.sellableOnce(s), p.Gold))
 	}
 	if p.InTown() && (p.LifePct() < 100 || p.ManaPct() < 100) {
 		hard = true
@@ -2426,5 +2426,5 @@ func (r *Runner) makeRoomDue(s *d2.Snapshot) bool {
 	if gap <= 0 || r.e.Clock.Now().Sub(r.getLastTrip()) < gap {
 		return false
 	}
-	return r.sellable(s) > 0
+	return r.sellableOnce(s) > 0
 }

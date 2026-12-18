@@ -1,10 +1,11 @@
 ---
 id: TASK-1656
 title: 'immuneanswer: a second element or answer for immune packs (Necromancer first)'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:52:00Z'
+updated_date: '2026-12-18T18:12:00Z'
 labels:
   - bot
   - feature

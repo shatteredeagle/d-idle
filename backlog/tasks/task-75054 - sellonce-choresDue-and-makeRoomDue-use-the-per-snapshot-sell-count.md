@@ -1,10 +1,11 @@
 ---
 id: TASK-75054
 title: 'sellonce: choresDue and makeRoomDue use the per-snapshot sell count'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:55:00Z'
+updated_date: '2026-12-18T18:12:00Z'
 labels:
   - bot
   - bot-fix
@@ -17,12 +18,13 @@ card: "sellonce"
 branch: agent/sellonce
 lane: next
 verified: U
+result: "merged, not verified live; choresDue and makeRoomDue use sellableOnce (4 call sites), same plans for Sorceress and Paladin, at most 1 sell judgement per snapshot"
+evidence: "go test -run TestChoresDueJudgesSellsOncePerSnapshot (fails before, passes after); go test ./internal/bot ok; other open goal.go owners at start: bandfix-held, stack019d, stack019e (not this branch)"
 owns:
   - "internal/bot/goal.go"
   - "internal/bot/sellonce_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-18 17:29'
 ---
 
 ## Description
@@ -33,5 +35,5 @@ From docs/probes/fable-review-fbloops-2026-12-18.md (review B, branch agent/fblo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 same plan/reasons before and after for two classes; guard-look benchmark
+- [x] #1 same plan/reasons before and after for two classes; guard-look benchmark
 <!-- AC:END -->
