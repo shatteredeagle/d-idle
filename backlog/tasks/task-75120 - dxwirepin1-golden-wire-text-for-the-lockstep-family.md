@@ -22,7 +22,7 @@ owns:
   - "internal/d2dctl/testdata/wire/lockstep.txt"
 exclusive: []
 contracts: []
-result: "merged, not verified live: 12 blocks in lockstep.txt, none recorded from a binary (7 tagged S from docs/d2d-fork.md, 5 tagged U; dxwirelive replaces them); client-side replay of Step, StepRender, Clock, the freezer and the journal tick/ReplyHash rule; no production file changed"
+result: "merged, not verified live: 12 blocks in lockstep.txt, none recorded from a binary (8 tagged S from docs/d2d-fork.md, 4 tagged U; dxwirelive replaces them); client-side replay of Step, StepRender, Clock, the freezer and the journal tick/ReplyHash rule; no production file changed"
 evidence: "go test -p 1 ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh"
 ---
 
