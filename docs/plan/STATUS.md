@@ -172,6 +172,7 @@
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slecongate18 | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| herostripfix | proposed | - | `internal/watch/herostrip_test.go` | - |
 | seedssorc4 | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -229,6 +230,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6b57401e6 12-18 20:19 `Merge agent/herostripfix: Merge branch 'main' into herostripfix` (herostripfix)
+- 99d6db433 12-18 20:17 `Merge branch 'main' into herostripfix` (-)
 - 4376d84bd 12-18 20:14 `Merge agent/seedssorc4: seedssorc4: register Sorceress spare seeds 6190-6209 before any run` (seedssorc4)
 - b07c26b89 12-18 16:08 `Merge agent/board-1218s: Merge branch 'main' into board-1218s` (board-1218s)
 - fcdaa1612 12-18 16:08 `Merge agent/board-1218r: Merge branch 'main' into board-1218r` (board-1218r)
@@ -237,6 +240,4 @@
 - f14cd4e6e 12-18 16:04 `Merge agent/boardsweep: Merge branch 'main' into boardsweep` (boardsweep)
 - 7a52020db 12-18 16:04 `Merge agent/sleconrec: Merge branch 'main' into sleconrec` (sleconrec)
 - ecf4df54a 12-18 16:04 `Merge agent/kitbuygold: Merge branch 'main' into kitbuygold` (kitbuygold)
-- c57af63c5 12-18 16:03 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
-- 79893158e 12-18 16:03 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
 <!-- statusgen:end -->
