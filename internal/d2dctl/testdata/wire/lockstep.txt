@@ -1,0 +1,71 @@
+# Golden wire text of the lockstep family (card dxwirepin1, TASK-75120). Read by wire_lockstep_test.go.
+#
+# Block format (one block per exchange):
+#   # block <name> tag=<V|S|U> source=<where the text comes from>
+#   > <request line, exactly as the client sends it>
+#   <reply payload lines>
+#   <status line: "ok", "ok <rest>" or "err <message>">
+#   <blank line>
+# Lines starting with "#" outside a block header are comments. A block with no tag or source fails the test.
+#
+# Honesty: NO block here was recorded from a binary by hash yet (card dxwirelive does that and replaces the U and S
+# blocks). S = written from the fork record docs/d2d-fork.md section 3 (V there, on the private fork) and the sr-p4
+# record; U = shape guessed from the record or from the in-process fake, text unconfirmed. The replay in the test
+# pins the CLIENT side (request text, parsing, journal rule); it cannot prove what a binary says.
+
+# block clock tag=S source=docs/d2d-fork.md section 3 (clock line) with the session start values
+> clock
+lockstep=1 scale=1 frame=100 stepped=0 game_ms=0 tick=0 pending=0 render_steps=0
+ok
+
+# block step-1 tag=S source=docs/d2d-fork.md section 3 (step reply: frame, game_ms, tick, then ok)
+> step 1
+frame=101 game_ms=40 tick=1
+ok
+
+# block step-50 tag=S source=docs/d2d-fork.md section 3; 50 more ticks of 40 ms after step-1
+> step 50
+frame=151 game_ms=2040 tick=51
+ok
+
+# block step-3-render tag=S source=docs/d2d-fork.md section 3 ("step <n> render")
+> step 3 render
+frame=154 game_ms=2160 tick=54
+ok
+
+# block clock-free tag=S source=docs/d2d-fork.md section 3 (clock with lockstep=0, a free-running fork)
+> clock
+lockstep=0 scale=1 frame=100 stepped=0 game_ms=0 tick=0 pending=0 render_steps=0
+ok
+
+# block lockstep-on tag=S source=docs/d2d-fork.md section 3 (runtime switch; plain ok, as the fake answers)
+> lockstep on
+ok
+
+# block lockstep-off tag=S source=docs/d2d-fork.md section 3
+> lockstep off
+ok
+
+# block lockstep-status tag=U source=the in-process fake (the fork's status reply for a bare "lockstep" is not in the record)
+> lockstep
+err usage: lockstep on|off
+
+# block hash tag=U source=docs/probes/sr-p4-driver.md says only "hash twice equal (tick=99)"; field names from sr-p3-hash.md (fnv, sha256, rounded)
+> hash
+tick=99 fnv=0123456789abcdef sha256=00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff rounded=fedcba9876543210
+ok
+
+# block events-since-0 tag=U source=docs/probes/sr-p4-driver.md (19 event lines for "events since 0"); line layout invented
+> events since 0
+tick=3 kind=spawn unit=12
+tick=7 kind=hit unit=12 dmg=9
+ok 2
+
+# block unknown-verb tag=S source=docs/d2d-spike.md and the fake ("err unknown verb '<v>'", stock d2d)
+> frobnicate
+err unknown verb 'frobnicate'
+
+# block step-free-running tag=U source=guessed: the record does not say what step answers on a fork that is not in lockstep
+> step 1
+err step needs lockstep
+
