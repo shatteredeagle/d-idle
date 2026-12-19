@@ -170,6 +170,7 @@
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh`<br>`release/gates.json` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| brokestall | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/earlyroute_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -226,6 +227,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 004573572 12-19 00:36 `Merge agent/board-1219a: board: brokestall card (TASK-75106)` (board-1219a)
 - c1e2cb105 12-19 00:27 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
 - 40809274c 12-19 00:25 `Merge branch 'main' into cfgpincheck` (-)
 - 1c5f2d7e1 12-18 23:57 `Merge agent/board-1218u: Merge branch 'main' into board-1218u` (board-1218u)
@@ -235,5 +237,4 @@
 - 7799c2ada 12-18 23:44 `Merge agent/tapgate: Merge branch 'main' into tapgate` (tapgate)
 - 2321b6bb6 12-18 23:42 `Merge branch 'main' into tapgate` (-)
 - 5e2af6b9c 12-18 23:39 `Merge origin/main into agent/cfgpincheck` (-)
-- 7fadb471a 12-18 23:27 `Merge agent/evsorc3007: Merge branch 'main' into evsorc3007` (evsorc3007)
 <!-- statusgen:end -->
