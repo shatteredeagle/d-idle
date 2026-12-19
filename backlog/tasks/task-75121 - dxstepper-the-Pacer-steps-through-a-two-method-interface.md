@@ -1,10 +1,11 @@
 ---
 id: TASK-75121
 title: 'dxstepper: the Pacer steps through a two-method interface'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
+updated_date: '2026-12-19T21:15:00Z'
 labels:
   - bot
   - chore
