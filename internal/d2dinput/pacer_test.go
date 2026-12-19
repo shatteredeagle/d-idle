@@ -229,6 +229,9 @@ func TestInputStepsThroughLateClock(t *testing.T) {
 		}
 		if want := map[bool]int{true: 1, false: 0}[on]; p.steps != want {
 			t.Fatalf("lockstep=%v steps=%d want %d", on, p.steps, want)
+		}
+	}
+}
 
 // fakeStepper is a scripted Stepper: a game clock that advances 40 ms per tick, restarts (game_ms back to 0) when the
 // tick counter reaches restartAt, and fails every step from failAt on. calls records the call order.
