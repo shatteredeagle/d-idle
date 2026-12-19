@@ -261,6 +261,7 @@ docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
 docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
+docs/probes/sr-state-tokens.md  credit-runner  statemask
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
@@ -318,6 +319,10 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
+internal/d2dctl/journal.go  credit-runner  journalloud
+internal/d2dctl/journal.go  credit-runner  statemask
+internal/d2dctl/journal_test.go  credit-runner  journalloud
+internal/d2dctl/journal_test.go  credit-runner  statemask
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
