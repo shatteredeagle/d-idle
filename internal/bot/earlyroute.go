@@ -172,43 +172,32 @@ func onRoad(rt earlyRoute, area int) bool {
 	return false
 }
 
-// brokeRouteWaiveMin is the number of virtual minutes the route guard may hold a hero at one clvl, for the missing portal
-// scroll alone, before it gives way to a hero who cannot pay a scroll (task brokeroute, GA6188: clvl 20 for 30 virtual hours,
-// gold 10, 656 blocked leveling steps and 1840 refusals; the only leveling area sat behind the portal rule, and the scrolls
-// that did get bought, 811 at 90 to 100 gold, were 48 percent of all gold spent). 0 = off, today's refusal: a dark seam until
-// its knob row exists (report of the task: route.brokeWaiveMin).
-var brokeRouteWaiveMin = 0
-
-// brokeStall is when the guard first refused this hero for a missing scroll it cannot buy, at which clvl.
+// brokeStall is when the road guard first held this hero at a clvl for a portal scroll it cannot buy (task brokeroute, GA6188:
+// clvl 20 for 30 virtual hours, gold 10, 656 blocked leveling steps; the scrolls it did buy were 48 percent of all gold spent).
 type brokeStall struct {
 	level int
 	since time.Time
 }
 
-var (
-	brokeMu     sync.Mutex
-	brokeStalls = map[*Runner]brokeStall{}
-)
-
-// brokeRouteWaived reports whether the "no town portal" refusal gives way: the waiver is on, the hero has no scroll, gold plus
-// stash is below the scroll price (resource.kitTPGold) and the guard has held it at this clvl for brokeRouteWaiveMin virtual
-// minutes. Any other state resets the clock, so a hero that can pay is sent to town for the scroll, as before.
+// brokeRouteWaived reports whether the portal part of a road kit gives way: route.brokeWaiveMin is above 0, the hero has no
+// scroll, gold plus stash is below the scroll price (resource.kitTPGold) and the guard has held it at this clvl for that many
+// virtual minutes. Any other state resets the clock, so a hero that can pay is sent to town for the scroll, as before.
 func (r *Runner) brokeRouteWaived(s *d2.Snapshot, hasTP bool) bool {
-	if brokeRouteWaiveMin <= 0 || hasTP || s == nil || s.Player == nil {
+	min := r.e.Tune.Route.BrokeWaiveMin
+	if min <= 0 || hasTP || s == nil || s.Player == nil {
 		return false
 	}
 	p := s.Player
-	brokeMu.Lock()
-	defer brokeMu.Unlock()
+	r.obMu.Lock()
+	defer r.obMu.Unlock()
 	if p.Gold+p.StashGold >= r.e.Tune.Resource.KitTPGold {
-		delete(brokeStalls, r)
+		r.brokeStall = brokeStall{}
 		return false
 	}
 	now := r.e.Clock.Now()
-	st, ok := brokeStalls[r]
-	if !ok || st.level != p.Level {
-		brokeStalls[r] = brokeStall{level: p.Level, since: now}
+	if st := r.brokeStall; st.since.IsZero() || st.level != p.Level {
+		r.brokeStall = brokeStall{level: p.Level, since: now}
 		return false
 	}
-	return now.Sub(st.since) >= time.Duration(brokeRouteWaiveMin)*time.Minute
+	return now.Sub(r.brokeStall.since) >= time.Duration(min)*time.Minute
 }

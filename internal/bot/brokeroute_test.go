@@ -10,8 +10,8 @@ import (
 )
 
 // GA6188 (seed 6188): clvl 20 for 30 virtual hours, gold 10, stash 0, no scroll. The road guard held the only leveling area for
-// the missing portal scroll the hero could not buy. With brokeRouteWaiveMin set, a hero that cannot pay a scroll is let through
-// after that many virtual minutes at one clvl; with it unset (0, the default) the refusal is today's. Two classes.
+// the missing portal scroll the hero could not buy. With route.brokeWaiveMin set, a hero that cannot pay a scroll is let through
+// after that many virtual minutes at one clvl; with it 0 (the, the default) the refusal is today's. Two classes.
 func TestBrokeRouteWaiver(t *testing.T) {
 	const farOasis, lair3 = 43, 64
 	const refusal = "no town portal for the act2_maggot_lair road"
@@ -31,9 +31,10 @@ func TestBrokeRouteWaiver(t *testing.T) {
 			{"stash pays the scroll", 30, 10, 500, 10 * time.Hour, true, false},
 			{"a level up restarts the clock", 30, 10, 0, 31 * time.Minute, true, true},
 		} {
-			old := brokeRouteWaiveMin
-			brokeRouteWaiveMin = tc.waiveMin
-			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Route.EarlyRoute = 1 })
+			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
+				tu.Route.EarlyRoute = 1
+				tu.Route.BrokeWaiveMin = tc.waiveMin
+			})
 			g.w.set(func(w *world) {
 				w.class, w.level, w.area, w.maxL, w.life = class, 30, farOasis, 1400, 1400
 				w.gold0, w.stash0 = tc.gold, tc.stash
@@ -49,8 +50,8 @@ func TestBrokeRouteWaiver(t *testing.T) {
 				w.items = keep
 			})
 			g.r.poll()
-			if got := g.r.earlyRouteWhy(g.r.latest(), lair3); !strings.Contains(got, refusal) && tc.waiveMin != 0 && tc.wait > 0 {
-				// the first ask arms the clock: it is still refused, or the hero could pay (then it is refused too)
+			if got := g.r.earlyRouteWhy(g.r.latest(), lair3); !strings.Contains(got, refusal) {
+				// the first ask arms the clock, so it is refused in every case
 				t.Errorf("%v %s: first ask %q, want the refusal", class, tc.name, got)
 			}
 			g.clock.Sleep(tc.wait)
@@ -60,12 +61,14 @@ func TestBrokeRouteWaiver(t *testing.T) {
 			g.r.poll()
 			got := g.r.earlyRouteWhy(g.r.latest(), lair3)
 			if has := strings.Contains(got, refusal); has != tc.wantRefusal {
-				t.Errorf("%v %s: %q, want refusal=%v", class, tc.name, got, tc.wantRefusal)
+				t.Errorf("%v %s: early guard %q, want refusal=%v", class, tc.name, got, tc.wantRefusal)
 			}
-			brokeRouteWaiveMin = old
+			if got := g.r.admitEnter(g.r.latest(), lair3); strings.Contains(got, refusal) != tc.wantRefusal {
+				t.Errorf("%v %s: admit.MayEnter path %q, want refusal=%v", class, tc.name, got, tc.wantRefusal)
+			}
 		}
 	}
-	if brokeRouteWaiveMin != 0 {
-		t.Fatal("brokeRouteWaiveMin must default to 0")
+	if env.DefaultRouteTuning().BrokeWaiveMin != 0 {
+		t.Fatal("route.brokeWaiveMin must default to 0")
 	}
 }

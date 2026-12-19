@@ -248,6 +248,7 @@ type Runner struct {
 	why            goals.Why                    // reason of the current activity (whyline.go); guarded by mu
 	pendingWhy     goals.Why                    // announced by setWhy, taken by the next setLocked; guarded by mu
 	journeyWhy     string                       // why the quest journey is blocked now, guarded by mu (staletarget.go)
+	brokeStall     brokeStall                   // route.brokeWaiveMin: when the road guard first held the hero at this clvl for a scroll it cannot buy (guarded by obMu)
 	portalOnlyIdle atomic.Int32                 // LevelTo slices spent waiting in a portal-only level (reset on leaving it)
 	banWaive       atomic.Bool                  // a player-started board chunk runs with a readiness below "too hard": a death-spiral ban does not stop it (boardRun)
 	questTravel    atomic.Bool                  // a quest step is walking: a border-loop ban does not stop it (staletarget.go)

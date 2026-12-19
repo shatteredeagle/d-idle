@@ -21,9 +21,14 @@ owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/task.go"
   - "internal/bot/brokeroute_test.go"
+  - "internal/bot/admission.go"
+  - "internal/bot/runner.go"
+  - "internal/env/tuning_route.go"
+  - "docs/knobs.md"
+  - "data/darklaunch/route.brokeWaiveMin.json"
 exclusive: []
 contracts: []
-result: 'merged, not verified live. Option (a) chosen (waive the guard, dark): GA6188 spent 811 portal scrolls (73.8k of 151.9k gold, 48 percent) over 750 shop visits, 648 of them (58.3k gold) after the guard first refused; (b) needs gold-farm and shop-plan changes in files outside owns. Seam brokeRouteWaiveMin (0 = today); knob row, darklaunch row and the admission.go line are patches in the report.'
+result: 'merged, not verified live. Option (a) chosen: dark knob route.brokeWaiveMin (default 0 = today), waives the portal part of the road kit when gold plus stash is below kitTPGold and the guard held the hero at one clvl for N virtual min; covers the early guard and admit.MayEnter. GA6188: 811 portal scrolls (73.8k of 151.9k gold, 48 percent), 648 of them after the first refusal; (b) would need gold-farm and shop-plan changes. Needs a paired earned arm to enable.'
 evidence: 'go test -p 1 ./internal/bot -run TestBrokeRouteWaiver (Paladin and Sorceress, default-off case included); log counters from the GA6188 run'
 ---
 
