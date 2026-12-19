@@ -18,6 +18,8 @@ card: "dxshipcheck"
 branch: agent/dxshipcheck
 lane: next
 verified: U
+partial: true
+partial_reason: "criteria 1 and 2 need main.go (not owned) and a caps parse; follow-up cards are in docs/probes/dx-shipcheck.md section 6"
 owns:
   - "cmd/didlebundle/enginecheck.go"
   - "cmd/didlebundle/enginecheck_test.go"
