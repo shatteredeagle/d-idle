@@ -29,7 +29,7 @@ func TestBrokeRouteWaiver(t *testing.T) {
 			{"broke after the delay: waived", 30, 10, 0, 31 * time.Minute, false, false},
 			{"can pay a scroll: sent to town", 30, 200, 0, 10 * time.Hour, true, false},
 			{"stash pays the scroll", 30, 10, 500, 10 * time.Hour, true, false},
-			{"a level up restarts the clock", 30, 10, 0, 31 * time.Minute, true, true},
+			{"a level up alone does not restart the clock", 30, 10, 0, 31 * time.Minute, false, true},
 		} {
 			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
 				tu.Route.EarlyRoute = 1

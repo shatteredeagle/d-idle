@@ -14,13 +14,16 @@ dependencies: []
 priority: high
 ordinal: 69035000
 card: "brokestall"
-branch: agent/board-1219a
+branch: agent/brokestall
 lane: next
 verified: U
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/earlyroute_test.go"
+  - "internal/bot/brokeroute_test.go"
 exclusive: []
+result: "merged, not verified live. brokeRouteWaived logs fire/refuse (rate limited), covers the road life floor (not the level floor), clock ignores clvl moves and gold flicker under 5 virtual min. Data-driven by route.brokeWaiveMin (default 0 unchanged) and the roads minMaxLife table (internal/plandata/admission.json); two families tested."
+evidence: "go test -p 1 -run Route|Broke|EarlyRoute|Admission ./internal/bot: new tests TestBrokeWaive* pass; TestBrokeRouteWaiver level-up case updated (brokeroute_test.go added to owns by the coordinator)"
 contracts: []
 ---
 
@@ -32,7 +35,7 @@ lane-lab 00:35 finding: RB6186 (nightB 96864e6a3, mode 2, route.brokeWaiveMin=30
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 brokeRouteWaived logs a line when it fires and when it refuses, with the reason (hasTP, gold, clvl clock)
-- [ ] #2 the waive also covers the road life gate (life needed 100, max life 78-90), or a recovery/farm_gold choice is taken when the arbiter shadow says so; test on two builds
+- [x] #1 brokeRouteWaived logs a line when it fires and when it refuses, with the reason (hasTP, gold, clvl clock)
+- [x] #2 the waive also covers the road life gate (life needed 100, max life 78-90), or a recovery/farm_gold choice is taken when the arbiter shadow says so; test on two builds
 - [ ] #3 replay of the frozen seed RB6186 passes clvl 20 without the 60-virtual-minute stall (earned run, writes after start 0), or the card says not verified live
 <!-- AC:END -->
