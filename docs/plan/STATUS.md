@@ -167,7 +167,7 @@
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | srt6rerun | proposed | - | `docs/probes/sr-p5-t6-rerun.md` | - |
-| cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
+| cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh`<br>`release/gates.json` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -226,14 +226,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c1e2cb105 12-19 00:27 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
+- 40809274c 12-19 00:25 `Merge branch 'main' into cfgpincheck` (-)
 - 1c5f2d7e1 12-18 23:57 `Merge agent/board-1218u: Merge branch 'main' into board-1218u` (board-1218u)
 - 360bfdb24 12-18 23:55 `Merge branch 'main' into board-1218u` (-)
 - 88b3fbea3 12-18 23:46 `Merge agent/board-1218t: Merge branch 'main' into board-1218t` (board-1218t)
 - 7870bdb02 12-18 23:44 `Merge branch 'main' into board-1218t` (-)
 - 7799c2ada 12-18 23:44 `Merge agent/tapgate: Merge branch 'main' into tapgate` (tapgate)
 - 2321b6bb6 12-18 23:42 `Merge branch 'main' into tapgate` (-)
+- 5e2af6b9c 12-18 23:39 `Merge origin/main into agent/cfgpincheck` (-)
 - 7fadb471a 12-18 23:27 `Merge agent/evsorc3007: Merge branch 'main' into evsorc3007` (evsorc3007)
-- 487263cc4 12-18 23:25 `Merge branch 'main' into evsorc3007` (-)
-- 1e4439dec 12-18 23:18 `Merge agent/sr-t6rerun: Merge branch 'main' into sr-t6rerun` (sr-t6rerun)
-- 30154d732 12-18 23:16 `Merge branch 'main' into sr-t6rerun` (-)
 <!-- statusgen:end -->

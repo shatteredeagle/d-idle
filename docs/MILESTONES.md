@@ -53,7 +53,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 79 | 54 | 0 | 0 | 21 | 0 | 4 | 68% | 2026-12-19 | 9 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | (none) no milestone | 1197 | 704 | 4 | 1 | 414 | 0 | 74 | 59% | 2026-12-18 | 209 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
-| m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 20 | 0 | 7 | 75% | 2026-12-18 | 18 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-75086 cfgpincheck |
+| m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 20 | 0 | 7 | 75% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-75086 cfgpincheck |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
 | m-14 Proving Ground and lab | 154 | 119 | 1 | 0 | 27 | 0 | 5 | 77% | 2026-12-18 | 28 | TASK-75023 d2botcpu, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
