@@ -169,6 +169,7 @@
 | srt6rerun | proposed | - | `docs/probes/sr-p5-t6-rerun.md` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| srt6rerun2 | proposed | - | `docs/probes/sr-p5-t6-rerun2.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -225,6 +226,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 399548d59 12-19 11:08 `Merge agent/srt6rerun2: srt6rerun2: leakcheck and controls fix` (srt6rerun2)
 - 4f58f2d08 12-19 01:29 `Merge agent/brokeadmit: Merge branch 'main' into brokeadmit` (brokeadmit)
 - 6530b07f4 12-19 01:28 `Merge branch 'main' into brokeadmit` (-)
 - a9593ffaf 12-19 01:12 `Merge agent/board-1219b: Merge branch 'main' into board-1219b` (board-1219b)
@@ -234,5 +236,4 @@
 - 004573572 12-19 00:36 `Merge agent/board-1219a: board: brokestall card (TASK-75106)` (board-1219a)
 - c1e2cb105 12-19 00:27 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
 - 40809274c 12-19 00:25 `Merge branch 'main' into cfgpincheck` (-)
-- 1c5f2d7e1 12-18 23:57 `Merge agent/board-1218u: Merge branch 'main' into board-1218u` (board-1218u)
 <!-- statusgen:end -->
