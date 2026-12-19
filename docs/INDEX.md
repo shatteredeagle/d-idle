@@ -1058,6 +1058,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/`
 
+- [scenariorunner-issue-draft.md](upstream/scenariorunner-issue-draft.md): ScenarioRunner issue draft: a headless, tick-stepped runner and what it reproduces (status: DRAFT, not posted, owner approves first (card srfinish, TASK-75109, 2026-12-19). Scope follows the Opus...)
 - [verification-2026-11-11.md](upstream/verification-2026-11-11.md): Independent verification of upstream PR candidates 1 and 2 (2026-11-11) (status: current, 2026-11-11 (TASK-340, agent prverify). Both candidates NEEDS-WORK; nothing is cleared for posting...)
 - [verification-swing-start-2026-11-14.md](upstream/verification-swing-start-2026-11-14.md): Independent verification of the swing-start PR r1 (2026-11-14) (status: current, 2026-11-14 (TASK-415, agent prverify5). Verdict **NEEDS-WORK** on r1: one code edit (the held...)
 - [verification-swing-start-r2-2026-11-14.md](upstream/verification-swing-start-r2-2026-11-14.md): Independent verification of the swing-start PR r2 (2026-11-14) (status: current, 2026-11-14 (TASK-418, agent prverify6). Verdict **NEEDS-WORK, text only**: the code, the test and...)
@@ -1860,7 +1861,9 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sr-p3-hash.md](probes/sr-p3-hash.md): sr-p3-hash: scenario runner P3 (event log, state hash d2d.statehash/1, mutation tests) (status: current, 2026-12-17 (card sr-p3-hash, TASK-74972). Plan: ../research/scenario-runner-build-plan.md section...)
 - [sr-p3b-hashfix.md](probes/sr-p3b-hashfix.md): sr-p3b-hashfix: the state hash after the Opus review (status: current, 2026-12-17 (card sr-p3b-hashfix, TASK-74991). Fixes the gaps of sr-p3-hash-review.md in the...)
 - [sr-p4-driver.md](probes/sr-p4-driver.md): sr-p4-driver: scenario runner P4 (Driver, ScriptDriver, PolicyDriver, AppSession, DevctlDriver,... (status: current, 2026-12-17 (card sr-p4-driver, TASK-74973). Plan: ../research/scenario-runner-build-plan.md...)
-- [sr-p5-proof.md](probes/sr-p5-proof.md): sr-p5-proof: the determinism proof of the scenario runner (plan section 4, rows T1 to T7) (status: current, 2026-12-18 (card sr-p5-proof, TASK-74974). Verdict: T1, T2, T3, T5 green; T4 green for load,...)
+- [sr-p5-opus-review.md](probes/sr-p5-opus-review.md): sr-p5 Opus review: does the evidence support the determinism claim? (status: current, 2026-12-19. Review notes (read-mostly, no run started, no fork change). Reviewed: sr-p1b-clock,...)
+- [sr-p5-proof.md](probes/sr-p5-proof.md): sr-p5-proof: the determinism proof of the scenario runner (plan section 4, rows T1 to T7) (status: current, 2026-12-18, status line corrected 2026-12-19 (card srfinish). Verdict as first written: T1, T2,...)
+- [sr-p5-t4-day2.md](probes/sr-p5-t4-day2.md): sr-p5 T4 second day: the T2 and T5 runs repeated on the next day (status: current, 2026-12-19 (card srfinish, TASK-75109). Headless runs on the worker host, no game window, nothing...)
 - [sr-p5-t6-divergence.md](probes/sr-p5-t6-divergence.md): sr-p5 T6: why the five same-seed bot runs diverge at tick 4486 to 4516 (status: current, 2026-12-18 (card srt6, TASK-75072). Analysis only, offline on the saved journals and bot logs of...)
 - [sr-p5-t6-rerun.md](probes/sr-p5-t6-rerun.md): sr-p5 T6 re-run after lockstepalloc (status: current, 2026-12-18 (card srt6rerun, TASK-75083). Parent records: sr-p5-proof.md (T6 section, red),...)
 - [sr-p5-t6-rerun2.md](probes/sr-p5-t6-rerun2.md): sr-p5 T6 re-run 2 after lockstepalloc and lockstepclocks (status: current, 2026-12-19 (card srt6rerun2, TASK-75108). Follows sr-p5-t6-rerun.md (re-run 1, red) and...)
