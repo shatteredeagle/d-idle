@@ -159,6 +159,8 @@ cmd/d2bot/respecd2d.go  credit-runner  respecdriver
 cmd/d2bot/respecd2d_test.go  credit-runner  respecdriver
 cmd/d2bot/respeclive_test.go  credit-runner  respecdriver
 cmd/d2bot/respecwire.go  credit-runner  respecdriver
+cmd/d2ddet/main.go  credit-runner  d2ddetfloor
+cmd/d2ddet/main_test.go  credit-runner  d2ddetfloor
 cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/didlebundle/  credit-runner  bundleuserdir
@@ -380,6 +382,7 @@ tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
+tools/d2ddet/pair.sh  credit-runner  d2ddetfloor
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/golden/  credit-runner  mercplayer
