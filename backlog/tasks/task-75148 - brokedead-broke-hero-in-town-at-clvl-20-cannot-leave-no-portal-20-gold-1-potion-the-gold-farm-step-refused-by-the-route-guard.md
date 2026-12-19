@@ -1,10 +1,13 @@
 ---
 id: TASK-75148
-title: 'brokedead: broke hero in town at clvl 20 cannot leave: no portal, 20 gold, 1 potion, the gold-farm step refused by the route guard'
-status: Proposed
+title: >-
+  brokedead: broke hero in town at clvl 20 cannot leave: no portal, 20 gold, 1
+  potion, the gold-farm step refused by the route guard
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:59:00Z'
+updated_date: '2026-12-19T20:53:00Z'
 labels:
   - bot
   - bot-fix

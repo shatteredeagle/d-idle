@@ -318,10 +318,6 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
-internal/bot/admission.go  credit-runner  brokedead
-internal/bot/admission_test.go  credit-runner  brokedead
-internal/bot/earlyroute.go  credit-runner  brokedead
-internal/bot/earlyroute_test.go  credit-runner  brokedead
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -336,8 +332,6 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
-internal/bot/routeguard.go  credit-runner  brokedead
-internal/bot/routeguard_test.go  credit-runner  brokedead
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/townloop.go  credit-runner  stage2
