@@ -265,6 +265,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b78c3ecc8 12-19 18:43 `Merge agent/t6stretch2: Merge branch 'main' into t6stretch2` (t6stretch2)
+- b22d6c772 12-19 18:42 `Merge branch 'main' into t6stretch2` (-)
 - 8e7e5eacf 12-19 18:25 `Merge agent/board-1219n: board: shipwire, d2botsock, tsdocs cards` (board-1219n)
 - 6ff44cf58 12-19 17:05 `Merge agent/board-1219l: board: waitpoll, yieldclock, featsread cards` (board-1219l)
 - 52b1107bb 12-19 16:32 `Merge agent/board-1219j: Merge branch 'main' into board-1219j` (board-1219j)
@@ -273,6 +275,4 @@
 - bb40442f2 12-19 15:43 `Merge branch 'main' into dxstepper` (-)
 - 45a7b081b 12-19 15:29 `Merge agent/brokedead: Merge branch 'main' into brokedead` (brokedead)
 - 0daff670b 12-19 15:28 `Merge branch 'main' into brokedead` (-)
-- 7298ba91a 12-19 15:14 `Merge agent/board-1219e: Merge branch 'main' into board-1219e` (board-1219e)
-- 0822f04c5 12-19 15:13 `Merge branch 'main' into board-1219e` (-)
 <!-- statusgen:end -->

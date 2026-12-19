@@ -2408,6 +2408,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/board-1219j: Merge branch 'main' into board-1219j (merged 2026-12-19) <!--sg:agent/board-1219j-->
 - agent/board-1219l: board: waitpoll, yieldclock, featsread cards (merged 2026-12-19) <!--sg:agent/board-1219l-->
 - agent/board-1219n: board: shipwire, d2botsock, tsdocs cards (merged 2026-12-19) <!--sg:agent/board-1219n-->
+- t6stretch2: stretched T6 rerun on main plus journalfix and keytick (plain, 8 ms delay, one core) (TASK-75159, merged 2026-12-19, acceptance 3 of 3): RED, smaller: plain twin and one-core run D identical to the run-end race (4 games, 244 checkpoints); delayed run diverges at game boundary (wall-polled state, record 81375) and, filtered, at the wall yield-refusal hold (game 4 tick 16043) ... <!--sg:agent/t6stretch2-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
