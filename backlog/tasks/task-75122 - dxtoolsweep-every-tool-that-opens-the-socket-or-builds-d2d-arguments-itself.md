@@ -1,10 +1,11 @@
 ---
 id: TASK-75122
 title: 'dxtoolsweep: every tool that opens the socket or builds d2d arguments itself'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
+updated_date: '2026-12-19T19:20:00Z'
 labels:
   - ops
   - research
