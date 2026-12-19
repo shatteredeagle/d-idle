@@ -195,6 +195,7 @@
 | drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
 | brokedead | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/earlyroute_test.go`<br>`internal/bot/admission.go`<br>`internal/bot/admission_test.go` | - |
+| retrycaplab | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -253,6 +254,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7298ba91a 12-19 15:14 `Merge agent/board-1219e: Merge branch 'main' into board-1219e` (board-1219e)
+- 0822f04c5 12-19 15:13 `Merge branch 'main' into board-1219e` (-)
 - c6df5b73e 12-19 14:59 `Merge agent/board-1219g: Merge branch 'main' into board-1219g` (board-1219g)
 - f4e572dfa 12-19 14:58 `Merge branch 'main' into board-1219g` (-)
 - f2792a8ac 12-19 14:38 `Merge agent/board-1219d: Merge branch 'main' into board-1219d` (board-1219d)
@@ -261,6 +264,4 @@
 - 09360a767 12-19 14:22 `Merge branch 'main' into board-1219f` (-)
 - 265f50f08 12-19 14:17 `Merge remote-tracking branch 'origin/main' into agent/board-1219f` (-)
 - 47e9fea85 12-19 14:15 `Merge remote-tracking branch 'origin/main' into agent/board-1219f` (-)
-- 019348ffb 12-19 14:10 `Merge agent/dxtoolsweep: Merge branch 'main' into dxtoolsweep` (dxtoolsweep)
-- 34c82bf1c 12-19 14:09 `Merge branch 'main' into dxtoolsweep` (-)
 <!-- statusgen:end -->
