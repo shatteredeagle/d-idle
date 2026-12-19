@@ -253,6 +253,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c6df5b73e 12-19 14:59 `Merge agent/board-1219g: Merge branch 'main' into board-1219g` (board-1219g)
+- f4e572dfa 12-19 14:58 `Merge branch 'main' into board-1219g` (-)
 - f2792a8ac 12-19 14:38 `Merge agent/board-1219d: Merge branch 'main' into board-1219d` (board-1219d)
 - cba7f976a 12-19 14:24 `Merge branch 'main' into board-1219d` (-)
 - 7301214c8 12-19 14:23 `Merge agent/board-1219f: Merge branch 'main' into board-1219f` (board-1219f)
@@ -261,6 +263,4 @@
 - 47e9fea85 12-19 14:15 `Merge remote-tracking branch 'origin/main' into agent/board-1219f` (-)
 - 019348ffb 12-19 14:10 `Merge agent/dxtoolsweep: Merge branch 'main' into dxtoolsweep` (dxtoolsweep)
 - 34c82bf1c 12-19 14:09 `Merge branch 'main' into dxtoolsweep` (-)
-- e5fec325b 12-19 13:56 `Merge agent/dxverbmap: Merge branch 'main' into dxverbmap` (dxverbmap)
-- 0138bbda8 12-19 13:55 `Merge branch 'main' into dxverbmap` (-)
 <!-- statusgen:end -->
