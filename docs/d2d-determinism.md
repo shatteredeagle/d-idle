@@ -101,7 +101,7 @@ Source 6 (d2d, found by p4): the `state` reply carries `cam=x,y`, the camera, wh
 runs in wall time (U: inferred from a hash difference at tick 8 with equal dump/monsters/ground and `walking` unchanged; the
 raw text was not kept). `d2dsrc` does not read it (`internal/d2dcombat/viewport.go` says so); the journal masks it like `frame`.
 
-> Update (card detdoc, 2026-12-19): source 6 is STALE as written (U: the camera explanation was never confirmed). Once `docs/probes/sr-state-tokens.md` is on main, the journal masks only the `sfx=` and `music_old=` tokens of `state`, and `-ignore state` is no longer needed in compares; the older runs' "with `-ignore state`" notes above predate that. Compare without `-ignore`. Until that doc is on main, treat this as S from the card text, not read here.
+> Update (card detdoc, 2026-12-19): source 6 is STALE as written (U: the camera explanation was never confirmed). With `docs/probes/sr-state-tokens.md` on main (V present at merge), the journal masks only the `sfx=` and `music_old=` tokens of `state`, and `-ignore state` is no longer needed in compares; the older runs' "with `-ignore state`" notes above predate that. Compare without `-ignore`.
 
 ## 4. Remaining, and what they need from the fork
 
