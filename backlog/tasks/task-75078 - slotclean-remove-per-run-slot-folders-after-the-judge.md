@@ -17,6 +17,8 @@ card: "slotclean"
 branch: agent/slotclean
 lane: next
 verified: U
+result: "merged, not verified live; offline drain test only. andyrecert.sh run_one now removes the run pg-<id> slot folder after compress; new verb slotclean DIR [--go] (dry by default) for old nights. Never run for real in this card."
+evidence: "bash tools/provingground/andyrecert_drain_test.sh: 4 new slotclean checks ok (dry default, open stays, fresh stays, --go removes finished run only, evidence stays). Id = pg-+first 12 hex of sha256(row/class/seed), checked against a real 2026-12-12 run log. Open check is a /proc scan, not lsof: real lsof hung on the wedged mounts."
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"
@@ -32,5 +34,5 @@ From review E (docs/probes/fable-review-fblab-2026-12-18.md, V): 19 GB of pg-pg-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 slot folder removed after judge and compress, dry verb for old nights, drain test
+- [x] #1 slot folder removed after judge and compress, dry verb for old nights, drain test
 <!-- AC:END -->
