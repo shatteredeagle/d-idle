@@ -2,7 +2,7 @@
 # Tests for tools/night.sh with fake date, load, nproc and labrun. No network, no game, nothing started.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); N=$here/night.sh
-T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
+T=$(mktemp -d); export D2D_PROCS_DIR="$T/procs"; mkdir -p "$D2D_PROCS_DIR"; trap 'rm -rf "$T"' EXIT
 fails=0
 ok() { echo "ok   $1"; }
 bad() { echo "FAIL $1"; fails=$((fails+1)); }
