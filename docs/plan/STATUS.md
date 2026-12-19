@@ -195,6 +195,8 @@
 | keytick | proposed | - | `internal/d2dinput/`<br>`cmd/d2bot/d2dwire.go` | - |
 | itematpin | proposed | - | `internal/d2dctl/journal.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
+| drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
+| dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -251,6 +253,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1cd993da5 12-19 13:48 `Merge agent/board-1219c: board: cards drvproto, dxreframe` (board-1219c)
 - 24d8e3c3b 12-19 13:37 `Merge agent/dxwirepin1: Merge branch 'main' into dxwirepin1` (dxwirepin1)
 - bbebd56a1 12-19 13:36 `Merge branch 'main' into dxwirepin1` (-)
 - 7fef5d65b 12-19 13:21 `Merge agent/dxcards: Merge branch 'main' into dxcards` (dxcards)
@@ -260,5 +263,4 @@
 - a63a312d8 12-19 12:40 `Merge agent/srr3levels: Merge branch 'main' into srr3levels` (srr3levels)
 - f12de5d99 12-19 12:39 `Merge branch 'main' into srr3levels` (-)
 - 5fe80915f 12-19 12:25 `Merge agent/srsessiontick: Merge branch 'main' into srsessiontick` (srsessiontick)
-- 0bfc3e03a 12-19 12:24 `Merge branch 'main' into srsessiontick` (-)
 <!-- statusgen:end -->

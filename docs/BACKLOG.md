@@ -2396,6 +2396,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - t6stretch: per-exchange wall delay knob for determinism runs and a stretched five-run T6 (TASK-75117, merged 2026-12-19, acceptance 3 of 3): D2DCTL_DELAY_MS added (unit-tested with a fake sleeper). Stretched T6 (seed 23, 60000 ticks, autoloot on, headless d2d, not the live game) is RED: plain runs identical ... <!--sg:agent/sctail-->
 - devctlplan: the devctl exit plan and its ready card texts are on main (TASK-75141, merged 2026-12-19, acceptance 2 of 2): Plan and card-text docs added; 26 follow-up cards filed as Proposed (dx*, fk*, keytick, itematpin, journalsock). Docs only, not verified live (nothing to run). <!--sg:agent/dxcards-->
 - dxwirepin1: golden wire text for the lockstep family (TASK-75120, merged 2026-12-19, acceptance 4 of 4): merged, not verified live: 12 blocks in lockstep.txt, none recorded from a binary (8 tagged S from docs/d2d-fork.md, 4 tagged U; dxwirelive replaces them); client-side replay of Step, StepRender, Clock, the freezer and the journal tick/ReplyHash rule ... <!--sg:agent/dxwirepin1-->
+- agent/board-1219c: board: cards drvproto, dxreframe (merged 2026-12-19) <!--sg:agent/board-1219c-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
