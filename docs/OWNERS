@@ -154,8 +154,10 @@ cmd/d2bot/behaviors.go  credit-runner  yieldclock
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
+cmd/d2bot/d2dbackend.go  credit-runner  d2botsock
 cmd/d2bot/d2dbackend.go  credit-runner  featsread
 cmd/d2bot/d2dbackend.go  credit-runner  respecdriver
+cmd/d2bot/d2dbackend_test.go  credit-runner  d2botsock
 cmd/d2bot/d2dwire.go  credit-runner  itematpin
 cmd/d2bot/d2dwire.go  credit-runner  keytick
 cmd/d2bot/mercwire.go  credit-runner  cainfix4
@@ -177,7 +179,10 @@ cmd/d2scenario/tap.go  credit-runner  tapgate
 cmd/d2scenario/tap_test.go  credit-runner  tapgate
 cmd/didlebundle/  credit-runner  bundleuserdir
 cmd/didlebundle/enginecheck.go  credit-runner  dxshipcheck
+cmd/didlebundle/enginecheck_owner_unix.go  credit-runner  shipwire
 cmd/didlebundle/enginecheck_test.go  credit-runner  dxshipcheck
+cmd/didlebundle/main.go  credit-runner  shipwire
+cmd/didlebundle/main_test.go  credit-runner  shipwire
 data/capabilities/capabilities.json  credit-runner  skb-unsupported
 data/capabilities/proven.json  live-agent  skp-amazon-default
 data/capabilities/proven.json  live-agent  skp-amazon-javelin
@@ -211,6 +216,10 @@ docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/decision-queue.md  credit-runner  qqueue
 docs/contracts/driver-tick.md  credit-runner  drvcontract
+docs/d2d-container-bot.md  credit-runner  tsdocs
+docs/d2d-container/README.md  credit-runner  tsdocs
+docs/d2d-container/design.md  credit-runner  tsdocs
+docs/d2d-container/my-d2dbot.xml.draft  credit-runner  tsdocs
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
