@@ -1,10 +1,11 @@
 ---
 id: TASK-75078
 title: 'slotclean: remove per-run slot folders after the judge'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T16:41:00Z'
+updated_date: '2026-12-19T03:59:00Z'
 labels:
   - bot
   - chore
