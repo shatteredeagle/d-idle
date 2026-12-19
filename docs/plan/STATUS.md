@@ -226,6 +226,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1c5f2d7e1 12-18 23:57 `Merge agent/board-1218u: Merge branch 'main' into board-1218u` (board-1218u)
+- 360bfdb24 12-18 23:55 `Merge branch 'main' into board-1218u` (-)
 - 88b3fbea3 12-18 23:46 `Merge agent/board-1218t: Merge branch 'main' into board-1218t` (board-1218t)
 - 7870bdb02 12-18 23:44 `Merge branch 'main' into board-1218t` (-)
 - 7799c2ada 12-18 23:44 `Merge agent/tapgate: Merge branch 'main' into tapgate` (tapgate)
@@ -234,6 +236,4 @@
 - 487263cc4 12-18 23:25 `Merge branch 'main' into evsorc3007` (-)
 - 1e4439dec 12-18 23:18 `Merge agent/sr-t6rerun: Merge branch 'main' into sr-t6rerun` (sr-t6rerun)
 - 30154d732 12-18 23:16 `Merge branch 'main' into sr-t6rerun` (-)
-- 244d3d5a1 12-18 23:12 `Merge agent/safereplay: Merge branch 'main' into safereplay` (safereplay)
-- 10e7ce57b 12-18 23:10 `Merge branch 'main' into safereplay` (-)
 <!-- statusgen:end -->

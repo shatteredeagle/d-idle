@@ -2381,6 +2381,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - evsorc3007: record the first earned Sorceress Andariel kill (dmgunits control 3007) (TASK-75100, merged 2026-12-18, acceptance 1 of 1): merged, not verified live beyond the lab run <!--sg:agent/evsorc3007-->
 - tapgate: the stand-in player re-taps start andariel only after a level-up, a filled body slot or a living merc (TASK-75102, merged 2026-12-18, acceptance 0 of 1) <!--sg:agent/tapgate-->
 - lanedecgate11: default heroes keep the Andariel gate knob at 11, recert rows at none (TASK-75094, merged 2026-12-18, acceptance 0 of 0): DECIDED by the owner 2026-12-18: default heroes keep quests.andarielGateLevel at 11; the recert rows pin it to 0 (none). Decision only, nothing run. <!--sg:agent/board-1218t-->
+- agent/board-1218u: Merge branch 'main' into board-1218u (merged 2026-12-18) <!--sg:agent/board-1218u-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
