@@ -148,7 +148,6 @@ backlog/tasks/task-69119 - flutterweek1-Flutter-app-week-one-plan-cards-gates-AD
 cmd/d2bot/  credit-runner  d2botcpu
 cmd/d2bot/  credit-runner  mercplayer
 cmd/d2bot/adapters.go  credit-runner  cainfix4
-cmd/d2bot/adapters.go  credit-runner  guardone
 cmd/d2bot/boss.go  credit-runner  stage2
 cmd/d2bot/bossstage.go  credit-runner  stage2
 cmd/d2bot/class_test.go  credit-runner  sorcstatic
@@ -183,7 +182,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/darklaunch/bot.castGuardMode.json  credit-runner  guardone
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/darklaunch/route.brokeWaiveMin.json  credit-runner  brokeroute
@@ -211,7 +209,6 @@ docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
 docs/knobs.md  credit-runner  brokeroute
-docs/knobs.md  credit-runner  guardone
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
@@ -297,7 +294,6 @@ internal/bot/actgate_test.go  credit-runner  slecongate18
 internal/bot/admission.go  credit-runner  brokeroute
 internal/bot/andplan_test.go  credit-runner  slecongate18
 internal/bot/brokeroute_test.go  credit-runner  brokeroute
-internal/bot/earlyexit.go  credit-runner  guardone
 internal/bot/earlyroute.go  credit-runner  brokeroute
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  replanboard
@@ -326,11 +322,7 @@ internal/combat/  credit-runner  portalfix
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
-internal/combat/castguard.go  credit-runner  guardone
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
-internal/combat/crowd.go  credit-runner  guardone
-internal/combat/danger.go  credit-runner  guardone
-internal/combat/guardone_test.go  credit-runner  guardone
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
@@ -350,7 +342,6 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  stage2
-internal/env/tuning_bot.go  credit-runner  guardone
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  potpack
 internal/env/tuning_merc.go  credit-runner  mercplayer
@@ -380,7 +371,6 @@ internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
 internal/resource  credit-runner  stage2
-internal/resource/castguard.go  credit-runner  guardone
 internal/task/  credit-runner  mercplayer
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire

@@ -170,7 +170,6 @@
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
-| guardone | proposed | - | `internal/combat/castguard.go`<br>`internal/combat/danger.go`<br>`internal/combat/crowd.go`<br>`internal/resource/castguard.go`<br>`internal/bot/earlyexit.go`<br>`internal/combat/guardone_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`data/darklaunch/bot.castGuardMode.json`<br>`cmd/d2bot/adapters.go` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slecongate18 | in-progress | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/actgates.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`internal/bot/andplan_test.go` | - |
 | brokeroute | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/task.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/bot/admission.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_route.go`<br>`docs/knobs.md`<br>`data/darklaunch/route.brokeWaiveMin.json` | - |
