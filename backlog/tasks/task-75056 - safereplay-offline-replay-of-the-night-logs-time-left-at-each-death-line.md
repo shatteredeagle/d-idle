@@ -23,6 +23,8 @@ owns:
 exclusive: []
 contracts: []
 updated_date: '2026-12-19 04:09'
+result: "merged, not verified live; analysis: 641 deaths in 14 Sorceress night logs, 6 s portal cast could not finish from the 40% line in 84% (median time left 2.56 s, measured cast-to-zone median 2.60 s)"
+evidence: "python3 -I tools/safereplay/safereplay.py scan tools/safereplay/data <14 logs> and summary; docs/probes/safereplay-2026-12-18.md"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ From docs/probes/fable-review-fbsafety-2026-12-18.md (review C, branch agent/fbs
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 table of time left at each safety line per death, measured cast-to-zone time, predicted vs observed loss
+- [x] #1 table of time left at each safety line per death, measured cast-to-zone time, predicted vs observed loss
 <!-- AC:END -->
