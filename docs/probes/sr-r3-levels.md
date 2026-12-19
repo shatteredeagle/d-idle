@@ -1,6 +1,6 @@
 # sr-r3-levels: several outdoor levels with live rooms, walk order under ASLR
 
-> status: current, 2026-12-19 (card srr3levels, TASK-75116). Answers Fable review F3 / plan risk R3 ([fable review](fable-review-scenariorunner-2026-12-19.md) on its branch; plan: [../research/scenario-runner-build-plan.md](../research/scenario-runner-build-plan.md)). Headless `scenario-run` on the worker host, no game, no window. Fork code is not in this repo (GPL); fork branch `sr-r3-levels` on the fork's private remote, tip `b7887427d51146e3c08c206bfa85c228ca203c2b`, off `scenario-runner` `5051ddd36`.
+> status: current, 2026-12-19 (card srr3levels, TASK-75116). Answers Fable review F3 / plan risk R3 (the Fable review `docs/probes/fable-review-scenariorunner-2026-12-19.md`, branch `agent/fbsr` commit `4fcd66832`, not on main when this was written; plan: [../research/scenario-runner-build-plan.md](../research/scenario-runner-build-plan.md)). Headless `scenario-run` on the worker host, no game, no window. Fork code is not in this repo (GPL); fork branch `sr-r3-levels` on the fork's private remote, tip `b7887427d51146e3c08c206bfa85c228ca203c2b`, off `scenario-runner` `5051ddd36`.
 
 ## Verdict
 
