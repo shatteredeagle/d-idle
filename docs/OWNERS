@@ -287,6 +287,9 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/actgate.go  credit-runner  slecongate18
+internal/bot/actgate_test.go  credit-runner  slecongate18
+internal/bot/andplan_test.go  credit-runner  slecongate18
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -352,6 +355,7 @@ internal/loot/potionplan.go  credit-runner  potpack
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
+internal/plandata/actgates.go  credit-runner  slecongate18
 internal/plandata/actgates.json  credit-runner  slecongate18
 internal/plandata/actgates_test.go  credit-runner  slecongate18
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
@@ -365,6 +369,7 @@ internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/watch/hero.go  credit-runner  apiwordsshort
+internal/watch/herostrip_test.go  credit-runner  herostripfix
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
 internal/watch/mercapi.go  credit-runner  mercplayer
