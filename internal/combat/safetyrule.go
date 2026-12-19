@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"time"
 
 	"d2lod-bot/internal/env"
 )
@@ -13,9 +14,15 @@ import (
 // portal decision unchanged: a melee class that meets crowds of fewer than the global CrowdN (8) leaves by town portal
 // at CrowdPortalPct while the chicken line (combat.chickenPct) stays the last resort. A zero field keeps the knob.
 type SafetyRule struct {
-	CrowdN         int    `json:"crowdN,omitempty"`         // hostiles within 8 subtiles that make a crowd
-	CrowdPortalPct int    `json:"crowdPortalPct,omitempty"` // town portal at or below this life percent in a crowd
-	Source         string `json:"source,omitempty"`         // V, S or U first; required when a field is set
+	CrowdN         int `json:"crowdN,omitempty"`         // hostiles within 8 subtiles that make a crowd
+	CrowdPortalPct int `json:"crowdPortalPct,omitempty"` // town portal at or below this life percent in a crowd
+	// LeaveCastMs and LeaveMarginMs are the time-left rule of card leavetime (combat.leaveTime): the portal opens when life over
+	// the recent loss rate falls below LeaveCastMs+LeaveMarginMs. 0 LeaveCastMs = the rule is off for this profile.
+	LeaveCastMs   int `json:"leaveCastMs,omitempty"`   // decision-to-zone time of this build's portal trip
+	LeaveMarginMs int `json:"leaveMarginMs,omitempty"` // extra time kept above it
+	// LeaveMinSpanMs is the shortest life-trail span a loss rate is read from; 0 = leaveMinSpan (1000 ms). At most leaveWindow.
+	LeaveMinSpanMs int    `json:"leaveMinSpanMs,omitempty"`
+	Source         string `json:"source,omitempty"` // V, S or U first; required when a field is set
 	// Modes holds optional per-mode value overrides (ADR 0035, card bossmoderows); nil = this block for every mode.
 	Modes *SafetyModes `json:"modes,omitempty"`
 }
@@ -85,7 +92,11 @@ func (r *SafetyRule) check() error {
 	switch {
 	case r.CrowdN < 0 || r.CrowdPortalPct < 0 || r.CrowdPortalPct > 90:
 		return fmt.Errorf("safety crowdN or crowdPortalPct out of range")
-	case (r.CrowdN > 0 || r.CrowdPortalPct > 0) && !validSource(r.Source):
+	case r.LeaveMinSpanMs < 0 || time.Duration(r.LeaveMinSpanMs)*time.Millisecond > leaveWindow:
+		return fmt.Errorf("safety leaveMinSpanMs %d out of range (0 to %d)", r.LeaveMinSpanMs, leaveWindow.Milliseconds())
+	case r.LeaveCastMs < 0 || r.LeaveCastMs > 20000 || r.LeaveMarginMs < 0 || r.LeaveMarginMs > 20000:
+		return fmt.Errorf("safety leaveCastMs or leaveMarginMs out of range")
+	case (r.CrowdN > 0 || r.CrowdPortalPct > 0 || r.LeaveCastMs > 0 || r.LeaveMarginMs > 0 || r.LeaveMinSpanMs > 0) && !validSource(r.Source):
 		return fmt.Errorf("safety needs a source tag (V, S or U)")
 	}
 	return nil
@@ -120,4 +131,21 @@ func validateSafety(ps []Profile) error {
 		}
 	}
 	return nil
+}
+
+// leaveNeedSec is the time the portal trip needs plus its margin, the line the time left is held against (card leavetime).
+// 0 for a missing rule or one with no cast time: the rule is off.
+func (r *SafetyRule) leaveNeedSec() float64 {
+	if r == nil || r.LeaveCastMs <= 0 {
+		return 0
+	}
+	return float64(r.LeaveCastMs+r.LeaveMarginMs) / 1000
+}
+
+// leaveMinSpanOf is the span a loss rate is read from: the rule's, else leaveMinSpan.
+func (r *SafetyRule) leaveMinSpanOf() time.Duration {
+	if r == nil || r.LeaveMinSpanMs <= 0 {
+		return leaveMinSpan
+	}
+	return time.Duration(r.LeaveMinSpanMs) * time.Millisecond
 }
