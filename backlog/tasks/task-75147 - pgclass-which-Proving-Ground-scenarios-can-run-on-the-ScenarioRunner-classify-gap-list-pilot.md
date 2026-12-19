@@ -1,7 +1,7 @@
 ---
 id: TASK-75147
 title: 'pgclass: which Proving Ground scenarios can run on the ScenarioRunner (classify, gap list, pilot)'
-status: Proposed
+status: In Progress
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:52:00Z'
@@ -17,6 +17,8 @@ card: "pgclass"
 branch: agent/pgclass
 lane: next
 verified: U
+result: "A 3, B 398, C 16 of 417 rows (rule and table in docs/research/pg-runner-classification-2026-12-19.md). Pilot: path 1 (PG) GREEN for 6 cain rows; path 2 (runner session tier, no bot) reproduces cain.report, not cain.read (cause U). Lab evidence, not earned; merged, not verified live."
+evidence: "tools/provingground/run.sh -id <row> -class Sorceress -seed 11 on the lab d2d line build; d2d --scenario with devctl on the sessiontick fork build 63100bb9e; classification script over tools/provingground/scenarios/*.json"
 owns:
   - "docs/research/pg-runner-classification-2026-12-19.md"
 exclusive: []
@@ -31,7 +33,7 @@ Owner 2026-12-19. Bot first, project second. Runner results count as lab evidenc
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 every Proving Ground scenario classified A (scriptable with no bot decision, can move now), B (needs the bot, waits for the bot seam) or C (needs the real game), with the rule used and counts
-- [ ] #2 a gap list: what the runner's scenario file lacks compared with internal/scenario (setup verbs, assertions, goals)
-- [ ] #3 a pilot of three to five group-A scenarios chosen, each run on both paths with the result compared, or the reason it could not be run
+- [x] #1 every Proving Ground scenario classified A (scriptable with no bot decision, can move now), B (needs the bot, waits for the bot seam) or C (needs the real game), with the rule used and counts
+- [x] #2 a gap list: what the runner's scenario file lacks compared with internal/scenario (setup verbs, assertions, goals)
+- [x] #3 a pilot of three to five group-A scenarios chosen, each run on both paths with the result compared, or the reason it could not be run
 <!-- AC:END -->
