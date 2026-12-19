@@ -55,7 +55,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | (none) no milestone | 1197 | 704 | 4 | 1 | 414 | 0 | 74 | 59% | 2026-12-18 | 209 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 20 | 0 | 7 | 75% | 2026-12-18 | 18 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-75086 cfgpincheck |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
-| m-14 Proving Ground and lab | 153 | 118 | 1 | 1 | 26 | 0 | 5 | 77% | 2026-12-18 | 28 | TASK-75023 d2botcpu, TASK-75056 safereplay, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 154 | 119 | 1 | 1 | 26 | 0 | 5 | 77% | 2026-12-18 | 28 | TASK-75023 d2botcpu, TASK-75056 safereplay, TASK-74614 earnedfixes |
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-24 Research and reviews | 100 | 88 | 0 | 0 | 11 | 0 | 0 | 88% | 2026-12-18 | 5 | - |
