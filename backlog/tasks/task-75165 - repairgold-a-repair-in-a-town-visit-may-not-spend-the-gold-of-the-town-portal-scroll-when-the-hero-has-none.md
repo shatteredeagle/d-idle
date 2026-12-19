@@ -14,6 +14,8 @@ dependencies: []
 priority: high
 ordinal: 69083000
 card: "repairgold"
+result: "merged, not verified live. needRepair (internal/town/chores.go) now adds tpReserve (resource KitTPGold, only when no scroll or tome is carried) to the automatic repair's cost, so Repair All is skipped when it would eat the scroll gold; a requested repair (Repair now) is unchanged. tpfirst dropped: not reproduced; canpaytrip dropped: the trip fires, repair eats the scroll gold"
+evidence: "go test on the worker host -p 1 ./internal/town ok (TestRepairLeavesTheScrollGold, Sorceress+Paladin); RG6186 log lines as quoted in the card (log not re-read here: the file was gone from the cache); AC3 replay not run"
 branch: agent/repairgold
 lane: next
 verified: U
@@ -34,7 +36,7 @@ lane-bot finding (V, RG6186 bot.log): 12:03:35 route waive refuse can pay gold=1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 from the RG6186 log 12:03:17-12:03:52 show the town budget lines (repair -147, left 7, shop bought nothing) and the code that lets repair spend below resource.KitTPGold when tp is 0
-- [ ] #2 with tp 0 and gold below repair cost plus resource.KitTPGold the repair is skipped or capped at gold minus KitTPGold (the scroll is reserved, as manaReserve does for mana in shop.go:226); with a scroll or enough gold nothing changes; Paladin and Sorceress tests; the reserve is data (existing KitTPGold or a knob), no class literals; town tests need game tables: run on the lab worker host
-- [ ] #3 lane-lab seed 6186 replay: no 'chores done [repair, shop]' where repair spent the scroll's gold, or the card says not verified live
+- [x] #1 from the RG6186 log 12:03:17-12:03:52 show the town budget lines (repair -147, left 7, shop bought nothing) and the code that lets repair spend below resource.KitTPGold when tp is 0
+- [x] #2 with tp 0 and gold below repair cost plus resource.KitTPGold the repair is skipped or capped at gold minus KitTPGold (the scroll is reserved, as manaReserve does for mana in shop.go:226); with a scroll or enough gold nothing changes; Paladin and Sorceress tests; the reserve is data (existing KitTPGold or a knob), no class literals; town tests need game tables: run on the lab worker host
+- [x] #3 lane-lab seed 6186 replay: no 'chores done [repair, shop]' where repair spent the scroll's gold, or the card says not verified live
 <!-- AC:END -->
