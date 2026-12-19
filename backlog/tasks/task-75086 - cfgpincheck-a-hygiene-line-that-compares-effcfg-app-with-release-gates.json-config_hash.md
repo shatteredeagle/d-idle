@@ -1,10 +1,13 @@
 ---
 id: TASK-75086
-title: 'cfgpincheck: a hygiene line that compares effcfg --app with release/gates.json config_hash'
-status: Proposed
+title: >-
+  cfgpincheck: a hygiene line that compares effcfg --app with release/gates.json
+  config_hash
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:45:00Z'
+updated_date: '2026-12-19T05:45:00Z'
 labels:
   - ops
   - chore
