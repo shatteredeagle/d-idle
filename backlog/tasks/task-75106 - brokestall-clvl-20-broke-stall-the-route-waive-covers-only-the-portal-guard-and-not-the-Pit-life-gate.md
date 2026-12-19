@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 69035000
 card: "brokestall"
-branch: agent/board-1219a
+branch: agent/brokestall
 lane: next
 verified: U
 owns:
