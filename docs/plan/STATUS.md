@@ -170,6 +170,8 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
+| t6stretch | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/client_test.go`<br>`docs/probes/sr-p5-t6-stretch.md` | - |
+| detdoc | in-progress | - | `docs/d2d-determinism.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -226,14 +228,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 586a47227 12-19 13:08 `Merge agent/sctail: Merge branch 'main' into sctail` (sctail)
+- 24c1a67de 12-19 13:07 `Merge branch 'main' into sctail` (-)
 - a63a312d8 12-19 12:40 `Merge agent/srr3levels: Merge branch 'main' into srr3levels` (srr3levels)
 - f12de5d99 12-19 12:39 `Merge branch 'main' into srr3levels` (-)
 - 5fe80915f 12-19 12:25 `Merge agent/srsessiontick: Merge branch 'main' into srsessiontick` (srsessiontick)
 - 0bfc3e03a 12-19 12:24 `Merge branch 'main' into srsessiontick` (-)
+- 737e45e84 12-19 12:11 `Merge remote-tracking branch 'origin/main' into agent/sctail` (-)
 - d46e3844f 12-19 12:05 `Merge agent/scjournal: Merge branch 'main' into scjournal` (scjournal)
 - 8af2acab8 12-19 12:04 `Merge branch 'main' into scjournal` (-)
 - b20d8ce42 12-19 11:51 `Merge agent/sclockstep2: Merge branch 'main' into sclockstep2` (sclockstep2)
-- a852eb1ef 12-19 11:50 `Merge branch 'main' into sclockstep2` (-)
-- ce5c8953c 12-19 11:42 `Merge agent/scdetfloor: d2ddet: refuse empty, prefix and below-floor journals (exit 3); pair.sh keeps the real exit code and a port per run` (scdetfloor)
-- d6caefbb1 12-19 11:24 `Merge agent/srfinish: Merge branch 'main' into srfinish` (srfinish)
 <!-- statusgen:end -->

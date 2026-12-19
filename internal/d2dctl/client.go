@@ -16,6 +16,8 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"os"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -95,7 +97,9 @@ type Client struct {
 	pre         map[string]prefetched // replies fetched ahead by Prefetch, consumed by the matching Do
 	lineBuf     []byte                // readReply scratch, reused across replies
 	lineEnds    []int
-	jr          *Journal // command journal for the determinism finder (OpenJournal), nil: off
+	jr          *Journal            // command journal for the determinism finder (OpenJournal), nil: off
+	delay       time.Duration       // D2DCTL_DELAY_MS: wall sleep after every exchange (determinism runs), 0: off
+	sleep       func(time.Duration) // time.Sleep; a test swaps in a fake clock
 }
 
 type prefetched struct {
@@ -104,7 +108,22 @@ type prefetched struct {
 }
 
 // New returns a client that connects lazily on the first command.
-func New(path string, opts Options) *Client { return &Client{path: path, opts: opts} }
+func New(path string, opts Options) *Client {
+	c := &Client{path: path, opts: opts, sleep: time.Sleep}
+	if ms, err := strconv.Atoi(os.Getenv("D2DCTL_DELAY_MS")); err == nil && ms > 0 {
+		c.delay = time.Duration(ms) * time.Millisecond
+	}
+	return c
+}
+
+// SetDelay sets the wall pause after every exchange (what D2DCTL_DELAY_MS does) and the function that sleeps it; sleep nil
+// keeps time.Sleep. For tests and determinism runs; call before the first command.
+func (c *Client) SetDelay(d time.Duration, sleep func(time.Duration)) {
+	c.delay = d
+	if sleep != nil {
+		c.sleep = sleep
+	}
+}
 
 // Dial is New plus an immediate connect, so a missing socket fails fast.
 func Dial(ctx context.Context, path string, opts Options) (*Client, error) {
@@ -285,6 +304,14 @@ func (c *Client) DropPrefetch() {
 }
 
 func (c *Client) exchange(line string) (*Reply, error) {
+	rep, err := c.exchange1(line)
+	if c.delay > 0 {
+		c.sleep(c.delay)
+	}
+	return rep, err
+}
+
+func (c *Client) exchange1(line string) (*Reply, error) {
 	if _, err := c.conn.Write([]byte(line + "\n")); err != nil {
 		rep := &Reply{Cmd: line}
 		// A busy server answers "err busy" and hangs up right away, so our write can fail
