@@ -50,3 +50,13 @@ func (g CastGuard) Blocked(adjacent, life int) (bool, string) {
 	}
 	return false, ""
 }
+
+// ExpectedLoss is the life the guard expects to lose over the exposure (summed damage per second times the exposure
+// seconds) and the limit it is held against (LifeFrac of current life); read-only, for the evidence line of a blocked
+// cast. Both are 0 when a term is missing and Blocked fell back to the count rule.
+func (g CastGuard) ExpectedLoss(life int) (loss, limit float64) {
+	if g.Mode != 1 || !g.DmgKnown || g.ExposureSec <= 0 || g.LifeFrac <= 0 || life <= 0 {
+		return 0, 0
+	}
+	return g.Incoming * g.ExposureSec, float64(life) * g.LifeFrac
+}
