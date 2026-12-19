@@ -1,10 +1,11 @@
 ---
 id: TASK-75056
 title: 'safereplay: offline replay of the night logs, time left at each death line'
-status: Queued
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:56:00Z'
+updated_date: '2026-12-19T04:28:00Z'
 labels:
   - docs
   - research
@@ -22,7 +23,6 @@ owns:
   - "tools/safereplay/"
 exclusive: []
 contracts: []
-updated_date: '2026-12-19 04:09'
 result: "merged, not verified live; analysis: 641 deaths in 14 Sorceress night logs, 6 s portal cast could not finish from the 40% line in 84% (median time left 2.56 s, measured cast-to-zone median 2.60 s)"
 evidence: "python3 -I tools/safereplay/safereplay.py scan tools/safereplay/data <14 logs> and summary; docs/probes/safereplay-2026-12-18.md"
 ---
