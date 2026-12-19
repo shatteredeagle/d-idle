@@ -194,7 +194,6 @@
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
-| brokedead | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/earlyroute_test.go`<br>`internal/bot/admission.go`<br>`internal/bot/admission_test.go` | - |
 | retrycaplab | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
@@ -254,14 +253,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ce2109e11 12-19 15:45 `Merge agent/dxstepper: Merge branch 'main' into dxstepper` (dxstepper)
+- bb40442f2 12-19 15:43 `Merge branch 'main' into dxstepper` (-)
+- 45a7b081b 12-19 15:29 `Merge agent/brokedead: Merge branch 'main' into brokedead` (brokedead)
+- 0daff670b 12-19 15:28 `Merge branch 'main' into brokedead` (-)
 - 7298ba91a 12-19 15:14 `Merge agent/board-1219e: Merge branch 'main' into board-1219e` (board-1219e)
 - 0822f04c5 12-19 15:13 `Merge branch 'main' into board-1219e` (-)
+- 55b044636 12-19 15:07 `Merge remote-tracking branch 'origin/main' into agent/brokedead` (-)
 - c6df5b73e 12-19 14:59 `Merge agent/board-1219g: Merge branch 'main' into board-1219g` (board-1219g)
 - f4e572dfa 12-19 14:58 `Merge branch 'main' into board-1219g` (-)
 - f2792a8ac 12-19 14:38 `Merge agent/board-1219d: Merge branch 'main' into board-1219d` (board-1219d)
-- cba7f976a 12-19 14:24 `Merge branch 'main' into board-1219d` (-)
-- 7301214c8 12-19 14:23 `Merge agent/board-1219f: Merge branch 'main' into board-1219f` (board-1219f)
-- 09360a767 12-19 14:22 `Merge branch 'main' into board-1219f` (-)
-- 265f50f08 12-19 14:17 `Merge remote-tracking branch 'origin/main' into agent/board-1219f` (-)
-- 47e9fea85 12-19 14:15 `Merge remote-tracking branch 'origin/main' into agent/board-1219f` (-)
 <!-- statusgen:end -->

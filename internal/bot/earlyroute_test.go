@@ -239,3 +239,42 @@ func TestBrokeWaiveClockFlickerAndPayer(t *testing.T) {
 		}
 	}
 }
+
+// TASK-75148 (RG6186): a clvl 20 hero in town, no scroll, 20 gold, held for the whole clock. The early-road waiver and the
+// admission rows opened, but the needs_gold_farm step stayed refused by areaGuardWhy for Tamoe Highland (7): that area is
+// RouteGuarded, so task.RouteWhy asks the kit and says "no town portal" without asking the waiver. The portal part of the
+// kit must follow the waiver there too. Two families.
+func TestBrokeWaiveOpensRouteGuardedGoldFarm(t *testing.T) {
+	const tamoe = 7
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := brokeRig(t, class, 30, 20, nil)
+		g.w.set(func(w *world) {
+			w.level, w.area, w.maxL, w.life = 20, 1, 1400, 1400
+			for i := 0; i < 2; i++ { // the RG6186 hero held two mana potions: only the portal is waived
+				w.items = append(w.items, d2.Unit{ID: uint32(800 + i), Type: d2.TypeItem, Class: 8, Item: &d2.Item{Where: d2.ContBelt}})
+			}
+		})
+		ask := func() string { g.r.poll(); return g.r.areaGuardWhy(g.r.latest(), tamoe) }
+		if got := ask(); !strings.Contains(got, "no town portal") {
+			t.Fatalf("%v before the delay: %q, want the portal refusal", class, got)
+		}
+		g.clock.Sleep(31 * time.Minute)
+		if got := ask(); got != "" {
+			t.Errorf("%v after the delay: %q, want the guarded area open", class, got)
+		}
+		// a hero that can pay is still sent for the scroll
+		g = brokeRig(t, class, 30, 500, nil)
+		g.w.set(func(w *world) {
+			w.level, w.area, w.maxL, w.life = 20, 1, 1400, 1400
+			for i := 0; i < 2; i++ { // the RG6186 hero held two mana potions: only the portal is waived
+				w.items = append(w.items, d2.Unit{ID: uint32(800 + i), Type: d2.TypeItem, Class: 8, Item: &d2.Item{Where: d2.ContBelt}})
+			}
+		})
+		ask = func() string { g.r.poll(); return g.r.areaGuardWhy(g.r.latest(), tamoe) }
+		ask()
+		g.clock.Sleep(10 * time.Hour)
+		if got := ask(); !strings.Contains(got, "no town portal") {
+			t.Errorf("%v can pay: %q, want the portal refusal", class, got)
+		}
+	}
+}
