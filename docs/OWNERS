@@ -379,7 +379,6 @@ internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
 internal/watch/hero.go  credit-runner  apiwordsshort
-internal/watch/herostrip_test.go  credit-runner  herostripfix
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
 internal/watch/mercapi.go  credit-runner  mercplayer

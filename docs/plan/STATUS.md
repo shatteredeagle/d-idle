@@ -173,7 +173,6 @@
 | guardone | proposed | - | `internal/combat/castguard.go`<br>`internal/combat/danger.go`<br>`internal/combat/crowd.go`<br>`internal/resource/castguard.go`<br>`internal/bot/earlyexit.go`<br>`internal/combat/guardone_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`data/darklaunch/bot.castGuardMode.json`<br>`cmd/d2bot/adapters.go` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slecongate18 | in-progress | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/actgates.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`internal/bot/andplan_test.go` | - |
-| herostripfix | proposed | - | `internal/watch/herostrip_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
