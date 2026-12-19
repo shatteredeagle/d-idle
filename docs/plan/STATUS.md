@@ -170,8 +170,6 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
-| t6stretch | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/client_test.go`<br>`docs/probes/sr-p5-t6-stretch.md` | - |
-| detdoc | in-progress | - | `docs/d2d-determinism.md` | - |
 | dxverbmap | proposed | - | `data/d2dverbs/verbs.json`<br>`internal/d2dctl/verbmap_test.go` | - |
 | dxwirepin1 | proposed | - | `internal/d2dctl/wire_lockstep_test.go`<br>`internal/d2dctl/testdata/wire/lockstep.txt` | - |
 | dxstepper | proposed | - | `internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`internal/d2denv/env.go`<br>`internal/d2denv/freeze.go`<br>`internal/d2dcombat/rig.go` | - |

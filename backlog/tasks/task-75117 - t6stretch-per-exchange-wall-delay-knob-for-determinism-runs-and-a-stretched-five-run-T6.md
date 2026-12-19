@@ -1,10 +1,13 @@
 ---
 id: TASK-75117
-title: 't6stretch: per-exchange wall delay knob for determinism runs and a stretched five-run T6'
-status: Proposed
+title: >-
+  t6stretch: per-exchange wall delay knob for determinism runs and a stretched
+  five-run T6
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T17:03:00Z'
+updated_date: '2026-12-19T18:26:00Z'
 labels:
   - bot
   - bot-fix

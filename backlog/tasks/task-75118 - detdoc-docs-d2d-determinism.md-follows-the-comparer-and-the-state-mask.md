@@ -1,10 +1,11 @@
 ---
 id: TASK-75118
 title: 'detdoc: docs/d2d-determinism.md follows the comparer and the state mask'
-status: In Progress
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-19T17:03:00Z'
+updated_date: '2026-12-19T18:26:00Z'
 labels:
   - docs
   - probe

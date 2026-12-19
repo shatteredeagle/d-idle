@@ -207,7 +207,6 @@ docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/decision-queue.md  credit-runner  qqueue
-docs/d2d-determinism.md  live-agent  detdoc
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -286,7 +285,6 @@ docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
 docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
-docs/probes/sr-p5-t6-stretch.md  credit-runner  t6stretch
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/test-characters.md  credit-runner  earnedandy
@@ -347,8 +345,6 @@ internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
 internal/d2dcombat/rig.go  credit-runner  dxstepper
-internal/d2dctl/client.go  credit-runner  t6stretch
-internal/d2dctl/client_test.go  credit-runner  t6stretch
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal.go  credit-runner  itematpin
 internal/d2dctl/journal.go  credit-runner  journalsock
