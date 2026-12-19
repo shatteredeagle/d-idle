@@ -173,6 +173,7 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | lockstepclocks | proposed | - | `internal/d2dsrc/items.go`<br>`internal/points/desk.go`<br>`internal/d2dctl/checkpoint.go`<br>`internal/d2dsrc/lockstepclocks_test.go`<br>`internal/points/desk_lockstep_test.go`<br>`internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_hash_test.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2denv/env.go`<br>`cmd/d2bot/pointswire.go` | - |
 | leavetime | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safetyrule.go`<br>`internal/combat/fighter.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_combat.go`<br>`internal/combat/leavetime_test.go`<br>`data/darklaunch/combat.leaveTime.json`<br>`docs/knobs.md`<br>`internal/combat/safetyrule_test.go` | - |
+| guardevidence | proposed | - | `internal/combat/evidence.go`<br>`internal/combat/guardevidence_test.go`<br>`internal/resource/castguard.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -229,14 +230,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4aae08a76 12-18 21:39 `Merge agent/guardevidence: Merge branch 'main' into guardevidence` (guardevidence)
 - 151170fc8 12-18 21:39 `Merge agent/leavetime: Merge branch 'main' into leavetime` (leavetime)
 - 8385ccb90 12-18 21:38 `Merge agent/lockstepclocks: Merge branch 'main' into lockstepclocks` (lockstepclocks)
+- 9665e1bf3 12-18 21:35 `Merge branch 'main' into guardevidence` (-)
 - e0a529609 12-18 21:35 `Merge branch 'main' into leavetime` (-)
 - a228af53b 12-18 21:35 `Merge branch 'main' into lockstepclocks` (-)
+- 92c8e4f61 12-18 21:17 `Merge remote-tracking branch 'origin/main' into agent/guardevidence` (-)
 - 4fe294be5 12-18 21:08 `Merge origin/main into agent/leavetime` (-)
 - 3d1de0571 12-18 20:55 `Merge agent/brokeroute: Merge branch 'main' into brokeroute` (brokeroute)
 - 0e2b7e13e 12-18 20:54 `Merge branch 'main' into brokeroute` (-)
-- 873c773d3 12-18 20:42 `Merge agent/guardone: Merge branch 'main' into guardone` (guardone)
-- 390ab1fbc 12-18 20:40 `Merge branch 'main' into guardone` (-)
-- 6cfc7a9bd 12-18 20:28 `Merge agent/slecongate18: Merge branch 'main' into slecongate18` (slecongate18)
 <!-- statusgen:end -->
