@@ -1,0 +1,366 @@
+# Golden wire text of the input, command, item and session verbs (card dxwirepin3, TASK-75124): verb-map families 8, 9,
+# 10 and 19. Read by wire_input_test.go. The simple verbs that answer a bare "ok" are pinned by the table in the test (method
+# call, request line); this file holds the replies that carry data or a named refusal, and the state, dump and portal
+# replies the composite methods (HoverClick, BuyItem, MoveGold, CastTP, ...) read. Block format and tag rules are those of
+# lockstep.txt; loadWireFile (wire_reads_test.go) reads it.
+#
+# Honesty: no block here is recorded from a binary by hash (card dxwirelive does that). S = the shape written in a test
+# or doc of this repo that came from the fork's own record (its source or tests); U = invented from the d2dctl code or a
+# comment, or the fork half does not exist yet (merc verbs). V = payload copied from a recorded lab run under docs/probes
+# (status line rebuilt). The replay pins the CLIENT side: request text, parsing, refusal classes, call order.
+
+# block buy-ok tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> buy 3 1
+{"verb":"buy","code":"hp1","stock":3,"tab":1,"price":30,"gold_after":970}
+ok
+
+# block buy-stock tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> buy 9 0
+err stock no such stock index on that tab
+
+# block buy-gold tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> buy 2 0
+err gold not enough gold for hp1
+
+# block buy-fill tag=U source=invented from the VerbBuy code (buy <stock> <tab> fill); reply shape as buy-ok
+> buy 3 1 fill
+{"verb":"buy","code":"hp1","stock":3,"tab":1,"price":300,"gold_after":700}
+ok
+
+# block sell-ok tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> sell 7
+{"verb":"sell","id":7,"code":"hax","price":24}
+ok
+
+# block sell-closed tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> sell 8
+err closed no vendor window is open
+
+# block sell-joined tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> sell 15
+err joined a joined game
+
+# block waypoint-ok tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> waypoint 3
+{"verb":"waypoint","object":5,"level":3,"from":1}
+ok
+
+# block waypoint-object tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> waypoint 5 6
+{"verb":"waypoint","object":6,"level":5,"from":1}
+ok
+
+# block waypoint-inactive tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> waypoint 4
+err inactive that waypoint is not active yet
+
+# block portal-list tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> portal
+{"verb":"portal","portals":[{"which":0,"level":2,"x":10.5,"y":3.0,"here":true}]}
+ok
+
+# block portal-take tag=U source=invented from the PortalResult struct (which x y dist); no recording
+> portal 0
+{"verb":"portal","which":0,"x":10.5,"y":3.0,"dist":6.5}
+ok
+
+# block portal-none tag=U source=invented from the VerbErrNone constant ("no such town portal"); the why text is a guess
+> portal 3
+err none no such town portal
+
+# block pickup-ok tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> pickup 12
+{"verb":"pickup","id":12,"code":"gld","dist":4.2}
+ok
+
+# block pickup-far tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> pickup 13 2
+err far 4.2 cells away, beyond 2
+
+# block pickup-unknown tag=S source=internal/d2dctl/world_verbs_test.go (the fork reply shapes, docs/process/input-verbs2.md; U live until a sandbox image carries them)
+> pickup 14
+err unknown verb pickup
+
+# block item-equip tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item equip 5 4
+equip id=5 slot=4 displaced=9 at=3,2
+ok
+
+# block item-equip-noop tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item equip 6 0
+noop slot=1 at=-1,-1
+ok
+
+# block item-equip-twohand tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item equip 7 4
+err twohand a second item would have to come off
+
+# block item-equip-laboff tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item equip 8 4
+err lab verbs off: item needs d2d --lab-verbs
+
+# block item-unequip tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item unequip 10
+unequip id=10 slot=4 displaced=-1 at=0,1
+ok
+
+# block item-move tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item move 5 stash -1 -1
+move id=5 slot=0 displaced=-1 at=2,3
+ok
+
+# block item-move-far tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item move 6 stash 0 0
+err far the stash opens only at the chest
+
+# block item-identify tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item identify 7
+identify id=7 slot=0 displaced=9 at=-1,-1
+ok
+
+# block item-identify-tool tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item identify 8 9
+noop slot=0 at=-1,-1
+ok
+
+# block item-drop tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> item drop 4
+drop id=4 slot=0 displaced=-1 at=-1,-1
+ok
+
+# block gold-deposit tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> gold deposit 600
+gold bank=600 carried=400
+ok
+
+# block gold-withdraw-limit tag=S source=internal/d2dctl/item_verbs_test.go (fork record, docs/process/item-verbs.md)
+> gold withdraw 5
+err limit you carry at most level x 10,000 gold
+
+# block merc-equip tag=U source=internal/d2dctl/item_verbs_merc_test.go; U: "no fork build answers it yet" (docs/research/merc-gear.md)
+> item merc-equip 5
+equip id=5 slot=1 displaced=-1 at=-1,-1
+ok
+
+# block merc-equip-noop tag=U source=internal/d2dctl/item_verbs_merc_test.go; U: "no fork build answers it yet" (docs/research/merc-gear.md)
+> item merc-equip 6
+noop slot=1
+ok
+
+# block merc-equip-type tag=U source=internal/d2dctl/item_verbs_merc_test.go; U: "no fork build answers it yet" (docs/research/merc-gear.md)
+> item merc-equip 7
+err merctype a Desert Guard does not carry a bow
+
+# block merc-equip-dead tag=U source=internal/d2dctl/item_verbs_merc_test.go; U: "no fork build answers it yet" (docs/research/merc-gear.md)
+> item merc-equip 9
+err dead the mercenary is dead
+
+# block merc-unequip tag=U source=internal/d2dctl/item_verbs_merc_test.go; U: "no fork build answers it yet" (docs/research/merc-gear.md)
+> item merc-unequip head
+unequip id=5 slot=1 displaced=-1 at=2,0
+ok
+
+# block merc-unequip-nospace tag=U source=internal/d2dctl/item_verbs_merc_test.go; U: "no fork build answers it yet" (docs/research/merc-gear.md)
+> item merc-unequip torso
+err nospace no room in the backpack
+
+# block imbue-spent tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item imbue 5
+{"verb":"item.imbue","result":"spent","npc":3,"hc_idx":154,"item":5,"code":"hax","dist":4.5}
+ok
+
+# block socket-spent tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item socket 6
+{"verb":"item.socket","result":"spent","npc":9,"hc_idx":511,"item":6,"code":"cap","dist":1.0}
+ok
+
+# block personalize-spent tag=U source=invented like the other two services (Anya)
+> item personalize 4
+{"verb":"item.personalize","result":"spent","npc":12,"hc_idx":513,"item":4,"code":"cap","dist":2.0}
+ok
+
+# block imbue-no-item tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item imbue 7
+err no_such_item no such item in the backpack
+
+# block imbue-range tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item imbue 8
+err not_in_range the NPC is more than 50 cells away
+
+# block imbue-reward tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item imbue 9
+err reward_unavailable the quest's reward is not pending
+
+# block imbue-eligible tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item imbue 10
+err not_eligible the service does not take this item
+
+# block personalize-cursor tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item personalize 11
+err cursor_busy the hand holds an item: put it down first
+
+# block imbue-joined tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item imbue 12
+err joined a joined game: the host's world answers, use the pointer path
+
+# block reward-state tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item reward-state
+{"verb":"item.reward-state","rewards":[{"service":"imbue","quest":3,"pending":true,"granted":false},{"service":"socket","quest":35,"pending":false,"granted":true},{"service":"personalize","quest":38,"pending":false,"granted":false}]}
+ok
+
+# block reward-state-old tag=S source=internal/d2dctl/item_service_test.go (the fork's item_service_verbs.hpp, shape only)
+> item reward-state
+err unknown item verb reward-state
+
+# block quest-talk tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest talk 7
+{"verb":"quest.talk","npc":7,"hc_idx":148,"name":"Akara","dist":12.5}
+ok
+
+# block quest-talk-npc tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest talk 99
+err npc no such NPC index on this level
+
+# block quest-talk-busy tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest talk 8
+err busy a talk with another NPC is open (quest close first)
+
+# block quest-status tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest status
+{"verb":"quest.status","talk":7,"hc_idx":148,"phase":"menu","speech":-1,"service":false,"lines":[{"string":3001,"greet":true,"title":3002},{"string":3010,"greet":false,"title":3011}]}
+ok
+
+# block quest-hear tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest hear 3010
+{"verb":"quest.hear","npc":7,"string":3010,"title":3011}
+ok
+
+# block quest-hear-greet tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest hear 3001
+err greet a greeting is heard as the talk opens
+
+# block quest-close tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest close
+{"verb":"quest.close","npc":7}
+ok
+
+# block quest-service tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest service 5
+{"verb":"quest.service","npc":3,"hc_idx":154,"item":5,"code":"hax"}
+ok
+
+# block quest-service-refused tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest service 6
+err refused the service does not take cap
+
+# block quest-text tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest text 3001 3011
+{"verb":"quest.text","strings":[{"id":3001,"text":"x\ny"},{"id":3011,"text":""}]}
+ok
+
+# block quest-unknown tag=S source=internal/d2dctl/quest_verbs_test.go (the fork's quest_verbs.hpp, shape only, no game text)
+> quest status
+err unknown verb quest
+
+# block labels-on tag=S source=internal/d2dctl/labels_test.go (labels=on|off, docs/video-feed.md, fork test labels_d2d.py)
+> labels on
+labels=on
+ok
+
+# block labels-off tag=S source=internal/d2dctl/labels_test.go (labels=on|off, docs/video-feed.md, fork test labels_d2d.py)
+> labels off
+labels=off
+ok
+
+# block labels-toggle tag=S source=internal/d2dctl/labels_test.go (labels=on|off, docs/video-feed.md, fork test labels_d2d.py)
+> labels toggle
+labels=on
+ok
+
+# block labels-status tag=S source=internal/d2dctl/labels_test.go (labels=on|off, docs/video-feed.md, fork test labels_d2d.py)
+> labels status
+labels=off
+ok
+
+# block labels-laboff tag=S source=internal/d2dctl/labels_test.go (labels=on|off, docs/video-feed.md, fork test labels_d2d.py)
+> labels on
+err lab verbs off: labels needs d2d --item-verbs
+
+# block save tag=S source=docs/d2d-spike.md section 4 and the d2dctl Save comment (plain ok)
+> save
+ok
+
+# block quit tag=S source=docs/d2d-spike.md section 4 ("the connection is closed by the peer afterwards")
+> quit
+ok
+
+# block state-gold-1000-tab1 tag=S source=the recorded state line (docs/probes/cainl2/testdata/p1.txt) with gold= and store_tab= edited by hand: S
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=1 gold=1000 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=0:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block state-gold-1000-tab3 tag=S source=the recorded state line (docs/probes/cainl2/testdata/p1.txt) with gold= and store_tab= edited by hand: S
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=3 gold=1000 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=0:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block state-gold-750-tab3 tag=S source=the recorded state line (docs/probes/cainl2/testdata/p1.txt) with gold= and store_tab= edited by hand: S
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=3 gold=750 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=0:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block state-gold-750-tab1 tag=S source=the recorded state line (docs/probes/cainl2/testdata/p1.txt) with gold= and store_tab= edited by hand: S
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=1 gold=750 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=0:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block state-gold-1000-tab3-same tag=S source=the recorded state line (docs/probes/cainl2/testdata/p1.txt) with gold= and store_tab= edited by hand: S
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=3 gold=1000 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=0:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block state-gold-1200-tab1 tag=S source=the recorded state line (docs/probes/cainl2/testdata/p1.txt) with gold= and store_tab= edited by hand: S
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=1 gold=1200 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=0:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block dump-player-gold-20000 tag=S source=internal/d2dctl/town_verbs.go Gold() reads dump player; shape of internal/d2dsrc/testdata/dump_head_late.json cut to the player key
+> dump player
+{"v":1,"player":{"gold":20000,"stash_gold":0}}
+ok
+
+# block dump-player-gold-15000 tag=S source=as dump-player-gold-20000 after a deposit of 5000 (V in the MoveGold comment: 20000/0 to 15000/5000)
+> dump player
+{"v":1,"player":{"gold":15000,"stash_gold":5000}}
+ok
+
+# block itemat-ok tag=V source=docs/probes/cainl2/testdata/j1.txt (debug itemat 6 -> 433 329; status rebuilt)
+> debug itemat 6
+ok 433 329
+
+# block level-4 tag=V source=docs/probes/cainl1/testdata/c2.txt (status rebuilt)
+> debug level
+ok 4 38.62 38.62 80 80 1000 1000
+
+# block level-1 tag=U source=as level-4 on another level id (a waypoint changed the level)
+> debug level
+ok 2 12.00 30.00 60 50 800 900
+
+# block portals-none tag=V source=docs/probes/cainl0/testdata/st8.txt (no portal open)
+> debug portals
+ok
+
+# block portals-one tag=V source=docs/probes/cainl1/testdata/b1.txt
+> debug portals
+2	4	25.1	57.7
+ok
+
+# block dump-items-dur-10-20 tag=S source=internal/d2dctl/town_verbs.go Durability() reads loc body and dur of dump items; shape of internal/d2dsrc/testdata/dump_items_late.json
+> dump items
+{"v":1,"items":[{"id":9,"code":"wnd","loc":"body","dur":[10,20]}]}
+ok
+
+# block dump-items-dur-20-20 tag=S source=as dump-items-dur-10-20 after the repair
+> dump items
+{"v":1,"items":[{"id":9,"code":"wnd","loc":"body","dur":[20,20]}]}
+ok
