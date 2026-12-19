@@ -12,12 +12,22 @@ import (
 // TickDur is one world tick of d2d (25 Hz, V docs/d2d-fork.md section 2).
 const TickDur = 40 * time.Millisecond
 
+// Stepper is the tick-synchronous seam under the Pacer: step the game n ticks and read its clock. The devctl client is
+// today's only implementation; an in-process or game-connection driver can replace it without touching the Pacer's
+// callers (docs/research/devctl-exit-plan-2026-12-19.md section 3.4). Step returns the clock after the step.
+type Stepper interface {
+	Step(ctx context.Context, n int) (d2dctl.ClockInfo, error)
+	Clock(ctx context.Context) (d2dctl.ClockInfo, error)
+}
+
+var _ Stepper = (*d2dctl.Client)(nil)
+
 // Pacer is a clock for a lockstep d2d: Sleep does not wait, it steps the game by the equivalent number of ticks, and
 // Now is the game's virtual time, so deadlines and stall timers in nav and MoveTo behave as in real time while the
 // loop runs at lockstep speed. It satisfies env.Clock and input.Clock. A game that is not in lockstep mode does not
 // move on "step"; use it only with the fork's --lockstep.
 type Pacer struct {
-	C   *d2dctl.Client
+	C   Stepper
 	Ctx context.Context // nil: Background
 	// Chunk caps ticks per "step" call (0: 50), so one call stays well inside the client timeout.
 	Chunk int
@@ -34,8 +44,9 @@ type Pacer struct {
 	steps  int
 	ticks  int
 	err    error
-	watch  []*watcher   // Watch registrations, in registration order
-	timers []*gameTimer // AfterGame registrations, fired on the stepping goroutine
+	watch  []*watcher          // Watch registrations, in registration order
+	timers []*gameTimer        // AfterGame registrations, fired on the stepping goroutine
+	sleep  func(time.Duration) // wall wait after a failed step (nil: time.Sleep); tests inject it
 }
 
 func (p *Pacer) ctx() context.Context {
@@ -115,7 +126,11 @@ func (p *Pacer) Sleep(d time.Duration) {
 			// A dead channel must not race the virtual clock: live (D2DPACE) the vanished socket let 27000 virtual
 			// seconds pass in 5 wall minutes, every no-progress timer fired at once and the ladder burned its rungs
 			// in a second. Wait the real time too, so an outage is timed as in real time.
-			time.Sleep(time.Duration(lost) * time.Millisecond)
+			wait := p.sleep
+			if wait == nil {
+				wait = time.Sleep
+			}
+			wait(time.Duration(lost) * time.Millisecond)
 			return
 		}
 		p.ticks += k

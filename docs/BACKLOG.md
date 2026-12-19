@@ -2402,6 +2402,11 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - lanetag: supervise.sh tag sets lane.card and lane.waiting labels on a lane''s terminal (TASK-75150, merged 2026-12-19, acceptance 0 of 3): filed, not started; nothing verified live <!--sg:agent/board-1219f-->
 - agent/board-1219d: Merge branch 'main' into board-1219d (merged 2026-12-19) <!--sg:agent/board-1219d-->
 - agent/board-1219g: Merge branch 'main' into board-1219g (merged 2026-12-19) <!--sg:agent/board-1219g-->
+- agent/board-1219e: Merge branch 'main' into board-1219e (merged 2026-12-19) <!--sg:agent/board-1219e-->
+- brokedead: broke hero in town at clvl 20 cannot leave: no portal, 20 gold, 1 potion, the gold-farm step refused by the route guard (TASK-75148, merged 2026-12-19, acceptance 2 of 3): AC1+AC2 done: guardWorld (internal/bot/routeguard.go) now waives the portal part of the kit via brokeRouteWaived (mana floor untouched), so the needs_gold_farm step for Tamoe Highland (7) is no longer refused with no town portal while the waive fires ... <!--sg:agent/brokedead-->
+- dxstepper: the Pacer steps through a two-method interface (TASK-75121, merged 2026-12-19, acceptance 4 of 4): Refactor, no behaviour change, not a live check: Pacer.C is now the Stepper interface (Step, Clock); *d2dctl.Client satisfies it (compile-time assertion) ... <!--sg:agent/dxstepper-->
+- agent/board-1219j: Merge branch 'main' into board-1219j (merged 2026-12-19) <!--sg:agent/board-1219j-->
+- agent/board-1219l: board: waitpoll, yieldclock, featsread cards (merged 2026-12-19) <!--sg:agent/board-1219l-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
