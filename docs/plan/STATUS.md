@@ -228,6 +228,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1e894614d 12-18 22:42 `Merge agent/slotclean: Merge branch 'main' into slotclean` (slotclean)
+- bd24037a4 12-18 22:39 `Merge branch 'main' into slotclean` (-)
 - e96166797 12-18 22:28 `Merge agent/andyretry: Merge branch 'main' into andyretry` (andyretry)
 - a261a5ab8 12-18 22:26 `Merge branch 'main' into andyretry` (-)
 - 385f804c3 12-18 22:21 `Merge agent/nightpin: Merge branch 'main' into nightpin` (nightpin)
@@ -236,6 +238,4 @@
 - 813dea6ca 12-18 22:10 `Merge origin/main into agent/nightpin` (-)
 - 8e0ec6d02 12-18 22:09 `Merge branch 'main' into sorcarmordrop` (-)
 - 40ab70979 12-18 21:56 `Merge agent/deathpause: Merge branch 'main' into deathpause` (deathpause)
-- e7db07862 12-18 21:55 `Merge branch 'main' into deathpause` (-)
-- 4aae08a76 12-18 21:39 `Merge agent/guardevidence: Merge branch 'main' into guardevidence` (guardevidence)
 <!-- statusgen:end -->
