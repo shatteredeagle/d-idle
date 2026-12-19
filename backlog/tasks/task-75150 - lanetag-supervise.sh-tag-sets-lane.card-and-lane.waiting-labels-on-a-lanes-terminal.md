@@ -14,9 +14,11 @@ dependencies: []
 priority: low
 ordinal: 69074000
 card: "lanetag"
-branch: agent/lanetag
+branch: agent/board-1219f
 lane: next
 verified: U
+partial: true
+partial_reason: "filed by the board batch; the work happens on its own branch"
 owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"
