@@ -1,10 +1,11 @@
 ---
 id: TASK-75115
 title: 'sr-sessiontick: no K2 throw without a scenario; T5 through the socket'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-19T16:35:00Z'
+updated_date: '2026-12-19T17:32:00Z'
 labels:
   - docs
   - probe
