@@ -454,3 +454,28 @@ func TestBusyWhileCommandInFlight(t *testing.T) {
 	}
 	c.DropPrefetch()
 }
+
+func TestDelayAfterEveryExchange(t *testing.T) {
+	_, c := start(t, fake.Options{})
+	var slept []time.Duration
+	c.SetDelay(7*time.Millisecond, func(d time.Duration) { slept = append(slept, d) })
+	if err := c.Ping(ctx()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Step(ctx(), 2); err != nil {
+		t.Fatal(err)
+	}
+	if len(slept) != 2 || slept[0] != 7*time.Millisecond {
+		t.Fatalf("slept %v, want two 7ms pauses", slept)
+	}
+}
+
+func TestDelayOffByDefault(t *testing.T) {
+	t.Setenv("D2DCTL_DELAY_MS", "")
+	_, c := start(t, fake.Options{})
+	called := false
+	c.SetDelay(0, func(time.Duration) { called = true })
+	if err := c.Ping(ctx()); err != nil || called {
+		t.Fatalf("err %v called %v", err, called)
+	}
+}
