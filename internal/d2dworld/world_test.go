@@ -556,6 +556,28 @@ func TestLinkWaitOutlivesTimeout(t *testing.T) {
 	}
 }
 
+// The wait ends on Options.Now: a fake clock that Sleep advances ends a wait that never links after LinkWait of fake
+// time, with no wall time spent (a wall clock would have let it poll for 5 real seconds).
+func TestLinkWaitRunsOnTheInjectedClock(t *testing.T) {
+	b := newBorderStub()
+	now := time.Unix(9000, 0)
+	polls := 0
+	w := New(b, Options{LinkWait: 5 * time.Second, Now: func() time.Time { return now }, Sleep: func(d time.Duration) {
+		polls++
+		now = now.Add(d)
+	}})
+	t0 := time.Now()
+	if _, err := w.Update(); err != nil {
+		t.Fatal(err)
+	}
+	if time.Since(t0) > 2*time.Second {
+		t.Fatalf("the wait took wall time: %v", time.Since(t0))
+	}
+	if w.LinkEnd != "timeout" || polls != 10 {
+		t.Fatalf("ended by %q after %d polls, want timeout after 10 (5 s of fake time at 500 ms)", w.LinkEnd, polls)
+	}
+}
+
 func TestLinkedButNothingOpenIsPending(t *testing.T) {
 	b := newBorderStub()
 	b.openRow = func(float64) bool { return false } // neighbour listed, collision not built yet

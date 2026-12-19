@@ -45,7 +45,7 @@ func (b *builder) attachTips(ctx context.Context) {
 	if c.off {
 		return
 	}
-	if c.lines == nil || c.key != key || time.Since(c.at) > tipMaxAge {
+	if c.lines == nil || c.key != key || b.s.now().Sub(c.at) > tipMaxAge {
 		items, _, err := b.s.c.Items(ctx)
 		if err != nil {
 			if isCmdErr(err) {
@@ -60,7 +60,7 @@ func (b *builder) attachTips(ctx context.Context) {
 				c.lines[uint32(id)] = it.Tooltip
 			}
 		}
-		c.key, c.at = key, time.Now()
+		c.key, c.at = key, b.s.now()
 	}
 	for id, ex := range b.res.Extras.Items {
 		if l, ok := c.lines[id]; ok {

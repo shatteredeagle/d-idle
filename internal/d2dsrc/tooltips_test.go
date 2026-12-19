@@ -4,6 +4,7 @@ import (
 	"context"
 	"reflect"
 	"testing"
+	"time"
 )
 
 // The stock items verb's text is attached by item id when Options.Tooltips is on, cached between reads, and absent
@@ -46,5 +47,40 @@ func TestTooltipsByID(t *testing.T) {
 	res, err = New(c3, Options{Tables: fakeTables{}, Logf: quiet, Tooltips: true}).Read(context.Background())
 	if err != nil || res.Extras.Items[9].Tooltip != nil {
 		t.Errorf("no items verb must not fail the snapshot: %v", err)
+	}
+}
+
+// The cache age runs on Options.Now, not on the wall: no wall time passes here, the fake clock moves 31 s and the
+// items verb runs again; at 29 s it does not.
+func TestTooltipAgeUsesTheInjectedClock(t *testing.T) {
+	r := lateReplies(t)
+	r["items"] = "[wnd loc=1 slot=4 q=7 panel=0 id=9 size=1x2 at=0,0]\n  Wand\nok\n"
+	s, c := startScript(t, r)
+	now := time.Unix(5000, 0)
+	src := New(c, Options{Tables: fakeTables{}, Logf: quiet, Tooltips: true, Now: func() time.Time { return now }})
+	count := func() int {
+		n := 0
+		for _, l := range s.seen {
+			if l == "items" {
+				n++
+			}
+		}
+		return n
+	}
+	read := func() {
+		if _, err := src.Read(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+	}
+	read()
+	now = now.Add(tipMaxAge - time.Second)
+	read()
+	if count() != 1 {
+		t.Fatalf("items ran %d times before the age passed, want 1", count())
+	}
+	now = now.Add(2 * time.Second)
+	read()
+	if count() != 2 {
+		t.Fatalf("items ran %d times after the age passed, want 2", count())
 	}
 }

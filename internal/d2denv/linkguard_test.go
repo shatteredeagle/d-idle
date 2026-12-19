@@ -2,6 +2,7 @@ package d2denv
 
 import (
 	"testing"
+	"time"
 
 	"d2lod-bot/internal/combat"
 	"d2lod-bot/internal/d2"
@@ -43,5 +44,22 @@ func TestLinkDangerEndsTheWaitForTwoClasses(t *testing.T) {
 	}
 	if linkDanger(nil, cat, 20) != "" {
 		t.Error("nil snapshot")
+	}
+}
+
+// The throttle runs on the injected clock: wall time passing does not matter, virtual time does.
+func TestLinkThrottleUsesTheInjectedClock(t *testing.T) {
+	now := time.Unix(1000, 0)
+	due := linkThrottle(func() time.Time { return now })
+	if !due() || due() {
+		t.Fatal("first call must pass, an immediate second must not")
+	}
+	now = now.Add(linkCheckEvery - time.Millisecond)
+	if due() {
+		t.Fatal("passed early")
+	}
+	now = now.Add(time.Millisecond)
+	if !due() {
+		t.Fatal("did not pass after linkCheckEvery of fake time")
 	}
 }
