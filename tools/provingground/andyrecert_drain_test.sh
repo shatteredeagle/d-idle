@@ -2,7 +2,7 @@
 # Offline test of andyrecert.sh drain/queue: class filter, start-by refusal, unregistered-seed NO-GO. No game, nothing started.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); A=$here/andyrecert.sh
-T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; fails=0
+T=$(mktemp -d); export D2D_PROCS_DIR="$T/procs"; mkdir -p "$D2D_PROCS_DIR"; trap 'rm -rf "$T"' EXIT; fails=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fails=$((fails+1)); }
 run() { ANDY_OUT=$T/out$RANDOM ANDY_SLOTS=1 PG_D2D_BIN=/x/d2d.e882f88b ANDY_END_EPOCH=$(( $(date +%s) + $1 * 60 )) "$A" drain --dry 2>&1; }
 out=$("$A" queue); [ "$(echo "$out" | head -1 | awk '{print $2}')" = Sorceress ] && [ "$(echo "$out" | wc -l)" = 20 ] && ok "default queue: Sorceress first, 20 rows" || bad "default queue"
@@ -25,6 +25,9 @@ out=$(lr env ANDY_WIN_END=23:59 ANDY_LONG_RUN=yes ANDY_I_HAVE_OWNER_GO=yes); rc=
 out=$(lr env ANDY_WIN_END=08:30); echo "$out" | grep -q 'LONG-RUN' && bad "08:30 must not be long: $out" || ok "ANDY_WIN_END=08:30 is the default, no banner"
 # per-seed tapskip map: default unchanged, entry applies to its seed only, entry beats ANDY_TAPSKIP, invalid refused, dry drain survives SIGPIPE
 ts() { ANDY_OUT=$T/out$RANDOM ANDY_SLOTS=3 PG_D2D_BIN=/x/d2d.e882f88b ANDY_CLASS=sorceress ANDY_END_EPOCH=$(( $(date +%s) + 5000 * 60 )) "$@" "$A" drain --dry 2>&1; }
+# dry claims are held until every slot has listed: 25 dry drains under load always list three distinct seeds
+for i in $(seq 1 25); do out=$(ts env); [ "$(echo "$out" | grep 'would run' | awk '{print $7}' | sort -u | wc -l)" = 3 ] || break; done
+[ "$i" = 25 ] && [ "$(echo "$out" | grep 'would run' | awk '{print $7}' | sort -u | wc -l)" = 3 ] && ok "dry drain: three slots list three distinct seeds, 25 times" || bad "dry distinct (round $i): $out"
 out=$(ts env); [ "$(echo "$out" | grep -c 'tapskip default(2)')" = 3 ] && ok "no map: all three slots default(2)" || bad "default tapskip: $out"
 out=$(ts env ANDY_TAPSKIP_SEEDS=6112:0); echo "$out" | grep 'Sorceress 6112' | grep -q 'tapskip 0$' && [ "$(echo "$out" | grep -c 'tapskip default(2)')" = 2 ] && ok "6112:0 applies to 6112 only" || bad "map: $out"
 out=$(ts env ANDY_TAPSKIP=1 ANDY_TAPSKIP_SEEDS=6112:0,6110:3); echo "$out" | grep 'Sorceress 6112' | grep -q 'tapskip 0$' && echo "$out" | grep 'Sorceress 6110' | grep -q 'tapskip 3$' && echo "$out" | grep -v '6112\|6110' | grep -q 'tapskip 1$' && ok "entry beats ANDY_TAPSKIP, which beats the default" || bad "precedence: $out"

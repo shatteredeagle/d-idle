@@ -225,7 +225,7 @@ drain)
 			[ -n "$got" ] || { [ -z "${refused:-}" ] || echo "slot $1: REFUSED to start $refused (it would be cut by the window)"; return 0; }
 			tapskip_for "${got##* }" || return 2
 			if [ "$dry" = 1 ]; then echo "slot $1 would run $got ($left min left) tapskip ${tapskip:-default(2)}"; sleep 0; else echo "slot $1: $got"; run_one $got; fi
-			[ "$dry" = 1 ] && { rmdir "$out/${got%% *}-${got##* }.claim"; return 0; }
+			[ "$dry" = 1 ] && return 0 # the claim stays until every slot has listed (card drainflake): a late slot must not re-claim this seed
 			rmdir "$out/${got%% *}-${got##* }.claim"
 		done
 	}
@@ -234,6 +234,8 @@ drain)
 	[ "$dry" = 0 ] || echo "engine: ${PG_D2D_BIN:-NONE (set PG_D2D_BIN)} (pin $pin)"
 	if [ "$dry" = 0 ]; then case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must name a build of $pin" >&2; exit 2 ;; esac; fi
 	for i in $(seq 1 "${ANDY_SLOTS:-6}"); do slot $i & done
-	wait ;;
+	wait
+	[ "$dry" = 0 ] || rmdir "$out"/*.claim 2>/dev/null
+	exit 0 ;;
 *) sed -n 2,9p "$0"; exit 2 ;;
 esac
