@@ -65,7 +65,9 @@ func crowdDecide(in SafetyInput, lp int, heal, rejuv bool) (SafetyAction, bool) 
 				return a, true // cannot walk away from three attackers at this life: drink first
 			}
 		}
-		if in.HasPortal {
+		// An abandon steps away first when it can; with no step to take the cast is made where the hero stands, so the
+		// guardone guard (castguard.go) asks the same test every other portal path asks.
+		if in.HasPortal && (in.CanRetreat || !in.exposedCast()) {
 			return CrowdAbandon, true
 		}
 		if in.CanRetreat {
