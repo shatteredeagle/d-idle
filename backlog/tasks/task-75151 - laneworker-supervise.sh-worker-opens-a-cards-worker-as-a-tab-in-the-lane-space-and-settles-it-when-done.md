@@ -18,6 +18,7 @@ card: "laneworker"
 branch: agent/board-1219f
 lane: later
 verified: U
+result: "filed, not started; nothing verified live"
 partial: true
 partial_reason: "filed by the board batch; the work happens on its own branch"
 owns:
