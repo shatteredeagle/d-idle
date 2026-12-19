@@ -173,7 +173,6 @@
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | sorcarmordrop | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/tablecover_test.go`<br>`internal/combat/barbshouts_test.go` | - |
-| deathpause | proposed | - | `internal/bot/death.go`<br>`internal/bot/deathpause_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`data/darklaunch/bot.deathPauseResumeMin.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
