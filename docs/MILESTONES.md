@@ -57,7 +57,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-22 Agency, ladder and epics | 53 | 26 | 0 | 0 | 6 | 0 | 16 | 49% | 2026-12-18 | 113 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
-| m-23 Lab ops and tooling | 77 | 54 | 0 | 0 | 18 | 0 | 5 | 70% | 2026-12-18 | 10 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-23 Lab ops and tooling | 78 | 54 | 1 | 0 | 18 | 0 | 5 | 69% | 2026-12-18 | 10 | TASK-75081 nightpin, TASK-75045 d2botreprof, TASK-745 mgonejob |
 | m-24 Research and reviews | 100 | 88 | 0 | 0 | 11 | 0 | 0 | 88% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 13 | 0 | 15 | 55% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |

@@ -168,6 +168,7 @@
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| nightpin | in-progress | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
@@ -229,14 +230,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 385f804c3 12-18 22:21 `Merge agent/nightpin: Merge branch 'main' into nightpin` (nightpin)
+- 4d7b7876c 12-18 22:19 `Merge branch 'main' into nightpin` (-)
 - f9798b426 12-18 22:11 `Merge agent/sorcarmordrop: Merge branch 'main' into sorcarmordrop` (sorcarmordrop)
+- 813dea6ca 12-18 22:10 `Merge origin/main into agent/nightpin` (-)
 - 8e0ec6d02 12-18 22:09 `Merge branch 'main' into sorcarmordrop` (-)
 - 40ab70979 12-18 21:56 `Merge agent/deathpause: Merge branch 'main' into deathpause` (deathpause)
 - e7db07862 12-18 21:55 `Merge branch 'main' into deathpause` (-)
 - 4aae08a76 12-18 21:39 `Merge agent/guardevidence: Merge branch 'main' into guardevidence` (guardevidence)
 - 151170fc8 12-18 21:39 `Merge agent/leavetime: Merge branch 'main' into leavetime` (leavetime)
 - 8385ccb90 12-18 21:38 `Merge agent/lockstepclocks: Merge branch 'main' into lockstepclocks` (lockstepclocks)
-- 9665e1bf3 12-18 21:35 `Merge branch 'main' into guardevidence` (-)
-- e0a529609 12-18 21:35 `Merge branch 'main' into leavetime` (-)
-- a228af53b 12-18 21:35 `Merge branch 'main' into lockstepclocks` (-)
 <!-- statusgen:end -->
