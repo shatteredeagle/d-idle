@@ -23,6 +23,8 @@ owns:
   - "internal/resource/castguard.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live. Blocked casts write combat evidence rule=portalGuard outcome=blocked (adjacent, reached, incoming, loss, limit, exposureMs, dmgKnown, life, mode), once per 8 s; no decision change. Live check: grep outcome=blocked in the next guard-mode arm logs."
+evidence: "go vet and go test -p 1 ./internal/combat ./internal/resource (TestPortalGuardBlockedEvidenceTwoBuilds, Sorceress and Paladin)"
 ---
 
 ## Description
@@ -33,5 +35,5 @@ From lane-lab's guard-mode read (2026-12-18, arms GA/GB/GC on guardone tip c42b5
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 blocked casts write an evidence line with the guard's inputs, rate-limited, test for two builds
+- [x] #1 blocked casts write an evidence line with the guard's inputs, rate-limited, test for two builds
 <!-- AC:END -->
