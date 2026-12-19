@@ -1,10 +1,11 @@
 ---
 id: TASK-75108
 title: 'srt6rerun2: T6 re-run #2 on main after lockstepclocks'
-status: Proposed
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-19T15:57:00Z'
+updated_date: '2026-12-19T16:12:00Z'
 labels:
   - docs
   - probe
