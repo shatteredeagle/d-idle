@@ -171,7 +171,7 @@ func ReplyHash(r *Reply) string {
 	for _, l := range r.Lines {
 		l = camRe.ReplaceAllString(frameRe.ReplaceAllString(l, ""), "cam=")
 		if isState(l) {
-			l = sfxRe.ReplaceAllString(clockRe.ReplaceAllString(l, ""), "sfx=")
+			l = musicOldRe.ReplaceAllString(sfxRe.ReplaceAllString(clockRe.ReplaceAllString(l, ""), "sfx="), "music_old=")
 		}
 		h.Write([]byte(l))
 		h.Write([]byte{'\n'})
@@ -194,6 +194,9 @@ var (
 	// differed in two raw files of a same-seed pair beyond cam= and clock= (V, docs/probes/sr-state-tokens.md), and
 	// nothing in the bot reads it (V, grep). Masked on screen= lines only.
 	sfxRe = regexp.MustCompile(`sfx=[^ ]*`)
+	// musicOldRe: "music_old=", the previous music track while a cross-fade runs (4673 in one run, 0 in its same-seed
+	// twin at the same tick, V docs/probes/sr-state-tokens.md); same audio-on-real-time cause as sfx=, not read by the bot.
+	musicOldRe = regexp.MustCompile(`music_old=[^ ]*`)
 )
 
 // isState reports whether a reply line is a "state" line (it starts with its first key, screen=).

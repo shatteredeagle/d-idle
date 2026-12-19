@@ -185,6 +185,10 @@ func TestReplyHashMasksStateSfx(t *testing.T) {
 	if d2dctl.ReplyHash(a) != d2dctl.ReplyHash(b) || d2dctl.ReplyHash(a) != d2dctl.ReplyHash(none) {
 		t.Error("sfx= not masked")
 	}
+	old := &d2dctl.Reply{Lines: []string{strings.Replace(a.Lines[0], "music_old=0", "music_old=4673", 1)}}
+	if d2dctl.ReplyHash(a) != d2dctl.ReplyHash(old) {
+		t.Error("music_old= not masked")
+	}
 	m := &d2dctl.Reply{Lines: []string{strings.Replace(a.Lines[0], "music=4673", "music=4674", 1)}}
 	if d2dctl.ReplyHash(a) == d2dctl.ReplyHash(m) {
 		t.Error("music= masked too")
