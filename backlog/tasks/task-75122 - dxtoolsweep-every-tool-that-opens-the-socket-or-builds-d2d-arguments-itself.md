@@ -21,6 +21,8 @@ owns:
   - "docs/probes/dx-toolsweep.md"
 exclusive: []
 contracts: []
+result: "Sweep recorded in docs/probes/dx-toolsweep.md: 4 own-socket Go files, 7 Python/shell client implementations with 3 reply-end rules, 20 Go tools on the typed client, 14 flag-writing scripts, D7 evidence (time-scale used only by the entrypoint case arm), patch sketches for one argument builder and one Python client. Docs only, not verified live."
+evidence: "grep sweep of cmd, tools, deploy at origin/main 2026-12-19; tools/preflight-local.sh"
 ---
 
 ## Description
@@ -31,7 +33,7 @@ Plan item 4, NOW, 3 h. Haiku for the list, Sonnet to write the record. Full text
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a table of every file under tools/, deploy/ and cmd/ (outside internal/d2dctl) that connects to the control socket with its own code or passes d2d flags as literals: path, lane, verbs or flags used, last commit date, in use or dead (how decided)
-- [ ] #2 proposed follow-ups as patches in the report: one argument builder, one Python client module
-- [ ] #3 no file other than the record is changed
+- [x] #1 a table of every file under tools/, deploy/ and cmd/ (outside internal/d2dctl) that connects to the control socket with its own code or passes d2d flags as literals: path, lane, verbs or flags used, last commit date, in use or dead (how decided)
+- [x] #2 proposed follow-ups as patches in the report: one argument builder, one Python client module
+- [x] #3 no file other than the record is changed
 <!-- AC:END -->
