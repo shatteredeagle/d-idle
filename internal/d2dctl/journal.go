@@ -202,6 +202,16 @@ var (
 // isState reports whether a reply line is a "state" line (it starts with its first key, screen=).
 func isState(l string) bool { return strings.HasPrefix(l, "screen=") }
 
+// sockPath matches a socket path or abstract name in an error text (write unix @->/tmp/x/d2d-st-A.sock: broken pipe).
+var sockPath = regexp.MustCompile(`\S*\.sock\b`)
+
+// failText is the journal text of a failed exchange: the error with tabs flattened and the per-run socket path masked,
+// so two runs of one scenario on different sockets journal the same text and a real difference (the class, e.g.
+// "broken pipe" against "connection refused") still shows.
+func failText(err error) string {
+	return sockPath.ReplaceAllString(strings.ReplaceAll(err.Error(), "\t", " "), "<sock>")
+}
+
 // clockVerb reports whether the reply carries the lockstep counters (step, clock), whose frame field is not hashed.
 func clockVerb(line string) bool {
 	f := strings.Fields(line)
@@ -238,7 +248,7 @@ func (j *Journal) note(line string, rep *Reply, err error) (checkpoint bool) {
 		if errors.As(err, &ce) {
 			r = "err:" + ce.Msg
 		} else {
-			r = "fail:" + strings.ReplaceAll(err.Error(), "\t", " ")
+			r = "fail:" + failText(err)
 		}
 	case clockVerb(line):
 		r = fmt.Sprintf("tick=%d", j.tick)
@@ -262,7 +272,7 @@ func (j *Journal) checkpoint(reps []*Reply, err error) {
 	defer j.mu.Unlock()
 	if err != nil {
 		log.Printf("d2dctl journal: checkpoint at tick %d failed: %v", j.tick, err)
-		j.emit("C\t%d\tfail:%s\n", j.tick, strings.ReplaceAll(err.Error(), "\t", " "))
+		j.emit("C\t%d\tfail:%s\n", j.tick, failText(err))
 		j.flush()
 		return
 	}
