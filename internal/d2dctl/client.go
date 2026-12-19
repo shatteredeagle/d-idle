@@ -516,6 +516,21 @@ func (o *OwnerCheck) Claim() {
 	}
 }
 
+// Off logs a non-exchange game-state call (Pacer.Watch, Pacer.AfterGame: they change when the stepping goroutine calls
+// back) made from a goroutine other than the owner, under the given verb.
+func (o *OwnerCheck) Off(verb string) {
+	if o == nil {
+		return
+	}
+	g := goid()
+	o.mu.Lock()
+	own, tick := o.owner, o.ticks
+	o.mu.Unlock()
+	if own != 0 && g != own {
+		o.report(verb, tick, g, own)
+	}
+}
+
 func (o *OwnerCheck) note(line string, tick int) {
 	g := goid()
 	o.mu.Lock()

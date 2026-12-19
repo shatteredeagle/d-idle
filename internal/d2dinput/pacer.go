@@ -22,6 +22,12 @@ type Stepper interface {
 
 var _ Stepper = (*d2dctl.Client)(nil)
 
+func (p *Pacer) ownerOff(verb string) {
+	if oc, ok := p.C.(ownerChecker); ok {
+		oc.OwnerCheck().Off(verb)
+	}
+}
+
 // ownerChecker is implemented by a Stepper that carries the log-only owner check (D2DCTL_OWNER_LOG, d2dctl.OwnerCheck).
 type ownerChecker interface{ OwnerCheck() *d2dctl.OwnerCheck }
 
@@ -171,6 +177,7 @@ type watcher struct {
 // re-entered. Several watchers coexist (the guard and the point allocator); those due after one step run in
 // registration order. The returned stop unregisters only this one.
 func (p *Pacer) Watch(every time.Duration, fn func()) (stop func()) {
+	p.ownerOff("watch")
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	w := &watcher{every: max(int(every/time.Millisecond), 1), last: p.cur, fn: fn}
@@ -219,6 +226,7 @@ type gameTimer struct {
 // time (the lab steps about ten game seconds per wall second), and a timer goroutine would make two same-seed runs diverge
 // (docs/d2d-determinism.md). fn must not block; it may call stop. ok is always true.
 func (p *Pacer) AfterGame(d time.Duration, fn func()) (stop func(), ok bool) {
+	p.ownerOff("aftergame")
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.sync()

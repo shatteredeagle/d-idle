@@ -287,11 +287,16 @@ func TestPacerClaimsOwnerOnFirstSleep(t *testing.T) {
 	if !strings.Contains(buf.String(), "owns the tick") {
 		t.Fatalf("first Sleep must claim the tick: %q", buf.String())
 	}
-	done := make(chan struct{})
+	done, done2 := make(chan struct{}), make(chan struct{})
 	go func() { defer close(done); p.Sleep(TickDur) }()
 	<-done
 	if !strings.Contains(buf.String(), "OFF verb=sleep") {
 		t.Fatalf("a Sleep from another goroutine must be logged: %q", buf.String())
+	}
+	go func() { defer close(done2); p.Watch(time.Second, func() {}) }()
+	<-done2
+	if !strings.Contains(buf.String(), "OFF verb=watch") {
+		t.Fatalf("a Watch from another goroutine must be logged: %q", buf.String())
 	}
 }
 
