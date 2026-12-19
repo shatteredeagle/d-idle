@@ -173,6 +173,7 @@
 | guardone | proposed | - | `internal/combat/castguard.go`<br>`internal/combat/danger.go`<br>`internal/combat/crowd.go`<br>`internal/resource/castguard.go`<br>`internal/bot/earlyexit.go`<br>`internal/combat/guardone_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`data/darklaunch/bot.castGuardMode.json`<br>`cmd/d2bot/adapters.go` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slecongate18 | in-progress | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/actgates.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`internal/bot/andplan_test.go` | - |
+| brokeroute | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/task.go`<br>`internal/bot/brokeroute_test.go`<br>`internal/bot/admission.go`<br>`internal/bot/runner.go`<br>`internal/env/tuning_route.go`<br>`docs/knobs.md`<br>`data/darklaunch/route.brokeWaiveMin.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -229,14 +230,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3d1de0571 12-18 20:55 `Merge agent/brokeroute: Merge branch 'main' into brokeroute` (brokeroute)
+- 0e2b7e13e 12-18 20:54 `Merge branch 'main' into brokeroute` (-)
 - 873c773d3 12-18 20:42 `Merge agent/guardone: Merge branch 'main' into guardone` (guardone)
 - 390ab1fbc 12-18 20:40 `Merge branch 'main' into guardone` (-)
 - 6cfc7a9bd 12-18 20:28 `Merge agent/slecongate18: Merge branch 'main' into slecongate18` (slecongate18)
+- 92910e3a0 12-18 20:27 `Merge remote-tracking branch 'origin/main' into agent/brokeroute` (-)
 - a58bc1de9 12-18 20:25 `Merge branch 'main' into slecongate18` (-)
 - 6b57401e6 12-18 20:19 `Merge agent/herostripfix: Merge branch 'main' into herostripfix` (herostripfix)
 - 99d6db433 12-18 20:17 `Merge branch 'main' into herostripfix` (-)
 - 4376d84bd 12-18 20:14 `Merge agent/seedssorc4: seedssorc4: register Sorceress spare seeds 6190-6209 before any run` (seedssorc4)
-- ba95e99e5 12-18 16:24 `Merge remote-tracking branch 'origin/main' into agent/guardone` (-)
-- b07c26b89 12-18 16:08 `Merge agent/board-1218s: Merge branch 'main' into board-1218s` (board-1218s)
-- fcdaa1612 12-18 16:08 `Merge agent/board-1218r: Merge branch 'main' into board-1218r` (board-1218r)
 <!-- statusgen:end -->

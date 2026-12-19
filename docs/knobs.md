@@ -557,7 +557,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.healPortalPct | 35 | 0..60 | % | 0 | 2 | A trip that only wants the free heal (no potion needed, kit fine) takes a town portal scroll only below this life percent; above it the hero walks home when near town and otherwise rests and keeps going. Potion trips are unchanged. 0 = every heal trip portals (old rule). Potion policy A of docs/process/potion-spend-policy-proposal-2026-12-11.md; does not touch D3. |
 | resource.mercDeadPack | 2 | 1..6 | count | 6 | 1 | Hostiles at which a fight is left once the merc is dead. |
 | resource.fleeLifePct | 50 | 30..80 | % | 30 | 1 | Life percent below which a character with no healing potion and no portal breaks away from hostiles instead of trading blows. |
-| resource.kitTPGold | 100 | 50..200 | gold | 50 | 13 | Price of one town portal scroll, for the minimal-kit cost. |
+| resource.kitTPGold | 100 | 50..200 | gold | 50 | 14 | Price of one town portal scroll, for the minimal-kit cost. |
 | resource.kitPotionGold | 30 | 20..100 | gold | 20 | 16 | Price of the cheapest healing potion, for the minimal-kit cost. |
 | resource.povertyMargin | 60 | 0..300 | gold | 0 | 1 | Gold above the minimal kit cost at which poverty mode ends. |
 | resource.retreatBelt | 0 | 0..3 | count | 0 | 2 | In a fight with life under the drink line and at most this many healing potions left, leave (portal, or walk home near town) instead of drinking. 0 = off. |
