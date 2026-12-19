@@ -19,7 +19,7 @@ lane: next
 verified: U
 result: "T4 day 2 GREEN (headless, not in the live game): all world-tier (5 procs) and session-tier (3 procs) hashes and event files equal day one. Status line and re-run 2 run-end range corrected (save 12300 to 12363, D and E differ). Issue draft written, DRAFT, not posted."
 evidence: "docs/probes/sr-p5-t4-day2.md; sha256sum of all H and event files in the lab run dir; grep save in det-p7 journals"
-controls: TODO
+controls: "free: docs-only repeat of recorded headless runs; binaries, scenarios and seeds fixed by sha256, host load noted in the doc"
 owns:
   - "docs/probes/sr-p5-opus-review.md"
   - "docs/probes/sr-p5-proof.md"
