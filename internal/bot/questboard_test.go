@@ -394,7 +394,11 @@ func TestHoldTripForReward(t *testing.T) {
 // is tested on both builds in internal/questboard (TestReadyBossRetryCapOverride); autoInput reads no class.
 func TestAutoInputNoRetryCap(t *testing.T) {
 	g, _ := boardRig(t, true)
-	if g.r.autoInput(nil).NoRetryCap {
+	snap, err := g.w.snapshot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if g.r.autoInput(snap).NoRetryCap {
 		t.Fatal("default must keep the cap")
 	}
 	for _, k := range env.Knobs() {
@@ -407,7 +411,7 @@ func TestAutoInputNoRetryCap(t *testing.T) {
 			}
 		}
 	}
-	if !g.r.autoInput(nil).NoRetryCap {
+	if !g.r.autoInput(snap).NoRetryCap {
 		t.Fatal("knob on must lift the cap")
 	}
 }
