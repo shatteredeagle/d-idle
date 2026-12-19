@@ -17,6 +17,8 @@ card: "devctlplan"
 branch: agent/dxcards
 lane: next
 verified: U
+result: "Plan and card-text docs added; 26 follow-up cards filed as Proposed (dx*, fk*, keytick, itematpin, journalsock). Docs only, not verified live (nothing to run)."
+evidence: "tools/preflight-local.sh; python3 -I tools/backlog/check.py"
 owns:
   - "docs/research/devctl-exit-plan-2026-12-19.md"
   - "docs/research/devctl-exit-cards-2026-12-19.md"
@@ -33,6 +35,6 @@ Docs-only record of the plan (owns also names the batch's own card files so owns
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 docs/research/devctl-exit-plan-2026-12-19.md and docs/research/devctl-exit-cards-2026-12-19.md are on main
-- [ ] #2 the status banner of both says current and names the filed cards (keys dx*, fk*)
+- [x] #1 docs/research/devctl-exit-plan-2026-12-19.md and docs/research/devctl-exit-cards-2026-12-19.md are on main
+- [x] #2 the status banner of both says current and names the filed cards (keys dx*, fk*)
 <!-- AC:END -->
