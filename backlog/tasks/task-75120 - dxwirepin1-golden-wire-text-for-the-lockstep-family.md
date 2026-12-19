@@ -1,10 +1,11 @@
 ---
 id: TASK-75120
 title: 'dxwirepin1: golden wire text for the lockstep family'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
+updated_date: '2026-12-19T19:01:00Z'
 labels:
   - bot
   - chore
