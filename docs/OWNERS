@@ -388,7 +388,9 @@ tools/night-precheck.sh  credit-runner  nightpin
 tools/night-precheck_test.sh  credit-runner  nightpin
 tools/night.sh  credit-runner  nightpin
 tools/night_test.sh  credit-runner  nightpin
+tools/provingground/andyrecert.sh  credit-runner  drainflake
 tools/provingground/andyrecert.sh  credit-runner  slotclean
+tools/provingground/andyrecert_drain_test.sh  credit-runner  drainflake
 tools/provingground/andyrecert_drain_test.sh  credit-runner  slotclean
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb

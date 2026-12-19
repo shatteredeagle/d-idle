@@ -172,6 +172,7 @@
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| drainflake | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -228,6 +229,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 34941a3be 12-18 22:58 `Merge agent/drainflake: Merge branch 'main' into drainflake` (drainflake)
+- 01182e304 12-18 22:55 `Merge branch 'main' into drainflake` (-)
 - 6a2e6890a 12-18 22:50 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
 - 4c88d3a74 12-18 22:48 `Merge branch 'main' into sorctablegap` (-)
 - 1e894614d 12-18 22:42 `Merge agent/slotclean: Merge branch 'main' into slotclean` (slotclean)
@@ -236,6 +239,4 @@
 - a261a5ab8 12-18 22:26 `Merge branch 'main' into andyretry` (-)
 - 385f804c3 12-18 22:21 `Merge agent/nightpin: Merge branch 'main' into nightpin` (nightpin)
 - 4d7b7876c 12-18 22:19 `Merge branch 'main' into nightpin` (-)
-- f9798b426 12-18 22:11 `Merge agent/sorcarmordrop: Merge branch 'main' into sorcarmordrop` (sorcarmordrop)
-- 813dea6ca 12-18 22:10 `Merge origin/main into agent/nightpin` (-)
 <!-- statusgen:end -->
