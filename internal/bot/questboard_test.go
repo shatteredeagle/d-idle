@@ -402,7 +402,7 @@ func TestAutoInputNoRetryCap(t *testing.T) {
 			if k.Default != 0 || !strings.Contains(k.Desc, "[dark-launch]") {
 				t.Fatalf("knob %+v", k)
 			}
-			if err := SetKnob(&g.r.e.Tune, k, 1); err != nil {
+			if err := SetKnob(g.r.e.Tune, k, 1); err != nil {
 				t.Fatal(err)
 			}
 		}
