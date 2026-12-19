@@ -17,6 +17,8 @@ card: "statemask"
 branch: agent/scjournal
 lane: next
 verified: U
+result: "done: sfx= and music_old= are the only wall-dependent state tokens beyond cam/clock, neither read by the bot, both masked on screen= lines; five-run compare without -ignore is equal on state (s5, 48 checkpoints to tick 12002); headless d2d, not an earned game run"
+evidence: "docs/probes/sr-state-tokens.md; go test -p 1 ./internal/d2dctl; pair.sh s5 (5 runs, seed 23, 12000 ticks) + d2ddet compare; commits d4f031475 c11b33775"
 owns:
   - "internal/d2dctl/journal.go"
   - "internal/d2dctl/journal_test.go"
@@ -33,8 +35,8 @@ Fable review F2 (docs/probes/fable-review-scenariorunner-2026-12-19.md): state r
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the differing tokens are listed from two raw state files
-- [ ] #2 ReplyHash masks those tokens on screen= lines and nothing else, test with two recorded lines
-- [ ] #3 a five-run compare without -ignore is equal on state
-- [ ] #4 if a token is one the bot reads, it is a finding, not a mask
+- [x] #1 the differing tokens are listed from two raw state files
+- [x] #2 ReplyHash masks those tokens on screen= lines and nothing else, test with two recorded lines
+- [x] #3 a five-run compare without -ignore is equal on state
+- [x] #4 if a token is one the bot reads, it is a finding, not a mask
 <!-- AC:END -->

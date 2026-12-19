@@ -17,6 +17,8 @@ card: "journalloud"
 branch: agent/scjournal
 lane: next
 verified: U
+result: "done: hash absent, skipped checkpoint, unparsed tick and journal write failure each log loudly and leave a record; headless unit tests, not verified live (skipped path by code read only)"
+evidence: "go test -p 1 ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; commit 460937a28"
 owns:
   - "internal/d2dctl/journal.go"
   - "internal/d2dctl/journal_test.go"
@@ -32,6 +34,6 @@ Fable review F6: silent paths at journal.go:81, :258, :248 and unchecked write e
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a missing hash reply, a skipped checkpoint and a failed journal write each log a loud line and write a marker record; tests
-- [ ] #2 no change to env.go (the close log line goes in journal.go)
+- [x] #1 a missing hash reply, a skipped checkpoint and a failed journal write each log a loud line and write a marker record; tests
+- [x] #2 no change to env.go (the close log line goes in journal.go)
 <!-- AC:END -->
