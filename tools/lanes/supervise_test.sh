@@ -179,4 +179,27 @@ run stop demo; [ "$RC" = 0 ] || fail "app stop rc $RC: $OUT"
 grep -q 'do space.close {"id":"sp123","confirmed":true}' "$T/app.log" || fail "no space.close"
 unset LANESUP_APP_BIN
 
+# --- tag: stub hc; lane.card / lane.waiting on the lane's claude terminal
+cat >"$T/bin/hc" <<F
+#!/usr/bin/env bash
+echo "\$*" >>"$T/hc.log"
+if [ "\$1" = ls ]; then
+	echo '{"terminals":[{"address":"t1","agent":"bash","cwd":"'$T'/wt/lane-demo","state":"live"},{"address":"t2","agent":"claude-code","cwd":"'$T'/wt/lane-demo","state":"live","status":"done"}]}'
+fi
+F
+chmod +x "$T/bin/hc"
+export LANESUP_HC_BIN=$T/bin/hc; rm -f "$T/hc.log"
+run tag demo card=lanetag "waiting=owner: go on X"; [ "$RC" = 0 ] || fail "tag rc $RC: $OUT"
+grep -qx 'label t2 lane.card=lanetag lane.waiting=owner: go on X' "$T/hc.log" || fail "tag call: $(cat "$T/hc.log")"
+run tag demo waiting=-; [ "$RC" = 0 ] || fail "tag clear rc $RC: $OUT"
+grep -qx 'label t2 lane.waiting=' "$T/hc.log" || fail "clear call: $(cat "$T/hc.log")"
+rm -f "$T/hc.log"; run tag --dry-run demo card=x "waiting=a b"; [ "$RC" = 0 ] || fail "tag dry rc $RC: $OUT"
+echo "$OUT" | grep -q "label t2 lane.card=x lane.waiting=a" || fail "dry output: $OUT"
+grep -q '^label' "$T/hc.log" 2>/dev/null && fail "dry run set labels"
+run tag nolane card=x; [ "$RC" = 1 ] || fail "tag unknown lane rc $RC"; echo "$OUT" | grep -q 'unknown lane' || fail "unknown lane msg: $OUT"
+mkdir -p "$T/wt/lane-empty"; run tag empty card=x; [ "$RC" = 1 ] || fail "tag no terminal rc $RC"; echo "$OUT" | grep -q 'no live claude terminal' || fail "no terminal msg: $OUT"
+run tag demo bogus=1; [ "$RC" = 1 ] || fail "tag bad word rc $RC"
+run tag demo; [ "$RC" = 2 ] || fail "tag no words rc $RC"
+unset LANESUP_HC_BIN
+
 echo "supervise_test: ok"
