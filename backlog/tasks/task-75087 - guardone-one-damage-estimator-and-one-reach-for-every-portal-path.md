@@ -1,10 +1,11 @@
 ---
 id: TASK-75087
 title: 'guardone: one damage estimator and one reach for every portal path'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:46:00Z'
+updated_date: '2026-12-19T02:07:00Z'
 labels:
   - bot
   - bot-fix
