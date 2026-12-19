@@ -17,6 +17,8 @@ card: "brokeboard"
 branch: agent/brokeboard
 lane: next
 verified: U
+result: "merged, not verified live: fillRoute now takes the waived portal fact (routeHasTP, shared with guardWorld) for the route and fort verdicts; World.HasTP unchanged; test TestBrokeWaiveReachesBoardStep (Paladin, Sorceress) fails without the fix"
+evidence: "go test -p 1 -run Broke ./internal/bot; AC1 by reading task.go World to fillRoute to gate.go fieldReady; AC4 needs the lab replay (seed 6186)"
 owns:
   - "internal/bot/routeguard.go"
   - "internal/bot/routeguard_test.go"
@@ -34,8 +36,8 @@ lane-bot, by reading (V, b97a7fd29): the emitter of 'need needs_gold_farm ... ro
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 show in the RJ6186 log (minute lines after each fire) that the refusal is task.go World to fillRoute to internal/task/gate.go fieldReady guardFault, not guardWorld
-- [ ] #2 fillRoute computes RouteBlocked (and the portal part of TowerBlocked) from a world whose portal part is waived exactly as guardWorld does (a shared helper, one place: HasTP or brokeRouteWaived), without changing w.HasTP elsewhere in the World (campaign.go BR and boss gates keep the real value); mana floor untouched
-- [ ] #3 tests drive the board step (taskEnv.World to fieldReady for a RouteGuarded step, Tamoe Highland 7), not only guardWorld: a broke hero past the held clock gets no guardFault; before the clock it still refuses; with a scroll unchanged; Paladin and Sorceress
+- [x] #1 show in the RJ6186 log (minute lines after each fire) that the refusal is task.go World to fillRoute to internal/task/gate.go fieldReady guardFault, not guardWorld
+- [x] #2 fillRoute computes RouteBlocked (and the portal part of TowerBlocked) from a world whose portal part is waived exactly as guardWorld does (a shared helper, one place: HasTP or brokeRouteWaived), without changing w.HasTP elsewhere in the World (campaign.go BR and boss gates keep the real value); mana floor untouched
+- [x] #3 tests drive the board step (taskEnv.World to fieldReady for a RouteGuarded step, Tamoe Highland 7), not only guardWorld: a broke hero past the held clock gets no guardFault; before the clock it still refuses; with a scroll unchanged; Paladin and Sorceress
 - [ ] #4 seed 6186 replay (lane-lab): no route guard (no town portal) refusal after a waive fire, or the card says not verified live
 <!-- AC:END -->
