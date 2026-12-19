@@ -1,6 +1,6 @@
 # sr-p5 T6 stretch 3: main plus all six bot fixes, 60,000 ticks, autoloot on
 
-> status: current, 2026-12-19 (card t6stretch3, TASK-75169). Follows [sr-p5-t6-stretch2.md](sr-p5-t6-stretch2.md) (three smaller red places). Headless d2d on the lab worker host, no game window, one d2d at a time, nice 19, nothing of anyone else touched, the fork not changed. Tags: V verified (journal, log or code read, said how), S secondary, U unverified.
+> status: current, 2026-12-19 (card t6stretch3, TASK-75169). Follows sr-p5-t6-stretch2.md (branch agent/t6stretch2, not merged yet) (three smaller red places). Headless d2d on the lab worker host, no game window, one d2d at a time, nice 19, nothing of anyone else touched, the fork not changed. Tags: V verified (journal, log or code read, said how), S secondary, U unverified.
 
 ## Verdict
 

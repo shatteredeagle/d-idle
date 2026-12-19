@@ -19,7 +19,7 @@ lane: next
 verified: U
 result: 'GREEN apart from the known 3-tick run-end save race: six same-seed headless runs (plain, twin, 8 ms delayed 15 min, one-core alone, one-core pair) identical for 382k records and 243 to 244 checkpoints through all five games; game 2 tick 1826 and tick 5455 guard fire both gone. Headless d2d, not the live game. docs/probes/sr-p5-t6-stretch3.md'
 evidence: 'det-st3 pair.sh s3 d2bot.s3 23 60000 40m 6 (PAR=1 AUTOLOOT=on DELAY_RUN=C DELAY_MS=8 PIN_RUN=D,E,F), d2ddet compare no filter, scratch tree origin/main + 6 branches'
-controls: TODO
+controls: "1 claim: same-seed determinism of the bot plus d2d on one build, one seed; 2 measured event: all six runs end exit 0 with the journal compared; 3 fresh Sorceress Dety, no setup writes; 4 free: no gear gate; 5 seed 23 only, n=1 per arm; 6 bot sha e74dd7299b572c67, P5 d2d f9178f4806ec; 7 virtual 60000 ticks, 40m wall cap, PAR=1, load under 8; 8 d2ddet compare, no filter; 9 free: the comparer is known to go red (stretch 2); 10 free: probe, a red pair gets a card text in the doc"
 owns:
   - "docs/probes/sr-p5-t6-stretch3.md"
 exclusive: []
