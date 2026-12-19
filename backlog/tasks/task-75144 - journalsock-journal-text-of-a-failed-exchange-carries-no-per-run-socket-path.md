@@ -25,6 +25,8 @@ exclusive: []
 contracts: []
 result: "merged, not verified live: a failed exchange's journal text masks the per-run socket path (<sock>), the error class stays; box 3 (d2ddet compare on a real pair) needs a lab run"
 evidence: "go test -count=1 -p 1 ./internal/d2dctl (TestJournalFailedExchangeHasNoSocketPath fails without the mask); GOOS=windows go vet ./internal/d2dctl"
+partial: true
+partial_reason: "box 3 needs a lab pair run with d2ddet compare"
 ---
 
 ## Description

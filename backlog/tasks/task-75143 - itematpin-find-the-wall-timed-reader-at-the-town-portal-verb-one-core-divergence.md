@@ -25,6 +25,8 @@ exclusive: []
 contracts: []
 result: "cause found by reading (U until a lab run): the guard of an action is registered by a goroutine (internal/bot/loop.go:426 go r.guard) racing the acting goroutine, so Pacer.Watch baselines last=p.cur at a scheduling-dependent tick and the guard poll (full state read) fires at different steps under one core; fix lies in internal/bot/loop.go, outside owns, card text in the report; journal gets D2DCTL_JOURNAL_CHAIN=1 for the caller chain"
 evidence: "internal/d2dctl/journal.go site(); go test -count=1 -p 1 ./internal/d2dctl with and without D2DCTL_JOURNAL_CHAIN=1; boxes 2 and 3 need the stretched one-core lab run"
+partial: true
+partial_reason: "the lab run (stretched one-core pair, d2ddet compare) was not done; the bot-side fix is outside this card owns"
 ---
 
 ## Description
