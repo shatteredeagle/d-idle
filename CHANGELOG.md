@@ -46,6 +46,10 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into srsessiontick <!--sg:agent/srsessiontick-->
+- Merge branch 'main' into scjournal <!--sg:agent/scjournal-->
+- Merge branch 'main' into sclockstep2 <!--sg:agent/sclockstep2-->
+- d2ddet: refuse empty, prefix and below-floor journals (exit 3); pair.sh keeps the real exit code and a port per run <!--sg:agent/scdetfloor-->
 - Merge branch 'main' into srfinish <!--sg:agent/srfinish-->
 - srt6rerun2: leakcheck and controls fix <!--sg:agent/srt6rerun2-->
 - Merge branch 'main' into brokeadmit <!--sg:agent/brokeadmit-->
