@@ -171,6 +171,7 @@
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
+| sorcarmordrop | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/tablecover_test.go`<br>`internal/combat/barbshouts_test.go` | - |
 | deathpause | proposed | - | `internal/bot/death.go`<br>`internal/bot/deathpause_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`data/darklaunch/bot.deathPauseResumeMin.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
@@ -228,6 +229,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- f9798b426 12-18 22:11 `Merge agent/sorcarmordrop: Merge branch 'main' into sorcarmordrop` (sorcarmordrop)
+- 8e0ec6d02 12-18 22:09 `Merge branch 'main' into sorcarmordrop` (-)
 - 40ab70979 12-18 21:56 `Merge agent/deathpause: Merge branch 'main' into deathpause` (deathpause)
 - e7db07862 12-18 21:55 `Merge branch 'main' into deathpause` (-)
 - 4aae08a76 12-18 21:39 `Merge agent/guardevidence: Merge branch 'main' into guardevidence` (guardevidence)
@@ -236,6 +239,4 @@
 - 9665e1bf3 12-18 21:35 `Merge branch 'main' into guardevidence` (-)
 - e0a529609 12-18 21:35 `Merge branch 'main' into leavetime` (-)
 - a228af53b 12-18 21:35 `Merge branch 'main' into lockstepclocks` (-)
-- 92c8e4f61 12-18 21:17 `Merge remote-tracking branch 'origin/main' into agent/guardevidence` (-)
-- 4fe294be5 12-18 21:08 `Merge origin/main into agent/leavetime` (-)
 <!-- statusgen:end -->
