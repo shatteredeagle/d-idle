@@ -54,7 +54,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-14 Proving Ground and lab | 151 | 118 | 1 | 0 | 25 | 0 | 5 | 78% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-22 Agency, ladder and epics | 53 | 26 | 1 | 0 | 5 | 0 | 16 | 49% | 2026-12-18 | 113 | TASK-75091 slecongate18, TASK-936 epic-act1, TASK-937 epic-act2 |
+| m-22 Agency, ladder and epics | 53 | 26 | 0 | 0 | 6 | 0 | 16 | 49% | 2026-12-18 | 113 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
 | m-23 Lab ops and tooling | 77 | 54 | 0 | 0 | 18 | 0 | 5 | 70% | 2026-12-18 | 10 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 100 | 88 | 0 | 0 | 11 | 0 | 0 | 88% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 13 | 0 | 15 | 55% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |

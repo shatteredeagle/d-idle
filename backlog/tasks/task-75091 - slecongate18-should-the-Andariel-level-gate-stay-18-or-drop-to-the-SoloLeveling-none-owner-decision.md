@@ -1,10 +1,13 @@
 ---
 id: TASK-75091
-title: 'slecongate18: should the Andariel level gate stay 18 or drop to the SoloLeveling none (owner decision)'
-status: In Progress
+title: >-
+  slecongate18: should the Andariel level gate stay 18 or drop to the
+  SoloLeveling none (owner decision)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:56:00Z'
+updated_date: '2026-12-19T02:23:00Z'
 labels:
   - bot
   - bot-fix
