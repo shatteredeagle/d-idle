@@ -1,6 +1,6 @@
 # Leaving devctl: ready card texts
 
-> status: current, 2026-12-19 (branch agent/devctlplan). Proposed card texts only: no card was created. Plan, table, sequence and decisions: [devctl-exit-plan-2026-12-19.md](devctl-exit-plan-2026-12-19.md). Lanes were checked with `python3 -I tools/lanes/check.py --lane-of <path>` for every path under "owns" (V, 2026-12-19). Keys were NOT checked for clashes across worktrees: check at filing.
+> status: current, 2026-12-19 (branch agent/devctlplan). Card texts; the cards were filed as Proposed backlog cards on 2026-12-19 (keys dx*, fk*), the cards are the order and these texts are the source. Plan, table, sequence and decisions: [devctl-exit-plan-2026-12-19.md](devctl-exit-plan-2026-12-19.md). Lanes were checked with `python3 -I tools/lanes/check.py --lane-of <path>` for every path under "owns" (V, 2026-12-19). Keys were NOT checked for clashes across worktrees: check at filing.
 
 How to read a card: **key**; title; lane label; owns; depends on; size (hours, S); model; acceptance criteria (AC); first safe step and off-switch where the card changes behaviour. Numbers in brackets are the position in the plan's sequence (section 5.1). NOW, GATE and WAIT as defined there.
 

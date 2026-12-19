@@ -1,6 +1,6 @@
 # Leaving devctl: how the fork and the bot follow the maintainer's plan
 
-> status: current, 2026-12-19 (owner-requested planning job, branch agent/devctlplan). Docs only: nothing built, run, pushed or posted; no backlog card, ADR or decision was created (the texts here are proposals). Card texts: [devctl-exit-cards-2026-12-19.md](devctl-exit-cards-2026-12-19.md). Consumers: the cards of that file, cut by the coordinator. Fork code is not in this repo (GPL); fork commits are cited by hash only and are on the fork's private remote per the records named.
+> status: current, 2026-12-19 (owner-requested planning job, branch agent/devctlplan). Docs only: nothing built, run, pushed or posted; the cards were filed as Proposed backlog cards on 2026-12-19 (keys dx*, fk*; see backlog/tasks, branch agent/dxcards); no ADR or decision was created (the texts here are proposals). Card texts: [devctl-exit-cards-2026-12-19.md](devctl-exit-cards-2026-12-19.md). Consumers: the cards of that file, cut by the coordinator. Fork code is not in this repo (GPL); fork commits are cited by hash only and are on the fork's private remote per the records named.
 
 Tags: **V** = read or run this session (what, said); **S** = taken from a record or inferred from code read, not run; **U** = not checked or cannot tell. Hours are my estimates (S) unless a record is named.
 
