@@ -26,6 +26,8 @@ owns:
   - "internal/d2dcombat/rig.go"
 exclusive: []
 contracts: []
+result: "Refactor, no behaviour change, not a live check: Pacer.C is now the Stepper interface (Step, Clock); *d2dctl.Client satisfies it (compile-time assertion); a fake-stepper test pins call order, chunk 1 vs 50 virtual time, restart carry and the error path with an injected sleep."
+evidence: "go test -p 1 of d2dinput, d2denv, d2dcombat, d2dctl green; GOOS=windows go vet of the three packages clean"
 ---
 
 ## Description
@@ -36,8 +38,8 @@ Plan item 3, NOW, 3 h, Sonnet. Core pacer files ride along. Off-switch: plain re
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Pacer.C becomes Stepper (Step(ctx,n), Clock(ctx)); *d2dctl.Client satisfies it by compile-time assertion; callers unchanged in behaviour
-- [ ] #2 a test fake stepper runs the same script with Chunk 1 and Chunk 50: same virtual time at every Sleep return, Watch and AfterGame callbacks in the same order and instants (at most one chunk late), the carry rule after a restart and the error path
-- [ ] #3 no wall-clock ceiling in the test (fake clock or injected sleep)
-- [ ] #4 result line says refactor, no behaviour change, not a live check
+- [x] #1 Pacer.C becomes Stepper (Step(ctx,n), Clock(ctx)); *d2dctl.Client satisfies it by compile-time assertion; callers unchanged in behaviour
+- [x] #2 a test fake stepper runs the same script with Chunk 1 and Chunk 50: same virtual time at every Sleep return, Watch and AfterGame callbacks in the same order and instants (at most one chunk late), the carry rule after a restart and the error path
+- [x] #3 no wall-clock ceiling in the test (fake clock or injected sleep)
+- [x] #4 result line says refactor, no behaviour change, not a live check
 <!-- AC:END -->
