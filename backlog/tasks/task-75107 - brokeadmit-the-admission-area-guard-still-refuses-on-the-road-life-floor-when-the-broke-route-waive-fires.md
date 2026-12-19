@@ -1,10 +1,13 @@
 ---
 id: TASK-75107
-title: 'brokeadmit: the admission area guard still refuses on the road life floor when the broke route waive fires'
-status: Proposed
+title: >-
+  brokeadmit: the admission area guard still refuses on the road life floor when
+  the broke route waive fires
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T05:51:00Z'
+updated_date: '2026-12-19T06:53:00Z'
 labels:
   - bot
   - bot-fix
