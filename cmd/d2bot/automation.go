@@ -88,12 +88,14 @@ func scanSaves(g *automation.Gate, dir string, now time.Time, log *slog.Logger) 
 }
 
 // watchFeats re-reads the hero's quest words (memory first, the save as the fallback) and records a new feat; when the set of
-// active automations changed it rebuilds the tuning so the knobs follow at once. Stops with ctx.
-func watchFeats(ctx context.Context, g *automation.Gate, rd *saveQuestReader, dir string, tuner *bot.Tuner, mode bot.Mode, ov map[string]float64, log *slog.Logger, every time.Duration) {
+// active automations changed it rebuilds the tuning so the knobs follow at once. It stops with ctx. Under a lockstep clock
+// (clock is a gameWatcher that accepts) the reading runs on the goroutine that steps the game, every `every` of virtual time,
+// registered before it returns (the first reading comes after the first interval, not at once): a wall ticker issued its
+// "dump quests" at a different tick each run and shifted the 200 ms quest cache of the acting goroutine, so two same-seed
+// runs diverged (docs/probes/sr-p5-t6-stretch2.md section 3). On a wall clock it reads at once and then on a goroutine ticker.
+func watchFeats(ctx context.Context, clock any, g *automation.Gate, rd *saveQuestReader, dir string, tuner *bot.Tuner, mode bot.Mode, ov map[string]float64, log *slog.Logger, every time.Duration) {
 	last := g.Signature()
-	tick := time.NewTicker(every)
-	defer tick.Stop()
-	for {
+	once := func() {
 		scanSaves(g, dir, time.Now(), log)
 		if _, err := g.Observe(rd.reader(), false, time.Now()); err != nil {
 			log.Warn("account feats", "err", err)
@@ -105,10 +107,28 @@ func watchFeats(ctx context.Context, g *automation.Gate, rd *saveQuestReader, di
 			}
 			log.Info("automation changed", "active", sig)
 		}
-		select {
-		case <-ctx.Done():
+	}
+	if w, ok := clock.(gameWatcher); ok {
+		if stop := w.Watch(every, func() {
+			if ctx.Err() == nil {
+				once()
+			}
+		}); stop != nil {
+			go func() { <-ctx.Done(); stop() }()
 			return
-		case <-tick.C:
 		}
 	}
+	go func() {
+		once()
+		tick := time.NewTicker(every)
+		defer tick.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-tick.C:
+			}
+			once()
+		}
+	}()
 }
