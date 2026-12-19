@@ -171,7 +171,6 @@
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
-| lockstepclocks | proposed | - | `internal/d2dsrc/items.go`<br>`internal/points/desk.go`<br>`internal/d2dctl/checkpoint.go`<br>`internal/d2dsrc/lockstepclocks_test.go`<br>`internal/points/desk_lockstep_test.go`<br>`internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_hash_test.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2denv/env.go`<br>`cmd/d2bot/pointswire.go` | - |
 | leavetime | proposed | - | `internal/combat/safety.go`<br>`internal/combat/safetyrule.go`<br>`internal/combat/fighter.go`<br>`internal/combat/classdata/profiles.json`<br>`internal/env/tuning_combat.go`<br>`internal/combat/leavetime_test.go`<br>`data/darklaunch/combat.leaveTime.json`<br>`docs/knobs.md`<br>`internal/combat/safetyrule_test.go` | - |
 | guardevidence | proposed | - | `internal/combat/evidence.go`<br>`internal/combat/guardevidence_test.go`<br>`internal/resource/castguard.go` | - |
 | deathpause | proposed | - | `internal/bot/death.go`<br>`internal/bot/deathpause_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`data/darklaunch/bot.deathPauseResumeMin.json` | - |

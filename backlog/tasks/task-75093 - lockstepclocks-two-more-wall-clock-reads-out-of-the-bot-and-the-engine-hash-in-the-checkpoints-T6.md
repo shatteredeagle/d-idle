@@ -1,10 +1,13 @@
 ---
 id: TASK-75093
-title: 'lockstepclocks: two more wall-clock reads out of the bot, and the engine hash in the checkpoints (T6)'
-status: Proposed
+title: >-
+  lockstepclocks: two more wall-clock reads out of the bot, and the engine hash
+  in the checkpoints (T6)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T21:03:00Z'
+updated_date: '2026-12-19T03:08:00Z'
 labels:
   - bot
   - bug
