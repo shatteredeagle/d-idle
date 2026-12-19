@@ -183,6 +183,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
+data/darklaunch/combat.leaveTime.json  credit-runner  leavetime
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
@@ -208,6 +209,7 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  leavetime
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
@@ -313,8 +315,14 @@ internal/combat/  credit-runner  portalfix
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
+internal/combat/classdata/profiles.json  credit-runner  leavetime
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/fighter.go  credit-runner  leavetime
+internal/combat/leavetime_test.go  credit-runner  leavetime
 internal/combat/mercfield.go  credit-runner  stage2
+internal/combat/safety.go  credit-runner  leavetime
+internal/combat/safetyrule.go  credit-runner  leavetime
+internal/combat/safetyrule_test.go  credit-runner  leavetime
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/checkpoint.go  credit-runner  lockstepclocks
@@ -341,6 +349,7 @@ internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
+internal/env/tuning_combat.go  credit-runner  leavetime
 internal/env/tuning_loot.go  credit-runner  potpack
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
