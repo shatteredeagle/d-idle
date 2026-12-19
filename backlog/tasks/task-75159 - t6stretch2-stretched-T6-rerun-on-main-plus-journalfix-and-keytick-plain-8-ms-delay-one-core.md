@@ -17,7 +17,7 @@ card: "t6stretch2"
 branch: agent/t6stretch2
 lane: next
 verified: U
-controls: TODO
+controls: "1 claim: same-seed runs on main+journalfix+keytick compare identical, label exploratory; 2 event: all 60000 ticks and 4 game boundaries or first divergence; 3 entry: fresh Sorceress Dety, seed 23, no setup writes; 4 gear: none set, autoloot on; 5 seeds: one seed, n=5 runs (A,B plain, C 8 ms delay, D,E one core); 6 code: bot dc130bd8 (throwaway merge of origin/main 3a38993fc, journalfix, keytick), d2d P5 f9178f48; 7 clock: 60000 ticks, nice 19, at most 2 d2d, PAR=2; 8 judge: d2ddet compare without -ignore, exit codes; 9 can fail: yes, four pairs failed; 10 rule: identical to the last record or first divergence reported"
 owns:
   - "docs/probes/sr-p5-t6-stretch2.md"
 exclusive: []
