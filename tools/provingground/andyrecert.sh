@@ -37,6 +37,8 @@
 #      stays and a WARN is printed). No zstd (ANDY_ZSTD overrides the name): files stay plain, one WARN. Readers: rowmetrics.py, levelfresh.sh report.
 #   andyrecert.sh compress DIR [--go]   the same for an old night (DIR = a night folder or one run folder); dry by default, --go does it.
 #      Only run folders whose RUN.txt already holds a final line are touched, so a run in flight is never compressed.
+# SLOT FOLDERS (card slotclean): after compress_run, run_one removes the run's pg-<id> slot folder (slotclean_run: only a final, judged, compressed run that nothing has open).
+#   andyrecert.sh slotclean DIR [--go]   the same for an old night; dry by default. ANDY_SLOTS_DIR overrides ~/d2d-lab/slots (tests).
 # Judge afterwards: tools/provingground/andyrecert.py report. Same rows may be re-run only on a spare seed (data/seeds/heldout.d/andyrecert.json).
 set -u
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo" || exit 2
@@ -99,6 +101,29 @@ compress_run() {
 		else rm -f "$f.zst"; echo "andyrecert: WARN: zstd failed for $f, kept plain" >&2; fi
 	done
 }
+# open_in DIR: prints a line when a process has DIR as its cwd or holds a file under it (a /proc scan; never lsof, it walks the wedged network mounts). ANDY_OPEN_CMD replaces it (tests).
+open_in() {
+	if [ -n "${ANDY_OPEN_CMD:-}" ]; then "$ANDY_OPEN_CMD" "$1"; return 0; fi
+	find /proc/[0-9]*/cwd /proc/[0-9]*/fd -maxdepth 1 -lname "$1*" 2>/dev/null | head -1
+}
+# slotclean_run DIR [dry]: remove the run's slot folder (pg-<12 hex of sha256 "row/class/seed">, made by d2scenario under ~/d2d-lab/slots/N)
+# only when the run is final, results.json and MANIFEST exist, no plain journal or bot log is left, and nothing has it open (open_in) and nothing in it changed for 10 min.
+# Evidence stays: the run folder under $out keeps RUN.txt, MANIFEST, the .zst files and results.json.
+slotclean_run() {
+	d=$1; dry=${2:-0}
+	final_p "$d" || { echo "slotclean: $d has no final RUN.txt line, skipped (run in flight?)" >&2; return 0; }
+	[ -e "$d/MANIFEST" ] && find "$d" -name results.json 2>/dev/null | grep -q . || { echo "slotclean: $d has no MANIFEST or results.json, skipped" >&2; return 0; }
+	[ -z "$(find "$d" -type f \( -name '*.jnl' -o -name '*.bot.log' \) 2>/dev/null | head -1)" ] || { echo "slotclean: $d still holds plain journals, skipped" >&2; return 0; }
+	srow=$(sed -n 's/^row \(.*\) class .* seed .*/\1/p' "$d/RUN.txt" | head -1); scls=$(sed -n 's/^row .* class \(.*\) seed .*/\1/p' "$d/RUN.txt" | head -1); sseed=$(sed -n 's/^row .* seed \(.*\)/\1/p' "$d/RUN.txt" | head -1)
+	[ -n "$srow" ] && [ -n "$scls" ] && [ -n "$sseed" ] || { echo "slotclean: $d RUN.txt has no row line, skipped" >&2; return 0; }
+	sid=pg-$(printf '%s' "$srow/$scls/$sseed" | sha256sum | cut -c1-12)
+	for w in "${ANDY_SLOTS_DIR:-$HOME/d2d-lab/slots}"/*/"$sid"; do
+		[ -d "$w" ] || continue
+		if [ -n "$(open_in "$w")" ]; then echo "slotclean: $w is open, skipped" >&2; continue; fi
+		if [ -n "$(find "$w" -type f -mmin "-${ANDY_SLOT_IDLE_MIN:-10}" 2>/dev/null | head -1)" ]; then echo "slotclean: $w changed in the last ${ANDY_SLOT_IDLE_MIN:-10} min, skipped" >&2; continue; fi
+		if [ "$dry" = 1 ]; then echo "would remove $w"; else rm -rf "$w" && echo "removed $w"; fi
+	done
+}
 run_one() {
 	row=$1; cls=$2; seed=$3
 	echo "$cls $seed" | unregistered >&2 || return 2
@@ -129,6 +154,7 @@ run_one() {
 	fi
 	rm -rf "$W/snaps" "$W/pg"
 	compress_run "$W"
+	slotclean_run "$W"
 	return $rc
 }
 # 0 while the breaker is open: the last ANDY_BREAKER_N runs of all slots were fast failures (see the header)
@@ -172,6 +198,11 @@ compress)
 	dry=1; [ "${2:-}" = --go ] && dry=0
 	if [ -e "$1/RUN.txt" ]; then compress_run "$1" $dry; else for r in "$1"/*/; do [ -e "$r/RUN.txt" ] && compress_run "${r%/}" $dry; done; fi
 	[ "$dry" = 0 ] || echo "dry run: nothing changed (add --go to compress)"; exit 0 ;;
+slotclean)
+	shift; [ -d "${1:-}" ] || { echo "usage: andyrecert.sh slotclean DIR [--go]" >&2; exit 2; }
+	dry=1; [ "${2:-}" = --go ] && dry=0
+	if [ -e "$1/RUN.txt" ]; then slotclean_run "$1" $dry; else for r in "$1"/*/; do [ -e "$r/RUN.txt" ] && slotclean_run "${r%/}" $dry; done; fi
+	[ "$dry" = 0 ] || echo "dry run: nothing changed (add --go to remove)"; exit 0 ;;
 drain)
 	dry=0; [ "${2:-}" = --dry ] && dry=1; [ "$dry" = 1 ] && trap "" PIPE
 	long_check || exit 2
@@ -194,7 +225,7 @@ drain)
 			[ -n "$got" ] || { [ -z "${refused:-}" ] || echo "slot $1: REFUSED to start $refused (it would be cut by the window)"; return 0; }
 			tapskip_for "${got##* }" || return 2
 			if [ "$dry" = 1 ]; then echo "slot $1 would run $got ($left min left) tapskip ${tapskip:-default(2)}"; sleep 0; else echo "slot $1: $got"; run_one $got; fi
-			[ "$dry" = 1 ] && { rmdir "$out/${got%% *}-${got##* }.claim"; return 0; }
+			[ "$dry" = 1 ] && return 0 # the claim stays until every slot has listed (card drainflake): a late slot must not re-claim this seed
 			rmdir "$out/${got%% *}-${got##* }.claim"
 		done
 	}
@@ -203,6 +234,8 @@ drain)
 	[ "$dry" = 0 ] || echo "engine: ${PG_D2D_BIN:-NONE (set PG_D2D_BIN)} (pin $pin)"
 	if [ "$dry" = 0 ]; then case ${PG_D2D_BIN:-} in *"$pin"*) ;; *) echo "andyrecert: PG_D2D_BIN must name a build of $pin" >&2; exit 2 ;; esac; fi
 	for i in $(seq 1 "${ANDY_SLOTS:-6}"); do slot $i & done
-	wait ;;
+	wait
+	[ "$dry" = 0 ] || rmdir "$out"/*.claim 2>/dev/null
+	exit 0 ;;
 *) sed -n 2,9p "$0"; exit 2 ;;
 esac

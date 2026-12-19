@@ -1,0 +1,10 @@
+{
+ "name": "route.brokeWaiveMin",
+ "built_by": "brokeroute",
+ "dark_since": "2026-12-18",
+ "why_off": "With N above 0 a hero that cannot pay a portal scroll enters a road (Underground Passage, Act 2 dungeons) without one after N virtual minutes at one clvl, so a death there has no portal as the way out; main keeps today's refusal until a paired earned run shows the waiver ends the stall without more deaths.",
+ "enable_criteria": "A paired earned arm on a seed that hits the deadlock (GA6188-like: clvl 20, gold under the scroll price, no scroll, level step blocked for the portal): N 30 against N 0, the treatment levels past the stall and its deaths and scroll gold are not worse",
+ "owner": "coordinator",
+ "status": "by_design",
+ "note": "by_design: a treatment arm of a paired earned run on a deadlock seed; the coordinator decides after the runs, no sandbox flip window. Card brokeroute (TASK-75103). Offline tests only (TestBrokeRouteWaiver, both builds, both guard paths)."
+}

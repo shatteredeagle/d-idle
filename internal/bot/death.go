@@ -195,6 +195,9 @@ func (r *Runner) deathPolicy(now time.Time, rec *recovery) {
 		r.mu.Lock()
 		if r.goal != nil && !r.selfStop {
 			r.paused, r.selfStop, r.message = true, true, msg
+			if m := t.DeathPauseResumeMin; m > 0 { // [dark-launch] 0 = wait for a Resume, as before
+				r.autoResumeAt = r.e.Clock.Now().Add(time.Duration(m) * time.Minute)
+			}
 			r.mu.Unlock()
 			r.e.Log.Error("paused after too many deaths", "lastHour", lastHour)
 			r.emit(goals.Event{Type: goals.EvError, Message: msg})

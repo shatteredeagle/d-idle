@@ -1,0 +1,10 @@
+{
+ "name": "bot.castGuardMode",
+ "built_by": "guardone (agent/guardone)",
+ "dark_since": "2026-12-18",
+ "why_off": "A safety line: it changes which portal casts are refused in a fight. The offline replay of 641 deaths (docs/probes/safereplay-2026-12-18.md) shows the shipped damage rule predicting about 600 times the observed loss, so it refuses by construction; the replacement (count rule, or no guard) has no earned arm yet.",
+ "enable_criteria": "Paired earned arms (Sorceress and Paladin, 6 fresh seeds each, expect_label Earned, writes after start 0) at mode 0 (today), 2 (guard off) and 3 (the estimator): deaths per 100 game minutes at 3 not higher than at 0, no more deaths during a cast, and the early and crowd portals fire against one or two adjacent monsters; then set the default to the winning mode.",
+ "owner": "coordinator",
+ "status": "by_design",
+ "note": "by_design: a treatment arm of paired earned rows; the coordinator decides after the runs, no sandbox flip window."
+}

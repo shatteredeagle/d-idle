@@ -23,7 +23,7 @@ func TestFillAndarielPlan(t *testing.T) {
 		class                         d2.Class
 		level, merc, potions, antidot int
 	}{
-		{d2.Sorceress, 18, 18, 1, 0},
+		{d2.Sorceress, 1, 1, 1, 0}, // level gate none since card slecongate18 (level 1); the floor knobs still hold the wall
 		{d2.Barbarian, 16, 15, 6, 3},
 	} {
 		var w task.World
