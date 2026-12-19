@@ -17,7 +17,9 @@ card: "srt6rerun2"
 branch: agent/srt6rerun2
 lane: next
 verified: U
-controls: TODO
+controls: "n/a: probe re-run, see the doc: one build, one seed, one host, headless"
+result: "T6 GREEN on main: five same-seed headless runs (seed 23, 12,000 ticks) identical at 49 checkpoints incl. engine hash to tick 12252; only the run-end save tick differs (goroutine race after the stop). tipMaxAge is a real remaining wall read; LinkIdle is off by default. Verified headless on the P5 d2d, not in the live game."
+evidence: "docs/probes/sr-p5-t6-rerun2.md; run dir det-p7 on the worker host: pair.sh p7 d2bot.p7 23 12000 PAR=3, d2ddet compare -ignore state"
 owns:
   - "docs/probes/sr-p5-t6-rerun2.md"
 exclusive: []
@@ -32,7 +34,7 @@ Follows docs/probes/sr-p5-t6-rerun.md. Docs only in the repo; runs headless on t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 five same-seed headless runs (seed 23, 12,000 ticks, d2ddet compare -ignore state) on origin/main with lockstepclocks: verdict green or red with the first divergence tick and cause
-- [ ] #2 if red: the first differing command and its source file:line, as card text for the bot lane; if green: the engine hash equal at every checkpoint
-- [ ] #3 run-end save divergence (ticks 12151-12172) and the unhit wall reads tipMaxAge and LinkIdle: read and classified
+- [x] #1 five same-seed headless runs (seed 23, 12,000 ticks, d2ddet compare -ignore state) on origin/main with lockstepclocks: verdict green or red with the first divergence tick and cause
+- [x] #2 if red: the first differing command and its source file:line, as card text for the bot lane; if green: the engine hash equal at every checkpoint
+- [x] #3 run-end save divergence (ticks 12151-12172) and the unhit wall reads tipMaxAge and LinkIdle: read and classified
 <!-- AC:END -->
