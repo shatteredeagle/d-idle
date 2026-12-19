@@ -33,7 +33,7 @@ Fable review F1: the green T6 ran 13-15 s wall in Blood Moor at clvl 2 with auto
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 D2DCTL_DELAY_MS sleeps that long after every exchange, off by default, unit test with a fake clock
-- [ ] #2 five same-seed runs, 60000 ticks, autoloot on, one run with the delay set so it lasts over 10 wall minutes, one pinned to one core: identical checkpoints or the first divergence named with file and line
-- [ ] #3 the record says which bot activities the run contained (areas, deaths, town trips, link waits), from the logs
+- [x] #1 D2DCTL_DELAY_MS sleeps that long after every exchange, off by default, unit test with a fake clock
+- [x] #2 five same-seed runs, 60000 ticks, autoloot on, one run with the delay set so it lasts over 10 wall minutes, one pinned to one core: identical checkpoints or the first divergence named with file and line
+- [x] #3 the record says which bot activities the run contained (areas, deaths, town trips, link waits), from the logs
 <!-- AC:END -->
