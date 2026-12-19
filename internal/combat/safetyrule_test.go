@@ -18,7 +18,8 @@ func TestSafetyRulePortalFirst(t *testing.T) {
 	if barb == nil || barb.CrowdN != 4 || barb.CrowdPortalPct != 45 {
 		t.Fatalf("barbarian safety rule %+v", barb)
 	}
-	if ProfileFor(d2.Sorceress, "cold").Safety != nil {
+	// the Sorceress row carries only the leave-time fields (card leavetime), no crowd numbers
+	if r := ProfileFor(d2.Sorceress, "cold").Safety; r != nil && (r.CrowdN != 0 || r.CrowdPortalPct != 0) {
 		t.Fatal("the Sorceress profile must keep the knobs")
 	}
 	other := &SafetyRule{CrowdN: 4, CrowdPortalPct: 45, Source: "U test"} // a second class with the same block

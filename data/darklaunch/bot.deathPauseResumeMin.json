@@ -1,0 +1,10 @@
+{
+ "name": "bot.deathPauseResumeMin",
+ "built_by": "deathpause (agent/deathpause)",
+ "dark_since": "2026-12-18",
+ "why_off": "ADR 0034 says d.idle never waits, but the death-rate pause (bot.pauseDeathsPerHour) asks the player to look at the death log; whether an unattended run should resume by itself is the owner's call, so the default keeps today's behaviour.",
+ "enable_criteria": "An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause.",
+ "owner": "coordinator",
+ "status": "by_design",
+ "note": "by_design: a treatment arm of paired runs; the coordinator decides after the runs, no sandbox flip window."
+}

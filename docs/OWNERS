@@ -312,9 +312,12 @@ internal/combat/  credit-runner  portalfix
 internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
+internal/combat/barbshouts_test.go  credit-runner  sorcarmordrop
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/classdata/profiles.json  credit-runner  sorcarmordrop
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
+internal/combat/tablecover_test.go  credit-runner  sorcarmordrop
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
@@ -352,8 +355,6 @@ internal/loot/potionplan.go  credit-runner  potpack
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
-internal/plandata/actgates.json  credit-runner  slecongate18
-internal/plandata/actgates_test.go  credit-runner  slecongate18
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
@@ -386,6 +387,10 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
+tools/night-precheck.sh  credit-runner  nightpin
+tools/night-precheck_test.sh  credit-runner  nightpin
+tools/night.sh  credit-runner  nightpin
+tools/night_test.sh  credit-runner  nightpin
 tools/provingground/andyrecert.sh  credit-runner  slotclean
 tools/provingground/andyrecert_drain_test.sh  credit-runner  slotclean
 tools/provingground/golden/  credit-runner  mercplayer
