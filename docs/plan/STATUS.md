@@ -201,7 +201,7 @@
 | drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
 | guardreg | proposed | - | `internal/bot/loop.go`<br>`internal/bot/loop_test.go` | - |
 | bosstry | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
-| t6stretch2 | proposed | - | `docs/probes/sr-p5-t6-stretch2.md` | - |
+| t6stretch2 | queued | - | `docs/probes/sr-p5-t6-stretch2.md` | - |
 | brokeboard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
 | waitpoll | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go` | - |
 | yieldclock | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/yield.go` | - |

@@ -1,7 +1,7 @@
 ---
 id: TASK-75159
 title: 't6stretch2: stretched T6 rerun on main plus journalfix and keytick (plain, 8 ms delay, one core)'
-status: Proposed
+status: Queued
 assignee:
   - live-agent
 created_date: '2026-12-19T21:27:00Z'
@@ -22,6 +22,7 @@ owns:
   - "docs/probes/sr-p5-t6-stretch2.md"
 exclusive: []
 contracts: []
+updated_date: '2026-12-19 23:42'
 ---
 
 ## Description
