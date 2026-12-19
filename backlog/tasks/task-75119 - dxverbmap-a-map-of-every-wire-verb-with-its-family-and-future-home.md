@@ -22,6 +22,8 @@ owns:
   - "data/d2dverbs/verbs.json"
   - "internal/d2dctl/verbmap_test.go"
 exclusive: []
+result: "131 verbs mapped: 105 shipped (gate none or an app-preset flag), 26 lab-only (--lab-verbs, --lockstep, --respec-verb), 13 with no caller outside internal/d2dctl (callers 0). Verified offline (source read only, no game); gates and homes are S, not checked against a deployed binary (card dxwirelive). No behaviour change."
+evidence: "go test -p 1 ./internal/d2dctl -run TestVerbMap (and with -update); GOOS=windows go vet ./internal/d2dctl; a bogus row and a deleted row both fail naming the verb"
 contracts: []
 ---
 
