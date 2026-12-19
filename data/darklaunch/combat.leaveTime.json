@@ -1,0 +1,10 @@
+{
+ "name": "combat.leaveTime",
+ "built_by": "leavetime (agent/leavetime)",
+ "dark_since": "2026-12-18",
+ "why_off": "A safety line: it opens the town portal on time left (life over the recent loss rate against the profile's trip time plus margin), also on a walking leg, and the curse retreat asks the cast guard first. It changes when the hero leaves a fight and which potion it drinks; the replay (docs/probes/safereplay-2026-12-18.md) motivates it but no earned arm has run it.",
+ "enable_criteria": "Paired earned arms (Sorceress and Paladin, same pin and seeds, expect_label Earned, writes after start 0) at combat.leaveTime 0 and 1, with bot.castGuardMode 3 in both: deaths per 100 game minutes at 1 not higher than at 0, fewer deaths while moving with no fight, and no rise in portal trips that start with more than 50 percent life; then set the default to 1.",
+ "owner": "coordinator",
+ "status": "by_design",
+ "note": "by_design: a treatment arm of paired earned rows; the coordinator decides after the runs, no sandbox flip window."
+}
