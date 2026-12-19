@@ -79,6 +79,10 @@ python3 -I tools/contracts/test_check.py >/dev/null 2>&1 || bad "tools/contracts
 python3 -I data/seeds/check.py || fail=1
 python3 -I data/seeds/test_check.py >/dev/null 2>&1 || bad "data/seeds/test_check.py"
 
+# --- config pin: release/gates.json config_hash must equal `go run ./cmd/effcfg --app` (FAIL on main, FAIL on a branch that changes code or data, WARN otherwise; tools/ci/cfgpin_check.sh) ---
+nice -n 19 bash tools/ci/cfgpin_check.sh || fail=1
+bash tools/ci/test_cfgpin_check.sh >/dev/null 2>&1 || bad "tools/ci/test_cfgpin_check.sh"
+
 # --- branch ownership: changed files inside the card's owns:, ADR/decisions/GLOSSARY only with allow-adr (tools/ci/ownscheck.py) ---
 # Owns findings and the ADR guard both fail (the 2026-12-01 rollout window has ended; the flag below is a no-op). main and non-agent branches are skipped.
 python3 -I tools/ci/ownscheck.py --warn-owns-until 2026-12-01 || fail=1

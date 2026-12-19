@@ -17,10 +17,13 @@ card: "cfgpincheck"
 branch: agent/cfgpincheck
 lane: next
 verified: U
+result: "merged, not verified live. Chose the check (not a generated file): tools/ci/cfgpin_check.sh in check.sh --hygiene-only. FAIL on main; on a branch FAIL when the diff touches internal/, data/, cmd/effcfg/ or release/, else WARN. Pin bumped once to 4e9695111314 (gates.json ride-along allowed by the coordinator). It goes stale with every knob default, so a branch that changes one must bump it in the same commit."
+evidence: "bash tools/ci/test_cfgpin_check.sh: 6 ok (fake effcfg). go run ./cmd/effcfg --app hash 4e9695111314 equals release/gates.json. The night scripts carry their own pin (card nightpin, 4e9695111314 at the time) and are not checked here."
 owns:
   - "tools/ci/check.sh"
   - "tools/ci/cfgpin_check.sh"
   - "tools/ci/test_cfgpin_check.sh"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
@@ -33,5 +36,5 @@ Review (docs/probes/project-review-2026-12-18.md Q1-3) card 8, now proven: cfgpi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 check compares hash, fake-effcfg test, bump the two pins once
+- [x] #1 check compares hash, fake-effcfg test, bump the two pins once
 <!-- AC:END -->
