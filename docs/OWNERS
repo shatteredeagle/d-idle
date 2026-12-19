@@ -347,7 +347,6 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
-internal/d2dcombat/rig.go  credit-runner  dxstepper
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal.go  credit-runner  itematpin
 internal/d2dctl/journal.go  credit-runner  journalsock
@@ -363,13 +362,9 @@ internal/d2dctl/verbs.go  credit-runner  readlean
 internal/d2dctl/wire_input_test.go  credit-runner  dxwirepin3
 internal/d2dctl/wire_reads_test.go  credit-runner  dxwirepin2
 internal/d2dctl/wire_vault_test.go  credit-runner  dxwirepin4
-internal/d2denv/env.go  credit-runner  dxstepper
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
-internal/d2denv/freeze.go  credit-runner  dxstepper
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/  credit-runner  keytick
-internal/d2dinput/pacer.go  credit-runner  dxstepper
-internal/d2dinput/pacer_test.go  credit-runner  dxstepper
 internal/d2dsrc/cursor.go  credit-runner  readlean
 internal/d2dsrc/items.go  credit-runner  readlean
 internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
@@ -406,8 +401,6 @@ internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
-internal/questboard/auto.go  credit-runner  retrycaplab
-internal/questboard/auto_test.go  credit-runner  retrycaplab
 internal/resource  credit-runner  stage2
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
