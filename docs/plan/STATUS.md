@@ -168,10 +168,10 @@
 | safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
+| nightpin | in-progress | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
-| slecongate18 | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -228,14 +228,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- b07c26b89 12-18 16:08 `Merge agent/board-1218s: Merge branch 'main' into board-1218s` (board-1218s)
-- fcdaa1612 12-18 16:08 `Merge agent/board-1218r: Merge branch 'main' into board-1218r` (board-1218r)
-- 5b304ea1b 12-18 16:06 `Merge branch 'main' into board-1218s` (-)
-- ca4d3a4aa 12-18 16:06 `Merge branch 'main' into board-1218r` (-)
-- f14cd4e6e 12-18 16:04 `Merge agent/boardsweep: Merge branch 'main' into boardsweep` (boardsweep)
-- 7a52020db 12-18 16:04 `Merge agent/sleconrec: Merge branch 'main' into sleconrec` (sleconrec)
-- ecf4df54a 12-18 16:04 `Merge agent/kitbuygold: Merge branch 'main' into kitbuygold` (kitbuygold)
-- c57af63c5 12-18 16:03 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
-- 79893158e 12-18 16:03 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
-- 173ab8501 12-18 15:56 `Merge branch 'main' into boardsweep` (-)
+- 1e894614d 12-18 22:42 `Merge agent/slotclean: Merge branch 'main' into slotclean` (slotclean)
+- bd24037a4 12-18 22:39 `Merge branch 'main' into slotclean` (-)
+- e96166797 12-18 22:28 `Merge agent/andyretry: Merge branch 'main' into andyretry` (andyretry)
+- a261a5ab8 12-18 22:26 `Merge branch 'main' into andyretry` (-)
+- 385f804c3 12-18 22:21 `Merge agent/nightpin: Merge branch 'main' into nightpin` (nightpin)
+- 4d7b7876c 12-18 22:19 `Merge branch 'main' into nightpin` (-)
+- f9798b426 12-18 22:11 `Merge agent/sorcarmordrop: Merge branch 'main' into sorcarmordrop` (sorcarmordrop)
+- 813dea6ca 12-18 22:10 `Merge origin/main into agent/nightpin` (-)
+- 8e0ec6d02 12-18 22:09 `Merge branch 'main' into sorcarmordrop` (-)
+- 40ab70979 12-18 21:56 `Merge agent/deathpause: Merge branch 'main' into deathpause` (deathpause)
 <!-- statusgen:end -->

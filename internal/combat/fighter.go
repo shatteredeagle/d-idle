@@ -154,6 +154,8 @@ type Fighter struct {
 	statsFn          func(uint32) (d2.Stats, error) // test seam; nil = e.Read.UnitStats
 	skipWhy          string                         // last skipped-drink reason logged (noteDrinkSkip)
 	skipAt           time.Time
+	leaveMu          sync.Mutex           // guards leaveTrail (card leavetime)
+	leaveTrail       []lifeSample         // life samples of the last leaveWindow while combat.leaveTime is on
 	portalBackoff    time.Time            // no TownPortal safety action before this (diagMu)
 	packDrinkBackoff time.Time            // no pack drink before this (packdrink.go, diagMu)
 	evidAt           map[string]time.Time // last evidence line per rule and outcome (evidence.go, diagMu)
@@ -328,8 +330,9 @@ func (f *Fighter) safety(snap *d2.Snapshot) SafetyAction {
 		RejuvReady: ready(PotionRejuv, t.RejuvGapMs),
 		Tune:       t,
 	}
-	in.Tune = f.safetyRule(f.profileFor(p)).apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
-	in.Tune.DrinkManaPct = 0                               // the mana potion is the resource policy's call (below), not Decide's
+	prof := f.profileFor(p)
+	in.Tune = f.safetyRule(prof).apply(in.Tune) // the profile's crowd numbers (safetyrule.go), before the lines below read them
+	in.Tune.DrinkManaPct = 0                    // the mana potion is the resource policy's call (below), not Decide's
 	hs := Hostiles(snap, f.hostileCtx(p))
 	for _, h := range hs {
 		if h.Dist <= float64(t.FightRadius) {
@@ -362,7 +365,12 @@ func (f *Fighter) safety(snap *d2.Snapshot) SafetyAction {
 	if snap.Inventory != nil && !f.portalBackedOff() && !f.staged.Load() {
 		in.HasPortal = f.portalItem(snap) != nil
 	}
-	a := Decide(in)
+	if t.LeaveTime != 0 {
+		in.LeaveNeedSec = f.safetyRule(prof).leaveNeedSec()
+		in.LeaveLossPerSec = f.lifeLossRate(p, now, f.safetyRule(prof).leaveMinSpanOf())
+		in.Hostile = len(hs) > 0
+	}
+	a := leaveTimeDecide(in, Decide(in))
 	if a != SafetyNone && in.Danger.Known && int(in.Danger.Score*100) >= t.DangerDrinkAt && t.DangerScore != 0 {
 		f.info("danger score", "score", int(in.Danger.Score*100), "damage", int(in.Danger.Damage), "headroom", int(in.Danger.Headroom), "hostiles", in.Danger.Hostiles, "action", a.String())
 	}
@@ -395,6 +403,11 @@ func (f *Fighter) safety(snap *d2.Snapshot) SafetyAction {
 		case in.Belt.Count(PotionRejuv) > 0 && in.RejuvReady:
 			return DrinkRejuv
 		case in.Belt.Count(PotionHealing)+in.Belt.Count(PotionRejuv) == 0 && in.HasPortal:
+			// card leavetime: the cast goes through the guard and its one waiver; exposed, the fight goes on (a pack potion
+			// below combat.packDrinkPct was already asked for above, packDrinkWanted)
+			if t.LeaveTime != 0 && in.exposedCast() {
+				break
+			}
 			return TownPortal
 		}
 	}
@@ -1294,4 +1307,18 @@ func (f *Fighter) noteCastRefused(why string, in SafetyInput) {
 	f.skipWhy, f.skipAt = why, now
 	f.diagMu.Unlock()
 	f.log().Info(fmt.Sprintf("%s life=%d%% mode=%d", why, pct(in.Life, in.Max), in.CastGuard.Mode))
+}
+
+// lifeLossRate records the life of this snapshot and returns the recent loss per second (card leavetime). The trail is
+// cleared in town, where the life jumps.
+func (f *Fighter) lifeLossRate(p *d2.Player, now time.Time, minSpan time.Duration) float64 {
+	f.leaveMu.Lock()
+	defer f.leaveMu.Unlock()
+	if p.InTown() {
+		f.leaveTrail = f.leaveTrail[:0]
+		return 0
+	}
+	var rate float64
+	f.leaveTrail, rate = lifeTrailAdd(f.leaveTrail, now, p.Life, minSpan)
+	return rate
 }
