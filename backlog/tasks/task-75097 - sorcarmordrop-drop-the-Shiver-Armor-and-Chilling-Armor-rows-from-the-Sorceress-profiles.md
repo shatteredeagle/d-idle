@@ -1,10 +1,13 @@
 ---
 id: TASK-75097
-title: 'sorcarmordrop: drop the Shiver Armor and Chilling Armor rows from the Sorceress profiles'
-status: Proposed
+title: >-
+  sorcarmordrop: drop the Shiver Armor and Chilling Armor rows from the
+  Sorceress profiles
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:07:00Z'
+updated_date: '2026-12-19T03:33:00Z'
 labels:
   - bot
   - chore
