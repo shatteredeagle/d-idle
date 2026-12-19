@@ -17,6 +17,8 @@ card: "srfinish"
 branch: agent/srfinish
 lane: next
 verified: U
+result: "T4 day 2 GREEN (headless, not in the live game): all world-tier (5 procs) and session-tier (3 procs) hashes and event files equal day one. Status line and re-run 2 run-end range corrected (save 12300 to 12363, D and E differ). Issue draft written, DRAFT, not posted."
+evidence: "docs/probes/sr-p5-t4-day2.md; sha256sum of all H and event files in the lab run dir; grep save in det-p7 journals"
 controls: TODO
 owns:
   - "docs/probes/sr-p5-opus-review.md"
@@ -36,7 +38,7 @@ From docs/probes/sr-p5-opus-review.md (Opus review 2026-12-19). Nothing is poste
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 T4 second day run (about 15 min, no build) recorded in docs/probes/sr-p5-t4-day2.md with the verdict
-- [ ] #2 sr-p5-proof status line corrected (T6 no longer red; camera-smoothing cause dropped) and the re-run 2 run-end range corrected to ticks 12300-12363 with D and E differing; the Opus review doc cherry-picked from agent/srreview commit 1dcf9f37c
-- [ ] #3 docs/upstream/scenariorunner-issue-draft.md: one-page issue draft with the engine-only claim of the Opus review (T7 and T6 and the bot left out), marked DRAFT, not posted
+- [x] #1 T4 second day run (about 15 min, no build) recorded in docs/probes/sr-p5-t4-day2.md with the verdict
+- [x] #2 sr-p5-proof status line corrected (T6 no longer red; camera-smoothing cause dropped) and the re-run 2 run-end range corrected to ticks 12300-12363 with D and E differing; the Opus review doc cherry-picked from agent/srreview commit 1dcf9f37c
+- [x] #3 docs/upstream/scenariorunner-issue-draft.md: one-page issue draft with the engine-only claim of the Opus review (T7 and T6 and the bot left out), marked DRAFT, not posted
 <!-- AC:END -->

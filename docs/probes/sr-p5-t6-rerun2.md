@@ -6,7 +6,7 @@
 
 **GREEN for the gate: five same-seed full-bot runs on main are identical to 12,000 virtual ticks.** All four pairs (A vs B, C, D, E) with `d2ddet compare -ignore state` are identical for 67,343 to 67,406 records and **49 equal checkpoints, last equal checkpoint tick 12252** (V, `p7.out` and a re-run of the compare by hand). The checkpoints include the engine's own state hash (journal header `verbs=...;hash`, V), so the engine was in the same state wherever the bot's commands were equal. Re-run 1's two bot-side wall reads (`presets` age, `Desk.fresh` poll) are gone on main: the first point spend (`skillpt 2` tick 4200) and the stat spends (4351, 4427, ...) are at the same ticks in all five runs (V, `grep -P 'cmd (skillpt|stat)'` md5 equal in all five), and the `items` tooltip reads are at the same eleven ticks in all five (V: 0, 5, 1839, 4244, 4288, 4338, 7431, 8297, 8389, 9889, 12035).
 
-What is still not identical (V): the run end. After the soak stop fires, each run issues `save` at a different tick (12300 to 12321), see section 3. It is after the 12,000 ticks of the gate and after the last equal checkpoint, so it does not change the verdict, but "identical to the end of the journal" is not true yet.
+What is still not identical (V): the run end. After the soak stop fires, each run issues `save` at a different tick (12300 to 12363: C 12300, B 12312, A 12318, E 12342, D 12363; V, grep of `save` in the five journals, corrected 2026-12-19 after the Opus review), see section 3. It is after the 12,000 ticks of the gate and after the last equal checkpoint, so it does not change the verdict, but "identical to the end of the journal" is not true yet.
 
 Limits (V that it is one build, one seed, one host, one day): `-ignore state` as in the first T6 (the tick-15 `state` reply differs in every pair for non-bot-read fields, sr-p5-t6-divergence.md section c; without it all pairs differ at record 73); the engine hash being really present in each checkpoint is S (the header lists the verb, and the verb is optional: an `err` reply would silently drop it, `internal/d2dctl/journal.go:81`; the journal keeps only the digest, not the reply).
 
@@ -29,7 +29,7 @@ for x in B C D E; do ./d2ddet compare p7-A.jnl p7-$x.jnl -ignore state; done
 | A vs B | identical 67,385 records, 49 equal checkpoints (to tick 12252); then A `step 3` (tick 12315) vs B `save` (tick 12312) |
 | A vs C | identical 67,343 records, 49 equal checkpoints; A `step 3` (12303) vs C `save` (12300) |
 | A vs D | identical 67,406 records, 49 equal checkpoints; A `save` (12318) vs D `step 3` (12321) |
-| A vs E | same as A vs D (D and E are identical to each other up to there) |
+| A vs E | identical 49 equal checkpoints; ends at the run-end `save` too (E `save` is at 12342; D and E are NOT identical to each other there) |
 
 d2ddet calls all four "COMMAND differs with identical state so far: BOT-SIDE". All of it is the end of the run.
 
@@ -37,11 +37,11 @@ d2ddet calls all four "COMMAND differs with identical state so far: BOT-SIDE". A
 
 Not needed for the gate (green). Optional follow-up card, only if the owner wants the journals identical to the very end (not needed for the T6 gate as written): see the end of section 3.
 
-## 3. The run-end `save` divergence (ticks 12151 to 12172 in re-run 1, 12300 to 12321 here) (classified)
+## 3. The run-end `save` divergence (ticks 12151 to 12172 in re-run 1, 12300 to 12363 here) (classified)
 
 Classification: a race between two goroutines after the stop, bot-side, wall-timed, and it changes no command before the stop. It is not one of the earlier sources and not the engine.
 
-- Mechanism (V, read in the code at this tip): `cmd/d2bot/d2dbackend.go:560` registers `be.Clock.StopAfter(h, ...)`; the stop fires on the stepping goroutine after the first lockstep sleep that passes t0+12,000 ticks (`internal/d2denv/env.go:387` to 397, so a function of ticks, B3 fix). Its function only logs `virtual run length reached` and calls `cancel()`. The bot's other goroutines keep running and keep stepping (`step 3` every 3 ticks) until the run's shutdown path, which on wall time reaches `sd.leave` (`d2dbackend.go:655` to 662) and sends `save` through `cy.LeaveGame`. So the tick at which `save` lands is how many 3-tick steps the main loop completes between the cancel and the leave, which depends on wall-time scheduling. In the five runs `save` is at tick 12318 (A), 12312 (B), 12300 (C), and D and E are 3 ticks after A at the point where A saves (the A-vs-D compare shows A `save` 12318, D `step 3` 12321).
+- Mechanism (V, read in the code at this tip): `cmd/d2bot/d2dbackend.go:560` registers `be.Clock.StopAfter(h, ...)`; the stop fires on the stepping goroutine after the first lockstep sleep that passes t0+12,000 ticks (`internal/d2denv/env.go:387` to 397, so a function of ticks, B3 fix). Its function only logs `virtual run length reached` and calls `cancel()`. The bot's other goroutines keep running and keep stepping (`step 3` every 3 ticks) until the run's shutdown path, which on wall time reaches `sd.leave` (`d2dbackend.go:655` to 662) and sends `save` through `cy.LeaveGame`. So the tick at which `save` lands is how many 3-tick steps the main loop completes between the cancel and the leave, which depends on wall-time scheduling. In the five runs `save` is at tick 12318 (A), 12312 (B), 12300 (C), 12342 (E) and 12363 (D) (V, journals). D and E differ from each other there too (the earlier text that D and E were identical to each other to the end was wrong); the A-vs-D compare shows A `save` 12318 against D `step 3` 12321.
 - Same tick in the journal for everything before: the commands up to tick 12300 and all 49 checkpoints are equal (V), so the difference is only the count of trailing steps; `save` ends the run, nothing after it affects play.
 - Changes a command? Only the trailing `step`/read groups and the `save` position; no gameplay command (V by the equal checkpoints and equal spend/`items` ticks).
 - Re-run 1's 12151 to 12172 is the same effect (S: same code path; t0 of the stop rule was earlier there).
