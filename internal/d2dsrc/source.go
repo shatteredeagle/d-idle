@@ -52,6 +52,9 @@ type Options struct {
 	BuffStates bool
 	// Tooltips fetches the stock "items" verb (cached, tooltips.go) so ItemExtra.Tooltip carries the game's own item text.
 	Tooltips bool
+	// Now is the clock of the preset cache age. nil = time.Now. Under lockstep pass the virtual clock: a wall age
+	// expires at a different tick in every run (docs/probes/sr-p5-t6-rerun.md).
+	Now func() time.Time
 }
 
 // Source reads snapshots from one d2d socket.
@@ -90,6 +93,9 @@ func New(c *d2dctl.Client, o Options) *Source {
 		o.Logf = log.Printf
 	}
 	s := &Source{c: c, o: o, warned: map[string]bool{}, now: time.Now}
+	if o.Now != nil {
+		s.now = o.Now
+	}
 	s.trk.logf = o.Logf
 	return s
 }
