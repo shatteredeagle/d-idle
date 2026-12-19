@@ -20,8 +20,11 @@ verified: U
 controls: TODO
 owns:
   - "docs/probes/sr-sessiontick.md"
-exclusive: []
+exclusive:
+  - "fork-branch:sr-sessiontick"
 contracts: []
+result: "F8 fixed on fork branch sr-sessiontick (63100bb9e): no K2 throw without a scenario; reach test sr_sessiontick_d2d. The game-menu pause itself does not reach the throw (GameClock pauses); lockstep off/on does, and ended the process before the fix. Five socket-stepped runs equal the five auto-run ones for p5a and p5b. Verified headless on d2d, not in the live game."
+evidence: "docs/probes/sr-sessiontick.md; fork private remote refs/heads/sr-sessiontick 63100bb9e176bb60181731aa6f7a89c3f96d69ae"
 ---
 
 ## Description
@@ -32,7 +35,7 @@ Fable review F8: apps/d2d/scenario_app.cpp:83 throws without a scenario; T5 ran 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 fork: a reach test that opens and closes the game menu under lockstep and steps on
-- [ ] #2 five socket-stepped scenario runs equal to the five auto-run ones
-- [ ] #3 fork commit pushed to the fork's private remote the same day, cited by sha in the doc
+- [x] #1 fork: a reach test that opens and closes the game menu under lockstep and steps on
+- [x] #2 five socket-stepped scenario runs equal to the five auto-run ones
+- [x] #3 fork commit pushed to the fork's private remote the same day, cited by sha in the doc
 <!-- AC:END -->
