@@ -1,10 +1,13 @@
 ---
 id: TASK-75110
-title: 'statemask: name the wall-dependent tokens of the state reply and mask only those'
-status: Proposed
+title: >-
+  statemask: name the wall-dependent tokens of the state reply and mask only
+  those
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T16:34:00Z'
+updated_date: '2026-12-19T17:20:00Z'
 labels:
   - bot
   - bot-fix
