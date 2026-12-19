@@ -1,10 +1,13 @@
 ---
 id: TASK-75106
-title: 'brokestall: clvl-20 broke stall, the route waive covers only the portal guard and not the Pit life gate'
-status: Proposed
+title: >-
+  brokestall: clvl-20 broke stall, the route waive covers only the portal guard
+  and not the Pit life gate
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T05:32:00Z'
+updated_date: '2026-12-19T06:17:00Z'
 labels:
   - bot
   - bot-fix
