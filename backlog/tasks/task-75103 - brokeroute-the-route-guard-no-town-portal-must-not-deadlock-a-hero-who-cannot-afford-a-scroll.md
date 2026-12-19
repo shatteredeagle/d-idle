@@ -23,6 +23,8 @@ owns:
   - "internal/bot/brokeroute_test.go"
 exclusive: []
 contracts: []
+result: 'merged, not verified live. Option (a) chosen (waive the guard, dark): GA6188 spent 811 portal scrolls (73.8k of 151.9k gold, 48 percent) over 750 shop visits, 648 of them (58.3k gold) after the guard first refused; (b) needs gold-farm and shop-plan changes in files outside owns. Seam brokeRouteWaiveMin (0 = today); knob row, darklaunch row and the admission.go line are patches in the report.'
+evidence: 'go test -p 1 ./internal/bot -run TestBrokeRouteWaiver (Paladin and Sorceress, default-off case included); log counters from the GA6188 run'
 ---
 
 ## Description
@@ -33,5 +35,5 @@ From lane-bot's read of GA6188 (castGuardMode 0, seed 6188, tree nightM, ended V
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 no deadlock when a scroll is unaffordable, two-build test, option chosen with numbers
+- [x] #1 no deadlock when a scroll is unaffordable, two-build test, option chosen with numbers
 <!-- AC:END -->

@@ -3,6 +3,7 @@ package bot
 import (
 	"fmt"
 	"sync"
+	"time"
 
 	"d2lod-bot/internal/admit"
 	"d2lod-bot/internal/d2"
@@ -124,6 +125,9 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 			return fmt.Sprintf("%d healing potions < %d for the %s road", n, rt.Kit.Healing, rt.Name), true
 		}
 		if rt.Kit.Portal > 0 && !in.HasTP {
+			if r.brokeRouteWaived(s, in.HasTP) {
+				continue
+			}
 			return "no town portal for the " + rt.Name + " road", true
 		}
 	}
@@ -166,4 +170,45 @@ func onRoad(rt earlyRoute, area int) bool {
 		}
 	}
 	return false
+}
+
+// brokeRouteWaiveMin is the number of virtual minutes the route guard may hold a hero at one clvl, for the missing portal
+// scroll alone, before it gives way to a hero who cannot pay a scroll (task brokeroute, GA6188: clvl 20 for 30 virtual hours,
+// gold 10, 656 blocked leveling steps and 1840 refusals; the only leveling area sat behind the portal rule, and the scrolls
+// that did get bought, 811 at 90 to 100 gold, were 48 percent of all gold spent). 0 = off, today's refusal: a dark seam until
+// its knob row exists (report of the task: route.brokeWaiveMin).
+var brokeRouteWaiveMin = 0
+
+// brokeStall is when the guard first refused this hero for a missing scroll it cannot buy, at which clvl.
+type brokeStall struct {
+	level int
+	since time.Time
+}
+
+var (
+	brokeMu     sync.Mutex
+	brokeStalls = map[*Runner]brokeStall{}
+)
+
+// brokeRouteWaived reports whether the "no town portal" refusal gives way: the waiver is on, the hero has no scroll, gold plus
+// stash is below the scroll price (resource.kitTPGold) and the guard has held it at this clvl for brokeRouteWaiveMin virtual
+// minutes. Any other state resets the clock, so a hero that can pay is sent to town for the scroll, as before.
+func (r *Runner) brokeRouteWaived(s *d2.Snapshot, hasTP bool) bool {
+	if brokeRouteWaiveMin <= 0 || hasTP || s == nil || s.Player == nil {
+		return false
+	}
+	p := s.Player
+	brokeMu.Lock()
+	defer brokeMu.Unlock()
+	if p.Gold+p.StashGold >= r.e.Tune.Resource.KitTPGold {
+		delete(brokeStalls, r)
+		return false
+	}
+	now := r.e.Clock.Now()
+	st, ok := brokeStalls[r]
+	if !ok || st.level != p.Level {
+		brokeStalls[r] = brokeStall{level: p.Level, since: now}
+		return false
+	}
+	return now.Sub(st.since) >= time.Duration(brokeRouteWaiveMin)*time.Minute
 }
