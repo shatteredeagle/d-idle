@@ -1,0 +1,1306 @@
+{
+  "_doc": [
+    "Map of every wire verb the Go client in internal/d2dctl can send (card dxverbmap, TASK-75119; plan docs/research/devctl-exit-plan-2026-12-19.md section 2).",
+    "verb: the leading one or two lowercase words of the request line (`debug` is kept, and may be followed by two words). family: the row number of the plan's section 2. gate: the d2d start flag that turns the verb on (none = answers without a flag). shipped: the app preset (internal/apppreset D2DArgs) switches the gate on; the test checks it. home: the maintainer's section or none or their fork. option: RH re-home, UP upstream PR, FK keep in the fork, OWN replace by something we own.",
+    "callers: Go files outside internal/d2dctl (non-test, no ui/) that call a method sending the verb (matched by method name) or pass the verb as a literal to Do or Debug; written by `go test -p 1 ./internal/d2dctl -run TestVerbMap -update`. 0 means the verb is sent only inside the package (or by nobody).",
+    "Tags: gates and homes are S (read from the d2dctl comments, docs/lab-verbs.md and the plan), not V: which verbs a deployed binary answers is card dxwirelive's box. A family-11 or 13 verb with callers 0 is a candidate to drop.",
+    "From: the row's name is built at run time; From names the collected head. outside_only: sent by another package through Client.Do, never by this one.",
+    "outside_only rows are verbs found only as literals handed to Do or Debug in other packages (the -update run logs the ones without a row; debug nav ..., debug combat ..., debug reflex ... and a few more are probe or fork-private words and have no row yet: the list is advisory, not complete)."
+  ],
+  "not_verbs": [],
+  "verbs": [
+    {
+      "verb": "step",
+      "family": 1,
+      "gate": "--lockstep",
+      "shipped": false,
+      "home": "1.5 and the runner (the clock); an outside stepper: none",
+      "option": "FK",
+      "callers": 83
+    },
+    {
+      "verb": "clock",
+      "family": 1,
+      "gate": "--lockstep",
+      "shipped": false,
+      "home": "1.5 and the runner (the clock); an outside stepper: none",
+      "option": "FK",
+      "callers": 156
+    },
+    {
+      "verb": "lockstep on",
+      "family": 2,
+      "gate": "--lockstep",
+      "shipped": false,
+      "home": "game.exe's own pause (game menu)",
+      "option": "OWN",
+      "callers": 1,
+      "outside_only": true,
+      "note": "sent by internal/d2denv/freeze.go (the player's Pause); family 2 of the plan, S for the gate (docs/lab-verbs.md lists lockstep as ungated, it needs a --lockstep d2d to mean anything)"
+    },
+    {
+      "verb": "lockstep off",
+      "family": 2,
+      "gate": "--lockstep",
+      "shipped": false,
+      "home": "game.exe's own pause (game menu)",
+      "option": "OWN",
+      "callers": 1,
+      "outside_only": true,
+      "note": "sent by internal/d2denv/freeze.go (the player's Pause); family 2 of the plan, S for the gate (docs/lab-verbs.md lists lockstep as ungated, it needs a --lockstep d2d to mean anything)"
+    },
+    {
+      "verb": "hash",
+      "family": 4,
+      "gate": "--lockstep",
+      "shipped": false,
+      "home": "1.5 done-when (hash, log); the verbs: none",
+      "option": "FK",
+      "callers": 0,
+      "note": "optional in the journal's checkpoint (CheckpointVerbs); the gate is U until dxwirelive"
+    },
+    {
+      "verb": "ping",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 12
+    },
+    {
+      "verb": "info",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 200
+    },
+    {
+      "verb": "state",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 285
+    },
+    {
+      "verb": "monsters",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 92
+    },
+    {
+      "verb": "npcs",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 11
+    },
+    {
+      "verb": "ground",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 31
+    },
+    {
+      "verb": "items",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 157
+    },
+    {
+      "verb": "menu",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 10
+    },
+    {
+      "verb": "caps",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 20
+    },
+    {
+      "verb": "dump",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 5
+    },
+    {
+      "verb": "dump player",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 173
+    },
+    {
+      "verb": "dump stats",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 9
+    },
+    {
+      "verb": "dump items",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 13
+    },
+    {
+      "verb": "dump ui",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 56
+    },
+    {
+      "verb": "dump vendor",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 19
+    },
+    {
+      "verb": "debug level",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 375,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug levelmap",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 22,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug levelmonsters",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 2,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug presets",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 41,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug objects",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 46,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug objectlist",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 2,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug warps",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 19,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug warptriggers",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 1,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug doors",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 8,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug portals",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 7,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug players",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 6,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug missiles",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 21,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug grid",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 48,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug blocked",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 51,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug itemat",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 4,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug corpses",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 3,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug states",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 17,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug attack",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 27,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug passives",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 0,
+      "note": "read-only debug sub-verbs answer without a flag (S docs/lab-verbs.md); `debug quest` shares a name with its writers, see row `debug quest`"
+    },
+    {
+      "verb": "debug combatlog",
+      "family": 7,
+      "gate": "--read-combat",
+      "shipped": true,
+      "home": "1.4 world events",
+      "option": "FK",
+      "callers": 1
+    },
+    {
+      "verb": "debug minions",
+      "family": 7,
+      "gate": "--read-combat",
+      "shipped": true,
+      "home": "1.4 world events",
+      "option": "FK",
+      "callers": 10
+    },
+    {
+      "verb": "debug skillstate",
+      "family": 7,
+      "gate": "--read-combat",
+      "shipped": true,
+      "home": "1.4 world events",
+      "option": "FK",
+      "callers": 1
+    },
+    {
+      "verb": "click",
+      "family": 8,
+      "gate": "none",
+      "shipped": true,
+      "home": "runner input verbs for tests; in play none until 3.3",
+      "option": "FK",
+      "callers": 66
+    },
+    {
+      "verb": "rclick",
+      "family": 8,
+      "gate": "none",
+      "shipped": true,
+      "home": "runner input verbs for tests; in play none until 3.3",
+      "option": "FK",
+      "callers": 4
+    },
+    {
+      "verb": "move",
+      "family": 8,
+      "gate": "none",
+      "shipped": true,
+      "home": "runner input verbs for tests; in play none until 3.3",
+      "option": "FK",
+      "callers": 9
+    },
+    {
+      "verb": "key",
+      "family": 8,
+      "gate": "none",
+      "shipped": true,
+      "home": "runner input verbs for tests; in play none until 3.3",
+      "option": "FK",
+      "callers": 187
+    },
+    {
+      "verb": "text",
+      "family": 8,
+      "gate": "none",
+      "shipped": true,
+      "home": "runner input verbs for tests; in play none until 3.3",
+      "option": "FK",
+      "callers": 161
+    },
+    {
+      "verb": "wheel",
+      "family": 8,
+      "gate": "none",
+      "shipped": true,
+      "home": "runner input verbs for tests; in play none until 3.3",
+      "option": "FK",
+      "callers": 0
+    },
+    {
+      "verb": "screenshot",
+      "family": 12,
+      "gate": "none",
+      "shipped": true,
+      "home": "the scenario runner's screenshots (#849 item 7); streaming: none",
+      "option": "FK",
+      "callers": 1
+    },
+    {
+      "verb": "cmd move",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 4,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd interact",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd skill",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 7,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd hand",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd place",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd pickup",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 4,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd resurrect",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 0,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd stat",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd skillpt",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd select",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd belt",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 5,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd use",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "cmd repair",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "buy",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "sell",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "waypoint",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "portal",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "pickup",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "menu choose",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 2,
+      "note": "stock d2d `cmd` verbs and the fork's world verbs: no lab flag (S the fork docs quoted in verbs.go and world_verbs.go)"
+    },
+    {
+      "verb": "item equip",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 3,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "item unequip",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 2,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "item move",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 3,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "item identify",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 3,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "item drop",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 3,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "item merc-equip",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 0,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "item merc-unequip",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 0,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "gold",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 3,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "labels",
+      "family": 10,
+      "gate": "--item-verbs",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 14,
+      "note": "gate S from the d2dctl file comments"
+    },
+    {
+      "verb": "item reward-state",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "note": "ordinary input, no lab flag (S quest_verbs.go and item_service.go comments); which C9 verbs the pinned binary has: U until dxwirelive"
+    },
+    {
+      "verb": "quest talk",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 2,
+      "note": "ordinary input, no lab flag (S quest_verbs.go and item_service.go comments); which C9 verbs the pinned binary has: U until dxwirelive"
+    },
+    {
+      "verb": "quest hear",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "note": "ordinary input, no lab flag (S quest_verbs.go and item_service.go comments); which C9 verbs the pinned binary has: U until dxwirelive"
+    },
+    {
+      "verb": "quest close",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "note": "ordinary input, no lab flag (S quest_verbs.go and item_service.go comments); which C9 verbs the pinned binary has: U until dxwirelive"
+    },
+    {
+      "verb": "quest service",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "note": "ordinary input, no lab flag (S quest_verbs.go and item_service.go comments); which C9 verbs the pinned binary has: U until dxwirelive"
+    },
+    {
+      "verb": "quest status",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "note": "ordinary input, no lab flag (S quest_verbs.go and item_service.go comments); which C9 verbs the pinned binary has: U until dxwirelive"
+    },
+    {
+      "verb": "quest text",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "note": "ordinary input, no lab flag (S quest_verbs.go and item_service.go comments); which C9 verbs the pinned binary has: U until dxwirelive"
+    },
+    {
+      "verb": "item imbue",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "from": "item",
+      "note": "the last word is built at run time (ItemService); no literal of these exists in the source"
+    },
+    {
+      "verb": "item socket",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "from": "item",
+      "note": "the last word is built at run time (ItemService); no literal of these exists in the source"
+    },
+    {
+      "verb": "item personalize",
+      "family": 10,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (as family 9)",
+      "option": "FK",
+      "callers": 1,
+      "from": "item",
+      "note": "the last word is built at run time (ItemService); no literal of these exists in the source"
+    },
+    {
+      "verb": "debug goto",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 18,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug stat",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 9,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug statpts",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 10,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug skillpts",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 12,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug points",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 31,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug equip",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 10,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug kill",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 47,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug die",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 0,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug difficulty",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 190,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug mana full",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 6,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug states set",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 1,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug states clear",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 3,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug clearinv",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 0,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug enter",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 11,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug mon set",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 1,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug warp",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 11,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug skill",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 0,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug cast",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 13,
+      "note": "gated writers (S docs/lab-verbs.md); `debug quest` is the quest writer, see below"
+    },
+    {
+      "verb": "debug quest",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 2,
+      "note": "done and reset are writers (gated); `debug quest \u003cq\u003e show` is a read (row family 6 in the plan, same collected name)"
+    },
+    {
+      "verb": "ground full",
+      "family": 13,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "their fork",
+      "option": "FK",
+      "callers": 2,
+      "note": "gate S (d2d-vault-verbs.md)"
+    },
+    {
+      "verb": "ground take",
+      "family": 13,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "their fork",
+      "option": "FK",
+      "callers": 0,
+      "note": "gate S (d2d-vault-verbs.md)"
+    },
+    {
+      "verb": "item full",
+      "family": 13,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "their fork",
+      "option": "FK",
+      "callers": 10,
+      "note": "gate S (d2d-vault-verbs.md)"
+    },
+    {
+      "verb": "item vault",
+      "family": 13,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "their fork",
+      "option": "FK",
+      "callers": 7,
+      "note": "gate S (d2d-vault-verbs.md)"
+    },
+    {
+      "verb": "item create",
+      "family": 13,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "their fork",
+      "option": "FK",
+      "callers": 6,
+      "note": "gate S (d2d-vault-verbs.md)"
+    },
+    {
+      "verb": "item decode",
+      "family": 13,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "their fork",
+      "option": "FK",
+      "callers": 3,
+      "note": "gate S (d2d-vault-verbs.md)"
+    },
+    {
+      "verb": "vault stats",
+      "family": 13,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "their fork",
+      "option": "FK",
+      "callers": 0,
+      "note": "gate S (d2d-vault-verbs.md)"
+    },
+    {
+      "verb": "debug paygold",
+      "family": 14,
+      "gate": "--vault-pay",
+      "shipped": true,
+      "home": "their fork (vault); respec: none",
+      "option": "FK",
+      "callers": 8,
+      "note": "gate S (vault_verbs.go, credit.go, respecgold.go comments)"
+    },
+    {
+      "verb": "debug creditgold",
+      "family": 14,
+      "gate": "--vault-pay",
+      "shipped": true,
+      "home": "their fork (vault); respec: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "gate S (vault_verbs.go, credit.go, respecgold.go comments)"
+    },
+    {
+      "verb": "debug respecgold",
+      "family": 14,
+      "gate": "--vault-pay",
+      "shipped": true,
+      "home": "their fork (vault); respec: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "gate S (vault_verbs.go, credit.go, respecgold.go comments)"
+    },
+    {
+      "verb": "item price",
+      "family": 14,
+      "gate": "--vault-pay",
+      "shipped": true,
+      "home": "their fork (vault); respec: none",
+      "option": "FK",
+      "callers": 1,
+      "note": "gate S (vault_verbs.go, credit.go, respecgold.go comments)"
+    },
+    {
+      "verb": "debug respec",
+      "family": 14,
+      "gate": "--respec-verb",
+      "shipped": false,
+      "home": "their fork (vault); respec: none",
+      "option": "FK",
+      "callers": 14,
+      "note": "free Akara respec; gate is --respec-verb or --lab-verbs (respec.go), never in the app preset (apppreset.go), S"
+    },
+    {
+      "verb": "item equipdirect",
+      "family": 15,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "none (their fork by kind)",
+      "option": "FK",
+      "callers": 1,
+      "note": "gate U (direct_equip.go names no flag; caps lists the three)"
+    },
+    {
+      "verb": "item unequipdirect",
+      "family": 15,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "none (their fork by kind)",
+      "option": "FK",
+      "callers": 0,
+      "note": "gate U (direct_equip.go names no flag; caps lists the three)"
+    },
+    {
+      "verb": "item wearset",
+      "family": 15,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "none (their fork by kind)",
+      "option": "FK",
+      "callers": 1,
+      "note": "gate U (direct_equip.go names no flag; caps lists the three)"
+    },
+    {
+      "verb": "cube make",
+      "family": 18,
+      "gate": "--vault-verbs",
+      "shipped": true,
+      "home": "2.3 read call into the cube rules",
+      "option": "FK",
+      "callers": 0,
+      "note": "gate U (cube_make.go: caps lists cube.make once the build has it)"
+    },
+    {
+      "verb": "save",
+      "family": 19,
+      "gate": "none",
+      "shipped": true,
+      "home": "atomic save on main; save and quit as verbs: none",
+      "option": "FK",
+      "callers": 30
+    },
+    {
+      "verb": "quit",
+      "family": 19,
+      "gate": "none",
+      "shipped": true,
+      "home": "atomic save on main; save and quit as verbs: none",
+      "option": "FK",
+      "callers": 4
+    },
+    {
+      "verb": "dump merc",
+      "family": 5,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3 read calls, the View (3.3); nothing today",
+      "option": "FK",
+      "callers": 7,
+      "outside_only": true,
+      "note": "sent from cmd/d2drill, not from internal/d2dctl"
+    },
+    {
+      "verb": "framefeed",
+      "family": 12,
+      "gate": "none",
+      "shipped": true,
+      "home": "the scenario runner's screenshots (#849 item 7); streaming: none",
+      "option": "FK",
+      "callers": 1,
+      "outside_only": true,
+      "note": "sent from outside the package (cmd/d2dview side); gate U"
+    },
+    {
+      "verb": "cursor off",
+      "family": 12,
+      "gate": "none",
+      "shipped": true,
+      "home": "the scenario runner's screenshots (#849 item 7); streaming: none",
+      "option": "FK",
+      "callers": 1,
+      "outside_only": true,
+      "note": "sent from outside the package; gate U"
+    },
+    {
+      "verb": "cmd skillhold",
+      "family": 9,
+      "gate": "none",
+      "shipped": true,
+      "home": "Commands (#849 items 8, 9); sending them from outside: none",
+      "option": "FK",
+      "callers": 1,
+      "outside_only": true,
+      "note": "sent from outside the package; plan row 9"
+    },
+    {
+      "verb": "debug layout",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 1,
+      "outside_only": true,
+      "note": "read-only debug sub-verb (S docs/lab-verbs.md), sent from outside the package"
+    },
+    {
+      "verb": "debug nearby",
+      "family": 6,
+      "gate": "none",
+      "shipped": true,
+      "home": "2.3, 3.3",
+      "option": "FK",
+      "callers": 2,
+      "outside_only": true,
+      "note": "read-only debug sub-verb (S docs/lab-verbs.md), sent from outside the package"
+    },
+    {
+      "verb": "debug wear",
+      "family": 11,
+      "gate": "--lab-verbs",
+      "shipped": false,
+      "home": "the runner's setup operations (scenario file at start)",
+      "option": "RH",
+      "callers": 1,
+      "outside_only": true,
+      "note": "gated writer (S docs/lab-verbs.md), sent from outside the package"
+    }
+  ]
+}
