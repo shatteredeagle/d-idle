@@ -23,6 +23,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | town.tripMaxPerHour | dark | 2026-12-14 | 2026-12-30 | Owner go after one baseline run with the town trip lines (heal, gold, sinceLastTripSec) gives trips per game hour; then an earned Act 1 run with N set shows fewer trips with no more deaths. |
 | boss.retreat | by_design | 2026-12-03 |  | None: knob 1 is a lab and arena lever (the Boss Testing Ground retreat axis), not a pending default; a class row goes on by editing its onByDefault in data. |
 | bot.castGuardMode | by_design | 2026-12-18 |  | Paired earned arms (Sorceress and Paladin, 6 fresh seeds each, expect_label Earned, writes after start 0) at mode 0 (today), 2 (guard off) and 3 (the estimator): deaths per 100 game minutes at 3 not higher than at 0, no more deaths during a cast, and the early and crowd portals fire against one or two adjacent monsters; then set the default to the winning mode. |
+| bot.deathPauseResumeMin | by_design | 2026-12-18 |  | An unattended arm with the knob set (for example 30) no longer freezes after 8 deaths in a virtual hour, and has no more deaths per 100 game minutes than the frozen arms had before their pause. |
 | bot.monDmgPct | by_design | 2026-12-08 |  | Paired earned arms level.fresh-andariel-b-dmgfix and level.fresh-andariel-sorc-b-dmgfix (6 fresh seeds each, expect_label Earned, writes after start 0): no more deaths than the paired -b arm and no cast that the guard would have blocked ending in a death; then retune the two guard knobs with that evidence and flip the default. |
 | bot.savePointCapMin | by_design | 2026-12-03 |  | Soak arm B of docs/research/adaptive-restart-design-2026-12-03.md section 4 with bot.savePointRiskPct: max xp at risk under 15 minutes of xp at the arm's own rate, restarts per hour down, writes after start 0. |
 | bot.savePointInPlace | by_design | 2026-12-03 |  | Lab soak on a d2d run started without --no-save (docs/adaptive-save.md): restarts per game hour down against the control arm, no lost progress after a scripted kill -9 (xp after relaunch within one save point of the last 'save point: saved in place' line), and 'writes after start: 0'; no hard breach. |
@@ -48,7 +49,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-21 Bot core and arbiter | 209 | 128 | 1 | 0 | 67 | 0 | 10 | 61% | 2026-12-19 | 37 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
+| m-21 Bot core and arbiter | 210 | 128 | 1 | 0 | 67 | 0 | 11 | 61% | 2026-12-19 | 37 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | (none) no milestone | 1197 | 704 | 4 | 1 | 414 | 0 | 74 | 59% | 2026-12-18 | 209 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 20 | 0 | 7 | 75% | 2026-12-18 | 18 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-75086 cfgpincheck |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
