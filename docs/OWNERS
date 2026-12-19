@@ -196,7 +196,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/d2dverbs/verbs.json  credit-runner  dxverbmap
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
@@ -359,7 +358,6 @@ internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
 internal/d2dctl/testdata/wire/input.txt  credit-runner  dxwirepin3
 internal/d2dctl/testdata/wire/reads.txt  credit-runner  dxwirepin2
 internal/d2dctl/testdata/wire/vault.txt  credit-runner  dxwirepin4
-internal/d2dctl/verbmap_test.go  credit-runner  dxverbmap
 internal/d2dctl/verbs.go  credit-runner  readlean
 internal/d2dctl/wire_input_test.go  credit-runner  dxwirepin3
 internal/d2dctl/wire_reads_test.go  credit-runner  dxwirepin2
