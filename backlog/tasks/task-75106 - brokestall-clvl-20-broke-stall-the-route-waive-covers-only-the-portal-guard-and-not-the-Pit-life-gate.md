@@ -20,9 +20,10 @@ verified: U
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/earlyroute_test.go"
+  - "internal/bot/brokeroute_test.go"
 exclusive: []
 result: "merged, not verified live. brokeRouteWaived logs fire/refuse (rate limited), covers the road life floor (not the level floor), clock ignores clvl moves and gold flicker under 5 virtual min. Data-driven by route.brokeWaiveMin (default 0 unchanged) and the roads minMaxLife table (internal/plandata/admission.json); two families tested."
-evidence: "go test -p 1 -run Route|Broke|EarlyRoute|Admission ./internal/bot: new tests TestBrokeWaive* pass; TestBrokeRouteWaiver level-up case needs the one-line update in brokeroute_test.go (outside owns)"
+evidence: "go test -p 1 -run Route|Broke|EarlyRoute|Admission ./internal/bot: new tests TestBrokeWaive* pass; TestBrokeRouteWaiver level-up case updated (brokeroute_test.go added to owns by the coordinator)"
 contracts: []
 ---
 
