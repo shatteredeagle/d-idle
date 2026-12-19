@@ -1,10 +1,11 @@
 ---
 id: TASK-75081
 title: 'nightpin: bump the config pin defaults in the night scripts'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T19:25:00Z'
+updated_date: '2026-12-19T04:09:00Z'
 labels:
   - ops
   - chore
