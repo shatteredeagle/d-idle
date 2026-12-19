@@ -1,10 +1,11 @@
 ---
 id: TASK-75141
 title: 'devctlplan: the devctl exit plan and its ready card texts are on main'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:12:00Z'
+updated_date: '2026-12-19T18:30:00Z'
 labels:
   - docs
   - research
