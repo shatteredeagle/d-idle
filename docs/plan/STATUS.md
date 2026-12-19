@@ -170,6 +170,7 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | brokestall | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/earlyroute_test.go`<br>`internal/bot/brokeroute_test.go` | - |
+| brokeadmit | proposed | - | `internal/admit/admit.go`<br>`internal/admit/admit_test.go`<br>`internal/bot/admission.go`<br>`internal/bot/admission_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -226,6 +227,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a9593ffaf 12-19 01:12 `Merge agent/board-1219b: Merge branch 'main' into board-1219b` (board-1219b)
+- c3aa08e07 12-19 01:09 `Merge branch 'main' into board-1219b` (-)
 - bb09322ba 12-19 00:55 `Merge agent/brokestall: Merge branch 'main' into brokestall` (brokestall)
 - 1690107bf 12-19 00:53 `Merge branch 'main' into brokestall` (-)
 - 004573572 12-19 00:36 `Merge agent/board-1219a: board: brokestall card (TASK-75106)` (board-1219a)
@@ -234,6 +237,4 @@
 - 1c5f2d7e1 12-18 23:57 `Merge agent/board-1218u: Merge branch 'main' into board-1218u` (board-1218u)
 - 360bfdb24 12-18 23:55 `Merge branch 'main' into board-1218u` (-)
 - 88b3fbea3 12-18 23:46 `Merge agent/board-1218t: Merge branch 'main' into board-1218t` (board-1218t)
-- 7870bdb02 12-18 23:44 `Merge branch 'main' into board-1218t` (-)
-- 7799c2ada 12-18 23:44 `Merge agent/tapgate: Merge branch 'main' into tapgate` (tapgate)
 <!-- statusgen:end -->

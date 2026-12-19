@@ -283,11 +283,15 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+internal/admit/admit.go  credit-runner  brokeadmit
+internal/admit/admit_test.go  credit-runner  brokeadmit
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/admission.go  credit-runner  brokeadmit
+internal/bot/admission_test.go  credit-runner  brokeadmit
 internal/bot/brokeroute_test.go  credit-runner  brokestall
 internal/bot/earlyroute.go  credit-runner  brokestall
 internal/bot/earlyroute_test.go  credit-runner  brokestall

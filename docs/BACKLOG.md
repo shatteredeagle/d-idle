@@ -2384,6 +2384,7 @@ Why this first: the SME read the poverty loop (about 54 % of time farming gold) 
 - agent/board-1218u: Merge branch 'main' into board-1218u (merged 2026-12-18) <!--sg:agent/board-1218u-->
 - brokestall: clvl-20 broke stall, the route waive covers only the portal guard and not the Pit life gate (TASK-75106, merged 2026-12-19, acceptance 0 of 3) <!--sg:agent/board-1219a-->
 - brokestall: clvl-20 broke stall, the route waive covers only the portal guard and not the Pit life gate (TASK-75106, merged 2026-12-19, acceptance 2 of 3): merged, not verified live. brokeRouteWaived logs fire/refuse (rate limited), covers the road life floor (not the level floor), clock ignores clvl moves and gold flicker under 5 virtual min. ... <!--sg:agent/brokestall-->
+- brokeadmit: the admission area guard still refuses on the road life floor when the broke route waive fires (TASK-75107, merged 2026-12-19, acceptance 0 of 3) <!--sg:agent/board-1219b-->
 
 ## 3. Needs the user (also the board's Waiting-on-you panel, `tools/needs-you.sh list`)
 - The five decisions in [plan/STATUS.md](plan/STATUS.md): licence/GPL review, public character names, grill 0003 (merc and Act 2), upstream PR follow-ups (post the Lut Gholein PR; cast follow-ups wait for the maintainer), stream and ports.
