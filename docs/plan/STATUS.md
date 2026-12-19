@@ -251,6 +251,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 24d8e3c3b 12-19 13:37 `Merge agent/dxwirepin1: Merge branch 'main' into dxwirepin1` (dxwirepin1)
+- bbebd56a1 12-19 13:36 `Merge branch 'main' into dxwirepin1` (-)
 - 7fef5d65b 12-19 13:21 `Merge agent/dxcards: Merge branch 'main' into dxcards` (dxcards)
 - ea7becc54 12-19 13:19 `Merge branch 'main' into dxcards` (-)
 - 586a47227 12-19 13:08 `Merge agent/sctail: Merge branch 'main' into sctail` (sctail)
@@ -259,6 +261,4 @@
 - f12de5d99 12-19 12:39 `Merge branch 'main' into srr3levels` (-)
 - 5fe80915f 12-19 12:25 `Merge agent/srsessiontick: Merge branch 'main' into srsessiontick` (srsessiontick)
 - 0bfc3e03a 12-19 12:24 `Merge branch 'main' into srsessiontick` (-)
-- 737e45e84 12-19 12:11 `Merge remote-tracking branch 'origin/main' into agent/sctail` (-)
-- d46e3844f 12-19 12:05 `Merge agent/scjournal: Merge branch 'main' into scjournal` (scjournal)
 <!-- statusgen:end -->
