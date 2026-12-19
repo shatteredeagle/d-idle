@@ -43,6 +43,16 @@ func (r *Runner) earlyExit(snap *d2.Snapshot, a SafetyAction) SafetyAction {
 		r.ob.drinkTimes = keep
 		burst := len(keep) > t.PotionBurstN
 		if burst && host >= t.PotionBurstHostiles && r.hasPortalSource(snap) {
+			if ex, ok := r.d.Fighter.(interface {
+				CastExposed(*d2.Snapshot) (bool, string)
+			}); ok {
+				// the cast guard (card guardone) answers for this portal as for every other; it is silent with its knob off
+				if blocked, why := ex.CastExposed(snap); blocked {
+					r.obMu.Unlock()
+					r.e.Log.Info("guard: potion burst, portal cast too exposed, drinking (" + why + ")")
+					return a
+				}
+			}
 			r.ob.drinkTimes = nil
 			r.obMu.Unlock()
 			r.e.Log.Info(fmt.Sprintf("guard: potion burst (%d drinks in %ds, %d hostiles): town portal instead of another potion", len(keep)-1, t.PotionBurstSec, host))
