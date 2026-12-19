@@ -190,6 +190,8 @@ type BotTuning struct {
 	// CastGuardMode [dark-launch] the portal cast guard: 0 today's (expected damage, else the count rule), 1 the count rule only,
 	// 2 never block, 3 the one estimator of card guardone (card guardone; docs/probes/safereplay-2026-12-18.md: the damage rule predicts about 600 times the loss).
 	CastGuardMode int
+	// DeathPauseResumeMin [dark-launch] minutes after which the death-rate pause ends by itself (0 = it waits for a Resume).
+	DeathPauseResumeMin int
 
 	// Mercenary chore (docs/merc-farm.md). Hiring clicks a verified dialog; reviving clicks an UNVERIFIED one, so it is off.
 	MercRetryMin    int // minutes between merc chore attempts (a failed hire or revive is not retried sooner)
@@ -344,6 +346,8 @@ func botKnobs() []Knob {
 			Desc: "Window in which the deaths are counted. Shorter forgets sooner."},
 		{Key: "bot.pauseDeathsPerHour", Label: "Pause after deaths per hour", Unit: "deaths", Default: 8, Min: 8, Max: 20,
 			Desc: "Deaths in the last hour after which the bot pauses itself and asks the user."},
+		{Key: "bot.deathPauseResumeMin", Label: "Death pause: resume after", Unit: "min", Default: 0, Min: 0, Max: 720, NoHandicap: true,
+			Desc: "[dark-launch] Minutes after which the pause of bot.pauseDeathsPerHour ends by itself, on the bot's clock, as the failsafe pauses do; 0 = it waits for a Resume (an unattended run then stays frozen). The same deaths still count, so another death inside the hour pauses again."},
 		{Key: "bot.pauseCapMin", Label: "Player Pause: resume after", Unit: "min", Default: 60, Min: 0, Max: 720,
 			Desc: "A Pause the player asked for (the frozen game) ends by itself after this many wall minutes and a Needs you row says how long it was. 0 = no cap."},
 		{Key: "bot.stalePackHostiles", Label: "Stale pack size", Unit: "count", Default: 4, Min: 0, Max: 12,

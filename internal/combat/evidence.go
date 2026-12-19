@@ -37,9 +37,31 @@ func (f *Fighter) noteCastGuard(in SafetyInput, a SafetyAction) {
 	switch g := in.CastGuard; {
 	case b && a != TownPortal:
 		f.noteCastRefused(why, in)
+		f.noteCastBlocked(in)
 	case !b && g.Mode == 1:
 		f.evidence("portalGuard", "allowed", "adjacent", in.Adjacent, "incoming", int(g.Incoming), "dmgKnown", g.DmgKnown, "life", pct(in.Life, in.Max), "mode", g.Mode)
 	}
+}
+
+// noteCastBlocked writes the evidence line of a blocked cast with the guard's inputs and its estimated loss over the
+// exposure, so the prediction can be set against the life really lost. Once per 8 s (earlyPortalGap); decides nothing.
+func (f *Fighter) noteCastBlocked(in SafetyInput) {
+	now, k := f.now(), "portalGuard/blocked"
+	f.diagMu.Lock()
+	if at, ok := f.evidAt[k]; ok && now.Sub(at) < earlyPortalGap {
+		f.diagMu.Unlock()
+		return
+	}
+	if f.evidAt == nil {
+		f.evidAt = map[string]time.Time{}
+	}
+	f.evidAt[k] = now
+	f.diagMu.Unlock()
+	g := in.CastGuard
+	loss, limit := g.ExpectedLoss(in.Life)
+	f.info("evidence", "rule", "portalGuard", "outcome", "blocked", "adjacent", in.Adjacent, "reached", g.Reached,
+		"incoming", int(g.Incoming), "loss", int(loss), "limit", int(limit), "exposureMs", int(g.ExposureSec*1000),
+		"dmgKnown", g.DmgKnown, "life", pct(in.Life, in.Max), "mode", g.Mode)
 }
 
 // noteThreat logs what the threat-model dodge made of the ranked hostile missiles; nothing when none was near.
