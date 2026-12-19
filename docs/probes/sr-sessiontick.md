@@ -1,6 +1,6 @@
 # sr-sessiontick: no K2 throw without a scenario; T5 through the socket
 
-> status: current, 2026-12-19 (card srsessiontick, TASK-75115). Fixes review finding F8 of [fable-review-scenariorunner-2026-12-19.md](fable-review-scenariorunner-2026-12-19.md) and repeats T5 of [sr-p5-proof.md](sr-p5-proof.md) through the devctl socket. Fork code is not in this repo (GPL); this file is the record. Headless d2d on the worker host, nice 19, at most two d2d at once, no game, no window.
+> status: current, 2026-12-19 (card srsessiontick, TASK-75115). Fixes review finding F8 of `fable-review-scenariorunner-2026-12-19.md` (on branch agent/fbsr) and repeats T5 of [sr-p5-proof.md](sr-p5-proof.md) through the devctl socket. Fork code is not in this repo (GPL); this file is the record. Headless d2d on the worker host, nice 19, at most two d2d at once, no game, no window.
 
 Tags: V = verified this session (command named), S = secondary, U = not verified.
 

@@ -17,7 +17,7 @@ card: "srsessiontick"
 branch: agent/srsessiontick
 lane: next
 verified: U
-controls: TODO
+controls: "free: same scenario files, same data, same host; the variable is the build (fix on or off) and the stepping path (socket or auto-run); the doc names every command and sha"
 owns:
   - "docs/probes/sr-sessiontick.md"
 exclusive:
