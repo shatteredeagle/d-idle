@@ -1,10 +1,11 @@
 ---
 id: TASK-75113
 title: 'runendsave: deterministic save at the stop rule, no re-entry on shutdown'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T16:34:00Z'
+updated_date: '2026-12-19T17:10:00Z'
 labels:
   - bot
   - bot-fix

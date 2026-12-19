@@ -1,10 +1,13 @@
 ---
 id: TASK-75112
-title: 'lockstepclocks2: tooltip age, link guard throttle and link wait on the env clock'
-status: Proposed
+title: >-
+  lockstepclocks2: tooltip age, link guard throttle and link wait on the env
+  clock
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T16:34:00Z'
+updated_date: '2026-12-19T17:10:00Z'
 labels:
   - bot
   - bot-fix
