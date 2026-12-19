@@ -22,6 +22,9 @@ type Stepper interface {
 
 var _ Stepper = (*d2dctl.Client)(nil)
 
+// ownerChecker is implemented by a Stepper that carries the log-only owner check (D2DCTL_OWNER_LOG, d2dctl.OwnerCheck).
+type ownerChecker interface{ OwnerCheck() *d2dctl.OwnerCheck }
+
 // Pacer is a clock for a lockstep d2d: Sleep does not wait, it steps the game by the equivalent number of ticks, and
 // Now is the game's virtual time, so deadlines and stall timers in nav and MoveTo behave as in real time while the
 // loop runs at lockstep speed. It satisfies env.Clock and input.Clock. A game that is not in lockstep mode does not
@@ -99,6 +102,9 @@ func (p *Pacer) follow(gameMS int) {
 func (p *Pacer) Sleep(d time.Duration) {
 	if d <= 0 {
 		return
+	}
+	if oc, ok := p.C.(ownerChecker); ok {
+		oc.OwnerCheck().Claim() // the first goroutine to sleep owns the tick; a later one is logged (nil check: off)
 	}
 	n := int((d + TickDur - 1) / TickDur)
 	chunk := p.Chunk
