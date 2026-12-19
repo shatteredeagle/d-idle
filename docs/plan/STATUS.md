@@ -171,7 +171,7 @@
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
-| slecongate18 | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go` | - |
+| slecongate18 | in-progress | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/actgates.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`internal/bot/andplan_test.go` | - |
 | herostripfix | proposed | - | `internal/watch/herostrip_test.go` | - |
 | seedssorc4 | proposed | - | `data/seeds/heldout.d/andyrecert.json`<br>`internal/scenario/runlabel_spare_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -230,6 +230,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 6cfc7a9bd 12-18 20:28 `Merge agent/slecongate18: Merge branch 'main' into slecongate18` (slecongate18)
+- a58bc1de9 12-18 20:25 `Merge branch 'main' into slecongate18` (-)
 - 6b57401e6 12-18 20:19 `Merge agent/herostripfix: Merge branch 'main' into herostripfix` (herostripfix)
 - 99d6db433 12-18 20:17 `Merge branch 'main' into herostripfix` (-)
 - 4376d84bd 12-18 20:14 `Merge agent/seedssorc4: seedssorc4: register Sorceress spare seeds 6190-6209 before any run` (seedssorc4)
@@ -238,6 +240,4 @@
 - 5b304ea1b 12-18 16:06 `Merge branch 'main' into board-1218s` (-)
 - ca4d3a4aa 12-18 16:06 `Merge branch 'main' into board-1218r` (-)
 - f14cd4e6e 12-18 16:04 `Merge agent/boardsweep: Merge branch 'main' into boardsweep` (boardsweep)
-- 7a52020db 12-18 16:04 `Merge agent/sleconrec: Merge branch 'main' into sleconrec` (sleconrec)
-- ecf4df54a 12-18 16:04 `Merge agent/kitbuygold: Merge branch 'main' into kitbuygold` (kitbuygold)
 <!-- statusgen:end -->
