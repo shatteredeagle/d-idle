@@ -250,6 +250,11 @@ func (r *Runner) andarielKitFrom(class d2.Class) int {
 	if err != nil {
 		return low
 	}
+	if r.e.Tune.Quests.AndarielGateLevel <= 0 {
+		// the data row: a row whose level gate is "none" keeps its kit level (card slecongate18)
+		n, m := g.KitLevels()
+		return max(low, min(n, m))
+	}
 	g = g.WithLevel(r.e.Tune.Quests.AndarielGateLevel)
 	return max(low, min(g.Level, g.LevelMerc))
 }

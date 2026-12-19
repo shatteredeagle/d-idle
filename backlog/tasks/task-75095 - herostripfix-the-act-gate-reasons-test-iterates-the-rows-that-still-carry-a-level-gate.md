@@ -1,10 +1,13 @@
 ---
 id: TASK-75095
-title: 'herostripfix: the act gate reasons test iterates the rows that still carry a level gate'
-status: Proposed
+title: >-
+  herostripfix: the act gate reasons test iterates the rows that still carry a
+  level gate
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:00:00Z'
+updated_date: '2026-12-19T01:53:00Z'
 labels:
   - bot
   - bug

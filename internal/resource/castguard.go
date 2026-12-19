@@ -17,10 +17,24 @@ type CastGuard struct {
 	LifeFrac    float64 // block when expected damage reaches this fraction of current life (bot.portalLifePct / 100)
 	Incoming    float64 // summed damage per second of the adjacent attackers; only read when DmgKnown
 	DmgKnown    bool    // every adjacent attacker had a damage term
+	// One is the guardone guard (internal/combat/castguard.go): Incoming comes from the danger score estimator and Reached
+	// counts the hostiles inside the one reach of the danger parameters. ReachSet makes Blocked read Reached in place of
+	// the caller's adjacent count (the caller's count uses combat.crowdAdjacent, 8, the same radius as the crowd).
+	One      bool
+	ReachSet bool
+	Reached  int
+	// Never turns the guard off (bot.castGuardMode 2): Blocked is always false.
+	Never bool
 }
 
 // Blocked reports whether the cast must not be tried, with the reason for the log and the status sentence.
 func (g CastGuard) Blocked(adjacent, life int) (bool, string) {
+	if g.Never {
+		return false, ""
+	}
+	if g.ReachSet {
+		adjacent = g.Reached
+	}
 	old := adjacent >= CastAdjacentMax
 	if g.Mode != 1 || !g.DmgKnown || g.ExposureSec <= 0 || g.LifeFrac <= 0 || life <= 0 {
 		if old {

@@ -25,6 +25,11 @@ type ActGate struct {
 	RequiresRetreat    bool `json:"requiresRetreat,omitempty"`
 	NoRetreatLevel     int  `json:"noRetreatLevel,omitempty"`
 	NoRetreatLevelMerc int  `json:"noRetreatLevelMerc,omitempty"`
+	// KitLevel and KitLevelMerc are the levels the boss kit is shopped from (two levels below, andarielKitFrom) when the
+	// knob quests.andarielGateLevel is 0; 0 (unset) means the gate's own Level and LevelMerc. A row whose level gate is
+	// "none" (Level 1) keeps its kit level here, so a clvl 1 hero does not buy the boss kit (card slecongate18).
+	KitLevel     int `json:"kitLevel,omitempty"`
+	KitLevelMerc int `json:"kitLevelMerc,omitempty"`
 	// Provisional marks a row whose level is a hypothesis (tag U), not a measurement: the arena card that measures it replaces the row.
 	Provisional bool `json:"provisional,omitempty"`
 	// Wall is the relief after the hero has stood at the level gate, short of kit and out of gold, for a while (filled from the
@@ -121,6 +126,9 @@ func (r ActGate) check(gate, who string) error {
 	if r.RequiresRetreat && (r.NoRetreatLevelMerc < r.LevelMerc || r.NoRetreatLevel < r.Level || r.NoRetreatLevelMerc > r.NoRetreatLevel) {
 		return fmt.Errorf("plandata: act gate %q row %q needs the retreat but has no consistent no-retreat levels: %+v", gate, who, r)
 	}
+	if (r.KitLevel == 0) != (r.KitLevelMerc == 0) || r.KitLevel < 0 || r.KitLevelMerc > r.KitLevel {
+		return fmt.Errorf("plandata: act gate %q row %q has inconsistent kit levels: %+v", gate, who, r)
+	}
 	if w := r.Wall; w.Minutes < 0 || w.GoldBelow < 0 || w.Potions < 0 || w.Potions > r.Potions {
 		return fmt.Errorf("plandata: act gate %q row %q has an inconsistent wall: %+v", gate, who, w)
 	}
@@ -180,6 +188,14 @@ func (g ActGate) WithLevel(n int) ActGate {
 		g.Level, g.LevelMerc = n, n
 	}
 	return g
+}
+
+// KitLevels returns the levels the boss kit is shopped from: the row's kit levels when set, else the gate's own.
+func (g ActGate) KitLevels() (noMerc, merc int) {
+	if g.KitLevel > 0 {
+		return g.KitLevel, g.KitLevelMerc
+	}
+	return g.Level, g.LevelMerc
 }
 
 // Levels returns the levels the gate wants without and with a living merc, with the staged retreat on or off.
