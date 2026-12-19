@@ -196,7 +196,6 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/d2dverbs/verbs.json  credit-runner  dxverbmap
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
@@ -265,7 +264,6 @@ docs/probes/dx-fkline.md  credit-runner  fkline
 docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
-docs/probes/dx-toolsweep.md  credit-runner  dxtoolsweep
 docs/probes/dx-wirelive.md  credit-runner  dxwirelive
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
@@ -293,6 +291,8 @@ docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
 docs/process/lane-queue-plan.md  credit-runner  laneq
+docs/process/lane-supervisor.md  credit-runner  lanetag
+docs/process/lane-supervisor.md  credit-runner  laneworker
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/questboard.md  credit-runner  mercplayer
 docs/research/areas-proposal-2026-12-14.md  user  areadec-07
@@ -318,6 +318,10 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/admission.go  credit-runner  brokedead
+internal/bot/admission_test.go  credit-runner  brokedead
+internal/bot/earlyroute.go  credit-runner  brokedead
+internal/bot/earlyroute_test.go  credit-runner  brokedead
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -359,7 +363,6 @@ internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
 internal/d2dctl/testdata/wire/input.txt  credit-runner  dxwirepin3
 internal/d2dctl/testdata/wire/reads.txt  credit-runner  dxwirepin2
 internal/d2dctl/testdata/wire/vault.txt  credit-runner  dxwirepin4
-internal/d2dctl/verbmap_test.go  credit-runner  dxverbmap
 internal/d2dctl/verbs.go  credit-runner  readlean
 internal/d2dctl/wire_input_test.go  credit-runner  dxwirepin3
 internal/d2dctl/wire_reads_test.go  credit-runner  dxwirepin2
@@ -436,6 +439,10 @@ tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
+tools/lanes/supervise.sh  credit-runner  lanetag
+tools/lanes/supervise.sh  credit-runner  laneworker
+tools/lanes/supervise_test.sh  credit-runner  lanetag
+tools/lanes/supervise_test.sh  credit-runner  laneworker
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
