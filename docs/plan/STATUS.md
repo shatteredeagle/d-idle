@@ -172,6 +172,31 @@
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
 | t6stretch | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/client_test.go`<br>`docs/probes/sr-p5-t6-stretch.md` | - |
 | detdoc | in-progress | - | `docs/d2d-determinism.md` | - |
+| dxverbmap | proposed | - | `data/d2dverbs/verbs.json`<br>`internal/d2dctl/verbmap_test.go` | - |
+| dxwirepin1 | proposed | - | `internal/d2dctl/wire_lockstep_test.go`<br>`internal/d2dctl/testdata/wire/lockstep.txt` | - |
+| dxstepper | proposed | - | `internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`internal/d2denv/env.go`<br>`internal/d2denv/freeze.go`<br>`internal/d2dcombat/rig.go` | - |
+| dxtoolsweep | proposed | - | `docs/probes/dx-toolsweep.md` | - |
+| dxwirepin2 | proposed | - | `internal/d2dctl/wire_reads_test.go`<br>`internal/d2dctl/testdata/wire/reads.txt` | - |
+| dxwirepin3 | proposed | - | `internal/d2dctl/wire_input_test.go`<br>`internal/d2dctl/testdata/wire/input.txt` | - |
+| dxwirepin4 | proposed | - | `internal/d2dctl/wire_vault_test.go`<br>`internal/d2dctl/testdata/wire/vault.txt` | - |
+| dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
+| dxwirelive | proposed | - | `tools/d2ddet/wirecheck.sh`<br>`cmd/d2ddet/wirecheck.go`<br>`cmd/d2ddet/wirecheck_test.go`<br>`docs/probes/dx-wirelive.md` | - |
+| fkline | proposed | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
+| fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
+| fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |
+| dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
+| dxshipcheck | proposed | - | `cmd/didlebundle/enginecheck.go`<br>`cmd/didlebundle/enginecheck_test.go`<br>`deploy/d2d-container/entrypoint.sh` | - |
+| fkjournal | proposed | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
+| fkcmdfeed | proposed | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
+| dxviewsrc | proposed | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
+| dxlabcut | proposed | - | `docs/probes/dx-labcut.md` | `d2d-lab-binary` |
+| dxhashfirsta | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
+| dxhashfirstb | proposed | - | `cmd/d2ddet/main.go`<br>`cmd/d2ddet/main_test.go` | - |
+| dxsetupfile | proposed | - | `cmd/d2scenario/emit.go`<br>`cmd/d2scenario/emit_test.go`<br>`internal/scenario/d2dargs.go`<br>`internal/scenario/d2dargs_test.go` | - |
+| dxsetupflip | proposed | - | `internal/scenario/d2dargs.go`<br>`tools/provingground/scenarios/`<br>`docs/probes/dx-setupflip.md` | - |
+| keytick | proposed | - | `internal/d2dinput/`<br>`cmd/d2bot/d2dwire.go` | - |
+| itematpin | proposed | - | `internal/d2dctl/journal.go`<br>`cmd/d2bot/d2dwire.go` | - |
+| journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -228,6 +253,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 7fef5d65b 12-19 13:21 `Merge agent/dxcards: Merge branch 'main' into dxcards` (dxcards)
+- ea7becc54 12-19 13:19 `Merge branch 'main' into dxcards` (-)
 - 586a47227 12-19 13:08 `Merge agent/sctail: Merge branch 'main' into sctail` (sctail)
 - 24c1a67de 12-19 13:07 `Merge branch 'main' into sctail` (-)
 - a63a312d8 12-19 12:40 `Merge agent/srr3levels: Merge branch 'main' into srr3levels` (srr3levels)
@@ -236,6 +263,4 @@
 - 0bfc3e03a 12-19 12:24 `Merge branch 'main' into srsessiontick` (-)
 - 737e45e84 12-19 12:11 `Merge remote-tracking branch 'origin/main' into agent/sctail` (-)
 - d46e3844f 12-19 12:05 `Merge agent/scjournal: Merge branch 'main' into scjournal` (scjournal)
-- 8af2acab8 12-19 12:04 `Merge branch 'main' into scjournal` (-)
-- b20d8ce42 12-19 11:51 `Merge agent/sclockstep2: Merge branch 'main' into sclockstep2` (sclockstep2)
 <!-- statusgen:end -->

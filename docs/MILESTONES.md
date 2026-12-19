@@ -49,16 +49,17 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-14 Proving Ground and lab | 165 | 125 | 3 | 0 | 29 | 0 | 6 | 76% | 2026-12-19 | 29 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-75118 detdoc |
+| m-8 Fork and upstream sync | 40 | 18 | 0 | 0 | 0 | 0 | 22 | 45% | 2026-12-19 | 81 | TASK-75132 dxshipcheck, TASK-75119 dxverbmap, TASK-75120 dxwirepin1 |
+| m-14 Proving Ground and lab | 168 | 125 | 3 | 0 | 29 | 0 | 9 | 74% | 2026-12-19 | 38 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-75118 detdoc |
 | m-21 Bot core and arbiter | 213 | 128 | 1 | 0 | 74 | 0 | 7 | 60% | 2026-12-19 | 38 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 79 | 54 | 0 | 0 | 21 | 0 | 4 | 68% | 2026-12-19 | 9 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-24 Research and reviews | 101 | 88 | 0 | 0 | 11 | 0 | 1 | 87% | 2026-12-19 | 5 | TASK-75141 devctlplan |
 | (none) no milestone | 1197 | 704 | 4 | 0 | 414 | 0 | 75 | 59% | 2026-12-18 | 209 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 21 | 0 | 6 | 75% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
-| m-24 Research and reviews | 100 | 88 | 0 | 0 | 11 | 0 | 0 | 88% | 2026-12-18 | 5 | - |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 13 | 0 | 15 | 55% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
 | m-16 Quests and navigation | 148 | 93 | 0 | 0 | 50 | 0 | 4 | 63% | 2026-12-16 | 41 | TASK-983 bsmdef, TASK-2028 shrinewell, TASK-1594 cainfix4 |
@@ -74,7 +75,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-9 Dark ledger closeout | 36 | 35 | 0 | 0 | 1 | 0 | 0 | 97% | 2026-11-29 | 1 | - |
 | m-0 Gate 2 pass | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-11-07 | 3 | TASK-40 tpreserve-live |
 | m-3 Metacurrency v1 | 6 | 2 | 0 | 0 | 0 | 0 | 0 | 33% | 2026-11-07 | 7 | - |
-| m-8 Fork and upstream sync | 18 | 18 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-12-13 | 0 | - |
 | m-7 Item generator fidelity | 9 | 9 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
 | m-11 Legit hero generator and test heroes | 16 | 16 | 0 | 0 | 0 | 0 | 0 | 100% | 2026-11-29 | 0 | - |
 
