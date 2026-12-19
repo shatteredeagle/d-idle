@@ -17,6 +17,8 @@ card: "keytick"
 branch: agent/keytick
 lane: next
 verified: U
+result: "Bot-side fix: d2dinput.Controller steps one tick after a successful key, click, rclick, hover or text when the clock is lockstep (a Pacer, or the bot's LateClock with Lockstep()), so the input is applied at a tick boundary before the next read. Verified HEADLESS on the worker host (P5 d2d build, seed 23, 60,000 ticks, autoloot on, run B with D2DCTL_DELAY_MS=8), not live game: the plain-vs-delayed divergence at record 62692 (game 1 tick 9757, state after key i) is gone, the pair now agrees to record 81373 (52 equal checkpoints, tick 13020, the first game end). The remaining diff there is the known per-run socket path artifact in the failed state digest (sr-p5-t6-stretch section 5), so full-run identity (AC #2) is NOT shown. Fork-side cause not read (S); no fork card needed for this. Only key, click, hover and text are covered; other verbs unchecked (U)."
+evidence: "go test -p 1 ./internal/d2dinput ./internal/d2denv; pair.sh kt d2bot.kt 23 60000 40m 2 with AUTOLOOT=on DELAY_RUN=B DELAY_MS=8, d2ddet compare; first try (Pacer-only check, before LateClock) still diverged at 62692, commit 8a4ddae56 then the LateClock fix."
 owns:
   - "internal/d2dinput/"
   - "cmd/d2bot/d2dwire.go"
@@ -32,7 +34,7 @@ From sr-p5-t6-stretch section 3 (V): the delayed run diverges at record 62692 (g
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 either the fork applies input before it answers or the bot always steps 1 before it reads a state that depends on the key (decision between the two is made in the card; a fork change is a separate fork card)
+- [x] #1 either the fork applies input before it answers or the bot always steps 1 before it reads a state that depends on the key (decision between the two is made in the card; a fork change is a separate fork card)
 - [ ] #2 st-style pair (seed 23, 60,000 ticks, autoloot on) with D2DCTL_DELAY_MS=8 on one run compares identical to a plain run; check inventory= in the state text right after 'key i'
-- [ ] #3 result says verified headless on the worker host, not live game
+- [x] #3 result says verified headless on the worker host, not live game
 <!-- AC:END -->
