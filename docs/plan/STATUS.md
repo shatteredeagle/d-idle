@@ -226,6 +226,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4f58f2d08 12-19 01:29 `Merge agent/brokeadmit: Merge branch 'main' into brokeadmit` (brokeadmit)
+- 6530b07f4 12-19 01:28 `Merge branch 'main' into brokeadmit` (-)
 - a9593ffaf 12-19 01:12 `Merge agent/board-1219b: Merge branch 'main' into board-1219b` (board-1219b)
 - c3aa08e07 12-19 01:09 `Merge branch 'main' into board-1219b` (-)
 - bb09322ba 12-19 00:55 `Merge agent/brokestall: Merge branch 'main' into brokestall` (brokestall)
@@ -234,6 +236,4 @@
 - c1e2cb105 12-19 00:27 `Merge agent/cfgpincheck: Merge branch 'main' into cfgpincheck` (cfgpincheck)
 - 40809274c 12-19 00:25 `Merge branch 'main' into cfgpincheck` (-)
 - 1c5f2d7e1 12-18 23:57 `Merge agent/board-1218u: Merge branch 'main' into board-1218u` (board-1218u)
-- 360bfdb24 12-18 23:55 `Merge branch 'main' into board-1218u` (-)
-- 88b3fbea3 12-18 23:46 `Merge agent/board-1218t: Merge branch 'main' into board-1218t` (board-1218t)
 <!-- statusgen:end -->
