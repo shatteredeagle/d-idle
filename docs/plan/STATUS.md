@@ -169,8 +169,7 @@
 | srt6rerun | proposed | - | `docs/probes/sr-p5-t6-rerun.md` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
-| statemask | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`docs/probes/sr-state-tokens.md` | - |
-| journalloud | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
+| srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -227,14 +226,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a63a312d8 12-19 12:40 `Merge agent/srr3levels: Merge branch 'main' into srr3levels` (srr3levels)
+- f12de5d99 12-19 12:39 `Merge branch 'main' into srr3levels` (-)
+- 5fe80915f 12-19 12:25 `Merge agent/srsessiontick: Merge branch 'main' into srsessiontick` (srsessiontick)
+- 0bfc3e03a 12-19 12:24 `Merge branch 'main' into srsessiontick` (-)
 - d46e3844f 12-19 12:05 `Merge agent/scjournal: Merge branch 'main' into scjournal` (scjournal)
 - 8af2acab8 12-19 12:04 `Merge branch 'main' into scjournal` (-)
 - b20d8ce42 12-19 11:51 `Merge agent/sclockstep2: Merge branch 'main' into sclockstep2` (sclockstep2)
 - a852eb1ef 12-19 11:50 `Merge branch 'main' into sclockstep2` (-)
 - ce5c8953c 12-19 11:42 `Merge agent/scdetfloor: d2ddet: refuse empty, prefix and below-floor journals (exit 3); pair.sh keeps the real exit code and a port per run` (scdetfloor)
 - d6caefbb1 12-19 11:24 `Merge agent/srfinish: Merge branch 'main' into srfinish` (srfinish)
-- 5cd9d35c2 12-19 11:23 `Merge branch 'main' into srfinish` (-)
-- 399548d59 12-19 11:08 `Merge agent/srt6rerun2: srt6rerun2: leakcheck and controls fix` (srt6rerun2)
-- 4f58f2d08 12-19 01:29 `Merge agent/brokeadmit: Merge branch 'main' into brokeadmit` (brokeadmit)
-- 6530b07f4 12-19 01:28 `Merge branch 'main' into brokeadmit` (-)
 <!-- statusgen:end -->

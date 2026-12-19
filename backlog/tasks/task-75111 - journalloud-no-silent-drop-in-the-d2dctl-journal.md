@@ -1,10 +1,11 @@
 ---
 id: TASK-75111
 title: 'journalloud: no silent drop in the d2dctl journal'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T16:34:00Z'
+updated_date: '2026-12-19T17:20:00Z'
 labels:
   - bot
   - bot-fix
