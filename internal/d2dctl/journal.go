@@ -171,7 +171,7 @@ func ReplyHash(r *Reply) string {
 	for _, l := range r.Lines {
 		l = camRe.ReplaceAllString(frameRe.ReplaceAllString(l, ""), "cam=")
 		if isState(l) {
-			l = clockRe.ReplaceAllString(l, "")
+			l = sfxRe.ReplaceAllString(clockRe.ReplaceAllString(l, ""), "sfx=")
 		}
 		h.Write([]byte(l))
 		h.Write([]byte{'\n'})
@@ -189,6 +189,11 @@ var (
 	// clockRe: the " clock=<n>" token newer d2d binaries add to the "state" reply (upstream PR 1019, the game clock).
 	// Masked so replies recorded with an older binary hash the same; a reply without the token is unchanged.
 	clockRe = regexp.MustCompile(` clock=[-0-9.]+`)
+	// sfxRe: the "sfx=" token of the "state" reply, the sound-effect queue (id:pan:vol/vol,...). Audio runs on real time
+	// in d2d (docs/d2d-fork.md), so the queue differs between same-seed runs; it is the ONLY token of "state" that
+	// differed in two raw files of a same-seed pair beyond cam= and clock= (V, docs/probes/sr-state-tokens.md), and
+	// nothing in the bot reads it (V, grep). Masked on screen= lines only.
+	sfxRe = regexp.MustCompile(`sfx=[^ ]*`)
 )
 
 // isState reports whether a reply line is a "state" line (it starts with its first key, screen=).

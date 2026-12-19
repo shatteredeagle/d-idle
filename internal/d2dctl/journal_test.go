@@ -174,3 +174,24 @@ func TestJournalFailedCheckpointAndWriteError(t *testing.T) {
 		t.Fatal("write error not returned")
 	}
 }
+
+// Two "state" lines of a same-seed pair (det raw files, tick 64): they differ only in the sfx queue. The hash masks sfx=
+// on screen= lines and nothing else: another token or another verb with sfx= still counts.
+func TestReplyHashMasksStateSfx(t *testing.T) {
+	const head = "screen=ingame clock=64 save=-1 cam=30.70,13.70 walking=0 gold=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx="
+	a := &d2dctl.Reply{Lines: []string{head + "2578:-29:0.01/0.03,2721:0:1.00/1.00"}}
+	b := &d2dctl.Reply{Lines: []string{head + "2578:-29:0.01/0.03,2720:0:1.00/1.00"}}
+	none := &d2dctl.Reply{Lines: []string{head}}
+	if d2dctl.ReplyHash(a) != d2dctl.ReplyHash(b) || d2dctl.ReplyHash(a) != d2dctl.ReplyHash(none) {
+		t.Error("sfx= not masked")
+	}
+	m := &d2dctl.Reply{Lines: []string{strings.Replace(a.Lines[0], "music=4673", "music=4674", 1)}}
+	if d2dctl.ReplyHash(a) == d2dctl.ReplyHash(m) {
+		t.Error("music= masked too")
+	}
+	o1 := &d2dctl.Reply{Lines: []string{"gold=5 sfx=1:0:1/1"}}
+	o2 := &d2dctl.Reply{Lines: []string{"gold=5 sfx=2:0:1/1"}}
+	if d2dctl.ReplyHash(o1) == d2dctl.ReplyHash(o2) {
+		t.Error("non-state reply masked")
+	}
+}
