@@ -165,14 +165,10 @@
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
-| safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
-| slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
-| nightpin | in-progress | - | `tools/night.sh`<br>`tools/night-precheck.sh`<br>`tools/night_test.sh`<br>`tools/night-precheck_test.sh` | - |
-| sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
+| srt6rerun | proposed | - | `docs/probes/sr-p5-t6-rerun.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
-| andyretry | proposed | - | `docs/probes/andariel-retry-2026-12-18.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -229,14 +225,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- e96166797 12-18 22:28 `Merge agent/andyretry: Merge branch 'main' into andyretry` (andyretry)
-- a261a5ab8 12-18 22:26 `Merge branch 'main' into andyretry` (-)
-- 385f804c3 12-18 22:21 `Merge agent/nightpin: Merge branch 'main' into nightpin` (nightpin)
-- 4d7b7876c 12-18 22:19 `Merge branch 'main' into nightpin` (-)
-- f9798b426 12-18 22:11 `Merge agent/sorcarmordrop: Merge branch 'main' into sorcarmordrop` (sorcarmordrop)
-- 813dea6ca 12-18 22:10 `Merge origin/main into agent/nightpin` (-)
-- 8e0ec6d02 12-18 22:09 `Merge branch 'main' into sorcarmordrop` (-)
-- 40ab70979 12-18 21:56 `Merge agent/deathpause: Merge branch 'main' into deathpause` (deathpause)
-- e7db07862 12-18 21:55 `Merge branch 'main' into deathpause` (-)
-- 4aae08a76 12-18 21:39 `Merge agent/guardevidence: Merge branch 'main' into guardevidence` (guardevidence)
+- 7fadb471a 12-18 23:27 `Merge agent/evsorc3007: Merge branch 'main' into evsorc3007` (evsorc3007)
+- 487263cc4 12-18 23:25 `Merge branch 'main' into evsorc3007` (-)
+- 1e4439dec 12-18 23:18 `Merge agent/sr-t6rerun: Merge branch 'main' into sr-t6rerun` (sr-t6rerun)
+- 30154d732 12-18 23:16 `Merge branch 'main' into sr-t6rerun` (-)
+- 244d3d5a1 12-18 23:12 `Merge agent/safereplay: Merge branch 'main' into safereplay` (safereplay)
+- 10e7ce57b 12-18 23:10 `Merge branch 'main' into safereplay` (-)
+- 34941a3be 12-18 22:58 `Merge agent/drainflake: Merge branch 'main' into drainflake` (drainflake)
+- 01182e304 12-18 22:55 `Merge branch 'main' into drainflake` (-)
+- 6a2e6890a 12-18 22:50 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
+- 4c88d3a74 12-18 22:48 `Merge branch 'main' into sorctablegap` (-)
 <!-- statusgen:end -->

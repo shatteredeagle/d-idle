@@ -1,10 +1,13 @@
 ---
 id: TASK-75101
-title: 'andyretry: why the Sorceress retries Andariel every few game minutes without getting her below 50%'
-status: Proposed
+title: >-
+  andyretry: why the Sorceress retries Andariel every few game minutes without
+  getting her below 50%
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T00:30:00Z'
+updated_date: '2026-12-19T03:38:00Z'
 labels:
   - bot
   - research

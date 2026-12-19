@@ -234,7 +234,6 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
-docs/probes/andariel-retry-2026-12-18.md  credit-runner  andyretry
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
@@ -250,15 +249,14 @@ docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/potpack-2026-12.md  credit-runner  potpack
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
-docs/probes/safereplay-2026-12-18.md  credit-runner  safereplay
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
-docs/probes/sorc-table-gap-2026-12-18.md  credit-runner  sorctablegap
 docs/probes/sr-next.md  live-agent  srnext
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
+docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
@@ -385,12 +383,6 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/night-precheck.sh  credit-runner  nightpin
-tools/night-precheck_test.sh  credit-runner  nightpin
-tools/night.sh  credit-runner  nightpin
-tools/night_test.sh  credit-runner  nightpin
-tools/provingground/andyrecert.sh  credit-runner  slotclean
-tools/provingground/andyrecert_drain_test.sh  credit-runner  slotclean
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
@@ -421,7 +413,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
-tools/safereplay/  credit-runner  safereplay
 ui/  credit-runner  uisdk
 ui/lib/app.dart  credit-runner  uiarthero2
 ui/lib/data/  credit-runner  uiclient
