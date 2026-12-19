@@ -1,10 +1,13 @@
 ---
 id: TASK-75082
-title: 'sorctablegap: Sorceress profile names Charged Bolt, Chilling Armor and Shiver Armor that the build table never buys'
-status: Proposed
+title: >-
+  sorctablegap: Sorceress profile names Charged Bolt, Chilling Armor and Shiver
+  Armor that the build table never buys
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:06:00Z'
+updated_date: '2026-12-19T04:01:00Z'
 labels:
   - bot
   - research
