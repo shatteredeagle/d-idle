@@ -72,8 +72,13 @@ type Journal struct {
 }
 
 // CheckpointVerbs are the reads whose replies make up a state hash. "dump" without the time section: game_ms and
-// wall-time fields would differ by construction. Order matters (it is the hash input).
-var CheckpointVerbs = []string{"dump player,stats,items,quests,ui,merc", "monsters", "ground"}
+// wall-time fields would differ by construction. "hash" is the engine's own state hash (the lab d2d's verb, V
+// docs/probes/sr-p5-t6-rerun.md): a checkpoint then shows whether the engine or the bot diverged first. Order matters
+// (it is the hash input).
+var CheckpointVerbs = []string{"dump player,stats,items,quests,ui,merc", "monsters", "ground", "hash"}
+
+// optionalVerb are checkpoint verbs only the lab d2d has; an error reply leaves them out instead of failing the checkpoint.
+var optionalVerb = map[string]bool{"hash": true}
 
 // DefaultSkip are the verbs the journal leaves out.
 var DefaultSkip = map[string]bool{"ping": true, "info": true, "clock": true, "screenshot": true}
@@ -250,6 +255,8 @@ func (c *Client) journal(line string, rep *Reply, err error) {
 			var ce *CmdError
 			if !errors.As(cerr, &ce) {
 				c.drop(cerr)
+			} else if optionalVerb[v] {
+				continue // a stock d2d answers err to the lab verb: the checkpoint is the other replies
 			}
 			j.checkpoint(nil, cerr)
 			return

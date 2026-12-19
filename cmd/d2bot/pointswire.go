@@ -171,6 +171,15 @@ func wirePoints(stateDir, hero string, ref *runnerRef, r *bot.Runner, e *env.Env
 		Playable: combat.Playable,
 		Attack:   attackKinds(),
 	}
+	// The read-back polls on the env clock: virtual time under lockstep (a wall sleep and deadline made the poll count
+	// differ per run and cost 6 wall s per point, docs/probes/sr-p5-t6-rerun.md), wall time otherwise.
+	if e.Clock != nil {
+		cfg.Now = e.Clock.Now
+		cfg.Sleep = func(ctx context.Context, d time.Duration) error {
+			e.Clock.Sleep(d)
+			return ctx.Err()
+		}
+	}
 	if c != nil {
 		cfg.Base = func(ctx context.Context) (*[4]int, bool) {
 			a, ok, err := c.BaseAttrs(ctx)

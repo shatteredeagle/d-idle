@@ -182,7 +182,7 @@ data/capabilities/proven.json  live-agent  skp-sorceress-blizzard
 data/capabilities/proven.json  live-agent  skp-sorceress-cold
 data/capabilities/proven.json  live-agent  skp-sorceress-fire
 data/capabilities/proven.json  live-agent  skp-sorceress-lightning
-data/darklaunch/  credit-runner  dlnodates
+data/darklaunch/bot.deathPauseResumeMin.json  credit-runner  deathpause
 data/darklaunch/merc.earlyHireLevel.json  credit-runner  stage2
 data/darklaunch/respec.driver.json  credit-runner  respecdriver
 data/seeds/heldout.d/sliceab.json  credit-runner  sliceab
@@ -208,9 +208,9 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
+docs/knobs.md  credit-runner  deathpause
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
-docs/knobs.md  credit-runner  sleconloot
 docs/knobs.md  credit-runner  stage2
 docs/merc-revive.md  credit-runner  mercplayer
 docs/merc-wire.md  credit-runner  mercplayer
@@ -246,7 +246,6 @@ docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedan
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
 docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
-docs/probes/kitbuy-gold-2026-12-18.md  credit-runner  kitbuygold
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/potpack-2026-12.md  credit-runner  potpack
@@ -256,6 +255,7 @@ docs/probes/safereplay-2026-12-18.md  credit-runner  safereplay
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
+docs/probes/sorc-table-gap-2026-12-18.md  credit-runner  sorctablegap
 docs/probes/sr-next.md  live-agent  srnext
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
@@ -266,7 +266,6 @@ docs/probes/test-characters.md  credit-runner  respecdriver
 docs/probes/test-characters.md  credit-runner  skpbarb
 docs/probes/test-characters.md  live-agent  fid-fixtures
 docs/probes/tpreserve.md  live-agent  tpreserve-live
-docs/process/dark-launch.md  credit-runner  dlnodates
 docs/process/lane-queue-plan.md  credit-runner  laneq
 docs/process/pg-ops-mgonejob.md  credit-runner  mgonejob
 docs/questboard.md  credit-runner  mercplayer
@@ -290,8 +289,8 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
-internal/bot/death.go  credit-runner  corpseolder
-internal/bot/death_test.go  credit-runner  corpseolder
+internal/bot/death.go  credit-runner  deathpause
+internal/bot/deathpause_test.go  credit-runner  deathpause
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -337,17 +336,15 @@ internal/decide/variants_test.go  credit-runner  qdensity
 internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  stage2
+internal/env/tuning_bot.go  credit-runner  deathpause
 internal/env/tuning_bot.go  credit-runner  stage2
 internal/env/tuning_loot.go  credit-runner  potpack
-internal/env/tuning_loot.go  credit-runner  sleconloot
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
 internal/env/tuning_quests.go  credit-runner  mercplayer
 internal/env/tuning_resource.go  credit-runner  stage2
 internal/env/tuning_respec.go  credit-runner  respecdriver
 internal/fidvendor  live-agent  fidprobe-vendor
-internal/goals/manager.go  credit-runner  deathholdfarm
-internal/goals/manager_test.go  credit-runner  deathholdfarm
 internal/leveler/build.go  credit-runner  respecdriver
 internal/leveler/build.go  credit-runner  sorcstatic
 internal/leveler/early_test.go  credit-runner  sorcstatic
@@ -356,9 +353,7 @@ internal/leveler/respec.go  credit-runner  respecdriver
 internal/leveler/respec_test.go  credit-runner  respecdriver
 internal/loot/loot.go  credit-runner  potpack
 internal/loot/lootskip_test.go  credit-runner  potpack
-internal/loot/pickup.go  credit-runner  sleconloot
 internal/loot/potionplan.go  credit-runner  potpack
-internal/loot/sleconloot_test.go  credit-runner  sleconloot
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
@@ -386,10 +381,12 @@ lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/cfgpin_check.sh  credit-runner  cfgpincheck
+tools/ci/check.sh  credit-runner  cfgpincheck
+tools/ci/test_cfgpin_check.sh  credit-runner  cfgpincheck
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
-tools/darklaunch/  credit-runner  dlnodates
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
 tools/provingground/andyrecert.sh  credit-runner  slotclean
@@ -399,6 +396,7 @@ tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
 tools/provingground/scenarios/apppreset.json  credit-runner  mercplayer
 tools/provingground/scenarios/evidence.json  credit-runner  missilekind
+tools/provingground/scenarios/levelfresh.json  credit-runner  slecontoolsdrop
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-default
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-javelin
 tools/provingground/scenarios/loadout.json  live-agent  skp-amazon-multishot

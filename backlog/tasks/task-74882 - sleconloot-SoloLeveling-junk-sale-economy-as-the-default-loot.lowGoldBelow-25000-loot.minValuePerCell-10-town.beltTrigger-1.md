@@ -1,7 +1,7 @@
 ---
 id: TASK-74882
 title: 'sleconloot: SoloLeveling junk-sale economy as the default (loot.lowGoldBelow 25000, loot.minValuePerCell 10, town.beltTrigger 1)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-17T15:38:00Z'
