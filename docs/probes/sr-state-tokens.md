@@ -1,6 +1,6 @@
 # The wall-dependent tokens of the d2d `state` reply
 
-> status: current, 2026-12-19 (card statemask, TASK-75110, with journalloud TASK-75111 on the same branch). Answers finding F2 of [fable-review-scenariorunner-2026-12-19.md](fable-review-scenariorunner-2026-12-19.md): the `state` digest differed on 6,976 of 6,986 reads in det-p7 and `-ignore state` hid the whole verb. Headless d2d on the worker host, nothing else touched.
+> status: current, 2026-12-19 (card statemask, TASK-75110, with journalloud TASK-75111 on the same branch). Answers finding F2 of `fable-review-scenariorunner-2026-12-19.md` (on branch agent/fbsr until merged): the `state` digest differed on 6,976 of 6,986 reads in det-p7 and `-ignore state` hid the whole verb. Headless d2d on the worker host, nothing else touched.
 
 ## Result
 
