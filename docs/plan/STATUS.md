@@ -165,11 +165,10 @@
 | d2botreprof | proposed | - | `docs/probes/d2bot-cpu-reprofile-2026-12-18.md` | - |
 | replanboard | proposed | - | `internal/bot/loop.go`<br>`internal/bot/replan_board_test.go` | - |
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
-| safereplay | proposed | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
+| safereplay | queued | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
-| drainflake | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

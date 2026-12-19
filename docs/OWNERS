@@ -249,7 +249,6 @@ docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/potpack-2026-12.md  credit-runner  potpack
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
-docs/probes/safereplay-2026-12-18.md  credit-runner  safereplay
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
 docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
@@ -383,8 +382,6 @@ tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/provingground/andyrecert.sh  credit-runner  drainflake
-tools/provingground/andyrecert_drain_test.sh  credit-runner  drainflake
 tools/provingground/golden/  credit-runner  mercplayer
 tools/provingground/golden/  credit-runner  skpbarb
 tools/provingground/golden/  live-agent  skp-sorceress-cold
@@ -415,7 +412,6 @@ tools/provingground/scenarios/loadout.json  live-agent  skp-sorceress-lightning
 tools/provingground/scenarios/skpbarb.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  credit-runner  skpbarb
 tools/provingground/scenarios/tiers.json  live-agent  skp-sorceress-cold
-tools/safereplay/  credit-runner  safereplay
 ui/  credit-runner  uisdk
 ui/lib/app.dart  credit-runner  uiarthero2
 ui/lib/data/  credit-runner  uiclient

@@ -1,7 +1,7 @@
 ---
 id: TASK-75056
 title: 'safereplay: offline replay of the night logs, time left at each death line'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:56:00Z'
@@ -22,6 +22,7 @@ owns:
   - "tools/safereplay/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-19 04:09'
 ---
 
 ## Description

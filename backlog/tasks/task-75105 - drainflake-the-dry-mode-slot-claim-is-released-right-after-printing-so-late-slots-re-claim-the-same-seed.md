@@ -1,10 +1,13 @@
 ---
 id: TASK-75105
-title: 'drainflake: the dry-mode slot claim is released right after printing, so late slots re-claim the same seed'
-status: Proposed
+title: >-
+  drainflake: the dry-mode slot claim is released right after printing, so late
+  slots re-claim the same seed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T03:44:00Z'
+updated_date: '2026-12-19T04:09:00Z'
 labels:
   - bot
   - bug

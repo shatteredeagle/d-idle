@@ -51,11 +51,11 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-21 Bot core and arbiter | 211 | 128 | 1 | 0 | 72 | 0 | 7 | 61% | 2026-12-19 | 36 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 54 | 26 | 0 | 0 | 7 | 0 | 16 | 48% | 2026-12-19 | 113 | TASK-936 epic-act1, TASK-937 epic-act2, TASK-938 epic-act3 |
-| m-23 Lab ops and tooling | 79 | 54 | 0 | 0 | 20 | 0 | 5 | 68% | 2026-12-19 | 9 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
+| m-23 Lab ops and tooling | 79 | 54 | 0 | 0 | 21 | 0 | 4 | 68% | 2026-12-19 | 9 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | (none) no milestone | 1197 | 704 | 4 | 1 | 414 | 0 | 74 | 59% | 2026-12-18 | 209 | TASK-74969 sr-p0-merge, TASK-2044 bandhealth, TASK-2093 elreference |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 20 | 0 | 7 | 75% | 2026-12-18 | 18 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-75086 cfgpincheck |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
-| m-14 Proving Ground and lab | 152 | 118 | 1 | 0 | 26 | 0 | 5 | 78% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-74614 earnedfixes, TASK-2300 kolbotlane2 |
+| m-14 Proving Ground and lab | 152 | 118 | 1 | 1 | 26 | 0 | 4 | 78% | 2026-12-18 | 29 | TASK-75023 d2botcpu, TASK-75056 safereplay, TASK-74614 earnedfixes |
 | m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-24 Research and reviews | 100 | 88 | 0 | 0 | 11 | 0 | 0 | 88% | 2026-12-18 | 5 | - |
