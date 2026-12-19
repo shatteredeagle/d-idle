@@ -352,8 +352,6 @@ internal/loot/potionplan.go  credit-runner  potpack
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
-internal/plandata/actgates.json  credit-runner  slecongate18
-internal/plandata/actgates_test.go  credit-runner  slecongate18
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
