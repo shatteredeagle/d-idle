@@ -1,0 +1,42 @@
+---
+id: TASK-75109
+title: 'srfinish: ScenarioRunner issue draft: T4 second day, doc fixes, engine-only claim'
+status: Proposed
+assignee:
+  - live-agent
+created_date: '2026-12-19T16:11:00Z'
+labels:
+  - docs
+  - probe
+  - lane-lab
+milestone: m-14
+dependencies: []
+priority: high
+ordinal: 69038000
+card: "srfinish"
+branch: agent/srfinish
+lane: next
+verified: U
+controls: TODO
+owns:
+  - "docs/probes/sr-p5-opus-review.md"
+  - "docs/probes/sr-p5-proof.md"
+  - "docs/probes/sr-p5-t6-rerun2.md"
+  - "docs/probes/sr-p5-t4-day2.md"
+  - "docs/upstream/scenariorunner-issue-draft.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+From docs/probes/sr-p5-opus-review.md (Opus review 2026-12-19). Nothing is posted to GitHub: owner reviews the draft first.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 T4 second day run (about 15 min, no build) recorded in docs/probes/sr-p5-t4-day2.md with the verdict
+- [ ] #2 sr-p5-proof status line corrected (T6 no longer red; camera-smoothing cause dropped) and the re-run 2 run-end range corrected to ticks 12300-12363 with D and E differing; the Opus review doc cherry-picked from agent/srreview commit 1dcf9f37c
+- [ ] #3 docs/upstream/scenariorunner-issue-draft.md: one-page issue draft with the engine-only claim of the Opus review (T7 and T6 and the bot left out), marked DRAFT, not posted
+<!-- AC:END -->
