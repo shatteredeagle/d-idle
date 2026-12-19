@@ -1,0 +1,40 @@
+---
+id: TASK-75165
+title: 'repairgold: a repair in a town visit may not spend the gold of the town portal scroll when the hero has none'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-19T22:06:00Z'
+labels:
+  - bot
+  - bot-fix
+  - lane-bot
+milestone: m-15
+dependencies: []
+priority: high
+ordinal: 69083000
+card: "repairgold"
+branch: agent/repairgold
+lane: next
+verified: U
+owns:
+  - "internal/town/chores.go"
+  - "internal/town/chores_test.go"
+  - "internal/town/route.go"
+  - "internal/town/route_test.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+lane-bot finding (V, RG6186 bot.log): 12:03:35 route waive refuse can pay gold=154 kitTPGold=100; 12:03:39 town trip reason recovery restock (no healing potion, gold 154) emergency by waypoint, no portal; 12:03:40 chores done [repair, shop] with the town budget showing repair -147, 7 left; the shop bought nothing, tp 0; the scroll was bought only at 12:03:52 after a walk home when gold was 153 again. Paid chore order (ammo, beltbuy, repair, shop) is in internal/town/route.go:38, step list chores.go ~502. Replaces canpaytrip (the trip fires) and tpfirst (scroll-first buy order is fine). Result line to carry: tpfirst dropped (not reproduced); canpaytrip dropped (the trip fires, repair eats the scroll gold). Owns may widen: the worker confirms the file.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 from the RG6186 log 12:03:17-12:03:52 show the town budget lines (repair -147, left 7, shop bought nothing) and the code that lets repair spend below resource.KitTPGold when tp is 0
+- [ ] #2 with tp 0 and gold below repair cost plus resource.KitTPGold the repair is skipped or capped at gold minus KitTPGold (the scroll is reserved, as manaReserve does for mana in shop.go:226); with a scroll or enough gold nothing changes; Paladin and Sorceress tests; the reserve is data (existing KitTPGold or a knob), no class literals; town tests need game tables: run on the lab worker host
+- [ ] #3 lane-lab seed 6186 replay: no 'chores done [repair, shop]' where repair spent the scroll's gold, or the card says not verified live
+<!-- AC:END -->
