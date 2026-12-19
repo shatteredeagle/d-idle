@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"regexp"
 	"runtime"
@@ -64,11 +65,38 @@ type Journal struct {
 	Raw      io.Writer
 	RawVerbs map[string]bool
 
-	mu   sync.Mutex
-	w    *bufio.Writer
-	f    *os.File
-	tick int
-	n    int
+	mu      sync.Mutex
+	w       *bufio.Writer
+	f       *os.File
+	tick    int
+	n       int
+	werr    error // first write or flush error of the journal file; CloseJournal returns it
+	nomatch int   // step replies without a parsable tick
+}
+
+// emit writes one record and keeps the first write error: a full disk gives a short journal that a comparer would call
+// identical, so the failure is logged loudly once, and returned by CloseJournal. The caller holds j.mu.
+func (j *Journal) emit(format string, a ...any) {
+	_, err := fmt.Fprintf(j.w, format, a...)
+	j.fail(err)
+}
+
+func (j *Journal) flush() { j.fail(j.w.Flush()) }
+
+func (j *Journal) fail(err error) {
+	if err == nil || j.werr != nil {
+		return
+	}
+	j.werr = err
+	log.Printf("d2dctl journal: WRITE FAILED at tick %d, the journal is incomplete and must not be compared: %v", j.tick, err)
+}
+
+// mark writes a "# ..." comment record and logs the same text; the comparer skips comments, the log and the file
+// both say that a record is missing. The caller holds j.mu.
+func (j *Journal) mark(format string, a ...any) {
+	msg := fmt.Sprintf(format, a...)
+	log.Printf("d2dctl journal: %s", msg)
+	j.emit("# %s\n", msg)
 }
 
 // CheckpointVerbs are the reads whose replies make up a state hash. "dump" without the time section: game_ms and
@@ -90,7 +118,7 @@ func (c *Client) OpenJournal(path string, every int) error {
 		return err
 	}
 	j := &Journal{Every: every, Skip: DefaultSkip, f: f, w: bufio.NewWriter(f)}
-	fmt.Fprintf(j.w, "# d2dctl journal v1 every=%d verbs=%s\n", every, strings.Join(CheckpointVerbs, ";"))
+	j.emit("# d2dctl journal v1 every=%d verbs=%s\n", every, strings.Join(CheckpointVerbs, ";"))
 	c.mu.Lock()
 	c.jr = j
 	c.mu.Unlock()
@@ -121,8 +149,11 @@ func (c *Client) CloseJournal() error {
 	}
 	j.mu.Lock()
 	defer j.mu.Unlock()
-	j.w.Flush()
-	return j.f.Close()
+	j.flush()
+	if err := j.f.Close(); err != nil {
+		j.fail(err)
+	}
+	return j.werr
 }
 
 // Tick is the last lockstep tick the journal saw (0 before the first step or clock reply).
@@ -140,7 +171,7 @@ func ReplyHash(r *Reply) string {
 	for _, l := range r.Lines {
 		l = camRe.ReplaceAllString(frameRe.ReplaceAllString(l, ""), "cam=")
 		if isState(l) {
-			l = clockRe.ReplaceAllString(l, "")
+			l = musicOldRe.ReplaceAllString(sfxRe.ReplaceAllString(clockRe.ReplaceAllString(l, ""), "sfx="), "music_old=")
 		}
 		h.Write([]byte(l))
 		h.Write([]byte{'\n'})
@@ -158,6 +189,14 @@ var (
 	// clockRe: the " clock=<n>" token newer d2d binaries add to the "state" reply (upstream PR 1019, the game clock).
 	// Masked so replies recorded with an older binary hash the same; a reply without the token is unchanged.
 	clockRe = regexp.MustCompile(` clock=[-0-9.]+`)
+	// sfxRe: the "sfx=" token of the "state" reply, the sound-effect queue (id:pan:vol/vol,...). Audio runs on real time
+	// in d2d (docs/d2d-fork.md), so the queue differs between same-seed runs; it is the ONLY token of "state" that
+	// differed in two raw files of a same-seed pair beyond cam= and clock= (V, docs/probes/sr-state-tokens.md), and
+	// nothing in the bot reads it (V, grep). Masked on screen= lines only.
+	sfxRe = regexp.MustCompile(`sfx=[^ ]*`)
+	// musicOldRe: "music_old=", the previous music track while a cross-fade runs (4673 in one run, 0 in its same-seed
+	// twin at the same tick, V docs/probes/sr-state-tokens.md); same audio-on-real-time cause as sfx=, not read by the bot.
+	musicOldRe = regexp.MustCompile(`music_old=[^ ]*`)
 )
 
 // isState reports whether a reply line is a "state" line (it starts with its first key, screen=).
@@ -182,6 +221,8 @@ func (j *Journal) note(line string, rep *Reply, err error) (checkpoint bool) {
 		prev := j.tick
 		if t, ok := parseClock(rep).KV.Int("tick"); ok {
 			j.tick = t
+		} else {
+			j.mark("tick unparsed in the reply to %q, the journal keeps tick %d", line, j.tick)
 		}
 		if j.Every > 0 && f[0] == "step" && j.tick/j.Every != prev/j.Every {
 			checkpoint = true
@@ -208,9 +249,9 @@ func (j *Journal) note(line string, rep *Reply, err error) (checkpoint bool) {
 		fmt.Fprintf(j.Raw, "@ %d %s\n%s\n%s\n", j.tick, line, strings.Join(rep.Lines, "\n"), rep.Rest)
 	}
 	j.n++
-	fmt.Fprintf(j.w, ">\t%d\t%s\t%s\t%s\n", j.tick, line, r, site())
+	j.emit(">\t%d\t%s\t%s\t%s\n", j.tick, line, r, site())
 	if j.n%64 == 0 {
-		j.w.Flush()
+		j.flush()
 	}
 	return checkpoint
 }
@@ -220,8 +261,9 @@ func (j *Journal) checkpoint(reps []*Reply, err error) {
 	j.mu.Lock()
 	defer j.mu.Unlock()
 	if err != nil {
-		fmt.Fprintf(j.w, "C\t%d\tfail:%s\n", j.tick, strings.ReplaceAll(err.Error(), "\t", " "))
-		j.w.Flush()
+		log.Printf("d2dctl journal: checkpoint at tick %d failed: %v", j.tick, err)
+		j.emit("C\t%d\tfail:%s\n", j.tick, strings.ReplaceAll(err.Error(), "\t", " "))
+		j.flush()
 		return
 	}
 	h := sha256.New()
@@ -233,8 +275,25 @@ func (j *Journal) checkpoint(reps []*Reply, err error) {
 		h.Write([]byte(r.Rest))
 		h.Write([]byte{0})
 	}
-	fmt.Fprintf(j.w, "C\t%d\t%s\n", j.tick, hex.EncodeToString(h.Sum(nil))[:16])
-	j.w.Flush()
+	j.emit("C\t%d\t%s\n", j.tick, hex.EncodeToString(h.Sum(nil))[:16])
+	j.flush()
+}
+
+// skipped records a checkpoint that could not be taken at all, so the journal shows the hole as a record the other run
+// does not have.
+func (j *Journal) skipped(why string) {
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	log.Printf("d2dctl journal: checkpoint at tick %d SKIPPED: %s", j.tick, why)
+	j.emit("C\t%d\tskipped:%s\n", j.tick, strings.ReplaceAll(why, "\t", " "))
+	j.flush()
+}
+
+// hashAbsent notes that the engine hash was not part of this checkpoint (the connection answered err to "hash").
+func (j *Journal) hashAbsent(err error) {
+	j.mu.Lock()
+	defer j.mu.Unlock()
+	j.mark("hash absent at tick %d: %v", j.tick, err)
 }
 
 // journal is the hook called by Do and Prefetch with the client's lock held: it records the exchange and takes a
@@ -245,7 +304,11 @@ func (c *Client) journal(line string, rep *Reply, err error) {
 	if j == nil {
 		return
 	}
-	if !j.note(line, rep, err) || c.conn == nil {
+	if !j.note(line, rep, err) {
+		return
+	}
+	if c.conn == nil {
+		j.skipped("no connection")
 		return
 	}
 	reps := make([]*Reply, 0, len(CheckpointVerbs))
@@ -256,7 +319,11 @@ func (c *Client) journal(line string, rep *Reply, err error) {
 			if !errors.As(cerr, &ce) {
 				c.drop(cerr)
 			} else if optionalVerb[v] {
-				continue // a stock d2d answers err to the lab verb: the checkpoint is the other replies
+				// a stock d2d answers err to the lab verb: the checkpoint is the other replies, plus a
+				// fixed token so a run without the engine hash never hashes like one with it
+				j.hashAbsent(cerr)
+				reps = append(reps, &Reply{Lines: []string{v + "=absent"}})
+				continue
 			}
 			j.checkpoint(nil, cerr)
 			return
