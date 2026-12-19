@@ -15,11 +15,19 @@ import (
 	"sync"
 )
 
-// site names the first caller outside d2dctl, as "pkg.Func:line".
+// chainOn (D2DCTL_JOURNAL_CHAIN=1) makes site name up to chainDepth callers outside d2dctl, innermost first, joined by
+// "<": a goroutine-ordering hunt (card itematpin) needs who called the reader, not only the top frame. Off by default:
+// the journals of a 400k-record run grow by a few times. The site is not part of the comparison either way.
+var chainOn = os.Getenv("D2DCTL_JOURNAL_CHAIN") == "1"
+
+const chainDepth = 6
+
+// site names the first caller outside d2dctl, as "pkg.Func:line" (with the chain, see chainOn).
 func site() string {
-	var pcs [16]uintptr
+	var pcs [32]uintptr
 	n := runtime.Callers(3, pcs[:])
 	frames := runtime.CallersFrames(pcs[:n])
+	var chain []string
 	for {
 		f, more := frames.Next()
 		if !strings.Contains(f.Function, "/d2dctl.") && f.Function != "" {
@@ -27,12 +35,22 @@ func site() string {
 			if i := strings.LastIndex(fn, "/"); i >= 0 {
 				fn = fn[i+1:]
 			}
-			return fmt.Sprintf("%s:%d", fn, f.Line)
+			s := fmt.Sprintf("%s:%d", fn, f.Line)
+			if !chainOn {
+				return s
+			}
+			if chain = append(chain, s); len(chain) == chainDepth {
+				break
+			}
 		}
 		if !more {
-			return "?"
+			break
 		}
 	}
+	if len(chain) == 0 {
+		return "?"
+	}
+	return strings.Join(chain, "<")
 }
 
 // Journal records every command the client sends, in order, with the lockstep tick it was sent at and a hash of the

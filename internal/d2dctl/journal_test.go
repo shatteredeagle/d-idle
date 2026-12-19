@@ -14,6 +14,9 @@ import (
 // The journal records every command with its tick and a reply digest, skips the health verbs, and takes a checkpoint
 // on the same connection when a step crosses the interval, so two identical runs give byte-identical journals.
 func TestJournalRecordsAndCheckpoints(t *testing.T) {
+	if os.Getenv("D2DCTL_JOURNAL_CHAIN") == "1" {
+		t.Skip("the caller chain names the test call sites, which differ between the two runs by design")
+	}
 	old := d2dctl.CheckpointVerbs
 	d2dctl.CheckpointVerbs = []string{"monsters", "ground"} // the fake has no dump verb
 	t.Cleanup(func() { d2dctl.CheckpointVerbs = old })
