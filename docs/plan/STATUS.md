@@ -170,6 +170,7 @@
 | slotclean | proposed | - | `tools/provingground/andyrecert.sh`<br>`tools/provingground/andyrecert_drain_test.sh` | - |
 | sorctablegap | proposed | - | `docs/probes/sorc-table-gap-2026-12-18.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
+| guardone | proposed | - | `internal/combat/castguard.go`<br>`internal/combat/danger.go`<br>`internal/combat/crowd.go`<br>`internal/resource/castguard.go`<br>`internal/bot/earlyexit.go`<br>`internal/combat/guardone_test.go`<br>`internal/env/tuning_bot.go`<br>`docs/knobs.md`<br>`data/darklaunch/bot.castGuardMode.json`<br>`cmd/d2bot/adapters.go` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | slecongate18 | in-progress | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/plandata/actgates.go`<br>`internal/bot/actgate.go`<br>`internal/bot/actgate_test.go`<br>`internal/bot/andplan_test.go` | - |
 | herostripfix | proposed | - | `internal/watch/herostrip_test.go` | - |
@@ -229,14 +230,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 873c773d3 12-18 20:42 `Merge agent/guardone: Merge branch 'main' into guardone` (guardone)
+- 390ab1fbc 12-18 20:40 `Merge branch 'main' into guardone` (-)
 - 6cfc7a9bd 12-18 20:28 `Merge agent/slecongate18: Merge branch 'main' into slecongate18` (slecongate18)
 - a58bc1de9 12-18 20:25 `Merge branch 'main' into slecongate18` (-)
 - 6b57401e6 12-18 20:19 `Merge agent/herostripfix: Merge branch 'main' into herostripfix` (herostripfix)
 - 99d6db433 12-18 20:17 `Merge branch 'main' into herostripfix` (-)
 - 4376d84bd 12-18 20:14 `Merge agent/seedssorc4: seedssorc4: register Sorceress spare seeds 6190-6209 before any run` (seedssorc4)
+- ba95e99e5 12-18 16:24 `Merge remote-tracking branch 'origin/main' into agent/guardone` (-)
 - b07c26b89 12-18 16:08 `Merge agent/board-1218s: Merge branch 'main' into board-1218s` (board-1218s)
 - fcdaa1612 12-18 16:08 `Merge agent/board-1218r: Merge branch 'main' into board-1218r` (board-1218r)
-- 5b304ea1b 12-18 16:06 `Merge branch 'main' into board-1218s` (-)
-- ca4d3a4aa 12-18 16:06 `Merge branch 'main' into board-1218r` (-)
-- f14cd4e6e 12-18 16:04 `Merge agent/boardsweep: Merge branch 'main' into boardsweep` (boardsweep)
 <!-- statusgen:end -->

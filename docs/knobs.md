@@ -84,8 +84,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.drinkRejuvBossPct | 50 | 0..70 | % | 0 | 0 | Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP. |
 | combat.championEarlyPct | 10 | 0..25 | pp | 0 | 0 | Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP. |
 | combat.portalEarlyPct | 40 | 0..70 | % | 0 | 7 | In a fight (not a staged boss fight) with a town portal scroll, open the town portal below this life percent instead of drinking, down to the leave-game line; an exposed cast still becomes a drink. 0 = off (drink first, the old rule). Card portalearly, docs/probes/deathsum-2026-12-16.md. |
-| combat.chickenPct | 25 | 10..45 | % | 10 | 8 | Life percent at or below which the bot leaves the game (Normal, Nightmare). |
-| combat.chickenHellPct | 30 | 20..50 | % | 20 | 7 | Same as chicken, in Hell. |
+| combat.chickenPct | 25 | 10..45 | % | 10 | 9 | Life percent at or below which the bot leaves the game (Normal, Nightmare). |
+| combat.chickenHellPct | 30 | 20..50 | % | 20 | 8 | Same as chicken, in Hell. |
 | combat.drinkManaPct | 25 | 5..65 | % | 5 | 3 | Mana percent that triggers a mana potion. |
 | combat.townPotionMin | 2 | 0..4 | count | 0 | 2 | Healing potions left in the belt at which the bot wants a town trip. |
 | combat.crowdN | 8 | 0..20 | count | 20 | 18 | Hostiles within 8 subtiles that make a crowd: below it the normal drink and chicken rules apply alone. 0 turns the crowd rule off. |
