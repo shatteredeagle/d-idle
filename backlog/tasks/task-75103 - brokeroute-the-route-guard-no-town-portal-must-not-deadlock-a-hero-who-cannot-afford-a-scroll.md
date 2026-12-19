@@ -1,10 +1,13 @@
 ---
 id: TASK-75103
-title: 'brokeroute: the route guard ''no town portal'' must not deadlock a hero who cannot afford a scroll'
-status: Proposed
+title: >-
+  brokeroute: the route guard 'no town portal' must not deadlock a hero who
+  cannot afford a scroll
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T01:22:00Z'
+updated_date: '2026-12-19T02:23:00Z'
 labels:
   - bot
   - bug
