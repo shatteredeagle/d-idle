@@ -246,7 +246,6 @@ func TestBrokeWaiveClockFlickerAndPayer(t *testing.T) {
 // kit must follow the waiver there too. Two families.
 func TestBrokeWaiveOpensRouteGuardedGoldFarm(t *testing.T) {
 	const tamoe = 7
-	t.Skip("needs the one-line patch in internal/bot/routeguard.go guardWorld (not owned by TASK-75148); passes with it")
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		g := brokeRig(t, class, 30, 20, nil)
 		g.w.set(func(w *world) {
