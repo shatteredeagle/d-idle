@@ -107,7 +107,7 @@ func Build(ctx context.Context, cfg Config) (*Backend, error) {
 		cfg.LinkHostileDist = DefaultLinkHostileDist
 	}
 	w := d2dworld.New(d2dworld.Client{Client: c}, d2dworld.Options{LinkWait: cfg.LinkWait, Sleep: clk.Poll, Now: clk.Now,
-		LinkIdle: max(cfg.LinkIdle, 0), LinkAbort: newLinkAbort(rd, combat.NewCatalog(cfg.Data), float64(cfg.LinkHostileDist)),
+		LinkIdle: max(cfg.LinkIdle, 0), LinkAbort: newLinkAbort(rd, combat.NewCatalog(cfg.Data), float64(cfg.LinkHostileDist), clk.Now),
 		LayoutRead: func() bool { return true }, // graduated: was knob quests.layoutRead (stock d2d or an error still falls back to exploring)
 		Logf:       func(f string, a ...any) { cfg.Log.Info(sprintf(f, a...)) }})
 	p := &Proc{C: c, Bin: cfg.Bin, Data: cfg.DataDir, Sock: cfg.Sock, Home: cfg.Home, Nice: cfg.Nice, NoSave: cfg.Spec.NoSave, ExtraArgs: cfg.ExtraArgs, SaveDir: cfg.SaveDir}

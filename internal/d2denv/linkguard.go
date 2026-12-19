@@ -42,14 +42,29 @@ func linkDanger(s *d2.Snapshot, cat combat.Catalog, dist float64) string {
 	return ""
 }
 
-// newLinkAbort builds the LinkAbort callback over the reader. Read errors never end the wait.
-func newLinkAbort(r *Reader, cat combat.Catalog, dist float64) func() string {
+// linkThrottle reports true at most once per linkCheckEvery on the given clock.
+func linkThrottle(now func() time.Time) func() bool {
 	var last time.Time
+	return func() bool {
+		if !last.IsZero() && now().Sub(last) < linkCheckEvery {
+			return false
+		}
+		last = now()
+		return true
+	}
+}
+
+// newLinkAbort builds the LinkAbort callback over the reader. Read errors never end the wait.
+// now is the env clock (the Pacer's virtual time under lockstep); nil is the wall clock.
+func newLinkAbort(r *Reader, cat combat.Catalog, dist float64, now func() time.Time) func() string {
+	if now == nil {
+		now = time.Now
+	}
+	due := linkThrottle(now)
 	return func() string {
-		if !last.IsZero() && time.Since(last) < linkCheckEvery {
+		if !due() {
 			return ""
 		}
-		last = time.Now()
 		s, err := r.Snapshot()
 		if err != nil {
 			return ""

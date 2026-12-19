@@ -169,6 +169,8 @@
 | srt6rerun | proposed | - | `docs/probes/sr-p5-t6-rerun.md` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
+| lockstepclocks2 | proposed | - | `internal/d2dsrc/tooltips.go`<br>`internal/d2dsrc/tooltips_test.go`<br>`internal/d2denv/linkguard.go`<br>`internal/d2denv/linkguard_test.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/world_test.go` | - |
+| runendsave | proposed | - | `internal/d2denv/proc.go`<br>`internal/d2denv/env.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/d2denv/proc_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -225,6 +227,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b20d8ce42 12-19 11:51 `Merge agent/sclockstep2: Merge branch 'main' into sclockstep2` (sclockstep2)
+- a852eb1ef 12-19 11:50 `Merge branch 'main' into sclockstep2` (-)
+- ce5c8953c 12-19 11:42 `Merge agent/scdetfloor: d2ddet: refuse empty, prefix and below-floor journals (exit 3); pair.sh keeps the real exit code and a port per run` (scdetfloor)
 - d6caefbb1 12-19 11:24 `Merge agent/srfinish: Merge branch 'main' into srfinish` (srfinish)
 - 5cd9d35c2 12-19 11:23 `Merge branch 'main' into srfinish` (-)
 - 399548d59 12-19 11:08 `Merge agent/srt6rerun2: srt6rerun2: leakcheck and controls fix` (srt6rerun2)
@@ -232,7 +237,4 @@
 - 6530b07f4 12-19 01:28 `Merge branch 'main' into brokeadmit` (-)
 - a9593ffaf 12-19 01:12 `Merge agent/board-1219b: Merge branch 'main' into board-1219b` (board-1219b)
 - c3aa08e07 12-19 01:09 `Merge branch 'main' into board-1219b` (-)
-- bb09322ba 12-19 00:55 `Merge agent/brokestall: Merge branch 'main' into brokestall` (brokestall)
-- 1690107bf 12-19 00:53 `Merge branch 'main' into brokestall` (-)
-- 004573572 12-19 00:36 `Merge agent/board-1219a: board: brokestall card (TASK-75106)` (board-1219a)
 <!-- statusgen:end -->
