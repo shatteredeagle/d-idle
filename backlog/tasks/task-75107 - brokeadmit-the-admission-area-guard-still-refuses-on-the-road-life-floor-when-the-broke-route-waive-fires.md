@@ -14,9 +14,11 @@ dependencies: []
 priority: high
 ordinal: 69036000
 card: "brokeadmit"
-branch: agent/board-1219b
+branch: agent/brokeadmit
 lane: next
 verified: U
+result: "merged, not verified live. View.BrokeWaived (set by admitView from the broke waive, separate from HasTP) makes Rows.MayEnter skip rd.MinMaxLife; level floor and kit rows unchanged; default knob 0 unchanged. Build-specific data stays in internal/plandata/admission.json (minMaxLife per archetype). AC3 (RB6186 replay) is lane-lab."
+evidence: "go test -p 1 ./internal/admit; go test -run 'Admit|Admission|Route|Broke|EarlyRoute' ./internal/bot (TestBrokeWaivedSkipsOnlyTheRoadLifeFloor, TestAdmissionBrokeWaiveCoversRoadLifeFloor)"
 owns:
   - "internal/admit/admit.go"
   - "internal/admit/admit_test.go"
@@ -34,7 +36,7 @@ lane-bot finding on TASK-75106: internal/admit/admit.go:148-149 refuses on rd.Mi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 admitView passes the broke-waive state so admit.MayEnter skips the road life floor (rd.MinMaxLife) when brokeRouteWaived fires; the level floor stays enforced
-- [ ] #2 two-build test (Paladin and Sorceress): refused without the waive, admitted with it
+- [x] #1 admitView passes the broke-waive state so admit.MayEnter skips the road life floor (rd.MinMaxLife) when brokeRouteWaived fires; the level floor stays enforced
+- [x] #2 two-build test (Paladin and Sorceress): refused without the waive, admitted with it
 - [ ] #3 replay of the frozen seed RB6186 passes clvl 20 without the 60-virtual-minute stall (lane-lab, earned run, writes after start 0), or the card says not verified live
 <!-- AC:END -->

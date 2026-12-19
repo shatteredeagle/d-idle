@@ -340,3 +340,36 @@ func TestRoadFloorsOffTreatment(t *testing.T) {
 		}
 	}
 }
+
+// Card brokeadmit (RB6186): the broke-route waiver (View.BrokeWaived) lifts the road max life floor only. The level floor
+// stays, and a hero with a real scroll but too little life is still refused. Both archetypes (underground_passage: life 180 melee, 100 caster).
+func TestBrokeWaivedSkipsOnlyTheRoadLifeFloor(t *testing.T) {
+	r := mustRows(t)
+	const pit = 10
+	for _, c := range []struct {
+		arch    string
+		level   int
+		maxLife int
+	}{{"melee", 20, 91}, {"caster", 20, 78}} {
+		hero := func(level int, waived bool) View {
+			v := hero(c.arch)
+			v.Level, v.MaxLife, v.Life, v.InTown, v.Area = level, c.maxLife, c.maxLife, false, 2
+			v.HasTP, v.BrokeWaived = waived, waived
+			return v
+		}
+		if got := r.MayEnter(hero(c.level, false), pit, Level); !got.Refused || got.Row != "underground_passage" || got.Need != NeedTooWeak {
+			t.Errorf("%s without the waive: %+v, want the life refusal", c.arch, got)
+		}
+		if got := r.MayEnter(hero(c.level, true), pit, Level); got.Refused {
+			t.Errorf("%s with the waive: %q, want admitted", c.arch, got.Why)
+		}
+		if got := r.MayEnter(hero(1, true), pit, Level); !got.Refused || got.Row != "underground_passage" {
+			t.Errorf("%s clvl 1 with the waive: %+v, want the level refusal", c.arch, got)
+		}
+		real := hero(c.level, false)
+		real.HasTP = true // a real scroll, no waiver
+		if got := r.MayEnter(real, pit, Level); !got.Refused {
+			t.Errorf("%s real scroll, low life: admitted, want the life refusal", c.arch)
+		}
+	}
+}
