@@ -559,6 +559,13 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 		// Tick based: the stop fires on the stepping goroutine, not on a wall-second ticker (card pgclock, B3).
 		be.Clock.StopAfter(h, func() {
 			log.Info("virtual run length reached", "virtual", h)
+			// The save goes out here, on the stepping goroutine, before the next step: its tick is then the same in
+			// every same-seed run (the shutdown's own save came wall-timed, ticks 12300 to 12363 in docs/probes/sr-p5-t6-rerun2.md).
+			sctx, scancel := context.WithTimeout(context.Background(), 10*time.Second)
+			if err := be.Proc.SaveNow(sctx); err != nil {
+				log.Warn("save at the stop rule failed", "err", err)
+			}
+			scancel()
 			cancel()
 		})
 	}
@@ -656,7 +663,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 			lctx, lcancel := context.WithTimeout(context.Background(), bot.LeaveTimeout)
 			defer lcancel()
 			log.Info("stopping d2d (save and quit)")
-			if err := cy.LeaveGame(lctx); err != nil {
+			if err := cy.ExitGame(lctx); err != nil { // never LeaveGame here: its Reenter would start a d2d that is killed next
 				log.Warn("save and quit failed", "err", err)
 				_ = be.Proc.Stop()
 			}

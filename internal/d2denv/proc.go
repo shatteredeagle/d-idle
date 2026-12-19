@@ -319,6 +319,15 @@ func (p *Proc) SaveExit(ctx context.Context) error {
 	return errors.Join(serr, p.reap(10*time.Second, qerr == nil))
 }
 
+// SaveNow sends one "save" and nothing else (no quit): the soak stop rule calls it on the stepping goroutine so the save
+// lands on a tick that is a function of the run, not of how many steps the shutdown path happened to make first.
+func (p *Proc) SaveNow(ctx context.Context) error {
+	if p.NoSave {
+		return nil
+	}
+	return p.C.Save(ctx)
+}
+
 // logLeave says why the process is about to quit: a WARN for a chicken or an unknown cause, an INFO for a planned leave.
 func (p *Proc) logLeave() {
 	why := ""
@@ -497,6 +506,16 @@ func (c *Cycler) LeaveGame(ctx context.Context) error {
 		return err
 	}
 	return nil
+}
+
+// ExitGame is Save and Exit for the end of the run (the shutdown path): the same save and quit as LeaveGame, but never a
+// restart. LeaveGame with Reenter started a new d2d that the shutdown killed two lines later (D2DDET det-p7: "leave:
+// re-entered the game", then "stopped by the bot (kill)"), about two wall seconds and a kill right after a character load.
+func (c *Cycler) ExitGame(ctx context.Context) error {
+	c.leaveMu.Lock()
+	defer c.leaveMu.Unlock()
+	defer c.leaves.Add(1)
+	return c.P.SaveExit(ctx)
 }
 
 // NewGame leaves and enters a fresh game. Attach mode cannot restart somebody else's d2d: it only reports that.
