@@ -102,7 +102,7 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 		if min := rt.MinLevel[family]; min > 0 && s.Player.Level < min {
 			return fmt.Sprintf("level %d needed for the %s road (clvl %d)", min, rt.Name, s.Player.Level), false
 		}
-		if min := rt.MinLife[family]; min > 0 && s.Player.MaxLife > 0 && s.Player.MaxLife < min {
+		if min := rt.MinLife[family]; min > 0 && s.Player.MaxLife > 0 && s.Player.MaxLife < min && !r.brokeRouteWaived(s, in.HasTP) {
 			return fmt.Sprintf("life %d needed for the %s road (max life %d)", min, rt.Name, s.Player.MaxLife), false
 		}
 	}
@@ -172,32 +172,79 @@ func onRoad(rt earlyRoute, area int) bool {
 	return false
 }
 
-// brokeStall is when the road guard first held this hero at a clvl for a portal scroll it cannot buy (task brokeroute, GA6188:
-// clvl 20 for 30 virtual hours, gold 10, 656 blocked leveling steps; the scrolls it did buy were 48 percent of all gold spent).
+// brokeStall is the clock of route.brokeWaiveMin (task brokeroute, GA6188: clvl 20 for 30 virtual hours, gold 10, 656 blocked
+// leveling steps; the scrolls it did buy were 48 percent of all gold spent).
 type brokeStall struct {
-	level int
-	since time.Time
+	since   time.Time // first time the guard held the broke hero; zero = not running
+	canPay  time.Time // since when gold plus stash covers the scroll; zero = broke now
+	logKey  string
+	logTime time.Time
 }
 
-// brokeRouteWaived reports whether the portal part of a road kit gives way: route.brokeWaiveMin is above 0, the hero has no
-// scroll, gold plus stash is below the scroll price (resource.kitTPGold) and the guard has held it at this clvl for that many
-// virtual minutes. Any other state resets the clock, so a hero that can pay is sent to town for the scroll, as before.
+// brokePayGrace is how long gold plus stash must cover a scroll before the clock resets: a flicker across the price (a sale,
+// a potion bought) is not "can pay" (RB6186: the clock restarted again and again, 60 virtual minutes without a waiver).
+const brokePayGrace = 5 * time.Minute
+
+// brokeLogEvery spaces the repeat of the same verdict in the log (the guard is asked every poll).
+const brokeLogEvery = 10 * time.Minute
+
+// brokeRouteWaived reports whether the road kit gives way for a hero that cannot pay: route.brokeWaiveMin is above 0, the
+// hero has no scroll, gold plus stash is below the scroll price (resource.kitTPGold) and the guard has held it for that many
+// virtual minutes. It covers the portal part of the kit and the road's life floor (earlyRouteCheck), not the level floor. The
+// clock ignores clvl moves (a broke hero that levels is still held: RB6186 reset it at every level) and a gold flicker; it
+// resets only when the hero has a scroll or has been able to pay for brokePayGrace, so a hero that can pay is still sent to
+// town for the scroll.
 func (r *Runner) brokeRouteWaived(s *d2.Snapshot, hasTP bool) bool {
 	min := r.e.Tune.Route.BrokeWaiveMin
-	if min <= 0 || hasTP || s == nil || s.Player == nil {
+	if min <= 0 || s == nil || s.Player == nil {
 		return false
 	}
 	p := s.Player
+	now := r.e.Clock.Now()
 	r.obMu.Lock()
 	defer r.obMu.Unlock()
-	if p.Gold+p.StashGold >= r.e.Tune.Resource.KitTPGold {
-		r.brokeStall = brokeStall{}
+	st := &r.brokeStall
+	gold := p.Gold + p.StashGold
+	price := r.e.Tune.Resource.KitTPGold
+	switch {
+	case hasTP:
+		st.since, st.canPay = time.Time{}, time.Time{}
+		return false
+	case gold >= price:
+		if st.canPay.IsZero() {
+			st.canPay = now
+		}
+		if now.Sub(st.canPay) < brokePayGrace {
+			// flicker: the clock keeps its start but the waiver is not granted while the hero could pay
+			r.brokeLog(now, "refuse", "can pay", "gold", gold, "kitTPGold", price)
+			return false
+		}
+		st.since = time.Time{}
+		r.brokeLog(now, "refuse", "can pay", "gold", gold, "kitTPGold", price)
 		return false
 	}
-	now := r.e.Clock.Now()
-	if st := r.brokeStall; st.since.IsZero() || st.level != p.Level {
-		r.brokeStall = brokeStall{level: p.Level, since: now}
+	st.canPay = time.Time{}
+	if st.since.IsZero() {
+		st.since = now
+	}
+	held := now.Sub(st.since)
+	if held < time.Duration(min)*time.Minute {
+		r.brokeLog(now, "refuse", "clock", "heldMin", int(held/time.Minute), "waiveMin", min, "gold", gold, "clvl", p.Level)
 		return false
 	}
-	return now.Sub(r.brokeStall.since) >= time.Duration(min)*time.Minute
+	r.brokeLog(now, "fire", "broke and held", "heldMin", int(held/time.Minute), "waiveMin", min, "gold", gold, "kitTPGold", price, "clvl", p.Level)
+	return true
+}
+
+// brokeLog writes one line per change of verdict or reason and then one per brokeLogEvery (guarded by obMu).
+func (r *Runner) brokeLog(now time.Time, verdict, reason string, kv ...any) {
+	st := &r.brokeStall
+	key := verdict + "/" + reason
+	if key == st.logKey && now.Sub(st.logTime) < brokeLogEvery {
+		return
+	}
+	st.logKey, st.logTime = key, now
+	if r.e.Log != nil {
+		r.e.Log.Info("route waive "+verdict, append([]any{"reason", reason}, kv...)...)
+	}
 }
