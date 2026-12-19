@@ -1,6 +1,10 @@
 // d2ddet compares the d2dctl journals of two same-seed bot runs and reports the first divergence (docs/d2d-determinism.md).
 //
-//	d2ddet compare A.jnl B.jnl [-context N] [-ignore verb,verb]
+//	d2ddet compare A.jnl B.jnl [-context N] [-ignore verb,verb] [-min-checkpoints N]
+//
+// Exit 0 identical, 1 diverged, 2 usage or read error, 3 refused (empty journal, one a strict prefix of the other, or
+// fewer equal checkpoints than the floor).
+//
 //	d2ddet stats A.jnl                       # ticks, commands, checkpoints, verbs by count
 //
 // A journal is written by the bot when D2DCTL_JOURNAL=path is set (internal/d2dctl/journal.go). The first differing
@@ -104,7 +108,11 @@ func classify(a, b rec) string {
 	}
 }
 
-func compare(pa, pb string, nctx int, ignore map[string]bool) int {
+// exitRefused: the journals cannot support an IDENTICAL verdict (empty, one a strict prefix of the other, or fewer
+// equal checkpoints than the floor). Distinct from 1 (a real divergence) and 2 (usage or read error).
+const exitRefused = 3
+
+func compare(pa, pb string, nctx int, ignore map[string]bool, floor int) int {
 	a, err := load(pa, ignore)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -114,6 +122,10 @@ func compare(pa, pb string, nctx int, ignore map[string]bool) int {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		return 2
+	}
+	if len(a) == 0 || len(b) == 0 {
+		fmt.Printf("REFUSED: empty journal (%s has %d records, %s has %d): a run that never journaled proves nothing\n", pa, len(a), pb, len(b))
+		return exitRefused
 	}
 	n := min(len(a), len(b))
 	cps := 0
@@ -142,9 +154,13 @@ func compare(pa, pb string, nctx int, ignore map[string]bool) int {
 		return 1
 	}
 	if len(a) != len(b) {
-		fmt.Printf("IDENTICAL for %d records (%d checkpoints, last at tick %d); the longer run (%s) has %d more records after that\n",
+		fmt.Printf("REFUSED: one journal is a strict prefix of the other: equal for %d records (%d checkpoints, last at tick %d), the longer run (%s) has %d more; the shorter run was cut off or stopped early, so no IDENTICAL verdict\n",
 			n, cps, lastCP, longer(pa, pb, len(a), len(b)), max(len(a), len(b))-n)
-		return 0
+		return exitRefused
+	}
+	if cps < floor {
+		fmt.Printf("REFUSED: only %d equal checkpoints (floor %d, -min-checkpoints): too short to call the runs identical\n", cps, floor)
+		return exitRefused
 	}
 	fmt.Printf("IDENTICAL: %d records, %d checkpoints, last checkpoint tick %d\n", n, cps, lastCP)
 	return 0
@@ -206,6 +222,7 @@ func main() {
 		fs := flag.NewFlagSet("compare", flag.ExitOnError)
 		nctx := fs.Int("context", 6, "records of context around the divergence")
 		ign := fs.String("ignore", "", "comma separated verbs to leave out of the comparison (e.g. 'debug portals')")
+		floor := fs.Int("min-checkpoints", 2, "refuse (exit 3) an identical verdict with fewer equal checkpoints than this; 0 disables")
 		var files []string
 		args := os.Args[2:]
 		for len(args) > 0 && !strings.HasPrefix(args[0], "-") {
@@ -224,7 +241,7 @@ func main() {
 				ignore[v] = true
 			}
 		}
-		os.Exit(compare(files[0], files[1], *nctx, ignore))
+		os.Exit(compare(files[0], files[1], *nctx, ignore, *floor))
 	case "stats":
 		if len(os.Args) != 3 {
 			fmt.Fprintln(os.Stderr, "stats needs one journal")

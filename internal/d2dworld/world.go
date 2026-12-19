@@ -263,9 +263,9 @@ func (w *World) update(ctx context.Context, force bool) (d2map.State, error) {
 			w.logf("d2dworld: level %d rect %+v exits %v", li.ID, rect, ex)
 		}
 		if st.LevelChanged && l.pending > 0 && w.o.LinkWait > 0 {
-			t0 := time.Now()
+			t0 := w.o.Now()
 			w.waitLinked(ctx, l)
-			w.logf("d2dworld: link wait over after %v, %d polls: %s (pending %d, linked %v, ended by %s)", time.Since(t0).Round(time.Millisecond), w.LinkPolls, w.LastBorderNote, l.pending, w.LastLinked, w.LinkEnd)
+			w.logf("d2dworld: link wait over after %v, %d polls: %s (pending %d, linked %v, ended by %s)", w.o.Now().Sub(t0).Round(time.Millisecond), w.LinkPolls, w.LastBorderNote, l.pending, w.LastLinked, w.LinkEnd)
 		}
 	}
 	return st, nil
@@ -279,17 +279,17 @@ func (w *World) waitLinked(ctx context.Context, l *lvl) {
 	if sleep == nil {
 		sleep = time.Sleep
 	}
-	start := time.Now()
+	start := w.o.Now()
 	end := start.Add(w.o.LinkWait)
 	lastChange := start
 	stale := false // the list changed and the level was not refetched yet
 	w.LinkEnd = "timeout"
-	for time.Now().Before(end) && ctx.Err() == nil {
+	for w.o.Now().Before(end) && ctx.Err() == nil {
 		if l.pending == 0 || (l.unlinked == 0 && !stale) {
 			w.LinkEnd = "linked"
 			return // done, or everything is linked and a refetch after the last link still shows closed walls
 		}
-		if w.o.LinkIdle > 0 && time.Since(lastChange) >= w.o.LinkIdle {
+		if w.o.LinkIdle > 0 && w.o.Now().Sub(lastChange) >= w.o.LinkIdle {
 			w.LinkEnd = "idle"
 			return
 		}
@@ -305,7 +305,7 @@ func (w *World) waitLinked(ctx context.Context, l *lvl) {
 		w.borders(ctx, l)
 		if len(w.LastLinked) != before {
 			stale = true
-			lastChange = time.Now()
+			lastChange = w.o.Now()
 		}
 		if stale && l.unlinked == 0 || stale && w.LinkPolls%20 == 0 {
 			w.fetch(ctx, l, l.m.Rect, l.fetchedP)

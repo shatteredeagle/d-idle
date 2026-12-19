@@ -3,6 +3,7 @@ package d2dctl_test
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -118,6 +119,83 @@ func TestReplyHashMasksStateClock(t *testing.T) {
 	c1 := &d2dctl.Reply{Lines: []string{"gold=5 clock=1"}}
 	c2 := &d2dctl.Reply{Lines: []string{"gold=5 clock=2"}}
 	if d2dctl.ReplyHash(c1) == d2dctl.ReplyHash(c2) {
+		t.Error("non-state reply masked")
+	}
+}
+
+// An err reply to hash leaves a comment record in the journal; it is never silent.
+func TestJournalHashAbsentIsMarked(t *testing.T) {
+	old := d2dctl.CheckpointVerbs
+	d2dctl.CheckpointVerbs = []string{"monsters", "hash"}
+	t.Cleanup(func() { d2dctl.CheckpointVerbs = old })
+	_, c := start(t, fake.Options{})
+	path := filepath.Join(t.TempDir(), "a.jnl")
+	if err := c.OpenJournal(path, 100); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Step(ctx(), 120); err != nil {
+		t.Fatal(err)
+	}
+	_ = c.CloseJournal()
+	b, _ := os.ReadFile(path)
+	if !strings.Contains(string(b), "# hash absent at tick 120") {
+		t.Fatalf("no marker:\n%s", b)
+	}
+}
+
+// A checkpoint that dies on the wire leaves a fail record, and a full disk comes back from CloseJournal.
+func TestJournalFailedCheckpointAndWriteError(t *testing.T) {
+	old := d2dctl.CheckpointVerbs
+	d2dctl.CheckpointVerbs = []string{"monsters", "ground"}
+	t.Cleanup(func() { d2dctl.CheckpointVerbs = old })
+	_, c := start(t, fake.Options{DropAfter: 2}) // the checkpoint's first read is the 2nd command
+	path := filepath.Join(t.TempDir(), "a.jnl")
+	if err := c.OpenJournal(path, 100); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Step(ctx(), 120); err != nil {
+		t.Fatal(err)
+	}
+	_ = c.CloseJournal()
+	b, _ := os.ReadFile(path)
+	if !strings.Contains(string(b), "\nC\t120\tfail:") {
+		t.Fatalf("no fail record:\n%s", b)
+	}
+
+	if _, err := os.Stat("/dev/full"); err != nil || runtime.GOOS != "linux" {
+		t.Skip("no /dev/full")
+	}
+	_, c2 := start(t, fake.Options{})
+	if err := c2.OpenJournal("/dev/full", 100); err != nil {
+		t.Skip("cannot open /dev/full")
+	}
+	_, _ = c2.Step(ctx(), 60)
+	if err := c2.CloseJournal(); err == nil {
+		t.Fatal("write error not returned")
+	}
+}
+
+// Two "state" lines of a same-seed pair (det raw files, tick 64): they differ only in the sfx queue. The hash masks sfx=
+// on screen= lines and nothing else: another token or another verb with sfx= still counts.
+func TestReplyHashMasksStateSfx(t *testing.T) {
+	const head = "screen=ingame clock=64 save=-1 cam=30.70,13.70 walking=0 gold=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx="
+	a := &d2dctl.Reply{Lines: []string{head + "2578:-29:0.01/0.03,2721:0:1.00/1.00"}}
+	b := &d2dctl.Reply{Lines: []string{head + "2578:-29:0.01/0.03,2720:0:1.00/1.00"}}
+	none := &d2dctl.Reply{Lines: []string{head}}
+	if d2dctl.ReplyHash(a) != d2dctl.ReplyHash(b) || d2dctl.ReplyHash(a) != d2dctl.ReplyHash(none) {
+		t.Error("sfx= not masked")
+	}
+	old := &d2dctl.Reply{Lines: []string{strings.Replace(a.Lines[0], "music_old=0", "music_old=4673", 1)}}
+	if d2dctl.ReplyHash(a) != d2dctl.ReplyHash(old) {
+		t.Error("music_old= not masked")
+	}
+	m := &d2dctl.Reply{Lines: []string{strings.Replace(a.Lines[0], "music=4673", "music=4674", 1)}}
+	if d2dctl.ReplyHash(a) == d2dctl.ReplyHash(m) {
+		t.Error("music= masked too")
+	}
+	o1 := &d2dctl.Reply{Lines: []string{"gold=5 sfx=1:0:1/1"}}
+	o2 := &d2dctl.Reply{Lines: []string{"gold=5 sfx=2:0:1/1"}}
+	if d2dctl.ReplyHash(o1) == d2dctl.ReplyHash(o2) {
 		t.Error("non-state reply masked")
 	}
 }
