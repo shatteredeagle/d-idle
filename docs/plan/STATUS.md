@@ -225,6 +225,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 244d3d5a1 12-18 23:12 `Merge agent/safereplay: Merge branch 'main' into safereplay` (safereplay)
+- 10e7ce57b 12-18 23:10 `Merge branch 'main' into safereplay` (-)
 - 34941a3be 12-18 22:58 `Merge agent/drainflake: Merge branch 'main' into drainflake` (drainflake)
 - 01182e304 12-18 22:55 `Merge branch 'main' into drainflake` (-)
 - 6a2e6890a 12-18 22:50 `Merge agent/sorctablegap: Merge branch 'main' into sorctablegap` (sorctablegap)
@@ -233,6 +235,4 @@
 - bd24037a4 12-18 22:39 `Merge branch 'main' into slotclean` (-)
 - e96166797 12-18 22:28 `Merge agent/andyretry: Merge branch 'main' into andyretry` (andyretry)
 - a261a5ab8 12-18 22:26 `Merge branch 'main' into andyretry` (-)
-- 385f804c3 12-18 22:21 `Merge agent/nightpin: Merge branch 'main' into nightpin` (nightpin)
-- 4d7b7876c 12-18 22:19 `Merge branch 'main' into nightpin` (-)
 <!-- statusgen:end -->
