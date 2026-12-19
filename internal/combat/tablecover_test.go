@@ -3,6 +3,8 @@ package combat
 import (
 	"strings"
 	"testing"
+
+	"d2lod-bot/internal/leveler"
 )
 
 // tableGapNotes is why each entry of knownTableGaps (barbshouts_test.go, the generic coverage test over all seven
@@ -12,9 +14,8 @@ import (
 var tableGapNotes = map[string]string{
 	"paladin/Holy Shield": "task-1293 skb-paladin-dead: kept on purpose, only the endgame tables learn it (Izual quest point, past clvl 30); " +
 		"owner: task-1293 decision, a clvl-30 point for it needs card (U)",
-	"sorceress/Charged Bolt":   "cold default spends no point on it (the profile row is the early filler); needs card: drop the profile row or buy 1 point (U)",
-	"sorceress/Chilling Armor": "armors share one state group (sk-armor-trace Q4), the table buys Frozen Armor only; needs card: drop from the buff group or buy (U)",
-	"sorceress/Shiver Armor":   "same state group as Frozen Armor (sk-armor-trace Q4); needs card, same decision as Chilling Armor (U)",
+	"sorceress/Charged Bolt": "inert on the default fire hero (sorceress_normal30_atk, fire profile: its table buys no point); live as the fallback and on the cold and sololeveling tables; " +
+		"kept on purpose, docs/probes/sorc-table-gap-2026-12-18.md (KEEP verdict); needs card only if a table should buy it (U)",
 }
 
 // Every known gap carries a reason and an owner (a card id or "needs card"), and no note outlives its gap.
@@ -37,6 +38,51 @@ func TestKnownTableGapsAreExplained(t *testing.T) {
 	for key := range tableGapNotes {
 		if !listed[key] {
 			t.Errorf("tableGapNotes has %s but knownTableGaps does not: the gap is closed, drop the note", key)
+		}
+	}
+}
+
+// No Sorceress profile names a skill that none of the Sorceress tables buys, apart from the explicit known gaps
+// (card sorcarmordrop: the Shiver and Chilling Armor rows were dropped, Frozen Armor stays first and alone).
+func TestSorceressProfilesNameOnlyBoughtSkills(t *testing.T) {
+	bought := map[string]bool{}
+	for _, name := range leveler.TableNames() {
+		lb, err := leveler.LoadBuild(name, "")
+		if err != nil {
+			t.Errorf("table %q: %v", name, err)
+			continue
+		}
+		if lb.Class != "sorceress" {
+			continue
+		}
+		for _, r := range lb.Rows {
+			for _, s := range r.Skills {
+				bought[s.Skill] = true
+			}
+		}
+	}
+	known := map[string]bool{}
+	for _, n := range knownTableGaps["sorceress"] {
+		known[n] = true
+	}
+	// Energy Shield and Thunder Storm are named by the non-default profiles and bought by no table either; outside
+	// this card, listed here so the test still guards every other row (U: no card owns them yet).
+	known["Energy Shield"], known["Thunder Storm"] = true, true
+	for _, p := range Profiles() {
+		if p.Class != "sorceress" {
+			continue
+		}
+		for n := range profileSkillNames(&p) {
+			if !bought[n] && !known[n] {
+				t.Errorf("profile %s names %q, which no Sorceress table buys", p.ProfileID(), n)
+			}
+		}
+		for _, g := range p.Buffs {
+			for _, n := range g {
+				if n == "Shiver Armor" || n == "Chilling Armor" {
+					t.Errorf("profile %s still names %q in a buff group", p.ProfileID(), n)
+				}
+			}
 		}
 	}
 }

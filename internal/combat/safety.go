@@ -1,6 +1,8 @@
 package combat
 
 import (
+	"time"
+
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/env"
@@ -126,8 +128,12 @@ type SafetyInput struct {
 	Staged     bool               // a boss staging portal is open (SetStaged): the retreat line is the escape, a potion comes before leaving the game
 	Softcore   bool               // softcore reflex (card earnedreflex): potion, then portal, then accept the fight; leaving the game only with neither. False keeps the hardcore rule (leave at the chicken line)
 	Quest      bool               // a player-started quest chunk runs: CrowdAbandonQuestN applies (SetQuestCrowd)
-	Danger     Danger             // expected damage over the horizon (danger.go); read only when Tune.DangerScore is on and Known
-	Tune       env.CombatTuning
+	// Time-left rule (card leavetime, combat.leaveTime; leaveTimeDecide). NeedSec 0 = off.
+	LeaveNeedSec    float64 // the portal trip time plus margin of the profile
+	LeaveLossPerSec float64 // life lost per second over the recent trail, 0 when life is not falling
+	Hostile         bool    // a hostile is in the snapshot, in reach or not (a walking leg has none in the fight radius)
+	Danger          Danger  // expected damage over the horizon (danger.go); read only when Tune.DangerScore is on and Known
+	Tune            env.CombatTuning
 }
 
 // castBlocked reports whether a town portal cast is too exposed now, with the reason.
@@ -192,6 +198,56 @@ func meleeCastGuard(in SafetyInput, a SafetyAction) SafetyAction {
 		return DrinkLife
 	}
 	return Chicken
+}
+
+// leaveTimeDecide is the time-left rule of card leavetime (docs/probes/fable-review-fbsafety-2026-12-18.md finding 1: the
+// 40 percent line left a median 2.56 s of life and a portal trip takes 2.6 s, so 84 percent of the deaths could not finish
+// it). When life over the recent loss rate falls below the trip time plus margin, a hostile is about and a portal exists,
+// the answer is TownPortal in place of nothing or a drink, in a fight or on a walking leg (the InFight-gated rules are
+// silent there). The cast goes through the one waiver of the guard (exposedCast: a refused cast leaves the answer as it was).
+// A staged boss fight keeps its own retreat. Off (the input's zeros) it returns a.
+func leaveTimeDecide(in SafetyInput, a SafetyAction) SafetyAction {
+	if in.LeaveNeedSec <= 0 || in.InTown || in.Staged || !in.HasPortal || !in.Hostile || in.Max <= 0 || in.Life <= 0 || in.LeaveLossPerSec <= 0 {
+		return a
+	}
+	switch a {
+	case SafetyNone, DrinkLife, DrinkRejuv, DrinkMana:
+	default:
+		return a
+	}
+	if float64(in.Life)/in.LeaveLossPerSec >= in.LeaveNeedSec || in.exposedCast() {
+		return a
+	}
+	return TownPortal
+}
+
+// leaveWindow is how far back the life trail reaches and leaveMinSpan the shortest span a loss rate is read from (one hit
+// is not a rate).
+const (
+	leaveWindow  = 3 * time.Second
+	leaveMinSpan = time.Second
+)
+
+type lifeSample struct {
+	at   time.Time
+	life int
+}
+
+// lifeTrailAdd appends a sample, drops those older than leaveWindow and returns the loss rate in life per second from the
+// oldest kept sample, or 0 when the span is under leaveMinSpan or life did not fall.
+func lifeTrailAdd(trail []lifeSample, at time.Time, life int, minSpan time.Duration) ([]lifeSample, float64) {
+	i := 0
+	for i < len(trail) && at.Sub(trail[i].at) > leaveWindow {
+		i++
+	}
+	trail = append(trail[:0], trail[i:]...)
+	trail = append(trail, lifeSample{at, life})
+	first := trail[0]
+	span := at.Sub(first.at)
+	if span < minSpan || life >= first.life {
+		return trail, 0
+	}
+	return trail, float64(first.life-life) / span.Seconds()
 }
 
 func (in SafetyInput) chickenLine() int {

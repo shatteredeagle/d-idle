@@ -12,6 +12,7 @@ type CombatTuning struct {
 	DrinkRejuvBossPct int // same against a champion/boss pack once the fight is on (0 = off)
 	ChampionEarlyPct  int // extra life percentage points on the drink lines against champions in Normal below clvl 15 (0 = off)
 	PortalEarlyPct    int // in a fight with a town portal scroll, open the portal below this life % before drinking (above the chicken line; 0 = off; card portalearly)
+	LeaveTime         int // 1 = open the portal when life over the recent loss rate is below the profile's cast time plus margin, also on a walk (0 = off; card leavetime)
 	ChickenPct        int // leave the game at or below this life % (Normal, Nightmare)
 	ChickenHellPct    int // same in Hell
 	DrinkManaPct      int // drink a mana potion below this mana %
@@ -153,6 +154,7 @@ func combatKnobs() []Knob {
 		k("drinkRejuvBossPct", "Drink rejuvenation below (boss)", "%", "Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP.", float64(d.DrinkRejuvBossPct), 0, 70, true),
 		k("championEarlyPct", "Champion early extra", "pp", "Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP.", float64(d.ChampionEarlyPct), 0, 25, true),
 		k("portalEarlyPct", "Portal early below", "%", "In a fight (not a staged boss fight) with a town portal scroll, open the town portal below this life percent instead of drinking, down to the leave-game line; an exposed cast still becomes a drink. 0 = off (drink first, the old rule). Card portalearly, docs/probes/deathsum-2026-12-16.md.", float64(d.PortalEarlyPct), 0, 70, true),
+		k("leaveTime", "Portal on time left", "bool", "[dark-launch] 1 opens the town portal when the hero's life divided by its recent loss rate (the last 3 s) falls below the portal trip time plus a margin (profile safety leaveCastMs and leaveMarginMs; a profile without them is untouched), with a hostile in view, also on a walk; the curse retreat asks the cast guard first and drinks from the pack instead when the cast is exposed. The cast guard waiver is the one of bot.castGuardMode 3. 0 = the life percent lines alone (card leavetime, docs/probes/fable-review-fbsafety-2026-12-18.md finding 1).", float64(d.LeaveTime), 0, 1, true),
 		k("chickenPct", "Leave game at", "%", "Life percent at or below which the bot leaves the game (Normal, Nightmare).", float64(d.ChickenPct), 10, 45, true),
 		k("chickenHellPct", "Leave game at (Hell)", "%", "Same as chicken, in Hell.", float64(d.ChickenHellPct), 20, 50, true),
 		k("drinkManaPct", "Drink mana potion below", "%", "Mana percent that triggers a mana potion.", float64(d.DrinkManaPct), 5, 65, true),
