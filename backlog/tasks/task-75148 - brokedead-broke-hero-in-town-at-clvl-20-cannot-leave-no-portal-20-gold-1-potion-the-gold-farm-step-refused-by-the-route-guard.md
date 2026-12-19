@@ -17,6 +17,8 @@ card: "brokedead"
 branch: agent/brokedead
 lane: next
 verified: U
+result: "AC1 done: the guard is task.RouteWhy via routeGuardWhy/guardWorld (internal/bot/routeguard.go: w.HasTP = in.HasTP, never asks brokeRouteWaived) for Tamoe Highland (7, RouteGuarded). Fix is one line there (not in owns); test TestBrokeWaiveOpensRouteGuardedGoldFarm is skipped until it lands. Merged, not verified live."
+evidence: "RG6186 bot.log: waive fire x51 up to heldMin 1008 with gold 20 while the step stayed 'area not allowed now: Tamoe Highland (7): route guard (no town portal)' x2570; patched locally: go test -p 1 ./internal/bot ok (217 s), test passes on Paladin and Sorceress."
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/earlyroute_test.go"
@@ -34,7 +36,7 @@ lane-lab RG6186 (13:42, main 134a3c669 with brokestall and brokeadmit): hero rea
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 from the RG6186 stall log, name which guard refuses the needs_gold_farm step area when the hero has no town portal and little gold, and why the waive refuses it (waive reason can pay versus the kit gate needing a full kit)
+- [x] #1 from the RG6186 stall log, name which guard refuses the needs_gold_farm step area when the hero has no town portal and little gold, and why the waive refuses it (waive reason can pay versus the kit gate needing a full kit)
 - [ ] #2 a broke hero in town with no portal can take a safe gold or low-level farming trip, or the waive and the kit gate agree on what broke means; tests on two builds (Paladin and Sorceress)
 - [ ] #3 replay of seed 6186 passes clvl 20 without the 60-virtual-minute town stall (lane-lab, earned run, writes after start 0), or the card says not verified live
 <!-- AC:END -->
