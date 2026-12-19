@@ -1,11 +1,11 @@
 ---
 id: TASK-75119
 title: 'dxverbmap: a map of every wire verb with its family and future home'
-status: In Progress
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
-updated_date: '2026-12-19T18:33:00Z'
+updated_date: '2026-12-19T19:15:00Z'
 labels:
   - bot
   - chore
