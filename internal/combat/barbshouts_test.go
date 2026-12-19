@@ -15,7 +15,7 @@ import (
 var knownTableGaps = map[string][]string{
 	"amazon":    nil,
 	"paladin":   {"Holy Shield"},
-	"sorceress": {"Charged Bolt", "Chilling Armor", "Shiver Armor"},
+	"sorceress": {"Charged Bolt"},
 }
 
 // profileSkillNames is every skill a profile's attack bands and buff groups name, minus the plain "Attack".

@@ -1,10 +1,13 @@
 ---
 id: TASK-75104
-title: 'deathpause: the death-rate self-pause gets a timed resume (knob, default today = no auto-resume)'
-status: Proposed
+title: >-
+  deathpause: the death-rate self-pause gets a timed resume (knob, default today
+  = no auto-resume)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T02:41:00Z'
+updated_date: '2026-12-19T03:25:00Z'
 labels:
   - bot
   - bug
