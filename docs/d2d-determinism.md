@@ -22,11 +22,12 @@ Three parts, all stdlib Go and shell, owned by this card:
   `info`, `clock`, `screenshot` (the health monitor sends them on a wall timer; they read nothing the world depends on); the
   `frame` field of a dump's `time` section (the process frame counter differs by the start-up and idle frames, V first pair);
   `step` and `clock` replies are recorded as `tick=<n>` instead of a hash for the same reason.
-- **Comparer** `cmd/d2ddet`: `d2ddet compare A.jnl B.jnl [-context N] [-ignore verb,...]` prints the first differing record,
+- **Comparer** `cmd/d2ddet`: `d2ddet compare A.jnl B.jnl [-context N] [-ignore verb,...] [-min-checkpoints N]` prints the first differing record,
   the identical prefix, the last equal checkpoint and a classification: a different COMMAND on equal state so far is the bot
   (it decided differently on the same observation), a different REPLY or STATE HASH under identical commands is the game (or an
-  earlier bot effect that only shows in a read). `d2ddet stats A.jnl` counts verbs. Exit 0 identical (a shorter run that is a
-  prefix of the longer one counts as identical), 1 divergent.
+  earlier bot effect that only shows in a read). `d2ddet stats A.jnl` counts verbs. Exit 0 identical, 1 divergent, 2 usage or read
+  error, 3 REFUSED (S read `cmd/d2ddet/main.go`: an empty journal, one journal a strict prefix of the other, or fewer equal
+  checkpoints than `-min-checkpoints`, default 2, 0 disables): a prefix no longer counts as identical, the runs are too short to say.
 - **Runner** `tools/d2ddet/pair.sh TAG BOTBIN SEED TICKS [RUNFOR] [N]` on the worker host in `~/d2d-lab/det` (put there by
   `tools/d2ddet/build.sh`, which builds `d2bot.det` and `d2ddet` on the worker host through labrun): N runs of the full bot (`--backend d2d
   --managed --d2d-class 4 --char Dety --seed SEED --goals campaign`, lockstep lab5, fresh character in a run-private data dir,
@@ -99,6 +100,8 @@ legacy lock (slot 0) and keeps working.
 Source 6 (d2d, found by p4): the `state` reply carries `cam=x,y`, the camera, which follows the player with a smoothing that
 runs in wall time (U: inferred from a hash difference at tick 8 with equal dump/monsters/ground and `walking` unchanged; the
 raw text was not kept). `d2dsrc` does not read it (`internal/d2dcombat/viewport.go` says so); the journal masks it like `frame`.
+
+> Update (card detdoc, 2026-12-19): source 6 is STALE as written (U: the camera explanation was never confirmed). Once `docs/probes/sr-state-tokens.md` is on main, the journal masks only the `sfx=` and `music_old=` tokens of `state`, and `-ignore state` is no longer needed in compares; the older runs' "with `-ignore state`" notes above predate that. Compare without `-ignore`. Until that doc is on main, treat this as S from the card text, not read here.
 
 ## 4. Remaining, and what they need from the fork
 
