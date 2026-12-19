@@ -49,7 +49,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-14 Proving Ground and lab | 163 | 125 | 2 | 0 | 29 | 0 | 5 | 77% | 2026-12-19 | 29 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 165 | 125 | 3 | 0 | 29 | 0 | 6 | 76% | 2026-12-19 | 29 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-75118 detdoc |
 | m-21 Bot core and arbiter | 213 | 128 | 1 | 0 | 74 | 0 | 7 | 60% | 2026-12-19 | 38 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 79 | 54 | 0 | 0 | 21 | 0 | 4 | 68% | 2026-12-19 | 9 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
