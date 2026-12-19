@@ -288,6 +288,7 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/brokeroute_test.go  credit-runner  brokestall
 internal/bot/earlyroute.go  credit-runner  brokestall
 internal/bot/earlyroute_test.go  credit-runner  brokestall
 internal/bot/goal.go  credit-runner  cainfix4
