@@ -49,7 +49,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-8 Fork and upstream sync | 40 | 18 | 0 | 0 | 0 | 0 | 22 | 45% | 2026-12-19 | 77 | TASK-75132 dxshipcheck, TASK-75119 dxverbmap, TASK-75120 dxwirepin1 |
+| m-8 Fork and upstream sync | 40 | 18 | 1 | 0 | 0 | 0 | 21 | 45% | 2026-12-19 | 73 | TASK-75119 dxverbmap, TASK-75132 dxshipcheck, TASK-75120 dxwirepin1 |
 | m-14 Proving Ground and lab | 168 | 126 | 2 | 0 | 30 | 0 | 8 | 75% | 2026-12-19 | 38 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-21 Bot core and arbiter | 213 | 128 | 1 | 0 | 74 | 0 | 7 | 60% | 2026-12-19 | 38 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |

@@ -170,7 +170,7 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
-| dxverbmap | proposed | - | `data/d2dverbs/verbs.json`<br>`internal/d2dctl/verbmap_test.go` | - |
+| dxverbmap | in-progress | - | `data/d2dverbs/verbs.json`<br>`internal/d2dctl/verbmap_test.go` | - |
 | dxwirepin1 | proposed | - | `internal/d2dctl/wire_lockstep_test.go`<br>`internal/d2dctl/testdata/wire/lockstep.txt` | - |
 | dxstepper | proposed | - | `internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`internal/d2denv/env.go`<br>`internal/d2denv/freeze.go`<br>`internal/d2dcombat/rig.go` | - |
 | dxtoolsweep | proposed | - | `docs/probes/dx-toolsweep.md` | - |
@@ -253,6 +253,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e5fec325b 12-19 13:56 `Merge agent/dxverbmap: Merge branch 'main' into dxverbmap` (dxverbmap)
+- 0138bbda8 12-19 13:55 `Merge branch 'main' into dxverbmap` (-)
 - 1cd993da5 12-19 13:48 `Merge agent/board-1219c: board: cards drvproto, dxreframe` (board-1219c)
 - 24d8e3c3b 12-19 13:37 `Merge agent/dxwirepin1: Merge branch 'main' into dxwirepin1` (dxwirepin1)
 - bbebd56a1 12-19 13:36 `Merge branch 'main' into dxwirepin1` (-)
@@ -261,6 +263,4 @@
 - 586a47227 12-19 13:08 `Merge agent/sctail: Merge branch 'main' into sctail` (sctail)
 - 24c1a67de 12-19 13:07 `Merge branch 'main' into sctail` (-)
 - a63a312d8 12-19 12:40 `Merge agent/srr3levels: Merge branch 'main' into srr3levels` (srr3levels)
-- f12de5d99 12-19 12:39 `Merge branch 'main' into srr3levels` (-)
-- 5fe80915f 12-19 12:25 `Merge agent/srsessiontick: Merge branch 'main' into srsessiontick` (srsessiontick)
 <!-- statusgen:end -->
