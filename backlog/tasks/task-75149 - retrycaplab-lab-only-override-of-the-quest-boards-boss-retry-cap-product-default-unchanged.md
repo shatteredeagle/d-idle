@@ -1,7 +1,7 @@
 ---
 id: TASK-75149
 title: 'retrycaplab: lab-only override of the quest board''s boss retry cap (product default unchanged)'
-status: Proposed
+status: Queued
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:05:00Z'
@@ -22,6 +22,7 @@ owns:
   - "internal/questboard/auto_test.go"
 exclusive: []
 contracts: []
+updated_date: '2026-12-19 21:15'
 ---
 
 ## Description
