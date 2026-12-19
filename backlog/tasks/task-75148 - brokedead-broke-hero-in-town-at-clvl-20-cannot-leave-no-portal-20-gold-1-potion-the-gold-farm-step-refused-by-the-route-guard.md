@@ -17,6 +17,8 @@ card: "brokedead"
 branch: agent/brokedead
 lane: next
 verified: U
+partial: true
+partial_reason: "AC2 fix is one line in internal/bot/routeguard.go, outside owns; patch in the report, test skipped until it lands. AC3 needs the lane-lab replay"
 result: "AC1 done: the guard is task.RouteWhy via routeGuardWhy/guardWorld (internal/bot/routeguard.go: w.HasTP = in.HasTP, never asks brokeRouteWaived) for Tamoe Highland (7, RouteGuarded). Fix is one line there (not in owns); test TestBrokeWaiveOpensRouteGuardedGoldFarm is skipped until it lands. Merged, not verified live."
 evidence: "RG6186 bot.log: waive fire x51 up to heldMin 1008 with gold 20 while the step stayed 'area not allowed now: Tamoe Highland (7): route guard (no town portal)' x2570; patched locally: go test -p 1 ./internal/bot ok (217 s), test passes on Paladin and Sorceress."
 owns:
