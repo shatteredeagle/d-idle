@@ -121,7 +121,7 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	if r.packIsStock(s) { // a pack potion is not drinkable in a fight: it counts once the belt cannot take it (packIsStock)
 		w.Potions += in.Belt.PackHP + in.Belt.PackRV
 	}
-	w.HasTP, w.ManaPotions = in.HasTP, in.Belt.MP
+	w.HasTP, w.ManaPotions = in.HasTP || r.brokeRouteWaived(s, in.HasTP), in.Belt.MP
 	r.fillKit(&w, s)
 	w.Caster = s.Player.Class.Caster()
 	r.fillManaKit(&w, s.Player)

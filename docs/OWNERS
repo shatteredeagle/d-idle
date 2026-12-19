@@ -336,6 +336,8 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
+internal/bot/routeguard.go  credit-runner  brokedead
+internal/bot/routeguard_test.go  credit-runner  brokedead
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/townloop.go  credit-runner  stage2
@@ -410,6 +412,8 @@ internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
+internal/questboard/auto.go  credit-runner  retrycaplab
+internal/questboard/auto_test.go  credit-runner  retrycaplab
 internal/resource  credit-runner  stage2
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip

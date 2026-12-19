@@ -17,11 +17,15 @@ card: "brokedead"
 branch: agent/brokedead
 lane: next
 verified: U
+result: "AC1+AC2 done: guardWorld (internal/bot/routeguard.go) now waives the portal part of the kit via brokeRouteWaived (mana floor untouched), so the needs_gold_farm step for Tamoe Highland (7) is no longer refused with no town portal while the waive fires; TestBrokeWaiveOpensRouteGuardedGoldFarm on Paladin and Sorceress. AC3 (seed 6186 replay) is lane-lab. Merged, not verified live."
+evidence: "RG6186 bot.log: waive fire x51 with gold 20 while the step stayed route guard (no town portal) x2570; go test -p 1 ./internal/bot ok with the patch, test passes on Paladin and Sorceress."
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/earlyroute_test.go"
   - "internal/bot/admission.go"
   - "internal/bot/admission_test.go"
+  - "internal/bot/routeguard.go"
+  - "internal/bot/routeguard_test.go"
 exclusive: []
 contracts: []
 ---
@@ -34,7 +38,7 @@ lane-lab RG6186 (13:42, main 134a3c669 with brokestall and brokeadmit): hero rea
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 from the RG6186 stall log, name which guard refuses the needs_gold_farm step area when the hero has no town portal and little gold, and why the waive refuses it (waive reason can pay versus the kit gate needing a full kit)
-- [ ] #2 a broke hero in town with no portal can take a safe gold or low-level farming trip, or the waive and the kit gate agree on what broke means; tests on two builds (Paladin and Sorceress)
+- [x] #1 from the RG6186 stall log, name which guard refuses the needs_gold_farm step area when the hero has no town portal and little gold, and why the waive refuses it (waive reason can pay versus the kit gate needing a full kit)
+- [x] #2 a broke hero in town with no portal can take a safe gold or low-level farming trip, or the waive and the kit gate agree on what broke means; tests on two builds (Paladin and Sorceress)
 - [ ] #3 replay of seed 6186 passes clvl 20 without the 60-virtual-minute town stall (lane-lab, earned run, writes after start 0), or the card says not verified live
 <!-- AC:END -->
