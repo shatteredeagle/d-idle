@@ -205,3 +205,27 @@ func TestInputStepsOneTickUnderPacer(t *testing.T) {
 		}
 	})
 }
+
+// lateClock stands for d2denv.LateClock (the clock the bot really gives the Controller): it wraps a Pacer behind Lockstep().
+type lateClock struct {
+	p  *Pacer
+	on bool
+}
+
+func (l *lateClock) Now() time.Time        { return l.p.Now() }
+func (l *lateClock) Sleep(d time.Duration) { l.p.Sleep(d) }
+func (l *lateClock) Lockstep() bool        { return l.on }
+
+func TestInputStepsThroughLateClock(t *testing.T) {
+	for _, on := range []bool{true, false} {
+		ctl, _ := rig(t, fake.Sample())
+		p := &Pacer{C: ctl.C}
+		ctl.Clock = &lateClock{p: p, on: on}
+		if err := ctl.Key("I"); err != nil {
+			t.Fatal(err)
+		}
+		if want := map[bool]int{true: 1, false: 0}[on]; p.steps != want {
+			t.Fatalf("lockstep=%v steps=%d want %d", on, p.steps, want)
+		}
+	}
+}

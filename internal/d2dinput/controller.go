@@ -129,8 +129,13 @@ func (c *Controller) applied(err error) error {
 	if err != nil {
 		return err
 	}
-	if p, ok := c.Clock.(*Pacer); ok {
-		p.Sleep(TickDur)
+	switch k := c.Clock.(type) {
+	case *Pacer:
+		k.Sleep(TickDur)
+	case interface{ Lockstep() bool }: // d2denv.LateClock: a Pacer once "clock" says lockstep (the bot's own clock)
+		if k.Lockstep() {
+			c.Clock.Sleep(TickDur)
+		}
 	}
 	return nil
 }
