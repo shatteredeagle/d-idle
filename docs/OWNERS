@@ -257,12 +257,8 @@ docs/probes/slot-gc-2026-12-18.md  live-agent  slotgc
 docs/probes/sr-next.md  live-agent  srnext
 docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
-docs/probes/sr-p5-opus-review.md  live-agent  srfinish
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
-docs/probes/sr-p5-proof.md  live-agent  srfinish
-docs/probes/sr-p5-t4-day2.md  live-agent  srfinish
 docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
-docs/probes/sr-p5-t6-rerun2.md  live-agent  srfinish
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/test-characters.md  credit-runner  earnedandy
 docs/probes/test-characters.md  credit-runner  respecdriver
@@ -287,7 +283,6 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-docs/upstream/scenariorunner-issue-draft.md  live-agent  srfinish
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2

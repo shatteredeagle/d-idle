@@ -169,7 +169,6 @@
 | srt6rerun | proposed | - | `docs/probes/sr-p5-t6-rerun.md` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
-| srfinish | proposed | - | `docs/probes/sr-p5-opus-review.md`<br>`docs/probes/sr-p5-proof.md`<br>`docs/probes/sr-p5-t6-rerun2.md`<br>`docs/probes/sr-p5-t4-day2.md`<br>`docs/upstream/scenariorunner-issue-draft.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

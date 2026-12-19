@@ -1,10 +1,13 @@
 ---
 id: TASK-75109
-title: 'srfinish: ScenarioRunner issue draft: T4 second day, doc fixes, engine-only claim'
-status: Proposed
+title: >-
+  srfinish: ScenarioRunner issue draft: T4 second day, doc fixes, engine-only
+  claim
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-19T16:11:00Z'
+updated_date: '2026-12-19T16:28:00Z'
 labels:
   - docs
   - probe
