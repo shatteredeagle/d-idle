@@ -373,6 +373,11 @@ const (
 // deathHoldLocked pauses a goal that died MaxDeaths times. It is not a user pause: nobody may be there, so the goal
 // resumes by itself after a rest (15 min, doubling per pause up to 2 h) or at the next level up, whichever is first.
 // A goal that is not itself a level goal gets a reach_level goal first, so the retry is stronger than the try.
+//
+// A level goal is the exception (owner decision 2026-12-18): it is not paused. Idling it in town cost 40% of the game
+// minutes of three runs and made the corpse decision read "no goal". It keeps running as the farm goal itself: the bot
+// plans the highest allowed zone and its death-spiral ban keeps it out of the areas that just killed the hero. The rest
+// (ResumeAt, the lock) is only a marker that ends on a level up or the timer; DeathBase restarts the death count.
 func (m *Manager) deathHoldLocked(g *Goal, now time.Time) {
 	lvl := m.opt.Runner.Status().Character.Level
 	rest := min(deathRestBase<<min(g.DeathHolds, 4), deathRestMax)
@@ -380,6 +385,12 @@ func (m *Manager) deathHoldLocked(g *Goal, now time.Time) {
 	at := now.Add(rest)
 	g.ResumeAt = &at
 	m.lockAtLocked(g, max(lvl, 1))
+	if g.Type == ReachLevel {
+		g.Note = fmt.Sprintf("%d deaths; farming on outside the death areas until %s or the next level up", g.Progress.Deaths-g.DeathBase, at.Format("15:04"))
+		g.DeathBase = g.Progress.Deaths
+		m.saveLocked(now)
+		return
+	}
 	why := fmt.Sprintf("paused after %d deaths; resumes at %s or on the next level up", g.Progress.Deaths-g.DeathBase, at.Format("15:04"))
 	if g.Type != ReachLevel && lvl > 0 {
 		if id := m.farmFirstLocked(g, lvl+1, "", now); id != "" {
@@ -605,7 +616,12 @@ func (m *Manager) knownLevelLocked() int {
 func (m *Manager) unlockLocked(level int, now time.Time) {
 	for _, g := range m.goals {
 		l, ok := m.locked[g.ID]
-		if !ok || g.State != StatePaused || level <= l.Level {
+		if !ok || level <= l.Level {
+			continue
+		}
+		if g.State != StatePaused { // a level goal resting in play (deathHoldLocked)
+			delete(m.locked, g.ID)
+			g.Note, g.ResumeAt, g.DeathHolds = "", nil, 0
 			continue
 		}
 		delete(m.locked, g.ID)
@@ -620,10 +636,15 @@ func (m *Manager) unlockLocked(level int, now time.Time) {
 // resumeDueLocked puts goals whose rest is over back in the queue.
 func (m *Manager) resumeDueLocked(now time.Time) {
 	for _, g := range m.goals {
-		if g.State != StatePaused || g.ResumeAt == nil || now.Before(*g.ResumeAt) {
+		if g.ResumeAt == nil || now.Before(*g.ResumeAt) {
 			continue
 		}
 		delete(m.locked, g.ID)
+		if g.State != StatePaused { // a level goal resting in play (deathHoldLocked)
+			g.Note, g.ResumeAt = "", nil
+			m.saveLocked(now)
+			continue
+		}
 		g.State, g.Note, g.ResumeAt = StateQueued, "", nil
 		g.DeathBase = g.Progress.Deaths
 		m.emitLocked(Event{Type: EvGoalResumed, GoalID: g.ID, Message: "Resumed after a rest: " + g.Title})

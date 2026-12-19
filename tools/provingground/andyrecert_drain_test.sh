@@ -2,7 +2,7 @@
 # Offline test of andyrecert.sh drain/queue: class filter, start-by refusal, unregistered-seed NO-GO. No game, nothing started.
 set -u
 here=$(cd "$(dirname "$0")" && pwd); A=$here/andyrecert.sh
-T=$(mktemp -d); trap 'rm -rf "$T"' EXIT; fails=0
+T=$(mktemp -d); export D2D_PROCS_DIR="$T/procs"; mkdir -p "$D2D_PROCS_DIR"; trap 'rm -rf "$T"' EXIT; fails=0
 ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fails=$((fails+1)); }
 run() { ANDY_OUT=$T/out$RANDOM ANDY_SLOTS=1 PG_D2D_BIN=/x/d2d.e882f88b ANDY_END_EPOCH=$(( $(date +%s) + $1 * 60 )) "$A" drain --dry 2>&1; }
 out=$("$A" queue); [ "$(echo "$out" | head -1 | awk '{print $2}')" = Sorceress ] && [ "$(echo "$out" | wc -l)" = 20 ] && ok "default queue: Sorceress first, 20 rows" || bad "default queue"
@@ -25,6 +25,9 @@ out=$(lr env ANDY_WIN_END=23:59 ANDY_LONG_RUN=yes ANDY_I_HAVE_OWNER_GO=yes); rc=
 out=$(lr env ANDY_WIN_END=08:30); echo "$out" | grep -q 'LONG-RUN' && bad "08:30 must not be long: $out" || ok "ANDY_WIN_END=08:30 is the default, no banner"
 # per-seed tapskip map: default unchanged, entry applies to its seed only, entry beats ANDY_TAPSKIP, invalid refused, dry drain survives SIGPIPE
 ts() { ANDY_OUT=$T/out$RANDOM ANDY_SLOTS=3 PG_D2D_BIN=/x/d2d.e882f88b ANDY_CLASS=sorceress ANDY_END_EPOCH=$(( $(date +%s) + 5000 * 60 )) "$@" "$A" drain --dry 2>&1; }
+# dry claims are held until every slot has listed: 25 dry drains under load always list three distinct seeds
+for i in $(seq 1 25); do out=$(ts env); [ "$(echo "$out" | grep 'would run' | awk '{print $7}' | sort -u | wc -l)" = 3 ] || break; done
+[ "$i" = 25 ] && [ "$(echo "$out" | grep 'would run' | awk '{print $7}' | sort -u | wc -l)" = 3 ] && ok "dry drain: three slots list three distinct seeds, 25 times" || bad "dry distinct (round $i): $out"
 out=$(ts env); [ "$(echo "$out" | grep -c 'tapskip default(2)')" = 3 ] && ok "no map: all three slots default(2)" || bad "default tapskip: $out"
 out=$(ts env ANDY_TAPSKIP_SEEDS=6112:0); echo "$out" | grep 'Sorceress 6112' | grep -q 'tapskip 0$' && [ "$(echo "$out" | grep -c 'tapskip default(2)')" = 2 ] && ok "6112:0 applies to 6112 only" || bad "map: $out"
 out=$(ts env ANDY_TAPSKIP=1 ANDY_TAPSKIP_SEEDS=6112:0,6110:3); echo "$out" | grep 'Sorceress 6112' | grep -q 'tapskip 0$' && echo "$out" | grep 'Sorceress 6110' | grep -q 'tapskip 3$' && echo "$out" | grep -v '6112\|6110' | grep -q 'tapskip 1$' && ok "entry beats ANDY_TAPSKIP, which beats the default" || bad "precedence: $out"
@@ -69,4 +72,18 @@ n=$T/night; mkdir -p "$n/r1/out" "$n/r2/out"; for r in r1 r2; do seq 1 500 > "$n
 out=$("$A" compress "$n"); [ -f "$n/r1/out/x.jnl" ] && [ ! -e "$n/r1/MANIFEST" ] && echo "$out" | grep -q 'would compress .*r1/out/x.jnl' && echo "$out" | grep -q 'dry run' && ok "compress DIR is dry by default" || bad "dry: $out"
 out=$("$A" compress "$n" --go 2>&1); [ -f "$n/r1/out/x.jnl.zst" ] && [ ! -e "$n/r1/out/x.jnl" ] && [ -f "$n/r2/out/x.jnl" ] && [ ! -e "$n/r2/MANIFEST" ] && ok "compress --go: finished run done, in-flight run untouched" || bad "go: $out"
 else echo "skip compression tests: no zstd"; fi
+# slotclean verb (no zstd needed): the pg-<id> folder of a final, judged, compressed run goes; in-flight, unjudged, uncompressed and open ones stay
+sn=$T/snight; ss=$T/slots; mkdir -p "$ss/0" "$ss/3"
+mk() { # NAME SEED FINAL(1/0) RESULTS(1/0) MANIFEST(1/0) SLOT
+	mkdir -p "$sn/$1/out" "$ss/$6"; printf 'row R1 class Sorceress seed %s\n' "$2" > "$sn/$1/RUN.txt"; [ "$3" = 1 ] && echo "rc 0" >> "$sn/$1/RUN.txt"
+	[ "$4" = 1 ] && echo '{}' > "$sn/$1/out/results.json"; [ "$5" = 1 ] && echo "x" > "$sn/$1/MANIFEST"
+	mkdir -p "$ss/$6/pg-$(printf '%s' "R1/Sorceress/$2" | sha256sum | cut -c1-12)/data"; echo x > "$ss/$6/pg-$(printf '%s' "R1/Sorceress/$2" | sha256sum | cut -c1-12)/data/f"; }
+id() { echo "$ss/$1/pg-$(printf '%s' "R1/Sorceress/$2" | sha256sum | cut -c1-12)"; }
+printf '#!/bin/sh\nexit 0\n' > "$T/lsofnone"; chmod +x "$T/lsofnone"
+mk done 1 1 1 1 0; mk fly 2 0 1 1 3; mk nores 3 1 0 1 0; mk nomani 4 1 1 0 3
+printf '#!/bin/sh\necho open\n' > "$T/lsofopen"; chmod +x "$T/lsofopen"; mk busy 5 1 1 1 0
+out=$(ANDY_SLOT_IDLE_MIN=0 ANDY_OPEN_CMD=$T/lsofnone ANDY_SLOTS_DIR=$ss "$A" slotclean "$sn" 2>&1); [ -d "$(id 0 1)" ] && echo "$out" | grep -q "would remove $(id 0 1)" && echo "$out" | grep -q 'dry run' && ok "slotclean DIR is dry by default" || bad "slotclean dry: $out"
+out=$(ANDY_SLOT_IDLE_MIN=0 ANDY_SLOTS_DIR=$ss ANDY_OPEN_CMD=$T/lsofopen "$A" slotclean "$sn/busy" --go 2>&1); [ -d "$(id 0 5)" ] && echo "$out" | grep -q 'is open, skipped' && ok "slotclean: a folder something has open stays" || bad "slotclean open: $out"
+out=$(ANDY_SLOTS_DIR=$ss ANDY_OPEN_CMD=$T/lsofnone "$A" slotclean "$sn/done" --go 2>&1); [ -d "$(id 0 1)" ] && echo "$out" | grep -q 'changed in the last 10 min' && ok "slotclean: a folder changed in the last 10 min stays" || bad "slotclean mtime: $out"
+out=$(ANDY_SLOTS_DIR=$ss ANDY_SLOT_IDLE_MIN=0 ANDY_OPEN_CMD=$T/lsofnone "$A" slotclean "$sn" --go 2>&1); [ ! -e "$(id 0 1)" ] && [ -d "$(id 3 2)" ] && [ -d "$(id 0 3)" ] && [ -d "$(id 3 4)" ] && [ -f "$sn/done/MANIFEST" ] && ok "slotclean --go: finished run removed; in-flight, unjudged, no-manifest kept; evidence stays" || bad "slotclean go: $out"
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }

@@ -1,10 +1,11 @@
 ---
 id: TASK-1652
 title: 'castlen: per-class cast length from tables, hero FCR (Necromancer first)'
-status: To Do
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:46:00Z'
+updated_date: '2026-12-18T20:43:00Z'
 labels:
   - bot
   - feature

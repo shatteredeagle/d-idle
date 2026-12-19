@@ -46,6 +46,28 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into drainflake <!--sg:agent/drainflake-->
+- Merge branch 'main' into slotclean <!--sg:agent/slotclean-->
+- Merge branch 'main' into andyretry <!--sg:agent/andyretry-->
+- Merge branch 'main' into nightpin <!--sg:agent/nightpin-->
+- Merge branch 'main' into sorcarmordrop <!--sg:agent/sorcarmordrop-->
+- Merge branch 'main' into deathpause <!--sg:agent/deathpause-->
+- Merge branch 'main' into guardevidence <!--sg:agent/guardevidence-->
+- Merge branch 'main' into leavetime <!--sg:agent/leavetime-->
+- Merge branch 'main' into lockstepclocks <!--sg:agent/lockstepclocks-->
+- Merge branch 'main' into brokeroute <!--sg:agent/brokeroute-->
+- Merge branch 'main' into guardone <!--sg:agent/guardone-->
+- Merge branch 'main' into slecongate18 <!--sg:agent/slecongate18-->
+- Merge branch 'main' into herostripfix <!--sg:agent/herostripfix-->
+- seedssorc4: register Sorceress spare seeds 6190-6209 before any run <!--sg:agent/seedssorc4-->
+- Merge branch 'main' into board-1218s <!--sg:agent/board-1218s-->
+- Merge branch 'main' into board-1218r <!--sg:agent/board-1218r-->
+- Merge branch 'main' into boardsweep <!--sg:agent/boardsweep-->
+- Merge branch 'main' into sleconrec <!--sg:agent/sleconrec-->
+- Merge branch 'main' into kitbuygold <!--sg:agent/kitbuygold-->
+- Merge branch 'main' into sorctablegap <!--sg:agent/sorctablegap-->
+- Merge branch 'main' into cfgpincheck <!--sg:agent/cfgpincheck-->
+- Merge branch 'main' into deathholdfarm <!--sg:agent/deathholdfarm-->
 - Merge branch 'main' into corpseolder <!--sg:agent/corpseolder-->
 - Merge branch 'main' into tablecover <!--sg:agent/tablecover-->
 - Merge branch 'main' into corpseorder <!--sg:agent/corpseorder-->

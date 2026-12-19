@@ -3,6 +3,7 @@ package bot
 import (
 	"fmt"
 	"sync"
+	"time"
 
 	"d2lod-bot/internal/admit"
 	"d2lod-bot/internal/d2"
@@ -124,6 +125,9 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 			return fmt.Sprintf("%d healing potions < %d for the %s road", n, rt.Kit.Healing, rt.Name), true
 		}
 		if rt.Kit.Portal > 0 && !in.HasTP {
+			if r.brokeRouteWaived(s, in.HasTP) {
+				continue
+			}
 			return "no town portal for the " + rt.Name + " road", true
 		}
 	}
@@ -166,4 +170,34 @@ func onRoad(rt earlyRoute, area int) bool {
 		}
 	}
 	return false
+}
+
+// brokeStall is when the road guard first held this hero at a clvl for a portal scroll it cannot buy (task brokeroute, GA6188:
+// clvl 20 for 30 virtual hours, gold 10, 656 blocked leveling steps; the scrolls it did buy were 48 percent of all gold spent).
+type brokeStall struct {
+	level int
+	since time.Time
+}
+
+// brokeRouteWaived reports whether the portal part of a road kit gives way: route.brokeWaiveMin is above 0, the hero has no
+// scroll, gold plus stash is below the scroll price (resource.kitTPGold) and the guard has held it at this clvl for that many
+// virtual minutes. Any other state resets the clock, so a hero that can pay is sent to town for the scroll, as before.
+func (r *Runner) brokeRouteWaived(s *d2.Snapshot, hasTP bool) bool {
+	min := r.e.Tune.Route.BrokeWaiveMin
+	if min <= 0 || hasTP || s == nil || s.Player == nil {
+		return false
+	}
+	p := s.Player
+	r.obMu.Lock()
+	defer r.obMu.Unlock()
+	if p.Gold+p.StashGold >= r.e.Tune.Resource.KitTPGold {
+		r.brokeStall = brokeStall{}
+		return false
+	}
+	now := r.e.Clock.Now()
+	if st := r.brokeStall; st.since.IsZero() || st.level != p.Level {
+		r.brokeStall = brokeStall{level: p.Level, since: now}
+		return false
+	}
+	return now.Sub(r.brokeStall.since) >= time.Duration(min)*time.Minute
 }
