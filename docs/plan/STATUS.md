@@ -171,7 +171,6 @@
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | lockstepclocks2 | proposed | - | `internal/d2dsrc/tooltips.go`<br>`internal/d2dsrc/tooltips_test.go`<br>`internal/d2denv/linkguard.go`<br>`internal/d2denv/linkguard_test.go`<br>`internal/d2dworld/world.go`<br>`internal/d2dworld/world_test.go` | - |
 | runendsave | proposed | - | `internal/d2denv/proc.go`<br>`internal/d2denv/env.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/d2denv/proc_test.go` | - |
-| d2ddetfloor | proposed | - | `cmd/d2ddet/main.go`<br>`cmd/d2ddet/main_test.go`<br>`tools/d2ddet/pair.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

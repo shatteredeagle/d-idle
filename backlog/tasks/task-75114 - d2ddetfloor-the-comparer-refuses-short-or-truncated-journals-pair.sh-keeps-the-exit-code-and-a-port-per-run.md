@@ -1,10 +1,13 @@
 ---
 id: TASK-75114
-title: 'd2ddetfloor: the comparer refuses short or truncated journals; pair.sh keeps the exit code and a port per run'
-status: Proposed
+title: >-
+  d2ddetfloor: the comparer refuses short or truncated journals; pair.sh keeps
+  the exit code and a port per run
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T16:34:00Z'
+updated_date: '2026-12-19T16:57:00Z'
 labels:
   - bot
   - bot-fix
