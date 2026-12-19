@@ -14,8 +14,8 @@ dependencies: []
 priority: high
 ordinal: 69083000
 card: "repairgold"
-result: "merged, not verified live. needRepair (internal/town/chores.go) now adds tpReserve (resource KitTPGold, only when no scroll or tome is carried) to the automatic repair's cost, so Repair All is skipped when it would eat the scroll gold; a requested repair (Repair now) is unchanged. tpfirst dropped: not reproduced; canpaytrip dropped: the trip fires, repair eats the scroll gold"
-evidence: "go test on the worker host -p 1 ./internal/town ok (TestRepairLeavesTheScrollGold, Sorceress+Paladin); RG6186 log lines as quoted in the card (log not re-read here: the file was gone from the cache); AC3 replay not run"
+result: "merged, not verified live. needRepair (internal/town/chores.go) now adds tpReserve (resource KitTPGold, whenever no scroll is carried: an EMPTY tome counts as none, as in RG6186 tome true tp 0) to the automatic repair cost, so Repair All is skipped when it would eat the scroll gold; a requested repair (Repair now) is unchanged. tpfirst dropped: not reproduced; canpaytrip dropped: the trip fires, repair eats the scroll gold"
+evidence: "RG6186 bot.log.zst (zstdcat) lines 153339-155623: 12:03:35 route waive refuse can pay gold 154; 12:03:39 town trip recovery restock gold 154; 12:03:40 shop visit bought {} spent 147 gold 7 broke tp 0 tome true; town budget byChore repair -147 left 7; chores done [repair, shop]; 12:03:52 shop bought Scroll of Town Portal (gold left 153). go test -p 1 ./internal/town ./internal/bot ok on the worker host; TestRepairLeavesTheScrollGold (Sorceress, Paladin; empty-tome case fails with the no-tome condition); AC3 replay not run"
 branch: agent/repairgold
 lane: next
 verified: U

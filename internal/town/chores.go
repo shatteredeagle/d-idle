@@ -277,7 +277,7 @@ func (t *Town) needRepair(s *d2.Snapshot) bool {
 // 147 of 154 gold ran before the shop, the trip's scroll then could not be bought). Repair All is all or nothing, so
 // a repair that would cut into it is skipped, as manaReserve caps the mana potions.
 func (t *Town) tpReserve(s *d2.Snapshot) int {
-	if n, hasTome := t.scrollCount(s, "tsc", "tbk"); n == 0 && !hasTome {
+	if n, _ := t.scrollCount(s, "tsc", "tbk"); n == 0 { // an empty tome counts as no scroll (RG6186: tome true, tp 0)
 		return t.e.Tune.Resource.KitTPGold
 	}
 	return 0

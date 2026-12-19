@@ -19,12 +19,15 @@ func TestRepairLeavesTheScrollGold(t *testing.T) {
 		for _, c := range []struct {
 			name   string
 			scroll bool
+			tome   bool // an empty tome (RG6186: tome true, tp 0)
 			gold   int
 			want   bool
 		}{
-			{"no scroll, gold short by one", false, est + kit - 1, false},
-			{"no scroll, gold for both", false, est + kit, true},
-			{"scroll in the pack, gold for the repair", true, est, true},
+			{"no scroll, gold short by one", false, false, est + kit - 1, false},
+			{"no scroll, gold for both", false, false, est + kit, true},
+			{"empty tome, gold short by one", false, true, est + kit - 1, false},
+			{"empty tome, gold for both", false, true, est + kit, true},
+			{"scroll in the pack, gold for the repair", true, false, est, true},
 		} {
 			r, _ := gated(t, class, "")
 			for i := 0; i < len(r.W.Items); i++ {
@@ -36,6 +39,10 @@ func TestRepairLeavesTheScrollGold(t *testing.T) {
 			}
 			if c.scroll {
 				r.W.Add("tsc", d2.ContInventory, 9, 3)
+			}
+			if c.tome {
+				tome := r.W.Add("tbk", d2.ContInventory, 9, 3)
+				r.W.Stats[tome.Addr] = d2.Stats{70: 0}
 			}
 			r.W.Player.Gold = c.gold
 			rep, err := r.T.Chores(t.Context(), townPlan())
