@@ -206,6 +206,7 @@ docs/automation-unlocks.md  credit-runner  mercplayer
 docs/ci.md  credit-runner  uici-required
 docs/contracts/backend-contract.md  credit-runner  dxcontract
 docs/contracts/decision-queue.md  credit-runner  qqueue
+docs/contracts/driver-tick.md  credit-runner  drvcontract
 docs/epics/epic-act1.md  live-agent  epic-act1
 docs/epics/epic-act2.md  live-agent  epic-act2
 docs/epics/epic-act3.md  live-agent  epic-act3
@@ -257,6 +258,7 @@ docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
+docs/probes/drvspike.md  credit-runner  drvspike
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkjournal.md  credit-runner  fkjournal
@@ -283,6 +285,7 @@ docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
 docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
+docs/probes/sr-p5-t6-stretch2.md  live-agent  t6stretch2
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/test-characters.md  credit-runner  earnedandy
@@ -319,8 +322,10 @@ internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/loop.go  credit-runner  guardreg
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
+internal/bot/loop_test.go  credit-runner  guardreg
 internal/bot/observe.go  credit-runner  stage2
 internal/bot/questboard.go  credit-runner  cainfix4
 internal/bot/recoveryxp.go  credit-runner  zonepick
@@ -332,8 +337,12 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
+internal/bot/routeguard.go  credit-runner  brokeboard
+internal/bot/routeguard_test.go  credit-runner  brokeboard
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
+internal/bot/task.go  credit-runner  brokeboard
+internal/bot/task_test.go  credit-runner  brokeboard
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
@@ -347,6 +356,9 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
+internal/d2dctl/client.go  credit-runner  drvspike
+internal/d2dctl/client.go  credit-runner  ticksync1
+internal/d2dctl/client_test.go  credit-runner  drvspike
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal.go  credit-runner  itematpin
 internal/d2dctl/journal.go  credit-runner  journalsock
@@ -365,6 +377,9 @@ internal/d2dctl/wire_vault_test.go  credit-runner  dxwirepin4
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/  credit-runner  keytick
+internal/d2dinput/pacer.go  credit-runner  drvspike
+internal/d2dinput/pacer.go  credit-runner  ticksync1
+internal/d2dinput/pacer_test.go  credit-runner  drvspike
 internal/d2dsrc/cursor.go  credit-runner  readlean
 internal/d2dsrc/items.go  credit-runner  readlean
 internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
@@ -401,6 +416,8 @@ internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
+internal/questboard/auto.go  credit-runner  bosstry
+internal/questboard/auto_test.go  credit-runner  bosstry
 internal/resource  credit-runner  stage2
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
