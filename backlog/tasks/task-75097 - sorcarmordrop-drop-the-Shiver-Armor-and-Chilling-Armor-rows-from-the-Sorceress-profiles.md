@@ -1,10 +1,13 @@
 ---
 id: TASK-75097
-title: 'sorcarmordrop: drop the Shiver Armor and Chilling Armor rows from the Sorceress profiles'
-status: Proposed
+title: >-
+  sorcarmordrop: drop the Shiver Armor and Chilling Armor rows from the
+  Sorceress profiles
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:07:00Z'
+updated_date: '2026-12-19T03:33:00Z'
 labels:
   - bot
   - chore
@@ -23,6 +26,8 @@ owns:
   - "internal/combat/barbshouts_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live (no play change on the default hero: Frozen Armor stays first; the four named armor tests needed no edit, so owns was not widened)"
+evidence: "go vet ./internal/combat; go test -p 1 ./internal/combat ok; new TestSorceressProfilesNameOnlyBoughtSkills"
 ---
 
 ## Description
@@ -33,5 +38,5 @@ From docs/probes/sorc-table-gap-2026-12-18.md (card sorctablegap): none of the 1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 rows dropped, gap notes reworded, four armor-group tests adjusted
+- [x] #1 rows dropped, gap notes reworded, four armor-group tests adjusted
 <!-- AC:END -->

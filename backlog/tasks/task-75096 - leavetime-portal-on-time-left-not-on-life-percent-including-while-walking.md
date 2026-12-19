@@ -1,10 +1,11 @@
 ---
 id: TASK-75096
 title: 'leavetime: portal on time left, not on life percent (including while walking)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:06:00Z'
+updated_date: '2026-12-19T03:08:00Z'
 labels:
   - bot
   - bot-fix
@@ -25,8 +26,12 @@ owns:
   - "internal/env/tuning_combat.go"
   - "internal/combat/leavetime_test.go"
   - "data/darklaunch/combat.leaveTime.json"
+  - "docs/knobs.md"
+  - "internal/combat/safetyrule_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live: combat.leaveTime (dark, default 0) opens the portal on time left (life over the 3 s loss rate against profile leaveCastMs+leaveMarginMs, Sorceress and Paladin rows), also on a walking leg, through the one guardone waiver; the curse-retreat portal asks the guard; the trail span is the profile field leaveMinSpanMs (default 1000 ms, 500 on the Sorceress and Paladin rows, U lab-arm value)"
+evidence: "go test -p 1 ./internal/combat ./internal/env (TestLeaveTime*, TestLifeTrailRate, TestSafetyRuleLeaveFields, TestCurseRetreatPortalAsksTheGuard); knob off identity TestLeaveTimeOffIsIdentical"
 ---
 
 ## Description
@@ -37,5 +42,5 @@ Review C (docs/probes/fable-review-fbsafety-2026-12-18.md) finding 1, safereplay
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 time-left trigger incl. walking leg and curse retreat, profile fields default today, two-build tests, dark knob + darklaunch row
+- [x] #1 time-left trigger incl. walking leg and curse retreat, profile fields default today, two-build tests, dark knob + darklaunch row
 <!-- AC:END -->

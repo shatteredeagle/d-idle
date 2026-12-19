@@ -38,7 +38,7 @@ func (r *Runner) admitView(s *d2.Snapshot) admit.View {
 		Archetype: "melee",
 		Normal:    p.Difficulty == d2.Normal && r.e.Tune.Route.EarlyRoute != 0,
 		Level:     p.Level, Life: p.Life, MaxLife: p.MaxLife,
-		Healing: healingOf(in), HasTP: in.HasTP, Gold: p.Gold,
+		Healing: healingOf(in), HasTP: in.HasTP || r.brokeRouteWaived(s, in.HasTP), Gold: p.Gold,
 		InTown: p.InTown(), Area: p.Area, Fields: fields,
 		Try:          task.TryActive(),
 		BeltTrigger:  r.e.Tune.Town.BeltTrigger > 0,
