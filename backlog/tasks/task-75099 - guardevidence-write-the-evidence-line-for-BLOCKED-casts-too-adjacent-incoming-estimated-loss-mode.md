@@ -1,10 +1,13 @@
 ---
 id: TASK-75099
-title: 'guardevidence: write the evidence line for BLOCKED casts too (adjacent, incoming, estimated loss, mode)'
-status: Proposed
+title: >-
+  guardevidence: write the evidence line for BLOCKED casts too (adjacent,
+  incoming, estimated loss, mode)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:43:00Z'
+updated_date: '2026-12-19T03:08:00Z'
 labels:
   - bot
   - chore
