@@ -183,7 +183,7 @@ Numbered in filing order. NOW = cheap, needs nothing from the maintainer. GATE =
 | 5 | dxwirepin2 (reads, debug reads, combat reads) | core | 1 | NOW | 4 |
 | 6 | dxwirepin3 (input, command, item, session) | core | 1 | NOW | 4 |
 | 7 | dxwirepin4 (vault, gold, equip, respec, cube) | core | 1 | NOW | 3 |
-| 8 | dxcontract | commons (docs) | 1 | NOW | 2 |
+| 8 | dxcontract | api (it owns the wire contract doc) | 1 | NOW | 2 |
 | 9 | lockstepclocks2, runendsave, t6stretch | bot, lab | - | NOW (texts in the Fable review) | per review |
 | 10 | dxwirelive | lab | 2, 5, 6, 7 | NOW | 4 |
 | 11 | fkline | fork | 10 | NOW | 8 to 12 |
