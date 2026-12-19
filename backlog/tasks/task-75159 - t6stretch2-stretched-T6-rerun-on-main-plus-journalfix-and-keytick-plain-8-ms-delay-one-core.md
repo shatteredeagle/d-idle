@@ -22,6 +22,8 @@ owns:
   - "docs/probes/sr-p5-t6-stretch2.md"
 exclusive: []
 contracts: []
+result: "RED, smaller: plain twin and one-core run D identical to the run-end race (4 games, 244 checkpoints); delayed run diverges at game boundary (wall-polled state, record 81375) and, filtered, at the wall yield-refusal hold (game 4 tick 16043); pinned run E at a skipped dump quests (game 2 tick 1826). Headless d2d, not verified in the live game."
+evidence: "docs/probes/sr-p5-t6-stretch2.md; pair.sh s2 (seed 23, 60000 ticks, autoloot on) on main + journalfix + keytick, d2ddet compare without -ignore"
 ---
 
 ## Description
@@ -32,7 +34,7 @@ Evidence before journalfix (journalsock, failed-state digest) and keytick (step 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 five same-seed headless runs, 60000 ticks, autoloot on, seed 23: plain, one with D2DCTL_DELAY_MS=8 (over 10 wall minutes), one pinned to one core, compared with d2ddet compare and no -ignore state, on a bot built from main merged with agent/journalfix and agent/keytick
-- [ ] #2 verdict identical to the end of all games, or the first divergence with record number, tick and the first differing command with file and line
-- [ ] #3 the record lists the activities in the runs (areas, deaths, town trips) from the logs
+- [x] #1 five same-seed headless runs, 60000 ticks, autoloot on, seed 23: plain, one with D2DCTL_DELAY_MS=8 (over 10 wall minutes), one pinned to one core, compared with d2ddet compare and no -ignore state, on a bot built from main merged with agent/journalfix and agent/keytick
+- [x] #2 verdict identical to the end of all games, or the first divergence with record number, tick and the first differing command with file and line
+- [x] #3 the record lists the activities in the runs (areas, deaths, town trips) from the logs
 <!-- AC:END -->
