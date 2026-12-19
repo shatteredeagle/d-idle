@@ -21,6 +21,8 @@ owns:
   - "docs/probes/andariel-retry-2026-12-18.md"
 exclusive: []
 contracts: []
+result: "docs/probes/andariel-retry-2026-12-18.md: the retry loop is the scenario stand-in player re-tapping Start (taps bypass the act gate, time re-arm every 3600 s) plus three portal trips per start; 0 kills in 86 visits (22 at clvl 18); recommendation: gate the re-tap on a state change (card text in the doc). Docs only, not verified live."
+evidence: "read-only greps of the lab run dir: grep boss run / boss decision / act gate / minute / taps.log per arm; zstd -dc stream of the two control rows; no tests (docs only)"
 ---
 
 ## Description
@@ -31,5 +33,5 @@ From lane-lab's guard-mode status 2026-12-18 19:30 (night-2026-12-18-L arms, see
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 per-attempt table for 6187 in the three arms, comparison with the 3006/3007 kills, recommendation
+- [x] #1 per-attempt table for 6187 in the three arms, comparison with the 3006/3007 kills, recommendation
 <!-- AC:END -->
