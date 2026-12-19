@@ -1,10 +1,11 @@
 ---
 id: TASK-75096
 title: 'leavetime: portal on time left, not on life percent (including while walking)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:06:00Z'
+updated_date: '2026-12-19T03:08:00Z'
 labels:
   - bot
   - bot-fix
