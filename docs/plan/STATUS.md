@@ -167,6 +167,7 @@
 | slotgc | proposed | - | `docs/probes/slot-gc-2026-12-18.md` | - |
 | safereplay | queued | - | `docs/probes/safereplay-2026-12-18.md`<br>`tools/safereplay/` | - |
 | readlean | in-progress | - | `internal/d2dsrc/report.go`<br>`internal/d2dsrc/items.go`<br>`internal/d2dsrc/source.go`<br>`internal/d2dsrc/cursor.go`<br>`internal/d2dctl/verbs.go`<br>`internal/d2dsrc/readlean_bench_test.go` | - |
+| srt6rerun | proposed | - | `docs/probes/sr-p5-t6-rerun.md` | - |
 | cfgpincheck | proposed | - | `tools/ci/check.sh`<br>`tools/ci/cfgpin_check.sh`<br>`tools/ci/test_cfgpin_check.sh` | - |
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -225,6 +226,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1e4439dec 12-18 23:18 `Merge agent/sr-t6rerun: Merge branch 'main' into sr-t6rerun` (sr-t6rerun)
+- 30154d732 12-18 23:16 `Merge branch 'main' into sr-t6rerun` (-)
 - 244d3d5a1 12-18 23:12 `Merge agent/safereplay: Merge branch 'main' into safereplay` (safereplay)
 - 10e7ce57b 12-18 23:10 `Merge branch 'main' into safereplay` (-)
 - 34941a3be 12-18 22:58 `Merge agent/drainflake: Merge branch 'main' into drainflake` (drainflake)
@@ -233,6 +236,4 @@
 - 4c88d3a74 12-18 22:48 `Merge branch 'main' into sorctablegap` (-)
 - 1e894614d 12-18 22:42 `Merge agent/slotclean: Merge branch 'main' into slotclean` (slotclean)
 - bd24037a4 12-18 22:39 `Merge branch 'main' into slotclean` (-)
-- e96166797 12-18 22:28 `Merge agent/andyretry: Merge branch 'main' into andyretry` (andyretry)
-- a261a5ab8 12-18 22:26 `Merge branch 'main' into andyretry` (-)
 <!-- statusgen:end -->
