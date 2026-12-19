@@ -252,14 +252,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 019348ffb 12-19 14:10 `Merge agent/dxtoolsweep: Merge branch 'main' into dxtoolsweep` (dxtoolsweep)
+- 34c82bf1c 12-19 14:09 `Merge branch 'main' into dxtoolsweep` (-)
 - e5fec325b 12-19 13:56 `Merge agent/dxverbmap: Merge branch 'main' into dxverbmap` (dxverbmap)
 - 0138bbda8 12-19 13:55 `Merge branch 'main' into dxverbmap` (-)
 - 1cd993da5 12-19 13:48 `Merge agent/board-1219c: board: cards drvproto, dxreframe` (board-1219c)
 - 24d8e3c3b 12-19 13:37 `Merge agent/dxwirepin1: Merge branch 'main' into dxwirepin1` (dxwirepin1)
+- 397423172 12-19 13:37 `Merge remote-tracking branch 'origin/main' into agent/dxtoolsweep` (-)
 - bbebd56a1 12-19 13:36 `Merge branch 'main' into dxwirepin1` (-)
 - 7fef5d65b 12-19 13:21 `Merge agent/dxcards: Merge branch 'main' into dxcards` (dxcards)
 - ea7becc54 12-19 13:19 `Merge branch 'main' into dxcards` (-)
-- 586a47227 12-19 13:08 `Merge agent/sctail: Merge branch 'main' into sctail` (sctail)
-- 24c1a67de 12-19 13:07 `Merge branch 'main' into sctail` (-)
-- a63a312d8 12-19 12:40 `Merge agent/srr3levels: Merge branch 'main' into srr3levels` (srr3levels)
 <!-- statusgen:end -->
