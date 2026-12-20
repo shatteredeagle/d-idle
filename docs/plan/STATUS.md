@@ -193,6 +193,7 @@
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
+| pgclass | in-progress | - | `docs/research/pg-runner-classification-2026-12-19.md` | - |
 | retrycaplab | queued | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
@@ -264,6 +265,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e67dadb8c 12-19 19:01 `Merge agent/pgclass: Merge branch 'main' into pgclass` (pgclass)
+- 8f1b32dec 12-19 19:00 `Merge branch 'main' into pgclass` (-)
 - b78c3ecc8 12-19 18:43 `Merge agent/t6stretch2: Merge branch 'main' into t6stretch2` (t6stretch2)
 - b22d6c772 12-19 18:42 `Merge branch 'main' into t6stretch2` (-)
 - 8e7e5eacf 12-19 18:25 `Merge agent/board-1219n: board: shipwire, d2botsock, tsdocs cards` (board-1219n)
@@ -272,6 +275,4 @@
 - f257c7fb3 12-19 16:31 `Merge branch 'main' into board-1219j` (-)
 - ce2109e11 12-19 15:45 `Merge agent/dxstepper: Merge branch 'main' into dxstepper` (dxstepper)
 - bb40442f2 12-19 15:43 `Merge branch 'main' into dxstepper` (-)
-- 45a7b081b 12-19 15:29 `Merge agent/brokedead: Merge branch 'main' into brokedead` (brokedead)
-- 0daff670b 12-19 15:28 `Merge branch 'main' into brokedead` (-)
 <!-- statusgen:end -->
