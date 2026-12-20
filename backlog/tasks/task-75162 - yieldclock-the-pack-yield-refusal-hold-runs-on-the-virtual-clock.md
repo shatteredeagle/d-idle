@@ -23,6 +23,8 @@ owns:
   - "internal/bot/yield_test.go"
   - "internal/bot/yield.go"
 exclusive: []
+result: "Verified headless, not in the live game. PackYield now holds on the env clock (cmd/d2bot/behaviors.go, internal/d2dcombat/rig.go); fake-clock test TestPackYieldRefusalHoldFakeClock. Delayed T6 pair (DELAY_RUN=B DELAY_MS=8, seed 23, 60000 ticks, autoloot on) identical for 381,974 records / 243 checkpoints through all four games (past record 326173 / tick 16043), then only the known run-end race (step 3 vs save), after masking the WaitInGame:283 boundary poll (separate open finding)."
+evidence: "go test -p 1 ./internal/bot -run PackYield; pair.sh yc in det-yc on the worker host with a scratch build of this branch merged with agent/journalfix and agent/keytick; d2ddet compare on journals with grep -v WaitInGame:283: DIVERGE only at record 381974 (run end)."
 contracts: []
 ---
 
@@ -34,6 +36,6 @@ t6stretch2 section 2: internal/bot/yield.go:84-89 returns at once while now().Be
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 YieldDeps.Now is set from the env clock (e.Clock.Now) in cmd/d2bot/behaviors.go packYield and internal/d2dcombat/rig.go yield, as Options.Now was for tooltips; wall mode unchanged; fake-clock test: hold 2 s, two calls inside and one after
-- [ ] #2 the delayed T6 pair (DELAY_RUN=B DELAY_MS=8) compares identical through game 4 (record 326173, tick 16043 in the stretch2 run)
+- [x] #1 YieldDeps.Now is set from the env clock (e.Clock.Now) in cmd/d2bot/behaviors.go packYield and internal/d2dcombat/rig.go yield, as Options.Now was for tooltips; wall mode unchanged; fake-clock test: hold 2 s, two calls inside and one after
+- [x] #2 the delayed T6 pair (DELAY_RUN=B DELAY_MS=8) compares identical through game 4 (record 326173, tick 16043 in the stretch2 run)
 <!-- AC:END -->
