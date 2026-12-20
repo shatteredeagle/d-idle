@@ -197,6 +197,7 @@
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
+| fbsr2 | proposed | - | `docs/probes/sr-fable-review-2026-12-20.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -253,6 +254,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 941177ade 12-20 11:20 `Merge agent/fbsr2: fbsr2: card for the second review` (fbsr2)
 - fda927dfc 12-20 01:35 `Merge agent/brokefarm: Merge branch 'main' into brokefarm` (brokefarm)
 - 735ae1311 12-20 01:34 `Merge branch 'main' into brokefarm` (-)
 - 296bd669e 12-20 01:18 `Merge agent/laneworker: laneworker: supervise.sh worker / worker-done (tab per card in the lane space)` (laneworker)
@@ -262,5 +264,4 @@
 - df671277e 12-20 00:27 `Merge branch 'main' into lanetag` (-)
 - c5762f970 12-20 00:12 `Merge agent/board-1220a: Merge branch 'main' into board-1220a` (board-1220a)
 - 268225cc6 12-20 00:11 `Merge branch 'main' into board-1220a` (-)
-- e8abbfb4e 12-19 23:58 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
 <!-- statusgen:end -->
