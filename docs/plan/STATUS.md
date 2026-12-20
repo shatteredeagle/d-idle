@@ -200,7 +200,6 @@
 | t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
 | act2quests | proposed | - | `tools/provingground/scenarios/act2quests.json`<br>`data/seeds/heldout.d/act2quests.json`<br>`tools/provingground/golden` | - |
 | act2merc | proposed | - | `docs/research/act2quests-merc-2026-12-20.md` | - |
-| audits1220 | proposed | - | `docs/probes/act1-ready-amazon-2026-12-20.md`<br>`docs/probes/act1-ready-assassin-2026-12-20.md`<br>`docs/probes/act1-ready-barbarian-2026-12-20.md`<br>`docs/probes/act1-ready-druid-2026-12-20.md`<br>`docs/probes/act1-ready-necromancer-2026-12-20.md`<br>`docs/probes/act2-code-vs-sololeveling-2026-12-20.md`<br>`docs/probes/act2-data-nav-2026-12-20.md`<br>`docs/probes/act2-lab-evidence-2026-12-20.md`<br>`docs/probes/act2-status-audit-2026-12-20.md`<br>`docs/probes/paladin-act2-build-gates-2026-12-20.md`<br>`docs/probes/paladin-act2-code-2026-12-20.md` | - |
 | mainred1220 | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene_statusdiff.py`<br>`tools/backlog/status.py`<br>`tools/backlog/test_status_abbrev.py` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |

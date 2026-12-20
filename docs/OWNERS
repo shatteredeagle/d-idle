@@ -265,15 +265,6 @@ docs/probes/  live-agent  skp-sorceress-blizzard
 docs/probes/  live-agent  skp-sorceress-cold
 docs/probes/  live-agent  skp-sorceress-fire
 docs/probes/  live-agent  skp-sorceress-lightning
-docs/probes/act1-ready-amazon-2026-12-20.md  credit-runner  audits1220
-docs/probes/act1-ready-assassin-2026-12-20.md  credit-runner  audits1220
-docs/probes/act1-ready-barbarian-2026-12-20.md  credit-runner  audits1220
-docs/probes/act1-ready-druid-2026-12-20.md  credit-runner  audits1220
-docs/probes/act1-ready-necromancer-2026-12-20.md  credit-runner  audits1220
-docs/probes/act2-code-vs-sololeveling-2026-12-20.md  credit-runner  audits1220
-docs/probes/act2-data-nav-2026-12-20.md  credit-runner  audits1220
-docs/probes/act2-lab-evidence-2026-12-20.md  credit-runner  audits1220
-docs/probes/act2-status-audit-2026-12-20.md  credit-runner  audits1220
 docs/probes/api-words-short-2026-12-16.md  credit-runner  apiwordsshort
 docs/probes/cainfix4-2026-12-03.md  credit-runner  cainfix4
 docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
@@ -295,8 +286,6 @@ docs/probes/flipwave2.md  live-agent  flipwave2
 docs/probes/imbue-verification-2026-12-11.md  credit-runner  imbueverify
 docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
-docs/probes/paladin-act2-build-gates-2026-12-20.md  credit-runner  audits1220
-docs/probes/paladin-act2-code-2026-12-20.md  credit-runner  audits1220
 docs/probes/potpack-2026-12.md  credit-runner  potpack
 docs/probes/ready-audit.md  live-agent  ready-audit
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver

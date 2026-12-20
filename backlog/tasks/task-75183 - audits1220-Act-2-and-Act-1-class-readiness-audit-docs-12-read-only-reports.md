@@ -1,10 +1,11 @@
 ---
 id: TASK-75183
 title: 'audits1220: Act 2 and Act 1 class readiness audit docs (12 read-only reports)'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T19:27:00Z'
+updated_date: '2026-12-20T22:54:00Z'
 labels:
   - docs
   - research
