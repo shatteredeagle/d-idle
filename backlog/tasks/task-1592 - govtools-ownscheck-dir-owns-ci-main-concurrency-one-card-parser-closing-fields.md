@@ -3,7 +3,7 @@ id: TASK-1592
 title: >-
   govtools: ownscheck dir owns, ci main concurrency, one card parser, closing
   fields
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:13:00Z'
@@ -19,10 +19,6 @@ ordinal: 728000
 card: "govtools"
 no_milestone: "governance review follow-up, no initiative"
 branch: agent/govtools
-lane: next
-verified: offline
-evidence: "tools/ci/test_ownscheck.py new cases; tools/backlog/test_check.py closing fields"
-result: "python3 -I tools/ci/test_ownscheck.py and tools/backlog/test_*.py pass; check.py output unchanged on all cards; not verified live (tooling only)"
 owns:
   - "tools/ci/ownscheck.py"
   - "tools/ci/test_ownscheck.py"
@@ -37,6 +33,9 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
+result: "python3 -I tools/ci/test_ownscheck.py and tools/backlog/test_*.py pass; check.py output unchanged on all cards; not verified live (tooling only) [bclean-verify2 2026-12-20] Closed offline: tooling checks run offline (ownscheck dir owns, one card parser, closing fields) and are exercised by every preflight since."
+evidence: "python3 -I tools/ci/test_ownscheck.py; python3 -I tools/backlog/test_check.py"
+verified: "offline"
 ---
 
 ## Description
