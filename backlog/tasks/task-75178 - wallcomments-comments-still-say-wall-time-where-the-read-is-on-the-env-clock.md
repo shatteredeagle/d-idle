@@ -17,9 +17,9 @@ card: "wallcomments"
 branch: agent/board-1220b
 lane: later
 verified: U
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+partial: false
+result: "comment-only: linkguard.go wall-time comments now say env-clock (3 lines); env.go needed no change; tooltips.go not edited (no wall wording on tipMaxAge). Offline, no behaviour change; merged, not verified live is N/A."
+evidence: "go vet ./internal/d2denv and go test -p 1 -short -count=1 ./internal/d2denv pass; diff is comments only (git diff of linkguard.go)."
 owns:
   - "internal/d2denv/env.go"
   - "internal/d2denv/linkguard.go"
@@ -35,5 +35,5 @@ Review F5: tipMaxAge, LinkWait/LinkIdle and the link-guard reads are on the env 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Comments match the code; go vet and the package tests pass
+- [x] #1 Comments match the code; go vet and the package tests pass
 <!-- AC:END -->
