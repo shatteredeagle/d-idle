@@ -16,7 +16,9 @@ card: "bhygiene"
 no_milestone: "backlog tooling chore, owner 2026-12-20 cleanup"
 branch: agent/bhygiene
 lane: next
-verified: U
+result: "merged, not verified live (offline tool): hygiene.py reports 13 metrics, --check ratchets against hygiene-baseline.json, wired into tools/ci/check.sh; 11 unit tests pass"
+evidence: "python3 -I tools/backlog/test_hygiene.py; python3 -I tools/backlog/hygiene.py; tools/ci/check.sh --hygiene-only"
+verified: offline
 owns:
   - "tools/backlog/hygiene.py"
   - "tools/backlog/test_hygiene.py"
@@ -36,7 +38,7 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 hygiene.py reports the metrics and --check ratchets against the baseline
-- [ ] #2 wired into tools/ci/check.sh with a unit test
-- [ ] #3 docs/process/backlog-hygiene.md and the runbook section written
+- [x] #1 hygiene.py reports the metrics and --check ratchets against the baseline
+- [x] #2 wired into tools/ci/check.sh with a unit test
+- [x] #3 docs/process/backlog-hygiene.md and the runbook section written
 <!-- AC:END -->
