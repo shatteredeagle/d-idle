@@ -16,7 +16,9 @@ ordinal: 69104000
 card: "bcleanverify2"
 branch: agent/bclean-verify2
 lane: next
-verified: U
+verified: offline
+result: "All 92 cards of shard verify2 examined: 43 Done (live evidence), 12 Done (offline, nothing to run), 11 Deferred (Act 2 cheated drills, third classes, Act 3-5, dark-launch row), 26 kept in Verify with a live_check (2 with needs-triage: TASK-1143, TASK-1608). Table in docs/probes/backlog-cleanup-verify2-2026-12-20.md. Not verified live by this card (bookkeeping only)."
+evidence: "docs/probes/backlog-cleanup-verify2-2026-12-20.md; python3 -I tools/backlog/check.py clean; go run ./cmd/leakcheck -mode fail"
 owns:
   - "backlog/tasks/"
   - "docs/probes/backlog-cleanup-verify2-2026-12-20.md"
@@ -32,5 +34,5 @@ Examine all 92 Verify cards of shard verify2 and record a decision for each (Don
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every card of the shard examined with a recorded outcome
+- [x] #1 Every card of the shard examined with a recorded outcome
 <!-- AC:END -->
