@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69094000
 card: "srclaims"
-branch: agent/board-1220b
+branch: agent/srclaims
 lane: next
 verified: U
 result: "docs only, not verified live: draft rewritten as PR-body material to the Fable smallest honest claim; hash gaps listed; nothing posted"
