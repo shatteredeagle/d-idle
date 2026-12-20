@@ -6,7 +6,7 @@ Context used for every row: the dark-launch ledger files under `data/darklaunch/
 
 ## Summary
 
-93 cards: 23 Done (16 obsolete or superseded, 7 finished with offline or live evidence), 23 Deferred (parked with an unpark condition), 47 kept To Do (lane and reason checked; 7 moved to `later`, town5 from `now` to `next`, 13 Done dependencies removed, 4 dependencies re-pointed: town5 -> malusgold, dlv-aim-point -> pointtrap, town10 -> arbmig, arbmig -> dlgradbot). No duplicates closed as such (manaidle closes partly as a duplicate of earlyrules). No lane label changed: every card already had one lane label consistent with its owns.
+93 cards: 23 Done (16 obsolete or superseded, 7 finished with offline or live evidence), 23 Deferred (parked with an unpark condition), 47 kept To Do (lane and reason checked; town5 and arenagates left `now`; 13 dependency lines removed, on Done cards or a wrong root, and 4 added: town5 -> malusgold, dlv-aim-point -> pointtrap, town10 -> arbmig, arbmig -> dlgradbot). No duplicates closed as such (manaidle closes partly as a duplicate of earlyrules). No lane label changed: every card already had one lane label consistent with its owns.
 
 Open questions: (1) owner: is the Windows PC lab still part of the d2lod lab (four venuslab cards parked)? (2) lane-lab: was the artserve process, tunnel and token torn down (TASK-74699 has no record)?
 
