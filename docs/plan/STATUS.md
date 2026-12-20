@@ -260,6 +260,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 21ec69ea3 12-19 22:13 `Merge agent/featsread: Merge branch 'main' into featsread` (featsread)
+- b94773977 12-19 22:12 `Merge branch 'main' into featsread` (-)
 - fe24896b0 12-19 21:49 `Merge agent/yieldclock: Merge branch 'main' into yieldclock` (yieldclock)
 - cda3c1432 12-19 21:48 `Merge branch 'main' into yieldclock` (-)
 - 63043d657 12-19 21:40 `Merge agent/waitpoll: Merge branch 'main' into waitpoll` (waitpoll)
@@ -268,6 +270,4 @@
 - 2b1682234 12-19 21:28 `Merge branch 'main' into keytick` (-)
 - 3552d0747 12-19 21:27 `merge main (journalfix merged)` (-)
 - 1e85236e0 12-19 21:15 `Merge agent/journalfix: Merge branch 'main' into journalfix` (journalfix)
-- 980cd6755 12-19 21:13 `Merge branch 'main' into journalfix` (-)
-- 4d7ea5b90 12-19 20:59 `Merge agent/repairgold: Merge branch 'main' into repairgold` (repairgold)
 <!-- statusgen:end -->
