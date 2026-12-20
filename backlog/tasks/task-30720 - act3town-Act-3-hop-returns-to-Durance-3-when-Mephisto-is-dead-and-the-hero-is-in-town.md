@@ -1,7 +1,7 @@
 ---
 id: TASK-30720
 title: 'act3town: Act 3 hop returns to Durance 3 when Mephisto is dead and the hero is in town'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-10T18:00:00Z'
@@ -17,6 +17,8 @@ ordinal: 30720000
 no_milestone: "ad hoc fix"
 branch: "agent/act3town"
 card: "act3town"
+lane: parked
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act3 row, killed-in-town hero walks back to Durance 3 and takes the red portal."
 owns:
   - "internal/task/act3.go"
   - "internal/task/act3town_test.go"
@@ -40,3 +42,5 @@ Mephisto dead and hero in town idled the Act 3 hop. Done when the hero returns t
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act3 row, killed-in-town hero walks back to Durance 3 and takes the red portal.
