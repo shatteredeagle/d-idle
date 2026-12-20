@@ -16,7 +16,9 @@ ordinal: 69104000
 card: "bcleanverify5"
 branch: agent/bclean-verify5
 lane: next
-verified: U
+result: "92 of 92 cards examined: 53 Done (offline tests or records, upstream-merged decomp candidates, live records for winsmoke, updrun, playcap), 23 stay Verify with a precise live_check, 16 Deferred behind the Act 3-5 and Barbarian freezes. Table in docs/probes/backlog-cleanup-verify5-2026-12-20.md. No live run made."
+evidence: "docs/probes/backlog-cleanup-verify5-2026-12-20.md; python3 -I tools/backlog/check.py clean"
+verified: offline
 owns:
   - "backlog/tasks/"
   - "docs/probes/backlog-cleanup-verify5-2026-12-20.md"
@@ -32,5 +34,5 @@ Why: 92 Verify cards of shard verify5 needed an honest status. Done when: each c
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every card of the shard examined with a recorded outcome
+- [x] #1 Every card of the shard examined with a recorded outcome
 <!-- AC:END -->

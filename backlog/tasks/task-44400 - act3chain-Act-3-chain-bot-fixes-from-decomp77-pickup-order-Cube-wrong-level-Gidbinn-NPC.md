@@ -19,7 +19,7 @@ no_milestone: "bot-only fixes for the Act 3 chain risks that decomp77 ranked; no
 branch: agent/w-act3chain
 lane: parked
 verified: U
-lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 chain run: Gidbinn g33, Cube count, pick-up order, named wrong-level error."
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 chain run: Gidbinn g33, Cube count, pick-up order, named wrong-level error."
 owns:
   - "internal/task/act2.go"
   - "internal/task/act3.go"
@@ -63,4 +63,4 @@ result: "B4: openAndTake picks up first, clicks only when nothing lies there. B3
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
 
-Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 chain run: Gidbinn g33, Cube count, pick-up order, named wrong-level error.
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 chain run: Gidbinn g33, Cube count, pick-up order, named wrong-level error.

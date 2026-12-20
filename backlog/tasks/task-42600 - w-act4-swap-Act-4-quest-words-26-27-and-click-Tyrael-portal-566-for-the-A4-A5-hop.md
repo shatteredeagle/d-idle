@@ -19,7 +19,7 @@ no_milestone: "0.1.8 Group 1 cards W-A4WORDS and W-ACT4PORTAL (docs/process/didl
 branch: agent/w-act4
 lane: parked
 verified: U
-lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.hop (CHEATED setup, mechanics): Tyrael then portal 566."
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.hop (CHEATED setup, mechanics): Tyrael then portal 566."
 owns:
   - "internal/saves/progress.go"
   - "internal/saves/saves_test.go"
@@ -56,4 +56,4 @@ W-A4WORDS and W-ACT4PORTAL of the 0.1.8 Group 1 plan. Hash unchanged (Go tables 
 
 Verify sweep 2026-12-14: merged, live check still open (label unverified-live).
 
-Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.hop (CHEATED setup, mechanics): Tyrael then portal 566.
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.hop (CHEATED setup, mechanics): Tyrael then portal 566.

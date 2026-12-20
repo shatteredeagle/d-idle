@@ -19,7 +19,7 @@ branch: agent/act3portal
 lane: parked
 verified: U
 evidence: "merged via queue #2728 (commit 47f86e5, 2026-12-10); not verified live"
-lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run a restarted Act 3 hero takes the red portal from the quest word with no second Mephisto fight."
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run a restarted Act 3 hero takes the red portal from the quest word with no second Mephisto fight."
 owns:
   - "internal/task/act3.go"
   - "internal/task/act3_test.go"
@@ -47,4 +47,4 @@ decomp62 V: the portal is open from level creation once the first kill set quest
 - [x] #3 effcfg hash bfaf8094fdc6 unchanged
 <!-- AC:END -->
 
-Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run a restarted Act 3 hero takes the red portal from the quest word with no second Mephisto fight.
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run a restarted Act 3 hero takes the red portal from the quest word with no second Mephisto fight.

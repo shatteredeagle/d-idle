@@ -20,7 +20,7 @@ lane: parked
 verified: U
 evidence: "merged via queue #2692 (commit 329ccf1, 2026-12-10); not verified live"
 result: "autoStart firstKill added (def.go loader, auto.go candidate, desk rows); act3_done uses it; AutoInput.Farming set from runs goals, loot farm and gold farm. V unit tests Paladin and Sorceress (questboard); not verified live (U: portal only in the kill game). effcfg hash unchanged bfaf8094fdc6 (data/questboard is not in it, V effcfg --app --check). Held for 0.1.8."
-lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run the Mephisto first-kill run, check the hop starts by itself after the first kill and not while farming."
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run the Mephisto first-kill run, check the hop starts by itself after the first kill and not while farming."
 owns:
   - "data/questboard/act3.json"
   - "internal/questboard/auto.go"
@@ -47,4 +47,4 @@ Why: TODO. Done when: TODO.
 - [x] #2 docs/questboard.md says it
 <!-- AC:END -->
 
-Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run the Mephisto first-kill run, check the hop starts by itself after the first kill and not while farming.
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run the Mephisto first-kill run, check the hop starts by itself after the first kill and not while farming.

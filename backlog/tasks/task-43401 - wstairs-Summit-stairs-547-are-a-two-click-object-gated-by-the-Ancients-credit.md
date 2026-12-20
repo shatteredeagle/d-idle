@@ -20,7 +20,7 @@ lane: parked
 verified: U
 evidence: "merged via queue #2875 (commit 699323b, 2026-12-11); not verified live"
 result: "Stairs 547 are now an operable two-click leave object: boss.CrossLeaveObject (data row SummitStairs, 120 to 128) runs after the Ancients kill in Act45Runner, refusal is ErrStairsShut (no credit; the game decides, D72 Q4/Q6). Fakes only, Paladin and Sorceress, 3 tests red at runtime on old code (TestAncientsKillThenStairsCrossing: area 120 after kill; ...RefusedWithoutCredit: no error; ...AlreadyOpenTakesOneClick: uses []). Not verified live. effcfg stays bfaf8094fdc6; nav transitions JSON is NOT hashed (a note edit to act5.json left the hash unchanged; file left untouched). U: the next step (home2 from area 128) after the crossing."
-lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 5 Summit run: Ancients credit then the two-click stairs 547."
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run an Act 5 Summit run: Ancients credit then the two-click stairs 547."
 owns:
   - "internal/boss/summit.go"
   - "internal/boss/summit_test.go"
@@ -42,4 +42,4 @@ Why: TODO. Done when: TODO.
 - [x] #3 effcfg hash bfaf8094fdc6 unchanged
 <!-- AC:END -->
 
-Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 5 Summit run: Ancients credit then the two-click stairs 547.
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run an Act 5 Summit run: Ancients credit then the two-click stairs 547.

@@ -19,7 +19,7 @@ card: "baalrestart"
 branch: agent/w-baalrestart
 verified: U
 lane: parked
-lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act5.baal-restart: difficulty box at character select for a hero past Baal; changes every managed d2d start of such a hero."
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act5.baal-restart: difficulty box at character select for a hero past Baal; changes every managed d2d start of such a hero."
 owns:
   - "internal/d2dinput/difficultybox.go"
   - "internal/d2dinput/difficultybox_test.go"
@@ -52,4 +52,4 @@ decomp76 findings B1 and B2: every restart of a hero past Baal hangs at the diff
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
 
-Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act5.baal-restart: difficulty box at character select for a hero past Baal; changes every managed d2d start of such a hero.
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act5.baal-restart: difficulty box at character select for a hero past Baal; changes every managed d2d start of such a hero.

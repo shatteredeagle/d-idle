@@ -19,7 +19,7 @@ branch: agent/w-seals
 lane: parked
 verified: U
 evidence: "merged via queue #2871 (commit d90eae0, 2026-12-11); not verified live"
-lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.seals: ErrSealBossAlive retry rounds in a Diablo run."
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.seals: ErrSealBossAlive retry rounds in a Diablo run."
 owns:
   - "internal/boss/seals.go"
   - "internal/boss/seals_alive_test.go"
@@ -43,4 +43,4 @@ Why: TODO. Done when: TODO.
 - [x] #3 effcfg hash bfaf8094fdc6
 <!-- AC:END -->
 
-Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.seals: ErrSealBossAlive retry rounds in a Diablo run.
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.seals: ErrSealBossAlive retry rounds in a Diablo run.
