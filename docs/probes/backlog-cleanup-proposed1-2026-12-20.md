@@ -26,3 +26,13 @@ Inputs read: AGENTS.md (Freeze), docs/backlog-howto.md, tools/backlog/check.py, 
 | TASK-943 | Proposed | Deferred | parked | third-class freeze (Barbarian, named in the freeze) (V) | |
 | TASK-944 | Proposed | Proposed | later | Sorceress is a worked class (V) | |
 | TASK-945 | Proposed | Proposed | next | Paladin is the first class for Act 1; priority high (V) | |
+| TASK-946 | Proposed | Deferred | parked | third-class freeze (Druid) (V) | |
+| TASK-947 | Proposed | Deferred | parked | third-class freeze (Assassin) (V) | |
+| TASK-948 | Proposed | Proposed | later | Normal rollup; cannot close before the Act 3-5 freeze lifts (V) | |
+| TASK-949 | Proposed | Deferred | parked | waits for Normal (AC1) and the Act 3-5 freeze (V) | |
+| TASK-950 | Proposed | Deferred | parked | waits for Nightmare (AC1) (V) | |
+| TASK-951 | Proposed | Proposed | later | merc matters to Act 1 (Andariel readiness, matrix note 69); priority medium (S) | |
+| TASK-990 | Proposed | To Do | next | enable criterion of bot.checkpointEnable; graduations-2026-11-28 NOT YET (V) | |
+| TASK-998 | Proposed | Done (duplicate) | - | duplicate of Dark mirror cards TASK-1253 and TASK-1272; both knobs already enabled on sandboxes (V) | |
+| TASK-1136 | Proposed | Proposed | later | no missile fix on main since 2026-11-28 (V) | |
+| TASK-1291 | Proposed | To Do | next | Blessed Hammer, Holy Shield still missing in proven.json; clone row now on main (V) | |
