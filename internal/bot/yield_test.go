@@ -167,3 +167,33 @@ func TestPackYieldStaleAndCap(t *testing.T) {
 		t.Errorf("cap: rounds %d err %v, want 7", rounds, err)
 	}
 }
+
+type nestedErr struct{}
+
+func (nestedErr) Error() string       { return "nested" }
+func (nestedErr) NestedRefused() bool { return true }
+
+// The refusal hold runs on YieldDeps.Now: two calls inside the 2 s hold do not reach Clear, one after does.
+func TestPackYieldRefusalHoldFakeClock(t *testing.T) {
+	d, calls := yieldFixture(false, nestedErr{})
+	at := time.Unix(1000, 0)
+	d.Now = func() time.Time { return at }
+	y := PackYield(d)
+	near := []d2.Unit{{ID: 5}}
+	for _, off := range []time.Duration{0, time.Second, 1900 * time.Millisecond} {
+		at = time.Unix(1000, 0).Add(off)
+		if err := y(context.Background(), near); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if *calls != 1 {
+		t.Fatalf("calls inside the hold = %d, want 1 (the refused one)", *calls)
+	}
+	at = time.Unix(1000, 0).Add(2100 * time.Millisecond)
+	if err := y(context.Background(), near); err != nil {
+		t.Fatal(err)
+	}
+	if *calls != 2 {
+		t.Fatalf("calls after the hold = %d, want 2", *calls)
+	}
+}

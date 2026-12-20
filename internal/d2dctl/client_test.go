@@ -1,6 +1,7 @@
 package d2dctl_test
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"net"
@@ -478,4 +479,51 @@ func TestDelayOffByDefault(t *testing.T) {
 	if err := c.Ping(ctx()); err != nil || called {
 		t.Fatalf("err %v called %v", err, called)
 	}
+}
+
+func TestOwnerCheckLogsOffOwnerOnly(t *testing.T) {
+	_, c := start(t, fake.Options{})
+	var buf bytes.Buffer
+	var mu sync.Mutex
+	c.SetOwnerCheck(d2dctl.NewOwnerCheck(lockedWriter{&mu, &buf}))
+	ctx := context.Background()
+	c.Do(ctx, "ping") // no owner yet: not logged
+	c.OwnerCheck().Claim()
+	c.Do(ctx, "ping") // owner: not logged
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		for range 2 {
+			c.Do(ctx, "ping")
+		}
+	}()
+	<-done
+	mu.Lock()
+	out := buf.String()
+	mu.Unlock()
+	if n := strings.Count(out, "owner: OFF verb=ping"); n != 2 {
+		t.Fatalf("want 2 off-owner lines, got %d:\n%s", n, out)
+	}
+	if n := strings.Count(out, "owner: STACK"); n != 1 {
+		t.Fatalf("want the stack once per site, got %d", n)
+	}
+}
+
+func TestOwnerCheckOffByDefault(t *testing.T) {
+	t.Setenv("D2DCTL_OWNER_LOG", "")
+	if d2dctl.New("x", d2dctl.Options{}).OwnerCheck() != nil {
+		t.Fatal("owner check must be off without the env switch")
+	}
+	(*d2dctl.OwnerCheck)(nil).Claim() // nil-safe
+}
+
+type lockedWriter struct {
+	mu *sync.Mutex
+	w  *bytes.Buffer
+}
+
+func (l lockedWriter) Write(p []byte) (int, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return l.w.Write(p)
 }

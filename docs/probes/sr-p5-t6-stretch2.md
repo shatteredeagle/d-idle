@@ -1,0 +1,63 @@
+# sr-p5 T6 stretch 2: main plus journalfix and keytick, 60,000 ticks, autoloot on
+
+> status: current, 2026-12-19 (card t6stretch2, TASK-75159). Follows [sr-p5-t6-stretch.md](sr-p5-t6-stretch.md) (first stretched T6, red in two places). Headless d2d on the lab worker host, no game window, nothing of anyone else touched, the fork not changed. Tags: V verified (journal, log or code read, said how), S secondary, U unverified.
+
+## Verdict
+
+**Better, still RED, now in three smaller places (V, `d2ddet compare` on the five journals, no `-ignore`).** The unfixed first-stretch failures are gone in this run: the delayed run no longer diverges at game 1 tick 9757 (keytick), and the one-core run D no longer diverges at game 2 tick 13785. What remains is a new set, all of them in the bot, none in d2d:
+
+| Pair (seed 23, 60,000 ticks, autoloot ON) | Wall | Result against A (plain), `d2ddet compare` without `-ignore`, exit 1 for all four |
+|---|---|---|
+| A vs B (plain twin) | 80 s each, run together | identical for 382,850 records and 244 equal checkpoints (last tick 7502), i.e. through ALL FOUR game boundaries to the last game; then the run-end race: A `step 3` (tick 7538) against B `save` (tick 7535), the known 3-tick trailing difference (same as sr-p5-t6-rerun2 section 3) |
+| A vs D (one core, `taskset -c 3`) | 101 s | identical for 382,424 records, 243 equal checkpoints (last tick 7251), through all game boundaries; then the same run-end race (A `step 3` tick 7430, D `save` tick 7427). **The one-core divergence at game 2 tick 13785 did not happen** |
+| A vs C (`D2DCTL_DELAY_MS=8`) | 926 s = 15.4 min (over the 10 min bar) | **DIVERGES at record 81375 (game 1 to game 2 boundary, tick 13020)**: a wall-polled state read while d2d restarts, see 1. With that one site masked (my own filtered copy, see 1) the pair is identical for 326,173 records and 210 checkpoints (to game 4 tick 16043) and then diverges at a second wall read, see 2 |
+| A vs E (one core, run alone after C) | 93 s | **DIVERGES at record 96495 (game 2, tick 1826)**: A issues `dump quests`, E goes straight to `state`; 60 equal checkpoints, last tick 1750, see 3 |
+
+Records are `d2ddet compare` record numbers in the journals `s2-A.jnl` to `s2-E.jnl` (77 MB each, with the caller chain, see "What ran"). The five runs ended `exit 0`.
+
+## What ran (V)
+
+- Bot: a throwaway scratch worktree of origin/main (`3a38993fc`) with `git merge agent/journalfix agent/keytick` (clean, no conflict; merge commit `ca7685d98`, never committed to any branch), `go build ./cmd/d2bot` (sha256 `dc130bd826c30e62...`) and `go build ./cmd/d2ddet` from the same tree (has the refuse-short-journal exit code 3 and the `-min-checkpoints` floor; no pair was refused). The scratch tree is removed after the runs. journalfix brings the masked socket path in a failed exchange and `D2DCTL_JOURNAL_CHAIN`; keytick the `step 1` after `key`, `click`, `hover` and `text` under lockstep.
+- d2d: the P5 build as in the first stretch (sha256 `f9178f48...`), `--lockstep`, `SDL_VIDEODRIVER=dummy`, fresh Sorceress `Dety`, `--goals campaign`, `D2DSOAK_HOURS` = 60000/90000, checkpoint every 250 ticks, `--toggle autoloot=on`.
+- Command (private copy of `pair.sh` with the `AUTOLOOT`, `DELAY_RUN`/`DELAY_MS` and `PIN_RUN`/`PIN_CPU` switches, run dir `det-st2` in the lab dir on the worker host, not committed): `D2D_AGENT=t6stretch2 D2D_BIN=<p5-build>/apps/d2d/d2d SDL_VIDEODRIVER=dummy PAR=2 AUTOLOOT=on DELAY_RUN=C DELAY_MS=8 PIN_RUN=D,E PIN_CPU=3 D2DCTL_JOURNAL_CHAIN=1 nice -n 19 ./pair.sh s2 d2bot.s2 23 60000 40m 5`. A and B plain, C with 8 ms wall delay after every exchange, D and E each pinned to CPU 3. `D2DCTL_JOURNAL_CHAIN=1` is set in all five runs, so every journal record carries a six-frame caller chain after the digest; that is what names the sites below. At most 2 d2d at once, the 5-min load was 5 to 10 with a short peak of 19.6 right at the start (the lane-lab arm), then 6 to 8.
+- A pair was compared as in the card: `d2ddet compare A X` with NO `-ignore`. The only extra step is the filtered copy in 1 (`grep -v` of one site from both journals, then the same compare).
+
+## Activities in the runs (V, bot logs `bot-s2-A..E.log`, equal in all five)
+
+- Four games in a row (journal ticks restart at the game boundaries at records 81458, 162761, 226700, 330994; lengths 13020, 12527, 10388, 16803 and about 7500 ticks). `new game requested` 3, `re-entered the game` 5.
+- Areas (the log's `area` field): Blood Moor 225 lines, Den of Evil 32, Cold Plains 10, town (Rogue Encampment) 53. Levels entered per `d2dworld` lines: level 1 (35), level 2 (68), level 3 (7), level 8 (12). Kills 284 at the last report, 1 boss kill, `loot:` lines 205 (autoloot on).
+- Deaths: 0 (`death report` total 0). Town trips 7 (`town trip`), 5 `back to field`, two town portals with no portal source (empty), one no-portal walk back to town, one portal that did not lead to town, one waypoint to town, one trip abandoned, 5 `portal cast refused: expected damage ...`, 2 `combat early portal skipped`.
+- Link waits: 26 arrivals, every one `0 levels not linked yet` (13 level 1, 9 level 2, 2 level 3, level 8 not in these lines): the neighbour link wait never had to wait, so it is still not stressed by this probe (U for a run that does).
+- The stuck ladder fought at (30,173) at game 4 tick 16043 in both A and C (`nav: stuck ladder -> fight`, rung 2, life 40 percent, 5 hostiles): that is the place of divergence 2.
+
+## 1. A vs C (8 ms delay): the state poll while d2d restarts at the game boundary (V)
+
+First difference: record 81375 (game 1 ends at tick 13020, the bot sends `save`, `quit`, then waits for the next game). Context in A: `key Return`, `state`, `state`, `click 400 300`, `state`; in C: `key Return`, `state`, `click 400 300`, `state`. The replies of the first `state` differ (`f89640a45df7` against `4a6253adc631`; both are screens of the load, not a game state) and A polls once more. Site (the chain, V): `d2denv.(*Proc).WaitInGame:283` called from `(*Cycler).EnterGame:460`, `LeaveGame:504`, `NewGame:529`: `internal/d2denv/proc.go:277` to `:295` polls `state` every `time.After(500 * time.Millisecond)` WALL time until `screen=ingame`, so the number of polls is a function of how long d2d needs to restart, not of ticks. The tick stays 13020 throughout (nothing steps while out of game), so this one does not change a game command or game state: it is a journal-level difference at a game boundary (S: the engine's checkpoints are equal before and the filtered compare below shows the games afterwards are the same).
+
+Check (my own filtered copy, not a card-defined normalisation): `grep -v WaitInGame:283` on both journals and `d2ddet compare` again: identical for 326,173 records, 210 equal checkpoints, last equal checkpoint tick 16043 of game 4, so games 1 to 3 and most of game 4 of the delayed run are the same as the plain run to the record. The 8 ms delay no longer shows the first stretch's key-versus-read race at tick 9757 (V: that record is inside the identical part).
+
+Ready card text for the bot lane: "Journal-neutral boundary poll: `Proc.WaitInGame` (`internal/d2denv/proc.go`) polls `state` on a wall 500 ms timer; do not journal these out-of-game `state` polls, or give them a marker the comparer skips (out of game nothing steps, so the count cannot be made tick-based; the journal already masks the socket path the same way). Acceptance: `PAR=2 AUTOLOOT=on DELAY_RUN=B DELAY_MS=8 ./pair.sh x d2bot 23 60000 40m 2` compares identical through the first game boundary without a filter. Owns: `internal/d2dctl/journal.go`, `internal/d2denv/proc.go`."
+
+## 2. A vs C filtered: the pack-yield refusal hold is a wall clock (V code, S cause)
+
+First difference after masking 1: record 326173 in the filtered journals (game 4, tick 16043), the first differing SITE at record 326165 with the same command: A reads `state` from `nav.(*Navigator).walk:174` (the normal observe), C reads `state` from `bot.PackYield.func1:89` called by `nav.(*Navigator).stuckFight:32` (a hand-over snapshot), and then the commands diverge (A `debug level`, C `state`). Both runs logged `nav: stuck ladder -> fight` at the same position, so both called the hook. The hook, `internal/bot/yield.go:84` to `:89`, returns at once while `now().Before(heldUntil)` and takes its snapshot only otherwise; `heldUntil` is set 2 s ahead (`yieldRefusedHold`, `:35`, set at `:117`) after a nested-fight refusal, and `Now` is nil in both wirings (`cmd/d2bot/behaviors.go:250`, `internal/d2dcombat/rig.go:159`), so the hold runs on `time.Now`, wall time. A took the hold (a fast run is still inside the 2 wall seconds), C did not (8 ms per exchange makes the same virtual moments far later in wall time). S: that A's hook returned without a snapshot is read from the missing records, not from a log line (the hold has none).
+
+Ready card text for the bot lane: "Yield refusal hold on the virtual clock: pass the env clock as `YieldDeps.Now` in `cmd/d2bot/behaviors.go:packYield` and `internal/d2dcombat/rig.go:yield` (same fix as `Options.Now` for tooltips; the clock is `e.Clock.Now`). Test: a fake clock, hold 2 s, two calls inside and one after. Acceptance: `DELAY_RUN=B DELAY_MS=8` pair of the T6 compares identical through game 4. Owns: `cmd/d2bot/behaviors.go`, `internal/d2dcombat/rig.go`, `internal/bot/yield_test.go`."
+
+## 3. A vs E (one core, run alone): a skipped `dump quests` at game 2 tick 1826 (V that it is the first difference, U cause)
+
+First difference: record 96495/96497. Records before are identical (60 checkpoints). A, game 2 tick 1826: `step 3`, `dump quests` (`d2dsrc.(*Source).dump:195` from `d2denv.(*QuestSource).progress:47`, `main.(*saveQuestReader).logMem:184`, `Read:230`), `state` ...; E: `step 3`, `state` directly, the next quest dump comes at tick 1829 (A's at 1826, 1832, 1838; E's at 1829, 1835, 1841). So in E the 200 ms cache of the quest words (`internal/d2denv/quest*.go`, `MaxAge`) was still fresh at tick 1826, in A it was stale, although every earlier dump was at the same tick in both. The cache clock is the pacer's virtual clock (`cmd/d2bot/d2dbackend.go:212` to `:216`, `e.Clock.Now`), which makes a pure wall read unlikely at this spot. Candidates (U, none verified): the 30 s wall ticker `watchFeats` (`cmd/d2bot/d2dbackend.go:339`, `cmd/d2bot/automation.go:92`, reads the same `saveQuestReader` and so the same cache from its own goroutine; timing fits: game 2 tick 1826 is about 28 to 31 s of wall time after the bot start in a 650 to 780 ticks per second run, S from `pace` lines), or the Pacer clock moving between the dump and the cache stamp. This is not the guard goroutine of game 2 tick 13785: that place was passed by D (identical to the end). The chain in the journal is six frames long and cannot name the goroutine that started the read.
+
+Ready card text for the bot lane: "Find the second reader of the quest cache. Raise the journal chain depth for the `dump quests` site (or add the goroutine's first frame) and rerun `AUTOLOOT=on PIN_RUN=B PIN_CPU=3 ./pair.sh x d2bot 23 60000 40m 2` twice; then make `watchFeats` take its reading on the stepping goroutine under lockstep or skip it in a deterministic run (flag), keeping the 200 ms cache on the virtual clock. Owns: `cmd/d2bot/automation.go`, `cmd/d2bot/d2dbackend.go`, `internal/d2dctl/journal.go`. Acceptance: pinned run identical to the plain run through the first 5 games' worth of records (to the last checkpoint)." (The one-core divergence of the first stretch, `internal/bot/loop.go:426`, did not happen in D; keep card guardreg open until a second pinned run agrees: D is one sample, E diverged earlier for another reason, so the guard place was not reached by E.)
+
+## What is still red, in order
+
+1. A vs C record 81375, the wall-polled `state` at game boundaries (1): journal-level only, owner: bot lane, ready text in 1.
+2. A vs C filtered record 326173, the yield refusal hold on a wall clock (2): changes a game command, owner: bot lane.
+3. A vs E record 96495, the skipped `dump quests` (3): changes the command sequence, cause U, owner: bot lane.
+4. The run end, A against B and A against D (3 ticks, `save` against `step 3`): known, unchanged (sr-p5-t6-rerun2 section 3).
+5. The first-stretch failures (delayed key race at tick 9757, one-core at game 2 tick 13785): not seen in this run, one sample each (V: C is identical through that tick after the filter of 1, D through the whole run). Not proof they are gone.
+
+## Not done (U)
+
+- Other seeds, a second day, the link-wait path stressed, D and E both pinned at once, the delayed run with a delay other than 8 ms. Not run in the live game (headless d2d only).
