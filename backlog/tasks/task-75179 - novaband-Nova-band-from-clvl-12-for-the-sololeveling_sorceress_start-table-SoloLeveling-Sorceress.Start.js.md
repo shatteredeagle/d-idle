@@ -1,10 +1,13 @@
 ---
 id: TASK-75179
-title: 'novaband: Nova band from clvl 12 for the sololeveling_sorceress_start table (SoloLeveling Sorceress.Start.js)'
-status: Proposed
+title: >-
+  novaband: Nova band from clvl 12 for the sololeveling_sorceress_start table
+  (SoloLeveling Sorceress.Start.js)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T17:48:00Z'
+updated_date: '2026-12-20T18:47:00Z'
 labels:
   - bot
   - bot-fix

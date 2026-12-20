@@ -198,7 +198,6 @@
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
 | t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
-| novaband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/combat/novaband_test.go`<br>`internal/combat/economy_test.go`<br>`release/gates.json` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
