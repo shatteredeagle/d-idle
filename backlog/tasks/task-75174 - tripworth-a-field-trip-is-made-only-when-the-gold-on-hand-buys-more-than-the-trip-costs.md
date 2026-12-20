@@ -14,14 +14,15 @@ dependencies: []
 priority: medium
 ordinal: 69092000
 card: "tripworth"
-branch: agent/board-1220a
-lane: next
+branch: agent/board-1220c
+lane: parked
+lane_note: "SoloLeveling does not hold trips for gold; no measured failure of its rule (owner rule 2026-12-08); code kept on agent/tripworth"
 ship: on
 evidence: "'trip held: gold < trip cost' log lines; field trips per 1000 kills vs 13.5 baseline"
 verified: U
 partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+partial_reason: "parked 2026-12-20: SoloLeveling does not hold trips for gold and RK6186 ran our own trip rules, so no measured SoloLeveling failure; code kept on agent/tripworth 6cfa9d1a8"
+result: "parked, not merged; revive only with a measured failure of the SoloLeveling trip rule (owner rule 2026-12-08)"
 owns:
   - "internal/bot/tripcap.go"
   - "internal/bot/tripreturn.go"
