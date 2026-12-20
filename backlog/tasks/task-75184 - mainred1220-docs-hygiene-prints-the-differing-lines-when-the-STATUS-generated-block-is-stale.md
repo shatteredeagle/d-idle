@@ -1,6 +1,6 @@
 ---
 id: TASK-75184
-title: 'mainred1220: docs hygiene prints the differing lines when the STATUS generated block is stale'
+title: 'mainred1220: STATUS merges use fixed 10-char hashes; docs hygiene prints the diff when the block is stale'
 status: Proposed
 assignee:
   - credit-runner
@@ -23,10 +23,12 @@ verified: U
 owns:
   - "tools/ci/docs_hygiene.py"
   - "tools/ci/test_docs_hygiene_statusdiff.py"
+  - "tools/backlog/status.py"
+  - "tools/backlog/test_status_abbrev.py"
 exclusive: []
 contracts: []
-result: "STATUS-block FAIL now prints first 20 diff lines and sys.version (not verified live; cause still unknown, AC2 open). Test is tools/ci/test_docs_hygiene_statusdiff.py (outside owns: coordinator to widen)."
-evidence: "python3 -I tools/ci/test_docs_hygiene_statusdiff.py (2 ok); python3 -I tools/ci/test_docs_hygiene.py (9 ok)"
+result: "Cause: status.py merges() printed git %h (length depends on repo size: 10 on the queue clone, 9 on CI); now %H cut to 10 chars (not verified live on CI, AC2 open). STATUS-block FAIL now prints first 20 diff lines and sys.version (not verified live; cause still unknown, AC2 open). Test is tools/ci/test_docs_hygiene_statusdiff.py (outside owns: coordinator to widen)."
+evidence: "python3 -I tools/backlog/test_status_abbrev.py (core.abbrev 7, 9, 12 ok); python3 -I tools/ci/test_docs_hygiene_statusdiff.py (2 ok); python3 -I tools/ci/test_docs_hygiene.py (9 ok)"
 ---
 
 ## Description
@@ -39,4 +41,5 @@ Main CI red since db15dc46f (board-1220f merge, run 50668464377, rerun red too):
 <!-- AC:BEGIN -->
 - [x] #1 On a stale STATUS block the FAIL message includes the first 20 lines of the unified diff and sys.version; a test covers it
 - [ ] #2 tools/preflight-local.sh clean; main CI green again after the merge or the cause is named
+- [x] #3 status.py prints fixed 10-character merge hashes regardless of core.abbrev
 <!-- AC:END -->
