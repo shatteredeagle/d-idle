@@ -198,7 +198,6 @@
 | ticksync1 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dinput/pacer.go` | - |
 | drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
 | guardreg | proposed | - | `internal/bot/loop.go`<br>`internal/bot/loop_test.go` | - |
-| bosstry | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go`<br>`internal/questboard/auto_ready_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`internal/bot/questboard_test.go` | - |
 | featsread | proposed | - | `cmd/d2bot/automation.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/automation_test.go` | - |
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |

@@ -332,16 +332,13 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
-internal/bot/actgate.go  credit-runner  bosstry
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  guardreg
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
 internal/bot/loop_test.go  credit-runner  guardreg
 internal/bot/observe.go  credit-runner  stage2
-internal/bot/questboard.go  credit-runner  bosstry
 internal/bot/questboard.go  credit-runner  cainfix4
-internal/bot/questboard_test.go  credit-runner  bosstry
 internal/bot/recoveryxp.go  credit-runner  zonepick
 internal/bot/recoveryxp_test.go  credit-runner  zonepick
 internal/bot/replan_board_test.go  credit-runner  replanboard
@@ -432,9 +429,6 @@ internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
 internal/questboard/  credit-runner  mercplayer
-internal/questboard/auto.go  credit-runner  bosstry
-internal/questboard/auto_ready_test.go  credit-runner  bosstry
-internal/questboard/auto_test.go  credit-runner  bosstry
 internal/resource  credit-runner  stage2
 internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip

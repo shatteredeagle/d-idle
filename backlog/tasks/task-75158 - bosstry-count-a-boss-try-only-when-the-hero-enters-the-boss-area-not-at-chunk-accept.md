@@ -1,10 +1,13 @@
 ---
 id: TASK-75158
-title: 'bosstry: count a boss try only when the hero enters the boss area, not at chunk accept'
-status: Proposed
+title: >-
+  bosstry: count a boss try only when the hero enters the boss area, not at
+  chunk accept
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T21:26:00Z'
+updated_date: '2026-12-20T03:38:00Z'
 labels:
   - bot
   - bot-fix
