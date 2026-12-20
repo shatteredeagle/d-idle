@@ -12,7 +12,7 @@ labels:
 milestone: m-23
 dependencies:
   - TASK-75150
-priority: low
+priority: high
 ordinal: 69075000
 card: "laneworker"
 branch: agent/board-1219f
