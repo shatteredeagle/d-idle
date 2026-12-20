@@ -80,3 +80,14 @@ Context used for every row: the dark-launch ledger files under `data/darklaunch/
 | TASK-2257 | To Do | Deferred | bot, parked | necrostance: Koolo stance, SL rule | |
 | TASK-2258 | To Do | Done (obsolete) | bot | palfirezeal: Paladin follows SL by owner order; earned kills | |
 | TASK-2259 | To Do | Deferred | lab, parked | codexscenarios: lab time goes to earned runs | |
+| TASK-2261 | To Do | Deferred | ops, parked | venuslabops: PC lab unused for d2lod since 2026-12-06 (V git log) | Is the Windows PC lab still part of the d2lod lab? |
+| TASK-2262 | To Do | Deferred | lab, parked | venuslabdrill: same | same |
+| TASK-2263 | To Do | Deferred | lab, parked | venuslabledger: same | same |
+| TASK-2264 | To Do | Deferred | lab, parked | venuslabsweep: same | same |
+| TASK-2345 | To Do | To Do | api, later | returndecisions: ADR 0034 follow-up, unbuilt (V); after Act 1/2 per order of work | |
+| TASK-2346 | To Do | To Do | bot, later | rulesfreeze: same; TASK-19 root Deferred, ladder.cards 0 | |
+| TASK-2347 | To Do | To Do | bot, later | sheettrim: same; budget decided in ADR 0034 | |
+| TASK-2348 | To Do | To Do | bot, later | onedial: same; one dial decided in ADR 0034 | |
+| TASK-2349 | To Do | To Do | bot, later | setuppicks: design page absent (V) | |
+| TASK-2350 | To Do | To Do | bot, later | qretire: waits for 2345, 2346, 2347 | |
+| TASK-2351 | To Do | To Do | api, later | noadvice: 'Worth making' still built (V advisorsection.go) | |
