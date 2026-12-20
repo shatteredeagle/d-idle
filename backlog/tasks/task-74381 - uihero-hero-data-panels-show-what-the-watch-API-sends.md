@@ -1,7 +1,7 @@
 ---
 id: TASK-74381
 title: 'uihero: hero data panels show what the watch API sends'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T18:55:00Z'
@@ -14,12 +14,12 @@ dependencies: []
 priority: high
 ordinal: 68740000
 card: "uihero"
-result: "Health, progress, hero sheet, characters, journal, alerts panels show the real watch fields (null kept apart from 0); 261 Flutter tests green on the lab Mac with a fixture server, not verified against a live bot. Goldens regenerated (live, shell, progress). Needs app.dart to pass live: sv.live to HeroSection."
+result: "Health, progress, hero sheet, characters, journal, alerts panels show the real watch fields (null kept apart from 0); 261 Flutter tests green on the lab Mac with a fixture server, not verified against a live bot. Goldens regenerated (live, shell, progress). Needs app.dart to pass live: sv.live to HeroSection. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 no_milestone: "UI release candidate sprint, no milestone"
 branch: agent/uihero
 lane: next
-verified: U
-evidence: "merged via queue #3177 (commit a365846, 2026-12-13); not verified live"
+verified: offline
+evidence: "merged via queue #3177 (commit a365846, 2026-12-13); not verified live. Closed 2026-12-20 (backlog cleanup verify6): Flutter widget/golden tests on the lab Mac against fixture or fake data; real-bot UI checks are kept on the open UI rows (74347, 74379, 74380, 74382, 74383, 74385)"
 owns:
   - "ui/lib/panels/hero_section.dart"
   - "ui/lib/panels/health_strip.dart"
