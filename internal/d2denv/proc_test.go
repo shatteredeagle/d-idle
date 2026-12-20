@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -36,5 +37,38 @@ func TestExitGameStartsNoProcess(t *testing.T) {
 	t.Logf("control LeaveGame: %v", err)
 	if _, err := os.Stat(marker); err != nil {
 		t.Skipf("control: LeaveGame did not start the fake d2d here (%v); the check above proves nothing", err)
+	}
+}
+
+// Card runendfreeze: the stop rule's SaveNow, then the shutdown's SaveExit, put exactly one save on the wire; a SaveExit
+// without a SaveNow before it still saves, and the flag is used up by the first SaveExit.
+func TestSaveExitSkipsTheSaveTheStopRuleSent(t *testing.T) {
+	srv, sock := startFake(t)
+	c := d2dctl.New(sock, d2dctl.Options{})
+	t.Cleanup(func() { c.Close() })
+	saves := func() int {
+		n := 0
+		for _, l := range srv.Lines() {
+			if strings.HasPrefix(l, "save") {
+				n++
+			}
+		}
+		return n
+	}
+	pr := &Proc{C: c} // attach mode: SaveExit saves and does not quit
+	if err := pr.SaveNow(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if err := pr.SaveExit(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if n := saves(); n != 1 {
+		t.Fatalf("stop rule then shutdown sent %d saves, want 1; log %v", n, srv.Lines())
+	}
+	if err := pr.SaveExit(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if n := saves(); n != 2 {
+		t.Fatalf("a plain SaveExit must save: %d saves", n)
 	}
 }

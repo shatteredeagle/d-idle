@@ -51,6 +51,8 @@ type Proc struct {
 	LeaveWhy func() string
 	OnInGame func() // called when a (re)started game is in game: the run toggle starts at walking (d2dinput.ResetRun)
 	lastDiag string
+	// savedAtStop: SaveNow went out and nothing has stepped since; the next SaveExit does not save again.
+	savedAtStop atomic.Bool
 
 	mu   sync.Mutex
 	exit string // how the last d2d ended ("signal: segmentation fault", "exit status 1")
@@ -306,7 +308,8 @@ func (p *Proc) logf(f string, a ...any) {
 // 10 s, kill after 3 more). Attach mode only saves.
 func (p *Proc) SaveExit(ctx context.Context) error {
 	var serr error
-	if !p.NoSave {
+	// the soak stop rule saved on its own tick and froze the clock (LateClock.Freeze): a second save would be wall-timed
+	if !p.savedAtStop.CompareAndSwap(true, false) && !p.NoSave {
 		serr = p.C.Save(ctx)
 	}
 	if !p.Managed() {
@@ -325,7 +328,11 @@ func (p *Proc) SaveNow(ctx context.Context) error {
 	if p.NoSave {
 		return nil
 	}
-	return p.C.Save(ctx)
+	err := p.C.Save(ctx)
+	if err == nil {
+		p.savedAtStop.Store(true)
+	}
+	return err
 }
 
 // logLeave says why the process is about to quit: a WARN for a chicken or an unknown cause, an INFO for a planned leave.
