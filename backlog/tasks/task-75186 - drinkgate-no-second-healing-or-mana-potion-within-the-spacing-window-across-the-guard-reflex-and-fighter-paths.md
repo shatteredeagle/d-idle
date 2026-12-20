@@ -14,14 +14,12 @@ dependencies: []
 priority: high
 ordinal: 69102000
 card: "drinkgate"
-branch: agent/board-1220g
+branch: agent/drinkgate
 lane: next
 ship: on
-evidence: "'combat potion' pairs under 0.5 s apart per Andariel attempt (baseline RN6180: 100 of 241 healing drinks, 19 of 99 mana drinks); potions drunk per attempt (12.7 heal / 5.2 mana) and attempts to first kill (19)"
+evidence: "go test -count=1 -p 1 -run DrinkGate ./internal/combat (failed before the fix, 3 drinks inside the gap, passes after); go vet and go test ./internal/combat ./internal/bot"
 verified: U
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+result: "merged, not verified live. Cause (a): drinkMode, the one drink path of the guard reflex and the fighter, had no spacing; combat.potionGapMs was read only by safety() and drinkIfDue, and life under potionEmergencyPct lifted the same-tier wait with no gap, so a second key press followed 76-110 ms after the first (mana had no gate at all). (c) ruled out in the sim (the effect is set; at 45% the second drink was already blocked); (b) not shown offline, AC 5 belt count delta will tell. Fix: Fighter.drinkTooSoon in drinkMode, gap per kind (rejuv: rejuvGapMs), no new knob; the 139 in-window drinks at life >= 30% are not fully explained by it (U)"
 owns:
   - "internal/combat/fighter.go"
   - "internal/combat/potioneffect.go"
@@ -39,9 +37,9 @@ Owner hypothesis 2026-12-20 ('we are probably drinking multiple potions with no 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Unit: the guard reflex drink and the fighter drink called back-to-back at the same life drink ONCE (fails today if the doubles are two callers)
-- [ ] #2 Unit: a healing drink while a same-tier effect runs and life >= potionEmergencyPct sends no key press (Sorceress and Paladin; class factor differs); mana: same spacing
-- [ ] #3 The card result states which of (a)/(b)/(c) caused the doubles, with the test that proves it
-- [ ] #4 go vet + go test -p 1 for internal/combat and internal/bot; GOOS=windows vet line from AGENTS.md; tools/preflight-local.sh clean
+- [x] #1 Unit: the guard reflex drink and the fighter drink called back-to-back at the same life drink ONCE (fails today if the doubles are two callers)
+- [x] #2 Unit: a healing drink while a same-tier effect runs and life >= potionEmergencyPct sends no key press (Sorceress and Paladin; class factor differs); mana: same spacing
+- [x] #3 The card result states which of (a)/(b)/(c) caused the doubles, with the test that proves it
+- [x] #4 go vet + go test -p 1 for internal/combat and internal/bot; GOOS=windows vet line from AGENTS.md; tools/preflight-local.sh clean
 - [ ] #5 LIVE (lane-lab, seeds 6186+): 'combat potion' pairs under 0.5 s = 0; potions drunk per Andariel attempt and attempts to first kill vs baseline RN6180 (12.7 heal / 5.2 mana per attempt, 19 attempts); belt count delta matches the log
 <!-- AC:END -->

@@ -91,3 +91,16 @@ func (b Belt) ColumnAbove(k PotionKind, tier int) (int, bool) {
 	}
 	return idx, idx >= 0
 }
+
+// drinkTooSoon is the one spacing gate of every drink path (the guard's reflex drink, the fighter's own, the pre-engage
+// resource drink): no second potion of the kind inside combat.potionGapMs (rejuv: combat.rejuvGapMs), whatever the life.
+// The emergency line only lifts the same-tier wait of the over-time effect, never this gap (TASK-75186: two callers
+// read the same life before the first heal landed and pressed the key 76-110 ms apart).
+func (f *Fighter) drinkTooSoon(k PotionKind) bool {
+	gap := f.tune().PotionGapMs
+	if k == PotionRejuv {
+		gap = f.tune().RejuvGapMs
+	}
+	at, ok := f.drunkAt(k)
+	return ok && f.now().Sub(at) < ms(gap)
+}
