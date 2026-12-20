@@ -198,9 +198,10 @@
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
 | t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
-| tpbuyfirst | proposed | - | `internal/bot/earlyroute.go`<br>`internal/admit`<br>`internal/town` | - |
 | act2quests | proposed | - | `tools/provingground/scenarios/act2quests.json`<br>`data/seeds/heldout.d/act2quests.json`<br>`tools/provingground/golden` | - |
 | act2merc | proposed | - | `docs/research/act2quests-merc-2026-12-20.md` | - |
+| mainred1220 | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene_statusdiff.py`<br>`tools/backlog/status.py`<br>`tools/backlog/test_status_abbrev.py` | - |
+| genparity | proposed | - | `tools/ci/test_generators_env.py`<br>`tools/ci/check.sh`<br>`docs/probes/red-main-statusgen-2026-12-20.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -257,14 +258,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c62a324a59 12-20 17:32 `Merge agent/genparity: Merge branch 'main' into genparity` (genparity)
+- e4865fad2b 12-20 17:29 `Merge branch 'main' into genparity` (-)
+- 51b34b165b 12-20 17:05 `Merge agent/bossgoldgate: Merge branch 'main' into bossgoldgate` (bossgoldgate)
+- a7e29079dc 12-20 17:05 `Merge agent/drinkgate: Merge branch 'main' into drinkgate` (drinkgate)
+- 6ab1667b66 12-20 17:03 `Merge branch 'main' into bossgoldgate` (-)
+- 63c4018def 12-20 17:03 `Merge branch 'main' into drinkgate` (-)
+- 9312f76683 12-20 16:52 `Merge agent/tpbuyfirst: Merge branch 'main' into tpbuyfirst` (tpbuyfirst)
+- 1871fe962d 12-20 16:50 `Merge branch 'main' into tpbuyfirst` (-)
+- b11e9b6f29 12-20 16:36 `Merge agent/mainred1220: mainred1220: owns without generated files` (mainred1220)
 - fc3d906dd5 12-20 14:16 `Merge agent/board-1220f: board-1220f: cards act2quests (Paladin Act 2 row + seeds) and act2merc` (board-1220f)
-- 753c5b17e5 12-20 14:05 `Merge agent/board-1220e: board-1220e: card tpbuyfirst` (board-1220e)
-- 46a56e8331 12-20 13:27 `Merge agent/novaband: TASK-75179 novaband: keep economy.keepPrimary on lightning_nova, bump config_hash` (novaband)
-- 9cf0d9cdc4 12-20 12:54 `Merge agent/board-1220d: board-1220d: card novaband` (board-1220d)
-- 81e7551c0f 12-20 12:32 `Merge agent/board-1220c: board-1220c: lane_note for parked card` (board-1220c)
-- 2f4011416c 12-20 12:14 `Merge agent/srclaims: Merge branch 'main' into srclaims` (srclaims)
-- 6d95266af4 12-20 12:12 `Merge branch 'main' into srclaims` (-)
-- 9db97bb7c2 12-20 11:51 `Merge agent/wallcomments: TASK-75178 wallcomments: card branch key names agent/wallcomments` (wallcomments)
-- 3cf23bcdff 12-20 11:36 `Merge agent/board-1220b: Merge branch 'main' into board-1220b` (board-1220b)
-- 7a518c00f3 12-20 11:34 `Merge branch 'main' into board-1220b` (-)
 <!-- statusgen:end -->

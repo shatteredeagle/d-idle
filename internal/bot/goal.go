@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 	"time"
@@ -2134,6 +2135,9 @@ func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	if r.bossRun.Load() && !emergency {
 		return false, emergency
 	}
+	if r.bossRun.Load() && emergency && r.bossTripHeld(s, plan) {
+		return false, emergency
+	}
 	if r.noTP.Load() { // Constraints.NoTownPortal (Ancients): the step must not be interrupted by a trip
 		return false, emergency
 	}
@@ -2143,6 +2147,33 @@ func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	}
 	now := r.e.Clock.Now()
 	return now.Sub(r.getLastTrip()) >= gap && !r.tripCapHeld(plan, emergency, now), emergency
+}
+
+// bossTripHeld says an emergency trip must not cancel the running boss script (card bossgoldgate). Rule 1: the purse
+// (gold plus stash) cannot buy one potion, so the trip buys nothing (SoloLeveling Misc.townCheck leaves for a missing
+// potion only with gold > 500, V MiscOverrides.js:307-355). Rule 2, finish-kill (our own, no prior art): a unique in range
+// is under combat.bossFinishPct and the hero is at or above combat.potionEmergencyPct.
+func (r *Runner) bossTripHeld(s *d2.Snapshot, plan ChorePlan) bool {
+	p := s.Player
+	if plan.Potions && p.Gold+p.StashGold < r.e.Tune.Resource.KitPotionGold {
+		return true
+	}
+	c := r.e.Tune.Combat
+	if c.BossFinishPct <= 0 || p.LifePct() < c.PotionEmergencyPct {
+		return false
+	}
+	low := false
+	for i := range s.Monsters {
+		u := &s.Monsters[i]
+		if u.Monster == nil || !u.Alive() || !u.Monster.IsUnique() || math.Hypot(float64(u.X-p.X), float64(u.Y-p.Y)) > float64(c.FightRadius) {
+			continue
+		}
+		if u.Monster.LifePct >= c.BossFinishPct {
+			return false // a healthy unique is still up: the trip decides as before
+		}
+		low = true
+	}
+	return low
 }
 
 // ---- low life gate -------------------------------------------------------------------------------

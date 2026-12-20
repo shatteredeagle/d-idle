@@ -176,8 +176,8 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 		if v.lacksHealing(rd.Kit.Healing) {
 			return refuse(rd.ID, NeedPotions, fmt.Sprintf("%d healing potions < %d for the %s road", v.Healing, rd.Kit.Healing, rd.ID), true)
 		}
-		if rd.Kit.Portal > 0 && !v.HasTP {
-			return refuse(rd.ID, NeedPotions, "no town portal for the "+rd.ID+" road", true)
+		if why, lacks := PortalWhy(rd.ID, rd.Kit.Portal, v.HasTP); lacks {
+			return refuse(rd.ID, NeedPotions, why, true)
 		}
 	}
 	for _, kf := range r.KnobFloors {
@@ -267,6 +267,16 @@ func (r Rows) MayLeaveTown(v View, p Purpose) Verdict {
 		}
 	}
 	return Allow
+}
+
+// PortalWhy is the portal half of the road kit, asked by this package and by the bot's early route guard so both give the
+// same verdict and the same words (card tpbuyfirst: RK6186, one refused a scroll the other waived). hasTP is the pack's
+// portal source or the broke-route waiver (route.brokeWaiveMin), which the caller has already folded in.
+func PortalWhy(road string, need int, hasTP bool) (why string, lacks bool) {
+	if need > 0 && !hasTP {
+		return "no town portal for the " + road + " road", true
+	}
+	return "", false
 }
 
 // lacksHealing is the road kit's potion test: fewer than need healing potions, or under the belt trigger none at all

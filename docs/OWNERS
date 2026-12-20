@@ -288,6 +288,7 @@ docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/potpack-2026-12.md  credit-runner  potpack
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/red-main-statusgen-2026-12-20.md  credit-runner  genparity
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
@@ -327,13 +328,11 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
-internal/admit  credit-runner  tpbuyfirst
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
-internal/bot/earlyroute.go  credit-runner  tpbuyfirst
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  guardreg
 internal/bot/loop.go  credit-runner  replanboard
@@ -423,7 +422,6 @@ internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/task/  credit-runner  mercplayer
-internal/town  credit-runner  tpbuyfirst
 internal/town  credit-runner  tripworth
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire
@@ -442,7 +440,13 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
+tools/backlog/status.py  credit-runner  mainred1220
+tools/backlog/test_status_abbrev.py  credit-runner  mainred1220
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/check.sh  credit-runner  genparity
+tools/ci/docs_hygiene.py  credit-runner  mainred1220
+tools/ci/test_docs_hygiene_statusdiff.py  credit-runner  mainred1220
+tools/ci/test_generators_env.py  credit-runner  genparity
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing
