@@ -203,6 +203,7 @@
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
+| runendfreeze | proposed | - | `internal/d2denv/env.go`<br>`internal/d2denv/env_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -259,6 +260,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e306678c6 12-19 22:28 `Merge agent/board-1219o: Merge branch 'main' into board-1219o` (board-1219o)
+- 5b47fa0a5 12-19 22:27 `Merge branch 'main' into board-1219o` (-)
 - 21ec69ea3 12-19 22:13 `Merge agent/featsread: Merge branch 'main' into featsread` (featsread)
 - b94773977 12-19 22:12 `Merge branch 'main' into featsread` (-)
 - fe24896b0 12-19 21:49 `Merge agent/yieldclock: Merge branch 'main' into yieldclock` (yieldclock)
@@ -267,6 +270,4 @@
 - d539ecd23 12-19 21:39 `Merge branch 'main' into waitpoll` (-)
 - be4e6336a 12-19 21:29 `Merge agent/keytick: Merge branch 'main' into keytick` (keytick)
 - 2b1682234 12-19 21:28 `Merge branch 'main' into keytick` (-)
-- 3552d0747 12-19 21:27 `merge main (journalfix merged)` (-)
-- 1e85236e0 12-19 21:15 `Merge agent/journalfix: Merge branch 'main' into journalfix` (journalfix)
 <!-- statusgen:end -->
