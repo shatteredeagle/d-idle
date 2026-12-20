@@ -1058,7 +1058,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 
 `upstream/`
 
-- [scenariorunner-issue-draft.md](upstream/scenariorunner-issue-draft.md): ScenarioRunner issue draft: a headless, tick-stepped runner and what it reproduces (status: DRAFT, not posted, owner approves first (card srfinish, TASK-75109, 2026-12-19). Scope follows the Opus...)
+- [scenariorunner-issue-draft.md](upstream/scenariorunner-issue-draft.md): ScenarioRunner: PR body material (determinism evidence, smallest honest claim) (status: DRAFT, PR body material, NOT posted, owner approves first. Rewritten 2026-12-20 (card srclaims,...)
 - [verification-2026-11-11.md](upstream/verification-2026-11-11.md): Independent verification of upstream PR candidates 1 and 2 (2026-11-11) (status: current, 2026-11-11 (TASK-340, agent prverify). Both candidates NEEDS-WORK; nothing is cleared for posting...)
 - [verification-swing-start-2026-11-14.md](upstream/verification-swing-start-2026-11-14.md): Independent verification of the swing-start PR r1 (2026-11-14) (status: current, 2026-11-14 (TASK-415, agent prverify5). Verdict **NEEDS-WORK** on r1: one code edit (the held...)
 - [verification-swing-start-r2-2026-11-14.md](upstream/verification-swing-start-r2-2026-11-14.md): Independent verification of the swing-start PR r2 (2026-11-14) (status: current, 2026-11-14 (TASK-418, agent prverify6). Verdict **NEEDS-WORK, text only**: the code, the test and...)

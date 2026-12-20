@@ -255,6 +255,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 2f4011416 12-20 12:14 `Merge agent/srclaims: Merge branch 'main' into srclaims` (srclaims)
+- 6d95266af 12-20 12:12 `Merge branch 'main' into srclaims` (-)
 - 9db97bb7c 12-20 11:51 `Merge agent/wallcomments: TASK-75178 wallcomments: card branch key names agent/wallcomments` (wallcomments)
 - 3cf23bcdf 12-20 11:36 `Merge agent/board-1220b: Merge branch 'main' into board-1220b` (board-1220b)
 - 7a518c00f 12-20 11:34 `Merge branch 'main' into board-1220b` (-)
@@ -263,6 +265,4 @@
 - 941177ade 12-20 11:20 `Merge agent/fbsr2: fbsr2: card for the second review` (fbsr2)
 - fda927dfc 12-20 01:35 `Merge agent/brokefarm: Merge branch 'main' into brokefarm` (brokefarm)
 - 735ae1311 12-20 01:34 `Merge branch 'main' into brokefarm` (-)
-- 296bd669e 12-20 01:18 `Merge agent/laneworker: laneworker: supervise.sh worker / worker-done (tab per card in the lane space)` (laneworker)
-- 870c12f57 12-20 01:13 `Merge remote-tracking branch 'origin/main' into agent/laneworker` (-)
 <!-- statusgen:end -->
