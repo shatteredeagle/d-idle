@@ -1,7 +1,7 @@
 ---
 id: TASK-74413
 title: 'uifixture2: fixture and replay POST verbs for the UI QA'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T23:39:00Z'
@@ -17,9 +17,9 @@ card: "uifixture2"
 no_milestone: "ui tooling follow-up of the 2026-12-13 Marionette QA"
 branch: agent/uifixture2
 lane: next
-verified: U
-evidence: "merged via queue #3223 (commit bc1212c, 2026-12-14); not verified live"
-result: "Offline only, not verified live or in the app: uishots serve -scenario ok|refuse and replay.py --scenario answer the merc, order charter, repair, automation, quest and vault verbs statefully; go test -p 1 ./tools/uishots and python3 -I ui/tools/test_replay.py pass."
+verified: offline
+evidence: "go test -p 1 ./tools/uishots and python3 -I ui/tools/test_replay.py ; earlier: go test -p 1 ./tools/uishots and python3 -I ui/tools/test_replay.py ; earlier: merged via queue #3223 (commit bc1212c, 2026-12-14); not verified live"
+result: "Offline only, not verified live or in the app: uishots serve -scenario ok|refuse and replay.py --scenario answer the merc, order charter, repair, automation, quest and vault verbs statefully; go test -p 1 ./tools/uishots and python3 -I ui/tools/test_replay.py pass. | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): go test -p 1 ./tools/uishots and python3 -I ui/tools/test_replay.py | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): go test -p 1 ./tools/uishots and python3 -I ui/tools/test_replay.py"
 owns:
   - "tools/uishots/main.go"
   - "tools/uishots/serve.go"

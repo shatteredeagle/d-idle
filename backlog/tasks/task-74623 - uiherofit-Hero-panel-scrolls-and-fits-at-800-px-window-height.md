@@ -1,7 +1,7 @@
 ---
 id: TASK-74623
 title: 'uiherofit: Hero panel scrolls and fits at 800 px window height'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T16:48:00Z'
@@ -16,14 +16,14 @@ priority: medium
 ordinal: 68869000
 card: "uiherofit"
 lane: next
-verified: U
+verified: offline
 owns:
   - "ui/lib/panels/hero_panel.dart"
   - "ui/test/hero_scroll_test.dart"
 exclusive: []
 contracts: []
-result: "no code change: scroll fix merged with uipolish2 (f595d9cc8), hero_scroll_test passes at 300 px; box 2 now run: tools/ci/ui-gates.sh PASS (555 tests, no goldens), ui/tools/gates.sh --fast on the lab Mac PASS (live and vault: CPU 0.10 and 0.00 percent, RSS 139 MB); merged, not verified live on a real game"
-evidence: "UI_GATES_NO_GOLDEN=1 tools/ci/ui-gates.sh: ui gates PASS; ui/tools/gates.sh --fast: RESULT PASS (2026-12-17)"
+result: "no code change: scroll fix merged with uipolish2 (f595d9cc8), hero_scroll_test passes at 300 px; box 2 now run: tools/ci/ui-gates.sh PASS (555 tests, no goldens), ui/tools/gates.sh --fast on the lab Mac PASS (live and vault: CPU 0.10 and 0.00 percent, RSS 139 MB); merged, not verified live on a real game | Cleanup 2026-12-20 (bclean-verify7): scroll fix merged with uipolish2; hero_scroll_test passes; tools/ci/ui-gates.sh PASS and ui/tools/gates.sh --fast on the lab Mac PASS (2026-12-17, per the card); ADR 0031 | Cleanup 2026-12-20 (bclean-verify7): scroll fix merged with uipolish2; hero_scroll_test passes; tools/ci/ui-gates.sh PASS and ui/tools/gates.sh --fast on the lab Mac PASS (2026-12-17, per the card); ADR 0031"
+evidence: "UI_GATES_NO_GOLDEN=1 tools/ci/ui-gates.sh PASS; ui/tools/gates.sh --fast RESULT PASS (2026-12-17) ; earlier: UI_GATES_NO_GOLDEN=1 tools/ci/ui-gates.sh PASS; ui/tools/gates.sh --fast RESULT PASS (2026-12-17) ; earlier: UI_GATES_NO_GOLDEN=1 tools/ci/ui-gates.sh: ui gates PASS; ui/tools/gates.sh --fast: RESULT PASS (2026-12-17)"
 branch: agent/uiherofit2
 ---
 

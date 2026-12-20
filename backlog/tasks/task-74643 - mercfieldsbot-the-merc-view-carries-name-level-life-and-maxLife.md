@@ -18,8 +18,10 @@ priority: low
 ordinal: 68878000
 card: "mercfieldsbot"
 branch: agent/mercfieldsbot
-lane: next
+lane: later
 verified: U
+live_check: "earned or lab run with a merc alive: GET /api/merc (wire exposure in TASK-74644); success: name non-empty, level > 0, lifePct 0..100, dead merc reads 0"
+lane_note: "kept in Verify (cleanup 2026-12-20): Go fields only, name may be empty on the real game (U)"
 owns:
   - "internal/merc/playerrevive.go"
   - "internal/merc/playerrevive_test.go"
@@ -28,7 +30,7 @@ owns:
   - "docs/merc-revive.md"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Go fields only; wire exposure in 74644 (the four fields carry json:\"-\" so the api-lane merc goldens do not move). The view carries name, level, lifePct (pointer: 0 for a dead merc, absent when unread) and kind; U live: name may be empty, absent life reads 0"
+result: "merged, not verified live. Go fields only; wire exposure in 74644 (the four fields carry json:\"-\" so the api-lane merc goldens do not move). The view carries name, level, lifePct (pointer: 0 for a dead merc, absent when unread) and kind; U live: name may be empty, absent life reads 0 | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: Go fields only, name may be empty on the real game (U) | Cleanup 2026-12-20 (bclean-verify7): kept in Verify, live check still wanted: Go fields only, name may be empty on the real game (U)"
 evidence: "go vet + go test -p 1 ./internal/merc; go test -short ./cmd/d2bot on the worker host; json dash on the four fields after the merge gate failed TestMercRoutesGatesAndGoldens (coordinator order); owns widened by cmd/d2bot/loadoutwire.go (one line: mercKindDB.Store(db) so the kind is named from the hireling table)"
 ---
 
