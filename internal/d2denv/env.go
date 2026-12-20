@@ -192,6 +192,9 @@ type LateClock struct {
 	hook atomic.Pointer[stepHook] // OnSleep: the scripted board taps
 	stop atomic.Pointer[stopRule] // StopAfter: checked on the stepping goroutine after every lockstep sleep
 
+	frozen atomic.Bool         // Freeze: no lockstep step is issued any more (the soak stop rule has saved)
+	idle   func(time.Duration) // the wall wait of a frozen sleep (nil: a timer); tests inject it
+
 	fmu      sync.Mutex // the frozen Pause (freeze.go): the wall clock stands still between SetFrozen(true) and (false)
 	frozenAt time.Time
 	offset   time.Duration
@@ -253,6 +256,10 @@ func (l *LateClock) Pause(ctx context.Context, d time.Duration) error {
 	if err := ctx.Err(); err != nil {
 		return err
 	}
+	if l.frozen.Load() {
+		l.hold(ctx)
+		return ctx.Err()
+	}
 	if p := l.p.Load(); p != nil {
 		p.Sleep(d)
 		l.afterSleep(p)
@@ -269,12 +276,50 @@ func (l *LateClock) Pause(ctx context.Context, d time.Duration) error {
 }
 
 func (l *LateClock) Sleep(d time.Duration) {
+	if l.frozen.Load() {
+		l.hold(l.ctx)
+		return
+	}
 	if p := l.p.Load(); p != nil {
 		p.Sleep(d)
 		l.afterSleep(p)
 		return
 	}
 	time.Sleep(d)
+}
+
+// Freeze ends all lockstep stepping for good: a later Sleep, Pause or Poll sends no step, adds no virtual time and only
+// waits (frozenWait of wall time, or less when ctx ends). The soak stop rule calls it before its save, so the shutdown's
+// own quit lands on the tick of the stop rule in every same-seed run (card runendfreeze: the goroutines that kept
+// sleeping until shutdown stepped 7619 vs 7622 more ticks). A wall clock has no Pacer: nothing to freeze.
+func (l *LateClock) Freeze() {
+	if l.p.Load() != nil {
+		l.frozen.Store(true)
+	}
+}
+
+// frozenWait is one frozen sleep in wall time: short enough that a caller's loop notices shutdown, long enough not to
+// spin; no read or step goes to d2d meanwhile.
+const frozenWait = 50 * time.Millisecond
+
+func (l *LateClock) hold(ctx context.Context) {
+	if ctx != nil && ctx.Err() != nil {
+		return
+	}
+	if l.idle != nil {
+		l.idle(frozenWait)
+		return
+	}
+	var done <-chan struct{}
+	if ctx != nil {
+		done = ctx.Done()
+	}
+	t := time.NewTimer(frozenWait)
+	defer t.Stop()
+	select {
+	case <-done:
+	case <-t.C:
+	}
 }
 
 // linkPollStep and linkPollWall: one neighbour-link poll under lockstep. d2d links neighbour levels on a worker thread
@@ -290,6 +335,10 @@ const (
 
 // Poll is the world source's wait between neighbour-link polls (see linkPollStep).
 func (l *LateClock) Poll(d time.Duration) {
+	if l.frozen.Load() {
+		l.hold(l.ctx)
+		return
+	}
 	if p := l.p.Load(); p != nil {
 		p.Sleep(min(d, linkPollStep))
 		l.afterSleep(p)
