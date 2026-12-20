@@ -12,7 +12,7 @@ import (
 func TestKeepsPrimaryIsData(t *testing.T) {
 	for i := range Profiles() {
 		pr := &Profiles()[i]
-		want := pr.Class == "sorceress" && (pr.Build == "lightning" || pr.Build == "blizzard")
+		want := pr.Class == "sorceress" && (pr.Build == "lightning" || pr.Build == "lightning_nova" || pr.Build == "blizzard")
 		if got := pr.keepsPrimary(10); got != want {
 			t.Errorf("%s: keepsPrimary(10) = %v, want %v", pr.ProfileID(), got, want)
 		}
