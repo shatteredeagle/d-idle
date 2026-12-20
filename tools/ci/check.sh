@@ -61,6 +61,8 @@ python3 -I tools/ci/test_runner_labels.py >/dev/null 2>&1 || bad "tools/ci/test_
 # --- docs hygiene (docs/process/docs-hygiene.md): dead links and anchors, banner targets, stale generated blocks FAIL; overdue dark-launch rows and orphan docs WARN ---
 python3 -I tools/ci/docs_hygiene.py || fail=1
 python3 -I tools/ci/test_docs_hygiene.py >/dev/null 2>&1 || bad "tools/ci/test_docs_hygiene.py"
+# generators byte-identical across git abbrev / TZ / locale / hash seed, and no env-dependent constructs in them (red main 2026-12-20)
+python3 -I tools/ci/test_generators_env.py >/dev/null 2>&1 || bad "tools/ci/test_generators_env.py (a generated block depends on the environment)"
 
 # --- lane manifest (tools/lanes/lanes.tsv): every tracked or changed file has one lane (FAIL); two code lanes in a branch and a card label that differs from its owns: lane (WARN) ---
 python3 -I tools/lanes/check.py || fail=1

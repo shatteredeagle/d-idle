@@ -257,14 +257,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a9d3f0933f 12-20 17:44 `Merge agent/audits1220: Merge branch 'main' into audits1220` (audits1220)
+- a0b0a20c94 12-20 17:42 `Merge branch 'main' into audits1220` (-)
+- c62a324a59 12-20 17:32 `Merge agent/genparity: Merge branch 'main' into genparity` (genparity)
+- e4865fad2b 12-20 17:29 `Merge branch 'main' into genparity` (-)
 - 51b34b165b 12-20 17:05 `Merge agent/bossgoldgate: Merge branch 'main' into bossgoldgate` (bossgoldgate)
 - a7e29079dc 12-20 17:05 `Merge agent/drinkgate: Merge branch 'main' into drinkgate` (drinkgate)
 - 6ab1667b66 12-20 17:03 `Merge branch 'main' into bossgoldgate` (-)
 - 63c4018def 12-20 17:03 `Merge branch 'main' into drinkgate` (-)
 - 9312f76683 12-20 16:52 `Merge agent/tpbuyfirst: Merge branch 'main' into tpbuyfirst` (tpbuyfirst)
 - 1871fe962d 12-20 16:50 `Merge branch 'main' into tpbuyfirst` (-)
-- b11e9b6f29 12-20 16:36 `Merge agent/mainred1220: mainred1220: owns without generated files` (mainred1220)
-- fc3d906dd5 12-20 14:16 `Merge agent/board-1220f: board-1220f: cards act2quests (Paladin Act 2 row + seeds) and act2merc` (board-1220f)
-- 753c5b17e5 12-20 14:05 `Merge agent/board-1220e: board-1220e: card tpbuyfirst` (board-1220e)
-- 46a56e8331 12-20 13:27 `Merge agent/novaband: TASK-75179 novaband: keep economy.keepPrimary on lightning_nova, bump config_hash` (novaband)
 <!-- statusgen:end -->
