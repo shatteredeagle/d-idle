@@ -261,6 +261,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- be4e6336a 12-19 21:29 `Merge agent/keytick: Merge branch 'main' into keytick` (keytick)
+- 2b1682234 12-19 21:28 `Merge branch 'main' into keytick` (-)
 - 1e85236e0 12-19 21:15 `Merge agent/journalfix: Merge branch 'main' into journalfix` (journalfix)
 - 980cd6755 12-19 21:13 `Merge branch 'main' into journalfix` (-)
 - 4d7ea5b90 12-19 20:59 `Merge agent/repairgold: Merge branch 'main' into repairgold` (repairgold)
@@ -269,6 +271,4 @@
 - a0737647d 12-19 20:43 `Merge branch 'main' into guardreg` (-)
 - 1069e6e96 12-19 20:30 `Merge agent/bosstry: Merge branch 'main' into bosstry` (bosstry)
 - 456241afe 12-19 20:28 `Merge branch 'main' into bosstry` (-)
-- 7b325511f 12-19 20:15 `Merge agent/brokeboard: Merge branch 'main' into brokeboard` (brokeboard)
-- 8385d9a91 12-19 20:13 `Merge branch 'main' into brokeboard` (-)
 <!-- statusgen:end -->
