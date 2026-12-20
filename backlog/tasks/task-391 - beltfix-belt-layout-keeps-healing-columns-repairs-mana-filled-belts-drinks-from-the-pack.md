@@ -35,8 +35,9 @@ owns:
   - "cmd/d2bot/wiring_test.go"
 exclusive: []
 contracts: []
-result: "root cause V (sandbox log): belt read as 4 slots with 6 boxes in use, free count negative, fill/shop/pickup all idle; fixed by a slot floor, a layout rule in PlaceFor (planned columns per kind from the class band), a town repair that moves surplus mana to the pack, and an emergency pack drink (right click) below combat.drinkRejuvPct. Verified offline only (Paladin and Sorceress); pack drink on d2d not verified live. closecards3 Remaining (live): #6 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check pack drink on d2d."
-lane: now
+result: "root cause V (sandbox log): belt read as 4 slots with 6 boxes in use, free count negative, fill/shop/pickup all idle; fixed by a slot floor, a layout rule in PlaceFor (planned columns per kind from the class band), a town repair that moves surplus mana to the pack, and an emergency pack drink (right click) below combat.drinkRejuvPct. Verified offline only (Paladin and Sorceress); pack drink on d2d not verified live. closecards3 Remaining (live): #6 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live check pack drink on d2d. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: "next"
+live_check: "hero with a mixed belt takes a pack drink on d2d: success = pack drink log line, belt layout keeps the healing columns, free count never negative; earned drain night (tools/night.sh, andyrecert row, writes after start 0), close rule section 4 of docs/probes/verify-matrix-2026-12-17.md"
 ---
 
 ## Description
