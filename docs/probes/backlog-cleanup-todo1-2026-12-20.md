@@ -4,6 +4,12 @@
 
 Context used for every row: the dark-launch ledger files under `data/darklaunch/`, `git log origin/main`, the card files, the owner freeze (AGENTS.md Freeze; Act 1 open for other classes after the Paladin earned kill, Act 2 for other classes only after Paladin is green in Act 2; no new Act 3 to 5 chains).
 
+## Summary
+
+93 cards: 23 Done (16 obsolete or superseded, 7 finished with offline or live evidence), 23 Deferred (parked with an unpark condition), 47 kept To Do (lane and reason checked; 7 moved to `later`, town5 from `now` to `next`, 13 Done dependencies removed, 4 dependencies re-pointed: town5 -> malusgold, dlv-aim-point -> pointtrap, town10 -> arbmig, arbmig -> dlgradbot). No duplicates closed as such (manaidle closes partly as a duplicate of earlyrules). No lane label changed: every card already had one lane label consistent with its owns.
+
+Open questions: (1) owner: is the Windows PC lab still part of the d2lod lab (four venuslab cards parked)? (2) lane-lab: was the artserve process, tunnel and token torn down (TASK-74699 has no record)?
+
 ## Chain roots
 
 - TASK-757 town5: ALIVE (town.plan stays enabled-not-default, extended by the owner 2026-12-18). Dependents: townflip TASK-972 (kept on it), town10 TASK-763 (its real gate is the arbiter leaving shadow, so moved to arbmig TASK-973). town5 now waits for malusgold TASK-74864.
