@@ -91,3 +91,18 @@ Context used for every row: the dark-launch ledger files under `data/darklaunch/
 | TASK-2349 | To Do | To Do | bot, later | setuppicks: design page absent (V) | |
 | TASK-2350 | To Do | To Do | bot, later | qretire: waits for 2345, 2346, 2347 | |
 | TASK-2351 | To Do | To Do | api, later | noadvice: 'Worth making' still built (V advisorsection.go) | |
+| TASK-6910 | To Do | Done (obsolete) | lab | slgearres: A/B question decided by the owner SL switch 2026-12-17; seeds 2604/2605 never added | |
+| TASK-16600 | To Do | Done (obsolete) | lab | soakmac1208: 0.1.5 verdict never written; release now 0.1.9 (V gates.json) | |
+| TASK-74321 | To Do | To Do | lab, next | planswitchdrill: respec.planSwitch dark, review_by 2026-12-23 (V) | |
+| TASK-74613 | To Do | To Do | lab, next | andyledger: columns still absent (V grep) | |
+| TASK-74614 | To Do | Done (obsolete) | lab | earnedfixes: both fixes inside the earned-kill pin (V ancestors); hold-fired question stays on TASK-74603/74604 | |
+| TASK-74628 | To Do | To Do | ui, next | uiattachver: waits for attach404 (Verify) | |
+| TASK-74675 | To Do | Done (offline) | bot | skilltabsrc: AC 2 overtaken by the owner decision 2026-12-17 ('Combat Skills') | |
+| TASK-74699 | To Do | To Do | lab, next | artserve: server ran (74782 cites it) but no teardown record | lane-lab: is the art server, tunnel and token torn down? |
+| TASK-74781 | To Do | Done (live via UI) | api | herostatapi: fixture carries the fields, wirecheck green (V run), 74782 saw them live | |
+| TASK-74799 | To Do | To Do | bot, next | dlgradbot: owner decision 2026-12-16; four rows past review_by (V) | |
+| TASK-74800 | To Do | To Do | ship, later | dlgradship: conditional on 74799 | |
+| TASK-74864 | To Do | To Do | bot, next | malusgold: fresh lab finding; blocks town5 TASK-757 | |
+| TASK-74865 | To Do | To Do | bot, next | pointtrap: fresh lab finding; blocks dlv-aim-point TASK-727 | |
+| TASK-74866 | To Do | To Do | bot, next | sorcdodge: fresh lab finding | |
+| TASK-74875 | To Do | To Do | lab, later | pr29run: decomp-lane request, read-only emulator run | |
