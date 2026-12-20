@@ -1,0 +1,340 @@
+# Golden wire text of the read families (card dxwirepin2, TASK-75123): ping, info, state, dump sections, the lists, caps,
+# the debug reads of verb-map family 6 and the combat reads of family 7. Read by wire_reads_test.go. Block format and tag
+# rules are those of lockstep.txt (read it first).
+#
+# Honesty: tag V means the payload text was copied from a recorded lab run kept in this repo (docs/probes/**/testdata, the
+# d2dctl doors fixtures). Those transcripts print the client's own err value, not the wire status line, so the status line
+# of a V entry is rebuilt ("ok", or "ok <rest>" where the client reads the rest); and no transcript names the binary, so NO
+# entry is yet recorded by binary hash (card dxwirelive replaces every S and U block with a recording and upgrades the V
+# ones). S = written from a fixture, test constant or doc of this repo that itself came from the fork. U = shape guessed.
+# The replay pins the CLIENT side only: request text, parsing, the asserted fields. A rows-over-64-KiB block is built by
+# the test from the recorded levelmonsters line (the real one, Kurast Docktown, is not kept).
+
+# block ping tag=V source=docs/d2d-spike.md section 4 (ping -> ok, observed)
+> ping
+ok
+
+# block info tag=V source=docs/d2d-spike.md section 4 (info -> w=800 h=600 frame=823, observed)
+> info
+w=800 h=600 frame=823
+ok
+
+# block state-ingame tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/p1.txt (state, whole line); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=0 gold=0 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=0:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block state-gamemenu-open tag=U source=docs/probes/cainl2/testdata/p1.txt state line with gamemenu=1:0 put in by hand (the spike records only 0:0 seen; Escape toggles it)
+> state
+screen=ingame save=-1 scroll=0 class=4 name=Drilly hardcore=0 difficulty=0 cam=14.23,21.03 walking=0 dir=6 saves=0 stash=0 cube=0 store=-1 store_tab=0 gold=0 statpts=15 str=10 life=40/43 mana=41/41 stamina=19712/19712 level=4 exp=7647 pmode=- missiles=0 pets=- lskill=0 rskill=0 picker=0 hover=-1 hireling=0 help=0 wset=0 gamemenu=1:0 mini=1 volume=100,50 charges=- skillpts=3 tree=0 waypoint=0 items=6 held=- unid=0 merc=- menu=3 automap=0 speech=0 voice=0 music=4673 music_old=0 quake=0,0,0,0,0 sfx=2721:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.84/0.84,2720:0:0.84/0.84,2723:0:0.84/0.83,3288:0:0.00/0.40,2722:0:0.84/0.84,2723:0:0.84/0.84,2723:0:0.84/0.84,194:0:0.00/0.02,2723:0:0.84/0.84,2722:0:0.84/0.84,2720:0:0.84/0.84,2720:0:0.84/0.84,2721:0:0.82/0.84,2722:0:0.84/0.83,2722:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.83,2722:0:0.84/0.83,2720:0:0.84/0.84,2723:0:0.84/0.84,2722:0:0.84/0.83,3650:0:0.69/0.69,2720:0:0.84/0.84,2722:0:0.84/0.84,2723:0:0.84/0.83,2723:0:0.84/0.83,2723:0:0.84/0.84,3671:0:0.00/0.29,2720:0:0.84/0.84,196:0:0.05/0.00
+ok
+
+# block state-charselect tag=U source=invented: screen token from internal/d2dsrc/source_test.go (charselect); the other fields are a guess
+> state
+screen=charselect save=-1 scroll=0 class=- name=- hardcore=0 difficulty=? saves=3 gold=0 level=0 life=0/0 mana=0/0 gamemenu=0:0
+ok
+
+# block state-no-scene tag=U source=invented from the d2dsrc comment ("no scene": not readable yet); the err text is a guess
+> state
+err no scene
+
+# block dump-head tag=S source=internal/d2dsrc/testdata/dump_head_late.json (the d2dsrc fixture, a recorded-shape reply; not hashed to a binary)
+> dump player,stats,skills,ui,merc,time
+{"v":1,"time":{"frame":90210,"game_ms":3600000,"tick":90000,"lockstep":true,"scale":1},"player":{"name":"Soaky","class":"sorceress","level":24,"exp":1500000,"gold":12000,"stash_gold":300,"difficulty":1,"hardcore":false,"expansion":true,"area":3,"area_name":"Cold Plains","x":40.30,"y":22.10,"walking":true,"mode":"WL","life":[180,200],"mana":[150,150],"stamina":[120,140],"stat_pts":5,"skill_pts":0,"lskill":36,"rskill":54,"screen":"ingame"},"stats":{"base":{"str":20,"dex":25,"vit":30,"ene":60},"bonus":[3,0,5,10],"defense":120,"res":{"fire":20,"cold":-10,"light":0,"poison":30},"res_cap":[75,75,75,75],"raw":[20,60,25,30,5,0,51200,51200,38400,38400,30720,35840,24,1500000,12000,300]},"skills":{"base_levels":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"ui":{"stash":false,"cube":false,"npc_menu":true,"vendor":false,"skill_tree":false,"waypoint":false,"game_menu":false,"mini_panel":true,"automap":false,"held":"jav"},"merc":{"present":true,"code":"RG","x":39.5,"y":21.9,"life":[63,80],"dead":false}}
+ok
+
+# block dump-player tag=S source=internal/d2dsrc/testdata/dump_head_late.json cut to the "player" key (a single-section reply keeps v and the section; layout from docs/d2d-fork.md section 4)
+> dump player
+{"v":1,"player":{"name":"Soaky","class":"sorceress","level":24,"exp":1500000,"gold":12000,"stash_gold":300,"difficulty":1,"hardcore":false,"expansion":true,"area":3,"area_name":"Cold Plains","x":40.3,"y":22.1,"walking":true,"mode":"WL","life":[180,200],"mana":[150,150],"stamina":[120,140],"stat_pts":5,"skill_pts":0,"lskill":36,"rskill":54,"screen":"ingame"}}
+ok
+
+# block dump-stats tag=S source=internal/d2dsrc/testdata/dump_head_late.json cut to the "stats" key (a single-section reply keeps v and the section; layout from docs/d2d-fork.md section 4)
+> dump stats
+{"v":1,"stats":{"base":{"str":20,"dex":25,"vit":30,"ene":60},"bonus":[3,0,5,10],"defense":120,"res":{"fire":20,"cold":-10,"light":0,"poison":30},"res_cap":[75,75,75,75],"raw":[20,60,25,30,5,0,51200,51200,38400,38400,30720,35840,24,1500000,12000,300]}}
+ok
+
+# block dump-skills tag=S source=internal/d2dsrc/testdata/dump_head_late.json cut to the "skills" key (a single-section reply keeps v and the section; layout from docs/d2d-fork.md section 4)
+> dump skills
+{"v":1,"skills":{"base_levels":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}
+ok
+
+# block dump-ui tag=S source=internal/d2dsrc/testdata/dump_head_late.json cut to the "ui" key (a single-section reply keeps v and the section; layout from docs/d2d-fork.md section 4)
+> dump ui
+{"v":1,"ui":{"stash":false,"cube":false,"npc_menu":true,"vendor":false,"skill_tree":false,"waypoint":false,"game_menu":false,"mini_panel":true,"automap":false,"held":"jav"}}
+ok
+
+# block dump-merc tag=S source=internal/d2dsrc/testdata/dump_head_late.json cut to the "merc" key (a single-section reply keeps v and the section; layout from docs/d2d-fork.md section 4)
+> dump merc
+{"v":1,"merc":{"present":true,"code":"RG","x":39.5,"y":21.9,"life":[63,80],"dead":false}}
+ok
+
+# block dump-time tag=S source=internal/d2dsrc/testdata/dump_head_late.json cut to the "time" key (a single-section reply keeps v and the section; layout from docs/d2d-fork.md section 4)
+> dump time
+{"v":1,"time":{"frame":90210,"game_ms":3600000,"tick":90000,"lockstep":true,"scale":1}}
+ok
+
+# block dump-items tag=S source=internal/d2dsrc/testdata/dump_items_late.json (one JSON line in the fixture)
+> dump items
+{"v":1,"items":[{"id":9,"code":"wnd","loc":"body","slot":4,"x":0,"y":0,"w":1,"h":2,"quality":7,"ilvl":3,"sockets":0,"qty":1,"dur":[20,20],"unique":4,"set":0,"flags":{"identified":true,"ethereal":false,"socketed":false,"runeword":false},"name":"Wand"},{"id":10,"code":"hp1","loc":"belt","slot":0,"x":0,"y":0,"w":1,"h":1,"quality":2,"ilvl":1,"sockets":0,"qty":1,"dur":[0,0],"unique":0,"set":0,"flags":{"identified":true,"ethereal":false,"socketed":false,"runeword":false},"name":"Minor Healing Potion"},{"id":11,"code":"tsc","loc":"inventory","slot":0,"x":9,"y":2,"w":1,"h":1,"quality":2,"ilvl":1,"sockets":0,"qty":20,"dur":[0,0],"unique":0,"set":0,"flags":{"identified":true,"ethereal":false,"socketed":false,"runeword":false},"name":"Scroll of Town Portal"},{"id":12,"code":"cap","loc":"stash","slot":0,"x":3,"y":1,"w":2,"h":2,"quality":6,"ilvl":30,"sockets":2,"inv_tint":6,"inv_colour":12,"qty":1,"dur":[12,12],"unique":0,"set":0,"flags":{"identified":false,"ethereal":true,"socketed":true,"runeword":false},"name":"Cap"},{"id":13,"code":"jav","loc":"cursor","slot":0,"x":0,"y":0,"w":1,"h":3,"quality":3,"ilvl":5,"sockets":0,"qty":1,"dur":[0,0],"unique":0,"set":0,"flags":{"identified":true,"ethereal":false,"socketed":false,"runeword":false},"name":"Javelin"},{"id":14,"code":"r01","loc":"socketed","slot":0,"x":0,"y":0,"w":1,"h":1,"quality":2,"ilvl":1,"sockets":0,"qty":1,"dur":[0,0],"unique":0,"set":0,"flags":{},"name":"El Rune"}]}
+ok
+
+# block dump-quests tag=S source=internal/d2dsrc/testdata/dump_quests.json
+> dump quests
+{"v":1,"quests":{"diff":[[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8193],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"waypoints":[3,0,0]}}
+ok
+
+# block dump-merc-desert tag=S source=internal/d2dsrc/testdata/dump_head_merc_desert.json (player,stats,skills,ui,merc,time sections; merc present)
+> dump player,stats,skills,ui,merc,time
+{"v":1,"time":{"frame":90210,"game_ms":3600000,"tick":90000,"lockstep":true,"scale":1},"player":{"name":"Soaky","class":"sorceress","level":24,"exp":1500000,"gold":12000,"stash_gold":300,"difficulty":1,"hardcore":false,"expansion":true,"area":3,"area_name":"Cold Plains","x":40.3,"y":22.1,"walking":true,"mode":"WL","life":[180,200],"mana":[150,150],"stamina":[120,140],"stat_pts":5,"skill_pts":0,"lskill":36,"rskill":54,"screen":"ingame"},"stats":{"base":{"str":20,"dex":25,"vit":30,"ene":60},"bonus":[3,0,5,10],"defense":120,"res":{"fire":20,"cold":-10,"light":0,"poison":30},"res_cap":[75,75,75,75],"raw":[20,60,25,30,5,0,51200,51200,38400,38400,30720,35840,24,1500000,12000,300]},"skills":{"base_levels":[1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},"ui":{"stash":false,"cube":false,"npc_menu":true,"vendor":false,"skill_tree":false,"waypoint":false,"game_menu":false,"mini_panel":true,"automap":false,"held":"jav"},"merc":{"present":true,"code":"GU","x":39.5,"y":21.9,"life":[210,260],"dead":false,"level":17,"str":60,"dex":50,"exp":1953125,"type":14,"name_id":3,"items":[{"id":9001,"code":"skp","loc":"merc","slot":1,"x":0,"y":0,"w":2,"h":2,"quality":4,"ilvl":30,"sockets":0,"qty":0,"dur":[12,12],"unique":0,"set":0,"flags":{"identified":true,"ethereal":false,"socketed":false,"runeword":false},"name":"Skull Cap"},{"id":9002,"code":"spr","loc":"merc","slot":4,"x":0,"y":0,"w":2,"h":4,"quality":5,"ilvl":30,"sockets":0,"qty":0,"dur":[20,24],"unique":0,"set":0,"flags":{"identified":true,"ethereal":false,"socketed":false,"runeword":false},"name":"Spear"}]}}
+ok
+
+# block dump-vendor tag=S source=internal/d2dctl/town_verbs_test.go vendorJSON (Akara, Wand 205 and Tome of Town Portal 250)
+> dump vendor
+{"v":1,"vendor":{"open":true,"vendor":0,"npc":4,"tab":1,"gamble":false,"tabs":[[],[{"id":-1,"code":"wnd","x":0,"y":0,"w":1,"h":2,"quality":2,"ilvl":6,"sockets":0,"qty":-1,"price":205}],[],[{"id":-1,"code":"tbk","x":0,"y":3,"w":1,"h":2,"quality":2,"ilvl":6,"sockets":0,"qty":-1,"price":250}]]}}
+ok
+
+# block dump-vendor-unknown tag=S source=internal/d2dctl/town_verbs_test.go ("err unknown section vendor": a binary without the vendor section)
+> dump vendor
+err unknown section vendor
+
+# block dump-unknown-verb tag=U source=invented like the lockstep file's unknown verb: a stock d2d with no dump verb
+> dump items
+err unknown verb 'dump'
+
+# block monsters tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/b1.txt (monsters, first 6 rows); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> monsters
+sk_archer1	20.90	26.70	174	373	39/39	NU	champion	16	lvl7	Champion Skeleton Archer	#78	-
+sk_archer1	21.70	27.50	174	437	42/42	NU	champion	16	lvl7	Champion Skeleton Archer	#79	-
+sk_archer1	21.30	27.50	142	421	39/39	A1	champion	16	lvl7	Champion Skeleton Archer	#80	-
+griswold	31.70	39.50	14	1317	412/412	NU	superunique	7,22	lvl8	Griswold	#81	-
+skeleton2	27.70	39.10	-274	1141	72/72	NU	unique	26	lvl9	Bile Kill the Mad	#82	-
+skeleton2	27.70	39.70	-322	1165	34/34	NU	minion	-	lvl9	Returned	#83	-
+ok
+
+# block npcs tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/p1.txt (npcs); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> npcs
+Warriv	368	170	1	0	12.5	19.7
+Kashya	848	298	1	5	17.1	18.3
+Akara	1664	482	1	9	24.5	15.5
+Charsi	32	-206	1	11	5.7	17.1
+Gheed	-880	298	1	12	6.3	29.1
+Your Private Stash	336	90	0	14	11.3	18.9
+Waypoint	1184	114	0	35	16.9	13.9
+Deckard Cain	464	186	1	39	13.3	19.3
+ok
+
+# block ground tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/st7.txt (ground, first 6 rows); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> ground
+gld	2 Gold	3627	704	#1	46.1	43.1
+rvs	Rejuvenation Potion	3451	1480	#2	54.7	53.9
+gld	9 Gold	3371	1472	#3	54.1	54.3
+tkf	Throwing Knife	3515	1464	#4	54.9	53.3
+gld	18 Gold	3723	976	#5	50.1	45.9
+lgl	Superior Leather Gloves	4507	408	#6	47.9	33.9
+ok
+
+# block items tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/i1.txt (items, first 2 entries with tooltips); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> items
+[sst loc=1 slot=4 q=2 panel=0 id=1 size=1x3 at=0,0]
+  Short Staff
+  Two-Hand Damage: 1 to 5
+  Durability: 20 of 20
+  Staff Class - Fast Attack Speed
+[hp1 loc=2 slot=0 q=2 panel=0 id=2 size=1x1 at=0,0]
+  Minor Healing Potion
+  Points: 30
+ok
+
+# block menu tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/p1.txt (menu, Deckard Cain open); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> menu
+Deckard Cain	464	25
+talk	464	43
+cancel	464	58
+ok
+
+# block menu-closed tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/p1.txt (menu with no NPC window: the reply is just ok); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> menu
+ok
+
+# block caps tag=S source=internal/d2dctl/fake/fake.go and the cap constants of d2dctl (a real fork lists more; names are the verbs' own)
+> caps
+caps=item.equip,item.unequip,item.move,item.identify,item.drop,gold.stash,read.minions,read.skillstate,read.combat-events,input.buy,input.sell,input.waypoint,input.portal,input.pickup,ui.labels,cube.make
+ok
+
+# block caps-unknown tag=S source=internal/d2dctl/fake/fake.go ("err unknown verb caps": stock d2d)
+> caps
+err unknown verb caps
+
+# block debug-level tag=V source=V payload from a recorded lab run, docs/probes/cainl1/testdata/c2.txt (debug level; the reply is the ok rest); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug level
+ok 4 38.62 38.62 80 80 1000 1000
+
+# block debug-players tag=V source=V payload from a recorded lab run, docs/probes/cainl1/testdata/b1.txt; the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug players
+1	Drilly	21.03	59.54	-1	-1	0
+ok
+
+# block debug-portals tag=V source=V payload from a recorded lab run, docs/probes/cainl1/testdata/b1.txt (one open portal); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug portals
+2	4	25.1	57.7
+ok
+
+# block debug-portals-none tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/st8.txt (no portal open: just ok); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug portals
+ok
+
+# block debug-presets tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/s1.txt (first 6 object rows and the last 2 room rows); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug presets
+0	30	44.5	44.5	0	Tree of Inifuss
+1	54	48.9	43.3	0	Dead Rogue
+2	139	49.3	41.9	0	Chest
+3	175	34.3	49.5	0	Loose Boulder
+4	140	33.7	54.7	0	Chest
+5	141	38.7	53.3	0	Chest
+room	4	68	76
+room	11	76	76
+ok
+
+# block debug-objects tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/s1.txt (first 6 rows); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug objects
+0	44.5	44.5	op12	30	-	NU
+1	48.9	43.3	op14	54	-	NU
+2	49.3	41.9	chest	0	-	NU
+3	34.3	49.5	op14	175	-	NU
+4	33.7	54.7	chest	0	-	NU
+5	38.7	53.3	chest	0	-	NU
+ok
+
+# block debug-objectlist tag=U source=invented from the ParseObjectRow comment (index class x y operate_fn mode hidden locked name, plus a room row); no recording in the repo
+> debug objectlist
+0	30	44.5	44.5	12	NU	0	0	Tree of Inifuss
+1	139	49.3	41.9	5	NU	0	1	Chest
+room	4	28	76
+ok
+
+# block debug-warps tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/w1.txt (the 4 column layout of an upstream-shaped d2d); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug warps
+0	19.0	44.0	10
+ok
+
+# block debug-warps-click tag=U source=internal/d2dctl/parse_test.go (8 column fork layout, written for the test, not recorded)
+> debug warps
+0	19.0	68.0	8	18.90	68.30	18.50	68.10
+1	5.0	35.0	10	5.30	34.90	-1.00	-1.00
+ok
+
+# block debug-warptriggers tag=S source=internal/d2dctl/warptriggers_test.go warpTriggersJSON (fork record, one line)
+> debug warptriggers
+{"level":2,"unit":"subtile","scan":40,"reach_rule":5,"warps":[{"index":0,"to":8,"unit":[335,140],"select":[-40,-60,80,60],"click":[[138,333,337],[139,332,338]],"reach":[[140,330,340]],"truncated":false}]}
+ok
+
+# block debug-levelmap tag=S source=internal/d2dctl/levelmap_test.go levelMapJSON (shape from the fork test, units U until a live capture)
+> debug levelmap
+{"level":5,"unit":"cell","width":120,"height":90,"rooms":[{"x":44,"y":44,"w":8,"h":8,"preset":true,"def":161},{"x":2,"y":2,"w":8,"h":8,"preset":false,"def":-1}],"objects":[{"index":3,"class":30,"name":"Tree of Inifuss","x":48.5,"y":48.5,"kind":"tree","state":"NU","hidden":false}],"warps":[{"index":0,"x":1.0,"y":2.0,"to":2}],"portals":[]}
+ok
+
+# block debug-levelmonsters tag=V source=V payload from a recorded lab run, docs/probes/townnpc/run1-levelmonsters.txt (level 75, the whole JSON line); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug levelmonsters
+{"level":75,"unit":"cell","rooms_up":[28,19,27,20,21,35,29,36,37],"presets":[{"index":0,"kind":"monster","id":294,"super":-1,"name":"act3male","x":26.5,"y":36.9,"room":35,"up":true},{"index":3,"kind":"monster","id":264,"super":-1,"name":"meshif2","x":22.3,"y":33.1,"room":34,"up":false},{"index":5,"kind":"monster","id":296,"super":-1,"name":"act3female","x":49.1,"y":27.3,"room":30,"up":false},{"index":7,"kind":"monster","id":359,"super":-1,"name":"act3hire","x":45.1,"y":27.3,"room":29,"up":true},{"index":8,"kind":"monster","id":294,"super":-1,"name":"act3male","x":44.1,"y":28.1,"room":29,"up":true},{"index":9,"kind":"monster","id":296,"super":-1,"name":"act3female","x":42.7,"y":25.7,"room":29,"up":true},{"index":10,"kind":"monster","id":294,"super":-1,"name":"act3male","x":47.3,"y":26.3,"room":29,"up":true},{"index":29,"kind":"monster","id":294,"super":-1,"name":"act3male","x":43.5,"y":20.1,"room":21,"up":true},{"index":30,"kind":"monster","id":296,"super":-1,"name":"act3female","x":45.5,"y":20.1,"room":21,"up":true},{"index":31,"kind":"monster","id":294,"super":-1,"name":"act3male","x":47.5,"y":17.5,"room":21,"up":true},{"index":37,"kind":"monster","id":294,"super":-1,"name":"act3male","x":29.3,"y":19.7,"room":19,"up":true},{"index":42,"kind":"monster","id":255,"super":-1,"name":"ormus","x":23.7,"y":17.1,"room":18,"up":false},{"index":46,"kind":"monster","id":252,"super":-1,"name":"asheara","x":6.7,"y":18.1,"room":16,"up":false},{"index":47,"kind":"monster","id":359,"super":-1,"name":"act3hire","x":6.1,"y":18.7,"room":16,"up":false},{"index":50,"kind":"monster","id":296,"super":-1,"name":"act3female","x":43.9,"y":14.3,"room":13,"up":false},{"index":54,"kind":"monster","id":359,"super":-1,"name":"act3hire","x":29.3,"y":12.1,"room":11,"up":false},{"index":56,"kind":"monster","id":294,"super":-1,"name":"act3male","x":25.7,"y":12.9,"room":11,"up":false},{"index":57,"kind":"monster","id":296,"super":-1,"name":"act3female","x":31.1,"y":12.1,"room":11,"up":false},{"index":59,"kind":"monster","id":245,"super":-1,"name":"cain3","x":27.9,"y":12.7,"room":11,"up":false},{"index":61,"kind":"monster","id":294,"super":-1,"name":"act3male","x":14.3,"y":8.1,"room":9,"up":false},{"index":73,"kind":"monster","id":254,"super":-1,"name":"alkor","x":16.7,"y":1.7,"room":2,"up":false}],"monsters":[],"objpresets":[{"index":1,"class":378,"name":"Dummy","kind":"object","x":24.5,"y":33.1,"room":35,"built":true,"npc":6},{"index":2,"class":370,"name":"Dummy","kind":"object","x":29.7,"y":32.9,"room":35,"built":true,"npc":8},{"index":4,"class":117,"name":"Dummy","kind":"object","x":23.1,"y":34.7,"room":34,"built":false,"npc":-1},{"index":6,"class":370,"name":"Dummy","kind":"object","x":49.3,"y":26.7,"room":30,"built":false,"npc":-1},{"index":11,"class":370,"name":"Dummy","kind":"object","x":45.9,"y":29.7,"room":29,"built":true,"npc":1},{"index":12,"class":370,"name":"Dummy","kind":"object","x":40.9,"y":26.9,"room":29,"built":true,"npc":2},{"index":13,"class":212,"name":"Dummy","kind":"object","x":36.3,"y":31.3,"room":28,"built":true,"npc":0},{"index":14,"class":370,"name":"Dummy","kind":"object","x":25.7,"y":30.1,"room":27,"built":true,"npc":19},{"index":15,"class":374,"name":"Dummy","kind":"object","x":25.1,"y":25.9,"room":27,"built":true,"npc":20},{"index":16,"class":374,"name":"Dummy","kind":"object","x":24.7,"y":28.7,"room":27,"built":true,"npc":21},{"index":17,"class":374,"name":"Dummy","kind":"object","x":25.5,"y":26.9,"room":27,"built":true,"npc":22},{"index":18,"class":374,"name":"Dummy","kind":"object","x":25.1,"y":27.7,"room":27,"built":true,"npc":22},{"index":19,"class":374,"name":"Dummy","kind":"object","x":25.3,"y":27.1,"room":27,"built":true,"npc":22},{"index":20,"class":374,"name":"Dummy","kind":"object","x":25.5,"y":26.5,"room":27,"built":true,"npc":20},{"index":21,"class":374,"name":"Dummy","kind":"object","x":25.5,"y":27.7,"room":27,"built":true,"npc":22},{"index":22,"class":374,"name":"Dummy","kind":"object","x":24.7,"y":27.9,"room":27,"built":true,"npc":21},{"index":23,"class":374,"name":"Dummy","kind":"object","x":25.3,"y":28.5,"room":27,"built":true,"npc":21},{"index":24,"class":374,"name":"Dummy","kind":"object","x":24.3,"y":28.5,"room":27,"built":true,"npc":21},{"index":25,"class":374,"name":"Dummy","kind":"object","x":23.9,"y":29.1,"room":26,"built":true,"npc":21},{"index":26,"class":374,"name":"Dummy","kind":"object","x":23.7,"y":29.5,"room":26,"built":false,"npc":-1},{"index":27,"class":374,"name":"Dummy","kind":"object","x":23.3,"y":28.5,"room":26,"built":false,"npc":-1},{"index":28,"class":370,"name":"Dummy","kind":"object","x":49.5,"y":21.9,"room":22,"built":false,"npc":-1},{"index":32,"class":161,"name":"fire","kind":"object","x":45.7,"y":23.7,"room":21,"built":true,"npc":10},{"index":33,"class":160,"name":"fire","kind":"object","x":45.9,"y":23.7,"room":21,"built":true,"npc":11},{"index":34,"class":370,"name":"Dummy","kind":"object","x":43.1,"y":19.3,"room":21,"built":true,"npc":12},{"index":35,"class":160,"name":"fire","kind":"object","x":45.9,"y":23.9,"room":21,"built":true,"npc":11},{"index":36,"class":382,"name":"Dummy","kind":"object","x":44.3,"y":22.3,"room":21,"built":true,"npc":14},{"index":38,"class":370,"name":"Dummy","kind":"object","x":31.9,"y":18.5,"room":19,"built":true,"npc":30},{"index":39,"class":370,"name":"Dummy","kind":"object","x":28.1,"y":17.1,"room":19,"built":true,"npc":31},{"index":40,"class":370,"name":"Dummy","kind":"object","x":24.7,"y":16.9,"room":19,"built":true,"npc":32},{"index":41,"class":117,"name":"Dummy","kind":"object","x":27.9,"y":21.9,"room":19,"built":true,"npc":33},{"index":43,"class":251,"name":"gidbinn altar","kind":"object","x":23.1,"y":16.1,"room":18,"built":false,"npc":-1},{"index":44,"class":370,"name":"Dummy","kind":"object","x":22.3,"y":19.5,"room":18,"built":false,"npc":-1},{"index":45,"class":352,"name":"Dummy","kind":"object","x":23.3,"y":16.1,"room":18,"built":false,"npc":-1},{"index":48,"class":370,"name":"Dummy","kind":"object","x":50.7,"y":15.3,"room":14,"built":false,"npc":-1},{"index":49,"class":212,"name":"Dummy","kind":"object","x":46.3,"y":11.7,"room":13,"built":false,"npc":-1},{"index":51,"class":370,"name":"Dummy","kind":"object","x":43.7,"y":13.1,"room":13,"built":false,"npc":-1},{"index":52,"class":117,"name":"Dummy","kind":"object","x":29.7,"y":8.1,"room":11,"built":false,"npc":-1},{"index":53,"class":370,"name":"Dummy","kind":"object","x":25.3,"y":10.5,"room":11,"built":false,"npc":-1},{"index":55,"class":237,"name":"Waypoint","kind":"waypoint","x":31.9,"y":9.9,"room":11,"built":false,"npc":-1},{"index":58,"class":267,"name":"bank","kind":"object","x":28.3,"y":11.5,"room":11,"built":false,"npc":-1},{"index":60,"class":212,"name":"Dummy","kind":"object","x":16.7,"y":8.7,"room":10,"built":false,"npc":-1},{"index":62,"class":370,"name":"Dummy","kind":"object","x":43.3,"y":7.7,"room":5,"built":false,"npc":-1},{"index":63,"class":379,"name":"Dummy","kind":"object","x":43.9,"y":7.7,"room":5,"built":false,"npc":-1},{"index":64,"class":370,"name":"Dummy","kind":"object","x":28.1,"y":4.5,"room":3,"built":false,"npc":-1},{"index":65,"class":374,"name":"Dummy","kind":"object","x":25.7,"y":7.3,"room":3,"built":false,"npc":-1},{"index":66,"class":374,"name":"Dummy","kind":"object","x":25.5,"y":6.7,"room":3,"built":false,"npc":-1},{"index":67,"class":374,"name":"Dummy","kind":"object","x":26.7,"y":6.7,"room":3,"built":false,"npc":-1},{"index":68,"class":374,"name":"Dummy","kind":"object","x":27.1,"y":6.3,"room":3,"built":false,"npc":-1},{"index":69,"class":374,"name":"Dummy","kind":"object","x":27.3,"y":7.1,"room":3,"built":false,"npc":-1},{"index":70,"class":374,"name":"Dummy","kind":"object","x":26.5,"y":7.1,"room":3,"built":false,"npc":-1},{"index":71,"class":374,"name":"Dummy","kind":"object","x":26.3,"y":7.7,"room":3,"built":false,"npc":-1},{"index":72,"class":370,"name":"Dummy","kind":"object","x":29.7,"y":1.5,"room":3,"built":false,"npc":-1},{"index":74,"class":370,"name":"Dummy","kind":"object","x":17.9,"y":6.1,"room":2,"built":false,"npc":-1},{"index":75,"class":374,"name":"Dummy","kind":"object","x":21.1,"y":7.5,"room":2,"built":false,"npc":-1},{"index":76,"class":374,"name":"Dummy","kind":"object","x":20.5,"y":5.7,"room":2,"built":false,"npc":-1},{"index":77,"class":374,"name":"Dummy","kind":"object","x":19.9,"y":5.7,"room":2,"built":false,"npc":-1},{"index":78,"class":374,"name":"Dummy","kind":"object","x":20.7,"y":6.9,"room":2,"built":false,"npc":-1},{"index":79,"class":374,"name":"Dummy","kind":"object","x":20.1,"y":5.3,"room":2,"built":false,"npc":-1},{"index":80,"class":374,"name":"Dummy","kind":"object","x":20.9,"y":5.3,"room":2,"built":false,"npc":-1},{"index":81,"class":374,"name":"Dummy","kind":"object","x":20.5,"y":6.3,"room":2,"built":false,"npc":-1},{"index":82,"class":374,"name":"Dummy","kind":"object","x":21.3,"y":7.3,"room":2,"built":false,"npc":-1},{"index":83,"class":374,"name":"Dummy","kind":"object","x":21.1,"y":6.3,"room":2,"built":false,"npc":-1}]}
+ok
+
+# block debug-doors tag=V source=V payload from a recorded lab run, internal/d2dctl/testdata/doors/cathedral-seed207.txt (all 6 rows and the footer, the Cathedral, seed 207); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug doors
+door	33	self	13	5	63	door	19.7	18.1	98	90	4x1	h	NU	1	10	1	0	0	-
+door	33	self	23	10	63	door	7.7	18.1	38	90	4x1	h	NU	1	8	1	0	0	-
+door	33	self	-1	29	62	door	10.1	5.7	50	28	1x4	v	unbuilt	0	1	0	0	0	-
+door	32	near	-1	0	23	door	4.1	16.1	40	250	1x7	v	unbuilt	0	6	0	0	0	-
+door	32	near	-1	3	25	door	10.3	0.1	71	170	9x1	h	unbuilt	0	1	0	0	0	33
+door	32	near	-1	4	23	door	4.1	6.1	40	200	1x7	v	unbuilt	0	0	0	0	0	-
+ok doors=6 total=6 truncated=0 owners=33:3,32:3
+
+# block debug-doors-unknown tag=S source=internal/d2dctl/doors.go ErrNoDoors comment ("err unknown debug verb")
+> debug doors
+err unknown debug verb
+
+# block debug-missiles tag=U source=invented from the ParseMissile comment (10 columns and the 2 extras); no recording in the repo
+> debug missiles
+0	45	12.50	9.50	1.00	0.00	8.00	0	1	30	0	firebolt
+1	88	14.00	9.50	0.00	0.00	0.00	-1	-1	5	0	shamanexp
+ok
+
+# block debug-grid tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/e1.txt (debug grid 5; the transcript kept one row); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug grid 5
+#######################################################################################################################################################################################################################
+ok
+
+# block debug-blocked-0 tag=S source=docs/d2d-spike.md section 4 (debug blocked X Y -> ok 0|1)
+> debug blocked 12.5 9.5
+ok 0
+
+# block debug-blocked-1 tag=S source=docs/d2d-spike.md section 4
+> debug blocked 3 3
+ok 1
+
+# block debug-itemat tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/j1.txt (debug itemat 6); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug itemat 6
+ok 433 329
+
+# block debug-itemat-missing tag=V source=V payload from a recorded lab run, docs/probes/cainl2/testdata/j1.txt (debug itemat 9: no such item); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug itemat 9
+err no such item
+
+# block debug-corpses tag=U source=invented values; the columns come from docs/d2d-spike.md ("debug corpses -> <level> <x> <y> <item count>")
+> debug corpses
+1	30.70	13.70	4
+ok
+
+# block debug-states tag=S source=docs/primitives.md P10 and docs/forkdbg.md (reply after cmd skill 40: absorb= maxlife= maxmana= def= buffs=)
+> debug states
+ok absorb=0 maxlife=40 maxmana=35 def=7 buffs=40:1,
+
+# block debug-states-unknown tag=U source=invented: a binary without the verb answers err; the text is a guess
+> debug states
+err unknown debug verb
+
+# block debug-attack tag=S source=docs/d2d-spike.md section 4 (the sheet is longer: the spike elides the tail)
+> debug attack
+ok dmg=2-4 ar=80 def=6 block=0 dr=0%+0 mdr=0 res=0/0/0/0 cb=0
+
+# block debug-passives tag=U source=invented: the reply is KV (stat=value[/itype]); no recording in the repo
+> debug passives
+ok 16=12/4 79=5
+
+# block debug-layout tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/sd3.txt (first 4 rows; sent by tools, not by d2dctl); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug layout
+4	1000	1000	80	80
+3	1016	920	80	80
+2	920	904	96	56
+1	864	912	56	40
+ok
+
+# block debug-nearby tag=V source=V payload from a recorded lab run, docs/probes/cainl0/testdata/w1.txt (3 rows; sent by tools); the status line is rebuilt (the transcript prints the client err value), binary hash not recorded
+> debug nearby
+1	-40	112
+2	-96	64
+3	-80	-16
+ok
+
+# block debug-minions tag=S source=internal/d2dctl/combat_reads_test.go minionsNecro (docs/process/combat-reads.md)
+> debug minions
+{"tick":120,"hero":1,"minions":[{"id":41,"name":"claygolem","owner":1,"skill":75,"life":330,"maxlife":330,"x":12.5,"y":9.5,"mode":"NU","here":true,"ttl":-1,"visible":true,"hidden":["ttl"]},{"id":42,"name":"skeleton","owner":1,"skill":70,"life":40,"maxlife":61,"x":13.5,"y":9.5,"mode":"A1","here":true,"ttl":300,"visible":true,"hidden":["ttl"]}]}
+ok
+
+# block debug-skillstate tag=S source=internal/d2dctl/combat_reads_test.go skillStateSorc
+> debug skillstate
+{"tick":210,"class":1,"left":36,"right":59,"skills":[{"id":36,"name":"Fire Bolt","base":4,"level":4,"mana":3,"cooldown":0,"usable":true,"left":true,"right":false,"charges":0,"status":0,"visible":["id","name","base","level","mana","cooldown","usable","left","right","charges"],"hidden":["status"]},{"id":59,"name":"Blizzard","base":1,"level":1,"mana":23,"cooldown":18,"usable":false,"left":false,"right":true,"charges":0,"status":8,"visible":["id","name","base","level","mana","cooldown","usable","left","right","charges"],"hidden":["status"]}]}
+ok
+
+# block debug-combatlog tag=S source=internal/d2dctl/combat_reads_test.go combatLogSorc
+> debug combatlog 3
+{"tick":300,"total":4,"enabled":true,"events":[{"seq":2,"tick":290,"kind":"cast","source":1,"target":7,"skill":36,"by_hero":true,"amount":3,"detail":4,"visible":["kind","source","target","skill","by_hero"],"hidden":["amount","detail"]},{"seq":3,"tick":295,"kind":"hit","source":1,"target":7,"skill":36,"by_hero":true,"amount":14,"detail":0,"visible":["kind","source","target","skill","by_hero"],"hidden":["amount","detail"]},{"seq":4,"tick":295,"kind":"kill","source":1,"target":7,"skill":36,"by_hero":true,"amount":0,"detail":1,"visible":["kind","source","target","skill","by_hero"],"hidden":["amount","detail"]}]}
+ok
+
+# block debug-combatlog-default tag=S source=same record, request without n (the fork default of 64)
+> debug combatlog
+{"tick":300,"total":4,"enabled":true,"events":[{"seq":2,"tick":290,"kind":"cast","source":1,"target":7,"skill":36,"by_hero":true,"amount":3,"detail":4,"visible":["kind","source","target","skill","by_hero"],"hidden":["amount","detail"]},{"seq":3,"tick":295,"kind":"hit","source":1,"target":7,"skill":36,"by_hero":true,"amount":14,"detail":0,"visible":["kind","source","target","skill","by_hero"],"hidden":["amount","detail"]},{"seq":4,"tick":295,"kind":"kill","source":1,"target":7,"skill":36,"by_hero":true,"amount":0,"detail":1,"visible":["kind","source","target","skill","by_hero"],"hidden":["amount","detail"]}]}
+ok
+
+# block debug-combatlog-off tag=S source=docs/process/combat-reads.md ("err read combat off: debug <verb> needs d2d --read-combat")
+> debug combatlog
+err read combat off: debug combatlog needs d2d --read-combat

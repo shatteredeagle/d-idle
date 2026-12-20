@@ -389,3 +389,71 @@ func TestHoldTripForReward(t *testing.T) {
 		t.Fatal("the hold resets when the reward is taken")
 	}
 }
+
+// Card retrycaplab: the knob quests.autoRetryNoCap reaches the board's retry rule through autoInput. The rule itself
+// is tested on both builds in internal/questboard (TestReadyBossRetryCapOverride); autoInput reads no class.
+func TestAutoInputNoRetryCap(t *testing.T) {
+	g, _ := boardRig(t, true)
+	snap, err := g.w.snapshot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if g.r.autoInput(snap).NoRetryCap {
+		t.Fatal("default must keep the cap")
+	}
+	for _, k := range env.Knobs() {
+		if k.Key == "quests.autoRetryNoCap" {
+			if k.Default != 0 || !strings.Contains(k.Desc, "[dark-launch]") {
+				t.Fatalf("knob %+v", k)
+			}
+			if err := SetKnob(g.r.e.Tune, k, 1); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if !g.r.autoInput(snap).NoRetryCap {
+		t.Fatal("knob on must lift the cap")
+	}
+}
+
+// Card bosstry: autoInput names the boss whose area the hero stands in, from the margin query's areas (rt.bossArea);
+// the board counts a boss try only then. The lookup reads no class: two classes give the same answer.
+func TestAutoInputBossHere(t *testing.T) {
+	b, err := questboard.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var key, boss string
+	for _, q := range b.Quests() {
+		for _, c := range q.Chunks {
+			if q.Boss != "" && c.Boss != "" && key == "" {
+				key, boss = questboard.ChunkKey(q.ID, c.ID), q.Boss
+			}
+		}
+	}
+	if key == "" {
+		t.Fatal("no quest with a chunk boss")
+	}
+	for _, class := range []string{"Paladin", "Sorceress"} {
+		t.Run(class, func(t *testing.T) {
+			g, _ := boardRig(t, true)
+			snap, err := g.w.snapshot()
+			if err != nil {
+				t.Fatal(err)
+			}
+			g.r.qb = &boardRT{r: g.r, board: b, bossArea: map[string]int{key: 37}}
+			snap.Player.Area = 37
+			if got := g.r.autoInput(snap).BossHere; got != boss {
+				t.Fatalf("%s in the boss area: %q, want %q", class, got, boss)
+			}
+			snap.Player.Area = 1
+			if got := g.r.autoInput(snap).BossHere; got != "" {
+				t.Fatalf("%s elsewhere: %q", class, got)
+			}
+			snap.Player.Area = 0
+			if got := g.r.autoInput(snap).BossHere; got != "" {
+				t.Fatalf("%s no area: %q", class, got)
+			}
+		})
+	}
+}

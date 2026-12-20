@@ -231,7 +231,9 @@ func (c *Client) Do(ctx context.Context, line string) (*Reply, error) {
 			c.drop(err)
 		}
 	}
-	c.journal(line, rep, err)
+	if !unjournaled(ctx) {
+		c.journal(line, rep, err)
+	}
 	return rep, err
 }
 
