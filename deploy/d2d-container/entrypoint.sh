@@ -6,7 +6,7 @@
 #   entrypoint.sh tester the tester profile: bot mode plus ladder, watch screen (8891/8892), game video from the tap,
 #                        realtime clock, game tables from $D2D_DATA. TESTER=1 turns `bot` into `tester`.
 #   entrypoint.sh CMD..  anything else is exec'd (shell, d2dsoak, ...)
-# Env (all optional): D2D_MODE lockstep|realtime|timescale:N  D2D_SEED  D2D_CLASS (d2d UI order, 1 = Necromancer)
+# Env (all optional): D2D_MODE lockstep|realtime  D2D_SEED  D2D_CLASS (d2d UI order, 1 = Necromancer)
 #   D2BOT_SUPERVISE (tester: default 1, bot: 0; 1 = d2bot runs under its own supervisor, needed for Character Select switches)
 #   D2D_NAME  D2D_NOSAVE=1  D2D_BIN D2D_DATA D2D_SOCK  D2BOT_RUN_HOURS  D2BOT_GOALS  D2BOT_ADDR  D2D_VIEW_ADDR  D2D_ARGS
 # Tester profile: D2BOT_WATCH_ORIGIN (page origin(s) the tester opens), D2BOT_WATCH_ADDR/_ANSWER_ADDR, D2BOT_WATCH_TOKEN_FILE,
@@ -85,14 +85,15 @@ if [ "$dry" = 0 ]; then
 		ls "$D2D_DATA" 2>/dev/null | grep -qix "$f" || { echo "entrypoint: $D2D_DATA/$f missing: mount your game data read-only at /game" >&2; exit 64; }
 	done
 	mkdir -p "$(dirname "$D2D_SOCK")" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
+	# the control channel has no authentication: only this user may enter the socket directory (docs/probes/dx-shipcheck.md)
+	chmod 700 "$(dirname "$D2D_SOCK")"
 	rm -f "$D2D_SOCK" "$D2D_SOCK.view" "$ctl"
 fi
 
 case ${D2D_MODE:-lockstep} in
 lockstep) mflag=--lockstep ;;
 realtime) mflag= ;;
-timescale:*) mflag="--time-scale ${D2D_MODE#timescale:}" ;;
-*) echo "entrypoint: D2D_MODE must be lockstep, realtime or timescale:N" >&2; exit 64 ;;
+*) echo "entrypoint: D2D_MODE must be lockstep or realtime" >&2; exit 64 ;;
 esac
 
 # a character that already has a save is loaded from the select screen, otherwise a new one is created

@@ -277,6 +277,7 @@ docs/probes/dx-fkline.md  credit-runner  fkline
 docs/probes/dx-fkverbfiles.md  credit-runner  fkverbfiles
 docs/probes/dx-labcut.md  credit-runner  dxlabcut
 docs/probes/dx-setupflip.md  credit-runner  dxsetupflip
+docs/probes/dx-shipcheck.md  credit-runner  dxshipcheck
 docs/probes/dx-wirelive.md  credit-runner  dxwirelive
 docs/probes/earned-paladin-andariel-accel-2026-12-03.md  credit-runner  earnedandy
 docs/probes/el-slot-numbers-verification-2026-12-11.md  credit-runner  elverify
@@ -440,8 +441,6 @@ tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
-tools/lanes/lanewatch.sh  credit-runner  lanewatch
-tools/lanes/lanewatch_test.sh  credit-runner  lanewatch
 tools/lanes/supervise.sh  credit-runner  lanetag
 tools/lanes/supervise.sh  credit-runner  laneworker
 tools/lanes/supervise_test.sh  credit-runner  lanetag
