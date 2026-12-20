@@ -14,7 +14,7 @@ dependencies: []
 priority: low
 ordinal: 69096000
 card: "wallcomments"
-branch: agent/board-1220b
+branch: agent/wallcomments
 lane: later
 verified: U
 partial: false
