@@ -1,7 +1,7 @@
 ---
 id: TASK-45
 title: 'upstream-next: next upstream PR batch candidates (one open batch at a time)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T16:02:00Z'
@@ -19,6 +19,10 @@ owns:
 exclusive: []
 contracts: []
 lane: next
+result: "obsolete: superseded by the decomp lane; upstream candidates live in docs/decomp-queue.md and PRs follow docs/contracts/upstream-pr.md under the owner's standing go of 2026-12-17 (AGENTS.md, private d2d fork section); docs/research/upstream-next.md was never written."
+evidence: "docs/decomp-queue.md; docs/contracts/upstream-pr.md; AGENTS.md section 'The private d2d fork'"
+verified: U
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -36,3 +40,9 @@ Done when: Table of candidates with claim, evidence file, proof status, and whet
 - [ ] #1 Table of candidates with claim, evidence file, proof status, and whether the bot's path needs it; one batch chosen
 - [ ] #2 Draft and proof for the chosen batch in docs/research; no PR is opened; no second batch prepared while one waits
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: closed: obsolete: superseded by the decomp lane; upstream candidates live in docs/decomp-queue.md and PRs follow docs/contracts/upstream-pr.md under the owner's standing go of 2026-12-17 (AGENTS.md, private d2d fork section); docs/research/upstream-next.md was never written.
+<!-- SECTION:NOTES:END -->
