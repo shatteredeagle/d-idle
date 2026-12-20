@@ -1,10 +1,13 @@
 ---
 id: TASK-75149
-title: 'retrycaplab: lab-only override of the quest board''s boss retry cap (product default unchanged)'
-status: Queued
+title: >-
+  retrycaplab: lab-only override of the quest board's boss retry cap (product
+  default unchanged)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:05:00Z'
+updated_date: '2026-12-20T01:25:00Z'
 labels:
   - bot
   - bot-fix
@@ -20,9 +23,16 @@ verified: U
 owns:
   - "internal/questboard/auto.go"
   - "internal/questboard/auto_test.go"
+  - "internal/env/tuning_quests.go"
+  - "docs/knobs.md"
+  - "data/darklaunch/quests.autoRetryNoCap.json"
+  - "internal/bot/actgate.go"
+  - "internal/bot/questboard_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
-updated_date: '2026-12-19 21:15'
+result: "merged, not verified live; night line to add in ops repo lab-arm defaults: quests.autoRetryNoCap=1"
+evidence: "go vet ./internal/questboard; go test -p 1 -count=1 ./internal/questboard (TestReadyBossRetryCapOverride, TestRetryWhyNoRetryCap)"
 ---
 
 ## Description
@@ -33,7 +43,7 @@ Owner 2026-12-19: 'Lab only override'. internal/questboard/auto.go retryWhy: aft
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a knob, default off and described with [dark-launch] (its row data/darklaunch/<knob>.json in the same change), that makes retryWhy ignore AutoRetry.Max for lab arms while keeping the level, body-armour and merc change condition between attempts; the product default is unchanged
-- [ ] #2 tests on two builds (Paladin and Sorceress): cap applies with the knob off, retries continue past Max with it on
-- [ ] #3 a night config line to turn it on for lab arms (tools/night defaults) is named in the result, not changed here
+- [x] #1 a knob, default off and described with [dark-launch] (its row data/darklaunch/<knob>.json in the same change), that makes retryWhy ignore AutoRetry.Max for lab arms while keeping the level, body-armour and merc change condition between attempts; the product default is unchanged
+- [x] #2 tests on two builds (Paladin and Sorceress): cap applies with the knob off, retries continue past Max with it on
+- [x] #3 a night config line to turn it on for lab arms (tools/night defaults) is named in the result, not changed here
 <!-- AC:END -->

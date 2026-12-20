@@ -161,6 +161,7 @@ func (r *Rig) yield() func(context.Context, []d2.Unit) error {
 		StaleRounds: bt.YieldStaleRounds,
 		MaxRounds:   bt.YieldMaxRounds,
 		Snapshot:    r.Env.Snapshot,
+		Now:         r.Env.Clock.Now, // the refusal hold runs on the virtual clock under lockstep
 		Friendly:    FriendlyFn(cat),
 		Clear: func(ctx context.Context, radius int, timeout time.Duration) error {
 			_, err := r.Fighter.Clear(ctx, combat.ClearOpts{Radius: radius, Timeout: timeout, Yield: true})

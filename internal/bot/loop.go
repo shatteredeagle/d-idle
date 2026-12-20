@@ -423,6 +423,9 @@ func (r *Runner) runAction(parent context.Context, gen uint64, st State, activit
 		defer tc()
 	}
 	done, gdone := make(chan struct{}), make(chan struct{})
+	// Registered here, before f runs: the lockstep watcher's baseline is the clock at registration, so doing it in the
+	// goroutine below made the guard's poll ticks depend on scheduling (pinned one core vs plain, task guardreg).
+	stop := r.guardRegister(tctx, cancel, st)
 	go func() {
 		defer close(gdone)
 		defer func() {
@@ -431,7 +434,7 @@ func (r *Runner) runAction(parent context.Context, gen uint64, st State, activit
 				cancel(errGuardPanic)
 			}
 		}()
-		r.guard(tctx, cancel, done, st)
+		r.guard(tctx, cancel, done, st, stop)
 	}()
 	err := f(tctx)
 	close(done)
@@ -1165,32 +1168,17 @@ func (r *Runner) antidoteStock() int {
 // guard watches while an action runs, every Tuning.Bot.WatchMs: it keeps the observer fed (kills, drops, level ups
 // are emitted live), and cancels the action when the character died, the game is gone, a pause is due, the fighter
 // wants an emergency action, or the watchdog sees no progress. It acts itself only for the reflex drink and the hard-cancel deadline (safetylat.go).
-func (r *Runner) guard(ctx context.Context, cancel context.CancelCauseFunc, done <-chan struct{}, st State) {
-	every := time.Duration(r.e.Tune.Bot.WatchMs) * time.Millisecond
-	// A lockstep clock (d2d) runs the guard on the acting goroutine, after the step that crossed WatchMs of virtual
-	// time: a second goroutine sleeping on that clock would step the game itself and interleave with the action by
-	// scheduling, so two same-seed runs diverge at once (docs/d2d-determinism.md). Game.exe keeps the loop below.
-	if w, ok := r.e.Clock.(interface {
-		Watch(time.Duration, func()) func()
-	}); ok {
-		var fired atomic.Bool
-		if stop := w.Watch(every, func() {
-			if fired.Load() || ctx.Err() != nil {
-				r.forceIfLate(r.e.Clock.Now()) // a hard cancel the action has not answered
-				return
-			}
-			if r.guardOnce(ctx, cancel, st) {
-				fired.Store(true)
-			}
-		}); stop != nil {
-			defer stop()
-			select {
-			case <-done:
-			case <-ctx.Done():
-			}
-			return
+// stop is guardRegister's result: non-nil means a lockstep clock runs the checks and this only waits.
+func (r *Runner) guard(ctx context.Context, cancel context.CancelCauseFunc, done <-chan struct{}, st State, stop func()) {
+	if stop != nil {
+		defer stop()
+		select {
+		case <-done:
+		case <-ctx.Done():
 		}
+		return
 	}
+	every := time.Duration(r.e.Tune.Bot.WatchMs) * time.Millisecond
 	for {
 		r.e.Clock.Sleep(every)
 		select {
@@ -1205,6 +1193,31 @@ func (r *Runner) guard(ctx context.Context, cancel context.CancelCauseFunc, done
 			return
 		}
 	}
+}
+
+// guardRegister hooks the guard into a lockstep clock (d2d) and returns its stop, or nil when the clock has no Watch.
+// The lockstep clock runs the guard on the acting goroutine, after the step that crossed WatchMs of virtual
+// time: a second goroutine sleeping on that clock would step the game itself and interleave with the action by
+// scheduling, so two same-seed runs diverge at once (docs/d2d-determinism.md). Game.exe keeps the loop in guard.
+// Call it on the acting goroutine before the action starts.
+func (r *Runner) guardRegister(ctx context.Context, cancel context.CancelCauseFunc, st State) func() {
+	w, ok := r.e.Clock.(interface {
+		Watch(time.Duration, func()) func()
+	})
+	if !ok {
+		return nil
+	}
+	every := time.Duration(r.e.Tune.Bot.WatchMs) * time.Millisecond
+	var fired atomic.Bool
+	return w.Watch(every, func() {
+		if fired.Load() || ctx.Err() != nil {
+			r.forceIfLate(r.e.Clock.Now()) // a hard cancel the action has not answered
+			return
+		}
+		if r.guardOnce(ctx, cancel, st) {
+			fired.Store(true)
+		}
+	})
 }
 
 // portalInFlight asks the fighter whether a town portal cast it began is still under way.

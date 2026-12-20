@@ -2,6 +2,7 @@ package d2dctl
 
 import (
 	"bufio"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -15,11 +16,19 @@ import (
 	"sync"
 )
 
-// site names the first caller outside d2dctl, as "pkg.Func:line".
+// chainOn (D2DCTL_JOURNAL_CHAIN=1) makes site name up to chainDepth callers outside d2dctl, innermost first, joined by
+// "<": a goroutine-ordering hunt (card itematpin) needs who called the reader, not only the top frame. Off by default:
+// the journals of a 400k-record run grow by a few times. The site is not part of the comparison either way.
+var chainOn = os.Getenv("D2DCTL_JOURNAL_CHAIN") == "1"
+
+const chainDepth = 6
+
+// site names the first caller outside d2dctl, as "pkg.Func:line" (with the chain, see chainOn).
 func site() string {
-	var pcs [16]uintptr
+	var pcs [32]uintptr
 	n := runtime.Callers(3, pcs[:])
 	frames := runtime.CallersFrames(pcs[:n])
+	var chain []string
 	for {
 		f, more := frames.Next()
 		if !strings.Contains(f.Function, "/d2dctl.") && f.Function != "" {
@@ -27,12 +36,22 @@ func site() string {
 			if i := strings.LastIndex(fn, "/"); i >= 0 {
 				fn = fn[i+1:]
 			}
-			return fmt.Sprintf("%s:%d", fn, f.Line)
+			s := fmt.Sprintf("%s:%d", fn, f.Line)
+			if !chainOn {
+				return s
+			}
+			if chain = append(chain, s); len(chain) == chainDepth {
+				break
+			}
 		}
 		if !more {
-			return "?"
+			break
 		}
 	}
+	if len(chain) == 0 {
+		return "?"
+	}
+	return strings.Join(chain, "<")
 }
 
 // Journal records every command the client sends, in order, with the lockstep tick it was sent at and a hash of the
@@ -202,6 +221,27 @@ var (
 // isState reports whether a reply line is a "state" line (it starts with its first key, screen=).
 func isState(l string) bool { return strings.HasPrefix(l, "screen=") }
 
+// sockPath matches a socket path or abstract name in an error text (write unix @->/tmp/x/d2d-st-A.sock: broken pipe).
+var sockPath = regexp.MustCompile(`\S*\.sock\b`)
+
+type unjournaledKey struct{}
+
+// Unjournaled marks ctx so that Do leaves its exchanges out of the journal. For polls on a wall timer while nothing
+// steps (the wait for d2d to restart at a game boundary): their count depends on how long the restart takes, not on
+// ticks, so journaling them makes two same-seed runs differ by construction. They change no game state.
+func Unjournaled(ctx context.Context) context.Context {
+	return context.WithValue(ctx, unjournaledKey{}, true)
+}
+
+func unjournaled(ctx context.Context) bool { v, _ := ctx.Value(unjournaledKey{}).(bool); return v }
+
+// failText is the journal text of a failed exchange: the error with tabs flattened and the per-run socket path masked,
+// so two runs of one scenario on different sockets journal the same text and a real difference (the class, e.g.
+// "broken pipe" against "connection refused") still shows.
+func failText(err error) string {
+	return sockPath.ReplaceAllString(strings.ReplaceAll(err.Error(), "\t", " "), "<sock>")
+}
+
 // clockVerb reports whether the reply carries the lockstep counters (step, clock), whose frame field is not hashed.
 func clockVerb(line string) bool {
 	f := strings.Fields(line)
@@ -238,7 +278,7 @@ func (j *Journal) note(line string, rep *Reply, err error) (checkpoint bool) {
 		if errors.As(err, &ce) {
 			r = "err:" + ce.Msg
 		} else {
-			r = "fail:" + strings.ReplaceAll(err.Error(), "\t", " ")
+			r = "fail:" + failText(err)
 		}
 	case clockVerb(line):
 		r = fmt.Sprintf("tick=%d", j.tick)
@@ -262,7 +302,7 @@ func (j *Journal) checkpoint(reps []*Reply, err error) {
 	defer j.mu.Unlock()
 	if err != nil {
 		log.Printf("d2dctl journal: checkpoint at tick %d failed: %v", j.tick, err)
-		j.emit("C\t%d\tfail:%s\n", j.tick, strings.ReplaceAll(err.Error(), "\t", " "))
+		j.emit("C\t%d\tfail:%s\n", j.tick, failText(err))
 		j.flush()
 		return
 	}

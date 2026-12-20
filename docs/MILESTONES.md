@@ -36,6 +36,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | ladder.enabled | by_design | 2026-11-05 |  | None: permanent mode switch |
 | loot.vaultTidyAuto | by_design | 2026-12-09 |  | Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit. |
 | quests.autoAll | by_design | 2026-12-09 |  | DECIDED 2026-12-08 (user popup 'Yes, both on, re-cut'): ON in the d.idle app preset only (cmd/d2bot/ladder.go dIdleTuning). Lab default stays 0. Live check: Linux soak with the new bundle, clvl above 13 by hour 4 and Blood Raven done. |
+| quests.autoRetryNoCap | by_design | 2026-12-19 |  | Lab arms only: set to 1 in the night lab-arm defaults (ops repo); never in the product preset. |
 | resource.gearDecisions | by_design | 2026-11-10 |  | Owner go only; stays 0 by design |
 | resource.pointsDecisions | by_design | 2026-11-19 |  | Owner go only (product decision, not a defect); stays 0 by design |
 | respec.driver | by_design | 2026-12-04 |  | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
@@ -49,16 +50,17 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| m-14 Proving Ground and lab | 179 | 128 | 2 | 0 | 33 | 0 | 14 | 72% | 2026-12-20 | 46 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-8 Fork and upstream sync | 40 | 20 | 0 | 0 | 2 | 0 | 18 | 50% | 2026-12-19 | 66 | TASK-75132 dxshipcheck, TASK-75123 dxwirepin2, TASK-75124 dxwirepin3 |
-| m-14 Proving Ground and lab | 176 | 126 | 2 | 0 | 30 | 0 | 16 | 72% | 2026-12-19 | 58 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
-| m-21 Bot core and arbiter | 217 | 128 | 1 | 1 | 75 | 0 | 9 | 59% | 2026-12-19 | 50 | TASK-75060 readlean, TASK-75149 retrycaplab, TASK-973 arbmig |
+| m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
+| m-15 Town and economy | 72 | 48 | 0 | 0 | 13 | 0 | 7 | 67% | 2026-12-19 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
+| m-21 Bot core and arbiter | 217 | 128 | 1 | 0 | 78 | 0 | 7 | 59% | 2026-12-19 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 81 | 54 | 0 | 0 | 21 | 0 | 6 | 67% | 2026-12-19 | 16 | TASK-75045 d2botreprof, TASK-75150 lanetag, TASK-75151 laneworker |
-| m-24 Research and reviews | 103 | 88 | 0 | 0 | 12 | 0 | 2 | 85% | 2026-12-19 | 10 | TASK-75145 drvproto, TASK-75146 dxreframe |
+| m-24 Research and reviews | 103 | 88 | 0 | 0 | 13 | 0 | 1 | 85% | 2026-12-19 | 7 | TASK-75146 dxreframe |
 | (none) no milestone | 1197 | 704 | 4 | 0 | 414 | 0 | 75 | 59% | 2026-12-18 | 209 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 21 | 0 | 6 | 75% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
-| m-15 Town and economy | 71 | 48 | 0 | 0 | 12 | 0 | 7 | 68% | 2026-12-18 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
 | m-6 Combat loadout | 65 | 36 | 1 | 0 | 13 | 0 | 15 | 55% | 2026-12-17 | 50 | TASK-1661 respecdriver, TASK-1677 paladinrow, TASK-1714 necroarena |
 | m-19 Watch screen and UI | 231 | 152 | 2 | 0 | 72 | 0 | 5 | 66% | 2026-12-17 | 23 | TASK-74697 uiarthero2, TASK-74640 apiwordsshort, TASK-74699 artserve |
@@ -70,7 +72,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-2 Fidelity Gate A | 40 | 19 | 0 | 0 | 2 | 0 | 3 | 48% | 2026-12-10 | 57 | TASK-56 fidprobe-vendor, TASK-105 fid-fixtures, TASK-103 fid-poison-res-diag |
 | m-5 Vault tabs | 43 | 34 | 0 | 0 | 8 | 0 | 1 | 79% | 2026-12-10 | 3 | TASK-1333 fam-vaulttabs |
 | m-20 Loot and vault (legacy) | 60 | 48 | 0 | 0 | 10 | 0 | 2 | 80% | 2026-12-09 | 13 | TASK-1334 fam-vaultv, TASK-420 stashany |
-| m-12 Sandboxes and autodeploy | 29 | 26 | 0 | 0 | 2 | 0 | 1 | 90% | 2026-12-02 | 5 | TASK-998 flipwave2 |
 | m-4 Find the fun | 91 | 67 | 0 | 0 | 14 | 0 | 2 | 74% | 2026-11-30 | 39 | TASK-108 qdensity, TASK-115 qqueue |
 | m-9 Dark ledger closeout | 36 | 35 | 0 | 0 | 1 | 0 | 0 | 97% | 2026-11-29 | 1 | - |
 | m-0 Gate 2 pass | 17 | 15 | 0 | 0 | 1 | 0 | 1 | 88% | 2026-11-07 | 3 | TASK-40 tpreserve-live |

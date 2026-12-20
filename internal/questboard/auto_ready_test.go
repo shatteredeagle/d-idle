@@ -38,6 +38,11 @@ func TestReadyBossStartsWithoutOptInOnlyWhenSafe(t *testing.T) {
 			if act := a.tickAuto(in); act.Kind != AutoStarted || act.Quest != sisters || act.Chunk != andy {
 				t.Fatalf("clvl 20: %+v", act)
 			}
+			if p := a.plan(); len(p.Tries) != 0 {
+				t.Fatalf("a try counted at accept, before the boss area: %+v", p.Tries)
+			}
+			in.BossHere = bossOf(t, sisters)
+			a.tickAuto(in)
 			if p := a.plan(); len(p.Tries) != 1 || p.Tries[0].Level != 20 || !p.Tries[0].Torso {
 				t.Fatalf("ledger %+v", p.Tries)
 			}
@@ -107,7 +112,7 @@ func TestReadyBossRetryLedger(t *testing.T) {
 			}
 			start()
 			dieTwice()
-			in := AutoInput{Calm: true, Level: lvl, Torso: true}
+			in := AutoInput{Calm: true, Level: lvl, Torso: true, BossHere: bossOf(t, sisters)}
 			a.tickAuto(in)
 			if d := a.next(); d.Kind != DecBlocked {
 				t.Fatalf("same state must stay parked: %+v", d)
@@ -118,7 +123,7 @@ func TestReadyBossRetryLedger(t *testing.T) {
 			if d := a.next(); d.Kind != DecRun {
 				t.Fatalf("changed state must retry: %+v", d)
 			}
-			if n := len(a.plan().Tries); n != 2 {
+			if n := len(a.plan().Tries); n != 1 { // the retry is pending until the hero is seen in the boss area
 				t.Fatalf("tries %d", n)
 			}
 			dieTwice()
@@ -267,4 +272,13 @@ func TestReadyBossRetriesAfterOneLevel(t *testing.T) {
 			}
 		})
 	}
+}
+
+func bossOf(t *testing.T, id string) string {
+	t.Helper()
+	q, err := mustBoard(t).Quest(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return q.Boss
 }
