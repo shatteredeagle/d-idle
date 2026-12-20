@@ -191,7 +191,7 @@
 | keytick | proposed | - | `internal/d2dinput/`<br>`cmd/d2bot/d2dwire.go` | - |
 | itematpin | proposed | - | `internal/d2dctl/journal.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
-| drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
+| drvproto | queued | - | `docs/research/driver-protocol-2026-12-19.md` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
 | retrycaplab | queued | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
@@ -208,7 +208,6 @@
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
-| t6stretch3 | proposed | - | `docs/probes/sr-p5-t6-stretch3.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -265,6 +264,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5b3d8647b 12-19 19:37 `Merge agent/drvproto: Merge branch 'main' into drvproto` (drvproto)
+- 9cba805e1 12-19 19:36 `Merge branch 'main' into drvproto` (-)
 - 2633118eb 12-19 19:19 `Merge agent/t6stretch3: Merge branch 'main' into t6stretch3` (t6stretch3)
 - 15dc784d7 12-19 19:18 `Merge branch 'main' into t6stretch3` (-)
 - e67dadb8c 12-19 19:01 `Merge agent/pgclass: Merge branch 'main' into pgclass` (pgclass)
@@ -273,6 +274,4 @@
 - b22d6c772 12-19 18:42 `Merge branch 'main' into t6stretch2` (-)
 - 8e7e5eacf 12-19 18:25 `Merge agent/board-1219n: board: shipwire, d2botsock, tsdocs cards` (board-1219n)
 - 6ff44cf58 12-19 17:05 `Merge agent/board-1219l: board: waitpoll, yieldclock, featsread cards` (board-1219l)
-- 52b1107bb 12-19 16:32 `Merge agent/board-1219j: Merge branch 'main' into board-1219j` (board-1219j)
-- f257c7fb3 12-19 16:31 `Merge branch 'main' into board-1219j` (-)
 <!-- statusgen:end -->

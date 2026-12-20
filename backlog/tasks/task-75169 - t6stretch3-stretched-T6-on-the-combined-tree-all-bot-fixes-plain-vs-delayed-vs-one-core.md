@@ -1,10 +1,13 @@
 ---
 id: TASK-75169
-title: 't6stretch3: stretched T6 on the combined tree (all bot fixes), plain vs delayed vs one-core'
-status: Proposed
+title: >-
+  t6stretch3: stretched T6 on the combined tree (all bot fixes), plain vs
+  delayed vs one-core
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-19T23:28:00Z'
+updated_date: '2026-12-20T00:35:00Z'
 labels:
   - docs
   - probe
