@@ -254,6 +254,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 81e7551c0 12-20 12:32 `Merge agent/board-1220c: board-1220c: lane_note for parked card` (board-1220c)
 - 2f4011416 12-20 12:14 `Merge agent/srclaims: Merge branch 'main' into srclaims` (srclaims)
 - 6d95266af 12-20 12:12 `Merge branch 'main' into srclaims` (-)
 - 9db97bb7c 12-20 11:51 `Merge agent/wallcomments: TASK-75178 wallcomments: card branch key names agent/wallcomments` (wallcomments)
@@ -263,5 +264,4 @@
 - a10426134 12-20 11:28 `Merge branch 'main' into forkgap` (-)
 - 941177ade 12-20 11:20 `Merge agent/fbsr2: fbsr2: card for the second review` (fbsr2)
 - fda927dfc 12-20 01:35 `Merge agent/brokefarm: Merge branch 'main' into brokefarm` (brokefarm)
-- 735ae1311 12-20 01:34 `Merge branch 'main' into brokefarm` (-)
 <!-- statusgen:end -->
