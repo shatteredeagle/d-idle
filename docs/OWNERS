@@ -298,6 +298,7 @@ docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
 docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
+docs/probes/sr-p5-t6-stretch3.md  live-agent  t6stretch3
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/test-characters.md  credit-runner  earnedandy
