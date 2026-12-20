@@ -1,7 +1,7 @@
 ---
 id: TASK-52600
 title: 'w-act3b: Council target prefers the leaders (SU 26, 27, 29) over company units'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
@@ -16,9 +16,10 @@ priority: medium
 ordinal: 52600000
 card: "w-act3b"
 branch: agent/w-act3b
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #2854 (commit bf02c14, 2026-12-11); not verified live"
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act3.council; the Council leader is picked over company units."
 owns:
   - "internal/boss/run.go"
   - "internal/boss/script.go"
@@ -46,3 +47,5 @@ Finding of w-act3 (TASK-42500): company units of class 345/346 carry no quest re
 - [x] #1 find prefers leaders over company, tested red-before
 - [x] #2 effcfg hash bfaf8094fdc6, preflight-local clean
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act3.council; the Council leader is picked over company units.
