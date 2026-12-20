@@ -288,6 +288,7 @@ docs/probes/load-sensitivity-2026-12-18.md  credit-runner  loadsens
 docs/probes/mac-soak-runG-2026-12-10.md  credit-runner  rung
 docs/probes/potpack-2026-12.md  credit-runner  potpack
 docs/probes/ready-audit.md  live-agent  ready-audit
+docs/probes/red-main-statusgen-2026-12-20.md  credit-runner  genparity
 docs/probes/respec-verb-2026-12-04.md  credit-runner  respecdriver
 docs/probes/skill-proof-barbarian-2026-12-01.md  credit-runner  skpbarb
 docs/probes/slice-ab-2026-12-07.md  credit-runner  sliceab
@@ -442,8 +443,10 @@ release/features.json  credit-runner  mercplayer
 tools/backlog/status.py  credit-runner  mainred1220
 tools/backlog/test_status_abbrev.py  credit-runner  mainred1220
 tools/ci/  credit-runner  dlv-cleanup
+tools/ci/check.sh  credit-runner  genparity
 tools/ci/docs_hygiene.py  credit-runner  mainred1220
 tools/ci/test_docs_hygiene_statusdiff.py  credit-runner  mainred1220
+tools/ci/test_generators_env.py  credit-runner  genparity
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
 tools/ci/wingate.py  credit-runner  stdmissing

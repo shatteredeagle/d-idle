@@ -50,6 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| (none) no milestone | 1198 | 704 | 4 | 0 | 414 | 0 | 76 | 59% | 2026-12-20 | 209 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
 | m-14 Proving Ground and lab | 190 | 128 | 2 | 0 | 42 | 0 | 16 | 67% | 2026-12-20 | 55 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-15 Town and economy | 74 | 48 | 0 | 0 | 14 | 0 | 8 | 65% | 2026-12-20 | 27 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
@@ -58,7 +59,6 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 82 | 55 | 0 | 0 | 23 | 0 | 4 | 67% | 2026-12-19 | 10 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 103 | 88 | 0 | 0 | 13 | 0 | 1 | 85% | 2026-12-19 | 7 | TASK-75146 dxreframe |
-| (none) no milestone | 1197 | 704 | 4 | 0 | 414 | 0 | 75 | 59% | 2026-12-18 | 209 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 21 | 0 | 6 | 75% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-13 Dark ledger | 36 | 13 | 0 | 0 | 1 | 17 | 0 | 36% | 2026-12-18 | 22 | - |
 | m-17 Combat (legacy) | 92 | 70 | 0 | 0 | 13 | 0 | 8 | 76% | 2026-12-18 | 32 | TASK-723 dlv-upkeep-minions, TASK-727 dlv-aim-point, TASK-730 dlv-press |
