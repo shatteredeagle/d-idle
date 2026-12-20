@@ -1,10 +1,13 @@
 ---
 id: TASK-75188
-title: 'bosstriplog: one rate-limited info line per boss-run emergency trip held by bossTripHeld'
-status: Proposed
+title: >-
+  bosstriplog: one rate-limited info line per boss-run emergency trip held by
+  bossTripHeld
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T22:29:00Z'
+updated_date: '2026-12-20T23:22:00Z'
 labels:
   - bot
   - bot-fix
