@@ -1,10 +1,13 @@
 ---
 id: TASK-75176
-title: 'srclaims: rewrite the ScenarioRunner text to the smallest honest claim (the PR body) and list the hash gaps'
-status: Proposed
+title: >-
+  srclaims: rewrite the ScenarioRunner text to the smallest honest claim (the PR
+  body) and list the hash gaps
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T16:28:00Z'
+updated_date: '2026-12-20T17:20:00Z'
 labels:
   - docs
   - chore
