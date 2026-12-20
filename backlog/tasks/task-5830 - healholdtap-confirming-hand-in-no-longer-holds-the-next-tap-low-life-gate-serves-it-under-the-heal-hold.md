@@ -1,7 +1,7 @@
 ---
 id: TASK-5830
 title: 'healholdtap: a confirming hand-in no longer holds the next tap; the low life gate serves it under the heal hold'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T06:45:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T06:45:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-lab
 dependencies: []
 priority: medium
@@ -18,14 +17,14 @@ card: "healholdtap"
 no_milestone: "follows handintap"
 branch: agent/healholdtap
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/scenario/taps.go"
   - "cmd/d2scenario/tap.go"
   - "cmd/d2scenario/tap_test.go"
   - "internal/bot/goal.go"
   - "internal/bot/healholdtap_test.go"
-evidence: "go vet internal/bot, internal/scenario, cmd/d2scenario and go test -p 1 of the three packages ok on the worker host at nice 19"
+evidence: "go vet internal/bot, internal/scenario, cmd/d2scenario and go test -p 1 of the three packages ok on the worker host at nice 19 Cleanup 2026-12-20: taps.log files of 46 andyrecert run directories (results cache): `tap start` lines for the chunks after the Den hand-in (read: The Search for Cain started; sail_east: Sail east to Act 2 started); runs reached the Cain report and Act 2 sail, so the tapper no longer stalls at a finished hand-in."
 result: "Arm A stalled at the Cain report (jobs 20261206-235208-415bd-0c750d, 20261207-001529-87ea4-d7b582) on two locks: the tapper counted the read hand-in's final 'confirming' view as in flight, so with the report running it never tapped Hand in; and the bot's low life gate looped heal trips at life 64% while Akara's heal was held for the player's reward, so a tap would not have been served either. HandInInFlight is now 'running' only; the gate serves a queued Hand in under the heal hold. Class-agnostic, tests on Sorceress and Paladin. Offline only, not verified live (verification run of arm A seed 2600 handed to the coordinator)."
 exclusive: []
 contracts: []

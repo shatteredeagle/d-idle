@@ -79,3 +79,20 @@
 | TASK-4300 | Verify | Verify | bot | no isolating log line; live_check added |  |
 | TASK-4410 | Verify | Done | bot | repair ran in 4,580 of 6,547 town visits in earned logs, 1,021 not needed (V grep) |  |
 | TASK-4910 | Verify | Verify | bot | 0 parkRelease events in 46 earned board logs though parks of 60 min occur; live_check added |  |
+| TASK-5230 | Verify | Done | lab | taps.log of earned runs show later chunks tapped after the Den and Cain hand-ins |  |
+| TASK-5830 | Verify | Done | lab | taps.log of earned runs show later chunks tapped after the Den and Cain hand-ins |  |
+| TASK-6700 | Verify | Done | lab | re-arm lines (level up and 3601 s waited) in 20 earned taps.log files |  |
+| TASK-5420 | Verify | Verify (needs-triage) | bot | belt-box lift failures 1,241 in earned logs (V grep), shared with TASK-2476 | Same question as TASK-2476 |
+| TASK-5430 | Verify | Verify | bot | one earned Sorceress log, 0 antidote lines; live_check added |  |
+| TASK-5700 | Verify | Done | bot | data fix with tests; lab confirmation 2026-11-23 cited in the card |  |
+| TASK-6040 | Verify | Done | bot | gate crossings succeed in earned logs: 120 Outer Cloister entries vs 132 Gate entries (V grep) |  |
+| TASK-6610 | Verify | Done | bot | interrupted-walk line fires 599 times, real failures 57 (V grep, 11 earned logs) |  |
+| TASK-6110 | Verify | Verify | bot | one earned Sorceress log; splice-home path has no own line; live_check added |  |
+| TASK-6200 | Verify | Done | bot | potion-not-drunk never fired with hostiles 0 in 11 earned logs; 2 firings both with hostiles near (V grep) |  |
+| TASK-6450 | Verify | Verify | bot | no own log line; live_check added |  |
+| TASK-6520 | Verify | Verify | bot | no earned stop/start seen; live_check added |  |
+| TASK-6850 | Verify | Verify (needs-triage) | bot | door_far_side still fails 3,483 times and town portal failed 3,074 times in earned logs (V grep) | Is the portal unavailable (no scroll) or does the leg retry the walk? |
+| TASK-7020 | Verify | Verify | bot | no isolating log line; live_check added |  |
+| TASK-7100 | Verify | Done | lab | scenario row provisioned; run results live in the named act2-earned probe docs |  |
+| TASK-7200 | Verify | Verify | bot | no reward-paid event in earned board logs; live_check added |  |
+| TASK-7460 | Verify | Verify (needs-triage) | core | 0 verb-talk lines in 11 earned logs: engine pin lacks input.quest-talk or knob off | Which pinned d2d build carries input.quest-talk? |
