@@ -46,3 +46,13 @@ Inputs read: AGENTS.md (Freeze), docs/backlog-howto.md, tools/backlog/check.py, 
 | TASK-1301 | Proposed | Deferred | parked | skill proof, Barbarian: third-class freeze (V) | |
 | TASK-1302 | Proposed | Deferred | parked | skill proof, Druid: third-class freeze (V) | |
 | TASK-1303 | Proposed | Deferred | parked | skill proof, Druid: third-class freeze (V) | |
+| TASK-1304 | Proposed | Deferred | parked | skill proof, Druid: third-class freeze (V) | |
+| TASK-1305 | Proposed | Deferred | parked | skill proof, Necromancer: third-class freeze (V) | |
+| TASK-1306 | Proposed | Deferred | parked | skill proof, Necromancer: third-class freeze (V) | |
+| TASK-1307 | Proposed | Deferred | parked | skill proof, Necromancer: third-class freeze (V) | |
+| TASK-1308 | Proposed | Deferred | parked | skill proof, Necromancer: third-class freeze (V) | |
+| TASK-1309 | Proposed | Proposed | later | Paladin, our own build, after TASK-1291/1292 (V) | |
+| TASK-1310 | Proposed | Proposed | later | Paladin, our own build, after TASK-1291/1292 (V) | |
+| TASK-1311 | Proposed | Proposed | later | Sorceress, our own build, after TASK-1292 (V) | |
+| TASK-1312 | Proposed | Proposed | later | Sorceress, our own build, after TASK-1292 (V) | |
+| TASK-1313 | Proposed | Proposed | later | Sorceress, our own build, after TASK-1292 (V) | |
