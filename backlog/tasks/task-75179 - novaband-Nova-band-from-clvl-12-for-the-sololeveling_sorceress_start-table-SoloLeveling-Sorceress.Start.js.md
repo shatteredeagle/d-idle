@@ -19,12 +19,14 @@ lane: next
 ship: on
 evidence: "go test -count=1 -p 1 ./internal/combat ./internal/plandata ./internal/agency ./internal/bot ok; Andariel lowest lifePct per attempt (baseline RK6172C: 100 in about 20 of 44 runs, best 66) and 'combat out of mana: backing off' per attempt (baseline 0-221)"
 verified: U
-result: "merged, not verified live (live arm = seeds 6178+, lane-lab, AC 6). New profile sorceress/lightning_nova (copy of lightning, Nova band from clvl 12 requires Nova, Nova on f5 instead of Chain Lightning, no keepPrimary economy block because economy_test.go pins keepPrimary to build lightning/blizzard and is outside owns); the table points combat at it. Golden diff: only sololeveling_sorceress_start rows clvl 12-30 changed (Nova first). Planner shadow (ad-hoc test, not committed): agree=true plan=profile=Nova at clvl 12/14/16/18; mana_starved still raised (Nova 28.8-40.4 mana/s against sustain 4.7-5.3 at 25 energy): expected, the out-of-mana backoff is the guard. Stage line, pull-hold, restock-visit and hazard abort not touched. d2-sme: V SoloLeveling Start spends CB 4, TK 1, Frost Nova 1, Static 4, Nova 7 (cum Nova clvl12=1, 14=3, 16=5, 18=7); V our arena 0 of 8 at clvl 18 ran WITHOUT the Nova band; V their merc is an Act 2 Holy Freeze merc; J Nova 1-3 points ~10-40 dmg, 15-21 mana, ~6 casts from 117 mana (mana-starved); U Static Field floor on Normal bosses, Andariel Normal resists."
+result: "merged, not verified live (live arm = seeds 6178+, lane-lab, AC 6). New profile sorceress/lightning_nova (copy of lightning, Nova band from clvl 12 requires Nova, Nova on f5 instead of Chain Lightning, economy.keepPrimary kept so the only behaviour change is the Nova band; owns widened by the coordinator to internal/combat/economy_test.go (one line: lightning_nova in the keepPrimary pin) and release/gates.json (config_hash 385db08577b8 to fc669978a298, via effcfg --app)); the table points combat at it. Golden diff: only sololeveling_sorceress_start rows clvl 12-30 changed (Nova first). Planner shadow (ad-hoc test, not committed): agree=true plan=profile=Nova at clvl 12/14/16/18; mana_starved still raised (Nova 28.8-40.4 mana/s against sustain 4.7-5.3 at 25 energy): expected, the out-of-mana backoff is the guard. Stage line, pull-hold, restock-visit and hazard abort not touched. d2-sme: V SoloLeveling Start spends CB 4, TK 1, Frost Nova 1, Static 4, Nova 7 (cum Nova clvl12=1, 14=3, 16=5, 18=7); V our arena 0 of 8 at clvl 18 ran WITHOUT the Nova band; V their merc is an Act 2 Holy Freeze merc; J Nova 1-3 points ~10-40 dmg, 15-21 mana, ~6 casts from 117 mana (mana-starved); U Static Field floor on Normal bosses, Andariel Normal resists."
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/plandata/build-sololeveling_sorceress_start.json"
   - "internal/combat/testdata/tablerotations.golden.txt"
   - "internal/combat/novaband_test.go"
+  - "internal/combat/economy_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
