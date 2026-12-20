@@ -56,7 +56,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-21 Bot core and arbiter | 217 | 128 | 1 | 0 | 78 | 0 | 7 | 59% | 2026-12-19 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
-| m-23 Lab ops and tooling | 82 | 55 | 0 | 0 | 22 | 0 | 5 | 67% | 2026-12-19 | 10 | TASK-75045 d2botreprof, TASK-75151 laneworker, TASK-745 mgonejob |
+| m-23 Lab ops and tooling | 82 | 55 | 0 | 0 | 23 | 0 | 4 | 67% | 2026-12-19 | 10 | TASK-75045 d2botreprof, TASK-745 mgonejob, TASK-1811 ciwinfix |
 | m-24 Research and reviews | 103 | 88 | 0 | 0 | 13 | 0 | 1 | 85% | 2026-12-19 | 7 | TASK-75146 dxreframe |
 | (none) no milestone | 1197 | 704 | 4 | 0 | 414 | 0 | 75 | 59% | 2026-12-18 | 209 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 21 | 0 | 6 | 75% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |

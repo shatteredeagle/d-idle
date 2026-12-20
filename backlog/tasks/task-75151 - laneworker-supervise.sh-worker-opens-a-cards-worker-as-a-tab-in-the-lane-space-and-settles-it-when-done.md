@@ -1,10 +1,13 @@
 ---
 id: TASK-75151
-title: 'laneworker: supervise.sh worker opens a card''s worker as a tab in the lane space and settles it when done'
-status: Proposed
+title: >-
+  laneworker: supervise.sh worker opens a card's worker as a tab in the lane
+  space and settles it when done
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:07:00Z'
+updated_date: '2026-12-20T06:30:00Z'
 labels:
   - ops
   - feature
