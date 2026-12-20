@@ -1,10 +1,13 @@
 ---
 id: TASK-75177
-title: 't6stretch5: stretched T6 (60000 ticks, autoloot on) on current main, six runs, committed tree only'
-status: Proposed
+title: >-
+  t6stretch5: stretched T6 (60000 ticks, autoloot on) on current main, six runs,
+  committed tree only
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T16:28:00Z'
+updated_date: '2026-12-20T23:28:00Z'
 labels:
   - d2d
   - d2d-measure
