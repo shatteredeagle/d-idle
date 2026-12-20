@@ -198,6 +198,8 @@
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
+| brokefarm | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/admission.go`<br>`internal/bot/leveling.go`<br>`internal/admit`<br>`internal/plandata/admission.json` | - |
+| tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -254,6 +256,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c5762f970 12-20 00:12 `Merge agent/board-1220a: Merge branch 'main' into board-1220a` (board-1220a)
+- 268225cc6 12-20 00:11 `Merge branch 'main' into board-1220a` (-)
 - e8abbfb4e 12-19 23:58 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
 - 5dc75c25b 12-19 23:57 `Merge branch 'main' into dxshipcheck` (-)
 - 57ba26d1b 12-19 23:42 `Merge agent/lanewatch: Merge branch 'main' into lanewatch` (lanewatch)
@@ -262,6 +266,4 @@
 - a62d387a9 12-19 23:31 `Merge branch 'main' into drvspike` (-)
 - fdbf9095d 12-19 23:14 `Merge agent/runendfreeze: Merge branch 'main' into runendfreeze` (runendfreeze)
 - 5877d0865 12-19 23:12 `Merge branch 'main' into runendfreeze` (-)
-- 0c19d4648 12-19 22:58 `Merge agent/dxwirepins: Merge branch 'main' into dxwirepins` (dxwirepins)
-- 927b0fddb 12-19 22:57 `Merge branch 'main' into dxwirepins` (-)
 <!-- statusgen:end -->

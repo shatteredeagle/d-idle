@@ -326,12 +326,16 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+internal/admit  credit-runner  brokefarm
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/admission.go  credit-runner  brokefarm
+internal/bot/earlyroute.go  credit-runner  brokefarm
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/leveling.go  credit-runner  brokefarm
 internal/bot/loop.go  credit-runner  guardreg
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -351,6 +355,9 @@ internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
+internal/bot/tripcap.go  credit-runner  tripworth
+internal/bot/tripreturn.go  credit-runner  tripworth
+internal/bot/triptrigger_test.go  credit-runner  tripworth
 internal/buildfile/sorcatk_test.go  credit-runner  sorcstatic
 internal/combat/  credit-runner  dlv-cleanup
 internal/combat/  credit-runner  missilekind
@@ -408,6 +415,7 @@ internal/loot/potionplan.go  credit-runner  potpack
 internal/merc  credit-runner  stage2
 internal/merc/  credit-runner  mercplayer
 internal/plandata/  credit-runner  necrodefault
+internal/plandata/admission.json  credit-runner  brokefarm
 internal/plandata/build-sorceress_normal30_atk.json  credit-runner  sorcstatic
 internal/power/  credit-runner  dlv-cleanup
 internal/quest/baaldone.go  credit-runner  mercplayer
@@ -417,6 +425,7 @@ internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/task/  credit-runner  mercplayer
+internal/town  credit-runner  tripworth
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rewardhold.go  credit-runner  cainfix4
