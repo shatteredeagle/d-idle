@@ -1,7 +1,7 @@
 ---
 id: TASK-16
 title: "m2-roam: leave empty areas, roam toward unexplored tiles"
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-04T00:00:00Z'
@@ -29,14 +29,13 @@ exclusive:
   - "soak-slot:3"
 branch: "agent/m2-roam"
 agent: "m2-roam"
-result: ""
+result: "obsolete: the behaviour is on main: emptyAreaLeave in internal/bot/goal.go (EmptyAreaSec, internal/bot/config.go) leaves an empty area, and internal/nav/roam.go makes coverage points toward unexplored ground (tyrbot 07b6247284); this card's branch never ran. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark)."
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/m2-roam"
 contracts: ["proposed/m2-roam"]
-lane: parked
-lane_note: "status Deferred (no result line)"
+evidence: "internal/bot/goal.go emptyAreaLeave; commit 07b6247284"
 ---
 
 ## Description

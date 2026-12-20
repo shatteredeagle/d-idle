@@ -1,7 +1,7 @@
 ---
 id: TASK-21
 title: 't0-slice: wire T0 decision points into combat with the untrained default'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-05T00:00:00Z'
@@ -34,15 +34,14 @@ owns:
 exclusive: []
 branch: "agent/t0-slice"
 agent: "t0-slice"
-result: "Phase A (offline, branch agent/t0slice, flag ladder.enabled default 0): glue package internal/ladder, call sites in internal/town (repairDue, tpBuyAllowed) and bot.EnableLadder, golden parity tests, refusal witnesses, 5 profiles x 2 builds, 30 random scripts, T0 drill group in cmd/d2drill on a fake lab. Wired t1.repair and t1.tp.lost; NO T0 point passed parity (t0.retreat.drink refused with a witness, t0.retreat.repeat has no legacy test), so AC 1 and 2 are NOT met for T0 and the drill is a town drill. Not verified live (phase B: docs/probes/t0drill.md). Phase A2 (agent/t0slice2): internal/ladder now uses the public decide API (AskWithDefault with the legacy answer as the untrained default, Subscribe/Event.Info, decide.KnownProfiles/Holdout/NewProfile; no profile copy); wired t1.return, t1.town.trigger and t1.restock behind ladder.enabled in addition to t1.repair and t1.tp.lost (5 points, all T1 town points; parity grids 4848, 12006, 280, 1080, 12006 states, none refused). t0.retreat.drink, t0.area.toohard, t0.unique.fight and t2.mercenary wait for Track 2b. See docs/t0-slice.md. Phase A3 (agent/t0slice3): wired t0.retreat.drink (combat abortFight), t0.unique.fight (combat preEngage), t0.area.toohard (bot towerWhy, tower guard) and t2.mercenary (bot askMerc, veto only) behind ladder.enabled; grids 19200, 9600, 1440, 54018 states, none refused; AC 1 met offline for all nine points (legacy answer untrained, ladder-off tests unchanged); AC 2 and 3 are NOT met: the drill gets an optional fight-time hook, only the fake lab implements it, the live lab does not. Not verified live."
+result: "obsolete: T0 decision points are withdrawn by ADR 0034 (no live questions, ladder.cards 0) and ADR 0036; ladder.enabled is a by_design mode switch (data/darklaunch/ladder.enabled.json, TASK-1266); phase B live drill is moot. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: Phase A (offline, branch agent/t0slice, flag ladder.enabled default 0): glue package internal/ladder, call sites in internal/town (repairDue, tpBuyAllowed) and bot.EnableLadder, golden parity tests, refusal witnesses, 5 profiles x 2 builds, 30 random scripts, T0 drill group in cmd/d2drill on a fake lab. Wired t1.repair and t1.tp.lost; NO T0 point passed parity (t0.retreat.drink refused with a witness, t0.retreat.repeat has no legacy test), so AC 1 and 2 are NOT met for T0 and the drill is a town drill. Not verified live (phase B: docs/probes/t0drill.md). Phase A2 (agent/t0slice2): internal/ladder now uses the public decide API (AskWithDefault with the legacy answer as the untrained default, Subscribe/Event.Info, decide.KnownProfiles/Holdout/NewProfile; no profile copy); wired t1.return, t1.town.trigger and t1.restock behind ladder.enabled in addition to t1.repair and t1.tp.lost (5 points, all T1 town points; parity grids 4848, 12006, 280, 1080, 12006 states, none refused). t0.retreat.drink, t0.area.toohard, t0.unique.fight and t2.mercenary wait for Track 2b. See docs/t0-slice.md. Phase A3 (agent/t0slice3): wired t0.retreat.drink (combat abortFight), t0.unique.fight (combat preEngage), t0.area.toohard (bot towerWhy, tower guard) and t2.mercenary (bot askMerc, veto only) behind ladder.enabled; grids 19200, 9600, 1440, 54018 states, none refused; AC 1 met offline for all nine points (legacy answer untrained, ladder-off tests unchanged); AC 2 and 3 are NOT met: the drill gets an optional fight-time hook, only the fake lab implements it, the live lab does not. Not verified live."
 live: "not run (phase B pending; a d2-live agent runs docs/probes/t0drill.md after the Gate 2 g2d runs end)"
 merge_hash: ""
 overlap: "internal/bot/runner.go, task.go and internal/resource are owned by open cards task-10, task-11, task-18: sequence the hook after them or add it as a new file with one call line."
 source: "grill 0005 outcome (docs/grills/0005-automation-ladder/outcome.md), ADR 0016 item 24"
 contracts: ["combat-loop","bot-loop"]
 next: "tier order: after T4/Gate A cards per ADR 0016"
-lane: parked
-lane_note: "status Deferred (Phase A (offline, branch agent/t0slice, flag ladder.enabled)"
+evidence: "docs/adr/0034-no-live-questions.md; data/darklaunch/ladder.enabled.json"
 ---
 
 ## Description

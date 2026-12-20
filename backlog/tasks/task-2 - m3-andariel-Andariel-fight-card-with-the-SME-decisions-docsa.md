@@ -1,7 +1,7 @@
 ---
 id: TASK-2
 title: "m3-andariel: Andariel fight card with the SME decisions (docs/andarielsme.md)"
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-04T00:00:00Z'
@@ -26,14 +26,13 @@ exclusive:
   - "soak-slot:3"
 branch: "agent/m3-andariel"
 agent: "m3-andariel"
-result: "research note only (agent andychain, no fight run): docs/research/andariel-chain-needs.md; effective Andariel floor is 20 without a merc (route guard), SME says 18 with merc and 21 without"
+result: "obsolete: the Andariel fight is carried by the SoloLeveling-aligned setup (Andariel kit, kit gates, staged retreat) that killed Andariel earned on pin 6c033f5d1 (docs/decisions.md record of 2026-12-17) and by epic TASK-936; the research note docs/research/andariel-chain-needs.md stays. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: research note only (agent andychain, no fight run): docs/research/andariel-chain-needs.md; effective Andariel floor is 20 without a merc (route guard), SME says 18 with merc and 21 without"
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/m3-andariel"
 contracts: ["proposed/m3-andariel"]
-lane: parked
-lane_note: "status Deferred (research note only (agent andychain, no fight run): docs/res)"
+evidence: "docs/probes/earned-andariel-f6140-2026-12-18.md; docs/decisions.md 2026-12-17 SoloLeveling record"
 ---
 
 ## Description

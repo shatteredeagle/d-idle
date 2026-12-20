@@ -1,7 +1,7 @@
 ---
 id: TASK-36
 title: 't0fight: engineered drill for a fight-time question and a learned answer'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-06T16:02:00Z'
@@ -25,8 +25,8 @@ owns:
   - "cmd/d2drill/t0fight_lab.go"
 exclusive: []
 contracts: []
-lane: parked
-lane_note: "status Deferred (no result line)"
+result: "obsolete: a fight-time question drill with a learned answer belongs to the decision-point model that ADR 0034 withdrew (no live questions, learned-from-answers dropped, ladder.cards 0); automation is earned per ADR 0036 (docs/automation-unlocks.md). No work was done. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark)."
+evidence: "docs/adr/0034-no-live-questions.md; docs/adr/0036-idle-vs-play-balance.md"
 ---
 
 ## Description

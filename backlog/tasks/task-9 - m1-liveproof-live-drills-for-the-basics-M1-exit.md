@@ -1,7 +1,7 @@
 ---
 id: TASK-9
 title: 'm1-liveproof: live drills for the basics; M1 exit'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-04T00:00:00Z'
@@ -28,14 +28,13 @@ exclusive:
   - "soak-slot:0"
 branch: "agent/drills"
 agent: "drills"
-result: "D0+D1 live 2026-10-31 (docs/probes/drills): P7a PASS (engine auto-belts a ground potion; same kind goes above in its column, new kind lowest free column), P7 PASS on end state (belt gets both, pickit KEEPs, but the looter reports picked 0: bookkeeping on d2d), P1 FAIL (F8 reproduced: lowest-free-box fill puts hp in mp columns), P2 PASS (5 belt types, reader boxes = engine boxes: 8/8/12/12/16), P3 PASS; BLOCKED P1s (click modifier verb) and P3m (merc cheats); each drill twice, identical, also across two processes; P35 gate live-tested (D0). Not verified live: nothing of D3 to D9 (since run by DRILLS3). 2026-10-31 DRILLS2: D1 rerun after the primitive fixes all PASS (P1 hp/mp columns right, P7 picked 2, P1s PASS with the click modifier verb, P2, P3; P3m BLOCKED); D2 (docs/probes/drills/2026-10-31-d2.txt): portal verb PASS (D2.a one click one portal one source, D2.a2 object 8 ticks after the click vs trace about 7, D2.b empty tome no click, D2.c scroll beside empty tome, D2.e busy waits, D2.h one pair), FAIL D2.t and D2.g (no portal walk-in works in the lockstep lab, W1 in docs/probes/drills/README.md), BLOCKED D2.d (needs debug hit) and D2.f (needs a working walk-in); P12 P14 P23 not yet drilled. 2026-10-31 DRILLS3: D3 to D9, D2.d/D2.d3 and the hover audit H run live on the lab binary with the test cheats, each drill twice, P35 gate around each (docs/probes/drills/2026-10-31-{d3,d4,d5,d6,d7,d8,d9,d2d,h}.txt, README section DRILLS3, hover-audit.md): PASS P4 P5-items P6 P8 P9 P12 P14 P15 P16 P17 P18-revive P22 P24 P26 P28 P30 P31 P32 P33 P34, FAIL P5 gold deposit, hover audit FAIL on field objects and on the merc claim/revive path under lockstep; BLOCKED P13 P18-claim P19 P20 P21 P25 P27 P29 P36 and the merc drink with the missing pieces named in the README. The card stays open: those pieces and the basics-audit update (3.1) remain.\" Status sync 2026-11-07: stays Deferred; the drift D line is a false positive (the merge was the drills D0+D1, the card is not finished)."
+result: "obsolete: the M1 exit is history: tier order (ADR 0016) replaced the M milestones and basics are proven by Proving Ground scenarios (ADR 0020); the D0+D1 live results stay in docs/probes/drills. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: D0+D1 live 2026-10-31 (docs/probes/drills): P7a PASS (engine auto-belts a ground potion; same kind goes above in its column, new kind lowest free column), P7 PASS on end state (belt gets both, pickit KEEPs, but the looter reports picked 0: bookkeeping on d2d), P1 FAIL (F8 reproduced: lowest-free-box fill puts hp in mp columns), P2 PASS (5 belt types, reader boxes = engine boxes: 8/8/12/12/16), P3 PASS; BLOCKED P1s (click modifier verb) and P3m (merc cheats); each drill twice, identical, also across two processes; P35 gate live-tested (D0). Not verified live: nothing of D3 to D9 (since run by DRILLS3). 2026-10-31 DRILLS2: D1 rerun after the primitive fixes all PASS (P1 hp/mp columns right, P7 picked 2, P1s PASS with the click modifier verb, P2, P3; P3m BLOCKED); D2 (docs/probes/drills/2026-10-31-d2.txt): portal verb PASS (D2.a one click one portal one source, D2.a2 object 8 ticks after the click vs trace about 7, D2.b empty tome no click, D2.c scroll beside empty tome, D2.e busy waits, D2.h one pair), FAIL D2.t and D2.g (no portal walk-in works in the lockstep lab, W1 in docs/probes/drills/README.md), BLOCKED D2.d (needs debug hit) and D2.f (needs a working walk-in); P12 P14 P23 not yet drilled. 2026-10-31 DRILLS3: D3 to D9, D2.d/D2.d3 and the hover audit H run live on the lab binary with the test cheats, each drill twice, P35 gate around each (docs/probes/drills/2026-10-31-{d3,d4,d5,d6,d7,d8,d9,d2d,h}.txt, README section DRILLS3, hover-audit.md): PASS P4 P5-items P6 P8 P9 P12 P14 P15 P16 P17 P18-revive P22 P24 P26 P28 P30 P31 P32 P33 P34, FAIL P5 gold deposit, hover audit FAIL on field objects and on the merc claim/revive path under lockstep; BLOCKED P13 P18-claim P19 P20 P21 P25 P27 P29 P36 and the merc drink with the missing pieces named in the README. The card stays open: those pieces and the basics-audit update (3.1) remain.\\' Status sync 2026-11-07: stays Deferred; the drift D line is a false positive (the merge was the drills D0+D1, the card is not finished)."
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/m1-liveproof"
 contracts: ["proposed/m1-liveproof"]
-lane: parked
-lane_note: "status Deferred (D0+D1 live 2026-10-31 (docs/probes/drills): P7a PASS (engine)"
+evidence: "docs/decisions.md Current truth, Ranking work and Proving Ground bullets; docs/probes/drills"
 ---
 
 ## Description

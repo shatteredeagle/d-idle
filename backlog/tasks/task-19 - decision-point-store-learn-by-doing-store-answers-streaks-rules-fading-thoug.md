@@ -1,7 +1,7 @@
 ---
 id: TASK-19
 title: "decision-point-store: learn-by-doing store: answers, streaks, rules, fading thoughts"
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-05T00:00:00Z'
@@ -26,15 +26,14 @@ owns:
 exclusive: []
 branch: "agent/decision-point-store"
 agent: "decision-point-store"
-result: "dpgaps (offline tested, not live): store behaviours (banked skips, LateAnswer, confirm blocks asks), catalogue v2 with migration, default-parity 1168 match / 0 mismatch / 192 band-interior splits in 4 points (gate #4 stays open), public Profiles, Thought and AskWithDefault API; see docs/research/decision-point-store-notes.md"
+result: "obsolete: ADR 0034 (2026-12-05) withdrew learned-from-answers as the hook (ladder.cards ships 0) and ADR 0036 replaced it with earned automation unlocks (docs/automation-unlocks.md); the offline store in internal/decide stays as merged code. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: dpgaps (offline tested, not live): store behaviours (banked skips, LateAnswer, confirm blocks asks), catalogue v2 with migration, default-parity 1168 match / 0 mismatch / 192 band-interior splits in 4 points (gate #4 stays open), public Profiles, Thought and AskWithDefault API; see docs/research/decision-point-store-notes.md"
 live: ""
 merge_hash: ""
 overlap: "New package internal/decide; no overlap with open cards. The call sites in internal/bot, internal/town, internal/combat belong to t0-slice."
 source: "grill 0005 outcome (docs/grills/0005-automation-ladder/outcome.md), ADR 0016 item 24"
 contracts: ["bot-loop"]
 next: "tier order: after T4/Gate A cards per ADR 0016"
-lane: parked
-lane_note: "status Deferred (dpgaps (offline tested, not live): store behaviours (banked)"
+evidence: "docs/adr/0034-no-live-questions.md; docs/adr/0036-idle-vs-play-balance.md"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-4
 title: "gameexe-retire-soak: game.exe validation paths; becomes the Gate A card"
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-04T00:00:00Z'
@@ -20,13 +20,12 @@ owns:
 exclusive: []
 branch: "agent/gameexe-retire-soak"
 agent: "gameexe-retire-soak"
-result: ""
+result: "obsolete: ADR 0023 (2026-11-19) ends planning to play on game.exe; game.exe is the oracle only, so no retire soak is left to run. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark)."
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/gameexe-retire-soak"
-lane: parked
-lane_note: "status Deferred (no result line)"
+evidence: "docs/adr/0023-fidelity-by-rule-differentials.md; docs/decisions.md Current truth, Backends bullet"
 ---
 
 ## Description
