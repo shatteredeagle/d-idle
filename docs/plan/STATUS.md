@@ -170,10 +170,6 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
-| dxverbmap | proposed | - | `data/d2dverbs/verbs.json`<br>`internal/d2dctl/verbmap_test.go` | - |
-| dxwirepin1 | proposed | - | `internal/d2dctl/wire_lockstep_test.go`<br>`internal/d2dctl/testdata/wire/lockstep.txt` | - |
-| dxstepper | proposed | - | `internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`internal/d2denv/env.go`<br>`internal/d2denv/freeze.go`<br>`internal/d2dcombat/rig.go` | - |
-| dxtoolsweep | proposed | - | `docs/probes/dx-toolsweep.md` | - |
 | dxwirepin2 | proposed | - | `internal/d2dctl/wire_reads_test.go`<br>`internal/d2dctl/testdata/wire/reads.txt` | - |
 | dxwirepin3 | proposed | - | `internal/d2dctl/wire_input_test.go`<br>`internal/d2dctl/testdata/wire/input.txt` | - |
 | dxwirepin4 | proposed | - | `internal/d2dctl/wire_vault_test.go`<br>`internal/d2dctl/testdata/wire/vault.txt` | - |
@@ -197,6 +193,21 @@
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
+| retrycaplab | queued | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
+| lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
+| laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
+| drvspike | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/client_test.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`docs/probes/drvspike.md` | - |
+| ticksync1 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dinput/pacer.go` | - |
+| drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
+| guardreg | proposed | - | `internal/bot/loop.go`<br>`internal/bot/loop_test.go` | - |
+| bosstry | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
+| brokeboard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
+| waitpoll | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go` | - |
+| yieldclock | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/yield.go` | - |
+| featsread | proposed | - | `cmd/d2bot/automation.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/automation_test.go` | - |
+| shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
+| d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
+| tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -253,14 +264,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 1cd993da5 12-19 13:48 `Merge agent/board-1219c: board: cards drvproto, dxreframe` (board-1219c)
-- 24d8e3c3b 12-19 13:37 `Merge agent/dxwirepin1: Merge branch 'main' into dxwirepin1` (dxwirepin1)
-- bbebd56a1 12-19 13:36 `Merge branch 'main' into dxwirepin1` (-)
-- 7fef5d65b 12-19 13:21 `Merge agent/dxcards: Merge branch 'main' into dxcards` (dxcards)
-- ea7becc54 12-19 13:19 `Merge branch 'main' into dxcards` (-)
-- 586a47227 12-19 13:08 `Merge agent/sctail: Merge branch 'main' into sctail` (sctail)
-- 24c1a67de 12-19 13:07 `Merge branch 'main' into sctail` (-)
-- a63a312d8 12-19 12:40 `Merge agent/srr3levels: Merge branch 'main' into srr3levels` (srr3levels)
-- f12de5d99 12-19 12:39 `Merge branch 'main' into srr3levels` (-)
-- 5fe80915f 12-19 12:25 `Merge agent/srsessiontick: Merge branch 'main' into srsessiontick` (srsessiontick)
+- b78c3ecc8 12-19 18:43 `Merge agent/t6stretch2: Merge branch 'main' into t6stretch2` (t6stretch2)
+- b22d6c772 12-19 18:42 `Merge branch 'main' into t6stretch2` (-)
+- 8e7e5eacf 12-19 18:25 `Merge agent/board-1219n: board: shipwire, d2botsock, tsdocs cards` (board-1219n)
+- 6ff44cf58 12-19 17:05 `Merge agent/board-1219l: board: waitpoll, yieldclock, featsread cards` (board-1219l)
+- 52b1107bb 12-19 16:32 `Merge agent/board-1219j: Merge branch 'main' into board-1219j` (board-1219j)
+- f257c7fb3 12-19 16:31 `Merge branch 'main' into board-1219j` (-)
+- ce2109e11 12-19 15:45 `Merge agent/dxstepper: Merge branch 'main' into dxstepper` (dxstepper)
+- bb40442f2 12-19 15:43 `Merge branch 'main' into dxstepper` (-)
+- 45a7b081b 12-19 15:29 `Merge agent/brokedead: Merge branch 'main' into brokedead` (brokedead)
+- 0daff670b 12-19 15:28 `Merge branch 'main' into brokedead` (-)
 <!-- statusgen:end -->

@@ -1,6 +1,9 @@
 package d2dinput
 
 import (
+	"context"
+	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -146,5 +149,130 @@ func TestPacerWatchManyWatchers(t *testing.T) {
 	p.Sleep(600 * time.Millisecond)
 	if len(order) != 1 || order[0] != "c" {
 		t.Fatalf("after stopping b: %v", order)
+	}
+}
+
+// fakeStepper is a scripted Stepper: a game clock that advances 40 ms per tick, restarts (game_ms back to 0) when the
+// tick counter reaches restartAt, and fails every step from failAt on. calls records the call order.
+type fakeStepper struct {
+	ms        int
+	ticks     int
+	restartAt int
+	failAt    int
+	calls     []string
+}
+
+func (f *fakeStepper) Clock(context.Context) (d2dctl.ClockInfo, error) {
+	f.calls = append(f.calls, "clock")
+	return d2dctl.ClockInfo{GameMS: f.ms, Lockstep: true}, nil
+}
+
+func (f *fakeStepper) Step(_ context.Context, n int) (d2dctl.ClockInfo, error) {
+	f.calls = append(f.calls, fmt.Sprintf("step %d", n))
+	if f.failAt > 0 && f.ticks >= f.failAt {
+		return d2dctl.ClockInfo{}, errors.New("channel down")
+	}
+	if f.restartAt > 0 && f.ticks == f.restartAt {
+		f.ms = 0
+	}
+	f.ticks += n
+	f.ms += n * 40
+	return d2dctl.ClockInfo{GameMS: f.ms, Lockstep: true}, nil
+}
+
+type event struct {
+	label string
+	at    time.Duration
+}
+
+// runScript drives one Pacer over a fixed script (every Sleep is 10 ticks, so no chunk size straddles the restart or
+// the failure) and returns the virtual time at each Sleep return, the callbacks and the wall waits.
+func runScript(t *testing.T, chunk int) (rets []time.Duration, evs []event, f *fakeStepper, p *Pacer, waits []time.Duration) {
+	t.Helper()
+	f = &fakeStepper{restartAt: 30, failAt: 60}
+	p = &Pacer{C: f, Chunk: chunk, sleep: func(d time.Duration) { waits = append(waits, d) }}
+	t0 := p.Now()
+	rel := func() time.Duration { return p.Now().Sub(t0) }
+	p.Watch(300*time.Millisecond, func() { evs = append(evs, event{"watch300", rel()}) })
+	p.Watch(1000*time.Millisecond, func() { evs = append(evs, event{"watch1000", rel()}) })
+	p.AfterGame(500*time.Millisecond, func() { evs = append(evs, event{"after500", rel()}) })
+	p.AfterGame(1700*time.Millisecond, func() { evs = append(evs, event{"after1700", rel()}) })
+	for range 7 { // sleeps 1..6 succeed (60 ticks, one restart at tick 30), the 7th hits the dead channel
+		p.Sleep(400 * time.Millisecond)
+		rets = append(rets, rel())
+	}
+	return
+}
+
+func TestPacerStepperChunkIndependence(t *testing.T) {
+	r1, e1, f1, p1, w1 := runScript(t, 1)
+	r50, e50, f50, p50, w50 := runScript(t, 50)
+
+	if fmt.Sprint(r1) != fmt.Sprint(r50) {
+		t.Fatalf("virtual time at Sleep return differs:\nchunk 1  %v\nchunk 50 %v", r1, r50)
+	}
+	// 6 ok sleeps of 400 ms, the restart at tick 30 must not lose time, the failed 7th advances by its full length.
+	if want := 7 * 400 * time.Millisecond; r1[len(r1)-1] != want {
+		t.Fatalf("final virtual time %v, want %v", r1[len(r1)-1], want)
+	}
+	// One-shot timers fire once each, in the same order, at most one Sleep chunk late. Watchers coalesce by design (at
+	// most once per step), so each chunk-50 firing must have a chunk-1 firing of the same watcher within the step it covered.
+	split := func(evs []event) (timers, watch []event) {
+		for _, e := range evs {
+			if e.label[0] == 'a' {
+				timers = append(timers, e)
+			} else {
+				watch = append(watch, e)
+			}
+		}
+		return
+	}
+	t1, w1e := split(e1)
+	t50, w50e := split(e50)
+	if len(t1) != 2 || len(t50) != 2 {
+		t.Fatalf("timers fired %v / %v", t1, t50)
+	}
+	for i := range t1 {
+		if late := t50[i].at - t1[i].at; t1[i].label != t50[i].label || late < 0 || late >= 400*time.Millisecond {
+			t.Fatalf("timer %d: chunk 1 %v, chunk 50 %v", i, t1[i], t50[i])
+		}
+	}
+	if len(w50e) == 0 || len(w50e) > len(w1e) {
+		t.Fatalf("watch firings chunk 1 %v, chunk 50 %v", w1e, w50e)
+	}
+	for _, w := range w50e {
+		ok := false
+		for _, v := range w1e {
+			if v.label == w.label && v.at <= w.at && w.at-v.at < 400*time.Millisecond {
+				ok = true
+			}
+		}
+		if !ok {
+			t.Fatalf("chunk-50 firing %v has no chunk-1 firing within one step: %v", w, w1e)
+		}
+	}
+
+	// error path: kept, first one wins, the wall wait equals the virtual time lost, and it is injected (no real sleep).
+	for _, p := range []*Pacer{p1, p50} {
+		if p.Err() == nil || p.Err().Error() != "channel down" {
+			t.Fatalf("err %v", p.Err())
+		}
+	}
+	if len(w1) != 1 || len(w50) != 1 || w1[0] != 400*time.Millisecond || w50[0] != 400*time.Millisecond {
+		t.Fatalf("waits %v %v", w1, w50)
+	}
+	s1, k1, _ := p1.Stats()
+	s50, k50, _ := p50.Stats()
+	if k1 != 60 || k50 != 60 || s1 != 61 || s50 != 7 {
+		t.Fatalf("steps/ticks chunk1 %d/%d chunk50 %d/%d", s1, k1, s50, k50)
+	}
+	// call order: one clock read first (sync), then only steps; chunk 1 steps 1 tick, chunk 50 steps the whole Sleep.
+	if f1.calls[0] != "clock" || f1.calls[1] != "step 1" || f50.calls[0] != "clock" || f50.calls[1] != "step 10" {
+		t.Fatalf("call order %v / %v", f1.calls[:3], f50.calls[:3])
+	}
+	for _, c := range f1.calls[1:] {
+		if c != "step 1" {
+			t.Fatalf("unexpected call %q", c)
+		}
 	}
 }

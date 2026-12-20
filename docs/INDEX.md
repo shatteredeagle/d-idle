@@ -1507,6 +1507,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
+- [dx-toolsweep.md](probes/dx-toolsweep.md): dx-toolsweep: every tool that opens the d2d control socket or builds d2d arguments itself (status: record of card dxtoolsweep (plan item 4, docs/research/devctl-exit-plan-2026-12-19.md section 5.1; owner...)
 - [earned-act1-baseline-2026-12-14.md](probes/earned-act1-baseline-2026-12-14.md): Earned Act 1 baseline, 2026-12-14 (fresh Paladin and Sorceress to Andariel)
 - [earned-andariel-f6140-2026-12-18.md](probes/earned-andariel-f6140-2026-12-18.md): First earned Paladin Andariel kill on the SoloLeveling-aligned pin (ARM F, seed 6140)
 - [earned-andariel-fixes-2026-12-17.md](probes/earned-andariel-fixes-2026-12-17.md): Earned Paladin Andariel seeds, stageretreat and gatekitwait, 12-16 drain (part 1 of 2) (status: part 1 of 2 (card earnedfixes, TASK-74614). Reads the 12-16 drain only; tonight's runs (Paladin spares...)
@@ -1868,6 +1869,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [sr-p5-t6-rerun.md](probes/sr-p5-t6-rerun.md): sr-p5 T6 re-run after lockstepalloc (status: current, 2026-12-18 (card srt6rerun, TASK-75083). Parent records: sr-p5-proof.md (T6 section, red),...)
 - [sr-p5-t6-rerun2.md](probes/sr-p5-t6-rerun2.md): sr-p5 T6 re-run 2 after lockstepalloc and lockstepclocks (status: current, 2026-12-19 (card srt6rerun2, TASK-75108). Follows sr-p5-t6-rerun.md (re-run 1, red) and...)
 - [sr-p5-t6-stretch.md](probes/sr-p5-t6-stretch.md): sr-p5 T6 stretch: 60,000 ticks, autoloot on, a wall-time delay, one core (status: current, 2026-12-19 (card t6stretch, TASK-75117; Fable review F1). Follows sr-p5-t6-rerun2.md (green at...)
+- [sr-p5-t6-stretch2.md](probes/sr-p5-t6-stretch2.md): sr-p5 T6 stretch 2: main plus journalfix and keytick, 60,000 ticks, autoloot on (status: current, 2026-12-19 (card t6stretch2, TASK-75159). Follows sr-p5-t6-stretch.md (first stretched T6, red in...)
 - [sr-r3-levels.md](probes/sr-r3-levels.md): sr-r3-levels: several outdoor levels with live rooms, walk order under ASLR (status: current, 2026-12-19 (card srr3levels, TASK-75116). Answers Fable review F3 / plan risk R3 (the Fable...)
 - [sr-sessiontick.md](probes/sr-sessiontick.md): sr-sessiontick: no K2 throw without a scenario; T5 through the socket (status: current, 2026-12-19 (card srsessiontick, TASK-75115). Fixes review finding F8 of...)
 - [sr-state-tokens.md](probes/sr-state-tokens.md): The wall-dependent tokens of the d2d `state` reply (status: current, 2026-12-19 (card statemask, TASK-75110, with journalloud TASK-75111 on the same branch). Answers...)
