@@ -198,6 +198,7 @@
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
 | t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
+| novaband | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/plandata/build-sololeveling_sorceress_start.json`<br>`internal/combat/testdata/tablerotations.golden.txt`<br>`internal/combat/novaband_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -254,6 +255,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 9cf0d9cdc 12-20 12:54 `Merge agent/board-1220d: board-1220d: card novaband` (board-1220d)
 - 81e7551c0 12-20 12:32 `Merge agent/board-1220c: board-1220c: lane_note for parked card` (board-1220c)
 - 2f4011416 12-20 12:14 `Merge agent/srclaims: Merge branch 'main' into srclaims` (srclaims)
 - 6d95266af 12-20 12:12 `Merge branch 'main' into srclaims` (-)
@@ -263,5 +265,4 @@
 - fb3c169d6 12-20 11:29 `Merge agent/forkgap: Merge branch 'main' into forkgap` (forkgap)
 - a10426134 12-20 11:28 `Merge branch 'main' into forkgap` (-)
 - 941177ade 12-20 11:20 `Merge agent/fbsr2: fbsr2: card for the second review` (fbsr2)
-- fda927dfc 12-20 01:35 `Merge agent/brokefarm: Merge branch 'main' into brokefarm` (brokefarm)
 <!-- statusgen:end -->
