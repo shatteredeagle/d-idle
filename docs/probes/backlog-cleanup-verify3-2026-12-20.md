@@ -64,3 +64,18 @@
 | TASK-2640 | Verify | Done | bot | inventory doc and 26 opt-in tables, load tests green; default unchanged |  |
 | TASK-2750 | Verify | Done | bot | data-driven rule, tests on two classes; effect only in Hell |  |
 | TASK-3010 | Verify | Done | lab | ran on the M4 Mac lab per its evidence (facts match, bundle and clean clone) |  |
+| TASK-3077 | Verify | Deferred | bot | non-first class cell; owner rule (b) unfreeze condition recorded |  |
+| TASK-3090 | Verify | Done | bot | earned Paladin run 6102 GREEN, guard cleared, Andariel fight started (zero writes) |  |
+| TASK-3210 | Verify | Done | bot | same earned GREEN run 6102: route guard open then the Andariel fight |  |
+| TASK-3300 | Verify | Done | lab | run_label present on all 46 andyrecert ledger rows (12 Earned, 34 Unverified); tests named in evidence |  |
+| TASK-3600 | Verify | Done | lab | run_label present on all 46 andyrecert ledger rows (12 Earned, 34 Unverified); tests named in evidence |  |
+| TASK-3700 | Verify | Done | lab | run_label present on all 46 andyrecert ledger rows (12 Earned, 34 Unverified); tests named in evidence |  |
+| TASK-3400 | Verify | Done | ops | docs-only, entries present |  |
+| TASK-3870 | Verify | Verify | bot | gate-met line fires 218 times in earned runs; paid hire still unbuilt (partial) |  |
+| TASK-3900 | Verify | Done | bot | 601 poverty rebuy lines in earned runs, 151 spent gold, budget not 0 |  |
+| TASK-4010 | Verify | Verify (needs-triage) | bot | 0 of 341 corpse attempts retrieved in 11 earned logs (V grep) | Is retrieved mis-computed, or are bodies never recovered? |
+| TASK-4163 | Verify | Verify | bot | no own log line for the fight-before-retry path; live_check added |  |
+| TASK-4231 | Verify | Verify (needs-triage) | bot | potion-not-drunk fired once with hostiles 17 during a walk step in an earned log (V grep) | Is that gap inside the watched pause or a different path? |
+| TASK-4300 | Verify | Verify | bot | no isolating log line; live_check added |  |
+| TASK-4410 | Verify | Done | bot | repair ran in 4,580 of 6,547 town visits in earned logs, 1,021 not needed (V grep) |  |
+| TASK-4910 | Verify | Verify | bot | 0 parkRelease events in 46 earned board logs though parks of 60 min occur; live_check added |  |

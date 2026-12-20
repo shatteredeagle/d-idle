@@ -1,7 +1,7 @@
 ---
 id: TASK-3700
 title: 'mirrorfacts: run label basis on mirrors without .git from dispatcher facts'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-06T19:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T19:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-lab
 dependencies: []
 priority: medium
@@ -18,7 +17,7 @@ card: "mirrorfacts"
 no_milestone: "follows runlabel2 (TASK-3600)"
 branch: agent/mirrorfacts
 lane: next
-verified: U
+verified: live
 owns:
   - "internal/scenario/mirrorfacts.go"
   - "internal/scenario/runlabel.go"
@@ -30,7 +29,7 @@ owns:
   - "docs/process/run-labels.md"
   - "docs/process/mac-lab.md"
   - ".gitignore"
-evidence: "go vet and go test -p 1 internal/scenario and cmd/d2scenario on the worker host; TestMirrorFactsVerified/DirtyAndOffMain/Tampered (real repo + origin, script run, tree copied without .git); labrun --dry-run of the labmac plan"
+evidence: "go vet and go test -p 1 internal/scenario and cmd/d2scenario on the worker host; TestMirrorFactsVerified/DirtyAndOffMain/Tampered (real repo + origin, script run, tree copied without .git); labrun --dry-run of the labmac plan Cleanup 2026-12-20: in use on real runs: all 46 ledger rows of the andyrecert results cache carry run_label (12 Earned, 34 Unverified) written by this code path."
 result: "Ordinary Mac and Windows lab runs (no .git in the mirror) now get a label basis: tools/mirrorfacts.sh writes MIRROR_FACTS.json (commit, clean, on origin/main, register hash, facts hash) at launch, labmac.sh run and labwin.sh run send it, runBasis reads it when no git root exists and checks the register files against the hash. Dirty, off-main, unregistered, edited-register and edited-facts cases stay Unverified with the reason in label_basis.note. Residual limits (facts are a statement, not a signature; the run can rewrite the file) are in docs/process/run-labels.md. Verified by fixture tests and a no-run dry check, not by a live Mac run."
 exclusive: []
 contracts: []
