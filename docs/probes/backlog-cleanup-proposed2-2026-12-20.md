@@ -4,7 +4,7 @@
 
 | TASK | old | new | lane | reason + evidence | open question |
 |---|---|---|---|---|---|
-| TASK-2231 | Proposed | Deferred | lane-bot, parked | Act 2 merc hire wiring; pure plan internal/merc/auraplan.go merged, unwired (V); waits for earned Act 2 (S) | |
+| TASK-2231 | Proposed | Proposed | lane-bot, later | Act 2 merc aura-plan wiring; pure plan internal/merc/auraplan.go merged, unwired (V); owner opened Paladin Act 2 on 2026-12-20, so it now waits on act2merc TASK-75182's hire recommendation (dependency added) | |
 | TASK-2430 | Proposed | Done | lane-bot | merged ON 8231c3b298 (V); 8-seed A/B arm obsolete, the earned G1 recert nights measure the shipping config with these knobs on (S) | manaidle leg 2 and two townloopguard legs never built and have no card: file one? |
 | TASK-9504 | Proposed | Done (obsolete) | lane-lab | A/B ran on follow-ups TASK-9902 and TASK-10501, both Done (V) | |
 | TASK-53103 | Proposed | Done | lane-lab | start record merged 98e743c51c; outcome (h6 Blood Raven stall) in docs/probes/standin-soaks-h6-stall-2026-12-11.md (V) | |
@@ -56,3 +56,14 @@
 | TASK-75166 | Proposed | Proposed | lane-ship (was lane-ops), next | EnsureSocketDir still not called in cmd/didlebundle/main.go (V); owns are ship-lane paths | |
 | TASK-75167 | Proposed | Proposed | lane-bot, next | d2bot still puts the socket in the temp dir (V: no d2bot-<uid>); queue after featsread (same file) | |
 | TASK-75168 | Proposed | Proposed | lane-ship (was lane-ops), next | timescale:N still in the four container docs (V); topic is the container | |
+| TASK-75142 | Proposed | Done | lane-bot | keytick merged be4e6336a9; box 2 met by stretch 2/3 delayed pairs (V) | |
+| TASK-75143 | Proposed | Done | lane-core | chain merged 0031d458d6; cause = guard registration race (drvspike), fixed by guardreg; pinned runs agree in stretch 3/5 (V) | |
+| TASK-75144 | Proposed | Done | lane-core | merged 7a635067a0; raw-journal compares pass every game end in stretch 3 (V) | |
+| TASK-75155 | Proposed | Proposed | lane-bot, later (was next) | drvspike reported; T6 green to run end; remaining scope (questboard, invdesk, feats, pact) unexercised, lane_note says when to start (S) | |
+| TASK-75156 | Proposed | Proposed | lane-api, later (was next) | follows ticksync1 | |
+| TASK-75157 | Proposed | Done | lane-bot | merged 87170942fc, on main under stretch 3 and stretch 5; one-core pairs agree (V) | |
+| TASK-75163 | Proposed | Done | lane-bot | merged 21ec69ea33; pinned runs identical to plain in stretch 3/5 (V) | |
+| TASK-75174 | Proposed | Deferred | lane-bot, parked | already parked by lane-bot (SoloLeveling holds no trip for gold, owner rule 2026-12-08); status aligned to Deferred | |
+| TASK-75181 | Proposed | Proposed | lane-bot, next | owner opened Paladin Act 2 on 2026-12-20; card only so far (V); fits the freeze rule (first class in Act 2, earned) | |
+| TASK-75182 | Proposed | Proposed | lane-bot, next | read-only audit, not started (V); TASK-2231 now waits on it | |
+| TASK-75184 | Proposed | Done | lane-lab | cause named and fixed (merge b11e9b6f29); main CI green on every run after it (V, gh run list) | |
