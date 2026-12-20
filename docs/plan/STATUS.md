@@ -191,6 +191,7 @@
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
+| lanewatch | proposed | - | `tools/lanes/lanewatch.sh`<br>`tools/lanes/lanewatch_test.sh` | - |
 | drvspike | queued | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/client_test.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`docs/probes/drvspike.md` | - |
 | ticksync1 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dinput/pacer.go` | - |
 | drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
@@ -255,6 +256,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 57ba26d1b 12-19 23:42 `Merge agent/lanewatch: Merge branch 'main' into lanewatch` (lanewatch)
+- e2235e694 12-19 23:41 `Merge branch 'main' into lanewatch` (-)
 - a1bf8db72 12-19 23:32 `Merge agent/drvspike: Merge branch 'main' into drvspike` (drvspike)
 - a62d387a9 12-19 23:31 `Merge branch 'main' into drvspike` (-)
 - fdbf9095d 12-19 23:14 `Merge agent/runendfreeze: Merge branch 'main' into runendfreeze` (runendfreeze)
@@ -263,6 +266,4 @@
 - 927b0fddb 12-19 22:57 `Merge branch 'main' into dxwirepins` (-)
 - 21547712b 12-19 22:57 `Merge origin/main into agent/runendfreeze` (-)
 - e306678c6 12-19 22:28 `Merge agent/board-1219o: Merge branch 'main' into board-1219o` (board-1219o)
-- 5b47fa0a5 12-19 22:27 `Merge branch 'main' into board-1219o` (-)
-- 21ec69ea3 12-19 22:13 `Merge agent/featsread: Merge branch 'main' into featsread` (featsread)
 <!-- statusgen:end -->

@@ -440,6 +440,8 @@ tools/ci/wingate.py  credit-runner  stdmissing
 tools/d2ddet/wirecheck.sh  credit-runner  dxwirelive
 tools/lanes/imports-allow.txt  credit-runner  laneimports
 tools/lanes/imports_test.go  credit-runner  laneimports
+tools/lanes/lanewatch.sh  credit-runner  lanewatch
+tools/lanes/lanewatch_test.sh  credit-runner  lanewatch
 tools/lanes/supervise.sh  credit-runner  lanetag
 tools/lanes/supervise.sh  credit-runner  laneworker
 tools/lanes/supervise_test.sh  credit-runner  lanetag
