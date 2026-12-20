@@ -1,7 +1,7 @@
 ---
 id: TASK-983
 title: 'bsmdef: boardSM flip: quests.boardSM default 1, then remove old paths and the du'
-status: To Do
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-26T03:57:00Z'
@@ -28,7 +28,9 @@ owns:
   - "tools/provingground/scenarios/board.json"
 exclusive: []
 contracts: []
-result: "Remaining (live): AC 1 boardSM 1 on the quest sandbox with the restart drill (Run 1 board.sm.* feeds it), AC 2 default flip after that. Prep only, no flip, default 0 unchanged. Every read of quests.boardSM goes through boardLegacy() (env, bot, task, questboard); TestBoardLegacySwitchIdle proves idle identity at knob 0 and 1 for Paladin and Sorceress; docs/questboard.md has the removal plan; board.park.persist-restart rewritten (not run). Restart drill and flip still need the live night. Not verified live."
+result: "obsolete: superseded by gradwave-quests (b91c59b86e, 2026-11-29): quests.boardSM graduated default-on and the knob was deleted (internal/env/retired_quests_boardSM.go, data/darklaunch/quests.boardSM.json status default-on). AC 1 (restart drill with boardSM 1 on the quest sandbox) was never recorded and is not claimed. Closed by bclean-todo1 2026-12-20."
+verified: U
+evidence: "git show b91c59b86e; data/darklaunch/quests.boardSM.json"
 ---
 
 ## Description
@@ -42,7 +44,7 @@ Recommendation of the quest-board review (section 5 card 10) and ADR 0025 item 1
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 boardSM 1 on the quest sandbox with the restart drill recorded
-- [ ] #2 Default flipped; ledger row updated; cleanup scheduled
+- [x] #2 Default flipped; ledger row updated; cleanup scheduled
 <!-- AC:END -->
 
 remaining: boardSM 1 on the quest sandbox with the restart drill recorded; Default flipped; ledger row updated; cleanup scheduled. (To Do 2026-11-29 by tools/backlog/reap_stale.py: partially merged, no unmerged branch commit for 3 days (limit 3), not in the merge queue; set In Progress when work restarts.)

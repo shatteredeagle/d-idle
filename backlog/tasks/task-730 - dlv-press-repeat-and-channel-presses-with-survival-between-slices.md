@@ -10,9 +10,8 @@ labels:
   - feature
   - lane-bot
 milestone: m-17
-dependencies:
-  - TASK-726
-priority: medium
+dependencies: []
+priority: low
 parent_task_id: TASK-1331
 ordinal: 353000
 card: "dlv-press"
@@ -22,7 +21,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Offline only, NOT verified live. Press rows as profile data (press.go): sliceMs per held skill, commit gate (commitLifePct: a commit press is not started under that life percent, the pick falls to the next slot), hard bounds 100..3000 ms so every hold has an explicit release. Knob combat.deliveryUpkeep 0/1/2 (existing dark-launch row; 1 counts and logs differences). Row shipped: Zeal at today's 600 ms (source S); Strafe, Fend, Arctic Blast, Inferno rows wait for a profile that plays them (no profile attacks with them yet; Inferno is not in skills.json) and for fidelity A1. d2dcombat needed no change: the verb already carries the slice as its press time. Tests on Paladin (Zeal) and Druid (Arctic Blast). Scenario combat.hold-interruptible: survival between slices is the fight tick, live drill pending. Remaining (live): AC 2 A1 attack-sequence rate (combat.hold-interruptible), AC 5 race gate x20 on the worker host."
-lane: next
+lane: later
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Remaining: AC 2 fidelity A1 attack-sequence rate (scenario combat.hold-interruptible) and AC 5 race x20 on the worker host; Zeal row ships at default since combat.deliveryUpkeep graduated to mode 2 (dlgrad1). TASK-726 dep removed (Done)."
 ---
 
 ## Description
