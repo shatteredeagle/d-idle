@@ -279,8 +279,10 @@ func (p *Proc) launch(s d2dinput.Spec) error {
 func (p *Proc) WaitInGame(ctx context.Context, timeout time.Duration) error {
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
+	// The polls are on a wall timer and nothing steps out of game: left out of the journal (d2dctl.Unjournaled).
+	pollCtx := d2dctl.Unjournaled(ctx)
 	for {
-		if st, _, err := p.C.State(ctx); err == nil && st.Screen == "ingame" {
+		if st, _, err := p.C.State(pollCtx); err == nil && st.Screen == "ingame" {
 			if p.OnInGame != nil {
 				p.OnInGame()
 			}

@@ -48,6 +48,9 @@ type QuestsTuning struct {
 	// StaffNeedsRadament 1 (default): the Horadric Staff quest is locked until Radament is done (the data row `requires` of
 	// data/questboard/act2.json); 0 drops that one cross term, so the Cube, shaft and amulet chunks can run while Radament waits.
 	StaffNeedsRadament int
+
+	// AutoRetryNoCap 1: a boss quest the board retries by itself ignores its autoRetry max (lab arms); 0 (default): the cap.
+	AutoRetryNoCap int
 }
 
 func DefaultQuestsTuning() QuestsTuning {
@@ -88,6 +91,8 @@ func questsKnobs() []Knob {
 			Desc: "Overrides the character level the Andariel act gate row wants before the board's Start (and a scenario tap) reads the boss as ready, with or without a living merc; default 11 since 2026-12-11 (card deathrules, owner decision: death is inevitable, a failed Andariel is a retry, R4 of docs/research/death-is-inevitable-act1-2026-12-11.md); 0 = the data row (internal/plandata/actgates.json: 18 for the Paladin and the Sorceress). Potions, body armour, resist and the boss kit gate stay as they are. 11 is the SoloPlay line (docs/research/andy11-arm-2026-12-09.md); the class floor boss.andarielMinLevel (11) is a separate knob."},
 		{Key: "quests.talkVerb", Label: "Quest talk by verb", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 (default): the NPC quest talk (the hand-in, a reward, Charsi's imbue, Larzuk's sockets) uses the d2d quest verbs (quest talk, hear, close, service) when the connected d2d lists input.quest-talk: no pointer, the same client messages. A verb that fails for any reason but a game rule (an older build, a joined game, a talk that never opened) falls back to the click dialogue; a rule refusal (no such topic, the service does not take the item) fails the step with its reason. Owner decision 2026-12-07 (docs/design/quest-verbs-and-ui-text-2026-12-07.md). 0: the click dialogue only. The game.exe backend has no verbs and always clicks."},
+		{Key: "quests.autoRetryNoCap", Label: "Boss retry cap off (lab)", Unit: "bool", Default: 0, Min: 0, Max: 1, NoHandicap: true,
+			Desc: "[dark-launch] 0 (default): a boss quest the board starts by itself stops after its autoRetry max attempts (boss_failed; it waits for the player), the away/pact contract. 1 (lab arms only): the cap is ignored and the board keeps retrying until the kill or the run budget; the level, body armour and merc change between attempts is still required."},
 		{Key: "quests.staffNeedsRadament", Label: "Horadric Staff waits for Radament", Unit: "bool", Default: 1, Min: 0, Max: 1, NoHandicap: true,
 			Desc: "1 (default): the Horadric Staff quest (Cube, shaft, assemble) is locked until Radament is done, as data/questboard/act2.json has it (S: docs/goals/execution.md s3, the scroll gates the quest). 0: that one cross term is dropped, so the Act 2 order does not stall on Radament; SoloLeveling and SoloPlay both run the order cube, Radament, amulet, Summoner, tombs, tunnels, staff, Duriel with no such lock (S, docs/research/gates-synthesis-2026-12-08.md A38). Used by the paired row level.fresh-act2-nostaffx only."},
 	}
