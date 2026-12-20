@@ -1,7 +1,7 @@
 ---
 id: TASK-75046
 title: 'dlext: extend the review_by of five dark-launch rows by one week'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:20:00Z'
@@ -17,9 +17,9 @@ ordinal: 69011000
 card: "dlext"
 branch: agent/dlext
 lane: now
-verified: U
-result: "merged, not verified live (config only). Four rows moved by 7 days (standOK 12-26, town.plan 12-29, boss.andarielGateFromPlan and town.tripMaxPerHour 12-30); loot.rulesEngineLate reviewed_on set to 2026-12-18 (owner review today) and review_by 12-25, the 7-day cap of the checker. Hygiene green."
-evidence: "tools/ci/check.sh --hygiene-only: darklaunch ok, 0 FAIL; json.tool ok on all five files"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): config-only change to five dark-launch review_by dates; the hygiene check validates them, nothing to run live. Original result: merged, not verified live (config only). Four rows moved by 7 days (standOK 12-26, town.plan 12-29, boss.andarielGateFromPlan and town.tripMaxPerHour 12-30); loot.rulesEngineLate reviewed_on set to 2026-12-18 (owner review today) and review_by 12-25, the 7-day cap of the checker. Hygiene green."
+evidence: "tools/ci/check.sh --hygiene-only: darklaunch ok, 0 FAIL; json.tool ok on all five files; cleanup 2026-12-20: tools/ci/check.sh --hygiene-only darklaunch ok at merge; rows under data/darklaunch/; merge 2dcdf6e59e (agent/dlext)"
 owns:
   - "data/darklaunch/combat.standOK.json"
   - "data/darklaunch/town.plan.json"

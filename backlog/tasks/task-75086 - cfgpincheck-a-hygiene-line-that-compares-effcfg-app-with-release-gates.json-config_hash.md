@@ -3,7 +3,7 @@ id: TASK-75086
 title: >-
   cfgpincheck: a hygiene line that compares effcfg --app with release/gates.json
   config_hash
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T20:45:00Z'
@@ -19,9 +19,9 @@ ordinal: 69028000
 card: "cfgpincheck"
 branch: agent/cfgpincheck
 lane: next
-verified: U
-result: "merged, not verified live. Chose the check (not a generated file): tools/ci/cfgpin_check.sh in check.sh --hygiene-only. FAIL on main; on a branch FAIL when the diff touches internal/, data/, cmd/effcfg/ or release/, else WARN. Pin bumped once to 4e9695111314 (gates.json ride-along allowed by the coordinator). It goes stale with every knob default, so a branch that changes one must bump it in the same commit."
-evidence: "bash tools/ci/test_cfgpin_check.sh: 6 ok (fake effcfg). go run ./cmd/effcfg --app hash 4e9695111314 equals release/gates.json. The night scripts carry their own pin (card nightpin, 4e9695111314 at the time) and are not checked here."
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): hygiene check tools/ci/cfgpin_check.sh is wired into tools/ci/check.sh --hygiene-only (3 references); test_cfgpin_check.sh covers six cases; runs on every preflight. Original result: merged, not verified live. Chose the check (not a generated file): tools/ci/cfgpin_check.sh in check.sh --hygiene-only. FAIL on main; on a branch FAIL when the diff touches internal/, data/, cmd/effcfg/ or release/, else WARN. Pin bumped once to 4e9695111314 (gates.json ride-along allowed by the coordinator). It goes stale with every knob default, so a branch that changes one must bump it in the same commit."
+evidence: "bash tools/ci/test_cfgpin_check.sh: 6 ok (fake effcfg). go run ./cmd/effcfg --app hash 4e9695111314 equals release/gates.json. The night scripts carry their own pin (card nightpin, 4e9695111314 at the time) and are not checked here.; cleanup 2026-12-20: tools/ci/cfgpin_check.sh, tools/ci/test_cfgpin_check.sh on origin/main; merge c1e2cb1052 (agent/cfgpincheck)"
 owns:
   - "tools/ci/check.sh"
   - "tools/ci/cfgpin_check.sh"

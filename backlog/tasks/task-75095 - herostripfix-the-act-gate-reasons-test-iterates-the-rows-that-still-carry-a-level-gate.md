@@ -3,7 +3,7 @@ id: TASK-75095
 title: >-
   herostripfix: the act gate reasons test iterates the rows that still carry a
   level gate
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T22:00:00Z'
@@ -19,9 +19,9 @@ ordinal: 69031000
 card: "herostripfix"
 branch: agent/herostripfix
 lane: next
-verified: U
-result: "merged, not verified live; test data only. Verified: go test -count=1 -run TestActGateReasonsMatchTheBossLine ./internal/watch and go vet ./internal/watch pass on this branch (not merged with slecongate18; the gate check there is the combined run)"
-evidence: "go test -count=1 -p 1 -run TestActGateReasonsMatchTheBossLine ./internal/watch: ok; go vet ./internal/watch: exit 0; not run with slecongate18 merged"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): test-data fix; the result said it was not run together with slecongate18 (75091): checked now on origin/main, which contains both: go test -count=1 -run TestActGateReasonsMatchTheBossLine ./internal/watch ok (2026-12-20, V). Original result: merged, not verified live; test data only. Verified: go test -count=1 -run TestActGateReasonsMatchTheBossLine ./internal/watch and go vet ./internal/watch pass on this branch (not merged with slecongate18; the gate check there is the combined run)"
+evidence: "go test -count=1 -p 1 -run TestActGateReasonsMatchTheBossLine ./internal/watch: ok; go vet ./internal/watch: exit 0; not run with slecongate18 merged; cleanup 2026-12-20: go test -count=1 -p 1 -run TestActGateReasonsMatchTheBossLine ./internal/watch ok on origin/main bd986c0417; merge 6b57401e6b (agent/herostripfix)"
 owns:
   - "internal/watch/herostrip_test.go"
 exclusive: []
