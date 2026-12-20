@@ -5,6 +5,8 @@
 #   tools/lanes/supervise.sh status [<lane|coordinator>]       read-only
 #   tools/lanes/supervise.sh reset <lane|coordinator>          clear the launch counter and stale pid/stop state (refuses while the loop runs)
 #   tools/lanes/supervise.sh run <lane|coordinator>            the respawn loop itself, FOREGROUND (what start launches)
+#   tools/lanes/supervise.sh tag [--dry-run] <lane|coordinator> [card=<id>] [waiting=<text>]   set labels lane.card / lane.waiting on the lane's
+#       claude terminal (hc label; value - or empty clears); the lane lead runs it, the owner's column reads the labels (card lanetag)
 # start has two hosts for the loop. App mode (LANESUP_APP_BIN set): a space named lane-<lane> (coordinator: `coordinator`) in the
 # owner's terminal-workspace app, the loop as its terminal program, so the app's lane sidebar sees the session. Multiplexer mode
 # (LANESUP_MUX_BIN set, hosts without the app): a detached workspace. Both binaries are host values (environment or local.env).
@@ -88,6 +90,28 @@ P
 You were started (or restarted) by the lane supervisor. Read $HANDOFF and the board (backlog task list -l lane-$NAME -s "To Do" --ready --plain), then start /loop (self-paced) with the prompt in $TICK/lane-$NAME-loop-prompt.md if that file exists, else per lanes/$NAME/CLAUDE.md. Write the handoff before you hit the turn or time cap.
 P
 	fi
+}
+
+# --- tag: labels on the lane's terminal (card lanetag). HC is the terminal-workspace CLI (a host value, like APP). ------------------------
+HC=${LANESUP_HC_BIN:-${APP:-hc}}
+lane_terminal() { # address of the first live claude-code terminal whose cwd is the lane dir; empty when none
+	"$HC" ls --json 2>/dev/null | grep -o '{"address"[^}]*}' | grep '"agent":"claude-code"' | grep "\"cwd\":\"$DIR\"" | grep '"state":"live"' \
+		| head -1 | json_field address
+}
+cmd_tag() { # DRY then the k=v words
+	local dry=$1 term kv vals=() v; shift
+	[ -d "$DIR" ] || die "unknown lane '$NAME' (no worktree at $DIR)"
+	for kv in "$@"; do
+		case $kv in
+		card=*|waiting=*) v=${kv#*=}; [ "$v" != - ] || v=; vals+=("lane.${kv%%=*}=$v") ;;
+		*) die "tag takes card=<id> and/or waiting=<text> (waiting=- clears), got '$kv'" ;;
+		esac
+	done
+	[ ${#vals[@]} -gt 0 ] || die "tag needs card=<id> and/or waiting=<text>"
+	term=$(lane_terminal); [ -n "$term" ] || die "no live claude terminal for lane '$NAME' (cwd $DIR)"
+	if [ "$dry" -eq 1 ]; then printf '%s label %s' "$HC" "$term"; printf ' %q' "${vals[@]}"; echo; return 0; fi
+	"$HC" label "$term" "${vals[@]}" >/dev/null || die "hc label failed on $term"
+	say "tagged $NAME ($term): ${vals[*]}"
 }
 
 # --- multiplexer layer (every call goes through these; ids and key names are U, see the doc) ------------------------------------------
@@ -259,6 +283,12 @@ cmd_status() {
 
 [ $# -ge 1 ] || usage
 cmd=$1; shift
+if [ "$cmd" = tag ]; then # words are k=v, so they bypass the target parsing below
+	tdry=0; tw=()
+	for a in "$@"; do if [ "$a" = --dry-run ]; then tdry=1; else tw+=("$a"); fi; done
+	[ ${#tw[@]} -ge 2 ] || usage
+	set_target "${tw[0]}"; cmd_tag "$tdry" "${tw[@]:1}"; exit $?
+fi
 dry=0; targets=()
 for a in "$@"; do case $a in --dry-run) dry=1 ;; -*) usage ;; *) targets+=("$a") ;; esac; done
 case $cmd in
