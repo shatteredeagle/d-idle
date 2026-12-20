@@ -22,8 +22,9 @@ owns:
   - "tools/provingground/scenarios/cain.json"
 exclusive: []
 contracts: []
-result: "Offline fix: Accept of a chunk locked only by After steps accepts the chain in questspec order; Next repairs a lone later record (log: quest board: stones waits for scroll (auto-started)); Stop withdraws dependants with a toast. Unit tests Paladin+Sorceress green, -race x20 green. Scenarios board.prereq-not-accepted and board.prereq-start-tap queued on the builder long lane, NOT run when this card was written. Not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: scenarios board.prereq-not-accepted and board.prereq-start-tap run on the builder."
+result: "Offline fix: Accept of a chunk locked only by After steps accepts the chain in questspec order; Next repairs a lone later record (log: quest board: stones waits for scroll (auto-started)); Stop withdraws dependants with a toast. Unit tests Paladin+Sorceress green, -race x20 green. Scenarios board.prereq-not-accepted and board.prereq-start-tap queued on the builder long lane, NOT run when this card was written. Not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: scenarios board.prereq-not-accepted and board.prereq-start-tap run on the builder. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 lane: next
+live_check: "Proving Ground row on a lab slot (tools/live.sh d2scenario -id <row>, scenario file tools/provingground/scenarios/board.json), seeds Paladin 11 and Sorceress 3; success = GREEN 3 of 3 with writes after start 0 (setups are CHEATED, so mechanics only) rows board.prereq-not-accepted and board.prereq-start-tap"
 ---
 
 ## Description
