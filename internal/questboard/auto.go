@@ -65,6 +65,9 @@ type AutoInput struct {
 	// fingerprint of the worn gear ("" unknown: never a change).
 	Gold int
 	Kit  string
+	// NoRetryCap lifts the AutoRetry.Max cap of a boss quest (lab arms only: they retry until the kill or the run
+	// budget). The changed-state rule between attempts still applies. Product default false: the away/pact contract.
+	NoRetryCap bool
 }
 
 // AutoKind is what a tick did.
@@ -559,7 +562,7 @@ func retryWhy(plan Plan, q Quest, chunk, diff string, in AutoInput) string {
 	if len(tries) == 0 {
 		return ""
 	}
-	if len(tries) >= q.AutoRetry.Max {
+	if len(tries) >= q.AutoRetry.Max && !in.NoRetryCap {
 		return fmt.Sprintf("boss_failed: %d attempts by itself are spent; it waits for you", len(tries))
 	}
 	last := tries[len(tries)-1]
@@ -598,7 +601,7 @@ func (e *Exec) autoRetryTick(plan Plan, diff int, in AutoInput, now time.Time) {
 			e.autoRetry(r, d, in, now)
 			return
 		}
-		if len(tries) >= q.AutoRetry.Max {
+		if len(tries) >= q.AutoRetry.Max && !in.NoRetryCap {
 			e.bossFailedOnce(plan, r, tries[len(tries)-1], why)
 		}
 	}

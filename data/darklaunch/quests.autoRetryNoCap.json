@@ -1,0 +1,10 @@
+{
+ "name": "quests.autoRetryNoCap",
+ "built_by": "retrycaplab (TASK-75149)",
+ "dark_since": "2026-12-19",
+ "why_off": "The away/pact product contract stops a boss quest the board retries by itself after its autoRetry max attempts; only lab arms want to keep trying until the kill or the run budget.",
+ "enable_criteria": "Lab arms only: set to 1 in the night lab-arm defaults (ops repo); never in the product preset.",
+ "owner": "coordinator",
+ "status": "by_design",
+ "note": "by_design: a lab treatment, no sandbox flip window. Offline tests only (TestReadyBossRetryCapOverride, TestAutoInputNoRetryCap, both builds)."
+}
