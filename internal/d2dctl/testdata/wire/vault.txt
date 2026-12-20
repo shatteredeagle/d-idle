@@ -1,0 +1,279 @@
+# Golden wire text of the vault, gold, direct equip, respec and cube families (card dxwirepin4, TASK-75125): verb-map
+# families 13, 14, 15 and 18. Read by wire_vault_test.go. Block format and tag rules are those of lockstep.txt; loadWireFile
+# (wire_reads_test.go) reads it.
+#
+# Honesty: nothing here is recorded from a binary by hash (card dxwirelive). V = a reply the repo keeps as a recorded fork
+# output (respec-stats, cube-make). S = the shape written in a test or doc of this repo from the fork's own tests. U = the
+# fork half is a spec or a guess (the direct equip verbs were "not built when written"; the refusal texts under --lockstep
+# for direct equip are invented). The replay pins the CLIENT side: request text, parsing, refusal classes, and (in the test)
+# that vault_fake.go and the other fakes agree with these replies.
+
+# block ground-full tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> ground full
+#12 raw=00aabbccdd11 norm=aabbccdd11 at=45.5,30.5 code=lsd q=6 ilvl=30 uid=0 id'd=0 eth=1 sock=2 def=0 dur=24/24 qty=0 pre=0 suf=0 rare=11,22 aff=5.7. set=0 uniq=0 rw=-1 nprops=3 props=7:0:20;9:0:5; children=0
+#13 raw=00aabbccdd11 norm=aabbccdd11 at=45.5,30.5 code=lsd q=6 ilvl=30 uid=0 id'd=0 eth=1 sock=2 def=0 dur=24/24 qty=0 pre=0 suf=0 rare=11,22 aff=5.7. set=0 uniq=0 rw=-1 nprops=3 props=7:0:20;9:0:5; children=0
+ok
+
+# block ground-full-one tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> ground full 12
+#12 raw=00aabbccdd11 norm=aabbccdd11 at=45.5,30.5 code=lsd q=6 ilvl=30 uid=0 id'd=0 eth=1 sock=2 def=0 dur=24/24 qty=0 pre=0 suf=0 rare=11,22 aff=5.7. set=0 uniq=0 rw=-1 nprops=3 props=7:0:20;9:0:5; children=0
+ok
+
+# block ground-take tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> ground take 12
+#12 raw=00aabbccdd11 norm=aabbccdd11 at=45.5,30.5 code=lsd q=6 ilvl=30 uid=0 id'd=0 eth=1 sock=2 def=0 dur=24/24 qty=0 pre=0 suf=0 rare=11,22 aff=5.7. set=0 uniq=0 rw=-1 nprops=3 props=7:0:20;9:0:5; children=0
+ok
+
+# block ground-take-noitem tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> ground take 99
+err item no such ground item
+
+# block item-full tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item full
+#12 raw=00aabbccdd11 norm=aabbccdd11 code=lsd q=6 ilvl=30 uid=0 id'd=0 eth=1 sock=2 def=0 dur=24/24 qty=0 pre=0 suf=0 rare=11,22 aff=5.7. set=0 uniq=0 rw=-1 nprops=3 props=7:0:20;9:0:5; children=0
+ok
+
+# block item-full-nounit tag=S source=internal/d2dctl/vault_verbs_test.go noUnitLine (V live per its comment: the rebase-20261130 fork prints #-1 for an item with no unit id)
+> item full
+#-1 raw=aa00 norm=aa00 code=hp1 q=2 ilvl=1 uid=0 id'd=1 eth=0 sock=0 def=-1 dur=0/0 qty=1 pre=0 suf=0 rare=0,0 aff=0. set=-1 uniq=-1 rw=-1 nprops=0 props= children=0
+#12 raw=00aabbccdd11 norm=aabbccdd11 code=lsd q=6 ilvl=30 uid=0 id'd=0 eth=1 sock=2 def=0 dur=24/24 qty=0 pre=0 suf=0 rare=11,22 aff=5.7. set=0 uniq=0 rw=-1 nprops=3 props=7:0:20;9:0:5; children=0
+ok
+
+# block item-vault tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item vault 12
+#12 raw=00aabbccdd11 norm=aabbccdd11 code=lsd q=6 ilvl=30 uid=0 id'd=0 eth=1 sock=2 def=0 dur=24/24 qty=0 pre=0 suf=0 rare=11,22 aff=5.7. set=0 uniq=0 rw=-1 nprops=3 props=7:0:20;9:0:5; children=0
+ok
+
+# block item-vault-worn tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item vault 7
+err place worn: take it off first
+
+# block item-create-stash tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd11 stash
+create id=101 at=0,0
+ok
+
+# block item-create-pack tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd11 inv 3 1 key=k-1
+create id=102 at=3,1
+ok
+
+# block item-create-nospace tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd22 stash
+err nospace no room there
+
+# block item-create-version tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd33 stash
+err version 154
+
+# block item-create-dup tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd44 stash
+err dup key already created in this game
+
+# block item-create-state tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd55 stash
+err state hero is dead
+
+# block item-create-off tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd66 stash
+err vault verbs off: item create needs d2d --vault-verbs
+
+# block item-create-nogame tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd77 stash
+err not in a game
+
+# block item-create-unknown tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd88 stash
+err unknown verb 'item'
+
+# block item-create-parse tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> item create aabbccdd99 stash
+err parse d2s items: read past end
+
+# block vault-stats tag=S source=internal/d2dctl/vault_verbs_test.go (the vault verbs of the private fork, docs/vault.md; shape from the fork tests, not hashed to a binary)
+> vault stats
+vault creates=3 takes=2 vaults=1
+ok
+
+# block caps-vault tag=S source=internal/d2dctl cap constants (vault_verbs.go, paygold.go, credit.go, cube_make.go); a real fork lists the ones its flags enable
+> caps
+caps=ground.full,ground.take,item.full,item.create,item.vault,vault.stats,vault.paygold,vault.creditgold,item.price,item.decode,cube.make
+ok
+
+# block caps-vault-off tag=S source=internal/d2dctl/vault_verbs_test.go (an older fork or stock d2d: unknown verb caps)
+> caps
+err unknown verb caps
+
+# block item-decode tag=S source=internal/d2dctl/vault_verbs_test.go TestParseDecodeLine (decode was=<0|1> then the view fields; V by fork test tests/itemdecode_d2d.py per vault_verbs.go)
+> item decode aabbccdd11
+decode was=0 code=wsp q=4 ilvl=30 uid=0 id'd=1 eth=0 sock=0 def=-1 dur=34/44 qty=-1 pre=12 suf=40 rare=0,0 aff=12.40. set=-1 uniq=-1 rw=-1 nprops=2 props=7:0:20;93:0:10; children=0
+ok
+
+# block item-decode-parse tag=U source=invented: the refusal code parse is the fork's for bad bytes (vault_verbs.go); the text is a guess
+> item decode aabbccdd99
+err parse unknown bytes
+
+# block pay-ok tag=S source=internal/d2dctl/paygold_test.go and docs/vault.md (the fork verb, V by fork test paygold_d2d.py per its comment; --vault-pay)
+> debug paygold 5800 g-1
+{"ok":true,"paid":5800,"stash_before":7200,"stash_after":1400,"order":"g-1"}
+ok
+
+# block pay-already tag=S source=internal/d2dctl/paygold_test.go and docs/vault.md (the fork verb, V by fork test paygold_d2d.py per its comment; --vault-pay)
+> debug paygold 5800 g-1
+{"ok":true,"paid":0,"already":true,"stash_before":1400,"stash_after":1400,"order":"g-1"}
+ok
+
+# block pay-off tag=S source=internal/d2dctl/paygold_test.go and docs/vault.md (the fork verb, V by fork test paygold_d2d.py per its comment; --vault-pay)
+> debug paygold 5 g-9
+err vault pay off: debug paygold needs d2d --vault-pay
+
+# block pay-lockstep tag=S source=docs/vault.md ("the fork refuses debug paygold under --lockstep"); the err text is paygold_test.go's measured-run refusal
+> debug paygold 5 g-9
+err measured run: paygold is refused
+
+# block pay-short tag=S source=internal/d2dctl/paygold_test.go and docs/vault.md (the fork verb, V by fork test paygold_d2d.py per its comment; --vault-pay)
+> debug paygold 9000 g-9
+err stash: 9000 asked, the stash holds 10
+
+# block pay-amount tag=S source=internal/d2dctl/paygold_test.go and docs/vault.md (the fork verb, V by fork test paygold_d2d.py per its comment; --vault-pay)
+> debug paygold 5 g-9
+err amount: a positive whole number
+
+# block credit-ok tag=S source=internal/d2dctl/credit_test.go and docs/vault.md (debug creditgold, --vault-pay)
+> debug creditgold 600 s-1
+{"ok":true,"credited":600,"stash_before":1000,"stash_after":1600,"room":2498400,"order":"s-1"}
+ok
+
+# block credit-already tag=S source=internal/d2dctl/credit_test.go and docs/vault.md (debug creditgold, --vault-pay)
+> debug creditgold 600 s-1
+{"ok":true,"credited":0,"already":true,"stash_before":1600,"stash_after":1600,"room":2498400,"order":"s-1"}
+ok
+
+# block credit-room tag=S source=internal/d2dctl/credit_test.go and docs/vault.md (debug creditgold, --vault-pay)
+> debug creditgold 9000 s-2
+err room: 9000 asked, the stash has room for 10 (2499990 of 2500000)
+
+# block credit-lockstep tag=S source=internal/d2dctl/credit_test.go and docs/vault.md (debug creditgold, --vault-pay) (measured-run refusal)
+> debug creditgold 600 s-3
+err measured run: creditgold is refused
+
+# block item-price tag=S source=internal/d2dctl/credit_test.go ParsePriceLine ("npc=Akara sell=87 sell_id=530 was=0"); the price prefix per credit.go
+> item price aabbccdd11
+price npc=Akara sell=87 sell_id=530 was=0
+ok
+
+# block item-price-npc tag=S source=as item-price, with the npc argument
+> item price aabbccdd11 Akara
+price npc=Akara sell=87 sell_id=530 was=0
+ok
+
+# block respec-stats tag=V source=internal/d2dctl/testdata/respec_stats_reply.txt (recorded live, docs/probes/respec-verb-2026-12-04.md; binary hash not recorded)
+> debug respec stats
+{"ok":true,"scope":"stats","game_behaviour":false,"difficulty":0,"token_before":"open","token_after":"used","word_before":8194,"word_after":8193,"before":{"skill_pts":0,"stat_pts":0,"str":25,"ene":15,"dex":20,"vit":40,"max_life":55,"max_mana":15,"max_stamina":89,"skill_levels":9},"after":{"skill_pts":0,"stat_pts":15,"str":25,"ene":15,"dex":20,"vit":25,"max_life":10,"max_mana":15,"max_stamina":74,"skill_levels":9}}
+ok
+
+# block respec-notoken tag=S source=internal/d2dctl/respec_test.go (docs/probes/respec-verb-2026-12-04.md: the second call was refused no-token)
+> debug respec both
+err no-token: quest 41 of difficulty 0 is used (word 0x2001); nothing changed
+
+# block respec-off tag=S source=internal/d2dctl/respec_test.go
+> debug respec stats
+err respec verb off: debug respec needs d2d --respec-verb
+
+# block respec-measured tag=S source=internal/d2dctl/respec_test.go
+> debug respec stats
+err measured-run: respec is refused
+
+# block respec-scope tag=S source=internal/d2dctl/respec_test.go (the client refuses a bad scope itself; this is the fork text)
+> debug respec stats
+err scope: debug respec [skills|stats|both]
+
+# block respecgold-ok tag=S source=internal/d2dctl/respecgold_test.go respecGoldReply
+> debug respecgold plan-1
+{"ok":true,"order":"plan-1","difficulty":0,"token_touched":false,"before":{"skill_pts":0,"stat_pts":0,"str":30,"ene":10,"dex":20,"vit":25,"max_life":100,"max_mana":50,"max_stamina":90,"skill_levels":12},"after":{"skill_pts":12,"stat_pts":30,"str":20,"ene":10,"dex":25,"vit":10,"max_life":70,"max_mana":50,"max_stamina":80,"skill_levels":0}}
+ok
+
+# block respecgold-notpaid tag=S source=internal/d2dctl/respecgold_test.go
+> debug respecgold plan-2
+err not-paid: order x was not paid by debug paygold; nothing changed
+
+# block respecgold-used tag=S source=internal/d2dctl/respecgold_test.go
+> debug respecgold plan-3
+err used: order x already reset; nothing changed
+
+# block respecgold-off tag=S source=internal/d2dctl/respecgold_test.go
+> debug respecgold plan-4
+err respec gold off: debug respecgold needs d2d --respec-gold
+
+# block respecgold-measured tag=S source=internal/d2dctl/respecgold_test.go
+> debug respecgold plan-5
+err measured-run: respecgold is refused
+
+# block equipdirect tag=U source=internal/d2dctl/direct_equip.go header (the fork spec docs/private/devp29-directequip.md; "the code was not built when this was written": U) and direct_equip_test.go parseDirect shapes
+> item equipdirect aabbccdd11 3 identified=1
+ok equipped 3 id=7 removed=aa11,bb22 removed_norm=aa,bb
+
+# block equipdirect-empty tag=U source=internal/d2dctl/direct_equip.go header (the fork spec docs/private/devp29-directequip.md; "the code was not built when this was written": U) and direct_equip_test.go parseDirect shapes
+> item equipdirect aabbccdd11 3 identified=1
+ok equipped 3 id=8 removed= removed_norm=
+
+# block unequipdirect tag=U source=internal/d2dctl/direct_equip.go header (the fork spec docs/private/devp29-directequip.md; "the code was not built when this was written": U) and direct_equip_test.go parseDirect shapes
+> item unequipdirect 3
+ok unequipped 3 id=9 hex=cc33 norm=cc
+
+# block wearset tag=U source=internal/d2dctl/direct_equip.go header (the fork spec docs/private/devp29-directequip.md; "the code was not built when this was written": U) and direct_equip_test.go parseDirect shapes
+> item wearset 3=aabbccdd11 4=aabbccdd22 identified=1
+piece 0 slot=3 ok id=11 removed=dd
+piece 1 slot=4 err level needs level 30 ok really
+ok wearset applied=1/2 removed=dd
+
+# block equipdirect-level tag=U source=internal/d2dctl/direct_equip.go header (the fork spec docs/private/devp29-directequip.md; "the code was not built when this was written": U) and direct_equip_test.go parseDirect shapes (refusal reasons: parse version state slot class identified level str dex requirements hands dup item empty)
+> item equipdirect aabbccdd11 3 identified=1
+err level needs level 30
+
+# block equipdirect-lockstep tag=U source=docs/vault.md says the fork refuses the direct verbs in a measured run; the text is the paygold one with the verb swapped (a guess)
+> item equipdirect aabbccdd11 3 identified=1
+err measured run: item equipdirect is refused
+
+# block equipdirect-off tag=U source=mapDirectErr in direct_equip.go (unknown or lab verbs off)
+> item equipdirect aabbccdd11 3 identified=1
+err unknown verb 'item'
+
+# block caps-direct tag=U source=internal/d2dctl/direct_equip.go header (the fork spec docs/private/devp29-directequip.md; "the code was not built when this was written": U) and direct_equip_test.go parseDirect shapes
+> caps
+caps=item.equipdirect,item.unequipdirect,item.wearset,item.merc-equip
+ok
+
+# block merc-equip-direct tag=U source=internal/d2dctl/item_verbs_merc_test.go; "no fork build answers it yet"
+> item merc-equip 5
+equip id=5 slot=1 displaced=-1 at=-1,-1
+ok
+
+# block cube-make tag=V source=internal/d2dctl/cube_make_test.go gfrReply (the fork's tests/test_cube_make output for three chipped rubies, V by the test's comment, worker host 2026-11-29)
+> cube make owned=1 4a4d1000a0006500007a66630702 4a4d1000a0006500007a66630702 4a4d1000a0006500007a66630702
+cube row=0 det=1 n=1 consumed=0,1,2
+#0 raw=4a4d1000a0006500007866260702 norm=4a4d1000a0006500007a66260702 code=gfr q=2 ilvl=1 uid=0 id'd=1 eth=0 sock=0 def=-1 dur=0/0 qty=-1 pre=0 suf=0 rare=0,0 aff=0.0.0.0.0.0. set=-1 uniq=-1 rw=-1 nprops=0 props= children=0
+ok
+
+# block cube-make-clvl tag=U source=the request text of internal/d2dctl/cube_make_test.go with clvl and diff; reply as cube-make
+> cube make owned=1 clvl=30 diff=0 4a4d1000a0006500007a66630702
+cube row=0 det=1 n=1 consumed=0,1,2
+#0 raw=4a4d1000a0006500007866260702 norm=4a4d1000a0006500007a66260702 code=gfr q=2 ilvl=1 uid=0 id'd=1 eth=0 sock=0 def=-1 dur=0/0 qty=-1 pre=0 suf=0 rare=0,0 aff=0.0.0.0.0.0. set=-1 uniq=-1 rw=-1 nprops=0 props= children=0
+ok
+
+# block cube-make-random tag=U source=invented from the CubeMake comment (det=0 why=random: a random-roll row answers no item)
+> cube make owned=1 4a4d1000a0006500007a66630702
+cube row=3 det=0 why=random consumed=0
+ok
+
+# block cube-make-norecipe tag=S source=internal/d2dctl/cube_make_test.go
+> cube make owned=1 4a4d1000a0006500007a66630702
+err norecipe nothing happens
+
+# block cube-make-nogame tag=S source=internal/d2dctl/cube_make_test.go
+> cube make owned=1 4a4d1000a0006500007a66630702
+err nogame not in a game: give clvl= and diff=
+
+# block cube-make-unknown tag=S source=internal/d2dctl/cube_make_test.go (a fork without the verb)
+> cube make owned=1 4a4d1000a0006500007a66630702
+err unknown verb cube
