@@ -1,10 +1,13 @@
 ---
 id: TASK-75159
-title: 't6stretch2: stretched T6 rerun on main plus journalfix and keytick (plain, 8 ms delay, one core)'
-status: Queued
+title: >-
+  t6stretch2: stretched T6 rerun on main plus journalfix and keytick (plain, 8
+  ms delay, one core)
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-19T21:27:00Z'
+updated_date: '2026-12-20T00:00:00Z'
 labels:
   - docs
   - probe
@@ -22,7 +25,6 @@ owns:
   - "docs/probes/sr-p5-t6-stretch2.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-19 23:42'
 result: "RED, smaller: plain twin and one-core run D identical to the run-end race (4 games, 244 checkpoints); delayed run diverges at game boundary (wall-polled state, record 81375) and, filtered, at the wall yield-refusal hold (game 4 tick 16043); pinned run E at a skipped dump quests (game 2 tick 1826). Headless d2d, not verified in the live game."
 evidence: "docs/probes/sr-p5-t6-stretch2.md; pair.sh s2 (seed 23, 60000 ticks, autoloot on) on main + journalfix + keytick, d2ddet compare without -ignore"
 ---
