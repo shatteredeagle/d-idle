@@ -176,7 +176,7 @@
 | fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
-| dxshipcheck | proposed | - | `cmd/didlebundle/enginecheck.go`<br>`cmd/didlebundle/enginecheck_test.go`<br>`deploy/d2d-container/entrypoint.sh` | - |
+| dxshipcheck | proposed | - | `cmd/didlebundle/enginecheck.go`<br>`cmd/didlebundle/enginecheck_test.go`<br>`deploy/d2d-container/entrypoint.sh`<br>`docs/probes/dx-shipcheck.md` | - |
 | fkjournal | proposed | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
 | fkcmdfeed | proposed | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
 | dxviewsrc | proposed | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
@@ -255,6 +255,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- e8abbfb4e 12-19 23:58 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
+- 5dc75c25b 12-19 23:57 `Merge branch 'main' into dxshipcheck` (-)
 - 57ba26d1b 12-19 23:42 `Merge agent/lanewatch: Merge branch 'main' into lanewatch` (lanewatch)
 - e2235e694 12-19 23:41 `Merge branch 'main' into lanewatch` (-)
 - a1bf8db72 12-19 23:32 `Merge agent/drvspike: Merge branch 'main' into drvspike` (drvspike)
@@ -263,6 +265,4 @@
 - 5877d0865 12-19 23:12 `Merge branch 'main' into runendfreeze` (-)
 - 0c19d4648 12-19 22:58 `Merge agent/dxwirepins: Merge branch 'main' into dxwirepins` (dxwirepins)
 - 927b0fddb 12-19 22:57 `Merge branch 'main' into dxwirepins` (-)
-- 21547712b 12-19 22:57 `Merge origin/main into agent/runendfreeze` (-)
-- e306678c6 12-19 22:28 `Merge agent/board-1219o: Merge branch 'main' into board-1219o` (board-1219o)
 <!-- statusgen:end -->
