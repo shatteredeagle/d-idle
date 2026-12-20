@@ -14,11 +14,14 @@ dependencies: []
 priority: high
 ordinal: 69091000
 card: "brokefarm"
-branch: agent/brokefarm
+branch: agent/board-1220a
 lane: next
 ship: on
 evidence: "'route waive fire' lines followed by 'character died' in an area whose admit floor needs the kit (target: none); 'town budget' sell per half hour"
 verified: U
+partial: true
+partial_reason: "card filed, work not started (board batch only adds the card)"
+result: "not started: card only"
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/admission.go"

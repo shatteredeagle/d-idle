@@ -14,11 +14,14 @@ dependencies: []
 priority: medium
 ordinal: 69092000
 card: "tripworth"
-branch: agent/tripworth
+branch: agent/board-1220a
 lane: next
 ship: on
 evidence: "'trip held: gold < trip cost' log lines; field trips per 1000 kills vs 13.5 baseline"
 verified: U
+partial: true
+partial_reason: "card filed, work not started (board batch only adds the card)"
+result: "not started: card only"
 owns:
   - "internal/bot/tripcap.go"
   - "internal/bot/tripreturn.go"
