@@ -15,8 +15,10 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
 	"sync"
@@ -100,6 +102,7 @@ type Client struct {
 	jr          *Journal            // command journal for the determinism finder (OpenJournal), nil: off
 	delay       time.Duration       // D2DCTL_DELAY_MS: wall sleep after every exchange (determinism runs), 0: off
 	sleep       func(time.Duration) // time.Sleep; a test swaps in a fake clock
+	own         *OwnerCheck         // D2DCTL_OWNER_LOG: log exchanges from a goroutine other than the stepping one, nil: off
 }
 
 type prefetched struct {
@@ -113,6 +116,7 @@ func New(path string, opts Options) *Client {
 	if ms, err := strconv.Atoi(os.Getenv("D2DCTL_DELAY_MS")); err == nil && ms > 0 {
 		c.delay = time.Duration(ms) * time.Millisecond
 	}
+	c.own = ownerFromEnv()
 	return c
 }
 
@@ -191,6 +195,10 @@ func (c *Client) Do(ctx context.Context, line string) (*Reply, error) {
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	if c.own != nil {
+		c.own.note(line, c.ownTick())
+		defer c.own.after(line)
+	}
 	if p, ok := c.pre[line]; ok {
 		delete(c.pre, line)
 		return p.rep, p.err
@@ -223,7 +231,9 @@ func (c *Client) Do(ctx context.Context, line string) (*Reply, error) {
 			c.drop(err)
 		}
 	}
-	c.journal(line, rep, err)
+	if !unjournaled(ctx) {
+		c.journal(line, rep, err)
+	}
 	return rep, err
 }
 
@@ -427,4 +437,154 @@ func (c *Client) Busy() bool {
 		return false
 	}
 	return true
+}
+
+// OwnerCheck is the log-only owner check of the tick-synchronous spike (docs/probes/drvspike.md): the first goroutine
+// that calls Claim (Pacer.Sleep) owns the tick; every later exchange, or Claim, from another goroutine is written to the
+// log with the verb, the tick, the goroutine and the call chain, the full stack once per site. It never changes
+// behaviour. Off unless D2DCTL_OWNER_LOG is set ("1" or "stderr": stderr, anything else: a file path, appended).
+type OwnerCheck struct {
+	mu    sync.Mutex
+	w     io.Writer
+	owner int64
+	ticks int // ticks stepped through this client, used when no journal is open
+	seen  map[string]bool
+}
+
+// NewOwnerCheck logs to w.
+func NewOwnerCheck(w io.Writer) *OwnerCheck { return &OwnerCheck{w: w, seen: map[string]bool{}} }
+
+func ownerFromEnv() *OwnerCheck {
+	v := os.Getenv("D2DCTL_OWNER_LOG")
+	switch v {
+	case "":
+		return nil
+	case "1", "stderr":
+		return NewOwnerCheck(os.Stderr)
+	}
+	f, err := os.OpenFile(v, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
+	if err != nil {
+		return NewOwnerCheck(os.Stderr)
+	}
+	return NewOwnerCheck(f)
+}
+
+// SetOwnerCheck turns the check on for this client (nil: off). For tests; call before the first command.
+func (c *Client) SetOwnerCheck(o *OwnerCheck) { c.own = o }
+
+// OwnerCheck returns the client's check, or nil when it is off.
+func (c *Client) OwnerCheck() *OwnerCheck { return c.own }
+
+// ownTick is the tick the exchange runs at: the journal's (it restarts at each game, like the record numbers of
+// d2ddet) when a journal is open, else the ticks stepped through this client.
+func (c *Client) ownTick() int {
+	if c.jr != nil {
+		return c.jr.Tick()
+	}
+	return -1
+}
+
+func goid() int64 {
+	var b [64]byte
+	s := string(b[:runtime.Stack(b[:], false)])
+	s = strings.TrimPrefix(s, "goroutine ")
+	if i := strings.IndexByte(s, ' '); i > 0 {
+		if n, err := strconv.ParseInt(s[:i], 10, 64); err == nil {
+			return n
+		}
+	}
+	return 0
+}
+
+// Claim makes the calling goroutine the owner if there is none yet. A later Claim from another goroutine is logged as
+// verb "sleep" (Pacer.Sleep calls it first on every call).
+func (o *OwnerCheck) Claim() {
+	if o == nil {
+		return
+	}
+	g := goid()
+	o.mu.Lock()
+	if o.owner == 0 {
+		o.owner = g
+		fmt.Fprintf(o.w, "owner: goroutine %d owns the tick\n", g)
+		o.mu.Unlock()
+		return
+	}
+	own := o.owner
+	tick := o.ticks
+	o.mu.Unlock()
+	if g != own {
+		o.report("sleep", tick, g, own)
+	}
+}
+
+// Off logs a non-exchange game-state call (Pacer.Watch, Pacer.AfterGame: they change when the stepping goroutine calls
+// back) made from a goroutine other than the owner, under the given verb.
+func (o *OwnerCheck) Off(verb string) {
+	if o == nil {
+		return
+	}
+	g := goid()
+	o.mu.Lock()
+	own, tick := o.owner, o.ticks
+	o.mu.Unlock()
+	if own != 0 && g != own {
+		o.report(verb, tick, g, own)
+	}
+}
+
+func (o *OwnerCheck) note(line string, tick int) {
+	g := goid()
+	o.mu.Lock()
+	own := o.owner
+	if tick < 0 {
+		tick = o.ticks
+	}
+	o.mu.Unlock()
+	if own != 0 && g != own {
+		verb, _, _ := strings.Cut(line, " ")
+		o.report(verb, tick, g, own)
+	}
+}
+
+// after counts the ticks of a step (the reply is not parsed: a failed step is counted too, the spike only needs an order of magnitude).
+func (o *OwnerCheck) after(line string) {
+	if f := strings.Fields(line); len(f) >= 2 && f[0] == "step" {
+		if n, err := strconv.Atoi(f[1]); err == nil {
+			o.mu.Lock()
+			o.ticks += n
+			o.mu.Unlock()
+		}
+	}
+}
+
+// report writes one line per off-owner exchange: "owner: OFF verb=V tick=T g=G owner=O site=A < B < C", and the full
+// stack of the first exchange of each site.
+func (o *OwnerCheck) report(verb string, tick int, g, own int64) {
+	var pcs [24]uintptr
+	n := runtime.Callers(3, pcs[:])
+	frames := runtime.CallersFrames(pcs[:n])
+	var chain []string
+	for {
+		f, more := frames.Next()
+		if f.Function != "" && !strings.Contains(f.Function, "/d2dctl.") && !strings.HasPrefix(f.Function, "runtime.") {
+			fn := f.Function
+			if i := strings.LastIndex(fn, "/"); i >= 0 {
+				fn = fn[i+1:]
+			}
+			chain = append(chain, fmt.Sprintf("%s:%d", fn, f.Line))
+		}
+		if !more || len(chain) >= 6 {
+			break
+		}
+	}
+	site := strings.Join(chain, " < ")
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	fmt.Fprintf(o.w, "owner: OFF verb=%s tick=%d g=%d owner=%d site=%s\n", verb, tick, g, own, site)
+	if !o.seen[site] {
+		o.seen[site] = true
+		buf := make([]byte, 8192)
+		fmt.Fprintf(o.w, "owner: STACK site=%s\n%s\n", site, buf[:runtime.Stack(buf, false)])
+	}
 }

@@ -1,10 +1,13 @@
 ---
 id: TASK-75145
-title: 'drvproto: the driver protocol our bot needs (needs first, upstreamable parts marked)'
-status: Queued
+title: >-
+  drvproto: the driver protocol our bot needs (needs first, upstreamable parts
+  marked)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:44:00Z'
+updated_date: '2026-12-20T00:53:00Z'
 labels:
   - docs
   - research
@@ -22,7 +25,6 @@ owns:
   - "docs/research/driver-protocol-2026-12-19.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-20 00:35'
 ---
 
 ## Description
