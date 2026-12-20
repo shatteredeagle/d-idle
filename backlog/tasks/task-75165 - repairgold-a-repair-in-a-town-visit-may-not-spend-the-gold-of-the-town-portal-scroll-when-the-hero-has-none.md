@@ -1,10 +1,13 @@
 ---
 id: TASK-75165
-title: 'repairgold: a repair in a town visit may not spend the gold of the town portal scroll when the hero has none'
-status: Proposed
+title: >-
+  repairgold: a repair in a town visit may not spend the gold of the town portal
+  scroll when the hero has none
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T22:06:00Z'
+updated_date: '2026-12-20T02:20:00Z'
 labels:
   - bot
   - bot-fix
