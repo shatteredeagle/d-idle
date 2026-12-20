@@ -15,3 +15,13 @@
 | TASK-74485 | Proposed | Proposed | lane-ops, later | entry criteria now met (uipilot Done, lanemanifest on main) (V); dep TASK-74484 removed | |
 | TASK-74487 | Proposed | Done (obsolete) | lane-bot | lanes/bot/CLAUDE.md exists (lanebotdoc 6a96e407a6); core has no session (lanedec-03 Done) (V) | |
 | TASK-74488 | Proposed | Proposed | lane-ops, later | still gated on the ui CI job being required (TASK-74504); dep TASK-74484 removed (Done) | |
+| TASK-74501 | Proposed | Proposed | lane-ops, waiting-owner | owner question (next area after the vault pilot, area labels) still open (V: no decisions.md line); dep TASK-74484 removed (Done) | owner: next area and area labels |
+| TASK-74504 | Proposed | Proposed | lane-ops, later | entry criterion (20 green ui runs over 7 days) not shown; ci.yml still has continue-on-error (V); dep TASK-74480 removed (Verify) | |
+| TASK-74523 | Proposed | Done | lane-ui | goldens/linux on main (a34e7b19b7) and ci.yml ui-linux sets GOLDEN_STRICT=1 (V), so box 3 met | |
+| TASK-74539 | Proposed | Deferred | lane-bot, parked | Necromancer is a third class, frozen 2026-12-14; box 1 on main d66bb3cc40 (V) | |
+| TASK-74881 | Proposed | Proposed (epic) | none (epic), now | children merged and in Verify except slecontoolsdrop (V); result line brought up to date | |
+| TASK-74968 | Proposed | Proposed (epic) | none (epic), now | T1 to T6 green across follow-up records, T7 partial (V); open children sr-p6-split, sr-p3b-hashfix, srr3levels | coordinator: close the epic once sr-p6-split is decided? |
+| TASK-74969 | Proposed | Verify | lane-lab, next | P0 merge done; only box 2, the Tyrael door drill (K5), is open and still gates the lab cutover; live_check line added | |
+| TASK-74972 | Proposed | Done | lane-lab | box 2's Opus review ran as srp3rev TASK-74982 (sr-p3-hash-review.md), fixes in sr-p3b-hashfix.md (V) | |
+| TASK-74974 | Proposed | Done | lane-lab | T4 day two (TASK-75109), T6 green (TASK-75108), Opus review (sr-p5-opus-review.md) (V); T7 stays partial, stated | |
+| TASK-74975 | Proposed | Proposed | lane-lab, next | not started; owner decides any upstream offer; dep TASK-74974 removed (Done) | |
