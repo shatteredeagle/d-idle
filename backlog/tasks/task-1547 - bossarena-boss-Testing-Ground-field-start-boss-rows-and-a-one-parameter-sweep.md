@@ -18,7 +18,6 @@ ordinal: 711000
 card: "bossarena"
 no_milestone: "user idea 2026-12-03, tooling for boss iteration"
 branch: agent/bossarena
-lane: next
 owns:
   - "cmd/d2scenario/bossarena.go"
   - "cmd/d2scenario/bossarena_test.go"
@@ -30,6 +29,9 @@ owns:
 result: "Boss arena tool (d2scenario bossarena plan/report, tools/provingground/bossarena.sh) built and unit-tested offline; NOT run live, no sweep yet. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: One small sweep run on the worker host, or the exact command (live check)."
 exclusive: []
 contracts: []
+lane: "later"
+live_check: "lab: tools/provingground/bossarena.sh plan then report for one small sweep (Paladin Andariel, 1 cell x 3 seeds); success: report prints a kill table per cell."
+lane_note: "kept in Verify: live check still wanted: arena tool never run as a sweep by this card (arenarun and bossbehaviour used it later, so a small sweep is cheap)."
 ---
 
 ## Description

@@ -3,7 +3,7 @@ id: TASK-1517
 title: >-
   orphanfix: didle orphans after kill -9, token out of logs, run dir cleanup,
   --data after the word
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-02T16:31:00Z'
@@ -19,7 +19,6 @@ priority: medium
 ordinal: 706000
 card: "orphanfix"
 branch: agent/orphanfix
-lane: next
 owns:
   - "cmd/didlebundle/"
   - "cmd/d2dview/"
@@ -27,8 +26,9 @@ owns:
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
-result: "Fixes the monitoring drill bugs (docs/probes/monitoring-drill-2026-12-02.md): (1) Linux orphans: bot keeps Pdeathsig SIGTERM (V real kill -9 test), tap gets none on purpose (the bot saves through it); orphans.go finds leftovers of this data folder by program name + DIDLE_DATA env + start time, status lists them (exit 5, JSON orphans), stop and the next start end them bot first then d2d then tap, start refused naming pids if they survive; (2) per-run socket folder removed at a clean exit; (3) login link not written to didle.log (HideLink when stdout is not a terminal) and ?t= tokens redacted from child logs; (4) --data accepted after status/stop/open. Verified offline: fakes, real subprocess tests on Linux, -race, vet linux/windows/darwin. Follow-up 2026-12-03 (Linux soak 0.1.4): d2d gets Pdeathsig from a pinned thread (internal/d2denv/spawn.go, V real kill -9 test), the tap exits itself 150 s after its launcher died (cmd/d2dview/parentwatch.go, V fake clock); next-start sweep stays. Not verified live: a real d2d/d2bot after kill -9 (does the bot finish its save on Pdeathsig SIGTERM; does d2d autosave survive a sweep SIGKILL), Windows unchanged."
-evidence: "go test -race -p 1 ./cmd/didlebundle: TestPdeathsigKill9, TestRealScanAndSweep, TestStatusAndStopWithOrphans, TestStartEndsOrphansOrRefuses, TestCleanStopRemovesRunDirAndLeaksNoToken, TestRedactWriter"
+result: "Fixes the monitoring drill bugs (docs/probes/monitoring-drill-2026-12-02.md): (1) Linux orphans: bot keeps Pdeathsig SIGTERM (V real kill -9 test), tap gets none on purpose (the bot saves through it); orphans.go finds leftovers of this data folder by program name + DIDLE_DATA env + start time, status lists them (exit 5, JSON orphans), stop and the next start end them bot first then d2d then tap, start refused naming pids if they survive; (2) per-run socket folder removed at a clean exit; (3) login link not written to didle.log (HideLink when stdout is not a terminal) and ?t= tokens redacted from child logs; (4) --data accepted after status/stop/open. Verified offline: fakes, real subprocess tests on Linux, -race, vet linux/windows/darwin. Follow-up 2026-12-03 (Linux soak 0.1.4): d2d gets Pdeathsig from a pinned thread (internal/d2denv/spawn.go, V real kill -9 test), the tap exits itself 150 s after its launcher died (cmd/d2dview/parentwatch.go, V fake clock); next-start sweep stays. Not verified live: a real d2d/d2bot after kill -9 (does the bot finish its save on Pdeathsig SIGTERM; does d2d autosave survive a sweep SIGKILL), Windows unchanged. [bclean-verify2 2026-12-20] Verified live: kill -9 of the launcher: the next start sweeps the leftover d2dview and d2d (pass) and Windows leaves 0 orphans; token redaction in logs seen with 0 token lines."
+evidence: "docs/probes/bundle-linux-soak-0.1.4-2026-12-03.md (kill -9 row, orphans after stop none), docs/probes/bundle-windows-soak-0.1.4-2026-12-03.md (kill row, 0 orphans)"
+verified: "live"
 ---
 
 ## Description

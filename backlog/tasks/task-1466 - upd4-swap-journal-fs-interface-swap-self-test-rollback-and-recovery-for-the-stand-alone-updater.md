@@ -1,7 +1,7 @@
 ---
 id: TASK-1466
 title: 'upd4-swap: journal, fs-interface swap, self-test, rollback and recovery for the stand-alone updater'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-01T16:11:00Z'
@@ -16,13 +16,14 @@ priority: medium
 ordinal: 685000
 card: "upd4-swap"
 branch: agent/upd4swap
-lane: next
 owns:
   - "internal/didleupdate/swap*.go"
   - "internal/didleupdate/journal*.go"
 exclusive: []
 contracts: []
-result: "internal/didleupdate journal.go, swap.go, swap_fs.go: FS interface, journal, swap with launcher last, self-test child with auto rollback, Recover (incl. corrupt journal), Rollback, CleanUpdate, one previous generation, data backup, rename retry, helper flag for a non-renamable running exe. Tests replay a kill before and after every step plus ENOSPC and permission faults at every step: tree fully old or new, data/ hash unchanged. Offline only; Windows running-exe rename is U (slice 8)."
+result: "internal/didleupdate journal.go, swap.go, swap_fs.go: FS interface, journal, swap with launcher last, self-test child with auto rollback, Recover (incl. corrupt journal), Rollback, CleanUpdate, one previous generation, data backup, rename retry, helper flag for a non-renamable running exe. Tests replay a kill before and after every step plus ENOSPC and permission faults at every step: tree fully old or new, data/ hash unchanged. Offline only; Windows running-exe rename is U (slice 8). [bclean-verify2 2026-12-20] Verified live: swap with self-test and rollback ran in the real drill (update to 0.1.6, rollback back to 0.1.5, data rule holds) (verified live, macOS M4, owner-pasted output)."
+evidence: "docs/probes/update-drill-real-2026-12-11-macos.md (GATE G5 MET: a real 0.1.5 client updated to 0.1.6 and rolled back, data rule holds, 12 checks PASS)"
+verified: "live"
 ---
 
 ## Description
