@@ -336,7 +336,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if gate != nil {
 		qr := newSaveQuestReader(func() string { return saveDirOf(ctx, o) }, func() string { return d2dCharName(o) })
 		qr.mem = memQuestSource(e)
-		go watchFeats(ctx, gate, qr, saveDirOf(ctx, o), tuner, mi.Mode, overlay.Values(""), log, 30*time.Second)
+		watchFeats(ctx, be.Clock, gate, qr, saveDirOf(ctx, o), tuner, mi.Mode, overlay.Values(""), log, 30*time.Second)
 	}
 
 	var cat bot.Catalog

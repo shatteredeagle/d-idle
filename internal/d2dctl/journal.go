@@ -2,6 +2,7 @@ package d2dctl
 
 import (
 	"bufio"
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -222,6 +223,17 @@ func isState(l string) bool { return strings.HasPrefix(l, "screen=") }
 
 // sockPath matches a socket path or abstract name in an error text (write unix @->/tmp/x/d2d-st-A.sock: broken pipe).
 var sockPath = regexp.MustCompile(`\S*\.sock\b`)
+
+type unjournaledKey struct{}
+
+// Unjournaled marks ctx so that Do leaves its exchanges out of the journal. For polls on a wall timer while nothing
+// steps (the wait for d2d to restart at a game boundary): their count depends on how long the restart takes, not on
+// ticks, so journaling them makes two same-seed runs differ by construction. They change no game state.
+func Unjournaled(ctx context.Context) context.Context {
+	return context.WithValue(ctx, unjournaledKey{}, true)
+}
+
+func unjournaled(ctx context.Context) bool { v, _ := ctx.Value(unjournaledKey{}).(bool); return v }
 
 // failText is the journal text of a failed exchange: the error with tabs flattened and the per-run socket path masked,
 // so two runs of one scenario on different sockets journal the same text and a real difference (the class, e.g.
