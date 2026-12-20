@@ -1,10 +1,13 @@
 ---
 id: TASK-75147
-title: 'pgclass: which Proving Ground scenarios can run on the ScenarioRunner (classify, gap list, pilot)'
-status: In Progress
+title: >-
+  pgclass: which Proving Ground scenarios can run on the ScenarioRunner
+  (classify, gap list, pilot)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:52:00Z'
+updated_date: '2026-12-20T00:18:00Z'
 labels:
   - docs
   - research
