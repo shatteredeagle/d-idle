@@ -1,10 +1,13 @@
 ---
 id: TASK-75186
-title: 'drinkgate: no second healing or mana potion within the spacing window across the guard reflex and fighter paths'
-status: Proposed
+title: >-
+  drinkgate: no second healing or mana potion within the spacing window across
+  the guard reflex and fighter paths
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T21:09:00Z'
+updated_date: '2026-12-20T22:26:00Z'
 labels:
   - bot
   - bot-fix
