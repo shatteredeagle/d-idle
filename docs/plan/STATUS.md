@@ -259,14 +259,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- fdbf9095d 12-19 23:14 `Merge agent/runendfreeze: Merge branch 'main' into runendfreeze` (runendfreeze)
+- 5877d0865 12-19 23:12 `Merge branch 'main' into runendfreeze` (-)
 - 0c19d4648 12-19 22:58 `Merge agent/dxwirepins: Merge branch 'main' into dxwirepins` (dxwirepins)
 - 927b0fddb 12-19 22:57 `Merge branch 'main' into dxwirepins` (-)
+- 21547712b 12-19 22:57 `Merge origin/main into agent/runendfreeze` (-)
 - e306678c6 12-19 22:28 `Merge agent/board-1219o: Merge branch 'main' into board-1219o` (board-1219o)
 - 5b47fa0a5 12-19 22:27 `Merge branch 'main' into board-1219o` (-)
 - 21ec69ea3 12-19 22:13 `Merge agent/featsread: Merge branch 'main' into featsread` (featsread)
 - b94773977 12-19 22:12 `Merge branch 'main' into featsread` (-)
 - fe24896b0 12-19 21:49 `Merge agent/yieldclock: Merge branch 'main' into yieldclock` (yieldclock)
-- cda3c1432 12-19 21:48 `Merge branch 'main' into yieldclock` (-)
-- 63043d657 12-19 21:40 `Merge agent/waitpoll: Merge branch 'main' into waitpoll` (waitpoll)
-- d539ecd23 12-19 21:39 `Merge branch 'main' into waitpoll` (-)
 <!-- statusgen:end -->

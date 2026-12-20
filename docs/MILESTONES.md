@@ -50,7 +50,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| m-14 Proving Ground and lab | 179 | 128 | 2 | 0 | 33 | 0 | 14 | 72% | 2026-12-20 | 46 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 179 | 128 | 2 | 0 | 33 | 0 | 14 | 72% | 2026-12-20 | 43 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-8 Fork and upstream sync | 40 | 20 | 0 | 0 | 2 | 0 | 18 | 50% | 2026-12-19 | 55 | TASK-75132 dxshipcheck, TASK-75123 dxwirepin2, TASK-75124 dxwirepin3 |
 | m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-15 Town and economy | 72 | 48 | 0 | 0 | 13 | 0 | 7 | 67% | 2026-12-19 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
