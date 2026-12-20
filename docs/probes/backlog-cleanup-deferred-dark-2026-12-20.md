@@ -64,3 +64,51 @@ TASK-224 | Deferred | Deferred | lane-lab (added), parked | only matters once ga
 TASK-251 | Deferred | Done (duplicate) | - | superseded by TASK-254 (Done) (V) | -
 TASK-764 | Deferred | Deferred | lane-bot, parked (was next) | blocked until town.plan graduates; dep TASK-715 -> TASK-1276; Why line written | -
 TASK-765 | Deferred | Done | - | SME advice recorded, merge db2f6c04fd (agent/smetown) (V); box ticked | -
+TASK-1253 | Dark | Dark | lane-ops, next | bot.arbiterControl enabled; review_by 2026-12-17 past (see below) | -
+TASK-1254 | Dark | Dark | lane-ops, next | bot.arbiterFamilies enabled; review_by 2026-12-17 past | -
+TASK-1255 | Dark | Dark | lane-ops, next | bot.checkpointEnable enabled; review_by 2026-12-17 past | -
+TASK-1260 | Dark | Done | - | row default-on since dlgrad1 8091dab4a4 (V) | -
+TASK-1261 | Dark | Dark | lane-ops, next | combat.missileDodge enabled since 2026-10-30; review_by 2026-12-17 past | -
+TASK-1262 | Dark | Dark | lane-ops, next | combat.standOK enabled; review_by 2026-12-26 | -
+TASK-1264 | Dark | Dark | lane-ops, next | items.advisor enabled; review_by 2026-12-28 | -
+TASK-1265 | Deferred | Done | - | row default-on, owner go 2026-12-16, ladderrw c6861182b6 (V) | -
+TASK-1266 | Deferred | Deferred | lane-ops (added), parked | ladder.enabled by_design mode switch | -
+TASK-1267 | Dark | Done | - | row default-on (stage 1), dlapply f23ae29185 (V) | -
+TASK-1268 | Dark | Done | - | row default-on, vaultgrad 2a70459a0d (V) | -
+TASK-1272 | Dark | Dark | lane-ops, next | quests.stepExec enabled; review_by 2026-12-14 past | -
+TASK-1273 | Deferred | Deferred | lane-ops (added), parked | resource.gearDecisions by_design | -
+TASK-1274 | Deferred | Deferred | lane-ops (added), parked | resource.pointsDecisions by_design | -
+TASK-1275 | Deferred | Deferred | lane-ops (added), parked | town.identifyTome by_design | -
+TASK-1276 | Dark | Dark | lane-ops, next | town.plan enabled; review_by 2026-12-29; TASK-764 waits on it | -
+TASK-1448 | Dark | Done | - | row default-on, dlgrad2 1f74fd6aca (V) | -
+TASK-1496 | Dark | Done | - | row retired, 414eb535f8 (V) | -
+TASK-1560 | Dark | Deferred | lane-ops, parked | boss.retreat by_design (mirror was out of step) | -
+TASK-1598 | Dark | Deferred | lane-ops, waiting-owner | bot.savePointCapMin by_design, owner decision pending | adaptive save on or off? (card lane_note)
+TASK-1599 | Dark | Deferred | lane-ops, waiting-owner | bot.savePointInPlace by_design | same question
+TASK-1600 | Dark | Deferred | lane-ops, waiting-owner | bot.savePointRiskPct by_design | same question
+
+Mirror status changes were made with `python3 -I tools/backlog/darkcards.py sync` (the ledger is the source of truth) and kept only for this shard's cards; `sync --dry-run` now lists no change for them (V).
+
+## Dark-launch rows: overdue and near (read 2026-12-20, `tools/darklaunch/check.py --today D`)
+
+Only rows of status dark or trial fail the ledger check; enabled rows with a past review_by are stale but do not fail (V, tools/darklaunch/check.py docstring and runs below). `check.py --today 2026-12-24` FAILS on respec.planSwitch; `--today 2026-12-27` also on loot.rulesEngineLate (V). The data/darklaunch files are outside this card's owns and were not edited.
+
+Row | status | owner | review_by | fails from | recommendation
+---|---|---|---|---|---
+respec.planSwitch | dark | coordinator | 2026-12-23 | 2026-12-24 | decide before 12-24: it is ON in the app preset with the free Akara token only and waited for the 12-17 night earned runs; graduate the free-token half or extend with a new date and reason (U: whether those runs read it)
+loot.rulesEngineLate | dark | coordinator | 2026-12-25 | 2026-12-26 | value 1 is the code default since 2026-12-12; only the sell stage (2) is dark: extend with a dated reason or retire value 2
+route.catacombsMinHealing | dark | owner | 2026-12-23 | no (owner row, default_if_silent keep, monthly batch 2027-01-01) | owner batch
+boss.andarielGateFromPlan, town.tripMaxPerHour | dark | owner | 2026-12-30 | no (owner rows, monthly batch) | owner batch
+quests.stepExec | enabled | coordinator | 2026-12-14 | no | run the four stepexec scenarios and the sandbox watch, or extend
+bot.arbiterControl, bot.arbiterFamilies | enabled | coordinator | 2026-12-17 | no | extend with reason or retire; graduation needs per-family verdicts and an owner go
+bot.checkpointEnable | enabled | coordinator | 2026-12-17 | no | extend until the live drill runs in an earned window, or retire
+combat.missileDodge | enabled | coordinator | 2026-12-17 | no | enabled since 2026-10-30, no drill on record (U): run it or retire
+combat.standOK | enabled | coordinator | 2026-12-26 | no | standing-Fallen drill, then graduate or extend
+items.advisor | enabled | coordinator | 2026-12-28 | no | d2-sme review of advice lines, then graduate or extend
+town.plan | enabled | coordinator | 2026-12-29 | no | pick the stage to graduate (dlapply note), unblocks TASK-764
+
+Also found (V): `data/darklaunch-cap.json` ratchet_by 2026-12-11 is past (WARN: lower the cap by one, move ratchet_by 7 days); and 19 open ledger rows have no mirror card (`check.py` WARN; `darkcards.py sync --dry-run` would create TASK ids for boss.andarielGateFromPlan, bot.castGuardMode, bot.deathPauseResumeMin, bot.monDmgPct, campaign.denNoKitMinLevel, combat.dangerHitClass, combat.dangerScore, combat.leaveTime, combat.packDangerNormal, loot.rulesEngineLate, loot.vaultTidyAuto, quests.autoAll, quests.autoRetryNoCap, respec.driver, respec.planSwitch, route.brokeWaiveMin, route.catacombsMinHealing, route.roadFloorsOff, town.tripMaxPerHour). Not done here: it creates cards outside this shard and relabels about 18 other cards; one `darkcards.py sync` on its own branch does it.
+
+## Counts
+
+78 cards examined. Deferred cards (56): 26 Done obsolete, 3 Done duplicate, 1 Done (work was merged: TASK-765), 26 kept Deferred with a lane_note naming the unfreeze condition. Dark ledger mirrors (22): 6 Done (row default-on or retired), 8 kept Dark (row enabled), 5 Deferred by_design (parked), 3 Deferred waiting-owner (one owner question). Lane labels added on 14 cards (lane-bot 3, lane-ui 1, lane-lab 1, lane-decomp 5, lane-ops 4) and TASK-764 moved from lane next to parked; dependencies on Done or closed cards removed or replaced on 24 cards. needs-triage: 0. No card of this shard is In Progress, Queued or on an unmerged live branch.

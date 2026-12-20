@@ -8,8 +8,8 @@ created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
+  - dark
 milestone: m-13
 dependencies: []
 priority: medium
@@ -21,6 +21,8 @@ owns:
   - "data/darklaunch/items.advisor.json"
 exclusive: []
 contracts: []
+lane: next
+lane_note: "backlog cleanup 2026-12-20: ledger row items.advisor is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-28; ON in the d.idle app preset (lines only). Next: d2-sme review of the advice lines per class, then graduate or extend."
 ---
 
 ## Description
