@@ -242,20 +242,6 @@ func (r *Runner) brokeRouteWaived(s *d2.Snapshot, hasTP bool) bool {
 	return true
 }
 
-// brokeWaivedNow is the waiver's state without its side effects (brokeRouteWaived logs and moves the clock): the knob is on, the
-// hero has no scroll and cannot pay for one, and the stall clock has run the waive delay.
-func (r *Runner) brokeWaivedNow(s *d2.Snapshot, hasTP bool) bool {
-	min := r.e.Tune.Route.BrokeWaiveMin
-	if min <= 0 || hasTP || s == nil || s.Player == nil {
-		return false
-	}
-	r.obMu.Lock()
-	defer r.obMu.Unlock()
-	st := r.brokeStall
-	return !st.since.IsZero() && st.canPay.IsZero() && r.e.Clock.Now().Sub(st.since) >= time.Duration(min)*time.Minute &&
-		s.Player.Gold+s.Player.StashGold < r.e.Tune.Resource.KitTPGold
-}
-
 // brokeLog writes one line per change of verdict or reason and then one per brokeLogEvery (guarded by obMu).
 func (r *Runner) brokeLog(now time.Time, verdict, reason string, kv ...any) {
 	st := &r.brokeStall

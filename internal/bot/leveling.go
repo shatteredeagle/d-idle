@@ -274,10 +274,10 @@ func bestFarm(cands []farmCand, open func(area int) bool) (int, bool) {
 
 // brokeFarmArea is the farm of a hero the broke waiver let through (card brokefarm, RK6186): while it has no scroll and cannot
 // pay for one, it farms the best field its admit rows and the road guards leave open WITHOUT the waiver, until gold pays the scroll
-// (the waiver then ends) rather than walking on to the next quest area. ok is false when the hero is not waived or nothing is open;
+// (the waiver then ends; asking it here also keeps its clock running) rather than walking on to the next quest area. ok is false when the hero is not waived or nothing is open;
 // the poverty farm below then decides as before.
 func (r *Runner) brokeFarmArea(s *d2.Snapshot) (int, bool) {
-	if s == nil || s.Player == nil || s.Player.Difficulty != d2.Normal || !r.brokeWaivedNow(s, r.resInput(s).HasTP) {
+	if s == nil || s.Player == nil || s.Player.Difficulty != d2.Normal || !r.brokeRouteWaived(s, r.resInput(s).HasTP) {
 		return 0, false
 	}
 	v := r.admitView(s)
