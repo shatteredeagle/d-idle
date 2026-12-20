@@ -197,7 +197,6 @@
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
-| t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
 | act2quests | proposed | - | `tools/provingground/scenarios/act2quests.json`<br>`data/seeds/heldout.d/act2quests.json`<br>`tools/provingground/golden` | - |
 | act2merc | proposed | - | `docs/research/act2quests-merc-2026-12-20.md` | - |
 | mainred1220 | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene_statusdiff.py`<br>`tools/backlog/status.py`<br>`tools/backlog/test_status_abbrev.py` | - |
@@ -257,14 +256,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 997920e974 12-20 18:20 `Merge agent/t6stretch5: Merge branch 'main' into t6stretch5` (t6stretch5)
+- 4a791e4fd3 12-20 18:18 `Merge branch 'main' into t6stretch5` (-)
+- c37275e4cd 12-20 18:00 `Merge agent/bosstriplog: Merge branch 'main' into bosstriplog` (bosstriplog)
+- 203b7b0965 12-20 17:57 `Merge branch 'main' into bosstriplog` (-)
 - a9d3f0933f 12-20 17:44 `Merge agent/audits1220: Merge branch 'main' into audits1220` (audits1220)
 - a0b0a20c94 12-20 17:42 `Merge branch 'main' into audits1220` (-)
 - c62a324a59 12-20 17:32 `Merge agent/genparity: Merge branch 'main' into genparity` (genparity)
 - e4865fad2b 12-20 17:29 `Merge branch 'main' into genparity` (-)
 - 51b34b165b 12-20 17:05 `Merge agent/bossgoldgate: Merge branch 'main' into bossgoldgate` (bossgoldgate)
 - a7e29079dc 12-20 17:05 `Merge agent/drinkgate: Merge branch 'main' into drinkgate` (drinkgate)
-- 6ab1667b66 12-20 17:03 `Merge branch 'main' into bossgoldgate` (-)
-- 63c4018def 12-20 17:03 `Merge branch 'main' into drinkgate` (-)
-- 9312f76683 12-20 16:52 `Merge agent/tpbuyfirst: Merge branch 'main' into tpbuyfirst` (tpbuyfirst)
-- 1871fe962d 12-20 16:50 `Merge branch 'main' into tpbuyfirst` (-)
 <!-- statusgen:end -->
