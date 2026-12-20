@@ -26,7 +26,7 @@ exclusive: []
 contracts: []
 result: "Unit-tested only (go test -race -count=20 ./internal/boss). Live: NOT verified; act1.forgotten.countess was RED/BLOCKED on the builder (potion guard, record not observed), no determinism pair. level 25 levelmap lists no chest 580. See the probe doc. closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: act1.forgotten.countess GREEN Paladin 11 and Sorceress 3 on the builder (CHEATED setup, mechanics only). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
 lane: next
-live_check: "Proving Ground row on a lab slot (tools/live.sh d2scenario -id <row>, scenario file tools/provingground/scenarios/act1more.json), seeds Paladin 11 and Sorceress 3; success = GREEN 3 of 3 with writes after start 0 (setups are CHEATED, so mechanics only) row act1.forgotten.countess"
+live_check: "Proving Ground row on a lab slot (tools/live.sh d2scenario -id <row>, scenario file tools/provingground/scenarios/act1.json), seeds Paladin 11 and Sorceress 3; success = GREEN 3 of 3 with writes after start 0 (setups are CHEATED, so mechanics only) row act1.forgotten.countess"
 ---
 
 ## Description

@@ -29,8 +29,8 @@ owns:
 result: "Cause (S, no install on the build hosts): the icon was already picked by base class; the game jewel art is untinted grey-white, so all jewels looked alike. Fix: status.Item.kind, jewel cells tinted by quality, type-letter fallback for items with no icon, console debug log once per code, fixture, TestRealIconAudit (not run: no install). Pictures viewed on the worker host, not live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Pictures viewed at 1366x768 and 412x780, dark and light. Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Box 4 (pictures viewed at two widths) dismissed by ADR 0031 point 1."
 exclusive: []
 contracts: []
-verified: "offline"
-evidence: "go test ./internal/watch (item kind, jewel tint, type-letter fallback; card result); pictures viewed at two sizes is a look dismissed by ADR 0031 point 1 (synthetic proof replaces a user look)"
+verified: offline
+evidence: "go test ./internal/watch (item kind, jewel tint, type-letter fallback; card result); pictures viewed at two sizes is a look dismissed by ADR 0031 point 1 (synthetic proof replaces a user look) Re-run 2026-12-20 on the builder at bd986c0417: go test -p 1 ./internal/watch/... ./internal/unlock/... ./internal/access/... ./internal/store/... ./internal/merc/... ./internal/invdesk/... all ok (V)."
 ---
 
 ## Description

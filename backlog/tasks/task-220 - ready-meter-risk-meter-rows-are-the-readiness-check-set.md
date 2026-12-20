@@ -23,8 +23,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. All acceptance boxes were ticked at merge; the card had no result line and was parked by mistake as Deferred."
-verified: "offline"
-evidence: "internal/watch/unlockrisk_test.go: TestRiskVerdictAgainstTheGuards (ResistGap row, two classes) and golden payloads, built with TASK-159; all three boxes ticked"
+verified: offline
+evidence: "internal/watch/unlockrisk_test.go: TestRiskVerdictAgainstTheGuards (ResistGap row, two classes) and golden payloads, built with TASK-159; all three boxes ticked Re-run 2026-12-20 on the builder at bd986c0417: go test -p 1 ./internal/watch/... ./internal/unlock/... ./internal/access/... ./internal/store/... ./internal/merc/... ./internal/invdesk/... all ok (V)."
 ---
 
 ## Description

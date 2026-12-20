@@ -25,8 +25,8 @@ owns:
 exclusive: []
 contracts: []
 result: "BUILT offline 2026-11-11 (branch agent/onboarding): panel web/panels/onboarding, /api/onboarding, data/onboarding/en.json, docs/onboarding.md. Tests: Go state/endpoints, node DOM golden, pattern tests, uilint. Not verified live or in a browser. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: looked at in a real browser on a fresh hero (live check, not done). Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Box 4 (looked at in a real browser on a fresh hero) is a look, dismissed by ADR 0031 point 1."
-verified: "offline"
-evidence: "go test ./internal/watch (onboarding state and endpoints), node DOM golden, uilint (card result 2026-11-11); fresh-hero browser look dismissed by ADR 0031 point 1 (synthetic proof replaces a user look)"
+verified: offline
+evidence: "go test ./internal/watch (onboarding state and endpoints), node DOM golden, uilint (card result 2026-11-11); fresh-hero browser look dismissed by ADR 0031 point 1 (synthetic proof replaces a user look) Re-run 2026-12-20 on the builder at bd986c0417: go test -p 1 ./internal/watch/... ./internal/unlock/... ./internal/access/... ./internal/store/... ./internal/merc/... ./internal/invdesk/... all ok (V)."
 ---
 
 ## Description

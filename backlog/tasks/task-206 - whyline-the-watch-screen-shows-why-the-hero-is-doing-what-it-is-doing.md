@@ -43,8 +43,8 @@ owns:
 exclusive: []
 contracts: []
 result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: verified on the live sandbox (needs the passphrase for the page; API fields by curl). Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Box 5 (live sandbox with the passphrase, API fields by curl) is a scripted API check dismissed by ADR 0031 point 1."
-verified: "offline"
-evidence: "verify-matrix class O; watch API fields are scripted-API checks (ADR 0031 point 1): go test ./internal/watch ./internal/explain; docs/probes/dark-queue-final-2026-11-27.md lists the why-line rows"
+verified: offline
+evidence: "verify-matrix class O; watch API fields are scripted-API checks (ADR 0031 point 1): go test ./internal/watch ./internal/explain; docs/probes/dark-queue-final-2026-11-27.md lists the why-line rows Re-run 2026-12-20 on the builder at bd986c0417: go test -p 1 ./internal/watch/... ./internal/unlock/... ./internal/access/... ./internal/store/... ./internal/merc/... ./internal/invdesk/... all ok (V)."
 ---
 
 ## Description

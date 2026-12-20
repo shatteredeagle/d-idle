@@ -31,7 +31,7 @@ owns:
 exclusive: []
 contracts: []
 result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: uncheated realtime hour reaches the next campaign step. Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. duplicate of TASK-245 for the open box (uncheated realtime hour)."
-verified: "U"
+verified: U
 evidence: "duplicate of TASK-245 (firsthour): the uncheated realtime hour measurement is that card; the stall cause (AC1) is named in docs/fresh-start-pace.md and fixed in internal/resource/recovery.go"
 ---
 
