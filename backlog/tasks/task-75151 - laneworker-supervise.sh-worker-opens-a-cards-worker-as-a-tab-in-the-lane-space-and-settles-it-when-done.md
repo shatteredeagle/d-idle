@@ -15,12 +15,13 @@ dependencies:
 priority: high
 ordinal: 69075000
 card: "laneworker"
-branch: agent/board-1219f
+branch: agent/laneworker
 lane: later
 verified: U
-result: "filed, not started; nothing verified live"
+result: "(APP = the app binary, a host value) worker and worker-done implemented and tested offline with a stub app (boxes 1 to 3); NOT verified live (box 4 open). Live check for the coordinator: (1) $APP do space.new '{\"name\":\"lane-zz\",\"folder\":\"$HOME/code/d2lod-wt/coordinator\",\"focus\":false}' on a throwaway space, mkdir a worktree dir ~/code/d2lod-wt/zzcard; (2) LANESUP_APP_BIN=$APP tools/lanes/supervise.sh worker --dry-run zz zzcard, then without --dry-run: $APP ls shows tab zzcard in lane-zz and the owner sees it nested under the lane row; (3) worker-done zz zzcard: ls shows settled true, tab still present and its terminal running; (4) close the throwaway space with space.close."
 partial: true
 partial_reason: "filed by the board batch; the work happens on its own branch"
+evidence: "bash tools/lanes/supervise_test.sh (stub app) ok; bash -n clean"
 owns:
   - "tools/lanes/supervise.sh"
   - "tools/lanes/supervise_test.sh"
@@ -37,8 +38,8 @@ Why: workers briefed per card are invisible in the app today; the sidebar can on
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 supervise.sh worker <lane> <card> opens a tab named <card> in the lane's space with the card's worktree as folder (app tab.new), refuses past 3 open workers per lane, and has --dry-run
-- [ ] #2 supervise.sh worker-done <lane> <card> settles the tab (app tab.settle); the tab keeps running
-- [ ] #3 supervise_test.sh covers open, cap, done and dry-run with a stub app binary
+- [x] #1 supervise.sh worker <lane> <card> opens a tab named <card> in the lane's space with the card's worktree as folder (app tab.new), refuses past 3 open workers per lane, and has --dry-run
+- [x] #2 supervise.sh worker-done <lane> <card> settles the tab (app tab.settle); the tab keeps running
+- [x] #3 supervise_test.sh covers open, cap, done and dry-run with a stub app binary
 - [ ] #4 one live check with a throwaway session on a hidden test space shows the tab nested under the lane row and settled afterwards; result says verified live or not
 <!-- AC:END -->
