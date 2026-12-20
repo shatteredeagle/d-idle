@@ -117,7 +117,28 @@ func (c *Controller) cell(p input.Point) (x, y float64) {
 // ---- pixels ----
 
 // MoveMouse hovers the pointer ("move x y"). Game pixels are our client coordinates: the frame is 800x600 (V, "info").
-func (c *Controller) MoveMouse(x, y int) error { return c.C.Hover(c.ctx(), x, y) }
+func (c *Controller) MoveMouse(x, y int) error { return c.applied(c.C.Hover(c.ctx(), x, y)) }
+
+// applied makes a pixel input take effect at a defined tick. d2d queues key, click and move input and the game thread
+// consumes it on wall time, so under lockstep a read right after the verb saw the effect in a slow run and not in a fast
+// one (sr-p5-t6-stretch section 3: "key i", then "state": inventory=1 with D2DCTL_DELAY_MS=8, inventory=0 plain). One
+// "step 1" after a successful verb lets the game thread drain its input queue at a tick boundary before the caller reads
+// (S: the fork's frame order was not read; the stretched pair run is the check). Only a Pacer steps; a wall clock needs
+// no step, and a failed verb is returned as is.
+func (c *Controller) applied(err error) error {
+	if err != nil {
+		return err
+	}
+	switch k := c.Clock.(type) {
+	case *Pacer:
+		k.Sleep(TickDur)
+	case interface{ Lockstep() bool }: // d2denv.LateClock: a Pacer once "clock" says lockstep (the bot's own clock)
+		if k.Lockstep() {
+			c.Clock.Sleep(TickDur)
+		}
+	}
+	return nil
+}
 
 // Click sends "click" or "rclick". Modifiers are not on the channel (V: "key shift" is an error, P3 of the
 // fork is not done), so any modifier is ErrUnsupported; shift-drinking has Belt.
@@ -126,9 +147,9 @@ func (c *Controller) Click(b input.Button, x, y int, mods ...input.Mod) error {
 		return unsupported(fmt.Sprintf("%v-click: the channel has no click modifiers (use Belt for potions)", mods))
 	}
 	if b == input.Right {
-		return c.C.RClick(c.ctx(), x, y)
+		return c.applied(c.C.RClick(c.ctx(), x, y))
 	}
-	return c.C.Click(c.ctx(), x, y)
+	return c.applied(c.C.Click(c.ctx(), x, y))
 }
 
 // Key sends "key <d2d name>" (see KeyName for the table and its tags).
@@ -137,11 +158,11 @@ func (c *Controller) Key(name string) error {
 	if err != nil {
 		return err
 	}
-	return c.C.Key(c.ctx(), k)
+	return c.applied(c.C.Key(c.ctx(), k))
 }
 
 // TypeChar sends one character with "text" (name entry, gold amount).
-func (c *Controller) TypeChar(ch rune) error { return c.C.Text(c.ctx(), string(ch)) }
+func (c *Controller) TypeChar(ch rune) error { return c.applied(c.C.Text(c.ctx(), string(ch))) }
 
 // Hold and Release need key down/up, which the channel lacks (V: only "key <name>", a press).
 func (c *Controller) Hold(key string) error    { return unsupported("Hold " + key) }

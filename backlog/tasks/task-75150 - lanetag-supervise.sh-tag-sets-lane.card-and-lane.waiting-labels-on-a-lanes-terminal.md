@@ -11,7 +11,7 @@ labels:
   - lane-ops
 milestone: m-23
 dependencies: []
-priority: low
+priority: high
 ordinal: 69074000
 card: "lanetag"
 branch: agent/board-1219f

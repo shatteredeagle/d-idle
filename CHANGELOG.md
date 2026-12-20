@@ -46,6 +46,31 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into drvspike <!--sg:agent/drvspike-->
+- Merge branch 'main' into runendfreeze <!--sg:agent/runendfreeze-->
+- Merge branch 'main' into dxwirepins <!--sg:agent/dxwirepins-->
+- Merge branch 'main' into board-1219o <!--sg:agent/board-1219o-->
+- Merge branch 'main' into featsread <!--sg:agent/featsread-->
+- Merge branch 'main' into yieldclock <!--sg:agent/yieldclock-->
+- Merge branch 'main' into waitpoll <!--sg:agent/waitpoll-->
+- Merge branch 'main' into keytick <!--sg:agent/keytick-->
+- Merge branch 'main' into journalfix <!--sg:agent/journalfix-->
+- Merge branch 'main' into repairgold <!--sg:agent/repairgold-->
+- Merge branch 'main' into guardreg <!--sg:agent/guardreg-->
+- Merge branch 'main' into bosstry <!--sg:agent/bosstry-->
+- Merge branch 'main' into brokeboard <!--sg:agent/brokeboard-->
+- Merge branch 'main' into retrycaplab <!--sg:agent/retrycaplab-->
+- Merge branch 'main' into drvproto <!--sg:agent/drvproto-->
+- Merge branch 'main' into t6stretch3 <!--sg:agent/t6stretch3-->
+- Merge branch 'main' into pgclass <!--sg:agent/pgclass-->
+- Merge branch 'main' into t6stretch2 <!--sg:agent/t6stretch2-->
+- board: shipwire, d2botsock, tsdocs cards <!--sg:agent/board-1219n-->
+- board: waitpoll, yieldclock, featsread cards <!--sg:agent/board-1219l-->
+- Merge branch 'main' into board-1219j <!--sg:agent/board-1219j-->
+- Merge branch 'main' into dxstepper <!--sg:agent/dxstepper-->
+- Merge branch 'main' into brokedead <!--sg:agent/brokedead-->
+- Merge branch 'main' into board-1219e <!--sg:agent/board-1219e-->
+- Merge branch 'main' into board-1219g <!--sg:agent/board-1219g-->
 - Merge branch 'main' into board-1219d <!--sg:agent/board-1219d-->
 - Merge branch 'main' into board-1219f <!--sg:agent/board-1219f-->
 - Merge branch 'main' into dxtoolsweep <!--sg:agent/dxtoolsweep-->
