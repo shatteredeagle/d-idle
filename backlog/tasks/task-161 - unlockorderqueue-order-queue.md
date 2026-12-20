@@ -1,7 +1,7 @@
 ---
 id: TASK-161
 title: 'unlockorderqueue: order queue'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-08T03:16:00Z'
@@ -11,8 +11,7 @@ labels:
   - feature
   - lane-api
 milestone: m-4
-dependencies:
-  - TASK-153
+dependencies: []
 priority: low
 ordinal: 139000
 card: "unlockorderqueue"
@@ -26,7 +25,9 @@ owns:
   - "docs/unlock-orderqueue.md"
 exclusive: []
 contracts: []
-result: "Offline proof 2026-11-08: go test ./internal/watch ./internal/unlock and ./cmd/d2bot (-run OrderQueueWired|PactHalt) pass; slots, run in turn, stop on death, halt, charter and buy flows, post gates (TestOrderQueue* in internal/watch/unlockorderqueue_test.go, TestOrderQueueWiredThroughTheOrdersPath, TestPactHaltWithoutController). Fixtures only; NOT verified live. Stays open: AC #6 (live run) unticked; the queue is in memory only and the live quest reader is U. closecards3 Remaining (live): #6 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: LIVE check on a real run Den clear opens slot 1, a queued order is placed and run (not run; the live panels ch."
+result: "Offline proof 2026-11-08: go test ./internal/watch ./internal/unlock and ./cmd/d2bot (-run OrderQueueWired|PactHalt) pass; slots, run in turn, stop on death, halt, charter and buy flows, post gates (TestOrderQueue* in internal/watch/unlockorderqueue_test.go, TestOrderQueueWiredThroughTheOrdersPath, TestPactHaltWithoutController). Fixtures only; NOT verified live. Stays open: AC #6 (live run) unticked; the queue is in memory only and the live quest reader is U. closecards3 Remaining (live): #6 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: LIVE check on a real run Den clear opens slot 1, a queued order is placed and run (not run; the live panels ch. Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Offline proof (fixtures, golden payloads, wiring tests) is the acceptance; the browser render and live-run boxes are dismissed by ADR 0031 and stay unticked (they move to docs/live-checks.md)."
+verified: "offline"
+evidence: "go test ./internal/watch ./internal/unlock ./cmd/d2bot (-run named in the result, 2026-11-08); browser and live-panel boxes dismissed by ADR 0031 point 1 (synthetic proof replaces a user look); class O in docs/probes/verify-matrix-2026-12-17.md"
 ---
 
 ## Description

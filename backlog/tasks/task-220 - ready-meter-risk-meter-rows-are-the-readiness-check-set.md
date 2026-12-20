@@ -1,7 +1,7 @@
 ---
 id: TASK-220
 title: 'ready-meter: risk meter rows are the readiness check set'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-09T14:27:00Z'
@@ -13,8 +13,7 @@ labels:
   - parked
   - lane-api
 milestone: m-25
-dependencies:
-  - TASK-214
+dependencies: []
 priority: low
 ordinal: 169000
 card: "ready-meter"
@@ -23,8 +22,9 @@ owns:
   - "internal/watch/unlockrisk_test.go"
 exclusive: []
 contracts: []
-lane: parked
-lane_note: "status Deferred (no result line)"
+result: "Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. All acceptance boxes were ticked at merge; the card had no result line and was parked by mistake as Deferred."
+verified: "offline"
+evidence: "internal/watch/unlockrisk_test.go: TestRiskVerdictAgainstTheGuards (ResistGap row, two classes) and golden payloads, built with TASK-159; all three boxes ticked"
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-138
 title: 'freshstart: tester hero reaches only clvl 3 in one hour (gold recovery loop)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-08T00:43:00Z'
@@ -30,8 +30,9 @@ owns:
   - "cmd/d2bot/resource_test.go"
 exclusive: []
 contracts: []
-lane: next
-result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: uncheated realtime hour reaches the next campaign step."
+result: "Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: uncheated realtime hour reaches the next campaign step. Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. duplicate of TASK-245 for the open box (uncheated realtime hour)."
+verified: "U"
+evidence: "duplicate of TASK-245 (firsthour): the uncheated realtime hour measurement is that card; the stall cause (AC1) is named in docs/fresh-start-pace.md and fixed in internal/resource/recovery.go"
 ---
 
 ## Description

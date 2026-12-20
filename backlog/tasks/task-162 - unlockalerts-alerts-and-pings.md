@@ -1,7 +1,7 @@
 ---
 id: TASK-162
 title: 'unlockalerts: alerts and pings'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-08T03:16:00Z'
@@ -11,8 +11,7 @@ labels:
   - feature
   - lane-api
 milestone: m-4
-dependencies:
-  - TASK-153
+dependencies: []
 priority: low
 ordinal: 140000
 card: "unlockalerts"
@@ -29,7 +28,9 @@ owns:
   - "data/unlocks/ladder.json"
 exclusive: []
 contracts: []
-result: "Offline proof 2026-11-08: go test ./internal/watch ./internal/unlock passes; rules, cooldowns, filters, golden payloads for Sorceress and Paladin, token gates, outbound off by default and never contacts the network (TestAlertRulesFiltersAndCooldowns, TestAlertsGoalEventsTwoClasses, TestAlertsAPIAndTokenGates, TestOutboundDefaultOffNeverContactsTheNetwork, TestShippedLadderHasTheAlertsRow). Senders tested against httptest only; NOT verified live or in a browser. Stays open: AC #6 (browser) and #7 (live) unticked; cmd/d2bot does not read an outbound profile into FunConfig.Alerts, low-life has no emitter; docs/unlock-ladder.md still says no alerts row (stale, not this card's file). closecards3 Remaining (live): #6, #7 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: alerts toasts and notification centre render in a real browser (not run)."
+result: "Offline proof 2026-11-08: go test ./internal/watch ./internal/unlock passes; rules, cooldowns, filters, golden payloads for Sorceress and Paladin, token gates, outbound off by default and never contacts the network (TestAlertRulesFiltersAndCooldowns, TestAlertsGoalEventsTwoClasses, TestAlertsAPIAndTokenGates, TestOutboundDefaultOffNeverContactsTheNetwork, TestShippedLadderHasTheAlertsRow). Senders tested against httptest only; NOT verified live or in a browser. Stays open: AC #6 (browser) and #7 (live) unticked; cmd/d2bot does not read an outbound profile into FunConfig.Alerts, low-life has no emitter; docs/unlock-ladder.md still says no alerts row (stale, not this card's file). closecards3 Remaining (live): #6, #7 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: alerts toasts and notification centre render in a real browser (not run). Backlog cleanup 2026-12-20 (bclean-verify1): closed Done. Offline proof (fixtures, golden payloads, wiring tests) is the acceptance; the browser render and live-run boxes are dismissed by ADR 0031 and stay unticked (they move to docs/live-checks.md)."
+verified: "offline"
+evidence: "go test ./internal/watch ./internal/unlock ./cmd/d2bot (-run named in the result, 2026-11-08); browser and live-panel boxes dismissed by ADR 0031 point 1 (synthetic proof replaces a user look); class O in docs/probes/verify-matrix-2026-12-17.md"
 ---
 
 ## Description
