@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-8 Fork and upstream sync | 40 | 20 | 0 | 0 | 2 | 0 | 18 | 50% | 2026-12-19 | 66 | TASK-75132 dxshipcheck, TASK-75123 dxwirepin2, TASK-75124 dxwirepin3 |
 | m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
-| m-14 Proving Ground and lab | 176 | 126 | 2 | 1 | 30 | 0 | 15 | 72% | 2026-12-19 | 55 | TASK-75023 d2botcpu, TASK-75159 t6stretch2, TASK-75116 srr3levels |
+| m-14 Proving Ground and lab | 177 | 126 | 3 | 0 | 31 | 0 | 15 | 71% | 2026-12-19 | 55 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-75147 pgclass |
 | m-21 Bot core and arbiter | 217 | 128 | 1 | 1 | 75 | 0 | 9 | 59% | 2026-12-19 | 50 | TASK-75060 readlean, TASK-75149 retrycaplab, TASK-973 arbmig |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 81 | 54 | 0 | 0 | 21 | 0 | 6 | 67% | 2026-12-19 | 16 | TASK-75045 d2botreprof, TASK-75150 lanetag, TASK-75151 laneworker |
