@@ -1,11 +1,11 @@
 ---
 id: TASK-75187
 title: 'genparity: generators byte-identical across envs (CI matrix test + lint)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T21:48:00Z'
-updated_date: '2026-12-20T21:49:00Z'
+updated_date: '2026-12-20T22:49:00Z'
 labels:
   - ops
   - chore
