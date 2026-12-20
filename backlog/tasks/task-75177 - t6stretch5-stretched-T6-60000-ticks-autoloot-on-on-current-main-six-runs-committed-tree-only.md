@@ -14,12 +14,11 @@ dependencies: []
 priority: medium
 ordinal: 69095000
 card: "t6stretch5"
-branch: agent/board-1220b
+branch: agent/t6stretch5
 lane: next
 verified: U
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+result: "verified live (headless d2d, seed 23, commit cfa3fa89d, six runs): RED only at the run end. 243 equal checkpoints, 383,131 to 383,716 identical records in every pair; run end now at the same tick 7263 in all six; first diverging place is the shutdown poll count at frozen tick 7263 (cmd use 7 vs state, cause S: Hand.Wait on a frozen clock). E vs F identical to the end. See docs/probes/sr-p5-t6-stretch5.md"
+evidence: "worker host lab dir det-st5: run.sh, pair.sh s5 d2bot.s5 23 60000 40m 6, d2ddet compare outputs in the doc; clean tree cfa3fa89d"
 controls: TODO
 owns:
   - "docs/probes/sr-p5-t6-stretch5.md"
@@ -35,6 +34,6 @@ Review F5: the stretched T6 is green on no commit; stretch 3 ran a throwaway mer
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Six stretched runs on a clean main commit named in the doc, compare output pasted
-- [ ] #2 Result states green or the first diverging tick and its cause (V or U)
+- [x] #1 Six stretched runs on a clean main commit named in the doc, compare output pasted
+- [x] #2 Result states green or the first diverging tick and its cause (V or U)
 <!-- AC:END -->
