@@ -1,7 +1,7 @@
 ---
 id: TASK-81
 title: 'fid-transitions: probe: area transitions and arrival position'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-07T18:03:00Z'
@@ -14,8 +14,7 @@ labels:
   - fidelity
   - parked
 milestone: m-2
-dependencies:
-  - TASK-55
+dependencies: []
 priority: low
 ordinal: 79000
 card: "fid-transitions"
@@ -23,9 +22,8 @@ owns:
   - "docs/probes/fid/fid-transitions.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: area transitions and arrival position are covered by docs/probes/fid/fid-warp-arrival.md (TASK-350, one proven d2d deviation in the arrival spot search, fix candidate on the private fork). Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/probes/fid/fid-warp-arrival.md"
 ---
 
 ## Description

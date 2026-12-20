@@ -13,9 +13,9 @@ labels:
   - d2d-skills
   - fidelity
   - parked
+  - lane-decomp
 milestone: m-2
-dependencies:
-  - TASK-85
+dependencies: []
 priority: low
 ordinal: 84000
 card: "fid-boss-skills"
@@ -25,7 +25,7 @@ exclusive: []
 contracts: []
 result: "Partial: boss_deaths ok and boss_level only the explained lifeless family (V run); boss skills have no differential (table side only). No AC ticked. Doc docs/probes/fid/fid-boss-skills.md. Not verified live."
 lane: parked
-lane_note: "status Deferred (Partial: boss_deaths ok and boss_level only the explained li)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred, partial (docs/probes/fid/fid-boss-skills.md): boss skills (Andariel poison, Blood Raven raise, Countess, Corpsefire) have no differential yet; dependency TASK-85 is Done and removed. Unfreeze: the decomp lane takes it into its own queue (ADR 0023 per-rule differential), or an earned run shows a deviation in this rule."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-94
 title: 'fid-quest-andariel: probe plus A:B: Andariel kill, Act 2 entry'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-07T18:04:00Z'
@@ -15,9 +15,7 @@ labels:
   - gate
   - parked
 milestone: m-2
-dependencies:
-  - TASK-55
-  - TASK-86
+dependencies: []
 priority: low
 ordinal: 92000
 card: "fid-quest-andariel"
@@ -25,9 +23,8 @@ owns:
   - "docs/probes/fid/fid-quest-andariel.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: the A:B verdict is replaced by per-rule differentials (ADR 0023) and the Andariel kill and Act 2 entry are measured by earned runs on d2d for gate G1 (release/gates.json; docs/probes/earned-andariel-f6140-2026-12-18.md). Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/adr/0023-fidelity-by-rule-differentials.md; release/gates.json"
 ---
 
 ## Description

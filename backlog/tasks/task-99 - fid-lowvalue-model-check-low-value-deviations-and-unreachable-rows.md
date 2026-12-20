@@ -1,7 +1,7 @@
 ---
 id: TASK-99
 title: 'fid-lowvalue: model-check: low-value deviations and unreachable rows'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-07T18:04:00Z'
@@ -22,9 +22,8 @@ owns:
   - "docs/probes/fid/fid-lowvalue.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: one-line reasons for low-value matrix rows add nothing under ADR 0023 (rules are run on demand); its PR03 trigger (T4 clear Act 1) is now gate G1 work. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/adr/0023-fidelity-by-rule-differentials.md; release/gates.json"
 ---
 
 ## Description

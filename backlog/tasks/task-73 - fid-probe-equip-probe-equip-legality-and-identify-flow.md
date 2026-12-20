@@ -1,7 +1,7 @@
 ---
 id: TASK-73
 title: 'fid-probe-equip: probe: equip legality and identify flow'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-07T18:03:00Z'
@@ -14,8 +14,7 @@ labels:
   - fidelity
   - parked
 milestone: m-2
-dependencies:
-  - TASK-55
+dependencies: []
 priority: low
 ordinal: 71000
 card: "fid-probe-equip"
@@ -23,9 +22,8 @@ owns:
   - "docs/probes/fid/fid-probe-equip.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: the live same-save game.exe versus d2d probe method is retired by ADR 0023 (per-rule differentials; game.exe is the oracle, not a lane), and per-rule work is the decomp lane's own queue. The identify flow is answered by docs/probes/fid/fid-identify.md (V read); the equip-requirement check (IT03) is not answered and the decomp lane may take it as a pack if a bot defect points there. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/probes/fid/fid-identify.md; docs/adr/0023-fidelity-by-rule-differentials.md"
 ---
 
 ## Description

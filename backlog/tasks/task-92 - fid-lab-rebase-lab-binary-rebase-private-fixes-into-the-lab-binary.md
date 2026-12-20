@@ -1,7 +1,7 @@
 ---
 id: TASK-92
 title: 'fid-lab-rebase: lab binary rebase: private fixes into the lab binary'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-07T18:04:00Z'
@@ -22,9 +22,8 @@ owns:
   - "docs/probes/fid/fid-lab-rebase.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: the lab binary is rebuilt at every fork rebase: docs/fork-rebase-2026-11-13.md (TASK-395) put the private fixes on current upstream and the owner's 2026-12-17 go covered the next rebase (docs/decisions.md); this card's separate rebase is moot. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/fork-rebase-2026-11-13.md; docs/decisions.md 2026-12-17 fork rebase line"
 ---
 
 ## Description

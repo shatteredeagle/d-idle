@@ -1,7 +1,7 @@
 ---
 id: TASK-74
 title: 'fid-probe-regen-speed: probe and measure: regen, potions, player walk and stamina'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-07T18:03:00Z'
@@ -15,8 +15,7 @@ labels:
   - fidelity
   - parked
 milestone: m-2
-dependencies:
-  - TASK-55
+dependencies: []
 priority: low
 ordinal: 72000
 card: "fid-probe-regen-speed"
@@ -24,9 +23,8 @@ owns:
   - "docs/probes/fid/fid-probe-regen-speed.md"
 exclusive: []
 contracts: []
-result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
-lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+result: "obsolete: covered by per-rule differentials: docs/probes/fid/fid-potions.md (ST05, 40,000 cases, 0 mismatch) and docs/probes/fid/fid-stamina.md (ST08, walk, run and stamina drain and regen, 0 mismatch); life and mana regen were not run and stay a decomp-lane pack on demand. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
+evidence: "docs/probes/fid/fid-potions.md; docs/probes/fid/fid-stamina.md"
 ---
 
 ## Description
