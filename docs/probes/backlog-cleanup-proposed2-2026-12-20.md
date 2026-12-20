@@ -67,3 +67,7 @@
 | TASK-75181 | Proposed | Proposed | lane-bot, next | owner opened Paladin Act 2 on 2026-12-20; card only so far (V); fits the freeze rule (first class in Act 2, earned) | |
 | TASK-75182 | Proposed | Proposed | lane-bot, next | read-only audit, not started (V); TASK-2231 now waits on it | |
 | TASK-75184 | Proposed | Done | lane-lab | cause named and fixed (merge b11e9b6f29); main CI green on every run after it (V, gh run list) | |
+
+## Totals
+
+63 of 63 cards examined. Done 20 (of them obsolete 3: TASK-9504, TASK-74487, TASK-74979; duplicate 1: TASK-59910), Verify 3 (TASK-74969, TASK-75028, TASK-75052, each with a `live_check:` line), Deferred 2 (TASK-74539 third-class freeze, TASK-75174 SoloLeveling rule), kept Proposed 38 (lane label fixed on 4: TASK-75024, TASK-75146, TASK-75166, TASK-75168; dependencies on Done cards removed on 10; lane moved on 5). No card was In Progress, Queued or on a live agent branch.
