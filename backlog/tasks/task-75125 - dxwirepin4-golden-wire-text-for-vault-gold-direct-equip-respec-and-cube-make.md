@@ -15,9 +15,11 @@ dependencies:
 priority: medium
 ordinal: 69052000
 card: "dxwirepin4"
-branch: agent/dxwirepin4
+branch: agent/dxwirepins
 lane: next
 verified: U
+result: "merged, not verified live: vault.txt holds 60 blocks (2 V: the recorded respec reply and the fork cube-make test output; 46 S from the d2dctl tests and fork docs; 12 U: the direct equip verbs are a spec the fork had not built, the direct lockstep refusal text, cube random row, decode refusal); families 13, 14, 15 and 18 are pinned by request text and parsed reply; the refusals under --lockstep for paygold, creditgold and equipdirect are blocks (pay and credit S, direct U); VaultFake, PayFake, RespecFake, RespecGoldFake and DirectFake are checked against the golden replies (same results, same refusal sentinels; the codec-version and older-fork refusals exist only on the client side); no block is hash-recorded, dxwirelive replaces the S and U ones; no production file changed"
+evidence: "go test -p 1 -count=1 -run TestWireVault ./internal/d2dctl; GOOS=windows go vet ./internal/d2dctl; tools/preflight-local.sh"
 owns:
   - "internal/d2dctl/wire_vault_test.go"
   - "internal/d2dctl/testdata/wire/vault.txt"
@@ -33,7 +35,7 @@ Plan item 7, NOW, 3 h, Sonnet. Full text: docs/research/devctl-exit-cards-2026-1
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 request text and reply blocks for families 13, 14, 15 and 18, including the refusals under --lockstep for pay and direct equip (text from existing tests or the fork record, tagged)
-- [ ] #2 internal/d2dctl/vault_fake.go answers every block's request with a reply the same parser accepts (test)
-- [ ] #3 no production file changes
+- [x] #1 request text and reply blocks for families 13, 14, 15 and 18, including the refusals under --lockstep for pay and direct equip (text from existing tests or the fork record, tagged)
+- [x] #2 internal/d2dctl/vault_fake.go answers every block's request with a reply the same parser accepts (test)
+- [x] #3 no production file changes
 <!-- AC:END -->
