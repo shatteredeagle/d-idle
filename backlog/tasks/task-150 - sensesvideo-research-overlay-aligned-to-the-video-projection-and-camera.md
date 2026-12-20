@@ -10,9 +10,9 @@ labels:
   - watch
   - research
   - parked
+  - lane-ui
 milestone: m-4
-dependencies:
-  - TASK-148
+dependencies: []
 priority: low
 ordinal: 133000
 card: "sensesvideo"
@@ -21,7 +21,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: frozen by the owner's freeze list 2026-12-14 (no new video work); dependency TASK-148 is Done and removed. Unfreeze: the owner lifts the video freeze."
 ---
 
 ## Description

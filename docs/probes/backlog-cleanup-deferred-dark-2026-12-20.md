@@ -48,3 +48,19 @@ TASK-97 | Deferred | Done (obsolete) | - | Gate A A:B replaced by per-rule diffe
 TASK-98 | Deferred | Done (obsolete) | - | card states no fidelity question (V) | -
 TASK-99 | Deferred | Done (obsolete) | - | low-value row notes moot under ADR 0023 (V) | -
 TASK-100 | Deferred | Done (obsolete) | - | matrix updated by row cards, last 242317c3db (V) | -
+TASK-120 | Deferred | Deferred | lane-ship, parked | owner dropped 2026-12-16; deps Done removed; priority high -> low | -
+TASK-136 | Deferred | Deferred | lane-bot (added), parked | metacurrency (ADR 0018); dep TASK-135 Done removed | -
+TASK-150 | Deferred | Deferred | lane-ui (added), parked | video freeze 2026-12-14; dep Done removed | -
+TASK-163 | Deferred | Deferred | lane-api, parked | replay clip is video work (frozen); after G1; deps Done removed | -
+TASK-171 | Deferred | Deferred | lane-api, parked | waits for legacy charms TASK-136; deps Done removed | -
+TASK-172 | Deferred | Deferred | lane-bot (added), parked | Pacts research after G1 | -
+TASK-173 | Deferred | Deferred | lane-bot, parked | Baal in Normal: Act 3-5 freeze; deps Done/obsolete removed | -
+TASK-204 | Deferred | Deferred | lane-bot, parked | Amazon: no-third-class freeze | -
+TASK-219 | Deferred | Deferred | lane-bot, parked | SoloLeveling kit gates are the default (owner rule a); dep TASK-214 Done removed | -
+TASK-221 | Deferred | Deferred | lane-bot, parked | follows TASK-219; why-line panels after the RC | -
+TASK-222 | Deferred | Deferred | lane-bot, parked | as TASK-219 | -
+TASK-223 | Deferred | Deferred | lane-api, parked | strictness row is an owner policy-sheet pick (ADR 0034) | -
+TASK-224 | Deferred | Deferred | lane-lab (added), parked | only matters once gates call the evaluator | -
+TASK-251 | Deferred | Done (duplicate) | - | superseded by TASK-254 (Done) (V) | -
+TASK-764 | Deferred | Deferred | lane-bot, parked (was next) | blocked until town.plan graduates; dep TASK-715 -> TASK-1276; Why line written | -
+TASK-765 | Deferred | Done | - | SME advice recorded, merge db2f6c04fd (agent/smetown) (V); box ticked | -

@@ -1,7 +1,7 @@
 ---
 id: TASK-251
 title: 'palprofile: Paladin profile data and SME doc fixes'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-10T16:55:00Z'
@@ -20,9 +20,8 @@ owns:
   - "internal/combat/classdata"
 exclusive: []
 contracts: []
-result: "Superseded by TASK-254 (card palprofile-data, merged as #502): the profile data change landed there. Not verified live. closecards3: box #1 not ticked, superseded by TASK-254 (palprofile-data), card stays Deferred."
-lane: parked
-lane_note: "status Deferred (Superseded by TASK-254 (card palprofile-data, merged as #502)"
+result: "duplicate: superseded by TASK-254 (palprofile-data, Done), where the profile data change landed. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: Superseded by TASK-254 (card palprofile-data, merged as #502): the profile data change landed there. Not verified live. closecards3: box #1 not ticked, superseded by TASK-254 (palprofile-data), card stays Deferred."
+evidence: "TASK-254 Done"
 ---
 
 ## Description

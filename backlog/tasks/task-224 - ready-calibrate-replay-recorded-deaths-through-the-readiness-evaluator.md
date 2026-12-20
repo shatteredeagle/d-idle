@@ -11,9 +11,9 @@ labels:
   - drill
   - fidelity
   - parked
+  - lane-lab
 milestone: m-25
-dependencies:
-  - TASK-214
+dependencies: []
 priority: low
 ordinal: 173000
 card: "ready-calibrate"
@@ -22,7 +22,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: calibration of the readiness evaluator against recorded deaths only matters once gates call it (TASK-219, parked). Dependency TASK-214 is Done and removed. Unfreeze: TASK-219 starts."
 ---
 
 ## Description
