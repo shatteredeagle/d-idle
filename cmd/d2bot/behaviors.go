@@ -252,6 +252,7 @@ func packYield(e *env.Env, cb *combat.Fighter) func(context.Context, []d2.Unit) 
 		StaleRounds: bt.YieldStaleRounds,
 		MaxRounds:   bt.YieldMaxRounds,
 		Snapshot:    e.Snapshot,
+		Now:         e.Clock.Now, // the refusal hold runs on the virtual clock under lockstep
 		Friendly:    d2dcombat.FriendlyFn(cat),
 		Clear: func(ctx context.Context, radius int, timeout time.Duration) error {
 			return unpinned(e, &pin, func() error {

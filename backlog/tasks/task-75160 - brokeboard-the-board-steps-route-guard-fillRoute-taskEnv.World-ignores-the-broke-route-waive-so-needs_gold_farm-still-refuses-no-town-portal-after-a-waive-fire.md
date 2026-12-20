@@ -1,10 +1,14 @@
 ---
 id: TASK-75160
-title: 'brokeboard: the board step''s route guard (fillRoute, taskEnv.World) ignores the broke route waive, so needs_gold_farm still refuses no town portal after a waive fire'
-status: Proposed
+title: >-
+  brokeboard: the board step's route guard (fillRoute, taskEnv.World) ignores
+  the broke route waive, so needs_gold_farm still refuses no town portal after a
+  waive fire
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T21:29:00Z'
+updated_date: '2026-12-20T01:41:00Z'
 labels:
   - bot
   - bot-fix

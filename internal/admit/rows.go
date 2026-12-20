@@ -79,7 +79,9 @@ type Road struct {
 	Areas      []int          `json:"areas"`
 	MinLevel   map[string]int `json:"minLevel"`
 	MinMaxLife map[string]int `json:"minMaxLife"`
-	Kit        struct {
+	// NeedMerc: the archetype may enter only with a living merc (when the merc fact is known).
+	NeedMerc map[string]bool `json:"needMerc"`
+	Kit      struct {
 		Healing int `json:"healing"`
 		Portal  int `json:"portal"`
 	} `json:"kit"`

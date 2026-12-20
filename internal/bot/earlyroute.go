@@ -17,10 +17,11 @@ import (
 // level plan farms elsewhere meanwhile. The owner's try anyway overrides, like the other route guards.
 
 type earlyRoute struct {
-	Name     string         `json:"name"`
-	Areas    []int          `json:"areas"`
-	MinLevel map[string]int `json:"minLevel"`
-	MinLife  map[string]int `json:"minLife"` // max life by class family; 0 = no rule
+	Name     string          `json:"name"`
+	Areas    []int           `json:"areas"`
+	MinLevel map[string]int  `json:"minLevel"`
+	MinLife  map[string]int  `json:"minLife"` // max life by class family; 0 = no rule
+	NeedMerc map[string]bool `json:"needMerc"`
 	Kit      struct {
 		Healing int `json:"healing"`
 		Portal  int `json:"portal"`
@@ -49,7 +50,7 @@ func loadEarlyRoutes() ([]earlyRoute, error) {
 			return
 		}
 		for _, rd := range rows.Roads {
-			er := earlyRoute{Name: rd.ID, Areas: rd.Areas, MinLevel: rd.MinLevel, MinLife: rd.MinMaxLife}
+			er := earlyRoute{Name: rd.ID, Areas: rd.Areas, MinLevel: rd.MinLevel, MinLife: rd.MinMaxLife, NeedMerc: rd.NeedMerc}
 			er.Kit.Healing, er.Kit.Portal = rd.Kit.Healing, rd.Kit.Portal
 			earlyRoutes = append(earlyRoutes, er)
 		}
@@ -95,6 +96,7 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 		family = "caster"
 	}
 	in := r.resInput(s)
+	mercAlive, mercKnown := r.mercFact(s)
 	for _, rt := range rts {
 		if r.e.Tune.Route.RoadFloorsOff != 0 {
 			break
@@ -102,8 +104,11 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 		if min := rt.MinLevel[family]; min > 0 && s.Player.Level < min {
 			return fmt.Sprintf("level %d needed for the %s road (clvl %d)", min, rt.Name, s.Player.Level), false
 		}
-		if min := rt.MinLife[family]; min > 0 && s.Player.MaxLife > 0 && s.Player.MaxLife < min && !r.brokeRouteWaived(s, in.HasTP) {
+		if min := rt.MinLife[family]; min > 0 && s.Player.MaxLife > 0 && s.Player.MaxLife < min {
 			return fmt.Sprintf("life %d needed for the %s road (max life %d)", min, rt.Name, s.Player.MaxLife), false
+		}
+		if rt.NeedMerc[family] && mercKnown && !mercAlive {
+			return "no living merc for the " + rt.Name + " road", false
 		}
 	}
 	// Every row's level and life before any row's kit: "kit" sends the hero on a trip, and a later row of the same area
@@ -190,7 +195,8 @@ const brokeLogEvery = 10 * time.Minute
 
 // brokeRouteWaived reports whether the road kit gives way for a hero that cannot pay: route.brokeWaiveMin is above 0, the
 // hero has no scroll, gold plus stash is below the scroll price (resource.kitTPGold) and the guard has held it for that many
-// virtual minutes. It covers the portal part of the kit and the road's life floor (earlyRouteCheck), not the level floor. The
+// virtual minutes. It covers the portal part of the kit only (earlyRouteCheck): not the potions, the level floor or the road's life
+// floor (card brokefarm; RK6186 admitted 138 max life heroes to the Catacombs on the old life waiver). The
 // clock ignores clvl moves (a broke hero that levels is still held: RB6186 reset it at every level) and a gold flicker; it
 // resets only when the hero has a scroll or has been able to pay for brokePayGrace, so a hero that can pay is still sent to
 // town for the scroll.

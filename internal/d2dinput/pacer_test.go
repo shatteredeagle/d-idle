@@ -1,14 +1,17 @@
 package d2dinput
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
 	"d2lod-bot/internal/d2dctl"
 	"d2lod-bot/internal/d2dctl/fake"
+	"d2lod-bot/internal/input"
 )
 
 func TestPacer(t *testing.T) {
@@ -152,6 +155,85 @@ func TestPacerWatchManyWatchers(t *testing.T) {
 	}
 }
 
+// A key, click, hover or text under a Pacer is followed by exactly one "step 1" (the input is applied at a tick
+// boundary before any read); a failed verb steps nothing; a non-Pacer clock sends no step.
+func TestInputStepsOneTickUnderPacer(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		call func(c *Controller) error
+		verb string
+	}{
+		{"key", func(c *Controller) error { return c.Key("I") }, "key i"},
+		{"click", func(c *Controller) error { return c.Click(input.Left, 11, 22) }, "click 11 22"},
+		{"rclick", func(c *Controller) error { return c.Click(input.Right, 11, 22) }, "rclick 11 22"},
+		{"hover", func(c *Controller) error { return c.MoveMouse(10, 20) }, "move 10 20"},
+		{"text", func(c *Controller) error { return c.TypeChar('7') }, "text 7"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctl, srv := rig(t, fake.Sample())
+			p := &Pacer{C: ctl.C}
+			ctl.Clock = p
+			p.Now() // the first use reads "clock"; keep it out of the sequence under test
+			if err := tc.call(ctl); err != nil {
+				t.Fatal(err)
+			}
+			if p.ticks != 1 || p.steps != 1 {
+				t.Fatalf("pacer ticks=%d steps=%d, want one step of one tick", p.ticks, p.steps)
+			}
+			lines := srv.Lines()
+			if n := len(lines); n < 2 || lines[n-1] != "step 1" || lines[n-2] != tc.verb {
+				t.Fatalf("channel saw %q, want ... %q, step 1", lines, tc.verb)
+			}
+		})
+	}
+	t.Run("failed verb no step", func(t *testing.T) {
+		ctl, _ := rig(t, fake.Sample())
+		p := &Pacer{C: ctl.C}
+		ctl.Clock = p
+		if err := ctl.Key("no-such-key"); err == nil {
+			t.Fatal("want an error")
+		}
+		if p.steps != 0 {
+			t.Fatalf("steps=%d", p.steps)
+		}
+	})
+	t.Run("wall or fake clock no step", func(t *testing.T) {
+		ctl, srv := rig(t, fake.Sample())
+		if err := ctl.Key("I"); err != nil {
+			t.Fatal(err)
+		}
+		for _, l := range srv.Lines() {
+			if strings.HasPrefix(l, "step") {
+				t.Fatalf("unexpected %q", l)
+			}
+		}
+	})
+}
+
+// lateClock stands for d2denv.LateClock (the clock the bot really gives the Controller): it wraps a Pacer behind Lockstep().
+type lateClock struct {
+	p  *Pacer
+	on bool
+}
+
+func (l *lateClock) Now() time.Time        { return l.p.Now() }
+func (l *lateClock) Sleep(d time.Duration) { l.p.Sleep(d) }
+func (l *lateClock) Lockstep() bool        { return l.on }
+
+func TestInputStepsThroughLateClock(t *testing.T) {
+	for _, on := range []bool{true, false} {
+		ctl, _ := rig(t, fake.Sample())
+		p := &Pacer{C: ctl.C}
+		ctl.Clock = &lateClock{p: p, on: on}
+		if err := ctl.Key("I"); err != nil {
+			t.Fatal(err)
+		}
+		if want := map[bool]int{true: 1, false: 0}[on]; p.steps != want {
+			t.Fatalf("lockstep=%v steps=%d want %d", on, p.steps, want)
+		}
+	}
+}
+
 // fakeStepper is a scripted Stepper: a game clock that advances 40 ms per tick, restarts (game_ms back to 0) when the
 // tick counter reaches restartAt, and fails every step from failAt on. calls records the call order.
 type fakeStepper struct {
@@ -276,3 +358,32 @@ func TestPacerStepperChunkIndependence(t *testing.T) {
 		}
 	}
 }
+
+func TestPacerClaimsOwnerOnFirstSleep(t *testing.T) {
+	var buf bytes.Buffer
+	oc := d2dctl.NewOwnerCheck(&buf)
+	p := &Pacer{C: ownerStepper{oc: oc}}
+	p.Sleep(TickDur)
+	if !strings.Contains(buf.String(), "owns the tick") {
+		t.Fatalf("first Sleep must claim the tick: %q", buf.String())
+	}
+	done, done2 := make(chan struct{}), make(chan struct{})
+	go func() { defer close(done); p.Sleep(TickDur) }()
+	<-done
+	if !strings.Contains(buf.String(), "OFF verb=sleep") {
+		t.Fatalf("a Sleep from another goroutine must be logged: %q", buf.String())
+	}
+	go func() { defer close(done2); p.Watch(time.Second, func() {}) }()
+	<-done2
+	if !strings.Contains(buf.String(), "OFF verb=watch") {
+		t.Fatalf("a Watch from another goroutine must be logged: %q", buf.String())
+	}
+}
+
+type ownerStepper struct{ oc *d2dctl.OwnerCheck }
+
+func (ownerStepper) Step(context.Context, int) (d2dctl.ClockInfo, error) {
+	return d2dctl.ClockInfo{}, nil
+}
+func (ownerStepper) Clock(context.Context) (d2dctl.ClockInfo, error) { return d2dctl.ClockInfo{}, nil }
+func (s ownerStepper) OwnerCheck() *d2dctl.OwnerCheck                { return s.oc }

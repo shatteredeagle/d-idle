@@ -179,4 +179,62 @@ run stop demo; [ "$RC" = 0 ] || fail "app stop rc $RC: $OUT"
 grep -q 'do space.close {"id":"sp123","confirmed":true}' "$T/app.log" || fail "no space.close"
 unset LANESUP_APP_BIN
 
+# --- tag: stub hc; lane.card / lane.waiting on the lane's claude terminal
+cat >"$T/bin/hc" <<F
+#!/usr/bin/env bash
+echo "\$*" >>"$T/hc.log"
+if [ "\$1" = ls ]; then
+	echo '{"terminals":[{"address":"t1","agent":"bash","cwd":"'$T'/wt/lane-demo","state":"live"},{"address":"t2","agent":"claude-code","cwd":"'$T'/wt/lane-demo","state":"live","status":"done"}]}'
+fi
+F
+chmod +x "$T/bin/hc"
+export LANESUP_HC_BIN=$T/bin/hc; rm -f "$T/hc.log"
+run tag demo card=lanetag "waiting=owner: go on X"; [ "$RC" = 0 ] || fail "tag rc $RC: $OUT"
+grep -qx 'label t2 lane.card=lanetag lane.waiting=owner: go on X' "$T/hc.log" || fail "tag call: $(cat "$T/hc.log")"
+run tag demo waiting=-; [ "$RC" = 0 ] || fail "tag clear rc $RC: $OUT"
+grep -qx 'label t2 lane.waiting=' "$T/hc.log" || fail "clear call: $(cat "$T/hc.log")"
+rm -f "$T/hc.log"; run tag --dry-run demo card=x "waiting=a b"; [ "$RC" = 0 ] || fail "tag dry rc $RC: $OUT"
+echo "$OUT" | grep -q "label t2 lane.card=x lane.waiting=a" || fail "dry output: $OUT"
+grep -q '^label' "$T/hc.log" 2>/dev/null && fail "dry run set labels"
+run tag nolane card=x; [ "$RC" = 1 ] || fail "tag unknown lane rc $RC"; echo "$OUT" | grep -q 'unknown lane' || fail "unknown lane msg: $OUT"
+mkdir -p "$T/wt/lane-empty"; run tag empty card=x; [ "$RC" = 1 ] || fail "tag no terminal rc $RC"; echo "$OUT" | grep -q 'no live claude terminal' || fail "no terminal msg: $OUT"
+run tag demo bogus=1; [ "$RC" = 1 ] || fail "tag bad word rc $RC"
+run tag demo; [ "$RC" = 2 ] || fail "tag no words rc $RC"
+unset LANESUP_HC_BIN
+
+# --- worker tabs: stub app with a tab list; tab.new / tab.settle, cap of 3, dry run
+cat >"$T/bin/app" <<F
+#!/usr/bin/env bash
+echo "\$*" >>"$T/app.log"
+if [ "\$1" = ls ]; then
+	printf '{"spaces":[{\\n "id": "sp123",\\n "name": "lane-demo",\\n "tabs":[{"id":"tb0","name":"1","settled":false}'
+	while IFS=: read -r id name settled; do [ -n "\$id" ] && printf ',{"id":"%s","name":"%s","settled":%s}' "\$id" "\$name" "\$settled"; done <"$T/tabs"
+	echo ']}]}'
+fi
+F
+chmod +x "$T/bin/app"
+export LANESUP_APP_BIN=$T/bin/app; : >"$T/tabs"; rm -f "$T/app.log"
+mkdir -p "$T/wt/cardA" "$T/wt/cardB" "$T/wt/cardC" "$T/wt/cardD"
+run worker --dry-run demo cardA; [ "$RC" = 0 ] || fail "worker dry rc $RC: $OUT"
+echo "$OUT" | grep -q 'tab.new' || fail "worker dry output: $OUT"
+grep -q 'do tab.new' "$T/app.log" && fail "worker dry run opened a tab"
+run worker demo cardA; [ "$RC" = 0 ] || fail "worker rc $RC: $OUT"
+grep -qx 'do tab.new {"name":"cardA","space":"sp123","folder":"'"$T"'/wt/cardA","focus":false}' "$T/app.log" || fail "tab.new call: $(cat "$T/app.log")"
+printf 'tbA:cardA:false\ntbB:cardB:false\ntbX:old:true\n' >"$T/tabs"
+rm -f "$T/app.log"; run worker demo cardA; [ "$RC" = 0 ] || fail "worker reopen rc $RC"
+grep -q 'do tab.new' "$T/app.log" && fail "second tab for an open worker"
+printf 'tbC:cardC:false\n' >>"$T/tabs"
+run worker demo cardD; [ "$RC" = 1 ] || fail "cap rc $RC: $OUT"; echo "$OUT" | grep -q 'max 3' || fail "cap msg: $OUT"
+run worker --dry-run demo cardD; [ "$RC" = 1 ] || fail "cap in dry run rc $RC"
+run worker demo nocard; [ "$RC" = 1 ] || fail "no worktree rc $RC"; echo "$OUT" | grep -q 'no worktree for card' || fail "no worktree msg: $OUT"
+run worker nolane cardA; [ "$RC" = 1 ] || fail "worker no space rc $RC"
+run worker demo; [ "$RC" = 2 ] || fail "worker usage rc $RC"
+rm -f "$T/app.log"; run worker-done demo cardB; [ "$RC" = 0 ] || fail "done rc $RC: $OUT"
+grep -qx 'do tab.settle {"id":"tbB"}' "$T/app.log" || fail "tab.settle call: $(cat "$T/app.log")"
+grep -q 'tab.close\|space.close' "$T/app.log" && fail "worker-done closed something"
+run worker-done demo old; [ "$RC" = 1 ] || fail "done on settled tab rc $RC"
+run worker-done demo ghost; [ "$RC" = 1 ] || fail "done missing rc $RC"
+printf 'tbB:cardB:true\n' >"$T/tabs"; run worker demo cardD; [ "$RC" = 0 ] || fail "settled tabs still counted: $OUT"
+unset LANESUP_APP_BIN
+
 echo "supervise_test: ok"

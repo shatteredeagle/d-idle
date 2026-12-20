@@ -46,6 +46,25 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- fbsr2: card for the second review <!--sg:agent/fbsr2-->
+- Merge branch 'main' into brokefarm <!--sg:agent/brokefarm-->
+- laneworker: supervise.sh worker / worker-done (tab per card in the lane space) <!--sg:agent/laneworker-->
+- Merge branch 'main' into lanetag <!--sg:agent/lanetag-->
+- Merge branch 'main' into board-1220a <!--sg:agent/board-1220a-->
+- Merge branch 'main' into dxshipcheck <!--sg:agent/dxshipcheck-->
+- Merge branch 'main' into lanewatch <!--sg:agent/lanewatch-->
+- Merge branch 'main' into drvspike <!--sg:agent/drvspike-->
+- Merge branch 'main' into runendfreeze <!--sg:agent/runendfreeze-->
+- Merge branch 'main' into dxwirepins <!--sg:agent/dxwirepins-->
+- Merge branch 'main' into board-1219o <!--sg:agent/board-1219o-->
+- Merge branch 'main' into featsread <!--sg:agent/featsread-->
+- Merge branch 'main' into yieldclock <!--sg:agent/yieldclock-->
+- Merge branch 'main' into waitpoll <!--sg:agent/waitpoll-->
+- Merge branch 'main' into keytick <!--sg:agent/keytick-->
+- Merge branch 'main' into journalfix <!--sg:agent/journalfix-->
+- Merge branch 'main' into repairgold <!--sg:agent/repairgold-->
+- Merge branch 'main' into guardreg <!--sg:agent/guardreg-->
+- Merge branch 'main' into bosstry <!--sg:agent/bosstry-->
 - Merge branch 'main' into brokeboard <!--sg:agent/brokeboard-->
 - Merge branch 'main' into retrycaplab <!--sg:agent/retrycaplab-->
 - Merge branch 'main' into drvproto <!--sg:agent/drvproto-->

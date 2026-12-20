@@ -192,6 +192,9 @@ func (r *Runner) autoInput(snap *d2.Snapshot) questboard.AutoInput {
 		in.Torso = snap.Inventory.Equipped(d2.BodyTorso) != nil
 		in.Merc = d2.FindMerc(snap).Alive
 		in.Gold, in.Kit = releaseWake(snap)
+		if r.qb != nil {
+			in.BossHere = r.qb.bossHere(snap.Player.Area)
+		}
 	}
 	return in
 }

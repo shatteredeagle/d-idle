@@ -5,6 +5,11 @@
 #   tools/lanes/supervise.sh status [<lane|coordinator>]       read-only
 #   tools/lanes/supervise.sh reset <lane|coordinator>          clear the launch counter and stale pid/stop state (refuses while the loop runs)
 #   tools/lanes/supervise.sh run <lane|coordinator>            the respawn loop itself, FOREGROUND (what start launches)
+#   tools/lanes/supervise.sh tag [--dry-run] <lane|coordinator> [card=<id>] [waiting=<text>]   set labels lane.card / lane.waiting on the lane's
+#       claude terminal (hc label; value - or empty clears); the lane lead runs it, the owner's column reads the labels (card lanetag)
+#   tools/lanes/supervise.sh worker [--dry-run] <lane> <card>   open a tab named <card> in the lane's app space, folder = the card's worktree
+#       (app tab.new); refuses past LANESUP_MAX_WORKERS (3) open worker tabs per lane (card laneworker)
+#   tools/lanes/supervise.sh worker-done <lane> <card>   settle that tab (app tab.settle): out of the lists, still running
 # start has two hosts for the loop. App mode (LANESUP_APP_BIN set): a space named lane-<lane> (coordinator: `coordinator`) in the
 # owner's terminal-workspace app, the loop as its terminal program, so the app's lane sidebar sees the session. Multiplexer mode
 # (LANESUP_MUX_BIN set, hosts without the app): a detached workspace. Both binaries are host values (environment or local.env).
@@ -88,6 +93,77 @@ P
 You were started (or restarted) by the lane supervisor. Read $HANDOFF and the board (backlog task list -l lane-$NAME -s "To Do" --ready --plain), then start /loop (self-paced) with the prompt in $TICK/lane-$NAME-loop-prompt.md if that file exists, else per lanes/$NAME/CLAUDE.md. Write the handoff before you hit the turn or time cap.
 P
 	fi
+}
+
+# --- tag: labels on the lane's terminal (card lanetag). HC is the terminal-workspace CLI (a host value, like APP). ------------------------
+HC=${LANESUP_HC_BIN:-${APP:-hc}}
+lane_terminal() { # address of the first live claude-code terminal whose cwd is the lane dir; empty when none
+	"$HC" ls --json 2>/dev/null | grep -o '{"address"[^}]*}' | grep '"agent":"claude-code"' | grep "\"cwd\":\"$DIR\"" | grep '"state":"live"' \
+		| head -1 | json_field address
+}
+cmd_tag() { # DRY then the k=v words
+	local dry=$1 term kv vals=() v; shift
+	[ -d "$DIR" ] || die "unknown lane '$NAME' (no worktree at $DIR)"
+	for kv in "$@"; do
+		case $kv in
+		card=*|waiting=*) v=${kv#*=}; [ "$v" != - ] || v=; vals+=("lane.${kv%%=*}=$v") ;;
+		*) die "tag takes card=<id> and/or waiting=<text> (waiting=- clears), got '$kv'" ;;
+		esac
+	done
+	[ ${#vals[@]} -gt 0 ] || die "tag needs card=<id> and/or waiting=<text>"
+	term=$(lane_terminal); [ -n "$term" ] || die "no live claude terminal for lane '$NAME' (cwd $DIR)"
+	if [ "$dry" -eq 1 ]; then printf '%s label %s' "$HC" "$term"; printf ' %q' "${vals[@]}"; echo; return 0; fi
+	"$HC" label "$term" "${vals[@]}" >/dev/null || die "hc label failed on $term"
+	say "tagged $NAME ($term): ${vals[*]}"
+}
+
+# --- worker tabs: a card's worker as a tab of the lane space (card laneworker). App mode only (tab.new / tab.settle). ---------------------
+MAX_WORKERS=${LANESUP_MAX_WORKERS:-3}
+num LANESUP_MAX_WORKERS "$MAX_WORKERS"
+app_tabs() { # lines "id<TAB>name<TAB>settled(0|1)" of the tabs of the space named $SESSION; empty when none
+	"$APP" ls 2>/dev/null | python3 -I -c '
+import json, sys
+try: d = json.load(sys.stdin)
+except Exception: sys.exit(0)
+for s in d.get("spaces", []):
+    if s.get("name") == sys.argv[1]:
+        for t in s.get("tabs", []):
+            print("%s\t%s\t%d" % (t.get("id", ""), t.get("name", ""), 1 if t.get("settled") else 0))
+' "$APP_SPACE"
+}
+worker_check() { # shared argument checks; sets WTDIR
+	[ -n "$APP" ] || die "worker tabs need LANESUP_APP_BIN (the terminal-workspace app)"
+	[ "$NAME" != coordinator ] || die "worker tabs are per lane, not for the coordinator"
+	APP_SPACE=$SESSION
+	case $CARD in ''|*[!A-Za-z0-9._-]*) die "bad card name '$CARD'" ;; esac
+	case $CARD in *[!0-9]*) ;; *) die "card name '$CARD' is all digits (the app numbers unnamed tabs)" ;; esac
+	WTDIR=$WT_BASE/$CARD
+}
+cmd_worker() { # DRY
+	local dry=$1 id n name settled open=0 tabs sid
+	worker_check; [ -d "$WTDIR" ] || die "no worktree for card '$CARD' at $WTDIR"
+	tabs=$(app_tabs); sid=$(app_space_id); [ -n "$sid" ] || die "no app space '$APP_SPACE' (start the lane first)"
+	while IFS=$'\t' read -r id name settled; do
+		[ -n "$id" ] || continue
+		case $name in ''|*[!0-9]*) ;; *) continue ;; esac # numbered tabs are the lane's own
+		[ "$settled" = 0 ] || continue
+		[ "$name" != "$CARD" ] || { say "worker $CARD is already open in $APP_SPACE (tab $id)"; return 0; }
+		open=$((open + 1))
+	done <<<"$tabs"
+	[ "$open" -lt "$MAX_WORKERS" ] || die "lane '$NAME' already has $open open worker tabs (max $MAX_WORKERS); run worker-done for a finished one"
+	if [ "$dry" -eq 1 ]; then echo "$APP do tab.new {name:$CARD, space:$sid, folder:$WTDIR, focus:false} ($open of $MAX_WORKERS open)"; return 0; fi
+	"$APP" "do" tab.new "{\"name\":\"$(json_str "$CARD")\",\"space\":\"$sid\",\"folder\":\"$(json_str "$WTDIR")\",\"focus\":false}" >/dev/null 2>&1 || die "tab.new failed"
+	say "opened worker tab $CARD in $APP_SPACE"
+}
+cmd_worker_done() {
+	local id name settled found=
+	worker_check
+	while IFS=$'\t' read -r id name settled; do
+		[ "$name" = "$CARD" ] && [ "$settled" = 0 ] && found=$id
+	done <<<"$(app_tabs)"
+	[ -n "$found" ] || die "no open worker tab '$CARD' in $APP_SPACE"
+	"$APP" "do" tab.settle "{\"id\":\"$(json_str "$found")\"}" >/dev/null 2>&1 || die "tab.settle failed"
+	say "settled worker tab $CARD ($found); it keeps running"
 }
 
 # --- multiplexer layer (every call goes through these; ids and key names are U, see the doc) ------------------------------------------
@@ -259,6 +335,20 @@ cmd_status() {
 
 [ $# -ge 1 ] || usage
 cmd=$1; shift
+if [ "$cmd" = tag ]; then # words are k=v, so they bypass the target parsing below
+	tdry=0; tw=()
+	for a in "$@"; do if [ "$a" = --dry-run ]; then tdry=1; else tw+=("$a"); fi; done
+	[ ${#tw[@]} -ge 2 ] || usage
+	set_target "${tw[0]}"; cmd_tag "$tdry" "${tw[@]:1}"; exit $?
+fi
+if [ "$cmd" = worker ] || [ "$cmd" = worker-done ]; then
+	wdry=0; ww=()
+	for a in "$@"; do if [ "$a" = --dry-run ]; then wdry=1; else ww+=("$a"); fi; done
+	[ ${#ww[@]} -eq 2 ] || usage
+	[ "$cmd" = worker ] || [ "$wdry" -eq 0 ] || usage
+	set_target "${ww[0]}"; CARD=${ww[1]}
+	if [ "$cmd" = worker ]; then cmd_worker "$wdry"; else cmd_worker_done; fi; exit $?
+fi
 dry=0; targets=()
 for a in "$@"; do case $a in --dry-run) dry=1 ;; -*) usage ;; *) targets+=("$a") ;; esac; done
 case $cmd in
