@@ -200,6 +200,7 @@
 | t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
 | act2quests | proposed | - | `tools/provingground/scenarios/act2quests.json`<br>`data/seeds/heldout.d/act2quests.json`<br>`tools/provingground/golden` | - |
 | act2merc | proposed | - | `docs/research/act2quests-merc-2026-12-20.md` | - |
+| audits1220 | proposed | - | `docs/probes/act1-ready-amazon-2026-12-20.md`<br>`docs/probes/act1-ready-assassin-2026-12-20.md`<br>`docs/probes/act1-ready-barbarian-2026-12-20.md`<br>`docs/probes/act1-ready-druid-2026-12-20.md`<br>`docs/probes/act1-ready-necromancer-2026-12-20.md`<br>`docs/probes/act2-code-vs-sololeveling-2026-12-20.md`<br>`docs/probes/act2-data-nav-2026-12-20.md`<br>`docs/probes/act2-lab-evidence-2026-12-20.md`<br>`docs/probes/act2-status-audit-2026-12-20.md`<br>`docs/probes/paladin-act2-build-gates-2026-12-20.md`<br>`docs/probes/paladin-act2-code-2026-12-20.md` | - |
 | mainred1220 | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene_statusdiff.py`<br>`tools/backlog/status.py`<br>`tools/backlog/test_status_abbrev.py` | - |
 | genparity | proposed | - | `tools/ci/test_generators_env.py`<br>`tools/ci/check.sh`<br>`docs/probes/red-main-statusgen-2026-12-20.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
@@ -258,6 +259,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a9d3f0933f 12-20 17:44 `Merge agent/audits1220: Merge branch 'main' into audits1220` (audits1220)
+- a0b0a20c94 12-20 17:42 `Merge branch 'main' into audits1220` (-)
 - c62a324a59 12-20 17:32 `Merge agent/genparity: Merge branch 'main' into genparity` (genparity)
 - e4865fad2b 12-20 17:29 `Merge branch 'main' into genparity` (-)
 - 51b34b165b 12-20 17:05 `Merge agent/bossgoldgate: Merge branch 'main' into bossgoldgate` (bossgoldgate)
@@ -266,6 +269,4 @@
 - 63c4018def 12-20 17:03 `Merge branch 'main' into drinkgate` (-)
 - 9312f76683 12-20 16:52 `Merge agent/tpbuyfirst: Merge branch 'main' into tpbuyfirst` (tpbuyfirst)
 - 1871fe962d 12-20 16:50 `Merge branch 'main' into tpbuyfirst` (-)
-- b11e9b6f29 12-20 16:36 `Merge agent/mainred1220: mainred1220: owns without generated files` (mainred1220)
-- fc3d906dd5 12-20 14:16 `Merge agent/board-1220f: board-1220f: cards act2quests (Paladin Act 2 row + seeds) and act2merc` (board-1220f)
 <!-- statusgen:end -->
