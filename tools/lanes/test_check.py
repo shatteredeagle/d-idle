@@ -140,6 +140,26 @@ class T(unittest.TestCase):
         files = subprocess.run(["git", "ls-files"], cwd=root, capture_output=True, text=True).stdout.splitlines()
         self.assertEqual([f for f in files if check.match(f, rules)[0] is None], [])
 
+    def test_real_manifest_bot_hero_split(self):
+        # ADR 0045: bot keeps campaign and orchestration, hero takes combat and economy; a new internal/ package defaults to bot
+        rules, _ = check.load(check.DEFAULT)
+        want = {
+            "internal/bot/goal.go": "bot", "internal/nav/x.go": "bot", "internal/task/x.go": "bot", "internal/boss/x.go": "bot",
+            "internal/questboard/x.go": "bot", "internal/leveler/x.go": "bot", "internal/plandata/x.json": "bot",
+            "internal/admit/x.go": "bot", "internal/power/x.go": "bot", "internal/newpkg/x.go": "bot", "cmd/d2bot/vaultwire.go": "bot",
+            "internal/env/tuning.go": "bot", "internal/env/tuning_bot.go": "bot", "data/questboard/act1.json": "bot",
+            "internal/combat/x.go": "hero", "internal/combat/classdata/x.json": "hero", "internal/town/hand/x.go": "hero",
+            "internal/resource/x.go": "hero", "internal/loot/x.go": "hero", "internal/gear/geartest/x.go": "hero",
+            "internal/vaultkeep/x.go": "hero", "internal/merc/x.go": "hero", "internal/env/tuning_combat.go": "hero",
+            "internal/env/tuning_town.go": "hero", "data/capabilities/capabilities.json": "hero", "tools/capgen/main.go": "hero",
+            "docs/contracts/combat-loop.md": "hero", "internal/env/x.go": "core", "internal/goals/x.go": "core",
+            "data/ffmpeg/manifest.json": "ship",
+        }
+        self.assertEqual({p: check.match(p, rules)[0] for p in want}, want)
+        self.assertIn("hero", check.CODE)
+        rc, out = run("--files", "internal/combat/a.go", "internal/bot/b.go")
+        self.assertIn("WARN lanes: branch touches 2 code lanes besides core: bot, hero", out)
+
 
 if __name__ == "__main__":
     unittest.main()
