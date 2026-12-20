@@ -21,6 +21,18 @@ import (
 // (`route guard: blocked monastery (no merc, clvl 12 < 20)`), so a repeat shows in one grep. The guard is a Normal
 // rule; the knob 0 turns it off.
 func (r *Runner) fillRoute(w *task.World, class d2.Class, p *d2.Player) {
+	r.fillRouteTP(w, class, p, w.HasTP)
+}
+
+// routeHasTP is the portal fact the route and tower guards read: the real one, or true while a broke hero's waive holds
+// (brokeRouteWaived is stateful and logs: call it once per verdict). guardWorld and the board step's fillRoute share it.
+func (r *Runner) routeHasTP(s *d2.Snapshot, hasTP bool) bool {
+	return hasTP || r.brokeRouteWaived(s, hasTP)
+}
+
+// fillRouteTP is fillRoute with the portal fact of the guards given; w.HasTP itself is not changed (the BR and boss gates
+// keep the real value).
+func (r *Runner) fillRouteTP(w *task.World, class d2.Class, p *d2.Player, guardTP bool) {
 	t := r.e.Tune
 	w.RouteMinLevel, w.RouteMinLevelMerc = t.Route.MonasteryMinLevel, t.Route.MonasteryMinLevelMerc
 	w.ImbueMinLevel, w.ImbueNeedsMerc = t.Campaign.ImbueMinLevel, t.Campaign.ImbueNeedsMerc != 0
@@ -28,10 +40,12 @@ func (r *Runner) fillRoute(w *task.World, class d2.Class, p *d2.Player) {
 	w.TowerMinLevel, w.TowerMinLevelMerc, w.TowerNeedsMerc = t.Route.TowerMinLevel, t.Route.TowerMinLevelMerc, t.Route.TowerNeedsMerc != 0
 	r.fillTower(w, t.Route, class, p)
 	r.fillManaKit(w, p)
-	w.RouteBlocked = task.RouteWhy(*w)
-	w.TowerBlocked = r.towerWhy(*w, p)
-	line := task.RouteLine(*w)
-	if tl := task.TowerLine(*w); tl != "" {
+	gw := *w
+	gw.HasTP = guardTP
+	w.RouteBlocked = task.RouteWhy(gw)
+	w.TowerBlocked = r.towerWhy(gw, p)
+	line := task.RouteLine(gw)
+	if tl := task.TowerLine(gw); tl != "" {
 		line += "; " + tl
 	}
 	guard := line
@@ -121,7 +135,7 @@ func (r *Runner) guardWorld(s *d2.Snapshot) *task.World {
 	if r.packIsStock(s) { // a pack potion is not drinkable in a fight: it counts once the belt cannot take it (packIsStock)
 		w.Potions += in.Belt.PackHP + in.Belt.PackRV
 	}
-	w.HasTP, w.ManaPotions = in.HasTP || r.brokeRouteWaived(s, in.HasTP), in.Belt.MP
+	w.HasTP, w.ManaPotions = r.routeHasTP(s, in.HasTP), in.Belt.MP
 	r.fillKit(&w, s)
 	w.Caster = s.Player.Class.Caster()
 	r.fillManaKit(&w, s.Player)

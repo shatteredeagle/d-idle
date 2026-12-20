@@ -1,10 +1,13 @@
 ---
 id: TASK-75149
-title: 'retrycaplab: lab-only override of the quest board''s boss retry cap (product default unchanged)'
-status: Queued
+title: >-
+  retrycaplab: lab-only override of the quest board's boss retry cap (product
+  default unchanged)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:05:00Z'
+updated_date: '2026-12-20T01:25:00Z'
 labels:
   - bot
   - bot-fix
@@ -28,7 +31,6 @@ owns:
   - "release/gates.json"
 exclusive: []
 contracts: []
-updated_date: '2026-12-19 21:15'
 result: "merged, not verified live; night line to add in ops repo lab-arm defaults: quests.autoRetryNoCap=1"
 evidence: "go vet ./internal/questboard; go test -p 1 -count=1 ./internal/questboard (TestReadyBossRetryCapOverride, TestRetryWhyNoRetryCap)"
 ---

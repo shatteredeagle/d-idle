@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"d2lod-bot/internal/d2"
+	"d2lod-bot/internal/env"
 	"d2lod-bot/internal/goals"
 	"d2lod-bot/internal/task"
 )
@@ -224,5 +225,62 @@ func TestGuardExitKeepsTryingWithAHostileNear(t *testing.T) {
 	}
 	if g.w.count("newgame") != 0 {
 		t.Fatalf("left the game with a hostile near: %s", g.w.log())
+	}
+}
+
+// RJ6186: the broke waive fired but the board step still refused "route guard (no town portal)" because taskEnv.World
+// built RouteBlocked from the unwaived HasTP. Drive the step the board runs (travel to Tamoe Highland), not guardWorld.
+func TestBrokeWaiveReachesBoardStep(t *testing.T) {
+	const tamoe, rogueCamp = 7, 1
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		for _, tc := range []struct {
+			name        string
+			gold        int
+			scroll      bool
+			wait        time.Duration
+			wantRefusal bool
+		}{
+			{"before the clock: refused", 10, false, 29 * time.Minute, true},
+			{"past the clock: waived", 10, false, 31 * time.Minute, false},
+			{"scroll in the pack: unchanged", 10, true, 31 * time.Minute, false},
+		} {
+			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
+				tu.Route.BrokeWaiveMin = 30
+			})
+			g.w.set(func(w *world) {
+				w.class, w.level, w.area, w.maxL, w.life = class, 30, rogueCamp, 1400, 1400
+				w.gold0, w.stash0 = tc.gold, 0
+				var keep []d2.Unit
+				for _, u := range w.items {
+					if tc.scroll || (u.Class != 1 && u.Class != 5) {
+						keep = append(keep, u)
+					}
+				}
+				for i := 0; i < 4; i++ {
+					keep = append(keep, d2.Unit{ID: uint32(700 + i), Type: d2.TypeItem, Class: 1, Item: &d2.Item{Where: d2.ContBelt}})
+				}
+				w.items = keep
+			})
+			ready := func() *task.Fault {
+				g.r.poll()
+				w, err := taskEnv{g.r}.World(context.Background())
+				if err != nil {
+					t.Fatal(err)
+				}
+				if tc.wantRefusal && w.HasTP {
+					t.Errorf("%v %s: World.HasTP must keep the real value", class, tc.name)
+				}
+				return task.StepTravel("t", "t", tamoe, func(task.World) bool { return false }).Ready(w)
+			}
+			if f := ready(); !tc.scroll && (f == nil || !strings.Contains(f.Why, "no town portal")) {
+				t.Fatalf("%v %s: first ask %+v, want the refusal (arms the clock)", class, tc.name, f)
+			}
+			g.clock.Sleep(tc.wait)
+			f := ready()
+			has := f != nil && strings.Contains(f.Why, "no town portal")
+			if has != tc.wantRefusal {
+				t.Errorf("%v %s: fault %+v, want refusal=%v", class, tc.name, f, tc.wantRefusal)
+			}
+		}
 	}
 }
