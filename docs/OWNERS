@@ -351,12 +351,8 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
-internal/bot/routeguard.go  credit-runner  brokeboard
-internal/bot/routeguard_test.go  credit-runner  brokeboard
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
-internal/bot/task.go  credit-runner  brokeboard
-internal/bot/task_test.go  credit-runner  brokeboard
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/yield.go  credit-runner  yieldclock
