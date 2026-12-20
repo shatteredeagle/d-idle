@@ -395,7 +395,7 @@ func TestBrokeWaivedHeroIsRefusedTheCatacombsAndMayFarm(t *testing.T) {
 	}
 }
 
-// A hero above the life floor with a living merc and its kit is still admitted; a dead merc alone refuses it; an unknown merc does not.
+// SoloLeveling has no life or merc check before a boss (owner 2026-12-20, V-doc): the row asks level 11 and one healing potion only, so a dead or unknown merc does not refuse a fit hero.
 func TestCatacombsRowAdmitsAFitHero(t *testing.T) {
 	r := mustRows(t)
 	for _, arch := range []string{"caster", "melee"} {
@@ -406,8 +406,8 @@ func TestCatacombsRowAdmitsAFitHero(t *testing.T) {
 			t.Errorf("%s fit hero: %q, want admitted", arch, got.Why)
 		}
 		fit.MercAlive = false
-		if got := r.MayEnter(fit, catacombs, QuestWalk); !got.Refused || got.Need != NeedNotReady {
-			t.Errorf("%s dead merc: %+v, want a refusal", arch, got)
+		if got := r.MayEnter(fit, catacombs, QuestWalk); got.Refused {
+			t.Errorf("%s dead merc: %q, want admitted (no merc rule on this row)", arch, got.Why)
 		}
 		fit.MercKnown = false
 		if got := r.MayEnter(fit, catacombs, QuestWalk); got.Refused {
