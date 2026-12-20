@@ -255,6 +255,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 296bd669e 12-20 01:18 `Merge agent/laneworker: laneworker: supervise.sh worker / worker-done (tab per card in the lane space)` (laneworker)
+- 870c12f57 12-20 01:13 `Merge remote-tracking branch 'origin/main' into agent/laneworker` (-)
 - 94c7afea4 12-20 00:28 `Merge agent/lanetag: Merge branch 'main' into lanetag` (lanetag)
 - df671277e 12-20 00:27 `Merge branch 'main' into lanetag` (-)
 - c5762f970 12-20 00:12 `Merge agent/board-1220a: Merge branch 'main' into board-1220a` (board-1220a)
@@ -263,6 +265,4 @@
 - 5dc75c25b 12-19 23:57 `Merge branch 'main' into dxshipcheck` (-)
 - 57ba26d1b 12-19 23:42 `Merge agent/lanewatch: Merge branch 'main' into lanewatch` (lanewatch)
 - e2235e694 12-19 23:41 `Merge branch 'main' into lanewatch` (-)
-- a1bf8db72 12-19 23:32 `Merge agent/drvspike: Merge branch 'main' into drvspike` (drvspike)
-- a62d387a9 12-19 23:31 `Merge branch 'main' into drvspike` (-)
 <!-- statusgen:end -->
