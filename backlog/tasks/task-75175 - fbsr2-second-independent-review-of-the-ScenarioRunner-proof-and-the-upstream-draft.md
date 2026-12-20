@@ -1,10 +1,13 @@
 ---
 id: TASK-75175
-title: 'fbsr2: second independent review of the ScenarioRunner proof and the upstream draft'
-status: Proposed
+title: >-
+  fbsr2: second independent review of the ScenarioRunner proof and the upstream
+  draft
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T16:15:00Z'
+updated_date: '2026-12-20T16:27:00Z'
 labels:
   - docs
   - research
