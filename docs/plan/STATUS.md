@@ -202,6 +202,7 @@
 | waitpoll | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go` | - |
 | yieldclock | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/yield.go` | - |
 | featsread | proposed | - | `cmd/d2bot/automation.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/automation_test.go` | - |
+| repairgold | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`internal/town/route.go`<br>`internal/town/route_test.go` | - |
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
@@ -261,6 +262,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 4d7ea5b90 12-19 20:59 `Merge agent/repairgold: Merge branch 'main' into repairgold` (repairgold)
+- a6f2db5ca 12-19 20:58 `Merge branch 'main' into repairgold` (-)
 - 87170942f 12-19 20:44 `Merge agent/guardreg: Merge branch 'main' into guardreg` (guardreg)
 - a0737647d 12-19 20:43 `Merge branch 'main' into guardreg` (-)
 - 1069e6e96 12-19 20:30 `Merge agent/bosstry: Merge branch 'main' into bosstry` (bosstry)
@@ -269,6 +272,4 @@
 - 8385d9a91 12-19 20:13 `Merge branch 'main' into brokeboard` (-)
 - 5baf78712 12-19 19:55 `Merge agent/retrycaplab: Merge branch 'main' into retrycaplab` (retrycaplab)
 - d30d6e364 12-19 19:53 `Merge branch 'main' into retrycaplab` (-)
-- 784e991f1 12-19 19:37 `Merge branch 'main' into retrycaplab` (-)
-- 5b3d8647b 12-19 19:37 `Merge agent/drvproto: Merge branch 'main' into drvproto` (drvproto)
 <!-- statusgen:end -->

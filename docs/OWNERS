@@ -442,9 +442,13 @@ internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/task/  credit-runner  mercplayer
 internal/town/chores.go  credit-runner  cainfix4
+internal/town/chores.go  credit-runner  repairgold
+internal/town/chores_test.go  credit-runner  repairgold
 internal/town/mercplan_wire.go  credit-runner  mercwire
 internal/town/rewardhold.go  credit-runner  cainfix4
 internal/town/rewardhold_test.go  credit-runner  cainfix4
+internal/town/route.go  credit-runner  repairgold
+internal/town/route_test.go  credit-runner  repairgold
 internal/watch/hero.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary.go  credit-runner  apiwordsshort
 internal/watch/loadoutsummary_test.go  credit-runner  apiwordsshort
