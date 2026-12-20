@@ -1,10 +1,11 @@
 ---
 id: TASK-75124
 title: 'dxwirepin3: golden wire text for input, command, item and session verbs'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
+updated_date: '2026-12-20T04:20:00Z'
 labels:
   - bot
   - chore

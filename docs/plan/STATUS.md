@@ -170,9 +170,6 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
-| dxwirepin2 | proposed | - | `internal/d2dctl/wire_reads_test.go`<br>`internal/d2dctl/testdata/wire/reads.txt` | - |
-| dxwirepin3 | proposed | - | `internal/d2dctl/wire_input_test.go`<br>`internal/d2dctl/testdata/wire/input.txt` | - |
-| dxwirepin4 | proposed | - | `internal/d2dctl/wire_vault_test.go`<br>`internal/d2dctl/testdata/wire/vault.txt` | - |
 | dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
 | dxwirelive | proposed | - | `tools/d2ddet/wirecheck.sh`<br>`cmd/d2ddet/wirecheck.go`<br>`cmd/d2ddet/wirecheck_test.go`<br>`docs/probes/dx-wirelive.md` | - |
 | fkline | proposed | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
@@ -202,7 +199,7 @@
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
-| runendfreeze | proposed | - | `internal/d2denv/env.go`<br>`internal/d2denv/env_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go` | - |
+| runendfreeze | queued | - | `internal/d2denv/env.go`<br>`internal/d2denv/env_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go`<br>`cmd/d2bot/d2dbackend.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

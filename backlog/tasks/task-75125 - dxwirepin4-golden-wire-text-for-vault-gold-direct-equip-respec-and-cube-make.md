@@ -1,10 +1,13 @@
 ---
 id: TASK-75125
-title: 'dxwirepin4: golden wire text for vault, gold, direct equip, respec and cube make'
-status: Proposed
+title: >-
+  dxwirepin4: golden wire text for vault, gold, direct equip, respec and cube
+  make
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:09:00Z'
+updated_date: '2026-12-20T04:20:00Z'
 labels:
   - bot
   - chore

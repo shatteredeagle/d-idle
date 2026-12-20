@@ -1,10 +1,11 @@
 ---
 id: TASK-75123
 title: 'dxwirepin2: golden wire text for state reads, debug reads and combat reads'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:08:00Z'
+updated_date: '2026-12-20T04:20:00Z'
 labels:
   - bot
   - chore
