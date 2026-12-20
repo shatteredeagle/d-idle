@@ -253,7 +253,12 @@ func (t *Town) needRepair(s *d2.Snapshot) bool {
 		if !ok || !permit || pct >= 100 || t.repairLatched(s, pct) {
 			return false
 		}
-		if est := t.repairEstimate(s); s.Player.Gold < est {
+		// a requested repair is the player's order and pays the scroll's gold too; the automatic one leaves it
+		est := t.repairEstimate(s)
+		if !requested {
+			est += t.tpReserve(s)
+		}
+		if s.Player.Gold < est {
 			if requested && t.repairStashGap(s, est) > 0 && s.Player.Gold+s.Player.StashGold >= est {
 				return true // the stash pays the rest: repair() withdraws it first
 			}
@@ -265,7 +270,17 @@ func (t *Town) needRepair(s *d2.Snapshot) bool {
 		}
 		return true
 	}
-	return ok && t.repairDue(s, pct) && !t.repairLatched(s, pct) && s.Player.Gold >= t.repairEstimate(s)
+	return ok && t.repairDue(s, pct) && !t.repairLatched(s, pct) && s.Player.Gold >= t.repairEstimate(s)+t.tpReserve(s)
+}
+
+// tpReserve is the gold an automatic repair leaves for the portal scroll the hero does not carry (RG6186: a repair of
+// 147 of 154 gold ran before the shop, the trip's scroll then could not be bought). Repair All is all or nothing, so
+// a repair that would cut into it is skipped, as manaReserve caps the mana potions.
+func (t *Town) tpReserve(s *d2.Snapshot) int {
+	if n, _ := t.scrollCount(s, "tsc", "tbk"); n == 0 { // an empty tome counts as no scroll (RG6186: tome true, tp 0)
+		return t.e.Tune.Resource.KitTPGold
+	}
+	return 0
 }
 
 // goldNeeder is the optional part of the repair gate that knows how much gold a repair wants for an estimate (the
