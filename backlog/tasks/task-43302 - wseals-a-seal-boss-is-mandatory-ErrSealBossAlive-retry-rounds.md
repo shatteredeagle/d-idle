@@ -1,7 +1,7 @@
 ---
 id: TASK-43302
 title: 'wseals: a seal boss is mandatory (ErrSealBossAlive, retry rounds)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:55:00Z'
@@ -16,9 +16,10 @@ ordinal: 42101000
 card: "wseals"
 no_milestone: "0.1.8 Group 1 card W-ACT4SEALS"
 branch: agent/w-seals
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #2871 (commit d90eae0, 2026-12-11); not verified live"
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.seals: ErrSealBossAlive retry rounds in a Diablo run."
 owns:
   - "internal/boss/seals.go"
   - "internal/boss/seals_alive_test.go"
@@ -41,3 +42,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 new tests red on old code
 - [x] #3 effcfg hash bfaf8094fdc6
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run drill.act4.seals: ErrSealBossAlive retry rounds in a Diablo run.

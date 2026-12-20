@@ -1,7 +1,7 @@
 ---
 id: TASK-43301
 title: 'w-act5: Baal walk, portal retry and wave block set for Act 5'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-10T21:51:00Z'
@@ -16,9 +16,10 @@ priority: medium
 ordinal: 41601000
 card: "w-act5"
 branch: agent/w-act5
-lane: next
+lane: parked
 verified: U
 evidence: "merged via queue #2870 (commit daf1400, 2026-12-11); not verified live"
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 5 Baal run: walking-form wait and portal retry log lines."
 owns:
   - "internal/boss/waves.go"
   - "internal/boss/act5.go"
@@ -41,3 +42,5 @@ Why: TODO. Done when: TODO.
 - [x] #2 wave block set (octagonal 63 of Baal) fought; stall raises ErrWaveStalled after 60 s
 - [x] #3 effcfg hash bfaf8094fdc6 unchanged
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 5 Baal run: walking-form wait and portal retry log lines.
