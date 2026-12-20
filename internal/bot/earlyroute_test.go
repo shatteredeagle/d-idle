@@ -282,3 +282,34 @@ func TestBrokeWaiveOpensRouteGuardedGoldFarm(t *testing.T) {
 		}
 	}
 }
+
+// Card tpbuyfirst: the admit guard and the early route give the same verdict (the same words) for the same state under the
+// waiver: refused before the delay and when the hero could pay, open after it. Both families.
+func TestAdmitGuardAndEarlyRouteAgreeUnderTheWaiver(t *testing.T) {
+	const lair3 = 64
+	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
+		g := brokeRig(t, class, 30, 10, nil)
+		same := func(when string) string {
+			t.Helper()
+			s := g.r.latest()
+			early, adm := g.r.earlyRouteWhy(s, lair3), g.r.admitEnter(s, lair3)
+			if early != adm {
+				t.Errorf("%v %s: early route %q, admit %q", class, when, early, adm)
+			}
+			return early
+		}
+		if got := same("first ask"); !strings.Contains(got, "no town portal") {
+			t.Errorf("%v first ask %q, want the portal refusal", class, got)
+		}
+		g.clock.Sleep(31 * time.Minute)
+		g.r.poll()
+		if got := same("after the delay"); got != "" {
+			t.Errorf("%v after the delay %q, want the road open", class, got)
+		}
+		g.w.set(func(w *world) { w.gold0 = 150 }) // can pay: the waiver gives way, both refuse again
+		g.r.poll()
+		if got := same("can pay"); !strings.Contains(got, "no town portal") {
+			t.Errorf("%v can pay %q, want the portal refusal", class, got)
+		}
+	}
+}
