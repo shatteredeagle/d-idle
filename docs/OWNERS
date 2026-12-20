@@ -371,6 +371,7 @@ internal/d2/  credit-runner  missilekind
 internal/d2dcombat/rig.go  credit-runner  yieldclock
 internal/d2dctl/client.go  credit-runner  drvspike
 internal/d2dctl/client.go  credit-runner  ticksync1
+internal/d2dctl/client.go  credit-runner  waitpoll
 internal/d2dctl/client_test.go  credit-runner  drvspike
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal.go  credit-runner  itematpin
