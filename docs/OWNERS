@@ -325,11 +325,13 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+internal/admit  credit-runner  tpbuyfirst
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/earlyroute.go  credit-runner  tpbuyfirst
 internal/bot/goal.go  credit-runner  cainfix4
 internal/bot/loop.go  credit-runner  guardreg
 internal/bot/loop.go  credit-runner  replanboard
@@ -419,6 +421,7 @@ internal/scenario/d2dargs.go  credit-runner  dxsetupfile
 internal/scenario/d2dargs.go  credit-runner  dxsetupflip
 internal/scenario/d2dargs_test.go  credit-runner  dxsetupfile
 internal/task/  credit-runner  mercplayer
+internal/town  credit-runner  tpbuyfirst
 internal/town  credit-runner  tripworth
 internal/town/chores.go  credit-runner  cainfix4
 internal/town/mercplan_wire.go  credit-runner  mercwire

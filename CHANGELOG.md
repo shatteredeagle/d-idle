@@ -46,6 +46,7 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- board-1220e: card tpbuyfirst <!--sg:agent/board-1220e-->
 - TASK-75179 novaband: keep economy.keepPrimary on lightning_nova, bump config_hash <!--sg:agent/novaband-->
 - board-1220d: card novaband <!--sg:agent/board-1220d-->
 - board-1220c: lane_note for parked card <!--sg:agent/board-1220c-->

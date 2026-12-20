@@ -198,6 +198,7 @@
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
 | t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
+| tpbuyfirst | proposed | - | `internal/bot/earlyroute.go`<br>`internal/admit`<br>`internal/town` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -254,6 +255,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 753c5b17e 12-20 14:05 `Merge agent/board-1220e: board-1220e: card tpbuyfirst` (board-1220e)
 - 46a56e833 12-20 13:27 `Merge agent/novaband: TASK-75179 novaband: keep economy.keepPrimary on lightning_nova, bump config_hash` (novaband)
 - 9cf0d9cdc 12-20 12:54 `Merge agent/board-1220d: board-1220d: card novaband` (board-1220d)
 - 81e7551c0 12-20 12:32 `Merge agent/board-1220c: board-1220c: lane_note for parked card` (board-1220c)
@@ -263,5 +265,4 @@
 - 3cf23bcdf 12-20 11:36 `Merge agent/board-1220b: Merge branch 'main' into board-1220b` (board-1220b)
 - 7a518c00f 12-20 11:34 `Merge branch 'main' into board-1220b` (-)
 - fb3c169d6 12-20 11:29 `Merge agent/forkgap: Merge branch 'main' into forkgap` (forkgap)
-- a10426134 12-20 11:28 `Merge branch 'main' into forkgap` (-)
 <!-- statusgen:end -->
