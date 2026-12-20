@@ -362,6 +362,7 @@ internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  novaband
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/economy_test.go  credit-runner  novaband
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/novaband_test.go  credit-runner  novaband
 internal/combat/sim_test.go  credit-runner  sorcstatic
@@ -441,6 +442,7 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
+release/gates.json  credit-runner  novaband
 tools/ci/  credit-runner  dlv-cleanup
 tools/ci/test_windows_check.py  credit-runner  stdmissing
 tools/ci/windows-check.sh  credit-runner  stdmissing
