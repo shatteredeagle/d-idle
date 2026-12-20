@@ -28,6 +28,15 @@ A lane session (`claude -n lane-<lane>`) or the coordinator session runs interac
 6. Reset: `supervise.sh reset <lane>` clears the launch counter and a stale pid, stop or restart file, refuses while the loop is alive, and logs a handoff line. The rate-limit STOPPED line names it. Use it after fixing the cause of repeated exits, then `start` again.
 5. Processes: the loop runs directly on the pane's or terminal's tty (no agentrun, no setsid), and so does claude: the loop starts it with an explicit `<&0` and signals only its own child pid (`/exit` through the multiplexer when there is one, then TERM, then KILL). Reason (V, 2026-12-16 trial): under `agentrun.sh` (setsid, stdin `/dev/null`) interactive claude exits at once with "stdin is not a terminal". Registry and `agentreap.sh` do not cover claude any more; stop and the time cap use the child pid. No pkill, killall or kill of foreign pids.
 
+## Lane labels (card lanetag)
+The owner's d.idle column and sidebar read two terminal labels: `lane.card` (the card the lane works on) and `lane.waiting` (what it waits on, free text). The lane lead sets them, nobody else:
+```
+tools/lanes/supervise.sh tag <lane> card=<id> waiting=<text>    # either key alone is fine
+tools/lanes/supervise.sh tag <lane> waiting=-                   # clears waiting (card=- clears the card)
+tools/lanes/supervise.sh tag --dry-run <lane> card=<id>         # prints the hc label call, sets nothing
+```
+It finds the lane's terminal with `hc ls --json` (first live `claude-code` terminal whose cwd is the lane worktree) and runs `hc label <terminal> lane.card=... lane.waiting=...`; `hc` is `LANESUP_HC_BIN`, else `LANESUP_APP_BIN`, else `hc`. It refuses an unknown lane (no worktree) and a lane with no live claude terminal. The mod that draws the labels is a separate repo. V offline (fake `hc` in `supervise_test.sh`); U against the real app (the `hc ls --json` field names `address`, `agent`, `cwd`, `state` match a read-only `hc ls` seen 2026-12-19, but no label was set live).
+
 ## Owner commands (run once, on the worker host, from a checkout of main)
 Start lanes by path or in a subshell, never `cd` in the d.idle anchor shell (it must stay in the main checkout `~/code/d2lod-bot`, else every lane row in the sidebar flattens): `~/code/d2lod-bot/tools/lanes/supervise.sh start <lane>` or `(cd ~/code/d2lod-wt/<x> && tools/lanes/supervise.sh start <lane>)`; `supervise.sh start` prints a note when run from a linked worktree.
 

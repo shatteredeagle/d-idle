@@ -256,6 +256,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 94c7afea4 12-20 00:28 `Merge agent/lanetag: Merge branch 'main' into lanetag` (lanetag)
+- df671277e 12-20 00:27 `Merge branch 'main' into lanetag` (-)
 - c5762f970 12-20 00:12 `Merge agent/board-1220a: Merge branch 'main' into board-1220a` (board-1220a)
 - 268225cc6 12-20 00:11 `Merge branch 'main' into board-1220a` (-)
 - e8abbfb4e 12-19 23:58 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
@@ -264,6 +266,4 @@
 - e2235e694 12-19 23:41 `Merge branch 'main' into lanewatch` (-)
 - a1bf8db72 12-19 23:32 `Merge agent/drvspike: Merge branch 'main' into drvspike` (drvspike)
 - a62d387a9 12-19 23:31 `Merge branch 'main' into drvspike` (-)
-- fdbf9095d 12-19 23:14 `Merge agent/runendfreeze: Merge branch 'main' into runendfreeze` (runendfreeze)
-- 5877d0865 12-19 23:12 `Merge branch 'main' into runendfreeze` (-)
 <!-- statusgen:end -->
