@@ -130,10 +130,11 @@ func (r *Runner) earlyRouteCheck(s *d2.Snapshot, a int) (why string, kitOnly boo
 			return fmt.Sprintf("%d healing potions < %d for the %s road", n, rt.Kit.Healing, rt.Name), true
 		}
 		if rt.Kit.Portal > 0 && !in.HasTP {
-			if r.brokeRouteWaived(s, in.HasTP) {
-				continue
+			// the waiver is asked only for a missing scroll: it is stateful and logs
+			if why, lacks := admit.PortalWhy(rt.Name, rt.Kit.Portal, r.brokeRouteWaived(s, in.HasTP)); lacks {
+				return why, true
 			}
-			return "no town portal for the " + rt.Name + " road", true
+			continue
 		}
 	}
 	return "", false
