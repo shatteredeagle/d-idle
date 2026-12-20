@@ -1,7 +1,7 @@
 ---
 id: TASK-74487
 title: 'lane3-bot: lane 3 entry: bot lane session and the core ride-along rule'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-14T19:46:00Z'
@@ -21,6 +21,8 @@ card: "lane3-bot"
 branch: agent/lane3-bot
 lane: later
 verified: U
+result: "obsolete: the bot lane session exists since lanebotdoc (6a96e407a6, lanes/bot/CLAUDE.md, owner decision 2026-12-16) and lanedec-03 (TASK-74468 Done) made core a protected path class with no session, so no lanes/core/CLAUDE.md; the core ride-along rule is in AGENTS.md (Lanes). Closed by backlog cleanup 2026-12-20."
+evidence: "lanes/bot/CLAUDE.md on main; AGENTS.md section Lanes"
 owns:
   - "lanes/bot/"
   - "lanes/core/"
