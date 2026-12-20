@@ -46,6 +46,15 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bosstriplog <!--sg:agent/bosstriplog-->
+- Merge branch 'main' into audits1220 <!--sg:agent/audits1220-->
+- Merge branch 'main' into genparity <!--sg:agent/genparity-->
+- Merge branch 'main' into bossgoldgate <!--sg:agent/bossgoldgate-->
+- Merge branch 'main' into drinkgate <!--sg:agent/drinkgate-->
+- Merge branch 'main' into tpbuyfirst <!--sg:agent/tpbuyfirst-->
+- mainred1220: owns without generated files <!--sg:agent/mainred1220-->
+- board-1220f: cards act2quests (Paladin Act 2 row + seeds) and act2merc <!--sg:agent/board-1220f-->
+- board-1220e: card tpbuyfirst <!--sg:agent/board-1220e-->
 - TASK-75179 novaband: keep economy.keepPrimary on lightning_nova, bump config_hash <!--sg:agent/novaband-->
 - board-1220d: card novaband <!--sg:agent/board-1220d-->
 - board-1220c: lane_note for parked card <!--sg:agent/board-1220c-->

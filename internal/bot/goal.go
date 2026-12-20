@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 	"time"
@@ -2122,6 +2123,9 @@ func (r *Runner) tripDue(s *d2.Snapshot) bool {
 
 // tripState is tripDue that also says whether the trip is an emergency one (engaged.go holds routine trips only).
 func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
+	if !r.bossRun.Load() {
+		r.bossHeldLogAt.Store(0) // the "boss trip held" throttle is per boss run
+	}
 	plan, emergency, ok := r.choresDue(s)
 	if !ok {
 		return false, false
@@ -2134,6 +2138,12 @@ func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	if r.bossRun.Load() && !emergency {
 		return false, emergency
 	}
+	if r.bossRun.Load() && emergency {
+		if rule := r.bossTripRule(s, plan); rule != "" {
+			r.logBossTripHeld(s, plan, rule)
+			return false, emergency
+		}
+	}
 	if r.noTP.Load() { // Constraints.NoTownPortal (Ancients): the step must not be interrupted by a trip
 		return false, emergency
 	}
@@ -2143,6 +2153,69 @@ func (r *Runner) tripState(s *d2.Snapshot) (due, emergency bool) {
 	}
 	now := r.e.Clock.Now()
 	return now.Sub(r.getLastTrip()) >= gap && !r.tripCapHeld(plan, emergency, now), emergency
+}
+
+// bossTripHeldLogGap is the least time between two "boss trip held" lines in one boss run.
+const bossTripHeldLogGap = 10 * time.Second
+
+// bossTripHeld says an emergency trip must not cancel the running boss script (card bossgoldgate).
+func (r *Runner) bossTripHeld(s *d2.Snapshot, plan ChorePlan) bool {
+	return r.bossTripRule(s, plan) != ""
+}
+
+// bossTripRule names the rule that holds the trip: "purse" (rule 1: the purse, gold plus stash, cannot buy one potion, so
+// the trip buys nothing; SoloLeveling Misc.townCheck leaves for a missing potion only with gold > 500, V
+// MiscOverrides.js:307-355), "finish-kill" (rule 2, our own, no prior art: a unique in range is under combat.bossFinishPct
+// and the hero is at or above combat.potionEmergencyPct), or "" when the trip is not held.
+func (r *Runner) bossTripRule(s *d2.Snapshot, plan ChorePlan) string {
+	p := s.Player
+	if plan.Potions && p.Gold+p.StashGold < r.e.Tune.Resource.KitPotionGold {
+		return "purse"
+	}
+	c := r.e.Tune.Combat
+	if c.BossFinishPct <= 0 || p.LifePct() < c.PotionEmergencyPct {
+		return ""
+	}
+	low := false
+	for i := range s.Monsters {
+		u := &s.Monsters[i]
+		if !r.bossInRange(s, u) {
+			continue
+		}
+		if u.Monster.LifePct >= c.BossFinishPct {
+			return "" // a healthy unique is still up: the trip decides as before
+		}
+		low = true
+	}
+	if low {
+		return "finish-kill"
+	}
+	return ""
+}
+
+// bossInRange is an alive unique within combat.fightRadius of the hero.
+func (r *Runner) bossInRange(s *d2.Snapshot, u *d2.Unit) bool {
+	p := s.Player
+	return u.Monster != nil && u.Alive() && u.Monster.IsUnique() &&
+		math.Hypot(float64(u.X-p.X), float64(u.Y-p.Y)) <= float64(r.e.Tune.Combat.FightRadius)
+}
+
+// logBossTripHeld writes one "boss trip held" line per bossTripHeldLogGap of the injected clock, per boss run (the stamp
+// is cleared when the run is over, tripState).
+func (r *Runner) logBossTripHeld(s *d2.Snapshot, plan ChorePlan, rule string) {
+	now := r.e.Clock.Now()
+	if last := r.bossHeldLogAt.Load(); last != 0 && now.Sub(time.Unix(0, last)) < bossTripHeldLogGap {
+		return
+	}
+	r.bossHeldLogAt.Store(now.UnixNano())
+	boss := -1
+	for i := range s.Monsters {
+		if u := &s.Monsters[i]; r.bossInRange(s, u) && (boss < 0 || u.Monster.LifePct < boss) {
+			boss = u.Monster.LifePct
+		}
+	}
+	p := s.Player
+	r.e.Log.Info("boss trip held", "rule", rule, "bossLifePct", boss, "heroLifePct", p.LifePct(), "gold", p.Gold+p.StashGold, "potions", plan.Potions)
 }
 
 // ---- low life gate -------------------------------------------------------------------------------

@@ -69,13 +69,13 @@ def is_open(d):
 
 
 def merges(n):
-    r = subprocess.run(["git", "-C", ROOT, "log", "--merges", "-n%d" % n, "--format=%h%x1f%aI%x1f%s%x1f%b%x1e"], capture_output=True, text=True)
+    r = subprocess.run(["git", "-C", ROOT, "log", "--merges", "-n%d" % n, "--format=%H%x1f%aI%x1f%s%x1f%b%x1e"], capture_output=True, text=True)
     out = []
     for rec in r.stdout.split("\x1e"):
         f = rec.lstrip("\n").split("\x1f", 3)
         if len(f) == 4:
             t = re.search(r"(?m)^Change:\s*(\S+)", f[3]) or re.search(r"^Merge (?:branch )?'?agent/([\w-]+)", f[2])
-            out.append({"hash": f[0], "date": f[1], "subject": f[2], "change": t.group(1) if t else ""})
+            out.append({"hash": f[0][:10], "date": f[1], "subject": f[2], "change": t.group(1) if t else ""})
     return out
 
 
@@ -146,7 +146,7 @@ def needs():
 def as_json(ts, ms):
     act = [t for t in ts if is_open(t)]
     d = {"generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-         "commit": subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
+         "commit": subprocess.run(["git", "-C", ROOT, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()[:10],
          "active": [], "archived": [], "collisions": [], "specs": [], "gates": [], "merges": ms, "warnings": [], "needs_you": needs()}
     for t in act:
         d["active"].append({"id": t["card"], "status": str(t.get("status", "")).lower().replace(" ", "-"), "agent": t.get("agent", ""),

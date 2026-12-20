@@ -1,0 +1,86 @@
+# Act 2 audit, lens 4: data and navigation (2026-12-20)
+
+> status: finding. Read-only audit on origin/main 3a56f49d83: no run, no game, no code edit. Tags: V = verified (live record or a test that reads recorded data, named), S = secondary source or offline test only, U = unverified. "Live" below always means the lab engine with a CHEATED setup unless a row says earned; no earned Act 2 run reaches past Act 1 content (docs/probes/act2-earned-2026-12-07.md is a reading guide, results not recorded there), so nothing in Act 2 is verified on an earned hero.
+
+## 1. Town (Lut Gholein, area 40)
+
+| item | in our data | offline test | live record | tag |
+|---|---|---|---|---|
+| Area 40 town, waypoint list | `internal/plandata/areas.json` (areas, `town_by_act`, `waypoints_by_act` [40,48,42,57,43,44,52,74,46]); `internal/nav/waypoint.go:15` `wpLevels` (same row order) | `TestAct2WaypointSlots` (nav/act2plan_test.go:448) pins nav; nothing compares nav `wpLevels` to areas.json | `wp: used 40 -> 43` (act2waypoints.json, GREEN Paladin/Sorc seed 11, docs/probes/act2-town-waypoints-2026-12-13.md); rows 7/8 (74, 46) icon column V ACT2LIVE5 (docs/act2.md W2), drill row for 74/46 has none | V (rows 0..6, 8 via duriel drills `wp: used 40->46`), S (row 7) |
+| Waypoint object 156 | `town/acts.go:14` `ObjWPAct2`; `nav/act2hints.go:26` `knownWaypointPos` {5069,5084} | npcpreset fixture shows the preset at (13.9,16.9) cells, `built:false` | V live 2026-10-29 (docs/act2.md nav2): absent from the unit table until the west half streams | V, seed-dependent U |
+| Fara 178 | `quest/act2.go:49`; `town/acts.go:44` Heal first, Repair | `town/npcpreset_test.go:42` (classes list); fixture act2-lutgholein.json | preset (23.1,16.1) room up (docs/probes/town-npc-presets-2026-12-04.md); unit at (5118,5081) V ACT2LIVE A2; menu rows U (`quest/act2_menus.go:14` tag "U") | V position, U menu |
+| Drognan 177 | `quest/act2.go:48`; `town/acts.go:44` Shop[0], Sell last | same test | preset (17.7,5.3), room NOT up; never seen as a unit live; menu U | S (U live) |
+| Lysander 202 | `quest/act2.go:53`; `town/acts.go:45` Keys | same test | unit (5115,5109) V ACT2LIVE; menu U | V position, U menu |
+| Elzix 199 | `quest/act2.go:51`; `town/acts.go:44` Gamble | same test | preset only, room not up; never a unit live | S |
+| Greiz 198 | `quest/act2.go:50`; `town/merc.go:135` `MercMenu` | `TestAct2MercHire`, `TestAct2AppNeverHiresGreizByItself`, mercact2hire_test.go | Talk/Hire/Cancel V screenshot (Palli, i2); `drill.act2.merc.standin` GREEN Paladin, RED 2/2 Sorc (act2-rerun) and it does not drive the hire window | V menu, U hire economics |
+| Atma 176 | `quest/act2.go:47`; `act2_menus.go:20` Talk/Cancel; `town/acts.go:44` Heal[1] | `TestRadamentTalkRows` (bot/stepexec_act2chunks_test.go:119) | menu V live, position (5140,5053) V | V |
+| Jerhyn 201 | `quest/dialog.go:19` tag "U"; `quest/act2.go:105` handlers | `TestAct2HandinJerhynBeforeTheBoatDespiteTheActWord` | Not a monster preset: only an object preset named jerhyn (fixture objpresets 121/122); position (5060,5146) V ACT2LIVE A2; hand-in reward bit appears in duriel drills (0x292c record) | V position, S class path |
+| Meshif 210 (A2 harbour) | `quest/dialog.go:20` tag U; `quest/hops.go:45` | `TestHopA1toA2AndA2toA3`; `town/acts.go:45` Quest | preset meshif1 (42.7,15.7); `drill.act2.sail` GREEN 1/1 (act2-tyrael-linux) | V (lab), row text "Sail East" U |
+| Cain (class 244) | `quest/act2.go:56` `CainA2`; `town/acts.go` shared `cain` list | `cain.read.stepexec` | V live: class 244 at (5134,5085) beside Fara; menu not opened (U); drills `cain.scroll/read.stepexec` GREEN 3/3 Paladin | V |
+| Warriv 175, Geglash 200 | `quest/act2.go`; `act2_menus.go:14,25` | `TestHopA1toA2AndA2toA3` | position V; "Go West" row U | S/U |
+
+Town findings:
+- T1. `town/acts.go:44` lists Atma (176) as a second healer. V (docs/act2.md C2) says her menu is Talk/Cancel with no Trade, and Talk plays the Radament speech. Whether she heals is U; harmless while Fara is first, but a wrong fallback if Fara's room is not up.
+- T2. Shop = Drognan only, Keys = Lysander only. Which of the two sells potions/scrolls is not recorded in any probe (Act 2 was not run in the 12-04 uncheated town run, town-npc-presets doc line 73: "Act 2 / Act 5 were not run"). U. Drognan's room is not up on arrival and he stands at the far north edge, so a wrong vendor choice costs a walk and the nav pocket (T3).
+- T3. Lut Gholein has a nav pocket (V: `nav: stalled in a pocket` at (111..123,74..78) and (95,12)->(92,0), act2-town-waypoints and act2-integration); two reps RED, cause U.
+- T4. Every Act 2 chore logs `route leaves out chore X (no preset position ...)` on the lab engine (V, act2-town-waypoints): the chore walk order is never optimised in Act 2. Not fixed.
+- T5. Dead or wrong constants in `quest/act2.go`: `ObjWaypointArcane = 323` (line 65, tag U "probably"), while the recorded Arcane Sanctuary presets (`nav/testdata/arcane74.presets.txt:1`) name the waypoint as class 402. Used only in comments/step note, no consumer. `ObjArcanePortal = 298` (U) matches the same capture (V, 298 at tile 89.9,89.9 in level 74).
+
+## 2. Areas, nav rows, admission rows
+
+Nav transitions live in `internal/nav/transitions/act2.json` (generated by cmd/navtable from levels.txt and 24 to 31 recorded seeds, tag V; rows tagged S are inferred). Offline tests: `TestTransitionActs25`, `TestAct2RouteFromLutGholein`, `TestAct2PlanRows`, `TestAct2TrueTombPlans` (nav/act2plan_test.go:327, 374, 403), `TestNoHintToTheCanyon`. Admission rows: `internal/plandata/admission.json` lines 12 to 20, golden `TestAct2AdmissionFloorsGolden` and `TestAct2LifeRowsFollowAdmission` (plandata/act2floors_test.go:36, 95). Every Act 2 row says `evidence: 1 ... needs seed set`: all floors are SME ballpark (S/U), none measured.
+
+| area (id) | data | admission row (melee/caster level / life) | nav/offline test | live record | tag |
+|---|---|---|---|---|---|
+| Lut Gholein 40 to Rocky Waste 41, Dry Hills 42, Far Oasis 43, Lost City 44, Valley 45 | `nav/act2hints.go:15` hints plus act2.json walk rows (V "linked border 24 of 24") | none (open fields are plan rows: act2plan.json `dry_hills`, `far_oasis`, `lost_city`, entries 15/17/19) | `TestAct2RouteFromLutGholein` | walk 40-41-42-43-44 V (ACT2LIVE2); shaft drill GREEN 2/3 Paladin, RED Sorc (Maggot, fixed) | V |
+| Sewers 47 to 49 | areas.json; act2.json (47->48->49 tile rows V) | `act2_sewers` 14/120, 16/130 | route tests | Radament kill V (ACT2LIVE R1), `drill.act2.radament.stepexec` GREEN 3/3 Paladin and Sorc | V |
+| Harem 50, 51 | act2.json rows 40-50, 50-51, 51-52 (doors, V); 50->40 flagged `bridge` with isolated pocket, cause U | NO row (Jerhyn/Harem gate not an admission concern; no floor either) | `TestActs25GatedRows` | passage by drills (cellar -> sanctuary) GREEN summoner.stepexec | S |
+| Palace Cellar 52 to 54 | act2.json bridges with pockets "median 1 cell" (U cause) | `act2_palace_cellar` 20/160, 22/90 (caster life lower than the Sewers floor 130: see G3) | route tests | summoner.stepexec GREEN 3/3 both classes | V (lab) |
+| Arcane Sanctuary 74 | portal 54->74 (V object), no tile exit; pads: `nav/testdata/arcane74.presets.txt`; waypoint panel row 7 | `act2_arcane_sanctuary` 20/220, 22/150 | `TestArcane74*`, `TestGoToHopsAPadWhenTheSeamWalkIsStuck` | `labstat.sanctuary.*` gate GREEN 3/3 (act2-rerun); Summoner kill via pads GREEN | V (lab) |
+| Halls of the Dead 56, 57, 60 | tile rows V; cube chest class 354 (`quest/act2.go:61`) | `act2_halls_of_the_dead` 20/160, 22/90 | `TestChestAndAltarRowsTakeTheItem` | cube chest opened V (ACT2LIVE F1); `drill.act2.cube` GREEN Paladin, Sorc after act2-sorccube | V |
+| Claw Viper Temple 58, 61 | 45->58 tile, 58->61 | `act2_claw_viper_temple` 18/180, 20/100 | same | `drill.act2.amulet` GREEN both classes; altar class 149 never opened by ACT2LIVE (F2 not done), covered by drill only | V (lab) |
+| Maggot Lair 62 to 64 | 43->62 tile; chest class 356 tagged S | `act2_maggot_lair` 20/160, 22/90 | `TestChestAndAltarRowsTakeTheItem` | shaft drill: Paladin 3/3; Sorc RED 0/3 (62/63 bounce loop, act2-rerun 12-14), act2-maggot doc says fixed offline and live | V (Paladin), fixed-V (Sorc, one doc) |
+| Ancient Tunnels 65 | 44->65 tile | `act2_ancient_tunnels` 19/200, 21/120 | route tests | no drill, no quest consumer (farm slice only) | S |
+| Canyon 46 | no walk neighbour, waypoint or red portal only (act2.json:S) | NO admission row (reached by waypoint; plan slice via 46) | `TestNoHintToTheCanyon` | `wp: used 40->46` V in duriel drills | V |
+| Tombs 66 to 72 | 46->66..72 tiles V; `73` portal rows tagged S from every tomb | `act2_tombs` 24/220, 26/150 | `TestAct2TrueTombPlans`, quest `TestFindTomb*` | real tomb read from memory (V ACT2LIVE6 H1: 69), orifice found by far probe V, place verb works 2/4 judged (act2-duriel) | V (lab) |
+| Duriel's Lair 73 | `quest/act2.go:59` door class 100; no Vis (stairs appear after staff) | `act2_duriel_lair` 24/220, 26/220 | `TestAct2AdmissionFloorsGolden` | Paladin: duriel.stepexec GREEN 3/3 and 2/3, Tyrael listing flaky on the Linux binary (act2-duriel, act2-tyrael-linux) | V (lab, CHEATED) |
+| Stony Tomb 55, 59 | areas.json and act2.json rows (V) | no row, no plan slice | route tests only | never visited | U, unused |
+
+## 3. Quest data (questspec, questboard, quest, task)
+
+Chains in `data/questspec/act2.json`: horadric_staff (cube, shaft, assemble), radament, tainted_sun, summoner, seven_tombs, act2_done. `data/questspec/pending.json` lists `arcane_sanctuary` as owner epic-act2, no chain ("U why it was left out"). Board rows with legacyFloor: `data/questboard/act2.json` (radament 14/16, tainted_sun 18/20, horadric_staff 20/22, arcane_sanctuary 20/22, summoner 28/28, seven_tombs 24/26; act2_done none).
+
+| item | data | offline | live | tag |
+|---|---|---|---|---|
+| Cube chest (354, Halls 3) | quest/act2.go:61, questspec take_cube exec class 354 | `TestAct2FullCampaign`, `TestChestAndAltarRowsTakeTheItem` | V ACT2LIVE F1, drill.act2.cube | V |
+| Radament, book `ass`, scroll chest 355 | act2.go:62; questspec radament | `TestRadamentTalkRows`, `TestRadamentBookIsRead` | V kill + book use + scroll (ACT2LIVE R1/R2); drill x3 GREEN | V |
+| Cain scroll read (Cain 244) | questspec talk_cain (no exec, class 244) | drills cain.scroll/read GREEN 3/3 Paladin | V Paladin; Sorc "NOT RUN" (act2-rerun) | V Paladin, U Sorc |
+| Amulet `vip`, altar 149 | act2.go:58; take_amulet exec | `TestAct2Handler*`; Act2Proxy | drill.act2.amulet GREEN, was RED 0/3 on 11-25 | V (lab) |
+| Staff shaft `msf`, chest 356 | act2.go:63 tag "S"; take_shaft exec class 356 | same | drill shaft Paladin 3/3; chest class itself never recorded live as 356 outside the drill | S/V drill |
+| Staff assembly `msf+vip -> hst` | questspec transmute exec; recipe tag V cubemain | `TestAct2StaffAssemblyNeedsCubeInPack` | drill.act2.assemble GREEN 2/3 (rep3 setup flake); Sorc NOT RUN | V Paladin |
+| Tomb search, orifice 152 | `quest/act2_env.go:132 FindTomb`; stepexec `tal-orifice` (bot/stepexec.go:34) | `TestFindTomb*` (quest/act2_test.go:250-288), `TestAct2TrueTombPlans` | V real-tomb memory read 69, placement via d2d verb 2/4 (act2-duriel); `staff tomb` offset 0x94 S/V ACT2LIVE6 H1 on game.exe, not on d2d | V game.exe, V(lab) d2d |
+| Duriel 211, Tyrael 251 | act2.go; questspec kill_duriel, talk_tyrael | `TestAct2HandinFollowsTheQuestBits` | Tyrael listed 3/3 on M4 line, flaky on Linux (1 of 2) | V/U |
+| Summoner, journal 357, red portal | act2.go:62; questspec summoner chain | `TestSummonerRows`, `TestSummonerThanksTalk` | summoner.stepexec GREEN 3/3 Paladin and Sorc; journal class V "Tome", Kolbot says journal (S); red portal then Canyon V | V (lab) |
+| arcane_sanctuary quest (Drognan, Jerhyn, portal) | `quest/act2.go:158` handler only (Skip, tag U); questspec has NO chain; pending.json | none for the talk rows | none | U |
+| Jerhyn leg, Meshif sail | act2_done chain; hops.go | `TestAct2HandinJerhynBeforeTheBoat...` | drill.act2.sail GREEN 1/1 | V |
+
+## 4. Gaps
+
+- G1. Numbers in three homes, not one: area ids and NPC classes are declared in `internal/quest/act2.go` (consts), again in `internal/task/act2.go:24-40` (Area consts, `TalRashaTombFirst/Last` 66/72), again as literals in `nav/waypoint.go:15`, `nav/act2hints.go:15`, `town/acts.go:40`, and `plandata/areas.json`. No test ties `wpLevels`, `areas.json waypoints_by_act` and the transitions together. Nothing is wrong today for act 2 (all agree); act 3 differs (`wpLevels[2]` has 77, `areas.json` act 3 list omits 77; act 5 order differs: 117,118,123 vs 123,117,118), so a drift check would already catch two real disagreements.
+- G2. Archetype has two sources: act2plan.json `classes.*.archetype` (assassin and amazon melee) versus `Class.Caster()` from `d2/classtraits.json` via bot/admission.go:40-53 and bot/earlyroute.go:96. `Caster()` swallows the error (`d2/classtraits.go:145`, `t, _ := TraitsOf(c)`): an unknown class silently reads "melee". No test compares the two sources. Violates AGENTS.md "never fall back silently".
+- G3. Admission life rows are not monotone for casters: palace cellar/halls/maggot caster 90 life at level 22 is below the sewers 130 at 16 and ancient tunnels 120. `TestAct2LifeRowsFollowAdmission` pins them; the SME reason is a single note per row, all `evidence 1`. U, never measured (reach `known_flags.txt` lists 39+ REAL failures including `act2_duriel_lair (caster)` for lightning_chain and necromancer_poison_nova_sme).
+- G4. Missing rows: no admission or plan row for Canyon 46, Harem 50/51, Stony Tomb 55/59, Valley of Snakes 45 (plan-only via lost_city), Rocky Waste 41 (plan-only via dry_hills). Harem and Canyon are quest paths, so only the plan-slice gap is real; tomb 66..72 shares one row, but only one tomb is the true tomb, the other six are never entered by the staff chain except while searching.
+- G5. Summoner quest floor 28/28 (`data/questboard/act2.json`) is above the Seven Tombs floor 24/26 and above `act2_arcane_sanctuary` 20/22; the summoner is optional, so the board never asks for it before Duriel, while the Sanctuary road row lets a level 20 hero enter. Two floors for one area (74) and one quest.
+- G6. Verification: NPC menus for Drognan, Fara, Elzix, Lysander, Geglash, Warriv, Jerhyn, Meshif, Cain are tagged "U" in `quest/act2_menus.go` and `dialog.go`; vendor trade rows for Act 2 are modelled on the Act 1 shape. The only Act 2 uncheated run (act2-earned-m4) is censored; every V above is CHEATED-setup lab (mechanics only, not progress evidence per AGENTS.md EARNED EVIDENCE).
+- G7. Hard-coded numeric ids in Go for areas and object classes: `quest/act2.go` consts, `task/act2.go` consts, `nav/waypoint.go` panel geometry (calibrated, V), `town/acts.go` classes. Allowed as game-table data but AGENTS.md prefers data tables; no skill ids or class names appear.
+- G8. Dead constants and stale tags: `ObjWaypointArcane` 323 (see T5); handler `Tag: "U"` on seven of nine `Act2` rows although stepexec drills have since exercised them (the doc header says "Nothing here was run against a live game").
+- G9. Class coverage: act2plan.json covers 7 classes (`TestAct2PlanUnknownClass` errors on an unknown class, good), but every drill ran Paladin or Sorceress only; Barbarian, Druid, Amazon, Assassin, Necromancer Act 2 rows are plan data without any run.
+
+## 5. Candidate cards (ranked)
+
+1. **act2datacheck: one offline cross-check test for ids** (owns `internal/nav/` test file only plus `internal/plandata/` test file; lane bot/api). Why: G1/G7; assert `wpLevels` equals `areas.json waypoints_by_act`, `town_by_act` equals `town.Acts[].TownLevel`, Act 2 consts in quest/task agree, and every Act 2 area in the transitions has a name; catches the act 3 and 5 drift now.
+2. **archetypesrc: single archetype source and typed error** (owns `internal/d2/classtraits.go`, `internal/bot/admission.go`, `internal/bot/earlyroute.go`; hot-file free). Why: G2; `Class.Caster()` unknown class reads melee silently; add a test that act2plan.json archetype equals classtraits caster for all 7 classes.
+3. **act2vendors: record which Act 2 NPC sells what (live row)** (owns `docs/probes/`, `internal/town/testdata/townnpc/`, `internal/town/acts.go` Heal/Shop). Why: T1/T2/G6; one uncheated Lut Gholein visit that opens Fara, Drognan, Lysander, Elzix and records trade rows, then drop Atma from Heal if unconfirmed.
+4. **act2earned-landing: earned (zero-write) Act 2 chain through the Cube and Staff** (owns `tools/provingground/scenarios/`, brief names the run). Why: G6; every V in this audit is CHEATED, so no admission floor (G3) can be moved off U; also the only way to give `evidence >= 2` rows a seed set.
+5. **act2admission-rows: Canyon/Stony Tomb/Harem and caster life monotone review** (owns `internal/plandata/admission.json`, tests; needs `lanedec` approval because rows are Numbers). Why: G3, G4, G5; Summoner 28 vs sanctuary 20 mismatch.
+6. **act2classdrills: Barbarian/Druid/Necromancer/Amazon rows of the staff chain** (owns provingground scenarios; freeze note: not a new class, existing builds only). Why: G9; build-flexibility rule says two builds per rule, only Paladin and Sorceress are drilled.
