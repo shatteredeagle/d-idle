@@ -12,12 +12,31 @@ import (
 // TickDur is one world tick of d2d (25 Hz, V docs/d2d-fork.md section 2).
 const TickDur = 40 * time.Millisecond
 
+// Stepper is the tick-synchronous seam under the Pacer: step the game n ticks and read its clock. The devctl client is
+// today's only implementation; an in-process or game-connection driver can replace it without touching the Pacer's
+// callers (docs/research/devctl-exit-plan-2026-12-19.md section 3.4). Step returns the clock after the step.
+type Stepper interface {
+	Step(ctx context.Context, n int) (d2dctl.ClockInfo, error)
+	Clock(ctx context.Context) (d2dctl.ClockInfo, error)
+}
+
+var _ Stepper = (*d2dctl.Client)(nil)
+
+func (p *Pacer) ownerOff(verb string) {
+	if oc, ok := p.C.(ownerChecker); ok {
+		oc.OwnerCheck().Off(verb)
+	}
+}
+
+// ownerChecker is implemented by a Stepper that carries the log-only owner check (D2DCTL_OWNER_LOG, d2dctl.OwnerCheck).
+type ownerChecker interface{ OwnerCheck() *d2dctl.OwnerCheck }
+
 // Pacer is a clock for a lockstep d2d: Sleep does not wait, it steps the game by the equivalent number of ticks, and
 // Now is the game's virtual time, so deadlines and stall timers in nav and MoveTo behave as in real time while the
 // loop runs at lockstep speed. It satisfies env.Clock and input.Clock. A game that is not in lockstep mode does not
 // move on "step"; use it only with the fork's --lockstep.
 type Pacer struct {
-	C   *d2dctl.Client
+	C   Stepper
 	Ctx context.Context // nil: Background
 	// Chunk caps ticks per "step" call (0: 50), so one call stays well inside the client timeout.
 	Chunk int
@@ -34,8 +53,9 @@ type Pacer struct {
 	steps  int
 	ticks  int
 	err    error
-	watch  []*watcher   // Watch registrations, in registration order
-	timers []*gameTimer // AfterGame registrations, fired on the stepping goroutine
+	watch  []*watcher          // Watch registrations, in registration order
+	timers []*gameTimer        // AfterGame registrations, fired on the stepping goroutine
+	sleep  func(time.Duration) // wall wait after a failed step (nil: time.Sleep); tests inject it
 }
 
 func (p *Pacer) ctx() context.Context {
@@ -89,6 +109,9 @@ func (p *Pacer) Sleep(d time.Duration) {
 	if d <= 0 {
 		return
 	}
+	if oc, ok := p.C.(ownerChecker); ok {
+		oc.OwnerCheck().Claim() // the first goroutine to sleep owns the tick; a later one is logged (nil check: off)
+	}
 	n := int((d + TickDur - 1) / TickDur)
 	chunk := p.Chunk
 	if chunk <= 0 {
@@ -115,7 +138,11 @@ func (p *Pacer) Sleep(d time.Duration) {
 			// A dead channel must not race the virtual clock: live (D2DPACE) the vanished socket let 27000 virtual
 			// seconds pass in 5 wall minutes, every no-progress timer fired at once and the ladder burned its rungs
 			// in a second. Wait the real time too, so an outage is timed as in real time.
-			time.Sleep(time.Duration(lost) * time.Millisecond)
+			wait := p.sleep
+			if wait == nil {
+				wait = time.Sleep
+			}
+			wait(time.Duration(lost) * time.Millisecond)
 			return
 		}
 		p.ticks += k
@@ -150,6 +177,7 @@ type watcher struct {
 // re-entered. Several watchers coexist (the guard and the point allocator); those due after one step run in
 // registration order. The returned stop unregisters only this one.
 func (p *Pacer) Watch(every time.Duration, fn func()) (stop func()) {
+	p.ownerOff("watch")
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	w := &watcher{every: max(int(every/time.Millisecond), 1), last: p.cur, fn: fn}
@@ -198,6 +226,7 @@ type gameTimer struct {
 // time (the lab steps about ten game seconds per wall second), and a timer goroutine would make two same-seed runs diverge
 // (docs/d2d-determinism.md). fn must not block; it may call stop. ok is always true.
 func (p *Pacer) AfterGame(d time.Duration, fn func()) (stop func(), ok bool) {
+	p.ownerOff("aftergame")
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.sync()

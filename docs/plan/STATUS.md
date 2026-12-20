@@ -170,17 +170,13 @@
 | slecontoolsdrop | proposed | - | `tools/provingground/scenarios/levelfresh.json` | - |
 | tapgate | proposed | - | `cmd/d2scenario/tap.go`<br>`cmd/d2scenario/tap_test.go` | - |
 | srr3levels | in-progress | - | `docs/probes/sr-r3-levels.md` | - |
-| dxstepper | proposed | - | `internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`internal/d2denv/env.go`<br>`internal/d2denv/freeze.go`<br>`internal/d2dcombat/rig.go` | - |
-| dxwirepin2 | proposed | - | `internal/d2dctl/wire_reads_test.go`<br>`internal/d2dctl/testdata/wire/reads.txt` | - |
-| dxwirepin3 | proposed | - | `internal/d2dctl/wire_input_test.go`<br>`internal/d2dctl/testdata/wire/input.txt` | - |
-| dxwirepin4 | proposed | - | `internal/d2dctl/wire_vault_test.go`<br>`internal/d2dctl/testdata/wire/vault.txt` | - |
 | dxcontract | proposed | - | `docs/contracts/backend-contract.md` | - |
 | dxwirelive | proposed | - | `tools/d2ddet/wirecheck.sh`<br>`cmd/d2ddet/wirecheck.go`<br>`cmd/d2ddet/wirecheck_test.go`<br>`docs/probes/dx-wirelive.md` | - |
 | fkline | proposed | - | `docs/probes/dx-fkline.md` | `fork-branch:didle/line-20261219` |
 | fkdevctlopt | proposed | - | `docs/probes/dx-fkdevctlopt.md` | `fork-branch:dx-devctl-option` |
 | fkverbfiles | proposed | - | `docs/probes/dx-fkverbfiles.md` | `fork-branch:dx-verbfiles` |
 | dxpausemenu | proposed | - | `internal/d2denv/freeze.go`<br>`internal/d2denv/freeze_test.go`<br>`docs/pause.md` | - |
-| dxshipcheck | proposed | - | `cmd/didlebundle/enginecheck.go`<br>`cmd/didlebundle/enginecheck_test.go`<br>`deploy/d2d-container/entrypoint.sh` | - |
+| dxshipcheck | proposed | - | `cmd/didlebundle/enginecheck.go`<br>`cmd/didlebundle/enginecheck_test.go`<br>`deploy/d2d-container/entrypoint.sh`<br>`docs/probes/dx-shipcheck.md` | - |
 | fkjournal | proposed | - | `docs/probes/dx-fkjournal.md` | `fork-branch:dx-journal` |
 | fkcmdfeed | proposed | - | `docs/probes/dx-fkcmdfeed.md` | `fork-branch:dx-cmdfeed` |
 | dxviewsrc | proposed | - | `cmd/d2dview/frames.go`<br>`cmd/d2dview/frames_test.go` | - |
@@ -192,10 +188,18 @@
 | keytick | proposed | - | `internal/d2dinput/`<br>`cmd/d2bot/d2dwire.go` | - |
 | itematpin | proposed | - | `internal/d2dctl/journal.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
-| drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
+| ticksync1 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dinput/pacer.go` | - |
+| drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
+| guardreg | proposed | - | `internal/bot/loop.go`<br>`internal/bot/loop_test.go` | - |
+| featsread | proposed | - | `cmd/d2bot/automation.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/automation_test.go` | - |
+| shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
+| d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
+| tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
+| brokefarm | proposed | - | `internal/bot/earlyroute.go`<br>`internal/bot/admission.go`<br>`internal/bot/leveling.go`<br>`internal/admit`<br>`internal/plandata/admission.json` | - |
+| tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -252,14 +256,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
-- 7301214c8 12-19 14:23 `Merge agent/board-1219f: Merge branch 'main' into board-1219f` (board-1219f)
-- 09360a767 12-19 14:22 `Merge branch 'main' into board-1219f` (-)
-- 265f50f08 12-19 14:17 `Merge remote-tracking branch 'origin/main' into agent/board-1219f` (-)
-- 47e9fea85 12-19 14:15 `Merge remote-tracking branch 'origin/main' into agent/board-1219f` (-)
-- 019348ffb 12-19 14:10 `Merge agent/dxtoolsweep: Merge branch 'main' into dxtoolsweep` (dxtoolsweep)
-- 34c82bf1c 12-19 14:09 `Merge branch 'main' into dxtoolsweep` (-)
-- e5fec325b 12-19 13:56 `Merge agent/dxverbmap: Merge branch 'main' into dxverbmap` (dxverbmap)
-- 0138bbda8 12-19 13:55 `Merge branch 'main' into dxverbmap` (-)
-- 1cd993da5 12-19 13:48 `Merge agent/board-1219c: board: cards drvproto, dxreframe` (board-1219c)
-- 24d8e3c3b 12-19 13:37 `Merge agent/dxwirepin1: Merge branch 'main' into dxwirepin1` (dxwirepin1)
+- c5762f970 12-20 00:12 `Merge agent/board-1220a: Merge branch 'main' into board-1220a` (board-1220a)
+- 268225cc6 12-20 00:11 `Merge branch 'main' into board-1220a` (-)
+- e8abbfb4e 12-19 23:58 `Merge agent/dxshipcheck: Merge branch 'main' into dxshipcheck` (dxshipcheck)
+- 5dc75c25b 12-19 23:57 `Merge branch 'main' into dxshipcheck` (-)
+- 57ba26d1b 12-19 23:42 `Merge agent/lanewatch: Merge branch 'main' into lanewatch` (lanewatch)
+- e2235e694 12-19 23:41 `Merge branch 'main' into lanewatch` (-)
+- a1bf8db72 12-19 23:32 `Merge agent/drvspike: Merge branch 'main' into drvspike` (drvspike)
+- a62d387a9 12-19 23:31 `Merge branch 'main' into drvspike` (-)
+- fdbf9095d 12-19 23:14 `Merge agent/runendfreeze: Merge branch 'main' into runendfreeze` (runendfreeze)
+- 5877d0865 12-19 23:12 `Merge branch 'main' into runendfreeze` (-)
 <!-- statusgen:end -->

@@ -292,3 +292,65 @@ func TestSeamsDefaultToNotYet(t *testing.T) {
 		t.Fatal("seam not called")
 	}
 }
+
+// Card runendfreeze: after Freeze no lockstep step goes out through Sleep, Pause or Poll, no virtual time passes, the wall
+// wait is the injected one, and a cancelled context ends Pause at once. Nothing here depends on a class or build.
+func TestFreezeIssuesNoStepAndSpinsNowhere(t *testing.T) {
+	_, p := startFake(t)
+	c := d2dctl.New(p, d2dctl.Options{})
+	t.Cleanup(func() { c.Close() })
+	ctx, cancel := context.WithCancel(context.Background())
+	clk := NewLateClock(ctx, c)
+	if !clk.Install(context.Background()) {
+		t.Fatal("fake d2d is not lockstep")
+	}
+	clk.Sleep(200 * time.Millisecond)
+	steps0, ticks0, virt0, _ := clk.Pace()
+	if steps0 == 0 {
+		t.Fatal("the unfrozen sleep did not step")
+	}
+	var waits []time.Duration
+	clk.idle = func(d time.Duration) { waits = append(waits, d) }
+	clk.Freeze()
+	for i := 0; i < 5; i++ {
+		clk.Sleep(time.Second)
+		clk.Poll(time.Second)
+		if err := clk.Pause(context.Background(), time.Second); err != nil {
+			t.Fatalf("frozen Pause: %v", err)
+		}
+	}
+	if steps, ticks, virt, _ := clk.Pace(); steps != steps0 || ticks != ticks0 || virt != virt0 {
+		t.Fatalf("frozen sleeps stepped: %d/%d/%v -> %d/%d/%v", steps0, ticks0, virt0, steps, ticks, virt)
+	}
+	if len(waits) != 15 {
+		t.Fatalf("frozen sleeps made %d wall waits, want 15 (one each)", len(waits))
+	}
+	cancel()
+	waits = nil
+	clk.Sleep(time.Second)
+	if err := clk.Pause(ctx, time.Second); err == nil {
+		t.Fatal("frozen Pause with a cancelled context returned nil")
+	}
+	if len(waits) != 0 {
+		t.Fatalf("cancelled context still waited %d times", len(waits))
+	}
+	// without the injected wait the real hold returns on its own and does not step
+	clk.idle = nil
+	start := time.Now()
+	clk.Sleep(time.Second)
+	if time.Since(start) > frozenWait*4 {
+		t.Fatalf("hold took %v", time.Since(start))
+	}
+}
+
+// A wall clock has no Pacer: Freeze changes nothing there.
+func TestFreezeLeavesWallClockAlone(t *testing.T) {
+	_, p := startFake(t)
+	c := d2dctl.New(p, d2dctl.Options{})
+	t.Cleanup(func() { c.Close() })
+	clk := NewLateClock(context.Background(), c)
+	clk.Freeze()
+	if clk.frozen.Load() {
+		t.Fatal("wall clock froze")
+	}
+}

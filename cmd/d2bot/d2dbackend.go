@@ -336,7 +336,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	if gate != nil {
 		qr := newSaveQuestReader(func() string { return saveDirOf(ctx, o) }, func() string { return d2dCharName(o) })
 		qr.mem = memQuestSource(e)
-		go watchFeats(ctx, gate, qr, saveDirOf(ctx, o), tuner, mi.Mode, overlay.Values(""), log, 30*time.Second)
+		watchFeats(ctx, be.Clock, gate, qr, saveDirOf(ctx, o), tuner, mi.Mode, overlay.Values(""), log, 30*time.Second)
 	}
 
 	var cat bot.Catalog
@@ -561,6 +561,8 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 			log.Info("virtual run length reached", "virtual", h)
 			// The save goes out here, on the stepping goroutine, before the next step: its tick is then the same in
 			// every same-seed run (the shutdown's own save came wall-timed, ticks 12300 to 12363 in docs/probes/sr-p5-t6-rerun2.md).
+			// Freeze first: no other goroutine steps on until the shutdown's quit (SaveExit then skips its second save).
+			be.Clock.Freeze()
 			sctx, scancel := context.WithTimeout(context.Background(), 10*time.Second)
 			if err := be.Proc.SaveNow(sctx); err != nil {
 				log.Warn("save at the stop rule failed", "err", err)
