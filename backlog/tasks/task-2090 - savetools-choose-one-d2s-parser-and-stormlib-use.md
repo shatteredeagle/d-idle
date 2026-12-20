@@ -1,7 +1,7 @@
 ---
 id: TASK-2090
 title: 'savetools: choose one d2s parser and StormLib use'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:30:00Z'
@@ -19,6 +19,9 @@ owns:
   - "docs/research/priorart/save-and-mpq-tools.md"
 exclusive: []
 contracts: []
+verified: U
+result: "obsolete: no outside parser can be adopted (the Go module is standard library only, AGENTS.md 'Where you work'); save reading is our own (internal/saves, internal/charsel/header.go) and game archives are read by the d2d fork, so there is nothing to choose. Closed by bclean-todo1 2026-12-20, no doc written."
+evidence: "AGENTS.md stdlib rule; internal/saves/saves.go; internal/charsel/header.go"
 ---
 
 ## Description

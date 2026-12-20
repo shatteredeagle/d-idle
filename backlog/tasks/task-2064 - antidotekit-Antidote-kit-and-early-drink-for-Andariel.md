@@ -1,7 +1,7 @@
 ---
 id: TASK-2064
 title: 'antidotekit: Antidote kit and early drink for Andariel'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -15,12 +15,13 @@ priority: medium
 ordinal: 2064000
 card: "antidotekit"
 no_milestone: "proposed by priorartcommunity, coordinator picks the milestone"
-lane: later
 verified: U
 owns:
   - "docs/research/andariel-antidote-kit-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: the Andariel kit already carries what the guides ask: preAntidotes 1, carryAntidotes 4, mercAntidotes 4 in internal/boss/encounters.json (V), on the SL-aligned setup that killed Andariel in earned Paladin runs (docs/probes/earned-andariel-f6140-2026-12-18.md). The item-data read of antidote duration was not made. Closed by bclean-todo1 2026-12-20."
+evidence: "internal/boss/encounters.json Andariel row; docs/decisions.md 2026-12-17 SL alignment line"
 ---
 
 ## Description

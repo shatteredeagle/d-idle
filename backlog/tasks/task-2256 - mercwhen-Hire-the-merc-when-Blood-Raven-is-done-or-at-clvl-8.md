@@ -1,7 +1,7 @@
 ---
 id: TASK-2256
 title: 'mercwhen: Hire the merc when Blood Raven is done or at clvl 8'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -15,12 +15,13 @@ priority: medium
 ordinal: 2256000
 card: "mercwhen"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
 verified: U
 owns:
   - "docs/research/mercwhen-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: decided by the owner: the free Rogue is claimed automatically at the Blood Raven reward and paid hire stays player-managed (ADR 0039, docs/decisions.md 2026-12-14 line, merc.auto 0); there is no bot hire trigger left to tune. Closed by bclean-todo1 2026-12-20."
+evidence: "docs/decisions.md 2026-12-14 ADR 0039 line"
 ---
 
 ## Description

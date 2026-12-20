@@ -1,7 +1,7 @@
 ---
 id: TASK-2253
 title: 'townloopguard: No-progress watchdog for town loops and attack-step errors'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -15,12 +15,13 @@ priority: medium
 ordinal: 2253000
 card: "townloopguard"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
 verified: U
 owns:
   - "docs/research/townloopguard-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: the town-loop rule is built: stage2 commit fca2e262ce 'bot.townLoopTrips town loop guard (townloopguard)' (internal/bot/townloop.go, docs/knobs.md bot.townLoopTrips 3), plus the town stall watchdog bot.townStallMin (20119014c5) and the stall ladder (internal/bot/stall_test.go). No research doc and no measurement were written. Closed by bclean-todo1 2026-12-20."
+evidence: "git show fca2e262ce; internal/bot/townloop.go"
 ---
 
 ## Description

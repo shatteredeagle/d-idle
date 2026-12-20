@@ -1,7 +1,7 @@
 ---
 id: TASK-2251
 title: 'mercantidote: Merc gets its antidote share before the Andariel pull'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:30:00Z'
@@ -15,12 +15,13 @@ priority: medium
 ordinal: 2251000
 card: "mercantidote"
 no_milestone: "proposed by priorartround2, coordinator picks the milestone"
-lane: later
 verified: U
 owns:
   - "docs/research/mercantidote-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: the rule is built and on by default: stage2 (530c90d2aa) added the merc antidote share (knob boss.mercShare default 1, mercAntidotes 4 in internal/boss/encounters.json, GiveMercAntidotes in internal/combat/mercfield.go) and it is inside the earned pin 6c033f5d1. The no-regression arena was not run. Closed by bclean-todo1 2026-12-20."
+evidence: "git show 530c90d2aa; internal/env/tuning_boss.go boss.mercShare"
 ---
 
 ## Description

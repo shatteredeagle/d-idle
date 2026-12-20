@@ -43,3 +43,40 @@ Context used for every row: the dark-launch ledger files under `data/darklaunch/
 | TASK-2028 | To Do | To Do (partial) | bot, later | shrinewell: lab count and walk wiring open | |
 | TASK-2029 | To Do | Done (obsolete) | lab | stagehold: pre-pull hold built default-on (2f2ebddc09, V); earned kills exist | |
 | TASK-2047 | To Do | Deferred | bot, parked | affixrows: rows empty in Normal; Nightmare/Hell follow the frozen Acts 3-5 | |
+| TASK-2049 | To Do | Deferred | bot, parked | earlyrules: data-only, defaults = today; Koolo values deviate from SL setup | |
+| TASK-2061 | To Do | Deferred | bot, parked | andgateladder: community arena study predates SL alignment; earned Paladin kills | |
+| TASK-2062 | To Do | Deferred | bot, parked | sorcfirevs: SL Sorceress Start is CB + Static to 28 (S inventory doc); Sorceress dies on the road, not at Andariel | |
+| TASK-2063 | To Do | Deferred | bot, parked | stairstage: pull hold default-on (andystage) | |
+| TASK-2064 | To Do | Done (obsolete) | bot | antidotekit: Andariel row already pre 1, carry 4, merc 4 (V encounters.json) | |
+| TASK-2065 | To Do | Deferred | bot, parked | rogueandy: free Rogue auto-claim decided (ADR 0039) | |
+| TASK-2066 | To Do | Deferred | bot, parked | necroiron: profiles already order Iron Maiden on bosses (S necro audit) | |
+| TASK-2067 | To Do | Deferred | bot, parked | gaspotions: new play behaviour outside the SL setup | |
+| TASK-2068 | To Do | Deferred | bot, parked | townchip: unpark on andyledger attempts data | |
+| TASK-2069 | To Do | Deferred | bot, parked | bloodpool: terrain kite study | |
+| TASK-2070 | To Do | To Do | bot, later | xpcrosscheck: cheap data read, no play change | |
+| TASK-2087 | To Do | To Do (partial) | ops, later | calledgraph: AC 2 needs the Redivivus clone | |
+| TASK-2089 | To Do | To Do | lab, later | serverhost: docs-only go/no-go, no consumer waiting | |
+| TASK-2090 | To Do | Done (obsolete) | core | savetools: stdlib-only module; own save reader exists (V files) | |
+| TASK-2121 | To Do | To Do (partial) | bot, next | kolbotbuffs: cited by the Barbarian Act 1 audit (candidate 6) | |
+| TASK-2122 | To Do | Deferred | bot, parked | kolbotsorccaps: Hydra/Thunder Storm final-build skills | |
+| TASK-2123 | To Do | Deferred | lab, parked | kolbotsorcmeasure: Meteor/Nova/Mephisto cells; Mephisto Act 3 frozen | |
+| TASK-2124 | To Do | To Do (partial) | bot, later | kolbotpaladin: only the Vengeance driver open | |
+| TASK-2125 | To Do | To Do | bot, next | kolbotbarbmarks: Barbarian Act 1 audit candidate 6 (Act 1 open for other classes) | |
+| TASK-2126 | To Do | To Do | bot, later | kolbotamazon: early skills relevant to Act 1 Amazon | |
+| TASK-2127 | To Do | To Do | bot, later | kolbotassassin: check against the Assassin audit first | |
+| TASK-2128 | To Do | Deferred | bot, parked | kolbotdruid: Volcano/Armageddon/Hurricane final-build skills | |
+| TASK-2129 | To Do | To Do | bot, later | kolbotnecro: curse ladder and CE touch the Necromancer Act 1 path | |
+| TASK-2130 | To Do | Deferred | ops, parked | kolbotrecast: poisonnova and javelin final builds | |
+| TASK-2131 | To Do | To Do | lab, later | kolbotranges: early ranged reach for other classes | |
+| TASK-2300 | To Do | Done (obsolete) | lab | kolbotlane2: rules in the earned pin (V ancestor 5d0543fb84); cheated arena never run | |
+| TASK-2242 | To Do | Done (offline) | lab | townstall: cause named and detector fixed (S probe doc) | |
+| TASK-2243 | To Do | Done (offline) | lab | packfull: items listed (values U), rule built 983564222c | |
+| TASK-2251 | To Do | Done (obsolete) | bot | mercantidote: built default-on by stage2 530c90d2aa (V knob) | |
+| TASK-2252 | To Do | Done (obsolete) | bot | stageonce: built default-on by stage2 530c90d2aa; phase in the earned kill log | |
+| TASK-2253 | To Do | Done (obsolete) | bot | townloopguard: bot.townLoopTrips built in fca2e262ce (V) | |
+| TASK-2254 | To Do | Done (obsolete) | bot | manaidle: rule 1 exists (resource.idleBasicClvl); rule 2 duplicates earlyrules | |
+| TASK-2255 | To Do | Deferred | bot, parked | sfopener: SL Sorceress already plays Static Field | |
+| TASK-2256 | To Do | Done (obsolete) | bot | mercwhen: decided by the owner (ADR 0039) | |
+| TASK-2257 | To Do | Deferred | bot, parked | necrostance: Koolo stance, SL rule | |
+| TASK-2258 | To Do | Done (obsolete) | bot | palfirezeal: Paladin follows SL by owner order; earned kills | |
+| TASK-2259 | To Do | Deferred | lab, parked | codexscenarios: lab time goes to earned runs | |

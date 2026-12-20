@@ -24,6 +24,7 @@ owns:
   - "internal/combat/slot_test.go"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. Act 1 is open for the other classes after the Paladin earned kill; docs/probes/act1-ready-barbarian-2026-12-20.md lists this card as candidate 6 (SL precasts Taunt, Howl, Battle Cry from clvl 12)."
 ---
 
 ## Description
