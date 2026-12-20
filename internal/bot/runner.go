@@ -259,6 +259,7 @@ type Runner struct {
 	engagedLogAt   atomic.Int64                 // clock nanos of the last "engaged: pre-emption held" line
 	engagedSince   atomic.Int64                 // clock nanos when the current engagement began (engaged.go), 0 = none
 	bossRun        atomic.Bool                  // a boss script is running (Deps.Task.Boss): routine town trips wait, the guard's re-plan cancels are off
+	bossHeldLogAt  atomic.Int64                 // clock nanos of the last "boss trip held" line this boss run, 0 = none (goal.go)
 	chores         choreWatch                   // a town chore is running (townguard.go)
 	backField      choreWatch                   // the leg back to the field is running (townguard.go)
 	safetyBusy     atomic.Int32                 // safety actions in flight (carryOut); the item fast lane stays closed meanwhile (SafetyBusy)

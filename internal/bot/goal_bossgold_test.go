@@ -1,6 +1,9 @@
 package bot
 
 import (
+	"bytes"
+	"log/slog"
+	"strings"
 	"testing"
 	"time"
 
@@ -69,6 +72,78 @@ func TestBossTripHeldPurse(t *testing.T) {
 			s, _ := g.w.snapshot()
 			if got := g.r.bossTripHeld(s, ChorePlan{Potions: tc.potions}); got != tc.want {
 				t.Errorf("class %v gold %d stash %d potions %v: held %v, want %v", class, tc.gold, tc.stash, tc.potions, got, tc.want)
+			}
+		}
+	}
+}
+
+// Card bosstriplog: each held emergency trip logs one "boss trip held" line, at most one per 10 s of the injected clock,
+// none when the trip is not held, and the throttle resets when the boss run ends.
+func TestBossTripHeldLog(t *testing.T) {
+	const uniqueFlag = 1 << 3
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		for _, tc := range []struct {
+			name           string
+			gold, life     int
+			bossLife       int
+			want           string
+			wantKV         []string
+			wantLinesFirst int
+		}{
+			{"purse", 5, 80, 60, "purse", []string{"bossLifePct=60", "heroLifePct=80", "gold=5", "potions=true"}, 1},
+			{"finish-kill", 300, 80, 5, "finish-kill", []string{"bossLifePct=5", "heroLifePct=80", "gold=300"}, 1},
+			{"no hold", 300, 80, 60, "", nil, 0},
+		} {
+			g, _ := kitField(t, 12, 0, true, tc.gold)
+			buf := &bytes.Buffer{}
+			g.r.e.Log = slog.New(slog.NewTextHandler(buf, nil))
+			g.w.set(func(w *world) {
+				w.class, w.life, w.maxL = class, tc.life, 100
+				w.mons = append(w.mons, d2.Unit{ID: 7000, Type: d2.TypeMonster, Class: 156, X: w.x + 5, Y: w.y, Mode: d2.MonModeStand,
+					Monster: &d2.MonsterInfo{Flags: uniqueFlag, LifePct: tc.bossLife}})
+			})
+			g.r.bossRun.Store(true)
+			g.r.setLastTrip(g.clock.Now().Add(-time.Hour))
+			s, _ := g.w.snapshot()
+			lines := func() int { return strings.Count(buf.String(), "boss trip held") }
+			// the purse rule is out of reach of tripDue (choresDue refuses a trip with no gold first): call the hold directly
+			tick := func() {
+				if tc.name == "purse" {
+					if rule := g.r.bossTripRule(s, ChorePlan{Potions: true}); rule != "" {
+						g.r.logBossTripHeld(s, ChorePlan{Potions: true}, rule)
+					}
+					return
+				}
+				g.r.tripDue(s)
+			}
+			tick()
+			if got := lines(); got != tc.wantLinesFirst {
+				t.Fatalf("class %v %s: %d lines, want %d: %s", class, tc.name, got, tc.wantLinesFirst, buf)
+			}
+			if tc.want == "" {
+				continue
+			}
+			for _, kv := range append(tc.wantKV, "rule="+tc.want) {
+				if !strings.Contains(buf.String(), kv) {
+					t.Errorf("class %v %s: line lacks %q: %s", class, tc.name, kv, buf)
+				}
+			}
+			g.clock.Sleep(9 * time.Second)
+			tick()
+			if got := lines(); got != 1 {
+				t.Errorf("class %v %s: %d lines inside the 10 s gap, want 1", class, tc.name, got)
+			}
+			g.clock.Sleep(2 * time.Second)
+			tick()
+			if got := lines(); got != 2 {
+				t.Errorf("class %v %s: %d lines after the gap, want 2", class, tc.name, got)
+			}
+			g.r.bossRun.Store(false)
+			g.r.tripDue(s)
+			g.r.bossRun.Store(true)
+			tick()
+			if got := lines(); got != 3 {
+				t.Errorf("class %v %s: %d lines after a new boss run, want 3", class, tc.name, got)
 			}
 		}
 	}
