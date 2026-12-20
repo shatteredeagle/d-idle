@@ -23,3 +23,13 @@ Context used for every row: the dark-launch ledger files under `data/darklaunch/
 | TASK-972 | To Do | To Do | bot, later | townflip: owner kept town.plan dark until the earned runs (V ledger 2026-12-18); Done deps 955, 758, 759, 761 removed | |
 | TASK-973 | To Do | To Do | bot, later | arbmig: AC 2 now depends on dlgradbot TASK-74799 (graduate or by_design bot.arbiterControl) | |
 | TASK-983 | To Do | Done (obsolete) | bot | bsmdef: quests.boardSM graduated default-on and deleted in gradwave-quests b91c59b86e (V); restart drill never recorded, not claimed | |
+| TASK-1628 | To Do | Deferred | lab, parked | arenagates: cheated-arena level re-derivation overtaken by the owner order 2026-12-17 (SL align, earned runs decide); sweep never written up (V probe doc) | |
+| TASK-1677 | To Do | To Do | lab, next | paladinrow: row still asserts an uncast buff (V readycombat.json unchanged); hygiene fix | |
+| TASK-1714 | To Do | Deferred | lab, parked | necroarena: cheated arena gate read conflicts with SL alignment and the earned rule; Necromancer path is act1-ready-necromancer 2026-12-20 | |
+| TASK-1735 | To Do | To Do | bot, later | monxp: still the 10 x mlvl fit (V code) | |
+| TASK-1736 | To Do | Done (obsolete) | bot | monretreat: d2d is the product engine; fiddyn TASK-1721 found Andariel equivalent (S) | |
+| TASK-1792 | To Do | To Do | bot, later | roadmanasupply: AC 2 unmet; manaKitFit default-on; current Sorceress analysis is sordeath TASK-75026 | |
+| TASK-1873 | To Do | To Do | bot, later | act2xp: rows still missing (V csv); Act 2 open for the Paladin | |
+| TASK-1875 | To Do | To Do | bot, later | act2targets: name list still in target.go (V) | |
+| TASK-1877 | To Do | To Do | bot, later | mercboss: no boss damage percent read (V grep); waits for D13 | |
+| TASK-1879 | To Do | To Do | core, next | summonercaster: quick stale check, test absent (V) | |

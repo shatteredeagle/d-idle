@@ -1,7 +1,7 @@
 ---
 id: TASK-1736
 title: 'monretreat: boss retreat rows and early kit values are against d2d only'
-status: To Do
+status: Done
 assignee:
   - pro-runner
 created_date: '2026-12-04T19:40:00Z'
@@ -15,11 +15,13 @@ priority: low
 ordinal: 738000
 card: "monretreat"
 no_milestone: "from monfid1 bot findings"
-lane: next
 owns:
   - "internal/boss/encounters.json"
 exclusive: []
 contracts: []
+verified: U
+result: "obsolete: the 'against d2d only' qualifier adds nothing now: d2d is the product and the shipping engine (docs/decisions.md Current truth, Backends), and fiddyn (TASK-1721, Done, docs/probes/fidelity-dynamic-2026-12-04.md) found Andariel's melee, attack gap and bolts equivalent on game.exe and d2d. Closed by bclean-todo1 2026-12-20, no code change."
+evidence: "docs/decisions.md Current truth (Backends); TASK-1721 result; docs/probes/fidelity-dynamic-2026-12-04.md"
 ---
 
 ## Description
