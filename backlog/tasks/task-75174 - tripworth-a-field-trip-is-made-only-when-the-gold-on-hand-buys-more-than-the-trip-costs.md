@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69092000
 card: "tripworth"
-branch: agent/board-1220a
+branch: agent/tripworth
 lane: next
 ship: on
 evidence: "'trip held: gold < trip cost' log lines; field trips per 1000 kills vs 13.5 baseline"

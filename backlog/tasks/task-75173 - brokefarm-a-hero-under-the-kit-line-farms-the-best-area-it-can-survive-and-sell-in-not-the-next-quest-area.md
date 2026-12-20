@@ -14,7 +14,7 @@ dependencies: []
 priority: high
 ordinal: 69091000
 card: "brokefarm"
-branch: agent/board-1220a
+branch: agent/brokefarm
 lane: next
 ship: on
 evidence: "'route waive fire' lines followed by 'character died' in an area whose admit floor needs the kit (target: none); 'town budget' sell per half hour"
