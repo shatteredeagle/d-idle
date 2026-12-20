@@ -474,6 +474,10 @@ func (f *Fighter) drinkMode(ctx context.Context, a SafetyAction, beltOnly bool) 
 	if !beltOnly && kind == PotionHealing && f.refillOK(snap, belt) && f.refillVisit(ctx, snap, kind) > 0 {
 		return nil // the belt drinks by hotkey on the next tick
 	}
+	if f.drinkTooSoon(kind) {
+		f.log().Debug("combat potion: the last one is under the gap, waiting", "kind", kind.String())
+		return nil
+	}
 	// an emergency takes the strongest potion, a scratch the weakest
 	best := a == DrinkRejuv || pct(snap.Player.Life, snap.Player.MaxLife) < f.tune().DrinkRejuvPct
 	lp := pct(snap.Player.Life, snap.Player.MaxLife)

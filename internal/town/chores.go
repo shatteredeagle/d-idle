@@ -731,19 +731,24 @@ func (t *Town) shopVisit(ctx context.Context, a *Act, plan ChorePlan, rep *Chore
 	// potionsFirst 0: the scroll first, as before (without one, potions eat the scroll money and the character stays portal-less).
 	var first error
 	if t.tune().PotionsFirst != 0 && plan.Potions {
-		if err := t.buyFirstTP(ctx, npc, rep, true); err != nil {
+		if t.roadTPFirst(plan) {
+			if err := t.buyFirstTP(ctx, npc, rep, true, true); err != nil {
+				first = err
+			}
+		}
+		if err := t.buyFirstTP(ctx, npc, rep, true, false); err != nil && first == nil {
 			first = err
 		}
 		if err := t.buyPotions(ctx, npc, t.kitPotions(plan), rep); err != nil {
 			first = err
 		}
 		if s, err := t.current(); err == nil && t.tpAllowed(s) {
-			if err := t.buyFirstTP(ctx, npc, rep, false); err != nil && first == nil {
+			if err := t.buyFirstTP(ctx, npc, rep, false, false); err != nil && first == nil {
 				first = err
 			}
 		}
 	} else {
-		first = t.buyFirstTP(ctx, npc, rep, false)
+		first = t.buyFirstTP(ctx, npc, rep, false, false)
 	}
 	// The boss stage kit (Antidotes > 0) buys its portal scrolls before the potions beyond the kit column: a hero with
 	// gold for one of the two bought potions and no way home ended 19 Andariel trips on ErrNoPortal (card stageportalfix).
