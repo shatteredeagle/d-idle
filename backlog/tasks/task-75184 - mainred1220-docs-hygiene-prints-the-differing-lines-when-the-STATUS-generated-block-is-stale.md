@@ -17,9 +17,12 @@ card: "mainred1220"
 branch: agent/mainred1220
 lane: now
 fixes: main-red
+partial: true
+partial_reason: "AC2 (main CI green or cause named) needs the owner-run main-red merge and one CI run"
 verified: U
 owns:
   - "tools/ci/docs_hygiene.py"
+  - "tools/ci/test_docs_hygiene_statusdiff.py"
 exclusive: []
 contracts: []
 result: "STATUS-block FAIL now prints first 20 diff lines and sys.version (not verified live; cause still unknown, AC2 open). Test is tools/ci/test_docs_hygiene_statusdiff.py (outside owns: coordinator to widen)."
