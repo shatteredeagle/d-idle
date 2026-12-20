@@ -18,6 +18,7 @@ WARN (exit 0, listed)
 """
 import argparse
 import datetime
+import difflib
 import json
 import os
 import re
@@ -183,9 +184,11 @@ def check_generated(root, d, mode, branch, fails, run_knobs):
         j = cur.find("<!-- statusgen:end -->")
         if r.returncode == 0 and i >= 0 and j > i:
             if cur[i:j + len("<!-- statusgen:end -->")].strip() != r.stdout.strip():
-                fails.append(("stale", "docs/plan/STATUS.md", "generated block differs from `python3 -I tools/backlog/status.py status`"))
+                committed = cur[i:j + len("<!-- statusgen:end -->")].strip().splitlines()
+                diff = list(difflib.unified_diff(committed, r.stdout.strip().splitlines(), "committed", "generated", lineterm=""))[:20]
+                fails.append(("stale", "docs/plan/STATUS.md", "generated block differs from `python3 -I tools/backlog/status.py status`; python %s; diff (first 20 lines): %s" % (sys.version.replace("\n", " "), " | ".join(diff))))
         elif r.returncode:
-            fails.append(("stale", "docs/plan/STATUS.md", "generator failed: " + r.stderr.strip()[-200:]))
+            fails.append(("stale", "docs/plan/STATUS.md", "generator failed (python %s): %s" % (sys.version.replace("\n", " "), r.stderr.strip()[-200:])))
     if run_knobs and os.path.isdir(os.path.join(root, "tools/knobdump")):
         r = subprocess.run(["go", "test", "./tools/knobdump"], cwd=root, capture_output=True, text=True)
         if r.returncode:
