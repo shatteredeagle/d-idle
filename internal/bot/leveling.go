@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"d2lod-bot/internal/admit"
 	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/data"
 	"d2lod-bot/internal/input"
@@ -231,6 +232,9 @@ func (r *Runner) inPoverty() bool {
 // false when nothing is open (cleared in this game or avoided).
 func (r *Runner) starveArea(s *d2.Snapshot) (int, bool) {
 	diff := difficultyName(s.Player.Difficulty)
+	if a, ok := r.brokeFarmArea(s); ok {
+		return a, true
+	}
 	if a, ok := r.povertyFarmArea(s); ok && r.resInput(s).HasTP {
 		return a, true // no potions, no gold: the best measured gold per minute the hero can survive (povertyfarm.json)
 	}
@@ -249,6 +253,54 @@ func (r *Runner) starveArea(s *d2.Snapshot) (int, bool) {
 		}
 	}
 	return r.starveStep(s, diff)
+}
+
+// farmCand is a gold-farm area with its measured gold per minute (povertyfarm.json).
+type farmCand struct {
+	Area       int
+	GoldPerMin float64
+}
+
+// bestFarm is the open candidate with the most gold per minute (the first of equals); ok is false when none is open.
+func bestFarm(cands []farmCand, open func(area int) bool) (int, bool) {
+	best, bestG := 0, -1.0
+	for _, c := range cands {
+		if c.GoldPerMin > bestG && open(c.Area) {
+			best, bestG = c.Area, c.GoldPerMin
+		}
+	}
+	return best, best != 0
+}
+
+// brokeFarmArea is the farm of a hero the broke waiver let through (card brokefarm, RK6186): while it has no scroll and cannot
+// pay for one, it farms the best field its admit rows and the road guards leave open WITHOUT the waiver, until gold pays the scroll
+// (the waiver then ends) rather than walking on to the next quest area. ok is false when the hero is not waived or nothing is open;
+// the poverty farm below then decides as before.
+func (r *Runner) brokeFarmArea(s *d2.Snapshot) (int, bool) {
+	if s == nil || s.Player == nil || s.Player.Difficulty != d2.Normal || !r.brokeWaivedNow(s, r.resInput(s).HasTP) {
+		return 0, false
+	}
+	v := r.admitView(s)
+	v.HasTP = false // the real fact: the waiver's forced scroll opens roads, never fields
+	w := r.guardWorld(s)
+	if w != nil {
+		w.HasTP = false
+	}
+	cleared, avoided := r.loop.cleared, r.avoidedNow()
+	var cands []farmCand
+	for _, f := range loadPovertyFarm().Farm {
+		cands = append(cands, farmCand{f.Area, f.GoldPerMin})
+	}
+	return bestFarm(cands, func(a int) bool {
+		if cleared[a] || avoided[a] || r.d.Plan.IsTown(a) || r.banned(a) || r.povertyAreaWhy(s, a) != "" {
+			return false
+		}
+		if w != nil && (task.RouteGuarded(task.Area(a)) && task.RouteWhy(*w) != "" || task.TowerGuarded(task.Area(a)) && r.towerWhy(*w, s.Player) != "") {
+			return false
+		}
+		nv, err := admit.MayEnter(v, a, admit.Farm)
+		return err == nil && !nv.Refused
+	})
 }
 
 // avoidedNow lists the areas the death-spiral breaker currently bans.

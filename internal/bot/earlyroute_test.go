@@ -132,8 +132,7 @@ func TestRoadFloorsOffKnob(t *testing.T) {
 	}
 }
 
-// brokeRig is a hero at clvl 30 in Far Oasis with no scroll, four potions and max life 80 (under the maggot lair life floor of
-// both families), holding the given gold. waiveMin is route.brokeWaiveMin.
+// brokeRig is a hero at clvl 30 in Far Oasis with no scroll, four potions and max life 300 (above every life floor), holding the given gold. waiveMin is route.brokeWaiveMin.
 func brokeRig(t *testing.T, class d2.Class, waiveMin, gold int, logs *strings.Builder) *rig {
 	g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) {
 		tu.Route.EarlyRoute = 1
@@ -143,7 +142,7 @@ func brokeRig(t *testing.T, class d2.Class, waiveMin, gold int, logs *strings.Bu
 		g.r.e.Log = slog.New(slog.NewTextHandler(logs, nil))
 	}
 	g.w.set(func(w *world) {
-		w.class, w.level, w.area, w.maxL, w.life = class, 30, 43, 80, 80
+		w.class, w.level, w.area, w.maxL, w.life = class, 30, 43, 300, 300
 		w.gold0, w.stash0 = gold, 0
 		var keep []d2.Unit
 		for _, u := range w.items {
@@ -160,21 +159,21 @@ func brokeRig(t *testing.T, class d2.Class, waiveMin, gold int, logs *strings.Bu
 	return g
 }
 
-// Lane-lab RB6186: a broke hero at clvl 20 was held by the Pit road life gate that the portal waiver did not cover, and its
-// clock reset at every level and gold flicker. The waiver now covers the life floor, logs its verdicts, ignores a clvl move and
-// resets only after the hero could pay for brokePayGrace. Two families (the lair floor is melee 160, caster 90).
-func TestBrokeWaiveCoversLifeGateAndLogs(t *testing.T) {
+// Lane-lab RB6186 and card brokefarm: the waiver covers the portal of the kit only. A broke hero with enough life is held for the
+// scroll until the delay, then let through; one with too little life is refused for life before and after it. The clock ignores a
+// clvl move and the waiver logs its verdicts. Two families (the lair floor is melee 160, caster 90).
+func TestBrokeWaiveCoversThePortalOnlyAndLogs(t *testing.T) {
 	const lair3 = 64
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		var logs strings.Builder
 		g := brokeRig(t, class, 30, 10, &logs)
-		if got := g.r.earlyRouteWhy(g.r.latest(), lair3); !strings.Contains(got, "life ") {
-			t.Fatalf("%v first ask %q, want the life refusal", class, got)
+		if got := g.r.earlyRouteWhy(g.r.latest(), lair3); !strings.Contains(got, "no town portal") {
+			t.Fatalf("%v first ask %q, want the portal refusal", class, got)
 		}
 		g.clock.Sleep(29 * time.Minute)
 		g.r.poll()
-		if got := g.r.earlyRouteWhy(g.r.latest(), lair3); !strings.Contains(got, "life ") {
-			t.Errorf("%v before the delay: %q, want the life refusal", class, got)
+		if got := g.r.earlyRouteWhy(g.r.latest(), lair3); !strings.Contains(got, "no town portal") {
+			t.Errorf("%v before the delay: %q, want the portal refusal", class, got)
 		}
 		g.clock.Sleep(2 * time.Minute)
 		g.w.set(func(w *world) { w.level = 31 }) // a level move alone keeps the clock
@@ -191,6 +190,11 @@ func TestBrokeWaiveCoversLifeGateAndLogs(t *testing.T) {
 		if n := strings.Count(logs.String(), "route waive fire"); n != 1 {
 			t.Errorf("%v: %d fire lines for one decision, want 1 (rate limit)", class, n)
 		}
+		g.w.set(func(w *world) { w.maxL, w.life = 80, 80 })
+		g.r.poll()
+		if got := g.r.earlyRouteWhy(g.r.latest(), lair3); !strings.Contains(got, "life ") {
+			t.Errorf("%v waived with max life 80: %q, want the life refusal (the waiver never lifts it)", class, got)
+		}
 	}
 }
 
@@ -202,7 +206,7 @@ func TestBrokeWaiveClockFlickerAndPayer(t *testing.T) {
 		g := brokeRig(t, class, 0, 10, nil)
 		ask(g)
 		g.clock.Sleep(10 * time.Hour)
-		if got := ask(g); !strings.Contains(got, "life ") {
+		if got := ask(g); !strings.Contains(got, "no town portal") {
 			t.Errorf("%v knob 0: %q, want the refusal", class, got)
 		}
 		price := g.r.e.Tune.Resource.KitTPGold
@@ -210,7 +214,7 @@ func TestBrokeWaiveClockFlickerAndPayer(t *testing.T) {
 		g = brokeRig(t, class, 30, price+100, nil)
 		ask(g)
 		g.clock.Sleep(10 * time.Hour)
-		if got := ask(g); !strings.Contains(got, "life ") {
+		if got := ask(g); !strings.Contains(got, "no town portal") {
 			t.Errorf("%v can pay: %q, want the refusal", class, got)
 		}
 		// a flicker above the price shorter than the grace keeps the clock
@@ -234,7 +238,7 @@ func TestBrokeWaiveClockFlickerAndPayer(t *testing.T) {
 		ask(g)
 		g.w.set(func(w *world) { w.gold0 = 10 })
 		g.clock.Sleep(2 * time.Minute)
-		if got := ask(g); !strings.Contains(got, "life ") {
+		if got := ask(g); !strings.Contains(got, "no town portal") {
 			t.Errorf("%v could pay for long: %q, want the clock restarted", class, got)
 		}
 	}

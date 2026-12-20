@@ -66,10 +66,9 @@ type View struct {
 	BeltTrigger bool
 	// NoRoadFloors: the level and max life floors of the road rows are not asked (the kit still is). Treatment knob route.roadFloorsOff.
 	NoRoadFloors bool
-	// BrokeWaived (knob route.brokeWaiveMin): the broke-route waiver fired, so the hero cannot pay for a scroll and has been held
-	// at one level for the waive delay. The road max life floor is not asked; the level floor and the kit rows are unchanged.
-	// It is separate from HasTP, which the waiver also forces true: that one means "a scroll is in the pack" to the kit rows.
-	BrokeWaived bool
+	// MercKnown and MercAlive: the merc fact for the road rows that need a living merc (Road.NeedMerc). Unknown = no rule.
+	MercKnown bool
+	MercAlive bool
 
 	IsTown func(area int) bool // nil: no area is town
 	MLvl   func(area int) int  // monster level of an area; nil: the poverty row is skipped
@@ -149,8 +148,13 @@ func (r Rows) MayEnter(v View, area int, p Purpose) Verdict {
 		if min := rd.MinLevel[v.Archetype]; min > 0 && v.Level < min {
 			return refuse(rd.ID, NeedTooWeak, fmt.Sprintf("level %d needed for the %s road (clvl %d)", min, rd.ID, v.Level), false)
 		}
-		if min := rd.MinMaxLife[v.Archetype]; min > 0 && !v.BrokeWaived && v.MaxLife > 0 && v.MaxLife < min {
+		if min := rd.MinMaxLife[v.Archetype]; min > 0 && v.MaxLife > 0 && v.MaxLife < min {
+			// Not waived for a broke hero: route.brokeWaiveMin drops the scroll of the kit only (card brokefarm; RK6186: waived
+			// heroes with 138 max life died in the Catacombs).
 			return refuse(rd.ID, NeedTooWeak, fmt.Sprintf("life %d needed for the %s road (max life %d)", min, rd.ID, v.MaxLife), false)
+		}
+		if rd.NeedMerc[v.Archetype] && v.MercKnown && !v.MercAlive {
+			return refuse(rd.ID, NeedNotReady, "no living merc for the "+rd.ID+" road", false)
 		}
 	}
 	// The kit is asked after every row's level and life: a hero told "kit" makes the trip and must not be refused for

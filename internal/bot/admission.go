@@ -40,7 +40,7 @@ func (r *Runner) admitView(s *d2.Snapshot) admit.View {
 		Archetype: "melee",
 		Normal:    p.Difficulty == d2.Normal && r.e.Tune.Route.EarlyRoute != 0,
 		Level:     p.Level, Life: p.Life, MaxLife: p.MaxLife,
-		Healing: healingOf(in), HasTP: in.HasTP || waived, BrokeWaived: waived, Gold: p.Gold,
+		Healing: healingOf(in), HasTP: in.HasTP || waived, Gold: p.Gold,
 		InTown: p.InTown(), Area: p.Area, Fields: fields,
 		Try:          task.TryActive(),
 		BeltTrigger:  r.e.Tune.Town.BeltTrigger > 0,
@@ -52,10 +52,23 @@ func (r *Runner) admitView(s *d2.Snapshot) admit.View {
 	if p.Class.Caster() {
 		v.Archetype = "caster"
 	}
+	v.MercAlive, v.MercKnown = r.mercFact(s)
 	if len(fields) > 0 {
 		v.FirstField = fields[0]
 	}
 	return v
+}
+
+// mercFact says whether the hero has a living merc: a merc unit in the snapshot, else the merc state hook (the same two facts as
+// guardWorld). known is false when neither says (the rows that need a merc then give no verdict).
+func (r *Runner) mercFact(s *d2.Snapshot) (alive, known bool) {
+	if d2.FindMerc(s).Alive {
+		return true, true
+	}
+	if task.MercAlive != nil {
+		return task.MercAlive()
+	}
+	return false, false
 }
 
 // admitEnter is the entry rows of areaGuardWhy: admit.MayEnter decides.

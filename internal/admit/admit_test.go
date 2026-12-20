@@ -341,35 +341,77 @@ func TestRoadFloorsOffTreatment(t *testing.T) {
 	}
 }
 
-// Card brokeadmit (RB6186): the broke-route waiver (View.BrokeWaived) lifts the road max life floor only. The level floor
-// stays, and a hero with a real scroll but too little life is still refused. Both archetypes (underground_passage: life 180 melee, 100 caster).
-func TestBrokeWaivedSkipsOnlyTheRoadLifeFloor(t *testing.T) {
+// Card brokefarm (RK6186): the broke-route waiver forces HasTP true (the scroll part of the kit) and nothing else: the road max
+// life floor stays. A hero with a real scroll and too little life is refused too. Both archetypes (underground_passage: life 180
+// melee, 100 caster).
+func TestBrokeWaiveKeepsTheRoadLifeFloor(t *testing.T) {
 	r := mustRows(t)
 	const pit = 10
 	for _, c := range []struct {
 		arch    string
-		level   int
 		maxLife int
-	}{{"melee", 20, 91}, {"caster", 20, 78}} {
-		hero := func(level int, waived bool) View {
-			v := hero(c.arch)
-			v.Level, v.MaxLife, v.Life, v.InTown, v.Area = level, c.maxLife, c.maxLife, false, 2
-			v.HasTP, v.BrokeWaived = waived, waived
-			return v
+	}{{"melee", 91}, {"caster", 78}} {
+		v := hero(c.arch)
+		v.Level, v.MaxLife, v.Life, v.InTown, v.Area, v.HasTP = 20, c.maxLife, c.maxLife, false, 2, true // waived: a forced scroll
+		if got := r.MayEnter(v, pit, Level); !got.Refused || got.Row != "underground_passage" || got.Need != NeedTooWeak {
+			t.Errorf("%s waived, low life: %+v, want the life refusal", c.arch, got)
 		}
-		if got := r.MayEnter(hero(c.level, false), pit, Level); !got.Refused || got.Row != "underground_passage" || got.Need != NeedTooWeak {
-			t.Errorf("%s without the waive: %+v, want the life refusal", c.arch, got)
+		v.Level = 1
+		if got := r.MayEnter(v, pit, Level); !got.Refused {
+			t.Errorf("%s clvl 1 waived: admitted, want a refusal", c.arch)
 		}
-		if got := r.MayEnter(hero(c.level, true), pit, Level); got.Refused {
-			t.Errorf("%s with the waive: %q, want admitted", c.arch, got.Why)
+	}
+}
+
+const (
+	cathedral = 33
+	catacombs = 34
+	catacomb4 = 37
+	farmField = stonyField
+)
+
+// brokeHero is the RK6186 hero: clvl 19, 138 max life, no potion, 20 gold, a forced scroll (the waiver), in the Cold Plains.
+func brokeHero(arch string) View {
+	v := hero(arch)
+	v.Level, v.MaxLife, v.Life, v.Healing, v.Gold, v.InTown, v.Area = 19, 138, 138, 0, 20, false, 3
+	v.MercKnown, v.MercAlive = true, false
+	v.Fields = []int{bloodMoor, farmField}
+	return v
+}
+
+// AC1/AC2 (card brokefarm): the broke waived hero is refused every Cathedral and Catacombs row and may farm the field; both families.
+func TestBrokeWaivedHeroIsRefusedTheCatacombsAndMayFarm(t *testing.T) {
+	r := mustRows(t)
+	for _, arch := range []string{"caster", "melee"} {
+		v := brokeHero(arch)
+		for _, a := range []int{32, cathedral, catacombs, 35, 36, catacomb4} {
+			if got := r.MayEnter(v, a, QuestWalk); !got.Refused || got.Row != "act1_cathedral_catacombs" {
+				t.Errorf("%s area %d: %+v, want the catacombs row to refuse", arch, a, got)
+			}
 		}
-		if got := r.MayEnter(hero(1, true), pit, Level); !got.Refused || got.Row != "underground_passage" {
-			t.Errorf("%s clvl 1 with the waive: %+v, want the level refusal", c.arch, got)
+		if got := r.MayEnter(v, farmField, Farm); got.Refused {
+			t.Errorf("%s field farm: %q, want admitted", arch, got.Why)
 		}
-		real := hero(c.level, false)
-		real.HasTP = true // a real scroll, no waiver
-		if got := r.MayEnter(real, pit, Level); !got.Refused {
-			t.Errorf("%s real scroll, low life: admitted, want the life refusal", c.arch)
+	}
+}
+
+// A hero above the life floor with a living merc and its kit is still admitted; a dead merc alone refuses it; an unknown merc does not.
+func TestCatacombsRowAdmitsAFitHero(t *testing.T) {
+	r := mustRows(t)
+	for _, arch := range []string{"caster", "melee"} {
+		fit := hero(arch)
+		fit.Level, fit.MaxLife, fit.Life, fit.InTown, fit.Area = 25, 260, 260, false, 3
+		fit.MercKnown, fit.MercAlive = true, true
+		if got := r.MayEnter(fit, catacombs, QuestWalk); got.Refused {
+			t.Errorf("%s fit hero: %q, want admitted", arch, got.Why)
+		}
+		fit.MercAlive = false
+		if got := r.MayEnter(fit, catacombs, QuestWalk); !got.Refused || got.Need != NeedNotReady {
+			t.Errorf("%s dead merc: %+v, want a refusal", arch, got)
+		}
+		fit.MercKnown = false
+		if got := r.MayEnter(fit, catacombs, QuestWalk); got.Refused {
+			t.Errorf("%s unknown merc: %q, want no merc rule", arch, got.Why)
 		}
 	}
 }
