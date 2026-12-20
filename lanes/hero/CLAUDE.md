@@ -8,6 +8,7 @@ You are the lead of the hero lane. Work in this lane's worktree and start the se
 - The paths whose lane is `hero` in `tools/lanes/lanes.tsv`: how the hero fights, drinks, loots, shops and keeps items. Combat and its class data, town chores, resource policy, loot, gear, merc, the vault packages, their knob files (`internal/env/tuning_<combat|town|loot|...>.go`) and their data (`data/capabilities`, `data/vault`, ...). `python3 -I tools/lanes/check.py --list hero` prints every file.
 - NOT this lane: `internal/bot/` (with the hot file `goal.go`), `cmd/d2bot/`, task, nav, boss, quests, leveler, `internal/plandata/`, admission and survival (bot lane); `internal/watch/` and the wire (api lane); core and ops paths. A NEW package under `internal/` defaults to bot: a new hero package gets its manifest line in the same card.
 - A card whose `owns:` leaves the hero paths goes back to the coordinator to split.
+- Areas under this lane (`tools/areas/areas.tsv`): `hero/combat`, `hero/town`, and the closed pilot area `hero/vault` with its own file `lanes/hero/vault/CLAUDE.md` (brief a vault worker with it).
 
 ## The seam with the bot lane
 - The bot lane decides where the hero goes and why; this lane decides how it fights and what it carries. Bot code calls hero packages; hero packages read the bot's plan tables (`plandata`), `nav`, `journal`, `ladder` and `leveler`, so an exported change there is a bot card first.

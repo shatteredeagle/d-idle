@@ -22,7 +22,7 @@ failed or were cancelled (see "Why it failed" below), reworked 2026-10-30 by CIF
 - `area-tests` (non-blocking: `continue-on-error`, no job needs it, `notify-failure` does not watch it; card areavault-ci): `tools/areas/ci.sh`.
   For each closed area of `tools/areas/rules.tsv` that the diff to the base touches it runs `python3 -I tools/areas/area.py test <area>`:
   `go vet` and `D2_TABLES_DIR=/nonexistent go test -short -count=1 -p 1` on the area's packages, then `./tools/areas` (the import rules).
-  About 15 s of tests for `bot/vault`. The `test` job stays the gate.
+  About 15 s of tests for `hero/vault`. The `test` job stays the gate.
 - `release` (tag `v*`, after `checks` and `test`): `packaging/release.sh $TAG`, uploads `dist/*.tar.gz` and `.sha256` as a workflow
   artifact and, if the repo secret `RELEASE_TOKEN` (write:repository) exists, creates the forge release and attaches both files.
 

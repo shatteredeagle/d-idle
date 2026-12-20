@@ -13,7 +13,7 @@ import (
 
 const module = "d2lod-bot/"
 
-var codeLanes = map[string]bool{"ui": true, "api": true, "bot": true, "core": true, "lab": true, "ship": true, "ops": true}
+var codeLanes = map[string]bool{"ui": true, "api": true, "bot": true, "hero": true, "core": true, "lab": true, "ship": true, "ops": true}
 
 func root(t *testing.T) string {
 	t.Helper()
@@ -125,16 +125,18 @@ func TestManifestIsWellFormed(t *testing.T) {
 	}
 }
 
-// Every Go package of the bot lane belongs to an area: a new package must be
-// placed, so "where does this go" is answered when it is created.
+// Every Go package of the bot and hero lanes (the hero lane split from bot,
+// ADR 0045) belongs to an area: a new package must be placed, so "where does
+// this go" is answered when it is created.
 func TestEveryBotPackageHasAnArea(t *testing.T) {
 	areas, lanes := manifests(t)
 	for dir := range packages(t) {
-		if LaneOf(lanes, dir+"/x.go") != "bot" {
+		lane := LaneOf(lanes, dir+"/x.go")
+		if lane != "bot" && lane != "hero" {
 			continue
 		}
 		if a := PackageArea(areas, lanes, dir); strings.HasSuffix(a, "/-") {
-			t.Errorf("package %s is in the bot lane but in no area: add a line to tools/areas/areas.tsv", dir)
+			t.Errorf("package %s is in the %s lane but in no area: add a line to tools/areas/areas.tsv", dir, lane)
 		}
 	}
 }

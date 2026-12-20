@@ -29,6 +29,9 @@ owns:
   - "tools/backlog/test_check.py"
   - "docs/backlog-howto.md"
   - "backlog/config.yml"
+  - "tools/areas/"
+  - "tools/ci/test_areascheck.sh"
+  - "docs/ci.md"
 exclusive: []
 contracts: []
 ---

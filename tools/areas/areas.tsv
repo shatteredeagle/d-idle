@@ -4,20 +4,25 @@
 # (tools/areas/areas_test.py checks it). A path no line claims is "<lane>/-": in the lane, in no area yet.
 # Numbers: python3 -I tools/areas/areagraph.py map
 #
-# --- bot/vault: the item vault (PILOT area) ---
-internal/vault/	bot/vault
-internal/vaultkeep/	bot/vault
-internal/vaultcube/	bot/vault
-internal/vaultplace/	bot/vault
-internal/vaulttabs/	bot/vault
-internal/charms/	bot/vault
-internal/ether/	bot/vault
-internal/bulkid/	bot/vault
-internal/advisor/	bot/vault
-internal/cuberecipes/	bot/vault
-data/vault/	bot/vault
-data/bulkid/	bot/vault
-# its files inside packages of other areas (wiring in the composition root, the deposit rules in loot)
+# --- hero/vault: the item vault (PILOT area; bot/vault until the bot lane split, ADR 0045) ---
+internal/vault/	hero/vault
+internal/vaultkeep/	hero/vault
+internal/vaultcube/	hero/vault
+internal/vaultplace/	hero/vault
+internal/vaulttabs/	hero/vault
+internal/charms/	hero/vault
+internal/ether/	hero/vault
+internal/bulkid/	hero/vault
+internal/advisor/	hero/vault
+internal/cuberecipes/	hero/vault
+data/vault/	hero/vault
+data/bulkid/	hero/vault
+# its files inside packages of other hero areas (the deposit rules in loot, the bulk identify step of the town trip)
+internal/loot/vault	hero/vault
+internal/lootrules/vault	hero/vault
+internal/town/bulkid	hero/vault
+internal/env/tuning_vault	hero/vault
+# its wiring in the bot lane's composition root (same area name, the bot lane's rules apply)
 cmd/d2bot/vault	bot/vault
 cmd/d2bot/advisewire	bot/vault
 cmd/d2bot/bulkidwire	bot/vault
@@ -27,10 +32,6 @@ cmd/d2bot/recipewire	bot/vault
 cmd/d2bot/shopwire	bot/vault
 cmd/d2bot/opsvault	bot/vault
 internal/bot/vaultkeep	bot/vault
-internal/loot/vault	bot/vault
-internal/lootrules/vault	bot/vault
-internal/town/bulkid	bot/vault
-internal/env/tuning_vault.go	bot/vault
 # the same slice in the other lanes (same area name, the lane's own rules apply)
 internal/watch/vault	api/vault
 internal/watch/etherapi	api/vault
@@ -55,22 +56,24 @@ data/questboard/	bot/quests
 data/quests/	bot/quests
 data/questspec/	bot/quests
 #
-# --- bot/combat: fighting, skills, survival ---
-internal/combat/	bot/combat
-internal/delivery/	bot/combat
-internal/loadout/	bot/combat
-internal/loadoutwords/	bot/combat
-internal/agency/	bot/combat
-internal/hotkeymap/	bot/combat
-internal/power/	bot/combat
-internal/danger/	bot/combat
-internal/survival/	bot/combat
-internal/boss/	bot/combat
-internal/resource/	bot/combat
-data/capabilities/	bot/combat
-data/loadout/	bot/combat
-tools/levelsim/	bot/combat
-tools/capgen/	bot/combat
+# --- hero/combat: fighting, skills, the skill delivery and loadout, mana and health policy ---
+internal/combat/	hero/combat
+internal/delivery/	hero/combat
+internal/loadout/	hero/combat
+internal/loadoutwords/	hero/combat
+internal/hotkeymap/	hero/combat
+internal/resource/	hero/combat
+data/capabilities/	hero/combat
+data/loadout/	hero/combat
+tools/capgen/	hero/combat
+#
+# --- bot/survival: bosses, zone danger, hero power, what the bought skills allow (bot/combat until ADR 0045) ---
+internal/agency/	bot/survival
+internal/power/	bot/survival
+internal/danger/	bot/survival
+internal/survival/	bot/survival
+internal/boss/	bot/survival
+tools/levelsim/	bot/survival
 #
 # --- bot/nav: pathing and map knowledge ---
 internal/nav/	bot/nav
@@ -80,30 +83,30 @@ cmd/navtable/	bot/nav
 cmd/navtemplate/	bot/nav
 cmd/navinfer/	bot/nav
 #
-# --- bot/town: town trips, vendors, loot, gear, mercenary, leveling purchases ---
-internal/town/	bot/town
-internal/loot/	bot/town
-internal/lootrules/	bot/town
-internal/d2dloot/	bot/town
-internal/d2dtown/	bot/town
-internal/merc/	bot/town
-internal/d2dmerc/	bot/town
-internal/gear/	bot/town
-internal/gearscore/	bot/town
-internal/invdesk/	bot/town
-internal/itemreq/	bot/town
-internal/leveler/	bot/town
-internal/buildfile/	bot/town
-internal/tidy/	bot/town
-internal/cubejobs/	bot/town
-internal/appetite/	bot/town
-internal/supply/	bot/town
-internal/repair/	bot/town
-data/questitems/	bot/town
-data/gearTiers/	bot/town
+# --- hero/town: town trips, vendors, loot, gear, mercenary (bot/town until ADR 0045) ---
+internal/town/	hero/town
+internal/loot/	hero/town
+internal/lootrules/	hero/town
+internal/d2dloot/	hero/town
+internal/d2dtown/	hero/town
+internal/merc/	hero/town
+internal/d2dmerc/	hero/town
+internal/gear/	hero/town
+internal/gearscore/	hero/town
+internal/invdesk/	hero/town
+internal/itemreq/	hero/town
+internal/tidy/	hero/town
+internal/cubejobs/	hero/town
+internal/appetite/	hero/town
+internal/supply/	hero/town
+internal/repair/	hero/town
+data/questitems/	hero/town
+data/gearTiers/	hero/town
 #
 # --- bot/plan: build and plan tables, points, unlocks, campaign order ---
 internal/plandata/	bot/plan
+internal/leveler/	bot/plan
+internal/buildfile/	bot/plan
 internal/points/	bot/plan
 internal/skilltree/	bot/plan
 internal/buildlint/	bot/plan
@@ -137,20 +140,20 @@ internal/automation/	bot/loop
 internal/pact/	bot/loop
 internal/playcap/	bot/loop
 internal/goals/sim/	bot/loop
-# knob files: bot data inside the core package internal/env (exact files, as in the lane manifest)
+# knob files: bot and hero data inside the core package internal/env (prefixes ending in a file name claim the knob file and its test)
 internal/env/tuning.go	bot/loop
-internal/env/tuning_boss.go	bot/combat
-internal/env/tuning_combat.go	bot/combat
-internal/env/tuning_resource.go	bot/combat
+internal/env/tuning_boss.go	bot/survival
+internal/env/tuning_combat	hero/combat
+internal/env/tuning_resource.go	hero/combat
 internal/env/tuning_nav.go	bot/nav
 internal/env/tuning_route.go	bot/nav
-internal/env/tuning_town.go	bot/town
-internal/env/tuning_loot.go	bot/town
-internal/env/tuning_merc.go	bot/town
-internal/env/tuning_items.go	bot/town
-internal/env/tuning_identify.go	bot/town
-internal/env/tuning_invdesk.go	bot/town
-internal/env/tuning_leveler.go	bot/town
+internal/env/tuning_town.go	hero/town
+internal/env/tuning_loot.go	hero/town
+internal/env/tuning_merc.go	hero/town
+internal/env/tuning_items	hero/town
+internal/env/tuning_identify.go	hero/town
+internal/env/tuning_invdesk.go	hero/town
+internal/env/tuning_leveler.go	bot/plan
 internal/env/tuning_quests.go	bot/quests
 internal/env/tuning_bot.go	bot/loop
 internal/env/tuning_ladder.go	bot/loop
