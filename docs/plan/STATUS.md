@@ -199,8 +199,6 @@
 | drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
 | guardreg | proposed | - | `internal/bot/loop.go`<br>`internal/bot/loop_test.go` | - |
 | bosstry | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go`<br>`internal/questboard/auto_ready_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`internal/bot/questboard_test.go` | - |
-| waitpoll | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go` | - |
-| yieldclock | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/yield.go` | - |
 | featsread | proposed | - | `cmd/d2bot/automation.go`<br>`cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/automation_test.go` | - |
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
@@ -261,14 +259,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 21ec69ea3 12-19 22:13 `Merge agent/featsread: Merge branch 'main' into featsread` (featsread)
+- b94773977 12-19 22:12 `Merge branch 'main' into featsread` (-)
+- fe24896b0 12-19 21:49 `Merge agent/yieldclock: Merge branch 'main' into yieldclock` (yieldclock)
+- cda3c1432 12-19 21:48 `Merge branch 'main' into yieldclock` (-)
+- 63043d657 12-19 21:40 `Merge agent/waitpoll: Merge branch 'main' into waitpoll` (waitpoll)
+- d539ecd23 12-19 21:39 `Merge branch 'main' into waitpoll` (-)
 - be4e6336a 12-19 21:29 `Merge agent/keytick: Merge branch 'main' into keytick` (keytick)
 - 2b1682234 12-19 21:28 `Merge branch 'main' into keytick` (-)
+- 3552d0747 12-19 21:27 `merge main (journalfix merged)` (-)
 - 1e85236e0 12-19 21:15 `Merge agent/journalfix: Merge branch 'main' into journalfix` (journalfix)
-- 980cd6755 12-19 21:13 `Merge branch 'main' into journalfix` (-)
-- 4d7ea5b90 12-19 20:59 `Merge agent/repairgold: Merge branch 'main' into repairgold` (repairgold)
-- a6f2db5ca 12-19 20:58 `Merge branch 'main' into repairgold` (-)
-- 87170942f 12-19 20:44 `Merge agent/guardreg: Merge branch 'main' into guardreg` (guardreg)
-- a0737647d 12-19 20:43 `Merge branch 'main' into guardreg` (-)
-- 1069e6e96 12-19 20:30 `Merge agent/bosstry: Merge branch 'main' into bosstry` (bosstry)
-- 456241afe 12-19 20:28 `Merge branch 'main' into bosstry` (-)
 <!-- statusgen:end -->
