@@ -1,7 +1,7 @@
 ---
 id: TASK-1334
 title: 'fam-vaultv: Ethereal Vault V-series family (parent of vaultv0..v7 builds)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-30T00:21:00Z'
@@ -17,12 +17,15 @@ card: "fam-vaultv"
 branch: agent/backlogutil
 lane: next
 ship: on
-evidence: umbrella card, children carry the work
+evidence: "backlog/tasks parent_task_id TASK-1334: 11 children, all status Done"
 wireframe: n/a
 owns:
   - "backlog/"
 exclusive: []
 contracts: []
+result: "all 11 child cards of the Ethereal Vault V-series are Done (TASK-578, 583, 584, 588, 589, 591, 593, 597, 599, 600, 603); umbrella closed, no work of its own."
+verified: U
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -30,12 +33,12 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: L
 
-Why: TODO. Done when: TODO.
+Why: umbrella for the Ethereal Vault V0..V7 cards (parent_task_id TASK-1334); the children carry the work. Done when: every child card is Done or Deferred with a reason.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 all child cards Done
+- [x] #1 all child cards Done
 <!-- AC:END -->
 
 ## Definition of Done
@@ -47,3 +50,9 @@ Why: TODO. Done when: TODO.
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: closed: all 11 child cards of the Ethereal Vault V-series are Done (TASK-578, 583, 584, 588, 589, 591, 593, 597, 599, 600, 603); umbrella closed, no work of its own.
+<!-- SECTION:NOTES:END -->

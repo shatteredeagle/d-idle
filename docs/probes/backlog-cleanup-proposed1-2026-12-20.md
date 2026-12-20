@@ -56,3 +56,25 @@ Inputs read: AGENTS.md (Freeze), docs/backlog-howto.md, tools/backlog/check.py, 
 | TASK-1311 | Proposed | Proposed | later | Sorceress, our own build, after TASK-1292 (V) | |
 | TASK-1312 | Proposed | Proposed | later | Sorceress, our own build, after TASK-1292 (V) | |
 | TASK-1313 | Proposed | Proposed | later | Sorceress, our own build, after TASK-1292 (V) | |
+| TASK-1314 | Proposed | Proposed | next | Charge still in Paladin bands with driver none (profiles.json, skill-proof-matrix V); Barbarian and Druid skills fall under the class freeze | |
+| TASK-1331 | Proposed | Proposed | later | family with 7 open children; lane label lane-ops -> lane-bot; scope line written (V) | |
+| TASK-1332 | Proposed | Proposed | later | family with 3 open children (757, 763, 972); lane-ops -> lane-bot; scope line (V) | |
+| TASK-1333 | Proposed | Proposed | later | all children Done except TASK-1328 (Verify); lane-ops -> lane-bot; scope line (V) | |
+| TASK-1334 | Proposed | Done | - | all 11 children Done (V) | |
+| TASK-1454 | Proposed | Verify | next | merged ac178964a9; Windows drill never ran (windows-smoke-2026-12-09: PC unreachable); `live_check:` written (V) | |
+| TASK-1475 | Proposed | Deferred | parked | Barbarian proof, named in the class freeze (V) | |
+| TASK-1572 | Proposed | Done (obsolete) | - | probe recorded (earned, writes 0); the question moved to release gate G1 (earned-andariel-recert-2026-12-15) (V) | |
+| TASK-1594 | Proposed | Done | - | fix verified in the PG (cainfix4 doc, earned); AC3 Smith split moved to smithfix TASK-1611 (Verify) (V) | |
+| TASK-1658 | Proposed | Deferred | parked | AC2 needs Duriel and Mephisto cells for the Sorceress: Act 2 not open for her, Act 3 frozen; dep TASK-1653 (Verify) removed (V) | |
+| TASK-1811 | Proposed | Done | - | CI run 50694881824 on main 2026-12-20: test-windows success (V) | |
+| TASK-2022 | Proposed | Verify | later | merged f53de6f9d7, rows ON as data; only the AC2 lab run open; `live_check:` written (V) | |
+| TASK-2201 | Proposed | Proposed | later | not started; dependency TASK-1661 (respec driver, In Progress) added; scope line (V) | |
+
+## Counts
+
+63 cards: Done 13 (obsolete 7: TASK-40, 45, 105, 108, 115, 1572, plus duplicate TASK-998; closed with evidence 5: TASK-1334, 1594, 1811 and the obsolete ones above count once), Deferred 30, Verify 2 (TASK-1454, 2022), To Do 3 (TASK-990, 1291, 1292), kept Proposed 15. Lane labels fixed: 3 (TASK-1331, 1332, 1333). Dependencies fixed: 8 cards.
+
+## Open questions for the owner
+
+- TASK-420: which unlock opens stash-from-anywhere and how the UI marks it (only when the card is unparked).
+- TASK-56: open question 4 (input on the hidden game.exe instance), only when the fidelity probe track resumes.

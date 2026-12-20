@@ -1,7 +1,7 @@
 ---
 id: TASK-1454
 title: 'bundleuserdir: didle launcher sets D2D_USER_DIR=<bundle>/data on every OS'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-01T11:18:00Z'
@@ -26,6 +26,9 @@ owns:
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
+verified: offline
+live_check: "on the test PC: tools/agentrun.sh winsmoke --ttl 5400 -- tools/winsoak.sh smoke with the current Windows zip; success = the hero .d2s is written under <bundle>\\data\\save and a hero left in Documents\\My Games\\d2d\\save refuses with exit 64 and the move message"
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -33,7 +36,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: M
 
-Why: TODO. Done when: TODO.
+Why: the standalone bundle keeps the hero save inside the bundle on every OS (D2D_USER_DIR=<bundle>/data). Done when: the criteria below hold and the Windows drill shows the save under <bundle>\data\save.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -52,3 +55,9 @@ Why: TODO. Done when: TODO.
 - [x] #5 evidence: line names the log line, scenario or drill
 - [x] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: merged (ac178964a9), offline tests only; the Windows drill was never run (docs/probes/windows-smoke-2026-12-09.md: the test PC was unreachable). Status Verify with a live_check line; lane next.
+<!-- SECTION:NOTES:END -->
