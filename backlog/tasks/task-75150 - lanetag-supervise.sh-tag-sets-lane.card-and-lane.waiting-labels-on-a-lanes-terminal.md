@@ -1,10 +1,13 @@
 ---
 id: TASK-75150
-title: 'lanetag: supervise.sh tag sets lane.card and lane.waiting labels on a lane''s terminal'
-status: Proposed
+title: >-
+  lanetag: supervise.sh tag sets lane.card and lane.waiting labels on a lane's
+  terminal
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:06:00Z'
+updated_date: '2026-12-20T05:42:00Z'
 labels:
   - ops
   - feature
