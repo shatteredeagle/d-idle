@@ -25,6 +25,7 @@ owns:
   - "tools/ci/test_docs_hygiene_statusdiff.py"
   - "tools/backlog/status.py"
   - "tools/backlog/test_status_abbrev.py"
+  - "docs/MILESTONES.md"
 exclusive: []
 contracts: []
 result: "Cause: status.py merges() printed git %h (length depends on repo size: 10 on the queue clone, 9 on CI); now %H cut to 10 chars (not verified live on CI, AC2 open). STATUS-block FAIL now prints first 20 diff lines and sys.version (not verified live; cause still unknown, AC2 open). Test is tools/ci/test_docs_hygiene_statusdiff.py (outside owns: coordinator to widen)."
