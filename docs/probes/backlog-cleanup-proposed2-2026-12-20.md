@@ -37,3 +37,22 @@
 | TASK-75083 | Proposed | Done | lane-lab | T6 rerun record merged 5f06750002; followed by srt6rerun2 TASK-75108 (V) | |
 | TASK-75089 | Proposed | Proposed | lane-lab, next | tools_of_the_trade still in both recert rows (V); epic-slecon child, priority medium | |
 | TASK-75102 | Proposed | Proposed | lane-lab, next | only the card merged (7799c2ada5), tap.go still re-arms every 3600 s (V); still wanted | |
+| TASK-75126 | Proposed | Proposed | lane-api, next | devctl exit plan item 8, not started (V: no commit); dep TASK-75119 dxverbmap removed (Done) | |
+| TASK-75127 | Proposed | Proposed | lane-lab, next | plan item 10, not started; deps dxwirepin1-4 all Verify (met) | |
+| TASK-75128 | Proposed | Proposed | lane-lab, next | plan item 11 fork line merge, not started; agrees with forkgap TASK-75170 recommendation (V) | |
+| TASK-75129 | Proposed | Proposed | lane-lab, next | plan item 12, not started, after fkline | |
+| TASK-75130 | Proposed | Proposed | lane-lab, next | plan item 13, not started, after fkline | |
+| TASK-75131 | Proposed | Proposed | lane-bot, next | plan item 14 Pause through the game menu probe, not started | |
+| TASK-75132 | Proposed | Proposed | lane-ship, later | audit merged e8abbfb4ee (boxes 3, 4); box 2 carried by TASK-75166 and TASK-75167, box 1 waits for dxwirelive: deps set to those three | |
+| TASK-75133 | Proposed | Proposed | lane-lab, next | plan item 20, after fkline | |
+| TASK-75134 | Proposed | Proposed | lane-lab, next | plan item 21, after fkverbfiles | |
+| TASK-75135 | Proposed | Proposed | lane-api, next | plan item 22, low value until fkdevctlopt; not started | |
+| TASK-75136 | Proposed | Proposed | lane-lab, next | gate D4 lab cutover; deps TASK-75113 and TASK-75114 removed (Done); sr-p0-merge K5 drill (TASK-74969 Verify) still gates the cutover | is D4 ("flip when all green", dxreframe) recorded as decided? |
+| TASK-75137 | Proposed | Proposed | lane-core, next | plan item 17a, after dxlabcut | |
+| TASK-75138 | Proposed | Proposed | lane-lab, next | plan item 17b, after 17a (d2ddetfloor dep is Done) | |
+| TASK-75139 | Proposed | Proposed | lane-lab, next | plan item 18, after dxlabcut | |
+| TASK-75140 | Proposed | Proposed | lane-lab, next | plan item 19, after dxsetupfile | |
+| TASK-75146 | Proposed | Proposed | lane-lab (added), next | plan doc not yet reworded (V: title still "follow the maintainer's plan"); lane label and scope note added | |
+| TASK-75166 | Proposed | Proposed | lane-ship (was lane-ops), next | EnsureSocketDir still not called in cmd/didlebundle/main.go (V); owns are ship-lane paths | |
+| TASK-75167 | Proposed | Proposed | lane-bot, next | d2bot still puts the socket in the temp dir (V: no d2bot-<uid>); queue after featsread (same file) | |
+| TASK-75168 | Proposed | Proposed | lane-ship (was lane-ops), next | timescale:N still in the four container docs (V); topic is the container | |
