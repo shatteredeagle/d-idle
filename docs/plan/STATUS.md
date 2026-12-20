@@ -192,7 +192,6 @@
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | lanewatch | proposed | - | `tools/lanes/lanewatch.sh`<br>`tools/lanes/lanewatch_test.sh` | - |
-| drvspike | queued | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/client_test.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`docs/probes/drvspike.md` | - |
 | ticksync1 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dinput/pacer.go` | - |
 | drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
 | guardreg | proposed | - | `internal/bot/loop.go`<br>`internal/bot/loop_test.go` | - |

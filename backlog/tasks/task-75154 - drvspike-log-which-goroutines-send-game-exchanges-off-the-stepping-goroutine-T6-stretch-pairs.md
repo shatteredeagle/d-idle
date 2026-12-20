@@ -1,10 +1,13 @@
 ---
 id: TASK-75154
-title: 'drvspike: log which goroutines send game exchanges off the stepping goroutine (T6 stretch pairs)'
-status: Queued
+title: >-
+  drvspike: log which goroutines send game exchanges off the stepping goroutine
+  (T6 stretch pairs)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T20:20:00Z'
+updated_date: '2026-12-20T04:52:00Z'
 labels:
   - bot
   - probe
@@ -28,7 +31,6 @@ owns:
   - "docs/probes/drvspike.md"
 exclusive: []
 contracts: []
-updated_date: '2026-12-20 04:31'
 ---
 
 ## Description
