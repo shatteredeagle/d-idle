@@ -506,3 +506,127 @@ func TestAutoAllStartsWithoutTheOptIn(t *testing.T) {
 		})
 	}
 }
+
+// Lab override of the boss retry cap (card retrycaplab): with NoRetryCap the attempts go on past AutoRetry.Max, but
+// only after a changed state; without it the cap stops the board for good. Two builds.
+func TestReadyBossRetryCapOverride(t *testing.T) {
+	for _, bd := range builds {
+		for _, lift := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/lift=%v", bd.class, lift), func(t *testing.T) {
+				a := newReadyRig(t, bd.class, 20)
+				lvl := 20
+				in := func() AutoInput {
+					return AutoInput{Calm: true, Level: lvl, Torso: true, NoRetryCap: lift, BossHere: bossOf(t, sisters)}
+				}
+				a.c.add(2 * time.Hour)
+				if act := a.tickAuto(in()); act.Kind != AutoStarted {
+					t.Fatalf("start: %+v", act)
+				}
+				attempts := func() int { return len(a.plan().Tries) }
+				for n := 1; n <= 5; n++ {
+					d := a.next()
+					if d.Kind != DecRun {
+						if !lift && n > 3 {
+							break // the cap holds
+						}
+						t.Fatalf("attempt %d not running: %+v", n, d)
+					}
+					a.x.Report(d, StepResult{Outcome: StepDied, Why: "died"})
+					a.x.Report(d, StepResult{Outcome: StepDied, Why: "died"})
+					// the same state stays parked even with the cap lifted
+					a.tickAuto(in())
+					if d := a.next(); d.Kind != DecBlocked {
+						t.Fatalf("attempt %d: same state must stay parked: %+v", n, d)
+					}
+					lvl += 2
+					a.tickAuto(in())
+				}
+				if lift && attempts() < 5 {
+					t.Fatalf("lifted: %d attempts, want 5", attempts())
+				}
+				if !lift && attempts() != 3 {
+					t.Fatalf("capped: %d attempts, want 3", attempts())
+				}
+				for _, ev := range a.plan().AutoLog {
+					if lift && ev.Kind == EvBossFailed {
+						t.Fatalf("lifted cap logged boss_failed: %+v", ev)
+					}
+				}
+			})
+		}
+	}
+}
+
+func TestRetryWhyNoRetryCap(t *testing.T) {
+	q, err := mustBoard(t).Quest(sisters)
+	if err != nil || q.AutoRetry == nil {
+		t.Fatalf("quest %v", err)
+	}
+	var p Plan
+	for i := 0; i < q.AutoRetry.Max+2; i++ {
+		p.Tries = append(p.Tries, Try{Quest: sisters, Chunk: andy, Diff: "normal", Level: 10})
+	}
+	if got := retryWhy(p, q, andy, "normal", AutoInput{Level: 40, Torso: true, Merc: true}); !strings.Contains(got, "boss_failed") {
+		t.Errorf("cap off-knob: %q", got)
+	}
+	if got := retryWhy(p, q, andy, "normal", AutoInput{Level: 40, NoRetryCap: true}); got != "" {
+		t.Errorf("lifted, changed state: %q", got)
+	}
+	if got := retryWhy(p, q, andy, "normal", AutoInput{Level: 10, NoRetryCap: true}); !strings.Contains(got, "waits for") {
+		t.Errorf("lifted, same state: %q", got)
+	}
+}
+
+// Card bosstry: a boss try counts toward AutoRetry.Max only once the hero was seen in the boss area. Accepts and retries
+// while the hero never enters leave the cap unspent; entries spend it; the changed-state rule still gates each retry.
+func TestBossTryCountsOnlyInBossArea(t *testing.T) {
+	for _, bd := range builds {
+		for _, enter := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/enter=%v", bd.class, enter), func(t *testing.T) {
+				a := newReadyRig(t, bd.class, 20)
+				lvl := 20
+				boss := bossOf(t, sisters)
+				in := func() AutoInput {
+					i := AutoInput{Calm: true, Level: lvl, Torso: true}
+					if enter {
+						i.BossHere = boss
+					}
+					return i
+				}
+				a.c.add(2 * time.Hour)
+				if act := a.tickAuto(in()); act.Kind != AutoStarted {
+					t.Fatalf("start: %+v", act)
+				}
+				for n := 1; n <= 4; n++ {
+					d := a.next()
+					if d.Kind != DecRun {
+						if enter && n == 4 {
+							break // 3 real fights spent the cap
+						}
+						t.Fatalf("attempt %d not running: %+v", n, d)
+					}
+					a.x.Report(d, StepResult{Outcome: StepDied, Why: "died"})
+					a.x.Report(d, StepResult{Outcome: StepDied, Why: "died"})
+					a.tickAuto(in())
+					if d := a.next(); d.Kind != DecBlocked {
+						t.Fatalf("attempt %d: same state must stay parked: %+v", n, d)
+					}
+					lvl += 2 // the level change rule still gates each retry
+					a.tickAuto(in())
+				}
+				failed := 0
+				for _, ev := range a.plan().AutoLog {
+					if ev.Kind == EvBossFailed {
+						failed++
+					}
+				}
+				if enter && (len(a.plan().Tries) != 3 || failed != 1) {
+					t.Fatalf("entered: %d tries, %d boss_failed; want 3 and 1", len(a.plan().Tries), failed)
+				}
+				if !enter && (len(a.plan().Tries) != 0 || failed != 0) {
+					t.Fatalf("never entered: %d tries, %d boss_failed; want 0 and 0", len(a.plan().Tries), failed)
+				}
+			})
+		}
+	}
+}

@@ -186,12 +186,15 @@ func (rt *boardRT) actHero(s *d2.Snapshot, bossName string) plandata.ActHero {
 // autoInput is what the auto-start controller reads each tick: the pause and fight state and the hero state that the retry
 // rule of a boss quest compares between attempts (level, body armour, a living merc).
 func (r *Runner) autoInput(snap *d2.Snapshot) questboard.AutoInput {
-	in := questboard.AutoInput{Paused: r.PlayerPauseView().State != PauseRunning, Calm: r.safeToPause(snap), Farming: r.goldFarmOn() || r.boardFarming() || r.goalOnHopArea()}
+	in := questboard.AutoInput{Paused: r.PlayerPauseView().State != PauseRunning, Calm: r.safeToPause(snap), Farming: r.goldFarmOn() || r.boardFarming() || r.goalOnHopArea(), NoRetryCap: r.e.Tune.Quests.AutoRetryNoCap != 0}
 	if snap != nil && snap.Player != nil {
 		in.Level = snap.Player.Level
 		in.Torso = snap.Inventory.Equipped(d2.BodyTorso) != nil
 		in.Merc = d2.FindMerc(snap).Alive
 		in.Gold, in.Kit = releaseWake(snap)
+		if r.qb != nil {
+			in.BossHere = r.qb.bossHere(snap.Player.Area)
+		}
 	}
 	return in
 }
