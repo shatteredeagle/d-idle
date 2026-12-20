@@ -2995,26 +2995,26 @@ build-sololeveling_sorceress_meteorb.json clvl 8: attack Fire Bolt; buffs [Froze
 build-sololeveling_sorceress_meteorb.json clvl 9: attack Fire Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_start.json clvl 10: attack Charged Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_start.json clvl 11: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 12: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 13: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 14: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 15: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 16: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 17: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 18: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 19: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 20: attack Charged Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 21: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 22: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 23: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 24: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 25: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 26: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 27: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 28: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
-build-sololeveling_sorceress_start.json clvl 29: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 12: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 13: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 14: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 15: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 16: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 17: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 18: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 19: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 20: attack Nova|Charged Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 21: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 22: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 23: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 24: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 25: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 26: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 27: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 28: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 29: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_start.json clvl 2: attack Charged Bolt; buffs ; auras 
-build-sololeveling_sorceress_start.json clvl 30: attack Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
+build-sololeveling_sorceress_start.json clvl 30: attack Nova|Charged Bolt|Ice Bolt; buffs [Frozen Armor]; auras 
 build-sololeveling_sorceress_start.json clvl 3: attack Charged Bolt; buffs ; auras 
 build-sololeveling_sorceress_start.json clvl 4: attack Charged Bolt; buffs ; auras 
 build-sololeveling_sorceress_start.json clvl 5: attack Charged Bolt; buffs [Frozen Armor]; auras 

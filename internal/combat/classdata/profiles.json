@@ -231,6 +231,80 @@
     {"skill": "Static Field", "role": "fallback", "when": {"onlyWhenBlocked": true}, "source": "V docs/combat.md plan section 2: Static Field works on cold immunes; moved out of fight.go"},
     {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
    ],
+   "build": "lightning_nova",
+   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (prior art, not verified live)"},
+   "commit": {
+    "stickBonus": 300,
+    "minCommitMs": 800,
+    "killFirstReach": 20,
+    "demoteSec": 8
+   },
+   "avoid": [
+    "Chain Lightning",
+    "Lightning"
+   ],
+   "bands": [
+    {
+     "minLevel": 12,
+     "requires": "Nova",
+     "attack": [
+      "Nova",
+      "Charged Bolt",
+      "Fire Bolt",
+      "Ice Bolt"
+     ]
+    },
+    {
+     "attack": [
+      "Charged Bolt",
+      "Fire Bolt",
+      "Ice Bolt"
+     ]
+    }
+   ],
+   "buffs": [
+    [
+     "Frozen Armor"
+    ],
+    [
+     "Energy Shield"
+    ]
+   ],
+   "layout": {
+    "Static Field": "f1",
+    "Teleport": "f2",
+    "Frozen Armor": "f3",
+    "Charged Bolt": "f4",
+    "Nova": "f5",
+    "Lightning": "f6",
+    "Fire Bolt": "f7",
+    "Frost Nova": "f8"
+   },
+   "moves": [
+    {
+     "name": "Teleport",
+     "uses": ["travel", "escape"],
+     "range": 18,
+     "minHop": 4,
+     "escapeSurround": 3,
+     "escapeLifePct": 75,
+     "source": "V range: a cast moves about 18 subtiles (docs/act2.md live results, nav teleport.go). U escape triggers: three in contact or under 75 percent life (SME review 2026-11-27, confidence medium; was four and 65)"
+    }
+   ]
+  },
+  {
+   "class": "sorceress",
+   "safety": {
+    "leaveCastMs": 2600,
+    "leaveMarginMs": 1000,
+    "leaveMinSpanMs": 500,
+    "source": "V offline replay of the night logs, docs/probes/safereplay-2026-12-18.md: decision-to-zone median 2.60 s over 716 portal trips (p75 3.52 s); the 1 s margin and the 500 ms trail span are U, the lab-arm values (bursts from about 50 percent life kill inside a second; the lane-lab arm leaveTime 1 compares; card leavetime); read only with combat.leaveTime on"
+   },
+   "slots": [
+    {"skill": "Static Field", "role": "opener", "when": {"targetIs": ["elite"]}, "source": "S Kolbot Sorceress CastStatic on StaticList, Koolo opener; casts and floors stay the combat.staticCasts and staticFloor* knobs (V, today's behaviour moved out of fight.go)"},
+    {"skill": "Static Field", "role": "fallback", "when": {"onlyWhenBlocked": true}, "source": "V docs/combat.md plan section 2: Static Field works on cold immunes; moved out of fight.go"},
+    {"skill": "Frost Nova", "role": "crowd", "when": {"crowdWithin": {"n": 3, "radius": 4}}, "source": "V BUILDV2 castfirst tests: Nova on three hostiles within four subtiles; mana line stays combat.novaManaFloor"}
+   ],
    "build": "fire",
    "commit": {
     "stickBonus": 300,

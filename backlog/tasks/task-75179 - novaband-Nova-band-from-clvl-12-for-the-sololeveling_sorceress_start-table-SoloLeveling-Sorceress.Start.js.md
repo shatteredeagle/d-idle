@@ -17,11 +17,9 @@ card: "novaband"
 branch: agent/board-1220d
 lane: next
 ship: on
-evidence: "Andariel lowest lifePct per attempt (baseline RK6172C: 100 in about 20 of 44 runs, best 66) and 'combat out of mana: backing off' per attempt (baseline 0-221)"
+evidence: "go test -count=1 -p 1 ./internal/combat ./internal/plandata ./internal/agency ./internal/bot ok; Andariel lowest lifePct per attempt (baseline RK6172C: 100 in about 20 of 44 runs, best 66) and 'combat out of mana: backing off' per attempt (baseline 0-221)"
 verified: U
-partial: true
-partial_reason: "card filed, work not started (board batch only adds the card)"
-result: "not started: card only"
+result: "merged, not verified live (live arm = seeds 6178+, lane-lab, AC 6). New profile sorceress/lightning_nova (copy of lightning, Nova band from clvl 12 requires Nova, Nova on f5 instead of Chain Lightning, no keepPrimary economy block because economy_test.go pins keepPrimary to build lightning/blizzard and is outside owns); the table points combat at it. Golden diff: only sololeveling_sorceress_start rows clvl 12-30 changed (Nova first). Planner shadow (ad-hoc test, not committed): agree=true plan=profile=Nova at clvl 12/14/16/18; mana_starved still raised (Nova 28.8-40.4 mana/s against sustain 4.7-5.3 at 25 energy): expected, the out-of-mana backoff is the guard. Stage line, pull-hold, restock-visit and hazard abort not touched. d2-sme: V SoloLeveling Start spends CB 4, TK 1, Frost Nova 1, Static 4, Nova 7 (cum Nova clvl12=1, 14=3, 16=5, 18=7); V our arena 0 of 8 at clvl 18 ran WITHOUT the Nova band; V their merc is an Act 2 Holy Freeze merc; J Nova 1-3 points ~10-40 dmg, 15-21 mana, ~6 casts from 117 mana (mana-starved); U Static Field floor on Normal bosses, Andariel Normal resists."
 owns:
   - "internal/combat/classdata/profiles.json"
   - "internal/plandata/build-sololeveling_sorceress_start.json"
@@ -39,10 +37,10 @@ RK6172C finding (lane-bot 2026-12-20): 44 Andariel attempts dealt under 5% each 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Data only: a Nova band active from clvl 12 for this table, skill resolved BY NAME from the character, no skill id or class check in Go
-- [ ] #2 Two-build test: the band works for sololeveling_sorceress_start and one other class/build unchanged; a table without a Nova band is not affected; unknown class returns an error naming it (no silent Sorceress fallback)
-- [ ] #3 Planner shadow reads agree=true for plan=Nova on clvl 14-18 ticks; mana_starved checked and the result stated
-- [ ] #4 Result says the stage line, pull-hold, restock-visit and hazard abort were not touched (unmeasured)
-- [ ] #5 go vet + go test -p 1 for internal/combat, internal/plandata and each changed package; GOOS=windows vet line from AGENTS.md; tools/preflight-local.sh clean
+- [x] #1 Data only: a Nova band active from clvl 12 for this table, skill resolved BY NAME from the character, no skill id or class check in Go
+- [x] #2 Two-build test: the band works for sololeveling_sorceress_start and one other class/build unchanged; a table without a Nova band is not affected; unknown class returns an error naming it (no silent Sorceress fallback)
+- [x] #3 Planner shadow reads agree=true for plan=Nova on clvl 14-18 ticks; mana_starved checked and the result stated
+- [x] #4 Result says the stage line, pull-hold, restock-visit and hazard abort were not touched (unmeasured)
+- [x] #5 go vet + go test -p 1 for internal/combat, internal/plandata and each changed package; GOOS=windows vet line from AGENTS.md; tools/preflight-local.sh clean
 - [ ] #6 LIVE (lane-lab, U until read): seeds 6178+ on the branch binary, fresh sololeveling_sorceress_start, zero writes after start; success Andariel lowest lifePct < 66 in most attempts and 'combat out of mana: backing off' per attempt below the RK6172C baseline
 <!-- AC:END -->
