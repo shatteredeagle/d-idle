@@ -52,7 +52,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-8 Fork and upstream sync | 40 | 20 | 0 | 0 | 2 | 0 | 18 | 50% | 2026-12-19 | 66 | TASK-75132 dxshipcheck, TASK-75123 dxwirepin2, TASK-75124 dxwirepin3 |
 | m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
-| m-14 Proving Ground and lab | 178 | 127 | 2 | 0 | 32 | 0 | 15 | 71% | 2026-12-19 | 46 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 178 | 127 | 2 | 0 | 32 | 0 | 15 | 71% | 2026-12-19 | 44 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-15 Town and economy | 72 | 48 | 0 | 0 | 13 | 0 | 7 | 67% | 2026-12-19 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-21 Bot core and arbiter | 217 | 128 | 1 | 0 | 77 | 0 | 8 | 59% | 2026-12-19 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
