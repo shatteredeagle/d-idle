@@ -237,3 +237,34 @@ func TestJournalFailedExchangeHasNoSocketPath(t *testing.T) {
 		t.Fatalf("two socket paths, two digests:\n%s\n%s", lines[0], lines[1])
 	}
 }
+
+// Unjournaled exchanges still go over the wire and return their reply, but leave no record (the wall-timed polls of
+// d2denv.Proc.WaitInGame).
+func TestJournalSkipsUnjournaledContext(t *testing.T) {
+	srv, c := start(t, fake.Options{})
+	path := filepath.Join(t.TempDir(), "j")
+	if err := c.OpenJournal(path, 0); err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 3; i++ {
+		if _, _, err := c.State(d2dctl.Unjournaled(ctx())); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, _, err := c.State(ctx()); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.CloseJournal(); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n := strings.Count(string(b), "\tstate\t"); n != 1 {
+		t.Fatalf("want 1 journaled state, got %d:\n%s", n, b)
+	}
+	if got := len(srv.Lines()); got != 4 {
+		t.Fatalf("wire lines %d, want 4", got)
+	}
+}
