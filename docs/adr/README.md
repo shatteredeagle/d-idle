@@ -29,3 +29,4 @@ MADR-style, one file per decision the user made or the project depends on; `docs
 - [0042](0042-softcore-boss-room-reflex.md): proposed 2026-12-14 (owner popup: softcore boss-room reflex potion, portal, then accept the death; mode-keyed, applies 0035)
 - [0043](0043-ui-cpu-gate-with-video.md): proposed 2026-12-13 (owner popup: UI CPU gate 10 % without live video, 25 % while it plays; amends 0038 item 6)
 - [0044](0044-lanes-first-revision.md): proposed 2026-12-14 (owner decision: work is split by path into session lanes, first revision; the coordinator only manages the board)
+- [0045](0045-bot-lane-split.md): accepted 2026-12-20 (owner decision: the bot lane splits into bot, campaign and orchestration, and hero, combat and economy; amends 0044)
