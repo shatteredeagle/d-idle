@@ -1,7 +1,7 @@
 ---
 id: TASK-14500
 title: 'setupapi: Setup page backend (gamecheck, plan on create, plan catalogue for any class)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T23:10:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T23:10:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -17,8 +16,7 @@ ordinal: 14500000
 card: "setupapi"
 no_milestone: "closes the three backend gaps of card uisetup (TASK-14300)"
 branch: agent/setupapi
-lane: next
-verified: U
+verified: offline
 owns:
   - "internal/gamecheck/"
   - "internal/charsel/"
@@ -31,8 +29,8 @@ owns:
   - "cmd/d2bot/d2dbackend.go"
   - "cmd/d2bot/charwire.go"
   - "docs/charselect.md"
-evidence: "go vet and go test -p 1 on the worker host at nice 19: internal/charsel, internal/gamecheck, internal/watch, cmd/d2bot ok"
-result: "GET /api/setup/gamecheck, GET /api/plans?class=X (any class, unknown class named in a 400), optional plan on POST /api/characters (validated against the class, hero starts locked to the build default table). Offline only, not verified live. playStyle is empty until heroplan14001 (#2424) merges: then use Build.PlayStyle in setupapi.go. Setup page swaps (uisetup #2427 not merged, so not done here): its gamecheck call, plan list from /api/plans?class=, and plan in the create body."
+evidence: "go vet and go test -p 1 on the worker host at nice 19: internal/charsel, internal/gamecheck, internal/watch, cmd/d2bot ok | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): setupcheck.py ok (game check, plan step and create flow on the fixture viewer). The gamecheck endpoint also answered on a packaged Mac bundle (docs/probes/mac-bundle-smoke-2026-12-08.md: 200, ready true)."
+result: "GET /api/setup/gamecheck, GET /api/plans?class=X (any class, unknown class named in a 400), optional plan on POST /api/characters (validated against the class, hero starts locked to the build default table). Offline only, not verified live. playStyle is empty until heroplan14001 (#2424) merges: then use Build.PlayStyle in setupapi.go. Setup page swaps (uisetup #2427 not merged, so not done here): its gamecheck call, plan list from /api/plans?class=, and plan in the create body. | Cleanup 2026-12-20 (bclean-verify4): Setup backend serves the rendered Setup page end to end."
 wireframe: "n/a"
 exclusive: []
 contracts: []

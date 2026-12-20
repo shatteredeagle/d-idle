@@ -1,7 +1,7 @@
 ---
 id: TASK-15000
 title: 'setupwire: Setup page on the new endpoints, plan plays style on Policy and /api/plans'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-07T23:40:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T23:40:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -17,8 +16,7 @@ ordinal: 15000000
 card: "setupwire"
 no_milestone: "wires cards uisetup (TASK-14300), heroplan14001 and setupapi (TASK-14500); stacked on agent/setupapi"
 branch: agent/setupwire
-lane: next
-verified: U
+verified: offline
 owns:
   - "internal/watch/policysheet.go"
   - "internal/watch/policyplan_test.go"
@@ -38,8 +36,8 @@ owns:
   - "cmd/d2bot/charwire.go"
   - "docs/charselect.md"
   - "backlog/tasks/task-14500 - setupapi-Setup-page-backend-gamecheck-plan-on-create-plan-catalogue.md"
-evidence: "go vet and go test -p 1 internal/watch and tools/uishots on the worker host at nice 19; setupcheck.py against uishots serve at 390 and 1280 px ok; node stub-DOM walk-through"
-result: "Policy plan card names the build of the hero's plan table (PlanForTable) with PlayStyle; /api/plans fills playStyle; Setup step 1 reads /api/setup/gamecheck, step 4 reads /api/plans?class= for any class, POST /api/characters sends plan, hardcore stays off. Offline only, not verified live."
+evidence: "go vet and go test -p 1 internal/watch and tools/uishots on the worker host at nice 19; setupcheck.py against uishots serve at 390 and 1280 px ok; node stub-DOM walk-through | tools/uishots/pagechecks.sh run 2026-12-20 on origin/main bd986c0417 (headless Playwright Chromium against the frozen fixture viewer, Sorceress and Paladin fixtures, 390 and 1280 px; ADR 0031 allows scripted screenshots as the proof): setupcheck.py ok (Setup reads gamecheck and /api/plans?class=) and plancheck.py ok."
+result: "Policy plan card names the build of the hero's plan table (PlanForTable) with PlayStyle; /api/plans fills playStyle; Setup step 1 reads /api/setup/gamecheck, step 4 reads /api/plans?class= for any class, POST /api/characters sends plan, hardcore stays off. Offline only, not verified live. | Cleanup 2026-12-20 (bclean-verify4): Setup and Policy pages on the new endpoints render and pass."
 wireframe: "n/a"
 exclusive: []
 contracts: []
