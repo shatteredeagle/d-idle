@@ -51,7 +51,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | m-8 Fork and upstream sync | 41 | 20 | 0 | 0 | 6 | 0 | 15 | 49% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
-| m-14 Proving Ground and lab | 185 | 128 | 2 | 0 | 40 | 0 | 13 | 69% | 2026-12-20 | 44 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
+| m-14 Proving Ground and lab | 187 | 128 | 2 | 0 | 40 | 0 | 15 | 68% | 2026-12-20 | 52 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
 | m-15 Town and economy | 74 | 48 | 0 | 0 | 13 | 0 | 9 | 65% | 2026-12-20 | 31 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-21 Bot core and arbiter | 217 | 128 | 1 | 0 | 78 | 0 | 7 | 59% | 2026-12-19 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
