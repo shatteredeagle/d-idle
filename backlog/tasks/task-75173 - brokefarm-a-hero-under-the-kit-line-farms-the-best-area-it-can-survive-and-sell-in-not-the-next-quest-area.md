@@ -1,10 +1,13 @@
 ---
 id: TASK-75173
-title: 'brokefarm: a hero under the kit line farms the best area it can survive and sell in, not the next quest area'
-status: In Progress
+title: >-
+  brokefarm: a hero under the kit line farms the best area it can survive and
+  sell in, not the next quest area
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T05:01:00Z'
+updated_date: '2026-12-20T07:01:00Z'
 labels:
   - bot
   - bot-fix
