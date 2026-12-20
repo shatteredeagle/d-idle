@@ -1,7 +1,7 @@
 ---
 id: TASK-15800
 title: 'savedirs: the d2d backend finds hero saves in every folder d2d uses'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-07T23:40:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-07T23:40:00Z'
 labels:
   - bot
   - bug
-  - unverified-live
   - lane-bot
 dependencies: []
 priority: high
@@ -17,9 +16,8 @@ ordinal: 735100
 card: "savedirs"
 no_milestone: "release-blocking fix of d.idle 0.1.5 (Mac Characters page)"
 branch: agent/savedirs15800
-lane: next
 wireframe: n/a
-verified: U
+verified: live
 owns:
   - "internal/enginesave/"
   - "cmd/didlebundle/savedir.go"
@@ -40,8 +38,8 @@ owns:
   - "cmd/d2bot/supportwire.go"
   - "internal/watch/web/characters.js"
   - "internal/watch/charactersui_test.go"
-evidence: "go vet + go test -p 1 of internal/enginesave, cmd/didlebundle, cmd/d2bot, internal/watch (node stub-DOM test ran) on the worker host; GOOS=windows go vet of enginesave and didlebundle"
-result: "Release bug 0.1.5 (Mac: Characters page said No saves yet with a hero in <data>/save): the d2d backend searched only <instance>/d2d and $XDG_DATA_HOME. New internal/enginesave holds the one list (EngineDirs and the Documents lookup moved from cmd/didlebundle): with D2D_USER_DIR set only <dir>/save (d2d reads nothing else); without it <instance>/d2d, <data>/save, <data>/config/d2d/save, <data>/instances/*/d2d, $XDG_CONFIG_HOME/d2d/save, $XDG_DATA_HOME, ~/Library/Preferences/d2d/save (macOS), Documents/My Games/d2d/save (Windows, also USERPROFILE and OneDrive). Fixed with it: the Characters desk, the supervisor's switch check, the saved exp reader, the support bundle's save, the save-safety repair/backup/disk guard and classForStart (they read <home>/config/d2d/save, so in the app a restart after a crash could create a new hero over the saved one). Setup opens by itself only after a list call that answered. Not build-specific. NOT verified live: no run on the Mac."
+evidence: "go vet + go test -p 1 of internal/enginesave, cmd/didlebundle, cmd/d2bot, internal/watch (node stub-DOM test ran) on the worker host; GOOS=windows go vet of enginesave and didlebundle | docs/probes/mac-bundle-smoke-2026-12-08.md: packaged 0.1.5-smoke arm64 bundle on the Mac mini, GET /api/characters 200 lists the hero, no no_save_dir, gamecheck ready. The page itself was not opened in a browser there."
+result: "Release bug 0.1.5 (Mac: Characters page said No saves yet with a hero in <data>/save): the d2d backend searched only <instance>/d2d and $XDG_DATA_HOME. New internal/enginesave holds the one list (EngineDirs and the Documents lookup moved from cmd/didlebundle): with D2D_USER_DIR set only <dir>/save (d2d reads nothing else); without it <instance>/d2d, <data>/save, <data>/config/d2d/save, <data>/instances/*/d2d, $XDG_CONFIG_HOME/d2d/save, $XDG_DATA_HOME, ~/Library/Preferences/d2d/save (macOS), Documents/My Games/d2d/save (Windows, also USERPROFILE and OneDrive). Fixed with it: the Characters desk, the supervisor's switch check, the saved exp reader, the support bundle's save, the save-safety repair/backup/disk guard and classForStart (they read <home>/config/d2d/save, so in the app a restart after a crash could create a new hero over the saved one). Setup opens by itself only after a list call that answered. Not build-specific. NOT verified live: no run on the Mac. | Cleanup 2026-12-20 (bclean-verify4): verified live on a packaged Mac bundle (API level): the Characters list sees a hero in <data>/save."
 exclusive: []
 contracts: []
 ---

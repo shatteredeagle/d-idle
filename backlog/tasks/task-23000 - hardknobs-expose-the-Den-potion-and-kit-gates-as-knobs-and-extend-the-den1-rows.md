@@ -1,7 +1,7 @@
 ---
 id: TASK-23000
 title: 'hardknobs: expose the Den potion and kit gates as knobs (defaults unchanged) and extend the -den1 rows'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T20:00:00Z'
@@ -16,8 +16,7 @@ ordinal: 735800
 card: "hardknobs"
 no_milestone: "coordinator brief 2026-12-08: hardgates findings H03/H04/H05 (docs/research/gates-hardcoded-2026-12-08.md), follow-up of denpair"
 branch: agent/hardknobs
-lane: next
-verified: U
+verified: offline
 owns:
   - "internal/env/tuning_route.go"
   - "internal/task/campaign.go"
@@ -31,8 +30,8 @@ owns:
   - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/setup-banked.tsv"
   - "backlog/tasks/task-22300 - denpair-opt-in-Den-of-Evil-gate-treatments-SoloLeveling-clvl-1-and-SoloPlay-clvl-8-paired-earned-rows.md"
-evidence: "offline: go test internal/task internal/env; labrun go test internal/bot; knobdump regenerated docs/knobs.md; no run launched"
-result: "Five knobs with today's values as defaults: campaign.kitMinPotions 3 (was kitMinPotions), campaign.denPotionEntry 2 and denPotionStay 1 (bot/goal.go), campaign.denWaiverPotions 2 (the healing >= 2 literal) and campaign.denYieldGap 1; NoKitMinLevel is denpair's campaign.denNoKitMinLevel (reused). Zero diff proven by grid tests (area x potions x level x two classes in internal/bot, level x potions x portal x two class floors in internal/task). The -den1 rows (levelfresh.json) now also set kitMinPotions 1, denPotionEntry 0, denPotionStay 0, denWaiverPotions 0, so a clvl 1 hero with no potions can enter the Den; seeds 2940-2951 stay (no run had started, no re-registration, denpair.json claim updated). Not exposed here: fullKitPotions 4, GearGateLevel 5, minPotionPrice 30, worthFloor/earlyGap (H05, H06, H08, H11). Not run, nothing verified live."
+evidence: "offline: go test internal/task internal/env; labrun go test internal/bot; knobdump regenerated docs/knobs.md; no run launched | go test ./internal/task ./internal/env; docs/knobs.md regenerated."
+result: "Five knobs with today's values as defaults: campaign.kitMinPotions 3 (was kitMinPotions), campaign.denPotionEntry 2 and denPotionStay 1 (bot/goal.go), campaign.denWaiverPotions 2 (the healing >= 2 literal) and campaign.denYieldGap 1; NoKitMinLevel is denpair's campaign.denNoKitMinLevel (reused). Zero diff proven by grid tests (area x potions x level x two classes in internal/bot, level x potions x portal x two class floors in internal/task). The -den1 rows (levelfresh.json) now also set kitMinPotions 1, denPotionEntry 0, denPotionStay 0, denWaiverPotions 0, so a clvl 1 hero with no potions can enter the Den; seeds 2940-2951 stay (no run had started, no re-registration, denpair.json claim updated). Not exposed here: fullKitPotions 4, GearGateLevel 5, minPotionPrice 30, worthFloor/earlyGap (H05, H06, H08, H11). Not run, nothing verified live. | Cleanup 2026-12-20 (bclean-verify4): five knobs at today values, zero-diff grid tests on two classes; paired den arms belong to the kit-gate true-up (epic-slecon), not to this card."
 exclusive: []
 contracts: []
 ---

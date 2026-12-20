@@ -19,7 +19,9 @@ ordinal: 734200
 card: "navact25"
 no_milestone: "owner-approved nav rebuild, step after navexec (nav-root-cause-2026-12-07); first corpus for the Acts 2 to 5 levels the ledger found unwalkable"
 branch: agent/navact25
-lane: next
+lane: later
+lane_note: "Act 2 transitions run only on an Act 2 earned arm; Act 2 for other classes opens when Paladin is green in Act 2 (owner rule 2026-12-20); Acts 3 to 5 rows stay frozen (no new Act 3-5 quest chains)"
+live_check: "An Earned Act 2 run (row level.fresh-act2 or act2.<class> rows, data/seeds/heldout.d/act2earned.json) crossing the act2.json rows: grep 'nav exit' lines for to=<Act 2 level> with the row kinds (tile, walk, bridge, gate, portal, waypoint); success: no 'no row' refusal and 0 nav-stuck on the crossed transitions."
 verified: U
 ship: on
 owns:

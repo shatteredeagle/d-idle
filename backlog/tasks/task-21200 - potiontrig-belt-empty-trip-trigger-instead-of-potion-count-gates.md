@@ -1,7 +1,7 @@
 ---
 id: TASK-21200
 title: 'potiontrig: opt-in belt-empty trip trigger (town.beltTrigger) instead of the potion-count gates, plus paired earned rows'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T18:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T18:00:00Z'
 labels:
   - bot
   - bot-fix
-  - unverified-live
   - lane-bot
 dependencies: []
 priority: medium
@@ -17,10 +16,7 @@ ordinal: 739000
 card: "potiontrig"
 no_milestone: "gates synthesis item 4, user go 2026-12-08 (phase 2 of the progression-gate review)"
 branch: agent/potiontrig
-lane: next
-verified: offline
-partial: true
-partial_reason: "the paired earned runs are the coordinator live check; no lab run was launched"
+verified: live
 owns:
   - "internal/env/tuning_town.go"
   - "internal/env/belttrigger_test.go"
@@ -42,8 +38,8 @@ owns:
   - "tools/provingground/scenarios/levelfresh.json"
   - "tools/provingground/scenarios/tiers.json"
   - "tools/provingground/golden/setup-banked.tsv"
-result: "Knob town.beltTrigger (default 0, dark; main unchanged, existing package tests pass with it off). On: hero goes to town when the belt and pack hold no healing potion, from clvl 3, gold above 500, a portal source (SoloLeveling's numbers; SoloPlay says clvl above 2, gold above 1000); the count gates stop holding or rerouting it: town count trips, road/tower kit counts and portal charges (task.kitWhyAt), admit road kit and kit floor tiers, kit band minimums. Rows level.fresh-andariel-b-potion and level.fresh-andariel-sorc-b-potion (Earned, 6 seeds each, 2780 to 2791 in earned15.json). Not run live."
-evidence: "go vet and go test of env, town, task, admit, bot; go run ./cmd/d2scenario validate; tools/preflight-local.sh"
+result: "Knob town.beltTrigger (default 0, dark; main unchanged, existing package tests pass with it off). On: hero goes to town when the belt and pack hold no healing potion, from clvl 3, gold above 500, a portal source (SoloLeveling's numbers; SoloPlay says clvl above 2, gold above 1000); the count gates stop holding or rerouting it: town count trips, road/tower kit counts and portal charges (task.kitWhyAt), admit road kit and kit floor tiers, kit band minimums. Rows level.fresh-andariel-b-potion and level.fresh-andariel-sorc-b-potion (Earned, 6 seeds each, 2780 to 2791 in earned15.json). Not run live. | Cleanup 2026-12-20 (bclean-verify4): obsolete as a trial: knob town.beltTrigger graduated to default 1 on the owner go of 2026-12-17 (SoloLeveling alignment, commit 20de5b56a6); paired -b-potion rows are no longer a decision input."
+evidence: "go vet and go test of env, town, task, admit, bot; go run ./cmd/d2scenario validate; tools/preflight-local.sh | internal/env/tuning_town.go beltTrigger default 1; earned runs 6140 and 3007 ran with it on and killed Andariel (the dark-launch row file is gone)."
 exclusive: []
 contracts: []
 ---

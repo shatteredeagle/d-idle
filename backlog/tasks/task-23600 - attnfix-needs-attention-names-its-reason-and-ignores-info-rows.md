@@ -1,7 +1,7 @@
 ---
 id: TASK-23600
 title: 'attnfix: needs-attention names its reason and ignores info rows'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T12:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T12:00:00Z'
 labels:
   - ops
   - chore
-  - unverified-live
   - lane-ship
 dependencies: []
 priority: medium
@@ -17,8 +16,7 @@ ordinal: 735000
 card: "attnfix"
 no_milestone: "follows the bundle status line"
 branch: agent/attnfix
-lane: next
-verified: U
+verified: live
 owns:
   - "cmd/didlebundle/monitor.go"
   - "cmd/didlebundle/monitor_test.go"
@@ -26,8 +24,8 @@ owns:
   - "cmd/didlebundle/status.go"
   - "cmd/didlebundle/status_test.go"
   - "docs/standalone-bundle.md"
-evidence: "go test ./cmd/didlebundle ok (two classes); not reproduced on a running bundle"
-result: "attention counted every row of /api/glance needs, including sev info rows (points to spend, farm reset option, respec, sell prompt), so a healthy install said needs-attention. Now only warn/danger rows count and notify; state.json and status --json carry attention_items [{id,text,hint}], reason names the first, text status prints them. Not verified on a real bundle or the dashboard band."
+evidence: "go test ./cmd/didlebundle ok (two classes); not reproduced on a running bundle | docs/probes/attnfix-live-2026-12-08.md (healthy run: attention omitted; SIGSTOP of the d2d child: needs-attention with attention_items stuck; clears after SIGCONT)."
+result: "attention counted every row of /api/glance needs, including sev info rows (points to spend, farm reset option, respec, sell prompt), so a healthy install said needs-attention. Now only warn/danger rows count and notify; state.json and status --json carry attention_items [{id,text,hint}], reason names the first, text status prints them. Not verified on a real bundle or the dashboard band. | Cleanup 2026-12-20 (bclean-verify4): verified live on a Linux bundle: info rows no longer raise needs-attention, a real warn row is named."
 exclusive: []
 contracts: []
 ---

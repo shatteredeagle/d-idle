@@ -1,7 +1,7 @@
 ---
 id: TASK-17500
 title: 'ordercreate: a new hero picked with a community order starts on that order, not the build default'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T01:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T01:00:00Z'
 labels:
   - watch
   - bug
-  - merged-not-verified
   - lane-api
 dependencies: []
 priority: medium
@@ -18,7 +17,6 @@ card: "ordercreate"
 wireframe: "n/a"
 no_milestone: "stacked on agent/uisetupplan (#2452)"
 branch: agent/ordercreate17500
-lane: next
 verified: offline
 owns:
   - "internal/charsel/plan.go"
@@ -30,8 +28,8 @@ owns:
   - "tools/uishots/setupcheck.py"
   - "backlog/tasks/task-17050 - uisetupplan-the-plan-step-of-Setup-first-plan-preselected-plan-facts-folded-community-orders.md"
   - "backlog/tasks/task-17500 - ordercreate-a-new-hero-picked-with-a-community-order-starts-on-that-order-not-the-build-default.md"
-evidence: "go vet ./internal/charsel ./internal/watch; go test -p 1 -count=1 -run TestCreateWithPlan ./internal/charsel: PASS (Paladin, Sorceress, Necromancer, order ids and rejections); go test -p 1 -count=1 -run TestCharactersPlanStepWords ./internal/watch: PASS (asserts 'post: o.id,')"
-result: "Verified offline on main 2026-12-17: charsel.Create accepts a build id or an order id (plan table of the chosen class) and locks that table; a wrong-class or unknown id is bad_plan naming id and class; characters.js posts o.id for a community order (pickPost). Not run against a live Setup flow."
+evidence: "go vet ./internal/charsel ./internal/watch; go test -p 1 -count=1 -run TestCreateWithPlan ./internal/charsel: PASS (Paladin, Sorceress, Necromancer, order ids and rejections); go test -p 1 -count=1 -run TestCharactersPlanStepWords ./internal/watch: PASS (asserts 'post: o.id,') | go test -run TestCreateWithPlan ./internal/charsel PASS."
+result: "Verified offline on main 2026-12-17: charsel.Create accepts a build id or an order id (plan table of the chosen class) and locks that table; a wrong-class or unknown id is bad_plan naming id and class; characters.js posts o.id for a community order (pickPost). Not run against a live Setup flow. | Cleanup 2026-12-20 (bclean-verify4): offline tests with Paladin, Sorceress and Necromancer order ids (result says verified offline on main 2026-12-17)."
 exclusive: []
 contracts: []
 ---

@@ -1,7 +1,7 @@
 ---
 id: TASK-18900
 title: 'sorcvit: SoloLeveling Sorceress stat rows, vitality first (life 100 road floor)'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-08T09:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-08T09:00:00Z'
 labels:
   - bot
   - bot-fix
-  - unverified-live
   - lane-bot
 dependencies: []
 priority: high
@@ -17,15 +16,12 @@ ordinal: 736000
 card: "sorcvit"
 no_milestone: "fix from the sorc-b probe, follows the sorcbslow diagnosis"
 branch: agent/sorcvit
-lane: next
 verified: offline
-partial: true
-partial_reason: "reruns 2720 to 2723 are the coordinator live check"
 owns:
   - "internal/plandata/build-sololeveling_sorceress_leveling.json"
   - "internal/plandata/sorcvit_test.go"
-evidence: "docs/probes/sorc-b-slow-2026-12-08.md on branch history (commit 1705f1350)"
-result: "Offline only. Stat rows reordered (data only): vitality takes all points clvl 2 to 15, max life from the class base 117 at clvl 8 (was 47 at vitality 0) and 194 at clvl 15 (was 89 at clvl 16); stat totals at clvl 30 and every skill row unchanged. Test TestSololevelingSorceressLifeMilestones (two builds). Not run live: the coordinator reruns 2720 to 2723."
+evidence: "docs/probes/sorc-b-slow-2026-12-08.md on branch history (commit 1705f1350) | TASK-20200 (sorcfaith) result; data-only reorder with TestSololevelingSorceressLifeMilestones."
+result: "Offline only. Stat rows reordered (data only): vitality takes all points clvl 2 to 15, max life from the class base 117 at clvl 8 (was 47 at vitality 0) and 194 at clvl 15 (was 89 at clvl 16); stat totals at clvl 30 and every skill row unchanged. Test TestSololevelingSorceressLifeMilestones (two builds). Not run live: the coordinator reruns 2720 to 2723. | Cleanup 2026-12-20 (bclean-verify4): obsolete: vitality-first rows were superseded by the faithful table (TASK-20200); the variant stays as opt-in sorceress_leveling_vitfirst on row sorc-c. The rerun of seeds 2720-2723 is moot."
 exclusive: []
 contracts: []
 ---
