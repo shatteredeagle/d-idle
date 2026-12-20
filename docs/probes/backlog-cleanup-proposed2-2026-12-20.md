@@ -20,8 +20,20 @@
 | TASK-74523 | Proposed | Done | lane-ui | goldens/linux on main (a34e7b19b7) and ci.yml ui-linux sets GOLDEN_STRICT=1 (V), so box 3 met | |
 | TASK-74539 | Proposed | Deferred | lane-bot, parked | Necromancer is a third class, frozen 2026-12-14; box 1 on main d66bb3cc40 (V) | |
 | TASK-74881 | Proposed | Proposed (epic) | none (epic), now | children merged and in Verify except slecontoolsdrop (V); result line brought up to date | |
-| TASK-74968 | Proposed | Proposed (epic) | none (epic), now | T1 to T6 green across follow-up records, T7 partial (V); open children sr-p6-split, sr-p3b-hashfix, srr3levels | coordinator: close the epic once sr-p6-split is decided? |
+| TASK-74968 | Proposed | Proposed (epic) | none (epic), now | T1 to T6 green across follow-up records, T7 partial (V); open children sr-p6-split, srr3levels | coordinator: close the epic once sr-p6-split is decided? |
 | TASK-74969 | Proposed | Verify | lane-lab, next | P0 merge done; only box 2, the Tyrael door drill (K5), is open and still gates the lab cutover; live_check line added | |
 | TASK-74972 | Proposed | Done | lane-lab | box 2's Opus review ran as srp3rev TASK-74982 (sr-p3-hash-review.md), fixes in sr-p3b-hashfix.md (V) | |
 | TASK-74974 | Proposed | Done | lane-lab | T4 day two (TASK-75109), T6 green (TASK-75108), Opus review (sr-p5-opus-review.md) (V); T7 stays partial, stated | |
 | TASK-74975 | Proposed | Proposed | lane-lab, next | not started; owner decides any upstream offer; dep TASK-74974 removed (Done) | |
+| TASK-74979 | Proposed | Done (obsolete) | lane-lab | live-slot pairs parked; the monster-block r4 evidence came from the world-tier gate srgate TASK-74993 and srnext/mbmissile (V) | |
+| TASK-74991 | Proposed | Done | lane-lab | its one box ticked, fixes on the private fork e4455c551, remaining gaps listed in sr-p3b-hashfix.md (V) | |
+| TASK-74995 | Proposed | Done | lane-lab | its one box ticked, bow GO at Normal in sr-next.md, used by mbmissile (V) | session-tier difficulty, seed sweep, call-site attribution have no card |
+| TASK-75024 | Proposed | Proposed | lane-lab (was lane-ops), next | owner question not answered, no doc (V); relabelled to lab (measurement from run journals) | |
+| TASK-75028 | Proposed | Verify | lane-bot, now | AC1 merged 0bab669388, AC2 done by portalclick TASK-75029 (V); live_check: safety-portal death share on the next earned Sorceress run | |
+| TASK-75033 | Proposed | Proposed | lane-ops, next | not fixed; wingate.py is in the ops repo, scope note added (V) | |
+| TASK-75045 | Proposed | Proposed | lane-lab, next (was now) | no reprofile doc yet (V); d2botgc2/3/gogc all in Verify; nobody holds a branch | |
+| TASK-75052 | Proposed | Verify | lane-bot, now | code merged 07297452e4, two-class test passes, re-run today (V); live_check: re-plan line count per level | |
+| TASK-75055 | Proposed | Proposed | lane-lab, next | depends on d2botreprof: dependency TASK-75045 added | |
+| TASK-75083 | Proposed | Done | lane-lab | T6 rerun record merged 5f06750002; followed by srt6rerun2 TASK-75108 (V) | |
+| TASK-75089 | Proposed | Proposed | lane-lab, next | tools_of_the_trade still in both recert rows (V); epic-slecon child, priority medium | |
+| TASK-75102 | Proposed | Proposed | lane-lab, next | only the card merged (7799c2ada5), tap.go still re-arms every 3600 s (V); still wanted | |
