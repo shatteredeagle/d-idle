@@ -237,7 +237,6 @@ docs/epics/epic-nightmare.md  live-agent  epic-nightmare
 docs/epics/epic-normal.md  live-agent  epic-normal
 docs/epics/epic-scenariorunner.md  live-agent  epic-scenariorunner
 docs/epics/epic-slecon.md  credit-runner  epic-slecon
-docs/knobs.md  credit-runner  bossgoldgate
 docs/knobs.md  credit-runner  mercplayer
 docs/knobs.md  credit-runner  respecdriver
 docs/knobs.md  credit-runner  stage2
@@ -333,10 +332,7 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
-internal/bot/goal.go  credit-runner  bossgoldgate
 internal/bot/goal.go  credit-runner  cainfix4
-internal/bot/goal_bossgold_test.go  credit-runner  bossgoldgate
-internal/bot/loop.go  credit-runner  bossgoldgate
 internal/bot/loop.go  credit-runner  guardreg
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -397,7 +393,6 @@ internal/effcfg/effcfg_test.go  credit-runner  mercplayer
 internal/env/packstock_test.go  credit-runner  potpack
 internal/env/tuning_boss.go  credit-runner  stage2
 internal/env/tuning_bot.go  credit-runner  stage2
-internal/env/tuning_combat.go  credit-runner  bossgoldgate
 internal/env/tuning_loot.go  credit-runner  potpack
 internal/env/tuning_merc.go  credit-runner  mercplayer
 internal/env/tuning_merc.go  credit-runner  stage2
@@ -444,7 +439,6 @@ internal/watch/whyline_test.go  credit-runner  apiwordsshort
 lanes/bot/  credit-runner  lane3-bot
 lanes/core/  credit-runner  lane3-bot
 release/features.json  credit-runner  mercplayer
-release/gates.json  credit-runner  bossgoldgate
 tools/backlog/status.py  credit-runner  mainred1220
 tools/backlog/test_status_abbrev.py  credit-runner  mainred1220
 tools/ci/  credit-runner  dlv-cleanup

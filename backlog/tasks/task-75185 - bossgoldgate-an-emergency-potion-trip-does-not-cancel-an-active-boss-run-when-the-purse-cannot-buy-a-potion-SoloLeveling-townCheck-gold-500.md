@@ -1,10 +1,13 @@
 ---
 id: TASK-75185
-title: 'bossgoldgate: an emergency potion trip does not cancel an active boss run when the purse cannot buy a potion (SoloLeveling townCheck gold > 500)'
-status: Proposed
+title: >-
+  bossgoldgate: an emergency potion trip does not cancel an active boss run when
+  the purse cannot buy a potion (SoloLeveling townCheck gold > 500)
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T21:05:00Z'
+updated_date: '2026-12-20T22:26:00Z'
 labels:
   - bot
   - bot-fix
