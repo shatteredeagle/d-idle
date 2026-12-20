@@ -255,6 +255,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a1bf8db72 12-19 23:32 `Merge agent/drvspike: Merge branch 'main' into drvspike` (drvspike)
+- a62d387a9 12-19 23:31 `Merge branch 'main' into drvspike` (-)
 - fdbf9095d 12-19 23:14 `Merge agent/runendfreeze: Merge branch 'main' into runendfreeze` (runendfreeze)
 - 5877d0865 12-19 23:12 `Merge branch 'main' into runendfreeze` (-)
 - 0c19d4648 12-19 22:58 `Merge agent/dxwirepins: Merge branch 'main' into dxwirepins` (dxwirepins)
@@ -263,6 +265,4 @@
 - e306678c6 12-19 22:28 `Merge agent/board-1219o: Merge branch 'main' into board-1219o` (board-1219o)
 - 5b47fa0a5 12-19 22:27 `Merge branch 'main' into board-1219o` (-)
 - 21ec69ea3 12-19 22:13 `Merge agent/featsread: Merge branch 'main' into featsread` (featsread)
-- b94773977 12-19 22:12 `Merge branch 'main' into featsread` (-)
-- fe24896b0 12-19 21:49 `Merge agent/yieldclock: Merge branch 'main' into yieldclock` (yieldclock)
 <!-- statusgen:end -->

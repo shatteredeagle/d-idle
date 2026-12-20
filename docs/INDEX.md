@@ -1507,6 +1507,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 `probes/`
 
 - [drink-thresholds-2026-12-05.md](probes/drink-thresholds-2026-12-05.md): Drink thresholds and antidote stacking (2026-12-05) (status: done (A/B run, section 3 and 4) (cards bossdrink TASK-2021 and antidotestack TASK-2024). The code and the...)
+- [drvspike.md](probes/drvspike.md): drvspike: who touches the game off the stepping goroutine (T6 stretch pairs) (status: current, 2026-12-19 (card drvspike, TASK-75154; sizing spike behind...)
 - [dx-toolsweep.md](probes/dx-toolsweep.md): dx-toolsweep: every tool that opens the d2d control socket or builds d2d arguments itself (status: record of card dxtoolsweep (plan item 4, docs/research/devctl-exit-plan-2026-12-19.md section 5.1; owner...)
 - [earned-act1-baseline-2026-12-14.md](probes/earned-act1-baseline-2026-12-14.md): Earned Act 1 baseline, 2026-12-14 (fresh Paladin and Sorceress to Andariel)
 - [earned-andariel-f6140-2026-12-18.md](probes/earned-andariel-f6140-2026-12-18.md): First earned Paladin Andariel kill on the SoloLeveling-aligned pin (ARM F, seed 6140)
