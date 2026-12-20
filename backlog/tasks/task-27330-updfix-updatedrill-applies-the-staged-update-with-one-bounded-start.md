@@ -1,7 +1,7 @@
 ---
 id: TASK-27330
 title: 'updrillfix: updatedrill.sh runs one bounded start so assertion 3 sees the applied update'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T16:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-10T16:00:00Z'
 labels:
   - ops
   - drill
-  - merged-not-verified
   - lane-ops
 milestone: m-14
 dependencies: []
@@ -21,8 +20,8 @@ kind: chore
 branch: agent/updfix
 lane: next
 ship: on
-evidence: "tools/updatedrill_test.sh; findings in docs/probes/update-drill-standin-2026-12-10.md"
-verified: U
+evidence: "tools/updatedrill_test.sh ok; docs/probes/update-drill-standin-2026-12-10.md"
+verified: offline
 owns:
   - "tools/updatedrill.sh"
   - "tools/updatedrill_test.sh"
@@ -30,7 +29,7 @@ owns:
 exclusive: []
 contracts: []
 controls: 'free: offline shell tooling, no game, no measured run'
-result: "tools/updatedrill.sh runs one bounded 'didle --console </dev/null' start (--start-timeout, default 20 s) after --update, because a non-interactive update only stages; the self-test fake now stages and applies only at that start, and a stage-only fake fails assertion 3. Not run against a real bundle."
+result: "offline-verified: tools/updatedrill_test.sh ok 2026-12-20 (stage-only fake fails assertion 3); stand-in drill record docs/probes/update-drill-standin-2026-12-10.md; real update later passed (docs/probes/update-drill-real-2026-12-11-macos.md)."
 ---
 
 ## Description
@@ -47,3 +46,5 @@ Why: the stand-in drill showed assertion 3 cannot pass without a start after a s
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: tools/updatedrill_test.sh ok 2026-12-20 (stage-only fake fails assertion 3); stand-in drill record docs/probes/update-drill-standin-2026-12-10.md; real update later passed (docs/probes/update-drill-real-2026-12-11-macos.md).
