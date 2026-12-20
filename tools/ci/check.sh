@@ -39,9 +39,12 @@ python3 -I tools/backlog/drift.py --summary || true
 
 # --- card state of this branch's cards (result filled, boxes ticked or partial; tools/backlog/cardstate.py): WARN, CARDSTATE_STRICT=1 fails ---
 python3 -I tools/backlog/cardstate.py || fail=1
-for t in test_cardstate test_new_task test_check test_drift test_board; do
+for t in test_cardstate test_new_task test_check test_drift test_board test_hygiene; do
   python3 -I tools/backlog/$t.py >/dev/null 2>&1 || bad "tools/backlog/$t.py"
 done
+
+# --- backlog hygiene ratchet (docs/process/backlog-hygiene.md): FAILS only when a metric is worse than tools/backlog/hygiene-baseline.json ---
+python3 -I tools/backlog/hygiene.py --check || fail=1
 
 # --- d2d shim register (docs/d2d-deviations.md): every d2d branch outside the adapters needs a row ---
 python3 -I tools/shims/check.py || fail=1
