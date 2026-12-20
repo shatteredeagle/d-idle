@@ -72,7 +72,7 @@ Inputs read: AGENTS.md (Freeze), docs/backlog-howto.md, tools/backlog/check.py, 
 
 ## Counts
 
-63 cards: Done 13 (obsolete 7: TASK-40, 45, 105, 108, 115, 1572, plus duplicate TASK-998; closed with evidence 5: TASK-1334, 1594, 1811 and the obsolete ones above count once), Deferred 30, Verify 2 (TASK-1454, 2022), To Do 3 (TASK-990, 1291, 1292), kept Proposed 15. Lane labels fixed: 3 (TASK-1331, 1332, 1333). Dependencies fixed: 8 cards.
+63 cards, every one examined and noted in the card (V, checked by script: each card carries a `bclean-proposed1 2026-12-20` line). Done 10: obsolete 6 (TASK-40, 45, 105, 108, 115, 1572), duplicate 1 (TASK-998), closed with evidence 3 (TASK-1334, 1594, 1811). Deferred 30 (act and difficulty epics 5 (TASK-938, 939, 940, 949, 950), class epics 4, skill proofs of frozen classes 15; other parked 6). Verify 2 (TASK-1454, 2022). To Do 3 (TASK-990, 1291, 1292). Kept Proposed 18. Lane labels fixed 3 (TASK-1331, 1332, 1333). Dependencies fixed on 5 cards (removed satisfied: 56, 216, 1658; added: 736, 2201).
 
 ## Open questions for the owner
 
