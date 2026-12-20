@@ -371,15 +371,12 @@ internal/d2/  credit-runner  missilekind
 internal/d2dcombat/rig.go  credit-runner  yieldclock
 internal/d2dctl/client.go  credit-runner  drvspike
 internal/d2dctl/client.go  credit-runner  ticksync1
-internal/d2dctl/client.go  credit-runner  waitpoll
 internal/d2dctl/client_test.go  credit-runner  drvspike
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal.go  credit-runner  itematpin
 internal/d2dctl/journal.go  credit-runner  journalsock
-internal/d2dctl/journal.go  credit-runner  waitpoll
 internal/d2dctl/journal_test.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal_test.go  credit-runner  journalsock
-internal/d2dctl/journal_test.go  credit-runner  waitpoll
 internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
@@ -392,8 +389,6 @@ internal/d2dctl/wire_reads_test.go  credit-runner  dxwirepin2
 internal/d2dctl/wire_vault_test.go  credit-runner  dxwirepin4
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
-internal/d2denv/proc.go  credit-runner  waitpoll
-internal/d2denv/proc_test.go  credit-runner  waitpoll
 internal/d2dinput/  credit-runner  keytick
 internal/d2dinput/pacer.go  credit-runner  drvspike
 internal/d2dinput/pacer.go  credit-runner  ticksync1

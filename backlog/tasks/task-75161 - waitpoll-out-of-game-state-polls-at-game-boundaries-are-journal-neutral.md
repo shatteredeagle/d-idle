@@ -1,10 +1,11 @@
 ---
 id: TASK-75161
 title: 'waitpoll: out-of-game state polls at game boundaries are journal-neutral'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T21:57:00Z'
+updated_date: '2026-12-20T03:07:00Z'
 labels:
   - bot
   - bot-fix
