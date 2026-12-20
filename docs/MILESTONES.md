@@ -36,6 +36,7 @@ Open rows of the dark-launch ledger (data/darklaunch/*.json, the source of truth
 | ladder.enabled | by_design | 2026-11-05 |  | None: permanent mode switch |
 | loot.vaultTidyAuto | by_design | 2026-12-09 |  | Owner decision 2026-12-09: an earned automation (data/unlocks/automations.json row auto_vault_tidy); the rung 'Kill Baal on Normal' is a TBD placeholder until the unlock ladder grill. Live check: unlock a test hero, add an item that belongs in another tab, see the move line in the vault ledger at the next town visit. |
 | quests.autoAll | by_design | 2026-12-09 |  | DECIDED 2026-12-08 (user popup 'Yes, both on, re-cut'): ON in the d.idle app preset only (cmd/d2bot/ladder.go dIdleTuning). Lab default stays 0. Live check: Linux soak with the new bundle, clvl above 13 by hour 4 and Blood Raven done. |
+| quests.autoRetryNoCap | by_design | 2026-12-19 |  | Lab arms only: set to 1 in the night lab-arm defaults (ops repo); never in the product preset. |
 | resource.gearDecisions | by_design | 2026-11-10 |  | Owner go only; stays 0 by design |
 | resource.pointsDecisions | by_design | 2026-11-19 |  | Owner go only (product decision, not a defect); stays 0 by design |
 | respec.driver | by_design | 2026-12-04 |  | go test -p 1 ./internal/bot ./internal/leveler ./internal/d2dctl ./cmd/d2bot green; docs/probes/respec-verb-2026-12-04.md readbacks match the model (skill and stat points, token word); one lab run on a played-clone hero (not CHEATED) with the chore on a locked Sorceress fire build; SME review of the respend pool; owner go |
@@ -52,7 +53,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-8 Fork and upstream sync | 40 | 20 | 0 | 0 | 2 | 0 | 18 | 50% | 2026-12-19 | 66 | TASK-75132 dxshipcheck, TASK-75123 dxwirepin2, TASK-75124 dxwirepin3 |
 | m-12 Sandboxes and autodeploy | 32 | 26 | 0 | 0 | 2 | 0 | 4 | 81% | 2026-12-19 | 11 | TASK-998 flipwave2, TASK-75166 shipwire, TASK-75167 d2botsock |
 | m-14 Proving Ground and lab | 178 | 127 | 2 | 0 | 32 | 0 | 15 | 71% | 2026-12-19 | 55 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74614 earnedfixes |
-| m-21 Bot core and arbiter | 217 | 128 | 1 | 1 | 75 | 0 | 9 | 59% | 2026-12-19 | 50 | TASK-75060 readlean, TASK-75149 retrycaplab, TASK-973 arbmig |
+| m-21 Bot core and arbiter | 217 | 128 | 1 | 1 | 75 | 0 | 9 | 59% | 2026-12-19 | 47 | TASK-75060 readlean, TASK-75149 retrycaplab, TASK-973 arbmig |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
 | m-23 Lab ops and tooling | 81 | 54 | 0 | 0 | 21 | 0 | 6 | 67% | 2026-12-19 | 16 | TASK-75045 d2botreprof, TASK-75150 lanetag, TASK-75151 laneworker |
 | m-24 Research and reviews | 103 | 88 | 0 | 0 | 13 | 0 | 1 | 85% | 2026-12-19 | 7 | TASK-75146 dxreframe |

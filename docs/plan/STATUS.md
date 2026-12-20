@@ -192,7 +192,7 @@
 | itematpin | proposed | - | `internal/d2dctl/journal.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
-| retrycaplab | queued | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
+| retrycaplab | queued | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go`<br>`internal/env/tuning_quests.go`<br>`docs/knobs.md`<br>`data/darklaunch/quests.autoRetryNoCap.json`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard_test.go`<br>`release/gates.json` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | laneworker | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
 | drvspike | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dctl/client_test.go`<br>`internal/d2dinput/pacer.go`<br>`internal/d2dinput/pacer_test.go`<br>`docs/probes/drvspike.md` | - |
@@ -263,14 +263,14 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 5baf78712 12-19 19:55 `Merge agent/retrycaplab: Merge branch 'main' into retrycaplab` (retrycaplab)
+- d30d6e364 12-19 19:53 `Merge branch 'main' into retrycaplab` (-)
+- 784e991f1 12-19 19:37 `Merge branch 'main' into retrycaplab` (-)
 - 5b3d8647b 12-19 19:37 `Merge agent/drvproto: Merge branch 'main' into drvproto` (drvproto)
 - 9cba805e1 12-19 19:36 `Merge branch 'main' into drvproto` (-)
+- e33659502 12-19 19:19 `Merge branch 'main' into retrycaplab` (-)
 - 2633118eb 12-19 19:19 `Merge agent/t6stretch3: Merge branch 'main' into t6stretch3` (t6stretch3)
 - 15dc784d7 12-19 19:18 `Merge branch 'main' into t6stretch3` (-)
+- f6e6ddf2b 12-19 19:01 `Merge branch 'main' into retrycaplab` (-)
 - e67dadb8c 12-19 19:01 `Merge agent/pgclass: Merge branch 'main' into pgclass` (pgclass)
-- 8f1b32dec 12-19 19:00 `Merge branch 'main' into pgclass` (-)
-- b78c3ecc8 12-19 18:43 `Merge agent/t6stretch2: Merge branch 'main' into t6stretch2` (t6stretch2)
-- b22d6c772 12-19 18:42 `Merge branch 'main' into t6stretch2` (-)
-- 8e7e5eacf 12-19 18:25 `Merge agent/board-1219n: board: shipwire, d2botsock, tsdocs cards` (board-1219n)
-- 6ff44cf58 12-19 17:05 `Merge agent/board-1219l: board: waitpoll, yieldclock, featsread cards` (board-1219l)
 <!-- statusgen:end -->
