@@ -1,47 +1,63 @@
-# ScenarioRunner issue draft: a headless, tick-stepped runner and what it reproduces
+# ScenarioRunner: PR body material (determinism evidence, smallest honest claim)
 
-> status: DRAFT, not posted, owner approves first (card srfinish, TASK-75109, 2026-12-19). Scope follows the Opus review in [../probes/sr-p5-opus-review.md](../probes/sr-p5-opus-review.md) section "What a one-page upstream issue may claim". Nothing is posted to GitHub until the owner says so.
+> status: DRAFT, PR body material, NOT posted, owner approves first. Rewritten 2026-12-20 (card srclaims, TASK-75176) after the Fable review [../probes/sr-fable-review-2026-12-20.md](../probes/sr-fable-review-2026-12-20.md) (sections 0 to 3 and "The smallest honest claim"). Owner decision 2026-12-20: no upstream issue, "we will just PR when ready". Nothing is posted to GitHub; the PR text below is for the day a PR is opened. The first review is [../probes/sr-p5-opus-review.md](../probes/sr-p5-opus-review.md). The previous issue draft is replaced by this file.
 
-Tags below: V = checked, with the record named.
+Tags: V = checked, record named. S = read in a record or in code, not re-checked. U = not checked.
 
-## Title (proposed)
+## PR body (proposed text)
 
-Headless scenario runner: byte-identical event logs and state hashes on repeated runs
+We took `tests/game/test_world_determinism.cpp` (same `state_hash`, same command chooser) and ran it on upstream main at `d4533c915` as five separate processes at once, 1,000 ticks, arriving in three other levels on the way. All five per-tick hash streams were byte-equal, in four rounds; another seed gave another stream. So the in-process result of that test also held across processes and level changes, for the fields that hash covers, on one Linux host and one build. (V: [sr-p1a-kill-test-2026-12-17.md](../probes/sr-p1a-kill-test-2026-12-17.md))
 
-## Body (proposed text)
+On a fork (upstream main of that date merged with our own changes, so not your engine as it is), a file-driven runner with a wider hash and an event log gave the same result for two Act 1 scenarios of 3,300 ticks, again on a second day. (V: [sr-p5-proof.md](../probes/sr-p5-proof.md) T2, [sr-p5-t4-day2.md](../probes/sr-p5-t4-day2.md); the second day was one boot of the same host and the same binaries.)
 
-We built a headless, tick-stepped scenario runner on a fork of this project (no wall-clock read in the stepping path) to check how repeatable the simulation is. In our runs it gave byte-identical event logs and state hashes, field by field (FNV-1a 64 plus sha256 over a named set of fields, a named exclusion list, and a rounded column equal to the test's own function), in these cases:
+What the runner is, stated without more than is true: the runner library includes no clock, thread or socket header, and a test checks that. In the headless app the frame clock is replaced by a stepping source; audio, camera and frame timing still read the wall clock, and the state journal masks the tokens that depend on it. The game library itself uses threads for level builds.
 
-1. One scenario run twice in one process, with the heap shifted and the clock origin moved (a second run starts with a different clock origin).
-2. Five separate processes at once, with address randomisation on, different priorities, and one pinned to a core.
-3. The same in the headless app (the scenario file run through the app with dummy video and audio).
+The wider hash does not cover everything. The members it leaves out are listed below as gaps, not as choices. The list is documented in the private fork only; it is pasted here so a reader can see it.
 
-Controls behave as they should: a different map seed, a different rng seed, or one changed setup value differs from the first tick; a command moved by one tick differs at exactly that tick.
+Not shown: other hosts or compilers, other acts or classes, a memory checker, the windowed app, anything driven by a client or a bot, the engine of your main as it is beyond the 1,000-tick test above.
 
-Scope, stated plainly:
-- Two Act 1 scenarios of 3,300 ticks each (one with a level change and a return, one with missiles, kills and drops), checkpoints every 25 ticks.
-- One host, one compiler build. The same results were seen again on a second day (2026-12-18 and 2026-12-19).
-- "Identical" means identical on the hashed fields. Some members of the world state are outside the hash on purpose (for example the quest records beyond Act 1); the exclusion list is documented.
+### Hash not-covered list (GAPS, not choices)
 
-What this does not show: other hosts or compilers, other acts or classes, a memory-checker pass, or anything about long, bot-driven runs.
+Known members outside the state hash on the fork's wider hash. V = the list is in [sr-p3b-hashfix.md](../probes/sr-p3b-hashfix.md) "Left (honest list)"; S for the `lay` fields, from [sr-r3-levels.md](../probes/sr-r3-levels.md) (the file names them, none is on the "Left" list).
 
-Happy to share the scenario format, the runner and the comparison scripts if useful, and to open a PR for whatever part you would want.
-
-## Evidence behind each line (kept out of the issue)
-
-| Line | Record |
+| Group | Members |
 |---|---|
-| in-process twice, heap shifted, clock moved | sr-p5-proof.md T1 (V) |
-| five processes at once, priorities, pinned | sr-p5-proof.md T2 (V) |
-| same in the headless app | sr-p5-proof.md T5 (V) |
-| controls, exact first differing tick | sr-p5-proof.md T3 (V) |
-| second day | sr-p5-t4-day2.md (V, green; session tier ran 3 processes, not 5) |
-| hashed fields only | sr-p3b-hashfix.md "Left" list, Opus review (V) |
+| Quest records | the 22 other quest records of `World` (radament .. eve, tainted .. tombs) |
+| Monster and missile | `Missile::src`, `Monster::stats`, `Monster::npc`, `Monster::props`, the `HitRecords` blows (only their keys are hashed) |
+| Pets, hooks | `hook_filing`, `Pet::seq`, `merc_seq` (pointers) |
+| `World::Player` | `talking`, `hostile_at`, `relations`, `body`, `raising`, `right_before`, `kept_left`, `kept_right`, `portal_pair`, `had_gidbinn`, `greeted`, `returning`, `store`, `tomes` |
+| `World` and others | `World::day`, `doors_laid`, `wanted_near`, `objects_inited`, `greeted_with`, `group_last`, `announced`, `Fight::area_seen`, `pending`, `Spawning::marker_records` |
+| Level layout (`lay` fields, by level id) | `lays`, `laid_up`, `tile_walk`, `laid`, `room1_seeds`, `unit_rooms`; only a debug `lay=` digest covers them, not the state hash |
+| Config | the switches (`autoloot_gold`, `direct_casts`, ...) are not written once in the hash header |
+
+Consequence: "identical" here means identical on the hashed fields. Whether each uncovered member is empty, recomputed between ticks, or carries state is U. A scenario that leaves Act 1 needs the quest records in the hash first.
+
+## Evidence behind each line (kept out of the PR body)
+
+| Line | Tag | Record |
+|---|---|---|
+| upstream `d4533c915`, five processes, 1,000 ticks, three `arrive()` calls, four rounds, equal streams | V | sr-p1a-kill-test-2026-12-17.md (one round plus three repeats on upstream) |
+| another seed differs | V | same record (seeds 4661 and 4662; an early control that did not reach the hash was caught and fixed) |
+| address randomisation setting for that run | U | not recorded for P1a; 2 on the same host a day later (Fable review F1) |
+| fork run, two Act 1 scenarios of 3,300 ticks, five processes equal | V | sr-p5-proof.md T2 (recomputed in the Fable review section 0) |
+| second day | V | sr-p5-t4-day2.md (green; the session tier ran 3 processes, not 5; same boot of the host) |
+| runner library has no clock, thread or socket header, a test checks it | S | include check over nine runner files (Fable review D1; sr-p2-loader) |
+| headless app: stepping source for the frame clock; audio, camera, frame timing on the wall | S | sr-p1b-clock; `internal/d2dctl/journal.go` masks `sfx=`, `music_old=`, `cam=`; T5 stderr holds wall-timed `slow frame` lines (V in the Fable review) |
+| level builds use threads | S | sr-p2-loader |
+| not-covered list | V / S | sr-p3b-hashfix.md "Left"; sr-r3-levels.md (`lay` fields) |
+| scenarios hold about 1,000 ticks of activity inside 3,300 | V | Fable review D9: 61 of 70 p5b and 42 of 51 p5a events fall before tick 1000; every p5b hit kills |
+| fork branches not joined (`scenario-runner`, `sr-sessiontick`, `sr-r3-levels`) | V | Fable review section 2 |
 
 ## Left out on purpose
 
-T6 and the bot, memory-checker cleanliness (T7 is partial: only heap-fill and stack-fill substitutes), cross-host or cross-compiler, session hash equal to world hash (it is not), fork commit ids, the lab, `-ignore state`, the word "deterministic" without the scope.
+- "No wall-clock read" and "the same in the headless app": both over-claimed (Fable review F2); replaced by the true sentence above.
+- Case "twice in one process, heap shifted, clock origin moved" as our result: it is the method of the maintainer's own test (`docs/design/determinism.md`). Ours is only the length, the level change and the wider hash.
+- The stretched T6 and the bot: not green on any commit, one seed, no run on main (Fable review F5).
+- Memory-checker cleanliness (T7 is partial), cross-host or cross-compiler, session hash equal to world hash (it is not), fork commit ids, the lab, `-ignore state`, the word "deterministic" without the scope.
+- The offer of a JSON scenario file as the PR: the maintainer's outline asks for C++ tests first (Fable review section 2); decide the shape when the PR is cut.
 
-## Before posting
+## Internal only (do not put in the PR body)
 
-Owner reads and approves. Pick the target repository and whether it is an issue or a discussion. Check the text with `go run ./cmd/leakcheck -mode fail`-style eyes: no hostnames, paths or names.
+- Merged pull requests #1142 and #1143 (2026-12-18, both used the runner as a gate) say "Nothing else moved" was checked with the scenario runner, and one says "per-section state hashes of the whole game". The hash does not cover the whole game (the list above). S: read-only GET in the Fable review F4. The PR body must not repeat "whole game". The owner decides whether to correct those two texts; a comment on them needs the owner's go. This card does not edit or comment on them.
+- Upstream main has moved since the base (`d4533c915` of 2026-12-17 against `e803e663a2` of 2026-12-20, Fable review). Re-run the five-process test on current main before opening a PR (U: not done).
+- Before posting: owner reads and approves; choose the target repository; `go run ./cmd/leakcheck -mode fail` clean (no hostnames, paths or names).
