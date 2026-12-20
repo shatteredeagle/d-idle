@@ -1,10 +1,11 @@
 ---
 id: TASK-75162
 title: 'yieldclock: the pack-yield refusal hold runs on the virtual clock'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T21:57:00Z'
+updated_date: '2026-12-20T03:20:00Z'
 labels:
   - bot
   - bot-fix
