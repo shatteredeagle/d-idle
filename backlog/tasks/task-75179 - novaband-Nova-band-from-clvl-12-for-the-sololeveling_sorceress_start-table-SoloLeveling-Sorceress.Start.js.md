@@ -14,7 +14,7 @@ dependencies: []
 priority: medium
 ordinal: 69097000
 card: "novaband"
-branch: agent/board-1220d
+branch: agent/novaband
 lane: next
 ship: on
 evidence: "go test -count=1 -p 1 ./internal/combat ./internal/plandata ./internal/agency ./internal/bot ok; Andariel lowest lifePct per attempt (baseline RK6172C: 100 in about 20 of 44 runs, best 66) and 'combat out of mana: backing off' per attempt (baseline 0-221)"
