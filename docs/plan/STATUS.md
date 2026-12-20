@@ -201,6 +201,7 @@
 | act2quests | proposed | - | `tools/provingground/scenarios/act2quests.json`<br>`data/seeds/heldout.d/act2quests.json`<br>`tools/provingground/golden` | - |
 | act2merc | proposed | - | `docs/research/act2quests-merc-2026-12-20.md` | - |
 | mainred1220 | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene_statusdiff.py`<br>`tools/backlog/status.py`<br>`tools/backlog/test_status_abbrev.py` | - |
+| bosstriplog | proposed | - | `internal/bot/goal.go`<br>`internal/bot/goal_bossgold_test.go`<br>`internal/bot/runner.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -257,6 +258,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- c37275e4cd 12-20 18:00 `Merge agent/bosstriplog: Merge branch 'main' into bosstriplog` (bosstriplog)
+- 203b7b0965 12-20 17:57 `Merge branch 'main' into bosstriplog` (-)
 - a9d3f0933f 12-20 17:44 `Merge agent/audits1220: Merge branch 'main' into audits1220` (audits1220)
 - a0b0a20c94 12-20 17:42 `Merge branch 'main' into audits1220` (-)
 - c62a324a59 12-20 17:32 `Merge agent/genparity: Merge branch 'main' into genparity` (genparity)
@@ -265,6 +268,4 @@
 - a7e29079dc 12-20 17:05 `Merge agent/drinkgate: Merge branch 'main' into drinkgate` (drinkgate)
 - 6ab1667b66 12-20 17:03 `Merge branch 'main' into bossgoldgate` (-)
 - 63c4018def 12-20 17:03 `Merge branch 'main' into drinkgate` (-)
-- 9312f76683 12-20 16:52 `Merge agent/tpbuyfirst: Merge branch 'main' into tpbuyfirst` (tpbuyfirst)
-- 1871fe962d 12-20 16:50 `Merge branch 'main' into tpbuyfirst` (-)
 <!-- statusgen:end -->

@@ -332,7 +332,9 @@ internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
 internal/bot/  credit-runner  mercplayer
 internal/bot/  credit-runner  portalfix
+internal/bot/goal.go  credit-runner  bosstriplog
 internal/bot/goal.go  credit-runner  cainfix4
+internal/bot/goal_bossgold_test.go  credit-runner  bosstriplog
 internal/bot/loop.go  credit-runner  guardreg
 internal/bot/loop.go  credit-runner  replanboard
 internal/bot/loop.go  credit-runner  stage2
@@ -348,6 +350,7 @@ internal/bot/respecdriver_test.go  credit-runner  respecdriver
 internal/bot/respecdriver_wire.go  credit-runner  respecwire
 internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
+internal/bot/runner.go  credit-runner  bosstriplog
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
 internal/bot/townloop.go  credit-runner  stage2
