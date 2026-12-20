@@ -1,7 +1,7 @@
 ---
 id: TASK-75183
 title: 'audits1220: Act 2 and Act 1 class readiness audit docs (12 read-only reports)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-20T19:27:00Z'
@@ -17,9 +17,9 @@ ordinal: 69101000
 card: "audits1220"
 branch: agent/audits1220
 lane: next
-verified: U
-result: "twelve audit docs merged; docs only, not verified live (read-only analysis, no runs)"
-evidence: "docs/probes/act2-*-2026-12-20.md, paladin-act2-*, act1-ready-*; cherry-picked from agent/act2status, act2code, act2lab, act2data, palbuild2, palcode2, ready-amazon, ready-assassin, ready-barbarian, ready-druid, ready-necro"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): read-only audit docs on main; nothing to run. Original result: twelve audit docs merged; docs only, not verified live (read-only analysis, no runs)"
+evidence: "docs/probes/act2-*-2026-12-20.md, paladin-act2-*, act1-ready-*; cherry-picked from agent/act2status, act2code, act2lab, act2data, palbuild2, palcode2, ready-amazon, ready-assassin, ready-barbarian, ready-druid, ready-necro; cleanup 2026-12-20: the twelve act1-ready-* and act2-* audit docs under docs/probes/ present on origin/main (checked 2026-12-20); merge a9d3f0933f (agent/audits1220)"
 owns:
   - "docs/probes/act1-ready-amazon-2026-12-20.md"
   - "docs/probes/act1-ready-assassin-2026-12-20.md"

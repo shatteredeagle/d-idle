@@ -3,7 +3,7 @@ id: TASK-75101
 title: >-
   andyretry: why the Sorceress retries Andariel every few game minutes without
   getting her below 50%
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T00:30:00Z'
@@ -19,13 +19,13 @@ ordinal: 69031000
 card: "andyretry"
 branch: agent/andyretry
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/probes/andariel-retry-2026-12-18.md"
 exclusive: []
 contracts: []
-result: "docs/probes/andariel-retry-2026-12-18.md: the retry loop is the scenario stand-in player re-tapping Start (taps bypass the act gate, time re-arm every 3600 s) plus three portal trips per start; 0 kills in 86 visits (22 at clvl 18); recommendation: gate the re-tap on a state change (card text in the doc). Docs only, not verified live."
-evidence: "read-only greps of the lab run dir: grep boss run / boss decision / act gate / minute / taps.log per arm; zstd -dc stream of the two control rows; no tests (docs only)"
+result: "Closed 2026-12-20 (cleanup TASK-75229): read-only analysis doc on main; its recommendation (gate the retry loop) is carried by the separate retry cards retrycaplab 75149 and bosstry 75158. Original result: docs/probes/andariel-retry-2026-12-18.md: the retry loop is the scenario stand-in player re-tapping Start (taps bypass the act gate, time re-arm every 3600 s) plus three portal trips per start; 0 kills in 86 visits (22 at clvl 18); recommendation: gate the re-tap on a state change (card text in the doc). Docs only, not verified live."
+evidence: "read-only greps of the lab run dir: grep boss run / boss decision / act gate / minute / taps.log per arm; zstd -dc stream of the two control rows; no tests (docs only); cleanup 2026-12-20: docs/probes/andariel-retry-2026-12-18.md present on origin/main (checked 2026-12-20); merge e96166797c (agent/andyretry)"
 ---
 
 ## Description

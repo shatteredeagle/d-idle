@@ -1,7 +1,7 @@
 ---
 id: TASK-75049
 title: 'fbsafety: C: combat and safety decisions'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T14:41:00Z'
@@ -17,9 +17,9 @@ ordinal: 69014000
 card: "fbsafety"
 branch: agent/fbsafety
 lane: now
-verified: U
-result: "merged, not verified live; review only: ranked design critique of the safety layer (top 5), per-build data table, measurements and seven proposed cards as text in docs/probes/fable-review-fbsafety-2026-12-18.md"
-evidence: "code reads of internal/combat (safety, crowd, castguard, danger, potioneffect, mercfield, arrival, fighter, fight), internal/resource/castguard.go, internal/bot (loop, failfight, earlyexit, safetylat, routeguard); grep -n marker extraction and a scratch count over ten Sorceress bot.logs of night-2026-12-18 (GK, GK2-4, GS, GL1, GL2: 445 deaths, 1415 portal decisions); git merge-base --is-ancestor for the pin; no run, no game"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): review report only; on main, no behaviour to check live (its findings became cards such as leavetime 75096, guardone 75087). Original result: merged, not verified live; review only: ranked design critique of the safety layer (top 5), per-build data table, measurements and seven proposed cards as text in docs/probes/fable-review-fbsafety-2026-12-18.md"
+evidence: "code reads of internal/combat (safety, crowd, castguard, danger, potioneffect, mercfield, arrival, fighter, fight), internal/resource/castguard.go, internal/bot (loop, failfight, earlyexit, safetylat, routeguard); grep -n marker extraction and a scratch count over ten Sorceress bot.logs of night-2026-12-18 (GK, GK2-4, GS, GL1, GL2: 445 deaths, 1415 portal decisions); git merge-base --is-ancestor for the pin; no run, no game; cleanup 2026-12-20: docs/probes/fable-review-fbsafety-2026-12-18.md present on origin/main (checked 2026-12-20); merge 8916c865a5 (agent/fbsafety)"
 owns:
   - "docs/probes/fable-review-fbsafety-2026-12-18.md"
 exclusive: []

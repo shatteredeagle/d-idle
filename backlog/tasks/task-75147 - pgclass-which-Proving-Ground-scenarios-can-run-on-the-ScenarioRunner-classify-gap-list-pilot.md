@@ -3,7 +3,7 @@ id: TASK-75147
 title: >-
   pgclass: which Proving Ground scenarios can run on the ScenarioRunner
   (classify, gap list, pilot)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:52:00Z'
@@ -19,9 +19,9 @@ ordinal: 69074000
 card: "pgclass"
 branch: agent/pgclass
 lane: next
-verified: U
-result: "A 3, B 398, C 16 of 417 rows (rule and table in docs/research/pg-runner-classification-2026-12-19.md). Pilot: path 1 (PG) GREEN for 6 cain rows; path 2 (runner session tier, no bot) reproduces cain.report, not cain.read (cause U). Lab evidence, not earned; merged, not verified live."
-evidence: "tools/provingground/run.sh -id <row> -class Sorceress -seed 11 on the lab d2d line build; d2d --scenario with devctl on the sessiontick fork build 63100bb9e; classification script over tools/provingground/scenarios/*.json"
+verified: offline
+result: "Closed 2026-12-20 (cleanup TASK-75229): classification doc and pilot (6 cain rows GREEN on path 1) are the deliverable; lab evidence, not earned, as the result already says. Original result: A 3, B 398, C 16 of 417 rows (rule and table in docs/research/pg-runner-classification-2026-12-19.md). Pilot: path 1 (PG) GREEN for 6 cain rows; path 2 (runner session tier, no bot) reproduces cain.report, not cain.read (cause U). Lab evidence, not earned; merged, not verified live."
+evidence: "tools/provingground/run.sh -id <row> -class Sorceress -seed 11 on the lab d2d line build; d2d --scenario with devctl on the sessiontick fork build 63100bb9e; classification script over tools/provingground/scenarios/*.json; cleanup 2026-12-20: docs/research/pg-runner-classification-2026-12-19.md present on origin/main (checked 2026-12-20); merge e67dadb8cd (agent/pgclass)"
 owns:
   - "docs/research/pg-runner-classification-2026-12-19.md"
 exclusive: []
