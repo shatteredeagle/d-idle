@@ -389,3 +389,29 @@ func TestHoldTripForReward(t *testing.T) {
 		t.Fatal("the hold resets when the reward is taken")
 	}
 }
+
+// Card retrycaplab: the knob quests.autoRetryNoCap reaches the board's retry rule through autoInput. The rule itself
+// is tested on both builds in internal/questboard (TestReadyBossRetryCapOverride); autoInput reads no class.
+func TestAutoInputNoRetryCap(t *testing.T) {
+	g, _ := boardRig(t, true)
+	snap, err := g.w.snapshot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if g.r.autoInput(snap).NoRetryCap {
+		t.Fatal("default must keep the cap")
+	}
+	for _, k := range env.Knobs() {
+		if k.Key == "quests.autoRetryNoCap" {
+			if k.Default != 0 || !strings.Contains(k.Desc, "[dark-launch]") {
+				t.Fatalf("knob %+v", k)
+			}
+			if err := SetKnob(g.r.e.Tune, k, 1); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if !g.r.autoInput(snap).NoRetryCap {
+		t.Fatal("knob on must lift the cap")
+	}
+}

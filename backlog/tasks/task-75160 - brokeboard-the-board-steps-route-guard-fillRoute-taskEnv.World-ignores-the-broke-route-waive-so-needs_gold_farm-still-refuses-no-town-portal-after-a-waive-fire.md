@@ -17,8 +17,6 @@ card: "brokeboard"
 branch: agent/brokeboard
 lane: next
 verified: U
-result: "merged, not verified live: fillRoute now takes the waived portal fact (routeHasTP, shared with guardWorld) for the route and fort verdicts; World.HasTP unchanged; test TestBrokeWaiveReachesBoardStep (Paladin, Sorceress) fails without the fix"
-evidence: "go test -p 1 -run Broke ./internal/bot; AC1 by reading task.go World to fillRoute to gate.go fieldReady; AC4 needs the lab replay (seed 6186)"
 owns:
   - "internal/bot/routeguard.go"
   - "internal/bot/routeguard_test.go"
@@ -26,6 +24,8 @@ owns:
   - "internal/bot/task_test.go"
 exclusive: []
 contracts: []
+result: "merged, not verified live: fillRoute now takes the waived portal fact (routeHasTP, shared with guardWorld) for the route and fort verdicts; World.HasTP unchanged; test TestBrokeWaiveReachesBoardStep (Paladin, Sorceress) fails without the fix"
+evidence: "go test -p 1 -run Broke ./internal/bot; AC1 by reading task.go World to fillRoute to gate.go fieldReady; AC4 needs the lab replay (seed 6186)"
 ---
 
 ## Description
