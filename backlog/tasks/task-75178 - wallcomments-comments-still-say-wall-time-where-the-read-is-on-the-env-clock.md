@@ -1,10 +1,11 @@
 ---
 id: TASK-75178
 title: 'wallcomments: comments still say wall time where the read is on the env clock'
-status: Proposed
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T16:29:00Z'
+updated_date: '2026-12-20T17:08:00Z'
 labels:
   - bot
   - chore
