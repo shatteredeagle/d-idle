@@ -1,7 +1,7 @@
 ---
 id: TASK-44400
 title: 'act3chain: Act 3 chain bot fixes from decomp77 (part pick-up order, Flail radius, Cube from stash, wrong-level object error, Gidbinn to Ormus)'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-12-10T23:00:00Z'
@@ -17,8 +17,9 @@ ordinal: 4440000
 card: "act3chain"
 no_milestone: "bot-only fixes for the Act 3 chain risks that decomp77 ranked; no new feature"
 branch: agent/w-act3chain
-lane: next
+lane: parked
 verified: U
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 chain run: Gidbinn g33, Cube count, pick-up order, named wrong-level error."
 owns:
   - "internal/task/act2.go"
   - "internal/task/act3.go"
@@ -61,3 +62,5 @@ result: "B4: openAndTake picks up first, clicks only when nothing lies there. B3
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule 2026-12-14 freeze). Unfreeze: Paladin green in Act 2, then run an Act 3 chain run: Gidbinn g33, Cube count, pick-up order, named wrong-level error.
