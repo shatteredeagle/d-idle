@@ -1,10 +1,13 @@
 ---
 id: TASK-75171
-title: 'runendfreeze: after the soak stop-rule save no step is issued and shutdown saves nothing twice'
-status: Queued
+title: >-
+  runendfreeze: after the soak stop-rule save no step is issued and shutdown
+  saves nothing twice
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T02:37:00Z'
+updated_date: '2026-12-20T04:31:00Z'
 labels:
   - bot
   - bot-fix
@@ -29,7 +32,6 @@ owns:
   - "internal/d2dinput/pacer_test.go"
 exclusive: []
 contracts: []
-updated_date: '2026-12-20 04:20'
 ---
 
 ## Description

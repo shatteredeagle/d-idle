@@ -270,7 +270,6 @@ docs/probes/checkpoint-live-drill.md  live-agent  ckptlive
 docs/probes/d2bot-cpu-profile-2026-12-18.md  credit-runner  d2botcpu
 docs/probes/d2bot-cpu-reprofile-2026-12-18.md  live-agent  d2botreprof
 docs/probes/detmb-monster-block-r4.md  credit-runner  detmb
-docs/probes/drvspike.md  credit-runner  drvspike
 docs/probes/dx-fkcmdfeed.md  credit-runner  fkcmdfeed
 docs/probes/dx-fkdevctlopt.md  credit-runner  fkdevctlopt
 docs/probes/dx-fkjournal.md  credit-runner  fkjournal
@@ -362,9 +361,7 @@ internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
 internal/combat/mercfield.go  credit-runner  stage2
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
-internal/d2dctl/client.go  credit-runner  drvspike
 internal/d2dctl/client.go  credit-runner  ticksync1
-internal/d2dctl/client_test.go  credit-runner  drvspike
 internal/d2dctl/journal.go  credit-runner  dxhashfirsta
 internal/d2dctl/journal.go  credit-runner  itematpin
 internal/d2dctl/journal.go  credit-runner  journalsock
@@ -377,9 +374,7 @@ internal/d2dctl/verbs.go  credit-runner  readlean
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
 internal/d2dinput/  credit-runner  keytick
-internal/d2dinput/pacer.go  credit-runner  drvspike
 internal/d2dinput/pacer.go  credit-runner  ticksync1
-internal/d2dinput/pacer_test.go  credit-runner  drvspike
 internal/d2dsrc/cursor.go  credit-runner  readlean
 internal/d2dsrc/items.go  credit-runner  readlean
 internal/d2dsrc/readlean_bench_test.go  credit-runner  readlean
