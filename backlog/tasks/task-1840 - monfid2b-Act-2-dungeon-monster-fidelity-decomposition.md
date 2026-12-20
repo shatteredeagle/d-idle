@@ -1,7 +1,7 @@
 ---
 id: TASK-1840
 title: 'monfid2b: Act 2 dungeon monster fidelity, game.exe vs d2d (Sewers to Maggot Lair)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T16:00:00Z'
@@ -17,7 +17,7 @@ card: "monfid2b"
 no_milestone: "part B of the Act 2 fidelity audit (monfid2 line)"
 branch: agent/monfid2b
 lane: next
-verified: U
+verified: offline
 owns:
   - "docs/research/act2-monster-fidelity-b-dungeons-2026-12-05.md"
   - "docs/research/data/act2-b-fidelity-chart.json"
@@ -27,8 +27,8 @@ owns:
   - "tools/emu/mf2b_thinkdiff.py"
   - "tools/emu/mf2b_chart.py"
   - "tools/emu/mf2b_gen.py"
-evidence: "docs only: class list from the patched MPQ tables (D), think text of 21 AIs compared with the head by script (18 identical, 3 renames, V read); no emulator job (daytime); night commands written, not run"
-result: "Trace of 31 Act 2 dungeon ids in 16 family rows (6 MATCH, 1 DEVIATES, 9 UNTESTED), chart data json, one deviation found by reading (Black Locust stamina drain not applied in d2d, game side inferred), ranked top 10 with closing steps, night-run commands. NOT run: any emulator differential (outside the 23:00 to 07:00 EST window), the fork head replay, any live check. No PR candidate."
+evidence: "docs only: class list from the patched MPQ tables (D), think text of 21 AIs compared with the head by script (18 identical, 3 renames, V read); no emulator job (daytime); night commands written, not run the research doc and chart json named in owns exist on main"
+result: "Trace of 31 Act 2 dungeon ids in 16 family rows (6 MATCH, 1 DEVIATES, 9 UNTESTED), chart data json, one deviation found by reading (Black Locust stamina drain not applied in d2d, game side inferred), ranked top 10 with closing steps, night-run commands. NOT run: any emulator differential (outside the 23:00 to 07:00 EST window), the fork head replay, any live check. No PR candidate. Cleanup 2026-12-20: closed as a finished research deliverable (docs and chart json); every row is tagged MATCH/DEVIATES/UNTESTED in the doc and the DEVIATES rows are claims, not verified live; the independent check is the lane-decomp verifier, not this card."
 exclusive: []
 contracts: []
 ---
