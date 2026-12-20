@@ -14,6 +14,9 @@ import (
 // The journal records every command with its tick and a reply digest, skips the health verbs, and takes a checkpoint
 // on the same connection when a step crosses the interval, so two identical runs give byte-identical journals.
 func TestJournalRecordsAndCheckpoints(t *testing.T) {
+	if os.Getenv("D2DCTL_JOURNAL_CHAIN") == "1" {
+		t.Skip("the caller chain names the test call sites, which differ between the two runs by design")
+	}
 	old := d2dctl.CheckpointVerbs
 	d2dctl.CheckpointVerbs = []string{"monsters", "ground"} // the fake has no dump verb
 	t.Cleanup(func() { d2dctl.CheckpointVerbs = old })
@@ -197,5 +200,40 @@ func TestReplyHashMasksStateSfx(t *testing.T) {
 	o2 := &d2dctl.Reply{Lines: []string{"gold=5 sfx=2:0:1/1"}}
 	if d2dctl.ReplyHash(o1) == d2dctl.ReplyHash(o2) {
 		t.Error("non-state reply masked")
+	}
+}
+
+// A failed exchange (the server is gone, as at the end of a game) must journal the same text on two different socket
+// paths: the error text carries the per-run path, the journal must not.
+func TestJournalFailedExchangeHasNoSocketPath(t *testing.T) {
+	var lines [2]string
+	for i := range lines {
+		srv, c := start(t, fake.Options{})
+		path := filepath.Join(t.TempDir(), "a.jnl")
+		if err := c.OpenJournal(path, 0); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := c.Step(ctx(), 1); err != nil {
+			t.Fatal(err)
+		}
+		srv.Close()
+		_, _ = c.Do(ctx(), "state")
+		_ = c.CloseJournal()
+		b, _ := os.ReadFile(path)
+		for _, l := range strings.Split(string(b), "\n") {
+			if strings.Contains(l, "\tstate\t") {
+				lines[i] = l
+			}
+		}
+	}
+	if lines[0] == "" || !strings.Contains(lines[0], "fail:") {
+		t.Fatalf("no failed state record: %q", lines[0])
+	}
+	if strings.Contains(lines[0], ".sock") || strings.Contains(lines[0], "/") && strings.Contains(lines[0], "unix") {
+		t.Fatalf("socket path in the journal: %q", lines[0])
+	}
+	// the call site (last field) is the same code in both runs, so whole lines must agree
+	if lines[0] != lines[1] {
+		t.Fatalf("two socket paths, two digests:\n%s\n%s", lines[0], lines[1])
 	}
 }
