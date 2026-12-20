@@ -33,7 +33,6 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 
 
 <!-- knobdump:begin -->
-
 ### nav.*
 
 | key | default | range | unit | worst (rookie) | readers | what it changes |
@@ -82,6 +81,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | combat.fightRefillN | 4 | 0..16 | potions | 0 | 2 | With no healing or rejuvenation potion in the belt and two or more in the pack, the fight (also where Decide would take a town portal for the empty belt) spends one panel visit shift-clicking up to this many potions into the belt (the belt drinks by hotkey, a pack drink costs about 1.2 s of panel time for one Minor Healing). 0 = drink one from the pack per visit (the old rule). Card potgrade, docs/probes/potgrade-2026-12-06.md. |
 | combat.packDrinkPct | 55 | 0..80 | % | 0 | 2 | Life percent below which a fight drinks a healing potion straight from the pack while the belt holds no healing or rejuvenation potion (the belt refill never runs with a hostile near). 0 = only below combat.drinkRejuvPct (the old window, which a crowd crosses in one tick). Card potsupply, docs/probes/barbarian-andariel-2026-12-05.md. |
 | combat.drinkRejuvBossPct | 50 | 0..70 | % | 0 | 0 | Life percent that triggers a rejuvenation potion in a fight against champions, uniques or bosses (danger 1+); 0 = off. SME advice, EXP. |
+| combat.bossFinishPct | 10 | 0..40 | % | 40 | 0 | While a boss script runs, an emergency town trip (belt out of healing potions) does not cancel it when a unique in range is below this life percent and the hero is at or above combat.potionEmergencyPct: the kill is a few hits away and the boss heals while the hero shops (RN6178: boss under 1 percent cancelled; RN6180: 8 of 21 Andariel attempts ended by a trip). 0 = off. Card bossgoldgate. |
 | combat.championEarlyPct | 10 | 0..25 | pp | 0 | 0 | Percentage points added to the healing potion line and the rejuvenation (boss) line while champions (not bosses) are in range, in Normal below character level 15. Champions have about 3x life and +50% damage. 0 = off. SME rule of thumb, EXP. |
 | combat.portalEarlyPct | 40 | 0..70 | % | 0 | 7 | In a fight (not a staged boss fight) with a town portal scroll, open the town portal below this life percent instead of drinking, down to the leave-game line; an exposed cast still becomes a drink. 0 = off (drink first, the old rule). Card portalearly, docs/probes/deathsum-2026-12-16.md. |
 | combat.leaveTime | 0 | 0..1 | bool | 0 | 2 | [dark-launch] 1 opens the town portal when the hero's life divided by its recent loss rate (the last 3 s) falls below the portal trip time plus a margin (profile safety leaveCastMs and leaveMarginMs; a profile without them is untouched), with a hostile in view, also on a walk; the curse retreat asks the cast guard first and drinks from the pack instead when the cast is exposed. The cast guard waiver is the one of bot.castGuardMode 3. 0 = the life percent lines alone (card leavetime, docs/probes/fable-review-fbsafety-2026-12-18.md finding 1). |
@@ -560,7 +560,7 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 | resource.mercDeadPack | 2 | 1..6 | count | 6 | 1 | Hostiles at which a fight is left once the merc is dead. |
 | resource.fleeLifePct | 50 | 30..80 | % | 30 | 1 | Life percent below which a character with no healing potion and no portal breaks away from hostiles instead of trading blows. |
 | resource.kitTPGold | 100 | 50..200 | gold | 50 | 15 | Price of one town portal scroll, for the minimal-kit cost. |
-| resource.kitPotionGold | 30 | 20..100 | gold | 20 | 16 | Price of the cheapest healing potion, for the minimal-kit cost. |
+| resource.kitPotionGold | 30 | 20..100 | gold | 20 | 17 | Price of the cheapest healing potion, for the minimal-kit cost. |
 | resource.povertyMargin | 60 | 0..300 | gold | 0 | 1 | Gold above the minimal kit cost at which poverty mode ends. |
 | resource.retreatBelt | 0 | 0..3 | count | 0 | 2 | In a fight with life under the drink line and at most this many healing potions left, leave (portal, or walk home near town) instead of drinking. 0 = off. |
 | resource.retreatCountPack | 1 | 0..1 | 0/1 | 0 | 1 | 1 = spare healing/rejuvenation potions in the backpack (up to the free belt slots) count towards retreatBelt, so a full pack does not trigger a retreat; 0 = belt only. |
@@ -697,6 +697,8 @@ Notes on defaults that are switches: `combat.missileDodge` default 0 (U, off unt
 |---|---|---|---|---|---|---|
 | leveler.gearScore | 0 | 0..1 | bool | 0 | 1 | 0 (default): the leveler's equip and shop steps rate items with leveler.scoreOf. 1: they rate worn and pack items (and vendor stock) with internal/gearscore, a resist-capped weighted sum whose weights are data (weights.json), measured against the hero's resists without the replaced piece. Opt-in experiment (card slgear), documented in docs/gear-score-equip.md; applies only where the bot decides gear (resource.gearDecisions 1). Not a dark-launch row: default stays 0 and it is not a feature rollout. |
 | leveler.farmSchedule | 1 | 0..1 | bool | 1 | 1 | 1 (default): a class whose level plan v3 row is not active (the default Sorceress) farms Act 1 by the level banded schedule internal/plandata/farmband.json (measured XP: Catacombs from clvl 13 to 21 instead of Burial Grounds, Stony Field, Black Marsh, Dark Wood and Cold Plains); Act 2 and later rows stay as in progression-normal.json. 0 keeps progression-normal.json for Act 1 too. Classes with an active v3 plan are never changed. Card farmsched, docs/research/farm-schedule-2026-12-05.md. |
+
+Fields without a knob entry:
 <!-- knobdump:end -->
 
 ### Fields without a Knob entry (V)
