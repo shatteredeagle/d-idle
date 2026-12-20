@@ -198,6 +198,9 @@
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
 | forkgap | proposed | - | `docs/research/fork-upstream-gap-2026-12-19.md` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
+| srclaims | proposed | - | `docs/upstream/scenariorunner-issue-draft.md` | - |
+| t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |
+| wallcomments | proposed | - | `internal/d2denv/env.go`<br>`internal/d2denv/linkguard.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -254,6 +257,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3cf23bcdf 12-20 11:36 `Merge agent/board-1220b: Merge branch 'main' into board-1220b` (board-1220b)
+- 7a518c00f 12-20 11:34 `Merge branch 'main' into board-1220b` (-)
 - fb3c169d6 12-20 11:29 `Merge agent/forkgap: Merge branch 'main' into forkgap` (forkgap)
 - a10426134 12-20 11:28 `Merge branch 'main' into forkgap` (-)
 - 941177ade 12-20 11:20 `Merge agent/fbsr2: fbsr2: card for the second review` (fbsr2)
@@ -262,6 +267,4 @@
 - 296bd669e 12-20 01:18 `Merge agent/laneworker: laneworker: supervise.sh worker / worker-done (tab per card in the lane space)` (laneworker)
 - 870c12f57 12-20 01:13 `Merge remote-tracking branch 'origin/main' into agent/laneworker` (-)
 - 875995a5e 12-20 00:36 `Merge branch 'main' into brokefarm` (-)
-- 94c7afea4 12-20 00:28 `Merge agent/lanetag: Merge branch 'main' into lanetag` (lanetag)
-- df671277e 12-20 00:27 `Merge branch 'main' into lanetag` (-)
 <!-- statusgen:end -->

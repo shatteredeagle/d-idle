@@ -297,6 +297,7 @@ docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
 docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
+docs/probes/sr-p5-t6-stretch5.md  credit-runner  t6stretch5
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/test-characters.md  credit-runner  earnedandy
@@ -325,6 +326,7 @@ docs/standalone-windows.md  credit-runner  bundleuserdir
 docs/t0-variants.md  credit-runner  qdensity
 docs/ui-build.md  credit-runner  uisdk
 docs/ui/redesign-2026-11-14/stash-anywhere.md  credit-runner  stashany
+docs/upstream/scenariorunner-issue-draft.md  credit-runner  srclaims
 internal/apppreset/  credit-runner  mercplayer
 internal/automation/  credit-runner  mercplayer
 internal/boss  credit-runner  stage2
@@ -374,8 +376,10 @@ internal/d2dctl/respec.go  credit-runner  respecdriver
 internal/d2dctl/respec_test.go  credit-runner  respecdriver
 internal/d2dctl/testdata/respec_stats_reply.txt  credit-runner  respecdriver
 internal/d2dctl/verbs.go  credit-runner  readlean
+internal/d2denv/env.go  credit-runner  wallcomments
 internal/d2denv/freeze.go  credit-runner  dxpausemenu
 internal/d2denv/freeze_test.go  credit-runner  dxpausemenu
+internal/d2denv/linkguard.go  credit-runner  wallcomments
 internal/d2dinput/  credit-runner  keytick
 internal/d2dinput/pacer.go  credit-runner  ticksync1
 internal/d2dsrc/cursor.go  credit-runner  readlean
