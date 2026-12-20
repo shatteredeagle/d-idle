@@ -1,10 +1,13 @@
 ---
 id: TASK-75152
-title: 'lanewatch: a watcher that tells the owner when a lane session stops, plus a worktree check before launch'
-status: Proposed
+title: >-
+  lanewatch: a watcher that tells the owner when a lane session stops, plus a
+  worktree check before launch
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-19T19:49:00Z'
+updated_date: '2026-12-20T05:04:00Z'
 labels:
   - ops
   - feature

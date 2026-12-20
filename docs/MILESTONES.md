@@ -56,7 +56,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 | m-15 Town and economy | 72 | 48 | 0 | 0 | 13 | 0 | 7 | 67% | 2026-12-19 | 22 | TASK-757 town5, TASK-972 townflip, TASK-763 town10 |
 | m-21 Bot core and arbiter | 217 | 128 | 1 | 0 | 78 | 0 | 7 | 59% | 2026-12-19 | 41 | TASK-75060 readlean, TASK-973 arbmig, TASK-2025 evademask |
 | m-22 Agency, ladder and epics | 56 | 27 | 0 | 0 | 7 | 0 | 17 | 48% | 2026-12-19 | 114 | TASK-75102 tapgate, TASK-936 epic-act1, TASK-937 epic-act2 |
-| m-23 Lab ops and tooling | 82 | 54 | 0 | 0 | 21 | 0 | 7 | 66% | 2026-12-19 | 16 | TASK-75045 d2botreprof, TASK-75150 lanetag, TASK-75151 laneworker |
+| m-23 Lab ops and tooling | 82 | 54 | 0 | 0 | 22 | 0 | 6 | 66% | 2026-12-19 | 16 | TASK-75045 d2botreprof, TASK-75150 lanetag, TASK-75151 laneworker |
 | m-24 Research and reviews | 103 | 88 | 0 | 0 | 13 | 0 | 1 | 85% | 2026-12-19 | 7 | TASK-75146 dxreframe |
 | (none) no milestone | 1197 | 704 | 4 | 0 | 414 | 0 | 75 | 59% | 2026-12-18 | 209 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-10 Backlog and merge tooling | 106 | 79 | 0 | 0 | 21 | 0 | 6 | 75% | 2026-12-18 | 17 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
