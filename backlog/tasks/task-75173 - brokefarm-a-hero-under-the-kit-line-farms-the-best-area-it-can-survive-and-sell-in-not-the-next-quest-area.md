@@ -19,13 +19,16 @@ lane: next
 ship: on
 evidence: "go test -count=1 -p 1 ./internal/admit ./internal/bot (TestBrokeWaivedHeroIsRefusedTheCatacombsAndMayFarm, TestCatacombsRowAdmitsAFitHero, TestBrokeWaivedHeroFarmsAFieldNotTheQuestArea, TestBestFarmPicksTheRichestOpenArea); live: 'route waive fire' lines followed by 'character died' in an area whose admit floor needs the kit (target: none); 'town budget' sell per half hour"
 verified: U
-result: "merged, not verified live (AC4 open): the waiver drops the scroll only (life floor kept); admission row act1_cathedral_catacombs (areas 32-37: life 210, living merc, level 18/20, UNVERIFIED); starveArea farms the best open field for a waived broke hero. Open: routeguard.go areaGuardWhy never reaches admitEnter for the guarded Monastery road, and act2floors_test.go golden needs the 12 new rows (patch in the report)"
+result: "merged, not verified live (AC4 open; owns widened by the coordinator 2026-12-20 for act2floors_test.go, release/gates.json config_hash d253879c36cc to 1d235082bb10, routeguard.go): the waiver drops the scroll only (life floor kept); admission row act1_cathedral_catacombs (areas 32-37: life 210, living merc, level 18/20, UNVERIFIED); starveArea farms the best open field for a waived broke hero. The SME floors (max life 210, needMerc, level 18/20, kit 2 potions + 1 scroll) are UNVERIFIED against game tables. areaGuardWhy now asks admitEnter after barracksGuardWhy on the guarded Monastery road."
 owns:
   - "internal/bot/earlyroute.go"
   - "internal/bot/admission.go"
   - "internal/bot/leveling.go"
   - "internal/admit"
   - "internal/plandata/admission.json"
+  - "internal/plandata/act2floors_test.go"
+  - "release/gates.json"
+  - "internal/bot/routeguard.go"
 exclusive: []
 contracts: []
 ---
