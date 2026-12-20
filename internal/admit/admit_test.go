@@ -415,3 +415,31 @@ func TestCatacombsRowAdmitsAFitHero(t *testing.T) {
 		}
 	}
 }
+
+// Card tpbuyfirst: PortalWhy is the one portal rule of the road kit; MayEnter says its words, and a forced scroll (the waiver)
+// opens it.
+func TestPortalWhyIsTheRoadKitRule(t *testing.T) {
+	if why, lacks := PortalWhy("x", 1, false); !lacks || why != "no town portal for the x road" {
+		t.Errorf("no scroll: %q %v", why, lacks)
+	}
+	if _, lacks := PortalWhy("x", 1, true); lacks {
+		t.Error("with a scroll or the waiver the portal is not lacking")
+	}
+	if _, lacks := PortalWhy("x", 0, false); lacks {
+		t.Error("a road row without a portal kit lacks nothing")
+	}
+	r := mustRows(t)
+	want, _ := PortalWhy("underground_passage", 1, false)
+	for _, arch := range []string{"melee", "caster"} {
+		v := hero(arch)
+		v.Level, v.MaxLife, v.Life = 20, 400, 400
+		v.HasTP = false
+		if got := r.MayEnter(v, darkWood, QuestWalk); !got.Refused || got.Why != want {
+			t.Errorf("%s no scroll: %+v, want the refusal %q", arch, got, want)
+		}
+		v.HasTP = true
+		if got := r.MayEnter(v, darkWood, QuestWalk); got.Refused {
+			t.Errorf("%s forced scroll: %+v, want open", arch, got)
+		}
+	}
+}

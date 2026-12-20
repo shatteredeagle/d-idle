@@ -465,6 +465,12 @@ func (t *Town) buyTomeFirst(ctx context.Context, npc d2.Unit, rep *ChoreReport) 
 	return true, nil
 }
 
+// roadTPFirst says a visit buys the portal scroll ahead of the potions: the plan carries the route guard kit (KitHealing,
+// set while the road rows are asked) and the potions-first order is on; buyFirstTP checks that the scroll is missing.
+func (t *Town) roadTPFirst(plan ChorePlan) bool {
+	return plan.KitHealing > 0 && t.tune().PotionsFirst != 0
+}
+
 // buyFirstTP buys one town portal scroll when the pack holds none and the gold allows (resource.BuyKit, priced from
 // the vendor's actual stock), so the potions bought next only get what is left.
 //
@@ -472,7 +478,7 @@ func (t *Town) buyTomeFirst(ctx context.Context, npc d2.Unit, rep *ChoreReport) 
 // character without a tome keeps the potions-first rule): the scroll goes first
 // as long as the gold still covers it plus TPScrollPotions healing potions (NAVEXIT21: after the kit potions the
 // 284 gold of Gate 1 ms1 seed 17 no longer covered the scroll, and the trip home had to be walked).
-func (t *Town) buyFirstTP(ctx context.Context, npc d2.Unit, rep *ChoreReport, beforeKit bool) error {
+func (t *Town) buyFirstTP(ctx context.Context, npc d2.Unit, rep *ChoreReport, beforeKit, road bool) error {
 	s, err := t.current()
 	if err != nil {
 		return err
@@ -489,7 +495,10 @@ func (t *Town) buyFirstTP(ctx context.Context, npc d2.Unit, rep *ChoreReport, be
 	// An empty tome is no portal source (NAVEXIT21, Gate 1 ms1 seed 17: clvl 9, empty tome, 284 gold, no scroll bought,
 	// the next trip had to walk): only a tome or scrolls that count above zero make the first scroll unnecessary.
 	n, hasTome := t.scrollCount(s, "tsc", "tbk")
-	if n > 0 || t.tomeQty(s) > 0 || t.tpTooPoor(s) || beforeKit && !hasTome {
+	// road (card tpbuyfirst): the route guard kit is on and refuses the road for want of a scroll, so the scroll is bought
+	// as soon as the gold covers its price: no potion margin, no tome, no tpMinGold (RK6186: gold 106, guard "no town
+	// portal", the shop put 60 gold into two potions twice and the scroll never became affordable).
+	if n > 0 || t.tomeQty(s) > 0 || !road && (t.tpTooPoor(s) || beforeKit && !hasTome) {
 		return nil
 	}
 	stock, err := t.Stock(npc)
@@ -513,7 +522,11 @@ func (t *Town) buyFirstTP(ctx context.Context, npc d2.Unit, rep *ChoreReport, be
 	if potion == 0 {
 		potion = t.e.Tune.Resource.KitPotionGold
 	}
-	if beforeKit {
+	if road {
+		if s.Player.Gold < price {
+			return nil
+		}
+	} else if beforeKit {
 		if s.Player.Gold < price+t.tune().TPScrollPotions*potion {
 			return nil
 		}
