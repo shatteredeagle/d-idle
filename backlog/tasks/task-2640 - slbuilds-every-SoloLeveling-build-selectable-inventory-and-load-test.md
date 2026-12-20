@@ -1,7 +1,7 @@
 ---
 id: TASK-2640
 title: 'slbuilds: every SoloLeveling build selectable, inventory and load test'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-06T15:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-06T15:00:00Z'
 labels:
   - bot
   - research
-  - unverified-live
   - lane-bot
 dependencies: []
 priority: medium
@@ -18,7 +17,7 @@ card: "slbuilds"
 no_milestone: "owner request 2026-12-06: every SoloLeveling build selectable in d.idle"
 branch: agent/slbuilds
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/plandata/build-catalog.json"
   - "internal/combat/testdata/tablerotations.golden.txt"
@@ -62,7 +61,7 @@ owns:
   - "internal/plandata/build-sololeveling_sorceress_meteorb.json"
   - "internal/plandata/build-sololeveling_sorceress_start.json"
 evidence: "go test -p 1 ./internal/plandata ./internal/leveler ./internal/points ./internal/combat ./internal/agency ./internal/watch ./internal/gear ./cmd/d2bot ./tools/uishots ok (per package on the worker host, nice 19); tools/preflight-local.sh"
-result: "All 34 SoloLeveling build files inventoried (docs/research/sololeveling-build-inventory-2026-12-06.md, data/sololeveling-builds.json): 26 new opt-in tables (Amazon, Assassin, Barbarian, Druid, Necromancer, Paladin Hammerdin and Smiter, Sorceress) next to the 6 existing, Paladin Leveling shares the Hammerdin table, 1 gap (Sorceress Lightning: Lightning and Chain Lightning are blocked). Each class has a SoloLeveling card in the build picker; every table carries the unproven key (picker tier experimental). No default changed, no arena run (offline only), not verified live."
+result: "All 34 SoloLeveling build files inventoried (docs/research/sololeveling-build-inventory-2026-12-06.md, data/sololeveling-builds.json): 26 new opt-in tables (Amazon, Assassin, Barbarian, Druid, Necromancer, Paladin Hammerdin and Smiter, Sorceress) next to the 6 existing, Paladin Leveling shares the Hammerdin table, 1 gap (Sorceress Lightning: Lightning and Chain Lightning are blocked). Each class has a SoloLeveling card in the build picker; every table carries the unproven key (picker tier experimental). No default changed, no arena run (offline only), not verified live. Cleanup 2026-12-20: closed offline: the deliverable is the inventory plus 26 opt-in tables that load and pass the tests; no behaviour of the default build changes. Playing a table is covered by the per-class earned rows once a class is green."
 exclusive: []
 contracts: []
 ---

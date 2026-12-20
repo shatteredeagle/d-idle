@@ -48,3 +48,19 @@
 | TASK-2343 | Verify | Done | bot | policy-isolation test on the rule data (offline tests) |  |
 | TASK-2344 | Verify | Done | bot | knob ladder.cards, SetCards tests; cardsoff probe doc (offline tests) |  |
 | TASK-2370 | Verify | Done | bot | wave 1 engine side; evidence docs named (offline tests) |  |
+| TASK-2400 | Verify | Done | bot | log line fires 1,408 times in 11 earned zero-write runs; caster buffer stays off (separate) |  |
+| TASK-2410 | Verify | Deferred | bot | Barbarian frozen by the class freeze (AGENTS.md); unfreeze condition recorded |  |
+| TASK-2472 | Verify | Deferred | bot | Barbarian frozen by the class freeze (AGENTS.md); unfreeze condition recorded |  |
+| TASK-2420 | Verify | Verify | bot | skill-row conditions not yet read from an earned log; live_check added |  |
+| TASK-2440 | Verify | Verify (needs-triage) | bot | shrine seen 4,278, shrine used 0 in 11 earned logs (V grep) | Why is shrineStep never reaching use in earned runs (gate, knob or reach)? |
+| TASK-2460 | Verify | Done | ops | GOTMPDIR set by the scripts; used by every preflight and agentrun since |  |
+| TASK-2467 | Verify | Done | ops | ownscheck rename test; ownscheck runs in every preflight |  |
+| TASK-2470 | Verify | Done | ops | labwin.sh EXIT trap tested with stubbed ssh |  |
+| TASK-2465 | Verify | Done | bot | pack drink log line fires 574 times in 11 earned zero-write runs (V grep) |  |
+| TASK-2469 | Verify | Verify | bot | refill has no own log line; not provable from earned logs; live_check added |  |
+| TASK-2476 | Verify | Verify (needs-triage) | bot | belt grade swaps all fail: 1,241 swapping vs 1,241 could-not-move in 11 earned logs (V grep) | Is the belt-box lift failure a d2d click-path bug (shared with TASK-5420)? |
+| TASK-2490 | Verify | Done | ship | flake fix, TestStatusStopLifecycleEndToEnd -count=20 ok; Windows CI covers it |  |
+| TASK-2560 | Verify | Verify | bot | A/B of box 2 never recorded; lane later (default-off experiment) |  |
+| TASK-2640 | Verify | Done | bot | inventory doc and 26 opt-in tables, load tests green; default unchanged |  |
+| TASK-2750 | Verify | Done | bot | data-driven rule, tests on two classes; effect only in Hell |  |
+| TASK-3010 | Verify | Done | lab | ran on the M4 Mac lab per its evidence (facts match, bundle and clean clone) |  |

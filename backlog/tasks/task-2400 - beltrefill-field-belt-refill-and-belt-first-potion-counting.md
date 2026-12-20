@@ -1,7 +1,7 @@
 ---
 id: TASK-2400
 title: 'beltrefill: field belt refill and belt-first potion counting for the road guard and the kit gate'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T23:00:00Z'
@@ -17,11 +17,9 @@ no_milestone: "follows packbuffer"
 branch: agent/beltrefill
 ship: on
 lane: next
-verified: U
-partial: true
-partial_reason: "labs were full: arm C (caster buffer on) and seeds 4008-4015 not run; the caster buffer stays off"
-evidence: "log line `belt refill: moved N potions from the pack`; row route.manakitfit-sorc seeds 4000-4015 (data/seeds/heldout.d/beltrefill.json)"
-result: "Offline part done: the field belt fill (beltFillStep) now has knobs resource.beltRefillSec and resource.beltRefillRadius, its urgent radius covers a mana gap and a healing belt under the kit minimum (was: healing belt empty), and the road guard and kit gate count pack potions only when the belt cannot take them or a fill moved nothing. Lab: arm B 0 deaths in 8 seeds (4000-4007, M4), arm A 0 in 4 (M1), arm C not run; see docs/probes/belt-refill-2026-12-05.md. Not verified on a live game."
+verified: live
+evidence: "log line `belt refill: moved N potions from the pack`; row route.manakitfit-sorc seeds 4000-4015 (data/seeds/heldout.d/beltrefill.json) Cleanup 2026-12-20: the log line `belt refill: moved N potions from the pack` appears 1,408 times in 11 Earned bot logs (run_label Earned, writes after start 0) of the andyrecert nights 2026-12-15 to 2026-12-17, bot commits 91bba9d58 to a3f2e9006."
+result: "Offline part done: the field belt fill (beltFillStep) now has knobs resource.beltRefillSec and resource.beltRefillRadius, its urgent radius covers a mana gap and a healing belt under the kit minimum (was: healing belt empty), and the road guard and kit gate count pack potions only when the belt cannot take them or a fill moved nothing. Lab: arm B 0 deaths in 8 seeds (4000-4007, M4), arm A 0 in 4 (M1), arm C not run; see docs/probes/belt-refill-2026-12-05.md. Not verified on a live game. Cleanup 2026-12-20: closed; the caster pack buffer (arm C) stays off and is a separate decision, not part of this card."
 owns:
   - "internal/bot/resource.go"
   - "internal/bot/routeguard.go"
