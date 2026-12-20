@@ -36,3 +36,13 @@ Inputs read: AGENTS.md (Freeze), docs/backlog-howto.md, tools/backlog/check.py, 
 | TASK-998 | Proposed | Done (duplicate) | - | duplicate of Dark mirror cards TASK-1253 and TASK-1272; both knobs already enabled on sandboxes (V) | |
 | TASK-1136 | Proposed | Proposed | later | no missile fix on main since 2026-11-28 (V) | |
 | TASK-1291 | Proposed | To Do | next | Blessed Hammer, Holy Shield still missing in proven.json; clone row now on main (V) | |
+| TASK-1292 | Proposed | To Do | next | AC1 merged (687ce7f2bc); zero-write rerun clvl 16-17, not GREEN; `remaining:` written (V) | |
+| TASK-1295 | Proposed | Deferred | parked | skill proof, Amazon: third-class freeze (V) | |
+| TASK-1296 | Proposed | Deferred | parked | skill proof, Amazon: third-class freeze (V) | |
+| TASK-1297 | Proposed | Deferred | parked | skill proof, Amazon: third-class freeze (V) | |
+| TASK-1298 | Proposed | Deferred | parked | skill proof, Assassin: third-class freeze (V) | |
+| TASK-1299 | Proposed | Deferred | parked | skill proof, Barbarian: third-class freeze (V) | |
+| TASK-1300 | Proposed | Deferred | parked | skill proof, Barbarian: third-class freeze (V) | |
+| TASK-1301 | Proposed | Deferred | parked | skill proof, Barbarian: third-class freeze (V) | |
+| TASK-1302 | Proposed | Deferred | parked | skill proof, Druid: third-class freeze (V) | |
+| TASK-1303 | Proposed | Deferred | parked | skill proof, Druid: third-class freeze (V) | |
