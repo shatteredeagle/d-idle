@@ -191,7 +191,7 @@
 | keytick | proposed | - | `internal/d2dinput/`<br>`cmd/d2bot/d2dwire.go` | - |
 | itematpin | proposed | - | `internal/d2dctl/journal.go`<br>`cmd/d2bot/d2dwire.go` | - |
 | journalsock | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go` | - |
-| drvproto | proposed | - | `docs/research/driver-protocol-2026-12-19.md` | - |
+| drvproto | queued | - | `docs/research/driver-protocol-2026-12-19.md` | - |
 | dxreframe | proposed | - | `docs/research/devctl-exit-plan-2026-12-19.md`<br>`docs/research/devctl-exit-cards-2026-12-19.md` | - |
 | retrycaplab | queued | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
 | lanetag | proposed | - | `tools/lanes/supervise.sh`<br>`tools/lanes/supervise_test.sh`<br>`docs/process/lane-supervisor.md` | - |
@@ -208,7 +208,6 @@
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
-| t6stretch3 | proposed | - | `docs/probes/sr-p5-t6-stretch3.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |

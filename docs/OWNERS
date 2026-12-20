@@ -298,7 +298,6 @@ docs/probes/sr-p3-hash.md  live-agent  sr-p3-hash
 docs/probes/sr-p3b-hashfix.md  live-agent  sr-p3b-hashfix
 docs/probes/sr-p5-proof.md  live-agent  sr-p5-proof
 docs/probes/sr-p5-t6-rerun.md  live-agent  srt6rerun
-docs/probes/sr-p5-t6-stretch3.md  live-agent  t6stretch3
 docs/probes/sr-p6-split.md  live-agent  sr-p6-split
 docs/probes/sr-r3-levels.md  live-agent  srr3levels
 docs/probes/test-characters.md  credit-runner  earnedandy
@@ -315,7 +314,6 @@ docs/research/areas-proposal-2026-12-14.md  user  areadec-07
 docs/research/data/flutter-slice1/  credit-runner  uisdk
 docs/research/devctl-exit-cards-2026-12-19.md  credit-runner  dxreframe
 docs/research/devctl-exit-plan-2026-12-19.md  credit-runner  dxreframe
-docs/research/driver-protocol-2026-12-19.md  credit-runner  drvproto
 docs/research/fid-poisonres-trace.md  credit-runner  fid-poison-res-diag
 docs/research/fidelity-vendor-probe.md  live-agent  fidprobe-vendor
 docs/research/flutter-app-week-one-plan-2026-12-11.md  credit-runner  uisdk
