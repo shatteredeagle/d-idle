@@ -3,6 +3,7 @@ package bot
 import (
 	"context"
 	"errors"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -411,5 +412,76 @@ func TestSkillBlockListsLearnedSkillsInIDOrder(t *testing.T) {
 	}
 	if skillBlock(nil, by) != "" {
 		t.Fatal("empty block must be empty")
+	}
+}
+
+// Card brokefarm: the pick is the open candidate with the most gold per minute; a closed one is skipped, none open gives false.
+func TestBestFarmPicksTheRichestOpenArea(t *testing.T) {
+	cands := []farmCand{{9, 8.2}, {4, 6.6}, {3, 3.4}, {2, 1.4}}
+	for _, c := range []struct {
+		name   string
+		closed map[int]bool
+		want   int
+		ok     bool
+	}{
+		{"all open", nil, 9, true},
+		{"richest closed", map[int]bool{9: true}, 4, true},
+		{"two closed", map[int]bool{9: true, 4: true}, 3, true},
+		{"none open", map[int]bool{9: true, 4: true, 3: true, 2: true}, 0, false},
+	} {
+		got, ok := bestFarm(cands, func(a int) bool { return !c.closed[a] })
+		if got != c.want || ok != c.ok {
+			t.Errorf("%s: got %d %v, want %d %v", c.name, got, ok, c.want, c.ok)
+		}
+	}
+	if _, ok := bestFarm(nil, func(int) bool { return true }); ok {
+		t.Error("no candidates: want false")
+	}
+}
+
+// Card brokefarm AC3 (RK6186): a clvl 19 hero with 138 max life, no potion, no scroll and 20 gold, held past the waive delay, farms a
+// field from the poverty farm list (never the Catacombs the quest step walks to) until gold pays for the scroll; a hero the waiver has
+// not fired for gets no pick from this rule. Two families.
+func TestBrokeWaivedHeroFarmsAFieldNotTheQuestArea(t *testing.T) {
+	farm := map[int]bool{}
+	for _, f := range loadPovertyFarm().Farm {
+		farm[f.Area] = true
+	}
+	for _, class := range []d2.Class{d2.Sorceress, d2.Paladin} {
+		g := brokeRig(t, class, 30, 20, nil)
+		g.w.set(func(w *world) {
+			w.level, w.area, w.maxL, w.life, w.act = 19, 1, 138, 138, 0
+			var keep []d2.Unit
+			for _, u := range w.items {
+				if u.Class != 1 {
+					keep = append(keep, u)
+				}
+			}
+			w.items = keep
+		})
+		g.r.poll()
+		if _, ok := g.r.brokeFarmArea(g.r.latest()); ok {
+			t.Fatalf("%v: a pick before the waiver fired", class)
+		}
+		g.clock.Sleep(31 * time.Minute)
+		g.r.poll()
+		if why := g.r.earlyRouteWhy(g.r.latest(), 34); !strings.Contains(why, "act1_cathedral_catacombs") {
+			t.Fatalf("%v: the Catacombs say %q, want the catacombs row refusal", class, why)
+		}
+		a, ok := g.r.starveArea(g.r.latest())
+		if !ok || !farm[a] {
+			t.Fatalf("%v: starve area %d %v, want a farm area %v", class, a, ok, farm)
+		}
+		if a != 2 {
+			t.Errorf("%v: no potion, so the kit floor leaves the first field only: got area %d", class, a)
+		}
+		if a, ok := g.r.brokeFarmArea(g.r.latest()); !ok || !farm[a] {
+			t.Errorf("%v: broke pick %d %v, want a farm area", class, a, ok)
+		}
+		g.w.set(func(w *world) { w.gold0 = 500 }) // can pay the scroll: the waiver rule is off
+		g.r.poll()
+		if _, ok := g.r.brokeFarmArea(g.r.latest()); ok {
+			t.Errorf("%v: a pick for a hero that can pay", class)
+		}
 	}
 }

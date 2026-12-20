@@ -232,7 +232,10 @@ func (r *Runner) areaGuardWhy(s *d2.Snapshot, a int) string {
 		if why := r.routeGuardWhy(s); why != "" {
 			return why
 		}
-		return r.barracksGuardWhy(s, a)
+		if why := r.barracksGuardWhy(s, a); why != "" {
+			return why
+		}
+		return r.admitEnter(s, a)
 	case task.TowerGuarded(task.Area(a)):
 		return r.towerGuardWhy(s)
 	}
