@@ -1,10 +1,13 @@
 ---
 id: TASK-75180
-title: 'tpbuyfirst: a hero that needs a portal scroll and can pay for it buys the scroll before potions; the admit guard uses the same waiver as the early route'
-status: Proposed
+title: >-
+  tpbuyfirst: a hero that needs a portal scroll and can pay for it buys the
+  scroll before potions; the admit guard uses the same waiver as the early route
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-20T19:01:00Z'
+updated_date: '2026-12-20T22:17:00Z'
 labels:
   - bot
   - bot-fix
