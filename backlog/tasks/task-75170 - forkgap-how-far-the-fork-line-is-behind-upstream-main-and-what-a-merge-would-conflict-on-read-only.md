@@ -1,0 +1,37 @@
+---
+id: TASK-75170
+title: 'forkgap: how far the fork line is behind upstream main and what a merge would conflict on (read-only)'
+status: Proposed
+assignee:
+  - live-agent
+created_date: '2026-12-20T01:35:00Z'
+labels:
+  - docs
+  - research
+  - lane-lab
+milestone: m-8
+dependencies: []
+priority: medium
+ordinal: 69090000
+card: "forkgap"
+branch: agent/forkgap
+lane: next
+verified: U
+owns:
+  - "docs/research/fork-upstream-gap-2026-12-19.md"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Owner 2026-12-19: worth knowing how far behind we are; upstream main d33115827 was 3,008 commits past 4fae3e750 (2026-12-19, public GET). Refresh of docs/research/priorart/fork-patch-direction-map.md (2026-12-17: 2,390 behind, 173 ours, 6 files 9 hunks conflict). Read-only; the merge itself is card fkline.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 the numbers: merge base of the deployed line and of the scenario-runner line (sha, date), commits behind upstream main, our non-merge commits and files touched, from git in the private fork checkout (read-only)
+- [ ] #2 a trial three-way merge of each line with upstream main in a throwaway worktree or with git merge-tree: conflicting files and hunks, and for each conflict which of our patches and which upstream change
+- [ ] #3 a ranked list: what is cheap (own files, flags), what is risky (shared engine files), the recommended order, and an hours estimate for the merge plus the proof rerun; no commit or push in the fork
+<!-- AC:END -->
