@@ -1,6 +1,7 @@
 package d2dinput
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -357,3 +358,32 @@ func TestPacerStepperChunkIndependence(t *testing.T) {
 		}
 	}
 }
+
+func TestPacerClaimsOwnerOnFirstSleep(t *testing.T) {
+	var buf bytes.Buffer
+	oc := d2dctl.NewOwnerCheck(&buf)
+	p := &Pacer{C: ownerStepper{oc: oc}}
+	p.Sleep(TickDur)
+	if !strings.Contains(buf.String(), "owns the tick") {
+		t.Fatalf("first Sleep must claim the tick: %q", buf.String())
+	}
+	done, done2 := make(chan struct{}), make(chan struct{})
+	go func() { defer close(done); p.Sleep(TickDur) }()
+	<-done
+	if !strings.Contains(buf.String(), "OFF verb=sleep") {
+		t.Fatalf("a Sleep from another goroutine must be logged: %q", buf.String())
+	}
+	go func() { defer close(done2); p.Watch(time.Second, func() {}) }()
+	<-done2
+	if !strings.Contains(buf.String(), "OFF verb=watch") {
+		t.Fatalf("a Watch from another goroutine must be logged: %q", buf.String())
+	}
+}
+
+type ownerStepper struct{ oc *d2dctl.OwnerCheck }
+
+func (ownerStepper) Step(context.Context, int) (d2dctl.ClockInfo, error) {
+	return d2dctl.ClockInfo{}, nil
+}
+func (ownerStepper) Clock(context.Context) (d2dctl.ClockInfo, error) { return d2dctl.ClockInfo{}, nil }
+func (s ownerStepper) OwnerCheck() *d2dctl.OwnerCheck                { return s.oc }
