@@ -198,7 +198,7 @@
 | ticksync1 | proposed | - | `internal/d2dctl/client.go`<br>`internal/d2dinput/pacer.go` | - |
 | drvcontract | proposed | - | `docs/contracts/driver-tick.md` | - |
 | guardreg | proposed | - | `internal/bot/loop.go`<br>`internal/bot/loop_test.go` | - |
-| bosstry | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go` | - |
+| bosstry | proposed | - | `internal/questboard/auto.go`<br>`internal/questboard/auto_test.go`<br>`internal/questboard/auto_ready_test.go`<br>`internal/bot/actgate.go`<br>`internal/bot/questboard.go`<br>`internal/bot/questboard_test.go` | - |
 | brokeboard | proposed | - | `internal/bot/routeguard.go`<br>`internal/bot/routeguard_test.go`<br>`internal/bot/task.go`<br>`internal/bot/task_test.go` | - |
 | waitpoll | proposed | - | `internal/d2dctl/journal.go`<br>`internal/d2dctl/journal_test.go`<br>`internal/d2denv/proc.go`<br>`internal/d2denv/proc_test.go` | - |
 | yieldclock | proposed | - | `cmd/d2bot/behaviors.go`<br>`internal/d2dcombat/rig.go`<br>`internal/bot/yield_test.go`<br>`internal/bot/yield.go` | - |
@@ -262,6 +262,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 1069e6e96 12-19 20:30 `Merge agent/bosstry: Merge branch 'main' into bosstry` (bosstry)
+- 456241afe 12-19 20:28 `Merge branch 'main' into bosstry` (-)
 - 7b325511f 12-19 20:15 `Merge agent/brokeboard: Merge branch 'main' into brokeboard` (brokeboard)
 - 8385d9a91 12-19 20:13 `Merge branch 'main' into brokeboard` (-)
 - 5baf78712 12-19 19:55 `Merge agent/retrycaplab: Merge branch 'main' into retrycaplab` (retrycaplab)
@@ -270,6 +272,4 @@
 - 5b3d8647b 12-19 19:37 `Merge agent/drvproto: Merge branch 'main' into drvproto` (drvproto)
 - 9cba805e1 12-19 19:36 `Merge branch 'main' into drvproto` (-)
 - e33659502 12-19 19:19 `Merge branch 'main' into retrycaplab` (-)
-- 2633118eb 12-19 19:19 `Merge agent/t6stretch3: Merge branch 'main' into t6stretch3` (t6stretch3)
-- 15dc784d7 12-19 19:18 `Merge branch 'main' into t6stretch3` (-)
 <!-- statusgen:end -->
