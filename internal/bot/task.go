@@ -404,7 +404,7 @@ func (e taskEnv) World(ctx context.Context) (task.World, error) {
 		w.BanNote[task.Area(a)] = r.banNote(a)
 	}
 	w.HasMerc = d2.FindMerc(s).Alive
-	r.fillRoute(&w, p.Class, p)
+	r.fillRouteTP(&w, p.Class, p, r.routeHasTP(s, in.HasTP))
 	w.DenMinLevel = r.denFloor(s)
 	w.DenNoKitMinLevel = r.e.Tune.Campaign.DenNoKitMinLevel
 	w.KitMinPotions = r.e.Tune.Campaign.KitMinPotions

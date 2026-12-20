@@ -1540,3 +1540,19 @@ func (r *Runner) boardRestock(ctx context.Context, snap *d2.Snapshot, c control,
 	r.e.Log.Info("town trip", append([]any{"reason", plan.Reason, "emergency", true}, r.tripTriggerKV(snap, now.Sub(prevTrip))...)...)
 	return r.advanceTrip(ctx, snap, c)
 }
+
+// bossHere is the Boss of the quest whose chunk's boss area is the given area ("" elsewhere): the board counts a boss try
+// only once the hero was seen there (card bosstry). The areas come from the margin query (bossArea), no class literal.
+func (rt *boardRT) bossHere(area int) string {
+	if area == 0 {
+		return ""
+	}
+	for _, q := range rt.board.Quests() {
+		for _, c := range q.Chunks {
+			if c.Boss != "" && rt.bossArea[questboard.ChunkKey(q.ID, c.ID)] == area {
+				return q.Boss
+			}
+		}
+	}
+	return ""
+}
