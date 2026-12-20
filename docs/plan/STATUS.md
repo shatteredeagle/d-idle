@@ -196,7 +196,6 @@
 | shipwire | proposed | - | `cmd/didlebundle/main.go`<br>`cmd/didlebundle/main_test.go`<br>`cmd/didlebundle/enginecheck_owner_unix.go` | - |
 | d2botsock | proposed | - | `cmd/d2bot/d2dbackend.go`<br>`cmd/d2bot/d2dbackend_test.go` | - |
 | tsdocs | proposed | - | `docs/d2d-container/README.md`<br>`docs/d2d-container/design.md`<br>`docs/d2d-container-bot.md`<br>`docs/d2d-container/my-d2dbot.xml.draft` | - |
-| forkgap | proposed | - | `docs/research/fork-upstream-gap-2026-12-19.md` | - |
 | tripworth | proposed | - | `internal/bot/tripcap.go`<br>`internal/bot/tripreturn.go`<br>`internal/bot/triptrigger_test.go`<br>`internal/town` | - |
 | srclaims | proposed | - | `docs/upstream/scenariorunner-issue-draft.md` | - |
 | t6stretch5 | proposed | - | `docs/probes/sr-p5-t6-stretch5.md` | - |

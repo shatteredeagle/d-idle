@@ -1,10 +1,13 @@
 ---
 id: TASK-75170
-title: 'forkgap: how far the fork line is behind upstream main and what a merge would conflict on (read-only)'
-status: Proposed
+title: >-
+  forkgap: how far the fork line is behind upstream main and what a merge would
+  conflict on (read-only)
+status: Verify
 assignee:
   - live-agent
 created_date: '2026-12-20T01:35:00Z'
+updated_date: '2026-12-20T16:36:00Z'
 labels:
   - docs
   - research
