@@ -202,6 +202,7 @@
 | act2quests | proposed | - | `tools/provingground/scenarios/act2quests.json`<br>`data/seeds/heldout.d/act2quests.json`<br>`tools/provingground/golden` | - |
 | act2merc | proposed | - | `docs/research/act2quests-merc-2026-12-20.md` | - |
 | mainred1220 | proposed | - | `tools/ci/docs_hygiene.py`<br>`tools/ci/test_docs_hygiene_statusdiff.py`<br>`tools/backlog/status.py`<br>`tools/backlog/test_status_abbrev.py` | - |
+| drinkgate | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/potioneffect.go`<br>`internal/bot/safetylat.go`<br>`internal/combat/drinkgate_test.go` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | town12 | deferred | - | `docs/design/fable-review-2026-11-21/town-profiles-sme.md` | - |
 | fid-transitions | deferred | - | `docs/probes/fid/fid-transitions.md` | - |
@@ -258,6 +259,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a7e29079dc 12-20 17:05 `Merge agent/drinkgate: Merge branch 'main' into drinkgate` (drinkgate)
+- 63c4018def 12-20 17:03 `Merge branch 'main' into drinkgate` (-)
 - 9312f76683 12-20 16:52 `Merge agent/tpbuyfirst: Merge branch 'main' into tpbuyfirst` (tpbuyfirst)
 - 1871fe962d 12-20 16:50 `Merge branch 'main' into tpbuyfirst` (-)
 - b11e9b6f29 12-20 16:36 `Merge agent/mainred1220: mainred1220: owns without generated files` (mainred1220)
@@ -266,6 +269,4 @@
 - 46a56e8331 12-20 13:27 `Merge agent/novaband: TASK-75179 novaband: keep economy.keepPrimary on lightning_nova, bump config_hash` (novaband)
 - 9cf0d9cdc4 12-20 12:54 `Merge agent/board-1220d: board-1220d: card novaband` (board-1220d)
 - 81e7551c0f 12-20 12:32 `Merge agent/board-1220c: board-1220c: lane_note for parked card` (board-1220c)
-- 2f4011416c 12-20 12:14 `Merge agent/srclaims: Merge branch 'main' into srclaims` (srclaims)
-- 6d95266af4 12-20 12:12 `Merge branch 'main' into srclaims` (-)
 <!-- statusgen:end -->

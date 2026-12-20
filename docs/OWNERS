@@ -352,6 +352,7 @@ internal/bot/rewardhold.go  credit-runner  cainfix4
 internal/bot/rewardhold_test.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  cainfix4
 internal/bot/runner.go  credit-runner  stage2
+internal/bot/safetylat.go  credit-runner  drinkgate
 internal/bot/townloop.go  credit-runner  stage2
 internal/bot/townstall_test.go  credit-runner  stage2
 internal/bot/tripcap.go  credit-runner  tripworth
@@ -365,7 +366,10 @@ internal/combat/bandhealth.go  credit-runner  bandhealth
 internal/combat/bandhealth.json  credit-runner  bandhealth
 internal/combat/bandhealth_test.go  credit-runner  bandhealth
 internal/combat/classdata/profiles.json  credit-runner  skb-unsupported
+internal/combat/drinkgate_test.go  credit-runner  drinkgate
+internal/combat/fighter.go  credit-runner  drinkgate
 internal/combat/mercfield.go  credit-runner  stage2
+internal/combat/potioneffect.go  credit-runner  drinkgate
 internal/combat/sim_test.go  credit-runner  sorcstatic
 internal/d2/  credit-runner  missilekind
 internal/d2dctl/client.go  credit-runner  ticksync1
