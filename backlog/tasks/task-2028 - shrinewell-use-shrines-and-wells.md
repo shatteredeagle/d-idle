@@ -11,7 +11,7 @@ labels:
   - lane-bot
 milestone: m-16
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2028000
 card: "shrinewell"
 branch: agent/kolbotlane2
@@ -28,6 +28,7 @@ owns:
   - "internal/bot/shrinerules.json"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do (partial). Rule table and decision on main; AC 1 lab count and the walk wiring open. Kolbot idea, not on the earned Act 1 path."
 ---
 
 ## Description

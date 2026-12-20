@@ -33,3 +33,13 @@ Context used for every row: the dark-launch ledger files under `data/darklaunch/
 | TASK-1875 | To Do | To Do | bot, later | act2targets: name list still in target.go (V) | |
 | TASK-1877 | To Do | To Do | bot, later | mercboss: no boss damage percent read (V grep); waits for D13 | |
 | TASK-1879 | To Do | To Do | core, next | summonercaster: quick stale check, test absent (V) | |
+| TASK-1902 | To Do | Done (offline) | bot | flatwatch: all boxes ticked, delivered by nestfight/pinfirst (1891, 1892 Done) | |
+| TASK-1903 | To Do | Done (offline) | bot | holyfirst: opt-in data variant, A/B no difference (direction only), boxes ticked | |
+| TASK-1908 | To Do | To Do (partial) | bot, later | potionact: chooser on main, walk open; matters from Act 2 | |
+| TASK-1909 | To Do | To Do (partial) | bot, later | bosscure: thawing line for Duriel open; Mephisto frozen | |
+| TASK-2001 | To Do | To Do (partial) | ops, next | priorartprocess: register update and next sweep card open | |
+| TASK-2025 | To Do | Done (offline) | bot | evademask: always on, pure tests; rode in the earned pin 6c033f5d1 (V ancestor), no targeted live read | |
+| TASK-2027 | To Do | Done (obsolete) | lab | mercdrink: merc.potionLifePct already 75 = SoloPlay since 2f2ebddc09 (V); SL-align rule | |
+| TASK-2028 | To Do | To Do (partial) | bot, later | shrinewell: lab count and walk wiring open | |
+| TASK-2029 | To Do | Done (obsolete) | lab | stagehold: pre-pull hold built default-on (2f2ebddc09, V); earned kills exist | |
+| TASK-2047 | To Do | Deferred | bot, parked | affixrows: rows empty in Normal; Nightmare/Hell follow the frozen Acts 3-5 | |

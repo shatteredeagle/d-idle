@@ -1,7 +1,7 @@
 ---
 id: TASK-2029
 title: 'stagehold: check our Andariel stage tile against the Rush script tile and the 3 second hold'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -15,13 +15,13 @@ priority: medium
 ordinal: 2029000
 card: "stagehold"
 branch: agent/stagehold
-lane: later
-evidence: docs/research/priorart/kolbot-ecosystem-deep-read-2026-12-05.md
+evidence: "git show 2f2ebddc09; docs/research/andariel-staging-2026-12-05.md"
 verified: U
 owns:
   - "docs/probes/stagehold-2026-12.md"
 exclusive: []
 contracts: []
+result: "obsolete: the pre-pull hold at the stage point was built default-on by andystage (2f2ebddc09: boss.pullHold 1, pullHoldMs in internal/boss/encounters.json, docs/research/andariel-staging-2026-12-05.md) and the Paladin kills Andariel in earned runs (docs/probes/earned-andariel-f6140-2026-12-18.md); the tile comparison with the Rush script adds nothing actionable. No lab read was made. Closed by bclean-todo1 2026-12-20."
 ---
 
 ## Description
