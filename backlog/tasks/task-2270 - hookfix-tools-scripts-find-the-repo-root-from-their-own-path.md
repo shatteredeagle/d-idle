@@ -1,7 +1,7 @@
 ---
 id: TASK-2270
 title: 'hookfix: tools scripts find the repo root from their own path (hook broke in worktrees)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T16:00:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-05T16:00:00Z'
 labels:
   - ops
   - chore
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: high
@@ -26,7 +25,7 @@ owns:
   - "tools/ci/gowhole-early.sh"
 evidence: "bash -n on the four scripts; the pre-commit run with GIT_DIR set from a worktree (the hook environment) printed ok for backlog check, ownscheck and leakcheck; before the fix the same call resolved the root to tools/ and failed with a tools/tools path"
 controls: "free, offline tooling change: no game, no measured run, no behaviour of the bot changes"
-result: "The scripts take the repo root from their own path (dirname of $0) instead of git rev-parse --show-toplevel run from the script directory, which resolves to the wrong directory when git sets GIT_DIR (hooks, worktrees). The installed pre-commit hook works in worktrees again, so agents no longer need SKIP_CARD_CHECKS=1. Not verified live (offline tooling)."
+result: "The scripts take the repo root from their own path (dirname of $0) instead of git rev-parse --show-toplevel run from the script directory, which resolves to the wrong directory when git sets GIT_DIR (hooks, worktrees). The installed pre-commit hook works in worktrees again, so agents no longer need SKIP_CARD_CHECKS=1. Not verified live (offline tooling). Cleanup 2026-12-20: closed; hook scripts run from worktrees on every commit."
 exclusive: []
 ---
 

@@ -31,3 +31,20 @@
 | TASK-1950 | Verify | Done | api | node poster test plus headless Chrome timings doc; browser look dismissed by ADR 0031 |  |
 | TASK-1960 | Verify | Verify | core | owns are core paths; Mac live proof (macbuild4) still wanted; live_check added |  |
 | TASK-1961 | Verify | Done | ship | M4 GUI drill recorded in docs/probes/tray-quit-2026-12-05.md (V rows) |  |
+| TASK-2021 | Verify | Done | bot | experiment concluded: no arm beat the noise, default unchanged, nothing to verify later |  |
+| TASK-2024 | Verify | Deferred | bot | dark knob default 0; probe not run; unfreeze = poison deaths in an earned Normal run |  |
+| TASK-2026 | Verify | Done | bot | fixtures plus arena no-regression doc; the rule is on main and fires in earned runs (away moves) |  |
+| TASK-2043 | Verify | Done | bot | read-only log tool; d2why -detect runs on earned logs of 2026-12-16 (V, run today) |  |
+| TASK-2100 | Verify | Done | bot | Experiment A live on the Mac lab (arena); B dropped, earned rows replace it |  |
+| TASK-2150 | Verify | Done | ops | tooling used in every preflight since; tests named in evidence |  |
+| TASK-2270 | Verify | Done | ops | tooling used in every commit since; evidence ran the hook with GIT_DIR set |  |
+| TASK-2310 | Verify | Done | ops | tooling used in every preflight since (leakcheck -base), TestBaseModeScansOnlyChangedFiles |  |
+| TASK-2190 | Verify | Verify | bot | antidote stock purchase not seen in earned logs yet; live_check added |  |
+| TASK-2200 | Verify | Verify | bot | partial: arena no-regression arms (box 3) never ran; live_check added |  |
+| TASK-2230 | Verify | Verify | bot | no band log line in earned runs; A/B rows (box 4) still wanted; lane later |  |
+| TASK-2240 | Verify | Verify (needs-triage) | bot | d2why -detect on an earned log reports 233 nested/late events; detector merges two kinds | Is box 2 (0 nesting episodes) meant for nested only, with late ticks separate? |
+| TASK-2241 | Verify | Verify (needs-triage) | bot | box 2 failing on earned logs: 265 pinned episodes, 13586 s of 21553 s without a swing (V, d2why -detect run today) | Is the pinned detector counting waits or town time as pinned, or does pinFight not fire? |
+| TASK-2341 | Verify | Done | bot | hc rows removed from the decision data; data test (offline tests) |  |
+| TASK-2343 | Verify | Done | bot | policy-isolation test on the rule data (offline tests) |  |
+| TASK-2344 | Verify | Done | bot | knob ladder.cards, SetCards tests; cardsoff probe doc (offline tests) |  |
+| TASK-2370 | Verify | Done | bot | wave 1 engine side; evidence docs named (offline tests) |  |
