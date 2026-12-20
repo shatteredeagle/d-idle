@@ -65,6 +65,12 @@ type AutoInput struct {
 	// fingerprint of the worn gear ("" unknown: never a change).
 	Gold int
 	Kit  string
+	// NoRetryCap lifts the AutoRetry.Max cap of a boss quest (lab arms only: they retry until the kill or the run
+	// budget). The changed-state rule between attempts still applies. Product default false: the away/pact contract.
+	NoRetryCap bool
+	// BossHere is the Boss name of the quest whose boss area the hero stands in now ("" elsewhere). A boss try counts toward
+	// AutoRetry.Max only once the hero was seen there (card bosstry); the bot fills it from the current area.
+	BossHere string
 }
 
 // AutoKind is what a tick did.
@@ -101,6 +107,10 @@ type autoState struct {
 	why     string          // why an opted-in offer does not start now, in words
 	lastIn  AutoInput       // the input of the last tick (ReleaseHolds words the rows with it)
 	logged  string          // the last why that was logged, so a lasting reason logs once
+	// ptry is the attempt of a boss chunk that was accepted or retried but not yet seen in the boss area. It gates the next
+	// retry like a try (level, armour, merc) but does not count toward the cap; a new attempt replaces it. In memory only: a
+	// restart forgets it (the run's By "auto" still lets the retry rule see the chunk).
+	ptry map[string]Try
 }
 
 // Touch records watch activity: the board was asked for by a client.
@@ -333,7 +343,7 @@ func (e *Exec) autoCandidate(vs []QuestView, plan Plan, diff int, in AutoInput) 
 				continue
 			}
 			if selfStart {
-				if why := retryWhy(plan, q, cv.ID, Difficulties[diff], in); why != "" {
+				if why := retryWhyP(plan, q, cv.ID, Difficulties[diff], in, e.pendingTry(Difficulties[diff], v.ID, cv.ID)); why != "" {
 					if held == "" {
 						held = v.Title + ": " + why
 					}
@@ -387,6 +397,10 @@ func (e *Exec) AutoTick(in AutoInput) (AutoAct, error) {
 	away := e.awayAt(now, e.o.Auto) || e.o.Auto.All
 	e.ax.am.Unlock()
 
+	e.commitTries(in)
+	if p2, _, err := e.st.Load(); err == nil {
+		plan = p2
+	}
 	e.autoRetryTick(plan, diff, in, now) // a parked boss counts as open below: lift it first when the retry rule allows
 	if _, ok := e.releaseTick(in, now); ok {
 		// a park older than quests.parkReleaseMin no longer holds the board: derive again, the other quests are free
@@ -543,8 +557,47 @@ func (p Plan) autoRecord(diff int, quest, chunk string) bool {
 
 func (e *Exec) noteTry(quest, chunk, diff string, in AutoInput, now time.Time) {
 	t := Try{Quest: quest, Chunk: chunk, Diff: diff, At: now.UTC(), Level: in.Level, Torso: in.Torso, Merc: in.Merc}
+	e.ax.am.Lock()
+	if e.ax.ptry == nil {
+		e.ax.ptry = map[string]Try{}
+	}
+	e.ax.ptry[triesKey(diff, quest, chunk)] = t
+	e.ax.am.Unlock()
+}
+
+func triesKey(diff, quest, chunk string) string { return diff + "/" + ChunkKey(quest, chunk) }
+
+func (e *Exec) pendingTry(diff, quest, chunk string) *Try {
+	e.ax.am.Lock()
+	defer e.ax.am.Unlock()
+	if t, ok := e.ax.ptry[triesKey(diff, quest, chunk)]; ok {
+		return &t
+	}
+	return nil
+}
+
+// commitTries makes the pending attempt of the boss the hero stands at a real try: it was seen in the boss area.
+func (e *Exec) commitTries(in AutoInput) {
+	if in.BossHere == "" {
+		return
+	}
+	e.ax.am.Lock()
+	var hit []Try
+	for k, t := range e.ax.ptry {
+		if q, err := e.b.Quest(t.Quest); err == nil && q.Boss == in.BossHere {
+			hit = append(hit, t)
+			delete(e.ax.ptry, k)
+		}
+	}
+	e.ax.am.Unlock()
+	for _, t := range hit {
+		e.saveTry(t)
+	}
+}
+
+func (e *Exec) saveTry(t Try) {
 	if err := e.st.AddTry(t); err != nil {
-		e.o.Log("quest auto: attempt not saved", "chunk", ChunkKey(quest, chunk), "err", err)
+		e.o.Log("quest auto: attempt not saved", "chunk", ChunkKey(t.Quest, t.Chunk), "err", err)
 	}
 }
 
@@ -552,17 +605,28 @@ func (e *Exec) noteTry(quest, chunk, diff string, in AutoInput, now time.Time) {
 // changed state (levels gained, a filled body slot, a revived merc) and the attempts are capped (quest data autoRetry). ""
 // means the attempt may go; otherwise the words say what it waits for.
 func retryWhy(plan Plan, q Quest, chunk, diff string, in AutoInput) string {
+	return retryWhyP(plan, q, chunk, diff, in, nil)
+}
+
+// retryWhyP is retryWhy with the pending attempt: only the counted tries meet the cap, but the changed-state rule compares
+// with the pending one when there is one.
+func retryWhyP(plan Plan, q Quest, chunk, diff string, in AutoInput, pend *Try) string {
 	if q.AutoRetry == nil {
 		return ""
 	}
 	tries := plan.triesOf(diff, q.ID, chunk)
-	if len(tries) == 0 {
+	if len(tries) == 0 && pend == nil {
 		return ""
 	}
-	if len(tries) >= q.AutoRetry.Max {
+	if len(tries) >= q.AutoRetry.Max && !in.NoRetryCap {
 		return fmt.Sprintf("boss_failed: %d attempts by itself are spent; it waits for you", len(tries))
 	}
-	last := tries[len(tries)-1]
+	var last Try
+	if pend != nil {
+		last = *pend
+	} else {
+		last = tries[len(tries)-1]
+	}
 	if in.Level >= last.Level+q.AutoRetry.Levels || (in.Torso && !last.Torso) || (in.Merc && !last.Merc) {
 		return ""
 	}
@@ -590,15 +654,16 @@ func (e *Exec) autoRetryTick(plan Plan, diff int, in AutoInput, now time.Time) {
 			continue
 		}
 		tries := plan.triesOf(d, r.Quest, r.Chunk)
-		if len(tries) == 0 {
+		pend := e.pendingTry(d, r.Quest, r.Chunk)
+		if len(tries) == 0 && pend == nil && r.By != "auto" {
 			continue
 		}
-		why := retryWhy(plan, q, r.Chunk, d, in)
+		why := retryWhyP(plan, q, r.Chunk, d, in, pend)
 		if why == "" {
 			e.autoRetry(r, d, in, now)
 			return
 		}
-		if len(tries) >= q.AutoRetry.Max {
+		if len(tries) > 0 && len(tries) >= q.AutoRetry.Max && !in.NoRetryCap {
 			e.bossFailedOnce(plan, r, tries[len(tries)-1], why)
 		}
 	}

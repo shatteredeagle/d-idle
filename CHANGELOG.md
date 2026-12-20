@@ -46,6 +46,15 @@ Full notes: [docs/releases/0.1.5.md](docs/releases/0.1.5.md). Tag `didle-v0.1.5`
 - macOS arm64 bundle added: Developer ID signed (hardened runtime) and notarized in CI (first notarized build), Apple silicon only, macOS 15 or newer, tested on the project's own Macs only; the dmg installer is built by CI but not attached to the release yet.
 
 ## Unreleased / known issues
+- Merge branch 'main' into bosstry <!--sg:agent/bosstry-->
+- Merge branch 'main' into brokeboard <!--sg:agent/brokeboard-->
+- Merge branch 'main' into retrycaplab <!--sg:agent/retrycaplab-->
+- Merge branch 'main' into drvproto <!--sg:agent/drvproto-->
+- Merge branch 'main' into t6stretch3 <!--sg:agent/t6stretch3-->
+- Merge branch 'main' into pgclass <!--sg:agent/pgclass-->
+- Merge branch 'main' into t6stretch2 <!--sg:agent/t6stretch2-->
+- board: shipwire, d2botsock, tsdocs cards <!--sg:agent/board-1219n-->
+- board: waitpoll, yieldclock, featsread cards <!--sg:agent/board-1219l-->
 - Merge branch 'main' into board-1219j <!--sg:agent/board-1219j-->
 - Merge branch 'main' into dxstepper <!--sg:agent/dxstepper-->
 - Merge branch 'main' into brokedead <!--sg:agent/brokedead-->
