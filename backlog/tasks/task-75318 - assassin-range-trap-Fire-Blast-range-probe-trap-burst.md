@@ -1,0 +1,55 @@
+---
+id: TASK-75318
+title: 'assassin-range-trap: Fire Blast range probe, trap burst'
+status: Proposed
+assignee:
+  - credit-runner
+created_date: '2026-12-21T18:13:00Z'
+labels:
+  - bot
+  - probe
+  - lane-hero
+dependencies:
+  - TASK-75309
+priority: low
+ordinal: 69190000
+card: "assassin-range-trap"
+no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
+branch: agent/board-1221i
+lane: next
+verified: U
+result: "not started: card only"
+partial: true
+partial_reason: 'card filed, work not started'
+live_check: "lane-lab: live probe of the real Fire Blast cast distance on a hidden instance, then the burst change."
+controls: TODO
+owns:
+  - "internal/combat/classdata/skills.json"
+  - "internal/combat/trap.go"
+exclusive: []
+contracts: []
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Source: docs/probes/sololeveling-synthesis-2026-12-21.md rank 24; row ids below are from the seven audit docs `docs/probes/sololeveling-rowbyrow-<class>-2026-12-21.md`. Tags: V read in the audit, S secondary, U unverified; nothing here ran.
+
+SoloLeveling vs ours: SoloLeveling casts Fire Blast at range 8, ours at 15; SoloLeveling lays a trap stack (ASS 3, 4; `skills.json`, `trap.go`). Live-probe the real cast distance before changing 8 to 15; allow a three-trap burst when mana covers it. The probe is a ready-to-run live checklist; the code change follows the reading.
+
+Metric: damage per kill in Blood Moor; Andariel kill time.
+
+Lever freeze (R3 5.5, owner 2026-12-20): no new knob; data rows and code changes only; one behaviour change per arm group; no default flip without a reading on the new panel.
+
+Behaviour change: the test runs against two builds (the default Sorceress and one other class), per AGENTS.md build flexibility; builds are data (profile or class rows), no class check in Go.
+
+Review line: 2027-01-04 (14 days after filing): read the metric; if it did not move, revert the row or fold it into a constant.
+
+Done when: the change merged with its test, metric read on the next arm group; the card is filed only, work not started.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
+- [ ] #2 Live check (lane-lab): live probe of the real Fire Blast cast distance on a hidden instance, then the burst change.
+<!-- AC:END -->
