@@ -221,3 +221,47 @@ func TestBaseModeScansOnlyChangedFiles(t *testing.T) {
 		t.Errorf("staged mode: %v %v", st, err)
 	}
 }
+
+// TestPhraseAllowSafetyProof (R1 #10): in ONE file, with the real allow list, the game proper noun passes while the bare private
+// host token, a private address, a home path and a token next to a domain suffix still fail.
+func TestPhraseAllowSafetyProof(t *testing.T) {
+	b, err := os.ReadFile("../../docs/process/leakcheck-allow.txt")
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := parseAllow(string(b))
+	file := strings.Join([]string{
+		"The Act 1 boss waits in the Forgotten Tower.", // clean
+		"Run it on orion tonight.",                     // machine
+		"The box is at 192.168.1.20 now.",              // ip
+		"See /home/alice/code for it.",                 // homepath
+		"Open orion.lan.birbhub.com:8897.",             // machine and domain
+	}, "\n")
+	byLine := map[int]map[string]int{}
+	for _, h := range scanText("docs/x.md", file, a) {
+		if byLine[h.Line] == nil {
+			byLine[h.Line] = map[string]int{}
+		}
+		byLine[h.Line][h.Class]++
+	}
+	if len(byLine[1]) != 0 {
+		t.Errorf("the Forgotten Tower line must pass, got %v", byLine[1])
+	}
+	for line, class := range map[int]string{2: "machine", 3: "ip", 4: "homepath", 5: "domain"} {
+		if byLine[line][class] == 0 {
+			t.Errorf("line %d must still hit %s, got %v", line, class, byLine[line])
+		}
+	}
+}
+
+func TestExplainNamesTokenAndFix(t *testing.T) {
+	r := &Report{Hits: []Hit{{Path: "docs/x.md", Line: 3, Class: "machine", Text: "orion"}, {Path: "docs/y.md", Line: 1, Class: "secret"}}}
+	var sb strings.Builder
+	r.explain(&sb, false)
+	out := sb.String()
+	for _, want := range []string{`docs/x.md:3: machine: "orion"`, "secret-shaped text, not echoed", "reword", "phrase <Name>", "never the bare token"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("explain output lacks %q:\n%s", want, out)
+		}
+	}
+}

@@ -180,8 +180,33 @@ func main() {
 		rep.print(os.Stdout, *list)
 	}
 	if *mode == "fail" && rep.TotalHits > 0 {
+		if !*asJSON {
+			rep.explain(os.Stderr, *list)
+		}
 		os.Exit(1)
 	}
+}
+
+// explain names the offending tokens and the fix, so an author does not guess (the first maxExplain hits; all of them are
+// already printed with -list). Secret-class hits carry no text and are never echoed.
+func (r *Report) explain(w io.Writer, listed bool) {
+	const maxExplain = 12
+	if !listed {
+		for i, h := range r.Hits {
+			if i == maxExplain {
+				fmt.Fprintf(w, "  ... and %d more (run with -list)\n", len(r.Hits)-maxExplain)
+				break
+			}
+			tok := h.Text
+			if tok == "" {
+				tok = "(secret-shaped text, not echoed)"
+			}
+			fmt.Fprintf(w, "  %s:%d: %s: %q\n", h.Path, h.Line, h.Class, tok)
+		}
+	}
+	fmt.Fprintln(w, "leakcheck: FAILED. Fix: reword the token (say \"the worker host\" or a role, never a machine, person, address or home path).")
+	fmt.Fprintln(w, "  A game proper noun that contains a private token (a place or monster name): add the WHOLE phrase as a `phrase <Name>` line")
+	fmt.Fprintln(w, "  to docs/process/leakcheck-allow.txt (commons lane card), never the bare token. The bare host token always fails.")
 }
 
 // changedSince lists the existing files that differ from base: committed on this branch (merge-base diff), staged, or
