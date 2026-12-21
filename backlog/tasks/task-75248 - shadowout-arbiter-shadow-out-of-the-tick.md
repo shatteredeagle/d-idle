@@ -19,6 +19,7 @@ lane: next
 verified: U
 result: "merged, not verified live. With bot.arbiterControl 0 the tick no longer evaluates the arbiter shadow (no view, no tick line, no starved rows); shadow code stays reachable for the replay and control paths and tests. Dark row bot.arbiterShadow set to retired; the knob was already deleted. CPU profile gain not measured offline."
 evidence: "go vet + go test -count=1 -p 1 ./internal/bot ./internal/env ./tools/knobdump (worker host); TestShadowNotOnTheTickByDefault"
+partial: true
 partial_reason: "AC2 CPU profile with the shadow frames gone needs a live run: lane-lab"
 owns:
   - "internal/bot/shadow.go"
