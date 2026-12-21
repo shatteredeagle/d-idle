@@ -3,7 +3,7 @@ id: TASK-74796
 title: >-
   herostatar: the hero sheet's Attack Rating as derived (stat 19 + dex share,
   then the percent bonus stat 119), tagged U against the screen
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T04:44:00Z'
@@ -17,7 +17,7 @@ dependencies: []
 priority: low
 ordinal: 68946000
 card: "herostatar"
-branch: agent/herostatar
+branch: agent/board-1220n
 lane: later
 verified: U
 live_check: "same lab comparison as TASK-74780 for a Paladin and a Sorceress with different dex: Hero panel Attack Rating equals the game C screen; success line: both match, else the U formula is replaced"
@@ -28,8 +28,10 @@ owns:
   - "cmd/d2bot/wiring_test.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live. Owns widened, approved by the coordinator 2026-12-16 (catalog.go: ToHitFactor forward on dataCatalog). The Hero screen's Attack Rating may differ from the game's C screen until the lab comparison (lab-live-boxes list): Hero screen AR vs HeroSheet.AttackRating for a Paladin and a Sorceress with a dex or to-hit% item. Order dex share then percent, dex-7 base and stat 19 content are U. Owns widened again for cmd/d2bot/wiring_test.go (one prodTypes Catalog row; gate #3528), approved by the coordinator 2026-12-17."
+result: "merged, offline vector only; the live Hero panel vs C screen comparison (Stamina, Attack Rating, second damage row decision) moves to card herostatlive (owner 2026-12-20). Not verified live."
 evidence: "go test -run TestSheet ./internal/bot; go vet; GOOS=windows go vet ./internal/bot"
+partial: true
+partial_reason: "closed or moved by the coordinator on the owner answers of 2026-12-20 (Verify walk-through); the unticked live boxes were not run"
 ---
 
 ## Description

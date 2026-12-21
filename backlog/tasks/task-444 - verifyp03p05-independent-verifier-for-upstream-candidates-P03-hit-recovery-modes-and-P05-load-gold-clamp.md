@@ -3,7 +3,7 @@ id: TASK-444
 title: >-
   verifyp03p05: independent verifier for upstream candidates P03 (hit-recovery
   modes) and P05 (load gold clamp)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-14T21:28:00Z'
@@ -20,11 +20,14 @@ card: "verifyp03p05"
 owns:
   - "docs/upstream/verifier-p03-p05-2026-11-14.md"
 exclusive: []
-result: "P05 PASS WITH CHANGES, P03 PASS WITH CHANGES (not postable: clang-tidy 3 errors, restart claim lacks an oracle, block_len.py game never run); d2d side V run on the NAS builder (17,195/34,314 -> 0, R 10 15 -> 10 10, 363/539 -> 0), game side S; not verified live, no emulator run (worker host off limits) closecards3 Remaining (live): #5 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Emulator runs done on the worker host (live/emulator; blocked today, the worker host off limits). Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, needs-triage: are upstream candidates P03 (hit recovery modes) and P05 (load gold clamp) still wanted? Verdict was PASS WITH CHANGES, not postable (clang-tidy 3 errors, restart claim lacks an oracle); the emulator runs of AC5 were blocked on worker-host access"
+result: "Verifier pass done (P05 pass with changes, P03 pass with changes, not postable). The emulator differential on the worker host is owned by the decomp lane (lane-decomp); nothing posted; posting needs the owner's go. Owner 2026-12-20."
 contracts: []
 lane: "later"
 live_check: "run the emulator differential on the worker host for P03 and P05 per docs/upstream/verifier-p03-p05-2026-11-14.md, success = 0 differences game side"
 lane_note: "needs-triage: are upstream candidates P03 (hit recovery modes) and P05 (load gold clamp) still wanted? Verdict was PASS WITH CHANGES, not postable (clang-tidy 3 errors, restart claim lacks an oracle); the emulator runs of AC5 were blocked on worker-host access"
+partial: true
+partial_reason: "closed or moved by the coordinator on the owner answers of 2026-12-20 (Verify walk-through); the unticked live boxes were not run"
+evidence: "owner answer in chat 2026-12-20 (Verify walk-through)"
 ---
 
 ## Description
