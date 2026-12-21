@@ -54,9 +54,9 @@ func (f *fakeTaker) TakeCorpse(ctx context.Context, area int) (bool, error) {
 	return true, nil
 }
 
-// User request 2026-11-25: a corpse that three tries in the field could not fetch is not given up (all four deaths so far
-// were abandoned, the hero lay naked and wore junk). The bot starts a fresh game, the game moves the corpse to town (V d2d), and
-// the first thing in the new game is the click on it. Two classes. Must fail without the reset: the old code abandoned it.
+// User request 2026-11-25: a corpse is not given up (all four deaths so far were abandoned, the hero lay naked and wore junk).
+// The bot starts a fresh game, the game moves the corpse to town (V d2d), and the first thing in the new game is the click on
+// it; since card corpseorder that is the first answer to a death (the three field tries no longer run before it). Two classes.
 func TestCorpseResetAfterFailedTriesAndTakenInTown(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		for _, late := range []bool{false, true} {
@@ -71,7 +71,7 @@ func testCorpseTownPickup(t *testing.T, class d2.Class, late bool) {
 	{
 		t.Run(fmt.Sprintf("%v/late=%v", class, late), func(t *testing.T) {
 			var tk *fakeTaker
-			g := newRig(t, func(c *Config, d *Deps, tu *env.Tuning) { tu.Bot.CorpseResetFirst = 0 }) // the field tries are the original order
+			g := newRig(t)
 			tk = &fakeTaker{g: g, late: late}
 			g.r.d.CorpseTake = tk
 			g.r.d.Cycler = fakeCycler{g.w}
@@ -91,11 +91,10 @@ func testCorpseTownPickup(t *testing.T, class d2.Class, late bool) {
 			g.waitFor("death", func() bool { return len(g.events(goals.EvDeath)) == 1 })
 			respawn(g)
 			g.w.set(func(w *world) { w.x, w.y = 300, 310 })
-			g.waitFor("three tries", func() bool { return g.w.count("back 2") >= 3 })
 			g.waitFor("fresh game", func() bool { return g.w.count("newgame") > 0 })
 			g.waitFor("corpse taken in town", func() bool { return tk.calls.Load() > 0 })
-			if g.w.count("back 2") != 3 {
-				t.Fatalf("%d field tries, want 3: %s", g.w.count("back 2"), g.w.log())
+			if g.w.count("back 2") != 0 {
+				t.Fatalf("%d field tries, want none (reset first): %s", g.w.count("back 2"), g.w.log())
 			}
 			if g.w.count("takecorpse") != 1 {
 				t.Fatalf("corpse clicked %d times: %s", g.w.count("takecorpse"), g.w.log())

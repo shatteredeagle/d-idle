@@ -14,7 +14,7 @@ import (
 func TestBoardFailSpendInFieldDrinks(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		t.Run(class.String(), func(t *testing.T) {
-			g := fieldPauseRig(t, class, 36, 43, true, 1)
+			g := fieldPauseRig(t, class, 36, 43, true)
 			t0 := g.clock.Now()
 			g.r.boardFailSpend(context.Background(), true, false)
 			if n := g.w.count("act drink-life"); n < 1 {
@@ -31,14 +31,14 @@ func TestBoardFailSpendInFieldDrinks(t *testing.T) {
 func TestBoardFailSpendNoFailOrTown(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		t.Run(class.String(), func(t *testing.T) {
-			g := fieldPauseRig(t, class, 36, 43, true, 1)
+			g := fieldPauseRig(t, class, 36, 43, true)
 			t0 := g.clock.Now()
 			g.r.boardFailSpend(context.Background(), false, false)
 			g.r.boardFailSpend(context.Background(), true, true)
 			if g.clock.Now() != t0 || g.w.count("act ") != 0 {
 				t.Fatalf("no failure: nothing spent, nothing done: %v %s", g.clock.Now().Sub(t0), g.w.log())
 			}
-			g = fieldPauseRig(t, class, 1, 43, false, 1)
+			g = fieldPauseRig(t, class, 1, 43, false)
 			g.r.boardFailSpend(context.Background(), true, false)
 			if n := g.w.count("act "); n != 0 {
 				t.Fatalf("a town failure spend acted: %s", g.w.log())
@@ -51,7 +51,7 @@ func TestBoardFailSpendNoFailOrTown(t *testing.T) {
 func TestLowLifeWaitInFieldChickens(t *testing.T) {
 	for _, class := range []d2.Class{d2.Paladin, d2.Sorceress} {
 		t.Run(class.String(), func(t *testing.T) {
-			g := fieldPauseRig(t, class, 36, 20, true, 1)
+			g := fieldPauseRig(t, class, 36, 20, true)
 			g.fight.safety = func(s *d2.Snapshot) SafetyAction {
 				if s.Player.InTown() || s.Player.Life*100 >= 25*s.Player.MaxLife {
 					return SafetyNone

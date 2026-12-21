@@ -8,7 +8,7 @@ import (
 )
 
 func guardOn(w *task.World) {
-	w.RouteMinLevel, w.ImbueMinLevel, w.ImbueNeedsMerc, w.ImbueUseful = 20, 20, true, true
+	w.RouteMinLevel, w.ImbueMinLevel, w.ImbueUseful = 20, 20, true
 }
 
 // a Normal Act 1 character with Den and Blood Raven done, Tools and Tower open (the Soaky situation).
@@ -43,11 +43,6 @@ func TestImbueSkippedBelow20OrNoMerc(t *testing.T) {
 	}
 	if p := c.Plan(w, nil); p.Group != task.QTools {
 		t.Errorf("clvl 20 merc plan %q", p.ID)
-	}
-	// knob off: needs no merc
-	w = routeWorld(20, func(w *task.World) { w.ImbueNeedsMerc = false })
-	if task.ImbueSkipWhy(w) != "" {
-		t.Error("imbueNeedsMerc off, clvl 20: not skipped")
 	}
 	// the chain is never blocked: with Tower done a skipped Tools lets the plan go on
 	w = routeWorld(12, func(w *task.World) { w.Quests[task.QTower] = task.QuestState{Stage: task.StageDone} })

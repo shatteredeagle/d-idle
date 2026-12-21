@@ -44,14 +44,13 @@ type fakeSaver struct {
 
 func (f *fakeSaver) Save(context.Context) error { f.calls++; return f.err }
 
-// splitSaveRun fires the "smith" split (not pre) with the given saver and knob and returns the log. The second class
+// splitSaveRun fires the "smith" split (not pre) with the given saver and returns the log. The second class
 // stands in for another build: nothing in the path reads the class.
-func splitSaveRun(t *testing.T, class d2.Class, sv Saver, knob int) string {
+func splitSaveRun(t *testing.T, class d2.Class, sv Saver) string {
 	t.Helper()
 	g := newRig(t)
 	var buf bytes.Buffer
 	g.r.e.Log = slog.New(slog.NewJSONHandler(&buf, nil))
-	g.r.e.Tune.Bot.SaveAtSplit = knob
 	g.r.d.Saver = sv
 	q := &fakeQuests{}
 	g.r.d.Task = &TaskDeps{Quests: q}
@@ -68,21 +67,17 @@ func splitSaveRun(t *testing.T, class d2.Class, sv Saver, knob int) string {
 func TestSplitSave(t *testing.T) {
 	for _, class := range []d2.Class{0, 1} {
 		ok := &fakeSaver{}
-		out := splitSaveRun(t, class, ok, 1)
+		out := splitSaveRun(t, class, ok)
 		if ok.calls != 1 || !strings.Contains(out, `"saved":true`) || !strings.Contains(out, "split save ok") {
 			t.Errorf("class %d: calls %d: %s", class, ok.calls, out)
 		}
 		bad := &fakeSaver{err: errors.New("err not in a game")}
-		out = splitSaveRun(t, class, bad, 1)
+		out = splitSaveRun(t, class, bad)
 		if bad.calls != 1 || !strings.Contains(out, `"saved":false`) || !strings.Contains(out, "split save failed") {
 			t.Errorf("class %d failing saver: %s", class, out)
 		}
 	}
-	off := &fakeSaver{}
-	if out := splitSaveRun(t, 0, off, 0); off.calls != 0 || !strings.Contains(out, `"saved":false`) {
-		t.Errorf("knob 0 must not save: %d %s", off.calls, out)
-	}
-	if out := splitSaveRun(t, 0, nil, 1); !strings.Contains(out, "no d2d control channel") || !strings.Contains(out, `"saved":false`) {
+	if out := splitSaveRun(t, 0, nil); !strings.Contains(out, "no d2d control channel") || !strings.Contains(out, `"saved":false`) {
 		t.Errorf("nil saver: %s", out)
 	}
 	// A pre split (earned save) is not this run's moment: no save.

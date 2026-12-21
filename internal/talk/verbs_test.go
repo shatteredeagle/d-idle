@@ -231,19 +231,13 @@ func TestVerbFallsBackToClicks(t *testing.T) {
 	}
 }
 
-// Caps without input.quest-talk, the knob at 0, and a travel row all click; the verbs are not touched.
+// Caps without input.quest-talk and a travel row both click; the verbs are not touched.
 func TestVerbOffPaths(t *testing.T) {
 	fv := &fakeVerbs{opens: []input.QuestTalk{greeting}}
 	svc := &verbServices{}
 	d, _, _ := verbRig(d2.Sorceress, fv, svc, "input.buy")
 	if err := d.Talk(context.Background(), task.NPCKashya, "reward"); err != nil || len(fv.talks) != 0 || len(svc.opened) != 1 {
 		t.Fatalf("caps missing: %v talks %d clicks %v", err, len(fv.talks), svc.opened)
-	}
-	svc = &verbServices{}
-	d, _, tune := verbRig(d2.Paladin, fv, svc)
-	tune.Quests.TalkVerb = 0
-	if err := d.Talk(context.Background(), task.NPCCharsi, "imbue:best"); err != nil || len(fv.talks) != 0 || svc.imbues != 1 {
-		t.Fatalf("knob 0: %v talks %d imbues %d", err, len(fv.talks), svc.imbues)
 	}
 	svc = &verbServices{}
 	d, p, _ := verbRig(d2.Sorceress, fv, svc)
