@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69136000
 card: "stallinv"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/board-1220k
+branch: agent/stallinv
 lane: next
 verified: U
 result: "merged, not verified live. Rows dead-no-respawn, verdict-no-action, no-state-read (constants, no knob) write a journal stall event with cause and step on the virtual clock. The RN6181 window replays (inline 4-row fixture) and fires no-state-read, count in Counters/panel; the other two are covered synthetically on Sorceress and Paladin facts."
