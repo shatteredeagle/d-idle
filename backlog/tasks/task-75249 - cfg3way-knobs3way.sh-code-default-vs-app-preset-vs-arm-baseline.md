@@ -1,7 +1,7 @@
 ---
 id: TASK-75249
 title: 'cfg3way: knobs3way.sh, code default vs app preset vs arm baseline'
-status: In Progress
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T01:40:00Z'
@@ -14,8 +14,9 @@ priority: medium
 ordinal: 69140000
 card: "cfg3way"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/cfg3way
+branch: agent/board-1221h
 lane: next
+fixes: main-red
 verified: U
 result: "merged, not verified live (offline: knobs3way_test.sh 8 ok; diff on main lists 14 knobs for the legacy-rkk arm)"
 owns:
