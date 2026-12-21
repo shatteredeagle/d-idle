@@ -15,7 +15,7 @@ priority: high
 ordinal: 69170000
 card: "sldrink-one-bot"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/sldrinkonebot
 lane: next
 verified: U
 result: "not started: card only"
@@ -24,6 +24,9 @@ partial_reason: 'card filed, work not started'
 live_check: "lane-lab: metric of the card read on the next arm group"
 owns:
   - "internal/bot/resource.go"
+  - "internal/bot/autopsy.go"
+  - "internal/bot/invariants.go"
+  - "internal/bot/resource_drink_test.go"
 exclusive: []
 contracts: []
 ---
