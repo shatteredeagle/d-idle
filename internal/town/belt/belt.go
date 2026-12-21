@@ -446,7 +446,7 @@ func columnHeld(slots int, items []Placed, c int) bool {
 }
 
 // Surplus finds the belt column to empty so that a potion of the starved kind k gets a column: among the columns of the
-// OTHER kinds (mana only) that hold more columns than the band plans for them, the one with the fewest potions (ties: the right-most).
+// OTHER kinds (mana, and healing when mana is the starved kind) that hold more columns than the band plans for them, the one with the fewest potions (ties: the right-most).
 // It returns that column's boxes top first (a column is emptied from the top) and its kind. ok is false when k already
 // fits (PlaceFor says yes) or no kind has a column to spare, so a plan the player set on purpose (all mana) is never
 // "repaired" and a belt with nothing to give is left alone. Hysteresis: only columns above the plan are offered, and
@@ -469,8 +469,10 @@ func Surplus(slots int, items []Placed, k Kind, b Band) (boxes []int, from Kind,
 				bottom, kind = p.Box, p.Kind
 			}
 		}
-		// only mana is ever taken out: a healing or rejuvenation column is survival stock, a repair never gives it up
-		if n == 0 || kind != MP || kind == k || held[kind] <= b.planCols(kind) {
+		// Mana is taken out for any starved kind. A healing column is given up only for mana and only above the plan's
+		// healing columns (game-placed potions can open a third one, which starves mana, card beltrepair); rejuvenation
+		// is never given up.
+		if n == 0 || kind == k || held[kind] <= b.planCols(kind) || !(kind == MP || kind == HP && k == MP) {
 			continue
 		}
 		if n < bestN {
@@ -488,6 +490,33 @@ func Surplus(slots int, items []Placed, k Kind, b Band) (boxes []int, from Kind,
 		}
 	}
 	return boxes, from, len(boxes) > 0
+}
+
+// ColumnKinds lists the kind of each belt column ("-" for an empty one) and, when a kind holds more columns than the band
+// plans for it, that kind (None otherwise). It feeds the one log line that names how the belt got over plan.
+func ColumnKinds(slots int, items []Placed, b Band) (cols [Columns]string, over Kind) {
+	for c := range cols {
+		cols[c] = "-"
+	}
+	var bottom [Columns]int
+	for c := range bottom {
+		bottom[c] = -1
+	}
+	for _, p := range items {
+		if p.Box < 0 || p.Box >= slots {
+			continue
+		}
+		if c := p.Box % Columns; bottom[c] < 0 || p.Box < bottom[c] {
+			bottom[c], cols[c] = p.Box, p.Kind.String()
+		}
+	}
+	held, _ := heldColumns(slots, items)
+	for _, k := range []Kind{HP, MP, RV} {
+		if held[k] > b.planCols(k) {
+			return cols, k
+		}
+	}
+	return cols, None
 }
 
 // WillBeltFor is WillBelt with PlaceFor's reserve: a ground potion the game would put in a column the plan keeps for
