@@ -266,7 +266,7 @@
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
 | leavefall | proposed | - | `internal/combat/safety.go`<br>`internal/combat/fighter.go`<br>`internal/combat/safety_test.go` | - |
-| causefields-hero | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/safety.go`<br>`internal/combat/potioneffect.go` | - |
+| causefields-hero | proposed | - | `internal/combat/fighter.go`<br>`internal/combat/safety.go`<br>`internal/combat/potioneffect.go`<br>`internal/combat/cause.go`<br>`internal/combat/cause_test.go`<br>`internal/combat/fight.go`<br>`internal/combat/nest.go`<br>`internal/combat/reflex.go`<br>`internal/combat/resource.go`<br>`internal/combat/hard.go`<br>`internal/combat/portalverb.go`<br>`internal/combat/evidence.go`<br>`internal/combat/evidence_test.go`<br>`internal/combat/guardevidence_test.go` | - |
 | threatobs | proposed | - | `internal/combat/fighter.go`<br>`internal/resource/castguard.go`<br>`internal/resource/castguard_test.go` | - |
 | manatripgate | proposed | - | `internal/town/chores.go`<br>`internal/town/chores_test.go`<br>`docs/contracts/town-basics.md` | - |
 | linesgold | proposed | - | `internal/combat/drinkrule.go`<br>`internal/resource/tuning.go`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/testdata/drinksource.golden.txt` | - |
@@ -320,6 +320,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 281a4c5044 12-21 09:49 `Merge agent/causefields-hero: Merge branch 'main' into causefields-hero` (causefields-hero)
+- 64077d862d 12-21 09:46 `Merge branch 'main' into causefields-hero` (-)
 - 98e71d239f 12-21 09:39 `Merge agent/linesgold: Merge branch 'main' into linesgold` (linesgold)
 - 8d171bce59 12-21 09:36 `Merge branch 'main' into linesgold` (-)
 - 7ec51e9687 12-21 09:34 `Merge agent/board-1221g: board: fabletrack, tracker card for the whole architecture review` (board-1221g)
@@ -328,6 +330,4 @@
 - b45bcfd842 12-21 09:17 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
 - 88fdbf79a2 12-21 09:14 `Merge branch 'main' into lab-cards-2026-12-21` (-)
 - d61d764b3b 12-21 09:11 `Merge agent/board-1221f: board: sxdec, sorcexp closed unclear by the fixed rule (owner), decisions line` (board-1221f)
-- dfa08e828b 12-21 08:44 `Merge agent/board-1221e: board: TASK-75275 beltrepair keeps an unticked live box (J arms); main hygiene verify_all_ticked 100 > 99 red` (board-1221e)
-- 3e24916dea 12-21 07:55 `Merge agent/beltrepair: beltrepair: card` (beltrepair)
 <!-- statusgen:end -->
