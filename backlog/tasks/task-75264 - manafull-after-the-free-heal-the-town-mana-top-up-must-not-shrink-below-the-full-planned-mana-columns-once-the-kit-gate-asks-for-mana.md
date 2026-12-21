@@ -1,10 +1,13 @@
 ---
 id: TASK-75264
-title: 'manafull: after the free heal the town mana top-up must not shrink below the full planned mana columns once the kit gate asks for mana'
-status: Proposed
+title: >-
+  manafull: after the free heal the town mana top-up must not shrink below the
+  full planned mana columns once the kit gate asks for mana
+status: Verify
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:03:00Z'
+updated_date: '2026-12-21T07:40:00Z'
 labels:
   - bot
   - bot-fix
