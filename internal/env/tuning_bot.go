@@ -119,13 +119,13 @@ type BotTuning struct {
 	// Anti-flail guard (internal/bot/flail.go): FlailMoves area changes within FlailWindowMin minutes without a kill or
 	// XP hold the bot in place for FlailHoldMin minutes (doubled per repeat, at most x8). 0 moves = off.
 	FlailMoves, FlailWindowMin, FlailHoldMin int
-	// Intent arbiter shadow (internal/arbiter, docs/arbiter.md), always on: it runs beside the chain and
-	// logs where it would choose differently; it never acts. Dwell is its commitment lease, TravelSec the window in
+	// Intent arbiter shadow (internal/arbiter, docs/arbiter.md): off the tick since card shadowout (2026-12-20); it runs
+	// beside the chain only while bot.arbiterControl is 1, logs where it would choose differently and never acts itself. Dwell is its commitment lease, TravelSec the window in
 	// which an area change is not undone without progress, LogGapSec the rate limit of the divergence lines.
 	ArbiterDwellSec, ArbiterTravelSec, ArbiterLogGapSec int
 	// ArbiterControl [dark-launch]: 1 lets the arbiter ACT for the families in the ArbiterFamilies bit list (bit order:
-	// arbiter.Families); the chain's hooks of such a family defer to its decision. 0 (default) changes nothing. Needs
-	// the shadow (always on). Enable rule: data/darklaunch.json.
+	// arbiter.Families); the chain's hooks of such a family defer to its decision. 0 (default) changes nothing. Runs
+	// on the shadow (evaluated while this is 1). Enable rule: data/darklaunch.json.
 	ArbiterControl, ArbiterFamilies int
 	FailsafePauseMaxSec             int
 	// Invariant monitor (internal/bot/invariants.go, docs/invariants.md): 1 checks the invariant table once per tick and
