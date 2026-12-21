@@ -17,12 +17,10 @@ no_milestone: "SoloLeveling drink alignment (owner D1-D5 follow-up, synthesis th
 branch: agent/goalpatch
 lane: next
 ship: on
-evidence: "canary: deaths per arm not above control; potions bought per vh; bot log drink lines per class"
+evidence: the worker host go vet and go test -count=1 -p 1 ./internal/bot ok 247s; tests TestRunnerDrinkLinesFollowTheResolver, TestGoalSitesReadSnapTuning, windows-check ok
 verify: live
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
+verified: offline
+result: "merged, not verified live: choresDue (RecoveryKitTrip, HealingCapacity), lowLifeGate (FieldHealHold) and fieldVerdict (FieldGate) read r.snapTuning(s); Sorceress/Amazon/Necromancer Runner drink lines 55/25 -> 75/65, Paladin (no row) stays on the knobs; resumeLifePct unchanged"
 live_check: "lane-lab arm group: Runner drink lines of Sorceress/Amazon/Necromancer read 75/65 (from 55/25); deaths per arm not above control; potions bought per vh"
 owns:
   - "internal/bot/goal.go"
