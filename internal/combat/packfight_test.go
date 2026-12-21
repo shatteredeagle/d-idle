@@ -17,6 +17,7 @@ func TestPaladinNoManaBigPackSwings(t *testing.T) {
 	g.aura = 0
 	h.s.mana, h.s.maxM, h.s.manaRegen = 0, 30, 0
 	h.s.life, h.s.maxL = 150, 150
+	h.s.stock(itHP1, 0, 8)
 	for i := 0; i < 12; i++ {
 		h.s.addMon(uint32(10+i), clsFallen, 104+float64(i%4), 100+float64(i/4), 20, 1, 5)
 	}

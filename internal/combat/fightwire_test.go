@@ -26,19 +26,20 @@ func TestFightEmitsTelemetryLine(t *testing.T) {
 
 func TestSafetyCurseRetreatDrinks(t *testing.T) {
 	h := newHarness(t)
+	h.f.e.Tune.Combat.CurseRetreatPct = 90 // the profile drink line is 75 now, so the curse line must sit above it
 	h.s.stock(itHP1, 0, 2)
 	h.s.addMon(10, clsFallen, 110, 100, 30, 0, 0)
 	snap, _ := h.s.snapshot()
 	p := snap.Player
-	p.MaxLife, p.Life = 100, 55 // above the plain drink line, below the curse line
+	p.MaxLife, p.Life = 100, 80 // above the plain drink line (75), below the curse line
 	id := curseIDs.Amplify
 	p.States[id>>5] |= 1 << (uint(id) & 31)
 	if a := h.f.Safety(snap); a != DrinkLife {
-		t.Fatalf("cursed at 55%%: %v", a)
+		t.Fatalf("cursed at 80%%: %v", a)
 	}
 	p.States = [6]uint32{}
 	if a := h.f.Safety(snap); a != SafetyNone {
-		t.Fatalf("uncursed at 55%%: %v", a)
+		t.Fatalf("uncursed at 80%%: %v", a)
 	}
 }
 

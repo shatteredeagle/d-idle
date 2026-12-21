@@ -271,7 +271,7 @@
 | slgate-none | proposed | - | `internal/plandata/actgates.json`<br>`internal/plandata/actgates_test.go`<br>`internal/bot/andplan_test.go`<br>`release/gates.json`<br>`internal/watch/herostrip_test.go` | - |
 | slantidote8 | proposed | - | `internal/boss/encounters.json`<br>`internal/task/gate.go`<br>`internal/boss/cure_test.go`<br>`internal/boss/preantidote_test.go`<br>`internal/boss/restock_test.go`<br>`internal/bot/hellrules_test.go` | - |
 | sldrink-one-bot | proposed | - | `internal/bot/resource.go` | - |
-| sldrink-rows | proposed | - | `internal/combat/classdata/profiles.json` | - |
+| sldrink-rows | proposed | - | `internal/combat/classdata/profiles.json`<br>`internal/combat/testdata/drinksource.golden.txt`<br>`internal/combat/drinkrule_test.go`<br>`internal/combat/cause_test.go`<br>`internal/combat/dangerwire_test.go`<br>`internal/combat/fightwire_test.go`<br>`internal/combat/fightend_test.go`<br>`internal/combat/ladder_t0_test.go`<br>`internal/combat/packfight_test.go`<br>`internal/combat/pinned_test.go`<br>`internal/combat/sim_test.go` | - |
 | palrepl | proposed | - | `tools/provingground/scenarios/palrepl.json`<br>`docs/probes/palrepl-2026-12-21.md` | - |
 | palsldefault | proposed | - | `cmd/d2bot/class.go`<br>`cmd/d2bot/sorcready_test.go`<br>`internal/env/tuning_quests.go` | - |
 | sorcdoor | proposed | - | `internal/boss/encounters.json`<br>`internal/boss/lines_test.go`<br>`internal/boss/yield_test.go` | - |
@@ -349,6 +349,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 3e7dc7ee27 12-21 16:22 `Merge agent/sldrinkrows: Merge branch 'main' into sldrinkrows` (sldrinkrows)
+- 24b1b29644 12-21 16:20 `Merge branch 'main' into sldrinkrows` (-)
 - 54544b8859 12-21 16:11 `Merge agent/necrodoor: Merge branch 'main' into necrodoor` (necrodoor)
 - cfda0c636d 12-21 16:08 `Merge branch 'main' into necrodoor` (-)
 - ce57014e01 12-21 16:01 `Merge agent/sorcdoor: Merge branch 'main' into sorcdoor` (sorcdoor)
@@ -357,6 +359,4 @@
 - a0bfaff356 12-21 15:55 `Merge branch 'main' into sorcdoor` (-)
 - 05756adb69 12-21 15:54 `Merge branch 'main' into census2bh` (-)
 - d23c728344 12-21 15:54 `Merge branch 'main' into cfportal` (-)
-- 02bbae51fa 12-21 15:48 `Merge agent/sldrinkhero: sldrink-one-hero: card result` (sldrinkhero)
-- c06c5b7b1b 12-21 15:32 `Merge agent/board-1221j: Merge branch 'main' into board-1221j` (board-1221j)
 <!-- statusgen:end -->

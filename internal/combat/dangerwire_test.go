@@ -73,9 +73,9 @@ func TestDangerDrinksFirstAndEarly(t *testing.T) {
 		if a := h.f.Safety(dangerSnap(h, 46, 132)); a != DrinkLife {
 			t.Errorf("%v at 35 percent with a potion: %v", class, a)
 		}
-		// 70 percent: headroom 92 - 33 = 59, damage 19.5: score 0.33, below the early line: nothing, as today
-		if a := h.f.Safety(dangerSnap(h, 92, 132)); a != SafetyNone {
-			t.Errorf("%v at 70 percent: %v", class, a)
+		// 79 percent (the SoloLeveling row drinks below 75): headroom 104 - 33 = 71, damage 19.5: score 0.27, below the early line: nothing
+		if a := h.f.Safety(dangerSnap(h, 104, 132)); a != SafetyNone {
+			t.Errorf("%v at 79 percent: %v", class, a)
 		}
 		// 45 percent: headroom 59 - 33 = 26, score 0.75: drinks early (the old line would drink at 55 too: same here)
 		// and at 58 percent (headroom 43, score 0.45) the score stays quiet while the old line does too.
