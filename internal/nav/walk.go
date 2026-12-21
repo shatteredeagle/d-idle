@@ -764,12 +764,15 @@ const maxYields = 4
 // packRadius is how close a living monster must be to count as the thing a stalled walk is stuck in.
 const packRadius = 8.0
 
-// packNear lists the living non-NPC monsters within packRadius of the character.
+// packNear lists the living non-NPC monsters within packRadius of the character. The hero's own merc is not a pack
+// (it stands next to the hero all game and made 164 of 301 "stalled by monsters" yields in one run); it is found by
+// class like d2.FindMerc, because the unit owner words read 0/0 for a hired Rogue. Summons are not excluded: d2.Unit
+// has no reliable owner field (U).
 func (n *Navigator) packNear(o *obs) []d2.Unit {
 	var out []d2.Unit
 	for i := range o.snap.Monsters {
 		u := &o.snap.Monsters[i]
-		if !u.Alive() || u.Type != d2.TypeMonster || n.isTownNPC(u) {
+		if !u.Alive() || u.Type != d2.TypeMonster || d2.IsMercClass(u.Class) || n.isTownNPC(u) {
 			continue
 		}
 		if dist(input.Point{X: u.X, Y: u.Y}, o.pos) <= packRadius {
