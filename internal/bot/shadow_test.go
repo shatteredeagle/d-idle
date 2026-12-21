@@ -25,6 +25,7 @@ func TestRetiredArbiterShadowKeyLoads(t *testing.T) {
 
 func TestShadowOnLogsAndKeepsTheChain(t *testing.T) {
 	g := newRig(t)
+	g.r.arb.on = true
 	g.w.set(func(w *world) { w.area = 5 })
 	g.r.poll()
 	for i := 0; i < 5; i++ {
@@ -39,6 +40,22 @@ func TestShadowOnLogsAndKeepsTheChain(t *testing.T) {
 	}
 }
 
+// Card shadowout: with bot.arbiterControl 0 the tick does not evaluate the shadow (no decision, no tick line source,
+// no refusal bookkeeping) and the chain runs as before.
+func TestShadowNotOnTheTickByDefault(t *testing.T) {
+	g := newRig(t)
+	g.w.set(func(w *world) { w.area = 5 })
+	g.r.poll()
+	for i := 0; i < 3; i++ {
+		g.clock.Sleep(time.Second)
+		g.r.runGoalShadowed(context.Background(), g.r.latest(), levelGoalControl())
+	}
+	g.r.arbRefused("needs_potions", "w")
+	if _, ok := g.r.Arbiter(); ok || g.r.arb.sh != nil {
+		t.Fatal("the shadow was evaluated on the tick")
+	}
+}
+
 func TestChainFamily(t *testing.T) {
 	for code, want := range map[string]string{WhyQuestStep: "quest", WhyTownTrip: "chores", WhyClaimTrip: "claim", "": "", "bogus": ""} {
 		if got := chainFamily(code); got != want {
@@ -50,6 +67,7 @@ func TestChainFamily(t *testing.T) {
 func TestRefusalBecomesArbiterTempIntent(t *testing.T) {
 	for _, tc := range []struct{ need, want string }{{"needs_potions", "resupply/refill"}, {"too_weak", "level/level_up"}} {
 		g := newRig(t)
+		g.r.arb.on = true
 		g.w.set(func(w *world) { w.area = 5 })
 		g.r.poll()
 		g.r.e.Tune.Bot.ResupplyPotions = 100
