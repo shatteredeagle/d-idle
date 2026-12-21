@@ -48,7 +48,7 @@ Active first (newest card first), then the finished ones. `boxes` = open accepta
 
 | Milestone | Cards | Done | In Progress | Queued | Verify | Dark | To Do / Proposed | Done % | Newest card | Boxes | Next open cards |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (none) no milestone | 1282 | 1047 | 4 | 0 | 113 | 0 | 79 | 82% | 2026-12-21 | 248 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
+| (none) no milestone | 1283 | 1047 | 4 | 0 | 113 | 0 | 80 | 82% | 2026-12-21 | 249 | TASK-2044 bandhealth, TASK-2093 elreference, TASK-51800 mercplayer |
 | m-10 Backlog and merge tooling | 107 | 99 | 0 | 0 | 3 | 0 | 5 | 93% | 2026-12-21 | 14 | TASK-74501 areadec-07, TASK-75033 stdmissing, TASK-74485 laneimports |
 | m-14 Proving Ground and lab | 239 | 175 | 2 | 0 | 21 | 0 | 38 | 73% | 2026-12-21 | 134 | TASK-75023 d2botcpu, TASK-75116 srr3levels, TASK-74613 andyledger |
 | m-8 Fork and upstream sync | 41 | 26 | 0 | 0 | 0 | 0 | 15 | 63% | 2026-12-20 | 53 | TASK-75132 dxshipcheck, TASK-75126 dxcontract, TASK-75127 dxwirelive |
