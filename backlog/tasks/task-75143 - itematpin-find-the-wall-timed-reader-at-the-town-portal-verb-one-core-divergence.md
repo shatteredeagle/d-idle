@@ -1,7 +1,7 @@
 ---
 id: TASK-75143
 title: 'itematpin: find the wall-timed reader at the town-portal verb (one-core divergence)'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-19T18:13:00Z'
@@ -17,16 +17,14 @@ ordinal: 69070000
 card: "itematpin"
 branch: agent/journalfix
 lane: next
-verified: U
+verified: offline
 owns:
   - "internal/d2dctl/journal.go"
   - "cmd/d2bot/d2dwire.go"
 exclusive: []
 contracts: []
-result: "cause found by reading (U until a lab run): the guard of an action is registered by a goroutine (internal/bot/loop.go:426 go r.guard) racing the acting goroutine, so Pacer.Watch baselines last=p.cur at a scheduling-dependent tick and the guard poll (full state read) fires at different steps under one core; fix lies in internal/bot/loop.go, outside owns, card text in the report; journal gets D2DCTL_JOURNAL_CHAIN=1 for the caller chain"
-evidence: "internal/d2dctl/journal.go site(); go test -count=1 -p 1 ./internal/d2dctl with and without D2DCTL_JOURNAL_CHAIN=1; boxes 2 and 3 need the stretched one-core lab run"
-partial: true
-partial_reason: "the lab run (stretched one-core pair, d2ddet compare) was not done; the bot-side fix is outside this card owns"
+result: "Journal caller chain merged (0031d458d6); cause named by reading and confirmed by drvspike (TASK-75154): the guard registration goroutine (loop.go go r.guard) raced the acting goroutine. Fixed by guardreg (TASK-75157); the pinned runs of stretch 3 (TASK-75169) and stretch 5 (TASK-75177) agree with the plain run through all game boundaries. Closed by backlog cleanup 2026-12-20. Headless d2d, not the live game."
+evidence: "0031d458d6 (journal caller chain); docs/probes/drvspike.md (record 169580 is the guard registration race); docs/probes/sr-p5-t6-stretch3.md (one-core D vs F identical, the end included)"
 ---
 
 ## Description
@@ -38,6 +36,6 @@ From sr-p5-t6-stretch section 4 (V, reproduced twice): pinned to one core, the r
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 the journal site records the caller chain, not only the top frame
-- [ ] #2 rerun AUTOLOOT=on PIN_RUN=B PIN_CPU=3 ./pair.sh x d2bot 23 60000 40m 2 and name the goroutine that issues the state read in the plain run at record 169580 (game 2, tick 13785, after key i and step 18)
-- [ ] #3 the pinned and the plain run agree through that record
+- [x] #2 rerun AUTOLOOT=on PIN_RUN=B PIN_CPU=3 ./pair.sh x d2bot 23 60000 40m 2 and name the goroutine that issues the state read in the plain run at record 169580 (game 2, tick 13785, after key i and step 18)
+- [x] #3 the pinned and the plain run agree through that record
 <!-- AC:END -->
