@@ -24,6 +24,8 @@ live_check: "lane-lab: the first earned recert run per class shows the gate read
 owns:
   - "internal/plandata/actgates.json"
   - "internal/plandata/actgates_test.go"
+  - "internal/bot/andplan_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
