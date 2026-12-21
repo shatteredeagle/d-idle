@@ -294,6 +294,7 @@
 | assassin-range-trap | proposed | - | `internal/combat/classdata/skills.json`<br>`internal/combat/trap.go` | - |
 | slsmall-town | proposed | - | `internal/env/tuning_town.go` | - |
 | procard | proposed | - | `tools/backlog/new_task.py`<br>`tools/backlog/finish.py`<br>`tools/backlog/test_finish.py`<br>`docs/backlog-howto.md` | - |
+| prochyg | proposed | - | `tools/backlog/hygiene.py`<br>`tools/backlog/test_hygiene.py`<br>`tools/ci/check.sh`<br>`tools/ci/checkscope.py`<br>`tools/ci/test_checkscope.py`<br>`.github/workflows/hygiene-baseline.yml`<br>`docs/process/backlog-hygiene.md` | - |
 | procpre | proposed | - | `cmd/leakcheck/`<br>`tools/preflight-local.sh`<br>`tools/preflight-sentinels.txt`<br>`tools/ci/gamecode_guard.sh`<br>`tools/ci/gamecode_test.sh` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
@@ -341,6 +342,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 72671c2c72 12-21 14:14 `Merge agent/prochyg: Merge branch 'main' into prochyg` (prochyg)
+- 7640e44e8a 12-21 14:11 `Merge branch 'main' into prochyg` (-)
 - 51e98e00e2 12-21 14:03 `Merge agent/procard: Merge branch 'main' into procard` (procard)
 - 87091e6d24 12-21 14:00 `Merge branch 'main' into procard` (-)
 - e4e77fd367 12-21 13:59 `Merge agent/procpre: procpre: card, labrun host from env, test email shape` (procpre)
@@ -349,6 +352,4 @@
 - 169747928c 12-21 13:29 `Merge agent/board-1221i: Merge branch 'main' into board-1221i` (board-1221i)
 - cbe557ca1b 12-21 13:26 `Merge branch 'main' into board-1221i` (-)
 - 32f5aca026 12-21 13:06 `Merge agent/census1-bot: Merge branch 'main' into census1-bot` (census1-bot)
-- 862ea2bc70 12-21 13:04 `Merge branch 'main' into census1-bot` (-)
-- 432371fdfd 12-21 12:10 `Merge agent/slsynth: Merge branch 'main' into slsynth` (slsynth)
 <!-- statusgen:end -->
