@@ -319,6 +319,7 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- ada27856b4 12-21 05:40 `Merge agent/codegraph: codegraph: card branch key` (codegraph)
 - 880d8efc78 12-21 05:00 `Merge agent/board-1221c: board: hbase2, hygiene baseline lowered after the cleanup and the lane relabel` (board-1221c)
 - 9ce4718d37 12-21 03:56 `Merge agent/floorback: Merge branch 'main' into floorback` (floorback)
 - b79952549f 12-21 03:52 `Merge branch 'main' into floorback` (-)
@@ -328,5 +329,4 @@
 - 5a95ff181a 12-21 03:24 `Merge agent/board-1221a: Merge branch 'main' into board-1221a` (board-1221a)
 - ed795c5941 12-21 03:21 `Merge branch 'main' into board-1221a` (-)
 - 71ef1d3cd2 12-21 03:08 `Merge agent/shrinemode: Merge branch 'main' into shrinemode` (shrinemode)
-- decee584d0 12-21 03:05 `Merge branch 'main' into shrinemode` (-)
 <!-- statusgen:end -->
