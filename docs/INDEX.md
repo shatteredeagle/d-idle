@@ -617,7 +617,7 @@ Research records (about 330 files, by topic): [research/README.md](research/READ
 - [hourfix.md](hourfix.md): hourfix: first-hour time sinks (TASK-368)
 - [hourfix2.md](hourfix2.md): hourfix2: the Den-mouth shuttle of the second fresh hour (2026-11-12 17:35)
 - [input.md](input.md): Input: helper, client, transform (agent INPUT)
-- [invariants.md](invariants.md): Invariant monitor (knob `bot.invariants`) (status: current (card invmon, 2026-11-25). Logging only. Source: P1 of...)
+- [invariants.md](invariants.md): Invariant monitor (status: current (card invmon, 2026-11-25). Logging only. Source: P1 of...)
 - [items.md](items.md): Items, economy and runewords for the offline bot (agent ITEMRESEARCH)
 - [journal.md](journal.md): Decision journal and `d2why` (status: current (cards whymvp1 and fighttrace, 2026-12-04). Log only: nothing here changes what the hero does....)
 - [killcredit.md](killcredit.md): Kill credit and hits per cast (change killcredit)
