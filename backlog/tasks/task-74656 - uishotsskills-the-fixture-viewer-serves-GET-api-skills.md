@@ -1,7 +1,7 @@
 ---
 id: TASK-74656
 title: 'uishotsskills: the fixture viewer serves GET /api/skills'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T18:34:00Z'
@@ -9,7 +9,7 @@ updated_date: '2026-12-16T20:14:00Z'
 labels:
   - watch
   - feature
-  - lane-api
+  - lane-ops
 milestone: m-19
 dependencies: []
 priority: low
@@ -17,13 +17,13 @@ ordinal: 68887000
 card: "uishotsskills"
 branch: agent/uishotsskills
 lane: next
-verified: offline
+verified: "offline"
 owns:
   - "tools/uishots"
 exclusive: []
 contracts: []
-result: "merged, not verified live (fixture viewer). The route was already mounted (mountSkills in fixtures_skills.go, serve.go) with the real SkillsRoutes handler over a fake View, class chosen by the viewer class arg; this card adds the missing test."
-evidence: "go vet ./tools/uishots/ && go test -p 1 ./tools/uishots/ (TestSkillsFixture: Paladin, Sorceress, unknown class falls back to Paladin; page route 200) ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
+result: "merged, not verified live (fixture viewer). The route was already mounted (mountSkills in fixtures_skills.go, serve.go) with the real SkillsRoutes handler over a fake View, class chosen by the viewer class arg; this card adds the missing test. | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): contract goldens, wirecheck and fixture tests named in evidence are the acceptance"
+evidence: "go vet ./tools/uishots/ && go test -p 1 ./tools/uishots/ (TestSkillsFixture: Paladin, Sorceress, unknown class falls back to Paladin; page route 200) ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

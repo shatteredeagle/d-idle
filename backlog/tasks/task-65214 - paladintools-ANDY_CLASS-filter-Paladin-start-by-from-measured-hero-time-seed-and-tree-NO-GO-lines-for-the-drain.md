@@ -3,7 +3,7 @@ id: TASK-65214
 title: >-
   paladintools: ANDY_CLASS filter, Paladin start-by from measured hero time,
   seed and tree NO-GO lines for the drain
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T20:45:00Z'
@@ -19,8 +19,8 @@ ordinal: 64604000
 card: "paladintools"
 branch: agent/paladintools
 lane: next
-verified: U
-evidence: "merged via queue #2973 (commit b3ed772, 2026-12-11); not verified live"
+verified: offline
+evidence: "merged via queue #2973 (commit b3ed772, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"
@@ -28,7 +28,7 @@ owns:
   - "tools/night_test.sh"
 exclusive: []
 contracts: []
-result: "ANDY_CLASS=paladin or sorceress filter, ANDY_HERO_PAL_MIN start-by (need = measured + 10) with a REFUSED line, NO-GO for unregistered seeds (andyrecert.sh), tree-for-the-label line and no 00:20 rule for Paladin in night.sh drain. Default dry output byte-identical with ample time. Offline shell tests only, not verified live."
+result: "ANDY_CLASS=paladin or sorceress filter, ANDY_HERO_PAL_MIN start-by (need = measured + 10) with a REFUSED line, NO-GO for unregistered seeds (andyrecert.sh), tree-for-the-label line and no 00:20 rule for Paladin in night.sh drain. Default dry output byte-identical with ample time. Offline shell tests only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

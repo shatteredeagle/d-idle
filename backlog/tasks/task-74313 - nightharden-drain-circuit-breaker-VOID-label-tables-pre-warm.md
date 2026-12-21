@@ -1,7 +1,7 @@
 ---
 id: TASK-74313
 title: 'nightharden: drain circuit breaker, VOID label, tables pre-warm'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T14:28:00Z'
@@ -17,9 +17,9 @@ card: "nightharden"
 no_milestone: "night tooling, hash-neutral"
 branch: agent/nightharden
 lane: next
-verified: U
-evidence: "merged via queue #3094 (commit ed25cf5, 2026-12-12); not verified live"
-result: "Shell tests only (andyrecert_drain_test, morning_test, night_test), no drain or game started. Breaker: ANDY_BREAKER_N=3 fast failures within ANDY_BREAKER_MIN=10 min open BREAKER, VOID rows leave the seed reusable; morning prints VOID in words; night drain --go pre-warms tables (ANDY_PREWARM=0 skips). Hash-neutral (S: shell only). Not verified live."
+verified: offline
+evidence: "merged via queue #3094 (commit ed25cf5, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
+result: "Shell tests only (andyrecert_drain_test, morning_test, night_test), no drain or game started. Breaker: ANDY_BREAKER_N=3 fast failures within ANDY_BREAKER_MIN=10 min open BREAKER, VOID rows leave the seed reusable; morning prints VOID in words; night drain --go pre-warms tables (ANDY_PREWARM=0 skips). Hash-neutral (S: shell only). Not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "tools/provingground/andyrecert.sh"
   - "tools/provingground/andyrecert_drain_test.sh"

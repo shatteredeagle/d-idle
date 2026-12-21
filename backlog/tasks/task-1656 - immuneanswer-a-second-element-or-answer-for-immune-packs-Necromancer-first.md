@@ -1,7 +1,7 @@
 ---
 id: TASK-1656
 title: 'immuneanswer: a second element or answer for immune packs (Necromancer first)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:52:00Z'
@@ -16,14 +16,13 @@ priority: high
 ordinal: 742000
 card: "immuneanswer"
 branch: agent/immuneanswer
-lane: next
-result: "docs only, not verified live: per-table immune behaviour read from source and tables, 5 follow-up cards drafted (A to E, plus F and G), lab cells C1 to C5 defined"
-evidence: "docs/research/immune-answers-2026-12.md; sources are file reads and the extracted skills/monstats tables, no command beyond scripts reading them"
-verified: U
 owns:
   - "docs/research/immune-answers-2026-12.md"
 exclusive: []
 contracts: []
+result: "docs only, not verified live: per-table immune behaviour read from source and tables, 5 follow-up cards drafted (A to E, plus F and G), lab cells C1 to C5 defined [bclean-verify2 2026-12-20] Closed offline: docs-only research (per-table immune behaviour, follow-up cards drafted); nothing to run."
+evidence: "docs/research/immune-answers-2026-12.md"
+verified: "offline"
 ---
 
 ## Description

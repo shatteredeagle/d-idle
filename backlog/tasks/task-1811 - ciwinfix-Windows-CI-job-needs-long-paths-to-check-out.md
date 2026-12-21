@@ -1,7 +1,7 @@
 ---
 id: TASK-1811
 title: 'ciwinfix: Windows CI job needs long paths to check out'
-status: Proposed
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T15:09:00Z'
@@ -16,14 +16,15 @@ ordinal: 1804000
 card: "ciwinfix"
 branch: agent/ciwinfix
 lane: next
-verified: U
-evidence: "CI run 47532076146, job test-windows: checkout error 'unable to create file backlog/tasks/task-1225 ...' (path too long)"
-result: "The test-windows job added by wintests failed at checkout on windows-latest because two backlog card file names exceed the Windows path limit; a first step now sets git core.longpaths so the checkout works. Not run on GitHub until pushed."
+verified: live
+evidence: "GitHub Actions CI run 50694881824 on main, job test-windows conclusion success (gh run view, 2026-12-20)"
+result: "The test-windows job failed at checkout on windows-latest because two backlog card file names exceed the Windows path limit; a first step sets git core.longpaths (.github/workflows/ci.yml line 71, commit 2dde1d7b57). Checked: CI run 50694881824 on main (2026-12-20) job test-windows success."
 controls: "free: a one-line workflow setting; the run after the push is the check"
 owns:
   - ".github/workflows/ci.yml"
 exclusive: []
 contracts: []
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -34,5 +35,11 @@ Why: TODO. Done when: TODO.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the test-windows job checks out and runs on windows-latest
+- [x] #1 the test-windows job checks out and runs on windows-latest
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: closed: The test-windows job failed at checkout on windows-latest because two backlog card file names exceed the Windows path limit; a first step sets git core.longpaths (.github/workflows/ci.yml line 71, commit 2dde1d7b57). Checked: CI run 50694881824 on main (2026-12-20) job test-windows success.
+<!-- SECTION:NOTES:END -->

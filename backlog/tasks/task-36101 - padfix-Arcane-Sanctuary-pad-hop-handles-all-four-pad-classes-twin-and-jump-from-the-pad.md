@@ -1,8 +1,6 @@
 ---
 id: TASK-36101
-title: >-
-  padfix: Arcane Sanctuary pad hop handles all four pad classes, twin and jump
-  from the pad
+title: "padfix: Arcane Sanctuary pad hop handles all four pad classes, twin and jump from the pad"
 status: Verify
 assignee:
   - credit-runner
@@ -18,10 +16,11 @@ priority: medium
 ordinal: 34151000
 card: "padfix"
 branch: agent/padfix
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #2729 (commit 9da7e94, 2026-12-10); not verified live"
 result: "Pad hop uses classes 192, 304, 305, 306 (table in pads.go), twin = same class nearest within one room, prefers the pad whose twin is nearest the goal, jump measured from beside the pad. Offline sim tests only (Paladin, Sorceress); not verified live."
+live_check: "Arcane Sanctuary pad hop in an Act 2 run (Paladin); success = a bot.log line for each pad jump and the summoner reached; needs a hero in Act 2"
 owns:
   - "internal/nav/pads.go"
   - "internal/nav/pads_test.go"
@@ -42,3 +41,5 @@ Why: TODO. Done when: TODO.
 - [x] #3 Jump measured from beside the pad, short pairs (under 12) are seen
 - [x] #4 Tests for Paladin and Sorceress pass, config hash unchanged
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane later. Live check: Arcane Sanctuary pad hop in an Act 2 run (Paladin); success = a bot.log line for each pad jump and the summoner reached; needs a hero in Act 2

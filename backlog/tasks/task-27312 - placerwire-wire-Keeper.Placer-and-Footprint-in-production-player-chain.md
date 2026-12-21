@@ -16,6 +16,8 @@ dependencies: []
 priority: low
 card: "placerwire"
 branch: agent/placerwire
+lane: next
+live_check: "row vault.placer-player-chain (TASK-27380) run live GREEN with writes after start 0: an Equip that displaces a piece lands the piece on a tab, not the shelf (read the position)"
 owns:
   - "cmd/d2bot/vaulttidy.go"
   - "cmd/d2bot/tidywire_test.go"
@@ -41,3 +43,5 @@ Card 1 of the placerscope note (docs/research/vault-placer-scope-2026-12-10.md, 
 - [x] #2 Equip (order and direct) and Stow land positioned for Sorceress and Paladin; chain then PlanTidy has zero moves
 - [ ] #3 Live drill (equip a displacing item, read the position): not done, card placerlive
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): stays Verify, lane next. Live check: row vault.placer-player-chain (TASK-27380) run live GREEN with writes after start 0: an Equip that displaces a piece lands the piece on a tab, not the shelf (read the position)

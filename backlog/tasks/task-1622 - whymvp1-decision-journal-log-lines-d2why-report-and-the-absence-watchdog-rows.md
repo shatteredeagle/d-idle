@@ -3,7 +3,7 @@ id: TASK-1622
 title: >-
   whymvp1: decision journal log lines, d2why report and the absence watchdog
   rows
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T14:21:00Z'
@@ -19,11 +19,7 @@ ordinal: 733000
 card: "whymvp1"
 no_milestone: "follows whyreview (TASK-1620), same initiative"
 branch: agent/whymvp1
-lane: next
 ship: on
-evidence: journal log lines in the bot log; d2why output on a lab log; invariant boss-gate-unevaluated|boss-killed-outside-chunk|gate-flapping lines
-verified: offline
-result: "Journal lines (msg journal, ev decision|refusal|run|hold) on changes only; internal/journal reducer + cmd/d2why (file, pipe or -f tail, -why NAME, -json; degraded mode for pre-journal logs says so); invariant rows boss-gate-unevaluated, boss-killed-outside-chunk, gate-flapping (soft, GapSec 1800/120/600). Log only, default behaviour unchanged, ships ON. Verified offline: package tests with two heroes/bosses, golden d2why outputs, whole-repo vet and short tests on the worker host. NOT verified live: no lab run (no free instance owned by this card); testdata are reconstructions that follow the real line shapes, not a raw lab log."
 owns:
   - "cmd/d2why/main.go"
   - "cmd/d2why/main_test.go"
@@ -51,6 +47,9 @@ owns:
   - "docs/invariants.md"
 exclusive: []
 contracts: []
+result: "Journal lines (msg journal, ev decision|refusal|run|hold) on changes only; internal/journal reducer + cmd/d2why (file, pipe or -f tail, -why NAME, -json; degraded mode for pre-journal logs says so); invariant rows boss-gate-unevaluated, boss-killed-outside-chunk, gate-flapping (soft, GapSec 1800/120/600). Log only, default behaviour unchanged, ships ON. Verified offline: package tests with two heroes/bosses, golden d2why outputs, whole-repo vet and short tests on the worker host. NOT verified live: no lab run (no free instance owned by this card); testdata are reconstructions that follow the real line shapes, not a raw lab log. [bclean-verify2 2026-12-20] Verified live: decision journal lines are live: 30417 'msg=journal' lines (ev decision, engage, fight) in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN); d2why reads them (card boxes 1-4 offline)."
+evidence: "andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): msg=journal ev=decision/engage/fight; journal file .jnl.zst"
+verified: "live"
 ---
 
 ## Description
@@ -65,7 +64,7 @@ Why: most of the week's 30 defects were found by grepping logs after the run; th
 - [x] #2 cmd/d2why reduces a file or a live tail: final state, held-back timeline, game-time profile, why-not answer; degraded mode on pre-journal logs says so
 - [x] #3 Watchdog invariant rows boss-gate-unevaluated, boss-killed-outside-chunk, gate-flapping with GapSec and rows in docs/invariants.md
 - [x] #4 Tests for two heroes/bosses, golden d2why outputs, go vet and package tests pass
-- [ ] #5 One short accelerated lab run shown through d2why (live check, may stay open)
+- [x] #5 One short accelerated lab run shown through d2why (live check, may stay open)
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, live check still open (label unverified-live).

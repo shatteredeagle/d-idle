@@ -1,7 +1,7 @@
 ---
 id: TASK-1544
 title: 'trueup: docs true-up (decisions, START-HERE, GLOSSARY, ADR index)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:56:00Z'
@@ -18,7 +18,6 @@ allow-adr: true
 card: "trueup"
 no_milestone: "docs-only true-up"
 branch: agent/trueup
-lane: next
 owns:
   - "docs/decisions.md"
   - "GLOSSARY.md"
@@ -26,7 +25,9 @@ owns:
   - "docs/adr/"
 exclusive: []
 contracts: []
-result: "docs only, not verified live: Current truth refreshed against ADR 0033, seven 2026-12-02 decisions indexed, START-HERE order matches AGENTS.md, 11 glossary terms, ADR 0033 row"
+result: "docs only, not verified live: Current truth refreshed against ADR 0033, seven 2026-12-02 decisions indexed, START-HERE order matches AGENTS.md, 11 glossary terms, ADR 0033 row [bclean-verify2 2026-12-20] Closed offline: docs-only true-up (decisions, START-HERE, GLOSSARY, ADR index); nothing to run."
+evidence: "docs/decisions.md Current truth block, docs/START-HERE.md; python3 -I tools/backlog/check.py"
+verified: "offline"
 ---
 
 ## Description

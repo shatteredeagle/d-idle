@@ -3,7 +3,7 @@ id: TASK-1593
 title: >-
   splitrestore: split snapshot restore proven, automatic capture, early-stop
   results
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T01:33:00Z'
@@ -18,7 +18,6 @@ ordinal: 729000
 card: "splitrestore"
 no_milestone: "tooling card on the splits initiative"
 branch: agent/splitrestore
-lane: next
 verify: live
 owns:
   - "cmd/d2scenario/splitwatch.go"
@@ -38,8 +37,9 @@ owns:
   - "docs/probes/test-characters.md"
 exclusive: []
 contracts: []
-result: "Verified live (lab slots with PG_HERO_CORPUS, lockstep lab d2d, not a driven live instance; one seed per row): runner captures split snapshots at saved=true (lag 0, cold dir or lab fallback), stops after a split on request and still writes results.json; the Blood Raven snapshot of a fresh EARNED Paladin and a hand-copied earned one restore and play 240 game minutes (clvl, quest words, gold match; resumed_from recorded; a CHEATED label is inherited). Fixes a read verb counted as a write. Not done: Smith/Andariel snapshots (Cain hand-in fails), live-instance restore."
-evidence: "docs/probes/split-restore-2026-12-03.md; runner lines 'split capture ..._blood_raven (clvl 8, game minute 83, label EARNED)'; results.json resumed_from loadout.splitsrc-fresh_Paladin_13/blood_raven"
+result: "Verified live (lab slots with PG_HERO_CORPUS, lockstep lab d2d, not a driven live instance; one seed per row): runner captures split snapshots at saved=true (lag 0, cold dir or lab fallback), stops after a split on request and still writes results.json; the Blood Raven snapshot of a fresh EARNED Paladin and a hand-copied earned one restore and play 240 game minutes (clvl, quest words, gold match; resumed_from recorded; a CHEATED label is inherited). Fixes a read verb counted as a write. Not done: Smith/Andariel snapshots (Cain hand-in fails), live-instance restore. [bclean-verify2 2026-12-20] Verified live: split snapshot capture and restore ran in the lab slots (runner lines 'split capture ..._blood_raven (clvl 8, game minute 83, label EARNED)', results.json resumed_from loadout); the card result says verified live."
+evidence: "docs/probes/split-restore-2026-12-03.md"
+verified: "live"
 ---
 
 ## Description

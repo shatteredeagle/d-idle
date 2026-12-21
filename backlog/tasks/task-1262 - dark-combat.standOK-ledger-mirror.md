@@ -8,8 +8,8 @@ created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
+  - dark
 milestone: m-13
 dependencies: []
 priority: medium
@@ -21,6 +21,8 @@ owns:
   - "data/darklaunch/combat.standOK.json"
 exclusive: []
 contracts: []
+lane: next
+lane_note: "backlog cleanup 2026-12-20: ledger row combat.standOK is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-26 (extended 2026-12-18 by the owner: waits for the earned runs). Next: the standing-Fallen drill, then graduate or extend before 2026-12-26."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-1640
 title: 'bosslog: path=board|leveler, boss attempt classes, leveler boss guard'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T18:43:00Z'
@@ -17,12 +17,8 @@ ordinal: 737000
 card: "bosslog"
 no_milestone: "follows killbar (TASK-1636) owner decisions 2026-12-04"
 branch: agent/bosslog
-lane: next
-verified: offline
 ship: on
-evidence: "go test ./internal/attempt ./internal/journal ./cmd/d2why ./internal/scenario (goldens attempts-paladin, attempts-sorceress; TestLevelerKillIsVoid) and go test -run BossGuard ./internal/bot (TestBossGuardTreatsBothPlansTheSame, TestBossGuardRunnerExcludesWhileGateUnmet)"
 controls: "free: offline code and fixtures only, no measured run. Claim: the logs and results classify boss kills and attempts as the design doc says; nothing here measures a hero. Can fail: the two-build guard test asserts first that the Paladin v3 and Sorceress fallback plans differ on area 37 without the guard."
-result: "Done offline, not verified live. path=board|leveler on boss kill lines and the boss run line (Fighter.SetBoard set by Runner.setBossRun); official rows void a GREEN whose boss kill was only path=leveler (scenario.BossKillPath); boss run gains class/cause/detail from internal/attempt, journal ev=attempt and ev=stall, d2why -attempts; leveler guard is data (boss_guard on the progression row, area from encounters.json stage.area, no knob, ships on); stale purpose text of area 37 corrected, numbers unchanged. Build-specific: none in Go; the guard row is in progression-normal.json (Sorceress fallback plan), the Paladin v3 plan has no area 37 slice."
 owns:
   - "cmd/d2bot/adapters.go"
   - "cmd/d2bot/boss.go"
@@ -57,6 +53,9 @@ owns:
   - "internal/journal/testdata/attempts-sorceress.attempts.golden"
 exclusive: []
 contracts: []
+result: "Done offline, not verified live. path=board|leveler on boss kill lines and the boss run line (Fighter.SetBoard set by Runner.setBossRun); official rows void a GREEN whose boss kill was only path=leveler (scenario.BossKillPath); boss run gains class/cause/detail from internal/attempt, journal ev=attempt and ev=stall, d2why -attempts; leveler guard is data (boss_guard on the progression row, area from encounters.json stage.area, no knob, ships on); stale purpose text of area 37 corrected, numbers unchanged. Build-specific: none in Go; the guard row is in progression-normal.json (Sorceress fallback plan), the Paladin v3 plan has no area 37 slice. [bclean-verify2 2026-12-20] Verified live: boss attempt classes are live: 'boss run' lines carry path=board and class=kill/behaviour (Blood Raven, Countess, Smith, Andariel) in andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN)."
+evidence: "andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN): 'boss run' ... \"path\":\"board\",\"class\":\"kill\""
+verified: "live"
 ---
 
 ## Description

@@ -14,7 +14,6 @@ dependencies: []
 priority: medium
 ordinal: 542000
 card: "ownerdec"
-lane: next
 result: "NOT verified live (offline tests only); see docs/gear-policy.md and docs/questboard.md Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: live Questy passes Akara with the Cain reward pending and does not claim it (not run)."
 owns:
   - "internal/bot/"
@@ -32,6 +31,9 @@ contracts: []
 partial: true
 partial_reason: "merged on origin/main (6bffd8966 Merge agent/ownerdec: ownerdec: quest reward claim); open box(es) not proven by the 2026-11-30 card sweep, check live or in a follow-up: #4 live: Questy passes Akara with the Cain reward pending and does not cl"
 merge_hash: "6bffd8966"
+lane: "later"
+live_check: "sandbox, live Questy: passes Akara with the Cain reward pending; success: no reward claim talk logged ('npc: talk Akara pick reward' absent for that reward), town services still run."
+lane_note: "kept in Verify: live check still wanted: the quest-reward hold stays current truth (2026-12-07: a pending reward never blocks town service, the reward stays the player's to claim)."
 ---
 
 ## Description

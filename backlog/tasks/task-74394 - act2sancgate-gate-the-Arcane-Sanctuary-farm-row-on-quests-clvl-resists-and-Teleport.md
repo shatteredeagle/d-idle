@@ -3,7 +3,7 @@ id: TASK-74394
 title: >-
   act2sancgate: gate the Arcane Sanctuary farm row on quests, clvl, resists and
   Teleport
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T20:27:00Z'
@@ -19,9 +19,9 @@ ordinal: 68743000
 card: "act2sancgate"
 branch: agent/act2-sancgate
 lane: next
-verified: U
-evidence: "merged via queue #3199 (commit f4b7e38, 2026-12-13); not verified live"
-result: "Normal Sanctuary row gated (cube, staff, Radament cleared; Duriel not cleared; clvl 24; resists 30; needs teleport); summoner chain pre added. Offline only, not verified live. Config hash 06c3ea44b075 -> c39c1d973780 (held until after 0.1.7: done)."
+verified: live
+evidence: "docs/probes/act2-rerun-2026-12-14.md rows labstat.sanctuary.resist30/resist0/duriel0 GREEN ; earlier: docs/probes/act2-rerun-2026-12-14.md rows labstat.sanctuary.resist30/resist0/duriel0 GREEN ; earlier: merged via queue #3199 (commit f4b7e38, 2026-12-13); not verified live"
+result: "Normal Sanctuary row gated (cube, staff, Radament cleared; Duriel not cleared; clvl 24; resists 30; needs teleport); summoner chain pre added. Offline only, not verified live. Config hash 06c3ea44b075 -> c39c1d973780 (held until after 0.1.7: done). | Cleanup 2026-12-20 (bclean-verify7): Sanctuary farm gate verified in lab drills, CHEATED lab drills (SETUP writes), mechanics evidence only, not progress evidence (owner rule c): `farm gate: area=74 open=true/false parts=resist=30/30,...,needs:teleport=true` logged for resist30 vs resist0 rows; act2-status-audit step 3 recommends closing these as mechanics only | Cleanup 2026-12-20 (bclean-verify7): Sanctuary farm gate verified in lab drills, CHEATED lab drills (SETUP writes), mechanics evidence only, not progress evidence (owner rule c): `farm gate: area=74 open=true/false parts=resist=30/30,...,needs:teleport=true` logged for resist30 vs resist0 rows; act2-status-audit step 3 recommends closing these as mechanics only"
 owns:
   - "internal/plandata/progression-normal.json"
   - "data/questspec/act2.json"

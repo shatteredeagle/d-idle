@@ -3,7 +3,7 @@ id: TASK-74896
 title: >-
   slecondoc: status banner on the 12-11 SoloLeveling Act 1 doc pointing at
   slecon-trueup
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T16:04:00Z'
@@ -21,9 +21,9 @@ no_milestone: "owner priority 1 SL economy"
 branch: agent/slecondocs
 lane: now
 epic: epic-slecon
-verified: U
-result: "doc only, banner added to the 12-11 doc, no code, not verified live"
-evidence: "docs/research/sololeveling-act1-vs-ours-2026-12-11.md line 4; tools/preflight-local.sh clean"
+verified: "offline"
+result: "doc only, banner added to the 12-11 doc, no code, not verified live | Closed Done offline 2026-12-20 (bclean-verify8): docs/research/finding card: its output is the named doc or probe, nothing runs live (verify-matrix 2026-12-17 class X/D)"
+evidence: "docs/research/sololeveling-act1-vs-ours-2026-12-11.md line 4; tools/preflight-local.sh clean | closing basis: docs/research/finding card: its output is the named doc or probe, nothing runs live; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "docs/research/sololeveling-act1-vs-ours-2026-12-11.md"
 exclusive: []

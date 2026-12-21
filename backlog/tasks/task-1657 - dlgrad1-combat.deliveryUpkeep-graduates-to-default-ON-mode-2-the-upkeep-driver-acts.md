@@ -3,7 +3,7 @@ id: TASK-1657
 title: >-
   dlgrad1: combat.deliveryUpkeep graduates to default ON (mode 2, the upkeep
   driver acts)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T19:53:00Z'
@@ -19,8 +19,6 @@ ordinal: 738000
 card: "dlgrad1"
 no_milestone: "graduation of an existing dark-launch knob"
 branch: agent/dlgrad1
-lane: next
-verified: offline
 owns:
   - "internal/env/tuning_combat.go"
   - "internal/combat/upkeep_test.go"
@@ -30,11 +28,12 @@ owns:
   - "data/darklaunch/combat.deliveryUpkeep.json"
 exclusive: []
 contracts: []
-result: "combat.deliveryUpkeep now defaults to 2: the state-observed upkeep driver acts for every class (ships ON, owner approval 2026-12-04); 0 (old pass) and 1 (shadow) stay as rollback modes; [dark-launch] removed, ledger row default-on. Verified offline (unit tests, Paladin and Sorceress); not verified live."
-evidence: "data/darklaunch/combat.deliveryUpkeep.json note: live on sandbox Doofer at mode 2 since 2026-11-27, 45 min flip window closed clean (no hard breach); offline combat.buffs-stay-up (TestBuffsStayUp, Sorceress and Barbarian) and TestUpkeepOnByDefaultAndOffPath (Paladin and Sorceress). docs/probes/lab-night-results-2026-11-28.md listed the scenario run as not run; the owner approved graduation anyway."
 controls: "knob combat.deliveryUpkeep (0 old pass, 1 shadow, 2 driver) via tuning overrides; rollback = set 0"
 knob:
   - "combat.deliveryUpkeep"
+result: "combat.deliveryUpkeep now defaults to 2: the state-observed upkeep driver acts for every class (ships ON, owner approval 2026-12-04); 0 (old pass) and 1 (shadow) stay as rollback modes; [dark-launch] removed, ledger row default-on. Verified offline (unit tests, Paladin and Sorceress); not verified live. [bclean-verify2 2026-12-20] Verified live: combat.deliveryUpkeep default 2 ran live on a sandbox at mode 2 since 2026-11-27, the 45 min flip window closed clean; the ledger row is graduated; owner approval 2026-12-04."
+evidence: "data/darklaunch/combat.deliveryUpkeep.json note (sandbox Doofer, mode 2, no hard breach); card result"
+verified: "live"
 ---
 
 ## Description

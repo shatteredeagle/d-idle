@@ -1,7 +1,7 @@
 ---
 id: TASK-52601
 title: 'prnext: Meshif boat landing at Lut Gholein index 5 (PR candidate)'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T02:47:00Z'
@@ -17,9 +17,9 @@ ordinal: 50303000
 card: "prnext"
 branch: agent/prnext
 lane: next
-verified: U
-evidence: "merged via queue #2835 (commit 62fce5e, 2026-12-11); not verified live"
-result: "docs/research/pn-meshif-boat-landing-2026-12-10.md: Meshif A3 boat lands at Lut Gholein index 0 in d2d but index 5 (harbour) in game.exe; differential from the real 0x38 entry (V run, stubs listed), 8 of 24 rows differ before and 0 after on fork branch didle/meshif-arrival-pr (3cbed021d, private remote); draft docs/upstream/drafts/meshif-boat-landing.md; independent verification pending, not verified live"
+verified: offline
+evidence: "docs/probes/meshif-pr-verification-2026-12-10.md; docs/upstream/pack-inventory-2026-12-17.md"
+result: "closed: independent verification PASS WITH CHANGES (docs/probes/meshif-pr-verification-2026-12-10.md), changes applied in TASK-53102, and the PR was merged upstream (#1042, docs/upstream/pack-inventory-2026-12-17.md)."
 owns:
   - "docs/research/pn-meshif-boat-landing-2026-12-10.md"
   - "docs/upstream/drafts/meshif-boat-landing.md"
@@ -40,3 +40,5 @@ Why: Meshif's boat lands the hero at the wrong spawn index. Done when: trace, dr
 <!-- AC:BEGIN -->
 - [x] #1 trace and draft written, d2d fix on private fork branch pushed
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). closed: independent verification PASS WITH CHANGES (docs/probes/meshif-pr-verification-2026-12-10.md), changes applied in TASK-53102, and the PR was merged upstream (#1042, docs/upstream/pack-inventory-2026-12-17.md).

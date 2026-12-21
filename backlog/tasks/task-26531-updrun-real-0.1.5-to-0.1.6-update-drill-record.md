@@ -1,14 +1,13 @@
 ---
 id: TASK-26531
 title: 'updrun: real 0.1.5 to 0.1.6 update drill record, drill script fixes'
-status: Verify
+status: Done
 assignee:
   - live-agent
 created_date: '2026-12-10T14:00:00Z'
 labels:
   - ops
   - drill
-  - merged-not-verified
   - lane-ops
 dependencies: []
 priority: medium
@@ -17,9 +16,10 @@ card: "updrun"
 no_milestone: "follow-up of drills card"
 branch: agent/updrun
 lane: next
-verified: offline
-result: "The loopback drill cannot run against the real 0.1.5 bundle: it predates DIDLE_UPDATE_BASE and calls the real feed (V, mirror saw 0 requests). updatedrill.sh now refuses such a bundle (exit 2) and has --channel rc (0.1.6 is an rc manifest). Verified offline with the 0.1.5 code: 0.1.6 manifest signature, admit (rc only), asset hash and unpacked layout all pass. Swap, rollback and data survival with the real launcher are NOT run (U): need a published prerelease or a 0.1.6-based drill. Not run with the game."
+verified: live
+result: "verified live by the later real drill: the real 0.1.5 client updated to 0.1.6, data rule holds, rollback ok, GATE G5 MET (docs/probes/update-drill-real-2026-12-11-macos.md); this card's offline record (0.1.5 predates DIDLE_UPDATE_BASE) stands in docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md."
 controls: 'free: offline, no game, nothing published'
+evidence: "docs/probes/update-drill-real-2026-12-11-macos.md (GATE G5: MET)"
 owns:
   - "docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md"
   - "tools/updatedrill.sh"
@@ -41,3 +41,5 @@ Run the new update drill against the real 0.1.5 and 0.1.6 draft assets on Linux 
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (live). verified live by the later real drill: the real 0.1.5 client updated to 0.1.6, data rule holds, rollback ok, GATE G5 MET (docs/probes/update-drill-real-2026-12-11-macos.md); this card's offline record (0.1.5 predates DIDLE_UPDATE_BASE) stands in docs/probes/update-drill-0.1.5-to-0.1.6-2026-12-10.md.

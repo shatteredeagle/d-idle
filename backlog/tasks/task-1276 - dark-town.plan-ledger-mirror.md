@@ -8,8 +8,8 @@ created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
-  - dark
   - lane-ops
+  - dark
 milestone: m-13
 dependencies: []
 priority: medium
@@ -21,6 +21,8 @@ owns:
   - "data/darklaunch/town.plan.json"
 exclusive: []
 contracts: []
+lane: next
+lane_note: "backlog cleanup 2026-12-20: ledger row town.plan is enabled (code default 0, on in a sandbox or the app preset). review_by 2026-12-29; stages 4 and 5 unproven (dlapply 2026-12-08: keep dark, split per stage or pick the stage to graduate). TASK-764 (delete stage 0) waits on this card."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-75174
 title: 'tripworth: a field trip is made only when the gold on hand buys more than the trip costs'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-20T05:01:00Z'
@@ -11,7 +11,7 @@ labels:
   - lane-bot
 milestone: m-15
 dependencies: []
-priority: medium
+priority: low
 ordinal: 69092000
 card: "tripworth"
 branch: agent/board-1220c

@@ -4,7 +4,7 @@ title: >-
   uishotschar: tools/uishots fixture viewer answers the Characters routes
   (rules, plans, create, switch, delete, restore) statefully, with refusal words
   under -scenario refuse
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-16T17:02:00Z'
@@ -27,8 +27,8 @@ owns:
   - "tools/uishots/fixtures_chars.go"
 exclusive: []
 contracts: []
-result: "merged, not verified live (offline fixture only). /api/plans?class= takes the class NAME (setupapi.go PlansHandler -> cat.ForClass); POST /api/characters takes the class id or name (charsel.ClassByID accepts both); the page sends the id"
-evidence: "go test -p 1 -count=1 ./tools/uishots (TestActionFixtureCharacters, TestActionFixtureCharactersRefuse) ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
+result: "merged, not verified live (offline fixture only). /api/plans?class= takes the class NAME (setupapi.go PlansHandler -> cat.ForClass); POST /api/characters takes the class id or name (charsel.ClassByID accepts both); the page sends the id | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): go test -p 1 -count=1 ./tools/uishots (TestActionFixtureCharacters, ...Refuse); re-checked on main 923986dcb by api-verify | Cleanup 2026-12-20 (bclean-verify7): offline fixture or contract test is the deliverable (no game involved): go test -p 1 -count=1 ./tools/uishots (TestActionFixtureCharacters, ...Refuse); re-checked on main 923986dcb by api-verify"
+evidence: "go test -p 1 -count=1 ./tools/uishots (TestActionFixtureCharacters, ...Refuse); re-checked on main 923986dcb by api-verify ; earlier: go test -p 1 -count=1 ./tools/uishots (TestActionFixtureCharacters, ...Refuse); re-checked on main 923986dcb by api-verify ; earlier: go test -p 1 -count=1 ./tools/uishots (TestActionFixtureCharacters, TestActionFixtureCharactersRefuse) ; re-checked on main 923986dcb (api-verify): go vet and go test -p 1 -count=1 ./internal/watch ./tools/uishots ./internal/skilltree ./internal/merc ok, D2_TABLES_DIR=/nonexistent go test -short ./internal/watch ok, wirecheck 14 pinned 0 unpinned; ACs read against code, goldens, docs"
 ---
 
 ## Description

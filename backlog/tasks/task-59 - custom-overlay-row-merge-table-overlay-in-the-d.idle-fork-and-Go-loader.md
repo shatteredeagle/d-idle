@@ -32,7 +32,7 @@ exclusive: []
 contracts: []
 result: "Fork branch d2d.lab4-overlay (private remote) built on the worker host (D2D_WERROR=OFF: GCC 16 trips -Werror in untouched ui.cpp/command code); ctest test_overlay (merge, malformed, hash pin) and overlay_d2d (start off/on/malformed against real MPQs) pass, verified live-free. AC 1 stays open: vanilla table-hash equality not measured (only by code path); full ctest suite not run. Go side: internal/overlay, internal/data, d2bot flag tested on the worker host. Not pinned in gates."
 lane: parked
-lane_note: "status Deferred (Fork branch d2d.lab4-overlay (private remote) built on the w)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: the overlay loader (internal/overlay) and fork branch d2d.lab4-overlay exist; the item side that would use them is deferred. Unfreeze: the owner reopens the item side of the metacurrency (custom items deferred by ADR 0018; Current truth, Custom items bullet); T5 work after earned Act 1."
 ---
 
 ## Description

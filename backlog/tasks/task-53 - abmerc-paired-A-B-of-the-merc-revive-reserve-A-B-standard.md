@@ -1,7 +1,7 @@
 ---
 id: TASK-53
 title: 'abmerc: paired A/B of the merc revive reserve; A/B standard'
-status: Verify
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-06T22:36:00Z'
@@ -27,7 +27,9 @@ owns:
   - "docs/backlog-howto.md"
 exclusive: []
 contracts: []
-result: "harness and one dry seed pair (0.5 virtual hour, slot 4) verified live on the worker; the full 16-run A/B (criterion 3, second half) not run yet, host busy; prep experience line untested live Status sync 2026-11-07: stays open, AC 3 (the full 16-run A/B) has not run. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Run plan (wall hours, slot hours, earliest start) written; the full 16-run A/B recorded when the host allows."
+result: "harness and one dry seed pair (0.5 virtual hour, slot 4) verified live on the worker; the full 16-run A/B (criterion 3, second half) not run yet, host busy; prep experience line untested live Status sync 2026-11-07: stays open, AC 3 (the full 16-run A/B) has not run. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Run plan (wall hours, slot hours, earliest start) written; the full 16-run A/B recorded when the host allows. Backlog cleanup 2026-12-20 (bclean-verify1): Deferred. Harness and dry run stay as built (docs/ab-merc.md); the full 16-run A/B was never run; the shipped default is already arm A (merc.reviveReserveLow 0, High 50, Clvl 13, docs/knobs.md) and the SL-aligned wave replaces the reserve policy."
+lane: "parked"
+lane_note: "unfreeze when the SL-aligned merc revive policy (merc revive every visit, ARM.txt wave 1) is measured worse than the SME reserve rule on deaths; the 16-run reserve A/B is moot while the owner rule says align with SoloLeveling"
 ---
 
 ## Description

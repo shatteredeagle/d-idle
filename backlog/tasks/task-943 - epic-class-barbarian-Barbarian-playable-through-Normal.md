@@ -1,7 +1,7 @@
 ---
 id: TASK-943
 title: 'epic-class-barbarian: Barbarian playable through Normal'
-status: Proposed
+status: Deferred
 assignee:
   - live-agent
 created_date: '2026-11-26T03:04:00Z'
@@ -18,7 +18,9 @@ owns:
   - "docs/epics/epic-class-barbarian.md"
 exclusive: []
 contracts: []
-lane: later
+lane: parked
+lane_note: "Freeze (owner 2026-12-14, AGENTS.md Freeze): no third class; the Paladin and the Sorceress are the two classes worked. Unpark when the owner lifts the third-class freeze (the first class green in an act opens that act for the others). The Barbarian 0.1.9 card is named in the freeze."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -39,3 +41,9 @@ Class epic for the Barbarian. Builds in internal/plandata: build-barbarian_melee
 - [ ] #6 Barbarian: a fresh-hero live Normal run (no cheats, writes after start 0) reaches the end of Act N; record N and the real clvl (today: no uncheated live run recorded here, U).
 - [ ] #7 Barbarian: known blockers listed and closed. Current: None known beyond: no drill rows.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: Freeze (owner 2026-12-14, AGENTS.md Freeze): no third class; the Paladin and the Sorceress are the two classes worked. Unpark when the owner lifts the third-class freeze (the first class green in an act opens that act for the others). The Barbarian 0.1.9 card is named in the freeze.
+<!-- SECTION:NOTES:END -->

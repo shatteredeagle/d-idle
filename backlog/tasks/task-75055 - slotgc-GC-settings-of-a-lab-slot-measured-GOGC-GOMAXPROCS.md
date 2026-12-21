@@ -10,7 +10,8 @@ labels:
   - probe
   - lane-lab
 milestone: m-23
-dependencies: []
+dependencies:
+  - TASK-75045
 priority: medium
 ordinal: 69017000
 card: "slotgc"

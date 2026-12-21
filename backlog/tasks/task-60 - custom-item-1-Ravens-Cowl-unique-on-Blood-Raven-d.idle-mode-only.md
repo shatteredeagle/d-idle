@@ -14,6 +14,7 @@ labels:
   - metacurrency
   - T5
   - parked
+  - lane-bot
 milestone: m-3
 dependencies: []
 priority: low
@@ -25,7 +26,7 @@ exclusive: []
 contracts: []
 result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6); Token row, TC line and bank row exist as overlay data (see TASK-63 and docs/research/currency-rows.md); the kill drill and the ledger credit are not done: live run pending (docs/probes/currency1.md) and internal/currency (job A) is not on main."
 lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred (paused 2026-11-07): token row, TC line and bank row exist as overlay data (TASK-63); kill drill and ledger credit not done. Unfreeze: the owner reopens the item side of the metacurrency (custom items deferred by ADR 0018; Current truth, Custom items bullet); T5 work after earned Act 1."
 ---
 
 ## Description

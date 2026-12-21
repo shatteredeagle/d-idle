@@ -27,7 +27,7 @@ exclusive: []
 contracts: []
 result: "paused by direction review D1/D4/D5, 2026-11-07 (docs/research/direction-review.md section 6)"
 lane: parked
-lane_note: "status Deferred (paused by direction review D1/D4/D5, 2026-11-07 (docs/resear)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred behind TASK-34 (paused 2026-11-07). Unfreeze: as TASK-34; its Acts 3-5 part also waits for the freeze (no new Act 3-5 chains until a class is green there)."
 ---
 
 ## Description

@@ -4,7 +4,7 @@ title: >-
   runnerharden: harden the labmac runner scripts after the independent review
   (persistence outside home, taint, mounts, pf fail-closed, labels, root
   install)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T23:06:00Z'
@@ -20,7 +20,7 @@ card: "runnerharden"
 no_milestone: "owner order 2026-12-15 lab runner"
 branch: agent/runnerharden
 lane: next
-verified: U
+verified: offline
 owns:
   - "tools/lab-mac-runner-setup.sh"
   - "tools/lab-mac-runner-setup_test.sh"
@@ -32,8 +32,8 @@ owns:
   - "tools/ci/test_runner_labels.py"
 exclusive: []
 contracts: []
-result: "Hardened after the independent review. Per-job cleanup now also runs launchctl bootout user/UID, crontab -u USER -r, empties the DARWIN_USER_DIR parent (keeps 0 C T) and deletes the runner uid's files in /private/tmp, /private/var/tmp and the shared users folder through guarded find -delete functions; install adds the user to cron.deny. Kill or wipe failure writes a taint file; wrapper and arm refuse until 'clear-taint --yes' succeeds. Wipe refuses a mount under the home and uses rm -rfx. pf_required=1 stored; wrapper refuses the job when pf does not load (--pf-optional is the explicit fallback); 100.64.0.0/10 added, gaps listed in the doc. Runner minted with labmac and self-hosted only; YAML patch uses [self-hosted, labmac] and passes git apply --check on the current didle-release.yml; runner_labels.py rejects bare macOS/ARM64 outside ui-mac. Gems install as the unprivileged user into a staging dir, then chown root and mv; root modes set a fixed PATH (arm keeps the caller PATH). Minors: GH_DEBUG unset, boot-keyed lock, stale stop cleared by arm, orphan temp swept, uid floor 501 with sudo -u #uid, ulimit -u/-f and a disk floor. Verified: offline only, NOT run on the lab Mac; every macOS step stays U."
-evidence: "bash tools/lab-mac-runner-setup_test.sh and bash tools/lab-mac-runner-remove_test.sh: ok (shellcheck not installed, skipped); python3 -I tools/ci/test_runner_labels.py: 23 tests ok; python3 -I tools/ci/runner_labels.py: ok; git apply --check of the doc diff: ok; leakcheck and preflight: see report."
+result: "Hardened after the independent review. Per-job cleanup now also runs launchctl bootout user/UID, crontab -u USER -r, empties the DARWIN_USER_DIR parent (keeps 0 C T) and deletes the runner uid's files in /private/tmp, /private/var/tmp and the shared users folder through guarded find -delete functions; install adds the user to cron.deny. Kill or wipe failure writes a taint file; wrapper and arm refuse until 'clear-taint --yes' succeeds. Wipe refuses a mount under the home and uses rm -rfx. pf_required=1 stored; wrapper refuses the job when pf does not load (--pf-optional is the explicit fallback); 100.64.0.0/10 added, gaps listed in the doc. Runner minted with labmac and self-hosted only; YAML patch uses [self-hosted, labmac] and passes git apply --check on the current didle-release.yml; runner_labels.py rejects bare macOS/ARM64 outside ui-mac. Gems install as the unprivileged user into a staging dir, then chown root and mv; root modes set a fixed PATH (arm keeps the caller PATH). Minors: GH_DEBUG unset, boot-keyed lock, stale stop cleared by arm, orphan temp swept, uid floor 501 with sudo -u #uid, ulimit -u/-f and a disk floor. Verified: offline only, NOT run on the lab Mac; every macOS step stays U. | Cleanup 2026-12-20 (bclean-verify7): runner script hardening proven by the offline tests and test_runner_labels.py; the runner is the one that built ui-mac green in dry run 12 | Cleanup 2026-12-20 (bclean-verify7): runner script hardening proven by the offline tests and test_runner_labels.py; the runner is the one that built ui-mac green in dry run 12"
+evidence: "lab-mac-runner-setup_test.sh, remove_test.sh; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: lab-mac-runner-setup_test.sh, remove_test.sh; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: bash tools/lab-mac-runner-setup_test.sh and bash tools/lab-mac-runner-remove_test.sh: ok (shellcheck not installed, skipped); python3 -I tools/ci/test_runner_labels.py: 23 tests ok; python3 -I tools/ci/runner_labels.py: ok; git apply --check of the doc diff: ok; leakcheck and preflight: see report."
 ---
 
 ## Description
