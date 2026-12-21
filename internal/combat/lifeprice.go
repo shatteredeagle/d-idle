@@ -11,7 +11,6 @@ import (
 // or after the blow is U), so one swing costs a few points while the character has 80 to 200. The bot cannot drain
 // itself into a chicken loop because the skill is offered only while all of these hold, and plain Attack (the next
 // entry of every band) takes over the moment one fails:
-//   - combat.sacrifice is on;
 //   - life is at or above combat.sacrificeMinLifePct; once below it stays off until life is 10 points above (hysteresis,
 //     so the left skill does not flip every swing);
 //   - the belt holds combat.sacrificeMinPotions healing or rejuvenation potions;
@@ -53,7 +52,7 @@ func (f *Fighter) noteLifePrice(snap *d2.Snapshot) {
 // lifePriceOK says whether a life-price skill may be used now.
 func (f *Fighter) lifePriceOK() bool {
 	t, s := f.tune(), &f.lifePrice
-	return t.Sacrifice != 0 && s.noted && !s.stopped && s.potions >= t.SacrificeMinPotions && !s.mercBad
+	return s.noted && !s.stopped && s.potions >= t.SacrificeMinPotions && !s.mercBad
 }
 
 // costsLife reports whether the profile marks the skill as a life-price skill.

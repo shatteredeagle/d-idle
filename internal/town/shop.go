@@ -469,7 +469,7 @@ func (t *Town) buyTomeFirst(ctx context.Context, npc d2.Unit, rep *ChoreReport) 
 // roadTPFirst says a visit buys the portal scroll ahead of the potions: the plan carries the route guard kit (KitHealing,
 // set while the road rows are asked) and the potions-first order is on; buyFirstTP checks that the scroll is missing.
 func (t *Town) roadTPFirst(plan ChorePlan) bool {
-	return plan.KitHealing > 0 && t.tune().PotionsFirst != 0
+	return plan.KitHealing > 0
 }
 
 // buyFirstTP buys one town portal scroll when the pack holds none and the gold allows (resource.BuyKit, priced from
@@ -485,7 +485,7 @@ func (t *Town) buyFirstTP(ctx context.Context, npc d2.Unit, rep *ChoreReport, be
 		return err
 	}
 	// First call of every shop visit, so the SL order (tome before any potion) lives here: shopVisit is not ours.
-	if beforeKit || t.tune().PotionsFirst == 0 {
+	if beforeKit {
 		if _, err := t.buyTomeFirst(ctx, npc, rep); err != nil {
 			return err
 		}

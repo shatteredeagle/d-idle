@@ -1,6 +1,10 @@
 package resource
 
-import "fmt"
+import (
+	"fmt"
+	"sync"
+	"time"
+)
 
 // CastGuard decides whether a town portal cast (scroll or tome) is a safe escape right now (card portalguard,
 // refines survival reflex R6). V run, game.exe (docs/research/decomp28-trace.md Q5): a hit, block or knock-back does
@@ -23,6 +27,10 @@ type CastGuard struct {
 	One      bool
 	ReachSet bool
 	Reached  int
+	// ObsKnown and ObsDps (card threatobs): the damage actually taken over the last HitWindow, in life per second, once the
+	// hero has been hit at all. They bound Incoming: the static estimate is a prior and never exceeds what was observed.
+	ObsKnown bool
+	ObsDps   float64
 	// Never turns the guard off (bot.castGuardMode 2): Blocked is always false.
 	Never bool
 }
@@ -42,7 +50,7 @@ func (g CastGuard) Blocked(adjacent, life int) (bool, string) {
 		}
 		return false, ""
 	}
-	exp := g.Incoming * g.ExposureSec
+	exp := g.incoming() * g.ExposureSec
 	lim := float64(life) * g.LifeFrac
 	if exp >= lim {
 		return true, fmt.Sprintf("expected damage %.0f over %.1f s reaches %.0f (%.0f%% of life %d), %d adjacent",
@@ -58,5 +66,68 @@ func (g CastGuard) ExpectedLoss(life int) (loss, limit float64) {
 	if g.Mode != 1 || !g.DmgKnown || g.ExposureSec <= 0 || g.LifeFrac <= 0 || life <= 0 {
 		return 0, 0
 	}
-	return g.Incoming * g.ExposureSec, float64(life) * g.LifeFrac
+	return g.incoming() * g.ExposureSec, float64(life) * g.LifeFrac
+}
+
+// incoming is the damage per second the guard tests: the static estimate, capped by the observed rate once a hit has
+// been seen (card threatobs: the replay read the estimate at 17,691 over 6 s for a hero of 127 life, about 30 times the
+// 1 s fight lines; V, docs/research/architecture-review-2026-12-20/E12-round3-probes.md). A hero that is taking heavy
+// damage has a high observed rate and is refused exactly as before.
+func (g CastGuard) incoming() float64 {
+	if g.ObsKnown && g.ObsDps < g.Incoming {
+		return g.ObsDps
+	}
+	return g.Incoming
+}
+
+// HitWindow is the span the observed damage is read over.
+const HitWindow = 5 * time.Second
+
+type hitSample struct {
+	at   time.Time
+	loss int // life lost since the previous sample (0 when it did not fall)
+}
+
+// HitTrail records the life the hero actually lost over the last HitWindow. Add it once per decision tick.
+type HitTrail struct {
+	mu    sync.Mutex
+	s     []hitSample
+	prev  int
+	armed bool // a loss was seen since the last reset (town or first sample)
+}
+
+// Add records the life now and returns the observed damage per second and whether a hit has been seen yet. The rate is
+// the gross loss over the window divided by the span the trail covers, at least one second so a single hit read on its
+// own tick is not spread over a few milliseconds. Healing never cancels a loss: a drink mid-fight must not hide the hits.
+// inTown clears the trail.
+func (h *HitTrail) Add(at time.Time, life int, inTown bool) (dps float64, known bool) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if inTown || life <= 0 {
+		h.s, h.armed, h.prev = h.s[:0], false, life
+		return 0, false
+	}
+	loss := 0
+	if len(h.s) > 0 && life < h.prev {
+		loss = h.prev - life
+	}
+	h.prev = life
+	i := 0
+	for i < len(h.s) && at.Sub(h.s[i].at) > HitWindow {
+		i++
+	}
+	h.s = append(h.s[:0], h.s[i:]...)
+	h.s = append(h.s, hitSample{at, loss})
+	if loss > 0 {
+		h.armed = true
+	}
+	if !h.armed {
+		return 0, false
+	}
+	var sum int
+	for _, x := range h.s {
+		sum += x.loss
+	}
+	span := max(at.Sub(h.s[0].at), time.Second)
+	return float64(sum) / span.Seconds(), true
 }
