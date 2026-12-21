@@ -28,7 +28,7 @@ func TestRealFightCallsOnFightOnce(t *testing.T) {
 	h := newHarness(t, func(tu *env.Tuning) { tu.Combat.PortalEarlyPct = 0 }) // the fight itself is under test, not the early portal
 	var got []FightEnd
 	h.f.OnFight = func(e FightEnd) { got = append(got, e) }
-	h.s.stock(itHP1, 0, 2)
+	h.s.stock(itHP1, 0, 8)
 	h.s.addMon(10, clsFallen, 120, 100, 90, 22, 6)
 	if _, err := h.f.Clear(context.Background(), ClearOpts{}); err != nil {
 		t.Fatal(err)

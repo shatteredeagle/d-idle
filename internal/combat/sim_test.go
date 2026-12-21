@@ -381,7 +381,7 @@ func TestClearRadiusLeavesFarMonsters(t *testing.T) {
 
 func TestPotionsAndEvents(t *testing.T) {
 	h := newHarness(t, oldCastGap)
-	h.s.stock(itHP1, 0, 3)
+	h.s.stock(itHP1, 0, 8)
 	h.s.stock(itMP1, 2, 2)
 	h.s.mana = 4
 	h.s.addMon(10, clsFallen, 120, 100, 90, 22, 6)
@@ -472,7 +472,7 @@ func TestKillBoss(t *testing.T) {
 
 func TestDeadIsReported(t *testing.T) {
 	h := newHarness(t, func(tu *env.Tuning) { tu.Combat.ChickenPct = 15; tu.Combat.PortalEarlyPct = 0 })
-	h.s.stock(itHP1, 0, 1)
+	h.s.stock(itHP1, 0, 3) // the 75 percent line drinks again after each heal
 	h.s.life = 30
 	h.s.addMon(10, clsFallen, 104, 100, 500, 500, 6)
 	_, err := h.f.Clear(context.Background(), ClearOpts{})
@@ -503,8 +503,8 @@ func TestContextCancel(t *testing.T) {
 }
 
 func TestKitingBacksOff(t *testing.T) {
-	h := newHarness(t)
-	h.s.life = 60
+	h := newHarness(t, func(tn *env.Tuning) { tn.Combat.KiteLifePct = 90 }) // above the profile drink line (75)
+	h.s.life = 80
 	h.s.stock(itHP1, 0, 4)
 	h.s.addMon(10, clsFallen, 106, 100, 40, 3, 3) // slow melee monster right next to us
 	res, err := h.f.Clear(context.Background(), ClearOpts{})

@@ -2,6 +2,7 @@
  "profiles": [
   {
    "class": "sorceress",
+   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -84,6 +85,7 @@
   },
   {
    "class": "sorceress",
+   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -295,6 +297,7 @@
   },
   {
    "class": "sorceress",
+   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -360,6 +363,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -494,6 +498,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -619,6 +624,7 @@
   },
   {
    "class": "amazon",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "bands": [
     {
      "minLevel": 18,
@@ -663,6 +669,7 @@
   },
   {
    "class": "amazon",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "bands": [
     {
      "minLevel": 22,
@@ -721,6 +728,7 @@
   },
   {
    "class": "necromancer",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -847,6 +855,7 @@
   },
   {
    "class": "necromancer",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -968,6 +977,7 @@
   },
   {
    "class": "necromancer",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -1096,6 +1106,7 @@
   },
   {
    "class": "barbarian",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -1211,6 +1222,7 @@
   },
   {
    "class": "druid",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "aims": [
     {
      "name": "Eruption",
@@ -1303,6 +1315,7 @@
   },
   {
    "class": "assassin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Assassin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "minions": {
     "groups": [
      {
@@ -1349,6 +1362,7 @@
   },
   {
    "class": "barbarian",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -1463,6 +1477,7 @@
   },
   {
    "class": "druid",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "minions": {
     "lifePct": 40,
     "groups": [
@@ -1556,6 +1571,7 @@
   },
   {
    "class": "necromancer",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -1699,6 +1715,7 @@
   },
   {
    "class": "amazon",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "build": "javelin",
    "bands": [
     {
@@ -1738,6 +1755,7 @@
   },
   {
    "class": "barbarian",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -1833,6 +1851,7 @@
   },
   {
    "class": "druid",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "build": "tornado",
    "minions": {
     "lifePct": 40,
@@ -1935,6 +1954,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2059,6 +2079,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2199,6 +2220,7 @@
   },
   {
    "class": "barbarian",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Barbarian.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "crowdN": 4,
     "crowdPortalPct": 45,
@@ -2333,6 +2355,7 @@
   },
   {
    "class": "amazon",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Amazon.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "build": "lightningfury",
    "bands": [
     {
@@ -2428,6 +2451,7 @@
   },
   {
    "class": "assassin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Assassin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "build": "martial",
    "minions": {
     "groups": [
@@ -2517,6 +2541,7 @@
   },
   {
    "class": "druid",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Druid.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "build": "elemental",
    "minions": {
     "lifePct": 40,
@@ -2637,6 +2662,7 @@
   },
   {
    "class": "necromancer",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Necromancer.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "escapeCC": [
     {
      "name": "Terror",
@@ -2782,6 +2808,7 @@
   },
   {
    "class": "sorceress",
+   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2875,6 +2902,7 @@
   },
   {
    "class": "sorceress",
+   "drink": {"lifePct": 75, "manaPct": 65, "source": "S SoloLeveling Sorceress.SoloLeveling.js UseHP 75, UseMP 65 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,
@@ -2951,6 +2979,7 @@
   },
   {
    "class": "paladin",
+   "drink": {"lifePct": 75, "manaPct": 55, "source": "S SoloLeveling Paladin.SoloLeveling.js UseHP 75, UseMP 55 (softcore line 102-107, V read 2026-12-21; prior art, not verified live)"},
    "safety": {
     "leaveCastMs": 2600,
     "leaveMarginMs": 1000,

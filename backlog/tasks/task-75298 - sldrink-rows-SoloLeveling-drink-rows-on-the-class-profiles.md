@@ -17,15 +17,14 @@ card: "sldrink-rows"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
 branch: agent/board-1221i
 lane: next
-verified: U
-result: "not started: card only"
-partial: true
-partial_reason: 'card filed, work not started'
+verified: offline
+result: "29 profiles got the SoloLeveling softcore drink row (life 75, mana 55; Sorceress fire/cold/blizzard/meteor/nova mana 65; lightning rows untouched; rejuv stays 40, chicken stays 25 and 30 Hell: DrinkRule has no chicken field and the 25 vs 10 pair is not shown consistent, see description of the safety order: portalEarly 40, chicken 25, drink 75). Golden regenerated (every fighter/guard/fighter-resource life 55 to 75, mana 25 to 55 or 65; knob-path rows unchanged until sldrink-one-bot 75297 reads ResolveDrink). 8 combat tests that assumed the 55 line adjusted. Config hash edf2daca12 unchanged. Merged, not verified live."
 live_check: "lane-lab: one arm group (profile rows on vs off, same pin and seeds); deaths per arm first."
 owns:
   - "internal/combat/classdata/profiles.json"
 exclusive: []
 contracts: []
+evidence: go test -p 1 ./internal/combat ./internal/resource; D2LOD_WRITE_GOLDEN=1 go test ./internal/combat -run DrinkSource; go run ./cmd/effcfg --app (hash unchanged); GOOS=windows go vet
 ---
 
 ## Description
@@ -48,6 +47,6 @@ Done when: the change merged with its test, metric read on the next arm group; t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
-- [ ] #2 Live check (lane-lab): one arm group (profile rows on vs off, same pin and seeds); deaths per arm first.
+- [x] #1 The change is made as described in the description (data row or code, no new knob) and its test passes for two builds
+- [ ] #2 Live check (lane-lab): next arm group (profile rows on vs off, same pin and seeds): deaths per arm not above control; potions bought per game hour read beside it.
 <!-- AC:END -->

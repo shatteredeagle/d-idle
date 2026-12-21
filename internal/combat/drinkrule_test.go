@@ -23,13 +23,24 @@ func TestDrinkRule(t *testing.T) {
 	if got.DrinkLifePct != 75 || got.DrinkManaPct != 65 || got.ChickenPct != def.ChickenPct {
 		t.Fatalf("sorceress tuning %d/%d chicken %d", got.DrinkLifePct, got.DrinkManaPct, got.ChickenPct)
 	}
+	// Card sldrink-rows: every profile carries the SoloLeveling softcore row; chicken and rejuvenation stay the knobs.
 	for _, c := range []struct {
-		class d2.Class
-		id    Build
-	}{{d2.Paladin, "hammerdin"}, {d2.Sorceress, "cold"}, {d2.Barbarian, "frenzy"}} {
+		class      d2.Class
+		id         Build
+		life, mana int
+	}{{d2.Paladin, "hammerdin", 75, 55}, {d2.Sorceress, "cold", 75, 65}, {d2.Sorceress, "fire", 75, 65}, {d2.Barbarian, "frenzy", 75, 55}} {
 		pr := ProfileFor(c.class, c.id)
-		if pr.Drink != nil || pr.Drink.apply(def) != def {
-			t.Errorf("%v/%s must keep the knobs", c.class, c.id)
+		if pr.Drink == nil {
+			t.Fatalf("%v/%s has no drink row", c.class, c.id)
+		}
+		g := pr.Drink.apply(def)
+		if g.DrinkLifePct != c.life || g.DrinkManaPct != c.mana || g.DrinkRejuvPct != def.DrinkRejuvPct || g.ChickenPct != def.ChickenPct {
+			t.Errorf("%v/%s tuning %d/%d rejuv %d chicken %d", c.class, c.id, g.DrinkLifePct, g.DrinkManaPct, g.DrinkRejuvPct, g.ChickenPct)
+		}
+	}
+	for _, p := range Profiles() {
+		if p.Drink == nil {
+			t.Errorf("%s has no drink row", p.ProfileID())
 		}
 	}
 	other := &DrinkRule{LifePct: 70, Source: "U test"} // a second class with the same block

@@ -21,8 +21,8 @@ func (m *stuckMover) GoTo(ctx context.Context, p input.Point) error { m.moves++;
 // Live (Countess, BOSSLIVE2): kite moves that go nowhere stalled the fight for 10 minutes without a cast. After
 // pinMoves no-op evasive moves the fighter must cast instead, and keep casting for pinHold.
 func TestPinnedKiteFightsInPlace(t *testing.T) {
-	h := newHarness(t)
-	h.s.life = 60 // under KiteLifePct: a close melee monster triggers a kite step
+	h := newHarness(t, func(tn *env.Tuning) { tn.Combat.KiteLifePct = 90 }) // above the profile drink line (75): below it the guard drinks or portals first
+	h.s.life = 80                                                           // under KiteLifePct: a close melee monster triggers a kite step
 	sm := &stuckMover{Mover: h.s}
 	h.f.mv = sm
 	h.s.addMon(10, clsFallen, 104, 100, 400, 3, 3)
@@ -61,7 +61,7 @@ func TestCursedBacksOff(t *testing.T) {
 func TestKiteLifePctMovesTheStepBackLine(t *testing.T) {
 	kites := func(line int) int {
 		h := newHarness(t, func(tn *env.Tuning) { tn.Combat.KiteLifePct = line })
-		h.s.life = 65
+		h.s.life = 80 // above the profile drink line (75)
 		h.s.addMon(10, clsFallen, 102, 100, 400, 3, 3)
 		h.f.mv = h.s
 		h.f.Clear(context.Background(), ClearOpts{Timeout: 3 * time.Second})
