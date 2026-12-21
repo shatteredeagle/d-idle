@@ -96,7 +96,7 @@
       "boss": "Andariel",
       "class": "sorceress",
       "enabled": true,
-      "stage": {"area": 37, "at": "arrival", "note": "Sorceress row (docs/research/sorceress-andariel-damage-plan-2026-12-04.md section 6, EXP, U until the arena measures it): stand at the door, in the cleared antechamber next to an open town portal, cast the moment she is visible. No script kite (her Velocity is 8 and her think has no run branch, so her pace is 8 x 0.75 = 6 (V read, decomp57 B1); the earlier 'she runs at 8' was wrong, the reason to skip a kite is her +31/+33 tick think cadence, decomp57 B4), no melee back-off (a caster profile has no melee block, V internal/combat MeleeClass). Portal out at about 40 percent life, heal in town, return. Card sorcstandoff (2026-12-07, earned seed 2710, V docs/probes/earned-sorc-andariel-2710-2026-12-07.md): the crowd line of the melee rows (5 adds within 12, retreat at 65 percent; the number is the Paladin's, U for her) because every earned death was to the Dark Ones at 42 percent or less with 8 to 27 adds around, and pullMinPotions 6 (the board gate's potion count, checked at the door)."},
+      "stage": {"area": 37, "at": "arrival", "note": "Sorceress row (docs/research/sorceress-andariel-damage-plan-2026-12-04.md section 6, EXP, U until the arena measures it): stand at the door, in the cleared antechamber next to an open town portal, cast the moment she is visible. No script kite (her Velocity is 8 and her think has no run branch, so her pace is 8 x 0.75 = 6 (V read, decomp57 B1); the earlier 'she runs at 8' was wrong, the reason to skip a kite is her +31/+33 tick think cadence, decomp57 B4), no melee back-off (a caster profile has no melee block, V internal/combat MeleeClass). Portal out at about 40 percent life, heal in town, return. Card sorcstandoff (2026-12-07, earned seed 2710, V docs/probes/earned-sorc-andariel-2710-2026-12-07.md): the crowd line of the melee rows (5 adds within 12, retreat at 65 percent; the number is the Paladin's, U for her) because every earned death was to the Dark Ones at 42 percent or less with 8 to 27 adds around, and pullMinPotions (the board gate's potion count, checked at the door). Card sorcdoor (2026-12-21): pullMinPotions 6 -> 1 so the door check equals the board gate (actgates.json sorceress potions 1); the 6 was written when the board gate was 6 (SoloLeveling has no potion gate)."},
       "portalBeforePull": true,
       "retreat": "portal",
       "retreatPct": 40,
@@ -118,7 +118,7 @@
       "carryAntidotes": 8,
       "mercAntidotes": 4,
       "restockVisit": true,
-      "pullMinPotions": 6
+      "pullMinPotions": 1
     },
     {
       "boss": "Andariel",

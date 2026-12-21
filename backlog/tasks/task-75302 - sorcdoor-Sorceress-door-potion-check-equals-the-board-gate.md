@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69174000
 card: "sorcdoor"
 no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21)"
-branch: agent/board-1221i
+branch: agent/sorcdoor
 lane: next
 verified: U
 result: "not started: card only"
@@ -23,6 +23,8 @@ partial_reason: 'card filed, work not started'
 live_check: "lane-lab: Sorceress arm with the row at 1 vs control; attempts started per arm."
 owns:
   - "internal/boss/encounters.json"
+  - "internal/boss/lines_test.go"
+  - "internal/boss/yield_test.go"
 exclusive: []
 contracts: []
 ---
