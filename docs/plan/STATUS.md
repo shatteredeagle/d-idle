@@ -266,6 +266,7 @@
 | queuespeed2 | proposed | - | `docs/research/merge-queue-profile-2026-12-20.md` | - |
 | herostatlive | proposed | - | `docs/probes/herostat-live-2026-12.md` | - |
 | darkrows | proposed | - | `data/darklaunch/respec.planSwitch.json`<br>`data/darklaunch/loot.rulesEngineLate.json`<br>`internal/env/tuning_loot.go`<br>`internal/env/tuning_respec.go`<br>`internal/loot/rulesengine.go`<br>`internal/loot/rulesengine_test.go` | - |
+| codegraph | proposed | - | `docs/research/codegraph-pilot-2026-12-21.md` | - |
 | town11 | deferred | - | `internal/town`<br>`docs/town.md`<br>`town-basics`<br>`docs/design/townflip-p5.md`<br>`backlog/tasks/task-765 - town12-SME-review-of-the-supply-profile-numbers-advice-only.md` | - |
 | fid-layout-act1 | deferred | - | `docs/probes/fid/fid-layout-act1.md` | - |
 | necro5 | deferred | - | `internal/combat/minionread.go`<br>`internal/combat/necro.go`<br>`internal/combat/fighter.go`<br>`internal/combat/necro_data_test.go`<br>`internal/d2dcombat/rig.go`<br>`internal/env/tuning_combat.go`<br>`docs/knobs.md` | - |
@@ -312,6 +313,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- a38219d804 12-21 00:17 `Merge agent/board-1220q: Merge branch 'main' into board-1220q` (board-1220q)
+- 1c61d7d05e 12-21 00:14 `Merge branch 'main' into board-1220q` (-)
 - 499088e2e1 12-21 00:00 `Merge agent/stallinv: Merge branch 'main' into stallinv` (stallinv)
 - 3578d5d600 12-20 23:56 `Merge branch 'main' into stallinv` (-)
 - fa5cc15024 12-20 23:45 `Merge agent/board-1220p: Merge origin/main into board-1220p (decisions.md: keep both lines)` (board-1220p)
@@ -320,6 +323,4 @@
 - f4fefc105f 12-20 23:17 `Merge remote-tracking branch 'origin/main' into agent/board-1220n` (-)
 - 26e57dac17 12-20 22:50 `Merge agent/board-1220m: Merge branch 'main' into board-1220m` (board-1220m)
 - 9f69a60608 12-20 22:47 `Merge branch 'main' into board-1220m` (-)
-- b587f0e688 12-20 22:41 `Merge agent/bclean-todo1: Merge branch 'main' into bclean-todo1` (bclean-todo1)
-- c4a6e6f994 12-20 22:39 `Merge origin/main into stallinv (card file: main's branch key, our result and ticked boxes)` (-)
 <!-- statusgen:end -->
