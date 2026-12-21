@@ -29,6 +29,7 @@ owns:
   - "internal/reach/known_flags.txt"
   - "internal/bot/kitplan_test.go"
   - "internal/bot/admission_test.go"
+  - "release/gates.json"
 exclusive: []
 contracts: []
 ---
