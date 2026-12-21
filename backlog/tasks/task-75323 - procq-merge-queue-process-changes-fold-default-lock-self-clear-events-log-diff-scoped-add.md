@@ -24,7 +24,7 @@ exclusive: []
 contracts: []
 partial: true
 partial_reason: "the ops-repo code is committed on branch procq-ops but not deployed; the live box stays open until the coordinator deploys it"
-result: "Ops repo branch procq-ops (not deployed): MERGE_FOLD_DONE default 1 (fold judged by hygiene before the push), hygiene guard before the auto-commit push with needs-you line, committed Queued moves off, merge lock pid file with self-clear, gate-fallback log line, events.jsonl, diff-scoped add checks. Verified offline only (queue harness, scratch bare repos); not verified live."
+result: "Ops repo branch procq-ops (not deployed; Opus review applied): MERGE_FOLD_DONE default 1 with the new closing rule (all boxes ticked -> Done, open live box -> Verify; old rule behind MERGEQ_AUTODONE_ALLTICKED_VERIFY=1), hygiene delta guard before the auto-commit push with needs-you line, committed Queued moves off, merge lock pid file with flock, process-group and namespace aware self-clear, gate-fallback log line, events.jsonl, diff-scoped add checks (ownscheck now really enforced at add; undo with MERGEQ_ADD_OWNSCHECK=0). Verified offline only; not verified live."
 evidence: "python3 tools/tests/test_procq.py (33 tests), bash tools/tests/test_merge_sh.sh (cases 22 and 23), tests/test_cardsync.py, tests/test_auto_done.py, tests/test_mergeq.py in the ops repo; docs/process/queue-changes-2026-12-21.md"
 ---
 
