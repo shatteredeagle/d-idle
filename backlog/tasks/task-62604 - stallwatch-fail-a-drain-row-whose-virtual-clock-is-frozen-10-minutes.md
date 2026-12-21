@@ -1,7 +1,7 @@
 ---
 id: TASK-62604
 title: 'stallfreeze: fail a drain row whose virtual clock is frozen 10 minutes'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T17:03:00Z'
@@ -17,8 +17,8 @@ card: "stallfreeze"
 no_milestone: "tooling"
 branch: agent/stallwatch
 lane: next
-verified: U
-evidence: "merged via queue #2937 (commit a1294fb, 2026-12-11); not verified live"
+verified: offline
+evidence: "merged via queue #2937 (commit a1294fb, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): tooling or shell change proven by its own offline test; no game involved"
 owns:
   - "tools/provingground/stallwatch.sh"
   - "tools/provingground/stallwatch_test.sh"
@@ -27,7 +27,7 @@ owns:
   - "tools/morning_test.sh"
 exclusive: []
 contracts: []
-result: "tools/provingground/stallwatch.sh (poll, hooked into andyrecert.sh run_one; exit 75, RUN.txt STALLED + INVALID-STALLED lines); morning.sh banner; offline tests only, not verified live. Hash-neutral."
+result: "tools/provingground/stallwatch.sh (poll, hooked into andyrecert.sh run_one; exit 75, RUN.txt STALLED + INVALID-STALLED lines); morning.sh banner; offline tests only, not verified live. Hash-neutral. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 ---
 
 ## Description

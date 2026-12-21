@@ -16,9 +16,10 @@ ordinal: 68732000
 card: "tidy019"
 no_milestone: "0.1.9 stack landing (land019, owner go 2026-12-12)"
 branch: agent/land019-p8
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3169 (commit 13526c7, 2026-12-13); not verified live"
+live_check: "earned run with loot.rulesEngineLate 1 (the default): success = tidy chore stash and drop decisions come from the rules engine (log stage tidy) with no regression in kept items; sell stage 2 stays dark"
 owns:
   - "data/darklaunch/loot.rulesEngineLate.json"
   - "internal/env/tuning_loot.go"

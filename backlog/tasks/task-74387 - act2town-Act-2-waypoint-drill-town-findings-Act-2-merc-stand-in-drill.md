@@ -1,7 +1,7 @@
 ---
 id: TASK-74387
 title: 'act2town: Act 2 waypoint drill, town findings, Act 2 merc stand-in drill'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T19:32:00Z'
@@ -17,9 +17,9 @@ card: "act2town"
 no_milestone: "owner fan-out 2026-12-13, matrix rows 3 4"
 branch: agent/act2-town
 lane: next
-verified: U
-result: "Lab engine (tyraeldoor-line20261209-29e0d578, the worker host), CHEATED setup, writes after start 0, NOT live in the real game: drill.act2.waypoints.oasis GREEN Paladin and Sorceress seed 11 (wp 40 -> 43); Arcane 74 and Canyon 46 rows not buildable (the driver chunks never use those waypoints, see probe doc); drill.act2.merc.standin GREEN both classes; drill.act2.town GREEN Paladin, Sorceress RED once (nav pocket in Lut Gholein) then GREEN; drill.act2.cube Sorceress RED twice, the bot asks waypoint 74 for target 60 (bug candidate, not fixed, outside owns). No class-specific data: rows run for both classes."
-evidence: "merged to main, merge commit 073fb4c32 (board-close sweep 2026-12-17: status from the card and git, no new run)"
+verified: offline
+result: "Lab engine (tyraeldoor-line20261209-29e0d578, the worker host), CHEATED setup, writes after start 0, NOT live in the real game: drill.act2.waypoints.oasis GREEN Paladin and Sorceress seed 11 (wp 40 -> 43); Arcane 74 and Canyon 46 rows not buildable (the driver chunks never use those waypoints, see probe doc); drill.act2.merc.standin GREEN both classes; drill.act2.town GREEN Paladin, Sorceress RED once (nav pocket in Lut Gholein) then GREEN; drill.act2.cube Sorceress RED twice, the bot asks waypoint 74 for target 60 (bug candidate, not fixed, outside owns). No class-specific data: rows run for both classes. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
+evidence: "merged to main, merge commit 073fb4c32 (board-close sweep 2026-12-17: status from the card and git, no new run). Closed 2026-12-20 (backlog cleanup verify6): lab drill with a CHEATED setup and writes after start 0: mechanics evidence only, never progress evidence; the acceptance criteria are met as written"
 controls: TODO
 owns:
   - "tools/provingground/scenarios/act2waypoints.json"

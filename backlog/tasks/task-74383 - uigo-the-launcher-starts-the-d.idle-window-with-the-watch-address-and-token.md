@@ -16,9 +16,10 @@ ordinal: 68740000
 card: "uigo"
 no_milestone: "UI RC blockers B1 and B2 (docs/ui-rc.md)"
 branch: agent/uigo
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3183 (commit e428863, 2026-12-13); not verified live"
+live_check: "start the d.idle launcher with a real bundle: success = ui-token file written 0600, bin/didle-ui starts with DIDLE_UI_ADDR and DIDLE_UI_TOKEN_FILE and shows data"
 owns:
   - "cmd/didlebundle/uiapp.go"
   - "cmd/didlebundle/uiapp_test.go"

@@ -16,9 +16,10 @@ ordinal: 68740000
 card: "uiact"
 no_milestone: "ui RC track"
 branch: agent/uiact
-lane: next
+lane: later
 verified: U
 evidence: "merged via queue #3182 (commit 2ca79be, 2026-12-13); not verified live"
+live_check: "against a real bot (ui/tools/realbot2.sh pattern) place, charter and cancel an order and flip an automation switch: success = the bot accepts each POST and the UI re-reads the new state"
 owns:
   - "ui/lib/panels/orders.dart"
   - "ui/lib/panels/quests.dart"

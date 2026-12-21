@@ -1,7 +1,7 @@
 ---
 id: TASK-74326
 title: 'rel018main: 0.1.8 release files on main'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-12T16:36:00Z'
@@ -17,9 +17,9 @@ card: "rel018main"
 no_milestone: "release bookkeeping"
 branch: agent/rel018main
 lane: next
-verified: U
-evidence: "merged via queue #3123 (commit 8c98032, 2026-12-12); not verified live"
-result: "Brought the 0.1.8 notes (cut-time comment blocks stripped), G1 waiver, release.json (0.1.8, seq 9, rc) and gates.json from release/0.1.8-prep1 onto main. Not verified live (docs only)."
+verified: offline
+evidence: "merged via queue #3123 (commit 8c98032, 2026-12-12); not verified live. Closed 2026-12-20 (backlog cleanup verify6): docs or research only; nothing to run"
+result: "Brought the 0.1.8 notes (cut-time comment blocks stripped), G1 waiver, release.json (0.1.8, seq 9, rc) and gates.json from release/0.1.8-prep1 onto main. Not verified live (docs only). Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 owns:
   - "release/release.json"
   - "release/gates.json"

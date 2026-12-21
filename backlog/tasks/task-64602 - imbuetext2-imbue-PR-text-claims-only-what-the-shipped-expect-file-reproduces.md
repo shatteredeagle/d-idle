@@ -1,7 +1,7 @@
 ---
 id: TASK-64602
 title: 'imbuetext2: imbue PR text claims only what the shipped expect file reproduces'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-11T18:31:00Z'
@@ -17,11 +17,11 @@ ordinal: 62607000
 card: "imbuetext2"
 branch: agent/imbuetext2
 lane: next
-verified: U
-evidence: "merged via queue #2955 (commit 45ec173, 2026-12-11); not verified live"
+verified: offline
+evidence: "merged via queue #2955 (commit 45ec173, 2026-12-11); not verified live. Closed 2026-12-20 (backlog cleanup verify6): decomp/upstream doc with the oracle or emulator run recorded in result; the PR outcome is tracked on the upstream card, not here"
 owns:
   - "docs/upstream/drafts/imbue-staff-mods.md"
-result: "Option (b): PR text claims only the 300 shipped expect lines; wider runs labelled local; night TODO to regenerate expect files. Docs only, not verified live."
+result: "Option (b): PR text claims only the 300 shipped expect lines; wider runs labelled local; night TODO to regenerate expect files. Docs only, not verified live. Closed Done 2026-12-20 (verify6): verified offline, needs no further live check."
 exclusive: []
 contracts: []
 ---
