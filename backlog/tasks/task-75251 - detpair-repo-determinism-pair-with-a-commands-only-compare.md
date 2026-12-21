@@ -24,6 +24,7 @@ evidence: "tools/d2ddet/pair_test.sh (10 cases ok); bash -n tools/d2ddet/pair.sh
 live_check: "run on the worker host: AUTOLOOT=on DELAY_RUN=C DELAY_MS=8 PIN_RUN=D,E,F PIN_CPU=3 D2DCTL_JOURNAL_CHAIN=1 ADDR_BASE=8700 tools/d2ddet/pair.sh s5 d2bot.det 23 60000 40m 6 (build with tools/d2ddet/build.sh first); expect commands-only IDENTICAL for all five pairs, or the known freeze race (state vs cmd use 7 at the final tick) listed"
 owns:
   - "tools/d2ddet/pair.sh"
+  - "tools/d2ddet/pair_test.sh"
 exclusive: []
 contracts: []
 ---
