@@ -5,18 +5,46 @@ import (
 	"testing"
 )
 
-func TestActGateRowsAboveBossFloor(t *testing.T) {
-	// the Paladin and Sorceress rows are NONE since 2026-12-18 (owner decision, card slecongate18); the game's own floor is
-	// enforced elsewhere (task.BossGate), so only the rows that still carry a level sit above it
-	arch := map[string]string{"necromancer": "summoner", "barbarian": "melee"}
-	for class, a := range arch {
-		g, err := ActGateFor(GateAndariel, "normal", a, class)
+// Every class row is NONE since 2026-12-21 (owner decision D1, card slgate-none); the game's own floor is enforced elsewhere
+// (task.BossGate and the board knob quests.andarielGateLevel), so no row sits above it any more.
+func TestActGateRowsAreNoneForAllClasses(t *testing.T) {
+	for _, c := range []struct{ arch, class string }{
+		{"melee", "paladin"}, {"caster", "sorceress"}, {"melee", "amazon"}, {"melee", "assassin"},
+		{"melee", "barbarian"}, {"summoner", "druid"}, {"summoner", "necromancer"},
+	} {
+		g, err := ActGateFor(GateAndariel, "normal", c.arch, c.class)
 		if err != nil {
-			t.Fatalf("%s: %v", class, err)
+			t.Fatalf("%s: %v", c.class, err)
 		}
-		bl, _ := BossLevels(GateAndariel, class)
-		if g.Level <= bl.Floor || g.LevelMerc <= bl.FloorMerc || g.LevelMerc > g.Level {
-			t.Errorf("%s: auto gate %+v must sit above the boss floor %+v", class, g, bl)
+		if g.Level != 1 || g.LevelMerc != 1 || g.KitLevel != 18 || g.KitLevelMerc != 18 || g.Potions != 1 || g.Torso || g.Provisional {
+			t.Errorf("%s: row %+v is not the none row", c.class, g)
+		}
+		if c.class != "paladin" && (g.RequiresRetreat || g.MinLife != 0 || g.Antidotes != 0 || g.TwoWeapons) {
+			t.Errorf("%s: row %+v carries an old requirement", c.class, g)
+		}
+	}
+}
+
+// A clvl 11 hero (the board floor, quests.andarielGateLevel) with one potion and nothing else reads ready for the five
+// classes of card slgate-none, with and without a merc; with an empty belt it is short of the potion only.
+func TestActGateClvl11OnePotionReadyFiveClasses(t *testing.T) {
+	for _, c := range []struct{ arch, class string }{
+		{"melee", "amazon"}, {"melee", "assassin"}, {"melee", "barbarian"}, {"summoner", "druid"}, {"summoner", "necromancer"},
+	} {
+		g, err := ActGateFor(GateAndariel, "normal", c.arch, c.class)
+		if err != nil {
+			t.Fatalf("%s: %v", c.class, err)
+		}
+		g = g.WithLevel(11)
+		for _, merc := range []bool{false, true} {
+			h := ActHero{Level: 11, MercAlive: merc, Potions: 1, MaxLife: 100}
+			if s := g.Short(h); len(s) != 0 {
+				t.Errorf("%s clvl 11 merc %v one potion: %v", c.class, merc, s)
+			}
+			h.Potions = 0
+			if s := g.Short(h); len(s) != 1 || s[0].Code != "gate_potions" {
+				t.Errorf("%s: only the potion item must hold: %v", c.class, s)
+			}
 		}
 	}
 }
@@ -65,7 +93,7 @@ func TestActGateUnknownNamesIt(t *testing.T) {
 func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
-	oth, _ := ActGateFor(GateAndariel, "normal", "caster", "necromancer")
+	oth, _ := ActGateFor(GateAndariel, "normal", "caster", "x") // a class without a row reads the archetype
 	kit := ActHero{Potions: 6, Torso: true}
 	for _, c := range []struct {
 		name  string
@@ -100,8 +128,8 @@ func TestActGateRetreatAndSorceressLevels(t *testing.T) {
 
 // Owner decision 2026-12-18 (card slecongate18): the level gate of the Paladin and Sorceress is NONE (SoloLeveling has none).
 // "None" is level 1 in this data (check() rejects 0, and plandata/actgates.go is not in the card): no clvl-1 hero is ever short
-// of a level, the retreat adds no level back, and WithLevel(0) (knob quests.andarielGateLevel 0) keeps it. The necromancer row
-// is unchanged (two classes plus one unchanged); the potion item still applies.
+// of a level, the retreat adds no level back, and WithLevel(0) (knob quests.andarielGateLevel 0) keeps it. The five other
+// classes joined them in card slgate-none; the potion item still applies.
 func TestActGateAndarielLevelNone(t *testing.T) {
 	for _, c := range [][2]string{{"melee", "paladin"}, {"caster", "sorceress"}} {
 		g, err := ActGateFor(GateAndariel, "normal", c[0], c[1])
@@ -136,20 +164,20 @@ func TestActGateAndarielLevelNone(t *testing.T) {
 		t.Errorf("a row without kit levels reads its own gate levels: %d/%d", n, m)
 	}
 	nec, _ := ActGateFor(GateAndariel, "normal", "summoner", "necromancer")
-	if s := nec.Short(ActHero{Level: 1, Potions: 1}); len(s) != 1 || s[0].Code != "gate_level" {
-		t.Errorf("necromancer row must still gate by level: %v", s)
+	if s := nec.Short(ActHero{Level: 1, Potions: 1}); len(s) != 0 {
+		t.Errorf("necromancer row is none too since card slgate-none: %v", s)
 	}
 }
 
-// Card necroandy: the Necromancer has its own PROVISIONAL class row (hypothesis 18, U; the arena card measures it); the
-// Sorceress and Paladin rows are unchanged and the row is a class row, not the summoner archetype it used to inherit.
-func TestActGateNecromancerProvisional(t *testing.T) {
+// Card necroandy (superseded by slgate-none): the Necromancer keeps its own class row, now none and no longer provisional;
+// the archetype rows every other summoner reads are not provisional either.
+func TestActGateNecromancerOwnRow(t *testing.T) {
 	nec, err := ActGateFor(GateAndariel, "normal", "summoner", "necromancer")
 	if err != nil {
 		t.Fatal(err)
 	}
 	arch, _ := ActGateFor(GateAndariel, "normal", "summoner", "x")
-	if !nec.Provisional || nec.Level != 18 || nec.LevelMerc != 18 || nec.RequiresRetreat || arch.Provisional {
+	if nec.Provisional || nec.Level != 1 || nec.LevelMerc != 1 || nec.RequiresRetreat || arch.Provisional || arch.Level != 15 {
 		t.Fatalf("necromancer %+v archetype %+v", nec, arch)
 	}
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
@@ -160,7 +188,7 @@ func TestActGateNecromancerProvisional(t *testing.T) {
 }
 
 // Card palgatefix (owner decision 2026-12-05): the Paladin class row is 18/18 and needs the retreat; the Sorceress stays 18;
-// the melee archetype every other melee class inherits stays 15/14 (two builds plus an archetype class).
+// the melee archetype stays 15/14 for a class without a row (slgate-none gave the Barbarian its own none row).
 func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 	pal, _ := ActGateFor(GateAndariel, "normal", "melee", "paladin")
 	sor, _ := ActGateFor(GateAndariel, "normal", "caster", "sorceress")
@@ -171,26 +199,27 @@ func TestActGatePaladin18AndMeleeArchetypeUnchanged(t *testing.T) {
 	if sor.Level != 1 || sor.LevelMerc != 1 {
 		t.Errorf("sorceress %+v", sor)
 	}
-	if bar.Level != 16 || bar.LevelMerc != 15 || bar.RequiresRetreat {
-		t.Errorf("melee archetype (barbarian) %+v", bar)
+	if bar.Level != 1 || bar.LevelMerc != 1 || bar.RequiresRetreat {
+		t.Errorf("barbarian %+v", bar)
 	}
-	// an archetype class without a row of its own still reads the archetype (the Amazon, two classes)
-	if ama, _ := ActGateFor(GateAndariel, "normal", "melee", "amazon"); ama.Provisional || ama.Level != 15 || ama.LevelMerc != 14 {
-		t.Errorf("amazon %+v", ama)
+	// an archetype class without a row of its own still reads the archetype (a class the table does not name)
+	if x, _ := ActGateFor(GateAndariel, "normal", "melee", "x"); x.Provisional || x.Level != 15 || x.LevelMerc != 14 {
+		t.Errorf("archetype %+v", x)
 	}
 }
 
-// 0.1.9 Barbarian card: its own PROVISIONAL class row (SME answer d; 16 / 15 with a merc since the SME review 2026-12-10), distinct from the archetype.
+// Card slgate-none supersedes the 0.1.9 Barbarian card row: the Barbarian has its own class row (not the archetype), which is
+// none and carries none of the old provisional requirements.
 func TestActGateBarbarianOwnRow(t *testing.T) {
 	bar, err := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
 	if err != nil {
 		t.Fatal(err)
 	}
 	arch, _ := ActGateFor(GateAndariel, "normal", "melee", "x")
-	if !bar.Provisional || arch.Provisional {
-		t.Errorf("barbarian %+v archetype %+v: want a provisional class row over an unflagged archetype", bar, arch)
+	if bar.Provisional || arch.Provisional || bar == arch {
+		t.Errorf("barbarian %+v archetype %+v: want its own unflagged class row", bar, arch)
 	}
-	if bar.Level != 16 || bar.LevelMerc != 15 || bar.Potions != 6 || !bar.Torso || bar.RequiresRetreat {
+	if bar.Level != 1 || bar.LevelMerc != 1 || bar.Potions != 1 || bar.Torso || bar.RequiresRetreat {
 		t.Errorf("barbarian %+v", bar)
 	}
 }
@@ -210,45 +239,18 @@ func TestActGateWithLevel(t *testing.T) {
 	}
 }
 
-// SME review 2026-12-10 (S): the Barbarian row is 16 / 15 with a merc, life 260, 6 potions, 3 antidotes and two weapons; it stays
-// provisional. The Sorceress row and the melee archetype carry none of the new requirements.
-func TestActGateBarbarianSMEReviewRow(t *testing.T) {
-	bar, err := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if bar.Level != 16 || bar.LevelMerc != 15 || bar.MinLife != 260 || bar.Potions != 6 || bar.Antidotes != 3 || !bar.TwoWeapons || !bar.Provisional {
-		t.Errorf("barbarian row %+v", bar)
-	}
-	for _, c := range [][2]string{{"caster", "sorceress"}, {"melee", "amazon"}} {
+// SME review 2026-12-10 (S) asked the Barbarian for life 260, 6 potions, 3 antidotes and two weapons; owner decision D1
+// 2026-12-21 (card slgate-none) removed all of it: no class row carries a life floor, antidote count or two-weapon item.
+func TestActGateNoOldBarbarianRequirements(t *testing.T) {
+	for _, c := range [][2]string{{"melee", "barbarian"}, {"caster", "sorceress"}, {"melee", "amazon"}, {"melee", "assassin"}, {"summoner", "druid"}} {
 		g, _ := ActGateFor(GateAndariel, "normal", c[0], c[1])
 		if g.MinLife != 0 || g.Antidotes != 0 || g.TwoWeapons {
-			t.Errorf("%s row %+v carries the Barbarian requirements", c[1], g)
+			t.Errorf("%s row %+v carries the old Barbarian requirements", c[1], g)
 		}
 	}
-	ready := ActHero{Level: 16, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true}
-	if s := bar.Short(ready); len(s) != 0 {
-		t.Errorf("ready hero is short: %+v", s)
-	}
-	merc := ready
-	merc.Level, merc.MercAlive = 15, true
-	if s := bar.Short(merc); len(s) != 0 {
-		t.Errorf("clvl 15 with a merc is short: %+v", s)
-	}
-	for code, h := range map[string]ActHero{
-		"gate_level":     {Level: 15, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true},
-		"gate_life":      {Level: 16, Potions: 6, Torso: true, MaxLife: 259, Antidotes: 3, TwoWeapons: true},
-		"gate_antidotes": {Level: 16, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 2, TwoWeapons: true},
-		"gate_weapons":   {Level: 16, Potions: 6, Torso: true, MaxLife: 270, Antidotes: 3},
-		"gate_potions":   {Level: 16, Potions: 5, Torso: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true},
-	} {
-		found := false
-		for _, s := range bar.Short(h) {
-			found = found || s.Code == code
-		}
-		if !found {
-			t.Errorf("%s: hero %+v not short of it: %+v", code, h, bar.Short(h))
-		}
+	bar, _ := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
+	if s := bar.Short(ActHero{Level: 11, Potions: 1, MaxLife: 150}); len(s) != 0 {
+		t.Errorf("barbarian clvl 11 with one potion is short: %+v", s)
 	}
 }
 
@@ -256,22 +258,22 @@ func TestActGateBarbarianSMEReviewRow(t *testing.T) {
 func TestActGateWallRelief(t *testing.T) {
 	// the Paladin and Sorceress rows ask 1 potion and no torso since card sleconkit (SL alignment), so the wall has nothing
 	// left to relieve there; the Barbarian row keeps 6 potions and a torso and carries the wall test
-	for _, c := range []struct{ arch, class string }{{"melee", "barbarian"}} {
-		g, err := ActGateFor(GateAndariel, "normal", c.arch, c.class)
-		if err != nil || g.Wall.Minutes <= 0 {
-			t.Fatalf("%s: %v wall %+v", c.class, err, g.Wall)
-		}
-		h := ActHero{Level: 16, Potions: 3, Torso: false, RetreatOn: true, MaxLife: 270, Antidotes: 3, TwoWeapons: true}
-		if s := g.Short(h); len(s) != 2 {
-			t.Errorf("%s unrelieved: %v", c.class, s)
-		}
-		if s := g.Relieved().Short(h); len(s) != 0 {
-			t.Errorf("%s relieved: %v", c.class, s)
-		}
-		h.Level = 15
-		if s := g.Relieved().Short(h); len(s) != 1 || s[0].Code != "gate_level" {
-			t.Errorf("%s relief must not touch the level: %v", c.class, s)
-		}
+	// every shipped row now asks 1 potion, so the relief is tested on a row with the difficulty wall and a bigger kit
+	d, _ := ActGateFor(GateAndariel, "normal", "melee", "barbarian")
+	g := ActGate{Level: 16, LevelMerc: 15, Potions: 6, Torso: true, Wall: d.Wall}
+	if g.Wall.Minutes <= 0 {
+		t.Fatalf("difficulty wall %+v", g.Wall)
+	}
+	h := ActHero{Level: 16, Potions: 3, Torso: false, RetreatOn: true}
+	if s := g.Short(h); len(s) != 2 {
+		t.Errorf("unrelieved: %v", s)
+	}
+	if s := g.Relieved().Short(h); len(s) != 0 {
+		t.Errorf("relieved: %v", s)
+	}
+	h.Level = 15
+	if s := g.Relieved().Short(h); len(s) != 1 || s[0].Code != "gate_level" {
+		t.Errorf("relief must not touch the level: %v", s)
 	}
 	var none ActGate
 	none.Potions = 6
