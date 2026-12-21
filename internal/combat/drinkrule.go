@@ -3,7 +3,9 @@ package combat
 import (
 	"fmt"
 
+	"d2lod-bot/internal/d2"
 	"d2lod-bot/internal/env"
+	"d2lod-bot/internal/resource"
 )
 
 // DrinkRule is a profile's override of the potion lines (card sldrink): the life and mana percent below which a
@@ -49,4 +51,36 @@ func validateDrink(ps []Profile) error {
 		}
 	}
 	return nil
+}
+
+// DrinkRead is the drink lines one consumer reads for a profile today (card linesgold, a record, not a rule). Zero
+// means the consumer does not read that line.
+type DrinkRead struct {
+	Purpose           string
+	Life, Rejuv, Mana int
+}
+
+// DrinkReads lists, for one class and build, the three drink lines each consumer reads, under a purpose name. Two
+// read paths exist (V, E10 correction 1): the profile path, where the profile's drink row is applied over the knobs
+// (fighter, guard, fighter-resource), and the knob path, where the Runner reads the knobs through resource.FromEnv
+// and env.CombatTuning without the row (runner-safety, resource-need, invariants, autopsy, drill-retreat). An
+// unknown class or build is an error naming it, never the Sorceress.
+func DrinkReads(c d2.Class, id Build, base env.CombatTuning) ([]DrinkRead, error) {
+	pr, err := LookupProfile(c, id)
+	if err != nil {
+		return nil, err
+	}
+	prof := pr.Drink.apply(base) // Fighter.tune, fighter.go
+	run := resource.FromEnv(env.Tuning{Combat: base})
+	fres := resource.FromEnv(env.Tuning{Combat: prof}) // Fighter.rtune and resInput, combat/resource.go
+	return []DrinkRead{
+		{"fighter", prof.DrinkLifePct, prof.DrinkRejuvPct, 0},
+		{"guard", prof.DrinkLifePct, prof.DrinkRejuvPct, 0}, // fighter.go sets DrinkManaPct 0 for Decide: mana is the resource policy's call
+		{"fighter-resource", fres.DrinkLifePct, fres.DrinkRejuvPct, fres.DrinkManaPct},
+		{"runner-safety", run.DrinkLifePct, run.DrinkRejuvPct, run.DrinkManaPct},
+		{"resource-need", run.DrinkLifePct, run.DrinkRejuvPct, run.DrinkManaPct},
+		{"invariants", base.DrinkLifePct, 0, 0},
+		{"autopsy", base.DrinkLifePct, 0, 0},
+		{"drill-retreat", base.DrinkLifePct, 0, 0},
+	}, nil
 }
