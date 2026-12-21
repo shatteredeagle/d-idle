@@ -1,7 +1,7 @@
 ---
 id: TASK-1903
 title: 'holyfirst: Paladin table variant: Holy Fire before Might, A/B in the arena (SoloLeveling idea)'
-status: To Do
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-05T20:00:00Z'
@@ -15,9 +15,8 @@ ordinal: 762000
 card: "holyfirst"
 no_milestone: "follows sololeveling research"
 branch: agent/holyfirst
-lane: later
-verified: U
-result: "merged, not verified live. Variant table paladin_holyfire_first (data only, opt-in by build name, default unchanged). Arena A/B in docs/probes/palholy-holyfire-ab-2026-12-05.md: no difference at clvl 18 (a ceiling, 22 to 24 of 24 kills across both hosts, M4 hf 11 vs ours 10 vs A/A 12, p 0.5). Arena cells use setup-equipped kit (CHEATED/IMPOSSIBLE): direction only, not an earned run."
+verified: offline
+result: "Done (offline, direction only): opt-in variant table paladin_holyfire_first (data only, default unchanged, so no play change) passes TestBuildTablesConsistent; arena A/B (CHEATED setup, direction) showed no difference at clvl 18 (docs/probes/palholy-holyfire-ab-2026-12-05.md). Both boxes ticked. Closed by bclean-todo1 2026-12-20."
 evidence: "internal/plandata/consistency_test.go TestBuildTablesConsistent (covers build-*.json) and docs/probes/palholy-holyfire-ab-2026-12-05.md section 3"
 owns:
   - "internal/plandata/build-paladin_holyfire_first.json"

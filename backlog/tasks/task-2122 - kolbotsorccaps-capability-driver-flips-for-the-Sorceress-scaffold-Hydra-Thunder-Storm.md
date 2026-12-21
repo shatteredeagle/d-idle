@@ -1,7 +1,7 @@
 ---
 id: TASK-2122
 title: 'kolbotsorccaps: capability driver flips for the Sorceress scaffold (Hydra, Thunder Storm)'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -9,13 +9,14 @@ labels:
   - bot
   - feature
   - lane-bot
+  - parked
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 746000
 card: "kolbotsorccaps"
 branch: agent/kolbotsorccaps
-lane: next
+lane: parked
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -23,6 +24,7 @@ owns:
   - "data/capabilities/proven.json"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Kolbot skill-matrix card (2026-12-05): Hydra and Thunder Storm belong to the Sorceress meteor and nova final builds (clvl 24 and up), while SoloLeveling's Sorceress Start plays Charged Bolt and Static Field to clvl 28 (docs/research/sololeveling-build-inventory-2026-12-06.md). Unpark when a Sorceress final build is played."
 ---
 
 ## Description

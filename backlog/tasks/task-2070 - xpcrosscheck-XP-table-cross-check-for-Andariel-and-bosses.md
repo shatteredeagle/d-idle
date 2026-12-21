@@ -11,7 +11,7 @@ labels:
   - research
   - lane-bot
 dependencies: []
-priority: medium
+priority: low
 ordinal: 2070000
 card: "xpcrosscheck"
 no_milestone: "proposed by priorartcommunity, coordinator picks the milestone"
@@ -21,6 +21,7 @@ owns:
   - "docs/research/xp-table-crosscheck-2026-12.md"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: kept To Do. A cheap data read (monstats row and experience code for Andariel) that checks act1curve; no play change, not blocked by the SL rule."
 ---
 
 ## Description

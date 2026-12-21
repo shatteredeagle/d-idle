@@ -23,6 +23,8 @@ owns:
   - "internal/scenario/skillid_test.go"
 exclusive: []
 contracts: []
+lane: next
+lane_note: "bclean-todo1 2026-12-20: kept To Do. rc.buffs-stay-up.paladin still asserts a combat buff line the hammerdin build never casts (readycombat.json unchanged since the card); combat.deliveryUpkeep already graduated (dlgrad1), so this is now a scenario-hygiene fix, not a flip blocker."
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-2130
 title: 'kolbotrecast: enable recast rows on poisonnova and javelin behind a knob'
-status: To Do
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-05T18:00:00Z'
@@ -9,13 +9,14 @@ labels:
   - bot
   - feature
   - lane-ops
+  - parked
 milestone: m-6
 dependencies: []
-priority: medium
+priority: low
 ordinal: 754000
 card: "kolbotrecast"
 branch: agent/kolbotrecast
-lane: next
+lane: parked
 ship: on
 evidence: docs/research/kolbot-skill-matrix-2026-12-05.md
 verified: U
@@ -23,6 +24,7 @@ owns:
   - "data/darklaunch/combat.recastRows.json"
 exclusive: []
 contracts: []
+lane_note: "bclean-todo1 2026-12-20: parked. Kolbot skill-matrix card (2026-12-05) for skills of final builds (clvl 24 and up), outside the Normal Act 1 and Act 2 work; Act 3 to 5 are frozen (owner 2026-12-14). The class's Act 1 path is its readiness audit docs/probes/act1-ready-necromancer-2026-12-20.md. Poison Nova and Lightning Fury are non-default final builds. Unpark when necromancer/poisonnova or amazon/javelin is played."
 ---
 
 ## Description
