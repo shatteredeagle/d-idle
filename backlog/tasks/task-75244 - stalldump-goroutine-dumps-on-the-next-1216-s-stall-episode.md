@@ -14,7 +14,7 @@ priority: medium
 ordinal: 69135000
 card: "stalldump"
 no_milestone: "architecture review R3 plan, day-1 card (owner approved 2026-12-20)"
-branch: agent/board-1220k
+branch: agent/lab-cards-2026-12-21b
 lane: next
 verify: live
 partial: true
