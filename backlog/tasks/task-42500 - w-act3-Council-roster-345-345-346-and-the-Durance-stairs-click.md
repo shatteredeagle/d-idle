@@ -1,7 +1,7 @@
 ---
 id: TASK-42500
 title: 'w-act3: Council roster 345/345/346 and click the Durance stairs (386)'
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-12-10T20:00:00Z'
@@ -16,8 +16,9 @@ priority: medium
 ordinal: 42500000
 card: "w-act3"
 branch: agent/w-act3
-lane: next
+lane: parked
 verified: offline
+lane_note: "Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act3.council and drill.act3.orb-stairs (CHEATED set, mechanics)."
 owns:
   - "internal/boss/act3.go"
   - "internal/boss/act3_test.go"
@@ -45,3 +46,5 @@ Why: V runs decomp68 and decomp74: Travincal has classes 345, 345, 346 only, and
 - [x] #3 effcfg --app --check prints bfaf8094fdc6; preflight-local clean
 - [ ] #4 Live: drill.act3.council and drill.act3.orb-stairs (night, CHEATED setup)
 <!-- AC:END -->
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Deferred (parked). Act 3-5 live check parked: Act 3-5 stays frozen until a class is green in Act 2 and then Act 3 (owner rule b, coordinator brief 2026-12-20; AGENTS.md Freeze). Unfreeze: Paladin green in Act 2, then run drill.act3.council and drill.act3.orb-stairs (CHEATED set, mechanics).

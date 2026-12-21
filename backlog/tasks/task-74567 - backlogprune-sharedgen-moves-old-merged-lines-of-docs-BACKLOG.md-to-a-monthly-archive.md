@@ -3,7 +3,7 @@ id: TASK-74567
 title: >-
   backlogprune: sharedgen moves old merged lines of docs/BACKLOG.md to a monthly
   archive
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T19:13:00Z'
@@ -19,15 +19,15 @@ card: "backlogprune"
 no_milestone: "ops lane chore, board size"
 branch: agent/backlogprune
 lane: next
-verified: U
-evidence: "merged via queue #3348 (commit b6ff016, 2026-12-15); not verified live"
+verified: offline
+evidence: "tools/sharedgen/test_sharedgen.py; docs/archive/BACKLOG-merged-2026-11*.md on main ; earlier: tools/sharedgen/test_sharedgen.py; docs/archive/BACKLOG-merged-2026-11*.md on main ; earlier: merged via queue #3348 (commit b6ff016, 2026-12-15); not verified live"
 owns:
   - "tools/sharedgen/sharedgen.py"
   - "tools/sharedgen/test_sharedgen.py"
   - "tools/ci/check.sh"
 exclusive: []
 contracts: []
-result: "merged, rehearsed on copies and on a real prune in the worktree (reverted), not verified on a real merge. BACKLOG.md 1049936 to 692820 bytes, 1161 lines moved into 2 archive parts capped at 200000 bytes (BACKLOG-merged-2026-11.md 199904, BACKLOG-merged-2026-11-02.md 157484), 2438 of 2438 markers findable, second run no-op; tools/ci/check.sh --hygiene-only ok and leakcheck 0 hits on the pruned tree; board.py validate 0 errors (all 5 backlog: names still present), tools/backlog/check.py 0 findings. Threshold 900000 bytes, 14 days; 1 MB exemption kept."
+result: "merged, rehearsed on copies and on a real prune in the worktree (reverted), not verified on a real merge. BACKLOG.md 1049936 to 692820 bytes, 1161 lines moved into 2 archive parts capped at 200000 bytes (BACKLOG-merged-2026-11.md 199904, BACKLOG-merged-2026-11-02.md 157484), 2438 of 2438 markers findable, second run no-op; tools/ci/check.sh --hygiene-only ok and leakcheck 0 hits on the pruned tree; board.py validate 0 errors (all 5 backlog: names still present), tools/backlog/check.py 0 findings. Threshold 900000 bytes, 14 days; 1 MB exemption kept. | Cleanup 2026-12-20 (bclean-verify7): sharedgen prune ran for real: docs/archive/BACKLOG-merged-2026-11.md and -2026-11-02.md exist on main | Cleanup 2026-12-20 (bclean-verify7): sharedgen prune ran for real: docs/archive/BACKLOG-merged-2026-11.md and -2026-11-02.md exist on main"
 ---
 
 ## Description

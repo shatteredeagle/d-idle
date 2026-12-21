@@ -1,7 +1,7 @@
 ---
 id: TASK-74792
 title: 'dlnodates: no review dates on by_design, retired and default-on rows'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T03:46:00Z'
@@ -18,9 +18,9 @@ no_milestone: "dark-launch ledger fix (owner decision 2026-12-16)"
 branch: agent/dlnodates
 lane: next
 ship: on
-result: merged; not verified live, nothing to verify
-evidence: python3 -I tools/darklaunch/{check,test_check,test_expiring,test_ledger_cards,report}.py all ok; 56 rows lost review_by in the data commit
-verified: U
+result: "merged; not verified live, nothing to verify | Closed Done offline 2026-12-20 (bclean-verify8): offline class O (verify-matrix 2026-12-17): tooling/checker covered by the tests named in evidence"
+evidence: "python3 -I tools/darklaunch/{check,test_check,test_expiring,test_ledger_cards,report}.py all ok; 56 rows lost review_by in the data commit | closing basis: offline class O; tests/commits as listed above, not re-run in the cleanup"
+verified: "offline"
 owns:
   - "tools/darklaunch/"
   - "data/darklaunch/"

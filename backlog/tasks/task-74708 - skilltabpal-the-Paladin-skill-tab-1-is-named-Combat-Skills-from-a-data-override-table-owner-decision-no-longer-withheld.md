@@ -3,7 +3,7 @@ id: TASK-74708
 title: >-
   skilltabpal: the Paladin skill tab 1 is named Combat Skills from a data
   override table (owner decision), no longer withheld
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T00:57:00Z'
@@ -19,7 +19,7 @@ ordinal: 68930000
 card: "skilltabpal"
 branch: agent/skilltabpal
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "internal/skilltree"
   - "docs/skilltrees.md"
@@ -27,8 +27,8 @@ owns:
   - "internal/watch/testdata/skills_paladin.json"
 exclusive: []
 contracts: []
-result: "Paladin tab 1 = Combat Skills from one data row (tabOverrides, owner decision 2026-12-16); merged, not verified live (in-game wording U). Owns widened to cmd/d2bot/skillswire_test.go (one assertion), owns widened, approved by the coordinator 2026-12-16. Owns widened a 2nd time (internal/watch/testdata/skills_paladin.json, golden of the api lane, name field only), approved by the coordinator 2026-12-16."
-evidence: "go test -p 1 ./internal/skilltree; go test -short ./cmd/d2bot ok (with the one-line d2bot pin patch in the report); tools/preflight-local.sh"
+result: "Paladin tab 1 = Combat Skills from one data row (tabOverrides, owner decision 2026-12-16); merged, not verified live (in-game wording U). Owns widened to cmd/d2bot/skillswire_test.go (one assertion), owns widened, approved by the coordinator 2026-12-16. Owns widened a 2nd time (internal/watch/testdata/skills_paladin.json, golden of the api lane, name field only), approved by the coordinator 2026-12-16. | Closed Done offline 2026-12-20 (bclean-verify8): bot code with a unit or race test that fails before the fix and passes after (named in evidence); no behaviour depends on a live-only signal In-game wording of the Paladin tab stays U (data override, owner decision 2026-12-16)."
+evidence: "go test -p 1 ./internal/skilltree; go test -short ./cmd/d2bot ok (with the one-line d2bot pin patch in the report); tools/preflight-local.sh | closing basis: bot code with a unit or race test that fails before the fix and passes after; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

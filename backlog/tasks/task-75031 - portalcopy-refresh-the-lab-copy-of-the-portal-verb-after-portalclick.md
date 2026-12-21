@@ -1,7 +1,7 @@
 ---
 id: TASK-75031
 title: 'portalcopy: refresh the lab copy of the portal verb after portalclick'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-18T06:38:00Z'
@@ -18,9 +18,9 @@ ordinal: 69003000
 card: "portalcopy"
 branch: agent/portalcopy
 lane: now
-verified: U
-result: "merged, not verified live"
-evidence: "on the worker host: go test -count=1 -run TestPortalCopyInStep ./cmd/d2drill ok; go vet ./cmd/d2drill clean"
+verified: "offline"
+result: "merged, not verified live | Closed Done offline 2026-12-20 (bclean-verify8): lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live"
+evidence: "on the worker host: go test -count=1 -run TestPortalCopyInStep ./cmd/d2drill ok; go vet ./cmd/d2drill clean | closing basis: lab/fork/seed record: output is the named probe doc, fork commit or registered seed list; nothing to verify live; tests/commits as listed above, not re-run in the cleanup"
 owns:
   - "cmd/d2drill/portal_copy.go"
   - "cmd/d2drill/portal_copy_test.go"

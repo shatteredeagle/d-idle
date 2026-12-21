@@ -3,7 +3,7 @@ id: TASK-74405
 title: >-
   uipanels2: status line, welcome-back digest and automation panels in the
   Flutter app
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-13T22:42:00Z'
@@ -19,9 +19,9 @@ card: "uipanels2"
 no_milestone: "UI follow-up of the adopted design principles"
 branch: agent/uipanels2
 lane: next
-verified: U
-evidence: "merged via queue #3211 (commit fdaf9a8, 2026-12-13); not verified live"
-result: "Three read-only Live panels (status line with two-level Why, welcome-back digest, automation card) wired to existing routes; flutter analyze, format and test green on the lab Mac; not verified against a live bot or by screenshot"
+verified: offline
+evidence: "flutter tests panel widget tests of whyline/away/unlocks; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: flutter tests panel widget tests of whyline/away/unlocks; didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md) ; earlier: merged via queue #3211 (commit fdaf9a8, 2026-12-13); not verified live"
+result: "Three read-only Live panels (status line with two-level Why, welcome-back digest, automation card) wired to existing routes; flutter analyze, format and test green on the lab Mac; not verified against a live bot or by screenshot | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (panel widget tests of whyline/away/unlocks) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md | Cleanup 2026-12-20 (bclean-verify7): UI behaviour proven by widget/golden tests (panel widget tests of whyline/away/unlocks) and the ui-linux strict-goldens job green in didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); a real-window look is dismissed by ADR 0031 (synthetic proof); fixture-window run 2026-12-13 in docs/probes/ui-window-run-2026-12-13.md"
 owns:
   - "ui/lib/panels/whyline.dart"
   - "ui/lib/panels/away.dart"

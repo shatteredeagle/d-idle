@@ -16,8 +16,9 @@ priority: medium
 ordinal: 68989000
 card: "drinkC"
 branch: agent/drinkC
-lane: next
+lane: later
 verified: U
+live_check: "earned Paladin row, grep 'potion: drinking' lines for rejuvenation; success: rejuvenation drunk at or below 40 percent life (combat.drinkRejuvPct 40), no regression in deaths per hour"
 owns:
   - "internal/env/tuning_combat.go"
   - "docs/knobs.md"

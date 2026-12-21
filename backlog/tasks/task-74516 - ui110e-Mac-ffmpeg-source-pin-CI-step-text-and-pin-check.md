@@ -1,7 +1,7 @@
 ---
 id: TASK-74516
 title: 'ui110e: Mac ffmpeg source pin, CI step text and pin check'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-15T02:34:00Z'
@@ -9,7 +9,7 @@ updated_date: '2026-12-15T22:38:00Z'
 labels:
   - ops
   - chore
-  - lane-ops
+  - lane-ship
 dependencies: []
 priority: medium
 ordinal: 68804000
@@ -17,8 +17,8 @@ card: "ui110e"
 no_milestone: "ui 0.1.10 packaging side task"
 branch: agent/ui110e
 lane: next
-verified: U
-evidence: "merged via queue #3292 (commit 0801bdd, 2026-12-15); not verified live"
+verified: live
+evidence: "didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); tools/ffmpeg-pin-check_test.sh ; earlier: didle-release dry run 12, GitHub run 49707544490 (success: ui-linux, ui-mac, ffmpeg-mac, mac, build; docs/releases/0.1.10.md); tools/ffmpeg-pin-check_test.sh ; earlier: merged via queue #3292 (commit 0801bdd, 2026-12-15); not verified live"
 owns:
   - "release/macos/ffmpeg.manifest"
   - "tools/ffmpeg-pin-check.sh"
@@ -26,7 +26,7 @@ owns:
   - "docs/research/mac-ffmpeg-ci-step-2026-12-14.md"
 exclusive: []
 contracts: []
-result: "Manifest now a FFmpeg 9.1 source pin (tarball sha256 re-verified, configure line, LGPL, source offer, CI expectations); CI YAML text in the doc for the owner; offline pin check plus test pass. Nothing built or run; first CI dry run is the proof. Not verified live."
+result: "Manifest now a FFmpeg 9.1 source pin (tarball sha256 re-verified, configure line, LGPL, source offer, CI expectations); CI YAML text in the doc for the owner; offline pin check plus test pass. Nothing built or run; first CI dry run is the proof. Not verified live. | Cleanup 2026-12-20 (bclean-verify7): ffmpeg-mac job builds ffmpeg 9.1 from the pinned source and passes in CI | Cleanup 2026-12-20 (bclean-verify7): ffmpeg-mac job builds ffmpeg 9.1 from the pinned source and passes in CI"
 ---
 
 ## Description

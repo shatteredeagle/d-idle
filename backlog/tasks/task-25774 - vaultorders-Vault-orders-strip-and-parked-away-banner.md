@@ -1,7 +1,7 @@
 ---
 id: TASK-25774
 title: 'vaultorders: Vault orders strip and parked/away banner'
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-10T00:22:00Z'
@@ -9,7 +9,6 @@ updated_date: '2026-12-10T01:29:00Z'
 labels:
   - watch
   - feature
-  - merged-not-verified
   - lane-api
 milestone: m-5
 dependencies: []
@@ -19,9 +18,9 @@ card: "vaultorders"
 branch: agent/vaultorders
 lane: now
 ship: on
-evidence: DOM goldens vault_orders; page and order list only, no change to what orders do
-verified: U
-result: "One Your orders strip on the Vault page for gold reveal, sale, keep, scroll identify, old sell and equip orders with state, wait reason, age and Cancel only while it can cancel; parked / away banner from GET /api/playcap and the hero state; clock sentence (every vault POST, the Sell quote included, still resets the play-time clock: owner decision 2026-12-09). Keeper.Run is skipped while parked (code read: playCapStep returns before vaultKeepStep), banner says so. Offline tests only (keeper lifecycle on two classes, DOM harness vault_orders); not verified live."
+evidence: "go test -p 1 -count=1 ./internal/watch ./cmd/d2bot ok; docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md"
+verified: offline
+result: "offline-verified: go test ./internal/watch ./cmd/d2bot ok 2026-12-20 (DOM golden vault_orders, parked banner from the playcap state); the park itself was seen live in the 0.1.6 Mac soak (docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md); ADR 0031 (synthetic proof replaces a user look)."
 wireframe: n/a
 owns:
   - "internal/vaultkeep"
@@ -55,3 +54,5 @@ Why: TODO. Done when: TODO.
 <!-- AC:END -->
 
 Verify sweep 2026-12-14: merged, not verified live (label merged-not-verified); offline checks only.
+
+Backlog cleanup 2026-12-20 (bclean-verify5): Verify to Done (offline). offline-verified: go test ./internal/watch ./cmd/d2bot ok 2026-12-20 (DOM golden vault_orders, parked banner from the playcap state); the park itself was seen live in the 0.1.6 Mac soak (docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md); ADR 0031 (synthetic proof replaces a user look).

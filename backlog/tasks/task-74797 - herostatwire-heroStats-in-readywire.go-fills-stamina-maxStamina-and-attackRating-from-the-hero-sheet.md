@@ -3,7 +3,7 @@ id: TASK-74797
 title: >-
   herostatwire: heroStats in readywire.go fills stamina, maxStamina and
   attackRating from the hero sheet
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-17T04:47:00Z'
@@ -20,14 +20,14 @@ ordinal: 68946000
 card: "herostatwire"
 branch: agent/herostatwire
 lane: next
-verified: U
+verified: "offline"
 owns:
   - "cmd/d2bot/readywire.go"
   - "cmd/d2bot/readywire_test.go"
 exclusive: []
 contracts: []
-result: 'merged, not verified live. heroStats fills Stamina, MaxStamina and AttackRating from the sheet (nil when absent); AttackRating is whatever HeroSheet.AttackRating holds (raw stat 19 until card herostatar).'
-evidence: 'go test ./cmd/d2bot TestFillSheetStats (helper fillSheetStats; Sorceress and Paladin, with and without)'
+result: "merged, not verified live. heroStats fills Stamina, MaxStamina and AttackRating from the sheet (nil when absent); AttackRating is whatever HeroSheet.AttackRating holds (raw stat 19 until card herostatar). | Closed Done offline 2026-12-20 (bclean-verify8): bot code with a unit or race test that fails before the fix and passes after (named in evidence); no behaviour depends on a live-only signal"
+evidence: "go test ./cmd/d2bot TestFillSheetStats (helper fillSheetStats; Sorceress and Paladin, with and without) | closing basis: bot code with a unit or race test that fails before the fix and passes after; tests/commits as listed above, not re-run in the cleanup"
 ---
 
 ## Description

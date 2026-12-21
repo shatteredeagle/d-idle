@@ -23,6 +23,7 @@ lane: next
 ship: on
 evidence: farm band pick log line (band id caster_*_late) in the next night run
 verified: U
+live_check: "next earned night run: success = farm band pick log line with id caster_*_late (Tamoe 14-15, Pit 1 16-17, Pit 2 18-21) for a caster at those levels with Catacombs guard-closed; writes after start 0"
 owns:
   - "internal/plandata/farmband.json"
   - "internal/plandata/farmband_test.go"

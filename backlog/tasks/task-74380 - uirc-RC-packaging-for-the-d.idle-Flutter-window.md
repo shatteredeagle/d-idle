@@ -15,8 +15,9 @@ priority: medium
 ordinal: 68740000
 card: "uirc"
 branch: agent/uirc
-lane: next
+lane: later
 verified: U
+live_check: "on the lab Mac run ui/tools/mac.sh dmg (console unlocked): success = DMG builds and the app opens; the app and dmg steps were not run (console locked)"
 owns:
   - "ui/lib/data/token.dart"
   - "ui/lib/data/connection.dart"
