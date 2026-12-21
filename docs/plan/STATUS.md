@@ -313,6 +313,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 23550e979e 12-21 12:02 `Merge agent/slrow-necromancer: Merge branch 'main' into slrow-necromancer` (slrow-necromancer)
+- 3591fb6aef 12-21 11:56 `Merge branch 'main' into slrow-necromancer` (-)
 - b4fbf74f38 12-21 11:46 `Merge agent/census2: Merge branch 'main' into census2` (census2)
 - 7222ecf540 12-21 11:43 `Merge branch 'main' into census2` (-)
 - ec648114b9 12-21 11:36 `Merge agent/threatobs: Merge branch 'main' into threatobs` (threatobs)
@@ -321,6 +323,4 @@
 - 2a28314ce4 12-21 11:33 `Merge agent/census1: Merge branch 'main' into census1` (census1)
 - 4ca9cb7933 12-21 11:29 `Merge branch 'main' into census1` (-)
 - 38e76c8eba 12-21 11:15 `Merge agent/causefields-bot: Merge branch 'main' into causefields-bot` (causefields-bot)
-- 1d495814f3 12-21 11:12 `Merge branch 'main' into causefields-bot` (-)
-- 3e86da90e1 12-21 10:59 `Merge agent/manatripgate: Merge remote-tracking branch 'origin/main' into agent/manatripgate` (manatripgate)
 <!-- statusgen:end -->
