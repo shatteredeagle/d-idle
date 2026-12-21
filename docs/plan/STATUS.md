@@ -318,6 +318,9 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- b45bcfd842 12-21 09:17 `Merge agent/lab-cards-2026-12-21: Merge branch 'main' into lab-cards-2026-12-21` (lab-cards-2026-12-21)
+- 88fdbf79a2 12-21 09:14 `Merge branch 'main' into lab-cards-2026-12-21` (-)
+- d61d764b3b 12-21 09:11 `Merge agent/board-1221f: board: sxdec, sorcexp closed unclear by the fixed rule (owner), decisions line` (board-1221f)
 - dfa08e828b 12-21 08:44 `Merge agent/board-1221e: board: TASK-75275 beltrepair keeps an unticked live box (J arms); main hygiene verify_all_ticked 100 > 99 red` (board-1221e)
 - 3e24916dea 12-21 07:55 `Merge agent/beltrepair: beltrepair: card` (beltrepair)
 - 6112941886 12-21 06:44 `Merge agent/navmerc: navmerc: packNear skips the hero's own merc (stall yield)` (navmerc)
@@ -325,7 +328,4 @@
 - ada27856b4 12-21 05:40 `Merge agent/codegraph: codegraph: card branch key` (codegraph)
 - 880d8efc78 12-21 05:00 `Merge agent/board-1221c: board: hbase2, hygiene baseline lowered after the cleanup and the lane relabel` (board-1221c)
 - 9ce4718d37 12-21 03:56 `Merge agent/floorback: Merge branch 'main' into floorback` (floorback)
-- b79952549f 12-21 03:52 `Merge branch 'main' into floorback` (-)
-- fd6ab69fcb 12-21 03:44 `Merge agent/board-1221b: board: beltgridclick card relabelled lane-hero; causefields-bot depends on causefields-hero` (board-1221b)
-- ab11515a9d 12-21 03:29 `Merge agent/beltgridclick: Merge branch 'main' into beltgridclick` (beltgridclick)
 <!-- statusgen:end -->
