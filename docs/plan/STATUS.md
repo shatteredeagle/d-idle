@@ -250,6 +250,7 @@
 | bcleanproposed2 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-proposed2-2026-12-20.md` | - |
 | bcleandeferreddark | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-deferred-dark-2026-12-20.md` | - |
 | bcleanverify1 | proposed | - | `backlog/tasks/`<br>`docs/probes/backlog-cleanup-verify1-2026-12-20.md` | - |
+| shrinemode | proposed | - | `internal/bot/shrinestep.go`<br>`internal/bot/shrinestep_test.go` | - |
 | pprofroutes | proposed | - | `internal/watch/pprofapi.go`<br>`internal/watch/pprofapi_test.go`<br>`docs/watch-api.md`<br>`internal/watch/testdata/routes.tsv` | - |
 | stalldump | proposed | - | `docs/probes/stalldump-2026-12-20.md` | - |
 | causefields-bot | proposed | - | `internal/bot/loop.go`<br>`cmd/d2bot/d2dwire.go` | - |
@@ -311,6 +312,8 @@
 - contract [vault-tabs](../contracts/vault-tabs.md): 13 requirements
 
 ### Recent merges
+- 71ef1d3cd2 12-21 03:08 `Merge agent/shrinemode: Merge branch 'main' into shrinemode` (shrinemode)
+- decee584d0 12-21 03:05 `Merge branch 'main' into shrinemode` (-)
 - a2a187085b 12-21 02:48 `Merge agent/lanesplit: Merge branch 'main' into lanesplit` (lanesplit)
 - 9d4a640f12 12-21 02:46 `Merge branch 'main' into lanesplit` (-)
 - acdf6c5a28 12-21 02:38 `Merge remote-tracking branch 'origin/main' into agent/lanesplit` (-)
@@ -319,6 +322,4 @@
 - 817dc0f268 12-21 01:59 `Merge agent/upfloor: Merge branch 'main' into upfloor` (upfloor)
 - c362a53102 12-21 01:57 `Merge branch 'main' into upfloor` (-)
 - 022e0b8459 12-21 01:44 `Merge agent/bclean-verify9: Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (bclean-verify9)
-- 480533977f 12-21 01:38 `Merge origin/main into bclean-verify9 (cards closed by the owner answers: keep main's version)` (-)
-- 4212f9a630 12-21 01:29 `Merge agent/darkrows: Merge branch 'main' into darkrows` (darkrows)
 <!-- statusgen:end -->
