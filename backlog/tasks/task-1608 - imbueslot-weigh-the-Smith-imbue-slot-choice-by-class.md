@@ -17,7 +17,6 @@ priority: medium
 ordinal: 731000
 card: "imbueslot"
 branch: agent/imbueslot
-lane: next
 verified: offline
 owns:
   - "internal/town/imbue.go"
@@ -30,6 +29,9 @@ exclusive: []
 result: "PickImbue multiplies the imbue gain by a per-class slot weight (plandata imbue-slots.json), so a weapon or body armor beats boots; offline tests (Paladin, Sorceress), not verified live"
 evidence: "docs/town.md update 2026-12-03 (imbueslot); go test ./internal/town ./internal/plandata"
 contracts: []
+lane: "later"
+live_check: "read the imbue pick in an earned Paladin run (npc: talk Charsi pick imbue, then 'worn set changed'); question: is slot 8 (belt) the per-class weight winner in internal/plandata/imbue-slots.json for Paladin, or a regression of the weapon/body armor preference?"
+lane_note: "needs-triage: needs-triage: andyrecert night 2026-12-18 row F run level.fresh-andariel-b-recert-6140 (Paladin seed 6140, bot tip 6c033f5d1 on main, engine e882f88b, run_label Earned, writes_after_start 0, GREEN) imbued slot 8 (belt) while the card says a weapon or body armor beats boots; and the Sorceress run says 'imbue quest skipped: optional (class has no use for the imbue)' (andyrecert night 2026-12-18-L row RN6180 run level.fresh-andariel-sorc-b-recert-6180 (Sorceress seed 6180, tip 169d67da8, engine e882f88b, run_label Earned, writes_after_start 0, GREEN))."
 ---
 
 ## Description

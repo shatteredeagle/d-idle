@@ -8,6 +8,7 @@ created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
+  - lane-ops
   - dark
   - by-design
 milestone: m-13
@@ -21,6 +22,8 @@ owns:
   - "data/darklaunch/ladder.enabled.json"
 exclusive: []
 contracts: []
+lane: parked
+lane_note: "backlog cleanup 2026-12-20: ledger row ladder.enabled is by_design: a permanent default the owner gates (no review date, owner decision 2026-12-16); nothing to graduate. Unfreeze: an owner decision changes the default. Mode switch: on in d2bot play -ladder, off in gate and soak runs."
 ---
 
 ## Description

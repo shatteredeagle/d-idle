@@ -11,8 +11,7 @@ labels:
   - feature
   - lane-ops
 milestone: m-12
-dependencies:
-  - TASK-955
+dependencies: []
 priority: high
 ordinal: 479000
 card: "autorevert1"
@@ -29,7 +28,9 @@ owns:
   - "internal/bot/explain.go"
 exclusive: []
 contracts: []
-result: "Built (v2 fixes the envelope: data.overrides, live knob verify, dry-run, restart mode), not verified live: bot counters (hard flag, since) on /api/explain and ops status --why; tools/flip/flip.py flip and watch with fake-sandbox tests. The AC 2 drill on a real sandbox is still open (see docs/process/dark-launch.md How to flip). closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Drill a knob flipped and auto-reverted on a forced breach on a sandbox."
+result: "Built (v2 fixes the envelope: data.overrides, live knob verify, dry-run, restart mode), not verified live: bot counters (hard flag, since) on /api/explain and ops status --why; tools/flip/flip.py flip and watch with fake-sandbox tests. The AC 2 drill on a real sandbox is still open (see docs/process/dark-launch.md How to flip). closecards3 Remaining (live): #2 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Drill a knob flipped and auto-reverted on a forced breach on a sandbox. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+lane: later
+live_check: "on a sandbox: tools/flip/flip.py flip a dark knob, force a breach, success = the watch auto-reverts it within 24 h and the dry-run, restart mode and live knob verify print as in the card"
 ---
 
 ## Description

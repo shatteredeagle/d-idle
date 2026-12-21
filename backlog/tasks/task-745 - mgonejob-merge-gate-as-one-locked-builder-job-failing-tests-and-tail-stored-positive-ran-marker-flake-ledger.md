@@ -1,7 +1,7 @@
 ---
 id: TASK-745
 title: 'mgonejob: merge gate as one locked builder job; failing tests and tail stored; positive ran-marker; flake ledger'
-status: Proposed
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-21T04:49:00Z'
@@ -19,7 +19,8 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: repo half merged (9dfa8211f, docs/process/pg-ops-mgonejob.md); boxes 1-3 are ops-repo work, nothing left offline here
+lane_note: "ops-repo work outside this tree: the repo half is merged (9dfa8211f, docs/process/pg-ops-mgonejob.md); the ops repo already has a flake ledger (tools/flake_retry.py, tools/mergeq-flakes.json, ops commit ec267bd23) but AC1-2 (locked builder job storing failing tests and tail, positive ran marker) are not confirmed. Unpark as an ops-repo card if the merge gate needs them."
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -37,3 +38,9 @@ Design 4.6 and 4.7, 7 card 11. Private ops repo work. Design: docs/design/fable-
 - [ ] #3 flake ledger
 - [x] #4 described by role here; commits live in the ops repo
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: parked: ops-repo work outside this tree: the repo half is merged (9dfa8211f, docs/process/pg-ops-mgonejob.md); the ops repo already has a flake ledger (tools/flake_retry.py, tools/mergeq-flakes.json, ops commit ec267bd23) but AC1-2 (locked builder job storing failing tests and tail, positive ran marker) are not confirmed. Unpark as an ops-repo card if the merge gate needs them.
+<!-- SECTION:NOTES:END -->

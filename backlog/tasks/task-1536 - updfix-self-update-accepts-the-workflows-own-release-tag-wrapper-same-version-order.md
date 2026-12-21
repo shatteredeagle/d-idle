@@ -3,7 +3,7 @@ id: TASK-1536
 title: >-
   updfix: self-update accepts the workflow's own release (tag, wrapper,
   same-version order)
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-03T04:27:00Z'
@@ -19,7 +19,6 @@ priority: medium
 ordinal: 709000
 card: "updfix"
 branch: agent/updfix
-lane: next
 owns:
   - "internal/didleupdate/"
   - "cmd/didlepack/"
@@ -27,8 +26,9 @@ owns:
   - "cmd/didlebundle/update_test.go"
 exclusive: []
 contracts: []
-result: "Fixed review findings 1-3: rc manifest accepted on plain tag, Stage strips the didle-<version>/ wrapper (strict), same-version order by seq against the recorded floor. Verified offline by an end-to-end test on real didlepack and didlemanifest output; not verified live, no real release was made. Installed 0.1.2 and 0.1.3 cannot self-update; one manual install of the next release is needed."
-evidence: "cmd/didlepack TestUpdateClientAcceptsWorkflowOutput (fails on the old client); internal/didleupdate TestExtractWrapper, TestAdmit, TestPlainTagCarriesRCManifest"
+result: "Fixed review findings 1-3: rc manifest accepted on plain tag, Stage strips the didle-<version>/ wrapper (strict), same-version order by seq against the recorded floor. Verified offline by an end-to-end test on real didlepack and didlemanifest output; not verified live, no real release was made. Installed 0.1.2 and 0.1.3 cannot self-update; one manual install of the next release is needed. [bclean-verify2 2026-12-20] Verified live: the real signed 0.1.6 workflow output (rc manifest on the tag, didle-<version>/ wrapper) was accepted by the 0.1.5 client in the real drill (verified live, macOS M4, owner-pasted output)."
+evidence: "docs/probes/update-drill-real-2026-12-11-macos.md (GATE G5 MET: a real 0.1.5 client updated to 0.1.6 and rolled back, data rule holds, 12 checks PASS)"
+verified: "live"
 ---
 
 ## Description

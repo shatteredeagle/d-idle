@@ -11,15 +11,17 @@ labels:
   - lane-ship
 milestone: m-8
 dependencies:
-  - TASK-75119
+  - TASK-75127
+  - TASK-75166
+  - TASK-75167
 priority: high
 ordinal: 69059000
 card: "dxshipcheck"
 branch: agent/dxshipcheck
-lane: next
+lane: later
 verified: U
 partial: true
-partial_reason: "criteria 1 and 2 need main.go (not owned) and a caps parse; follow-up cards are in docs/probes/dx-shipcheck.md section 6"
+partial_reason: "box 1 (launcher caps check refusing when a shipped verb is missing) waits for dxwirelive (TASK-75127) to say what a deployed binary answers; box 2's wiring is carried by shipwire (TASK-75166, launcher) and d2botsock (TASK-75167, d2bot); the container part is merged. Re-scoped by backlog cleanup 2026-12-20"
 owns:
   - "cmd/didlebundle/enginecheck.go"
   - "cmd/didlebundle/enginecheck_test.go"

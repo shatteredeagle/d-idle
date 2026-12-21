@@ -17,7 +17,7 @@ priority: medium
 ordinal: 614000
 card: "skp-paladin-hammerdin"
 branch: agent/skillmatrix
-lane: next
+lane: later
 ship: on
 evidence: "scenario rows for paladin/hammerdin; GREEN in 2 of 3 zero-write runs"
 verify: live
@@ -28,6 +28,7 @@ owns:
 exclusive:
   - "d2d-lab-binary"
 contracts: []
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -56,3 +57,9 @@ Done when: every castable skill above is GREEN (2 of 3 zero-write seeds) or has 
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: valid (Paladin is a worked class) but our own build, after the friends' default build TASK-1291 and TASK-1292 (its dependencies); lane later.
+<!-- SECTION:NOTES:END -->

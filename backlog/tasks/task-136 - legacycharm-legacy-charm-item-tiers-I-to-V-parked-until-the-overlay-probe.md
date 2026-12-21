@@ -11,9 +11,9 @@ labels:
   - feature
   - ladder
   - parked
+  - lane-bot
 milestone: m-4
 dependencies:
-  - TASK-135
   - TASK-59
 priority: low
 ordinal: 128000
@@ -23,7 +23,7 @@ owns:
 exclusive: []
 contracts: []
 lane: parked
-lane_note: "status Deferred (no result line)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred: legacy charm items need the overlay (TASK-59) and the metacurrency item side, deferred by ADR 0018; dependency TASK-135 is Done and removed. Unfreeze: the owner reopens the metacurrency item side."
 ---
 
 ## Description

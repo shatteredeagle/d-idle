@@ -8,6 +8,7 @@ created_date: '2026-11-29T17:32:46Z'
 labels:
   - bot
   - feature
+  - lane-ops
   - dark
   - by-design
 milestone: m-13
@@ -21,6 +22,8 @@ owns:
   - "data/darklaunch/resource.gearDecisions.json"
 exclusive: []
 contracts: []
+lane: parked
+lane_note: "backlog cleanup 2026-12-20: ledger row resource.gearDecisions is by_design: a permanent default the owner gates (no review date, owner decision 2026-12-16); nothing to graduate. Unfreeze: an owner decision changes the default. ON in the d.idle app preset since 2026-12-08; lab default 0."
 ---
 
 ## Description

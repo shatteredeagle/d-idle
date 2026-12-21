@@ -117,6 +117,9 @@ view	GET	/api/danger	token
 view	GET	/api/debug/cpuprofile	token
 view	GET	/api/debug/cpuprofile/file	token
 view	GET	/api/debug/cpuprofile/stop	token
+view	GET	/api/debug/pprof/allocs	token
+view	GET	/api/debug/pprof/goroutine	token
+view	GET	/api/debug/pprof/heap	token
 view	GET	/api/drops	token
 view	GET	/api/ether	token
 view	GET	/api/events	token

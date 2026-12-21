@@ -15,7 +15,7 @@ priority: high
 ordinal: 69013000
 card: "d2botreprof"
 branch: agent/d2botreprof
-lane: now
+lane: next
 verified: U
 controls: TODO
 owns:

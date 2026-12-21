@@ -17,7 +17,7 @@ dependencies: []
 priority: medium
 ordinal: 506000
 card: "bossdone"
-lane: next
+lane: later
 owns:
   - "internal/bot/stepexec.go"
   - "internal/bot/task.go"
@@ -27,7 +27,8 @@ owns:
   - "docs/design/stepexec-p9.md"
 exclusive: []
 contracts: []
-result: "A boss kill step now reads its postcondition from game state (seen kill, dead unit, or the quest word bit in the data row), so a boss the general fight killed counts as done; Act 2 hand-in rows for Tyrael, Jerhyn and Meshif are data, bits from the d2d port; unit tests on two classes, not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live drill.act2.duriel.stepexec passes the kill step and the hand-in on the lab."
+result: "A boss kill step now reads its postcondition from game state (seen kill, dead unit, or the quest word bit in the data row), so a boss the general fight killed counts as done; Act 2 hand-in rows for Tyrael, Jerhyn and Meshif are data, bits from the d2d port; unit tests on two classes, not verified live. closecards3 Remaining (live): #4 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live drill.act2.duriel.stepexec passes the kill step and the hand-in on the lab. Backlog cleanup 2026-12-20 (bclean-verify1): stays Verify, the only open item is the live check named in live_check."
+live_check: "drill.act2.duriel.stepexec on the lab: success = row ends with record 14 = 0x0001 (kill step and hand-in rows for Tyrael, Jerhyn, Meshif done); a GREEN 3/3 Paladin exists in docs/probes/act2-integration-2026-12-13.md but whether the row asserts the 0x0001 end state is not confirmed here (act2-duriel-2026-12-13.md rep1 ends 0x292c)"
 ---
 
 ## Description

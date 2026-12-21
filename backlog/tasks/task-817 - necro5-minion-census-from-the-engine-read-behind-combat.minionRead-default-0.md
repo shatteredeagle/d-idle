@@ -3,7 +3,7 @@ id: TASK-817
 title: >-
   necro5: minion census from the engine read behind combat.minionRead (default
   0)
-status: Verify
+status: Deferred
 assignee:
   - credit-runner
 created_date: '2026-11-22T19:52:00Z'
@@ -27,7 +27,9 @@ owns:
   - "docs/knobs.md"
 exclusive: []
 contracts: []
-result: "Fighter.MinionRead + census() behind combat.minionRead (default 0); offline tests only, not verified live; head box root disk hit 100% on 11-22 (go clean -cache freed 21G), builds run on the worker host. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live drill with the fork flag --read-combat (lab night window)."
+result: "Fighter.MinionRead + census() behind combat.minionRead (default 0); offline tests only, not verified live; head box root disk hit 100% on 11-22 (go clean -cache freed 21G), builds run on the worker host. closecards3 Remaining (live): #3 need the live game, a browser or a worker-host run; not verified here. Board pass 2026-12-17: moved Done to Verify, merged with the live check still open: Live drill with the fork flag --read-combat (lab night window). Backlog cleanup 2026-12-20 (bclean-verify1): Deferred. Fighter.MinionRead and census() are merged offline, behind a default-0 knob."
+lane: parked
+lane_note: "minion census is a Necromancer feature (combat.minionRead default 0, fork --read-combat); the third class is frozen (AGENTS.md Freeze); unfreeze: the owner lifts the third-class freeze"
 ---
 
 ## Description

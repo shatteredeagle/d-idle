@@ -3,7 +3,7 @@ id: TASK-1588
 title: >-
   macgo: macOS Go side (M1): orphans, parent watch, feed path, LaunchAgent
   autostart, osascript notices, game folders
-status: Verify
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-12-04T00:49:00Z'
@@ -19,7 +19,6 @@ ordinal: 728000
 card: "macgo"
 no_milestone: "follows the macos research card"
 branch: agent/macgo
-lane: next
 owns:
   - "internal/d2denv/procattr_darwin.go"
   - "internal/d2denv/procattr_other.go"
@@ -55,7 +54,9 @@ owns:
   - "docs/standalone-bundle.md"
 exclusive: []
 contracts: []
-result: "Go side of macOS M1, offline only (nothing run on a Mac): darwin orphan sweep via ps (env + exe path + start time, parsing tested), process groups, bot parent watch (DIDLE_PARENT_WATCH, darwin only) and tap parent watch, d2dview -feed auto (no /dev/shm on Mac), LaunchAgent autostart (plist tested, no launchctl), osascript notices (argv tested), Mac game-folder candidates, docs/standalone-macos.md. Vet green on linux, windows, darwin/arm64. Not verified live."
+result: "Go side of macOS M1, offline only (nothing run on a Mac): darwin orphan sweep via ps (env + exe path + start time, parsing tested), process groups, bot parent watch (DIDLE_PARENT_WATCH, darwin only) and tap parent watch, d2dview -feed auto (no /dev/shm on Mac), LaunchAgent autostart (plist tested, no launchctl), osascript notices (argv tested), Mac game-folder candidates, docs/standalone-macos.md. Vet green on linux, windows, darwin/arm64. Not verified live. [bclean-verify2 2026-12-20] Verified live: macOS Go side ran on a real Mac: 8 h soak of the signed darwin-arm64 0.1.5 on the M4 (no crash, clean stop, bounded memory), the update drill and the 0.1.6 rc soak ran the same launcher; the kill -9 orphan case on a Mac was not run separately (U)."
+evidence: "docs/probes/mac-soak-0.1.5-final-2026-12-08.md, docs/probes/mac-soak-0.1.6-rc-bound-2026-12-11.md, docs/probes/update-drill-real-2026-12-11-macos.md"
+verified: "live"
 ---
 
 ## Description

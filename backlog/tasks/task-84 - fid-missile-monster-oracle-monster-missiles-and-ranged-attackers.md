@@ -13,6 +13,7 @@ labels:
   - d2d-monsters
   - fidelity
   - parked
+  - lane-decomp
 milestone: m-2
 dependencies: []
 priority: low
@@ -24,7 +25,7 @@ exclusive: []
 contracts: []
 result: "Partial: launch record 60,000 cases x 36 rows 0 differ on real build (V run); to-hit gate merged upstream; block gate still open on d2d (V read); 371-row count not closed. AC1 not ticked. Doc docs/probes/fid/fid-missile-monster.md. Not verified live."
 lane: parked
-lane_note: "status Deferred (Partial: launch record 60,000 cases x 36 rows 0 differ on re)"
+lane_note: "backlog cleanup 2026-12-20: kept Deferred, partial (docs/probes/fid/fid-missile-monster.md): remaining are the F14 block-gate differential, the 371 untested Act 1 missile rows and the Soaky death decision. Unfreeze: the decomp lane takes it into its own queue (ADR 0023 per-rule differential), or an earned run shows a deviation in this rule."
 ---
 
 ## Description

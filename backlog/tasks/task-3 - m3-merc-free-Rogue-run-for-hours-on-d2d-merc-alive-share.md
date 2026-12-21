@@ -1,7 +1,7 @@
 ---
 id: TASK-3
 title: 'm3-merc: free Rogue run for hours on d2d, merc alive share'
-status: Deferred
+status: Done
 assignee:
   - live-agent
 created_date: '2026-11-04T00:00:00Z'
@@ -17,6 +17,8 @@ dependencies: []
 priority: low
 ordinal: 3000
 card: "m3-merc"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/merc/**"
   - "internal/bot/merc_test.go"
@@ -26,14 +28,13 @@ exclusive:
   - "soak-slot:3"
 branch: "agent/m3-merc"
 agent: "m3-merc"
-result: ""
+result: "obsolete: the free Rogue is claimed automatically (ADR 0039, branches agent/earned-rogue and agent/earned-rogue2, merged) and merc ownership is TASK-51800 (mercplayer); the hours-long merc-alive-share soak was never run and no gate reads it. Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark)."
 live: ""
 merge_hash: ""
 overlap: ""
 source: "openspec-final:openspec/changes/m3-merc"
 contracts: ["proposed/m3-merc"]
-lane: parked
-lane_note: "status Deferred (no result line)"
+evidence: "docs/decisions.md 2026-12-14 line for ADR 0039; TASK-51800"
 ---
 
 ## Description

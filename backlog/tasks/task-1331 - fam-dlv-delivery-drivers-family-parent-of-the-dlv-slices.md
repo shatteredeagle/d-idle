@@ -8,14 +8,14 @@ created_date: '2026-11-30T00:18:00Z'
 labels:
   - bot
   - feature
-  - lane-ops
+  - lane-bot
 milestone: m-17
 dependencies: []
 priority: medium
 ordinal: 627000
 card: "fam-dlv"
 branch: agent/backlogutil
-lane: next
+lane: later
 ship: on
 evidence: umbrella card, children carry the work
 wireframe: n/a
@@ -23,6 +23,7 @@ owns:
   - "backlog/"
 exclusive: []
 contracts: []
+updated_date: '2026-12-20 23:50'
 ---
 
 ## Description
@@ -30,7 +31,7 @@ contracts: []
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Size: L
 
-Why: TODO. Done when: TODO.
+Why: umbrella for the delivery driver (dlv-*) cards (parent_task_id TASK-1331); the children carry the work. Done when: every child card is Done or Deferred with a reason.
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -47,3 +48,9 @@ Why: TODO. Done when: TODO.
 - [ ] #5 evidence: line names the log line, scenario or drill
 - [ ] #6 Live-check status stated: verified live (how), or verify: live set
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+bclean-proposed1 2026-12-20: kept open: open children: TASK-723, 727, 730, 731, 732 To Do, 736 Proposed, 722 and 724 Verify. Code lane label fixed lane-ops -> lane-bot (the children's code is internal/combat and internal/delivery); lane later.
+<!-- SECTION:NOTES:END -->

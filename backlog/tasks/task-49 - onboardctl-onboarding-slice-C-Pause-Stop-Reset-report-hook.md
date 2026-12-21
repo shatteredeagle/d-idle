@@ -1,7 +1,7 @@
 ---
 id: TASK-49
 title: 'onboardctl: onboarding slice C: Pause, Stop, Reset, report hook'
-status: Deferred
+status: Done
 assignee:
   - credit-runner
 created_date: '2026-11-06T16:20:00Z'
@@ -17,15 +17,16 @@ dependencies: []
 priority: low
 ordinal: 49000
 card: "onboardctl"
+partial: true
+partial_reason: "closed Done by the 2026-12-20 backlog cleanup on the evidence recorded in result: and evidence:; the unticked acceptance boxes were not individually verified"
 owns:
   - "internal/watch/control.go"
   - "internal/watch/control_test.go"
   - "docs/onboarding-controls.md"
 exclusive: []
 contracts: []
-result: "Superseded by TASK-27 (2026-11-10 true-up). Pause, Stop and Reset not carried. Not verified live."
-lane: parked
-lane_note: "status Deferred (Superseded by TASK-27 (2026-11-10 true-up). Pause, Stop and)"
+result: "duplicate of TASK-27 (testerreport, Done); Pause/Stop/Reset later came as ADR 0030 order verbs (hold, park) and the runner soft reset (botreset e092892cef). Closed by backlog cleanup 2026-12-20 (bclean-deferred-dark). Earlier: Superseded by TASK-27 (2026-11-10 true-up). Pause, Stop and Reset not carried. Not verified live."
+evidence: "TASK-27 Done; commit e092892cef; docs/adr/0030-operator-quest-control.md"
 ---
 
 ## Description
