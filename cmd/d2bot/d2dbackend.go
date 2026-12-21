@@ -430,6 +430,7 @@ func runD2D(ctx context.Context, o options, log *slog.Logger) error {
 	}
 	runner, err := bot.New(e, deps, cfg)
 	if err == nil {
+		wireTownIntent(feedFighter, runner)
 		ref.p.Store(runner)
 		runner.SetModeApply(bot.NewModeApply(tuner, log))
 		be.Proc.LeaveWhy = runner.LeaveReason
