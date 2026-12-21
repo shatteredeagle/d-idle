@@ -1,7 +1,7 @@
 ---
 id: TASK-75265
 title: 'leavefall: a leave verdict that cannot run falls to the next rung'
-status: In Progress
+status: Proposed
 assignee:
   - credit-runner
 created_date: '2026-12-21T07:54:00Z'
