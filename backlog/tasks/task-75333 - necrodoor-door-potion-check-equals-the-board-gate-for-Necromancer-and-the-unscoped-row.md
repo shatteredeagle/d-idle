@@ -17,10 +17,10 @@ no_milestone: "SoloLeveling alignment (owner decisions 2026-12-21); coordinator 
 branch: agent/necrodoor
 lane: next
 ship: on
-evidence: go test -count=1 -p 1 ./internal/boss ./internal/watch ./internal/plandata ./internal/task ./internal/bot; two builds; hash unchanged
+evidence: go test -count=1 -p 1 ./internal/boss (TestEncounterDoorPotionLine, TestRestockVisitDoorLineNecroAmazon); effcfg --app 63982604183e
 verify: live
-verified: U
-result: "not started: card only"
+verified: offline
+result: "merged, not verified live: Andariel door pullMinPotions 6 -> 1 on the Necromancer and unscoped (Amazon, Assassin, Druid) rows as data; Paladin stays 6; hash unchanged 63982604183e"
 partial: true
 partial_reason: "worker card created, job not finished: non-live boxes open until finish.py runs; the live check stays open after merge"
 live_check: "lane-lab: Necromancer, Amazon, Assassin and Druid arms with the door row at 1 vs control: Andariel attempts started per arm, deaths per attempt not above the Paladin control"
